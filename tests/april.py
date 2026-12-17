@@ -66,7 +66,12 @@ def frames(p):
           // At 390 × 844 the island clears the edge just before
           // 172.698350. Its warm light must already have faded.
           const boardExit=w===390?[172.698350]:[]
-          const seams=[169,...boardExit,173,175.74,175.86,176,179,184,187.2,189,189.13,193.87,194.35,197,198.12,205.61,207,209.4,
+          // Check the overlapping wings as their tips pass one another.
+          const wingPasses=[174.66968,190.69840,192.50704]
+          // At 187.20 the counter and last light change together.
+          // Check the crest of the glow once all 181 lights are on.
+          const seams=[169,...boardExit,173,...wingPasses,175.74,175.86,176,179,184,187.264,189,189.13,
+                       193.87,194.35,197,198.12,205.61,207,209.4,
                        210.7,212,221.60,222.14,222.84,223.1,223.285,223.35,229.04,229.058,230.24,231.477].map(t=>delta(draw(t-.00001),draw(t)))
           const still=[169.3,170.8,172.54,174,177,179,181,183,184.1,186,187.81,189.7,192.9,195,196.3,
             198,203,206,207.55,209.47,211.05,212.73,215.3,220.3,222,223.67,225.4,227.54,228.8,229.6,230.58,231.4,234.11]

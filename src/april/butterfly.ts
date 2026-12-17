@@ -103,9 +103,12 @@ function legs(c:C,f:Flight,t:number,sign:number){
 }
 
 export function butterfly(c:C,s:Specimen,f:Flight,t:number){
+  // The roots decide which side is closer. On each side the two
+  // panels overlap at the same seam throughout a wingbeat. Only swap
+  // them when the forewing passes edge-on, never when the tips cross.
   const order=s.wings.slice().sort((a,b)=>{
-    const z=(w:Wing)=>f.plane(w.sign,w.hind).depth+Number(!w.hind)*.023
-    return z(a)-z(b)
+    if(a.sign!==b.sign)return (a.sign-b.sign)*f.base[2]
+    return (Number(b.hind)-Number(a.hind))*f.plane(a.sign,false).normal[2]
   })
   const strength=lit(t)/total*(1-ease(16,20,t))
   const height=ease(438,267,f.y)

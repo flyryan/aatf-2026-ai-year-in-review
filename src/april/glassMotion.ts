@@ -100,7 +100,7 @@ export function flight(t:number){
     const hinge=30*sign,j=hind?14:-11
     const seat=(hind?6:-5)*ease(.35,.83,sign*base[2])
     const root=rotate(hinge,j,seat)
-    return {along,axis:chord,normal,depth:along[2]*sign,hinge,j,root,near:base[2]*sign>.12}
+    return {along,axis:chord,normal,hinge,j,root,near:base[2]*sign>.12}
   }
   return {x,y,size,base,axis,normal,plane,angle,hover,display,heading,pitch,profile}
 }
