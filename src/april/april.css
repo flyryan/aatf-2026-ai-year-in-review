@@ -1,0 +1,5 @@
+@import "../march/march.css";
+
+@media(max-width:375px){
+  [data-state=end] #bar #challenge{padding-inline:2px;font-size:13px}
+}
