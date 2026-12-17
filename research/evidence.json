@@ -1,0 +1,122 @@
+{
+  "comparisons": [
+    [
+      "Time to formalize Fermat’s Last Theorem",
+      "264 hours",
+      "30 hours",
+      "September 4 and November 9 were 66 days apart. Both teams formalized an existing theorem. The second used 1,000 agents, a new model and a different way to coordinate. The 234-hour difference measures elapsed time on this job.",
+      "s46 s56"
+    ],
+    [
+      "Anthropic agents working in groups of ten or more",
+      "1%",
+      "72%",
+      "In March, just 1% of agents on Anthropic’s busiest internal platform worked in groups that large. By October the share had reached 72%, with about 43,000 agents active at a time across the platform.",
+      "c16"
+    ],
+    [
+      "GPT-5.6 Sol on public ARC-AGI-3 games",
+      "13.3%",
+      "38.3%",
+      "OpenAI ran GPT-5.6 Sol on the public ARC-AGI-3 games. The software could retain reasoning and shorten the history in the higher-scoring configuration. The score accounts for progress and moves, so counting solved puzzles alone tells us little.",
+      "m62"
+    ],
+    [
+      "GPT-6 Astra on semi-private ARC-AGI-3 games",
+      "62.7%",
+      "98.6%",
+      "ARC Prize tested GPT-6 Astra at maximum reasoning effort. The standard software cost $26,098. The provider’s adapter cost $17,332. July’s public puzzles and December’s competition have different rules or test sets.",
+      "m78"
+    ],
+    [
+      "How far ahead WeatherNext could predict a cyclone’s path",
+      "Two days",
+      "Three days",
+      "On average, the WeatherNext cyclone forecast matched the accuracy of earlier systems at a longer range. That is a day of potential warning time. Local forecasts and public warnings still require judgment.",
+      "s41"
+    ],
+    [
+      "GR00T 2’s success rate on 50 new tasks",
+      "40%",
+      "95%",
+      "NVIDIA recorded 40% success on instructions alone. Training with one example per task raised the result to 71%. With five, it reached 95%. Those examples required additional training time.",
+      "c10"
+    ],
+    [
+      "OpenAI research tasks agents finished without help",
+      "23%",
+      "46%",
+      "Between March and October, OpenAI researchers estimated that agents doubled their success rate on tasks that would take a person two to four hours. The mix of work they assigned also changed.",
+      "internal"
+    ]
+  ],
+  "follow": [
+    [
+      "OpenAI retired the coding test behind our March 2027 forecast",
+      "We still don’t know when AI will match a top research programmer.",
+      "Last year we projected progress on SWE-bench Verified out to March 2027. In February, OpenAI found flaws in at least 59.4% of the 138 frequently missed tasks it audited. The AI 2027 forecast requires a system that does the work of a top AI research coder much faster and cheaply enough to run many copies. A better score on coding tasks alone can’t tell us when that will happen.",
+      "swe m11 a5 horizon",
+      [
+        "AI 2027’s definition",
+        "https://ai-2027.com/research/takeoff-forecast/"
+      ]
+    ],
+    [
+      "Claude and Gemini kept working after people closed their laptops",
+      "Google introduced Gemini Spark in May.",
+      "Anthropic later let people hand off a project from a Claude chat and return to it when the work was ready. At Anthropic itself, 72% of agents on its busiest platform worked in teams of at least ten by October. We have less evidence about how widely customers adopted these tools.",
+      "m40 m79 c16 m116"
+    ],
+    [
+      "GitHub changed how it charged for Copilot",
+      "A subscription still included an allowance.",
+      "Under the new plans, the model you chose and how many tokens it used determined how fast you spent that allowance. Some existing annual plans still counted requests. To compare the cost of using GPT-6 Sol or Claude Opus 5.5 for a job, include the retries and the time someone spends reviewing the result.",
+      "copilot m86 m87"
+    ],
+    [
+      "Figure reported delivering more than 350 humanoid robots",
+      "Its BotQ factory also demonstrated a pace of one Figure 03 per hour.",
+      "Tesla announced the start of production in Fremont. Both companies had discussed much larger targets, including 50,000 to 100,000 Optimus robots. A factory’s fastest hour tells us little about how many robots customers received or how long they worked on the job.",
+      "botq optimus b5"
+    ],
+    [
+      "Claude users could choose how long Opus 4.8 spent reasoning",
+      "Anthropic had seen what happened when it made that choice for them.",
+      "After users reported problems with Claude Code, Anthropic traced one issue to lowering the default reasoning effort from high to medium. It reversed that change on April 7. In May it put an effort control in Claude.ai.",
+      "quality m45 m62 m78"
+    ],
+    [
+      "OpenAI reported 98% on FrontierMath Tier 4 with GPT-6 Astra",
+      "Mathematicians already knew the answers to those test problems.",
+      "On two open problems, mathematicians had to check the model’s interpretation as well as its logic. The Navier–Stokes example used an external force that the prize rules explicitly allow. For the Riemann hypothesis, independent reviewers checked that the Lean statement matched the classical conjecture before certifying the proof.",
+      "openmath astra s47 s61 short s64"
+    ]
+  ],
+  "paths": [
+    [
+      "NVIDIA’s Rubin chips entered production and reached Oracle Cloud",
+      "Follow the machine",
+      "w1 rubin-ramp w43 jalapeno rubin-cloud w79",
+      "NVIDIA announced six coordinated chips in January. In May it described production across more than 350 factories. Oracle offered the platform in October. November’s $107.6 billion covers NVIDIA’s entire data center business. It would overstate the case to assign that revenue to Rubin alone."
+    ],
+    [
+      "TrendAI introduced controls for AI agents in the enterprise",
+      "Follow the decisions",
+      "trend-name gateway trend-claude trend-opus trend-nv trend-sovereign",
+      "Trend Micro named its enterprise business TrendAI in March. Its public announcements let readers track what security teams wanted to know about agent permissions, prioritizing fixes and running systems under customer control. These announcements establish company decisions. They do not measure customer outcomes."
+    ],
+    [
+      "Independent reviewers checked the Riemann proof and its precise claim",
+      "Follow the proof",
+      "s42 s47 s51 s59 s60 s61 s64 abc s66",
+      "The verified statements have different scopes. Clay allows smooth external forcing in its Navier–Stokes alternatives C and D. The separate November unforced claim still needs a numerical component checked. The November 21 certification covers the classical Riemann hypothesis. Neither Millennium result had received a Clay prize by the cutoff."
+    ]
+  ],
+  "next": [
+    "If a system repeats November’s Fermat run, how many total hours of human review, agent work and computing time will it need?",
+    "Can mathematicians teach the central argument of the Riemann proof in a graduate course? Which part of the formal library will they still need to trust a machine to check?",
+    "Which employers will train people for their first year on the job when agents already handle much of the work juniors used to do?",
+    "When a robot leaves a factory, how many shifts does it finish before a person needs to step in?",
+    "What does a correct, reviewed result cost after the easy demonstrations are over?"
+  ]
+}

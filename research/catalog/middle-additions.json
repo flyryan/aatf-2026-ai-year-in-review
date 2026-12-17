@@ -1,0 +1,178 @@
+[
+  {
+    "month": 5,
+    "date": "2026-05-15",
+    "title": "A developer withdraws a data center plan near Perth",
+    "detail": "GreenSquare withdrew its proposal for a 120-megawatt data center in Hazelmere, Western Australia. The Guardian reported that the city received almost 1,900 submissions and that council staff recommended rejection over noise from backup generators.",
+    "why": "A school and nearby homes would have heard the generators during outages. Residents also raised concerns about culturally significant sites.",
+    "source": "https://www.theguardian.com/technology/2026/may/15/developer-withdraws-plans-for-perth-datacentre-after-fierce-community-opposition",
+    "archive": "https://news.aatf.ai/?date=2026-05-16&category=news#item-621a7e4e2f67",
+    "confidence": "reported",
+    "tier": 2
+  },
+  {
+    "month": 5,
+    "date": "2026-05-19",
+    "title": "Standard Chartered plans fewer support roles",
+    "detail": "Standard Chartered told investors it aimed to reduce staffing in corporate functions by more than 15% by 2030. The bank described how it would divide work among people doing tasks themselves, people using AI and fully automated systems.",
+    "why": "The target covered support functions. The bank gave no count of people already replaced by AI.",
+    "source": "https://www.sc.com/en/uploads/sites/66/content/docs/standard-chartered-may-2026-investor-event-transformation-presentation.pdf",
+    "archive": "https://news.aatf.ai/?date=2026-05-20&category=news#item-279310dd85e4",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 5,
+    "date": "2026-05-20",
+    "title": "DeepMind employees press for a voice at work",
+    "detail": "The UK’s Communication Workers Union said 98% of the DeepMind members who voted backed a request for union recognition. DeepMind declined voluntary recognition and agreed to talks through Acas, the UK’s workplace mediation service.",
+    "why": "Employees wanted a say in how the company used its technology. A vote to seek recognition was only the first step.",
+    "source": "https://www.cwu.org/press_release/google-ai-workers-to-enter-union-recognition-talks/",
+    "archive": "https://news.aatf.ai/?date=2026-05-21&category=news#item-ed29a93860c1",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 5,
+    "date": "2026-05-28",
+    "title": "Waymo offers riders a seat in its next robotaxi",
+    "detail": "Waymo said its vehicles had completed more than 20 million fully autonomous trips. It announced plans to offer selected passengers free rides in the Ojai, its new robotaxi, in San Francisco, Los Angeles and Phoenix.",
+    "why": "The count covers Waymo’s fleet. The first Ojai riders would help the company test its sixth generation of self-driving technology.",
+    "source": "https://waymo.com/blog/2026/05/welcoming-riders-in-the-ojai/",
+    "archive": "https://news.aatf.ai/?date=2026-05-29&category=news#item-d21e3f058bcf",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 6,
+    "date": "2026-06-04",
+    "title": "Amazon tests a warehouse robot workers can talk to",
+    "detail": "Amazon showed a new version of Proteus that takes instructions in everyday language. The company was testing it in its labs and planned a European rollout in the first half of 2027.",
+    "why": "A warehouse worker could assign the robot a new job without entering commands in a programming interface.",
+    "source": "https://www.aboutamazon.com/news/operations/amazon-proteus-robot-europe-investment-employee-support",
+    "archive": "https://news.aatf.ai/?date=2026-06-05&category=news#item-4a5d49a14965",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 6,
+    "date": "2026-06-15",
+    "title": "SpaceX completes its share sale with xAI on board",
+    "detail": "SpaceX shares began trading on June 12. The offering closed June 15 at $135 a share, including the extra shares bought by the underwriting banks. SpaceX reported $85.7 billion in net proceeds.",
+    "why": "Anyone buying SpaceX shares acquired a stake in the company that had taken over xAI in February. The proceeds covered the whole business.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm",
+    "archive": "https://news.aatf.ai/?date=2026-06-13&category=news#item-691c85f2a1a7",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 6,
+    "date": "2026-06-24",
+    "title": "Garment workers wear cameras while they sew",
+    "detail": "A garment worker near Delhi told The Guardian that supervisors asked her team to wear cameras without explaining why. The cameras recorded how she guided fabric and aligned seams. The newspaper traced the demand for this footage to companies collecting training data for robots.",
+    "why": "The Guardian described a quieter sewing line as people wondered whether supervisors were counting their pauses.",
+    "source": "https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots",
+    "archive": "https://news.aatf.ai/?date=2026-06-25&category=news#item-abf855fe03dd",
+    "confidence": "reported",
+    "tier": 1
+  },
+  {
+    "month": 6,
+    "date": "2026-06-30",
+    "title": "The firms spending most on AI also added staff",
+    "detail": "Ramp and Revelio Labs matched AI purchases to workforce records for 21,559 US companies. Over two years, employment at the heaviest users was 10.2% higher than at comparable firms that adopted AI later. The gap was 12% for entry-level staff.",
+    "why": "The firms investing most were already growing faster. The researchers could not attribute all that hiring to AI.",
+    "source": "https://ramp.com/data/ai-jobs-impact/paper",
+    "archive": "https://news.aatf.ai/?date=2026-07-01&category=news#item-9fa55bc3ea56",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 7,
+    "date": "2026-07-09",
+    "title": "Ollama reports 8.9 million developers",
+    "detail": "Ollama said its software for running open models served 8.9 million developers. It announced $88 million in funding to date.",
+    "why": "Developers could try a model on their own machines and then move it to the cloud. Ollama offered both options.",
+    "source": "https://ollama.com/blog/all-aboard-open-models",
+    "archive": "https://news.aatf.ai/?date=2026-07-10&category=news#item-6dc09c3a79ea",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 7,
+    "date": "2026-07-27",
+    "title": "Moonshot delivers the Kimi K3 weights",
+    "detail": "Eleven days after introducing K3, Moonshot AI published its 2.8-trillion-parameter model and technical report. The download supports text, images and video and comes with a model-specific license.",
+    "why": "Outside labs with enough GPUs could now run the same model on their own test data.",
+    "source": "https://huggingface.co/moonshotai/Kimi-K3",
+    "archive": "https://news.aatf.ai/?date=2026-07-28&category=news#item-af1695d8bc2e",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 7,
+    "date": "2026-07-27",
+    "title": "ChatGPT users ask for help outside their job descriptions",
+    "detail": "OpenAI analyzed more than 800,000 messages from US users. It classified 16.8% of work messages as tasks associated with another occupation. After the researchers excluded tasks shared across many jobs, the share rose to 43.5%.",
+    "why": "A message shows what someone attempted. It cannot establish whether the work succeeded or another job disappeared.",
+    "source": "https://openai.com/index/how-ai-is-expanding-what-people-do-at-work/",
+    "archive": "https://news.aatf.ai/?date=2026-07-28&category=news#item-34fb9e428c42",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 7,
+    "date": "2026-07-28",
+    "title": "MCP lets the next request go to a different server",
+    "detail": "The maintainers of the Model Context Protocol released a version that lets each request carry the information a server needs to handle it. They also added a standard way for tools to ask someone for missing information or approval.",
+    "why": "Teams running tools for thousands of agents could spread requests across servers while still pausing for a person to decide.",
+    "source": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+    "archive": "https://news.aatf.ai/?date=2026-07-31&category=news#item-3b65f00901eb",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 8,
+    "date": "2026-08-02",
+    "title": "EU rules require AI disclosures",
+    "detail": "The EU AI Act’s transparency rules took effect. Providers generally have to tell users when they are talking to AI unless that is already obvious. Organizations using AI to create deepfakes also face disclosure requirements, with exceptions.",
+    "why": "The delay for some high-risk systems left these duties in place. Earlier systems had a limited extension for marking and detecting generated content.",
+    "source": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50?full=1",
+    "archive": "https://news.aatf.ai/?date=2026-08-04&category=news#item-73f2893d71e3",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 8,
+    "date": "2026-08-11",
+    "title": "Google says more than a billion people use Gemini each month",
+    "detail": "Google said more than a billion people used the Gemini app each month. It reported that 63% used voice and that the app generated more than 150 million images a day.",
+    "why": "At its May conference, Google had reported more than 900 million monthly users. The August figures show what people did once they opened the app.",
+    "source": "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/",
+    "archive": "https://news.aatf.ai/?date=2026-08-12&category=news#item-3df6cd9d2ad0",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 8,
+    "date": "2026-08-12",
+    "title": "Alibaba releases the text model behind Qwen3.8-Max",
+    "detail": "Alibaba published Qwen3.8-2.4T-A95B, a text model with 2.4 trillion parameters and 95 billion active per token. The hosted Max product added features including image input and built-in tools.",
+    "why": "A team running the download could process text independently. Matching the full hosted service would take additional work.",
+    "source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+    "archive": "https://news.aatf.ai/?date=2026-08-13&category=social#item-a9ebfed0c110",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 8,
+    "date": "2026-08-12",
+    "title": "Stanford finds a hiring gap for workers aged 22 to 25",
+    "detail": "Stanford researchers analyzed US payroll records through June. In occupations highly exposed to AI, employment of 22- to 25-year-olds stood 19% below the level expected if it had kept pace with their less-exposed peers. Slower hiring accounted for most of the gap.",
+    "why": "The researchers found no comparable gap among experienced workers. Their August update tracked hiring across occupations, while June’s Ramp study compared whole firms.",
+    "source": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
+    "archive": "https://news.aatf.ai/?date=2026-08-25&category=news#item-fd6f29d75502",
+    "confidence": "primary",
+    "tier": 1
+  }
+]

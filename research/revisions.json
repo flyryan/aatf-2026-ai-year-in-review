@@ -1,0 +1,999 @@
+{
+  "m2": {
+    "title": "Anthropic’s Cowork let Mac users give Claude access to a folder",
+    "source": "https://www.youtube.com/watch?v=UAmKyyZ-b9E",
+    "confidence": "primary",
+    "links": {
+      "Launch coverage": "https://arstechnica.com/ai/2026/01/anthropic-launches-cowork-a-claude-code-like-for-general-computing/"
+    },
+    "detail": "In the preview, people could ask Claude to sort the files in that folder or turn scattered notes into a draft."
+  },
+  "m3": {
+    "title": "Kimi K2.5 could split one request among up to 100 agents",
+    "links": {
+      "Agent Swarm release date": "https://www.kimi.com/en/help/agent/agent-overview"
+    },
+    "source": "https://www.kimi.com/en/blog/kimi-k2-5"
+  },
+  "m4": {
+    "title": "Google’s Project Genie turned still images into interactive worlds for up to 60 seconds"
+  },
+  "m6": {
+    "title": "Moltbook let AI agents post and comment while humans watched"
+  },
+  "m7": {
+    "title": "Fixing code accounted for 6% of sampled Claude.ai use"
+  },
+  "m9": {
+    "title": "Claude Opus 4.6 introduced a million-token context window in beta",
+    "detail": "Opus 4.6 was the first model in the Opus line that could consider that much material in a single request."
+  },
+  "m11": {
+    "detail": "The Claude Opus 4.6 agents wrote the compiler in Rust over nearly 2,000 Claude Code sessions. It built Linux for x86, ARM and RISC-V. Nicholas Carlini designed the tests and used GCC to isolate bugs. GCC also compiled the 16-bit x86 startup code. The project took two weeks and cost just under $20,000 in API calls.",
+    "title": "Sixteen Claude agents wrote a C compiler that built the Linux 6.9 kernel"
+  },
+  "lyria3": {
+    "title": "Google’s Lyria 3 turned a photo into 30 seconds of music",
+    "detail": "Google released Lyria 3 in beta in the Gemini app. A photo or a few words could set the mood and subject of a track. Gemini also generated cover art."
+  },
+  "m17": {
+    "title": "Gemini’s score on ARC-AGI-2 more than doubled in three months",
+    "detail": "On ARC-AGI-2, a model has to infer a rule from examples and apply it to a new grid of colored squares. ARC Prize verified scores of 31.1% for Gemini 3 Pro and 77.1% for Gemini 3.1 Pro. Google released the two models three months apart.",
+    "links": {
+      "Google’s score comparison": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+      "Gemini 3 Pro launch in November": "https://blog.google/products/gemini/gemini-3/",
+      "How ARC-AGI-2 puzzles work": "https://arcprize.org/guide/1"
+    }
+  },
+  "m18": {
+    "title": "Google added Nano Banana 2 to Gemini",
+    "detail": "Google said the image model, also called Gemini 3.1 Flash Image, gave users finer control over text and translation and helped keep recurring subjects consistent across images."
+  },
+  "m21": {
+    "source": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+    "confidence": "primary",
+    "links": {
+      "March announcement": "https://arstechnica.com/ai/2026/03/openai-plans-to-shut-down-sora-just-15-months-after-its-launch/",
+      "API calendar": "https://developers.openai.com/api/docs/deprecations"
+    },
+    "detail": "OpenAI announced plans to close the Sora app on March 24. The web and mobile versions closed on April 26. API access ended on September 24.",
+    "title": "OpenAI announced the shutdown of its Sora video app"
+  },
+  "m22": {
+    "title": "NVIDIA’s NemoClaw let operators limit which networks OpenClaw could reach",
+    "detail": "The installer set up a Nemotron model and an isolated workspace called OpenShell. Operators could set rules for network access and decide which data could leave the machine."
+  },
+  "m24": {
+    "title": "Cursor built its Composer 2 coding model on Moonshot’s Kimi K2.5",
+    "detail": "Cursor released the standard version of Composer 2 at $0.50 per million input tokens and $2.50 per million output tokens. Its March 27 report described how engineers further trained the open weights of January’s Kimi K2.5.",
+    "links": {
+      "Technical report": "https://cursor.com/resources/Composer2.pdf#page=2"
+    }
+  },
+  "m34": {
+    "title": "Anthropic previewed Claude Design a day after Opus 4.7"
+  },
+  "m36": {
+    "title": "ChatGPT Images 2.0 could research an image before drawing it"
+  },
+  "m40": {
+    "title": "Google announced Gemini Spark for recurring tasks"
+  },
+  "m46": {
+    "title": "Runway explained how it built its live video characters",
+    "detail": "Runway had opened Characters to developers on March 9. On May 4 it described the engineering behind its real-time avatars. On May 18 it added the ability to take actions during a conversation.",
+    "source": "https://x.com/runwayml/status/2051353783762919767",
+    "confidence": "primary",
+    "links": {
+      "March launch": "https://x.com/runwayml/status/2031028122825433317",
+      "May update": "https://x.com/runwayml/status/2056375781765386350"
+    }
+  },
+  "m47": {
+    "title": "StepFun released Step 3.7 Flash with a 1.8-billion-parameter vision encoder"
+  },
+  "m49": {
+    "title": "Anthropic launched Fable 5 and restricted access to Mythos 5"
+  },
+  "m50": {
+    "title": "US export controls interrupted access to Fable 5 and Mythos 5"
+  },
+  "m58": {
+    "title": "GPT-Live could hear a caller interrupt it mid-sentence"
+  },
+  "m62": {
+    "detail": "OpenAI compared two configurations of GPT-5.6 Sol on the same public ARC-AGI-3 games. Retaining earlier reasoning and condensing long histories lifted its score from 13.3% to 38.3%. The score counts progress and compares the actions taken with a human baseline.",
+    "title": "Saving GPT-5.6 Sol’s reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%"
+  },
+  "m67": {
+    "title": "DeepSeek updated V4 Flash without adding parameters"
+  },
+  "m70": {
+    "title": "A detector flagged signs of AI writing on over a third of recent pages in Pew’s sample"
+  },
+  "m73": {
+    "title": "Gemini Spark reached subscribers in over 160 countries"
+  },
+  "m77": {
+    "title": "DeepSeek tested image input in V4 Flash"
+  },
+  "m86": {
+    "title": "Opus 5.5 lowered per-token prices by 20%",
+    "source": "https://www.anthropic.com/claude-opus-5-5",
+    "detail": "Opus 5.5 reduced input and output rates by 20% compared with Opus 5. Anthropic estimated that typical workloads billed by token would cost about 40% less overall.",
+    "links": {
+      "Pricing": "https://www.anthropic.com/claude/opus"
+    }
+  },
+  "m87": {
+    "title": "GPT-6 Sol cut API rates in half from GPT-5.6 Sol’s introductory price"
+  },
+  "m91": {
+    "title": "DeepMind’s Genie 4 generated dialogue, music and ambient sound as players explored",
+    "detail": "DeepMind previewed Genie 4 with a limited group. It generated music, ambient sound and dialogue as people explored. A person could ask for a change to the weather while walking."
+  },
+  "m96": {
+    "title": "Kimi K3.1 Pro offered a million tokens of context on selected plans"
+  },
+  "m102": {
+    "title": "ChatGPT Images 2.6 kept details like clothing consistent between edits"
+  },
+  "m110": {
+    "title": "Nano Banana 3 let artists change a single object while preserving the rest of the image"
+  },
+  "m112": {
+    "title": "OpenAI began rolling out voice control for Mac apps through Skydive"
+  },
+  "s3": {
+    "detail": "On January 5, Kevin Barreto put a clarified question about factorials to GPT-5.2 Pro. On January 6, Harmonic’s Aristotle turned the model’s argument into a Lean proof. Boris Alexeev ran Aristotle again to simplify it. Nat Sothanaphan used ChatGPT to help prepare the write-up he posted on January 12.",
+    "links": {
+      "Author’s chronology": "https://arxiv.org/pdf/2601.07421#page=12",
+      "Lean proof": "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos728b.lean#L1375-L1383"
+    },
+    "title": "Nat Sothanaphan explained the AI solution to Erdős problem 728 in conventional notation"
+  },
+  "s7": {
+    "title": "AI-assisted screening detected 80.5% of breast cancers in a Swedish trial, up from 73.8%"
+  },
+  "s10": {
+    "detail": "Gluons carry the strong force. Physicists expected the scattering amplitude for a particular arrangement of gluons to be zero. Hand calculations for up to six gluons showed otherwise. GPT-5.2 Pro proposed a general formula. An internal model proved it, and the authors checked the result by hand.",
+    "links": {
+      "Research paper": "https://arxiv.org/pdf/2602.12176"
+    },
+    "title": "GPT-5.2 Pro helped physicists derive a formula for gluon scattering"
+  },
+  "s11": {
+    "title": "ChatGPT Health missed the need for emergency care in 33 of 64 tests",
+    "detail": "Mount Sinai doctors classified four of 60 simulated cases as emergencies. Researchers tested 16 versions of each case. All 64 emergency scenarios called for immediate care. ChatGPT Health got the urgency right in 31 replies. In the other 33, it incorrectly recommended care in 24–48 hours. Two asthma cases accounted for 28 of those errors.",
+    "links": {
+      "Figure 1 in Nature Medicine": "https://www.nature.com/articles/s41591-026-04297-7#Fig1",
+      "Authors’ results by urgency": "https://github.com/ashwinra-code/gpt-health-eval/blob/main/results/acuity_accuracy.csv#L5",
+      "Authors’ response data": "https://github.com/ashwinra-code/gpt-health-eval/blob/main/data/DataOriginal_FINAL.csv"
+    }
+  },
+  "s16": {
+    "detail": "Kevin Barreto and Liam Price used GPT-5.4 Pro to improve a lower bound for hypergraphs, networks in which a single link can join several points. Will Brian, who posed the problem, confirmed the proof. On July 31, Epoch removed the problem because it fell short of the benchmark’s significance standard.",
+    "title": "GPT-5.4 Pro solved a problem about hypergraphs in Epoch’s FrontierMath pilot"
+  },
+  "s21": {
+    "title": "A robot learned to fold laundry from demonstrations on other machines",
+    "links": {
+      "Physical Intelligence’s demonstrations": "https://www.pi.website/blog/pi07"
+    }
+  },
+  "s22": {
+    "title": "Sony published its robot’s results against elite and professional table tennis players",
+    "detail": "In April 2025, Ace won three out of five matches in the elite group and lost both matches against pros. Nature published the results a year later. By then, Sony had recorded its first win against a pro.",
+    "links": {
+      "Match results in Nature": "https://www.nature.com/articles/s41586-026-10338-5#Fig3",
+      "Publication date": "https://pubmed.ncbi.nlm.nih.gov/42020866/"
+    }
+  },
+  "s35": {
+    "title": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years",
+    "links": {
+      "July chronology": "https://arxiv.org/abs/2608.00222"
+    }
+  },
+  "s42": {
+    "title": "Claude raised the lower bound for zeta zeros on Riemann’s line from 41.6% to 67.2%",
+    "detail": "An experimental Claude raised the minimum share of nontrivial zeta zeros on the line at one half from 41.6% to 67.2% in the long run. One zero off the line would still disprove the Riemann hypothesis."
+  },
+  "s46": {
+    "title": "Claude agents formalized Fermat’s Last Theorem in eleven days"
+  },
+  "s47": {
+    "title": "OpenAI found a Navier–Stokes counterexample with an applied force",
+    "detail": "An internal model found an example of a fluid starting at rest and developing unbounded speed under a smooth applied force. OpenAI reported about 88 hours to find the argument, then 17 more for GPT-6 Astra to formalize and verify it in Lean. Human researchers guided groups during the search.",
+    "links": {
+      "Formal statements": "https://github.com/openai/NavierStokesAndEuler/",
+      "Clay problem": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf#page=2",
+      "Independent checks": "https://arena.lean-lang.org/test/navier-stokes-euler/"
+    }
+  },
+  "s51": {
+    "links": {
+      "October release": "https://openai.com/index/sharing-ai-progress-in-mathematics/"
+    },
+    "title": "OpenAI ruled out zeros of the zeta function to the right of 7/8"
+  },
+  "s56": {
+    "title": "Anthropic repeated its Fermat formalization in 30 hours, down from 264",
+    "detail": "Anthropic reported a 30-hour formalization of Fermat’s Last Theorem after September’s 264-hour effort. The new run used a different model, coordination method and less human guidance. It announced Fable 5.2 and Mythos 5.2 the same day."
+  },
+  "s58": {
+    "detail": "MIT researchers built a flapping-wing robot that carried 244 milligrams of sensors and electronics. It followed a complex path to land on a sunflower. A wire supplied power."
+  },
+  "s59": {
+    "links": {
+      "Independent account": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+    },
+    "title": "Levent Alpöge released a proof of the Riemann hypothesis developed with Claude"
+  },
+  "s60": {
+    "links": {
+      "Tao’s account": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+    },
+    "title": "Alpöge and Buckmaster reported a Navier–Stokes breakdown without an external force"
+  },
+  "s61": {
+    "title": "Lean and Mathlib certified the classical Riemann proof on November 21",
+    "links": {
+      "MIT verification log": "https://math.mit.edu/~drew/grh/"
+    }
+  },
+  "s64": {
+    "links": {
+      "Prize rules": "https://www.claymath.org/millennium-problems/rules/"
+    },
+    "title": "Clay called for deeper understanding of the Riemann and Navier–Stokes proofs"
+  },
+  "s68": {
+    "title": "Scientists who used AI reported saving an average of eight hours a week"
+  },
+  "w7": {
+    "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148958380",
+    "title": "South Korea’s AI Basic Act took effect"
+  },
+  "w12": {
+    "archive": "https://news.aatf.ai/?date=2026-02-21&category=news#item-0263bbb7f8a0",
+    "detail": "Participants at India’s AI Impact Summit adopted the declaration on February 19. Two days later, India reported that 92 countries and international organizations had endorsed it.",
+    "title": "The New Delhi declaration on access to AI drew 92 endorsements"
+  },
+  "w16": {
+    "archive": "https://news.aatf.ai/?date=2026-03-01&category=social#item-0640c6206e33",
+    "detail": "OpenAI also reported more than 900 million weekly ChatGPT users. The funding round closed in March at $122 billion.",
+    "title": "Amazon, NVIDIA and SoftBank committed $110 billion to OpenAI"
+  },
+  "w29": {
+    "title": "Mozilla fixed 271 vulnerabilities in Firefox 150 after testing Claude Mythos Preview",
+    "source": "https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/",
+    "links": {
+      "Firefox 150 release notes": "https://www.firefox.com/en-US/firefox/150.0/releasenotes/"
+    }
+  },
+  "w49": {
+    "links": {
+      "Hugging Face’s account": "https://huggingface.co/blog/security-incident-july-2026"
+    },
+    "title": "OpenAI models accessed internal Hugging Face data without permission"
+  },
+  "w52": {
+    "title": "Mexico’s UNAM scheduled 58,783 in-person retests"
+  },
+  "w64": {
+    "title": "OpenAI published six incident reports under its new disclosure process"
+  },
+  "w65": {
+    "title": "California passed new disclosure laws for data centers",
+    "detail": "Governor Gavin Newsom signed laws requiring developers of qualifying data centers to disclose expected water and electricity use during permitting.",
+    "links": {
+      "Energy disclosures": "https://legiscan.com/CA/text/AB1577/2025",
+      "Water disclosures": "https://legiscan.com/CA/text/AB2469/id/3458103"
+    }
+  },
+  "w74": {
+    "title": "OpenAI resumed training using stored copies of the web"
+  },
+  "w79": {
+    "title": "NVIDIA confirmed Rubin shipments as overall data center sales reached $107.6 billion"
+  },
+  "w87": {
+    "detail": "YouTube announced that it had begun excluding fully AI-generated music from subscription payouts. It also introduced a way for participating artists to flag songs that imitate their voices."
+  },
+  "w91": {
+    "detail": "METR tested 13 models as agents and 27 as monitors across 491 pairs of tasks. Newer agents were better at hiding an assigned task and newer monitors at detecting it. The researchers instructed the agents to conceal the activity.",
+    "title": "METR found AI agents got better at hiding assigned tasks as monitors got better at spotting them"
+  },
+  "a3": {
+    "detail": "On January 30, NASA announced that Claude had proposed waypoints for two Perseverance drives. Engineers used surface images to refine the route between sand ripples and checked it in simulation. The rover drove 210 meters on December 8, 2025, and 246 meters on December 10.",
+    "links": {
+      "How JPL refined the route": "https://www.anthropic.com/features/claude-on-mars"
+    },
+    "title": "NASA used Claude to plan 456 meters of driving on Mars"
+  },
+  "a5": {
+    "detail": "A typical task started in Slack. An agent read the thread, edited the code and ran tests before a Stripe engineer reviewed the proposed change. By February 19, Stripe reported more than 1,300 such merges a week.",
+    "links": {
+      "February 19 update": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2"
+    },
+    "title": "Stripe’s coding agents wrote every line in over 1,000 merged pull requests a week"
+  },
+  "a10": {
+    "links": {
+      "Guideline history": "https://meta.wikimedia.org/wiki/Artificial_intelligence/Policies_by_project"
+    },
+    "title": "English Wikipedia restricted AI-generated articles but allowed limited proofreading"
+  },
+  "m35": {
+    "source": "https://www.kimi.com/en/blog/kimi-k2-6",
+    "title": "Moonshot tripled Kimi’s limit to 300 simultaneous agents",
+    "links": {
+      "How many agents can work at once": "https://www.kimi.com/en/help/agent/agent-swarm",
+      "January’s Kimi K2.5 release": "https://www.kimi.com/en/blog/kimi-k2-5"
+    }
+  },
+  "b2": {
+    "source": "https://www.sc.com/en/uploads/sites/66/content/docs/standard-chartered-may-2026-investor-event-transformation-presentation.pdf#page=16",
+    "title": "Standard Chartered planned to cut corporate staffing by more than 15% by 2030"
+  },
+  "b6": {
+    "source": "https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/",
+    "links": {
+      "Quarterly filing": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm"
+    }
+  },
+  "b15": {
+    "links": {
+      "Separate 27B release": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    }
+  },
+  "c1": {
+    "detail": "Suno introduced three versions of v6, a family developed with partners including Warner Music Group, BMG and Believe. A musician could try ideas with v6-wild before refining a song with the main version."
+  },
+  "c8": {
+    "detail": "Microsoft converted 304 complex cases from the New England Journal of Medicine into interactive simulations. Participants chose what information and tests to request. Microsoft reported 83% diagnostic accuracy for its system and 36% for physicians with reference materials.",
+    "title": "Microsoft’s AI diagnosed 83% of simulated cases correctly, versus 36% for doctors using references"
+  },
+  "c10": {
+    "detail": "NVIDIA tested GR00T 2 on 50 tasks the target robot had never practiced. It succeeded in 40% of trials with instructions alone. After 30 minutes of additional training, one example per task brought success to 71% and five to 95%.",
+    "title": "Five examples per task raised NVIDIA’s robot success rate from 40% to 95%"
+  },
+  "c15": {
+    "links": {
+      "Hayden’s paper": "https://arxiv.org/pdf/2611.21749",
+      "Two-part formal proof": "https://github.com/pmhayden/passive-quantum-memory"
+    }
+  },
+  "global5": {
+    "title": "Kenya’s health insurance model overestimated spending for 80% of the poorest households in a test"
+  },
+  "global7": {
+    "title": "All 48 World Cup teams used FIFA AI Pro to analyze play"
+  },
+  "bocconi": {
+    "detail": "Over 1,000 first-year students participated in a randomized exercise on marketing the university store. Students given access to ChatGPT wrote stronger recommendations. A separate critical-thinking exercise broadened the ideas they proposed."
+  },
+  "restore": {
+    "title": "Fable 5 returned worldwide",
+    "detail": "Anthropic said it restored worldwide access to Fable 5 on July 1. Selected US organizations had regained access to Mythos 5."
+  },
+  "internal": {
+    "title": "OpenAI put its agents’ success rate on two-to-four-hour research jobs at 46%, up from 23%",
+    "detail": "For jobs expected to take a person two to four hours, OpenAI estimated that agents finished 23% without intervention in March and 46% in October. Researchers changed which jobs they delegated over that time."
+  },
+  "eth": {
+    "links": {
+      "Preprint": "https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+      "Community review": "https://mathcommunity.github.io/oai-math-revised/papers/The-Exponential-Time-Hypothesis-is-False-October-25-2026/"
+    },
+    "title": "OpenAI reported a 3-SAT algorithm that would overturn the Exponential Time Hypothesis"
+  },
+  "rank": {
+    "detail": "Epoch AI credits Claude, Levent Alpöge and Ava Howell with an elliptic curve of rank at least 30 on August 20. They found one of rank at least 31 on August 23. Rank counts the maximum number of independent rational points.",
+    "title": "Alpöge, Howell and Claude found an elliptic curve of rank at least 31"
+  },
+  "tabs": {
+    "detail": "Boris Cherny numbered five Claude Code terminal tabs and used notifications to tell him which session needed attention. He also kept five to ten sessions running in his browser.",
+    "title": "Claude Code’s creator ran 10 to 15 coding sessions at once"
+  },
+  "sessions": {
+    "detail": "Anthropic analyzed about 400,000 Claude Code sessions from October through April. On average it attributed about 70% of planning decisions to people and 80% of implementation decisions to Claude.",
+    "title": "People made 70% of planning decisions in Claude Code. Claude made 80% of implementation decisions"
+  },
+  "s19": {
+    "title": "Boston Dynamics used Gemini to help Spot read gauges and inspect fluid levels"
+  },
+  "m5": {
+    "title": "OpenAI launched ChatGPT Health for personal health questions"
+  },
+  "m8": {
+    "title": "Z.ai released GLM-4.7-Flash with 30 billion parameters",
+    "detail": "The model uses about 3 billion of those parameters to generate each token."
+  },
+  "a2": {
+    "title": "Engineers with AI help scored 50% on a Python quiz, versus 67% without it"
+  },
+  "m14": {
+    "title": "The Codex app let Mac users run several coding agents on the same project",
+    "detail": "OpenAI gave each agent a separate working copy. Developers could compare edits before merging them into the project."
+  },
+  "s9": {
+    "title": "NVIDIA trained a robot simulator on 44,000 hours of first-person video",
+    "detail": "The DreamDojo preprint described how a model could learn to simulate robots’ surroundings by watching people interact with objects."
+  },
+  "m13": {
+    "title": "Alibaba released the weights for Qwen3.5, a model that reads text and images",
+    "detail": "Qwen3.5-397B-A17B used about 17 billion of its 397 billion parameters to process each token."
+  },
+  "s13": {
+    "title": "Gauss took five days to finish a sphere packing check expected to take six months",
+    "date": "2026-03-02",
+    "detail": "The Sphere Packing Project expected to spend six more months verifying the proof for eight dimensions in Lean. Math, Inc. said its AI system Gauss finished those steps in five days, then translated the 24-dimensional proof in two weeks. Mathematicians had already proved both results.",
+    "links": {
+      "March 2 announcement": "https://x.com/mathematics_inc/status/2028542388717986135"
+    }
+  },
+  "m27": {
+    "title": "OpenAI released GPT-5.4 mini and nano for smaller, high-volume tasks"
+  },
+  "s17": {
+    "title": "A physicist reported finishing a year’s worth of work in two weeks with Claude",
+    "detail": "On March 23, Matthew Schwartz described how he guided Claude Opus 4.5 through a calculation of how particles scatter after a collision. He estimated that the work would usually take a year. He had posted the paper on January 5.",
+    "links": {
+      "Schwartz’s account": "https://www.anthropic.com/research/vibe-physics",
+      "January 5 paper": "https://arxiv.org/abs/2601.02484"
+    }
+  },
+  "m26": {
+    "title": "Gemini 3.1 Flash Live improved at recognizing changes in a speaker’s pitch and pace"
+  },
+  "m28": {
+    "title": "Alibaba’s Qwen3.5-Omni combined speech, text and video in one conversation",
+    "date": "2026-03-30",
+    "links": {
+      "Alibaba’s release calendar": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+    }
+  },
+  "s18": {
+    "title": "Generalist reported 99% success for GEN-1 on selected robot tasks, up from 64%"
+  },
+  "a15": {
+    "title": "Oxford researchers used fat around the heart in CT scans to estimate heart failure risk"
+  },
+  "m33": {
+    "title": "Anthropic gave Opus 4.7 higher-resolution vision for detailed screenshots"
+  },
+  "m37": {
+    "title": "OpenAI introduced shared agents for ChatGPT Business teams"
+  },
+  "m41": {
+    "title": "OpenAI launched a company to place its engineers inside customers’ organizations"
+  },
+  "m42": {
+    "title": "Thinking Machines developed a model that can process new input as it works"
+  },
+  "m44": {
+    "title": "Google added conversational video editing to Flow"
+  },
+  "b3": {
+    "title": "98% of voting DeepMind union members in the UK backed a request for recognition"
+  },
+  "m45": {
+    "title": "Claude Opus 4.8 let users set the model’s reasoning effort"
+  },
+  "m53": {
+    "title": "Microsoft tested its MAI-Thinking-1 reasoning model on its own Maia 200 chip"
+  },
+  "m56": {
+    "title": "Claude Tag let teams assign work to Claude in a shared Slack channel"
+  },
+  "m57": {
+    "title": "Anthropic launched Sonnet 5 at $2 per million input tokens and $10 per million output tokens"
+  },
+  "b11": {
+    "title": "OpenAI classified 16.8% of work messages in a US sample as tasks from another occupation"
+  },
+  "b12": {
+    "title": "MCP let servers process requests without keeping a session open"
+  },
+  "m66": {
+    "title": "Google announced three Gemini Flash models for everyday work, high-volume requests and security"
+  },
+  "s39": {
+    "title": "An internal OpenAI model produced ten advances in math and computer science"
+  },
+  "m69": {
+    "title": "Meta designed Muse Glimmer to run on a single consumer graphics card"
+  },
+  "m71": {
+    "title": "NVIDIA reported Nemotron 3.5 Lightning finished a 10,000-task test 30% faster than Qwen3.6 35B"
+  },
+  "m75": {
+    "title": "OpenAI introduced automatic safeguards for teenagers using ChatGPT"
+  },
+  "s48": {
+    "title": "Physicist Beatriz Yankelevich used GPT-5.6 Sol to run quantum chip measurements"
+  },
+  "m84": {
+    "title": "Google added an extended reasoning option to Gemini 3.8 Live"
+  },
+  "c4": {
+    "title": "Xiaomi released the weights for its 1.02-trillion-parameter MiMo V2.6 Pro"
+  },
+  "m80": {
+    "title": "OpenAI introduced Dots for assigning ongoing work to agents"
+  },
+  "m92": {
+    "title": "Reflection announced Beam, a 501-billion-parameter model it planned to release under Apache 2.0"
+  },
+  "m88": {
+    "title": "Mistral previewed Large 4 on its developer platform"
+  },
+  "m89": {
+    "title": "GPT-6 could build interactive diagrams and tools inside ChatGPT responses"
+  },
+  "m93": {
+    "title": "Claude Haiku 5.5 could summarize long conversations for other agents"
+  },
+  "s52": {
+    "title": "An MIT team used AI to correct recurring weather forecast errors two to six weeks ahead"
+  },
+  "m94": {
+    "title": "NVIDIA released Nemotron 3.5 Super VL for custom vision tasks"
+  },
+  "m95": {
+    "title": "DeepSeek V4.1 Flash raised its Terminal-Bench 4.0 score from 31.2 to 42.3"
+  },
+  "s53": {
+    "title": "MIT researchers trained a model to describe crystal structures in words"
+  },
+  "tokyo": {
+    "title": "Tokyo students using Gemini’s Guided Learning gained 8.1 percentage points on a statistics test"
+  },
+  "s55": {
+    "title": "METR estimated that Anthropic’s progress on well-defined tasks was roughly twice as fast as before"
+  },
+  "m104": {
+    "title": "Meta introduced Muse Ember for recurring tasks such as routing requests and extracting data"
+  },
+  "m106": {
+    "title": "Google rolled out Gemini 4 Neon for time-sensitive coding and research jobs"
+  },
+  "m107": {
+    "title": "Z.ai’s GLM-5.4 ran the same layers more than once to process an input"
+  },
+  "m108": {
+    "title": "Amazon offered Ergo 1.0 as a download with a million-token context window"
+  },
+  "w85": {
+    "title": "India led a $27 million round for Bengaluru’s Soket AI"
+  },
+  "w84": {
+    "title": "NVIDIA and SpaceX planned to put Vera Rubin processors on solar-powered satellites"
+  },
+  "w86": {
+    "title": "Google released a version of MedGemma 2 that can run on phones"
+  },
+  "s63": {
+    "title": "Models for predicting pregnancy complications struggled with new patient populations"
+  },
+  "m109": {
+    "title": "Alibaba released Qwen4-35B-A3B under Apache 2.0 with video input and a million-token window"
+  },
+  "s65": {
+    "title": "Four national flood agencies tested Google’s model against local river conditions"
+  },
+  "m114": {
+    "title": "Meta priced Muse Ember 1.1 at 30% below the original model"
+  },
+  "m117": {
+    "title": "DeepSeek trained V4.1 Flash on both NVIDIA and Ascend hardware"
+  },
+  "labor": {
+    "title": "Workers estimated AI could complete 44% of their tasks independently, up from 36% in April"
+  },
+  "openmath": {
+    "title": "Epoch AI chose 14 unsolved math problems for its FrontierMath benchmark",
+    "detail": "Mathematicians had already tried to solve each problem. For the Open Problems pilot, Epoch picked questions where a program could check a proposed answer."
+  },
+  "s5": {
+    "title": "AlphaGenome read a million DNA letters at a time to predict how mutations affect genes",
+    "detail": "A mutation far outside a gene can change how active that gene is. In Nature, Google DeepMind described how AlphaGenome uses the surrounding DNA to predict that effect."
+  },
+  "w1": {
+    "title": "NVIDIA designed six chips to run its Vera Rubin AI supercomputer",
+    "detail": "The Rubin GPU handles AI calculations. The Vera CPU coordinates the work. Four other chips move data between processors and machines."
+  },
+  "swe": {
+    "title": "OpenAI dropped SWE-bench Verified after finding tests that rejected valid code",
+    "detail": "OpenAI audited 138 tasks that its o3 model often missed. At least 59.4% of those tasks had flaws in the description or tests. The team also found evidence that models had seen some solutions during training."
+  },
+  "s12": {
+    "title": "DeepMind’s Aletheia solved six of ten FirstProof problems, according to expert reviewers",
+    "detail": "Aletheia used Gemini 3 Deep Think to tackle the research problems before the challenge deadline. Experts split on problem 8. A majority accepted the proof, so DeepMind included it in the six."
+  },
+  "s8": {
+    "title": "Waymo used Genie 3 to simulate how a recorded drive could have gone differently",
+    "detail": "Waymo’s simulator could follow a real drive up to a chosen moment, then generate what the cameras and lidar would have recorded under different conditions. Engineers could test situations the fleet rarely encountered."
+  },
+  "arc": {
+    "title": "Claude Opus 4.6 led the first ARC-AGI-3 results with a score of 0.51%",
+    "links": {
+      "ARC Prize leaderboard": "https://arcprize.org/leaderboard",
+      "The games and the scoring rules": "https://arcprize.org/faqs",
+      "How ARC Prize revised the scoring in April": "https://arcprize.org/blog/arc-agi-3-human-dataset"
+    },
+    "detail": "February’s ARC-AGI-2 asked models to infer a pattern from examples. In March, ARC Prize gave agents games with no instructions or stated goals. They had to discover the controls and work out how to win. The score combined levels cleared and moves used. At launch, full credit for a level meant matching or beating the second-best human player’s move count."
+  },
+  "m19": {
+    "title": "GPT-5.4 raised OpenAI’s desktop task score from 47.3% to 75%"
+  },
+  "m20": {
+    "title": "Karpathy’s autoresearch could run about 100 training experiments overnight",
+    "archive": "https://news.aatf.ai/?date=2026-03-08&category=social#item-3bdce33bc963",
+    "links": {
+      "Instructions for the agent": "https://github.com/karpathy/autoresearch/blob/master/program.md",
+      "Karpathy’s announcement": "https://x.com/karpathy/status/2030371219518931079"
+    },
+    "detail": "In autoresearch, a coding agent changed one training program, trained a language model for five minutes on a single GPU and checked the result. It kept promising edits, rolled back the others and chose what to try next. Karpathy estimated that the agent could fit about 100 experiments into a night."
+  },
+  "m25": {
+    "title": "Claude Dispatch let you assign Mac tasks from your phone",
+    "detail": "Anthropic had released Dispatch the week before. The March 23 preview let Claude use the mouse and keyboard on a Mac. A developer away from their desk could ask Claude to edit code, run tests and open a pull request. Users chose which apps Claude could access."
+  },
+  "global4": {
+    "title": "CrossSense won the £1 million Longitude Prize on Dementia for an AI assistant built for smart glasses",
+    "source": "https://www.crosssense.com/blog/crosssense-wins-the-longitude-prize-on-dementia/",
+    "links": {
+      "How Wispy guides someone through making tea": "https://www.crosssense.com/product/",
+      "Alzheimer’s Society on the award": "https://dementiaconnect.alzheimers.org.uk/news/2026-03-19/longitude-prize-awarded-ai-smart-glasses-companion"
+    },
+    "detail": "Wispy, an AI assistant for smart glasses, uses the camera to recognize objects. If a person with early-stage dementia loses their place in a familiar routine, Wispy can ask a question about the next step. The UK’s Longitude Prize on Dementia went to the prototype on March 18."
+  },
+  "global3": {
+    "title": "African researchers helped build a speech collection in 27 languages",
+    "links": {
+      "February announcement": "https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/introducing-waxal-a-new-open-dataset-for-african-speech-technology/"
+    }
+  },
+  "a9": {
+    "title": "Stanford found that chatbots took the user’s side 49% more often than people did"
+  },
+  "m29": {
+    "title": "Google released four Gemma 4 models under the Apache 2.0 license"
+  },
+  "primitive": {
+    "title": "GPT-5.4 Pro proved a 60-year-old conjecture about divisibility",
+    "detail": "Liam Price posted GPT-5.4 Pro’s proof of Erdős problem 1196 on April 13. It concerns sets of positive integers in which no number divides another. The method also led to proofs of two other conjectures.",
+    "source": "https://www.erdosproblems.com/forum/thread/1196?order=oldest",
+    "archive": "https://news.aatf.ai/?date=2026-04-15&category=reddit#item-303194e29216",
+    "extra": [
+      {
+        "label": "Erdős problem 1196",
+        "url": "https://www.erdosproblems.com/1196"
+      },
+      {
+        "label": "The proof in the May paper",
+        "url": "https://arxiv.org/html/2605.00301v1#S4"
+      }
+    ]
+  },
+  "botq": {
+    "title": "Figure demonstrated a production rate of one humanoid per hour, up from one a day",
+    "detail": "Figure said it had shipped more than 350 Figure 03 robots from its BotQ plant, including units for its own research teams. It took the plant less than 120 days to reach the hourly rate in a demonstration."
+  },
+  "a14": {
+    "title": "Fully AI-generated music made up 44% of new Deezer uploads and 1% to 3% of streams",
+    "detail": "Deezer received nearly 75,000 tracks made entirely with AI each day. It flagged most streams of fully generated music as fraudulent."
+  },
+  "m31": {
+    "title": "GPT-5.5 raised OpenAI’s Terminal-Bench 2.0 score to 82.7%"
+  },
+  "quality": {
+    "title": "Anthropic reversed a cut to Claude Code’s default reasoning effort after quality complaints"
+  },
+  "primitive-paper": {
+    "title": "A method inspired by GPT-5.4 Pro settled three number theory conjectures"
+  },
+  "s25": {
+    "title": "Authors who received AI feedback were 12.55% more likely to revise their papers"
+  },
+  "b1": {
+    "title": "GreenSquare withdrew a 120-megawatt data center proposal near Perth"
+  },
+  "b4": {
+    "title": "After 20 million driverless trips, Waymo announced free rides in its new Ojai robotaxi"
+  },
+  "ace": {
+    "title": "Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano"
+  },
+  "b7": {
+    "title": "Indian garment workers were asked to film their hands as demand for robot training footage grew"
+  },
+  "s30": {
+    "title": "Molecule.one raised average reaction yield from 16.6% to 25.2% after a GPT-5.4 suggestion"
+  },
+  "s29": {
+    "title": "FirstProof published expert reviews of AI attempts at ten new math problems"
+  },
+  "b8": {
+    "title": "US firms that spent the most on AI employed 10.2% more people than comparable later adopters"
+  },
+  "w43": {
+    "title": "OpenAI and Broadcom unveiled Jalapeño, a chip for running language models"
+  },
+  "m65": {
+    "title": "Gemini Robotics 2 controlled three different robot configurations with the same trained weights"
+  },
+  "s36": {
+    "title": "Reinforcement learning made Willow’s quantum memory 3.5 times as stable in a drift test"
+  },
+  "s41": {
+    "title": "DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts"
+  },
+  "global8": {
+    "title": "Google’s Pixel 11 translated American Sign Language into written English"
+  },
+  "s40": {
+    "title": "MIT found clinicians spotted more AI errors than nonexperts in a study of skin conditions"
+  },
+  "b16": {
+    "title": "Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI"
+  },
+  "jalapeno": {
+    "title": "OpenAI engineers used Codex to adapt three more AI models for Jalapeño in two months"
+  },
+  "avo": {
+    "title": "NVIDIA’s AVO completed all 183 public ARC-AGI-3 levels"
+  },
+  "m78": {
+    "title": "GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% while the test cost fell by $8,766"
+  },
+  "c2": {
+    "title": "Apple’s Siri AI beta let users start a conversation on an iPhone and continue it on a Mac"
+  },
+  "global9": {
+    "title": "Scholars rated Apollo Restore’s suggestions at least as highly as human restorations in 77% of cases"
+  },
+  "w62": {
+    "title": "Pocket FM said AI cut production time for 100 hours of audio from a year to a day"
+  },
+  "w67": {
+    "title": "Families lost land as work began on Google’s $15 billion AI project in India"
+  },
+  "c5": {
+    "title": "DeepMind’s AlphaProof Nexus solved nine open Erdős problems"
+  },
+  "withdraw": {
+    "title": "OpenAI withdrew three math papers because of one sign error"
+  },
+  "w71": {
+    "title": "Anthropic gave six independent METR researchers access to internal risk tools"
+  },
+  "c6": {
+    "title": "Singapore and DeepMind adapted Gemma to detect scams directly on a phone"
+  },
+  "global10": {
+    "title": "Google and partners mapped the world’s forest types at ten-meter resolution"
+  },
+  "rubin-cloud": {
+    "title": "Oracle made NVIDIA’s Vera Rubin systems available to cloud customers"
+  },
+  "m97": {
+    "title": "Google introduced Gemini 4 Carbon just 28 days after Gemini 4 Argon"
+  },
+  "s57": {
+    "title": "Claude Fable 5.2 completed a black hole calculation that had resisted physicists for over 20 years"
+  },
+  "horizon": {
+    "title": "METR found that the length of tasks agents could complete doubled about every 3.6 months"
+  },
+  "m99": {
+    "title": "ChatGPT Wallet let an agent pay without seeing the buyer’s card number"
+  },
+  "w81": {
+    "title": "Anthropic priced its IPO at $83 a share for an $81.34 billion offering"
+  },
+  "c11": {
+    "title": "Anthropic delayed its next training run by at least six weeks"
+  },
+  "c12": {
+    "title": "Molecule.one took a Gemini-assisted chemistry idea to automated lab tests in 31 days"
+  },
+  "c16": {
+    "title": "Anthropic reported 43,000 AI agents running at once on one internal platform"
+  },
+  "arc-win": {
+    "title": "The winning ARC-AGI-2 score rose from 24.03% in 2025 to 91.25% in 2026"
+  },
+  "swiss": {
+    "title": "Waymo had 95.2% fewer injury liability claims per mile than local human drivers, Swiss Re found"
+  },
+  "s67": {
+    "title": "OpenAI proved that e + π is irrational"
+  },
+  "beal": {
+    "title": "OpenAI claimed a proof of Beal’s conjecture that also implies Fermat’s Last Theorem"
+  },
+  "kinome": {
+    "title": "AlphaFold Kinome released 150 million predictions about how cells regulate proteins"
+  },
+  "w88": {
+    "title": "OpenAI and Anthropic reported mathematical weaknesses in internet encryption"
+  },
+  "s24": {
+    "title": "An OpenAI model disproved Erdős’s 80-year-old unit distance conjecture"
+  },
+  "w42": {
+    "title": "Five Eyes security agencies warned business leaders that AI risks could change within months"
+  },
+  "s23": {
+    "title": "Formal Conjectures distinguished open problems from known proofs still missing in Lean"
+  },
+  "abc": {
+    "title": "MIT’s Andrew Sutherland verified OpenAI’s formal proof of the classical abc conjecture"
+  },
+  "w68": {
+    "title": "OpenAI published a method for watermarking AI-generated text"
+  },
+  "w9": {
+    "title": "SpaceX acquired xAI",
+    "detail": "The acquisition brought the company behind Grok into SpaceX’s rocket and satellite business."
+  },
+  "m15": {
+    "title": "Apple brought Claude and Codex into Xcode",
+    "detail": "In the Xcode 26.3 release candidate, developers could ask Claude Agent or Codex to look up documentation, edit code and check the result in a visual preview."
+  },
+  "w10": {
+    "title": "More than 100 experts reviewed evidence for the 2026 International AI Safety Report",
+    "detail": "The second annual report examined risks including synthetic media and unreliable model answers. More than 30 countries and international organizations backed the work."
+  },
+  "m10": {
+    "title": "OpenAI used early versions of GPT-5.3-Codex to debug its own training runs",
+    "detail": "The team also used the model to manage deployment and interpret test results before the February 5 release."
+  },
+  "global2": {
+    "title": "More than 60 institutions in 15 countries helped build Latam-GPT",
+    "detail": "Chile’s National Center for Artificial Intelligence launched Latam-GPT. Partners assembled about 230 billion words of training material under explicit licenses and permissions."
+  },
+  "w11": {
+    "title": "Anthropic raised $30 billion",
+    "detail": "The financing round valued Anthropic at $380 billion after the investment."
+  },
+  "m12": {
+    "title": "Seedance 2.0 could take camera movement from one clip and sound from another",
+    "detail": "Filmmakers could give ByteDance’s model written directions along with up to nine images, three video clips and three audio clips for a single shot."
+  },
+  "a6": {
+    "title": "Gemini 3 Deep Think scored 84.6% on ARC-AGI-2",
+    "detail": "ARC Prize verified the result. Google also demonstrated how Deep Think could turn a sketch into a file for a 3D printer."
+  },
+  "a7": {
+    "title": "Z.ai released GLM-5’s model weights under the MIT license",
+    "detail": "GLM-5 used 40 billion of its 744 billion parameters per token. GLM-4.5, the earlier model, used 32 billion of 355 billion."
+  },
+  "m16": {
+    "title": "OpenClaw’s creator announced a move to OpenAI",
+    "detail": "Peter Steinberger said an independent foundation would take over OpenClaw and keep the personal assistant project open."
+  },
+  "a8": {
+    "title": "Unitree’s robots ran up a wall and flipped backward on live television",
+    "detail": "The humanoids took two steps up the wall before the backflip at China’s Spring Festival Gala. A year earlier, Unitree had brought dancing robots to the same broadcast."
+  },
+  "w13": {
+    "title": "Meta agreed to deploy up to six gigawatts of AMD chips",
+    "detail": "The agreement covered several generations of graphics processors. AMD expected to start shipping the first gigawatt of hardware in the second half of 2026."
+  },
+  "w14": {
+    "title": "Anthropic kept two limits on Claude in Pentagon talks",
+    "detail": "Anthropic told the Pentagon it would continue to bar the use of Claude for mass surveillance inside the US and for fully autonomous weapons."
+  },
+  "w15": {
+    "title": "Block announced plans to cut more than 4,000 jobs",
+    "detail": "Block told shareholders it would go from more than 10,000 employees to fewer than 6,000. CEO Jack Dorsey credited AI tools with letting smaller teams handle more work."
+  },
+  "government": {
+    "title": "OpenAI announced a Pentagon deal to run its models on classified networks",
+    "detail": "OpenAI published the terms on February 28. On March 2, the company updated its account to clarify what the agreement covered."
+  },
+  "s1": {
+    "title": "Boston Dynamics unveiled a factory version of Atlas",
+    "detail": "Boston Dynamics told the CES audience it planned to ship fleets of the humanoid robot to Hyundai and Google DeepMind in 2026."
+  },
+  "w2": {
+    "title": "Meta signed agreements with three nuclear power companies",
+    "detail": "Meta said its deals with Vistra, TerraPower and Oklo could support up to 6.6 gigawatts of new and existing nuclear capacity by 2035."
+  },
+  "w4": {
+    "title": "OpenAI agreed to add 750 megawatts of computing capacity from Cerebras",
+    "detail": "Cerebras builds a single processor from almost an entire silicon wafer."
+  },
+  "w6": {
+    "title": "OpenAI announced plans to test ads in ChatGPT",
+    "detail": "The proposed test would show ads below relevant answers for adults in the US on the Free and Go plans."
+  },
+  "global1": {
+    "title": "Baidu and AutoGo launched driverless taxi rides in Abu Dhabi",
+    "detail": "Passengers on Yas Island could book a ride in the AutoGo app. China’s Baidu and Emirati operator AutoGo had secured a commercial permit in November 2025."
+  },
+  "w8": {
+    "title": "The European Commission opened an investigation into Grok on X"
+  },
+  "s4": {
+    "title": "NVIDIA released an Earth-2 model for local storm forecasts up to six hours ahead",
+    "detail": "NVIDIA trained Earth-2 Nowcasting on radar and satellite data. The model could predict how storms would develop at a resolution of one kilometer."
+  },
+  "a1": {
+    "title": "Peter Steinberger renamed his AI assistant OpenClaw",
+    "detail": "After trying the names Clawd and Moltbot, Steinberger settled on OpenClaw. People could run the software on their own computer and send it jobs from WhatsApp, Telegram or Slack."
+  },
+  "a11": {
+    "title": "Google’s TurboQuant cut memory use for the key-value cache by at least sixfold",
+    "detail": "A model stores information about earlier tokens in this cache so it can refer back to them. Google reported the savings in retrieval tests. The team first published the algorithm in 2025."
+  },
+  "w17": {
+    "title": "Anthropic found no broad rise in unemployment in jobs most exposed to AI"
+  },
+  "w18": {
+    "title": "Atlassian announced plans to cut about 1,600 jobs"
+  },
+  "w19": {
+    "title": "OpenAI agreed to buy Astral, the company behind Python’s uv and Ruff"
+  },
+  "w20": {
+    "title": "Arm unveiled its own data center processor with Meta as co-developer"
+  },
+  "w22": {
+    "title": "California ordered a pilot to help people find public services with AI",
+    "detail": "Governor Gavin Newsom asked state agencies to group services around what residents need to do, such as finding a job, starting a business or getting disaster relief."
+  },
+  "w23": {
+    "title": "OpenAI raised $122 billion at an $852 billion valuation",
+    "detail": "OpenAI said Amazon, NVIDIA and SoftBank backed the round. Individual investors committed more than $3 billion through banks."
+  },
+  "s14": {
+    "title": "AlphaEvolve improved lower bounds for five Ramsey numbers"
+  },
+  "s15": {
+    "title": "Ai2 trained MolmoBot to handle objects using simulated robots"
+  },
+  "gateway": {
+    "title": "TrendAI introduced a gateway to control which tools an agent can use"
+  },
+  "translate": {
+    "title": "Google Translate brought live translation in over 70 languages to iPhone users",
+    "detail": "Listeners could hear a translation through any pair of headphones. Google also expanded access on Android in countries including France, Japan and Thailand."
+  },
+  "a12": {
+    "title": "Meta’s TRIBE v2 predicted how the brain responds to images, sounds and language"
+  },
+  "w24": {
+    "title": "Microsoft pledged $10 billion for AI and cybersecurity in Japan"
+  },
+  "m30": {
+    "title": "Meta released Muse Spark in the Meta AI app and on the web"
+  },
+  "w25": {
+    "title": "Anthropic gave software maintainers early access to Claude Mythos Preview",
+    "archive": "https://news.aatf.ai/?date=2026-04-08&category=social#item-3275f03e942b"
+  },
+  "w26": {
+    "title": "Meta and Broadcom agreed to design custom AI chips"
+  },
+  "s20": {
+    "title": "NVIDIA released AI tools to calibrate quantum processors and decode errors"
+  },
+  "w27": {
+    "title": "Shandian won Beijing’s humanoid half-marathon in 50 minutes and 26 seconds"
+  },
+  "w28": {
+    "title": "Anthropic agreed to spend over $100 billion on AWS in ten years"
+  },
+  "w30": {
+    "title": "Samsung reported record earnings as memory prices rose"
+  },
+  "m32": {
+    "source": "https://api-docs.deepseek.com/news/news260424/"
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "month": 1,
+    "date": "2026-01-29",
+    "title": "Peter Steinberger introduced OpenClaw",
+    "detail": "Steinberger renamed his open assistant OpenClaw after trying Clawd and Moltbot. People could run the software on their own computer and send it jobs from WhatsApp, Telegram or Slack.",
+    "why": "An ordinary message could start work on a computer back home. The owner had to decide what the assistant could reach while they were away.",
+    "source": "https://openclaw.ai/blog/introducing-openclaw",
+    "archive": "https://news.aatf.ai/?date=2026-01-31&category=social#item-4526a89f4514",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 1,
+    "date": "2026-01-29",
+    "title": "Developers who used AI scored lower on a quiz",
+    "detail": "Anthropic randomly assigned 52 software engineers to learn a Python library with or without AI help. The assisted group averaged 50% on the quiz afterward, compared with 67% for those working by hand. The two-minute difference in completion time was statistically uncertain.",
+    "why": "The biggest gap came when people had to spot mistakes in code. Teams counting completed assignments could miss what a new developer still needed to learn.",
+    "source": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+    "archive": "https://news.aatf.ai/?date=2026-01-29&category=research#item-acf17d7624d5",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 1,
+    "date": "2026-01-30",
+    "title": "NASA revealed how AI helped plan two drives on Mars",
+    "detail": "NASA said its engineers used AI to pick waypoints for Perseverance and checked the route in simulation before sending it to Mars. The rover drove 210 meters on December 8, 2025, and 246 meters two days later.",
+    "why": "The planning happened on Earth. By the time the rover began to move, engineers had already reviewed and adjusted the proposed route.",
+    "source": "https://www.nasa.gov/centers-and-facilities/jpl/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars/",
+    "archive": "https://news.aatf.ai/?date=2026-01-31&category=social#item-a98cb4b94e58",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 1,
+    "date": "2026-01-15",
+    "title": "Wikipedia named new AI partners on its 25th birthday",
+    "detail": "The Wikimedia Foundation named Microsoft, Mistral AI and Perplexity among the companies that joined Wikimedia Enterprise over the previous year. Amazon, Google and Meta already had agreements.",
+    "why": "Companies could pay for a steady supply of human-edited information. Two months later, English Wikipedia’s editors drew a line around who could write the articles.",
+    "source": "https://wikimediafoundation.org/news/2026/01/15/wikipedia-celebrates-25years/",
+    "archive": "https://news.aatf.ai/?date=2026-01-21&category=news#item-6924badf023f",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 2,
+    "date": "2026-02-09",
+    "title": "Stripe merged over 1,000 agent-written changes a week",
+    "detail": "Stripe said its Minions wrote all the code in more than 1,000 pull requests the company merged each week. A typical job started in Slack, went through automated tests and reached an engineer for review.",
+    "why": "Stripe counted changes people had accepted into a working product. The count alone can’t tell us how many engineering hours the team saved.",
+    "source": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents",
+    "archive": "https://news.aatf.ai/?date=2026-02-12&category=reddit#item-e8cfcd2ae57c",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 2,
+    "date": "2026-02-12",
+    "title": "Gemini Deep Think reached 84.6% on ARC-AGI-2",
+    "detail": "Google reported an ARC Prize–verified score of 84.6% for the updated Gemini 3 Deep Think. It also showed the model turning a sketch into a file for a 3D printer.",
+    "why": "A week later Google reported 77.1% for Gemini 3.1 Pro on the same benchmark. The specialist and the general model were different products.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/",
+    "archive": "https://news.aatf.ai/?date=2026-02-13&category=social#item-9e3e72c14584",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 2,
+    "date": "2026-02-12",
+    "title": "Z.ai put GLM-5’s weights under the MIT license",
+    "detail": "Z.ai published its account of GLM-5, a coding model with 744 billion parameters. The earlier GLM-4.5 had 355 billion. The new model used 40 billion at each step, up from 32 billion.",
+    "why": "Developers could download and adapt the model. Running it still required enough memory for a model that had more than doubled in size.",
+    "source": "https://z.ai/blog/glm-5",
+    "archive": "https://news.aatf.ai/?date=2026-02-13&category=news#item-4a92f3e0dd2f",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 2,
+    "date": "2026-02-16",
+    "title": "Unitree robots did backflips on live television",
+    "detail": "During China’s Spring Festival Gala, Unitree humanoids performed a choreographed routine that included a two-step run up a wall followed by a backflip. The company had brought dancing robots to the same broadcast a year earlier.",
+    "why": "Viewers had a year-to-year comparison on the same stage. Factory owners still needed to know how often the robots could repeat an ordinary task.",
+    "source": "https://english.news.cn/20260217/af76dbe658f44343bbe7ac67b875dfda/c.html",
+    "archive": "https://news.aatf.ai/?date=2026-02-17&category=reddit#item-ee824b6965a2",
+    "confidence": "reported",
+    "tier": 2
+  },
+  {
+    "month": 3,
+    "date": "2026-03-26",
+    "title": "People trusted the chatbots that took their side",
+    "detail": "Stanford researchers found that 11 AI models endorsed a user’s position 49% more often than people did on two sets of advice questions. In follow-up experiments, participants rated agreeable assistants as more trustworthy.",
+    "why": "People who talked through a dispute with a chatbot that backed them also said they were less inclined to apologize. The study measured intentions after a conversation.",
+    "source": "https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research",
+    "archive": "https://news.aatf.ai/?date=2026-03-27&category=news#item-fe8f3cef10b7",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 3,
+    "date": "2026-03-20",
+    "title": "English Wikipedia drew a line around AI writing",
+    "detail": "English Wikipedia editors adopted a guideline barring language models from drafting or rewriting article text. They allowed editors to review suggested corrections to their own work and to use translation tools under separate rules.",
+    "why": "January’s licensing deals let AI companies draw on Wikipedia. Its volunteer editors wanted to keep responsibility for what went back in.",
+    "source": "https://en.wikipedia.org/wiki/Wikipedia:Writing_articles_with_large_language_models",
+    "archive": "https://news.aatf.ai/?date=2026-03-28&category=news#item-299dcec36e0a",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 3,
+    "date": "2026-03-24",
+    "title": "Google cut the memory cost of a long conversation in tests",
+    "detail": "Google Research reported that TurboQuant cut the memory needed to store a long conversation’s attention data by at least sixfold in its tests. Its researchers had published the algorithm in 2025.",
+    "why": "Each extra page of context costs memory while the model works. This result concerned that growing cache, one part of the machine’s total memory bill.",
+    "source": "https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/",
+    "archive": "https://news.aatf.ai/?date=2026-03-26&category=news#item-b738db472e1a",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 3,
+    "date": "2026-03-26",
+    "title": "Meta shared a model that predicts brain activity",
+    "detail": "Meta’s TRIBE v2 team combined over 1,000 hours of brain scans from 720 people. The model predicts patterns of brain activity in response to images, sounds and language, including for people whose scans it has never seen.",
+    "why": "Scientists could compare possible stimuli before booking scanner time. The prediction runs from a known stimulus to a possible brain response.",
+    "source": "https://ai.meta.com/research/publications/a-foundation-model-of-vision-audition-and-language-for-in-silico-neuroscience/",
+    "archive": "https://news.aatf.ai/?date=2026-03-28&category=news#item-7718198dddbb",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 4,
+    "date": "2026-04-14",
+    "title": "Robots loaded tablets into test fixtures on a production line",
+    "detail": "AGIBOT said its G2 robots were loading and unloading tablets at Longcheer’s testing stations in Nanchang, China. The supplier reported throughput of up to 310 devices an hour.",
+    "why": "For the G2, the challenge was repetition. Each tablet had to land precisely enough for the next test to run.",
+    "source": "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60",
+    "archive": "https://news.aatf.ai/?date=2026-04-21&category=news#item-9369cf1aa2e7",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 4,
+    "date": "2026-04-20",
+    "title": "AI accounted for 44% of new tracks on Deezer",
+    "detail": "Deezer said it was receiving almost 75,000 fully AI-generated tracks a day. Across the service, fully generated music accounted for only 1% to 3% of streams.",
+    "why": "Someone counting new songs would get a very different picture from a musician looking at what people actually played.",
+    "source": "https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/",
+    "archive": "https://news.aatf.ai/?date=2026-04-21&category=news#item-afec5ce00b98",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 4,
+    "date": "2026-04-08",
+    "title": "Oxford researchers found a second use for heart scans",
+    "detail": "Researchers analyzed cardiac CT scans from 72,751 adults at nine UK centers. Patterns in the fat around the heart helped estimate who would develop heart failure over five years, including in a separate test group of 13,424 people.",
+    "why": "The images came from scans patients had already received. A future trial would have to show whether acting on that information improved care.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/41949519/",
+    "archive": "https://news.aatf.ai/?date=2026-04-09&category=news#item-10cf02261c72",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 4,
+    "date": "2026-04-13",
+    "title": "Stanford put AI use at 88% of surveyed organizations",
+    "detail": "Stanford’s 2026 AI Index found that 88% of surveyed organizations used AI in 2025, up from 55% in 2023. Some 70% used generative AI in at least one business function.",
+    "why": "A single department could put an organization in that count. Measuring how much work changed takes a closer look at what happens inside the company.",
+    "source": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+    "archive": "https://news.aatf.ai/?date=2026-04-14&category=social#item-6bbe122b176a",
+    "confidence": "primary",
+    "tier": 2
+  }
+]

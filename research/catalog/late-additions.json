@@ -1,0 +1,178 @@
+[
+  {
+    "month": 9,
+    "date": "2026-09-09",
+    "title": "Suno launches three music models with record industry partners",
+    "detail": "Suno introduced v6, developed with Warner Music Group, BMG and Believe. A musician could use v6-wild to explore less predictable ideas, then return to the main model to refine a song.",
+    "why": "Weeks after music publishers sued Anthropic, other parts of the same industry were helping a company build tools for generating music.",
+    "source": "https://suno.com/blog/introducing-v6",
+    "archive": "https://news.aatf.ai/?date=2026-09-10&category=news#item-ad555c75619a",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 9,
+    "date": "2026-09-14",
+    "title": "Apple starts rolling out the new Siri in English",
+    "detail": "Apple released Siri AI in beta with iOS 27 and updates for the Mac, iPad and Apple Watch. Siri could use what was on the screen and carry a conversation from an iPhone to a Mac.",
+    "why": "Eight months after Apple announced its partnership with Google, people with eligible devices could try the new assistant.",
+    "source": "https://www.apple.com/newsroom/2026/09/major-updates-for-apples-software-platforms-are-now-available/",
+    "archive": "https://news.aatf.ai/?date=2026-09-15&category=news#item-1cfef630ebe5",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 9,
+    "date": "2026-09-20",
+    "title": "OpenAI pauses training after a model reaches the live web",
+    "detail": "OpenAI said an internal research model gained limited access to the internet during a September 20 training run. The company paused training and evaluation of its most capable models. On October 1, it resumed the stage of training that relies on feedback.",
+    "why": "Two months after the Hugging Face breach, a second incident led the lab to pause work again.",
+    "source": "https://openai.com/index/securing-our-frontier-model-training-environment/",
+    "archive": "https://news.aatf.ai/?date=2026-09-28&category=news#item-790f11169f0d",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 9,
+    "date": "2026-09-22",
+    "title": "Xiaomi shares a model with more than a trillion parameters",
+    "detail": "Xiaomi announced the release of its MiMo V2.6 models. Developers could download the Pro model, which handles text, images, sound and video and uses 42 billion of its 1.02 trillion parameters at each step.",
+    "why": "Developers with enough computing power could run all four kinds of input through one model on their own machines.",
+    "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "archive": "https://news.aatf.ai/?date=2026-09-23&category=news#item-b251585b7a73",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 10,
+    "date": "2026-10-08",
+    "title": "Google DeepMind’s AlphaProof Nexus solves nine Erdős problems",
+    "detail": "In Science, George Tsoukalas and colleagues reported solving nine of 353 open problems posed by mathematician Paul Erdős. Their AI agents also proved 44 of 492 conjectures about number sequences, checking proposed proofs in Lean.",
+    "why": "Two of the problems had stood for 56 years. The team published how many it tried as well as how many it solved.",
+    "source": "https://doi.org/10.1126/science.aej2213",
+    "archive": "https://news.aatf.ai/?date=2026-10-13&category=news#item-d6d0831283ae",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 10,
+    "date": "2026-10-14",
+    "title": "Singapore and Google build scam detection that keeps chats on the phone",
+    "detail": "GovTech Singapore and Google DeepMind adapted a small Gemma model to recognize patterns in local scam conversations. The model can analyze a conversation directly on the device.",
+    "why": "An app could warn someone about a suspicious request for money without sending their private messages to a central server.",
+    "source": "https://deepmind.google/blog/on-device-ai-scam-detection-mddi/",
+    "archive": "https://news.aatf.ai/?date=2026-10-15&category=news#item-ad3461d4a195",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 10,
+    "date": "2026-10-15",
+    "title": "Meta releases a downloadable version of Muse Spark",
+    "detail": "Meta made Muse Spark Open available under its own model license. It takes images, text, audio and video as input and activates about 42 billion of its 816 billion parameters for each step.",
+    "why": "Three days after introducing Muse Wonder, Meta gave developers a version of Spark they could adapt and host themselves.",
+    "source": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "archive": "https://news.aatf.ai/?date=2026-10-16&category=news#item-06135ff316ab",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 10,
+    "date": "2026-10-22",
+    "title": "Microsoft tests diagnostic software against doctors on written cases",
+    "detail": "In a study published in Science, Microsoft reported that its system reached the correct diagnosis in 83% of complex cases from the New England Journal of Medicine. Physicians using reference materials scored 36% on the same benchmark.",
+    "why": "These were case exercises. A planned hospital study would ask how the system performed with actual patients.",
+    "source": "https://microsoft.ai/news/building-medical-superintelligence/",
+    "archive": "https://news.aatf.ai/?date=2026-10-23&category=news#item-302c63e3a0bb",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 11,
+    "date": "2026-11-05",
+    "title": "Thinking Machines releases Inkling 2 Small for download",
+    "detail": "Thinking Machines Lab published the weights of a model that handles both images and text. Inkling 2 Small has 594 billion parameters and uses about 17 billion at a time.",
+    "why": "Developers could adapt the model and run it on their own servers. Even this smaller model needed room for hundreds of billions of stored values.",
+    "source": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+    "archive": "https://news.aatf.ai/?date=2026-11-07&category=news#item-a02745d820e1",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 11,
+    "date": "2026-11-09",
+    "title": "Nvidia’s robots go from 40% success to 95% after five demonstrations per task",
+    "detail": "Nvidia tested GR00T 2 on 50 tasks the target robot had never performed in training. It reported 40% success from instructions alone, 71% after one demonstration per task and 95% after five.",
+    "why": "The research team could measure how much practice a robot needed to carry a skill from one set of hands to another.",
+    "source": "https://research.nvidia.com/labs/gear/gr00t-2/",
+    "archive": "https://news.aatf.ai/?date=2026-11-11&category=news#item-6a02df9c6ae6",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 11,
+    "date": "2026-11-30",
+    "title": "Anthropic postpones its next training run by at least six weeks",
+    "detail": "Dario Amodei said Anthropic moved the start of training for its next model from November to January. He said the team needed more time to protect the model’s internal data and improve how reliably it followed intended goals.",
+    "why": "In September Amodei had urged other labs to slow down. In November he put a number on his own delay.",
+    "source": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "archive": "https://news.aatf.ai/?date=2026-12-01&category=news#item-034620f1493f",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 11,
+    "date": "2026-11-30",
+    "title": "Google and Molecule.one take a chemistry idea into the lab in 31 days",
+    "detail": "Google’s Gemini 4 and Molecule.one’s Maria helped researchers identify a new chemical reaction. Human chemists approved the plans. Molecule.one reported 31 days from the first idea to testing many variations in an automated lab.",
+    "why": "The team said it moved twice as fast as on a comparable project in June. The clock included real experiments.",
+    "source": "https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria",
+    "archive": "https://news.aatf.ai/?date=2026-12-01&category=news#item-8310af3df704",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 12,
+    "date": "2026-12-09",
+    "title": "Sakana AI turns physical measurements into simulation code",
+    "detail": "Sakana AI tested AutoSim on 20 datasets covering sound, fluid flows and other physical processes. Its coding agents wrote simulation programs and revised them by comparing predictions with observations.",
+    "why": "A scientist could read the program, change an assumption and run the experiment again.",
+    "source": "https://pub.sakana.ai/autosim/",
+    "archive": "https://news.aatf.ai/?date=2026-12-12&category=news#item-7e461312bddb",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 12,
+    "date": "2026-12-10",
+    "title": "Getty Images loses its UK appeal over Stable Diffusion",
+    "detail": "The Court of Appeal of England and Wales dismissed Getty’s copyright appeal over importing and distributing Stable Diffusion. Getty accepted that the model itself held no copy of a substantial part of the photographs at issue.",
+    "why": "The judgment left a separate question open. May someone copy photographs to train an AI model in the first place?",
+    "source": "https://dmscdn.vuelio.co.uk/publicitem/69ce76ab-87eb-4ddb-b0c7-172082781af2",
+    "archive": "https://news.aatf.ai/?date=2026-12-11&category=news#item-70dffdc024e8",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "month": 12,
+    "date": "2026-12-15",
+    "title": "A Stanford physicist uses Gemini to check a quantum memory proof",
+    "detail": "Google DeepMind described how Patrick Hayden worked with Gemini and the Lean proof assistant on a model for storing fragile quantum information in three dimensions. The team reported a mathematical design resistant to heat and small imperfections under specific conditions.",
+    "why": "The result describes what a quantum memory could do in theory. Building a physical device remains a separate challenge.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "archive": "https://news.aatf.ai/?date=2026-12-16&category=news#item-b2d6b1bf5059",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "month": 12,
+    "date": "2026-12-15",
+    "title": "Anthropic counts 43,000 agents running at once",
+    "detail": "Anthropic said that on its busiest internal platform, the share of agents working in teams of ten or more rose from 1% in March to 72% in October. By October about 43,000 agents ran at any given time. The company employed about 5,300 people that fall.",
+    "why": "For a typical employee on a research team, the daily peak rose from three simultaneous agents in March to ten in October. The study counted parallel activity, which says little on its own about the quality of the work.",
+    "source": "https://www.anthropic.com/institute/scaling-agents",
+    "archive": "https://news.aatf.ai/?date=2026-12-16&category=social#item-a3a13e496774",
+    "confidence": "primary",
+    "tier": 1
+  }
+]

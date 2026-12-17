@@ -1,0 +1,184 @@
+"""Compile the AATF editorial record using only local, public material."""
+from __future__ import annotations
+import calendar
+import csv
+import datetime as dt
+import io
+import json
+import re
+import sqlite3
+import unicodedata
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / 'research'
+ARCHIVE = ROOT / 'working' / 'research' / '2026.sqlite'
+NAMES = list(calendar.month_name)
+LABELS = list(calendar.month_abbr)
+LAST = dt.date(2026, 12, 15)
+OPENING, CLOSING = 52, 28
+PREFIX = {'early-additions':'a', 'middle-additions':'b', 'late-additions':'c',
+          'science':'s', 'world':'w', 'models':'m'}
+AATF_LINK = re.compile(r'https://news\.aatf\.ai/\?date=(\d{4}-\d\d-\d\d)&category=(news|research|social|reddit)#item-([\w-]+)')
+STAGES = ['Chapter', 'More dates', 'Research']
+CATEGORIES = {'primary': 'Firsthand', 'reported': 'Reporting'}
+# Hand count of timeline bullets, excluding the 2025 executive summary and essays.
+BASELINE = [11, 8, 11, 8, 7, 9, 4, 7, 6, 6, 8, 14]
+
+
+def read(path):
+    return json.loads((HERE / path).read_text(encoding='utf8'))
+
+
+def dump(path, obj):
+    (HERE / path).write_text(json.dumps(obj, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+
+
+def tidy(s):
+    return (unicodedata.normalize('NFC', s.strip()).replace('Nvidia','NVIDIA')
+            .replace('GPT‑', 'GPT-').replace('ARC‑AGI', 'ARC-AGI').replace('\u00a0', ' '))
+
+
+def validate_link(url):
+    parts = urlsplit(url)
+    assert parts.scheme == 'https' and parts.netloc and not parts.username, url
+    assert not re.search(r'localhost|/Users/|127\.0\.0\.1|\.atlassian\.net|file:|token=|key=|[\s<>"]', url, re.I), url
+    return url
+
+
+def make_record():
+    topics, mergers, edits = (read(k+'.json') for k in ['topics','merged','revisions'])
+    raw, assigned = {}, {}
+    for file in sorted((HERE / 'catalog').glob('*.json')):
+        desk = file.stem
+        for n, entry in enumerate(read(file), 1):
+            k = entry.get('key', PREFIX.get(desk, desk) + str(n))
+            assert k not in raw and re.fullmatch(r'[a-z][a-z\d-]+', k), k
+            raw[k] = entry
+    for category, keys in topics.items():
+        for k in keys.split():
+            assert k not in assigned, 'Duplicate category '+k
+            assigned[k] = category
+    assert set(assigned) == set(raw)-set(mergers), (set(raw)-set(assigned)-set(mergers), set(assigned)-set(raw))
+    assert not (set(edits)-set(assigned)) and not (set(mergers)-set(raw))
+    assert not (set(mergers.values())-set(assigned))
+    archive = sqlite3.connect(ARCHIVE.as_uri()+'?mode=ro',uri=True) if ARCHIVE.exists() else None
+    results = []
+    for k, cat in assigned.items():
+        row = {**raw[k], **edits.get(k,{})}
+        date = dt.date.fromisoformat(row['date'])
+        assert date.month == row['month'] and date.year == 2026 and date <= LAST, k
+        assert row['confidence'] in CATEGORIES, k
+        refs = [{'label':'Source','url':row['source']}]
+        refs.extend(row.get('extra', []))
+        refs.extend({'label':a,'url':b} for a,b in row.get('links',{}).items())
+        seen, sources, archive_links = set(), [], []
+        for ref in refs:
+            url = validate_link(ref['url'])
+            if url.rstrip('/') in seen:
+                continue
+            seen.add(url.rstrip('/'))
+            sources.append({'label':ref['label'], 'url':url})
+        for sibling in [row] + [raw[i] for i,j in mergers.items() if j == k]:
+            link = sibling.get('archive', '')
+            if not link or link in archive_links:
+                continue
+            match = AATF_LINK.fullmatch(link)
+            assert match, (k, link)
+            if archive:
+                assert archive.execute('SELECT 1 FROM items WHERE report=? AND cat=? AND id=?',match.groups()).fetchone(), (k,link)
+            archive_links.append(link)
+        results.append(dict(id=k, date=date.isoformat(), month=date.month, topic=cat,
+                            title=tidy(row['title']), detail=tidy(row['detail']),
+                            evidence=CATEGORIES[row['confidence']], sources=sources, archive=archive_links))
+    if archive:
+        archive.close()
+    return sorted(results, key=lambda x:(x['date'], x['title']))
+
+
+def compile_outline():
+    records = make_record()
+    data = {r['id']:r for r in records}
+    months, assigned = [], {}
+    cursor = OPENING
+    for month in range(1,13):
+        m = read('outline/%02d.json'%month)
+        assert month == m['month']
+        scenes = [dict(title=m['title'],copy=m['copy'],refs=m['refs'],film=m.get('film'))] + m['beats']
+        sequence = sorted((s for s in scenes if s.get('film')),key=lambda b:b['film']['order'])
+        assert 4 <= len(sequence) <= 5
+        # A film's first action may precede the lead story of the reading edition.
+        if 'feature' in m:
+            feature = next(s for s in scenes if m['feature'] in s['refs'])
+            scenes = [feature] + [s for s in scenes if s is not feature]
+        assert m['indexTitle']==scenes[0]['title'], m['indexTitle']
+        first_second = cursor
+        for i, scene in enumerate(sequence,1):
+            point = scene['film']
+            assert point['order']==i and point['seconds']>=6 and point['move']
+            # Leave at least 1.5 seconds for orientation before estimating reading speed.
+            assert len(point['line'].split())*60 <= 150*(point['seconds']-1.5), point
+            point['start'] = cursor
+            cursor += point['seconds']
+            point['end'] = cursor
+        assert cursor-first_second==m['seconds'], month
+        m['sequence'] = sequence
+        for slot, b in enumerate(scenes):
+            assert b['refs'] and len(set(b['refs'])) == len(b['refs'])
+            for ref in b['refs']:
+                assert data[ref]['month']==month, (month,ref)
+                if ref in assigned:
+                    # One result has both a fluid illustration and a separate process scene.
+                    assert (ref, month, slot) == ('s47',9,1)
+                    continue
+                assigned[ref] = STAGES[0]
+        for ref in m['also']:
+            assert ref not in assigned and data[ref]['month']==month, (month, ref)
+            assigned[ref] = STAGES[1]
+        m['also'].sort(key=lambda k: data[k]['date'])
+        m['scenes'] = scenes
+        m['name'] = NAMES[month]
+        m['slug'] = m['name'].lower()
+        m['inCopy'] = len({k for b in scenes for k in b['refs']})
+        m['selected'] = m['inCopy'] + len(m['also'])
+        m['stories'] = sum(row['month'] == month for row in records)
+        m['prior'] = BASELINE[month-1]
+        m['words'] = sum(len(b['title'].split())+len(b['copy'].split()) for b in scenes)
+        months.append(m)
+    for r in records:
+        r['place'] = assigned.get(r['id'], STAGES[2])
+    stats = {k:sum(m[k] for m in months) for k in ['inCopy','selected','stories','prior','words']}
+    stats.update(scenes=sum(len(m['scenes']) for m in months),
+                 daily=sum(bool(r['archive']) for r in records),
+                 links=sum(len(r['archive']) for r in records),
+                 firsthand=sum(r['evidence']==CATEGORIES['primary'] for r in records),
+                 sources=len({s['url'] for r in records for s in r['sources']}),
+                 guidedScenes=sum(len(m['sequence']) for m in months),
+                 guidedSeconds=cursor+CLOSING, through=LAST.isoformat())
+    return months, data, stats
+
+
+def export_record(data,stats):
+    records = list(data.values())
+    dump('2026-catalog.json',dict(summary=stats,records=records))
+    out = io.StringIO()
+    sheet = csv.writer(out)
+    sheet.writerow(['Date','Month','Section','Subject','Event','Summary','Evidence','Source',
+                    'AATF edition','Additional sources','Related AATF coverage','ID'])
+    for r in records:
+        cells = [r['date'], NAMES[r['month']],r['place'],r['topic'],r['title'],r['detail'],
+                r['evidence'],r['sources'][0]['url'],(r['archive'] or [''])[0],
+                '\n'.join(s['url'] for s in r['sources'][1:]),'\n'.join(r['archive'][1:]),r['id']]
+        sheet.writerow([("'" if x.lstrip().startswith(('=','+','-','@')) else '')+x for x in cells])
+    (HERE/'2026-catalog.csv').write_text(out.getvalue(), encoding='utf-8-sig', newline='')
+
+
+if __name__ == '__main__':
+    months,data,stats = compile_outline()
+    export_record(data,stats)
+    print(stats)
+    print('Month / sections / entries in text / with more dates / research file')
+    for m in months:
+        print(m['name'],len(m['scenes']),m['inCopy'],m['selected'],m['stories'])
+

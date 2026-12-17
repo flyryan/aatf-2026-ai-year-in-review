@@ -1,0 +1,747 @@
+[
+  {
+    "key": "tabs",
+    "month": 1,
+    "date": "2026-01-02",
+    "title": "Boris Cherny ran five Claude sessions in five terminal tabs",
+    "detail": "The creator of Claude Code numbered the tabs 1 to 5. When a session needed a decision, a notification told him where to go. He also ran sessions on the web.",
+    "why": "One person kept several jobs moving. Coordinating agents on the same job would take a different approach.",
+    "source": "https://x.com/bcherny/status/2007179833990885678",
+    "archive": "https://news.aatf.ai/?date=2026-01-03&category=social#item-7a0f5340ab47",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Work",
+    "extra": [
+      {
+        "label": "Full thread",
+        "url": "https://x.com/bcherny/status/2007179832300581177"
+      }
+    ]
+  },
+  {
+    "key": "openmath",
+    "month": 1,
+    "date": "2026-01-27",
+    "title": "Epoch AI set a test whose answers nobody knew",
+    "detail": "The first FrontierMath Open Problems set included 14 questions that working mathematicians had tried to solve. Epoch picked questions where a program could check a proposed answer.",
+    "why": "The benchmark could produce a research result when a model got a question right.",
+    "source": "https://epoch.ai/latest/benchmarking-ai-on-unsolved-math-problems",
+    "archive": "https://news.aatf.ai/?date=2026-01-28&category=reddit#item-b52613f0933d",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Mathematics",
+    "extra": []
+  },
+  {
+    "key": "lyria3",
+    "month": 2,
+    "date": "2026-02-18",
+    "title": "Gemini turned a picture into 30 seconds of music",
+    "detail": "Google released a beta of Lyria 3 in Gemini. A photo or a few words could supply the subject and mood for a short track.",
+    "why": "Save the track. A later model would let a musician keep the song and replace a single instrument.",
+    "source": "https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/",
+    "archive": "https://news.aatf.ai/?date=2026-02-19&category=social#item-33dc62625981",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Media",
+    "extra": []
+  },
+  {
+    "key": "swe",
+    "month": 2,
+    "date": "2026-02-23",
+    "title": "OpenAI stopped using SWE-bench Verified to rate frontier models",
+    "detail": "The company audited 138 problems that models often missed. It found flaws in the tests or descriptions of at least 59.4% of that subset. It also found evidence that models had seen some answers during training.",
+    "why": "Last year’s coding forecast leaned on this score. The audit gives us a reason to revisit it.",
+    "source": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "archive": "https://news.aatf.ai/?date=2026-02-24&category=news#item-c6a0be548d32",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Evaluation",
+    "extra": [
+      {
+        "label": "Follow-up audit",
+        "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/"
+      }
+    ]
+  },
+  {
+    "key": "trend-name",
+    "month": 3,
+    "date": "2026-03-23",
+    "title": "Trend Micro named its enterprise security business TrendAI",
+    "detail": "The new name applied to the enterprise business. Trend Micro Incorporated remained the parent company.",
+    "why": "Readers who knew the parent company could now distinguish it from the enterprise security team.",
+    "source": "https://newsroom.trendmicro.com/2026-03-23-Trend-Micros-Enterprise-Business-is-now-TrendAI-TM",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 3,
+    "topic": "TrendAI",
+    "extra": []
+  },
+  {
+    "key": "gateway",
+    "month": 3,
+    "date": "2026-03-24",
+    "title": "TrendAI introduced a gateway for agent activity",
+    "detail": "The Agentic Governance Gateway gave administrators a place to review which tools and services an agent could use. TrendAI cited OpenClaw as one reason customers were asking.",
+    "why": "One person could install an agent. Other people often owned the data it could reach.",
+    "source": "https://newsroom.trendmicro.com/2026-03-24-TrendAI-TM-Secures-the-OpenClaw-Driven-AI-Era",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "TrendAI",
+    "extra": []
+  },
+  {
+    "key": "arc",
+    "month": 3,
+    "date": "2026-03-25",
+    "title": "Frontier AI scored 0.51% on ARC’s new interactive games",
+    "detail": "ARC-AGI-3 gave agents unfamiliar games. They had to infer the controls, discover a goal and reach it efficiently. The launch score measured how economically they played relative to people.",
+    "why": "The score would change dramatically depending on what the system remembered between moves.",
+    "source": "https://arcprize.org/blog/arc-agi-3-launch",
+    "archive": "https://news.aatf.ai/?date=2026-03-26&category=social#item-e220c9155092",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Evaluation",
+    "extra": []
+  },
+  {
+    "key": "translate",
+    "month": 3,
+    "date": "2026-03-26",
+    "title": "Google brought live translation to iPhone headphones",
+    "detail": "Google Translate could play a spoken translation through an ordinary pair of headphones in more than 70 languages. The rollout also reached more countries on Android.",
+    "why": "A listener could follow a conversation without passing a phone around.",
+    "source": "https://blog.google/products-and-platforms/products/translate/live-translate-with-headphones/",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Media",
+    "extra": []
+  },
+  {
+    "key": "primitive",
+    "month": 4,
+    "date": "2026-04-13",
+    "title": "Liam Price asked GPT-5.4 Pro a question about divisibility",
+    "detail": "Erdős problem 1196 concerns sets of whole numbers in which no member divides another. Price posted a model-generated argument that gave researchers an unexpected way to study those sets.",
+    "why": "The most useful part turned out to be a method other mathematicians could adapt.",
+    "source": "https://www.erdosproblems.com/1196",
+    "archive": "https://news.aatf.ai/?date=2026-04-16&category=reddit#item-7291614f54a8",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": [
+      {
+        "label": "The resulting paper",
+        "url": "https://arxiv.org/abs/2605.00301"
+      },
+      {
+        "label": "Report on the April post",
+        "url": "https://www.ecoticias.com/en/a-forum-user-asked-an-ai-model-about-an-erdos-problem-that-had-been-open-for-60-years-and-the-trick-hidden-in-its-proof-is-now-settling-other-puzzles-mathematicians-had-left-unsolved/53752/"
+      }
+    ]
+  },
+  {
+    "key": "trend-claude",
+    "month": 4,
+    "date": "2026-04-15",
+    "title": "TrendAI chose Claude for security research and operations",
+    "detail": "TrendAI announced an agreement with Anthropic to use Claude in Vision One and in work with the Zero Day Initiative.",
+    "why": "The company named the teams and tools it intended to involve. It had yet to publish comparative results.",
+    "source": "https://newsroom.trendmicro.com/2026-04-15-TrendAI-TM-Partners-with-Anthropic-to-Extend-Leadership-in-AI-Security",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 3,
+    "topic": "TrendAI",
+    "extra": []
+  },
+  {
+    "key": "quality",
+    "month": 4,
+    "date": "2026-04-23",
+    "title": "Anthropic traced Claude Code complaints to three changes",
+    "detail": "One change lowered the default reasoning effort from high to medium to shorten waits. Anthropic reversed it on April 7 and reported fixes for all three issues by April 20.",
+    "why": "A developer could get different answers from the same model after a change in the app.",
+    "source": "https://www.anthropic.com/research/april-23-postmortem",
+    "archive": "https://news.aatf.ai/?date=2026-04-24&category=social#item-e65402acd1ff",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Work",
+    "extra": []
+  },
+  {
+    "key": "botq",
+    "month": 4,
+    "date": "2026-04-29",
+    "title": "Figure demonstrated a robot coming off the line every hour",
+    "detail": "Figure said its BotQ factory had delivered more than 350 Figure 03 robots and demonstrated a one-hour production cycle. The earlier pace was one robot a day.",
+    "why": "The line could build a robot that quickly. Annual deliveries and useful hours at customers’ sites are separate measures.",
+    "source": "https://www.figure.ai/news/ramping-figure-03-production",
+    "archive": "https://news.aatf.ai/?date=2026-04-30&category=reddit#item-8c942ffe850c",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Robotics",
+    "extra": [
+      {
+        "label": "May agreement with Catalyst",
+        "url": "https://www.figure.ai/news/figure-signs-agreement-with-catalyst-brands"
+      }
+    ]
+  },
+  {
+    "key": "primitive-paper",
+    "month": 5,
+    "date": "2026-05-01",
+    "title": "Eight mathematicians turned the April proof into a method",
+    "detail": "Boris Alexeev, Kevin Barreto, Yanyang Li, Jared Duker Lichtman, Liam Price, Jibran Iqbal Shah, Quanyu Tang and Terence Tao used weighted random walks through the integers. In Tao’s account, the method settled three open conjectures and shortened two existing proofs.",
+    "why": "A useful test for AI research is what another researcher can do with an idea a few weeks later.",
+    "source": "https://arxiv.org/abs/2605.00301",
+    "archive": "https://news.aatf.ai/?date=2026-05-03&category=reddit#item-324e890da346",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": [
+      {
+        "label": "Tao’s explanation",
+        "url": "https://terrytao.wordpress.com/2026/05/03/primitive-sets-and-von-mangoldt-chains-erdos-problem-1196-and-beyond/"
+      }
+    ]
+  },
+  {
+    "key": "sawin",
+    "month": 5,
+    "date": "2026-05-20",
+    "title": "Will Sawin made the unit-distance result more precise",
+    "detail": "The OpenAI team had shown that some arrangements beat the square grid by a power of the number of points. Sawin gave an explicit exponent, 1.014. Nine mathematicians also posted a shorter account of the original argument.",
+    "why": "All three publications bear the same date. We know when the authors posted the papers. We don’t know when each group started work.",
+    "source": "https://arxiv.org/abs/2605.20579",
+    "archive": "https://news.aatf.ai/?date=2026-05-21&category=social#item-483c29a9fc19",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": [
+      {
+        "label": "Nine authors’ account",
+        "url": "https://arxiv.org/abs/2605.20695"
+      },
+      {
+        "label": "OpenAI’s announcement",
+        "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+      }
+    ]
+  },
+  {
+    "key": "rubin-ramp",
+    "month": 5,
+    "date": "2026-05-31",
+    "title": "NVIDIA said more than 350 factories were ramping up Rubin production",
+    "detail": "NVIDIA reported that suppliers in 30 countries were moving the Vera Rubin platform into production. Many worked on power, cooling or networking.",
+    "why": "Getting a new chip into a cloud service also required racks that could run it.",
+    "source": "https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory",
+    "archive": "https://news.aatf.ai/?date=2026-06-02&category=social#item-fcec0b1c8604",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Infrastructure",
+    "extra": []
+  },
+  {
+    "key": "copilot",
+    "month": 6,
+    "date": "2026-06-01",
+    "title": "GitHub began billing Copilot by model and token use",
+    "detail": "GitHub replaced premium request counts with AI credits on its new billing system. A plan still included an allowance. Some existing annual subscriptions stayed on the previous terms.",
+    "why": "A long coding job could cost more than a short question, even if each started with a single request.",
+    "source": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
+    "archive": "https://news.aatf.ai/?date=2026-06-02&category=news#item-6165e3c51de1",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Work",
+    "extra": [
+      {
+        "label": "Usage reports",
+        "url": "https://github.blog/changelog/2026-06-11-ai-usage-report-updates/"
+      },
+      {
+        "label": "Team budgets",
+        "url": "https://github.blog/changelog/2026-06-30-per-user-ai-credit-budgets-available-for-cost-centers/"
+      }
+    ]
+  },
+  {
+    "key": "sessions",
+    "month": 6,
+    "date": "2026-06-16",
+    "title": "People made most of the plans in Claude Code",
+    "detail": "Anthropic analyzed about 400,000 sessions from October through April. It attributed roughly 70% of planning decisions to people and 80% of implementation decisions to Claude in a typical session.",
+    "why": "Asking who wrote the code misses the decision about what to build. The percentages describe this sample of Claude Code users.",
+    "source": "https://www.anthropic.com/research/claude-code-expertise",
+    "archive": "https://news.aatf.ai/?date=2026-06-17&category=social#item-6f04227ff990",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Work",
+    "extra": []
+  },
+  {
+    "key": "trend-opus",
+    "month": 7,
+    "date": "2026-07-24",
+    "title": "TrendAI selected Opus 5 to help rank urgent fixes",
+    "detail": "TrendAI said it was adopting Claude Opus 5 to help security teams prioritize vulnerabilities by likely impact and protect systems while they waited for vendor fixes.",
+    "why": "The same week that labs debated how much freedom agents should have, customers still had to decide which problems to address first.",
+    "source": "https://newsroom.trendmicro.com/2026-07-24-TrendAI-TM-Adopts-Claude-Opus-5-to-Advance-Vulnerability-Prioritization-and-Virtual-Patching",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "TrendAI",
+    "extra": []
+  },
+  {
+    "key": "lyria35",
+    "month": 7,
+    "date": "2026-07-29",
+    "title": "Lyria 3.5 let musicians set tempo and duration",
+    "detail": "Google released the model in Flow Music. Users could specify the pace and length of an arrangement.",
+    "why": "A producer could fit a track to an existing scene.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/",
+    "archive": "https://news.aatf.ai/?date=2026-07-30&category=news#item-6ada9db0dda1",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Media",
+    "extra": []
+  },
+  {
+    "key": "rank",
+    "month": 8,
+    "date": "2026-08-20",
+    "title": "An elliptic curve record lasted three days",
+    "detail": "Epoch AI credits Claude, Levent Alpöge and Ava Howell with an example of rank at least 30 on August 20. They found one of rank at least 31 on August 23. Rank measures how many independent rational points a curve has.",
+    "why": "The previous record of 29 had stood since 2024. Its predecessor had lasted 18 years. These new figures are lower bounds.",
+    "source": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank",
+    "archive": "https://news.aatf.ai/?date=2026-08-21&category=reddit#item-c912ce945485",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": []
+  },
+  {
+    "key": "avo",
+    "month": 8,
+    "date": "2026-08-21",
+    "title": "NVIDIA’s AVO completed 183 public ARC levels",
+    "detail": "NVIDIA reported a perfect score across the 25 public ARC-AGI-3 environments with a system built around Claude Opus 5. Memory and supervision were part of the system.",
+    "why": "Anyone could inspect these games. The semi-private evaluation in September and the private competition used different conditions.",
+    "source": "https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents",
+    "archive": "https://news.aatf.ai/?date=2026-08-22&category=social#item-d35d406a5f66",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Evaluation",
+    "extra": []
+  },
+  {
+    "key": "jalapeno",
+    "month": 8,
+    "date": "2026-08-25",
+    "title": "OpenAI used Codex to adapt three models to its new chip",
+    "detail": "OpenAI said its engineers used Codex with Astra to get three additional open-weight models running efficiently on Jalapeño in two months. It published the first performance measurements for the chip.",
+    "why": "Model developers were using their own software to prepare the next generation of hardware. These were vendor tests.",
+    "source": "https://openai.com/index/jalapeno-first-results/",
+    "archive": "https://news.aatf.ai/?date=2026-08-26&category=news#item-2330e58afc58",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Infrastructure",
+    "extra": []
+  },
+  {
+    "key": "bocconi",
+    "month": 8,
+    "date": "2026-08-27",
+    "title": "At Bocconi, students with ChatGPT wrote stronger recommendations",
+    "detail": "More than 1,000 first-year students took part in a randomized study on marketing the university store. ChatGPT improved their recommendations. A separate critical-thinking exercise broadened the ideas students proposed.",
+    "why": "The grading rubric rewarded polished recommendations but missed the wider range of ideas.",
+    "source": "https://openai.com/index/what-students-gain-from-chatgpt-critical-thinking-training/",
+    "archive": "https://news.aatf.ai/?date=2026-08-28&category=news#item-e6a9b400516b",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Society",
+    "extra": []
+  },
+  {
+    "key": "astra",
+    "month": 9,
+    "date": "2026-09-03",
+    "title": "OpenAI began rolling out GPT-6 Astra",
+    "detail": "OpenAI reported a 98% score on FrontierMath Tier 4. That is a benchmark of very difficult problems with known answers. A separate OpenAI system worked on Navier–Stokes.",
+    "why": "A near-perfect test score still leaves the harder question of what a system can discover and defend in public.",
+    "source": "https://openai.com/index/gpt-6-astra/",
+    "archive": "https://news.aatf.ai/?date=2026-09-04&category=social#item-48eaa7ac5670",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Models",
+    "extra": [
+      {
+        "label": "Separate research project",
+        "url": "https://openai.com/index/navier-stokes-solution/"
+      }
+    ]
+  },
+  {
+    "key": "trend-nv",
+    "month": 9,
+    "date": "2026-09-28",
+    "title": "TrendAI extended its partnership with NVIDIA to agent oversight",
+    "detail": "TrendAI announced support for NVIDIA’s Agent Safety Platform. Its scope included tool use, identities, the data agents could reach and infrastructure monitoring.",
+    "why": "The software around a model could influence what it achieved and whose information it could use.",
+    "source": "https://newsroom.trendmicro.com/2026-09-28-TrendAI-TM-Extends-the-NVIDIA-Agent-Safety-Platform-with-Threat-Intelligence-and-Full-AI-Factory-Security",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "TrendAI",
+    "extra": []
+  },
+  {
+    "key": "optimus",
+    "month": 10,
+    "date": "2026-10-21",
+    "title": "Tesla reported the start of Optimus production in Fremont",
+    "detail": "Tesla’s third-quarter update put its California line in early production and the Texas line under construction. The update gave no comparable delivery total for Optimus.",
+    "why": "Last year’s forecast cited a target of 50,000 to 100,000 robots. The factory announcement cannot establish whether Tesla met it.",
+    "source": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6",
+    "archive": "https://news.aatf.ai/?date=2026-10-22&category=reddit#item-25e0c1441a20",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Robotics",
+    "extra": [
+      {
+        "label": "Quarterly results",
+        "url": "https://ir.tesla.com/press-release/tesla-releases-third-quarter-2026-financial-results"
+      }
+    ]
+  },
+  {
+    "key": "trend-sovereign",
+    "month": 10,
+    "date": "2026-10-21",
+    "title": "TrendAI named an Omani partner for private AI deployments",
+    "detail": "TrendAI announced plans for customers to run NVIDIA Nemotron models inside their own data centers or private clouds. It named TITECH as a design partner in Oman ahead of general release.",
+    "why": "Customers subject to data residency rules could choose where the model would run. The announcement described a partnership in development.",
+    "source": "https://newsroom.trendmicro.com/2026-10-21-TrendAI-TM-Brings-AI-Driven-Security-That-Runs-Entirely-Under-Customer-Control-to-Sovereign-and-Private-Clouds-with-NVIDIA-Nemotron-TM-Open-Models",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 3,
+    "topic": "TrendAI",
+    "extra": []
+  },
+  {
+    "key": "eth",
+    "month": 10,
+    "date": "2026-10-26",
+    "title": "An OpenAI paper challenged the Exponential Time Hypothesis",
+    "detail": "The team posted an algorithm for counting solutions to a family of logic puzzles known as satisfiability problems. Its claimed running time would rule out a long-standing lower bound for 3-SAT.",
+    "why": "The claim concerns subexponential time. It leaves open whether P equals NP. A separate group of computer scientists took up the review.",
+    "source": "https://github.com/openai/math/blob/main/history.md#october-26-2026",
+    "archive": "https://news.aatf.ai/?date=2026-10-28&category=news#item-3263c7ea52bf",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": []
+  },
+  {
+    "key": "rubin-cloud",
+    "month": 10,
+    "date": "2026-10-27",
+    "title": "Oracle made NVIDIA’s Rubin systems available in its cloud",
+    "detail": "Oracle and NVIDIA announced general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure.",
+    "why": "Customers could rent the hardware NVIDIA previewed in January. Capacity plans for future sites remained projections.",
+    "source": "https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Infrastructure",
+    "extra": []
+  },
+  {
+    "key": "tokyo",
+    "month": 11,
+    "date": "2026-11-03",
+    "title": "Tokyo students tried an AI tutor for one statistics lesson",
+    "detail": "In a randomized study involving more than 300 University of Tokyo students, Google reported test gains of 8.1 percentage points with Guided Learning and 5.3 with standard web tools.",
+    "why": "The difference was 2.8 points after half a day. The experiment did not measure how much students remembered a semester later.",
+    "source": "https://blog.google/products-and-platforms/products/education/guided-learning-uk-japan/",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Society",
+    "extra": []
+  },
+  {
+    "key": "internal",
+    "month": 11,
+    "date": "2026-11-18",
+    "title": "OpenAI’s agents finished twice the share of two-to-four-hour research tasks",
+    "detail": "OpenAI estimated that its agents finished 23% of these tasks without help in March and 46% in October. The hours refer to the time a human would need.",
+    "why": "Outcomes varied by task. In a separate breakdown, the estimate was 79% for monitoring training runs and 25% for writing inference and serving code.",
+    "source": "https://openai.com/index/research-acceleration-jagged-frontier/",
+    "archive": "https://news.aatf.ai/?date=2026-11-19&category=news#item-e137b3f70dc6",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Work",
+    "extra": []
+  },
+  {
+    "key": "horizon",
+    "month": 11,
+    "date": "2026-11-20",
+    "title": "METR estimated a doubling every 3.6 months on its combined task sets",
+    "detail": "METR measured the length of tasks that agents could complete half the time, using expert human work time as the unit. Models did best when a test gave them fast, clear feedback.",
+    "why": "This measures task difficulty on selected work. It cannot tell us how long an agent can run unattended or how productive any one business became.",
+    "source": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "archive": "https://news.aatf.ai/?date=2026-11-21&category=reddit#item-452cd39f3abc",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Evaluation",
+    "extra": [
+      {
+        "label": "January methodology",
+        "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/"
+      }
+    ]
+  },
+  {
+    "key": "vp",
+    "month": 11,
+    "date": "2026-11-23",
+    "title": "OpenAI posted a proof separating VP from VNP",
+    "detail": "The paper concerns how efficiently families of polynomials can be computed. Researchers call this an algebraic analogue of P versus NP. The team released further results on circuit complexity on November 24.",
+    "why": "The distinction in those initials matters. The Millennium Prize Problem P versus NP remains open.",
+    "source": "https://github.com/openai/math/blob/main/history.md#november-23-2026",
+    "archive": "https://news.aatf.ai/?date=2026-11-25&category=reddit#item-8dc87b4f5172",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Mathematics",
+    "extra": [
+      {
+        "label": "Clay’s problem list",
+        "url": "https://www.claymath.org/millennium-problems/"
+      }
+    ]
+  },
+  {
+    "key": "arc-win",
+    "month": 12,
+    "date": "2026-12-04",
+    "title": "The winning private ARC-AGI-2 score rose from 24.03% to 91.25%",
+    "detail": "Four teams cleared 85% under Kaggle’s compute limits without internet access. Yi-Chia Chen won for Fields Model. Tufa Labs took first on the separate interactive ARC-AGI-3 competition at 72.56%.",
+    "why": "The 2025 and 2026 winning scores give us a year-over-year competition comparison. Keep the interactive games and the provider tests on separate scales.",
+    "source": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
+    "archive": "https://news.aatf.ai/?date=2026-12-06&category=reddit#item-3d31208a2568",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Evaluation",
+    "extra": []
+  },
+  {
+    "key": "sphere",
+    "month": 12,
+    "date": "2026-12-04",
+    "title": "OpenAI posted a counterexample to the smooth four-dimensional Poincaré conjecture",
+    "detail": "The researchers released manuscripts and a Lean proof for a space that looks like an ordinary four-dimensional sphere topologically, yet has a different smooth structure.",
+    "why": "The similarly named Millennium Prize recognized work in three dimensions. This result concerns a different question.",
+    "source": "https://github.com/openai/math/blob/main/history.md#december-4-2026",
+    "archive": "https://news.aatf.ai/?date=2026-12-05&category=reddit#item-786b2947b601",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Mathematics",
+    "extra": [
+      {
+        "label": "Clay’s problem list",
+        "url": "https://www.claymath.org/millennium-problems/"
+      }
+    ]
+  },
+  {
+    "key": "swiss",
+    "month": 12,
+    "date": "2026-12-10",
+    "title": "Swiss Re compared insurance claims across 220.7 million driverless miles",
+    "detail": "Across five US metro areas, Waymo had 95.2% fewer bodily injury liability claims per mile and 93.7% fewer property damage claims per mile than the human benchmark in the same ZIP codes.",
+    "why": "Claims provide a measure of road outcomes beyond a simulated drive. They count a specific kind of loss, and the study covers places where Waymo operated.",
+    "source": "https://www.swissre.com/reinsurance/insights/waymo-safety.html",
+    "archive": "https://news.aatf.ai/?date=2026-12-11&category=social#item-5b6963615a54",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Robotics",
+    "extra": []
+  },
+  {
+    "key": "kinome",
+    "month": 12,
+    "date": "2026-12-10",
+    "title": "AlphaFold Kinome mapped how cells may send signals",
+    "detail": "Google DeepMind and EMBL-EBI released more than 150 million predictions across six species. They concern enzymes that help cells switch the activity of proteins on and off.",
+    "why": "Researchers can look up possible connections. Experiments still have to establish which ones hold in a cell.",
+    "source": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+    "archive": "https://news.aatf.ai/?date=2026-12-11&category=social#item-43a12ed00d7a",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Science",
+    "extra": []
+  },
+  {
+    "key": "abc",
+    "month": 12,
+    "date": "2026-12-12",
+    "title": "OpenAI released a formal proof of the abc conjecture",
+    "detail": "The conjecture connects the sum a + b = c to the distinct primes dividing those three numbers. Andrew Sutherland at MIT reported that the classical statement matched the Formal Conjectures library and passed all his checks.",
+    "why": "On December 15 his log also recorded a correction to a separate related statement. A check of formal code cannot vouch for every claim in a paper.",
+    "source": "https://math.mit.edu/~drew/abc/",
+    "archive": "https://news.aatf.ai/?date=2026-12-13&category=reddit#item-012bfc475124",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": [
+      {
+        "label": "December 12 manuscripts",
+        "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+      }
+    ]
+  },
+  {
+    "key": "beal",
+    "month": 12,
+    "date": "2026-12-14",
+    "title": "A new manuscript approached Fermat through Beal’s conjecture",
+    "detail": "OpenAI posted work claiming a proof of a broader statement about sums of perfect powers. Its authors say that Fermat’s Last Theorem follows as a consequence.",
+    "why": "That would be a new route to an old theorem, a different achievement from September’s and November’s formalizations. Treat the manuscript as a claim under review.",
+    "source": "https://github.com/openai/math/blob/main/history.md#december-14-2026",
+    "archive": "https://news.aatf.ai/?date=2026-12-16&category=reddit#item-601fefe9e037",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Mathematics",
+    "extra": []
+  },
+  {
+    "key": "lyria4",
+    "month": 12,
+    "date": "2026-12-15",
+    "title": "Lyria 4 let musicians replace an instrument and keep the song",
+    "detail": "Google’s music model could start from a musician’s recording, rewrite one section or swap an isolated instrumental track.",
+    "why": "February’s demo started from a picture. December’s started with something the musician had already recorded and wanted to keep.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+    "archive": "https://news.aatf.ai/?date=2026-12-16&category=news#item-243fdd7e73da",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Media",
+    "extra": []
+  },
+  {
+    "key": "labor",
+    "month": 12,
+    "date": "2026-12-15",
+    "title": "Workers revised their estimates of what AI could do alone",
+    "detail": "In Anthropic’s repeat interviews, workers estimated that AI could complete 44% of their tasks on its own in October, up from 36% in April. The study found no clear effect of AI exposure on US pay or unemployment so far.",
+    "why": "These estimates record workers’ expectations. Measuring completed assignments or a change in employment requires different evidence.",
+    "source": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "archive": "https://news.aatf.ai/?date=2026-12-16&category=social#item-a09d0be21920",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Society",
+    "extra": []
+  },
+  {
+    "key": "government",
+    "month": 2,
+    "date": "2026-02-28",
+    "title": "OpenAI announced an agreement with the Pentagon",
+    "detail": "OpenAI published terms for using its models on classified networks. On March 2 the company updated its account to address questions about the scope of the agreement.",
+    "why": "The agreement came two days after Anthropic publicly described the terms it would refuse. The vendors disagreed on whether contractual protections were sufficient.",
+    "source": "https://openai.com/index/our-agreement-with-the-department-of-war/",
+    "archive": "https://news.aatf.ai/?date=2026-03-01&category=reddit#item-dd2f761a546f",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Policy",
+    "extra": []
+  },
+  {
+    "key": "appeal",
+    "month": 3,
+    "date": "2026-03-09",
+    "title": "Anthropic challenged its designation as a supply-chain risk",
+    "detail": "After receiving notice on March 4, Anthropic petitioned a federal appeals court to review the Pentagon’s decision on March 9.",
+    "why": "The question of which conditions a model provider could insist on had moved into court.",
+    "source": "https://dockets.justia.com/docket/circuit-courts/cadc/26-1049",
+    "archive": "https://news.aatf.ai/?date=2026-03-10&category=news#item-118cbf7e5307",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Policy",
+    "extra": [
+      {
+        "label": "Anthropic’s statement",
+        "url": "https://www.anthropic.com/news/where-stand-department-war"
+      }
+    ]
+  },
+  {
+    "key": "ace",
+    "month": 6,
+    "date": "2026-06-10",
+    "title": "Sony revealed that Ace had beaten seven table-tennis professionals",
+    "detail": "The matches took place from February through April. On April 21, Ace won both best-of-three matches against two-time Olympic silver medalist Miu Hirano. Some of the earlier contests in the series were internal tests.",
+    "why": "The paper that appeared the next day had described games from the previous year, when the robot lost to both professionals it faced.",
+    "source": "https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players",
+    "archive": "https://news.aatf.ai/?date=2026-06-15&category=reddit#item-31951b3d383b",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Robotics",
+    "extra": [
+      {
+        "label": "Earlier research",
+        "url": "https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics"
+      }
+    ]
+  },
+  {
+    "key": "restore",
+    "month": 7,
+    "date": "2026-07-01",
+    "title": "Anthropic restored access to Fable 5 and Mythos 5",
+    "detail": "On July 1, Anthropic said it had restored access to both models after the US lifted export controls. It had suspended access worldwide on June 12.",
+    "why": "The same month brought a mathematical result that used Fable 5.",
+    "source": "https://www.anthropic.com/news/redeploying-fable-5",
+    "archive": "https://news.aatf.ai/?date=2026-07-02&category=news#item-0ef8ee00df5c",
+    "confidence": "primary",
+    "tier": 2,
+    "topic": "Models",
+    "extra": []
+  },
+  {
+    "key": "short",
+    "month": 11,
+    "date": "2026-11-25",
+    "title": "The Riemann proof fit into 112,827 lines",
+    "detail": "A compact edition of the formal proof reduced the original 17,374,215 lines to 112,827. Andrew Sutherland at MIT published checks comparing the statements and running the proofs through independently written verification software.",
+    "why": "Both counts include blank lines and comments. Explaining the argument to a person is a separate task.",
+    "source": "https://math.mit.edu/~drew/shortgrh/",
+    "archive": "https://news.aatf.ai/?date=2026-11-26&category=reddit#item-460df08dd86b",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": []
+  },
+  {
+    "key": "withdraw",
+    "month": 10,
+    "date": "2026-10-07",
+    "title": "One sign error led to three withdrawals",
+    "detail": "OpenAI withdrew a manuscript on algebraic geometry after a sign error invalidated its argument. The same construction appeared in two more manuscripts. The team withdrew both.",
+    "why": "A single correction had three consequences. The withdrawals concerned separate work from the zeta-function result.",
+    "source": "https://github.com/openai/math/blob/main/history.md#october-7-2026",
+    "archive": "",
+    "confidence": "primary",
+    "tier": 1,
+    "topic": "Mathematics",
+    "extra": []
+  }
+]

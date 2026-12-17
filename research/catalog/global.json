@@ -1,0 +1,122 @@
+[
+  {
+    "key": "global1",
+    "month": 1,
+    "date": "2026-01-17",
+    "title": "Baidu and AutoGo start driverless taxi rides in Abu Dhabi",
+    "detail": "China’s Baidu and Emirati operator AutoGo announced that passengers on Yas Island could book fully driverless rides through the AutoGo app. They had secured a commercial permit in November 2025.",
+    "why": "People could pay for a ride with no driver at the wheel. The launch covered one island, with other routes still in the plans.",
+    "source": "https://www.prnewswire.com/news-releases/baidus-apollo-go-and-k2s-autogo-commence-fully-autonomous-ride-hailing-service-on-yas-island-announce-phased-expansion-across-abu-dhabi-302663468.html",
+    "archive": "https://news.aatf.ai/?date=2026-01-20&category=news#item-244165534f0f",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "global2",
+    "month": 2,
+    "date": "2026-02-10",
+    "title": "Institutions in 15 countries help build Latam-GPT",
+    "detail": "Chile’s National Center for Artificial Intelligence launched Latam-GPT with contributions from more than 60 institutions in 15 countries. Together they collected about 230 billion words under explicit permissions and licenses.",
+    "why": "Latin American universities and public agencies helped choose the material a model would draw on to answer questions about their region.",
+    "source": "https://cenia.cl/2026/02/10/latam-gpt-la-primera-ia-regional-abierta-creada-con-datos-latinoamericanos/",
+    "archive": "https://news.aatf.ai/?date=2026-02-13&category=news#item-61a9b4ced24e",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "global3",
+    "month": 3,
+    "date": "2026-03-06",
+    "title": "African researchers collect 1,846 hours of unscripted speech",
+    "detail": "Google Research described how partners including Uganda’s Makerere University and the University of Ghana built WAXAL. For the public collection, people described pictures in their own languages. Researchers transcribed about 1,846 hours of recordings.",
+    "why": "Someone describing a scene might switch between languages mid-sentence. Those recordings give speech software a chance to learn the switch.",
+    "source": "https://research.google/blog/waxal-a-large-scale-open-resource-for-african-language-speech-technology/",
+    "archive": "https://news.aatf.ai/?date=2026-03-07&category=social#item-3c6c5a363c12",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "global4",
+    "month": 3,
+    "date": "2026-03-18",
+    "title": "Smart glasses that talk someone through making tea win £1 million",
+    "detail": "The UK’s Longitude Prize on Dementia went to London’s CrossSense. Its assistant recognizes household objects and can offer a prompt when someone with early-stage dementia forgets a step in a familiar routine.",
+    "why": "A person who had put out a cup and a teabag could get a reminder about the kettle and carry on making their own tea.",
+    "source": "https://dementiaconnect.alzheimers.org.uk/news/2026-03-19/longitude-prize-awarded-ai-smart-glasses-companion",
+    "archive": "https://news.aatf.ai/?date=2026-03-19&category=news#item-e2a1866010d8",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "global5",
+    "month": 5,
+    "date": "2026-05-04",
+    "title": "Reporters find Kenya’s insurance formula overcharges the poorest households in a test",
+    "detail": "Africa Uncensored, Lighthouse Reports and The Guardian reconstructed the model Kenya used to set health insurance premiums. In their test, it overestimated household spending for 80% of the poorest group.",
+    "why": "The formula set premiums at 2.75% of estimated spending. An overestimate could raise a family’s bill precisely when it had the least money to spare.",
+    "source": "https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/",
+    "archive": "https://news.aatf.ai/?date=2026-05-05&category=news#item-2ef1b00a5ac8",
+    "confidence": "reported",
+    "tier": 1
+  },
+  {
+    "key": "global6",
+    "month": 7,
+    "date": "2026-07-15",
+    "title": "China bars AI companion services from offering minors virtual partners",
+    "detail": "China’s new rules for services that simulate ongoing emotional relationships took effect. Providers may no longer offer minors virtual partners or relatives. They need a guardian’s consent to provide other covered services to children under 14.",
+    "why": "The rules cover services designed to build an ongoing emotional relationship with a child.",
+    "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+    "archive": "https://news.aatf.ai/?date=2026-07-07&category=news#item-96c78bcb325f",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "global7",
+    "month": 7,
+    "date": "2026-07-16",
+    "title": "All 48 World Cup teams use the same AI match analyst",
+    "detail": "Lenovo reported that all 48 teams had used FIFA AI Pro. Analysts could ask questions about more than 2,000 measures of play and get charts, reports and animations within minutes.",
+    "why": "A team with a small analysis staff could search the same tournament data as the defending champions.",
+    "source": "https://news.lenovo.com/pressroom/press-releases/all-48-teams-use-fifa-ai-pro-world-cup-2026/",
+    "archive": "https://news.aatf.ai/?date=2026-06-12&category=social#item-b2ad0c85b20b",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "global8",
+    "month": 8,
+    "date": "2026-08-12",
+    "title": "A phone turns American Sign Language into written English",
+    "detail": "Google DeepMind introduced sign-to-text translation for Gboard and Live Transcribe on the Pixel 11. People could sign to the camera and see English text appear as they signed.",
+    "why": "A Deaf person could compose a message in their first language. Google reported that rapid fingerspelling and uncommon signs could still cause mistakes.",
+    "source": "https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/",
+    "archive": "https://news.aatf.ai/?date=2026-08-13&category=news#item-42d75ce1e042",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "key": "global9",
+    "month": 9,
+    "date": "2026-09-18",
+    "title": "A model suggests missing words in ancient Greek manuscripts",
+    "detail": "In a preprint, Hope McGovern and colleagues described adapting Mistral Small to read damaged Greek texts. In a blind test, 20 specialists judged Apollo Restore’s suggestions at least as good as human restorations in 77% of cases.",
+    "why": "Historians could compare plausible readings of a torn document. Even a convincing suggestion still needs evidence from the surviving text.",
+    "source": "https://arxiv.org/abs/2609.22455",
+    "archive": "https://news.aatf.ai/?date=2026-09-23&category=news#item-828d22dd9610",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "global10",
+    "month": 10,
+    "date": "2026-10-22",
+    "title": "A global map shows what replaced a lost forest",
+    "detail": "Google, the World Resources Institute and the International Institute for Applied Systems Analysis published a map that distinguishes six types of land in ten-meter squares. They also released preliminary annual maps for 2017 through 2025. In checks against more than 9,000 sites, the model identified the forest type correctly 90% of the time.",
+    "why": "A satellite can show green trees both before and after logging. The new maps help distinguish an old forest from the plantation that replaced it.",
+    "source": "https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/",
+    "archive": "https://news.aatf.ai/?date=2026-11-01&category=news#item-6e65b7f90b1a",
+    "confidence": "primary",
+    "tier": 2
+  }
+]
