@@ -6,9 +6,12 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const review=process.argv.includes('--march')
-const cut=review?'march':'opening'
-const media=review?'march':'overture'
+const april=process.argv.includes('--april')
+const cut=april?'april':process.argv.includes('--march')?'march':'opening'
+const review=cut!=='opening'
+const name=cut[0].toUpperCase()+cut.slice(1)
+const duration=april?'PT3M58S':review?'PT2M49S':'PT52S'
+const media=review?cut:'overture'
 const bundle='working/'+media+'/release'
 const site='working/overture/site'
 const dest=name=>join(site,name)
@@ -19,20 +22,22 @@ const copy=(from,name)=>{
 let html=readFileSync(join(bundle,cut+'.html'),'utf8')
 const bundled=[...html.matchAll(/(?:src|href)="\.\/(assets\/[\w-]+\.(?:js|css))"/g)].map(m=>m[1])
 if(bundled.length!==2 || !bundled.every(f=>f.startsWith('assets/'+cut+'-')) ||
-   !html.includes('noindex,nofollow') || !html.includes(review?'PT2M49S':'PT52S')) {
+   !html.includes('noindex,nofollow') || !html.includes(duration)) {
   throw new Error('Expected the unlisted '+cut+' build')
 }
 if(review){
   // Use the same start times as Sources. The local review file keeps
-  // March first. The public player leads with the whole film.
+  // the latest month first. The public player leads with the whole film.
   const months=[...html.matchAll(/<option value="(\d+)">([A-Za-z]+)<\/option>/g)].slice(1)
-  if(months.map(m=>m[2]).join()!=='January,February,March')throw Error('Chapter list changed')
+  if(months.map(m=>m[2]).join()!==(april?'January,February,March,April':'January,February,March'))throw Error('Chapter list changed')
   const buttons=months.map(([,start,name])=>
     '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+name+'</button>')
-  html=html.replace(' · March</title>','</title>')
-    .replace('<time datetime="PT38S">0:38</time>','<time datetime="PT2M49S">2:49</time>')
+  const full=html.match(/<button id="full"[^>]*>[^<]*(<time .*?<\/time>)<\/button>/)?.[1]
+  if(!full?.includes(duration))throw Error('Check film duration')
+  html=html.replace(' · '+name+'</title>','</title>')
+    .replace(/<time .*?<\/time>/,full)
     .replace(/<button id="full".*?<\/button>/,'<nav id="chapters" aria-label="Start at a month">'+buttons.join('')+'</nav>')
-  if(!html.includes('id="chapters"')||html.includes('id="full"')||html.includes('PT38S'))throw Error('Check cover controls')
+  if(!html.includes('id="chapters"')||html.includes('id="full"')||!html.includes(full))throw Error('Check cover controls')
 }
 rmSync(site,{recursive:true,force:true})
 for(const file of bundled)copy(bundle,file)
@@ -48,6 +53,7 @@ if(review){
     february:['workshop','machine','stamp','stage','case','postcard'],
     march:['window','crt','arms-rest','kitchen','cup','specs','room','cradle','board']
   }
+  if(april)chapters.april=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat']
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art)copy('public',chapter+'/'+name+'.webp')
   }
@@ -66,7 +72,7 @@ writeFileSync(dest(scoreFile),script)
 const browser=await chromium.launch({channel:'chrome'})
 try {
   const page=await browser.newPage({viewport:{width:1200,height:630},offline:true,reducedMotion:'reduce'})
-  await page.goto(pathToFileURL(resolve('AATF-2026-'+(review?'March':'Opening')+'.html')).href)
+  await page.goto(pathToFileURL(resolve('AATF-2026-'+name+'.html')).href)
   await page.waitForFunction(()=>document.body.classList.contains('loading')===false)
   await page.evaluate(()=>document.fonts.ready)
   await page.screenshot({path:dest('cover.jpg'),quality:93,style:'#modes,#start,#full{display:none!important}'})
@@ -94,7 +100,7 @@ try {
   await browser.close()
 }
 
-const description=review?'Watch January through March of AATF’s 2026 AI Year in Review and play Skunky’s windmill game.':'Watch the 52-second opening of AATF’s 2026 AI Year in Review.'
+const description=review?'Watch January through '+name+' of AATF’s 2026 AI Year in Review and play Skunky’s windmill game.':'Watch the 52-second opening of AATF’s 2026 AI Year in Review.'
 const metadata=`  <meta name="description" content="${description}">
   <meta property="og:title" content="AATF’s 2026 AI Year in Review">
   <meta property="og:description" content="${description}">
