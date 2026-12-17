@@ -1,0 +1,51 @@
+import {type C, mix, tint, ease} from '../overture/paint.ts'
+
+export type Frame={w:number,h:number,width:number,left:number,top:number}
+export function shot(w:number,h:number,x:number,y:number,width:number,u:number,v:number):Frame{
+  return {w,h,width,left:x-width*u,top:y-width*h/w*v}
+}
+export function lens(c:C,f:Frame){
+  c.scale(f.w/f.width,f.w/f.width)
+  c.translate(-f.left,-f.top)
+}
+// The room is one 1000 x 562.5 drawing. The camera can look further up and
+// down on phones. Only extrapolate at the unoccupied edges of the set.
+export function plate(c:C,im:HTMLImageElement,f:Frame,ceiling=36,floor=532){
+  const {left,top,width,w,h}=f
+  const bottom=top+width*h/w,right=left+width
+  const l=Math.min(-1,left-1),r=Math.max(1001,right+1)
+  const sy=im.height/562.5,sx=im.width/1000
+  const band=(a:number,b:number,y:number,z:number)=>{
+    if(l< -1)c.drawImage(im,0,a*sy,sx*33,(b-a)*sy,l,y,34-l,z-y)
+    if(r>1001)c.drawImage(im,sx*984,a*sy,sx*16,(b-a)*sy,983,y,r-983,z-y)
+    c.drawImage(im,0,a*sy,im.width,(b-a)*sy,0,y,1000,z-y)
+  }
+  if(top<0){
+    band(0,ceiling,top-1,ceiling)
+    c.fillStyle=tint(c,0,Math.min(top*.47,-65),0,ceiling,'#081725','#081725b5','#08172500')
+    c.fillRect(l,top-1,r-l,ceiling-top+1)
+  }
+  band(top<0?ceiling-1:0,bottom>562.5?floor+1:562.5,top<0?ceiling-1:0,bottom>562.5?floor+1:562.5)
+  if(bottom>562.5){
+    band(floor,562.5,floor,bottom+1)
+    c.fillStyle=tint(c,0,floor,0,bottom,'#180e1400','#180e1430','#160e17ce')
+    c.fillRect(l,floor,r-l,bottom+1-floor)
+  }
+}
+// A continuous dolly. Interpolate the projected point of interest and
+// log magnification together so the target never moves away during a push.
+export function dolly(a:Frame,b:Frame,x:number,y:number,k:number){
+  const u=mix((x-a.left)/a.width,(x-b.left)/b.width,k)
+  const v=mix((y-a.top)/a.width,(y-b.top)/b.width,k)*a.w/a.h
+  return shot(a.w,a.h,x,y,a.width*(b.width/a.width)**k,u,v)
+}
+export const tallY=(aspect:number)=>.585+.058*ease(.48,.81,aspect)
+
+// Leave all four sail tips inside the glass from a tall phone through
+// an ultrawide monitor. Pan up as the top and bottom crop closes in.
+export function closeup(w:number,h:number){
+  const a=w/h
+  const width=Math.min(112,a*73,Math.max(29,a*64))
+  const x=501+27.6*(1-ease(.56,1.78,a))
+  return shot(w,h,x,270-4.9*ease(1.79,2.4,a),width,.5,.5)
+}
