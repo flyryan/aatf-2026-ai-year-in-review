@@ -6,10 +6,8 @@ import {type Pose} from '../february/desk.ts'
 import {april as cut} from './timing.ts'
 import {pressPose} from './pressPose.ts'
 type Arm=ReturnType<typeof pressPose>
-// His other paw rests on the desk. Keep the fingers planted as he
-// leans toward the counter and shifts his weight onto his left side.
-function rest(c:C,lean:number,raise:number){
-  const x=787+.73*lean,y=327+.73*raise
+// Only the far shoulder moves. The fingertips brace against the desk.
+function rest(c:C,x:number,y:number){
   spot(c,733,381,59,14,'#170e0bcc','#21110600')
   const paw=new Path2D()
   paw.moveTo(x-14,y-11)
@@ -32,19 +30,27 @@ function rest(c:C,lean:number,raise:number){
   }
 }
 
-export function editor(c:C,p:Paints,t:number,low:boolean,pose:Pose,b:Arm){
-  const {x,y,k,lean,raise,gaze}=pose
-  const dx=x-k*643,dy=y-k*370
+export function editor(c:C,p:Paints,tail:number,b:Arm){
+  const k=.729
+  const dx=813-k*643,dy=329-k*370
+  // Anchor the tail at the seat and let its tip follow the shoulders.
   c.save()
   c.clip(new Path2D('M470 -40H1170V462L686 360H470Z'))
-  c.translate(dx,dy);c.scale(k,k)
-  c.save();c.translate(787+lean*.26,486)
-  c.rotate(pose.tail)
+  c.save()
+  c.translate(dx+.27*b.tx,dy)
+  c.scale(k,k);c.translate(787,486);c.rotate(tail)
   c.drawImage(p.tail,-137,-364,426,426)
   c.restore()
-  chest(c,lean,raise)
+  c.translate(b.dx,b.dy);c.rotate(b.turn);c.translate(dx,dy);c.scale(k,k)
+  chest(c,0,0)
   c.restore()
-  rest(c,lean,raise)
+  rest(c,b.farX,b.farY)
+  c.save()
+  c.translate(b.dx,b.dy);c.rotate(b.turn);c.translate(dx,dy);c.scale(k,k)
+  collar(c,p,0,0)
+  spot(c,658,354,115,40,'#250e0b74','#2e160c00')
+  c.restore()
+  // Draw the whole near arm on the camera side of the bandana.
   const {sx,sy,ex,ey}=b
   c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey-sy,ex-sx));c.scale(b.upper/80,1)
   paint(c,'M-8 -26 C19 -36 59 -26 76 -20 C97 -16 97 17 74 20 Q33 21 -5 31 C-32 29 -39 -17 -8 -26Z',
@@ -57,10 +63,15 @@ export function editor(c:C,p:Paints,t:number,low:boolean,pose:Pose,b:Arm){
     oval(c,a,j,1.21,1.21,'#524642')
   }
   c.restore()
-  c.save();c.translate(dx,dy);c.scale(k,k)
-  collar(c,p,lean,raise)
-  spot(c,658+lean,354+raise,115,40,'#250e0b74','#2e160c00')
-  head(c,p,t+cut.press,643+lean+gaze.look*7,370+raise,pose.angle,low,false,undefined,gaze)
+}
+
+// As he leans over the desk his face comes forward of the press.
+export function editorHead(c:C,p:Paints,t:number,low:boolean,pose:Pick<Pose,'angle'|'gaze'>,b:Arm){
+  const {gaze}=pose,k=.729
+  c.save()
+  c.translate(b.neckX,b.neckY)
+  c.scale(k,k)
+  head(c,p,t+cut.press,gaze.look*7,0,pose.angle,low,false,undefined,gaze)
   c.restore()
 }
 
@@ -96,9 +107,10 @@ export function stampHand(c:C,b:Arm){
   spot(c,ex-15,ey+29,77,20,'#250f0a9a','#22100600')
   c.restore()
   c.save();c.translate(x,y);c.rotate(angle)
-  handle(c)
+  c.save();c.scale(1,.91);handle(c);c.restore()
+  c.translate(0,5)
   const cos=Math.cos(angle),sin=Math.sin(angle)
-  const u=(ex-x)*cos+(ey-y)*sin,v=(ey-y)*cos-(ex-x)*sin
+  const u=(ex-x)*cos+(ey-y)*sin,v=(ey-y)*cos-(ex-x)*sin-5
   const beta=Math.atan2(ey-wy,ex-wx)-angle
   const E=(l:number,n:number):Point=>[u+l*Math.cos(beta)-n*Math.sin(beta),v+l*Math.sin(beta)+n*Math.cos(beta)]
   // One ink contour, from the elbow along the wrist and around the

@@ -36,7 +36,7 @@ export const shots:Shot[]=[
   {at:cut.press,date:'Firefox 150  ·  April 21, 2026',
     headline:['Mozilla fixed',['271 security flaws',1.13],'it found in Firefox','while testing','Claude Mythos Preview.'],
     detail:[],
-    scene:'Skunky watches a printing press mark one fix per line. The paper folds into a stack.'},
+    scene:'A press prints one line for each fix. Skunky braces his right paw on the desk, leans over the stack and stamps the last sheet with his left.'},
   {at:cut.rally,date:'April 2025  ·  Sony Ace',
     headline:['Sony’s table tennis robot',['lost both matches',1.1],'against the pros.'],
     detail:[],

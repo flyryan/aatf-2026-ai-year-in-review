@@ -21,7 +21,7 @@ Times are seconds from the first frame of the opening. April runs from 169 to 23
 | | 210.48 | One close pass moves from left to right. The piano holds D into the next shot. |
 | April 21 · Firefox | 211.42 | The roller motor starts. |
 | | 212.00–217.60 | The press makes 271 contacts. The first strokes are distinct, then they merge into a steady roll. |
-| | 218.14 | The type block strikes the desk once. |
+| | 219.10 | The stamp strikes the top sheet once. |
 | April 22 · Sony Ace | 221.62–224.58 | The orchestra holds long notes. Bat and ball set the rhythm. |
 | | 225.04 | Skunky catches the ball. The piano comes back at 225.26. |
 | | 227.24–227.477 | The scorecard turns. The ring clicks at 227.342, then the card lands. |

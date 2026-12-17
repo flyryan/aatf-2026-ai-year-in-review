@@ -4,7 +4,9 @@ import {readFileSync} from 'node:fs'
 import {sentence} from '../src/february/copy.ts'
 import {shots,descriptions} from '../src/april/copy.ts'
 import {strokes,factors,point,pencilAt} from '../src/april/nib.ts'
-import {pressPose,pressCamera} from '../src/april/pressPose.ts'
+import {april as cut} from '../src/april/timing.ts'
+import {pressPose,pressCamera,contact,compression,release} from '../src/april/pressPose.ts'
+import {machineX} from '../src/april/roll.ts'
 import {feed,fixCount,roller,wheel} from '../src/april/counter.ts'
 import {flightAt,returns,playerAt,robotAt} from '../src/april/ball.ts'
 import {catchPose,incoming} from '../src/april/catch.ts'
@@ -80,7 +82,7 @@ test('the graphite tracks the point of the pencil and the chord follows the thre
     const [x,y]=pairs[i]
     assert.notEqual(y%x,0)
     assert.equal(n,gcd(x,y))
-    near(169+at,[174.18,175.16,176.14][i])
+    near(cut.proof+at,[198.18,199.16,200.14][i])
   }
 })
 
@@ -100,27 +102,53 @@ test('all 271 audio contacts agree with the counter, including the tens and hund
 test('the stamp stays attached to one arm through the reach, contact and release',()=>{
   let prev
   for(let j=0;j<=1000;j++){
-    const t=j*.01,b=pressPose(t,-5,0)
+    const t=j*.01,b=pressPose(t)
     near(Math.hypot(b.ex-b.sx,b.ey-b.sy),b.upper)
     near(Math.hypot(b.ex-b.wx,b.ey-b.wy),b.lower)
     const bend=Math.atan2(b.ey-b.wy,b.ex-b.wx)-b.angle
-    assert.ok(Math.abs(bend)<.71,'wrist folds back at '+t)
+    assert.ok(Math.abs(bend)<.5,'wrist folds back at '+t)
     assert.ok(b.ex>b.wx+58,'elbow crosses the wrist at '+t)
     for(const [w,h] of [[390,844],[768,1024],[1120,994],[1440,810],[1600,600]]){
       const f=pressCamera(w,h,t,false)
       assert.ok(f.left+f.width>b.ex+23,'elbow clips at '+t+' on '+w)
       assert.ok(f.top+f.width*h/w>b.y+10,'stamp clips at '+t+' on '+w)
-      if(w/h>=1.12)assert.ok((548-f.left)/f.width>.419,'counter behind text at '+t+' on '+w)
+      if(w/h>=1.12)assert.ok((548+machineX-f.left)/f.width>.419,'counter behind text at '+t+' on '+w)
     }
-    if(prev)assert.ok(Math.hypot(prev.ex-b.ex,prev.ey-b.ey)<5,'elbow snaps at '+t)
+    if(prev)assert.ok(Math.hypot(prev.ex-b.ex,prev.ey-b.ey)<2.5,'elbow snaps at '+t)
     assert.ok(b.lift>=0)
     prev=b
   }
-  const down=pressPose(7.14,-5,0)
-  near(down.x,692);near(down.y,438.71)
+  const down=pressPose(contact)
+  near(cut.press+contact,219.10)
+  near(down.x,692);near(down.y,436.88)
   near(down.lift,0);near(down.reach,1)
-  assert.ok(pressPose(6.945,-5,0).lift>52)
-  assert.equal(pressPose(8.7,-5,0).reach,0)
+  assert.ok(read('tools/april-score.py').includes('place('+(cut.press+contact).toFixed(2)+',(block'))
+  assert.equal(compression(contact-.01),0)
+  assert.ok(compression(contact+.04)>1.8)
+  assert.equal(compression(release),0)
+  for(let t=contact;t<=release;t+=.01){
+    const b=pressPose(t)
+    near(b.y-compression(t),down.y)
+    near(b.x,down.x)
+  }
+  assert.ok(pressPose(release+.16).lift>15)
+  assert.equal(pressPose(9.6).reach,0)
+})
+
+test('Skunky leads with his head, carries the stamp through its arc and follows through',()=>{
+  const start=pressPose(6.36),brace=pressPose(6.83),apex=pressPose(7.82)
+  assert.ok(brace.neckX<start.neckX-22)
+  assert.equal(brace.x,start.x)
+  assert.ok(apex.neckX<start.neckX-65&&apex.neckY>start.neckY+30)
+  assert.ok(apex.sx<start.sx-60&&apex.ey>apex.sy+40)
+  assert.ok(apex.angle>.16&&apex.lift>44)
+  for(let t=7.08;t<contact-.05;t+=1/60){
+    const a=pressPose(t),b=pressPose(t+1/60)
+    assert.ok(a.ey>370&&a.ey<400,'elbow leaves the desk at '+t)
+    assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>.6,'stamp stalls at '+t)
+  }
+  assert.ok(pressPose(contact+.064).neckY>pressPose(contact).neckY+2)
+  near(pressPose(9.65).neckX,start.neckX,.02)
 })
 
 test('the rally hits three blades and four table contacts, clears the net and misses the last return',()=>{

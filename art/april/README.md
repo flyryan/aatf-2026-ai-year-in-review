@@ -9,7 +9,7 @@ Open the [standalone player](../../AATF-2026-April.html) and select **Play April
 | 0:00–0:24 | 2:49–3:13 | A glasswing butterfly rises from a brass key. Two lights appear on its wings for Opus. When Mythos repeats the test, 181 lights sweep across the glass. The wings fold as the butterfly lands on the key. |
 | 0:24–0:34 | 3:13–3:23 | The camera moves down the desk to a sheet of paper. Skunky writes 6, 10 and 15. Each pair shares a factor. Each factor adds a pitch to the chord. The triangle opens onto the skyline. |
 | 0:34–0:42 | 3:23–3:31 | January’s hundred paper planes return. Two more groups of a hundred bank in from opposite sides. The date, model version and agent count roll forward as the woodwinds and horn join the strings. |
-| 0:42–0:52 | 3:31–3:41 | Look for the glasswing beside the counter. The press prints one line for each of Mozilla’s 271 fixes. Skunky lifts the stamp in his left paw and presses it down at 0:49.14. |
+| 0:42–0:52 | 3:31–3:41 | Look for the glasswing beside the counter. The press prints one line for each of Mozilla’s 271 fixes. Skunky leans over the sheet, turns his left wrist and brings the stamp down at 0:50.10. |
 | 0:52–1:03 | 3:41–3:52 | Ace returns the first shot and misses the second. Skunky catches the ball. The April 2025 scorecard turns to the December and March wins beside the April 2026 publication date. |
 
 ## Editorial choices
@@ -23,7 +23,7 @@ Open the [standalone player](../../AATF-2026-April.html) and select **Play April
 
 ## Art and sound
 
-The early compositions show [Glasswing](glasswing.webp), [paper](factors.webp), [flight](flock.webp), [the rally](rally.webp) and [the scorecard](journal.webp). For the press, use [the frame at contact](press-frame.webp) from the browser. The left fingers curl over the front of the handle. The thumb stays behind it. The forearm, hand and stamp share a moving wrist in [the drawing code](../../src/april/stamp.ts).
+The early compositions show [Glasswing](glasswing.webp), [paper](factors.webp), [flight](flock.webp), [the rally](rally.webp) and [the scorecard](journal.webp). For the press, use [the frame at contact](press-frame.webp) from the browser. The left fingers curl over the front of the handle. The thumb stays behind it. His head passes in front of the press. The elbow stays low through the swing. The [pose](../../src/april/pressPose.ts) drives the [drawing](../../src/april/stamp.ts) and the compression of the paper. A five-second Seedance 2.5 study on Higgsfield guided the lean and the wrist turn. All motion in the player runs in the browser.
 
 The [receipts](usage.json) include all 21 Nano Banana 3 jobs through OpenRouter, including four superseded press and grip studies. The browser uses the packaged plates in [public/april](../../public/april/), animated geometry, and Skunky’s existing facial animation. The live text, numbers and dates come from code.
 
@@ -41,7 +41,7 @@ uv run --offline --with playwright python tests/april.py
 ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offline --with playwright python tests/april.py
 ```
 
-The browser checks mute their own audio output. They cover touch, keyboard, chapter jumps, the source panel, seeking, reduced motion, frame transitions and the windmill game. In development, open `/april.html#t=172.72` for takeoff, `#t=183.3` for the lit wings, `#t=202.35` for the paper opening, `#t=207.2` for the rolling count, `#t=218.14` for the stamp, `#t=225.04` for the catch or `#t=229.41` for the publication date.
+The browser checks mute their own audio output. They cover touch, keyboard, chapter jumps, the source panel, seeking, reduced motion, frame transitions and the windmill game. In development, open `/april.html#t=172.72` for takeoff, `#t=183.3` for the lit wings, `#t=202.35` for the paper opening, `#t=207.2` for the rolling count, `#t=218.81` for the upswing, `#t=219.10` for the stamp, `#t=225.04` for the catch or `#t=229.41` for the publication date.
 
 Repack the local art masters with `node tools/april-art.mjs` only when the plates change. To rebuild the soundtrack, run `uv run --offline tools/april-score.py` with the March master in place. Rebuild the standalone player after either step.
 

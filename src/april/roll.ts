@@ -1,4 +1,5 @@
 import {type C,type Point,paint,tint,spot,oval,type,ease,pulse,TAU,mix} from '../overture/paint.ts'
+import {compression,release} from './pressPose.ts'
 import {rand} from '../stage/math.ts'
 import {feed,roller,wheel} from './counter.ts'
 
@@ -27,6 +28,9 @@ function gear(c:C,x:number,y:number,rx:number,ry:number,spin:number,n:number){
   c.rotate(spin);paint(c,'M-.126 0H.126',null,.04,border)
   c.restore()
 }
+// Leave elbow room between the handle and the edge of the printing press.
+// Only the feeding end of the sheet moves with the machine.
+export const machineX=-13
 export function machine(c:C,image:HTMLImageElement,t:number,emblem:HTMLImageElement){
   const run=feed(t),spin=.315*run+.36*ease(.42,.99,t)+.61*ease(6.6,6.91,t)
   c.drawImage(image,0,0,1000,750)
@@ -86,7 +90,7 @@ export function roll(c:C,t:number){
   // leading seven lines travel over the lip. Eleven fit on each fold.
   const n=t<1?roller(t):feed(t)
   const count=Math.max(0,n-7),leaves=count/11
-  const pressed=1.83*pulse(t,7.14,.073)
+  const pressed=compression(t)
   const x0=567,y0=471+pressed,dx=109,dy=49
   const depth=leaves*1.96
   const x=x0,y=y0-depth
@@ -113,10 +117,9 @@ export function roll(c:C,t:number){
       const f=(count-i+.2)/11
       row(c,x+dx*f,mix(y,end,f/k),i,.45)
     }
-    if(t>=7.14){
-      c.save();c.globalAlpha*=ease(7.14,7.19,t)
-      c.transform(1,-.17,.4,.75,692,y+13)
-      c.rotate(-.043)
+    if(t>release){
+      c.save();c.globalAlpha*=ease(release,release+.066,t)
+      c.transform(.86,-.14,.29,.69,692,y+12)
       c.fillStyle='#ffeccdba';c.fillRect(-47,-14,94,28)
       paint(c,'M-46 -14H46V14H-46Z',null,2.7,'#a32a18')
       type(c,'FIXED',0,8,23,'#a32a18','900 Gotham','center',85)
@@ -129,7 +132,7 @@ export function roll(c:C,t:number){
     const flutter=Math.sin(leaves*Math.PI*2)*5*ease(0,.71,leaves)
     const at=(f:number):Point=>{
       const b=1-f,k=3*f*b
-      return [519*b*b*b+k*(b*572+f*(540+flutter))+x*f*f*f,
+      return [(519+machineX)*b*b*b+k*(b*(572+machineX)+f*(540+.45*machineX+flutter))+x*f*f*f,
               355*b*b*b+k*(b*350+f*(y-9))+y*f*f*f]
     }
     const ribbon=new Path2D()
@@ -139,7 +142,7 @@ export function roll(c:C,t:number){
       ribbon.lineTo(u+132,v-22.7)
     }
     ribbon.closePath()
-    paint(c,ribbon,tint(c,523,355,540,y,'#8e6949','#f4d899','#fff4d1','#ffedc9','#bd945e'),.83,'#795935')
+    paint(c,ribbon,tint(c,523+machineX,355,540,y,'#8e6949','#f4d899','#fff4d1','#ffedc9','#bd945e'),.83,'#795935')
     c.save();c.clip(ribbon)
     for(let i=Math.floor(n);i>=Math.max(1,Math.floor(n)-7);i--){
       const f=(n-i+.48)/7
