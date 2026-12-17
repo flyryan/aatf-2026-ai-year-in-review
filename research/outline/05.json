@@ -1,24 +1,108 @@
 {
   "month": 5,
   "title": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture",
-  "copy": "In 1946, Erdős asked how many pairs of points on a plane could be exactly one unit apart. He thought a square grid came close to the limit. An OpenAI model found arrangements that beat the grid by a margin that grows with the number of points. On May 20, the day OpenAI announced the result, Will Sawin sharpened the bound and nine mathematicians published a shorter explanation.",
+  "copy": "In 1946, Paul Erdős asked how many pairs of points on a plane could sit exactly one unit apart. He expected a square grid to come close to the best possible answer. An OpenAI model found arrangements that beat the grid by a factor that grows with the number of points. Nine mathematicians checked the proof. The exact maximum remains open.",
   "refs": [
     "s24",
     "sawin"
   ],
   "beats": [
     {
-      "title": "A method inspired by GPT-5.4 Pro settled three number theory conjectures",
-      "copy": "Eight mathematicians, including Liam Price and Terence Tao, developed a technique from the argument Price had posted in April. It let them trace paths through whole numbers, moving from each number to a multiple. Their paper proved two conjectures from 1966, including the one Price had tackled, and a revised version of a third.",
+      "title": "Eight mathematicians extended GPT-5.4 Pro’s proof to two more conjectures",
+      "copy": "In April, Liam Price posted a proof that GPT-5.4 Pro had found for a problem about divisibility. In May, Price, Terence Tao and six colleagues used the same idea to prove a second conjecture from 1966 and a revised version of the Banks–Martin conjecture.",
       "refs": [
         "primitive-paper"
       ],
       "film": {
         "order": 1,
         "seconds": 9,
-        "line": "Eight mathematicians turned GPT-5.4 Pro’s April idea into a method that proved three conjectures.",
-        "move": "Mark the original conjecture as one of the three. Credit the authors.",
-        "sound": ""
+        "line": "Eight mathematicians used GPT-5.4 Pro’s April proof to settle two more conjectures.",
+        "move": "Move from the scorecard to the May paper. Follow one path from 60 down to 1. Each number divides the one before it.",
+        "sound": "Give each step a note."
+      }
+    },
+    {
+      "title": "Kenya’s health insurance model overestimated spending for four in five of the poorest households in a test",
+      "copy": "Kenya used estimates of household spending to set health insurance premiums. Journalists at Lighthouse Reports reconstructed the model and compared its estimates with household survey data. For 80% of the poorest households in the test, the estimate came out too high.",
+      "refs": [
+        "global5"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 10,
+        "line": "In a test, Kenya’s health insurance model overestimated spending for four in five of the poorest households.",
+        "move": "Stamp four of the five houses in the ledger. Count households with high estimates. Leave actual premiums out of the diagram.",
+        "sound": "Four soft impressions."
+      }
+    },
+    {
+      "title": "Anthropic booked all the computing power at SpaceX’s Colossus 1",
+      "copy": "The agreement gave Anthropic access to more than 220,000 NVIDIA GPUs at a single data center. The company said it expected the extra capacity within a month and planned to use it to serve Claude subscribers.",
+      "refs": [
+        "w32"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 8,
+        "line": "Anthropic booked all of Colossus 1’s computing power. Over 220,000 NVIDIA GPUs.",
+        "move": "Rise above the data center as row after row lights up.",
+        "sound": "Four waves build to a chord."
+      }
+    },
+    {
+      "title": "Google’s Gemini Omni let people edit videos with a written request",
+      "copy": "At Google I/O, Google showed how users could upload video and ask Gemini to change the camera angle or replace the background. The rollout began with paying subscribers. Google also introduced Gemini Omni Flash in Flow, its filmmaking tool.",
+      "refs": [
+        "m44"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 11,
+        "line": "With Gemini Omni, you could edit a video by describing the change.",
+        "move": "Play the windmill clip on Skunky’s monitor. He types “Make it snow.” Snow covers the hill while the sails keep turning.",
+        "sound": "Keystrokes give way to a soft winter breeze."
+      }
+    },
+    {
+      "title": "Mythos helped Glasswing teams find over 10,000 high or critical security flaws",
+      "copy": "A month into Project Glasswing, Anthropic and about 50 partners had used Claude Mythos Preview to find more than 10,000 vulnerabilities they rated high or critical. Several teams said their rate of discovery had increased more than tenfold.",
+      "refs": [
+        "glasswing-update"
+      ],
+      "film": {
+        "order": 6,
+        "seconds": 10,
+        "line": "Glasswing teams used Mythos to find over 10,000 security flaws rated high or critical.",
+        "move": "Follow April’s butterfly into a hall of dark cabinets. Light the banks of indicators in its wake.",
+        "sound": "Return to the Glasswing melody."
+      }
+    },
+    {
+      "title": "Anthropic raised $65 billion at a $965 billion valuation",
+      "copy": "The round more than doubled Anthropic’s valuation in three months. Investors had valued the company at $380 billion in February. The May figure includes the new investment.",
+      "refs": [
+        "w36"
+      ],
+      "film": {
+        "order": 7,
+        "seconds": 7,
+        "line": "Anthropic raised $65 billion. Investors valued it at $965 billion.",
+        "move": "The data center reappears as an engraving on the business page.",
+        "sound": "Newsprint rustles."
+      }
+    },
+    {
+      "title": "Claude Code agents helped rewrite Bun in Rust in 11 days",
+      "copy": "On May 28, Anthropic opened a research preview of dynamic workflows. A single Claude Code session could coordinate hundreds of agents at once. Bun creator Jarred Sumner had already used about 50 workflows to move the JavaScript runtime from Zig to Rust.",
+      "refs": [
+        "m45"
+      ],
+      "film": {
+        "order": 8,
+        "seconds": 13,
+        "line": "Claude Code could run hundreds of agents at once. They helped rewrite Bun in Rust in 11 days.",
+        "move": "Paper planes bank through the newsroom. The pages settle into a book of Rust code as Skunky follows the last plane.",
+        "sound": "The book closes on the last chord."
       }
     },
     {
@@ -37,41 +121,12 @@
       ]
     },
     {
-      "title": "Kenya’s insurance model overstated spending for 80% of the poorest group in a test",
-      "copy": "Kenya used estimates of household spending to set premiums. Journalists reconstructed the model and tested it against survey data. They could measure the errors in the estimates, but the data didn’t show what individual families ultimately paid.",
-      "refs": [
-        "global5"
-      ],
-      "film": {
-        "order": 2,
-        "seconds": 9,
-        "line": "A test of Kenya’s health insurance model found inflated spending estimates for 80% of the poorest households.",
-        "move": "Distinguish reconstructed estimates from premiums actually paid.",
-        "sound": ""
-      }
-    },
-    {
       "title": "Google put Gemini 3.5 Flash in Search and introduced an agent for recurring work",
       "copy": "Google showed how Gemini Spark could work overnight and deliver a morning briefing. The company said more than 900 million people used the Gemini app each month.",
       "refs": [
         "m40",
         "m43"
       ]
-    },
-    {
-      "title": "Anthropic raised $65 billion and leased an entire SpaceX data center",
-      "copy": "The deal for Colossus 1 would give Anthropic access to more than 220,000 additional NVIDIA processors. Three weeks later, investors valued the company at $965 billion, up from $380 billion in February.",
-      "refs": [
-        "w32",
-        "w36"
-      ],
-      "film": {
-        "order": 4,
-        "seconds": 9,
-        "line": "Anthropic leased an entire SpaceX data center and raised $65 billion in the same month.",
-        "move": "Separate the dates of the lease and the funding round. Trace one grid line into the building plan.",
-        "sound": ""
-      }
     },
     {
       "title": "GreenSquare withdrew a 120-megawatt data center proposal near Perth",
@@ -95,26 +150,29 @@
     "w34",
     "w35",
     "b2",
-    "m44",
     "b3",
     "s26",
-    "m45",
     "m39",
-    "rubin-ramp"
+    "rubin-ramp",
+    "instant",
+    "daybreak",
+    "nexus-preprint",
+    "sum-product",
+    "m47"
   ],
-  "shot": "Skunky fixes the compass opening, checks a pair of points and rotates the paper to try a second arrangement.",
+  "shot": "Skunky sets the compass to one unit. On a hinged board, seven equal distances become nine without adding a single point.",
   "indexTitle": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture",
-  "summary": "A proof inspired by GPT-5.4 Pro settled three number theory conjectures. Anthropic raised $65 billion and leased an entire SpaceX data center.",
+  "summary": "An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days.",
   "caption": "An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.",
   "spot": "s24",
-  "seconds": 41,
-  "direction": "The small puzzle explains unit distance. The counterexample concerns arbitrarily large sets. Let the reader try the small version on pause.",
+  "seconds": 89,
+  "direction": "The six pins explain the question. The counterexample concerns arbitrarily large sets. While paused, let readers move the pins themselves.",
   "feature": "s24",
   "film": {
-    "order": 3,
-    "seconds": 14,
-    "line": "An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.",
-    "move": "Keep the result visible. Skunky sets a compass to one unit and tests the spacing. Zoom from the six-dot illustration to a large grid.",
-    "sound": "A compass point taps the paper."
+    "order": 5,
+    "seconds": 21,
+    "line": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture.",
+    "move": "Skunky sets the compass to one unit. Six pins form two squares. The top row pivots and two new pairs come within one unit. Pull back from the example to a field of points.",
+    "sound": "Seven links ring in sequence. Two more sound as the board settles."
   }
 }

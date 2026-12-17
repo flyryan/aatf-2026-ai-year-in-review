@@ -471,16 +471,27 @@
     "title": "OpenAI launched a company to place its engineers inside customers’ organizations"
   },
   "m42": {
-    "title": "Thinking Machines developed a model that can process new input as it works"
+    "title": "Thinking Machines developed a model that can process new input as it works",
+    "date": "2026-05-11"
   },
   "m44": {
-    "title": "Google added conversational video editing to Flow"
+    "title": "Google let Gemini users edit video by describing a change",
+    "links": {
+      "Gemini Omni in the Gemini app": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"
+    }
   },
   "b3": {
     "title": "98% of voting DeepMind union members in the UK backed a request for recognition"
   },
   "m45": {
-    "title": "Claude Opus 4.8 let users set the model’s reasoning effort"
+    "title": "Claude Code could run hundreds of agents in a single session",
+    "archive": "https://news.aatf.ai/?date=2026-05-29&category=social#item-94afe04eb962",
+    "detail": "Anthropic opened a research preview of dynamic workflows alongside Claude Opus 4.8. Claude Code could divide a job among hundreds of agents, run them in parallel and check the results.",
+    "links": {
+      "Anthropic’s account of the rewrite": "https://claude.com/blog/introducing-dynamic-workflows-in-claude-code",
+      "Jarred Sumner on supervising the agents": "https://bun.com/blog/bun-in-rust",
+      "Bun’s May 14 merge": "https://github.com/oven-sh/bun/pull/30412"
+    }
   },
   "m53": {
     "title": "Microsoft tested its MAI-Thinking-1 reasoning model on its own Maia 200 chip"
@@ -694,7 +705,7 @@
     "title": "Anthropic reversed a cut to Claude Code’s default reasoning effort after quality complaints"
   },
   "primitive-paper": {
-    "title": "A method inspired by GPT-5.4 Pro settled three number theory conjectures"
+    "title": "Eight mathematicians extended GPT-5.4 Pro’s April proof to two more conjectures"
   },
   "s25": {
     "title": "Authors who received AI feedback were 12.55% more likely to revise their papers"
@@ -823,7 +834,11 @@
     "title": "OpenAI and Anthropic reported mathematical weaknesses in internet encryption"
   },
   "s24": {
-    "title": "An OpenAI model disproved Erdős’s 80-year-old unit distance conjecture"
+    "title": "An OpenAI model disproved Erdős’s 80-year-old unit distance conjecture",
+    "links": {
+      "The nine mathematicians’ account": "https://arxiv.org/abs/2605.20695",
+      "Will Sawin’s bound": "https://arxiv.org/abs/2605.20579"
+    }
   },
   "w42": {
     "title": "Five Eyes security agencies warned business leaders that AI risks could change within months"
@@ -1000,5 +1015,11 @@
   },
   "m32": {
     "source": "https://api-docs.deepseek.com/news/news260424/"
+  },
+  "w32": {
+    "title": "Anthropic booked all the computing power at SpaceX’s Colossus 1"
+  },
+  "w36": {
+    "title": "Anthropic raised $65 billion at a $965 billion valuation"
   }
 }

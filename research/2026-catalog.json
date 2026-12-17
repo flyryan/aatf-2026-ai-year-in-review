@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 148,
-    "selected": 296,
-    "stories": 373,
+    "inCopy": 151,
+    "selected": 302,
+    "stories": 378,
     "prior": 99,
-    "words": 6457,
-    "scenes": 128,
-    "daily": 363,
-    "links": 370,
-    "firsthand": 355,
-    "sources": 436,
-    "guidedScenes": 53,
-    "guidedSeconds": 630,
+    "words": 6638,
+    "scenes": 132,
+    "daily": 368,
+    "links": 375,
+    "firsthand": 360,
+    "sources": 446,
+    "guidedScenes": 57,
+    "guidedSeconds": 678,
     "through": "2026-12-15"
   },
   "records": [
@@ -2445,7 +2445,7 @@
       "date": "2026-05-01",
       "month": 5,
       "topic": "Mathematics",
-      "title": "A method inspired by GPT-5.4 Pro settled three number theory conjectures",
+      "title": "Eight mathematicians extended GPT-5.4 Pro’s April proof to two more conjectures",
       "detail": "Boris Alexeev, Kevin Barreto, Yanyang Li, Jared Duker Lichtman, Liam Price, Jibran Iqbal Shah, Quanyu Tang and Terence Tao used weighted random walks through the integers. In Tao’s account, the method settled three open conjectures and shortened two existing proofs.",
       "evidence": "Firsthand",
       "sources": [
@@ -2529,11 +2529,30 @@
       "place": "More dates"
     },
     {
+      "id": "instant",
+      "date": "2026-05-05",
+      "month": 5,
+      "topic": "Models",
+      "title": "OpenAI made GPT-5.5 Instant the default in ChatGPT",
+      "detail": "In OpenAI’s internal evaluation of high-stakes prompts, the new model made 52.5% fewer false claims than GPT-5.3 Instant.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/gpt-5-5-instant/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-06&category=social#item-b312a2d1597f"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "w32",
       "date": "2026-05-06",
       "month": 5,
       "topic": "Chips & power",
-      "title": "Anthropic rents an entire SpaceX data center",
+      "title": "Anthropic booked all the computing power at SpaceX’s Colossus 1",
       "detail": "Anthropic said its agreement for Colossus 1 would add more than 220,000 NVIDIA processors within a month. It also doubled five-hour Claude Code usage limits on several paid plans.",
       "evidence": "Firsthand",
       "sources": [
@@ -2567,6 +2586,29 @@
       "place": "More dates"
     },
     {
+      "id": "daybreak",
+      "date": "2026-05-11",
+      "month": 5,
+      "topic": "Security & safety",
+      "title": "OpenAI launched Daybreak for security teams",
+      "detail": "OpenAI gave defenders tools to find and fix software flaws. Its Trusted Access program let verified security teams use models with fewer restrictions for authorized work.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://x.com/OpenAI/status/2053939702110269822"
+        },
+        {
+          "label": "OpenAI’s Daybreak program",
+          "url": "https://openai.com/daybreak/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-12&category=social#item-e2fd07ccaa3c"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "m41",
       "date": "2026-05-11",
       "month": 5,
@@ -2587,7 +2629,7 @@
     },
     {
       "id": "m42",
-      "date": "2026-05-12",
+      "date": "2026-05-11",
       "month": 5,
       "topic": "Models",
       "title": "Thinking Machines developed a model that can process new input as it works",
@@ -2700,25 +2742,6 @@
       "place": "More dates"
     },
     {
-      "id": "m44",
-      "date": "2026-05-19",
-      "month": 5,
-      "topic": "Media & language",
-      "title": "Google added conversational video editing to Flow",
-      "detail": "Google introduced Gemini Omni Flash for Flow, beginning with video. Creators could combine different kinds of reference material and use follow-up requests to change a shot.",
-      "evidence": "Firsthand",
-      "sources": [
-        {
-          "label": "Source",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/flow-updates/"
-        }
-      ],
-      "archive": [
-        "https://news.aatf.ai/?date=2026-05-20&category=social#item-29f763301616"
-      ],
-      "place": "More dates"
-    },
-    {
       "id": "m40",
       "date": "2026-05-19",
       "month": 5,
@@ -2734,6 +2757,29 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-05-20&category=news#item-9b04e6c92aa2"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "m44",
+      "date": "2026-05-19",
+      "month": 5,
+      "topic": "Media & language",
+      "title": "Google let Gemini users edit video by describing a change",
+      "detail": "Google introduced Gemini Omni Flash for Flow, beginning with video. Creators could combine different kinds of reference material and use follow-up requests to change a shot.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/flow-updates/"
+        },
+        {
+          "label": "Gemini Omni in the Gemini app",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-20&category=social#item-29f763301616"
       ],
       "place": "Chapter"
     },
@@ -2806,6 +2852,14 @@
         {
           "label": "Source",
           "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+        },
+        {
+          "label": "The nine mathematicians’ account",
+          "url": "https://arxiv.org/abs/2605.20695"
+        },
+        {
+          "label": "Will Sawin’s bound",
+          "url": "https://arxiv.org/abs/2605.20579"
         }
       ],
       "archive": [
@@ -2841,6 +2895,25 @@
       "place": "Chapter"
     },
     {
+      "id": "nexus-preprint",
+      "date": "2026-05-21",
+      "month": 5,
+      "topic": "Mathematics",
+      "title": "DeepMind reported proofs of nine open Erdős problems",
+      "detail": "The team tried 353 open problems with AlphaProof Nexus and used Lean to check the proofs. Its May preprint also reported 44 proofs of conjectures about integer sequences.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://arxiv.org/abs/2605.22763"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-25&category=reddit#item-a73ae324b8f0"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "s25",
       "date": "2026-05-22",
       "month": 5,
@@ -2858,6 +2931,48 @@
         "https://news.aatf.ai/?date=2026-05-26&category=research#item-39276c57bd7a"
       ],
       "place": "Chapter"
+    },
+    {
+      "id": "glasswing-update",
+      "date": "2026-05-22",
+      "month": 5,
+      "topic": "Security & safety",
+      "title": "Glasswing teams found more than 10,000 high or critical security flaws",
+      "detail": "Anthropic and about 50 partners reported their first results with Claude Mythos Preview. Several partners said they were finding vulnerabilities more than ten times as fast as before.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/news/glasswing-initial-update"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-23&category=social#item-db92f1ab5b10"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "sum-product",
+      "date": "2026-05-27",
+      "month": 5,
+      "topic": "Mathematics",
+      "title": "Four mathematicians disproved the sum-product conjecture for real numbers",
+      "detail": "Thomas Bloom, Will Sawin, Carl Schildkraut and Dmitrii Zhelezov found sets of real numbers that gave surprisingly few distinct sums and products. Bloom and Sawin had helped check the unit distance proof a week earlier. The authors said that proof prompted them to try again.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://arxiv.org/abs/2605.28781"
+        },
+        {
+          "label": "How the first proof influenced the second",
+          "url": "https://arxiv.org/html/2605.28781v1#S1"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-29&category=reddit#item-018290187be9"
+      ],
+      "place": "More dates"
     },
     {
       "id": "s26",
@@ -2921,7 +3036,7 @@
       "date": "2026-05-28",
       "month": 5,
       "topic": "Work & business",
-      "title": "Anthropic raises $65 billion in a single round",
+      "title": "Anthropic raised $65 billion at a $965 billion valuation",
       "detail": "Investors valued Anthropic at $965 billion after the financing, up from $380 billion in February.",
       "evidence": "Firsthand",
       "sources": [
@@ -2940,19 +3055,31 @@
       "date": "2026-05-28",
       "month": 5,
       "topic": "Models",
-      "title": "Claude Opus 4.8 let users set the model’s reasoning effort",
-      "detail": "With Claude Opus 4.8, Anthropic added controls on Claude.ai for how much effort the model should spend on a task. It kept Opus 4.7 pricing.",
+      "title": "Claude Code could run hundreds of agents in a single session",
+      "detail": "Anthropic opened a research preview of dynamic workflows alongside Claude Opus 4.8. Claude Code could divide a job among hundreds of agents, run them in parallel and check the results.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://www.anthropic.com/news/claude-opus-4-8"
+        },
+        {
+          "label": "Anthropic’s account of the rewrite",
+          "url": "https://claude.com/blog/introducing-dynamic-workflows-in-claude-code"
+        },
+        {
+          "label": "Jarred Sumner on supervising the agents",
+          "url": "https://bun.com/blog/bun-in-rust"
+        },
+        {
+          "label": "Bun’s May 14 merge",
+          "url": "https://github.com/oven-sh/bun/pull/30412"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-05-29&category=news#item-413d2a83f6fa"
+        "https://news.aatf.ai/?date=2026-05-29&category=social#item-94afe04eb962"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "m47",
@@ -2971,7 +3098,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-05-30&category=news#item-0989e39dac76"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "rubin-ramp",

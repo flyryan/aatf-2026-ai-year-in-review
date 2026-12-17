@@ -743,5 +743,71 @@
     "tier": 1,
     "topic": "Mathematics",
     "extra": []
+  },
+  {
+    "key": "instant",
+    "month": 5,
+    "date": "2026-05-05",
+    "title": "OpenAI made GPT-5.5 Instant the default in ChatGPT",
+    "detail": "In OpenAI’s internal evaluation of high-stakes prompts, the new model made 52.5% fewer false claims than GPT-5.3 Instant.",
+    "why": "The change reached the model people used without selecting one.",
+    "source": "https://openai.com/index/gpt-5-5-instant/",
+    "archive": "https://news.aatf.ai/?date=2026-05-06&category=social#item-b312a2d1597f",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "daybreak",
+    "month": 5,
+    "date": "2026-05-11",
+    "title": "OpenAI launched Daybreak for security teams",
+    "detail": "OpenAI gave defenders tools to find and fix software flaws. Its Trusted Access program let verified security teams use models with fewer restrictions for authorized work.",
+    "why": "Another frontier lab gave software defenders early access to specialized tools.",
+    "source": "https://x.com/OpenAI/status/2053939702110269822",
+    "archive": "https://news.aatf.ai/?date=2026-05-12&category=social#item-e2fd07ccaa3c",
+    "confidence": "primary",
+    "tier": 2,
+    "links": {
+      "OpenAI’s Daybreak program": "https://openai.com/daybreak/"
+    }
+  },
+  {
+    "key": "nexus-preprint",
+    "month": 5,
+    "date": "2026-05-21",
+    "title": "DeepMind reported proofs of nine open Erdős problems",
+    "detail": "The team tried 353 open problems with AlphaProof Nexus and used Lean to check the proofs. Its May preprint also reported 44 proofs of conjectures about integer sequences.",
+    "why": "The preprint preceded the journal article in October.",
+    "source": "https://arxiv.org/abs/2605.22763",
+    "archive": "https://news.aatf.ai/?date=2026-05-25&category=reddit#item-a73ae324b8f0",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "glasswing-update",
+    "month": 5,
+    "date": "2026-05-22",
+    "title": "Glasswing teams found more than 10,000 high or critical security flaws",
+    "detail": "Anthropic and about 50 partners reported their first results with Claude Mythos Preview. Several partners said they were finding vulnerabilities more than ten times as fast as before.",
+    "why": "Teams still had to verify reports, write patches and deliver updates.",
+    "source": "https://www.anthropic.com/news/glasswing-initial-update",
+    "archive": "https://news.aatf.ai/?date=2026-05-23&category=social#item-db92f1ab5b10",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "sum-product",
+    "month": 5,
+    "date": "2026-05-27",
+    "title": "Four mathematicians disproved the sum-product conjecture for real numbers",
+    "detail": "Thomas Bloom, Will Sawin, Carl Schildkraut and Dmitrii Zhelezov found sets of real numbers that gave surprisingly few distinct sums and products. Bloom and Sawin had helped check the unit distance proof a week earlier. The authors said that proof prompted them to try again.",
+    "why": "A model’s counterexample gave mathematicians a reason to reopen another problem.",
+    "source": "https://arxiv.org/abs/2605.28781",
+    "archive": "https://news.aatf.ai/?date=2026-05-29&category=reddit#item-018290187be9",
+    "confidence": "primary",
+    "tier": 2,
+    "links": {
+      "How the first proof influenced the second": "https://arxiv.org/html/2605.28781v1#S1"
+    }
   }
 ]
