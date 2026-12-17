@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {sentence} from '../src/february/copy.ts'
 import {shots,descriptions} from '../src/april/copy.ts'
 import {strokes,factors,point,pencilAt} from '../src/april/nib.ts'
-import {pressPose} from '../src/april/pressPose.ts'
+import {pressPose,pressCamera} from '../src/april/pressPose.ts'
 import {feed,fixCount,roller,wheel} from '../src/april/counter.ts'
 import {flightAt,returns,playerAt,robotAt} from '../src/april/ball.ts'
 import {catchPose,incoming} from '../src/april/catch.ts'
@@ -93,7 +93,16 @@ test('the stamp stays attached to one arm through the reach, contact and release
   for(let j=0;j<=1000;j++){
     const t=j*.01,b=pressPose(t,-5,0)
     near(Math.hypot(b.ex-b.sx,b.ey-b.sy),b.upper)
-    near(Math.hypot(b.ex-b.wx,b.ey-b.wy),92)
+    near(Math.hypot(b.ex-b.wx,b.ey-b.wy),b.lower)
+    const bend=Math.atan2(b.ey-b.wy,b.ex-b.wx)-b.angle
+    assert.ok(Math.abs(bend)<.71,'wrist folds back at '+t)
+    assert.ok(b.ex>b.wx+58,'elbow crosses the wrist at '+t)
+    for(const [w,h] of [[390,844],[768,1024],[1120,994],[1440,810],[1600,600]]){
+      const f=pressCamera(w,h,t,false)
+      assert.ok(f.left+f.width>b.ex+23,'elbow clips at '+t+' on '+w)
+      assert.ok(f.top+f.width*h/w>b.y+10,'stamp clips at '+t+' on '+w)
+      if(w/h>=1.12)assert.ok((548-f.left)/f.width>.419,'counter behind text at '+t+' on '+w)
+    }
     if(prev)assert.ok(Math.hypot(prev.ex-b.ex,prev.ey-b.ey)<5,'elbow snaps at '+t)
     assert.ok(b.lift>=0)
     prev=b

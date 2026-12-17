@@ -2,14 +2,16 @@
 import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises'
-const mockups=['factors','flock','press','rally','journal']
+const mockups=['factors','flock','press','press-left','rally','journal']
 const backgrounds=['stock','walnut','sky','office','hall','arena']
-const cutouts=['printer','quill','bat','catch','stamp']
+const cutouts=['printer','quill','bat','catch']
+// Retain receipts for discarded studies without shipping them in the film.
+const studies=['stamp','grip']
 const masters=[]
 for (const path of ['art/april','public/april'])await mkdir(path,{recursive:true})
 
 import {matte} from './character-matte.mjs'
-for(const slug of [...mockups,...backgrounds,...cutouts]){
+for(const slug of [...mockups,...backgrounds,...cutouts,...studies]){
   const stem='april-'+slug,file='working/masters/'+stem
   const meta=JSON.parse(await readFile(file+'.json','utf8'))
   const {name,model,provider,width,height,alpha,sha256,usage}=meta
@@ -17,6 +19,7 @@ for(const slug of [...mockups,...backgrounds,...cutouts]){
   const bytes=await readFile(file+'.png')
   if(sha256!==createHash('sha256').update(bytes).digest('hex'))throw Error('Master changed: '+stem)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  if(studies.includes(slug))continue
   const dest=(mockups.includes(slug)?'art':'public')+'/april/'+slug+'.webp'
   if(cutouts.includes(slug)){
     const spec=JSON.parse(await readFile('art/briefs/'+stem+'.json','utf8'))

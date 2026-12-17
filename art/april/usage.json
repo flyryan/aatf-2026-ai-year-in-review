@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.0251105,
+  "totalUSD": 1.1634045,
   "masters": [
     {
       "name": "april-factors",
@@ -30,6 +30,16 @@
       "alpha": false,
       "sha256": "82891caa5931ab117a2eff594c1e9d76042cb781f86083ac214c1f68dcfe805f",
       "costUSD": 0.0697005
+    },
+    {
+      "name": "april-press-left",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "c379cdd293775e6225b25a7f3850c30b146d2f91c04bd119b67a030c519c74c9",
+      "costUSD": 0.0682005
     },
     {
       "name": "april-rally",
@@ -160,6 +170,16 @@
       "alpha": true,
       "sha256": "8bc360fce2be08c2856309d88b65eaaa22d9022a15defe7cabf167815c659b07",
       "costUSD": 0.070833
+    },
+    {
+      "name": "april-grip",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": true,
+      "sha256": "de881093641a0c75913bca7adcda7bf7dda5c08ec4b36d38036ef3a377190b57",
+      "costUSD": 0.0700935
     }
   ]
 }

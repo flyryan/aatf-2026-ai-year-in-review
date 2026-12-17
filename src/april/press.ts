@@ -1,24 +1,18 @@
 import {type C,type Paints,ease,spot,pulse,keys,windowed,oval,paint} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {lens,dolly,plate,shot,tallY} from '../march/camera.ts'
+import {lens,plate} from '../march/camera.ts'
 import {blink,type Pose} from '../february/desk.ts'
 import {editor,stampHand} from './stamp.ts'
-import {pressPose} from './pressPose.ts'
+import {pressPose,pressCamera} from './pressPose.ts'
 import {machine,roll} from './roll.ts'
 
 export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
-  room:HTMLImageElement,printer:HTMLImageElement,stamp:HTMLImageElement){
+  room:HTMLImageElement,printer:HTMLImageElement){
   const t=low?(age<6.6?3.3:8.98):age
-  const a=w/h,mobile=a<1.12
   const gaze=ease(.84,2.29,t),count=ease(1,6.15,t)
   const lean=windowed(t,1.15,4.92,5.44,6.27)
   const react=pulse(t,5.81,.24)+.72*pulse(t,7.21,.159)
-  const follow=low?0:windowed(t,5.59,6.943,7.88,9.933)
-  const width=(mobile?Math.max(632,a*828):Math.max(910,560*a))/(1+.066*count)
-  const full=shot(w,h,667-18*count,305,width,mobile?.5:.678,mobile?tallY(a):.526)
-  full.left=Math.min(full.left,1000-width)
-  const target=shot(w,h,667,374,mobile?Math.max(372,a*512):Math.max(559,344*a),mobile?.5:.692,mobile?.613:.493)
-  const cam=dolly(full,target,677,435,follow)
+  const cam=pressCamera(w,h,t,low)
   c.save();lens(c,cam)
   plate(c,room,cam,54,515)
   const pose:Pose={
@@ -42,7 +36,7 @@ export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
   machine(c,printer,t)
   c.restore()
   roll(c,t)
-  stampHand(c,stamp,arm)
+  stampHand(c,arm)
   c.save()
   c.globalCompositeOperation='screen'
   spot(c,685,210,389,470,'#ffcf6b14','#ffdf7600')

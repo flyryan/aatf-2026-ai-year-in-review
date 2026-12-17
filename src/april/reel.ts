@@ -9,7 +9,7 @@ import {drawRally} from './rally.ts'
 import {drawScore} from './scorecard.ts'
 import {caption} from './captions.ts'
 
-const names=['stock','walnut','quill','sky','office','printer','stamp','hall','arena','bat','catch'] as const
+const names=['stock','walnut','quill','sky','office','printer','hall','arena','bat','catch'] as const
 type Plates=Record<typeof names[number],HTMLImageElement>
 export const length=208
 
@@ -40,7 +40,7 @@ export class April{
     c.save()
     if(t<179)drawProof(c,w,h,t-start,low,proof,im.walnut,im.sky,this.playset)
     else if(t<187)drawFlight(c,w,h,t-179,low,im.sky)
-    else if(t<197)drawPress(c,w,h,t-187,low,this.earlier.character,im.office,im.printer,im.stamp)
+    else if(t<197)drawPress(c,w,h,t-187,low,this.earlier.character,im.office,im.printer)
     else if(t<201.42)drawRally(c,w,h,t-197,low,w/h<1.71?im.arena:im.hall,im.bat,im.catch)
     else drawScore(c,w,h,t-197,low,im.walnut,im.stock,im.catch)
     falloff(c,w,h)
