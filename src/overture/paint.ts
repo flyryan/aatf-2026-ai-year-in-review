@@ -48,6 +48,9 @@ export function oval(c:C,x:number,y:number,rx:number,ry:number,fill:Ink,angle=0,
   return paint(c,path,fill,weight,stroke)
 }
 export function type(c:C,txt:string,x:number,y:number,size:number,color:string,font='900 Gotham',align:CanvasTextAlign='left',limit?:number) {
+  // WebKit can cache the first invisible glyph run through the entire
+  // fade until a layout pass. Draw text only once it has visible ink.
+  if(c.globalAlpha<.001)return
   c.save()
   c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic'
   c.font=font.replace(' ', ' '+size+'px ')+', sans-serif'

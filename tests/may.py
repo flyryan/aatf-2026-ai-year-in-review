@@ -1,0 +1,145 @@
+"""Check the local May player. Run under Chromium and ENGINE=webkit."""
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+from film_browser import silence, seek, state, read, audit, compare_seek, engine
+
+root=Path(__file__).resolve().parents[1]
+base=(root/'AATF-2026-May.html').as_uri()
+out=root/'working/qa/may'/('controls-'+engine)
+out.mkdir(exist_ok=True,parents=True)
+faults=[]
+phone=engine=='webkit'
+sizes=[(320,568),(390,844),(430,932),(530,690),(571,571),(768,1024),(480,320),(568,320),
+       (720,450),(844,390),(1000,420),(1120,1000),(1280,720),(1440,900),(1920,690)]
+
+def activated(p,button):
+    if phone:p.locator(button).tap()
+    else:p.locator(button).click()
+
+def controls(p,selectors):
+    for w,h in sizes:
+        p.set_viewport_size({'width':w,'height':h})
+        p.wait_for_timeout(61)
+        hidden=p.evaluate("""selectors=>[...document.querySelectorAll(selectors)].filter(b=>{
+          const r=b.getBoundingClientRect(), t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+          return r.width && (r.left<-.51 || r.top<-.51 || r.right>innerWidth+.51 ||
+             r.bottom>innerHeight+.51 || !b.contains(t))
+        }).map(b=>b.id||b.innerText)""",selectors)
+        if '#tilt' in selectors:p.screenshot(path=out/f'board-{w}.jpg',quality=92)
+        assert not hidden,(w,h,hidden)
+    p.set_viewport_size({'width':390,'height':844} if phone else {'width':1440,'height':900})
+
+def open_player(p,url):
+    p.goto(url)
+    expect(p.locator('#start .invitation')).to_have_text('Play May',timeout=25000)
+    expect(p.locator('#start time')).to_have_text('1:29')
+    expect(p.locator('#full time')).to_have_text('5:27')
+    assert p.evaluate('track.paused && !track.muted && track.volume===1')
+    assert not faults,faults
+
+def visible_ink(p):
+    # Read the canvas before any screenshot or layout invalidation. A repaint
+    # can hide WebKit's failure to draw text first painted at zero opacity.
+    ink=p.locator('#screen').evaluate("""c=>{
+        const w=Math.floor(c.width*.35), h=Math.floor(c.height*.2)
+        const pixels=c.getContext('2d').getImageData(0,0,w,h).data
+        let count=0
+        for(let i=0;i<pixels.length;i+=4){
+            if(pixels[i]>234 && pixels[i+1]>194 && pixels[i+2]>95)count++
+        }
+        return count/(w*h)
+    }""")
+    assert ink>.01,(engine,read(p),ink)
+
+def board(p):
+    seek(p,284.7)
+    expect(p.locator('#tilt')).to_be_visible()
+    controls(p,'#tilt input,#modes button,#bar button,#position')
+    state(p,'paused')
+    p.locator('#angle').focus()
+    p.keyboard.press('Home')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','0 degrees, 7 pairs one unit apart')
+    start=p.locator('#screen').evaluate('c=>c.toDataURL()')
+    p.keyboard.press('End')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
+    assert p.locator('#screen').evaluate('c=>c.toDataURL()')!=start
+    p.keyboard.press('ArrowLeft')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','29.9 degrees, 7 pairs one unit apart')
+    assert read(p)==284.7
+    p.keyboard.press('Home')
+    r=p.locator('#angle').bounding_box()
+    x,y=r['x']+r['width']-2,r['y']+r['height']/2
+    if phone:p.touchscreen.tap(x,y)
+    else:p.mouse.click(x,y)
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
+    p.screenshot(path=out/'nine.jpg',quality=95)
+    audit(p,'paused board')
+    activated(p,'#play')
+    state(p,'playing')
+    expect(p.locator('#tilt')).to_be_hidden()
+    p.wait_for_function('track.currentTime>284.8')
+    p.keyboard.press('k')
+    state(p,'paused')
+    assert 284.7<read(p)<286.7
+    seek(p,289)
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
+    seek(p,295)
+    expect(p.locator('#tilt')).to_be_hidden()
+    print('Pin control, resize, suspension and resume passed',flush=True)
+
+with sync_playwright() as pw:
+    b=pw.webkit.launch() if phone else pw.chromium.launch(channel='chrome')
+    p=b.new_page(offline=True,has_touch=phone,is_mobile=phone,viewport={'width':390,'height':844} if phone else {'width':1280,'height':720})
+    silence(p)
+    p.add_init_script("""{window.Audio=new Proxy(window.Audio,{construct(T,args){return window.track=new T(...args)}})}""")
+    p.on('pageerror',lambda e:faults.append(str(e)))
+    p.on('console',lambda m:faults.append(m.text[:224]) if m.type=='error' else None)
+    p.on('request',lambda r:faults.append(r.url[:140]) if r.url.startswith('http') else None)
+    open_player(p,base)
+    controls(p,'#poster button,#modes button')
+    audit(p,'cover')
+    activated(p,'#start')
+    state(p,'playing')
+    p.wait_for_function('track.currentTime>238.1&&!track.seeking')
+    assert 238<=read(p)<240
+    p.wait_for_function("document.getElementById('position').valueAsNumber>240.2")
+    visible_ink(p)
+    p.keyboard.press('k')
+    state(p,'paused')
+    board(p)
+    for t,phrase in [(239,'two more'),(250,'four in five'),(261,'220,000'),(270,'Make it snow.'),
+        (278,'Erdős'),(289,'nine pairs'),(293,'grows'),(301,'10,000'),(309,'$65 billion'),(316,'hundreds'),(322,'11 days')]:
+        seek(p,t)
+        assert abs(read(p)-t)<.01
+        label=p.locator('#screen').get_attribute('aria-label')
+        assert phrase in label,(t,label)
+        compare_seek(p,t)
+    activated(p,'#info')
+    expect(p.locator('#month')).to_have_value('238')
+    sec=p.locator('[data-sources="238"]')
+    assert sec.locator('section').count()==8
+    assert sec.locator('details').count()==25
+    print('Audio descriptions, arbitrary seeking and 33 source entries passed',flush=True)
+    audit(p,'sources')
+    activated(p,'#story-s24 button')
+    state(p,'playing')
+    p.wait_for_function('track.currentTime>276.1&&!track.seeking')
+    assert 276<=read(p)<278
+    p.keyboard.press('k')
+    activated(p,'#reduce')
+    expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
+    for i,t in enumerate([241,252,263,271,279,284,289,293,303,311,324]):
+        seek(p,t)
+        p.screenshot(path=out/f'reduced-{i}.jpg',quality=88)
+    seek(p,327);state(p,'end')
+    controls(p,'#bar button,#modes button,#position')
+    activated(p,'#replay');state(p,'playing')
+    assert 238<=read(p)<240
+    p.goto('about:blank')
+    open_player(p,base+'#t=286')
+    state(p,'paused')
+    expect(p.locator('#tilt')).to_be_visible()
+    assert read(p)==286
+    assert not faults,faults
+    print('PASS',engine,flush=True)
+    b.close()
