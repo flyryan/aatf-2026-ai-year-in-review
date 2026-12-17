@@ -1,7 +1,7 @@
 import {C,Paints,paint,tint,oval,spot,ease,mix,keys,windowed,type,pulse} from '../overture/paint.ts'
 import {head,Gaze} from '../overture/face.ts'
 import {chest,writingArm,readingArm} from '../overture/arms.ts'
-import {delivery,flock} from './planes.ts'
+import {Squadron} from './planes.ts'
 import {rand} from '../stage/math.ts'
 
 function notebook(c:C){
@@ -34,8 +34,8 @@ function follow(c:C,p:Paints,t:number,small:boolean,reduced:boolean){
   const returning=windowed(t,5.26,5.75,6.48,7.23)
   const dx=-7*launch+4*returning,dy=2*Math.sin(3*t)-10*launch+4*returning
   const gaze:Gaze={
-    look:keys(t,[[0,-.36],[.6,-.63],[1.62,-.91],[2.62,-.86],[3.88,.34],[4.52,.58],[5.34,.57],[5.56,-.88],[6.02,-.73],[6.19,.07],[6.59,-.46],[7.68,-.47]]),
-    down:keys(t,[[0,.93],[.74,.91],[1.73,-.18],[2.64,-.81],[5.24,-.8],[5.73,-.16],[6.02,.63],[6.31,-.18],[6.57,.99],[7.49,.54]]),
+    look:keys(t,[[0,-.36],[.6,-.63],[1.62,-.91],[2.62,-.86],[3.88,.24],[4.52,.58],[5.27,.57],[5.66,-.65],[6.02,-.87],[6.34,-.73],[6.6,-.52],[7.68,-.47]]),
+    down:keys(t,[[0,.93],[.59,.83],[1.54,small?-.44:-.1],[2.86,-.81],[5.24,-.8],[5.73,-.52],[6.02,.06],[6.31,.67],[6.57,.99],[7.49,.54]]),
     blink:reduced?0:pulse(t,.49,.07)+pulse(t,4.93,.072)+pulse(t,6.88,.067),
     wide:windowed(t,.71,1.13,4.39,5.64)+.61*returning,glint:.5+.5*launch,
     smile:keys(t,[[0,.19],[.6,.02],[2.07,.85],[3.52,1],[5.27,.59],[6.12,.24],[7.01,.96]]),
@@ -60,7 +60,7 @@ function follow(c:C,p:Paints,t:number,small:boolean,reduced:boolean){
   c.restore()
 }
 
-export function flight(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,night:HTMLImageElement,sketch:HTMLCanvasElement){
+export function flight(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,night:HTMLImageElement,sketch:HTMLCanvasElement,planes:Squadron){
   const aspect=w/h, small=aspect<1.12, from=1-ease(.06,3.54,t)
   // Extend the open sky above the portrait crop. The window frame and the
   // desk stay registered as the camera pulls back to follow the flock.
@@ -83,8 +83,7 @@ export function flight(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,n
     oval(c,x,y,.46+rand(i+7),.46+rand(i+7),'#fff9da');c.restore()
   }
   follow(c,p,scene,small,reduced)
-  flock(c,scene,top,small)
-  delivery(c,t,sketch,false,cx,cy,vw,vh,reduced)
-  delivery(c,t,sketch,true,cx,cy,vw,vh,reduced)
+  planes.prepare(vw*z,vh*z,small)
+  planes.draw(c,t,sketch,cx,cy,vw,vh,reduced)
   c.restore()
 }

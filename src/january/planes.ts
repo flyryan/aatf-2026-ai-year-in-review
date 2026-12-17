@@ -1,127 +1,135 @@
-import {C,Point,ease,mix,paint,spot,oval,tint,type,pulse} from '../overture/paint.ts'
-import {rand,sat} from '../stage/math.ts'
+import {type C,spot,oval,ease,mix} from '../overture/paint.ts'
+import {rand} from '../stage/math.ts'
+import {Glider,drawGlider,origin,type Pose,type Knot} from './glider.ts'
+import {Delivery} from './delivery.ts'
 
-// Each sheet has five connected facets. Its spine follows the tangent to
-// the flight path, and the outer wings roll around that spine in the turn.
-export function plane(c:C,x:number,y:number,len:number,angle:number,roll:number,red=false){
-  const h=Math.cos(roll)*.32, z=Math.sin(roll)*.21,crease=.16*Math.cos(roll)
-  c.save();c.translate(x,y);c.rotate(angle);c.scale(len,len)
-  const nose:Point=[.63,0],spine:Point=[-.35,crease],left:Point=[-.47,-h+z],right:Point=[-.47,h+z]
-  const l:Point=[-.32,-.048+z],r:Point=[-.32,.026+z]
-  const edge=red?'#5a1e1a':'#594536'
-  const face=(a:Point,b:Point,color:string)=>{
-    const p=new Path2D();p.moveTo(...nose);p.lineTo(...a);p.lineTo(...b);p.closePath()
-    paint(c,p,color,.009,edge)
-  }
-  if(red)spot(c,0,0,1,.66,'#f44919a1','#d41f1700')
-  face(spine,r,red?'#8b2322':'#7b624e')
-  face(left,l,red?'#ff795a':'#fff6d5')
-  face(l,spine,red?'#ab2920':'#a18a6a')
-  face(r,right,red?'#fe442e':'#ffe8b6')
-  const rim=new Path2D();rim.moveTo(...left);rim.lineTo(...nose);rim.lineTo(...right)
-  paint(c,rim,null,.01,red?'#ffac73':'#fffdea')
-  paint(c,'M-.41 -.035 L.44 0 L-.3 -.008Z',red?'#99332f':'#8158325b')
-  c.restore()
-}
-function spline(points:Point[],t:number){
-  const u=sat(t)*(points.length-1),i=Math.min(points.length-2,Math.floor(u)),s=u-i
-  const at=(di:number)=>points[Math.max(0,Math.min(i+di,points.length-1))]
-  const value=(j:number)=>{
-    const a=at(-1)[j],b=at(0)[j],d=at(1)[j],e=at(2)[j]
-    return b+s*.5*(d-a+s*(2*a-5*b+4*d-e+s*(3*(b-d)+e-a)))
-  }
-  return {x:value(0),y:value(1)}
-}
-export function flock(c:C,t:number,top:number,small:boolean){
-  const sky=top+(small?Math.max(236,(561-top)*.308):74)
-  const points:Point[]=[[532,485],[552,397],[460,336],[414,240],[476,sky+66],[631,sky+18],[744,sky],[928,sky-39],[1250,sky-175]]
+export const flockSize=100
+export function routes(width:number,height:number,small:boolean){
+  // Block the flight in the camera's frustum. Each key gives a sightline
+  // and distance to the eye. The nose follows the actual spatial velocity.
+  const left=(small?564:500+(1000-width)*.21)-width*.5,right=left+width
+  const top=562.5-height
+  const sky=small?Math.min(151,top+height*.303):top+65
+  const launch=small?left+width*.18:Math.max(left+width*.166,170)
+  const bend=small?left+width*.23:Math.max(405,left+width*.402)
+  const elbow=small?left+width*.43:left+width*.524
+  const xout=right+199
+  const initial:Knot[]=[
+    [.21,505,475,848],[.65,392+(small?48:0),422,668],[1.25,launch+32,339,441],
+    [1.71,launch,281,523],[2.27,bend-32,232,669],
+    [2.88,elbow,sky+77,730],[3.56,left+.627*width,sky+3,841],
+    [4.29,left+.834*width,sky-18,1040],[4.95,xout,sky-47,1320]
+  ]
+  // In portrait there is open sky over the city. Let the planes climb
+  // through it before rolling away, keeping the flight clear of the headline.
   if(small){
-    points.splice(2,3,[436,352],[396,(356+sky)*.5],[436,sky+53])
+    initial[3][2]=mix(337,sky,.23)
+    initial[4][2]=mix(337,sky,.54)
+    initial[5][2]=mix(337,sky,.83)
   }
-  const start=1-ease(.2,1.9,t)
-  const beam=ease(.22,.78,t)*(1-ease(4.51,5.52,t))
-  if(beam>0){
-    c.save();c.globalCompositeOperation='screen';c.globalAlpha=beam
-    spot(c,531,478,116,49,'#fff2ac','#ffbb3821','#ffed9d00')
-    for(let i=0;i<47;i++){
-      const v=(t*.73+rand(i))%1
-      oval(c,531+v*(rand(i+1.24)-.5)*112+13*Math.sin(v*5),473-v*144,1.5*(1-v),2*(1-v),'#ffe88e')
+  const flock=[new Glider(0,initial,99)]
+  const curve=(i:number)=>{
+    const rank=(i-1)/(flockSize-5)
+    const side=rand(i*13.76)*2-1
+    const e=rand(i+3.52),d=rand(i+.91),l=rand(i*7.98)*2-1
+    const delay=.42+3.32*rank+.087*rand(i*16.83)
+    const duration=(4.26+rand(i)*.53)*(1-rank*.555)
+    const near=rand(i+9.44)>.884
+    const exitPoint=small?left+width*.36:left+width*.54
+    const center=small?left+width*.211:Math.max(381,bend-64)
+    const first=small?left+151:386
+    const z=near?906+e*135:1420+e*695
+    const path:Knot[]=[
+      [0,505+side*32,477+8*l,853-38*d],
+      [.143,first+31+68*side,418+17*l,972+159*e],
+      [.301,center+87*side,mix(397,sky,.27)+19*l,z*.77],
+      [.454,center+18+83*side,mix(397,sky,.505)+24*l,z],
+      [.596,exitPoint+49*side,mix(397,sky,.783)+28*l,z*(1+.13*d)],
+      [.765,left+width*(.714+.038*side),sky+19+48*l,z*(1.18+.35*d)],
+      [1,xout,sky-100+112*l,z*1.71]
+    ]
+    // A wider flight line for each row in the formation. Keep the inside
+    // of the turn clear of the copy even on square tablet viewports.
+    for(const key of path){
+      if(!small){
+        const safe=left+width*.445+19+43*e
+        const avoid=1-ease(185,273,key[2]-top)
+        key[1]=mix(key[1],Math.max(key[1],safe),avoid)
+      }
+      key[0]=delay+duration*key[0]
     }
-    c.restore()
+    return new Glider(i,path,near?55:38+14*e)
   }
-  for(let i=99;i>=0;i--){
-    const lead=i===0,fraction=i/100
-    const delay=lead?0:.23+fraction*3.1+rand(i*.773)*.17
-    const dt=t-.3-delay
-    if(dt<0)continue
-    const v=dt*.17+ease(3.87,6.28,t)*(.61*fraction+.05)
-    if(v>1)continue
-    const at=spline(points,v),before=spline(points,v-.004),after=spline(points,v+.004)
-    const dir=Math.atan2(after.y-before.y,after.x-before.x)
-    const spread=lead?0:ease(.03,.25,v)*(small?68:86)*(.7+.3*Math.sin(5*v))*(1-ease(.81,1,v)*.5)
-    const side=(rand(i*1.8)-.5)*spread*1.83+spread*.18*Math.sin(2.6*t+i*17)
-    const bank=.23+.62*Math.sin(v*18+rand(i+3)*2)
-    const z=lead?1.32:.44+rand(54+i)*.54
-    const len=(lead?58:31)*z*(.42+.58*ease(.014,.136,v))*(1+.41*start)
-    const x=at.x-side*Math.sin(dir),y=at.y+side*Math.cos(dir)
-    c.save()
-    c.globalAlpha=ease(0,.18,dt)*(.72+.28*ease(.42,1,z))
-    if(lead||z>.77){
-      const path=new Path2D();path.moveTo(x,y);path.lineTo(x-len*1.51*Math.cos(dir),y-len*1.51*Math.sin(dir))
-      paint(c,path,null,lead?2.3:1.2,lead?'#ff9a7640':'#ffeac126')
-    }
-    plane(c,x,y,len,dir+.17*Math.sin(v*15+i),bank,lead)
-    c.restore()
-  }
-  // A few close flybys give the camera depth without blanketing the type.
+  for(let i=1;i<=96;i++)flock.push(curve(i))
+  // Three sheets pass close enough to see the paper's doubled edge and
+  // the valley fold below it. They fly out past the lens, never fading in place.
   for(let j=0;j<3;j++){
-    const phase=(t-2.21-j*.59)/1.3
-    if(phase<=0||phase>=1)continue
-    const x=mix(small?279:-153,538,phase),y=563+94*j-193*phase+49*Math.sin(3*phase)
-    c.save();c.globalAlpha=1-ease(.79,1,phase)
-    plane(c,x,y,mix(232,35,phase),-.24-.63*phase,.8-.77*phase)
-    c.restore()
+    const delay=1.33+.731*j
+    const path:Knot[]=[
+      [delay,511,473,833],[delay+.38,429,430+17*j,659],
+      [delay+.95,launch+53,398+49*j,413],[delay+1.41,left-218,263+112*j,197]
+    ]
+    flock.push(new Glider(97+j,path,76+j*6))
   }
+  // The first two scouts circle back from opposite sides. The last part
+  // of each approach levels out just above the notebook before touchdown.
+  const white:Knot[]=[
+    [4.86,left-207,193,1649],[5.25,left-18,289,1135],[5.74,small?351:274,410,802],
+    [5.98,407,470,831],[6.10,437,481,852]
+  ]
+  const red:Knot[]=[
+    [4.99,xout,sky-36,2088],[5.31,left+.817*width,sky+19,1705],
+    [5.66,small?546:556,sky+99,1392],[5.97,453,284,1089],
+    [6.17,454,381,963],[6.34,482,447,895],[6.50,528,485,868]
+  ]
+  if(small){red[2][2]=mix(267,sky,.53);red[3][2]=mix(321,sky,.19)}
+  return {flock,returns:[new Glider(1,white,84,true),new Glider(0,red,98,true)]}
 }
 
-// The plane lands point first. Two wings hinge outward as a single folded
-// map. The upper map is the actual first view of the steerable scene.
-export function delivery(c:C,t:number,art:HTMLCanvasElement,main:boolean,cx:number,cy:number,vw:number,vh:number,reduced:boolean){
-  const now=t-(main?6.5:6.1)
-  if(now<-.94)return
-  const settle=reduced?1:ease(-.9,0,now)
-  const fold=reduced?+(now>0):ease(-.08,.53,now)
-  const push=reduced?+(t>=9):ease(7.61,9.24,t)
-  const px=main?579:461,py=main?424:449
-  const k=mix(.1,.97,settle)
-  const x=mix(px+(main?491:-610)*(1-settle),cx,main?push:0)
-  const y=mix(py-(1-settle)*485-78*Math.sin(settle*Math.PI),cy,main?push:0)
-  const tilt=(1-push)*(main?-.133:.173)
-  const depth=main?mix(Math.min(157/vw,119/vh)*k,1,push):.139*k
-  const W=vw*depth,H=main?vh*depth:87
-  c.save();c.translate(x,y)
-  if(fold<.6)plane(c,0,0,112*k,(main?2.1:.6)-.59*fold,.64*(1-settle),main)
-  if(fold>0){
-    c.rotate(tilt)
-    const f=Math.cos((1-fold)*1.42),pad=6*(1-push)
-    c.save();c.scale(f,.48+.52*fold)
-    c.globalAlpha*=ease(0,.29,fold)
-    const k=Math.hypot(c.getTransform().a,c.getTransform().b)
-    c.shadowColor='rgba(26,16,12,'+.51*(1-push)+')';c.shadowOffsetY=11*k;c.shadowBlur=9*k
-    c.fillStyle='#fff5dc';c.fillRect(-W/2-pad,-H/2-pad,W+2*pad,H+2*pad)
-    c.shadowColor='transparent'
-    if(main)c.drawImage(art,-W/2,-H/2,W,H)
-    else{
-      c.save();c.scale(W/128,H/87)
-      paint(c,'M-64 -43H12Q-13 -22 -5 -9T-40 21L-42 43H-64Z','#508a96')
-      paint(c,'M-26 33Q-11 -1 5 3Q29 12 34 -28',null,1.8,'#926b40')
-      oval(c,34,-28,4.7,4.7,'#ca3621')
-      c.restore()
-    }
-    c.globalAlpha*=(1-push)*(1-.78*fold)
-    c.fillStyle=tint(c,-W/2,0,W/2,0,'#120f1c52','#ffefbf96','#170c0ec7','#ffe990bb','#35201b4d')
-    c.fillRect(-W/2,-H/2,W,H)
-    c.restore()
+function light(c:C,t:number){
+  const beam=ease(.22,.7,t)*(1-ease(3.94,4.68,t))
+  if(beam<=0)return
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha*=beam
+  spot(c,503,478,116,49,'#fff2ac','#ffbb3821','#ffed9d00')
+  for(let i=0;i<43;i++){
+    const v=(t*.75+rand(i))%1
+    oval(c,503+v*(rand(i+1.24)-.51)*112+13*Math.sin(v*5),473-v*118,1.5*(1-v),2*(1-v),'#ffe88e')
   }
   c.restore()
+}
+export class Squadron{
+  private layout=''
+  private path?:ReturnType<typeof routes>
+  private paper=new Delivery()
+  prepare(width:number,height:number,small:boolean){
+    const key=[width.toFixed(1),height.toFixed(1),small].join('/')
+    if(key===this.layout)return
+    this.path=routes(width,height,small)
+    this.layout=key
+  }
+  draw(c:C,t:number,art:HTMLCanvasElement,cx:number,cy:number,vw:number,vh:number,reduced:boolean){
+    const time=reduced?3.51:t
+    const poses:Pose[]=[]
+    const add=(item:Glider)=>{
+      const pose=item.pose(time)
+      if(pose)poses.push(pose)
+    }
+    if(!reduced||t<6.12){
+      light(c,time)
+      this.path!.flock.forEach(add)
+      if(!reduced)this.path!.returns.forEach(add)
+    }
+    poses.sort((a,b)=>a.position.z-b.position.z)
+    for(const p of poses){
+      const {x,y,len}=origin(p)
+      if(y>399){
+        const alpha=ease(399,461,y)*p.alpha*.56
+        c.save();c.globalAlpha*=alpha*.82
+        spot(c,x+6,Math.max(482,y+14),len*.78,12,'#3d1c0eae','#2b160700')
+        c.restore()
+      }
+    }
+    for(const p of poses)drawGlider(c,p)
+    this.paper.draw(c,t,art,cx,cy,vw,vh,reduced)
+  }
 }
