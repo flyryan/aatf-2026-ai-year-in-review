@@ -1,0 +1,105 @@
+{
+  "totalUSD": 0.642588,
+  "masters": [
+    {
+      "name": "january-proof",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ce80ead8a0f265d82b3370abb6183f2eeac45bfc6e86e4817575399902dbcc56",
+      "costUSD": 0.0845265
+    },
+    {
+      "name": "january-flight",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "86419d384e6375402d9df8a29d2a39a50c45544a11bd2d2b71ebfdb4c13024bb",
+      "costUSD": 0.07644
+    },
+    {
+      "name": "january-mill",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "6dafdad0926ab9fcdf32ed9a15dd1106f4ac128835f8feca244c8dd260f50ec3",
+      "costUSD": 0.060291
+    },
+    {
+      "name": "january-mars",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "af530ab5803345cb78c1fb88a36a3554d716052cd7e9396e7f136071167588e2",
+      "costUSD": 0.072366
+    },
+    {
+      "name": "january-newsroom",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "006c99c6570758fb9eacdd3c9c0bfcb4bd9e0587671ccbc8776e5e835f76884d",
+      "costUSD": 0.0679905
+    },
+    {
+      "name": "january-coast",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f002a9f8026a1422bbf48c72be0875435aabe6b580450c42cfe82d384c5f37f5",
+      "costUSD": 0.091257
+    },
+    {
+      "name": "january-plaster",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "90a84b1b27691391334d35492677734e9d18f17e22a986c233bfeba4be32cb52",
+      "costUSD": 0.041811
+    },
+    {
+      "name": "january-meadow",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "16526f632dce2168612bdbeae28e0613e48cb74ae71b9916a46af224e90b24e1",
+      "costUSD": 0.041757
+    },
+    {
+      "name": "january-trail",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "afa323874956f883b453b98483e27d52f603ff5dea5ee24e4629f2a77b084fc8",
+      "costUSD": 0.045585
+    },
+    {
+      "name": "january-terrain",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "7da31242745392dcb808bf42535c5111ae4ac24b61df743e977d0f0583cde6af",
+      "costUSD": 0.060564
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Make a flat, seamless repeating hand-painted albedo texture, showing only the old sunlit ivory whitewash stucco plaster surface of the windmill from this movie concept. An extreme closeup of just the WALL MATERIAL, filling the entire square image. The scale covers the full height of the windmill wall by the same width. 95 percent white, palest cream and faded warm ivory light, broken warm watercolor color washes, gouache grain and flecks. Only 4 small clusters where the plaster has slightly crumbled to reveal a couple weathered brick outlines, very light sandy ochre and apricot, with extremely thin brown ink outlines, very small chips and cracks. No roof, no structure, no windows, geometry, cast shadow, lighting directions, doors, sky, corners, blades, posts, borders, props, landscape or writing. Flat frontal view of one wall texture to be wrapped around a cylinder. Match the beautiful feature animation painted style of the source.",
+  "refs": [
+    "masters/january-mill.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1024
+}

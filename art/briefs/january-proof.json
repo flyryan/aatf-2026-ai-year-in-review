@@ -1,0 +1,11 @@
+{
+  "prompt": "A production mockup of a single frame of AATF's illustrated film, the next page after our reference image. Full bleed close overhead view on this same hand-painted newsroom desk. A warm ivory book page occupies most of frame. Our hero Skunky's near-black silver circuit patterned furry paw pins the paper at bottom left. Across the diagonal right half, a rich midnight petrol sheet full of fine syntax-colored mathematical code on one side curls over with believable foreshortening, its reverse is ivory with handsome typeset factorials in mathematical notation. This impossible translation MATTERS. Tactile cast shadows and side lighting. One red pencil-made check, tiny binder clip, edges of previous pages. The still readable left half has a restrained printed red date 'January 6, 2026', giant black Gotham headline 'GPT-5.2 Pro solved Erdős problem 728' and the elegant mathematical example '3! × 5! = 6!' underneath. Illuminate that lower equation with the pool of brass lamp light. Bold shapes, shallow angle, no panels, no extraneous headlines or logos. The second reference is for paw and character identity ONLY.",
+  "refs": [
+    "reference/january-press.jpg",
+    "reference/january-film.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

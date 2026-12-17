@@ -1,0 +1,11 @@
+{
+  "prompt": "Exact 16:9 theatrical animation production keyframe, from the next sequence of the interactive short film in the two references. Keep the hand inked 1940s-inspired cel rendering, deep teal window light, tactile wood textures, rich saffron lamplight. NOT the lettering or the earlier props. Skunky sits at his drawing desk small and intent on the right third in three-quarter view, torso cropped at waist. He looks up eyes wide and his ears perk as an extraordinary, gracefully curving flock of tiny warm ivory paper airplanes swoops UP out of his sketchbook into a vast deep blue evening sky. One red paper airplane leads them. Big crisply folded planes in near foreground on lower left edge; the rising arc of paper planes is seen in sweeping perspective, none covering his face. Tiny amber rectangles of lit windows far below between thin cottony midnight clouds. His short black furry arms connect to two neat black paws resting squarely on the desk. Keep face, collar, tail and white circuit tracery identical. The headline 'Kimi K2.5 could put up to 100 agents on one request.' occupies a reserved dark area in the upper left third in bold high contrast ivory Gotham sans-serif, '100 agents' larger and saffron gold. No other words, logos, no frames, no dashboard. The scale and emotional surprise of opening a room onto a whole universe.",
+  "refs": [
+    "reference/january-film.jpg",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

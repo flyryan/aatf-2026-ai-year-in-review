@@ -1,0 +1,10 @@
+{
+  "prompt": "Produce the PERFECT empty wide background plate for the scene in this reference. Preserve the entire full frame composition, the camera angle and position of objects. REMOVE every bit of lettering, every last paper airplane in sky and foreground, the whole skunk and tail, the little book and papers on desk, and all their shadows. Replace by an uninterrupted view of the empty warmly lit walnut desk foreground in bottom fifth, deep midnight newsroom city lights in distance with gently atmospheric gold windows, wide open night sky with few softly drawn clouds, sparse stars. The lamp and desk are to remain and the open casement on right edge stays put. Keep the center lower half empty for future compositing of a character and notebook. Keep the exquisitely textured theatrical cel painting finish, hand-inked outlines under warm honey light, the original deep dark navy sky, no washes of new color. No characters, animals, text, marks, logotypes, planes, birds or extra objects.",
+  "refs": [
+    "masters/january-flight.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

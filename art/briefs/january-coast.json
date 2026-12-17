@@ -1,0 +1,10 @@
+{
+  "prompt": "Create a pristine animation background plate by removing the windmill, path, gulls, ALL fences, field and flowers in the foreground. Keep the dramatic cloudscape, horizon, the lovely turquoise water with white spray and line of cliffs along the coast behind the mill exactly as is. Remove the WHOLE foreground down to and INCLUDING the bottom right headland, revealing more of that sea, whitecaps, few offshore rocks and the cliffs beyond it behind where it was. Restore any hidden portions of clouds in the sky seamlessly. The horizon stays EXACTLY 68% of the way down the image. This is the painted FAR background only, seen below from high up on a headland in this location. Preserve rich petrol blues up top, the deep turquoise sea, rosy cumulus clouds, golden hour highlights, paper grain, paint textures and delicate theatrical ink contours of the original. Full bleed 16:9. No animals, birds, people, huts, buildings, human objects, fences, boats, mills, cars, ships, steps, posts, wires or words.",
+  "refs": [
+    "masters/january-mill.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "From this animation painting create a flat repeating texture swatch for ground. Perfectly orthographic directly overhead full bleed view STRAIGHT DOWN onto four meters of the hillside meadow grass only. No perspective, no sky, no horizon. ALL 4 EDGES TILE SEAMLESSLY. Cover the whole canvas with hand brushed interlocking strokes, green ochre grass, little flax and wavy muted honey yellow highlights, fine paper grain and occasional small hand inked blades, preserving the theatrical cel painting style on the hillside above the cliffs in the bottom third. Variations of warm olive to golden yellow-brown in little patches on a wider olive canvas. No large contrasting shapes, even lighting, not too bright, even amount of detail, no noticeable pattern, no specific lighting direction, edge to edge no border. Absolutely no roads, dirt, pebbles, flowers, rocks, fences, buildings, animals, writing, objects or shadows.",
+  "refs": [
+    "masters/january-mill.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1024
+}

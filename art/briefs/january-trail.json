@@ -1,0 +1,10 @@
+{
+  "prompt": "Create one square seamless, repeating, flat, top-down ground albedo texture of ONLY the warm sand and gravel that makes up the little country lane in this film. A 2 by 2 meter patch of ONLY the old pale, ivory and sandy golden cream footpath, unbroken edge to edge. A few small flat stones and dark taupe pebbles, a few very fine ink scratches, broken warm watercolor washes, theatrical movie background art. Top-down, no perspective, no shadows, absolute uniform lighting. No grass, plants, different borders, path edges, tracks, fences, structures, scenery, buildings, lettering, writing, skies or other objects. The entire square is just the stony earth texture for a moving camera.",
+  "refs": [
+    "masters/january-mill.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1024
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Make a perfectly clean reusable background painting from this exact Mars mockup including its original composition, palette, lighting and scale. Preserve the entire location, framing and Martian valley perspective. REMOVE ALL the lettering, date, headlines, annotations, type, the white path/track, the rover and its shadow, the red pin and animal paw/arm. Seamlessly paint in the natural cratered terrain behind these removed elements. The valley floor from the bottom edge to the upper middle of the picture is uncluttered apricot rust fine sand between two banks of gentle ripples, passable through the middle, no objects or tracks. Keep cliffs dark and rich to left and long shadows on ochre boulders on right. Preserve the beautifully carved golden-orange and dark rust tones, hand-inked outlines and finely grained painterly cel feel. Maximal detailed clean production-quality full-bleed 16:9 animated feature background. No border, no roads, no other objects, no icons or text anywhere.",
+  "refs": [
+    "masters/january-mars.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

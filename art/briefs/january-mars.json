@@ -1,0 +1,10 @@
+{
+  "prompt": "Single cinematic illustrated keyframe for a browser film, rich and painterly cel textures in the same world as the reference. Use the reference for the warm light, illustrated aesthetic and lettering treatment only. No glass, no mascot head. In a single expansive, dramatically raked overhead view of Mars, a beautifully observed small NASA Perseverance rover with six wheels and white body on the lower right, seen from high above between banks of wind carved dark ripples in a rocky rust-red Martian valley. Raking late light from upper left catches ridges in beautiful gold and small craquelure ochre boulders cast shadows. One thin ivory route line behind it crosses the terrain in the center and sweeps through the open channel. Like a landscape made physical out of a gorgeous scientific survey map. The jet black charcoal furry paw of our hero, with white circuit traces along the wrist, barely enters at bottom right to place a little red push pin on the route. The left third is a dark rusty shadow for a bold amber and ivory Gotham sans-serif caption 'Claude helped plan 456 meters of driving on Mars.' A little dateline 'January 30, 2026' overhead. No further words, no boxes, labels, numbers or badges. A real physical space.",
+  "refs": [
+    "reference/january-film.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}
