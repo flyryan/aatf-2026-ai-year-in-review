@@ -47,8 +47,10 @@ def exercise(p):
         else:
             p.clock.fast_forward(interval*1000)
         elapsed+=interval
-    assert elapsed==600
-    expect(p.locator('#position')).to_have_text('10:00 / 10:00')
+    assert elapsed<=15*60
+    assert int(p.locator('#playhead').get_attribute('max'))==elapsed
+    duration=rows[-1]['Out (hh:mm:ss)'][3:]
+    expect(p.locator('#position')).to_have_text(f'{duration} / {duration}')
     expect(p.locator('#roll')).to_have_text('Replay')
     p.click('#roll')
     p.clock.fast_forward(7900)
@@ -61,7 +63,7 @@ def exercise(p):
     p.click('#previous')
     expect(p.locator('#playhead')).to_have_value('7')
     p.select_option('#scenePicker',label='November')
-    expect(p.locator('#playhead')).to_have_value('465')
+    expect(p.locator('#playhead')).to_have_value(str(sum(int(r['Seconds']) for r in rows[:next(i for i,r in enumerate(rows) if r['Chapter']=='November')])))
     p.locator('#stageNotes').uncheck()
     expect(p.locator('#actionNote')).to_be_hidden()
     p.locator('#stageNotes').check()
@@ -87,7 +89,7 @@ def exercise(p):
         p.clock.run_for(60)
         if width in (320,390):
             sample(p, "script-w"+str(width))
-    print(engine,len(rows),"shots through 10:00. Checked all shot times, chapters, captions, rewind and controls.")
+    print(engine,len(rows),f"shots through {duration}. Checked all shot times, chapters, captions, rewind and controls.")
     assert not errors,errors[:4]
 
 with sync_playwright() as pw:

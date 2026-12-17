@@ -107,7 +107,7 @@ def compile_outline():
         assert month == m['month']
         scenes = [dict(title=m['title'],copy=m['copy'],refs=m['refs'],film=m.get('film'))] + m['beats']
         sequence = sorted((s for s in scenes if s.get('film')),key=lambda b:b['film']['order'])
-        assert 4 <= len(sequence) <= 5
+        assert len(sequence) >= 4
         # A film's first action may precede the lead story of the reading edition.
         if 'feature' in m:
             feature = next(s for s in scenes if m['feature'] in s['refs'])

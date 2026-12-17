@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-Proposed guided runtime of **10:00**, with open-ended stops and a separate reading mode. The local browser prototype still shows the earlier short cut.
+The timed script runs **10:24**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through April](../AATF-2026-April.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -8,7 +8,7 @@ Start with a single desk and keep returning to it. Each time, let the reader rec
 
 ## How to pace the year
 
-The film covers four or five stories a month. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.
+Give the year’s biggest developments enough time to show what changed, who had access and what happened next. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.
 
 **The promise**  
 The last page of the 2025 review stays on Skunky’s desk. January through March establish the five sessions, one shared codebase and a game without instructions.
@@ -109,17 +109,17 @@ Keep the game independent of the benchmark. Show the recorded move in the film a
 
 [Read the March outline](2026-outline.md#march)
 
-### 02:49–03:28 · April · Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview
+### 02:49–03:52 · April · Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing
 
-> Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.
+> Anthropic unveiled Claude Mythos Preview. It found a 27-year-old security flaw in OpenBSD.
 
-Skunky writes three numbers, follows the last flight over the city and leans in as the printer speeds up. He catches the loose ball at the table and files the April 2025 scorecard with the April 2026 publication date.
+A mechanical glasswing butterfly lights up above the workbench. Skunky sketches three numbers, follows the growing flight over the city and stamps the last of 271 Firefox fixes. A stray table tennis ball lands in his paw.
 
-Keep the journal and the April 2025 scorecard for June. The later card counts professional opponents Ace beat at least once, one in December 2025 and three in March 2026. [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/)
+Give the Mythos announcement and the Mozilla fixes their own dates. The lights count successful test attempts. The press counts fixes. Save the key for June’s Fable suspension and keep the scorecard for the return to Sony’s matches. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing)
 
 [Read the April outline](2026-outline.md#april)
 
-### 03:28–04:09 · May · An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture
+### 03:52–04:33 · May · An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture
 
 > An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.
 
@@ -129,7 +129,7 @@ The small puzzle explains unit distance. The counterexample concerns arbitrarily
 
 [Read the May outline](2026-outline.md#may)
 
-### 04:09–04:50 · June · Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano
+### 04:33–05:14 · June · Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano
 
 > Sony disclosed that Ace beat Olympic medalist Miu Hirano twice on April 21. The paper describing its earlier losses came out the next day.
 
@@ -139,7 +139,7 @@ Give the publication date and the match date the same size. Let the reader see t
 
 [Read the June outline](2026-outline.md#june)
 
-### 04:50–05:31 · July · Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
+### 05:14–05:55 · July · Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
 
 > Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.
 
@@ -149,7 +149,7 @@ Give the ARC comparison its own scale. The March launch number was a different t
 
 [Read the July outline](2026-outline.md#july)
 
-### 05:31–06:11 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+### 05:55–06:35 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
 
 > DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.
 
@@ -159,7 +159,7 @@ Keep the forecast cone visible. On the zeta diagram, use a proportion label and 
 
 [Read the August outline](2026-outline.md#august)
 
-### 06:11–07:04 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### 06:35–07:28 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
 
 > OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
 
@@ -169,7 +169,7 @@ Distinguish the equations from a glass of real water. Keep the smooth force in v
 
 [Read the September outline](2026-outline.md#september)
 
-### 07:04–07:45 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 07:28–08:09 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
@@ -179,7 +179,7 @@ Keep the three withdrawn papers separate from the work on the Riemann hypothesis
 
 [Read the October outline](2026-outline.md#october)
 
-### 07:45–08:45 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 08:09–09:09 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -189,7 +189,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 08:45–09:32 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 09:09–09:56 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
@@ -231,7 +231,7 @@ Write an original four-bar phrase for the review. Bring it back at a new tempo i
 Keep screening trials, simulations, payroll records and estimates in their own units. Leave room for the people whose work or access to a service was affected. [Jan 30 · PubMed](https://pubmed.ncbi.nlm.nih.gov/41620232/) · [Feb 23 · Nature](https://www.nature.com/articles/s41591-026-04297-7) · [Mar 18 · crosssense.com](https://www.crosssense.com/blog/crosssense-wins-the-longitude-prize-on-dementia/) · [May 4 · Lighthouse Reports](https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/) · [Jun 30 · Ramp](https://ramp.com/data/ai-jobs-impact/paper) · [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/) · [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) · [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/) · [Dec 15 · Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report)
 
 **Who could turn it off?**  
-One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/project/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/hugging-face-incident-and-misalignment/) · [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
+One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/hugging-face-incident-and-misalignment/) · [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
 
 **Where the power came from**  
 Follow the machine from January’s announcement to production, rented capacity and shipments. Give the water and land stories their own dates and locations. [Jan 5 · NVIDIA](https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer) · [Jan 9 · Meta](https://about.fb.com/news/2026/01/meta-nuclear-energy-projects-power-american-ai-leadership/) · [May 15 · The Guardian](https://www.theguardian.com/technology/2026/may/15/developer-withdraws-plans-for-perth-datacentre-after-fierce-community-opposition) · [May 31 · NVIDIA](https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory) · [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/) · [Aug 25 · OpenAI](https://openai.com/index/jalapeno-first-results/) · [Sep 21 · California](https://www.gov.ca.gov/2026/09/21/governor-newsom-signs-most-comprehensive-data-center-laws-in-the-nation-providing-communities-more-control-on-water-electricity-and-land-use/) · [Sep 26 · The Guardian](https://www.theguardian.com/world/2026/sep/26/ai-datacentre-hyperscale-india-andhra-pradesh-village-google-confiscated-land) · [Oct 27 · NVIDIA](https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure) · [Nov 17 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/)

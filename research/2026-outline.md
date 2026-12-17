@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The ten-minute film follows 52 stories across twelve months. The reading edition has 127 stories and 148 source-linked entries in the main text. Another 148 appear in the monthly reading lists. December remains open.
+The film follows 53 stories across twelve months. The reading edition has 128 stories and 148 source-linked entries in the main text. Another 148 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -15,7 +15,7 @@ The ten-minute film follows 52 stories across twelve months. The reading edition
 | [January](#january) | GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials | Kimi could put up to 100 agents on one task. Google let subscribers explore worlds generated from their own images. NASA revealed how Claude helped plan two Mars rover drives. |
 | [February](#february) | Sixteen Claude agents wrote a C compiler that built the Linux 6.9 kernel | Stripe merged over 1,000 pull requests a week from coding agents. Google’s Lyria 3 turned a photo into music. Gemini’s score on a visual puzzle test rose from 31.1% to 77.1% in three months. |
 | [March](#march) | Karpathy’s autoresearch could run about 100 training experiments overnight | Smart glasses could guide someone through making tea. Claude could operate a Mac from a request sent by phone. On a new test of unfamiliar games, the leading model scored 0.51%. |
-| [April](#april) | Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview | Kimi tripled its agent limit to 300. Figure demonstrated an hourly production cycle for humanoid robots. At Deezer, AI-generated tracks accounted for 44% of new uploads. |
+| [April](#april) | Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing | Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model. |
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | A proof inspired by GPT-5.4 Pro settled three number theory conjectures. Anthropic raised $65 billion and leased an entire SpaceX data center. |
 | [June](#june) | Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano | A US directive interrupted access to Claude Fable 5. OpenAI and Broadcom unveiled their Jalapeño chip. OpenAI and Anthropic submitted confidential IPO filings. |
 | [July](#july) | Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years | OpenAI nearly tripled GPT-5.6 Sol’s score on the same games by changing what the software remembered. Moonshot released the weights for its 2.8-trillion-parameter Kimi K3. |
@@ -217,9 +217,13 @@ Researchers compared eleven AI models with human responses to two sets of advice
 
 ## April
 
-### Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview
+### Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing
 
-On April 7, Anthropic announced Project Glasswing. It gave selected teams early access to Claude Mythos Preview to check software for security flaws. On April 21, Mozilla reported that Firefox 150 fixed 271 vulnerabilities its team had identified while testing an early version of the model. [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Apr 7 · Anthropic](https://www.anthropic.com/project/glasswing)
+Anthropic unveiled Claude Mythos Preview on April 7 and held back a public release. The model had found a security flaw in OpenBSD that went unnoticed for 27 years. In a lab test using Firefox 147’s JavaScript engine, Opus 4.6 produced a working exploit twice in several hundred attempts. Mythos succeeded 181 times when Anthropic repeated the test. Project Glasswing gave Apple, Microsoft and other partners early access to find and fix flaws in widely used software. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing)
+
+### Mozilla fixed 271 security flaws in Firefox after testing Claude Mythos Preview
+
+On April 21, Mozilla shipped Firefox 150 with fixes for 271 security flaws its engineers had found while testing an early version of Mythos Preview. Mozilla’s engineers said they had yet to find a class of bug that a skilled researcher could spot and the model could not. [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/)
 
 ### Google released four Gemma 4 models under the Apache 2.0 license
 

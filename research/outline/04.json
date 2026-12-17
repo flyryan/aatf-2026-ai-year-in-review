@@ -1,10 +1,9 @@
 {
   "month": 4,
-  "title": "Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview",
-  "copy": "On April 7, Anthropic announced Project Glasswing. It gave selected teams early access to Claude Mythos Preview to check software for security flaws. On April 21, Mozilla reported that Firefox 150 fixed 271 vulnerabilities its team had identified while testing an early version of the model.",
+  "title": "Mozilla fixed 271 security flaws in Firefox after testing Claude Mythos Preview",
+  "copy": "On April 21, Mozilla shipped Firefox 150 with fixes for 271 security flaws its engineers had found while testing an early version of Mythos Preview. Mozilla’s engineers said they had yet to find a class of bug that a skilled researcher could spot and the model could not.",
   "refs": [
-    "w29",
-    "w25"
+    "w29"
   ],
   "beats": [
     {
@@ -15,16 +14,30 @@
       ]
     },
     {
+      "title": "Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing",
+      "copy": "Anthropic unveiled Claude Mythos Preview on April 7 and held back a public release. The model had found a security flaw in OpenBSD that went unnoticed for 27 years. In a lab test using Firefox 147’s JavaScript engine, Opus 4.6 produced a working exploit twice in several hundred attempts. Mythos succeeded 181 times when Anthropic repeated the test. Project Glasswing gave Apple, Microsoft and other partners early access to find and fix flaws in widely used software.",
+      "refs": [
+        "w25"
+      ],
+      "film": {
+        "order": 1,
+        "seconds": 24,
+        "line": "Anthropic unveiled Claude Mythos Preview. It found a 27-year-old security flaw in OpenBSD. In Anthropic’s Firefox test, Opus 4.6 produced a working exploit twice. Mythos did it 181 times. Anthropic restricted access to Mythos. Through Project Glasswing, security teams got early access to patch flaws before attackers could exploit them.",
+        "move": "A mechanical butterfly lifts off a brass key. Two lights appear in its glass wings, then fade. For Mythos, 181 lights sweep across those same wings. The butterfly folds its wings and lands on the key as the story turns to who could use the model.",
+        "sound": "Two glass notes for Opus. A rising run of 181 notes for Mythos. The brass wings fold and the feet touch the key."
+      }
+    },
+    {
       "title": "GPT-5.4 Pro proved a 1966 conjecture about sets of integers",
       "copy": "Liam Price asked GPT-5.4 Pro about a problem Paul Erdős, András Sárközy and Endre Szemerédi posed in 1966. Take a set of positive integers in which no member divides another. Give each number n a weight of 1/(n log n), using the natural logarithm. The conjecture puts an upper bound on the total weight. As the smallest allowed number grows, that bound approaches 1. Price posted the model’s argument on April 13.",
       "refs": [
         "primitive"
       ],
       "film": {
-        "order": 1,
+        "order": 2,
         "seconds": 10,
         "line": "GPT-5.4 Pro proved a 60-year-old conjecture about divisibility.",
-        "move": "The camera follows the desk from March’s windmill to Skunky’s paper. He writes 6, 10 and 15, then links the pairs by their common factors. No number divides another.",
+        "move": "The camera tilts down from the brass key to Skunky’s paper. He writes 6, 10 and 15, then links the pairs by their common factors. No number divides another.",
         "sound": "The three links sound at frequencies in the ratio 2 to 3 to 5."
       }
     },
@@ -49,7 +62,7 @@
         "s22"
       ],
       "film": {
-        "order": 4,
+        "order": 5,
         "seconds": 11,
         "line": "Sony’s table tennis robot lost both matches against the pros. By the time Nature published the results, Ace had beaten four pros.",
         "move": "The ball lands in Skunky’s paw. Turn the April 2025 scorecard to the later wins and show the publication date beside it. Bring both back in June.",
@@ -70,10 +83,10 @@
         "m35"
       ],
       "film": {
-        "order": 2,
+        "order": 3,
         "seconds": 8,
         "line": "Kimi K2.6 could run up to 300 agents at once, triple January’s limit.",
-        "move": "Start with January’s 100 paper planes. Two more groups of 100 join them above the city.",
+        "move": "The January date and the 5 in K2.5 roll up to April 20 and K2.6. The hundreds digit turns as two more groups of 100 planes join the first 100 above the city.",
         "sound": "Bring back January’s flight theme. One plane passes close to the camera."
       }
     },
@@ -108,19 +121,19 @@
     "a13",
     "m32"
   ],
-  "shot": "Skunky writes three numbers, follows the last flight over the city and leans in as the printer speeds up. He catches the loose ball at the table and files the April 2025 scorecard with the April 2026 publication date.",
-  "indexTitle": "Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview",
-  "summary": "Kimi tripled its agent limit to 300. Figure demonstrated an hourly production cycle for humanoid robots. At Deezer, AI-generated tracks accounted for 44% of new uploads.",
-  "caption": "Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.",
-  "spot": "w29",
-  "seconds": 39,
-  "direction": "Keep the journal and the April 2025 scorecard for June. The later card counts professional opponents Ace beat at least once, one in December 2025 and three in March 2026.",
-  "feature": "w29",
+  "shot": "A mechanical glasswing butterfly lights up above the workbench. Skunky sketches three numbers, follows the growing flight over the city and stamps the last of 271 Firefox fixes. A stray table tennis ball lands in his paw.",
+  "indexTitle": "Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing",
+  "summary": "Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model.",
+  "caption": "Anthropic unveiled Claude Mythos Preview. It found a 27-year-old security flaw in OpenBSD.",
+  "spot": "w25",
+  "seconds": 63,
+  "direction": "Give the Mythos announcement and the Mozilla fixes their own dates. The lights count successful test attempts. The press counts fixes. Save the key for June’s Fable suspension and keep the scorecard for the return to Sony’s matches.",
+  "feature": "w25",
   "film": {
-    "order": 3,
+    "order": 4,
     "seconds": 10,
     "line": "Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.",
-    "move": "Skunky follows a roll of paper from the printer to the pile on his desk. One check mark represents one fix.",
+    "move": "The butterfly returns in a glint on the brass press. Each check mark stands for a fix. Skunky stamps the last fold with his left paw.",
     "sound": "The press speeds up. A stamp lands after the last fix."
   }
 }

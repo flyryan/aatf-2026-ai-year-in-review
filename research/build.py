@@ -197,7 +197,7 @@ def render(timeline):
         'outline':''.join(chapter(m) for m in months),
         'month_options':''.join(opt(m['month'],m['name']) for m in months),
         'scenes':str(stats['scenes']),'guided':str(stats['guidedScenes']),'selected':str(stats['inCopy']),
-        'side':str(stats['selected']-stats['inCopy']),'duration':stamp_clock(duration),'sub':h(book['sub']),
+        'side':str(stats['selected']-stats['inCopy']),'duration':stamp_clock(duration),'seconds':str(duration),'sub':h(book['sub']),
         'overture':script_table(book['opening']),'ending':script_table(book['finale']),
         'passes':paragraph_rows(book['passes']),'acting':paragraph_rows(book['cast']),
         'rhythm':timing(),'clockrefs':mini_links('s46 s56'),'svgtest':art_test(),

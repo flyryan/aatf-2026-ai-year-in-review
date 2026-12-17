@@ -10,6 +10,10 @@ out = root/'working/qa'/('reader' if engine=='chromium' else 'reader-'+engine)
 out.mkdir(parents=True,exist_ok=True)
 research = json.loads((root/'research/2026-catalog.json').read_text())
 stats = research['summary']
+with (root/'research/2026-shot-list.csv').open(encoding='utf-8-sig') as stream:
+    timeline=list(csv.DictReader(stream))
+november=next(row['In (hh:mm:ss)'][3:] for row in timeline if row['Chapter']=='November')
+duration=timeline[-1]['Out (hh:mm:ss)'][3:]
 errors = []
 
 def shot(page,name):
@@ -87,7 +91,7 @@ def run(p):
         if w!=320:shot(p,'script'+str(w))
         p.locator('#plan-november a[href^="#rehearsal?"]').click()
         expect(p.locator('#watchLabel')).to_have_text('Sep · 0 h')
-        expect(p.locator('#position')).to_have_text('07:45 / 10:00')
+        expect(p.locator('#position')).to_have_text(f'{november} / {duration}')
         expect(p.locator('#roll')).to_be_in_viewport()
     resize(1366)
     p.click('#showTimes')

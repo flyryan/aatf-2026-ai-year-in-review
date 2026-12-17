@@ -4,14 +4,14 @@
     "selected": 296,
     "stories": 373,
     "prior": 99,
-    "words": 6367,
-    "scenes": 127,
+    "words": 6457,
+    "scenes": 128,
     "daily": 363,
     "links": 370,
     "firsthand": 355,
-    "sources": 435,
-    "guidedScenes": 52,
-    "guidedSeconds": 600,
+    "sources": 436,
+    "guidedScenes": 53,
+    "guidedSeconds": 624,
     "through": "2026-12-15"
   },
   "records": [
@@ -1894,13 +1894,17 @@
       "date": "2026-04-07",
       "month": 4,
       "topic": "Security & safety",
-      "title": "Anthropic gave software maintainers early access to Claude Mythos Preview",
-      "detail": "Anthropic launched Project Glasswing with partners including Apple, Google and Microsoft. It limited access to Claude Mythos Preview so selected teams could look for security problems in widely used software.",
+      "title": "Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing",
+      "detail": "Anthropic withheld the model from public release. Selected partners and more than 40 other organizations that maintain critical software could use it to find and fix security flaws.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
-          "url": "https://www.anthropic.com/project/glasswing"
+          "url": "https://www.anthropic.com/glasswing"
+        },
+        {
+          "label": "Anthropic’s Firefox test and OpenBSD finding",
+          "url": "https://www.anthropic.com/research/mythos-preview"
         }
       ],
       "archive": [

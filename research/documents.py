@@ -17,7 +17,7 @@ origin = 'https://news.aatf.ai/'
 window = 'January 1 through December 15, 2026'
 metadata = [
     ('What the counts mean',
-     f'The 2025 timeline contained {stats["prior"]} bullets. The reading edition has {stats["scenes"]} stories drawing on {stats["inCopy"]} catalog entries. The ten-minute film follows {stats["guidedScenes"]} of the stories. The dated lists add {stats["selected"]-stats["inCopy"]} more. Another {stats["stories"]-stats["selected"]} remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.'),
+     f'The 2025 timeline contained {stats["prior"]} bullets. The reading edition has {stats["scenes"]} stories drawing on {stats["inCopy"]} catalog entries. The film follows {stats["guidedScenes"]} of the stories. The dated lists add {stats["selected"]-stats["inCopy"]} more. Another {stats["stories"]-stats["selected"]} remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.'),
     ('How we built the file',
      'We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Separate reviews covered models, software and media, science and medicine, and the businesses and communities affected. Further passes checked every four-month stretch for gaps, then checked the chapter copy against the evidence. We combined duplicate accounts of the same event and kept follow-up results with new evidence.'),
     ('What a date means',
@@ -151,7 +151,7 @@ def shots():
 def validate():
     assert len(months) == 12 and len(data)==stats['stories']
     assert len(book['opening']) == 6 and len(book['finale']) == 3
-    assert duration == stats['guidedSeconds'] == 600
+    assert duration == stats['guidedSeconds'] and duration <= 15 * 60
     for m in months:
         assert m['spot'] in {k for s in m['scenes'] for k in s['refs']}
         assert m['inCopy']+len(m['also'])>m['prior']

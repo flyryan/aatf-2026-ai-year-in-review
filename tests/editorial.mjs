@@ -28,19 +28,20 @@ test('one clock runs at 30 h/s, rewinds once, then stops at 30 hours', () => {
   }
 })
 
-test('the self-contained script covers all twelve months in ten uninterrupted minutes', () => {
+test('the self-contained script covers all twelve months without a gap and stays within 15 minutes', () => {
   let cursor = 0
   for (const shot of reel) {
     assert.equal(shot.start, cursor)
     assert.ok(shot.end > cursor)
     cursor = shot.end
   }
-  assert.equal(cursor, 600)
+  assert.ok(cursor <= 15 * 60)
+  assert.match(reader,new RegExp('id="playhead"[^>]*max="'+cursor+'"'))
   assert.equal(cursor, catalog.summary.guidedSeconds)
   const chapters = reel.filter(s => !['Opening', 'Close'].includes(s.month))
   assert.equal(chapters.length, catalog.summary.guidedScenes)
   assert.equal(chapters[0].start, 52)
-  assert.equal(chapters.at(-1).end, 600 - 28)
+  assert.equal(chapters.at(-1).end, cursor - 28)
   const months = [...new Set(chapters.map(s => s.month))]
   assert.equal(months.length, 12)
   for (const [i, month] of months.entries()) {

@@ -18,7 +18,7 @@ def textfile(name, entries):
 def outline():
     doc = ['# '+book['title'],f'Working outline · {window}',
            book['intro']+' '+refs('s46 s56'),
-           f'The ten-minute film follows {stats["guidedScenes"]} stories across twelve months. The reading edition has {stats["scenes"]} stories and {stats["inCopy"]} source-linked entries in the main text. Another {stats["selected"]-stats["inCopy"]} appear in the monthly reading lists. December remains open.',
+           f'The film follows {stats["guidedScenes"]} stories across twelve months. The reading edition has {stats["scenes"]} stories and {stats["inCopy"]} source-linked entries in the main text. Another {stats["selected"]-stats["inCopy"]} appear in the monthly reading lists. December remains open.',
            '[Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)',
            '## The year at a glance',
            '| Month | Lead | What else happened |\n| --- | --- | --- |\n'+'\n'.join(
@@ -38,10 +38,10 @@ def outline():
 
 def production():
     doc=['# '+book['title']+' · Production plan',
-         f'Proposed guided runtime of **{stamp_clock(duration)}**, with open-ended stops and a separate reading mode. The local browser prototype still shows the earlier short cut.',
+         f'The timed script runs **{stamp_clock(duration)}**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through April](../AATF-2026-April.html).',
          book['sub'],'[Timed script for the entire sequence](2026-screen-script.md) · [Shot list for editing](2026-shot-list.csv)',
          '## How to pace the year',
-         'The film covers four or five stories a month. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.',
+         'Give the year’s biggest developments enough time to show what changed, who had access and what happened next. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.',
          *['**'+a+'**  \n'+b for a,b in book['passes']],
          '## First 52 seconds']
     for time,title,line,move,sound,src in book['opening']:

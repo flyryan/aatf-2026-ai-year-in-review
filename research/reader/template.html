@@ -55,12 +55,12 @@
   <div class="pageIntro">
    <h1 id="plantitle">How the year unfolds</h1>
    <p class="lead">@@sub@@</p>
-   <p class="muted">Proposed runtime of @@duration@@ before pauses · @@guided@@ stories in the film · @@scenes@@ in the reading edition</p>
+   <p class="muted">@@duration@@ before pauses · 15:00 maximum · @@guided@@ stories in the film · @@scenes@@ in the reading edition</p>
   </div>
   <nav class="contents" aria-label="Storyboard sections"><a href="#overture">Opening</a><a href="#rhythm">Chapter timing</a><a href="#clocks">Fermat replay</a><a href="#acting">Skunky</a><a href="#returns">Callbacks</a><a href="#steps">Build order</a></nav>
   <div class="essay">
    <div id="rehearsal" class="part js">
-    <h2>Play the ten-minute script</h2>
+    <h2>Play the timed script</h2>
     <p>Preview the captions at their proposed pace. The notes describe Skunky’s movements, the camera and the sound. The Fermat clock plays in November.</p>
     <div class="reel">
      <div class="filmbar">
@@ -75,7 +75,7 @@
      <div class="playerbuttons">
       <button type="button" id="roll" class="primary">Play</button>
       <label for="playhead" class="visually-hidden">Script position</label>
-      <input id="playhead" type="range" min="0" max="600" step="1" value="0">
+      <input id="playhead" type="range" min="0" max="@@seconds@@" step="1" value="0">
       <button type="button" id="previous" class="action" aria-label="Previous shot">Previous</button>
       <button type="button" id="advance" class="action" aria-label="Next shot">Next</button>
      </div>

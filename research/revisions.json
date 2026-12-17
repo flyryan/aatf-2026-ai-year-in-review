@@ -975,8 +975,13 @@
     "title": "Meta released Muse Spark in the Meta AI app and on the web"
   },
   "w25": {
-    "title": "Anthropic gave software maintainers early access to Claude Mythos Preview",
-    "archive": "https://news.aatf.ai/?date=2026-04-08&category=social#item-3275f03e942b"
+    "title": "Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing",
+    "archive": "https://news.aatf.ai/?date=2026-04-08&category=social#item-3275f03e942b",
+    "source": "https://www.anthropic.com/glasswing",
+    "links": {
+      "Anthropic’s Firefox test and OpenBSD finding": "https://www.anthropic.com/research/mythos-preview"
+    },
+    "detail": "Anthropic withheld the model from public release. Selected partners and more than 40 other organizations that maintain critical software could use it to find and fix security flaws."
   },
   "w26": {
     "title": "Meta and Broadcom agreed to design custom AI chips"
