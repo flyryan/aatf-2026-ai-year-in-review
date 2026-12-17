@@ -49,6 +49,22 @@ def ready(p):
     wait_for(p,"track.readyState>0 && Math.abs(track.duration-238)<.05")
     assert not errors,errors
 
+def check_headline(p,t):
+    # The accessible caption can be correct even when WebKit caches an
+    # invisible glyph run. Check the picture during playback, before
+    # screenshots or DOM changes can cause a corrective repaint.
+    coverage=p.evaluate("""()=>{
+        const canvas=document.getElementById('screen')
+        const w=Math.floor(canvas.width*.42),h=Math.floor(canvas.height*.24)
+        const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data
+        let n=0
+        for(let j=0;j<pixels.length;j+=4){
+            if(pixels[j]>232 && pixels[j+1]>187 && pixels[j+2]>92)n++
+        }
+        return n/(w*h)
+    }""")
+    assert coverage>.01,('missing headline',kind,t,coverage)
+
 def check_site(p):
     paths=sorted(f for f in site.rglob('*') if f.is_file() and f.name!='_headers')
     # Hash the bytes actually served, including the seekable audio and all
@@ -138,6 +154,8 @@ with sync_playwright() as pw:
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
+            if t in (66,77,176,184,194,201,209,221,235):
+                check_headline(p,t)
             take(p,'run-'+str(t),True)
         wait_for(p,"document.body.dataset.state==='end'")
         assert p.evaluate('seeks')==0
