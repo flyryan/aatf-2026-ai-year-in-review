@@ -249,6 +249,19 @@ test('December flips once and March counts one, two, three on the four recorded 
   }
 })
 
+test('one pencil stroke follows the date underline with no extra tap after the last flip',()=>{
+  const score=read('tools/april-score.py').split('def scorecard():')[1].split('def journal():')[0]
+  const [,start,end]=read('src/april/journal.ts').match(/const appear=ease\(([\d.]+),([\d.]+),t\)/)
+  const strokes=[...score.matchAll(/o\.pencil_stroke\(([\d.]+),([\d.]+),/g)]
+  assert.equal(strokes.length,1)
+  const [,at,length]=strokes[0]
+  near(Number(at)+4,cut.rally+Number(start))
+  near(Number(at)+Number(length)+4,cut.rally+Number(end))
+  for(const [,tap] of score.matchAll(/o\.tap\(([\d.]+),/g)){
+    assert.ok(Number(tap)+4<cut.rally+7.13,'only the card landing should tap')
+  }
+})
+
 test('Skunky catches the return palm out, then turns the same grip toward the camera',()=>{
   const sounds=read('tools/april-score.py')
   assert.ok(sounds.includes('place('+(cut.rally+catchTime-4).toFixed(2)+',glove'))

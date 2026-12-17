@@ -117,19 +117,29 @@ def paper(start, length, db, pan0, pan1, bend):
                     db - uniform(16, 25) + 10*bend, pan0+(pan1-pan0)*a)
 
 
+def pencil_stroke(start, length, speed, level, *, travel=None):
+    """Graphite moving across paper, independent of the tip touching down."""
+    t = time(length)
+    u = t / length
+    graphite = .67*noise(t, 1050, 4600) + .3 * noise(t, 4600, 9000)
+    fibers = .87*noise(t, 420, 835) + .49*noise(t, 1950*speed, 2250*speed)
+    pressure = (1 + .69*drift(t, 99) + .43*drift(t, 311)) * np.sin(np.pi * u)**1.17
+    pressure *= (.83 + .28*drift(t,37) + .19*np.sin(u*TAU*2.05))
+    # Each stroke changes pitch with direction and speed.
+    s = np.cumsum(speed * (1770 + 378*drift(t, 25) + 190*np.sin(TAU*u))) / SR
+    if travel is None:
+        pan = .31 + .05*np.sin(TAU*u)
+    else:
+        # Build pressure gradually on a single, uninterrupted line.
+        pressure *= smooth(2*u)
+        pan = travel[0] + (travel[1]-travel[0])*smooth(u)
+    print_sound(start, pressure*(graphite + fibers + .43*np.sin(TAU*s)), level-1, pan, .12)
+
+
 def pencil(start, durations):
     tap(start, -35, .28, .2)
     for offset, length, speed, level in durations:
-        t = time(length)
-        u = t / length
-        graphite = .67*noise(t, 1050, 4600) + .3 * noise(t, 4600, 9000)
-        fibers = .87*noise(t, 420, 835) + .49*noise(t, 1950*speed, 2250*speed)
-        pressure = (1 + .69*drift(t, 99) + .43*drift(t, 311)) * np.sin(np.pi * u)**1.17
-        pressure *= (.83 + .28*drift(t,37) + .19*np.sin(u*TAU*2.05))
-        # Each stroke changes pitch with direction and speed.
-        s = np.cumsum(speed * (1770 + 378*drift(t, 25) + 190*np.sin(TAU*u))) / SR
-        print_sound(start+offset, pressure*(graphite + fibers + .43*np.sin(TAU*s)),
-                    level-1, .31 + .05*np.sin(TAU*u), .12)
+        pencil_stroke(start+offset, length, speed, level)
 
 
 def air(start, length, db, lo, hi, pan, attack, release, late=.0):

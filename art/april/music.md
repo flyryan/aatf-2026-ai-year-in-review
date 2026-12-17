@@ -31,7 +31,7 @@ Times are seconds from the first frame of the opening. April runs from 169 to 23
 | | 232.13 | The December score clicks to 1. |
 | | 232.55, 232.87, 233.19 | The March score flips through 1 and 2 before settling on 3. |
 | | 232.87–236.00 | The piano plays D, A, F♯ and E as the view settles on the journal. |
-| | 233.41 | A soft tap lands on the publication date. |
+| | 233.11–233.41 | A pencil draws one line beneath the publication date. |
 
 ## Reflections in the glass
 

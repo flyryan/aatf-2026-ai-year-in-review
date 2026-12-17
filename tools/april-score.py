@@ -511,7 +511,9 @@ def scorecard():
         digit = resonance(t*speed,[(321,.58,.014),(556,.54,.013),(1310,.37,.012)])
         digit += .62*noise(t,732,3990)*np.exp(-t/.0046)
         place(at,digit*fade(t,.001,.039),-29.6 if at==228.87 else -27.6,side,.22)
-    o.tap(229.41,-28,.14,.63)
+    # Follow the date underline in journal.ts from 8.11 to 8.41 seconds.
+    # Only the flipping digits should click.
+    o.pencil_stroke(229.11,.30,1.06,-30.5,travel=(.07,.33))
 
 
 def journal():
