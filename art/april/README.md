@@ -32,6 +32,8 @@ The [receipts](usage.json) include all 21 Nano Banana 3 jobs through OpenRouter,
 
 The [music notes](music.md) list the contact times. The film uses a continuous 238-second score. Only the new combined score adds the April pickup under the end of March.
 
+The [workroom fades](../../src/april/timing.ts) carry the pictures and headlines together through dark blue. After Skunky lifts the stamp, the room fades out over 0.54 seconds. The court takes 0.32 seconds to reach full brightness, leaving 0.30 seconds before the first forehand.
+
 ## Build and verify locally
 
 The ordinary build uses the prepared art and audio. It makes no model calls. Run from the repository root. The player embeds all media and text. Only opening an external source article requires internet access.

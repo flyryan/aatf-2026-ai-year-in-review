@@ -74,8 +74,21 @@ def frames(p):
           // frames on either side here, then sample the contact below.
           const seams=[169,...boardExit,173,173.78,...wingPasses,175.55,175.86,176,179,184,187.264,189,189.13,
                        193.87,194.35,197,198.12,205.61,207,209.4,
-                       211.2,213,214.7,215.46,215.83,216,216.38,217,217.42,218,223.60,224.14,224.84,225.1,225.285,225.35,230.5799,230.5801,231.04,231.72,232.08,
+                       211.2,213,214.7,215.46,215.83,216,216.38,217,217.42,218,223.60,224.14,224.84,225.1,225.285,225.35,
+                       226.46,227,227.32,230.5799,230.5801,231.04,231.72,232.08,
                        232.24,233.477,234.13,234.55,234.87,235.19].map(t=>delta(draw(t-.00001),draw(t)))
+          // At half opacity a minute time step can round the entire
+          // overlay up one 8-bit value. Check the fade itself at film
+          // speed, including its midpoint, for dark flashes or reversals.
+          const ink=draw(227)
+          const ramp=(duration,n)=>{
+            const distance=i=>delta(ink,draw(227+duration*i/n))
+            const full=distance(n)
+            const values=Array.from({length:n+1},(_,i)=>distance(i)/full)
+            return full>5&&Math.abs(values[n/2]-.5)<.05&&
+              values.slice(1).every((v,i)=>v>values[i]&&v-values[i]<1.8/n)
+          }
+          const fade=ramp(-.54,16)&&ramp(.32,10)
           // The reduced-motion flight changes stills at 209.4 and 211.2.
           const still=[169.3,170.8,172.54,174,177,179,181,183,184.1,186,187.81,189.7,192.9,195,196.3,
             198,203,206,207.55,209.47,210.85,211.3,212.73,215.08,216.53,217.01,218.12,222.3,224,225.67,227.4,229.54,230.8,231.6,232.58,233.4,236.11]
@@ -83,14 +96,14 @@ def frames(p):
           const repeat=[169.03,169.26,169.54,169.96,170.72,171.54,172.29,173.39,174.33,175.63,177.14,180.64,181.74,
             182.28,182.62,182.93,183.07,185.72,187.73,190.4,191.2,192.4,195.1,
             197.76,198.14,201.62,202.57,204.35,205.02,205.46,206.73,207.47,208.06,209.12,209.4,210.05,210.7,211.91,212,214.31,215.17,215.52,215.8,215.97,216.14,216.45,217.39,217.46,217.82,219.5,222.75,
-            223.1,223.55,224.14,224.81,225.1,225.17,225.35,225.64,226.2,226.52,227.62,228.57,229.54,230.35,
+            223.1,223.55,224.14,224.81,225.1,225.17,225.35,225.64,226.2,226.52,226.82,227,227.14,227.62,228.57,229.54,230.35,
             230.58,231.02,231.46,231.91,232.73,233.47,234.06,234.62,234.97,235.12,237.91].map(t=>{
               const a=draw(t);draw(t<199?223.7:175.27);return delta(a,draw(t))
             })
-          return {seams,still:Math.max(...still),repeat:Math.max(...repeat)}
+          return {seams,fade,still:Math.max(...still),repeat:Math.max(...repeat)}
         }""",[w,h])
         print('camera and motion',w,h,data,flush=True)
-        assert max(data['seams'])<.03 and data['still']<.1 and data['repeat']<.1,data
+        assert data['fade'] and max(data['seams'])<.03 and data['still']<.1 and data['repeat']<.1,data
 
     # The headline is fully up for a second before the first gear
     # turns. Sample the upper brass wheel where its spokes are visible.

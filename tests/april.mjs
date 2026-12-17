@@ -119,6 +119,24 @@ test('gear speed is continuous at the first sheet, the last imprint and the stop
   near(gearAngle(stop),gearAngle(contact))
 })
 
+test('the stamp clears before the room fades and the court is up ahead of the first forehand',()=>{
+  const out=cut.rally-.54,up=cut.rally+.32
+  assert.ok(out>cut.pressAction+release+1)
+  assert.ok(cut.rally+returns[1].t-up>=.29)
+  assert.equal(roomFade(out),0)
+  assert.equal(roomFade(cut.rally),1)
+  assert.equal(roomFade(up),0)
+  for(const [start,end,direction] of [[out,cut.rally,1],[cut.rally,up,-1]]){
+    let previous=roomFade(start)
+    for(let i=1;i<=30;i++){
+      const alpha=roomFade(start+(end-start)*i/30)
+      const step=direction*(alpha-previous)
+      assert.ok(step>0&&step<.051)
+      previous=alpha
+    }
+  }
+})
+
 test('all 271 audio contacts agree with the counter, including the tens and hundreds carries',()=>{
   assert.equal(fixCount(.99),0)
   for(let n=1;n<=271;n++){
