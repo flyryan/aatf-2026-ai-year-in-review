@@ -1,0 +1,10 @@
+{
+  "prompt": "Repaint this exact room as an empty background clean cel animation set. Preserve the original style, dark tonality, rich colors, side light, vertical frames, delicate bokeh and delicate grain, moonlight and painterly detail viewed with a short depth of field. Keep the beautiful dark night, soft focus of the workshop, and horizontal honey-brown wooden table edge and empty tabletop in the bottom third, its horizon absolutely FLAT, running across from left edge to right edge. Completely remove butterfly, key, light spots, glints, reflections, shadows of objects, typography, numbers, and all other props. There's just a rich dark midnight blue softly defocused workshop interior with a moonlit window on the right, and empty wooden desktop at bottom. Empty table has a soft little pool of moonlight in the center-right. Very important, no lettering, NO BUTTERFLY. Full bleed landscape background, no border.",
+  "refs": [
+    "masters/april-glasswing.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

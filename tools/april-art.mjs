@@ -2,9 +2,9 @@
 import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises'
-const mockups=['factors','flock','press','press-left','rally','journal']
-const backgrounds=['stock','walnut','sky','office','hall','arena']
-const cutouts=['printer','quill','bat','catch']
+const mockups=['factors','flock','press','press-left','glasswing','rally','journal']
+const backgrounds=['stock','walnut','sky','office','hall','arena','nocturne']
+const cutouts=['printer','quill','bat','catch','specimen']
 // Retain receipts for discarded studies without shipping them in the film.
 const studies=['stamp','grip']
 const masters=[]

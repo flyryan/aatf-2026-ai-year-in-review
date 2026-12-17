@@ -1,0 +1,11 @@
+{
+  "prompt": "Paint a NEW hero shot for AATF's 2026 AI Year in Review, an exceptional fullscreen landscape cel animated film. Macro night shot of a single enormous translucent mechanical GLASSWING BUTTERFLY lifting off from the surface of a dark old wood worktable in that workshop, seen just above the surface at a slight angle, wings spread and symmetrical like a brilliant stained glass miniature at a museum. The wing rims are finely milled burnished amber copper, much of both forewings and hindwings made of transparent delicate glass, the intricate curved vein divisions carry hundreds of glowing tiny gold and sea-green illuminated points that reflect on the desk. Beautiful believable iridescence. Dark enameled body and delicate antennae. A concentrated pool of cool window light glints on it, contrast between warm artisan brass and petrol blue shadows. A real little brass key on the desk below it anchors the scale. Painterly softly defocused midnight workshop in extreme background with old wood windows, visual style of provided frames. Elegant, dramatic single bright butterfly in the RIGHT 60% of the image entirely in frame with space around it; left third dark negative space bears beautifully clear ivory Gotham bold headline \"Anthropic unveils Claude Mythos Preview.\" with small April 7, 2026 above it. No other text or UI, no logos, no numbers elsewhere. No people or characters in this insert shot. Extremely clear distinctive silhouette, cinematic and tactile. High-end hand drawn cel animation keyframe art, organic curves, coloured pencil and gouache, dynamic edge thickness. ",
+  "refs": [
+    "masters/april-press.png",
+    "masters/april-journal.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}
