@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Working chapter outline, storyboard and research for the AI Acceleration Task Force’s 2026 AI Year in Review.">
+<title>@@title@@ · Editorial outline</title>
+<link rel="icon" href="@@icon@@">
+<style>@@css@@</style>
+</head>
+<body>
+<a href="#work" class="skip">Skip to content</a>
+<header id="mast">
+ <div class="width mastline">
+  <a href="#outline" class="identity"><img src="@@brand@@" width="60" height="60" alt="AATF"><span>AI News Daily</span></a>
+  <nav aria-label="Editorial file">
+   <a href="#outline" data-tab="outline" aria-current="page">Outline</a>
+   <a href="#plan" data-tab="plan">Storyboard</a>
+   <a href="#facts" data-tab="facts">Evidence</a>
+   <a href="#catalog" data-tab="catalog">Catalog</a>
+  </nav>
+  <button class="print js" id="print">@@print@@<span>Print</span></button>
+ </div>
+</header>
+<main class="width" id="work" tabindex="-1">
+ <section id="outline" class="section" aria-labelledby="title">
+   <div class="intro">
+    <div>
+     <h1 id="title">AATF’s <span>2026</span><br>AI Year in Review</h1>
+     <p class="lead">Last December, we wrote <q>2026 will be faster.</q> In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours.</p>
+     <p class="introLinks">@@intro_links@@</p>
+    </div>
+    <img class="spot" src="@@hero@@" alt="Skunky following the steps of a long proof on a roll of paper.">
+   </div>
+   <div class="toolbar">
+      <div><h2>Month by month</h2><p class="muted">Through December 15 · <a href="#rehearsal" class="js">Play the @@duration@@ script</a></p></div>
+      <div class="tools js">
+       <label class="check"><input type="checkbox" id="notes"> Shot notes</label>
+       <button type="button" id="openAll" class="action">Expand all</button>
+       <label class="visually-hidden" for="jump">Jump to month</label>
+       <select id="jump" aria-label="Jump to month"><option value="">Jump to…</option>@@month_options@@</select>
+      </div>
+   </div>
+   <div id="chapters">@@outline@@</div>
+   <div class="after">
+    <p>The film covers @@guided@@ of the @@scenes@@ stories in this outline. The reading edition draws on @@selected@@ entries. The monthly reading lists add @@side@@ more. <a href="#coverage">See how we counted</a>.</p>
+    <a class="next" href="#plan">Read the storyboard @@arr@@</a>
+   </div>
+ </section>
+
+ <section id="plan" class="section" aria-labelledby="plantitle">
+  <div class="pageIntro">
+   <h1 id="plantitle">How the year unfolds</h1>
+   <p class="lead">@@sub@@</p>
+   <p class="muted">Proposed runtime of @@duration@@ before pauses · @@guided@@ stories in the film · @@scenes@@ in the reading edition</p>
+  </div>
+  <nav class="contents" aria-label="Storyboard sections"><a href="#overture">Opening</a><a href="#rhythm">Chapter timing</a><a href="#clocks">Fermat replay</a><a href="#acting">Skunky</a><a href="#returns">Callbacks</a><a href="#steps">Build order</a></nav>
+  <div class="essay">
+   <div id="rehearsal" class="part js">
+    <h2>Play the ten-minute script</h2>
+    <p>Preview the captions at their proposed pace. The notes describe Skunky’s movements, the camera and the sound. The Fermat clock plays in November.</p>
+    <div class="reel">
+     <div class="filmbar">
+      <label class="visually-hidden" for="scenePicker">Start of chapter</label>
+      <select id="scenePicker">@@picker@@</select>
+      <span id="position">00:00 / @@duration@@</span>
+     </div>
+     <div class="captionpaper" id="captionpaper">
+      <div id="watchInline" hidden>@@play_dial@@<span id="watchLabel"></span></div>
+      <p id="spoken"></p>
+     </div>
+     <div class="playerbuttons">
+      <button type="button" id="roll" class="primary">Play</button>
+      <label for="playhead" class="visually-hidden">Script position</label>
+      <input id="playhead" type="range" min="0" max="600" step="1" value="0">
+      <button type="button" id="previous" class="action" aria-label="Previous shot">Previous</button>
+      <button type="button" id="advance" class="action" aria-label="Next shot">Next</button>
+     </div>
+     <div class="shotInfo">
+      <label class="check"><input id="stageNotes" type="checkbox" checked> Show shot notes</label>
+      <span id="shotCount"></span>
+     </div>
+     <p id="actionNote"></p>
+     <div id="readSources"></div>
+    </div>
+    <script type="application/json" id="reelData">@@reel@@</script>
+   </div>
+   <div id="overture" class="part">
+    <h2>The first 52 seconds</h2>
+    <p>Begin on the last page of our 2025 review. Pull back from five coding sessions to the thousands of agents that worked on a single math problem. Let the page turn bring us back to January.</p>
+    <div class="script">@@overture@@</div>
+    <details class="extra"><summary>How the pace changes</summary>@@passes@@</details>
+   </div>
+   <div id="rhythm" class="part">
+    <h2>Timed captions and shot directions</h2>
+    <p>Open a month for its timed captions and shot directions. The quoted lines are proposed screen copy. Each allows at least 1.5 seconds to settle in, then a reading pace of 150 words a minute or slower. The clock pauses when someone explores or opens a source.</p>
+    <p>The reading edition leads each chapter with the news. The timed script follows the action. November starts with a replay of the Fermat formalization and ends with the verification of the Riemann proof.</p>
+    <button type="button" id="showTimes" class="action js">Expand every month</button>
+    <div id="timelist">@@rhythm@@</div>
+   </div>
+   <div id="clocks" class="part">
+    <h2>Claude agents formalized Fermat’s Last Theorem in 30 hours, down from 264</h2>
+    <p>Anthropic published the two results 66 days apart. Run September’s eleven days, wind the clock back and watch November finish just past day one.</p>
+    <figure class="race" id="fermat">
+     <div class="timerbody">
+      @@dial@@
+      <figcaption>
+       <h3 id="runMonth">November</h3>
+       <div class="duration" id="hours">30 hours</div>
+       <p id="elapsed">9 days and 18 hours faster than September.</p>
+       <p class="rate">1 second = 30 hours</p>
+      </figcaption>
+     </div>
+     <div class="scrub js">
+      <div class="readProgress"><label for="time">Replay position</label><span id="readPosition">0:00 / 0:14</span></div>
+      <input type="range" id="time" min="0" max="14" step="0.1" value="0">
+      <div class="controls">
+       <button class="primary" id="run">Start clock</button>
+       <button class="action" id="wind">Wind back</button>
+       <button class="linkButton" id="finish">Show result</button>
+      </div>
+      <span role="status" class="visually-hidden" id="phaseText"></span>
+     </div>
+    </figure>
+    <p>Andrew Wiles proved the theorem in the 1990s. Both projects wrote proofs that a computer could check. In November, 1,000 Fable 5.2 agents used different tools and needed less human guidance. The clock measures elapsed time for this particular task.</p>
+    @@clockrefs@@
+   </div>
+   <div class="part" id="ending">
+    <h2>The last 28 seconds</h2>
+    <div class="script">@@ending@@</div>
+   </div>
+   <div class="part" id="acting">
+    <h2>What Skunky does with his hands</h2>
+    @@acting@@
+    @@svgtest@@
+   </div>
+   <div class="part" id="returns">
+    <h2>What comes back later?</h2>
+    <p>Give each return a familiar object, a new fact and a reason for Skunky to touch it.</p>
+    @@threads@@
+   </div>
+   <div class="part" id="steps">
+    <h2>What to build first</h2>
+    @@steps@@
+   </div>
+   <a class="next" href="#facts">Check the comparisons @@arr@@</a>
+  </div>
+ </section>
+
+ <section id="facts" class="section" aria-labelledby="facttitle">
+  <div class="pageIntro">
+   <h1 id="facttitle">What got faster?</h1>
+   <p class="lead">Claude agents saved 234 hours on a proof. WeatherNext gave forecasters an extra day to track a cyclone. Here’s what the teams measured and what changed between runs.</p>
+   <p class="muted">Evidence through December 15, 2026</p>
+  </div>
+  <nav class="contents" aria-label="Evidence sections"><a href="#comparisons">Comparisons</a><a href="#predictions">2025 forecasts</a><a href="#metrics">Year over year</a><a href="#nextyear">2027 questions</a><a href="#coverage">Coverage</a></nav>
+  <div class="essay">
+   <div class="part" id="comparisons">
+    <h2>Seven comparisons for the screen</h2>
+    @@comparisons@@
+    <a href="#clocks" class="next">Replay the Fermat proof times @@arr@@</a>
+   </div>
+   <div class="part" id="predictions">
+    <h2>What did last year’s forecasts get right?</h2>
+    @@forecasts@@
+   </div>
+   <div class="part" id="separate">
+    <h2>Three stories that run across the year</h2>
+    @@paths@@
+   </div>
+  </div>
+  <div class="part" id="metrics">
+   <h2>Year over year</h2>
+   <p>Each row keeps the original time window. Open a row for its sources and the limits of the comparison.</p>
+   @@scores@@
+   <h3 class="offlist">Two figures to leave off the charts</h3>
+   @@exclude@@
+  </div>
+  <div class="essay">
+   <div class="part" id="nextyear">
+    <h2>Questions for 2027</h2>
+    <ol class="questions">@@questions@@</ol>
+   </div>
+   <div class="part" id="coverage">
+    <h2>How much of each month made the cut?</h2>
+    <p>@@countintro@@</p>
+    @@coverage@@
+    @@method@@
+    <a href="https://news.aatf.ai/data/index.json" target="_blank" rel="noopener noreferrer">AI News Daily archive index</a>
+   </div>
+   <a class="next" href="#catalog">Browse the catalog @@arr@@</a>
+  </div>
+ </section>
+
+ <section id="catalog" class="section" aria-labelledby="cattitle">
+  <div class="pageIntro brief">
+   <h1 id="cattitle">Research catalog</h1>
+   <p class="lead">@@stories@@ entries from January 1 through December 15. Open a story for the evidence and the AATF edition that covered it.</p>
+   <p class="muted">Firsthand sources include company announcements and published research. Reporting links to journalism. <a href="#coverage">Method and limitations</a></p>
+  </div>
+  <form id="filters" class="js" role="search">
+   <label>Search the catalog<input id="search" type="search" placeholder="Try Riemann, medicine or Qwen" autocomplete="off" spellcheck="false"></label>
+   <label>Month<select id="month"><option value="">All months</option>@@month_options@@</select></label>
+   <label>Subject<select id="subject"><option value="">All subjects</option>@@subjects@@</select></label>
+   <label>Placement<select id="placement"><option value="">All entries</option>@@places@@</select></label>
+  </form>
+  <div class="bar">
+   <strong id="hits" role="status" aria-live="polite">@@stories@@ entries</strong>
+   <button id="clear" class="linkButton js" hidden>Clear filters</button>
+   <div class="flex"></div>
+   <button class="linkButton js" id="openResults" type="button">Expand results</button>
+   <button id="csv" type="button" class="action js">Export CSV</button>
+  </div>
+  <div id="nothing" hidden><h2>No matching entries</h2><p>Clear a filter or try a shorter phrase.</p></div>
+  <div id="allRecords">@@records@@</div>
+ </section>
+</main>
+<footer>
+ <div class="width line">
+  <div><strong>AI Acceleration Task Force</strong><br><a href="https://news.aatf.ai/" rel="noopener noreferrer" target="_blank">AI News Daily @@arr@@</a></div>
+  <img src="@@trend@@" alt="TrendAI" width="132" height="27">
+ </div>
+</footer>
+<button class="js" id="up" hidden type="button" aria-label="Back to top">@@up@@</button>
+<script>@@js@@</script>
+</body>
+</html>
