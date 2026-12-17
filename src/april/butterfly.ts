@@ -1,6 +1,6 @@
-import {type C,spot,paint,oval,ease,mix,pulse,windowed} from '../overture/paint.ts'
+import {type C,type Point,spot,paint,oval,ease,mix,pulse,windowed,tint} from '../overture/paint.ts'
 import {key} from './brass.ts'
-import {opus,keyContact,type Flight,lit,total} from './glassMotion.ts'
+import {opus,keyContact,keyPose,type Flight,lit,total} from './glassMotion.ts'
 import {type Specimen,type Wing,plate} from './specimen.ts'
 
 function lights(c:C,s:Specimen,w:Wing,t:number){
@@ -59,11 +59,9 @@ function lights(c:C,s:Specimen,w:Wing,t:number){
 // basis. Project the hinge first, then the forewing or hindwing around it.
 function panel(c:C,w:Wing,s:Specimen,f:Flight,t:number,shadow:boolean){
   const {sign,hind}=w
-  const {along:A,axis:B,normal:N}=f.plane(sign,hind)
-  const hinge=30*sign
-  const j=hind?14:-11
+  const {along:A,axis:B,normal:N,root,hinge,j}=f.plane(sign,hind)
   c.save()
-  c.translate(f.base[0]*hinge+B[0]*j,f.base[1]*hinge+B[1]*j)
+  c.translate(root[0],root[1])
   c.transform(A[0],A[1],B[0],B[1],0,0)
   c.translate(-500-hinge,-373-j)
   if(shadow)c.drawImage(w.gloss,w.x,w.y,w.w,w.h)
@@ -77,21 +75,79 @@ function panel(c:C,w:Wing,s:Specimen,f:Flight,t:number,shadow:boolean){
   c.restore()
 }
 
+function project(f:Flight,across:number,along:number,up:number):Point{
+  const {base,axis,normal}=f
+  return [base[0]*across+axis[0]*along+normal[0]*up,
+    base[1]*across+axis[1]*along+normal[1]*up]
+}
+
+// The legs tuck along the abdomen in flight. On approach the toes open
+// in pairs, then stay put on the brass even as the key rocks on landing.
 function legs(c:C,f:Flight,t:number,sign:number){
-  const rest=1-f.hover
+  const perch=keyPose(t)
   for(const i of [-1,0,1]){
-    const rootX=f.base[0]*sign*18+f.axis[0]*i*22,rootY=f.base[1]*sign*18+f.axis[1]*i*22
-    const dx=-27*i+sign*(28+27*rest)
-    const bend=rest*16+.68*Math.sin(t*9+i)
-    const foot=99-4*i+sign*7+4*pulse(t,keyContact,.06)
+    const grip=1-windowed(t,1.61,2.19,20.04+.055*i,keyContact)
+    const root=project(f,sign*16,i*24,-6)
+    const knee=project(f,sign*(21+19*grip),i*57+9, -21-3*grip)
+    const [u,v]=project(f,sign*19,92+i*30,-37)
+    const x=mix(u,-i*58-sign*12,grip)
+    const y=mix(v,(perch.y+(f.x+x*f.size-perch.x)*Math.tan(perch.angle)-3.1+sign*1.7-441)/f.size,grip)
     const shin=new Path2D()
-    shin.moveTo(rootX,rootY)
-    shin.lineTo(rootX+dx*.96,23+5*i-bend)
-    shin.lineTo(rootX+dx*.85,mix(64+i*14,foot*.66,rest))
-    shin.lineTo(rootX+dx*1.31,mix(77+i*15,foot,rest))
-    shin.lineTo(rootX+dx*1.31+8*sign,mix(81+i*15,foot,rest))
-    paint(c,shin,null,5.2,'#221622');paint(c,shin,null,2.3,'#b87835')
-    oval(c,rootX+dx*.96,23+5*i-bend,3.8,3.8,'#f7cc7c',0,1.8,'#301921')
+    shin.moveTo(...root)
+    shin.lineTo(...knee)
+    shin.lineTo(mix(knee[0],x,.52)-i*10*grip,mix(knee[1],y,.58))
+    shin.lineTo(x,y)
+    shin.lineTo(x+sign*9*grip,y+1.48*sign*grip)
+    paint(c,shin,null,5.1,'#221622');paint(c,shin,null,2.25,'#b87835')
+    oval(c,...knee,3.6,3.6,'#f7cc7c',0,1.8,'#301921')
+  }
+}
+
+// In profile the far eye disappears behind the head. The jaw hangs
+// below the near eye, pointing down between the two front feet.
+function profileHead(c:C){
+  const gold=tint(c,-24,0,24,0,'#864c35','#ffe3a0','#a66c3d','#492d23')
+  const enamel=tint(c,-24,0,23,0,'#e7d2a9','#726c65','#363844','#100f1a')
+  paint(c,'M-25 -30 Q-23 -54 3 -55 L23 -41 Q29 -28 22 -20 Q1 -39 -25 -30Z',enamel,3)
+  paint(c,'M-24 -26 Q0 -35 23 -24',null,2.7,gold)
+  c.translate(14,-56)
+  paint(c,'M14 -13 Q26 -14 30 -3 Q23 -5 15 2Z',gold,2.8)
+  oval(c,0,0,23,22,enamel,0,3.4)
+  oval(c,0,-1,17.5,17.5,gold,0,2.5)
+  oval(c,2,-1,13.5,13.5,tint(c,-15,-4,9,6,'#dcab69','#493424','#100f17'),0,2.1)
+  oval(c,-5,-5,5,4,'#ffefbd')
+  oval(c,6,3,1.8,1.8,'#f7deb5')
+}
+
+function body(c:C,f:Flight,s:Specimen,t:number){
+  const [ax,ay]=f.axis,d=Math.hypot(ax,ay)
+  const {profile}=f
+  // A round body retains its girth end-on. The two antennae turn with
+  // the head around their own joints, above the plane of the wings.
+  const scale=Math.hypot(.29,d*.957)
+  c.save()
+  c.transform(ay/d,-ax/d,ax*scale/d,ay*scale/d,0,0)
+  c.save();c.translate(-500,-373)
+  c.beginPath();c.rect(390,297+47*profile,220,321);c.clip()
+  plate(c,s.body)
+  c.restore()
+  if(profile>0){
+    c.globalAlpha*=profile
+    c.scale(Math.sign(f.base[2]),1)
+    profileHead(c)
+  }
+  c.restore()
+  for(const sign of [-1,1]){
+    const p=new Path2D()
+    const socket=sign*(7-4*profile)+9*profile*Math.sign(f.base[2])
+    p.moveTo(-ax*scale/d*73+ay/d*socket,-ay*scale/d*73-ax/d*socket)
+    const wave=4.1*Math.sin(4.5*t+sign)
+    const elbow=project(f,sign*65,-159,16)
+    const tip=project(f,sign*(78+wave),-189-wave,29+.68*wave)
+    p.bezierCurveTo(...project(f,sign*21,-124,9),...elbow,...tip)
+    paint(c,p,null,4.3,'#311b16')
+    paint(c,p,null,1.67,'#d5a36c')
+    oval(c,...tip,2.75,10,'#d3a164',Math.atan2(tip[1]-elbow[1],tip[0]-elbow[0])+Math.PI/2,1.6,'#291912')
   }
 }
 
@@ -139,18 +195,11 @@ export function butterfly(c:C,s:Specimen,f:Flight,t:number){
   spot(c,1,-28,485,345,'#ffcc7499','#ffcd8040','#f6c77400')
   c.restore()
   legs(c,f,t,-1);legs(c,f,t,1)
-  const body=()=>{
-    c.save()
-    // A round fuselage keeps its width even when the wings turn edge-on.
-    const [ax,ay]=f.axis,d=Math.hypot(ax,ay)
-    c.transform(ay/d,-ax/d,ax,ay,0,0)
-    c.translate(-500,-373)
-    plate(c,s.body)
-    c.restore()
-  }
-  const near=(w:Wing)=>f.plane(w.sign,w.hind).depth>.72
+  // Occlusion at the shoulder follows the root. A raised wingtip
+  // can be further from the viewer than the body even on the near side.
+  const near=(w:Wing)=>f.plane(w.sign,w.hind).near
   for(const w of order)if(!near(w))panel(c,w,s,f,t,false)
-  body()
+  body(c,f,s,t)
   for(const w of order)if(near(w))panel(c,w,s,f,t,false)
   const pin=pulse(t,1.826,.319)+.69*pulse(t,14.23,.334)+.81*pulse(t,keyContact,.25)
   if(pin>.002){

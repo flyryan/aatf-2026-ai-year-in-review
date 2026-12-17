@@ -127,12 +127,11 @@ def workshop():
 
 
 def movement():
-    # A tiny joint under tension. Each half stroke excites a brass pin
-    # and a thin glass edge. The rush of air follows a softer curve.
-    for at,side,span,level in ((169.43,-.08,.61,-33),(170.56,.02,.56,-34.5),
-                               (171.31,.14,.41,-36),(171.79,.2,.39,-37),
-                               (172.25,.25,.36,-38),(172.7,.28,.35,-39),
-                               (188.96,.24,.48,-36),(189.53,.19,.61,-34)):
+    # One pin contact as each downstroke begins. The air swells mid
+    # stroke, with a longer release on the two braking strokes.
+    for at,side,span,level in ((170.56,.23,.58,-34),(171.61,.36,.56,-36),
+                               (172.68,.12,.65,-37),(186.62,.32,.79,-36),
+                               (188.14,.17,.94,-34.5)):
         t = time(span)
         rate = uniform(.94,1.04)
         pin = resonance(t*rate,[(371,.51,.027),(935,.37,.041),

@@ -4,14 +4,16 @@ Times are seconds from the first frame of the opening. April runs from 169 to 23
 
 | Picture | Time | Sound |
 | --- | --- | --- |
-| April 7 · Project Glasswing | 169.43 | A brass hinge moves. A low B changes the harmony under March’s D and A. |
+| April 7 · Project Glasswing | 169.02 | A low B changes the harmony under March’s D and A. |
+| | 170.56, 171.61, 172.68 | A small brass hinge clicks at the start of each downstroke. |
 | | 170.80–174.90 | The butterfly rises. Harp, glass and clarinet play January’s A, D, E and F♯. |
 | | 175.08 | Plucked strings mark the start of Anthropic’s Firefox test. |
 | | 177.60, 178.02 | Two glass notes mark the two successful Opus 4.6 attempts. |
 | | 180.50–183.20 | 181 reflections sweep across the wings in three passes. |
 | | 183.20–185.00 | The horn and strings sustain D major as the last reflection rings. |
 | | 185.15 | The clarinet and piano take over as the story turns to who can use Mythos. |
-| | 188.96, 189.53, 189.87 | The hinges fold. Brass settles on wood. |
+| | 186.62, 188.14 | Two longer wingbeats slow the descent. |
+| | 189.87 | The butterfly lands and the brass key taps the wood. |
 | | 191.74 | The lower strings carry D and A into the sketch. |
 | April 13 · Erdős problem 1196 | 194.42, 195.43, 196.55 | The pencil writes 6, 10 and 15. |
 | | 198.18, 199.16, 200.14 | Each shared factor adds a note to the chord. |

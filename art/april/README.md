@@ -23,6 +23,8 @@ Open the [standalone player](../../AATF-2026-April.html) and select **Play April
 
 ## Art and sound
 
+A six-second Seedance 2.5 study on Higgsfield guided the butterfly’s side profile and turn. The [flight path](../../src/april/glassMotion.ts) gives it three wingbeats on the ascent and two on the way back to the key. The [drawing](../../src/april/butterfly.ts) puts the near wing in front of the shoulder and tips the head down when the feet touch brass.
+
 The early compositions show [Glasswing](glasswing.webp), [paper](factors.webp), [flight](flock.webp), [the rally](rally.webp) and [the scorecard](journal.webp). For the press, use [the frame at contact](press-frame.webp) from the browser. The left fingers curl over the front of the handle. The thumb stays behind it. His head passes in front of the press. The elbow stays low through the swing. The [pose](../../src/april/pressPose.ts) drives the [drawing](../../src/april/stamp.ts) and the compression of the paper. A five-second Seedance 2.5 study on Higgsfield guided the lean and the wrist turn. All motion in the player runs in the browser.
 
 The [receipts](usage.json) include all 21 Nano Banana 3 jobs through OpenRouter, including four superseded press and grip studies. The browser uses the packaged plates in [public/april](../../public/april/), animated geometry, and Skunky’s existing facial animation. The live text, numbers and dates come from code.

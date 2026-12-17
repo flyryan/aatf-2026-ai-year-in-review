@@ -23,18 +23,42 @@ test('the second test starts from zero and every reflection follows the recorded
   assert.equal(lit(16),181)
 })
 
+test('the butterfly perches in profile and banks through a full turn before showing the glass',()=>{
+  for(const t of [0,1,1.6,keyContact,21.2,22.5,24]){
+    const f=flight(t)
+    assert.equal(f.profile,1)
+    assert.ok(f.axis[0]<-.8&&f.axis[1]<0&&f.normal[1]<-.8)
+    for(const hind of [true,false]){
+      const near=f.plane(1,hind),far=f.plane(-1,hind)
+      assert.ok(near.near&&!far.near)
+      assert.ok(near.root[2]>0&&far.root[2]<0)
+      assert.ok(near.along[1]<-.8&&far.along[1]>.7)
+    }
+  }
+  assert.ok(flight(1.6).heading-flight(5).heading>2*Math.PI)
+  assert.equal(flight(14.2).profile,0)
+  assert.ok(Math.abs(flight(keyContact).heading-flight(0).heading+4*Math.PI)<1e-8)
+  const strokes=[]
+  for(let i=91;i<keyContact*60;i++){
+    const f=flight(i/60)
+    assert.ok(f.heading<=flight((i-1)/60).heading)
+    if(f.angle>.9&&f.angle>flight((i-1)/60).angle&&f.angle>flight((i+1)/60).angle)strokes.push(i)
+  }
+  assert.deepEqual(strokes.map(i=>i/60+april.glass).map(t=>Math.round(t*10)),[1706,1716,1727,1866,1881])
+})
+
 test('all four wings rotate on rigid axes and clear the caption through takeoff and landing',()=>{
   for(let i=0;i<=24*60;i++){
     const t=i/60,f=flight(t)
     for(const sign of [-1,1]){
       for(const hind of [true,false]){
-        const {along:x,axis:y,normal:z}=f.plane(sign,hind)
+        const {along:x,axis:y,normal:z,root,hinge,j}=f.plane(sign,hind)
         for(const axis of [x,y,z])assert.ok(Math.abs(dot(axis,axis)-1)<1e-9)
         for(const pair of [[x,y],[x,z],[y,z]])assert.ok(Math.abs(dot(...pair))<1e-9)
         // Hull landmarks in the coordinates of the production drawing.
         const tips=hind?[[309,311],[318,161],[81,200]]:[[440,-291],[438,-236],[334,-75]]
         for(const [u,v] of tips){
-          const world=d=>f.size*(sign*30*f.base[d]+v*y[d]+sign*(u-30)*x[d])
+          const world=d=>f.size*(root[d]+(v-j)*y[d]+(sign*u-hinge)*x[d])
           for(const [w,h] of views){
             const view=glassCamera(w,h,t)
             const a=(f.x+world(0)-view.left)/view.width
