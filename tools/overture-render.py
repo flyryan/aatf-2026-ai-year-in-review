@@ -3,7 +3,8 @@ Run from the project root after npm run opening and tools/overture-score.py.
 For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
-Use --april for the first 208 seconds or --april --chapter for 39 seconds.
+Use --april for the first 232 seconds or --april --chapter for 63 seconds.
+Use --april --glasswing for the 24-second Mythos story at 60 fps.
 Use --april --rally for the flight, printing press and table tennis at 60 fps.
 Use --march for the first 169 seconds, --march --chapter for 38 seconds or --march --bridge for the 60 fps handoff.
 Use --february for the full 131 seconds or --february --chapter for 39 seconds.
@@ -22,6 +23,7 @@ args.add_argument("--january",action="store_true")
 args.add_argument("--february",action="store_true")
 args.add_argument("--april",action="store_true")
 args.add_argument("--rally",action="store_true")
+args.add_argument("--glasswing",action="store_true")
 args.add_argument("--march",action="store_true")
 args.add_argument("--bridge",action="store_true")
 args.add_argument("--chapter",action="store_true")
@@ -31,6 +33,8 @@ args.add_argument("--threads",type=int,default=0,help="Limit FFmpeg worker threa
 opts=args.parse_args()
 if opts.threads<0:
     args.error('The thread count must be nonnegative.')
+if opts.glasswing and (not opts.april or opts.chapter or opts.rally):
+    args.error("Use --april --glasswing for the Mythos story.")
 if opts.rally and (not opts.april or opts.chapter):
     args.error("Use --april --rally for the flight through the publication date.")
 if opts.april and (opts.march or opts.february or opts.january or opts.flight):
@@ -45,14 +49,19 @@ january=not (opts.april or opts.march or opts.february) and (opts.january or opt
 edition="April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
 base="AATF-2026-"+edition
 offset=(169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
-duration=(208 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
+duration=(232 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
 fps=30
 extra=[]
-if opts.rally:
+if opts.glasswing:
+    stem=base+"-Glasswing"+("-Portrait" if opts.portrait else "")
+    offset,duration,fps=169,24,60
+    w,h=(720,1280) if opts.portrait else (1280,720)
+    extra=["-t",str(duration),"-force_key_frames","6,11,16","-af","afade=t=in:d=0.012,afade=t=out:st=23.5:d=0.5"]
+elif opts.rally:
     stem=base+"-Rally"+("-Portrait" if opts.portrait else "")
-    offset,duration,fps=179,29,60
+    offset,duration,fps=203,29,60
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-force_key_frames","8,18,22.42","-af","afade=t=in:d=0.012"]
 elif opts.bridge:
@@ -71,7 +80,7 @@ elif opts.flight:
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
 elif opts.april or opts.march or opts.february:
-    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,179,187,197,201.42) if offset<t<offset+duration]
+    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,175,180,185,193,203,211,221,225.42) if offset<t<offset+duration]
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]

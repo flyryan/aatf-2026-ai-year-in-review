@@ -5,8 +5,10 @@ import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises'
 const mockups=['factors','flock','press','press-left','glasswing','rally','journal']
 const backgrounds=['stock','walnut','sky','office','hall','arena','nocturne']
 const cutouts=['printer','quill','bat','catch','specimen']
-// Retain receipts for discarded studies without shipping them in the film.
+// Both press compositions and both grip studies are superseded by the
+// articulated left paw in stamp.ts. Only their receipts belong in this pack.
 const studies=['stamp','grip']
+const retired=new Set(['press','press-left',...studies])
 const masters=[]
 for (const path of ['art/april','public/april'])await mkdir(path,{recursive:true})
 
@@ -19,7 +21,7 @@ for(const slug of [...mockups,...backgrounds,...cutouts,...studies]){
   const bytes=await readFile(file+'.png')
   if(sha256!==createHash('sha256').update(bytes).digest('hex'))throw Error('Master changed: '+stem)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
-  if(studies.includes(slug))continue
+  if(retired.has(slug))continue
   const dest=(mockups.includes(slug)?'art':'public')+'/april/'+slug+'.webp'
   if(cutouts.includes(slug)){
     const spec=JSON.parse(await readFile('art/briefs/'+stem+'.json','utf8'))
