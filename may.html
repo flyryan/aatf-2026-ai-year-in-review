@@ -32,7 +32,14 @@
       <button id="reduce" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"></button>
       <button id="expand" aria-label="Fullscreen" title="Fullscreen (F)"></button>
     </nav>
-<label id="tilt" hidden>Tilt the top row <output for="angle"></output><input type="range" id="angle" min="0" max="30" step="0.1" value="0" aria-label="Tilt the top row"></label>
+    <button id="tiltInvite" type="button" hidden>
+      <svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M1 1H5V15H1ZM9 1H13V15H9Z"/></svg>
+      Pause to tilt the pins
+    </button>
+    <label id="tilt" hidden>Tilt the top row <output for="angle"></output>
+      <input type="range" id="angle" min="0" max="30" step="0.1" value="0" aria-label="Tilt the top row">
+    </label>
+    <div id="pinGrip" aria-hidden="true" hidden></div>
     <div id="bar" role="group" aria-label="Film controls" hidden>
       <input id="position" type="range" min="0" max="327" step=".01" value="0" aria-label="Film position">
       <div class="buttons">

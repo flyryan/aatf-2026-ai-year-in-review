@@ -17,7 +17,7 @@ const banks=[
 export function colossus(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   const t=low?7.42:age,aspect=w/h,small=aspect<1.12
   const night=ease(.45,6.88,t)
-  const width=small?Math.min(775,Math.max(582,700*aspect)):Math.max(968,488*aspect)
+  const width=small?Math.min(775,Math.max(478,769*aspect)):Math.max(968,488*aspect)
   const span=width*(1-.387*Math.exp(-.39*Math.max(0,t))-.018*(1-ease(0,7,t)))
   const f=shot(w,h,small?608:Math.min(646+.321*span,1000),mix(351,318,night),span,small?.5:1,small?.622:.553)
   c.save()

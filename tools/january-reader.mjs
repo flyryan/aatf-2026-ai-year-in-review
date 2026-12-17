@@ -158,7 +158,8 @@ if(february){
     .replace('./src/january/player.ts','./src/'+slug+'/player.ts')
   if(!result.includes(all[active]))throw Error('Missing '+months[active])
   if(may){
-    result=result.replace('    <div id="bar"', '<label id="tilt" hidden>Tilt the top row <output for="angle"></output><input type="range" id="angle" min="0" max="30" step="0.1" value="0" aria-label="Tilt the top row"></label>\n    <div id="bar"')
+    const tilt=readFileSync('src/may/tilt.html','utf8')
+    result=result.replace('    <div id="bar"',()=>tilt+'    <div id="bar"')
   }
   if(march){
     const label=april?'Windmill game':'Try the game'
