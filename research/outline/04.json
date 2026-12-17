@@ -1,0 +1,126 @@
+{
+  "month": 4,
+  "title": "Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview",
+  "copy": "On April 7, Anthropic announced Project Glasswing. It gave selected teams early access to Claude Mythos Preview to check software for security flaws. On April 21, Mozilla reported that Firefox 150 fixed 271 vulnerabilities its team had identified while testing an early version of the model.",
+  "refs": [
+    "w29",
+    "w25"
+  ],
+  "beats": [
+    {
+      "title": "Google released four Gemma 4 models under the Apache 2.0 license",
+      "copy": "The smallest versions were designed to run on mobile devices. The largest had 31 billion parameters. Developers could download the weights and adapt the models themselves.",
+      "refs": [
+        "m29"
+      ]
+    },
+    {
+      "title": "GPT-5.4 Pro proved a 1966 conjecture about sets of integers",
+      "copy": "Liam Price asked GPT-5.4 Pro about a problem Paul Erdős, András Sárközy and Endre Szemerédi posed in 1966. Take a set of positive integers in which no member divides another. Give each number n a weight of 1/(n log n), using the natural logarithm. The conjecture puts an upper bound on the total weight. As the smallest allowed number grows, that bound approaches 1. Price posted the model’s argument on April 13.",
+      "refs": [
+        "primitive"
+      ],
+      "film": {
+        "order": 1,
+        "seconds": 10,
+        "line": "Liam Price posted GPT-5.4 Pro’s proof of a 60-year-old conjecture about divisibility.",
+        "move": "Skunky writes 6, 10 and 15. He links each pair by its shared factor. No number divides another.",
+        "sound": "The three links sound at frequencies in the ratio 2 to 3 to 5."
+      }
+    },
+    {
+      "title": "A robot learned to fold laundry from demonstrations on different hardware",
+      "copy": "Physical Intelligence trained its π0.7 model on data from multiple robots. A machine that had never practiced folding laundry during training could use the skill learned on different hardware.",
+      "refs": [
+        "s21"
+      ]
+    },
+    {
+      "title": "Figure cut its demonstrated factory cycle from one humanoid a day to one an hour",
+      "copy": "Figure said its BotQ plant went from a robot a day to a demonstrated rate of one an hour in under 120 days. It had shipped over 350 Figure 03 robots by late April. That count included machines sent to Figure’s own research teams.",
+      "refs": [
+        "botq"
+      ]
+    },
+    {
+      "title": "Sony’s table tennis robot won three of five elite matches and lost both pro matches in April 2025",
+      "copy": "In April 2025, Sony’s robot Ace played seven matches. The researchers grouped the opponents by experience. Ace won three of five matches against elite players and lost both matches against professionals. Nature published those results online on April 22, 2026.",
+      "refs": [
+        "s22"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 11,
+        "line": "Sony’s table tennis robot lost both matches against the pros. Nature published the results a year later.",
+        "move": "Follow one rally, then show the April 2025 scorecard next to the April 22, 2026 publication date. Keep both for June.",
+        "sound": "Two racket hits and a return, two final bounces and a scorecard flipping over."
+      }
+    },
+    {
+      "title": "AI-generated music accounted for 44% of Deezer uploads and just 1% to 3% of streams",
+      "copy": "Deezer said it received almost 75,000 fully AI-generated tracks a day. They made up 44% of new uploads but only 1% to 3% of streams. Deezer flagged most of those streams as fraudulent.",
+      "refs": [
+        "a14"
+      ]
+    },
+    {
+      "title": "Moonshot tripled Kimi’s limit to 300 simultaneous agents",
+      "copy": "Moonshot AI released Kimi K2.6 on April 20. A single request could now put up to 300 AI agents to work in parallel. Kimi K2.5 had allowed up to 100 in January.",
+      "refs": [
+        "m35"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 8,
+        "line": "Kimi K2.6 could run up to 300 agents at once, triple January’s limit.",
+        "move": "Start with January’s 100 paper planes. Two more groups of 100 join them above the city.",
+        "sound": "Bring back January’s flight theme. One plane passes close to the camera."
+      }
+    },
+    {
+      "title": "GPT-5.5 raised OpenAI’s Terminal-Bench 2.0 score to 82.7%",
+      "copy": "The benchmark tests whether agents can carry out tasks in a command-line environment. GPT-5.4 had scored 75.1% on the same benchmark.",
+      "refs": [
+        "m31"
+      ]
+    },
+    {
+      "title": "Anthropic restored Claude Code’s higher reasoning setting after quality complaints",
+      "copy": "In March, Anthropic had lowered the setting from high to medium to shorten waits. Engineers restored the higher setting on April 7. The company linked the complaints to three changes in all and reported fixes for all three by April 20.",
+      "refs": [
+        "quality"
+      ]
+    }
+  ],
+  "also": [
+    "s18",
+    "w24",
+    "a15",
+    "a16",
+    "s20",
+    "m34",
+    "w27",
+    "w28",
+    "m36",
+    "m38",
+    "m30",
+    "trend-claude",
+    "a13",
+    "m32"
+  ],
+  "shot": "Skunky writes three numbers, follows the last flight over the city and leans in as the printer speeds up. He catches the loose ball at the table and files the April 2025 scorecard with the April 2026 publication date.",
+  "indexTitle": "Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview",
+  "summary": "Kimi tripled its agent limit to 300. Figure demonstrated an hourly production cycle for humanoid robots. At Deezer, AI-generated tracks accounted for 44% of new uploads.",
+  "caption": "Mozilla fixed 271 security flaws in Firefox that it found while testing Claude Mythos Preview.",
+  "spot": "w29",
+  "seconds": 39,
+  "direction": "Keep the scorecard and journal together for June. The scorecard covers only the April 2025 matches in the paper. Sony also reported a win over a professional in December 2025.",
+  "feature": "w29",
+  "film": {
+    "order": 3,
+    "seconds": 10,
+    "line": "Mozilla fixed 271 security flaws in Firefox that it found while testing Claude Mythos Preview.",
+    "move": "Skunky follows a roll of paper from the printer to the pile on his desk. One check mark represents one fix.",
+    "sound": "The press speeds up. A stamp lands after the last fix."
+  }
+}
