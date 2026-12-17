@@ -1,0 +1,188 @@
+{
+  "title": "AATF’s 2026 AI Year in Review",
+  "intro": "Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours.",
+  "sub": "Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.",
+  "opening": [
+    [
+      "00:00–00:07",
+      "The last page of 2025",
+      "“2026 will be faster.”",
+      "Skunky follows the last line of AATF’s 2025 review with a fingertip. His other paw holds the page. He pauses at the period, lifts his finger and taps once.",
+      "Paper on wood. Skunky taps at 4.74 seconds.",
+      ""
+    ],
+    [
+      "00:07–00:16",
+      "Boris Cherny ran five Claude Code agents in parallel",
+      "January 2, 2026. Boris Cherny ran five Claude Code agents in parallel.",
+      "Five numbered terminals light up one at a time. Skunky follows them, then writes one 5 under the five windows in the notebook and underlines it. He holds the pencil in his left paw in both shots.",
+      "The five chimes rise in pitch and get closer together. Listen for the pencil writing the 5 and one stroke beneath it.",
+      "tabs"
+    ],
+    [
+      "00:16–00:22",
+      "Five windows in the glass",
+      "Eight months later",
+      "Skunky sets down his pencil. Five points of light appear on the water. The camera moves in until each reflection lines up with a window in the city.",
+      "The pencil comes to rest. The sound of the room gives way to a rising rush of air.",
+      ""
+    ],
+    [
+      "00:22–00:36",
+      "OpenAI’s Navier–Stokes proof took roughly 10,000 agents working in parallel",
+      "September 8, 2026. A team of roughly 10,000 OpenAI agents showed how the Navier–Stokes equations can break down.",
+      "Pull back from the same five windows in one camera move. The lights spread across the buildings. Ten thousand amber windows rise, spiral inward and stretch along a vertical axis. The caption clears before the column moves to the center.",
+      "The first chime returns. Piano and strings take up the same figure in successively shorter notes.",
+      "s47"
+    ],
+    [
+      "00:36–00:45",
+      "Five agents in January, 10,000 in September",
+      "In January, 5 agents wrote code in parallel. By September, 10,000 agents had solved a Millennium Prize Problem.",
+      "Pull back from the lights in Skunky’s eye. He leans toward the glass as the reflection fades. At 00:40.5, replace “5 agents” with “10,000 agents” in amber in the same spot. Keep “Millennium Prize Problem” on one line. His paws stay on the desk and the water stays level.",
+      "The piano repeats the five notes from the windows. The fifth lands on “10,000 agents” as the strings swell into the title.",
+      "tabs s47"
+    ],
+    [
+      "00:45–00:52",
+      "AATF’s 2026 AI Year in Review",
+      "AATF’s 2026 AI Year in Review",
+      "Skunky rolls the pencil clear and lifts the corner of the sheet. The underlined 5 gives way to the title, the AATF crest, the January date and the same five windows.",
+      "A page turn, then the final chord.",
+      ""
+    ]
+  ],
+  "passes": [
+    [
+      "The promise",
+      "The last page of the 2025 review stays on Skunky’s desk. January through March establish the five sessions, one shared codebase and a game without instructions."
+    ],
+    [
+      "The delay",
+      "April through June revolve around the scorecard. A paper about losing to two professionals is already out of date when it appears. The person who turned the page gets to discover it. Let the sewing story interrupt the celebration."
+    ],
+    [
+      "The return",
+      "In July and August, reuse the game board and a forecast clock. Let the reader see which input changed. In September, return to the glass of water. Count search time separately from checking time and credit the people who redirected the groups."
+    ],
+    [
+      "The cost of checking",
+      "OpenAI withdrew three October papers after one sign error. In November, wind back the September clock and replay the Fermat run. After the stop at 30 hours, let the audience see how researchers checked the meaning and the logic of the Riemann proof."
+    ],
+    [
+      "The extra day",
+      "December ends on the eight hours that scientists using AI said they saved each week. Skunky opens a notebook for 2027. Readers can reopen the year at any date."
+    ]
+  ],
+  "finale": [
+    [
+      "00:00–00:06",
+      "The January notification",
+      "The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on."
+    ],
+    [
+      "00:06–00:16",
+      "The year in AI News Daily covers",
+      "Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting."
+    ],
+    [
+      "00:16–00:28",
+      "The 2027 notebook",
+      "Return to the desk. Skunky slips his notes into the 2026 folder, opens a fresh notebook and starts sketching. Hold on the archive link and the official TrendAI credit."
+    ]
+  ],
+  "threads": [
+    [
+      "Software that remembers",
+      "m19 arc m62 avo m78 arc-win",
+      "Let a reader make a move in March and see the board again in July. Use the same scale only within a given pair of tests. Keep public, semi-private and competition results separate."
+    ],
+    [
+      "How many people can check a proof?",
+      "s3 primitive primitive-paper s35 s42 s47 s51 withdraw s59 s61 short s64",
+      "Early in the year, a short argument moves between a forum and a proof checker. By November one of the big jobs is turning a verified library into mathematics someone can teach."
+    ],
+    [
+      "A skill leaves the lab",
+      "s1 s8 s22 ace b7 m65 c10 swiss",
+      "Return to a visible task. Lose a match, win a return, try the same task on a new machine. Show who demonstrated the movements. Insurers can measure claims per mile once cars are on the road."
+    ],
+    [
+      "A model someone can afford to run",
+      "m3 m24 m35 b10 b15 m87 c7 m109",
+      "Distinguish a hosted model from downloadable weights, an announced release from a file people can obtain, and a lower token price from the cost of finishing a job."
+    ],
+    [
+      "From a prompt to an edit",
+      "m4 lyria3 a14 lyria35 c1 m91 m110 lyria4",
+      "Write an original four-bar phrase for the review. Bring it back at a new tempo in July, then change just one instrument in December. Label this as a production illustration. Do the same with the windmill and the sound of rain."
+    ],
+    [
+      "What reached a patient or a worker?",
+      "s7 s11 global4 global5 b8 global8 b16 c8 labor",
+      "Keep screening trials, simulations, payroll records and estimates in their own units. Leave room for the people whose work or access to a service was affected."
+    ],
+    [
+      "Who could turn it off?",
+      "w25 w29 m50 restore w49 c3 w71 w74 w90 w91",
+      "One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision."
+    ],
+    [
+      "Where the power came from",
+      "w1 w2 b1 rubin-ramp w43 jalapeno w65 w67 rubin-cloud w79",
+      "Follow the machine from January’s announcement to production, rented capacity and shipments. Give the water and land stories their own dates and locations."
+    ]
+  ],
+  "cast": [
+    [
+      "Start with a performance test",
+      "Before the next showcase build, commission a wide and a phone mockup in Nano Banana 3 through AATF’s OpenRouter account. Use the approved mascot reference. In the opening, one ear leads, the eyes focus, then the torso turns. Stage the pencil hand and the resting paw at different depths."
+    ],
+    [
+      "Keep the character on model",
+      "Preserve the white stripe, dark muzzle outline, red neckerchief and circuit paths. Use a closed smile or a dark mouth with a small pink tongue. Keep teeth and fangs out of every pose. Leave the ears bare except when a headset has a clear job. Keep real lettering and both approved marks outside generated art."
+    ],
+    [
+      "Rig the contact points",
+      "Use separate controls for gaze, lids, ears, muzzle, spine, wrists, fingers and the tail. Set the paw’s contact point on the pencil or on the desk before moving the shoulders. Add a short delay to the tail as his weight shifts. For the water reflection, render the same pose from the reflected camera."
+    ],
+    [
+      "Use the trace selectively",
+      "A trial with Unlimited-SVG lost the white chest, changed the eye and simplified the circuit detail. Keep the approved illustration as the visual reference. Trace only a part we can compare directly, or redraw the joint. Original logo vectors stay intact."
+    ],
+    [
+      "Check the acting without effects",
+      "Play the pencil reach, page turn and change of focus with every background effect and every sound turned off. A reader should be able to tell what Skunky is looking at, what he is about to do and why he stopped. Reject any shot that depends on sliding the whole drawing."
+    ]
+  ],
+  "production": [
+    [
+      "Read the outline aloud",
+      "Check each name, date, verb and comparison against its source. Each headline should identify the event without relying on the art. Keep the two mathematical statements and the independent checking records beside the narration."
+    ],
+    [
+      "Mock up the two decisive frames",
+      "Use Nano Banana 3 via OpenRouter for January’s intimate desk and September’s reverse view, with separate compositions for wide and tall screens. Keep the real AATF mark at the title and the TrendAI mark at the close. Test the compositions before coding the new showcase."
+    ],
+    [
+      "Prove the opening and the return",
+      "Build the quiet first 52 seconds and its September answer as one test. Use Blender for the set and character blocking, a glTF rig for contact animation and instanced lights in Three.js. Keep copy, dates and source actions in HTML. If the device cannot draw the lights smoothly, serve authored still compositions at the same story beats."
+    ],
+    [
+      "Replay the Fermat formalization on one clock",
+      "Run September at 30 hours per second. Hold at day eleven, wind the hand back to zero, then run November at exactly the same speed. It stops one second later. Leave a mark at day eleven so the reader can see all nine days and eighteen hours saved."
+    ],
+    [
+      "Build in chapters",
+      "Load the current scene and prepare only the next. Support pause, resume, previous scene, next scene, a direct link to every month and a full text view. Pause when a source opens. Honor reduced motion with stills, no automated camera travel and manual advancement. Make replay deterministic after a seek."
+    ],
+    [
+      "Finish December before calling it a year",
+      "Review remaining coverage dates from December 16 through 31, including the January 1 edition. Recheck errata, totals, late reports and any revised proof status. Keep the cutoff visible until that work is complete. Then test the final assets on desktop and phone, with motion off, keyboard only, audio off and WebGL unavailable."
+    ],
+    [
+      "Public handoff",
+      "The proposed destination is 2026.aatf.ai. Prepare a self-contained static site for Cloudflare and a link from AI News Daily. Keep private research, internal reference links, account data and model calls outside the public bundle. Deployment and the news-site link come after the editorial and visual review."
+    ]
+  ]
+}

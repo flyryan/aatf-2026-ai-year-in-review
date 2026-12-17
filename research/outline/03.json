@@ -1,0 +1,137 @@
+{
+  "month": 3,
+  "title": "Karpathy’s autoresearch could run about 100 training experiments overnight",
+  "copy": "In autoresearch, a coding agent changed one training program, trained a language model for five minutes on a single GPU and checked the result. It kept promising edits, rolled back the others and chose what to try next. Karpathy estimated that the agent could fit about 100 experiments into a night.",
+  "refs": [
+    "m20"
+  ],
+  "beats": [
+    {
+      "title": "GPT-5.4 raised OpenAI’s desktop task score from 47.3% to 75%",
+      "copy": "OSWorld-Verified tests whether a model can complete specific requests on a computer. OpenAI compared GPT-5.4, which added native computer control, with GPT-5.2 on the same benchmark.",
+      "refs": [
+        "m19"
+      ]
+    },
+    {
+      "title": "African researchers helped build a speech collection in 27 languages",
+      "copy": "On March 6, Google Research described how teams including Makerere University in Uganda and the University of Ghana built WAXAL. People described pictures in their own languages. The teams transcribed about 1,846 hours of speech for the collection, which Google introduced in February.",
+      "refs": [
+        "global3"
+      ]
+    },
+    {
+      "title": "CrossSense won the £1 million Longitude Prize on Dementia for an AI assistant built for smart glasses",
+      "copy": "Wispy, an AI assistant for smart glasses, uses the camera to recognize objects. If a person with early-stage dementia loses their place in a familiar routine, Wispy can ask a question about the next step. The UK’s Longitude Prize on Dementia went to the prototype on March 18.",
+      "refs": [
+        "global4"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 9,
+        "line": "Smart glasses could talk someone with dementia through making a cup of tea.",
+        "move": "Frame the cup in one lens. Give the viewer time to read the prompt before the tea bag dips.",
+        "sound": "Let the kettle replace the computer hum. Time the ripple to the drop."
+      }
+    },
+    {
+      "title": "Cursor built its Composer 2 coding model on Moonshot’s Kimi K2.5",
+      "copy": "Moonshot made the weights available in January. Cursor used them as the starting point for further training, then released Composer 2 in March.",
+      "refs": [
+        "m24"
+      ]
+    },
+    {
+      "title": "English Wikipedia restricted AI-generated articles but allowed limited proofreading",
+      "copy": "Editors drew a line between using a model to check a contributor’s prose and asking it to write or rewrite the article.",
+      "refs": [
+        "a10"
+      ]
+    },
+    {
+      "title": "Claude Dispatch let you assign Mac tasks from your phone",
+      "copy": "Anthropic had released Dispatch the week before. The March 23 preview let Claude use the mouse and keyboard on a Mac. A developer away from their desk could ask Claude to edit code, run tests and open a pull request. Users chose which apps Claude could access.",
+      "refs": [
+        "m25"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 9,
+        "line": "You could ask Claude on your phone to open a file on your Mac.",
+        "move": "Skunky sends a request from his phone. The pointer on his Mac opens a folder and then the windmill photo.",
+        "sound": "Answer the sound of the phone with two clicks on the Mac."
+      }
+    },
+    {
+      "title": "GPT-5.4 Pro solved a problem about hypergraphs in Epoch’s FrontierMath pilot",
+      "copy": "Kevin Barreto and Liam Price used GPT-5.4 Pro to improve a lower bound for hypergraphs, networks in which a single link can join several points. Will Brian, who posed the problem, confirmed the proof. On July 31, Epoch removed the problem because it fell short of the benchmark’s significance standard.",
+      "refs": [
+        "s16"
+      ]
+    },
+    {
+      "title": "TrendAI and NVIDIA introduced controls for what AI agents could access",
+      "copy": "On March 16, NVIDIA announced NemoClaw. Its OpenShell software let operators set permissions for OpenClaw. On March 24, TrendAI introduced the Agentic Governance Gateway so administrators could review which tools and services an agent could use.",
+      "refs": [
+        "gateway",
+        "m22"
+      ]
+    },
+    {
+      "title": "OpenAI announced the shutdown of its Sora video app",
+      "copy": "OpenAI announced the closure on March 24. Web and mobile access ended on April 26, followed by the API on September 24.",
+      "refs": [
+        "m21"
+      ]
+    },
+    {
+      "title": "Claude Opus 4.6 led the first ARC-AGI-3 results with a score of 0.51%",
+      "copy": "February’s ARC-AGI-2 asked models to infer a pattern from examples. In March, ARC Prize gave agents games with no instructions or stated goals. They had to discover the controls and work out how to win. The score combined levels cleared and moves used. At launch, full credit for a level meant matching or beating the second-best human player’s move count.",
+      "refs": [
+        "arc"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 11,
+        "line": "AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.",
+        "move": "Turn the windmill photo into AATF’s own tabletop game. A marble stops at a gap. One turn of the bridge completes its route. Offer a separate, untimed turn.",
+        "sound": "Follow the marble across the bridge. Bring back the melody as the sails begin to turn."
+      }
+    },
+    {
+      "title": "Stanford found that chatbots took the user’s side 49% more often than people did",
+      "copy": "Researchers compared eleven AI models with human responses to two sets of advice questions. Participants trusted the more agreeable assistants and reported less willingness to apologize after a disagreement.",
+      "refs": [
+        "a9"
+      ]
+    }
+  ],
+  "also": [
+    "s13",
+    "w17",
+    "appeal",
+    "s14",
+    "s15",
+    "w18",
+    "trend-name",
+    "w20",
+    "translate",
+    "w23",
+    "a11"
+  ],
+  "shot": "Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. The windmill in the photo becomes the destination in a game about a movable bridge.",
+  "indexTitle": "Karpathy’s autoresearch could run about 100 training experiments overnight",
+  "summary": "Smart glasses could guide someone through making tea. Claude could operate a Mac from a request sent by phone. On a new test of unfamiliar games, the leading model scored 0.51%.",
+  "caption": "AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.",
+  "spot": "arc",
+  "seconds": 38,
+  "direction": "Keep the game independent of the benchmark. Show the recorded move in the film and offer an untimed turn afterward. Save that move for July.",
+  "feature": "m20",
+  "film": {
+    "order": 1,
+    "seconds": 9,
+    "line": "Andrej Karpathy’s AI agent could run about 100 training experiments overnight.",
+    "move": "Skunky dozes off beside a computer. The first three trials run slowly enough to follow. A hundred marks fill the screen by sunrise.",
+    "sound": "Match each trial to a mechanical click. The last click rings as Skunky wakes."
+  }
+}

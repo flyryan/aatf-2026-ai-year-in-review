@@ -1,0 +1,122 @@
+{
+  "month": 1,
+  "title": "Claude Code’s creator ran 10 to 15 coding sessions at once",
+  "copy": "On January 2, Boris Cherny described his daily routine. Five numbered tabs in his terminal each ran a separate Claude Code session. He kept another five to ten going in a browser. Notifications told him which session needed a decision.",
+  "refs": [
+    "tabs"
+  ],
+  "beats": [
+    {
+      "title": "Anthropic gave Claude access to Mac folders through Cowork",
+      "copy": "Mac users could point Cowork at a folder of notes and ask for a draft. With Peter Steinberger’s OpenClaw, people could send jobs to their own computers from WhatsApp, Telegram or Slack.",
+      "refs": [
+        "m2",
+        "a1"
+      ]
+    },
+    {
+      "title": "GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials",
+      "copy": "On January 5, Kevin Barreto gave GPT-5.2 Pro a clarified version of Erdős problem 728, about when one product of factorials divides another. The model found an argument. On January 6, Harmonic’s Aristotle turned it into a proof in Lean, a language that lets a computer check every step. Boris Alexeev ran Aristotle again to simplify the proof. On January 12, Nat Sothanaphan published the shorter version in standard mathematical notation.",
+      "refs": [
+        "s3"
+      ],
+      "film": {
+        "order": 1,
+        "seconds": 11,
+        "line": "GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.",
+        "move": "Date the Lean proof January 6. The page curls back to reveal the same condition in Nat Sothanaphan’s January 12 paper. Skunky underlines the factorial term in pencil.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Kimi K2.5 could split one request among up to 100 agents",
+      "copy": "In the Agent Swarm beta, Moonshot’s model broke up the job, assigned the pieces to specialized agents and combined their results. A user who wanted to compare dozens of sources could delegate the whole search in one request.",
+      "refs": [
+        "m3"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 9,
+        "line": "Moonshot’s Kimi K2.5 could split one request among up to 100 agents.",
+        "move": "Show January 27 as a flock of paper planes takes off from the notebook. Skunky follows them with his eyes. Two planes land on the open notebook. Smoke clears to reveal a map and a windmill sketch.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Epoch AI built a benchmark from 14 math problems nobody had solved",
+      "copy": "Professional mathematicians had already tried to solve every problem in the FrontierMath pilot. Epoch chose questions where a program could check a proposed solution even though the researchers had no solution of their own.",
+      "refs": [
+        "openmath"
+      ]
+    },
+    {
+      "title": "AlphaGenome read a million DNA letters at a time to predict how mutations affect genes",
+      "copy": "A change far outside a gene can alter how active that gene is. In a Nature paper, Google DeepMind showed how AlphaGenome uses the surrounding DNA to predict the effect of a specific change.",
+      "refs": [
+        "s5"
+      ]
+    },
+    {
+      "title": "In a Swedish trial, AI raised breast cancer detection from 73.8% to 80.5%",
+      "copy": "Researchers compared radiologists working with AI against the usual practice of having two readers examine each mammogram. Both approaches correctly cleared 98.5% of participants who had no cancer.",
+      "refs": [
+        "s7"
+      ]
+    },
+    {
+      "title": "Google’s Project Genie turned images into worlds you could explore for up to 60 seconds",
+      "copy": "Google AI Ultra subscribers in the US could upload a picture or describe a place in words. As they moved, Genie generated what lay beyond the edge of the original picture. The preview was open to adults and each session lasted up to a minute.",
+      "refs": [
+        "m4"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 10,
+        "line": "Google’s Project Genie turned one picture into a world you could explore for up to 60 seconds.",
+        "move": "Show January 29 as the sketch fills the screen. Color spreads out from the sails. Follow the coastal path toward the windmill in one continuous shot.",
+        "sound": "Wind, with no rain yet."
+      }
+    },
+    {
+      "title": "NVIDIA designed six chips to run its Vera Rubin AI supercomputer",
+      "copy": "Rubin GPUs handle the AI calculations. Vera CPUs coordinate the work. Four more chips move data between processors and machines. NVIDIA introduced the platform in January, nine months before Oracle made it available in the cloud.",
+      "refs": [
+        "w1"
+      ]
+    },
+    {
+      "title": "NASA used Claude to plan 456 meters of driving on Mars",
+      "copy": "On January 30, NASA announced that Claude had helped plan two drives for Perseverance. Engineers used ground-level images to adjust Claude’s proposed waypoints through a narrow gap between sand ripples. They tested the route in simulation before sending it to Mars. The rover drove 210 meters on December 8, 2025, and 246 meters on December 10.",
+      "refs": [
+        "a3"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 10,
+        "line": "Claude helped NASA plan 456 meters of driving on Mars. Engineers refined the route between sand ripples.",
+        "move": "Date NASA’s announcement January 30 and the drives December 8 and 10, 2025. On an illustrated map, Skunky nudges a pin into the gap between sand ripples. Perseverance follows the revised route.",
+        "sound": ""
+      }
+    }
+  ],
+  "also": [
+    "m5",
+    "m1",
+    "w4",
+    "a4",
+    "w7",
+    "s4",
+    "a2",
+    "m6",
+    "s1",
+    "w2"
+  ],
+  "shot": "Skunky slides a pin into the gap between two banks of sand ripples. His eyes follow Perseverance along the revised route.",
+  "indexTitle": "GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials",
+  "summary": "Kimi could put up to 100 agents on one task. Google let subscribers explore worlds generated from their own images. NASA revealed how Claude helped plan two Mars rover drives.",
+  "caption": "GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.",
+  "spot": "s3",
+  "seconds": 40,
+  "direction": "Follow the paper from the proof to the planes, the windmill sketch and the rover map. Match the opening view of the windmill when it returns in October.",
+  "feature": "s3"
+}

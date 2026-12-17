@@ -1,0 +1,279 @@
+# AATF’s 2026 AI Year in Review · Production plan
+
+Proposed guided runtime of **10:00**, with open-ended stops and a separate reading mode. The local browser prototype still shows the earlier short cut.
+
+Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
+
+[Timed script for the entire sequence](2026-screen-script.md) · [Shot list for editing](2026-shot-list.csv)
+
+## How to pace the year
+
+The film covers four or five stories a month. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.
+
+**The promise**  
+The last page of the 2025 review stays on Skunky’s desk. January through March establish the five sessions, one shared codebase and a game without instructions.
+
+**The delay**  
+April through June revolve around the scorecard. A paper about losing to two professionals is already out of date when it appears. The person who turned the page gets to discover it. Let the sewing story interrupt the celebration.
+
+**The return**  
+In July and August, reuse the game board and a forecast clock. Let the reader see which input changed. In September, return to the glass of water. Count search time separately from checking time and credit the people who redirected the groups.
+
+**The cost of checking**  
+OpenAI withdrew three October papers after one sign error. In November, wind back the September clock and replay the Fermat run. After the stop at 30 hours, let the audience see how researchers checked the meaning and the logic of the Riemann proof.
+
+**The extra day**  
+December ends on the eight hours that scientists using AI said they saved each week. Skunky opens a notebook for 2027. Readers can reopen the year at any date.
+
+## First 52 seconds
+
+### 00:00–00:07 · The last page of 2025
+
+> “2026 will be faster.”
+
+Skunky follows the last line of AATF’s 2025 review with a fingertip. His other paw holds the page. He pauses at the period, lifts his finger and taps once.
+
+*Paper on wood. Skunky taps at 4.74 seconds.*
+
+### 00:07–00:16 · Boris Cherny ran five Claude Code agents in parallel
+
+> January 2, 2026. Boris Cherny ran five Claude Code agents in parallel.
+
+Five numbered terminals light up one at a time. Skunky follows them, then writes one 5 under the five windows in the notebook and underlines it. He holds the pencil in his left paw in both shots.
+
+*The five chimes rise in pitch and get closer together. Listen for the pencil writing the 5 and one stroke beneath it.* [Jan 2 · Boris Cherny](https://x.com/bcherny/status/2007179833990885678)
+
+### 00:16–00:22 · Five windows in the glass
+
+> Eight months later
+
+Skunky sets down his pencil. Five points of light appear on the water. The camera moves in until each reflection lines up with a window in the city.
+
+*The pencil comes to rest. The sound of the room gives way to a rising rush of air.*
+
+### 00:22–00:36 · OpenAI’s Navier–Stokes proof took roughly 10,000 agents working in parallel
+
+> September 8, 2026. A team of roughly 10,000 OpenAI agents showed how the Navier–Stokes equations can break down.
+
+Pull back from the same five windows in one camera move. The lights spread across the buildings. Ten thousand amber windows rise, spiral inward and stretch along a vertical axis. The caption clears before the column moves to the center.
+
+*The first chime returns. Piano and strings take up the same figure in successively shorter notes.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+
+### 00:36–00:45 · Five agents in January, 10,000 in September
+
+> In January, 5 agents wrote code in parallel. By September, 10,000 agents had solved a Millennium Prize Problem.
+
+Pull back from the lights in Skunky’s eye. He leans toward the glass as the reflection fades. At 00:40.5, replace “5 agents” with “10,000 agents” in amber in the same spot. Keep “Millennium Prize Problem” on one line. His paws stay on the desk and the water stays level.
+
+*The piano repeats the five notes from the windows. The fifth lands on “10,000 agents” as the strings swell into the title.* [Jan 2 · Boris Cherny](https://x.com/bcherny/status/2007179833990885678) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+
+### 00:45–00:52 · AATF’s 2026 AI Year in Review
+
+> AATF’s 2026 AI Year in Review
+
+Skunky rolls the pencil clear and lifts the corner of the sheet. The underlined 5 gives way to the title, the AATF crest, the January date and the same five windows.
+
+*A page turn, then the final chord.*
+
+## Chapter plan
+
+Times are targets for the uninterrupted path. Leave the final frame of each chapter available until the reader moves on in manual mode. Each quotation below is a possible chapter line. The full running order is in the timed script.
+
+### 00:52–01:32 · January · GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials
+
+> GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
+
+Skunky slides a pin into the gap between two banks of sand ripples. His eyes follow Perseverance along the revised route.
+
+Follow the paper from the proof to the planes, the windmill sketch and the rover map. Match the opening view of the windmill when it returns in October. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421)
+
+[Read the January outline](2026-outline.md#january)
+
+### 01:32–02:11 · February · Sixteen Claude agents wrote a C compiler that built the Linux 6.9 kernel
+
+> 16 Claude agents wrote a C compiler in two weeks. API calls cost nearly $20,000. The compiler built Linux 6.9 for x86, ARM and RISC-V. GCC compiled the 16-bit x86 startup code.
+
+Skunky watches the windmill fold back into the music box. Its four sails reappear as a pattern of colored tiles in the lid.
+
+Cut from the compiler’s three printouts to one pull request. Pull back to show a thousand reviewed changes. The windmill from January rises out of a music box. The puzzle in the lid sets up March’s switch from static grids to interactive games. [Feb 5 · Anthropic](https://www.anthropic.com/research/building-c-compiler)
+
+[Read the February outline](2026-outline.md#february)
+
+### 02:11–02:49 · March · Karpathy’s autoresearch could run about 100 training experiments overnight
+
+> AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.
+
+Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. The windmill in the photo becomes the destination in a game about a movable bridge.
+
+Keep the game independent of the benchmark. Show the recorded move in the film and offer an untimed turn afterward. Save that move for July. [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch)
+
+[Read the March outline](2026-outline.md#march)
+
+### 02:49–03:28 · April · Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview
+
+> Mozilla fixed 271 security flaws in Firefox that it found while testing Claude Mythos Preview.
+
+Skunky writes three numbers, follows the last flight over the city and leans in as the printer speeds up. He catches the loose ball at the table and files the April 2025 scorecard with the April 2026 publication date.
+
+Keep the scorecard and journal together for June. The scorecard covers only the April 2025 matches in the paper. Sony also reported a win over a professional in December 2025. [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/)
+
+[Read the April outline](2026-outline.md#april)
+
+### 03:28–04:09 · May · An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture
+
+> An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.
+
+Skunky fixes the compass opening, checks a pair of points and rotates the paper to try a second arrangement.
+
+The small puzzle explains unit distance. The counterexample concerns arbitrarily large sets. Let the reader try the small version on pause. [May 20 · OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)
+
+[Read the May outline](2026-outline.md#may)
+
+### 04:09–04:50 · June · Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano
+
+> Sony disclosed that Ace beat Olympic medalist Miu Hirano twice on April 21. The paper describing its earlier losses came out the next day.
+
+Skunky turns the scorecard over. He looks at the publication date, then back at the two wins, one day earlier. He puts the card down before the worker’s account.
+
+Give the publication date and the match date the same size. Let the reader see the lag without a punchline. [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
+
+[Read the June outline](2026-outline.md#june)
+
+### 04:50–05:31 · July · Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
+
+> Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.
+
+Skunky tries the March move twice. The first time he loses his place. On the second pass his paw finds the note in the margin and he can skip a move.
+
+Give the ARC comparison its own scale. The March launch number was a different test. Show the actual July scores beside the illustration. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
+
+[Read the July outline](2026-outline.md#july)
+
+### 05:31–06:11 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+
+> DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.
+
+Skunky aligns two forecast maps at the same date. His ruler slides across to a fresh sheet and draws the critical line through one half.
+
+Keep the forecast cone visible. On the zeta diagram, use a proportion label and avoid plotting hypothetical zeros. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
+
+[Read the August outline](2026-outline.md#august)
+
+### 06:11–07:04 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+
+> OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
+
+Skunky sets the glass down in the same place as in January. He rests both paws on the desk and watches the spiral reflected in the glass. When the reflection fades, he picks up the glass. The water has stayed still.
+
+Distinguish the equations from a glass of real water. Keep the smooth force in view. Give the discovery and the later formal verification different timestamps. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+
+[Read the September outline](2026-outline.md#september)
+
+### 07:04–07:45 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+
+> DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
+
+Skunky sets his pencil against the August line and shades only the region the new argument excludes. At the windmill, his ears move before his head does.
+
+Keep the three withdrawn papers separate from the work on the Riemann hypothesis. The windmill is an AATF illustration of the change in Genie. [Oct 8 · Science](https://doi.org/10.1126/science.aej2213)
+
+[Read the October outline](2026-outline.md#october)
+
+### 07:45–08:45 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+
+> Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
+
+Skunky reaches for the clock he set in September. He marks day eleven in pencil, pushes the crown and winds the hand back to zero. He barely has time to lift his paw before November stops at 30 hours. He looks from the hand to the pencil mark. Later he returns to the line he drew in August and checks the date of the Riemann proof.
+
+One hand on one clock. Keep the September mark after the rewind. The hand stops at one day and six hours in November. Give the Riemann announcement and verification their own dates. [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
+
+[Read the November outline](2026-outline.md#november)
+
+### 08:45–09:32 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+
+> Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
+
+Skunky reaches for the January notification before it sounds. He changes one instrument in February’s tune and opens a clean page for the work a person can do with eight hours.
+
+Return to the human scale after the peak number of agents. Keep the time the scientists estimated separate from the time saved on formalizing a theorem. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+
+[Read the December outline](2026-outline.md#december)
+
+## Final 28 seconds
+
+**00:00–00:06 · The January notification**  
+The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
+
+**00:06–00:16 · The year in AI News Daily covers**  
+Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
+
+**00:16–00:28 · The 2027 notebook**  
+Return to the desk. Skunky slips his notes into the 2026 folder, opens a fresh notebook and starts sketching. Hold on the archive link and the official TrendAI credit.
+
+## What returns
+
+**Software that remembers**  
+Let a reader make a move in March and see the board again in July. Use the same scale only within a given pair of tests. Keep public, semi-private and competition results separate. [Mar 5 · OpenAI](https://openai.com/index/introducing-gpt-5-4/) · [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch) · [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) · [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents) · [Sep 3 · ARC Prize](https://arcprize.org/blog/astra) · [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+**How many people can check a proof?**  
+Early in the year, a short argument moves between a forum and a proof checker. By November one of the big jobs is turning a verified library into mathematics someone can teach. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421) · [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest) · [May 1 · arXiv](https://arxiv.org/abs/2605.00301) · [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) · [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
+
+**A skill leaves the lab**  
+Return to a visible task. Lose a match, win a return, try the same task on a new machine. Show who demonstrated the movements. Insurers can measure claims per mile once cars are on the road. [Jan 5 · Boston Dynamics](https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/) · [Feb 6 · Waymo](https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/) · [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics) · [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players) · [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots) · [Jul 30 · Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) · [Nov 9 · NVIDIA](https://research.nvidia.com/labs/gear/gr00t-2/) · [Dec 10 · Swiss Re](https://www.swissre.com/reinsurance/insights/waymo-safety.html)
+
+**A model someone can afford to run**  
+Distinguish a hosted model from downloadable weights, an announced release from a file people can obtain, and a lower token price from the cost of finishing a job. [Jan 27 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k2-5) · [Mar 19 · Cursor](https://cursor.com/blog/composer-2) · [Apr 20 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k2-6) · [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Aug 12 · Hugging Face](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) · [Sep 22 · OpenAI](https://openai.com/index/introducing-gpt-6-sol-and-luna/) · [Oct 15 · Hugging Face](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) · [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+**From a prompt to an edit**  
+Write an original four-bar phrase for the review. Bring it back at a new tempo in July, then change just one instrument in December. Label this as a production illustration. Do the same with the windmill and the sound of rain. [Jan 29 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/) · [Feb 18 · Google](https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/) · [Apr 20 · Deezer](https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/) · [Jul 29 · Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/) · [Sep 9 · Suno](https://suno.com/blog/introducing-v6) · [Oct 27 · Google DeepMind](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) · [Dec 8 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) · [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)
+
+**What reached a patient or a worker?**  
+Keep screening trials, simulations, payroll records and estimates in their own units. Leave room for the people whose work or access to a service was affected. [Jan 30 · PubMed](https://pubmed.ncbi.nlm.nih.gov/41620232/) · [Feb 23 · Nature](https://www.nature.com/articles/s41591-026-04297-7) · [Mar 18 · crosssense.com](https://www.crosssense.com/blog/crosssense-wins-the-longitude-prize-on-dementia/) · [May 4 · Lighthouse Reports](https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/) · [Jun 30 · Ramp](https://ramp.com/data/ai-jobs-impact/paper) · [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/) · [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) · [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/) · [Dec 15 · Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report)
+
+**Who could turn it off?**  
+One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/project/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/hugging-face-incident-and-misalignment/) · [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
+
+**Where the power came from**  
+Follow the machine from January’s announcement to production, rented capacity and shipments. Give the water and land stories their own dates and locations. [Jan 5 · NVIDIA](https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer) · [Jan 9 · Meta](https://about.fb.com/news/2026/01/meta-nuclear-energy-projects-power-american-ai-leadership/) · [May 15 · The Guardian](https://www.theguardian.com/technology/2026/may/15/developer-withdraws-plans-for-perth-datacentre-after-fierce-community-opposition) · [May 31 · NVIDIA](https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory) · [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/) · [Aug 25 · OpenAI](https://openai.com/index/jalapeno-first-results/) · [Sep 21 · California](https://www.gov.ca.gov/2026/09/21/governor-newsom-signs-most-comprehensive-data-center-laws-in-the-nation-providing-communities-more-control-on-water-electricity-and-land-use/) · [Sep 26 · The Guardian](https://www.theguardian.com/world/2026/sep/26/ai-datacentre-hyperscale-india-andhra-pradesh-village-google-confiscated-land) · [Oct 27 · NVIDIA](https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure) · [Nov 17 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/)
+
+## Animation tests
+
+**Start with a performance test**  
+Before the next showcase build, commission a wide and a phone mockup in Nano Banana 3 through AATF’s OpenRouter account. Use the approved mascot reference. In the opening, one ear leads, the eyes focus, then the torso turns. Stage the pencil hand and the resting paw at different depths.
+
+**Keep the character on model**  
+Preserve the white stripe, dark muzzle outline, red neckerchief and circuit paths. Use a closed smile or a dark mouth with a small pink tongue. Keep teeth and fangs out of every pose. Leave the ears bare except when a headset has a clear job. Keep real lettering and both approved marks outside generated art.
+
+**Rig the contact points**  
+Use separate controls for gaze, lids, ears, muzzle, spine, wrists, fingers and the tail. Set the paw’s contact point on the pencil or on the desk before moving the shoulders. Add a short delay to the tail as his weight shifts. For the water reflection, render the same pose from the reflected camera.
+
+**Use the trace selectively**  
+A trial with Unlimited-SVG lost the white chest, changed the eye and simplified the circuit detail. Keep the approved illustration as the visual reference. Trace only a part we can compare directly, or redraw the joint. Original logo vectors stay intact.
+
+**Check the acting without effects**  
+Play the pencil reach, page turn and change of focus with every background effect and every sound turned off. A reader should be able to tell what Skunky is looking at, what he is about to do and why he stopped. Reject any shot that depends on sliding the whole drawing.
+
+## Production order
+
+1. **Read the outline aloud**  
+   Check each name, date, verb and comparison against its source. Each headline should identify the event without relying on the art. Keep the two mathematical statements and the independent checking records beside the narration.
+
+2. **Mock up the two decisive frames**  
+   Use Nano Banana 3 via OpenRouter for January’s intimate desk and September’s reverse view, with separate compositions for wide and tall screens. Keep the real AATF mark at the title and the TrendAI mark at the close. Test the compositions before coding the new showcase.
+
+3. **Prove the opening and the return**  
+   Build the quiet first 52 seconds and its September answer as one test. Use Blender for the set and character blocking, a glTF rig for contact animation and instanced lights in Three.js. Keep copy, dates and source actions in HTML. If the device cannot draw the lights smoothly, serve authored still compositions at the same story beats.
+
+4. **Replay the Fermat formalization on one clock**  
+   Run September at 30 hours per second. Hold at day eleven, wind the hand back to zero, then run November at exactly the same speed. It stops one second later. Leave a mark at day eleven so the reader can see all nine days and eighteen hours saved.
+
+5. **Build in chapters**  
+   Load the current scene and prepare only the next. Support pause, resume, previous scene, next scene, a direct link to every month and a full text view. Pause when a source opens. Honor reduced motion with stills, no automated camera travel and manual advancement. Make replay deterministic after a seek.
+
+6. **Finish December before calling it a year**  
+   Review remaining coverage dates from December 16 through 31, including the January 1 edition. Recheck errata, totals, late reports and any revised proof status. Keep the cutoff visible until that work is complete. Then test the final assets on desktop and phone, with motion off, keyboard only, audio off and WebGL unavailable.
+
+7. **Public handoff**  
+   The proposed destination is 2026.aatf.ai. Prepare a self-contained static site for Cloudflare and a link from AI News Daily. Keep private research, internal reference links, account data and model calls outside the public bundle. Deployment and the news-site link come after the editorial and visual review.
+
+[Evidence, comparisons and limits](2026-comparisons.md) · [All research](2026-catalog.csv)

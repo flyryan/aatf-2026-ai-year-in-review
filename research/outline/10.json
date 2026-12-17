@@ -1,0 +1,146 @@
+{
+  "month": 10,
+  "title": "DeepMind’s AlphaProof Nexus solved nine open Erdős problems",
+  "copy": "George Tsoukalas and colleagues gave the agents 353 open problems, then checked proposed proofs in Lean. Two of the nine they solved had been open for 56 years. In a separate test, the agents proved 44 of 492 conjectures about number sequences.",
+  "refs": [
+    "c5"
+  ],
+  "beats": [
+    {
+      "title": "OpenAI ruled out Riemann zeta zeros to the right of 7/8",
+      "copy": "August’s result counted how many zeros must lie on the line at one half. OpenAI’s October release addressed where the rest could be. A preprint dated September 30 ruled out an entire strip of possible locations.",
+      "refs": [
+        "s50",
+        "s51"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 9,
+        "line": "OpenAI ruled out zeros of the Riemann zeta function anywhere to the right of seven eighths.",
+        "move": "Return to the August drawing. Shade the excluded region without changing the position of the critical line.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "OpenAI withdrew three math papers over one sign error",
+      "copy": "A sign error invalidated an algebraic geometry argument in a separate paper. OpenAI withdrew it on October 7, a day after the release. Two other papers relied on the same construction and came down with it.",
+      "refs": [
+        "withdraw"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 7,
+        "line": "OpenAI withdrew three papers after a sign error broke an argument they shared.",
+        "move": "Use separate papers for algebraic geometry. A correction to one takes the two dependent papers out with it.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "OpenAI reported a 3-SAT algorithm that would overturn the Exponential Time Hypothesis",
+      "copy": "In 3-SAT, a computer tries to satisfy a list of conditions by choosing which variables are true and which are false. OpenAI proposed a way to count all the solutions. If the claimed running time holds, it disproves a long-standing limit on how quickly the problem can be solved. It leaves P versus NP open.",
+      "refs": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Anthropic gave six independent METR researchers access to internal risk tools",
+      "copy": "The researchers worked inside Anthropic with company computers and many of the same tools as its own evaluators. Anthropic withheld some information, limiting what the external team could assess.",
+      "refs": [
+        "w71"
+      ]
+    },
+    {
+      "title": "OpenAI resumed training using stored copies of the web",
+      "copy": "After a September incident in which a training model reached the live internet, OpenAI resumed reinforcement learning for its most advanced models on October 1. These models practiced browsing on saved copies of web content.",
+      "refs": [
+        "w74"
+      ]
+    },
+    {
+      "title": "Microsoft’s AI diagnosed 83% of simulated cases correctly, versus 36% for doctors",
+      "copy": "Microsoft turned 304 complex cases from the New England Journal of Medicine into interactive simulations. Its MAI-DxO system and participating physicians chose which tests and information to request. The scores describe those simulations, which covered unusually difficult cases.",
+      "refs": [
+        "c8"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 8,
+        "line": "Microsoft’s AI correctly diagnosed 83% of simulated cases. Doctors using references reached 36%.",
+        "move": "Label the 304 simulations from complex medical cases. Keep the comparison within the study.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Singapore and DeepMind adapted Gemma to detect scams directly on a phone",
+      "copy": "GovTech Singapore and Google DeepMind trained a small model to recognize patterns in local scam conversations. The phone could analyze the exchange without sending it to an outside service.",
+      "refs": [
+        "c6"
+      ]
+    },
+    {
+      "title": "Google and partners mapped the world’s forest types at ten-meter resolution",
+      "copy": "The map distinguishes six types of land in 2020. Google, the World Resources Institute and the International Institute for Applied Systems Analysis also released preliminary annual maps from 2017 to 2025 so researchers could track changes at individual sites.",
+      "refs": [
+        "global10"
+      ]
+    },
+    {
+      "title": "Oracle made NVIDIA’s Vera Rubin systems available to cloud customers",
+      "copy": "Nine months after NVIDIA introduced the six-chip platform, Oracle announced general availability of Vera Rubin NVL72 systems and Vera CPUs on its cloud.",
+      "refs": [
+        "rubin-cloud"
+      ]
+    },
+    {
+      "title": "Google introduced Gemini 4 Carbon just 28 days after Gemini 4 Argon",
+      "copy": "The introductory rates stayed at $2 per million input tokens and $10 per million output tokens. Google expanded access in November.",
+      "refs": [
+        "m97"
+      ]
+    },
+    {
+      "title": "DeepMind’s Genie 4 generated dialogue, music and ambient sound as players explored",
+      "copy": "In January, Project Genie generated the view as someone walked through a world. In October’s limited preview, users could change the weather as they walked and hear the environment change around them.",
+      "refs": [
+        "m91"
+      ],
+      "film": {
+        "order": 5,
+        "seconds": 8,
+        "line": "DeepMind’s Genie 4 generated live dialogue, music and environmental sound as people explored.",
+        "move": "Reopen January’s windmill view. Now the visitor can hear the rain and ask for a change.",
+        "sound": "Match the first windmill shot exactly, then bring in the rain."
+      }
+    }
+  ],
+  "also": [
+    "m92",
+    "w68",
+    "m88",
+    "m89",
+    "w69",
+    "s52",
+    "w72",
+    "m95",
+    "trend-sovereign",
+    "w75",
+    "optimus",
+    "m90",
+    "c7"
+  ],
+  "shot": "Skunky sets his pencil against the August line and shades only the region the new argument excludes. At the windmill, his ears move before his head does.",
+  "indexTitle": "DeepMind’s AlphaProof Nexus solved nine open Erdős problems",
+  "summary": "One sign error forced OpenAI to withdraw three math papers. Google added live dialogue and sound to Genie 4. Oracle began offering NVIDIA’s Vera Rubin systems in the cloud.",
+  "caption": "DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.",
+  "spot": "c5",
+  "seconds": 41,
+  "direction": "Keep the three withdrawn papers separate from the work on the Riemann hypothesis. The windmill is an AATF illustration of the change in Genie.",
+  "feature": "c5",
+  "film": {
+    "order": 1,
+    "seconds": 9,
+    "line": "DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.",
+    "move": "Pull back to show 353 attempted problems. Leave nine marked as solved.",
+    "sound": ""
+  }
+}

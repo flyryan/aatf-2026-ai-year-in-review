@@ -1,0 +1,118 @@
+{
+  "month": 8,
+  "title": "DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts",
+  "copy": "WeatherNext predicted the path of a storm, its intensity and the reach of its winds together. Averaged across the tests, the new model gave forecasters an extra day at the same level of accuracy. Individual forecasts could still miss.",
+  "refs": [
+    "s41"
+  ],
+  "beats": [
+    {
+      "title": "Claude raised the lower bound for zeta zeros on Riemann’s line from 41.6% to 67.2%",
+      "copy": "Riemann predicted that every nontrivial zero of the zeta function lies on the vertical line where the real part is one half. An experimental version of Claude combined earlier mathematical results to prove that at least 67.2% lie there in the long run. A single zero off the line would still disprove the hypothesis.",
+      "refs": [
+        "s42"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 12,
+        "line": "Claude raised the proven minimum share of nontrivial zeta zeros on Riemann’s line from 41.6% to 67.2%.",
+        "move": "Write “in the long run” beneath the bound. Keep the position of the other zeros unknown. Save the line for October and November.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Alpöge, Howell and Claude found an elliptic curve of rank at least 31",
+      "copy": "On August 20, Levent Alpöge, Ava Howell and Claude found a curve with at least 30 independent rational points. Three days later, they found another with at least 31. The rank is the maximum number of such independent points. The new record sets a lower bound.",
+      "refs": [
+        "rank"
+      ]
+    },
+    {
+      "title": "Google’s Pixel 11 translated American Sign Language into written English",
+      "copy": "A person could sign to the camera and see text appear in Gboard. Google DeepMind reported that rapid fingerspelling and uncommon signs could still trip the system up.",
+      "refs": [
+        "global8"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 8,
+        "line": "Google’s Pixel 11 translated American Sign Language into written English.",
+        "move": "Show the phone’s text output. Use reviewed signing footage only if available with permission.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Clinicians caught more AI errors than nonexperts in MIT’s skin diagnosis study",
+      "copy": "In an MIT study, participants with AI assistance made more accurate diagnoses overall. When the system gave bad advice, people without medical training tended to follow it.",
+      "refs": [
+        "s40"
+      ]
+    },
+    {
+      "title": "Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI",
+      "copy": "Stanford researchers compared US payroll records through June. They estimated where employment in those occupations would have been if it had kept pace with jobs less exposed to AI. Slower hiring explained most of the gap. They found no comparable difference for experienced workers.",
+      "refs": [
+        "b16"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 9,
+        "line": "Stanford found a 19% employment gap for young workers in jobs most exposed to AI.",
+        "move": "Label ages 22–25. Show the comparison with employment trends in less exposed jobs.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "OpenAI engineers used Codex to adapt three more AI models for Jalapeño in two months",
+      "copy": "OpenAI published the first performance measurements for the inference chip it unveiled in June with Broadcom. Its engineers described how they used Codex with Astra to get three more open-weight models running efficiently on the hardware.",
+      "refs": [
+        "jalapeno"
+      ]
+    },
+    {
+      "title": "Alibaba released a 2.4-trillion-parameter text model in the Qwen3.8 family",
+      "copy": "Nine days after introducing Qwen3.8-Max in the cloud, Alibaba released a text model that used 95 billion of its 2.4 trillion parameters per token. The hosted product also accepted images. Alibaba used its own license for the large download and Apache 2.0 for a separate 27B model.",
+      "refs": [
+        "m68",
+        "b15"
+      ]
+    },
+    {
+      "title": "NVIDIA’s AVO completed all 183 public ARC-AGI-3 levels",
+      "copy": "NVIDIA paired Claude Opus 5 with memory and supervision to play through 25 public game environments. The count records levels completed. Other ARC scores also take the number of moves into account.",
+      "refs": [
+        "avo"
+      ]
+    }
+  ],
+  "also": [
+    "b13",
+    "w52",
+    "m69",
+    "b14",
+    "m73",
+    "w53",
+    "w54",
+    "w55",
+    "m70",
+    "w59",
+    "s39",
+    "bocconi",
+    "w56"
+  ],
+  "shot": "Skunky aligns two forecast maps at the same date. His ruler slides across to a fresh sheet and draws the critical line through one half.",
+  "indexTitle": "DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts",
+  "summary": "Claude raised the proven share of zeta zeros on Riemann’s line to at least 67.2%. Pixel 11 translated American Sign Language into written English. NVIDIA’s AVO finished all 183 public ARC-AGI-3 levels.",
+  "caption": "DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.",
+  "spot": "s41",
+  "seconds": 40,
+  "direction": "Keep the forecast cone visible. On the zeta diagram, use a proportion label and avoid plotting hypothetical zeros.",
+  "feature": "s41",
+  "film": {
+    "order": 1,
+    "seconds": 11,
+    "line": "DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.",
+    "move": "Use the same storm and verification date on both maps. Show the extra day of lead time.",
+    "sound": ""
+  }
+}

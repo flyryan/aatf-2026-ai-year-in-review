@@ -1,0 +1,145 @@
+{
+  "month": 11,
+  "title": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis",
+  "copy": "On November 20, Alpöge released a Lean library of roughly 17 million lines. It showed that every nontrivial zero of the zeta function lies on the line where the real part is one half, as Riemann predicted in 1859. That result tightly limits how far the number of primes below any given number can stray from the estimate mathematicians use.",
+  "refs": [
+    "s59"
+  ],
+  "beats": [
+    {
+      "title": "Lean and Mathlib verified the classical Riemann proof a day after its release",
+      "copy": "On November 21, the Lean Focused Research Organization and the Mathlib Initiative confirmed that the formal statement matched the classical hypothesis. Several independent programs checked the argument. By November 25, a shorter version of the library contained 112,827 lines.",
+      "refs": [
+        "s61",
+        "short"
+      ],
+      "film": {
+        "order": 5,
+        "seconds": 9,
+        "line": "On November 21, Lean and Mathlib certified the classical Riemann statement and its formal proof.",
+        "move": "Skunky checks the statement, then the logic of the proof. Give the two checks their own marks.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Alpöge and Buckmaster reported a Navier–Stokes breakdown without an external force",
+      "copy": "The November 20 claim goes beyond September’s example, which used a smooth force. Levent Alpöge and Tristan Buckmaster’s Lean proof depends on a numerical calculation. Their public repository omitted both the calculation and its certificate, leaving that part unverified.",
+      "refs": [
+        "s60"
+      ]
+    },
+    {
+      "title": "Claude agents cut the time to formalize Fermat’s Last Theorem from 264 hours to 30",
+      "copy": "On November 9, Anthropic reported a second attempt with 1,000 Fable 5.2 agents. They used a different model, organized the work differently and needed less human guidance. The new run took nine days and eighteen hours less.",
+      "refs": [
+        "s56"
+      ],
+      "film": {
+        "order": 1,
+        "seconds": 20,
+        "line": "In September, Claude agents took 264 hours to formalize Fermat’s Last Theorem.\nIn November, 1,000 Fable 5.2 agents finished in 30 hours.",
+        "move": "Run September for 8.8 seconds. Mark day eleven and hold for 1.2 seconds. Skunky winds the hand back over 1.8 seconds. Switch to November and hold at zero for 1.2 seconds. Run the same clock for one second. As the hand stops, show the result for six seconds.",
+        "sound": "A tick each day, a winding spring, one more tick, then a click. Let the silence hold."
+      }
+    },
+    {
+      "title": "Claude completed a black hole calculation that had eluded physicists for 20 years",
+      "copy": "In a theoretical model of the universe, heating a gas past a threshold causes a black hole to form. Anthropic reported that Fable 5.2 showed the transition stays abrupt in a second regime physicists had struggled to calculate. In a separate problem, it proved how far one mathematical method could narrow the mass of the lightest black hole.",
+      "refs": [
+        "s57"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 9,
+        "line": "Anthropic reported that Claude Fable 5.2 completed a black hole calculation physicists had pursued for over twenty years.",
+        "move": "Illustrate the abrupt transition between two states in a theoretical model.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Five examples per task raised NVIDIA’s robot success rate from 40% to 95%",
+      "copy": "NVIDIA tested GR00T 2 on 50 tasks the target robot had never practiced. Instructions alone produced a 40% success rate. With 30 minutes of additional training, one demonstration per task brought success to 71% and five brought it to 95%.",
+      "refs": [
+        "c10"
+      ]
+    },
+    {
+      "title": "OpenAI’s agents finished 46% of selected research tasks unaided, up from 23%",
+      "copy": "OpenAI estimated that agents completed 46% of assigned research jobs without human intervention in October, up from 23% in March. The comparison covers work that would take a person two to four hours. Researchers changed which tasks they delegated over that period.",
+      "refs": [
+        "internal"
+      ]
+    },
+    {
+      "title": "METR estimated a 3.6-month doubling time for the length of tasks agents could handle",
+      "copy": "METR measured task length in hours of work for a human expert. It tracked how long a job an agent could finish with a 50% chance of success. The estimate came from two combined test suites and varied with the tasks researchers included.",
+      "refs": [
+        "horizon"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 9,
+        "line": "On METR’s tests, the length of tasks agents could complete half the time doubled roughly every 3.6 months.",
+        "move": "Label the combined suites. Measure job length in hours of human expert work.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "ChatGPT Wallet let an agent pay without seeing the buyer’s card number",
+      "copy": "OpenAI began rolling out Wallet to eligible adult Pro users in the US. A purchasing agent could complete checkout while the card details stayed with the payment service.",
+      "refs": [
+        "m99"
+      ]
+    },
+    {
+      "title": "Anthropic priced its IPO at $83 a share for an $81.34 billion offering",
+      "copy": "On November 18, Anthropic set the price for 980 million shares. Existing shareholders were selling some of those shares, so the total includes money that would go to them.",
+      "refs": [
+        "w81"
+      ]
+    },
+    {
+      "title": "Anthropic delayed its next training run by at least six weeks",
+      "copy": "On November 30, Dario Amodei said the company had moved the start from November to January. He cited work on protecting model data and making the model follow intended goals more reliably.",
+      "refs": [
+        "c11"
+      ]
+    },
+    {
+      "title": "Molecule.one took a Gemini-assisted chemistry idea to automated lab tests in 31 days",
+      "copy": "Google’s Gemini 4 and Molecule.one’s Maria helped researchers identify a new reaction. Chemists approved the experimental plans. An automated lab tested many variations. Molecule.one reported that the work took half as long as its June project.",
+      "refs": [
+        "c12"
+      ]
+    }
+  ],
+  "also": [
+    "w76",
+    "tokyo",
+    "m103",
+    "c9",
+    "s55",
+    "w78",
+    "w79",
+    "m106",
+    "w82",
+    "vp",
+    "m101",
+    "s58"
+  ],
+  "shot": "Skunky reaches for the clock he set in September. He marks day eleven in pencil, pushes the crown and winds the hand back to zero. He barely has time to lift his paw before November stops at 30 hours. He looks from the hand to the pencil mark. Later he returns to the line he drew in August and checks the date of the Riemann proof.",
+  "indexTitle": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis",
+  "summary": "The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September.",
+  "caption": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.",
+  "spot": "s59",
+  "seconds": 60,
+  "direction": "One hand on one clock. Keep the September mark after the rewind. The hand stops at one day and six hours in November. Give the Riemann announcement and verification their own dates.",
+  "feature": "s59",
+  "film": {
+    "order": 4,
+    "seconds": 13,
+    "line": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.",
+    "move": "Hold November 20. Return to August’s line. Pull through the 17-million-line formal library. Explain how the result constrains estimates of the number of primes.",
+    "sound": "One pencil stroke, then no music."
+  }
+}

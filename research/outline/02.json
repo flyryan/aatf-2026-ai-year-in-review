@@ -1,0 +1,137 @@
+{
+  "month": 2,
+  "title": "Sixteen Claude agents wrote a C compiler that built the Linux 6.9 kernel",
+  "copy": "When 16 Claude Opus 4.6 agents first tried to compile Linux, they all hit the same bug and kept overwriting one another’s fixes. Anthropic’s Nicholas Carlini changed the tests. He used GCC to compile most of the kernel and assigned different groups of files to the new compiler. That let the agents track down separate bugs in parallel. Over two weeks and nearly 2,000 Claude Code sessions, the agents wrote a C compiler in Rust that built Linux for x86, ARM and RISC-V. API calls cost just under $20,000. The build still used GCC for the 16-bit x86 startup code, along with an existing assembler and linker.",
+  "refs": [
+    "m11"
+  ],
+  "beats": [
+    {
+      "title": "OpenAI used early versions of GPT-5.3-Codex to debug its own training runs",
+      "copy": "During development, OpenAI engineers used the model to manage deployment and interpret test results. On February 5, the day GPT-5.3-Codex launched, Anthropic opened a million-token context window in beta for Claude Opus 4.6.",
+      "refs": [
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "title": "Waymo used Genie 3 to simulate how a recorded drive could have gone differently",
+      "copy": "Waymo’s simulator could follow a real drive up to a chosen moment, then generate what the cameras and lidar would have recorded under different conditions. Engineers could test situations the fleet rarely encountered.",
+      "refs": [
+        "s8"
+      ]
+    },
+    {
+      "title": "Stripe’s coding agents wrote every line in over 1,000 merged pull requests a week",
+      "copy": "At Stripe, an engineer could tag the Minions app in a Slack thread. A coding agent read the conversation, edited the code and ran tests, then opened a pull request for an engineer to review. By February 19, Stripe reported more than 1,300 such merges a week.",
+      "refs": [
+        "a5"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 8,
+        "line": "Stripe engineers reviewed and merged over 1,000 pull requests a week. AI agents wrote every line.",
+        "move": "Follow the review stamp from one pull request to a drawer holding 1,000 tickets. Keep the February 19 figure in the reading edition.",
+        "sound": "Time the stamp to the downbeat. The next 1,000 clicks accelerate as the drawer fills."
+      }
+    },
+    {
+      "title": "Seedance 2.0 could take camera movement from one clip and sound from another",
+      "copy": "Filmmakers could give ByteDance’s model written directions along with up to nine images, three video clips and three audio clips for a single shot.",
+      "refs": [
+        "m12"
+      ]
+    },
+    {
+      "title": "GPT-5.2 Pro helped physicists derive a formula for gluon scattering",
+      "copy": "Gluons carry the strong force. Physicists expected the scattering amplitude for a particular arrangement of gluons to be zero. Hand calculations for up to six gluons showed otherwise. GPT-5.2 Pro proposed a general formula. An internal model proved it, and the authors checked the result by hand.",
+      "refs": [
+        "s10"
+      ]
+    },
+    {
+      "title": "Google’s Lyria 3 turned a photo into 30 seconds of music",
+      "copy": "Google released Lyria 3 in beta in the Gemini app. A photo or a few words could set the mood and subject of a track. Gemini also generated cover art.",
+      "refs": [
+        "lyria3"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 8,
+        "line": "Google’s Lyria 3 turned a photo into 30 seconds of music.",
+        "move": "Show February 18. Bring back the windmill picture from January. Credit AATF for the music in this scene.",
+        "sound": "Introduce four original bars on piano and bass."
+      }
+    },
+    {
+      "title": "Gemini’s score on ARC-AGI-2 more than doubled in three months",
+      "refs": [
+        "m17"
+      ],
+      "copy": "Each ARC-AGI-2 puzzle shows how a rule changes several grids of colored squares. The model has to infer the rule and apply it to a new grid. Every square has to match. Gemini 3 Pro scored 31.1% and Gemini 3.1 Pro scored 77.1%. Google released the models three months apart, in November 2025 and February 2026. ARC Prize verified both scores with reasoning set to High.",
+      "film": {
+        "order": 4,
+        "seconds": 10,
+        "line": "Gemini’s score on a visual puzzle test more than doubled in three months. Gemini 3 Pro 31.1%. Gemini 3.1 Pro 77.1%.",
+        "move": "Keep the camera on the music box. Fold the windmill down. Flip the postcard tiles to reveal one sail, then repeat it at quarter turns. Show the November score before February’s. Keep both numbers visible through the last chord.",
+        "sound": "Carry the last piano note into the first tile clicks. Each new sail answers the melody. Resolve the chord when the fourth sail locks into place."
+      }
+    },
+    {
+      "title": "OpenAI dropped SWE-bench Verified after finding tests that rejected valid code",
+      "copy": "OpenAI audited 138 tasks that its o3 model often missed. At least 59.4% of those tasks had flaws in the description or tests. The team also found evidence that models had seen some solutions during training.",
+      "refs": [
+        "swe"
+      ]
+    },
+    {
+      "title": "ChatGPT Health missed the need for emergency care in 33 of 64 tests",
+      "copy": "Mount Sinai doctors classified four of 60 simulated cases as emergencies. Researchers tested 16 versions of each case. All 64 emergency scenarios called for immediate care. ChatGPT Health got the urgency right in 31 replies. In the other 33, it incorrectly recommended care in 24–48 hours. Two asthma cases accounted for 28 of those errors.",
+      "refs": [
+        "s11"
+      ]
+    },
+    {
+      "title": "DeepMind’s Aletheia solved six of ten FirstProof problems, according to expert reviewers",
+      "copy": "Aletheia used Gemini 3 Deep Think to tackle the research problems before the challenge deadline. Experts split on problem 8. A majority accepted the proof, so DeepMind included it in the six.",
+      "refs": [
+        "s12"
+      ]
+    },
+    {
+      "title": "Anthropic kept its restrictions on Claude as OpenAI reached a deal with the Pentagon",
+      "copy": "On February 26, Anthropic said it would keep its ban on using Claude for mass surveillance inside the US and for fully autonomous weapons. On February 28, OpenAI published the terms of its agreement to run models on classified networks.",
+      "refs": [
+        "w14",
+        "government"
+      ]
+    }
+  ],
+  "also": [
+    "m14",
+    "w9",
+    "a7",
+    "global2",
+    "m16",
+    "a8",
+    "m13",
+    "w12",
+    "w15",
+    "w16"
+  ],
+  "shot": "Skunky watches the windmill fold back into the music box. Its four sails reappear as a pattern of colored tiles in the lid.",
+  "indexTitle": "Sixteen Claude agents wrote a C compiler that built the Linux 6.9 kernel",
+  "summary": "Stripe merged over 1,000 pull requests a week from coding agents. Google’s Lyria 3 turned a photo into music. Gemini’s score on a visual puzzle test rose from 31.1% to 77.1% in three months.",
+  "caption": "16 Claude agents wrote a C compiler in two weeks. API calls cost nearly $20,000. The compiler built Linux 6.9 for x86, ARM and RISC-V. GCC compiled the 16-bit x86 startup code.",
+  "spot": "m11",
+  "seconds": 39,
+  "direction": "Cut from the compiler’s three printouts to one pull request. Pull back to show a thousand reviewed changes. The windmill from January rises out of a music box. The puzzle in the lid sets up March’s switch from static grids to interactive games.",
+  "feature": "m11",
+  "film": {
+    "order": 1,
+    "seconds": 13,
+    "line": "16 Claude agents wrote a C compiler in two weeks. The compiler built Linux 6.9 for x86, ARM and RISC-V. GCC compiled the 16-bit x86 startup code.",
+    "move": "Start the 16 feeds in sequence. Print one slip for each processor family. Keep the API cost next to the two-week timeline, then explain which part of the x86 build still needed GCC.",
+    "sound": "A mechanical key for each successful build."
+  }
+}

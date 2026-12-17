@@ -1,0 +1,120 @@
+{
+  "month": 6,
+  "title": "Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano",
+  "copy": "Sony released the match records on June 10. On April 21, its upgraded Ace had beaten Hirano twice in straight games. The very next day, Nature published last year’s results, in which Ace lost to both professionals it faced.",
+  "refs": [
+    "ace"
+  ],
+  "beats": [
+    {
+      "title": "Indian garment workers filmed their hands amid demand for robot training data",
+      "copy": "Near Delhi, a garment worker told The Guardian that supervisors had asked her team to wear forehead cameras while sewing. The cameras recorded how she guided the fabric and aligned seams. She said nobody explained who would use the footage or why.",
+      "refs": [
+        "b7"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 10,
+        "line": "A garment worker filmed her hands without knowing why. Reporters traced demand for footage like hers to robot training.",
+        "move": "Credit The Guardian. Keep the worker’s account distinct from the earlier robot story. Do not infer who received her recording.",
+        "sound": "Stop the score. Let the sewing machine set the pace."
+      }
+    },
+    {
+      "title": "A US directive prompted Anthropic to suspend Fable 5 worldwide three days after launch",
+      "copy": "Anthropic launched Claude Fable 5 on June 9. On June 12, it suspended access to Fable 5 and Mythos 5 while responding to US restrictions on access by foreign nationals. Fable returned worldwide on July 1.",
+      "refs": [
+        "m49",
+        "m50"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 9,
+        "line": "A US directive prompted Anthropic to suspend Claude Fable 5 worldwide three days after launch.",
+        "move": "Put June 9 and June 12 on the same short strip of calendar. Mark July 1 as the return.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "A GPT-5.4 suggestion raised average reaction yield from 16.6% to 25.2% in lab tests",
+      "copy": "OpenAI and Molecule.one tested the idea over two rounds of experiments in Maria Lab. The share of reactions with a yield above 30% more than doubled. Human chemists repeated a selection of the reactions.",
+      "refs": [
+        "s30"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 9,
+        "line": "A GPT-5.4 suggestion raised average reaction yield from 16.6% to 25.2% in Molecule.one’s lab tests.",
+        "move": "Show the two averages on a shared scale. Keep the lab attribution visible.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "FirstProof published expert reviews of AI attempts at ten new math problems",
+      "copy": "The second FirstProof release put each model’s working notes beside the human solution and the referees’ reports. Readers could see which step convinced a reviewer or broke an argument.",
+      "refs": [
+        "s29"
+      ]
+    },
+    {
+      "title": "Claude made 80% of coding decisions while people did most of the planning",
+      "copy": "Anthropic analyzed roughly 400,000 sessions and estimated who made each decision. Users usually chose the approach. Claude more often decided how to express it in code.",
+      "refs": [
+        "sessions"
+      ]
+    },
+    {
+      "title": "Heavy AI buyers employed 10.2% more people than comparable firms that adopted later",
+      "copy": "Ramp and Revelio Labs matched AI purchases to employment records at 21,559 companies over two years. The comparison used spending as a proxy for AI use. Other differences between the firms could help explain the gap.",
+      "refs": [
+        "b8"
+      ]
+    },
+    {
+      "title": "Anthropic and OpenAI filed confidential drafts for US stock offerings",
+      "copy": "Both confirmed submitting draft registrations to the US Securities and Exchange Commission. The filings left the dates, share counts and prices open.",
+      "refs": [
+        "w37",
+        "w39"
+      ]
+    },
+    {
+      "title": "OpenAI and Broadcom unveiled Jalapeño, a chip for running language models",
+      "copy": "The partners designed Jalapeño for inference, the work a model does when it generates a response. They targeted an initial deployment by the end of 2026.",
+      "refs": [
+        "w43"
+      ]
+    }
+  ],
+  "also": [
+    "m52",
+    "m53",
+    "w38",
+    "m48",
+    "w41",
+    "s31",
+    "w42",
+    "m56",
+    "m51",
+    "m57",
+    "b5",
+    "s28",
+    "copilot",
+    "b6"
+  ],
+  "shot": "Skunky turns the scorecard over. He looks at the publication date, then back at the two wins, one day earlier. He puts the card down before the worker’s account.",
+  "indexTitle": "Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano",
+  "summary": "A US directive interrupted access to Claude Fable 5. OpenAI and Broadcom unveiled their Jalapeño chip. OpenAI and Anthropic submitted confidential IPO filings.",
+  "caption": "Sony disclosed that Ace beat Olympic medalist Miu Hirano twice on April 21. The paper describing its earlier losses came out the next day.",
+  "spot": "ace",
+  "seconds": 41,
+  "direction": "Give the publication date and the match date the same size. Let the reader see the lag without a punchline.",
+  "feature": "ace",
+  "film": {
+    "order": 1,
+    "seconds": 13,
+    "line": "Sony disclosed that Ace beat Olympic medalist Miu Hirano twice on April 21. The paper describing its earlier losses came out the next day.",
+    "move": "Show the date of Sony’s June disclosure first. Flip the April scorecard and align the journal’s publication date with the new matches.",
+    "sound": "Repeat the two bounces from April, then a clean return."
+  }
+}

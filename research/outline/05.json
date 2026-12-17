@@ -1,0 +1,120 @@
+{
+  "month": 5,
+  "title": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture",
+  "copy": "In 1946, Erdős asked how many pairs of points on a plane could be exactly one unit apart. He thought a square grid came close to the limit. An OpenAI model found arrangements that beat the grid by a margin that grows with the number of points. On May 20, the day OpenAI announced the result, Will Sawin sharpened the bound and nine mathematicians published a shorter explanation.",
+  "refs": [
+    "s24",
+    "sawin"
+  ],
+  "beats": [
+    {
+      "title": "A method inspired by GPT-5.4 Pro settled three number theory conjectures",
+      "copy": "Eight mathematicians, including Liam Price and Terence Tao, developed a technique from the argument Price had posted in April. It let them trace paths through whole numbers, moving from each number to a multiple. Their paper proved two conjectures from 1966, including the one Price had tackled, and a revised version of a third.",
+      "refs": [
+        "primitive-paper"
+      ],
+      "film": {
+        "order": 1,
+        "seconds": 9,
+        "line": "Eight mathematicians turned GPT-5.4 Pro’s April idea into a method that proved three conjectures.",
+        "move": "Mark the original conjecture as one of the three. Credit the authors.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "AI agents translated 26 math textbooks into more than 45,000 Lean definitions and results",
+      "copy": "The AutoformBot team put thousands of agents to work converting mathematical prose into code a proof checker could read. Separately, the Formal Conjectures project began cataloging which statements still lacked a proof and which simply lacked a version written for a computer.",
+      "refs": [
+        "s23",
+        "s27"
+      ]
+    },
+    {
+      "title": "Authors who received AI feedback were 12.55% more likely to revise their papers",
+      "copy": "In a randomized experiment spanning 150 fields, researchers sent AI critiques of more than 31,000 preprints. The experiment measured how often authors revised. It left open whether the changes made the papers better.",
+      "refs": [
+        "s25"
+      ]
+    },
+    {
+      "title": "Kenya’s insurance model overstated spending for 80% of the poorest group in a test",
+      "copy": "Kenya used estimates of household spending to set premiums. Journalists reconstructed the model and tested it against survey data. They could measure the errors in the estimates, but the data didn’t show what individual families ultimately paid.",
+      "refs": [
+        "global5"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 9,
+        "line": "A test of Kenya’s health insurance model found inflated spending estimates for 80% of the poorest households.",
+        "move": "Distinguish reconstructed estimates from premiums actually paid.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "Google put Gemini 3.5 Flash in Search and introduced an agent for recurring work",
+      "copy": "Google showed how Gemini Spark could work overnight and deliver a morning briefing. The company said more than 900 million people used the Gemini app each month.",
+      "refs": [
+        "m40",
+        "m43"
+      ]
+    },
+    {
+      "title": "Anthropic raised $65 billion and leased an entire SpaceX data center",
+      "copy": "The deal for Colossus 1 would give Anthropic access to more than 220,000 additional NVIDIA processors. Three weeks later, investors valued the company at $965 billion, up from $380 billion in February.",
+      "refs": [
+        "w32",
+        "w36"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 9,
+        "line": "Anthropic leased an entire SpaceX data center and raised $65 billion in the same month.",
+        "move": "Separate the dates of the lease and the funding round. Trace one grid line into the building plan.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "GreenSquare withdrew a 120-megawatt data center proposal near Perth",
+      "copy": "Residents raised concerns about noise from backup generators. The city received almost 1,900 submissions, and council staff recommended rejecting the project.",
+      "refs": [
+        "b1"
+      ]
+    },
+    {
+      "title": "After 20 million driverless trips, Waymo announced free rides in its new Ojai robotaxi",
+      "copy": "Waymo planned to invite selected riders in San Francisco, Los Angeles and Phoenix to try the Ojai. The 20 million trips were across Waymo’s existing fleet.",
+      "refs": [
+        "b4"
+      ]
+    }
+  ],
+  "also": [
+    "w31",
+    "w33",
+    "m42",
+    "w34",
+    "w35",
+    "b2",
+    "m44",
+    "b3",
+    "s26",
+    "m45",
+    "m39",
+    "rubin-ramp"
+  ],
+  "shot": "Skunky fixes the compass opening, checks a pair of points and rotates the paper to try a second arrangement.",
+  "indexTitle": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture",
+  "summary": "A proof inspired by GPT-5.4 Pro settled three number theory conjectures. Anthropic raised $65 billion and leased an entire SpaceX data center.",
+  "caption": "An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.",
+  "spot": "s24",
+  "seconds": 41,
+  "direction": "The small puzzle explains unit distance. The counterexample concerns arbitrarily large sets. Let the reader try the small version on pause.",
+  "feature": "s24",
+  "film": {
+    "order": 3,
+    "seconds": 14,
+    "line": "An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.",
+    "move": "Keep the result visible. Skunky sets a compass to one unit and tests the spacing. Zoom from the six-dot illustration to a large grid.",
+    "sound": "A compass point taps the paper."
+  }
+}

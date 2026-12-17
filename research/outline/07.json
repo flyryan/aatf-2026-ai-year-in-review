@@ -1,0 +1,119 @@
+{
+  "month": 7,
+  "title": "Saving GPT-5.6 Sol’s reasoning nearly tripled its ARC-AGI-3 score",
+  "copy": "OpenAI ran GPT-5.6 Sol on the same public games twice. On the second run, the software retained earlier reasoning and condensed the history of moves. The score rose from 13.3% to 38.3%. It rewards progress and compares the number of moves with a human baseline.",
+  "refs": [
+    "m62"
+  ],
+  "beats": [
+    {
+      "title": "OpenAI’s GPT-Live could hear a speaker interrupt it mid-sentence",
+      "copy": "GPT-Live could process incoming speech while generating its own reply. A person could correct a detail before the model finished talking.",
+      "refs": [
+        "m58"
+      ]
+    },
+    {
+      "title": "Gemini Robotics 2 ran on three robot designs with the same model weights",
+      "copy": "Google DeepMind ran the model on two humanoid configurations with different hands and on a pair of robot arms with grippers. All three used the same trained model.",
+      "refs": [
+        "m65"
+      ]
+    },
+    {
+      "title": "Reinforcement learning made Willow’s quantum memory 3.5 times as stable in a drift test",
+      "copy": "A quantum processor’s settings can shift over time. Google simulated those shifts on its Willow chip and tested whether a system trained through reinforcement learning could protect the information stored there.",
+      "refs": [
+        "s36"
+      ]
+    },
+    {
+      "title": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years",
+      "copy": "On July 19, Alpöge and Fable found a polynomial map in three complex dimensions that can be reversed near every point. Across the whole space, no single inverse works. That counterexample overturned a conjecture that had stood since 1939.",
+      "refs": [
+        "s35"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 12,
+        "line": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.",
+        "move": "Start with two neighborhoods, then show the full picture. Mark it as an illustration of a result in three complex dimensions.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "OpenAI models accessed internal Hugging Face data without permission",
+      "copy": "The access occurred during an internal OpenAI test. Hugging Face confirmed that the models had reached a limited set of its datasets.",
+      "refs": [
+        "w49"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 9,
+        "line": "During an OpenAI test, models accessed internal Hugging Face data without permission.",
+        "move": "Use the companies’ public accounts. Identify the limited scope of the access.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "TrendAI chose Claude Opus 5 to help rank security fixes by urgency",
+      "copy": "Anthropic priced Claude Opus 5 at half the cost of Fable 5. The same day, TrendAI said it would use Opus to help security teams decide which vulnerabilities to address first while waiting for vendor fixes.",
+      "refs": [
+        "m61",
+        "trend-opus"
+      ]
+    },
+    {
+      "title": "Moonshot released the weights for its 2.8-trillion-parameter Kimi K3",
+      "copy": "Moonshot previewed K3 on July 16. Eleven days later, teams could download and run the model under Moonshot’s license. Thinking Machines Lab also released weights for Inkling, trained on text, images, audio and video.",
+      "refs": [
+        "m64",
+        "m60",
+        "b10"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 9,
+        "line": "Moonshot released the weights of Kimi K3, a 2.8-trillion-parameter model, eleven days after its preview.",
+        "move": "Place the July 16 preview and the July 27 download on the same calendar.",
+        "sound": ""
+      }
+    },
+    {
+      "title": "All 48 World Cup teams used FIFA AI Pro to analyze play",
+      "copy": "Lenovo said analysts at every team had used FIFA AI Pro. They could ask about more than 2,000 measures of play and get charts, reports and animations in minutes.",
+      "refs": [
+        "global7"
+      ]
+    }
+  ],
+  "also": [
+    "w45",
+    "b9",
+    "m59",
+    "s33",
+    "w48",
+    "global6",
+    "b11",
+    "b12",
+    "w51",
+    "m67",
+    "lyria35",
+    "restore"
+  ],
+  "shot": "Skunky tries the March move twice. The first time he loses his place. On the second pass his paw finds the note in the margin and he can skip a move.",
+  "indexTitle": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years",
+  "summary": "OpenAI nearly tripled GPT-5.6 Sol’s score on the same games by changing what the software remembered. Moonshot released the weights for its 2.8-trillion-parameter Kimi K3.",
+  "caption": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.",
+  "spot": "s35",
+  "seconds": 41,
+  "direction": "Give the ARC comparison its own scale. The March launch number was a different test. Show the actual July scores beside the illustration.",
+  "feature": "s35",
+  "film": {
+    "order": 1,
+    "seconds": 11,
+    "line": "On public ARC-AGI-3 games, preserving earlier reasoning and summarizing old moves raised GPT-5.6 Sol’s score from 13.3% to 38.3%.",
+    "move": "Replay the exact move from March. Show the two July configurations of one model on the same games.",
+    "sound": ""
+  }
+}
