@@ -22,7 +22,7 @@ ROOT = HERE.parent
 PREVIOUS = ROOT / "working/march/score.wav"
 WAV = ROOT / "working/april/score.wav"
 AAC = ROOT / "public/april/score.m4a"
-START, PICKUP, END = 167, 167.70, 208
+START, PICKUP, SKETCH, END = 167, 167.70, 193, 232
 
 spec = spec_from_file_location("march", HERE / "march-score.py")
 m = module_from_spec(spec)
@@ -42,38 +42,186 @@ place, section, pizz, wind = j.place, j.section, j.pizz, j.wind
 harp, horn = m.harp, m.horn
 
 
-FACTORS = ((174.18,2,-.14), (175.16,3,.07), (176.14,5,.29))
+def workshop():
+    # The windmill's D and A carry into the workshop. A low B moves
+    # beneath them as the brass mechanism starts to turn.
+    section(167.73,2.57,(50,57,62),-33,.54,.84)
+    harp(168.02,57,-27.6,.13,2.42)
+    piano(168.56,66,-28,-.11,2.82,.53)
+    bass(169.02,35,-29.2,2.49)
+    section(168.87,2.58,(47,54,62,69),-34,.81,.66)
+    for at,key,side in ((169.04,62,-.3),(169.46,66,-.17),(170.10,69,.08)):
+        harp(at,key,-28.5,side,2.2)
+    # Let the glass carry the high notes of January's A–D–E–F♯ phrase.
+    # The lower woodwind echoes them as the wings spread.
+    section(170.59,2.62,(43,50,59,66),-32.9,.79,.74)
+    section(172.52,2.88,(42,57,62,64),-33,.74,.82)
+    for i,(at,key,span) in enumerate(((170.80,69,.69),(171.50,74,.68),
+                                     (172.20,76,.57),(172.90,78,1.97))):
+        harp(at,key,-26+i*.35,-.14,2.46)
+        wind(at+.014,key-12,-31,span+.128,flute=False)
+        chime(at,-31.9+.32*i,-.33+i*.22,hz(key+12),.56,1.01)
+    for i,key in enumerate((50,55,59,62,69,71,74,78,81)):
+        at = 170.89+i*.245
+        pizz(at,key,-34+i*.35,-.28+.07*i,.54)
+    wind(173.26,74,-32,1.58)
+    piano(173.93,69,-28.3,-.14,2.24)
+
+    # A much smaller room for the test. The two glints have the treble
+    # to themselves, with a short stopped string marking each half beat.
+    section(174.68,2.69,(40,47,55,62),-34,.76,.69)
+    section(176.87,2.59,(47,54,62,69),-35,.63,.75)
+    for i,key in enumerate((52,59,55,62,59,54,59,54,59,54)):
+        pizz(175.08+i*.42,key,-32+(i%3==0)*2,.18,.53)
+    piano(175.08,64,-26.4,-.14,2.63)
+    piano(175.91,67,-28,-.18,2.04)
+    piano(176.75,62,-27.2,-.16,2.16)
+    section(178.77,2.1,(45,52,62,67),-32.9,.71,.67)
+    wind(178.91,64,-30,1.46,flute=False)
+    for i,key in enumerate((57,62,67,69)):
+        harp(179.23+i*.31,key,-29+i*.63,.24-.16*i)
+
+    # Three increasingly busy bars, each nine tenths of a second long.
+    # Widen the intervals as each sweep of light crosses the glass.
+    for i,(root,chord,top) in enumerate((
+        (31,(43,50,59,62),71),
+        (35,(47,54,62,66),74),
+        (33,(45,52,61,67),76),
+    )):
+        at = 180.50+.90*i
+        section(at-.17,1.39,chord,-31.4+1.24*i,.44,.48)
+        bass(at,root,-26+i*1.2,1.37)
+        strings(at-.08,1.38,top,-31+1.42*i,-.26,.21,.4,.48,4)
+        horn(at-.04,top-12,-32+1.17*i,1.24)
+        piano(at,top,-25.8+.6*i,-.17,1.84,.55)
+        for k in range(5+i*2):
+            u = k/(5+i*2)
+            note = chord[(0,1,2,3,2,1,2,3,2)[k]]
+            harp(at+.9*u+.021,note+12,-33.7+1.02*i,.52-u,1.48)
+
+    # Resolution in D. The upper E hangs over the chord until the
+    # lower instruments take it back at the change of scene.
+    section(182.98,2.78,(38,50,57,66,76),-28.9,.47,.93)
+    bass(183.20,38,-22.4,2.25)
+    horn(183.08,62,-27.6,2.16)
+    wind(183.14,78,-30.8,1.96)
+    strings(183.06,2.38,81,-29.1,-.28,.23,.45,.83,5)
+    piano(183.20,74,-23.3,-.1,2.97,.6)
+    for i,key in enumerate((50,57,62,66,69,74,78,81)):
+        harp(183.20+i*.051,key,-29-i*.61,.27-.072*i,2.05)
+
+    # Project Glasswing. Let the high notes die away over a measured
+    # line in the clarinet. The final open fifth stays under the key.
+    section(184.78,2.96,(40,47,55,62),-33.2,.79,.87)
+    section(186.92,2.9,(42,50,57,62),-34,.86,.79)
+    for at,note,span in ((185.15,64,1.08),(186.22,59,.48),
+                         (186.77,62,1.03),(187.82,57,1.14)):
+        wind(at-.019,note,-30.4,span+.06,flute=False)
+        piano(at,note,-27.2,-.13,2.44,.49)
+    section(188.98,2.41,(43,50,59),-33.7,.72,.78)
+    harp(189.04,67,-27.7,-.12,2.38)
+    harp(190.09,62,-28.1,.14,2.14)
+    section(190.51,2.43,(50,57,62),-34,.61,.91)
+    piano(190.64,57,-27.2,.05,2.36)
+    harp(191.28,62,-29,-.16,1.67)
+
+
+def movement():
+    # A tiny joint under tension. Each half stroke excites a brass pin
+    # and a thin glass edge. The rush of air follows a softer curve.
+    for at,side,span,level in ((169.43,-.08,.61,-33),(170.56,.02,.56,-34.5),
+                               (171.31,.14,.41,-36),(171.79,.2,.39,-37),
+                               (172.25,.25,.36,-38),(172.7,.28,.35,-39),
+                               (188.96,.24,.48,-36),(189.53,.19,.61,-34)):
+        t = time(span)
+        rate = uniform(.94,1.04)
+        pin = resonance(t*rate,[(371,.51,.027),(935,.37,.041),
+                                 (1834,.34,.037),(2940,.17,.023)])
+        hinge = noise(t,720,3860)*np.exp(-t/.008)
+        place(at,(pin+.27*hinge)*fade(t,.0015,.087),level,side,.28,.23)
+        air = noise(t,220,1190)+.32*noise(t,1310,3280)
+        place(at,air*fade(t,.46*span,.58*span),level-7.7,side,.08,.2)
+    for side in (-.58,.58):
+        o.air(169.49,5.83,-42,83,542,side,2.68,2.46,.27)
+    # The key settles on wood. The table cuts off the metal's vibration.
+    t = time(.38)
+    key = resonance(t,[(187,.91,.026),(337,.56,.041),(732,.36,.018),
+                        (1403,.33,.048),(2491,.16,.034),(3590,.13,.017)])
+    key += .46*noise(t,337,3250)*np.exp(-t/.005)
+    place(189.87,key*fade(t,.0013,.07),-28.1,.18,.25,.21)
+
+
+OPUS = ((177.60,81,-.4),(178.02,86,.3))
+
+
+def glint_time(n):
+    """Invert the accelerating sweep for the nth reflection."""
+    assert 1 <= n <= 181
+    return 180.50 + 2.70*(math.sqrt(.16**2+3.36*(n-1)/180)-.16)/1.68
+
+
+def glass():
+    # Keep these two short reflections close to the wings. Strong desk
+    # echoes pull both notes to the right as their upper partials decay.
+    t = time(2.70)
+    for at,note,side in OPUS:
+        f = hz(note)
+        ring = resonance(t,[(f,1,.49),(1.003*f,.24,.35),(2.012*f,.22,.27),
+                            (3.16*f,.09,.19),(4.46*f,.05,.08),(.5*f,.24,.17)])
+        touch = .17*noise(t,460,2700)*np.exp(-t/.011)
+        place(at,(ring+touch)*fade(t,.0035,.09),-25.9,side,.085,.25)
+    # Rolling reflections follow the harmony. Overlapping grains have
+    # shorter tails and lower individual levels as their density grows.
+    pitches = ((71,74,78,79,83,86,91),(71,74,78,81,83,86,90),(69,73,76,79,81,85,88))
+    for n in range(1,181):
+        at = glint_time(n)
+        u = (at-180.50)/2.70
+        bar = min(2,int(3*u))
+        sweep = 3*u-bar
+        side = (1-2*(bar%2))*.81*(2*sweep-1)
+        degree = min(6,int(6.8*sweep+uniform(0,.2)))
+        f = hz(pitches[bar][degree])*uniform(.996,1.004)
+        t = time(.33-.15*u)
+        glint = resonance(t,[(f,1,.074-.039*u),(2.012*f,.47,.036),
+                             (3.16*f,.137,.012),(4.46*f,.08,.008)])
+        edge = noise(t,1670,5860)*np.exp(-t/.006)
+        level = -30.8-8*math.log10(1+10.5*u)+4.3*u+uniform(-2,1.4)
+        place(at,(glint+.16*edge)*fade(t,.002,.057),level,side,.13,.58)
+    chime(glint_time(181),-26.9,.42,hz(90),.69,1.31)
+
+
+FACTORS = ((198.18,2,-.14), (199.16,3,.07), (200.14,5,.29))
 
 
 def graphite():
     # Single loop for 6, straight strokes for each 1, then the 0 and 5.
     # The short reversals of pressure come from the opening's pencil model.
-    o.pencil(170.42,[(0,.19,.82,-31),(.158,.257,1.17,-30.5)])
-    o.pencil(171.43,[(0,.133,1.08,-31),(.181,.313,.97,-30)])
-    o.pencil(172.55,[(0,.13,1.1,-32),(.182,.12,.8,-33),
+    o.pencil(194.42,[(0,.19,.82,-31),(.158,.257,1.17,-30.5)])
+    o.pencil(195.43,[(0,.133,1.08,-31),(.181,.313,.97,-30)])
+    o.pencil(196.55,[(0,.13,1.1,-32),(.182,.12,.8,-33),
                      (.283,.195,1.23,-31),(.515,.112,1.33,-33)])
 
 
 def factors():
-    # Hold March's open fifth until the first notes on the desk answer it.
-    section(167.74,2.01,(50,57,62),-33,.46,.6)
-    harp(167.98,57,-27.7,.1)
-    piano(168.48,66,-27.3,-.17,2.19)
+    # Keep the open fifth from the brass key under the first piano notes.
+    section(191.74,2.01,(50,57,62),-33,.46,.6)
+    harp(191.98,57,-27.7,.1)
+    piano(192.48,66,-27.3,-.17,2.19)
     # D3 is the common fundamental. Multiplying its frequency by 2, 3 and
     # 5 gives a pure major chord. Each new tone joins the previous ones.
-    section(168.78,2.9,(45,52,61),-35,.76,.71)
-    piano(169.09,69,-27,-.18,2.83)
-    piano(169.61,64,-28,-.12,2.33)
-    piano(170.047,61,-29,-.09,2.1)
-    section(171.08,2.82,(45,52,59,62),-34,.74,.63)
-    wind(171.06,57,-31.9,1.28,flute=False)
-    piano(171.99,57,-28,-.1,2.06)
-    harp(173.29,64,-28.2,-.17)
-    bass(173.75,38,-28.5,3.67)
-    section(173.51,4.15,(38,50,57),-35.5,.69,1.01)
+    section(192.78,2.9,(45,52,61),-35,.76,.71)
+    piano(193.09,69,-27,-.18,2.83)
+    piano(193.61,64,-28,-.12,2.33)
+    piano(194.047,61,-29,-.09,2.1)
+    section(195.08,2.82,(45,52,59,62),-34,.74,.63)
+    wind(195.06,57,-31.9,1.28,flute=False)
+    piano(195.99,57,-28,-.1,2.06)
+    harp(197.29,64,-28.2,-.17)
+    bass(197.75,38,-28.5,3.67)
+    section(197.51,4.15,(38,50,57),-35.5,.69,1.01)
     for at,factor,pan in FACTORS:
         f = hz(50)*factor
-        t = time(177.72-at)
+        t = time(201.72-at)
         modes = resonance(t,[(f,1,.78),(2*f,.32,.35),(3*f,.16,.18),
                              (4*f,.094,.1),(4.68*f,.129,.045)])
         hammer = .29*noise(t,830,2920)*np.exp(-t/.01)
@@ -81,8 +229,8 @@ def factors():
         level = {2:-22.4,3:-23.6,5:-25.5}[factor]
         place(at,(modes+hammer+ring)*fade(t,.0034,.51),level,pan,.25,.48)
     # A short answering phrase on the dominant leads directly into flight.
-    section(176.73,2.38,(45,52,61,67),-31.2,.72,.52)
-    for at,key in ((177.03,76),(177.46,73),(177.88,69),(178.34,64)):
+    section(200.73,2.38,(45,52,61,67),-31.2,.72,.52)
+    for at,key in ((201.03,76),(201.46,73),(201.88,69),(202.34,64)):
         piano(at,key,-27,-.12,1.58,.52)
         pizz(at+.16,key-12,-32,.26,.48)
 
@@ -99,7 +247,7 @@ def flight():
         (33,(45,52,61,67),(81,85,88),(57,61,64,69)),
     )
     for i,(root,chord,line,arp) in enumerate(bars):
-        at = 178.8+1.3*i
+        at = 202.8+1.3*i
         weight = (0,.24,.48,.73,1,.88)[i]
         bass(at,root,-27+5.6*weight,1.53)
         section(at-.13,1.82,chord,-33+5.6*weight,.42,.51)
@@ -126,9 +274,9 @@ def flight():
         for k,pitch in enumerate((root+12,root+19,root+24)):
             strings(at+.43*k,.396,pitch,-36+6.8*weight,.22,.19,.083,.19,3)
     # The last paper glider crosses the frame. A common D rings over the desk.
-    section(186.33,1.64,(50,57,62,66),-30,.27,.94)
-    piano(186.59,74,-25,-.16,2.83,.6)
-    bass(186.60,38,-26,1.78)
+    section(210.33,1.64,(50,57,62,66),-30,.27,.94)
+    piano(210.59,74,-25,-.16,2.83,.6)
+    bass(210.60,38,-26,1.78)
 
 
 def pass_by(at, span, direction, level, width):
@@ -148,11 +296,11 @@ def pass_by(at, span, direction, level, width):
 
 
 def wings():
-    pass_by(179.53,1.02,1,-36,.32)
-    pass_by(180.48,1.29,-1,-36,.31)
+    pass_by(203.53,1.02,1,-36,.32)
+    pass_by(204.48,1.29,-1,-36,.31)
     # The first flock enters from the left and the second answers from
     # the right. Short individual passes cross a slower body of moving air.
-    for i,start in enumerate((181.4,182.7)):
+    for i,start in enumerate((205.4,206.7)):
         direction = 1-2*i
         for dt,span,level in ((.34,.68,-35),(.56,1.01,-33),(.78,.91,-32),(.96,.72,-36)):
             pass_by(start+dt,span,direction,level-.9*i,.31)
@@ -161,16 +309,16 @@ def wings():
         pan = direction*(smooth(t/1.42)-.5)
         place(start,air*fade(t,.86,.59),-32-i,pan,.075,.24)
     for side in (-.63,.63):
-        o.air(183.66,3.39,-35,68,520,side,2.53,.84,.35)
-    pass_by(185.51,1.24,-1,-31,.29)
-    pass_by(186.48,1.34,1,-23.6,.31)
+        o.air(207.66,3.39,-35,68,520,side,2.53,.84,.35)
+    pass_by(209.51,1.24,-1,-31,.29)
+    pass_by(210.48,1.34,1,-23.6,.31)
 
 
 def report_time(n):
     """Invert the roller's quadratic position for the nth contact."""
     assert 1 <= n <= 271
     distance = (n-1)/270
-    return 188 + 5.6*(math.sqrt(.12**2 + 3.52*distance) - .12)/1.76
+    return 212 + 5.6*(math.sqrt(.12**2 + 3.52*distance) - .12)/1.76
 
 
 def rollers():
@@ -185,7 +333,7 @@ def rollers():
     gears = .13*np.sin(7*phase+.16*np.sin(phase))+.09*np.sin(12*phase)
     roller = noise(t,84,363)*.73 + noise(t,590,2140)*.22
     roller *= .78+.17*np.sin(phase/14)+.17*o.drift(t,21)
-    place(187.42,(hum+gears+roller)*fade(t,.21,.23),-34.9,.19,.25,.055)
+    place(211.42,(hum+gears+roller)*fade(t,.21,.23),-34.9,.19,.25,.055)
 
     # Individual type contacts seat against brass. Wider spacing early on
     # lets us hear the spring return. Leave the final impression distinct.
@@ -193,7 +341,7 @@ def rollers():
     for n in range(1,272):
         at = report_time(n)
         rate = uniform(.89,1.12)
-        density = 1+14.67*((at-188)/5.6)
+        density = 1+14.67*((at-212)/5.6)
         level = -33.7 - 5.7*math.log10(density) + uniform(-1.25,1.3)
         if n%12 == 1:
             level += 1.9
@@ -214,22 +362,22 @@ def rollers():
     block = resonance(t,[(119,.78,.044),(203,.62,.036),(405,.51,.024),
                          (784,.33,.018),(1218,.24,.016),(2778,.15,.012)])
     felt = noise(t,290,3560)*np.exp(-t/.0082)
-    place(194.14,(block+.88*felt)*fade(t,.00083,.062),-21.4,.24,.32,.12)
+    place(218.14,(block+.88*felt)*fade(t,.00083,.062),-21.4,.24,.32,.12)
 
 
 def report():
     # A C natural turns the gliders' closing D toward G. A descending
     # bass line follows the long report as it leaves the roller.
-    piano(187.02,62,-26,-.13,2.16)
-    wind(186.86,60,-32,1.15,flute=False)
-    section(186.83,1.66,(50,57,60,66),-34,.55,.54)
+    piano(211.02,62,-26,-.13,2.16)
+    wind(210.86,60,-32,1.15,flute=False)
+    section(210.83,1.66,(50,57,60,66),-34,.55,.54)
     for i,(root,chord,line) in enumerate((
         (31,(43,50,59,62),(67,71,74)),
         (30,(42,50,57,64),(66,69,76)),
         (28,(40,47,55,62),(67,71,78)),
         (33,(45,52,61,67),(69,73,76)),
     )):
-        at = 188+1.40*i
+        at = 212+1.40*i
         bass(at+.012,root,-27+i,1.66)
         section(at-.104,1.89,chord,-33+i*1.53,.48,.48)
         for n,key in enumerate(line):
@@ -244,12 +392,12 @@ def report():
             key = chord[(1,2,3,2,0,1,3,1,2,1)[n]]
             pizz(at+.026+1.4*u,key,-30.9+i*.72,.23-.43*u,.46)
     # Let the chord carry the last click and make room for the stamp.
-    section(193.39,1.44,(47,54,62,66),-29,.36,.58)
-    bass(193.63,35,-25,1.67)
-    piano(193.67,74,-24,.11,1.82)
-    section(194.49,2.87,(43,50,59,64),-32.5,.71,.83)
+    section(217.39,1.44,(47,54,62,66),-29,.36,.58)
+    bass(217.63,35,-25,1.67)
+    piano(217.67,74,-24,.11,1.82)
+    section(218.49,2.87,(43,50,59,64),-32.5,.71,.83)
     for i,note in enumerate((71,69,66,64)):
-        at = 194.59 + i*.51
+        at = 218.59 + i*.51
         harp(at,note,-25-i,-.21,1.69)
         if i%2==0:
             wind(at-.022,note-12,-31,.94,flute=False)
@@ -258,20 +406,20 @@ def report():
 # Event times and positions are in listener coordinates, positive to the
 # near-right side. Successive table bounces lose height and high frequencies.
 RALLY = (
-    (197.62,"far", -.32,-25.1,1.03),
-    (198.15,"table",.16,-26,.98),
-    (198.57,"robot",.50,-23.2,1.08),
-    (199.11,"table",-.11,-26.7,1.04),
-    (199.54,"far",-.32,-24.3,1.01),
-    (200.03,"table",.11,-25.5,1.025),
-    (200.58,"table",.41,-28.3,.96),
+    (221.62,"far", -.32,-25.1,1.03),
+    (222.15,"table",.16,-26,.98),
+    (222.57,"robot",.50,-23.2,1.08),
+    (223.11,"table",-.11,-26.7,1.04),
+    (223.54,"far",-.32,-24.3,1.01),
+    (224.03,"table",.11,-25.5,1.025),
+    (224.58,"table",.41,-28.3,.96),
 )
 
 
 def rally():
     for side in (-.76,.76):
-        o.air(196.82,5.49,-49,75,462,side,.68,1.14,.39)
-        o.air(196.95,4.83,-56,600,2450,side,.76,.86,.27)
+        o.air(220.82,5.49,-49,75,462,side,.68,1.14,.39)
+        o.air(220.95,4.83,-56,600,2450,side,.76,.86,.27)
     for at,kind,pan,level,rate in RALLY:
         # The ball shell supplies a shared, hollow high note. A paddle
         # recoils quickly while the laminated table top rings underneath.
@@ -295,7 +443,7 @@ def rally():
             place(at+dt,x,level-loss,side*pan,0,.12)
     # The servo moves into the forehand. One short sweep after the return
     # crosses empty air, leaving the second bounce exposed.
-    for at,span,level in ((198.24,.33,-38),(200.10,.33,-41)):
+    for at,span,level in ((222.24,.33,-38),(224.10,.33,-41)):
         t = time(span)
         u=t/span
         phase = TAU*np.cumsum(296+264*np.sin(np.pi*u))/SR
@@ -305,8 +453,8 @@ def rally():
     t = time(.25)
     glove = resonance(t,[(174,.81,.026),(289,.68,.021),(575,.36,.015)])
     glove += .35*noise(t,160,1310)*np.exp(-t/.015)
-    place(201.04,glove*fade(t,.0018,.047),-28,.48,.22,.14)
-    o.air(201.008,.23,-38,470,2410,.45,.047,.181,.12)
+    place(225.04,glove*fade(t,.0018,.047),-28,.48,.22,.14)
+    o.air(225.008,.23,-38,470,2410,.45,.047,.181,.12)
 
 
 def scorecard():
@@ -316,56 +464,55 @@ def scorecard():
     u = t/.28
     edge = noise(t,219,890)+.39*noise(t,1180,3610)
     flap = (.46+.54*np.sin(np.pi*u)**2)*fade(t,.089,.116)
-    place(203.24,edge*flap,-32,.21-.08*u,.26,.13)
+    place(227.24,edge*flap,-32,.21-.08*u,.26,.13)
     pin = resonance(t,[(708,.61,.019),(1672,.44,.015),(2722,.12,.022)])
-    place(203.342,pin*fade(t,.0013,.08),-33,.21,.3)
-    o.tap(203.477,-29,.14,.39)
-    for at,side,speed in ((204.13,-.095,.93),(204.55,.21,1.08)):
+    place(227.342,pin*fade(t,.0013,.08),-33,.21,.3)
+    o.tap(227.477,-29,.14,.39)
+    for at,side,speed in ((228.13,-.095,.93),(228.55,.21,1.08)):
         t=time(.146)
         digit = resonance(t*speed,[(321,.58,.014),(556,.54,.013),(1310,.37,.012)])
         digit += .62*noise(t,732,3990)*np.exp(-t/.0046)
         place(at,digit*fade(t,.001,.039),-27.6,side,.22)
-    o.tap(205.41,-28,.14,.63)
+    o.tap(229.41,-28,.14,.63)
 
 
 def journal():
     # Take the pulse out of the orchestra. Ball, bat and table supply it.
     # Keep a soft high A in the room against a changing bass underneath.
-    section(196.84,2.81,(47,54,62,69),-34.6,.69,.83,3)
-    strings(196.92,1.68,74,-36,-.21,.12,.41,.94,3)
-    section(198.82,2.77,(43,50,59,69),-34.5,.71,.86,3)
-    strings(197.52,3.51,76,-38,-.17,.17,1.31,.88,3)
-    wind(197.07,62,-33,1.15,flute=False)
-    wind(198.65,59,-33.5,1.06,flute=False)
-    wind(199.87,57,-34,1.18,flute=False)
+    section(220.84,2.81,(47,54,62,69),-34.6,.69,.83,3)
+    strings(220.92,1.68,74,-36,-.21,.12,.41,.94,3)
+    section(222.82,2.77,(43,50,59,69),-34.5,.71,.86,3)
+    strings(221.52,3.51,76,-38,-.17,.17,1.31,.88,3)
+    wind(221.07,62,-33,1.15,flute=False)
+    wind(222.65,59,-33.5,1.06,flute=False)
+    wind(223.87,57,-34,1.18,flute=False)
     # Wait for the paw catch. One short answer from the piano, then two
     # low string changes supporting the arrival of the match scores.
-    section(200.89,2.03,(52,59,62,67),-33,.56,.69,3)
-    piano(201.26,71,-26,-.12,2.12)
-    harp(201.76,67,-29,.16)
-    section(202.21,2.83,(45,52,61,67),-33.3,.74,.81)
-    bass(202.69,33,-29,2.22)
-    for at,key,level in ((202.66,64,-29),(203.22,61,-28.5),
-                         (203.65,57,-29),(204.19,64,-28)):
+    section(224.89,2.03,(52,59,62,67),-33,.56,.69,3)
+    piano(225.26,71,-26,-.12,2.12)
+    harp(225.76,67,-29,.16)
+    section(226.21,2.83,(45,52,61,67),-33.3,.74,.81)
+    bass(226.69,33,-29,2.22)
+    for at,key,level in ((226.66,64,-29),(227.22,61,-28.5),
+                         (227.65,57,-29),(228.19,64,-28)):
         piano(at,key,level,-.15,1.91,.55)
     # A final D and A in the lower strings support the quiet journal.
     # The last melody descends onto an E that can continue into May.
-    section(204.54,3.74,(50,57,62,66),-32.2,.68,1.48,4)
-    bass(204.86,38,-28,2.87)
-    wind(204.94,57,-33,1.74,flute=False)
-    for at,key,level in ((204.87,62,-25.5),(205.41,69,-28.3),
-                         (205.91,66,-29.7),(206.47,64,-31.2)):
+    section(228.54,3.74,(50,57,62,66),-32.2,.68,1.48,4)
+    bass(228.86,38,-28,2.87)
+    wind(228.94,57,-33,1.74,flute=False)
+    for at,key,level in ((228.87,62,-25.5),(229.41,69,-28.3),
+                         (229.91,66,-29.7),(230.47,64,-31.2)):
         piano(at,key,level,.02,2.98,.58)
 
 
-def perform():
-    o.FRAMES = (END-START)*SR
+def perform(start, end, parts, positions, widths):
+    j.START, j.END = start, end
+    o.FRAMES = (end-start)*SR
     o.mix = np.zeros((o.FRAMES,2))
     o.room = np.zeros_like(o.mix)
     o.hall = np.zeros_like(o.mix)
     # Keep each part's performance stable if a scene moves along the timeline.
-    parts = ((302,factors), (306,graphite), (303,flight), (307,wings),
-             (301,report), (305,rollers), (304,journal), (308,rally), (309,scorecard))
     for seed,play in parts:
         j.seed(seed)
         play()
@@ -373,16 +520,14 @@ def perform():
     o.reverb(o.room,.51,.008,.55)
     o.reverb(o.hall,2.83,.028,.46)
     x = o.band(o.mix,32,16150)
-    t = time(END-START)+START
-    # Give the gliders room to bank. Narrow the field to a desk and then
-    # open it again for the hall before coming back to the journal.
-    width = np.interp(t,[167,169,175,179,182,186.49,187.82,193,196.6,198,201,204,208],
-                      [.94,.81,.96,1,1.12,1.19,.91,1.04,.87,1.02,1.04,.87,.91])
+    t = time(end-start)+start
+    width = np.interp(t,positions,widths)
     mid = x.mean(axis=1)
     side = (x[:,0]-mid)*width
     x[:,0] = mid+side
     x[:,1] = mid-side
-    x *= (smooth((t-PICKUP)/.075)*smooth((207.965-t)/1.63)**1.16)[:,None]
+    pickup = start+(PICKUP-START)
+    x *= (smooth((t-pickup)/.075)*smooth((end-.035-t)/1.63)**1.16)[:,None]
     # Linked limiting preserves the moving contacts in the stereo field.
     envelope = ndimage.maximum_filter1d(np.max(np.abs(x),axis=1),int(.040*SR))
     gain = np.minimum(1,.4/np.maximum(envelope,1e-6))
@@ -399,7 +544,8 @@ def verify(path,original):
         assert np.array_equal(original[:prefix],y[:prefix])
     loudness, lra, tp = o.meter(["-i",str(path)])
     print(f"{path.name} {len(y)/SR:.3f} s  {loudness} LUFS  {lra} LU LRA  {tp} dBTP")
-    for a,b in ((167,170),(170,179),(179,187),(187,197),(197,201),(201,207)):
+    for a,b in ((167,170),(170,175),(175,180),(180,185),(185,193),
+                (193,203),(203,211),(211,221),(221,225),(225,231)):
         block = y[a*SR:b*SR]
         floor = np.sqrt(np.mean(block.reshape(-1,SR//10,2)**2,axis=1)).min()
         mono = np.mean(block.mean(axis=1)**2)/np.mean(block**2)
@@ -414,14 +560,26 @@ def verify(path,original):
 def render():
     original = j.decoded(PREVIOUS)
     assert len(original)==169*SR
-    x = perform()
     raw = ["-f","f32le","-ar",str(SR),"-ac","2","-i","-"]
-    loudness, _, peak = o.meter(raw,x.astype("<f4").tobytes())
-    trim = min(-17.9-loudness,-2.25-peak)
-    print(f"April {loudness:.1f} LUFS  {peak:.1f} dBTP  trim {trim:+.1f} dB")
     score = np.zeros((END*SR,2),dtype="<f4")
     score[:len(original)] = original
-    score[START*SR:] += amp(trim)*x
+    # Mix independent performances. This keeps the later cues and their
+    # dynamics intact while the workshop and the sketch overlap for 1.3 s.
+    scenes = (
+        (START,SKETCH,((310,workshop),(311,movement),(312,glass)),
+         (167,169,172,175,178,181,183.2,185,189,193),
+         (.94,.84,1.09,.88,.94,1.04,1.21,1.08,.86,.94)),
+        (SKETCH-2,END,((302,factors),(306,graphite),(303,flight),(307,wings),
+                      (301,report),(305,rollers),(304,journal),(308,rally),(309,scorecard)),
+         (191,193,199,203,206,210.49,211.82,217,220.6,222,225,228,232),
+         (.94,.81,.96,1,1.12,1.19,.91,1.04,.87,1.02,1.04,.87,.91)),
+    )
+    for start,end,parts,positions,widths in scenes:
+        x = perform(start,end,parts,positions,widths)
+        loudness, _, peak = o.meter(raw,x.astype("<f4").tobytes())
+        trim = min(-17.9-loudness,-2.25-peak)
+        print(f"{start}–{end} s  {loudness:.1f} LUFS  {peak:.1f} dBTP  trim {trim:+.1f} dB")
+        score[start*SR:end*SR] += amp(trim)*x
     for path in (WAV,AAC):
         path.parent.mkdir(exist_ok=True,parents=True)
     subprocess.run(["ffmpeg","-v","error","-y",*raw,"-c:a","pcm_s24le",str(WAV)],
