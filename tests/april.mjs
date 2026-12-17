@@ -11,6 +11,7 @@ import {feed,fixCount,roller,wheel} from '../src/april/counter.ts'
 import {flightAt,returns,playerAt,robotAt,lastDrive,catchTime} from '../src/april/ball.ts'
 import {incoming} from '../src/april/catch.ts'
 import {catchPose,finger,thumb,pocket} from '../src/april/grip.ts'
+import {scoreAt} from '../src/april/cards.ts'
 
 const read=path=>readFileSync(path,'utf8')
 const near=(x,y,tolerance=1e-6)=>assert.ok(Math.abs(x-y)<tolerance,x+' vs '+y)
@@ -205,6 +206,20 @@ test('two forehands and two replies from Ace alternate with three bounces and cl
     const pt=catchPose(w,h,catchTime)
     const p=incoming(w,h,catchTime,[.82*w,.66*h],.01*w)
     near(p.x,pt.x);near(p.y,pt.y);near(p.r,pt.r)
+  }
+})
+
+test('December flips once and March counts one, two, three on the four recorded clicks',()=>{
+  const score=read('tools/april-score.py').split('def scorecard():')[1].split('def journal():')[0]
+  for(const [row,n,at] of [[0,1,7.13],[1,1,7.55],[1,2,7.87],[1,3,8.19]]){
+    assert.ok(score.includes('('+(cut.rally+at-4).toFixed(2)+','))
+    const moving=scoreAt(row,at-.092)
+    near(moving.turn,.5)
+    assert.equal(moving.previous,n-1)
+    assert.equal(moving.next,n)
+    for(const dt of [.116,0,.067]){
+      assert.deepEqual(scoreAt(row,at+dt),{previous:n,next:n,turn:0})
+    }
   }
 })
 

@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {flightCount,flightView,formation,planeAt} from '../src/april/formation.ts'
+import {flightCount,flightView,formation,planeAt,launchAt} from '../src/april/formation.ts'
 import {geometry} from '../src/april/flightPaper.ts'
 import {flightLabel,labelPose} from '../src/april/flightLabel.ts'
 
 const views=[[1000,562.5],[390,844],[1110,1000],[1120,1000],[1680,620]].map(([w,h])=>flightView(w,h))
 
 test('the two flights join January’s hundred on opposite sides of the frame',()=>{
-  const counts=[[0,100],[2.4,100],[3.05,150],[3.7,200],[4.35,250],[5,300],[8,300]]
+  const counts=[[0,100],[2.4,100],[3.3,150],[4.2,200],[5.1,250],[6,300],[8,300]]
   for(const [t,n] of counts){
     assert.equal(flightCount(t),n)
     const ids=formation(views[0],t).map(p=>p.id)
@@ -16,31 +16,31 @@ test('the two flights join January’s hundred on opposite sides of the frame',(
   }
   for(const v of views){
     const x=(id,t)=>planeAt(v,id,t).x/v.w
-    assert.ok(x(100,2.413)<0&&x(100,3.7)>.8)
-    assert.ok(x(200,3.713)>1&&x(200,5)<.25)
+    assert.ok(x(100,launchAt(1))<0&&x(100,3.7)>.8)
+    assert.ok(x(200,launchAt(101))>1&&x(200,5.5)<.25)
   }
 })
 
-test('the model and date roll first, the hundreds follow both flights and the comparison comes last',()=>{
+test('the model and date roll first, each digit follows the planes and the comparison comes last',()=>{
   const pose=t=>labelPose(t,false)
-  assert.deepEqual(pose(1.9),{date:0,model:0,hundreds:1,finish:0})
+  assert.deepEqual(pose(1.9),{date:0,model:0,count:100,finish:0})
   const turn=pose(2.15)
   assert.ok(turn.model>0&&turn.date>turn.model&&turn.date<1)
-  assert.deepEqual(pose(2.4),{date:1,model:1,hundreds:1,finish:0})
-  assert.equal(pose(3.7).hundreds,2)
-  assert.equal(pose(5).hundreds,3)
-  assert.equal(pose(5).finish,0)
-  assert.ok(pose(5.17).finish>0&&pose(5.17).finish<1)
-  assert.deepEqual(pose(5.35),{date:1,model:1,hundreds:3,finish:1})
+  assert.deepEqual(pose(2.4),{date:1,model:1,count:100,finish:0})
+  assert.equal(pose(4.2).count,200)
+  assert.equal(pose(6).count,300)
+  assert.equal(pose(6).finish,0)
+  assert.ok(pose(6.17).finish>0&&pose(6.17).finish<1)
+  assert.deepEqual(pose(6.25),{date:1,model:1,count:300,finish:1})
   for(const fps of [30,60]){
-    let previous=1
+    let previous=100
     for(let frame=0;frame<=8*fps;frame++){
-      const t=frame/fps,{hundreds}=pose(t)
-      assert.equal(Math.floor(hundreds*100+1e-8),flightCount(t))
-      const step=hundreds-previous
-      assert.ok(step>=0&&step<=1/(1.3*fps)+1e-8)
-      if(t>2.4&&t<=5)assert.ok(step>0)
-      previous=hundreds
+      const t=frame/fps,{count}=pose(t)
+      assert.equal(Math.floor(count+1e-8),flightCount(t))
+      const step=count-previous
+      assert.ok(step>=0&&step<=60/fps+1e-8)
+      if(t>2.4&&t<=6)assert.ok(step>0)
+      previous=count
     }
   }
 })
@@ -52,22 +52,26 @@ test('reduced motion presents only the two published limits, including after a s
   }
 })
 
-test('a seek to a wave boundary never paints the next digit at subpixel height',()=>{
+test('the drums carry from 109 to 110 and 199 to 200 and reach every whole count at 60 fps',()=>{
   const stack=[],digits=[]
   const c={
     font:'',globalAlpha:1,
     save(){stack.push([this.font,this.globalAlpha])},
     restore(){[this.font,this.globalAlpha]=stack.pop()},
-    translate(){},
+    translate(){},beginPath(){},rect(){},clip(){},
     scale(x,y){assert.ok(y>.05)},
     measureText(text){return {width:text.length*10}},
     fillText(text){if(this.font.startsWith('900')&&text.length===1)digits.push(text)}
   }
-  for(const [local,expected] of [[2.4,'1'],[3.7,'2'],[5,'3']]){
+  const sampled=new Set(Array.from({length:217},(_,i)=>flightCount(2.4+i/60)))
+  for(let n=100;n<=300;n++){
+    assert.ok(sampled.has(n),'missing plane '+n)
+    const local=launchAt(n-100)
+    assert.ok(Math.abs(local*60-Math.round(local*60))<1e-8)
     for(const offset of [0,179,203,207]){
       digits.length=0
       flightLabel(c,28,350,false,(local+offset)-offset,false)
-      assert.deepEqual(digits,[expected])
+      assert.equal(digits.join(''),String(n))
       assert.equal(stack.length,0)
     }
   }
@@ -79,7 +83,7 @@ test('both paper wings fold along their creases without stretching a panel',()=>
     const a=vertices[i],b=vertices[j]
     return Math.hypot(b.dx-a.dx,b.dy-a.dy,b.dz-a.dz)
   })
-  for(const [id,at] of [[100,2.413],[200,3.713]]){
+  for(const [id,at] of [[100,launchAt(1)],[200,launchAt(101)]]){
     const shape=t=>geometry(views[0],planeAt(views[0],id,t))
     const open=shape(at),flat=lengths(open)
     for(let i=1;i<=24;i++){
@@ -112,7 +116,7 @@ test('planes bank continuously, clear the text and stay in front of the lens',()
             if(point.y>=0&&point.y<v.h)inFrame=true
           }
         }
-        if(frame===0||frame===222||frame===300)assert.ok(inFrame)
+        if(frame===0||frame===252||frame===360)assert.ok(inFrame)
         if(frame===480)assert.equal(inFrame,p.id!==0)
       }
       last=current
@@ -125,7 +129,7 @@ test('planes bank continuously, clear the text and stay in front of the lens',()
 
 test('reduced motion holds one composition per hundred, including on reverse seeks',()=>{
   const v=views[1]
-  for(const [a,b,n] of [[0,2.39,100],[2.4,3.69,200],[3.7,8,300]]){
+  for(const [a,b,n] of [[0,2.39,100],[2.4,4.19,200],[4.2,8,300]]){
     const still=formation(v,a,true)
     assert.equal(flightCount(a,true),n)
     assert.equal(still.length,n)

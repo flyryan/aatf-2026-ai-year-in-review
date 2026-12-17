@@ -14,29 +14,46 @@ function binding(c:C,x:number){
   c.restore()
 }
 
-function hingedNumber(c:C,n:number,t:number,at:number){
-  const k=ease(at-.24,at,t)
-  c.save()
-  c.translate(142,0)
-  const dark='#765036'
-  paint(c,'M-40 -26Q-40 -31 -33 -31H34Q40 -31 40 -25V25Q40 30 34 30H-33Q-40 30 -40 25Z','#af7d52',1.2,dark)
-  c.fillStyle=tint(c,0,-30,0,30,'#ddbc84','#ffefc9','#fff6df','#faddad')
-  c.fillRect(-37,-29,74,57)
-  type(c,String(n),0,18,48,jade,'900 Gotham','center')
-  const z=1-2*k
-  if(k<1){
+const stops=[[7.13],[7.55,7.87,8.19]]
+
+// A flap has the old digit on one side and the next one on its back.
+// Derive both halves from the playhead so a seek can land mid-turn.
+export function scoreAt(row:number,t:number){
+  const beats=stops[row]
+  const previous=beats.filter(at=>at<=t+1e-8).length
+  const at=beats[previous]
+  if(at===undefined||t<=at-.184)return {previous,next:previous,turn:0}
+  return {previous,next:previous+1,turn:ease(at-.184,at,t)}
+}
+
+function hingedNumber(c:C,row:number,t:number){
+  const {previous,next,turn}=scoreAt(row,t)
+  c.save();c.translate(142,0)
+  paint(c,'M-40 -26Q-40 -31 -33 -31H34Q40 -31 40 -25V25Q40 30 34 30H-33Q-40 30 -40 25Z','#af7d52',1.2,'#765036')
+  const panel=(number:number,upper:boolean,shade=0)=>{
     c.save()
-    // The blank upper flap lifts first. As its lower edge falls, the
-    // underside carries the lower half of the new digit.
-    c.fillStyle='#f4dcae';c.fillRect(-37,0,74,29)
-    c.scale(1,Math.max(.001,Math.abs(z)))
-    c.fillStyle=tint(c,0,-29,0,29,'#ceab6f','#f9e9c6','#f7ddb2')
-    c.fillRect(-37,z>0?-29:0,74,29)
-    if(z<0){
-      c.clip(new Path2D('M-37 0H37V29H-37Z'))
-      type(c,String(n),0,18,48,jade,'900 Gotham','center')
+    const panel=new Path2D()
+    panel.rect(-37,upper?-29:0,74,29)
+    c.clip(panel)
+    c.fillStyle=tint(c,0,-29,0,29,'#ddbc84','#ffefc9','#fff6df','#faddad')
+    c.fillRect(-37,-29,74,58)
+    if(number)type(c,String(number),0,18,48,jade,'900 Gotham','center')
+    if(shade>0){
+      c.globalAlpha*=shade
+      c.fillStyle='#7b451e';c.fillRect(-37,-29,74,58)
     }
     c.restore()
+  }
+  panel(next,true)
+  panel(previous,false)
+  if(turn){
+    const z=Math.cos(Math.PI*turn)
+    if(Math.abs(z)>.014){
+      c.save()
+      c.scale(1,Math.abs(z))
+      panel(z>0?previous:next,z>0,.32*(1-Math.abs(z)))
+      c.restore()
+    }
   }
   paint(c,'M-38 0H38',null,1.24,'#6d402971')
   for(const i of [-37,37])oval(c,i,0,2.4,4.1,'#ffc458',0,1.57,contour)
@@ -60,7 +77,7 @@ function printed(c:C,t:number,stock:HTMLImageElement,old:boolean){
     type(c,old?['Elite','Pros'][i]:['December 2025','March 2026'][i],-177,y+11,30.5,ink,'600 Work','left',251)
     if(old)type(c,i?'0 of 2':'3 of 5',172,y+12,34,i?scarlet:ink,'700 Gotham','right')
     else{
-      c.save();c.translate(0,y);hingedNumber(c,i?3:1,t,i?7.55:7.13);c.restore()
+      c.save();c.translate(0,y);hingedNumber(c,i,t);c.restore()
     }
   }
   paint(c,'M-219 217Q-206 232 -181 249Q-199 232 -219 217Z','#ab75497e')

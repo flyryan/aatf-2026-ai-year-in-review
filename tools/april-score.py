@@ -336,14 +336,14 @@ def wings():
     pass_by(204.48,1.29,-1,-36,.31)
     # The first flock enters from the left and the second answers from
     # the right. Short individual passes cross a slower body of moving air.
-    for i,start in enumerate((205.4,206.7)):
+    for i,start in enumerate((205.4,207.2)):
         direction = 1-2*i
-        for dt,span,level in ((.34,.68,-35),(.56,1.01,-33),(.78,.91,-32),(.96,.72,-36)):
+        for dt,span,level in ((.34,.68,-35),(.68,1.01,-33),(1.06,.91,-32),(1.44,.72,-36)):
             pass_by(start+dt,span,direction,level-.9*i,.31)
-        t = time(1.42)
+        t = time(1.92)
         air = noise(t,82,511)+.55*noise(t,600,1940)
-        pan = direction*(smooth(t/1.42)-.5)
-        place(start,air*fade(t,.86,.59),-32-i,pan,.075,.24)
+        pan = direction*(smooth(t/1.92)-.5)
+        place(start,air*fade(t,1.06,.68),-32-i,pan,.075,.24)
     for side in (-.63,.63):
         o.air(207.66,3.39,-35,68,520,side,2.53,.84,.35)
     pass_by(209.51,1.24,-1,-31,.29)
@@ -503,11 +503,14 @@ def scorecard():
     pin = resonance(t,[(708,.61,.019),(1672,.44,.015),(2722,.12,.022)])
     place(227.342,pin*fade(t,.0013,.08),-33,.21,.3)
     o.tap(227.477,-29,.14,.39)
-    for at,side,speed in ((228.13,-.095,.93),(228.55,.21,1.08)):
+    # December gets one click. March counts each of the three players
+    # on a separate flap, with a little less force on the middle turn.
+    for at,side,speed in ((228.13,-.095,.93),(228.55,.21,.99),
+                          (228.87,.21,1.027),(229.19,.21,1.08)):
         t=time(.146)
         digit = resonance(t*speed,[(321,.58,.014),(556,.54,.013),(1310,.37,.012)])
         digit += .62*noise(t,732,3990)*np.exp(-t/.0046)
-        place(at,digit*fade(t,.001,.039),-27.6,side,.22)
+        place(at,digit*fade(t,.001,.039),-29.6 if at==228.87 else -27.6,side,.22)
     o.tap(229.41,-28,.14,.63)
 
 

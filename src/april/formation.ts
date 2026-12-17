@@ -91,15 +91,26 @@ const red:Knot[]=[
   [8.12,7.22,-.148,.196,1.14],
 ]
 
-export const first=2.4,interval=1.3
+// Let each new stream gather speed, then slow down for the carry into
+// the next hundred. In the middle one plane arrives every 1/60 second.
+export const first=2.4,interval=108/60
+const schedule=Array.from({length:201},(_,n)=>{
+  const step=n%100
+  const extra=step===0?0:step===1?3:step===99?5:4
+  return first+Math.floor(n/100)*interval+(step+extra)/60
+})
+export const launchAt=(n:number)=>schedule[n]
 export function flightTime(t:number,low=false){
-  return low?(t<first?1.59:t<first+interval?3.7:5.16):t
+  return low?(t<first?1.59:t<first+interval?first+interval:first+interval*2+.16):t
 }
 
 // Both the lettering and the launch schedule follow the same two waves.
 // Fractional arrivals keep the number moving smoothly between launches.
 export function arrivals(t:number,low=false){
-  return Math.min(200,Math.max(0,100*(flightTime(t,low)-first)/interval))
+  const age=flightTime(t,low)
+  if(age<=first)return 0
+  const n=schedule.findLastIndex(when=>when<=age)
+  return n===200?n:n+(age-schedule[n])/(schedule[n+1]-schedule[n])
 }
 export function flightCount(t:number,low=false){
   return 100+Math.floor(arrivals(t,low)+1e-8)
@@ -138,7 +149,7 @@ const members:Member[]=Array.from({length:300},(_,id)=>{
   // Interleave the wing rows so that adjacent launches do not occupy the
   // same sightline. A little variation in trim keeps them from locking.
   return {
-    id,group,route,birth:group?first+interval*(id-99)/100:0,
+    id,group,route,birth:group?launchAt(id-99):0,
     speed:group?.994+.007*(rand(p+7)-.5)+.008*(lane-2):1,
     offset:9.2*(id-1+.24*rand(p+8))/99,
     spread:rand(p+1)-.5,

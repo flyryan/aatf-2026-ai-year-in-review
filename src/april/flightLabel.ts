@@ -7,15 +7,15 @@ const gold='#ffd17a',ivory='#fff7e3'
 const [oldDate,year]=january.date.split(', '),[newDate]=april.date.split(', ')
 const end=first+2*interval
 
-// Only the hundreds place turns. An individual plane crosses every 13 ms,
-// too fast to give the ones and tens places legible, distinct positions.
+// The drum and the planes share a clock. Hold the two published values
+// on the reduced-motion track, including when scrubbing backwards.
 export function labelPose(t:number,low:boolean){
   const after=Number(t>=first)
   return {
     date:low?after:ease(first-.44,first-.055,t),
     model:low?after:ease(first-.37,first,t),
-    hundreds:(low?(after?april.count:january.count):january.count+arrivals(t))/100,
-    finish:low?after:ease(end,end+.34,t),
+    count:low?(after?april.count:january.count):january.count+arrivals(t),
+    finish:low?after:ease(end,end+.24,t),
   }
 }
 
@@ -67,43 +67,52 @@ function modelLine(c:C,size:number,progress:number){
   c.restore()
 }
 
-function numberLine(c:C,size:number,hundreds:number){
+function numberLine(c:C,size:number,count:number){
   c.save()
   c.font='900 '+size+'px Gotham, sans-serif'
   c.textBaseline='alphabetic';c.textAlign='left';c.fillStyle=gold
   const x=c.measureText(amount).width
-  const w=Math.max(...['1','2','3'].map(n=>c.measureText(n).width))
+  const w=Math.max(...Array.from('0123456789',n=>c.measureText(n).width))
   c.fillText(amount,0,0)
-  c.fillText('00',x+w,0)
   c.textAlign='center'
-  // Orthographic view of a rotating type drum. Compress the outgoing
-  // numeral into the top edge while its successor rises beneath it.
-  for(let i=january.count/100;i<=april.count/100;i++){
-    const d=i-hundreds
-    if(Math.abs(d)>=1)continue
-    const angle=d*Math.PI*.5,face=Math.cos(angle)
-    // Subtracting the shot offset at a cue can leave a tiny remainder.
-    // Avoid caching a flattened glyph in WebKit before its first turn.
-    if(face<=.07)continue
+  const whole=Math.floor(count+1e-8)
+  // Roll the ones on every arrival. Carry into the tens and hundreds
+  // only on the same turn as the corresponding nine rolls over to zero.
+  for(const [column,place] of [100,10,1].entries()){
+    const digit=Math.floor(whole/place)%10
+    const carry=whole%place===place-1
+    const phase=carry?ease(.14,.99,count-whole):0
     c.save()
-    c.translate(x+w*.5,size*(.412*Math.sin(angle)-.35))
-    c.scale(1,face*(.8+.2*face))
-    c.globalAlpha*=face*ease(.07,.49,face)
-    c.fillText(String(i),0,.35*size)
+    c.translate(x+w*(column+.5),0)
+    if(!phase)c.fillText(String(digit),0,0)
+    else{
+      c.beginPath();c.rect(-w*.5,-size*.753,w,size*.81);c.clip()
+      for(const advance of [0,1]){
+        const angle=(advance-phase)*Math.PI/2
+        const face=Math.cos(angle)
+        if(face<.045)continue
+        c.save()
+        c.translate(0,size*(.433*Math.sin(angle)-.35))
+        c.scale(1,.18+.82*face)
+        c.globalAlpha*=ease(.045,.61,face)
+        c.fillText(String((digit+advance)%10),0,size*.35)
+        c.restore()
+      }
+    }
     c.restore()
   }
   c.restore()
 }
 
 export function flightLabel(c:C,size:number,limit:number,small:boolean,t:number,low:boolean){
-  const {date,model,hundreds,finish}=labelPose(t,low)
+  const {date,model,count,finish}=labelPose(t,low)
   c.save()
   dateLine(c,size*(small?.665:.615),date)
   c.translate(0,size*1.415)
   modelLine(c,size,model)
   const large=size*1.62
   c.translate(0,large*1.125)
-  numberLine(c,large,hundreds)
+  numberLine(c,large,count)
   c.translate(0,size*1.125)
   type(c,unit,0,0,size,ivory,'700 Gotham')
   c.font='700 '+size+'px Gotham, sans-serif'

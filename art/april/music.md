@@ -19,8 +19,8 @@ Times are seconds from the first frame of the opening. April runs from 169 to 23
 | April 13 · Erdős problem 1196 | 198.42, 199.43, 200.55 | The pencil writes 6, 10 and 15. |
 | | 202.18, 203.16, 204.14 | Each shared factor adds a note to the chord. |
 | April 20 · Kimi | 206.80 | The piano picks up January’s flight melody just before the cut. |
-| | 209.40–210.70 | The first new flock crosses from left to right. Woodwinds join the strings. |
-| | 210.70–212.00 | The second flock crosses from right to left. The horn enters below the melody. |
+| | 209.40–211.20 | The first new flock enters from the left. Each plane advances the count by one. |
+| | 211.20–213.00 | The second flock enters from the right as the number rolls from 200 to 300. |
 | | 214.48 | One close pass moves from left to right. The piano holds D into the next shot. |
 | April 21 · Firefox | 215.42 | The roller motor starts. |
 | | 216.00–221.60 | The press makes 271 contacts. The first strokes are distinct, then they merge into a steady roll. |
@@ -28,7 +28,8 @@ Times are seconds from the first frame of the opening. April runs from 169 to 23
 | April 22 · Sony Ace | 225.62–228.58 | The orchestra holds long notes. Bat and ball set the rhythm. |
 | | 229.04 | Skunky catches the ball. The piano comes back at 229.26. |
 | | 231.24–231.477 | The scorecard turns. The ring clicks at 231.342, then the card lands. |
-| | 232.13, 232.55 | The December and March counts of professionals Ace beat click into place. |
+| | 232.13 | The December score clicks to 1. |
+| | 232.55, 232.87, 233.19 | The March score flips through 1 and 2 before settling on 3. |
 | | 232.87–236.00 | The piano plays D, A, F♯ and E as the view settles on the journal. |
 | | 233.41 | A soft tap lands on the publication date. |
 
