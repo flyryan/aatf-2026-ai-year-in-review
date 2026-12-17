@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {flight,glassTime,lit,glintTime,total,opus,keyContact} from '../src/april/glassMotion.ts'
+import {flight,glassTime,lit,glintTime,total,opus,keyContact,keyPose,touchFlash} from '../src/april/glassMotion.ts'
 import {project} from '../src/april/enamel.ts'
 import {glassCamera} from '../src/april/glass.ts'
 import {april} from '../src/april/timing.ts'
@@ -110,6 +110,46 @@ test('at seven seconds the turn is finished and the butterfly comes forward and 
     last=f
   }
   assert.ok(last.axis[1]>.95&&last.normal[2]<-.95)
+})
+
+test('the last wingbeat carries the butterfly through the bend without a pause',()=>{
+  const turn=april.start+7-april.glass
+  for(let i=-36;i<=90;i++){
+    const t=turn+i/120,a=flight(t),b=flight(t+1/120)
+    // Depth keeps increasing even at the low point of the dive.
+    assert.ok((b.size-a.size)*120>.08,'loses forward speed at '+t)
+    if(i>=0)assert.ok((a.y-b.y)*120>45,'stalls in the climb at '+t)
+  }
+})
+
+test('the key and window hold still during both tests and the zoom stays centred on the shaft',()=>{
+  for(const [w,h] of views){
+    const view=glassCamera(w,h,3)
+    const screenX=(camera,x)=>(x-camera.left)/camera.width
+    const shaft=screenX(view,603),centre=screenX(view,flight(3).x)
+    for(let i=3*60;i<=24*60;i++){
+      const t=i/60,camera=glassCamera(w,h,t)
+      assert.ok(Math.abs(screenX(camera,603)-shaft)<1e-9,'key slides at '+t)
+      if(t<=16){
+        assert.deepEqual(camera,view)
+        assert.equal(screenX(camera,flight(t).x),centre)
+      }
+    }
+  }
+})
+
+test('the key moves and flashes just once, after the feet touch it',()=>{
+  const still=keyPose(0)
+  for(let i=-4*60;i<keyContact*60;i++){
+    assert.deepEqual(keyPose(i/60),still)
+    assert.equal(touchFlash(i/60),0)
+  }
+  assert.deepEqual(keyPose(keyContact),still)
+  assert.equal(touchFlash(keyContact),0)
+  assert.notDeepEqual(keyPose(keyContact+.036),still)
+  assert.equal(touchFlash(keyContact+.05),1)
+  assert.deepEqual(keyPose(keyContact+.2),still)
+  for(let i=30;i<=180;i++)assert.equal(touchFlash(keyContact+i/60),0)
 })
 
 test('the chest faces us, turns side-on, then faces down over the key',()=>{

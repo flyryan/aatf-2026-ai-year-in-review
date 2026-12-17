@@ -4,25 +4,25 @@ import {lens,shot,dolly} from '../march/camera.ts'
 import {moonlight,type Night} from './bench.ts'
 import {type Board,panToKey,passBoard,panEnd,sketchStart} from './track.ts'
 import {type Specimen} from './specimen.ts'
-import {flight,glassTime,lit,total,deskEnd,crossing,approach,descent} from './glassMotion.ts'
+import {flight,glassTime,lit,total,deskEnd,displayX,descent} from './glassMotion.ts'
 import {butterfly} from './butterfly.ts'
 
 export function glassCamera(w:number,h:number,t:number){
   const a=w/h,small=a<1.12
-  const stand=1-ease(1.48,3,t),end=approach(t)
+  const stand=1-ease(1.48,2.86,t),drop=descent(t)
   const u=small?.5:.685,v=small?.592:.484
-  const startX=685-crossing(t),wide=small?Math.max(622,a*839):Math.max(967,a*556)
-  if(!end){
-    const main=shot(w,h,startX,263,wide,u,v)
+  const wide=small?Math.max(622,a*839):Math.max(967,a*556)
+  if(!drop){
+    const main=shot(w,h,displayX,263,wide,u,v)
     const desk=shot(w,h,627,386,small?Math.max(404,a*558):Math.max(676,a*367),u,small?.605:.557)
     return dolly(main,desk,661,431,stand)
   }
-  // Track the turn in the horizontal plane first. Tilting down before
-  // the insect begins its descent would push the raised wing out of shot.
+  // Push in around the brass shaft. Its screen X stays fixed from
+  // the end of takeoff right through the landing.
+  const shaft=603
   const detail=small?Math.max(373,a*521):Math.max(624,a*331)
-  const drop=descent(t)
-  return shot(w,h,mix(startX,611,end),mix(263,401,drop),wide*(detail/wide)**end,
-    u+ease(15.23,19.96,t)*(small?.085:.074),mix(v,small?.607:.536,drop))
+  return shot(w,h,shaft,mix(263,401,drop),wide*(detail/wide)**drop,
+    u+(shaft-displayX)/wide,mix(v,small?.607:.536,drop))
 }
 export function scene(c:C,w:number,h:number,t:number,nocturne:Night,s:Specimen,f=glassCamera(w,h,t)){
   const dark=windowed(t,5.95,8.11,14.31,18.13)

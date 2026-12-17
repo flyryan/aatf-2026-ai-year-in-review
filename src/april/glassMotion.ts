@@ -1,4 +1,4 @@
-import {keys,ease,windowed,mix,pulse,TAU} from '../overture/paint.ts'
+import {keys,ease,windowed,mix,TAU} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 
 export const opus=[8.60,9.02]
@@ -13,10 +13,8 @@ export function lit(t:number){
 }
 export const deskEnd=24
 export const keyContact=20.87
-// The camera tracks the hovering butterfly as it crosses the bench.
-// At the end of the display the key is just ahead of its right wing.
-export const crossing=(t:number)=>161*ease(4.88,13.54,t)
-export const approach=(t:number)=>ease(15.07,keyContact,t)
+// One stationary mark directly above the key for the entire display.
+export const displayX=576
 export const descent=(t:number)=>ease(16.13,keyContact,t)
 export function glassTime(t:number,low:boolean){
   if(!low)return t
@@ -39,22 +37,25 @@ export function flight(t:number){
   const perch=1.1769
   const outbound=mix(perch-TAU,0,ease(1.55,3,t))
   const heading=outbound+keys(t,[[0,0],[14.56,0],[17.38,1.475],[keyContact,perch]])
-  const pitch=keys(t,[[0,-.04757],[1.54,-.04757],[2.1,.458],[2.4,.271],[3,-.631],[4.67,1.34],[5.9,1.271],[7.76,1.437],[11.2,1.38],[14.32,1.436],
+  const pitch=keys(t,[[0,-.04757],[1.54,-.04757],[2.1,.458],[2.4,.271],[2.8,-.631],[4.67,1.34],[5.9,1.271],[7.76,1.437],[11.2,1.38],[14.32,1.436],
     [15.96,1.303],[17.12,.954],[18.78,-.149],[19.51,-.177],[keyContact,-.04757]])
   const bank=keys(t,[[0,.16111],[1.59,.16111],[2.27,-.269],[2.79,.285],[3.28,.077],
     [3.94,-.087],[4.8,-.113],[7.61,.018],[10.56,-.069],[14.53,.02],
     [16.6,.12],[18.38,.187],[19.68,.167],[keyContact,.16111]])
   const drift=windowed(t,4.66,6,12.61,14.49)
-  // Complete the level turn first. Head straight out of the screen and
-  // pull up in that same vertical plane. There is no yaw during the rise.
-  const depart=685+30*(1-Math.cos(outbound))-(71+30*(1-Math.cos(perch)))*(1-ease(1.55,2.34,t))
-  const x0=depart-crossing(t)+drift*(6*Math.sin(1.35*t)-7)
-  const x=mix(x0,614,approach(t))
-  const y=keys(t,[[0,441],[1.61,441],[2.3,282],[3,374],[4.83,259],[5.93,282],
+  // The level turn runs straight into the climb. Hold that heading
+  // until the butterfly banks for its return.
+  const radius=(614-displayX)/(1-Math.cos(perch))
+  const x=mix(displayX+radius*(1-Math.cos(outbound)),614,descent(t))
+  // Round the bottom of the dive while still banking. The downstroke
+  // supplies most of the lift early, then the butterfly coasts upward.
+  const bottom=2.74,crest=4.74
+  const climb=sat((t-bottom)/(crest-bottom))
+  const y=keys(t+1.48*climb*(1-climb)**2,[[0,441],[1.61,441],[2.22,292],[bottom,364],[crest,255],[5.93,282],
     [7.99,265],[10.33,278],[11.2,264],[14.66,267],[16.13,263]])
     +drift*(6*Math.sin(2.234*t)+2.28*Math.cos(1.67*t))
     +178*descent(t)-9*windowed(t,17.61,18.36,19.15,20.02)
-  const size=keys(t,[[0,.275],[1.89,.275],[2.37,.212],[3,.272],[4.81,.516],[6.17,.494],[8.21,.54],[10.68,.538],
+  const size=keys(t,[[0,.275],[1.89,.275],[2.28,.212],[4.81,.516],[6.17,.494],[8.21,.54],[10.68,.538],
     [14.27,.582],[16.3,.489],[18.27,.337],[keyContact,.275]])
   // Three unhurried strokes on the way up, two strokes to brake.
   // The hindwings follow the leading edges by a fraction of a beat.
@@ -63,7 +64,7 @@ export function flight(t:number){
     // Fold early enough to clear the rising head, without stopping
     // the upstroke or adding another wingbeat before the pull-up.
     const u=sat((time-2.9)/.78)
-    const x=time+.7*u*(1-u)
+    const x=time+.24*u*(1-u)
     const open=keys(x,[[-4,1.31],[-1.37,1.205],[0,1.26],[1.18,1.21],[1.56,1.36],[2.08,.023],[2.61,1.13],[2.9,.095],
       [3.68,1.16],[4.25,.093],[5.24,.38],[7.7,.058],[10.47,.11],[11.48,.016],[14.48,.08],
       [15.168,.32],[16.146,.08],[17.62,.996],[18.36,.082],[19.14,1.19],[20.04,.22],
@@ -105,7 +106,8 @@ export function flight(t:number){
 }
 
 export type Flight=ReturnType<typeof flight>
+export const touchFlash=(t:number)=>windowed(t-keyContact,0,.045,.069,.48)
 export function keyPose(t:number){
-  const contact=pulse(t,keyContact+.036,.05)
+  const contact=windowed(t-keyContact,0,.036,.038,.17)
   return {x:531,y:456+1.25*contact,angle:.161-.011*contact}
 }

@@ -153,7 +153,7 @@ export function butterfly(c:C,s:Specimen,f:Flight,t:number){
   for(const w of order)if(!near(w))panel(c,w,s,f,t,false)
   body(c,f,t)
   for(const w of order)if(near(w))panel(c,w,s,f,t,false)
-  const pin=pulse(t,1.826,.319)+.69*pulse(t,14.23,.334)+.81*pulse(t,keyContact,.25)
+  const pin=pulse(t,1.826,.319)+.69*pulse(t,14.23,.334)
   if(pin>.002){
     c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=pin
     c.drawImage(s.flare,-91,-92,182,182);c.restore()

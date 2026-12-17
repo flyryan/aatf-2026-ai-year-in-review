@@ -1,10 +1,10 @@
-import {type C,tint,spot,paint,oval,ease,pulse} from '../overture/paint.ts'
-import {keyPose,keyContact} from './glassMotion.ts'
+import {type C,tint,spot,paint,oval} from '../overture/paint.ts'
+import {keyPose,touchFlash} from './glassMotion.ts'
 
 // The bow, shaft and bit stay on the desk even as the lens follows the flight.
 export function key(c:C,t:number,star:HTMLCanvasElement){
   const {x,y,angle}=keyPose(t)
-  const hit=pulse(t,keyContact,.195)
+  const hit=touchFlash(t)
   c.save();c.translate(x,y);c.rotate(angle)
   spot(c,65,6,113,15,'#130811d1','#210d04bc','#170e0300')
   spot(c,0,4,42,23,'#240f06cd','#21100a00')
@@ -28,10 +28,12 @@ export function key(c:C,t:number,star:HTMLCanvasElement){
     oval(c,x,0,3.36,r,brass,0,1.36,edge)
     oval(c,x-.69,-r*.45,1.47,2,'#ffedbb')
   }
-  const glint=ease(16.17,20.3,t)
-  c.save();c.globalCompositeOperation='lighter'
-  const k=19+hit*33
-  c.globalAlpha*=.24+.34*hit+.23*glint
-  c.drawImage(star,14+glint*95-k,-4-k,2*k,2*k)
-  c.restore();c.restore()
+  if(hit){
+    // A single reflection on the shaft under the front feet.
+    c.globalCompositeOperation='lighter'
+    const k=17+hit*28
+    c.globalAlpha*=.84*hit
+    c.drawImage(star,99-k,-3-k,2*k,2*k)
+  }
+  c.restore()
 }
