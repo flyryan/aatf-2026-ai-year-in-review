@@ -2,7 +2,7 @@ import {type C, type Ink, type Point, TAU, ease, tint, paint, oval, spot} from '
 import {rand} from '../stage/math.ts'
 
 // [onset, MIDI key, length] in the eight seconds of Lyria playback.
-const score=[
+export const score=[
   [0,62,.73],[.75,64,.25],[1,66,.445],[1.5,69,.375],[1.875,74,.615],
   [2.5,71,.36],[2.875,69,.345],[3.25,66,.215],[3.5,71,.34],[3.875,76,.81],
   [4.75,73,.23],[5,69,.34],[5.375,66,.31],[5.75,64,.24],[6,62,.665],
@@ -12,13 +12,15 @@ const score=[
 const ink='#3d2016', pitch=12, length=pitch*16, rate=TAU/8
 const white=[31,33,35,36,38,40,60,62,64,65,67,69,71,72,74,76]
 const black=[32,34,37,39,61,63,66,68,70,73,75]
-const keys=[...white,...black].map((midi,i)=>{
+// Paint the ivory from right to left, then the shorter accidentals. The
+// left edge of each lever faces the viewer and sits behind its neighbour.
+const keys=[...white.slice().reverse(),...black.slice().reverse()].map((midi,i)=>{
   const dark=i>=white.length
-  const u=pitch*(dark?white.indexOf(midi+1):i+.5)
+  const u=pitch*(dark?white.indexOf(midi+1):white.indexOf(midi)+.5)
   return {midi,u,dark,notes:score.filter(n=>n[1]===midi)}
 })
 const {sin,cos}=Math
-const rimAngle=Math.atan2(1,.62), touch=.68
+const rimAngle=Math.atan2(1,.62), touch=.314
 const pinRows=keys.flatMap(key=>key.notes.map(([on])=>({u:key.u,angle:touch-on*rate})))
 
 function polygon(c:C,points:Point[],color:Ink,width=.85,line=ink){
@@ -82,6 +84,16 @@ function barrel(c:C,t:number){
   }
   c.fillStyle=tint(c,0,-7,0,-1,'#ffdd6100','#fff5b3b8','#ffffbb00')
   c.fillRect(-9,-7,length+21,6)
+  // Staggered, flush sockets reveal the speed of the drum between raised
+  // pins. At the silhouette their visible area falls to zero.
+  for(let j=0;j<15;j++)for(let n=0;n<4;n++){
+    const a=t*rate+(j%4)*.172+n*TAU/4+(j%3)*.315
+    const surface=sin(rimAngle-a)
+    if(surface<.12)continue
+    const [x,y]=rim(12+j*12,r,a)
+    oval(c,x,y+.33,1.06,surface*1.14,'#f0c579')
+    oval(c,x,y-.2,.87,surface*.85,'#663813')
+  }
   for(const u of [5.2,7.3,length-5.2,length-7.3]){
     const p=new Path2D()
     for(const pt of ring(u,r,top,Math.PI))p.lineTo(...pt)
@@ -92,14 +104,14 @@ function barrel(c:C,t:number){
   for(const pin of pinRows){
     const a=pin.angle+rate*t
     if(sin(rimAngle-a)<0)continue
-    const base=rim(pin.u,r,a), tip=rim(pin.u,r+3.38,a)
+    const base=rim(pin.u,r,a), tip=rim(pin.u,r+4.22,a)
     const shadow=new Path2D()
     shadow.moveTo(...base);shadow.lineTo(base[0]-2.13,base[1]+1.15)
     paint(c,shadow,null,1.64,'#5b2c1258')
     const rod=new Path2D()
     rod.moveTo(...base);rod.lineTo(...tip)
-    paint(c,rod,null,2.17,'#48240f');paint(c,rod,null,1.01,'#f0c66a')
-    oval(c,...tip,.7,.48,'#fff1b1')
+    paint(c,rod,null,2.59,'#48240f');paint(c,rod,null,1.17,'#f0c66a')
+    oval(c,...tip,.79,.68,'#fff1b1')
   }
   cog(c,-.9,20,29,t*rate)
   polygon(c,[...ring(-21,5,top,Math.PI).reverse(),...ring(-3,5,top,Math.PI)],
@@ -117,12 +129,13 @@ function keyBed(c:C,t:number){
   const pt=(u:number,v:number,z=0):Point=>[u+11+44*v,14+42*v-z]
   const slab=(lo:number,hi:number,v:number,s:number,z:number,dip:number,color:Ink,face:Ink)=>{
     const a=pt(lo,v,z),b=pt(hi,v,z),p=pt(hi,s,z-dip),q=pt(lo,s,z-dip)
-    polygon(c,[pt(lo,v,-6),a,q,pt(lo,s,-6)],'#694229',.69)
-    polygon(c,[q,p,pt(hi,s,-6),pt(lo,s,-6)],face,.73)
+    const underside=z>0?-.7:-6
+    polygon(c,[pt(lo,v,underside),a,q,pt(lo,s,underside)],z>0?'#3e322d':'#b08355',.69)
+    polygon(c,[q,p,pt(hi,s,underside),pt(lo,s,underside)],face,.73)
     polygon(c,[a,b,p,q],color,.74)
   }
   slab(-11,length+11,.26,1.02,-5,0,'#38251d','#261614')
-  for(const u of [-11,length]){
+  const rail=(u:number)=>{
     slab(u,u+11,.23,1,.15,0,tint(c,u+18,23,u+31,57,'#a46527','#ffdf89','#ac6b2b','#f5cd72'),'#96622b')
     for(const v of [.44,.83]){
       const [x,y]=pt(u+5.5,v)
@@ -130,6 +143,7 @@ function keyBed(c:C,t:number){
       c.fillStyle='#654022';c.fillRect(x-1.6,y-.3,3.2,.56)
     }
   }
+  rail(length)
   const strike=(key:typeof keys[number])=>{
     let down=0, glow=0
     for(const [on,,hold] of key.notes){
@@ -143,8 +157,8 @@ function keyBed(c:C,t:number){
   const ebony=tint(c,0,22,0,47,'#211a17','#55483c','#28201e','#171415')
   for(const key of keys){
     const {down}=strike(key)
-    const half=key.dark?3.2:5.94
-    const top=key.dark?4.1:0, end=key.dark?.76:1
+    const half=key.dark?2.81:5.94
+    const top=key.dark?4.1:0, end=key.dark?.749:1
     const d=down*(key.dark?3.7:4.6)
     slab(key.u-half,key.u+half,.285,end,top,d,key.dark?ebony:ivory,key.dark?'#2f2119':'#d4b183')
     if(key.dark){
@@ -153,27 +167,33 @@ function keyBed(c:C,t:number){
       paint(c,p,null,.62,'#ffe2a88f')
     }
   }
+  rail(-11)
   for(const key of keys){
     const {down,glow}=strike(key)
     const u=key.u
-    const back=19.8-4.9*down
+    const back=20.1-4.9*down
     const lip=key.dark?25.5:29.6
     const tip=lip+down*1.85
     const material=tint(c,u,back,u,tip,'#756050','#e7d1a1','#ae9f8d','#685441')
-    polygon(c,[[u+5.8,back],[u+9.3,back],[u+21.6,tip],[u+18.1,tip]],material,.72)
+    polygon(c,[[u+11.5,back],[u+15.2,back],[u+28.4,tip],[u+24.7,tip]],material,.72)
+    const seam=new Path2D()
+    seam.moveTo(u+12.3,back+.4);seam.lineTo(u+25.1,tip-.2)
+    paint(c,seam,null,.57,'#fff6ce')
     if(down>.02){
       c.save();c.globalAlpha*=down
-      polygon(c,[[u+6.5,back],[u+8.84,back],[u+20.8,tip],[u+18.25,tip]],'#fff1b2',0)
+      polygon(c,[[u+11.9,back],[u+14.8,back],[u+28,tip],[u+25.1,tip]],'#fff1b2',0)
       const center=pt(u,key.dark?.694:.874,key.dark?3:0)
       spot(c,...center,10,8,'#ffaf46df','#ffc66300')
       c.restore()
     }
     if(glow>.01){
-      c.save();c.translate(u+7.6,back-1)
+      c.save();c.translate(u+13.4,back-.9)
       c.globalCompositeOperation='screen';c.globalAlpha*=glow
-      spot(c,0,0,25,23,'#fffdbf','#ffbd4158','#ffb75700')
+      if(key.midi<56)c.scale(.56,.56)
+      spot(c,0,0,25,23,'#fffec2','#ffbd4158','#ffb75700')
+      spot(c,0,0,29,3,'#fffad9','#ffd86900')
       c.scale(.63+.37*glow,.63+.37*glow)
-      paint(c,'M-17 0 Q0 -.6 -8 -11 Q-.5 -2 2 -17 Q.4 -.6 13 -7 Q.8 -.7 18 .7 Q.6 -.7 9 11 Q.8 .7 -2 12 Q.4 .5 -12 7 Q-2 .5 -17 0Z','#fffdcf')
+      paint(c,'M-18 0 Q-1.1 -.78 -10 -10 Q-.52 -1.05 0 -17 Q.55 -1 10 -10 Q1.1 -.58 18 0 Q1.1 .58 10 10 Q.52 1 0 14 Q-.55 1 -10 10 Q-1 .76 -18 0Z','#fffdcf')
       c.restore()
     }
   }
@@ -183,6 +203,10 @@ export function mechanism(c:C,t:number){
   c.save()
   c.transform(1,-.188,0,1,577,370)
   spot(c,109,32,148,31,'#1a0a08da','#24110b00')
+  paint(c,'M-63 -18 L173 -18 L208 9 L-49 9 L-63 -6Z',
+    tint(c,0,-19,0,12,'#8f7b5e','#433933','#211c1d'),1.2,ink)
+  oval(c,-57,-13,3.2,2.3,'#e8b96f',0,.95,ink)
+  paint(c,'M-59 -14 L-55 -12',null,.7,ink)
   paint(c,'M-46 -17L173 -17L269 56L45 63L-36 8Z',
     tint(c,0,-15,0,61,'#241719','#554536','#49341f','#8f6942'),1.35,ink)
   paint(c,'M-43 -12L45 59 M51 61H253',null,2.53,'#cca974')
