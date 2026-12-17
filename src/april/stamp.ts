@@ -3,6 +3,7 @@ import {chest,collar} from '../overture/arms.ts'
 import {head} from '../overture/face.ts'
 import {type Pose} from '../february/desk.ts'
 
+import {april as cut} from './timing.ts'
 import {pressPose} from './pressPose.ts'
 type Arm=ReturnType<typeof pressPose>
 // His other paw rests on the desk. Keep the fingers planted as he
@@ -59,7 +60,7 @@ export function editor(c:C,p:Paints,t:number,low:boolean,pose:Pose,b:Arm){
   c.save();c.translate(dx,dy);c.scale(k,k)
   collar(c,p,lean,raise)
   spot(c,658+lean,354+raise,115,40,'#250e0b74','#2e160c00')
-  head(c,p,t+187,643+lean+gaze.look*7,370+raise,pose.angle,low,false,undefined,gaze)
+  head(c,p,t+cut.press,643+lean+gaze.look*7,370+raise,pose.angle,low,false,undefined,gaze)
   c.restore()
 }
 

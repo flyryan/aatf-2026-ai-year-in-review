@@ -1,0 +1,105 @@
+import {type C,sheet,paint,spot,oval,ease,tint} from '../overture/paint.ts'
+import {rand} from '../stage/math.ts'
+import {glintTime,total} from './glassMotion.ts'
+
+// Coordinates are measured on the 1000 × 750 production drawing.
+// The narrow path follows the antennae, pinion sockets and tail.
+const torso='M397 145H603V209L541 295V322L524 341L531 359L534 382L531 408L527 424L524 444L524 480L530 517V615H470V517L476 480L476 444L473 424L469 408L466 382L469 359L476 341L459 322L459 295L397 209Z'
+const upper='M0 18H393L389 211 L476 319 L473 362 L462 374 Q392 364 268 380 L143 394H0Z'
+const lower='M133 715H469L476 455L473 425L468 398L465 378Q393 363 267 379L204 404L135 425Z'
+type Pin={x:number,y:number,at:number}
+export type Plate={im:HTMLCanvasElement,gloss:HTMLCanvasElement,x:number,y:number,w:number,h:number}
+export type Wing=Plate&{sign:number,hind:boolean,pins:Pin[]}
+export type Specimen={wings:Wing[],body:Plate,dot:HTMLCanvasElement,flare:HTMLCanvasElement}
+
+// Choose only clear panes. A point on a brass rim would look like a rivet.
+// Each pass of the harp crosses the image in the opposite direction.
+function pinpoints(data:Uint8ClampedArray){
+  const pins:Pin[]=[]
+  const ends=[0,1+Math.floor(180*(.16/3+.84/9)),1+Math.floor(180*(.32/3+.84*4/9)),total]
+  const bounds=[85,192,346,603]
+  for(let pass=0;pass<3;pass++){
+    const band:Pin[]=[]
+    const count=ends[pass+1]-ends[pass]
+    for(let i=0;i<count;i++){
+      let pick:Pin|undefined,best=-1
+      for(let j=0;j<118;j++){
+        const seed=200134*pass+130*i+j+31
+        const x=Math.floor(66+868*rand(seed*2)),y=Math.floor(bounds[pass]+(bounds[pass+1]-bounds[pass])*rand(seed*2+1))
+        const k=(y*1000+x)*4
+        if(data[k+3]<209||data[k+2]<143||data[k+1]<145||Math.abs(x-500)<56||Math.abs(y-377)<8)continue
+        let dist=2600
+        for(const p of pins)dist=Math.min(dist,(x-p.x)**2+(y-p.y)**2)
+        for(const p of band)dist=Math.min(dist,(x-p.x)**2+(y-p.y)**2)
+        if(dist>best){best=dist;pick={x,y,at:0}}
+        if(best>=2550)break
+      }
+      if(!pick)throw Error('Missing a transparent pane for light '+(pins.length+band.length))
+      band.push(pick)
+    }
+    band.sort((a,b)=>(a.x-b.x)*(pass===1?-1:1))
+    for(const pin of band){pin.at=glintTime(pins.length+1);pins.push(pin)}
+  }
+  return pins
+}
+
+function gleam(star:boolean){
+  const c=sheet(128,128)
+  spot(c,64,64,63,63,'#fff8ce','#ffc44e7c','#ffe09824','#ffd68400')
+  if(star){
+    paint(c,'M64 1 Q66 62 108 64 Q66 66 64 127 Q62 66 20 64 Q62 62 64 1Z','#fff6cbef')
+    oval(c,64,64,6,6,'#fffef6')
+  }else oval(c,64,64,12,12,'#fffcef')
+  return c.canvas
+}
+
+export function prepareSpecimen(im:HTMLImageElement):Specimen{
+  const sample=sheet(1000,750)
+  sample.drawImage(im,0,0,1000,750)
+  const lights=pinpoints(sample.getImageData(0,0,1000,750).data)
+  const scale=im.width/1000
+  function cut(x:number,y:number,w:number,h:number,path:string,sign:number):Plate{
+    const c=sheet(Math.ceil(w*scale),Math.ceil(h*scale))
+    c.scale(c.canvas.width/w,c.canvas.height/h);c.translate(-x,-y)
+    c.save()
+    if(sign===1){c.translate(1000,0);c.scale(-1,1)}
+    c.clip(new Path2D(path))
+    if(sign===1){c.translate(1000,0);c.scale(-1,1)}
+    c.drawImage(im,0,0,1000,750)
+    c.restore()
+    if(sign){
+      // Leave the enamel and the brass opaque. The bluish, pale glass
+      // transmits the workshop and catches a moving stripe of window light.
+      const pix=c.getImageData(0,0,c.canvas.width,c.canvas.height),a=pix.data
+      for(let i=0;i<a.length;i+=4){
+        if(!a[i+3])continue
+        const glass=ease(72,168,a[i+2])*ease(86,174,a[i+1])
+        a[i+3]*=1-.42*glass
+        a[i]*=1-.26*glass;a[i+1]*=1-.119*glass;a[i+2]*=1-.025*glass
+      }
+      c.putImageData(pix,0,0)
+    }
+    const g=sheet(Math.ceil(w*.75),Math.ceil(h*.75))
+    g.drawImage(c.canvas,0,0,g.canvas.width,g.canvas.height)
+    g.globalCompositeOperation='source-in'
+    g.fillStyle=tint(g,0,0,g.canvas.width,g.canvas.height,'#fff4b8','#9dddff','#ffdf7d')
+    g.fillRect(0,0,g.canvas.width,g.canvas.height)
+    return {im:c.canvas,gloss:g.canvas,x,y,w,h}
+  }
+  const wings:Wing[]=[]
+  for(const sign of [-1,1])for(const hind of [true,false]){
+    const part=hind?cut(sign===1?523:130,360,347,355,lower,sign):
+      cut(sign===1?523:20,38,457,366,upper,sign)
+    const pins=lights.filter(p=>Math.sign(p.x-500)===sign&&(p.y>377)===hind)
+    wings.push({...part,sign,hind,pins})
+  }
+  return {wings,body:cut(396,145,208,469,torso,0),dot:gleam(false),flare:gleam(true)}
+}
+
+export function plate(c:C,p:Plate,shine=0){
+  c.drawImage(p.im,p.x,p.y,p.w,p.h)
+  if(shine>.003){
+    c.save();c.globalAlpha*=shine;c.globalCompositeOperation='screen'
+    c.drawImage(p.gloss,p.x,p.y,p.w,p.h);c.restore()
+  }
+}

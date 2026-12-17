@@ -63,13 +63,16 @@ def frames(p):
             for(let j=0;j<a.length;j++)total+=Math.abs(a[j]-b[j])
             return total/a.length
           }
-          const seams=[170.006,177.61,179,193.60,194.14,201.04,201.058,202.24,203.477].map(t=>delta(draw(t-.00001),draw(t)))
-          const still=[170,175,178,179.55,181.47,183.05,184.73,187.3,192.3,194,195.67,197.4,199.54,200.8,201.6,202.58,203.4,206.11]
+          const seams=[169,170.16,175,180,185,189.87,193,194.006,201.61,203,205.4,
+                       206.7,208,217.60,218.14,225.04,225.058,226.24,227.477].map(t=>delta(draw(t-.00001),draw(t)))
+          const still=[169.3,170,173,175,177,179,180.1,182,183.81,185.7,188.9,191,192.3,
+            194,199,202,203.55,205.47,207.05,208.73,211.3,216.3,218,219.67,221.4,223.54,224.8,225.6,226.58,227.4,230.11]
             .map(t=>delta(draw(t,true),draw(t+.28,true)))
           const repeat=[169.03,169.26,169.54,169.96,170.33,171.63,173.14,176.64,177.74,
             178.28,178.62,178.93,179.07,181.72,183.73,186.4,187.2,188.4,191.1,
-            193.76,194.14,197.62,198.57,200.35,201.02,201.46,202.73,203.47,204.06,205.12,207.91].map(t=>{
-              const a=draw(t);draw(t<190?205.7:171.27);return delta(a,draw(t))
+            193.76,194.14,197.62,198.57,200.35,201.02,201.46,202.73,203.47,204.06,205.12,205.4,206.05,206.7,207.91,208,210.31,211.82,213.5,216.75,
+            217.1,217.55,218.14,219.25,220.52,221.62,222.57,224.35,225.02,225.46,226.73,227.47,228.06,229.12,231.91].map(t=>{
+              const a=draw(t);draw(t<195?217.7:171.27);return delta(a,draw(t))
             })
           return {seams,still:Math.max(...still),repeat:Math.max(...repeat)}
         }""",[w,h])
@@ -110,7 +113,7 @@ def game(p,low):
     p.keyboard.press('ArrowLeft')
     p.keyboard.press('s')
     state(p,'end')
-    assert read(p)==208
+    assert read(p)==232
     expect(p.locator('#notes')).to_be_hidden()
     p.keyboard.press('Escape')
     expect(p.locator('#playroom')).to_be_hidden()
@@ -138,9 +141,9 @@ def exercise(browser,low=False):
     p.goto(base)
     expect(p.locator('.invitation')).to_have_text('Play April')
     expect(p.locator('#reduce')).to_have_attribute('aria-pressed',str(low).lower())
-    for start,n in [(52,21),(92,27),(131,28),(169,26)]:
+    for start,n in [(52,21),(92,27),(131,28),(169,25)]:
         month=p.locator('[data-sources="'+str(start)+'"]')
-        assert month.locator('section').count()==4
+        assert month.locator('section').count()==(5 if start==169 else 4)
         assert month.locator('details').count()==n
     if not low:
         audit(p,'cover')
@@ -153,23 +156,24 @@ def exercise(browser,low=False):
     state(p,'paused')
     if not low:audit(p,'paused')
     expect(p.locator('#challenge')).to_be_hidden()
-    assert p.locator('#elapsed').inner_text().endswith('/ 3:28')
+    assert p.locator('#elapsed').inner_text().endswith('/ 3:52')
     p.keyboard.press('m')
     expect(p.locator('#sound')).to_have_attribute('aria-label','Enable sound')
     p.keyboard.press('m')
     for time,phrase in [(130,'77.1%'),(135,'about 100'),(143.6,'tea bag'),(151,'your phone'),
-                        (159.5,'55 games'),(167,'0.51%'),(170,'60-year-old'),(178.7,'divides another'),
-                        (180,'Kimi K2.5'),(181.4,'up to 300'),(188,'271 security flaws'),
-                        (198,'April 2025'),(206,'four pros')]:
+                        (159.5,'55 games'),(167,'0.51%'),(170,'27-year-old'),(176,'Opus 4.6'),(181,'181 times'),
+                        (187,'Project Glasswing'),(194,'60-year-old'),(202.7,'divides another'),
+                        (204,'Kimi K2.5'),(205.4,'up to 300'),(212,'271 security flaws'),
+                        (222,'April 2025'),(230,'four pros')]:
         seek(p,time)
         cue=p.locator('#screen').get_attribute('aria-label')
         assert phrase in cue,cue
         expect(p.locator('#caption')).to_have_text(cue)
-    for t in [167.56,169.47,170.58,172.94,177.45,178.47,181.23,184.95,186.45,189.76,193.54,194.14,198.67,200.33,201,203.32,205.6]:
+    for t in [167.56,169.47,170.58,172.94,177.45,178.47,181.23,184.95,186.45,189.76,193.54,194.14,198.67,200.33,201,203.32,205.6,206.7,208,210.45,213.76,217.54,218.14,222.67,224.33,225,227.32,229.6]:
         compare_seek(p,t)
     p.locator('#position').focus()
     p.keyboard.press('ArrowRight')
-    assert abs(read(p)-206.6)<.03
+    assert abs(read(p)-230.6)<.03
     p.set_viewport_size(dict(width=320,height=568))
     p.keyboard.press('s')
     expect(p.locator('#month')).to_have_value('169')
@@ -180,13 +184,13 @@ def exercise(browser,low=False):
         report.locator('summary').click()
         expect(report.locator('p').first).to_be_visible()
         assert p.locator('#reader').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
-    for at,story in [('0','openingSource'),('52','story-s3'),('92','story-m17'),('131','story-m25'),('169','story-w29')]:
+    for at,story in [('0','openingSource'),('52','story-s3'),('92','story-m17'),('131','story-m25'),('169','story-w25')]:
         p.locator('#month').select_option(at)
         expect(p.locator('#'+story)).to_be_visible()
     p.locator('#story-w29 button').click()
     state(p,'playing')
     p.wait_for_timeout(175)
-    assert 187<=read(p)<188.8
+    assert 211<=read(p)<212.8
     p.keyboard.press('s')
     state(p,'paused')
     p.keyboard.press('Escape')
@@ -207,9 +211,9 @@ def exercise(browser,low=False):
     assert read(p)<1.6
     p.keyboard.press('k')
     p.goto('about:blank')
-    p.goto(base+'#t=180.24')
+    p.goto(base+'#t=204.24')
     state(p,'paused')
-    assert read(p)==180.24
+    assert read(p)==204.24
     assert 'Kimi K2.5' in p.locator('#screen').get_attribute('aria-label')
     assert '300' not in p.locator('#screen').get_attribute('aria-label')
     if not low:frames(p)

@@ -1,8 +1,9 @@
 import {type C,type Point,ease,mix,spot,tint,sheet,type,paint,pulse,oval} from '../overture/paint.ts'
 import {sat,rand} from '../stage/math.ts'
 import {lens,shot,plate,type Frame} from '../march/camera.ts'
-import {drawHarbor,harborCamera} from '../march/harbor.ts'
-import {scripted} from '../march/route.ts'
+import {glassCamera,scene} from './glass.ts'
+import {deskEnd} from './glassMotion.ts'
+import {type Specimen} from './specimen.ts'
 import {pencilAt,strokes,point,factors} from './nib.ts'
 import {drawFlight} from './flight.ts'
 
@@ -99,10 +100,8 @@ function connect(c:C,t:number){
   }
 }
 
-type Playset={board:HTMLImageElement,plaster:HTMLImageElement}
-
-// Both drawings move with the camera. Put the join in the bare wood
-// under the board, beyond the shadow of its lower brass corner.
+// Extend the night workshop into the paper's warm wood grain as the
+// camera tilts down from the key. Only sample beyond the last prop.
 function grain(c:C,f:Frame,wood:HTMLImageElement){
   const wide=f.w/f.h>=1.12
   const base=wide?Math.max(891,540*f.w/f.h):Math.max(521,834*f.w/f.h)
@@ -110,12 +109,10 @@ function grain(c:C,f:Frame,wood:HTMLImageElement){
   const width=Math.max(base*1.035,extent*1.78)
   c.drawImage(wood,663-width*(wide?.68:.5),259-extent*(wide?.466:.629)-.8,width,extent+2)
 }
-function join(w:number,h:number,g:Playset,f:Frame,wood:HTMLImageElement){
-  const before=harborCamera(w,h,scripted(11))
-  const bottom=Math.min(h,Math.ceil((558-before.top)*w/before.width))
-  const span=Math.ceil(h*.16)
-  const shift=Math.max(bottom+span,Math.ceil(h*.94))
-  const n=shift-bottom
+function join(w:number,h:number,room:HTMLImageElement,f:Frame,wood:HTMLImageElement){
+  const before=glassCamera(w,h,deskEnd)
+  const bottom=h
+  const n=Math.ceil(h*.168),shift=h+n
   const band=sheet(w,n+2)
   // Mirror the top of the new desk so the grain is continuous at y=0.
   band.save();band.translate(0,n+1);band.scale(1,-1)
@@ -124,34 +121,34 @@ function join(w:number,h:number,g:Playset,f:Frame,wood:HTMLImageElement){
   band.fillStyle=tint(band,0,1,0,n,'#0000','#0002','#000a','#000e','#000')
   band.fillRect(0,0,w,n+2)
   // Sample the previous tabletop right at the join. Extend just this row
-  // into the strip so neither the windmill nor its box is ever mirrored.
+  // into the strip, below the key and its shadow.
   const row=sheet(w,2)
   row.translate(0,1-bottom);lens(row,before)
-  plate(row,g.board,before)
+  plate(row,room,before,41,517)
   band.globalCompositeOperation='destination-over'
   band.drawImage(row.canvas,0,0,w,n+2)
   return {w,h,bottom,shift,band:band.canvas}
 }
 
-function travel(c:C,w:number,h:number,t:number,k:number,g:Playset,wood:HTMLImageElement,p:Proof,f:Frame){
-  if(p.edge?.w!==w||p.edge.h!==h)p.edge=join(w,h,g,f,wood)
+function travel(c:C,w:number,h:number,t:number,k:number,room:HTMLImageElement,s:Specimen,wood:HTMLImageElement,p:Proof,f:Frame){
+  if(p.edge?.w!==w||p.edge.h!==h)p.edge=join(w,h,room,f,wood)
   const {bottom,shift,band}=p.edge,y=-shift*k
   c.save()
   c.translate(0,y)
-  if(y> -bottom-1)drawHarbor(c,w,h,t+11,false,g.plaster,g.board)
-  c.drawImage(band,0,bottom-1)
+  if(y> -bottom-1)scene(c,w,h,t+deskEnd,room,s)
+  if(y<0)c.drawImage(band,0,bottom-1)
   c.restore()
   return y+shift
 }
 
-export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,wood:HTMLImageElement,sky:HTMLImageElement,g:Playset){
+export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,wood:HTMLImageElement,sky:HTMLImageElement,room:HTMLImageElement,s:Specimen){
   const t=low?(age<4.28?4.2:7.82):age
   const a=w/h,small=a<1.12
   const zoom=ease(1.25,8.21,t),settle=ease(0,1.006,t)
   const hole=ease(8.61,9.995,t)
   const width=(small?Math.max(521,a*834):Math.max(891,a*540))/(1+.077*zoom)
   const frame=shot(w,h,663,259,width,small?.5:.68,small?.629:.466)
-  const rise=settle<1?travel(c,w,h,t,settle,g,wood,p,frame):0
+  const rise=settle<1?travel(c,w,h,t,settle,room,s,wood,p,frame):0
   if(rise>=h)return
   c.save()
   c.translate(0,rise)

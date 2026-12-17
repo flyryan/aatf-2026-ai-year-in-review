@@ -42,6 +42,7 @@ const primary={
   m18:'Nano Banana 2 release',w16:'OpenAI’s funding announcement',government:'OpenAI’s Pentagon agreement'
 }
 const extras={
+  w25:'Each light on the butterfly represents one successful attempt. Multiple attempts could involve the same bug. Anthropic used a lab setup without Firefox’s sandbox and some other protections. Mozilla had already fixed those bugs in Firefox 148.',
   primitive:'Skunky’s example shows how to choose the numbers. Both 6 and 10 divide by 2, both 6 and 15 by 3, and both 10 and 15 by 5. None divides another. Adding 30 would break the rule because all three divide 30.',
   m35:'Each paper plane stands for one agent. The flight shows the maximum number Kimi could run at once. The number it used depended on the task.',
   w29:'Each check mark on Skunky’s printout stands for one fix. The counter shows the total for Firefox 150. Mozilla did not say how long it took to find all 271.',
@@ -117,9 +118,10 @@ if(february){
   if(!opening)throw Error('Missing opening notes')
   const all=[opening,jan,feb],starts=[0,52,92,131,169]
   if(march)all.push(chapter(3,131,169))
-  if(april)all.push(chapter(4,169,208))
+  const aprilEnd=169+(april?JSON.parse(readFileSync('research/outline/04.json','utf8')).seconds:0)
+  if(april)all.push(chapter(4,169,aprilEnd))
   const active=all.length-1,slug=months[active].toLowerCase()
-  const time=april?208:march?169:131
+  const time=april?aprilEnd:march?169:131
   const menu='<label for="month" class="sr">Browse sources by chapter</label><select id="month">'+
      all.map((_,i)=>'<option value="'+starts[i]+'">'+(months[i]||'Opening')+'</option>').join('')+'</select>'
   const sections=all.map((notes,i)=>'<div data-sources="'+starts[i]+'" hidden>\n'+notes+'\n</div>')

@@ -64,7 +64,7 @@ test('a seek to a wave boundary never paints the next digit at subpixel height',
     fillText(text){if(this.font.startsWith('900')&&text.length===1)digits.push(text)}
   }
   for(const [local,expected] of [[2.4,'1'],[3.7,'2'],[5,'3']]){
-    for(const offset of [0,179]){
+    for(const offset of [0,179,203]){
       digits.length=0
       flightLabel(c,28,350,false,(local+offset)-offset,false)
       assert.deepEqual(digits,[expected])

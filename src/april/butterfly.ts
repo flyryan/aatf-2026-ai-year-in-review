@@ -1,0 +1,138 @@
+import {type C,spot,paint,oval,ease,mix,pulse,windowed} from '../overture/paint.ts'
+import {key} from './brass.ts'
+import {opus,keyContact,type Flight,lit,total} from './glassMotion.ts'
+import {type Specimen,type Wing,plate} from './specimen.ts'
+
+function lights(c:C,s:Specimen,w:Wing,t:number){
+  c.save();c.globalCompositeOperation='lighter'
+  if(!w.hind&&t>=opus[0]&&t<11.47){
+    const first=w.sign===-1
+    const age=t-opus[Number(!first)]
+    if(age>=-1e-6){
+      const u=first?224:756,v=first?199:238
+      const shimmer=pulse(age,.055,.13)
+      c.globalAlpha*=1-ease(11.04,11.44,t)
+      const radius=47+35*shimmer
+      c.drawImage(s.flare,u-radius,v-radius,2*radius,2*radius)
+      spot(c,u,v,radius*1.72,radius*1.38,'#ffde6970','#ffa84b17','#ffdb5800')
+    }
+  }
+  if(t>=11.5&&t<20.86){
+    const a=c.globalAlpha*(1-ease(16.35,20.86,t))
+    for(const [j,p] of w.pins.entries()){
+      const age=t-p.at
+      if(age< -1e-8)break
+      const flash=age<.6?Math.exp(-6.2*age):0
+      const shimmer=.5+.5*Math.sin(7*t+1.627*j)
+      const r=17+5*shimmer+20*flash
+      c.globalAlpha=a*(.67+.22*shimmer+.11*flash)
+      c.drawImage(flash>.28||j%8===2?s.flare:s.dot,p.x-r,p.y-r,2*r,2*r)
+    }
+  }
+  c.restore()
+}
+
+// The shafts, lights and their shadows use the same three-dimensional
+// basis. Project the hinge first, then the forewing or hindwing around it.
+function panel(c:C,w:Wing,s:Specimen,f:Flight,t:number,shadow:boolean){
+  const {sign,hind}=w
+  const {along:A,axis:B,normal:N}=f.plane(sign,hind)
+  const hinge=30*sign
+  const j=hind?14:-11
+  c.save()
+  c.translate(f.base[0]*hinge+B[0]*j,f.base[1]*hinge+B[1]*j)
+  c.transform(A[0],A[1],B[0],B[1],0,0)
+  c.translate(-500-hinge,-373-j)
+  if(shadow)c.drawImage(w.gloss,w.x,w.y,w.w,w.h)
+  else{
+    const facing=Math.abs(-.45*N[0]-.38*N[1]+.81*N[2])
+    const shine=(.027+.125*facing**14)*(.98-.92*f.display)
+    const dim=windowed(t,6.01,7.96,12.31,14.48)
+    c.save();c.globalAlpha*=1-.43*dim;plate(c,w,shine);c.restore()
+    lights(c,s,w,t)
+  }
+  c.restore()
+}
+
+function legs(c:C,f:Flight,t:number,sign:number){
+  const rest=1-f.hover
+  for(const i of [-1,0,1]){
+    const rootX=f.base[0]*sign*18+f.axis[0]*i*22,rootY=f.base[1]*sign*18+f.axis[1]*i*22
+    const dx=-27*i+sign*(28+27*rest)
+    const bend=rest*16+.68*Math.sin(t*9+i)
+    const foot=102+13*i+sign*8+4*pulse(t,keyContact,.06)
+    const shin=new Path2D()
+    shin.moveTo(rootX,rootY)
+    shin.lineTo(rootX+dx*.96,23+5*i-bend)
+    shin.lineTo(rootX+dx*.85,mix(64+i*14,foot*.66,rest))
+    shin.lineTo(rootX+dx*1.31,mix(77+i*15,foot,rest))
+    shin.lineTo(rootX+dx*1.31+8*sign,mix(81+i*15,foot,rest))
+    paint(c,shin,null,5.2,'#221622');paint(c,shin,null,2.3,'#b87835')
+    oval(c,rootX+dx*.96,23+5*i-bend,3.8,3.8,'#f7cc7c',0,1.8,'#301921')
+  }
+}
+
+export function butterfly(c:C,s:Specimen,f:Flight,t:number){
+  const order=s.wings.slice().sort((a,b)=>{
+    const z=(w:Wing)=>f.plane(w.sign,w.hind).depth+Number(!w.hind)*.023
+    return z(a)-z(b)
+  })
+  const strength=lit(t)/total*(1-ease(16,20,t))
+  const height=ease(438,267,f.y)
+  const groundY=471-16*height,x=f.x-12+height*13
+  c.save()
+  c.translate(x,groundY)
+  spot(c,0,0,75+height*189,19+height*29,'#170d14c7','#230e0d72','#19080a00')
+  c.save()
+  c.globalCompositeOperation='multiply'
+  c.globalAlpha*=.57-.37*height
+  c.transform(f.size*.935,f.size*.085,-f.size*.34,f.size*.197,0,3)
+  for(const w of order)panel(c,w,s,f,t,true)
+  c.restore()
+  c.save();c.globalCompositeOperation='screen'
+  spot(c,-7,0,152+161*height,17+41*height,'#ffca7959','#ffd27600')
+  c.globalAlpha*=.033+.014*strength
+  c.transform(f.size,.012,-f.size*.16,f.size*.172,0,4)
+  for(const w of order){
+    panel(c,w,s,f,t,true)
+    if(strength>0){
+      c.save()
+      const {along:A,axis:B}=f.plane(w.sign,w.hind)
+      c.transform(A[0],A[1],B[0],B[1],0,0)
+      c.globalAlpha=.12*strength
+      for(const pin of w.pins){
+        if(pin.at>t)break
+        c.drawImage(s.dot,pin.x-546,pin.y-450,92,154)
+      }
+      c.restore()
+    }
+  }
+  c.restore()
+  c.restore()
+  key(c,t,s.flare)
+  c.save();c.translate(f.x,f.y);c.scale(f.size,f.size)
+  c.save();c.globalCompositeOperation='screen'
+  c.globalAlpha*=.32+.61*strength+.37*pulse(t,1.85,.36)
+  spot(c,1,-28,485,345,'#ffcc7499','#ffcd8040','#f6c77400')
+  c.restore()
+  legs(c,f,t,-1);legs(c,f,t,1)
+  const body=()=>{
+    c.save()
+    // A round fuselage keeps its width even when the wings turn edge-on.
+    const [ax,ay]=f.axis,d=Math.hypot(ax,ay)
+    c.transform(ay/d,-ax/d,ax,ay,0,0)
+    c.translate(-500,-373)
+    plate(c,s.body)
+    c.restore()
+  }
+  const near=(w:Wing)=>f.plane(w.sign,w.hind).depth>.72
+  for(const w of order)if(!near(w))panel(c,w,s,f,t,false)
+  body()
+  for(const w of order)if(near(w))panel(c,w,s,f,t,false)
+  const pin=pulse(t,1.826,.319)+.69*pulse(t,14.23,.334)+.81*pulse(t,keyContact,.25)
+  if(pin>.002){
+    c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=pin
+    c.drawImage(s.flare,-91,-92,182,182);c.restore()
+  }
+  c.restore()
+}
