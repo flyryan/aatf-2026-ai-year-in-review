@@ -1,13 +1,14 @@
 import {type C,type Paints,ease,spot,pulse,keys,windowed,oval,paint} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {lens,plate} from '../march/camera.ts'
+import {lens} from '../march/camera.ts'
+import {type Bench,workshop} from './bench.ts'
 import {blink,type Pose} from '../february/desk.ts'
 import {editor,editorHead,stampHand} from './stamp.ts'
 import {pressPose,pressCamera,contact} from './pressPose.ts'
 import {machine,roll,machineX} from './roll.ts'
 
 export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
-  room:HTMLImageElement,printer:HTMLImageElement,emblem:HTMLImageElement){
+  room:HTMLImageElement,bench:Bench,printer:HTMLImageElement,emblem:HTMLImageElement){
   const t=low?(age<6.6?3.3:9.79):age
   const gaze=ease(.84,2.29,t),count=ease(1,6.15,t)
   const arm=pressPose(t)
@@ -16,7 +17,7 @@ export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
   const glance=windowed(t,6.03,6.57,9.03,9.72)
   const cam=pressCamera(w,h,t,low)
   c.save();lens(c,cam)
-  plate(c,room,cam,54,515)
+  workshop(c,cam,room,bench)
   const pose:Pick<Pose,'tail'|'angle'|'gaze'>={
     angle:-.083-.076*watch+.1*nod+.074*lean-.045*settle+.034*Math.sin(t*2.1),
     tail:.017+.103*Math.sin(t*1.88)+.16*nod+.23*windowed(t,6.65,8.03,8.47,9.94)-.064*pulse(t,contact+.23,.27),

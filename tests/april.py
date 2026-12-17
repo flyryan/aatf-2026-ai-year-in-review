@@ -79,6 +79,27 @@ def frames(p):
         print('camera and motion',w,h,data,flush=True)
         assert max(data['seams'])<.03 and data['still']<.1 and data['repeat']<.1,data
 
+    # Sample the same two edges before and during the push. In landscape
+    # the wall must stay dark until the diagonal meets the wood. On a
+    # phone the golden lip should be followed by the dark face of the slab.
+    for w,h,t,points in [
+        (1600,600,214.2,[(396,507),(437,501),(459,498),(595,477),(666,466)]),
+        (1600,600,218.8,[(149,513),(198,506),(225,501),(389,476),(474,463)]),
+        (390,844,214.2,[(98,675),(157,661),(217,646),(278,631),(350,614)]),
+        (390,844,218.8,[(64,707),(130,691),(197,675),(265,658),(345,639)]),
+    ]:
+        contrasts=p.evaluate("""([w,h,t,points])=>{
+          capture(t,w,h)
+          const c=document.querySelector('#screen').getContext('2d')
+          return points.map(([x,y])=>{
+            const pixels=c.getImageData(x-1,y-12,3,19).data
+            const red=i=>(pixels[i*12]+pixels[i*12+4]+pixels[i*12+8])/3
+            if(w>h)return red(17)-Math.max(red(0),red(3),red(6))
+            return Math.max(red(9),red(10),red(11))-Math.min(red(12),red(13),red(14))
+          })
+        }""",[w,h,t,points])
+        assert min(contrasts)>(11 if w>h else 40),('workbench edge',w,t,contrasts)
+
 def game(p,low):
     expect(p.locator('#challenge')).to_be_visible()
     if not low:

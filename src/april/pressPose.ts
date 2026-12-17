@@ -11,11 +11,12 @@ export const compression=(t:number)=>1.83*windowed(t,contact,contact+.041,contac
 export function pressCamera(w:number,h:number,t:number,low:boolean){
   const a=w/h,mobile=a<1.12,count=ease(1,6.15,t)
   const width=(mobile?Math.max(680,a*854):Math.max(1014,585*a))/(1+.066*count)
-  const full=shot(w,h,670+4*count,305,width,mobile?.5:.657,mobile?tallY(a):.526)
-  full.left=Math.max(1015-width,Math.min(full.left,1032-width))
+  // Hold the right edge of the room in frame. All extra width opens
+  // onto the wall and the long side of the workbench, behind the words.
+  const full=shot(w,h,1000,305,width,1,mobile?tallY(a):.526)
   if(low)return full
-  const close=shot(w,h,720,324,mobile?Math.max(594,a*665):Math.max(861,473*a),mobile?.5:.675,mobile?.613:.51)
-  return dolly(full,close,692,437,windowed(t,4.95,7.65,8.58,9.97))
+  const close=shot(w,h,1000,324,mobile?Math.max(594,a*665):Math.max(861,473*a),1,mobile?.613:.51)
+  return dolly(full,close,1000,437,windowed(t,4.95,7.65,8.58,9.97))
 }
 
 // Skunky pivots around the waist, below the edge of the desk. The hand

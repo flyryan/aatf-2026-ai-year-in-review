@@ -8,6 +8,7 @@ import {april as cut} from './timing.ts'
 import {drawProof,prepareProof} from './proof.ts'
 import {drawFlight} from './flight.ts'
 import {drawPress} from './press.ts'
+import {prepareBench,type Bench} from './bench.ts'
 import {drawRally} from './rally.ts'
 import {drawScore} from './scorecard.ts'
 import {caption} from './captions.ts'
@@ -20,6 +21,7 @@ export class April{
   private c:C
   private glass:ReturnType<typeof prepareSpecimen>
   private proof:ReturnType<typeof prepareProof>
+  private bench:Bench
   static async load(canvas:HTMLCanvasElement){
     const plates={} as Plates
     const [earlier]=await Promise.all([March.load(canvas),...names.map(async name=>{
@@ -34,6 +36,7 @@ export class April{
     this.c=canvas.getContext('2d',{alpha:false})!
     this.glass=prepareSpecimen(plates.specimen)
     this.proof=prepareProof(plates.quill,plates.stock)
+    this.bench=prepareBench(plates.walnut,plates.office)
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
   prepare(){this.earlier.prepare()}
@@ -46,7 +49,7 @@ export class April{
     if(t<cut.proof)drawGlass(c,w,h,t-start,low,im.nocturne,this.glass,this.playset)
     else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.walnut,im.sky,im.nocturne,this.glass)
     else if(t<cut.press)drawFlight(c,w,h,t-cut.flight,low,im.sky)
-    else if(t<cut.rally)drawPress(c,w,h,t-cut.press,low,this.earlier.character,im.office,im.printer,im.specimen)
+    else if(t<cut.rally)drawPress(c,w,h,t-cut.press,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
     else if(t<cut.card)drawRally(c,w,h,t-cut.rally,low,w/h<1.71?im.arena:im.hall,im.bat,im.catch)
     else drawScore(c,w,h,t-cut.rally,low,im.walnut,im.stock,im.catch)
     falloff(c,w,h)
