@@ -96,9 +96,8 @@ function trails(c:C,t:number,a:Art){
 }
 export function hall(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   const t=low?6.6:age,small=w/h<1.12
-  const size=(small?Math.max(685,786*w/h):Math.max(1050,w/h*546))/(1+.122*ease(0,9.41,t))
+  const size=(small?Math.max(562,764*w/h):Math.max(1050,w/h*546))/(1+.122*ease(0,9.41,t))
   const f=shot(w,h,506,306,size,small?.5:.64,small?.579:.516)
-  const y0=f.top,dh=size*h/w
   c.save()
   c.fillStyle='#071625';c.fillRect(0,0,w,h)
   lens(c,f)
@@ -134,8 +133,9 @@ export function hall(c:C,w:number,h:number,age:number,low:boolean,a:Art){
     }
   }
   c.restore()
-  if(y0<0){c.fillStyle=tint(c,0,0,0,163,'#071625','#07162500');c.fillRect(0,-1,1001,165)}
-  if(y0+dh>562){c.fillStyle=tint(c,0,470,0,562,'#07162500','#071625');c.fillRect(0,470,1001,94)}
+  // Anchor the falloff to the room, including when an edge leaves frame.
+  c.fillStyle=tint(c,0,0,0,127,'#071625','#07162500');c.fillRect(0,-1,1001,129)
+  c.fillStyle=tint(c,0,482,0,562,'#07162500','#071625');c.fillRect(0,482,1001,82)
   for(const x of [0,1000]){
     c.fillStyle=tint(c,x,0,x===0?119:908,0,'#071625','#07162500')
     c.fillRect(x?908:-1,0,121,565)

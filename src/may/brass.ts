@@ -1,10 +1,9 @@
 import {type C,type Point,ease,paint,oval,mix,tint,pulse,spot,type} from '../overture/paint.ts'
 import type {Art} from './art.ts'
-import {edges,pins,unitPairs,tiltAt} from './pins.ts'
+import {edges,pins,unitPairs,tiltAt,spacing} from './pins.ts'
 import {linkAt} from './timing.ts'
 
 const outline='#432317'
-export const spacing=104
 export function joint(c:C,x:number,y:number,r:number,lit=0){
   c.save();c.translate(x,y);c.scale(r,r)
   const ring=tint(c,-.7,-.9,.5,.9,'#f6cb81','#fff1b1','#d79243','#9e5522','#bd7739')

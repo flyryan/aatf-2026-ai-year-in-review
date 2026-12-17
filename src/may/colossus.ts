@@ -70,7 +70,7 @@ export function colossus(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   // Extend the light falloff into letterbox-width and tall fields of view.
   c.fillStyle=tint(c,0,0,0,132,'#091a28','#091a2800');c.fillRect(-.1,-.5,1001,133)
   c.fillStyle=tint(c,0,470,0,562,'#091a2800','#091a28');c.fillRect(-.1,470,1001,94)
-  if(f.left<0){
+  if(f.left<143){
     const edge=Math.max(143,-f.left*.55)
     c.fillStyle=tint(c,0,0,edge,0,'#091a28','#091a2800');c.fillRect(-1,-1,edge+1,565)
   }
@@ -99,9 +99,7 @@ export function funding(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   paint(c,'M-6 -58H235V79H-6Z',null,1.1,n)
   type(c,'Colossus 1',114,101,16,n,'italic Georgia','center')
   paint(c,'M-230 112H232 M-230 160H232',null,1.23,n)
-  for(let i=0;i<6;i++){
-    for(let j=0;j<2;j++)c.fillStyle='#38241aba',c.fillRect(-229+103*j,77+5*i,83+12*rand(i+2*j),1.65)
-  }
+  type(c,'VALUATION',-229,101,16,n,'600 Jet')
   type(c,'FEB',-229,144,18,n,'600 Jet')
   type(c,'$380B',-181,145,27,n,'bold Georgia')
   type(c,'MAY',61,144,18,n,'600 Jet')

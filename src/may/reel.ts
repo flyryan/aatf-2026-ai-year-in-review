@@ -62,8 +62,8 @@ export class May{
     this.onBoard=show?t:0
     this.low=low
     if(!active)return
-    this.manual??=low?(t<48.05?0:30):tiltAt(t)
-    const angle=Math.round(this.manual*10)/10
+    this.manual??=low?(t<48.05?0:30):Math.round(tiltAt(t)*10)/10
+    const angle=this.manual
     slider.value=String(angle)
     const pairs=this.manual===30?9:7
     slider.setAttribute('aria-valuetext',angle+' degrees, '+pairs+' pairs one unit apart')

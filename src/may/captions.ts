@@ -1,4 +1,4 @@
-import {type C,ease,type,tint} from '../overture/paint.ts'
+import {type C,ease,mix,type,tint,windowed} from '../overture/paint.ts'
 import {cues as before} from '../april/captions.ts'
 import {news,descriptions} from './copy.ts'
 import {may} from './timing.ts'
@@ -6,7 +6,7 @@ import {may} from './timing.ts'
 export const cues:[number,string][]=[...before,...descriptions]
 const cream='#fff7e3',gold='#ffd17a',ink='#081929'
 
-export function caption(c:C,w:number,h:number,t:number,low:boolean,pairs?:number){
+export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number){
   const i=news.findLastIndex(n=>n.at<=t)
   if(i<0)return
   const {at,day,lines,follow}=news[i],next=news[i+1]?.at??100
@@ -23,18 +23,21 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,pairs?:number
   }else{
     c.save()
     c.scale(w*.704,edge)
-    const ledger=at===may.ledger
+    const ledger=low?Number(at===may.ledger):windowed(t,8.36,10.36,18.29,19.71)
+    const blue=(a:number,b:number)=>'rgba(8,25,41,'+mix(a,b,ledger)/255+')'
     const shade=c.createRadialGradient(.16,.206,.193,.19,.232,.705)
-    shade.addColorStop(0,ink+'ff');shade.addColorStop(.42,ink+(ledger?'fa':'e4'))
-    shade.addColorStop(.69,ink+(ledger?'b4':'61'));shade.addColorStop(1,ink+'00')
+    shade.addColorStop(0,ink);shade.addColorStop(.42,blue(228,250))
+    shade.addColorStop(.69,blue(97,180));shade.addColorStop(1,ink+'00')
     c.fillStyle=shade;c.fillRect(0,0,1,1.05)
     c.restore()
   }
   c.translate(x,y)
-  if(!low)c.globalAlpha*=ease(at+(at===may.paper?1:.03),at+(at===may.paper?1.49:.46),t)*(1-ease(next-.42,next-.015,t))
+  if(!low&&angle===undefined)c.globalAlpha*=ease(at+(at===may.paper?1:.03),at+(at===may.paper?1.49:.46),t)*(1-ease(next-.42,next-.015,t))
   type(c,day,0,0,size*(portrait?.665:.615),gold,'600 Jet','left',area)
   let top=.29*size
-  const main=pairs===undefined?lines:['Each brass rod spans','one unit. Tilt the pins','to find more pairs.']
+  const main=angle===undefined?lines:angle===30
+    ?['At 30°, two diagonals','measure one unit too.','That makes nine pairs.']
+    :['Each brass rod spans','one unit. Tilt the pins','to find more pairs.']
   for(const line of main){
     const accent=typeof line!=='string'
     const f=accent?line[1]*size:size

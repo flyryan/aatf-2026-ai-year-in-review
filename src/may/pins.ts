@@ -20,3 +20,19 @@ export function unitPairs(points:Point[]){
   }
   return count
 }
+
+export const spacing=104,mx=589,my=477,slant=.318,yaw=.273
+// Registration measured on the two paw cels, in half-size pixels.
+// The pose follows the tips, first about the left socket and then
+// about both. Neither foot of the compass ever slips on the mat.
+export function placement(t:number){
+  const approach=ease(38.12,40.36,t),lift=ease(41.89,43.51,t)
+  const u=Math.cos(yaw),v=Math.sin(yaw)
+  const span=spacing*Math.hypot(u,slant*v)
+  const angle=Math.atan2(slant*v,u)-.226*(1-ease(40.36,41.38,t))+.079*lift
+  const leftX=mx+spacing*(-u+v*.5)-31*(1-approach)-17*lift
+  const leftY=my+slant*spacing*(-v-u*.5)-1-55*(1-approach)-89*lift
+  const x=leftX+Math.cos(angle)*span/2+135*Math.sin(angle)
+  const y=leftY+Math.sin(angle)*span/2-135*Math.cos(angle)
+  return {x,y,angle,span,leftX,leftY}
+}

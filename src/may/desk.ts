@@ -1,5 +1,5 @@
 import {type C,ease,mix,oval,paint,pulse,spot,tint,type,TAU} from '../overture/paint.ts'
-import {shot,lens,dolly,type Frame} from '../march/camera.ts'
+import {shot,lens,plate,dolly,type Frame} from '../march/camera.ts'
 import {clock,journal} from '../april/journal.ts'
 import {scorecard} from '../april/cards.ts'
 import type {Art} from './art.ts'
@@ -43,10 +43,10 @@ export function paper(c:C,stock:HTMLImageElement,x:number,y:number,w:number,h:nu
   c.restore()
 }
 
-function article(c:C,a:Art,t:number){
+function article(c:C,a:Art,t:number,entry:number){
   const slide=ease(.21,1.39,t)
   const shift=1-slide
-  c.save();c.translate(-101+shift*370,273+shift*391)
+  c.save();c.translate(-101+shift*370,273+shift*entry)
   c.rotate(-.075-.16*shift)
   const curl=pulse(t,.83,.33)
   for(const [j,rot] of [.095,-.061,.027,0].entries()){
@@ -134,15 +134,22 @@ export function documents(c:C,w:number,h:number,time:number,low:boolean,a:Art){
   const f2=shot(w,h,-1154,253,wide/(1+.077*ease(10.41,18.91,t)),u,v)
   const f=dolly(dolly(end,f1,0,256,pan),f2,-491,263,left)
   c.save();lens(c,f)
-  worktop(c,a.walnut,f)
+  // Pick up April's last exposure exactly, including the extensions above
+  // and below the scorecard. Track the same grain as the camera pans.
+  if(pan<1)plate(c,a.walnut,f,36,525)
+  if(pan>0){
+    c.save();c.globalAlpha=pan;worktop(c,a.walnut,f);c.restore()
+  }
   if(f.left+f.width>282){
     clock(c,11+t)
     journal(c,11+t,a.stock)
     scorecard(c,a.stock,11+t)
   }
-  if(f.left<302)article(c,a,t)
+  // The first sheet starts below the lens at every aspect ratio. Its
+  // upper corner can be visible before the camera passes the scorecard.
+  if(left<1||f.left+f.width>-409)article(c,a,t,end.top+end.width*h/w+35)
   if(f.left< -810)ledger(c,a,t-9)
   c.save();c.globalCompositeOperation='screen'
-  spot(c,mix(mix(892,12,pan),-778,left),40,388,391,'#ffc17324','#ffd66600')
+  spot(c,mix(mix(892,12,pan),-778,left),mix(29,40,pan),mix(377,388,pan),mix(331,391,pan),'#ffc17324','#ffd66600')
   c.restore();c.restore()
 }
