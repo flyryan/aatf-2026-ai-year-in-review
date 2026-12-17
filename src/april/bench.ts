@@ -3,7 +3,7 @@ import {type Frame} from '../march/camera.ts'
 
 // The rear of the bench and the rail on the wall have different
 // vanishing points. Continue each along its own painted line.
-const backEdge=(x:number)=>465-.155*x
+export const backEdge=(x:number)=>465-.155*x
 const shadow='#0b1924'
 function leftWall(room:HTMLImageElement){
   const c=sheet(1080,960)
@@ -62,6 +62,57 @@ export function prepareBench(wood:HTMLImageElement,room:HTMLImageElement){
 }
 
 export type Bench=ReturnType<typeof prepareBench>
+
+// The night camera looks along the tabletop and then down at the
+// paper. Extend the painted room at both sides and feather only the
+// bare wood into the grain that continues under the page.
+export function prepareNight(wood:HTMLImageElement,room:HTMLImageElement){
+  const c=sheet(3000,1575)
+  c.scale(1.5,1.5);c.translate(720,410)
+  c.drawImage(leftWall(room),-720,0,721,640)
+  c.save()
+  c.transform(-1,-.385,0,1,2000,385)
+  c.drawImage(room,0,0,1000,562.5)
+  c.restore()
+  c.drawImage(room,0,0,1000,562.5)
+  c.fillStyle=tint(c,999,0,1176,0,'#0b192400','#101725df',shadow)
+  c.fillRect(999,0,281,650)
+  c.save()
+  c.transform(1,.047,0,1,0,-25)
+  c.drawImage(wood,-720,-479,2000,479)
+  c.fillStyle=tint(c,0,-287,0,0,shadow,'#0b1b2afa','#0c1929d9','#251a16ae')
+  c.fillRect(-720,-479,2000,479)
+  paint(c,'M-720 -24H1280V4H-720Z',tint(c,0,-24,0,4,'#17191a','#392823','#151219'),1.5)
+  paint(c,'M-720 -18H1280 M-720 -1H1280',null,1.4,'#86604457')
+  c.restore()
+  c.globalCompositeOperation='destination-in'
+  for(const [x,width,slope,from,to] of [[-720,720,-.155,470,536],[0,1280,-.047,478,536]]){
+    c.save()
+    c.beginPath();c.rect(x,-410,width,1050);c.clip()
+    c.transform(1,slope,0,1,0,0)
+    c.fillStyle=tint(c,0,from,0,to,'#fff','#fffc','#fff5','#fff0')
+    c.fillRect(x,-490,width,1240)
+    c.restore()
+  }
+  return {wall:c.canvas,wood,ground:sheet(1,1)}
+}
+export type Night=ReturnType<typeof prepareNight>
+
+export function moonlight(c:C,f:Frame,set:Night){
+  c.fillStyle=shadow
+  c.fillRect(f.left-1,f.top-1,f.width+2,f.width*f.h/f.w+2)
+  c.save()
+  c.transform(1,-.155,0,1,0,465)
+  c.drawImage(set.wood,-864,-25,2230,1476)
+  c.fillStyle=tint(c,0,0,0,567,'#f7c7933c','#7a34100e','#3016071c')
+  c.fillRect(-864,-25,2230,1476)
+  c.restore()
+  c.drawImage(set.wall,-720,-410,2000,1050)
+  if(f.left< -380){
+    c.fillStyle=tint(c,-716,0,-380,0,shadow,'#0b1924b9','#0b192400')
+    c.fillRect(f.left-1,f.top-1,-379-f.left,f.width*f.h/f.w+2)
+  }
+}
 
 export function workshop(c:C,f:Frame,room:HTMLImageElement,bench:Bench){
   const bottom=f.top+f.width*f.h/f.w,x=f.left-1

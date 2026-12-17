@@ -3,9 +3,46 @@ import test from 'node:test'
 import {flight,glassTime,lit,glintTime,total,opus,keyContact} from '../src/april/glassMotion.ts'
 import {glassCamera} from '../src/april/glass.ts'
 import {april} from '../src/april/timing.ts'
+import {panToKey,panToPaper,panEnd,sketchStart} from '../src/april/track.ts'
+import {harborCamera} from '../src/march/harbor.ts'
+import {scripted} from '../src/march/route.ts'
+import {shot} from '../src/march/camera.ts'
 
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0)
 const views=[[320,568],[390,844],[768,1024],[1000,894],[1000,892],[1440,810],[1920,720]]
+
+test('the camera starts on March’s last frame and keeps the board, key and page on one desk',()=>{
+  const match=(a,b)=>{
+    for(const key of ['left','top','width'])assert.ok(Math.abs(a[key]-b[key])<1e-8,key)
+  }
+  for(const [w,h] of views){
+    const start=glassCamera(w,h,0),end=glassCamera(w,h,24)
+    match(panToKey(start,0).board,harborCamera(w,h,scripted(11)))
+    match(panToKey(start,panEnd).camera,start)
+    const tall=w/h<1.12
+    const paper=shot(w,h,663,259,tall?Math.max(521,834*w/h):Math.max(891,540*w/h),tall?.5:.68,tall?.629:.466)
+    match(panToPaper(end,paper,paper,0).camera,end)
+    match(panToPaper(end,paper,paper,sketchStart).paper,paper)
+    let shared=0,last,origin,page
+    for(let i=0;i<90;i++){
+      const {camera,board}=panToKey(start,i/60)
+      const x=(frame,u)=>(u-frame.left)/frame.width
+      const y=(frame,v)=>(v-frame.top)*w/h/frame.width
+      const key=x(camera,608)
+      if(i)assert.ok(last>=key-1e-8&&last-key<.024)
+      last=key
+      if(key<1&&x(board,787)>.02&&y(board,105)<.98&&y(camera,422)>.02)shared++
+      // Express both objects in the same world space at every frame.
+      const root=(a,b)=>({left:a.left-b.left*a.width/b.width,top:a.top-b.top*a.width/b.width,width:a.width/b.width})
+      const q=panToPaper(end,paper,paper,i/60)
+      origin??=root(camera,board)
+      page??=root(q.camera,q.paper)
+      match(root(camera,board),origin)
+      match(root(q.camera,q.paper),page)
+    }
+    assert.ok(shared>=18,'no room to see both the windmill and key at '+w)
+  }
+})
 
 test('the second test starts from zero and every reflection follows the recorded score',()=>{
   assert.deepEqual(opus.map(t=>april.glass+t),[177.60,178.02])

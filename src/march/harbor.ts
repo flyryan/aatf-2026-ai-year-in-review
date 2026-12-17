@@ -65,10 +65,10 @@ export function harborCamera(w:number,h:number,state:Performance):Frame {
   if(f.left+vw>1000)f.left=1000-vw
   return f
 }
-export function modelBoard(c:C,f:Frame,state:Performance,tex:HTMLImageElement,board:HTMLImageElement,showTower=true){
+export function modelBoard(c:C,f:Frame,state:Performance,tex:HTMLImageElement,board:HTMLImageElement,showTower=true,surface=plate){
   const {t,finish}=state
   c.save();lens(c,f)
-  plate(c,board,f)
+  surface(c,board,f)
   swell(c,t,finish)
   const angle=atRest-1.47*(finish-.43*(1-Math.exp(-finish/.43)))
   for(const [x,y,k] of [[526,278,.7],[521,263,.82],[744,203,1.16],[751,187,.76],[862,250,.85],[578,345,.94],[546,339,.76]]){

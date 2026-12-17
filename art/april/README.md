@@ -6,7 +6,7 @@ Open the [standalone player](../../AATF-2026-April.html) and select **Play April
 
 | April time | Film time | Picture and sound |
 | --- | --- | --- |
-| 0:00–0:24 | 2:49–3:13 | A glasswing butterfly rises from a brass key. Two lights appear on its wings for Opus. When Mythos repeats the test, 181 lights sweep across the glass. The wings fold as the butterfly lands on the key. |
+| 0:00–0:24 | 2:49–3:13 | The camera pans from March’s windmill to a butterfly perched on a brass key. It lifts off and turns. Two lights appear on its wings for Opus. When Mythos repeats the test, 181 lights sweep across the glass. The wings fold as the butterfly lands back on the key. |
 | 0:24–0:34 | 3:13–3:23 | The camera moves down the desk to a sheet of paper. Skunky writes 6, 10 and 15. Each pair shares a factor. Each factor adds a pitch to the chord. The triangle opens onto the skyline. |
 | 0:34–0:42 | 3:23–3:31 | January’s hundred paper planes return. Two more groups of a hundred bank in from opposite sides. The date, model version and agent count roll forward as the woodwinds and horn join the strings. |
 | 0:42–0:52 | 3:31–3:41 | Look for the glasswing beside the counter. The press prints one line for each of Mozilla’s 271 fixes. Skunky leans over the sheet, turns his left wrist and brings the stamp down at 0:50.10. |

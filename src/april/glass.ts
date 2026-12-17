@@ -1,12 +1,12 @@
 import {type C,ease,spot,tint,oval,windowed,pulse} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {lens,shot,plate,dolly} from '../march/camera.ts'
-import {drawHarbor} from '../march/harbor.ts'
+import {lens,shot,dolly} from '../march/camera.ts'
+import {moonlight,type Night} from './bench.ts'
+import {type Board,panToKey,passBoard,panEnd,sketchStart} from './track.ts'
 import {type Specimen} from './specimen.ts'
-import {flight,glassTime,lit,total} from './glassMotion.ts'
+import {flight,glassTime,lit,total,deskEnd} from './glassMotion.ts'
 import {butterfly} from './butterfly.ts'
 
-export type Board={board:HTMLImageElement,plaster:HTMLImageElement}
 export function glassCamera(w:number,h:number,t:number){
   const a=w/h,small=a<1.12
   const stand=1-ease(1.48,4.12,t),end=ease(18.27,21.65,t)
@@ -16,15 +16,16 @@ export function glassCamera(w:number,h:number,t:number){
   const detail=shot(w,h,611,401,small?Math.max(373,a*521):Math.max(624,a*331),u,small?.607:.536)
   return end?dolly(main,detail,625,446,end):dolly(main,desk,661,431,stand)
 }
-export function scene(c:C,w:number,h:number,t:number,nocturne:HTMLImageElement,s:Specimen){
-  const f=glassCamera(w,h,t)
+export function scene(c:C,w:number,h:number,t:number,nocturne:Night,s:Specimen,f=glassCamera(w,h,t)){
   const dark=windowed(t,5.95,8.11,14.31,18.13)
   const swell=lit(t)/total*(1-ease(15.41,19.83,t))
   c.save();lens(c,f)
-  plate(c,nocturne,f,41,517)
+  moonlight(c,f,nocturne)
   const limit=f.width*h/w
+  c.save();c.globalAlpha*=1-ease(deskEnd,deskEnd+sketchStart,t)
   c.fillStyle=tint(c,0,123,0,497,'#02182448','#031023a2','#34161348')
   c.fillRect(f.left-1,f.top-1,f.width+2,limit+2)
+  c.restore()
   if(dark){
     c.save();c.globalAlpha*=dark*.88;c.fillStyle='#010c1e'
     c.fillRect(f.left-1,f.top-1,f.width+2,limit+2);c.restore()
@@ -52,26 +53,10 @@ export function scene(c:C,w:number,h:number,t:number,nocturne:HTMLImageElement,s
   c.restore()
 }
 
-// Tilt up from March's board. The board slides below the field of view
-// while the moonlit desk travels with its upper edge.
-export function drawGlass(c:C,w:number,h:number,age:number,low:boolean,room:HTMLImageElement,s:Specimen,g:Board){
+export function drawGlass(c:C,w:number,h:number,age:number,low:boolean,room:Night,s:Specimen,g:Board){
   const t=glassTime(age,low)
-  if(t>=1.16){scene(c,w,h,t,room,s);return}
-  const u=ease(.04,1.16,t)
-  const y=h*u
-  c.save()
-  c.translate(0,y)
-  drawHarbor(c,w,h,11+t,false,g.plaster,g.board)
-  c.restore()
-  c.save()
-  if(y===0){c.restore();return}
-  c.translate(0,y-h)
-  c.beginPath();c.rect(0,0,w,h);c.clip()
-  scene(c,w,h,t,room,s)
-  c.restore()
-  const band=.083*h*Math.sin(Math.PI*u)
-  if(band>0){
-    c.fillStyle=tint(c,0,y-band,0,y+band,'#250e0000','#1b101cfb','#210d0000')
-    c.fillRect(0,y-band,w,band*2)
-  }
+  if(t>=panEnd){scene(c,w,h,t,room,s);return}
+  const move=panToKey(glassCamera(w,h,t),t)
+  if(move.k)scene(c,w,h,t,room,s,move.camera)
+  passBoard(c,move,t,g,room.ground)
 }

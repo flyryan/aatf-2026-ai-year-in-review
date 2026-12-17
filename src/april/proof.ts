@@ -1,6 +1,8 @@
 import {type C,type Point,ease,mix,spot,tint,sheet,type,paint,pulse,oval} from '../overture/paint.ts'
 import {sat,rand} from '../stage/math.ts'
-import {lens,shot,plate,type Frame} from '../march/camera.ts'
+import {lens,shot,type Frame} from '../march/camera.ts'
+import {moonlight,type Night} from './bench.ts'
+import {panToPaper,sketchStart} from './track.ts'
 import {glassCamera,scene} from './glass.ts'
 import {deskEnd} from './glassMotion.ts'
 import {type Specimen} from './specimen.ts'
@@ -44,7 +46,7 @@ function paper(stock:HTMLImageElement){
   return c.canvas
 }
 export function prepareProof(quill:HTMLImageElement,stock:HTMLImageElement){
-  return {nib:arm(quill),paper:paper(stock),edge:undefined as ReturnType<typeof join>|undefined}
+  return {nib:arm(quill),paper:paper(stock)}
 }
 type Proof=ReturnType<typeof prepareProof>
 
@@ -100,61 +102,19 @@ function connect(c:C,t:number){
   }
 }
 
-// Extend the night workshop into the paper's warm wood grain as the
-// camera tilts down from the key. Only sample beyond the last prop.
-function grain(c:C,f:Frame,wood:HTMLImageElement){
-  const wide=f.w/f.h>=1.12
-  const base=wide?Math.max(891,540*f.w/f.h):Math.max(521,834*f.w/f.h)
-  const extent=Math.max(562.5,base*f.h/f.w)
-  const width=Math.max(base*1.035,extent*1.78)
-  c.drawImage(wood,663-width*(wide?.68:.5),259-extent*(wide?.466:.629)-.8,width,extent+2)
-}
-function join(w:number,h:number,room:HTMLImageElement,f:Frame,wood:HTMLImageElement){
-  const before=glassCamera(w,h,deskEnd)
-  const bottom=h
-  const n=Math.ceil(h*.168),shift=h+n
-  const band=sheet(w,n+2)
-  // Mirror the top of the new desk so the grain is continuous at y=0.
-  band.save();band.translate(0,n+1);band.scale(1,-1)
-  lens(band,f);grain(band,f,wood);band.restore()
-  band.globalCompositeOperation='destination-in'
-  band.fillStyle=tint(band,0,1,0,n,'#0000','#0002','#000a','#000e','#000')
-  band.fillRect(0,0,w,n+2)
-  // Sample the previous tabletop right at the join. Extend just this row
-  // into the strip, below the key and its shadow.
-  const row=sheet(w,2)
-  row.translate(0,1-bottom);lens(row,before)
-  plate(row,room,before,41,517)
-  band.globalCompositeOperation='destination-over'
-  band.drawImage(row.canvas,0,0,w,n+2)
-  return {w,h,bottom,shift,band:band.canvas}
-}
-
-function travel(c:C,w:number,h:number,t:number,k:number,room:HTMLImageElement,s:Specimen,wood:HTMLImageElement,p:Proof,f:Frame){
-  if(p.edge?.w!==w||p.edge.h!==h)p.edge=join(w,h,room,f,wood)
-  const {bottom,shift,band}=p.edge,y=-shift*k
-  c.save()
-  c.translate(0,y)
-  if(y> -bottom-1)scene(c,w,h,t+deskEnd,room,s)
-  if(y<0)c.drawImage(band,0,bottom-1)
-  c.restore()
-  return y+shift
-}
-
-export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,wood:HTMLImageElement,sky:HTMLImageElement,room:HTMLImageElement,s:Specimen){
+export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,sky:HTMLImageElement,room:Night,s:Specimen){
   const t=low?(age<4.28?4.2:7.82):age
   const a=w/h,small=a<1.12
-  const zoom=ease(1.25,8.21,t),settle=ease(0,1.006,t)
+  const zoom=ease(1.25,8.21,t)
   const hole=ease(8.61,9.995,t)
-  const width=(small?Math.max(521,a*834):Math.max(891,a*540))/(1+.077*zoom)
-  const frame=shot(w,h,663,259,width,small?.5:.68,small?.629:.466)
-  const rise=settle<1?travel(c,w,h,t,settle,room,s,wood,p,frame):0
-  if(rise>=h)return
-  c.save()
-  c.translate(0,rise)
-  c.clip(new Path2D('M0 0H'+w+'V'+h+'H0Z'))
-  lens(c,frame)
-  grain(c,frame,wood)
+  const width=small?Math.max(521,a*834):Math.max(891,a*540)
+  const view=(z:number)=>shot(w,h,663,259,width/(1+.077*z),small?.5:.68,small?.629:.466)
+  const {camera,paper}=panToPaper(glassCamera(w,h,deskEnd),view(zoom),view(0),t)
+  if(t<sketchStart)scene(c,w,h,t+deskEnd,room,s,camera)
+  else{
+    c.save();lens(c,camera);moonlight(c,camera,room);c.restore()
+  }
+  c.save();lens(c,paper)
   c.translate(663,260)
   c.rotate(-.096+.039*zoom)
   c.translate(-235,-224)

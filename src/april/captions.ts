@@ -13,7 +13,6 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     const age=t-cut.glass
     if(!low&&age<.39){
       c.save()
-      c.translate(0,h*ease(.04,1.16,age))
       c.globalAlpha*=1-ease(0,.39,age)
       marchCaption(c,w,h,cut.glass,false)
       c.restore()

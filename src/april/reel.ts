@@ -8,7 +8,7 @@ import {april as cut} from './timing.ts'
 import {drawProof,prepareProof} from './proof.ts'
 import {drawFlight} from './flight.ts'
 import {drawPress} from './press.ts'
-import {prepareBench,type Bench} from './bench.ts'
+import {prepareBench,prepareNight,type Night,type Bench} from './bench.ts'
 import {drawRally} from './rally.ts'
 import {drawScore} from './scorecard.ts'
 import {caption} from './captions.ts'
@@ -22,6 +22,7 @@ export class April{
   private glass:ReturnType<typeof prepareSpecimen>
   private proof:ReturnType<typeof prepareProof>
   private bench:Bench
+  private night:Night
   static async load(canvas:HTMLCanvasElement){
     const plates={} as Plates
     const [earlier]=await Promise.all([March.load(canvas),...names.map(async name=>{
@@ -36,6 +37,7 @@ export class April{
     this.c=canvas.getContext('2d',{alpha:false})!
     this.glass=prepareSpecimen(plates.specimen)
     this.proof=prepareProof(plates.quill,plates.stock)
+    this.night=prepareNight(plates.walnut,plates.nocturne)
     this.bench=prepareBench(plates.walnut,plates.office)
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
@@ -46,8 +48,8 @@ export class April{
     const {width:w,height:h}=this.canvas
     const {c,proof,plates:im}=this
     c.save()
-    if(t<cut.proof)drawGlass(c,w,h,t-start,low,im.nocturne,this.glass,this.playset)
-    else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.walnut,im.sky,im.nocturne,this.glass)
+    if(t<cut.proof)drawGlass(c,w,h,t-start,low,this.night,this.glass,this.playset)
+    else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.sky,this.night,this.glass)
     else if(t<cut.press)drawFlight(c,w,h,t-cut.flight,low,im.sky)
     else if(t<cut.rally)drawPress(c,w,h,t-cut.press,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
     else if(t<cut.card)drawRally(c,w,h,t-cut.rally,low,w/h<1.71?im.arena:im.hall,im.bat,im.catch)
