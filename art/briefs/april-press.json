@@ -1,0 +1,11 @@
+{
+  "prompt": "One full-bleed widescreen keyframe of the next shot in the SAME hand-painted AATF cel-animated feature as the references. Match its beautiful luminous palette, swept ink contours, velvety rim lighting, softly painted backgrounds and fine textured surfaces. Use the same bare-eared little black and white cartoon skunk Skunky in his scarlet neckerchief, warm cream muzzle, simple dark soft paws with subtle silver circuit lines on forearms. Keep his head proportions and markings exact. No logos or UI. April in the newsroom, green morning light outside the tall windows. Low angle on the desk from the front. A small beautiful vintage dark petrol blue and brass mechanical printer sits on the desk in the middle with its front pointed straight towards camera, lit from the right. Top vents, copper gears, knobs, and a brass-framed mechanical counter showing 271. From a single long horizontal black roller slot in the FRONT a continuous wide ivory strip with pairs of short lines and tiny checkmarks unspools down the front to the desk in a beautiful growing pile of accordion folds, no other words. Show the folded edges. At far right Skunky, elbows on desk and two matching little dark rounded paws at rest apart, leans in to peer at the pile, eyebrows raised. Left 37% dark blank indigo with just the gold dateline 'April 7–21, 2026' and a large Gotham bold warm ivory left-aligned caption 'Mozilla fixed 271 Firefox vulnerabilities found while testing Claude Mythos Preview.' 271 in gold. One elegant shot. No giant human hands, no fangs or teeth.",
+  "refs": [
+    "reference/february-box.jpg",
+    "reference/january-film.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

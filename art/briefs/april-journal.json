@@ -1,0 +1,11 @@
+{
+  "prompt": "One full-bleed widescreen keyframe of the next shot in the SAME hand-painted AATF cel-animated feature as the references. Match its beautiful luminous palette, swept ink contours, velvety rim lighting, softly painted backgrounds and fine textured surfaces. Use the same bare-eared little black and white cartoon skunk Skunky in his scarlet neckerchief, warm cream muzzle, simple dark soft paws with subtle silver circuit lines on forearms. Keep his head proportions and markings exact. No logos or UI. Camera is above a warmly lit wooden scoring desk at the table tennis tournament, on the right center a large rectangular vintage flip scorecard with brass rings, cream index card reading 'Ace   April 2025', two lines 'Elite     3 of 5' and 'Pros    0 of 2' with the number zero in dark brick red. Behind card, face up on the walnut desk a science journal with cover date 'April 22, 2026' and the small headline 'Robot table tennis' and simple ink engraving of crossed paddles. A brass clock is on top edge and a single white ping pong ball rests by it. A matching small black-furred cartoon paw at lower right holds the corner of the card. The audience sees only the paw and the forearm in a first-person shot. Horizontal desktop beautifully lit with late sun, folded cardstock edges, shadows. Leftmost 36% deep midnight with a single large left-aligned Gotham cream caption 'Nature published the results a year later.' No other text. Readable dates and dramatic visual contrast, cinematic.",
+  "refs": [
+    "masters/april-press.png",
+    "reference/january-press.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

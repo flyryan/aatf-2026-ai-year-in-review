@@ -1,0 +1,11 @@
+{
+  "prompt": "A cinematic, breathtaking full 16:9 widescreen shot from the next scene in this hand-painted AATF cel animated feature. We have followed the January paper airplanes right OUT the window into an enormous sun-drenched sea of warm billowing clouds at golden hour, very high above the beautiful Art Deco city spires of our newsroom. Silver-blue on the left, luminous orange-peach on the right at the horizon. It feels like flying, sweeping wind and light, immense sense of height. Incredible depth. ONE beautifully detailed vivid scarlet folded PAPER PLANE with a clearly folded triangular keel in the foreground at center right banks away from us to the right leading a vast flight of hundreds of little ivory and golden paper gliders catching the sun. The camera rides among the folds of the three flocks as they come together in a single huge S curve. Keep left 36% darker in the shadow of a deep blue towering cloud so we can read dateline 'April 20, 2026' above cream left-aligned bold Gotham headline 'Kimi tripled its limit from 100 to 300 agents per task.' 300 in gold. No winged animals, no people, no mascot, no machines, no diagrams. Keep it the same inked storybook art as the references. No other text.",
+  "refs": [
+    "reference/february-newsroom.jpg",
+    "reference/february-mill.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

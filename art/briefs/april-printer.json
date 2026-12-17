@@ -1,0 +1,10 @@
+{
+  "prompt": "Production art cutout cel for the same animated film. Isolate ONLY the teal, black and brass counting press from this keyframe, full entire appliance on transparent background. Same view, same precise three quarter angle looking slightly downward onto the left front, exact geometry, lighting, clear confident inked outlines, chunky brass gear and vintage teal paint. We will animate all the paper so THE PRINTER IS EMPTY with NO PAPER WHATSOEVER. Show a clear black rubber roller above a thin black horizontal slot across the front. Beneath the roller is smooth uninterrupted metal that follows the teal casing. The brass-framed three digit counter at top is EMPTY BLACK inset, no digits. Keep brass vents, knobs and crank. Crisp cutout. Leave a small safety margin on all four sides. No marks, lettering, numerals, characters, hands, surroundings, floating shapes, paper, floor or contact shadow.",
+  "refs": [
+    "masters/april-press.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1250
+}

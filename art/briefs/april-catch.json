@@ -1,0 +1,11 @@
+{
+  "prompt": "Draw a new cutout for our animated movie. Transparent background. First-person view from above of ONLY the same charcoal-black cartoon skunk paw with short rounded soft fingers, reaching in from the lower RIGHT to cradle and show us a single perfectly round small ivory ping pong ball at a 3/4 angle in the center of the picture. A tiny bit of shadow from the near curling thumb across the lower right of the white ball. The ball has a clean circular unbroken silhouette on its upper left, soft shadows. One ball, one hand. Long charcoal forearm with subtle silver circuit markings traveling in from bottom right corner, simple rounded little paw in a natural closed cupped shape just the size of that ball, wrist toward the bottom right. Beautiful controlled ink and warm shadow as in the reference's gorgeous hand-painted cel animation. No writing, no props or pencil, no paper, no clothing, no shadows on the empty background beneath, no extra fingers, no nails.",
+  "refs": [
+    "masters/april-journal.png",
+    "masters/april-factors.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 900
+}

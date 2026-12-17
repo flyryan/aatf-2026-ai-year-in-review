@@ -1,0 +1,11 @@
+{
+  "prompt": "One full-bleed widescreen keyframe of the next shot in the SAME hand-painted AATF cel-animated feature as the references. Match its beautiful luminous palette, swept ink contours, velvety rim lighting, softly painted backgrounds and fine textured surfaces. Use the same bare-eared little black and white cartoon skunk Skunky in his scarlet neckerchief, warm cream muzzle, simple dark soft paws with subtle silver circuit lines on forearms. Keep his head proportions and markings exact. No logos or UI. Very close overhead shot, Skunky's first person view of his desk, so ONLY his small dark rounded cartoon writing paw enters frame, lower right, naturally holding a short yellow wooden pencil, no face. A beautiful large single sheet of butter-cream paper at an angle on the old honey walnut newsroom desk burns warm in the pool of light from just off screen. The page is at right, occupies 58 percent of the frame. Three large dark blue handwritten numbers form the points of a triangle, '6' top center, '10' lower left, '15' lower right. A red pencil line from 6 to 10 with a small circled 2 along that edge, a teal line from 6 to 15 with a small circled 3, a gold line joins 10 and 15 with circled 5. Beautiful satisfying geometric diagram. No extra letters or digits on the page. The wood on left 38 percent is lost in velvety indigo shadow with dateline 'April 13, 2026' then only the bold Gotham warm ivory headline 'GPT-5.4 Pro proved a 60-year-old conjecture about divisibility.' No frames, other letters, marks or captions. Drawing looks like beautiful real pencil and wax pigments, paper fibers.",
+  "refs": [
+    "reference/january-press.jpg",
+    "reference/january-film.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

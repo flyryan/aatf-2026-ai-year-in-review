@@ -1,0 +1,10 @@
+{
+  "prompt": "Isolate a single sporting equipment animation cel on a perfectly transparent background. A close up of only the athletic FAR LEFT anonymous person's right forearm and closed hand with a very natural grip on a table tennis bat with black rubber blade, honey plywood edge, short golden wooden handle as in this reference. The long navy training jacket sleeve comes in from the left edge pointing slightly down to the right towards the fist. The black racket blade rises to the upper right from the wooden handle. Only ONE hand, correct anatomy, thumb across the very bottom part of handle at the neck, index finger below along the base of the blade, recognizably a shakehand table tennis grip. Perfect dark contour line, clean warm cel shadows, tournament rim lighting and no highlights that look white. The entire paddle is visible. Transparent outside only this single sleeve hand and bat. No ball, no robot or table or other elements or letters.",
+  "refs": [
+    "masters/april-rally.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 900
+}

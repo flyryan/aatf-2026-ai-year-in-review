@@ -1,0 +1,10 @@
+{
+  "prompt": "Create the hand painted animation background plate for this sports film in the EXACT style and lighting of our frame. Empty blue TABLE TENNIS table directly centered in the middle and bottom of this widescreen frame, camera a little more side-on than the reference so we can see both playing ends covering about 70 percent of the width. Left end slightly closer to viewer, angled so the near edge runs UP to the right slightly; normal correctly sized table, thin angular white outline lines and center seam, black trestles on a warm indoor wooden floor. Dominant deep blue and teal. Really beautiful volumetric light from overhead spotlights, ceiling trusses, dark navy draped walls and blue padded barriers. Warmly backlit dust. Keep the entire back wall and ceiling clear. EMPTY background with exactly one table. Animation layers will supply all foreground pieces and the net. Remove ALL people, hands, characters, robots, paddles, balls, net, posts, speed lines, logos and words. NO NET. Empty table, just its painted white lines. Compose to leave usable space at each end of the table. No text whatsoever. Gorgeous, coherent, rich cel painted 2D sport animation plate.",
+  "refs": [
+    "masters/april-rally.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

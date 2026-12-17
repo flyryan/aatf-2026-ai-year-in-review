@@ -1,0 +1,11 @@
+{
+  "prompt": "Create a production sprite with transparent background for MY original cel-animated film, a close-up of Skunky's little round dark paw holding the wooden rubber stamp from the second image. Only ONE black furred little cartoon skunk paw gripping ONE vintage red stamp, on transparent. Match the original design, angle and lighting of the second image but use the charming compact simple soft rounded fingertips in the first reference, like a dark cartoon mitten around the handle. No nails at all, no claws, absolutely no pointed tips, no white glove. Aim for ideal charming animation anatomy. Side view. The empty printing face of the stamp points directly DOWNWARDS, wood flat on bottom parallel to image horizontal. Show a dark rubber strip at the base and a carved lacquered vermilion wooden handle with a rounded bulb on top, gripped around the narrow neck by just one smooth charcoal cartoon paw with no fingers protruding, no spikes. Small and substantial. A short wide stump of wrist leads horizontally out to the RIGHT from the hand. The wrist is simply a short stretch of black charcoal fur with two little thin silver circuit traces. No white fur. Nothing else. Isolate the entire stamp and simple hand as ONE object in the middle. No backdrop, no desk or shadow on floor or text. Rich thick-thin dark ink around the silhouette. Warm key light from upper left.",
+  "refs": [
+    "masters/april-press.png",
+    "masters/february-stamp.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 970
+}

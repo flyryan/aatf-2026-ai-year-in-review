@@ -1,0 +1,11 @@
+{
+  "prompt": "Draw a single 16:9 panoramic tracking shot for our same hand-painted AATF animated short. Use references ONLY for palette, nuanced inked cel outlines and soft painted colors. Our next scene shows a fast table tennis rally like miniature sport. The focus is on the right 65 percent, a foreshortened rich cobalt blue table tennis table with a crisp white edge under spotlights in an indigo, navy-curtained sports research hall with handsome black metal camera gantries. It is seen nearly side on, slightly from above. Table spans from middle left to the right edge, a single net around x=64 percent. A sleek black carbon-fiber robot arm on a sliding silver rail at right edge extends its lightweight latticed arm to return a bright little white ping-pong ball with a crimson paddle. Round dark mechanical rotary joints and open triangulated beams, just an elegant low black arm on a rail with a vivid vermilion racket, no head. We only see the human opponent's forearm with a dark paddle entering frame from the far left below the titles, no human in frame. Nice overhead stadium lights and warm wooden floor, crisp sense of motion, an original illustrated replay in a sporting picture book, teal and coral highlights on navy. No skunk or other people, no brand marks. On empty dark left upper third in warm ivory bold left-aligned Gotham text 'Sony’s table tennis robot lost both matches against the pros.' Under a small gold 'April 2025' date. No other text.",
+  "refs": [
+    "masters/april-press.png",
+    "reference/february-box.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

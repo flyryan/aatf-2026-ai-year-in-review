@@ -1,0 +1,10 @@
+{
+  "prompt": "We are making individual layers for my cel-animated feature film. Precisely restore this frame to ONLY the background behind all characters and objects. Identical angle, color, art, day, line details and lighting. Paint the empty walnut desk edge to edge in the foreground, the paneled wood and tall windows in soft sun with rooftops outside behind it. The far edge of the table should coincide with the dark diagonal edge as in the reference. ONLY the empty room and empty flat table, no skunk, no animals or people, no printer anywhere, no paper, no type at all, no shadows of missing props. Maintain the deep blue wood panel shadows at left stretching to a bright pool of light on the wood surface center-right under the window. No props or inscriptions. This empty desk is our animation background.",
+  "refs": [
+    "masters/april-press.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}
