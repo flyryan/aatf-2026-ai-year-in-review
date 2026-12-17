@@ -1,16 +1,16 @@
 import {type C,spot,paint,oval,ease,mix,pulse,windowed} from '../overture/paint.ts'
 import {body,project} from './enamel.ts'
 import {key} from './brass.ts'
-import {opus,keyContact,keyPose,type Flight,lit,total} from './glassMotion.ts'
+import {opus,keyContact,keyPose,type Flight,lit,total,liftoff} from './glassMotion.ts'
 import {type Specimen,type Wing,plate} from './specimen.ts'
 
 function lights(c:C,s:Specimen,w:Wing,t:number){
   c.save();c.globalCompositeOperation='lighter'
   // Short streaks of window light run out from the hinges as the glass
   // opens. Let them die completely before either test begins.
-  const warm=windowed(t,1.78,2.58,5.18,5.92)+.67*windowed(t,20.71,21.32,22.88,23.89)
+  const warm=windowed(t,1.04,2.18,5.18,5.92)+.67*windowed(t,20.71,21.32,22.88,23.89)
   if(warm>0){
-    const start=t<6?1.83:20.93
+    const start=t<6?1.1:20.93
     const scan=(t-start)*.362
     const delay=w.hind?.17:0
     for(const [j,p] of w.pins.entries()){
@@ -81,7 +81,7 @@ function panel(c:C,w:Wing,s:Specimen,f:Flight,t:number,shadow:boolean){
 function legs(c:C,f:Flight,t:number,sign:number){
   const perch=keyPose(t)
   for(const i of [-1,0,1]){
-    const grip=1-windowed(t,1.61,2.19,20.04+.055*i,keyContact)
+    const grip=1-windowed(t,liftoff,1.55,20.04+.055*i,keyContact)
     const root=project(f,sign*16,i*24,-6)
     const knee=project(f,sign*(21+19*grip),i*57+9, -21-3*grip)
     const [u,v]=project(f,sign*19,92+i*30,-37)
@@ -145,7 +145,7 @@ export function butterfly(c:C,s:Specimen,f:Flight,t:number){
   key(c,t,s.flare)
   c.save();c.translate(f.x,f.y);c.scale(f.size,f.size)
   c.save();c.globalCompositeOperation='screen'
-  c.globalAlpha*=.32+.61*strength+.37*pulse(t,1.85,.36)
+  c.globalAlpha*=.32+.61*strength+.37*pulse(t,1.11,.36)
   spot(c,1,-28,485,345,'#ffcc7499','#ffcd8040','#f6c77400')
   c.restore()
   const farSide=f.base[2]<0?1:-1
@@ -156,7 +156,7 @@ export function butterfly(c:C,s:Specimen,f:Flight,t:number){
   for(const w of order)if(!near(w))panel(c,w,s,f,t,false)
   body(c,f,t)
   for(const w of order)if(near(w))panel(c,w,s,f,t,false)
-  const pin=pulse(t,1.826,.319)+.69*pulse(t,14.23,.334)
+  const pin=pulse(t,1.1,.319)+.69*pulse(t,14.23,.334)
   if(pin>.002){
     c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=pin
     c.drawImage(s.flare,-91,-92,182,182);c.restore()

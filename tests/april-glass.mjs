@@ -65,7 +65,7 @@ test('the second test starts from zero and every reflection follows the recorded
 })
 
 test('the butterfly perches in profile with three strokes on takeoff and two on landing',()=>{
-  for(const t of [0,1,1.6,keyContact,21.2,22.5,24]){
+  for(const t of [-1,0,.78,keyContact,21.2,22.5,24]){
     const f=flight(t)
     assert.equal(f.profile,1)
     assert.ok(f.axis[0]<-.8&&f.axis[1]<0&&f.normal[1]<-.8)
@@ -79,13 +79,28 @@ test('the butterfly perches in profile with three strokes on takeoff and two on 
   assert.equal(flight(14.2).profile,0)
   assert.ok(Math.abs(flight(keyContact).heading-flight(0).heading-2*Math.PI)<1e-8)
   const strokes=[]
-  for(let i=91;i<keyContact*60;i++){
+  for(let i=25;i<keyContact*60;i++){
     const f=flight(i/60)
     const prev=flight((i-1)/60)
     if(i<=17.38*60)assert.ok(f.heading>=prev.heading)
     if(f.angle>.9&&f.angle>flight((i-1)/60).angle&&f.angle>flight((i+1)/60).angle)strokes.push(i)
   }
-  assert.deepEqual(strokes.map(i=>i/60+april.glass).map(t=>Math.round(t*10)),[1746,1756,1767,1906,1921])
+  const cues=[173.78,175.22,176.74,190.62,192.14]
+  assert.equal(strokes.length,cues.length)
+  strokes.forEach((i,n)=>assert.ok(Math.abs(i/60+april.glass-cues[n])<=1/120))
+})
+
+test('takeoff leaves over two seconds to bank without rushing the side profile',()=>{
+  let last=flight(0),moving=0
+  for(let i=1;i<=360;i++){
+    const f=flight(i/120)
+    const speed=(f.heading-last.heading)*120
+    if(speed>1e-6)moving++
+    assert.ok(speed>=0&&speed<2.9,'turn rate at '+i/120)
+    assert.ok(Math.acos(Math.min(1,dot(f.axis,last.axis)))*120<3.3,'nose swings too fast at '+i/120)
+    last=f
+  }
+  assert.ok(moving/120>2.15)
 })
 
 test('at seven seconds the turn is finished and the butterfly comes forward and straight up',()=>{

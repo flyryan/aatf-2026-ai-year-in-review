@@ -151,8 +151,8 @@ def workshop():
 def movement():
     # One pin contact as each downstroke begins. The air swells mid
     # stroke, with a longer release on the two braking strokes.
-    for at,side,span,level in ((170.56,.23,.58,-34),(171.61,.36,.56,-36),
-                               (172.68,.12,.65,-37),(186.62,.32,.79,-36),
+    for at,side,span,level in ((169.78,.23,.74,-34),(171.22,.36,.65,-36),
+                               (172.74,.12,.74,-37),(186.62,.32,.79,-36),
                                (188.14,.17,.94,-34.5)):
         t = time(span)
         rate = uniform(.94,1.04)

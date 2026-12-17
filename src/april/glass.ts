@@ -4,12 +4,12 @@ import {lens,shot,dolly} from '../march/camera.ts'
 import {moonlight,type Night} from './bench.ts'
 import {type Board,panToKey,passBoard,panEnd,sketchStart} from './track.ts'
 import {type Specimen} from './specimen.ts'
-import {flight,glassTime,lit,total,deskEnd,displayX,descent} from './glassMotion.ts'
+import {flight,glassTime,lit,total,deskEnd,displayX,descent,firstStroke,turnEnd} from './glassMotion.ts'
 import {butterfly} from './butterfly.ts'
 
 export function glassCamera(w:number,h:number,t:number){
   const a=w/h,small=a<1.12
-  const stand=1-ease(1.48,2.86,t),drop=descent(t)
+  const stand=1-ease(firstStroke-.09,turnEnd-.14,t),drop=descent(t)
   const u=small?.5:.685,v=small?.592:.484
   const wide=small?Math.max(622,a*839):Math.max(967,a*556)
   if(!drop){

@@ -6,7 +6,7 @@ Times are seconds from the first frame of the opening. April runs from 169 to 23
 | --- | --- | --- |
 | Windmill to key | 169.00–173.00 | The clarinet answers the piano. A harp harmonic sounds as the key comes into view. |
 | April 7 · Project Glasswing | 173.02 | A low B changes the harmony under March’s D and A. |
-| | 174.56, 175.61, 176.68 | A small brass hinge clicks at the start of each downstroke. |
+| | 173.78, 175.22, 176.74 | A small brass hinge clicks at the start of each downstroke. |
 | | 174.80–178.90 | The butterfly rises. Harp, glass and clarinet play January’s A, D, E and F♯. |
 | | 179.08 | Plucked strings mark the start of Anthropic’s Firefox test. |
 | | 181.60, 182.02 | Two glass notes mark the two successful Opus 4.6 attempts. |
