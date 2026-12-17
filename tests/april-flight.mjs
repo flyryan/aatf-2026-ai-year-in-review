@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {flightCount,flightView,formation,planeAt} from '../src/april/formation.ts'
 import {geometry} from '../src/april/flightPaper.ts'
+import {labelPose} from '../src/april/flightLabel.ts'
 
 const views=[[1000,562.5],[390,844],[1110,1000],[1120,1000],[1680,620]].map(([w,h])=>flightView(w,h))
 
@@ -17,6 +18,37 @@ test('the two flights join January’s hundred on opposite sides of the frame',(
     const x=(id,t)=>planeAt(v,id,t).x/v.w
     assert.ok(x(100,2.413)<0&&x(100,3.7)>.8)
     assert.ok(x(200,3.713)>1&&x(200,5)<.25)
+  }
+})
+
+test('the model and date roll first, the hundreds follow both flights and the comparison comes last',()=>{
+  const pose=t=>labelPose(t,false)
+  assert.deepEqual(pose(1.9),{date:0,model:0,hundreds:1,finish:0})
+  const turn=pose(2.15)
+  assert.ok(turn.model>0&&turn.date>turn.model&&turn.date<1)
+  assert.deepEqual(pose(2.4),{date:1,model:1,hundreds:1,finish:0})
+  assert.equal(pose(3.7).hundreds,2)
+  assert.equal(pose(5).hundreds,3)
+  assert.equal(pose(5).finish,0)
+  assert.ok(pose(5.17).finish>0&&pose(5.17).finish<1)
+  assert.deepEqual(pose(5.35),{date:1,model:1,hundreds:3,finish:1})
+  for(const fps of [30,60]){
+    let previous=1
+    for(let frame=0;frame<=8*fps;frame++){
+      const t=frame/fps,{hundreds}=pose(t)
+      assert.equal(Math.floor(hundreds*100+1e-8),flightCount(t))
+      const step=hundreds-previous
+      assert.ok(step>=0&&step<=1/(1.3*fps)+1e-8)
+      if(t>2.4&&t<=5)assert.ok(step>0)
+      previous=hundreds
+    }
+  }
+})
+
+test('reduced motion presents only the two published limits, including after a seek',()=>{
+  const january=labelPose(0,false),april=labelPose(8,false)
+  for(const t of [8,2.399,2.4,3.7,5,0,4.35]){
+    assert.deepEqual(labelPose(t,true),t<2.4?january:april)
   }
 })
 

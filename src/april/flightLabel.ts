@@ -23,6 +23,7 @@ function rise(c:C,size:number,progress:number,radius:number,draw:(next:boolean)=
   if(progress===0||progress===1){draw(progress===1);return}
   for(const next of [false,true]){
     const d=Number(next)-progress
+    if(Math.abs(d)>=.86)continue
     const angle=d*Math.PI*.5
     const height=.43+.57*Math.cos(angle)
     c.save()
@@ -62,7 +63,7 @@ function modelLine(c:C,size:number,progress:number){
   c.fillText(prefix,0,0)
   c.fillText(action,x+w,0)
   c.textAlign='center'
-  rise(c,size,progress,.472,next=>c.fillText(next?current:old,x+w*.5,0))
+  rise(c,size,progress,.536,next=>c.fillText(next?current:old,x+w*.5,0))
   c.restore()
 }
 
@@ -81,6 +82,9 @@ function numberLine(c:C,size:number,hundreds:number){
     const d=i-hundreds
     if(Math.abs(d)>=1)continue
     const angle=d*Math.PI*.5,face=Math.cos(angle)
+    // Subtracting the shot offset at a cue can leave a tiny remainder.
+    // Avoid caching a flattened glyph in WebKit before its first turn.
+    if(face<=.07)continue
     c.save()
     c.translate(x+w*.5,size*(.412*Math.sin(angle)-.35))
     c.scale(1,face*(.8+.2*face))
