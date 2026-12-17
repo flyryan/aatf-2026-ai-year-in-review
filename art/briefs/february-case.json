@@ -1,0 +1,10 @@
+{
+  "prompt": "Make an isolated object layer on fully TRANSPARENT background for animating this reference. Precisely retain the silhouette, perspective and illustration style of the open ornate walnut MUSIC BOX, rectangular hinged lid up, golden inlaid wood base, brass corner plates, ornate keyhole, interior shelf and two lid support rods. It is now EMPTY. Remove postcard picture leaving completely blank ivory rectangle inside the open lid. Remove the pop-up scenery, windmill, gears, gold barrel, comb and integrated keyboard, leaving a completely open dark hollow wood interior recessed cavity. No skunk, hands, wall, table or shadows outside the box. Accurate frontal three-quarter perspective EXACTLY the same as in reference, with left side visible. Center ONE EMPTY hinged music box large with breathing room on all sides, no clipping. Retain rich animation cel painting, copper highlights, deep shadows. No text or other objects.",
+  "refs": [
+    "masters/february-music.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1800
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Produce the CLEAN EMPTY SET from this animated film frame. Same 16:9 background plate view, camera, perspective, colors, cel paint quality and light. Remove ALL text, remove the whole music box and all its shadows, remove skunk and tail and all their shadows. Keep ONLY the warmly lit empty diagonal wooden tabletop with clean grain, subtle pool of honey light falling on the right from out of frame, and atmospheric dark blue paneled wood wall with amber highlight behind. Preserve positions and framing. Edge to edge, no added objects or lettering.",
+  "refs": [
+    "masters/february-music.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

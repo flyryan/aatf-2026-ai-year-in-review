@@ -1,0 +1,11 @@
+{
+  "prompt": "A fresh full-screen shot for the same AATF feature animation. Use the reference’s delicate hand ink, 1940s cel illustration, warm paper and midnight shadows. Macro shot down at a beautiful brass type case, walnut and dark green enamel frame at a slight diagonal, thousands of small ivory change tickets in rows receding into a large workshop. The scale of an archive. In sharp focus at center right, one large cream punched ticket pulled forward, a line of changed code and a bright green ink stamp with a hand drawn check mark that reads 'REVIEWED'. A huge red lacquered wooden handled rubber stamp being lifted above the ticket in Skunky’s one neat soft black paw, short forearm entering from the right with white circuit traces. NO face or body or planes. A broad band of radiantly lit stamped tickets fills the bottom foreground in forced perspective. Upper left 42 percent quiet and very dark with air for headline. In bold ivory Gotham on left: 'Stripe merged over 1,000 agent-written code changes a week.' with '1,000' large in honey gold. Small date February 9, 2026. Inky teal and copper shadows. No other headlines, no UI and no borders.",
+  "refs": [
+    "reference/february-newsroom.jpg",
+    "masters/january-proof.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Single theatrical widescreen 16:9 keyframe for a new scene of our animated film. Keep mascot Skunky exactly on model, arms with white circuit traces, ivory stripe and red neckerchief. Toothless. Preserve the lovely old hand painted cel animation, delicate ink line, night blues, wood and honey amber lamplight. NO paper airplanes. In the newsroom after dark, a fabulous miniature working old-fashioned teletype printing press has come to life on the desk in front of Skunky. Three-quarter frontal camera. Elaborate hand-painted forest-green enamel and warm brass cast iron machine in lower center, rolling brass gearwork, two large dark steel rollers, wood plinth. Sixteen narrow perforated paper tapes with black type flow into the machine, gracefully curving like conducting ribbons from the left edge across the desk into a stack of print heads. Three beautifully printed warm ivory test strips from the machine in foreground read “x86” “ARM” “RISC-V”, each with a subtle pine-green check stamp. Skunky on far right leans forward with a curious proud look, ears perked, eyes on the press. Red circular metal lever knob. Night sky beyond the arched workshop windows, brass overhead lamp and pools of light. Big stage lighting. Keep the UPPER LEFT 42% very dark and open. The only headline reads “16 Claude agents wrote a C compiler that could build Linux.” in ivory Gotham, the phrase 16 Claude agents in warm yellow. Small gold dateline February 5, 2026. Rich cinematic lens and sense of causality. Avoid screens, interfaces or dashboards.",
+  "refs": [
+    "reference/february-newsroom.jpg",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

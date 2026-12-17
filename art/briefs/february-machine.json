@@ -1,0 +1,10 @@
+{
+  "prompt": "From this animation keyframe, isolate JUST the lovely little mechanical green brass printing press on its plinth. Remove every piece of paper and all the text entirely. No person or skunk, table, lamp, shadow outside machine, or background. Place a large single stationary EMPTY PRINTING PRESS on fully transparent ground with clear margins all around. Keep the exact cast-iron shapes, three steel rollers, red lever, polished walnut plinth, honey light from top. Machine must face right and slightly toward us with the circular cogs on its LEFT side, and the wide pair of print rollers in front on its right. Preserve the simple three quarter perspective, scale and art style exactly. Maintain immaculate hand painted cel animation linework. No paper even on top, no lettering anywhere.",
+  "refs": [
+    "masters/february-press.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1700
+}

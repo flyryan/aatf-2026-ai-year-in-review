@@ -1,0 +1,10 @@
+{
+  "prompt": "Paint just the coastal scenery of this animated postcard. Single full-frame 16:9 camera on the clifftop, waves spilling on rocks on far left, low dramatic rocks in the sea, sunlit headland at right, emerald meadow sprinkled with orange poppies, winding sandy path, creamy peach cloudscape in rich turquoise sky. Same hand drawn gouache cel painting. Remove windmill and all blades and shadows entirely. Leave open lawn and path at center-right where the windmill will go later. No text or lettering, borders, skunk, buildings, birds or frame. Just the full coastal landscape.",
+  "refs": [
+    "masters/january-mill.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1320
+}

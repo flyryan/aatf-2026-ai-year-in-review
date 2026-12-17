@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand drawn cel animation, serene thoughtful final shot of this chapter of our AATF illustrated film. Skunky, EXACT mascot in reference, now quietly concerned, gently lowered brows and closed mouth, is seated at his desk in the right third at dawn, looking down over a large open off-white printed research report on the desk that extends from left edge to front right. One forearm rests on top and one neat black paw holds one corner gently. There is a single tidy data visualization with four rows of small ink dots on paper, half brick red and half dark blue, handwritten notes in the margin. Restrained cool blue and honey desk light, soft atmospheric window with distant city buildings. Cinema camera looking slightly down at desk. The left 45% is calm deep ink blue wall and window in shadow. A clear ivory Gotham headline reads 'ChatGPT Health recommended less urgent care in 33 of 64 responses to simulated emergencies.' with the phrase '33 of 64' in gold. No clinical props or symbols, no people, no alarms or cliches. Preserve the model’s tidy black fur, white circuit tracery, fluffy tail, warm white tuft, bare ears and red scarf. No teeth. NO airplanes. No other text. Classic full-frame illustrated film keyframe.",
+  "refs": [
+    "reference/february-newsroom.jpg",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

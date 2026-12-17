@@ -1,0 +1,10 @@
+{
+  "prompt": "Make a perfectly clean 16:9 background plate of this exact cel animation keyframe, retaining all positions. Remove the press and paper, all machinery, lever, Skunky, his tail, all letters and text, and the cast shadows of those removed objects. Retain only the dark hand-painted blue wall at left, the beautiful large arched windows with city lights, and the wooden desk completely empty in the lower quarter. Keep the green brass articulated desk lamp hanging above the center and firmly attach it at the back edge of desk. The lamp illuminates the empty wood with a warm pool. No objects anywhere on the desk, no skunk, no papers. Keep the exact same rich cinematic paint, warm drawing and inky shadows. No letters anywhere.",
+  "refs": [
+    "masters/february-press.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

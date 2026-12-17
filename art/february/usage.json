@@ -1,0 +1,138 @@
+{
+  "totalUSD": 0.8424345,
+  "masters": [
+    {
+      "name": "february-press",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ada754cdec91d4b7c5a964d9dd0f7aa13a2aabebe6aefd33ccfa3b0e4aa2e35f",
+      "costUSD": 0.065715
+    },
+    {
+      "name": "february-merge",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d96ee8cb1f3606523f153d577be32e25ab601247537fc5e0333fbdee8190c853",
+      "costUSD": 0.0688935
+    },
+    {
+      "name": "february-music",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "2eccd1230d27f139d04476f2cae6f602dd9aae370b9567554b3b4c0813a96888",
+      "costUSD": 0.060057
+    },
+    {
+      "name": "february-mosaic",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "40577e0d9febda6668413df3e46c9f551953d2574d01a2cdffe8716b0ec12318",
+      "costUSD": 0.0730215
+    },
+    {
+      "name": "february-workshop",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "4e17004a59845634df822afa817a7de40066bb13f12660cdacb4398eee5b856a",
+      "costUSD": 0.0742305
+    },
+    {
+      "name": "february-stage",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "9c93be701d7272216e4073e98438b63115835fc93011140099a29f248f5147f6",
+      "costUSD": 0.0794265
+    },
+    {
+      "name": "february-postcard",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1344,
+      "height": 756,
+      "alpha": false,
+      "sha256": "07e627f16eae544429827d5b96a77fdf0919465b2a0908144d97c218d8e40f5d",
+      "costUSD": 0.043548
+    },
+    {
+      "name": "february-case",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "a6938a9e28c88c80309041edbeacc7272486f2518d09f7ed219dfa1044090973",
+      "costUSD": 0.058779
+    },
+    {
+      "name": "february-machine",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": true,
+      "sha256": "9ae2be0ca30aacc576bc77a1866ee42640ee18855ca88b19c7771af1cf285a9e",
+      "costUSD": 0.0654435
+    },
+    {
+      "name": "february-stamp",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "958b3bae7136786802d57f6b2c9056e6e3930933d3dc5ce51439d79a3df305c8",
+      "costUSD": 0.065241
+    },
+    {
+      "name": "february-study",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "2f4ba41d9c35e9546dc3347b0b55eda7c3e2136ddfb5925415a9fc827a05e24a",
+      "costUSD": 0.0738735,
+      "retired": true
+    },
+    {
+      "name": "february-reading",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "9e073beeac63f1e41d35cce340c7d034519218ff8ea2108fa403128f9088de95",
+      "costUSD": 0.067737,
+      "retired": true
+    },
+    {
+      "name": "february-thought",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "3245dc12b25bbbd5eac9e9f95407fe44917233f485db6c02dd27ff0e9916fa08",
+      "costUSD": 0.0464685,
+      "retired": true
+    }
+  ]
+}

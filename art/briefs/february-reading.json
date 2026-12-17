@@ -1,0 +1,10 @@
+{
+  "prompt": "Make an empty 16:9 set background painting of this exact view looking down slightly at end of desk, same camera, exposure and composition. Completely remove all text, lettering, the skunk, tail, open report, book, papers, and any trace of them and their shadows. Keep everything else where it is, including old green brass lamp, water glass, dark blue wall, dawn city window, gentle cool light and empty warm wood desktop. Extend a natural warm pool of desk-lamp light across foreground wood grain, paint the empty area behind the book and mascot. No new objects, no text. High-end hand-painted cel animation like reference.",
+  "refs": [
+    "masters/february-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

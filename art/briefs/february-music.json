@@ -1,0 +1,11 @@
+{
+  "prompt": "Single stunning full bleed 16:9 keyframe painted as another shot in the AATF animated short. In the wood-panelled recording room in Skunky's newsroom at dusk under amber studio lighting, three-quarter frontal close-up of one exquisite working old music box on the right half of the desk. Lid open upright. The back of the lid holds the exact January windmill picture from first reference, now small and printed on heavy postcard stock with NO text. A three-dimensional moving pop-up windmill with vermilion roof, open lattice sails and a curved path in a seaside meadow emerges IN FRONT of the image. At its base a horizontal golden metal pin cylinder with brass gears and a row of playable miniature ivory and ebony piano keys. A bright highlight where one note plays. The windmill and music mechanism are ONE connected object. Very tactile and beautifully drawn. Our exact Skunky from second reference peeking from behind at far right wide-eyed, listening. Left 40% night blue blank wall for the one and only bold headline in identical ivory Gotham with gold emphasis: 'Google’s Lyria 3 could turn a photo into 30 seconds of music.' dateline February 18, 2026 above. No extra badges, icons, labels, flying musical notes, headphones or planes. Luxurious linework and cel shading.",
+  "refs": [
+    "reference/february-mill.jpg",
+    "reference/february-newsroom.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

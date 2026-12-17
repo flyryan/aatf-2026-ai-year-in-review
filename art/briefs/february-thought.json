@@ -1,0 +1,11 @@
+{
+  "prompt": "Edit one animated character cel. Preserve the original transparent canvas and every pixel of the isolated skunk HEAD in the FIRST image except the mouth. REPLACE the smiling mouth on his lower white muzzle with a very slight concerned frown like the second reference. A short delicate black curved line with corners pointing DOWN, under the nose, serious, closed, tiny, no tongue or teeth. Subtly recede the cheek dimple. Preserve absolutely everything else in the first picture. Same large black nose, nose shading and position, fur outlines, tuft, shape, highlights. Both eyes still EMPTY WHITE with the existing black line. No pupils. No eyebrows or ears. No neck, no other body parts or props. True transparent RGBA, isolated 1:1. Exact same scale, rotation and position in image as first reference. The full scene second image is ONLY to demonstrate the subtle sad mouth.",
+  "refs": [
+    "masters/overture-head.png",
+    "masters/february-study.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1024
+}
