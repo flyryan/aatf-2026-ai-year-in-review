@@ -1,0 +1,139 @@
+import {C,Paints,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet} from './paint.ts'
+import type {Paper} from './paper.ts'
+import {head,eyeCamera,type Reflection} from './face.ts'
+import {chest,readingArm,writingArm} from './arms.ts'
+import {drawTumbler} from './tumbler.ts'
+import {rand} from '../stage/math.ts'
+
+function pose(t:number,reduced:boolean){
+  const rest=t<0, rt=reduced?0:t
+  const hear=windowed(t,7.33,7.86,10.29,10.73),second=windowed(t,10.28,10.88,11.22,11.74)
+  const curious=rest?.21:windowed(t,16.35,18.98,38.5,39.63)
+  const lean=rest?.09:windowed(t,36.8,39.25,42.15,44.28)
+  const listen=windowed(t,7.27,7.88,11.25,11.87)
+  const awake=t<0?.3:1-ease(11.19,11.77,t)+windowed(t,17.04,17.8,42.98,44)
+  const breath=(Math.sin(rt*2.53)+.18*Math.sin(rt*4.31))*(lean>.95?.5:1.85)
+  const dx=breath*.28-hear*16+second*17-lean*32-curious*9
+  const dy=breath-listen*13+lean*13-curious*10
+  const turn=hear*9-second*7+lean*7
+  const lift=awake*9+listen*5+14*pulse(t,7.69,.19)+9*pulse(t,10.56,.2)
+  const yaw=rest?.021*Math.sin(rt*1.81):keys(t,[[6,-.084],[7.3,-.11],[7.73,.109],[8.6,.058],[9.8,.043],[10.58,-.046],[10.88,-.024],[11.77,-.14],[15.53,-.12],[16.4,-.074],[17.61,.012],[18.84,.102],[36,.065],[38.5,-.055],[41.2,-.04],[43.34,.075],[44.55,-.145]])
+  const tail= .068*Math.sin(rt*1.58-.7)-.146*pulse(t,8.13,.4)+.092*pulse(t,10.98,.42)-.077*lean
+  return {dx,dy,headX:643+dx-turn,headY:372+dy-lift,yaw,tail}
+}
+function tabletop(c:C,notes:HTMLCanvasElement|undefined){
+  spot(c,594,504,312,62,'#241516c7','#25141100')
+  paint(c,'M162 601 L555 473 L836 521 L827 543 L570 674Z','#603626',2)
+  paint(c,'M150 601 L545 475 L824 513 L821 534 L565 667Z',tint(c,757,513,768,536,'#5f3421','#efd5ac','#856454'),2)
+  paint(c,'M552 659 L821 525 M554 664 L822 530',null,.8,'#79563b')
+  paint(c,'M183 581 Q209 546 247 551 L542 469 Q683 483 823 512 L561 642Z',
+    tint(c,433,499,454,601,'#d7b98a','#fff2ca','#fcebc5','#d6ac76'),1.9,'#472916')
+  if(notes){
+    // From the reader's side the top left corner is nearest the camera.
+    // Both the printing and graphite follow the two edges of the same leaf.
+    c.save()
+    c.clip(new Path2D('M183 581 Q209 546 247 551 L542 469 Q683 483 823 512 L561 642Z'))
+    c.globalCompositeOperation='multiply'
+    c.imageSmoothingQuality='high'
+    c.drawImage(notes,251,466,579,154)
+    c.restore()
+  }
+
+  paint(c,'M154 600 Q169 521 238 542 Q351 573 537 600 Q609 612 565 671 L158 606Z',tint(c,328,551,312,598,'#765436','#eed8ae','#b08b62'),1.8,'#372522')
+}
+
+function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,phone:boolean,page:Paper,at:ReturnType<typeof pose>,reflection?:Reflection){
+  const {dx,dy,headX,headY,yaw,tail}=at
+  // Tail and spine behind the back edge of the desk.
+  c.save()
+  c.clip(new Path2D('M146 386 L1211 522 L1360 -181 L176 -190Z'))
+  c.save();c.translate(814+dx*.2,490)
+  c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()
+  c.restore()
+  tabletop(c,poster?undefined:page.deskSheet(c.canvas.width/c.canvas.height<1.01,t>=15))
+  readingArm(c,dx,dy,gx,t,phone)
+  c.save();c.clip(new Path2D('M146 386 L1211 522 L1360 -181 L176 -190Z'))
+  chest(c,dx,dy)
+  c.restore()
+  writingArm(c,p,dx,dy,t,poster)
+  spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
+  head(c,p,t,headX,headY,yaw,reduced,phone,reflection)
+}
+
+export class Studio {
+  private reflection=sheet(320,384)
+  constructor(private p:Paints,private page:Paper){}
+  draw(c:C,w:number,h:number,t:number,reduced:boolean,city?:HTMLCanvasElement){
+    const p=this.p, aspect=w/h, poster=t<0
+    const tall=1-ease(.79,1.53,aspect)
+    const phone=aspect<1.12
+    const span=phone?Math.max(502,Math.min(766,aspect*899)):mix(806,1000,ease(1.12,1.79,aspect))
+    const vw=Math.max(span,Math.min(1230,aspect*480))
+    const vh=vw/aspect
+    const compact=phone?0:1-ease(1.14,1.54,aspect)
+    const centerX=mix(500,557,tall)-compact*51
+    const centerY=mix(283,215,tall)-(phone?ease(.73,1.1,aspect)*73:0)
+    const gx=mix(354,404,tall),gy=315+24*tall
+    const back=poster?0:windowed(t,35.94,36,37.4,43.92)
+    const through=poster||t>30?0:ease(17.85,21.24,t)
+    const drift=poster||reduced?0:windowed(t,6.8,11.99,13,16)
+    const lens=1+.051*drift
+    const dive=reduced?0:through
+    let scale=w/vw*lens*(vw/150)**dive*(1+back*(phone?.045:.255))
+    const move=ease(0,.89,dive)
+    const x=mix(centerX+(25-31*tall)*drift-(poster?35*(1-tall):0),gx,move)
+    const y=mix(centerY+15*drift+back*28,gy+65,move)
+    let left=w/2-scale*x,top=h*(.5+.01*dive)-scale*y
+    const at=pose(t,reduced)
+    const eye=city&&eyeCamera(city,t,at.headX,at.headY,at.yaw,phone)
+    if(eye && t<37.79){
+      const away=.335*ease(35.56,36.25,t)+.665*ease(36.17,37.79,t)
+      const drift=ease(36.38,37.79,t)
+      const cx=mix(w/2,left+scale*eye.x,drift)
+      const cy=mix(h/2,top+scale*eye.y,drift)
+      scale=eye.zoom*(scale/eye.zoom)**away
+      left=cx-scale*eye.x;top=cy-scale*eye.y
+    }
+    c.save()
+    c.translate(left,top);c.scale(scale,scale)
+    // At macro scale only the face intersects the camera frustum.
+    if(eye&&t<36.5){
+      head(c,p,t,at.headX,at.headY,at.yaw,reduced,phone,eye.reflection)
+      c.restore()
+      return
+    }
+    const W=phone?Math.max(vw+20,525):Math.max(vw+20,1020)
+    const H=phone?Math.max(912,vh+20):Math.max(575,vh+20)
+    const bx=phone?centerX-W*.5:500-W*.5
+    const by=phone?445-H*.735:445-H*.79
+    const bg=phone?p['studio-phone']:p.studio
+    const y0=Math.min(by,y-h/2/scale-1), y1=Math.max(by+H,y+h/2/scale+1)
+    const x0=Math.min(bx,x-w/2/scale-1),x1=Math.max(bx+W,x+w/2/scale+1)
+    c.drawImage(bg,x0,y0,x1-x0,y1-y0)
+    const u=reduced?0:t
+    for(let i=1;i<=36;i++){
+      const life=rand(i)*6.28+u*.59
+      const radius=.32+rand(i+24)*.99
+      oval(c,(phone?365:239)+rand(i+71)*202+Math.sin(life)*22,
+        (phone?74:160)+rand(i*2.3)*281+Math.cos(life)*17,radius,radius,
+        'rgba(255,233,179,'+(.105+Math.sin(life)*.102)+')')
+    }
+    actor(c,p,t,gx,reduced,poster,phone,this.page,at,eye?.reflection)
+    const glow=poster?.12:.15*windowed(t,7.2,7.8,11.28,11.91)+.42*windowed(t,16.28,19.85,36.98,39.47)
+    c.save();c.globalCompositeOperation='screen'
+    c.globalAlpha*=glow
+    spot(c,gx,gy+61,367,339,'#ffdd8b','#eb972f72','#ff872400')
+    c.restore()
+    c.translate(gx,gy)
+    const r=this.reflection
+    r.clearRect(0,0,r.canvas.width,r.canvas.height)
+    r.drawImage(c.canvas,left+scale*(gx-100),top+scale*(gy-30),200*scale,240*scale,0,0,320,384)
+    drawTumbler(c,t,r.canvas,reduced,city)
+    c.restore()
+    // Anchor the fifth terminal to the tip of the extended paw at 10.20s.
+    // Keep the type and windows fixed as the camera drifts behind them.
+    const factor=reduced?0:ease(6.8,11.99,10.20)
+    const k=w/vw*(1+.051*factor)
+    return [w*.5+(326-centerX-(25-31*tall)*factor)*k,h*.5+(245-centerY-15*factor)*k] as [number,number]
+  }
+}
