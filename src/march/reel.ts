@@ -1,0 +1,53 @@
+import {type C} from '../overture/paint.ts'
+import {resource} from '../overture/film.ts'
+import {February,length as start} from '../february/reel.ts'
+import {falloff} from '../february/desk.ts'
+import {drawNight} from './night.ts'
+import {prepareTea,drawTea} from './tea.ts'
+import {preparePhoto} from './desktop.ts'
+import {drawDispatch} from './dispatch.ts'
+import {drawHarbor} from './harbor.ts'
+import {reveal} from './reveal.ts'
+import {caption} from './captions.ts'
+
+const names=['window','crt','arms-rest','kitchen','cup','specs','room','cradle','board'] as const
+type Plates=Record<typeof names[number],HTMLImageElement>
+export const length=169
+export class March {
+  private c:C
+  static async load(canvas:HTMLCanvasElement){
+    const plates={} as Plates
+    const [earlier]=await Promise.all([February.load(canvas),...names.map(async key=>{
+      const im=new Image()
+      im.src=resource('march/'+key+'.webp')
+      await im.decode()
+      plates[key]=im
+    })])
+    await prepareTea(plates.kitchen,plates.specs,plates.cup)
+    preparePhoto(earlier.windmillPhoto,earlier.plaster)
+    return new March(canvas,earlier,plates)
+  }
+  constructor(private canvas:HTMLCanvasElement,private earlier:February,private plates:Plates){
+    this.c=canvas.getContext('2d',{alpha:false})!
+  }
+  resize(w:number,h:number){this.earlier.resize(w,h)}
+  prepare(){this.earlier.prepare()}
+  get character(){return this.earlier.character}
+  get playset(){return {board:this.plates.board,plaster:this.earlier.plaster}}
+  frameAt(t:number,low=false){
+    if(t<start){this.earlier.frameAt(t,low);return}
+    const {width:w,height:h}=this.canvas
+    const {c,earlier,plates:im}=this
+    const p=earlier.character,photo=earlier.windmillPhoto
+    c.save()
+    if(t<140)drawNight(c,w,h,t-131,low,p,im.window,im.crt,im['arms-rest'])
+    else if(t<149)drawTea(c,w,h,t-140,low,p,im.kitchen,im.specs,im.cup)
+    else if(t<158)drawDispatch(c,w,h,t-149,low,p,im.room,im.cradle,im.cup,photo,earlier.plaster)
+    else if(t<158.95&&!low)reveal(c,w,h,t-158,earlier.plaster,im.board,photo)
+    else drawHarbor(c,w,h,t-158,low,earlier.plaster,im.board)
+    falloff(c,w,h)
+    caption(c,w,h,t,low)
+    c.restore()
+  }
+  dispose(){this.earlier.dispose()}
+}
