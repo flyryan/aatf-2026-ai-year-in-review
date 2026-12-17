@@ -1,0 +1,15 @@
+@import "../january/january.css";
+
+#notes .sourceHeader{gap:.64rem}
+#notes h2{margin-right:auto}
+#notes #month{flex:none;font:600 1rem/1.3 Work,sans-serif;min-width:6.3em;max-width:11rem;min-height:44px;padding:.4rem .52rem;color:#76221a;background:transparent;border:1px solid #9a764f82;border-radius:4px;color-scheme:light;cursor:pointer}
+#notes #month:hover{border-color:#9a2520}
+#notes [data-sources="0"]>:first-child{margin-top:0}
+@media(max-width:410px){
+  #notes .sourceHeader{gap:4px}
+  #notes h2{font-size:1rem}
+  #notes #month{font-size:16px;padding:.35rem .13rem}
+}
+@media(max-width:335px){
+  #notes .sourceHeader{padding-inline:13px 7px}
+}
