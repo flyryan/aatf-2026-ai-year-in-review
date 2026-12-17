@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {flightCount,flightView,formation,planeAt} from '../src/april/formation.ts'
 import {geometry} from '../src/april/flightPaper.ts'
-import {labelPose} from '../src/april/flightLabel.ts'
+import {flightLabel,labelPose} from '../src/april/flightLabel.ts'
 
 const views=[[1000,562.5],[390,844],[1110,1000],[1120,1000],[1680,620]].map(([w,h])=>flightView(w,h))
 
@@ -49,6 +49,27 @@ test('reduced motion presents only the two published limits, including after a s
   const january=labelPose(0,false),april=labelPose(8,false)
   for(const t of [8,2.399,2.4,3.7,5,0,4.35]){
     assert.deepEqual(labelPose(t,true),t<2.4?january:april)
+  }
+})
+
+test('a seek to a wave boundary never paints the next digit at subpixel height',()=>{
+  const stack=[],digits=[]
+  const c={
+    font:'',globalAlpha:1,
+    save(){stack.push([this.font,this.globalAlpha])},
+    restore(){[this.font,this.globalAlpha]=stack.pop()},
+    translate(){},
+    scale(x,y){assert.ok(y>.05)},
+    measureText(text){return {width:text.length*10}},
+    fillText(text){if(this.font.startsWith('900')&&text.length===1)digits.push(text)}
+  }
+  for(const [local,expected] of [[2.4,'1'],[3.7,'2'],[5,'3']]){
+    for(const offset of [0,179]){
+      digits.length=0
+      flightLabel(c,28,350,false,(local+offset)-offset,false)
+      assert.deepEqual(digits,[expected])
+      assert.equal(stack.length,0)
+    }
   }
 })
 
