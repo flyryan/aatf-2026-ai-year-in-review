@@ -2,7 +2,7 @@ import {type C,ease,mix,type,tint} from '../overture/paint.ts'
 import {caption as marchCaption,cues as before} from '../march/captions.ts'
 import {shots,descriptions} from './copy.ts'
 import {glassCaption} from './glassCaption.ts'
-import {april as cut} from './timing.ts'
+import {april as cut,dissolve} from './timing.ts'
 import {flightLabel} from './flightLabel.ts'
 
 export const cues:[number,string][]=[...before,...descriptions]
@@ -31,8 +31,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const paper=i===0?(low?1:1-ease(8.81,9.98,late)):0
   // The vignette belongs to the set. Keep it steady while the same
   // scorecard carries the old results into the publication date.
-  const court=i===3&&t<cut.card
-  const edge=[7.6+2.8*paper,7.6,8.12,court?6.08:6.45,6.45][i]
+  const court=i===3?(low?Number(t<cut.card):1-ease(dissolve,cut.card,t)):0
+  const edge=[7.6+2.8*paper,7.6,8.12,mix(6.45,6.08,court),6.45][i]
   c.save()
   if(i===0&&!low)c.globalAlpha*=ease(0,.41,late)
   if(small){
@@ -41,7 +41,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.fillRect(0,0,w,end)
   }else{
     c.save()
-    c.scale(w*(court?.74:.665),Math.min(h*1.11,size*(court?11.2:i<=1?13.45+10.55*paper:19)))
+    c.scale(w*mix(.665,.74,court),Math.min(h*1.11,size*(i<=1?13.45+10.55*paper:mix(19,11.2,court))))
     const shade=c.createRadialGradient(.21,.238,.195,.19,.237,.725)
     shade.addColorStop(0,ink+'ff')
     shade.addColorStop(.47,ink+Math.round(188+26*paper).toString(16))

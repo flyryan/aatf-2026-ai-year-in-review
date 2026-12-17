@@ -9,7 +9,8 @@ import {pressPose,pressCamera,contact,compression,release} from '../src/april/pr
 import {machineX} from '../src/april/roll.ts'
 import {feed,fixCount,roller,wheel} from '../src/april/counter.ts'
 import {flightAt,returns,playerAt,robotAt,lastDrive,catchTime} from '../src/april/ball.ts'
-import {catchPose,incoming} from '../src/april/catch.ts'
+import {incoming} from '../src/april/catch.ts'
+import {catchPose,finger,thumb,pocket} from '../src/april/grip.ts'
 
 const read=path=>readFileSync(path,'utf8')
 const near=(x,y,tolerance=1e-6)=>assert.ok(Math.abs(x-y)<tolerance,x+' vs '+y)
@@ -204,5 +205,45 @@ test('two forehands and two replies from Ace alternate with three bounces and cl
     const pt=catchPose(w,h,catchTime)
     const p=incoming(w,h,catchTime,[.82*w,.66*h],.01*w)
     near(p.x,pt.x);near(p.y,pt.y);near(p.r,pt.r)
+  }
+})
+
+test('Skunky catches the return palm out, then turns the same grip toward the camera',()=>{
+  const sounds=read('tools/april-score.py')
+  assert.ok(sounds.includes('place('+(cut.rally+catchTime-4).toFixed(2)+',glove'))
+  const distance=([x,y,z,r])=>Math.hypot(x-pocket[0],y-pocket[1],z-pocket[2])-r
+  const digits=t=>[0,1,2,3].map(i=>finger(i,t)).concat([thumb(t)])
+  for(const section of digits(catchTime))assert.ok(distance(section.at(-1))>1.4)
+  for(let i=0;i<=75;i++){
+    const t=4.24+i/60
+    for(const section of digits(t)){
+      assert.ok(distance(section.at(-1))<1.05,'loose grip at '+t)
+      assert.ok(Math.min(...section.map(distance))>.95,'finger inside the ball at '+t)
+    }
+  }
+  for(const [w,h] of [[390,844],[720,720],[1280,720],[1600,600]]){
+    const hit=catchPose(w,h,catchTime),show=catchPose(w,h,4.97)
+    assert.ok(hit.rotate(0,0,1)[2]<-.78&&show.rotate(0,0,1)[2]>.98)
+    assert.ok(hit.rotate(1,0,0)[0]<0&&show.rotate(1,0,0)[0]>0)
+    const from=[.79*w,.41*h]
+    let radius=.009*w
+    const start=incoming(w,h,lastDrive,from,radius)
+    near(start.x,from[0]);near(start.y,from[1])
+    for(let j=1;j<=46;j++){
+      const q=incoming(w,h,lastDrive+j*.01,from,.009*w)
+      assert.ok(q.r>radius)
+      radius=q.r
+    }
+    let previous=-1
+    for(let i=0;i<=120;i++){
+      const t=4.156+i/120
+      const p=catchPose(w,h,t),q=incoming(w,h,t,from,.009*w)
+      const facing=p.rotate(0,0,1)[2]
+      assert.ok(facing>previous-.001,'reversed wrist at '+t)
+      previous=facing
+      near(q.x,p.x);near(q.y,p.y);near(q.r,p.r)
+      near(Math.hypot((p.x-p.cx)/p.r,(p.y-p.cy)/p.r,p.bz),Math.hypot(...pocket))
+      assert.ok(q.x>q.r&&q.x+q.r<w&&q.y>q.r&&q.y+q.r<h)
+    }
   }
 })

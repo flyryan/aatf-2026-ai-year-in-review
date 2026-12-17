@@ -7,4 +7,7 @@ const flight=proof+10
 const press=flight+8
 const rally=press+10
 export const april={start,glass,test:glass+6,access:glass+16,proof,flight,press,rally,
-  card:rally+4.42,results:rally+5.24,end:rally+11} as const
+  card:rally+5.08,results:rally+5.24,end:rally+11} as const
+
+// As the wrist turns, carry the hand across from the arena to the desk.
+export const dissolve=april.card-.36

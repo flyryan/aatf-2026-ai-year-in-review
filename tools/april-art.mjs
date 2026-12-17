@@ -22,7 +22,7 @@ for(const slug of [...mockups,...backgrounds,...cutouts,...studies]){
   if(sha256!==createHash('sha256').update(bytes).digest('hex'))throw Error('Master changed: '+stem)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
   if(retired.has(slug))continue
-  const dest=(mockups.includes(slug)?'art':'public')+'/april/'+slug+'.webp'
+  const dest=(mockups.includes(slug)||slug==='catch'?'art':'public')+'/april/'+slug+'.webp'
   if(cutouts.includes(slug)){
     const spec=JSON.parse(await readFile('art/briefs/'+stem+'.json','utf8'))
     const {data,info}=await sharp(bytes).raw().toBuffer({resolveWithObject:true})

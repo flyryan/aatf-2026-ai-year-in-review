@@ -6,6 +6,7 @@ for a 60 fps detail from the pencil stroke through the windmill reveal.
 Use --april for the first 236 seconds or --april --chapter for 67 seconds.
 Use --april --glasswing for the 28-second pan and Mythos story at 60 fps.
 Use --april --rally for the flight, printing press and table tennis at 60 fps.
+Use --april --ace for the last 11 seconds with the rally and scorecard.
 Use --march for the first 169 seconds, --march --chapter for 38 seconds or --march --bridge for the 60 fps handoff.
 Use --february for the full 131 seconds or --february --chapter for 39 seconds.
 Use --february --puzzle for the 18-second music box sequence at 60 fps.
@@ -23,6 +24,7 @@ args.add_argument("--january",action="store_true")
 args.add_argument("--february",action="store_true")
 args.add_argument("--april",action="store_true")
 args.add_argument("--rally",action="store_true")
+args.add_argument("--ace",action="store_true")
 args.add_argument("--glasswing",action="store_true")
 args.add_argument("--march",action="store_true")
 args.add_argument("--bridge",action="store_true")
@@ -37,6 +39,8 @@ if opts.glasswing and (not opts.april or opts.chapter or opts.rally):
     args.error("Use --april --glasswing for the Mythos story.")
 if opts.rally and (not opts.april or opts.chapter):
     args.error("Use --april --rally for the flight through the publication date.")
+if opts.ace and (not opts.april or opts.chapter or opts.rally or opts.glasswing):
+    args.error("Use --april --ace for the table tennis scene alone.")
 if opts.april and (opts.march or opts.february or opts.january or opts.flight):
     args.error('Choose one cut at a time.')
 if opts.bridge and (not opts.march or opts.chapter):
@@ -59,11 +63,11 @@ if opts.glasswing:
     offset,duration,fps=169,28,60
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-force_key_frames","4,10,15,20","-af","afade=t=in:d=0.012,afade=t=out:st=27.5:d=0.5"]
-elif opts.rally:
-    stem=base+"-Rally"+("-Portrait" if opts.portrait else "")
-    offset,duration,fps=207,29,60
+elif opts.rally or opts.ace:
+    stem=base+("-Ace" if opts.ace else "-Rally")+("-Portrait" if opts.portrait else "")
+    offset,duration,fps=(225,11,60) if opts.ace else (207,29,60)
     w,h=(720,1280) if opts.portrait else (1280,720)
-    extra=["-force_key_frames","8,18,22.42","-af","afade=t=in:d=0.012"]
+    extra=["-force_key_frames","3.58,5.08" if opts.ace else "8,18,21.58,23.08","-af","afade=t=in:d=0.012"]
 elif opts.bridge:
     stem=base+"-Bridge"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=149,20,60
@@ -80,7 +84,7 @@ elif opts.flight:
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
 elif opts.april or opts.march or opts.february:
-    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,215,225,229.42) if offset<t<offset+duration]
+    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,215,225,228.58,230.08) if offset<t<offset+duration]
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]

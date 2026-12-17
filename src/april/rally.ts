@@ -2,8 +2,8 @@ import {type C,ease,pulse,spot,tint,paint,oval,keys} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {lens,plate,shot} from '../march/camera.ts'
 import {drawAce} from './ace.ts'
-import {flightAt,lastDrive,playerAt,returns,robotAt} from './ball.ts'
-import {incoming,paw,ping,releaseToPaw} from './catch.ts'
+import {catchTime,flightAt,lastDrive,playerAt,returns,robotAt} from './ball.ts'
+import {incoming,ping} from './catch.ts'
 
 function net(c:C){
   c.save();c.transform(1,.163,0,1,401,361)
@@ -93,7 +93,7 @@ function rallyView(w:number,h:number,t:number){
   const width=mobile?Math.max(686,813*a):Math.max(907,Math.min(1000,552*a))
   const k=1-ease(3.04,3.94,t)*.155
   const view=width*k
-  const pan=keys(t,[[0,.32],[.62,.09],[1.47,.94],[1.66,.96],[2.5,.06],[2.64,.07],[3.52,1],[4.8,1]])
+  const pan=keys(t,[[0,.32],[.62,.09],[1.47,.94],[1.66,.96],[2.5,.06],[2.64,.07],[3.52,1],[3.78,1],[4.88,.752]])
   const cx=500+(pan-.5)*(1000-view)
   return shot(w,h,cx,323,view,.5,mobile?.611:.578)
 }
@@ -106,7 +106,9 @@ function trail(c:C,w:number,h:number,t:number,low:boolean){
     return when<lastDrive?{x,y,r}:incoming(w,h,when,[x,y],r)
   }
   const {x,y,r}=position(t)
-  if(!low&&t<3.865){
+  if(!low&&t<catchTime){
+    c.save()
+    c.globalAlpha*=1-ease(3.868,4.028,t)
     for(let j=0;j<3;j++){
       const path=new Path2D()
       const dt=t-returns.findLast(q=>q.t<=t)!.t
@@ -121,14 +123,15 @@ function trail(c:C,w:number,h:number,t:number,low:boolean){
       }
       paint(c,path,null,r*(j===1?.23:.112),tint(c,from.x,from.y,x,y,'#fffce800','#fffce841','#fffce89c'))
     }
+    c.restore()
   }
   const at=returns.find(q=>Math.abs(t-q.t)<.042&&q.hit!=='in flight')
   const angle=at&&at.hit!=='table'?1.57:0
   ping(c,x,y,r,at?pulse(t,at.t,.023):0,angle)
 }
 
-export function drawRally(c:C,w:number,h:number,age:number,low:boolean,hall:HTMLImageElement,bat:HTMLImageElement,caught:HTMLImageElement){
-  const t=low?(age<1.8?1.57:age<3.52?3.38:4.29):age
+export function drawRally(c:C,w:number,h:number,age:number,low:boolean,hall:HTMLImageElement,bat:HTMLImageElement){
+  const t=low?(age<1.8?1.57:age<3.52?lastDrive:4.96):age
   const cam=rallyView(w,h,t)
   c.save();lens(c,cam)
   if(hall.height>hall.width){
@@ -151,15 +154,6 @@ export function drawRally(c:C,w:number,h:number,age:number,low:boolean,hall:HTML
   c.restore()
   if(!low)contacts(c,t)
   c.restore()
-  const grip=releaseToPaw(t)
-  if(grip<1){
-    c.save();c.globalAlpha*=1-grip
-    trail(c,w,h,t,low)
-    c.restore()
-  }
-  // Both forehands hit the far face. The black rubber, grip and index
-  // finger must occlude the ball, its streak and the impact marks.
-  c.save();lens(c,cam);drives(c,t,bat);c.restore()
   const v=ease(3.685,4.268,t)
   if(v>0){
     c.save()
@@ -168,6 +162,8 @@ export function drawRally(c:C,w:number,h:number,age:number,low:boolean,hall:HTML
     c.fillRect(0,0,w,h)
     c.restore()
   }
-  paw(c,caught,w,h,t,'back')
-  paw(c,caught,w,h,t,'front')
+  if(t<catchTime)trail(c,w,h,t,low)
+  // Both forehands hit the far face. The black rubber, grip and index
+  // finger must occlude the ball, its streak and the impact marks.
+  c.save();lens(c,cam);drives(c,t,bat);c.restore()
 }
