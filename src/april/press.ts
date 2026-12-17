@@ -7,7 +7,7 @@ import {pressPose,pressCamera} from './pressPose.ts'
 import {machine,roll} from './roll.ts'
 
 export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
-  room:HTMLImageElement,printer:HTMLImageElement){
+  room:HTMLImageElement,printer:HTMLImageElement,emblem:HTMLImageElement){
   const t=low?(age<6.6?3.3:8.98):age
   const gaze=ease(.84,2.29,t),count=ease(1,6.15,t)
   const lean=windowed(t,1.15,4.92,5.44,6.27)
@@ -33,7 +33,7 @@ export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
   c.save()
   c.translate(318,171+.42*Math.sin(47*t)*rotation)
   c.scale(.442,.442)
-  machine(c,printer,t)
+  machine(c,printer,t,emblem)
   c.restore()
   roll(c,t)
   stampHand(c,arm)

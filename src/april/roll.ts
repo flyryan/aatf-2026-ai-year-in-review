@@ -27,7 +27,7 @@ function gear(c:C,x:number,y:number,rx:number,ry:number,spin:number,n:number){
   c.rotate(spin);paint(c,'M-.126 0H.126',null,.04,border)
   c.restore()
 }
-export function machine(c:C,image:HTMLImageElement,t:number){
+export function machine(c:C,image:HTMLImageElement,t:number,emblem:HTMLImageElement){
   const run=feed(t),spin=.315*run+.36*ease(.42,.99,t)+.61*ease(6.6,6.91,t)
   c.drawImage(image,0,0,1000,750)
   gear(c,270,424,46,61,spin,14)
@@ -38,6 +38,19 @@ export function machine(c:C,image:HTMLImageElement,t:number){
     c.rotate(TAU/3)
     oval(c,0,-43,5,5,'#94592d',0,1.55,'#492b1d')
     oval(c,0,-45,3,2,'#ffe4a4')
+  }
+  c.restore()
+  // The same four brass wings are inlaid beside the counter. The final
+  // tick catches the metal rim a moment before the stamp arrives.
+  c.save()
+  c.transform(1,-.121,.087,1,454,260)
+  c.drawImage(emblem,-47,-35.25,94,70.5)
+  const shine=pulse(t,.962,.17)+pulse(t,6.65,.14)
+  if(shine>.007){
+    c.globalCompositeOperation='lighter'
+    c.globalAlpha*=shine*.82
+    spot(c,3,0,34,33,'#fff6be','#ffc85466','#ffa54400')
+    paint(c,'M0 -30Q1 -1 23 0Q1 1 0 30Q-1 1 -23 0Q-1 -1 0 -30Z','#fff0c0')
   }
   c.restore()
   // Project all three drums into the brass bezel. Carry between adjacent

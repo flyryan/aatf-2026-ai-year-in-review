@@ -5,6 +5,29 @@ import {type Specimen,type Wing,plate} from './specimen.ts'
 
 function lights(c:C,s:Specimen,w:Wing,t:number){
   c.save();c.globalCompositeOperation='lighter'
+  // Short streaks of window light run out from the hinges as the glass
+  // opens. Let them die completely before either test begins.
+  const warm=windowed(t,1.78,2.58,5.18,5.92)+.67*windowed(t,20.71,21.32,22.88,23.89)
+  if(warm>0){
+    const start=t<6?1.83:20.93
+    const scan=(t-start)*.362
+    const delay=w.hind?.17:0
+    for(const [j,p] of w.pins.entries()){
+      const at=Math.hypot(p.x-500,p.y-373)/562+delay
+      const a=pulse(scan,at,.13)
+      if(a<.012)continue
+      const r=9+22*a
+      c.globalAlpha=warm*a*(j%6===0?.9:.36)
+      c.drawImage(j%6===0?s.flare:s.dot,p.x-r,p.y-r,r*2,r*2)
+      const k=ease(.18,.85,a)
+      if(k){
+        const line=new Path2D()
+        line.moveTo(p.x,p.y)
+        line.lineTo(mix(p.x,500,.115*k),mix(p.y,373,.115*k))
+        paint(c,line,null,1.85,'#ffdb9368')
+      }
+    }
+  }
   if(!w.hind&&t>=opus[0]&&t<11.47){
     const first=w.sign===-1
     const age=t-opus[Number(!first)]
@@ -60,7 +83,7 @@ function legs(c:C,f:Flight,t:number,sign:number){
     const rootX=f.base[0]*sign*18+f.axis[0]*i*22,rootY=f.base[1]*sign*18+f.axis[1]*i*22
     const dx=-27*i+sign*(28+27*rest)
     const bend=rest*16+.68*Math.sin(t*9+i)
-    const foot=102+13*i+sign*8+4*pulse(t,keyContact,.06)
+    const foot=99-4*i+sign*7+4*pulse(t,keyContact,.06)
     const shin=new Path2D()
     shin.moveTo(rootX,rootY)
     shin.lineTo(rootX+dx*.96,23+5*i-bend)
