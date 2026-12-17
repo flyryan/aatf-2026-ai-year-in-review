@@ -23,8 +23,11 @@ test('April preserves all 30 reports and their citations, with five chronologica
   for(const [i,s] of stories.entries()){
     const cues=shots.filter(q=>q.at>=at&&q.at<at+s.film.seconds)
     assert.equal(cues[0].at,at)
-    const words=cues.flatMap(q=>[sentence(q.headline),i===0?sentence(q.detail):''])
-    assert.equal(words.filter(Boolean).join(' '),s.film.line)
+    if(i===0){
+      assert.deepEqual(s.film.cues.map(q=>at+q.at),cues.map(q=>q.at))
+      assert.deepEqual(s.film.cues.filter(q=>q.append).map(q=>q.at),[11])
+      assert.deepEqual(s.film.line.split('\n'),cues.map(q=>[sentence(q.headline),sentence(q.detail)].filter(Boolean).join(' ')))
+    }else assert.equal(cues.map(q=>sentence(q.headline)).join(' '),s.film.line)
     at+=s.film.seconds
   }
   assert.equal(at,232)

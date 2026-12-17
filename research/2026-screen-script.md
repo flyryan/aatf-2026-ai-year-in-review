@@ -126,9 +126,21 @@ Turn the windmill photo into AATF’s own tabletop game. A marble stops at a gap
 
 **02:49–03:13** · 24 seconds
 
-> Anthropic unveiled Claude Mythos Preview. It found a 27-year-old security flaw in OpenBSD. In Anthropic’s Firefox test, Opus 4.6 produced a working exploit twice. Mythos did it 181 times. Anthropic restricted access to Mythos. Through Project Glasswing, security teams got early access to patch flaws before attackers could exploit them.
+> Anthropic unveiled Claude Mythos Preview. It found a 27-year-old OpenBSD vulnerability.
 
-A mechanical butterfly lifts off a brass key. Two lights appear in its glass wings, then fade. For Mythos, 181 lights sweep across those same wings. The butterfly folds its wings and lands on the key as the story turns to who could use the model. *Two glass notes for Opus. A rising run of 181 notes for Mythos. The brass wings fold and the feet touch the key.* [Apr 7 · Anthropic](https://www.anthropic.com/glasswing)
+**02:55**
+
+> In Anthropic’s Firefox lab test, Opus 4.6 built a working exploit twice.
+
+**03:00**
+
+> Mythos succeeded 181 times. Each light marks a successful attempt.
+
+**03:05**
+
+> Anthropic restricted access to Mythos. Apple and Microsoft joined Project Glasswing to patch flaws before attackers could exploit them.
+
+The camera pans from March’s windmill to a butterfly perched on a key. Three wingbeats lift it into a turn. Two lights appear in the glass wings, then fade. For Mythos, 181 lights sweep across the same wings. The butterfly banks, slows and lands back on the key. *Brass hinges click with the wingbeats. Two glass notes mark the Opus results. A rising run of 181 notes follows for Mythos. The key taps the wood on landing.* [Apr 7 · Anthropic](https://www.anthropic.com/glasswing)
 
 **03:13–03:23** · 10 seconds
 

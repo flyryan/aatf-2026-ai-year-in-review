@@ -185,7 +185,7 @@
     if(i!==entry){
       entry=i;
       pick.value=String(chapterTimes.get(shot.month));
-      if(!shot.clock)get("spoken").textContent=shot.line||"No caption";
+      if(!shot.clock&&!shot.cues)get("spoken").textContent=shot.line||"No caption";
       get("spoken").classList.toggle("noCaption",!shot.line);
       get("captionpaper").classList.toggle("withTime",shot.clock);
       get("watchInline").hidden=!shot.clock;
@@ -195,7 +195,10 @@
       get("previous").disabled=i===0;
       get("advance").disabled=i===timeline.length-1;
     }
-    if(shot.clock){
+    if(shot.cues){
+      const cue=shot.cues.findLast(q=>q.at<=at-shot.start);
+      if(get("spoken").textContent!==cue.text)get("spoken").textContent=cue.text;
+    }else if(shot.clock){
       const state=fermatAt(at-shot.start);
       const caption=shot.line.split("\n")[state.phase==="done"?1:0];
       if(get("spoken").textContent!==caption)get("spoken").textContent=caption;

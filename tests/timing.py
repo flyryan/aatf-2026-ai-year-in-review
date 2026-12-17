@@ -37,7 +37,16 @@ def exercise(p):
         assert p.input_value("#playhead")==str(elapsed)
         assert p.locator('#scenePicker option:checked').text_content()==row["Chapter"]
         interval=int(row["Seconds"])
-        if row["Chapter"]=="November" and interval==20:
+        if row["Chapter"]=="April" and interval==24:
+            release,opus,mythos,access=row["On screen"].splitlines()
+            expect(p.locator('#spoken')).to_have_text(release)
+            for dt,caption in [(6,opus),(5,opus+' '+mythos),(5,access)]:
+                p.clock.fast_forward(dt*1000)
+                expect(p.locator('#spoken')).to_have_text(caption)
+                if mythos in caption:
+                    sample(p,"script-glasswing")
+            p.clock.fast_forward(8000)
+        elif row["Chapter"]=="November" and interval==20:
             for dt, label in [(9,"Sep · 264 h"),(2,"Rewinding"),(1,"Nov · 0 h"),(2,"Nov · 30 h")]:
                 p.clock.fast_forward(dt*1000)
                 expect(p.locator('#watchLabel')).to_have_text(label)

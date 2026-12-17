@@ -98,25 +98,38 @@ def screen_script():
            '[Editorial outline](2026-outline.md) · [Production plan](production-plan.md) · [Editing list](2026-shot-list.csv)',
            '## Opening']
     rows = [['Chapter','In (hh:mm:ss)','Out (hh:mm:ss)','Seconds','On screen','Staging','Sound','Catalog IDs','Source links']]
-    def shot(name,start,end,line,staging,sound,ids):
+    def shot(name,start,end,line,staging,sound,ids,cues=None):
         time_in,time_out=stamp_clock(start),stamp_clock(end)
         clock='s56' in ids
         if clock:
             ids=['s46','s56']
         captions=line.split('\n')
-        cuts=[start,start+14,end] if clock else [start,end]
+        if cues:
+            assert not clock and cues[0]['at']==0 and not cues[0].get('append')
+            cuts=[start+cue['at'] for cue in cues]+[end]
+        else:
+            cuts=[start,start+14,end] if clock else [start,end]
         assert len(captions)==len(cuts)-1
         for caption,a,b in zip(captions,cuts,cuts[1:]):
-            assert b > a and len(caption.split())*60 <= 150*(b-a-1.5), (name, caption)
+            # A continuous shot needs one settling interval. A new
+            # caption on the same picture can use its whole interval.
+            settle=1.5 if a==start or not cues else 0
+            assert b > a and len(caption.split())*60 <= 150*(b-a-settle), (name, caption)
         timeline.append(dict(month=name, start=start, end=end, line=line,
                              direction=staging, sound=sound, refs=mini_links(ids),
                              clock=clock))
+        if cues:
+            changes=[]
+            for caption,cue in zip(captions,cues):
+                text=changes[-1]['text']+' '+caption if cue.get('append') else caption
+                changes.append(dict(at=cue['at'],text=text))
+            timeline[-1]['cues']=changes
         rows.append([name,'00:'+time_in,'00:'+time_out,end-start,line,staging,sound,', '.join(ids),
                      '\n'.join(data[k]['sources'][0]['url'] for k in ids)])
         doc.append('**'+time_in+'–'+time_out+'** · '+str(end-start)+' seconds')
         for caption,a in zip(captions,cuts):
             if a!=start:
-                doc.append('**'+stamp_clock(a)+'** · November run complete')
+                doc.append('**'+stamp_clock(a)+'**'+(' · November run complete' if clock else ''))
             if caption:
                 doc.append('> '+caption)
         doc.append(staging+(' *'+sound+'*' if sound else '')+(' '+refs(ids) if ids else ''))
@@ -129,7 +142,7 @@ def screen_script():
         doc.append('## '+m['name'])
         for s in m['sequence']:
             r=s['film']
-            shot(m['name'],r['start'],r['end'],r['line'],r['move'],r.get('sound',''),s['refs'])
+            shot(m['name'],r['start'],r['end'],r['line'],r['move'],r.get('sound',''),s['refs'],r.get('cues'))
     doc.append('## End credits')
     for t,title,body in book['finale']:
         a,b=span(t)

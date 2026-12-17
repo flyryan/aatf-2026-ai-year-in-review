@@ -14,7 +14,7 @@ export function glassCaption(c:C,w:number,h:number,t:number,low:boolean){
   const x=.058*w,y=h*(small?.057:.183)
   c.save();c.globalAlpha*=chapter
   if(small){
-    const end=y+size*9.7
+    const end=y+size*(test?11.65:9.7)
     c.fillStyle=tint(c,0,0,0,end,'#061623','#061623ff','#061623dc','#061623cb','#06162300')
     c.fillRect(0,0,w,end)
   }else{
@@ -30,7 +30,7 @@ export function glassCaption(c:C,w:number,h:number,t:number,low:boolean){
   function headline(index:number,alpha:number){
     if(alpha<=0)return
     c.save();c.globalAlpha*=alpha
-    for(const [i,line] of shots[index].headline.entries()){
+    for(const line of shots[index].headline){
       const emph=typeof line!=='string',f=size*(emph?line[1]:1)
       top+=1.115*f
       if(index===1&&emph&&!low&&t<9.02)continue
@@ -40,7 +40,7 @@ export function glassCaption(c:C,w:number,h:number,t:number,low:boolean){
         type(c,count+(count===1?' time.':' times.'),0,top,f,gold,'900 Gotham','left',limit)
       }else{
         c.save()
-        if(index===1&&i===3&&!low)c.globalAlpha*=ease(9,9.29,t)
+        if(index===1&&emph&&!low)c.globalAlpha*=ease(9,9.29,t)
         if(c.globalAlpha>.0001)type(c,emph?line[0]:line,0,top,f,emph?gold:paper,emph?'900 Gotham':'700 Gotham','left',limit)
         c.restore()
       }
@@ -51,16 +51,16 @@ export function glassCaption(c:C,w:number,h:number,t:number,low:boolean){
   if(test){
     top+=size*.57
     headline(2,low?Number(t>=11):ease(10.98,11.37,t))
-  }else{
-    const reveal=low?1:access?ease(16.93,17.37,t):ease(1.76,2.16,t)
-    if(reveal>0){
-      c.globalAlpha*=reveal
-      top+=size*.45
-      const f=size*(small?.74:.731)
-      for(const line of shot.detail){
-        top+=f*1.28
-        type(c,line,0,top,f,paper,'600 Work','left',limit)
-      }
+  }
+  const reveal=test?(low?Number(t>=11):ease(11,11.4,t)):low?1:access?ease(16.93,17.37,t):ease(1.76,2.16,t)
+  if(reveal>0){
+    c.globalAlpha*=reveal
+    top+=size*.45
+    const f=size*(test?.64:small?.74:.731)
+    const lines=test?shots[2].detail:shot.detail
+    for(const line of small&&test?[lines.join(' ')]:lines){
+      top+=f*1.28
+      type(c,line,0,top,f,paper,'600 Work','left',limit)
     }
   }
   c.restore()
