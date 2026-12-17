@@ -11,7 +11,7 @@ Open the [standalone player](../../AATF-2026-April.html) and select **Play April
 | 0:28–0:38 | 3:17–3:27 | The camera moves down the desk to a sheet of paper. Skunky writes 6, 10 and 15. Each pair shares a factor. Each factor adds a pitch to the chord. The triangle opens onto the skyline. |
 | 0:38–0:46 | 3:27–3:35 | January’s hundred paper planes return. Two more groups of a hundred bank in from opposite sides. The date, model version and agent count roll forward as the woodwinds and horn join the strings. |
 | 0:46–0:56 | 3:35–3:45 | Look for the glasswing beside the counter. The press prints one line for each of Mozilla’s 271 fixes. Skunky leans over the sheet, turns his left wrist and brings the stamp down at 0:54.10. |
-| 0:56–1:07 | 3:45–3:56 | Ace returns the first shot and misses the second. Skunky catches the ball. The April 2025 scorecard turns to the December and March wins beside the April 2026 publication date. |
+| 0:56–1:07 | 3:45–3:56 | Ace drives the second return toward us. Skunky catches the ball and turns his paw to show it. The April 2025 scorecard turns to the December and March wins beside the April 2026 publication date. |
 
 ## Editorial choices
 

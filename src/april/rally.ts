@@ -2,7 +2,7 @@ import {type C,ease,pulse,spot,tint,paint,oval,keys} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {lens,plate,shot} from '../march/camera.ts'
 import {drawAce} from './ace.ts'
-import {flightAt,playerAt,returns,robotAt} from './ball.ts'
+import {flightAt,lastDrive,playerAt,returns,robotAt} from './ball.ts'
 import {incoming,paw,ping,releaseToPaw} from './catch.ts'
 
 function net(c:C){
@@ -54,7 +54,7 @@ function reflection(c:C,t:number){
   c.clip(new Path2D('M60 400L638 334L952 367L373 487Z'))
   spot(c,hand.x+38,414,95,14,'#18192a8a','#161b2300')
   spot(c,machine.x-22,362,87,12,'#11122360','#0c142100')
-  if(t<3.583){
+  if(t<lastDrive){
     c.save()
     c.globalAlpha*=.96-.71*ease(0,140,z)
     const scale=r*(1.07+z*.0125)
@@ -67,10 +67,10 @@ function reflection(c:C,t:number){
 function contacts(c:C,t:number){
   for(const q of returns){
     const dt=t-q.t
-    if(dt<0||dt>.17||q.hit==='in flight'||q.hit==='catch')continue
+    if(dt<0||dt>.17||q.hit==='in flight')continue
     c.save()
     const table=q.hit==='table'
-    c.translate(q.x,q.floor-q.z-(table?0:q.r))
+    c.translate(q.x+(q.hit==='player'?18:0),q.floor-q.z-(table?0:q.r))
     c.scale(q.r,q.r)
     c.rotate(table?0:q.hit==='ace'?-1.58:1.58)
     c.globalAlpha*=1-ease(.042,.163,dt)
@@ -101,9 +101,9 @@ function rallyView(w:number,h:number,t:number){
 function trail(c:C,w:number,h:number,t:number,low:boolean){
   const position=(when:number)=>{
     const cam=rallyView(w,h,t)
-    const q=flightAt(Math.min(when,3.58)),s=w/cam.width
+    const q=flightAt(Math.min(when,lastDrive)),s=w/cam.width
     const x=(q.x-cam.left)*s,y=(q.y-cam.top)*s,r=q.r*s
-    return when<3.58?{x,y,r}:incoming(w,h,when,[x,y],r)
+    return when<lastDrive?{x,y,r}:incoming(w,h,when,[x,y],r)
   }
   const {x,y,r}=position(t)
   if(!low&&t<3.865){
@@ -122,7 +122,7 @@ function trail(c:C,w:number,h:number,t:number,low:boolean){
       paint(c,path,null,r*(j===1?.23:.112),tint(c,from.x,from.y,x,y,'#fffce800','#fffce841','#fffce89c'))
     }
   }
-  const at=returns.find(q=>Math.abs(t-q.t)<.042&&q.hit!=='in flight'&&q.hit!=='catch')
+  const at=returns.find(q=>Math.abs(t-q.t)<.042&&q.hit!=='in flight')
   const angle=at&&at.hit!=='table'?1.57:0
   ping(c,x,y,r,at?pulse(t,at.t,.023):0,angle)
 }
@@ -143,7 +143,6 @@ export function drawRally(c:C,w:number,h:number,age:number,low:boolean,hall:HTML
   reflection(c,t)
   drawAce(c,t)
   net(c)
-  drives(c,t,bat)
   c.save();c.globalCompositeOperation='screen'
   for(let j=1;j<45;j++){
     const x=380+566*rand(23*j)+4*Math.sin(.85*t+j),y=26+263*rand(11*j)+4*t
@@ -152,6 +151,15 @@ export function drawRally(c:C,w:number,h:number,age:number,low:boolean,hall:HTML
   c.restore()
   if(!low)contacts(c,t)
   c.restore()
+  const grip=releaseToPaw(t)
+  if(grip<1){
+    c.save();c.globalAlpha*=1-grip
+    trail(c,w,h,t,low)
+    c.restore()
+  }
+  // Both forehands hit the far face. The black rubber, grip and index
+  // finger must occlude the ball, its streak and the impact marks.
+  c.save();lens(c,cam);drives(c,t,bat);c.restore()
   const v=ease(3.685,4.268,t)
   if(v>0){
     c.save()
@@ -161,11 +169,5 @@ export function drawRally(c:C,w:number,h:number,age:number,low:boolean,hall:HTML
     c.restore()
   }
   paw(c,caught,w,h,t,'back')
-  const grip=releaseToPaw(t)
-  if(grip<1){
-    c.save();c.globalAlpha*=1-grip
-    trail(c,w,h,t,low)
-    c.restore()
-  }
   paw(c,caught,w,h,t,'front')
 }

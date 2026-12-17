@@ -166,7 +166,7 @@ The butterfly returns in a glint on the brass press. Each check mark stands for 
 
 > Sony’s table tennis robot lost both matches against the pros. By the time Nature published the results, Ace had beaten four pros.
 
-The ball lands in Skunky’s paw. Turn the April 2025 scorecard to the later wins and show the publication date beside it. Bring both back in June. *Three racket hits, four bounces, a catch and the scorecard turning.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
+Ace drives the second return toward the camera. Skunky catches the ball, then turns his paw to show it. Turn the April 2025 scorecard to the later wins and show the publication date beside it. Bring both back in June. *Four racket hits, three bounces, a catch and the scorecard turning.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
 
 ## May
 

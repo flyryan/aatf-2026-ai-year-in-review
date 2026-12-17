@@ -1,6 +1,9 @@
 import {mix,keys,ease,pulse} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 
+export const lastDrive=3.58
+export const catchTime=4.04
+
 // The table is the plane of contact. x and floor are points in its
 // projection, z is the height above the felt. The first shot is already
 // under way. Every change of impulse after it has a sound in the score.
@@ -12,8 +15,7 @@ export const returns=[
   {t:2.11,x:331,floor:409,z:0,r:10.26,hit:'table'},
   {t:2.54,x:164,floor:433,z:103,r:11.35,hit:'player'},
   {t:3.03,x:608,floor:359,z:0,r:8.95,hit:'table'},
-  {t:3.58,x:822,floor:377,z:0,r:10.22,hit:'table'},
-  {t:4.04,x:877,floor:454,z:71,r:21,hit:'catch'}
+  {t:lastDrive,x:806,floor:360,z:105,r:9.02,hit:'ace'}
 ] as const
 
 export function flightAt(t:number){
@@ -40,12 +42,13 @@ export function playerAt(t:number){
 
 export function robotAt(t:number){
   const hit=ease(1.485,1.706,t)-ease(1.71,2.19,t)
-  const miss=ease(3.082,3.517,t)-ease(3.55,4.26,t)
-  const x=keys(t,[[0,708],[.67,746],[1.29,821],[1.47,831],[1.87,703],[2.59,731],[3.066,795],[3.533,694],[4.69,776]])-41*hit
-  const y=keys(t,[[0,238],[.68,246],[1.28,273],[1.505,267],[1.751,226],[2.5,239],[3.02,283],[3.393,222],[3.71,213],[4.72,275]])
-  const angle=keys(t,[[0,.19],[1.23,.42],[1.51,.18],[1.79,-.04],[2.31,.26],[3.06,.52],[3.53,-.15],[4.36,.18]])
-  const narrow=1-.34*pulse(t,1.54,.145)-.24*miss
-  const sx=863+63*ease(701,831,x)+21*miss,sy=301+.084*(sx-878)
+  // The second stroke catches the rising ball on the red rubber. Open
+  // the blade toward the lens and follow through past the contact point.
+  const x=keys(t,[[0,708],[.67,746],[1.29,821],[1.47,831],[1.87,703],[2.59,731],[3.066,795],[3.38,849],[3.78,783],[4.51,736],[5.28,757]])-41*hit
+  const y=keys(t,[[0,238],[.68,246],[1.28,273],[1.505,267],[1.751,226],[2.5,239],[3.02,283],[3.38,269],[3.78,223],[4.82,268]])
+  const angle=keys(t,[[0,.19],[1.23,.42],[1.51,.18],[1.79,-.04],[2.31,.26],[3.06,.52],[3.38,.32],[3.78,-.16],[4.82,.18]])
+  const narrow=1-.34*pulse(t,1.54,.145)-.2*pulse(t,3.23,.25)-.14*pulse(t,3.92,.27)
+  const sx=863+63*ease(701,831,x)+9*ease(2.91,3.38,t),sy=301+.084*(sx-878)
   const wx=x+57*narrow*Math.cos(angle),wy=y+53*Math.sin(angle)+11
   // Solve the two hinged carbon spars from the slider and racket socket.
   const dx=wx-sx,dy=wy-sy,d=Math.hypot(dx,dy)

@@ -8,7 +8,7 @@ import {april as cut} from '../src/april/timing.ts'
 import {pressPose,pressCamera,contact,compression,release} from '../src/april/pressPose.ts'
 import {machineX} from '../src/april/roll.ts'
 import {feed,fixCount,roller,wheel} from '../src/april/counter.ts'
-import {flightAt,returns,playerAt,robotAt} from '../src/april/ball.ts'
+import {flightAt,returns,playerAt,robotAt,lastDrive,catchTime} from '../src/april/ball.ts'
 import {catchPose,incoming} from '../src/april/catch.ts'
 
 const read=path=>readFileSync(path,'utf8')
@@ -67,7 +67,7 @@ test('accessible descriptions separate January’s limit, the 2025 matches and t
   assert.doesNotMatch(cues.get(207),/300/)
   assert.match(cues.get(209.4),/April 20.*Kimi K2\.6.*up to 300/)
   assert.match(cues.get(215),/April 21.*271 security flaws.*Firefox.*Claude Mythos Preview/)
-  assert.match(cues.get(225),/April 2025.*lost both matches.*illustrates.*three of five/)
+  assert.match(cues.get(225),/April 2025.*lost both matches.*illustrates.*returns two forehands.*second return.*three of five/)
   assert.match(cues.get(230.24),/April 22, 2026.*four pros.*one pro in December 2025 and three more in March 2026/)
 })
 
@@ -158,8 +158,14 @@ test('Skunky leads with his head, carries the stamp through its arc and follows 
   near(pressPose(9.65).neckX,start.neckX,.02)
 })
 
-test('the rally hits three blades and four table contacts, clears the net and misses the last return',()=>{
-  assert.deepEqual(returns.slice(1).map(q=>q.t),[.62,1.15,1.57,2.11,2.54,3.03,3.58,4.04])
+test('two forehands and two replies from Ace alternate with three bounces and clear the net',()=>{
+  assert.deepEqual(returns.slice(1).map(q=>q.t),[.62,1.15,1.57,2.11,2.54,3.03,3.58])
+  assert.deepEqual(returns.slice(1).map(q=>q.hit),['player','table','ace','table','player','table','ace'])
+  const sounds=read('tools/april-score.py').split('RALLY = (')[1].split(')\n\n')[0]
+  for(const q of returns.slice(1)){
+    const impact=q.hit==='ace'?'robot':q.hit==='player'?'far':'table'
+    assert.ok(sounds.includes('('+(cut.rally+q.t-4).toFixed(2)+',"'+impact+'"'))
+  }
   for(const [i,q] of returns.entries()){
     const p=flightAt(q.t)
     near(p.x,q.x);near(p.y+p.z+p.r,q.floor);near(p.z,q.z)
@@ -188,13 +194,15 @@ test('the rally hits three blades and four table contacts, clears the net and mi
       crossings++
       assert.ok(p.z>50)
     }
-    if(t>2.94)assert.ok(Math.hypot((r.x-p.x)/r.narrow,r.y-p.y)>42+p.r)
     side=left
   }
   assert.equal(crossings,3)
+  const contact=flightAt(lastDrive),r=robotAt(lastDrive)
+  assert.ok(contact.z>90&&Math.hypot((r.x-contact.x)/r.narrow,r.y-contact.y)+contact.r<35)
+  assert.ok(robotAt(lastDrive-.05).x>r.x&&robotAt(lastDrive+.05).x<r.x)
   for(const [w,h] of [[390,844],[720,720],[1280,720],[1280,520]]){
-    const pt=catchPose(w,h,4.04)
-    const p=incoming(w,h,4.04,[.82*w,.66*h],.01*w)
+    const pt=catchPose(w,h,catchTime)
+    const p=incoming(w,h,catchTime,[.82*w,.66*h],.01*w)
     near(p.x,pt.x);near(p.y,pt.y);near(p.r,pt.r)
   }
 })

@@ -425,7 +425,7 @@ def report():
 
 
 # Event times and positions are in listener coordinates, positive to the
-# near-right side. Successive table bounces lose height and high frequencies.
+# near-right side. Ace drives the fourth shot straight toward the listener.
 RALLY = (
     (221.62,"far", -.32,-25.1,1.03),
     (222.15,"table",.16,-26,.98),
@@ -433,7 +433,7 @@ RALLY = (
     (223.11,"table",-.11,-26.7,1.04),
     (223.54,"far",-.32,-24.3,1.01),
     (224.03,"table",.11,-25.5,1.025),
-    (224.58,"table",.41,-28.3,.96),
+    (224.58,"robot",.42,-22.8,1.04),
 )
 
 
@@ -462,9 +462,8 @@ def rally():
         # Distinct floor and wall returns keep the action inside the hall.
         for dt,loss,side in ((.014,15.5,.61),(.033,18,-.73),(.056,21,-.39)):
             place(at+dt,x,level-loss,side*pan,0,.12)
-    # The servo moves into the forehand. One short sweep after the return
-    # crosses empty air, leaving the second bounce exposed.
-    for at,span,level in ((222.24,.33,-38),(224.10,.33,-41)):
+    # Each servo sweep finishes as the racket meets the ball.
+    for at,span,level in ((222.24,.33,-38),(224.25,.33,-38.5)):
         t = time(span)
         u=t/span
         phase = TAU*np.cumsum(296+264*np.sin(np.pi*u))/SR

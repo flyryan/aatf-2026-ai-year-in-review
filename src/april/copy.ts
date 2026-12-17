@@ -40,7 +40,7 @@ export const shots:Shot[]=[
   {at:cut.rally,date:'April 2025  ·  Sony Ace',
     headline:['Sony’s table tennis robot',['lost both matches',1.1],'against the pros.'],
     detail:[],
-    scene:'AATF illustrates the match with a rally. Ace returns the first shot and misses the next one. Skunky catches the ball. Ace won three of five matches against elite players in April 2025.'},
+    scene:'AATF illustrates the match with a rally. Ace returns two forehands. Skunky catches the second return and turns his paw to show us the ball. Ace won three of five matches against elite players in April 2025.'},
   {at:cut.results,date:'April 22, 2026',
     headline:['By the time Nature','published the results,','Ace had beaten',['four pros.',1.44]],
     detail:[],

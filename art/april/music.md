@@ -61,11 +61,11 @@ For elapsed film time `t`, clamp `u = (t - 216) / 5.6` to the range 0 through 1.
 | 226.57 | Ace returns | Near right |
 | 227.11 | Ball strikes table | Left of center |
 | 227.54 | Opponent returns | Far left |
-| 228.03 | First bounce | Right of center |
-| 228.58 | Second bounce | Near right |
+| 228.03 | Ball strikes table | Right of center |
+| 228.58 | Ace drives the ball toward the camera | Near right |
 | 229.04 | Paw catch | Near right |
 
-Each contact has the same hollow ball sound. The paddle and tabletop vibrate at different frequencies. Short floor and wall reflections give the rally its distance. A softer second bounce makes the miss audible.
+Each contact has the same hollow ball sound. The paddle and tabletop vibrate at different frequencies. Short floor and wall reflections give the rally its distance. Both servo sweeps end with the sound of the ball striking Ace’s paddle.
 
 ## Handoff and reproduction
 
