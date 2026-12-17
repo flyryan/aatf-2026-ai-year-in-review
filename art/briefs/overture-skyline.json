@@ -1,0 +1,10 @@
+{
+  "prompt": "Clean registered background painting plate for a theatrical 2D animated film shot. Keep precisely this city, this hand-inked 1930s dark teal art deco skyline, the delicately detailed buildings, the ochre lights far far on the horizon, and the colors and compositions of the outer towers at both edges. Leave the sky EXACTLY as dark, especially on upper left. Remove ALL of the glowing spiral with all of its fire sparks, light trails, glowing windows, loose flying panels and glow entirely, leaving the upper two thirds empty dark petrol sky as seen on the upper left. Heal in any gaps with city detail as if the vortex were never there. Dim most of the near windows to suit. No characters, no text.",
+  "refs": [
+    "masters/overture-field.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

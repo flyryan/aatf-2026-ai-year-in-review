@@ -1,0 +1,10 @@
+{
+  "prompt": "We are animating this character using a 2D cel technique. Create a precise keyframe holding the IDENTICAL 16:9 composition, face, gaze direction and drawing of Skunky as the reference. Change the pose of the nearest paw. Have him pick up his pencil in the natural grip of a writer between his rounded thumb and index, the point touching the page. There is only one pencil. Keep the elbow resting on the table, forearm foreshortened slightly lifted and the charcoal-black furry paw folded around the pencil so that it can actually write a note. Match the four round cartoon digits and charcoal velvet fur of this arm and integrated silver circuit markings. Keep the other hand farther away relaxed on the tabletop. Natural silhouette, no extra limbs or fingers. Keep the face looking down at pencil tip. No gloves, no type. Match every other detail and position of the original shot, lovingly painted ink and cel animation. Only change how he holds the pencil.",
+  "refs": [
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 2100
+}

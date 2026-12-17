@@ -1,0 +1,10 @@
+{
+  "prompt": "Create a matching clean empty background plate for a hand-animated cartoon, exactly the same framing and perspective as this frame. Remove Skunky COMPLETELY, remove his whole body including his TAIL and his shadow. Remove the water glass and ALL loose objects on the desk, including ALL sheets, open book and pencils, EXCEPT keep the lit green brass desk lamp on the far left, the pencil holder at extreme left, and the small separate stack of papers at the very left edge. Preserve EXACTLY this location, camera angle, crop, framing, desk height, chiaroscuro, lighting, color palette, distant city out of focus through tall dark blue window panes. Preserve the wide conical pool of warm light out of the green architect's lamp. An unbroken walnut table surface occupies just the bottom quarter, receding back edge as in picture. Clean desk for work. No other lights except the city and single lamp. Do not redesign or change scale at all. Single illustrated animation background. No text or watermark.",
+  "refs": [
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

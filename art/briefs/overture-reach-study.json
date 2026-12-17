@@ -1,0 +1,10 @@
+{
+  "prompt": "We are animating this character. Draw a perfectly matching keyframe of EXACTLY the same 16:9 composition and character. Only the far forearm by the glass of water changes. Have Skunky lean forward curiously while his FAR paw beside the glass lifts to hover, half-open, just above the rim of the glass, his extended index finger reaching down tentatively, still 2 cm away from touching the glass. Three rounded cartoon fingers and one thumb. Skunky's other paw stays on the pencil on the desk. Keep the same charcoal fur, subtle silver circuitry, thick soft limbs and lovingly painted cel animation. Natural wrist and elbow. Both black furry arms attached to correct shoulders. Dark paws with round soft fingertips. Match perspective and exact positions of glass, paper, desk, chair, lighting, eyes following the glass, the same character on-model, no letters. His face is hushed in wonder, tiny O of a mouth, eyes wide. No other objects.",
+  "refs": [
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 2100
+}

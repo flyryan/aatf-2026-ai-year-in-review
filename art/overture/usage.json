@@ -1,0 +1,155 @@
+{
+  "totalUSD": 0.8602815,
+  "masters": [
+    {
+      "name": "overture-desk",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d4e4d65474c7b28663cf47ae217ff090566e568cd892f67c18f66210b408bd62",
+      "costUSD": 0.0644745
+    },
+    {
+      "name": "overture-field",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "e96e22e23667e6ecc3818c0ac86e1776dfee3c3526816f0b6e7be72154a25bdb",
+      "costUSD": 0.059034
+    },
+    {
+      "name": "overture-grip-study",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1344,
+      "height": 756,
+      "alpha": false,
+      "sha256": "2e345d09ddfbb5e41e50eb78b63549298784fd5565c6dd38a8c685c9507f2902",
+      "costUSD": 0.0459525
+    },
+    {
+      "name": "overture-head",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "f15acdbd88adf64e7d9f6842fc1feed60b797f01f2f1a13010692274e894a5f9",
+      "costUSD": 0.047361
+    },
+    {
+      "name": "overture-page-paws",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1248,
+      "height": 832,
+      "alpha": false,
+      "sha256": "8b4de3cad6e25d2e21515cd9f2d495e4668855b9c826a528bd07d601d3d8cde9",
+      "costUSD": 0.060111
+    },
+    {
+      "name": "overture-pencil-pov",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1152,
+      "height": 864,
+      "alpha": false,
+      "sha256": "d2478f14e73e53bd6b9401dba00df52991bd445f3d06f611ffccf21fa963e1bf",
+      "costUSD": 0.062898
+    },
+    {
+      "name": "overture-phone",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1530,
+      "height": 2720,
+      "alpha": false,
+      "sha256": "b8bef0692ce219dbd6be160432de01f9cbfb493b467203ba9e87f38d10bb9ce2",
+      "costUSD": 0.0676845
+    },
+    {
+      "name": "overture-plate",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "960b213ac9f405f0fa79a5c6e231c80ae865b46051fe322813f109f2631d5eda",
+      "costUSD": 0.0627615
+    },
+    {
+      "name": "overture-reach-study",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1344,
+      "height": 756,
+      "alpha": false,
+      "sha256": "686bab5217b8c507e538628a926061569d3bf14561181df87e40c23a226f0822",
+      "costUSD": 0.053718
+    },
+    {
+      "name": "overture-skyline",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "aaba93e6777123b09f733d4e590055d5b0303ee50256e583d35efa2d755f6b64",
+      "costUSD": 0.0589995
+    },
+    {
+      "name": "overture-stock",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "b04f3e5d8f4a1edbe7ce5d52be9d3b6657960d3a5b7251a6e43851c0d57d9127",
+      "costUSD": 0.0393945
+    },
+    {
+      "name": "overture-studio-phone",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1530,
+      "height": 2720,
+      "alpha": false,
+      "sha256": "886a68474548df182178751e8e2af14ab4708f74be682cc601f2a9f50019ee31",
+      "costUSD": 0.0683175
+    },
+    {
+      "name": "overture-tail",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "445256710e4287f33d2089f7c2c71633d1cb906d74e48c46a0b4aeb22c868cd3",
+      "costUSD": 0.0474015
+    },
+    {
+      "name": "overture-torso",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "0b00af6b954b40b6c9bd9add5ef0e4338cccadf82996640b10e27396e9d3cd6e",
+      "costUSD": 0.0622275
+    },
+    {
+      "name": "overture-wide",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "c3ea95f5a2887aa728af417a414343d7f45f8a6e13abc2ddb4249a0910910e3f",
+      "costUSD": 0.059946
+    }
+  ]
+}

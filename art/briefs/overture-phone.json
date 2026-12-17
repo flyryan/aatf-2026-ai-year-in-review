@@ -1,0 +1,11 @@
+{
+  "prompt": "Produce a PORTRAIT production comp for the exact same cinematic moment on a phone. Recompose the first reference keyframe to tall 9 by 16. No frame, no margins, no text. Fill the canvas. Preserve that hand-inked velvety textured night-time cel painting and warm honey teal lighting. Same camera, place, character, props and emotion. Skunky on the right leaning over the desk (chest up, very big green-black tail with white stripe behind him). A close shot: bare fluffy round ears, white stripe, smiling dark mouth and small pink tongue, gaze focused down-left at the tumbler. Head should fill most of the middle of this picture and be quite large. Allow the wood desk to occupy the bottom 35%, including the pad and yellow pencil under his right foreground paw. Enlarge the dark view of city and window above the character to give the image quiet dark sky in top fifth of frame. Reposition the glowing green desk lamp to the left edge, above the tumbler. Keep this real drinking glass, half full of water, clearly visible and uncropped to the left of the pencil and paw. We see the honey reflection and five tiny luminous windows in the glass. No words, lettering, computer, UI, numbers, or mobile phone. Second image for brand reference.",
+  "refs": [
+    "masters/overture-wide.png",
+    "masters/proof-free.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

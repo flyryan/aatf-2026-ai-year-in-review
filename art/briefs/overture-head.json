@@ -1,0 +1,10 @@
+{
+  "prompt": "Create an animation rig part on true transparent RGBA, single cut-out sprite. Using this exact reference movie frame, isolate ONLY Skunky's HEAD. Preserve the VERY SAME viewing angle looking down and towards our left, identical silhouette, pearly ivory fur, perfect white swoop of hair and cheeks, sculpted soft ink and warm low lamp light from left, cool blue rim light to right. Completely REMOVE BOTH EARS since these are hinged separately. Fully draw the smooth sides of his cranium under his ears. Remove both of his EYEBROWS and both PUPILS, leaving his TWO WHITE EYE SHAPES EMPTY WHITE, clean white sclera with black ink curved cartoon eye outlines. Eyebrows and pupils are not needed in this rig layer. KEEP both of his characteristic white fur patches surrounding his eyes and exact billows of hair, black stripe down forehead in between eyes, white fur muzzle and big fluffy raised cheeks. KEEP his perfectly shaped BLACK NOSE. Remove mouth and tongue so there is a completely closed simple smile just curving up slightly at the right. This is a separated cel part. No neck or scarf visible. Cut off everything below his chin. No ear shapes, background, paws, shoulders, body or tail. Just the head centered, large. Preserve the lighting, angle and facial proportions perfectly. No shading outside the part. No letters, logo, labels or border.",
+  "refs": [
+    "masters/overture-wide.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 2304
+}

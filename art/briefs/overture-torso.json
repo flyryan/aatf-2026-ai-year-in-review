@@ -1,0 +1,10 @@
+{
+  "prompt": "Production animation character asset. Using the exact same movie frame, isolate ONLY Skunky's barrel-shaped seated TORSO with his red neckerchief in precisely the same perspective as picture. Warm cream furry chest on left with the bright red triangular silk neckerchief tied at the back with the knot and two pointed short ends sticking out on right. Keep the fur and subtle silver circuit traces in the charcoal-black fur on his back. Remove the desk, remove both arms ENTIRELY, no paws. Completely remove the head above the neckerchief since head is drawn separately. No eyes, ears, nose, legs or TAIL. Just one plump skunk torso seen three quarters facing left from the waist to the shoulders, isolated on full transparency, flesh out the missing areas under the arms, chest, shoulders up to the neck and the rest of the body down to the waist. The bright red neckerchief tied around his neck is the TOP of the sprite. NOTHING ELSE especially NO HEAD above. Matching crisp ink outline, rich velvety volume cel illustration with blue rim and warm left light. Center sprite, entire part visible, true alpha.",
+  "refs": [
+    "masters/overture-wide.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 2304
+}

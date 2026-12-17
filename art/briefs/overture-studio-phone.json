@@ -1,0 +1,11 @@
+{
+  "prompt": "Recreate this exact illustrated animation frame as an EMPTY registered background plate. Completely remove the character, the whole body and tail, and remove the water glass, all loose items on the desk including pencil and writing pad, leaving the top of the walnut wood desk beautifully clean. No white paper or objects on the walnut desk at all except the green classic brass architect's desk lamp on the very left in the exact position from reference, warm glow. Keep the window mullions, the city bokeh, midnight light, framing, perspective and shot scale faithfully preserved from image 1. You can see room of image 2 in a wider context but DO NOT widen or move camera or shift lamp position. Exact same portrait 9:16. Imagine viewer removes characters and things and wants to see the empty room under them. No text.",
+  "refs": [
+    "masters/overture-phone.png",
+    "masters/overture-plate.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}
