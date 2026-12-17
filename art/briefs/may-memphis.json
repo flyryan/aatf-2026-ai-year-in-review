@@ -1,0 +1,10 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. Clean background plate. Entire wide panorama of this illustrated Memphis landscape with the long low industrial plant, fields of white cooling units, poles and power infrastructure and the river bending away beyond. Keep same sunset composition and colors with a bit of distant haze. Extend the river far into distance. Reframe so the data center is centered in the frame and clearly visible. Keep foreground below. No text or symbols anywhere. Paint the entire landscape to all edges, with consistent light all the way across, no dark areas on the left and absolutely no gradient or vignette.",
+  "refs": [
+    "masters/may-colossus.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2250
+}

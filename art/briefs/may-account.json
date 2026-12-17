@@ -1,0 +1,10 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. A straight-down orthographic top view isolated cel, JUST the open, complete, symmetrical accounting ledger from this reference, unrotated, square to the camera, with all four corners visible. The open book is surrounded by complete transparency. Show the soft ivory wavy paper, page thickness and auburn leather cover. Same evenly spaced soft blue horizontal ruling and the red vertical margins, with warm light falling on the page from upper left. Both pages new and empty. REMOVE all writing, illustrations, houses, labels, smudges, pen, all other objects and the desk. No shadow outside the book, no text, no lettering at all, this will be animated and written in later.",
+  "refs": [
+    "masters/may-ledger.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1750
+}

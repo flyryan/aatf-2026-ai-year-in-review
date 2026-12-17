@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. National business desk. Warm evening under a brass reading lamp. Cream folded financial newspaper curling on top of a walnut desk, dignified ink engraving of the long low data center like the second reference occupying most of the right side of the frame on that paper. Serif masthead 'AI News Daily'. The dateline on the newspaper 'May 28, 2026'. The main print on paper says 'Anthropic' over '$65 billion' in antique type. Next to it a folded paper airplane waiting to take off. Use the quiet dark navy left 36% of the frame for a restrained left-aligned gold monospaced dateline at upper left and a large bold Gotham warm-ivory headline below. Let the room slip softly into shadow there. Keep the illustrated subject in the right two thirds. Gold dateline 'May 28, 2026'. Headline 'Anthropic raised $65 billion. Investors valued it at $965 billion.' No subtitles or other words.",
+  "refs": [
+    "masters/may-paper.png",
+    "masters/may-colossus.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

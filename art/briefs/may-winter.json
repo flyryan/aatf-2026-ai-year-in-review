@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. The little skunk is the exact same Skunky. Match his big dark amber eyes, three-part white quiff, cream cheeks, petite black rounded paws, silver circuit traces on charcoal forearms, swishy tail and scarlet bandanna. Bare ears. No visible teeth, headphones or clothes. Carefully articulate natural forearms with one correctly oriented thumb per paw. Camera peering over a small part of Skunky's dark ear and fluffy white head at the bottom right. He is watching a film on his same vintage newsroom desktop monitor in an amber pool of light on his desk. Close view, almost straight on, a rounded CRT-style dark blue-black desktop monitor with handsome brass dials and small green power light, off-white mechanical keyboard. Onscreen his red-roofed windmill from the second reference stands beneath a winter moon, in deep snow with big soft flakes drifting over it. Inside the monitor along the bottom a black strip and a plainly typed request ‘Make it snow.’ Warm light reflected on the outside surfaces. Use the quiet dark navy left 36% of the frame for a restrained left-aligned gold monospaced dateline at upper left and a large bold Gotham warm-ivory headline below. Let the room slip softly into shadow there. Keep the illustrated subject in the right two thirds. Dateline 'Google I/O   ·   May 19, 2026'. Headline 'Gemini Omni could edit a video from a written instruction.' No other text.",
+  "refs": [
+    "masters/may-compass.png",
+    "reference/february-mill.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

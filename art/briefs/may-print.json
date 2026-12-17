@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. Match newspaper in first picture, design only its ARCHITECTURAL ILLUSTRATION. Render the wide aerial view of the second picture of the industrial landscape with the same exact building, at the same angle and crop as the SECOND picture, as a full-bleed single ink editorial ENGRAVING, on pale cream newsprint. Detailed finely hatched dark brown ink on light paper. Only this box-filling illustration to all four edges, no letters, lines of type or captions. No visible paper edges or desk. No digital screen. No color except espresso-black ink and ivory.",
+  "refs": [
+    "masters/may-funding.png",
+    "masters/may-memphis.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1080
+}

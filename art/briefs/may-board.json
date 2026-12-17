@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. A straight down view of the full square drafting board with thin brass corners from the second shot. Transparent isolated board, no rotation, no perspective, remove EVERYTHING on the board, leave precisely the richly textured blue leather board with brass corners and fine faded blue-green square grid. Eliminate text and math drawing and instruments, no table, no hands. Just the board, with 3% transparent margin on all sides.",
+  "refs": [
+    "masters/may-compass.png",
+    "masters/may-hinge.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1200
+}

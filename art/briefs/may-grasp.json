@@ -1,0 +1,10 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. The little skunk is the exact same Skunky. Match his big dark amber eyes, three-part white quiff, cream cheeks, petite black rounded paws, silver circuit traces on charcoal forearms, swishy tail and scarlet bandanna. Bare ears. No visible teeth, headphones or clothes. Carefully articulate natural forearms with one correctly oriented thumb per paw. An isolated cel from the supplied drawing. Extract JUST the one small furry paw and part of the forearm pinching a brass hinge at the top of a pair of dividers. Same pose as here. View from side, hand seen from back, fingertips down, elbow pointing diagonally lower right. Keep just the tiny knurled brass knob and the two fingers around it, remove the rest of the compass from below the knob including the ring, no long legs please. The arm ends in a generous, smooth, round forearm stump on the right. Leave empty margin on all sides. TRANSPARENT background. No face, body, text, table, no additional props or floating objects. This should be a single forearm. We attach the rest of the body and the actual compass later.",
+  "refs": [
+    "masters/may-compass.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1100
+}

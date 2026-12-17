@@ -1,0 +1,205 @@
+{
+  "totalUSD": 1.2846195,
+  "masters": [
+    {
+      "name": "may-paper",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d83e8724168923c0cbeffd8f69079441df3dbb2e28ebf575504708013831a419",
+      "costUSD": 0.067359
+    },
+    {
+      "name": "may-ledger",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "94868ac1e51535db396538a7f154c54d7c1bf9aedae457a604478d4d33a79aa3",
+      "costUSD": 0.06369
+    },
+    {
+      "name": "may-colossus",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "11d4aec21fd22ea383834579c55a08638f7e27e5d85a893ac572c4c3cdb62de3",
+      "costUSD": 0.0695475
+    },
+    {
+      "name": "may-winter",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "562fe11ec9621ea3ef3a2d02276f2da9747105793c45f590df50b2b4ad5e9ba8",
+      "costUSD": 0.083994
+    },
+    {
+      "name": "may-compass",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ed9ac9aa3c7bd9732ee1f0ad1871475550ab2f23da624a3f08723b5c9fb794ac",
+      "costUSD": 0.074859
+    },
+    {
+      "name": "may-hinge",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ac64d2b50d66bfd7231cc86048bc34539ace471080f6e784d33fccce0d2ca570",
+      "costUSD": 0.079704
+    },
+    {
+      "name": "may-return",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "54d72b0d987c5e758a499ecb3cd63dfaa31bf7bb73186c9e6200442795c1bc4d",
+      "costUSD": 0.0730995
+    },
+    {
+      "name": "may-funding",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d0ce0cab08880f9327d6ed01b21484607555c9cad101daad6ccc4c2c84d7e1ca",
+      "costUSD": 0.062268
+    },
+    {
+      "name": "may-workflows",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "dfd15ac88607e8358df260cb6133f1bdf628185298ced3d0f1dac99f7dd3832c",
+      "costUSD": 0.0714465
+    },
+    {
+      "name": "may-study",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f18c2b60f43b67a2b41fd051cd14fcf45eb37d5c29778c2f89185bc2277c7df8",
+      "costUSD": 0.0848925
+    },
+    {
+      "name": "may-memphis",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "b32d91f6a50ba6a7152c9839a589dcd51396762a58865a5c3cc786ba7c24fe34",
+      "costUSD": 0.0647325
+    },
+    {
+      "name": "may-hall",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "c684850615d268237520ec55b0dfe51baabf7efcf8728885b3e0df672a0f1e33",
+      "costUSD": 0.0652485
+    },
+    {
+      "name": "may-print",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1344,
+      "height": 756,
+      "alpha": false,
+      "sha256": "e3d2a953608c983f5bb774b42f850876abff6caa7ea52d7590f0e81535e69cc9",
+      "costUSD": 0.049032
+    },
+    {
+      "name": "may-account",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": true,
+      "sha256": "c2203cd034cdbc482a1a5777cd4ee867948cca8e14efc29ad23f54abb1ef0ff3",
+      "costUSD": 0.064338
+    },
+    {
+      "name": "may-nib",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 512,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "b395da8b1e3a81b5d90cc9fc1092f3e79d9e3dd318dd78b44f007430c9dc4fa7",
+      "costUSD": 0.0460005
+    },
+    {
+      "name": "may-grasp",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1152,
+      "height": 864,
+      "alpha": true,
+      "sha256": "21b8861720b07b271de507bb1b47991e29852b9acf6314f36297aaace60deddb",
+      "costUSD": 0.045948
+    },
+    {
+      "name": "may-board",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "cd63e182f6b9b139c19e0c439cbe693b6ae69272da936ec79f8545acc21397b0",
+      "costUSD": 0.0486945
+    },
+    {
+      "name": "may-monitor",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "c8b8e76cb083a431e7bebd267e3069488df19900eb54c34748a4a4cfed031af2",
+      "costUSD": 0.0615765
+    },
+    {
+      "name": "may-viewer",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "9e36595a1bf8a064e7cb26404f552a03f3e072be26267d5972d08b8d4c119cb5",
+      "costUSD": 0.0592575
+    },
+    {
+      "name": "may-cheek",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 864,
+      "height": 1152,
+      "alpha": true,
+      "sha256": "610c1e0dea0073a93838ace3227ce5f71126fb9ef85fc9630d7e234c712f8e3a",
+      "costUSD": 0.0489315
+    }
+  ]
+}

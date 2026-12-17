@@ -1,0 +1,10 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. Isolate just the single blue antique studio television monitor with a dark warm black curved glass screen and brass knobs. Include the keyboard from the reference, perfectly centered under the monitor, as if you were Skunky at the desk. The whole keyboard and monitor are visible. Perfectly straight on, centered, symmetrical. Screen BLANK, no light, no text or pictures. Crop close to these 2 items. Keep clean transparent margin on all sides. No skunk, no desk, no background or shadows outside these two pieces. No cables. No other elements.",
+  "refs": [
+    "masters/may-winter.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1300
+}

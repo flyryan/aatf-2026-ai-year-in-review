@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. The Sony scorecard on Skunky's desk is pushed to the back leaving his mathematical papers under the same light. Straight overhead macro shot of the walnut desk. A small pile of gorgeous thick deckle-edged cream preprint paper fills the right 52% of the frame at a jaunty slight angle. Clear inky black title 'Primitive sets' with 'May 1, 2026' underneath it. Eight different fountain pen signatures sit at the bottom. Across the center a beautifully drawn chain of five round ink circles in order 60, 30, 10, 5, 1 with the 10 circled in red. A familiar short golden pencil rests along the right edge of the page. No character. Use the quiet dark navy left 36% of the frame for a restrained left-aligned gold monospaced dateline at upper left and a large bold Gotham warm-ivory headline below. Let the room slip softly into shadow there. Keep the illustrated subject in the right two thirds. Dateline 'May 1, 2026'. Headline 'Eight mathematicians used GPT-5.4 Pro’s April proof to settle two more conjectures.' Gold on 'two more'.",
+  "refs": [
+    "masters/april-journal.png",
+    "masters/april-factors.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

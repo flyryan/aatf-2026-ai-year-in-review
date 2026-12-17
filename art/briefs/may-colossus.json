@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. Very wide bird's eye shot at golden hour, an immense American industrial site near Memphis by a river at dusk. One long, low converted warehouse on a sprawling plain surrounded by repeating geometrical fields of hundreds of white and gray cooling units, electrical transformers and lines of power poles, rusty copper light on the eastern faces, muted blue dusk in the distance. Tiny gold windows. An atmospheric sense of scale and depth, small details. No signage, towers, logos, floating symbols, people or science fiction. Use the quiet dark navy left 36% of the frame for a restrained left-aligned gold monospaced dateline at upper left and a large bold Gotham warm-ivory headline below. Let the room slip softly into shadow there. Keep the illustrated subject in the right two thirds. Dateline 'May 6, 2026'. Headline 'Anthropic reserved all of SpaceX’s Colossus 1 data center.' In gold, 'Over 220,000 NVIDIA GPUs.'",
+  "refs": [
+    "masters/april-sky.png",
+    "masters/may-return.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

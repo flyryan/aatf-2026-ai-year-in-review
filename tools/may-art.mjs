@@ -1,0 +1,40 @@
+// Package only the reviewed masters. The film never contacts a model.
+import sharp from 'sharp'
+import {createHash} from 'node:crypto'
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
+import {matte} from './character-matte.mjs'
+const studies=['paper','ledger','colossus','winter','compass','hinge','return','funding','workflows']
+const sets=['study','memphis','hall','print']
+const parts=['account','nib','grasp','board','monitor','viewer','cheek']
+const masters=[]
+for(const path of ['art/may','public/may'])await mkdir(path,{recursive:true})
+for(const slug of [...studies,...sets,...parts]){
+  const id='may-'+slug,file='working/masters/'+id
+  const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(file+'.json','utf8'))
+  const bytes=await readFile(file+'.png')
+  if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
+     createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Unrecognized master '+id)
+  masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  const mock=studies.includes(slug),path=(mock?'art':'public')+'/may/'+slug+'.webp'
+  if(mock){
+    await copyFile('working/art-review/'+id+'.webp',path)
+    continue
+  }
+  const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
+  let pipeline=sharp(bytes)
+  if(parts.includes(slug)){
+    if(!alpha)throw Error('Expected a transparent cel for '+id)
+    // The keyboard and monitor must both survive removal of stray pixels.
+    if(slug!=='monitor'){
+      const {data,info}=await pipeline.raw().toBuffer({resolveWithObject:true})
+      if(info.channels!==4)throw Error('Check alpha on '+id)
+      matte(data,width,height)
+      pipeline=sharp(data,{raw:{width,height,channels:4}})
+    }
+  }
+  await pipeline.resize({width:spec.width,withoutEnlargement:true})
+    .webp({quality:parts.includes(slug)?92:89,alphaQuality:100,effort:5}).toFile(path)
+}
+const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
+await writeFile('art/may/usage.json',JSON.stringify({totalUSD,masters},null,2)+'\n')
+console.log(masters.length,'verified sources. USD',totalUSD)

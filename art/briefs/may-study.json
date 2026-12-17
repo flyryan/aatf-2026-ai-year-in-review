@@ -1,0 +1,10 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. Prepare a clean BACKGROUND PLATE for this exact room and lighting, filling to all edges. Gently rainy late afternoon dusk, the tall windows and wooden paneling. Keep the same beautiful lit brass angled reading lamp and the entire walnut tabletop. Wide straight-on view, eye level as given. The far back edge of the table must be ONE STRAIGHT LINE across the frame at 65% image height. The whole foreground is the flat, empty, uninterrupted honey-toned walnut tabletop in perspective. Adjust lamp so it sits towards left side at 36% from left near rear of desk, upper shade at 45% across. Right half free for character. Remove EVERYTHING ELSE. No characters, no skunk, no papers, no mat, no apparatus, no prop beyond the one lamp. Remove all text, graphics and captions. Paint the wall and desk fully even at far left with no fade or black patches.",
+  "refs": [
+    "masters/may-compass.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2200
+}

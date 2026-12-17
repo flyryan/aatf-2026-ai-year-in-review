@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. The little skunk is the exact same Skunky. Match his big dark amber eyes, three-part white quiff, cream cheeks, petite black rounded paws, silver circuit traces on charcoal forearms, swishy tail and scarlet bandanna. Bare ears. No visible teeth, headphones or clothes. Carefully articulate natural forearms with one correctly oriented thumb per paw. One cel isolated on transparent. Isolate this precise view of the little skunk’s head and shoulders alone, from behind and to his right, looking left at the screen with his one visible eye sparkling with wonder. A rim of winter light from ahead to the left. Extend him to the waist at the bottom of the image. Full width of head in frame, small margin top, left and right. Bare ears. Single figure. No computer no desk no keyboard no other props.",
+  "refs": [
+    "masters/may-winter.png",
+    "masters/may-compass.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1100
+}
