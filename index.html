@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AATF’s 2026 AI Year in Review</title>
+  <meta name="description" content="Follow Skunky through twelve months of AI research, launches and surprises, then explore the daily briefings behind the story. An interactive year in review by the AI Acceleration Task Force.">
+  <meta property="og:title" content="AATF’s 2026 AI Year in Review">
+  <meta property="og:description" content="A year of AI in four minutes. Follow Skunky through the experiments and surprises behind the headlines, then open any day in the archive.">
+  <meta name="theme-color" content="#0b1426">
+  <link rel="icon" href="./brand/favicon.png">
+</head>
+<body data-view="home">
+  <a href="#transcript" class="skip">Read the story</a>
+  <main id="show">
+    <div id="homeArt" aria-hidden="true"></div>
+    <div id="back" aria-hidden="true"></div>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="dimension" aria-hidden="true"></canvas>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div id="shadow" aria-hidden="true"></div>
+    <div id="cast" aria-hidden="true"></div>
+    <div id="poster">
+      <div class="lettering">
+        <h1 aria-label="AATF’s 2026 AI Year in Review"><span class="tagline">AATF’s <b>2026</b></span><span data-ink="AI YEAR">AI YEAR</span><span data-ink="IN REVIEW">IN REVIEW</span></h1>
+      </div>
+      <div class="invitation">
+        <button class="key" data-do="start"><i data-icon="play"></i> Play the year</button>
+        <span id="runtime"></span>
+      </div>
+    </div>
+    <div id="homeFoot"><button data-do="globe"><i data-icon="sheets"></i> Daily archive <span class="count"></span></button><button data-do="about"><span>About<span class="extra"> the project</span></span> <i data-icon="out"></i></button></div>
+    <img id="production" src="./brand/trendai.svg" alt="TrendAI">
+    <div id="story" hidden>
+      <div id="copy"><article id="caption" aria-live="polite" aria-atomic="true">
+        <p id="dateline"></p>
+        <h2 id="headline"></h2>
+        <p id="line"></p>
+      </article>
+      <div id="interaction"></div></div>
+      <div id="reveal" aria-hidden="true"><div id="cardMonth"></div></div>
+    </div>
+    <div id="end" hidden>
+      <div class="endWords"><p>AI News Daily <span> / </span> 2026</p><h2>Browse the<br>year.</h2>
+      <p id="epilogue"></p>
+      <div class="endBtns"><button data-do="globe" class="key"><i data-icon="sheets"></i> Open the archive</button>
+      <button data-do="start" class="again"><i data-icon="replay"></i> Replay</button></div></div>
+    </div>
+    <header>
+      <button data-do="home" class="brand" aria-label="AATF’s 2026 AI Year in Review home">
+        <img class="mark" src="./brand/aatf.webp" alt="AI Acceleration Task Force"><span class="daily">AI News Daily</span>
+      </button>
+      <div class="actions">
+        <button id="sound" data-do="sound" aria-pressed="true"><span class="eq"><b></b><b></b><b></b><b></b><b></b></span><span>Sound on</span></button>
+        <button class="chapters" data-do="chapters" aria-label="Chapters"><i data-icon="grid"></i><span>Chapters</span></button>
+        <button data-do="full" aria-label="Enter fullscreen" title="Fullscreen (F)"><i data-icon="full"></i></button>
+      </div>
+    </header>
+    <section id="transport" aria-label="Playback" hidden>
+      <div id="seek">
+        <div class="track"><div class="played"></div><div id="divisions"></div><div class="handle"></div></div>
+        <input type="range" aria-label="Seek through the year" min="0" value="0" step="0.1">
+        <span id="tip"></span>
+      </div>
+      <div class="row">
+        <div class="cluster">
+          <button data-do="prev" title="Previous chapter (←)" aria-label="Previous chapter"><i data-icon="prev"></i></button>
+          <button data-do="play" aria-label="Pause" title="Pause (Space)"><i data-icon="pause"></i></button>
+          <button data-do="next" title="Next chapter (→)" aria-label="Next chapter"><i data-icon="next"></i></button>
+          <span class="time"></span>
+          <button class="current" data-do="chapters"></button>
+        </div>
+        <div class="cluster">
+          <button data-do="sources" title="Sources and context (S)"><i data-icon="book"></i> <span>Sources</span></button>
+          <button data-do="options" aria-label="Playback settings" title="Playback settings"><i data-icon="tune"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="drawer" aria-labelledby="dialogTitle">
+    <div class="dialogHead"><h2 id="dialogTitle"></h2><button data-do="close" aria-label="Close" title="Close (Esc)" autofocus><i data-icon="close"></i></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <noscript><p>AATF’s 2026 AI Year in Review is an interactive documentary. Turn on JavaScript to play it, or visit <a href="https://news.aatf.ai/archive">AI News Daily’s archive</a>.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

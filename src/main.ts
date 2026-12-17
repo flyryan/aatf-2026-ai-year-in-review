@@ -1,0 +1,5 @@
+import './styles/main.css'
+import './styles/player.css'
+import './styles/drawers.css'
+import './styles/gallery.css'
+import './player.ts'

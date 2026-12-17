@@ -1,0 +1,70 @@
+#gallery{--x:clamp(20px,4.2vw,110px);--orb:min(53vw,71vh);inset:0;position:fixed;height:100%;width:100%;max-width:none;max-height:none;padding:0 var(--x) var(--foot);margin:0;border:0;color:#f6f8ff;background:radial-gradient(ellipse at 30% 52%,#1d4874,#0b1832 40%,#070f1e 76%);overflow:auto;overscroll-behavior:contain;user-select:none}
+#gallery[open]{display:grid;grid-template-rows:auto 1fr auto}
+#gallery::backdrop{background:#071020}
+.orbHead,.orbHead>div,.orbitBody,.monthNav,.openIssue{display:flex;align-items:center}
+.orbHead{padding-block:var(--air) 10px;justify-content:space-between}
+.orbHead img{display:block;width:min(6vw,7.2vh);height:auto;min-width:43px}
+.orbHead h2{font:700 clamp(17px,1.7vw,32px)/1.04 Gotham,Work,sans-serif;letter-spacing:-.047em}
+.orbHead>div{gap:clamp(10px,1.32vw,25px)}
+.orbHead button{min-width:42px;font-size:clamp(14px,1.07vw,20px)}
+#searchList{gap:0;font-weight:600;white-space:pre}
+#searchList svg{margin-right:.6em}
+#exitGlobe{margin-right:-8px}
+.orbitBody{display:grid;grid-template-columns:55% 39%;gap:6%;margin-inline:auto;width:min(100%,186vh);position:relative}
+#ball{width:var(--orb);aspect-ratio:1;position:relative;justify-self:center;align-self:center;background:radial-gradient(closest-side,#205f9a 50%,#2672aa 72%,#25567b 87%,transparent 98%)}
+#ball:before,#ball:after{content:'';position:absolute;inset:5% 5%;border-radius:100%;border:1px solid #6dc8ed58;transform:rotate(-23deg) scaleX(1.23) scaleY(.75);pointer-events:none}
+#ball:after{transform:rotate(19deg) scaleX(1.24) scaleY(.64);border-color:#ffc47168}
+#globe{width:100%;height:100%;touch-action:none;cursor:grab;position:relative;z-index:1}
+#globe:active{cursor:grabbing}
+#ball p{position:absolute;inset:auto 0 1%;text-align:center;font-size:clamp(12px,1vw,18px);color:#bbd6ea;letter-spacing:-.01em;pointer-events:none;z-index:2}
+#ball p span{margin-inline:.7em;color:var(--gold)}
+.selection{width:min(100%,55vh,610px);justify-self:center}
+.edition{font:700 clamp(11px,1.02vw,18px)/1 Ticker,monospace;letter-spacing:.11em;color:var(--gold);white-space:pre}
+#picked{font:800 min(4.23vw,7.2vh)/.98 Gotham,Work,sans-serif;letter-spacing:-.064em;white-space:nowrap;margin:.32em 0 .45em -.04em}
+.mainIssue{display:block;aspect-ratio:16/7;width:100%;position:relative;border-radius:8px;box-shadow:0 14px 34px #03061a66;overflow:hidden}
+#issueHero{display:block;width:100%;height:auto}
+#leadTopic{margin:2.4vh 0 .75em;font-size:clamp(17px,min(1.73vw,3vh),36px);font-weight:520;line-height:1.18;letter-spacing:-.032em;min-height:2.36em;text-wrap:pretty}
+.openIssue{width:fit-content;gap:8px;min-height:42px;color:var(--gold);font-size:clamp(14px,min(1.15vw,2vh),22px);font-weight:650;text-decoration:none}
+.openIssue:hover{color:white;text-decoration:underline}
+.openIssue svg{height:1.16em;width:auto}
+.monthNav{gap:clamp(14px,2.1vw,54px);width:100%;padding-top:8px}
+.monthNav>button{width:44px;height:44px;background:#15293c;border:1px solid #7bc8fc55;border-radius:100%;flex:none}
+.monthNav>button:hover{background:#273a54}
+#yesterday svg{transform:rotate(180deg)}
+.yearRail{flex:1;display:flex;flex-direction:column;min-width:0}
+#monthNames{display:grid;grid-template-columns:repeat(12,1fr)}
+#monthNames button{font:700 clamp(12px,1.1vw,20px) Ticker,monospace;text-transform:uppercase;color:#afc4da}
+#monthNames button[aria-pressed=true],#monthNames button:hover{color:var(--gold)}
+#day{margin:0;width:100%;height:30px;cursor:pointer;accent-color:var(--gold);touch-action:none}
+@media(max-aspect-ratio:1/1){
+ #gallery{--orb:min(81vw,40vh);background:radial-gradient(ellipse at 50% 29%,#143765,#060f20 62%)}
+ .orbitBody{grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;gap:1.85vh;width:100%;align-content:center}
+ .selection{width:min(93%,570px);display:grid;grid-template-columns:43% 52%;grid-template-rows:auto auto 1fr auto;column-gap:5%}
+ .edition{grid-area:1/1/2/3;font-size:clamp(11px,1.55vh,17px)}
+ #picked{grid-area:2/1/3/3;font-size:clamp(30px,min(9.4vw,5.5vh),65px)}
+ .mainIssue{grid-area:3/1/5/2;align-self:start}
+ #leadTopic{grid-area:3/2/4/3;min-height:0;margin:0;font-size:clamp(14px,min(4.5vw,2.4vh),24px)}
+ .openIssue{grid-area:4/2/5/3;font-size:clamp(12px,min(3.7vw,1.9vh),20px);min-height:35px}
+ #monthNames{grid-template-columns:repeat(6,1fr)}
+ #monthNames button{min-height:33px;font-size:12px}
+ .monthNav{gap:12px}
+ #searchList span{display:none}
+ .orbHead button{font-size:13px}.orbHead>div{gap:7px}
+ .orbHead h2{font-size:clamp(14px,4.2vw,21px)}
+ #ball p{bottom:-1%}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #gallery{--orb:62vh;--foot:4px}
+ .orbHead{padding-block:2px}
+ .orbHead img{min-width:37px}
+ #picked{font-size:6.1vh}
+ .selection{width:57vh}
+ .mainIssue{width:78%}
+ #leadTopic{font-size:4vh;margin:5px 0;min-height:2.15em}
+ .openIssue{min-height:26px;font-size:13px}
+ #monthNames button{min-height:22px;font-size:11px}
+ #day{height:25px}
+ .monthNav>button{width:36px;height:36px}
+ .monthNav{padding-top:4px;gap:10px}
+ #ball p{font-size:10px;bottom:-2%}
+}
