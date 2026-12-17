@@ -89,6 +89,7 @@ const red:Knot[]=[
   [7.58,1.43,.553,.208,.986],
   [7.72,2.96,.372,.196,1.312],
   [8.12,7.22,-.148,.196,1.14],
+  [9.25,19.25,-1.617,.196,1.14],
 ]
 
 // Let each new stream gather speed, then slow down for the carry into
@@ -101,7 +102,12 @@ const schedule=Array.from({length:201},(_,n)=>{
 })
 export const launchAt=(n:number)=>schedule[n]
 export function flightTime(t:number,low=false){
-  return low?(t<first?1.59:t<first+interval?first+interval:first+interval*2+.16):t
+  if(low)return t<first?1.59:t<first+interval?first+interval:first+interval*2+.16
+  // Once the red plane clears the lens, ease the flock into a slow
+  // glide. Keep the same velocity at the join and never freeze a frame.
+  const after=t-7.7
+  if(after<=0)return t
+  return 7.7+.14*after+.86*.4*(1-Math.exp(-after/.4))
 }
 
 // Both the lettering and the launch schedule follow the same two waves.

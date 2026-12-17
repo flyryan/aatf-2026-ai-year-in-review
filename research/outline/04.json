@@ -99,10 +99,10 @@
       ],
       "film": {
         "order": 3,
-        "seconds": 8,
+        "seconds": 9,
         "line": "Kimi K2.6 could run up to 300 agents at once, triple January’s limit.",
-        "move": "The January date and the 5 in K2.5 roll up to April 20 and K2.6. The hundreds digit turns as two more groups of 100 planes join the first 100 above the city.",
-        "sound": "Bring back January’s flight theme. One plane passes close to the camera."
+        "move": "The date and model roll forward as each new plane adds one to the count. Hold the comparison at 300 after the red plane flies past. Let the flock glide over the city before the picture fades.",
+        "sound": "January’s flight theme returns. The strings sustain the final chord as the planes recede."
       }
     },
     {
@@ -141,14 +141,14 @@
   "summary": "Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model.",
   "caption": "Anthropic unveiled Claude Mythos Preview. It found a 27-year-old security flaw in OpenBSD.",
   "spot": "w25",
-  "seconds": 67,
+  "seconds": 69,
   "direction": "Date Anthropic’s announcement April 7 and Mozilla’s Firefox release April 21. Each light on the butterfly marks a successful test attempt. Each mark on the paper represents a fix Mozilla shipped. Skunky grips the stamp with his left paw, fingers in front of the handle.",
   "feature": "w25",
   "film": {
     "order": 4,
-    "seconds": 10,
+    "seconds": 11,
     "line": "Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.",
-    "move": "The butterfly returns in a glint on the brass press. Each check mark stands for a fix. Skunky stamps the last fold with his left paw.",
-    "sound": "The press speeds up. A stamp lands after the last fix."
+    "move": "Show the Firefox headline above the idle press for a second. The butterfly glints as the rollers start. Each check mark stands for a fix. Skunky stamps the last fold with his left paw.",
+    "sound": "The chord carries into the room. The motor starts after the headline settles. The stamp lands after the last fix."
   }
 }

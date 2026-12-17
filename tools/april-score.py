@@ -12,6 +12,7 @@ This script only writes the two April audio files.
 """
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+import json
 import math
 import subprocess
 import sys
@@ -24,7 +25,7 @@ ROOT = HERE.parent
 PREVIOUS = ROOT / "working/march/score.wav"
 WAV = ROOT / "working/april/score.wav"
 AAC = ROOT / "public/april/score.m4a"
-START, PICKUP, SKETCH, TAIL = 167, 167.70, 193, 232
+START, PICKUP, SKETCH, TAIL = 167, 167.70, 193, 234
 PAN = 4
 END = TAIL+PAN
 
@@ -314,6 +315,13 @@ def flight():
     piano(210.59,74,-25,-.16,2.83,.6)
     bass(210.60,38,-26,1.78)
 
+    # Resolve the flyby into the workshop on the same sustained D.
+    # Keep the piano going under the headline before the press engages.
+    section(210.98,2.63,(50,57,62,66),-33,.68,.94)
+    strings(211.15,2.38,74,-36,.16,.2,.67,1.26,3)
+    piano(211.89,69,-29,-.14,2.34,.48)
+    bass(212.02,38,-32,1.84)
+
 
 def pass_by(at, span, direction, level, width):
     """At closest approach air pressure peaks and the edge tone drops."""
@@ -350,38 +358,50 @@ def wings():
     pass_by(210.48,1.34,1,-23.6,.31)
 
 
+# The press and its audio share a time origin, shaft speed and gear ratio.
+# The instrument clock is PAN seconds earlier than the film clock.
+DRIVE = json.loads((ROOT / "src/april/press-drive.json").read_text())
+PRESS = DRIVE["sceneStart"]+DRIVE["leadIn"]-PAN
+FIRST = PRESS+DRIVE["firstContact"]
+MOTOR = PRESS+DRIVE["motorStart"]
+FEED, RATE, LINES = DRIVE["feedDuration"], DRIVE["initialRate"], DRIVE["lines"]
+
+
 def report_time(n):
     """Invert the roller's quadratic position for the nth contact."""
-    assert 1 <= n <= 271
-    distance = (n-1)/270
-    return 212 + 5.6*(math.sqrt(.12**2 + 3.52*distance) - .12)/1.76
+    assert 1 <= n <= LINES
+    distance = (n-1)/(LINES-1)
+    return FIRST + FEED*(math.sqrt(RATE**2 + 4*(1-RATE)*distance) - RATE)/(2*(1-RATE))
 
 
 def rollers():
-    # Motor shaft, gear teeth and the broad band of friction on the rubber
-    # roller. Match the motor spin-up to the changing speed of the paper.
-    t = time(6.47)
-    u = np.clip((t-.58)/5.6,0,1)
-    speed = (.12 + .88*u)*smooth(t/.49)*smooth((6.47-t)/.29)
-    rotor = np.cumsum(26+66*speed+o.drift(t,2)*1.6)/SR
+    # Match the linear spin-up, accelerating feed and coast in counter.ts.
+    # Each visible gear tooth modulates the same mechanical sound.
+    ramp, coast = FIRST-MOTOR, DRIVE["coast"]
+    span = ramp+FEED+coast
+    t = time(span)
+    u = np.clip((t-ramp)/FEED,0,1)
+    rate = (RATE+2*(1-RATE)*u)*np.minimum(t/ramp,1)*np.minimum((span-t)/coast,1)
+    teeth = np.cumsum(rate)*(LINES-1)*DRIVE["teeth"]/(FEED*SR*DRIVE["linesPerTurn"])
+    rotor = np.cumsum(26+66*rate/(2-RATE)+o.drift(t,2)*1.6)/SR
     phase = TAU*rotor
     hum = np.sin(phase)+.56*np.sin(2*phase)+.24*np.sin(3*phase)
-    gears = .13*np.sin(7*phase+.16*np.sin(phase))+.09*np.sin(12*phase)
+    gears = (.13*np.sin(7*phase+.16*np.sin(phase))+.09*np.sin(12*phase))*(1+.2*np.cos(TAU*teeth))
     roller = noise(t,84,363)*.73 + noise(t,590,2140)*.22
     roller *= .78+.17*np.sin(phase/14)+.17*o.drift(t,21)
-    place(211.42,(hum+gears+roller)*fade(t,.21,.23),-34.9,.19,.25,.055)
+    place(MOTOR,(hum+gears+roller)*fade(t,.21,.23),-34.9,.19,.25,.055)
 
     # Individual type contacts seat against brass. Wider spacing early on
     # lets us hear the spring return. Leave the final impression distinct.
     t = time(.088)
-    for n in range(1,272):
+    for n in range(1,LINES+1):
         at = report_time(n)
         rate = uniform(.89,1.12)
-        density = 1+14.67*((at-212)/5.6)
+        density = 1+14.67*((at-FIRST)/FEED)
         level = -33.7 - 5.7*math.log10(density) + uniform(-1.25,1.3)
         if n%12 == 1:
             level += 1.9
-        if n == 271:
+        if n == LINES:
             level = -27
         pan = .21+.055*math.sin(1.97*n)
         x = resonance(t*rate,[(266,.59,.015),(481,.41,.016),(1082,.21,.013),
@@ -398,22 +418,22 @@ def rollers():
     block = resonance(t,[(119,.78,.044),(203,.62,.036),(405,.51,.024),
                          (784,.33,.018),(1218,.24,.016),(2778,.15,.012)])
     felt = noise(t,290,3560)*np.exp(-t/.0082)
-    place(219.10,(block+.88*felt)*fade(t,.00083,.062),-21.4,.24,.32,.12)
+    place(221.10,(block+.88*felt)*fade(t,.00083,.062),-21.4,.24,.32,.12)
 
 
 def report():
     # A C natural turns the gliders' closing D toward G. A descending
     # bass line follows the long report as it leaves the roller.
-    piano(211.02,62,-26,-.13,2.16)
-    wind(210.86,60,-32,1.15,flute=False)
-    section(210.83,1.66,(50,57,60,66),-34,.55,.54)
+    piano(213.02,62,-26,-.13,2.16)
+    wind(212.86,60,-32,1.15,flute=False)
+    section(212.83,1.66,(50,57,60,66),-34,.55,.54)
     for i,(root,chord,line) in enumerate((
         (31,(43,50,59,62),(67,71,74)),
         (30,(42,50,57,64),(66,69,76)),
         (28,(40,47,55,62),(67,71,78)),
         (33,(45,52,61,67),(69,73,76)),
     )):
-        at = 212+1.40*i
+        at = 214+1.40*i
         bass(at+.012,root,-27+i,1.66)
         section(at-.104,1.89,chord,-33+i*1.53,.48,.48)
         for n,key in enumerate(line):
@@ -428,12 +448,12 @@ def report():
             key = chord[(1,2,3,2,0,1,3,1,2,1)[n]]
             pizz(at+.026+1.4*u,key,-30.9+i*.72,.23-.43*u,.46)
     # Let the chord carry the last click and make room for the stamp.
-    section(217.39,1.44,(47,54,62,66),-29,.36,.58)
-    bass(217.63,35,-25,1.67)
-    piano(217.67,74,-24,.11,1.82)
-    section(218.49,2.87,(43,50,59,64),-32.5,.71,.83)
+    section(219.39,1.44,(47,54,62,66),-29,.36,.58)
+    bass(219.63,35,-25,1.67)
+    piano(219.67,74,-24,.11,1.82)
+    section(220.49,2.87,(43,50,59,64),-32.5,.71,.83)
     for i,note in enumerate((71,69,66,64)):
-        at = 218.59 + i*.51
+        at = 220.59 + i*.51
         harp(at,note,-25-i,-.21,1.69)
         if i%2==0:
             wind(at-.022,note-12,-31,.94,flute=False)
@@ -442,20 +462,20 @@ def report():
 # Event times and positions are in listener coordinates, positive to the
 # near-right side. Ace drives the fourth shot straight toward the listener.
 RALLY = (
-    (221.62,"far", -.32,-25.1,1.03),
-    (222.15,"table",.16,-26,.98),
-    (222.57,"robot",.50,-23.2,1.08),
-    (223.11,"table",-.11,-26.7,1.04),
-    (223.54,"far",-.32,-24.3,1.01),
-    (224.03,"table",.11,-25.5,1.025),
-    (224.58,"robot",.42,-22.8,1.04),
+    (223.62,"far", -.32,-25.1,1.03),
+    (224.15,"table",.16,-26,.98),
+    (224.57,"robot",.50,-23.2,1.08),
+    (225.11,"table",-.11,-26.7,1.04),
+    (225.54,"far",-.32,-24.3,1.01),
+    (226.03,"table",.11,-25.5,1.025),
+    (226.58,"robot",.42,-22.8,1.04),
 )
 
 
 def rally():
     for side in (-.76,.76):
-        o.air(220.82,5.49,-49,75,462,side,.68,1.14,.39)
-        o.air(220.95,4.83,-56,600,2450,side,.76,.86,.27)
+        o.air(222.82,5.49,-49,75,462,side,.68,1.14,.39)
+        o.air(222.95,4.83,-56,600,2450,side,.76,.86,.27)
     for at,kind,pan,level,rate in RALLY:
         # The ball shell supplies a shared, hollow high note. A paddle
         # recoils quickly while the laminated table top rings underneath.
@@ -478,7 +498,7 @@ def rally():
         for dt,loss,side in ((.014,15.5,.61),(.033,18,-.73),(.056,21,-.39)):
             place(at+dt,x,level-loss,side*pan,0,.12)
     # Each servo sweep finishes as the racket meets the ball.
-    for at,span,level in ((222.24,.33,-38),(224.25,.33,-38.5)):
+    for at,span,level in ((224.24,.33,-38),(226.25,.33,-38.5)):
         t = time(span)
         u=t/span
         phase = TAU*np.cumsum(296+264*np.sin(np.pi*u))/SR
@@ -488,8 +508,8 @@ def rally():
     t = time(.25)
     glove = resonance(t,[(174,.81,.026),(289,.68,.021),(575,.36,.015)])
     glove += .35*noise(t,160,1310)*np.exp(-t/.015)
-    place(225.04,glove*fade(t,.0018,.047),-28,.48,.22,.14)
-    o.air(225.008,.23,-38,470,2410,.45,.047,.181,.12)
+    place(227.04,glove*fade(t,.0018,.047),-28,.48,.22,.14)
+    o.air(227.008,.23,-38,470,2410,.45,.047,.181,.12)
 
 
 def scorecard():
@@ -499,50 +519,50 @@ def scorecard():
     u = t/.28
     edge = noise(t,219,890)+.39*noise(t,1180,3610)
     flap = (.46+.54*np.sin(np.pi*u)**2)*fade(t,.089,.116)
-    place(227.24,edge*flap,-32,.21-.08*u,.26,.13)
+    place(229.24,edge*flap,-32,.21-.08*u,.26,.13)
     pin = resonance(t,[(708,.61,.019),(1672,.44,.015),(2722,.12,.022)])
-    place(227.342,pin*fade(t,.0013,.08),-33,.21,.3)
-    o.tap(227.477,-29,.14,.39)
+    place(229.342,pin*fade(t,.0013,.08),-33,.21,.3)
+    o.tap(229.477,-29,.14,.39)
     # December gets one click. March counts each of the three players
     # on a separate flap, with a little less force on the middle turn.
-    for at,side,speed in ((228.13,-.095,.93),(228.55,.21,.99),
-                          (228.87,.21,1.027),(229.19,.21,1.08)):
+    for at,side,speed in ((230.13,-.095,.93),(230.55,.21,.99),
+                          (230.87,.21,1.027),(231.19,.21,1.08)):
         t=time(.146)
         digit = resonance(t*speed,[(321,.58,.014),(556,.54,.013),(1310,.37,.012)])
         digit += .62*noise(t,732,3990)*np.exp(-t/.0046)
-        place(at,digit*fade(t,.001,.039),-29.6 if at==228.87 else -27.6,side,.22)
+        place(at,digit*fade(t,.001,.039),-29.6 if at==230.87 else -27.6,side,.22)
     # Follow the date underline in journal.ts from 8.11 to 8.41 seconds.
     # Only the flipping digits should click.
-    o.pencil_stroke(229.11,.30,1.06,-30.5,travel=(.07,.33))
+    o.pencil_stroke(231.11,.30,1.06,-30.5,travel=(.07,.33))
 
 
 def journal():
     # Take the pulse out of the orchestra. Ball, bat and table supply it.
     # Keep a soft high A in the room against a changing bass underneath.
-    section(220.84,2.81,(47,54,62,69),-34.6,.69,.83,3)
-    strings(220.92,1.68,74,-36,-.21,.12,.41,.94,3)
-    section(222.82,2.77,(43,50,59,69),-34.5,.71,.86,3)
-    strings(221.52,3.51,76,-38,-.17,.17,1.31,.88,3)
-    wind(221.07,62,-33,1.15,flute=False)
-    wind(222.65,59,-33.5,1.06,flute=False)
-    wind(223.87,57,-34,1.18,flute=False)
+    section(222.84,2.81,(47,54,62,69),-34.6,.69,.83,3)
+    strings(222.92,1.68,74,-36,-.21,.12,.41,.94,3)
+    section(224.82,2.77,(43,50,59,69),-34.5,.71,.86,3)
+    strings(223.52,3.51,76,-38,-.17,.17,1.31,.88,3)
+    wind(223.07,62,-33,1.15,flute=False)
+    wind(224.65,59,-33.5,1.06,flute=False)
+    wind(225.87,57,-34,1.18,flute=False)
     # Wait for the paw catch. One short answer from the piano, then two
     # low string changes supporting the arrival of the match scores.
-    section(224.89,2.03,(52,59,62,67),-33,.56,.69,3)
-    piano(225.26,71,-26,-.12,2.12)
-    harp(225.76,67,-29,.16)
-    section(226.21,2.83,(45,52,61,67),-33.3,.74,.81)
-    bass(226.69,33,-29,2.22)
-    for at,key,level in ((226.66,64,-29),(227.22,61,-28.5),
-                         (227.65,57,-29),(228.19,64,-28)):
+    section(226.89,2.03,(52,59,62,67),-33,.56,.69,3)
+    piano(227.26,71,-26,-.12,2.12)
+    harp(227.76,67,-29,.16)
+    section(228.21,2.83,(45,52,61,67),-33.3,.74,.81)
+    bass(228.69,33,-29,2.22)
+    for at,key,level in ((228.66,64,-29),(229.22,61,-28.5),
+                         (229.65,57,-29),(230.19,64,-28)):
         piano(at,key,level,-.15,1.91,.55)
     # A final D and A in the lower strings support the quiet journal.
     # The last melody descends onto an E that can continue into May.
-    section(228.54,3.74,(50,57,62,66),-32.2,.68,1.48,4)
-    bass(228.86,38,-28,2.87)
-    wind(228.94,57,-33,1.74,flute=False)
-    for at,key,level in ((228.87,62,-25.5),(229.41,69,-28.3),
-                         (229.91,66,-29.7),(230.47,64,-31.2)):
+    section(230.54,3.74,(50,57,62,66),-32.2,.68,1.48,4)
+    bass(230.86,38,-28,2.87)
+    wind(230.94,57,-33,1.74,flute=False)
+    for at,key,level in ((230.87,62,-25.5),(231.41,69,-28.3),
+                         (231.91,66,-29.7),(232.47,64,-31.2)):
         piano(at,key,level,.02,2.98,.58)
 
 
@@ -585,7 +605,7 @@ def verify(path,original):
     loudness, lra, tp = o.meter(["-i",str(path)])
     print(f"{path.name} {len(y)/SR:.3f} s  {loudness} LUFS  {lra} LU LRA  {tp} dBTP")
     for a,b in ((167,169),(169,173),(173,179),(179,184),(184,189),(189,197),
-                (197,207),(207,215),(215,225),(225,229),(229,235)):
+                (197,207),(207,215),(215,217),(217,227),(227,231),(231,237)):
         block = y[a*SR:b*SR]
         floor = np.sqrt(np.mean(block.reshape(-1,SR//10,2)**2,axis=1)).min()
         mono = np.mean(block.mean(axis=1)**2)/np.mean(block**2)
@@ -613,8 +633,8 @@ def render():
          (.94,.84,1.09,.88,.94,1.04,1.21,1.08,.86,.94)),
         (PAN,SKETCH-2,TAIL,((302,factors),(306,graphite),(303,flight),(307,wings),
                       (301,report),(305,rollers),(304,journal),(308,rally),(309,scorecard)),
-         (191,193,199,203,206,210.49,211.82,217,220.6,222,225,228,232),
-         (.94,.81,.96,1,1.12,1.19,.91,1.04,.87,1.02,1.04,.87,.91)),
+         (191,193,199,203,206,210.49,211.82,213.82,219,222.6,224,227,230,234),
+         (.94,.81,.96,1,1.12,1.19,1.09,.91,1.04,.87,1.02,1.04,.87,.91)),
     )
     for shift,start,end,parts,positions,widths in scenes:
         x = perform(start,end,parts,positions,widths)

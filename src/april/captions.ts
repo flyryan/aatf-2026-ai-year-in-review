@@ -2,7 +2,7 @@ import {type C,ease,mix,type,tint} from '../overture/paint.ts'
 import {caption as marchCaption,cues as before} from '../march/captions.ts'
 import {shots,descriptions} from './copy.ts'
 import {glassCaption} from './glassCaption.ts'
-import {april as cut,dissolve} from './timing.ts'
+import {april as cut,comparisonOpacity,dissolve} from './timing.ts'
 import {flightLabel} from './flightLabel.ts'
 
 export const cues:[number,string][]=[...before,...descriptions]
@@ -25,7 +25,10 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const s=shots[index],a=w/h,small=a<1.12
   const late=t-s.at
   const next=i===0?cut.flight-.62:shots[index+1]?.at??cut.end+3
-  const alpha=low?1:ease(i===0?.23:.05,i===0?.64:.36,late)*(1-ease(next-.34,next-.05,t))
+  // Bring up the Firefox text and the room together in the same fade.
+  const enter=low||s.at===cut.press?1:ease(i===0?.23:.05,i===0?.64:.36,late)
+  const leave=s.at===cut.flight?comparisonOpacity(t):low?1:1-ease(next-.34,next-.05,t)
+  const alpha=enter*leave
   const size=small?Math.min(.0575*w,h*(i===0?.0302:.0332)):Math.min(w*.0294,h*.052)
   const x=w*.058,y=h*(small?.057:.098),limit=w*(small?.884:i===3?.437:i===4?.335:.367)
   const paper=i===0?(low?1:1-ease(8.81,9.98,late)):0

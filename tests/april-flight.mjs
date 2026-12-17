@@ -7,7 +7,7 @@ import {flightLabel,labelPose} from '../src/april/flightLabel.ts'
 const views=[[1000,562.5],[390,844],[1110,1000],[1120,1000],[1680,620]].map(([w,h])=>flightView(w,h))
 
 test('the two flights join January’s hundred on opposite sides of the frame',()=>{
-  const counts=[[0,100],[2.4,100],[3.3,150],[4.2,200],[5.1,250],[6,300],[8,300]]
+  const counts=[[0,100],[2.4,100],[3.3,150],[4.2,200],[5.1,250],[6,300],[8,300],[9,300]]
   for(const [t,n] of counts){
     assert.equal(flightCount(t),n)
     const ids=formation(views[0],t).map(p=>p.id)
@@ -34,7 +34,7 @@ test('the model and date roll first, each digit follows the planes and the compa
   assert.deepEqual(pose(6.25),{date:1,model:1,count:300,finish:1})
   for(const fps of [30,60]){
     let previous=100
-    for(let frame=0;frame<=8*fps;frame++){
+    for(let frame=0;frame<=9*fps;frame++){
       const t=frame/fps,{count}=pose(t)
       assert.equal(Math.floor(count+1e-8),flightCount(t))
       const step=count-previous
@@ -99,7 +99,7 @@ test('planes bank continuously, clear the text and stay in front of the lens',()
   for(const v of views){
     let last=[]
     const scratch=geometry(v,planeAt(v,0,0))
-    for(let frame=0;frame<=480;frame++){
+    for(let frame=0;frame<=540;frame++){
       const current=formation(v,frame/60)
       for(const p of current){
         const q=last[p.id]
@@ -117,7 +117,7 @@ test('planes bank continuously, clear the text and stay in front of the lens',()
           }
         }
         if(frame===0||frame===252||frame===360)assert.ok(inFrame)
-        if(frame===480)assert.equal(inFrame,p.id!==0)
+        if(frame===480||frame===540)assert.equal(inFrame,p.id!==0)
       }
       last=current
     }
@@ -129,7 +129,7 @@ test('planes bank continuously, clear the text and stay in front of the lens',()
 
 test('reduced motion holds one composition per hundred, including on reverse seeks',()=>{
   const v=views[1]
-  for(const [a,b,n] of [[0,2.39,100],[2.4,4.19,200],[4.2,8,300]]){
+  for(const [a,b,n] of [[0,2.39,100],[2.4,4.19,200],[4.2,9,300]]){
     const still=formation(v,a,true)
     assert.equal(flightCount(a,true),n)
     assert.equal(still.length,n)

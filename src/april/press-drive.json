@@ -1,0 +1,12 @@
+{
+  "sceneStart": 216,
+  "leadIn": 1,
+  "motorStart": 0.42,
+  "firstContact": 1,
+  "feedDuration": 5.6,
+  "coast": 0.29,
+  "lines": 271,
+  "initialRate": 0.12,
+  "linesPerTurn": 20,
+  "teeth": 14
+}

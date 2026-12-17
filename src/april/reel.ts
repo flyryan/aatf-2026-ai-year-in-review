@@ -4,7 +4,7 @@ import {falloff} from '../february/desk.ts'
 import {March,length as start} from '../march/reel.ts'
 import {drawGlass} from './glass.ts'
 import {prepareSpecimen} from './specimen.ts'
-import {april as cut,dissolve} from './timing.ts'
+import {april as cut,dissolve,roomFade} from './timing.ts'
 import {drawProof,prepareProof} from './proof.ts'
 import {drawFlight} from './flight.ts'
 import {drawPress} from './press.ts'
@@ -53,7 +53,7 @@ export class April{
     if(t<cut.proof)drawGlass(c,w,h,t-cut.glass,low,this.night,this.glass,this.playset)
     else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.sky,this.night,this.glass)
     else if(t<cut.press)drawFlight(c,w,h,t-cut.flight,low,im.sky)
-    else if(t<cut.rally)drawPress(c,w,h,t-cut.press,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
+    else if(t<cut.rally)drawPress(c,w,h,t-cut.pressAction,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
     else{
       const age=t-cut.rally
       if(t<cut.card){
@@ -71,6 +71,10 @@ export class April{
     }
     falloff(c,w,h)
     caption(c,w,h,t,low)
+    const ink=roomFade(t)
+    if(ink>0){
+      c.globalAlpha=ink;c.fillStyle='#081929';c.fillRect(0,0,w,h)
+    }
     c.restore()
   }
   dispose(){this.earlier.dispose()}

@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · April
 
-Open the [standalone player](../../AATF-2026-April.html) and select **Play April** for the 67-second chapter. **Play from the beginning** runs 3 minutes 56 seconds. **Sources** pauses on the current story. Select any dated timestamp to jump back into the film. The April panel has five scenes and 25 more reports. **Windmill game** opens March’s puzzle when the film ends.
+Open the [standalone player](../../AATF-2026-April.html) and select **Play April** for the 69-second chapter. **Play from the beginning** runs 3 minutes 58 seconds. **Sources** pauses on the current story. Select any dated timestamp to jump back into the film. The April panel has five scenes and 25 more reports. **Windmill game** opens March’s puzzle when the film ends.
 
 ## Watch the five scenes
 
@@ -9,9 +9,9 @@ Open the [standalone player](../../AATF-2026-April.html) and select **Play April
 | 0:00–0:04 | 2:49–2:53 | The camera pans from March’s windmill to a butterfly perched on a brass key. The clarinet answers the piano. |
 | 0:04–0:28 | 2:53–3:17 | The butterfly lifts off and turns. Two lights appear on its wings for Opus. When Mythos repeats the test, 181 lights sweep across the glass. The wings fold as the butterfly lands back on the key. |
 | 0:28–0:38 | 3:17–3:27 | The camera moves down the desk to a sheet of paper. Skunky writes 6, 10 and 15. Each pair shares a factor. Each factor adds a pitch to the chord. The triangle opens onto the skyline. |
-| 0:38–0:46 | 3:27–3:35 | January’s hundred paper planes return. Two more groups of a hundred bank in from opposite sides. The date, model version and agent count roll forward as the woodwinds and horn join the strings. |
-| 0:46–0:56 | 3:35–3:45 | Look for the glasswing beside the counter. The press prints one line for each of Mozilla’s 271 fixes. Skunky leans over the sheet, turns his left wrist and brings the stamp down at 0:54.10. |
-| 0:56–1:07 | 3:45–3:56 | Ace drives the second return toward us. Skunky catches the ball and turns his paw to show it. The April 2025 scorecard turns to the December and March wins beside the April 2026 publication date. |
+| 0:38–0:47 | 3:27–3:36 | January’s hundred paper planes return. Two more groups of a hundred bank in from opposite sides. The date, model version and agent count roll forward as the woodwinds and horn join the strings. The planes glide on after the count reaches 300. |
+| 0:47–0:58 | 3:36–3:47 | The Firefox headline appears over the workroom. The music continues while the gears wait a second. The press prints one line for each of Mozilla’s 271 fixes. Skunky leans over the sheet, turns his left wrist and brings the stamp down at 0:56.10. |
+| 0:58–1:09 | 3:47–3:58 | Ace drives the second return toward us. Skunky catches the ball and turns his paw to show it. The April 2025 scorecard turns to the December and March wins beside the April 2026 publication date. |
 
 ## Editorial choices
 
@@ -30,7 +30,7 @@ The early compositions show [Glasswing](glasswing.webp), [paper](factors.webp), 
 
 The [receipts](usage.json) include all 21 Nano Banana 3 jobs through OpenRouter, including four superseded press and grip studies. The browser uses the packaged plates in [public/april](../../public/april/), animated geometry, and Skunky’s existing facial animation. The live text, numbers and dates come from code.
 
-The [music notes](music.md) list the contact times. The film uses a continuous 236-second score. Only the new combined score adds the April pickup under the end of March.
+The [music notes](music.md) list the contact times. The film uses a continuous 238-second score. Only the new combined score adds the April pickup under the end of March.
 
 ## Build and verify locally
 
@@ -44,7 +44,7 @@ uv run --offline --with playwright python tests/april.py
 ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offline --with playwright python tests/april.py
 ```
 
-The browser checks mute their own audio output. They cover touch, keyboard, chapter jumps, the source panel, seeking, reduced motion, frame transitions and the windmill game. In development, open `/april.html#t=176.72` for takeoff, `#t=187.3` for the lit wings, `#t=206.35` for the paper opening, `#t=211.2` for the rolling count, `#t=222.81` for the upswing, `#t=223.10` for the stamp, `#t=229.04` for the catch or `#t=233.41` for the publication date.
+The browser checks mute their own audio output. They cover touch, keyboard, chapter jumps, the source panel, seeking, reduced motion, frame transitions and the windmill game. In development, open `/april.html#t=176.72` for takeoff, `#t=187.3` for the lit wings, `#t=206.35` for the paper opening, `#t=211.2` for the rolling count, `#t=216.42` for the idle press, `#t=224.81` for the upswing, `#t=225.10` for the stamp, `#t=231.04` for the catch or `#t=235.41` for the publication date.
 
 Repack the local art masters with `node tools/april-art.mjs` only when the plates change. To rebuild the soundtrack, run `uv run --offline tools/april-score.py` with the March master in place. Rebuild the standalone player after either step.
 
@@ -64,4 +64,4 @@ uv run --offline --with playwright python tools/overture-render.py --april --ral
 uv run --offline --with playwright python tools/overture-render.py --april --ace --threads 4
 ```
 
-Repeat these commands with `--portrait` for vertical video. Assembly verifies both video streams, all 7,080 frame timestamps and the full audio track against the inputs. It uses the March video and the April chapter without re-encoding. For a clean render of all chapters, run `uv run --offline --with playwright python tools/overture-render.py --april --threads 4`.
+Repeat these commands with `--portrait` for vertical video. Assembly verifies both video streams, all 7,140 frame timestamps and the full audio track against the inputs. It uses the March video and the April chapter without re-encoding. For a clean render of all chapters, run `uv run --offline --with playwright python tools/overture-render.py --april --threads 4`.

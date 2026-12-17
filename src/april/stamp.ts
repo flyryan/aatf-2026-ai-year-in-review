@@ -71,7 +71,7 @@ export function editorHead(c:C,p:Paints,t:number,low:boolean,pose:Pick<Pose,'ang
   c.save()
   c.translate(b.neckX,b.neckY)
   c.scale(k,k)
-  head(c,p,t+cut.press,gaze.look*7,0,pose.angle,low,false,undefined,gaze)
+  head(c,p,t+cut.pressAction,gaze.look*7,0,pose.angle,low,false,undefined,gaze)
   c.restore()
 }
 

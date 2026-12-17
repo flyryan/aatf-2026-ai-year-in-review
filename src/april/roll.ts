@@ -1,7 +1,8 @@
 import {type C,type Point,paint,tint,spot,oval,type,ease,pulse,TAU,mix} from '../overture/paint.ts'
 import {compression,release} from './pressPose.ts'
 import {rand} from '../stage/math.ts'
-import {feed,roller,wheel} from './counter.ts'
+import {feed,gearAngle,roller,wheel} from './counter.ts'
+import drive from './press-drive.json' with {type:'json'}
 
 function gear(c:C,x:number,y:number,rx:number,ry:number,spin:number,n:number){
   c.save();c.translate(x,y);c.transform(rx,-rx*.16,.032*ry,ry,0,0)
@@ -32,10 +33,10 @@ function gear(c:C,x:number,y:number,rx:number,ry:number,spin:number,n:number){
 // Only the feeding end of the sheet moves with the machine.
 export const machineX=-13
 export function machine(c:C,image:HTMLImageElement,t:number,emblem:HTMLImageElement){
-  const run=feed(t),spin=.315*run+.36*ease(.42,.99,t)+.61*ease(6.6,6.91,t)
+  const spin=gearAngle(t)
   c.drawImage(image,0,0,1000,750)
-  gear(c,270,424,46,61,spin,14)
-  gear(c,338,499,46,59,-spin+.17,14)
+  gear(c,270,424,46,61,spin,drive.teeth)
+  gear(c,338,499,46,59,-spin+.17,drive.teeth)
   c.save();c.translate(211,303);c.scale(.694,1)
   c.rotate(-spin*.61)
   for(let i=0;i<3;i++){
@@ -88,7 +89,7 @@ function row(c:C,x:number,y:number,i:number,dy:number){
 export function roll(c:C,t:number){
   // Start of the paper touches the underside of the roller. The
   // leading seven lines travel over the lip. Eleven fit on each fold.
-  const n=t<1?roller(t):feed(t)
+  const n=t<drive.firstContact?roller(t):feed(t)
   const count=Math.max(0,n-7),leaves=count/11
   const pressed=compression(t)
   const x0=567,y0=471+pressed,dx=109,dy=49

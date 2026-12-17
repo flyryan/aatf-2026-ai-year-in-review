@@ -74,23 +74,42 @@ def frames(p):
           // frames on either side here, then sample the contact below.
           const seams=[169,...boardExit,173,173.78,...wingPasses,175.55,175.86,176,179,184,187.264,189,189.13,
                        193.87,194.35,197,198.12,205.61,207,209.4,
-                       211.2,213,221.60,222.14,222.84,223.1,223.285,223.35,228.5799,228.5801,229.04,229.72,230.08,
-                       230.24,231.477,232.13,232.55,232.87,233.19].map(t=>delta(draw(t-.00001),draw(t)))
+                       211.2,213,214.7,215.46,215.83,216,216.38,217,217.42,218,223.60,224.14,224.84,225.1,225.285,225.35,230.5799,230.5801,231.04,231.72,232.08,
+                       232.24,233.477,234.13,234.55,234.87,235.19].map(t=>delta(draw(t-.00001),draw(t)))
           // The reduced-motion flight changes stills at 209.4 and 211.2.
           const still=[169.3,170.8,172.54,174,177,179,181,183,184.1,186,187.81,189.7,192.9,195,196.3,
-            198,203,206,207.55,209.47,210.85,211.3,212.73,215.3,220.3,222,223.67,225.4,227.54,228.8,229.6,230.58,231.4,234.11]
+            198,203,206,207.55,209.47,210.85,211.3,212.73,215.08,216.53,217.01,218.12,222.3,224,225.67,227.4,229.54,230.8,231.6,232.58,233.4,236.11]
             .map(t=>delta(draw(t,true),draw(t+.28,true)))
           const repeat=[169.03,169.26,169.54,169.96,170.72,171.54,172.29,173.39,174.33,175.63,177.14,180.64,181.74,
             182.28,182.62,182.93,183.07,185.72,187.73,190.4,191.2,192.4,195.1,
-            197.76,198.14,201.62,202.57,204.35,205.02,205.46,206.73,207.47,208.06,209.12,209.4,210.05,210.7,211.91,212,214.31,215.82,217.5,220.75,
-            221.1,221.55,222.14,222.81,223.1,223.17,223.35,223.64,224.2,224.52,225.62,226.57,227.54,228.35,
-            228.58,229.02,229.46,229.91,230.73,231.47,232.06,232.62,232.97,233.12,235.91].map(t=>{
-              const a=draw(t);draw(t<199?221.7:175.27);return delta(a,draw(t))
+            197.76,198.14,201.62,202.57,204.35,205.02,205.46,206.73,207.47,208.06,209.12,209.4,210.05,210.7,211.91,212,214.31,215.17,215.52,215.8,215.97,216.14,216.45,217.39,217.46,217.82,219.5,222.75,
+            223.1,223.55,224.14,224.81,225.1,225.17,225.35,225.64,226.2,226.52,227.62,228.57,229.54,230.35,
+            230.58,231.02,231.46,231.91,232.73,233.47,234.06,234.62,234.97,235.12,237.91].map(t=>{
+              const a=draw(t);draw(t<199?223.7:175.27);return delta(a,draw(t))
             })
           return {seams,still:Math.max(...still),repeat:Math.max(...repeat)}
         }""",[w,h])
         print('camera and motion',w,h,data,flush=True)
         assert max(data['seams'])<.03 and data['still']<.1 and data['repeat']<.1,data
+
+    # The headline is fully up for a second before the first gear
+    # turns. Sample the upper brass wheel where its spokes are visible.
+    for w,h,x,y,r in [(1280,720,572,445,26),(390,844,60,524,12),(1600,600,1010,370,22)]:
+        rest,turn=p.evaluate("""([w,h,x,y,r])=>{
+          const c=document.querySelector('#screen').getContext('2d')
+          const crop=t=>{
+            capture(t,w,h)
+            return c.getImageData(x-r,y-r,2*r,2*r).data
+          }
+          const base=crop(216.42)
+          return [217.42,217.78].map(t=>{
+            const a=crop(t)
+            let sum=0
+            for(let i=0;i<a.length;i++)sum+=Math.abs(a[i]-base[i])
+            return sum/a.length
+          })
+        }""",[w,h,x,y,r])
+        assert rest<.15 and turn>4,('gear before and after the motor starts',w,h,rest,turn)
 
     # Sample rendered contact, separately from the trajectory tests.
     # Both forehands hide the ball behind the black side. The two hits
@@ -101,7 +120,7 @@ def frames(p):
         (1600,600,[(259,332,18),(1240,242,13),(262,340,18),(1255,210,16)]),
     ]:
         for i,(x,y,r) in enumerate(contacts):
-            t=(225.62,226.57,227.54,228.58)[i]
+            t=(227.62,228.57,229.54,230.58)[i]
             centre,rim=p.evaluate("""([t,w,h,x,y,r])=>{
               capture(t,w,h)
               const c=document.querySelector('#screen').getContext('2d')
@@ -117,10 +136,10 @@ def frames(p):
     # the wall must stay dark until the diagonal meets the wood. On a
     # phone the golden lip should be followed by the dark face of the slab.
     for w,h,t,points in [
-        (1600,600,218.2,[(396,507),(437,501),(459,498),(595,477),(666,466)]),
-        (1600,600,222.8,[(149,513),(198,506),(225,501),(389,476),(474,463)]),
-        (390,844,218.2,[(98,675),(157,661),(217,646),(278,631),(350,614)]),
-        (390,844,222.8,[(64,707),(130,691),(197,675),(265,658),(345,639)]),
+        (1600,600,220.2,[(396,507),(437,501),(459,498),(595,477),(666,466)]),
+        (1600,600,224.8,[(149,513),(198,506),(225,501),(389,476),(474,463)]),
+        (390,844,220.2,[(98,675),(157,661),(217,646),(278,631),(350,614)]),
+        (390,844,224.8,[(64,707),(130,691),(197,675),(265,658),(345,639)]),
     ]:
         contrasts=p.evaluate("""([w,h,t,points])=>{
           capture(t,w,h)
@@ -168,7 +187,7 @@ def game(p,low):
     p.keyboard.press('ArrowLeft')
     p.keyboard.press('s')
     state(p,'end')
-    assert read(p)==236
+    assert read(p)==238
     expect(p.locator('#notes')).to_be_hidden()
     p.keyboard.press('Escape')
     expect(p.locator('#playroom')).to_be_hidden()
@@ -211,24 +230,24 @@ def exercise(browser,low=False):
     state(p,'paused')
     if not low:audit(p,'paused')
     expect(p.locator('#challenge')).to_be_hidden()
-    assert p.locator('#elapsed').inner_text().endswith('/ 3:56')
+    assert p.locator('#elapsed').inner_text().endswith('/ 3:58')
     p.keyboard.press('m')
     expect(p.locator('#sound')).to_have_attribute('aria-label','Enable sound')
     p.keyboard.press('m')
     for time,phrase in [(130,'77.1%'),(135,'about 100'),(143.6,'tea bag'),(151,'your phone'),
                         (159.5,'55 games'),(167,'0.51%'),(170,'butterfly'),(174,'27-year-old'),(180,'Opus 4.6'),(185,'181 times'),
                         (191,'Project Glasswing'),(198,'60-year-old'),(206.7,'divides another'),
-                        (208,'Kimi K2.5'),(209.4,'up to 300'),(216,'271 security flaws'),
-                        (226,'April 2025'),(234,'four pros')]:
+                        (208,'Kimi K2.5'),(209.4,'up to 300'),(215.2,'up to 300'),(216.5,'271 security flaws'),
+                        (228,'April 2025'),(236,'four pros')]:
         seek(p,time)
         cue=p.locator('#screen').get_attribute('aria-label')
         assert phrase in cue,cue
         expect(p.locator('#caption')).to_have_text(cue)
-    for t in [167.56,169.47,170.58,171.54,172.92,174.58,176.94,181.45,182.47,185.23,188.95,190.45,193.76,197.54,198.14,202.67,204.33,205,207.32,209.6,210.7,212,214.45,217.76,221.54,222.14,222.81,223.10,223.35,223.64,224.2,226.67,228.33,229,231.32,233.6]:
+    for t in [167.56,169.47,170.58,171.54,172.92,174.58,176.94,181.45,182.47,185.23,188.95,190.45,193.76,197.54,198.14,202.67,204.33,205,207.32,209.6,210.7,212,214.45,219.76,223.54,224.14,224.81,225.10,225.35,225.64,226.2,228.67,230.33,231,233.32,235.6]:
         compare_seek(p,t)
     p.locator('#position').focus()
     p.keyboard.press('ArrowRight')
-    assert abs(read(p)-234.6)<.03
+    assert abs(read(p)-236.6)<.03
     p.set_viewport_size(dict(width=320,height=568))
     p.keyboard.press('s')
     expect(p.locator('#month')).to_have_value('169')
@@ -245,7 +264,7 @@ def exercise(browser,low=False):
     p.locator('#story-w29 button').click()
     state(p,'playing')
     p.wait_for_timeout(175)
-    assert 215<=read(p)<216.8
+    assert 216<=read(p)<217.8
     p.keyboard.press('s')
     state(p,'paused')
     p.keyboard.press('Escape')

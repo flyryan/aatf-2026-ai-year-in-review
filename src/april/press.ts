@@ -6,10 +6,14 @@ import {blink,type Pose} from '../february/desk.ts'
 import {editor,editorHead,stampHand} from './stamp.ts'
 import {pressPose,pressCamera,contact} from './pressPose.ts'
 import {machine,roll,machineX} from './roll.ts'
+import {stop} from './counter.ts'
+import drive from './press-drive.json' with {type:'json'}
 
 export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
   room:HTMLImageElement,bench:Bench,printer:HTMLImageElement,emblem:HTMLImageElement){
-  const t=low?(age<6.6?3.3:9.79):age
+  // Negative time is the quiet lead-in. Skunky breathes while the
+  // machine stays at 000, including in the reduced-motion version.
+  const t=low?(age<drive.firstContact?0:age<6.6?3.3:9.79):age
   const gaze=ease(.84,2.29,t),count=ease(1,6.15,t)
   const arm=pressPose(t)
   const {watch,lean,nod,settle}=arm
@@ -28,7 +32,7 @@ export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,
     }
   }
   editor(c,p,pose.tail,arm)
-  const rotation=windowed(t,.43,.86,6.53,6.89)
+  const rotation=windowed(t,drive.motorStart,.86,6.53,stop)
   c.save();c.translate(machineX,0)
   spot(c,548,445,196,56,'#230e08f3','#492413c9','#27120b00')
   paint(c,'M391 426L529 470L676 422L689 438L512 489L387 439Z','#1a0b088d')

@@ -1,16 +1,30 @@
 import {ease} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
+import drive from './press-drive.json' with {type:'json'}
 
-// 216 s to 221.60 s. This is the same cam curve as in april-score.py.
-// One counter tooth per press contact, with a physical roll into each stop.
+// The score uses the same drive and acceleration curve as both gears.
+const {motorStart,firstContact,feedDuration,coast,initialRate,lines,linesPerTurn}=drive
+const runUp=firstContact-motorStart
+const meanRate=(lines-1)/feedDuration
+export const stop=firstContact+feedDuration+coast
 export function feed(t:number){
-  if(t<1)return 0
-  const u=sat((t-1)/5.6)
-  return 1+270*(.12*u+.88*u*u)
+  if(t<firstContact)return 0
+  const u=sat((t-firstContact)/feedDuration)
+  return 1+(lines-1)*(initialRate*u+(1-initialRate)*u*u)
+}
+
+// Integrate the spin-up and coast so the shaft never jumps a whole
+// tooth when the counter makes its first step from zero to one.
+export function gearAngle(t:number){
+  const start=sat((t-motorStart)/runUp)
+  const brake=sat((t-firstContact-feedDuration)/coast)
+  const before=meanRate*initialRate*runUp*start*start/2
+  const after=meanRate*(2-initialRate)*coast*brake*(1-brake/2)
+  return (before+Math.max(0,feed(t)-1)+after)*2*Math.PI/linesPerTurn
 }
 export const fixCount=(t:number)=>Math.floor(feed(t)+1e-8)
 export function roller(t:number){
-  if(t<1)return ease(.88,1,t)
+  if(t<firstContact)return ease(firstContact-.12,firstContact,t)
   const total=feed(t)
   const at=fixCount(t)
   return at+ease(.34,1,total-at)
