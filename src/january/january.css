@@ -1,0 +1,34 @@
+@import "../overture/opening.css";
+
+#full{margin:.63rem 0 0;display:flex;gap:1em;font:600 clamp(.9rem,1.19vw,1.3rem)/1.22 Work,sans-serif;text-underline-offset:.23em}
+#full time{font:500 .89em/1 Jet,monospace;color:#ead7b4}
+#full:hover{color:var(--honey);text-decoration:underline}
+@media(max-aspect-ratio:28/25){
+  #full{position:absolute;pointer-events:auto;margin:0;bottom:max(calc(env(safe-area-inset-bottom) + 6px),2.5%);left:var(--pad)}
+  #start{bottom:max(calc(env(safe-area-inset-bottom) + 54px),calc(2.5% + 49px))}
+  .credit{bottom:max(calc(env(safe-area-inset-bottom) + 66px),calc(2.5% + 61px))}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #full{margin:0;font-size:.83rem}
+}
+#notes{--gutter:clamp(20px,5.2vw,40px);width:min(94%,660px);max-height:min(85dvh,880px);padding:0;box-sizing:border-box;overflow:hidden}
+#notes[open]{display:flex;flex-direction:column}
+#notes .sourceHeader{display:flex;align-items:center;justify-content:space-between;padding:.75rem calc(var(--gutter) - 9px) .75rem var(--gutter);border-bottom:1px solid #9a764f4d}
+#notes h2{margin:0;font-size:clamp(1.25rem,4.8vw,1.64rem)}
+#notes #reader{overflow:auto;scroll-padding:1.4rem 1rem;overscroll-behavior:contain;padding:1rem var(--gutter) 2.2rem;position:relative}
+#notes a{overflow-wrap:anywhere}
+#notes #reader :is(button,a,summary):hover{color:#761518;text-decoration-thickness:2px}
+#notes #reader :is(a,summary,button){touch-action:manipulation}
+#notes #close{position:static;order:1}
+#notes [data-jump]{display:inline-flex;gap:.64em;font:600 .93rem Jet,monospace;color:#9a2520;text-decoration:underline;text-underline-offset:.28em}
+#notes [data-jump] span{font:700 .77em Work}
+#notes section{padding:1.04rem 0;border-bottom:1px solid #9a764f4d}
+#notes section:first-child{padding-top:0}
+#notes [data-jump]+h3{margin-top:.1rem}
+#notes .references{font-size:.95em}
+#notes details{border-bottom:1px solid #9a764f4d;padding:0 0 .25rem}
+#notes summary{padding:.85rem 0 .58rem;cursor:pointer;font:700 1.03rem/1.42 Work,sans-serif;list-style-position:outside;margin-left:1.25em}
+#notes summary::marker{color:#a32622}
+#notes summary span{font:600 .86em Jet,monospace;margin-right:.74em;color:#96372c}
+#notes details p{padding:0 .4em 0 1.25em}
+#notes #openingSource{margin-top:1.55rem}

@@ -1,0 +1,144 @@
+// Render public notes for completed chapters from the dated AATF records.
+// The source template also works on its own as the standalone January player.
+import {readFileSync,writeFileSync,existsSync} from 'node:fs'
+const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
+const primary={
+  s18:'Generalist’s robot trials',m29:'Google’s Gemma 4 release',w24:'Microsoft’s Japan investment plan',
+  w25:'Anthropic’s Glasswing announcement',s19:'Boston Dynamics’ Spot inspection release',m30:'Meta’s Muse Spark announcement',
+  a15:'Cardiac CT study',primitive:'Price’s original post and discussion',a16:'Stanford’s AI Index',
+  w26:'Meta and Broadcom agreement',s20:'NVIDIA’s Ising release',a13:'AGIBOT’s production demonstration',
+  'trend-claude':'TrendAI’s agreement with Anthropic',s21:'Physical Intelligence’s π0.7 paper',
+  m33:'Claude Opus 4.7 release',m34:'Claude Design preview',w27:'Beijing race results',a14:'Deezer’s upload and streaming figures',
+  w28:'Anthropic’s AWS agreement',m35:'Moonshot’s Kimi K2.6 release',m36:'ChatGPT Images 2.0 release',
+  w29:'Mozilla’s account of the fixes',m38:'Google Cloud’s platform announcement',m37:'ChatGPT release notes',
+  s22:'Sony’s results and follow-up matches',quality:'Anthropic’s investigation of Claude Code',m31:'OpenAI’s GPT-5.5 results',
+  m32:'DeepSeek’s V4 release',botq:'Figure’s BotQ production report',w30:'Samsung’s quarterly results',
+  m20:'Karpathy’s autoresearch project',global4:'CrossSense’s prize announcement',m25:'Anthropic’s computer use preview',arc:'ARC-AGI-3 launch results',
+  s13:'Math, Inc. on the two proofs',w17:'Anthropic’s labor market study',m19:'OpenAI’s OSWorld results',global3:'How the WAXAL team collected speech',
+  appeal:'Court docket',s14:'Ramsey number preprint and revisions',w18:'Atlassian’s announcement',s15:'Ai2’s MolmoBot research',
+  m23:'Mistral Small 4 release',m22:'NVIDIA’s NemoClaw release',m27:'GPT-5.4 mini and nano release',m24:'Cursor’s Composer 2 announcement',
+  w19:'OpenAI’s Astral agreement',a10:'English Wikipedia’s guideline',s17:'Anthropic Science announcement',
+  s16:'Epoch’s assessment of the problem', 'trend-name':'Trend Micro’s announcement',
+  w20:'Arm’s AGI CPU announcement',a11:'Google’s TurboQuant results',m21:'OpenAI’s shutdown dates',gateway:'TrendAI’s gateway announcement',
+  m26:'Google’s Flash Live results',translate:'Google Translate announcement',a12:'Meta’s TRIBE paper',a9:'Stanford’s study of AI advice',
+  w22:'California’s executive order',m28:'Qwen3.5-Omni announcement',w23:'OpenAI’s financing announcement',
+  s3:'Sothanaphan’s paper',m3:'Kimi K2.5 announcement',m4:'Google’s Project Genie preview',a3:'NASA’s account of the drives',
+  s1:'Boston Dynamics’ Atlas announcement',w1:'NVIDIA’s Rubin design',m5:'ChatGPT Health announcement',
+  w2:'Meta’s nuclear power agreements',m2:'Cowork demo (video)',m1:'Apple and Google’s joint statement',
+  w4:'OpenAI and Cerebras agreement',m7:'Anthropic Economic Index',a4:'Wikimedia’s anniversary announcement',
+  w6:'OpenAI’s advertising plans',global1:'Baidu and AutoGo announcement',m8:'GLM-4.7-Flash model card',
+  w7:'South Korean government announcement (Korean)',w8:'European Commission investigation',
+  s4:'NVIDIA’s Earth-2 release',openmath:'How Epoch selected the problems',s5:'AlphaGenome paper in Nature',
+  a2:'Anthropic’s coding study',a1:'Steinberger’s OpenClaw announcement',s7:'MASAI trial abstract',m6:'Ars Technica on Moltbook',
+  m11:'Nicholas Carlini’s compiler experiment',a5:'How Stripe’s agents work',lyria3:'Google’s Lyria 3 announcement',s11:'Mount Sinai study in Nature Medicine',
+  m14:'Codex app announcement',w9:'SpaceX filing with the SEC',m15:'Apple’s Xcode announcement',
+  w10:'International AI Safety Report 2026',m9:'Claude Opus 4.6 release',m10:'GPT-5.3-Codex release',
+  s9:'DreamDojo preprint',s8:'Waymo’s driving simulator',global2:'Latam-GPT launch (Spanish)',
+  w11:'Anthropic’s funding announcement',m12:'Seedance 2.0 release',a6:'Gemini 3 Deep Think results',
+  a7:'GLM-5 technical report',s10:'OpenAI’s physics result',m16:'Peter Steinberger’s announcement',
+  m13:'Qwen3.5 model card',a8:'Xinhua’s gala coverage',w12:'India’s endorsement list',
+  m17:'Gemini 3.1 Pro results',swe:'OpenAI’s SWE-bench audit',s12:'DeepMind’s FirstProof paper',
+  w13:'AMD and Meta agreement',w14:'Anthropic’s statement on Pentagon talks',w15:'Block’s shareholder letter',
+  m18:'Nano Banana 2 release',w16:'OpenAI’s funding announcement',government:'OpenAI’s Pentagon agreement'
+}
+const extras={
+  primitive:'Skunky’s example shows how to choose the numbers. Both 6 and 10 divide by 2, both 6 and 15 by 3, and both 10 and 15 by 5. None divides another. Adding 30 would break the rule because all three divide 30.',
+  m35:'Each paper plane stands for one agent. The flight shows the maximum number Kimi could run at once. The number it used depended on the task.',
+  w29:'Each check mark on Skunky’s printout stands for one fix. The counter shows the total for Firefox 150. Mozilla did not say how long it took to find all 271.',
+  s22:'AATF animated an example rally. The scorecard counts matches, which can each last several games. Sony also reported that a newer version of Ace beat a professional in December 2025.',
+  m20:'The counter illustrates that estimate. Each mark represents one trial. Loading the program and checking the model took extra time.',
+  global4:'The question about the tea bag is an example AATF wrote for the film. CrossSense describes Wispy asking questions aloud.',
+  m25:'Skunky asks Claude to open his windmill photo. AATF staged the exchange to show which device does the work.',
+  arc:'Claude Opus 4.6 used its highest effort setting on 55 unpublished games. ARC Prize changed the scoring rules in April. AATF made the windmill game for this film. It was never part of the test.',
+  s3:'In Lean, * means multiplication and ∣ means “divides evenly.” Skunky underlines (a + b − n)!. The question was how large the gap a + b − n could grow while that division still worked and the other conditions held.',
+  m3:'Each paper plane represents one agent. Two return with a map and a windmill sketch.',
+  m4:'AATF animated the windmill scene to illustrate how Project Genie worked.',
+  a3:'The map illustrates the change in route. Claude proposed waypoints on Earth. Perseverance used its own navigation system on Mars.',
+  m11:'Skunky’s press feeds one strip of paper for each agent. The three printouts name the processor families.',
+  a5:'The 1,000 tickets illustrate the weekly volume Stripe reported on February 9.',
+  lyria3:'The music box plays the melody from January’s windmill scene. AATF arranged it for piano and bass.',
+  m17:'AATF designed the puzzle on the music box. Each quarter turn repeats the shape of one windmill sail. The scores come from the full test.'
+}
+const months=['','January','February','March','April','May','June','July','August','September','October','November','December']
+const html=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const link=(url,label)=>{
+  if(new URL(url).protocol!=='https:')throw Error('Unexpected source '+url)
+  return '<a target="_blank" rel="noopener noreferrer" href="'+html(url)+'">'+html(label)+'</a>'
+}
+const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+const day=date=>months[Number(date.slice(5,7))].slice(0,3)+' '+Number(date.slice(-2))
+function links(r){
+  return '<p class="references">'+[
+    ...r.sources.map(({url,label})=>link(url,label==='Source'?primary[r.id]??new URL(url).hostname.replace(/^www\./,''):label)),
+    ...r.archive.map((url,i)=>link(url,'AATF · '+day(new URL(url).searchParams.get('date'))+(r.archive.length>1?' ('+(i+1)+')':'')))
+  ].join(' · ')+'</p>'
+}
+
+function chapter(month,start,end){
+  const outline=JSON.parse(readFileSync('research/outline/'+String(month).padStart(2,'0')+'.json','utf8'))
+  const shots=[outline,...outline.beats].filter(b=>b.film).sort((a,b)=>a.film.order-b.film.order)
+  const reports=records.filter(r=>r.month===month).sort((a,b)=>a.date.localeCompare(b.date))
+  const index=new Map(reports.map(r=>[r.id,r]))
+  const used=new Set(['tabs'])
+  let time=start
+  const sec=shots.map(({film,title,copy,refs})=>{
+    const id=refs[0],record=index.get(id)
+    if(!record||used.has(id)||!extras[id])throw Error('Check story ID '+id)
+    used.add(id)
+    const date=id==='s3'?'Jan 6 & 12':day(record.date)
+    if(id==='s3'){
+      copy='Paul Erdős, Ronald Graham, Imre Ruzsa and Ernst Straus posed the question in 1975. '+copy
+      record.sources.push({label:'1975 paper, p. 91',url:'https://static.renyi.hu/~p_erdos/1975-27.pdf#page=9'})
+    }
+    const ui='<section id="story-'+id+'"><button data-jump="'+time+'" aria-label="Play '+clock(time)+' · '+html(title)+'"><span aria-hidden="true">▶</span> '+clock(time)+' · '+date+'</button>'+
+      '<h3>'+html(title)+'</h3><p>'+html(copy)+'</p><p>'+html(extras[id])+'</p>'+links(record)+'</section>'
+    time+=film.seconds
+    return ui
+  })
+  if(time!==end)throw Error(months[month]+' timing changed')
+  const archive=reports.filter(r=>!used.has(r.id))
+  console.log(months[month],'·',shots.length,'film scenes and',archive.length,'additional reports')
+  return sec.join('\n')+'\n<h3>More from '+months[month]+'</h3>\n'+archive.map(r=>
+    '<details><summary><span>'+day(r.date)+'</span>'+html(r.title)+'</summary><p>'+html(r.detail)+'</p>'+links(r)+'</details>'
+  ).join('\n')
+}
+
+const april=process.argv.includes('--april')
+const march=april||process.argv.includes('--march')
+const february=march||process.argv.includes('--february')
+const path=april?'april.html':march?'march.html':february?'february.html':'january.html'
+const page=readFileSync('january.html','utf8')
+const jan=chapter(1,52,92)
+let result=page.replace(/<div id="chapterNotes">[\s\S]*?<\/div>/,()=>'<div id="chapterNotes">\n'+jan+'\n</div>')
+if(!result.includes(jan))throw Error('Missing chapter notes')
+if(february){
+  const feb=chapter(2,92,131)
+  const opening=result.match(/    <button data-jump="0"[\s\S]*?(?=\n    <\/div>\n  <\/dialog>)/)?.[0]
+  if(!opening)throw Error('Missing opening notes')
+  const all=[opening,jan,feb],starts=[0,52,92,131,169]
+  if(march)all.push(chapter(3,131,169))
+  if(april)all.push(chapter(4,169,208))
+  const active=all.length-1,slug=months[active].toLowerCase()
+  const time=april?208:march?169:131
+  const menu='<label for="month" class="sr">Browse sources by chapter</label><select id="month">'+
+     all.map((_,i)=>'<option value="'+starts[i]+'">'+(months[i]||'Opening')+'</option>').join('')+'</select>'
+  const sections=all.map((notes,i)=>'<div data-sources="'+starts[i]+'" hidden>\n'+notes+'\n</div>')
+  result=result.replace('Review · January','Review · '+months[active])
+    .replace('Opening and January',april?'Opening, January, February, March and April':march?'Opening, January, February and March':'Opening, January and February')
+    .replace('From the beginning <time','Play from the beginning <time')
+    .replace('./src/january/january.css','./src/'+slug+'/'+slug+'.css')
+    .replace('PT40S">0:40','PT'+(time-starts[active])+'S">'+clock(time-starts[active]))
+    .replace('PT1M32S">1:32','PT'+Math.floor(time/60)+'M'+(time%60)+'S">'+clock(time))
+    .replace('max="92"','max="'+time+'"').replace('0:00 / 1:32','0:00 / '+clock(time))
+    .replace('Film sources</h2>','Sources</h2>'+menu)
+    .replace(/    <div id="chapterNotes">[\s\S]*?(?=\n    <\/div>\n  <\/dialog>)/,()=>sections.join('\n'))
+    .replace('./src/january/player.ts','./src/'+slug+'/player.ts')
+  if(!result.includes(all[active]))throw Error('Missing '+months[active])
+  if(march){
+    const label=april?'Windmill game':'Try the game'
+    const game=readFileSync('src/march/game.html','utf8')
+    result=result.replace('<button id="info"', '<button id="challenge" aria-haspopup="dialog">'+label+'</button>\n        <button id="info"')
+      .replace('<dialog id="notes"',()=>game+'  <dialog id="notes"')
+  }
+}
+if(!existsSync(path)||result!==readFileSync(path,'utf8'))writeFileSync(path,result)
