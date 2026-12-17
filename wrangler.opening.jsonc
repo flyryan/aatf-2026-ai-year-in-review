@@ -1,0 +1,13 @@
+{
+  "name": "aatf-2026-ai-review",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "2026.aatf.ai", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./working/overture/site",
+    "not_found_handling": "none"
+  }
+}

@@ -1,0 +1,127 @@
+// Only stage the approved player and its media. The default Vite build,
+// public directory and research archive also contain other projects.
+import { chromium } from '@playwright/test'
+import { createHash } from 'node:crypto'
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+const review=process.argv.includes('--march')
+const cut=review?'march':'opening'
+const media=review?'march':'overture'
+const bundle='working/'+media+'/release'
+const site='working/overture/site'
+const dest=name=>join(site,name)
+const copy=(from,name)=>{
+  mkdirSync(dirname(dest(name)),{recursive:true})
+  copyFileSync(join(from,name),dest(name))
+}
+let html=readFileSync(join(bundle,cut+'.html'),'utf8')
+const bundled=[...html.matchAll(/(?:src|href)="\.\/(assets\/[\w-]+\.(?:js|css))"/g)].map(m=>m[1])
+if(bundled.length!==2 || !bundled.every(f=>f.startsWith('assets/'+cut+'-')) ||
+   !html.includes('noindex,nofollow') || !html.includes(review?'PT2M49S':'PT52S')) {
+  throw new Error('Expected the unlisted '+cut+' build')
+}
+if(review){
+  // Use the same start times as Sources. The local review file keeps
+  // March first. The public player leads with the whole film.
+  const months=[...html.matchAll(/<option value="(\d+)">([A-Za-z]+)<\/option>/g)].slice(1)
+  if(months.map(m=>m[2]).join()!=='January,February,March')throw Error('Chapter list changed')
+  const buttons=months.map(([,start,name])=>
+    '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+name+'</button>')
+  html=html.replace(' · March</title>','</title>')
+    .replace('<time datetime="PT38S">0:38</time>','<time datetime="PT2M49S">2:49</time>')
+    .replace(/<button id="full".*?<\/button>/,'<nav id="chapters" aria-label="Start at a month">'+buttons.join('')+'</nav>')
+  if(!html.includes('id="chapters"')||html.includes('id="full"')||html.includes('PT38S'))throw Error('Check cover controls')
+}
+rmSync(site,{recursive:true,force:true})
+for(const file of bundled)copy(bundle,file)
+for(const file of [
+  'brand/aatf.webp','brand/favicon.png','brand/trendai.svg',
+  'fonts/Gotham-Black.otf','fonts/Gotham-Bold.otf','fonts/work.woff2','fonts/jetbrains.woff2',
+  'overture/desk.webp','overture/head.webp','overture/skyline.webp',
+  'overture/stock.webp','overture/studio.webp','overture/studio-phone.webp','overture/tail.webp','overture/torso.webp',
+])copy('public',file)
+if(review){
+  const chapters={
+    january:['newsroom','terrain','meadow','trail','plaster','coast'],
+    february:['workshop','machine','stamp','stage','case','postcard'],
+    march:['window','crt','arms-rest','kitchen','cup','specs','room','cradle','board']
+  }
+  for(const [chapter,art] of Object.entries(chapters)){
+    for(const name of art)copy('public',chapter+'/'+name+'.webp')
+  }
+}
+const licenses=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt']
+writeFileSync(dest('licenses.txt'),licenses.map(file=>readFileSync(file,'utf8')).join('\n'))
+
+// A full HTTP 200 response to a byte range request can leave Chrome's seekable
+// range at [0,0]. Give the player the same complete, seekable score as offline.
+const score=readFileSync('public/'+media+'/score.m4a').toString('base64')
+const script='window.overtureFiles={"'+media+'/score.m4a":"data:audio/mp4;base64,'+score+'"};'
+const scoreFile='assets/score-'+createHash('sha256').update(script).digest('hex').slice(0,16)+'.js'
+writeFileSync(dest(scoreFile),script)
+
+// Capture the approved cover for links shared directly with viewers.
+const browser=await chromium.launch({channel:'chrome'})
+try {
+  const page=await browser.newPage({viewport:{width:1200,height:630},offline:true,reducedMotion:'reduce'})
+  await page.goto(pathToFileURL(resolve('AATF-2026-'+(review?'March':'Opening')+'.html')).href)
+  await page.waitForFunction(()=>document.body.classList.contains('loading')===false)
+  await page.evaluate(()=>document.fonts.ready)
+  await page.screenshot({path:dest('cover.jpg'),quality:93,style:'#modes,#start,#full{display:none!important}'})
+  if(review){
+    // Show the film's own still while the score and scene art load.
+    // The real title and buttons stay in place when the canvas takes over.
+    const sizes=[[780,1688],[1024,1024],[1440,810]]
+    const covers=[]
+    for(const [width,height] of sizes){
+      await page.setViewportSize({width,height})
+      await page.waitForFunction(w=>document.getElementById('screen').width===w,width)
+      const still=await page.evaluate(()=>document.getElementById('screen').toDataURL('image/webp',.88).split(',')[1])
+      const bytes=Buffer.from(still,'base64')
+      const file='assets/poster-'+createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.webp'
+      writeFileSync(dest(file),bytes)
+      covers.push('./'+file)
+    }
+    const picture='<picture id="still" aria-hidden="true">'+
+      '<source media="(max-aspect-ratio:2/3)" srcset="'+covers[0]+'">'+
+      '<source media="(max-aspect-ratio:28/25)" srcset="'+covers[1]+'">'+
+      '<img alt="" fetchpriority="high" src="'+covers[2]+'"></picture>'
+    html=html.replace('<canvas id="screen"',picture+'\n    <canvas id="screen"')
+  }
+} finally {
+  await browser.close()
+}
+
+const description=review?'Watch January through March of AATF’s 2026 AI Year in Review and play Skunky’s windmill game.':'Watch the 52-second opening of AATF’s 2026 AI Year in Review.'
+const metadata=`  <meta name="description" content="${description}">
+  <meta property="og:title" content="AATF’s 2026 AI Year in Review">
+  <meta property="og:description" content="${description}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://2026.aatf.ai/">
+  <meta property="og:image" content="https://2026.aatf.ai/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Skunky at his desk in the AI News Daily newsroom.">
+  <meta name="twitter:card" content="summary_large_image">`
+const page=html.replace('<script type="module"', '<script defer src="./'+scoreFile+'"></script>\n  <script type="module"')
+if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENROUTER_API_KEY|\.env\b/i.test(page))throw Error('Private reference in public page')
+writeFileSync(dest('index.html'),page.replace('</head>',metadata+'\n</head>'))
+writeFileSync(dest('robots.txt'),'User-agent: *\nDisallow: /\n')
+writeFileSync(dest('_headers'),`/*
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'self'; media-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`)
+console.log(cut+' ready in '+site)
