@@ -38,6 +38,7 @@ export class January {
     this.proof=new Proof(new Paper(art),art)
     this.coast=new Coast(images)
   }
+  get landscape(){return {plaster:this.images.plaster,coast:this.images.coast,meadow:this.images.meadow}}
   get plaster(){return this.images.plaster}
   resize(w:number,h:number){
     this.opening.resize(w,h)

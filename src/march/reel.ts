@@ -32,6 +32,7 @@ export class March {
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
   prepare(){this.earlier.prepare()}
+  get newsroom(){return {...this.earlier.landscape,rest:this.plates['arms-rest'],character:this.earlier.character}}
   get character(){return this.earlier.character}
   get playset(){return {board:this.plates.board,plaster:this.earlier.plaster}}
   frameAt(t:number,low=false){

@@ -3,6 +3,16 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
+  'primitive-paper':'Primitive sets and von Mangoldt chains',global5:'Lighthouse Reports’ methods and limitations',
+  m46:'Runway’s technical account',w31:'Report on the lawsuit',w32:'Anthropic’s SpaceX agreement',w33:'European AI rules',
+  m41:'OpenAI’s deployment company',m42:'Thinking Machines Lab’s demonstration',s23:'Formal Conjectures project',
+  m39:'Ramp’s AI Index',w34:'Cerebras share sale',b1:'Reporting from Western Australia',w35:'Verdict coverage',
+  m44:'Google’s Flow announcement',m40:'Gemini at Google I/O',m43:'Gemini 3.5 Flash in Search',b2:'Standard Chartered’s investor presentation',
+  b3:'Communications Workers Union',s24:'OpenAI’s explanation and proof',sawin:'Will Sawin’s preprint',s25:'Randomized study',
+  s26:'ObsCast paper',s27:'AutoformBot paper',b4:'Waymo’s announcement',w36:'Anthropic’s Series H announcement',
+  m45:'Anthropic’s Opus 4.8 announcement',m47:'StepFun’s model card','rubin-ramp':'NVIDIA production update',
+  instant:'OpenAI’s GPT-5.5 Instant announcement',daybreak:'OpenAI’s launch announcement','nexus-preprint':'AlphaProof Nexus preprint',
+  'glasswing-update':'Project Glasswing’s first report','sum-product':'The four authors’ preprint',
   s18:'Generalist’s robot trials',m29:'Google’s Gemma 4 release',w24:'Microsoft’s Japan investment plan',
   w25:'Anthropic’s Glasswing announcement',s19:'Boston Dynamics’ Spot inspection release',m30:'Meta’s Muse Spark announcement',
   a15:'Cardiac CT study',primitive:'Price’s original post and discussion',a16:'Stanford’s AI Index',
@@ -42,6 +52,14 @@ const primary={
   m18:'Nano Banana 2 release',w16:'OpenAI’s funding announcement',government:'OpenAI’s Pentagon agreement'
 }
 const extras={
+  'primitive-paper':'Follow the chain on the paper. Each number divides the one before it. A set in which no number divides another can contain at most one number from that chain. The authors used many such paths and calculated how often they visited each number.',
+  global5:'The four red houses show how often the model overestimated spending in that group. The data could not tell the journalists how much each family actually paid.',
+  w32:'The deal covered all the computing capacity at Colossus 1. The aerial view is an illustration of the scale of the site.',
+  m44:'AATF animated the snow on Skunky’s windmill to illustrate the kind of edit Gemini supported.',
+  s24:'Each brass rod spans one unit. Tilting the top row creates two new pairs at that distance. The six pins illustrate the question. The proof concerns arbitrarily large sets. Will Sawin showed that for arbitrarily large values of n, some sets of n points have more than n^1.014 such pairs.',
+  'glasswing-update':'The count covers discoveries. Teams still had to test patches and get them to users. April’s lights on the butterfly counted successful attempts in a Firefox lab test, so the two figures measure different things.',
+  w36:'Altimeter Capital, Dragoneer, Greenoaks and Sequoia Capital led the round. The illustration on the page shows Colossus 1, the data center Anthropic booked earlier in May.',
+  m45:'Hundreds of agents worked on files in parallel. Sumner read their output and adjusted the instructions as they went. Eleven days passed between the first commit and the May 14 merge. The team still had work to do before it could ship the rewrite.',
   w25:'Each light on the butterfly represents one successful attempt. Multiple attempts could involve the same bug. Anthropic used a lab setup without Firefox’s sandbox and some other protections. Mozilla had already fixed those bugs in Firefox 148.',
   primitive:'Skunky’s example shows how to choose the numbers. Both 6 and 10 divide by 2, both 6 and 15 by 3, and both 10 and 15 by 5. None divides another. Adding 30 would break the rule because all three divide 30.',
   m35:'Each paper plane stands for one agent. The flight shows the maximum number Kimi could run at once. The number it used depended on the task.',
@@ -104,10 +122,11 @@ function chapter(month,start,end){
   ).join('\n')
 }
 
-const april=process.argv.includes('--april')
+const may=process.argv.includes('--may')
+const april=may||process.argv.includes('--april')
 const march=april||process.argv.includes('--march')
 const february=march||process.argv.includes('--february')
-const path=april?'april.html':march?'march.html':february?'february.html':'january.html'
+const path=may?'may.html':april?'april.html':march?'march.html':february?'february.html':'january.html'
 const page=readFileSync('january.html','utf8')
 const jan=chapter(1,52,92)
 let result=page.replace(/<div id="chapterNotes">[\s\S]*?<\/div>/,()=>'<div id="chapterNotes">\n'+jan+'\n</div>')
@@ -120,13 +139,15 @@ if(february){
   if(march)all.push(chapter(3,131,169))
   const aprilEnd=169+(april?JSON.parse(readFileSync('research/outline/04.json','utf8')).seconds:0)
   if(april)all.push(chapter(4,169,aprilEnd))
+  const mayEnd=aprilEnd+(may?JSON.parse(readFileSync('research/outline/05.json','utf8')).seconds:0)
+  if(may){starts.push(aprilEnd);all.push(chapter(5,aprilEnd,mayEnd))}
   const active=all.length-1,slug=months[active].toLowerCase()
-  const time=april?aprilEnd:march?169:131
+  const time=may?mayEnd:april?aprilEnd:march?169:131
   const menu='<label for="month" class="sr">Browse sources by chapter</label><select id="month">'+
      all.map((_,i)=>'<option value="'+starts[i]+'">'+(months[i]||'Opening')+'</option>').join('')+'</select>'
   const sections=all.map((notes,i)=>'<div data-sources="'+starts[i]+'" hidden>\n'+notes+'\n</div>')
   result=result.replace('Review · January','Review · '+months[active])
-    .replace('Opening and January',april?'Opening, January, February, March and April':march?'Opening, January, February and March':'Opening, January and February')
+    .replace('Opening and January',may?'Opening, January, February, March, April and May':april?'Opening, January, February, March and April':march?'Opening, January, February and March':'Opening, January and February')
     .replace('From the beginning <time','Play from the beginning <time')
     .replace('./src/january/january.css','./src/'+slug+'/'+slug+'.css')
     .replace('PT40S">0:40','PT'+(time-starts[active])+'S">'+clock(time-starts[active]))
@@ -136,6 +157,9 @@ if(february){
     .replace(/    <div id="chapterNotes">[\s\S]*?(?=\n    <\/div>\n  <\/dialog>)/,()=>sections.join('\n'))
     .replace('./src/january/player.ts','./src/'+slug+'/player.ts')
   if(!result.includes(all[active]))throw Error('Missing '+months[active])
+  if(may){
+    result=result.replace('    <div id="bar"', '<label id="tilt" hidden>Tilt the top row <output for="angle"></output><input type="range" id="angle" min="0" max="30" step="0.1" value="0" aria-label="Tilt the top row"></label>\n    <div id="bar"')
+  }
   if(march){
     const label=april?'Windmill game':'Try the game'
     const game=readFileSync('src/march/game.html','utf8')

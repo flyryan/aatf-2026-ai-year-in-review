@@ -44,6 +44,10 @@ export class April{
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
   prepare(){this.earlier.prepare()}
+  get newsroom(){
+    const {walnut,stock}=this.plates
+    return {...this.earlier.newsroom,walnut,stock,specimen:this.glass}
+  }
   get playset(){return this.earlier.playset}
   frameAt(t:number,low=false){
     if(t<start){this.earlier.frameAt(t,low);return}

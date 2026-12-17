@@ -81,6 +81,16 @@ export function flight(t:number){
   }
   const angle=flap(0),lag=flap(.062)
   const twist=.033*hover*Math.sin(3.79*t)
+  const scoop=windowed(t,2.94,3.44,3.96,4.47)
+  return rig({x,y,size,heading,pitch,bank,angle,lag,twist,hover,display,perched,scoop})
+}
+
+type Pose={x:number,y:number,size:number,heading:number,pitch:number,bank:number,
+  angle:number,lag:number,twist:number,hover:number,display:number,perched:number,scoop:number}
+
+// The same four articulated wings and their physical front and back
+// are used again on the flight down the aisle in May.
+export function rig({x,y,size,heading,pitch,bank,angle,lag,twist,hover,display,perched,scoop}:Pose){
   const ch=Math.cos(heading),sh=Math.sin(heading),cp=Math.cos(pitch),sp=Math.sin(pitch)
   const ct=Math.cos(bank),st=Math.sin(bank)
   function rotate(lateral:number,axial:number,high:number):V{
@@ -90,7 +100,6 @@ export function flight(t:number){
   }
   const base=rotate(1,0,0),axis=rotate(0,1,0),normal=rotate(0,0,1)
   const profile=ease(.27,.79,Math.abs(base[2]))
-  const scoop=windowed(t,2.94,3.44,3.96,4.47)
   function plane(sign:number,hind:boolean){
     const fold=(hind?lag:angle)+sign*twist
     // As the wings close, their leading edges rake back over the

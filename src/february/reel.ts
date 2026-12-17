@@ -29,6 +29,7 @@ export class February {
   }
   get character(){return this.art}
   get windmillPhoto(){return this.images.postcard}
+  get landscape(){return this.previous.landscape}
   get plaster(){return this.previous.plaster}
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){

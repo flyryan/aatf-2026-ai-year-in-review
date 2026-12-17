@@ -1,6 +1,6 @@
 """Join the new chapter to the approved video with no re-encoding.
 
-Run python3 tools/overture-assemble.py April [--portrait] after rendering
+Run python3 tools/overture-assemble.py May [--portrait] after rendering
 the chapter. The new full-length score replaces the audio on both clips.
 If the video formats differ, use the full render in overture-render.py.
 """
@@ -38,7 +38,7 @@ def verify_video(path,frames,cut):
 
 
 def assemble(edition,portrait):
-    months=['Opening','January','February','March','April']
+    months=['Opening','January','February','March','April','May']
     suffix='-Portrait.mp4' if portrait else '.mp4'
     root=Path(__file__).resolve().parents[1]
     lead=root/('AATF-2026-'+months[months.index(edition)-1]+suffix)
@@ -83,7 +83,7 @@ def assemble(edition,portrait):
 
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument('edition',choices=['January','February','March','April'])
+    parser.add_argument('edition',choices=['January','February','March','April','May'])
     parser.add_argument('--portrait',action='store_true')
     opts=parser.parse_args()
     assemble(opts.edition,opts.portrait)
