@@ -85,14 +85,18 @@ function legs(c:C,f:Flight,t:number,sign:number){
     const root=project(f,sign*16,i*24,-6)
     const knee=project(f,sign*(21+19*grip),i*57+9, -21-3*grip)
     const [u,v]=project(f,sign*19,92+i*30,-37)
-    const x=mix(u,-i*58-sign*12,grip)
-    const y=mix(v,(perch.y+(f.x+x*f.size-perch.x)*Math.tan(perch.angle)-3.1+sign*1.7-441)/f.size,grip)
+    // The near pair of wings belongs to the same side as the near
+    // feet. Keep each foot on its side of the knee all the way down.
+    const x=mix(u,-i*58+sign*12,grip)
+    const slope=Math.tan(perch.angle)
+    const y=mix(v,(perch.y+(f.x+x*f.size-perch.x)*slope-3.1-sign*1.7-441)/f.size,grip)
     const shin=new Path2D()
     shin.moveTo(...root)
     shin.lineTo(...knee)
     shin.lineTo(mix(knee[0],x,.52)-i*10*grip,mix(knee[1],y,.58))
     shin.lineTo(x,y)
-    shin.lineTo(x+sign*9*grip,y+1.48*sign*grip)
+    const toe=(i===1?-7:7)*grip
+    shin.lineTo(x+toe,y+toe*slope)
     paint(c,shin,null,5.1,'#221622');paint(c,shin,null,2.25,'#b87835')
     oval(c,...knee,3.6,3.6,'#f7cc7c',0,1.8,'#301921')
   }
@@ -141,7 +145,8 @@ export function butterfly(c:C,s:Specimen,f:Flight,t:number){
   c.globalAlpha*=.32+.61*strength+.37*pulse(t,1.85,.36)
   spot(c,1,-28,485,345,'#ffcc7499','#ffcd8040','#f6c77400')
   c.restore()
-  legs(c,f,t,-1);legs(c,f,t,1)
+  const farSide=f.base[2]<0?1:-1
+  legs(c,f,t,farSide);legs(c,f,t,-farSide)
   // Occlusion at the shoulder follows the root. A raised wingtip
   // can be further from the viewer than the body even on the near side.
   const near=(w:Wing)=>f.plane(w.sign,w.hind).near

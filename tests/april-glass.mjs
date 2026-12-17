@@ -64,37 +64,70 @@ test('the second test starts from zero and every reflection follows the recorded
   assert.equal(lit(16),181)
 })
 
-test('the butterfly perches in profile and banks through a full turn before showing the glass',()=>{
+test('the butterfly perches in profile with three strokes on takeoff and two on landing',()=>{
   for(const t of [0,1,1.6,keyContact,21.2,22.5,24]){
     const f=flight(t)
     assert.equal(f.profile,1)
     assert.ok(f.axis[0]<-.8&&f.axis[1]<0&&f.normal[1]<-.8)
     for(const hind of [true,false]){
-      const near=f.plane(1,hind),far=f.plane(-1,hind)
+      const near=f.plane(-1,hind),far=f.plane(1,hind)
       assert.ok(near.near&&!far.near)
       assert.ok(near.root[2]>0&&far.root[2]<0)
-      assert.ok(near.along[1]<-.8&&far.along[1]>.7)
+      assert.ok(-near.along[1]<-.8&&far.along[1]<-.7)
     }
   }
-  assert.ok(flight(1.6).heading-flight(5).heading>2*Math.PI)
   assert.equal(flight(14.2).profile,0)
-  assert.ok(Math.abs(flight(keyContact).heading-flight(0).heading+2*Math.PI)<1e-8)
+  assert.ok(Math.abs(flight(keyContact).heading-flight(0).heading-2*Math.PI)<1e-8)
   const strokes=[]
   for(let i=91;i<keyContact*60;i++){
     const f=flight(i/60)
     const prev=flight((i-1)/60)
-    if(i<=14*60)assert.ok(f.heading<=prev.heading)
-    else assert.ok(f.heading>=prev.heading)
+    if(i<=17.38*60)assert.ok(f.heading>=prev.heading)
     if(f.angle>.9&&f.angle>flight((i-1)/60).angle&&f.angle>flight((i+1)/60).angle)strokes.push(i)
   }
   assert.deepEqual(strokes.map(i=>i/60+april.glass).map(t=>Math.round(t*10)),[1746,1756,1767,1906,1921])
+})
+
+test('at seven seconds the turn is finished and the butterfly comes forward and straight up',()=>{
+  const turn=april.start+7-april.glass
+  const start=flight(turn)
+  assert.ok(start.axis[1]<-.5&&start.axis[2]<-.8)
+  let last=start
+  for(let i=1;i<=198;i++){
+    const t=turn+i/120,f=flight(t)
+    assert.equal(f.heading,0)
+    assert.ok(f.pitch>last.pitch&&f.axis[2]<0,'pull-up at '+t)
+    assert.ok(f.y<last.y&&f.size>last.size)
+    for(const [w,h] of views){
+      const view=glassCamera(w,h,t)
+      assert.ok(Math.abs((f.x-view.left)/view.width-(w/h<1.12?.5:.685))<1e-8)
+    }
+    // The forewings and hindwings must not all go edge-on together.
+    for(const sign of [-1,1]){
+      const area=[false,true].map(hind=>Math.abs(f.plane(sign,hind).normal[2]))
+      assert.ok(area[0]+area[1]>.38,'lost both panels at '+t)
+    }
+    last=f
+  }
+  assert.ok(last.axis[1]>.95&&last.normal[2]<-.95)
+})
+
+test('the chest faces us, turns side-on, then faces down over the key',()=>{
+  // Positive high is the dorsal side. The feet are on its negative side.
+  for(let i=5*120;i<=24*120;i++){
+    const f=flight(i/120)
+    assert.ok(f.normal[2]<0,'back shown at '+i/120)
+    if(i<14.5*120)assert.ok(f.normal[2]<-.94)
+    if(i>18.7*120)assert.ok(f.normal[1]<-.94)
+    if(i>17*120&&i<17.5*120)assert.ok(f.base[2]<-.95&&f.axis[1]>.7)
+  }
 })
 
 test('the head leads a single right bank and the camera never overtakes it on the way to the key',()=>{
   let last=flight(14.5),angle=Math.atan2(-last.axis[1],-last.axis[0]),braking=false
   for(let i=14.5*120+1;i<=Math.ceil(keyContact*120);i++){
     const t=i/120,f=flight(t)
-    assert.ok(f.axis[0]<0&&f.x>=last.x-1e-8,'drifts left at '+t)
+    assert.ok(f.axis[0]<=0&&f.x>=last.x-1e-8,'drifts left at '+t)
     const next=Math.atan2(-f.axis[1],-f.axis[0])
     if(next<angle)braking=true
     if(braking)assert.ok(next<=angle+1e-6,'turns back after levelling at '+t)
@@ -110,10 +143,12 @@ test('the head leads a single right bank and the camera never overtakes it on th
   assert.equal(last.y,flight(0).y)
 })
 
-test('head, spine and tail keep their lengths through the turn and never collapse end-on',()=>{
+test('head, spine and tail keep their lengths through both turns and the head-on pass',()=>{
   for(let i=0;i<=24*120;i++){
     const f=flight(i/120)
-    assert.ok(Math.hypot(f.axis[0],f.axis[1])>.75,'end-on at '+i/120)
+    const [x,y,z]=[f.base,f.axis,f.normal]
+    const cross=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]]
+    assert.ok(Math.abs(dot(cross,z)+1)<1e-8,'sides swapped at '+i/120)
     for(const [side,along,up] of [[0,-55,-6],[0,226,0],[-7,-75,1],[7,-75,1],[30,-11,0]]){
       const [x,y]=project(f,side,along,up)
       const z=side*f.base[2]+along*f.axis[2]+up*f.normal[2]

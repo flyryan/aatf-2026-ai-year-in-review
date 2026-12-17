@@ -9,7 +9,7 @@ import {butterfly} from './butterfly.ts'
 
 export function glassCamera(w:number,h:number,t:number){
   const a=w/h,small=a<1.12
-  const stand=1-ease(1.48,4.12,t),end=approach(t)
+  const stand=1-ease(1.48,3,t),end=approach(t)
   const u=small?.5:.685,v=small?.592:.484
   const startX=685-crossing(t),wide=small?Math.max(622,a*839):Math.max(967,a*556)
   if(!end){
@@ -22,7 +22,7 @@ export function glassCamera(w:number,h:number,t:number){
   const detail=small?Math.max(373,a*521):Math.max(624,a*331)
   const drop=descent(t)
   return shot(w,h,mix(startX,611,end),mix(263,401,drop),wide*(detail/wide)**end,
-    u+end*(small?.047:.045),mix(v,small?.607:.536,drop))
+    u+ease(15.23,19.96,t)*(small?.085:.074),mix(v,small?.607:.536,drop))
 }
 export function scene(c:C,w:number,h:number,t:number,nocturne:Night,s:Specimen,f=glassCamera(w,h,t)){
   const dark=windowed(t,5.95,8.11,14.31,18.13)

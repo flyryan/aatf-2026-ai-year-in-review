@@ -46,7 +46,7 @@ function abdomen(c:C,d:number,z:number){
   }
 }
 
-// Brass inlays follow the curved back. Clip each stroke at the actual
+// Brass inlays follow the curved chest. Clip each stroke at the actual
 // horizon of the ellipsoid, so an engraving rolls out of view at the flank.
 const decoration:Point[][]=[
   [[0,35],[0,-8],[9,-15],[21,-24],[36,-28],[50,-23],[47,-10],[39,5],[29,17],[15,25],[0,18]],
@@ -56,14 +56,17 @@ const decoration:Point[][]=[
 ]
 function thorax(c:C,f:Flight,d:number,z:number){
   const [ax,ay]=f.axis
+  const sin=d?ax/d:0,cos=d?ay/d:1
   const r=33,length=58,center=21
   const depth=Math.hypot(length*d,r*z)
   const gold=gilding(c,r)
-  const hue=stops(c.createRadialGradient(-14,-11,1,2,19,51),
+  // Keep the light above the window when the spine passes through
+  // the line of sight and the tail disappears behind the head.
+  const hue=stops(c.createRadialGradient(-14*cos+23*sin,center*d-14*sin-23*cos,1,0,center*d,51),
     ['#fcf6da','#87929c','#434554','#302d3b','#161421'])
   const outline=oval(c,0,center*d,r,depth,hue,0,3.5,edge)
   c.save();c.clip(outline)
-  spot(c,23,23,12,53,'#f8b66e65','#db8a4400')
+  spot(c,23*cos,center*d+23*sin,12,53,'#f8b66e65','#db8a4400')
   for(const sign of [-1,1]){
     const wire=new Path2D()
     for(const line of decoration){
@@ -72,11 +75,11 @@ function thorax(c:C,f:Flight,d:number,z:number){
         const az=sign*degrees*TAU/360
         const level=(t-center)/length
         const radius=r*Math.sqrt(1-level*level)
-        const x=radius*Math.sin(az),u=radius*Math.cos(az)
+        const x=radius*Math.sin(az),u=-radius*Math.cos(az)
         const outward=(f.base[2]*x+f.normal[2]*u)/(r*r)+level*z/length
         if(outward<0){drawing=false;continue}
         const [a,b]=project(f,x,t,u)
-        const h=(ay*a-ax*b)/d,v=(ax*a+ay*b)/d
+        const h=cos*a-sin*b,v=sin*a+cos*b
         if(drawing)wire.lineTo(h,v)
         else wire.moveTo(h,v)
         drawing=true
@@ -120,7 +123,7 @@ function head(c:C,f:Flight){
   oval(c,0,0,r,r,enamel,0,3.1,edge)
   for(const sign of [-1,1]){
     // The two fixed eye centres are on opposite sides of the head.
-    const sx=sign*.87,sy=-.21,sz=Math.sqrt(1-sx*sx-sy*sy)
+    const sx=sign*.842,sy=-.335,sz=-Math.sqrt(1-sx*sx-sy*sy)
     const [x,y]=project(f,sx,sy,sz)
     const z=f.base[2]*sx+f.axis[2]*sy+f.normal[2]*sz
     const rim=cap(x,y,z,.899,r)
@@ -139,13 +142,7 @@ function head(c:C,f:Flight){
   c.restore()
 }
 
-export function body(c:C,f:Flight,t:number){
-  const [ax,ay,z]=f.axis,d=Math.hypot(ax,ay)
-  c.save()
-  c.transform(ay/d,-ax/d,ax/d,ay/d,0,0)
-  abdomen(c,d,z)
-  thorax(c,f,d,z)
-  c.restore()
+function face(c:C,f:Flight,t:number){
   head(c,f)
   for(const sign of [-1,1]){
     const p=new Path2D()
@@ -158,4 +155,17 @@ export function body(c:C,f:Flight,t:number){
     paint(c,p,null,1.67,'#d5a36c')
     oval(c,...tip,2.75,10,'#d3a164',Math.atan2(tip[1]-elbow[1],tip[0]-elbow[0])+Math.PI/2,1.6,'#291912')
   }
+}
+
+export function body(c:C,f:Flight,t:number){
+  const [ax,ay,z]=f.axis,d=Math.hypot(ax,ay)
+  // Far to near, including the two head-on views during takeoff.
+  if(z>0)face(c,f,t)
+  c.save()
+  if(d)c.rotate(Math.atan2(-ax,ay))
+  if(z<=0)abdomen(c,d,z)
+  thorax(c,f,d,z)
+  if(z>0)abdomen(c,d,z)
+  c.restore()
+  if(z<=0)face(c,f,t)
 }
