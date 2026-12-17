@@ -51,6 +51,47 @@ def visible_ink(p):
     }""")
     assert ink>.01,(engine,read(p),ink)
 
+def touch_rail(b):
+    # Native WebKit taps exercise the slider in board(). Chromium also
+    # supports a continuous finger drag across the projected brass bar.
+    p=b.new_page(offline=True,is_mobile=True,has_touch=True,device_scale_factor=2.75,
+                 viewport={'width':390,'height':844})
+    silence(p)
+    p.on('pageerror',lambda e:faults.append(str(e)))
+    p.goto(base+'#t=284.7')
+    state(p,'paused')
+    device=p.context.new_cdp_session(p)
+    slider=p.locator('#angle')
+    for w,h in [(390,844),(844,390),(320,568),(768,1024),(430,932)]:
+        p.set_viewport_size({'width':w,'height':h})
+        p.wait_for_function('w=>document.querySelector("#screen").clientWidth===w',arg=w)
+        p.evaluate('()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))')
+        for sign,end in [(1,30),(-1,0)]:
+            r=p.locator('#pinGrip').bounding_box()
+            def point(i):
+                return dict(x=r['x']+r['width']*(.5+sign*i*.028),
+                            y=r['y']+r['height']/2-sign*i*r['width']*.004,id=1)
+            device.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[point(0)]))
+            values=[]
+            for i in range(1,11):
+                device.send('Input.dispatchTouchEvent',dict(type='touchMove',touchPoints=[point(i)]))
+                values.append(float(slider.input_value()))
+            device.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+            expect(slider).to_have_value(str(end))
+            state(p,'paused')
+            assert read(p)==284.7
+            assert any(0<v<30 for v in values),values
+            assert all(sign*(y-x)>=0 for x,y in zip(values,values[1:])),values
+    p.locator('#play').tap()
+    state(p,'playing')
+    expect(slider).to_be_hidden()
+    p.locator('#tiltInvite').focus()
+    p.keyboard.press('Enter')
+    state(p,'paused')
+    expect(slider).to_be_focused()
+    p.close()
+    print('Continuous touch drags, rotation and keyboard activation passed',flush=True)
+
 def board(p):
     seek(p,282.6)
     activated(p,'#play')
@@ -147,7 +188,7 @@ with sync_playwright() as pw:
     sec=p.locator('[data-sources="238"]')
     assert sec.locator('section').count()==8
     assert sec.locator('details').count()==25
-    print('Audio descriptions, arbitrary seeking and 33 source entries passed',flush=True)
+    print('Scene descriptions, arbitrary seeking and 33 source entries passed',flush=True)
     audit(p,'sources')
     activated(p,'#story-s24 button')
     state(p,'playing')
@@ -168,6 +209,7 @@ with sync_playwright() as pw:
     state(p,'paused')
     expect(p.locator('#tilt')).to_be_visible()
     assert read(p)==286
+    if not phone:touch_rail(b)
     assert not faults,faults
     print('PASS',engine,flush=True)
     b.close()
