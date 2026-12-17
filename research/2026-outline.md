@@ -237,9 +237,9 @@ Physical Intelligence trained its π0.7 model on data from multiple robots. A ma
 
 Figure said its BotQ plant went from a robot a day to a demonstrated rate of one an hour in under 120 days. It had shipped over 350 Figure 03 robots by late April. That count included machines sent to Figure’s own research teams. [Apr 29 · Figure](https://www.figure.ai/news/ramping-figure-03-production)
 
-### Sony’s table tennis robot won three of five elite matches and lost both pro matches in April 2025
+### Sony’s table tennis robot beat four pros while its first results awaited publication
 
-In April 2025, Sony’s robot Ace played seven matches. The researchers grouped the opponents by experience. Ace won three of five matches against elite players and lost both matches against professionals. Nature published those results online on April 22, 2026. [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
+In April 2025, Sony’s table tennis robot Ace won three of five matches against players the researchers classified as elite. It lost both matches against professionals. After the team submitted the paper, Ace beat one pro in December and three more in March. Nature published the original results online on April 22, 2026. [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
 
 ### AI-generated music accounted for 44% of Deezer uploads and just 1% to 3% of streams
 

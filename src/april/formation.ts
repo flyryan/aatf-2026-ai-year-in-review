@@ -23,8 +23,8 @@ const circuit:Knot[]=[
   [10.12,.214,.586,1.55,.52],
 ]
 
-// Each new stream crosses the original at a different altitude. After
-// crossing, the wings turn into the city rather than reversing on a line.
+// Each new stream crosses the original at a different altitude, then
+// arcs into the city and joins the bank above the clouds.
 const west:Knot[]=[
   [-.14,-.123,.703,1.19,.53],
   [0,-.019,.722,1.09,.71],
@@ -91,15 +91,18 @@ const red:Knot[]=[
   [8.12,7.22,-.148,.196,1.14],
 ]
 
-const first=2.4,interval=1.3
+export const first=2.4,interval=1.3
 export function flightTime(t:number,low=false){
   return low?(t<first?1.59:t<first+interval?3.7:5.16):t
 }
 
-// Count launches, including the lead plane once it has passed the camera.
+// Both the lettering and the launch schedule follow the same two waves.
+// Fractional arrivals keep the number moving smoothly between launches.
+export function arrivals(t:number,low=false){
+  return Math.min(200,Math.max(0,100*(flightTime(t,low)-first)/interval))
+}
 export function flightCount(t:number,low=false){
-  const joined=Math.floor(100*(flightTime(t,low)-first)/interval+1e-8)
-  return 100+Math.min(200,Math.max(0,joined))
+  return 100+Math.floor(arrivals(t,low)+1e-8)
 }
 
 type Member={

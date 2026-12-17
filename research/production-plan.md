@@ -111,11 +111,11 @@ Keep the game independent of the benchmark. Show the recorded move in the film a
 
 ### 02:49–03:28 · April · Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview
 
-> Mozilla fixed 271 security flaws in Firefox that it found while testing Claude Mythos Preview.
+> Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.
 
 Skunky writes three numbers, follows the last flight over the city and leans in as the printer speeds up. He catches the loose ball at the table and files the April 2025 scorecard with the April 2026 publication date.
 
-Keep the scorecard and journal together for June. The scorecard covers only the April 2025 matches in the paper. Sony also reported a win over a professional in December 2025. [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/)
+Keep the journal and the April 2025 scorecard for June. The later card counts professional opponents Ace beat at least once, one in December 2025 and three in March 2026. [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/)
 
 [Read the April outline](2026-outline.md#april)
 

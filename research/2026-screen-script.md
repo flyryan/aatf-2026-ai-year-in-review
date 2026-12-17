@@ -126,9 +126,9 @@ Turn the windmill photo into AATF’s own tabletop game. A marble stops at a gap
 
 **02:49–02:59** · 10 seconds
 
-> Liam Price posted GPT-5.4 Pro’s proof of a 60-year-old conjecture about divisibility.
+> GPT-5.4 Pro proved a 60-year-old conjecture about divisibility.
 
-Skunky writes 6, 10 and 15. He links each pair by its shared factor. No number divides another. *The three links sound at frequencies in the ratio 2 to 3 to 5.* [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest)
+The camera follows the desk from March’s windmill to Skunky’s paper. He writes 6, 10 and 15, then links the pairs by their common factors. No number divides another. *The three links sound at frequencies in the ratio 2 to 3 to 5.* [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest)
 
 **02:59–03:07** · 8 seconds
 
@@ -138,15 +138,15 @@ Start with January’s 100 paper planes. Two more groups of 100 join them above 
 
 **03:07–03:17** · 10 seconds
 
-> Mozilla fixed 271 security flaws in Firefox that it found while testing Claude Mythos Preview.
+> Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.
 
 Skunky follows a roll of paper from the printer to the pile on his desk. One check mark represents one fix. *The press speeds up. A stamp lands after the last fix.* [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Apr 7 · Anthropic](https://www.anthropic.com/project/glasswing)
 
 **03:17–03:28** · 11 seconds
 
-> Sony’s table tennis robot lost both matches against the pros. Nature published the results a year later.
+> Sony’s table tennis robot lost both matches against the pros. By the time Nature published the results, Ace had beaten four pros.
 
-Follow one rally, then show the April 2025 scorecard next to the April 22, 2026 publication date. Keep both for June. *Two racket hits and a return, two final bounces and a scorecard flipping over.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
+The ball lands in Skunky’s paw. Turn the April 2025 scorecard to the later wins and show the publication date beside it. Bring both back in June. *Three racket hits, four bounces, a catch and the scorecard turning.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
 
 ## May
 

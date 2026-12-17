@@ -32,7 +32,7 @@ export function drawFlight(c:C,w:number,h:number,t:number,low:boolean,sky:HTMLIm
   const planes=formation(v,t,low)
   const sun=skyline(c,v,age,sky)
   // The large foreground scout is closer than the crossing flights.
-  planes.sort((a,b)=>a.id===0?1:b.id===0?-1:b.z-a.z)
+  planes.sort((a,b)=>Number(a.id===0)-Number(b.id===0)||b.z-a.z)
   c.save()
   for(const p of planes){
     if(p.id===0&&age>7.755)continue

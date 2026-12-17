@@ -1,0 +1,147 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {readFileSync} from 'node:fs'
+import {sentence} from '../src/february/copy.ts'
+import {shots,descriptions} from '../src/april/copy.ts'
+import {strokes,factors,point,pencilAt} from '../src/april/nib.ts'
+import {pressPose} from '../src/april/pressPose.ts'
+import {feed,fixCount,roller,wheel} from '../src/april/counter.ts'
+import {flightAt,returns,playerAt,robotAt} from '../src/april/ball.ts'
+import {catchPose,incoming} from '../src/april/catch.ts'
+
+const read=path=>readFileSync(path,'utf8')
+const near=(x,y,tolerance=1e-6)=>assert.ok(Math.abs(x-y)<tolerance,x+' vs '+y)
+
+test('April preserves all 30 reports and their citations, with four chronological jumps over 39 seconds',()=>{
+  const chapter=JSON.parse(read('research/outline/04.json'))
+  const stories=[chapter,...chapter.beats].filter(v=>v.film).sort((a,b)=>a.film.order-b.film.order)
+  assert.deepEqual(stories.map(s=>s.refs[0]),['primitive','m35','w29','s22'])
+  assert.deepEqual(stories.map(s=>s.film.seconds),[10,8,10,11])
+  let at=169
+  for(const [i,s] of stories.entries()){
+    assert.equal(shots[i].at,at)
+    assert.equal(shots.slice(i,i===3?5:i+1).map(q=>sentence(q.headline)).join(' '),s.film.line)
+    at+=s.film.seconds
+  }
+  assert.equal(at,208)
+  assert.equal(at-169,chapter.seconds)
+  const html=read('april.html').split('data-sources="169"')[1].split('</dialog>')[0]
+  const jumps=Array.from(html.matchAll(/data-jump="(\d+)"[^>]+>.*?Apr (\d+)<\/button>/g))
+  assert.deepEqual(jumps.map(m=>[+m[1],+m[2]]),[[169,13],[179,20],[187,21],[197,22]])
+  const more=Array.from(html.matchAll(/<details><summary><span>Apr (\d+)/g),m=>+m[1])
+  assert.equal(more.length,26)
+  assert.deepEqual(more,more.toSorted((a,b)=>a-b))
+  const entries=JSON.parse(read('research/2026-catalog.json')).records.filter(r=>r.month===4)
+  const notes=Array.from(html.matchAll(/<(section|details)\b[^>]*>(.*?)<\/\1>/g),m=>m[2])
+  assert.equal(notes.length,30)
+  assert.equal(entries.length,30)
+  for(const record of entries){
+    const links=[...record.sources.map(s=>s.url),...record.archive]
+    assert.ok(notes.some(n=>links.every(url=>n.includes(url.replaceAll('&','&amp;')))),record.id)
+  }
+  assert.doesNotMatch(html,/atlassian\.net|>Source<|>https?:\/\//)
+  assert.match(html,/one pro in December and three more in March/)
+})
+
+test('accessible descriptions separate January’s limit, the 2025 matches and the 2026 publication',()=>{
+  const cues=new Map(descriptions)
+  assert.deepEqual([...cues.keys()],[169,179,181.4,187,197,202.24])
+  for(const s of shots)assert.ok(cues.get(s.at===179?181.4:s.at).includes(sentence(s.headline)))
+  assert.match(cues.get(169),/Liam Price.*6, 10 and 15.*2, 3 and 5/)
+  assert.match(cues.get(179),/January 27.*Kimi K2\.5.*up to 100/)
+  assert.doesNotMatch(cues.get(179),/300/)
+  assert.match(cues.get(181.4),/April 20.*Kimi K2\.6.*up to 300/)
+  assert.match(cues.get(187),/April 21.*271 security flaws.*Firefox.*Claude Mythos Preview/)
+  assert.match(cues.get(197),/April 2025.*lost both matches.*illustrates.*three of five/)
+  assert.match(cues.get(202.24),/April 22, 2026.*four pros.*one pro in December 2025 and three more in March 2026/)
+})
+
+test('the graphite tracks the point of the pencil and the chord follows the three pairwise factors',()=>{
+  for(const s of strokes){
+    for(let t=s.start;t<=s.end;t+=.002){
+      assert.deepEqual(point(s,t),pencilAt(t).tip)
+      assert.equal(pencilAt(t).lift,0)
+    }
+    assert.deepEqual(point(s,s.start),s.points[0])
+    assert.deepEqual(point(s,s.end),s.points.at(-1))
+  }
+  const pairs=[[6,10],[6,15],[10,15]]
+  const gcd=(x,y)=>y===0?x:gcd(y,x%y)
+  for(const [i,{n,at}] of factors.entries()){
+    const [x,y]=pairs[i]
+    assert.notEqual(y%x,0)
+    assert.equal(n,gcd(x,y))
+    near(169+at,[174.18,175.16,176.14][i])
+  }
+})
+
+test('all 271 audio contacts agree with the counter, including the tens and hundreds carries',()=>{
+  assert.equal(fixCount(.99),0)
+  for(let n=1;n<=271;n++){
+    const t=1+5.6*(Math.sqrt(.12**2+3.52*(n-1)/270)-.12)/1.76
+    assert.equal(fixCount(t-1e-6),n-1)
+    assert.equal(fixCount(t),n)
+    near(feed(t),n)
+    near(roller(t),n)
+    for(const u of [1,10,100])near(wheel(t,u),Math.floor(n/u)%10)
+  }
+  assert.equal(fixCount(10),271)
+})
+
+test('the stamp stays attached to one arm through the reach, contact and release',()=>{
+  let prev
+  for(let j=0;j<=1000;j++){
+    const t=j*.01,b=pressPose(t,-5,0)
+    near(Math.hypot(b.ex-b.sx,b.ey-b.sy),b.upper)
+    near(Math.hypot(b.ex-b.wx,b.ey-b.wy),92)
+    if(prev)assert.ok(Math.hypot(prev.ex-b.ex,prev.ey-b.ey)<5,'elbow snaps at '+t)
+    assert.ok(b.lift>=0)
+    prev=b
+  }
+  const down=pressPose(7.14,-5,0)
+  near(down.x,692);near(down.y,438.71)
+  near(down.lift,0);near(down.reach,1)
+  assert.ok(pressPose(6.945,-5,0).lift>52)
+  assert.equal(pressPose(8.7,-5,0).reach,0)
+})
+
+test('the rally hits three blades and four table contacts, clears the net and misses the last return',()=>{
+  assert.deepEqual(returns.slice(1).map(q=>q.t),[.62,1.15,1.57,2.11,2.54,3.03,3.58,4.04])
+  for(const [i,q] of returns.entries()){
+    const p=flightAt(q.t)
+    near(p.x,q.x);near(p.y+p.z+p.r,q.floor);near(p.z,q.z)
+    if(q.hit==='table'){
+      near(p.z,0)
+      assert.ok(flightAt(q.t-.003).z>0&&flightAt(q.t+.003).z>0)
+    }
+    if(q.hit==='ace'||q.hit==='player'){
+      const blade=q.hit==='ace'?robotAt(q.t):playerAt(q.t)
+      assert.ok(Math.hypot(p.x-blade.x,p.y-blade.y)<30)
+    }
+    if(!i||i===returns.length-1)continue
+    for(const dt of [-1e-6,1e-6]){
+      const f=flightAt(q.t+dt)
+      assert.ok(Math.hypot(f.x-q.x,f.y-p.y)<.002)
+    }
+  }
+  let crossings=0,side
+  for(let n=0;n<3581;n++){
+    const t=n/1000,r=robotAt(t),p=flightAt(t)
+    near(Math.hypot(r.ex-r.sx,r.ey-r.sy),123)
+    near(Math.hypot(r.wx-r.ex,r.wy-r.ey),105)
+    assert.ok(p.z>=0)
+    const left=p.x<(401+(p.floor-361)/.163)
+    if(side!==undefined&&left!==side){
+      crossings++
+      assert.ok(p.z>50)
+    }
+    if(t>2.94)assert.ok(Math.hypot((r.x-p.x)/r.narrow,r.y-p.y)>42+p.r)
+    side=left
+  }
+  assert.equal(crossings,3)
+  for(const [w,h] of [[390,844],[720,720],[1280,720],[1280,520]]){
+    const pt=catchPose(w,h,4.04)
+    const p=incoming(w,h,4.04,[.82*w,.66*h],.01*w)
+    near(p.x,pt.x);near(p.y,pt.y);near(p.r,pt.r)
+  }
+})

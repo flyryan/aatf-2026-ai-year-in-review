@@ -2,7 +2,8 @@ import {type C,type Paints,ease,spot,pulse,keys,windowed,oval,paint} from '../ov
 import {rand} from '../stage/math.ts'
 import {lens,dolly,plate,shot,tallY} from '../march/camera.ts'
 import {blink,type Pose} from '../february/desk.ts'
-import {editor,pressPose,stampHand} from './stamp.ts'
+import {editor,stampHand} from './stamp.ts'
+import {pressPose} from './pressPose.ts'
 import {machine,roll} from './roll.ts'
 
 export function drawPress(c:C,w:number,h:number,age:number,low:boolean,p:Paints,

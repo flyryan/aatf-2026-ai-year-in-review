@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.96066,
+  "totalUSD": 1.0251105,
   "masters": [
     {
       "name": "april-factors",
@@ -100,6 +100,16 @@
       "alpha": false,
       "sha256": "585e9c45ee6faf39a91a0dbee2ba268f01823ac94d3d968a02c4a664ec7973e4",
       "costUSD": 0.0619275
+    },
+    {
+      "name": "april-arena",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1530,
+      "height": 2720,
+      "alpha": false,
+      "sha256": "dc2309d2d5ecc5c8d37f011591bbde0f095d112ee137ac861b91a51c56e4d2f6",
+      "costUSD": 0.0644505
     },
     {
       "name": "april-printer",

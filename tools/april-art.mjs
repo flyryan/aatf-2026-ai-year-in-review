@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises'
 const mockups=['factors','flock','press','rally','journal']
-const backgrounds=['stock','walnut','sky','office','hall']
+const backgrounds=['stock','walnut','sky','office','hall','arena']
 const cutouts=['printer','quill','bat','catch','stamp']
 const masters=[]
 for (const path of ['art/april','public/april'])await mkdir(path,{recursive:true})

@@ -59,6 +59,7 @@ test('planes bank continuously, clear the text and stay in front of the lens',()
             if(point.y>=0&&point.y<v.h)inFrame=true
           }
         }
+        if(frame===0||frame===222||frame===300)assert.ok(inFrame)
         if(frame===480)assert.equal(inFrame,p.id!==0)
       }
       last=current

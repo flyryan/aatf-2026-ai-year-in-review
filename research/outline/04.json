@@ -23,8 +23,8 @@
       "film": {
         "order": 1,
         "seconds": 10,
-        "line": "Liam Price posted GPT-5.4 Pro’s proof of a 60-year-old conjecture about divisibility.",
-        "move": "Skunky writes 6, 10 and 15. He links each pair by its shared factor. No number divides another.",
+        "line": "GPT-5.4 Pro proved a 60-year-old conjecture about divisibility.",
+        "move": "The camera follows the desk from March’s windmill to Skunky’s paper. He writes 6, 10 and 15, then links the pairs by their common factors. No number divides another.",
         "sound": "The three links sound at frequencies in the ratio 2 to 3 to 5."
       }
     },
@@ -43,17 +43,17 @@
       ]
     },
     {
-      "title": "Sony’s table tennis robot won three of five elite matches and lost both pro matches in April 2025",
-      "copy": "In April 2025, Sony’s robot Ace played seven matches. The researchers grouped the opponents by experience. Ace won three of five matches against elite players and lost both matches against professionals. Nature published those results online on April 22, 2026.",
+      "title": "Sony’s table tennis robot beat four pros while its first results awaited publication",
+      "copy": "In April 2025, Sony’s table tennis robot Ace won three of five matches against players the researchers classified as elite. It lost both matches against professionals. After the team submitted the paper, Ace beat one pro in December and three more in March. Nature published the original results online on April 22, 2026.",
       "refs": [
         "s22"
       ],
       "film": {
         "order": 4,
         "seconds": 11,
-        "line": "Sony’s table tennis robot lost both matches against the pros. Nature published the results a year later.",
-        "move": "Follow one rally, then show the April 2025 scorecard next to the April 22, 2026 publication date. Keep both for June.",
-        "sound": "Two racket hits and a return, two final bounces and a scorecard flipping over."
+        "line": "Sony’s table tennis robot lost both matches against the pros. By the time Nature published the results, Ace had beaten four pros.",
+        "move": "The ball lands in Skunky’s paw. Turn the April 2025 scorecard to the later wins and show the publication date beside it. Bring both back in June.",
+        "sound": "Three racket hits, four bounces, a catch and the scorecard turning."
       }
     },
     {
@@ -111,15 +111,15 @@
   "shot": "Skunky writes three numbers, follows the last flight over the city and leans in as the printer speeds up. He catches the loose ball at the table and files the April 2025 scorecard with the April 2026 publication date.",
   "indexTitle": "Mozilla fixed 271 Firefox security flaws found in tests of Claude Mythos Preview",
   "summary": "Kimi tripled its agent limit to 300. Figure demonstrated an hourly production cycle for humanoid robots. At Deezer, AI-generated tracks accounted for 44% of new uploads.",
-  "caption": "Mozilla fixed 271 security flaws in Firefox that it found while testing Claude Mythos Preview.",
+  "caption": "Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.",
   "spot": "w29",
   "seconds": 39,
-  "direction": "Keep the scorecard and journal together for June. The scorecard covers only the April 2025 matches in the paper. Sony also reported a win over a professional in December 2025.",
+  "direction": "Keep the journal and the April 2025 scorecard for June. The later card counts professional opponents Ace beat at least once, one in December 2025 and three in March 2026.",
   "feature": "w29",
   "film": {
     "order": 3,
     "seconds": 10,
-    "line": "Mozilla fixed 271 security flaws in Firefox that it found while testing Claude Mythos Preview.",
+    "line": "Mozilla fixed 271 security flaws it found in Firefox while testing Claude Mythos Preview.",
     "move": "Skunky follows a roll of paper from the printer to the pile on his desk. One check mark represents one fix.",
     "sound": "The press speeds up. A stamp lands after the last fix."
   }

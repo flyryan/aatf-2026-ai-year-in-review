@@ -101,7 +101,8 @@ export function roll(c:C,t:number){
       row(c,x+dx*f,mix(y,end,f/k),i,.45)
     }
     if(t>=7.14){
-      c.save();c.transform(1,-.17,.4,.75,692,y+13)
+      c.save();c.globalAlpha*=ease(7.14,7.19,t)
+      c.transform(1,-.17,.4,.75,692,y+13)
       c.rotate(-.043)
       c.fillStyle='#ffeccdba';c.fillRect(-47,-14,94,28)
       paint(c,'M-46 -14H46V14H-46Z',null,2.7,'#a32a18')

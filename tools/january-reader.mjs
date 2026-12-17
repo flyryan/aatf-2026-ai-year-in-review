@@ -45,7 +45,7 @@ const extras={
   primitive:'Skunky’s example shows how to choose the numbers. Both 6 and 10 divide by 2, both 6 and 15 by 3, and both 10 and 15 by 5. None divides another. Adding 30 would break the rule because all three divide 30.',
   m35:'Each paper plane stands for one agent. The flight shows the maximum number Kimi could run at once. The number it used depended on the task.',
   w29:'Each check mark on Skunky’s printout stands for one fix. The counter shows the total for Firefox 150. Mozilla did not say how long it took to find all 271.',
-  s22:'AATF animated an example rally. The scorecard counts matches, which can each last several games. Sony also reported that a newer version of Ace beat a professional in December 2025.',
+  s22:'AATF illustrated the rally. The first scorecard counts matches in the paper. The second counts individual professionals Ace beat at least once in Sony’s follow-up tests.',
   m20:'The counter illustrates that estimate. Each mark represents one trial. Loading the program and checking the model took extra time.',
   global4:'The question about the tea bag is an example AATF wrote for the film. CrossSense describes Wispy asking questions aloud.',
   m25:'Skunky asks Claude to open his windmill photo. AATF staged the exchange to show which device does the work.',

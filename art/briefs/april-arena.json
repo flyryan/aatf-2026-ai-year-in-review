@@ -1,0 +1,11 @@
+{
+  "prompt": "Create the finished vertical background for the exact sports film in reference 1. The solid light grey-blue blank bands above and below the room in reference 1 are an outpainting mask. Fill them all the way to the edges by continuing the actual painting. PRESERVE all existing pixels of the middle illustration, down to the placement of the tabletop, the individual trusses, lights and the angle of the table legs. Second reference is a detail view for style ONLY. The table remains the exact same size and in the same position, slightly below the middle of the portrait frame. Expand upward into a deep shadowed dark navy stadium ceiling with beautifully inked steel and warm atmospheric beams of light from existing lights. Gently fade to the darkest navy high in the rafters. Continue below seamlessly into the rest of the legs of the blue table on their rolling casters and warm glowing polished wood competition hall floor, deep shadows cast under the table. Dark foreground bottom edge formed by an out of focus blue barrier. Perfectly gorgeous cel painted Japanese animation. No people, no lettering, no logos, absolutely no net, no balls, no robots, no additional furniture or other sports equipment. Table LACKS A NET intentionally.",
+  "refs": [
+    "reference/april-court-extension.png",
+    "masters/april-hall.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1500
+}

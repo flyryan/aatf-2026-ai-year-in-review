@@ -15,9 +15,9 @@ Times are seconds from the first frame of the opening. April begins at 169. The 
 | | 194.14 | The type block strikes the desk once. |
 | April 22 · Sony Ace | 197.62–200.58 | The orchestra holds long notes. Bat and ball set the rhythm. |
 | | 201.04 | Skunky catches the ball. The piano comes back at 201.26. |
-| | 202.24–202.477 | The scorecard turns. The ring clicks at 202.342, then the card lands. |
-| | 203.13, 203.55 | The two results from the 2025 matches click into place. |
-| | 204.78 | A soft tap lands on the publication date. |
+| | 203.24–203.477 | The scorecard turns. The ring clicks at 203.342, then the card lands. |
+| | 204.13, 204.55 | The December and March counts of professionals Ace beat click into place. |
+| | 205.41 | A soft tap lands on the publication date. |
 | | 204.87–208.00 | The piano plays D, A, F♯ and E as the view settles on the journal. |
 
 ## A chord made from 2, 3 and 5
@@ -38,7 +38,7 @@ For elapsed film time `t`, clamp `u = (t - 188) / 5.6` to the range 0 through 1.
 
 | Time | Contact | Position |
 | --- | --- | --- |
-| 197.62 | Opponent serves | Far left |
+| 197.62 | Opponent drives | Far left |
 | 198.15 | Ball strikes table | Right of center |
 | 198.57 | Ace returns | Near right |
 | 199.11 | Ball strikes table | Left of center |

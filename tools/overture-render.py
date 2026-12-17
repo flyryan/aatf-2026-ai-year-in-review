@@ -54,7 +54,7 @@ if opts.rally:
     stem=base+"-Rally"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=179,29,60
     w,h=(720,1280) if opts.portrait else (1280,720)
-    extra=["-force_key_frames","8,18","-af","afade=t=in:d=0.012"]
+    extra=["-force_key_frames","8,18,22.42","-af","afade=t=in:d=0.012"]
 elif opts.bridge:
     stem=base+"-Bridge"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=149,20,60
@@ -71,7 +71,7 @@ elif opts.flight:
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
 elif opts.april or opts.march or opts.february:
-    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,179,187,197,202) if offset<t<offset+duration]
+    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,179,187,197,201.42) if offset<t<offset+duration]
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]

@@ -1,25 +1,9 @@
-import {type Point,type C,type Paints,keys,ease,pulse,tint,paint,oval,spot} from '../overture/paint.ts'
+import {type Point,type C,type Paints,tint,paint,oval,spot} from '../overture/paint.ts'
 import {chest,collar,readingArm} from '../overture/arms.ts'
 import {head} from '../overture/face.ts'
 import {type Pose} from '../february/desk.ts'
 
-// All points in the desk camera. The pad rests by Skunky's elbow
-// throughout. Swing it onto the last printed fold, press, then replace.
-export function pressPose(t:number,lean:number,raise:number){
-  const reach=ease(5.97,6.918,t)-ease(7.45,8.653,t)
-  const lift=keys(t,[[0,0],[5.796,0],[6.364,62],[6.737,54],[6.945,66],[7.14,0],[7.258,0],[7.561,57],[8.13,41],[8.68,0]])
-  const x=828-136*reach
-  const y=465-28.12*reach-lift+1.83*pulse(t,7.14,.073)
-  const angle=-.045-reach*.114-.063*Math.sin(reach*Math.PI)
-  const k=.324
-  const sx=876+lean*.729,sy=333+raise*.729
-  const wx=x+k*(174*Math.cos(angle)+193*Math.sin(angle))
-  const wy=y+k*(174*Math.sin(angle)-193*Math.cos(angle))
-  const dx=wx-sx,dy=wy-sy,d=Math.hypot(dx,dy)
-  const along=(d*d+80**2-92**2)/(2*d),height=Math.sqrt(Math.max(0,80**2-along**2))
-  const ex=sx+(dx*along+dy*height)/d,ey=sy+(dy*along-dx*height)/d
-  return {x,y,angle,k,sx,sy,wx,wy,ex,ey,reach,lift}
-}
+import {pressPose} from './pressPose.ts'
 type Arm=ReturnType<typeof pressPose>
 export function editor(c:C,p:Paints,t:number,low:boolean,pose:Pose,b:Arm){
   const {x,y,k,lean,raise,gaze}=pose
@@ -37,7 +21,7 @@ export function editor(c:C,p:Paints,t:number,low:boolean,pose:Pose,b:Arm){
   readingArm(c,lean,raise,365,13.6,false)
   c.restore()
   const {sx,sy,ex,ey}=b
-  c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey-sy,ex-sx))
+  c.save();c.translate(sx,sy);c.rotate(Math.atan2(ey-sy,ex-sx));c.scale(b.upper/80,1)
   paint(c,'M-8 -26 C19 -36 61 -26 86 -22 C112 -19 111 22 83 23 Q33 23 -5 31 C-32 29 -39 -17 -8 -26Z',
     tint(c,14,-29,15,29,'#4b4140','#514641','#362f33','#1f1c26'),1.85)
   paint(c,'M-2 -26Q27 -37 79 -22 L66 -16 L72 -23 Q28 -30 -2 -26','#eab8783e')

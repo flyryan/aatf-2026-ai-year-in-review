@@ -119,7 +119,7 @@ export function glider(c:C,v:View,p:Plane){
   const a=pts[0]
   // Painter's order on the transverse section. Each panel shares the
   // nose so the same order holds all the way from keel to point.
-  edges.sort(([i,j],[m,n])=>pts[m].dz+pts[n].dz-pts[i].dz-pts[j].dz||i-m)
+  edges.sort(([i,j],[m,n])=>(pts[m].dz+pts[n].dz)-(pts[i].dz+pts[j].dz)||i-m)
   const weight=hero?Math.min(3.21*k,.84*k+.004*size):Math.max(.295,.424*k+.009*size)
   const depth=hero?0:ease(1.21,3.55,p.z)
   c.save()
