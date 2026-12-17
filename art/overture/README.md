@@ -1,0 +1,61 @@
+# AATF’s 2026 AI Year in Review
+
+The [desktop](wide.webp), [phone](phone.webp) and [city](field.webp) mockups set the composition for the first 52 seconds. The [image receipts](usage.json) record the cost and hash of each original generated through OpenRouter. Briefs live in `art/briefs/overture-*.json`. The player draws its own lettering and uses the supplied brand marks.
+
+[Skunky’s grip](grip-study.webp), [resting paws](page-paws.webp) and [pencil from above](pencil-pov.webp) are pose references. All three came from Nano Banana 3 through the AATF OpenRouter account. The player animates the outlines of the paws and arms directly. The unused reach study remains in the receipts.
+
+Open [the offline player](../../AATF-2026-Opening.html), or run `npm run dev` from the project root and visit `/opening.html`. The earlier full review prototype remains at `/`. The player’s sources panel explains the two stories and distinguishes the illustrated details from the reports.
+
+## Public preview through March
+
+[2026.aatf.ai](https://2026.aatf.ai/) plays the opening, January, February and March in 2:49. [January](https://2026.aatf.ai/#t=52), [February](https://2026.aatf.ai/#t=92) and [March](https://2026.aatf.ai/#t=131) have separate play buttons. Anyone with the link can watch. The preview requests no indexing. [Deployment and checks](../../working/qa/hosted/release.md)
+
+The Worker serves the files in `working/overture/site`. The tool `tools/overture-site.mjs --march` builds an allowlist, captures the approved cover for link previews and packages the seekable soundtrack. The HTML uses `no-transform` to preserve the original page under this zone’s analytics settings. The default Vite build in `dist` contains the earlier prototype.
+
+Run from the project root. The last command checks the upload without publishing.
+
+```sh
+npm test
+npm run review:site
+npx --yes wrangler@4.175.0 whoami
+npx --yes wrangler@4.175.0 deploy --dry-run --config wrangler.opening.jsonc
+```
+
+Preview with `npx --yes wrangler@4.175.0 dev --local --config wrangler.opening.jsonc`. Run both tests below with the preview URL. For an authorized release use `npx --yes wrangler@4.175.0 deploy --config wrangler.opening.jsonc`, then repeat against the live domain.
+
+```sh
+uv run --with playwright python tests/review-site.py https://2026.aatf.ai/ --through
+PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --with playwright python tests/review-site.py https://2026.aatf.ai/ --phone --through
+```
+
+The tests suppress speaker output while the score drives the playhead. Omit `--through` for a quick check of chapter navigation, Sources, the windmill game and replay. The desktop run also verifies the served files against the local build.
+
+Keep `npm run opening:site` and `tests/opening-site.py` for the original 52-second proof. That command replaces the staging folder with only the opening. Run `npm run review:site` again to prepare the public film.
+
+## Working on the opening
+
+In `src/overture`, edit `film.ts` for the shot sequence, `captions.ts` for text, `face.ts`, `arms.ts` and `hands.ts` for Skunky, `tumbler.ts` for the glass, and `vortex*.ts` for the city and current. The five activation times in `terminals.ts` also drive the reflections on the glass. Keep the chimes in `tools/overture-score.py` in sync.
+
+The first five lights in the city line up with the five reflections. Every lifted pane has a fixed address. The spiral illustrates inward motion and axial stretching. The light count represents the reported order of magnitude of the agent group. The underlying mathematics and the contribution of the researchers are described in [OpenAI’s report](https://openai.com/index/navier-stokes-solution/).
+
+Run `npm test` to check the addresses, alignment and direction of travel. Rebuild the self-contained player with `npm run opening`. The browser tests compare frames on either side of the transition into Skunky’s eye in four aspect ratios. Run both from the project root using the local WebKit installation in `working/qa/browsers`.
+
+```sh
+uv run --with playwright python tests/opening.py
+PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" ENGINE=webkit uv run --with playwright python tests/opening.py
+```
+
+## Rendering the two videos
+
+Run these commands from the project root with the npm dependencies, Google Chrome, uv and FFmpeg installed. The first command synthesizes the score and effects. Skip it when the WAV and browser audio are already up to date.
+
+```sh
+uv run tools/overture-score.py
+npm run opening
+uv run --with playwright python tools/overture-render.py
+uv run --with playwright python tools/overture-render.py --portrait
+```
+
+The player uses `public/overture/score.m4a`. Both MP4 exports use `working/overture/score.wav` and render 1,560 browser frames at 30 fps. Each orientation gets its own framing.
+
+[Listen from 0:34](https://2026.aatf.ai/#t=34) to check the transition. The five window chimes return on piano an octave lower. The fifth note lands at 40.56 seconds as the count changes, and the strings continue into the title. The score script checks both channels of the WAV and decoded AAC in 100 ms intervals from 36 to 45 seconds.

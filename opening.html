@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1923">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AATF’s 2026 AI Year in Review · Opening</title>
+  <link rel="icon" href="./brand/favicon.png">
+  <link rel="stylesheet" href="./src/overture/opening.css">
+</head>
+<body data-state="poster" class="loading">
+  <main id="theater" aria-label="AATF’s 2026 AI Year in Review">
+    <canvas id="screen" aria-label="Skunky at his desk in the AI News Daily newsroom." role="img"></canvas>
+    <section id="poster" aria-label="Opening film">
+      <a class="brand" href="https://news.aatf.ai/" target="_blank" rel="noopener noreferrer">
+        <img src="./brand/aatf.webp" width="64" height="64" alt="AATF">AI News Daily
+      </a>
+      <div class="cover">
+        <h1>AATF’s <span>2026</span><br>AI Year<br class="wrap"> in Review</h1>
+        <button id="start" disabled>
+          <span class="seal"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9Q6 1.8 8 3L21 10.7Q23 12 21 13.3L8 21Q6 22.2 6 20.1Z" fill="currentColor"/></svg></span>
+          <span class="invitation">Loading film</span>
+          <time datetime="PT52S">0:52</time>
+        </button>
+      </div>
+      <img class="credit" src="./brand/trendai.svg" alt="TrendAI">
+    </section>
+    <nav id="modes" aria-label="Film settings">
+      <button id="sound" aria-label="Mute" title="Mute (M)"></button>
+      <button id="reduce" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"></button>
+      <button id="expand" aria-label="Fullscreen" title="Fullscreen (F)"></button>
+    </nav>
+    <div id="bar" role="group" aria-label="Film controls" hidden>
+      <input id="position" type="range" min="0" max="52" step=".01" value="0" aria-label="Opening position">
+      <div class="buttons">
+        <button id="play" aria-label="Pause" title="Pause (Space)"></button>
+        <button id="again" aria-label="Restart" title="Restart (R)"></button>
+        <button id="replay" title="Play again (R)" hidden>Play again</button>
+        <time id="elapsed">0:00 / 0:52</time>
+        <button id="info" aria-haspopup="dialog">Sources</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <p id="caption" class="sr" aria-live="polite"></p>
+    <noscript>Turn on JavaScript to watch the opening.</noscript>
+  </main>
+  <dialog id="notes" aria-labelledby="heading">
+    <button autofocus id="close" aria-label="Close sources"></button>
+    <h2 id="heading">Inside the opening</h2>
+    <p>Skunky starts with the last line of AATF’s 2025 review. “2026 will be faster.”</p>
+    <h3>Five Claude Code sessions</h3>
+    <p>On January 2, Claude Code creator Boris Cherny described running five agents at once in numbered terminal tabs. Notifications told him which session needed a decision. He ran another five to ten sessions in his browser. Skunky counts only the terminal tabs.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://x.com/bcherny/status/2007179833990885678">Boris Cherny’s post</a> · <a target="_blank" rel="noopener noreferrer" href="https://news.aatf.ai/?date=2026-01-03&amp;category=social#item-7a0f5340ab47">January 3 edition</a></p>
+    <h3>How 10,000 agents tackled Navier–Stokes</h3>
+    <p>For about 90 years, mathematicians had been asking whether smooth fluid motion could break down in the Navier–Stokes equations. On September 8, OpenAI published a counterexample. A smooth external force acts on a fluid at rest. Its speed grows without bound in finite time, even as its total energy stays finite.</p>
+    <p>OpenAI researchers directed several groups of agents and passed promising ideas between them. The group that found the proof ran roughly 10,000 agents at once. The search took 88 hours. Writing and checking the formal proof in Lean took another 17.</p>
+    <p>Navier–Stokes is one of the seven Millennium Prize Problems. OpenAI’s proof addresses two versions of the problem that allow an external force. The Clay Mathematics Institute evaluates prize claims separately.</p>
+    <p>Each window that lifts off the skyline represents one agent. The lights spiral inward and stretch along a vertical axis, illustrating the motion in the proof. The water on Skunky’s desk stays still.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/navier-stokes-solution/">OpenAI’s report</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.claymath.org/news/millennium-prize-problems-update/">Clay’s update</a> · <a target="_blank" rel="noopener noreferrer" href="https://news.aatf.ai/?date=2026-09-09&amp;category=news#item-343aa7a27ef3">September 9 edition</a></p>
+  </dialog>
+  <script type="module" src="./src/overture/opening.ts"></script>
+</body>
+</html>

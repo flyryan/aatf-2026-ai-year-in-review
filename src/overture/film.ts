@@ -1,0 +1,79 @@
+import {C, Paints, assets, ease, stops} from './paint.ts'
+import {Paper} from './paper.ts'
+import {Studio} from './studio.ts'
+import {Vortex} from './vortex.ts'
+import {captions} from './captions.ts'
+
+export const length=52
+export function resource(path:string){
+  const ports=(window as Window & {overtureFiles?:Record<string,string>}).overtureFiles
+  return ports?.[path]||'./'+path
+}
+
+export async function loadArt(){
+  const p={} as Paints
+  await Promise.all([
+    ...assets.map(async name=>{
+      const im=new Image()
+      im.src=resource(name==='crest'?'brand/aatf.webp':'overture/'+name+'.webp')
+      await im.decode()
+      p[name]=im
+    }),
+    ...['900 36px Gotham','700 20px Gotham','600 16px Jet','500 16px Work'].map(s=>document.fonts.load(s))
+  ])
+  return p
+}
+
+export class Film {
+  private page:Paper
+  private room:Studio
+  private city:Vortex
+  private bg=document.createElement('canvas')
+  private c:C
+  private shade:CanvasGradient|undefined
+  constructor(private frame:HTMLCanvasElement, art:Paints){
+    this.c=frame.getContext('2d',{alpha:false})!
+    this.page=new Paper(art)
+    this.room=new Studio(art,this.page)
+    this.city=new Vortex(this.bg,art.skyline)
+  }
+  resize(w:number,h:number){
+    this.frame.width=w
+    this.frame.height=h
+    this.city.resize(w,h)
+    this.shade=stops(this.c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
+  }
+  prepare(){
+    this.city.draw(21,false)
+    this.city.draw(29,false)
+    const phone=this.frame.width/this.frame.height<1.01
+    this.page.prepare(phone)
+    this.page.deskSheet(phone,false)
+    this.page.deskSheet(phone,true)
+  }
+  frameAt(t:number,reduced=false){
+    const {width:w,height:h}=this.frame,c=this.c
+    const reveal=reduced?36:35.43
+    const city=t>=21.2 && t<reveal
+    const room=t<0 || (t>=6.78 && t<12.13) || (t>=15.62 && t<21.87) || (t>=reveal && t<44.97)
+    const reflect=!reduced && t>=reveal && t<39.47
+    c.save()
+    if(city||reflect)this.city.draw(t,reduced)
+    let tab:[number,number]|undefined
+    if(room){
+      const key=t<0?-1:t<9?7.99:t<11?10.7:t<13?11.8:t<18.7?17.8:t<20.38?19:t<36?21:t<38?36.1:t<43?39.64:43.98
+      tab=this.room.draw(c,w,h,reduced?key:t,reduced,reflect?this.bg:undefined)
+    }else if(!city){
+      this.page.draw(c,w,h,t,reduced)
+    }
+    if(city){
+      c.globalAlpha=ease(21.2,21.87,t)
+      c.drawImage(this.bg,0,0,w,h)
+      c.globalAlpha=1
+    }
+    c.fillStyle=this.shade!;c.fillRect(0,0,w,h)
+    if(room||city)captions(c,w,h,t,reduced,tab)
+    c.restore()
+  }
+  dispose(){this.city.dispose()}
+}

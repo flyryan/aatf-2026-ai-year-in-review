@@ -1,0 +1,41 @@
+// Standalone, offline proofs. Each cut has its own release and media.
+import {build} from 'vite'
+import {createHash} from 'node:crypto'
+import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
+import {join, extname} from 'node:path'
+
+const cuts=['overture','january','february','march','april']
+const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
+const chapter=latest==='overture'?'opening':latest
+const entry=chapter+'.html'
+const outDir='working/'+latest+'/release'
+await build({build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
+const read=name=>readFileSync(join(outDir,name),'utf8')
+const mime={'.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.otf':'font/otf','.woff2':'font/woff2'}
+const inline=name=>{
+  if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
+  const bytes=readFileSync(join('public',name))
+  return 'data:'+mime[extname(name)]+';base64,'+bytes.toString('base64')
+}
+const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).map(n=>dir+'/'+n)
+// Only the latest master includes the entire score through this chapter.
+const names=cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>
+  media(dir).filter(file=>dir===latest||!file.endsWith('.m4a')))
+if(!names.includes(latest+'/score.m4a'))throw Error('Missing score for '+chapter)
+names.push('brand/aatf.webp')
+const files=Object.fromEntries(names.map(n=>[n,inline(n)]))
+const html=read(entry)
+const js=html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/)
+const css=html.match(/<link rel="stylesheet" crossorigin href="([^"]+)">/)
+if(!js||!css)throw new Error('Film entry point missing')
+const style=read(css[1]).replace(/url\(["']?(?:\.\.\/|\/)(fonts\/[\w.-]+)["']?\)/g,(_,path)=>'url('+inline(path)+')')
+const main=read(js[1]).replace(/<\/script/gi,'<\\/script')
+const license=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(n=>readFileSync(n,'utf8')).join('\n')
+const doc=html.replace(js[0],'').replace(css[0],()=>'<style>'+style+'</style>')
+  .replace(/\.\/(brand\/[\w.-]+)/g,(_,path)=>inline(path))
+  .replace('</body>',()=>'<script>window.overtureFiles='+JSON.stringify(files)+'</script>\n<script type="module">'+main+'</script>\n</body>')
+  .replace('</html>',()=>'<!--\n'+license.replaceAll('--','—')+'\n-->\n</html>')
+if(/OPENROUTER_API_KEY|\/Users\/|working\/masters|sk-or-v1-|(?:src|href)="\.\/|url\(\.\.\//.test(doc))throw new Error('Unexpected local reference in opening')
+const output='AATF-2026-'+chapter[0].toUpperCase()+chapter.slice(1)+'.html'
+writeFileSync(output,doc)
+console.log(output, (Buffer.byteLength(doc)/1048576).toFixed(2)+' MiB',createHash('sha256').update(doc).digest('hex').slice(0,16))
