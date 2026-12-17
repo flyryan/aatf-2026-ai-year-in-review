@@ -164,12 +164,27 @@ def movement():
         place(at,air*fade(t,.46*span,.58*span),level-7.7,side,.08,.2)
     for side in (-.58,.58):
         o.air(169.49,5.83,-42,83,542,side,2.68,2.46,.27)
-    # The key settles on wood. The table cuts off the metal's vibration.
-    t = time(.38)
-    key = resonance(t,[(187,.91,.026),(337,.56,.041),(732,.36,.018),
-                        (1403,.33,.048),(2491,.16,.034),(3590,.13,.017)])
-    key += .46*noise(t,337,3250)*np.exp(-t/.005)
-    place(189.87,key*fade(t,.0013,.07),-28.1,.18,.25,.21)
+    landing(189.87)
+
+
+def landing(at):
+    # D belongs to both chords under the landing. One glass bell at
+    # contact, then let the upper partials bloom with the flash at +45 ms.
+    f = hz(86)
+    t = time(2.56)
+    bell = resonance(t,[(f,1,.618),(f+2.16,.24,.52),(f*.5,.48,.33),
+                        (f*2.004,.29,.31),(f*2.693,.095,.136),
+                        (f*3.032,.14,.096),(f*4.171,.056,.071)])
+    place(at,bell*fade(t,.004,.37),-24.8,.21,.11,.61)
+
+    # Swell, rather than strike, the harmonics. The octave and fifth
+    # drift out to either side while the centre of the bell stays put.
+    for i,(note,delay,side) in enumerate(((93,.021,.32),(98,.059,.07),
+                                         (102,.139,.51),(105,.237,-.17),
+                                         (110,.387,.36))):
+        pitch = hz(note)
+        halo = resonance(t,[(pitch,1,.315),(pitch+3.7,.32,.206),(pitch*2,.13,.095)])
+        place(at+delay,halo*fade(t,.048+i*.012,.48),-33.2-i*1.32,side,.08,.8)
 
 
 OPUS = ((177.60,81,-.4),(178.02,86,.3))

@@ -14,7 +14,7 @@ Times are seconds from the first frame of the opening. April runs from 169 to 23
 | | 187.20–189.00 | The horn and strings sustain D major as the last reflection rings. |
 | | 189.15 | The clarinet and piano take over as the story turns to who can use Mythos. |
 | | 190.62, 192.14 | Two longer wingbeats slow the descent. |
-| | 193.87 | The butterfly lands and the brass key taps the wood. |
+| | 193.87 | A glass bell sounds as the butterfly lands. The higher notes swell with the glint and fade over the harp. |
 | | 195.74 | The lower strings carry D and A into the sketch. |
 | April 13 · Erdős problem 1196 | 198.42, 199.43, 200.55 | The pencil writes 6, 10 and 15. |
 | | 202.18, 203.16, 204.14 | Each shared factor adds a note to the chord. |

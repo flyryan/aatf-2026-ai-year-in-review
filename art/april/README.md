@@ -48,7 +48,11 @@ The browser checks mute their own audio output. They cover touch, keyboard, chap
 
 Repack the local art masters with `node tools/april-art.mjs` only when the plates change. To rebuild the soundtrack, run `uv run --offline tools/april-score.py` with the March master in place. Rebuild the standalone player after either step.
 
+The [catch study](catch.webp) sets the colors for Skunky’s paw. A five-second Seedance 2.5 reference on Higgsfield guided the motion. The [hand](../../src/april/grip.ts) closes around the ball with the palm facing Ace, then turns toward the viewer. The [renderer](../../src/april/glove.ts) checks depth at the fingers, thumb and ball as they turn. The reference footage stays out of the player.
+
 ## Video exports
+
+The 11-second [Ace clip](../../AATF-2026-April-Ace.mp4) and [portrait version](../../AATF-2026-April-Ace-Portrait.mp4) start at the first exchange. The final return leaves the red paddle at 3.58 seconds. Skunky catches it at 4.04.
 
 The [April video](../../AATF-2026-April-Only.mp4) and [portrait video](../../AATF-2026-April-Only-Portrait.mp4) run at 1080p and 30 fps. All previews include the stereo score. Watch Glasswing at 60 fps in [landscape](../../AATF-2026-April-Glasswing.mp4) or [portrait](../../AATF-2026-April-Glasswing-Portrait.mp4). For a 60 fps look at the movement from the formation through the scorecard, use the [widescreen detail](../../AATF-2026-April-Rally.mp4) or the [portrait detail](../../AATF-2026-April-Rally-Portrait.mp4). The [full widescreen film](../../AATF-2026-April.mp4) and [full portrait film](../../AATF-2026-April-Portrait.mp4) include the opening through April.
 
@@ -57,6 +61,7 @@ uv run --offline --with playwright python tools/overture-render.py --april --cha
 python3 tools/overture-assemble.py April
 uv run --offline --with playwright python tools/overture-render.py --april --glasswing --threads 4
 uv run --offline --with playwright python tools/overture-render.py --april --rally --threads 4
+uv run --offline --with playwright python tools/overture-render.py --april --ace --threads 4
 ```
 
 Repeat these commands with `--portrait` for vertical video. Assembly verifies both video streams, all 7,080 frame timestamps and the full audio track against the inputs. It uses the March video and the April chapter without re-encoding. For a clean render of all chapters, run `uv run --offline --with playwright python tools/overture-render.py --april --threads 4`.
