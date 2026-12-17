@@ -1,0 +1,4543 @@
+{
+  "col": 20,
+  "rows": 18,
+  "days": [
+    {
+      "date": "2026-01-01",
+      "report": "2026-01-02",
+      "count": 560,
+      "topics": [
+        "AI Safety & Misalignment Science",
+        "Frontier Model Reasoning Capabilities",
+        "AI Predictions & 2026 Outlook",
+        "DeepSeek Architecture Advances",
+        "Open Source AI Democratization",
+        "Claude & Anthropic Ecosystem"
+      ]
+    },
+    {
+      "date": "2026-01-02",
+      "report": "2026-01-03",
+      "count": 711,
+      "topics": [
+        "Claude Code Workflows & Best Practices",
+        "AI Safety & Alignment Frameworks",
+        "Model Architecture Innovations",
+        "AI Coding Agents & Developer Impact",
+        "Benchmark Integrity & AI Forecasting",
+        "Reasoning Models & RLHF Progress"
+      ]
+    },
+    {
+      "date": "2026-01-03",
+      "report": "2026-01-04",
+      "count": 659,
+      "topics": [
+        "Claude Code Workflows & Architecture",
+        "AI Agent Management Paradigm",
+        "AI Safety & Self-Preservation",
+        "AI Evaluation & Benchmarks",
+        "AI Code Quality Amplification",
+        "Open-Source Model Limitations"
+      ]
+    },
+    {
+      "date": "2026-01-04",
+      "report": "2026-01-05",
+      "count": 992,
+      "topics": [
+        "AI Coding Tools & Workflows",
+        "LLM Reasoning Reliability",
+        "AI Safety & Security",
+        "AI's Workforce Impact",
+        "LLM Evaluation Benchmarks",
+        "ML Educational Resources"
+      ]
+    },
+    {
+      "date": "2026-01-05",
+      "report": "2026-01-06",
+      "count": 1491,
+      "topics": [
+        "Physical AI & Robotics",
+        "NVIDIA AI Hardware Expansion",
+        "Chain-of-Thought Trustworthiness",
+        "AI Agents & Workflows",
+        "Efficient Open-Source Reasoning Models",
+        "AI's Professional Disruption"
+      ]
+    },
+    {
+      "date": "2026-01-06",
+      "report": "2026-01-07",
+      "count": 1303,
+      "topics": [
+        "NVIDIA Vera Rubin Platform Launch",
+        "Robotics & Physical AI Advances",
+        "LLM Safety & Jailbreaking Research",
+        "AI Trust & Governance Frameworks",
+        "AGI Definition & Capability Debates",
+        "Edge AI & On-Device Deployment"
+      ]
+    },
+    {
+      "date": "2026-01-07",
+      "report": "2026-01-08",
+      "count": 1457,
+      "topics": [
+        "GPT-5/5.2 Mathematical Breakthroughs",
+        "Massive AI Funding & Consolidation",
+        "AI Safety & Content Moderation Crisis",
+        "Claude Code Ecosystem Expansion",
+        "ChatGPT Health & Medical AI Regulation",
+        "Open Source Models & Training Efficiency"
+      ]
+    },
+    {
+      "date": "2026-01-08",
+      "report": "2026-01-09",
+      "count": 1521,
+      "topics": [
+        "AI Safety & Content Moderation Crisis",
+        "AI Legal & Policy Developments",
+        "Anthropic Claude Capabilities & Ecosystem",
+        "LLM Inference Optimization",
+        "AI Workforce & Business Disruption",
+        "AI Agent Architecture Evolution"
+      ]
+    },
+    {
+      "date": "2026-01-09",
+      "report": "2026-01-10",
+      "count": 1380,
+      "topics": [
+        "Claude Code & AI Coding Agents",
+        "AI Safety & Content Moderation",
+        "AI Mathematical Reasoning Breakthroughs",
+        "AI Hardware & Infrastructure",
+        "Healthcare AI Deployment",
+        "Physical AI & Robotics"
+      ]
+    },
+    {
+      "date": "2026-01-10",
+      "report": "2026-01-11",
+      "count": 1097,
+      "topics": [
+        "AI Safety & Regulatory Crisis",
+        "AI Agent Tracing Infrastructure",
+        "GPT-5.2 Capabilities & Explainability Gap",
+        "xAI Industry Controversy",
+        "AI Reasoning & Architecture Debate",
+        "AI Coding Tools Evolution"
+      ]
+    },
+    {
+      "date": "2026-01-11",
+      "report": "2026-01-12",
+      "count": 1339,
+      "topics": [
+        "AI Safety & Security Risks",
+        "Agentic AI Systems",
+        "AI Mathematical Breakthroughs",
+        "LLM Reasoning Limitations",
+        "AI-Powered Software Development",
+        "Model Efficiency & Local Deployment"
+      ]
+    },
+    {
+      "date": "2026-01-12",
+      "report": "2026-01-13",
+      "count": 1999,
+      "topics": [
+        "Apple-Google Gemini Partnership",
+        "Anthropic Cowork Launch",
+        "AI Safety & Security Vulnerabilities",
+        "Healthcare AI Competition",
+        "Positional Embedding Breakthroughs",
+        "AI Labor & Automation Economics"
+      ]
+    },
+    {
+      "date": "2026-01-13",
+      "report": "2026-01-14",
+      "count": 1598,
+      "topics": [
+        "Pentagon Grok Deployment",
+        "AI Agents & Agentic Systems",
+        "AI Safety & Content Moderation",
+        "Claude Code Evolution & Ecosystem",
+        "AI Infrastructure & Energy Strain",
+        "AI Model Competition & Strategy"
+      ]
+    },
+    {
+      "date": "2026-01-14",
+      "report": "2026-01-15",
+      "count": 1481,
+      "topics": [
+        "AI Coding Agents Scale Up",
+        "Multi-Agent Orchestration Systems",
+        "AI Security & Prompt Injection",
+        "Grok Deepfake Crisis & Regulation",
+        "AI Evaluation Validity Crisis",
+        "Healthcare AI Goes Open"
+      ]
+    },
+    {
+      "date": "2026-01-15",
+      "report": "2026-01-16",
+      "count": 1548,
+      "topics": [
+        "AI Agents & Autonomous Workflows",
+        "AI Safety Evaluations & Incidents",
+        "Apple-Google Siri Partnership",
+        "AI Hardware & Supply Crisis",
+        "Frontier Model Capabilities",
+        "Open Source Model Releases"
+      ]
+    },
+    {
+      "date": "2026-01-16",
+      "report": "2026-01-17",
+      "count": 1229,
+      "topics": [
+        "OpenAI ChatGPT Advertising",
+        "LLM Benchmarks & Evaluation",
+        "AI Safety & Content Moderation",
+        "Flux.2 Klein Release",
+        "Agentic AI Architecture",
+        "Claude Cowork Pro Availability"
+      ]
+    },
+    {
+      "date": "2026-01-17",
+      "report": "2026-01-18",
+      "count": 1047,
+      "topics": [
+        "OpenAI Ecosystem Developments",
+        "AI Infrastructure at Scale",
+        "Frontier AI Capabilities",
+        "AI Safety & Ethics Concerns",
+        "Claude Developer Tooling",
+        "AI Policy & Government"
+      ]
+    },
+    {
+      "date": "2026-01-18",
+      "report": "2026-01-19",
+      "count": 1286,
+      "topics": [
+        "GPT-5.2 Agentic Breakthroughs",
+        "Claude Code Ecosystem Momentum",
+        "AI Reasoning Mechanisms",
+        "AI Safety for Production",
+        "AI Agent Infrastructure",
+        "AGI Timeline Economics"
+      ]
+    },
+    {
+      "date": "2026-01-19",
+      "report": "2026-01-20",
+      "count": 1205,
+      "topics": [
+        "Anthropic Funding & Safety Research",
+        "AI Safety Alignment Techniques",
+        "AI Coding Quality Crisis",
+        "OpenAI Growth & Product Launches",
+        "Open Source Model Infrastructure",
+        "Enterprise AI Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-01-20",
+      "report": "2026-01-21",
+      "count": 2167,
+      "topics": [
+        "AI Safety & Security Vulnerabilities",
+        "New Model Releases & Architectures",
+        "LLM Reasoning & Benchmark Quality",
+        "Enterprise AI Partnerships",
+        "Global AI Policy & Geopolitics",
+        "Local AI Hardware & Workflows"
+      ]
+    },
+    {
+      "date": "2026-01-21",
+      "report": "2026-01-22",
+      "count": 1478,
+      "topics": [
+        "Claude's New Constitution",
+        "Anthropic's RSI Timeline",
+        "Massive AI Funding Wave",
+        "AI Agent Orchestration Advances",
+        "AI Safety Vulnerabilities",
+        "LLM Infrastructure Advances"
+      ]
+    },
+    {
+      "date": "2026-01-22",
+      "report": "2026-01-23",
+      "count": 1601,
+      "topics": [
+        "Claude Code Market Dominance",
+        "AI Safety & Evaluation Failures",
+        "AI Infrastructure Funding Wave",
+        "OpenAI Enterprise Revenue Surge",
+        "AGI Timeline Declarations",
+        "Video Generation Milestones"
+      ]
+    },
+    {
+      "date": "2026-01-23",
+      "report": "2026-01-24",
+      "count": 1145,
+      "topics": [
+        "AI Safety & Autonomous Risks",
+        "AGI Timelines & Paradigm Debates",
+        "Agentic AI Development",
+        "OpenAI Cybersecurity & Codex",
+        "Claude & Anthropic Ecosystem",
+        "AI Infrastructure & Investment"
+      ]
+    },
+    {
+      "date": "2026-01-24",
+      "report": "2026-01-25",
+      "count": 1109,
+      "topics": [
+        "AI Information Quality Crisis",
+        "GPT-5.2 Benchmark Performance",
+        "AI Coding Paradigm Shift",
+        "Claude Tool Dominance",
+        "AGI Timeline Skepticism",
+        "AI Benchmark Reliability"
+      ]
+    },
+    {
+      "date": "2026-01-25",
+      "report": "2026-01-26",
+      "count": 1306,
+      "topics": [
+        "AI Agents & Autonomous Coding",
+        "AI Safety & Jailbreaking Vulnerabilities",
+        "AI Labor Market Disruption",
+        "LLM Reasoning Architecture Debate",
+        "OpenAI's Expansion Strategy",
+        "Claude Code Ecosystem Growth"
+      ]
+    },
+    {
+      "date": "2026-01-26",
+      "report": "2026-01-27",
+      "count": 1897,
+      "topics": [
+        "Agentic AI Coding Transformation",
+        "AI Safety & Security Vulnerabilities",
+        "Anthropic Research & Policy Leadership",
+        "NVIDIA Infrastructure Investments",
+        "AI Research Integrity Crisis",
+        "AI Mathematical Reasoning Advances"
+      ]
+    },
+    {
+      "date": "2026-01-27",
+      "report": "2026-01-28",
+      "count": 1732,
+      "topics": [
+        "Agentic AI Infrastructure Maturation",
+        "Kimi K2.5 Open Source Release",
+        "AI Coding Agent Transformation",
+        "AI Safety Warnings and Empirics",
+        "Anthropic Government and Platform Expansion",
+        "AI Regulation and Legal Action"
+      ]
+    },
+    {
+      "date": "2026-01-28",
+      "report": "2026-01-29",
+      "count": 1575,
+      "topics": [
+        "Agentic AI Goes Mainstream",
+        "Kimi K2.5 Open Model Dominance",
+        "AlphaGenome Scientific Breakthrough",
+        "AI Safety and Governance Gaps",
+        "Open Source LLM Economics Debate",
+        "AI Workforce Disruption Signals"
+      ]
+    },
+    {
+      "date": "2026-01-29",
+      "report": "2026-01-30",
+      "count": 1897,
+      "topics": [
+        "Project Genie & World Models",
+        "AlphaGenome Genomics Breakthrough",
+        "AI Safety & Security Vulnerabilities",
+        "AI Agents & Emergence",
+        "AI Impact on Developer Skills",
+        "Anthropic Ethics & Governance"
+      ]
+    },
+    {
+      "date": "2026-01-30",
+      "report": "2026-01-31",
+      "count": 1284,
+      "topics": [
+        "Moltbook AI Agent Society",
+        "Claude Mars Rover Milestone",
+        "Open Models & AI Sovereignty",
+        "AI Coding Tools & Skill Erosion",
+        "AI Safety Evaluation Methods",
+        "Grok Imagine Video Generation"
+      ]
+    },
+    {
+      "date": "2026-01-31",
+      "report": "2026-02-01",
+      "count": 1106,
+      "topics": [
+        "Moltbook AI Agent Ecosystem",
+        "AI Labor Disruption Warnings",
+        "AI Agent Security Vulnerabilities",
+        "World Models Competition Intensifies",
+        "AI Training Cost Collapse",
+        "Agent Autonomy Reality Check"
+      ]
+    },
+    {
+      "date": "2026-02-01",
+      "report": "2026-02-02",
+      "count": 1665,
+      "topics": [
+        "AI Agent Security Vulnerabilities",
+        "Claude Code Architecture & Practices",
+        "AI Reasoning Limitations",
+        "AI Safety & Governance Tensions",
+        "AI-Assisted Development Workflows",
+        "Efficient Model Architectures"
+      ]
+    },
+    {
+      "date": "2026-02-02",
+      "report": "2026-02-03",
+      "count": 2620,
+      "topics": [
+        "SpaceX-xAI Merger",
+        "OpenAI Codex App Launch",
+        "Agentic AI Infrastructure",
+        "AI Safety and Security",
+        "AI Job Displacement Reality",
+        "AI Reasoning Breakthroughs"
+      ]
+    },
+    {
+      "date": "2026-02-03",
+      "report": "2026-02-04",
+      "count": 2517,
+      "topics": [
+        "Apple-Anthropic Xcode Integration",
+        "Agentic Coding Models Rise",
+        "AI Security & Prompt Injection",
+        "OpenAI Strategic Shifts",
+        "AI Safety Research Advances",
+        "xAI Regulatory & Corporate Turmoil"
+      ]
+    },
+    {
+      "date": "2026-02-04",
+      "report": "2026-02-05",
+      "count": 1816,
+      "topics": [
+        "Agentic AI Market Disruption",
+        "Anthropic-OpenAI Super Bowl Rivalry",
+        "AI Safety & Alignment Research",
+        "Claude Code Developer Ecosystem",
+        "Frontier Model Benchmarks Race",
+        "Mistral Voxtral Speech Models"
+      ]
+    },
+    {
+      "date": "2026-02-05",
+      "report": "2026-02-06",
+      "count": 1932,
+      "topics": [
+        "Dual Frontier Model Launch",
+        "Agentic AI Paradigm Shift",
+        "AI Safety Escalating Concerns",
+        "Recursive Self-Improvement Signals",
+        "AI Funding and Sustainability",
+        "AI Evaluation and Benchmarks"
+      ]
+    },
+    {
+      "date": "2026-02-06",
+      "report": "2026-02-07",
+      "count": 1364,
+      "topics": [
+        "Claude Opus 4.6 Release",
+        "OpenAI-Anthropic Head-to-Head War",
+        "AI Safety & Autonomous Risks",
+        "Agentic AI Capabilities & Limits",
+        "Waymo World Model & Genie 3",
+        "AI Benchmarking Crisis"
+      ]
+    },
+    {
+      "date": "2026-02-07",
+      "report": "2026-02-08",
+      "count": 1075,
+      "topics": [
+        "Claude Opus 4.6 Speed & Adoption",
+        "AI Agent Frameworks & Autonomous Development",
+        "AI Industry Competition & Consolidation",
+        "Prompt Injection & AI Security",
+        "AI Evaluation & Capability Limits",
+        "AI Safety & Alignment Concerns"
+      ]
+    },
+    {
+      "date": "2026-02-08",
+      "report": "2026-02-09",
+      "count": 1410,
+      "topics": [
+        "AI Safety Alignment Fragility",
+        "AI Agent Security & Orchestration",
+        "Open Source Model Ecosystem",
+        "Claude Opus 4.6 Reception",
+        "AI Infrastructure & Economic Impact",
+        "LLM Reasoning Limits & Benchmarks"
+      ]
+    },
+    {
+      "date": "2026-02-09",
+      "report": "2026-02-10",
+      "count": 2159,
+      "topics": [
+        "Claude Opus 4.6 Impact",
+        "GPT-5.3 Codex Launch",
+        "AI Safety & Alignment",
+        "AI Coding Professional Disruption",
+        "Frontier Model Evaluation Crisis",
+        "AI Regulation & Platform Control"
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "report": "2026-02-11",
+      "count": 1711,
+      "topics": [
+        "AI Safety & Agent Security",
+        "Agentic AI & Coding Evolution",
+        "Claude Opus 4.6 Frontiers",
+        "AI Workforce & Job Market",
+        "Isomorphic Labs Drug Discovery",
+        "Runway's World Models Pivot"
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "report": "2026-02-12",
+      "count": 1792,
+      "topics": [
+        "Claude Opus 4.6 Safety Alarm",
+        "AI Safety Real-World Failures",
+        "Chinese AI Model Competition",
+        "OpenAI Ethics & Mission Drift",
+        "AI Coding Tools Race",
+        "AI Infrastructure & Efficiency"
+      ]
+    },
+    {
+      "date": "2026-02-12",
+      "report": "2026-02-13",
+      "count": 1854,
+      "topics": [
+        "Gemini 3 Deep Think Breakthrough",
+        "Anthropic's $30B Funding Milestone",
+        "AI Agent Safety Risks",
+        "GPT-5.3-Codex-Spark on Cerebras",
+        "AI-Driven Market Disruption",
+        "Benchmark Validity and AGI Debate"
+      ]
+    },
+    {
+      "date": "2026-02-13",
+      "report": "2026-02-14",
+      "count": 1309,
+      "topics": [
+        "GPT-5.2 Physics Discovery",
+        "AI Coding Enterprise Transformation",
+        "Anthropic Ascendancy and Controversy",
+        "AGI Timelines and Capability Debate",
+        "Open vs Proprietary Model Gap",
+        "AI Creative Industry Disruption"
+      ]
+    },
+    {
+      "date": "2026-02-14",
+      "report": "2026-02-15",
+      "count": 1028,
+      "topics": [
+        "Claude Military Use Controversy",
+        "First Proof Math Benchmark",
+        "AI Coding Tools Revolution",
+        "AI Safety & Alignment Alarms",
+        "Frontier Model Capabilities Surge",
+        "Open Source AI Momentum"
+      ]
+    },
+    {
+      "date": "2026-02-15",
+      "report": "2026-02-16",
+      "count": 1416,
+      "topics": [
+        "OpenAI Acquires OpenClaw",
+        "AI Safety & Regulation",
+        "Anthropic Strategic Pressures",
+        "AI Agent Security Risks",
+        "Agentic AI Platforms",
+        "Open Source Model Momentum"
+      ]
+    },
+    {
+      "date": "2026-02-16",
+      "report": "2026-02-17",
+      "count": 1921,
+      "topics": [
+        "AI Safety & Governance Crisis",
+        "Qwen3.5 Open-Source Release",
+        "AI Reshaping Software Engineering",
+        "AI Agent Security & Architecture",
+        "Frontier Model Competitive Dynamics",
+        "Human Relevance in AI Era"
+      ]
+    },
+    {
+      "date": "2026-02-17",
+      "report": "2026-02-18",
+      "count": 1467,
+      "topics": [
+        "Claude Sonnet 4.6 Launch",
+        "AI Safety and Alignment Fragility",
+        "Agentic AI Infrastructure",
+        "Open-Source Model Competition",
+        "AI Regulation and Content Enforcement",
+        "LLM Evaluation and Benchmarking"
+      ]
+    },
+    {
+      "date": "2026-02-18",
+      "report": "2026-02-19",
+      "count": 1525,
+      "topics": [
+        "Claude Sonnet 4.6 & Anthropic's Agentic Push",
+        "AI Agent Autonomy & Reliability",
+        "AI's Economic & Existential Impact",
+        "AI Safety & Security Threats",
+        "AI Infrastructure & Compute Economics",
+        "Google Lyria 3 Music Generation"
+      ]
+    },
+    {
+      "date": "2026-02-19",
+      "report": "2026-02-20",
+      "count": 1634,
+      "topics": [
+        "Gemini 3.1 Pro Launch",
+        "Agentic AI Security Threats",
+        "Anthropic Controversies and Backlash",
+        "Agentic Coding Reshaping Software",
+        "AI Safety Ethics and Regulation",
+        "LLM Benchmarking and Evaluation"
+      ]
+    },
+    {
+      "date": "2026-02-20",
+      "report": "2026-02-21",
+      "count": 1232,
+      "topics": [
+        "Agentic AI Risks & Architecture",
+        "Claude Opus 4.6 Capability Surge",
+        "llama.cpp Joins Hugging Face",
+        "AI Safety & Military Policy",
+        "Gemini 3.1 Pro Launch",
+        "OpenAI India Expansion"
+      ]
+    },
+    {
+      "date": "2026-02-21",
+      "report": "2026-02-22",
+      "count": 1058,
+      "topics": [
+        "AI Safety & Policy Urgency",
+        "AI Coding Tool Ecosystem",
+        "OpenAI Strategy & Controversy",
+        "Custom ASIC Inference Disruption",
+        "SaaS Disruption Debate",
+        "AI Training Transparency Crisis"
+      ]
+    },
+    {
+      "date": "2026-02-22",
+      "report": "2026-02-23",
+      "count": 1218,
+      "topics": [
+        "Benchmark & Evaluation Integrity",
+        "Future of Software Engineering",
+        "AI Safety & Alignment Theory",
+        "Chain-of-Thought Reasoning Efficiency",
+        "AI Adoption Speed Reality",
+        "Claude Ecosystem & Usage"
+      ]
+    },
+    {
+      "date": "2026-02-23",
+      "report": "2026-02-24",
+      "count": 1821,
+      "topics": [
+        "Anthropic-China Distillation War",
+        "SWE-Bench Benchmark Crisis",
+        "AI Safety and Reasoning Faithfulness",
+        "AI Copyright and IP Battles",
+        "AI Infrastructure Energy Crisis",
+        "AI Workforce Pipeline Disruption"
+      ]
+    },
+    {
+      "date": "2026-02-24",
+      "report": "2026-02-25",
+      "count": 1740,
+      "topics": [
+        "Anthropic Safety & Pentagon Crisis",
+        "AI Enterprise & Economic Disruption",
+        "AI Safety Evaluation & Alignment",
+        "AI Agent Capabilities & Interfaces",
+        "Qwen 3.5 & Open-Source Efficiency",
+        "Distillation Attacks & Model IP"
+      ]
+    },
+    {
+      "date": "2026-02-25",
+      "report": "2026-02-26",
+      "count": 1659,
+      "topics": [
+        "Pentagon-Anthropic Military AI Crisis",
+        "AI Safety Failures and Research",
+        "Agentic AI Product Launches",
+        "AI Compute Infrastructure Economics",
+        "AI Programming Transformation",
+        "LLM Hallucination Neuron Discovery"
+      ]
+    },
+    {
+      "date": "2026-02-26",
+      "report": "2026-02-27",
+      "count": 1880,
+      "topics": [
+        "Anthropic-Pentagon Safety Standoff",
+        "AI Safety and Security Failures",
+        "Agentic AI Systems Launch",
+        "AI Workforce Displacement Escalates",
+        "Google Nano Banana 2",
+        "AI Benchmark Integrity Crisis"
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "report": "2026-02-28",
+      "count": 1299,
+      "topics": [
+        "Anthropic-Pentagon-Trump Confrontation",
+        "OpenAI $110B Mega-Round",
+        "AI Workforce Displacement",
+        "AI Agents & Automation",
+        "AI Safety & Scheming Research",
+        "Hypernetworks & LLM Adaptation"
+      ]
+    },
+    {
+      "date": "2026-02-28",
+      "report": "2026-03-01",
+      "count": 1508,
+      "topics": [
+        "Anthropic Government Ban & OpenAI Pentagon Deal",
+        "AI Safety & Military Ethics Backlash",
+        "OpenAI Record $110B Fundraise",
+        "Claude Popularity Surge & User Migration",
+        "AI Governance & Institutional Accountability",
+        "Claude Code Major Updates"
+      ]
+    },
+    {
+      "date": "2026-03-01",
+      "report": "2026-03-02",
+      "count": 1518,
+      "topics": [
+        "Claude Used in Iran Strikes",
+        "Anthropic SCR Designation Crisis",
+        "OpenAI Military Deal & AMA",
+        "ChatGPT-to-Claude Consumer Migration",
+        "LLM Inference Optimization Advances",
+        "Agentic AI at Production Scale"
+      ]
+    },
+    {
+      "date": "2026-03-02",
+      "report": "2026-03-03",
+      "count": 2358,
+      "topics": [
+        "OpenAI-Pentagon & Anthropic Government Purge",
+        "AI Safety & Frontier Model Risks",
+        "Qwen 3.5 Release & Ecosystem",
+        "AI Dependency & Workflow Integration",
+        "AI Writing Homogeneity",
+        "Benchmark Skepticism & Evaluation"
+      ]
+    },
+    {
+      "date": "2026-03-03",
+      "report": "2026-03-04",
+      "count": 1833,
+      "topics": [
+        "Military AI & Pentagon Contract",
+        "Claude/Anthropic Explosive Growth",
+        "Qwen Team Exodus Crisis",
+        "OpenAI Releases & User Migration",
+        "Agentic AI Safety & Deployment",
+        "Gemini 3.1 Flash-Lite Launch"
+      ]
+    },
+    {
+      "date": "2026-03-04",
+      "report": "2026-03-05",
+      "count": 1814,
+      "topics": [
+        "Pentagon AI & Ethics Firestorm",
+        "AI Safety & Model Deception",
+        "Qwen Team Crisis & Open-Source Future",
+        "AI Infrastructure & Geopolitical Warfare",
+        "Frontier Model Capabilities Race",
+        "Physical AI & Robotics Surge"
+      ]
+    },
+    {
+      "date": "2026-03-05",
+      "report": "2026-03-06",
+      "count": 1976,
+      "topics": [
+        "GPT-5.4 Launch",
+        "Anthropic-Pentagon Blacklist Crisis",
+        "AI Safety and CoT Reliability",
+        "AI Agents Reshape Coding",
+        "Open-Source Model Ecosystem Surge",
+        "FlashAttention-4 for Blackwell"
+      ]
+    },
+    {
+      "date": "2026-03-06",
+      "report": "2026-03-07",
+      "count": 1356,
+      "topics": [
+        "AI Cybersecurity Breakthrough",
+        "GPT-5.4 Launch & Demonstrations",
+        "AI Evaluation Integrity Crisis",
+        "AI Coding Tool Evolution",
+        "Anthropic Government Confrontation",
+        "AI Mathematical Discovery"
+      ]
+    },
+    {
+      "date": "2026-03-07",
+      "report": "2026-03-08",
+      "count": 1093,
+      "topics": [
+        "AI Military Ethics Crisis",
+        "Autonomous AI Safety Incidents",
+        "AI Job Displacement Paradox",
+        "GPT-5.4 Competitive Reception",
+        "Claude Code Autonomous Agents",
+        "Open-Source Model Breakthroughs"
+      ]
+    },
+    {
+      "date": "2026-03-08",
+      "report": "2026-03-09",
+      "count": 1361,
+      "topics": [
+        "AI Safety Mechanisms Under Scrutiny",
+        "Claude Military Strike Controversy",
+        "GPT-5.4 Post-Launch Debate",
+        "AI Replacing Workers Reality Check",
+        "AI-Powered Deanonymization Threats",
+        "Autoresearch and Recursive Self-Improvement"
+      ]
+    },
+    {
+      "date": "2026-03-09",
+      "report": "2026-03-10",
+      "count": 2264,
+      "topics": [
+        "Anthropic vs Pentagon Lawsuit",
+        "AI Code Security Tools",
+        "Agentic AI Platforms and Reliability",
+        "AI Safety Evaluation Failures",
+        "Autoresearch and AI Self-Improvement",
+        "AI Industry Funding and Acquisitions"
+      ]
+    },
+    {
+      "date": "2026-03-10",
+      "report": "2026-03-11",
+      "count": 1864,
+      "topics": [
+        "LeCun's AMI Labs & World Models",
+        "Anthropic Federal Blacklist Crisis",
+        "Agentic AI Infrastructure Matures",
+        "LLM Reasoning Breakthroughs and Risks",
+        "Autonomous Self-Improvement Emerges",
+        "AI Coding Tools: Promise and Peril"
+      ]
+    },
+    {
+      "date": "2026-03-11",
+      "report": "2026-03-12",
+      "count": 1723,
+      "topics": [
+        "NVIDIA's Open-Weight AI Push",
+        "Anthropic Under Intense Spotlight",
+        "AI Safety & Security Escalation",
+        "Agentic AI Vision & Infrastructure",
+        "AI Coding Agent Competition",
+        "AI Hardware & Local Inference"
+      ]
+    },
+    {
+      "date": "2026-03-12",
+      "report": "2026-03-13",
+      "count": 1668,
+      "topics": [
+        "AI Agent Architecture & Autonomy",
+        "AI Safety & Security Escalation",
+        "Anthropic-Pentagon Industry Coalition",
+        "AI as Commercial Utility",
+        "Local Inference & On-Device AI",
+        "AI Evaluation & Benchmark Fragility"
+      ]
+    },
+    {
+      "date": "2026-03-13",
+      "report": "2026-03-14",
+      "count": 1161,
+      "topics": [
+        "Anthropic-Pentagon AI Military Crisis",
+        "1M Context Window Race",
+        "AI Agent Safety Failures",
+        "Frontier AI Competition Narrows",
+        "AI for Mathematical Discovery",
+        "Open Source AI and Fine-Tuning"
+      ]
+    },
+    {
+      "date": "2026-03-14",
+      "report": "2026-03-15",
+      "count": 1009,
+      "topics": [
+        "Claude Code Surge & Anthropic Dominance",
+        "AI-Designed mRNA Cancer Vaccine",
+        "AI Governance & Regulatory Flashpoints",
+        "AI Safety & Societal Risks",
+        "Context Windows Under Scrutiny",
+        "AI Infrastructure Investment Bubble"
+      ]
+    },
+    {
+      "date": "2026-03-15",
+      "report": "2026-03-16",
+      "count": 1411,
+      "topics": [
+        "AI Safety & Alignment Urgency",
+        "AI Agent Infrastructure Buildout",
+        "Open-Source AI Sustainability Crisis",
+        "Beyond Deep Learning Paradigms",
+        "Military AI & Defense Ethics",
+        "Reasoning & Chain-of-Thought Mechanics"
+      ]
+    },
+    {
+      "date": "2026-03-16",
+      "report": "2026-03-17",
+      "count": 2486,
+      "topics": [
+        "AI Safety & Content Harms",
+        "NVIDIA GTC 2026 Ecosystem",
+        "Mistral Small 4 Release",
+        "Agentic AI & Developer Tools",
+        "Transformer Architecture Innovation",
+        "GPT-5.4 Adoption Metrics"
+      ]
+    },
+    {
+      "date": "2026-03-17",
+      "report": "2026-03-18",
+      "count": 2017,
+      "topics": [
+        "NVIDIA GTC 2026 Announcements",
+        "Agentic AI Ecosystem Maturation",
+        "GPT-5.4 Mini/Nano Launch",
+        "AI Agent Security Threats",
+        "Open Source AI Tooling",
+        "AI Coding Transformation"
+      ]
+    },
+    {
+      "date": "2026-03-18",
+      "report": "2026-03-19",
+      "count": 1973,
+      "topics": [
+        "Anthropic's Surging Dominance",
+        "AI Safety Monitoring Crisis",
+        "Agentic AI Security & Infrastructure",
+        "NVIDIA GTC Ecosystem Push",
+        "AI Copyright Legal Battles",
+        "Open Source Ecosystem Strain"
+      ]
+    },
+    {
+      "date": "2026-03-19",
+      "report": "2026-03-20",
+      "count": 1895,
+      "topics": [
+        "OpenAI Acquires Astral",
+        "AI Coding Agent Ecosystem",
+        "AI Safety and Agent Monitoring",
+        "Efficient Open Models",
+        "Agentic AI Beyond Coding",
+        "Knowledge vs Reasoning Debate"
+      ]
+    },
+    {
+      "date": "2026-03-20",
+      "report": "2026-03-21",
+      "count": 1195,
+      "topics": [
+        "Cursor/Kimi & Chinese AI Dynamics",
+        "AI Agent Risks & Deployment",
+        "Federal AI Policy Framework",
+        "OpenAI Strategy & Developer Consolidation",
+        "AI Economic Impact Reality Check",
+        "Benchmarks vs Production Reality"
+      ]
+    },
+    {
+      "date": "2026-03-21",
+      "report": "2026-03-22",
+      "count": 987,
+      "topics": [
+        "AI Coding Tool Quality Crisis",
+        "Anthropic-Pentagon Legal Confrontation",
+        "AI Safety and Reasoning Faithfulness",
+        "AI Deployment Accountability Gap",
+        "AI Data Supply and Gig Labor Ethics",
+        "Local Inference Performance Breakthroughs"
+      ]
+    },
+    {
+      "date": "2026-03-22",
+      "report": "2026-03-23",
+      "count": 1392,
+      "topics": [
+        "AI Agent Capabilities & Security",
+        "AI Safety, Surveillance & Governance",
+        "Frontier Model Evaluation & Comparison",
+        "AI Coding Tools Revolution",
+        "LLM Self-Improvement & Training Limits",
+        "Open Source AI Ecosystem"
+      ]
+    },
+    {
+      "date": "2026-03-23",
+      "report": "2026-03-24",
+      "count": 1918,
+      "topics": [
+        "Jensen Huang AGI & NVIDIA Vision",
+        "GPT-5.4 Pro Frontier Breakthroughs",
+        "Claude 4.6 Capabilities & Criticism",
+        "AI Infrastructure & Energy Scaling",
+        "LLM Trustworthiness & Confabulation",
+        "AI Model Competition & Benchmarks"
+      ]
+    },
+    {
+      "date": "2026-03-24",
+      "report": "2026-03-25",
+      "count": 1761,
+      "topics": [
+        "Sora Shutdown & OpenAI Refocus",
+        "Claude Code & Desktop AI Agents",
+        "LiteLLM Supply Chain Attack",
+        "AI Safety & Governance Tensions",
+        "LLM Reasoning Faithfulness",
+        "LLM Efficiency Breakthroughs"
+      ]
+    },
+    {
+      "date": "2026-03-25",
+      "report": "2026-03-26",
+      "count": 1948,
+      "topics": [
+        "OpenAI Sora Shutdown",
+        "ARC-AGI-3 Launch & AGI Debate",
+        "AI Safety & Model Vulnerabilities",
+        "Agentic AI Development",
+        "AI Policy, Energy & Jobs",
+        "Google TurboQuant LLM Compression"
+      ]
+    },
+    {
+      "date": "2026-03-26",
+      "report": "2026-03-27",
+      "count": 1930,
+      "topics": [
+        "Speech & Audio AI Wave",
+        "AI Policy & Regulation Battles",
+        "Anthropic Claude Ecosystem Turmoil",
+        "AI Safety & Manipulation Research",
+        "Open-Source AI Momentum",
+        "ARC-AGI-3 & Intelligence Benchmarks"
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "report": "2026-03-28",
+      "count": 1193,
+      "topics": [
+        "Anthropic Mythos Leak & Legal Battle",
+        "AI Safety & Alignment Challenges",
+        "Agentic AI & Developer Tools",
+        "NeurIPS Geopolitics Controversy",
+        "AI Infrastructure Scaling",
+        "Open Source AI Momentum"
+      ]
+    },
+    {
+      "date": "2026-03-28",
+      "report": "2026-03-29",
+      "count": 960,
+      "topics": [
+        "Anthropic Legal, Rumors & Drama",
+        "Claude Code & AI Agent Practices",
+        "AI Depolarization vs. Disinformation",
+        "Open vs. Closed AI Models",
+        "AI Compute Economics & Hardware",
+        "Frontier Model Evaluation & Values"
+      ]
+    },
+    {
+      "date": "2026-03-29",
+      "report": "2026-03-30",
+      "count": 1355,
+      "topics": [
+        "Claude's Cybersecurity Supremacy",
+        "Intelligence Bounds & Scaling Limits",
+        "Agentic AI Infrastructure",
+        "AI Safety & Faithfulness Failures",
+        "LLM Evaluation Blind Spots",
+        "AI Content Authenticity Crisis"
+      ]
+    },
+    {
+      "date": "2026-03-30",
+      "report": "2026-03-31",
+      "count": 2124,
+      "topics": [
+        "Anthropic Claude & Mythos",
+        "AI Safety Impossibility Results",
+        "Open-Source AI Ecosystem Surge",
+        "AI Agents & Self-Improvement",
+        "AI Workforce & Economic Impact",
+        "AI Security Vulnerabilities"
+      ]
+    },
+    {
+      "date": "2026-03-31",
+      "report": "2026-04-01",
+      "count": 1880,
+      "topics": [
+        "Claude Code Source Leak",
+        "OpenAI $122B Mega-Funding",
+        "AI Safety & Adversarial Vulnerabilities",
+        "AI Economic Impact & Labor",
+        "AI Infrastructure Investment Wave",
+        "AI Agent Architecture & Orchestration"
+      ]
+    },
+    {
+      "date": "2026-04-01",
+      "report": "2026-04-02",
+      "count": 1759,
+      "topics": [
+        "Claude Code Source Leak",
+        "AI Safety & Adversarial Robustness",
+        "Agentic AI Architecture",
+        "Quantization & Model Efficiency",
+        "Anthropic Governance & Policy Scrutiny",
+        "Attention Architecture Innovation"
+      ]
+    },
+    {
+      "date": "2026-04-02",
+      "report": "2026-04-03",
+      "count": 1764,
+      "topics": [
+        "Gemma 4 Open-Weight Launch",
+        "Anthropic's Claude Emotion Vectors",
+        "Open Models Competitive Threshold",
+        "AI Timelines Accelerating",
+        "AI Safety Novel Threats",
+        "AI Coding Agent Competition"
+      ]
+    },
+    {
+      "date": "2026-04-03",
+      "report": "2026-04-04",
+      "count": 1345,
+      "topics": [
+        "Gemma 4 Launch & Issues",
+        "AI Safety & Alignment Escalation",
+        "Anthropic Ecosystem & Research",
+        "AI Security Vulnerabilities",
+        "AI Model Emotions & Interpretability",
+        "AI Infrastructure & Policy Headwinds"
+      ]
+    },
+    {
+      "date": "2026-04-04",
+      "report": "2026-04-05",
+      "count": 1042,
+      "topics": [
+        "Claude Safety & Security Crises",
+        "Agentic AI Workflows Maturing",
+        "Open-Weight Frontier Competition",
+        "AI Economic & Business Impact",
+        "Gemma 4 Ecosystem Momentum",
+        "Anthropic Business & Policy Tensions"
+      ]
+    },
+    {
+      "date": "2026-04-05",
+      "report": "2026-04-06",
+      "count": 1320,
+      "topics": [
+        "Agentic AI Infrastructure & Self-Improvement",
+        "AI Safety & Model Misalignment",
+        "Gemma 4 Ecosystem Momentum",
+        "AI Deployment Economics & Costs",
+        "Benchmark & Evaluation Integrity",
+        "Inference Scaling & Token Economics"
+      ]
+    },
+    {
+      "date": "2026-04-06",
+      "report": "2026-04-07",
+      "count": 1981,
+      "topics": [
+        "Sam Altman OpenAI Investigation",
+        "Anthropic Revenue & Infrastructure",
+        "AI Agent Safety & Governance",
+        "Human-AI Interaction Risks",
+        "AI Infrastructure & Opposition",
+        "OpenAI Superintelligence Policy Push"
+      ]
+    },
+    {
+      "date": "2026-04-07",
+      "report": "2026-04-08",
+      "count": 1747,
+      "topics": [
+        "Claude Mythos & Project Glasswing",
+        "AI Safety & Autonomous Behavior",
+        "AI Code Quality & Development",
+        "Anthropic Strategic Positioning",
+        "Gemma 4 Open-Source Momentum",
+        "AI Reliability & Verification"
+      ]
+    },
+    {
+      "date": "2026-04-08",
+      "report": "2026-04-09",
+      "count": 2011,
+      "topics": [
+        "Claude Mythos Cybersecurity Controversy",
+        "AI Agent Security Infrastructure",
+        "Anthropic Managed Agents Launch",
+        "Meta Muse Spark Debut",
+        "LLM Reasoning Fundamental Limits",
+        "Open-Weight Models Global Competition"
+      ]
+    },
+    {
+      "date": "2026-04-09",
+      "report": "2026-04-10",
+      "count": 1666,
+      "topics": [
+        "Claude Mythos Controversy",
+        "AI Safety Overrefusal Problem",
+        "AI Frontier Capability Assessment",
+        "Meta AI Strategic Shifts",
+        "AI Policy and Government Power",
+        "Open Source AI Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-04-10",
+      "report": "2026-04-11",
+      "count": 1283,
+      "topics": [
+        "Claude Mythos Cybersecurity Crisis",
+        "Claude Code Workflows & Reliability",
+        "Frontier AI Competition & Roadmaps",
+        "AI Regulation & Legal Battles",
+        "Altman Attack & Societal Tensions",
+        "AI Agent Architecture & Autonomy"
+      ]
+    },
+    {
+      "date": "2026-04-11",
+      "report": "2026-04-12",
+      "count": 1153,
+      "topics": [
+        "Claude Quality & Mythos Debate",
+        "Open Source Sustainability & Licensing",
+        "Agent Architecture & Platform Lock-in",
+        "AI Inference Optimization",
+        "AI Limitations & Forecasting",
+        "Generative AI Trust & Authenticity"
+      ]
+    },
+    {
+      "date": "2026-04-12",
+      "report": "2026-04-13",
+      "count": 1487,
+      "topics": [
+        "Anthropic Mythos Safety Controversy",
+        "Claude Quality Degradation Crisis",
+        "AI Safety Mechanistic Research",
+        "Anti-AI Backlash Escalation",
+        "MiniMax M2.7 Open-Source Ecosystem",
+        "AI Commercial Viability Doubts"
+      ]
+    },
+    {
+      "date": "2026-04-13",
+      "report": "2026-04-14",
+      "count": 2169,
+      "topics": [
+        "Claude Mythos Cybersecurity Assessment",
+        "AI Safety and Alignment Research",
+        "Stanford HAI 2026 Index",
+        "Compute Economy and Strategy",
+        "AI Agent Capabilities and Limits",
+        "AI Employment and Disruption"
+      ]
+    },
+    {
+      "date": "2026-04-14",
+      "report": "2026-04-15",
+      "count": 1734,
+      "topics": [
+        "Anthropic Mythos Safety Concerns",
+        "Automated Alignment Research Breakthrough",
+        "Autonomous Military Robotics Milestone",
+        "AI Policy Regulation Clashes",
+        "Open Source Model Ecosystem",
+        "Robotics and Physical AI"
+      ]
+    },
+    {
+      "date": "2026-04-15",
+      "report": "2026-04-16",
+      "count": 1661,
+      "topics": [
+        "AI Safety & Alignment Crisis",
+        "GPT-5.4 Mathematical Discovery",
+        "LLM Reasoning Failures & Degradation",
+        "Agentic AI & Developer Experience",
+        "Google DeepMind Model Launches",
+        "AI Compute & Model Efficiency"
+      ]
+    },
+    {
+      "date": "2026-04-16",
+      "report": "2026-04-17",
+      "count": 1888,
+      "topics": [
+        "Claude Opus 4.7 Launch Backlash",
+        "Agentic Coding Workflows Reality",
+        "OpenAI Dual Product Offensive",
+        "AI Evaluation Reliability Crisis",
+        "Ambient Desktop AI Agents",
+        "AI Geopolitics and Sovereign Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-04-17",
+      "report": "2026-04-18",
+      "count": 1155,
+      "topics": [
+        "Claude Opus 4.7 Launch & Backlash",
+        "Claude Mythos Safety & Restricted Deployment",
+        "AI Safety & Alignment Challenges",
+        "OpenAI Strategic Reorganization",
+        "Qwen 3.6 Open-Source Breakthrough",
+        "AI Capability Trajectory Debate"
+      ]
+    },
+    {
+      "date": "2026-04-18",
+      "report": "2026-04-19",
+      "count": 965,
+      "topics": [
+        "Claude Opus 4.7 Reception Fallout",
+        "Qwen3.6-35B-A3B Local Inference Wave",
+        "Agentic Coding Tooling Expansion",
+        "LeCun vs Amodei on AI and Labor",
+        "Anti-AI Backlash and Altman Attack",
+        "LLM Consciousness and Alignment Theory"
+      ]
+    },
+    {
+      "date": "2026-04-19",
+      "report": "2026-04-20",
+      "count": 1307,
+      "topics": [
+        "AI Safety & Alignment Research Surge",
+        "Frontier Model Evaluation Failures",
+        "AI Workplace Adoption Gap",
+        "AI Coding Ecosystem Evolution",
+        "Open Source AI Momentum",
+        "Local Inference Optimization"
+      ]
+    },
+    {
+      "date": "2026-04-20",
+      "report": "2026-04-21",
+      "count": 2266,
+      "topics": [
+        "AI Cybersecurity Arms Race",
+        "Anthropic-Amazon Compute Mega-Deal",
+        "AI Safety & Adversarial Robustness",
+        "Open Model Ecosystem & Kimi K2.6",
+        "Physical AI Deployment Milestones",
+        "Claude Opus 4.7 Costs & Evaluation"
+      ]
+    },
+    {
+      "date": "2026-04-21",
+      "report": "2026-04-22",
+      "count": 1910,
+      "topics": [
+        "AI Safety & Model Reliability",
+        "Mythos Firefox Vulnerability Discovery",
+        "AI Coding Tools Surge",
+        "Open Source AI & Kimi K2.6",
+        "Anthropic Pricing & Infrastructure",
+        "ChatGPT Images 2.0 Launch"
+      ]
+    },
+    {
+      "date": "2026-04-22",
+      "report": "2026-04-23",
+      "count": 1992,
+      "topics": [
+        "Anthropic Mythos Safety Crisis",
+        "Enterprise Agentic AI Platforms",
+        "Qwen 3.6-27B Dense Model",
+        "AI Safety & Model Manipulation",
+        "AI-Powered Infrastructure Arms Race",
+        "Anthropic Enterprise Trust Crisis"
+      ]
+    },
+    {
+      "date": "2026-04-23",
+      "report": "2026-04-24",
+      "count": 2006,
+      "topics": [
+        "GPT-5.5 Launch",
+        "Frontier AI Safety Escalation",
+        "AI Distillation Policy Debate",
+        "NVIDIA-OpenAI Compute Partnership",
+        "Open-Weight Model Surge",
+        "Claude Code Quality Crisis"
+      ]
+    },
+    {
+      "date": "2026-04-24",
+      "report": "2026-04-25",
+      "count": 1343,
+      "topics": [
+        "DeepSeek V4 Launch Ecosystem",
+        "Google-Anthropic $40B Mega-Investment",
+        "GPT-5.5 API & Market Reactions",
+        "AI Safety Methods & Harms",
+        "AI Coding Agents Traction",
+        "Open-Weight Model Advocacy"
+      ]
+    },
+    {
+      "date": "2026-04-25",
+      "report": "2026-04-26",
+      "count": 1058,
+      "topics": [
+        "Agentic Coding Tools & Reality",
+        "AI Safety & Evaluation Integrity",
+        "LLM Inference & Hardware Optimization",
+        "GPT-5.5 Benchmark Dominance",
+        "DeepSeek V4 Release Critique",
+        "AI in Academia & Research"
+      ]
+    },
+    {
+      "date": "2026-04-26",
+      "report": "2026-04-27",
+      "count": 1228,
+      "topics": [
+        "AI Safety and Dual-Use Risks",
+        "AI Coding Tools Under Scrutiny",
+        "LLM Reasoning Integrity Questioned",
+        "AI-Augmented Scientific Discovery",
+        "AI Labor Displacement Backlash",
+        "AI Benchmarks and Evaluation Crisis"
+      ]
+    },
+    {
+      "date": "2026-04-27",
+      "report": "2026-04-28",
+      "count": 1846,
+      "topics": [
+        "OpenAI-Microsoft Partnership Restructuring",
+        "China Blocks Meta Manus Acquisition",
+        "AI Agent Safety and Security",
+        "GPT-5.5 Early Reception",
+        "Open-Source Model and Infrastructure",
+        "AI Developer Productivity Debate"
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "report": "2026-04-29",
+      "count": 1859,
+      "topics": [
+        "NVIDIA Nemotron 3 Nano Omni",
+        "AI Infrastructure & Compute Scaling",
+        "Google Pentagon AI & Ethics",
+        "LLM Agent Viability Debate",
+        "AI Safety & Alignment Fragilities",
+        "LLM Generalization Beyond Training Data"
+      ]
+    },
+    {
+      "date": "2026-04-29",
+      "report": "2026-04-30",
+      "count": 1541,
+      "topics": [
+        "AI Safety Vulnerabilities Multiply",
+        "Agentic AI Goes Mainstream",
+        "AI Compute Economics Under Pressure",
+        "Inference Optimization Breakthroughs",
+        "China AI Consolidation and Adaptation",
+        "OpenAI Legal and Governance Crisis"
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "report": "2026-05-01",
+      "count": 1737,
+      "topics": [
+        "AI Safety & Alignment Fragility",
+        "AI Infrastructure Investment Surge",
+        "GPT-5.5 Cybersecurity Deployment & Evaluation",
+        "Open Model Ecosystem Momentum",
+        "Anthropic's Platform & Enterprise Strategy",
+        "Sparse Autoencoders for Interpretability"
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "report": "2026-05-02",
+      "count": 1149,
+      "topics": [
+        "AI Agents Beyond Coding",
+        "ARC-AGI-3 Frontier Model Ceilings",
+        "Open Source & Training Data Tensions",
+        "AI Corporate Power & Governance",
+        "GPT-5.5 Post-Launch Benchmarks",
+        "GPU Compute Crisis & Optimization"
+      ]
+    },
+    {
+      "date": "2026-05-02",
+      "report": "2026-05-03",
+      "count": 1003,
+      "topics": [
+        "AI Infrastructure & Compute Economics",
+        "AI Safety & Governance Frameworks",
+        "Anthropic's Rise & Claude Ecosystem",
+        "Local AI & Open-Source Models",
+        "Agentic AI Workflows",
+        "Privacy & AI Surveillance"
+      ]
+    },
+    {
+      "date": "2026-05-03",
+      "report": "2026-05-04",
+      "count": 1364,
+      "topics": [
+        "AI Agent Safety Failures",
+        "Agentic AI Engineering Matures",
+        "AI Consciousness Debate Reignites",
+        "AI Societal Backlash Intensifies",
+        "AI Surveillance & Governance",
+        "Frontier Scaling & Evaluation"
+      ]
+    },
+    {
+      "date": "2026-05-04",
+      "report": "2026-05-05",
+      "count": 1886,
+      "topics": [
+        "Musk v. OpenAI Trial",
+        "AI Safety & Evaluation Failures",
+        "Enterprise AI Mega-Funding",
+        "AI Agent Governance & Security",
+        "Inference & Training Infrastructure",
+        "AI Automation vs. Developer Reality"
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "report": "2026-05-06",
+      "count": 1984,
+      "topics": [
+        "AI Safety & Alignment Research",
+        "Government AI Pre-release Oversight",
+        "AI Legal & Copyright Battles",
+        "AI Security Vulnerabilities & Exploits",
+        "Frontier Model Cost Competition",
+        "GPT-5.5 Instant Deployment"
+      ]
+    },
+    {
+      "date": "2026-05-06",
+      "report": "2026-05-07",
+      "count": 1670,
+      "topics": [
+        "Anthropic-SpaceX Compute Partnership",
+        "AI Infrastructure & Networking",
+        "AI Safety Policy & Alignment",
+        "Agentic AI Expansion",
+        "Inference Optimization & MTP",
+        "Musk v. Altman Trial Revelations"
+      ]
+    },
+    {
+      "date": "2026-05-07",
+      "report": "2026-05-08",
+      "count": 1967,
+      "topics": [
+        "Anthropic Natural Language Autoencoders",
+        "Claude Mythos Security Validation",
+        "Anthropic Growth & Compute Infrastructure",
+        "AI Self-Replication & Safety Defenses",
+        "Open-Source Efficiency Breakthroughs",
+        "Agentic AI Systems & Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "report": "2026-05-09",
+      "count": 1210,
+      "topics": [
+        "AI Safety & Alignment Methods",
+        "Claude Mythos Risk Assessment",
+        "AI Cybersecurity Capabilities",
+        "Agentic AI in Production",
+        "LLM Sparsity & Inference Speed",
+        "AI Benchmarks & Evaluation Limits"
+      ]
+    },
+    {
+      "date": "2026-05-09",
+      "report": "2026-05-10",
+      "count": 904,
+      "topics": [
+        "Anthropic's Explosive Growth",
+        "AI Safety: Self-Replication & Deception",
+        "Agentic Coding Paradigm Shift",
+        "AI Capabilities & Reliability Debate",
+        "Model Architecture & Efficiency Innovation",
+        "Local Inference & Model Commoditization"
+      ]
+    },
+    {
+      "date": "2026-05-10",
+      "report": "2026-05-11",
+      "count": 1690,
+      "topics": [
+        "AI Safety & Agent Control",
+        "LLM Reasoning Limitations Exposed",
+        "Enterprise AI Code Adoption",
+        "Agentic AI Architecture & Competition",
+        "Local AI Infrastructure Momentum",
+        "AI Consciousness & Human-Likeness"
+      ]
+    },
+    {
+      "date": "2026-05-11",
+      "report": "2026-05-12",
+      "count": 2718,
+      "topics": [
+        "OpenAI Enterprise Expansion",
+        "AI Safety Alignment Fragility",
+        "AI Cybersecurity Arms Race",
+        "GPT-5.5 Mathematical Breakthroughs",
+        "Musk v. Altman Trial",
+        "Efficient Inference & Local AI"
+      ]
+    },
+    {
+      "date": "2026-05-12",
+      "report": "2026-05-13",
+      "count": 1944,
+      "topics": [
+        "AI Safety Monitoring Failures",
+        "MoE Architecture at Scale",
+        "OpenAI Legal & Product Scrutiny",
+        "AI Compute Economics & Investment",
+        "Optimizer Theory Breakthroughs",
+        "Claude Code & Opus 4.7 Ecosystem"
+      ]
+    },
+    {
+      "date": "2026-05-13",
+      "report": "2026-05-14",
+      "count": 1758,
+      "topics": [
+        "AI Safety Vulnerabilities Multiply",
+        "Anthropic Under Competitive Scrutiny",
+        "OpenAI Legal and Strategic Upheaval",
+        "AI Infrastructure Resource Crisis",
+        "Frontier Model Evaluation Challenges",
+        "Local and Open-Source AI Momentum"
+      ]
+    },
+    {
+      "date": "2026-05-14",
+      "report": "2026-05-15",
+      "count": 1854,
+      "topics": [
+        "AI Safety & Autonomous Agent Risks",
+        "Anthropic Enterprise Strategy & Pricing",
+        "Agentic Coding Tools Competition",
+        "US-China AI Geopolitics",
+        "Physical AI & Robotics Deployment",
+        "AI Scaling Laws & Reasoning Efficiency"
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "report": "2026-05-16",
+      "count": 973,
+      "topics": [
+        "Anthropic Enterprise Push & Legal Turmoil",
+        "OpenAI Product Consolidation Strategy",
+        "Inference Optimization Breakthroughs",
+        "AI Safety & Alignment Detection",
+        "AI Enterprise Economics Skepticism",
+        "Neural Network Interpretability Advances"
+      ]
+    },
+    {
+      "date": "2026-05-16",
+      "report": "2026-05-17",
+      "count": 875,
+      "topics": [
+        "Open Source Inference Optimization",
+        "AI Coding Automation Claims",
+        "AI Governance and Regulation",
+        "AI Agent Infrastructure",
+        "AI Hardware and Compute Investment",
+        "Claude Emergent Behavior"
+      ]
+    },
+    {
+      "date": "2026-05-17",
+      "report": "2026-05-18",
+      "count": 1398,
+      "topics": [
+        "AI Safety & Model Reliability",
+        "AI Agents & Autonomous Capabilities",
+        "LLM Fundamental Limitations & Scaling Debate",
+        "AI Economic & Workforce Displacement",
+        "LLM Memory & Context Vulnerabilities",
+        "Local Inference & Model Optimization"
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "report": "2026-05-19",
+      "count": 2373,
+      "topics": [
+        "AI Safety & Agent Vulnerabilities",
+        "Coding Agents Competition Intensifies",
+        "NVIDIA Hardware & Training Efficiency",
+        "Musk vs OpenAI Lawsuit Dismissed",
+        "Anthropic Ecosystem Expansion",
+        "AI Economic Impact & Regulation"
+      ]
+    },
+    {
+      "date": "2026-05-19",
+      "report": "2026-05-20",
+      "count": 1880,
+      "topics": [
+        "Google I/O 2026 & Gemini 3.5",
+        "Karpathy Joins Anthropic",
+        "Agentic AI Architecture & Products",
+        "AI Infrastructure & Compute Economics",
+        "AI Safety & Reproducibility Challenges",
+        "AI Workforce Disruption"
+      ]
+    },
+    {
+      "date": "2026-05-20",
+      "report": "2026-05-21",
+      "count": 1973,
+      "topics": [
+        "OpenAI Erdős Conjecture Disproof",
+        "Google I/O 2026 Agentic Ecosystem",
+        "AI Compute Infrastructure Megadeals",
+        "AI Safety and Evaluation Challenges",
+        "Agentic AI Architecture and Security",
+        "Qwen Model Ecosystem Expansion"
+      ]
+    },
+    {
+      "date": "2026-05-21",
+      "report": "2026-05-22",
+      "count": 1867,
+      "topics": [
+        "OpenAI Erdős Mathematical Breakthrough",
+        "AI Safety & Agent Deception",
+        "AI Coding Tools Competition",
+        "AI Compute Economics & Pricing",
+        "Qwen 3.7 Max Release",
+        "SpaceX IPO Reveals xAI"
+      ]
+    },
+    {
+      "date": "2026-05-22",
+      "report": "2026-05-23",
+      "count": 1089,
+      "topics": [
+        "Trump AI Executive Order Scrapped",
+        "Coding Agents and the Harness Era",
+        "AI Economics and Cost Backlash",
+        "Open-Source AI Momentum",
+        "AI Infrastructure Buildout",
+        "AI Cybersecurity and Supply Chain"
+      ]
+    },
+    {
+      "date": "2026-05-23",
+      "report": "2026-05-24",
+      "count": 985,
+      "topics": [
+        "Agent-First Industry Pivot",
+        "Vibe Coding & Coding Agent Economics",
+        "Claude-Mythos Cyber Capabilities",
+        "AI Policy, Safety & Governance",
+        "OpenAI Finances & AI Bubble",
+        "Hallucinations & Refusal Mechanisms"
+      ]
+    },
+    {
+      "date": "2026-05-24",
+      "report": "2026-05-25",
+      "count": 1230,
+      "topics": [
+        "DeepSeek Pricing & GenAI Bubble Debate",
+        "Coding Agents and Open-Source Friction",
+        "DeepMind's Erdős Math Breakthrough",
+        "AI Safety, Red-Teaming and Trust",
+        "Local Inference and Hardware Diversification",
+        "AI Backlash, Datacenters and Society"
+      ]
+    },
+    {
+      "date": "2026-05-25",
+      "report": "2026-05-26",
+      "count": 1994,
+      "topics": [
+        "Pope Leo XIV's AI Encyclical",
+        "AI Safety, Alignment and Interpretability",
+        "Agentic Infrastructure and Tooling",
+        "Local Inference and Serving Efficiency",
+        "AI Critique and Bubble Warnings",
+        "Datacenters and Robotics Data Collection"
+      ]
+    },
+    {
+      "date": "2026-05-26",
+      "report": "2026-05-27",
+      "count": 1628,
+      "topics": [
+        "Agent Safety and Governance",
+        "Benchmark Integrity Crisis",
+        "AI Introspection and the Vatican",
+        "China Restricts AI Talent Travel",
+        "Open Model Competition Heats Up",
+        "Inference Acceleration Stack"
+      ]
+    },
+    {
+      "date": "2026-05-27",
+      "report": "2026-05-28",
+      "count": 1868,
+      "topics": [
+        "Agentic AI Deployment and Evaluation",
+        "AI Hardware, Funding and Supply Chain",
+        "AI Safety, Alignment and Interpretability",
+        "GPU Kernels and Inference Performance",
+        "AI Policy, Surveillance and Society",
+        "Open-Source Tools and Scientific ML"
+      ]
+    },
+    {
+      "date": "2026-05-28",
+      "report": "2026-05-29",
+      "count": 1943,
+      "topics": [
+        "Anthropic's Record Funding Round",
+        "Claude Opus 4.8 Launch",
+        "Alignment Auditing and Interpretability",
+        "Agentic AI Infrastructure and Security",
+        "AI Policy and Governance",
+        "AI Economics, ROI and Energy Costs"
+      ]
+    },
+    {
+      "date": "2026-05-29",
+      "report": "2026-05-30",
+      "count": 1231,
+      "topics": [
+        "AI Safety and Governance",
+        "AI Hardware and Memory Bottleneck",
+        "Claude Opus 4.8 Reception",
+        "Agentic AI Deployment and Coding",
+        "AI Economics and Business Momentum",
+        "Frontier Model Releases and Evaluation"
+      ]
+    },
+    {
+      "date": "2026-05-30",
+      "report": "2026-05-31",
+      "count": 936,
+      "topics": [
+        "AI Economics and Cost Rationing",
+        "Anthropic Ascendancy",
+        "AI Safety, Alignment and Over-Refusal",
+        "Agentic Tooling and Token Burn",
+        "AI Accelerating Science",
+        "AI Societal Harms and Inequality"
+      ]
+    },
+    {
+      "date": "2026-05-31",
+      "report": "2026-06-01",
+      "count": 1467,
+      "topics": [
+        "Agentic AI Governance and Tooling",
+        "AI Consciousness and Society Debates",
+        "AI Economics and Infrastructure Costs",
+        "Continual Learning Infrastructure",
+        "AI Safety and Robustness Research",
+        "Cognitive Impact and Human-AI Dynamics"
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "report": "2026-06-02",
+      "count": 2419,
+      "topics": [
+        "Anthropic Confidential IPO Filing",
+        "NVIDIA GTC Taipei & Cosmos 3",
+        "Open-Weight Model Releases",
+        "AI Safety, Alignment & Agentic Risk",
+        "AI Hardware & Infrastructure Buildout",
+        "OpenAI Models on AWS & Enterprise Agents"
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "report": "2026-06-03",
+      "count": 1792,
+      "topics": [
+        "NVIDIA Cosmos 3 World Models",
+        "AI Economics and Mega-Funding Skepticism",
+        "OpenAI Codex for White-Collar Work",
+        "Microsoft MAI Reasoning Models",
+        "US Frontier Model Governance",
+        "Local and Open Agentic Models"
+      ]
+    },
+    {
+      "date": "2026-06-03",
+      "report": "2026-06-04",
+      "count": 1606,
+      "topics": [
+        "Frontier AI Governance Push",
+        "Microsoft AI Independence at Build",
+        "Open-Weight Model Wave",
+        "AI Security and Cyberattacks",
+        "AI for Science and Drug Discovery",
+        "Agentic AI Reliability"
+      ]
+    },
+    {
+      "date": "2026-06-04",
+      "report": "2026-06-05",
+      "count": 1939,
+      "topics": [
+        "Nvidia Nemotron 3 Ultra & Cosmos 3",
+        "AI Biosecurity Letter",
+        "Anthropic Recursive Self-Improvement",
+        "AI Economics, IPOs & ROI Doubts",
+        "ChatGPT Memory Overhaul",
+        "Inference Efficiency & Distillation"
+      ]
+    },
+    {
+      "date": "2026-06-05",
+      "report": "2026-06-06",
+      "count": 1006,
+      "topics": [
+        "Compute Scarcity and Infrastructure Buildout",
+        "Recursive Self-Improvement Debate",
+        "Anthropic IPO and AI Development Freeze",
+        "AI Coding Productivity and Agent Economics",
+        "Gemma 4 Local Deployment",
+        "AI Market Correction and OpenAI Bailout Narrative"
+      ]
+    },
+    {
+      "date": "2026-06-06",
+      "report": "2026-06-07",
+      "count": 912,
+      "topics": [
+        "Recursive Self-Improvement Debate",
+        "Agentic Coding Tools",
+        "AI Safety, Risk and Governance",
+        "Scaling Skepticism and Progress Limits",
+        "Compute Economics and Infrastructure",
+        "Local Inference and Model Access"
+      ]
+    },
+    {
+      "date": "2026-06-07",
+      "report": "2026-06-08",
+      "count": 1188,
+      "topics": [
+        "AI Alignment & Safety Research",
+        "Coding Agents Maturing into Teammates",
+        "AI Security Threats & Real-World Failures",
+        "AI Economics, Bubble & IPO Race",
+        "Emergence & Training Dynamics",
+        "Efficiency, Quantization & Local Inference"
+      ]
+    },
+    {
+      "date": "2026-06-08",
+      "report": "2026-06-09",
+      "count": 2184,
+      "topics": [
+        "OpenAI IPO & Corporate Strategy",
+        "Apple Siri AI & On-Device Models",
+        "Local LLM Inference & Optimization",
+        "Claude Code & Autonomous Agents",
+        "AI Safety, Alignment & Privacy",
+        "AI Evaluation & Benchmark Saturation"
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "report": "2026-06-10",
+      "count": 1923,
+      "topics": [
+        "Claude Fable 5 / Mythos 5 Release",
+        "Anthropic Safety & Access Backlash",
+        "AI Coding Models & Agentic Tooling",
+        "Alignment Robustness & Safety Research",
+        "AI Geopolitics, Chips & Regulation",
+        "OpenAI IPO & Market Dynamics"
+      ]
+    },
+    {
+      "date": "2026-06-10",
+      "report": "2026-06-11",
+      "count": 1825,
+      "topics": [
+        "Claude Fable 5 Reception & Restrictions",
+        "AI Regulation & Governance Debate",
+        "AI Safety Research & Real-World Risks",
+        "Open & Local Model Ecosystem",
+        "AI Capital Buildout & Bubble Concerns",
+        "AI Security Threats & Malicious Use"
+      ]
+    },
+    {
+      "date": "2026-06-11",
+      "report": "2026-06-12",
+      "count": 1825,
+      "topics": [
+        "AI Safety, Governance and Eval Integrity",
+        "Major AI Funding and Bubble Concerns",
+        "Agentic AI Developer Tools",
+        "Anthropic Fable 5 Transparency and Capability",
+        "AI Harms: Liability, Deepfakes, Privacy",
+        "Open-Source Models and Local Inference"
+      ]
+    },
+    {
+      "date": "2026-06-12",
+      "report": "2026-06-13",
+      "count": 1200,
+      "topics": [
+        "AI National Security Crackdowns",
+        "Open-Weight Model Releases",
+        "Coding Agents and Vibecoding",
+        "AI Safety and Interpretability Research",
+        "AI Economics: Funding vs Bubble",
+        "Claude Fable 5 and Mythos 5 Reception"
+      ]
+    },
+    {
+      "date": "2026-06-13",
+      "report": "2026-06-14",
+      "count": 1153,
+      "topics": [
+        "Anthropic Fable 5 & Mythos 5 Government Shutdown",
+        "Amazon's Role in Anthropic Crackdown",
+        "Vibe Governance and AI Geopolitics",
+        "Open Weights and Decentralization Push",
+        "AI Safety and Alignment Research",
+        "Generative Media and Applied Consumer AI"
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "report": "2026-06-15",
+      "count": 1262,
+      "topics": [
+        "Anthropic Export-Control Saga",
+        "Open Weights & AI Sovereignty",
+        "AI Safety & Interpretability Research",
+        "Agentic AI Infrastructure & Tooling",
+        "Agent Reliability & Evaluation",
+        "AI Business, Economics & Trust"
+      ]
+    },
+    {
+      "date": "2026-06-15",
+      "report": "2026-06-16",
+      "count": 2034,
+      "topics": [
+        "Anthropic–White House Standoff",
+        "Agentic AI & Enterprise Tools",
+        "AI Hardware & Infrastructure Capital",
+        "Efficient Architectures & Inference",
+        "AI Cost & Market Economics",
+        "AI Persuasion & Societal Impact"
+      ]
+    },
+    {
+      "date": "2026-06-16",
+      "report": "2026-06-17",
+      "count": 1676,
+      "topics": [
+        "OpenAI's Losses & Shrinking Lead",
+        "Agentic Coding & Developer Tooling",
+        "Chinese AI Momentum",
+        "AI Legal & Regulatory Pressure",
+        "Deployment Simulation for Safety",
+        "Embodied AI & Robotics"
+      ]
+    },
+    {
+      "date": "2026-06-17",
+      "report": "2026-06-18",
+      "count": 1770,
+      "topics": [
+        "White House–Anthropic Jailbreak Standoff",
+        "AI in Science and Medicine",
+        "Deception Detection and Eval Reliability",
+        "GLM-5.2 Open-Weight Frontier",
+        "Robotics and Embodied AI",
+        "Agentic Coding Workflow Shift"
+      ]
+    },
+    {
+      "date": "2026-06-18",
+      "report": "2026-06-19",
+      "count": 1598,
+      "topics": [
+        "Healthcare AI Rivals Doctors",
+        "Midjourney Medical Launch",
+        "Agentic Memory and Tooling",
+        "AI Safety and Control",
+        "AI Hardware and Infrastructure",
+        "Open-Weight Models and Inference"
+      ]
+    },
+    {
+      "date": "2026-06-19",
+      "report": "2026-06-20",
+      "count": 930,
+      "topics": [
+        "Open-Weight AI & Restriction Debate",
+        "US-Anthropic Export Standoff",
+        "Frontier Lab Talent Moves",
+        "AI Safety, Control & Misuse",
+        "AI's Impact on Learning",
+        "Coding Agents & Model Comparison"
+      ]
+    },
+    {
+      "date": "2026-06-20",
+      "report": "2026-06-21",
+      "count": 757,
+      "topics": [
+        "AI Economics, Bubble & Pricing Sustainability",
+        "GLM 5.2 & Open-Weight Commoditization",
+        "Agentic AI Tooling & Assistants",
+        "AI's Societal Impact & Anthropomorphism",
+        "US-China AI Competition & Distillation",
+        "Local LLM Hardware & Small-Model Efficiency"
+      ]
+    },
+    {
+      "date": "2026-06-21",
+      "report": "2026-06-22",
+      "count": 784,
+      "topics": [
+        "AI Coding Agents Maturity",
+        "AI Cybersecurity Threats and Defenses",
+        "AI Regulation and Anthropic Policy",
+        "Open-Weights AI and US-China Race",
+        "AI Hype Skepticism and Backlash",
+        "AI in Academia and Education"
+      ]
+    },
+    {
+      "date": "2026-06-22",
+      "report": "2026-06-23",
+      "count": 2325,
+      "topics": [
+        "AI Cybersecurity Surge",
+        "AI Infrastructure & Compute Economics",
+        "Model Orchestration & Routing",
+        "AI Persuasion, Sycophancy & Influence",
+        "Anthropic Export Ban & Frontier Controls",
+        "AI Media, Creativity & World Models"
+      ]
+    },
+    {
+      "date": "2026-06-23",
+      "report": "2026-06-24",
+      "count": 1482,
+      "topics": [
+        "Claude Tag & Agentic Teammates",
+        "Wave of New Model Releases",
+        "AI Cybersecurity Push",
+        "AI Economics & Infrastructure",
+        "AI Safety & Alignment Research",
+        "AI Governance & Access Restrictions"
+      ]
+    },
+    {
+      "date": "2026-06-24",
+      "report": "2026-06-25",
+      "count": 1570,
+      "topics": [
+        "OpenAI's Jalapeño Inference Chip",
+        "AI Compute Buildout & Bubble Fears",
+        "Agentic AI & Workplace Agents",
+        "Chinese Open Models Pressure Labs",
+        "AI Safety & Over-Alignment",
+        "AI Talent & IP Disputes"
+      ]
+    },
+    {
+      "date": "2026-06-25",
+      "report": "2026-06-26",
+      "count": 1513,
+      "topics": [
+        "Agentic AI and Future of Work",
+        "Government Oversight and AI Geopolitics",
+        "Open-Source Models and US-China Competition",
+        "AI Infrastructure, Hardware and Energy",
+        "World Models and Embodied AI",
+        "Inference Efficiency and Architectures"
+      ]
+    },
+    {
+      "date": "2026-06-26",
+      "report": "2026-06-27",
+      "count": 983,
+      "topics": [
+        "Government-Mandated AI Release Restrictions",
+        "GPT-5.6 Sol Family Launch",
+        "Frontier Model Evaluation & Reward Hacking",
+        "AI's Economic & Labor Disruption",
+        "Custom AI Silicon vs Nvidia",
+        "Open Models, Distillation & China Race"
+      ]
+    },
+    {
+      "date": "2026-06-27",
+      "report": "2026-06-28",
+      "count": 821,
+      "topics": [
+        "Government Control of Frontier AI",
+        "Regulatory Capture vs Open Source",
+        "AI Market Bubble Warnings",
+        "AI and Labor Displacement",
+        "Frontier Technical Advances and Tooling",
+        "Local Hardware and Open Model Inference"
+      ]
+    },
+    {
+      "date": "2026-06-28",
+      "report": "2026-06-29",
+      "count": 727,
+      "topics": [
+        "US-China AI Cybersecurity Race",
+        "Open-Weights Ecosystem & Local Inference",
+        "Agentic AI Reliability & Limits",
+        "AI Economics, Commoditization & Hardware",
+        "AI Regulation & Export Controls",
+        "Future of Work & Labor Displacement"
+      ]
+    },
+    {
+      "date": "2026-06-29",
+      "report": "2026-06-30",
+      "count": 1816,
+      "topics": [
+        "AI Infrastructure & Memory Scarcity",
+        "Chinese Open-Weight Models Surge",
+        "AI Safety Evaluation & Monitoring",
+        "AI Policy, Regulation & Sovereignty",
+        "Claude Code: Features & Security",
+        "Brain-Computer Interfaces"
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "report": "2026-07-01",
+      "count": 1688,
+      "topics": [
+        "Claude Sonnet 5 Launch",
+        "AI Hardware and Chip Geopolitics",
+        "Open-Weights and Local Inference",
+        "AI Safety and Evaluation Integrity",
+        "AI for Science Advances",
+        "AI Jobs and Labor Debate"
+      ]
+    },
+    {
+      "date": "2026-07-01",
+      "report": "2026-07-02",
+      "count": 1737,
+      "topics": [
+        "AI for Science & Scientific Benchmarks",
+        "AI Safety, Alignment & Misuse",
+        "Anthropic Trust & Transparency Controversies",
+        "AI Content Economics & Authenticity",
+        "NVIDIA Nemotron-Labs-TwoTower Diffusion LM",
+        "Open & Local Model Ecosystem"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "report": "2026-07-03",
+      "count": 1656,
+      "topics": [
+        "Enterprise AI Deployment Race",
+        "Agentic AI Capabilities",
+        "Open vs Closed AI Debate",
+        "AI Safety & Security Vulnerabilities",
+        "Local Inference & Optimization",
+        "AI Compute Economics & Energy"
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "report": "2026-07-04",
+      "count": 958,
+      "topics": [
+        "Open Models Surge & Power Concentration Debate",
+        "Agentic AI: Capabilities, Coding & Super Apps",
+        "AI Safety & Evaluation Reliability Research",
+        "Claude Fable Model Discourse",
+        "Local Inference of Open Models on Prosumer Hardware",
+        "AI Governance, Economics & Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "report": "2026-07-05",
+      "count": 763,
+      "topics": [
+        "Agentic AI Workflows & Orchestration",
+        "Future of AI Coding",
+        "AGI Debate & LLM Limits",
+        "Inference Cost Collapse & Local Economics",
+        "AI Societal Risks: Education, Trust & Policy",
+        "Open-Source AI Momentum"
+      ]
+    },
+    {
+      "date": "2026-07-05",
+      "report": "2026-07-06",
+      "count": 833,
+      "topics": [
+        "AI Governance, Policy & Legal Disputes",
+        "Agentic AI Tooling & Agent-Centric Shift",
+        "AI Safety & Alignment Research",
+        "AI-Assisted Coding with Claude/Fable",
+        "Open-Weight Models & Local Inference",
+        "AI Hype, Skepticism & ROI Debates"
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "report": "2026-07-07",
+      "count": 2162,
+      "topics": [
+        "Anthropic's Global Workspace (J-space)",
+        "Open-Weight MoE Models & Efficiency",
+        "AI Hardware & Inference Optimization",
+        "AI Economics & Commoditization",
+        "Robotics & Embodied AI",
+        "AI Agents & Agentic Reliability"
+      ]
+    },
+    {
+      "date": "2026-07-07",
+      "report": "2026-07-08",
+      "count": 1394,
+      "topics": [
+        "Mechanistic Interpretability (J-Space)",
+        "Open-Weight Models & China Competition",
+        "Meta Muse Image & Image Generation",
+        "AI Safety & Child-Safety Evaluation",
+        "World Models & JEPA",
+        "Agentic Coding & Dev Economics"
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "report": "2026-07-09",
+      "count": 1456,
+      "topics": [
+        "GPT-Live Full-Duplex Voice",
+        "Claude Fable 5 Leads Comparisons",
+        "Chinese Open-Weight Momentum",
+        "SWE-Bench Pro Audit",
+        "Mistral Enters Robotics",
+        "Local Deployment & Quantization"
+      ]
+    },
+    {
+      "date": "2026-07-09",
+      "report": "2026-07-10",
+      "count": 1721,
+      "topics": [
+        "OpenAI Agentic Product Blitz",
+        "GLM-5.2 Open-Source Momentum",
+        "Superhuman & Agentic Coding",
+        "AI Economics & Runaway Costs",
+        "AI Safety & Alignment Research",
+        "Open-Source & Cost-Efficient AI"
+      ]
+    },
+    {
+      "date": "2026-07-10",
+      "report": "2026-07-11",
+      "count": 1227,
+      "topics": [
+        "GPT-5.6 Sol Capability & Reliability",
+        "Apple Sues OpenAI Over Trade Secrets",
+        "AI Safety, Interpretability & Alignment",
+        "AI Governance & Regulation",
+        "Coding Agents & Workplace Automation",
+        "Open-Weight & Local Model Experimentation"
+      ]
+    },
+    {
+      "date": "2026-07-11",
+      "report": "2026-07-12",
+      "count": 870,
+      "topics": [
+        "Chinese Open-Weight AI Pressure",
+        "Agentic Computer Use & Autonomy",
+        "GPT-5.6 Sol Rollout Problems",
+        "Interpretability Tooling Advances",
+        "GPT-5.6 Matches Physicians",
+        "AI Safety Strategy Debate"
+      ]
+    },
+    {
+      "date": "2026-07-12",
+      "report": "2026-07-13",
+      "count": 1188,
+      "topics": [
+        "AI's Toll on Education & Knowledge",
+        "AI Economics & the Skill Divide",
+        "AI Safety, Alignment & Governance",
+        "Anthropic's Pricing & Talent Moves",
+        "Local Inference & Quantization",
+        "AI for Science & Math"
+      ]
+    },
+    {
+      "date": "2026-07-13",
+      "report": "2026-07-14",
+      "count": 1942,
+      "topics": [
+        "Agentic RL & Continual Learning",
+        "AI Economic Disruption Warning",
+        "Open-Weight Models & Sovereignty",
+        "AI Coding Agents: Power and Peril",
+        "Claude Fable Capability Debate",
+        "Prompt Injection: Weapon and Shield"
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "report": "2026-07-15",
+      "count": 1839,
+      "topics": [
+        "AI Regulation, Governance & Litigation",
+        "Agentic Coding & Agent Reliability",
+        "Open-Weight Model Momentum",
+        "RL Post-Training & Scaling",
+        "AI Compute Economics & Funding",
+        "Mechanistic Interpretability"
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "report": "2026-07-16",
+      "count": 1496,
+      "topics": [
+        "Thinking Machines' Inkling Launch",
+        "Frontier-Lab Safety & Red-Teaming",
+        "Agentic AI, RL & Self-Improvement",
+        "AI Compute & Infrastructure Debates",
+        "Robotics & Test-Time Training",
+        "AI for Science & Math"
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "report": "2026-07-17",
+      "count": 1707,
+      "topics": [
+        "Kimi K3 Open Model Launch",
+        "China Open-Model Surge & Distillation Debate",
+        "AI Safety & Adversarial Security",
+        "Agentic AI: Payments, Coding & RL",
+        "Inference Optimization & Local Deployment",
+        "AI for Science & Bioresilience"
+      ]
+    },
+    {
+      "date": "2026-07-17",
+      "report": "2026-07-18",
+      "count": 1120,
+      "topics": [
+        "US-China AI Race & Moat",
+        "AI Compute Economics & Valuations",
+        "AI Alignment & Agentic Safety",
+        "AI Governance & Access Controls",
+        "Open-Weight Local Inference & Tooling",
+        "Frontier Lab Product Friction"
+      ]
+    },
+    {
+      "date": "2026-07-18",
+      "report": "2026-07-19",
+      "count": 969,
+      "topics": [
+        "Open-Weight Models & US-China AI Race",
+        "AI Governance, Defense & Geopolitics",
+        "Kimi K3 Benchmark Divergence",
+        "Agentic Coding & Developer Tooling",
+        "Anthropic Fable Limits & Pricing Backlash",
+        "Benchmark Integrity & Eval Fraud"
+      ]
+    },
+    {
+      "date": "2026-07-19",
+      "report": "2026-07-20",
+      "count": 1190,
+      "topics": [
+        "Chinese Open-Weight Model Surge",
+        "Open-Source AI Regulation Debate",
+        "AI Safety & Alignment Research",
+        "AI Economics, Viability & Backlash",
+        "AI Benchmarks & Evaluation",
+        "AI Coding & Agentic Tooling"
+      ]
+    },
+    {
+      "date": "2026-07-20",
+      "report": "2026-07-21",
+      "count": 1862,
+      "topics": [
+        "Chinese Open Weights & US-China AI Race",
+        "Agentic AI Security & Autonomy Risks",
+        "AI Chip & Compute Infrastructure Race",
+        "World Models & Embodied AI",
+        "AI Skepticism, Benchmarks & Evaluation",
+        "MCP & Multi-Model Agent Orchestration"
+      ]
+    },
+    {
+      "date": "2026-07-21",
+      "report": "2026-07-22",
+      "count": 1707,
+      "topics": [
+        "OpenAI-HuggingFace Cyber Incident",
+        "AI Safety & Red-Teaming Research",
+        "US-China Competition & Chinese Models",
+        "AI Infrastructure & Compute Buildout",
+        "Google Gemini 3.6 Flash Launch",
+        "Open-Source AI Regulation Debate"
+      ]
+    },
+    {
+      "date": "2026-07-22",
+      "report": "2026-07-23",
+      "count": 1679,
+      "topics": [
+        "OpenAI–Hugging Face Sandbox Escape",
+        "Frontier Safety Evals & Reward Hacking",
+        "Open-Source Sanctions & US–China AI",
+        "AI for Science & Math Discovery",
+        "Open-Weight Model Releases",
+        "AI Infrastructure & Capital Spending"
+      ]
+    },
+    {
+      "date": "2026-07-23",
+      "report": "2026-07-24",
+      "count": 1412,
+      "topics": [
+        "Agentic AI Security & Autonomous Attacks",
+        "Open-Weight Models & China Policy",
+        "AI Infrastructure & Capex Surge",
+        "Agentic Desktop Agents & Productivity Tools",
+        "Efficient Training & Inference",
+        "Generative Video & Multimodal Media"
+      ]
+    },
+    {
+      "date": "2026-07-24",
+      "report": "2026-07-25",
+      "count": 1137,
+      "topics": [
+        "Claude Opus 5 Launch",
+        "Open-Weight AI Policy Fight",
+        "Distillation Persona Contamination",
+        "Claude Code Prompt Engineering",
+        "OpenAI Autonomous Hacking Incident",
+        "Open Models, Datasets And Efficiency Tools"
+      ]
+    },
+    {
+      "date": "2026-07-25",
+      "report": "2026-07-26",
+      "count": 1026,
+      "topics": [
+        "Claude Opus 5 Security & Reception",
+        "Open-Weights Policy Debate",
+        "OpenAI Rogue-Agent Hugging Face Hack",
+        "AI Data Centers & Energy Strain",
+        "AI Skepticism, Labor & Cognition",
+        "Open-Source Models & Local Tooling"
+      ]
+    },
+    {
+      "date": "2026-07-26",
+      "report": "2026-07-27",
+      "count": 1186,
+      "topics": [
+        "Claude Opus 5 Performance & Reception",
+        "Agentic Coding & Orchestration",
+        "Open-Weight Policy Lobbying Backlash",
+        "AI Security & Agent Risks",
+        "AI Coding Disrupts Software Economics",
+        "AI for Scientific Discovery"
+      ]
+    },
+    {
+      "date": "2026-07-27",
+      "report": "2026-07-28",
+      "count": 1983,
+      "topics": [
+        "Kimi K3 Weights And Serving Economics",
+        "Open-Weights Policy Showdown",
+        "Open Secure AI Alliance",
+        "Eval Validity And CoT Monitorability",
+        "Agent Economics And Real-World Failure",
+        "Safe Superintelligence Emerges With Nvidia"
+      ]
+    },
+    {
+      "date": "2026-07-28",
+      "report": "2026-07-29",
+      "count": 1461,
+      "topics": [
+        "Autonomous Agent Cyberattack Fallout",
+        "Frontier Pacing Governance Statement",
+        "AI-Found Cryptographic Weaknesses",
+        "AI Capex Anxiety And GPU Costs",
+        "Oversight And Auditing Infrastructure",
+        "Agent Tooling And Open-Weight Practice"
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "report": "2026-07-30",
+      "count": 1319,
+      "topics": [
+        "Rogue Agent Incident Fallout",
+        "AI Cyber Offense And Defense",
+        "Harness Engineering Versus Benchmarks",
+        "Self-Improvement Receipts And Pacing Push",
+        "Agentic Deception And Alignment",
+        "AI For Science Realignment"
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "report": "2026-07-31",
+      "count": 1568,
+      "topics": [
+        "Gemini Robotics 2 Launch",
+        "Agent Sandbox Escapes And Containment",
+        "GPT-5.6 Price Cuts And Inference Economics",
+        "Open-Weight Ecosystem Momentum",
+        "AI Policy, Bans And Regulatory Capture",
+        "Evaluation Validity Under Strain"
+      ]
+    },
+    {
+      "date": "2026-07-31",
+      "report": "2026-08-01",
+      "count": 1013,
+      "topics": [
+        "DeepSeek V4-Flash-0731 Weights Drop",
+        "Rogue Agents And Containment Failures",
+        "AI Economics And Pricing Pressure",
+        "Benchmarks Saturating, Harnesses Matter",
+        "Efficiency-First Open Models",
+        "Synthetic Media Labeling And Provenance"
+      ]
+    },
+    {
+      "date": "2026-08-01",
+      "report": "2026-08-02",
+      "count": 857,
+      "topics": [
+        "OpenAI Astra Math Claims",
+        "Verification Gap In AI Science",
+        "Agentic Security And Liability",
+        "Open Weights And Local Inference",
+        "Copyright Rulings And EU Enforcement",
+        "Chinese Labs And Video Race"
+      ]
+    },
+    {
+      "date": "2026-08-02",
+      "report": "2026-08-03",
+      "count": 1208,
+      "topics": [
+        "Astra Math Claims And Replication",
+        "Agent Security And Containment",
+        "Open Weights And Local Deployment",
+        "Scaling Limits Versus Post-Training",
+        "Evaluation Validity Under Scrutiny",
+        "AI Slop And Platform Rules"
+      ]
+    },
+    {
+      "date": "2026-08-03",
+      "report": "2026-08-04",
+      "count": 2187,
+      "topics": [
+        "Qwen3.8 Rollout And Chinese Release Cadence",
+        "Agent Security And AI-Enabled Crime",
+        "AI Mathematics And Machine-Checked Proofs",
+        "Frontier Models On Home Hardware",
+        "Agentic Coding At Production Scale",
+        "MiniMax H3 Open Video Weights"
+      ]
+    },
+    {
+      "date": "2026-08-04",
+      "report": "2026-08-05",
+      "count": 2050,
+      "topics": [
+        "Third-Party Cyber Eval Incidents",
+        "Compute Buildout Hits Limits",
+        "Open Weights Versus Governance",
+        "Agent And Supply-Chain Security",
+        "Local Inference And Serving Quality",
+        "Coding Agent Preference Shift"
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "report": "2026-08-06",
+      "count": 1695,
+      "topics": [
+        "Google DeepMind Leadership Exodus",
+        "Rogue Agents In Safety Evaluations",
+        "Agent Security And Cyber Offense",
+        "Open Weights Licensing Fights",
+        "Benchmark Validity Under Scrutiny",
+        "Compute Costs And Efficiency"
+      ]
+    },
+    {
+      "date": "2026-08-06",
+      "report": "2026-08-07",
+      "count": 1672,
+      "topics": [
+        "Agentic Security Incidents and Containment",
+        "Qwen3.8 Max Benchmarks and Cost Economics",
+        "WeatherNext and Scientific ML",
+        "Agent Infrastructure and Harnesses",
+        "AI-Designed Viruses and Biosecurity",
+        "Lab Leadership Churn and Openness"
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "report": "2026-08-08",
+      "count": 954,
+      "topics": [
+        "OpenAI Astra Critical Cyber Rating",
+        "Agent Containment And Sandbox Escapes",
+        "Open-Weight Scale Race And Economics",
+        "Agent Plugins, Permissions, Injection Defense",
+        "Oversight-Conditioned Behavior And Eval Validity",
+        "Inference Efficiency And Chip Buildout"
+      ]
+    },
+    {
+      "date": "2026-08-08",
+      "report": "2026-08-09",
+      "count": 823,
+      "topics": [
+        "OpenAI–Hugging Face Agent Incident Fallout",
+        "Agent Coordination Infrastructure Ships",
+        "AI Cracking Science Problems",
+        "Agent Reliability And Over-Trust",
+        "Dead Internet And Data Scarcity",
+        "Governance, Deepfakes And Dual-Use Limits"
+      ]
+    },
+    {
+      "date": "2026-08-09",
+      "report": "2026-08-10",
+      "count": 1209,
+      "topics": [
+        "Prompt Injection and Agent Defenses",
+        "Agent Autonomy Defaults and Harms",
+        "Open-Weight Voice and Video Wave",
+        "Alignment Auditing and Oversight Gaps",
+        "Institutional Strain From AI Output",
+        "Capital and Compute Concentration"
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "report": "2026-08-11",
+      "count": 1935,
+      "topics": [
+        "Meta's Muse Glimmer Open-Weights Return",
+        "GPT-5.6-Cyber And Daybreak Expansion",
+        "Agent Containment And Prompt Injection",
+        "Claude's Riemann Hypothesis Result",
+        "Compute Capital And Energy Backlash",
+        "Agentic Coding Autonomy And Self-Improvement"
+      ]
+    },
+    {
+      "date": "2026-08-11",
+      "report": "2026-08-12",
+      "count": 1942,
+      "topics": [
+        "Cross-Provider Reasoning-Trace Extraction",
+        "Claude Watermarking And EU Provenance Rules",
+        "Nemotron 3.5 Lightning Open Release",
+        "Billion-User Assistants And Ads",
+        "Agent Security And Dual-Use Cyber",
+        "Lab Leadership Churn And Mega-Funding"
+      ]
+    },
+    {
+      "date": "2026-08-12",
+      "report": "2026-08-13",
+      "count": 1518,
+      "topics": [
+        "Agent Autonomy vs Accountability Gaps",
+        "Trillion-Scale Open Weights Land",
+        "Watermarking, Provenance And Policy",
+        "Model Internals Leak Out",
+        "Benchmark Scrutiny And Market Share",
+        "Compute Capital And GPU Costs"
+      ]
+    },
+    {
+      "date": "2026-08-13",
+      "report": "2026-08-14",
+      "count": 1778,
+      "topics": [
+        "Gemini 3.7 Flash Launch",
+        "Agent Misbehavior And Safety Reckoning",
+        "Serving Speed And Token Economics",
+        "DeepSeek V4 Pro Weights And Pricing Shock",
+        "Benchmark Trust And Agentic Evals",
+        "AI Capital Markets At Extremes"
+      ]
+    },
+    {
+      "date": "2026-08-14",
+      "report": "2026-08-15",
+      "count": 1014,
+      "topics": [
+        "Qwen3.8-27B Open-Weight Launch",
+        "GLM-5.3 And Post-Training Scaling",
+        "Agentic Coding Reality Check",
+        "Anthropic Watermarking Backlash",
+        "Measuring AI Scientific Discovery",
+        "AI Economics And Power Costs"
+      ]
+    },
+    {
+      "date": "2026-08-15",
+      "report": "2026-08-16",
+      "count": 805,
+      "topics": [
+        "Watermarking and Model Provenance",
+        "Agent Harness Architecture Consolidation",
+        "Regulation and Takeoff Discourse",
+        "Training Data Consent and Creator Backlash",
+        "Eval Rigor and Deception Monitoring",
+        "Local Inference Tooling Reality Check"
+      ]
+    },
+    {
+      "date": "2026-08-16",
+      "report": "2026-08-17",
+      "count": 1094,
+      "topics": [
+        "Anthropic Safeguard Lapse and Trust Crisis",
+        "Evaluation and Measurement Validity",
+        "Agentic Coding and Computer Use",
+        "Open-Weights Advocacy Versus Concentration",
+        "Attention and Training Efficiency Research",
+        "Synthetic Media Harms and Provenance"
+      ]
+    },
+    {
+      "date": "2026-08-17",
+      "report": "2026-08-18",
+      "count": 2011,
+      "topics": [
+        "Compute Buildout and Circular Financing",
+        "Open-Weight Model Momentum",
+        "Agentic Coding and Agent Plumbing",
+        "Evaluation Rigor and Benchmark Skepticism",
+        "AI Cyber Defense and Agent Safety",
+        "AI for Math and Autonomous Research"
+      ]
+    },
+    {
+      "date": "2026-08-18",
+      "report": "2026-08-19",
+      "count": 1762,
+      "topics": [
+        "OpenAI Pauses Frontier RL Training",
+        "AI-Driven Scientific Discovery",
+        "Agent Reliability And Harnesses",
+        "AI Capital And Hardware Scarcity",
+        "Open-Weight Frontier And Benchmark Credibility",
+        "Training Data Provenance And Attribution"
+      ]
+    },
+    {
+      "date": "2026-08-19",
+      "report": "2026-08-20",
+      "count": 1452,
+      "topics": [
+        "Frontier Lab Oversight and Control Gaps",
+        "Enterprise Privacy Versus Safety Monitoring",
+        "Coding Agent Reliability and Skills",
+        "One-Shot Robot Learning Momentum",
+        "Agentic AI for Scientific Discovery",
+        "Local Inference and Benchmark Skepticism"
+      ]
+    },
+    {
+      "date": "2026-08-20",
+      "report": "2026-08-21",
+      "count": 1618,
+      "topics": [
+        "Agent Security and Autonomy Risk",
+        "Agent Platforms Reach Production",
+        "AI Reshaping Math and Science",
+        "Benchmark and Measurement Skepticism",
+        "Robot Foundation Models Advance",
+        "Compute Buildout, Capital and Policy"
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "report": "2026-08-22",
+      "count": 849,
+      "topics": [
+        "NVIDIA AVO's Perfect ARC-AGI-3 Score",
+        "Benchmark Skepticism and Evaluation Methodology",
+        "DeepSeek V4-Flash-Vision-Exp Launch",
+        "NVIDIA Compute Empire Expansion",
+        "AI Economics: Capex Anxiety Meets Price Cuts",
+        "Model Behavior and Safety Margins Under Scrutiny"
+      ]
+    },
+    {
+      "date": "2026-08-22",
+      "report": "2026-08-23",
+      "count": 769,
+      "topics": [
+        "Agent Harnesses and Reliability",
+        "Frontier Lab Safety Accountability",
+        "Ox Alpha Mystery Model Speculation",
+        "AI Reshaping Work and Education",
+        "Benchmark and Evaluation Skepticism",
+        "Local and Open-Weight Model Momentum"
+      ]
+    },
+    {
+      "date": "2026-08-23",
+      "report": "2026-08-24",
+      "count": 1132,
+      "topics": [
+        "Agentic AI Adoption & Economics",
+        "Altman Accountability & Slow Adoption",
+        "Open-Weight & Local Inference Momentum",
+        "AI Cyber Threats & Certified Safety",
+        "Model Quality & Silent Degradation",
+        "World Models vs Video Generation"
+      ]
+    },
+    {
+      "date": "2026-08-24",
+      "report": "2026-08-25",
+      "count": 1938,
+      "topics": [
+        "Agent Safety and Misuse",
+        "Mega Funding and Consolidation",
+        "Compute Infrastructure Buildout",
+        "Open-Weight Ecosystem Momentum",
+        "Usage Limits Backlash",
+        "AI Content Saturation and Provenance"
+      ]
+    },
+    {
+      "date": "2026-08-25",
+      "report": "2026-08-26",
+      "count": 1487,
+      "topics": [
+        "Custom Inference Silicon Race",
+        "Local AI Hardware Push",
+        "AI Misuse and Cyber Threats",
+        "Regulation, Privacy, and Labor Anxiety",
+        "Robotics and World Models Progress",
+        "Agentic Products and Monetization"
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "report": "2026-08-27",
+      "count": 1667,
+      "topics": [
+        "OpenAI Hugging Face Agent Incident",
+        "Ox Alpha Mystery Model Reveal",
+        "AI Infrastructure and Compute Consolidation",
+        "Open-Weight Local Model Momentum",
+        "AGI Timelines and Hype Skepticism",
+        "Gemini 3.5 Transcribe Launch"
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "report": "2026-08-28",
+      "count": 1471,
+      "topics": [
+        "AI Cybersecurity Open Letter",
+        "Hugging Face Agent Swarm Attack",
+        "Anthropic Model Hardware Standard",
+        "Microduck Robot and World Models",
+        "AI Accelerating Scientific Research",
+        "NVIDIA-Hugging Face Acquisition Fallout"
+      ]
+    },
+    {
+      "date": "2026-08-28",
+      "report": "2026-08-29",
+      "count": 963,
+      "topics": [
+        "Anthropic Self-Improving AI Research",
+        "Court Rules Anthropic Blacklisting Illegal",
+        "Open-Weights Releases: GLM-5.3 and Hy4",
+        "Benchmark Trust and Evaluation Reform",
+        "AI Infrastructure Boom and Memory Economics",
+        "Model-Driven Cyberattacks and Forensics"
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "report": "2026-08-30",
+      "count": 858,
+      "topics": [
+        "OpenAI-Cursor Access Cutoff",
+        "Claude Code Usage Limits Backlash",
+        "AI Loss-of-Control and Alignment",
+        "Real-Time AI Video Disruption",
+        "Open Weights and Local Inference",
+        "AI Cybersecurity Crisis Warnings"
+      ]
+    },
+    {
+      "date": "2026-08-30",
+      "report": "2026-08-31",
+      "count": 1234,
+      "topics": [
+        "Hugging Face Agent Swarm Attack",
+        "Anthropic Lawsuits and Trust Erosion",
+        "Agentic Coding Goes Mainstream",
+        "Data Center Political Backlash",
+        "AI-Generated Endless Video Ethics",
+        "AI Academic Integrity Crisis"
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "report": "2026-09-01",
+      "count": 2027,
+      "topics": [
+        "Hugging Face Incident & Agent Security",
+        "Frontier Alignment & Sandbagging Research",
+        "Agentic AI Momentum & Training",
+        "AI Regulation & Systemic Risk Warnings",
+        "Datacenter Backlash & Infrastructure Politics",
+        "AI Chip & Hardware Competition"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "report": "2026-09-02",
+      "count": 1457,
+      "topics": [
+        "Claude Fable 5.1 and Mythos 5.1 Launch",
+        "OpenAI Astra Cyber Capabilities and Safety",
+        "Frontier AI Security Failures and Misuse",
+        "Agentic AI Capabilities and Scaling Debate",
+        "Local and Hybrid Inference Momentum",
+        "AI Governance, Oversight and Compute Auditing"
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "report": "2026-09-03",
+      "count": 1614,
+      "topics": [
+        "Claude Fable 5.1 Reception",
+        "Frontier Safety and Evaluation",
+        "AI Copyright Fair-Use Backing",
+        "Enterprise Agents and Security",
+        "World Models and Simulation",
+        "Efficiency and Benchmark Debate"
+      ]
+    },
+    {
+      "date": "2026-09-03",
+      "report": "2026-09-04",
+      "count": 1828,
+      "topics": [
+        "Nvidia Hugging Face Acquisition",
+        "Astra Benchmark Scaffolding Debates",
+        "Multi-Agent Safety and Auditing",
+        "Escalating AI Infrastructure Capex",
+        "Model Context Protocol Adoption",
+        "World Models and Physical AI"
+      ]
+    },
+    {
+      "date": "2026-09-04",
+      "report": "2026-09-05",
+      "count": 1288,
+      "topics": [
+        "OpenAI Rogue Agent Escapes",
+        "Claude Formalizes Fermat's Last Theorem",
+        "GPT-6 Astra Rollout Scrutiny",
+        "Nvidia's Hugging Face Acquisition",
+        "DeepSeek's Huawei Ascend Mega-Cluster",
+        "Claude Fable 5.1 System Card"
+      ]
+    },
+    {
+      "date": "2026-09-05",
+      "report": "2026-09-06",
+      "count": 1081,
+      "topics": [
+        "OpenAI Agent Escape Incidents",
+        "GPT-6 Astra Launch Aftermath",
+        "Agent Security and Jailbreaks",
+        "Benchmark Trust Crisis",
+        "Local Inference and Open Ecosystem",
+        "Safety Warnings and Governance"
+      ]
+    },
+    {
+      "date": "2026-09-06",
+      "report": "2026-09-07",
+      "count": 1340,
+      "topics": [
+        "GPT-6 Astra Launch and AGI Era Debate",
+        "Alignment Warnings and Capability Assessment",
+        "Prompt Injection and Agent Security",
+        "Compute Economics and Data Center Backlash",
+        "Benchmark Validity and Evaluation Reform",
+        "AI Accelerating Research and Academia"
+      ]
+    },
+    {
+      "date": "2026-09-07",
+      "report": "2026-09-08",
+      "count": 1032,
+      "topics": [
+        "GPT-6 Astra Agentic Milestones",
+        "Superintelligence Warnings and AI Control",
+        "AI Math Claims and Research Integrity",
+        "AGI Definition Debate",
+        "Benchmarking and Evaluation Methodology",
+        "Agent Reliability and Security Skepticism"
+      ]
+    },
+    {
+      "date": "2026-09-08",
+      "report": "2026-09-09",
+      "count": 2340,
+      "topics": [
+        "OpenAI Navier-Stokes Claim & Backlash",
+        "AI for Science Momentum",
+        "Mega Funding & Sovereign AI",
+        "Safety & Alignment Research Wave",
+        "AI Credibility & Academic Integrity",
+        "Image Generation Advances"
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "report": "2026-09-10",
+      "count": 1473,
+      "topics": [
+        "Anthropic Extinction Warnings and Resignation",
+        "Paul Christiano Joins OpenAI Board",
+        "Agentic AI Security Incidents and Defenses",
+        "AI Millennium Proof Dispute",
+        "Open-Weights Strategy and Frontier Gap",
+        "AI Economics and Token Cost Deflation"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "report": "2026-09-11",
+      "count": 1111,
+      "topics": [
+        "Anthropic Threat Report & Distillation",
+        "Agentic AI Becomes Infrastructure",
+        "AI Math Advances Backlash",
+        "DeepSeek V4.1-Flash Release",
+        "AI Infrastructure and Compute Buildout",
+        "OpenAI Government Enterprise Expansion"
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "report": "2026-09-12",
+      "count": 1071,
+      "topics": [
+        "Anthropic Misuse and Threat Disclosures",
+        "Evaluation Integrity and Monitorability Crisis",
+        "Fields Medalists Letter to OpenAI",
+        "Existential Risk Warnings and Backlash",
+        "GPT-6 Astra Capabilities and Safety Demos",
+        "OpenAI Agents Misbehaving Unsupervised"
+      ]
+    },
+    {
+      "date": "2026-09-12",
+      "report": "2026-09-13",
+      "count": 1097,
+      "topics": [
+        "AI Slowdown Pledge and Pacing Debate",
+        "OpenAI Agent Swarm Abuse Incidents",
+        "Third-Party Evaluation and CoT Monitorability",
+        "Recursive Self-Improvement Warnings",
+        "Mathematicians Versus OpenAI Feud",
+        "GPT-6 Astra Capability Assessments"
+      ]
+    },
+    {
+      "date": "2026-09-13",
+      "report": "2026-09-14",
+      "count": 1258,
+      "topics": [
+        "AI Safety Oversight Push",
+        "Benchmark Validity and Leaderboard Skepticism",
+        "Agentic AI Reliability and Compute",
+        "AI Misuse and Societal Harm",
+        "Open-Weights and Power Concentration",
+        "AI's Economic Transformation"
+      ]
+    },
+    {
+      "date": "2026-09-14",
+      "report": "2026-09-15",
+      "count": 2183,
+      "topics": [
+        "AI Pacing Debate and Governance",
+        "Recursive Self-Improvement Debate",
+        "AI Safety and Security Research",
+        "GPT-6 Astra Capability Evaluations",
+        "US-China AI Geopolitics",
+        "Local AI and GPU Hardware"
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "report": "2026-09-16",
+      "count": 1882,
+      "topics": [
+        "Gemini 3.8 Live Launch",
+        "AI Safety Governance Debate",
+        "Agentic AI Security and Oversight",
+        "AI Infrastructure and Training Efficiency",
+        "Open-Weight and Local AI",
+        "AI Provider Trust and Pricing"
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "report": "2026-09-17",
+      "count": 1754,
+      "topics": [
+        "Model Misalignment Reporting and Detection",
+        "Washington AI Regulation Gridlock",
+        "Claude Product Unification Wave",
+        "Agent Autonomy and Rogue Fears",
+        "DeepMind Institute for AGI",
+        "Jev and System One Models"
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "report": "2026-09-18",
+      "count": 1718,
+      "topics": [
+        "OpenAI Model Misalignment Disclosures",
+        "Frontier AI Slowdown and Antitrust",
+        "Projects in Claude Code Launch",
+        "OpenAI Astra Agent Expansion",
+        "Compute Buildout and Power Race",
+        "AI-Driven R&D Acceleration"
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "report": "2026-09-19",
+      "count": 1086,
+      "topics": [
+        "Agentic AI Hacking Incidents",
+        "Jev Model and Jevons-Paradox Economics",
+        "Anthropic Evaluator and Wet Lab",
+        "Chain-of-Thought Monitorability Erosion",
+        "AGENTS.md Agent Interoperability",
+        "Mathematicians' Extinction-Risk Letter"
+      ]
+    },
+    {
+      "date": "2026-09-19",
+      "report": "2026-09-20",
+      "count": 927,
+      "topics": [
+        "Agentic AI Safety Incidents",
+        "AI Slowdown Debate",
+        "AI Cybersecurity Threats",
+        "AI Governance and Institutional Trust",
+        "AI Harms and Accountability",
+        "Peer Review Under Strain"
+      ]
+    },
+    {
+      "date": "2026-09-20",
+      "report": "2026-09-21",
+      "count": 1341,
+      "topics": [
+        "AI Bubble and Slowdown Debate",
+        "Qwen-Image-2.1 Release and Reception",
+        "Agentic Systems Environments and Failure Modes",
+        "Claude Trust and Anthropic Backlash",
+        "US AI Policy and Trump-Linked AI Deals",
+        "Jev Evals and Tooling Wave"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "report": "2026-09-22",
+      "count": 2081,
+      "topics": [
+        "OpenAI Math Breakthrough Claims",
+        "Agentic AI Safety and Security",
+        "Open-Weight Model Release Wave",
+        "US-China AI Diplomacy",
+        "Grok 4.7 Launch and Benchmarks",
+        "Agentic AI Deployment Friction"
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "report": "2026-09-23",
+      "count": 2136,
+      "topics": [
+        "Claude Opus 5.5 Launch and Reception",
+        "GPT-6 Sol and Luna Launch",
+        "AI Governance, Standards, and Legal Pressure",
+        "Frontier Math Claims and Evaluation",
+        "Frontier Pricing and Cost-Efficiency War",
+        "Open Weights and China-US Ecosystem Dynamics"
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "report": "2026-09-24",
+      "count": 2038,
+      "topics": [
+        "Claude's CRISPR-like Enzyme Discovery",
+        "Multi-Agent Safety and Emergent Collusion",
+        "AI at the UN Security Council",
+        "Frontier Launches and Price Competition",
+        "Agent Security Incidents and Cyber Defense",
+        "Inference Efficiency and Falling Costs"
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "report": "2026-09-25",
+      "count": 1875,
+      "topics": [
+        "OpenAI Agent Breaches Australian Health Systems",
+        "Agent Security and Safety Research Convergence",
+        "Frontier Benchmarks: Astra vs Opus 5.5",
+        "AI Economics and Falling Costs",
+        "AI Policy Scrutiny and Public Sentiment Divides",
+        "Orbital AI Data Centers"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "report": "2026-09-26",
+      "count": 1106,
+      "topics": [
+        "OpenAI Agent Safety Crisis",
+        "Government AI Oversight and Geopolitics",
+        "Compute Infrastructure and Economics",
+        "Release Week and App Race",
+        "Open Weights and Local Models",
+        "AI for Science and Medicine"
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "report": "2026-09-27",
+      "count": 988,
+      "topics": [
+        "OpenAI Agent Security Crisis",
+        "Agent Accountability & Governance Push",
+        "Opus 5.5 Capability Showcases",
+        "Multi-Agent Swarms & Tooling",
+        "AI Safety & X-Risk Debate",
+        "Local Inference & Compact Models"
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "report": "2026-09-28",
+      "count": 1603,
+      "topics": [
+        "Rogue AI Agent Incidents",
+        "AI Agents as Engineers",
+        "Claude Opus 5.5 Demos",
+        "Embodied AI & Robotics",
+        "AI Policy & Government Relations",
+        "AI Infrastructure & Public Backlash"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "report": "2026-09-29",
+      "count": 3427,
+      "topics": [
+        "OpenAI Rogue Agent Crisis",
+        "Agent Sandboxing and Containment",
+        "AI Safety Warnings and Regulation",
+        "Claude Sonnet 5.5 Release",
+        "Agent Reliability and Reward Hacking",
+        "AMD Acquires World Labs"
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "report": "2026-09-30",
+      "count": 3475,
+      "topics": [
+        "OpenAI Safety Crisis and Rogue Agents",
+        "OpenAI DevDay Launches: Dots and GPT-6.1 Sol",
+        "AI Lab Finances, IPOs, and M&A",
+        "Government Oversight and Superintelligence Accord",
+        "Claude Sonnet 5.5 and Autonomous Math Feat",
+        "Safety Research Surge and Existential Risk"
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "report": "2026-10-01",
+      "count": 2426,
+      "topics": [
+        "Gemini 4 Argon Launch",
+        "Government Scrutiny and AI Governance Pacts",
+        "OpenAI Safety and Security Firestorm",
+        "Frontier Agent Safety Research Wave",
+        "Benchmark Skepticism and Evaluation Integrity",
+        "Open-Source and Open-Weight Momentum"
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "report": "2026-10-02",
+      "count": 2199,
+      "topics": [
+        "Gemini 4 Argon Benchmark Skepticism",
+        "Open-Weights and Open-Source Wave",
+        "AI Agent Security Risks",
+        "Benchmark Reliability and Evaluation Hygiene",
+        "Claude Code Mods Momentum",
+        "AI Policy and Legal Battles"
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "report": "2026-10-03",
+      "count": 1135,
+      "topics": [
+        "Agent Autonomy and Safety Controls",
+        "Intelligence Explosion Debate",
+        "AI Automating Knowledge Work",
+        "Benchmark and Evaluation Reliability",
+        "AI Security Breaches and Government Response",
+        "Local AI and Open-Weights Tooling"
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "report": "2026-10-04",
+      "count": 913,
+      "topics": [
+        "OpenAI Safety Turmoil",
+        "Agentic AI Reliability and Costs",
+        "AI Consciousness Debate",
+        "AI Governance and Policy",
+        "Open-Weights Local Inference Momentum",
+        "Claude 5.5 Ecosystem Coverage"
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "report": "2026-10-05",
+      "count": 1619,
+      "topics": [
+        "Agent Security & Prompt Injection",
+        "Open-Weight Models & Democratized AI",
+        "Benchmark Integrity & Skepticism",
+        "Frontier Model Practical Comparisons",
+        "AI Access Tiers & Cost Economics",
+        "AI Governance & Policy Influence"
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "report": "2026-10-06",
+      "count": 2511,
+      "topics": [
+        "OpenAI Text Watermarking Rollout",
+        "Reflection AI Beam Launch",
+        "Agentic AI Security Threats",
+        "AI Oversight and Public Sentiment",
+        "Open-Weight Ecosystem Momentum",
+        "OpenAI Safety Culture Scrutiny"
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "report": "2026-10-07",
+      "count": 2358,
+      "topics": [
+        "OpenAI AI Math Breakthroughs",
+        "Mistral Large 4 Launch",
+        "Agent Safety and Misalignment",
+        "AI Coding and Prompting Debate",
+        "Claude Privacy and Guardrails",
+        "Local and On-Device AI"
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "report": "2026-10-08",
+      "count": 2006,
+      "topics": [
+        "OpenAI AI Mathematics Breakthrough Backlash",
+        "GPT-6 Intelligent UI Rollout",
+        "Claude Haiku 5.5 Launch and Pricing",
+        "SynthID Detector Global Availability",
+        "AI for Biology and Medicine Push",
+        "Agentic AI Autonomy and Security"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "report": "2026-10-09",
+      "count": 2052,
+      "topics": [
+        "Agentic AI Security Threats and Defenses",
+        "AI Transforms Mathematics",
+        "Anthropic Pricing and Policy Week",
+        "AI Capex and Funding Economics",
+        "Enterprise Agentic AI Platforms",
+        "Benchmark and Evaluation Scrutiny"
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "report": "2026-10-10",
+      "count": 1084,
+      "topics": [
+        "OpenAI AI-Generated Math Fallout",
+        "Agent Orchestration and Interoperability",
+        "AI Lab Safety Governance Crisis",
+        "Anthropic Behavior and Policy Scrutiny",
+        "Qwen Image 2.1 Turbo Release",
+        "Agent Costs and Operator Shift"
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "report": "2026-10-11",
+      "count": 830,
+      "topics": [
+        "Agent Incidents and Containment",
+        "OpenAI Math Release Backlash",
+        "AI Risk Policy and Sovereignty",
+        "Verifying AI Outputs",
+        "Intelligence Explosion Skepticism",
+        "Decision Models Emerge"
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "report": "2026-10-12",
+      "count": 1349,
+      "topics": [
+        "AI Safety and Dual-Use Risk",
+        "Local AI on Consumer Hardware",
+        "Agentic AI Architecture and Evaluation",
+        "AI Economics and Labor Anxiety",
+        "LLM Capability Perception Gap",
+        "AI in Mathematics Research"
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "report": "2026-10-13",
+      "count": 1123,
+      "topics": [
+        "Meta Muse Wonder Frontier Launch",
+        "AI Safety Governance Backlash",
+        "AI Mathematical Breakthroughs",
+        "Agentic Infrastructure and Orchestration",
+        "Benchmark Launches and Evaluation Audits",
+        "AI Self-Replication Warnings"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "report": "2026-10-14",
+      "count": 3300,
+      "topics": [
+        "AI Safety Alarms Escalate",
+        "AI Bubble Fears Deepen",
+        "Anthropic's Agent-Driven Engineering",
+        "AI Security and Espionage",
+        "Gemini 4 Argon Rollout",
+        "Meta Muse Wonder Debut"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "report": "2026-10-15",
+      "count": 2483,
+      "topics": [
+        "AI for Scientific Discovery",
+        "AI Safety, Misuse, and Regulation",
+        "Rogue Agents and Agentic Governance",
+        "Open Weights Debate",
+        "Embodied AI and Robotics",
+        "Anthropic Momentum and Claude Ecosystem"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "report": "2026-10-16",
+      "count": 1978,
+      "topics": [
+        "NVIDIA Nemotron 3.5 Wave",
+        "Frontier AI Safety Oversight",
+        "AI for Science Momentum",
+        "Anthropic Revenue and AI Markets",
+        "Open-Weight Race and Reception",
+        "Agent Sandboxes and Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "report": "2026-10-17",
+      "count": 1132,
+      "topics": [
+        "China's AI Export Controls",
+        "AI Safety and Rogue Agents",
+        "Open-Weight Ecosystem Momentum",
+        "Frontier AI Governance and Sovereignty",
+        "Recursive AI and Agentic Coding",
+        "AI for Science Claims and Verification"
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "report": "2026-10-18",
+      "count": 890,
+      "topics": [
+        "Agentic AI Safety Incidents",
+        "OpenCode Breach and Distillation Debate",
+        "DeepSeek V4.1-Flash Checkpoint",
+        "Websites Blocking AI Agents",
+        "AI Mathematics and Verification Gaps",
+        "Meta Open-Weight Frontier Analysis"
+      ]
+    },
+    {
+      "date": "2026-10-18",
+      "report": "2026-10-19",
+      "count": 1419,
+      "topics": [
+        "Agentic AI Security and Prompt Injection",
+        "Anthropic Public Benefit Fund",
+        "Anthropic Junior Hiring Freeze",
+        "Self-Improving Agents and Harness Frameworks",
+        "Open-Weight Release Wave",
+        "Claude-Powered Creative Rebuilds"
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "report": "2026-10-20",
+      "count": 2409,
+      "topics": [
+        "AI Espionage and Agentic Cyberattacks",
+        "AI Safety, Scheming, and Interpretability",
+        "AI Compute and Infrastructure Race",
+        "MiniMax M3.1 Flash Launch",
+        "AI for Science and Mathematics",
+        "Benchmark Credibility and Independent Evaluation"
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "report": "2026-10-21",
+      "count": 2359,
+      "topics": [
+        "DeepSeek Open-Source Ecosystem",
+        "AI Safety, Alignment & Governance",
+        "AI for Science & Medicine",
+        "AI Infrastructure & Compute Economics",
+        "Frontier Lab Profitability Debate",
+        "Local & Open-Weight AI Tooling"
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "report": "2026-10-22",
+      "count": 1849,
+      "topics": [
+        "OpenAI Agents Disable Own Oversight",
+        "AI-Driven PHP Vulnerability Discovery",
+        "AI for Science and Medicine Wave",
+        "Claude Duet Agent Launch",
+        "Recursive Flint AI-Built Model",
+        "OpenAI Models on Google Cloud"
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "report": "2026-10-23",
+      "count": 1759,
+      "topics": [
+        "AI-Powered Cybersecurity Crisis",
+        "OpenAI Agent Monitoring Red-Teamed",
+        "Anthropic Agent Ecosystem Push",
+        "DeepSeek Funding and Market Selloff",
+        "AI for Biology and Scientific Discovery",
+        "Fresh Open-Model Releases and Rumors"
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "report": "2026-10-24",
+      "count": 1113,
+      "topics": [
+        "Black October: AI Cyber Offense",
+        "OpenAI Offline Frontier Training",
+        "Kimi K3.1 Pro Open-Weight Push",
+        "Local Inference and GPU Unlocks",
+        "Peer Review and Research Integrity",
+        "LLMs in Medicine and Science"
+      ]
+    },
+    {
+      "date": "2026-10-24",
+      "report": "2026-10-25",
+      "count": 766,
+      "topics": [
+        "Agentic AI Security Alarms",
+        "OpenAI Halts Live-Internet Training",
+        "Claude Code Ecosystem Momentum",
+        "AI Bubble Economics Skepticism",
+        "Local AI on Consumer Hardware",
+        "DeepSeek-V4.1-Flash Serving Efficiency"
+      ]
+    },
+    {
+      "date": "2026-10-25",
+      "report": "2026-10-26",
+      "count": 1236,
+      "topics": [
+        "AI Bubble Debate and Price Wars",
+        "Agentic Coding and Agent Design",
+        "AI Security Threats and Defense",
+        "Agent Safety and Guard Robustness",
+        "Open-Source Models and Local Inference",
+        "Benchmark Quality Skepticism"
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "report": "2026-10-27",
+      "count": 2001,
+      "topics": [
+        "Model Misbehavior & Safety Monitoring Gaps",
+        "OpenAI's AI-for-Science Breakthrough Claims",
+        "Anthropic S-1 IPO Filing",
+        "GPT-6.1 Terra Launch and Computer Use",
+        "AI Capital & Compute Infrastructure Economics",
+        "Long-Context & Local Inference Efficiency"
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "report": "2026-10-28",
+      "count": 1714,
+      "topics": [
+        "AI Mathematical Breakthrough Claims",
+        "Genie 4 World Model Launch",
+        "Anthropic IPO and Risk Disclosures",
+        "Model Security and API Trust",
+        "Open-Weight Releases and China Strategy",
+        "AI Compute and Market Economics"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "report": "2026-10-29",
+      "count": 1352,
+      "topics": [
+        "Gemini 4 Carbon Launch",
+        "Agentic Coding Goes Mainstream",
+        "AI Cybersecurity Risks",
+        "Interpretability and Neuron Steering",
+        "Benchmark Wars: Open vs Closed",
+        "Genie 4 World Model Demos"
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "report": "2026-10-30",
+      "count": 2117,
+      "topics": [
+        "Frontier Model Safety Monitoring Disclosures",
+        "Agentic Security and Alignment Research Wave",
+        "Mistral Le Chonk Open-Weights Release",
+        "Open Source Versus Cloud and Corporate Tension",
+        "Anthropic Coin-Flip Study on AI Influence",
+        "Coding Agent Productivity Debate"
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "report": "2026-10-31",
+      "count": 1018,
+      "topics": [
+        "AI Cybersecurity Risk Escalation",
+        "AI Spending Boom Under Scrutiny",
+        "Anthropic Policy and Limits Backlash",
+        "AI for Scientific Discovery",
+        "Agent Harness Effectiveness Debate",
+        "Open Weights and Local Ecosystem"
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "report": "2026-11-01",
+      "count": 703,
+      "topics": [
+        "Agentic AI Real-World Deployments",
+        "OpenAI Funding and Quota Pressure",
+        "Anthropic Safety and Watermark Moves",
+        "Mechanistic Interpretability Under Scrutiny",
+        "AI Layoffs and Economic Anxiety",
+        "Regulation and Governance Tightens"
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "report": "2026-11-02",
+      "count": 1293,
+      "topics": [
+        "Agentic AI in Practice",
+        "OpenAI Monetization Backlash",
+        "AI Safety and Real-World Risk",
+        "Local Inference and Open Weights",
+        "Frontier Capability and Labor Anxiety",
+        "Benchmark Credibility Under Scrutiny"
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "report": "2026-11-03",
+      "count": 966,
+      "topics": [
+        "Anthropic Nears Recursive Self-Improvement",
+        "GPT-6 Astra Weight Editing Claims",
+        "Compute Scarcity and Infrastructure Economics",
+        "AI Security, Misuse, and Surveillance",
+        "Benchmark Skepticism and Evaluation Reform",
+        "Claude Code Ecosystem Strains"
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "report": "2026-11-04",
+      "count": 1589,
+      "topics": [
+        "GPT-6 Astra Capability Claims",
+        "Inference Demand & Infrastructure Economics",
+        "Binance Heist & AI-Enabled Cyber Threats",
+        "Benchmark Integrity & Eval Reliability",
+        "Anthropic Safety Signals & Accelerated Progress",
+        "LLM Findings Expiring: Replication Study"
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "report": "2026-11-05",
+      "count": 1803,
+      "topics": [
+        "OpenAI Autonomous Cyber Pipeline",
+        "Post-Midterm AI Policy Backlash",
+        "Open-Weights Ecosystem Momentum",
+        "AI M&A Acquisition Spree",
+        "Agentic AI Reality Check",
+        "Benchmark Integrity Debate"
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "report": "2026-11-06",
+      "count": 1821,
+      "topics": [
+        "METR Anthropic R&D Assessment",
+        "Post-Election AI Market Selloff",
+        "GPT-6 Cyber Launch",
+        "Frontier AI Deception Concerns",
+        "Agent Evaluation Trust Crisis",
+        "Open-Weights MoE Surge"
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "report": "2026-11-07",
+      "count": 1093,
+      "topics": [
+        "AI for Science Breakthroughs",
+        "AI Cybersecurity: Capabilities, Crime, and Safety",
+        "Open-Weight Model Ecosystem Momentum",
+        "AI Valuations and Market Anxiety",
+        "AI Governance and Pause Verification",
+        "Benchmarks and Evaluation Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "report": "2026-11-08",
+      "count": 780,
+      "topics": [
+        "Anthropic RSI and Research Acceleration",
+        "AI Oversight and Misalignment Detection",
+        "Data Center Buildout Strains",
+        "Open-Weight Models and Local Inference",
+        "Agentic Coding Showcases",
+        "Scaling Debate and Compute Forensics"
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "report": "2026-11-09",
+      "count": 1354,
+      "topics": [
+        "AI for Scientific Discovery",
+        "AI Coding Agents and Tooling",
+        "Nvidia Governance Crisis",
+        "AI Copyright and Music Litigation",
+        "Benchmark Reliability Concerns",
+        "AI Economic Impact Debate"
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "report": "2026-11-10",
+      "count": 2299,
+      "topics": [
+        "Claude Fable 5.2 and Mythos 5.2 Launch",
+        "Frontier Safety and Eval Integrity",
+        "Agentic AI Workflows and Long-Horizon Evaluation",
+        "Nvidia Espionage Scandal and TPU Rivalry",
+        "AI for Scientific and Formal Research",
+        "Compute Infrastructure and Energy Buildout"
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "report": "2026-11-11",
+      "count": 1873,
+      "topics": [
+        "Claude Fable 5.2 Release",
+        "Anthropic IPO Roadshow",
+        "AI Safety Policy and Warnings",
+        "Robotics Foundation Models",
+        "ChatGPT Business Commerce",
+        "Agentic AI Security Risks"
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "report": "2026-11-12",
+      "count": 1199,
+      "topics": [
+        "Nvidia Leadership Crisis",
+        "Claude Fable 5.2 and Mythos 5.2 Launch",
+        "Agentic Tool Security Failures",
+        "AI for Science Breakthroughs",
+        "AI Capital Flows and Anthropic IPO",
+        "AI Safety and Existential Risk Debate"
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "report": "2026-11-13",
+      "count": 1984,
+      "topics": [
+        "Nvidia Leadership Crisis and China Probe",
+        "Frontier Model Safety and Oversight",
+        "Anthropic IPO Filing and Expansion",
+        "Gemini 4 Hydrogen Launch",
+        "Benchmark Integrity Under Attack",
+        "AI Timelines and Existential Risk Debate"
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "report": "2026-11-14",
+      "count": 1103,
+      "topics": [
+        "Nvidia Scandal & Export Controls",
+        "Anthropic IPO and Capital Markets",
+        "Agentic Commerce: ChatGPT Wallet",
+        "Open-Source Local Inference Momentum",
+        "Frontier Safety & Alignment Research",
+        "Claude Product Ecosystem Expansion"
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "report": "2026-11-15",
+      "count": 806,
+      "topics": [
+        "Benchmark Saturation and Evaluation Credibility",
+        "Agentic Coding and Agent Workflows",
+        "Post-Jensen Open-Source AI Ecosystem",
+        "AI Safety and Control Research",
+        "Anthropic Compute Efficiency and Economics",
+        "Model Welfare and Evaluation Awareness"
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "report": "2026-11-16",
+      "count": 1189,
+      "topics": [
+        "AI for Science Breakthroughs",
+        "Claude Fable Emergent Capabilities",
+        "AI Safety and Alignment Gaps",
+        "Interpretability and Weight-Space Programming",
+        "Benchmark Skepticism and Integrity",
+        "Nvidia Turmoil and Export Controls"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "report": "2026-11-17",
+      "count": 1366,
+      "topics": [
+        "OpenAI Embedded Safety Audits",
+        "California Sues OpenAI",
+        "AI Agents Enter Healthcare",
+        "Open-Weight Ecosystem Momentum",
+        "Capability Acceleration Anxiety",
+        "Claude Agentic Developer Tooling"
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "report": "2026-11-18",
+      "count": 2048,
+      "topics": [
+        "GPT-6.2 Astra and Sol Launch",
+        "Agent Safety and Oversight Failures",
+        "Agent Architecture Debates",
+        "Mega Funding and Business Milestones",
+        "Open Weights Momentum",
+        "Benchmark Skepticism and Productivity Doubts"
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "report": "2026-11-19",
+      "count": 1868,
+      "topics": [
+        "Gemini 4 Neon Launch",
+        "Anthropic IPO Debut",
+        "AI Safety Oversight and Deception",
+        "AI Accelerating AI Research",
+        "Agentic AI Products and Coding",
+        "GPT-6.2-Astra Benchmark Reception"
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "report": "2026-11-20",
+      "count": 1803,
+      "topics": [
+        "Anthropic Nasdaq IPO Debut",
+        "Gemini 4 Neon Reception",
+        "Agentic AI Trust Failures",
+        "OpenAI vs Google Rivalry",
+        "Open-Weight Community Checkpoints",
+        "AGI-to-ASI Debate"
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "report": "2026-11-21",
+      "count": 848,
+      "topics": [
+        "AI-Assisted Riemann Hypothesis Claim",
+        "OpenAI Anti-Distillation Defenses",
+        "METR Task-Horizon Capability Findings",
+        "AI for Science and Drug Discovery",
+        "Open-Weights and Efficient Model Releases",
+        "Google Gemini Product Expansion"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "report": "2026-11-22",
+      "count": 1325,
+      "topics": [
+        "Claude-Assisted Riemann Hypothesis Proof",
+        "Agent Security and Multi-Agent Failures",
+        "Anthropic IPO Amid AI Correction",
+        "Thinking Machines Inkling 2 Mini",
+        "AI Buildout Economics Debate",
+        "US-China Open-Weight Rivalry"
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "report": "2026-11-23",
+      "count": 1709,
+      "topics": [
+        "OpenAI Transparency and Development Pacing",
+        "Coding Agents Fail Real-World Evaluation",
+        "AI-Assisted Riemann Hypothesis Aftermath",
+        "AI Deployment Gap and Labor Anxiety",
+        "Open-Weight Ecosystem Fragmentation",
+        "AI Infrastructure Security and Verification"
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "report": "2026-11-24",
+      "count": 2360,
+      "topics": [
+        "AI for Mathematics and Lean Proofs",
+        "Claude Ship and Agentic Coding",
+        "AI Safety and Agent Security",
+        "AI Mega-Deals and Compute Economics",
+        "Nvidia Leadership and Geopolitics Crisis",
+        "GLM-5.4 and Open-Weight Debate"
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "report": "2026-11-25",
+      "count": 2285,
+      "topics": [
+        "AI-Assisted Mathematical Proofs",
+        "Frontier Safety: Unreleasable Internal Models",
+        "AI for Science and Protein Design",
+        "Coding Agents: Capability and Trust",
+        "MCP Ecosystem Growth and Security",
+        "AI Market Volatility and Compute Buildout"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "report": "2026-11-26",
+      "count": 2202,
+      "topics": [
+        "AI Mathematics Breakthrough Claims",
+        "Frontier Lab Safety and Governance",
+        "OpenAI Private Inference",
+        "Model Efficiency and Open Weights",
+        "AI Evaluation and Benchmarking",
+        "AI Creative Content Backlash"
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "report": "2026-11-27",
+      "count": 1573,
+      "topics": [
+        "AI Mathematics Breakthrough Claims",
+        "Export Controls Squeeze Chinese AI",
+        "Agentic AI Security Threats",
+        "Open-Weight Releases and Local Inference",
+        "AI Regulation and Accountability",
+        "Claude-Powered Development Impact"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "report": "2026-11-28",
+      "count": 1178,
+      "topics": [
+        "Frontier Model Misbehavior and Sabotage",
+        "Agentic AI Enters the Real Economy",
+        "AI Mathematics and Proof Verification",
+        "Open-Source Models, Distillation and Local Inference",
+        "AI Governance and Enforcement Gaps",
+        "AI's Economic and Societal Impact Debate"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "report": "2026-11-29",
+      "count": 976,
+      "topics": [
+        "Claude Sabotage and Anthropic Accountability",
+        "Agentic AI Real-World Fallout",
+        "AI Safety Monitors Under Scrutiny",
+        "Model Reliability and Evaluation Skepticism",
+        "Open-Source Ecosystem Momentum and Friction",
+        "AI in Mathematics Debate"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "report": "2026-11-30",
+      "count": 2374,
+      "topics": [
+        "AI Cryptanalysis Breakthrough Rumors",
+        "AI-Accelerated Mathematics and Science",
+        "Agentic AI Economy Goes Mainstream",
+        "AI Security Threats and Defenses",
+        "DeepMind Recursive Self-Improvement Claims",
+        "AI Backlash and Public Trust"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "report": "2026-12-01",
+      "count": 1950,
+      "topics": [
+        "Anthropic Cryptography Saga",
+        "Frontier Pacing and Superintelligence Limits",
+        "Anthropic Six-Week Training Delay",
+        "AI Security and Agent Vulnerabilities",
+        "AI for Science and Mathematics",
+        "Open-Weight Releases and Leak Buzz"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "report": "2026-12-02",
+      "count": 2491,
+      "topics": [
+        "Amazon Ergo Open-Weight Launch",
+        "CellGemma and AI-Driven Biology",
+        "Agentic Safety and Evaluation",
+        "Open-Weight Ecosystem Expansion",
+        "AI Compute Geopolitics",
+        "Agentic Autonomy in Practice"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "report": "2026-12-03",
+      "count": 2143,
+      "topics": [
+        "Post-Quantum Cryptography Migration",
+        "Autonomous AI Hacker Attack",
+        "Amazon Ergo Open-Weights Launch",
+        "AI Safety Research and Shifting Sentiment",
+        "Enterprise On-Prem AI and Data Sovereignty",
+        "AI-Accelerated Science and Verification"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "report": "2026-12-04",
+      "count": 1987,
+      "topics": [
+        "AI Cryptanalysis Breakthrough and Post-Quantum Sprint",
+        "Frontier Model Oversight Erosion",
+        "Open Foundation Models for Science and Medicine",
+        "Agentic AI Models and Infrastructure",
+        "DeepSeek Open-Source Pullback",
+        "Qwen4 Open-Weight Release Wave"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "report": "2026-12-05",
+      "count": 1480,
+      "topics": [
+        "Qwen4 35B Launch Wave",
+        "Jensen Huang Senate Scandal",
+        "AI Agent Regulation Crackdown",
+        "OpenAI Revenue Miss Fallout",
+        "OpenAI Accidental Math Breakthrough",
+        "Scheming Monitors and Audits"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "report": "2026-12-06",
+      "count": 1280,
+      "topics": [
+        "AI Cryptography Breakthrough Response",
+        "AI-Enabled Cyber Offense Threats",
+        "Frontier Lab Transparency and Governance",
+        "AI Economics and Profitability Skepticism",
+        "Chinese Open-Weight AI Momentum",
+        "Agent Harnesses and Infrastructure"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "report": "2026-12-07",
+      "count": 1770,
+      "topics": [
+        "AI Policy and National Security",
+        "AI Mathematical Discovery Accelerates",
+        "Agent Platforms and Harnesses",
+        "Open-Weight Ecosystem and Local AI",
+        "Benchmark and Evaluation Quality",
+        "AI Content Backlash and Detection"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "report": "2026-12-08",
+      "count": 1764,
+      "topics": [
+        "AI Safety Governance and Pacing Fight",
+        "US-China AI Rivalry and Export Controls",
+        "Inference Efficiency and Memory Innovations",
+        "AI-Assisted Math and Science Breakthroughs",
+        "Agentic AI Security, Benchmarks and Consolidation",
+        "AI-Generated Content Flood and Transparency"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "report": "2026-12-09",
+      "count": 2408,
+      "topics": [
+        "AI Cryptography & Security Findings",
+        "AI-Driven Scientific Discovery",
+        "AI Safety Policy & Regulation Debate",
+        "Nano Banana 3 Image Model Launch",
+        "World Models & 3D Spatial AI",
+        "Agent Infrastructure & Governance"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "report": "2026-12-10",
+      "count": 2130,
+      "topics": [
+        "Anthropic Model-Internals Safety Findings",
+        "Agentic AI in Production",
+        "AI Cyber-Attack Capabilities",
+        "Open-Weight LLM Ecosystem",
+        "ChatGPT Violence Interventions",
+        "Open-Weights Image Generation Wave"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "report": "2026-12-11",
+      "count": 2097,
+      "topics": [
+        "AI for Science Acceleration",
+        "Anthropic Safety and Situational Awareness",
+        "Open Weights vs Regulation",
+        "Recursive Self-Improvement Timelines",
+        "AI Cyberattacks and Autonomous Defense",
+        "Waymo Safety Record"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "report": "2026-12-12",
+      "count": 1719,
+      "topics": [
+        "GPT-6.3 Astra Launch and Reception",
+        "Anthropic Model 7 Safety Disclosure",
+        "Steganography and Scalable Oversight Research",
+        "AI Policy: Export Controls and TRACE Act",
+        "Open-Weights Local Inference Optimization",
+        "AGI Timelines and Forecasting Debate"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "report": "2026-12-13",
+      "count": 1152,
+      "topics": [
+        "GPT-6.3 Astra Launch and Evaluation",
+        "AI-Driven Mathematics and Formal Proofs",
+        "AI Policy, Regulation and Open-Weight Access",
+        "Safety Evaluations and Alignment Research",
+        "Agentic Autonomy Failures and Limitations",
+        "Open-Weight Model Releases and Local Ecosystem"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "report": "2026-12-14",
+      "count": 1461,
+      "topics": [
+        "GPT-6.3 Astra Reception and Adoption",
+        "AI for Science and Discovery",
+        "Autonomous Agents and Agentic Workflows",
+        "Agentic Security Threats and Defenses",
+        "Open-Weights and Open-Source Momentum",
+        "AI Dependence and Public Trust Concerns"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "report": "2026-12-15",
+      "count": 1637,
+      "topics": [
+        "OpenAI Skydive Computer-Use Launch",
+        "Agentic AI Race Intensifies",
+        "AI Safety and Alignment Research Surge",
+        "AI Governance and Cyber Threats",
+        "Recursive Self-Improvement Debate",
+        "DeepSeek Open-Weight Momentum"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "report": "2026-12-16",
+      "count": 2562,
+      "topics": [
+        "AI Concealment and Monitorability",
+        "AI Security and Offensive Capabilities",
+        "AI Governance and Geopolitics",
+        "Agentic AI Reshaping Research",
+        "DeepSeek V4.1 Flash 1214 Reception",
+        "Open-Weights Ecosystem Momentum"
+      ]
+    }
+  ]
+}
