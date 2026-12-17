@@ -1,0 +1,165 @@
+{
+  "totalUSD": 1.1021205,
+  "masters": [
+    {
+      "name": "march-night",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ec836d56974a787020829080b1487d2e29f1e40bdc909f6c9e2880fec83ea449",
+      "costUSD": 0.0803055
+    },
+    {
+      "name": "march-tea",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ffd8002c08ecafc62230e3c516801900fe59e496f6f2214c7917d3ab7c328798",
+      "costUSD": 0.0703905
+    },
+    {
+      "name": "march-dispatch",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "30c4332c19b45fa032fff6e24d6fe5c2cdcbb51fe768d2f6ac99608e77ef736c",
+      "costUSD": 0.078117
+    },
+    {
+      "name": "march-harbor",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "c0595dcf53b30a7cbd6cd0628e9ea7f67ccc581179a18178172633aa57dba40c",
+      "costUSD": 0.064977
+    },
+    {
+      "name": "march-pocket",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1530,
+      "height": 2720,
+      "alpha": false,
+      "sha256": "980189b8eb626d61529848b1c3f080fcccd5da2db24a1bb81dee05552ee72192",
+      "costUSD": 0.0647775
+    },
+    {
+      "name": "march-arms-phone",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": true,
+      "sha256": "9f3e1b050a47ec7903cc7dc5281833aaaf5a39ac8acdd6dcb97448863d31f57f",
+      "costUSD": 0.0652395
+    },
+    {
+      "name": "march-handset",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": true,
+      "sha256": "7acc06e0c1dec3da4af49df0d1729382bb7ebdba209bb2c2fa43edc25e426356",
+      "costUSD": 0.0605355
+    },
+    {
+      "name": "march-window",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f4ed53c6f7ddc9d5827578efe5f17619844db63e9101919832d965950bf4d1aa",
+      "costUSD": 0.076482
+    },
+    {
+      "name": "march-kitchen",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "e09b3da9a41ac2d8ae72391873e67bdc560bd133809335ca6f927bca098a7250",
+      "costUSD": 0.0912015
+    },
+    {
+      "name": "march-room",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "5ce66b944a17578a81dae6fa2575c1d612fd1ca5bee685d10c4c2886b719b566",
+      "costUSD": 0.066102
+    },
+    {
+      "name": "march-board",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f90bff1ff3d4afc49a8c16973a2da5a8583526b47e90d2c6a9d2145da45c0fbb",
+      "costUSD": 0.0616365
+    },
+    {
+      "name": "march-specs",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "bc61b805a814cf9eaae847183f010850418b4b5f78f6de5965c3698798e7ead0",
+      "costUSD": 0.0627885
+    },
+    {
+      "name": "march-cup",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": true,
+      "sha256": "33ca68662bf65aa7447e74750f54d51a1693f1d874d180242c956f72989c45a7",
+      "costUSD": 0.0596865
+    },
+    {
+      "name": "march-crt",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "e73410924dd9e86cd783e716a75f798d7f4012b297b46b0cf0983c2ccf2c2844",
+      "costUSD": 0.0613875
+    },
+    {
+      "name": "march-cradle",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": true,
+      "sha256": "79ff33f7a523c89e054955b5e8d5ec79d6d6cd40fd2e907e519aeeb1e5f429b8",
+      "costUSD": 0.067455
+    },
+    {
+      "name": "march-arms-rest",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "0d5390698e955bc8f494fbecb45c2b3e6bbc17daeef7e8c20ff4b1d69aa1b91e",
+      "costUSD": 0.0710385
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Produce a single isolated transparent layer of the illustrated teal-blue computer display from the reference. EXACT same angle and design, unlit blank dark green black CRT screen, brass rotary knob pointing upward, row of square beige keys and bezel, decorative tiny amber LED, vents. Entire vintage monitor box with body, detailed brush and ink, perfect 2D animated cartoon clarity. Centered, breathing room on every side. ONLY this vintage monitor, no power cord, no symbols, no figures, no text or numbers or chart, no shadows outside silhouette. ERASE the entire skunk, paws, and shadows. Transparent alpha all the way around the object.",
+  "refs": [
+    "masters/march-night.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1400
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Produce one polished 2D hand-inked animation cel on a transparent background. A single neatly drawn smartphone, front view straight on, held up in Skunky's RIGHT furry black paw. Use the first reference for the exact dimensions and details of the entire red handset, including the empty light cream screen and tiny black camera cutout, but FIX THE GRIP. The viewer should see the THREE rounded dark fingertips of the same furry paw curling around the LEFT edge of the phone in a natural row. A single short curved thumb wraps around the RIGHT edge near the bottom. The pads curl gently onto the bezel and make tiny contact shadows. All digits visibly join into the same solid furred palm around the sides behind the case. The heel of the paw cradles the bottom of the handset and tapers into a short relaxed furry wrist BEHIND it exiting on a diagonal toward the bottom right. Clean anatomical silhouette. All parts of the handset entirely in frame. Look at the second picture for Skunky's warm black fur and charcoal wrist with subtle silver circuit marks. No extra arm, character, other objects, sets or text. No symbols on the screen. Blank screen face toward the camera. Medium-fine decisive ink, celluloid colors and dimensional paw fur. Leave space on all sides.",
+  "refs": [
+    "masters/march-handset.png",
+    "masters/march-dispatch.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1000
+}

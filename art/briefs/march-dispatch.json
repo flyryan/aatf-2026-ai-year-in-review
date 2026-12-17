@@ -1,0 +1,11 @@
+{
+  "prompt": "Create a single full-bleed beautifully staged film frame for our classic cel-animated AATF short. Match the newsroom skunk's face, beautiful lighting and the lettering in the first reference. Amber morning sky over the city. Skunky the exact same cartoon skunk with red scarf is at far RIGHT in the foreground with an excited closed smile, no teeth, eyes glancing to his left at what happened on the Mac in the next room. In his near paw he's holding a modern portrait red smartphone facing outward, meaningful short message large on the screen 'Open my windmill photo.' Below and near to him a small red cup of tea. In the middle distance in CENTER-RIGHT a large silver all-in-one desktop Mac on a walnut desk displays the picture of January's white windmill by the sea in second reference, with an arrow cursor on the picture. No logos. Intimate, cinematic, immaculate line weights, clear anatomy, moody dark turquoise and warm peach. Backlit doorway, visual depth and strong legible silhouettes. On the dark blank wall in left third of frame the ONLY title in chunky cream Gotham with gold emphasis and amber date 'March 23, 2026' 'With Dispatch, you could ask Claude to use your Mac from your phone.' No other text, no diagrams, no lines between devices, no airplanes or headsets.",
+  "refs": [
+    "reference/february-newsroom.jpg",
+    "reference/february-mill.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Prepare a clean widescreen BACKGROUND PLATE of the exact same cartoon room in this reference, no foreground character. Preserve the same camera, early morning light and shadow, charcoal wall on left, desk and the computer through the inner doorway and the whole second foreground table. Remove all lettering everywhere and every part of the skunk, the phone and the cup. Keep the Mac in the OFFICE, sitting on his desk exactly as shown but with the display completely blank dark black, no picture no text no reflections. A bit larger in the door to give an even better view of the screen. Rest of layout exactly the same. Painted cinematic warmth, perfect cel-animation background. No people, no extra props.",
+  "refs": [
+    "masters/march-dispatch.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Create a clean mechanical game board from this exact 16:9 keyframe for the next animation layers. SAME ANGLE, SAME TABLE AND LIGHTING, same size, same precise camera, positions, proportions. Remove ALL TEXT completely. Remove all the machinery, pivot bridge, gears, red marble, brass rails, remove the entire windmill tower and sails. Retain ONLY the beautiful rich walnut game box with its brass corner plates on this same wooden table, with open dark blue enamel sea and whitecaps and two empty islands with wide green grassy tops planted with tiny daisies. Make the islands very slightly larger and flatter-topped for the other layers resting on them later. Fill the entire gap between islands with open ocean waves running north to south. No buildings, hills or structures or trees on these two flat empty green islands. No tracks, gold lines or paths. Clean high detail ink lines, luxurious painterly traditional animation, same grading. Keep the far left third of the shot in deep blue shadow.",
+  "refs": [
+    "masters/march-harbor.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

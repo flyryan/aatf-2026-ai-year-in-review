@@ -1,0 +1,10 @@
+{
+  "prompt": "Animation prop on transparent background. Centered close-up of the entire modern red smartphone being held in Skunky's small furry black paw from the supplied image. Pointing towards the viewer, portrait upright, unrotated, screen full and straight-on, empty warm ivory-white lit screen, no text or icons whatsoever. Three cute shapely black fingers peeking OVER the right edge, little black thumb on the LEFT. Gripping from below and back. A short bit of wrist with subtle silver circuit detail extends to the lower right. Show ONLY handheld phone with the gripping paw, with open space all around. No skunk head or body, no other arms, no desk or room, no shadows outside silhouette. Classic ink contour AATF cel animation, detailed soft fur and warm overhead highlights. No letters. True transparent background.",
+  "refs": [
+    "masters/march-dispatch.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 980
+}

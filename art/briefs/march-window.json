@@ -1,0 +1,10 @@
+{
+  "prompt": "Make a completely clean 16:9 painted background plate from this film shot. EXACT SAME composition, framing, colors, cel shading, materials, deep blue wall on left, open double window with city in distance, wooden desk across the bottom with pool of warm light, tabletop clearly visible all the way to right edge. Remove ALL TEXT. Remove the ENTIRE computer, skunk, tail, paws, cord and their shadows completely. No props at all on the table. Remove the moon from sky and keep the dark blue evening view of city lights. Preserve exact camera and clean traditional detailed cel animation. No new details or props.",
+  "refs": [
+    "masters/march-night.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

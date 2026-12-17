@@ -1,0 +1,10 @@
+{
+  "prompt": "A single gorgeous animated feature film frame in the exact 2D cel-painted cartoon world and composition of the first reference. No planes, no reading materials. Midnight in the AATF cartoon newsroom. The right side of the shot is an intimate closeup on a walnut desk. In center-right is a tabletop vintage teal-blue computer monitor, squat 1970s industrial design, little brass details, large curved glass screen, little brass rotary knob below and warm row of cream on/off switches. The screen faces the viewer almost straight-on. On the screen a single rising staircase chart of gold dots, 'Trial 62' in ivory, no other labels. At far right Skunky the same distinctive cartoon skunk in his red neckerchief is fast asleep with eyes fully closed and cheek nestled on his folded dark paws on the desk. His ears bare and mouth small and closed, absolutely no teeth. Behind these subjects a big open view of a softly painted night city, waning moon and faint stars. Deep rich twilight and honey pool of light on wood, great silhouettes, rich varied outline weights, magical fine texture. Blank dark unlit side wall at left 40% with the date 'March 7, 2026' and the only caption in chunky cream Gotham bold 'Andrej Karpathy’s AI agent could run about 100 training experiments overnight.' gold emphasis on 'about 100'. Nothing else. Rich, beautiful, tactile and cinematic.",
+  "refs": [
+    "reference/february-newsroom.jpg"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

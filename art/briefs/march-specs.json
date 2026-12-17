@@ -1,0 +1,10 @@
+{
+  "prompt": "Produce a sharp transparent PNG animation layer of ONLY the smart GLASSES with Skunky's two black cartoon paws pinching the outside corners. Preserve the precise shape and angle of the dark blue smart glasses in the mockup, large frames and slender bridge, tiny indicator light. Paws and frames full width, left and right paws can be cut by opposite outside edges in exactly same framing across full wide image. Clear completely hollow empty lens openings with transparent alpha, nothing inside them. Remove background and kitchen, remove all details and colors INSIDE lenses as well as outside, all cups, counters and highlights on glass. Keep contour outlines, cel shading and amber rim on knuckles. No text, no other subjects anywhere.",
+  "refs": [
+    "masters/march-tea.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2160
+}

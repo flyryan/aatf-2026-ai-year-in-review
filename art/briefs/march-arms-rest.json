@@ -1,0 +1,10 @@
+{
+  "prompt": "A production model sheet for AATF's Skunky, our illustrated cartoon skunk. Draw one complete waist-up character in the center, angled toward the left of the canvas. Match the classic cel illustration on the right of the supplied picture. Skunky waits comfortably at a desk, looking up and to the left at something interesting. His chin is lifted high above his folded arms, showing his beautiful red bandanna and fluffy cream-white chest. Both elbows rest on an unseen tabletop in front of him, with his furry dark forearms gently crossed just like the example, one relaxed paw resting over the other wrist. Show both complete paws resting, three rounded digits, subtle linework at their knuckles, an elbow at each side, soft warm edges from the desk lamp to the left. The slim upper arms have Skunky's pale printed circuit markings. Include his entire smiling face and tuft, red scarf and shoulders and both arms. His tail is hidden behind him. Clean silhouette. Preserve 2D warm highlights and classic pen-and-ink detail and graphite fur of the supplied picture. Empty transparent background, no desk, no letters, no computer or other objects. One character, no type.",
+  "refs": [
+    "masters/march-night.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1320
+}

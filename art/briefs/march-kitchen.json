@@ -1,0 +1,10 @@
+{
+  "prompt": "A CLEAN KITCHEN BACKGROUND PLATE from the reference, same intimate point of view. Remove the glasses, the hands, red teacup with saucer and spoon and tea bag, all text and overlays. Retain the turquoise kettle with handle and sunlight, it sits on the counter on the right. Preserve exact window and view, houseplant and amber highlights, deep shadows on left and foreground wooden countertop with large area of table surface for a cup towards the right. No steam, keep the kitchen in sharp focus. No people, no glasses or text. Preserve beautiful cel animation style, line art and lighting all the way to the edges.",
+  "refs": [
+    "masters/march-tea.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}
