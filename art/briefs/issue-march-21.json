@@ -1,0 +1,8 @@
+{
+  "refs": [
+    "reference/march-face-square.png"
+  ],
+  "ratio": "1:1",
+  "width": 1024,
+  "prompt": "Retouch the supplied square close-up. Return the same square without any changes to scale, crop, outline, lighting, eyes, background, color or pose. Make only a tiny ink correction inside the open mouth below the dark nose. The concerned skunk now has a small DARK open mouth with a tiny pink tongue on the lower left. REMOVE THE WHITE BAND INSIDE HIS MOUTH ENTIRELY. Keep the exterior mouth shape and white surrounding fur exactly. His urgent, concentrated expression while untangling the cables stays the same. Preserve the alignment with the reference exactly for compositing into the original illustration."
+}

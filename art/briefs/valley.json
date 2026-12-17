@@ -1,0 +1,10 @@
+{
+  "prompt": "Paint a full-bleed wide screen landscape background for a prestige animated adventure film, in the same playful, polished cel-shaded editorial comic universe as the reference, with rich vivid color and fine, clean pen lines. There is NO character in this shot. It is the glorious view through a magic door. Luminous soft sunlight in a mint turquoise blue sky, towering sculptural peach and creamy clouds in sweeping shapes, tiny golden flecks in the air. An iconic red windmill with red sail blades and cream stone walls at x=52% y=52% on a sunny grassy island on a steep cliff floating above an enormous sea of clouds, a crystal blue waterfall pours off its edge into the mist below, small distant green floating islands with dark volcanic rock, distant lavender mountains, yellow poppies and windswept grass. A thin ribbon of red path zigzags from the lower foreground up to the windmill. Amazing painterly detail, atmospheric depth, dramatic wide angle lens and scale, charming, graphic. Fill every edge. No border or framing, no doorway, no dark vignette, no characters or animals, no screens, no letters, no words or numbers, no logos. A clean cinematic painted animation background.",
+  "refs": [
+    "masters/cover.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

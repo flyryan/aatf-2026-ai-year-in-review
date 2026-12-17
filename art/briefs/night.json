@@ -1,0 +1,10 @@
+{
+  "prompt": "A spectacular, atmospheric wide establishing painting for an illustrated animated science feature. Look up over the distant night skyline of an original dense art deco science city in the same world and cel-inked style as the supplied laboratory. Three layers of tiny misty skyscraper silhouettes along the BOTTOM QUARTER of the frame, lights glowing amber, cyan and Trend Red, thin radio antenna spires, a glowing vertical saffron horizon at the center, early blue hour. ABOVE THEM a vast turbulent deep midnight sky with luminous painterly strokes of curling marine blue cloud in the upper corners rolling into each other, faint tiny stars. A low warm crescent moon on the upper right near 64 percent from left and 26 percent from top. Sense of awe and speed. Dark atmospheric perspective. This painting is the faraway sky and haze, so NO closeup foreground buildings. A strong clear central vanishing point at the center bottom. Wide full bleed background. No characters, vehicles, logos, lettering, watermarks, borders, interface, overlays or extra objects.",
+  "refs": [
+    "masters/lab.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1920
+}

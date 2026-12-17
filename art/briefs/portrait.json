@@ -1,0 +1,11 @@
+{
+  "prompt": "Recompose this exact illustration as the vertical 9:16 phone poster for the same animated film, with NO WORDS, NO LETTERS, no logo. Use the first reference, the widescreen cover, as your precise visual blueprint. Same intense expression and joy, same action, Skunky the skunk's same black and white markings and silver printed-circuit paths on fur and tail, same tiny headset and paws. Do not just crop the image. TOP 41% is unoccupied dark midnight blue sky reserved for the designer's type, only a few navy speed streaks at edges. Skunky's large delighted face should be centered at x=49%, y=57% of the picture. His tail curling in the right third behind him and his paw raised above the gleaming red key with a white right arrow on the lower left at x=30% y=78%, the dark control desk covers the bottom 20% of picture. Bright circular cyan light trail, fluttering white calendar pages and kinetic strokes in the background behind his face. Keep lower 12% simple and dark midnight navy as well. Same dynamic comic-book cel shaded key art. No typography.",
+  "refs": [
+    "masters/cover.png",
+    "reference/mascot.jpg"
+  ],
+  "ratio": "9:16",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1250
+}

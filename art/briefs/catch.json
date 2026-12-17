@@ -1,0 +1,10 @@
+{
+  "prompt": "Illustrate one single isolated Skunky mascot on a fully transparent RGBA background. Match the attached picture's existing cel-inked pose, size, lively eyes and circuit traces on body and tail. Raise his empty palm toward upper LEFT to receive an object he is anticipating, palm open facing up by his face. The object he will catch has not arrived. A gesture as if he's offering something to the camera. He is looking up with delight at the clear empty transparent air above that raised open hand. There is absolutely nothing in either paw or anywhere above the palm. Make his silhouette clean and readable. He wears the same red neckerchief, his ears are bare fur with no gadgets. NO props, headset, borders, title, shadow, other objects or text. Keep the entire full body visible with a small gap around it, true transparent alpha.",
+  "refs": [
+    "masters/puzzle-free.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

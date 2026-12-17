@@ -1,0 +1,11 @@
+{
+  "prompt": "A cinematic closeup cutaway insert for an animated comic book film. Use reference 1 for Skunky's exact yellow coffee mug with a single black paw symbol. Use reference 2 for the distant floating island and red windmill. The only foreground object is the yellow coffee mug, sitting on the edge of a dark steel blue control desk with just a couple of glowing red switches in an abandoned science lab. The mug is at x=68%, y=69%, viewed from slightly above so we can see the smooth surface of coffee inside, cup rim horizontal. Focus sharply on its rim and black paw icon. An isolated big sparkling water droplet is suspended directly above the coffee like time has stopped. In the defocused background to the right half is a tall open brilliant red door that reveals the windmill from the second reference, darkened by a turquoise summer rainstorm. Diffuse wet blue reflections and a golden rim light on the coffee mug. LEFT half of frame mostly empty, shadowy navy wall with very subtle control panels, deep dark reserved for type. NO writing of any kind. Premium richly inked lines, cel shaded film lighting, quiet and magical. No skunk or characters visible, no logos, no text.",
+  "refs": [
+    "masters/door.png",
+    "masters/valley.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2000
+}

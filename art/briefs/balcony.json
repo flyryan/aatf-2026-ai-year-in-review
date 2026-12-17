@@ -1,0 +1,11 @@
+{
+  "prompt": "Illustrate a single full-body cutout pose of Skunky for a contemplative ending to his animated cartoon. True RGBA transparent background. Use references for his exact black fur and white stripe markings, the white quiff and iconic enormous curled tail, delicate silver circuits on his black body and tail, bright red neckerchief. This time the view is directly from BEHIND Skunky looking slightly UP and left into an imaginary starry sky. He is a small brave skunk with a huge very fluffy curling circuit-patterned tail taking up the right half, his back fully to the viewer. We can barely see the tip of his cheek and nose and his round left ear as he looks up in amazement. One little black paw shields his eyes from an implied brilliant distant blue-white light. A narrow radiant blue and gold rim catches on his fur, quiff, ears and tail, most of his body is in deep indigo shade. A quiet single character, no objects or props. No headwear, microphone or headset, ears totally bare. Draw in the second reference's polished high contrast graphic hand-inked cel cartoon style. Keep his entire uncropped silhouette and both feet inside the picture. No floor, no lights or sky or anything besides the character, no shadows extending from him, nothing behind or below, no text.",
+  "refs": [
+    "reference/mascot.jpg",
+    "masters/door-free.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

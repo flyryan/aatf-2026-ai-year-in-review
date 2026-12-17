@@ -1,0 +1,11 @@
+{
+  "prompt": "A single isolated full body illustration of Skunky the AI Acceleration Task Force mascot on truly transparent RGBA. Follow the first reference for Skunky's natural bare head with two normal rounded furry skunk ears, and his exact black and white marking with delicate silver circuitry on his body AND the curled bushy tail. NO headset, earpiece, microphone, ear adornment, wires, or headband, absolutely nothing covering his ear. His full round fuzzy ear is bare, fur all the way to the smiling cheek. Reference 2 is strictly for the pose, prop, red neckerchief, thick clean line art, inked shadows and cel-shaded lighting. Disregard any communications equipment in reference 2. Skunky in his red neckerchief leaning to the LEFT, investigating the viewer with a large round magnifying glass, one eye slightly enlarged through the glass, other eye squinting shut, smiling inquisitively. Full body, curled tail on RIGHT. Dark navy outlines and cyan rim light. This must be isolated on 100% transparency, no cast shadow, background or outline border, no lettering. Fit the entire uncropped silhouette just within the frame. No microphones, headsets, or earpieces.",
+  "refs": [
+    "reference/mascot.jpg",
+    "masters/inspect.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

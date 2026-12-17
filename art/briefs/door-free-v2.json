@@ -1,0 +1,11 @@
+{
+  "prompt": "Edit reference 1 in place. Retouch only Skunky’s mouth. In reference 1, two tiny white triangular teeth stick down from the upper lip. Remove BOTH completely. Keep the same delighted open smile with the existing pink tongue and otherwise uninterrupted dark red interior. Smooth continuous black upper-lip curve and clean white cheek. Keep the yellow paw-print coffee cup and raised paw unchanged. Reference 2 is the original AATF mascot as a guide to the mouth only. Preserve the full composition, face, expression, camera angle, silhouette, bare ears, red neckerchief, ink lines, coloration, silver circuit traces, pose, eyes and proportions from reference 1. A single whole isolated full-body character cutout on a fully transparent RGBA background exactly like image 1. Retain all original margins. No added text, props or scenery.",
+  "refs": [
+    "masters/door-free.png",
+    "reference/mascot.jpg"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

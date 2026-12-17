@@ -1,0 +1,10 @@
+{
+  "prompt": "An original hand-inked cinematic establishing shot of the coffee cup on Skunky's desk, milliseconds before a raindrop is going to fall. Frame the room, desk, bright yellow black-paw coffee cup, and red door precisely as in the color and composition reference. The air immediately above the mug must be perfectly clear and EMPTY. There is absolutely no floating water droplet, steam or large shape above it yet. The coffee inside the yellow cup is perfectly smooth and still. Through the red doorway in the background, only distant fine lines of falling rain, a defocused red-roofed windmill, a green hilltop and a narrow waterfall. Left half of frame almost black, deep blue night in the laboratory. Warm reflected light on the cup and the blue and gray metal desk, soft shadows. Film still with detailed cel-shaded illustration and crisp black linework. No words, no characters.",
+  "refs": [
+    "masters/rain.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2000
+}

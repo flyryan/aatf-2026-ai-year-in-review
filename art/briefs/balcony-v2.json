@@ -1,0 +1,11 @@
+{
+  "prompt": "Edit reference 1 in place. Retouch only Skunky’s mouth. In reference 1, one small white triangular fang sticks down beneath the lower edge of his muzzle, just under his nose. Remove that triangle COMPLETELY. Keep his mouth closed with a single small curved black line for a smile and smooth rounded cheek contour, nothing poking down from the muzzle. Keep his back to us, one paw shielding his eyes, looking up and to the left. Reference 2 is the original AATF mascot as a guide to the mouth only. Preserve the full composition, face, expression, camera angle, silhouette, bare ears, red neckerchief, ink lines, coloration, silver circuit traces, pose, eyes and proportions from reference 1. A single whole isolated full-body character cutout on a fully transparent RGBA background exactly like image 1. Retain all original margins. No added text, props or scenery.",
+  "refs": [
+    "masters/balcony.png",
+    "reference/mascot.jpg"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

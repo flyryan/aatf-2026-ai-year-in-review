@@ -1,0 +1,11 @@
+{
+  "prompt": "Illustrate a SINGLE isolated high quality 2D cel-animated character cutout on a truly transparent RGBA background. First reference is Skunky's canonical exact black and white fur markings and silver circuit traces on his black body AND huge curled white-striped tail. Second is his look for this film. Match this precise skunk with the same large bright eyes and quiff, tiny silver and red microphone headset, little black paws, black nose. Use the second image's lively expressive polished hand-inked cel shading and thick crisp clean outlines with deep navy shadows, light glints and a subtle colored rim. Keep his silhouette recognizable. Do NOT include any bit of the reference background, portal, desk or button. No atmospheric effects, no grounding shadow, no lettering, no border, no watermarks. No labels. No other characters. All edges completely visible with a thin clear margin of transparency. Big enough to fill the frame. This is a foreground animation asset for an editorial science comic. Skunky the skunk as a joyful radio DJ wearing a red neckerchief and big deep purple and teal headphones with microphone. He leans back in profile facing LEFT, singing into the small mic and cupping the earpiece with one hand, his other paw held up conducting, eyes shut in pure happiness. Violet and hot pink rim light, fur is still crisp BLACK and WHITE, little feet and curled tail on right visible mid-bounce. No musical notes or text.",
+  "refs": [
+    "reference/mascot.jpg",
+    "masters/cover.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

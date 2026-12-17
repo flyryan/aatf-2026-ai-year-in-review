@@ -1,0 +1,10 @@
+{
+  "prompt": "Vertical 3:4 full-frame illustration for a portrait phone in the same animation, looking into the same magical world as in the attached painting. Extend the scene upward and downward. Preserve that exact red-capped little stone windmill tower with a single very small window, but absolutely no sails or blades or axle on it yet. The animated spinning sails will be added in a separate layer. The tower is precisely centered horizontally and its red ROOF is about 38 percent of the way from top of image. It stands on the same lush green floating rock island, with little cliffs and golden path and waterfall on the right spilling down into billowing light-filled clouds and an infinite mountain valley, a second small floating island far away. Yellow flowers in foreground. Summer sunlight, beautiful turquoise sky with painterly cream clouds. Match the animation painting with thick dark cel outlines on subjects. Only the landscape and scenery, no characters, no type or border.",
+  "refs": [
+    "masters/clearsky.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1096
+}

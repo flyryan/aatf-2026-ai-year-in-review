@@ -1,0 +1,11 @@
+{
+  "prompt": "Illustrate a SINGLE isolated high quality 2D cel-animated character cutout on a truly transparent RGBA background. First reference is Skunky's canonical exact black and white fur markings and silver circuit traces on his black body AND huge curled white-striped tail. Second is his look for this film. Match this precise skunk with the same large bright eyes and quiff, tiny silver and red microphone headset, little black paws, black nose. Use the second image's lively expressive polished hand-inked cel shading and thick crisp clean outlines with deep navy shadows, light glints and a subtle colored rim. Keep his silhouette recognizable. Do NOT include any bit of the reference background, portal, desk or button. No atmospheric effects, no grounding shadow, no lettering, no border, no watermarks. No labels. No other characters. All edges completely visible with a thin clear margin of transparency. Big enough to fill the frame. This is a foreground animation asset for an editorial science comic. Skunky the skunk with a tied red neckerchief in a dramatic backpedaling three quarter pose. A very long strip of continuous off-white printer paper with tiny abstract teal lines like printing and a few green tick marks has spilled out and curls around Skunky's paws like a spring, spilling over his head, Skunky tries to catch the paper. His delighted astonished smile, big black eyes and raised eyebrows facing to the LEFT of the picture, big curled tail on the RIGHT. Dynamic, clean silhouette. Keep the tail markings clear. No actual writing.",
+  "refs": [
+    "reference/mascot.jpg",
+    "masters/cover.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

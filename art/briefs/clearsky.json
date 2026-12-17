@@ -1,0 +1,10 @@
+{
+  "prompt": "This is an animation background that is already complete except for one detail. Copy this exact picture pixel for pixel. Remove ONLY the four crossed spinning rotor blades/sails on the windmill, including their red wooden supports that cross diagonally. Reconstruct the missing blue sky, clouds and the small area of tower underneath. Leave the circular red-brown hub centered at the original position x=62.5%, y=29%, on the top front of the mill. It must clearly be a windmill with NO blades. I will animate and add the sails later. Keep the precise perspective, all other details, colors, style, and placement intact.",
+  "refs": [
+    "masters/valley.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}
