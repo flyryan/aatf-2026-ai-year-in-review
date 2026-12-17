@@ -63,7 +63,10 @@ def frames(p):
             for(let j=0;j<a.length;j++)total+=Math.abs(a[j]-b[j])
             return total/a.length
           }
-          const seams=[169,170.49,175,180,185,189.87,193,194.12,201.61,203,205.4,
+          // At 390 × 844 the island clears the edge just before
+          // 170.360743. Its warm light must already have faded.
+          const boardExit=w===390?[170.360743]:[]
+          const seams=[169,...boardExit,170.49,175,180,185,189.87,193,194.12,201.61,203,205.4,
                        206.7,208,217.60,218.14,218.84,219.1,219.285,219.35,225.04,225.058,226.24,227.477].map(t=>delta(draw(t-.00001),draw(t)))
           const still=[169.3,170,173,175,177,179,180.1,182,183.81,185.7,188.9,191,192.3,
             194,199,202,203.55,205.47,207.05,208.73,211.3,216.3,218,219.67,221.4,223.54,224.8,225.6,226.58,227.4,230.11]
@@ -154,7 +157,7 @@ def exercise(browser,low=False):
     silence(p)
     p.set_default_timeout(14000)
     errors=[]
-    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.on('pageerror',lambda e:errors.append((str(e),e.stack)))
     p.on('request',lambda r:errors.append(r.url[:100]) if r.url.startswith('http') else None)
     if low:
         p.add_init_script("""{const fn=HTMLCanvasElement.prototype.getContext;

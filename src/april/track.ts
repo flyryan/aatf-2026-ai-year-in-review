@@ -63,7 +63,9 @@ export function passBoard(c:C,move:ReturnType<typeof panToKey>,t:number,g:Board,
       ctx.restore()
     }
     ctx.save()
-    ctx.globalAlpha*=room
+    // The pool of lamplight extends beyond the brass frame, especially
+    // on phones. Let it recede before we stop drawing the island.
+    ctx.globalAlpha*=room*(1-ease(632,978,board.left))
     spot(ctx,592,363,453,227,'#14090bce','#160806ae','#19090400')
     paint(ctx,'M374 361L882 452L804 532Q781 557 715 559L255 452Z','#260f0b55')
     ctx.globalCompositeOperation='screen'

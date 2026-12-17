@@ -1,4 +1,4 @@
-import {type C,ease,type,tint} from '../overture/paint.ts'
+import {type C,ease,type,tint,windowed} from '../overture/paint.ts'
 import {shots} from './copy.ts'
 import {lit,total} from './glassMotion.ts'
 
@@ -14,7 +14,10 @@ export function glassCaption(c:C,w:number,h:number,t:number,low:boolean){
   const x=.058*w,y=h*(small?.057:.183)
   c.save();c.globalAlpha*=chapter
   if(small){
-    const end=y+size*(test?11.65:9.7)
+    // Keep the window light continuous across caption changes. Only
+    // deepen the shade as the explanation of the lights comes in.
+    const extra=low?Number(t>=11&&test):windowed(t,10.16,11.34,15.96,17.19)
+    const end=y+size*(9.7+1.95*extra)
     c.fillStyle=tint(c,0,0,0,end,'#061623','#061623ff','#061623dc','#061623cb','#06162300')
     c.fillRect(0,0,w,end)
   }else{
