@@ -54,9 +54,9 @@ export function scene(c:C,w:number,h:number,t:number,nocturne:Night,s:Specimen,f
 }
 
 export function drawGlass(c:C,w:number,h:number,age:number,low:boolean,room:Night,s:Specimen,g:Board){
-  const t=glassTime(age,low)
-  if(t>=panEnd){scene(c,w,h,t,room,s);return}
-  const move=panToKey(glassCamera(w,h,t),t)
-  if(move.k)scene(c,w,h,t,room,s,move.camera)
-  passBoard(c,move,t,g,room.ground)
+  if(age>=0||low){scene(c,w,h,glassTime(age,low),room,s);return}
+  const elapsed=age+panEnd
+  const move=panToKey(glassCamera(w,h,0),elapsed)
+  if(move.k)scene(c,w,h,age,room,s,move.camera)
+  passBoard(c,move,elapsed,g,room.ground)
 }

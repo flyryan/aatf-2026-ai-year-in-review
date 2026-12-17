@@ -5,7 +5,7 @@ import {lit,total} from './glassMotion.ts'
 const gold='#ffd17a',paper='#fff7e3'
 export function glassCaption(c:C,w:number,h:number,t:number,low:boolean){
   const small=w/h<1.12
-  const chapter=low?1:ease(.91,1.29,t)*(1-ease(23.52,23.95,t))
+  const chapter=low?1:ease(0,.42,t)*(1-ease(23.52,23.95,t))
   if(chapter<=0)return
   const test=t>=6&&t<16,access=t>=16
   const shot=shots[test?1:access?3:0]

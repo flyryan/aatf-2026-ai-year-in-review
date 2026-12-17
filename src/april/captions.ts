@@ -10,14 +10,14 @@ const ink='#081929',gold='#ffd17a',ivory='#fff7e3'
 
 export function caption(c:C,w:number,h:number,t:number,low:boolean){
   if(t<cut.proof){
-    const age=t-cut.glass
-    if(!low&&age<.39){
+    const age=t-cut.glass,elapsed=t-cut.start
+    if(!low&&elapsed<.62){
       c.save()
-      c.globalAlpha*=1-ease(0,.39,age)
-      marchCaption(c,w,h,cut.glass,false)
+      c.globalAlpha*=1-ease(0,.62,elapsed)
+      marchCaption(c,w,h,cut.start,false)
       c.restore()
     }
-    glassCaption(c,w,h,age,low)
+    if(age>=0)glassCaption(c,w,h,age,low)
     return
   }
   const index=shots.findLastIndex(s=>s.at<=t)

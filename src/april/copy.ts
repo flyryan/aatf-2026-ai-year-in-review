@@ -12,7 +12,7 @@ export const shots:Shot[]=[
   {at:cut.glass,date:'April 7, 2026',
     headline:['Anthropic unveiled',['Claude Mythos',1.23],['Preview.',1.23]],
     detail:['It found a 27-year-old','OpenBSD vulnerability.'],
-    scene:'The camera pans from the windmill to a brass key. A butterfly lifts off, turns and spreads its glass wings.'},
+    scene:'A butterfly lifts off the key, turns and spreads its glass wings.'},
   {at:cut.test,date:'April 7, 2026',
     headline:['In Anthropic’s Firefox','lab test, Opus 4.6 built','a working exploit',['twice.',1.31]],
     detail:[],
@@ -46,7 +46,7 @@ export const shots:Shot[]=[
     detail:[],
     scene:'The scorecard turns. Ace beat one pro in December 2025 and three more in March 2026. The paper appeared a year after the original matches.'}
 ]
-export const descriptions:[number,string][]=shots.flatMap(({at,date,headline,detail,scene}):[number,string][]=>{
+const reports=shots.flatMap(({at,date,headline,detail,scene}):[number,string][]=>{
   const line=[date.replace('  ·  ','. ')+'.',sentence(headline),sentence(detail),scene].filter(Boolean).join(' ')
   if(at===cut.flight)return [
     [at,[limits.january.date+'.',limits.name+limits.january.version+limits.action,limits.amount+limits.january.count,limits.unit+'.','A hundred paper planes fly over the city.'].join(' ')],
@@ -54,3 +54,7 @@ export const descriptions:[number,string][]=shots.flatMap(({at,date,headline,det
   ]
   return [[at,line]]
 })
+export const descriptions:[number,string][]=[
+  [cut.start,'The camera moves along the table from the windmill to a glass butterfly perched on a brass key.'],
+  ...reports
+]

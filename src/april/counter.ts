@@ -1,7 +1,7 @@
 import {ease} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 
-// 212 s to 217.60 s. This is the same cam curve as in april-score.py.
+// 216 s to 221.60 s. This is the same cam curve as in april-score.py.
 // One counter tooth per press contact, with a physical roll into each stop.
 export function feed(t:number){
   if(t<1)return 0

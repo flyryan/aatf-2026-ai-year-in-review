@@ -3,9 +3,10 @@ import {type Frame,dolly,lens,plate} from '../march/camera.ts'
 import {harborCamera,modelBoard} from '../march/harbor.ts'
 import {scripted} from '../march/route.ts'
 import {backEdge} from './bench.ts'
+import {panEnd} from './timing.ts'
 
 export type Board={board:HTMLImageElement,plaster:HTMLImageElement}
-export const panEnd=1.49
+export {panEnd}
 export const sketchStart=1.12
 
 // Each prop has fixed coordinates on the bench. The lens travels;
@@ -18,15 +19,18 @@ export function inDrawing(f:Frame,x:number,y:number,s:number):Frame{
 }
 export function panToKey(end:Frame,t:number){
   const from=harborCamera(end.w,end.h,scripted(11))
-  const k=ease(.015,panEnd,t)
+  // Ease into the move, stay wide while both props are in the shot,
+  // and settle on the key before bringing in the first line of April.
+  const u=ease(0,panEnd,t)
+  const k=u+.039*Math.sin(2*Math.PI*u)
   const s=.87*end.width/from.width
   const x=end.left-s*1001,y=backEdge(x+s*570)-12*s
   const start=onTable(from,x,y,s)
   const camera=dolly(start,end,618,427,k)
-  const pull=camera.width*.29*4*k*(1-k)
+  const pull=camera.width*.457*4*k*(1-k)
   camera.width+=pull
-  camera.left-=pull*.41
-  camera.top-=pull*.39*end.h/end.w
+  camera.left-=pull*.324
+  camera.top-=pull*.329*end.h/end.w
   return {k,camera,board:inDrawing(camera,x,y,s)}
 }
 

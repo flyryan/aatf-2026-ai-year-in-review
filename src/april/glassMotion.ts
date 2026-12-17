@@ -14,6 +14,7 @@ export function lit(t:number){
 export const deskEnd=24
 export function glassTime(t:number,low:boolean){
   if(!low)return t
+  if(t<0)return 0
   if(t<6)return 4.26
   if(t<11)return 9.6
   return t<16?14.74:21.83
@@ -47,7 +48,7 @@ export function flight(t:number){
   // The hindwings follow the leading edges by a fraction of a beat.
   const flap=(lag:number)=>{
     const x=t-lag
-    const open=keys(x,[[0,1.26],[1.18,1.21],[1.56,1.36],[2.08,.023],[2.61,1.13],[3.09,.044],
+    const open=keys(x,[[-4,1.31],[-1.37,1.205],[0,1.26],[1.18,1.21],[1.56,1.36],[2.08,.023],[2.61,1.13],[3.09,.044],
       [3.68,1.16],[4.25,.093],[5.24,.38],[7.7,.058],[10.47,.11],[11.48,.016],[14.48,.08],
       [15.168,.32],[16.146,.08],[17.62,.996],[18.36,.082],[19.14,1.19],[20.04,.22],
       [20.94,1.27],[21.8,1.12],[23.5,1.27],[25,1.235]])

@@ -21,23 +21,23 @@
       ],
       "film": {
         "order": 1,
-        "seconds": 24,
+        "seconds": 28,
         "line": "Anthropic unveiled Claude Mythos Preview. It found a 27-year-old OpenBSD vulnerability.\nIn Anthropic’s Firefox lab test, Opus 4.6 built a working exploit twice.\nMythos succeeded 181 times. Each light marks a successful attempt.\nAnthropic restricted access to Mythos. Apple and Microsoft joined Project Glasswing to patch flaws before attackers could exploit them.",
-        "move": "The camera pans from March’s windmill to a butterfly perched on a key. Three wingbeats lift it into a turn. Two lights appear in the glass wings, then fade. For Mythos, 181 lights sweep across the same wings. The butterfly banks, slows and lands back on the key.",
-        "sound": "Brass hinges click with the wingbeats. Two glass notes mark the Opus results. A rising run of 181 notes follows for Mythos. The key taps the wood on landing.",
+        "move": "The camera takes four seconds to move along the table from March’s windmill to a butterfly perched on a brass key. The April 7 headline appears as the camera settles. Three wingbeats lift it into a turn. Two lights appear in the glass wings, then fade. For Mythos, 181 lights sweep across the same wings. The butterfly banks, slows and lands back on the key.",
+        "sound": "A clarinet answers the piano as the key comes into view. Brass hinges click with the wingbeats. Two glass notes mark the Opus results. A rising run of 181 notes follows for Mythos. The key taps the wood on landing.",
         "cues": [
           {
-            "at": 0
+            "at": 4
           },
           {
-            "at": 6
+            "at": 10
           },
           {
-            "at": 11,
+            "at": 15,
             "append": true
           },
           {
-            "at": 16
+            "at": 20
           }
         ]
       }
@@ -141,7 +141,7 @@
   "summary": "Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model.",
   "caption": "Anthropic unveiled Claude Mythos Preview. It found a 27-year-old security flaw in OpenBSD.",
   "spot": "w25",
-  "seconds": 63,
+  "seconds": 67,
   "direction": "Date Anthropic’s announcement April 7 and Mozilla’s Firefox release April 21. Each light on the butterfly marks a successful test attempt. Each mark on the paper represents a fix Mozilla shipped. Skunky grips the stamp with his left paw, fingers in front of the handle.",
   "feature": "w25",
   "film": {

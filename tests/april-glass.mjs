@@ -23,15 +23,17 @@ test('the camera starts on March’s last frame and keeps the board, key and pag
     const paper=shot(w,h,663,259,tall?Math.max(521,834*w/h):Math.max(891,540*w/h),tall?.5:.68,tall?.629:.466)
     match(panToPaper(end,paper,paper,0).camera,end)
     match(panToPaper(end,paper,paper,sketchStart).paper,paper)
-    let shared=0,last,origin,page
-    for(let i=0;i<90;i++){
+    assert.equal(panEnd,4)
+    let shared=0,both=0,last,origin,page
+    for(let i=0;i<=panEnd*60;i++){
       const {camera,board}=panToKey(start,i/60)
       const x=(frame,u)=>(u-frame.left)/frame.width
       const y=(frame,v)=>(v-frame.top)*w/h/frame.width
       const key=x(camera,608)
-      if(i)assert.ok(last>=key-1e-8&&last-key<.024)
+      if(i)assert.ok(last>=key-1e-8&&last-key<.011)
       last=key
       if(key<1&&x(board,787)>.02&&y(board,105)<.98&&y(camera,422)>.02)shared++
+      if(x(camera,730)<1&&x(board,744)>.02&&y(board,105)<.98&&y(camera,422)>.02)both++
       // Express both objects in the same world space at every frame.
       const root=(a,b)=>({left:a.left-b.left*a.width/b.width,top:a.top-b.top*a.width/b.width,width:a.width/b.width})
       const q=panToPaper(end,paper,paper,i/60)
@@ -40,16 +42,17 @@ test('the camera starts on March’s last frame and keeps the board, key and pag
       match(root(camera,board),origin)
       match(root(q.camera,q.paper),page)
     }
-    assert.ok(shared>=18,'no room to see both the windmill and key at '+w)
+    assert.ok(both>=36,'both props must be in frame together at '+w)
+    assert.ok(shared>=80,'no room to see both the windmill and key at '+w)
   }
 })
 
 test('the second test starts from zero and every reflection follows the recorded score',()=>{
-  assert.deepEqual(opus.map(t=>april.glass+t),[177.60,178.02])
+  assert.deepEqual(opus.map(t=>april.glass+t),[181.60,182.02])
   assert.equal(lit(opus[1]),0)
-  assert.equal(april.glass+glintTime(1),180.50)
-  assert.equal(april.glass+glintTime(total),183.20)
-  assert.equal(april.glass+keyContact,189.87)
+  assert.equal(april.glass+glintTime(1),184.50)
+  assert.equal(april.glass+glintTime(total),187.20)
+  assert.equal(april.glass+keyContact,193.87)
   assert.equal(total,181)
   for(let n=1;n<=181;n++){
     const t=glintTime(n)
@@ -81,7 +84,7 @@ test('the butterfly perches in profile and banks through a full turn before show
     assert.ok(f.heading<=flight((i-1)/60).heading)
     if(f.angle>.9&&f.angle>flight((i-1)/60).angle&&f.angle>flight((i+1)/60).angle)strokes.push(i)
   }
-  assert.deepEqual(strokes.map(i=>i/60+april.glass).map(t=>Math.round(t*10)),[1706,1716,1727,1866,1881])
+  assert.deepEqual(strokes.map(i=>i/60+april.glass).map(t=>Math.round(t*10)),[1746,1756,1767,1906,1921])
 })
 
 test('all four wings rotate on rigid axes and clear the caption through takeoff and landing',()=>{

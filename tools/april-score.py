@@ -2,10 +2,12 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""Original AATF score through April. All times are absolute seconds.
+"""Original AATF score through April.
 
 Run uv run --offline tools/april-score.py with March's master in place.
-The April instruments enter under the last 1.3 seconds of March's release.
+The pan starts under the last 1.3 seconds of March's release. The two
+existing performances keep their recording times and move together by
+PAN seconds at mixdown, including all harp, wing and pencil contacts.
 This script only writes the two April audio files.
 """
 from importlib.util import module_from_spec, spec_from_file_location
@@ -22,7 +24,9 @@ ROOT = HERE.parent
 PREVIOUS = ROOT / "working/march/score.wav"
 WAV = ROOT / "working/april/score.wav"
 AAC = ROOT / "public/april/score.m4a"
-START, PICKUP, SKETCH, END = 167, 167.70, 193, 232
+START, PICKUP, SKETCH, TAIL = 167, 167.70, 193, 232
+PAN = 4
+END = TAIL+PAN
 
 spec = spec_from_file_location("march", HERE / "march-score.py")
 m = module_from_spec(spec)
@@ -40,6 +44,24 @@ noise, uniform, resonance = o.noise, o.uniform, o.resonances
 piano, strings, bass, chime = o.piano, o.strings, o.bass, o.chime
 place, section, pizz, wind = j.place, j.section, j.pizz, j.wind
 harp, horn = m.harp, m.horn
+
+
+def across_the_table():
+    # Pick up the open fifth from the windmill and let the clarinet
+    # answer the piano across the desk. A single high harmonic catches
+    # the edge of the key as it comes into view on the right.
+    section(167.73,3.28,(45,50,57,62),-34,.82,1.04)
+    harp(168.15,57,-28,-.24,2.77)
+    piano(168.83,62,-28.6,-.17,3.31,.48)
+    bass(169.05,38,-30,3.46)
+    wind(169.29,64,-32.2,.83,flute=False)
+    section(169.87,3.55,(43,50,59,64),-34,.91,1.08)
+    wind(170.12,62,-31.4,1.83,flute=False)
+    harp(170.54,59,-30,.13,2.67)
+    harp(171.12,74,-30.8,.39,2.73)
+    strings(171.06,2.49,69,-35,.21,.53,.38,.81,3)
+    for side in (-.55,.55):
+        o.air(168.95,4.45,-46,94,489,side,1.83,1.97,.24)
 
 
 def workshop():
@@ -543,8 +565,8 @@ def verify(path,original):
         assert np.array_equal(original[:prefix],y[:prefix])
     loudness, lra, tp = o.meter(["-i",str(path)])
     print(f"{path.name} {len(y)/SR:.3f} s  {loudness} LUFS  {lra} LU LRA  {tp} dBTP")
-    for a,b in ((167,170),(170,175),(175,180),(180,185),(185,193),
-                (193,203),(203,211),(211,221),(221,225),(225,231)):
+    for a,b in ((167,169),(169,173),(173,179),(179,184),(184,189),(189,197),
+                (197,207),(207,215),(215,225),(225,229),(229,235)):
         block = y[a*SR:b*SR]
         floor = np.sqrt(np.mean(block.reshape(-1,SR//10,2)**2,axis=1)).min()
         mono = np.mean(block.mean(axis=1)**2)/np.mean(block**2)
@@ -565,20 +587,23 @@ def render():
     # Mix independent performances. This keeps the later cues and their
     # dynamics intact while the workshop and the sketch overlap for 1.3 s.
     scenes = (
-        (START,SKETCH,((310,workshop),(311,movement),(312,glass)),
+        (0,START,174,((313,across_the_table),),
+         (167,169,171.5,174),(.92,.83,1.09,.95)),
+        (PAN,START,SKETCH,((310,workshop),(311,movement),(312,glass)),
          (167,169,172,175,178,181,183.2,185,189,193),
          (.94,.84,1.09,.88,.94,1.04,1.21,1.08,.86,.94)),
-        (SKETCH-2,END,((302,factors),(306,graphite),(303,flight),(307,wings),
+        (PAN,SKETCH-2,TAIL,((302,factors),(306,graphite),(303,flight),(307,wings),
                       (301,report),(305,rollers),(304,journal),(308,rally),(309,scorecard)),
          (191,193,199,203,206,210.49,211.82,217,220.6,222,225,228,232),
          (.94,.81,.96,1,1.12,1.19,.91,1.04,.87,1.02,1.04,.87,.91)),
     )
-    for start,end,parts,positions,widths in scenes:
+    for shift,start,end,parts,positions,widths in scenes:
         x = perform(start,end,parts,positions,widths)
         loudness, _, peak = o.meter(raw,x.astype("<f4").tobytes())
-        trim = min(-17.9-loudness,-2.25-peak)
-        print(f"{start}–{end} s  {loudness:.1f} LUFS  {peak:.1f} dBTP  trim {trim:+.1f} dB")
-        score[start*SR:end*SR] += amp(trim)*x
+        target = -20.7 if shift==0 else -17.9
+        trim = min(target-loudness,-2.25-peak)
+        print(f"{start+shift}–{end+shift} s  {loudness:.1f} LUFS  {peak:.1f} dBTP  trim {trim:+.1f} dB")
+        score[(start+shift)*SR:(end+shift)*SR] += amp(trim)*x
     for path in (WAV,AAC):
         path.parent.mkdir(exist_ok=True,parents=True)
     subprocess.run(["ffmpeg","-v","error","-y",*raw,"-c:a","pcm_s24le",str(WAV)],

@@ -64,18 +64,18 @@ def frames(p):
             return total/a.length
           }
           // At 390 × 844 the island clears the edge just before
-          // 170.360743. Its warm light must already have faded.
-          const boardExit=w===390?[170.360743]:[]
-          const seams=[169,...boardExit,170.49,175,180,185,189.87,193,194.12,201.61,203,205.4,
-                       206.7,208,217.60,218.14,218.84,219.1,219.285,219.35,225.04,225.058,226.24,227.477].map(t=>delta(draw(t-.00001),draw(t)))
-          const still=[169.3,170,173,175,177,179,180.1,182,183.81,185.7,188.9,191,192.3,
-            194,199,202,203.55,205.47,207.05,208.73,211.3,216.3,218,219.67,221.4,223.54,224.8,225.6,226.58,227.4,230.11]
+          // 172.698350. Its warm light must already have faded.
+          const boardExit=w===390?[172.698350]:[]
+          const seams=[169,...boardExit,173,179,184,189,193.87,197,198.12,205.61,207,209.4,
+                       210.7,212,221.60,222.14,222.84,223.1,223.285,223.35,229.04,229.058,230.24,231.477].map(t=>delta(draw(t-.00001),draw(t)))
+          const still=[169.3,170.8,172.54,174,177,179,181,183,184.1,186,187.81,189.7,192.9,195,196.3,
+            198,203,206,207.55,209.47,211.05,212.73,215.3,220.3,222,223.67,225.4,227.54,228.8,229.6,230.58,231.4,234.11]
             .map(t=>delta(draw(t,true),draw(t+.28,true)))
-          const repeat=[169.03,169.26,169.54,169.96,170.33,171.63,173.14,176.64,177.74,
-            178.28,178.62,178.93,179.07,181.72,183.73,186.4,187.2,188.4,191.1,
-            193.76,194.14,197.62,198.57,200.35,201.02,201.46,202.73,203.47,204.06,205.12,205.4,206.05,206.7,207.91,208,210.31,211.82,213.5,216.75,
-            217.1,217.55,218.14,218.81,219.1,219.17,219.35,219.64,220.2,220.52,221.62,222.57,224.35,225.02,225.46,226.73,227.47,228.06,229.12,231.91].map(t=>{
-              const a=draw(t);draw(t<195?217.7:171.27);return delta(a,draw(t))
+          const repeat=[169.03,169.26,169.54,169.96,170.72,171.54,172.29,173.39,174.33,175.63,177.14,180.64,181.74,
+            182.28,182.62,182.93,183.07,185.72,187.73,190.4,191.2,192.4,195.1,
+            197.76,198.14,201.62,202.57,204.35,205.02,205.46,206.73,207.47,208.06,209.12,209.4,210.05,210.7,211.91,212,214.31,215.82,217.5,220.75,
+            221.1,221.55,222.14,222.81,223.1,223.17,223.35,223.64,224.2,224.52,225.62,226.57,228.35,229.02,229.46,230.73,231.47,232.06,233.12,235.91].map(t=>{
+              const a=draw(t);draw(t<199?221.7:175.27);return delta(a,draw(t))
             })
           return {seams,still:Math.max(...still),repeat:Math.max(...repeat)}
         }""",[w,h])
@@ -86,10 +86,10 @@ def frames(p):
     # the wall must stay dark until the diagonal meets the wood. On a
     # phone the golden lip should be followed by the dark face of the slab.
     for w,h,t,points in [
-        (1600,600,214.2,[(396,507),(437,501),(459,498),(595,477),(666,466)]),
-        (1600,600,218.8,[(149,513),(198,506),(225,501),(389,476),(474,463)]),
-        (390,844,214.2,[(98,675),(157,661),(217,646),(278,631),(350,614)]),
-        (390,844,218.8,[(64,707),(130,691),(197,675),(265,658),(345,639)]),
+        (1600,600,218.2,[(396,507),(437,501),(459,498),(595,477),(666,466)]),
+        (1600,600,222.8,[(149,513),(198,506),(225,501),(389,476),(474,463)]),
+        (390,844,218.2,[(98,675),(157,661),(217,646),(278,631),(350,614)]),
+        (390,844,222.8,[(64,707),(130,691),(197,675),(265,658),(345,639)]),
     ]:
         contrasts=p.evaluate("""([w,h,t,points])=>{
           capture(t,w,h)
@@ -137,7 +137,7 @@ def game(p,low):
     p.keyboard.press('ArrowLeft')
     p.keyboard.press('s')
     state(p,'end')
-    assert read(p)==232
+    assert read(p)==236
     expect(p.locator('#notes')).to_be_hidden()
     p.keyboard.press('Escape')
     expect(p.locator('#playroom')).to_be_hidden()
@@ -180,24 +180,24 @@ def exercise(browser,low=False):
     state(p,'paused')
     if not low:audit(p,'paused')
     expect(p.locator('#challenge')).to_be_hidden()
-    assert p.locator('#elapsed').inner_text().endswith('/ 3:52')
+    assert p.locator('#elapsed').inner_text().endswith('/ 3:56')
     p.keyboard.press('m')
     expect(p.locator('#sound')).to_have_attribute('aria-label','Enable sound')
     p.keyboard.press('m')
     for time,phrase in [(130,'77.1%'),(135,'about 100'),(143.6,'tea bag'),(151,'your phone'),
-                        (159.5,'55 games'),(167,'0.51%'),(170,'27-year-old'),(176,'Opus 4.6'),(181,'181 times'),
-                        (187,'Project Glasswing'),(194,'60-year-old'),(202.7,'divides another'),
-                        (204,'Kimi K2.5'),(205.4,'up to 300'),(212,'271 security flaws'),
-                        (222,'April 2025'),(230,'four pros')]:
+                        (159.5,'55 games'),(167,'0.51%'),(170,'butterfly'),(174,'27-year-old'),(180,'Opus 4.6'),(185,'181 times'),
+                        (191,'Project Glasswing'),(198,'60-year-old'),(206.7,'divides another'),
+                        (208,'Kimi K2.5'),(209.4,'up to 300'),(216,'271 security flaws'),
+                        (226,'April 2025'),(234,'four pros')]:
         seek(p,time)
         cue=p.locator('#screen').get_attribute('aria-label')
         assert phrase in cue,cue
         expect(p.locator('#caption')).to_have_text(cue)
-    for t in [167.56,169.47,170.58,172.94,177.45,178.47,181.23,184.95,186.45,189.76,193.54,194.14,198.67,200.33,201,203.32,205.6,206.7,208,210.45,213.76,217.54,218.14,218.81,219.10,219.35,219.64,220.2,222.67,224.33,225,227.32,229.6]:
+    for t in [167.56,169.47,170.58,171.54,172.92,174.58,176.94,181.45,182.47,185.23,188.95,190.45,193.76,197.54,198.14,202.67,204.33,205,207.32,209.6,210.7,212,214.45,217.76,221.54,222.14,222.81,223.10,223.35,223.64,224.2,226.67,228.33,229,231.32,233.6]:
         compare_seek(p,t)
     p.locator('#position').focus()
     p.keyboard.press('ArrowRight')
-    assert abs(read(p)-230.6)<.03
+    assert abs(read(p)-234.6)<.03
     p.set_viewport_size(dict(width=320,height=568))
     p.keyboard.press('s')
     expect(p.locator('#month')).to_have_value('169')
@@ -214,7 +214,7 @@ def exercise(browser,low=False):
     p.locator('#story-w29 button').click()
     state(p,'playing')
     p.wait_for_timeout(175)
-    assert 211<=read(p)<212.8
+    assert 215<=read(p)<216.8
     p.keyboard.press('s')
     state(p,'paused')
     p.keyboard.press('Escape')
@@ -235,9 +235,9 @@ def exercise(browser,low=False):
     assert read(p)<1.6
     p.keyboard.press('k')
     p.goto('about:blank')
-    p.goto(base+'#t=204.24')
+    p.goto(base+'#t=208.24')
     state(p,'paused')
-    assert read(p)==204.24
+    assert read(p)==208.24
     assert 'Kimi K2.5' in p.locator('#screen').get_attribute('aria-label')
     assert '300' not in p.locator('#screen').get_attribute('aria-label')
     if not low:frames(p)

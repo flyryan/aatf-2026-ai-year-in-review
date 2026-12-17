@@ -197,7 +197,11 @@
     }
     if(shot.cues){
       const cue=shot.cues.findLast(q=>q.at<=at-shot.start);
-      if(get("spoken").textContent!==cue.text)get("spoken").textContent=cue.text;
+      const caption=cue?.text||"No caption";
+      if(get("spoken").textContent!==caption){
+        get("spoken").textContent=caption;
+        get("spoken").classList.toggle("noCaption",!cue);
+      }
     }else if(shot.clock){
       const state=fermatAt(at-shot.start);
       const caption=shot.line.split("\n")[state.phase==="done"?1:0];

@@ -32,13 +32,18 @@ def exercise(p):
     elapsed = 0
     for index,row in enumerate(rows):
         value = p.locator('#spoken').text_content()
-        assert value==(row["On screen"] or "No caption").splitlines()[0],(elapsed,value,row)
+        pan = row["Chapter"]=="April" and int(row["Seconds"])==28
+        first = "No caption" if pan else (row["On screen"] or "No caption").splitlines()[0]
+        assert value==first,(elapsed,value,row)
         assert row['In (hh:mm:ss)']==f'00:{elapsed//60:02d}:{elapsed%60:02d}'
         assert p.input_value("#playhead")==str(elapsed)
         assert p.locator('#scenePicker option:checked').text_content()==row["Chapter"]
         interval=int(row["Seconds"])
-        if row["Chapter"]=="April" and interval==24:
+        if pan:
             release,opus,mythos,access=row["On screen"].splitlines()
+            p.clock.fast_forward(3900)
+            expect(p.locator('#spoken')).to_have_text("No caption")
+            p.clock.fast_forward(100)
             expect(p.locator('#spoken')).to_have_text(release)
             for dt,caption in [(6,opus),(5,opus+' '+mythos),(5,access)]:
                 p.clock.fast_forward(dt*1000)

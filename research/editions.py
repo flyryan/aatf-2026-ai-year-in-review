@@ -105,7 +105,7 @@ def screen_script():
             ids=['s46','s56']
         captions=line.split('\n')
         if cues:
-            assert not clock and cues[0]['at']==0 and not cues[0].get('append')
+            assert not clock and cues[0]['at']>=0 and not cues[0].get('append')
             cuts=[start+cue['at'] for cue in cues]+[end]
         else:
             cuts=[start,start+14,end] if clock else [start,end]
@@ -113,7 +113,7 @@ def screen_script():
         for caption,a,b in zip(captions,cuts,cuts[1:]):
             # A continuous shot needs one settling interval. A new
             # caption on the same picture can use its whole interval.
-            settle=1.5 if a==start or not cues else 0
+            settle=max(0,1.5-(a-start)) if cues else 1.5
             assert b > a and len(caption.split())*60 <= 150*(b-a-settle), (name, caption)
         timeline.append(dict(month=name, start=start, end=end, line=line,
                              direction=staging, sound=sound, refs=mini_links(ids),

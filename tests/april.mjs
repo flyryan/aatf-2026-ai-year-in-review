@@ -14,27 +14,27 @@ import {catchPose,incoming} from '../src/april/catch.ts'
 const read=path=>readFileSync(path,'utf8')
 const near=(x,y,tolerance=1e-6)=>assert.ok(Math.abs(x-y)<tolerance,x+' vs '+y)
 
-test('April preserves all 30 reports and their citations, with five chronological jumps over 63 seconds',()=>{
+test('April preserves all 30 reports and their citations, with five chronological jumps over 67 seconds',()=>{
   const chapter=JSON.parse(read('research/outline/04.json'))
   const stories=[chapter,...chapter.beats].filter(v=>v.film).sort((a,b)=>a.film.order-b.film.order)
   assert.deepEqual(stories.map(s=>s.refs[0]),['w25','primitive','m35','w29','s22'])
-  assert.deepEqual(stories.map(s=>s.film.seconds),[24,10,8,10,11])
+  assert.deepEqual(stories.map(s=>s.film.seconds),[28,10,8,10,11])
   let at=169
   for(const [i,s] of stories.entries()){
     const cues=shots.filter(q=>q.at>=at&&q.at<at+s.film.seconds)
-    assert.equal(cues[0].at,at)
+    assert.equal(cues[0].at,at+(i===0?4:0))
     if(i===0){
       assert.deepEqual(s.film.cues.map(q=>at+q.at),cues.map(q=>q.at))
-      assert.deepEqual(s.film.cues.filter(q=>q.append).map(q=>q.at),[11])
+      assert.deepEqual(s.film.cues.filter(q=>q.append).map(q=>q.at),[15])
       assert.deepEqual(s.film.line.split('\n'),cues.map(q=>[sentence(q.headline),sentence(q.detail)].filter(Boolean).join(' ')))
     }else assert.equal(cues.map(q=>sentence(q.headline)).join(' '),s.film.line)
     at+=s.film.seconds
   }
-  assert.equal(at,232)
+  assert.equal(at,236)
   assert.equal(at-169,chapter.seconds)
   const html=read('april.html').split('data-sources="169"')[1].split('</dialog>')[0]
   const jumps=Array.from(html.matchAll(/data-jump="(\d+)"[^>]+>.*?Apr (\d+)<\/button>/g))
-  assert.deepEqual(jumps.map(m=>[+m[1],+m[2]]),[[169,7],[193,13],[203,20],[211,21],[221,22]])
+  assert.deepEqual(jumps.map(m=>[+m[1],+m[2]]),[[169,7],[197,13],[207,20],[215,21],[225,22]])
   const more=Array.from(html.matchAll(/<details><summary><span>Apr (\d+)/g),m=>+m[1])
   assert.equal(more.length,25)
   assert.match(html,/Each light on the butterfly represents one successful attempt/)
@@ -55,19 +55,20 @@ test('April preserves all 30 reports and their citations, with five chronologica
 
 test('accessible descriptions separate January’s limit, the 2025 matches and the 2026 publication',()=>{
   const cues=new Map(descriptions)
-  assert.deepEqual([...cues.keys()],[169,175,180,185,193,203,205.4,211,221,226.24])
-  for(const s of shots)assert.ok(cues.get(s.at===203?205.4:s.at).includes(sentence(s.headline)))
-  assert.match(cues.get(169),/April 7.*Mythos Preview.*27-year-old.*OpenBSD/)
-  assert.match(cues.get(175),/Firefox.*twice.*successful attempt/)
-  assert.match(cues.get(180),/181 times/)
-  assert.match(cues.get(185),/restricted access.*Project Glasswing.*patch flaws/)
-  assert.match(cues.get(193),/Liam Price.*6, 10 and 15.*2, 3 and 5/)
-  assert.match(cues.get(203),/January 27.*Kimi K2\.5.*up to 100/)
-  assert.doesNotMatch(cues.get(203),/300/)
-  assert.match(cues.get(205.4),/April 20.*Kimi K2\.6.*up to 300/)
-  assert.match(cues.get(211),/April 21.*271 security flaws.*Firefox.*Claude Mythos Preview/)
-  assert.match(cues.get(221),/April 2025.*lost both matches.*illustrates.*three of five/)
-  assert.match(cues.get(226.24),/April 22, 2026.*four pros.*one pro in December 2025 and three more in March 2026/)
+  assert.deepEqual([...cues.keys()],[169,173,179,184,189,197,207,209.4,215,225,230.24])
+  for(const s of shots)assert.ok(cues.get(s.at===207?209.4:s.at).includes(sentence(s.headline)))
+  assert.match(cues.get(169),/windmill.*butterfly.*key/)
+  assert.match(cues.get(173),/April 7.*Mythos Preview.*27-year-old.*OpenBSD/)
+  assert.match(cues.get(179),/Firefox.*twice.*successful attempt/)
+  assert.match(cues.get(184),/181 times/)
+  assert.match(cues.get(189),/restricted access.*Project Glasswing.*patch flaws/)
+  assert.match(cues.get(197),/Liam Price.*6, 10 and 15.*2, 3 and 5/)
+  assert.match(cues.get(207),/January 27.*Kimi K2\.5.*up to 100/)
+  assert.doesNotMatch(cues.get(207),/300/)
+  assert.match(cues.get(209.4),/April 20.*Kimi K2\.6.*up to 300/)
+  assert.match(cues.get(215),/April 21.*271 security flaws.*Firefox.*Claude Mythos Preview/)
+  assert.match(cues.get(225),/April 2025.*lost both matches.*illustrates.*three of five/)
+  assert.match(cues.get(230.24),/April 22, 2026.*four pros.*one pro in December 2025 and three more in March 2026/)
 })
 
 test('the graphite tracks the point of the pencil and the chord follows the three pairwise factors',()=>{
@@ -85,7 +86,7 @@ test('the graphite tracks the point of the pencil and the chord follows the thre
     const [x,y]=pairs[i]
     assert.notEqual(y%x,0)
     assert.equal(n,gcd(x,y))
-    near(cut.proof+at,[198.18,199.16,200.14][i])
+    near(cut.proof+at,[202.18,203.16,204.14][i])
   }
 })
 
@@ -122,10 +123,13 @@ test('the stamp stays attached to one arm through the reach, contact and release
     prev=b
   }
   const down=pressPose(contact)
-  near(cut.press+contact,219.10)
+  near(cut.press+contact,223.10)
   near(down.x,692);near(down.y,436.88)
   near(down.lift,0);near(down.reach,1)
-  assert.ok(read('tools/april-score.py').includes('place('+(cut.press+contact).toFixed(2)+',(block'))
+  const score=read('tools/april-score.py')
+  const pan=Number(score.match(/^PAN = (\d+)$/m)[1])
+  assert.equal(pan,cut.glass-cut.start)
+  assert.ok(score.includes('place('+(cut.press+contact-pan).toFixed(2)+',(block'))
   assert.equal(compression(contact-.01),0)
   assert.ok(compression(contact+.04)>1.8)
   assert.equal(compression(release),0)

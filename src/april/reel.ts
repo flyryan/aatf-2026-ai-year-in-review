@@ -48,7 +48,7 @@ export class April{
     const {width:w,height:h}=this.canvas
     const {c,proof,plates:im}=this
     c.save()
-    if(t<cut.proof)drawGlass(c,w,h,t-start,low,this.night,this.glass,this.playset)
+    if(t<cut.proof)drawGlass(c,w,h,t-cut.glass,low,this.night,this.glass,this.playset)
     else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.sky,this.night,this.glass)
     else if(t<cut.press)drawFlight(c,w,h,t-cut.flight,low,im.sky)
     else if(t<cut.rally)drawPress(c,w,h,t-cut.press,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
