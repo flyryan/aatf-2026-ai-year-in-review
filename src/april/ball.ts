@@ -37,7 +37,19 @@ export function playerAt(t:number){
   const ready=ease(.22,.54,t)+ease(1.97,2.46,t)-ease(.83,1.49,t)-ease(2.83,3.72,t)
   const x=141-42*ready+75*f
   const y=keys(t,[[0,311],[.37,342],[.52,331],[.74,297],[1.37,329],[1.92,323],[2.4,348],[2.642,289],[3.43,334],[4.78,320]])
-  return {x,y,angle:.026+.177*ready-.332*f,k:.334+.012*ready,narrow:1-.19*f}
+  const angle=.026+.177*ready-.332*f
+  const stroke=(at:number)=>ease(at-.233,at+.026,t)-ease(at+.06,at+.48,t)
+  // Seen from overhead, +x is across the table and +z is toward us.
+  // One clockwise turn around the vertical carries the paddle AND grip.
+  const yaw=.433+.187*ready+.424*(stroke(.62)+stroke(2.54))
+  const a=Math.cos(angle),b=Math.sin(angle),u=Math.cos(yaw),v=Math.sin(yaw)
+  const elevation=.117,co=Math.cos(elevation),si=Math.sin(elevation)
+  const project=(x:number,y:number,z:number):[number,number,number]=>{
+    const right=a*x-b*y,down=b*x+a*y
+    const depth=v*right+u*z
+    return [u*right-v*z,co*down+si*depth,co*depth-si*down]
+  }
+  return {x,y,angle,k:.334+.012*ready,yaw,project}
 }
 
 export function robotAt(t:number){

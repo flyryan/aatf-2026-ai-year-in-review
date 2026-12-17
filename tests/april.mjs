@@ -209,6 +209,32 @@ test('two forehands and two replies from Ace alternate with three bounces and cl
   }
 })
 
+test('the forearm, fist and hitting face turn clockwise as one rigid grip on both drives',()=>{
+  const wrist=[-250,91,39],index=[-1,108,22],butt=[-229,199,0],edge=[137,-6,8.2]
+  const length=(p,q)=>Math.hypot(...p.map((v,i)=>v-q[i]))
+  for(const at of [.62,2.54]){
+    let last=0
+    for(let i=-27;i<=0;i++){
+      const {project}=playerAt(at+i/120)
+      const right=project(0,0,-1)[0]
+      assert.ok(right>=last)
+      last=right
+      for(const end of [index,butt,edge]){
+        near(length(project(...wrist),project(...end)),length(wrist,end))
+      }
+    }
+    const ready=playerAt(at-.23),hit=playerAt(at)
+    assert.ok(hit.project(0,0,-1)[0]>.84)
+    // The cuff turns toward us as the blade face narrows. A rotation
+    // in screen space alone would leave the two spans unchanged.
+    const cuff=p=>p.project(-250,91,-5)[0]-p.project(-250,91,83)[0]
+    const face=p=>p.project(137,-6,8.2)[0]-p.project(-134,-2,8.2)[0]
+    assert.ok(cuff(hit)>1.36*cuff(ready))
+    assert.ok(face(hit)<.69*face(ready))
+    assert.ok(playerAt(at+.25).project(0,0,-1)[0]<last)
+  }
+})
+
 test('December flips once and March counts one, two, three on the four recorded clicks',()=>{
   const score=read('tools/april-score.py').split('def scorecard():')[1].split('def journal():')[0]
   for(const [row,n,at] of [[0,1,7.13],[1,1,7.55],[1,2,7.87],[1,3,8.19]]){

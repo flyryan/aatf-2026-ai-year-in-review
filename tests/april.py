@@ -70,22 +70,48 @@ def frames(p):
           const wingPasses=[174.66968,190.69840,192.50704]
           // At 187.20 the counter and last light change together.
           // Check the crest of the glow once all 181 lights are on.
+          // Impact sparks deliberately switch on at contact. Check the
+          // frames on either side here, then sample the contact below.
           const seams=[169,...boardExit,173,173.78,...wingPasses,175.55,175.86,176,179,184,187.264,189,189.13,
                        193.87,194.35,197,198.12,205.61,207,209.4,
-                       210.7,212,221.60,222.14,222.84,223.1,223.285,223.35,229.04,229.058,230.24,231.477].map(t=>delta(draw(t-.00001),draw(t)))
+                       211.2,213,221.60,222.14,222.84,223.1,223.285,223.35,228.5799,228.5801,229.04,229.72,230.08,
+                       230.24,231.477,232.13,232.55,232.87,233.19].map(t=>delta(draw(t-.00001),draw(t)))
+          // The reduced-motion flight changes stills at 209.4 and 211.2.
           const still=[169.3,170.8,172.54,174,177,179,181,183,184.1,186,187.81,189.7,192.9,195,196.3,
-            198,203,206,207.55,209.47,211.05,212.73,215.3,220.3,222,223.67,225.4,227.54,228.8,229.6,230.58,231.4,234.11]
+            198,203,206,207.55,209.47,210.85,211.3,212.73,215.3,220.3,222,223.67,225.4,227.54,228.8,229.6,230.58,231.4,234.11]
             .map(t=>delta(draw(t,true),draw(t+.28,true)))
           const repeat=[169.03,169.26,169.54,169.96,170.72,171.54,172.29,173.39,174.33,175.63,177.14,180.64,181.74,
             182.28,182.62,182.93,183.07,185.72,187.73,190.4,191.2,192.4,195.1,
             197.76,198.14,201.62,202.57,204.35,205.02,205.46,206.73,207.47,208.06,209.12,209.4,210.05,210.7,211.91,212,214.31,215.82,217.5,220.75,
-            221.1,221.55,222.14,222.81,223.1,223.17,223.35,223.64,224.2,224.52,225.62,226.57,228.35,229.02,229.46,230.73,231.47,232.06,233.12,235.91].map(t=>{
+            221.1,221.55,222.14,222.81,223.1,223.17,223.35,223.64,224.2,224.52,225.62,226.57,227.54,228.35,
+            228.58,229.02,229.46,229.91,230.73,231.47,232.06,232.62,232.97,233.12,235.91].map(t=>{
               const a=draw(t);draw(t<199?221.7:175.27);return delta(a,draw(t))
             })
           return {seams,still:Math.max(...still),repeat:Math.max(...repeat)}
         }""",[w,h])
         print('camera and motion',w,h,data,flush=True)
         assert max(data['seams'])<.03 and data['still']<.1 and data['repeat']<.1,data
+
+    # Sample rendered contact, separately from the trajectory tests.
+    # Both forehands hide the ball behind the black side. The two hits
+    # on Ace's red side must show ivory surrounded by red rubber.
+    for w,h,contacts in [
+        (1280,720,[(209,404,14),(988,331,11),(212,410,15),(999,304,13)]),
+        (390,844, [(76,511,6),(271,478,5),(82,513,6),(267,467,6)]),
+        (1600,600,[(259,332,18),(1240,242,13),(262,340,18),(1255,210,16)]),
+    ]:
+        for i,(x,y,r) in enumerate(contacts):
+            t=(225.62,226.57,227.54,228.58)[i]
+            centre,rim=p.evaluate("""([t,w,h,x,y,r])=>{
+              capture(t,w,h)
+              const c=document.querySelector('#screen').getContext('2d')
+              const sample=u=>[...c.getImageData(u,y,1,1).data].slice(0,3)
+              return [sample(x),sample(Math.round(x+r*1.7))]
+            }""",[t,w,h,x,y,r])
+            if i%2:
+                assert min(centre)>165 and rim[0]>rim[1]+60,('Ace',w,t,centre,rim)
+            else:
+                assert max(centre)<100,('forehand',w,t,centre)
 
     # Sample the same two edges before and during the push. In landscape
     # the wall must stay dark until the diagonal meets the wood. On a

@@ -1,6 +1,7 @@
 import {type C,ease,pulse,spot,tint,paint,oval,keys} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {lens,plate,shot} from '../march/camera.ts'
+import {drives} from './forehand.ts'
 import {drawAce} from './ace.ts'
 import {catchTime,flightAt,lastDrive,playerAt,returns,robotAt} from './ball.ts'
 import {incoming,ping} from './catch.ts'
@@ -30,20 +31,6 @@ function net(c:C){
     }else paint(c,'M-6 -1L25 -3L31 0L-6 4Z','#393737',1.16)
     c.restore()
   }
-  c.restore()
-}
-
-function drives(c:C,t:number,bat:HTMLImageElement){
-  const {x,y,k,angle,narrow}=playerAt(t)
-  c.save();c.translate(x,y);c.rotate(angle);c.scale(k,k)
-  // Pivot and foreshorten the blade around the grip. Let the sleeve
-  // extend past the left edge for the duration of the follow-through.
-  c.transform(narrow,0,.08*(1-narrow),1,0,0)
-  c.translate(-733,-254)
-  const unit=bat.width/1000
-  c.drawImage(bat,430*unit,0,570*unit,bat.height,430,0,570,562.5)
-  c.translate(430,0);c.scale(1.32/narrow,1)
-  c.drawImage(bat,0,0,430.45*unit,bat.height,-430,0,430.45,562.5)
   c.restore()
 }
 
