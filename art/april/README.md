@@ -24,7 +24,7 @@ Open the [standalone player](../../AATF-2026-April.html) and select **Play April
 
 ## Art and sound
 
-A six-second Seedance 2.5 study on Higgsfield guided the butterfly’s side profile and turn. The [flight path](../../src/april/glassMotion.ts) gives it three wingbeats on the ascent and two on the way back to the key. The [drawing](../../src/april/butterfly.ts) puts the near wing in front of the shoulder and tips the head down when the feet touch brass.
+A six-second Seedance 2.5 study on Higgsfield guided the butterfly’s side profile and turn. The [flight path](../../src/april/glassMotion.ts) gives it three wingbeats on the ascent and two on the way back to the key. The [body](../../src/april/enamel.ts) has a rigid spine, brass rings and two eyes that turn with the head. The butterfly circles once on takeoff. It banks right for the landing and keeps moving toward the key. The [near wing](../../src/april/butterfly.ts) folds over the shoulder as the feet touch brass.
 
 The early compositions show [Glasswing](glasswing.webp), [paper](factors.webp), [flight](flock.webp), [the rally](rally.webp) and [the scorecard](journal.webp). For the press, use [the frame at contact](press-frame.webp) from the browser. The left fingers curl over the front of the handle. The thumb stays behind it. His head passes in front of the press. The elbow stays low through the swing. The [pose](../../src/april/pressPose.ts) drives the [drawing](../../src/april/stamp.ts) and the compression of the paper. A five-second Seedance 2.5 study on Higgsfield guided the lean and the wrist turn. All motion in the player runs in the browser.
 
@@ -50,7 +50,7 @@ Repack the local art masters with `node tools/april-art.mjs` only when the plate
 
 ## Video exports
 
-The [April video](../../AATF-2026-April-Only.mp4), [portrait video](../../AATF-2026-April-Only-Portrait.mp4) and [silent copy](../../AATF-2026-April-Silent.mp4) run at 1080p and 30 fps. Watch Glasswing at 60 fps in [landscape](../../AATF-2026-April-Glasswing.mp4) or [portrait](../../AATF-2026-April-Glasswing-Portrait.mp4). For a 60 fps look at the movement from the formation through the scorecard, use the [widescreen detail](../../AATF-2026-April-Rally.mp4) or the [portrait detail](../../AATF-2026-April-Rally-Portrait.mp4). The [full widescreen film](../../AATF-2026-April.mp4) and [full portrait film](../../AATF-2026-April-Portrait.mp4) include the opening through April.
+The [April video](../../AATF-2026-April-Only.mp4) and [portrait video](../../AATF-2026-April-Only-Portrait.mp4) run at 1080p and 30 fps. All previews include the stereo score. Watch Glasswing at 60 fps in [landscape](../../AATF-2026-April-Glasswing.mp4) or [portrait](../../AATF-2026-April-Glasswing-Portrait.mp4). For a 60 fps look at the movement from the formation through the scorecard, use the [widescreen detail](../../AATF-2026-April-Rally.mp4) or the [portrait detail](../../AATF-2026-April-Rally-Portrait.mp4). The [full widescreen film](../../AATF-2026-April.mp4) and [full portrait film](../../AATF-2026-April-Portrait.mp4) include the opening through April.
 
 ```sh
 uv run --offline --with playwright python tools/overture-render.py --april --chapter --threads 4
@@ -59,8 +59,4 @@ uv run --offline --with playwright python tools/overture-render.py --april --gla
 uv run --offline --with playwright python tools/overture-render.py --april --rally --threads 4
 ```
 
-Repeat these commands with `--portrait` for vertical video. Assembly verifies both video streams, all 6,960 frame timestamps and the full audio track against the inputs. It uses the March video and the April chapter without re-encoding. For a clean render of all chapters, run `uv run --offline --with playwright python tools/overture-render.py --april --threads 4`.
-
-```sh
-ffmpeg -nostdin -v error -y -i AATF-2026-April-Only.mp4 -map 0:v:0 -an -c:v copy -movflags +faststart -metadata 'title=AATF’s 2026 AI Year in Review · April · Silent preview' AATF-2026-April-Silent.mp4
-```
+Repeat these commands with `--portrait` for vertical video. Assembly verifies both video streams, all 7,080 frame timestamps and the full audio track against the inputs. It uses the March video and the April chapter without re-encoding. For a clean render of all chapters, run `uv run --offline --with playwright python tools/overture-render.py --april --threads 4`.

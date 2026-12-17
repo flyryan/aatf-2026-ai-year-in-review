@@ -3,19 +3,19 @@ import {rand} from '../stage/math.ts'
 import {glintTime,total} from './glassMotion.ts'
 
 // Coordinates are measured on the 1000 × 750 production drawing.
-// The narrow path follows the antennae, pinion sockets and tail.
-const torso='M397 145H603V209L541 295V322L524 341L531 359L534 382L531 408L527 424L524 444L524 480L530 517V615H470V517L476 480L476 444L473 424L469 408L466 382L469 359L476 341L459 322L459 295L397 209Z'
+// Only the wings use the original glass drawing. The body is solid.
 const upper='M0 18H393L389 211 L476 319 L473 362 L462 374 Q392 364 268 380 L143 394H0Z'
 const lower='M133 715H469L476 455L473 425L468 398L465 378Q393 363 267 379L204 404L135 425Z'
 type Pin={x:number,y:number,at:number}
 export type Plate={im:HTMLCanvasElement,gloss:HTMLCanvasElement,x:number,y:number,w:number,h:number}
 export type Wing=Plate&{sign:number,hind:boolean,pins:Pin[]}
-export type Specimen={wings:Wing[],body:Plate,dot:HTMLCanvasElement,flare:HTMLCanvasElement}
+export type Specimen={wings:Wing[],dot:HTMLCanvasElement,flare:HTMLCanvasElement}
 
 // Choose only clear panes. A point on a brass rim would look like a rivet.
 // Each pass of the harp crosses the image in the opposite direction.
 function pinpoints(data:Uint8ClampedArray){
   const pins:Pin[]=[]
+  const clear=(k:number)=>data[k+3]>209&&data[k+2]>143&&data[k+1]>145
   const ends=[0,1+Math.floor(180*(.16/3+.84/9)),1+Math.floor(180*(.32/3+.84*4/9)),total]
   const bounds=[85,192,346,603]
   for(let pass=0;pass<3;pass++){
@@ -27,7 +27,8 @@ function pinpoints(data:Uint8ClampedArray){
         const seed=200134*pass+130*i+j+31
         const x=Math.floor(66+868*rand(seed*2)),y=Math.floor(bounds[pass]+(bounds[pass+1]-bounds[pass])*rand(seed*2+1))
         const k=(y*1000+x)*4
-        if(data[k+3]<209||data[k+2]<143||data[k+1]<145||Math.abs(x-500)<56||Math.abs(y-377)<8)continue
+        if(Math.abs(x-500)<56||Math.abs(y-377)<16||!clear(k))continue
+        if(!clear(k-8)||!clear(k+8)||!clear(k-8000)||!clear(k+8000))continue
         let dist=2600
         for(const p of pins)dist=Math.min(dist,(x-p.x)**2+(y-p.y)**2)
         for(const p of band)dist=Math.min(dist,(x-p.x)**2+(y-p.y)**2)
@@ -55,30 +56,29 @@ function gleam(star:boolean){
 
 export function prepareSpecimen(im:HTMLImageElement):Specimen{
   const sample=sheet(1000,750)
-  sample.drawImage(im,0,0,1000,750)
-  const lights=pinpoints(sample.getImageData(0,0,1000,750).data)
   const scale=im.width/1000
   function cut(x:number,y:number,w:number,h:number,path:string,sign:number):Plate{
     const c=sheet(Math.ceil(w*scale),Math.ceil(h*scale))
     c.scale(c.canvas.width/w,c.canvas.height/h);c.translate(-x,-y)
-    c.save()
-    if(sign===1){c.translate(1000,0);c.scale(-1,1)}
-    c.clip(new Path2D(path))
-    if(sign===1){c.translate(1000,0);c.scale(-1,1)}
-    c.drawImage(im,0,0,1000,750)
-    c.restore()
-    if(sign){
-      // Leave the enamel and the brass opaque. The bluish, pale glass
-      // transmits the workshop and catches a moving stripe of window light.
-      const pix=c.getImageData(0,0,c.canvas.width,c.canvas.height),a=pix.data
-      for(let i=0;i<a.length;i+=4){
-        if(!a[i+3])continue
-        const glass=ease(72,168,a[i+2])*ease(86,174,a[i+1])
-        a[i+3]*=1-.42*glass
-        a[i]*=1-.26*glass;a[i+1]*=1-.119*glass;a[i+2]*=1-.025*glass
-      }
-      c.putImageData(pix,0,0)
+    // Sample only what survives the cut. The bright tips of the painted
+    // antennae would otherwise contribute lights that float in midair.
+    for(const ctx of [c,sample]){
+      ctx.save()
+      if(sign===1){ctx.translate(1000,0);ctx.scale(-1,1)}
+      ctx.clip(new Path2D(path))
+      if(sign===1){ctx.translate(1000,0);ctx.scale(-1,1)}
+      ctx.drawImage(im,0,0,1000,750)
+      ctx.restore()
     }
+    // Leave the brass opaque. The bluish, pale glass transmits the workshop.
+    const pix=c.getImageData(0,0,c.canvas.width,c.canvas.height),a=pix.data
+    for(let i=0;i<a.length;i+=4){
+      if(!a[i+3])continue
+      const glass=ease(72,168,a[i+2])*ease(86,174,a[i+1])
+      a[i+3]*=1-.42*glass
+      a[i]*=1-.26*glass;a[i+1]*=1-.119*glass;a[i+2]*=1-.025*glass
+    }
+    c.putImageData(pix,0,0)
     const g=sheet(Math.ceil(w*.75),Math.ceil(h*.75))
     g.drawImage(c.canvas,0,0,g.canvas.width,g.canvas.height)
     g.globalCompositeOperation='source-in'
@@ -90,10 +90,11 @@ export function prepareSpecimen(im:HTMLImageElement):Specimen{
   for(const sign of [-1,1])for(const hind of [true,false]){
     const part=hind?cut(sign===1?523:130,360,347,355,lower,sign):
       cut(sign===1?523:20,38,457,366,upper,sign)
-    const pins=lights.filter(p=>Math.sign(p.x-500)===sign&&(p.y>377)===hind)
-    wings.push({...part,sign,hind,pins})
+    wings.push({...part,sign,hind,pins:[]})
   }
-  return {wings,body:cut(396,145,208,469,torso,0),dot:gleam(false),flare:gleam(true)}
+  const lights=pinpoints(sample.getImageData(0,0,1000,750).data)
+  for(const w of wings)w.pins=lights.filter(p=>Math.sign(p.x-500)===w.sign&&(p.y>377)===w.hind)
+  return {wings,dot:gleam(false),flare:gleam(true)}
 }
 
 export function plate(c:C,p:Plate,shine=0){

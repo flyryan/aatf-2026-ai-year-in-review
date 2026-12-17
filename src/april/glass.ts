@@ -1,20 +1,28 @@
-import {type C,ease,spot,tint,oval,windowed,pulse} from '../overture/paint.ts'
+import {type C,ease,mix,spot,tint,oval,windowed,pulse} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {lens,shot,dolly} from '../march/camera.ts'
 import {moonlight,type Night} from './bench.ts'
 import {type Board,panToKey,passBoard,panEnd,sketchStart} from './track.ts'
 import {type Specimen} from './specimen.ts'
-import {flight,glassTime,lit,total,deskEnd} from './glassMotion.ts'
+import {flight,glassTime,lit,total,deskEnd,crossing,approach,descent} from './glassMotion.ts'
 import {butterfly} from './butterfly.ts'
 
 export function glassCamera(w:number,h:number,t:number){
   const a=w/h,small=a<1.12
-  const stand=1-ease(1.48,4.12,t),end=ease(18.27,21.65,t)
+  const stand=1-ease(1.48,4.12,t),end=approach(t)
   const u=small?.5:.685,v=small?.592:.484
-  const main=shot(w,h,685,263,small?Math.max(622,a*839):Math.max(967,a*556),u,v)
-  const desk=shot(w,h,627,386,small?Math.max(404,a*558):Math.max(676,a*367),u,small?.605:.557)
-  const detail=shot(w,h,611,401,small?Math.max(373,a*521):Math.max(624,a*331),u,small?.607:.536)
-  return end?dolly(main,detail,625,446,end):dolly(main,desk,661,431,stand)
+  const startX=685-crossing(t),wide=small?Math.max(622,a*839):Math.max(967,a*556)
+  if(!end){
+    const main=shot(w,h,startX,263,wide,u,v)
+    const desk=shot(w,h,627,386,small?Math.max(404,a*558):Math.max(676,a*367),u,small?.605:.557)
+    return dolly(main,desk,661,431,stand)
+  }
+  // Track the turn in the horizontal plane first. Tilting down before
+  // the insect begins its descent would push the raised wing out of shot.
+  const detail=small?Math.max(373,a*521):Math.max(624,a*331)
+  const drop=descent(t)
+  return shot(w,h,mix(startX,611,end),mix(263,401,drop),wide*(detail/wide)**end,
+    u+end*(small?.047:.045),mix(v,small?.607:.536,drop))
 }
 export function scene(c:C,w:number,h:number,t:number,nocturne:Night,s:Specimen,f=glassCamera(w,h,t)){
   const dark=windowed(t,5.95,8.11,14.31,18.13)

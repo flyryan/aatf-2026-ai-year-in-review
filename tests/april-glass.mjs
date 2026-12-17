@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {flight,glassTime,lit,glintTime,total,opus,keyContact} from '../src/april/glassMotion.ts'
+import {project} from '../src/april/enamel.ts'
 import {glassCamera} from '../src/april/glass.ts'
 import {april} from '../src/april/timing.ts'
 import {panToKey,panToPaper,panEnd,sketchStart} from '../src/april/track.ts'
@@ -77,14 +78,48 @@ test('the butterfly perches in profile and banks through a full turn before show
   }
   assert.ok(flight(1.6).heading-flight(5).heading>2*Math.PI)
   assert.equal(flight(14.2).profile,0)
-  assert.ok(Math.abs(flight(keyContact).heading-flight(0).heading+4*Math.PI)<1e-8)
+  assert.ok(Math.abs(flight(keyContact).heading-flight(0).heading+2*Math.PI)<1e-8)
   const strokes=[]
   for(let i=91;i<keyContact*60;i++){
     const f=flight(i/60)
-    assert.ok(f.heading<=flight((i-1)/60).heading)
+    const prev=flight((i-1)/60)
+    if(i<=14*60)assert.ok(f.heading<=prev.heading)
+    else assert.ok(f.heading>=prev.heading)
     if(f.angle>.9&&f.angle>flight((i-1)/60).angle&&f.angle>flight((i+1)/60).angle)strokes.push(i)
   }
   assert.deepEqual(strokes.map(i=>i/60+april.glass).map(t=>Math.round(t*10)),[1746,1756,1767,1906,1921])
+})
+
+test('the head leads a single right bank and the camera never overtakes it on the way to the key',()=>{
+  let last=flight(14.5),angle=Math.atan2(-last.axis[1],-last.axis[0]),braking=false
+  for(let i=14.5*120+1;i<=Math.ceil(keyContact*120);i++){
+    const t=i/120,f=flight(t)
+    assert.ok(f.axis[0]<0&&f.x>=last.x-1e-8,'drifts left at '+t)
+    const next=Math.atan2(-f.axis[1],-f.axis[0])
+    if(next<angle)braking=true
+    if(braking)assert.ok(next<=angle+1e-6,'turns back after levelling at '+t)
+    for(const [w,h] of views){
+      const a=glassCamera(w,h,t-1/120),b=glassCamera(w,h,t)
+      const u=(last.x-a.left)/a.width,v=(f.x-b.left)/b.width
+      assert.ok(v>=u-1e-8,'apparent reversal at '+t+' on '+w)
+    }
+    angle=next;last=f
+  }
+  assert.ok(braking)
+  assert.equal(last.x,flight(0).x)
+  assert.equal(last.y,flight(0).y)
+})
+
+test('head, spine and tail keep their lengths through the turn and never collapse end-on',()=>{
+  for(let i=0;i<=24*120;i++){
+    const f=flight(i/120)
+    assert.ok(Math.hypot(f.axis[0],f.axis[1])>.75,'end-on at '+i/120)
+    for(const [side,along,up] of [[0,-55,-6],[0,226,0],[-7,-75,1],[7,-75,1],[30,-11,0]]){
+      const [x,y]=project(f,side,along,up)
+      const z=side*f.base[2]+along*f.axis[2]+up*f.normal[2]
+      assert.ok(Math.abs(Math.hypot(x,y,z)-Math.hypot(side,along,up))<1e-8)
+    }
+  }
 })
 
 test('all four wings rotate on rigid axes and clear the caption through takeoff and landing',()=>{

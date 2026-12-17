@@ -12,6 +12,12 @@ export function lit(t:number){
   return 1+Math.floor((total-1)*(.16*u+.84*u*u)+1e-8)
 }
 export const deskEnd=24
+export const keyContact=20.87
+// The camera tracks the hovering butterfly as it crosses the bench.
+// At the end of the display the key is just ahead of its right wing.
+export const crossing=(t:number)=>161*ease(4.88,13.54,t)
+export const approach=(t:number)=>ease(15.07,keyContact,t)
+export const descent=(t:number)=>ease(16.13,keyContact,t)
 export function glassTime(t:number,low:boolean){
   if(!low)return t
   if(t<0)return 0
@@ -27,23 +33,27 @@ export function flight(t:number){
   const hover=windowed(t,1.61,4.16,18.24,keyContact)
   const perched=1-windowed(t,1.61,2.38,19.9,keyContact)
   const display=windowed(t,4.66,7.89,14.68,18.69)
-  const cruise=windowed(t,4.02,5.53,16.28,17.76)
-  const pitchUp=ease(3.66,4.89,t),bank=ease(17.22,20.67,t)
+  const cruise=windowed(t,4.02,5.53,14.26,16.74)
+  const pitchUp=ease(3.76,4.89,t),bank=ease(14.32,19.34,t)
   // Turn in the plane of the desk, then pitch up to show the glass.
   // Angles stay unwrapped. Interpolation by the shortest arc would
   // silently remove the orbit between the perch and the close-up.
   const perch=1.97
-  const heading=perch-(perch+TAU)*ease(1.62,4.84,t)-(TAU-perch)*bank
+  const departure=perch-(perch+TAU)*ease(1.62,4.84,t)
+  // One turn on takeoff. On the way down the head leads the right
+  // wing towards the key. No extra lap or reversal at the perch.
+  const heading=departure+perch*bank
   const orbit=Math.cos(heading)-Math.cos(perch)
   const away=1-ease(4.03,5.58,t)
-  const x0=keys(t,[[0,690],[3.64,690],[6.9,683],[12,676],[15.2,683],[17.92,715],[24,715]])
-    +hover*6*Math.sin(1.35*t)
-  const x=mix(614+71*orbit+17*pulse(t,3.56,.47),x0,cruise)
-  const y=keys(t,[[0,441],[1.61,441],[2.67,316],[3.17,303],[3.69,319],[4.66,264],[5.93,282],
-    [7.99,265],[10.33,278],[11.2,264],[14.89,267],[16.97,242],[18.37,271],[19.65,369],[20.45,414],[keyContact,441]])
-    +hover*(6*Math.sin(2.234*t)+2.28*Math.cos(1.67*t))
+  const drift=hover*(1-ease(12.61,14.49,t))
+  const x0=keys(t,[[0,690],[3.64,690],[6.9,683],[12,676],[14.51,683]])-crossing(t)+drift*6*Math.sin(1.35*t)
+  const x=mix(614+71*orbit+17*pulse(t,3.56,.47),mix(x0,614,approach(t)),ease(4.02,5.53,t))
+  const y=keys(t,[[0,441],[1.61,441],[2.67,302],[3.09,305],[3.57,346],[4.66,264],[5.93,282],
+    [7.99,265],[10.33,278],[11.2,264],[14.66,267],[16.13,263]])
+    +drift*(6*Math.sin(2.234*t)+2.28*Math.cos(1.67*t))
+    +178*descent(t)-9*windowed(t,17.61,18.36,19.15,20.02)
   const size=keys(t,[[0,.275],[1.89,.275],[2.76,.224],[3.24,.258],[4.71,.516],[6.17,.494],[8.21,.54],[10.68,.538],
-    [14.27,.582],[16.3,.516],[17.69,.395],[18.62,.249],[19.86,.302],[keyContact,.275]])
+    [14.27,.582],[16.3,.489],[18.27,.337],[keyContact,.275]])
   // Three unhurried strokes on the way up, two strokes to brake.
   // The hindwings follow the leading edges by a fraction of a beat.
   const flap=(lag:number)=>{
@@ -55,13 +65,13 @@ export function flight(t:number){
     return open+(.061-.051*display)*hover*Math.sin(5.04*x)
   }
   const angle=flap(0),lag=flap(.062)
-  const roll=-.018*perched+cruise*keys(t,[[0,.19],[4.71,.203],[7.16,-.095],[10.27,-.027],[14.22,.013],[16.27,-.197],[19.03,.194]])+
-    hover*.034*Math.sin(2.13*t)
-  const yaw=cruise*keys(t,[[0,-.241],[4.22,-.241],[6.43,.19],[8.5,.014],[11.2,.078],[14.51,-.058],[16.84,.81],[17.42,1.03]])
-  const pitch=mix(1.185+.22*perched-.186*pulse(t,2.56,.43)-.09*pulse(t,19.11,.55),
-    .479-.28*display+.075*hover*Math.cos(2.02*t),pitchUp*(1-ease(17.21,18.76,t)))
+  const roll=-.018*perched+cruise*keys(t,[[0,.19],[4.71,.203],[7.16,-.095],[10.27,-.027],[14.22,.013]])+
+    drift*.034*Math.sin(2.13*t)+.163*windowed(t,14.54,16.87,17.95,20.53)
+  const yaw=cruise*keys(t,[[0,-.241],[4.22,-.241],[6.43,.19],[8.5,.014],[11.2,.078],[14.51,-.058]])
+  const pitch=mix(1.185+.22*perched-.48*windowed(t,1.91,2.58,3.61,4.45),
+    .479-.28*display+.075*drift*Math.cos(2.02*t),pitchUp*(1-ease(15.37,18.92,t)))
   const twist=.033*hover*Math.sin(3.79*t)
-  const tilt=.321*perched+away*.259*windowed(t,1.73,2.48,2.91,3.78)-.29*windowed(t,17.32,18.37,18.99,20.49)
+  const tilt=.321*perched+away*.259*windowed(t,1.73,2.48,2.91,3.78)+.218*windowed(t,15.08,17.12,19.06,20.78)
   const cr=Math.cos(roll),sr=Math.sin(roll),cp=Math.cos(pitch),sp=Math.sin(pitch)
   const cy=Math.cos(yaw),sy=Math.sin(yaw),ch=Math.cos(heading),sh=Math.sin(heading)
   const ct=Math.cos(tilt),st=Math.sin(tilt)
@@ -77,7 +87,8 @@ export function flight(t:number){
     const fold=(hind?lag:angle)+sign*twist
     // As the wings close, their leading edges rake back over the
     // abdomen. Turn the spars in the folded plane about each socket.
-    const sweep=sign*perched*(hind?.092:.504)
+    const rake=mix(.79*profile*ease(.2,1.1,fold),1,perched)
+    const sweep=sign*rake*(hind?.092:.504)
     const cs=Math.cos(sweep),ss=Math.sin(sweep),u=Math.cos(fold),v=sign*Math.sin(fold)
     const along=rotate(u*cs,ss,v*cs),chord=rotate(-u*ss,cs,-v*ss)
     const normal=rotate(-v,0,u)
@@ -90,7 +101,6 @@ export function flight(t:number){
 }
 
 export type Flight=ReturnType<typeof flight>
-export const keyContact=20.87
 export function keyPose(t:number){
   const contact=pulse(t,keyContact+.036,.05)
   return {x:531,y:456+1.25*contact,angle:.161-.011*contact}
