@@ -1,74 +1,58 @@
-
-import {C,ease,paint,spot,tint,type,windowed} from './paint.ts'
-import {rand} from '../stage/math.ts'
+import {C,ease,tint,type,windowed} from './paint.ts'
+import {terminals} from './terminals.ts'
 const ivory='#fff7df',gold='#ffcc69'
+const january=['In January,','5 agents','wrote code in parallel.']
+const september=['By September,','10,000 agents','had solved a','Millennium Prize Problem.']
+const change=40.5
 export const cues:[number,string][]=[
   [0,'AATF’s 2025 AI Year in Review. “2026 will be faster.”'],
-  [7,'January 2, 2026. Boris Cherny runs five Claude Code sessions in his terminal.'],
-  [12.15,'Skunky writes down the two tabs that need attention, three and five.'],
+  [6.78,'January 2, 2026. Boris Cherny ran five Claude Code agents in parallel.'],
+  [12.15,'Skunky writes a five below the five terminal windows and underlines it.'],
   [16,'Eight months later.'],
   [21.5,'The five lit windows in the glass become a city.'],
-  [25.65,'In September, one team of roughly 10,000 OpenAI agents worked on the Navier–Stokes problem.'],
-  [36,'The team started with a still fluid and a smooth force.'],
-  [39.9,'The equations predicted unbounded speed in finite time.'],
+  [25.26,'September 8, 2026. A team of roughly 10,000 OpenAI agents showed how the Navier–Stokes equations can break down.'],
+  [33.6,'The lights spiral inward and stretch into a column. Skunky watches the lights fade from the glass.'],
+  [37.28,january.join(' ')],
+  [change,september.join(' ')],
   [45,'Skunky turns the page. AATF’s 2026 AI Year in Review.']
 ]
 function veil(c:C,w:number,h:number,phone:boolean,amount:number,limit:number){
   c.save()
   c.globalAlpha*=amount
-  c.fillStyle=tint(c,0,0,phone?0:limit,phone?limit:0,'#081621fa','#081621f1','#091522d9','#08192564','#0e233500')
+  c.fillStyle=tint(c,0,0,phone?0:limit,phone?limit:0,'#081621fa','#081621f1','#091522de','#081925a1','#0e233500')
   c.fillRect(0,0,w,h)
   c.restore()
 }
 
-function terminals(c:C,x:number,y:number,width:number,t:number){
-  c.save();c.translate(x,y);c.scale(width/340,width/340)
-  for(let i=0;i<5;i++){
-    c.save()
-    c.translate(i*69,0)
-    const active=i===2?ease(7.23,7.41,t):i===4?ease(10.17,10.34,t):0
-    const chime=active*(1-ease(i===4?10.34:7.41,i===4?10.95:8.02,t))
-    if(active){
-      c.save();c.globalAlpha*=.43*active+.47*chime
-      spot(c,30,24,88,75,'#fa9228a9','#bb4a0000');c.restore()
-    }
-    c.translate(0,-5*active)
-    const col=active?gold:'#f0e9d9'
-    type(c,String(i+1),30,-11,active?21:17,col,'600 Jet','center')
-    paint(c,'M0 0 H60 V42 H0Z',active?tint(c,0,0,0,42,'#ffe7a3','#f7aa47'):'#152e3d',1.15,active?'#ffdf86':'#8fb6bf')
-    const tc=active?'#8d4717':'#94c0c5'
-    paint(c,'M7 9 l4 3 -4 3 M14 15 h6',null,1.8,tc)
-    for(let j=0;j<3;j++){
-      const tick=Math.floor(t*(3.7+i*.57))
-      c.fillStyle=tc
-      c.fillRect(8,21+5*j,11+rand(43*i+j+tick)*30,1.7)
-    }
-    c.restore()
-  }
-  c.restore()
+function dateLine(c:C,s:string,x:number,y:number,size:number,center=false){
+  type(c,s,x,y,size,gold,'600 Jet',center?'center':'left')
 }
 
 function lines(c:C,a:string[],x:number,y:number,size:number,step:number,w:number,font='700 Gotham',color=ivory,center=false){
   a.forEach((line,i)=>type(c,line,x,y+i*step,size,color,font,center?'center':'left',w))
 }
 
-export function captions(c:C,w:number,h:number,t:number,reduced:boolean){
-  if(t<6.74||t>45)return
+export function captions(c:C,w:number,h:number,t:number,reduced:boolean,tab?:[number,number]){
+  if(t<6.78)return
   c.save()
-  const r=w/h,phone=r<1.1,ref=Math.min(w,h*2),l=w*.059,sw=phone?w*.88:w*.368
+  const r=w/h,phone=r<1.12,ref=Math.min(w,h*2),l=w*.059,sw=phone?w*.88:w*.368
   const center=phone?w*.5:l
   if(t<12.16){
-    c.globalAlpha*=windowed(t,6.76,7.08,11.88,12.16)
-    veil(c,w,h,phone,1,phone?h*.421:w*.477)
+    c.globalAlpha*=windowed(t,6.78,7.04,11.88,12.13)
+    veil(c,w,h,phone,1,phone?h*.408:w*.468)
+    const headline=['Boris Cherny ran five','Claude Code agents','in parallel']
     if(phone){
-      const f=Math.min(w*.06,h*.035)
-      lines(c,['Boris Cherny runs five','Claude Code sessions','in his terminal.'],center,h*.082,f,1.14*f,sw,'700 Gotham',ivory,true)
-      const k=Math.min(w*.65,h*.45)
-      terminals(c,(w-k)*.5,h*.228,k,t)
+      const f=Math.min(w*.061,h*.035)
+      const k=Math.min(w*.604,h*.397)
+      dateLine(c,'January 2, 2026',center,.057*h,f*.68,true)
+      lines(c,headline,center,.057*h+1.38*f,f,1.11*f,sw,'700 Gotham',ivory,true)
+      terminals(c,(w-k)*.5,h*.057+4.3*f,k,t,reduced)
     }else{
-      const f=Math.min(w*.0302,h*.061)
-      lines(c,['Boris Cherny runs five','Claude Code sessions','in his terminal.'],l,h*.211,f,1.163*f,sw)
-      terminals(c,l,h*.498,Math.min(w*.274,h*.56),t)
+      const f=Math.min(w*.0302,h*.057)
+      const k=tab?tab[0]-l:w*.224
+      dateLine(c,'January 2, 2026',l,h*.105,Math.max(f*.608,Math.min(w*.021,12.5)))
+      lines(c,headline,l,h*.105+f*1.45,f,1.131*f,sw)
+      terminals(c,l,(tab?tab[1]:h*.422)-k*.071,k,t,reduced)
     }
   }else if(t>=15.89&&t<19.55){
     c.globalAlpha*=windowed(t,15.96,16.64,18.8,19.55)
@@ -79,36 +63,39 @@ export function captions(c:C,w:number,h:number,t:number,reduced:boolean){
       veil(c,w,h,false,.87,w*.427)
       lines(c,['Eight months','later'],l,h*.37,ref*.041,ref*.044,w*.314)
     }
-  }else if(t>25.52&&t<36){
-    // Let the camera clear the rooftops before the number appears.
-    const lead=windowed(t,25.52,26.42,35.38,35.99)
-    const number=ease(27.12,27.86,t),tail=ease(27.93,28.59,t)
+  }else if(t>=25.24&&t<33.55){
+    // Leave the final swell to the windows alone.
+    const lead=windowed(t,25.24,25.78,33.06,33.55)
+    const number=ease(26.42,27.12,t),tail=ease(27.08,27.52,t)
     c.globalAlpha*=lead
-    const f=phone?Math.min(w*.055,h*.038):ref*.026
-    const k=phone?Math.min(w*.156,h*.108):ref*.089
-    const y=phone?Math.min(.074*h,w*.127):h*.214
-    veil(c,w,h,phone,phone?.66:.52,phone?y+2.35*k:w*.46)
-    if(phone){
-      lines(c,['In September, one team of roughly'],center,y,f*.88,f*1.16,sw,'700 Gotham',ivory,true)
-    }else{
-      lines(c,['In September, one','team of roughly'],center,y,f,f*1.17,sw,'700 Gotham')
-    }
-    const by=y+k*.97+(phone?0:f*1.18)
+    const f=phone?Math.min(w*.054,h*.034):ref*.0252
+    const k=phone?Math.min(w*.156,h*.1):ref*.089
+    const y=phone?.057*h:h*.105
+    veil(c,w,h,phone,phone?.73:.58,phone?y+2.35*k:w*.46)
+    dateLine(c,'September 8, 2026',center,y,phone?f*.76:Math.max(ref*.0183,Math.min(w*.021,12.5)),phone)
+    lines(c,['A team of roughly'],center,y+f*1.5,f,f,sw,'700 Gotham',ivory,phone)
+    const by=y+f*1.5+k*.937
     c.save();c.globalAlpha*=number
     type(c,'10,000',center,by+(reduced?0:(1-number)*f*.35),k,gold,'900 Gotham',phone?'center':'left',sw)
     c.restore()
     c.globalAlpha*=tail
-    const end=phone?['OpenAI agents worked on','the Navier–Stokes problem.']:['OpenAI agents worked','on the Navier–Stokes','problem.']
-    lines(c,end,center,by+f*1.36,f*.94,f*1.14,sw,'700 Gotham',ivory,phone)
-  }else if(t>=36){
-    const first=t<39.97
-    c.globalAlpha*=windowed(t,36.01,36.38,44.57,44.99)
-    const f=phone?Math.min(w*.063,h*.041):ref*.027
-    veil(c,w,h,phone,.94,phone?h*.288:w*.38)
-    const copy=first?phone?['The team started with','a still fluid and a','smooth force.']:['The team started','with a still fluid','and a smooth force.']:
-      phone?['The equations predicted','unbounded speed','in finite time.']:['The equations','predicted unbounded','speed in finite time.']
-    c.globalAlpha*=first?1-ease(39.7,39.97,t):ease(39.97,40.33,t)
-    lines(c,copy,center,phone?h*.087:h*.223,f,f*1.16,phone?sw:w*.291,'700 Gotham',ivory,phone)
+    lines(c,['OpenAI agents showed how','the Navier–Stokes equations','can break down.'],center,by+f*1.35,f*.93,f*1.11,sw,'700 Gotham',ivory,phone)
+  }else if(t>=37.18){
+    // The fifth piano note lands as the new count fades in.
+    // Hold the result through the first notes of the title.
+    const first=t<change,copy=first?january:september
+    const f=phone?Math.min(w*.057,h*.038):ref*.024
+    const big=f*1.62,top=phone?h*.052+f:h*.11+f
+    const width=phone?sw:w*.347
+    // Keep the lamp shaded until the camera cuts to the overhead shot.
+    // Only the lettering fades out before the cut.
+    c.globalAlpha*=ease(37.18,37.4,t)
+    veil(c,w,h,phone,1,phone?top+f*6.4:w*.46)
+    c.globalAlpha*=1-ease(44.72,44.95,t)
+    c.globalAlpha*=first?1-ease(change-.14,change,t):ease(change,change+.14,t)
+    lines(c,[copy[0]],center,top,f,f,width,'700 Gotham',ivory,phone)
+    lines(c,[copy[1]],center,top+big*1.03,big,big,width,'900 Gotham',gold,phone)
+    lines(c,copy.slice(2),center,top+big*1.03+f*1.32,f,f*1.15,width,'700 Gotham',ivory,phone)
   }
   c.restore()
 }
