@@ -115,7 +115,7 @@ Keep the game independent of the benchmark. Show the recorded move in the film a
 
 A mechanical glasswing butterfly lights up above the workbench. Skunky sketches three numbers, follows the growing flight over the city and stamps the last of 271 Firefox fixes. A stray table tennis ball lands in his paw.
 
-Give the Mythos announcement and the Mozilla fixes their own dates. The lights count successful test attempts. The press counts fixes. Save the key for June’s Fable suspension and keep the scorecard for the return to Sony’s matches. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing)
+Date Anthropic’s announcement April 7 and Mozilla’s Firefox release April 21. Each light on the butterfly marks a successful test attempt. Each mark on the paper represents a fix Mozilla shipped. Skunky grips the stamp with his left paw, fingers in front of the handle. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing)
 
 [Read the April outline](2026-outline.md#april)
 
