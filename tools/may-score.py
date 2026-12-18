@@ -7,6 +7,7 @@
 Run uv run --offline tools/may-score.py with the 238 s April master in
 place. Only the two May audio files are written. Negative times overlap
 the final release of April's piano, starting after the last pencil stroke.
+An optional prior WAV argument preserves the untouched passages bit for bit.
 """
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
@@ -51,7 +52,7 @@ STRIKES = (1.58,1.75,1.90,2.04,2.24,2.42,2.56,2.72,2.95,3.09,3.25,3.39,3.66,4.15
 LINKS = (57, 62, 64, 66, 69, 71, 74)
 REPORTS = (28.40,33.00)
 DAWN = (57,64,66,71,74)
-LAMPS = (44.10,44.77,45.44)
+BREAKERS = (44.10,44.77,45.44)
 GOLD = (98.65,99.22,99.72,100.15,100.52,100.84,101.12,101.37,101.60)
 
 
@@ -225,36 +226,27 @@ def aerial():
 
 
 def dispatches():
-    # The strings carry D from the previous shot. A low B changes the
-    # harmony as the first sheet arrives. Leave the carriage a clear beat.
-    piano(27.08,62,-27.4,-.14,2.26,.55)
-    wind(27.26,57,-32.2,1.03,flute=False)
-    pizz(27.82,54,-30.1,.11,.59)
-    section(28.18,2.48,(47,54,62,69),-33.8,.62,.68)
-    bass(28.43,35,-28.3,2.47)
-    section(30.01,2.14,(43,50,59,66),-33.6,.64,.71)
-    section(31.67,1.86,(45,52,61,67),-32.9,.57,.63)
-    for i,(at,key) in enumerate(zip((29.02,29.52,30.11,30.95,31.78),THEME)):
-        piano(at,key-12,-27.6,-.18,2.01,.51)
-        if i%2==0:
-            wind(at+.037,key-12,-32.2,.87,flute=False)
-        pizz(at+.29,key-24,-33,.12,.45)
+    # The D at the end of Colossus stays in the piano. Drop the other
+    # voices into the low B register and let the printer take the lead.
+    piano(27.08,50,-27.7,-.14,2.51,.34)
+    section(27.11,3.82,(35,47,54,62),-33.1,.81,1.06)
+    wind(27.35,54,-32.7,1.54,flute=False)
+    bass(28.43,35,-28.1,2.94)
+    section(29.85,3.91,(40,47,54,55),-34.3,.88,1.03)
+    for i,(at,key) in enumerate(zip((29.72,30.69,31.73),(54,52,50))):
+        piano(at,key,-28.6-i*.52,-.11,2.09,.32)
+        pizz(at+.397,47,-33.1-.58*i,.14,.49)
 
-    # The second sheet answers the falling fourths with rising fifths.
-    # Its little phrase returns when the CRT wakes up and in the stars.
-    section(32.78,2.61,(50,57,62,66),-33,.66,.74)
-    section(34.67,2.38,(43,50,59,66),-32.5,.63,.81)
-    section(36.49,2.17,(42,50,57,64),-33.5,.69,.73)
-    for i,(at,key) in enumerate(zip((33,33.66,34,34.70,35.39),DAWN)):
-        harp(at,key,-27.2+.54*i,-.16+.076*i,2.65)
-        if i in (0,2,4):
-            piano(at+.019,key,-28.1+.46*i,-.16,2.78,.55)
-        if i>1:
-            wind(at-.028,key,-32+.44*i,1.16 if i==4 else .72)
-    for i,note in enumerate((71,69,66)):
-        at = 36.24+i*.48
-        harp(at,note,-28.5-i*.39,-.18,1.84)
-        wind(at-.015,note-12,-33.1,.58,flute=False)
+    # Both reports concern the same threat. The lower notes stay in
+    # place when the second sheet arrives. Hold back the resolution.
+    section(32.53,3.86,(35,47,50,54),-33.5,.86,1.1)
+    section(35.17,3.98,(33,45,47,52),-34.3,1.06,1.08)
+    bass(33.11,35,-28.7,2.68)
+    wind(34.06,55,-32.9,1.53,flute=False)
+    piano(34.37,47,-28.7,.09,2.83,.36)
+    strings(34.89,4.23,54,-35.6,-.27,.18,1.14,1.14,3)
+    piano(35.81,52,-29.2,-.15,2.44,.39)
+    piano(36.97,50,-30.1,-.21,2.58,.31)
 
 
 def wire():
@@ -288,32 +280,64 @@ def wire():
         o.tap(end+.109,level-6,side-.18,.52)
 
 
+def breaker(at,index):
+    """A short latch, the heavy contact opening and its rubber stop."""
+    t = time(.32)
+    pan = (-.21,.11,.26)[index]
+    r = (1.,1.025,.96)[index]
+    plate = resonance(t*r,[(83,.87,.056),(149,.94,.039),(243,.74,.042),
+                           (351,.46,.031),(728,.32,.024),(1359,.17,.009)])
+    latch = noise(t,512,3300)*np.exp(-t/.0067)
+    body = noise(t,75,443)*np.exp(-t/.042)
+    level = (-23.9,-24.7,-23.3)[index]
+    place(at,(plate+.63*latch+.54*body)*fade(t,.00087,.098),level,pan,.076,0)
+    stop = resonance(t*r,[(104,.69,.041),(224,.74,.034),(451,.32,.018)])
+    stop += .43*noise(t,230,1453)*np.exp(-t/.008)
+    place(at+.049,stop*fade(t,.0018,.086),level-5.6,pan-.092,.063,0)
+
+
 def tower():
-    # The pulse slows down inside the dome. The four familiar Glasswing
-    # notes sound in the clarinet below the barely bowed harmonics.
-    section(37.83,3.89,(47,54,62,66),-33,.93,1.01)
-    section(40.92,3.63,(43,50,59,64),-33.8,.91,.87)
-    for i,(at,key) in enumerate(zip((38.27,39.15,40.05,40.94),(69,74,76,78))):
-        wind(at-.01,key-12,-31.7,i*.109+.85,flute=False)
-        harp(at,key,-28.6-i*.36,-.19+.093*i,2.51)
-        strings(at+.09,1.97,key+12,-39.3,-.29,.21,.79,1.04,3)
-    piano(42.13,71,-28,-.14,2.56,.55)
-    piano(42.78,69,-29.2,-.14,1.96,.56)
-    section(43.66,2.82,(50,57,62,66),-34.4,.72,.79)
-    # Only three lit lamps get an attack. Let each one ring under the
-    # next so their intervals form a D major chord.
-    for i,(at,key) in enumerate(zip(LAMPS,(74,78,81))):
-        chime(at,-27.6-.48*i,.03+.159*i,hz(key),.56,1.31-.16*i)
-        harp(at+.006,key-12,-29.3-.41*i,-.14+.08*i,2.34)
-    section(45.83,2.05,(43,50,59,66),-32.6,.67,.61)
-    section(47.28,2.42,(45,52,59,64),-32.8,.58,.81)
-    for i,key in enumerate((71,69,66,64)):
-        at = 46.23+i*.63
-        piano(at,key,-27.4-i*.29,-.13,1.99,.51)
-        pizz(at+.29,key-12,-32.9,.27,.57)
-    # The broad exterior air from Colossus is muffled by the glass.
-    for side in (-.46,.46):
-        o.air(38.14,10.34,-46.5,88,418,side,2.29,2.66,.21)
+    # The teleprinter's last notes recede into two slowly beating bows.
+    # Neither the strings nor the fan starts a new note on a trip.
+    section(37.78,4.99,(35,42,47,50),-34.2,1.17,1.79)
+    strings(39.49,5.91,47,-32.7,.18,.16,1.53,2.01,4)
+    strings(40.37,4.11,48,-36.3,-.26,.11,1.46,1.61,3)
+    strings(40.76,5.36,35,-33.4,.07,.21,1.27,2.29,3)
+    piano(38.49,47,-29.1,-.21,2.32,.32)
+    wind(39.63,50,-33.4,1.91,flute=False)
+    piano(41.57,42,-29.3,-.17,2.32,.32)
+
+    # Each relay removes part of the transformer load. The windings
+    # follow immediately. The fan blades spin down under their inertia.
+    origin = 37.78
+    t = time(10.96)
+    load = np.ones_like(t)
+    for i,at in enumerate(BREAKERS):
+        breaker(at,i)
+        load -= (.34,.29,.37)[i]*smooth((t-(at-origin))/.053)
+    rpm = 1-.82*smooth((t-(BREAKERS[-1]-origin))/2.13)
+    theta = TAU*np.cumsum(39.5*rpm)/SR
+    blades = (.69+.25*np.sin(theta))*noise(t,93,527)
+    blades += .32*np.sin(4*theta)+.15*np.sin(8*theta)
+    motor = blades*(.39+.61*load)*rpm**1.4
+    place(origin,motor*fade(t,1.26,1.08),-32.7,-.21,.17,.046)
+    phase = TAU*50*t
+    current = .66*np.sin(phase)+np.sin(2*phase+.3)+.38*np.sin(4*phase)
+    current += .17*np.sin(6*phase)+.14*noise(t,128,341)
+    place(origin,current*load*fade(t,1.01,.51),-30.6,.18,.14,.054)
+
+    # Rain on the workshop windows is still audible once the plant
+    # has gone quiet. A few impacts reach the sill through the glass.
+    for side in (-.64,.64):
+        t = time(12.38)
+        gust = .8+.16*o.drift(t,1.8)+.11*o.drift(t,7.7)
+        rain = .86*noise(t,155,814)+.58*noise(t,850,3280)+.21*noise(t,2710,6920)
+        place(37.49,rain*gust*fade(t,2.31,1.07),-35.9,side,.12,.048)
+    for _ in range(156):
+        at = uniform(38.04,48.91)
+        t = time(.111)
+        body = noise(t,uniform(640,1150),uniform(1640,5310))*np.exp(-t/uniform(.004,.015))
+        place(at,body*fade(t,.0017,.032),uniform(-50.3,-42.1),uniform(-.76,.76),.14,.078)
 
 
 def pixel(at, key, span, level, side, softness):
@@ -336,7 +360,7 @@ def pixel(at, key, span, level, side, softness):
 def boot():
     # The printed dots are now five little square voices. Their response
     # divides into 88 shorter notes, moving across the CRT in rows.
-    section(48.73,3.06,(47,54,62,66),-33.7,.77,.83)
+    section(49.02,3.06,(47,54,62,66),-33.7,.55,.91)
     piano(49.09,59,-27.2,-.14,2.14,.56)
     for i,key in enumerate(THEME):
         at = 49.39+i*.31
@@ -364,8 +388,8 @@ def boot():
             side = (2*u-1)*.52*(1-2*(i%2))
             level = -34.5-.78*i+uniform(-1,.89)
             pixel(at+1.33*u,n+12,.29-.036*i,level,side,.18+.12*i)
-    # The machine starts on a warm D6/9. All five dawn notes now sound
-    # at once. A short echo introduces the opening of the windmill melody.
+    # The machine starts on a warm D6/9. A short echo introduces
+    # the opening of the windmill melody.
     section(56.12,2.78,(38,50,57,66,71),-30.8,.64,.94)
     bass(56.4,38,-24.7,2.08)
     for i,key in enumerate(DAWN):
@@ -834,7 +858,21 @@ def verify(path,previous):
         assert floor>amp(-38)**2 and mono>amp(-5)
 
 
-def render():
+def retain_pcm(score,reference,spans):
+    """Retain approved 24-bit samples when a reverb edit moves a rounding boundary."""
+    if reference is None:
+        return
+    approved = j.decoded(reference)
+    for start,end in spans:
+        original = approved[start*SR:end*SR]
+        region = score[start*SR:end*SR]
+        # Refuse to paper over a timing, performance or level change.
+        if original.shape!=region.shape or np.max(abs(original-region))>2**-23:
+            raise ValueError(f"Master differs by more than one 24-bit step in {start}–{end} s")
+        region[:] = original
+
+
+def render(reference=None):
     previous = j.decoded(PREVIOUS)
     assert len(previous)==MAY*SR
     # Independent performances share April's stereo room and hall.
@@ -852,14 +890,14 @@ def render():
     x = a.perform(START,LENGTH,parts,positions,widths)
     raw = ["-f","f32le","-ar",str(SR),"-ac","2","-i","-"]
     loudness, _, peak = o.meter(raw,x.astype("<f4").tobytes())
-    # Keep the same fader position as the shorter mix. Extra quiet bars
-    # at the end of the field should not change the other scenes.
+    # Keep the approved fader position outside the security reports.
     trim = min(4.4,-2.25-peak)
     print(f"May  {loudness:.1f} LUFS  {peak:.1f} dBTP  trim {trim:+.1f} dB")
     score = np.zeros((END*SR,2),dtype="<f4")
     score[:len(previous)] = previous
     score[(MAY+START)*SR:] += amp(trim)*x
     del x
+    retain_pcm(score,reference,((0,265),(293,374)))
     for path in (WAV,AAC):
         path.parent.mkdir(exist_ok=True,parents=True)
     subprocess.run(["ffmpeg","-v","error","-y",*raw,"-c:a","pcm_s24le",str(WAV)],
@@ -871,4 +909,4 @@ def render():
 
 
 if __name__=="__main__":
-    render()
+    render(*sys.argv[1:])

@@ -6,7 +6,8 @@
 
 Run uv run --offline tools/june-score.py with working/may/score.wav in
 place. Only the two June masters are written. The first bow comes in
-under the last 1.30 seconds of May's flute.
+under the last 1.30 seconds of May's flute. An optional prior June WAV
+argument preserves untouched passages bit for bit.
 """
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
@@ -21,7 +22,7 @@ ROOT = HERE.parent
 PREVIOUS = ROOT / "working/may/score.wav"
 WAV = ROOT / "working/june/score.wav"
 AAC = ROOT / "public/june/score.m4a"
-JUNE, START, LENGTH = 374, -2, 80
+JUNE, START, LENGTH = 374, -2, 90
 END = JUNE + LENGTH
 
 spec = spec_from_file_location("may", HERE / "may-score.py")
@@ -151,7 +152,7 @@ def route():
 
 
 def signal(at,proceed):
-    """The same lever moves each way. Its plate rings a fourth lower on red."""
+    """Use the same lever in both directions. Only green gets a note."""
     t = time(.35)
     speed = 1.0 if proceed else .84
     metal = resonance(t*speed,[(183,.86,.038),(391,.68,.032),(735,.47,.047),
@@ -159,7 +160,8 @@ def signal(at,proceed):
     metal += .31*noise(t,713,4830)*np.exp(-t/.008)
     side = .27 if proceed else -.13
     place(at,metal*fade(t,.0014,.06),-29.7,side,.23,.14)
-    electric(at,78 if proceed else 71,-26.2,side,1.91,.41)
+    if proceed:
+        electric(at,78,-26.2,side,1.91,.41)
 
 
 def joint(distance,span):
@@ -194,7 +196,6 @@ def induction():
         (41.62,43.24,(61,64,69,76),-32.2),
         (50.42,52,(62,67,71,74),-33.7),
         (53.49,55.60,(61,64,69,76),-33.5),
-        (73.80,75.80,(59,62,66,71),-34.3),
     )
     for i,(at,end,chord,level) in enumerate(bars):
         beat = (end-at)/4
@@ -322,9 +323,10 @@ def scoreboard():
     o.air(22.66,1.72,-38.4,126,700,.16,.69,.88,.28)
 
 
-def suspension():
-    # The chassis slows under a high B. The lower voices come to rest
-    # over a repeated A, leaving the chord suspended.
+def station_tail():
+    # Preserve the recorded hall at both neighbouring cuts. Only the
+    # reverb into First Proof and the pickup out of Ace are used. The
+    # cue over the red signal itself is on a separate suspension bus.
     section(23.83,2.77,(43,50,59,66),-32.9,.72,.81)
     piano(24.04,71,-26.4,-.14,2.34,.59)
     wind(24.17,66,-32.3,.89)
@@ -361,6 +363,32 @@ def suspension():
         harp(33.8+i*.201,key,-28.7-.51*i,.39-.119*i,2.34)
     horn(33.56,57,-30.4,2.43)
     strings(33.73,2.89,76,-31.6,-.24,.21,.91,.78,4)
+
+
+def suspension():
+    # The brakes carry the pulse. The last long notes hang over the
+    # train when it stops. The return to D waits for the proof scene.
+    section(23.81,2.87,(43,50,59,66),-33.4,.72,.87)
+    section(25.63,3.89,(45,52,59,62),-33.6,.74,1.26)
+    piano(24.17,59,-27.8,-.12,2.19,.43)
+    wind(24.24,54,-32.8,1.19,False)
+    for i,(at,key) in enumerate(((24,31),(24.75,43),(25,38),(25.56,43),
+                                 (26.18,33),(27.06,40),(27.45,45),(28.14,40))):
+        axle(at,key,-27.9-i*.41,.47 if i<5 else .56)
+    piano(25.86,52,-28.2,-.17,2.68)
+    wind(26.26,59,-33.5,1.49,False)
+    piano(27.58,50,-29.3,-.18,1.96)
+    section(28.32,3.98,(35,47,50,54),-33.7,.94,1.18)
+    bass(28.8,35,-28.7,2.36)
+    ribbon(28.54,59,-35.1,3.73,-.28)
+    section(31.06,3.34,(40,47,50,54),-34.1,1.1,.98)
+    for i,note in enumerate((47,54,47,50,47,52,47,50,47)):
+        electric(28.8+.665*i,note,-31.2-i*.19,.13,1.18,.18)
+    piano(30.52,54,-28.6,-.11,2.16)
+    piano(32.07,52,-28.2,-.09,2.4)
+    section(33.08,3.12,(45,52,59,62),-33.4,.82,1.04)
+    wind(33.41,57,-32.4,1.68,False)
+    ribbon(33.73,64,-34.1,2.41,-.14)
 
 
 def brake():
@@ -554,104 +582,160 @@ def chromosome():
         harp(64.36+.089*i,note,-30.7-.58*i,-.18+.13*i,2.46)
     strings(64.08,2.79,74,-32.4,-.24,.21,.77,.89,4)
     piano(65.73,66,-27.6,-.13,2.44)
-    harp(66.42,64,-28.3,.17,1.81)
-    section(66.47,2.08,(45,52,59,62),-34.3,.67,.61)
-    wind(67.04,62,-32.7,1.11)
-    pizz(67.33,57,-32.6,.13,.63)
-    pizz(67.81,59,-32.4,.19,.67)
 
 
-def seam():
-    # The laboratory's glass sound thins into a fine strand of wire.
-    # The piano keeps a long upper line over the sewing machine's pulse.
-    section(67.89,2.52,(47,54,62,69),-33.7,.69,.63)
-    harp(68.23,66,-27.8,.23,1.72)
-    piano(68.78,69,-27.3,-.16,1.71)
-    electric(69.29,71,-30.1,.14,1.24,.26)
-    for i,(root,chord,answer) in enumerate((
-        (31,(43,50,59,66),(74,71,69)),
-        (38,(50,57,64,66),(66,69,74)),
-        (35,(47,54,62,69),(71,74,78)),
-    )):
-        at = 69.80+i*2
-        section(at-.19,2.61,chord,-33.6+i*.92,.61,.64)
-        for k,offset in enumerate((0,.754,1.49)):
-            axle(at+offset,root+(0,7,12)[k],-28.3+.81*i-1.42*k,.49)
-            key = answer[k]
-            electric(at+offset+.024,key,-29.1+.73*i-k*.32,.14,.99,.47)
-            if k==0:
-                wind(at+offset-.021,key-12,-31.7+.58*i,1.31,False)
-                piano(at+offset+.014,key,-27.2+.68*i,-.14,1.79,.51)
-            if i==2:
-                strings(at+offset-.12,1.18,key,-32.3,-.25,.21,.36,.49,4)
-        for k,n in enumerate((1,2,3,2)):
-            pizz(at+.262+.5*k,chord[n],-32.4+.44*i,.24-.12*k,.51)
-    section(75.52,2.43,(45,52,59,62),-31.7,.68,.75)
-    bass(75.80,33,-26.8,1.57)
-    wind(75.68,76,-31.1,1.54)
-    harp(75.84,64,-28.5,-.12,1.67)
-    harp(76.29,69,-28.2,-.06,1.67)
-    harp(76.81,73,-28.1,.04,1.67)
-    # The thread curves back to the railway. Repeat the five train
-    # pitches in half the space. Leave D and A open for July's pickup.
-    section(77.05,3.36,(38,50,57,64,66),-31.4,.57,1.14)
-    horn(77.11,57,-31.8,2.74)
-    piano(77.30,62,-25.6,-.14,2.97,.58)
-    for i,(dt,note) in enumerate(zip((0,.29,.56,.79,1.03),CALL)):
-        harp(77.30+dt,note,-27.7-.39*i,.31-.13*i,2.28)
-        if i%2==0:
-            electric(77.31+dt,note-12,-30.9-i*.41,.11,1.87,.41)
-    wind(78.23,74,-31.4,1.82)
-    ribbon(78.13,69,-34.2,2.26,-.22)
+def cloth(at,span,level,side):
+    """Cloth dragged across the wooden machine bed in small creases."""
+    t = time(span)
+    u = t/span
+    motion = .71+.22*o.drift(t,16)+.095*o.drift(t,81)
+    lint = noise(t,237,1170)+.39*noise(t,1080,4370)+.13*noise(t,3300,5910)
+    pressure = (.77+.22*np.sin(TAU*u*1.3))*motion
+    place(at,lint*pressure*fade(t,.23*span,.37*span),level-1.5,side*(1-1.48*u),.079,0)
+
+
+def workroom():
+    # An unscored room. Air moves over a motor casing at the far wall.
+    # A sleeve brushes the table as the worker positions the material.
+    for side in (-.64,.64):
+        t = time(15.22)
+        air = noise(t,92,389)+.71*noise(t,346,1162)+.38*noise(t,1370,3870)
+        movement = .84+.12*o.drift(t,.89)+.056*o.drift(t,9.4)
+        place(66.52,air*movement*fade(t,.91,1.17),-34.9,side,.071,0)
+    t = time(15.04)
+    vent = noise(t,80,151)+.62*noise(t,238,301)+.32*noise(t,452,677)
+    place(66.53,vent*(.87+.12*o.drift(t,2))*fade(t,.88,1.22),-36.9,.03,.047,0)
+    cloth(68.08,.73,-29.4,.19)
+    cloth(69.01,.53,-31.3,-.08)
+    cloth(76.29,.67,-30.8,-.12)
+    cloth(77.30,1.14,-30.3,.13)
+    cloth(79.08,.41,-34.3,-.11)
 
 
 def machine():
-    # The quiet take-up of the thread gives the needle its upper tone.
-    t = time(1.81)
-    u = t/1.81
-    f = 561+314*smooth(u)
-    strand = np.sin(TAU*np.cumsum(f)/SR)+1.43*noise(t,802,3120)
-    place(68.08,strand*fade(t,.95,.78),-43.8,.34-.57*u,.14,.22)
-    t = time(6.43)
-    # A slow rotating bobbin, its motor enveloped by the wooden cabinet.
+    # A cabinet motor speeds up under the pedal and coasts down as the
+    # foot lifts. No concert hall send on the motor, housing or needle.
+    t = time(6.74)
     cycle = TAU*4*(t-.23)
-    phase = TAU*116*t+.26*np.sin(cycle)
-    motor = .42*np.sin(phase)+.23*np.sin(3*phase)+noise(t,136,730)
-    place(69.57,motor*(.78+.19*np.cos(cycle))*fade(t,.33,.38),-42.1,.19,.17,.06)
-    for i,at in enumerate(STITCHES):
-        rate = uniform(.97,1.04)
-        side = .21+.054*math.cos(i*TAU/24)
-        level = -32.4-(0,2.8,1.9,3.3)[i%4]+uniform(-.27,.19)
-        # The crank reaches the top on the beat, the needle bottoms out
-        # at half a cycle, and the cloth advances over the last quarter.
+    speed = .57+.43*smooth(t/.27)-.81*smooth((t-6.23)/.49)
+    phase = TAU*np.cumsum(102.6*speed)/SR+.13*np.sin(cycle)
+    motor = .34*np.sin(phase)+.17*np.sin(3.02*phase)+noise(t,136,730)
+    motor += .42*noise(t,850,2350)*(.71+.28*np.sin(cycle+.53))
+    place(69.57,motor*(.82+.17*np.cos(cycle))*fade(t,.29,.49),-30.5,.19,.079,0)
+    for at in STITCHES:
+        rate = uniform(.96,1.05)
+        side = .17+uniform(-.024,.027)
+        level = -26.9+uniform(-1.1,.74)
+        # These contacts follow stitchAt in src/june/timing.ts. The
+        # crank rises, the needle bottoms out, then the feed advances.
         t = time(.166)
-        needle = resonance(t*rate,[(235,.53,.026),(461,.63,.029),(912,.51,.019),
-                                   (1880,.24,.013),(3210,.11,.007)])
-        needle += .4*noise(t,731,4440)*np.exp(-t/.0056)
-        place(at+.125,needle*fade(t,.00096,.061),level-1.2,side,.18,.094)
-        lint = noise(t,365,2580)*np.exp(-t/.048)
-        place(at+.183,lint*fade(t,.009,.054),level-8.9,side,.18,.066)
-        hook = resonance(t*rate,[(147,.67,.028),(334,.74,.031),(648,.51,.013)])
-        hook += .31*noise(t,581,3260)*np.exp(-t/.0065)
-        place(at,hook*fade(t,.0018,.07),level-1.8,side-.06,.21,.079)
-    o.tap(75.8,-35.4,.18,.63)
-    # A small glint marks the recording light, leaving the next stroke clear.
-    electric(73.06,81,-29.6,-.27,.78,.29)
-    harp(73.06,69,-32.7,-.23,.96)
-    o.air(77.3,1.22,-42.7,418,1820,.19,.46,.72,.29)
+        needle = resonance(t*rate,[(237,.49,.016),(453,.53,.023),(912,.47,.014),
+                                   (1878,.21,.012),(3210,.12,.006)])
+        needle += .57*noise(t,641,5560)*np.exp(-t/.0058)
+        place(at+.125,needle*fade(t,.00096,.061),level,side,.065,0)
+        lint = noise(t,365,2780)*np.exp(-t/.037)
+        place(at+.183,lint*fade(t,.006,.054),level-6.2,side,.061,0)
+        hook = resonance(t*rate,[(147,.84,.017),(334,.71,.022),(648,.51,.011)])
+        hook += .55*noise(t,581,3260)*np.exp(-t/.0071)
+        place(at,hook*fade(t,.0014,.07),level-1.76,side-.06,.084,0)
+        guide = noise(t,718,4960)*np.exp(-t/.0049)
+        place(at+uniform(.039,.046),guide*fade(t,.0013,.066),level-10.4,side,.058,0)
+    # The camera is close to the worker. One dry double contact at
+    # the recording light, with the softer catch inside the housing.
+    for dt,level in ((0,-25.7),(.037,-30.6)):
+        t = time(.12)
+        shell = resonance(t,[(264,.42,.017),(673,.63,.009),(1216,.41,.007)])
+        shell += .65*noise(t,1350,5870)*np.exp(-t/.004)
+        place(73.06+dt,shell*fade(t,.00081,.031),level,-.24,.043,0)
+    o.tap(75.80,-26.9,.17,1.05)
+    o.tap(75.96,-33.1,.14,.68)
+
+
+def lamp():
+    # A physical switch on the next desk. The cabinet and loose shade
+    # move together, then the brighter upper modes settle on their own.
+    t = time(.41)
+    body = resonance(t,[(166,.58,.047),(364,.71,.039),(694,.46,.022),
+                        (1328,.26,.017),(2193,.19,.021)])
+    spring = .45*noise(t,680,4920)*np.exp(-t/.006)
+    place(80.60,(body+spring)*fade(t,.0011,.086),-26.1,.21,.19,.09)
+    o.tap(80.65,-31.6,.18,.54)
+
+
+def silicon():
+    # Let the lamp open the picture before any pitch returns. One
+    # sustained strand at first. The first conducting trace is a pulse.
+    section(80.71,2.37,(47,54,62),-34.5,.98,.67)
+    ribbon(80.81,66,-34.7,2.12,-.21)
+    harp(81.25,59,-29.6,-.08,1.94)
+    piano(81.82,66,-27.9,.12,1.86)
+    chime(82.25,-26.9,-.12,hz(74),.41,1.18)
+    carriage(82.25,84.50,31,(43,50,59,66),.89)
+    for i,key in enumerate((62,64,66,69)):
+        at = 82.25+.5625*i
+        electric(at,key,-27.3+.39*i,.16,1.28,.79)
+        wind(at-.018,key,-32.5+.47*i,.71,False)
+        harp(at+.26,key+12,-32.1+.48*i,-.29+.14*i,1.59)
+    # The traces fan out. Each pass carries the rhythm to a new octave.
+    for i,(at,root,chord) in enumerate(((84.50,38,(50,57,64,66)),
+                                        (86.00,35,(47,54,62,69)))):
+        section(at-.23,2.13,chord,-31.1+1.05*i,.58,.63)
+        bass(at,root,-25.1+.57*i,1.79)
+        tessellate(at+.024,at+1.50,chord,-34.7+.69*i,(-1)**i)
+        for k,key in enumerate((chord[1],chord[2],chord[3])):
+            on = at+.5*k
+            n = key+12
+            piano(on,n,-26.6+.36*i-k*.31,-.12,1.67)
+            strings(on-.15,1.04,n,-32+.64*i,-.24,.12,.37,.46,4)
+            axle(on+.249,root+(7,12,7)[k],-29.8+.61*i,.26)
+    section(87.23,1.52,(45,52,61,67),-31.3,.47,.66)
+    bass(87.5,33,-26.4,1.14)
+    horn(87.31,57,-30.3,1.14)
+    # The five station pitches return at the chip. The last note lands
+    # on the lit city, leaving D and A ringing for the start of July.
+    for i,(dt,key) in enumerate(zip((0,.207,.394,.582,.75),CALL)):
+        harp(87.50+dt,key,-27.4+.41*i,.31-.13*i,2.03)
+        electric(87.50+dt,key-12,-29.5-.34*i,.12,1.44,.52)
+    section(88.07,2.44,(38,50,57,64,66),-29.9,.46,.87)
+    piano(88.25,62,-24.6,-.12,2.41,.58)
+    wind(88.25,74,-30.4,1.91)
+    horn(88.08,57,-30.1,2.09)
+    ribbon(88.16,69,-33.8,2.11,-.26)
 
 
 def chapter():
-    # Each part has an independent seed and the same room as May.
-    # Open the stereo image over the train roof and in the lens.
+    # Keep the unchanged performances on their original recording
+    # length and seed. Their approved gain stays fixed at mixdown.
     parts = ((501,route),(502,rails),(503,station),(504,scoreboard),
-             (505,suspension),(506,brake),(507,preprint),(508,heat),
-             (509,laboratory),(510,droplets),(511,chromosome),
-             (512,seam),(513,machine),(514,induction))
+             (505,station_tail),(506,brake),(507,preprint),(508,heat),
+             (509,laboratory),(510,droplets),(511,chromosome),(514,induction))
     times = (-2,1,4,9,11,15,18,22,24,28,31,35,38,41,45,49,52,56,58,61,65,68,72,76,78,80)
     width = (.97,.88,.94,1.14,1.07,.89,1.02,1.21,.97,.86,.88,1.23,1.12,1.07,1.19,1.06,
              1.03,1.15,.96,.85,.94,.92,.89,1.02,1.14,1)
-    return a.perform(START,LENGTH,parts,times,width)
+    early = a.perform(START,80,parts,times,width)
+    stop = a.perform(22,37,((515,suspension),(506,brake)),times,width)
+    t = time(15)+22
+    mask = (smooth((t-24)/.51)*smooth((35-t)/.18))[:,None]
+    bed = early[(22-START)*SR:(37-START)*SR]
+    bed += (stop-bed)*mask
+
+    # The old hall, early reflections and every pitched instrument end
+    # at the cut to the worker. Only dry room and machine remain.
+    x = np.zeros(((LENGTH-START)*SR,2))
+    stop = (68-START)*SR
+    x[:stop] = early[:stop]
+    del early
+    x[stop-2*SR:stop] *= smooth((2-time(2))/1.53)[:,None]
+    room = a.perform(65,83,((512,workroom),(513,machine)),(65,68,74,79,83),
+                     (.92,.93,.91,.94,.93))
+    x[(65-START)*SR:(83-START)*SR] += room
+
+    # The switch and score for the following desk have their own bus.
+    chip = a.perform(79,LENGTH,((516,lamp),(517,silicon)),(79,81,84,87,89,90),
+                     (.91,.88,1.05,1.19,1.04,.96))
+    chip[:round(1.6*SR)] = 0
+    x[(79-START)*SR:] += chip
+    return x
 
 
 def verify(path,previous):
@@ -667,7 +751,7 @@ def verify(path,previous):
         assert -19.2<loudness<-16.8 and peak < -1.0
     assert np.max(np.abs(audio[-SR//50:])) < amp(-80)
     for start,end in ((-2,0),(0,11),(11,24),(24,35),(35,48),
-                      (48,58),(58,68),(68,76),(76,79)):
+                      (48,58),(58,68),(68,76),(76,80),(80,89)):
         x = audio[(JUNE+start)*SR:(JUNE+end)*SR]
         floor = np.mean(x.reshape(-1,SR//10,2)**2,axis=1).min()
         mono = np.mean(x.mean(axis=1)**2)/np.mean(x**2)
@@ -676,11 +760,11 @@ def verify(path,previous):
         assert floor>amp(-38)**2 and mono>amp(-5)
 
 
-def render():
+def render(reference=None):
     x = chapter()
     raw = ["-f","f32le","-ar",str(SR),"-ac","2","-i","-"]
     loudness,_,peak = o.meter(raw,x.astype("<f4").tobytes())
-    trim = min(-18.1-loudness,-2.55-peak)
+    trim = 4.8  # Keep June’s original gain through the unscored passage.
     print(f"June before mix  {loudness:.1f} LUFS  {peak:.1f} dBTP  trim {trim:+.1f} dB")
     previous = j.decoded(PREVIOUS)
     assert len(previous)==JUNE*SR
@@ -688,6 +772,7 @@ def render():
     score[:len(previous)] = previous
     score[(JUNE+START)*SR:] += amp(trim)*x
     del x
+    may.retain_pcm(score,reference,((372,398),(409,440)))
     for path in (WAV,AAC):
         path.parent.mkdir(exist_ok=True,parents=True)
     subprocess.run(["ffmpeg","-v","error","-y",*raw,"-c:a","pcm_s24le",str(WAV)],
@@ -700,4 +785,4 @@ def render():
 
 
 if __name__=="__main__":
-    render()
+    render(*sys.argv[1:])
