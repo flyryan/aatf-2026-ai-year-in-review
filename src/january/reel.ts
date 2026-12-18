@@ -1,5 +1,6 @@
 import {C,Paints,stops} from '../overture/paint.ts'
-import {Film,loadArt,resource} from '../overture/film.ts'
+import {Film,loadArt} from '../overture/film.ts'
+import {loadCels,scene,streaming} from '../overture/stream.ts'
 import {Paper} from '../overture/paper.ts'
 import {Proof} from './proof.ts'
 import {flight} from './flight.ts'
@@ -14,18 +15,12 @@ export const length=92
 export class January {
   private opening:Film
   private proof:Proof
-  private coast:Coast
+  private coast!:Coast
   private planes=new Squadron()
   private c:C
   private shade?:CanvasGradient
   static async loadPlates(){
-    const extra={} as Plates
-    const [paints]=await Promise.all([loadArt(),...plates.map(async n=>{
-      const image=new Image()
-      image.src=resource('january/'+n+'.webp')
-      await image.decode()
-      extra[n]=image
-    })])
+    const [paints,extra]=await Promise.all([loadArt(),loadCels('january',plates)])
     return {paints,extra}
   }
   static async load(canvas:HTMLCanvasElement){
@@ -36,7 +31,12 @@ export class January {
     this.opening=new Film(canvas,art)
     this.c=canvas.getContext('2d',{alpha:false})!
     this.proof=new Proof(new Paper(art),art)
-    this.coast=new Coast(images)
+    if(streaming){
+      scene(52,[art.desk,art.stock,art.crest],()=>this.proof.prepare(canvas.width/canvas.height<1.01))
+      scene(63,[images.newsroom,images.coast,images.plaster,images.meadow,images.trail,art.head,art.tail,art.torso],
+        ()=>this.prepareCoast())
+      scene(82,[images.terrain])
+    }
   }
   get landscape(){return {plaster:this.images.plaster,coast:this.images.coast,meadow:this.images.meadow}}
   get plaster(){return this.images.plaster}
@@ -46,8 +46,12 @@ export class January {
   }
   prepare(){
     this.opening.prepare()
+    this.proof.prepare(this.canvas.width/this.canvas.height<1.01)
+    this.prepareCoast()
+  }
+  private prepareCoast(){
     const {width:w,height:h}=this.canvas
-    this.proof.prepare(w/h<1.01)
+    this.coast??=new Coast(this.images)
     this.coast.postcard(w,h)
     const width=Math.min(1000,Math.max(492,w/h*562.5))
     this.planes.prepare(width,width*h/w,w/h<1.12)

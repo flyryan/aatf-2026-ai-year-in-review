@@ -1,5 +1,5 @@
 import {type C} from '../overture/paint.ts'
-import {resource} from '../overture/film.ts'
+import {loadCels,scene} from '../overture/stream.ts'
 import {February,length as start} from '../february/reel.ts'
 import {falloff} from '../february/desk.ts'
 import {drawNight} from './night.ts'
@@ -16,15 +16,19 @@ export const length=169
 export class March {
   private c:C
   static async load(canvas:HTMLCanvasElement){
-    const plates={} as Plates
-    const [earlier]=await Promise.all([February.load(canvas),...names.map(async key=>{
-      const im=new Image()
-      im.src=resource('march/'+key+'.webp')
-      await im.decode()
-      plates[key]=im
-    })])
-    await prepareTea(plates.kitchen,plates.specs,plates.cup)
-    preparePhoto(earlier.windmillPhoto,earlier.plaster)
+    const [earlier,plates]=await Promise.all([February.load(canvas),loadCels('march',names)])
+    const p=earlier.character,actor=[p.head,p.tail,p.torso]
+    scene(start,[...actor,plates.window,plates.crt,plates['arms-rest']])
+    const cup=[plates.kitchen,plates.specs,plates.cup]
+    const tea=()=>prepareTea(plates.kitchen,plates.specs,plates.cup)
+    await scene(140,[...actor,...cup],tea)
+    await scene(149,[...actor,...cup,plates.room,plates.cradle,earlier.windmillPhoto,earlier.plaster],async()=>{
+      await tea()
+      preparePhoto(earlier.windmillPhoto,earlier.plaster)
+    })
+    scene(158,[plates.board,earlier.windmillPhoto,earlier.plaster],()=>{
+      preparePhoto(earlier.windmillPhoto,earlier.plaster)
+    })
     return new March(canvas,earlier,plates)
   }
   constructor(private canvas:HTMLCanvasElement,private earlier:February,private plates:Plates){

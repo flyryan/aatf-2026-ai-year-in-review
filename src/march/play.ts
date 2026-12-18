@@ -1,3 +1,4 @@
+import {finale} from '../overture/stream.ts'
 import {shot} from './camera.ts'
 import {modelBoard} from './harbor.ts'
 import {fromMoves,solvedAt,remember,type Move,type Action} from './turn.ts'
@@ -43,6 +44,7 @@ class Chimes{
 }
 
 export function prepareGame({plaster,board}:March['playset']){
+  finale([plaster,board])
   const canvas=document.createElement('canvas'),c=canvas.getContext('2d',{alpha:false})!
   canvas.setAttribute('aria-hidden','true')
   const audio=new Chimes()

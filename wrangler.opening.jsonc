@@ -6,7 +6,10 @@
   "routes": [
     { "pattern": "2026.aatf.ai", "custom_domain": true }
   ],
+  "main": "./worker/score.mjs",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/audio/*"],
     "directory": "./working/overture/site",
     "not_found_handling": "none"
   }

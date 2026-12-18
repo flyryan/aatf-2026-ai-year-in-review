@@ -54,7 +54,14 @@ function gleam(star:boolean){
   return c.canvas
 }
 
+// June borrows just the glints. Only the April and May flights need
+// the full cutouts and the expensive per-pixel wing lighting map.
 export function prepareSpecimen(im:HTMLImageElement):Specimen{
+  let wings:Wing[]|undefined
+  return {get wings(){return wings??=cutWings(im)},dot:gleam(false),flare:gleam(true)}
+}
+
+function cutWings(im:HTMLImageElement){
   const sample=sheet(1000,750)
   const scale=im.width/1000
   function cut(x:number,y:number,w:number,h:number,path:string,sign:number):Plate{
@@ -94,7 +101,7 @@ export function prepareSpecimen(im:HTMLImageElement):Specimen{
   }
   const lights=pinpoints(sample.getImageData(0,0,1000,750).data)
   for(const w of wings)w.pins=lights.filter(p=>Math.sign(p.x-500)===w.sign&&(p.y>377)===w.hind)
-  return {wings,dot:gleam(false),flare:gleam(true)}
+  return wings
 }
 
 export function plate(c:C,p:Plate,shine=0){

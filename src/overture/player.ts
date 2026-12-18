@@ -1,4 +1,4 @@
-import {resource} from './film.ts'
+import {resource,soundtrack,streaming,need,prefetch} from './stream.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -45,17 +45,56 @@ export function player(options:Options){
   let muted=false,playing=false,poster=true,time=0,epoch=0,frame=0,last=-1,hiddenAt=0
   let cue=-1,toast=0,resumeAfter=false,arming=false
   let film:Film|undefined
+  let starting=true,buffering=false,request=0,notice=0,waitingAudio=0
+  let dragging=false,scrub=0,preview:number|undefined
+  const still=document.getElementById('still')
+  const game=document.querySelector<HTMLButtonElement>('#challenge')
+  let coverReady=true
+  const progress=document.createElement('progress')
+  progress.className='loading-progress'
+  progress.setAttribute('aria-label','Loading film')
+  const invitation=document.querySelector<HTMLElement>('.invitation')!
+  function meter(done:number,total:number){
+    progress.max=total;progress.value=done
+  }
+  function clearLoad(){
+    window.clearTimeout(notice)
+    if(progress.parentElement===grab('status'))grab('status').textContent=''
+    progress.remove()
+    el.removeAttribute('aria-busy')
+    if(game)game.disabled=false
+    buffering=false
+  }
   function message(s:string){
     clearTimeout(toast)
     grab('status').textContent=s
     toast=window.setTimeout(()=>{grab('status').textContent=''},2200)
   }
 
-  const audio=new Audio(resource(options.score))
-  audio.preload='auto'
+  const audio=new Audio()
+  audio.preload=soundtrack?'metadata':'auto'
+  audio.src=soundtrack||resource(options.score)
   audio.addEventListener('loadedmetadata',()=>{
     if(!poster&&time>0)audio.currentTime=time
   })
+  if(streaming){
+    // The native media clock can also wait for a new byte range after
+    // seeking. Only indicate a wait the viewer can actually notice.
+    const status=grab('status')
+    const clearAudio=()=>{
+      clearTimeout(waitingAudio)
+      if(status.textContent==='Buffering audio')status.textContent=''
+    }
+    audio.addEventListener('waiting',()=>{
+      clearAudio()
+      waitingAudio=window.setTimeout(()=>{
+        if(!buffering&&playing&&!audio.paused&&audio.readyState<3&&!status.textContent){
+          status.textContent='Buffering audio'
+        }
+      },500)
+    })
+    for(const event of ['playing','pause','ended','error'])audio.addEventListener(event,clearAudio)
+  }
   function mute(){
     muted=!muted;audio.muted=muted
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
@@ -84,12 +123,26 @@ export function player(options:Options){
     if(!playing)showControls()
   }
   const label=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
+  function position(at:number){
+    rail.value=String(at);rail.style.setProperty('--amount',at/length*100+'%')
+    const sec=Math.floor(at)
+    if(last!==sec){
+      rail.setAttribute('aria-valuetext',sec+' seconds of '+length)
+      grab('elapsed').textContent=label(sec)+' / '+label(length)
+      last=sec
+    }
+  }
   function render(){
-    if(!film)return
+    if(!film||starting||preview!==undefined)return
     if(poster){
+      if(!coverReady)return
+      still?.classList.remove('waiting')
       film.frameAt(reduced?-1:-1-performance.now()/1000,reduced)
       return
     }
+    position(time)
+    if(buffering)return
+    still?.classList.remove('waiting')
     film.frameAt(time,reduced)
     let idx=cues.length-1
     while(idx>0&&cues[idx][0]>time)idx--
@@ -98,19 +151,13 @@ export function player(options:Options){
       el.setAttribute('aria-label',cues[idx][1])
       grab('caption').textContent=cues[idx][1]
     }
-    rail.value=String(time);rail.style.setProperty('--amount',time/length*100+'%')
-    const sec=Math.floor(time)
-    if(last!==sec){
-      rail.setAttribute('aria-valuetext',sec+' seconds of '+length)
-      grab('elapsed').textContent=label(sec)+' / '+label(length)
-      last=sec
-    }
   }
   function resize(){
-    if(!film)return
+    if(!film||buffering)return
     const {clientWidth:w,clientHeight:h}=el
     const dpi=Math.min(2,devicePixelRatio,2160/Math.max(w,h),Math.sqrt(2550000/w/h))
-    film.resize(Math.round(w*dpi),Math.round(h*dpi))
+    const width=Math.round(w*dpi),height=Math.round(h*dpi)
+    if(starting||el.width!==width||el.height!==height)film.resize(width,height)
     render()
   }
   function pause(){
@@ -125,7 +172,10 @@ export function player(options:Options){
     if(audio.readyState>0)audio.currentTime=time
     if(time===length)pause()
     else if(atEnd)state()
+    const interrupted=buffering
+    if(waitForArt())return
     render()
+    if(interrupted&&playing)run()
   }
   function tick(now:number){
     if(poster){
@@ -143,6 +193,10 @@ export function player(options:Options){
         // Continue from the last displayed frame if sound is unavailable.
         time=Math.min(length,Math.max(time,(now-epoch)/1000))
       }
+      if(streaming){
+        if(waitForArt())return
+        prefetch(time)
+      }
       render()
       film?.prepareNext?.(time)
       if(time>=length){pause();return}
@@ -150,26 +204,78 @@ export function player(options:Options){
       frame=requestAnimationFrame(tick)
     }
   }
+  // On a cold seek, hold the last complete frame and the music at the
+  // requested position. The latest jump owns the resume, even if an older
+  // request finishes later. Pause, drag and backgrounding still win.
+  function waitForArt(gesture=false){
+    if(!streaming)return false
+    const id=++request
+    const task=need(time,(done,total)=>{if(id===request)meter(done,total)})
+    if(buffering)clearLoad()
+    if(!task)return false
+    buffering=true
+    if(game)game.disabled=true
+    grab('status').textContent=''
+    cancelAnimationFrame(frame)
+    if(gesture&&audio.paused){
+      // Authorize this same media element inside the tap on iOS. Pause
+      // in the same event before it can advance or emit any audio.
+      audio.play().catch(()=>{})
+    }
+    audio.pause()
+    el.setAttribute('aria-busy','true')
+    render()
+    notice=window.setTimeout(()=>{
+      clearTimeout(toast)
+      const what=[...document.querySelectorAll<HTMLButtonElement>('#chapters button')]
+        .findLast(b=>Number(b.dataset.jump)<=time)?.textContent||'film'
+      grab('status').textContent='Loading '+what
+      grab('status').append(progress)
+    },230)
+    task.then(()=>{
+      if(id!==request)return
+      clearLoad()
+      resize()
+      if(playing)run()
+    },()=>{
+      if(id!==request)return
+      clearLoad()
+      if(game)game.disabled=true
+      pause()
+      message('Couldn’t load this scene. Press Play to retry.')
+    })
+    return true
+  }
+  function run(){
+    audio.play().catch(e=>{
+      if(e.name==='AbortError'||!playing)return
+      if(e.name==='NotAllowedError'){
+        pause()
+        message('Press Play to continue with sound.')
+        return
+      }
+      muted=true;audio.muted=true;syncIcons()
+      message('Sound unavailable. Playback will continue silently.')
+    })
+    epoch=performance.now()-time*1000
+    frame=requestAnimationFrame(tick)
+  }
   let replayAt=options.startAt??0
   function play(fromStart=false,offset=0){
-    if(!film||notes.open)return
+    if(!film||starting||notes.open)return
     cancelAnimationFrame(frame)
     const launch=poster
     poster=false
     if(fromStart)replayAt=offset>0?(options.startAt??0):0
     if(time>=length||fromStart)time=offset
     if(audio.readyState>0&&(audio.ended||Math.abs(audio.currentTime-time)>.04))audio.currentTime=time
-    audio.play().catch(e=>{
-      if(e.name==='AbortError'||!playing)return
-      muted=true;audio.muted=true;syncIcons()
-      message('Sound unavailable. Playback will continue silently.')
-    })
     playing=true
-    epoch=performance.now()-time*1000
-    state();render()
+    state()
     if(launch||fromStart)document.body.classList.add('away')
     else showControls()
-    frame=requestAnimationFrame(tick)
+    if(waitForArt(true))return
+    render()
+    run()
   }
 
   function toggle(){
@@ -228,14 +334,31 @@ export function player(options:Options){
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&playing)pause()
   })
-  rail.addEventListener('input',()=>seek(Number(rail.value)))
-  rail.addEventListener('pointerdown',()=>{arming=playing;if(arming)pause()})
+  // A single swipe can cross a dozen scenes. Move the time display with
+  // the finger, then fetch only where it settles or lifts.
+  function commitPreview(){
+    clearTimeout(scrub)
+    const value=preview
+    preview=undefined
+    if(value!==undefined)seek(value)
+  }
+  rail.addEventListener('input',()=>{
+    const value=Number(rail.value)
+    if(!dragging||!streaming){seek(value);return}
+    preview=value
+    position(value)
+    clearTimeout(scrub)
+    scrub=window.setTimeout(commitPreview,95)
+  })
+  rail.addEventListener('pointerdown',()=>{dragging=true;arming=playing;if(arming)pause()})
   function finishSeek(){
+    dragging=false
+    commitPreview()
     if(arming&&time<length&&!document.hidden)play()
     arming=false
   }
-  window.addEventListener('pointerup',()=>{if(arming)requestAnimationFrame(finishSeek)})
-  window.addEventListener('pointercancel',()=>{arming=false})
+  window.addEventListener('pointerup',()=>{if(dragging)requestAnimationFrame(finishSeek)})
+  window.addEventListener('pointercancel',()=>{arming=false;if(dragging)finishSeek()})
   window.addEventListener('keydown',e=>{
     if(e.defaultPrevented||notes.open||e.altKey||e.metaKey||e.ctrlKey)return
     if(e.target===rail&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
@@ -264,15 +387,35 @@ export function player(options:Options){
     play(true,offset)
   }
   async function start(){
+    const at=new URLSearchParams(location.hash.slice(1)).get('t')
+    const direct=at!==null&&Number.isFinite(Number(at))
+    if(streaming)invitation.append(progress)
     film=await options.load(el)
     resize()
-    film.prepare()
+    if(streaming){
+      await need(direct?Math.max(0,Math.min(length,Number(at))):0,meter)
+    }else film.prepare()
+    starting=false
+    if(!direct&&streaming){
+      // The page already shows the film's own cover. Start the opening as
+      // soon as the printed page is ready. Skunky can come to life while
+      // the viewer chooses a chapter, without blocking that choice.
+      const animated=need(-1,()=>{})
+      if(still&&animated){
+        still.classList.add('waiting')
+        coverReady=false
+        animated.then(()=>{
+          coverReady=true
+          if(poster)render()
+        },()=>{/* Keep the still. The first room shot retries its art. */})
+      }else await animated
+    }
+    if(!direct)render()
     document.body.classList.remove('loading')
     button('start').disabled=false
-    document.querySelector('.invitation')!.textContent=options.playLabel
+    invitation.textContent=options.playLabel
     options.ready?.(jump)
-    const at=new URLSearchParams(location.hash.slice(1)).get('t')
-    if(at!==null&&Number.isFinite(Number(at))){
+    if(direct){
       poster=false;seek(Number(at));state()
     }else frame=requestAnimationFrame(tick)
     if(new URLSearchParams(location.search).has('capture')){

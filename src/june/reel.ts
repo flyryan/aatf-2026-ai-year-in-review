@@ -1,5 +1,6 @@
 import {type C,ease,pulse,sheet,spot,TAU} from '../overture/paint.ts'
 import {falloff} from '../february/desk.ts'
+import {scene} from '../overture/stream.ts'
 import {ahead} from '../overture/plates.ts'
 import {May} from '../may/reel.ts'
 import {june,onFilm,railAt,windowOffset} from './timing.ts'
@@ -74,14 +75,25 @@ export class June{
   private composite?:C
   static async load(canvas:HTMLCanvasElement){
     const [previous,plates]=await Promise.all([May.load(canvas),juneArt()])
-    return new June(canvas,previous,{...previous.newsroom,...plates})
+    const a:JuneArt={...previous.newsroom,...plates}
+    const film=new June(canvas,previous,a)
+    await film.chipScenes(plates.chip)
+    return film
   }
   constructor(private canvas:HTMLCanvasElement,private previous:May,private a:JuneArt){
     this.c=canvas.getContext('2d',{alpha:false})!
-    prepareChip(a.chip);prepareSwitch(a.panel)
+    const at=(i:number)=>june.start+joins[i][0]
+    const p=a.character
+    const debug=[a.panel,a.study]
+    const train=[p.head,p.tail,p.torso,a.cheek,a.canopy,a.engine,a.coach,a.concourse,a.river]
+    scene(june.start,[...debug,p.head,p.tail,a.rest,a.stock],()=>prepareSwitch(a.panel))
+    scene(at(0),[...debug,...train],()=>prepareSwitch(a.panel))
+    scene(at(1),[...train,a.watch])
+    scene(at(2),[a.watch,a.workroom,a.cylinders,a.walnut])
+    scene(at(4),[a.walnut,a.bench,a.study])
+    scene(at(6),[a.study,a.floor,a.machine])
     // The train continues behind the scoreboard, then stops at the
     // signal. Keep its two moving parts until the watch fills the shot.
-    const {character:p}=a
     this.warm=ahead([
       [joins[0][0],onFilm(8.4),p.head,p.tail,a.cheek,a.canopy],
       [joins[0][0]+.15,joins[1][2],a.engine,a.coach],
@@ -97,6 +109,25 @@ export class June{
       [102.73,joins[8][2],a.study,p.head,p.tail],
       [joins[8][0],june.end,a.listening,a['empty-keys'],a.sensor,a.meadow,a.coast,a.plaster]
     ])
+  }
+  private async chipScenes(chip:HTMLImageElement){
+    // A direct seek to the handoff needs the same full-resolution mask as
+    // a continuous play from the window. Freeze its source only once.
+    const a=this.a,p=a.character
+    let prepared:Promise<void>|undefined
+    async function freeze(){
+      if(typeof createImageBitmap==='function'){
+        try{a.chip=await createImageBitmap(chip)}
+        catch{/* Older WebKit can draw the original WebP. */}
+      }
+      prepareChip(a.chip)
+    }
+    const ready=()=>prepared??=freeze()
+    const lab=[a.study,p.head,p.tail,p.torso,chip]
+    const signals=[a.listening,a['empty-keys'],a.sensor,a.meadow,a.coast,a.plaster]
+    await scene(june.start+joins[7][0],[a.machine,a.floor,p.skyline,...lab],ready)
+    await scene(june.start+joins[8][0],[...lab,...signals],ready)
+    scene(june.start+joins[8][2],signals)
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare();prepareChip(this.a.chip)}

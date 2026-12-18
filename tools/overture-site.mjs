@@ -6,15 +6,18 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const editions=['opening','january','february','march','april','may','june']
+const editions=['opening','january','february','march','april','may','june','july']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
-const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S'}[cut]
+const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M38S'}[cut]
 const media=review?cut:'overture'
 const bundle='working/'+media+'/release'
-const site='working/overture/site'
+const site=process.env.REVIEW_OUTPUT||'working/overture/site'
+// Only clean these two disposable build paths. An in-progress cut can be
+// served locally without replacing the currently approved release.
+if(site!=='working/overture/site'&&site!=='working/'+media+'/site')throw Error('Unexpected REVIEW_OUTPUT')
 const dest=name=>join(site,name)
 const copy=(from,name)=>{
   mkdirSync(dirname(dest(name)),{recursive:true})
@@ -63,6 +66,8 @@ if(review){
     'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
   if(included.includes('june'))chapters.june=['engine','canopy','coach','river','concourse','watch','cylinders',
     'workroom','machine','floor','chip','bench','panel','sensor','listening']
+  if(included.includes('july'))chapters.july=['waterfront','stadium','locker','rotunda','rooftops','foundry',
+    'highlands','passenger','armillary','marquee']
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art)copy('public',chapter+'/'+name+'.webp')
   }
@@ -70,12 +75,13 @@ if(review){
 const licenses=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt']
 writeFileSync(dest('licenses.txt'),licenses.map(file=>readFileSync(file,'utf8')).join('\n'))
 
-// A full HTTP 200 response to a byte range request can leave Chrome's seekable
-// range at [0,0]. Give the player the same complete, seekable score as offline.
-const score=readFileSync('public/'+media+'/score.m4a').toString('base64')
-const script='window.overtureFiles={"'+media+'/score.m4a":"data:audio/mp4;base64,'+score+'"};'
-const scoreFile='assets/score-'+createHash('sha256').update(script).digest('hex').slice(0,16)+'.js'
-writeFileSync(dest(scoreFile),script)
+// The host serves byte ranges from the same fast-start M4A as the local
+// proof. The browser can seek without downloading a full base64 script.
+const score=readFileSync('public/'+media+'/score.m4a')
+if(score.indexOf('moov')<0||score.indexOf('moov')>score.indexOf('mdat'))throw Error('Expected fast-start score')
+const scoreFile='audio/score-'+createHash('sha256').update(score).digest('hex').slice(0,16)+'-'+score.length+'.m4a'
+mkdirSync(dirname(dest(scoreFile)),{recursive:true})
+writeFileSync(dest(scoreFile),score)
 
 // Capture the approved cover for links shared directly with viewers.
 const browser=await chromium.launch({channel:'chrome'})
@@ -120,7 +126,7 @@ const metadata=`  <meta name="description" content="${description}">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Skunky at his desk in the AI News Daily newsroom.">
   <meta name="twitter:card" content="summary_large_image">`
-const page=html.replace('<script type="module"', '<script defer src="./'+scoreFile+'"></script>\n  <script type="module"')
+const page=html.replace('<script type="module"', '<meta name="film-audio" content="./'+scoreFile+'">\n  <script type="module"')
 if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENROUTER_API_KEY|\.env\b/i.test(page))throw Error('Private reference in public page')
 writeFileSync(dest('index.html'),page.replace('</head>',metadata+'\n</head>'))
 writeFileSync(dest('robots.txt'),'User-agent: *\nDisallow: /\n')
@@ -128,7 +134,7 @@ writeFileSync(dest('_headers'),`/*
   X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
-  Content-Security-Policy: default-src 'self'; media-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /
   Cache-Control: public, no-transform, max-age=0, must-revalidate
@@ -136,7 +142,16 @@ writeFileSync(dest('_headers'),`/*
 /index.html
   Cache-Control: public, no-transform, max-age=0, must-revalidate
 
+/audio/*
+  Cache-Control: public, no-transform, max-age=31536000, immutable
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 `)
+if(site!=='working/overture/site'){
+  const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))
+  const preview={name:'aatf-review-local-'+media,compatibility_date,workers_dev:false,preview_urls:false,
+    main:'../../worker/score.mjs',assets:{...assets,directory:'./site'}}
+  writeFileSync(join(dirname(site),'wrangler.preview.jsonc'),JSON.stringify(preview,null,2)+'\n')
+}
 console.log(cut+' ready in '+site)

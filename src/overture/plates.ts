@@ -22,7 +22,7 @@ export function ahead(spans:readonly Span[],load=decode){
           prepared.get(image)?.close()
           prepared.delete(image)
         }
-      }else if(!pending&&t<start-.45){
+      }else if(!pending&&image.src!==''&&t<start-.45){
         const job=pending=load(image)
         job.then(bitmap=>{
           if(pending===job)prepared.set(image,bitmap)

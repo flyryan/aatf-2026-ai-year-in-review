@@ -1,51 +1,54 @@
 import {C, Paints, assets, ease, stops} from './paint.ts'
+import {loadCels,scene,lettering,streaming} from './stream.ts'
 import {Paper} from './paper.ts'
 import {Studio} from './studio.ts'
 import {Vortex} from './vortex.ts'
 import {captions} from './captions.ts'
 
 export const length=52
-export function resource(path:string){
-  const ports=(window as Window & {overtureFiles?:Record<string,string>}).overtureFiles
-  return ports?.[path]||'./'+path
-}
-
 export async function loadArt(){
-  const p={} as Paints
-  await Promise.all([
-    ...assets.map(async name=>{
-      const im=new Image()
-      im.src=resource(name==='crest'?'brand/aatf.webp':'overture/'+name+'.webp')
-      await im.decode()
-      p[name]=im
-    }),
-    ...['900 36px Gotham','700 20px Gotham','600 16px Jet','500 16px Work'].map(s=>document.fonts.load(s))
-  ])
-  return p
+  const fonts=Promise.all(['900 36px Gotham','700 20px Gotham','600 16px Jet','500 16px Work'].map(s=>document.fonts.load(s)))
+  lettering(fonts)
+  const images=await loadCels('overture',assets)
+  if(!streaming)await fonts
+  return images
 }
 
 export class Film {
   private page:Paper
   private room:Studio
-  private city:Vortex
+  private city?:Vortex
   private bg=document.createElement('canvas')
   private c:C
   private shade:CanvasGradient|undefined
-  constructor(private frame:HTMLCanvasElement, art:Paints){
+  constructor(private frame:HTMLCanvasElement,private art:Paints){
     this.c=frame.getContext('2d',{alpha:false})!
     this.page=new Paper(art)
     this.room=new Studio(art,this.page)
-    this.city=new Vortex(this.bg,art.skyline)
+    if(streaming){
+      const desk=[art.desk,art.stock,art.crest]
+      const room=[art.head,art.tail,art.torso,art.studio,art['studio-phone']]
+      scene(-1,room)
+      scene(0,desk,()=>this.print())
+      scene(6.78,[...desk,...room])
+      scene(21,[...desk,...room,art.skyline],()=>this.prepare())
+      scene(45,desk)
+    }
   }
   resize(w:number,h:number){
     this.frame.width=w
     this.frame.height=h
-    this.city.resize(w,h)
+    this.city?.resize(w,h)
     this.shade=stops(this.c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
   }
   prepare(){
+    this.city??=new Vortex(this.bg,this.art.skyline)
+    this.city.resize(this.frame.width,this.frame.height)
     this.city.draw(21,false)
     this.city.draw(29,false)
+    this.print()
+  }
+  private print(){
     const phone=this.frame.width/this.frame.height<1.01
     this.page.prepare(phone)
     this.page.deskSheet(phone,false)
@@ -58,7 +61,7 @@ export class Film {
     const room=t<0 || (t>=6.78 && t<12.13) || (t>=15.62 && t<21.87) || (t>=reveal && t<44.97)
     const reflect=!reduced && t>=reveal && t<39.47
     c.save()
-    if(city||reflect)this.city.draw(t,reduced)
+    if(city||reflect)this.city!.draw(t,reduced)
     let tab:[number,number]|undefined
     if(room){
       const key=t<0?-1:t<9?7.99:t<11?10.7:t<13?11.8:t<18.7?17.8:t<20.38?19:t<36?21:t<38?36.1:t<43?39.64:43.98
@@ -75,5 +78,5 @@ export class Film {
     if(room||city)captions(c,w,h,t,reduced,tab)
     c.restore()
   }
-  dispose(){this.city.dispose()}
+  dispose(){this.city?.dispose()}
 }

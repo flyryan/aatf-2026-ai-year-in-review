@@ -1,4 +1,5 @@
 import {type C,ease,sheet} from '../overture/paint.ts'
+import {scene,streaming} from '../overture/stream.ts'
 import {falloff} from '../february/desk.ts'
 import {April,length as start} from '../april/reel.ts'
 import {caption as previousCaption} from '../april/captions.ts'
@@ -33,6 +34,26 @@ export class May{
   constructor(private canvas:HTMLCanvasElement,private previous:April,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.board=instrument(canvas,(t,low)=>this.frameAt(start+may.compass+t,low))
+    if(streaming){
+      const {stock,walnut,memphis,nightdesk,bell,teleprinter,wingPlate,study,character:p}=a
+      const desk=[stock,walnut,a.workbench,a['portrait-bench']]
+      const wire=[nightdesk,bell,teleprinter,stock,wingPlate]
+      const monitor=[a['typing-room'],a['empty-keys'],a.plaster,a.meadow,a.coast]
+      const drawing=[p.head,p.tail,p.torso,study,a.cheek,a.grasp,walnut,a.board]
+      const wings=()=>{void a.specimen.wings}
+      // Include both sides of every moving cut. A direct link to the
+      // middle of a dissolve renders the same pixels as continuous play.
+      scene(start,desk)
+      scene(start+may.colossus-cuts[2],[...desk,memphis])
+      scene(start+may.wire-cuts[3],[memphis,...wire],wings)
+      scene(start+46.17,[...wire,...monitor],()=>{wings();prepareWinter(a)})
+      scene(start+51,monitor,()=>prepareWinter(a))
+      scene(start+may.compass-cuts[7],[...monitor,...drawing],()=>prepareWinter(a))
+      scene(start+may.compass+1,drawing)
+      scene(start+may.nexus-cuts[9],[a.astronomy,wingPlate,a.hall],()=>{wings();lamps(a)})
+      scene(start+may.funding-cuts[10],[a.hall,wingPlate,stock,walnut,a.print],()=>{wings();lamps(a)})
+      scene(start+may.book-cuts[11],[stock,walnut,a.print,study,p.head,p.tail,a.rest])
+    }
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare();prepareWinter(this.a);lamps(this.a)}

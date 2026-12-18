@@ -1,0 +1,95 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import worker,{byteRange} from '../worker/score.mjs'
+
+test('A single audio range can be open, closed, a suffix, or unsatisfiable',()=>{
+  for(const [header,expected] of [
+    ['bytes=0-1',[0,1]],['bytes=10-',[10,15]],['bytes=7-50',[7,15]],
+    ['bytes=-4',[12,15]],['bytes=-64',[0,15]],['bytes=16-',false],['bytes=5-1',false],
+    ['bytes=-0',false],['bytes=1-2,3-4',null],['items=3-4',null],['bytes=-',null],[null,null]
+  ])assert.deepEqual(byteRange(header,16),expected,header)
+})
+
+test('Worker serves the exact requested bytes and passes only cache validators to static assets',async t=>{
+  // workerd's FixedLengthStream also sets Content-Length on the wire.
+  globalThis.FixedLengthStream=class extends TransformStream{constructor(){super()}}
+  t.after(()=>{delete globalThis.FixedLengthStream})
+  const path='https://example.org/audio/score-0123456789abcdef-16.m4a'
+  const env={ASSETS:{fetch:async req=>{
+    assert.equal(req.url,path)
+    assert.deepEqual([...req.headers.keys()],['if-none-match'])
+    const stream=new ReadableStream({start(c){
+      for(const block of ['012','34567','89','abcdef'])c.enqueue(new TextEncoder().encode(block))
+      c.close()
+    }})
+    return new Response(req.method==='HEAD'?null:stream,{headers:{ETag:'"score"'}})
+  }}}
+  const get=(range,extra={},method='GET')=>worker.fetch(new Request(path+'?test=1',{
+    method,headers:{Range:range,'If-None-Match':'"other"',Cookie:'test',Authorization:'test',...extra}
+  }),env)
+  const slice=await get('bytes=2-13',{'If-Range':'"score"'})
+  assert.equal(slice.status,206)
+  assert.equal(slice.headers.get('content-range'),'bytes 2-13/16')
+  assert.equal(slice.headers.get('content-length'),'12')
+  assert.equal(slice.headers.get('accept-ranges'),'bytes')
+  assert.equal(await slice.text(),'23456789abcd')
+  assert.equal(await (await get('bytes=-3')).text(),'def')
+  assert.equal(await (await get('bytes=0-')).text(),'0123456789abcdef')
+  const changed=await get('bytes=0-1',{'If-Range':'"different"'})
+  assert.equal(changed.status,200)
+  assert.equal(await changed.text(),'0123456789abcdef')
+  const beyond=await get('bytes=16-')
+  assert.equal(beyond.status,416)
+  assert.equal(beyond.headers.get('content-range'),'bytes */16')
+  assert.equal(await beyond.text(),'')
+  assert.equal((await get('bytes=0-1',{},'HEAD')).status,200)
+  assert.equal((await get('bytes=0-1',{},'POST')).status,404)
+  assert.equal((await worker.fetch(new Request('https://example.org/audio/secret'),env)).status,404)
+})
+
+test('Hosted player downloads only the desired shot and prepares upcoming transitions once',async t=>{
+  const loaded=[]
+  globalThis.window={}
+  globalThis.document={querySelector:()=>({content:'./audio/score.m4a'})}
+  globalThis.location={search:''}
+  globalThis.Image=globalThis.HTMLImageElement=class {
+    async decode(){
+      loaded.push(this.src)
+      if(this.src.endsWith('retry.webp')&&!this.attempted){
+        this.attempted=true
+        throw Error('interrupted')
+      }
+    }
+  }
+  t.after(()=>{for(const key of ['window','document','location','Image','HTMLImageElement'])delete globalThis[key]})
+  const {scene,finale,loadCels,need,prefetch,lettering}=await import('../src/overture/stream.ts?hosted')
+  const {first,shared,retry,board,last}=await loadCels('july',['first','shared','retry','board','last'])
+  const prepared=[],progress=[]
+  lettering(Promise.resolve())
+  scene(0,[first,first],()=>prepared.push(0))
+  scene(14,[first,shared],()=>prepared.push(14))
+  scene(15,[shared,retry],()=>prepared.push(15))
+  scene(99,[shared,last],()=>prepared.push(99))
+  finale([board])
+  assert.deepEqual(loaded,[])
+  await need(0,(n,m)=>progress.push([n,m]))
+  assert.deepEqual(progress,[[0,2],[1,2],[2,2]])
+  assert.equal(need(0,()=>{}),undefined)
+  assert.deepEqual(loaded,['./july/first.webp'])
+  prefetch(0)
+  prefetch(0)
+  await need(14,()=>{})
+  assert.deepEqual(loaded,['./july/first.webp','./july/shared.webp'])
+  await need(100,()=>{})
+  assert.deepEqual(loaded.slice(2),['./july/last.webp','./july/board.webp'])
+  assert.deepEqual(prepared,[0,14,99])
+  await assert.rejects(need(15,()=>{}),/interrupted/)
+  await need(15,()=>{})
+  assert.deepEqual(loaded.slice(4),['./july/retry.webp','./july/retry.webp?retry=1'])
+  assert.deepEqual(prepared,[0,14,99,15])
+  globalThis.location.search='?capture'
+  const capture=await import('../src/overture/stream.ts?capture')
+  assert.equal(capture.streaming,false)
+  await capture.loadCels('july',['first','shared'])
+  assert.deepEqual(loaded.slice(-2),['./july/first.webp','./july/shared.webp'])
+})

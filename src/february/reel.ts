@@ -1,5 +1,5 @@
 import {type C,type Paints} from '../overture/paint.ts'
-import {resource} from '../overture/film.ts'
+import {loadCels,scene} from '../overture/stream.ts'
 import {January} from '../january/reel.ts'
 import {falloff} from './desk.ts'
 import {caption} from './captions.ts'
@@ -14,15 +14,13 @@ export const length=131
 export class February {
   private c:C
   static async load(canvas:HTMLCanvasElement){
-    const images={} as Images
-    const [{paints,extra}]=await Promise.all([January.loadPlates(),...names.map(async n=>{
-      const im=new Image()
-      im.src=resource('february/'+n+'.webp')
-      await im.decode()
-      images[n]=im
-    })])
-    await prepareMusic(images.stage,images.case,images.postcard)
-    return new February(canvas,new January(canvas,paints,extra),paints,images)
+    const [{paints:p,extra},images]=await Promise.all([January.loadPlates(),loadCels('february',names)])
+    const actor=[p.tail,p.head,p.torso]
+    scene(92,[...actor,images.workshop,images.machine])
+    scene(105,[images.stamp,p.desk,p.stock],()=>prepareDrawer(p))
+    await scene(113,[...actor,p.stock,images.stage,images.case,images.postcard],
+      ()=>prepareMusic(images.stage,images.case,images.postcard))
+    return new February(canvas,new January(canvas,p,extra),p,images)
   }
   constructor(private canvas:HTMLCanvasElement,private previous:January,private art:Paints,private images:Images){
     this.c=canvas.getContext('2d',{alpha:false})!

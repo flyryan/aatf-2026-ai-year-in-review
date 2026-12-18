@@ -1,5 +1,5 @@
 import {type C,ease,sheet} from '../overture/paint.ts'
-import {resource} from '../overture/film.ts'
+import {loadCels,scene} from '../overture/stream.ts'
 import {falloff} from '../february/desk.ts'
 import {March,length as start} from '../march/reel.ts'
 import {drawGlass} from './glass.ts'
@@ -21,32 +21,40 @@ export const length=cut.end
 export class April{
   private c:C
   private glass:ReturnType<typeof prepareSpecimen>
-  private proof:ReturnType<typeof prepareProof>
-  private bench:Bench
-  private night:Night
+  private proof!:ReturnType<typeof prepareProof>
+  private bench!:Bench
+  private night!:Night
   private desk?:C
   static async load(canvas:HTMLCanvasElement){
-    const plates={} as Plates
-    const [earlier]=await Promise.all([March.load(canvas),...names.map(async name=>{
-      const im=new Image()
-      im.src=resource('april/'+name+'.webp')
-      await im.decode()
-      plates[name]=im
-    })])
+    const [earlier,plates]=await Promise.all([March.load(canvas),loadCels('april',names)])
     return new April(canvas,earlier,plates)
   }
   constructor(private canvas:HTMLCanvasElement,private earlier:March,private plates:Plates){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.glass=prepareSpecimen(plates.specimen)
-    this.proof=prepareProof(plates.quill,plates.stock)
-    this.night=prepareNight(plates.walnut,plates.nocturne)
-    this.bench=prepareBench(plates.walnut,plates.office)
+    const {walnut,nocturne,specimen,sky,quill,stock,office,printer,bat,arena,hall}=plates
+    const {board,plaster}=this.playset,p=earlier.character
+    const night=()=>{
+      void this.glass.wings
+      this.night??=prepareNight(walnut,nocturne)
+    }
+    scene(start,[walnut,nocturne,specimen,board,plaster],night)
+    scene(cut.proof,[walnut,nocturne,specimen,quill,stock,sky],()=>{
+      night()
+      this.proof=prepareProof(quill,stock)
+    })
+    scene(cut.flight,[sky])
+    scene(cut.press,[walnut,office,printer,specimen,p.head,p.tail,p.torso],()=>{
+      this.bench=prepareBench(walnut,office)
+    })
+    scene(cut.rally,[arena,hall,bat,walnut,stock])
+    scene(cut.card,[walnut,stock])
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
   prepare(){this.earlier.prepare()}
   get newsroom(){
     const {walnut,stock}=this.plates
-    return {...this.earlier.newsroom,walnut,stock,specimen:this.glass}
+    return {...this.earlier.newsroom,walnut,stock,specimen:this.glass,wingPlate:this.plates.specimen}
   }
   get playset(){return this.earlier.playset}
   frameAt(t:number,low=false){

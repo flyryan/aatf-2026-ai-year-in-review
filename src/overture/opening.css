@@ -115,3 +115,15 @@ button svg{display:block}
   #start time{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Advance with decoded plates, under the existing control. Never displace
+   the title, runtime or chapter links while a slower connection catches up. */
+.invitation{position:relative}
+.loading-progress{
+  appearance:none;display:block;position:absolute;left:0;bottom:-.48em;
+  width:100%;height:3px;border:0;background:#fff7e455;color:var(--honey)
+}
+.loading-progress::-webkit-progress-bar{background:transparent}
+.loading-progress::-webkit-progress-value{background:var(--honey)}
+.loading-progress::-moz-progress-bar{background:var(--honey)}
+#status .loading-progress{bottom:0}

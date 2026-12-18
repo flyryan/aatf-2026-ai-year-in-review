@@ -1,9 +1,9 @@
 @import "../february/february.css";
 
 #still{display:none}
-.loading #still{display:block}
+.loading #still,#still.waiting{display:block}
 #still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.loading #still + #screen{visibility:hidden}
+.loading #still + #screen,#still.waiting + #screen{visibility:hidden}
 #chapters{display:flex;gap:clamp(1.1rem,1.75vw,2.2rem);margin-top:.61rem}
 #chapters button{font:600 clamp(.89rem,1.21vw,1.3rem)/1.22 Work,sans-serif;text-decoration:underline;text-underline-offset:.29em;text-decoration-color:#ffd27e99}
 #chapters button:hover,#chapters button:focus-visible{color:var(--honey);text-decoration-color:currentColor}
