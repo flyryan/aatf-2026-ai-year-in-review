@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 57 stories across twelve months. The reading edition has 132 stories and 151 source-linked entries in the main text. Another 151 appear in the monthly reading lists. December remains open.
+The film follows 57 stories across twelve months. The reading edition has 132 stories and 151 source-linked entries in the main text. Another 152 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -290,9 +290,9 @@ In 1946, Paul Erdős asked how many pairs of points on a plane could sit exactly
 
 In April, Liam Price posted a proof that GPT-5.4 Pro had found for a problem about divisibility. In May, Price, Terence Tao and six colleagues used the same idea to prove a second conjecture from 1966 and a revised version of the Banks–Martin conjecture. [May 1 · arXiv](https://arxiv.org/abs/2605.00301)
 
-### Kenya’s health insurance model overestimated spending for four in five of the poorest households in a test
+### Ai2’s robot learned to fold a towel with both arms
 
-Kenya used estimates of household spending to set health insurance premiums. Journalists at Lighthouse Reports reconstructed the model and compared its estimates with household survey data. For 80% of the poorest households in the test, the estimate came out too high. [May 4 · Lighthouse Reports](https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/)
+Ai2 taught MolmoAct 2 to control two robot arms together. After extra training on specific tasks, the robot could fold a towel or lift a tray. Ai2 released the model, its code and 700 hours of demonstrations covering tasks from folding laundry to scanning groceries. [May 5 · allenai.org](https://allenai.org/blog/molmoact2)
 
 ### Anthropic booked all the computing power at SpaceX’s Colossus 1
 
@@ -336,6 +336,7 @@ Waymo planned to invite selected riders in San Francisco, Los Angeles and Phoeni
 
 ### More from May
 
+- **May 4** · Kenya’s health insurance model overestimated spending for 80% of the poorest households in a test. [Lighthouse Reports](https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/) · [AATF · May 5](https://news.aatf.ai/?date=2026-05-05&category=news#item-2ef1b00a5ac8)
 - **May 5** · Five publishers and an author sue Meta over Llama. [publishers.org](https://publishers.org/news/publishers-and-authors-file-class-action-lawsuit-against-meta-and-zuckerberg-for-willful-copyright-infringement-to-develop-llama-ai-models/) · [AATF · May 6](https://news.aatf.ai/?date=2026-05-06&category=news#item-26c12444a6da)
 - **May 5** · OpenAI made GPT-5.5 Instant the default in ChatGPT. [OpenAI](https://openai.com/index/gpt-5-5-instant/) · [AATF · May 6](https://news.aatf.ai/?date=2026-05-06&category=social#item-b312a2d1597f)
 - **May 7** · EU negotiators agree to delay high-risk AI rules. [EU Council](https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/) · [AATF · May 8](https://news.aatf.ai/?date=2026-05-08&category=news#item-60b492cfd5b1)

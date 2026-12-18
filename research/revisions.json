@@ -366,7 +366,8 @@
     }
   },
   "global5": {
-    "title": "Kenya’s health insurance model overestimated spending for 80% of the poorest households in a test"
+    "title": "Kenya’s health insurance model overestimated spending for 80% of the poorest households in a test",
+    "detail": "Africa Uncensored, Lighthouse Reports and The Guardian reconstructed the model Kenya used to set health insurance premiums. In their test, it overestimated household spending for 80% of the poorest group. The data could not tell the journalists how much each family actually paid."
   },
   "global7": {
     "title": "All 48 World Cup teams used FIFA AI Pro to analyze play"
@@ -477,7 +478,8 @@
   "m44": {
     "title": "Google let Gemini users edit video by describing a change",
     "links": {
-      "Gemini Omni in the Gemini app": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"
+      "Gemini Omni in the Gemini app": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/",
+      "How Google demonstrated video editing": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/"
     }
   },
   "b3": {

@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
   'primitive-paper':'Primitive sets and von Mangoldt chains',global5:'Lighthouse Reports’ methods and limitations',
+  molmoact2:'Ai2’s real-world robot tests',
   m46:'Runway’s technical account',w31:'Report on the lawsuit',w32:'Anthropic’s SpaceX agreement',w33:'European AI rules',
   m41:'OpenAI’s deployment company',m42:'Thinking Machines Lab’s demonstration',s23:'Formal Conjectures project',
   m39:'Ramp’s AI Index',w34:'Cerebras share sale',b1:'Reporting from Western Australia',w35:'Verdict coverage',
@@ -53,9 +54,9 @@ const primary={
 }
 const extras={
   'primitive-paper':'Follow the chain on the paper. Each number divides the one before it. A set in which no number divides another can contain at most one number from that chain. The authors used many such paths and calculated how often they visited each number.',
-  global5:'The four red houses show how often the model overestimated spending in that group. The data could not tell the journalists how much each family actually paid.',
+  molmoact2:'For the fold, each gripper has to hang on to its corner as the cloth sags between them. AATF illustrated the motion with a towel in Skunky’s colors.',
   w32:'The deal covered all the computing capacity at Colossus 1. The aerial view is an illustration of the scale of the site.',
-  m44:'AATF animated the snow on Skunky’s windmill to illustrate the kind of edit Gemini supported.',
+  m44:'Skunky’s windmill first appeared in January. AATF animated the snowfall to illustrate the edit. The scene skips the wait for the new video.',
   s24:'Each brass rod spans one unit. Tilting the top row creates two new pairs at that distance. The six pins illustrate the question. The proof concerns arbitrarily large sets. Will Sawin showed that for arbitrarily large values of n, some sets of n points have more than n^1.014 such pairs.',
   'glasswing-update':'The count covers discoveries. Teams still had to test patches and get them to users. April’s lights on the butterfly counted successful attempts in a Firefox lab test, so the two figures measure different things.',
   w36:'Altimeter Capital, Dragoneer, Greenoaks and Sequoia Capital led the round. The illustration on the page shows Colossus 1, the data center Anthropic booked earlier in May.',

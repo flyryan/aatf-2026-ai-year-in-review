@@ -1,17 +1,17 @@
 {
   "summary": {
     "inCopy": 151,
-    "selected": 302,
-    "stories": 378,
+    "selected": 303,
+    "stories": 379,
     "prior": 99,
-    "words": 6638,
+    "words": 6635,
     "scenes": 132,
-    "daily": 368,
-    "links": 375,
-    "firsthand": 360,
-    "sources": 446,
+    "daily": 369,
+    "links": 376,
+    "firsthand": 361,
+    "sources": 450,
     "guidedScenes": 57,
-    "guidedSeconds": 678,
+    "guidedSeconds": 682,
     "through": "2026-12-15"
   },
   "records": [
@@ -2469,7 +2469,7 @@
       "month": 5,
       "topic": "People & policy",
       "title": "Kenya’s health insurance model overestimated spending for 80% of the poorest households in a test",
-      "detail": "Africa Uncensored, Lighthouse Reports and The Guardian reconstructed the model Kenya used to set health insurance premiums. In their test, it overestimated household spending for 80% of the poorest group.",
+      "detail": "Africa Uncensored, Lighthouse Reports and The Guardian reconstructed the model Kenya used to set health insurance premiums. In their test, it overestimated household spending for 80% of the poorest group. The data could not tell the journalists how much each family actually paid.",
       "evidence": "Reporting",
       "sources": [
         {
@@ -2480,7 +2480,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-05-05&category=news#item-2ef1b00a5ac8"
       ],
-      "place": "Chapter"
+      "place": "More dates"
     },
     {
       "id": "m46",
@@ -2508,6 +2508,33 @@
         "https://news.aatf.ai/?date=2026-05-05&category=social#item-890637b1d416"
       ],
       "place": "Research"
+    },
+    {
+      "id": "molmoact2",
+      "date": "2026-05-05",
+      "month": 5,
+      "topic": "Robots & transport",
+      "title": "Ai2’s robot learned to fold a towel with both arms",
+      "detail": "Ai2 trained MolmoAct 2 on 700 hours of demonstrations in which two robot arms worked together. Researchers then trained it further on individual tasks, including folding towels and lifting trays.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://allenai.org/blog/molmoact2"
+        },
+        {
+          "label": "MolmoAct 2 code and model weights",
+          "url": "https://github.com/allenai/molmoact2"
+        },
+        {
+          "label": "Ai2’s training data",
+          "url": "https://huggingface.co/collections/allenai/molmoact2-datasets"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-06&category=social#item-14c63373b151"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "w31",
@@ -2776,6 +2803,10 @@
         {
           "label": "Gemini Omni in the Gemini app",
           "url": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/"
+        },
+        {
+          "label": "How Google demonstrated video editing",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/"
         }
       ],
       "archive": [

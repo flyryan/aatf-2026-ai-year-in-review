@@ -211,6 +211,22 @@
     ]
   },
   {
+    "key": "molmoact2",
+    "month": 5,
+    "date": "2026-05-05",
+    "title": "Ai2’s robot learned to fold a towel with both arms",
+    "detail": "Ai2 trained MolmoAct 2 on 700 hours of demonstrations in which two robot arms worked together. Researchers then trained it further on individual tasks, including folding towels and lifting trays.",
+    "why": "Other labs could use the same robot designs, model and training data to repeat the experiments.",
+    "source": "https://allenai.org/blog/molmoact2",
+    "archive": "https://news.aatf.ai/?date=2026-05-06&category=social#item-14c63373b151",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "MolmoAct 2 code and model weights": "https://github.com/allenai/molmoact2",
+      "Ai2’s training data": "https://huggingface.co/collections/allenai/molmoact2-datasets"
+    }
+  },
+  {
     "key": "sawin",
     "month": 5,
     "date": "2026-05-20",

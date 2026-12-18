@@ -22,17 +22,17 @@
       }
     },
     {
-      "title": "Kenya’s health insurance model overestimated spending for four in five of the poorest households in a test",
-      "copy": "Kenya used estimates of household spending to set health insurance premiums. Journalists at Lighthouse Reports reconstructed the model and compared its estimates with household survey data. For 80% of the poorest households in the test, the estimate came out too high.",
+      "title": "Ai2’s robot learned to fold a towel with both arms",
+      "copy": "Ai2 taught MolmoAct 2 to control two robot arms together. After extra training on specific tasks, the robot could fold a towel or lift a tray. Ai2 released the model, its code and 700 hours of demonstrations covering tasks from folding laundry to scanning groceries.",
       "refs": [
-        "global5"
+        "molmoact2"
       ],
       "film": {
         "order": 2,
         "seconds": 10,
-        "line": "In a test, Kenya’s health insurance model overestimated spending for four in five of the poorest households.",
-        "move": "Stamp four of the five houses in the ledger. Count households with high estimates. Leave actual premiums out of the diagram.",
-        "sound": "Four soft impressions."
+        "line": "Ai2’s robot learned to fold a towel with both arms.",
+        "move": "Two grippers pinch the far corners of a red towel, lift the edge together and lay it over the near edge.",
+        "sound": "Two small motors turn. The grippers close and the towel lands softly."
       }
     },
     {
@@ -58,7 +58,7 @@
       "film": {
         "order": 4,
         "seconds": 11,
-        "line": "With Gemini Omni, you could edit a video by describing the change.",
+        "line": "Gemini Omni could change the weather in a video with one sentence.",
         "move": "Play the windmill clip on Skunky’s monitor. He types “Make it snow.” Snow covers the hill while the sails keep turning.",
         "sound": "Keystrokes give way to a soft winter breeze."
       }
@@ -144,6 +144,7 @@
     }
   ],
   "also": [
+    "global5",
     "w31",
     "w33",
     "m42",
@@ -165,14 +166,14 @@
   "summary": "An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days.",
   "caption": "An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.",
   "spot": "s24",
-  "seconds": 89,
+  "seconds": 93,
   "direction": "The six pins explain the question. The counterexample concerns arbitrarily large sets. While paused, let readers move the pins themselves.",
   "feature": "s24",
   "film": {
     "order": 5,
-    "seconds": 21,
+    "seconds": 25,
     "line": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture.",
-    "move": "Skunky sets the compass to one unit. Six pins form two squares. The top row pivots and two new pairs come within one unit. Pull back from the example to a field of points.",
+    "move": "Skunky sets the compass to one unit. The top row of pins pivots until both diagonals measure one unit. Pull back to show a square grid. Hold the result for two more bars before Glasswing.",
     "sound": "Seven links ring in sequence. Two more sound as the board settles."
   }
 }
