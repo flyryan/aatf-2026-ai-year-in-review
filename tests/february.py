@@ -5,7 +5,7 @@ ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offli
 """
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
-from film_browser import audit,seek,state,read,engine,compare_seek
+from film_browser import audit,seek,state,read,engine,compare_seek,silence
 
 root=Path(__file__).resolve().parents[1]
 base=(root/'AATF-2026-February.html').as_uri()
@@ -47,6 +47,7 @@ def check_frames(p):
 def exercise(browser,low=False):
     context=browser.new_context(offline=True,has_touch=True,viewport={'width':1280,'height':720},reduced_motion='reduce' if low else 'no-preference')
     p=context.new_page();p.set_default_timeout(14000)
+    silence(p)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('request',lambda req:errors.append(req.url[:100]) if req.url.startswith('http') else None)
