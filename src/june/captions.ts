@@ -22,7 +22,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const opacity=low?1:ease(at+appear,at+appear+.44,t)*(1-ease(next-out,next-out+.41,t))
   c.save()
   // The window has no caption. Let the whole skyline come into view.
-  if(!low)c.globalAlpha*=ease(.53,1.19,t)*(1-ease(79.06,79.79,t)+ease(81.88,82.62,t))
+  if(!low)c.globalAlpha*=ease(.53,1.19,t)*(1-ease(june.silicon-2.94,june.silicon-2.21,t)+ease(june.silicon-.12,june.silicon+.62,t))
   if(small){
     const end=y+size*9.67
     c.fillStyle=tint(c,0,0,0,end,ink,ink+'fc',ink+'f0',ink+'db',ink+'81',ink+'00')
@@ -35,8 +35,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   }
   c.translate(x,y)
   const label=quiet?'#eedcc8':gold
-  const sony=at===june.ace||i===2
-  c.save();c.globalAlpha*=!low&&sony?ease(11,11.5,t)*(1-ease(23.5,23.95,t)):opacity
+  const sony=at>=june.ace&&at<june.stop
+  c.save();c.globalAlpha*=!low&&sony?ease(june.ace,june.ace+.5,t)*(1-ease(june.stop-.5,june.stop-.05,t)):opacity
   type(c,day,0,0,size*(small?.665:.615),label,'600 Jet','left',area)
   c.restore()
   c.globalAlpha*=opacity
@@ -46,12 +46,22 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     top+=1.125*f
     type(c,accent?line[0]:line,0,top,f,accent?gold:paper,accent?'900 Gotham':'700 Gotham','left',area)
   }
-  if(follow){
+  if(at===june.fleet){
+    for(const [delay,key,value] of [[1.66,'1 robot','Over 90 min'],[5.24,'8 robots','About 40 min']] as const){
+      c.save()
+      if(!low)c.globalAlpha*=ease(at+delay,at+delay+.44,t)
+      top+=size*(delay<3?1.61:1.28)
+      type(c,key,0,top,.765*size,paper,'600 Work')
+      const span=Math.min(area*.966,size*11.06)
+      type(c,value,span,top,.817*size,delay<3?paper:gold,'700 Gotham','right',span*.62)
+      c.restore()
+    }
+  }else if(follow){
     const [delay,...extra]=follow
     if(!low)c.globalAlpha*=ease(at+delay,at+delay+.43,t)
     top+=.39*size
     for(const line of extra){
-      const accent=line==='under eight hours.'||line==='from 16.6% to 25.2%.'
+      const accent=line==='under eight hours.'||line==='from 16.6% to 25.2%.'||line.startsWith('61%')
       const f=size*(accent?.818:small?.735:.728)
       top+=f*1.28
       type(c,line,0,top,f,accent?gold:paper,accent?'700 Gotham':'600 Work','left',area)

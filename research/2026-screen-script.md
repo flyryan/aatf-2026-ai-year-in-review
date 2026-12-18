@@ -288,7 +288,7 @@ Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as 
 
 **07:23–07:33** · 10 seconds
 
-> Eight AI agents cut robot training time by more than half. The robots learned to fit pins into holes.
+> Eight AI agents cut robot training time by more than half. One robot took over 90 minutes. Eight took about 40.
 
 One pin catches the rim of a hole. Pull back from the near workstation until all eight come into view. Their pins slide into place one by one. *The pin taps the rim. Eight short notes follow the eight successful insertions.* [Jun 18 · arXiv](https://arxiv.org/html/2606.19980v1#S3.SS3)
 

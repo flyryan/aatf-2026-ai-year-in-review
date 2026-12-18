@@ -4,8 +4,8 @@ import {towel} from './towel.ts'
 import {fold} from './timing.ts'
 
 const ink='#231916',cream='#fff5c5',coal='#202128'
-function base(c:C,{foot,side}:Arm){
-  const {x,y,k}=project(foot)
+export function base(c:C,{foot,side}:Pick<Arm,'foot'|'side'>,view=project){
+  const {x,y,k}=view(foot)
   c.save();c.translate(x,y);c.scale(-side*k,k)
   spot(c,-7,3,78,25,'#1f0906fd','#270e099c','#2f110600')
   // Run each power lead through a brass grommet in the tabletop.
@@ -30,8 +30,8 @@ function base(c:C,{foot,side}:Arm){
   c.restore()
 }
 
-function hub(c:C,p:Vec,r:number,side:number,joint=false){
-  const {x,y,k}=project(p)
+export function hub(c:C,p:Vec,r:number,side:number,joint=false,view=project){
+  const {x,y,k}=view(p)
   c.save();c.translate(x,y);c.scale(-side*k*r/20,k*r/20)
   oval(c,0,0,19.75,20,tint(c,0,-18,0,20,'#60635a','#262428','#15171c'),0,1.87,ink)
   oval(c,-4,-.82,16,18,tint(c,-10,-16,9,15,'#b2a487','#776653','#3a3536'),0,1.4,ink)
@@ -43,8 +43,8 @@ function hub(c:C,p:Vec,r:number,side:number,joint=false){
 
 // Sections are drawn along the projected link axes. The enamel flares
 // around the shafts, with the same warm light on both sides of the shot.
-function link(c:C,from:Vec,to:Vec,r:number,side:number,fore=false){
-  const a=project(from),b=project(to)
+export function link(c:C,from:Vec,to:Vec,r:number,side:number,fore=false,view=project){
+  const a=view(from),b=view(to)
   const d=Math.hypot(b.x-a.x,b.y-a.y)
   c.save()
   c.translate(a.x,a.y);c.rotate(Math.atan2(b.y-a.y,b.x-a.x))

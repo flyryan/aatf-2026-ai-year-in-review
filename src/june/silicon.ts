@@ -4,7 +4,7 @@ import {dolly,lens,shot} from '../march/camera.ts'
 import {studyRoom} from '../may/study.ts'
 import {spectator} from './desk.ts'
 import {windowAt} from './window.ts'
-import {june,cues} from './timing.ts'
+import {june,cues,windowOffset} from './timing.ts'
 import {pins} from './package.ts'
 import {bottom,dust} from './camera.ts'
 import {bevel} from './train.ts'
@@ -234,7 +234,7 @@ function magnifier(c:C,t:number,a:JuneArt){
 }
 
 export function chip(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
-  if(low)t=t<cues.spread?cues.trace+.31:june.end-.8
+  if(low)t=t<cues.spread?cues.trace+.31:june.signals-windowOffset-.34
   const mobile=w/h<1.12
   const track=ease(cues.trace+.82,cues.resolve+.01,t)
   const f1=shot(w,h,mobile?653:629,322,mobile?Math.max(672,w/h*851):Math.max(1020,w/h*618),mobile?.5:.688,mobile?.62:.491)
@@ -246,7 +246,7 @@ export function chip(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   if(!low)f.left-=f.width*.286*(1-ease(80.05,82.91,t))
   c.save();lens(c,f)
   studyRoom(c,a.study,f)
-  spectator(c,a,t-june.silicon,low,true)
+  spectator(c,a,t-june.silicon+windowOffset,low,true)
   spot(c,519,434,386,223,'#ffc45741','#e6841400')
   magnifier(c,t,a)
   c.save();c.globalAlpha=1-lamp
