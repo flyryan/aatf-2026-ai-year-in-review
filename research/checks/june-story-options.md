@@ -10,9 +10,9 @@ After a software upgrade, an engineer gave Claude access to the cluster. In abou
 
 **6:14 · 9 seconds.** The camera leaves May’s books and follows a single switch on the desk. Its contacts close and 112 lamps come back on in sequence. Each lamp stands for a group of jobs.
 
-### June 18 · Eight AI agents cut the time robots needed to learn a task by more than half
+### June 18 · AI agents cut robot training time from over 90 minutes to about 40
 
-A single robot and agent needed more than 90 minutes to learn to fit a pin into a hole almost every time. Eight agents, each with a robot, shared what they learned and reached the same success rate in about 40 minutes. The experiment measured how long training took. It used eight times as many robots. [ENPIRE results](https://arxiv.org/html/2606.19980v1#S3.SS3) · [Robot demonstrations](https://research.nvidia.com/labs/gear/enpire/) · [AATF coverage](https://news.aatf.ai/?date=2026-06-19&category=research#item-34e2afa97a36)
+Researchers paired each AI coding agent with a physical robot. Working alone, one agent needed over 90 minutes to teach its robot to fit pins into 4 mm holes almost every time. With eight robots, eight agents could test different approaches at once. They shared code that worked and reached the same accuracy in about 40 minutes. The times measure the search for a reliable method. [ENPIRE results](https://arxiv.org/html/2606.19980v1#S3.SS3) · [Robot demonstrations](https://research.nvidia.com/labs/gear/enpire/) · [AATF coverage](https://news.aatf.ai/?date=2026-06-19&category=research#item-34e2afa97a36)
 
 **7:23 · 10 seconds.** The pin catches the rim. Pull back to reveal the other seven stations. Each robot gets a note as its pin seats, alternating left and right.
 

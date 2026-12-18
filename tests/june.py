@@ -87,7 +87,7 @@ with sync_playwright() as pw:
                      (393.8,'Sony reported'),(399.43,'Miu Hirano'),(403.25,'silver medalist'),
                      (404.5,'suspended Fable'),(414.56,'ProofCouncil'),(421.77,'heat flow'),
                      (424.34,'under eight hours'),(429.7,'10,080 reactions'),(433.8,'25.2%'),
-                     (438.4,'chromosome 22'),(441.73,'genome sequencing'),(448.9,'robot training'),
+                     (438.4,'chromosome 22'),(441.73,'genome sequencing'),(448.9,'trained one robot'),
                      (452.35,'about 40'),(453.38,'cyberattacks'),(459,'fuzzing lab'),
                      (466.5,'garment workers'),(472.55,'no extra pay'),(476.6,'garment workers'),
                      (478.7,'Jalapeño'),(485.55,'9 months'),(487.8,'brain'),(497.94,'61%')]:
@@ -102,6 +102,7 @@ with sync_playwright() as pw:
     assert sec.locator('section').count()==12
     assert sec.locator('details').count()==27
     expect(sec.locator('#story-ace')).to_contain_text('On April 21')
+    expect(sec.locator('#story-enpire')).to_contain_text('each AI coding agent with a physical robot')
     audit(p,'sources')
     activated(p,'#story-ace button')
     state(p,'playing')

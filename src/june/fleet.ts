@@ -4,7 +4,7 @@ import {base,hub,link} from '../may/grippers.ts'
 import type {Vec} from '../may/folding.ts'
 import {bottom,dust,surround} from './camera.ts'
 import type {JuneArt} from './art.ts'
-import {type InsertArm,type Station,bench,stations,dieHeight,rigAt,pinLength} from './pins.ts'
+import {type InsertArm,type Station,bench,stations,dieHeight,rigAt,pinLength,sharedCode,socket} from './pins.ts'
 import {events} from './timing.ts'
 
 const edge='#151b23',chrome=['#302b2d','#8f8d88','#f3f4dd','#ada79c','#575455','#c1c2af']
@@ -132,15 +132,15 @@ function station(c:C,t:number,s:Station){
   hub(c,p.wrist,18,p.side,true,bench)
 }
 
-// A signal from the first trial travels up the bench. Each pair of
-// agents sends its results back down the same channel after contact.
+// The first trial opens the blue channel. Once the camera has pulled
+// back, gold pulses trace the exchange of working code between stations.
 function relayPaths(c:C,t:number){
   const start=events.pull-.118
   if(t<start)return
   const a=stations[7].at,b=stations[0].at
   c.save()
   c.globalCompositeOperation='screen'
-  const back=ease(start,start+2.5,t)
+  const back=ease(start,events.reveal,t)
   const signal=mix(a,b,back)
   const trace=path([[0,a,2],[0,signal,2]])
   c.globalAlpha=.59
@@ -148,18 +148,26 @@ function relayPaths(c:C,t:number){
   paint(c,trace,null,7,'#358ca44a')
   for(let i=3;i>=0;i--){
     const s=stations[2*i],y=s.at
-    const input=ease(y-77,y+68,signal)
+    const input=ease(y-77,y,signal)*ease(start,start+.21,t)
     const light=pulse(t,events.seat(2*i+1),.20)
     const p=bench([0,y,1]),k=p.k
     c.globalAlpha=input*(.44+.48*light)
-    const branch=path([[-55,y,2],[55,y,2]])
+    const branch=path([[-socket,y,2],[socket,y,2]])
     paint(c,branch,null,4.36*k,'#a9ffed')
     spot(c,p.x,p.y,49*k,34*k,'#9bffec','#3cfde51f','#3cfff400')
     oval(c,p.x,p.y,6*k,5*k,'#e6ffdb')
   }
   const p=bench([0,signal,2])
-  c.globalAlpha=1-ease(74.81,75.23,t)
+  c.globalAlpha=ease(start,start+.21,t)*(1-ease(events.reveal,events.seat(0),t))
   spot(c,p.x,p.y,88*p.k,66*p.k,'#c3fff7','#40eed549','#34facb00')
+  for(const s of stations){
+    const point=sharedCode(t,s)
+    if(!point)continue
+    const {x,y,k}=bench(point)
+    c.globalAlpha=ease(s.seat,s.seat+.047,t)*(1-ease(events.seat(s.i+2)-.05,events.seat(s.i+2),t))
+    spot(c,x,y,57*k,46*k,'#ffeb9c','#ffa84087','#ef632100')
+    oval(c,x,y,7.8*k,6.4*k,'#fff9cf')
+  }
   c.restore()
 }
 

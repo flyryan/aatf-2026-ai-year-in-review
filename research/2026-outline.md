@@ -399,9 +399,9 @@ Yield measures how much of the desired product a reaction makes compared with th
 
 Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. A child’s symptoms and several unreliable DNA readings led o3 Deep Research to suggest a deletion at 22q11.2. The records the model received did not list that deletion. Doctors confirmed it with follow-up genome sequencing. Across the study, clinicians made 18 diagnoses after investigating the model’s suggestions. [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
 
-### Eight AI agents cut the time robots needed to learn a task by more than half
+### AI agents cut robot training time from over 90 minutes to about 40
 
-An AI agent trained a robot to slide a pin into a hole. It took more than 90 minutes to get it right almost every time. Eight agents, each with its own robot, tried different approaches in parallel and shared their results. They reached the same success rate in about 40 minutes. [Jun 18 · arXiv](https://arxiv.org/html/2606.19980v1#S3.SS3)
+Researchers paired each AI coding agent with a physical robot. Working alone, one agent needed over 90 minutes to teach its robot to fit pins into 4 mm holes almost every time. With eight robots, eight agents could test different approaches at once. They shared code that worked and reached the same accuracy in about 40 minutes. [Jun 18 · arXiv](https://arxiv.org/html/2606.19980v1#S3.SS3)
 
 ### Five Eyes agencies warned that AI was speeding up cyberattacks
 

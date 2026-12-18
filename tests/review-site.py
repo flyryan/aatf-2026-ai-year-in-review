@@ -237,7 +237,7 @@ with sync_playwright() as pw:
                         (322,'nine pairs'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),
                         (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'one debug flag'),(389,'Fable 5'),
                         (397,'Sony'),(401,'Miu Hirano'),(411,'suspended Fable'),(422,'ProofCouncil'),
-                        (432,'10,080 reactions'),(440,'genome sequencing'),(449,'robot training'),(455,'Australia and NZ'),
+                        (432,'10,080 reactions'),(440,'genome sequencing'),(449,'trained one robot'),(455,'Australia and NZ'),
                         (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]:
         seek(p,time)
         wait_for(p,'!track.seeking')

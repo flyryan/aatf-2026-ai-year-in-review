@@ -1,4 +1,4 @@
-import {ease,pulse,windowed} from '../overture/paint.ts'
+import {ease,mix,pulse,windowed} from '../overture/paint.ts'
 import type {Side,Vec} from '../may/folding.ts'
 import {events} from './timing.ts'
 
@@ -25,6 +25,19 @@ export const stations=Array.from({length:8},(_,i)=>{
   return {side,center,at,foot,shoulder,hole,seat,i}
 })
 export type Station=typeof stations[number]
+
+// A working change passes down the centre rail to the next station.
+// Both ends meet the inner edge of a baseplate in the bench's own plane.
+export const socket=53
+export function sharedCode(t:number,s:Station):Vec|undefined{
+  const next=stations[s.i+2]
+  if(!next||t<s.seat||t>next.seat)return
+  const u=(t-s.seat)/(next.seat-s.seat)
+  if(u<.18)return [s.side*socket*(1-u/.18),s.at,2]
+  if(u>.82)return [next.side*socket*(u-.82)/.18,next.at,2]
+  return [0,mix(s.at,next.at,(u-.18)/.64),2]
+}
+
 export function rigAt(t:number,station:Station){
   const {seat,side,foot,shoulder,hole,i}=station
   const primary=i===7
@@ -34,7 +47,10 @@ export function rigAt(t:number,station:Station){
   const offset=side*(primary?28:13+i)*lost
   const align=ease(seat-.91,seat-.355,t)
   const sink=ease(seat-.355,seat,t)
-  const gap=primary?48:43+11*Math.cos(3.04*t+i*3.16)
+  // The other stations are already testing independently when the
+  // view widens. Each gripper lifts clear before its final alignment.
+  const probe=windowed(t,72.16,72.84,seat-1.38,seat-.96)
+  const gap=primary?48:46-probe*(18+17*Math.sin((t-72)*(4.3+.22*i)+2.3*i))
   const clearance=(1-align)*(gap*(1-attempt)+recoil)
   const height=hole[2]+clearance-insert*sink
   const jaw=ease(seat+.049,seat+.235,t)

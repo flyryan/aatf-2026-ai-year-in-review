@@ -1,7 +1,7 @@
 import {type C,ease,tint,type} from '../overture/paint.ts'
 import {cues as earlier,caption as mayCaption} from '../may/captions.ts'
 import {may} from '../may/timing.ts'
-import {news,narration,exposure} from './copy.ts'
+import {news,narration,exposure,trainingTimes} from './copy.ts'
 import {june} from './timing.ts'
 
 export const descriptions:[number,string][]=[...earlier,...narration]
@@ -46,15 +46,16 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     type(c,accent?line[0]:line,0,top,f,accent?gold:paper,accent?'900 Gotham':'700 Gotham','left',area)
   }
   if(at===june.fleet||at===june.debug){
-    const rows=at===june.fleet?[[1.66,'1 robot','Over 90 min'],[5.24,'8 robots','About 40 min']] as const:
+    const paired=at===june.fleet
+    const rows=paired?trainingTimes:
       [[3.71,'Typically','2–3 days'],[4.90,'Claude','~2 hours']] as const
     for(const [i,[delay,key,value]] of rows.entries()){
       c.save()
       if(!low)c.globalAlpha*=ease(at+delay,at+delay+.44,t)
       top+=size*(i===0?1.61:1.28)
-      type(c,key,0,top,.765*size,paper,'600 Work')
-      const span=Math.min(area*.966,size*11.06)
-      type(c,value,span,top,.817*size,i===0?paper:gold,'700 Gotham','right',span*.62)
+      const span=Math.min(area*.966,size*(paired?12.7:11.06))
+      type(c,key,0,top,(paired?.718:.765)*size,paper,'600 Work','left',paired?span*.625:undefined)
+      type(c,value,span,top,.817*size,i===0?paper:gold,'700 Gotham','right',span*(paired?.345:.62))
       c.restore()
     }
   }else if(follow){

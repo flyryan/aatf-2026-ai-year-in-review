@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
 import {banks,onPanel,toggle} from '../src/june/relay.ts'
-import {bench,stations,joint,rigAt,dieHeight,pinLength,insert} from '../src/june/pins.ts'
+import {bench,stations,joint,rigAt,dieHeight,pinLength,insert,sharedCode,socket} from '../src/june/pins.ts'
 import {capitals,spin,project,radius} from '../src/june/earth.ts'
 import {patches,tileAt} from '../src/june/shell.ts'
 import {recording,decoded,sentenceLayout,windmillTime} from '../src/june/recording.ts'
 import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,events,windowOffset} from '../src/june/timing.ts'
-import {news,narration,exposure} from '../src/june/copy.ts'
+import {news,narration,exposure,trainingTimes} from '../src/june/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {length as mayLength} from '../src/may/timing.ts'
 import {at} from '../src/june/camera.ts'
@@ -261,6 +261,33 @@ test('The switch sends light from contact to socket, outwards along every row',(
 })
 
 const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))
+test('ENPIRE times one agent per robot, then shows eight pairs exchanging code',()=>{
+  const story=news.find(n=>n.at===june.fleet)
+  assert.match(sentence(story.lines),/Each AI agent trained one robot to insert pins/)
+  assert.match(story.scene,/same time.*shared code.*near-perfect accuracy/)
+  const [first,group]=trainingTimes
+  assert.deepEqual(first.slice(1),['1 pair training alone','90+ min'])
+  assert.deepEqual(group.slice(1),[stations.length+' pairs sharing code','~40 min'])
+  close(june.fleet+group[0]+.44,events.reveal)
+  assert.ok(june.fleet+first[0]+.44<=events.miss)
+  const {visible,until}=exposure(june.fleet,june.security)
+  const text=[sentence(story.lines),...trainingTimes.flatMap(([,key,value])=>[key,value])]
+  assert.ok(text.join(' ').split(/\s+/).length*60<=150*(until-visible))
+  for(const s of stations){
+    const next=stations[s.i+2]
+    assert.equal(sharedCode(s.seat-.001,s),undefined)
+    if(!next){assert.equal(sharedCode(s.seat,s),undefined);continue}
+    close(distance(sharedCode(s.seat,s),[s.side*socket,s.at,2]),0)
+    close(distance(sharedCode(next.seat,s),[next.side*socket,next.at,2]),0)
+    assert.equal(sharedCode(next.seat+.001,s),undefined)
+    for(let i=1;i<60;i++){
+      const [x,y,z]=sharedCode(s.seat+(next.seat-s.seat)*i/60,s)
+      assert.ok(x===0||y===s.at||y===next.at)
+      assert.ok(Math.abs(x)<=socket&&y<=s.at&&y>=next.at&&z===2)
+    }
+  }
+})
+
 test('One pin catches the rim, then all eight fit without stretching a link or moving a base',()=>{
   const solo=stations[7],miss=rigAt(events.miss,solo)
   close(miss.tip[0]-solo.hole[0],28)

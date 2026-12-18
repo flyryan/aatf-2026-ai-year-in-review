@@ -68,7 +68,7 @@ const primary={
 }
 const extras={
   brain2qwerty:'Skunky watches a replay. We wrote “Make it snow again” to bring back May’s windmill. The volunteers typed during the recordings. The study did not test whether the model could read silent thoughts.',
-  enpire:'The clocks measure the time it took to learn the task. The robotic arms demonstrate what they learned.',
+  enpire:'The agents used Git to copy and combine each other’s code. Researchers timed how long it took to find a reliable method. The faster run used eight times as many robots.',
   w42:'A fuzzing lab tests how software handles unexpected input. The 37 glass tiles represent patches maintainers accepted in the first week of Patch the Planet. Some added tests.',
   w43:'The first performance results came on August 25. Across three models at peak throughput, OpenAI reported 1.5 to 1.9 times as much work per watt as the systems it tested against.',
   'gtig-may':'A zero-day exploit takes advantage of a flaw before a software fix is available. Both reports on the printer appeared on May 11.',

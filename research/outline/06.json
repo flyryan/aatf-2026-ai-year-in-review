@@ -91,16 +91,16 @@
       }
     },
     {
-      "title": "Eight AI agents cut the time robots needed to learn a task by more than half",
-      "copy": "An AI agent trained a robot to slide a pin into a hole. It took more than 90 minutes to get it right almost every time. Eight agents, each with its own robot, tried different approaches in parallel and shared their results. They reached the same success rate in about 40 minutes.",
+      "title": "AI agents cut robot training time from over 90 minutes to about 40",
+      "copy": "Researchers paired each AI coding agent with a physical robot. Working alone, one agent needed over 90 minutes to teach its robot to fit pins into 4 mm holes almost every time. With eight robots, eight agents could test different approaches at once. They shared code that worked and reached the same accuracy in about 40 minutes.",
       "refs": [
         "enpire"
       ],
       "film": {
         "order": 8,
         "seconds": 10,
-        "line": "Eight AI agents cut robot training time by more than half. One robot took over 90 minutes. Eight took about 40.",
-        "move": "One pin catches the rim of a hole. Pull back from the near workstation until all eight come into view. Their pins slide into place one by one.",
+        "line": "Each AI agent trained one robot to insert pins. One pair took over 90 minutes. Eight pairs took about 40.",
+        "move": "One pin catches the rim of a hole. Pull back to show all eight stations working in parallel. Light travels between the arms as the agents share code. Each pin slides into place.",
         "sound": "The pin taps the rim. Eight short notes follow the eight successful insertions."
       }
     },

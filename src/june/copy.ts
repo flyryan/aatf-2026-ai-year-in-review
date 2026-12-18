@@ -2,6 +2,12 @@ import {type Line,sentence} from '../february/copy.ts'
 import {events,june} from './timing.ts'
 
 type Story={at:number,day:string,lines:Line[],scene:string,follow?:[number,...string[]],quiet?:boolean}
+// Both counts refer to the same unit throughout the comparison.
+// Bring in the second result as the shared code reaches the far bench.
+export const trainingTimes=[
+  [1.66,'1 pair training alone','90+ min'],
+  [5.24,'8 pairs sharing code','~40 min']
+] as const
 export const news:Story[]=[
   {at:june.debug,day:'Anthropic  ·  June 4, 2026',
    lines:['Claude traced',['tens of thousands',1.06],'of training failures','to one debug flag.'],
@@ -34,9 +40,9 @@ export const news:Story[]=[
    follow:[5.56,'Doctors confirmed it','with genome sequencing.'],
    scene:'A scan highlights a short section of chromosome 22. The data given to o3 did not list the deletion. Follow-up sequencing confirmed that the child lacked that stretch of DNA on one copy.'},
   {at:june.fleet,day:'ENPIRE  ·  June 18, 2026',
-   lines:['Eight AI agents cut','robot training time by',['more than half.',1.09]],
-   follow:[1.64,'One robot took over 90 minutes.','Eight took about 40.'],
-   scene:'A gripper tries to slide a pin into a hole and catches the rim. The camera pulls back to show eight robots, each with its own agent. The agents shared their work and reached the same success rate in less time.'},
+   lines:['Each AI agent trained',['one robot',1.13],'to insert pins.'],
+   follow:[trainingTimes[0][0],'One pair took over 90 minutes.','Eight pairs took about 40.'],
+   scene:'A pin catches the rim of a 4 mm hole. The camera pulls back to show eight robots. Their agents tested different approaches at the same time and shared code that worked. The times show how long training took to reach near-perfect accuracy.'},
   {at:june.security,day:'Five Eyes joint warning  ·  June 22, 2026',quiet:true,
    lines:['The US, UK, Canada,','Australia and NZ','warned that AI','accelerates cyberattacks.'],
    scene:'The five capitals light up on a globe. Their cybersecurity agencies said defenders had less time to patch newly discovered flaws before attackers exploited them.'},

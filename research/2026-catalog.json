@@ -4,7 +4,7 @@
     "selected": 321,
     "stories": 393,
     "prior": 99,
-    "words": 7466,
+    "words": 7468,
     "scenes": 142,
     "daily": 383,
     "links": 390,
@@ -3786,8 +3786,8 @@
       "date": "2026-06-18",
       "month": 6,
       "topic": "Robots & transport",
-      "title": "Eight AI agents cut the time robots needed to learn a task by more than half",
-      "detail": "An AI agent trained a robot to slide a pin into a hole. It took more than 90 minutes to get it right almost every time. Eight agents, each with its own robot, tried different approaches in parallel and shared their results. They reached the same success rate in about 40 minutes.",
+      "title": "AI agents cut robot training time from over 90 minutes to about 40",
+      "detail": "Researchers paired each AI coding agent with a physical robot. Working alone, one agent needed over 90 minutes to teach its robot to fit pins into 4 mm holes almost every time. With eight robots, eight agents could test different approaches at once. They shared code that worked and reached the same accuracy in about 40 minutes.",
       "evidence": "Firsthand",
       "sources": [
         {
