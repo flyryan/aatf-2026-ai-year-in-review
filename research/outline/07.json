@@ -10,7 +10,7 @@
     "seconds": 7,
     "line": "After 19 days, Anthropic brought Fable 5 back worldwide.",
     "move": "Follow the snow on Skunky’s screen to the red signal from June. It turns green. The engine pulls out across the river toward a floodlit stadium.",
-    "sound": "Pick up the last piano chord with the station bell. Bring in bass, drums and the five notes from the opening in a single 132 BPM rhythm."
+    "sound": "Piano and harp pick up the five notes from the opening. The signal rings on beat four. The engine pulls away on the next beat."
   },
   "beats": [
     {
@@ -24,7 +24,7 @@
         "seconds": 7,
         "line": "OpenAI beat the human finalists in both AtCoder coding exhibitions.",
         "move": "Ride alongside the engine to the scoreboard. Compare the two years in heuristics, then add the algorithms result.",
-        "sound": "Turn each line on a bass accent. Bring in a rising crowd behind the board."
+        "sound": "Cellos pick up the rhythm of the wheels. Each scoreboard row clicks into place as the crowd gathers."
       }
     },
     {
@@ -52,7 +52,7 @@
         "seconds": 8,
         "line": "During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.",
         "move": "Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene.",
-        "sound": "Three string lines converge on one note while the crowd recedes."
+        "sound": "The crowd recedes. Flute and violins climb with the three paths above the stadium."
       }
     },
     {
@@ -67,7 +67,7 @@
         "seconds": 15,
         "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nAI helped Hugging Face review 17,000+ log entries in hours instead of days.",
         "move": "Track a red light from a test enclosure to a locked archive. Hold on the consequences. Retrace the path as investigators piece together the event log.",
-        "sound": "Keep time in the bass. Take the melody out at the breach and rebuild it as the events fall into order.",
+        "sound": "Low piano and cellos keep time as the vault locks. The strings rejoin one section at a time while the log fills.",
         "cues": [
           {
             "at": 0
@@ -89,7 +89,7 @@
         "seconds": 7,
         "line": "TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.",
         "move": "Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe.",
-        "sound": "Bring the strings and the main beat back as the shield closes."
+        "sound": "The five notes return an octave higher as the globe turns. A French horn joins the strings."
       }
     },
     {
@@ -104,7 +104,7 @@
         "seconds": 6,
         "line": "Moonshot released all 2.8 trillion parameters of its Kimi K3 model.",
         "move": "Let the shield open into a network of downloads. The date stays on July 27 for both news items.",
-        "sound": "Divide the brass theme into shorter answering phrases."
+        "sound": "The harp and violins fill the spaces between beats as the lights come on."
       }
     },
     {
@@ -118,7 +118,7 @@
         "seconds": 8,
         "line": "Over 1,100 tech workers urged the US to help slow AI development if safeguards fell behind.",
         "move": "A single letter rises above the city. Lines of signatures fill the page while the city keeps moving.",
-        "sound": "Thin the arrangement to lower strings and a measured bass figure. Hold the final phrase across the date change."
+        "sound": "Leave the piano and cellos under the rustle of the letter. Let the pen strokes come through."
       }
     },
     {
@@ -132,7 +132,7 @@
         "seconds": 7,
         "line": "GPT-5.6 Sol improved its GPU code, helping OpenAI cut serving costs by 20%.",
         "move": "Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip.",
-        "sound": "Let the bass become a running figure as the circuit lights up. Bring in the full ensemble on the new route."
+        "sound": "Bring the theme back on harp as the chip lights up. Add a second violin line halfway through each beat."
       }
     },
     {
@@ -146,7 +146,7 @@
         "seconds": 9,
         "line": "Letting GPT-5.6 Sol remember its work between moves raised its puzzle score from 13.3% to 38.3%.",
         "move": "Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board.",
-        "sound": "Two bridge notes mark the replay. The music climbs with the paper planes toward the skyline."
+        "sound": "Wooden taps mark the two moves. Hold the full orchestra for the flight over the hill, then let the last piano chord ring."
       }
     },
     {

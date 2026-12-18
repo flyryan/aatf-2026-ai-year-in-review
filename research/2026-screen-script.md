@@ -322,13 +322,13 @@ Follow the chip traces onto the monitor. Skunky watches the recording with his p
 
 > After 19 days, Anthropic brought Fable 5 back worldwide.
 
-Follow the snow on Skunky’s screen to the red signal from June. It turns green. The engine pulls out across the river toward a floodlit stadium. *Pick up the last piano chord with the station bell. Bring in bass, drums and the five notes from the opening in a single 132 BPM rhythm.* [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5)
+Follow the snow on Skunky’s screen to the red signal from June. It turns green. The engine pulls out across the river toward a floodlit stadium. *Piano and harp pick up the five notes from the opening. The signal rings on beat four. The engine pulls away on the next beat.* [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5)
 
 **08:25–08:32** · 7 seconds
 
 > OpenAI beat the human finalists in both AtCoder coding exhibitions.
 
-Ride alongside the engine to the scoreboard. Compare the two years in heuristics, then add the algorithms result. *Turn each line on a bass accent. Bring in a rising crowd behind the board.* [Jul 9 · atcoder.jp](https://info.atcoder.jp/entry/awtf2026-report)
+Ride alongside the engine to the scoreboard. Compare the two years in heuristics, then add the algorithms result. *Cellos pick up the rhythm of the wheels. Each scoreboard row clicks into place as the crowd gathers.* [Jul 9 · atcoder.jp](https://info.atcoder.jp/entry/awtf2026-report)
 
 **08:32–08:38** · 6 seconds
 
@@ -340,7 +340,7 @@ Skunky leans over the sill of the carriage. Follow the ball on the pitch below a
 
 > During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
-Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene. *Three string lines converge on one note while the crowd recedes.* [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
+Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene. *The crowd recedes. Flute and violins climb with the three paths above the stadium.* [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
 **08:46–09:01** · 15 seconds
 
@@ -350,37 +350,37 @@ Let three paths lift off the pitch and weave together over the city. Their meeti
 
 > AI helped Hugging Face review 17,000+ log entries in hours instead of days.
 
-Track a red light from a test enclosure to a locked archive. Hold on the consequences. Retrace the path as investigators piece together the event log. *Keep time in the bass. Take the melody out at the breach and rebuild it as the events fall into order.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+Track a red light from a test enclosure to a locked archive. Hold on the consequences. Retrace the path as investigators piece together the event log. *Low piano and cellos keep time as the vault locks. The strings rejoin one section at a time while the log fills.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 **09:01–09:08** · 7 seconds
 
 > TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.
 
-Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe. *Bring the strings and the main beat back as the shield closes.* [Jul 27 · NVIDIA](https://blogs.nvidia.com/blog/open-secure-ai-alliance/)
+Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe. *The five notes return an octave higher as the globe turns. A French horn joins the strings.* [Jul 27 · NVIDIA](https://blogs.nvidia.com/blog/open-secure-ai-alliance/)
 
 **09:08–09:14** · 6 seconds
 
 > Moonshot released all 2.8 trillion parameters of its Kimi K3 model.
 
-Let the shield open into a network of downloads. The date stays on July 27 for both news items. *Divide the brass theme into shorter answering phrases.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
+Let the shield open into a network of downloads. The date stays on July 27 for both news items. *The harp and violins fill the spaces between beats as the lights come on.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
 
 **09:14–09:22** · 8 seconds
 
 > Over 1,100 tech workers urged the US to help slow AI development if safeguards fell behind.
 
-A single letter rises above the city. Lines of signatures fill the page while the city keeps moving. *Thin the arrangement to lower strings and a measured bass figure. Hold the final phrase across the date change.* [Jul 28 · pacingthefrontier.com](https://www.pacingthefrontier.com/)
+A single letter rises above the city. Lines of signatures fill the page while the city keeps moving. *Leave the piano and cellos under the rustle of the letter. Let the pen strokes come through.* [Jul 28 · pacingthefrontier.com](https://www.pacingthefrontier.com/)
 
 **09:22–09:29** · 7 seconds
 
 > GPT-5.6 Sol improved its GPU code, helping OpenAI cut serving costs by 20%.
 
-Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip. *Let the bass become a running figure as the circuit lights up. Bring in the full ensemble on the new route.* [Jul 29 · OpenAI](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/)
+Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip. *Bring the theme back on harp as the chip lights up. Add a second violin line halfway through each beat.* [Jul 29 · OpenAI](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/)
 
 **09:29–09:38** · 9 seconds
 
 > Letting GPT-5.6 Sol remember its work between moves raised its puzzle score from 13.3% to 38.3%.
 
-Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board. *Two bridge notes mark the replay. The music climbs with the paper planes toward the skyline.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
+Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board. *Wooden taps mark the two moves. Hold the full orchestra for the flight over the hill, then let the last piano chord ring.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
 ## August
 
