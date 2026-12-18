@@ -1,39 +1,13 @@
 import {type C,type Paints,type Point,ease,oval,paint,pulse,spot,keys,tint,windowed} from '../overture/paint.ts'
 import {head} from '../overture/face.ts'
 import {blink} from '../february/desk.ts'
-import {shot,lens,plate,type Frame} from '../march/camera.ts'
+import {studyRoom} from './study.ts'
+import {shot,lens} from '../march/camera.ts'
 import {rand,mod} from '../stage/math.ts'
 import {bind,gazeAt} from './agents.ts'
 
 export type WorkflowArt={
   study:HTMLImageElement,stock:HTMLImageElement,rest:HTMLImageElement,character:Paints
-}
-
-function room(c:C,cam:Frame,art:WorkflowArt){
-  const {study:im}=art
-  const {left,top,width,w,h}=cam,right=left+width,bottom=top+width*h/w
-  plate(c,im,cam,21,525)
-  // Carry the moulding and the desk past the original painted boundaries.
-  // Their separate slopes meet the existing vanishing lines.
-  for(const near of [true,false]){
-    if(near?left>=171:right<=935)continue
-    const x=near?0:1000
-    const amount=near?264:150
-    const u=im.width*amount/1000
-    const clip=near?'M-280 372L1 320V740H-280Z':'M999 292L1160 301V740H999Z'
-    for(const base of [false,true]){
-      c.save()
-      if(base)c.clip(new Path2D(clip))
-      const slope=near?(base?.345:.195):(base?-.326:-.089)
-      c.transform(-1,slope,0,1,x*2,-slope*x)
-      c.drawImage(im,near?0:im.width-u,0,u,im.height,near?-.5:1000-amount,0,amount+.5,562.5)
-      c.restore()
-    }
-    const outer=near?-151:134,inner=near?171:-65
-    c.fillStyle=tint(c,x+inner,0,x+outer,0,'#08192900','#07162548','#081726c4','#071625')
-    const l=near?left-1:x+inner
-    c.fillRect(l,top-1,(near?x+inner:right+1)-l,bottom-top+2)
-  }
 }
 
 const windows=[
@@ -140,7 +114,7 @@ export function workflows(c:C,w:number,h:number,age:number,low:boolean,art:Workf
   const focus:Point=small?[601-16*compact+4*settle,286+14*push]:[643-17*push+4*settle,277+2*push]
   const cam=shot(w,h,...focus,width,small?.5:.68,small?.629:.494)
   c.save()
-  lens(c,cam);room(c,cam,art)
+  lens(c,cam);studyRoom(c,art.study,cam)
   rain(c,t);lamp(c,t)
   const x=791-40*compact,y=464-5*compact
   c.save();c.translate(x,y)

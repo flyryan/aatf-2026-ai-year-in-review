@@ -1,0 +1,10 @@
+{
+  "prompt": "Edit my hand-painted cel in place. Lift out and REMOVE ONLY the large loose sheet currently draped down the front of this mechanical teleprinter. Reveal the previously hidden unbroken blue enamel panel, brass paper platform and the black cylindrical roller underneath. Keep the cream-colored supply roll on the very top at the back of the machine exactly intact. Directly under the supply roll, end the front of that paper in a thin dark horizontal paper exit slot between rollers. Everything BELOW that slot is bare hardware. We will animate the loose strip by hand. Preserve every other visible part, placement, crop, viewing angle, outline, colors, lighting, brass side and front knobs, red glass beacon and exact scale from the supplied drawing. The same one object on transparent alpha. No new text, no markings, no wires, no background, no shadow, no paper down the front, no torn edges.",
+  "refs": [
+    "masters/may-teleprinter.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1296
+}

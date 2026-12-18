@@ -5,6 +5,7 @@ import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt
 import {news,descriptions} from '../src/may/copy.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,mx,my,yaw,slant,placement} from '../src/may/pins.ts'
 import {arm,lower,upper,span,tool,strip} from '../src/may/folding.ts'
+import {paperFeed,paperPoint} from '../src/may/wire.ts'
 import {workbenchFrame} from '../src/may/desk.ts'
 import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
 import {framing} from '../src/may/typingFrame.ts'
@@ -187,6 +188,24 @@ test('Skunky reaches the keys from his shoulders with constant arm lengths',()=>
     for(const l of Object.values(left.fingers))for(const r of Object.values(right.fingers))
       assert.ok(Math.hypot(r.x-l.x,r.y-l.y)>16)
   }
+})
+
+test('The two newswire reports and their perforations travel with the free edge of one sheet',()=>{
+  near(paperFeed(1.45).length,14)
+  near(paperFeed(2.5).length,256)
+  near(paperFeed(6.07).length,256)
+  near(paperFeed(6.86).length,376)
+  let previous=paperPoint(14)
+  for(let i=0;i<1200;i++){
+    const {origin,length}=paperFeed(i/120)
+    for(const mark of [48,115,129,177,220,334]){
+      if(mark+origin>0)near(length-(mark+origin),376-mark)
+    }
+    const point=paperPoint(length)
+    assert.ok(point.y>=previous.y && point.x<=previous.x)
+    previous=point
+  }
+  assert.ok(paperPoint(256).y<550 && previous.y>610)
 })
 
 test('The robot bases, cables and cloth are on the same stationary bench before the first reach',()=>{

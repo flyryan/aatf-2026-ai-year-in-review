@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.541699,
+  "totalUSD": 2.6692095,
   "masters": [
     {
       "name": "may-paper",
@@ -182,14 +182,14 @@
       "costUSD": 0.0596625
     },
     {
-      "name": "may-study",
+      "name": "may-long-desk",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
-      "width": 2720,
-      "height": 1530,
+      "width": 2048,
+      "height": 2048,
       "alpha": false,
-      "sha256": "f18c2b60f43b67a2b41fd051cd14fcf45eb37d5c29778c2f89185bc2277c7df8",
-      "costUSD": 0.0848925
+      "sha256": "92972a5304e65f91933a258429c4766244eaf9fa6f2e8fe1474bfc5a1231eec5",
+      "costUSD": 0.060021
     },
     {
       "name": "may-workbench",
@@ -312,14 +312,14 @@
       "costUSD": 0.0489315
     },
     {
-      "name": "may-teleprinter",
+      "name": "may-press-body",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
       "width": 2048,
       "height": 2048,
       "alpha": true,
-      "sha256": "b46ff95a6e13e7e879328785571cd240e8d06fbe4de1a4e87f39f3880584d260",
-      "costUSD": 0.0598935
+      "sha256": "5fa9937ad8bdef3bbb50009837182d86f531a8ccdbbe2e47645f971213d179ff",
+      "costUSD": 0.0674895
     },
     {
       "name": "may-bell",
@@ -390,6 +390,26 @@
       "alpha": true,
       "sha256": "b16917ccac7db983c095d462795edfe2e1ef242a057cf5d78e8f073573565f0f",
       "costUSD": 0.044775
+    },
+    {
+      "name": "may-study",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f18c2b60f43b67a2b41fd051cd14fcf45eb37d5c29778c2f89185bc2277c7df8",
+      "costUSD": 0.0848925
+    },
+    {
+      "name": "may-teleprinter",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "b46ff95a6e13e7e879328785571cd240e8d06fbe4de1a4e87f39f3880584d260",
+      "costUSD": 0.0598935
     }
   ]
 }

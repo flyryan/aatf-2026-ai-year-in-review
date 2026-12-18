@@ -2,7 +2,8 @@ import {type C,ease,mix,oval,paint,spot,tint,pulse,keys,windowed} from '../overt
 import {head} from '../overture/face.ts'
 import {chest,collar} from '../overture/arms.ts'
 import {blink} from '../february/desk.ts'
-import {lens,plate,shot,dolly} from '../march/camera.ts'
+import {studyRoom} from './study.ts'
+import {lens,shot,dolly} from '../march/camera.ts'
 import type {Art} from './art.ts'
 import {worktop} from './desk.ts'
 import {board,dividers} from './brass.ts'
@@ -10,7 +11,7 @@ import {spacing,mx,my,slant,yaw,placement} from './pins.ts'
 import {field} from './field.ts'
 import {may} from './timing.ts'
 
-const desk='M406 369L1001 463V-250H390Z'
+const desk='M406 368L1001 467V-250H390Z'
 
 function skunky(c:C,a:Art,t:number,low:boolean){
   const p=a.character
@@ -91,7 +92,7 @@ export function compass(c:C,w:number,h:number,clock:number,low:boolean,a:Art,man
     c.save();lens(c,frame)
     const change=ease(4.16,5.26,t)
     if(change<1){
-      plate(c,a.study,frame,14,529)
+      studyRoom(c,a.study,frame)
       skunky(c,a,t,low)
     }
     if(change>0){

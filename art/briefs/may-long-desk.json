@@ -1,0 +1,10 @@
+{
+  "prompt": "Outpaint the supplied background plate only at the bottom, to make the composition into a square. Keep the current picture EXACTLY as it is in the top 56 percent at its current full width. Camera, lamp, back of the table and walls must stay in the SAME place, DO NOT move the lamp. Fill the bottom 44 percent with a seamless extension of the walnut desk coming nearer to us. The long front edge already runs in a straight diagonal from the left hand edge at height 47 percent down and right; continue that edge straight without a bend, slope about 1 down for 2 to the right. Extend the straight grain across the desk at the same angle, with the warm glow of the lamp on top gradually falling away into shadow. Extend the dark walnut cabinetry under the desk into shadow on the lower left. Exact same warm, hand-painted feature animation style as reference and same lighting, black ink linework, clean rich wood. Absolutely empty desk, no other objects besides the original lamp. No titles, people, graphs, panels or page borders.",
+  "refs": [
+    "masters/may-study.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

@@ -1,17 +1,53 @@
-import {type C,TAU,ease,mix,oval,pulse,sheet,spot,tint,type} from '../overture/paint.ts'
+import {type C,TAU,ease,oval,paint,pulse,sheet,spot,tint,type} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import type {Art} from './art.ts'
 
-// Pin the ink to the curved strip of paper on the roller. Each value
-// marks the left margin of the sheet, from the platen to the lip.
-const edge=[285,257,237,224,213,206,200,194,186,174,157]
-function margin(v:number){
-  const q=Math.min(9.999,Math.max(0,v*10)),i=Math.floor(q)
-  return mix(edge[i],edge[i+1],q-i)
+// One strip feeds out of the upper rollers, over the enamel and past
+// the lower guide. Distance is measured on the paper. A mark retains
+// its distance from the loose edge on both passes through the machine.
+const strikes=[.067,.141,.211,.289,.459,.543,.628,.756,.842,.925,1.013]
+const replies=[.077,.16,.253,.417,.505,.59,.686,.773]
+function feed(t:number,beats:number[]){
+  return beats.reduce((v,at)=>v+ease(at,at+.081,t),0)/beats.length
 }
-function report(){
-  const c=sheet(690,1080)
+export function paperFeed(t:number){
+  const first=feed(t-1.4,strikes),reply=feed(t-6,replies)
+  const travel=242*first+120*reply
+  const length=14+travel
+  return {first,reply,travel,length,origin:length-376}
+}
+
+// The fresh paper crowns over the exit bar, hangs down the front and
+// then bends out over the tray. Keep the two rails smooth at the joins.
+export function paperPoint(s:number){
+  const top=1-ease(0,100,s)
+  const curve=ease(142,270,s)
+  // Ease the tangent around the lower guide rather than creasing the strip.
+  const turn=s<224?0:s>268?s-246:(s-224)**2/88
+  const x=282-1.48*s+(s>100?1.28*s-64:.0064*s*s)-31*curve-.39*turn
+  const y=293+s-.0027*Math.min(56,s)*(112-Math.min(56,s))-.35*turn
+  return {x,y,skew:.063+s*.000267-.005*top}
+}
+
+function report(stock:HTMLImageElement){
+  const c=sheet(690,1128)
   c.scale(3,3)
+  c.fillStyle='#fff2d2';c.fillRect(0,0,230,376)
+  c.save();c.globalAlpha=.36
+  c.drawImage(stock,0,0,230,376)
+  c.restore()
+  // Pin-feed holes and the tear line are part of the same paper as the ink.
+  for(const x of [5,225]){
+    for(let y=7;y<376;y+=12){
+      oval(c,x,y+.58,1.95,1.82,'#fff9e5')
+      oval(c,x,y,1.86,1.82,'#9d774b')
+      oval(c,x,y-.41,1.7,1.28,'#695039')
+    }
+  }
+  c.strokeStyle='#99683b9e'
+  c.lineWidth=.9;c.setLineDash([3.5,3])
+  c.beginPath();c.moveTo(9,129);c.lineTo(221,129);c.stroke()
+  c.setLineDash([])
   c.save();c.translate(115,48)
   c.fillStyle='#ce761d';c.beginPath();c.arc(0,0,16,-Math.PI,0);c.fill()
   for(let i=0;i<13;i++){
@@ -39,31 +75,61 @@ function report(){
   c.fillRect(13,214,204,1.5)
   return c.canvas
 }
-let ink:HTMLCanvasElement
-function print(c:C,k:number,reply:number){
-  if(!k)return
-  if(!ink)ink=report()
-  // The leading edge of the type moves down before the new line
-  // comes over the top. Draw the strip as a series of ruled surfaces.
+
+let strip:HTMLCanvasElement
+function print(c:C,stock:HTMLImageElement,length:number,origin:number){
+  if(!strip)strip=report(stock)
+  const width=230
+  const section=3
+  // Make both boundaries and the moving cross-section explicit. The
+  // curl can clear the bottom roller without ever changing the type.
+  const paper=new Path2D()
+  const at=(s:number,right:boolean)=>{
+    const {x,y,skew}=paperPoint(s)
+    const u=right?width:0
+    paper.lineTo(x+u,y+skew*u)
+  }
+  for(let s=0;s<length;s+=section)at(s,false)
+  at(length,false);at(length,true)
+  for(let s=length-section;s>0;s-=section)at(s,true)
+  at(0,true);paper.closePath()
+  const {x,y,skew}=paperPoint(length)
+  const over=ease(239,341,length)
+  const shade=4+7*over
   c.save()
-  c.clip(new Path2D('M286 293 Q257 298 237 341 C185 418 212 481 157 536 L388 567 C450 528 420 400 490 331 L516 310Z'))
-  const dy=242*(k-1)+120*reply
-  c.globalCompositeOperation='multiply'
-  for(let j=reply?0:120;j<360;j+=3){
-    const y=dy+j-120
-    if(y< -3||y>=236)continue
-    const x=margin(y/240),dx=(margin((y+4)/240)-x)/4
-    c.save();c.transform(1,.064+y*.00028,dx,1,x,294+y)
-    c.drawImage(ink,0,3*j,690,9,0,0,230,3.25)
+  c.translate(shade*.77,shade)
+  c.shadowColor='#170d0ab3';c.shadowBlur=8
+  paint(c,paper,'#100b0c6e')
+  c.restore()
+  c.save()
+  paint(c,paper,'#ffefce',2.22,'#37261e')
+  c.clip(paper)
+  // Sample stock and print together, with static light across the
+  // convex bend. A half-pixel overlap covers antialiasing at the seams.
+  for(let s=0;s<length;s+=section){
+    const p=paperPoint(s),q=paperPoint(s+section)
+    c.save()
+    const skew=(q.skew+p.skew)*.5
+    const dy=(q.y-p.y+width*.5*(q.skew-p.skew))/section
+    c.transform(1,skew,(q.x-p.x)/section,dy,p.x,p.y+width*.5*(p.skew-skew))
+    c.drawImage(strip,0,(s-origin)*3,690,3*(section+.6),0,0,width,section+.6)
     c.restore()
   }
+  c.fillStyle=tint(c,250,291,230,523,'#764d2f38','#fff8e503','#ffffff0f','#f0b43400','#85420b13','#61341324','#ffecc00c')
+  c.fillRect(30,280,520,490)
   c.restore()
-}
-
-const strikes=[.067,.141,.211,.289,.459,.543,.628,.756,.842,.925,1.013]
-const replies=[.077,.16,.253,.417,.505,.59,.686,.773]
-function feed(t:number,beats:number[]){
-  return beats.reduce((v,at)=>v+ease(at,at+.081,t),0)/beats.length
+  // The free end rolls toward us. Its underside catches the lamp.
+  const lift=ease(9,85,length)*(1-.63*over)
+  const depth=3.8+12*lift
+  c.save()
+  c.transform(1,skew,0,1,x,y)
+  const lip=new Path2D()
+  lip.moveTo(0,0);lip.quadraticCurveTo(-12,-1,-12,-depth)
+  lip.bezierCurveTo(65,-depth+1.7,139,-depth-3,218,-depth)
+  lip.quadraticCurveTo(218,-1,230,0)
+  lip.quadraticCurveTo(109,1.6,0,0);lip.closePath()
+  paint(c,lip,tint(c,0,-depth,0,0,'#fff6dc','#f8e3bf','#c6a679'),1.36,'#513823')
+  c.restore()
 }
 
 function carriage(c:C,x:number,y:number,rx:number,ry:number,k:number){
@@ -79,17 +145,17 @@ function carriage(c:C,x:number,y:number,rx:number,ry:number,k:number){
 }
 
 export function wire(c:C,t:number,a:Art){
-  const k=feed(t-1.4,strikes),reply=feed(t-6,replies)
+  const {travel,length,origin}=paperFeed(t)
   c.save()
   c.translate(270,32);c.scale(.45,.45)
   spot(c,395,676,523,120,'#190f0bed','#1e0d0ad6','#1b0d0800')
   spot(c,576,634,443,93,'#1b0e0cdb','#27130900')
   spot(c,365,673,365,75,'#1c110de6','#1b070500')
   c.drawImage(a.teleprinter,0,0,820,820)
-  print(c,k,reply)
-  carriage(c,728,308,23,38,k+reply*.47)
-  carriage(c,639,534,27,49,k+reply)
-  const alert=pulse(t,1.52,.36)+pulse(t,2.38,.39)+.17*ease(1.3,1.54,t)*(1-ease(4.51,6,t))
+  print(c,a.stock,length,origin)
+  carriage(c,727,309,23,38,travel/242)
+  carriage(c,638,542,31,55,travel/184)
+  const alert=pulse(t,1.52,.36)+pulse(t,2.38,.39)+.17*ease(1.3,1.54,t)*(1-ease(4.51,6,t))+.68*pulse(t,6.16,.28)+.47*pulse(t,6.85,.31)
   if(alert){
     c.save();c.globalAlpha*=Math.min(1,alert)
     c.globalCompositeOperation='screen'
