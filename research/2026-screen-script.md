@@ -246,7 +246,7 @@ Gliders leave the gold emblem on the closed Zig volume and unfold into pages of 
 
 **06:14–06:23** · 9 seconds
 
-> One setting crashed tens of thousands of AI training runs. Claude found it in about two hours.
+> Claude traced tens of thousands of training failures to one debug flag. Typically 2–3 days. Claude ~2 hours.
 
 Track the fault through the wiring to one brass switch. Flip it and let the lights come back on, row by row. Follow the last light to the train. *A relay snaps. Electronic keys and bass pick up where May left off.* [Jun 4 · Anthropic](https://www.anthropic.com/institute/recursive-self-improvement)
 
@@ -254,7 +254,7 @@ Track the fault through the wiring to one brass switch. Flip it and let the ligh
 
 > Anthropic released Claude Fable 5. Glasswing partners got Mythos 5, the same model with fewer safeguards.
 
-Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board. *A relay clicks and the wheels pick up speed.* [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board. *A bell and a green signal cue the departure. The motor rises in pitch as the train gathers speed.* [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
 **06:33–06:44** · 11 seconds
 
@@ -282,9 +282,9 @@ Let the waves settle into two glowing columns. Use one scale and a common baseli
 
 **07:14–07:23** · 9 seconds
 
-> OpenAI’s o3 flagged a possible gap in a child’s chromosome 22. A genetic test confirmed the missing piece.
+> OpenAI’s o3 spotted signs of a deletion on a child’s chromosome 22. Doctors confirmed it with genome sequencing.
 
-Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives. *Give the confirmation one quiet note.* [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
+Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives. *Hold a low piano note under the test result. Clarinet and strings join it quietly.* [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
 
 **07:23–07:33** · 10 seconds
 
@@ -294,9 +294,9 @@ One pin catches the rim of a hole. Pull back from the near workstation until all
 
 **07:33–07:44** · 11 seconds
 
-> AI could speed up cyberattacks within months. Open-source maintainers merged 37 AI-assisted patches in a week.
+> The US, UK, Canada, Australia and NZ warned that AI accelerates cyberattacks. Codex helped build a fuzzing lab in hours instead of weeks.
 
-Turn a brass globe under five amber warning lights. Fit a curved shell of 37 glass tiles around it, one accepted patch at a time. *Let the bass darken on the warning. Bring the high notes back with each group of patches. The last sound dies away before the sewing room.* [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
+Turn a brass globe under five amber warning lights. Fit a curved shell of 37 glass tiles around it, one accepted patch at a time. *A low bass line accompanies the joint warning. Harp and piano return as the shield closes. Let the music fade before the sewing room.* [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
 
 **07:44–07:58** · 14 seconds
 
@@ -306,15 +306,15 @@ Follow the gold thread under the needle. Show the cloth feeding forward through 
 
 **07:58–08:07** · 9 seconds
 
-> Codex helped design OpenAI’s first AI chip. In the lab, the chip ran Codex-Spark.
+> AI helped engineers shrink circuits for OpenAI’s first chip. Design took 9 months instead of the usual 18–24.
 
 Cross the rainy window before the lamp lights Skunky’s desk. Follow the wiring through the magnifying glass as a miniature city rises from the chip. *A piano note under the rain resolves as the lamp comes on. The train melody returns over a faster pulse as the city lights up.* [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
 
 **08:07–08:18** · 11 seconds
 
-> Meta’s AI used brain signals to decode what people typed. Across nine volunteers, the model averaged 61% word accuracy.
+> Meta’s AI used only brain signals to decode what people typed. It averaged 61% word accuracy across nine volunteers.
 
-Carry light from the chip into a laboratory. Follow the signal from the scanner as Skunky types. Illuminate 61 of 100 lights on the display. *Sync twenty keystrokes to the fingers. Run a rising melody under the tally and give the last note room to ring.* [Jun 29 · Meta](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/)
+Follow the chip traces onto the monitor. Skunky watches the recording with his paws in his lap. Each pulse travels from the scanner to the screen and reveals a word. Snow falls over May’s windmill once the sentence is complete. *Four tones resolve as the words appear. Bring in the high strings as the snow starts. Leave room for the last chord to ring.* [Jun 29 · Meta](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/)
 
 ## July
 

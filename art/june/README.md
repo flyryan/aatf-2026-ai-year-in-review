@@ -6,46 +6,46 @@ Open the [local player](../../AATF-2026-June.html). **Play June** runs 2:04. **P
 
 ## Where the pace changes
 
-May and June each have twelve scenes. June takes twelve seconds less. A relay starts a 144 BPM rhythm. The train carries three stories through the station before it stops. Later the camera pulls back from one robot to eight, then follows one indicator into a globe. The 37 glass tiles click into place in time with the score.
+May and June each have twelve scenes. June takes twelve seconds less. A relay starts a 144 BPM rhythm. The train carries three stories through the station before it stops. Later the camera pulls back from one robot to eight, then follows one indicator into a globe. The glass shield closes as the music returns. Each of its 37 tiles represents a patch that a maintainer accepted.
 
 | June | Film | What to watch for |
 | --- | --- | --- |
-| 0:00 | 6:14 | [Claude finds one setting](https://www.anthropic.com/institute/recursive-self-improvement) that crashed tens of thousands of AI training runs. All 112 lamps on the switchboard recover. |
+| 0:00 | 6:14 | [Claude finds the debug flag](https://www.anthropic.com/institute/recursive-self-improvement) that crashed tens of thousands of AI training runs. All 112 lamps on the switchboard recover. |
 | 0:09 | 6:23 | [Anthropic releases Fable 5](https://www.anthropic.com/news/claude-fable-5-mythos-5) and gives Glasswing partners Mythos 5. The green signal sends the train past Skunky. |
 | 0:19 | 6:33 | [Sony reports that Ace beat seven of eight pros](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players). The board flips again for its two wins against Miu Hirano. |
 | 0:30 | 6:44 | [Anthropic suspends both models](https://www.anthropic.com/news/fable-mythos-access) three days after launch. The train brakes. The red signal fills the frame. |
 | 0:40 | 6:54 | A watch rewinds from an estimate of four to five weeks. [ProofCouncil’s agents find another proof](https://arxiv.org/abs/2606.18119) in [7 hours, 32 minutes and 41 seconds](https://github.com/1stproof/batch-2/blob/main/batch-2-raw-outputs/IMProofBench/Logs/run_summary.json#L276-L321). |
 | 0:51 | 7:05 | [Molecule.one tests GPT-5.4’s suggestions in 10,080 reactions](https://openai.com/index/ai-chemist-improves-reaction/). Two cylinders show how much the average yield improved. |
-| 1:00 | 7:14 | [OpenAI’s o3 flags a possible deletion](https://openai.com/index/diagnose-rare-childhood-diseases/). A [genetic test](https://pubmed.ncbi.nlm.nih.gov/42529462/) confirms a child is missing a piece of chromosome 22. |
+| 1:00 | 7:14 | [OpenAI’s o3 flags a possible deletion](https://openai.com/index/diagnose-rare-childhood-diseases/). Doctors confirm the deletion on one copy of a child’s chromosome 22 with [genome sequencing](https://pubmed.ncbi.nlm.nih.gov/42529462/). |
 | 1:09 | 7:23 | [Eight agents share what their robots learn](https://arxiv.org/html/2606.19980v1#S3.SS3). One pin hits the rim before the camera reveals all eight workstations. |
-| 1:19 | 7:33 | [Five Eyes warns about faster attacks](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf). A second headline at 7:37.72 covers the [37 patches maintainers merged](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/). Glass tiles cover the globe. |
+| 1:19 | 7:33 | [Five Eyes warns about faster attacks](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf). At 7:38.56, glass panels cover the globe as [Trail of Bits builds a fuzzing lab in hours](https://openai.com/index/patch-the-planet/). The engineers estimated several weeks by hand. |
 | 1:30 | 7:44 | [Indian garment workers record their hands for robot training](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots). The music stops. The needle, camera and rain carry the scene. |
-| 1:44 | 7:58 | At the far window the desk lamp comes back on. [OpenAI’s Jalapeño chip runs Codex-Spark in the lab](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/). Skunky watches its circuits become a city. |
-| 1:53 | 8:07 | [Meta’s Brain2Qwerty v2 decodes what people typed from their brain activity](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/). Skunky types under a scanner. Sixty-one of 100 lights come on. |
+| 1:44 | 7:58 | At the far window the desk lamp comes back on. [Engineers use AI to design OpenAI’s first chip in nine months](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/). Skunky watches its circuits become a city. |
+| 1:53 | 8:07 | [Meta’s Brain2Qwerty v2 decodes what people typed from their brain activity](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/). Skunky watches a recording with his paws in his lap. Four pulses spell out a sentence and snow falls over the windmill. |
 
 ## What the comparisons mean
 
 - Sony published its results on June 10. Sources gives the dates of the earlier matches. The stopwatch compares a human estimate with the runtime of a separate proof.
 - The robots reached the same near-perfect success rate in less elapsed time using eight stations. The Five Eyes statement and Patch the Planet were separate announcements. The 37 patches included tests as well as fixes.
 - In the garment factories, workers at six sites received no extra pay for being filmed. The music returns over the city as the camera leaves the factory.
-- [The chip team described using Codex](https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic) after the June announcement. June’s hardware was a lab sample. IBM’s June 25 transistor result remains in Sources.
+- [The chip team described using Codex](https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic) after the June announcement. Richard Ho estimated 18 to 24 months for a typical design cycle. The nine months cover initial design to tape-out. Sources separates [August’s performance measurements](https://openai.com/index/jalapeno-first-results/) from June’s announcement.
 - “Make it snow again.” is an example written for Skunky, echoing [May’s windmill](../may/README.md). Meta’s nine volunteers typed sentences for ten hours each while an external scanner recorded brain activity. The score is the study average across volunteers.
 
 Sources gives chapter jumps for all twelve scenes, plus 27 more June reports. The [editorial review](../../research/checks/june-story-options.md) includes other candidates and explains which events belong in July.
 
 ## Art and music
 
-The [OpenRouter record](usage.json) covers 29 Nano Banana 3 images, including 13 studies, five sets, nine parts and two retired trials. The [briefs](../briefs/) describe the original drawings. The [score sheet](music.md) gives exact cues, arrangement and sound checks.
+The [OpenRouter record](usage.json) covers 30 Nano Banana 3 images, including 13 studies, six sets, nine parts and two retired trials. The [briefs](../briefs/) describe the original drawings. The [score sheet](music.md) gives exact cues, arrangement and sound checks.
 
-[Switchboard](switchyard.webp) · [Train](departure.webp) · [Station](platform.webp) · [Signal](signal.webp) · [Watch](hours.webp) · [Lab](lab.webp) · [Chromosome](gap.webp) · [Robots](fleet.webp) · [Globe](globe.webp) · [Factory](line.webp) · [Chip](jalapeno.webp) · [Scanner](signals.webp)
+[Switchboard](switchyard.webp) · [Train](departure.webp) · [Station](platform.webp) · [Signal](signal.webp) · [Watch](hours.webp) · [Lab](lab.webp) · [Chromosome](gap.webp) · [Robots](fleet.webp) · [Globe](globe.webp) · [Factory](line.webp) · [Chip](jalapeno.webp) · [Scanner study](signals.webp) · [Resting pose](../../public/june/listening.webp)
 
-The browser draws and animates the train, pin mechanisms, globe, needle, electrical traces and typing. Each robot arm has two rigid segments that meet at an elbow. May’s keyboard and Skunky’s hand movements follow a new 20-key sequence. The player contains no generated video.
+The browser draws and animates the train, pin mechanisms, globe, needle, electrical traces and decoded words. Each robot arm has two rigid segments that meet at an elbow. The monitor and Skunky share May’s camera coordinates. The new [seated pose](../briefs/june-listening.json) keeps his paws still while he watches each word appear, then the windmill turns in the snow. The player contains no generated video.
 
 The globe uses [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), in the public domain. [The local rings](../../src/june/land.json) store alternating longitude and latitude in hundredths of a degree, rounded from [the GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson). The source file’s SHA-256 is `9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9`.
 
 ### The city outside the window
 
-The [December city study](../studies/december-city-study.webp) sets the direction for the second half. Seven [June briefs](../briefs/june-jalapeno.json) used that drawing as a reference. The railway skyline and the lights inside Jalapeño give the audience a first glimpse of the city that Skunky could see from his window in December. The [study brief](../briefs/december-city-study.json) and [generation record](../studies/december-city-study.json) are separate from June’s 29 images.
+The [December city study](../studies/december-city-study.webp) sets the direction for the second half. Seven [June briefs](../briefs/june-jalapeno.json) used that drawing as a reference. The railway skyline and the lights inside Jalapeño give the audience a first glimpse of the city that Skunky could see from his window in December. The [study brief](../briefs/december-city-study.json) and [generation record](../studies/december-city-study.json) are separate from June’s 30 images.
 
 ## Build and check the local player
 

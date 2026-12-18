@@ -104,15 +104,15 @@ function result(c:C,t:number){
   const hole='M-7 25H52V67H-7Z'
   paint(c,hole,'#081b2c9c',1.63,'#e4d395')
   c.restore()
-  const scan=pulse(t,60.58,.491)+.53*pulse(t,64.39,.432)
+  const scan=pulse(t,60.58,.491)
   spot(c,22,-52,82,65,'rgba(255,192,73,'+.63*scan+')','#ff9d2800')
   paint(c,'M-8 77V86H54V77 M23 86V98',null,2.04,'#f3cf87')
   if(confirmed>0){
     c.save();c.globalAlpha*=confirmed
-    paint(c,hole,'#0d273f2b',2.19,'#ffd786');c.restore()
+    paint(c,hole,'#0d273f2b',2.19,'#c4e3e5');c.restore()
   }
   c.globalAlpha*=t<cues.confirmed?1-ease(cues.confirmed-.19,cues.confirmed,t):ease(cues.confirmed,cues.confirmed+.22,t)
-  type(c,t<cues.confirmed?'Possible deletion':'Deletion confirmed',21,129,25.5,'#ffdd93','700 Gotham','center')
+  type(c,t<cues.confirmed?'Possible deletion':'Deletion confirmed',21,129,25.5,'#e4eeeb','700 Gotham','center')
   c.restore()
   // A glancing reflection makes the cover read as glass.
   c.save();c.scale(.951,.918);c.clip(new Path2D(edge))

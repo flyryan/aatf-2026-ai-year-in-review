@@ -129,13 +129,13 @@ Keep Google’s threat report separate from the UK lab simulation. Skunky’s wi
 
 [Read the May outline](2026-outline.md#may)
 
-### 06:14–08:18 · June · Claude tracked down the setting that crashed tens of thousands of AI training runs
+### 06:14–08:18 · June · Claude traced tens of thousands of failed training jobs to one debug flag
 
 > Anthropic released Fable 5 and Mythos 5 on June 9. Three days later, US export controls prompted the company to suspend both worldwide.
 
-One switch relights a bank of lamps. Skunky watches the train depart. Three days later it stops. One robot becomes eight. A globe picks up 37 glass tiles. In the factory, the music stops and the needle keeps working. Past a rainy window, a chip lights up and a scanner picks up the rhythm of Skunky’s typing.
+A single switch restores a bank of lights. Skunky watches the train depart. Three days later it stops. The camera pulls back from one robot to eight. Five capitals light up on a globe. In the factory, the music stops and the needle keeps working. Past a rainy window, a circuit on a chip becomes a brain recording. Each pulse spells out another word on Skunky’s monitor.
 
-Bring back the station tune after the factory. Match the bright chip traces to the readout from the scanner. Show the keyboard so the audience can see what the volunteers were doing. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+After the factory, bring the station melody back as the desk lamp comes on. Follow the circuits into the brain recording. Show Skunky watching the playback with his paws in his lap. Let the last word bring snow back to May’s windmill. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
 [Read the June outline](2026-outline.md#june)
 

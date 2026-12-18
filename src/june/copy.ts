@@ -3,10 +3,10 @@ import {events,june} from './timing.ts'
 
 type Story={at:number,day:string,lines:Line[],scene:string,follow?:[number,...string[]],quiet?:boolean}
 export const news:Story[]=[
-  {at:june.debug,day:'June 4, 2026',
-   lines:['One setting crashed','tens of thousands','of AI training runs.'],
-   follow:[4.53,'Claude found it in','about two hours.'],
-   scene:'A single switch resets a bank of lights. Anthropic said Claude isolated a debugging setting, reproduced the failures and checked the fix.'},
+  {at:june.debug,day:'Anthropic  ·  June 4, 2026',
+   lines:['Claude traced',['tens of thousands',1.06],'of training failures','to one debug flag.'],
+   follow:[3.71,'Typically 2–3 days.','Claude ~2 hours.'],
+   scene:'One switch restores a bank of lights. An engineer gave Claude access to the cluster. It reproduced the crash and verified a fix. Anthropic estimated the work usually took two to three days.'},
   {at:june.launch,day:'June 9, 2026',
    lines:['Anthropic released',['Claude Fable 5.',1.16]],
    follow:[3.42,'Glasswing partners got','Mythos 5, the same model','with fewer safeguards.'],
@@ -29,33 +29,42 @@ export const news:Story[]=[
    lines:['Molecule.one ran',['10,080 reactions',1.1],'to test additives','GPT-5.4 suggested.'],
    follow:[3.92,'Average yield rose','from 16.6% to 25.2%.'],
    scene:'Two cylinders compare average yields on the same scale. The chemists got more of the product they were trying to make.'},
-  {at:june.case,day:'June 18, 2026',
-   lines:['OpenAI’s o3 flagged','a possible gap','in a child’s','chromosome 22.'],
-   follow:[5.06,'A genetic test confirmed','the missing piece.'],
-   scene:'An illustration shows a gap on one copy of chromosome 22. Doctors checked the model’s suggestion with a genetic test.'},
+  {at:june.case,day:'June 18, 2026',quiet:true,
+   lines:['OpenAI’s o3 spotted','signs of a deletion','on a child’s','chromosome 22.'],
+   follow:[5.56,'Doctors confirmed it','with genome sequencing.'],
+   scene:'A scan highlights a short section of chromosome 22. The data given to o3 did not list the deletion. Follow-up sequencing confirmed that the child lacked that stretch of DNA on one copy.'},
   {at:june.fleet,day:'ENPIRE  ·  June 18, 2026',
    lines:['Eight AI agents cut','robot training time by',['more than half.',1.09]],
    follow:[1.64,'One robot took over 90 minutes.','Eight took about 40.'],
    scene:'A gripper tries to slide a pin into a hole and catches the rim. The camera pulls back to show eight robots, each with its own agent. The agents shared their work and reached the same success rate in less time.'},
-  {at:june.security,day:'Five Eyes warning  ·  June 22, 2026',quiet:true,
-   lines:['AI could speed up','cyberattacks','within months.'],
-   scene:'A globe turns under amber warning lights. Five national cybersecurity agencies urged companies to review their defenses.'},
+  {at:june.security,day:'Five Eyes joint warning  ·  June 22, 2026',quiet:true,
+   lines:['The US, UK, Canada,','Australia and NZ','warned that AI','accelerates cyberattacks.'],
+   scene:'The five capitals light up on a globe. Their cybersecurity agencies said defenders had less time to patch newly discovered flaws before attackers exploited them.'},
   {at:events.patch,day:'Patch the Planet  ·  June 22, 2026',
-   lines:['Open-source','maintainers merged',['37 AI-assisted',1.12],'patches in a week.'],
-   scene:'Thirty-seven glass tiles lock into place around the globe. The patches included fixes and new tests.'},
+   lines:['Codex helped build','a fuzzing lab',['in hours',1.13],'instead of weeks.'],
+   scene:'Trail of Bits engineers used Codex to build a lab that tests software with unexpected inputs. They estimated it would have taken several weeks by hand. Each glass panel represents one of the 37 patches that open-source maintainers accepted during the project’s first week.'},
   {at:june.seam,day:'The Guardian  ·  June 24, 2026',quiet:true,
    lines:['Indian factories asked','garment workers to','film their hands for','robot training.'],
    follow:[4.95,'Workers at six factories got','no extra pay for the footage.'],
    scene:'A camera records cloth passing under a sewing machine needle. A worker near Delhi told The Guardian that managers had not explained why they wanted recordings.'},
   {at:june.silicon,day:'Jalapeño  ·  June 24, 2026',
-   lines:['Codex helped design','OpenAI’s first AI chip.'],
-   follow:[3.87,'In the lab, the chip','ran Codex-Spark.'],
-   scene:'Skunky looks through a magnifying glass. A miniature city rises from the chip as the circuits light up.'},
-  {at:june.signals,day:'Meta  ·  June 29, 2026',
-   lines:['Meta’s AI used brain','signals to decode','what people typed.'],
-   follow:[5.59,'Across nine volunteers,','the model averaged','61% word accuracy.'],
-   scene:'Skunky types under a brain scanner. The screen shows an example sentence. Sixty-one of a hundred lights illustrate the average score.'}
+   lines:['AI helped engineers','shrink circuits for','OpenAI’s first chip.'],
+   follow:[3.52,'Design took 9 months','instead of the usual 18–24.'],
+   scene:'A miniature city rises as the circuits light up. Engineers used AI to compare designs and check arithmetic circuits. They sent the design for fabrication in nine months. OpenAI’s hardware lead put a typical design cycle at 18 to 24 months.'},
+  {at:june.signals,day:'Brain2Qwerty  ·  June 29, 2026',
+   lines:['Meta’s AI used only','brain signals to','decode what','people typed.'],
+   follow:[5.59,'It averaged','61% word accuracy','across nine volunteers.'],
+   scene:'Skunky watches a recording play back with his paws in his lap. Four pulses travel from the scanner to the monitor. The words “Make it snow again.” appear, then snow falls over the windmill. This example recalls May. The volunteers typed during the original recordings.'}
 ]
+// The two June 22 reports share a camera move. Trade headlines as the
+// globe turns, without taking a second establishing beat between them.
+export function exposure(at:number,next:number){
+  const delay=at===0?.53:at===june.silicon?.47:.04
+  const fadeIn=at===0?.35:at===events.patch?.28:at===june.security?.36:.44
+  const lead=next===june.silicon?3.06:next===events.patch?.31:.49
+  return {from:at+delay,visible:at+delay+fadeIn,until:next-lead,hidden:next-lead+Math.min(.41,lead-.08)}
+}
+
 export const narration:[number,string][]=news.map(({at,day,lines,follow,scene})=>[
   june.start+at,[day.replace('  ·  ','. ')+'.',sentence(lines),follow?.slice(1).join(' '),scene].filter(Boolean).join(' ')
 ])

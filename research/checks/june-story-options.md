@@ -4,7 +4,7 @@ AATF’s archive has 44,708 entries dated June 1–30, including 928 selections 
 
 ## Five changes in this cut
 
-### June 4 · Claude found the setting that crashed tens of thousands of training jobs
+### June 4 · Claude found the debug flag that crashed tens of thousands of training jobs
 
 After a software upgrade, an engineer gave Claude access to the cluster. In about two hours Claude identified the setting, reproduced the crash and verified a fix. [Anthropic estimated two to three days for an engineer](https://www.anthropic.com/institute/recursive-self-improvement). That estimate came from one incident. [AATF coverage](https://news.aatf.ai/?date=2026-06-05&category=social#item-8c59b1bd5041)
 
@@ -16,15 +16,15 @@ A single robot and agent needed more than 90 minutes to learn to fit a pin into 
 
 **7:23 · 10 seconds.** The pin catches the rim. Pull back to reveal the other seven stations. Each robot gets a note as its pin seats, alternating left and right.
 
-### June 22 · Five Eyes warned of faster cyberattacks. Maintainers merged 37 AI-assisted patches in a week.
+### June 22 · Five Eyes warned of faster attacks. Trail of Bits built a fuzzing lab in hours with Codex.
 
-[Five national security agencies](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) warned that AI could accelerate attacks within months. In a separate announcement that day, [Trail of Bits](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/) reported that maintainers had merged 37 patches in the first week of [Patch the Planet](https://openai.com/index/patch-the-planet/). The engineers worked with 19 projects. The total includes tests and other improvements alongside security fixes. [AATF on the warning](https://news.aatf.ai/?date=2026-06-23&category=news#item-bb03deff56dc) · [AATF on the patches](https://news.aatf.ai/?date=2026-06-23&category=news#item-edaa85262a92)
+[Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) warned that AI was already speeding up attacks. In a separate announcement that day, [Trail of Bits](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/) reported building a fuzzing lab in under a day with Codex. The engineers estimated several weeks for the same work by hand. During the first week of [Patch the Planet](https://openai.com/index/patch-the-planet/), maintainers accepted 37 patches, including tests and other improvements. [AATF on the warning](https://news.aatf.ai/?date=2026-06-23&category=news#item-bb03deff56dc) · [AATF on the patches](https://news.aatf.ai/?date=2026-06-23&category=news#item-edaa85262a92)
 
 **7:33 · 11 seconds.** The camera follows a light on the robot bench into the globe. Five capitals light up in amber. The melody returns as 37 pieces of glass close over the globe. Its brass ring turns into the sewing machine’s handwheel.
 
-### June 24 · Codex helped design a chip that ran Codex
+### June 24 · AI helped engineers design OpenAI’s first chip in nine months
 
-OpenAI and Broadcom reported that [early Jalapeño samples ran GPT-5.3-Codex-Spark](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/) in the lab. OpenAI’s hardware lead later described [how engineers used Codex](https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic) on the design. [The November engineering account](https://openai.com/index/advancing-chip-design-with-our-models/) adds detail. [AATF coverage](https://news.aatf.ai/?date=2026-06-25&category=news#item-c63196dfb68f)
+OpenAI and Broadcom reported that [engineers took Jalapeño from initial design to tape-out in nine months](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/). OpenAI’s hardware lead later compared this with [a typical 18 to 24 months](https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic). The [first performance data](https://openai.com/index/jalapeno-first-results/) appeared in August. [The November engineering account](https://openai.com/index/advancing-chip-design-with-our-models/) adds detail. [AATF coverage](https://news.aatf.ai/?date=2026-06-25&category=news#item-c63196dfb68f)
 
 **7:58 · 9 seconds.** After the factory, rain carries the camera across the city to Skunky’s desk. Under the lens, the chip becomes a miniature city. This replaces [IBM’s June 25 test chip](https://newsroom.ibm.com/2026-06-25-ibm-debuts-worlds-first-sub-1-nanometer-chip-technology) in the film. IBM’s transistor count stays in Sources.
 
@@ -32,7 +32,7 @@ OpenAI and Broadcom reported that [early Jalapeño samples ran GPT-5.3-Codex-Spa
 
 Each volunteer typed for ten hours while a scanner recorded tiny magnetic fields around their head. Across about 22,000 sentences, [Brain2Qwerty v2 averaged 61% word accuracy](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/). The [research paper](https://ai.meta.com/research/publications/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/) reports a 39% word error rate. Participants were actively typing during the recordings. [AATF coverage](https://news.aatf.ai/?date=2026-06-30&category=social#item-473a75534f7d)
 
-**8:07 · 11 seconds.** The circuits become two signals on a monitor. Skunky types “Make it snow again.” The line recalls May’s video edit. It is our example. The 61 lights out of 100 show the study average across volunteers.
+**8:07 · 11 seconds.** The circuits become two signals on a monitor. Skunky watches a recording with his paws resting on his lap. Four pulses spell out “Make it snow again.” Snow covers May’s windmill. We wrote that sentence for the film. The [paper](https://facebookresearch.github.io/brain2qwerty/assets/brain2qwerty_v2.pdf) explains how the decoder recovered typed words without keystroke timing.
 
 ## Other June stories worth keeping
 

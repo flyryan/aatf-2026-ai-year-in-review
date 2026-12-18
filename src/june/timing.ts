@@ -22,10 +22,8 @@ export const onFilm=(action:number)=>retime(action,railCuts,musicCuts)
 export const windowOffset=june.seam-68
 export const events={
   toggle:4.9,flow:5.05,ready:7.55,miss:71.12,pull:72.38,reveal:74.68,
-  seat:(i:number)=>75.12+.306*i,patch:83.72,latch:(i:number)=>84.48+i*3.36/36,
-  keys:[115,115.19,115.31,115.56,115.83,116.15,116.42,116.57,116.93,117.12,
-    117.42,117.58,117.85,118.07,118.29,118.5,118.66,118.93,119.03,119.31],
-  word:(i:number)=>119.72+i*2.18/60
+  seat:(i:number)=>75.12+.306*i,patch:84.56,latch:(i:number)=>84.48+i*3.36/36,
+  decoded:[115.60,116.59,117.58,118.75],travel:.72,snow:119.72
 } as const
 
 export const cues={

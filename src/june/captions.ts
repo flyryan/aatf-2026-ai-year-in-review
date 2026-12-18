@@ -1,7 +1,7 @@
 import {type C,ease,tint,type} from '../overture/paint.ts'
 import {cues as earlier,caption as mayCaption} from '../may/captions.ts'
 import {may} from '../may/timing.ts'
-import {news,narration} from './copy.ts'
+import {news,narration,exposure} from './copy.ts'
 import {june} from './timing.ts'
 
 export const descriptions:[number,string][]=[...earlier,...narration]
@@ -17,9 +17,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const small=w/h<1.12,x=w*.058,y=h*(small?.057:.10)
   const size=small?Math.min(.0575*w,.033*h):Math.min(w*.0292,h*.052)
   const area=w*(small?.884:.366)
-  const appear=at===0?.89:at===june.silicon?.47:.04
-  const out=next===june.silicon?3.06:.49
-  const opacity=low?1:ease(at+appear,at+appear+.44,t)*(1-ease(next-out,next-out+.41,t))
+  const {from,visible,until,hidden}=exposure(at,next)
+  const opacity=low?1:ease(from,visible,t)*(1-ease(until,hidden,t))
   c.save()
   // The window has no caption. Let the whole skyline come into view.
   if(!low)c.globalAlpha*=ease(.53,1.19,t)*(1-ease(june.silicon-2.94,june.silicon-2.21,t)+ease(june.silicon-.12,june.silicon+.62,t))
@@ -46,14 +45,16 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     top+=1.125*f
     type(c,accent?line[0]:line,0,top,f,accent?gold:paper,accent?'900 Gotham':'700 Gotham','left',area)
   }
-  if(at===june.fleet){
-    for(const [delay,key,value] of [[1.66,'1 robot','Over 90 min'],[5.24,'8 robots','About 40 min']] as const){
+  if(at===june.fleet||at===june.debug){
+    const rows=at===june.fleet?[[1.66,'1 robot','Over 90 min'],[5.24,'8 robots','About 40 min']] as const:
+      [[3.71,'Typically','2–3 days'],[4.90,'Claude','~2 hours']] as const
+    for(const [i,[delay,key,value]] of rows.entries()){
       c.save()
       if(!low)c.globalAlpha*=ease(at+delay,at+delay+.44,t)
-      top+=size*(delay<3?1.61:1.28)
+      top+=size*(i===0?1.61:1.28)
       type(c,key,0,top,.765*size,paper,'600 Work')
       const span=Math.min(area*.966,size*11.06)
-      type(c,value,span,top,.817*size,delay<3?paper:gold,'700 Gotham','right',span*.62)
+      type(c,value,span,top,.817*size,i===0?paper:gold,'700 Gotham','right',span*.62)
       c.restore()
     }
   }else if(follow){
@@ -61,7 +62,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     if(!low)c.globalAlpha*=ease(at+delay,at+delay+.43,t)
     top+=.39*size
     for(const line of extra){
-      const accent=line==='under eight hours.'||line==='from 16.6% to 25.2%.'||line.startsWith('61%')
+      const accent=line==='under eight hours.'||line==='from 16.6% to 25.2%.'||line.startsWith('61%')||line.startsWith('Design took')
       const f=size*(accent?.818:small?.735:.728)
       top+=f*1.28
       type(c,line,0,top,f,accent?gold:paper,accent?'700 Gotham':'600 Work','left',area)

@@ -7,15 +7,15 @@
   ],
   "beats": [
     {
-      "title": "Claude tracked down the setting that crashed tens of thousands of AI training runs",
-      "copy": "A routine upgrade at Anthropic broke tens of thousands of training jobs. An engineer gave Claude access to the cluster. In about two hours, Claude isolated a debugging setting, reproduced the crash and verified a fix. Anthropic estimated the work would normally take two to three days.",
+      "title": "Claude traced tens of thousands of failed training jobs to one debug flag",
+      "copy": "A routine upgrade at Anthropic caused tens of thousands of AI training jobs to crash. An engineer gave Claude access to the cluster. In about two hours, Claude identified the debug flag responsible, reproduced the crash and verified a fix. Anthropic estimated the same work would usually take two to three days.",
       "refs": [
         "training-jobs"
       ],
       "film": {
         "order": 1,
         "seconds": 9,
-        "line": "One setting crashed tens of thousands of AI training runs. Claude found it in about two hours.",
+        "line": "Claude traced tens of thousands of training failures to one debug flag. Typically 2–3 days. Claude ~2 hours.",
         "move": "Track the fault through the wiring to one brass switch. Flip it and let the lights come back on, row by row. Follow the last light to the train.",
         "sound": "A relay snaps. Electronic keys and bass pick up where May left off."
       }
@@ -77,17 +77,17 @@
       }
     },
     {
-      "title": "OpenAI’s o3 helped doctors find a missing piece of chromosome 22 in a child",
-      "copy": "Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. In one child’s case, o3 Deep Research suggested a piece of chromosome 22 was missing. Follow-up testing confirmed it. Across the study, doctors made 18 diagnoses after reviewing the model’s suggestions and checking the evidence.",
+      "title": "OpenAI’s o3 helped doctors identify a deletion on a child’s chromosome 22",
+      "copy": "Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. A child’s symptoms and several unreliable DNA readings led o3 Deep Research to suggest a deletion at 22q11.2. The records the model received did not list that deletion. Doctors confirmed it with follow-up genome sequencing. Across the study, clinicians made 18 diagnoses after investigating the model’s suggestions.",
       "refs": [
         "rare-case"
       ],
       "film": {
         "order": 7,
         "seconds": 9,
-        "line": "OpenAI’s o3 flagged a possible gap in a child’s chromosome 22. A genetic test confirmed the missing piece.",
+        "line": "OpenAI’s o3 spotted signs of a deletion on a child’s chromosome 22. Doctors confirmed it with genome sequencing.",
         "move": "Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives.",
-        "sound": "Give the confirmation one quiet note."
+        "sound": "Hold a low piano note under the test result. Clarinet and strings join it quietly."
       }
     },
     {
@@ -105,8 +105,8 @@
       }
     },
     {
-      "title": "Five Eyes warned of faster attacks as open-source teams merged 37 AI-assisted patches",
-      "copy": "Five national cybersecurity agencies warned that within months AI could change how quickly attackers and defenders act. On the same day, OpenAI announced Patch the Planet. In its first week, Trail of Bits engineers used AI to help maintainers on 19 open-source projects. Maintainers merged 37 patches.",
+      "title": "Five Eyes agencies warned that AI was speeding up cyberattacks",
+      "copy": "Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. AI was shortening the time between the discovery of a software flaw and the first attacks exploiting it. That left defenders less time to get patches to users. In a separate announcement that day, Trail of Bits described how its engineers used Codex to build a fuzzing lab in under a day. They estimated that doing it by hand would take several weeks.",
       "refs": [
         "w42",
         "patch-planet"
@@ -114,9 +114,9 @@
       "film": {
         "order": 9,
         "seconds": 11,
-        "line": "AI could speed up cyberattacks within months. Open-source maintainers merged 37 AI-assisted patches in a week.",
+        "line": "The US, UK, Canada, Australia and NZ warned that AI accelerates cyberattacks. Codex helped build a fuzzing lab in hours instead of weeks.",
         "move": "Turn a brass globe under five amber warning lights. Fit a curved shell of 37 glass tiles around it, one accepted patch at a time.",
-        "sound": "Let the bass darken on the warning. Bring the high notes back with each group of patches. The last sound dies away before the sewing room."
+        "sound": "A low bass line accompanies the joint warning. Harp and piano return as the shield closes. Let the music fade before the sewing room."
       }
     },
     {
@@ -134,15 +134,15 @@
       }
     },
     {
-      "title": "Codex helped design the first OpenAI chip to run a Codex model",
-      "copy": "OpenAI’s engineers used Codex as they designed Jalapeño, their first custom AI chip, with Broadcom. On June 24, the companies reported that early samples had run GPT-5.3-Codex-Spark in the lab. They planned to start deploying the chip by the end of the year.",
+      "title": "AI helped engineers finish the design of OpenAI’s first chip in nine months",
+      "copy": "OpenAI and Broadcom built Jalapeño, a custom chip for running AI models. Engineers used AI to compare circuit designs and check that smaller circuits still gave the same answers. Nine months passed between initial design and tape-out, when engineers send the finished design to the factory. OpenAI’s hardware lead, Richard Ho, said that work typically took 18 to 24 months.",
       "refs": [
         "w43"
       ],
       "film": {
         "order": 11,
         "seconds": 9,
-        "line": "Codex helped design OpenAI’s first AI chip. In the lab, the chip ran Codex-Spark.",
+        "line": "AI helped engineers shrink circuits for OpenAI’s first chip. Design took 9 months instead of the usual 18–24.",
         "move": "Cross the rainy window before the lamp lights Skunky’s desk. Follow the wiring through the magnifying glass as a miniature city rises from the chip.",
         "sound": "A piano note under the rain resolves as the lamp comes on. The train melody returns over a faster pulse as the city lights up."
       }
@@ -162,17 +162,17 @@
       ]
     },
     {
-      "title": "Meta’s AI decoded what people typed from brain activity with 61% word accuracy",
-      "copy": "Nine volunteers spent ten hours each typing sentences while a scanner outside the head measured magnetic fields from their brains. Meta trained Brain2Qwerty v2 on about 22,000 sentences. The model averaged 61% word accuracy and reached 78% for one participant.",
+      "title": "Meta’s AI decoded what people typed from brain signals with 61% word accuracy",
+      "copy": "Nine volunteers each spent ten hours typing while a scanner measured magnetic fields from their brains. Meta’s Brain2Qwerty v2 reconstructed the text from those recordings without access to the keystrokes or their timing. Word accuracy averaged 61% across the nine volunteers and reached 78% for one participant.",
       "refs": [
         "brain2qwerty"
       ],
       "film": {
         "order": 12,
         "seconds": 11,
-        "line": "Meta’s AI used brain signals to decode what people typed. Across nine volunteers, the model averaged 61% word accuracy.",
-        "move": "Carry light from the chip into a laboratory. Follow the signal from the scanner as Skunky types. Illuminate 61 of 100 lights on the display.",
-        "sound": "Sync twenty keystrokes to the fingers. Run a rising melody under the tally and give the last note room to ring."
+        "line": "Meta’s AI used only brain signals to decode what people typed. It averaged 61% word accuracy across nine volunteers.",
+        "move": "Follow the chip traces onto the monitor. Skunky watches the recording with his paws in his lap. Each pulse travels from the scanner to the screen and reveals a word. Snow falls over May’s windmill once the sentence is complete.",
+        "sound": "Four tones resolve as the words appear. Bring in the high strings as the snow starts. Leave room for the last chord to ring."
       }
     },
     {
@@ -209,19 +209,19 @@
     "m56",
     "m57"
   ],
-  "shot": "One switch relights a bank of lamps. Skunky watches the train depart. Three days later it stops. One robot becomes eight. A globe picks up 37 glass tiles. In the factory, the music stops and the needle keeps working. Past a rainy window, a chip lights up and a scanner picks up the rhythm of Skunky’s typing.",
-  "indexTitle": "Claude tracked down the setting that crashed tens of thousands of AI training runs",
+  "shot": "A single switch restores a bank of lights. Skunky watches the train depart. Three days later it stops. The camera pulls back from one robot to eight. Five capitals light up on a globe. In the factory, the music stops and the needle keeps working. Past a rainy window, a circuit on a chip becomes a brain recording. Each pulse spells out another word on Skunky’s monitor.",
+  "indexTitle": "Claude traced tens of thousands of failed training jobs to one debug flag",
   "summary": "Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity.",
   "caption": "Anthropic released Fable 5 and Mythos 5 on June 9. Three days later, US export controls prompted the company to suspend both worldwide.",
   "spot": "m49",
   "seconds": 124,
-  "direction": "Bring back the station tune after the factory. Match the bright chip traces to the readout from the scanner. Show the keyboard so the audience can see what the volunteers were doing.",
+  "direction": "After the factory, bring the station melody back as the desk lamp comes on. Follow the circuits into the brain recording. Show Skunky watching the playback with his paws in his lap. Let the last word bring snow back to May’s windmill.",
   "feature": "training-jobs",
   "film": {
     "order": 2,
     "seconds": 10,
     "line": "Anthropic released Claude Fable 5. Glasswing partners got Mythos 5, the same model with fewer safeguards.",
     "move": "Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board.",
-    "sound": "A relay clicks and the wheels pick up speed."
+    "sound": "A bell and a green signal cue the departure. The motor rises in pitch as the train gathers speed."
   }
 }

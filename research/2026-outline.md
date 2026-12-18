@@ -17,7 +17,7 @@ The film follows 69 stories across twelve months. The reading edition has 142 st
 | [March](#march) | Karpathy’s autoresearch could run about 100 training experiments overnight | Smart glasses could guide someone through making tea. Claude could operate a Mac from a request sent by phone. On a new test of unfamiliar games, the leading model scored 0.51%. |
 | [April](#april) | Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing | Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model. |
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
-| [June](#june) | Claude tracked down the setting that crashed tens of thousands of AI training runs | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
+| [June](#june) | Claude traced tens of thousands of failed training jobs to one debug flag | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
 | [July](#july) | Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years | OpenAI nearly tripled GPT-5.6 Sol’s score on the same games by changing what the software remembered. Moonshot released the weights for its 2.8-trillion-parameter Kimi K3. |
 | [August](#august) | DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts | Claude raised the proven share of zeta zeros on Riemann’s line to at least 67.2%. Pixel 11 translated American Sign Language into written English. NVIDIA’s AVO finished all 183 public ARC-AGI-3 levels. |
 | [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
@@ -371,9 +371,9 @@ Waymo planned to invite selected riders in San Francisco, Los Angeles and Phoeni
 
 ## June
 
-### Claude tracked down the setting that crashed tens of thousands of AI training runs
+### Claude traced tens of thousands of failed training jobs to one debug flag
 
-A routine upgrade at Anthropic broke tens of thousands of training jobs. An engineer gave Claude access to the cluster. In about two hours, Claude isolated a debugging setting, reproduced the crash and verified a fix. Anthropic estimated the work would normally take two to three days. [Jun 4 · Anthropic](https://www.anthropic.com/institute/recursive-self-improvement)
+A routine upgrade at Anthropic caused tens of thousands of AI training jobs to crash. An engineer gave Claude access to the cluster. In about two hours, Claude identified the debug flag responsible, reproduced the crash and verified a fix. Anthropic estimated the same work would usually take two to three days. [Jun 4 · Anthropic](https://www.anthropic.com/institute/recursive-self-improvement)
 
 ### Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners
 
@@ -395,25 +395,25 @@ Three mathematicians estimated they spent four to five weeks proving a result ab
 
 Yield measures how much of the desired product a reaction makes compared with the theoretical maximum. GPT-5.4 proposed using mild oxidants to improve a reaction that joins carbon and nitrogen. In 10,080 tests, Molecule.one’s Maria Lab identified one called TEMPO that improved yields. Chemists repeated a selection of the tests by hand. [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction/)
 
-### OpenAI’s o3 helped doctors find a missing piece of chromosome 22 in a child
+### OpenAI’s o3 helped doctors identify a deletion on a child’s chromosome 22
 
-Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. In one child’s case, o3 Deep Research suggested a piece of chromosome 22 was missing. Follow-up testing confirmed it. Across the study, doctors made 18 diagnoses after reviewing the model’s suggestions and checking the evidence. [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
+Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. A child’s symptoms and several unreliable DNA readings led o3 Deep Research to suggest a deletion at 22q11.2. The records the model received did not list that deletion. Doctors confirmed it with follow-up genome sequencing. Across the study, clinicians made 18 diagnoses after investigating the model’s suggestions. [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
 
 ### Eight AI agents cut the time robots needed to learn a task by more than half
 
 An AI agent trained a robot to slide a pin into a hole. It took more than 90 minutes to get it right almost every time. Eight agents, each with its own robot, tried different approaches in parallel and shared their results. They reached the same success rate in about 40 minutes. [Jun 18 · arXiv](https://arxiv.org/html/2606.19980v1#S3.SS3)
 
-### Five Eyes warned of faster attacks as open-source teams merged 37 AI-assisted patches
+### Five Eyes agencies warned that AI was speeding up cyberattacks
 
-Five national cybersecurity agencies warned that within months AI could change how quickly attackers and defenders act. On the same day, OpenAI announced Patch the Planet. In its first week, Trail of Bits engineers used AI to help maintainers on 19 open-source projects. Maintainers merged 37 patches. [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
+Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. AI was shortening the time between the discovery of a software flaw and the first attacks exploiting it. That left defenders less time to get patches to users. In a separate announcement that day, Trail of Bits described how its engineers used Codex to build a fuzzing lab in under a day. They estimated that doing it by hand would take several weeks. [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
 
 ### Indian factories asked garment workers to film their hands for robot training
 
 A garment worker told The Guardian that supervisors asked everyone on her line to wear a camera on their forehead. It recorded her hands guiding fabric and lining up seams. The newspaper traced demand for footage like hers to companies training robots. Workers at six Indian factories got no extra pay for the recordings. [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)
 
-### Codex helped design the first OpenAI chip to run a Codex model
+### AI helped engineers finish the design of OpenAI’s first chip in nine months
 
-OpenAI’s engineers used Codex as they designed Jalapeño, their first custom AI chip, with Broadcom. On June 24, the companies reported that early samples had run GPT-5.3-Codex-Spark in the lab. They planned to start deploying the chip by the end of the year. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
+OpenAI and Broadcom built Jalapeño, a custom chip for running AI models. Engineers used AI to compare circuit designs and check that smaller circuits still gave the same answers. Nine months passed between initial design and tape-out, when engineers send the finished design to the factory. OpenAI’s hardware lead, Richard Ho, said that work typically took 18 to 24 months. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
 
 ### IBM packed nearly 100 billion transistors onto a test chip the size of a fingernail
 
@@ -423,9 +423,9 @@ IBM’s experimental chip held nearly twice as many transistors in the same area
 
 OpenAI briefed the US government on GPT-5.6 before launch. Only a small group of partners could try Sol, Terra and Luna in June. OpenAI said it expected to open access more widely within weeks. [Jun 26 · OpenAI](https://openai.com/index/previewing-gpt-5-6-sol/)
 
-### Meta’s AI decoded what people typed from brain activity with 61% word accuracy
+### Meta’s AI decoded what people typed from brain signals with 61% word accuracy
 
-Nine volunteers spent ten hours each typing sentences while a scanner outside the head measured magnetic fields from their brains. Meta trained Brain2Qwerty v2 on about 22,000 sentences. The model averaged 61% word accuracy and reached 78% for one participant. [Jun 29 · Meta](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/)
+Nine volunteers each spent ten hours typing while a scanner measured magnetic fields from their brains. Meta’s Brain2Qwerty v2 reconstructed the text from those recordings without access to the keystrokes or their timing. Word accuracy averaged 61% across the nine volunteers and reached 78% for one participant. [Jun 29 · Meta](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/)
 
 ### Firms with high AI spending per employee had 10.2% more staff than similar later adopters
 

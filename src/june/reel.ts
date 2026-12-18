@@ -95,7 +95,7 @@ export class June{
       [joins[6][0],june.silicon,a.floor,a.machine],
       [joins[7][0],joins[7][2],p.skyline],
       [102.73,joins[8][2],a.study,p.head,p.tail],
-      [joins[8][0],june.end,a['typing-room'],a['empty-keys'],a.sensor]
+      [joins[8][0],june.end,a.listening,a['empty-keys'],a.sensor,a.meadow,a.coast,a.plaster]
     ])
   }
   resize(w:number,h:number){this.previous.resize(w,h)}

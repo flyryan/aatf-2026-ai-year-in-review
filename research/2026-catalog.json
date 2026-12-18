@@ -4,12 +4,12 @@
     "selected": 321,
     "stories": 393,
     "prior": 99,
-    "words": 7399,
+    "words": 7466,
     "scenes": 142,
     "daily": 383,
     "links": 390,
     "firsthand": 375,
-    "sources": 478,
+    "sources": 480,
     "guidedScenes": 69,
     "guidedSeconds": 808,
     "through": "2026-12-15"
@@ -3415,8 +3415,8 @@
       "date": "2026-06-04",
       "month": 6,
       "topic": "Agents & software",
-      "title": "Claude tracked down the setting that crashed tens of thousands of AI training runs",
-      "detail": "A routine upgrade at Anthropic broke tens of thousands of training jobs. An engineer gave Claude access to the cluster. In about two hours, Claude isolated a debugging setting, reproduced the crash and verified a fix. Anthropic estimated the work would normally take two to three days.",
+      "title": "Claude traced tens of thousands of failed training jobs to one debug flag",
+      "detail": "A routine upgrade at Anthropic caused tens of thousands of AI training jobs to crash. An engineer gave Claude access to the cluster. In about two hours, Claude identified the debug flag responsible, reproduced the crash and verified a fix. Anthropic estimated the same work would usually take two to three days.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -3809,8 +3809,8 @@
       "date": "2026-06-18",
       "month": 6,
       "topic": "Health",
-      "title": "OpenAI’s o3 helped doctors find a missing piece of chromosome 22 in a child",
-      "detail": "A team at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. In one child’s case, o3 Deep Research suggested a piece of chromosome 22 was missing. Follow-up testing confirmed the finding. Doctors made 18 diagnoses after reviewing the model’s suggestions and checking the evidence.",
+      "title": "OpenAI’s o3 helped doctors identify a deletion on a child’s chromosome 22",
+      "detail": "Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. A child’s symptoms and several unreliable DNA readings led o3 Deep Research to suggest a deletion at 22q11.2. The records the model received did not list that deletion. Doctors confirmed it with follow-up genome sequencing. Across the study, clinicians made 18 diagnoses after investigating the model’s suggestions.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -3851,13 +3851,17 @@
       "date": "2026-06-22",
       "month": 6,
       "topic": "Security & safety",
-      "title": "Five Eyes agencies warned that AI could change cyber risks within months",
-      "detail": "Cybersecurity agencies in Australia, Canada, New Zealand, the UK and the US urged business leaders to review their defenses. They expected AI to change how quickly attackers and defenders could act.",
+      "title": "Five Eyes agencies warned that AI was speeding up cyberattacks",
+      "detail": "Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. AI was shortening the time between the discovery of a software flaw and the first attacks exploiting it. That left defenders less time to get patches to users.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf"
+        },
+        {
+          "label": "Joint statement (PDF)",
+          "url": "https://www.cyber.gov.au/sites/default/files/2026-06/Five%20eyes%20cyber%20security%20agencies%20statement.pdf"
         }
       ],
       "archive": [
@@ -3870,8 +3874,8 @@
       "date": "2026-06-22",
       "month": 6,
       "topic": "Security & safety",
-      "title": "Open-source maintainers merged 37 patches in the first week of Patch the Planet",
-      "detail": "Trail of Bits engineers used OpenAI’s tools to help maintainers on 19 projects. The first 37 patches included fixes, tests and other improvements. More than 30 projects, including Python and Go, had agreed to participate.",
+      "title": "Trail of Bits used Codex to build a security testing lab in under a day",
+      "detail": "Trail of Bits engineers used Codex to build a fuzzing lab in less than a day. They estimated that building the same lab by hand would have taken several weeks. During the first week of Patch the Planet, maintainers accepted 37 patches, including tests and other improvements.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -3912,8 +3916,8 @@
       "date": "2026-06-24",
       "month": 6,
       "topic": "Chips & power",
-      "title": "Codex helped design the first OpenAI chip to run a Codex model",
-      "detail": "OpenAI’s engineers used Codex as they designed Jalapeño, their first custom AI chip, with Broadcom. On June 24, the companies reported that early samples had run GPT-5.3-Codex-Spark in the lab. They planned to start deploying the chip by the end of the year.",
+      "title": "AI helped engineers finish the design of OpenAI’s first chip in nine months",
+      "detail": "OpenAI and Broadcom built Jalapeño, a custom chip for running AI models. Engineers used AI to compare circuit designs and check that smaller circuits still gave the same answers. Nine months passed between initial design and tape-out, when engineers send the finished design to the factory. OpenAI’s hardware lead, Richard Ho, said that work typically took 18 to 24 months.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -3927,6 +3931,10 @@
         {
           "label": "OpenAI’s later engineering account",
           "url": "https://openai.com/index/advancing-chip-design-with-our-models/"
+        },
+        {
+          "label": "First performance results, August 25",
+          "url": "https://openai.com/index/jalapeno-first-results/"
         }
       ],
       "archive": [
@@ -3996,8 +4004,8 @@
       "date": "2026-06-29",
       "month": 6,
       "topic": "Science & climate",
-      "title": "Meta’s AI decoded what people typed from brain activity with 61% word accuracy",
-      "detail": "Nine volunteers spent ten hours each typing sentences while a scanner outside the head measured magnetic fields from their brains. Meta trained Brain2Qwerty v2 on about 22,000 sentences. The model averaged 61% word accuracy and reached 78% for one participant.",
+      "title": "Meta’s AI decoded what people typed from brain signals with 61% word accuracy",
+      "detail": "Nine volunteers each spent ten hours typing while a scanner measured magnetic fields from their brains. Meta’s Brain2Qwerty v2 reconstructed the text from those recordings without access to the keystrokes or their timing. Word accuracy averaged 61% across the nine volunteers and reached 78% for one participant.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -4007,6 +4015,10 @@
         {
           "label": "Research paper",
           "url": "https://ai.meta.com/research/publications/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/"
+        },
+        {
+          "label": "Brain2Qwerty v2 (PDF)",
+          "url": "https://facebookresearch.github.io/brain2qwerty/assets/brain2qwerty_v2.pdf"
         }
       ],
       "archive": [

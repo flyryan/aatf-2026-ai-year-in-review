@@ -2,6 +2,7 @@ import {type C,TAU,ease,oval,paint,spot,tint,windowed} from '../overture/paint.t
 import {studyRoom} from '../may/study.ts'
 import {lens,shot} from '../march/camera.ts'
 import {bevel} from './train.ts'
+import {events} from './timing.ts'
 import type {JuneArt} from './art.ts'
 import {dust,bottom} from './camera.ts'
 import {earth} from './earth.ts'
@@ -75,7 +76,7 @@ export function globeFrame(w:number,h:number,t:number){
   return shot(w,h,694,282,width,small?.5:.694,small?.619:.486)
 }
 export function globe(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
-  if(low)t=t<83.72?83.39:88.51
+  if(low)t=t<events.patch?83.39:88.51
   const f=globeFrame(w,h,t)
   const stance=windowed(t,78.4,79.27,83.75,85.42)
   c.save();lens(c,f)

@@ -2,14 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
-import {arms,position} from '../src/may/keyboard.ts'
 import {banks,onPanel,toggle} from '../src/june/relay.ts'
 import {bench,stations,joint,rigAt,dieHeight,pinLength,insert} from '../src/june/pins.ts'
 import {capitals,spin,project,radius} from '../src/june/earth.ts'
 import {patches,tileAt} from '../src/june/shell.ts'
-import {example,typed,typing,studyKeys,gestureTime,wordCount} from '../src/june/typing.ts'
+import {recording,decoded,sentenceLayout,windmillTime} from '../src/june/recording.ts'
 import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,events,windowOffset} from '../src/june/timing.ts'
-import {news,narration} from '../src/june/copy.ts'
+import {news,narration,exposure} from '../src/june/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {length as mayLength} from '../src/may/timing.ts'
 import {at} from '../src/june/camera.ts'
@@ -68,17 +67,25 @@ test('Every June caption has a date, a matching description and time to read',()
       assert.ok(60*count(more)<=150*(end-n.at-n.follow[0]-.69),more)
     }
     const words=count(sentence(n.lines)+' '+more)
-    assert.ok(60*words<=150*(end-n.at-1.5),n.day)
+    // Budget the actual time at full opacity, even for the two
+    // intertitles sharing the same globe. The outline separately
+    // reserves at least 1.5 s of orientation time in every scene.
+    const {visible,until}=exposure(n.at,end)
+    assert.ok(60*words<=150*(until-visible),n.day)
   }
   const sony=news.filter(n=>n.at>=june.ace&&n.at<june.stop)
   assert.deepEqual(sony.map(n=>n.day),['June 10, 2026','June 10, 2026'])
   assert.match(sentence(sony[0].lines),/Sony reported/)
   assert.ok(sony.every(n=>!sentence(n.lines).includes('April')))
   assert.match(read('june.html'),/On April 21, it won both matches against Miu Hirano/)
-  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.security,june.seam])
+  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.case,june.security,june.seam])
   assert.match(narration.at(-3)[1],/robot training.*no extra pay/)
-  assert.match(narration.at(-2)[1],/Codex.*chip/)
-  assert.match(narration.at(-1)[1],/brain.*61%/)
+  assert.match(narration[0][1],/Claude.*debug flag.*2–3 days.*2 hours/)
+  assert.match(narration.at(-7)[1],/chromosome 22.*genome sequencing/)
+  assert.match(narration.at(-5)[1],/US, UK, Canada, Australia and NZ.*accelerates cyberattacks/)
+  assert.match(narration.at(-4)[1],/Codex.*fuzzing lab in hours instead of weeks/)
+  assert.match(narration.at(-2)[1],/AI.*circuits.*chip.*9 months.*18–24/)
+  assert.match(narration.at(-1)[1],/used only brain signals to decode what people typed.*61%.*recording play back/)
 })
 
 test('The engine starts at rest and brakes after the signal, stopping short of the post',()=>{
@@ -308,28 +315,32 @@ test('Five visible signals precede 37 distinct glass patches, with the last tile
   assert.ok(last.at<june.seam)
 })
 
-test('Skunky presses each key once before 61 of the 100 score lights come on',()=>{
-  assert.equal(studyKeys.length,example.length+1)
-  for(const [i,k] of studyKeys.entries()){
-    const t=events.keys[i]
-    close(k.at,gestureTime(t))
-    assert.equal(typed(t-.001),example.slice(0,i))
-    assert.equal(typed(t),example.slice(0,i+1))
-    const finger=position(k.at,k.hand,typing).fingers[k.finger]
-    close(finger.press,1);close(finger.x,k.x);close(finger.y,k.y+1.65)
+test('Each pulse arrives with its word, then the windmill changes on the complete sentence',()=>{
+  let previous=''
+  const expected=['Make','Make it','Make it snow','Make it snow again.']
+  assert.equal(recording.length,expected.length)
+  const audio=read('tools/june-score.py')
+  const beats=audio.match(/DECODED = \((.+)\)/)[1].split(',').map(Number)
+  assert.deepEqual(beats,[...events.decoded])
+  for(const [i,{start,at}] of recording.entries()){
+    close(at-start,events.travel)
+    assert.ok(start>(recording[i-1]?.at??june.signals))
+    assert.equal(decoded(start),previous)
+    assert.equal(decoded(at-.001),previous)
+    assert.equal(decoded(at),expected[i])
+    previous=expected[i]
   }
-  for(let frame=0;frame<=660;frame++){
-    const t=gestureTime(june.signals+frame/60)
-    for(const side of ['left','right']){
-      const {shoulder,elbow,wrist}=position(t,side,typing).joints
-      close(distance(shoulder,elbow),arms[side].upper)
-      close(distance(elbow,wrist),arms[side].lower)
-    }
+  assert.ok(events.snow-recording.at(-1).at>.85)
+  close(windmillTime(events.snow),4.5)
+  assert.ok(windmillTime(june.end-1)>7.99)
+  assert.equal(decoded(june.end),previous)
+  assert.equal(decoded(june.signals),'')
+})
+
+test('Both lines on the monitor stay separate as the example moves under the windmill',()=>{
+  for(let i=0;i<241;i++){
+    const t=119+i/120,{x,y,x2,y2,em}=sentenceLayout(t)
+    assert.ok(y2-y>=em || x2-x>=7*.6*em,'overlap at '+t)
+    assert.ok(x>=12&&x2+11*.6*em<233&&y2<=186)
   }
-  assert.ok(events.word(0)>events.keys.at(-1))
-  for(let i=0;i<61;i++){
-    assert.equal(wordCount(events.word(i)-.001),i)
-    assert.equal(wordCount(events.word(i)),i+1)
-  }
-  assert.equal(wordCount(june.end),61)
 })

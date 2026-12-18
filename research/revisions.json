@@ -756,11 +756,12 @@
     "detail": "Ramp and Revelio Labs matched AI purchases with employment records for 21,559 US firms. The 10.2% gap covered the first two years after adoption. Some companies were already growing faster before they bought AI tools, so the study couldn’t establish how much growth AI caused."
   },
   "w43": {
-    "title": "Codex helped design the first OpenAI chip to run a Codex model",
-    "detail": "OpenAI’s engineers used Codex as they designed Jalapeño, their first custom AI chip, with Broadcom. On June 24, the companies reported that early samples had run GPT-5.3-Codex-Spark in the lab. They planned to start deploying the chip by the end of the year.",
+    "title": "AI helped engineers finish the design of OpenAI’s first chip in nine months",
+    "detail": "OpenAI and Broadcom built Jalapeño, a custom chip for running AI models. Engineers used AI to compare circuit designs and check that smaller circuits still gave the same answers. Nine months passed between initial design and tape-out, when engineers send the finished design to the factory. OpenAI’s hardware lead, Richard Ho, said that work typically took 18 to 24 months.",
     "links": {
       "Richard Ho on the design process": "https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic",
-      "OpenAI’s later engineering account": "https://openai.com/index/advancing-chip-design-with-our-models/"
+      "OpenAI’s later engineering account": "https://openai.com/index/advancing-chip-design-with-our-models/",
+      "First performance results, August 25": "https://openai.com/index/jalapeno-first-results/"
     }
   },
   "m65": {
@@ -870,8 +871,11 @@
     }
   },
   "w42": {
-    "title": "Five Eyes agencies warned that AI could change cyber risks within months",
-    "detail": "Cybersecurity agencies in Australia, Canada, New Zealand, the UK and the US urged business leaders to review their defenses. They expected AI to change how quickly attackers and defenders could act."
+    "title": "Five Eyes agencies warned that AI was speeding up cyberattacks",
+    "detail": "Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. AI was shortening the time between the discovery of a software flaw and the first attacks exploiting it. That left defenders less time to get patches to users.",
+    "links": {
+      "Joint statement (PDF)": "https://www.cyber.gov.au/sites/default/files/2026-06/Five%20eyes%20cyber%20security%20agencies%20statement.pdf"
+    }
   },
   "s23": {
     "title": "Formal Conjectures distinguished open problems from known proofs still missing in Lean"

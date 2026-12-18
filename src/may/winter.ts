@@ -10,7 +10,7 @@ import {Postcard,type Scenery} from './weather.ts'
 export type WinterArt=Scenery&{'typing-room':HTMLImageElement,'empty-keys':HTMLImageElement}
 export const glass=new Path2D('M277 145 Q277 132 291 129 C353 117 446 112 501 117 Q511 118 512 137 Q525 220 520 286 C519 296 518 299 504 303 Q410 327 299 330 Q288 330 287 315 Q276 245 277 145 Z')
 const cache=new WeakMap<HTMLImageElement,Postcard>()
-function set(a:WinterArt){
+export function postcard(a:WinterArt){
   const image=a['typing-room']
   let movie=cache.get(image)
   if(!movie){
@@ -97,7 +97,7 @@ export function winter(c:C,w:number,h:number,age:number,low:boolean,a:WinterArt)
   const t=low?(age<0?-3.48:age<2?.075:age<4.5?4.08:10.05):age
   c.save()
   room(c,w,h,a['typing-room'],t)
-  display(c,set(a).frame(t),t)
+  display(c,postcard(a).frame(t),t)
   typeCommand(c,Math.max(t,0),a['empty-keys'],a['typing-room'])
   watch(c,Math.max(t,0),a['typing-room'],a['empty-keys'],ease(4.5,7.76,t))
   c.restore()

@@ -67,10 +67,10 @@ const primary={
   m18:'Nano Banana 2 release',w16:'OpenAI’s funding announcement',government:'OpenAI’s Pentagon agreement'
 }
 const extras={
-  brain2qwerty:'Skunky types an example sentence we wrote for the film. Each light represents one percentage point of the average score.',
+  brain2qwerty:'Skunky watches a replay. We wrote “Make it snow again” to bring back May’s windmill. The volunteers typed during the recordings. The study did not test whether the model could read silent thoughts.',
   enpire:'The clocks measure the time it took to learn the task. The robotic arms demonstrate what they learned.',
-  w42:'Each glass tile stands for a patch that a maintainer accepted. Some changes added tests or improved existing code.',
-  w43:'The miniature city illustrates the chip’s circuitry. OpenAI’s hardware lead, Richard Ho, later described how the engineers used Codex.',
+  w42:'A fuzzing lab tests how software handles unexpected input. The 37 glass tiles represent patches maintainers accepted in the first week of Patch the Planet. Some added tests.',
+  w43:'The first performance results came on August 25. Across three models at peak throughput, OpenAI reported 1.5 to 1.9 times as much work per watt as the systems it tested against.',
   'gtig-may':'A zero-day exploit takes advantage of a flaw before a software fix is available. Both reports on the printer appeared on May 11.',
   'cooling-tower':'Each switch stands for a trial. The lights going out illustrate the risk. The UK lab tested whether the model could disrupt a simulated industrial process. No real plant lost power.',
   'antigravity-os':'One high-level prompt set off 15,314 model calls. Google says its engineers gave the system no further guidance. The windmill on Skunky’s monitor is AATF’s illustration of the computer starting up.',
