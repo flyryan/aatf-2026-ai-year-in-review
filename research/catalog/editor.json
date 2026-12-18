@@ -803,8 +803,8 @@
     "key": "cooling-tower",
     "month": 5,
     "date": "2026-05-13",
-    "title": "Claude Mythos completed a simulated power plant attack in 3 of 10 attempts",
-    "detail": "Claude Mythos Preview failed to finish the UK AI Security Institute’s Cooling Tower exercise in April. In May, a newer version became the first model to finish it. The lab gave the model initial access to the simulated network and ran the test without active defenders.",
+    "title": "Claude Mythos disrupted a simulated power plant in 3 of 10 trials",
+    "detail": "In April, Claude Mythos Preview failed to disrupt the UK AI Security Institute’s simulated power plant. In May, a newer version disrupted it in three trials out of ten. The lab gave the model access to the simulated network and ran the test without active defenders.",
     "why": "The lab tested two versions of Mythos on the same exercise a month apart.",
     "source": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing",
     "archive": "https://news.aatf.ai/?date=2026-05-14&category=social#item-8a3a31828632",
@@ -812,7 +812,8 @@
     "tier": 1,
     "links": {
       "April’s Mythos Preview evaluation": "https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities",
-      "How the UK lab designed the simulation": "https://www.aisi.gov.uk/blog/how-do-frontier-ai-agents-perform-in-multi-step-cyber-attack-scenarios"
+      "How the UK lab designed the simulation": "https://www.aisi.gov.uk/blog/how-do-frontier-ai-agents-perform-in-multi-step-cyber-attack-scenarios",
+      "The lab’s description of Cooling Tower": "https://www.aisi.gov.uk/blog/our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
     }
   },
   {

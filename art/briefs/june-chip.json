@@ -1,0 +1,10 @@
+{
+  "prompt": "Produce ONE precisely isolated prop cel for the same illustrated film, on a truly transparent background. The ONLY object is the whole small square microchip exactly like the one under the lens in the reference: dark navy ceramic square substrate with gold traces leading from an iridescent indigo teal silicon die to golden pins on all four edges, hand inked contours, fine watchmaker detail, soft painted shading. Flat, square, orthographic straight down view of the top (no isometric view, no tilt or rotation, edges parallel to edges of canvas). Center exactly, filling 90% of the square canvas. Internal rectangle dies at center. NO light effects, glow, shadow, labels, text, desk, lens, humans, character or logo. Nothing else in the image. Exterior alpha must be transparent.",
+  "refs": [
+    "masters/june-silicon.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1200
+}

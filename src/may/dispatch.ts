@@ -1,4 +1,4 @@
-import {type C,TAU,ease,mix,oval,pulse,spot,tint,windowed} from '../overture/paint.ts'
+import {type C,TAU,ease,mix,oval,pulse,spot,tint} from '../overture/paint.ts'
 import {mod,rand} from '../stage/math.ts'
 import {lens,shot,plate,type Frame} from '../march/camera.ts'
 import {rig} from '../april/glassMotion.ts'
@@ -81,41 +81,62 @@ function plant(c:C,t:number,a:Art){
   spot(c,424,665,408,106,'#1e0a09e7','#24140abb','#1c0f0b00')
   oval(c,412,646,281,78,'#1f120cde')
   c.drawImage(a.bell,0,0,820,820)
-  const on=trialCount(t),active=ease(6.08,6.31,t)
-  if(active){
+  const on=trialCount(t)
+  // The windows lose power in sections, on the same frames as the
+  // breaker sounds. This is an illustration of disruption in the lab.
+  const loss=trials.reduce<number>((n,at)=>n+ease(at,at+.132,t),0)/3
+  c.save()
+  c.globalAlpha*=loss
+  c.clip(new Path2D('M157 547L157 340C157 52 663 52 663 339L663 548Q659 639 408 642Q183 639 157 547Z'))
+  c.fillStyle=tint(c,0,208,0,648,'#10223821','#08192b9c','#071524cf')
+  c.fillRect(134,162,582,521)
+  c.restore()
+
+  for(const [x,y,dx,cols,rows,pitch,height,bank] of [
+    [250,498,.215,12,2,6.24,9.8,0],[343.7,513,-.352,7,1,5.67,9.1,0],
+    [351,547,.214,5,1,5.98,6.27,1],[517.6,604,-.474,3,1,12.89,10.24,2]
+  ]){
     c.save()
-    c.globalAlpha*=active
-    spot(c,314,510,175,146,'#ffc13949','#ffcb7b00')
-    c.transform(1,.216,0,1,251,498)
-    for(let row=0;row<2;row++)for(let i=0;i<12;i++){
-      const k=ease(6.09+.024*i,6.21+.024*i,t)
-      c.globalAlpha=k
-      c.fillStyle=i%5===4?'#ffd478':'#fff4b3';c.fillRect(i*6.24,9.8*row,4.72,8.02)
+    c.translate(x,y);c.transform(1,dx,0,1,0,0)
+    for(let i=0;i<cols;i++){
+      const circuit=cols===12?Math.floor(i/4):bank
+      const at=trials[circuit]
+      const light=1-ease(at,at+.077,t)
+      c.globalAlpha=light*(1-.45*pulse(t,at-.141,.053))
+      if(light>0){
+        spot(c,(i+.5)*pitch,height*rows*.5,pitch*2.8,26,'#ffc97634','#ffaa4400')
+        c.fillStyle=i%5===4?'#ffe5a2':'#fff3c3'
+        for(let j=0;j<rows;j++)c.fillRect(i*pitch,j*height,pitch*.76,height*.809)
+      }
     }
     c.restore()
   }
-  // Counters are grouped, not the lab's attempt order. Brass bezels
-  // stay mechanically fixed to the face of the wooden base.
+  // Group results by outcome, not by the order of the lab's runs.
+  // Red slashes remain distinguishable when seen without colour.
   for(let i=0;i<10;i++){
     const x=206+45*i,y=684-.00072*(x-412)**2
-    const bright=i<on,flash=i<3?pulse(t,trials[i],.136):0
+    const tripped=i<on,drop=i<3?ease(trials[i],trials[i]+.103,t):0
     c.save();c.translate(x,y);c.rotate(-.00144*(x-412))
     oval(c,0,1.4,16.5,15.8,'#271311')
-    oval(c,0,0,15.1,14.3,tint(c,0,-15,0,15,'#fff3bd','#bf8235','#52301d','#db9a49'),0,1.13,'#321810')
-    oval(c,0,0,11.52,11.06,bright?'#ffdf7a':'#192732',0,2.1,'#33201a')
-    if(bright){
-      spot(c,0,0,42+flash*33,40+flash*26,'#ffffbe','#ffb33284','#ffb33600')
-      oval(c,0,0,7.1,7.05,'#fffde7')
-      const r=63*flash
-      if(r>.05)c.drawImage(a.specimen.flare,-r,-r,2*r,2*r)
-    }else oval(c,-3.5,-4,5,2.72,'#d1eaff66',-.46)
+    oval(c,0,0,15.1,14.3,tint(c,0,-15,0,15,'#c8b997','#786347','#392d2b','#977f54'),0,1.13,'#321810')
+    oval(c,0,0,11.52,11.06,tripped?'#7d251f':'#192732',0,2.1,'#33201a')
+    c.rotate(drop*1.48)
+    c.lineCap='round'
+    c.strokeStyle=tripped?'#ff9476':'#a1aeb0'
+    c.lineWidth=tripped?5:3.1
+    c.beginPath();c.moveTo(0,-6.87);c.lineTo(0,6.87);c.stroke()
     c.restore()
   }
-  const glint=windowed(t,-1.32,.14,.75,2.83)
-  c.save();c.globalAlpha*=glint
-  const x=225+48*ease(-1.25,2.95,t)
-  spot(c,x,277,39,79,'#fffdda79','#ffdfaa00')
-  c.restore()
+  // A steady warning beacon replaces the warm light of the main building.
+  if(loss>0){
+    c.save();c.globalAlpha*=Math.min(loss*2.1,1)
+    for(const [x,y] of [[263,410],[287,405]]){
+      oval(c,x,y,5.1,5.2,'#741f17')
+      oval(c,x,y-.5,3,3.23,'#ff8971')
+      spot(c,x,y,27,21,'#ff491979','#ff361600')
+    }
+    c.restore()
+  }
   c.restore()
 }
 
@@ -124,22 +145,18 @@ function plant(c:C,t:number,a:Art){
 function glasswing(c:C,t:number,a:Art){
   if(t< -2.83)return
   const u=ease(-2.83,1.42,t)
-  const x=372+358*u+8*Math.sin(1.31*t)
-  const y=185-46*u-39*Math.sin(TAU*u)+9*Math.cos(t*2.15)+21*ease(3,8,t)-307*(1-ease(-2.83,-1.32,t))
+  const recoil=ease(6.1,6.86,t)
+  const x=372+358*u+8*Math.sin(1.31*t)-59*recoil
+  const y=185-46*u-39*Math.sin(TAU*u)+9*Math.cos(t*2.15)+21*ease(3,8,t)-42*recoil-307*(1-ease(-2.83,-1.32,t))
   const stroke=(q:number)=>.15+.963*(.5+.5*Math.cos(4.23*q+.46*Math.sin(1.3*q)))**1.23
-  const pose=rig({x,y,size:.133+.036*u,heading:1.53-.47*u+.28*Math.sin(1.32*t),
+  const pose=rig({x,y,size:.133+.036*u,heading:1.53-.47*u-1.16*recoil+.28*Math.sin(1.32*t),
     pitch:-.85+1.08*ease(-2.21,-.91,t)+.61*u+.135*Math.sin(2.15*t),bank:.25-.14*Math.sin(t*2.06),
     angle:stroke(t),lag:stroke(t-.095),twist:.086*Math.sin(t*3.7),
     hover:1,display:.75,perched:0,scoop:0})
   c.save();c.globalAlpha*=ease(-2.83,-2,t)
-  for(let i=0;i<21;i++){
-    const p=mod(.69*t+rand(i*107),1)
-    const r=1.52+2.18*Math.sin(p*Math.PI)
-    c.save();c.globalAlpha*=.86*(1-p)*ease(0,.24,p)
-    c.drawImage(a.specimen.flare,x-56*p-36*rand(i*5),y-24+70*p+35*rand(i*52),r*2,r*2)
-    c.restore()
-  }
-  airborne(c,a.specimen,pose,14.73+Math.sin(.8*t)*.38)
+  // April’s glass wings reflect the work lamp. No celebratory sparks
+  // or lab-test counter accompany the power plant exercise.
+  airborne(c,a.specimen,pose,6.05,undefined,.14)
   c.restore()
 }
 
@@ -158,5 +175,10 @@ export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   }
   if(f.left+f.width>650)plant(c,t-start,a)
   glasswing(c,t-start,a)
+  const trip=trials.reduce<number>((v,at)=>v+ease(at,at+.19,t-start),0)
+  if(trip>0){
+    c.fillStyle='rgba(6,21,39,'+(.101*trip)+')'
+    c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)
+  }
   c.restore()
 }

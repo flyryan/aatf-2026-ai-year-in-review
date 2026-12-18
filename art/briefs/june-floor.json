@@ -1,0 +1,11 @@
+{
+  "prompt": "Full-bleed 21:9 cinematic ultra-wide empty environment painting for the exact same original animated feature. This is the factory room where the sewing machine from image 1 is used, after taking that machine away. Make it a serious workroom with cool grey-blue tones, desaturated, not romantic or scenic. Frame background from height of a seated worker with a SHARED PROFESSIONAL SEWING WORKBENCH with grey slightly worn laminate surface across the FULL lower 33% foreground. Level, straight and uninterrupted, rear table edge HORIZONTAL across the entire canvas at exactly 67% down, foreground surface extends flat through the bottom. EMPTY WORKTOP, nothing on top. In the background rows of Indian garment factory workstations with blue grey utilitarian industrial sewing machines and folded cloth fading into the shadows out of focus, blue-grey concrete walls, practical fluorescent fixtures casting cool light. Daytime. No warm sunlight, no people or human figures, no foreground objects, no writing, signs, logos, watermarks, graphics, dates or text whatsoever. No border. Hand-painted animated editorial illustration with delicate dark contours, textured gouache shadows and lighting.",
+  "refs": [
+    "masters/june-sewing.png",
+    "masters/june-workroom.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2340
+}

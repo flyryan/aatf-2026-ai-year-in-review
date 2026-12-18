@@ -56,7 +56,7 @@ const primary={
 }
 const extras={
   'gtig-may':'A zero-day exploit takes advantage of a flaw before a software fix is available. Both reports on the printer appeared on May 11.',
-  'cooling-tower':'Each lamp represents one attempt. Three lit lamps mean the model reached the goal three times. The exercise measured what it could do once it was inside the network.',
+  'cooling-tower':'Each switch stands for a trial. The lights going out illustrate the risk. The UK lab tested whether the model could disrupt a simulated industrial process. No real plant lost power.',
   'antigravity-os':'One high-level prompt set off 15,314 model calls. Google says its engineers gave the system no further guidance. The windmill on Skunky’s monitor is AATF’s illustration of the computer starting up.',
   'nexus-preprint':'The nine flags mark results under seven problem numbers. Two parts of 12 and two parts of 741 count separately. The team studied a variant of 26 and a question about differences for 138. The blue trail tracks the separate sequence results.',
   'primitive-paper':'Follow the chain on the paper. Each number divides the one before it. A set in which no number divides another can contain at most one number from that chain. The authors used many such paths and calculated how often they visited each number.',

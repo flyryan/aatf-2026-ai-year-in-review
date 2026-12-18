@@ -1,0 +1,11 @@
+{
+  "prompt": "Replace the entire backdrop of the supplied sewing machine study with the realistic blue grey garment factory workroom depicted in image one. Compose a somber 16:9 editorial illustration matching the original drawing and lens of picture two. No romantic sunlight, no jewel tone glow. A close shot of the blue sewing machine on a grey laminate sewing table with rust-red work cloth feeding under the needle in silhouette. Emphasize a single strand of pale cotton being stitched into the fabric. A very subtle red camera recording dot with white corners of a viewfinder. No people visible. Left third shaded in deep cool navy for the final bold caption from picture two. Keep all words in that headline and date exact: 'June 24, 2026' and 'Indian factories asked garment workers to film their hands for robot training.' Use cream letters for the entire headline. No other words, no numbers, no branding.",
+  "refs": [
+    "masters/june-floor.png",
+    "masters/june-sewing.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

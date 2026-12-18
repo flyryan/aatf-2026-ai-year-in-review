@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 157,
+    "inCopy": 158,
     "selected": 318,
     "stories": 390,
     "prior": 99,
-    "words": 7133,
-    "scenes": 138,
+    "words": 7179,
+    "scenes": 139,
     "daily": 380,
     "links": 387,
     "firsthand": 372,
-    "sources": 471,
-    "guidedScenes": 64,
-    "guidedSeconds": 764,
+    "sources": 472,
+    "guidedScenes": 65,
+    "guidedSeconds": 774,
     "through": "2026-12-15"
   },
   "records": [
@@ -2697,8 +2697,8 @@
       "date": "2026-05-13",
       "month": 5,
       "topic": "Security & safety",
-      "title": "Claude Mythos completed a simulated power plant attack in 3 of 10 attempts",
-      "detail": "Claude Mythos Preview failed to finish the UK AI Security Institute’s Cooling Tower exercise in April. In May, a newer version became the first model to finish it. The lab gave the model initial access to the simulated network and ran the test without active defenders.",
+      "title": "Claude Mythos disrupted a simulated power plant in 3 of 10 trials",
+      "detail": "In April, Claude Mythos Preview failed to disrupt the UK AI Security Institute’s simulated power plant. In May, a newer version disrupted it in three trials out of ten. The lab gave the model access to the simulated network and ran the test without active defenders.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -2712,6 +2712,10 @@
         {
           "label": "How the UK lab designed the simulation",
           "url": "https://www.aisi.gov.uk/blog/how-do-frontier-ai-agents-perform-in-multi-step-cyber-attack-scenarios"
+        },
+        {
+          "label": "The lab’s description of Cooling Tower",
+          "url": "https://www.aisi.gov.uk/blog/our-evaluation-of-openais-gpt-5-5-cyber-capabilities"
         }
       ],
       "archive": [
@@ -3916,7 +3920,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-06-26&category=news#item-186b791f1349"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "m51",

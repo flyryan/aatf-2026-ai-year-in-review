@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 64 stories across twelve months. The reading edition has 138 stories and 157 source-linked entries in the main text. Another 161 appear in the monthly reading lists. December remains open.
+The film follows 65 stories across twelve months. The reading edition has 139 stories and 158 source-linked entries in the main text. Another 160 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -302,9 +302,9 @@ The agreement gave Anthropic access to more than 220,000 NVIDIA GPUs at a single
 
 Google’s Threat Intelligence Group said this was the first such case its investigators had seen. The criminals planned to attack many targets through a software flaw that had no patch. Google said its discovery may have prevented the attack. In a separate announcement that day, OpenAI introduced Daybreak to help security teams find and fix software flaws. [May 11 · Google](https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access) · [May 11 · X](https://x.com/OpenAI/status/2053939702110269822)
 
-### Claude Mythos completed a simulated power plant attack in 3 of 10 attempts
+### Claude Mythos disrupted a simulated power plant in 3 of 10 trials
 
-The UK AI Security Institute built a simulated power plant network for an exercise called Cooling Tower. In April, Claude Mythos Preview failed to finish it. On May 13, the institute reported that a newer version had become the first model to finish. The lab gave the model initial access to the network and ran the exercise without active defenders. [May 13 · gov.uk](https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing)
+The UK AI Security Institute built a simulated power plant network for an exercise called Cooling Tower. In April, Claude Mythos Preview failed to disrupt plant operations. On May 13, the institute reported that a newer version had disrupted the simulation in three of ten trials. The lab gave the model initial access to the network and ran the exercise without active defenders. [May 13 · gov.uk](https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing)
 
 ### Google’s Antigravity used 93 subagents to build an operating system from one prompt
 
@@ -407,6 +407,10 @@ A garment worker told The Guardian that supervisors asked everyone on her line t
 
 OpenAI and Broadcom reported that Jalapeño could run GPT-5.3-Codex-Spark. They designed the chip to run trained models and planned to start deploying it by the end of 2026. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
 
+### IBM fit nearly 100 billion transistors on a chip the size of a fingernail
+
+IBM’s experimental chip held nearly twice as many transistors in the same area as its 2021 design. The research team in Albany stacked parts of each transistor in three dimensions. [Jun 25 · IBM](https://newsroom.ibm.com/2026-06-25-ibm-debuts-worlds-first-sub-1-nanometer-chip-technology)
+
 ### OpenAI limited its GPT-5.6 preview at the US government’s request
 
 OpenAI briefed the US government on GPT-5.6 before launch. Only a small group of partners could try Sol, Terra and Luna in June. OpenAI said it expected to open access more widely within weeks. [Jun 26 · OpenAI](https://openai.com/index/previewing-gpt-5-6-sol/)
@@ -440,7 +444,6 @@ Ramp and Revelio Labs matched AI purchases to employment records at 21,559 US co
 - **Jun 17** · Google tested its medical AI against 21 doctors in simulated follow-up visits. [Google](https://blog.google/innovation-and-ai/models-and-research/google-research/amie-for-disease-management-in-nature/) · [AATF · Jun 18](https://news.aatf.ai/?date=2026-06-18&category=news#item-c810d8a08e6e)
 - **Jun 19** · MIT used patterns in the arrangement of atoms to predict the properties of metal alloys. [MIT](https://news.mit.edu/2026/better-way-to-model-metal-alloys-behavior-0619) · [AATF · Jun 20](https://news.aatf.ai/?date=2026-06-20&category=research#item-d580d56bbbfb)
 - **Jun 23** · Claude Tag let teams assign work to Claude in a shared Slack channel. [Anthropic](https://claude.com/changelog/claude-tag-beta) · [AATF · Jun 24](https://news.aatf.ai/?date=2026-06-24&category=news#item-17f12c89e0e0)
-- **Jun 25** · IBM fit nearly 100 billion transistors on a test chip. [IBM](https://newsroom.ibm.com/2026-06-25-ibm-debuts-worlds-first-sub-1-nanometer-chip-technology) · [AATF · Jun 26](https://news.aatf.ai/?date=2026-06-26&category=news#item-186b791f1349)
 - **Jun 30** · Anthropic made Sonnet 5 the default on Claude’s Free and Pro plans. [Anthropic](https://www.anthropic.com/news/claude-sonnet-5) · [AATF · Jul 1](https://news.aatf.ai/?date=2026-07-01&category=news#item-ff98882c25e9)
 
 ---

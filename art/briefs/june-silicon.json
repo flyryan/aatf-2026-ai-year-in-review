@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a gorgeous 16:9 cinematic animation storyboard from this original AATF animated film. Use precisely the illustrated line quality, split lighting, soft hand-painted detail and mascot design from the first supplied animation study. New scene. A tiny square iridescent deep navy and emerald silicon microchip lies perfectly flat on Skunky's dark drafting desk. We are looking through a circular antique brass magnifying lens on a stand, large, slightly foreshortened nearly overhead. The chip fills the center of the glass. Its lit microscopic circuitry resembles a glowing city seen from an airplane at midnight. Skunky, the happy black and white red-scarfed skunk from image one, peers delightedly at the chip from behind the desk at the upper right (no hands visible, NO teeth, no headset). A few dots of city light reflected in his eyes. The perspective suggests the technology is about to grow into the glittering city of image two. The machine from image three has left the shot and should not appear. Left third dark navy shaded behind film caption. Tiny line of amber monospaced 'June 25, 2026' at upper left above a bold cream Gotham headline in large readable type: 'IBM fit nearly 100 billion transistors on a chip the size of a fingernail.' Highlight '100 billion' only in gold. No further labels anywhere. Avoid skylines and high-rises, use a convincing microprocessor photographed with an optical loupe, flat square gold pins, internal colored silicon rectangles with electric light moving outward from the center.",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/december-city-study.png",
+    "masters/june-sewing.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

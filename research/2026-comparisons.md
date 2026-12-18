@@ -119,17 +119,17 @@ The verified statements have different scopes. Clay allows smooth external forci
 | March | 11 | 12 | 13 | 11 | 32 |
 | April | 8 | 11 | 11 | 14 | 30 |
 | May | 7 | 17 | 21 | 14 | 37 |
-| June | 9 | 11 | 12 | 25 | 37 |
+| June | 9 | 12 | 13 | 24 | 37 |
 | July | 4 | 9 | 12 | 12 | 32 |
 | August | 7 | 9 | 10 | 13 | 32 |
 | September | 6 | 9 | 10 | 15 | 31 |
 | October | 6 | 12 | 13 | 13 | 32 |
 | November | 8 | 12 | 13 | 12 | 33 |
 | December | 14 | 14 | 17 | 12 | 37 |
-| **Year** | 99 | 138 | 157 | 161 | 390 |
+| **Year** | 99 | 139 | 158 | 160 | 390 |
 
 **What the counts mean**  
-The 2025 timeline contained 99 bullets. The reading edition has 138 stories drawing on 157 catalog entries. The film follows 64 of the stories. The dated lists add 161 more. Another 72 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
+The 2025 timeline contained 99 bullets. The reading edition has 139 stories drawing on 158 catalog entries. The film follows 65 of the stories. The dated lists add 160 more. Another 72 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
 
 **How we built the file**  
 We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Separate reviews covered models, software and media, science and medicine, and the businesses and communities affected. Further passes checked every four-month stretch for gaps, then checked the chapter copy against the evidence. We combined duplicate accounts of the same event and kept follow-up results with new evidence.

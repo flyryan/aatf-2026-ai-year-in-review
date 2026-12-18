@@ -65,17 +65,17 @@
       }
     },
     {
-      "title": "Claude Mythos completed a simulated power plant attack in 3 of 10 attempts",
-      "copy": "The UK AI Security Institute built a simulated power plant network for an exercise called Cooling Tower. In April, Claude Mythos Preview failed to finish it. On May 13, the institute reported that a newer version had become the first model to finish. The lab gave the model initial access to the network and ran the exercise without active defenders.",
+      "title": "Claude Mythos disrupted a simulated power plant in 3 of 10 trials",
+      "copy": "The UK AI Security Institute built a simulated power plant network for an exercise called Cooling Tower. In April, Claude Mythos Preview failed to disrupt plant operations. On May 13, the institute reported that a newer version had disrupted the simulation in three of ten trials. The lab gave the model initial access to the network and ran the exercise without active defenders.",
       "refs": [
         "cooling-tower"
       ],
       "film": {
         "order": 5,
         "seconds": 11,
-        "line": "In April, Mythos couldn’t finish a simulated attack on a power plant. A newer version succeeded in 3 of 10 attempts in May.",
-        "move": "Follow the butterfly to the model power station under glass. Light three out of ten lamps along its base.",
-        "sound": "April’s Glasswing melody returns. Three notes ring out as the lamps light."
+        "line": "Claude Mythos attacked a simulated power plant. April’s version failed. A May update disrupted operations in 3 of 10 trials.",
+        "move": "Follow the butterfly to the model power station under glass. Start with power on. Three of ten switches trip, the windows go dark and the butterfly recoils.",
+        "sound": "Three breakers cut through the hum of the plant. Rain fills the pause before Google I/O."
       }
     },
     {

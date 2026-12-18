@@ -52,7 +52,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number
     for(const line of tail){
       const f=size*(portrait?.735:.72)
       top+=1.28*f
-      type(c,line,0,top,f,cream,'600 Work','left',area)
+      const warning=at===may.range&&line==='3 of 10 trials.'
+      type(c,line,0,top,warning?f*1.26:f,warning?'#ffab90':cream,warning?'700 Gotham':'600 Work','left',area)
     }
   }
   c.restore()
