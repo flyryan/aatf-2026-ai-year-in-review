@@ -348,19 +348,19 @@ Let three paths lift off the pitch and weave together over the city. Their meeti
 
 **08:54**
 
-> AI providers’ safety filters blocked requests to analyze the attack logs.
+> Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.
 
 **09:01**
 
-> GLM-5.2 reviewed 17,000+ log entries in hours instead of days.
+> The open-weight model analyzed 17,000+ log entries in hours instead of days.
 
-Follow a red spark through the glass to the vault. A request flies from the file drawers to the lock and comes back with a red X. Move through the lock to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield. *Shards scatter before the spark hits steel. The paper rustles and the bolts snap shut as the request reaches the lock. The opening melody returns an octave higher. Each shield rings when the light reaches it.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+Follow the spark out of the glass sandbox to a security terminal. Keep the incident log and the request to trace the attack in view. Opus and Fable each refuse. The investigators switch to GLM-5.2 on their own servers. The log turns into a timeline of the intrusion. *Glass scatters across the floor. Keys sound as the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 **09:08–09:14** · 6 seconds
 
 > Moonshot released all 2.8 trillion parameters of its Kimi K3 model.
 
-Change the date to July 27. Light now travels out through the eight glass shields as Moonshot makes the model available to download. *Follow the eight paths of light out from the globe with a rush of air over the harp and violins.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
+Leave the terminal as the date changes to July 27. Follow the light from the servers around the brass rim. Eight glass panels light up and send rays outward as Moonshot makes Kimi K3 available to download. *Each glass panel rings as it lights up. A rush of air follows the outgoing rays over the harp and violins.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
 
 **09:14–09:22** · 8 seconds
 

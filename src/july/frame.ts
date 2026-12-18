@@ -82,7 +82,7 @@ export function lamp(c:C,x:number,y:number,t:number,k:number,r=3.5){
 }
 
 // Feathered circular aperture for the trip through the monitor, the
-// archive lock and the processor. Work in screen pixels on the spare frame.
+// terminal glass and the processor. Work in screen pixels on the spare frame.
 export function reveal(c:C,layer:C,x:number,y:number,u:number,width=.08){
   if(u<=0)return
   if(u<1){

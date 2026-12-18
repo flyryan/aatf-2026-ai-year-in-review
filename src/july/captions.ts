@@ -24,17 +24,18 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.fillStyle=tint(c,0,y,0,end,sky,sky+'ff',sky+'f9',sky+'ed',sky+'cd',sky+'6a',sky+'00')
     c.fillRect(0,0,w,end)
   }else{
-    // Clear the leftmost shield as the camera pulls back. Keep this
-    // shape through the Kimi headline and widen it on the way outside.
-    const hall=low?Number(at===july.local||at===july.weights):windowed(t,42.13,44,54.34,56.81)
-    c.save();c.scale((.657-.13*hall)*w,Math.max(.98*h,size*18.7))
+    // Keep the shading off the log and the leftmost glass panel.
+    const screen=low?Number(at===july.trace||at===july.local):windowed(t,34.18,36.45,50.72,51.34)
+    const hall=low?Number(at===july.weights):windowed(t,49.75,51,54.34,56.81)
+    c.save();c.scale((.657-Math.max(.096*screen,.13*hall))*w,Math.max(.98*h,size*18.7))
     const g=c.createRadialGradient(.155,.24,.146,.131,.248,.723)
     for(const [s,a] of [[0,'ff'],[.27,'fa'],[.55,'d4'],[.79,'64'],[1,'00']] as const)g.addColorStop(s,sky+a)
     c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()
   }
   c.translate(x,y)
   c.globalAlpha*=opacity
-  type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',area)
+  const headingWidth=at===july.local&&!small?.296*w:area
+  type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',headingWidth)
   let dy=size*.29
   for(const line of lines){
     const accent=typeof line!=='string',em=size*(accent?line[1]:1)

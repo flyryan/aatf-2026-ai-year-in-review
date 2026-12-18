@@ -40,10 +40,10 @@ export class July{
     mark(6.36,[...train,a.marquee])
     mark(13,[...train,a.marquee,...pitch])
     mark(15,pitch)
-    mark(27,[...pitch,a.locker])
-    mark(29,[a.locker])
-    scene(july.start+42,[a.locker,...light],streaming?()=>{prepareBrass(a.armillary)}:undefined)
-    mark(45,light)
+    mark(27,[...pitch,a.console])
+    mark(29,[a.console])
+    scene(july.start+49,[a.console,...light],streaming?()=>{prepareBrass(a.armillary)}:undefined)
+    mark(51.55,light)
     mark(54,[...light,a.rooftops])
     mark(57,[a.rooftops])
     mark(62.4,[a.rooftops,a.foundry])
@@ -53,7 +53,7 @@ export class July{
     scene(july.start+75.5,[...game,a.highlands,a.passenger],launch)
     this.warm=ahead([
       [0,15,...train],[6.4,15,a.marquee],[13,29,...pitch],
-      [27,45,a.locker],[42,57,a.rotunda],[54,65,a.rooftops],[62.4,72,a.foundry],
+      [27,51.55,a.console],[49,57,a.rotunda],[54,65,a.rooftops],[62.4,72,a.foundry],
       [69.8,80,...game],[75.5,80,a.highlands,a.passenger]
     ])
   }
@@ -104,12 +104,12 @@ export class July{
       }
       return
     }
-    if(t<(low?43:44.65)){
+    if(t<(low?july.weights:51.34)){
       archive(c,w,h,t,low,this.a)
-      if(!low&&t>=42.13){
+      if(!low&&t>=49.94){
         const next=this.layer(w,h)
         hall(next,w,h,t,false,this.a)
-        reveal(c,next,...archCentre(w,h,t),ease(42.13,44.65,t)**1.28,.18)
+        reveal(c,next,...archCentre(w,h,t),ease(49.94,51.34,t)**1.18,.23)
       }
       return
     }

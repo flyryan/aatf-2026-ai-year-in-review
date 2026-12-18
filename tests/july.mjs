@@ -6,9 +6,10 @@ import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,ma
 import {news,narration} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
-import {breachTip,strike,requestAt,vaultView} from '../src/july/archive.ts'
+import {breachTip,strike,trail,archiveView} from '../src/july/archive.ts'
+import {question,responseAt,monitor,logPort} from '../src/july/investigation.ts'
 import {impact,debris} from '../src/july/fracture.ts'
-import {centre,facet,radial,rim,routes,sealed,lockAt,requestStart,returnStart,returnEnd} from '../src/july/signals.ts'
+import {centre,facet,radial,rim,routes,sealed,terminal,traceNotes} from '../src/july/signals.ts'
 import {hallView} from '../src/july/armillary.ts'
 import {at} from '../src/july/frame.ts'
 import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
@@ -37,7 +38,7 @@ test('July runs 44 bars after June and uses the written tempo for its train, sco
   close(speed,541.2)
 })
 
-test('The five notes from the opening return over the globe and the lead sheet fits July',()=>{
+test('The five notes from the opening return as the investigators switch models and the lead sheet fits July',()=>{
   const score=text('art/july/July.abc')
   assert.match(score,/^L:1\/8$/m)
   assert.match(score,/^K:D$/m)
@@ -130,32 +131,53 @@ test('The spark breaks the front glass. Shards fall, rebound and rest on the arc
   assert.deepEqual(debris(strike,0),start)
 })
 
-test('The request meets the closed lock, returns to its drawer and leaves the count to GLM-5.2',()=>{
-  assert.ok(july.trace<requestStart&&requestStart<lockAt&&lockAt<returnStart&&returnStart<returnEnd&&returnEnd<july.local)
-  assert.equal(requestAt(july.trace),0)
-  assert.equal(requestAt(lockAt),1)
-  assert.equal(requestAt(returnStart),1)
-  assert.equal(requestAt(returnEnd),0)
-  assert.equal(requestAt(july.local),0)
-  let last=0
-  for(let i=0;i<=(july.local-july.trace)*60;i++){
-    const t=july.trace+i/60
-    const u=requestAt(t)
-    assert.ok(0<=u&&u<=1&&(t<=returnStart?last<=u:last>=u))
-    last=u
+test('One incident log connects the escape, two refusals and the local investigation',()=>{
+  same(trail(breachTip(terminal.alert)),logPort)
+  const {keys,refusals}=terminal
+  assert.equal(keys.length,question.length)
+  for(const [i,t] of keys.entries()){
+    assert.equal(responseAt(t-.001).prompt,question.slice(0,i))
+    assert.equal(responseAt(t).prompt,question.slice(0,i+1))
   }
+  assert.ok(keys.at(-1)<refusals[0]&&refusals[1]<terminal.switch)
+  assert.equal(refusals.length,2)
+  for(const [i,t] of refusals.entries()){
+    assert.equal(responseAt(t-.001).declined,i)
+    const s=responseAt(t)
+    assert.equal(s.declined,i+1)
+    assert.equal(s.prompt,question)
+    assert.equal(s.local,0)
+  }
+  const all=responseAt(terminal.switch+.5)
+  assert.deepEqual(all,{prompt:question,declined:2,local:1,lift:0,steps:0})
+  assert.equal(traceNotes.length,8)
+  for(const [i,t] of traceNotes.entries()){
+    if(i)close(t-traceNotes[i-1],beat)
+    assert.equal(responseAt(t-.001).steps,i)
+    const s=responseAt(t)
+    assert.equal(s.steps,i+1)
+    assert.equal(s.lift,1)
+    assert.equal(s.prompt,question)
+  }
+  assert.ok(traceNotes.at(-1)+2<july.weights)
+  assert.deepEqual(responseAt(terminal.switch+.5),all)
+  const earlier=news.find(item=>item.at===july.trace)
+  assert.match(sentence(earlier.lines),/Hugging Face asked Claude Opus and Fable to analyze its logs/)
+  assert.doesNotMatch(sentence(earlier.lines),/GPT/)
   const stat=news.filter(item=>sentence(item.lines).includes('17,000'))
   assert.deepEqual(stat.map(item=>item.at),[july.local])
-  assert.match(sentence(stat[0].lines),/GLM-5.2/)
+  assert.match(stat[0].day,/switched to GLM-5\.2/)
+  assert.match(sentence(stat[0].lines),/open-weight model analyzed 17,000\+ log entries/)
 })
 
-test('The returned slip and red lens are both in frame when the rejection is legible',()=>{
-  for(const [w,h] of [[320,568],[390,844],[768,1024],[960,540],[1200,900],[1600,600]]){
-    for(const t of [lockAt,returnStart,returnStart+.37]){
-      const view=vaultView(w,h,t)
-      // Include the full slip, the lens and the small gap that opens as the slip moves back.
-      const [x0,y0]=at(view,631,192),[x1,y1]=at(view,758,261)
-      assert.ok(x0>0&&x1<w&&y0>0&&y1<h,`${w}×${h} crops the blocked request`)
+test('All four corners of the question, replies and findings clear the headline and player controls',()=>{
+  for(const [w,h] of [[320,568],[390,844],[768,1024],[960,540],[1200,900],[1600,600],[1024,990]]){
+    for(const t of [37,...terminal.refusals,43.36,...traceNotes,48.4,49.46]){
+      const view=archiveView(w,h,t),small=w/h<1.12
+      const [x0,y0]=at(view,monitor[0]-137,monitor[1]-101)
+      const [x1,y1]=at(view,monitor[0]+137,monitor[1]+103)
+      assert.ok(x0>(small?.04:.40)*w&&x1<w&&y0>(small?.37:.08)*h&&y1<.9*h,
+        `${w}×${h} crops the incident log at ${t}`)
     }
   }
 })
@@ -165,9 +187,12 @@ test('Each light enters the hoop, follows the brass to one shield and leaves onl
   assert.equal(new Set(routes.map(r=>r.angle)).size,8)
   assert.equal(new Set(routes.map(r=>r.input(0).join(','))).size,8)
   for(const [i,r] of routes.entries()){
-    assert.ok(july.local<r.launch&&r.launch<r.join&&r.join<r.hinge&&r.hinge<r.hit)
-    assert.ok(r.hit<sealed&&sealed<july.weights&&r.send>july.weights+.38&&r.send+1.33<july.letter)
-    if(i)close(r.hit-routes[i-1].hit,beat)
+    assert.ok(july.weights+.38<r.launch&&r.launch<r.join&&r.join<r.hinge&&r.hinge<r.hit)
+    assert.ok(r.hit<sealed&&sealed<r.send&&r.send+1.04<july.letter)
+    if(i){
+      close(r.hit-routes[i-1].hit,beat*.5)
+      close(r.send-routes[i-1].send,beat*.25)
+    }
     same(r.input(1),[-rim,0])
     same(r.track(0),r.input(1))
     same(r.position(r.join),r.track(0))

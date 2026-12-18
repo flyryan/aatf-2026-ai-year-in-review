@@ -4,8 +4,8 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
-const comps=['skyline','crowd','observatory','archive','partners','letter','turbine','passage']
-const sets=['waterfront','stadium','locker','rotunda','rooftops','foundry','highlands']
+const comps=['skyline','crowd','observatory','archive','locker','investigation','terminal','partners','letter','turbine','passage']
+const sets=['waterfront','stadium','console','rotunda','rooftops','foundry','highlands']
 const cels=['passenger','armillary','marquee']
 const masters=[]
 for(const path of ['art/july','public/july'])await mkdir(path,{recursive:true})

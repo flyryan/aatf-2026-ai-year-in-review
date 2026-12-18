@@ -374,7 +374,7 @@ def archive(scored=True):
         x=u.resonance(t,[(85,.66,.19),(146,.76,.12),(278,.57,.062),(851,.26,.022)])
         x+=.61*noise(t,103,2050)*np.exp(-t/.062)
         place(33.46+.105*i,x*fade(t,.007,.26),-30.31-i*.77,.4,.42,.34)
-    # When the vault turns into an armillary, tone takes over from steel.
+    # The final mix replaces this sketch with the beat-synced log and globe in july-foley.py.
     for k,note in enumerate((62,66,69,74,76,78,81,86)):
         for step in (96,112):
             at=(step+k*.5)*beat

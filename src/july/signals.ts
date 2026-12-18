@@ -6,10 +6,8 @@ import score from '../../art/july/armillary.json' with {type:'json'}
 
 // The mixer reads the same notes, hinge times and positions. Measure
 // clockwise and anticlockwise from the feed on the left of the hoop.
-export const {lockAt}=score
-export const requestStart=lockAt-score.requestSeconds
-export const returnStart=lockAt+score.holdSeconds
-export const returnEnd=returnStart+score.returnSeconds
+export const {terminal}=score
+export const traceNotes=terminal.traceNotes.map((_,i)=>(terminal.firstTraceBeat+i)*beat)
 export const centre:Point=[635,157]
 export const rim=98,facet=133
 const west=-TAU/4
@@ -18,10 +16,10 @@ const sockets:Point[]=[[86,244],[84,264],[83,278],[83,293],[81,305],[81,323],[79
 
 export const routes=score.shields.map(({octants},i)=>{
   const arc=octants*TAU/8,angle=west+arc
-  const hit=(score.firstChimeBeat+i)*beat
+  const hit=(score.firstChimeBeat+i*score.chimeSpacingBeats)*beat
   const hinge=hit-score.hingeSeconds,join=hinge-Math.abs(octants)*score.rimSecondsPerOctant
   const launch=join-score.flightSeconds
-  const send=(score.firstDownloadBeat+.5*i)*beat
+  const send=(score.firstDownloadBeat+score.downloadSpacingBeats*i)*beat
   const [x,y]=sockets[i],port:Point=[x-centre[0],y-centre[1]]
   const input=(u:number)=>cubic(port,[-341,y-centre[1]+18],[-239,4+9*i],[-rim,0],u)
   const track=(u:number)=>radial(west+arc*u,rim)

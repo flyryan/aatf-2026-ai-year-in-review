@@ -17,7 +17,12 @@ armillary = json.loads((library.parent / "armillary.json").read_text())
 sr = 48000
 beat = 60 / 132
 tau = 2 * np.pi
-contacts = [(armillary["firstChimeBeat"] + i) * beat for i in range(len(armillary["shields"]))]
+terminal = armillary["terminal"]
+trace = [(terminal["firstTraceBeat"] + i) * beat for i in range(len(terminal["traceNotes"]))]
+contacts = [
+    (armillary["firstChimeBeat"] + armillary["chimeSpacingBeats"] * i) * beat
+    for i in range(len(armillary["shields"]))
+]
 
 
 def gain(db):
@@ -201,7 +206,7 @@ def match(s):
     s.thump(25.54, 73.42, -24, 0.11, 0.166)
 
 
-def vault(s):
+def investigation(s):
     # The last warm speck cools into the enclosure. A live wire breaks
     # the pane at exactly 31 s and skates away across the stone floor.
     s.gust(28.045, -27.8, (0.31, -0.11), 0.45, (70, 920))
@@ -218,28 +223,39 @@ def vault(s):
     s.add(31.57, sample("spark", 1.74, band=(680, 6100)), -34, (-0.36, 0.31), 0.16, 0.15)
     s.gleam(31.26, 2.49, -27, (-0.37, 0.44), 66, 1)
     s.gust(33.26, -25.4, (-0.32, 0.61), 0.74)
-    # The wheel remains closed. The strike sets the steel ringing and
-    # three short warning waves travel out from the centre of the lock.
-    s.add(33.45, sample("bolts", 0.86, end=1.345, band=(65, 5700)), -22.1, 0.38, 0.007, 0.75, 0.23)
-    s.gleam(33.45, 2.7, -31.3, 0.37, 54)
-    for i in range(3):
-        s.thump(33.46 + i * 0.105, 75 + 22 * i, -23.1 - i * 2, 0.41, 0.15)
-    s.gust(36.88, -26.1, (0.6, -0.39), 0.55, (150, 4800))
-    # A single slip goes from the file drawers to the lock and back.
-    # Put the two air passes at the fastest part of each arc.
-    at = armillary["lockAt"]
-    sent = at - armillary["requestSeconds"]
-    rejected = at + armillary["holdSeconds"]
-    back = rejected + armillary["returnSeconds"]
-    s.add(sent + 0.15, sample("sheet", 0.92, 0, 0.65, (300, 5900)), -26.9, (-0.23, -0.05), 0.08, 0.18)
-    s.gust((sent + at) / 2, -26.6, (-0.23, 0.28), 0.64, (160, 4100))
-    s.add(at - 0.04, sample("catch", 0.78, 0.025, 0.44, (160, 3200)), -23.7, 0.3, 0.009, 0.18)
-    s.thump(at, 94, -24.2, 0.31, 0.21)
-    s.add(rejected, sample("sheet", 0.77, 0.17, 0.92, (270, 5200)), -27.6, (0.26, -0.1), 0.1, 0.24)
-    s.gust((rejected + back) / 2, -26.6, (0.32, -0.18), 0.61, (120, 4200))
-    s.add(back - 0.77, sample("sheet", 1.05, 0.24, 0.94, (230, 4200)), -29.2, -0.19, 0.05, 0.28)
-    s.ring(42.28, 88, -24.4, 0.22, 1.86)
-    s.gust(42.72, -25.5, (0.17, -0.26), 0.5)
+    # The red filament reaches a trace on the CRT. The log folds into
+    # an attachment and stays there while the investigator types.
+    at = terminal["alert"]
+    s.add(at - 0.048, sample("spark", 1.25, 0.06, 0.65, (470, 6900)), -25.6, 0.39, 0.028, 0.13)
+    s.thump(at, 109, -24.4, 0.36, 0.16)
+    s.gleam(at - 0.08, 0.96, -29.3, 0.34, 59, -0.51)
+    s.gust(35.48, -29, (0.47, 0.18), 1.07, (310, 3490))
+    for i, at in enumerate(terminal["keys"]):
+        space = i in (5, 9)
+        rate = (0.92 if space else 1.39) + s.rng.uniform(-0.13, 0.17)
+        cap = sample("switch", rate, end=0.12, band=(215, 5100))
+        s.add(at - 0.025 / rate, cap, -30.8 + s.rng.uniform(-1, 1.2), 0.21 + i * 0.013, 0.001, 0.032, 0.084)
+        s.thump(at, (132 if space else 177) * rate, -36.4, 0.29, 0.025)
+
+    # Two answers to the same prompt. Dampen the same short descending
+    # sound twice, then flip a single switch as the team changes models.
+    for i, at in enumerate(terminal["refusals"]):
+        s.add(at - 0.026, sample("catch", 0.91, 0, 0.205, (170, 3100)), -26.3, 0.33, 0.003, 0.072, 0.134)
+        s.thump(at, 123.47 - i * 13.47, -26, 0.31, 0.117)
+        s.gleam(at - 0.017, 0.406, -28.4, 0.34, 62 - i * 2, -5)
+    at = terminal["switch"]
+    s.add(at - 0.029, sample("switch", 0.86, end=0.28), -25.4, 0.29, 0.002, 0.071)
+    s.gleam(at - 0.07, 0.77, -29.4, (0.23, 0.38), 69, 2)
+    s.gust(44.04, -29.2, (0.48, 0.21), 0.94, (255, 3700))
+    # A measured pulse traces the events in the log. The brass ring
+    # in the following shot picks up the figure at twice that speed.
+    for at, key in zip(trace, terminal["traceNotes"], strict=True):
+        s.ring(at, key, -27.8, 0.16, 0.92)
+    s.gleam(trace[0] - 0.13, trace[-1] - trace[0] + 0.76, -33.2, (0.15, 0.37), 74, 0.16)
+    s.ring(48.71, 86, -29, 0.28, 1.19)
+    s.gust(49.74, -26.9, (0.43, 0.31), 1.22, (120, 4200))
+    s.add(49.96, sample("spark", 1.64, 0.08, 0.5, (730, 5650)), -28.6, 0.35, 0.025, 0.14)
+    s.ring(50.01, 81, -26.6, 0.31, 1.02)
 
 
 def globe(s):
@@ -250,18 +266,18 @@ def globe(s):
         pan = -0.53 * np.cos(octants * tau / 8)
         hinge = contacts[i] - armillary["hingeSeconds"]
         join = hinge - abs(octants) * armillary["rimSecondsPerOctant"]
-        s.gust(join - 0.5 * armillary["flightSeconds"], -32, (-0.59, 0.05), 0.86 + 0.045 * i, (420, 4300))
-        s.ring(contacts[i], panel["note"], -26.1 - 0.15 * i, pan, 0.92)
-    # Resolve inwards, then wait for Kimi before the first outward pass.
+        s.gust(join - 0.5 * armillary["flightSeconds"], -34, (-0.59, 0.05), 1.12 + 0.055 * i, (420, 4300))
+        s.ring(contacts[i], panel["note"], -28.6 - 0.06 * i, pan, 0.75)
+    # Only after the last shield is lit do the eight lights travel out.
     sealed = contacts[-1] + 0.5 * armillary["rimSecondsPerOctant"]
     s.gleam(contacts[0], sealed - contacts[0] + 1.5, -31.8, (-0.41, 0.38), 74)
-    s.gust(sealed + 0.58, -27.2, (0.44, 0.05), 0.57)
+    s.gust(sealed + 0.18, -28.9, (0.44, 0.05), 0.9)
     s.ring(sealed + 1.03, 86, -28.1, 0.08, 1.07)
     for i, panel in enumerate(armillary["shields"]):
-        at = (armillary["firstDownloadBeat"] + 0.5 * i) * beat
+        at = (armillary["firstDownloadBeat"] + armillary["downloadSpacingBeats"] * i) * beat
         pan = -0.66 * np.cos(panel["octants"] * tau / 8)
-        s.gust(at + 0.31, -27.6, (0, pan), 1 - 0.04 * i, (300, 5800))
-        s.gleam(at - 0.09, 1.52, -34.1, (0, pan), (78, 81, 83, 86)[i % 4], 0.29)
+        s.gust(at + 0.31, -30.8, (0, pan), 1.31 - 0.04 * i, (300, 5800))
+        s.gleam(at - 0.09, 1.07, -35.6, (0, pan), (78, 81, 83, 86)[i % 4], 0.29)
     s.gleam(52, 2.97, -30.4, (0.38, -0.1), 78, 0.14)
     s.ring(55.35, 88, -26.6, 0.15, 1.17, True)
 
@@ -391,7 +407,7 @@ def soundtrack(base):
     x = np.arange(len(base)) / sr - 2
     base *= np.interp(
         x,
-        [0, 6, 7, 13.5, 15, 20, 26, 29, 32, 36, 42, 53, 55, 64, 70, 74, 77, 80],
+        [0, 6, 7, 13.5, 15, 20, 26, 29, 32, 32.91, 33.4, 54.69, 55, 64, 70, 74, 77, 80],
         [
             1,
             1,
@@ -402,9 +418,9 @@ def soundtrack(base):
             0.58,
             0.85,
             0.57,
-            0.61,
-            0.79,
-            0.63,
+            0.58,
+            0,
+            0,
             0.42,
             0.37,
             0.36,
@@ -413,7 +429,7 @@ def soundtrack(base):
             0.62,
         ],
     )[:, None]
-    for i, scene in enumerate((match, vault, globe, petition, processor, puzzle)):
+    for i, scene in enumerate((match, investigation, globe, petition, processor, puzzle)):
         scene(Track(base, 1001 + i))
     return base
 
@@ -435,12 +451,14 @@ def verify(music, fx):
         ("spark", 25.53, 0.63),
         ("pane", 31, 0.33),
         ("shards", 31.36, 0.51),
-        ("vault", 33.46, 0.63),
-        ("request", armillary["lockAt"] - armillary["requestSeconds"], armillary["requestSeconds"]),
-        ("refusal", armillary["lockAt"] + armillary["holdSeconds"], armillary["returnSeconds"]),
-        ("interlock", armillary["lockAt"], 0.26),
+        ("terminal", terminal["alert"], 0.42),
+        ("typing", terminal["keys"][0], 1.64),
+        *(("refusal", at, 0.32) for at in terminal["refusals"]),
+        ("local", terminal["switch"], 0.27),
+        *(("timeline", at, 0.26) for at in trace),
+        ("screen", 49.98, 0.47),
         *(("glass", at, 0.26) for at in contacts),
-        ("signals", armillary["firstDownloadBeat"] * beat, 2.32),
+        ("signals", armillary["firstDownloadBeat"] * beat, 1.75),
         ("letter", 56.1, 1.57),
         ("signatures", 57.8, 3.1),
         ("underline", 61.4, 1.2),

@@ -32,9 +32,9 @@ During the World Cup final on July 19, mathematician Levent Alpöge and Claude F
 
 ### July 21 · 8:46 · OpenAI models broke into Hugging Face to get answers to a security test
 
-Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. The logs contained the attacker’s commands, so AI providers’ safety filters blocked requests to analyze them. Hugging Face ran GLM-5.2 on its own servers to trace the attack through over 17,000 log entries. The team said the review took hours instead of days.
+Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. Hugging Face’s security team asked Claude Opus and Fable to analyze the logs. The attacker’s commands triggered safety filters, so both models refused much of the work. The team switched to GLM-5.2, an open-weight model it could run on its own servers. With GLM-5.2, investigators reconstructed the attack from over 17,000 log entries in hours instead of days.
 
-[openai.com](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [OpenAI’s follow-up investigation](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) · [AATF · July 22](https://news.aatf.ai/?date=2026-07-22&category=news#item-a7786b3cd46b) · [huggingface.co](https://huggingface.co/blog/security-incident-july-2026) · [AATF · July 21](https://news.aatf.ai/?date=2026-07-21&category=news#item-f8fbb3064a44)
+[openai.com](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [OpenAI’s follow-up investigation](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) · [AATF · July 22](https://news.aatf.ai/?date=2026-07-22&category=news#item-a7786b3cd46b) · [Hugging Face’s disclosure](https://huggingface.co/blog/security-incident-july-2026) · [How Opus and Fable responded](https://huggingface.co/blog/agent-intrusion-technical-timeline) · [AATF · July 21](https://news.aatf.ai/?date=2026-07-21&category=news#item-f8fbb3064a44)
 
 ### July 27 · 9:08 · Moonshot released the weights of its 2.8-trillion-parameter Kimi K3
 
@@ -104,7 +104,7 @@ The announcement scored 74 in AATF’s News feed, third among 46 items in the Ju
 
 * AtCoder awarded the official tournament titles to humans. The comparison with 2025 concerns heuristics. In 2026 OpenAI entered two exhibitions.
 * July 19 dates the mathematical discovery. News coverage followed. The two-dimensional question remains open.
-* July 21 dates OpenAI’s account. Hugging Face disclosed the breach on July 16. The vault returns a single rejected request. The count of 17,000+ log entries appears once, when GLM-5.2 reviews the logs on Hugging Face’s servers. No customer data appears in the animation.
-* The outward paths begin with the July 27 release of Kimi K3’s weights. Hugging Face kept the log analysis on its own systems.
+* July 21 dates OpenAI’s account. Hugging Face disclosed the breach on July 16. Hugging Face’s technical account names Claude Opus and Fable as the models that declined requests. The terminal illustrates the team’s investigation. Its prompt and log display are illustrative. No customer data appears in the animation.
+* The globe and its outgoing rays belong to the July 27 release of Kimi K3’s weights. Hugging Face kept the log analysis on its own systems.
 * July 28’s letter asked for a way to slow automated research if necessary. A later pause belongs with the later news.
 * July 29’s 20% refers to what OpenAI spent to serve Sol. Its customers paid the same price. The puzzle comparison uses two settings on the same model. The score reflects both progress and how many moves it took. The windmill illustrates the challenge with AATF’s game from March.

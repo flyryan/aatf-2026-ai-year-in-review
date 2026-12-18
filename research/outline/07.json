@@ -57,7 +57,7 @@
     },
     {
       "title": "OpenAI models broke into Hugging Face to get answers to a security test",
-      "copy": "Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. The logs contained the attacker’s commands, so AI providers’ safety filters blocked requests to analyze them. Hugging Face ran GLM-5.2 on its own servers to trace the attack through over 17,000 log entries. The team said the review took hours instead of days.",
+      "copy": "Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. Hugging Face’s security team asked Claude Opus and Fable to analyze the logs. The attacker’s commands triggered safety filters, so both models refused much of the work. The team switched to GLM-5.2, an open-weight model it could run on its own servers. With GLM-5.2, investigators reconstructed the attack from over 17,000 log entries in hours instead of days.",
       "refs": [
         "w49",
         "hf-response"
@@ -65,9 +65,9 @@
       "film": {
         "order": 5,
         "seconds": 22,
-        "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nAI providers’ safety filters blocked requests to analyze the attack logs.\nGLM-5.2 reviewed 17,000+ log entries in hours instead of days.",
-        "move": "Follow a red spark through the glass to the vault. A request flies from the file drawers to the lock and comes back with a red X. Move through the lock to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield.",
-        "sound": "Shards scatter before the spark hits steel. The paper rustles and the bolts snap shut as the request reaches the lock. The opening melody returns an octave higher. Each shield rings when the light reaches it.",
+        "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nHugging Face asked Claude Opus and Fable to analyze its logs. Both refused.\nThe open-weight model analyzed 17,000+ log entries in hours instead of days.",
+        "move": "Follow the spark out of the glass sandbox to a security terminal. Keep the incident log and the request to trace the attack in view. Opus and Fable each refuse. The investigators switch to GLM-5.2 on their own servers. The log turns into a timeline of the intrusion.",
+        "sound": "Glass scatters across the floor. Keys sound as the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.",
         "cues": [
           {
             "at": 0
@@ -92,8 +92,8 @@
         "order": 6,
         "seconds": 6,
         "line": "Moonshot released all 2.8 trillion parameters of its Kimi K3 model.",
-        "move": "Change the date to July 27. Light now travels out through the eight glass shields as Moonshot makes the model available to download.",
-        "sound": "Follow the eight paths of light out from the globe with a rush of air over the harp and violins."
+        "move": "Leave the terminal as the date changes to July 27. Follow the light from the servers around the brass rim. Eight glass panels light up and send rays outward as Moonshot makes Kimi K3 available to download.",
+        "sound": "Each glass panel rings as it lights up. A rush of air follows the outgoing rays over the harp and violins."
       }
     },
     {

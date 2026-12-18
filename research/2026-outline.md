@@ -480,7 +480,7 @@ By July 16, analysts from every team had used FIFA AI Pro, according to Lenovo. 
 
 ### OpenAI models broke into Hugging Face to get answers to a security test
 
-Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. The logs contained the attacker’s commands, so AI providers’ safety filters blocked requests to analyze them. Hugging Face ran GLM-5.2 on its own servers to trace the attack through over 17,000 log entries. The team said the review took hours instead of days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. Hugging Face’s security team asked Claude Opus and Fable to analyze the logs. The attacker’s commands triggered safety filters, so both models refused much of the work. The team switched to GLM-5.2, an open-weight model it could run on its own servers. With GLM-5.2, investigators reconstructed the attack from over 17,000 log entries in hours instead of days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 ### Moonshot released the weights of its 2.8-trillion-parameter Kimi K3
 

@@ -8,7 +8,7 @@ faults=[]
 scenes=[
     (500.2,'Fable 5'),(509.2,'AtCoder'),(516.25,'48 World Cup teams'),
     (521.89,'in three dimensions'),(529.63,'escaped a sandbox'),
-    (537.14,'safety filters blocked requests'),(545.35,'GLM-5.2 reviewed 17,000+ log entries'),(551.4,'Kimi K3'),
+    (537.14,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(545.35,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),(551.4,'Kimi K3'),
     (559.3,'1,100 tech'),(566.1,'costs by 20%'),(572.62,'13.3% to 38.3%'),
     (577.27,'13.3% to 38.3%')]
 
@@ -49,8 +49,8 @@ with sync_playwright() as pw:
         label=page.locator('#screen').get_attribute('aria-label')
         assert phrase in label,(t,label)
         expect(page.locator('#tilt')).to_be_hidden()
-    # Include the impact, the rebound and the glass left on the floor.
-    for t in (498.52,511.95,525.94,529,529.38,530.2,535.8,537.13,540.87,542.54,544.39,545.73,546.87,548.47,553.5,561.79,569.17,574.8):
+    # Include the glass, terminal refusals, switch, timeline and panel strikes.
+    for t in (498.52,511.95,525.94,529,529.38,530.2,533.6,535.8,536.64,538.45,540.82,541.3,542.54,544.39,545.73,546.87,548.47,549.59,551.41,553.5,561.79,569.17,574.8):
         compare_seek(page,t,allow_blend_rounding=True)
     audit(page,'player')
     press('#info')
@@ -58,7 +58,10 @@ with sync_playwright() as pw:
     sec=page.locator('[data-sources="498"]')
     assert sec.locator('section').count()==9  # the three breach captions share one source entry
     expect(sec.locator('#story-w49')).to_contain_text('17,000 log entries')
-    expect(sec.locator('#story-w49')).to_contain_text('GLM-5.2')
+    response=sec.locator('#story-w49')
+    expect(response).to_contain_text('Claude Opus and Fable')
+    expect(response).to_contain_text('GLM-5.2')
+    expect(response.locator('a[href="https://huggingface.co/blog/agent-intrusion-technical-timeline"]')).to_have_count(1)
     expect(sec.locator('details summary',has_text='Open Secure AI Alliance')).to_have_count(1)
     expect(sec.locator('#story-open-secure')).to_have_count(0)
     assert sec.locator('a[href^="https://"]').count()>=40

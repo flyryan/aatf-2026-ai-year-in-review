@@ -13,13 +13,13 @@ const windowLight:Point=[841,136]
 const iron='#2e201f'
 export function hallView(w:number,h:number,t:number){
   const small=w/h<1.12
-  const start=shot(w,h,...centre,small?166:202,small?.5:.68,small?.626:.513)
-  const room=stage(w,h,607,198,886,455,.67,.516,.636)
-  const ready=dolly(start,room,...centre,ease(42.13,45.84,t))
-  const globe=stage(w,h,...centre,613,335,.679,.51,.613)
-  const close=dolly(ready,globe,...centre,ease(47.96,52.41,t))
+  const start=shot(w,h,...centre,small?227:312,small?.5:.68,small?.626:.513)
+  const room=stage(w,h,607,198,866,445,.67,.516,.636)
+  const ready=dolly(start,room,...centre,ease(49.94,51.85,t))
+  const globe=stage(w,h,...centre,716,383,.679,.51,.613)
+  const close=dolly(ready,globe,...centre,ease(52.23,54.36,t))
   const street=shot(w,h,...windowLight,small?197:264,small?.5:.648,small?.602:.528)
-  return dolly(close,street,...windowLight,ease(53.39,56.82,t))
+  return dolly(close,street,...windowLight,ease(54.02,56.82,t))
 }
 export const outOfHall=(w:number,h:number,t:number)=>at(hallView(w,h,t),...windowLight)
 
@@ -57,7 +57,7 @@ function channel(c:C,t:number){
     if(!extent)continue
     extent=mix(extent,Math.PI,latch)
     const path=(u:number)=>radial(-TAU/4+sign*u*extent,rim)
-    c.save();c.globalAlpha*=.76-.56*ease(49.4,50.5,t)
+    c.save();c.globalAlpha*=.76-.56*ease(sealed,sealed+1.1,t)
     filament(c,path,0,1,amber,1.71)
     c.restore()
     if(latch>0&&latch<1)flare(c,...path(1),11,amber)
@@ -131,8 +131,8 @@ function prism(c:C,t:number,r:Route){
 // each charged pane, with a little refraction as they leave the glass.
 function distribute(c:C,t:number,r:Route,i:number){
   if(t<=r.send||t>=55.66)return
-  const head=sat((t-r.send)/1.33)
-  c.save();c.globalAlpha*=1-ease(53.45,55.66,t)
+  const head=sat((t-r.send)/1.04)
+  c.save();c.globalAlpha*=1-ease(54.75,55.66,t)
   filament(c,r.output,0,head,mint,1.14)
   filament(c,r.output,Math.max(0,head-.14),head,'#ffffe5',1.78,12)
   flare(c,...r.output(head),16,mint)
@@ -151,7 +151,7 @@ function distribute(c:C,t:number,r:Route,i:number){
 function illuminate(c:C,t:number){
   c.save()
   const charge=routes.reduce((v,r)=>v+ease(r.hit,r.hit+.33,t),0)/routes.length
-  const wave=ease(sealed,sealed+1.17,t)
+  const wave=ease(sealed,sealed+.66,t)
   c.save();c.globalAlpha*=.57*(1-charge)
   oval(c,0,0,62.5,62.5,'#08182d')
   c.restore()
@@ -171,36 +171,44 @@ function illuminate(c:C,t:number){
     oval(c,0,0,radius,radius,'#0000',0,12,'#9efff532')
     c.restore()
   }
-  const sheen=pulse(t,sealed+1.03,.47)
+  const sheen=pulse(t,sealed+.58,.34)
   flare(c,0,0,35,amber,sheen)
   c.globalAlpha*=charge*.29+sheen*.32
   spot(c,0,0,96,96,'#d3ffee','#43eeffa8','#45ebcb00')
   c.restore()
 }
 
-// Both the foot and brass rim are clipped out of the same original.
-// Pin the full-resolution decode so zooming in and seeking back never
-// changes the level of detail Chromium selects for the two pieces.
-let brass:HTMLCanvasElement|undefined
+// Clip in the original painting's coordinates once. Clipping a rescaled
+// image on every frame made WebKit shade the brass differently on a seek.
+type Casting={foot:(c:C)=>void,ring:(c:C)=>void}
+let brass:Casting|undefined
 export function prepareBrass(plate:HTMLImageElement){
-  if(!brass){
-    const face=sheet(plate.naturalWidth,plate.naturalHeight)
-    face.drawImage(source(plate),0,0)
-    brass=face.canvas
+  if(brass)return brass
+  const sx=plate.naturalWidth/(615*.456),sy=plate.naturalHeight/(820*.456)
+  const x0=plate.naturalWidth/2,y0=292*.456*sy
+  function part(mask:Path2D,r:number,top:number,bottom:number){
+    const x=Math.floor(x0-r*sx)-1,y=Math.floor(y0+top*sy)-1
+    const w=Math.ceil(x0+r*sx)-x+1,h=Math.ceil(y0+bottom*sy)-y+1
+    const p=sheet(w,h)
+    p.setTransform(sx,0,0,sy,x0-x,y0-y)
+    p.clip(mask,'evenodd')
+    p.resetTransform()
+    p.drawImage(source(plate),-x,-y)
+    return (c:C)=>c.drawImage(p.canvas,(x-x0)/sx,(y-y0)/sy,w/sx,h/sy)
   }
+  const hoop=new Path2D()
+  hoop.arc(0,0,114,0,TAU)
+  hoop.arc(0,0,85,0,TAU,true)
+  const shoe=new Path2D('M-132 96H132V241H-132Z')
+  brass={foot:part(shoe,132,96,241),ring:part(hoop,114,-114,114)}
   return brass
 }
 export function releaseBrass(){brass=undefined}
 function instrument(c:C,t:number,plate:HTMLImageElement){
   const casting=prepareBrass(plate)
-  const k=.456
   c.save();c.translate(...centre)
   spot(c,-12,224,142,23,'#0d0912e2','#130f1c99','#10091200')
-  c.save()
-  const shoe=new Path2D('M-132 96H132V241H-132Z')
-  c.clip(shoe)
-  c.drawImage(casting,-307.5*k,-292*k,615*k,820*k)
-  c.restore()
+  casting.foot(c)
   c.save();c.globalAlpha*=.23+.77*ease(routes[0].hit,sealed,t)
   spot(c,0,0,183,185,'#a1ffe28f','#80fde857','#ffd27600')
   c.restore()
@@ -210,13 +218,7 @@ function instrument(c:C,t:number,plate:HTMLImageElement){
   c.restore()
   illuminate(c,t)
   for(let i=0;i<2;i++)meridian(c,t,i,true)
-  // Clip to the annulus and pedestal to exclude stray transparency at
-  // the edge of the cel. Keep the full detail of the engraved brass.
-  const hoop=new Path2D()
-  hoop.arc(0,0,114,0,TAU);hoop.arc(0,0,85,0,TAU,true)
-  c.save();c.clip(hoop,'evenodd')
-  c.drawImage(casting,-307.5*k,-292*k,615*k,820*k)
-  c.restore()
+  casting.ring(c)
   channel(c,t)
   for(const r of routes)prism(c,t,r)
   for(const r of routes)receive(c,t,r)
@@ -224,11 +226,11 @@ function instrument(c:C,t:number,plate:HTMLImageElement){
   c.restore()
 }
 export function hall(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
-  const q=low?(t<50?48.56:53.2):t
+  const q=low?54.4:t
   const f=hallView(w,h,q)
   c.save();lens(c,f)
   panorama(c,a.rotunda,f,'#0a1a29','#192022')
-  c.save();c.globalAlpha*=.34*(1-ease(43.5,sealed,q))
+  c.save();c.globalAlpha*=.34*(1-ease(50.48,sealed,q))
   c.fillStyle='#041831';c.fillRect(f.left,f.top,f.width,f.width*h/w)
   c.restore()
   instrument(c,q,a.armillary)
