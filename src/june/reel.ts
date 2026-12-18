@@ -102,6 +102,7 @@ export class June{
   prepare(){this.previous.prepare();prepareChip(this.a.chip)}
   prepareNext(time:number){this.warm(time-june.start)}
   get playset(){return this.previous.playset}
+  get railcar(){return this.a}
   private draw(c:C,w:number,h:number,t:number,low:boolean,i:number){
     c.save()
     c.fillStyle='#081929';c.fillRect(0,0,w,h)
