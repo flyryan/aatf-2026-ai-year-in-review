@@ -89,7 +89,7 @@ export function signalView(w:number,h:number,t:number){
   const full=shot(w,h,630,252,width,small?.5:1-370/width,small?.648:.566)
   // The same two traces start full screen. Move back until the whole
   // instrument and keyboard are visible before the first keystroke.
-  const monitor=shot(w,h,397,176,Math.min(178,79*a),.5,.5)
+  const monitor=shot(w,h,397,207,Math.min(178,84*a),.5,.5)
   const f=dolly(monitor,full,399,194,ease(112.898,114.998,t))
   return {k:w/f.width,left:f.left,top:f.top,bottom:f.top+f.width/a}
 }

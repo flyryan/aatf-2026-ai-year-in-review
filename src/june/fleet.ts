@@ -173,7 +173,11 @@ export function fleetFrame(w:number,h:number,t:number){
   const glide=ease(68.55,70.64,t)
   f.top-=f.width*(1-glide)*.049
   f.left+=f.width*.022*(1-glide)
-  return f
+  // Follow the nearest green indicator into the glass globe. The lamp
+  // and the arms stay bolted to the same workbench throughout the move.
+  const last=stations[7],pin=bench([last.center+17,last.at-88,8])
+  const dest=shot(w,h,pin.x,pin.y,f.width*.396,small?.5:.694,small?.613:.474)
+  return dolly(f,dest,pin.x,pin.y,ease(77.92,79.29,t))
 }
 export function fleet(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   if(low)t=t<events.pull?71.14:78.22

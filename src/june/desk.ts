@@ -1,17 +1,29 @@
-import {type C,ease,oval,paint,pulse,spot,tint} from '../overture/paint.ts'
+import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
 import {head} from '../overture/face.ts'
 import {chest,collar} from '../overture/arms.ts'
 import {blink} from '../february/desk.ts'
 import {studyRoom} from '../may/study.ts'
-import {workflows} from '../may/workflows.ts'
 import {lens} from '../march/camera.ts'
-import {dust,passingPier} from './camera.ts'
+import {dust} from './camera.ts'
 import {slope,scale,trackY,nose,exit,deskCamera} from './framing.ts'
 import {type JuneArt} from './art.ts'
 import {bevel,consist,rail,signal} from './train.ts'
 import {cues,departDistance} from './timing.ts'
 
 const edge='M341 357L1340 522V-265H341Z'
+
+// Both paws use the same filtered plate. Chromium can otherwise switch
+// the WebP decode size between the two scales on the first frame.
+let paws:HTMLCanvasElement|undefined
+function cheek(image:HTMLImageElement){
+  if(!paws){
+    const ctx=sheet(540,720)
+    ctx.imageSmoothingQuality='high'
+    ctx.drawImage(image,0,0,540,720)
+    paws=ctx.canvas
+  }
+  return paws
+}
 
 // The paws stay planted on the desktop as his chin follows the engine.
 // Reuse the eyelines, pupils, mouth and collar rig from the opening.
@@ -69,11 +81,11 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
     // The far elbow connects behind the cheek. Its fingers cup the
     // lower edge of the muzzle while the chin stays free to turn.
     c.save();c.translate(651,418);c.scale(-.767,.767);c.rotate(.065+.012*breath)
-    c.drawImage(a.cheek,-111,-215,177,236)
+    c.drawImage(cheek(a.cheek),-111,-215,177,236)
     c.restore()
     spot(c,872,449,72,16,'#261208b8','#1c0e0800')
     c.save();c.translate(869,446);c.rotate(.027-.056*watch+.012*breath)
-    c.drawImage(a.cheek,-111,-215,177,236)
+    c.drawImage(cheek(a.cheek),-111,-215,177,236)
     c.restore()
   }
 }
@@ -158,6 +170,7 @@ function trestle(c:C,left:number){
 
 export function railway(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   const f=deskCamera(w,h,t)
+  if(!low&&t<1.61)f.left-=f.width*.308*(1-ease(-.85,1.61,t))
   const front=nose(t),travel=departDistance(t)
   c.save();lens(c,f)
   studyRoom(c,a.study,f)
@@ -176,19 +189,4 @@ export function railway(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   platform(c,a,true)
   dust(c,f,t,37)
   c.restore()
-}
-
-export function arrival(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
-  // Traverse the sill once. The books keep their position in the room
-  // until the last frame in which the reader can see them.
-  const k=low?1:ease(.02,1.65,t)
-  passingPier(c,w,h,(t-.11)/1.35,()=>{
-    c.save();c.translate(w*.122*k,0)
-    workflows(c,w,h,13+t,low,a)
-    c.restore()
-  },()=>{
-    c.save();c.translate(-w*.136*(1-k),0)
-    railway(c,w,h,t,low,a)
-    c.restore()
-  },1)
 }

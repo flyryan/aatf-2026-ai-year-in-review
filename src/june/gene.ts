@@ -126,6 +126,7 @@ export function chart(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   const move=ease(57.35,61.32,t),check=ease(63.61,65.91,t),sink=ease(66.53,68.61,t)
   const k=1.161-.087*move-.033*check+.012*sink
   const f=wide(w,h,690,276+27*sink,1088*k,686*k,.699,.524)
+  if(!low)f.top+=f.width*h/w*.337*ease(66.81,68.92,t)
   c.save();lens(c,f)
   worktop(c,a.walnut,f)
   c.fillStyle='#03162457';c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)

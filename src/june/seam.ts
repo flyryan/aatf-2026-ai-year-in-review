@@ -1,8 +1,9 @@
 import {type C,TAU,ease,mix,oval,paint,spot,tint,type,windowed} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {lens} from '../march/camera.ts'
+import {dolly,lens,shot} from '../march/camera.ts'
+import {globeFrame} from './globe.ts'
 import {surround,wide} from './camera.ts'
-import {cues,stitchAt} from './timing.ts'
+import {cues,stitchAt,windowOffset} from './timing.ts'
 import type {JuneArt} from './art.ts'
 
 const steel=['#292723','#7d7567','#eee8d7','#ada28e','#4b4a49','#292a2c']
@@ -175,13 +176,22 @@ function presser(c:C,t:number,s:ReturnType<typeof sewingAt>){
   c.restore()
 }
 
+// From the same camera position, the handwheel occupies the space
+// just vacated by the globe's graduated ring. Follow the rim back to
+// the needle and come to rest before the pedal goes down.
+export function handwheelFrame(w:number,h:number,t:number){
+  const f=globeFrame(w,h,t+windowOffset)
+  return shot(w,h,795,230,f.width*109/213,(694-f.left)/f.width,(274-f.top)*w/(f.width*h))
+}
+
 export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   if(low)t=t<73.06?71.93:74.94
   const s=sewingAt(t)
   const rec=ease(72.52,73.19,t)
   const closer=ease(68.2,75.67,t)-.28*ease(76,79.2,t)
   const k=1-.264*closer
-  const f=wide(w,h,451-81*closer,392+57*closer,1560*k,1073*k,.693,.522)
+  const end=wide(w,h,451-81*closer,392+57*closer,1560*k,1073*k,.693,.522)
+  const f=low||t>=69.71?end:dolly(handwheelFrame(w,h,t),end,795,230,ease(67.97,69.71,t))
   // Track right past the stationary machine as the window enters.
   if(!low)f.left+=.27*f.width*ease(78.82,80.58,t)
   c.save();lens(c,f)

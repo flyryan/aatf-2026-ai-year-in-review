@@ -1,6 +1,6 @@
 import {type C,type Point,ease,oval,paint,pulse,sheet,spot,tint,windowed,TAU} from '../overture/paint.ts'
 import {mod,rand} from '../stage/math.ts'
-import land from './land.json'
+import land from './land.json' with {type:'json'}
 
 // Natural Earth 1:110m land polygons, public domain. The source rings
 // in land.json store each longitude and latitude in hundredths of a

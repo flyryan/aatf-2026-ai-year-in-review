@@ -3,7 +3,7 @@ import {type Frame,lens} from '../march/camera.ts'
 import {rand} from '../stage/math.ts'
 import {bottom,passingPier,surround,dust} from './camera.ts'
 import {type JuneArt} from './art.ts'
-import {arrival} from './desk.ts'
+import {railway} from './desk.ts'
 import {platformCamera,engineView,horizon,stopY,stopNose,postX,postY,postScale,lantern,exit,scale} from './framing.ts'
 import {board} from './board.ts'
 import {consist,rail,signal} from './train.ts'
@@ -128,13 +128,13 @@ function river(c:C,w:number,h:number,t:number,a:JuneArt){
 
 export function station(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   if(low){
-    if(t<11)arrival(c,w,h,t<3.6?2.39:5.02,true,a)
+    if(t<11)railway(c,w,h,t<3.6?2.39:5.02,true,a)
     else if(t<24)concourse(c,w,h,t<17.65?14.62:19.16,a)
     else river(c,w,h,t<25.54?25.34:30.05,a)
     return
   }
   if(t<9){
-    passingPier(c,w,h,(t-6.75)/1.62,()=>arrival(c,w,h,t,false,a),()=>concourse(c,w,h,t,a))
+    passingPier(c,w,h,(t-6.75)/1.62,()=>railway(c,w,h,t,false,a),()=>concourse(c,w,h,t,a))
     return
   }
   passingPier(c,w,h,(t-22.42)/1.82,()=>concourse(c,w,h,t,a),()=>river(c,w,h,t,a))
