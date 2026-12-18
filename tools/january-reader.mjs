@@ -5,6 +5,7 @@ const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
   w37:'Anthropic’s filing announcement',copilot:'GitHub’s billing guide',m52:'MiniMax’s model release',s28:'NVIDIA’s Cosmos 3 paper',
   leiden:'International Mathematical Union statement',m53:'Microsoft AI’s test','federal-preview':'White House executive order',
+  'training-jobs':'Anthropic’s incident report',enpire:'ENPIRE’s pin test',brain2qwerty:'Meta’s decoding results',
   b5:'Amazon’s warehouse test','claude-lines':'Anthropic’s production data',m54:'NVIDIA’s model report',
   w38:'AirTrunk’s expansion plan','google-spacex':'SpaceX filing with the SEC',m48:'Apple’s Siri preview',w39:'OpenAI’s filing announcement',
   m49:'Anthropic’s June 9 release',diffusiongemma:'Google’s DiffusionGemma release',ace:'Sony’s match results',maxproof:'MiniMax’s report',
@@ -66,6 +67,10 @@ const primary={
   m18:'Nano Banana 2 release',w16:'OpenAI’s funding announcement',government:'OpenAI’s Pentagon agreement'
 }
 const extras={
+  brain2qwerty:'Skunky types an example sentence we wrote for the film. Each light represents one percentage point of the average score.',
+  enpire:'The clocks measure the time it took to learn the task. The robotic arms demonstrate what they learned.',
+  w42:'Each glass tile stands for a patch that a maintainer accepted. Some changes added tests or improved existing code.',
+  w43:'The miniature city illustrates the chip’s circuitry. OpenAI’s hardware lead, Richard Ho, later described how the engineers used Codex.',
   'gtig-may':'A zero-day exploit takes advantage of a flaw before a software fix is available. Both reports on the printer appeared on May 11.',
   'cooling-tower':'Each switch stands for a trial. The lights going out illustrate the risk. The UK lab tested whether the model could disrupt a simulated industrial process. No real plant lost power.',
   'antigravity-os':'One high-level prompt set off 15,314 model calls. Google says its engineers gave the system no further guidance. The windmill on Skunky’s monitor is AATF’s illustration of the computer starting up.',

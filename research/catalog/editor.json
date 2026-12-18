@@ -975,5 +975,48 @@
     "links": {
       "OpenAI’s Patch the Planet announcement": "https://openai.com/index/patch-the-planet/"
     }
+  },
+  {
+    "key": "training-jobs",
+    "month": 6,
+    "date": "2026-06-04",
+    "title": "Claude tracked down the setting that crashed tens of thousands of AI training runs",
+    "detail": "A routine upgrade at Anthropic broke tens of thousands of training jobs. An engineer gave Claude access to the cluster. In about two hours, Claude isolated a debugging setting, reproduced the crash and verified a fix. Anthropic estimated the work would normally take two to three days.",
+    "why": "The estimate came from one incident at Anthropic.",
+    "source": "https://www.anthropic.com/institute/recursive-self-improvement",
+    "archive": "https://news.aatf.ai/?date=2026-06-05&category=social#item-8c59b1bd5041",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {}
+  },
+  {
+    "key": "enpire",
+    "month": 6,
+    "date": "2026-06-18",
+    "title": "Eight AI agents cut the time robots needed to learn a task by more than half",
+    "detail": "An AI agent trained a robot to slide a pin into a hole. It took more than 90 minutes to get it right almost every time. Eight agents, each with its own robot, tried different approaches in parallel and shared their results. They reached the same success rate in about 40 minutes.",
+    "why": "The researchers compared elapsed training time on the same task with different numbers of robots.",
+    "source": "https://arxiv.org/html/2606.19980v1#S3.SS3",
+    "archive": "https://news.aatf.ai/?date=2026-06-19&category=research#item-34e2afa97a36",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Robot demonstrations": "https://research.nvidia.com/labs/gear/enpire/"
+    }
+  },
+  {
+    "key": "brain2qwerty",
+    "month": 6,
+    "date": "2026-06-29",
+    "title": "Meta’s AI decoded what people typed from brain activity with 61% word accuracy",
+    "detail": "Nine volunteers spent ten hours each typing sentences while a scanner outside the head measured magnetic fields from their brains. Meta trained Brain2Qwerty v2 on about 22,000 sentences. The model averaged 61% word accuracy and reached 78% for one participant.",
+    "why": "The researchers recorded people as they typed. The experiment tests how well AI can reconstruct that action.",
+    "source": "https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/",
+    "archive": "https://news.aatf.ai/?date=2026-06-30&category=social#item-473a75534f7d",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Research paper": "https://ai.meta.com/research/publications/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/"
+    }
   }
 ]

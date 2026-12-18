@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 65 stories across twelve months. The reading edition has 139 stories and 158 source-linked entries in the main text. Another 160 appear in the monthly reading lists. December remains open.
+The film follows 69 stories across twelve months. The reading edition has 142 stories and 161 source-linked entries in the main text. Another 160 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -17,7 +17,7 @@ The film follows 65 stories across twelve months. The reading edition has 139 st
 | [March](#march) | Karpathy’s autoresearch could run about 100 training experiments overnight | Smart glasses could guide someone through making tea. Claude could operate a Mac from a request sent by phone. On a new test of unfamiliar games, the leading model scored 0.51%. |
 | [April](#april) | Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing | Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model. |
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
-| [June](#june) | Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners | Three days later, Anthropic suspended both models worldwide. Sony disclosed two wins over an Olympic medalist. Doctors at Boston Children’s Hospital used AI to revisit unsolved cases. |
+| [June](#june) | Claude tracked down the setting that crashed tens of thousands of AI training runs | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
 | [July](#july) | Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years | OpenAI nearly tripled GPT-5.6 Sol’s score on the same games by changing what the software remembered. Moonshot released the weights for its 2.8-trillion-parameter Kimi K3. |
 | [August](#august) | DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts | Claude raised the proven share of zeta zeros on Riemann’s line to at least 67.2%. Pixel 11 translated American Sign Language into written English. NVIDIA’s AVO finished all 183 public ARC-AGI-3 levels. |
 | [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
@@ -371,6 +371,10 @@ Waymo planned to invite selected riders in San Francisco, Los Angeles and Phoeni
 
 ## June
 
+### Claude tracked down the setting that crashed tens of thousands of AI training runs
+
+A routine upgrade at Anthropic broke tens of thousands of training jobs. An engineer gave Claude access to the cluster. In about two hours, Claude isolated a debugging setting, reproduced the crash and verified a fix. Anthropic estimated the work would normally take two to three days. [Jun 4 · Anthropic](https://www.anthropic.com/institute/recursive-self-improvement)
+
 ### Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners
 
 Fable 5 and Mythos 5 shared the same underlying model. Anthropic gave Fable 5 stricter safeguards for general use. A small group of Project Glasswing partners got Mythos 5 for defensive work, an upgrade from April’s Mythos Preview. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
@@ -395,17 +399,21 @@ Yield measures how much of the desired product a reaction makes compared with th
 
 Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. In one child’s case, o3 Deep Research suggested a piece of chromosome 22 was missing. Follow-up testing confirmed it. Across the study, doctors made 18 diagnoses after reviewing the model’s suggestions and checking the evidence. [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
 
-### Five Eyes agencies warned that AI could change cyber risks within months
+### Eight AI agents cut the time robots needed to learn a task by more than half
 
-The agencies urged business leaders to review their defenses. The same day, OpenAI announced Patch the Planet. In its first week, Trail of Bits engineers helped maintainers on 19 open-source projects. The maintainers merged 37 patches, including fixes and new tests. [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
+An AI agent trained a robot to slide a pin into a hole. It took more than 90 minutes to get it right almost every time. Eight agents, each with its own robot, tried different approaches in parallel and shared their results. They reached the same success rate in about 40 minutes. [Jun 18 · arXiv](https://arxiv.org/html/2606.19980v1#S3.SS3)
+
+### Five Eyes warned of faster attacks as open-source teams merged 37 AI-assisted patches
+
+Five national cybersecurity agencies warned that within months AI could change how quickly attackers and defenders act. On the same day, OpenAI announced Patch the Planet. In its first week, Trail of Bits engineers used AI to help maintainers on 19 open-source projects. Maintainers merged 37 patches. [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
 
 ### Indian factories asked garment workers to film their hands for robot training
 
 A garment worker told The Guardian that supervisors asked everyone on her line to wear a camera on their forehead. It recorded her hands guiding fabric and lining up seams. The newspaper traced demand for footage like hers to companies training robots. Workers at six Indian factories got no extra pay for the recordings. [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)
 
-### OpenAI’s first custom AI chip ran a Codex model in the lab
+### Codex helped design the first OpenAI chip to run a Codex model
 
-OpenAI and Broadcom reported that Jalapeño could run GPT-5.3-Codex-Spark. They designed the chip to run trained models and planned to start deploying it by the end of 2026. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
+OpenAI’s engineers used Codex as they designed Jalapeño, their first custom AI chip, with Broadcom. On June 24, the companies reported that early samples had run GPT-5.3-Codex-Spark in the lab. They planned to start deploying the chip by the end of the year. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
 
 ### IBM packed nearly 100 billion transistors onto a test chip the size of a fingernail
 
@@ -414,6 +422,10 @@ IBM’s experimental chip held nearly twice as many transistors in the same area
 ### OpenAI limited its GPT-5.6 preview at the US government’s request
 
 OpenAI briefed the US government on GPT-5.6 before launch. Only a small group of partners could try Sol, Terra and Luna in June. OpenAI said it expected to open access more widely within weeks. [Jun 26 · OpenAI](https://openai.com/index/previewing-gpt-5-6-sol/)
+
+### Meta’s AI decoded what people typed from brain activity with 61% word accuracy
+
+Nine volunteers spent ten hours each typing sentences while a scanner outside the head measured magnetic fields from their brains. Meta trained Brain2Qwerty v2 on about 22,000 sentences. The model averaged 61% word accuracy and reached 78% for one participant. [Jun 29 · Meta](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/)
 
 ### Firms with high AI spending per employee had 10.2% more staff than similar later adopters
 

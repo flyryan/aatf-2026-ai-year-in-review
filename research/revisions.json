@@ -756,8 +756,12 @@
     "detail": "Ramp and Revelio Labs matched AI purchases with employment records for 21,559 US firms. The 10.2% gap covered the first two years after adoption. Some companies were already growing faster before they bought AI tools, so the study couldn’t establish how much growth AI caused."
   },
   "w43": {
-    "title": "OpenAI’s first custom AI chip ran a Codex model in the lab",
-    "detail": "OpenAI and Broadcom tested Jalapeño on GPT-5.3-Codex-Spark. They designed the chip to run trained models and targeted the first deployment by the end of 2026."
+    "title": "Codex helped design the first OpenAI chip to run a Codex model",
+    "detail": "OpenAI’s engineers used Codex as they designed Jalapeño, their first custom AI chip, with Broadcom. On June 24, the companies reported that early samples had run GPT-5.3-Codex-Spark in the lab. They planned to start deploying the chip by the end of the year.",
+    "links": {
+      "Richard Ho on the design process": "https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic",
+      "OpenAI’s later engineering account": "https://openai.com/index/advancing-chip-design-with-our-models/"
+    }
   },
   "m65": {
     "title": "Gemini Robotics 2 controlled three different robot configurations with the same trained weights"

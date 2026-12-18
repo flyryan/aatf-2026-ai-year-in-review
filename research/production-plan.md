@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **12:56**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through May](../AATF-2026-May.html).
+The timed script runs **13:28**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through June](../AATF-2026-June.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -129,17 +129,17 @@ Keep Google’s threat report separate from the UK lab simulation. Skunky’s wi
 
 [Read the May outline](2026-outline.md#may)
 
-### 06:14–07:46 · June · Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners
+### 06:14–08:18 · June · Claude tracked down the setting that crashed tens of thousands of AI training runs
 
 > Anthropic released Fable 5 and Mythos 5 on June 9. Three days later, US export controls prompted the company to suspend both worldwide.
 
-Skunky watches a miniature train pull away. The signal turns red three days later. In the factory, the music stops and the needle keeps working. The next day, a chip fills Skunky’s magnifying glass.
+One switch relights a bank of lamps. Skunky watches the train depart. Three days later it stops. One robot becomes eight. A globe picks up 37 glass tiles. In the factory, the music stops and the needle keeps working. Past a rainy window, a chip lights up and a scanner picks up the rhythm of Skunky’s typing.
 
-Keep the train and scoreboard in the same station. Distinguish the April matches from Sony’s June report and the First Proof results from the June 16 preprint. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+Bring back the station tune after the factory. Match the bright chip traces to the readout from the scanner. Show the keyboard so the audience can see what the volunteers were doing. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
 [Read the June outline](2026-outline.md#june)
 
-### 07:46–08:27 · July · Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
+### 08:18–08:59 · July · Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
 
 > Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.
 
@@ -149,7 +149,7 @@ Give the ARC comparison its own scale. The March launch number was a different t
 
 [Read the July outline](2026-outline.md#july)
 
-### 08:27–09:07 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+### 08:59–09:39 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
 
 > DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.
 
@@ -159,7 +159,7 @@ Keep the forecast cone visible. On the zeta diagram, use a proportion label and 
 
 [Read the August outline](2026-outline.md#august)
 
-### 09:07–10:00 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### 09:39–10:32 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
 
 > OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
 
@@ -169,7 +169,7 @@ Distinguish the equations from a glass of real water. Keep the smooth force in v
 
 [Read the September outline](2026-outline.md#september)
 
-### 10:00–10:41 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 10:32–11:13 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
@@ -179,7 +179,7 @@ Keep the three withdrawn papers separate from the work on the Riemann hypothesis
 
 [Read the October outline](2026-outline.md#october)
 
-### 10:41–11:41 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 11:13–12:13 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -189,7 +189,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 11:41–12:28 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 12:13–13:00 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 

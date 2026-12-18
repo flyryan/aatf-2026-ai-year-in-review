@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 158,
-    "selected": 318,
-    "stories": 390,
+    "inCopy": 161,
+    "selected": 321,
+    "stories": 393,
     "prior": 99,
-    "words": 7195,
-    "scenes": 139,
-    "daily": 380,
-    "links": 387,
-    "firsthand": 372,
-    "sources": 472,
-    "guidedScenes": 65,
-    "guidedSeconds": 776,
+    "words": 7399,
+    "scenes": 142,
+    "daily": 383,
+    "links": 390,
+    "firsthand": 375,
+    "sources": 478,
+    "guidedScenes": 69,
+    "guidedSeconds": 808,
     "through": "2026-12-15"
   },
   "records": [
@@ -3411,6 +3411,25 @@
       "place": "More dates"
     },
     {
+      "id": "training-jobs",
+      "date": "2026-06-04",
+      "month": 6,
+      "topic": "Agents & software",
+      "title": "Claude tracked down the setting that crashed tens of thousands of AI training runs",
+      "detail": "A routine upgrade at Anthropic broke tens of thousands of training jobs. An engineer gave Claude access to the cluster. In about two hours, Claude isolated a debugging setting, reproduced the crash and verified a fix. Anthropic estimated the work would normally take two to three days.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/institute/recursive-self-improvement"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-06-05&category=social#item-8c59b1bd5041"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "m54",
       "date": "2026-06-04",
       "month": 6,
@@ -3763,6 +3782,29 @@
       "place": "Chapter"
     },
     {
+      "id": "enpire",
+      "date": "2026-06-18",
+      "month": 6,
+      "topic": "Robots & transport",
+      "title": "Eight AI agents cut the time robots needed to learn a task by more than half",
+      "detail": "An AI agent trained a robot to slide a pin into a hole. It took more than 90 minutes to get it right almost every time. Eight agents, each with its own robot, tried different approaches in parallel and shared their results. They reached the same success rate in about 40 minutes.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://arxiv.org/html/2606.19980v1#S3.SS3"
+        },
+        {
+          "label": "Robot demonstrations",
+          "url": "https://research.nvidia.com/labs/gear/enpire/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-06-19&category=research#item-34e2afa97a36"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "rare-case",
       "date": "2026-06-18",
       "month": 6,
@@ -3866,6 +3908,33 @@
       "place": "More dates"
     },
     {
+      "id": "w43",
+      "date": "2026-06-24",
+      "month": 6,
+      "topic": "Chips & power",
+      "title": "Codex helped design the first OpenAI chip to run a Codex model",
+      "detail": "OpenAI’s engineers used Codex as they designed Jalapeño, their first custom AI chip, with Broadcom. On June 24, the companies reported that early samples had run GPT-5.3-Codex-Spark in the lab. They planned to start deploying the chip by the end of the year.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/"
+        },
+        {
+          "label": "Richard Ho on the design process",
+          "url": "https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic"
+        },
+        {
+          "label": "OpenAI’s later engineering account",
+          "url": "https://openai.com/index/advancing-chip-design-with-our-models/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-06-25&category=news#item-c63196dfb68f"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "b7",
       "date": "2026-06-24",
       "month": 6,
@@ -3881,25 +3950,6 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-06-25&category=news#item-abf855fe03dd"
-      ],
-      "place": "Chapter"
-    },
-    {
-      "id": "w43",
-      "date": "2026-06-24",
-      "month": 6,
-      "topic": "Chips & power",
-      "title": "OpenAI’s first custom AI chip ran a Codex model in the lab",
-      "detail": "OpenAI and Broadcom tested Jalapeño on GPT-5.3-Codex-Spark. They designed the chip to run trained models and targeted the first deployment by the end of 2026.",
-      "evidence": "Firsthand",
-      "sources": [
-        {
-          "label": "Source",
-          "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/"
-        }
-      ],
-      "archive": [
-        "https://news.aatf.ai/?date=2026-06-25&category=news#item-c63196dfb68f"
       ],
       "place": "Chapter"
     },
@@ -3938,6 +3988,29 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-06-27&category=news#item-fa05db199c5c"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "brain2qwerty",
+      "date": "2026-06-29",
+      "month": 6,
+      "topic": "Science & climate",
+      "title": "Meta’s AI decoded what people typed from brain activity with 61% word accuracy",
+      "detail": "Nine volunteers spent ten hours each typing sentences while a scanner outside the head measured magnetic fields from their brains. Meta trained Brain2Qwerty v2 on about 22,000 sentences. The model averaged 61% word accuracy and reached 78% for one participant.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/"
+        },
+        {
+          "label": "Research paper",
+          "url": "https://ai.meta.com/research/publications/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-06-30&category=social#item-473a75534f7d"
       ],
       "place": "Chapter"
     },
