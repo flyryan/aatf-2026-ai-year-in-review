@@ -34,6 +34,31 @@ def open_player(p,url):
     assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not faults,faults
 
+def check_scarf(p):
+    # Skunky's white chin should meet the red bandana across a broad arc.
+    # A detached head leaves dark space here even if the whole rig moves.
+    span=p.locator('#screen').evaluate("""canvas=>{
+      const {width:w,height:h}=canvas,u=Math.min(w,h)
+      const copy=document.createElement('canvas')
+      copy.width=w;copy.height=h
+      const c=copy.getContext('2d',{willReadFrequently:true})
+      c.drawImage(canvas,0,0)
+      const data=c.getImageData(0,0,w,h).data
+      let arc=0,best=0
+      for(let x=Math.floor(w*.5);x<w;x++){
+        let white=-h,contact=false
+        for(let y=Math.floor(.21*h);y<.77*h;y++){
+          const i=4*(y*w+x),r=data[i],g=data[i+1],b=data[i+2]
+          if(r>120 && g>110 && b>100 && r-b<45)white=y
+          if(r>89 && r>g*2 && r>b*1.6 && y-white<.017*u){contact=true;break}
+        }
+        arc=contact?arc+1:0
+        best=Math.max(best,arc)
+      }
+      return best/u
+    }""")
+    assert span>.09,('gap between chin and scarf',read(p),span)
+
 
 with sync_playwright() as pw:
     b=pw.webkit.launch() if phone else pw.chromium.launch(channel='chrome')
@@ -55,6 +80,9 @@ with sync_playwright() as pw:
     state(p,'paused')
     seek(p,319)
     expect(p.locator('#tilt')).to_be_visible()
+    for t in (479.05,480.52,481.62,482.32):
+        seek(p,t)
+        check_scarf(p)
     for t,phrase in [(374.8,'one debug flag'),(381.47,'2 hours'),(384,'Fable 5'),(389.54,'fewer safeguards'),
                      (393.8,'Sony reported'),(399.43,'Miu Hirano'),(403.25,'silver medalist'),
                      (404.5,'suspended Fable'),(414.56,'ProofCouncil'),(421.77,'heat flow'),
@@ -84,6 +112,7 @@ with sync_playwright() as pw:
     expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
     for t in (375,388,395,405,417,425,439,451,454,456,462,467,478,482,487,493,497):
         compare_seek(p,t)
+        if t==478:check_scarf(p)
     seek(p,498)
     state(p,'end')
     expect(p.locator('#elapsed')).to_have_text('8:18 / 8:18')

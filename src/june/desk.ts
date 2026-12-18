@@ -26,8 +26,17 @@ function cheek(image:HTMLImageElement){
   return paws
 }
 
-// The paws stay planted on the desktop as his chin follows the engine.
-// Reuse the eyelines, pupils, mouth and collar rig from the opening.
+// On the train shot the paws support his cheeks. At the magnifier the
+// pivot is the neck inside the scarf, on the opening's torso drawing.
+// Keep the head and its contact shadow in those same coordinates.
+const torsoX=641,torsoY=315,bodyScale=.8
+function chipNeck(watch:number,tilt:number,breath:number){
+  return {
+    x:643-4*watch-2*tilt,
+    y:363+2*watch+2.4*tilt+1.9*breath
+  }
+}
+
 export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   const p=a.character
   const watch=night?ease(1.8,6.6,t):ease(4.28,7.1,t)
@@ -40,9 +49,17 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   c.save();c.clip(new Path2D(edge))
   c.save();c.translate(900,429);c.rotate(.033+.068*breath+.09*tilt)
   c.drawImage(source(p.tail),-105,-346,412,412);c.restore()
-  c.save();c.translate(x-.8*641,y-.8*315)
-  c.scale(.8,.8)
-  chest(c,0,0);collar(c,p,0,0)
+  const neck=night?chipNeck(watch,tilt,breath):undefined
+  c.save();c.translate(x-bodyScale*torsoX,y-bodyScale*torsoY)
+  c.scale(bodyScale,bodyScale)
+  // The seated pose exposes more of his back. Carry the fur past the
+  // sloping desktop and let the desk mask determine the bottom edge.
+  c.save()
+  if(night){c.translate(0,torsoY);c.scale(1,1.125);c.translate(0,-torsoY)}
+  chest(c,0,0)
+  c.restore()
+  collar(c,p,0,0)
+  if(neck)spot(c,neck.x+27,neck.y-11,104,38,'#2c0c0d80','#241a1700')
   c.restore()
   if(night){
     // The near shoulder follows the chest, with the elbow and both
@@ -72,7 +89,10 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
     paint(c,'M744 302Q664 309 624 372Q606 419 660 413Q698 398 728 364Z',
       tint(c,638,311,664,405,'#51433a','#322f32','#1d1c24'),1.86)
   }
-  c.save();c.translate(x,y+1.52*breath);c.scale(scale,scale)
+  c.save()
+  if(neck)c.translate(x+bodyScale*(neck.x-torsoX),y+bodyScale*(neck.y-torsoY))
+  else c.translate(x,y+1.52*breath)
+  c.scale(scale,scale)
   const look=night?-.77+.3*watch:-.63+1.27*watch+.26*tilt
   const gaze={look,down:night?.87:.84-.12*tilt-.17*watch,blink:beat,wide:.38+.42*tilt+.18*watch,
     glint:.43+.47*watch,smile:.16+.55*watch+.39*tilt,snap:tilt*.42,quirk:.39+.43*tilt}
