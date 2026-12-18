@@ -198,7 +198,7 @@ Print Google’s report. Advance the same roll to reveal Daybreak above it. Foll
 
 > Claude Mythos attacked a simulated power plant. April’s version failed. A May update disrupted operations in 3 of 10 trials.
 
-Follow the butterfly to the model power station under glass. Start with power on. Three of ten switches trip, the windows go dark and the butterfly recoils. *Three breakers cut through the hum of the plant. Rain fills the pause before Google I/O.* [May 13 · gov.uk](https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing)
+Follow the butterfly to the model power station under glass. Start with power on. Three of ten switches trip and the windows go dark. Follow the butterfly past a window post. The lamp on the next desk comes on before the first pixel appears on the monitor. *Three breakers cut through the hum. Hold on the rain. Low strings follow the butterfly to the other desk. A piano answers as the lamp switches on.* [May 13 · gov.uk](https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing)
 
 **04:47–04:58** · 11 seconds
 

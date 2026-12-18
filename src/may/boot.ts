@@ -10,6 +10,12 @@ export function bootFrame(w:number,h:number,t:number){
   const a=w/h,tall=a<1.12
   const size=tall?Math.max(327,a*453):Math.max(528,a*331)
   const close=shot(w,h,398,223,size,tall?.5:Math.max(.696,1-181/size),tall?.603:.493)
+  if(t< -9.54){
+    const lamp=shot(w,h,248,46.7,tall?Math.max(329,a*439):Math.max(492,297*a),tall?.438:.492,tall?.495:.43)
+    lamp.left-=lamp.width*.33*(1-ease(-13.55,-11.26,t))
+    const f=dolly(lamp,close,248,46.7,ease(-11.93,-9.54,t))
+    return {k:w/f.width,left:f.left,bottom:f.top+h*f.width/w,top:f.top}
+  }
   const f=dolly(close,{w,h,width:w/still.k,left:still.left,top:still.top},403,225,ease(-3.06,-.17,t))
   return {k:w/f.width,left:f.left,bottom:f.top+h*f.width/w,top:f.top}
 }

@@ -340,6 +340,20 @@ def tower():
         place(at,body*fade(t,.0017,.032),uniform(-50.3,-42.1),uniform(-.76,.76),.14,.078)
 
 
+def lamplight():
+    # Let the last breaker decay for a full beat. Follow the wing across
+    # the wet window on one low A, then resolve to D as the bulb catches.
+    strings(46.394,3.79,57,-33.1,-.18,.15,.96,1.44,3)
+    piano(46.81,57,-28.8,-.16,2.53,.34)
+    wind(47.12,64,-32.1,1.86,flute=False)
+    strings(47.33,3.25,62,-34.2,.24,.12,.83,1.39,3)
+    t = time(.117)
+    switch = noise(t,562,1720)*np.exp(-t/.007)+.33*noise(t,126,305)*np.exp(-t/.024)
+    place(48.12,switch*fade(t,.001,.033),-39.2,.16,.22,.035)
+    piano(48.18,66,-27.8,.21,2.27,.34)
+    harp(48.61,69,-30.1,.26,1.81)
+
+
 def pixel(at, key, span, level, side, softness):
     """A small pulse oscillator opening into the sound of the piano."""
     t = time(span)
@@ -881,7 +895,7 @@ def render(reference=None):
              (405,drawing),(406,constellation),(407,atrium),
              (408,newspaper),(409,flight),(410,folding),(411,turbines),
              (412,keyboard),(413,snowfall),(414,compass),(415,illumination),(416,binding),
-             (417,dispatches),(418,wire),(419,tower),(420,boot),(421,proofs),(422,scatter))
+             (417,dispatches),(418,wire),(419,tower),(420,boot),(421,proofs),(422,scatter),(423,lamplight))
     positions = (-2,1,9,16,20,25,28,32,36,39,44,48,51,55,57,61,64,67,71,77,81,86,89,91.5,
                  95.5,98,101.6,103.3,105.5,107,112,115,117,123,129,132,134,136)
     widths = (.92,.85,.91,.86,1.05,1.18,.87,.86,1.02,.91,.84,.91,.89,1.03,.99,.87,.86,

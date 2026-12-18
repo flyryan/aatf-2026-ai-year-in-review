@@ -13,12 +13,13 @@ import {workflows} from './workflows.ts'
 import {caption} from './captions.ts'
 import {instrument} from './instrument.ts'
 import {dispatch} from './dispatch.ts'
+import {bridge,inFlight} from './recovery.ts'
 import {atlas} from './atlas.ts'
 
 export {length} from './timing.ts'
 // A zero indicates a move on the same set, including the pull back
 // from the boot sequence into the locked Gemini shot.
-const cuts=[0,.46,.71,.72,0,.71,0,.64,0,.81,.65,.59]
+const cuts=[0,.46,.71,.72,0,0,0,.64,0,.81,.65,.59]
 
 export class May{
   private c:C
@@ -36,6 +37,8 @@ export class May{
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare();prepareWinter(this.a);lamps(this.a)}
   get playset(){return this.previous.playset}
+  get newsroom(){return this.a}
+  leaveInstrument(low:boolean){this.board?.(may.end,low)}
   private paint(c:C,w:number,h:number,t:number,low:boolean,i:number){
     const age=t-starts[i],a=this.a
     c.fillStyle='#081929';c.fillRect(0,0,w,h)
@@ -61,7 +64,8 @@ export class May{
     // two fully opaque frames, then add the single live caption layer.
     const b=t<starts[i]+cuts[i]?i:t>starts[i+1]-cuts[i+1]?i+1:0
     c.save()
-    if(!low&&b){
+    if(!low&&inFlight(t))bridge(c,w,h,t,this.a)
+    else if(!low&&b){
       const k=ease(starts[b]-cuts[b],starts[b]+cuts[b],t)
       this.paint(c,w,h,t,low,b-1)
       if(this.composite?.canvas.width!==w||this.composite.canvas.height!==h)this.composite=sheet(w,h)

@@ -142,17 +142,21 @@ function plant(c:C,t:number,a:Art){
 
 // The same six-axis rig as the April Glasswing flight. Drift into
 // the shot just ahead of the pan, and brake at the curved glass.
-function glasswing(c:C,t:number,a:Art){
-  if(t< -2.83)return
+export function departure(t:number){
   const u=ease(-2.83,1.42,t)
   const recoil=ease(6.1,6.86,t)
   const x=372+358*u+8*Math.sin(1.31*t)-59*recoil
   const y=185-46*u-39*Math.sin(TAU*u)+9*Math.cos(t*2.15)+21*ease(3,8,t)-42*recoil-307*(1-ease(-2.83,-1.32,t))
   const stroke=(q:number)=>.15+.963*(.5+.5*Math.cos(4.23*q+.46*Math.sin(1.3*q)))**1.23
-  const pose=rig({x,y,size:.133+.036*u,heading:1.53-.47*u-1.16*recoil+.28*Math.sin(1.32*t),
+  return {x,y,size:.133+.036*u,heading:1.53-.47*u-1.16*recoil+.28*Math.sin(1.32*t),
     pitch:-.85+1.08*ease(-2.21,-.91,t)+.61*u+.135*Math.sin(2.15*t),bank:.25-.14*Math.sin(t*2.06),
     angle:stroke(t),lag:stroke(t-.095),twist:.086*Math.sin(t*3.7),
-    hover:1,display:.75,perched:0,scoop:0})
+    hover:1,display:.75,perched:0,scoop:0}
+}
+
+function glasswing(c:C,t:number,a:Art){
+  if(t< -2.83)return
+  const pose=rig(departure(t))
   c.save();c.globalAlpha*=ease(-2.83,-2,t)
   // April’s glass wings reflect the work lamp. No celebratory sparks
   // or lab-test counter accompany the power plant exercise.
@@ -160,9 +164,10 @@ function glasswing(c:C,t:number,a:Art){
   c.restore()
 }
 
-export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art){
+export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art,pan=false){
   const t=low?(age<4.92?3.12:age<start?8.6:age<start+3.67?13.3:19.85):age
   const f=deskFrame(w,h,t)
+  if(pan)f.left+=f.width*.43*ease(19.23,21.76,t)
   c.save();lens(c,f)
   desk(c,a,f,t)
   if(f.left<640)wire(c,t,a)
@@ -174,7 +179,7 @@ export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art){
     c.restore()
   }
   if(f.left+f.width>650)plant(c,t-start,a)
-  glasswing(c,t-start,a)
+  if(!pan)glasswing(c,t-start,a)
   const trip=trials.reduce<number>((v,at)=>v+ease(at,at+.19,t-start),0)
   if(trip>0){
     c.fillStyle='rgba(6,21,39,'+(.101*trip)+')'

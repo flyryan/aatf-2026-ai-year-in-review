@@ -1,5 +1,7 @@
 # May score and sound cues
 
+The last breaker falls at 45.44. A low A comes in at 46.394 as the butterfly heads toward the other desk. The switch closes at 48.12. A piano and then the harp answer, leading into the computer’s first five notes.
+
 May runs from 238 to 374 seconds. Add 238 to each cue below for the film clock. The last column gives integrated loudness for each passage of the AAC.
 
 | May | Scene | Cues | LUFS |
@@ -9,7 +11,7 @@ May runs from 238 to 374 seconds. Add 238 to each cue below for the film clock. 
 | 19–27 | Colossus | Rows switch on at 19.75, 21.25, 22.75 and 24.25. The orchestra resolves at 25.75. | −15.4 |
 | 27–38 | Newswire | The printer starts Google’s report at 28.40 and the Daybreak report at 33.00. The piano descends into the low strings as the second sheet comes through. | −21.9 |
 | 38–49 | Model power plant | Three breakers trip at 44.10, 44.77 and 45.44. The electrical hum drops in stages, the fan spins down and rain on the windows remains. | −24.0 |
-| 49–60 | Google’s 93 agents | Music returns at the cut to the monitor. Five electronic notes grow into 93 as four rows add 10, 18, 26 and 34 voices. The startup chord sounds at 56.40. | −18.9 |
+| 49–60 | Google’s 93 agents | The piano carries over from the desk lamp. Five electronic notes grow into 93 as four rows add 10, 18, 26 and 34 voices. The startup chord sounds at 56.40. | −18.9 |
 | 60–71 | Windmill | January’s melody returns at 60.08. The 13 keys of “Make it snow.” sound from 61.58 to 63.66. Enter lands at 64.15. Snow swirls from 64.50 to 68.00. | −19.4 |
 | 71–85 | Unit distance | The compass touches at 73.36 and 74.38. Seven strings pluck every 0.26 s from 77.40 through 78.96. Pins move from 80.20 to 82.45. Two more links ring at 82.50 and 82.82. | −20.2 |
 | 85–96 | Point field | The violins stretch the five ink notes across the sky. The piano resolves to D at 91.98. The strings hold the chord under two quiet flute notes. | −16.0 |

@@ -16,6 +16,10 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number
   const x=.058*w,y=h*(portrait?.057:.098)
   const edge=portrait?y+size*9.15:Math.min(h*1.35,size*15.4)
   c.save()
+  if(!low&&t>46.33&&t<50.16){
+    c.globalAlpha*=1-windowed(t,46.33,46.94,49.32,50.16)
+    if(c.globalAlpha<=.001){c.restore();return}
+  }
   if(!low&&t<1)c.globalAlpha*=ease(.06,.75,t)
   if(portrait){
     c.fillStyle=tint(c,0,0,0,edge,ink,ink+'fc',ink+'ec',ink+'d8',ink+'77',ink+'00')
