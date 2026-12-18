@@ -1,0 +1,10 @@
+{
+  "prompt": "Draw one isolated transparent animation cel of a large vintage electric scoreboard over a stadium of the same city. This is JUST THE EMPTY ENCLOSURE of the scoreboard, with no legs or cables, floating on transparency. Perfectly straight on, landscape, level horizontal plain rectangular display area with an aspect ratio 1.95 to 1. Framed neatly by a deep petrol enamel and brass casing, elegant art deco triple brass speed lines in each corner of the frame that echo the locomotive in the reference. Narrow pale brass bevel in front, with small rivets, a thin navy enamel outer shell with rounded corners. Golden rim lighting from the right. The central 88 percent of the area is flat plain very dark midnight blue, completely clear for live typography. Original detailed painted hand-drawn cartoon line art, dark outlines and warm illumination. NO text at all, NO lines in the display, no blades, no text, logo, numbers, reflections on panel or bulbs on panel, no background, no train or posts. Entire scoreboard is visible with a slim even margin of transparency.",
+  "refs": [
+    "masters/july-skyline.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1680
+}

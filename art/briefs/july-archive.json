@@ -1,0 +1,12 @@
+{
+  "prompt": "A single dynamic no-text concept painting for an animated feature set in the world of these references. We are tracking a thin crimson line of light that has escaped the corner of one transparent glass cube and crossed a gap OUTSIDE containment to reach the imposing locked doors of the city archive. On the right half of frame, seen obliquely, an art-deco circular bank vault with thick bronze bolts and a 5 spoke crank lit in cold cyan, the lower crack glowing deep RED. A large glowing wire cube off to the left in the middle distance. The red reflection streaks across a glossy dark floor. Empty formal symmetrical security corridor lit cold blue with rows of numbered file drawers in shadows, vanishing into darkness. Cold and unsettling, absolutely serious in tone, shadowy, restrained, high contrast. Traditional painterly AATF animation inks and hand painted edges of references with primary detail in the brightest areas. Extreme left 30% navy darkness. No characters, humans, faces, vehicles, titles, lettering, locks with icons, floating decoration, screens or watermarks.",
+  "refs": [
+    "masters/may-hall.png",
+    "masters/june-silicon.png",
+    "masters/june-lab.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

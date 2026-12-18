@@ -1,0 +1,10 @@
+{
+  "prompt": "One isolated transparent animation cel. Show the exact OUTER circular brass rim and pedestal in the right half of the reference, centered in this new frame and isolated, orthographic straight-on front elevation, freed from all else. A large upright rigid and PERFECTLY CIRCULAR slim polished gold and bronze rim with a few gold rivets and an elegant cast bronze plinth (gently flared towards the bottom with inlaid details and tiny gold rivets, like the reference). NO glass plaques sticking out of the rim, NO crystals, NO shield, NO sphere, NO planet, NO wires. It is an empty round frame on a stand. The inside circular opening is entirely empty and TRANSPARENT. The sides and background are fully transparent. No lettering, no gradients behind, no ground shadow, no scenery. Drawn in precisely the style of the prop in the reference, the rim is a mechanical object of intricate craftsmanship, warm gleaming sunlight from upper right. Center the entire object in portrait crop, show all of it with 5 percent clear margin.",
+  "refs": [
+    "masters/july-partners.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1300
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "Single high-quality film background for our hand-painted illustrated feature. The setting of the first reference shot, midnight over the indigo and turquoise rooftops of the magnificent GPU CITY. Scenic background only. View high above the ornate art-deco copper transformers and rising vertical jade circuit boards bathed in midnight blues. In the center, an enormous SQUARE empty gold-edged processor socket between cooling fans, electric motors, coils and rows of intricate gold pins, seen in three-quarter view. Leave the square dark, black with NOTHING in the socket. We will bring the chip in separately. The four sides of the square should face the edges of the frame like the first drawing. Traces should be dark, NOT emitting light. The buildings are part microelectronic motherboard and part luminous skyscape. Match the reference closely. A bridge over a river on the left, distant city on the horizon at 25% height. Epic scale, deep painterly perspective. The heart of the socket is centered at 54% width and 60% height. Full bleed. No animal, no foreground, NO words, text, type, watermark or symbols anywhere.",
+  "refs": [
+    "masters/july-turbine.png",
+    "masters/june-silicon.png",
+    "masters/july-waterfront.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2830
+}

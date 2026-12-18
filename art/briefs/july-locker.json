@@ -1,0 +1,11 @@
+{
+  "prompt": "A clean high resolution panoramic production background plate, cinematic hand-inked shadowy art deco city archive vault from reference. The very same luxurious cold navy-steel cabinets in two rows and charcoal blue architecture, each side of a vaulted corridor. One enormous secure circular bronze and gunmetal vault door on the RIGHT wall, its center at 73 percent of the image horizontally and 44 percent vertically. Beautiful cold angled specular edge reflections and heavy circular metallic bolts, jewelled brass six-spoke wheel. The corridor disappears into a deep dark room in the middle distance at 35% across, central axis at 45% height. Smooth polished slightly reflective dark floor. Dramatic light from clerestory windows only in the upper left. Matching the references' ink outlines, painted wear and gradients. Absolutely NO red, no cube, no glass box or pedestal, NO lines on the floor, no writing, no text, no people, NO animals, no lens flare, no digital decoration. We will animate the light and a cube separately. Full bleed continuous drawing.",
+  "refs": [
+    "masters/july-archive.png",
+    "masters/may-hall.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2590
+}

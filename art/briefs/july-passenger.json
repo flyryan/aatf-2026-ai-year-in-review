@@ -1,0 +1,12 @@
+{
+  "prompt": "An animation cel. Isolate Skunky leaning out over the train windowsill as shown in the bottom right of first reference. Full waist-up body centered on TRANSPARENT ALPHA filling most of the image, clear margins, no cropping except waist. Close exact matching ink work. Bright eyed and delighted, facing left with pupils looking gently down to our LEFT toward the football game. Enthralled warm open smile with a small pink tongue in dark mouth, absolutely NO teeth. He wears the iconic tied red bandana. It touches his chin. BOTH his soft dark paws rest on the very same narrow polished walnut sill (include just the top lip of that wood sill). The little sill runs at diagonal from lower left to back right exactly like first. Wrists must be naturally connected to bent elbows at different depths, resting on the sill's upper edge. Near left arm has pale gold circuit lines. Clean black, cream and full white tuft in the same canonical proportions. Nice soft warm highlights from the pitch below. Do not add a chair, no background, no window around him, no text. No tail (hidden below frame), no hat, no extra limbs or figures.",
+  "refs": [
+    "masters/july-crowd.png",
+    "masters/june-departure.png",
+    "masters/may-typing.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1540
+}

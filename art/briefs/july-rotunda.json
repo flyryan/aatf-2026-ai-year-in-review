@@ -1,0 +1,11 @@
+{
+  "prompt": "Create a clean ultra wide hand-painted animation background only for this same story of discovery. The first picture is the composition reference, second shows tone. The hero instrument, its wires, and every graphic, letter or word have been REMOVED ENTIRELY. Show the same sunny great Victorian train station rotunda adapted to a computing hall. Period console server cabinets in deep petrol blue in the left third, brass network cables, arched ceiling, tall arched windows filling right 2/3 of picture, late afternoon sunshine, same river city far outside. The ENTIRE center and right foreground is open, empty reflective tiled floor starting at 74 percent of height and ending at the bottom. Keep the floor clear for a separately animated sculpture. Symmetrical view straight ahead, beautiful fine outlines, painterly animation, atmospheric perspective. NO sculpture, NO pedestal, NO globe, NO rings, NO charts, NO text anywhere, no logo, no people, no shadow gradient on sides.",
+  "refs": [
+    "masters/july-partners.png",
+    "masters/july-locker.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2620
+}

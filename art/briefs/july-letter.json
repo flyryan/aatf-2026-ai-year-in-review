@@ -1,0 +1,12 @@
+{
+  "prompt": "Single cinematic storyboard frame of our AATF feature rendered like a movie still, very tactile painted gouache. Above a quiet starlit blue city served by elevated trains and an observatory, high above the rooftops. A great flock of identical warm ivory letters swept up in a gust of wind, centered around a hero sheet of elegant letterhead with a detailed blue ink fountain pen lettering the words Pacing the Frontier, and a tightly packed cluster of blue signatures underneath. Soft illumination from city windows and solemn, unhurried blue and bronze atmosphere. No confetti, no flowers. Strong silhouette on the right. Text occupies negative space at upper left: small mono date July 28, 2026 and bold cream 'Over 1,100 tech workers urged the US to prepare for a slowdown in AI research.' Match style of our references. No characters.",
+  "refs": [
+    "masters/july-waterfront.png",
+    "masters/december-city-study.png",
+    "masters/july-skyline.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

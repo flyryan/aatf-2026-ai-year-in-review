@@ -1,0 +1,13 @@
+{
+  "prompt": "A single thrilling widescreen visual mockup for July of AATF’s AI Year in Review film. We have gone inside the toy railroad of the first reference, now a full size city elevated express. Fluid hand-inked feature film cel painting matching the references. Evening, cobalt city, peach lights shimmering in the river and orange clouds, green copper architecture, long streaks of amber window light. In full side profile the very same streamlined teal steam engine from the second image, with its gold inlay and glowing headlamp, is racing to the right on a high arched bronze viaduct. It occupies the right 55 percent of the frame. Three passenger coaches disappear into the distance to the LEFT. A clear green signal shining on a brass pole at far right. Behind it a huge gorgeous illuminated elliptical open roof football stadium rising above the nighttime metropolis. A small paper dart slices through a curl of white steam. Strong near foreground perspective, graduated ink outlines, high production value, romance of speed, weight and scale. Left third is dark negative space with a small amber monospaced date \"July 1, 2026\" and a big warm cream heavy geometric sans headline \"Anthropic brought Fable 5 back worldwide.\" No labels or names except that one headline, date, and Fable 5 on the side of the engine. No characters in this shot. No other type, logos or graphics.",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/june-engine.png",
+    "masters/december-city-study.png",
+    "masters/june-river.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

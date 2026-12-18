@@ -1,0 +1,12 @@
+{
+  "prompt": "Clean background for this hand-inked AATF animated movie, the scene of reference one but even more spectacular: the view of verdant green clifftops in the foreground, blue river flowing through a sunny little coastal town into an immense golden sunlit city on the far horizon, amber and peach clouds and blue sky. A tall stone railway viaduct sweeps a curve across the water from the left shore to the RIGHT shore through breathtaking green scenery with wildflowers. Grassy hilltop on the right shore at 72 percent of the image, 57% height, a small patch of light for a windmill base. Leave this hill EMPTY for the animated windmill. No train. The whole epic miniature world is REAL, no tabletop or board edges. Warm light spilling through clouds, sense of height and wonder. Matching reference line work and brushstrokes, evoke magical speed and a brilliant new day. Looking through a frame-free window, ABSOLUTELY NO foreground obstructions, humans, mascots, paper planes, windmills, towers in the grass, lettering, names, signs, formulae, clocks, no framing and NO dark side shading, no typography or UI. All named exclusions will be animated live later.",
+  "refs": [
+    "masters/july-passage.png",
+    "masters/december-city-study.png",
+    "masters/january-meadow.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2840
+}

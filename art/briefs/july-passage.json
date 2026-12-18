@@ -1,0 +1,13 @@
+{
+  "prompt": "A breathtaking keyframe for the July crescendo of our exact illustrated animation feature. A fantastical REAL WORLD miniature of the little wooden March island puzzle, now at the size of a CITY seen from Skunky's moving express train. The same white windmill with red roof and red sails on a grassy sunlit cliff to the right, a spectacular arched bridge reaching from the left side of the frame across a deep azure sparkling river towards the windmill island, open peach sky and a burst of wind carrying dozens of tiny ivory paper airplanes toward the brilliant 1930s retro-future metropolis on the far horizon. Bottom right is seen from the passenger window from the second reference, with our excited Skunky. All just at the magical moment of the sun breaking through. Copper brass, azure skies, fireflies, warm orange illuminated windows and reflections. Camera tilted upwards, BIG sense of movement, SCALE and optimism, high contrast traditional cel paint matching references. On left third dark blue negative space for \"ARC-AGI-3 · July 29, 2026\" and cream bold headline \"The same model nearly tripled its puzzle score.\" \"13.3% → 38.3%\" in gold type. No superfluous words or fake symbols or math.",
+  "refs": [
+    "masters/march-board.png",
+    "masters/july-crowd.png",
+    "masters/january-flight.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

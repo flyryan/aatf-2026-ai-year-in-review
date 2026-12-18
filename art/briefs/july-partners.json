@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint one cinematic design frame for the AATF AI Year in Review, a beautifully hand-inked illustrated feature. The camera has flown through the vault on our first reference into a spacious, majestic high-vaulted public computing hall. The recurring river city beyond can be seen through enormous industrial windows. A bank of analog machines and dark server racks faces one another. On the right foreground, a jewel-like round brass frame stands on an elegant bolted base like an orrery with an inlaid globe of tiny turquoise glass filaments at its center. A dozen intricately drawn tiny brass-braced round shield-shaped panels of transparent refracting jade glass assemble in an arc around the globe. A line of bright golden light travels up cables from each server into each of the panels. The light is beginning to fill the space. No logos or symbols. Clean silhouette, painterly detail on mechanical elements, early modern industrial curves and copper. Deep indigo to morning aqua, with a warm streak of light through the windows. Matching references exactly. Reserve dark space left for the film's headline \"TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.\" in bold cream. No humans, no mascot, no other lettering.",
+  "refs": [
+    "masters/july-locker.png",
+    "masters/june-globe.png",
+    "masters/may-hall.png",
+    "masters/july-turbine.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

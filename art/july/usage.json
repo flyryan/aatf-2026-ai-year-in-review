@@ -1,0 +1,185 @@
+{
+  "totalUSD": 1.2947145,
+  "masters": [
+    {
+      "name": "july-skyline",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "32413aa71ce84be081add11ba4fdc7698744995dcc062b2e66fb76fc4d3f8d3a",
+      "costUSD": 0.0687795
+    },
+    {
+      "name": "july-crowd",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "07354c7df7b926ccf3d62851a5562cfd9829b3a53993af47aa25cb468f9c2e0b",
+      "costUSD": 0.07392
+    },
+    {
+      "name": "july-observatory",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "130facab0d336bfaee9e62c7a9d669fd8c8a4a9161d108aa81a77c9dd2af02db",
+      "costUSD": 0.0820755
+    },
+    {
+      "name": "july-archive",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "b04c98d160ec17bb4a541fdbd44a7b4c55370d729a0bea6bd49d20f9724f8345",
+      "costUSD": 0.0733665
+    },
+    {
+      "name": "july-partners",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "bd8620d3d9817bbebe39d2171fec5198bb4b2f135c2853d5c11d2e4864014139",
+      "costUSD": 0.07764
+    },
+    {
+      "name": "july-letter",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "4b57b3cfabfd9bc8748c571a29c9bb569bd47147173b54ab63099058f6568cff",
+      "costUSD": 0.0680325
+    },
+    {
+      "name": "july-turbine",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "dbca32da573c35b57ce819b9264e623972e2b92e1541ad4b086e1b9e3f855fe0",
+      "costUSD": 0.078825
+    },
+    {
+      "name": "july-passage",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "598788c3009fcd715fb3d4b37c0862141d98c99eb3d0fe09f89d61549fca4168",
+      "costUSD": 0.0818175
+    },
+    {
+      "name": "july-waterfront",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "df69c7bfe8e1b3d10a6c40f5b0728aa861a67ea0b45c11bde5bcbbb95713deb8",
+      "costUSD": 0.064746
+    },
+    {
+      "name": "july-stadium",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "edea389b3ddb8153ee7b9175ac3fb82945c55f1b74b6103034c6d2b7fef40538",
+      "costUSD": 0.0646695
+    },
+    {
+      "name": "july-locker",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "a5b93bee8eab08dff20699abad7c8c24afdc3992941c7d0de29987f397e51272",
+      "costUSD": 0.0692535
+    },
+    {
+      "name": "july-rotunda",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "314e93274c3691a40fd6c87f582c076d46b256eee784207d6889a116d8efdce0",
+      "costUSD": 0.0712395
+    },
+    {
+      "name": "july-rooftops",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "c5e8e692d8e872c5fdac08a45f5152bc6e42be0e2f18fde109e41a71a25b5822",
+      "costUSD": 0.06564
+    },
+    {
+      "name": "july-foundry",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "e61626959497bde307ded1eb655dbd0b8c91d9856981d55b56395b4c2802444c",
+      "costUSD": 0.0664515
+    },
+    {
+      "name": "july-highlands",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "3e8fc9d5b3ecb8ffcf731f598e708308c08ee69b5e36046793f04b837d057b11",
+      "costUSD": 0.082698
+    },
+    {
+      "name": "july-passenger",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "4a1d98dfe7280ad45460d74a545d77d0c40f6665d9a51b17ba082cbd2c9b5dd9",
+      "costUSD": 0.0725325
+    },
+    {
+      "name": "july-armillary",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": true,
+      "sha256": "a42978b6da2a838b067522fd513c5a0a454b1f4aa570f3696607a6f910789e8c",
+      "costUSD": 0.06588
+    },
+    {
+      "name": "july-marquee",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "442a24c1617dbfa0be4775fe0f00d77d299f58e742980bc79a375e3b34d3ffd7",
+      "costUSD": 0.0671475
+    }
+  ]
+}

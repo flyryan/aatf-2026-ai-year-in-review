@@ -1,0 +1,12 @@
+{
+  "prompt": "Mock up a single frame of our hand-inked retrofuturist filmed adventure about AI. The camera riding above an energetic city of machines, towers of exposed copper transformer coils and jade circuit boards, a spectacular gold and turquoise computing hall that looks like a contemporary hydroelectric turbine plant from the inside. Bronze girder bridges high above. On the right an IMMACULATE cutaway HERO square microchip tilted into perspective, with a dark and reflective gold-etched silicon die, engraved 'Sol' on a brass placard, slightly raised from the base on copper contact pads. It is large as a building. Golden and turquoise circuits run from its four sides into the intricate city. The traces form magnificent trails like a long exposure photo. Electric midnight blues, cold illuminated turquoise, antique gold. Ink lines, atmospheric perspective, gorgeous brush-painted details, exactly like the references. Top left dark navy negative space with small amber date July 29, 2026 and big cream sans bold headline \"GPT-5.6 Sol rewrote its own GPU code.\" No people or mascots, no UI, no extra type. Absolutely no sci fi hologram UI or watermarks.",
+  "refs": [
+    "masters/june-silicon.png",
+    "masters/december-city-study.png",
+    "masters/july-waterfront.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

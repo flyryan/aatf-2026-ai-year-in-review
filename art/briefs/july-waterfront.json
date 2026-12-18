@@ -1,0 +1,12 @@
+{
+  "prompt": "An exceptionally crisp panoramic scenic background for our hand-inked adventure feature. Same streamlined 1930s future river city and massive stadium of first reference in this exact ink and gouache style. Glowing warm copper sunset with mauve clouds, indigo hills and occasional bright gold office windows. We are MOVING above a broad reflective river, looking straight across the water. On the FAR BANK, glowing, sparkling, amber-lit copper domed open top football stadium among lilac skyscrapers at about 72% across the frame. Warm rectangular windows. Beautiful highly detailed depth, shafts of spotlights glancing upward behind the stadium. Vertical buildings, level horizon. Upper 20% sky, middle 43% city, bottom 37% shimmering blue water with long copper reflections. A panoramic uninterrupted background painting. Omit the ENTIRE foreground of the first reference. No locomotive, no track, no steam, no bridge spanning foreground, no objects on the near shore, no paper planes, NO letters, text, graphics, signs or frames. Full bleed bright useful picture, NO side shading.",
+  "refs": [
+    "masters/july-skyline.png",
+    "masters/july-crowd.png",
+    "masters/june-river.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2856
+}

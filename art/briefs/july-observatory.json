@@ -1,0 +1,12 @@
+{
+  "prompt": "A gorgeous single cinematic mockup matching our illustrated feature animation. A flight high above the glowing open football stadium in the first image, in the exact same frame as the epic hand-painted third one. The city beyond is now deep violet, sky amber. On the right, three immense elegant playful glowing gold ribbons rise from different points of the stadium, sweep into an eye-catching twisting braid, and meet each other at a single bright golden point in the night sky. Like mathematical diagrams of smooth geometric trajectories drawn in fine technical ink and lit by a million gently suspended book dust motes. A hint of handwritten mathematical script on the luminous curves. Follow the sense of scale and atmospheric perspective of the third reference. Left third is negative space with the tiny amber date July 19, 2026 and big bold cream traditional sans-serif headline \"During the World Cup final, Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture.\" No other words. No character. No cockpit.",
+  "refs": [
+    "masters/july-stadium.png",
+    "masters/july-crowd.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

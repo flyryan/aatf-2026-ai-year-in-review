@@ -1,0 +1,11 @@
+{
+  "prompt": "Repaint the main subject of the first reference as one panoramic, beautifully hand-painted clean background plate. Camera flying THROUGH the sky, approaching the exact same warm copper, evocative illuminated stadium at twilight in this painted city by a river. The entire magnificent oval stadium bowl is the central subject CENTERED in frame, long axis horizontal, seen obliquely from high above exactly as the original. The whole bowl is visible in the middle 60% width. Show an EMPTY green pitch, bright mint striped immaculate grass and perfectly correct, clear and thin white association football (soccer) field markings, center circle, goal area, nets on left and right. Like a live game in a sold out stadium but there are NO players on the field, we will animate them. Three tiers of crowded stands with a million subtle hand drawn flecks. Breathtaking stadium lights. City streets, dark tree shadows, far distant apricot horizon skyline and river dotted with lights. Retain its brushed shadows and sketch linework. The rest of the city fills the frame to the edges. Absolutely NO foreground or window, mascot, text or words, no player, no ball, streaks, gold arc, no animation graphics or logos. No vignette.",
+  "refs": [
+    "masters/july-crowd.png",
+    "masters/july-skyline.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2890
+}
