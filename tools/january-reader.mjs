@@ -3,6 +3,18 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
+  restore:'Anthropic’s July 1 notice',w45:'Cloudflare’s publisher controls',w46:'Microsoft’s plan',workspace:'Anthropic’s study',
+  m63:'Meta’s Muse release',m58:'OpenAI’s GPT-Live demo',robostral:'Mistral’s navigation tests',m59:'ChatGPT release notes',
+  s34:'MIT’s boat experiment',b9:'Ollama’s developer figures',s33:'AtCoder’s results',w47:'SK hynix listing notice',
+  w48:'New York’s permit rules',global6:'China’s rules for AI companion services',m64:'Thinking Machines’ release',
+  global7:'Lenovo’s World Cup report','hf-response':'Hugging Face’s investigation',m60:'Moonshot’s July 16 preview',
+  s35:'Terence Tao’s account',m66:'Google’s Flash announcement',w49:'OpenAI’s account of the breach',
+  s36:'Google’s quantum memory experiment',w50:'The Guardian’s reporting',s37:'OpenAI’s US rollout',m61:'Anthropic’s Opus 5 release',
+  'trend-opus':'TrendAI’s plans for Opus 5',b10:'Kimi K3 model card and license',b11:'OpenAI’s analysis of work tasks',
+  'open-secure':'Founding members and goals',b12:'MCP protocol update',pacing:'The open letter and its signers',
+  'sol-kernels':'OpenAI’s GPU cost comparison',lyria35:'Google’s Lyria 3.5 release',m62:'OpenAI’s ARC-AGI-3 results',
+  'claude-incidents':'Anthropic’s investigation',w51:'European Commission announcement',m65:'Google DeepMind’s robot trials',
+  s38:'Google’s Science One paper', 'luna-price':'OpenAI’s price announcement',m67:'DeepSeek’s change log',
   w37:'Anthropic’s filing announcement',copilot:'GitHub’s billing guide',m52:'MiniMax’s model release',s28:'NVIDIA’s Cosmos 3 paper',
   leiden:'International Mathematical Union statement',m53:'Microsoft AI’s test','federal-preview':'White House executive order',
   'training-jobs':'Anthropic’s incident report',enpire:'ENPIRE’s pin test',brain2qwerty:'Meta’s decoding results',
@@ -67,6 +79,8 @@ const primary={
   m18:'Nano Banana 2 release',w16:'OpenAI’s funding announcement',government:'OpenAI’s Pentagon agreement'
 }
 const extras={
+  global7:'The animated pass illustrates how a team could follow the ball. It depicts an invented play.',
+  m62:'The windmill game comes from our March chapter. OpenAI measured both scores on the public games from ARC Prize.',
   brain2qwerty:'Skunky watches a replay. We wrote “Make it snow again” to bring back May’s windmill. The volunteers typed during the recordings. The study did not test whether the model could read silent thoughts.',
   enpire:'The agents used Git to copy and combine each other’s code. Researchers timed how long it took to find a reliable method. The faster run used eight times as many robots.',
   w42:'A fuzzing lab tests how software handles unexpected input. The 37 glass tiles represent patches maintainers accepted in the first week of Patch the Planet. Some added tests.',

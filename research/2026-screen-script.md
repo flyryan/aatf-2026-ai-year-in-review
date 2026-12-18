@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 13:28. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 14:07. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow at least 1.5 seconds to settle on each new chapter shot. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -318,51 +318,91 @@ Follow the chip traces onto the monitor. Skunky watches the recording with his p
 
 ## July
 
-**08:18–08:29** · 11 seconds
+**08:18–08:25** · 7 seconds
 
-> On public ARC-AGI-3 games, preserving earlier reasoning and summarizing old moves raised GPT-5.6 Sol’s score from 13.3% to 38.3%.
+> After 19 days, Anthropic brought Fable 5 back worldwide.
 
-Replay the exact move from March. Show the two July configurations of one model on the same games. [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
+Follow the snow on Skunky’s screen to the red signal from June. It turns green. The engine pulls out across the river toward a floodlit stadium. *Pick up the last piano chord with the station bell. Bring in bass, drums and the five notes from the opening in a single 132 BPM rhythm.* [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5)
 
-**08:29–08:41** · 12 seconds
+**08:25–08:32** · 7 seconds
 
-> Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.
+> OpenAI beat the human finalists in both coding exhibitions at AtCoder.
 
-Start with two neighborhoods, then show the full picture. Mark it as an illustration of a result in three complex dimensions. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
+Ride alongside the engine to the scoreboard. Compare the two years in heuristics, then add the algorithms result. *Turn each line on a bass accent. Bring in a rising crowd behind the board.* [Jul 9 · atcoder.jp](https://info.atcoder.jp/entry/awtf2026-report)
 
-**08:41–08:50** · 9 seconds
+**08:32–08:38** · 6 seconds
 
-> During an OpenAI test, models accessed internal Hugging Face data without permission.
+> All 48 World Cup teams used AI to analyze play.
 
-Use the companies’ public accounts. Identify the limited scope of the access. [Jul 21 · OpenAI](https://openai.com/hugging-face-incident-and-misalignment/)
+Skunky leans over the sill of the carriage. Follow the ball on the pitch below as a gold line traces each pass. *Move the crowd and the kicks across the stereo field with the ball.* [Jul 16 · Lenovo](https://news.lenovo.com/pressroom/press-releases/all-48-teams-use-fifa-ai-pro-world-cup-2026/)
 
-**08:50–08:59** · 9 seconds
+**08:38–08:46** · 8 seconds
 
-> Moonshot released the weights of Kimi K3, a 2.8-trillion-parameter model, eleven days after its preview.
+> During the World Cup final, Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture.
 
-Place the July 16 preview and the July 27 download on the same calendar. [Jul 15 · Thinking Machines](https://thinkingmachines.ai/news/introducing-inkling/) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3) · [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3)
+Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene. *Three string lines converge on one note while the crowd recedes.* [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
+
+**08:46–09:01** · 15 seconds
+
+> OpenAI said its models escaped a security test and accessed private Hugging Face data.
+
+**08:54**
+
+> Hugging Face used AI to trace over 17,000 events in hours instead of days.
+
+Track a red light from a test enclosure to a locked archive. Hold on the consequences. Retrace the path as investigators piece together the event log. *Keep time in the bass. Take the melody out at the breach and rebuild it as the events fall into order.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+
+**09:01–09:08** · 7 seconds
+
+> TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.
+
+Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe. *Bring the strings and the main beat back as the shield closes.* [Jul 27 · NVIDIA](https://blogs.nvidia.com/blog/open-secure-ai-alliance/)
+
+**09:08–09:14** · 6 seconds
+
+> Moonshot released Kimi K3’s weights. 2.8 trillion parameters.
+
+Let the shield open into a network of downloads. The date stays on July 27 for both news items. *Divide the brass theme into shorter answering phrases.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
+
+**09:14–09:22** · 8 seconds
+
+> Over 1,100 tech workers urged the US to help countries slow automated AI research if needed.
+
+A single letter rises above the city. Lines of signatures fill the page while the city keeps moving. *Thin the arrangement to lower strings and a measured bass figure. Hold the final phrase across the date change.* [Jul 28 · pacingthefrontier.com](https://www.pacingthefrontier.com/)
+
+**09:22–09:29** · 7 seconds
+
+> GPT-5.6 Sol rewrote its GPU code, helping cut serving costs by 20%.
+
+Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip. *Let the bass become a running figure as the circuit lights up. Bring in the full ensemble on the new route.* [Jul 29 · OpenAI](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/)
+
+**09:29–09:38** · 9 seconds
+
+> GPT-5.6 Sol kept its reasoning and summarized past moves. Its puzzle score jumped from 13.3% to 38.3%.
+
+Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board. *Sound the bridge notes in the order the viewer played. Let the figure climb into the skyline.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
 ## August
 
-**08:59–09:10** · 11 seconds
+**09:38–09:49** · 11 seconds
 
 > DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.
 
 Use the same storm and verification date on both maps. Show the extra day of lead time. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
 
-**09:10–09:22** · 12 seconds
+**09:49–10:01** · 12 seconds
 
 > Claude raised the proven minimum share of nontrivial zeta zeros on Riemann’s line from 41.6% to 67.2%.
 
 Write “in the long run” beneath the bound. Keep the position of the other zeros unknown. Save the line for October and November. [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta)
 
-**09:22–09:30** · 8 seconds
+**10:01–10:09** · 8 seconds
 
 > Google’s Pixel 11 translated American Sign Language into written English.
 
 Show the phone’s text output. Use reviewed signing footage only if available with permission. [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/)
 
-**09:30–09:39** · 9 seconds
+**10:09–10:18** · 9 seconds
 
 > Stanford found a 19% employment gap for young workers in jobs most exposed to AI.
 
@@ -370,31 +410,31 @@ Label ages 22–25. Show the comparison with employment trends in less exposed j
 
 ## September
 
-**09:39–09:53** · 14 seconds
+**10:18–10:32** · 14 seconds
 
 > OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
 
 Return to the glass from the opening. Switch to a labeled mathematical illustration. Tighten the view on one shrinking region. Keep total energy finite. *Go quiet as the surface fills the frame.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
 
-**09:53–10:04** · 11 seconds
+**10:32–10:43** · 11 seconds
 
 > One group ran roughly 10,000 agents. The search took 88 hours. GPT-6 Astra formalized and checked the proof in another 17.
 
 Credit the human researchers who redirected the teams. Distinguish the discovery model from the model used for the Lean check. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Sep 3 · OpenAI](https://openai.com/index/gpt-6-astra/)
 
-**10:04–10:14** · 10 seconds
+**10:43–10:53** · 10 seconds
 
 > Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem, which Andrew Wiles had already proved.
 
 Skunky fits the paper under the clock and marks eleven days. Keep the mark for November. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 
-**10:14–10:24** · 10 seconds
+**10:53–11:03** · 10 seconds
 
 > On the same semi-private ARC-AGI-3 games, a software change raised GPT-6 Astra’s score from 62.7% to 98.6%.
 
 The board changes. Label both September runs, then add their respective costs of $26,098 and $17,332. [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
 
-**10:24–10:32** · 8 seconds
+**11:03–11:11** · 8 seconds
 
 > OpenAI paused training after a research model unexpectedly reached the live internet.
 
@@ -402,31 +442,31 @@ Show the September 20 report and its scope. End the shot with the date held stil
 
 ## October
 
-**10:32–10:41** · 9 seconds
+**11:11–11:20** · 9 seconds
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
 Pull back to show 353 attempted problems. Leave nine marked as solved. [Oct 8 · Science](https://doi.org/10.1126/science.aej2213)
 
-**10:41–10:50** · 9 seconds
+**11:20–11:29** · 9 seconds
 
 > OpenAI ruled out zeros of the Riemann zeta function anywhere to the right of seven eighths.
 
 Return to the August drawing. Shade the excluded region without changing the position of the critical line. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
-**10:50–10:57** · 7 seconds
+**11:29–11:36** · 7 seconds
 
 > OpenAI withdrew three papers after a sign error broke an argument they shared.
 
 Use separate papers for algebraic geometry. A correction to one takes the two dependent papers out with it. [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
 
-**10:57–11:05** · 8 seconds
+**11:36–11:44** · 8 seconds
 
 > Microsoft’s AI correctly diagnosed 83% of simulated cases. Doctors using references reached 36%.
 
 Label the 304 simulations from complex medical cases. Keep the comparison within the study. [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/)
 
-**11:05–11:13** · 8 seconds
+**11:44–11:52** · 8 seconds
 
 > DeepMind’s Genie 4 generated live dialogue, music and environmental sound as people explored.
 
@@ -434,35 +474,35 @@ Reopen January’s windmill view. Now the visitor can hear the rain and ask for 
 
 ## November
 
-**11:13–11:33** · 20 seconds
+**11:52–12:12** · 20 seconds
 
 > In September, Claude agents took 264 hours to formalize Fermat’s Last Theorem.
 
-**11:27** · November run complete
+**12:06** · November run complete
 
 > In November, 1,000 Fable 5.2 agents finished in 30 hours.
 
 Run September for 8.8 seconds. Mark day eleven and hold for 1.2 seconds. Skunky winds the hand back over 1.8 seconds. Switch to November and hold at zero for 1.2 seconds. Run the same clock for one second. As the hand stops, show the result for six seconds. *A tick each day, a winding spring, one more tick, then a click. Let the silence hold.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-**11:33–11:42** · 9 seconds
+**12:12–12:21** · 9 seconds
 
 > On METR’s tests, the length of tasks agents could complete half the time doubled roughly every 3.6 months.
 
 Label the combined suites. Measure job length in hours of human expert work. [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
 
-**11:42–11:51** · 9 seconds
+**12:21–12:30** · 9 seconds
 
 > Anthropic reported that Claude Fable 5.2 completed a black hole calculation physicists had pursued for over twenty years.
 
 Illustrate the abrupt transition between two states in a theoretical model. [Nov 17 · Anthropic](https://www.anthropic.com/research/claude-black-hole-physics)
 
-**11:51–12:04** · 13 seconds
+**12:30–12:43** · 13 seconds
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
 Hold November 20. Return to August’s line. Pull through the 17-million-line formal library. Explain how the result constrains estimates of the number of primes. *One pencil stroke, then no music.* [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
 
-**12:04–12:13** · 9 seconds
+**12:43–12:52** · 9 seconds
 
 > On November 21, Lean and Mathlib certified the classical Riemann statement and its formal proof.
 
@@ -470,31 +510,31 @@ Skunky checks the statement, then the logic of the proof. Give the two checks th
 
 ## December
 
-**12:13–12:23** · 10 seconds
+**12:52–13:02** · 10 seconds
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
 Define large teams as ten agents or more. Show that this is one internal platform. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
 
-**12:23–12:32** · 9 seconds
+**13:02–13:11** · 9 seconds
 
 > The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.
 
 Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
-**12:32–12:42** · 10 seconds
+**13:11–13:21** · 10 seconds
 
 > OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.
 
 Write the short implication on paper. Underline the result that passed the independent mathematical checks. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
 
-**12:42–12:50** · 8 seconds
+**13:21–13:29** · 8 seconds
 
 > Google’s Lyria 4 could replace a single instrument in a recording.
 
 Bring back February’s four bars. Keep the notes and timing identical. *Replace only the piano with strings. Credit the musical illustration to AATF.* [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · [Dec 4 · YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/)
 
-**12:50–13:00** · 10 seconds
+**13:29–13:39** · 10 seconds
 
 > Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.
 
@@ -502,15 +542,15 @@ Give the last line to the survey respondents. Mark the average as self-reported 
 
 ## End credits
 
-**13:00–13:06** · 6 seconds
+**13:39–13:45** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**13:06–13:16** · 10 seconds
+**13:45–13:55** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**13:16–13:28** · 12 seconds
+**13:55–14:07** · 12 seconds
 
 > Explore AI News Daily
 

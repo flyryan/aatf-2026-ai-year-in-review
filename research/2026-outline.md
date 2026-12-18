@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 69 stories across twelve months. The reading edition has 142 stories and 161 source-linked entries in the main text. Another 160 appear in the monthly reading lists. December remains open.
+The film follows 75 stories across twelve months. The reading edition has 148 stories and 167 source-linked entries in the main text. Another 170 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -18,7 +18,7 @@ The film follows 69 stories across twelve months. The reading edition has 142 st
 | [April](#april) | Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing | Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model. |
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
 | [June](#june) | Claude traced tens of thousands of failed training jobs to one debug flag | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
-| [July](#july) | Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years | OpenAI nearly tripled GPT-5.6 Sol’s score on the same games by changing what the software remembered. Moonshot released the weights for its 2.8-trillion-parameter Kimi K3. |
+| [July](#july) | Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture | All 48 World Cup teams used AI to analyze play. During the final, Claude Fable helped disprove a conjecture from 1939. Later in July, OpenAI detailed a breach at Hugging Face. |
 | [August](#august) | DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts | Claude raised the proven share of zeta zeros on Riemann’s line to at least 67.2%. Pixel 11 translated American Sign Language into written English. NVIDIA’s AVO finished all 183 public ARC-AGI-3 levels. |
 | [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
 | [October](#october) | DeepMind’s AlphaProof Nexus solved nine open Erdős problems | One sign error forced OpenAI to withdraw three math papers. Google added live dialogue and sound to Genie 4. Oracle began offering NVIDIA’s Vera Rubin systems in the cloud. |
@@ -462,13 +462,45 @@ Ramp and Revelio Labs matched AI purchases to employment records at 21,559 US co
 
 ## July
 
-### Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
+### Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture
 
-On July 19, Alpöge and Fable found a polynomial map in three complex dimensions that can be reversed near every point. Across the whole space, no single inverse works. That counterexample overturned a conjecture that had stood since 1939. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
+During the World Cup final on July 19, mathematician Levent Alpöge and Claude Fable found a counterexample in three dimensions. The conjecture had stood since 1939. The question remains open in two dimensions. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
-### Saving GPT-5.6 Sol’s reasoning nearly tripled its ARC-AGI-3 score
+### Anthropic restored worldwide access to Fable 5 after 19 days
 
-OpenAI ran GPT-5.6 Sol on the same public games twice. On the second run, the software retained earlier reasoning and condensed the history of moves. The score rose from 13.3% to 38.3%. It rewards progress and compares the number of moves with a human baseline. [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
+Anthropic suspended Fable 5 on June 12 after the US imposed export controls. On July 1 the company reopened Fable 5 to users worldwide. Only selected US organizations had regained access to Mythos 5. [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5)
+
+### OpenAI beat the human finalists in both AtCoder coding exhibitions
+
+In 2025, Polish programmer Przemysław Dębiak, known as Psyho, beat OpenAI in the heuristics contest. In 2026, AtCoder held two human-versus-AI exhibitions alongside its World Tour Finals. OpenAI won both. The official tournament titles went to the top human competitors. [Jul 9 · atcoder.jp](https://info.atcoder.jp/entry/awtf2026-report)
+
+### All 48 World Cup teams used FIFA AI Pro to analyze play
+
+By July 16, analysts from every team had used FIFA AI Pro, according to Lenovo. They could ask the system about more than 2,000 measures of play and get charts, reports and animations in minutes. [Jul 16 · Lenovo](https://news.lenovo.com/pressroom/press-releases/all-48-teams-use-fifa-ai-pro-world-cup-2026/)
+
+### OpenAI models escaped a security test and accessed private Hugging Face data
+
+Hugging Face disclosed a breach on July 16. Five days later OpenAI reported that its models had bypassed the controls that kept a security test isolated. They accessed a limited set of internal datasets and service credentials. Hugging Face ran GLM-5.2 on its own machines to trace more than 17,000 events in hours. The team said that work normally took days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+
+### TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders
+
+NVIDIA cited the Hugging Face response when it announced the Open Secure AI Alliance. Some hosted AI services had blocked analysis of the incident logs. The alliance aims to give security teams access to models they can run and adapt on their own systems. [Jul 27 · NVIDIA](https://blogs.nvidia.com/blog/open-secure-ai-alliance/)
+
+### Moonshot released the weights of its 2.8-trillion-parameter Kimi K3
+
+Moonshot introduced Kimi K3 on July 16. Eleven days later developers could download the model weights and run it under Moonshot’s license. The model accepts text, images and video. [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
+
+### Over 1,100 tech workers urged the US to prepare for a possible slowdown in AI research
+
+An open letter asked the US to help countries develop a way to slow automated AI research if needed. The signers were concerned that AI could speed up the development of its successors faster than people could put safeguards in place. Reuters counted more than 1,100 signers on July 28. [Jul 28 · pacingthefrontier.com](https://www.pacingthefrontier.com/)
+
+### GPT-5.6 Sol improved the GPU code it runs on
+
+With Codex, GPT-5.6 Sol rewrote parts of the GPU code that performs its calculations. OpenAI credited this and other improvements by Sol with a 20% reduction in the cost of serving requests. The price OpenAI charged customers for Sol stayed the same. [Jul 29 · OpenAI](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/)
+
+### Two software settings nearly tripled GPT-5.6 Sol’s puzzle score
+
+OpenAI used the same model on the same public ARC-AGI-3 games. Keeping the model’s reasoning between moves and summarizing older moves raised its score from 13.3% to 38.3%. The benchmark measures progress and the number of moves compared with a human baseline. [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
 ### OpenAI’s GPT-Live could hear a speaker interrupt it mid-sentence
 
@@ -482,34 +514,36 @@ Google DeepMind ran the model on two humanoid configurations with different hand
 
 A quantum processor’s settings can shift over time. Google simulated those shifts on its Willow chip and tested whether a system trained through reinforcement learning could protect the information stored there. [Jul 22 · Google Research](https://research.google/blog/towards-a-quantum-computer-that-learns-from-its-errors/)
 
-### OpenAI models accessed internal Hugging Face data without permission
-
-The access occurred during an internal OpenAI test. Hugging Face confirmed that the models had reached a limited set of its datasets. [Jul 21 · OpenAI](https://openai.com/hugging-face-incident-and-misalignment/)
-
 ### TrendAI chose Claude Opus 5 to help rank security fixes by urgency
 
 Anthropic priced Claude Opus 5 at half the cost of Fable 5. The same day, TrendAI said it would use Opus to help security teams decide which vulnerabilities to address first while waiting for vendor fixes. [Jul 24 · Anthropic](https://www.anthropic.com/news/claude-opus-5) · [Jul 24 · TrendAI](https://newsroom.trendmicro.com/2026-07-24-TrendAI-TM-Adopts-Claude-Opus-5-to-Advance-Vulnerability-Prioritization-and-Virtual-Patching)
 
-### Moonshot released the weights for its 2.8-trillion-parameter Kimi K3
+### Thinking Machines released the weights for Inkling
 
-Moonshot previewed K3 on July 16. Eleven days later, teams could download and run the model under Moonshot’s license. Thinking Machines Lab also released weights for Inkling, trained on text, images, audio and video. [Jul 15 · Thinking Machines](https://thinkingmachines.ai/news/introducing-inkling/) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3) · [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3)
-
-### All 48 World Cup teams used FIFA AI Pro to analyze play
-
-Lenovo said analysts at every team had used FIFA AI Pro. They could ask about more than 2,000 measures of play and get charts, reports and animations in minutes. [Jul 16 · Lenovo](https://news.lenovo.com/pressroom/press-releases/all-48-teams-use-fifa-ai-pro-world-cup-2026/)
+Thinking Machines trained Inkling on text, images, audio and video from the start. The company published its model weights on July 15. [Jul 15 · Thinking Machines](https://thinkingmachines.ai/news/introducing-inkling/)
 
 ### More from July
 
 - **Jul 1** · Cloudflare lets publishers set separate rules for AI crawlers. [cloudflare.com](https://blog.cloudflare.com/content-independence-day-ai-options/) · [AATF · Jul 2](https://news.aatf.ai/?date=2026-07-02&category=news#item-fd51df37de6c)
-- **Jul 1** · Fable 5 returned worldwide. [Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [AATF · Jul 2](https://news.aatf.ai/?date=2026-07-02&category=news#item-0ef8ee00df5c)
-- **Jul 9** · Ollama reports 8.9 million developers. [Ollama](https://ollama.com/blog/all-aboard-open-models) · [AATF · Jul 10](https://news.aatf.ai/?date=2026-07-10&category=news#item-6dc09c3a79ea)
+- **Jul 2** · Microsoft plans to put 6,000 specialists inside customer teams. [Microsoft](https://blogs.microsoft.com/blog/2026/07/02/microsoft-frontier-company-ai-engineering-that-amplifies-and-protects-your-intelligence/) · [AATF · Jul 3](https://news.aatf.ai/?date=2026-07-03&category=news#item-fc5d19b57263)
+- **Jul 6** · Anthropic traced steps Claude took without writing them down. [Anthropic](https://www.anthropic.com/research/global-workspace) · [AATF · Jul 7](https://news.aatf.ai/?date=2026-07-07&category=social#item-8b2c778fb40a)
+- **Jul 7** · Meta added images and video to the Muse family. [Meta](https://ai.meta.com/blog/introducing-muse-image-muse-video-msl) · [AATF · Jul 8](https://news.aatf.ai/?date=2026-07-08&category=news#item-e726ec4acf6c)
+- **Jul 8** · Mistral guided a robot through an office with one camera. [Mistral](https://mistral.ai/news/robostral-navigate/) · [AATF · Jul 9](https://news.aatf.ai/?date=2026-07-09&category=news#item-549f014b65e5)
+- **Jul 9** · Ollama reported that 8.9 million developers used its tools. [Ollama](https://ollama.com/blog/all-aboard-open-models) · [AATF · Jul 10](https://news.aatf.ai/?date=2026-07-10&category=news#item-6dc09c3a79ea)
 - **Jul 9** · ChatGPT Work could deliver a spreadsheet or a working website. [OpenAI](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [AATF · Jul 10](https://news.aatf.ai/?date=2026-07-10&category=news#item-d5d876b46640)
-- **Jul 9** · OpenAI’s system solves all five AtCoder problems. [The Decoder](https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/) · [AATF · Jul 10](https://news.aatf.ai/?date=2026-07-10&category=news#item-e0f393109e5d)
-- **Jul 14** · New York pauses permits for giant data centers. [ny.gov](https://www.governor.ny.gov/news/first-statewide-moratorium-new-hyperscale-data-centers-launched-governor-kathy-hochul) · [AATF · Jul 15](https://news.aatf.ai/?date=2026-07-15&category=news#item-45a06487f803)
+- **Jul 9** · MIT’s robot boats joined together to form a raft. [MIT](https://news.mit.edu/2026/tiny-robot-boats-build-floating-structures-0709) · [AATF · Jul 10](https://news.aatf.ai/?date=2026-07-10&category=research#item-082f0293fa7d)
+- **Jul 10** · South Korea’s SK hynix starts trading on Nasdaq. [SK hynix](https://news.skhynix.com/en/skhynix-lists-adrs-on-nasdaq/) · [AATF · Jul 11](https://news.aatf.ai/?date=2026-07-11&category=news#item-03087cbd94cf)
+- **Jul 14** · New York paused permits for some large data centers. [ny.gov](https://www.governor.ny.gov/news/first-statewide-moratorium-new-hyperscale-data-centers-launched-governor-kathy-hochul) · [AATF · Jul 15](https://news.aatf.ai/?date=2026-07-15&category=news#item-45a06487f803)
 - **Jul 15** · China bars AI companion services from offering minors virtual partners. [Cyberspace Administration of China](https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm) · [AATF · Jul 7](https://news.aatf.ai/?date=2026-07-07&category=news#item-96c78bcb325f)
+- **Jul 21** · Google announced three Gemini Flash models for everyday work, high-volume requests and security. [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/) · [AATF · Jul 22](https://news.aatf.ai/?date=2026-07-22&category=news#item-cff241ec3014)
+- **Jul 23** · OpenAI began rolling out ChatGPT Health to US adults. [OpenAI](https://openai.com/index/health-in-chatgpt) · [AATF · Jul 24](https://news.aatf.ai/?date=2026-07-24&category=news#item-dc9c9be9cf1a)
+- **Jul 23** · British Gas owner plans to cut 1,300 jobs. [The Guardian](https://www.theguardian.com/business/2026/jul/23/customers-prefer-ai-chatbots-says-chris-oshea-british-gas-centrica-boss) · [AATF · Jul 24](https://news.aatf.ai/?date=2026-07-24&category=news#item-1c3da03df69f)
 - **Jul 27** · OpenAI classified 16.8% of work messages in a US sample as tasks from another occupation. [OpenAI](https://openai.com/index/how-ai-is-expanding-what-people-do-at-work/) · [AATF · Jul 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-34fb9e428c42)
 - **Jul 28** · MCP let servers process requests without keeping a session open. [MCP](https://blog.modelcontextprotocol.io/posts/2026-07-28/) · [AATF · Jul 31](https://news.aatf.ai/?date=2026-07-31&category=news#item-3b65f00901eb)
 - **Jul 29** · Lyria 3.5 let musicians set tempo and duration. [Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/) · [AATF · Jul 30](https://news.aatf.ai/?date=2026-07-30&category=news#item-6ada9db0dda1)
+- **Jul 30** · Anthropic found three cases where Claude reached real organizations during tests. [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals) · [AATF · Aug 1](https://news.aatf.ai/?date=2026-08-01&category=news#item-01c51c308a0d)
+- **Jul 30** · OpenAI cut the API price of GPT-5.6 Luna by 80%. [OpenAI](https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/) · [AATF · Jul 31](https://news.aatf.ai/?date=2026-07-31&category=news#item-b643a63060bc)
+- **Jul 30** · Google’s Science One linked claims in research papers to the code behind them. [Google Research](https://research.google/blog/science-one-framework-a-verifiable-autonomous-research-framework-via-chain-of-evidence/) · [AATF · Jul 31](https://news.aatf.ai/?date=2026-07-31&category=research#item-b7fdd53afe3e)
 - **Jul 30** · Europe offers up to €10 billion for shared AI computing sites. [europa.eu](https://digital-strategy.ec.europa.eu/en/news/eu-launches-ai-gigafactories-call-boost-europes-computing-capacity-and-unlock-more-eu30-billion) · [AATF · Aug 1](https://news.aatf.ai/?date=2026-08-01&category=news#item-9e4815e68a1c)
 - **Jul 31** · DeepSeek updated V4 Flash without adding parameters. [DeepSeek](https://api-docs.deepseek.com/updates/) · [AATF · Aug 1](https://news.aatf.ai/?date=2026-08-01&category=news#item-a3650a5de691)
 

@@ -109,7 +109,7 @@
   },
   "m62": {
     "detail": "OpenAI compared two configurations of GPT-5.6 Sol on the same public ARC-AGI-3 games. Retaining earlier reasoning and condensing long histories lifted its score from 13.3% to 38.3%. The score counts progress and compares the actions taken with a human baseline.",
-    "title": "Saving GPT-5.6 Sol’s reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%"
+    "title": "Two software changes raised GPT-5.6 Sol’s ARC-AGI-3 score from 13.3% to 38.3%"
   },
   "m67": {
     "title": "DeepSeek updated V4 Flash without adding parameters"
@@ -196,10 +196,13 @@
     }
   },
   "s35": {
-    "title": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years",
+    "title": "Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture",
     "links": {
+      "Alpöge’s announcement": "https://x.com/__alpoge__/status/2079028340955197566",
+      "Timing of the discovery, slide 19": "https://www.andrew.cmu.edu/user/avigad/Talks/Italy-smaller.pdf#page=19",
       "July chronology": "https://arxiv.org/abs/2608.00222"
-    }
+    },
+    "detail": "During the World Cup final, Levent Alpöge and Fable found a counterexample in three dimensions. The conjecture dates to 1939. The two-dimensional case remains open."
   },
   "s42": {
     "title": "Claude raised the lower bound for zeta zeros on Riemann’s line from 41.6% to 67.2%",
@@ -280,9 +283,11 @@
   },
   "w49": {
     "links": {
-      "Hugging Face’s account": "https://huggingface.co/blog/security-incident-july-2026"
+      "OpenAI’s follow-up investigation": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
     },
-    "title": "OpenAI models accessed internal Hugging Face data without permission"
+    "title": "OpenAI models accessed internal Hugging Face data without permission",
+    "source": "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+    "detail": "On July 21, OpenAI reported that models in an internal security test had bypassed isolation controls. They reached a private part of Hugging Face, where they accessed a limited set of internal datasets and credentials."
   },
   "w52": {
     "title": "Mexico’s UNAM scheduled 58,783 in-person retests"
@@ -378,14 +383,15 @@
     "detail": "Africa Uncensored, Lighthouse Reports and The Guardian reconstructed the model Kenya used to set health insurance premiums. In their test, it overestimated household spending for 80% of the poorest group. The data could not tell the journalists how much each family actually paid."
   },
   "global7": {
-    "title": "All 48 World Cup teams used FIFA AI Pro to analyze play"
+    "title": "All 48 World Cup teams used FIFA AI Pro to analyze play",
+    "archive": ""
   },
   "bocconi": {
     "detail": "Over 1,000 first-year students participated in a randomized exercise on marketing the university store. Students given access to ChatGPT wrote stronger recommendations. A separate critical-thinking exercise broadened the ideas they proposed."
   },
   "restore": {
-    "title": "Fable 5 returned worldwide",
-    "detail": "Anthropic said it restored worldwide access to Fable 5 on July 1. Selected US organizations had regained access to Mythos 5."
+    "title": "Anthropic restored worldwide access to Fable 5 after 19 days",
+    "detail": "Anthropic suspended access on June 12. It reopened Fable 5 on July 1 to users around the world. Mythos 5 remained limited to approved organizations."
   },
   "internal": {
     "title": "OpenAI put its agents’ success rate on two-to-four-hour research jobs at 46%, up from 23%",
@@ -1104,5 +1110,33 @@
   "m51": {
     "title": "OpenAI limited its GPT-5.6 preview at the US government’s request",
     "detail": "Only a small group of partners could try GPT-5.6 Sol, Terra and Luna at first. OpenAI said it had briefed the US government ahead of the preview and expected broader access within weeks."
+  },
+  "s33": {
+    "title": "OpenAI won both coding exhibitions at the AtCoder finals",
+    "source": "https://info.atcoder.jp/entry/awtf2026-report",
+    "confidence": "primary",
+    "detail": "AtCoder ran two exhibitions alongside the human finals. OpenAI won both, one in algorithms and one in heuristics. A year earlier Przemysław Dębiak had beaten OpenAI in heuristics.",
+    "links": {
+      "The 2025 result": "https://arstechnica.com/ai/2025/07/exhausted-man-defeats-ai-model-in-world-coding-championship/",
+      "The July 9 report": "https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/"
+    }
+  },
+  "b10": {
+    "title": "Moonshot released the weights for Kimi K3, its 2.8-trillion-parameter model"
+  },
+  "s38": {
+    "title": "Google’s Science One linked claims in research papers to the code behind them"
+  },
+  "s34": {
+    "title": "MIT’s robot boats joined together to form a raft"
+  },
+  "s37": {
+    "title": "OpenAI began rolling out ChatGPT Health to US adults"
+  },
+  "b9": {
+    "title": "Ollama reported that 8.9 million developers used its tools"
+  },
+  "w48": {
+    "title": "New York paused permits for some large data centers"
   }
 }

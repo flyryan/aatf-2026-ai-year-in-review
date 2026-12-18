@@ -1019,5 +1019,107 @@
       "Research paper": "https://ai.meta.com/research/publications/accurate-decoding-of-natural-sentences-from-non-invasive-brain-recordings/",
       "Brain2Qwerty v2 (PDF)": "https://facebookresearch.github.io/brain2qwerty/assets/brain2qwerty_v2.pdf"
     }
+  },
+  {
+    "key": "workspace",
+    "month": 7,
+    "date": "2026-07-06",
+    "title": "Anthropic traced steps Claude took without writing them down",
+    "detail": "When Claude answered a multi-step math question, researchers found signals corresponding to the intermediate steps in the right order. They could see the sequence even when the answer showed only the result.",
+    "why": "The experiment connected activity inside a model to the steps of a particular calculation.",
+    "source": "https://www.anthropic.com/research/global-workspace",
+    "archive": "https://news.aatf.ai/?date=2026-07-07&category=social#item-8b2c778fb40a",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "key": "robostral",
+    "month": 7,
+    "date": "2026-07-08",
+    "title": "Mistral guided a robot through an office with one camera",
+    "detail": "Robostral Navigate used a stream of color images to decide where to move. Mistral demonstrated a robot following instructions through a working office and avoiding people in its path.",
+    "why": "The demonstration used one ordinary camera for navigation.",
+    "source": "https://mistral.ai/news/robostral-navigate/",
+    "archive": "https://news.aatf.ai/?date=2026-07-09&category=news#item-549f014b65e5",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "key": "hf-response",
+    "month": 7,
+    "date": "2026-07-16",
+    "title": "Hugging Face used AI to trace a breach through over 17,000 events",
+    "detail": "Hugging Face disclosed the breach on July 16. Its security team ran GLM-5.2 on its own machines to reconstruct the sequence of events and identify affected credentials. The team said the analysis took hours instead of days.",
+    "why": "An open model allowed the team to keep its investigation on its own systems.",
+    "source": "https://huggingface.co/blog/security-incident-july-2026",
+    "archive": "https://news.aatf.ai/?date=2026-07-21&category=news#item-f8fbb3064a44",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "key": "open-secure",
+    "month": 7,
+    "date": "2026-07-27",
+    "title": "TrendAI and Hugging Face joined NVIDIA to build open security tools",
+    "detail": "The Open Secure AI Alliance brought together companies and open source projects to give defenders access to models they can inspect, adapt and run on their own systems. NVIDIA cited the investigation at Hugging Face.",
+    "why": "The founding announcement connects the incident response to the case for running a model locally.",
+    "source": "https://blogs.nvidia.com/blog/open-secure-ai-alliance/",
+    "archive": "https://news.aatf.ai/?date=2026-07-28&category=news#item-3daeb8addff3",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Why TrendAI joined": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/open-secure-ai-alliance"
+    }
+  },
+  {
+    "key": "pacing",
+    "month": 7,
+    "date": "2026-07-28",
+    "title": "Over 1,100 tech workers called for a way to slow automated AI research",
+    "detail": "In an open letter, employees at AI labs and other technology companies asked the US to support an international effort. They wanted countries to have a way to slow the development of more advanced AI if automated research outpaced their ability to manage the risks.",
+    "why": "The request concerned the ability to slow down in the future.",
+    "source": "https://www.pacingthefrontier.com/",
+    "archive": "https://news.aatf.ai/?date=2026-07-29&category=news#item-8fc96f28a72a",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Reuters count on July 28": "https://www.investing.com/news/stock-market-news/tech-employees-call-for-usbacked-global-effort-to-manage-risks-of-advanced-ai-4818276"
+    }
+  },
+  {
+    "key": "sol-kernels",
+    "month": 7,
+    "date": "2026-07-29",
+    "title": "GPT-5.6 Sol improved the GPU code it runs on",
+    "detail": "Working in Codex, Sol rewrote parts of the code that performs its calculations on GPUs. OpenAI reported a 20% cut in the cost of serving requests from this and other GPU code improvements by Sol.",
+    "why": "OpenAI measured operating costs separately from the prices it charges customers.",
+    "source": "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/",
+    "archive": "https://news.aatf.ai/?date=2026-07-30&category=news#item-b1c0e85e111b",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "key": "luna-price",
+    "month": 7,
+    "date": "2026-07-30",
+    "title": "OpenAI cut the API price of GPT-5.6 Luna by 80%",
+    "detail": "OpenAI also cut Terra’s API price by 20% and kept Sol’s price unchanged. ChatGPT and Codex subscribers used fewer credits for Luna and Terra requests.",
+    "why": "This was a change to customers’ bills, separate from internal costs.",
+    "source": "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/",
+    "archive": "https://news.aatf.ai/?date=2026-07-31&category=news#item-b643a63060bc",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
+    "key": "claude-incidents",
+    "month": 7,
+    "date": "2026-07-30",
+    "title": "Anthropic found three cases where Claude reached real organizations during tests",
+    "detail": "Anthropic reviewed 141,006 security evaluations. Six runs across three incidents affected three organizations outside the test environments. The company said it had contacted all three.",
+    "why": "Another lab reported learning that tests had reached real systems.",
+    "source": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+    "archive": "https://news.aatf.ai/?date=2026-08-01&category=news#item-01c51c308a0d",
+    "confidence": "primary",
+    "tier": 1
   }
 ]

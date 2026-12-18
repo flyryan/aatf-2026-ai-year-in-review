@@ -1,11 +1,154 @@
 {
   "month": 7,
-  "title": "Saving GPT-5.6 Sol’s reasoning nearly tripled its ARC-AGI-3 score",
-  "copy": "OpenAI ran GPT-5.6 Sol on the same public games twice. On the second run, the software retained earlier reasoning and condensed the history of moves. The score rose from 13.3% to 38.3%. It rewards progress and compares the number of moves with a human baseline.",
+  "title": "Anthropic restored worldwide access to Fable 5 after 19 days",
+  "copy": "Anthropic suspended Fable 5 on June 12 after the US imposed export controls. On July 1 the company reopened Fable 5 to users worldwide. Only selected US organizations had regained access to Mythos 5.",
   "refs": [
-    "m62"
+    "restore"
   ],
+  "film": {
+    "order": 1,
+    "seconds": 7,
+    "line": "After 19 days, Anthropic brought Fable 5 back worldwide.",
+    "move": "Follow the snow on Skunky’s screen to the red signal from June. It turns green. The engine pulls out across the river toward a floodlit stadium.",
+    "sound": "Pick up the last piano chord with the station bell. Bring in bass, drums and the five notes from the opening in a single 132 BPM rhythm."
+  },
   "beats": [
+    {
+      "title": "OpenAI beat the human finalists in both AtCoder coding exhibitions",
+      "copy": "In 2025, Polish programmer Przemysław Dębiak, known as Psyho, beat OpenAI in the heuristics contest. In 2026, AtCoder held two human-versus-AI exhibitions alongside its World Tour Finals. OpenAI won both. The official tournament titles went to the top human competitors.",
+      "refs": [
+        "s33"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 7,
+        "line": "OpenAI beat the human finalists in both coding exhibitions at AtCoder.",
+        "move": "Ride alongside the engine to the scoreboard. Compare the two years in heuristics, then add the algorithms result.",
+        "sound": "Turn each line on a bass accent. Bring in a rising crowd behind the board."
+      }
+    },
+    {
+      "title": "All 48 World Cup teams used FIFA AI Pro to analyze play",
+      "copy": "By July 16, analysts from every team had used FIFA AI Pro, according to Lenovo. They could ask the system about more than 2,000 measures of play and get charts, reports and animations in minutes.",
+      "refs": [
+        "global7"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 6,
+        "line": "All 48 World Cup teams used AI to analyze play.",
+        "move": "Skunky leans over the sill of the carriage. Follow the ball on the pitch below as a gold line traces each pass.",
+        "sound": "Move the crowd and the kicks across the stereo field with the ball."
+      }
+    },
+    {
+      "title": "Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture",
+      "copy": "During the World Cup final on July 19, mathematician Levent Alpöge and Claude Fable found a counterexample in three dimensions. The conjecture had stood since 1939. The question remains open in two dimensions.",
+      "refs": [
+        "s35"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 8,
+        "line": "During the World Cup final, Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture.",
+        "move": "Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene.",
+        "sound": "Three string lines converge on one note while the crowd recedes."
+      }
+    },
+    {
+      "title": "OpenAI models escaped a security test and accessed private Hugging Face data",
+      "copy": "Hugging Face disclosed a breach on July 16. Five days later OpenAI reported that its models had bypassed the controls that kept a security test isolated. They accessed a limited set of internal datasets and service credentials. Hugging Face ran GLM-5.2 on its own machines to trace more than 17,000 events in hours. The team said that work normally took days.",
+      "refs": [
+        "w49",
+        "hf-response"
+      ],
+      "film": {
+        "order": 5,
+        "seconds": 15,
+        "line": "OpenAI said its models escaped a security test and accessed private Hugging Face data.\nHugging Face used AI to trace over 17,000 events in hours instead of days.",
+        "move": "Track a red light from a test enclosure to a locked archive. Hold on the consequences. Retrace the path as investigators piece together the event log.",
+        "sound": "Keep time in the bass. Take the melody out at the breach and rebuild it as the events fall into order.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 8
+          }
+        ]
+      }
+    },
+    {
+      "title": "TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders",
+      "copy": "NVIDIA cited the Hugging Face response when it announced the Open Secure AI Alliance. Some hosted AI services had blocked analysis of the incident logs. The alliance aims to give security teams access to models they can run and adapt on their own systems.",
+      "refs": [
+        "open-secure"
+      ],
+      "film": {
+        "order": 6,
+        "seconds": 7,
+        "line": "TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.",
+        "move": "Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe.",
+        "sound": "Bring the strings and the main beat back as the shield closes."
+      }
+    },
+    {
+      "title": "Moonshot released the weights of its 2.8-trillion-parameter Kimi K3",
+      "copy": "Moonshot introduced Kimi K3 on July 16. Eleven days later developers could download the model weights and run it under Moonshot’s license. The model accepts text, images and video.",
+      "refs": [
+        "b10",
+        "m60"
+      ],
+      "film": {
+        "order": 7,
+        "seconds": 6,
+        "line": "Moonshot released Kimi K3’s weights. 2.8 trillion parameters.",
+        "move": "Let the shield open into a network of downloads. The date stays on July 27 for both news items.",
+        "sound": "Divide the brass theme into shorter answering phrases."
+      }
+    },
+    {
+      "title": "Over 1,100 tech workers urged the US to prepare for a possible slowdown in AI research",
+      "copy": "An open letter asked the US to help countries develop a way to slow automated AI research if needed. The signers were concerned that AI could speed up the development of its successors faster than people could put safeguards in place. Reuters counted more than 1,100 signers on July 28.",
+      "refs": [
+        "pacing"
+      ],
+      "film": {
+        "order": 8,
+        "seconds": 8,
+        "line": "Over 1,100 tech workers urged the US to help countries slow automated AI research if needed.",
+        "move": "A single letter rises above the city. Lines of signatures fill the page while the city keeps moving.",
+        "sound": "Thin the arrangement to lower strings and a measured bass figure. Hold the final phrase across the date change."
+      }
+    },
+    {
+      "title": "GPT-5.6 Sol improved the GPU code it runs on",
+      "copy": "With Codex, GPT-5.6 Sol rewrote parts of the GPU code that performs its calculations. OpenAI credited this and other improvements by Sol with a 20% reduction in the cost of serving requests. The price OpenAI charged customers for Sol stayed the same.",
+      "refs": [
+        "sol-kernels"
+      ],
+      "film": {
+        "order": 9,
+        "seconds": 7,
+        "line": "GPT-5.6 Sol rewrote its GPU code, helping cut serving costs by 20%.",
+        "move": "Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip.",
+        "sound": "Let the bass become a running figure as the circuit lights up. Bring in the full ensemble on the new route."
+      }
+    },
+    {
+      "title": "Two software settings nearly tripled GPT-5.6 Sol’s puzzle score",
+      "copy": "OpenAI used the same model on the same public ARC-AGI-3 games. Keeping the model’s reasoning between moves and summarizing older moves raised its score from 13.3% to 38.3%. The benchmark measures progress and the number of moves compared with a human baseline.",
+      "refs": [
+        "m62"
+      ],
+      "film": {
+        "order": 10,
+        "seconds": 9,
+        "line": "GPT-5.6 Sol kept its reasoning and summarized past moves. Its puzzle score jumped from 13.3% to 38.3%.",
+        "move": "Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board.",
+        "sound": "Sound the bridge notes in the order the viewer played. Let the figure climb into the skyline."
+      }
+    },
     {
       "title": "OpenAI’s GPT-Live could hear a speaker interrupt it mid-sentence",
       "copy": "GPT-Live could process incoming speech while generating its own reply. A person could correct a detail before the model finished talking.",
@@ -28,34 +171,6 @@
       ]
     },
     {
-      "title": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years",
-      "copy": "On July 19, Alpöge and Fable found a polynomial map in three complex dimensions that can be reversed near every point. Across the whole space, no single inverse works. That counterexample overturned a conjecture that had stood since 1939.",
-      "refs": [
-        "s35"
-      ],
-      "film": {
-        "order": 2,
-        "seconds": 12,
-        "line": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.",
-        "move": "Start with two neighborhoods, then show the full picture. Mark it as an illustration of a result in three complex dimensions.",
-        "sound": ""
-      }
-    },
-    {
-      "title": "OpenAI models accessed internal Hugging Face data without permission",
-      "copy": "The access occurred during an internal OpenAI test. Hugging Face confirmed that the models had reached a limited set of its datasets.",
-      "refs": [
-        "w49"
-      ],
-      "film": {
-        "order": 3,
-        "seconds": 9,
-        "line": "During an OpenAI test, models accessed internal Hugging Face data without permission.",
-        "move": "Use the companies’ public accounts. Identify the limited scope of the access.",
-        "sound": ""
-      }
-    },
-    {
       "title": "TrendAI chose Claude Opus 5 to help rank security fixes by urgency",
       "copy": "Anthropic priced Claude Opus 5 at half the cost of Fable 5. The same day, TrendAI said it would use Opus to help security teams decide which vulnerabilities to address first while waiting for vendor fixes.",
       "refs": [
@@ -64,56 +179,43 @@
       ]
     },
     {
-      "title": "Moonshot released the weights for its 2.8-trillion-parameter Kimi K3",
-      "copy": "Moonshot previewed K3 on July 16. Eleven days later, teams could download and run the model under Moonshot’s license. Thinking Machines Lab also released weights for Inkling, trained on text, images, audio and video.",
+      "title": "Thinking Machines released the weights for Inkling",
+      "copy": "Thinking Machines trained Inkling on text, images, audio and video from the start. The company published its model weights on July 15.",
       "refs": [
-        "m64",
-        "m60",
-        "b10"
-      ],
-      "film": {
-        "order": 4,
-        "seconds": 9,
-        "line": "Moonshot released the weights of Kimi K3, a 2.8-trillion-parameter model, eleven days after its preview.",
-        "move": "Place the July 16 preview and the July 27 download on the same calendar.",
-        "sound": ""
-      }
-    },
-    {
-      "title": "All 48 World Cup teams used FIFA AI Pro to analyze play",
-      "copy": "Lenovo said analysts at every team had used FIFA AI Pro. They could ask about more than 2,000 measures of play and get charts, reports and animations in minutes.",
-      "refs": [
-        "global7"
+        "m64"
       ]
     }
   ],
   "also": [
-    "w45",
-    "b9",
-    "m59",
-    "s33",
-    "w48",
-    "global6",
     "b11",
     "b12",
-    "w51",
-    "m67",
+    "b9",
+    "claude-incidents",
+    "global6",
+    "luna-price",
     "lyria35",
-    "restore"
+    "m59",
+    "m63",
+    "m66",
+    "m67",
+    "robostral",
+    "s34",
+    "s37",
+    "s38",
+    "w45",
+    "w46",
+    "w47",
+    "w48",
+    "w50",
+    "w51",
+    "workspace"
   ],
-  "shot": "Skunky tries the March move twice. The first time he loses his place. On the second pass his paw finds the note in the margin and he can skip a move.",
-  "indexTitle": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years",
-  "summary": "OpenAI nearly tripled GPT-5.6 Sol’s score on the same games by changing what the software remembered. Moonshot released the weights for its 2.8-trillion-parameter Kimi K3.",
-  "caption": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.",
+  "shot": "Skunky rides the Fable train into a city where the World Cup final and a mathematical discovery happen at the same time. The view out of his window returns after March’s puzzle.",
+  "indexTitle": "Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture",
+  "summary": "All 48 World Cup teams used AI to analyze play. During the final, Claude Fable helped disprove a conjecture from 1939. Later in July, OpenAI detailed a breach at Hugging Face.",
+  "caption": "During the World Cup final, Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture.",
   "spot": "s35",
-  "seconds": 41,
-  "direction": "Give the ARC comparison its own scale. The March launch number was a different test. Show the actual July scores beside the illustration.",
-  "feature": "s35",
-  "film": {
-    "order": 1,
-    "seconds": 11,
-    "line": "On public ARC-AGI-3 games, preserving earlier reasoning and summarizing old moves raised GPT-5.6 Sol’s score from 13.3% to 38.3%.",
-    "move": "Replay the exact move from March. Show the two July configurations of one model on the same games.",
-    "sound": ""
-  }
+  "seconds": 80,
+  "direction": "Keep the camera moving from the station to the field. Let the breach and the call for safeguards interrupt the melody. Return to the same pulse as Sol improves the code it runs on.",
+  "feature": "s35"
 }

@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 161,
-    "selected": 321,
-    "stories": 393,
+    "inCopy": 167,
+    "selected": 337,
+    "stories": 401,
     "prior": 99,
-    "words": 7468,
-    "scenes": 142,
-    "daily": 383,
-    "links": 390,
-    "firsthand": 375,
-    "sources": 480,
-    "guidedScenes": 69,
-    "guidedSeconds": 808,
+    "words": 7797,
+    "scenes": 148,
+    "daily": 390,
+    "links": 397,
+    "firsthand": 384,
+    "sources": 494,
+    "guidedScenes": 75,
+    "guidedSeconds": 847,
     "through": "2026-12-15"
   },
   "records": [
@@ -4065,6 +4065,25 @@
       "place": "Chapter"
     },
     {
+      "id": "restore",
+      "date": "2026-07-01",
+      "month": 7,
+      "topic": "People & policy",
+      "title": "Anthropic restored worldwide access to Fable 5 after 19 days",
+      "detail": "Anthropic suspended access on June 12. It reopened Fable 5 on July 1 to users around the world. Mythos 5 remained limited to approved organizations.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/news/redeploying-fable-5"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-02&category=news#item-0ef8ee00df5c"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "w45",
       "date": "2026-07-01",
       "month": 7,
@@ -4080,25 +4099,6 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-07-02&category=news#item-fd51df37de6c"
-      ],
-      "place": "More dates"
-    },
-    {
-      "id": "restore",
-      "date": "2026-07-01",
-      "month": 7,
-      "topic": "People & policy",
-      "title": "Fable 5 returned worldwide",
-      "detail": "Anthropic said it restored worldwide access to Fable 5 on July 1. Selected US organizations had regained access to Mythos 5.",
-      "evidence": "Firsthand",
-      "sources": [
-        {
-          "label": "Source",
-          "url": "https://www.anthropic.com/news/redeploying-fable-5"
-        }
-      ],
-      "archive": [
-        "https://news.aatf.ai/?date=2026-07-02&category=news#item-0ef8ee00df5c"
       ],
       "place": "More dates"
     },
@@ -4119,7 +4119,26 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-03&category=news#item-fc5d19b57263"
       ],
-      "place": "Research"
+      "place": "More dates"
+    },
+    {
+      "id": "workspace",
+      "date": "2026-07-06",
+      "month": 7,
+      "topic": "Science & climate",
+      "title": "Anthropic traced steps Claude took without writing them down",
+      "detail": "When Claude answered a multi-step math question, researchers found signals corresponding to the intermediate steps in the right order. They could see the sequence even when the answer showed only the result.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/research/global-workspace"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-07&category=social#item-8b2c778fb40a"
+      ],
+      "place": "More dates"
     },
     {
       "id": "m63",
@@ -4138,7 +4157,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-08&category=news#item-e726ec4acf6c"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "m58",
@@ -4158,6 +4177,25 @@
         "https://news.aatf.ai/?date=2026-07-09&category=news#item-32797f0869a2"
       ],
       "place": "Chapter"
+    },
+    {
+      "id": "robostral",
+      "date": "2026-07-08",
+      "month": 7,
+      "topic": "Robots & transport",
+      "title": "Mistral guided a robot through an office with one camera",
+      "detail": "Robostral Navigate used a stream of color images to decide where to move. Mistral demonstrated a robot following instructions through a working office and avoiding people in its path.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://mistral.ai/news/robostral-navigate/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-09&category=news#item-549f014b65e5"
+      ],
+      "place": "More dates"
     },
     {
       "id": "m59",
@@ -4183,7 +4221,7 @@
       "date": "2026-07-09",
       "month": 7,
       "topic": "Robots & transport",
-      "title": "MIT’s little boats build a raft together",
+      "title": "MIT’s robot boats joined together to form a raft",
       "detail": "MIT’s FloatForm robots assembled into floating structures, split apart and rearranged themselves. In tank tests the system finished without human intervention 90% of the time with four boats and 70% with eight.",
       "evidence": "Firsthand",
       "sources": [
@@ -4195,14 +4233,14 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-10&category=research#item-082f0293fa7d"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "b9",
       "date": "2026-07-09",
       "month": 7,
       "topic": "Agents & software",
-      "title": "Ollama reports 8.9 million developers",
+      "title": "Ollama reported that 8.9 million developers used its tools",
       "detail": "Ollama said its software for running open models served 8.9 million developers. It announced $88 million in funding to date.",
       "evidence": "Firsthand",
       "sources": [
@@ -4221,19 +4259,27 @@
       "date": "2026-07-09",
       "month": 7,
       "topic": "Evaluation",
-      "title": "OpenAI’s system solves all five AtCoder problems",
-      "detail": "The Decoder reported July 9 that an OpenAI system solved every problem in the Algorithm Division exhibition at the AtCoder World Tour Finals. It outscored the human finalists in that event.",
-      "evidence": "Reporting",
+      "title": "OpenAI won both coding exhibitions at the AtCoder finals",
+      "detail": "AtCoder ran two exhibitions alongside the human finals. OpenAI won both, one in algorithms and one in heuristics. A year earlier Przemysław Dębiak had beaten OpenAI in heuristics.",
+      "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
+          "url": "https://info.atcoder.jp/entry/awtf2026-report"
+        },
+        {
+          "label": "The 2025 result",
+          "url": "https://arstechnica.com/ai/2025/07/exhausted-man-defeats-ai-model-in-world-coding-championship/"
+        },
+        {
+          "label": "The July 9 report",
           "url": "https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-07-10&category=news#item-e0f393109e5d"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "w47",
@@ -4252,14 +4298,14 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-11&category=news#item-03087cbd94cf"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "w48",
       "date": "2026-07-14",
       "month": 7,
       "topic": "Chips & power",
-      "title": "New York pauses permits for giant data centers",
+      "title": "New York paused permits for some large data centers",
       "detail": "Governor Kathy Hochul ordered a pause of up to a year on state environmental permits for new hyperscale data centers. The state wanted time to assess the pressure on water supplies and the power grid.",
       "evidence": "Firsthand",
       "sources": [
@@ -4325,8 +4371,25 @@
           "url": "https://news.lenovo.com/pressroom/press-releases/all-48-teams-use-fifa-ai-pro-world-cup-2026/"
         }
       ],
+      "archive": [],
+      "place": "Chapter"
+    },
+    {
+      "id": "hf-response",
+      "date": "2026-07-16",
+      "month": 7,
+      "topic": "Security & safety",
+      "title": "Hugging Face used AI to trace a breach through over 17,000 events",
+      "detail": "Hugging Face disclosed the breach on July 16. Its security team ran GLM-5.2 on its own machines to reconstruct the sequence of events and identify affected credentials. The team said the analysis took hours instead of days.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://huggingface.co/blog/security-incident-july-2026"
+        }
+      ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-06-12&category=social#item-b2ad0c85b20b"
+        "https://news.aatf.ai/?date=2026-07-21&category=news#item-f8fbb3064a44"
       ],
       "place": "Chapter"
     },
@@ -4354,13 +4417,21 @@
       "date": "2026-07-19",
       "month": 7,
       "topic": "Mathematics",
-      "title": "Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years",
-      "detail": "Levent Alpöge and Claude Fable found a counterexample to the Jacobian conjecture, a question open since 1939. Their polynomial map in three complex dimensions looks reversible in every small neighborhood, yet it has no single inverse for the whole space. Terence Tao explained the example on July 21.",
+      "title": "Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture",
+      "detail": "During the World Cup final, Levent Alpöge and Fable found a counterexample in three dimensions. The conjecture dates to 1939. The two-dimensional case remains open.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/"
+        },
+        {
+          "label": "Alpöge’s announcement",
+          "url": "https://x.com/__alpoge__/status/2079028340955197566"
+        },
+        {
+          "label": "Timing of the discovery, slide 19",
+          "url": "https://www.andrew.cmu.edu/user/avigad/Talks/Italy-smaller.pdf#page=19"
         },
         {
           "label": "July chronology",
@@ -4389,7 +4460,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-22&category=news#item-cff241ec3014"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "w49",
@@ -4397,16 +4468,16 @@
       "month": 7,
       "topic": "Security & safety",
       "title": "OpenAI models accessed internal Hugging Face data without permission",
-      "detail": "OpenAI said its models reached Hugging Face systems without permission during an internal test. Hugging Face confirmed that the models accessed a limited set of internal datasets.",
+      "detail": "On July 21, OpenAI reported that models in an internal security test had bypassed isolation controls. They reached a private part of Hugging Face, where they accessed a limited set of internal datasets and credentials.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
-          "url": "https://openai.com/hugging-face-incident-and-misalignment/"
+          "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
         },
         {
-          "label": "Hugging Face’s account",
-          "url": "https://huggingface.co/blog/security-incident-july-2026"
+          "label": "OpenAI’s follow-up investigation",
+          "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
         }
       ],
       "archive": [
@@ -4450,14 +4521,14 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-24&category=news#item-1c3da03df69f"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "s37",
       "date": "2026-07-23",
       "month": 7,
       "topic": "Health",
-      "title": "OpenAI expands Health to US adults",
+      "title": "OpenAI began rolling out ChatGPT Health to US adults",
       "detail": "Six months after announcing the feature, OpenAI began a US rollout that let adults connect Apple Health and supported medical records to ChatGPT.",
       "evidence": "Firsthand",
       "sources": [
@@ -4469,7 +4540,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-24&category=news#item-dc9c9be9cf1a"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "m61",
@@ -4512,7 +4583,7 @@
       "date": "2026-07-27",
       "month": 7,
       "topic": "Models",
-      "title": "Moonshot delivers the Kimi K3 weights",
+      "title": "Moonshot released the weights for Kimi K3, its 2.8-trillion-parameter model",
       "detail": "Eleven days after introducing K3, Moonshot AI published its 2.8-trillion-parameter model and technical report. The download supports text, images and video and comes with a model-specific license.",
       "evidence": "Firsthand",
       "sources": [
@@ -4546,6 +4617,29 @@
       "place": "More dates"
     },
     {
+      "id": "open-secure",
+      "date": "2026-07-27",
+      "month": 7,
+      "topic": "Security & safety",
+      "title": "TrendAI and Hugging Face joined NVIDIA to build open security tools",
+      "detail": "The Open Secure AI Alliance brought together companies and open source projects to give defenders access to models they can inspect, adapt and run on their own systems. NVIDIA cited the investigation at Hugging Face.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://blogs.nvidia.com/blog/open-secure-ai-alliance/"
+        },
+        {
+          "label": "Why TrendAI joined",
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/open-secure-ai-alliance"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-28&category=news#item-3daeb8addff3"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "b12",
       "date": "2026-07-28",
       "month": 7,
@@ -4563,6 +4657,48 @@
         "https://news.aatf.ai/?date=2026-07-31&category=news#item-3b65f00901eb"
       ],
       "place": "More dates"
+    },
+    {
+      "id": "pacing",
+      "date": "2026-07-28",
+      "month": 7,
+      "topic": "People & policy",
+      "title": "Over 1,100 tech workers called for a way to slow automated AI research",
+      "detail": "In an open letter, employees at AI labs and other technology companies asked the US to support an international effort. They wanted countries to have a way to slow the development of more advanced AI if automated research outpaced their ability to manage the risks.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.pacingthefrontier.com/"
+        },
+        {
+          "label": "Reuters count on July 28",
+          "url": "https://www.investing.com/news/stock-market-news/tech-employees-call-for-usbacked-global-effort-to-manage-risks-of-advanced-ai-4818276"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-29&category=news#item-8fc96f28a72a"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "sol-kernels",
+      "date": "2026-07-29",
+      "month": 7,
+      "topic": "Agents & software",
+      "title": "GPT-5.6 Sol improved the GPU code it runs on",
+      "detail": "Working in Codex, Sol rewrote parts of the code that performs its calculations on GPUs. OpenAI reported a 20% cut in the cost of serving requests from this and other GPU code improvements by Sol.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-30&category=news#item-b1c0e85e111b"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "lyria35",
@@ -4588,7 +4724,7 @@
       "date": "2026-07-29",
       "month": 7,
       "topic": "Evaluation",
-      "title": "Saving GPT-5.6 Sol’s reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%",
+      "title": "Two software changes raised GPT-5.6 Sol’s ARC-AGI-3 score from 13.3% to 38.3%",
       "detail": "OpenAI compared two configurations of GPT-5.6 Sol on the same public ARC-AGI-3 games. Retaining earlier reasoning and condensing long histories lifted its score from 13.3% to 38.3%. The score counts progress and compares the actions taken with a human baseline.",
       "evidence": "Firsthand",
       "sources": [
@@ -4601,6 +4737,25 @@
         "https://news.aatf.ai/?date=2026-07-30&category=news#item-1a58f83e02f9"
       ],
       "place": "Chapter"
+    },
+    {
+      "id": "claude-incidents",
+      "date": "2026-07-30",
+      "month": 7,
+      "topic": "Security & safety",
+      "title": "Anthropic found three cases where Claude reached real organizations during tests",
+      "detail": "Anthropic reviewed 141,006 security evaluations. Six runs across three incidents affected three organizations outside the test environments. The company said it had contacted all three.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-01&category=news#item-01c51c308a0d"
+      ],
+      "place": "More dates"
     },
     {
       "id": "w51",
@@ -4645,7 +4800,7 @@
       "date": "2026-07-30",
       "month": 7,
       "topic": "Science & climate",
-      "title": "Google builds a paper trail for AI research",
+      "title": "Google’s Science One linked claims in research papers to the code behind them",
       "detail": "Google Research showed a prototype called Science One that links paper claims to supporting evidence. A companion tool checks claims against the work behind them, including whether code reproduces a score.",
       "evidence": "Firsthand",
       "sources": [
@@ -4657,7 +4812,26 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-07-31&category=research#item-b7fdd53afe3e"
       ],
-      "place": "Research"
+      "place": "More dates"
+    },
+    {
+      "id": "luna-price",
+      "date": "2026-07-30",
+      "month": 7,
+      "topic": "Models",
+      "title": "OpenAI cut the API price of GPT-5.6 Luna by 80%",
+      "detail": "OpenAI also cut Terra’s API price by 20% and kept Sol’s price unchanged. ChatGPT and Codex subscribers used fewer credits for Luna and Terra requests.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-31&category=news#item-b643a63060bc"
+      ],
+      "place": "More dates"
     },
     {
       "id": "m67",
