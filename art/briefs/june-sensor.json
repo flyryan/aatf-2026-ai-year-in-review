@@ -1,0 +1,10 @@
+{
+  "prompt": "Draw ONE fully isolated prop cel on a truly transparent background for the same hand-painted cartoon film. The complete overhead MEG brain scanner from the picture with the short mechanical mounting bracket above. A beautifully painted futuristic 1960s laboratory device made of slightly satin ivory porcelain enamel, gold trim, subtle warm shading and crisp ink line art matching the illustration. Cylindrical, with a hollow scalloped opening on the bottom where a person's head would fit. Viewed slightly from below so the concave dark inner recess is visible. Show all of the cylinder and just the mount on top, no horizontal rails. Perfectly vertical, straight on, centered, frame the complete object 90% of the frame wide, with clear alpha all around. ONLY THE SCANNER. NO head, NO skunk or person, no desk, no mounting rails, no type, no logos, no background, no effects, no lights or waves. Transparent alpha exterior.",
+  "refs": [
+    "masters/june-signals.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1104
+}

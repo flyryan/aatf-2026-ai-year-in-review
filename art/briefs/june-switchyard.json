@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a cinematic widescreen keyframe for this exact ongoing animated AATF film. Same hand inked, cel shaded, gouache newsroom. Continuation between two warm desk scenes. Camera has moved right on the same wood table. Hero shot is a close-up three-quarter view of a handsome art deco railway dispatch switch panel, its teal patinated metal housing with screws and brass rails sitting on the desk. On the panel are six horizontal banks of hundreds of tiny warm green lamps wired into a luminous geometric train-track diagram with a single red fault. One conspicuous small physical brass rocker switch in the middle of the rail network. Miniature teal passenger locomotive and brass canopy at the extreme right background in soft focus. No humans, no Skunky. The railway and console fill the right 60 percent. Moody dark left third holds a title small amber monospace 'June 4, 2026', then cream chunky Gotham headline 'Claude traced tens of thousands of failed AI training runs to one setting in about two hours.' Only 'two hours' amber. No other text or labels anywhere. A cinematic, tactile look moving from 1940s tools to transistor-age electronics. Beautiful reflections, amber to jade.",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/may-editions.png",
+    "masters/june-platform.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

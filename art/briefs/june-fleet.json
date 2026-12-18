@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a single 16:9 cinematic storyboard frame between the two science scenes in this hand painted AATF animated film. Same creamy retro brass robot as reference one. Camera looking steeply down from front into a long modern robotics lab in the same illustration language. EIGHT small identical workstations arranged in two precise rows of four, all in perspective sit on an indigo metal lab table, with small luminous aqua work lights. Each holds one ivory jointed desktop robot arm like the reference with LARGE BLACK CIRCULAR HINGES and fine brass trim, a small gripper carefully inserting a short vertical bright metal dowel pin into a hole in a black block. No fabric, no humans, no faces, no typography on devices, no logos, no other machines. Across upper left on dark navy negative space, small amber monospace 'June 18, 2026' above a cream Gotham headline 'Eight AI agents cut robot training time by more than half.' Accurate mechanical proportions. The camera will pull out from the single pin and arm on the near right to reveal the whole fleet.",
+  "refs": [
+    "masters/may-fold.png",
+    "masters/june-lab.png",
+    "masters/june-gap.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Draw the empty lab as a single background painting for this same film, inked edges and hand shaded surfaces, deep midnight blue dusk and warm blue shadows, in the slight 3/4 perspective of the reference. We need the large wide indigo metal workbench, bare and absolutely clear, matte dark steel blue with smooth satin texture, its long sides receding in perspective. Stand above the front edge of the table, steeply looking down its length. At the rear of the room are the wall, windows, evening city lights outside, small shelf and a few wooden boxes. Centre the back edge of the bench about 27% down the picture. The whole lower 64 percent of picture width is occupied by the plain empty dark steel blue metal worktop. The near edge is out of frame at the bottom. Draw a single smooth continuous surface with no seams or holes. NO ROBOTS, no stations, no equipment, no lights on the workbench, no tools, no characters or people, no words, NO TYPE, no titles, no gradients or border, NO graphic overlays. Full bleed composition. Only the room and the empty workbench.",
+  "refs": [
+    "masters/june-fleet.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1920
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "Paint the next dramatic keyframe of this exact hand-illustrated AATF film, wide 16:9. Same lens, same chip, same desk as the FIRST reference and the exact same happy red-scarfed Skunky watching with delighted bright eyes and no teeth. The camera has gotten much closer to the chip and tilts DOWN. Out of the illuminated center of the iridescent navy chip in the brass magnifier, a three-dimensional miniature CITY has risen. A tiny forest of sky-blue glass skyscrapers with golden lit windows, arranged in a real square street grid among emerald gold silicon traces. A living chip as an urban miniature in perspective. Keep pin contacts. No extra props. Left 34 percent dark ink panel fades into art with readable label 'Jalapeño  ·  June 24, 2026' in amber and the headline in bold cream Gotham 'Codex helped design OpenAI’s first AI chip.'; underneath smaller 'In the lab, the chip ran Codex-Spark.' No other words. Future optimism but always tactile and storybook.",
+  "refs": [
+    "masters/june-silicon.png",
+    "masters/june-departure.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

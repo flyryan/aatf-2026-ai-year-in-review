@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a single extraordinary hand-illustrated cinema frame in this exact AATF film about AI advances. Wide shot. On the right of frame show the same cheerful red bandana mascot Skunky in a neuroscience lab typing on an old-fashioned compact ivory keyboard while SEATED under a conventional adult-sized non-invasive MEG brain scanner. A substantial white vertical dewar cylinder suspended on a heavy support gantry with a rounded open scalloped helmet recess at its base. It cups the top of his head from above leaving his ears and smile visible. Clearly not headphones, no wires on his skin. His left-facing SIDE PROFILE lit up with delight, mouth small dark smile, NO teeth, front of his white tuft peeking out. We see a stream of luminous fine golden and turquoise wave traces in the air tumbling from the sensor toward a band of tiny illuminated letter shapes in the background. A few stars and a city window outside at dusk. Hands poised naturally on a physical keyboard. Tactile black keycaps, brass details, lab in deep indigo blue, pale moonlight, ornate lighting. Left third dark navy negative space for film title 'June 29, 2026' in small amber mono and the cream bold Gotham headline 'Meta’s AI decoded what people typed from brain activity.' Second line '61% word accuracy' in gold. Frame the full correct anatomy of Skunky, eyes focused on typing. A hopeful, futuristic scene. No lab coats, no humans, no visible brain, no extra text.",
+  "refs": [
+    "masters/may-typing.png",
+    "masters/june-departure.png",
+    "masters/june-lab.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

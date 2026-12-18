@@ -4,10 +4,10 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
-const mockups=['departure','platform','signal','hours','lab','gap','line','silicon']
+const mockups=['switchyard','fleet','globe','jalapeno','signals','departure','platform','signal','hours','lab','gap','line','silicon']
 const retired=['stitch','sewing']
-const sets=['concourse','river','workroom','floor']
-const parts=['canopy','engine','coach','watch','cylinders','machine','chip']
+const sets=['concourse','river','workroom','floor','bench']
+const parts=['canopy','engine','coach','watch','cylinders','machine','chip','panel','sensor']
 const masters=[]
 for(const path of ['art/june','public/june'])await mkdir(path,{recursive:true})
 for(const slug of [...mockups,...sets,...parts,...retired]){

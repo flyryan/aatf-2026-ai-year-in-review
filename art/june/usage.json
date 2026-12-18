@@ -1,6 +1,56 @@
 {
-  "totalUSD": 1.4530875,
+  "totalUSD": 2.0448705,
   "masters": [
+    {
+      "name": "june-switchyard",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "201f5bbb72b5d203282d13b6523a4526c7679243fe14dbdfae74e25f657dc51b",
+      "costUSD": 0.071745
+    },
+    {
+      "name": "june-fleet",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "174e5171202016f5f9dce22d7f649b50f91b2a9f489def88f697d930afdea76d",
+      "costUSD": 0.0684765
+    },
+    {
+      "name": "june-globe",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "9f66cf9d7ccf1c2b171146ffb9968fc08049ff2a37f55116ce468f911bb0328f",
+      "costUSD": 0.0837345
+    },
+    {
+      "name": "june-jalapeno",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "99f54a46d92dde51c1b73d1a89d2983d64a9bd1461193ce44d2044a2db64e80a",
+      "costUSD": 0.0822405
+    },
+    {
+      "name": "june-signals",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "9e3d55048b8a39e21440a670d8d7c6e89f355d294822c75bcbfb41034ce82dd4",
+      "costUSD": 0.0809595
+    },
     {
       "name": "june-departure",
       "model": "google/gemini-nano-banana-3",
@@ -122,6 +172,16 @@
       "costUSD": 0.064893
     },
     {
+      "name": "june-bench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "7c5962f421d6f6ec13b81d20d3aeae22a713f9ec6ae2a4aa3cd839ce541995e1",
+      "costUSD": 0.076248
+    },
+    {
       "name": "june-canopy",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -190,6 +250,26 @@
       "alpha": true,
       "sha256": "37e85d149ad0e024cf227e24b9467ca05746040a5e762e99a5c3045a2aef5ab3",
       "costUSD": 0.0609405
+    },
+    {
+      "name": "june-panel",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": true,
+      "sha256": "8a882642b275d1e3f698fb719b631f919f7aa13f51c0b52239a97e27c886d903",
+      "costUSD": 0.0698505
+    },
+    {
+      "name": "june-sensor",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "7711c28cfaf839d3d9fe3625e91194ede49246a76b223370567e4cb3bdb9f4b5",
+      "costUSD": 0.0585285
     },
     {
       "name": "june-stitch",

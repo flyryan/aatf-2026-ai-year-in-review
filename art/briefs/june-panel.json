@@ -1,0 +1,10 @@
+{
+  "prompt": "Redraw ONLY the sloped switchboard housing from the reference as one meticulously isolated prop cel on transparent alpha, in the identical perspective and lighting. A single vintage teal-green heavy enamel wedge shaped console with big narrow brass handles on its left and right and tiny brass corner screws, worn edge reflections and inked classic animation outlines. Show the top, left and front, same 3/4 camera as reference. Its angled front panel must now be entirely empty flat deep petrol teal in a satin finish. This is the plain housing before the machinery has been attached. The large blank recessed rectangular inner face takes most of the visible area. REMOVE every light, rod, switch, button, marking, trace, display and text. No markings. No wires. No shadow outside the prop. No other objects. Nothing but the complete blank console casing on a truly transparent background. Fit every contour fully with a narrow margin, object takes up 92% of width.",
+  "refs": [
+    "masters/june-switchyard.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1410
+}

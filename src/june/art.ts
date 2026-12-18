@@ -1,6 +1,6 @@
 import {resource} from '../overture/film.ts'
 import type {Art} from '../may/art.ts'
-export const cels=['engine','canopy','coach','river','concourse','watch','cylinders','workroom','machine','floor','chip'] as const
+export const cels=['engine','canopy','coach','river','concourse','watch','cylinders','workroom','machine','floor','chip','bench','panel','sensor'] as const
 export type JuneArt=Art & Record<(typeof cels)[number],HTMLImageElement>
 export async function juneArt(){
   const set={} as Pick<JuneArt,(typeof cels)[number]>
