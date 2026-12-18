@@ -195,7 +195,7 @@ def music_box():
 
 
 # Each entry is the first tile of a new quarter-turn. Match mosaic.ts.
-SAILS = (2.38, 3.63, 4.63, 6.38)
+SAILS = (2.38, 3.63, 4.13, 6.38)
 SEATED = .344
 LOCK = 7.25
 
@@ -239,8 +239,14 @@ def puzzle():
         side=(.27,.39,.06,-.08)[i]
         for jn,(x,y) in enumerate(cells):
             accent=jn==len(cells)-1
-            enamel(start+SEATED+.106*(math.hypot(x,y)-1),
-                   -33 if accent else -41,side,uniform(.84,1.28))
+            r=math.hypot(x,y)
+            # Only the three inner tiles on sails 2 and 3 settle before
+            # the 3.1 Pro score. The other 16 arrive in two quick waves.
+            contact=(126.54+(i-1)*.38+.133*(r-math.sqrt(5))
+                     if i in (1,2) and r>2 else start+.106*(r-1))
+            enamel(contact+SEATED,-33 if accent else -41,side,uniform(.84,1.28))
+        if i==2:
+            start+=.5  # Keep the melody on its original beat.
         for k,note in enumerate(notes):
             at=start+.12+.25*k
             pizz(at,note,-29+i*.83,side,.66)

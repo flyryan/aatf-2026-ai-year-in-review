@@ -127,7 +127,8 @@ test('one original sail repeats at quarter turns in time with the music',()=>{
       assert.equal(t.turn,k)
       assert.ok(t.reveal+flipTime<t.show)
       assert.ok(t.show+flipTime<lock)
-      assert.ok(Math.abs(t.show-.106*(Math.hypot(x,y)-1)-turns[k])<1e-7)
+      if((k===1||k===2)&&Math.hypot(x,y)>2)assert.ok(t.show>=5.5&&t.show<turns[3])
+      else assert.ok(Math.abs(t.show-.106*(Math.hypot(x,y)-1)-turns[k])<1e-7)
     }
   }
   const music=read('tools/february-score.py')
@@ -135,6 +136,15 @@ test('one original sail repeats at quarter turns in time with the music',()=>{
   assert.deepEqual(cues,turns)
   assert.equal(Number(music.match(/SEATED = ([.\d]+)/)[1]),flipTime)
   assert.equal(Number(music.match(/LOCK = ([.\d]+)/)[1]),lock)
+})
+
+test('the first score fills 40 percent of the eventual windmill before the second score appears',()=>{
+  const end=puzzleScores[1].at-121
+  const done=t=>pieces.filter(p=>p.show+flipTime<=t).length
+  assert.equal(done(end-.5),18)
+  assert.equal(pieces.filter(p=>p.show<end).length,18)
+  assert.equal(done(lock),45)
+  assert.equal(done(end),Math.round(done(lock)*puzzleScores[0].value/puzzleScores[1].value))
 })
 
 test('the Pro scores appear in order, in the accessible captions and in the February sources',()=>{

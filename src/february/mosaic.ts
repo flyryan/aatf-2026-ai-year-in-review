@@ -3,7 +3,7 @@
 import {type C, type Point, ease, mix, oval, paint, pulse, spot, tint} from '../overture/paint.ts'
 
 export const cols=13,rows=9
-export const turns=[2.38,3.63,4.63,6.38] as const
+export const turns=[2.38,3.63,4.13,6.38] as const
 export const lock=7.25
 // One lacquered sail, starting at the hub and widening towards the tip.
 const blade=[
@@ -31,7 +31,11 @@ function layout(){
       const tile=plan.find(p=>p.x===x && p.y===y)!
       tile.face=face
       tile.turn=k
-      tile.show=at+.106*(Math.hypot(x,y)-1)
+      // Gemini 3 Pro fills 18 of the 45 coloured positions, including
+      // the hub. The outer two sectors wait for the second score.
+      const radius=Math.hypot(x,y)
+      const held=(k===1||k===2)&&radius>2
+      tile.show=held?5.54+(k-1)*.38+.133*(radius-Math.sqrt(5)):at+.106*(radius-1)
     }
   }
   return plan

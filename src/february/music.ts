@@ -85,7 +85,7 @@ export function drawMusic(c:C,w:number,h:number,t:number,reduced:boolean,p:Paint
   const a=w/h,phone=a<1.12
   // The camera stays on the box across both dates. Keep the hinge on the
   // same piece of wood throughout the fold, close-up and final pullback.
-  const time=reduced?(t<8?3.22:t<13.5?11.42:17.87):t
+  const time=reduced?(t<8?3.22:t<13.5?13.21:17.87):t
   const age=Math.max(0,time-8)
   const push=ease(.07,4.03,time)-.35*ease(5.92,8,time)
   const travel=ease(.75,4.25,age)-.96*ease(6.92,9.88,age)

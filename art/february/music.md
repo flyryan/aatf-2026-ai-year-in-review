@@ -58,6 +58,8 @@ The piano uses January's exact notes at 120 beats per minute. The four bars begi
 | 119.000 | 120.000 | E2 | 40 |
 | 120.000 | 121.000 | A1 | 33 |
 
+The first 18 tiles settle before 125.6 seconds. The outer tiles of the next two sails start to turn at 126.54 and 126.92, once the second result appears. Each contact still follows its own tile by 344 milliseconds. The melody stays on the same beat.
+
 ## Into March
 
 The last two piano notes sound at 128.993 and 129.485. The strings hold a D major chord. Bring the next phrase in under the fade around 129.6.
