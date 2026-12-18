@@ -31,7 +31,9 @@ export class Film {
       scene(-1,room)
       scene(0,desk,()=>this.print())
       scene(6.78,[...desk,...room])
-      scene(21,[...desk,...room,art.skyline],()=>this.prepare())
+      // Compile the city shaders during the pause on the last word,
+      // before the camera moves back to Skunky.
+      scene(21,[...desk,...room,art.skyline],()=>this.prepare(),3.2)
       scene(45,desk)
     }
   }

@@ -5,6 +5,7 @@ The browser uses the real audio clock with speaker output suppressed.
 """
 from base64 import b64decode
 from hashlib import sha256
+from os import environ
 from pathlib import Path
 from time import monotonic
 from urllib.parse import urlsplit
@@ -19,7 +20,10 @@ cli.add_argument('--through', action='store_true', help='Also play from the open
 args = cli.parse_args()
 base=args.url.rstrip('/')+'/'
 host=urlsplit(base).netloc
-site=Path('working/overture/site')
+site=Path(environ.get('REVIEW_OUTPUT','working/overture/site'))
+july=(site/'july').is_dir()
+months=['January','February','March','April','May','June']+(['July'] if july else [])
+duration=578 if july else 498
 kind='webkit' if args.phone else 'chrome'
 out=Path('working/qa/hosted')/host.replace(':','-')/('review-'+kind)
 out.mkdir(parents=True,exist_ok=True)
@@ -48,11 +52,16 @@ def ready(p):
     except AssertionError:
         print('Load errors',errors,flush=True)
         raise
-    expect(p.locator('#start time')).to_have_text('8:18')
-    expect(p.locator('#chapters button')).to_have_text(['January','February','March','April','May','June'])
+    expect(p.locator('#start time')).to_have_text(f'{duration//60}:{duration%60:02}')
+    expect(p.locator('#chapters button')).to_have_text(months)
     assert p.evaluate("""()=>[...document.querySelectorAll('#chapters button')].every(
         b=>b.getAttribute('aria-label')==='Play from '+b.textContent)""")
-    wait_for(p,"track.readyState>0 && Math.abs(track.duration-498)<.05")
+    wait_for(p,f"track.readyState>0 && Math.abs(track.duration-{duration})<.05")
+    if p.locator('meta[name="film-audio"]').count():
+        assert p.evaluate(f'track.seekable.length>0 && track.seekable.end(0)>{duration-.1}')
+        if p.evaluate('document.body.dataset.state==="poster"'):
+            assert p.evaluate(r"""()=>performance.getEntriesByType('resource').every(e=>
+              !/\/(january|february|march|april|may|june|july)\//.test(e.name))""")
     assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not errors,errors
 
@@ -89,6 +98,15 @@ def check_site(p):
           return [r.status,r.headers.get('x-robots-tag'),Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('')]
         }""",path)
         assert s==200 and 'noindex' in (directives or '') and digest==sha256(f.read_bytes()).hexdigest(),(path,s,digest)
+    for f in (site/'audio').glob('*.m4a'):
+        data=f.read_bytes()
+        assert data==(Path('public')/months[-1].lower()/'score.m4a').read_bytes()
+        endpoint=base+'audio/'+f.name
+        for start,end in [(0,1),(11129,42380),(len(data)-917,len(data)-1)]:
+            r=p.request.get(endpoint,headers={'Range':f'bytes={start}-{end}'})
+            assert r.status==206 and r.headers['content-range']==f'bytes {start}-{end}/{len(data)}'
+            assert r.body()==data[start:end+1]
+        assert p.request.get(endpoint,headers={'Range':f'bytes={len(data)}-'}).status==416
     for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','art/june/usage.json','public/','working/']:
         assert p.request.get(base+path).status==404,path
     print(len(paths),'files match. Private project and staging paths absent.',flush=True)
@@ -117,7 +135,7 @@ def layout(p):
           })
           return [text.slice(1).map((r,i)=>r.left-text[i].right),text.map(r=>r.top)]
         }""")
-        assert len(gaps)==5 and min(gaps)>15 and max(gaps)-min(gaps)<.5,(w,h,gaps)
+        assert len(gaps)==len(months)-1 and min(gaps)>15 and max(gaps)-min(gaps)<.5,(w,h,gaps)
         assert max(rows)-min(rows)<1,(w,h,rows)
         overlaps=p.evaluate("""()=>{
           const box=selector=>document.querySelector(selector).getBoundingClientRect()
@@ -160,13 +178,20 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('console',lambda m:errors.append(m.text[:175]) if m.type=='error' else None)
     p.on('request',lambda r:errors.append(r.url[:145]) if urlsplit(r.url).netloc not in ('',host) else None)
-    p.on('requestfailed',lambda r:errors.append((r.failure,r.url[:115])) if r.failure!='net::ERR_ABORTED' else None)
+    def failed(r):
+        # Reloading or seeking cancels the obsolete audio range. WebKit
+        # reports this as "cancelled" and Chrome as "net::ERR_ABORTED".
+        if r.failure=='net::ERR_ABORTED':return
+        if r.failure=='cancelled' and urlsplit(r.url).path.startswith('/audio/score-'):return
+        errors.append((r.failure,r.url[:115]))
+    p.on('requestfailed',failed)
     p.on('response',lambda r:errors.append((r.status,r.url[:115])) if r.status>=400 else None)
     p.add_init_script("""{
         window.seeks=0
         window.Audio=new Proxy(window.Audio,{construct(T,args){
           window.track=new T(...args)
           track.addEventListener('seeking',()=>window.seeks++)
+          track.addEventListener('error',()=>console.error('Media error',track.error?.code))
           return track
         }})
         window.addEventListener('securitypolicyviolation', e=>console.error(e.violatedDirective,e.blockedURI))
@@ -186,7 +211,8 @@ with sync_playwright() as pw:
         start=monotonic()
         for t in [2,9,24,38,49,52.1,66,77,86,92.1,106,118,129,131.25,135.5,144,150.3,151.4,157.83,158.37,161,166,
                   172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2,240,246.8,248.8,253,261,266.8,268,272,280,294,303,311,318,327,338,349,357,365,366,367.5,372.5,
-                  374.2,379,389,397,401,411,422,432,440,449,455,461,469,477,482,490,496]:
+                  374.2,379,389,397,401,411,422,432,440,449,455,461,469,477,482,490,496]+(
+                  [498.4,501,508,514,520,529,536,543,549,557,565,572,576] if july else []):
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
@@ -200,7 +226,7 @@ with sync_playwright() as pw:
         game(p)
         p.reload()
         ready(p)
-    for offset in [0,52,92,131,169,238,374]:
+    for offset in [0,52,92,131,169,238,374]+([498] if july else []):
         if offset:
             p.reload()
             ready(p)
@@ -228,7 +254,7 @@ with sync_playwright() as pw:
             continue
         activate(p,'#close')
         state(p,'paused')
-    print(kind,'opening, six chapter jumps and Sources passed',flush=True)
+    print(kind,'opening,',len(months),'chapter jumps and Sources passed',flush=True)
     for time,phrase in [(135,'about 100'),(144,'tea bag'),(151.45,'your phone'),(159.5,'55 games'),(167,'0.51%'),
                         (174,'27-year-old'),(185,'181 times'),(198,'60-year-old'),(208,'Kimi K2.5'),
                         (214,'300'),(216.6,'271 security flaws'),(228,'April 2025'),(235,'four pros'),
@@ -238,14 +264,17 @@ with sync_playwright() as pw:
                         (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'one debug flag'),(389,'Fable 5'),
                         (397,'Sony'),(401,'Miu Hirano'),(411,'suspended Fable'),(422,'ProofCouncil'),
                         (432,'10,080 reactions'),(440,'genome sequencing'),(449,'trained one robot'),(455,'Australia and NZ'),
-                        (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]:
+                        (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
+                        [(501,'Fable'),(508,'AtCoder'),(514,'World Cup'),(520,'conjecture'),(529,'Hugging Face'),
+                         (536,'17,000'),(543,'TrendAI'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else []):
         seek(p,time)
-        wait_for(p,'!track.seeking')
+        wait_for(p,"!track.seeking && !document.getElementById('screen').hasAttribute('aria-busy')")
         label=p.locator('#screen').get_attribute('aria-label')
         assert abs(read(p)-time)<.03 and phrase in label,(time,phrase,label)
         take(p,'seek-'+str(time),True)
-    seek(p,498)
+    seek(p,duration)
     state(p,'end')
+    wait_for(p,"!document.getElementById('screen').hasAttribute('aria-busy')")
     game(p)
     activate(p,'#replay')
     state(p,'playing')
@@ -266,6 +295,12 @@ with sync_playwright() as pw:
     ready(p)
     state(p,'paused')
     assert read(p)==374 and 'Claude' in p.locator('#screen').get_attribute('aria-label')
+    if july:
+        p.goto('about:blank')
+        p.goto(base+'#t=498')
+        ready(p)
+        state(p,'paused')
+        assert read(p)==498 and 'Fable' in p.locator('#screen').get_attribute('aria-label')
     assert p.evaluate('track.paused && !track.muted')
     assert not errors,errors
     print(kind,'seeking, windmill, replay and direct links passed',flush=True)

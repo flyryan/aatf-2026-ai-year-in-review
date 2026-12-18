@@ -1,0 +1,125 @@
+"""Local network checks for the hosted player. Run against wrangler dev --local.
+
+    python tests/review-load.py http://127.0.0.1:8787 [--phone]
+"""
+import argparse
+from time import monotonic
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+from film_browser import silence, state, seek
+
+parser=argparse.ArgumentParser()
+parser.add_argument('url')
+parser.add_argument('--phone',action='store_true')
+args=parser.parse_args()
+base=args.url.rstrip('/')+'/'
+assert urlsplit(base).hostname in ('127.0.0.1','localhost','::1')
+
+with sync_playwright() as pw:
+    browser=pw.webkit.launch() if args.phone else pw.chromium.launch(channel='chrome',args=['--mute-audio'])
+    ctx=browser.new_context(is_mobile=args.phone,has_touch=args.phone,
+        viewport=dict(width=390,height=844) if args.phone else dict(width=1280,height=720))
+    p=ctx.new_page()
+    silence(p)
+    errors=[]
+    requests=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.on('request',lambda r:requests.append(urlsplit(r.url).path))
+    p.add_init_script("""{
+      window.Audio=new Proxy(window.Audio,{construct(T,args){window.track=new T(...args);return track}})
+      const draw=CanvasRenderingContext2D.prototype.drawImage
+      window.missing=[]
+      CanvasRenderingContext2D.prototype.drawImage=function(im,...args){
+        if(im instanceof HTMLImageElement&&(!im.complete||!im.naturalWidth))missing.push(im.src)
+        return draw.call(this,im,...args)
+      }
+    }""")
+    def wait(js):
+        deadline=monotonic()+10
+        while not p.evaluate(js):
+            assert monotonic()<deadline,(js,errors)
+            p.wait_for_timeout(35)
+
+    def load(at=''):
+        p.goto('about:blank')
+        requests.clear()
+        p.goto(base+('#t='+str(at) if at!='' else ''),wait_until='commit')
+        wait("document.querySelector('#start:not(:disabled)')&&document.querySelector('body:not(.loading)')")
+
+    if not args.phone:
+        # Count bytes already arriving for in-flight requests, including
+        # media requests that the browser can end early after metadata.
+        cdp=ctx.new_cdp_session(p)
+        sizes=[]
+        cdp.send('Network.enable')
+        cdp.on('Network.dataReceived',lambda r:sizes.append(r['encodedDataLength']))
+        cdp.send('Network.emulateNetworkConditions',dict(offline=False,latency=60,
+            downloadThroughput=1_250_000,uploadThroughput=512_000))
+        load()
+        elapsed=p.evaluate("Math.round(performance.now())")
+        print('10 Mbps, 60ms latency. Play enabled at',elapsed,'ms after',sum(sizes),'response bytes.')
+        assert sum(sizes)<3_000_000,sizes[-10:]
+        assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/')) for url in requests)
+        cdp.detach()
+
+    # Hold back one plate after a real chapter click. The user can still
+    # pause. Completing the download must respect that choice.
+    load()
+    held=[]
+    p.route('**/june/panel.webp',lambda r:held.append(r))
+    p.locator('#chapters button[data-jump="374"]').click()
+    expect(p.locator('#status progress')).to_be_visible()
+    assert held and p.evaluate('track.paused')
+    p.keyboard.press('k')
+    held.pop().continue_()
+    wait("!document.querySelector('#screen[aria-busy]')&&!track.seeking")
+    state(p,'paused')
+    assert p.evaluate('track.paused&&Math.abs(track.currentTime-374)<.05')
+    p.keyboard.press('k')
+    wait('!track.paused&&track.currentTime>374.1')
+    p.keyboard.press('k')
+    assert not p.evaluate('window.missing')
+
+    # The same image must be retried even on WebKit, which can remember
+    # an interrupted download after reassigning the original image URL.
+    load(0)
+    attempts=[]
+    def fail_once(route):
+        attempts.append(route.request.url)
+        if len(attempts)==1:route.abort()
+        else:route.continue_()
+    p.route('**/march/board.webp*',fail_once)
+    seek(p,163)
+    expect(p.locator('#status')).to_contain_text('retry')
+    p.keyboard.press('k')
+    wait('!track.paused&&track.currentTime>163.2')
+    p.keyboard.press('k')
+    assert len(attempts)==2 and not p.evaluate('window.missing')
+
+    # The latest jump wins, even when an earlier one completes later.
+    p.route('**/overture/skyline.webp',lambda r:held.append(r))
+    seek(p,32)
+    expect(p.locator('#status progress')).to_be_visible()
+    seek(p,134)
+    wait("!document.querySelector('#screen[aria-busy]')&&!track.seeking")
+    held.pop().continue_()
+    wait("performance.getEntriesByType('resource').some(e=>e.name.endsWith('skyline.webp'))")
+    assert p.evaluate('track.paused&&Math.abs(track.currentTime-134)<.05')
+    assert not p.evaluate('window.missing')
+    load(0)
+    p.evaluate("""()=>{
+      const bar=document.querySelector('#position')
+      bar.dispatchEvent(new PointerEvent('pointerdown'))
+      for(let i=1;i<=490;i++){
+        bar.value=String(i)
+        bar.dispatchEvent(new Event('input'))
+      }
+      window.dispatchEvent(new PointerEvent('pointerup'))
+    }""")
+    wait("!document.querySelector('#screen[aria-busy]')&&Math.abs(track.currentTime-490)<.05")
+    assert not any(url.startswith(('/april/','/february/')) for url in requests)
+    assert not p.evaluate('window.missing')
+    assert not errors,errors
+    print('PASS. Cold chapter pause, retry, competing seeks and rapid scrubbing.')
+    browser.close()

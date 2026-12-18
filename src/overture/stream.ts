@@ -40,7 +40,7 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
 type Prepare=()=>void|Promise<void>
 type Progress=(loaded:number,total:number)=>void
 type Scene={
-  start:number,images:HTMLImageElement[],prepare?:Prepare,pending?:Promise<void>,
+  start:number,warmAt:number,images:HTMLImageElement[],prepare?:Prepare,pending?:Promise<void>,
   ready?:boolean,prefetched?:boolean,progress?:Progress,loaded:number
 }
 const scenes:Scene[]=[]
@@ -49,10 +49,10 @@ export function lettering(loading:Promise<unknown>){fonts=loading}
 
 // Start at the first frame of an overlap, listing both shots' art. A scene
 // can share its preparation step with other scenes (e.g. April's butterfly).
-export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap)[],prepare?:Prepare){
+export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap)[],prepare?:Prepare,warmAt=start-14){
   if(!streaming)return prepare?.()
   const plates=images.filter((im):im is HTMLImageElement=>im instanceof HTMLImageElement&&sources.has(im))
-  scenes.push({start,images:[...new Set(plates)],prepare,loaded:0})
+  scenes.push({start,warmAt,images:[...new Set(plates)],prepare,loaded:0})
   scenes.sort((a,b)=>a.start-b.start)
 }
 
@@ -97,8 +97,7 @@ export function need(time:number,progress:Progress){
 
 export function prefetch(time:number){
   for(const shot of scenes){
-    if(shot.start>time+14)break
-    if(shot.start<=time||shot.pending||shot.prefetched)continue
+    if(time<shot.warmAt||shot.start<=time||shot.pending||shot.prefetched)continue
     shot.prefetched=true
     // An explicit visit will retry if the connection was interrupted.
     load(shot).catch(()=>{})
