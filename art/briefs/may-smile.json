@@ -1,0 +1,10 @@
+{
+  "prompt": "Add a cheerful, clearly upturned smile to Skunky in this illustration. Keep the same over-the-shoulder view, pose, proportions, expression in the eye, colors and transparent background. Leave everything else as it is.",
+  "refs": [
+    "masters/may-viewer.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1100
+}

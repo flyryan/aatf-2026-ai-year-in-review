@@ -1,0 +1,10 @@
+{
+  "prompt": "Make a single clean background plate of the supplied animation frame for cel animation. Remove ONLY the cartoon skunk and his arms and tail, preserving EVERYTHING ELSE EXACTLY IN PLACE. Inpaint what he was covering with the rest of that same beige keyboard, the wooden desk and the dark blue wall. All the original visible keys and the keyboard outline must stay in EXACTLY the same positions. The hands disappear entirely, showing the entire keyboard. Keep the beige keys blank. Keep the monitor, screen, brass light, lamp, cord, table and all shadows except those of the missing character. Keep the drawing style, exact light, linework, perspective and pixel positions of the original. The camera is locked. No other objects or characters, no reframing or changes at all elsewhere.",
+  "refs": [
+    "masters/may-typing.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2250
+}

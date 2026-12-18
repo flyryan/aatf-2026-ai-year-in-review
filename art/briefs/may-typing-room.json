@@ -1,0 +1,10 @@
+{
+  "prompt": "Extend this exact scene vertically upward and downward to a taller SQUARE frame only. Keep the entire width of the supplied widescreen drawing. Do not move the camera. Imagine adding 305px of empty space ABOVE the current image and extending it by 132px below, for a total height equal to its width. The original scene is a horizontal band between 30% height and 86.25% height with all proportions and placements preserved exactly. Fill above with the uninterrupted, empty, beautifully softly shaded very dark navy blue wall in the original, extend the very top of the brass lamp. Fill below by continuing Skunky's body, stripe and tail and the edge of the desk very naturally into soft shadow. The smiling skunk, both arms, monitor, lamp, keyboard, wall, desk, pose, lighting and composition remain exactly as supplied. Preserve the character's exact height relative to the monitor. No new objects. No typography. A single continuous, exquisite hand-inked animation cel in the identical style as the original reference, uninterrupted art all the way to the edges.",
+  "refs": [
+    "masters/may-typing.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

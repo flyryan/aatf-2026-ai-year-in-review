@@ -1,0 +1,12 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. A close-up character animation study of the PAWS at the vintage keyboard, from behind and above. Use Skunky’s two little black furry rounded cartoon paws as in reference 1, confidently touch typing on the keyboard visible in reference 2. The monitor is above the frame. Only show his two hands and forearms at a cream-colored mechanical computer keyboard resting on a honey-colored wood desk. Straight on view of the horizontal keys, slightly from above, with the edge of the desk parallel to the bottom of frame. Both paws relax, comfortably arched. They are separated and both resting on the home row, fingers curl softly over the keycaps. See the furry BACK of each paw from the typist’s viewpoint. Each has three short, rounded little fingers bent downwards, one inward thumb hovering over the spacebar. The wrists are relaxed and elbows off screen, curved black fuzzy forearms with three small fine pale silver circuit traces like our first picture from the elbow fading towards the wrists. Both forearms lead down and to the right out of frame. Warm golden lamp highlights across the rounded knuckles. Plush expressive hand-inked 2D animation. No other props, no other body parts or character in frame.",
+  "refs": [
+    "masters/may-typing.png",
+    "masters/may-monitor.png",
+    "masters/may-winter.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1280
+}

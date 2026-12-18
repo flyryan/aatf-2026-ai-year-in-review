@@ -3,11 +3,11 @@ import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {matte} from './character-matte.mjs'
-const studies=['paper','ledger','fold','colossus','winter','typing','compass','hinge','return','funding','workflows']
-const sets=['study','workbench','portrait-bench','memphis','hall','print']
-const parts=['grasp','board','monitor','joy','cheek']
+const studies=['paper','ledger','fold','colossus','winter','typing','keys','compass','hinge','return','funding','workflows']
+const sets=['study','workbench','portrait-bench','memphis','hall','print','empty-keys','typing-room']
+const parts=['grasp','board','cheek']
 // Retain the original receipts without shipping superseded artwork.
-const retired=['account','nib','viewer']
+const retired=['account','nib','viewer','joy','monitor','smile']
 const masters=[]
 for(const path of ['art/may','public/may'])await mkdir(path,{recursive:true})
 for(const slug of [...studies,...sets,...parts,...retired]){
@@ -27,16 +27,19 @@ for(const slug of [...studies,...sets,...parts,...retired]){
   let pipeline=sharp(bytes)
   if(parts.includes(slug)){
     if(!alpha)throw Error('Expected a transparent cel for '+id)
-    // The keyboard and monitor must both survive removal of stray pixels.
-    if(slug!=='monitor'){
-      const {data,info}=await pipeline.raw().toBuffer({resolveWithObject:true})
-      if(info.channels!==4)throw Error('Check alpha on '+id)
-      matte(data,width,height)
-      pipeline=sharp(data,{raw:{width,height,channels:4}})
-    }
+    const {data,info}=await pipeline.raw().toBuffer({resolveWithObject:true})
+    if(info.channels!==4)throw Error('Check alpha on '+id)
+    matte(data,width,height)
+    pipeline=sharp(data,{raw:{width,height,channels:4}})
   }
-  await pipeline.resize({width:spec.width,withoutEnlargement:true})
-    .webp({quality:parts.includes(slug)?92:89,alphaQuality:100,effort:5}).toFile(path)
+  // Keep the original 16:9 frame intact. The square drawing supplies
+  // the ceiling and lower desk outside the original field of view.
+  if(slug==='typing-room'){
+    const frame=await sharp('working/masters/may-typing.png').resize(2048).png().toBuffer()
+    pipeline=pipeline.resize(2048,2036,{fit:'fill'}).composite([{input:frame,left:0,top:528}])
+  }else pipeline=pipeline.resize({width:spec.width,withoutEnlargement:true})
+  const quality=slug==='typing-room'||slug==='empty-keys'?94:parts.includes(slug)?92:89
+  await pipeline.webp({quality,alphaQuality:100,effort:5}).toFile(path)
 }
 const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
 await writeFile('art/may/usage.json',JSON.stringify({totalUSD,masters},null,2)+'\n')
