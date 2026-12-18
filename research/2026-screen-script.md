@@ -252,9 +252,9 @@ Skunky watches a miniature train pull out of a station under a green signal. Sho
 
 **06:25–06:38** · 13 seconds
 
-> On April 21, Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice. The next day, Nature published last year’s results. Both pros had beaten the robot.
+> Sony’s table tennis robot Ace beat seven of eight pros in its latest matches. On April 21, Ace beat Olympic medalist Miu Hirano twice.
 
-Flip the station scoreboard to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. Turn the date to April 22 for the Nature paper. Keep 2025 on the earlier results. *Let the scoreboard flaps echo the two bounces from April.* [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
+Keep the April 2025 result visible. Flip the row beneath it to seven of eight pros beaten from February through April 2026. Turn the second row to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. *Let the scoreboard flaps echo the two bounces from April.* [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
 
 **06:38–06:49** · 11 seconds
 
@@ -264,19 +264,19 @@ Advance to June 12. The signal turns red and the same train brakes to a stop. Ho
 
 **06:49–07:02** · 13 seconds
 
-> Three mathematicians spent four to five weeks on a proof. AI found a different proof in under eight hours.
+> A proof about heat flow took three mathematicians four to five weeks. ProofCouncil’s AI agents found another proof in under eight hours.
 
 Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date. *Let the held note open into the sound of moving water.* [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
 
 **07:02–07:12** · 10 seconds
 
-> Molecule.one tested a change GPT-5.4 suggested. Average reaction yield rose from 16.6% to 25.2%.
+> Molecule.one ran 10,080 reactions to test additives GPT-5.4 suggested. Average yield rose from 16.6% to 25.2%.
 
 Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible. *Two rising notes settle at different pitches.* [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction/)
 
 **07:12–07:22** · 10 seconds
 
-> OpenAI’s o3 suspected a child was missing part of chromosome 22. Follow-up testing confirmed it.
+> OpenAI’s o3 flagged a possible gap in a child’s chromosome 22. A genetic test confirmed the missing piece.
 
 Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives. *Give the confirmation one quiet note.* [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
 
@@ -288,9 +288,9 @@ Follow the gold thread under the needle. Show the cloth feeding forward through 
 
 **07:34–07:44** · 10 seconds
 
-> IBM fit nearly 100 billion transistors on a chip the size of a fingernail.
+> IBM packed nearly 100 billion transistors onto a test chip the size of a fingernail.
 
-Hold on the quiet sewing room. After the date changes, Skunky’s lamp lights up. Trace the chip’s wiring through the magnifying glass until it fills the screen. *Let the lamp click on before the music returns. The five notes from the station pick up as the circuits light.* [Jun 25 · IBM](https://newsroom.ibm.com/2026-06-25-ibm-debuts-worlds-first-sub-1-nanometer-chip-technology)
+Hold on the quiet sewing room. After the date changes, Skunky’s lamp lights up. Follow the wiring through the magnifying glass as a miniature city rises from the chip. *Let the lamp click on before the music returns. The five notes from the station pick up as the circuits light.* [Jun 25 · IBM](https://newsroom.ibm.com/2026-06-25-ibm-debuts-worlds-first-sub-1-nanometer-chip-technology)
 
 ## July
 

@@ -9,12 +9,12 @@ import {consist,rail,signal} from './train.ts'
 import {cues,departDistance,stationDistance} from './timing.ts'
 
 export const junction=7.17
-const platformY=542,platformScale=.55
+export const platformY=542,platformScale=.55
 // The camera matches speed as the engine crosses the jamb, then
 // eases to a halt. The locomotive keeps moving throughout.
 const noseAtBoard=(t:number)=>899+platformScale*(departDistance(t)-departDistance(9.66))
 
-function platformCamera(w:number,h:number,t:number){
+export function platformCamera(w:number,h:number,t:number){
   const opening=wide(w,h,689,281,1095,673,.689,.497)
   const close=wide(w,h,689,232,957,616,.702,.492)
   const travel=ease(8.3,13.3,t)-.96*ease(19.3,23,t)
@@ -22,13 +22,19 @@ function platformCamera(w:number,h:number,t:number){
   // Ride alongside the carriage, then drift to a stop at the board.
   const track=Math.max(0,9.88-t)
   f.left-=244*track*track/(track+.44)-232*ease(21.65,24.12,t)
+  if(t>20.49){
+    // Keep both rails level as the station canopy uncovers the river.
+    const bridge=horizon(w,h,t)
+    const platformTop=platformY-(stopY-bridge.top)*f.width/bridge.width
+    f.top=mix(f.top,platformTop,ease(20.49,22.42,t))
+  }
   return f
 }
 
 function platform(c:C,a:JuneArt,f:Frame,t:number){
   c.save();lens(c,f)
   const parallax=(f.left+58)*.346
-  surround(c,a.concourse,f,-282+parallax,-126,1743,747)
+  surround(c,a.concourse,f,-425+parallax,-182,1743,747)
   c.fillStyle=tint(c,0,346,0,536,'#0c1c2600','#17202fc9','#19151b')
   c.fillRect(f.left-2,346,f.width+4,191)
   // The illuminated time board is fixed to the far platform.
@@ -73,7 +79,7 @@ function concourse(c:C,w:number,h:number,t:number,a:JuneArt){
   c.restore()
 }
 
-const stopX=795,stopY=451,postX=884,postY=156,postScale=1.34
+export const stopX=795,stopY=451,postX=884,postY=156,postScale=1.34
 export const stopNose=(t:number)=>stopX-.866*stationDistance(t)
 export const lantern=(t:number)=>ease(cues.red-.1,cues.red+.1,t)
 export function horizon(w:number,h:number,t:number){
@@ -84,7 +90,7 @@ export function horizon(w:number,h:number,t:number){
   const k=1-.046*follow
   const f=shot(w,h,635+39*follow-327*lead,278,size*k,small?.5:.671,small?.632:.51)
   // The train's red signal and the next watch share one centre and bezel.
-  const zoom=ease(32.63,35.72,t)
+  const zoom=ease(32.63,35.06,t)
   const scale=watchRadius(w,h)/(postScale*34)
   const close=shot(w,h,postX,postY,w/scale,small?.5:.698,small?.622:.519)
   return dolly(f,close,postX,postY,zoom)

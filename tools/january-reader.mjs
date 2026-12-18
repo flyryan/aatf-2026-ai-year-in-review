@@ -3,6 +3,17 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
+  w37:'Anthropic’s filing announcement',copilot:'GitHub’s billing guide',m52:'MiniMax’s model release',s28:'NVIDIA’s Cosmos 3 paper',
+  leiden:'International Mathematical Union statement',m53:'Microsoft AI’s test','federal-preview':'White House executive order',
+  b5:'Amazon’s warehouse test','claude-lines':'Anthropic’s production data',m54:'NVIDIA’s model report',
+  w38:'AirTrunk’s expansion plan','google-spacex':'SpaceX filing with the SEC',m48:'Apple’s Siri preview',w39:'OpenAI’s filing announcement',
+  m49:'Anthropic’s June 9 release',diffusiongemma:'Google’s DiffusionGemma release',ace:'Sony’s match results',maxproof:'MiniMax’s report',
+  m50:'Anthropic’s June 12 suspension notice',w41:'The Information’s reporting',b6:'SpaceX investor announcement',
+  s29:'First Proof preprint',sessions:'Anthropic’s report',m55:'Z.ai’s GLM-5.2 announcement',s31:'Google’s study of follow-up visits',
+  s30:'OpenAI and Molecule.one’s experiment','rare-case':'Boston Children’s and OpenAI’s account',s32:'MIT’s research report',
+  w42:'Five Eyes advisory','patch-planet':'Trail of Bits’ first week',m56:'Anthropic’s Claude Tag announcement',
+  b7:'The Guardian’s investigation in India',w43:'OpenAI’s chip announcement',w44:'IBM’s chip test',
+  m51:'OpenAI’s preview announcement',m57:'Anthropic’s Sonnet 5 release',b8:'Ramp and Revelio Labs’ hiring study',
   'gtig-may':'Google Threat Intelligence Group’s May report','cooling-tower':'UK AI Security Institute’s May evaluation',
   'antigravity-os':'How Google built the prototype',
   'primitive-paper':'Primitive sets and von Mangoldt chains',global5:'Lighthouse Reports’ methods and limitations',
@@ -63,7 +74,7 @@ const extras={
   molmoact2:'For the fold, each gripper has to hang on to its corner as the cloth sags between them. AATF illustrated the motion with a towel in Skunky’s colors.',
   w32:'The deal covered all the computing capacity at Colossus 1. The aerial view is an illustration of the scale of the site.',
   m44:'Skunky’s windmill first appeared in January. AATF animated the snowfall to illustrate the edit. The scene skips the wait for the new video.',
-  s24:'Each brass rod spans one unit. Tilting the top row creates two new pairs at that distance. The six pins illustrate the question. The proof concerns arbitrarily large sets. Will Sawin showed that for arbitrarily large values of n, some sets of n points have more than n^1.014 such pairs.',
+  s24:'In the film, we use one inch as the unit. Each brass rod is that length. Tilting the top row creates two new pairs at that distance. The six pins illustrate the question. The proof concerns arbitrarily large sets. Will Sawin showed that for arbitrarily large values of n, some sets of n points have more than n^1.014 such pairs.',
   'glasswing-update':'The count covers discoveries. Teams still had to test patches and get them to users. April’s lights on the butterfly counted successful attempts in a Firefox lab test, so the two figures measure different things.',
   w36:'Altimeter Capital, Dragoneer, Greenoaks and Sequoia Capital led the round. The illustration on the page shows Colossus 1, the data center Anthropic booked earlier in May.',
   m45:'Hundreds of agents worked on files in parallel. Sumner read their output and adjusted the instructions as they went. Eleven days passed between the first commit and the May 14 merge. The team still had work to do before it could ship the rewrite.',
@@ -122,9 +133,9 @@ function chapter(month,start,end){
   let time=start
   const sec=shots.map(({film,title,copy,refs})=>{
     const id=refs[0],record=index.get(id)
-    if(!record||used.has(id)||!extras[id])throw Error('Check story ID '+id)
+    if(!record||used.has(id)||(month<6&&!extras[id]))throw Error('Check story ID '+id)
     used.add(id)
-    const related=month===5?refs.slice(1).map(ref=>{
+    const related=month>=5?refs.slice(1).map(ref=>{
       if(!index.has(ref))throw Error('Missing related story '+ref)
       used.add(ref)
       return index.get(ref)
@@ -135,7 +146,7 @@ function chapter(month,start,end){
       record.sources.push({label:'1975 paper, p. 91',url:'https://static.renyi.hu/~p_erdos/1975-27.pdf#page=9'})
     }
     const ui='<section id="story-'+id+'"><button data-jump="'+time+'" aria-label="Play '+clock(time)+' · '+html(title)+'"><span aria-hidden="true">▶</span> '+clock(time)+' · '+date+'</button>'+
-      '<h3>'+html(title)+'</h3><p>'+html(copy)+'</p><p>'+html(extras[id])+'</p>'+links(record,related)+'</section>'
+      '<h3>'+html(title)+'</h3><p>'+html(copy)+'</p>'+(extras[id]?'<p>'+html(extras[id])+'</p>':'')+links(record,related)+'</section>'
     time+=film.seconds
     return ui
   })
@@ -147,11 +158,9 @@ function chapter(month,start,end){
   ).join('\n')
 }
 
-const may=process.argv.includes('--may')
-const april=may||process.argv.includes('--april')
-const march=april||process.argv.includes('--march')
-const february=march||process.argv.includes('--february')
-const path=may?'may.html':april?'april.html':march?'march.html':february?'february.html':'january.html'
+const last=Math.max(1,months.findLastIndex(m=>process.argv.includes('--'+m.toLowerCase())))
+const [february,march,april,may]=[2,3,4,5].map(n=>last>=n)
+const path=months[last].toLowerCase()+'.html'
 const page=readFileSync('january.html','utf8')
 const jan=chapter(1,52,92)
 let result=page.replace(/<div id="chapterNotes">[\s\S]*?<\/div>/,()=>'<div id="chapterNotes">\n'+jan+'\n</div>')
@@ -160,19 +169,20 @@ if(february){
   const feb=chapter(2,92,131)
   const opening=result.match(/    <button data-jump="0"[\s\S]*?(?=\n    <\/div>\n  <\/dialog>)/)?.[0]
   if(!opening)throw Error('Missing opening notes')
-  const all=[opening,jan,feb],starts=[0,52,92,131,169]
-  if(march)all.push(chapter(3,131,169))
-  const aprilEnd=169+(april?JSON.parse(readFileSync('research/outline/04.json','utf8')).seconds:0)
-  if(april)all.push(chapter(4,169,aprilEnd))
-  const mayEnd=aprilEnd+(may?JSON.parse(readFileSync('research/outline/05.json','utf8')).seconds:0)
-  if(may){starts.push(aprilEnd);all.push(chapter(5,aprilEnd,mayEnd))}
+  const all=[opening,jan,feb],starts=[0,52,92]
+  let time=131
+  for(let i=3;i<=last;i++){
+    const file='research/outline/'+String(i).padStart(2,'0')+'.json'
+    const end=time+JSON.parse(readFileSync(file,'utf8')).seconds
+    starts.push(time);all.push(chapter(i,time,end))
+    time=end
+  }
   const active=all.length-1,slug=months[active].toLowerCase()
-  const time=may?mayEnd:april?aprilEnd:march?169:131
   const menu='<label for="month" class="sr">Browse sources by chapter</label><select id="month">'+
      all.map((_,i)=>'<option value="'+starts[i]+'">'+(months[i]||'Opening')+'</option>').join('')+'</select>'
   const sections=all.map((notes,i)=>'<div data-sources="'+starts[i]+'" hidden>\n'+notes+'\n</div>')
   result=result.replace('Review · January','Review · '+months[active])
-    .replace('Opening and January',may?'Opening, January, February, March, April and May':april?'Opening, January, February, March and April':march?'Opening, January, February and March':'Opening, January and February')
+    .replace('Opening and January',['Opening',...months.slice(1,active)].join(', ')+' and '+months[active])
     .replace('From the beginning <time','Play from the beginning <time')
     .replace('./src/january/january.css','./src/'+slug+'/'+slug+'.css')
     .replace('PT40S">0:40','PT'+(time-starts[active])+'S">'+clock(time-starts[active]))

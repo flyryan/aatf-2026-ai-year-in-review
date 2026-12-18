@@ -1,4 +1,4 @@
-import {type C,ease,mix,oval,paint,spot,tint,type,TAU} from '../overture/paint.ts'
+import {type C,ease,mix,oval,paint,spot,tint,type} from '../overture/paint.ts'
 import {bevel} from './train.ts'
 import {cues} from './timing.ts'
 
@@ -44,9 +44,21 @@ function ticket(c:C,x:number,y:number,width:number,label:string,from:string,prog
 function row(c:C,t:number,i:number){
   const y=i?218:101,at=cues.flips[i]
   const step=(n:number)=>ease(at+.102*n,at+.38+.108*n,t)
-  c.save();c.globalAlpha*=ease(at-.29,at+.12,t)
-  type(c,i?'MATCHES':'ACE',-223,y-38,17.1,'#d6c19b','600 Jet','left',137)
-  type(c,i?'MIU HIRANO   ·   JAPAN':'PROS BEATEN',222,y-38,16,'#d6c19b','600 Jet','right',262)
+  c.save()
+  if(i){
+    c.globalAlpha*=ease(at-.29,at+.12,t)
+    type(c,'MATCHES',-223,y-38,17.1,'#d6c19b','600 Jet')
+    type(c,'MIU HIRANO   ·   JAPAN',222,y-38,16,'#d6c19b','600 Jet','right')
+  }else{
+    // Leave the April 2025 tournament visible above the new results.
+    // The Nature paper was published a year after those matches.
+    type(c,'ACE',-220,35,16,'#d6c19b','600 Jet')
+    type(c,'PROS BEATEN',222,35,16,'#d6c19b','600 Jet','right')
+    type(c,'APR',-160,66,21,cream,'600 Jet','center')
+    type(c,'2025',-43,66,21,cream,'600 Jet','center')
+    for(const [label,x] of [['0',46],['OF',121],['2',197]] as const)
+      type(c,label,x,66,21,cream,'600 Jet','center')
+  }
   c.restore()
   if(!i){
     ticket(c,-225,y,129,'FEB–APR','',step(0),25,cream)
@@ -75,7 +87,7 @@ function row(c:C,t:number,i:number){
 export const rallyAt=(t:number)=>{
   const a=cues.hits,b=cues.returns
   const times=[13.21,a[0],b[0],a[1],b[1],15.57]
-  const x=[-19,-82,0,82,0,-100]
+  const x=[-19,-83.1,0,83.1,0,-100]
   const y=[7,-25,3,-25,3,-12]
   const i=Math.min(4,Math.max(0,times.findLastIndex(q=>q<=t)))
   const u=Math.max(0,Math.min(1,(t-times[i])/(times[i+1]-times[i])))

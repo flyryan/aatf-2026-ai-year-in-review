@@ -1,4 +1,4 @@
-import {type C,ease,mix,oval,paint,pulse,spot,tint} from '../overture/paint.ts'
+import {type C,ease,oval,paint,pulse,spot,tint} from '../overture/paint.ts'
 import {head} from '../overture/face.ts'
 import {chest,collar} from '../overture/arms.ts'
 import {blink} from '../february/desk.ts'
@@ -10,7 +10,7 @@ import {type JuneArt} from './art.ts'
 import {bevel,consist,rail,signal} from './train.ts'
 import {cues,departDistance} from './timing.ts'
 
-const edge='M341 357L1110 484V-265H341Z'
+const edge='M341 357L1340 522V-265H341Z'
 
 // The paws stay planted on the desktop as his chin follows the engine.
 // Reuse the eyelines, pupils, mouth and collar rig from the opening.
@@ -24,7 +24,7 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   const scale=night?.788:.838
   const beat=low?0:blink(t,night?[1.18,4.32,7.76]:[1.73,3.99,6.64])
   c.save();c.clip(new Path2D(edge))
-  c.save();c.translate(904,429);c.rotate(.033+.068*breath+.09*tilt)
+  c.save();c.translate(900,429);c.rotate(.033+.068*breath+.09*tilt)
   c.drawImage(p.tail,-105,-346,412,412);c.restore()
   c.save();c.translate(x-.8*641,y-.8*315)
   c.scale(.8,.8)
@@ -119,6 +119,38 @@ export function deskCamera(w:number,h:number,t:number){
   return dolly(studio,macro,focus,trackY(focus)-35,follow)
 }
 
+// The back of the desk turns a corner before the first coach. Carry the
+// rails across the gap on a miniature bridge built into the station plinth.
+function trestle(c:C,left:number){
+  if(left>=324)return
+  c.save()
+  c.transform(1,slope,0,1,0,375)
+  const iron='#142431',copper='#977655'
+  const l=left-72
+  const cap=tint(c,0,-13,0,23,'#b59156','#233244','#30272a','#775d42')
+  const shadow='M'+l+' 13H262L305 1L313 22H'+l+'Z'
+  paint(c,shadow,'#100f14b3')
+  spot(c,212,16,129,10,'#190c09a6','#210e0900')
+  // A lattice slung underneath the deck, with a short stone abutment
+  // at the point where the track meets the wood.
+  for(let x=200;x>l-68;x-=66){
+    paint(c,'M'+x+' 14l-66 33M'+x+' 47l-66 -33',null,5.3,iron)
+    paint(c,'M'+x+' 13l-66 33M'+x+' 46l-66 -33',null,1.3,copper)
+    paint(c,'M'+x+' 11V48',null,7.2,iron)
+    for(const y of [19,43])oval(c,x,y,1.74,1.63,copper)
+  }
+  c.fillStyle=cap;c.fillRect(l,44,203-l,8)
+  c.fillStyle='#d2a85a';c.fillRect(l,43,203-l,1)
+  paint(c,'M182 11H221L230 44H173Z',tint(c,170,23,230,23,'#352f2c','#5c5345','#987b53'),1.5,iron)
+  paint(c,'M221 11L248 0L261 29L230 44Z','#473728',1.2,iron)
+  paint(c,'M173 42H232L263 28V34L233 49H173Z','#453837',1.6,iron)
+  paint(c,'M'+l+' -19H290L265 10H'+l+'Z',cap,1.24,iron)
+  paint(c,'M'+l+' 8H266L263 17H'+l+'Z',cap,1.36,iron)
+  paint(c,'M'+l+' 9H266',null,1.5,'#fabd6c')
+  for(let x=230;x>l;x-=22)oval(c,x,13,1.3,1.2,'#bf9558')
+  c.restore()
+}
+
 export function railway(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   const f=deskCamera(w,h,t)
   const front=nose(t),travel=departDistance(t)
@@ -126,6 +158,7 @@ export function railway(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   studyRoom(c,a.study,f)
   spot(c,454,352,286,216,'#ffc8635e','#efa14919','#f19f3800')
   spectator(c,a,t,low)
+  trestle(c,f.left)
   platform(c,a,false)
   c.save()
   c.transform(scale,slope*scale,0,scale,0,375)

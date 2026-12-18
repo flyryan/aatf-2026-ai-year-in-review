@@ -383,13 +383,13 @@ On June 10, Sony released scores from February through April. Ace beat seven of 
 
 US export controls barred foreign nationals from using Fable 5 and Mythos 5, even inside the United States. Anthropic said it couldn’t verify users’ nationality in real time, so it suspended access for everyone. The controls ended June 30. Fable 5 returned worldwide on Anthropic’s services July 1. Mythos 5 stayed restricted to approved partners. [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access)
 
-### AI found a second proof in under eight hours. The first took weeks
+### ProofCouncil’s AI found a proof about heat flow in under eight hours
 
-Three mathematicians estimated they spent four to five weeks on a proof. Given the same problem, the AI system ProofCouncil found a different argument in 7 hours and 33 minutes. All three reviewers rated it essentially flawless. First Proof announced the results June 10 and posted the preprint on arXiv June 16. [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
+Three mathematicians estimated they spent four to five weeks proving a result about heat flow. Given the same problem, the AI system ProofCouncil found a different argument in 7 hours and 33 minutes. All three reviewers rated it essentially flawless. First Proof announced the results June 10 and posted the preprint on arXiv June 16. [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
 
 ### Molecule.one’s average reaction yield rose from 16.6% to 25.2% after a GPT-5.4 suggestion
 
-Yield measures how much of the desired product a reaction makes compared with the theoretical maximum. OpenAI and Molecule.one tested GPT-5.4’s suggestion over two rounds of experiments at Maria Lab. Chemists repeated a selection of the tests by hand. [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction/)
+Yield measures how much of the desired product a reaction makes compared with the theoretical maximum. GPT-5.4 proposed using mild oxidants to improve a reaction that joins carbon and nitrogen. In 10,080 tests, Molecule.one’s Maria Lab identified one called TEMPO that improved yields. Chemists repeated a selection of the tests by hand. [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction/)
 
 ### OpenAI’s o3 helped doctors find a missing piece of chromosome 22 in a child
 
@@ -407,7 +407,7 @@ A garment worker told The Guardian that supervisors asked everyone on her line t
 
 OpenAI and Broadcom reported that Jalapeño could run GPT-5.3-Codex-Spark. They designed the chip to run trained models and planned to start deploying it by the end of 2026. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
 
-### IBM fit nearly 100 billion transistors on a chip the size of a fingernail
+### IBM packed nearly 100 billion transistors onto a test chip the size of a fingernail
 
 IBM’s experimental chip held nearly twice as many transistors in the same area as its 2021 design. The research team in Albany stacked parts of each transistor in three dimensions. [Jun 25 · IBM](https://newsroom.ibm.com/2026-06-25-ibm-debuts-worlds-first-sub-1-nanometer-chip-technology)
 

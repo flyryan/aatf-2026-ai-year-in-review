@@ -16,7 +16,7 @@ export function reading(t:number){
   const weeks=ease(35.27,38.89,t),rewind=ease(39.19,cues.calendar,t)
   const u=ease(40.18,cues.hands,t),elapsed=Math.round(u*seconds)
   const h=weeks*3.8*(1-rewind)+elapsed/43200
-  const m=weeks*8.38*(1-rewind)+u*(1+(seconds%3600)/3600)
+  const m=weeks*8.38*(1-rewind)+elapsed/3600
   const text=t<cues.calendar?'4–5 weeks':duration(elapsed)
   return {h,m,text,elapsed,rewind}
 }
@@ -166,11 +166,22 @@ function ribbons(c:C,t:number,foreground:boolean){
   c.restore()
 }
 
-export function watch(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
-  if(low)t=t<40.03?38.85:44.09
+export function bezel(w:number,h:number,t:number){
   const small=w/h<1.12,x=w*(small?.5:.698),y=h*(small?.622:.519)
   const main=watchRadius(w,h)*(1-.148*ease(35.25,37.52,t)+.092*ease(39.32,42.64,t))
-  const r=main/341
+  return {x,y,main,r:main/341}
+}
+
+export function afterglow(c:C,w:number,h:number,t:number){
+  const {x,y,r}=bezel(w,h,t)
+  c.save();c.translate(x,y);c.scale(r,r)
+  ribbons(c,t,false);ribbons(c,t,true)
+  c.restore()
+}
+
+export function watch(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
+  if(low)t=t<40.03?38.85:44.09
+  const {x,y,r,main}=bezel(w,h,t)
   c.save()
   c.fillStyle='#081729';c.fillRect(0,0,w,h)
   spot(c,x,y,main*2.43,main*2.48,'#19586a','#16374d','#112434','#08172900')

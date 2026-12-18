@@ -16,7 +16,7 @@
         "order": 2,
         "seconds": 13,
         "line": "Sony’s table tennis robot Ace beat seven of eight pros in its latest matches. On April 21, Ace beat Olympic medalist Miu Hirano twice.",
-        "move": "Flip the top line to seven of eight pros beaten from February through April. Turn the second row to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7.",
+        "move": "Keep the April 2025 result visible. Flip the row beneath it to seven of eight pros beaten from February through April 2026. Turn the second row to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7.",
         "sound": "Let the scoreboard flaps echo the two bounces from April."
       }
     },
@@ -35,29 +35,29 @@
       }
     },
     {
-      "title": "AI found a second proof in under eight hours. The first took weeks",
-      "copy": "Three mathematicians estimated they spent four to five weeks on a proof. Given the same problem, the AI system ProofCouncil found a different argument in 7 hours and 33 minutes. All three reviewers rated it essentially flawless. First Proof announced the results June 10 and posted the preprint on arXiv June 16.",
+      "title": "ProofCouncil’s AI found a proof about heat flow in under eight hours",
+      "copy": "Three mathematicians estimated they spent four to five weeks proving a result about heat flow. Given the same problem, the AI system ProofCouncil found a different argument in 7 hours and 33 minutes. All three reviewers rated it essentially flawless. First Proof announced the results June 10 and posted the preprint on arXiv June 16.",
       "refs": [
         "s29"
       ],
       "film": {
         "order": 4,
         "seconds": 13,
-        "line": "Three mathematicians spent four to five weeks on a proof. ProofCouncil’s AI agents found another proof in under eight hours.",
+        "line": "A proof about heat flow took three mathematicians four to five weeks. ProofCouncil’s AI agents found another proof in under eight hours.",
         "move": "Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date.",
         "sound": "Let the held note open into the sound of moving water."
       }
     },
     {
       "title": "Molecule.one’s average reaction yield rose from 16.6% to 25.2% after a GPT-5.4 suggestion",
-      "copy": "Yield measures how much of the desired product a reaction makes compared with the theoretical maximum. OpenAI and Molecule.one tested GPT-5.4’s suggestion over two rounds of experiments at Maria Lab. Chemists repeated a selection of the tests by hand.",
+      "copy": "Yield measures how much of the desired product a reaction makes compared with the theoretical maximum. GPT-5.4 proposed using mild oxidants to improve a reaction that joins carbon and nitrogen. In 10,080 tests, Molecule.one’s Maria Lab identified one called TEMPO that improved yields. Chemists repeated a selection of the tests by hand.",
       "refs": [
         "s30"
       ],
       "film": {
         "order": 5,
         "seconds": 10,
-        "line": "Molecule.one ran 10,080 reactions to test GPT-5.4’s idea. Average yield rose from 16.6% to 25.2%.",
+        "line": "Molecule.one ran 10,080 reactions to test additives GPT-5.4 suggested. Average yield rose from 16.6% to 25.2%.",
         "move": "Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible.",
         "sound": "Two rising notes settle at different pitches."
       }
@@ -71,7 +71,7 @@
       "film": {
         "order": 6,
         "seconds": 10,
-        "line": "OpenAI’s o3 suspected a child was missing part of chromosome 22. Doctors confirmed the finding with a genetic test.",
+        "line": "OpenAI’s o3 flagged a possible gap in a child’s chromosome 22. A genetic test confirmed the missing piece.",
         "move": "Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives.",
         "sound": "Give the confirmation one quiet note."
       }
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "title": "IBM fit nearly 100 billion transistors on a chip the size of a fingernail",
+      "title": "IBM packed nearly 100 billion transistors onto a test chip the size of a fingernail",
       "copy": "IBM’s experimental chip held nearly twice as many transistors in the same area as its 2021 design. The research team in Albany stacked parts of each transistor in three dimensions.",
       "refs": [
         "w44"
@@ -114,8 +114,8 @@
       "film": {
         "order": 8,
         "seconds": 10,
-        "line": "IBM fit nearly 100 billion transistors on a chip the size of a fingernail.",
-        "move": "Hold on the quiet sewing room. After the date changes, Skunky’s lamp lights up. Trace the chip’s wiring through the magnifying glass until it fills the screen.",
+        "line": "IBM packed nearly 100 billion transistors onto a test chip the size of a fingernail.",
+        "move": "Hold on the quiet sewing room. After the date changes, Skunky’s lamp lights up. Follow the wiring through the magnifying glass as a miniature city rises from the chip.",
         "sound": "Let the lamp click on before the music returns. The five notes from the station pick up as the circuits light."
       }
     },

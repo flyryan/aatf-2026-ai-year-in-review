@@ -3,7 +3,10 @@ Run from the project root after npm run opening and tools/overture-score.py.
 For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
+Use --june for the first 464 seconds or --june --chapter for 90 seconds.
 Use --may for the first 374 seconds or --may --chapter for 136 seconds.
+Use --may --hall for the butterfly, the racks and the newspaper at 60 fps.
+Use --may --lamp for the 60 fps move from the plant to Google I/O.
 Use --may --typing for a 60 fps detail of the keyboard and the change of weather.
 Use --april for the first 238 seconds or --april --chapter for 69 seconds.
 Use --april --glasswing for the 28-second pan and Mythos story at 60 fps.
@@ -24,7 +27,10 @@ args=argparse.ArgumentParser()
 args.add_argument("--portrait",action="store_true")
 args.add_argument("--january",action="store_true")
 args.add_argument("--february",action="store_true")
+args.add_argument("--june",action="store_true")
 args.add_argument("--may",action="store_true")
+args.add_argument("--hall",action="store_true")
+args.add_argument("--lamp",action="store_true")
 args.add_argument("--typing",action="store_true")
 args.add_argument("--april",action="store_true")
 args.add_argument("--rally",action="store_true")
@@ -45,8 +51,14 @@ if opts.rally and (not opts.april or opts.chapter):
     args.error("Use --april --rally for the flight through the publication date.")
 if opts.ace and (not opts.april or opts.chapter or opts.rally or opts.glasswing):
     args.error("Use --april --ace for the table tennis scene alone.")
+if opts.june and (opts.may or opts.april or opts.march or opts.february or opts.january or opts.flight):
+    args.error("Choose one cut at a time.")
 if opts.may and (opts.april or opts.march or opts.february or opts.january or opts.flight):
     args.error('Choose one cut at a time.')
+if opts.hall and (not opts.may or opts.chapter or opts.lamp or opts.typing):
+    args.error("Use --may --hall to review the server and funding shots.")
+if opts.lamp and (not opts.may or opts.chapter or opts.typing):
+    args.error("Use --may --lamp for the power plant transition.")
 if opts.typing and (not opts.may or opts.chapter):
     args.error("Use --may --typing for the windmill edit.")
 if opts.april and (opts.march or opts.february or opts.january or opts.flight):
@@ -57,16 +69,26 @@ if (opts.march and opts.february) or ((opts.march or opts.february) and (opts.ja
     args.error('Choose one cut at a time.')
 if opts.puzzle and (not opts.february or opts.chapter):
     args.error('Use --february --puzzle for the music box sequence.')
-january=not (opts.may or opts.april or opts.march or opts.february) and (opts.january or opts.chapter or opts.flight)
-edition="May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
+january=not (opts.june or opts.may or opts.april or opts.march or opts.february) and (opts.january or opts.chapter or opts.flight)
+edition="June" if opts.june else "May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
 base="AATF-2026-"+edition
-offset=(238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
-duration=(374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
+offset=(374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
+duration=(464 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
 fps=30
 extra=[]
-if opts.typing:
+if opts.hall:
+    stem=base+"-Hall"+("-Portrait" if opts.portrait else "")
+    offset,duration,fps=343,18,60
+    w,h=(720,1280) if opts.portrait else (1280,720)
+    extra=["-t",str(duration),"-force_key_frames","1,3.79,6.57,11,12.48,16","-af","afade=t=in:d=0.02,afade=t=out:st=17.67:d=0.33"]
+elif opts.lamp:
+    stem=base+"-Lamp"+("-Portrait" if opts.portrait else "")
+    offset,duration,fps=276,22,60
+    w,h=(720,1280) if opts.portrait else (1280,720)
+    extra=["-t",str(duration),"-force_key_frames","6.10,7.44,10.12,11.39,18.40","-af","afade=t=in:d=0.02,afade=t=out:st=21.58:d=0.42"]
+elif opts.typing:
     stem=base+"-Typing"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=297,13,60
     w,h=(720,1280) if opts.portrait else (1280,720)
@@ -96,8 +118,8 @@ elif opts.flight:
     offset,duration,fps=60,17,60
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
-elif opts.may or opts.april or opts.march or opts.february:
-    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28) if offset<t<offset+duration]
+elif opts.june or opts.may or opts.april or opts.march or opts.february:
+    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,385,398,409,422,432,442,454) if offset<t<offset+duration]
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]

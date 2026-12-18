@@ -12,6 +12,7 @@
     "march": "node tools/january-reader.mjs --march && npm run check && node tools/overture-package.mjs --march",
     "april": "node tools/january-reader.mjs --april && npm run check && node tools/overture-package.mjs --april",
     "may": "node tools/january-reader.mjs --may && npm run check && node tools/overture-package.mjs --may",
+    "june": "node tools/january-reader.mjs --june && npm run check && node tools/overture-package.mjs --june",
     "opening:site": "npm run opening && node tools/overture-site.mjs",
     "review:site": "npm run may && node tools/overture-site.mjs --may",
     "check": "tsc --noEmit",
