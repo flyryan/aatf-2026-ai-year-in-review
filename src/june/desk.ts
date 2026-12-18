@@ -1,0 +1,156 @@
+import {type C,ease,mix,oval,paint,pulse,spot,tint} from '../overture/paint.ts'
+import {head} from '../overture/face.ts'
+import {chest,collar} from '../overture/arms.ts'
+import {blink} from '../february/desk.ts'
+import {studyRoom} from '../may/study.ts'
+import {workflows} from '../may/workflows.ts'
+import {lens,shot,dolly} from '../march/camera.ts'
+import {dust,passingPier} from './camera.ts'
+import {type JuneArt} from './art.ts'
+import {bevel,consist,rail,signal} from './train.ts'
+import {cues,departDistance} from './timing.ts'
+
+const edge='M341 357L1110 484V-265H341Z'
+
+// The paws stay planted on the desktop as his chin follows the engine.
+// Reuse the eyelines, pupils, mouth and collar rig from the opening.
+export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
+  const p=a.character
+  const watch=night?ease(1.8,6.6,t):ease(4.28,7.1,t)
+  const tilt=low?0:pulse(t,night?2.52:2.27,.39)
+  const breath=low?0:Math.sin(2.28*t+.3)
+  const x=night?789-6*watch:764+13*watch
+  const y=night?303+6*watch:320-7*tilt-5*watch
+  const scale=night?.788:.838
+  const beat=low?0:blink(t,night?[1.18,4.32,7.76]:[1.73,3.99,6.64])
+  c.save();c.clip(new Path2D(edge))
+  c.save();c.translate(904,429);c.rotate(.033+.068*breath+.09*tilt)
+  c.drawImage(p.tail,-105,-346,412,412);c.restore()
+  c.save();c.translate(x-.8*641,y-.8*315)
+  c.scale(.8,.8)
+  chest(c,0,0);collar(c,p,0,0)
+  c.restore()
+  if(!night){
+    c.save();c.translate(805,318)
+    paint(c,'M-11 31C4 -19 63 -19 75 28L92 109Q72 140 50 119Z',tint(c,25,15,61,93,'#685541','#373038','#151925'),1.8)
+    c.restore()
+  }
+  c.restore()
+  if(!night){
+    spot(c,661,416,63,12,'#201011b3','#10080700')
+    paint(c,'M744 302Q664 309 624 372Q606 419 660 413Q698 398 728 364Z',
+      tint(c,638,311,664,405,'#51433a','#322f32','#1d1c24'),1.86)
+  }
+  c.save();c.translate(x,y+1.52*breath);c.scale(scale,scale)
+  const look=night?-.77+.3*watch:-.63+1.27*watch+.26*tilt
+  const gaze={look,down:night?.87:.84-.12*tilt-.17*watch,blink:beat,wide:.38+.42*tilt+.18*watch,
+    glint:.43+.47*watch,smile:.16+.55*watch+.39*tilt,snap:tilt*.42,quirk:.39+.43*tilt}
+  head(c,p,374+t,0,0,-.071+.083*watch-.039*tilt+.006*breath,low,false,undefined,gaze)
+  c.restore()
+  if(!night){
+    // The far elbow connects behind the cheek. Its fingers cup the
+    // lower edge of the muzzle while the chin stays free to turn.
+    c.save();c.translate(651,418);c.scale(-.767,.767);c.rotate(.065+.012*breath)
+    c.drawImage(a.cheek,-111,-215,177,236)
+    c.restore()
+    spot(c,872,449,72,16,'#261208b8','#1c0e0800')
+    c.save();c.translate(869,446);c.rotate(.027-.056*watch+.012*breath)
+    c.drawImage(a.cheek,-111,-215,177,236)
+    c.restore()
+  }
+}
+
+export const slope=.157,scale=.44
+export const trackY=(x:number)=>375+x*slope
+const exit=694
+export const nose=(t:number)=>exit+scale*departDistance(t)
+function platform(c:C,a:JuneArt,front:boolean){
+  const column=(x:number,y:number,end:number)=>{
+    const height=end-y
+    c.save();c.translate(x,y)
+    spot(c,4,height,37,9,'#1a1108b7','#1a0b0900')
+    const gold=tint(c,-8,0,8,0,...bevel)
+    for(const side of [-1,1]){
+      if(side===1&&x>364||side===-1&&x<35)continue
+      c.save();c.scale(side,1)
+      paint(c,'M0 53Q6 1 54 0H33Q12 19 0 37Z',gold,2.1)
+      c.restore()
+    }
+    c.fillStyle=gold;c.fillRect(-7,-4,14,height)
+    for(const [v,w] of [[3,13],[12,11],[height-19,11],[height-12,15],[height-5,20]]){
+      c.fillStyle=tint(c,-w,0,w,0,...bevel);c.fillRect(-w,v-3,w*2,9)
+      c.fillStyle='#44291e';c.fillRect(-w,v+6,w*2,2)
+    }
+    c.restore()
+  }
+  const k=.56
+  c.save();c.translate(258,trackY(258)-151);c.scale(k,k)
+  if(!front){
+    paint(c,'M-24 264L369 322L571 270L175 205Z','#1d130c83')
+    for(let i=0;i<3;i++)column(144+191*i,100+26*i,217+30*i)
+    for(const i of [0,1,2,3]){
+      c.save();c.translate(118+98*i,121+14*i)
+      c.fillStyle='#332011';c.fillRect(-2,-7,4,40)
+      oval(c,0,36,10,7,'#ffe4a9')
+      paint(c,'M-18 35Q0 7 18 35Z',tint(c,-12,0,14,0,...bevel),2)
+      spot(c,0,36,64,69,'#fff4acb0','#ffa24538','#fe931300')
+      c.restore()
+    }
+  }else{
+    // This slab is between the track and the viewer. The supports
+    // emerge from its top at the same perspective as the canopy.
+    paint(c,'M-49 324L396 394L453 369L9 300Z','#24130897')
+    paint(c,'M-49 301L396 371V388L-49 319Z',tint(c,0,320,0,386,'#214049','#2a2123'),2)
+    paint(c,'M396 371L451 344V363L396 388Z','#694325',2)
+    paint(c,'M-49 301L396 371L451 344L6 274Z',tint(c,0,260,0,379,'#f3dba0','#a87748','#ecc17e'),2)
+    for(let i=0;i<16;i++)paint(c,'M'+(-49+27*i)+' '+(301+4.25*i)+'l56 -27',null,1.4,'#62472db0')
+    for(let i=0;i<4;i++)column(28+122*i,134+i*19.7,299+i*19.2)
+    c.drawImage(a.canopy,0,0,555,555*3/7)
+  }
+  c.restore()
+}
+
+export function deskCamera(w:number,h:number,t:number){
+  const a=w/h,small=a<1.12,follow=ease(4.46,8.23,t)
+  const w0=(small?Math.max(666,826*a):Math.max(952,568*a))*(1.033-.048*ease(0,6.05,t))
+  const studio=shot(w,h,small?647:684,286,w0,small?.5:.689,small?.624:.499)
+  const focus=nose(t)-111
+  const macro=shot(w,h,focus,trackY(focus)-35,small?Math.max(304,a*379):Math.max(393,a*226),small?.5:.675,small?.637:.538)
+  return dolly(studio,macro,focus,trackY(focus)-35,follow)
+}
+
+export function railway(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
+  const f=deskCamera(w,h,t)
+  const front=nose(t),travel=departDistance(t)
+  c.save();lens(c,f)
+  studyRoom(c,a.study,f)
+  spot(c,454,352,286,216,'#ffc8635e','#efa14919','#f19f3800')
+  spectator(c,a,t,low)
+  platform(c,a,false)
+  c.save()
+  c.transform(scale,slope*scale,0,scale,0,375)
+  rail(c,(f.left-50)/scale,(f.left+f.width+50)/scale,0,true)
+  c.restore()
+  signal(c,exit+37,trackY(exit+37)-126,.51,1-ease(cues.green-.095,cues.green+.105,t))
+  c.save();c.transform(scale,slope*scale,0,scale,front,trackY(front))
+  consist(c,a,travel,(f.left-front-30)/scale,(f.left+f.width-front+30)/scale)
+  c.restore()
+  platform(c,a,true)
+  dust(c,f,t,37)
+  c.restore()
+}
+
+export function arrival(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
+  // Traverse the sill once. The books keep their position in the room
+  // until the last frame in which the reader can see them.
+  const k=low?1:ease(.02,1.65,t)
+  passingPier(c,w,h,(t-.11)/1.35,()=>{
+    c.save();c.translate(w*.122*k,0)
+    workflows(c,w,h,13+t,low,a)
+    c.restore()
+  },()=>{
+    c.save();c.translate(-w*.136*(1-k),0)
+    railway(c,w,h,t,low,a)
+    c.restore()
+  },1)
+}

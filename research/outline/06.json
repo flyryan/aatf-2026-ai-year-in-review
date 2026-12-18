@@ -15,8 +15,8 @@
       "film": {
         "order": 2,
         "seconds": 13,
-        "line": "On April 21, Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice. The next day, Nature published last year’s results. Both pros had beaten the robot.",
-        "move": "Flip the station scoreboard to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. Turn the date to April 22 for the Nature paper. Keep 2025 on the earlier results.",
+        "line": "Sony’s table tennis robot Ace beat seven of eight pros in its latest matches. On April 21, Ace beat Olympic medalist Miu Hirano twice.",
+        "move": "Flip the top line to seven of eight pros beaten from February through April. Turn the second row to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7.",
         "sound": "Let the scoreboard flaps echo the two bounces from April."
       }
     },
@@ -43,7 +43,7 @@
       "film": {
         "order": 4,
         "seconds": 13,
-        "line": "Three mathematicians spent four to five weeks on a proof. AI found a different proof in under eight hours.",
+        "line": "Three mathematicians spent four to five weeks on a proof. ProofCouncil’s AI agents found another proof in under eight hours.",
         "move": "Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date.",
         "sound": "Let the held note open into the sound of moving water."
       }
@@ -57,7 +57,7 @@
       "film": {
         "order": 5,
         "seconds": 10,
-        "line": "Molecule.one tested a change GPT-5.4 suggested. Average reaction yield rose from 16.6% to 25.2%.",
+        "line": "Molecule.one ran 10,080 reactions to test GPT-5.4’s idea. Average yield rose from 16.6% to 25.2%.",
         "move": "Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible.",
         "sound": "Two rising notes settle at different pitches."
       }
@@ -71,7 +71,7 @@
       "film": {
         "order": 6,
         "seconds": 10,
-        "line": "OpenAI’s o3 suspected a child was missing part of chromosome 22. Follow-up testing confirmed it.",
+        "line": "OpenAI’s o3 suspected a child was missing part of chromosome 22. Doctors confirmed the finding with a genetic test.",
         "move": "Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives.",
         "sound": "Give the confirmation one quiet note."
       }
