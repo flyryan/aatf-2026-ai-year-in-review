@@ -4,6 +4,7 @@ For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
 Use --may for the first 331 seconds or --may --chapter for 93 seconds.
+Use --may --typing for a 60 fps detail of the keyboard and the change of weather.
 Use --april for the first 238 seconds or --april --chapter for 69 seconds.
 Use --april --glasswing for the 28-second pan and Mythos story at 60 fps.
 Use --april --rally for the flight, printing press and table tennis at 60 fps.
@@ -24,6 +25,7 @@ args.add_argument("--portrait",action="store_true")
 args.add_argument("--january",action="store_true")
 args.add_argument("--february",action="store_true")
 args.add_argument("--may",action="store_true")
+args.add_argument("--typing",action="store_true")
 args.add_argument("--april",action="store_true")
 args.add_argument("--rally",action="store_true")
 args.add_argument("--ace",action="store_true")
@@ -45,6 +47,8 @@ if opts.ace and (not opts.april or opts.chapter or opts.rally or opts.glasswing)
     args.error("Use --april --ace for the table tennis scene alone.")
 if opts.may and (opts.april or opts.march or opts.february or opts.january or opts.flight):
     args.error('Choose one cut at a time.')
+if opts.typing and (not opts.may or opts.chapter):
+    args.error("Use --may --typing for the windmill edit.")
 if opts.april and (opts.march or opts.february or opts.january or opts.flight):
     args.error('Choose one cut at a time.')
 if opts.bridge and (not opts.march or opts.chapter):
@@ -62,7 +66,12 @@ w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
 fps=30
 extra=[]
-if opts.glasswing:
+if opts.typing:
+    stem=base+"-Typing"+("-Portrait" if opts.portrait else "")
+    offset,duration,fps=264,13,60
+    w,h=(720,1280) if opts.portrait else (1280,720)
+    extra=["-t",str(duration),"-force_key_frames","1,2.58,5.15,12","-af","afade=t=in:d=0.02,afade=t=out:st=12.55:d=0.45"]
+elif opts.glasswing:
     stem=base+"-Glasswing"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=169,28,60
     w,h=(720,1280) if opts.portrait else (1280,720)

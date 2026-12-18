@@ -1,0 +1,10 @@
+{
+  "prompt": "Extend this exact square animation drawing vertically at the BOTTOM edge only to a 3:4 portrait frame. Keep the existing square scene occupying the full image width and the upper 75% of the final frame. The original top and the left and right edges stay fixed. Preserve this exact camera, character size, proportions, smile, pose, perspective, monitor and lighting. In the lower quarter continue the illustration directly below the provided image so we see that this little skunk is seated on a simple round dark walnut stool. Show his hips resting on the warm wood seat under him. The base of his white striped fluffy tail curves up behind him. The walnut desktop continues straight, the table support is in the far left, soft dark blue shadow under the desk. Dim, simple and subtly vignetted at the bottom. Same hand-inked feature animation drawing. The original scene is unchanged, only newly paint the unseen lower portion.",
+  "refs": [
+    "masters/may-typing-room.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

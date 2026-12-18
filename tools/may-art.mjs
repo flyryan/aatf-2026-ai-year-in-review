@@ -6,18 +6,19 @@ import {matte} from './character-matte.mjs'
 const studies=['paper','ledger','fold','colossus','winter','typing','keys','compass','hinge','return','funding','workflows']
 const sets=['study','workbench','portrait-bench','memphis','hall','print','empty-keys','typing-room']
 const parts=['grasp','board','cheek']
+const inserts=['typing-seat']
 // Retain the original receipts without shipping superseded artwork.
 const retired=['account','nib','viewer','joy','monitor','smile']
 const masters=[]
 for(const path of ['art/may','public/may'])await mkdir(path,{recursive:true})
-for(const slug of [...studies,...sets,...parts,...retired]){
+for(const slug of [...studies,...inserts,...sets,...parts,...retired]){
   const id='may-'+slug,file='working/masters/'+id
   const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(file+'.json','utf8'))
   const bytes=await readFile(file+'.png')
   if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
      createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Unrecognized master '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
-  if(retired.includes(slug))continue
+  if(retired.includes(slug)||inserts.includes(slug))continue
   const mock=studies.includes(slug),path=(mock?'art':'public')+'/may/'+slug+'.webp'
   if(mock){
     await copyFile('working/art-review/'+id+'.webp',path)
@@ -32,11 +33,20 @@ for(const slug of [...studies,...sets,...parts,...retired]){
     matte(data,width,height)
     pipeline=sharp(data,{raw:{width,height,channels:4}})
   }
-  // Keep the original 16:9 frame intact. The square drawing supplies
-  // the ceiling and lower desk outside the original field of view.
+  // Register the wall above the lamp and the stool below the desk to
+  // the original 16:9 composition. On the right, blend through the
+  // dark coat above the bend so the entire tail comes from one drawing.
   if(slug==='typing-room'){
-    const frame=await sharp('working/masters/may-typing.png').resize(2048).png().toBuffer()
-    pipeline=pipeline.resize(2048,2036,{fit:'fill'}).composite([{input:frame,left:0,top:528}])
+    const frame=await sharp('working/masters/may-typing.png').resize(2048).ensureAlpha().raw().toBuffer()
+    const wall=await pipeline.resize(2048,2036,{fit:'fill'}).extract({left:0,top:0,width:2048,height:555}).png().toBuffer()
+    const ramp=v=>Math.min(1,Math.max(0,v))
+    for(let x=0;x<2048;x++){
+      const bottom=1152-287*ramp((x-1700)/116)
+      for(let y=0;y<1152;y++)
+        frame[4*(y*2048+x)+3]=Math.round(255*ramp(y/24)*ramp((bottom-y)/103))
+    }
+    pipeline=sharp('working/masters/may-typing-seat.png').resize(2048,2600,{fit:'fill'}).composite([
+      {input:wall,left:0,top:0},{input:frame,raw:{width:2048,height:1152,channels:4},left:0,top:528}])
   }else pipeline=pipeline.resize({width:spec.width,withoutEnlargement:true})
   const quality=slug==='typing-room'||slug==='empty-keys'?94:parts.includes(slug)?92:89
   await pipeline.webp({quality,alphaQuality:100,effort:5}).toFile(path)

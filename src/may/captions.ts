@@ -23,7 +23,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number
   }else{
     c.save()
     const fold=low?Number(at===may.fold):windowed(t,8.36,10.36,18.29,19.71)
-    c.scale(w*mix(.704,.562,fold),edge)
+    const winter=low?Number(at===may.winter):windowed(t,may.winter-.61,may.winter+.61,may.compass-.64,may.compass+.64)
+    c.scale(w*mix(mix(.704,.562,fold),.513,winter),edge)
     const blue=(a:number,b:number)=>'rgba(8,25,41,'+mix(a,b,fold)/255+')'
     const shade=c.createRadialGradient(.16,.206,.193,.19,.232,.705)
     shade.addColorStop(0,ink);shade.addColorStop(.42,blue(228,250))

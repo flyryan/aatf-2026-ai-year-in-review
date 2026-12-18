@@ -5,6 +5,8 @@ import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt
 import {news,descriptions} from '../src/may/copy.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,mx,my,yaw,slant,placement} from '../src/may/pins.ts'
 import {arm,lower,upper,span,tool,strip} from '../src/may/folding.ts'
+import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
+import {framing} from '../src/may/typingFrame.ts'
 import {ring} from '../src/may/field.ts'
 import {wingPose} from '../src/may/hall.ts'
 import {april} from '../src/april/timing.ts'
@@ -126,6 +128,58 @@ test('Each strike types exactly one letter or space, followed by a separate Ente
   }
   assert.ok(enter-strikes.at(-1)>.4)
   assert.equal(typedAt(enter),command.length)
+})
+
+test('Skunky presses the painted keys as the letters appear, holding Shift only for M',()=>{
+  const shift=keysInUse[0]
+  assert.deepEqual(keyboard.map(k=>k.at),[...strikes,enter])
+  for(const k of keysInUse){
+    const tip=position(k.at,k.hand).fingers[k.finger]
+    near(tip.x,k.x)
+    near(tip.y,k.y+1.65)
+    near(tip.press,1)
+    near(weight(k.at,k),1)
+  }
+  near(weight(strikes[0],shift),1)
+  near(weight(strikes[1],shift),0)
+  assert.deepEqual(keyboard.filter((_,i)=>command[i]===' ').map(k=>[k.hand,k.finger]),
+    [['left','thumb'],['right','thumb']])
+})
+
+test('The windmill, smile, elbows and working keys all fit in the locked shot',()=>{
+  for(const w of [320,390,768,1010,1280,1920]){
+    for(const aspect of [.4,.46,.5625,.8,1,1.119,1.12,1.33,1.6,16/9,2.66,3.5]){
+      const h=w/aspect
+      const {k,left,top,bottom}=framing(w,h)
+      near(k*(bottom-top),h)
+      assert.ok(top<73 && bottom>550 && bottom<1012)
+      assert.ok(left<270 && left+w/k>867)
+      if(aspect>=1.12)assert.ok(k*(277-left)>w*.41)
+    }
+  }
+})
+
+test('Skunky reaches the keys from his shoulders with constant arm lengths',()=>{
+  const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))
+  for(let frame=0;frame<=660;frame++){
+    const t=frame/60
+    const left=position(t,'left'),right=position(t,'right')
+    for(const p of [left,right]){
+      const {wrist,elbow,shoulder}=p.joints
+      near(distance(elbow,shoulder),arms[p.hand].upper)
+      near(distance(wrist,elbow),arms[p.hand].lower)
+      assert.ok(wrist[0]<elbow[0] && elbow[0]<shoulder[0])
+      assert.ok(shoulder[1]<elbow[1])
+      const {thumb,index,middle,outside}=p.fingers
+      assert.ok(Math.hypot(thumb.x-index.x,thumb.y-index.y)>21)
+      for(const tip of [outside,index])assert.ok(Math.hypot(tip.x-middle.x,tip.y-middle.y)>6)
+      const prev=position(t-1/60,p.hand)
+      assert.ok(Math.hypot(p.x-prev.x,p.y-prev.y)<4)
+      assert.ok(distance(elbow,prev.joints.elbow)<5)
+    }
+    for(const l of Object.values(left.fingers))for(const r of Object.values(right.fingers))
+      assert.ok(Math.hypot(r.x-l.x,r.y-l.y)>16)
+  }
 })
 
 test('Both rigid arms keep their corners from the pinch through touchdown',()=>{

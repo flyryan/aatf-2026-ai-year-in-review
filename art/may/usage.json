@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.8578415,
+  "totalUSD": 1.917504,
   "masters": [
     {
       "name": "may-paper",
@@ -120,6 +120,16 @@
       "alpha": false,
       "sha256": "dfd15ac88607e8358df260cb6133f1bdf628185298ced3d0f1dac99f7dd3832c",
       "costUSD": 0.0714465
+    },
+    {
+      "name": "may-typing-seat",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": false,
+      "sha256": "3a9d2c2212fac2c4d1e965a5c4d7007ce8cf3e17a57ade4fe68adc884b7c2fbb",
+      "costUSD": 0.0596625
     },
     {
       "name": "may-study",
