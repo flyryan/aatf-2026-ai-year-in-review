@@ -9,7 +9,7 @@ scenes=[
     (500.2,'Fable 5'),(509.2,'AtCoder'),(516.25,'48 World Cup teams'),
     (521.89,'in three dimensions'),(529.63,'escaped a sandbox'),
     (537.14,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(545.35,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),
-    (551.4,'Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.'),
+    (551.4,'Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters. GPT-3 had 175 billion parameters. Kimi K3 has 16 times as many.'),
     (559.3,'1,100 tech'),(566.1,'costs by 20%'),(572.62,'13.3% to 38.3%'),
     (577.27,'13.3% to 38.3%')]
 
@@ -63,6 +63,10 @@ with sync_playwright() as pw:
     expect(response).to_contain_text('Claude Opus and Fable')
     expect(response).to_contain_text('GLM-5.2')
     expect(response.locator('a[href="https://huggingface.co/blog/agent-intrusion-technical-timeline"]')).to_have_count(1)
+    kimi=sec.locator('#story-b10')
+    expect(kimi).to_contain_text('2.8 trillion in total, 16 times as many')
+    expect(kimi.locator('a[href="https://arxiv.org/abs/2005.14165"]')).to_have_count(1)
+    expect(kimi.locator('a[href="https://huggingface.co/moonshotai/Kimi-K3"]')).to_have_count(1)
     expect(sec.locator('details summary',has_text='Open Secure AI Alliance')).to_have_count(1)
     expect(sec.locator('#story-open-secure')).to_have_count(0)
     assert sec.locator('a[href^="https://"]').count()>=40

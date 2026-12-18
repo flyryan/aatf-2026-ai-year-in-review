@@ -360,7 +360,7 @@ The spark breaks the glass and opens the safe, exposing the test papers. Pan to 
 
 > Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.
 
-Leave the terminal as the date changes to July 27. Follow the light from the servers around the brass rim. Eight glass panels light up and send rays outward as Moonshot makes Kimi K3 available to download. *Each glass panel rings as it lights up. A rush of air follows the outgoing rays over the harp and violins.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
+Both models start with one square. GPT-3 keeps its single square. With each chime, Kimi K3’s grid grows right and down from the upper left. It reaches four squares across and four down as the globe sends light out around the world. *Each glass panel rings as it lights up. A rush of air follows the outgoing rays over the harp and violins.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
 
 **09:14–09:22** · 8 seconds
 

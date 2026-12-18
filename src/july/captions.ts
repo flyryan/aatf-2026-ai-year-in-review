@@ -1,9 +1,67 @@
 import {type C,ease,tint,type,windowed} from '../overture/paint.ts'
 import {descriptions as earlier} from '../june/captions.ts'
 import {exposure,july} from './timing.ts'
-import {news,narration} from './copy.ts'
+import {news,narration,parameters} from './copy.ts'
 import {amber,sky} from './frame.ts'
+import {parameterLights} from './signals.ts'
 export const descriptions:[number,string][]=[...earlier,...narration]
+
+// One equal-size unit for each model before the first glass chime.
+// Reserve the space before the chart starts so the origin never moves.
+function compare(c:C,t:number,low:boolean,top:number,size:number,w:number,h:number){
+  const {ratio,gpt3Billions}=parameters
+  const cream='#fff7e3'
+  const appear=low?1:ease(july.weights+.47,july.weights+.89,t)
+  if(!appear)return
+  const aspect=w/h,beside=aspect>=.52&&aspect<1.12,stack=beside&&aspect<.8
+  const step=size*(aspect<.8?.607:.695)
+  const column=5.22*size
+  const blockY=2.42*size
+  c.save()
+  c.globalAlpha*=appear
+  if(stack)c.translate(Math.min(.884*w-4.98*size,11.49*size),0)
+  else if(beside)c.translate(w*.45,0)
+  else c.translate(0,top)
+  // Keep the rays visible as they reach the globe. The vignette follows
+  // the two labels when the diagram moves alongside the title.
+  c.save()
+  c.translate((stack?2.3:4.94)*size,(stack?4.08:2.58)*size)
+  c.scale((stack?4.96:8.36)*size,(stack?7.18:4.56)*size)
+  const shade=c.createRadialGradient(0,0,.47,0,0,1)
+  shade.addColorStop(0,sky+'de')
+  shade.addColorStop(.45,sky+'a2')
+  shade.addColorStop(1,sky+'00')
+  c.fillStyle=shade;c.fillRect(-1,-1,2,2)
+  c.restore()
+
+  function block(x:number,y:number,color:string,flash=0){
+    const side=.88*step
+    c.fillStyle=color;c.fillRect(x,y,side,side)
+    c.fillStyle='#ffffff8e';c.fillRect(x,y,side,.115*step)
+    c.fillStyle='#49211033';c.fillRect(x,y+side-.115*step,side,.115*step)
+    if(flash>0){
+      c.fillStyle='rgba(255,255,240,'+flash+')'
+      c.fillRect(x,y,side,side)
+    }
+  }
+  function model(name:string,value:string,ink:string){
+    type(c,name,0,1.23*size,.77*size,cream,'700 Gotham')
+    type(c,value,0,2.105*size,.76*size,ink,'900 Gotham','left',4.92*size)
+    block(0,blockY,ink)
+  }
+  model('GPT-3',gpt3Billions+' billion',cream)
+  if(stack)c.translate(0,3.39*size)
+  else c.translate(column,0)
+  model('Kimi K3',ratio+'× as many',amber)
+  for(const {col,row,hit} of parameterLights){
+    if(!low&&t<hit-.052)break
+    c.save()
+    if(!low)c.globalAlpha*=ease(hit-.052,hit+.074,t)
+    block(col*step,blockY+row*step,amber,low?0:.83*(1-ease(hit,hit+.22,t)))
+    c.restore()
+  }
+  c.restore()
+}
 
 export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const i=news.findLastIndex(s=>s.at<=t)
@@ -34,13 +92,18 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   }
   c.translate(x,y)
   c.globalAlpha*=opacity
-  const headingWidth=at===july.local&&!small?.296*w:area
-  type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',headingWidth)
   let dy=size*.29
-  for(const line of lines){
+  const rows=lines.map(line=>{
     const accent=typeof line!=='string',em=size*(accent?line[1]:1)
     dy+=1.125*em
-    type(c,accent?line[0]:line,0,dy,em,accent?amber:'#fff7e3',accent?'900 Gotham':'700 Gotham','left',area)
+    return {text:accent?line[0]:line,em,accent,baseline:dy}
+  })
+  // Lay down the comparison's soft backing before any headline type.
+  if(at===july.weights)compare(c,t,low,dy,size,w,h)
+  const headingWidth=at===july.local&&!small?.296*w:area
+  type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',headingWidth)
+  for(const {text,em,accent,baseline} of rows){
+    type(c,text,0,baseline,em,accent?amber:'#fff7e3',accent?'900 Gotham':'700 Gotham','left',area)
   }
   c.restore()
 }

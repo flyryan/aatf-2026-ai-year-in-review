@@ -38,9 +38,9 @@ Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its m
 
 ### July 27 · 9:08 · Moonshot released the weights for Kimi K3
 
-Moonshot introduced Kimi K3 on July 16. The model has 2.8 trillion parameters and accepts text, images and video. On July 27, developers could download the weights and run Kimi K3 on their own servers under Moonshot’s license.
+Moonshot introduced Kimi K3 on July 16. On July 27, developers could download the weights and run Kimi K3 on their own servers under Moonshot’s license. The model accepts text, images and video. Each square represents 175 billion parameters, the size of GPT-3. Kimi K3 has 2.8 trillion in total, 16 times as many.
 
-[huggingface.co](https://huggingface.co/moonshotai/Kimi-K3) · [AATF · July 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-af1695d8bc2e) · [kimi.com](https://www.kimi.com/en/blog/kimi-k3) · [AATF · July 17](https://news.aatf.ai/?date=2026-07-17&category=news#item-27afa1e5bdaf)
+[huggingface.co](https://huggingface.co/moonshotai/Kimi-K3) · [OpenAI’s GPT-3 paper](https://arxiv.org/abs/2005.14165) · [AATF · July 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-af1695d8bc2e) · [kimi.com](https://www.kimi.com/en/blog/kimi-k3) · [AATF · July 17](https://news.aatf.ai/?date=2026-07-17&category=news#item-27afa1e5bdaf)
 
 ### July 28 · 9:14 · Over 1,100 tech workers urged the US to prepare for a possible slowdown in AI research
 

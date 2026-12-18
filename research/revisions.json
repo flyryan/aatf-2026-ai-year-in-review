@@ -1122,7 +1122,10 @@
     }
   },
   "b10": {
-    "title": "Moonshot released the weights for Kimi K3, its 2.8-trillion-parameter model"
+    "title": "Moonshot released the weights for Kimi K3, its 2.8-trillion-parameter model",
+    "links": {
+      "OpenAI’s GPT-3 paper": "https://arxiv.org/abs/2005.14165"
+    }
   },
   "s38": {
     "title": "Google’s Science One linked claims in research papers to the code behind them"

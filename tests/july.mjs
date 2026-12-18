@@ -3,14 +3,14 @@ import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {length as previous} from '../src/june/timing.ts'
 import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,marks,exposure} from '../src/july/timing.ts'
-import {news,narration} from '../src/july/copy.ts'
+import {news,narration,parameters} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
 import {breachTip,strike,trail,archiveView,vaultView,pan} from '../src/july/archive.ts'
 import {doorPose,wheel,hinge} from '../src/july/vault.ts'
 import {question,responseAt,monitor} from '../src/july/investigation.ts'
 import {impact,debris} from '../src/july/fracture.ts'
-import {centre,facet,radial,rim,routes,sealed,entry,terminal,traceNotes} from '../src/july/signals.ts'
+import {centre,facet,radial,rim,routes,sealed,entry,terminal,traceNotes,parameterLights} from '../src/july/signals.ts'
 import {hallView} from '../src/july/armillary.ts'
 import {at} from '../src/july/frame.ts'
 import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
@@ -210,6 +210,40 @@ test('All four corners of the question, replies and findings clear the headline 
       const [x1,y1]=at(view,monitor[0]+137,monitor[1]+103)
       assert.ok(x0>(small?.04:.40)*w&&x1<w&&y0>(small?.37:.08)*h&&y1<.9*h,
         `${w}×${h} crops the incident log at ${t}`)
+    }
+  }
+})
+
+test('The July 27 comparison counts total parameters in units of one GPT-3',()=>{
+  const {k3Trillions,gpt3Billions,ratio}=parameters
+  assert.equal(k3Trillions,2.8)
+  assert.equal(gpt3Billions,175)
+  assert.equal(ratio,16)
+  assert.equal(ratio,1+parameterLights.length)
+  const story=news.find(s=>s.at===july.weights)
+  assert.equal(sentence(story.lines),'Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.')
+  assert.match(story.description,/GPT-3 had 175 billion parameters\. Kimi K3 has 16 times as many\./)
+  const {until}=exposure(july.weights,july.letter)
+  assert.ok(until-(routes.at(-1).hit+.2)>2)
+})
+
+test('Kimi grows from one fixed top-left square to a symmetric four-by-four grid on the glass notes',()=>{
+  const lit=new Set(['0,0'])
+  const counts=[3,4,6,9,11,13,15,16]
+  assert.deepEqual([...new Set(parameterLights.map(cell=>cell.hit))],routes.map(r=>r.hit))
+  for(const [i,r] of routes.entries()){
+    for(const {col,row,hit} of parameterLights){
+      if(hit!==r.hit)continue
+      assert.ok([col,row].every(x=>Number.isInteger(x)&&x>=0&&x<4))
+      assert.ok(!lit.has([col,row].join()))
+      lit.add([col,row].join())
+    }
+    assert.equal(lit.size,counts[i])
+    for(const cell of lit){
+      const [col,row]=cell.split(',').map(Number)
+      assert.ok(lit.has([row,col].join()))
+      if(col)assert.ok(lit.has([col-1,row].join()))
+      if(row)assert.ok(lit.has([col,row-1].join()))
     }
   }
 })

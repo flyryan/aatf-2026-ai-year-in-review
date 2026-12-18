@@ -2,6 +2,10 @@ import {type Line,sentence} from '../february/copy.ts'
 import {july} from './timing.ts'
 
 type Story={at:number,day:string,lines:Line[],description:string,quiet?:boolean}
+
+// Compare total model sizes. Moonshot lists the active count separately.
+const gpt3Billions=175,k3Trillions=2.8
+export const parameters={gpt3Billions,k3Trillions,ratio:k3Trillions*1000/gpt3Billions}
 export const news:Story[]=[
   {at:july.train,day:'July 1, 2026',
    lines:['After 19 days,','Anthropic brought',['Fable 5',1.3],'back worldwide.'],
@@ -25,8 +29,8 @@ export const news:Story[]=[
    lines:['The open-weight','model analyzed',['17,000+ log entries',1.05],'in hours instead','of days.'],
    description:'The investigators run GLM-5.2 on their own servers. The timeline shows the malicious upload, stolen credentials and access to private data.'},
   {at:july.weights,day:'July 27, 2026',
-   lines:['Moonshot released','Kimi K3’s weights.','The model has',['2.8 trillion',1.32],'parameters.'],
-   description:'Light branches out to computers around the globe. Eleven days after Kimi K3’s debut, developers could download the weights and run it on their own servers.'},
+   lines:['Moonshot released','Kimi K3’s weights.','The model has',[k3Trillions+' trillion',1.32],'parameters.'],
+   description:`GPT-3 had ${gpt3Billions} billion parameters. Kimi K3 has ${parameters.ratio} times as many. Both start with one square. GPT-3 stays at one as Kimi K3 grows to a four-by-four grid from the upper left. Light spreads from the globe as developers gain access to the weights.`},
   {at:july.letter,day:'July 28, 2026',quiet:true,
    lines:['Over 1,100 tech','workers urged the','US to help slow','AI development if','safeguards fell behind.'],
    description:'An open letter fills with signatures above the train tracks. The signers asked for international cooperation if automated research outpaced safeguards.'},

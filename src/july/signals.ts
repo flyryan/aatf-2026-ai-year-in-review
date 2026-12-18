@@ -34,3 +34,14 @@ export const routes=score.shields.map(({octants},i)=>{
 })
 export type Route=typeof routes[number]
 export const sealed=routes.at(-1)!.hit+score.rimSecondsPerOctant*.5
+
+// Both diagrams begin with the same top-left unit. A chime adds
+// mirrored cells on the right and bottom, closing each new corner
+// before the next square starts. The original cell never moves.
+const additions:Point[][]=[
+  [[1,0],[0,1]], [[1,1]],
+  [[2,0],[0,2]], [[2,1],[1,2],[2,2]],
+  [[3,0],[0,3]], [[3,1],[1,3]], [[3,2],[2,3]], [[3,3]]
+]
+export const parameterLights=additions.flatMap((cells,i)=>
+  cells.map(([col,row])=>({col,row,hit:routes[i].hit})))

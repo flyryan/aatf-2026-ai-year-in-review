@@ -4,12 +4,12 @@
     "selected": 337,
     "stories": 401,
     "prior": 99,
-    "words": 7779,
+    "words": 7795,
     "scenes": 147,
     "daily": 390,
     "links": 397,
     "firsthand": 384,
-    "sources": 495,
+    "sources": 496,
     "guidedScenes": 74,
     "guidedSeconds": 847,
     "through": "2026-12-15"
@@ -4594,6 +4594,10 @@
         {
           "label": "Source",
           "url": "https://huggingface.co/moonshotai/Kimi-K3"
+        },
+        {
+          "label": "OpenAI’s GPT-3 paper",
+          "url": "https://arxiv.org/abs/2005.14165"
         }
       ],
       "archive": [
