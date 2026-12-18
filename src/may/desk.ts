@@ -3,7 +3,7 @@ import {shot,lens,plate,dolly,type Frame} from '../march/camera.ts'
 import {clock,journal} from '../april/journal.ts'
 import {scorecard} from '../april/cards.ts'
 import type {Art} from './art.ts'
-import {may,steps,stepAt} from './timing.ts'
+import {fold,may,steps,stepAt} from './timing.ts'
 import {demonstration} from './grippers.ts'
 
 export const ink='#192a39',brown='#60381b'
@@ -88,17 +88,27 @@ function article(c:C,a:Art,t:number,entry:number){
   c.restore()
 }
 
-function workshop(c:C,f:Frame,width:number,small:boolean,a:Art,pan:number,t:number){
-  const tall=small||f.w/f.h<1.46
+// The towel, feet, shadows and room use the same camera from the
+// first frame of the dissolve. Only the links move on the reach.
+export function workbenchFrame(w:number,h:number,t:number){
+  const aspect=w/h,small=aspect<1.12
+  const wide=small?Math.max(723,aspect*925):Math.max(1154,603*aspect)
+  const push=1+.045*ease(may.fold+fold.reach,18.91,t)
+  const f=shot(w,h,0,279,wide/push,small?.5:.681,small?.592:.507)
+  const tall=aspect<1.46
+  const extent=Math.max(tall?1160:1040,wide*1.04)
+  const left=Math.max(-extent*(small?.65:.678),wide*(small?.5:.319)-extent+1)
+  return {f,tall,extent,left}
+}
+
+export function workshop(c:C,w:number,h:number,time:number,low:boolean,a:Art){
+  const t=low?(time<may.fold+fold.lift?11.96:time<may.fold+fold.land?14.05:18):time
+  const {f,tall,extent,left}=workbenchFrame(w,h,t)
   const image=tall?a['portrait-bench']:a.workbench
-  // Follow the camera more slowly than the objects on the desk. Cover
-  // the full view with one painting, including during the travelling shot.
-  const extent=Math.max(tall?1160:1040,width*1.04,f.width+4)
   const height=extent*image.naturalHeight/image.naturalWidth
-  const left=Math.max(-1154-extent*(small?.65:.678),f.left+f.width-extent+1)
   const top=294-height*(tall?.45:.584),bottom=top+height
   c.save()
-  c.globalAlpha*=ease(.53,.954,pan)
+  lens(c,f)
   c.fillStyle='#091a29'
   c.fillRect(left,top-1500,extent,1500)
   c.drawImage(image,left,top,extent,height)
@@ -106,24 +116,21 @@ function workshop(c:C,f:Frame,width:number,small:boolean,a:Art,pan:number,t:numb
   c.fillRect(left,top-1,extent,121)
   c.fillStyle=tint(c,0,bottom-170,0,bottom,'#160e1700','#160e17')
   c.fillRect(left,bottom-170,extent,1600)
-  c.restore()
-  c.save();c.translate(-1154,408)
+  c.translate(0,408)
   spot(c,15,-25,313,181,'#ffeaa33d','#ffbe7700')
   demonstration(c,t-may.fold)
   c.restore()
 }
 
 export function documents(c:C,w:number,h:number,time:number,low:boolean,a:Art){
-  const t=low?(time<may.fold?7:time<may.fold+3.34?11.96:time<may.fold+6.94?14.05:18):time
+  const t=low?7:time
   const aspect=w/h,small=aspect<1.12
   const end=shot(w,h,691,255,(small?Math.max(582,aspect*786):Math.max(898,536*aspect))/1.033,small?.5:.681,small?.605:.462)
   const paperWidth=small?Math.max(542,aspect*811):Math.max(920,570*aspect)
-  const wide=small?Math.max(723,aspect*925):Math.max(1154,603*aspect)
-  const pan=ease(.09,1.93,t),left=ease(8.37,10.38,t)
+  const pan=ease(.09,1.93,t)
   const u=small?.5:.698,v=small?.631:.506
   const f1=shot(w,h,-105,275,paperWidth/(1+.046*ease(1.65,8.2,t)),u,v)
-  const f2=shot(w,h,-1154,279,wide/(1+.045*ease(10.41,18.91,t)),small?.5:.681,small?.592:.507)
-  const f=dolly(dolly(end,f1,0,256,pan),f2,-491,263,left)
+  const f=dolly(end,f1,0,256,pan)
   c.save();lens(c,f)
   // Pick up April's last exposure exactly, including the extensions above
   // and below the scorecard. Track the same grain as the camera pans.
@@ -131,9 +138,6 @@ export function documents(c:C,w:number,h:number,time:number,low:boolean,a:Art){
   if(pan>0){
     c.save();c.globalAlpha=pan;worktop(c,a.walnut,f);c.restore()
   }
-  // As the camera tracks left it lifts off the page to reveal the room.
-  // The lamp and machinery move together throughout the pan.
-  if(left>0&&f.left< -790)workshop(c,f,wide,small,a,left,t)
   if(f.left+f.width>282){
     clock(c,11+t)
     journal(c,11+t,a.stock)
@@ -141,8 +145,8 @@ export function documents(c:C,w:number,h:number,time:number,low:boolean,a:Art){
   }
   // The first sheet starts below the lens at every aspect ratio. Its
   // upper corner can be visible before the camera passes the scorecard.
-  if(left<1||f.left+f.width>-409)article(c,a,t,end.top+end.width*h/w+35)
+  article(c,a,t,end.top+end.width*h/w+35)
   c.save();c.globalCompositeOperation='screen'
-  spot(c,mix(mix(892,12,pan),-778,left),mix(29,40,pan),mix(377,388,pan),mix(331,391,pan),'#ffc17324','#ffd66600')
+  spot(c,mix(892,12,pan),mix(29,40,pan),mix(377,388,pan),mix(331,391,pan),'#ffc17324','#ffd66600')
   c.restore();c.restore()
 }

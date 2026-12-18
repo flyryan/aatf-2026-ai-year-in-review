@@ -5,6 +5,7 @@ import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt
 import {news,descriptions} from '../src/may/copy.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,mx,my,yaw,slant,placement} from '../src/may/pins.ts'
 import {arm,lower,upper,span,tool,strip} from '../src/may/folding.ts'
+import {workbenchFrame} from '../src/may/desk.ts'
 import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
 import {framing} from '../src/may/typingFrame.ts'
 import {ring} from '../src/may/field.ts'
@@ -185,6 +186,25 @@ test('Skunky reaches the keys from his shoulders with constant arm lengths',()=>
     }
     for(const l of Object.values(left.fingers))for(const r of Object.values(right.fingers))
       assert.ok(Math.hypot(r.x-l.x,r.y-l.y)>16)
+  }
+})
+
+test('The robot bases, cables and cloth are on the same stationary bench before the first reach',()=>{
+  for(const [w,h] of [[390,844],[1322,1125],[1280,720],[1920,720]]){
+    const start=workbenchFrame(w,h,may.fold)
+    for(let i=-30;i<=574;i++){
+      const t=may.fold+i/60
+      const set=workbenchFrame(w,h,t)
+      if(t<=may.fold+fold.reach)assert.deepEqual(set,start)
+      near(set.left,start.left)
+      near(set.extent,start.extent)
+      assert.ok(set.left<=set.f.left && set.left+set.extent>=set.f.left+set.f.width)
+      for(const side of [-1,1]){
+        const pose=arm(t-may.fold,side)
+        assert.deepEqual(pose.foot,arm(0,side).foot)
+        if(t<=may.fold+fold.reach)assert.deepEqual(pose,arm(0,side))
+      }
+    }
   }
 })
 

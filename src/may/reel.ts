@@ -4,7 +4,7 @@ import {April,length as start} from '../april/reel.ts'
 import {caption as previousCaption} from '../april/captions.ts'
 import {may,starts} from './timing.ts'
 import {type Art,mayArt} from './art.ts'
-import {documents} from './desk.ts'
+import {documents,workshop} from './desk.ts'
 import {colossus,funding} from './colossus.ts'
 import {prepareWinter,winter} from './winter.ts'
 import {compass} from './compass.ts'
@@ -18,7 +18,7 @@ import {atlas} from './atlas.ts'
 export {length} from './timing.ts'
 // A zero indicates a move on the same set, including the pull back
 // from the boot sequence into the locked Gemini shot.
-const cuts=[0,0,.71,.72,0,.71,0,.64,0,.81,.65,.59]
+const cuts=[0,.46,.71,.72,0,.71,0,.64,0,.81,.65,.59]
 
 export class May{
   private c:C
@@ -40,7 +40,8 @@ export class May{
     const age=t-starts[i],a=this.a
     c.fillStyle='#081929';c.fillRect(0,0,w,h)
     const at=starts[i]
-    if(at<=may.fold)documents(c,w,h,t,low,a)
+    if(at===may.paper)documents(c,w,h,t,low,a)
+    else if(at===may.fold)workshop(c,w,h,t,low,a)
     else if(at===may.colossus)colossus(c,w,h,age,low,a)
     else if(at<=may.range)dispatch(c,w,h,t-may.wire,low,a)
     else if(at<=may.winter)winter(c,w,h,t-may.winter,low,a)
