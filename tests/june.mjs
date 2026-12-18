@@ -2,7 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
-import {june,length,starts,cues,stationDistance,departDistance} from '../src/june/timing.ts'
+import {arms,position} from '../src/may/keyboard.ts'
+import {banks,onPanel,toggle} from '../src/june/relay.ts'
+import {bench,stations,joint,rigAt,dieHeight,pinLength,insert} from '../src/june/pins.ts'
+import {capitals,spin,project,radius} from '../src/june/earth.ts'
+import {patches,tileAt} from '../src/june/shell.ts'
+import {example,typed,typing,studyKeys,gestureTime,wordCount} from '../src/june/typing.ts'
+import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,events,windowOffset} from '../src/june/timing.ts'
 import {news,narration} from '../src/june/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {length as mayLength} from '../src/may/timing.ts'
@@ -20,14 +26,14 @@ const read=p=>readFileSync(p,'utf8')
 const close=(a,b,margin=1e-7)=>assert.ok(Math.abs(a-b)<=margin,a+' vs '+b)
 const views=[[320,568],[390,844],[768,1024],[571,571],[1120,1000],[1366,768],[1440,900],[1600,600],[1920,525]]
 
-test('June starts at 6:14 and its eight stories match the timed script and source jumps',()=>{
+test('June starts at 6:14 and its twelve scenes match the timed script and source jumps',()=>{
   const m=JSON.parse(read('research/outline/06.json'))
   const film=[m,...m.beats].filter(b=>b.film).sort((a,b)=>a.film.order-b.film.order)
-  const ids=['m49','ace','m50','s29','s30','rare-case','b7','w44']
+  const ids=['training-jobs','m49','ace','m50','s29','s30','rare-case','enpire','w42','b7','w43','brain2qwerty']
   assert.equal(mayLength,june.start)
-  assert.equal(length,466)
+  assert.equal(length,498)
   assert.deepEqual(film.map(s=>s.refs[0]),ids)
-  assert.equal(m.seconds,92)
+  assert.equal(m.seconds,124)
   let seconds=0
   for(const [i,s] of film.entries()){
     assert.equal(starts[i],seconds)
@@ -41,11 +47,12 @@ test('June starts at 6:14 and its eight stories match the timed script and sourc
   assert.deepEqual(Array.from(notes.matchAll(/<section id="story-([^"]+)"/g),m=>m[1]),ids)
   const jumps=Array.from(notes.matchAll(/data-jump="(\d+)"[^>]+>.*?Jun (\d+)<\/button>/g))
   assert.deepEqual(jumps.map(j=>Number(j[1])),starts.map(at=>june.start+at))
-  assert.deepEqual(jumps.map(j=>Number(j[2])),[9,10,12,16,17,18,24,25])
-  assert.equal((notes.match(/<details>/g)||[]).length,29)
+  assert.deepEqual(jumps.map(j=>Number(j[2])),[4,9,10,12,16,17,18,18,22,24,24,29])
+  assert.equal((notes.match(/<details>/g)||[]).length,27)
   assert.ok(!notes.includes('undefined'))
   for(const link of ['claude-fable-5-mythos-5','ai.sony/archive/','redeploying-fable-5','1stproof.org',
-     'ai-chemist-improves-reaction','42529462','theguardian.com/global-development','newsroom.ibm.com'])assert.ok(notes.includes(link),link)
+     'ai-chemist-improves-reaction','42529462','theguardian.com/global-development','newsroom.ibm.com',
+     'recursive-self-improvement','2606.19980','patch-the-planet','Five-Eyes-cyber','jalapeno-inference-chip','brain2qwerty-brain-ai'])assert.ok(notes.includes(link),link)
 })
 
 test('Every June caption has a date, a matching description and time to read',()=>{
@@ -68,9 +75,10 @@ test('Every June caption has a date, a matching description and time to read',()
   assert.match(sentence(sony[0].lines),/Sony reported/)
   assert.ok(sony.every(n=>!sentence(n.lines).includes('April')))
   assert.match(read('june.html'),/On April 21, it won both matches against Miu Hirano/)
-  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.seam])
-  assert.match(narration.at(-2)[1],/robot training.*no extra pay/)
-  assert.match(narration.at(-1)[1],/test chip/)
+  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.security,june.seam])
+  assert.match(narration.at(-3)[1],/robot training.*no extra pay/)
+  assert.match(narration.at(-2)[1],/Codex.*chip/)
+  assert.match(narration.at(-1)[1],/brain.*61%/)
 })
 
 test('The engine starts at rest and brakes after the signal, stopping short of the post',()=>{
@@ -82,7 +90,7 @@ test('The engine starts at rest and brakes after the signal, stopping short of t
   close(lantern(cues.red+.1),1)
   assert.ok(cues.brake>cues.red+.1)
   close(stationDistance(cues.halt),0)
-  close(stopNose(cues.halt),stopNose(june.proof))
+  close(stopNose(cues.halt),stopNose(railAt(june.proof)))
   assert.ok(stopNose(cues.halt)<postX-31*postScale)
   let prev=Infinity
   for(let j=0;j<350;j++){
@@ -138,8 +146,8 @@ test('One dial rewinds to twelve before the logged 7 hours 32 minutes and 41 sec
 
 test('The two cylinders share one zero, one scale and a distinct impact for each drop',()=>{
   assert.deepEqual(yields,[16.6,25.2])
-  const bottom=liquid(0,june.lab).level
-  close(bottom,liquid(1,june.lab).level)
+  const bottom=liquid(0,railAt(june.lab)).level
+  close(bottom,liquid(1,railAt(june.lab)).level)
   const heights=[]
   for(const i of [0,1]){
     const points=drops[i]
@@ -185,7 +193,7 @@ test('Both sides of the window pass in one direction and the lamp comes on after
   const centre=windowAt(80.38)
   assert.ok(centre.left<0&&centre.right>1)
   close(centre.light,0)
-  close(windowAt(june.silicon+.56).light,1)
+  close(windowAt(june.silicon-windowOffset+.56).light,1)
 })
 
 test('Each of the 98 traveling lights starts on a physical terminal of the chip',async()=>{
@@ -204,4 +212,124 @@ test('Each of the 98 traveling lights starts on a physical terminal of the chip'
       assert.ok(lit(i)&&lit(i-1)&&lit(i+1),k+' '+i)
     }
   }
+})
+
+test('The faster score keeps every mechanical cue on the retimed camera track',()=>{
+  const cuts=starts.slice(1,8)
+  assert.equal(cuts.length,railCuts.length)
+  cuts.forEach((cut,i)=>{
+    close(railAt(cut),railCuts[i])
+    close(onFilm(railCuts[i]),cut)
+  })
+  for(let frame=0;frame<68*60;frame++){
+    const t=frame/60
+    close(railAt(onFilm(t)),t)
+    assert.ok(onFilm(t+1/60)>onFilm(t))
+  }
+  assert.ok(onFilm(cues.halt)<june.proof)
+  assert.ok(onFilm(cues.confirmed)<june.fleet)
+  close(june.seam-windowOffset,68)
+  close(events.ready,june.launch-1.45)
+})
+
+test('The switch sends light from contact to socket, outwards along every row',()=>{
+  assert.deepEqual(onPanel(-260,-200),[228,151])
+  assert.deepEqual(onPanel(260,200),[877,447])
+  const before=toggle(events.toggle-.15),after=toggle(events.toggle+.15)
+  assert.equal(before.active,0)
+  assert.equal(after.active,1)
+  assert.ok(before.y>0&&after.y<0)
+  const lamps=banks.flatMap(b=>b.lamps)
+  assert.equal(new Set(lamps.map(({a,b})=>[a,b].join())).size,112)
+  for(const {end,lamps,side} of banks){
+    assert.ok(end>events.toggle)
+    for(const [i,lamp] of lamps.entries()){
+      assert.ok(lamp.fail<events.toggle)
+      close(lamp.restore,end+i*.125)
+      if(i)assert.ok(side*(lamp.a-lamps[i-1].a)>0)
+    }
+  }
+  close(Math.min(...lamps.map(l=>l.restore)),events.flow)
+  close(Math.max(...lamps.map(l=>l.restore)),events.ready)
+})
+
+const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))
+test('One pin catches the rim, then all eight fit without stretching a link or moving a base',()=>{
+  const solo=stations[7],miss=rigAt(events.miss,solo)
+  close(miss.tip[0]-solo.hole[0],28)
+  close(miss.tip[2],dieHeight)
+  assert.equal(stations.length,8)
+  const feet=new Set()
+  for(const s of stations){
+    const {x,y}=bench(s.foot)
+    feet.add([x,y].join())
+    const at=events.seat(s.i),contact=rigAt(at,s)
+    close(contact.tip[0],s.hole[0])
+    close(contact.tip[1],s.hole[1])
+    close(contact.tip[2],dieHeight-insert)
+    close(contact.jaw,0)
+    close(rigAt(at+.24,s).jaw,1)
+    for(let frame=0;frame<=600;frame++){
+      const t=june.fleet+frame/60
+      const {shoulder,foot,elbow,wrist,tip,contact,jaw,inserted}=rigAt(t,s)
+      assert.equal(foot,s.foot)
+      close(distance(shoulder,elbow),joint[0])
+      close(distance(elbow,wrist),joint[1])
+      close(wrist[0],tip[0]);close(wrist[1],tip[1])
+      if(tip[2]<dieHeight)close(tip[0],s.hole[0])
+      if(jaw>0)close(inserted,insert)
+      if(t<=at)close(contact[2]-tip[2],pinLength-12)
+      else close(tip[2],dieHeight-insert)
+    }
+  }
+  assert.equal(feet.size,8)
+})
+
+test('Five visible signals precede 37 distinct glass patches, with the last tile in the centre',()=>{
+  assert.equal(capitals.length,5)
+  for(const [lon,lat,at] of capitals){
+    const {x,y,z}=project(lon,lat,spin(at))
+    assert.ok(z>0&&at>=june.security&&at<events.patch)
+    close(Math.hypot(x,y,radius*z),radius)
+  }
+  assert.equal(patches.length,37)
+  assert.equal(new Set(patches.map(p=>[p.cx,p.cy].join())).size,37)
+  for(const [i,p] of patches.entries()){
+    close(p.at,events.latch(i))
+    const {center:{x,y,z},r,u}=tileAt(p,p.at)
+    assert.equal(u,1)
+    assert.ok(tileAt(p,p.at-1/60).u<1)
+    assert.equal(tileAt(p,p.at-.58).u,0)
+    close(r,195);close(Math.hypot(x,y,z),r)
+    if(i)assert.ok(p.at>patches[i-1].at)
+  }
+  const last=patches.at(-1)
+  close(last.cx,0);close(last.cy,0)
+  assert.ok(last.at<june.seam)
+})
+
+test('Skunky presses each key once before 61 of the 100 score lights come on',()=>{
+  assert.equal(studyKeys.length,example.length+1)
+  for(const [i,k] of studyKeys.entries()){
+    const t=events.keys[i]
+    close(k.at,gestureTime(t))
+    assert.equal(typed(t-.001),example.slice(0,i))
+    assert.equal(typed(t),example.slice(0,i+1))
+    const finger=position(k.at,k.hand,typing).fingers[k.finger]
+    close(finger.press,1);close(finger.x,k.x);close(finger.y,k.y+1.65)
+  }
+  for(let frame=0;frame<=660;frame++){
+    const t=gestureTime(june.signals+frame/60)
+    for(const side of ['left','right']){
+      const {shoulder,elbow,wrist}=position(t,side,typing).joints
+      close(distance(shoulder,elbow),arms[side].upper)
+      close(distance(elbow,wrist),arms[side].lower)
+    }
+  }
+  assert.ok(events.word(0)>events.keys.at(-1))
+  for(let i=0;i<61;i++){
+    assert.equal(wordCount(events.word(i)-.001),i)
+    assert.equal(wordCount(events.word(i)),i+1)
+  }
+  assert.equal(wordCount(june.end),61)
 })

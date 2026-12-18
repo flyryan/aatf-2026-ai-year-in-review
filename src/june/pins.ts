@@ -29,7 +29,7 @@ export function rigAt(t:number,station:Station){
   const {seat,side,foot,shoulder,hole,i}=station
   const primary=i===7
   const attempt=primary?windowed(t,69.56,events.miss,events.miss+.126,72.23):0
-  const recoil=primary?2.2*pulse(t,71.177,.021):0
+  const recoil=primary?2.2*ease(events.miss,events.miss+.021,t)*pulse(t,events.miss+.057,.021):0
   const lost=1-ease(primary?71.69:seat-1.32,primary?73.86:seat-.76,t)
   const offset=side*(primary?28:13+i)*lost
   const align=ease(seat-.91,seat-.355,t)
