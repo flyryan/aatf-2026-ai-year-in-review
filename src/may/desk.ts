@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint,type,TAU} from '../overture/paint.ts'
 import {shot,lens,plate,dolly,type Frame} from '../march/camera.ts'
 import {clock,journal} from '../april/journal.ts'
@@ -15,7 +16,7 @@ export function worktop(c:C,wood:HTMLImageElement,f:Frame){
       c.save()
       c.translate((i+(i&1))*1000,(j+(j&1))*562.5)
       c.scale(i&1?-1:1,j&1?-1:1)
-      c.drawImage(wood,-.45,-.45,1000.9,563.4)
+      c.drawImage(source(wood),-.45,-.45,1000.9,563.4)
       c.restore()
     }
   }

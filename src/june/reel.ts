@@ -1,5 +1,6 @@
 import {type C,ease,pulse,sheet,spot,TAU} from '../overture/paint.ts'
 import {falloff} from '../february/desk.ts'
+import {ahead} from '../overture/plates.ts'
 import {May} from '../may/reel.ts'
 import {june,onFilm,railAt,windowOffset} from './timing.ts'
 import {passingPier} from './camera.ts'
@@ -68,6 +69,7 @@ function refraction(c:C,next:C,w:number,h:number,t:number,u:number){
 }
 
 export class June{
+  private warm:(t:number)=>void
   private c:C
   private composite?:C
   static async load(canvas:HTMLCanvasElement){
@@ -77,9 +79,28 @@ export class June{
   constructor(private canvas:HTMLCanvasElement,private previous:May,private a:JuneArt){
     this.c=canvas.getContext('2d',{alpha:false})!
     prepareChip(a.chip);prepareSwitch(a.panel)
+    // The train continues behind the scoreboard, then stops at the
+    // signal. Keep its two moving parts until the watch fills the shot.
+    const {character:p}=a
+    this.warm=ahead([
+      [joins[0][0],onFilm(8.4),p.head,p.tail,a.cheek,a.canopy],
+      [joins[0][0]+.15,joins[1][2],a.engine,a.coach],
+      [onFilm(6.75),onFilm(24.25),a.concourse],
+      [onFilm(22.42),joins[1][2],a.river],
+      [joins[1][0],joins[2][2],a.watch],
+      [joins[2][0],joins[3][2],a.workroom,a.cylinders],
+      [joins[3][0],joins[4][2],a.walnut],
+      [joins[4][0],joins[5][2],a.bench],
+      [joins[5][0],joins[6][2],a.study],
+      [joins[6][0],june.silicon,a.floor,a.machine],
+      [joins[7][0],joins[7][2],p.skyline],
+      [102.73,joins[8][2],a.study,p.head,p.tail],
+      [joins[8][0],june.end,a['typing-room'],a['empty-keys'],a.sensor]
+    ])
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare();prepareChip(this.a.chip)}
+  prepareNext(time:number){this.warm(time-june.start)}
   get playset(){return this.previous.playset}
   private draw(c:C,w:number,h:number,t:number,low:boolean,i:number){
     c.save()

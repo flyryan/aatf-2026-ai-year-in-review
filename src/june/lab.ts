@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,ease,mix,oval,paint,spot,tint,type,pulse} from '../overture/paint.ts'
 import {lens} from '../march/camera.ts'
 import type {JuneArt} from './art.ts'
@@ -143,7 +144,7 @@ export function laboratory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt)
   c.translate(-500,-500)
   spot(c,521,932,552,99,'#1c0f0ace','#150c09aa','#150b0900')
   paint(c,'M99 947L939 947L803 1001L-24 994Z','#1b0f0b45')
-  c.drawImage(a.cylinders,0,0,1000,1000)
+  c.drawImage(source(a.cylinders),0,0,1000,1000)
   for(let i=0;i<2;i++){
     c.save();c.translate(350+i*301,0)
     solution(c,i,t);gauge(c,i,t)

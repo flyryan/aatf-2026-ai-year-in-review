@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,ease,mix,oval,spot,tint} from '../overture/paint.ts'
 import {rand,mod} from '../stage/math.ts'
 import {cues} from './timing.ts'
@@ -21,7 +22,7 @@ function city(c:C,w:number,h:number,t:number,sky:HTMLImageElement){
   const height=width*sky.naturalHeight/sky.naturalWidth
   const dx=(w-width)*.5+w*(.5-pan)*.29
   c.fillStyle='#081929';c.fillRect(0,0,w,h)
-  c.drawImage(sky,dx,horizon-.56*height,width,height)
+  c.drawImage(source(sky),dx,horizon-.56*height,width,height)
   c.fillStyle=tint(c,0,0,0,h,'#0715229c','#15314a50','#172d4238','#0418313a','#051624ac')
   c.fillRect(0,0,w,h)
   spot(c,w*(.67-.28*pan),horizon,.59*w,.29*h,'#94cace3a','#7fabc11b','#41547800')

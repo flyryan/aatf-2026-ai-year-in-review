@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,TAU,ease,mix,oval,paint,spot,tint,type,windowed} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {dolly,lens,shot} from '../march/camera.ts'
@@ -198,7 +199,7 @@ export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   surround(c,a.floor,f,-1041,-565,3185,1365,'#131e25','#202328')
   c.fillStyle='#11202d41';c.fillRect(f.left-1,f.top-2,f.width+3,f.width*h/w+3)
   spot(c,485,608,463,119,'#0c1211d9','#10131000')
-  c.drawImage(a.machine,0,0,1000,750)
+  c.drawImage(source(a.machine),0,0,1000,750)
   wheel(c,s.turn)
   cotton(c,s.turn)
   cloth(c,t,s)

@@ -1,3 +1,4 @@
+import {source} from './plates.ts'
 import {C, Paints, ease, keys, mix, oval, paint, pulse, spot, tint, windowed} from './paint.ts'
 
 // All pivots use the 820-unit drawing grid of the face cel.
@@ -206,7 +207,7 @@ export function head(c:C,p:Paints,t:number,x:number,y:number,angle:number,reduce
   const flick = reduced?0:t<0?.2*pulse(Math.abs(t)%7,2,.18):.53*a.snap-.19*pulse(t,7.57,.16)+.43*pulse(t,39.4,.14)
   ear(c,193,269,true,.11+flick)
   ear(c,608,273,false,.075-flick)
-  c.drawImage(p.head,0,0,820,820)
+  c.drawImage(source(p.head),0,0,820,820)
   eye(c,a,false,reflection);eye(c,a,true,reflection)
   mouth(c,a.smile)
   c.restore()

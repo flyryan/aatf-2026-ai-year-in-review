@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,tint} from '../overture/paint.ts'
 import type {Frame} from '../march/camera.ts'
 
@@ -10,7 +11,7 @@ export function studyRoom(c:C,im:HTMLImageElement,cam:Frame){
   c.save()
   c.fillStyle='#081725'
   c.fillRect(l,top-1,r-l,bottom-top+2)
-  c.drawImage(im,0,0,1000,1000)
+  c.drawImage(source(im),0,0,1000,1000)
   // Continue the wall and the rear edge in their own planes, outside
   // the original crop only. Keep the lamp and desk fixed in world space.
   for(const near of [true,false]){
@@ -24,7 +25,7 @@ export function studyRoom(c:C,im:HTMLImageElement,cam:Frame){
       if(base)c.clip(new Path2D(clip))
       const slope=near?(base?.35:.195):(base?-.332:-.089)
       c.transform(-1,slope,0,1,x*2,-slope*x)
-      c.drawImage(im,near?0:im.naturalWidth-u,0,u,im.naturalHeight,near?-.5:1000-amount,0,amount+.5,1000)
+      c.drawImage(source(im),near?0:im.naturalWidth-u,0,u,im.naturalHeight,near?-.5:1000-amount,0,amount+.5,1000)
       c.restore()
     }
     const outer=near?-151:134,inner=near?171:-65
@@ -34,7 +35,7 @@ export function studyRoom(c:C,im:HTMLImageElement,cam:Frame){
   }
   if(top<0){
     // Continue the vertical wall above the picture under the title gradient.
-    c.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.014,0,top-1,1000,15-top)
+    c.drawImage(source(im),0,0,im.naturalWidth,im.naturalHeight*.014,0,top-1,1000,15-top)
     c.fillStyle=tint(c,0,Math.min(top*.47,-65),0,15,'#081725','#081725b5','#08172500')
     c.fillRect(l,top-1,r-l,16-top)
   }

@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,type Point,TAU,ease,oval,paint,pulse,sheet,spot,tint,windowed} from '../overture/paint.ts'
 import {mod,rand} from '../stage/math.ts'
 import {dolly,lens,shot} from '../march/camera.ts'
@@ -14,10 +15,10 @@ const cx=558,cy=504
 const dark='#281619'
 // A contact mask is sampled once from the illustrated copper itself.
 // Keep the printed bends, pads and pins in register during the push in.
-const masks=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
-export function prepareChip(im:HTMLImageElement){
+const masks=new WeakMap<JuneArt['chip'],HTMLCanvasElement>()
+export function prepareChip(im:JuneArt['chip']){
   if(masks.has(im))return
-  const w=im.naturalWidth,c=sheet(w,w)
+  const w=im.width,c=sheet(w,w)
   c.drawImage(im,0,0,w,w)
   const texture=c.getImageData(0,0,w,w)
   const p=texture.data
@@ -195,7 +196,7 @@ function magnifier(c:C,t:number,a:JuneArt){
   oval(c,0,10,169,169,tint(c,-162,4,172,7,...bevel),0,1.93,dark)
   c.restore()
   c.save();c.clip(new Path2D('M-158 0a158 116 0 1 0 316 0a158 116 0 1 0 -316 0'))
-  c.drawImage(a.study,-cx,-cy,1000,1000)
+  c.drawImage(source(a.study),-cx,-cy,1000,1000)
   const grade=ease(cues.trace+1.18,cues.spread+1.84,t)
   c.fillStyle=tint(c,0,-116,0,119,'rgba(37,68,77,'+(.17+.82*grade)+')','rgba(22,33,51,'+(.18+.81*grade)+')','rgba(10,20,33,'+(.27+.73*grade)+')')
   c.fillRect(-170,-135,340,269)
@@ -215,6 +216,9 @@ function magnifier(c:C,t:number,a:JuneArt){
     paint(c,rim,j===5?'#141b2a':j===4?'#416477':'#253952')
     c.restore()
   }
+  // At the wide end of the move several copper traces share a pixel.
+  // Filter them consistently on first seek and during normal playback.
+  c.imageSmoothingQuality='medium'
   c.drawImage(a.chip,-500,-500,1000,1000)
   current(c,a,t)
   c.restore()

@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,type Point,TAU,ease,mix,oval,paint,pulse,spot,tint,type,windowed} from '../overture/paint.ts'
 import {mod} from '../stage/math.ts'
 import {dolly,shot} from '../march/camera.ts'
@@ -102,7 +103,7 @@ function mount(c:C){
 }
 function rear(c:C,im:HTMLImageElement){
   c.save();mount(c)
-  c.drawImage(im,0,0,450,450)
+  c.drawImage(source(im),0,0,450,450)
   c.restore()
 }
 function sensor(c:C,t:number,a:JuneArt){
@@ -116,7 +117,7 @@ function sensor(c:C,t:number,a:JuneArt){
   }
   const trace=windowed(t,113.49,114.38,122.2,123.8)
   c.save();c.clip(new Path2D(rim+'L370 446H450V0H0V444L108 431Z'))
-  c.drawImage(a.sensor,0,0,450,450)
+  c.drawImage(source(a.sensor),0,0,450,450)
   c.restore()
   c.save()
   c.globalCompositeOperation='screen'

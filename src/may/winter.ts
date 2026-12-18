@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
 import {watch} from './typingFace.ts'
 import {boot,bootFrame,status} from './boot.ts'
@@ -33,7 +34,7 @@ export function room(c:C,w:number,h:number,image:HTMLImageElement,t:number,view=
       c.beginPath();c.moveTo(2,y);c.lineTo(left-2,y-(left-2)*slope)
       c.lineTo(left-2,bottom+2);c.lineTo(2,bottom+2);c.clip()
       c.transform(1,-slope,0,1,0,0)
-      c.drawImage(image,0,0,8,image.height,left-1,y0,4-left,y1-y0)
+      c.drawImage(source(image),0,0,8,image.height,left-1,y0,4-left,y1-y0)
       c.restore()
     }
     c.fillStyle=tint(c,left,0,0,0,'#071726de','#0c192555','#11182200')
@@ -41,7 +42,7 @@ export function room(c:C,w:number,h:number,image:HTMLImageElement,t:number,view=
   }
   drawRoom(c,image)
   if(top<y0){
-    c.drawImage(image,0,0,image.width,64,0,top-1,1000,y0-top+32.25)
+    c.drawImage(source(image),0,0,image.width,64,0,top-1,1000,y0-top+32.25)
     c.fillStyle=tint(c,0,top,0,y0+42,'#081929','#081929d0','#08192900')
     c.fillRect(left,top,w/k,y0+42-top)
   }

@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,keys,mix,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
 import {drawRoom} from './typingFrame.ts'
 
@@ -99,7 +100,7 @@ export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,
   const lift=keys(t,[[0,0],[4.3,0],[4.55,-.013],[4.88,.037],[5.37,.01],[6.7,.017],[8.32,.034],[10.8,.017]])
   const angle=-.103*down+lift+.006*Math.sin(2.94*t)
   c.save();c.clip(aboveScarf)
-  c.drawImage(empty,0,0,1000,562.5)
+  c.drawImage(source(empty),0,0,1000,562.5)
   behind?.(c)
   paint(c,'M710 356 L700 331 L842 285 L844 343Z','#28252b')
   c.translate(769+lift*72,336+1.34*Math.sin(t*2.6)+1.72*down)

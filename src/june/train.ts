@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,TAU,oval,paint,spot,tint,type} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import type {JuneArt} from './art.ts'
@@ -87,7 +88,7 @@ function wheels(c:C,distance:number){
 export function engine(c:C,a:JuneArt,travel:number,red=0){
   c.save()
   c.translate(-527.5,-208)
-  c.drawImage(a.engine,0,0,555,555*3/7)
+  c.drawImage(source(a.engine),0,0,555,555*3/7)
   wheels(c,travel)
   // A hand-set name stays with the enclosure.
   paint(c,'M170 87H322Q324 112 316 114H162Z',tint(c,0,86,0,113,'#0b2933','#21505b','#0c2c31'),1.17,'#a88352')
@@ -116,7 +117,7 @@ export function carriage(c:C,a:JuneArt,x:number){
   c.save();c.translate(x,0)
   c.fillStyle='#231919';c.fillRect(-28,-34,58,9)
   c.fillStyle='#a4845d';c.fillRect(-28,-34,58,2)
-  c.drawImage(a.coach,-527,-180.5,555,555*3/7)
+  c.drawImage(source(a.coach),-527,-180.5,555,555*3/7)
   c.globalCompositeOperation='screen'
   for(let j=0;j<8;j++){
     spot(c,-403+44*j,-71,31,27,'#ffc75966','#ffa11d00')

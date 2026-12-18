@@ -3,6 +3,7 @@ import {resource} from './film.ts'
 interface Film {
   resize(w:number,h:number):void
   prepare():void
+  prepareNext?(time:number):void
   frameAt(time:number,reduced:boolean):void
 }
 interface Options {
@@ -143,6 +144,7 @@ export function player(options:Options){
         time=Math.min(length,Math.max(time,(now-epoch)/1000))
       }
       render()
+      film?.prepareNext?.(time)
       if(time>=length){pause();return}
       if(now>hiddenAt)document.body.classList.add('away')
       frame=requestAnimationFrame(tick)

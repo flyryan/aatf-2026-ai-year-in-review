@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C} from '../overture/paint.ts'
 
 // All positions are in the 1000 × 562.5 reference frame. Extra painting
@@ -5,7 +6,7 @@ import {type C} from '../overture/paint.ts'
 const scale=1000/2048
 export const ceiling=-528*scale
 export function drawRoom(c:C,image:HTMLImageElement){
-  c.drawImage(image,0,ceiling,1000,image.height*scale)
+  c.drawImage(source(image),0,ceiling,1000,image.height*scale)
 }
 
 // Camera placement depends on the viewport alone.

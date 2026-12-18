@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,type Point,oval,tint} from '../overture/paint.ts'
 import {type Frame,shot} from '../march/camera.ts'
 export {passingPier} from '../may/pan.ts'
@@ -17,9 +18,9 @@ export function surround(c:C,im:HTMLImageElement,f:Frame,x:number,y:number,width
   const r=f.left+f.width,b=bottom(f)
   c.fillStyle=sky;c.fillRect(f.left-1,f.top-1,f.width+2,b-f.top+2)
   if(f.top<y){
-    c.drawImage(im,0,0,im.width,8,x,y-34,width,35)
+    c.drawImage(source(im),0,0,im.width,8,x,y-34,width,35)
   }
-  c.drawImage(im,x,y,width,height)
+  c.drawImage(source(im),x,y,width,height)
   if(f.top<y+45){
     c.fillStyle=tint(c,0,y-24,0,y+45,sky,sky+'00');c.fillRect(x,y-35,width,80)
   }

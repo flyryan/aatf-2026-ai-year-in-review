@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
 import {head} from '../overture/face.ts'
 import {chest,collar} from '../overture/arms.ts'
@@ -19,7 +20,7 @@ function cheek(image:HTMLImageElement){
   if(!paws){
     const ctx=sheet(540,720)
     ctx.imageSmoothingQuality='high'
-    ctx.drawImage(image,0,0,540,720)
+    ctx.drawImage(source(image),0,0,540,720)
     paws=ctx.canvas
   }
   return paws
@@ -38,7 +39,7 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   const beat=low?0:blink(t,night?[1.18,4.32,7.76]:[1.73,3.99,6.64])
   c.save();c.clip(new Path2D(edge))
   c.save();c.translate(900,429);c.rotate(.033+.068*breath+.09*tilt)
-  c.drawImage(p.tail,-105,-346,412,412);c.restore()
+  c.drawImage(source(p.tail),-105,-346,412,412);c.restore()
   c.save();c.translate(x-.8*641,y-.8*315)
   c.scale(.8,.8)
   chest(c,0,0);collar(c,p,0,0)
@@ -131,7 +132,7 @@ function platform(c:C,a:JuneArt,front:boolean){
     paint(c,'M-49 301L396 371L451 344L6 274Z',tint(c,0,260,0,379,'#f3dba0','#a87748','#ecc17e'),2)
     for(let i=0;i<16;i++)paint(c,'M'+(-49+27*i)+' '+(301+4.25*i)+'l56 -27',null,1.4,'#62472db0')
     for(let i=0;i<4;i++)column(28+122*i,134+i*19.7,299+i*19.2)
-    c.drawImage(a.canopy,0,0,555,555*3/7)
+    c.drawImage(source(a.canopy),0,0,555,555*3/7)
   }
   c.restore()
 }

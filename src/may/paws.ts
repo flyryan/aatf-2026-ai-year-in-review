@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,type Point,ease,mix,oval,paint,sheet,spot,tint} from '../overture/paint.ts'
 import {position,commandMotion,weight,type Pose,type Finger,type Key} from './keyboard.ts'
 import {drawRoom} from './typingFrame.ts'
@@ -13,7 +14,7 @@ function drawBoard(c:C,image:HTMLImageElement){
   if(!insert){
     const layer=sheet(810,460)
     layer.scale(2,2);layer.translate(-328,-334)
-    layer.clip(desk);layer.drawImage(image,0,0,1000,562.5)
+    layer.clip(desk);layer.drawImage(source(image),0,0,1000,562.5)
     layer.globalCompositeOperation='destination-in'
     layer.fillStyle=tint(layer,0,541,0,559,'#000','#000c','#0000')
     layer.fillRect(328,334,405,230)
@@ -44,7 +45,7 @@ function keys(c:C,t:number,image:HTMLImageElement,contacts:Key[]){
     c.fillStyle='#563f28';c.fillRect(x-a-6,y-b-5,key.width+13,b*2+14)
     c.translate(0,1.65*f)
     const k=image.width/1000
-    c.drawImage(image,(x-a-6)*k,(y-b-4)*k,(key.width+13)*k,(2*b+14)*k,x-a-6,y-b-4,key.width+13,2*b+14)
+    c.drawImage(source(image),(x-a-6)*k,(y-b-4)*k,(key.width+13)*k,(2*b+14)*k,x-a-6,y-b-4,key.width+13,2*b+14)
     c.restore()
   }
   c.restore()

@@ -1,3 +1,4 @@
+import {source} from '../overture/plates.ts'
 import {type C,TAU,ease,mix,oval,paint,pulse,spot,tint,type,windowed} from '../overture/paint.ts'
 import {mod,rand} from '../stage/math.ts'
 import type {JuneArt} from './art.ts'
@@ -30,7 +31,7 @@ function pointer(c:C,turns:number,length:number,width:number){
   c.restore()
 }
 function dial(c:C,t:number,a:JuneArt){
-  c.drawImage(a.watch,-500,-606,1000,1000)
+  c.drawImage(source(a.watch),-500,-606,1000,1000)
   const {h,m,text,rewind}=reading(t)
   oval(c,0,0,258,258,'#091e3021',0,2.7,'#f2ce88')
   for(let i=0;i<60;i++){
