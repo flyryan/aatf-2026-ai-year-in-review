@@ -1,0 +1,13 @@
+{
+  "prompt": "Create a single cinematic keyframe for the next scene of the exact same AATF hand-drawn animated feature. Confident delicate black contours, nuanced rich gouache light, painted cel shadows with rimlight, believable physical objects, detailed copper, honey, dark turquoise, electric-teal accents, midnight indigo. Traditional feature animation. No 3D render, photorealism, vector design, borders or watermark. Place the action in the RIGHT 64% of this widescreen panorama. Give the LEFT 36% soft deep ink-blue shadow for a small amber monospaced date and a big, flush-left, heavy cream Gotham headline like the reference, one accent in warm yellow. Macro lens view from a miniature train, passing an exquisite illustrated station platform. The station is built from brass, fluted uprights, and ornate curved glass roof with huge amber railway lamps overhead, dark turquoise and amber reflections of a city at twilight. The HERO is ONE very large old-fashioned physical split-flap station scoreboard, freestanding on brass side posts, with black and gold flaps, perfectly square to the camera. Illustrate last April's table-tennis matches on the sign with one ivory ball and the red paddle at left. Top row in golden mechanical counters “APR 21”, ivory block lettering “ACE 2   HIRANO 0”. Second row “APR 22” and “NATURE” as a scientific journal with the old results. Dramatically lit and burnished, sharp legible. The bright streak of the train's polished turquoise roof just along the bottom edge. A paper glider follows. No characters or people. Date 'June 10, 2026'. Headline 'Sony’s robot beat an Olympic medalist twice.' No additional writing.",
+  "refs": [
+    "masters/may-editions.png",
+    "masters/april-rally.png",
+    "masters/april-journal.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

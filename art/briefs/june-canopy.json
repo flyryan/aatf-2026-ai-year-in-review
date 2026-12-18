@@ -1,0 +1,11 @@
+{
+  "prompt": "Supply a very high quality isolated object cel on a true transparent alpha background for the same hand-drawn animated feature. Match the reference's rich gouache paint, inky dark warm outlines, glints of lamplight, painterly warm highlights from above left and cold petrol-blue shadows, worn wood and brass, distinctive shapes. Center filling most of the frame with comfortable transparent margin on ALL sides. Absolutely NO text, watermark, cast ground shadow, people, mascot or UI. The miniature rail station canopy ONLY, a jewel of an airy curved glass barrel-vault station roof at the original near side view, above a polished walnut desk. Draw the most beautiful miniature station roof in 3/4 perspective seen floating by itself, just one curved half-cylinder of brass filigree ironwork and thin translucent panes of blue and honey glass. Long axis almost horizontal, descending gently toward the RIGHT. Look at the right end of this piece, revealing a rounded arch with delicate steel tracery in the upper section, supporting fan ribs and ornate fretwork, a brass finial on the ridge, gilded mouldings, fine detail. About four times as wide as high. Everything BELOW the line of the eaves should be absent and transparent. We build the base in code. No vertical columns, platform or legs, no train, no ground, no rails. Empty transparent background, no lettering.",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/june-platform.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1500
+}

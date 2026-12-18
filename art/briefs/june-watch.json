@@ -1,0 +1,10 @@
+{
+  "prompt": "Supply a very high quality isolated object cel on a true transparent alpha background for the same hand-drawn animated feature. Match the reference's rich gouache paint, inky dark warm outlines, glints of lamplight, painterly warm highlights from above left and cold petrol-blue shadows, worn wood and brass, distinctive shapes. Center filling most of the frame with comfortable transparent margin on ALL sides. Absolutely NO text, watermark, cast ground shadow, people, mascot or UI. Only the exquisite gold pocket watch from my picture. Case vertical with a top bow, everything pointing straight up, dial facing us, perfect centered CIRCLE. Large blank empty midnight blue dial face with slightly lighter center, nothing on it at all. Keep elaborate crown and gold loop at very top, depth to gold case, decorative double inner brass bezel. NO marks on dial. NO clock hands, NO hour marks or numbers, no rays, NO reflection across the dial. No text, paper, chain, no light trails, no flames, no loose objects, no background.",
+  "refs": [
+    "masters/june-hours.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1550
+}

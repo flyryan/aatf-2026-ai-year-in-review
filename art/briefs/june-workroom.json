@@ -1,0 +1,11 @@
+{
+  "prompt": "Create a detailed, warmly hand-painted animation background for the exact same feature film as my examples. High quality gouache lighting, fine dark inked contours, tactile wood. A room overlooking the future city at dawn. The composition and angle of the first reference: straight-on, close view of textured empty polished wood tabletop with the sunlit sky, rich apricot-pink dawn with tall gridded windows and the city across the river beyond. Top of the table a HORIZONTAL level straight line at 61 percent from the top; same perspective as first reference, edge never bends. The working surface of the table continues to the bottom of frame. Warm glints long shadows. A shelf in distant deep shadow on the far left; single distant upright with a few restrained spools of fabric and folded cloth on shelves on the far right. In the center: light through windows. A wide, clean horizontal space. Above the same table a hint of instruments and glassware in the background only. NO OBJECTS ON THE TABLE. KEEP THE WOODEN TABLE TOP EMPTY. No title or text, no characters, no surface graphics or overlays, no lab tubes, no sewing machine, no haze on left edge. No black panels anywhere.",
+  "refs": [
+    "masters/june-lab.png",
+    "masters/june-stitch.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2870
+}

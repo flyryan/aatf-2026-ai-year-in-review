@@ -1,0 +1,10 @@
+{
+  "prompt": "Supply a very high quality isolated object cel on a true transparent alpha background for the same hand-drawn animated feature. Match the reference's rich gouache paint, inky dark warm outlines, glints of lamplight, painterly warm highlights from above left and cold petrol-blue shadows, worn wood and brass, distinctive shapes. Center filling most of the frame with comfortable transparent margin on ALL sides. Absolutely NO text, watermark, cast ground shadow, people, mascot or UI. The creative golden brass measuring apparatus on a decorative polished brass stand from the first reference. Exactly two identical large empty parallel graduated glass cylinders, same height, gap of a little over half their diameter between them. One engraved steampunk brass stand with turned feet, fine wood, brass accents. Close-up, FRONT ON, nearly perfectly straight-on orthographic. Tubes thin transparent clear glass open at top, little angle 2 degrees from above. Clean continuous straight cylinders, identical height, both completely empty, NOTHING inside, NO FLUID. Thin engraved glass white ticks along left side of each, NO numbers, no labels. The center of glass genuinely transparent to background, highlight edges, inner fittings seen through glass. No shelving, table or objects nearby. No shadows outside the frame.",
+  "refs": [
+    "masters/june-lab.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1540
+}

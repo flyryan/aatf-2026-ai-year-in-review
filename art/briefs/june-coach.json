@@ -1,0 +1,11 @@
+{
+  "prompt": "Supply a very high quality isolated object cel on a true transparent alpha background for the same hand-drawn animated feature. Match the reference's rich gouache paint, inky dark warm outlines, glints of lamplight, painterly warm highlights from above left and cold petrol-blue shadows, worn wood and brass, distinctive shapes. Center filling most of the frame with comfortable transparent margin on ALL sides. Absolutely NO text, watermark, cast ground shadow, people, mascot or UI. Paint a single gorgeous long dark turquoise vintage passenger rail car from this miniature model railway. Straight side elevation, roof visible slightly from 9 degrees above. Long, horizontal. Worn teal enameled metal, brass accent trim. Both ends the same, horizontal roof edge. Ten softly glowing amber yellow window panes all along the side, brass-lined doors at both ends, mechanical detail, steps. Two little wheel trucks underneath, wheel bottoms aligned perfectly horizontally. Include a small coupling on both ends. No locomotive, no markings, no letters, no rails, no ground.",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/june-platform.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1620
+}

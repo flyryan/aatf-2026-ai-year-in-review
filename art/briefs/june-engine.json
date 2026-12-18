@@ -1,0 +1,11 @@
+{
+  "prompt": "Supply a very high quality isolated object cel on a true transparent alpha background for the same hand-drawn animated feature. Match the reference's rich gouache paint, inky dark warm outlines, glints of lamplight, painterly warm highlights from above left and cold petrol-blue shadows, worn wood and brass, distinctive shapes. Center filling most of the frame with comfortable transparent margin on ALL sides. Absolutely NO text, watermark, cast ground shadow, people, mascot or UI. Only the tiny retro-futuristic luxury locomotive seen in the reference painting. Make it a masterpiece, dignified streamlined silhouette of a locomotive with a rounded bullet nose on the RIGHT. ALMOST exact side elevation looking very SLIGHTLY DOWN from 8 degrees above and 8 degrees toward the NOSE from the side. The wheels sit on a dead horizontal baseline. Main paint is a deep, rich petrol-turquoise blue, four fine curved racing stripes in gold going over the rounded nose, a glowing cream round headlight at the front, ink band of small amber cab windows at the upper front. Beautiful fine detailing and subtle wear, sparkling reflections. A long vacant brass-trimmed side panel where the name will go, absolutely no lettering. Along the base THREE IDENTICAL large simple brass-rimmed wheels with dark blank centers in a single horizontal row visible on the underside, plus small bogie wheels under nose and rear. We will add rotating spokes and driving rods later. No coach, steam, track, rails, or platform. No decoration outside silhouette.",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/june-platform.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1720
+}

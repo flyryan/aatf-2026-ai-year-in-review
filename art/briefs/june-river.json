@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand painted panoramic background plate only. Same gorgeous hand-inked traditional animation film, subtle gouache shadows, nuanced paint. Cool tranquil indigo twilight river and the matching distant Art Deco city skyline. The city lights amber reflecting in water, with a few graceful lit bridges, light streaks of trains in the far distance, long peach band of light on evening horizon. Looking straight out over river from eye level, perpendicular to shore. Horizon at 48%. Water extends into near distance for entire lower 45%. Full width of frame is skyline and its reflections in water. NO train, track, rails, overhead cables or poles in foreground. NO locomotive, semaphore, lamp, magic, animals, people, room, airplane, handwriting, lettering, titles, graphics or frame. No black edge shading. The whole panorama should be useful for parallax motion.",
+  "refs": [
+    "masters/june-signal.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2760
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Supply a very high quality isolated object cel on a true transparent alpha background for the same hand-drawn animated feature. Match the reference's rich gouache paint, inky dark warm outlines, glints of lamplight, painterly warm highlights from above left and cold petrol-blue shadows, worn wood and brass, distinctive shapes. Center filling most of the frame with comfortable transparent margin on ALL sides. Absolutely NO text, watermark, cast ground shadow, people, mascot or UI. A single antique teal and black cast iron sewing machine exactly matching this distinctive reference. Same angle from left side, dark rich blue enamel, intricate fine gold pinstripes and floral flourish, impressive silver details, large spoked handwheel at right rear, steel base flush with work surface. Detailed vertical silver needle housing on near side, but the entire area under this housing is EMPTY SPACE all the way down to the flat steel plate where a presser foot would go. Missing its needle, needle bar, presser foot and thread because those will be drawn later. Machine bolted to its own thin flat black metal base. No wood or table. NO fabric. No clothes. No thread or spool. No wording. Show entire apparatus with margins.",
+  "refs": [
+    "masters/june-stitch.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1830
+}

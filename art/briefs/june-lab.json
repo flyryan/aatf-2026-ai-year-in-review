@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a single cinematic keyframe for the next scene of the exact same AATF hand-drawn animated feature. Confident delicate black contours, nuanced rich gouache light, painted cel shadows with rimlight, believable physical objects, detailed copper, honey, dark turquoise, electric-teal accents, midnight indigo. Traditional feature animation. No 3D render, photorealism, vector design, borders or watermark. Place the action in the RIGHT 64% of this widescreen panorama. Give the LEFT 36% soft deep ink-blue shadow for a small amber monospaced date and a big, flush-left, heavy cream Gotham headline like the reference, one accent in warm yellow. Transition through golden shimmering threads to a sunrise art deco research lab at large city windows. Luminous peach sky and softly blurred navy skyline outside. Slightly close shot of a single vintage brass rack with two large hollow cylindrical glass gauges upright framed in brass. Both same scale. The first has glowing liquid to about a sixth and the second a quarter. Subtle etched fine white tick marks no digits. A few shimmering glass droplets sparkle. Affectionate hand drawn precision. No people, no robots, no characters or writing in the illustration. Date 'June 17, 2026' and headline 'A GPT-5.4 suggestion raised average yield from 16.6% to 25.2% in lab tests.'",
+  "refs": [
+    "masters/june-platform.png",
+    "masters/may-range.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

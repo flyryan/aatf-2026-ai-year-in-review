@@ -1,0 +1,13 @@
+{
+  "prompt": "Create a single cinematic keyframe for the next scene of the exact same AATF hand-drawn animated feature. Confident delicate black contours, nuanced rich gouache light, painted cel shadows with rimlight, believable physical objects, detailed copper, honey, dark turquoise, electric-teal accents, midnight indigo. Traditional feature animation. No 3D render, photorealism, vector design, borders or watermark. Place the action in the RIGHT 64% of this widescreen panorama. Give the LEFT 36% soft deep ink-blue shadow for a small amber monospaced date and a big, flush-left, heavy cream Gotham headline like the reference, one accent in warm yellow. We are still at Skunky's walnut newsroom desk, magical dusk with his brass lamp and windows. The two Bun volumes have given way to a gorgeous working model railway, a little world on his desktop. From tabletop height, a CLOSE side perspective, a tiny elegant streamlined retro-futurist midnight turquoise passenger train with warmly illuminated windows and a cream tapered nose, shiny brass trim, wheels exactly on brass rails running from left to right, about to leave the most beautiful miniature glass and wrought brass arched Victorian railway station. Train faces RIGHT. On the side of the train in crisp raised gold letters “Fable 5”. A slim semaphore next to it has just turned emerald green. One tiny paper plane flies above the headlamp. The small scale is immediately apparent because behind the station and train at upper right our SAME big, happy, curious skunk in red neckerchief leans close over the desk, chin on his dark paws, smiling toothlessly, eyes watching the train in wonder. Strong variety of scale, bold intimate silhouettes, amber window light. Hand-painted in detail, rich cinematic depth. Sharp, clear decluttered action. Only date “June 9, 2026” and headline “Anthropic released Claude Fable 5.” in the dark area at left. No other words except “Fable 5” on train.",
+  "refs": [
+    "masters/may-editions.png",
+    "masters/may-compass.png",
+    "masters/december-city-study.png",
+    "masters/april-glasswing.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

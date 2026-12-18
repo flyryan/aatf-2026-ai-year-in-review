@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a single cinematic keyframe for the next scene of the exact same AATF hand-drawn animated feature. Confident delicate black contours, nuanced rich gouache light, painted cel shadows with rimlight, believable physical objects, detailed copper, honey, dark turquoise, electric-teal accents, midnight indigo. Traditional feature animation. No 3D render, photorealism, vector design, borders or watermark. Place the action in the RIGHT 64% of this widescreen panorama. Give the LEFT 36% soft deep ink-blue shadow for a small amber monospaced date and a big, flush-left, heavy cream Gotham headline like the reference, one accent in warm yellow. A quiet close up of the needle on a beautiful vintage deep teal sewing machine with fine gold pinstripes and silver fittings. An ivory presser foot guides a fold of muted rust red fabric as a single bright gold running seam emerges under it and gently curves toward the foreground. The needle is vertical and accurately attached to the needle bar, entering through the FOOT. Needle dramatically emphasized and clearly visible. The background is a softly painted textile workshop with a few windows, amber-walled, evocative of late afternoon, atmosphere of concentration. Nothing else in the foreground. NO hands or people, heads, tables diving over edges, no logos. No viewfinder graphics. Date 'June 24, 2026'. Headline 'Garment workers had to film their hands. Nobody told them why.'",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/may-wire.png",
+    "masters/june-platform.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

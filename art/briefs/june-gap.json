@@ -1,0 +1,11 @@
+{
+  "prompt": "Create a single cinematic keyframe for the next scene of the exact same AATF hand-drawn animated feature. Confident delicate black contours, nuanced rich gouache light, painted cel shadows with rimlight, believable physical objects, detailed copper, honey, dark turquoise, electric-teal accents, midnight indigo. Traditional feature animation. No 3D render, photorealism, vector design, borders or watermark. Place the action in the RIGHT 64% of this widescreen panorama. Give the LEFT 36% soft deep ink-blue shadow for a small amber monospaced date and a big, flush-left, heavy cream Gotham headline like the reference, one accent in warm yellow. Macro over a midnight blue inspection light table in a genetics lab. Floating diagonally on one tastefully framed transparent specimen glass are two parallel, elegant bands patterned like G-banded chromosome ideograms, colored blue and pale luminous ivory with brass detail and gentle turquoise glow. A tiny gap in the SECOND band lines up with a distinctive bright gold segment in the first band. Draw the eye exactly here. Beautiful gentle light. Hopeful and personal. No numbers or writing except the date 'June 18, 2026' and the large news headline 'AI flagged a missing piece of a child’s chromosome. Lab tests confirmed it.' No patients, DNA artwork, people or characters.",
+  "refs": [
+    "masters/may-atlas.png",
+    "masters/june-platform.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a single cinematic keyframe for the next scene of the exact same AATF hand-drawn animated feature. Confident delicate black contours, nuanced rich gouache light, painted cel shadows with rimlight, believable physical objects, detailed copper, honey, dark turquoise, electric-teal accents, midnight indigo. Traditional feature animation. No 3D render, photorealism, vector design, borders or watermark. Place the action in the RIGHT 64% of this widescreen panorama. Give the LEFT 36% soft deep ink-blue shadow for a small amber monospaced date and a big, flush-left, heavy cream Gotham headline like the reference, one accent in warm yellow. We left the train through a glowing red lens. The lens has become the crystal face of ONE enormously beautiful luminous vintage analogue gold pocket watch, shown almost front-on, hanging with short brass suspension ring crowned with winding stem and fine escapement gear detail. The open dial is midnight blue with a bold hand, a ring of 12 gold hour marks with no digits. Two graceful glowing waves, one electric cyan and one warm ember, ripple across the dial surface like light on water and stream off the right edge. A few translucent loose cream daily calendar pages curl and swirl around the watch, warm streaks of copper in a midnight blue field. The whole right of frame awash with a sense of speed and wonder. Date 'First Proof  ·  June 16, 2026'. Headline 'Three mathematicians spent weeks on a proof. AI found another in under eight hours.' No math formulas or technical writing.",
+  "refs": [
+    "masters/june-signal.png",
+    "masters/may-atlas.png",
+    "masters/april-journal.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

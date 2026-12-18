@@ -1,0 +1,11 @@
+{
+  "prompt": "Full-bleed, richly hand-painted cel-animation background ONLY for our luminous June railway station, matching the exact painterly, exquisite confident dark ink outlines, brushwork, colors, dusk and amber lamplight of the reference. Empty space, no characters, no objects in foreground, no writing. Wide straight-on SIDE VIEW into a grand, long, cast-iron & glass Art Nouveau train station at dusk. Camera on one platform looking STRAIGHT ACROSS to the opposite platform, no left or right vanishing point. Long parallel lines, floor, platform and rails all level and HORIZONTAL in the image. Great glass canopy & blue steel arches repeating along the entire width, suspended brass lamps high above the distant platform casting amber pools of light, looking out to a luminous hazy blue city skyline at dusk and sunset. Quiet scene, dark blue shadows on the ground, rich depth and atmosphere, small tidy wooden waiting benches in the distance only. Remove all lettering, trains, station signs, clocks, scoreboards, paper planes and paddles. No visible toys or table. The background is edge-to-edge including the LEFT side. No black edge shading. No borders.",
+  "refs": [
+    "masters/june-platform.png",
+    "masters/june-signal.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2700
+}

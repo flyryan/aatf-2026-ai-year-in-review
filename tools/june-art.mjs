@@ -1,0 +1,31 @@
+// Package the reviewed OpenRouter masters. No model or external asset
+// requests run when someone opens the film.
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import sharp from 'sharp'
+
+const mockups=['departure','platform','signal','hours','lab','gap','stitch']
+const sets=['concourse','river','workroom']
+const parts=['canopy','engine','coach','watch','cylinders','machine']
+const masters=[]
+for(const path of ['art/june','public/june'])await mkdir(path,{recursive:true})
+for(const slug of [...mockups,...sets,...parts]){
+  const id='june-'+slug,path='working/masters/'+id
+  const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(path+'.json','utf8'))
+  const bytes=await readFile(path+'.png')
+  if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
+     createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Check the source of '+id)
+  masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  if(mockups.includes(slug)){
+    await copyFile('working/art-review/'+id+'.webp','art/june/'+slug+'.webp')
+    continue
+  }
+  const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
+  if(parts.includes(slug)&&!alpha)throw Error('Expected transparent background for '+slug)
+  const pipeline=sharp(bytes).resize({width:spec.width,withoutEnlargement:true})
+  await pipeline.webp({quality:parts.includes(slug)?93:90,alphaQuality:100,effort:5})
+    .toFile('public/june/'+slug+'.webp')
+}
+const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
+await writeFile('art/june/usage.json',JSON.stringify({totalUSD,masters},null,2)+'\n')
+console.log(masters.length,'verified masters. USD',totalUSD)

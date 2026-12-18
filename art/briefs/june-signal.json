@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a single cinematic keyframe for the next scene of the exact same AATF hand-drawn animated feature. Confident delicate black contours, nuanced rich gouache light, painted cel shadows with rimlight, believable physical objects, detailed copper, honey, dark turquoise, electric-teal accents, midnight indigo. Traditional feature animation. No 3D render, photorealism, vector design, borders or watermark. Place the action in the RIGHT 64% of this widescreen panorama. Give the LEFT 36% soft deep ink-blue shadow for a small amber monospaced date and a big, flush-left, heavy cream Gotham headline like the reference, one accent in warm yellow. The little model passenger train on Skunky's desk has become life-size. Trackside close side profile, great sense of physical depth. Our teal Art Deco express locomotive with bright headlight, marked Fable 5 in gold, is coming to a STOP pointing RIGHT at a classic red railway signal just in front of its nose at screen right. The signal's lens glows ruby red and reflects in the polished brass and on wet pavement. Fine steam near ground, rail side catenary poles framing a dusky river with an illuminated city beyond. No giant animal or cartoon character. No flames, crash, damage, smoke, clouds of steam or screens. Small date “June 12, 2026” and headline “Three days later, Anthropic suspended Fable 5 worldwide.”",
+  "refs": [
+    "masters/june-departure.png",
+    "masters/june-platform.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}
