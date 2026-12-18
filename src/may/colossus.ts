@@ -144,15 +144,27 @@ export function colossus(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   c.restore()
 }
 
+// The paper arrives from the lower right. Keep the folded plane and
+// its shadow entirely above that path until the plane takes off.
+export function layoutAt(t:number){
+  const slide=1-ease(-.12,1.48,t)
+  const page={x:682+349*slide,y:293+211*slide,angle:-.139+.145*slide}
+  const take=ease(4.97,7.74,t)
+  const plane={id:1,group:0,gold:false,z:2,fold:1,span:107+take*255,
+    angle:keys(t,[[0,-2.72],[5.33,-2.72],[6.42,-2.35],[7.35,-1.37]]),
+    x:566-148*take,y:25-399*take,pitch:.08+.42*take,bank:.77+.16*Math.sin(take*5)}
+  return {page,take,plane}
+}
+
 export function funding(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   const t=low?5.7:age,small=w/h<1.12
   const spread=(small?Math.max(680,w/h*903):Math.max(1168,w/h*604))/(1+.062*ease(1,6.3,t))
   const f=shot(w,h,684,277,spread,small?.5:.696,small?.616:.51)
   c.save();lens(c,f);worktop(c,a.walnut,f)
-  const open=ease(-.12,1.48,t),fold=pulse(t,.63,.33)
+  const {page,take,plane}=layoutAt(t),fold=pulse(t,.63,.33)
   c.save()
-  c.translate(682+349*(1-open),278+211*(1-open))
-  c.rotate(-.139+.145*(1-open))
+  c.translate(page.x,page.y)
+  c.rotate(page.angle)
   const n='#372c28'
   for(let i=5;i>=0;i--)paper(c,a.stock,-i*2.1,i*3.32,517,382,-.004*i,3+fold*5)
   type(c,'AI News Daily',0,-127,54,n,'bold Georgia','center',454)
@@ -175,11 +187,7 @@ export function funding(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   c.beginPath();c.rect(-241,110,480*ease(2,4.66,t),60);c.clip()
   paint(c,'M-190 151Q-144 149 -96 151 M-68 138L33 138L21 130 M33 138L21 146 M100 151Q159 148 210 151',null,3.25,'#ad3e27')
   c.restore();c.restore()
-  const take=ease(4.97,7.74,t)
   const view={w:1000,h:562.5,scale:1000,focal:1440,mobile:small}
-  const plane={id:1,group:0,gold:false,z:2,fold:1,span:107+take*255,
-    angle:keys(t,[[0,-2.72],[5.33,-2.72],[6.42,-2.35],[7.35,-1.37]]),
-    x:882-150*take,y:87-393*take,pitch:.08+.42*take,bank:.77+.16*Math.sin(take*5)}
   c.save();c.globalAlpha*=.34*(1-ease(4.98,6.37,t))
   const points=geometry(view,plane)
   c.beginPath()

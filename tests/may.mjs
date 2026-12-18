@@ -13,6 +13,9 @@ import {ring} from '../src/may/field.ts'
 import {trialCount,deskFrame} from '../src/may/dispatch.ts'
 import {agentCount,jobs,bootFrame} from '../src/may/boot.ts'
 import {proofCount,results,sequences,sequenceCount,stars,starPath} from '../src/may/nexus.ts'
+import {banks,contact,progress,panel,target} from '../src/may/racks.ts'
+import {layoutAt} from '../src/may/colossus.ts'
+import {geometry} from '../src/april/flightPaper.ts'
 import {wingPose} from '../src/may/hall.ts'
 import {april} from '../src/april/timing.ts'
 
@@ -116,6 +119,35 @@ test('The Glasswing butterfly keeps its back to the camera with four rigid wings
     for(const side of [-1,1])for(const hind of [true,false]){
       const g=f.plane(side,hind)
       unit(g.along,g.axis,g.normal)
+    }
+  }
+})
+
+test('Wing trails touch each bank before its lights open from the aisle entrance to the back',()=>{
+  for(const k of banks.keys()){
+    const far=k%4>=2,lane=far?k-2:k
+    if(far)assert.ok(contact(k-2,1,0)<contact(k,0))
+    for(let i=0;i<=100;i++){
+      const u=i/100,t=contact(k,u),tip=target(lane,t),v=k%2?.72:.48
+      const light=panel(k,u,v)
+      near(tip.x,light.x);near(tip.y,light.y)
+      assert.ok(tip.start<t)
+      near(progress(k,t,v),u)
+      assert.ok(progress(k,t,0)<=u+.000001)
+      assert.ok(progress(k,t,1)<=u+.000001)
+      if(i)assert.ok(t>contact(k,u-.01))
+    }
+    assert.ok(contact(k,1,0)<9)
+  }
+})
+
+test('The folded plane and its shadow clear the arriving newspaper',()=>{
+  const view={w:1000,h:562.5,scale:1000,focal:1440,mobile:false}
+  for(let i=-40;i<=298;i++){
+    const {page,plane}=layoutAt(i/60)
+    for(const v of geometry(view,plane)){
+      const y=(v.y+13-page.y)*Math.cos(page.angle)-(v.x-4-page.x)*Math.sin(page.angle)
+      assert.ok(y < -201,'Insufficient clearance at frame '+i+' ('+y+')')
     }
   }
 })

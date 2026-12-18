@@ -13,7 +13,7 @@ All times are seconds from the first frame of the opening. In the combined maste
 | 113.00–121.00 | The music box plays the windmill melody on piano and bass. The last key releases at 120.995. |
 | 121.01–121.90 | The last E resolves to D. Piano and bass sustain the note as the windmill folds into the case. |
 | 122.03–123.27 | The postcard turns into a puzzle. Each pivot makes a quiet wooden click as the enamel tile lands. |
-| 123.38, 124.63, 125.63, 127.38 | The four sails begin their turns. Each one repeats a three-note phrase at a new pitch. |
+| 123.38, 124.63, 125.13, 127.38 | The first tiles of each sail turn. The piano repeats the three-note phrase at a new pitch for each sail. |
 | 128.25–131.00 | A chime lands on the center glint. The piano plays the melody back down while the strings sustain the chord. |
 
 ## The counter

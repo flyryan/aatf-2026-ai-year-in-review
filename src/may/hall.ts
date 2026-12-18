@@ -1,36 +1,26 @@
-import {type C,ease,mix,spot,sheet,tint,keys,TAU,windowed,pulse} from '../overture/paint.ts'
+import {type C,ease,mix,spot,sheet,tint,keys,windowed} from '../overture/paint.ts'
 import {mod,rand} from '../stage/math.ts'
 import type {Art} from './art.ts'
 import {rig} from '../april/glassMotion.ts'
 import {airborne} from '../april/butterfly.ts'
 import {lens,shot} from '../march/camera.ts'
+import {banks,contact,panel,progress,target,traversal} from './racks.ts'
 
 // Project 5 × 10 × 25 indicators into each of eight banks of cabinets.
-const banks=[
-  [101,203,324,333,68,494,319,486],
-  [32,-127,327,127,49,44,328,262],
-  [385,374,437,411,384,483,436,478],
-  [386,237,434,317,386,331,434,396],
-  [883,147,660,331,927,504,673,485],
-  [795,-146,655,126,829,8,652,248],
-  [619,377,579,408,625,479,582,475],
-  [603,245,568,316,602,334,565,386]
-]
 let layer:HTMLCanvasElement|undefined
 export function lamps(a:Art){
   if(layer)return layer
   const c=sheet(2400,1350)
   c.scale(2.4,2.4)
   c.globalCompositeOperation='lighter'
-  for(const [k,[x0,y0,x1,y1,x2,y2,x3,y3]] of banks.entries()){
+  for(const k of banks.keys()){
     const far=k%4>=2
     for(let row=0;row<25;row++)for(let j=0;j<50;j++){
       const id=(k*25+row)*50+j
       const l=(Math.floor(row/5)+.079+.826*(row%5)/4)/5
       const u=(Math.floor(j/10)+.062+.85*(j%10)/9)/5
       const v=u/(.58+u*.42)
-      const x=mix(mix(x0,x1,v),mix(x2,x3,v),l)
-      const y=mix(mix(y0,y1,v),mix(y2,y3,v),l)
+      const {x,y}=panel(k,u,l)
       const size=(far?.681:2.42)*(1.39-v*.84)
       c.globalAlpha=.22+.78*rand(id*17.3)
       c.fillStyle=id%11===0?'#b7f4ff':'#ffcb72'
@@ -77,25 +67,80 @@ function trails(c:C,t:number,a:Art){
     c.globalAlpha=(1-age)*.84*ease(.04,.22,age)*(1-ease(7.3,10.3,t))
     c.drawImage(j%35===0?a.specimen.flare:a.specimen.dot,x-d,y-d,d*2,d*2)
   }
-  for(const side of [-1,1]){
-    for(let j=0;j<330;j++){
-      const u=mod(.276*t+rand(j*37.6+side),1)
-      const v=t-u*2.1
-      if(v<1.34)continue
-      const born=path(v)
-      const x=mix(born.x,500+side*529,u)
-      const f=rand(j*5.1+122)
-      const y=mix(born.y+16,355+96*Math.sin(u*5.3+side),u)
-        +(rand(j+25)-.52)*(j%3?13:59)+76*Math.sin(TAU*u-.88*t)*Math.sin(Math.PI*u)
-      const r=1+f*6.44
-      c.globalAlpha=windowed(t,1.44,2.85,7.11,9.3)*windowed(u,0,.22,.82,1)*(.35+.54*f)
-      c.drawImage(a.specimen.dot,x-r,y-r,2*r,2*r)
-    }
-  }
+  for(const lane of [0,1,4,5])stream(c,a,t,lane)
   c.restore()
 }
+
+// A particle has a fixed birth and destination even when playback is
+// scrubbed backwards. The wings shed two arcs on each side of the aisle.
+function stream(c:C,a:Art,t:number,lane:number){
+  const low=!(lane%2),side=lane<4?-1:1
+  const start=contact(lane,0),end=contact(lane+2,1)
+  const rate=173
+  for(let i=Math.max(0,Math.ceil((t-start-.34)*rate));i<=(Math.min(t+1.46,end)-start)*rate;i++){
+    const arrival=start+i/rate
+    const tip=target(lane,arrival)
+    if(t<tip.start)continue
+    const seed=i*8.71+lane*41,origin=path(tip.start)
+    const u=Math.min(1,(t-tip.start)/tip.duration),f=1-u
+    const k=1-.68*tip.d,arc=4*u*f
+    const variance=rand(seed+4)
+    const size=(2.1+5*variance)*k
+    const spread=(i%3?10:41)*(arc+.13)*k
+    const age=Math.max(0,t-arrival)
+    const bend=low?40:-40
+    const x=mix(origin.x,tip.x,u)+arc*k*side*(17+29*Math.sin(tip.start*3.17))
+      +(rand(seed+3)-.5)*(spread+83*age)
+    const y=mix(origin.y+k*21,tip.y,u)+arc*k*(bend+40*Math.sin(tip.start*3.3+side))
+      +(rand(seed+5)-.5)*(spread+172*age)
+    c.globalAlpha=windowed(t,tip.start,tip.start+.18,arrival,arrival+.29)*(.29+.64*variance)
+    c.drawImage(i%57===1?a.specimen.flare:a.specimen.dot,x-size,y-size,2*size,2*size)
+  }
+}
+
+function illuminate(c:C,a:Art,im:HTMLCanvasElement,t:number,k:number){
+  const first=contact(k,0),last=contact(k,1)
+  if(t<=first)return
+  const far=k%4>=2
+  const area=new Path2D()
+  // A shallow fan follows the touch out to the two ends of each row.
+  for(let j=0;j<=20;j++){
+    const v=-.014+j*.0514
+    const p=panel(k,progress(k,t,v),v)
+    area.lineTo(p.x,p.y)
+  }
+  for(const v of [1.014,-.014]){
+    const p=panel(k,-.004,v)
+    area.lineTo(p.x,p.y)
+  }
+  area.closePath()
+  c.save();c.clip(area);c.drawImage(im,0,0,1000,562.5);c.restore()
+  if(k%2===0){
+    c.save();c.globalAlpha=.29
+    c.translate(0,532);c.scale(1,-.39);c.translate(0,-360)
+    c.clip(area);c.drawImage(im,0,0,1000,562.5);c.restore()
+  }
+  if(t>last+.43)return
+  const u=Math.min(1,(t-first)/traversal(k))
+  const {x,y}=target(far?k-2:k,Math.min(t,last))
+  const r=(far?27:69)*(1-u*.28)
+  c.save();c.globalAlpha=windowed(t,first-.04,first+.11,last,last+.33)
+  spot(c,x,y,r,r*1.53,'#fff7bdaa','#ffb74336','#fe9c3100')
+  const d=r*(.27+.08*Math.sin(19*t))
+  c.drawImage(a.specimen.flare,x-d,y-d,2*d,2*d)
+  c.restore()
+  // Smaller glints propagate from that same impact, inside the cabinets.
+  for(let i=0;i<16;i++){
+    const f=.044+.9*rand(i*66+k*163),v=.05+.9*rand(9*i+k)
+    const age=t-contact(k,f,v)
+    if(age<=0||age>.47)continue
+    const hit=panel(k,f,v),r=windowed(age,0,.067,.089,.47)*(far?7.4:19.3)
+    c.drawImage(a.specimen.flare,hit.x-r,hit.y-r,2*r,2*r)
+  }
+}
+
 export function hall(c:C,w:number,h:number,age:number,low:boolean,a:Art){
-  const t=low?6.6:age,small=w/h<1.12
+  const t=low?8.91:age,small=w/h<1.12
   const size=(small?Math.max(562,764*w/h):Math.max(1050,w/h*546))/(1+.122*ease(0,9.41,t))
   const f=shot(w,h,506,306,size,small?.5:.64,small?.579:.516)
   c.save()
@@ -103,35 +148,14 @@ export function hall(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   lens(c,f)
   c.drawImage(a.hall,0,0,1000,562.5)
   const fly=wingPose(t)
-  const fill=ease(2.05,7.24,t)
+  const fill=ease(2.8,8.6,t)
   c.fillStyle='rgba(7,18,35,'+(.291-.19*fill)+')';c.fillRect(0,0,1000,563)
   c.save()
   c.beginPath();c.rect(0,0,1000,562.5);c.clip()
   c.globalCompositeOperation='lighter'
   spot(c,506,437,246,258,'rgba(237,176,94,'+(.08+.122*fill)+')','#ef9c3500')
   const im=lamps(a)
-  for(const side of [-1,1]){
-    const distance=ease(1.74+(side===1?.19:0),7.15,t),reach=distance*505
-    if(!reach)continue
-    const left=side===1?500:500-reach
-    c.save();c.beginPath();c.rect(left,0,reach,562.5);c.clip()
-    c.drawImage(im,0,0,1000,562.5)
-    c.restore()
-    spot(c,500+reach*side,285,63,309,'#ffca6b51','#fd903700')
-    c.save();c.globalAlpha*=.263
-    c.translate(0,533);c.scale(1,-.206);c.translate(0,-479)
-    c.beginPath();c.rect(left,0,reach,479);c.clip()
-    c.drawImage(im,0,0,1000,562.5)
-    c.restore()
-    for(let j=0;j<22;j++){
-      const dx=92+349*rand(j*45+10*side),y=112+314*rand(j+22)
-      const flash=pulse(reach,dx,28)
-      if(flash<.015)continue
-      const r=7+22*rand(794+j)
-      c.save();c.globalAlpha*=flash
-      c.drawImage(a.specimen.flare,500+side*dx-r,y-r,2*r,2*r);c.restore()
-    }
-  }
+  for(const k of banks.keys())illuminate(c,a,im,t,k)
   c.restore()
   // Anchor the falloff to the room, including when an edge leaves frame.
   c.fillStyle=tint(c,0,0,0,127,'#071625','#07162500');c.fillRect(0,-1,1001,129)
