@@ -1,0 +1,10 @@
+{
+  "prompt": "Outpaint only the bottom of this supplied AATF feature animation background painting to make the composition square. Preserve every object, line, colour and all the lighting in the reference EXACTLY in the top 56.25% of the new square at its original full width, with ZERO new content at top, left or right. Same camera with more canvas below the old image. The bottom 43.75% is a seamless extension towards us showing more of the night-time desk. The front left edge of the desk runs down to the right from x=9%,y=47.4%, at slope about .43, in front of the city skyline. The wall corner, the open window, skyline stars, all buildings and back edge of the desk must not move. Do not add anything to this empty desk. Continue the wood grain in perspective smoothly and fade the cabinet faces below into natural shadow. Every edge of the table MUST remain a straight continuous line with absolutely no bend. Keep this a clean EMPTY set for animation. No new objects in the picture. No new light source, characters, lettering, people, animals, text, cards, graphs or overlay. Keep original inked contours and hand-painted animated feature style.",
+  "refs": [
+    "masters/march-window.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

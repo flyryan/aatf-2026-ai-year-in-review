@@ -13,6 +13,8 @@ Open the [standalone player](../../AATF-2026-March.html) and select **Play March
 
 The [silent March cut](../../AATF-2026-March-Silent.mp4) has the same 38 seconds of video with the audio track removed. The [comparison](../../working/qa/march/anatomy/before-after.jpg) pairs the earlier and revised frames at the same timestamps.
 
+The night desk, kitchen and Dispatch room use square paintings with space below the desk. The camera can reveal the front edge and cabinetry on a taller display without bending the grain or changing the relative size of the props. The window and computer still align with the original sky and screen animation.
+
 ## Take a turn
 
 Choose **Try the game** at the end. Tap or click the marble and bridge in either order. Tab, Enter and Space also work. The controls give feedback after each move. **Reset** works during a move. **Back to film** or Escape returns to the end of the film. No response is required during playback.

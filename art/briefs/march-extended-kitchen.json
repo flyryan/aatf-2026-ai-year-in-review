@@ -1,0 +1,10 @@
+{
+  "prompt": "Outpaint only the bottom of this supplied AATF feature animation background painting to make the composition square. Preserve every object, line, colour and all the lighting in the reference EXACTLY in the top 56.25% of the new square at its original full width, with ZERO new content at top, left or right. Same camera with more canvas below the old image. The bottom 43.75% is a seamless extension towards us showing more of the kitchen counter. The green kettle, counter and shadow remain exactly where they are in the top part of the square. Continue the front edge of the kitchen island off the bottom right at its original slope, and the grain and natural joints of each wide plank straight into the foreground. No cups. No spoons. No eyeglasses. No saucepans besides the original. Continue the wood grain in perspective smoothly and fade the cabinet faces below into natural shadow. Every edge of the table MUST remain a straight continuous line with absolutely no bend. Keep this a clean EMPTY set for animation. No new objects in the picture. No new light source, characters, lettering, people, animals, text, cards, graphs or overlay. Keep original inked contours and hand-painted animated feature style.",
+  "refs": [
+    "masters/march-kitchen.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

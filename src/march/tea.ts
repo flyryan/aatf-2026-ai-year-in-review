@@ -6,7 +6,6 @@ type Surface=HTMLImageElement|ImageBitmap|HTMLCanvasElement
 const textures=new WeakMap<HTMLImageElement,ImageBitmap>()
 const distant=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
 const onDesk=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
-const tabletop=new WeakMap<Surface,HTMLCanvasElement>()
 
 function defocus(image:HTMLImageElement,width:number){
   if(distant.has(image))return
@@ -17,31 +16,6 @@ function defocus(image:HTMLImageElement,width:number){
   c.filter='blur(.7px)'
   c.drawImage(image,0,0,surface.width,surface.height)
   distant.set(image,surface)
-}
-
-function wood(im:Surface){
-  if(tabletop.has(im))return
-  const surface=document.createElement('canvas')
-  surface.width=Math.min(im.width,1050)
-  surface.height=Math.ceil(surface.width*.45)
-  const c=surface.getContext('2d',{willReadFrequently:true})!
-  // Project the foreground boards toward the viewer. Scaling this strip
-  // straight down would introduce an elbow in the grain below the saucer.
-  const {width:w,height:h}=surface
-  c.drawImage(im,0,.864*im.height,im.width,.136*im.height,0,0,w,h)
-  const pixels=c.getImageData(0,0,w,h),data=pixels.data
-  // Sample toward the far edge in place. One readback for the entire
-  // tabletop avoids hundreds of separate texture transfers in WebKit.
-  for(let y=0;y<h;y++){
-    const k=1/(1+2.18*y/h)
-    for(let x=0;x<w-1;x++){
-      const u=(w-1)*(1-k)+x*k
-      const i=Math.floor(u),a=4*(y*w+i),b=4*(y*w+x)
-      for(let j=0;j<3;j++)data[b+j]=mix(data[a+j],data[a+j+4],u-i)
-    }
-  }
-  c.putImageData(pixels,0,0)
-  tabletop.set(im,surface)
 }
 
 export async function prepareTea(kitchen:HTMLImageElement,specs:HTMLImageElement,cup:HTMLImageElement){
@@ -65,8 +39,6 @@ export async function prepareTea(kitchen:HTMLImageElement,specs:HTMLImageElement
       textures.set(image,bitmap)
     }catch{ /* Fall back to drawing the decoded WebP. */ }
   }))
-  wood(textures.get(kitchen)??kitchen)
-  wood(distant.get(kitchen)!)
 }
 
 // A second shot can keep the saucer, tag and steam together. The origin is
@@ -82,24 +54,19 @@ const right=new Path2D('M552 314 Q543 254 625 230 C673 214 779 198 840 218 Q898 
 const lenses=new Path2D()
 lenses.addPath(left);lenses.addPath(right)
 
-function backdrop(c:C,im:Surface,top:number,bottom:number,tall:boolean){
-  const f=im.height/562.5
-  c.drawImage(im,0,0,1000,562.5)
-  // The upper cabinets and foreground tabletop can extend independently
-  // on tall screens. Keep the kettle and the table edge at their real size.
-  if(top<0)c.drawImage(im,0,0,im.width,83*f,0,top,1000,83-top)
-  if(bottom>562.5){
-    const near=tall&&tabletop.get(im)
-    if(near)c.drawImage(near,0,486,1000,Math.max(450,bottom-486))
-    else c.drawImage(im,0,486*f,im.width,im.height-486*f,0,486,1000,bottom-486)
-  }
+function backdrop(c:C,im:Surface,top:number,bottom:number){
+  // A single painted kitchen extends down past the nearest apron.
+  // The same projection is used inside and outside the glasses.
+  const depth=748
+  c.drawImage(im,0,0,1000,depth)
+  if(top<0)c.drawImage(im,0,0,im.width,83*im.height/depth,0,top,1000,83-top)
   if(top< -40){
     c.fillStyle=tint(c,0,top,0,140,'#10212fde','#23243652','#53362300')
     c.fillRect(0,top,1000,140-top)
   }
-  if(bottom>600){
-    c.fillStyle=tint(c,0,491,0,bottom,'#361c1100','#27161aa9')
-    c.fillRect(0,491,1000,bottom-491)
+  if(bottom>573){
+    c.fillStyle=tint(c,0,573,0,depth-1,'#2b181200','#22151828','#170f17')
+    c.fillRect(0,573,1000,bottom-572)
   }
 }
 
@@ -200,15 +167,14 @@ export function drawTea(c:C,w:number,h:number,t:number,reduced:boolean,_p:Paints
   const y=ay+Math.sin(time*1.37)*s
   const sharp=textures.get(kitchen)??kitchen
   const mug=textures.get(cup)??cup
-  // Fix the height of the cabinet and tabletop extensions for the whole
-  // shot, including the closest framing as the glasses reach the face.
+  // Include the closest framing as the glasses reach the face.
   const top=326-Math.max(h*horizon/base,h*.65/(close*.857))
   const bottom=341+Math.max(h*(1-horizon)/base,h*.536/(close*.857))
   const width=phone?128:136
   const room=(plate:Surface,scale:number,vessel:Surface=mug)=>{
     c.save()
     c.translate(x,y);c.scale(scale,scale);c.translate(-707,-335)
-    backdrop(c,plate,top,bottom,aspect<.83)
+    backdrop(c,plate,top,bottom)
     sunlight(c,time)
     brew(c,vessel,707,335,width,time,time-6.34,456*y/(s*width))
     c.restore()

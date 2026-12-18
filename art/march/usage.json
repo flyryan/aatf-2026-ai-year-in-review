@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.1021205,
+  "totalUSD": 1.3309545,
   "masters": [
     {
       "name": "march-night",
@@ -100,6 +100,36 @@
       "alpha": false,
       "sha256": "5ce66b944a17578a81dae6fa2575c1d612fd1ca5bee685d10c4c2886b719b566",
       "costUSD": 0.066102
+    },
+    {
+      "name": "march-extended-window",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false,
+      "sha256": "7c6fdab3da5683ea61f373c082303f7a0f93b5b584736a16394e43023601665e",
+      "costUSD": 0.071052
+    },
+    {
+      "name": "march-extended-kitchen",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false,
+      "sha256": "0ad7b53dafddfb2f6e36b1aa8bafd48ca73e4fa3257be68e3dd6bec1a1e6cf8a",
+      "costUSD": 0.0640485
+    },
+    {
+      "name": "march-extended-room",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false,
+      "sha256": "b497714c0465e7e0636c938dfdb9d94be6e098b28b8614fc6fc8600af15cc32c",
+      "costUSD": 0.0937335
     },
     {
       "name": "march-board",

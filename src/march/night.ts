@@ -1,6 +1,6 @@
 import {type C,type Paints,ease,oval,paint,spot,tint,mix} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {lens,plate,shot,tallY} from './camera.ts'
+import {lens,roomPlate,shot,tallY} from './camera.ts'
 import {monitor} from './trials.ts'
 import {sleepy} from './rest.ts'
 
@@ -11,7 +11,7 @@ function dawn(c:C,t:number){
   const x=808-207*k,y=86+164*k*k-18*k
   const sx=776+23*day,sy=322-207*day
   c.save()
-  c.clip(new Path2D('M609 -980H870V381L609 357Z'))
+  c.clip(new Path2D('M609 1L870 -21V381L609 357Z'))
   c.save()
   c.clip(new Path2D('M595 -980H880V287H843V217H813V253H779V269H742V249H716V213L697 206H667V247H651V235H628V282H594Z'))
   c.save();c.translate(x,y)
@@ -54,7 +54,7 @@ export function drawNight(c:C,w:number,h:number,s:number,low:boolean,p:Paints,wi
   if(phone&&v.left+v.width>1000)v.left=1000-v.width
   c.save()
   lens(c,v)
-  plate(c,window,v,48,533)
+  roomPlate(c,window,v,81.5)
   dawn(c,t)
   if(v.top<0){
     c.fillStyle=tint(c,0,Math.min(-58,v.top*.25),0,64,'#0a1a2a','#0a1a2a00')

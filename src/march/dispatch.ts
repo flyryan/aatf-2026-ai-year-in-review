@@ -1,7 +1,7 @@
 import {type C,type Paints,ease,spot,tint,pulse,keys} from '../overture/paint.ts'
 import {head} from '../overture/face.ts'
 import {blink} from '../february/desk.ts'
-import {dolly,lens,plate,shot,tallY,closeup} from './camera.ts'
+import {dolly,lens,roomPlate,shot,tallY,closeup} from './camera.ts'
 import {drawTeaCup} from './tea.ts'
 import {nearArm} from './gesture.ts'
 import {reachAt} from './reach.ts'
@@ -50,7 +50,7 @@ export function drawDispatch(c:C,w:number,h:number,s:number,low:boolean,p:Paints
   const close=closeup(w,h)
   const f=dolly(dolly(start,file,500,270,away),close,500,270,through)
   c.save();lens(c,f)
-  plate(c,room,f)
+  roomPlate(c,room,f,83)
   if(f.top<0){
     c.fillStyle=tint(c,0,f.top*.48,0,48,'#081928','#081928de','#08192800')
     c.fillRect(0,f.top,1000,49-f.top)

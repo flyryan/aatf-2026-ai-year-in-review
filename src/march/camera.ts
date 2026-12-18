@@ -8,8 +8,33 @@ export function lens(c:C,f:Frame){
   c.scale(f.w/f.width,f.w/f.width)
   c.translate(-f.left,-f.top)
 }
-// The room is one 1000 x 562.5 drawing. The camera can look further up and
-// down on phones. Only extrapolate at the unoccupied edges of the set.
+// Overscan in the March rooms goes past the front edge of the desk.
+// Keep the screen and window registered to the original animation.
+export function roomPlate(c:C,im:HTMLImageElement,f:Frame,inset:number){
+  const {left,top,width,w,h}=f
+  const bottom=top+width*h/w,right=left+width
+  const l=Math.min(-1,left-1),r=Math.max(1001,right+1)
+  const low=1000-inset
+  c.fillStyle='#071724';c.fillRect(l,top-1,r-l,bottom-top+2)
+  c.drawImage(im,0,-inset,1000,1000)
+  if(left<78){
+    c.fillStyle=tint(c,0,0,78,0,'#071724','#07172400')
+    c.fillRect(0,-inset,78,1000)
+  }
+  if(right>955){
+    c.fillStyle=tint(c,955,0,1000,0,'#07172400','#071724')
+    c.fillRect(955,-inset,45,1000)
+  }
+  if(top<16){
+    c.fillStyle=tint(c,0,-inset+1,0,16,'#071724','#07172495','#07172400')
+    c.fillRect(l,-inset-1,r-l,inset+17)
+  }
+  if(bottom>590){
+    c.fillStyle=tint(c,0,590,0,low-2,'#07172400','#07172445','#071724')
+    c.fillRect(l,590,r-l,bottom-589)
+  }
+}
+// Widescreen backdrops from the other chapters.
 export function plate(c:C,im:HTMLImageElement,f:Frame,ceiling=36,floor=532){
   const {left,top,width,w,h}=f
   const bottom=top+width*h/w,right=left+width

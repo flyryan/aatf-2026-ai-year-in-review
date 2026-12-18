@@ -3,13 +3,14 @@ import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises'
 const mockups=['night','tea','dispatch','harbor','pocket','arms-phone','handset']
-const backgrounds=['window','kitchen','room','board']
+const retired=['window','kitchen','room']
+const backgrounds=[...retired.map(s=>'extended-'+s),'board']
 const cutouts=['specs','cup','crt','cradle','arms-rest']
 const masters=[]
 for (const path of ['art/march','public/march'])await mkdir(path,{recursive:true})
 
 import {matte} from './character-matte.mjs'
-for(const slug of [...mockups,...backgrounds,...cutouts]){
+for(const slug of [...mockups,...retired,...backgrounds,...cutouts]){
   const stem='march-'+slug,file='working/masters/'+stem
   const meta=JSON.parse(await readFile(file+'.json','utf8'))
   const {name,model,provider,width,height,alpha,sha256,usage}=meta
@@ -17,7 +18,8 @@ for(const slug of [...mockups,...backgrounds,...cutouts]){
   const bytes=await readFile(file+'.png')
   if(sha256!==createHash('sha256').update(bytes).digest('hex'))throw Error('Master changed: '+stem)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
-  const dest=(mockups.includes(slug)?'art':'public')+'/march/'+slug+'.webp'
+  if(retired.includes(slug))continue
+  const dest=(mockups.includes(slug)?'art':'public')+'/march/'+slug.replace(/^extended-/,'')+'.webp'
   if(cutouts.includes(slug)){
     const spec=JSON.parse(await readFile('art/briefs/'+stem+'.json','utf8'))
     const {data,info}=await sharp(bytes).raw().toBuffer({resolveWithObject:true})
