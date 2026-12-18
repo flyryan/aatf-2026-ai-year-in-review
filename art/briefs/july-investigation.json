@@ -1,0 +1,12 @@
+{
+  "prompt": "A single finished widescreen visual mockup from AATF’s illustrated animated documentary. A security analyst's point of view, in the same beautiful, moody indigo and steel, Art Deco machine room as the first reference. Design ONE giant widescreen glass computer terminal, fingerprinted deep teal enamel with hand inked edges, inset slim aged brass trim, little side vents and a precise row of chunky ivory mechanical keys below. It resembles the second reference, redesigned as the newest, more sophisticated version of the same device with a much wider, gently rounded rectangular screen. Refined warm side lighting and a soft red status light. The camera is SQUARE to the display, parallel with its face, so we can easily read it. Right two thirds of composition is this screen with a thin visible bezel, gently curved black glass and a slender reflection. Use incident log typography with a simple amber line illustration of a file on the upper left of the screen beside the name 'Incident log'. Under that is a natural single command 'Trace the attack'. The same two-line response below reads 'Claude Opus    Refused' and 'Claude Fable    Refused' in a luminous warm coral. Each word is large. No other writing on the equipment. This is an investigator who needs help with their own logs and was turned down, never a hacker or a heist. NO vault or safe door, no locks, no police, no logos, no other screens, no flying elements, no people, no animals. Left third with deep navy shadow on the dimly lit server cabinets for the film caption in warm ivory bold Gotham lettering 'Claude Opus and Fable refused to analyze the attack logs for Hugging Face.' No other words or UI. Natural sense of space, subtle reflections, beautiful feature-film lighting, elegant precise linework, not photoreal.",
+  "refs": [
+    "masters/july-locker.png",
+    "masters/march-crt.png",
+    "masters/march-night.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

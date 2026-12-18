@@ -1,0 +1,11 @@
+{
+  "prompt": "Widen out the camera from this reference painting. Create a clean production background for the animated film with ALL THE TEXT REMOVED, screen empty. Keep the exact same symmetrical head-on jade computer design, with its face parallel to the camera plane. The whole widescreen monitor is mounted like a window in a mainframe of the same dark metal reaching down to the floor. Retain the glint on the polished brass frames, gently weathered blue-green enamel, cream keys below the screen, brass rotary knobs and little unlit glass indicator, keep the corners of the black rounded rectangular widescreen display softly curved and straight horizontal edges, it's very wide. Leave the entire screen blank with very dark blue-black convex glass, totally blank, very faint reflection near the top left edge. ALL writing, lights, letters or symbols including the headline must disappear. The CRT is BIG and CLOSE, fills about the full height of the panorama, its flat broad screen itself must be at least 65% of image height and 38% of the width of this entire shot. Center of the SCREEN at 73% of the way across the composition and 46% down. Most of the right half is this spectacular monitor. To the LEFT we see a spacious high-ceiling arched colonnade with dark teal metal server cabinets stretching deep to a vanishing point, cool navy blue, dramatic light from a high industrial clerestory on upper left. Architecture and painterly style matching the archive as in the second reference. At bottom 30% of left side there is a beautiful glossy midnight blue marble floor with reflections extending to the foot of the monitor. The foreground in left half is empty, for adding our glass device later. Retain the hand-painted AATF animation style, rich deep blue shadows and inky lines. No captions, no letters, no signage, no locks or safes or wheels, no other screens, no people or animals, no figures, no effects. Horizontal cinema, full bleed.",
+  "refs": [
+    "masters/july-investigation.png",
+    "masters/july-terminal.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "4K",
+  "transparent": false,
+  "width": 3790
+}

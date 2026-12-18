@@ -1,0 +1,11 @@
+{
+  "prompt": "Produce one ultrawide hand-inked AATF animated film background for a continuous camera move. Use the exact teal security terminal design in reference ONE, in a wide shot of the indigo Art Deco archive aisle of reference TWO, replacing the entire safe on the right with this one terminal. It is a SINGLE freestanding waist-high mainframe console, bolted to the polished marble floor on a short matching pedestal. We see its full silhouette occupying the right third of the entire shot. CENTER of the monitor at x=73% from the left, y=48% height. Screen is large, wide 1.45 to 1 gently rounded convex rectangular glass. EXACTLY FRONT ON like the first picture, with centered symmetrical brass framing, the top bezel near y=13%, bottom edge of monitor near y=74%, small ivory keyboard deck beneath it in slight perspective. Include the jewel-like unlit red indicator, some round brass knobs, a row of narrow speaker slits. CRITICAL the glass face is entirely blank dark midnight teal-black, NO WORDS OR GLYPHS anywhere. Very faint reflected blue window streaks around edges only. Its front glass will receive the animated text later. Bright reflected highlights on the aged brass. Dramatic cool window light, midnight blue grays with warm gold. Exquisite traditional animation details. The left 54% of the image has NO large foreground objects, a clear reflective stone floor and the same deep dark teal pillars, rows of navy server racks and file cabinets disappearing into the distance, lofty vaulted arches, as in reference TWO. Floor starts around y=70%. No vault doors, circles, no giant wheels or safes, no floating objects or effects, no text or numbers, no caption, no lights on the floor, no additional screens, no desk, no chair, no character. Full uninterrupted painted panorama, no letterboxing or black edges.",
+  "refs": [
+    "masters/july-investigation.png",
+    "masters/july-locker.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "4K",
+  "transparent": false,
+  "width": 4130
+}

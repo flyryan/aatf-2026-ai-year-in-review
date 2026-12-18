@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.2947145,
+  "totalUSD": 1.637307,
   "masters": [
     {
       "name": "july-skyline",
@@ -40,6 +40,36 @@
       "alpha": false,
       "sha256": "b04c98d160ec17bb4a541fdbd44a7b4c55370d729a0bea6bd49d20f9724f8345",
       "costUSD": 0.0733665
+    },
+    {
+      "name": "july-locker",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "a5b93bee8eab08dff20699abad7c8c24afdc3992941c7d0de29987f397e51272",
+      "costUSD": 0.0692535
+    },
+    {
+      "name": "july-investigation",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "8487433a8b51f88c3fd6d6ccba05f152c18dfd0448a722ee355455a26f6de119",
+      "costUSD": 0.0745485
+    },
+    {
+      "name": "july-terminal",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 6122,
+      "height": 2624,
+      "alpha": false,
+      "sha256": "135db411b5e70f038727fcf982406b7878107b79b78e42685f07a4009d245b15",
+      "costUSD": 0.1282965
     },
     {
       "name": "july-partners",
@@ -102,14 +132,14 @@
       "costUSD": 0.0646695
     },
     {
-      "name": "july-locker",
+      "name": "july-console",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
-      "width": 3061,
-      "height": 1312,
+      "width": 6122,
+      "height": 2624,
       "alpha": false,
-      "sha256": "a5b93bee8eab08dff20699abad7c8c24afdc3992941c7d0de29987f397e51272",
-      "costUSD": 0.0692535
+      "sha256": "4e5894e18036a80fe72645834f977abba8dad708acd79d855f0953c0f36d947f",
+      "costUSD": 0.1397475
     },
     {
       "name": "july-rotunda",
