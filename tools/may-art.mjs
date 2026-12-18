@@ -3,18 +3,21 @@ import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {matte} from './character-matte.mjs'
-const studies=['paper','ledger','colossus','winter','compass','hinge','return','funding','workflows']
-const sets=['study','memphis','hall','print']
-const parts=['account','nib','grasp','board','monitor','viewer','cheek']
+const studies=['paper','ledger','fold','colossus','winter','typing','compass','hinge','return','funding','workflows']
+const sets=['study','workbench','memphis','hall','print']
+const parts=['grasp','board','monitor','joy','cheek']
+// Retain the original receipts without shipping superseded artwork.
+const retired=['account','nib','viewer']
 const masters=[]
 for(const path of ['art/may','public/may'])await mkdir(path,{recursive:true})
-for(const slug of [...studies,...sets,...parts]){
+for(const slug of [...studies,...sets,...parts,...retired]){
   const id='may-'+slug,file='working/masters/'+id
   const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(file+'.json','utf8'))
   const bytes=await readFile(file+'.png')
   if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
      createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Unrecognized master '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  if(retired.includes(slug))continue
   const mock=studies.includes(slug),path=(mock?'art':'public')+'/may/'+slug+'.webp'
   if(mock){
     await copyFile('working/art-review/'+id+'.webp',path)

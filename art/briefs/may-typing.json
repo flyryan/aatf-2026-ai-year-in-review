@@ -1,0 +1,13 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. A closer over-the-shoulder study of this exact same little skunk working at the vintage cream keyboard and monitor in the first reference. He is HAPPY. His profile on the right edge of screen looking left at the windmill, the mouth in profile in a big joyous upcurved open smile, a little pink tongue, absolutely no teeth or fangs. Cheek lifted, very bright sparkling brown eye, relaxed brow. NO headset. Frame his two small charcoal-black furry paws prominently side by side CURLED for comfortable two-handed touch typing at the cream computer keyboard. Both wrists low, plump palms arched, three short soft rounded fingers per paw and a small inward thumb near the spacebar. Fingertips rest on the key caps, the other fingers poised close to adjacent keys. He types relaxed and nimbly, softly bent elbows and rounded forearms with silver circuitry running from the elbows fading at wrists. View the backs of the paws from behind and just above. The viewer sees a clear happy smile and the eye. Keep hands correctly connected, not pointing or stabbing straight. No lettering. Carefully preserve the screen, Skunky’s quiff, ears and red bandana. No hat or other accessories.",
+  "refs": [
+    "masters/may-winter.png",
+    "masters/may-monitor.png",
+    "masters/may-viewer.png",
+    "masters/may-compass.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2250
+}

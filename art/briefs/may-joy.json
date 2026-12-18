@@ -1,0 +1,12 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. This is a single isolated character cel with transparent background. Match the HAPPY Skunky head in the FIRST reference, from the white tuft to the red neckerchief, same beautiful amber-brown gaze and joyous friendly open smile with pink tongue, mouth corners distinctly pointing UP at his cheeks! NOT A SINGLE VISIBLE TOOTH, no fangs. One visible eye and one ear. The red neckerchief, cream muzzle, soft black fur, and the pale rim of winter morning light from screen left. It is ESSENTIAL he looks happy, delighted to see his idea working, an eyebrow that is gently arched. Match the exact left-facing profile and eye line in the FIRST picture. Use the SECOND picture only for how to crop him as a single isolated head-shoulders figure, facing left towards a monitor outside the frame. Little space above hair, around nose and ear. Body extends off the very bottom of the frame. Draw only the head, ears, neck, red bandanna and upper torso. Arms, hands, computer, monitor and keyboard are outside the shot, NOT visible. No background, other objects, hat, headset, teeth, white inside his mouth, wires or props.",
+  "refs": [
+    "masters/may-typing.png",
+    "masters/may-viewer.png",
+    "masters/may-compass.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1100
+}

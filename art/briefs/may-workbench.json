@@ -1,0 +1,11 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. Paint a CLEAN FULL BLEED NEW BACKGROUND PLATE for the shot of robot arms folding a towel in reference 1. Keep the rainy lamplit workshop and the shelf in the dark at the back left, tall windows with rain and late blue dusk, shaded wooden paneling. Slightly raised view over the large amber walnut table. Extend the EMPTY FLAT tabletop beyond all picture edges at left, right and bottom. Its FAR back edge runs in one continuous straight line from 37% of image height at the left to 50% of image height on the right. The desk is BIG, its warm richly grained wood fills the lower 58% of the picture. The right two thirds are well lit, the shadowy left third continues uninterrupted. One small, beautiful, simple enameled BRASS PENDANT LAMP with lit shade hangs from a single electric cord at the top right, centered 74% from the left, lowest part of lamp at 14% of frame from top, above the workspace. The lamp casts a golden pool of light in the right two thirds of the glowing amber workbench. No lamp base. Omit the robot arms, towel, all objects, chairs, people, characters, text, lettering, outlined boxes or icons. The whole foreground is a single continuous empty polished wood surface. No front edge of the desk in view.",
+  "refs": [
+    "masters/may-fold.png",
+    "masters/may-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2250
+}

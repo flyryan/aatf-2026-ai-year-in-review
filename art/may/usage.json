@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.2846195,
+  "totalUSD": 1.5590325,
   "masters": [
     {
       "name": "may-paper",
@@ -22,6 +22,16 @@
       "costUSD": 0.06369
     },
     {
+      "name": "may-fold",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f51b66f359e01268adfad955951527ea0da733b3002bc886e60b0acf10dc871e",
+      "costUSD": 0.0680505
+    },
+    {
       "name": "may-colossus",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -40,6 +50,16 @@
       "alpha": false,
       "sha256": "562fe11ec9621ea3ef3a2d02276f2da9747105793c45f590df50b2b4ad5e9ba8",
       "costUSD": 0.083994
+    },
+    {
+      "name": "may-typing",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "557adf62094887492024161a5549667efd9917ea35efe9f1997a6b10fb0ea7bf",
+      "costUSD": 0.079872
     },
     {
       "name": "may-compass",
@@ -102,6 +122,16 @@
       "costUSD": 0.0848925
     },
     {
+      "name": "may-workbench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "b014134909a68839650c8584b2b7687bddedab655571bde17f0de5a29af1567b",
+      "costUSD": 0.0719325
+    },
+    {
       "name": "may-memphis",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -130,26 +160,6 @@
       "alpha": false,
       "sha256": "e3d2a953608c983f5bb774b42f850876abff6caa7ea52d7590f0e81535e69cc9",
       "costUSD": 0.049032
-    },
-    {
-      "name": "may-account",
-      "model": "google/gemini-nano-banana-3",
-      "provider": "OpenRouter",
-      "width": 2496,
-      "height": 1664,
-      "alpha": true,
-      "sha256": "c2203cd034cdbc482a1a5777cd4ee867948cca8e14efc29ad23f54abb1ef0ff3",
-      "costUSD": 0.064338
-    },
-    {
-      "name": "may-nib",
-      "model": "google/gemini-nano-banana-3",
-      "provider": "OpenRouter",
-      "width": 512,
-      "height": 2048,
-      "alpha": true,
-      "sha256": "b395da8b1e3a81b5d90cc9fc1092f3e79d9e3dd318dd78b44f007430c9dc4fa7",
-      "costUSD": 0.0460005
     },
     {
       "name": "may-grasp",
@@ -182,14 +192,14 @@
       "costUSD": 0.0615765
     },
     {
-      "name": "may-viewer",
+      "name": "may-joy",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
       "width": 1024,
       "height": 1024,
       "alpha": true,
-      "sha256": "9e36595a1bf8a064e7cb26404f552a03f3e072be26267d5972d08b8d4c119cb5",
-      "costUSD": 0.0592575
+      "sha256": "975e8cfdd45335531de5481641cb6eaadef84c17c2f999f4dd7c034339f06a81",
+      "costUSD": 0.054558
     },
     {
       "name": "may-cheek",
@@ -200,6 +210,36 @@
       "alpha": true,
       "sha256": "610c1e0dea0073a93838ace3227ce5f71126fb9ef85fc9630d7e234c712f8e3a",
       "costUSD": 0.0489315
+    },
+    {
+      "name": "may-account",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": true,
+      "sha256": "c2203cd034cdbc482a1a5777cd4ee867948cca8e14efc29ad23f54abb1ef0ff3",
+      "costUSD": 0.064338
+    },
+    {
+      "name": "may-nib",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 512,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "b395da8b1e3a81b5d90cc9fc1092f3e79d9e3dd318dd78b44f007430c9dc4fa7",
+      "costUSD": 0.0460005
+    },
+    {
+      "name": "may-viewer",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "9e36595a1bf8a064e7cb26404f552a03f3e072be26267d5972d08b8d4c119cb5",
+      "costUSD": 0.0592575
     }
   ]
 }

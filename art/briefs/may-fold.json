@@ -1,0 +1,12 @@
+{
+  "prompt": "A single exquisite widescreen keyframe of the SAME hand-inked 2D cel-animated AATF feature as the supplied frames. Painterly depth, honeyed pools of light and luminous edges against velvety deep ink-blue shadows, warm ivory, rich tactile materials and expressive confident ink outlines. Match their brushwork, color, value, lighting and atmosphere. No border, logos, panels, photorealism, plastic or 3D render. New scene in the same cozy workshop. A slightly elevated front view of two small six-axis tabletop robot arms working together to fold a soft square red towel. The lamp casts a warm pool on the walnut table. Forms read cleanly, two separate bases, one on each side, elegant vintage ivory enamel links with charcoal joints, teal rings and slim dark parallel two-finger black pinch grippers. The arms bend in toward each other. Each gripper really pinches one back corner of the SAME red towel as they lift that far edge together. The two near corners are still flat on the desk. A slight sag in the suspended hem between their pincers. Two narrow cream lines woven parallel to the hem. Nothing but the towel and robot on the tabletop. Keep the entire scene in the right two thirds of a widescreen illustration leaving empty dim ink blue negative space at left, a few shelves receding into soft shadow. Credible scale, natural poses, carefully designed, believable moving joints. No people, animals, other gadgets, hands, lettering, text or UI.",
+  "refs": [
+    "masters/may-compass.png",
+    "masters/may-winter.png",
+    "masters/may-paper.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2250
+}
