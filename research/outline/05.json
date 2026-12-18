@@ -50,17 +50,74 @@
       }
     },
     {
+      "title": "Google suspected AI helped criminals develop a zero-day exploit",
+      "copy": "Google’s Threat Intelligence Group said this was the first such case its investigators had seen. The criminals planned to attack many targets through a software flaw that had no patch. Google said its discovery may have prevented the attack. In a separate announcement that day, OpenAI introduced Daybreak to help security teams find and fix software flaws.",
+      "refs": [
+        "gtig-may",
+        "daybreak"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 11,
+        "line": "Google suspected AI helped criminals develop a zero-day exploit. It was the first such case its threat team had seen.",
+        "move": "Skunky reads Google’s May 11 report. Hold the finding and its attribution together. Keep OpenAI’s Daybreak announcement in the source notes.",
+        "sound": "The newsroom printer stops. Skunky lifts the report."
+      }
+    },
+    {
+      "title": "Claude Mythos completed a simulated power plant attack in 3 of 10 attempts",
+      "copy": "The UK AI Security Institute built a simulated power plant network for an exercise called Cooling Tower. In April, Claude Mythos Preview failed to finish it. On May 13, the institute reported that a newer version had become the first model to finish. The lab gave the model initial access to the network and ran the exercise without active defenders.",
+      "refs": [
+        "cooling-tower"
+      ],
+      "film": {
+        "order": 5,
+        "seconds": 11,
+        "line": "Mythos failed April’s power plant simulation. A newer version finished 3 of 10 trials with initial access and no active defenders.",
+        "move": "Cut to a model power station marked “UK lab simulation.” Show April’s incomplete test, then light three of ten indicators for May. The lights count successes across trials.",
+        "sound": "A low hum starts. Three switches click."
+      }
+    },
+    {
+      "title": "Google’s Antigravity used 93 subagents to build an operating system from one prompt",
+      "copy": "Google asked Antigravity 2.0 to build an operating system that could run the game Freedoom. The agents wrote the kernel, file system and drivers for the keyboard and screen. Google’s engineers could play the game on the prototype. It still lacked hardware acceleration and sandboxing.",
+      "refs": [
+        "antigravity-os"
+      ],
+      "film": {
+        "order": 6,
+        "seconds": 11,
+        "line": "Google gave Antigravity one prompt. Its 93 subagents built a basic operating system that ran the game Freedoom.",
+        "move": "The agents finish the kernel, file system and drivers. Skunky boots his computer. His illustrated windmill starts turning on the screen.",
+        "sound": "A startup chime resolves as the first sail turns."
+      }
+    },
+    {
       "title": "Google’s Gemini Omni let people edit videos with a written request",
       "copy": "At Google I/O, Google showed how users could upload video and ask Gemini to change the camera angle or replace the background. The rollout began with paying subscribers. Google also introduced Gemini Omni Flash in Flow, its filmmaking tool.",
       "refs": [
         "m44"
       ],
       "film": {
-        "order": 4,
+        "order": 7,
         "seconds": 11,
         "line": "Gemini Omni could change the weather in a video with one sentence.",
         "move": "Play the windmill clip on Skunky’s monitor. He types “Make it snow.” Snow covers the hill while the sails keep turning.",
         "sound": "Keystrokes give way to a soft winter breeze."
+      }
+    },
+    {
+      "title": "Google DeepMind’s AlphaProof Nexus proved 44 conjectures about integer sequences",
+      "copy": "In a May 21 preprint, Google DeepMind reported that its agent solved nine of the 353 open Erdős problems it tried. In a separate test, it proved 44 of 492 conjectures from the On-Line Encyclopedia of Integer Sequences. Lean checked the proofs. Researchers checked that the mathematical statements in the code matched the original questions. Science published the study in October.",
+      "refs": [
+        "nexus-preprint"
+      ],
+      "film": {
+        "order": 9,
+        "seconds": 10,
+        "line": "DeepMind’s AlphaProof Nexus solved 9 of 353 open Erdős problems. It also proved 44 of 492 conjectures about integer sequences.",
+        "move": "Skunky opens an illustrated star atlas. Highlight nine of 353 stars on the Erdős chart. Turn the page to a separate chart for integer sequences and light 44 of 492.",
+        "sound": "A page turns between the two sets of notes."
       }
     },
     {
@@ -70,7 +127,7 @@
         "glasswing-update"
       ],
       "film": {
-        "order": 6,
+        "order": 10,
         "seconds": 10,
         "line": "Glasswing teams used Mythos to find over 10,000 security flaws rated high or critical.",
         "move": "Follow April’s butterfly into a hall of dark cabinets. Light the banks of indicators in its wake.",
@@ -84,7 +141,7 @@
         "w36"
       ],
       "film": {
-        "order": 7,
+        "order": 11,
         "seconds": 7,
         "line": "Anthropic raised $65 billion. Investors valued it at $965 billion.",
         "move": "The data center reappears as an engraving on the business page.",
@@ -98,11 +155,11 @@
         "m45"
       ],
       "film": {
-        "order": 8,
+        "order": 12,
         "seconds": 13,
         "line": "Claude Code could run hundreds of agents at once. They helped rewrite Bun in Rust in 11 days.",
-        "move": "Paper planes bank through the newsroom. The pages settle into a book of Rust code as Skunky follows the last plane.",
-        "sound": "The book closes on the last chord."
+        "move": "Leave Bun’s original Zig code open on Skunky’s desk. Paper planes fly in carrying new pages of Rust code. They fill a second book as Skunky follows the last plane.",
+        "sound": "The Rust book closes on the last chord."
       }
     },
     {
@@ -156,8 +213,6 @@
     "m39",
     "rubin-ramp",
     "instant",
-    "daybreak",
-    "nexus-preprint",
     "sum-product",
     "m47"
   ],
@@ -166,14 +221,14 @@
   "summary": "An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days.",
   "caption": "An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.",
   "spot": "s24",
-  "seconds": 93,
-  "direction": "The six pins explain the question. The counterexample concerns arbitrarily large sets. While paused, let readers move the pins themselves.",
+  "seconds": 136,
+  "direction": "Keep Google’s threat report separate from the UK lab simulation. Skunky’s windmill illustrates the boot sequence. The six pins explain the question. The counterexample concerns arbitrarily large sets. While paused, let readers move the pins themselves.",
   "feature": "s24",
   "film": {
-    "order": 5,
+    "order": 8,
     "seconds": 25,
     "line": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture.",
-    "move": "Skunky sets the compass to one unit. The top row of pins pivots until both diagonals measure one unit. Pull back to show a square grid. Hold the result for two more bars before Glasswing.",
+    "move": "Skunky sets the compass to one unit. The top row of pins pivots until both diagonals measure one unit. Pull back to show a square grid. Hold the result for two more bars before Skunky opens the star atlas.",
     "sound": "Seven links ring in sequence. Two more sound as the board settles."
   }
 }

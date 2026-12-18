@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 57 stories across twelve months. The reading edition has 132 stories and 151 source-linked entries in the main text. Another 152 appear in the monthly reading lists. December remains open.
+The film follows 61 stories across twelve months. The reading edition has 136 stories and 156 source-linked entries in the main text. Another 150 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -298,9 +298,25 @@ Ai2 taught MolmoAct 2 to control two robot arms together. After extra training o
 
 The agreement gave Anthropic access to more than 220,000 NVIDIA GPUs at a single data center. The company said it expected the extra capacity within a month and planned to use it to serve Claude subscribers. [May 6 · Anthropic](https://www.anthropic.com/news/higher-limits-spacex)
 
+### Google suspected AI helped criminals develop a zero-day exploit
+
+Google’s Threat Intelligence Group said this was the first such case its investigators had seen. The criminals planned to attack many targets through a software flaw that had no patch. Google said its discovery may have prevented the attack. In a separate announcement that day, OpenAI introduced Daybreak to help security teams find and fix software flaws. [May 11 · Google](https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access) · [May 11 · X](https://x.com/OpenAI/status/2053939702110269822)
+
+### Claude Mythos completed a simulated power plant attack in 3 of 10 attempts
+
+The UK AI Security Institute built a simulated power plant network for an exercise called Cooling Tower. In April, Claude Mythos Preview failed to finish it. On May 13, the institute reported that a newer version had become the first model to finish. The lab gave the model initial access to the network and ran the exercise without active defenders. [May 13 · gov.uk](https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing)
+
+### Google’s Antigravity used 93 subagents to build an operating system from one prompt
+
+Google asked Antigravity 2.0 to build an operating system that could run the game Freedoom. The agents wrote the kernel, file system and drivers for the keyboard and screen. Google’s engineers could play the game on the prototype. It still lacked hardware acceleration and sandboxing. [May 19 · antigravity.google](https://antigravity.google/blog/google-antigravity-built-an-os/)
+
 ### Google’s Gemini Omni let people edit videos with a written request
 
 At Google I/O, Google showed how users could upload video and ask Gemini to change the camera angle or replace the background. The rollout began with paying subscribers. Google also introduced Gemini Omni Flash in Flow, its filmmaking tool. [May 19 · Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/flow-updates/)
+
+### Google DeepMind’s AlphaProof Nexus proved 44 conjectures about integer sequences
+
+In a May 21 preprint, Google DeepMind reported that its agent solved nine of the 353 open Erdős problems it tried. In a separate test, it proved 44 of 492 conjectures from the On-Line Encyclopedia of Integer Sequences. Lean checked the proofs. Researchers checked that the mathematical statements in the code matched the original questions. Science published the study in October. [May 21 · arXiv](https://arxiv.org/abs/2605.22763v1)
 
 ### Mythos helped Glasswing teams find over 10,000 high or critical security flaws
 
@@ -341,13 +357,11 @@ Waymo planned to invite selected riders in San Francisco, Los Angeles and Phoeni
 - **May 5** · OpenAI made GPT-5.5 Instant the default in ChatGPT. [OpenAI](https://openai.com/index/gpt-5-5-instant/) · [AATF · May 6](https://news.aatf.ai/?date=2026-05-06&category=social#item-b312a2d1597f)
 - **May 7** · EU negotiators agree to delay high-risk AI rules. [EU Council](https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/) · [AATF · May 8](https://news.aatf.ai/?date=2026-05-08&category=news#item-60b492cfd5b1)
 - **May 11** · Thinking Machines developed a model that can process new input as it works. [Thinking Machines](https://thinkingmachines.ai/blog/interaction-models/) · [AATF · May 13](https://news.aatf.ai/?date=2026-05-13&category=news#item-f00a6b135d3b)
-- **May 11** · OpenAI launched Daybreak for security teams. [X](https://x.com/OpenAI/status/2053939702110269822) · [OpenAI’s Daybreak program](https://openai.com/daybreak/) · [AATF · May 12](https://news.aatf.ai/?date=2026-05-12&category=social#item-e2fd07ccaa3c)
 - **May 13** · Ramp saw more companies paying Anthropic than OpenAI. [Ramp](https://ramp.com/data/ai-index-may-2026) · [AATF · May 14](https://news.aatf.ai/?date=2026-05-14&category=social#item-6fe66db70a03)
 - **May 15** · Cerebras completes a $6.38 billion share sale. [SEC filing](https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm) · [AATF · May 16](https://news.aatf.ai/?date=2026-05-16&category=news#item-d4e9380a4749)
 - **May 18** · A jury says Musk waited too long to sue OpenAI. [Ars Technica](https://arstechnica.com/tech-policy/2026/05/elon-musk-loses-trial-accusing-sam-altman-openai-of-stealing-a-charity/) · [AATF · May 19](https://news.aatf.ai/?date=2026-05-19&category=news#item-fc26d533daa2)
 - **May 19** · Standard Chartered planned to cut corporate staffing by more than 15% by 2030. [Standard Chartered](https://www.sc.com/en/uploads/sites/66/content/docs/standard-chartered-may-2026-investor-event-transformation-presentation.pdf#page=16) · [AATF · May 20](https://news.aatf.ai/?date=2026-05-20&category=news#item-279310dd85e4)
 - **May 20** · 98% of voting DeepMind union members in the UK backed a request for recognition. [cwu.org](https://www.cwu.org/press_release/google-ai-workers-to-enter-union-recognition-talks/) · [AATF · May 21](https://news.aatf.ai/?date=2026-05-21&category=news#item-ed29a93860c1)
-- **May 21** · DeepMind reported proofs of nine open Erdős problems. [arXiv](https://arxiv.org/abs/2605.22763) · [AATF · May 25](https://news.aatf.ai/?date=2026-05-25&category=reddit#item-a73ae324b8f0)
 - **May 27** · ObsCast learns weather from local observations. [arXiv](https://arxiv.org/abs/2605.28153) · [AATF · May 28](https://news.aatf.ai/?date=2026-05-28&category=research#item-138011ee2ef5)
 - **May 27** · Four mathematicians disproved the sum-product conjecture for real numbers. [arXiv](https://arxiv.org/abs/2605.28781) · [How the first proof influenced the second](https://arxiv.org/html/2605.28781v1#S1) · [AATF · May 29](https://news.aatf.ai/?date=2026-05-29&category=reddit#item-018290187be9)
 - **May 29** · StepFun released Step 3.7 Flash with a 1.8-billion-parameter vision encoder. [Hugging Face](https://huggingface.co/stepfun-ai/Step-3.7-Flash/blob/main/README.md) · [AATF · May 30](https://news.aatf.ai/?date=2026-05-30&category=news#item-0989e39dac76)

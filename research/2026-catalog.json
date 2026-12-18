@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 151,
-    "selected": 303,
-    "stories": 379,
+    "inCopy": 156,
+    "selected": 306,
+    "stories": 382,
     "prior": 99,
-    "words": 6635,
-    "scenes": 132,
-    "daily": 369,
-    "links": 376,
-    "firsthand": 361,
-    "sources": 450,
-    "guidedScenes": 57,
-    "guidedSeconds": 682,
+    "words": 6903,
+    "scenes": 136,
+    "daily": 372,
+    "links": 379,
+    "firsthand": 364,
+    "sources": 456,
+    "guidedScenes": 61,
+    "guidedSeconds": 725,
     "through": "2026-12-15"
   },
   "records": [
@@ -2613,6 +2613,25 @@
       "place": "More dates"
     },
     {
+      "id": "gtig-may",
+      "date": "2026-05-11",
+      "month": 5,
+      "topic": "Security & safety",
+      "title": "Google suspected AI helped criminals develop a zero-day exploit",
+      "detail": "Google’s Threat Intelligence Group said this was the first time it had seen a zero-day exploit that criminals appeared to have developed with AI. The researchers said their discovery may have prevented a mass attack.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-12&category=news#item-b4219d22509a"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "daybreak",
       "date": "2026-05-11",
       "month": 5,
@@ -2633,7 +2652,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-05-12&category=social#item-e2fd07ccaa3c"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "m41",
@@ -2672,6 +2691,33 @@
         "https://news.aatf.ai/?date=2026-05-13&category=news#item-f00a6b135d3b"
       ],
       "place": "More dates"
+    },
+    {
+      "id": "cooling-tower",
+      "date": "2026-05-13",
+      "month": 5,
+      "topic": "Security & safety",
+      "title": "Claude Mythos completed a simulated power plant attack in 3 of 10 attempts",
+      "detail": "Claude Mythos Preview failed to finish the UK AI Security Institute’s Cooling Tower exercise in April. In May, a newer version became the first model to finish it. The lab gave the model initial access to the simulated network and ran the test without active defenders.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing"
+        },
+        {
+          "label": "April’s Mythos Preview evaluation",
+          "url": "https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities"
+        },
+        {
+          "label": "How the UK lab designed the simulation",
+          "url": "https://www.aisi.gov.uk/blog/how-do-frontier-ai-agents-perform-in-multi-step-cyber-attack-scenarios"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-14&category=social#item-8a3a31828632"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "s23",
@@ -2834,6 +2880,25 @@
       "place": "Chapter"
     },
     {
+      "id": "antigravity-os",
+      "date": "2026-05-19",
+      "month": 5,
+      "topic": "Agents & software",
+      "title": "Google’s Antigravity used 93 subagents to build an operating system from one prompt",
+      "detail": "Google asked Gemini 3.5 Flash in Antigravity 2.0 to build an operating system that could run the game Freedoom. After 15,314 model calls, Google’s engineers could play the game on the prototype.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://antigravity.google/blog/google-antigravity-built-an-os/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-05-20&category=reddit#item-44e0b817b7e3"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "b2",
       "date": "2026-05-19",
       "month": 5,
@@ -2930,19 +2995,27 @@
       "date": "2026-05-21",
       "month": 5,
       "topic": "Mathematics",
-      "title": "DeepMind reported proofs of nine open Erdős problems",
-      "detail": "The team tried 353 open problems with AlphaProof Nexus and used Lean to check the proofs. Its May preprint also reported 44 proofs of conjectures about integer sequences.",
+      "title": "Google DeepMind’s AlphaProof Nexus proved 44 conjectures about integer sequences",
+      "detail": "In a May 21 preprint, Google DeepMind reported that its agent proved 44 of 492 conjectures about integer sequences. In a separate test, it solved nine of 353 open Erdős problems. Lean checked the proofs.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
-          "url": "https://arxiv.org/abs/2605.22763"
+          "url": "https://arxiv.org/abs/2605.22763v1"
+        },
+        {
+          "label": "How DeepMind checked the proofs",
+          "url": "https://arxiv.org/html/2605.22763v1#S3"
+        },
+        {
+          "label": "October’s article in Science",
+          "url": "https://doi.org/10.1126/science.aej2213"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-05-25&category=reddit#item-a73ae324b8f0"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "s25",

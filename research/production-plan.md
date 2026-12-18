@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **11:22**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through May](../AATF-2026-May.html).
+The timed script runs **12:05**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through May](../AATF-2026-May.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -119,17 +119,17 @@ Date Anthropic’s announcement April 7 and Mozilla’s Firefox release April 21
 
 [Read the April outline](2026-outline.md#april)
 
-### 03:58–05:31 · May · An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture
+### 03:58–06:14 · May · An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture
 
 > An OpenAI model disproved Paul Erdős’s 80-year-old conjecture about how many pairs of points can be exactly one unit apart.
 
 Skunky sets the compass to one unit. On a hinged board, seven equal distances become nine without adding a single point.
 
-The six pins explain the question. The counterexample concerns arbitrarily large sets. While paused, let readers move the pins themselves. [May 20 · OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)
+Keep Google’s threat report separate from the UK lab simulation. Skunky’s windmill illustrates the boot sequence. The six pins explain the question. The counterexample concerns arbitrarily large sets. While paused, let readers move the pins themselves. [May 20 · OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)
 
 [Read the May outline](2026-outline.md#may)
 
-### 05:31–06:12 · June · Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano
+### 06:14–06:55 · June · Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano
 
 > Sony disclosed that Ace beat Olympic medalist Miu Hirano twice on April 21. The paper describing its earlier losses came out the next day.
 
@@ -139,7 +139,7 @@ Give the publication date and the match date the same size. Let the reader see t
 
 [Read the June outline](2026-outline.md#june)
 
-### 06:12–06:53 · July · Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
+### 06:55–07:36 · July · Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years
 
 > Levent Alpöge and Claude Fable disproved the Jacobian conjecture. Their map was reversible near every point but had no global inverse.
 
@@ -149,7 +149,7 @@ Give the ARC comparison its own scale. The March launch number was a different t
 
 [Read the July outline](2026-outline.md#july)
 
-### 06:53–07:33 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+### 07:36–08:16 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
 
 > DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.
 
@@ -159,7 +159,7 @@ Keep the forecast cone visible. On the zeta diagram, use a proportion label and 
 
 [Read the August outline](2026-outline.md#august)
 
-### 07:33–08:26 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### 08:16–09:09 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
 
 > OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
 
@@ -169,7 +169,7 @@ Distinguish the equations from a glass of real water. Keep the smooth force in v
 
 [Read the September outline](2026-outline.md#september)
 
-### 08:26–09:07 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 09:09–09:50 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
@@ -179,7 +179,7 @@ Keep the three withdrawn papers separate from the work on the Riemann hypothesis
 
 [Read the October outline](2026-outline.md#october)
 
-### 09:07–10:07 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 09:50–10:50 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -189,7 +189,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 10:07–10:54 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 10:50–11:37 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
