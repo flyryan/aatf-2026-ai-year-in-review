@@ -148,6 +148,7 @@ function carriage(c:C,x:number,y:number,rx:number,ry:number,k:number){
 // across the tabletop. The lamp is just behind the left foot, so the
 // cast shadow falls to the right while the feet stay in hard contact.
 let shadow:HTMLCanvasElement
+export const printer={x:347,y:40,k:.433} as const
 function footprint(){
   if(shadow)return shadow
   const c=sheet(1880,500)
@@ -176,7 +177,7 @@ function footprint(){
 export function wire(c:C,t:number,a:Art){
   const {travel,length,origin}=paperFeed(t)
   c.save()
-  c.translate(270,32);c.scale(.45,.45)
+  c.translate(printer.x,printer.y);c.scale(printer.k,printer.k)
   c.drawImage(footprint(),0,546,940,250)
   c.drawImage(a.teleprinter,0,0,820,820)
   print(c,a.stock,length,origin)

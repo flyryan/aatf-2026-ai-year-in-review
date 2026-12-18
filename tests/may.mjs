@@ -5,7 +5,7 @@ import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt
 import {news,descriptions} from '../src/may/copy.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,mx,my,yaw,slant,placement} from '../src/may/pins.ts'
 import {arm,lower,upper,span,tool,strip} from '../src/may/folding.ts'
-import {paperFeed,paperPoint} from '../src/may/wire.ts'
+import {paperFeed,paperPoint,printer} from '../src/may/wire.ts'
 import {workbenchFrame} from '../src/may/desk.ts'
 import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
 import {framing} from '../src/may/typingFrame.ts'
@@ -310,6 +310,23 @@ test('The desk, monitor and chart keep the score’s counts and accent times',()
     const [x,y]=starPath(i,0,[631,312],33)
     assert.ok(Math.hypot(x-631-33*(gx*Math.cos(.07)-gy*Math.sin(.07)),
       y-312-33*(gx*Math.sin(.07)+gy*Math.cos(.07)))<.001)
+  }
+})
+
+test('The lamp, printer and power station occupy separate places on the desk',()=>{
+  // Profiles in nightdesk, teleprinter and bell, measured in their native
+  // drawing coordinates. The shade reaches further right than the foot.
+  const {x,y,k}=printer
+  assert.ok(x+39*k>341+16)
+  assert.ok(x+189*k>413+10)
+  assert.ok(x+783*k<658+124*.478-18)
+  for(const foot of [609,626,659,739])assert.ok(296<y+foot*k&&y+foot*k<382)
+  for(const [w,h] of [[320,568],[390,844],[900,900],[1120,1000],[1280,720],[1600,600]]){
+    for(const t of [0,1.7,4.1,7.9,9.3]){
+      const f=deskFrame(w,h,t)
+      assert.ok(f.left<246 && f.left+f.width>x+783*k+10)
+      assert.ok(f.left+f.width<658+124*.478)
+    }
   }
 })
 

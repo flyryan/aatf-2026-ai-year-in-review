@@ -3,7 +3,7 @@ import {mod,rand} from '../stage/math.ts'
 import {lens,shot,plate,type Frame} from '../march/camera.ts'
 import {rig} from '../april/glassMotion.ts'
 import {airborne} from '../april/butterfly.ts'
-import {wire} from './wire.ts'
+import {printer,wire} from './wire.ts'
 import {trials} from './timing.ts'
 import type {Art} from './art.ts'
 
@@ -17,10 +17,13 @@ export function deskFrame(w:number,h:number,t:number){
   const close=1+.045*ease(-.8,4.8,t)+.017*report+.061*advance
   const wide=Math.max(691,409*a)
   const portrait=Math.max(390,590*a)
-  const width=(small?portrait:wide)/close
-  const x=mix(454-(small?4:6)*report,817+16*advance,crossing)
+  // Keep the full lamp and the printer handle in the first framing.
+  // The glass dome starts at x=716, just outside the initial shot.
+  const width=(small?mix(Math.max(520,portrait),portrait,crossing):wide)/close
+  const lead=small?.5:.709+.065*ease(2.07,2.77,a)
+  const x=mix(710-4*report-(1-lead)*width,817+16*advance,crossing)
   const y=mix(211+5*report,210+7*advance,crossing)-9*Math.sin(crossing*Math.PI)
-  return shot(w,h,x,y,width,small?.5:mix(.709+.065*ease(2.07,2.77,a),.69,crossing),small?.614:.49)
+  return shot(w,h,x,y,width,small?.5:mix(lead,.69,crossing),small?.614:.49)
 }
 function desk(c:C,a:Art,f:Frame,t:number){
   // The plate is painted at 21:9. Reuse the camera's ceiling and floor
@@ -170,7 +173,7 @@ export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art,pan=
   if(pan)f.left+=f.width*.43*ease(19.23,21.76,t)
   c.save();lens(c,f)
   desk(c,a,f,t)
-  if(f.left<640)wire(c,t,a)
+  if(f.left<printer.x+940*printer.k)wire(c,t,a)
   const cross=ease(9.54,12.94,t)
   if(cross){
     c.save();c.globalAlpha*=cross
