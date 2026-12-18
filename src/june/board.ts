@@ -47,31 +47,31 @@ function row(c:C,t:number,i:number){
   c.save()
   if(i){
     c.globalAlpha*=ease(at-.29,at+.12,t)
-    type(c,'MATCHES',-223,y-38,17.1,'#d6c19b','600 Jet')
+    type(c,'MATCH WINS',-223,y-38,17.1,'#d6c19b','600 Jet')
     type(c,'MIU HIRANO   ·   JAPAN',222,y-38,16,'#d6c19b','600 Jet','right')
   }else{
     // Leave the April 2025 tournament visible above the new results.
     // The Nature paper was published a year after those matches.
-    type(c,'ACE',-220,35,16,'#d6c19b','600 Jet')
+    type(c,'SONY ACE',-220,35,16,'#d6c19b','600 Jet')
     type(c,'PROS BEATEN',222,35,16,'#d6c19b','600 Jet','right')
-    type(c,'APR',-160,66,21,cream,'600 Jet','center')
-    type(c,'2025',-43,66,21,cream,'600 Jet','center')
+    type(c,'2025',-168,66,21,cream,'600 Jet','center')
+    type(c,'TEST',-52,66,21,cream,'600 Jet','center')
     for(const [label,x] of [['0',46],['OF',121],['2',197]] as const)
       type(c,label,x,66,21,cream,'600 Jet','center')
   }
   c.restore()
   if(!i){
-    ticket(c,-225,y,129,'FEB–APR','',step(0),25,cream)
-    ticket(c,-91,y,95,'2026','',step(1),27,cream)
+    ticket(c,-225,y,114,'2026','',step(0),27,cream)
+    ticket(c,-106,y,110,'TESTS','',step(1),25,cream)
     ticket(c,17,y,59,'7','',step(2),37,gold)
     ticket(c,82,y,79,'OF','',step(3),23)
     ticket(c,167,y,59,'8','',step(4),37)
   }else{
-    ticket(c,-225,y,109,'APR 21','',step(0),24,gold)
-    ticket(c,-106,y,71,'ACE','',step(1),27)
-    ticket(c,-29,y,45,'2','',step(2),37,gold)
-    ticket(c,24,y,143,'HIRANO','',step(3),29)
-    ticket(c,174,y,52,'0','',step(4),37)
+    ticket(c,-225,y,103,'ACE','',step(0),30)
+    ticket(c,-116,y,58,'2','',step(1),37,gold)
+    ticket(c,-52,y,44,'–','',step(2),28)
+    ticket(c,-2,y,58,'0','',step(3),37)
+    ticket(c,62,y,164,'HIRANO','',step(4),31)
     c.save()
     for(const j of [0,1]){
       c.globalAlpha=ease(at+.91+j*.55,at+1.3+j*.55,t)

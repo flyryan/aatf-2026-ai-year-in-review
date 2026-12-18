@@ -252,9 +252,9 @@ Skunky watches a miniature train pull out of a station under a green signal. Sho
 
 **06:25–06:38** · 13 seconds
 
-> Sony’s table tennis robot Ace beat 7 of 8 pros. On April 21, Ace beat Olympic medalist Miu Hirano twice.
+> Sony reported that its table tennis robot beat 7 of 8 pros. Ace beat Olympic silver medalist Miu Hirano twice.
 
-Keep the April 2025 result visible. Flip the row beneath it to seven of eight pros beaten from February through April 2026. Turn the second row to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. *Let the scoreboard flaps echo the two bounces from April.* [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
+Keep June 10 on screen throughout Sony’s report. Compare the 2025 and 2026 results on the board. Flip the second row to Ace’s 2–0 record against Hirano. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. *Let the scoreboard flaps echo the two bounces from April.* [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
 
 **06:38–06:49** · 11 seconds
 
