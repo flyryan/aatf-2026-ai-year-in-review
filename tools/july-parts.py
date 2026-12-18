@@ -45,7 +45,7 @@ def abc():
     pitch=('C','^C','D','^D','E','F','^F','G','^G','A','^A','B')
     header=['X:1','T:AATF 2026 - July','M:4/4','L:1/16','Q:1/4=132',
             'V: Vocal clef=treble name="Vocal Melody" snm="Vocal"',
-            'V: Ins clef=treble name="Ins Melody" snm="Inst."','K:C']
+            'V: Ins clef=treble name="Ins Melody" snm="Inst."','K:D']
     lead=notes()
     labels={0:'intro',4:'verse',8:'chorus',11:'bridge',15:'break',20:'build',
             24:'chorus',28:'verse',31:'break',35:'build',39:'outro',44:''}
@@ -60,6 +60,8 @@ def abc():
                 if key:
                     p=key[1]
                     name=pitch[p%12]
+                    if name in ('C','F'):
+                        name='='+name
                     if p>=72:
                         name=name.lower()+"'"*(p//12-6)
                     if p<60:

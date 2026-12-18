@@ -3,6 +3,7 @@
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
 """July drum performance and mix. All instruments share the 132 BPM clock."""
+import argparse
 import runpy
 from pathlib import Path
 from types import SimpleNamespace
@@ -90,7 +91,7 @@ def rhythm():
     # Control the large 24-inch shell without shaving off its attack.
     thump=signal.sosfilt(signal.butter(2,131,'low',fs=sr,output='sos'),x,axis=0)
     drive=np.tanh(5.3*thump)/5.3
-    skin=signal.sosfilt(signal.butter(2,98,'high',fs=sr,output='sos'),drive+.92*drive**2)
+    skin=signal.sosfilt(signal.butter(2,98,'high',fs=sr,output='sos'),drive+.92*drive**2,axis=0)
     return x+.48*(drive-thump)+.91*skin
 
 
@@ -102,15 +103,27 @@ def breathing():
 
 
 def combine(band,fx,kit,gain=0):
-    mix=band*breathing()+fx*.93+kit*s.amp(gain)
+    music=band*breathing()
+    # Reintroduce June's locomotive when the red light clears. Only the
+    # accompaniment recedes. Keep the kit and crossing whistle in front.
+    train=s.u.Locomotive(music,0,1.64)
+    train.departure(4*beat,3.05,7-4*beat,-.88)
+    mix=music+fx*.93+kit*s.amp(gain)
     env=ndimage.maximum_filter1d(np.max(np.abs(mix),axis=1),int(.019*sr))
     scale=np.minimum(1,.68/np.maximum(env,1e-7))
     return mix*ndimage.uniform_filter1d(scale,int(.007*sr))[:,None]
 
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--master',action='store_true',help='Rebuild the full film soundtrack')
+    args=parser.parse_args()
     x=rhythm()[2*sr:]
     parts.save(folder/'drummer.wav',x)
-    mix=combine(s.j.decoded(folder/'ensemble.wav'),s.j.decoded(folder/'foley.wav')[2*sr:],x)
+    fx=s.j.decoded(folder/'foley.wav')
+    mix=combine(s.j.decoded(folder/'ensemble.wav'),fx[2*sr:],x)
     parts.save(folder/'pulse.wav',mix)
     print(s.o.meter(['-i',str(folder/'pulse.wav')]))
+    if args.master:
+        pickup=s.j.decoded(folder/'ensemble-pickup.wav')+.93*fx[:2*sr]
+        s.render(np.concatenate([pickup,mix]))

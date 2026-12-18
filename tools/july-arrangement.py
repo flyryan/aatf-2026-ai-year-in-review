@@ -236,6 +236,7 @@ def performance():
 
 if __name__=='__main__':
     x=performance()
+    parts.save(parts.dst/'ensemble-pickup.wav',x[:2*sr])
     parts.save(parts.dst/'ensemble.wav',x[2*sr:])
     fx=score.j.decoded(parts.dst/'foley.wav')
     mix=x+fx*.93

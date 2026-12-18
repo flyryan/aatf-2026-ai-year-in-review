@@ -428,8 +428,9 @@ def verify(path,previous):
         assert floor>amp(-40)**2 and mono>amp(-5)
 
 
-def render():
-    x=chapter()
+def render(x=None):
+    if x is None:
+        x=chapter()
     raw=["-f","f32le","-ar",str(sr),"-ac","2","-i","-"]
     loudness,_,peak=o.meter(raw,x.astype("<f4").tobytes())
     trim=min(-17.75-loudness,-1.92-peak)
