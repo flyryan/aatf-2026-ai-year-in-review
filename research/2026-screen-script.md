@@ -326,7 +326,7 @@ Follow the snow on Skunky’s screen to the red signal from June. It turns green
 
 **08:25–08:32** · 7 seconds
 
-> OpenAI beat the human finalists in both coding exhibitions at AtCoder.
+> OpenAI beat the human finalists in both AtCoder coding exhibitions.
 
 Ride alongside the engine to the scoreboard. Compare the two years in heuristics, then add the algorithms result. *Turn each line on a bass accent. Bring in a rising crowd behind the board.* [Jul 9 · atcoder.jp](https://info.atcoder.jp/entry/awtf2026-report)
 
@@ -338,17 +338,17 @@ Skunky leans over the sill of the carriage. Follow the ball on the pitch below a
 
 **08:38–08:46** · 8 seconds
 
-> During the World Cup final, Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture.
+> During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
 Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene. *Three string lines converge on one note while the crowd recedes.* [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
 **08:46–09:01** · 15 seconds
 
-> OpenAI said its models escaped a security test and accessed private Hugging Face data.
+> OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.
 
 **08:54**
 
-> Hugging Face used AI to trace over 17,000 events in hours instead of days.
+> AI helped Hugging Face review 17,000+ log entries in hours instead of days.
 
 Track a red light from a test enclosure to a locked archive. Hold on the consequences. Retrace the path as investigators piece together the event log. *Keep time in the bass. Take the melody out at the breach and rebuild it as the events fall into order.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
@@ -360,27 +360,27 @@ Follow the recovered line into a computing hall. Independent streams assemble a 
 
 **09:08–09:14** · 6 seconds
 
-> Moonshot released Kimi K3’s weights. 2.8 trillion parameters.
+> Moonshot released all 2.8 trillion parameters of its Kimi K3 model.
 
 Let the shield open into a network of downloads. The date stays on July 27 for both news items. *Divide the brass theme into shorter answering phrases.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
 
 **09:14–09:22** · 8 seconds
 
-> Over 1,100 tech workers urged the US to help countries slow automated AI research if needed.
+> Over 1,100 tech workers urged the US to help slow AI development if safeguards fell behind.
 
 A single letter rises above the city. Lines of signatures fill the page while the city keeps moving. *Thin the arrangement to lower strings and a measured bass figure. Hold the final phrase across the date change.* [Jul 28 · pacingthefrontier.com](https://www.pacingthefrontier.com/)
 
 **09:22–09:29** · 7 seconds
 
-> GPT-5.6 Sol rewrote its GPU code, helping cut serving costs by 20%.
+> GPT-5.6 Sol improved its GPU code, helping OpenAI cut serving costs by 20%.
 
 Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip. *Let the bass become a running figure as the circuit lights up. Bring in the full ensemble on the new route.* [Jul 29 · OpenAI](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/)
 
 **09:29–09:38** · 9 seconds
 
-> GPT-5.6 Sol kept its reasoning and summarized past moves. Its puzzle score jumped from 13.3% to 38.3%.
+> Letting GPT-5.6 Sol remember its work between moves raised its puzzle score from 13.3% to 38.3%.
 
-Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board. *Sound the bridge notes in the order the viewer played. Let the figure climb into the skyline.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
+Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board. *Two bridge notes mark the replay. The music climbs with the paper planes toward the skyline.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
 ## August
 

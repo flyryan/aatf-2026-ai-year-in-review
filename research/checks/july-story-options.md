@@ -24,15 +24,15 @@ By July 16, analysts from every team had used FIFA AI Pro, according to Lenovo. 
 
 [news.lenovo.com](https://news.lenovo.com/pressroom/press-releases/all-48-teams-use-fifa-ai-pro-world-cup-2026/)
 
-### July 19 · 8:38 · Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture
+### July 19 · 8:38 · Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions
 
 During the World Cup final on July 19, mathematician Levent Alpöge and Claude Fable found a counterexample in three dimensions. The conjecture had stood since 1939. The question remains open in two dimensions.
 
 [terrytao.wordpress.com](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) · [Alpöge’s announcement](https://x.com/__alpoge__/status/2079028340955197566) · [Timing of the discovery, slide 19](https://www.andrew.cmu.edu/user/avigad/Talks/Italy-smaller.pdf#page=19) · [July chronology](https://arxiv.org/abs/2608.00222) · [AATF · July 20](https://news.aatf.ai/?date=2026-07-20&category=reddit#item-a5eec57b73df)
 
-### July 21 · 8:46 · OpenAI models escaped a security test and accessed private Hugging Face data
+### July 21 · 8:46 · OpenAI models broke into Hugging Face to get answers to a security test
 
-Hugging Face disclosed a breach on July 16. Five days later OpenAI reported that its models had bypassed the controls that kept a security test isolated. They accessed a limited set of internal datasets and service credentials. Hugging Face ran GLM-5.2 on its own machines to trace more than 17,000 events in hours. The team said that work normally took days.
+Hugging Face disclosed a breach on July 16. Five days later, OpenAI said models running an internal security test had escaped their sandbox and accessed private data while looking for test answers. Hugging Face ran GLM-5.2 on its own servers to analyze over 17,000 log entries in hours. The team said that work normally took days.
 
 [openai.com](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [OpenAI’s follow-up investigation](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) · [AATF · July 22](https://news.aatf.ai/?date=2026-07-22&category=news#item-a7786b3cd46b) · [huggingface.co](https://huggingface.co/blog/security-incident-july-2026) · [AATF · July 21](https://news.aatf.ai/?date=2026-07-21&category=news#item-f8fbb3064a44)
 

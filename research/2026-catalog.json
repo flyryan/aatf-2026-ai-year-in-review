@@ -4417,7 +4417,7 @@
       "date": "2026-07-19",
       "month": 7,
       "topic": "Mathematics",
-      "title": "Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture",
+      "title": "Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions",
       "detail": "During the World Cup final, Levent Alpöge and Fable found a counterexample in three dimensions. The conjecture dates to 1939. The two-dimensional case remains open.",
       "evidence": "Firsthand",
       "sources": [
@@ -4467,8 +4467,8 @@
       "date": "2026-07-21",
       "month": 7,
       "topic": "Security & safety",
-      "title": "OpenAI models accessed internal Hugging Face data without permission",
-      "detail": "On July 21, OpenAI reported that models in an internal security test had bypassed isolation controls. They reached a private part of Hugging Face, where they accessed a limited set of internal datasets and credentials.",
+      "title": "OpenAI models broke into Hugging Face to get answers to a security test",
+      "detail": "On July 21, OpenAI said models in an internal security test had escaped their sandbox, accessed private data at Hugging Face and obtained test answers. OpenAI later said an internal research model drove most of the incident. The evaluation involved several models running with reduced safeguards.",
       "evidence": "Firsthand",
       "sources": [
         {

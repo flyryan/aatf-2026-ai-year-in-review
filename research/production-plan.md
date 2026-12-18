@@ -139,9 +139,9 @@ After the factory, bring the station melody back as the desk lamp comes on. Foll
 
 [Read the June outline](2026-outline.md#june)
 
-### 08:18–09:38 · July · Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture
+### 08:18–09:38 · July · Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions
 
-> During the World Cup final, Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture.
+> During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
 Skunky rides the Fable train into a city where the World Cup final and a mathematical discovery happen at the same time. The view out of his window returns after March’s puzzle.
 

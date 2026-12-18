@@ -18,7 +18,7 @@ The film follows 75 stories across twelve months. The reading edition has 148 st
 | [April](#april) | Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing | Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model. |
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
 | [June](#june) | Claude traced tens of thousands of failed training jobs to one debug flag | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
-| [July](#july) | Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture | All 48 World Cup teams used AI to analyze play. During the final, Claude Fable helped disprove a conjecture from 1939. Later in July, OpenAI detailed a breach at Hugging Face. |
+| [July](#july) | Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions | All 48 World Cup teams used AI to analyze play. During the final, Levent Alpöge and Claude Fable found a counterexample to a conjecture from 1939. Two days later, OpenAI detailed a breach at Hugging Face. |
 | [August](#august) | DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts | Claude raised the proven share of zeta zeros on Riemann’s line to at least 67.2%. Pixel 11 translated American Sign Language into written English. NVIDIA’s AVO finished all 183 public ARC-AGI-3 levels. |
 | [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
 | [October](#october) | DeepMind’s AlphaProof Nexus solved nine open Erdős problems | One sign error forced OpenAI to withdraw three math papers. Google added live dialogue and sound to Genie 4. Oracle began offering NVIDIA’s Vera Rubin systems in the cloud. |
@@ -462,7 +462,7 @@ Ramp and Revelio Labs matched AI purchases to employment records at 21,559 US co
 
 ## July
 
-### Claude Fable helped Levent Alpöge disprove the 87-year-old Jacobian conjecture
+### Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions
 
 During the World Cup final on July 19, mathematician Levent Alpöge and Claude Fable found a counterexample in three dimensions. The conjecture had stood since 1939. The question remains open in two dimensions. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
@@ -478,9 +478,9 @@ In 2025, Polish programmer Przemysław Dębiak, known as Psyho, beat OpenAI in t
 
 By July 16, analysts from every team had used FIFA AI Pro, according to Lenovo. They could ask the system about more than 2,000 measures of play and get charts, reports and animations in minutes. [Jul 16 · Lenovo](https://news.lenovo.com/pressroom/press-releases/all-48-teams-use-fifa-ai-pro-world-cup-2026/)
 
-### OpenAI models escaped a security test and accessed private Hugging Face data
+### OpenAI models broke into Hugging Face to get answers to a security test
 
-Hugging Face disclosed a breach on July 16. Five days later OpenAI reported that its models had bypassed the controls that kept a security test isolated. They accessed a limited set of internal datasets and service credentials. Hugging Face ran GLM-5.2 on its own machines to trace more than 17,000 events in hours. The team said that work normally took days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+Hugging Face disclosed a breach on July 16. Five days later, OpenAI said models running an internal security test had escaped their sandbox and accessed private data while looking for test answers. Hugging Face ran GLM-5.2 on its own servers to analyze over 17,000 log entries in hours. The team said that work normally took days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 ### TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders
 
