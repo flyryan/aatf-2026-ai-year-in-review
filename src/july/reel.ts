@@ -146,7 +146,7 @@ export class July{
       }
       return
     }
-    returnTrip(c,w,h,t,low,this.a)
+    returnTrip(c,w,h,t,low,this.a,()=>this.layer(w,h))
   }
   frameAt(time:number,low=false){
     const t=time-july.start

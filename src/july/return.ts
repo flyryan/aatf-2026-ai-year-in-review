@@ -3,7 +3,7 @@ import {type C,type Point,ease,mix,paint,oval,spot,tint,windowed} from '../overt
 import {sat,rand,mod} from '../stage/math.ts'
 import {Glider,drawGlider} from '../january/glider.ts'
 import {dolly} from '../march/camera.ts'
-import {lastTurn,fromMoves} from '../march/turn.ts'
+import {lastTurn,fromMoves,solvedAt} from '../march/turn.ts'
 import {modelBoard} from '../march/harbor.ts'
 import {model,atRest,onBoard} from '../march/windmill.ts'
 import {surround} from '../june/camera.ts'
@@ -47,31 +47,35 @@ export function launch(){
 
 // A single point on a curve between the rails locates every car and
 // its windows. Shrink the rolling stock as the road curls into the hill.
-const bend:Point[]=[[671,268],[559,258],[338,238],[354,196]]
+const bend:Point[]=[[672,271],[548,264],[348,233],[352,196]]
 const viaduct=(p:number)=>p<1?cubic(bend[0],bend[1],bend[2],bend[3],p):
   cubic(bend[3],[357,181],[387,176],[400,171],sat((p-1)*3))
 function crossing(c:C,t:number){
-  const d=(t-76.77)*.326
+  const d=(t-76.85)*.329
   if(d<0)return
   c.save()
-  const over=new Path2D('M336 160L396 160L443 210L662 223L661 253L645 278L429 273L344 214Z')
+  const over=new Path2D('M339 164L406 154L434 209L670 225L670 260L649 279L429 273L344 214Z')
   c.clip(over)
   for(let j=8;j>=0;j--){
     const p=d-j*.069
     if(p<0||p>1.324)continue
     const a=viaduct(p),b=viaduct(Math.max(0,p-.064))
-    const k=1-.499*p,h=9.3*k
+    const k=1-.512*p,h=9.3*k
     const x=b[0]-a[0],y=b[1]-a[1]
     const body=new Path2D('M0 0V-'+h+'l'+x+' '+y+'v'+h+'Z')
     c.save();c.translate(...a)
-    paint(c,body,tint(c,0,-h,0,0,'#7c5424','#13303c','#28424a','#6e3423'),.78,'#211b1a')
+    paint(c,body,tint(c,0,-h,0,0,'#bf8853','#18525c','#183744','#9b562d'),.61,'#211b1a')
+    paint(c,'M0 '+(-h)+'l'+x+' '+y+'l1 '+(-1.83*k)+'l'+(-x)+' '+(-y)+'Z',
+      '#866945',.43,'#3b2b29')
+    paint(c,'M0 '+(-h*.197)+'l'+x+' '+y,null,.63*k,'#c69a53')
     for(let i=1;i<5;i++){
       const delta=i/5
       oval(c,delta*x,delta*y-h*.53,1.11*k,1.49*k,'#ffdf8f')
     }
     if(!j){
+      c.scale(k,k)
       paint(c,'M1 -6V-14H5V-6Z','#432d24',.51,'#1c1715')
-      flare(c,.4,-4.6,7*k,amber)
+      flare(c,.4,-4.6,7,amber)
     }
     c.restore()
   }
@@ -89,7 +93,11 @@ function crossing(c:C,t:number){
 
 function sunset(c:C,a:JulyArt,f:ReturnType<typeof stage>,t:number){
   c.save();lens(c,f)
-  panorama(c,a.highlands,f,'#1f3b54','#131b25')
+  panorama(c,a.highlands,f,'#84a9c2','#131b25')
+  if(f.top<4){
+    c.fillStyle=tint(c,0,Math.min(f.top,-80),0,41,'#152c43','#4e7fa7bf','#86adcd00')
+    c.fillRect(f.left-2,f.top-2,f.width+4,44-f.top)
+  }
   crossing(c,t)
   c.save();c.globalCompositeOperation='screen'
   const breeze=t-76
@@ -115,15 +123,20 @@ function boardFrame(w:number,h:number,t:number){
 }
 export const pivot=(w:number,h:number,t:number)=>at(boardFrame(w,h,t),...brass)
 
-export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
+export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,layer?:()=>C){
   const q=low?(t<76.9?75.65:79.36):t
-  const state=fromMoves(moves(lastTurn()),Math.max(.001,q-158*beat),low)
+  const sequence=moves(lastTurn())
+  const elapsed=Math.max(.001,q-158*beat)
+  const state=fromMoves(sequence,elapsed,low)
   const board=boardFrame(w,h,q)
-  const change=low?Number(q>=76.9):ease(75.91,77.81,q)
+  const change=low?Number(q>=76.9):ease(76.23,77.87,q)*ease(-.52,.88,elapsed-solvedAt(sequence))
   // Keep one and only one windmill in view as each shore comes up
   // underneath it. Match its foot and all four vane tips in screen space.
   const [x0,y0]=at(board,...tower),k0=onBoard.k*w/board.width
-  const land=stage(w,h,523,204,902,546,.523,.518,.544)
+  const aspect=w/h
+  const land=aspect<1.12
+    ?shot(w,h,613,205,Math.max(346,Math.min(645,648*aspect)),.5,.582)
+    :shot(w,h,567,209,Math.min(960,Math.max(636,404*aspect)),.46,.507)
   const [x1,y1]=at(land,...hill),k1=.824*w/land.width
   const pull=ease(75.65,79.92,q)
   const x=mix(x0,x1,pull),y=mix(y0,y1,pull),k=k0*(k1/k0)**pull
@@ -134,9 +147,12 @@ export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt)
   let final=land
   if(change>0){
     final=shot(w,h,...hill,w*.824/k,x/w,y/h)
-    c.save();c.globalAlpha=change
-    sunset(c,a,final,q)
-    c.restore()
+    if(change<1&&layer){
+      const landscape=layer()
+      sunset(landscape,a,final,q)
+      c.save();c.globalAlpha=change
+      c.drawImage(landscape.canvas,0,0);c.restore()
+    }else sunset(c,a,final,q)
   }
   const angle=atRest-1.47*(state.finish-.43*(1-Math.exp(-state.finish/.43)))
   model(c,a.plaster,x,y,k,angle)

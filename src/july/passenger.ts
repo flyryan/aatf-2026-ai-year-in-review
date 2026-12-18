@@ -1,12 +1,11 @@
-import {type C,TAU,ease,keys,mix,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
+import {type C,ease,keys,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
-import {bevel} from '../june/train.ts'
 import {kicks} from './timing.ts'
 
 // The image is registered in 820-unit stage coordinates. The lower jaw
 // overlaps the scarf. Neither paw is on the moving neck or head layer.
 const face=new Path2D('M186 28H645V353L632 360L601 383L589 416Q573 414 559 425Q543 453 444 489Q386 511 376 502L357 475L326 475L302 467L187 422Z')
-const chest=new Path2D('M0 529H298L319 490L335 477L368 480L379 502Q439 492 552 430L577 431L599 451L619 513L736 679V820H0Z')
+const chest=new Path2D('M0 491H310L335 474L368 480L379 502Q439 492 552 430L577 431L599 451L619 513L736 679V820H0Z')
 const knot=new Path2D('M575 425L595 413L619 387L665 360L710 351V522H619L585 480L568 468Z')
 
 function eye(c:C,near:boolean,lid:number,dy:number,dx:number,shine:number){
@@ -61,7 +60,7 @@ function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
   c.restore()
 
   // The silhouette under the muzzle continues into the black nape.
-  paint(c,'M343 421L545 367L575 438Q490 502 378 512Z','#2b2426')
+  paint(c,'M343 421L545 367L575 414L590 439L547 451Q490 502 378 512Z','#2b2426')
   paint(c,'M367 464L528 412L482 464Q432 495 376 504Z','#f2e2d0')
   c.save()
   c.translate(469-4*lean,463+2.12*beat-1.81*look+Math.sin(phase*3.52)*1.3)
@@ -83,9 +82,9 @@ function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
 
 export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:HTMLImageElement,arrive:number){
   if(arrive<=0)return
-  const size=Math.min(w*(w/h<1.12?.649:.419),h*.756)
+  const size=Math.min(w*(w/h<1.12?.796:.401),h*.716)
   const slide=low?0:1-arrive
-  const x=w-size*.841+slide*size
+  const x=w-size*.854+slide*size
   const y=h-size*.99
   c.save();c.translate(x,y);c.scale(size/820,size/820)
   // Window frame and Skunky share the *same* carriage transform. The
@@ -101,11 +100,14 @@ export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:
   paint(c,rim,null,17,'#ae7747')
   paint(c,rim,null,4.7,'#ffd58c');c.restore()
   paint(c,'M606 580 Q628 132 763 139L848 814H659Z',tint(c,648,325,762,350,'#261920','#653630','#a15332'),7,'#2c1e1c')
-  // The near portion of the same sill enters from the bottom edge.
-  c.save();c.transform(1,-.49,0,1,0,680)
-  c.fillStyle=tint(c,0,0,0,154,'#1e1617','#f6c982','#91572f','#372422','#b98045','#e5b46a','#674022','#502f23','#301c18')
-  c.fillRect(-520,-3,530,316)
-  c.fillStyle='#271b1a';c.fillRect(-520,43,530,17)
+  // Carry the painted cross-section of the sill down to the frame
+  // edge. Its upper moulding drops 48.4 units per 100 left of the paw.
+  const plate=source(image)
+  c.save();c.transform(1,-.484,0,1,0,1.54)
+  c.drawImage(plate,0,plate.height*.75,plate.width*6/820,plate.height*.25,
+              -328,615,332,205)
+  c.fillStyle=tint(c,-236,0,0,0,'#3b1c128f','#371a1100')
+  c.fillRect(-328,679,328,143)
   c.restore()
   rider(c,image,t,low)
   c.save();c.globalCompositeOperation='screen'

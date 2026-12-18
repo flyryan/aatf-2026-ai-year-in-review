@@ -14,8 +14,9 @@ export function cityView(w:number,h:number,t:number){
   const end=stage(w,h,575,168,655,319,.666,.502,.605)
   const wide=dolly(start,middle,...ballpark,ease(54.34,58.23,t))
   const float=dolly(wide,end,577,174,ease(57.53,61.39,t))
-  const next=shot(w,h,608,223,small?69:94,small?.5:.671,small?.61:.51)
-  return dolly(float,next,608,223,ease(61.37,64.84,t))
+  const mark=inkPoint(t)
+  const next=shot(w,h,...mark,small?69:94,small?.5:.661,small?.594:.508)
+  return dolly(float,next,...mark,ease(61.37,64.32,t))
 }
 export const ballparkAt=(w:number,h:number,t:number)=>at(cityView(w,h,t),...ballpark)
 
@@ -25,13 +26,13 @@ function scrap(c:C,t:number,i:number){
   const z=rand(5.83*i+1)
   const speed=.084+.123*z
   const progress=mod(rand(i*10.13)+(t-56)*speed,1)
-  const [x,y]=cubic([241,315],[548,198],[536,331],[957,-38],progress)
+  const [x,y]=cubic([241,352],[465,73],[636,409],[957,-38],progress)
   const off=rand(7*i+53)-.5
-  const rotation=-.37+off*.6+Math.sin(i+t*1.8)*.51
-  const turn=t*(1.19+z*.93)+5.14*i
-  const width=9+30*z**2
+  const rotation=-.31+off*1.47+Math.sin(i+t*1.8)*.83
+  const turn=t*(1.19+z*.93)+5.14*i+2.3*progress**2
+  const width=(9+30*z**2)*(.64+.48*Math.sin(progress*Math.PI))
   const scale=.78+.28*Math.cos(turn)
-  const depth=(q:number)=>Math.sin(turn+q*1.3)
+  const depth=(q:number)=>Math.sin(turn+q*1.66)
   const x0=x+off*132+Math.sin(turn)*24
   const y0=y+off*287+Math.cos(turn*1.71)*14
   const side=(a:number,q:number):Point=>[
@@ -60,20 +61,30 @@ function scrap(c:C,t:number,i:number){
 // The pen traces abstract initials, never a reproduction of a person's
 // signature. Its leading edge and the camera's destination stay attached
 // to the paper as that paper bends.
+const initials=[
+  'M-1 2Q7 -11 6 -3L5 1Q4 3 10 -5L9 1',
+  'M4 1Q13 -12 9 -7T0 -2Q3 0 10 -5M5 -3Q6 3 10 1',
+  'M0 -4C3 -10 14 -9 7 -6C-1 -2 11 -3 6 1Q2 4 1 -1L10 1',
+  'M1 2C-5 1 13 -11 9 -8L3 1Q1 -3 9 -2L10 1',
+  'M1 -6Q10 -11 0 1L8 -6L5 0Q7 2 10 1',
+  'M10 -5C13 -11 0 -6 1 -1Q1 4 10 1'
+]
 const names=Array.from({length:18},(_,i)=>{
-  const path=new Path2D()
-  const u=i*1.287
-  path.moveTo(-1,2)
-  path.bezierCurveTo(-5,5,14+rand(u)*7,-14,6,0)
-  path.bezierCurveTo(1,8,2,-7,7,-6)
-  path.lineTo(9,1.5)
-  for(let k=0;k<5;k++){
-    const x=9+k*4,a=rand(6*i+k+1)
-    path.bezierCurveTo(x-1.8,-1,x+2.7,1-a*7,x+3.83,-a*4+.88)
+  const initial=(2*(i%3)+[0,3,5,2,1,4][Math.floor(i/3)])%6
+  const path=new Path2D(initials[initial])
+  const tail=(i+Math.floor(i/3)+Math.floor(i/4))%3
+  const strokes=3+i%4
+  let x=10
+  for(let k=0;k<strokes;k++){
+    const a=rand(6*i+k+1),w=2.38+a*2.91
+    if(k===1&&i%3===1)path.bezierCurveTo(x+8,-15,x+2,4,x+w,0)
+    else path.bezierCurveTo(x+1.7,-6*a,x+w*.57,-3.9*a,x+w,.85-1.6*a)
+    x+=w
   }
-  path.bezierCurveTo(41,-4,33,-13,27,4.4)
-  path.quadraticCurveTo(26,6,37,-2)
-  if(i%3)path.bezierCurveTo(24,-1.72,3,4,8,4.59)
+  if(tail===0)path.quadraticCurveTo(x+3,-2,37,.46)
+  else if(tail===1)path.bezierCurveTo(32,-8,26,5,37,-3)
+  else path.bezierCurveTo(x-1,5,14,4,36,1.48)
+  if(i%4===0)path.bezierCurveTo(24,-1.72,3,3.8,8,4.59)
   return path
 })
 let texture:C
@@ -94,8 +105,9 @@ function page(t:number){
   for(let i=0;i<18;i++){
     const u=sat((t-57.81-Math.floor(i/3)*.527-(i%3)*.152)/.245)
     if(!u)break
-    pen.save();pen.translate(15+(i%3)*44,129+Math.floor(i/3)*14.52)
-    pen.rotate(-.051+rand(32*i)*.025)
+    pen.save();pen.translate(15+(i%3)*44,126+Math.floor(i/3)*14)
+    pen.rotate(-.088+rand(32*i)*.112)
+    pen.transform(.82+rand(7*i+24)*.23,0,rand(i+19)*.44-.19,.75+rand(21*i)*.34,0,0)
     if(u<1){
       pen.beginPath();pen.rect(-4,-14,46*u,28);pen.clip()
     }
@@ -115,11 +127,15 @@ function sheetPose(t:number){
   const bend=(v:number)=>13*Math.sin(v*3.12+t*2.47)*(1.14-.81*rest)
   return {x,y,angle,s,bend,approach}
 }
-export function inkAt(w:number,h:number,t:number){
+const baseline=96
+const inkEnd=48
+const penY=(baseline+111)/222
+function inkPoint(t:number):Point{
   const {x,y,s,bend,angle}=sheetPose(t)
-  const dx=48+bend(.89),dy=88
-  return at(cityView(w,h,t),x+s*(dx*Math.cos(angle)-dy*Math.sin(angle)),y+s*(dx*Math.sin(angle)+dy*Math.cos(angle)))
+  const dx=inkEnd+bend(penY)
+  return [x+s*(dx*Math.cos(angle)-baseline*Math.sin(angle)),y+s*(dx*Math.sin(angle)+baseline*Math.cos(angle))]
 }
+export const inkAt=(w:number,h:number,t:number)=>at(cityView(w,h,t),...inkPoint(t))
 
 function petition(c:C,t:number){
   const {x,y,angle,s,bend,approach}=sheetPose(t)
@@ -144,13 +160,13 @@ function petition(c:C,t:number){
   c.fillStyle=tint(c,0,-176+shadow,-47,173+shadow,'#5b2e1745','#fffdf006','#64360d29','#fffbe800','#e7ac6f27')
   c.fillRect(-113,-113,226,226)
   if(t>61.37){
-    c.save();c.translate(bend(.89),0)
-    const draw=ease(61.37,62.91,t)
-    c.beginPath();c.rect(-62,83,110*draw,16);c.clip()
-    paint(c,'M-62 94 Q-14 85 48 88',null,.93,ink)
+    c.save();c.translate(bend(penY),baseline)
+    const draw=ease(61.37,62.79,t)
+    c.beginPath();c.rect(-62,-4,(62+inkEnd)*draw,10);c.clip()
+    paint(c,'M-62 2 Q-14 -2 48 0',null,.93,ink)
     c.restore()
-    const v=ease(62.41,63.67,t)
-    if(v)flare(c,bend(.89)+48,88,9*v,amber,v)
+    const v=ease(62.77,63.67,t)
+    if(v)flare(c,bend(penY)+inkEnd,baseline,9*v,amber,v)
   }
   c.restore()
 }

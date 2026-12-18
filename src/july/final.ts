@@ -50,7 +50,7 @@ export function stands(w:number,h:number,t:number){
   const end=ease(26.17,28.98,t)
   const small=w/h<1.12
   const view=stage(w,h,532+15*tilt,241+12*close-70*tilt,788-155*close+134*tilt,
-    531-75*close+86*tilt,.611+.076*tilt,.586-.055*tilt,.591+.057*tilt)
+    417-87*close+55*tilt,.611+.076*tilt,.586-.055*tilt,.585+.046*tilt)
   return dolly(view,shot(w,h,...gather,small?130:147,small?.5:.638,small?.59:.488),...gather,end)
 }
 
@@ -112,6 +112,15 @@ export function stadium(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   const f=stands(w,h,q)
   c.save();lens(c,f)
   panorama(c,a.stadium,f,'#09162a','#111828')
+  if(f.top<12){
+    // Keep the night sky above the pitch on tall displays.
+    for(let i=0;i<170;i++){
+      const x=174+688*rand(237*i),y=13-264*rand(i*13+48)
+      if(y<f.top)continue
+      const l=.48+.34*Math.sin(q*1.61+i)
+      c.save();c.globalAlpha=l;oval(c,x,y,.4,.4,'#a7dafa');c.restore()
+    }
+  }
   for(const [i,[x,y]] of [[379,191],[449,166],[552,151],[638,161],[707,184]].entries()){
     lamp(c,x,y,q,i,12)
     c.save();c.globalCompositeOperation='screen'
