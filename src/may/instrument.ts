@@ -1,3 +1,4 @@
+import {may} from './timing.ts'
 import {windowed} from '../overture/paint.ts'
 import {benchCamera} from './compass.ts'
 import {mx,my,spacing,tiltAt} from './pins.ts'
@@ -43,19 +44,20 @@ export function instrument(canvas:HTMLCanvasElement,redraw:(t:number,low:boolean
   // A pause changes the controls without changing the film timestamp.
   const observer=new MutationObserver(()=>{if(clock)redraw(clock,low)})
   observer.observe(document.body,{attributes:true,attributeFilter:['data-state']})
-  return (t:number,reduced:boolean)=>{
-    const show=t>=44.08&&t<51.98
+  return (monthTime:number,reduced:boolean)=>{
+    const t=monthTime-may.compass
+    const show=t>=6.08&&t<13.98
     if(!clock&&!show)return
     const paused=show&&document.body.dataset.state==='paused'
     const prompt=show&&document.body.dataset.state==='playing'
     if(invite.hidden===prompt)invite.hidden=!prompt
-    if(prompt)invite.style.opacity=String(reduced?1:windowed(t,44.08,44.52,51.45,51.98))
+    if(prompt)invite.style.opacity=String(reduced?1:windowed(t,6.08,6.52,13.45,13.98))
     if(label.hidden===paused)label.hidden=grip.hidden=!paused
     if(!paused||clock!==t){manual=undefined;drag=undefined}
     clock=show?t:0
     low=reduced
     if(!paused)return
-    manual??=low?(t<48.05?0:30):Math.round(tiltAt(t)*10)/10
+    manual??=low?(t<10.05?0:30):Math.round(tiltAt(t)*10)/10
     const pairs=manual===30?9:7
     const {width:w,height:h,clientWidth,clientHeight}=canvas
     const {frame:f}=benchCamera(w,h,t)

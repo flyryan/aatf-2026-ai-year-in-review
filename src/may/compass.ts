@@ -14,9 +14,9 @@ const desk='M406 369L1001 463V-250H390Z'
 
 function skunky(c:C,a:Art,t:number,low:boolean){
   const p=a.character
-  const lean=windowed(t,38.25,40.36,41.82,43.5)
-  const impact=pulse(t,40.44,.143)+pulse(t,41.46,.14)
-  const breath=Math.sin(2.69*(t-38))
+  const lean=windowed(t,0.25,2.36,3.82,5.5)
+  const impact=pulse(t,2.44,.143)+pulse(t,3.46,.14)
+  const breath=Math.sin(2.69*t)
   const dx=-8*lean,dy=9*lean+1.32*impact+1.6*breath
   const k=.78
   c.save()
@@ -58,13 +58,13 @@ function skunky(c:C,a:Art,t:number,low:boolean){
   paint(c,'M3 6C26 -28 69 -20 78 30L87 97Q85 140 53 117L1 57Z',tint(c,0,15,60,102,'#564744','#352e30','#23232b'),1.7)
   c.restore()
   const gaze={
-    look:keys(t,[[38,-.8],[40.3,-.93],[40.75,-.53],[41.34,-.36],[41.78,-.54],[43,-.64]]),
-    down:.71+.27*lean,blink:low?0:blink(t,[38.57,40.71,42.36]),
-    wide:.53-.38*lean+.24*ease(41.4,41.8,t),glint:.64,smile:.096+.45*ease(41.33,41.8,t),
+    look:keys(t,[[0,-.8],[2.3,-.93],[2.75,-.53],[3.34,-.36],[3.78,-.54],[5,-.64]]),
+    down:.71+.27*lean,blink:low?0:blink(t,[0.57,2.71,4.36]),
+    wide:.53-.38*lean+.24*ease(3.4,3.8,t),glint:.64,smile:.096+.45*ease(3.33,3.8,t),
     snap:impact*.76,quirk:.43+.22*lean
   }
   c.save();c.translate(753+dx,332+dy);c.scale(.884,.884)
-  head(c,p,t+may.start,0,0,-.05-.082*lean,low,false,undefined,gaze)
+  head(c,p,t+may.start+may.compass,0,0,-.05-.082*lean,low,false,undefined,gaze)
   c.restore()
   spot(c,872,451,67,14,'#1a0c04b3','#170c0500')
   c.save();c.translate(878,448)
@@ -75,8 +75,8 @@ function skunky(c:C,a:Art,t:number,low:boolean){
 }
 
 export function benchCamera(w:number,h:number,t:number){
-  const aspect=w/h,small=aspect<1.12,over=ease(42.24,44.05,t)
-  const zoom=1+.049*ease(38.2,42.48,t)
+  const aspect=w/h,small=aspect<1.12,over=ease(4.24,6.05,t)
+  const zoom=1+.049*ease(0.2,4.48,t)
   const span=(small?Math.max(626,aspect*876):Math.max(994,565*aspect))/zoom
   const studio=shot(w,h,1000,291,span,1,small?.62:.51)
   const close=shot(w,h,mx+5,my,small?Math.max(490,aspect*735):Math.max(824,508*aspect),small?.5:.684,small?.602:.51)
@@ -84,12 +84,12 @@ export function benchCamera(w:number,h:number,t:number){
 }
 
 export function compass(c:C,w:number,h:number,clock:number,low:boolean,a:Art,manual?:number){
-  const t=low&&manual===undefined?(clock<43.62?41.68:clock<48.05?46.69:clock<52.1?51:56):clock
+  const t=low&&manual===undefined?(clock<5.62?3.68:clock<10.05?8.69:clock<14.1?13:18):clock
   const {over,frame}=benchCamera(w,h,t)
-  const fade=low?Number(t>52):ease(52.05,53.16,t)
+  const fade=low?Number(t>14):ease(14.05,15.16,t)
   if(fade<1){
     c.save();lens(c,frame)
-    const change=ease(42.16,43.26,t)
+    const change=ease(4.16,5.26,t)
     if(change<1){
       plate(c,a.study,frame,14,529)
       skunky(c,a,t,low)
@@ -109,7 +109,7 @@ export function compass(c:C,w:number,h:number,clock:number,low:boolean,a:Art,man
       const {x,y,angle,span}=placement(t)
       c.save();c.globalAlpha*=1-change;c.translate(x,y);c.rotate(angle);c.scale(span/spacing,1)
       for(const sign of [-1,1]){
-        const d=t<40.36?1-ease(38.3,40.36,t):ease(41.89,43.5,t)
+        const d=t<2.36?1-ease(0.3,2.36,t):ease(3.89,5.5,t)
         spot(c,sign*spacing/2,138+d*49,13+17*d,4+8*d,'#160f0a62','#130a0500')
       }
       dividers(c)
@@ -119,5 +119,5 @@ export function compass(c:C,w:number,h:number,clock:number,low:boolean,a:Art,man
     spot(c,445,198,228,344,'#ffc36520','#ffca6200')
     c.restore();c.restore()
   }
-  if(fade>0)field(c,w,h,t-52,fade,a)
+  if(fade>0)field(c,w,h,t-14,fade,a)
 }
