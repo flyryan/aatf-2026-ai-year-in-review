@@ -5,6 +5,7 @@ import {dolly} from '../march/camera.ts'
 import {dust} from '../june/camera.ts'
 import {at,cubic,filament,flare,lens,mint,panorama,shot,stage} from './frame.ts'
 import {dimmer,recovered,records} from './timing.ts'
+import {fracture,hole,impact} from './fracture.ts'
 import type {JulyArt} from './art.ts'
 
 const cell:Point=[370,250],lock:Point=[731,230],alarm='#ff5942'
@@ -55,6 +56,12 @@ function enclosure(c:C,t:number){
     if(i>=5)paint(c,'M'+pos[i-5].join(' ')+'L'+x+' '+v,null,.49,glow+'9e')
   }
   c.restore()
+  c.save()
+  if(t>=impact){
+    const glass=hole(strike)
+    glass.rect(305,179,132,155)
+    c.clip(glass,'evenodd')
+  }
   paint(c,'M308 193L341 182L433 188V324L341 330L308 324Z',tint(c,303,270,435,222,
     '#edfdf74a','#53889909','#97ccda48','#fbfffe10','#93d0de15','#d3f2fd67'),.9,'#e8feffca')
   paint(c,'M341 182V330M308 193L397 201L433 188',null,1.57,'#a9cdd4ca')
@@ -62,12 +69,14 @@ function enclosure(c:C,t:number){
   paint(c,'M307 193L341 182L433 188L398 201Z','#d9f9ff32')
   paint(c,'M312 194L336 187L337 197L312 228ZM345 186L391 190L345 245ZM345 257L403 191L416 192L345 271Z',
     tint(c,360,184,390,241,'#d7fcff38','#ccfaff00'))
+  c.restore()
   for(const [x,y,z] of [[308,192,324],[341,183,330],[433,188,324]]){
     paint(c,'M'+x+' '+y+'v'+(z-y),null,3.87,'#132431')
     paint(c,'M'+(x+.72)+' '+y+'v'+(z-y),null,1.17,'#95b8c1')
     oval(c,x,y,2.69,2.39,'#a1b8c0',0,1)
   }
   flare(c,...cell,29-16*cold,glow,1-abandon)
+  fracture(c,strike,t)
   c.restore()
 }
 
@@ -90,6 +99,7 @@ function trail(u:number):Point{
   return [x+k*(1.1*Math.sin(86*u)+.6*Math.sin(183*u)),y+k*(Math.cos(93*u)+.6*Math.cos(171*u))]
 }
 export const breachTip=(t:number)=>ease(30.46,33.46,t)
+export const strike=trail(breachTip(impact))
 export const backtrack=(t:number)=>1-ease(35.97,38.28,t)
 function breach(c:C,t:number){
   const end=breachTip(t),back=backtrack(t),reset=ease(37.42,39.16,t)

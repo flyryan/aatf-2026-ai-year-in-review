@@ -6,6 +6,8 @@ import {length,july,beat,leave,signalAt,results,kicks,travel,moves,records,recov
 import {news,narration} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
+import {breachTip,strike} from '../src/july/archive.ts'
+import {impact,debris} from '../src/july/fracture.ts'
 import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
 import {distance} from '../src/march/route.ts'
 
@@ -102,6 +104,27 @@ test('Twenty-two players share one pitch. The ball meets each runner, crosses th
   assert.ok(goal.y>1&&Math.abs(goal.x-.5)<.05)
   assert.equal(game(july.math).fade,1)
   assert.equal(game(22.1).fade,0)
+})
+
+test('The spark breaks the front glass. Shards fall, rebound and rest on the archive floor even after a seek',()=>{
+  close(impact,31)
+  assert.ok(breachTip(impact)>0&&breachTip(impact)<.222)
+  const start=debris(strike,0)
+  for(const {vertices} of start){
+    for(const [x,y] of vertices)assert.ok(x>343&&x<431&&y>190&&y<322)
+  }
+  const falling=debris(strike,.32)
+  const end=debris(strike,1.5)
+  assert.ok(falling.some(p=>p.cy<p.floor-10))
+  assert.ok(falling.some(p=>p.cy>330))
+  assert.ok(falling.some(p=>p.w<0))
+  for(const p of end){
+    close(p.floor,p.cy)
+    assert.ok(p.floor>=348&&p.floor<=385)
+  }
+  assert.deepEqual(debris(strike,6),end)
+  assert.deepEqual(debris(strike,.32),falling)
+  assert.deepEqual(debris(strike,0),start)
 })
 
 test('The vault reads 17,000 distinct marks in order and returns to the same point on a seek',()=>{
