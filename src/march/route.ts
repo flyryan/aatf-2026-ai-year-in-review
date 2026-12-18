@@ -52,7 +52,8 @@ export function pointAt(travel:number):Point{
 }
 export const bridgeTurn=(t:number)=>(1-Math.cos(Math.PI*sat(t/.9)))/2
 export const approachAt=(t:number)=>stop*sat(t/1.68)**1.58-4.2*pulse(t,1.746,.034)
-export const crossingAt=(t:number)=>mix(stop,distance,ease(0,2.65,t))
+export const crossingSeconds=2.65
+export const crossingAt=(t:number)=>mix(stop,distance,ease(0,crossingSeconds,t))
 export type Performance={t:number,travel:number,turn:number,finish:number}
 export function scripted(t:number,reduced=false):Performance{
   if(reduced)t=t<2.8?.7:t<4.85?3.33:t<7.65?6.19:10.82

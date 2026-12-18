@@ -1,4 +1,4 @@
-import {type Performance,approachAt,bridgeTurn,crossingAt,distance,stop} from './route.ts'
+import {type Performance,approachAt,bridgeTurn,crossingAt,crossingSeconds,distance,stop} from './route.ts'
 
 export type Action='turn'|'release'
 export type Move={action:Action,at:number}
@@ -8,14 +8,14 @@ export const solvedAt=(moves:Move[])=>{
   const release=moves.find(m=>m.action==='release')
   const turn=moves.find(m=>m.action==='turn')
   if(!release||!turn)return Infinity
-  return Math.max(release.at+1.68,turn.at+1.08)+2.65
+  return Math.max(release.at+1.68,turn.at+1.08)+crossingSeconds
 }
 export function fromMoves(moves:Move[],t:number,low=false):Performance{
   const release=moves.find(m=>m.action==='release'&&m.at<=t)
   const rotate=moves.find(m=>m.action==='turn'&&m.at<=t)
   const finish=release&&rotate?solvedAt(moves):Infinity
   const turn=rotate?low?1:bridgeTurn(t-rotate.at):0
-  const start=finish-2.65
+  const start=finish-crossingSeconds
   const travel=low?rotate&&release?distance:release?stop:0:
     t>=start?crossingAt(t-start):release?approachAt(t-release.at):0
   return {t:low?1.41:t,travel,turn,finish:low?(release&&rotate?1.62:0):Math.max(0,t-finish)}

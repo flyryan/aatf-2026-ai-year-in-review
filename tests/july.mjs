@@ -2,14 +2,14 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {length as previous} from '../src/june/timing.ts'
-import {length,july,beat,leave,signalAt,results,kicks,travel,moves,records,recovered,marks,exposure} from '../src/july/timing.ts'
+import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,records,recovered,marks,exposure} from '../src/july/timing.ts'
 import {news,narration} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
 import {breachTip,strike} from '../src/july/archive.ts'
 import {impact,debris} from '../src/july/fracture.ts'
 import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
-import {distance} from '../src/march/route.ts'
+import {crossingSeconds,distance} from '../src/march/route.ts'
 
 const close=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,a+' vs '+b)
 const same=(a,b)=>{assert.equal(a.length,b.length);a.forEach((v,i)=>close(v,b[i]))}
@@ -152,6 +152,16 @@ test('The finale keeps either order of March moves but fits both into the same m
     const replay=moves(saved)
     assert.deepEqual(replay.map(s=>s.action),order)
     same(replay.map(s=>s.at),[0,2*beat])
+    for(const {at} of replay)close(replayTime(replay,at),at)
+    const reference=moves([])
+    const finish=solvedAt(reference)
+    for(let t=finish-crossingSeconds;t<finish+.51;t+=1/60){
+      const actual=fromMoves(replay,replayTime(replay,t))
+      const expected=fromMoves(reference,t)
+      close(actual.travel,expected.travel)
+      close(actual.finish,expected.finish)
+      close(actual.turn,1)
+    }
     assert.ok(solvedAt(replay)+158*beat<77.87)
     const first=fromMoves(replay,beat)
     assert.equal(first.turn>0,order[0]==='turn')

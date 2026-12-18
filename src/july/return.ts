@@ -9,7 +9,7 @@ import {model,atRest,onBoard} from '../march/windmill.ts'
 import {surround} from '../june/camera.ts'
 import {amber,at,cubic,flare,lens,panorama,shot,stage} from './frame.ts'
 import {carriageWindow} from './passenger.ts'
-import {beat,moves} from './timing.ts'
+import {beat,moves,replayTime} from './timing.ts'
 import type {JulyArt} from './art.ts'
 
 const hill:Point=[734,274],tower:Point=[onBoard.x,onBoard.y]
@@ -126,7 +126,7 @@ export const pivot=(w:number,h:number,t:number)=>at(boardFrame(w,h,t),...brass)
 export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,layer?:()=>C){
   const q=low?(t<76.9?75.65:79.36):t
   const sequence=moves(lastTurn())
-  const elapsed=Math.max(.001,q-158*beat)
+  const elapsed=replayTime(sequence,Math.max(.001,q-158*beat))
   const state=fromMoves(sequence,elapsed,low)
   const board=boardFrame(w,h,q)
   const change=low?Number(q>=76.9):ease(76.23,77.87,q)*ease(-.52,.88,elapsed-solvedAt(sequence))

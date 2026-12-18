@@ -1,7 +1,8 @@
 import {length as start,ramp} from '../june/timing.ts'
 import {ease,mix,windowed} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
-import type {Move} from '../march/turn.ts'
+import {type Move,solvedAt} from '../march/turn.ts'
+import {crossingSeconds} from '../march/route.ts'
 
 export const july={start,train:0,finals:7,pitch:14,math:20,breach:28,trace:36,
   alliance:43,weights:50,letter:56,sol:64,replay:71,end:80} as const
@@ -24,6 +25,15 @@ export const exposure=(at:number,next:number)=>{
 export function moves(recorded:Move[]):Move[]{
   const first=recorded[0]?.action??'release'
   return [{at:0,action:first},{at:2*beat,action:first==='release'?'turn':'release'}]
+}
+
+// A release takes longer than a turn. If release comes second, fit its
+// approach between the second latch and the downbeat for the crossing.
+// Both latches, both joints and the final catch now meet the same audio.
+const finish=solvedAt(moves([]))
+export function replayTime(sequence:Move[],seconds:number){
+  const extra=solvedAt(sequence)-finish
+  return seconds+extra*ease(sequence[1].at,finish-crossingSeconds,seconds)
 }
 
 // Every mark has a place on both the stone floor and the time axis.
