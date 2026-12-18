@@ -62,6 +62,22 @@ with sync_playwright() as pw:
         assert sum(sizes)<3_000_000,sizes[-10:]
         assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/')) for url in requests)
         cdp.detach()
+    else:
+        # WebKit can initialize a direct link before the stylesheet arrives.
+        # The paused film should fill the phone without a tap or rotation.
+        sheets=[]
+        p.route('**/assets/*.css',sheets.append,times=1)
+        load(383)
+        assert len(sheets)==1
+        sheets[0].continue_()
+        wait("""()=>{
+          const c=document.querySelector('#screen')
+          return c.clientWidth===390 && c.clientHeight===844 &&
+            c.width===390*devicePixelRatio && c.height===844*devicePixelRatio
+        }""")
+        state(p,'paused')
+        wait("track.paused&&!track.seeking&&Math.abs(track.currentTime-383)<.05")
+        print('PASS. A delayed stylesheet sized the paused train scene to the phone.')
 
     # Hold back one plate after a real chapter click. The user can still
     # pause. Completing the download must respect that choice.

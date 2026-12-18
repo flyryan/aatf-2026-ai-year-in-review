@@ -326,6 +326,11 @@ export function player(options:Options){
   window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showControls()})
   window.addEventListener('focusin',showControls)
   window.addEventListener('resize',resize)
+  // On a cold direct link, WebKit can size the film before CSS arrives.
+  // The stylesheet changes the canvas box without resizing the window.
+  if(streaming)document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>{
+    link.addEventListener('load',resize,{once:true})
+  })
   document.addEventListener('fullscreenchange',()=>{
     const active=!!document.fullscreenElement
     icon('expand',active?'shrink':'expand',active?'Exit fullscreen':'Fullscreen','F')
