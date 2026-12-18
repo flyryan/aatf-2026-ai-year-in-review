@@ -46,7 +46,7 @@ def snapshot(p):
 def read(p):
     return p.evaluate("document.getElementById('position').valueAsNumber")
 
-def compare_seek(p,t):
+def compare_seek(p,t,*,allow_blend_rounding=False):
     # Check the real pixels before JPEG quantization. Identical draw calls can
     # round a few anti-aliased samples differently between frames.
     seek(p,t)
@@ -90,4 +90,8 @@ def compare_seek(p,t):
     # A single edge pixel can vary by more than an entire flat region.
     # Require <.001/255 mean RGB error overall and <1/255 per 16px square
     # so that a changed numeral or a single missing tile also fails.
-    assert delta['mean']<.001 and delta['local']<1,delta
+    # WebKit can round the first translucent canvas composite differently
+    # from a cached redraw. Only allow that one-bit difference when a test
+    # explicitly exercises a blend. Keep the local error bound as well.
+    rounded=allow_blend_rounding and engine=='webkit' and delta['peak']<=1
+    assert (delta['mean']<.001 or rounded) and delta['local']<1,delta

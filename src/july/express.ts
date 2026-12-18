@@ -181,6 +181,7 @@ export function broadcast(c:C,layer:C,w:number,h:number,t:number){
   const z=mix(Math.min(1,zoom),1,u)
   c.save();c.beginPath();c.roundRect(x-width*.5,y-height*.5,width,height,12*k);c.clip()
   c.globalAlpha=ease(13.35,14.055,t)
+  c.imageSmoothingQuality='high'
   c.drawImage(layer.canvas,x-w*z*.5,y-h*z*.5,w*z,h*z)
   c.restore()
 }

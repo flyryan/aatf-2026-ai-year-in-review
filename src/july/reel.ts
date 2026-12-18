@@ -1,5 +1,5 @@
 import {type C,ease,mix,sheet,spot} from '../overture/paint.ts'
-import {scene} from '../overture/stream.ts'
+import {scene,streaming} from '../overture/stream.ts'
 import {ahead} from '../overture/plates.ts'
 import {falloff} from '../february/desk.ts'
 import {June} from '../june/reel.ts'
@@ -12,7 +12,7 @@ import {caption} from './captions.ts'
 import {broadcast,departure,trainPose} from './express.ts'
 import {highPoint,stadium} from './final.ts'
 import {archive,archCentre} from './archive.ts'
-import {hall,outOfHall} from './alliance.ts'
+import {hall,outOfHall,prepareBrass,releaseBrass} from './alliance.ts'
 import {city,ballparkAt,inkAt} from './letter.ts'
 import {silicon,contactAt,waferAt} from './chip.ts'
 import {launch,pivot,returnTrip} from './return.ts'
@@ -42,7 +42,7 @@ export class July{
     mark(15,pitch)
     mark(27,[...pitch,a.locker])
     mark(29,[a.locker])
-    mark(42,[a.locker,...light])
+    scene(july.start+42,[a.locker,...light],streaming?()=>{prepareBrass(a.armillary)}:undefined)
     mark(45,light)
     mark(54,[...light,a.rooftops])
     mark(57,[a.rooftops])
@@ -53,7 +53,7 @@ export class July{
     scene(july.start+75.5,[...game,a.highlands,a.passenger],launch)
     this.warm=ahead([
       [0,15,...train],[6.4,15,a.marquee],[13,29,...pitch],
-      [27,45,a.locker],[42,57,...light],[54,65,a.rooftops],[62.4,72,a.foundry],
+      [27,45,a.locker],[42,57,a.rotunda],[54,65,a.rooftops],[62.4,72,a.foundry],
       [69.8,80,...game],[75.5,80,a.highlands,a.passenger]
     ])
   }
@@ -150,6 +150,7 @@ export class July{
   }
   frameAt(time:number,low=false){
     const t=time-july.start
+    if(t<27||t>57)releaseBrass()
     if(t<0||(!low&&t===0)){this.previous.frameAt(time,low);return}
     const {width:w,height:h}=this.canvas,c=this.c
     c.save()

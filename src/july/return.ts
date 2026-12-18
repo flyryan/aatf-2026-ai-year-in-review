@@ -155,7 +155,9 @@ export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,
     }else sunset(c,a,final,q)
   }
   const angle=atRest-1.47*(state.finish-.43*(1-Math.exp(-state.finish/.43)))
+  c.save();c.imageSmoothingQuality='medium'
   model(c,a.plaster,x,y,k,angle)
+  c.restore()
   if(q>=76.5){
     launch()
     const planes=flock.flatMap(g=>g.pose(q)??[]).sort((a,b)=>a.position.z-b.position.z)

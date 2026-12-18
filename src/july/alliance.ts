@@ -1,5 +1,5 @@
 
-import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,windowed,TAU} from '../overture/paint.ts'
+import {type C,type Point,ease,mix,oval,paint,pulse,sheet,spot,tint,windowed,TAU} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {mod,rand} from '../stage/math.ts'
 import {earth} from '../june/earth.ts'
@@ -114,14 +114,28 @@ function signal(c:C,t:number){
     c.restore()
   }
 }
+// Both the foot and brass rim are clipped out of the same original.
+// Pin the full-resolution decode so zooming in and seeking back never
+// changes the level of detail Chromium selects for the two pieces.
+let brass:HTMLCanvasElement|undefined
+export function prepareBrass(plate:HTMLImageElement){
+  if(!brass){
+    const face=sheet(plate.naturalWidth,plate.naturalHeight)
+    face.drawImage(source(plate),0,0)
+    brass=face.canvas
+  }
+  return brass
+}
+export function releaseBrass(){brass=undefined}
 function instrument(c:C,t:number,plate:HTMLImageElement){
+  const casting=prepareBrass(plate)
   const k=.456
   c.save();c.translate(...centre)
   spot(c,-12,224,142,23,'#0d0912e2','#130f1c99','#10091200')
   c.save()
   const shoe=new Path2D('M-132 96H132V241H-132Z')
   c.clip(shoe)
-  c.drawImage(source(plate),-307.5*k,-292*k,615*k,820*k)
+  c.drawImage(casting,-307.5*k,-292*k,615*k,820*k)
   c.restore()
   spot(c,0,0,183,185,'#a1ffe28f','#80fde857','#ffd27600')
   for(let i=0;i<2;i++)meridian(c,t,i,false)
@@ -134,7 +148,7 @@ function instrument(c:C,t:number,plate:HTMLImageElement){
   const hoop=new Path2D()
   hoop.arc(0,0,114,0,TAU);hoop.arc(0,0,85,0,TAU,true)
   c.save();c.clip(hoop,'evenodd')
-  c.drawImage(source(plate),-307.5*k,-292*k,615*k,820*k)
+  c.drawImage(casting,-307.5*k,-292*k,615*k,820*k)
   c.restore()
   prisms(c,t)
   const th=(t-43)*.81

@@ -165,6 +165,7 @@ function power(c:C,t:number){
 export function silicon(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   const q=low?69.04:t,f=factoryView(w,h,q)
   c.save();lens(c,f)
+  c.imageSmoothingQuality='medium'
   panorama(c,a.foundry,f,'#0b1a30',null)
   wafer(c,q)
   power(c,q)
