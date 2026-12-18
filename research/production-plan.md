@@ -253,6 +253,12 @@ A trial with Unlimited-SVG lost the white chest, changed the eye and simplified 
 **Check the acting without effects**  
 Play the pencil reach, page turn and change of focus with every background effect and every sound turned off. A reader should be able to tell what Skunky is looking at, what he is about to do and why he stopped. Reject any shot that depends on sliding the whole drawing.
 
+**Give each scene its own sound**
+
+Mark the instant each action happens. In [July](../art/july/music.md), the foot strikes the ball five times. The crowd reacts when the ball crosses the line. Glass hits the floor before the spark reaches the vault. Keep the effects and orchestra on separate tracks so changes to the arrangement preserve those sounds.
+
+Listen to each finished chapter with the picture, first in stereo and then in mono. Check the quietest details against the loudest instruments. Try both orders of interactive moves. Keep the opening theme recognizable as more players join, and leave space around the difficult stories.
+
 ## Production order
 
 1. **Read the outline aloud**  

@@ -76,7 +76,6 @@ function enclosure(c:C,t:number){
     oval(c,x,y,2.69,2.39,'#a1b8c0',0,1)
   }
   flare(c,...cell,29-16*cold,glow,1-abandon)
-  fracture(c,strike,t)
   c.restore()
 }
 
@@ -200,6 +199,9 @@ export function archive(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   if(f.left<464){
     enclosure(c,q)
   }
+  // Loose glass can still be in view after the case goes off the left
+  // edge of a narrow frame. Clip the fragments to the camera instead.
+  fracture(c,strike,q)
   breach(c,q)
   timeline(c,q)
   dust(c,f,q,26)
