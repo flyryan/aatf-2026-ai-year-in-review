@@ -6,11 +6,12 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const april=process.argv.includes('--april')
-const cut=april?'april':process.argv.includes('--march')?'march':'opening'
+const editions=['opening','january','february','march','april','may']
+const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
+const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
-const duration=april?'PT3M58S':review?'PT2M49S':'PT52S'
+const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S'}[cut]
 const media=review?cut:'overture'
 const bundle='working/'+media+'/release'
 const site='working/overture/site'
@@ -29,7 +30,7 @@ if(review){
   // Use the same start times as Sources. The local review file keeps
   // the latest month first. The public player leads with the whole film.
   const months=[...html.matchAll(/<option value="(\d+)">([A-Za-z]+)<\/option>/g)].slice(1)
-  if(months.map(m=>m[2]).join()!==(april?'January,February,March,April':'January,February,March'))throw Error('Chapter list changed')
+  if(months.map(m=>m[2].toLowerCase()).join()!==included.join())throw Error('Chapter list changed')
   const buttons=months.map(([,start,name])=>
     '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+name+'</button>')
   const full=html.match(/<button id="full"[^>]*>[^<]*(<time .*?<\/time>)<\/button>/)?.[1]
@@ -53,7 +54,9 @@ if(review){
     february:['workshop','machine','stamp','stage','case','postcard'],
     march:['window','crt','arms-rest','kitchen','cup','specs','room','cradle','board']
   }
-  if(april)chapters.april=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat']
+  if(included.includes('april'))chapters.april=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat']
+  if(included.includes('may'))chapters.may=['workbench','portrait-bench','board','cheek','grasp','hall','memphis',
+    'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art)copy('public',chapter+'/'+name+'.webp')
   }

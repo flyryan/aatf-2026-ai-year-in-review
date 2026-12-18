@@ -24,3 +24,12 @@
 @media(max-height:430px) and (min-aspect-ratio:28/25){
   #tilt,#tiltInvite{top:42%}
 }
+
+@media(max-width:420px){
+  #chapters{gap:clamp(.39rem,2.35vw,.75rem)}
+  #chapters button{font-size:clamp(.8rem,3.8vw,.93rem)}
+}
+@media(max-width:710px) and (orientation:landscape){
+  #chapters{gap:clamp(.5rem,2.2vw,1rem)}
+  #chapters button{font-size:.8rem}
+}

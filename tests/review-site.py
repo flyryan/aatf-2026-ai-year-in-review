@@ -44,9 +44,9 @@ def take(p,name,canvas=False):
 
 def ready(p):
     expect(p.locator('#start .invitation')).to_have_text('Play film',timeout=35000)
-    expect(p.locator('#start time')).to_have_text('3:58')
-    expect(p.locator('#chapters button')).to_have_text(['January','February','March','April'])
-    wait_for(p,"track.readyState>0 && Math.abs(track.duration-238)<.05")
+    expect(p.locator('#start time')).to_have_text('6:14')
+    expect(p.locator('#chapters button')).to_have_text(['January','February','March','April','May'])
+    wait_for(p,"track.readyState>0 && Math.abs(track.duration-374)<.05")
     assert not errors,errors
 
 def check_headline(p,t):
@@ -82,7 +82,7 @@ def check_site(p):
           return [r.status,r.headers.get('x-robots-tag'),Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('')]
         }""",path)
         assert s==200 and 'noindex' in (directives or '') and digest==sha256(f.read_bytes()).hexdigest(),(path,s,digest)
-    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','may/score.m4a','public/','working/']:
+    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','public/','working/']:
         assert p.request.get(base+path).status==404,path
     print(len(paths),'files match. Private project and staging paths absent.',flush=True)
 
@@ -150,11 +150,11 @@ with sync_playwright() as pw:
         state(p,'playing')
         start=monotonic()
         for t in [2,9,24,38,49,52.1,66,77,86,92.1,106,118,129,131.25,135.5,144,150.3,151.4,157.83,158.37,161,166,
-                  172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2]:
+                  172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2,240,246.8,248.8,253,261,266.8,268,272,280,294,303,311,318,327,338,349,357,366,372.5]:
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
-            if t in (66,77,176,184,194,201,209,221,235):
+            if t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,366,372.5):
                 check_headline(p,t)
             take(p,'run-'+str(t),True)
         wait_for(p,"document.body.dataset.state==='end'")
@@ -163,7 +163,7 @@ with sync_playwright() as pw:
         game(p)
         p.reload()
         ready(p)
-    for offset in [0,52,92,131,169]:
+    for offset in [0,52,92,131,169,238]:
         if offset:
             p.reload()
             ready(p)
@@ -180,15 +180,19 @@ with sync_playwright() as pw:
         expect(p.locator(f'[data-sources="{offset}"]')).to_be_visible()
         activate(p,'#close')
         state(p,'paused')
-    print(kind,'opening, four chapter jumps and Sources passed',flush=True)
+    print(kind,'opening, five chapter jumps and Sources passed',flush=True)
     for time,phrase in [(135,'about 100'),(144,'tea bag'),(151.45,'your phone'),(159.5,'55 games'),(167,'0.51%'),
                         (174,'27-year-old'),(185,'181 times'),(198,'60-year-old'),(208,'Kimi K2.5'),
-                        (214,'300'),(216.6,'271 security flaws'),(228,'April 2025'),(235,'four pros')]:
+                        (214,'300'),(216.6,'271 security flaws'),(228,'April 2025'),(235,'four pros'),
+                        (239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(268,'zero-day'),(273,'Daybreak'),
+                        (280,'power plant'),(293,'93 AI agents'),(303,'Make it snow.'),(311,'Erdős'),
+                        (322,'nine pairs'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),
+                        (356,'$65 billion'),(363,'hundreds'),(369,'11 days')]:
         seek(p,time)
         wait_for(p,'!track.seeking')
         assert abs(read(p)-time)<.03 and phrase in p.locator('#screen').get_attribute('aria-label')
         take(p,'seek-'+str(time),True)
-    seek(p,238)
+    seek(p,374)
     state(p,'end')
     game(p)
     activate(p,'#replay')
@@ -200,6 +204,12 @@ with sync_playwright() as pw:
     ready(p)
     state(p,'paused')
     assert read(p)==169 and 'butterfly' in p.locator('#screen').get_attribute('aria-label')
+    p.goto('about:blank')
+    p.goto(base+'#t=238')
+    ready(p)
+    state(p,'paused')
+    assert read(p)==238 and 'mathematicians' in p.locator('#screen').get_attribute('aria-label')
+    assert p.evaluate('track.paused && !track.muted')
     assert not errors,errors
     if not args.phone:check_site(p)
     assert not errors,errors

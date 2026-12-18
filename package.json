@@ -13,7 +13,7 @@
     "april": "node tools/january-reader.mjs --april && npm run check && node tools/overture-package.mjs --april",
     "may": "node tools/january-reader.mjs --may && npm run check && node tools/overture-package.mjs --may",
     "opening:site": "npm run opening && node tools/overture-site.mjs",
-    "review:site": "npm run april && node tools/overture-site.mjs --april",
+    "review:site": "npm run may && node tools/overture-site.mjs --may",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.mjs",
     "build": "npm run check && vite build && node tools/package.mjs",
