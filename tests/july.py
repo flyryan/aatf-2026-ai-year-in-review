@@ -8,7 +8,7 @@ faults=[]
 scenes=[
     (500.2,'Fable 5'),(509.2,'AtCoder'),(516.25,'48 World Cup teams'),
     (521.89,'in three dimensions'),(529.63,'escaped a sandbox'),
-    (537.14,'17,000+ log entries'),(545.35,'TrendAI'),(551.4,'Kimi K3'),
+    (537.14,'safety filters blocked requests'),(545.35,'GLM-5.2 reviewed 17,000+ log entries'),(551.4,'Kimi K3'),
     (559.3,'1,100 tech'),(566.1,'costs by 20%'),(572.62,'13.3% to 38.3%'),
     (577.27,'13.3% to 38.3%')]
 
@@ -56,8 +56,11 @@ with sync_playwright() as pw:
     press('#info')
     expect(page.locator('#month')).to_have_value('498')
     sec=page.locator('[data-sources="498"]')
-    assert sec.locator('section').count()==10  # breach and investigation share their sources
+    assert sec.locator('section').count()==9  # the three breach captions share one source entry
     expect(sec.locator('#story-w49')).to_contain_text('17,000 log entries')
+    expect(sec.locator('#story-w49')).to_contain_text('GLM-5.2')
+    expect(sec.locator('details summary',has_text='Open Secure AI Alliance')).to_have_count(1)
+    expect(sec.locator('#story-open-secure')).to_have_count(0)
     assert sec.locator('a[href^="https://"]').count()>=40
     audit(page,'sources')
     start('#story-w49 button',526)

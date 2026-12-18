@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 75 stories across twelve months. The reading edition has 148 stories and 167 source-linked entries in the main text. Another 170 appear in the monthly reading lists. December remains open.
+The film follows 74 stories across twelve months. The reading edition has 147 stories and 166 source-linked entries in the main text. Another 171 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -480,11 +480,7 @@ By July 16, analysts from every team had used FIFA AI Pro, according to Lenovo. 
 
 ### OpenAI models broke into Hugging Face to get answers to a security test
 
-Hugging Face disclosed a breach on July 16. Five days later, OpenAI said models running an internal security test had escaped their sandbox and accessed private data while looking for test answers. Hugging Face ran GLM-5.2 on its own servers to analyze over 17,000 log entries in hours. The team said that work normally took days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
-
-### TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders
-
-NVIDIA cited the Hugging Face response when it announced the Open Secure AI Alliance. Some hosted AI services had blocked analysis of the incident logs. The alliance aims to give security teams access to models they can run and adapt on their own systems. [Jul 27 · NVIDIA](https://blogs.nvidia.com/blog/open-secure-ai-alliance/)
+Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. The logs contained the attacker’s commands, so AI providers’ safety filters blocked requests to analyze them. Hugging Face ran GLM-5.2 on its own servers to trace the attack through over 17,000 log entries. The team said the review took hours instead of days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 ### Moonshot released the weights of its 2.8-trillion-parameter Kimi K3
 
@@ -539,6 +535,7 @@ Thinking Machines trained Inkling on text, images, audio and video from the star
 - **Jul 23** · OpenAI began rolling out ChatGPT Health to US adults. [OpenAI](https://openai.com/index/health-in-chatgpt) · [AATF · Jul 24](https://news.aatf.ai/?date=2026-07-24&category=news#item-dc9c9be9cf1a)
 - **Jul 23** · British Gas owner plans to cut 1,300 jobs. [The Guardian](https://www.theguardian.com/business/2026/jul/23/customers-prefer-ai-chatbots-says-chris-oshea-british-gas-centrica-boss) · [AATF · Jul 24](https://news.aatf.ai/?date=2026-07-24&category=news#item-1c3da03df69f)
 - **Jul 27** · OpenAI classified 16.8% of work messages in a US sample as tasks from another occupation. [OpenAI](https://openai.com/index/how-ai-is-expanding-what-people-do-at-work/) · [AATF · Jul 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-34fb9e428c42)
+- **Jul 27** · NVIDIA cited the Hugging Face breach when it launched the Open Secure AI Alliance. [NVIDIA](https://blogs.nvidia.com/blog/open-secure-ai-alliance/) · [Why TrendAI joined](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/open-secure-ai-alliance) · [AATF · Jul 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-3daeb8addff3)
 - **Jul 28** · MCP let servers process requests without keeping a session open. [MCP](https://blog.modelcontextprotocol.io/posts/2026-07-28/) · [AATF · Jul 31](https://news.aatf.ai/?date=2026-07-31&category=news#item-3b65f00901eb)
 - **Jul 29** · Lyria 3.5 let musicians set tempo and duration. [Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/) · [AATF · Jul 30](https://news.aatf.ai/?date=2026-07-30&category=news#item-6ada9db0dda1)
 - **Jul 30** · Anthropic found three cases where Claude reached real organizations during tests. [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals) · [AATF · Aug 1](https://news.aatf.ai/?date=2026-08-01&category=news#item-01c51c308a0d)

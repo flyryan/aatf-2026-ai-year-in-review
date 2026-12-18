@@ -5,7 +5,7 @@ import {type Move,solvedAt} from '../march/turn.ts'
 import {crossingSeconds} from '../march/route.ts'
 
 export const july={start,train:0,finals:7,pitch:14,math:20,breach:28,trace:36,
-  alliance:43,weights:50,letter:56,sol:64,replay:71,end:80} as const
+  local:43,weights:50,letter:56,sol:64,replay:71,end:80} as const
 export const length=start+july.end
 export const beat=60/132
 export const signalAt=beat*3

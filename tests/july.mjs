@@ -53,7 +53,7 @@ test('The five notes from the opening return over the globe and the lead sheet f
   const theme=i=>(bars[i]+bars[i+1]).replace(/-[a-gA-G][,']?\d*/g,'').replace(/[\d-]/g,'')
   assert.equal(theme(0),'DEFAd')
   assert.equal(theme(24),"defad'")
-  assert.ok(Math.abs(24*4*beat-july.alliance)<1)
+  assert.ok(Math.abs(24*4*beat-july.local)<1)
 })
 
 test('All eleven captions match the outline, their timestamps and accessible descriptions',()=>{
@@ -70,7 +70,7 @@ test('All eleven captions match the outline, their timestamps and accessible des
     t+=film.seconds
   }
   assert.equal(t,july.end)
-  assert.deepEqual(news.filter(s=>s.quiet).map(s=>s.at),[july.breach,july.letter])
+  assert.deepEqual(news.filter(s=>s.quiet).map(s=>s.at),[july.breach,july.trace,july.letter])
   assert.deepEqual(narration.map(n=>n[0]),news.map(n=>previous+n.at))
   for(const [i,s] of news.entries()){
     const next=marks[i+1]

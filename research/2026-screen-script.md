@@ -342,27 +342,25 @@ Skunky leans over the sill of the carriage. Follow the ball on the pitch below a
 
 Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene. *Let the crowd recede. Follow the three spirals with rushing air and sound a chime when they meet above the stadium.* [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
-**08:46–09:01** · 15 seconds
+**08:46–09:08** · 22 seconds
 
 > OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.
 
 **08:54**
 
-> AI helped Hugging Face review 17,000+ log entries in hours instead of days.
+> AI providers’ safety filters blocked requests to analyze the attack logs.
 
-Follow a red spark through the glass wall of the sandbox. Shards fall to the floor as the spark reaches the vault. Trace the path back as investigators reconstruct the event log. *Break the glass three seconds into the shot. Let the fragments scatter before the spark hits steel. Follow the light around the dial as the violins return.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+**09:01**
 
-**09:01–09:08** · 7 seconds
+> GLM-5.2 reviewed 17,000+ log entries in hours instead of days.
 
-> TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.
-
-Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe. *The five notes return an octave higher as the globe turns. A French horn joins the strings. Each glass panel rings as it rises.* [Jul 27 · NVIDIA](https://blogs.nvidia.com/blog/open-secure-ai-alliance/)
+Follow a red spark through the glass to the vault. A warning light on the dial signals that the requests failed. Move through the dial to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield. *Shards scatter before the spark hits steel. A latch catches at the end of the sweep. The opening melody returns an octave higher. Each shield rings when the light reaches it.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 **09:08–09:14** · 6 seconds
 
 > Moonshot released all 2.8 trillion parameters of its Kimi K3 model.
 
-Let the shield open into a network of downloads. The date stays on July 27 for both news items. *Follow the eight paths of light out from the globe with a rush of air over the harp and violins.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
+Change the date to July 27. Light now travels out through the eight glass shields as Moonshot makes the model available to download. *Follow the eight paths of light out from the globe with a rush of air over the harp and violins.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
 
 **09:14–09:22** · 8 seconds
 

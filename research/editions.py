@@ -54,6 +54,7 @@ def production():
     doc.extend(['## Final 28 seconds', *[f'**{time} · {headline}**  \n{body}' for time,headline,body in book['finale']],
                 '## What returns', *['**'+a+'**  \n'+c+' '+refs(b) for a,b,c in book['threads']],
                 '## Animation tests', *['**'+a+'**  \n'+b for a,b in book['cast']],
+                '**Give each scene its own sound**', *book['soundChecks'],
                 '## Production order', *[f'{j}. **{a}**  \n   {b}' for j,(a,b) in enumerate(book['production'],1)],
                 '[Evidence, comparisons and limits](2026-comparisons.md) · [All research](2026-catalog.csv)'])
     textfile('production-plan.md',doc)

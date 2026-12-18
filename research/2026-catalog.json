@@ -1,16 +1,16 @@
 {
   "summary": {
-    "inCopy": 167,
+    "inCopy": 166,
     "selected": 337,
     "stories": 401,
     "prior": 99,
-    "words": 7797,
-    "scenes": 148,
+    "words": 7751,
+    "scenes": 147,
     "daily": 390,
     "links": 397,
     "firsthand": 384,
     "sources": 494,
-    "guidedScenes": 75,
+    "guidedScenes": 74,
     "guidedSeconds": 847,
     "through": "2026-12-15"
   },
@@ -4380,7 +4380,7 @@
       "month": 7,
       "topic": "Security & safety",
       "title": "Hugging Face used AI to trace a breach through over 17,000 events",
-      "detail": "Hugging Face disclosed the breach on July 16. Its security team ran GLM-5.2 on its own machines to reconstruct the sequence of events and identify affected credentials. The team said the analysis took hours instead of days.",
+      "detail": "AI providers’ safety filters blocked requests to analyze logs containing the attacker’s commands. Hugging Face ran GLM-5.2 on its own servers to reconstruct the attack and identify the credentials involved. The team said the analysis took hours instead of days.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -4598,6 +4598,29 @@
       "place": "Chapter"
     },
     {
+      "id": "open-secure",
+      "date": "2026-07-27",
+      "month": 7,
+      "topic": "Security & safety",
+      "title": "NVIDIA cited the Hugging Face breach when it launched the Open Secure AI Alliance",
+      "detail": "Hugging Face had to run an AI model on its own servers after hosted services blocked its analysis of attack logs. NVIDIA pledged models and data to help security teams investigate incidents locally. Hugging Face and TrendAI were among the founding members.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://blogs.nvidia.com/blog/open-secure-ai-alliance/"
+        },
+        {
+          "label": "Why TrendAI joined",
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/open-secure-ai-alliance"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-07-28&category=news#item-3daeb8addff3"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "b11",
       "date": "2026-07-27",
       "month": 7,
@@ -4615,29 +4638,6 @@
         "https://news.aatf.ai/?date=2026-07-28&category=news#item-34fb9e428c42"
       ],
       "place": "More dates"
-    },
-    {
-      "id": "open-secure",
-      "date": "2026-07-27",
-      "month": 7,
-      "topic": "Security & safety",
-      "title": "TrendAI and Hugging Face joined NVIDIA to build open security tools",
-      "detail": "The Open Secure AI Alliance brought together companies and open source projects to give defenders access to models they can inspect, adapt and run on their own systems. NVIDIA cited the investigation at Hugging Face.",
-      "evidence": "Firsthand",
-      "sources": [
-        {
-          "label": "Source",
-          "url": "https://blogs.nvidia.com/blog/open-secure-ai-alliance/"
-        },
-        {
-          "label": "Why TrendAI joined",
-          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/open-secure-ai-alliance"
-        }
-      ],
-      "archive": [
-        "https://news.aatf.ai/?date=2026-07-28&category=news#item-3daeb8addff3"
-      ],
-      "place": "Chapter"
     },
     {
       "id": "b12",

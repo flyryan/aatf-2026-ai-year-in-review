@@ -1,6 +1,6 @@
 # What happened in July 2026?
 
-The July archive contains 43,581 entries and 1,014 daily picks across 31 editions. Those include repeat coverage. The film draws on 12 of the 40 reports in July’s Sources panel. There are 11 headlines across ten scenes. The breach and the investigation share a scene.
+The July archive contains 43,581 entries and 1,014 daily picks across 31 editions. Those include repeat coverage. The film draws on 11 of the 40 reports in July’s Sources panel. The film gives nine stories 11 headlines. The breach, the blocked requests and the local analysis share one entry in Sources.
 
 July runs from 8:18 to 9:38. June gave each scene just over ten seconds on average. July brings that down to eight. The film picks up speed by following the train, a pass on the pitch and the flight of a letter across story changes. The audience can still read each result before the date advances.
 
@@ -32,15 +32,9 @@ During the World Cup final on July 19, mathematician Levent Alpöge and Claude F
 
 ### July 21 · 8:46 · OpenAI models broke into Hugging Face to get answers to a security test
 
-Hugging Face disclosed a breach on July 16. Five days later, OpenAI said models running an internal security test had escaped their sandbox and accessed private data while looking for test answers. Hugging Face ran GLM-5.2 on its own servers to analyze over 17,000 log entries in hours. The team said that work normally took days.
+Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. The logs contained the attacker’s commands, so AI providers’ safety filters blocked requests to analyze them. Hugging Face ran GLM-5.2 on its own servers to trace the attack through over 17,000 log entries. The team said the review took hours instead of days.
 
 [openai.com](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [OpenAI’s follow-up investigation](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) · [AATF · July 22](https://news.aatf.ai/?date=2026-07-22&category=news#item-a7786b3cd46b) · [huggingface.co](https://huggingface.co/blog/security-incident-july-2026) · [AATF · July 21](https://news.aatf.ai/?date=2026-07-21&category=news#item-f8fbb3064a44)
-
-### July 27 · 9:01 · TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders
-
-NVIDIA cited the Hugging Face response when it announced the Open Secure AI Alliance. Some hosted AI services had blocked analysis of the incident logs. The alliance aims to give security teams access to models they can run and adapt on their own systems.
-
-[blogs.nvidia.com](https://blogs.nvidia.com/blog/open-secure-ai-alliance/) · [Why TrendAI joined](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/open-secure-ai-alliance) · [AATF · July 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-3daeb8addff3)
 
 ### July 27 · 9:08 · Moonshot released the weights of its 2.8-trillion-parameter Kimi K3
 
@@ -66,7 +60,7 @@ OpenAI used the same model on the same public ARC-AGI-3 games. Keeping the model
 
 [openai.com](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) · [AATF · July 30](https://news.aatf.ai/?date=2026-07-30&category=news#item-1a58f83e02f9)
 
-## Five more reports in Sources
+## Six more reports in Sources
 
 The player also lists 23 other reports, in date order.
 
@@ -100,11 +94,17 @@ Thinking Machines trained Inkling on text, images, audio and video from the star
 
 [thinkingmachines.ai](https://thinkingmachines.ai/news/introducing-inkling/) · [AATF · July 16](https://news.aatf.ai/?date=2026-07-16&category=news#item-c3187fb23b37)
 
+### July 27 · NVIDIA cited the Hugging Face breach when it launched the Open Secure AI Alliance
+
+The announcement scored 74 in AATF’s News feed, third among 46 items in the July 28 edition. Across July’s 1,152 News entries, 26 scored higher and three scored 74. The film follows the investigation at 8:54 and the result at 9:01. NVIDIA’s pledge of models and data came afterward.
+
+[blogs.nvidia.com](https://blogs.nvidia.com/blog/open-secure-ai-alliance/) · [Why TrendAI joined](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/open-secure-ai-alliance) · [AATF · July 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-3daeb8addff3)
+
 ## What the film measures
 
 * AtCoder awarded the official tournament titles to humans. The comparison with 2025 concerns heuristics. In 2026 OpenAI entered two exhibitions.
 * July 19 dates the mathematical discovery. News coverage followed. The two-dimensional question remains open.
 * July 21 dates OpenAI’s account. Hugging Face disclosed the breach on July 16. No customer data appears in the animation. The points represent the scale of the log.
-* July 27 includes two separate releases. Moonshot published Kimi K3’s weights independently of the alliance.
+* The outward paths begin with the July 27 release of Kimi K3’s weights. Hugging Face kept the log analysis on its own systems.
 * July 28’s letter asked for a way to slow automated research if necessary. A later pause belongs with the later news.
 * July 29’s 20% refers to what OpenAI spent to serve Sol. Its customers paid the same price. The puzzle comparison uses two settings on the same model. The score reflects both progress and how many moves it took. The windmill illustrates the challenge with AATF’s game from March.

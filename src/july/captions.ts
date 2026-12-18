@@ -31,13 +31,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()
   }
   c.translate(x,y)
-  c.save()
-  if(at===july.weights||at===july.alliance){
-    if(!low)c.globalAlpha*=ease(july.alliance,july.alliance+.38,t)*(1-ease(july.letter-.39,july.letter,t))
-  }else c.globalAlpha*=opacity
-  type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',area)
-  c.restore()
   c.globalAlpha*=opacity
+  type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',area)
   let dy=size*.29
   for(const line of lines){
     const accent=typeof line!=='string',em=size*(accent?line[1]:1)

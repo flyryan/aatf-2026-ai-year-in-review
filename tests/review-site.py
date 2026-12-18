@@ -266,7 +266,7 @@ with sync_playwright() as pw:
                         (432,'10,080 reactions'),(440,'genome sequencing'),(449,'trained one robot'),(455,'Australia and NZ'),
                         (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
                         [(501,'Fable'),(508,'AtCoder'),(514,'World Cup'),(520,'conjecture'),(529,'Hugging Face'),
-                         (536,'17,000'),(543,'TrendAI'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else []):
+                         (536,'safety filters blocked requests'),(543,'GLM-5.2 reviewed 17,000+ log entries'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else []):
         seek(p,time)
         wait_for(p,"!track.seeking && !document.getElementById('screen').hasAttribute('aria-busy')")
         label=p.locator('#screen').get_attribute('aria-label')

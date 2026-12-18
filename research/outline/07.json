@@ -57,39 +57,28 @@
     },
     {
       "title": "OpenAI models broke into Hugging Face to get answers to a security test",
-      "copy": "Hugging Face disclosed a breach on July 16. Five days later, OpenAI said models running an internal security test had escaped their sandbox and accessed private data while looking for test answers. Hugging Face ran GLM-5.2 on its own servers to analyze over 17,000 log entries in hours. The team said that work normally took days.",
+      "copy": "Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. The logs contained the attacker’s commands, so AI providers’ safety filters blocked requests to analyze them. Hugging Face ran GLM-5.2 on its own servers to trace the attack through over 17,000 log entries. The team said the review took hours instead of days.",
       "refs": [
         "w49",
         "hf-response"
       ],
       "film": {
         "order": 5,
-        "seconds": 15,
-        "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nAI helped Hugging Face review 17,000+ log entries in hours instead of days.",
-        "move": "Follow a red spark through the glass wall of the sandbox. Shards fall to the floor as the spark reaches the vault. Trace the path back as investigators reconstruct the event log.",
-        "sound": "Break the glass three seconds into the shot. Let the fragments scatter before the spark hits steel. Follow the light around the dial as the violins return.",
+        "seconds": 22,
+        "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nAI providers’ safety filters blocked requests to analyze the attack logs.\nGLM-5.2 reviewed 17,000+ log entries in hours instead of days.",
+        "move": "Follow a red spark through the glass to the vault. A warning light on the dial signals that the requests failed. Move through the dial to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield.",
+        "sound": "Shards scatter before the spark hits steel. A latch catches at the end of the sweep. The opening melody returns an octave higher. Each shield rings when the light reaches it.",
         "cues": [
           {
             "at": 0
           },
           {
             "at": 8
+          },
+          {
+            "at": 15
           }
         ]
-      }
-    },
-    {
-      "title": "TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders",
-      "copy": "NVIDIA cited the Hugging Face response when it announced the Open Secure AI Alliance. Some hosted AI services had blocked analysis of the incident logs. The alliance aims to give security teams access to models they can run and adapt on their own systems.",
-      "refs": [
-        "open-secure"
-      ],
-      "film": {
-        "order": 6,
-        "seconds": 7,
-        "line": "TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.",
-        "move": "Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe.",
-        "sound": "The five notes return an octave higher as the globe turns. A French horn joins the strings. Each glass panel rings as it rises."
       }
     },
     {
@@ -100,10 +89,10 @@
         "m60"
       ],
       "film": {
-        "order": 7,
+        "order": 6,
         "seconds": 6,
         "line": "Moonshot released all 2.8 trillion parameters of its Kimi K3 model.",
-        "move": "Let the shield open into a network of downloads. The date stays on July 27 for both news items.",
+        "move": "Change the date to July 27. Light now travels out through the eight glass shields as Moonshot makes the model available to download.",
         "sound": "Follow the eight paths of light out from the globe with a rush of air over the harp and violins."
       }
     },
@@ -114,7 +103,7 @@
         "pacing"
       ],
       "film": {
-        "order": 8,
+        "order": 7,
         "seconds": 8,
         "line": "Over 1,100 tech workers urged the US to help slow AI development if safeguards fell behind.",
         "move": "A single letter rises above the city. Lines of signatures fill the page while the city keeps moving.",
@@ -128,7 +117,7 @@
         "sol-kernels"
       ],
       "film": {
-        "order": 9,
+        "order": 8,
         "seconds": 7,
         "line": "GPT-5.6 Sol improved its GPU code, helping OpenAI cut serving costs by 20%.",
         "move": "Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip.",
@@ -142,7 +131,7 @@
         "m62"
       ],
       "film": {
-        "order": 10,
+        "order": 9,
         "seconds": 9,
         "line": "Letting GPT-5.6 Sol remember its work between moves raised its puzzle score from 13.3% to 38.3%.",
         "move": "Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board.",
@@ -198,6 +187,7 @@
     "m63",
     "m66",
     "m67",
+    "open-secure",
     "robostral",
     "s34",
     "s37",
