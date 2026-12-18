@@ -21,7 +21,7 @@ ROOT = HERE.parent
 PREVIOUS = ROOT / "working/april/score.wav"
 WAV = ROOT / "working/may/score.wav"
 AAC = ROOT / "public/may/score.m4a"
-MAY, START, LENGTH = 238, -2, 93
+MAY, START, LENGTH = 238, -2, 136
 END = MAY + LENGTH
 
 spec = spec_from_file_location("april", HERE / "april-score.py")
@@ -49,6 +49,10 @@ KEYS = "Make it snow.\n"
 # Within the windmill shot, including the two spaces and Enter.
 STRIKES = (1.58,1.75,1.90,2.04,2.24,2.42,2.56,2.72,2.95,3.09,3.25,3.39,3.66,4.15)
 LINKS = (57, 62, 64, 66, 69, 71, 74)
+REPORTS = (28.40,33.00)
+DAWN = (57,64,66,71,74)
+LAMPS = (44.10,44.77,45.44)
+GOLD = (98.65,99.22,99.72,100.15,100.52,100.84,101.12,101.37,101.60)
 
 
 def paper():
@@ -220,11 +224,166 @@ def aerial():
     wind(25.73,74,-29.9,1.39)
 
 
+def dispatches():
+    # The strings carry D from the previous shot. A low B changes the
+    # harmony as the first sheet arrives. Leave the carriage a clear beat.
+    piano(27.08,62,-27.4,-.14,2.26,.55)
+    wind(27.26,57,-32.2,1.03,flute=False)
+    pizz(27.82,54,-30.1,.11,.59)
+    section(28.18,2.48,(47,54,62,69),-33.8,.62,.68)
+    bass(28.43,35,-28.3,2.47)
+    section(30.01,2.14,(43,50,59,66),-33.6,.64,.71)
+    section(31.67,1.86,(45,52,61,67),-32.9,.57,.63)
+    for i,(at,key) in enumerate(zip((29.02,29.52,30.11,30.95,31.78),THEME)):
+        piano(at,key-12,-27.6,-.18,2.01,.51)
+        if i%2==0:
+            wind(at+.037,key-12,-32.2,.87,flute=False)
+        pizz(at+.29,key-24,-33,.12,.45)
+
+    # The second sheet answers the falling fourths with rising fifths.
+    # Its little phrase returns when the CRT wakes up and in the stars.
+    section(32.78,2.61,(50,57,62,66),-33,.66,.74)
+    section(34.67,2.38,(43,50,59,66),-32.5,.63,.81)
+    section(36.49,2.17,(42,50,57,64),-33.5,.69,.73)
+    for i,(at,key) in enumerate(zip((33,33.66,34,34.70,35.39),DAWN)):
+        harp(at,key,-27.2+.54*i,-.16+.076*i,2.65)
+        if i in (0,2,4):
+            piano(at+.019,key,-28.1+.46*i,-.16,2.78,.55)
+        if i>1:
+            wind(at-.028,key,-32+.44*i,1.16 if i==4 else .72)
+    for i,note in enumerate((71,69,66)):
+        at = 36.24+i*.48
+        harp(at,note,-28.5-i*.39,-.18,1.84)
+        wind(at-.015,note-12,-33.1,.58,flute=False)
+
+
+def wire():
+    # A contact lifts the feed pawl. Consecutive typebars meet the
+    # rubber roller, then the carriage relaxes against its felt stop.
+    for i,at in enumerate(REPORTS):
+        side = .34-.21*i
+        level = -27.1-2.9*i
+        t = time(.27)
+        relay = resonance(t,[(202,.77,.031),(416,.61,.022),(883,.39,.018),
+                             (1617,.28,.019),(2726,.13,.009)])
+        relay += .56*noise(t,481,3853)*np.exp(-t/.005)
+        place(at,relay*fade(t,.00095,.049),level,side,.21,.08)
+        # Group the strikes by word. The Daybreak carriage moves more
+        # slowly, on a lighter spring, as the second page emerges.
+        pattern = ((.067,.141,.211,.289,.459,.543,.628,.756,.842,.925,1.013),
+                   (.077,.16,.253,.417,.505,.59,.686,.773))[i]
+        for k,dt in enumerate(pattern):
+            t = time(.121)
+            rate = uniform(.89,1.1)
+            metal = resonance(t*rate,[(308,.68,.016),(612,.43,.012),
+                                      (1131,.33,.012),(2262,.22,.009)])
+            metal += .53*noise(t,772,4620)*np.exp(-t/.0033)
+            pan = side-.17*k/len(pattern)
+            db = level-5.1+uniform(-1.13,1.46)
+            place(at+dt,metal*fade(t,.00084,.031),db,pan,.25,.053)
+            tooth = resonance(t*rate,[(441,.54,.012),(1481,.22,.007)])
+            place(at+dt+.028,tooth*fade(t,.001,.043),db-9,pan,.17)
+        end = at+pattern[-1]
+        o.paper(at+.054,pattern[-1]+.21,level-10.6,side,side-.24,.11)
+        o.tap(end+.109,level-6,side-.18,.52)
+
+
+def tower():
+    # The pulse slows down inside the dome. The four familiar Glasswing
+    # notes sound in the clarinet below the barely bowed harmonics.
+    section(37.83,3.89,(47,54,62,66),-33,.93,1.01)
+    section(40.92,3.63,(43,50,59,64),-33.8,.91,.87)
+    for i,(at,key) in enumerate(zip((38.27,39.15,40.05,40.94),(69,74,76,78))):
+        wind(at-.01,key-12,-31.7,i*.109+.85,flute=False)
+        harp(at,key,-28.6-i*.36,-.19+.093*i,2.51)
+        strings(at+.09,1.97,key+12,-39.3,-.29,.21,.79,1.04,3)
+    piano(42.13,71,-28,-.14,2.56,.55)
+    piano(42.78,69,-29.2,-.14,1.96,.56)
+    section(43.66,2.82,(50,57,62,66),-34.4,.72,.79)
+    # Only three lit lamps get an attack. Let each one ring under the
+    # next so their intervals form a D major chord.
+    for i,(at,key) in enumerate(zip(LAMPS,(74,78,81))):
+        chime(at,-27.6-.48*i,.03+.159*i,hz(key),.56,1.31-.16*i)
+        harp(at+.006,key-12,-29.3-.41*i,-.14+.08*i,2.34)
+    section(45.83,2.05,(43,50,59,66),-32.6,.67,.61)
+    section(47.28,2.42,(45,52,59,64),-32.8,.58,.81)
+    for i,key in enumerate((71,69,66,64)):
+        at = 46.23+i*.63
+        piano(at,key,-27.4-i*.29,-.13,1.99,.51)
+        pizz(at+.29,key-12,-32.9,.27,.57)
+    # The broad exterior air from Colossus is muffled by the glass.
+    for side in (-.46,.46):
+        o.air(38.14,10.34,-46.5,88,418,side,2.29,2.66,.21)
+
+
+def pixel(at, key, span, level, side, softness):
+    """A small pulse oscillator opening into the sound of the piano."""
+    t = time(span)
+    f = hz(key)
+    # The little speaker rolls off high harmonics. Sum only the partials
+    # that fit inside its passband. The upper voices decay first.
+    phase = TAU*f*(t+.00029*(1-np.exp(-t/.031)))
+    pulse = np.zeros_like(t)
+    duty = uniform(.34,.46)
+    for h in range(1,min(13,1+int(4600/f))):
+        gain = math.sin(math.pi*h*duty)/h**(1.07+softness*1.06)
+        pulse += gain*np.sin(h*phase)*np.exp(-t*(1.71+.91*h))
+    beat = np.sin(phase*1.0024)*np.exp(-t*1.28)
+    pulse += (.15+.39*softness)*beat
+    place(at,pulse*fade(t,.004+.019*softness,min(.32*span,.54)),level,side,.17,.31+.21*softness)
+
+
+def boot():
+    # The printed dots are now five little square voices. Their response
+    # divides into 88 shorter notes, moving across the CRT in rows.
+    section(48.73,3.06,(47,54,62,66),-33.7,.77,.83)
+    piano(49.09,59,-27.2,-.14,2.14,.56)
+    for i,key in enumerate(THEME):
+        at = 49.39+i*.31
+        pixel(at,key,.55,-27.2-.21*i,-.21+.118*i,.09)
+        pizz(at+.013,key-12,-31.4,.24-.103*i,.53)
+    bars = (
+        (31,(43,50,59,66),(67,71,74,78)),
+        (30,(42,50,57,62),(66,69,74,78)),
+        (40,(52,59,62,67),(67,71,74,76)),
+        (33,(45,52,61,67),(69,73,76,81)),
+    )
+    for i,(root,chord,arp) in enumerate(bars):
+        at = 50.90+1.33*i
+        section(at-.18,1.95,chord,-32.9+.96*i,.51,.58)
+        bass(at,root,-28.3+.91*i,1.58)
+        for k,key in enumerate(arp[:3]):
+            on = at+(.03,.69,1.01)[k]
+            piano(on,key,-28.1+.82*i-.82*k,-.16,1.74,.55)
+            if k==0:
+                wind(on-.029,key-12,-32.6+i*.91,.86,flute=False)
+        count = (10,18,26,34)[i]
+        for k in range(count):
+            u = k/count
+            n = arp[(0,1,2,3,2,1,0,2)[k%8]]
+            side = (2*u-1)*.52*(1-2*(i%2))
+            level = -34.5-.78*i+uniform(-1,.89)
+            pixel(at+1.33*u,n+12,.29-.036*i,level,side,.18+.12*i)
+    # The machine starts on a warm D6/9. All five dawn notes now sound
+    # at once. A short echo introduces the opening of the windmill melody.
+    section(56.12,2.78,(38,50,57,66,71),-30.8,.64,.94)
+    bass(56.4,38,-24.7,2.08)
+    for i,key in enumerate(DAWN):
+        pixel(56.4,key,2.65,-29.5-.61*i,-.37+.187*i,1)
+        harp(56.425+i*.034,key,-30.6-i*.56,.24-.13*i,2.41)
+    piano(56.4,74,-25.2,-.12,2.52,.61)
+    section(58.31,2.04,(45,52,59,64),-33.4,.57,.75)
+    for i,key in enumerate((71,69,66,64)):
+        at = 57.36+.56*i
+        pixel(at,key+12,.87,-32.2-.73*i,.11,.43)
+        piano(at+.027,key,-27.9-.58*i,-.13,2.07,.51)
+
+
 def keyboard():
     # The two spaces and the return have lower body modes than the letters.
     for i,(letter,strike) in enumerate(zip(KEYS,STRIKES,strict=True)):
         enter = letter=="\n"
-        at = 27+strike
+        at = 60+strike
         deep = enter or letter==" "
         side = (.31,.05,.35,.15,.23,.29,.21,.23,.09,.29,.34,.12,.35,.41)[i]
         t = time(.14)
@@ -243,8 +402,8 @@ def winter():
     # leaves the keys exposed. The snow brings the treble in an octave up.
     q = .64
     for beat,note,beats in j.MILL_LINE:
-        at = 27.08+beat*q
-        light = 31.5<=at<=35.8
+        at = 60.08+beat*q
+        light = 64.5<=at<=68.8
         level = (-25.5 if light else -27.9)+min(1.49,beats)
         piano(at,note,level,-.14,1.82+q*beats,.55)
         if beat<3.75:
@@ -253,12 +412,18 @@ def winter():
             harp(at+.019,note+12,level-4.8,.32,1.84)
             wind(at-.029,note+12,level-5.9,beats*q+.13)
     for i,(beat,key,beats) in enumerate(j.MILL_BASS):
-        at = 27.08+beat*q
+        at = 60.08+beat*q
         chord = ((50,57,66),(43,50,59),(49,57,64,69),(52,59,62),(45,52,61,67))[i]
+        if i==0:
+            # Repeat the same opening bow at the original cut. The
+            # Colossus release contains its first 160 ms.
+            state = o.RNG.bit_generator.state
+            section(26.84,beats*q+.79,chord,-34.2,.61,.72)
+            o.RNG.bit_generator.state = state
         section(at-.24,beats*q+.79,chord,(-34.2,-34.8,-31.8,-32.8,-33.4)[i],.61,.72)
         bass(at+.031,key,-29.8 if i<2 else -27.7,beats*q+.27)
-    section(36.98,2.31,(47,54,62),-34,.54,.94)
-    wind(37.39,62,-31.2,1.5,flute=False)
+    section(69.98,2.31,(47,54,62),-34,.54,.94)
+    wind(70.39,62,-31.2,1.5,flute=False)
 
 
 def snowfall():
@@ -270,11 +435,11 @@ def snowfall():
         side = d*.68*np.sin(TAU*(u-.19))
         air = noise(t,123,632)+.48*noise(t,1050,4160)
         air *= (.84+.16*o.drift(t,4))*fade(t,1.34,1.76)
-        place(31.5,air,-35.8,side,.05,.46)
+        place(64.5,air,-35.8,side,.05,.46)
     pitches = (93,88,90,85,81,88,97,93,88,85,81,76)
     for i in range(62):
         u = i/62
-        at = 31.5+3.5*u
+        at = 64.5+3.5*u
         note = pitches[i%len(pitches)]
         f = hz(note)*uniform(.997,1.003)
         t = time(uniform(.25,.56))
@@ -287,47 +452,47 @@ def snowfall():
 def drawing():
     # The low B from the snow scene stays underneath the compass.
     # Delay the piano's response until the metal tips have both sounded.
-    section(38.21,2.63,(47,54,62,69),-33.8,.72,.63)
-    section(40.27,2.79,(43,50,59,66),-34.6,.54,.68)
-    harp(38.26,54,-27.4,.03,2.53)
-    piano(38.72,62,-26.5,-.14,2.98)
-    piano(39.36,66,-28.7,-.17,2.76)
-    wind(39.6,59,-31.2,1.52,flute=False)
-    piano(41.72,67,-26.4,-.16,1.93)
-    piano(42.23,66,-27.3,-.14,1.92)
-    harp(42.7,64,-27.7,.16,1.87)
-    section(42.46,2.08,(45,52,61,67),-33.1,.63,.67)
-    section(43.99,2.93,(38,50,57,66),-34.4,.68,.83)
-    bass(43.1,33,-28.5,1.65)
+    section(71.21,2.63,(47,54,62,69),-33.8,.72,.63)
+    section(73.27,2.79,(43,50,59,66),-34.6,.54,.68)
+    harp(71.26,54,-27.4,.03,2.53)
+    piano(71.72,62,-26.5,-.14,2.98)
+    piano(72.36,66,-28.7,-.17,2.76)
+    wind(72.6,59,-31.2,1.52,flute=False)
+    piano(74.72,67,-26.4,-.16,1.93)
+    piano(75.23,66,-27.3,-.14,1.92)
+    harp(75.7,64,-27.7,.16,1.87)
+    section(75.46,2.08,(45,52,61,67),-33.1,.63,.67)
+    section(76.99,2.93,(38,50,57,66),-34.4,.68,.83)
+    bass(76.1,33,-28.5,1.65)
 
     # Seven plucks, no additional downbeat on the board. Each new edge
     # supplies a higher open string, beginning at A3 and ending at D5.
     for i,note in enumerate(LINKS):
-        at = 44.4+.26*i
+        at = 77.4+.26*i
         side = (-.035,.16,.345,.41,.27,.08,.19)[i]
         pizz(at,note,-23.3-.31*i,side,.96)
     # Lower strings bend the harmony while the pins slide. The last
     # two notes complete the ascent as the new links settle into place.
-    section(46.32,2.08,(43,50,59,66),-32,.48,.61)
-    section(47.86,2.09,(45,52,61,67),-31.9,.63,.59)
-    wind(46.43,59,-30.7,1.51,flute=False)
-    wind(47.92,61,-31.2,1.47,flute=False)
-    strings(47.06,2.77,76,-35,-.27,.17,1.72,.39,4)
+    section(79.32,2.08,(43,50,59,66),-32,.48,.61)
+    section(80.86,2.09,(45,52,61,67),-31.9,.63,.59)
+    wind(79.43,59,-30.7,1.51,flute=False)
+    wind(80.92,61,-31.2,1.47,flute=False)
+    strings(80.06,2.77,76,-35,-.27,.17,1.72,.39,4)
     for i,note in enumerate((55,59,62,66,64,61,57)):
-        harp(46.62+.39*i,note,-30+.52*i,-.31+.053*i,1.71)
-    section(49.27,3.11,(50,57,62,66),-30.6,.71,.92)
-    bass(49.64,38,-25.1,2.78)
-    for i,(at,note,side) in enumerate(((49.5,78,.06),(49.82,81,.34))):
+        harp(79.62+.39*i,note,-30+.52*i,-.31+.053*i,1.71)
+    section(82.27,3.11,(50,57,62,66),-30.6,.71,.92)
+    bass(82.64,38,-25.1,2.78)
+    for i,(at,note,side) in enumerate(((82.5,78,.06),(82.82,81,.34))):
         pizz(at,note,-24.6-.4*i,side,.93)
         chime(at+.004,-27.2,side,hz(note),.47,1.26)
-    horn(50.17,62,-29.1,1.67)
-    wind(50.26,78,-31.2,1.17)
+    horn(83.17,62,-29.1,1.67)
+    wind(83.26,78,-31.2,1.17)
     for i,note in enumerate((57,62,66,69,74,76,78,81)):
-        harp(50.27+.201*i,note,-31.4+.58*i,.43-.14*i,1.84)
+        harp(83.27+.201*i,note,-31.4+.58*i,.43-.14*i,1.84)
 
 
 def compass():
-    for i,at in enumerate((40.36,41.38)):
+    for i,at in enumerate((73.36,74.38)):
         t = time(.31)
         tip = resonance(t*(1-.057*i),[(317,.53,.028),(781,.35,.017),
                                        (1702,.27,.023),(2976,.11,.012)])
@@ -335,7 +500,7 @@ def compass():
         place(at,(tip+.47*point)*fade(t,.00057,.041),-28.1-i*.45,.021+.153*i,.24,.064)
     # Give each of the seven original and two additional links one contact.
     for i in range(9):
-        at = 44.4+.26*i if i<7 else (49.5,49.82)[i-7]
+        at = 77.4+.26*i if i<7 else (82.5,82.82)[i-7]
         side = (-.035,.16,.345,.41,.27,.08,.19,.06,.34)[i]
         t = time(.23)
         metal = resonance(t*uniform(.94,1.05),[(327,.46,.023),(803,.53,.018),
@@ -350,7 +515,7 @@ def compass():
         friction = .61*noise(t,195,545)+.21*noise(t,823,2330)
         edge = np.sin(TAU*(476+13*i)*t+.73*o.drift(t,19))
         side = .21+.142*i-.21*smooth(u)
-        place(47.20,(friction+.061*edge)*pressure*fade(t,.17,.15),-36.1,side,.19,.08)
+        place(80.20,(friction+.061*edge)*pressure*fade(t,.17,.15),-36.1,side,.19,.08)
 
 
 def constellation():
@@ -363,7 +528,7 @@ def constellation():
         (33,(45,52,59,64),(57,59,64,69)),
     )
     for i,(root,chord,arp) in enumerate(bars):
-        at = 52+1.75*i
+        at = 85+1.75*i
         db = (0,1.1,1.58,-1.9)[i]
         bass(at,root,-24.2+db,2.14)
         section(at-.29,2.44,chord,-29.7+db,.64,.76)
@@ -376,7 +541,7 @@ def constellation():
                 pizz(at+.029+u*1.75,key,-34.3+db,-.39*pos,.59)
         for k,key in enumerate((root+12,root+19,root+24)):
             strings(at+.58*k,.62,key,-35.1+db,.24,.2,.11,.27,3)
-    line = (52,53.18,53.75,55.28,55.82,57.56)
+    line = (85,86.18,86.75,88.28,88.82,90.56)
     for i,key in enumerate(THEME):
         at = line[i]
         span = line[i+1]-at
@@ -386,30 +551,114 @@ def constellation():
         wind(at-.039,key,level-6.8,span+.19)
         horn(at-.079,(59,62,66,57,59)[i],level-5.4,span+.39,.22)
     # Let the arpeggios fall away as the lattice comes to rest.
-    piano(57.62,69,-25.2,-.18,2.61,.69)
-    wind(57.6,64,-31.1,1.61,flute=False)
+    piano(90.62,69,-25.2,-.18,2.61,.69)
+    wind(90.6,64,-31.1,1.61,flute=False)
     for side in (-.74,.74):
-        o.air(51.51,6.94,-38.9,83,639,side,2.21,3.12,.43)
+        o.air(84.51,6.94,-38.9,83,639,side,2.21,3.12,.43)
 
     # Four more seconds on the star field. The open A resolves to D,
     # leaving only held strings under the last two notes of the flute.
-    # An inner voice holds the ninth into Glasswing's first G chord.
-    section(58.56,4.94,(38,50,57,66),-32.1,.92,1.51)
-    strings(58.63,4.58,76,-35.4,-.24,.19,1.24,1.36,3)
-    piano(58.98,62,-25.6,-.11,4.14,.71)
-    harp(59.07,69,-30.2,.23,3.71)
-    wind(59.49,78,-32.9,1.09)
-    wind(60.47,76,-33.8,1.88)
-    strings(60.89,2.62,57,-34.5,.17,.19,.91,.93,3)
+    # An inner voice holds the ninth into the larger field of proofs.
+    section(91.56,4.94,(38,50,57,66),-32.1,.92,1.51)
+    strings(91.63,4.58,76,-35.4,-.24,.19,1.24,1.36,3)
+    piano(91.98,62,-25.6,-.11,4.14,.71)
+    harp(92.07,69,-30.2,.23,3.71)
+    wind(92.49,78,-32.9,1.09)
+    wind(93.47,76,-33.8,1.88)
+    strings(93.89,2.62,57,-34.5,.17,.19,.91,.93,3)
+
+
+def proofs():
+    # Stay on the low D and keep the lattice's E in the flute as the
+    # next field appears. The horn answers with Daybreak an octave down.
+    section(95.56,2.08,(43,50,59,66),-33.5,.69,.67)
+    section(97.04,2.17,(42,50,57,64),-32.1,.73,.68)
+    wind(96.03,76,-33.7,1.16)
+    for i,key in enumerate(DAWN):
+        at = 96.18+.47*i
+        harp(at,key,-29.2+.59*i,-.18+.09*i,2.16)
+        if i<4:
+            horn(at-.063,key-12,-33.4+.6*i,.71,.23)
+    # Bring the short plucks from the seven brass rods back under the
+    # glass. The last two gold points complete the climb to D6.
+    for i,(at,key) in enumerate(zip(GOLD,(62,69,71,74,76,78,81,83,86))):
+        side = (-.33,.11,.48,-.08,-.44,.21,-.26,.36,.04)[i]
+        chime(at,-24.5-.26*i,side,hz(key),.47+.028*i,.79+.04*i)
+        pizz(at,key-12,-27.1-.25*i,side,.72)
+        harp(at+.013,key,-29.3-.34*i,side*.5,1.51)
+        # As on the board, a point of brass gives the attack an edge.
+        # Keep it especially short where the last three tones overlap.
+        t = time(.18)
+        edge = resonance(t,[(hz(key)*2.013,.51,.028),
+                            (1786+49*i,.38,.018),(2981+61*i,.21,.012)])
+        place(at,edge*fade(t,.0011,.056),-33.4-.34*i,side,.11,.15)
+    # Widen the accompaniment under the nine proofs. The piano gives
+    # way to strings and horn as the intervals between attacks shrink.
+    for i,(at,root,chord) in enumerate((
+        (98.39,40,(52,59,62,67)),
+        (99.54,35,(47,54,62,69)),
+        (100.48,33,(45,52,61,67)),
+    )):
+        section(at,1.72,chord,-31.8+1.21*i,.59,.53)
+        bass(at+.16,root,-27.1+1.06*i,1.65)
+        horn(at+.02,(55,59,61)[i],-32.1+1.18*i,1.27,.29)
+    # The five ink notes return in long bows. Each one takes a little
+    # more time, opening a space for the glass butterfly to cross.
+    section(101.38,2.64,(38,50,57,66,69),-28.1,.57,.97)
+    section(103.3,2.98,(43,50,59,64),-30.1,.82,1.28)
+    bass(101.63,38,-22.9,2.69)
+    bass(103.78,31,-26.7,2.01)
+    ritard = (101.6,101.95,102.49,103.28,104.31,105.79)
+    for i,key in enumerate(THEME):
+        at = ritard[i]
+        span = ritard[i+1]-at
+        level = (-23.7,-23.9,-22.8,-24.8,-27.7)[i]
+        strings(at-.16,span+.57,key+12,level-4.9,-.31,.23,.34,.43,5)
+        horn(at-.089,key-12,level-4.17,span+.34,.24)
+        wind(at-.031,key,level-6.03,span+.21)
+        piano(at+.062,key,level-.93,-.13,2.37,.67)
+    for i,note in enumerate((62,69,74,78,81,86)):
+        harp(101.66+i*.103,note,-29.5-.65*i,.41-.16*i,2.53)
+    wind(104.94,59,-32.1,1.29,flute=False)
+    strings(101.71,3.17,74,-32.5,.36,.16,1.08,1.37,3)
+
+
+def scatter():
+    # Each point contributes one quiet strand to a bowed chord. An
+    # overlapping set of 44 smaller chimes crosses it in two directions.
+    rows = ((67,71,74,78),(66,69,74,76),(67,71,74,76),(66,69,71,74),
+            (64,69,73,76),(66,69,74,78),(67,71,74,76))
+    for i in range(353):
+        u = i/353
+        at = 96+8.19*u
+        chord = rows[min(6,int((at-96)/1.21))]
+        key = chord[i%4]+12*(i%3==1)
+        t = time(uniform(.43,.97))
+        f = hz(key)*uniform(.994,1.006)
+        bow = np.sin(TAU*f*t)+.19*np.sin(TAU*2.003*f*t)
+        side = uniform(-.88,.88)
+        level = -56.5+5.61*math.sin(np.pi*u)+uniform(-2,1.34)
+        place(at,bow*fade(t,.28,.43),level,side,.064,.73)
+    for i in range(44):
+        u = i/43
+        at = 99.01+5.48*(.49*u+.51*u*u)
+        chord = rows[min(6,int((at-96)/1.21))]
+        f = hz(chord[(i//2)%4]+12)
+        t = time(.79)
+        x = resonance(t,[(f,1,.173),(f*1.003,.27,.143),
+                         (f*2.008,.24,.067),(f*3.08,.09,.023)])
+        side = math.sin(TAU*u*1.13-.89)*.78
+        level = -40.3+4.88*math.sin(np.pi*u)+uniform(-1.1,1.17)
+        place(at,x*fade(t,.011,.26),level,side,.09,.63)
 
 
 def atrium():
     # April's A–D–E–F♯ phrase returns, first in the glass and then in
     # the lower orchestra. No key or landing in this scene.
-    section(62.56,2.37,(43,50,59,66),-32.6,.76,.76)
-    section(64.21,2.33,(42,50,57,64),-32.2,.73,.81)
+    section(105.56,2.37,(43,50,59,66),-32.6,.76,.76)
+    section(107.21,2.33,(42,50,57,64),-32.2,.73,.81)
     for i,key in enumerate((69,74,76,78)):
-        at = 63.13+.7*i
+        at = 106.13+.7*i
         duration = 1.13 if i==3 else .83
         harp(at,key,-26.6+.29*i,-.17,2.58)
         wind(at+.014,key-12,-31,duration,flute=False)
@@ -423,7 +672,7 @@ def atrium():
         (33,(45,52,61,67),(64,69,73,76),66),
     )
     for i,(root,chord,notes,line) in enumerate(bars):
-        at = 66+i
+        at = 109+i
         section(at-.22,1.62,chord,-31.9+.87*i,.49,.65)
         bass(at+.018,root,-26+.72*i,1.54)
         horn(at-.085,line,-30.4+.82*i,1.34)
@@ -431,12 +680,12 @@ def atrium():
         strings(at-.18,1.61,line+12,-32.4+.95*i,-.25,.22,.48,.63,4)
         for k in range(4):
             harp(at+.03+k*.25,notes[k],-32+.58*i,.44-.31*k,1.78)
-    section(69.75,2.72,(38,50,57,66,69),-29.5,.57,.96)
-    bass(70.04,38,-23.7,2.02)
-    wind(69.98,74,-28.9,1.37)
-    piano(70,74,-23.8,-.16,2.97,.68)
+    section(112.75,2.72,(38,50,57,66,69),-29.5,.57,.96)
+    bass(113.04,38,-23.7,2.02)
+    wind(112.98,74,-28.9,1.37)
+    piano(113,74,-23.8,-.16,2.97,.68)
     for i,key in enumerate((81,78,76,74)):
-        harp(70.31+.48*i,key,-27.2-.72*i,.35-.19*i,2.19)
+        harp(113.31+.48*i,key,-27.2-.72*i,.35-.19*i,2.19)
 
 
 def illumination():
@@ -446,7 +695,7 @@ def illumination():
     for i,chord in enumerate(chords):
         for k in range(24):
             u = k/24
-            at = 66+i+u
+            at = 109+i+u
             side = (1-2*(i%2))*.87*math.sin((u-.5)*np.pi)
             key = chord[(k//4)%4]+(12 if k%4==3 else 0)
             f = hz(key)*uniform(.996,1.004)
@@ -458,15 +707,15 @@ def illumination():
             place(at,pulse,level,side,.11,.63)
             place(at+.079,pulse,level-12,-.76*side,.02,.49)
     for side in (-.67,.67):
-        o.air(64.74,7.71,-40.8,67,328,side,4.61,2.78,.45)
+        o.air(107.74,7.71,-40.8,67,328,side,4.61,2.78,.45)
 
 
 def newspaper():
     # A little bass figure in three under the financial page. Keep the
     # strings low and bring back the piano as the columns come into view.
-    section(71.79,2.04,(47,54,62),-33.1,.71,.76)
-    wind(72.07,62,-30.7,1.41,flute=False)
-    o.paper(73.18,.66,-34.9,.5,-.18,.19)
+    section(114.79,2.04,(47,54,62),-33.1,.71,.76)
+    wind(115.07,62,-30.7,1.41,flute=False)
+    o.paper(116.18,.66,-34.9,.5,-.18,.19)
     bars = (
         (35,(47,54,62,69),(66,64)),
         (31,(43,50,59,66),(62,59)),
@@ -474,7 +723,7 @@ def newspaper():
         (33,(45,52,61,67),(69,73)),
     )
     for i,(root,chord,notes) in enumerate(bars):
-        at = 73.04+1.74*i
+        at = 116.04+1.74*i
         section(at-.19,2.41,chord,-34+.42*i,.73,.77)
         bass(at,root,-29+.43*i,1.98)
         piano(at+.044,notes[0],-26.7,-.14,2.43)
@@ -492,7 +741,7 @@ def flight():
         (38,(50,57,64,66),(74,69,76)),
         (30,(42,57,62,69),(78,76,74)),
     )):
-        at = 80+1.6*i
+        at = 123+1.6*i
         section(at-.21,2.12,chord,-32.5+1.36*i,.55,.52)
         bass(at+.013,root,-26.8+i,1.83)
         for k,note in enumerate(phrase):
@@ -510,7 +759,7 @@ def flight():
         (31,(43,50,59,66),(71,69),(59,62,67,71)),
         (33,(45,52,61,67),(69,73),(57,61,64,69)),
     )):
-        at = 83.2+1.3*i
+        at = 126.2+1.3*i
         weight = (.34,.62,.94,1,.61)[i]
         note = THEME[i]
         section(at-.16,1.84,chord,-31.7+4.1*weight,.47,.51)
@@ -531,37 +780,37 @@ def flight():
             pizz(onset+.009,pitch-12,-34.3+3.8*weight,side*.67,.44)
     # The final falling E hangs in the air until the cover lands. Feel
     # the impact on the wood before the piano resolves to D.
-    section(89.44,1.63,(45,52,57,61),-32,.39,.55)
-    wind(89.53,64,-29.3,1.19,flute=False)
-    harp(89.71,69,-27.1,.15,1.77)
-    harp(90.17,64,-27.6,.1,1.45)
-    section(90.54,2.82,(38,50,57,66,69),-30.6,.52,1.16)
-    piano(90.86,62,-23.9,-.06,3.11,.6)
-    horn(90.75,57,-31.5,2.24,.19)
+    section(132.44,1.63,(45,52,57,61),-32,.39,.55)
+    wind(132.53,64,-29.3,1.19,flute=False)
+    harp(132.71,69,-27.1,.15,1.77)
+    harp(133.17,64,-27.6,.1,1.45)
+    section(133.54,2.82,(38,50,57,66,69),-30.6,.52,1.16)
+    piano(133.86,62,-23.9,-.06,3.11,.6)
+    horn(133.75,57,-31.5,2.24,.19)
     for i,n in enumerate((57,62,66,69,74)):
-        harp(90.9+.087*i,n,-29.5-.36*i,-.29+.113*i,2.44)
-    piano(91.248,74,-26.2,.16,2.94,.65)
-    wind(91.219,74,-32.9,1.54)
+        harp(133.9+.087*i,n,-29.5-.36*i,-.29+.113*i,2.44)
+    piano(134.248,74,-26.2,.16,2.94,.65)
+    wind(134.219,74,-32.9,1.54)
 
 
 def binding():
     # Each group crosses the page more closely. Short overlapping paper
     # contacts gradually replace the sound of the air moving past.
-    for i,(at,direction) in enumerate(((83.2,-1),(84.5,1),(85.8,-1),(87.1,1),(88.4,-1))):
+    for i,(at,direction) in enumerate(((126.2,-1),(127.5,1),(128.8,-1),(130.1,1),(131.4,-1))):
         a.pass_by(at+.57,1.14,direction,(-36,-34,-33,-32,-34)[i],.38)
         for k in range(2+i):
             dt = .34+.74*(k+uniform(.02,.68))/(2+i)
             o.paper(at+dt,.197,-42.9+i*.66,.18*direction,-.11,.09)
-    o.paper(89.38,.32,-33.4,.27,-.05,.25)
+    o.paper(132.38,.32,-33.4,.27,-.05,.25)
     # One hardback closes on the bookstand. The air escapes before the
     # low thump. The short brass latch resonance belongs to that one hit.
-    o.air(90.38,.38,-34,117,851,.07,.27,.089,.095)
+    o.air(133.38,.38,-34,117,851,.07,.27,.089,.095)
     t = time(.53)
     board = resonance(t,[(92,.64,.057),(163,.81,.052),(267,.56,.037),
                           (441,.44,.029),(734,.21,.022),(1646,.11,.038)])
     paper_edge = noise(t,248,2670)*np.exp(-t/.012)
     felt = .24*noise(t,101,467)*np.exp(-t/.042)
-    place(90.75,(board+.74*paper_edge+felt)*fade(t,.0012,.13),-23.6,.035,.28,.119)
+    place(133.75,(board+.74*paper_edge+felt)*fade(t,.0012,.13),-23.6,.035,.28,.119)
 
 
 def verify(path,previous):
@@ -574,8 +823,9 @@ def verify(path,previous):
     print(f"{path.name}  {len(y)/SR:.3f} s  {loudness} LUFS  {lra} LU LRA  {peak} dBTP")
     assert peak < -1
     assert np.max(np.abs(y[-SR//50:])) < amp(-80)
-    for start,end in ((-2,0),(0,9),(9,19),(19,27),(27,38),(38,52),
-                      (52,59),(59,63),(63,73),(73,80),(80,90),(90,92)):
+    for start,end in ((-2,0),(0,9),(9,19),(19,27),(27,38),(38,49),
+                      (49,60),(60,71),(71,85),(85,92),(92,96),(96,106),
+                      (106,116),(116,123),(123,133),(133,135)):
         x = y[(MAY+start)*SR:(MAY+end)*SR]
         floor = np.mean(x.reshape(-1,SR//10,2)**2,axis=1).min()
         mono = np.mean(x.mean(axis=1)**2)/np.mean(x**2)
@@ -592,9 +842,12 @@ def render():
     parts = ((401,paper),(402,duet),(403,aerial),(404,winter),
              (405,drawing),(406,constellation),(407,atrium),
              (408,newspaper),(409,flight),(410,folding),(411,turbines),
-             (412,keyboard),(413,snowfall),(414,compass),(415,illumination),(416,binding))
-    positions = (-2,1,9,16,20,25,28,31,34,38,44,48,53,56,58.5,62.5,64,69,72,74,80,86,89,91,93)
-    widths = (.92,.85,.91,.86,1.05,1.18,.87,.86,1.15,.91,.85,.94,1.17,1.22,1.1075,1.1075,
+             (412,keyboard),(413,snowfall),(414,compass),(415,illumination),(416,binding),
+             (417,dispatches),(418,wire),(419,tower),(420,boot),(421,proofs),(422,scatter))
+    positions = (-2,1,9,16,20,25,28,32,36,39,44,48,51,55,57,61,64,67,71,77,81,86,89,91.5,
+                 95.5,98,101.6,103.3,105.5,107,112,115,117,123,129,132,134,136)
+    widths = (.92,.85,.91,.86,1.05,1.18,.87,.86,1.02,.91,.84,.91,.89,1.03,.99,.87,.86,
+              1.15,.91,.85,.94,1.17,1.22,1.1075,1.1075,1.09,1.23,1.24,1.1075,
               1.04,1.21,1.07,.91,.95,1.17,1.09,.88,.97)
     x = a.perform(START,LENGTH,parts,positions,widths)
     raw = ["-f","f32le","-ar",str(SR),"-ac","2","-i","-"]
