@@ -1,4 +1,4 @@
-import {type C,ease,tint,type} from '../overture/paint.ts'
+import {type C,ease,tint,type,windowed} from '../overture/paint.ts'
 import {descriptions as earlier} from '../june/captions.ts'
 import {exposure,july} from './timing.ts'
 import {news,narration} from './copy.ts'
@@ -16,8 +16,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const x=.058*w,y=h*(small?.057:.1)
   c.save()
   if(!low)c.globalAlpha*=ease(.15,.78,t)
-  // Keep a constant backing through headline changes, even on cuts
-  // from a dark room to the sunlit hall.
+  // Keep the backing continuous through headline changes.
   if(small){
     // Hold the dark sky behind the last line as the bright city rises
     // into frame. Keep the same profile across all eleven headlines.
@@ -25,7 +24,10 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.fillStyle=tint(c,0,y,0,end,sky,sky+'ff',sky+'f9',sky+'ed',sky+'cd',sky+'6a',sky+'00')
     c.fillRect(0,0,w,end)
   }else{
-    c.save();c.scale(.657*w,Math.max(.98*h,size*18.7))
+    // Clear the leftmost shield as the camera pulls back. Keep this
+    // shape through the Kimi headline and widen it on the way outside.
+    const hall=low?Number(at===july.local||at===july.weights):windowed(t,42.13,44,54.34,56.81)
+    c.save();c.scale((.657-.13*hall)*w,Math.max(.98*h,size*18.7))
     const g=c.createRadialGradient(.155,.24,.146,.131,.248,.723)
     for(const [s,a] of [[0,'ff'],[.27,'fa'],[.55,'d4'],[.79,'64'],[1,'00']] as const)g.addColorStop(s,sky+a)
     c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()

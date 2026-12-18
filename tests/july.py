@@ -50,7 +50,7 @@ with sync_playwright() as pw:
         assert phrase in label,(t,label)
         expect(page.locator('#tilt')).to_be_hidden()
     # Include the impact, the rebound and the glass left on the floor.
-    for t in (498.52,511.95,525.94,529,529.38,530.2,535.8,540.87,553.5,561.79,569.17,574.8):
+    for t in (498.52,511.95,525.94,529,529.38,530.2,535.8,537.13,540.87,542.54,544.39,545.73,546.87,548.47,553.5,561.79,569.17,574.8):
         compare_seek(page,t,allow_blend_rounding=True)
     audit(page,'player')
     press('#info')

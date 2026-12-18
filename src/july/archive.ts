@@ -3,9 +3,10 @@ import {type C,type Point,ease,mix,oval,paint,pulse,sheet,spot,tint,windowed,TAU
 import {rand,sat} from '../stage/math.ts'
 import {dolly} from '../march/camera.ts'
 import {dust} from '../june/camera.ts'
-import {at,cubic,filament,flare,lens,mint,panorama,shot,stage} from './frame.ts'
-import {dimmer,recovered,records} from './timing.ts'
+import {amber,at,cubic,filament,flare,lens,mint,panorama,shot,stage} from './frame.ts'
+import {dimmer,logged,records} from './timing.ts'
 import {fracture,hole,impact} from './fracture.ts'
+import {lockAt} from './signals.ts'
 import type {JulyArt} from './art.ts'
 
 const cell:Point=[370,250],lock:Point=[731,230],alarm='#ff5942'
@@ -108,9 +109,9 @@ function breach(c:C,t:number){
   c.save();c.globalAlpha*=1-reset
   c.save();c.globalAlpha*=.76
   filament(c,trail,0,reach,alarm,1.25,175)
-  filament(c,trail,back,end,mint,.86,177)
+  filament(c,trail,back,end,amber,.86,177)
   c.restore()
-  const tone=back<1?mint:alarm
+  const tone=back<1?amber:alarm
   const approach=windowed(reach,.14,.22,.8,.93)
   if(approach>0){
     c.save();c.globalCompositeOperation='screen'
@@ -147,7 +148,7 @@ function divisions(){
     const r=55+5.14*k
     for(let i=0;i<1000;i++){
       const height=i%25===0?4.33:1.93+.99*rand(i+100*k)
-      s.fillStyle=i%10===0?'#fff2ac':k%4===0?'#c9fdf3':i%3===0?'#c8ebe2ba':'#68e7e9ca'
+      s.fillStyle=i%10===0?'#fff2ac':k%4===0?'#ffcca3':i%3===0?'#f1c2a7ba':'#d18a6bca'
       s.fillRect(-.451*Math.PI*r/1000,r,.902*Math.PI*r/1000,height)
       s.rotate(TAU/1000)
     }
@@ -155,8 +156,32 @@ function divisions(){
   dial=s.canvas
   return dial
 }
+// Opposed locking bars slide into a red lens in the centre of the
+// wheel. Their meeting point stays closed until the camera moves on.
+function interlock(c:C,t:number){
+  const light=ease(lockAt-.88,lockAt-.35,t),bolt=ease(lockAt-.59,lockAt,t)
+  if(!light)return
+  const latch=pulse(t,lockAt,.23)
+  c.save();c.globalAlpha*=light
+  spot(c,0,0,84,84,'#ff4d16cf','#ff270a57','#ff230000')
+  const rim=tint(c,-16,-24,9,24,'#8f4928','#ffe4ac','#9b5e3f','#482c22','#f4c376')
+  oval(c,0,0,25.6,25.6,rim,0,1.4,'#281519')
+  oval(c,0,0,22.2,22.2,'#521b15',0,.91,'#2d1615')
+  oval(c,0,0,20.3,20.3,tint(c,0,-21,4,21,'#ac1611','#f13918','#872220'),0,.92,'#ff9265')
+  spot(c,0,1,20,20,'#ffba48','#ff62167e','#ff3b0200')
+  paint(c,'M-15 -9Q-5 -23 11 -13Q-2 -16 -15 -9','#fff2a47f')
+  for(const side of [-1,1]){
+    c.save();c.scale(side,1)
+    c.translate((1-bolt)*21,0)
+    paint(c,'M0 -4H12Q15 -4 15 0Q15 4 12 4H0Z',rim,1.14,'#53201b')
+    paint(c,'M0 -2.85H12Q14 -2.85 14 0Q14 2.85 12 2.85H0Z','#fff1c3')
+    c.restore()
+  }
+  flare(c,0,0,21,amber,latch)
+  c.restore()
+}
 function timeline(c:C,t:number){
-  const u=recovered(t)/records
+  const u=logged(t)/records
   if(!u)return
   const start=-Math.PI*.5
   c.save();c.translate(...lock);c.scale(.928,1)
@@ -179,11 +204,12 @@ function timeline(c:C,t:number){
     paint(c,arc,null,.91,'#e2dc9e')
   }
   c.rotate(th)
-  spot(c,97,0,82,27,'#7fffe9d3','#52fff454','#31eac000')
+  spot(c,97,0,82,27,'#ffbd65d3','#ff915454','#ffc73100')
   paint(c,'M33 0H148',null,1.2,'#f2ffe0')
-  flare(c,140,0,14,mint)
+  flare(c,140,0,14,amber)
   c.restore()
-  flare(c,0,0,28+48*pulse(t,42.29,.62),mint,ease(41.06,42.45,t))
+  interlock(c,t)
+  flare(c,0,0,64,amber,pulse(t,42.36,.24))
   c.restore()
 }
 

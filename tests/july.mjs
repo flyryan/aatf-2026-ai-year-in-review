@@ -2,12 +2,15 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {length as previous} from '../src/june/timing.ts'
-import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,records,recovered,marks,exposure} from '../src/july/timing.ts'
+import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,records,logged,marks,exposure} from '../src/july/timing.ts'
 import {news,narration} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
 import {breachTip,strike} from '../src/july/archive.ts'
 import {impact,debris} from '../src/july/fracture.ts'
+import {centre,facet,radial,rim,routes,sealed,lockAt} from '../src/july/signals.ts'
+import {hallView} from '../src/july/armillary.ts'
+import {at} from '../src/july/frame.ts'
 import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
 import {crossingSeconds,distance} from '../src/march/route.ts'
 
@@ -127,18 +130,44 @@ test('The spark breaks the front glass. Shards fall, rebound and rest on the arc
   assert.deepEqual(debris(strike,0),start)
 })
 
-test('The vault reads 17,000 distinct marks in order and returns to the same point on a seek',()=>{
+test('The vault fills with 17,000 marks and the lock closes before the local review',()=>{
   assert.equal(records,17000)
-  assert.equal(recovered(july.trace),0)
+  assert.ok(july.trace<lockAt&&lockAt<july.local)
+  assert.equal(logged(july.trace),0)
   let last=0
   const frames=Array.from({length:421},(_,i)=>july.trace+i/60)
-  const counts=frames.map(recovered)
+  const counts=frames.map(logged)
   for(const n of counts){
     assert.ok(Number.isInteger(n)&&last<=n&&n<=records)
     last=n
   }
   assert.equal(last,records)
-  assert.deepEqual(frames.reverse().map(recovered),counts.reverse())
+  assert.deepEqual(frames.reverse().map(logged),counts.reverse())
+})
+
+test('Each light enters the hoop, follows the brass to one shield and leaves only after Kimi appears',()=>{
+  assert.equal(routes.length,8)
+  assert.equal(new Set(routes.map(r=>r.angle)).size,8)
+  assert.equal(new Set(routes.map(r=>r.input(0).join(','))).size,8)
+  for(const [i,r] of routes.entries()){
+    assert.ok(july.local<r.launch&&r.launch<r.join&&r.join<r.hinge&&r.hinge<r.hit)
+    assert.ok(r.hit<sealed&&sealed<july.weights&&r.send>july.weights+.38&&r.send+1.33<july.letter)
+    if(i)close(r.hit-routes[i-1].hit,beat)
+    same(r.input(1),[-rim,0])
+    same(r.track(0),r.input(1))
+    same(r.position(r.join),r.track(0))
+    same(r.track(1),r.lift(0))
+    same(r.position(r.hinge),r.track(1))
+    same(r.position(r.hit),radial(r.angle,facet))
+    same(r.position(r.hit),r.output(0))
+    for(let k=0;k<=30;k++)close(Math.hypot(...r.track(k/30)),rim)
+    for(const [w,h] of [[390,844],[768,1024],[960,540],[1200,900],[1600,600]]){
+      const view=hallView(w,h,r.hit)
+      const [x,y]=at(view,...r.position(r.hit).map((v,k)=>centre[k]+v))
+      const margin=21*w/view.width
+      assert.ok(x>margin&&x<w-margin&&y>margin&&y<h-margin,`${w}×${h} shield ${i} out of frame`)
+    }
+  }
 })
 
 test('The finale keeps either order of March moves but fits both into the same music',()=>{

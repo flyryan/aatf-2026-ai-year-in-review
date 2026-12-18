@@ -1,0 +1,18 @@
+{
+  "lockAt": 39.13,
+  "firstChimeBeat": 98,
+  "firstDownloadBeat": 111,
+  "flightSeconds": 1.14,
+  "rimSecondsPerOctant": 0.225,
+  "hingeSeconds": 0.18,
+  "shields": [
+    { "octants":  0.5, "note": 74 },
+    { "octants": -0.5, "note": 76 },
+    { "octants":  1.5, "note": 78 },
+    { "octants": -1.5, "note": 81 },
+    { "octants":  2.5, "note": 83 },
+    { "octants": -2.5, "note": 86 },
+    { "octants":  3.5, "note": 90 },
+    { "octants": -3.5, "note": 91 }
+  ]
+}

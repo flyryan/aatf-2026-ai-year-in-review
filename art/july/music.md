@@ -12,9 +12,9 @@ The [lead sheet](July.abc) gives the melody and chords for all 44 bars. The [orc
 | 0:14 | Five kicks sound two beats apart. The crowd cheers as the shot crosses the line at 19.42 seconds. |
 | 0:20 | Three currents of air follow the spirals above the stadium. A chime rings as the spark flares at 25.55 seconds. |
 | 0:28 | The melody falls to piano and low strings. The pane breaks at 31 seconds. Shards scatter across the marble before the spark strikes the vault at 33.46. |
-| 0:36 | The lock rattles. A sweep follows the investigation around the dial as the violins return. |
-| 0:43 | Eight glass panels rise around the globe. The opening melody returns an octave higher, with a French horn underneath. |
-| 0:50 | Air rushes out through the panels as paths of light reach the machines. |
+| 0:36 | The dial fills with log entries. The bars meet with a clunk at 39.13 seconds as the security team’s requests hit the filter. |
+| 0:43 | Eight pulses from the servers travel around the globe’s brass rim. Each shield opens on a glass note. The opening melody returns an octave higher, with a French horn underneath. |
+| 0:50 | Moonshot releases Kimi K3. Air rushes outward as light leaves each shield in turn. |
 | 0:56 | Paper rustles. Six rows of signatures fill the page. A long pencil stroke follows the underline. |
 | 1:04 | The chip hums along the original route, then the shortcut. A wave of chimes follows the lights across the rooftops. |
 | 1:11 | Two latches release. The marble rolls over the joints at 74.18 and 75.13 seconds and reaches the windmill at 76.46. A train crosses the viaduct under the last flight of planes. |
@@ -32,7 +32,9 @@ The recording uses the [VSCO 2 Community Edition](https://versilian-studios.com/
 
 The separate music and effects files in `working/july/mix` start at the first frame of July. `bridge.wav` holds the two seconds that overlap June. The mix leaves the earlier film unchanged through 8:16.70.
 
-The mix checks 33 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:38. July measures −17.8 LUFS and −2.5 dBTP.
+The browser and mixer read the same [shield positions and musical cues](armillary.json). Each note sounds when the pulse reaches the centre of its glass panel. The second sequence starts on beat 111, after the Kimi headline appears.
+
+The mix checks 41 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:38. July measures −17.7 LUFS and −2.5 dBTP.
 
 ## Carry the theme forward
 

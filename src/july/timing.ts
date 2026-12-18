@@ -36,13 +36,12 @@ export function replayTime(sequence:Move[],seconds:number){
   return seconds+extra*ease(sequence[1].at,finish-crossingSeconds,seconds)
 }
 
-// Every mark has a place on both the stone floor and the time axis.
-// First recover the earliest records, then progressively fill the gaps.
+// Count the logged events at the vault. Their analysis comes later.
 export const records=17000
 export function readback(t:number){
   return sat((t-36.31)/5.22)
 }
-export const recovered=(t:number)=>Math.floor(records*ease(0,1,readback(t)))
+export const logged=(t:number)=>Math.floor(records*ease(0,1,readback(t)))
 export function between(t:number,at:number,end:number){
   return mix(0,1,sat((t-at)/(end-at)))
 }

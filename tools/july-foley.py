@@ -4,6 +4,7 @@ Mix at the film sample rate, on a separate bus from the orchestra. Timing
 and placement use the same curves as the illustrated scenes in src/july.
 """
 
+import json
 import subprocess
 from functools import cache
 from pathlib import Path
@@ -12,9 +13,11 @@ import numpy as np
 from scipy import signal
 
 library = Path(__file__).resolve().parents[1] / "art/july/foley"
+armillary = json.loads((library.parent / "armillary.json").read_text())
 sr = 48000
 beat = 60 / 132
 tau = 2 * np.pi
+contacts = [(armillary["firstChimeBeat"] + i) * beat for i in range(len(armillary["shields"]))]
 
 
 def gain(db):
@@ -231,29 +234,34 @@ def vault(s):
     p = tau * np.cumsum(111 + 185 * rate) / sr
     x += 0.16 * np.sin(p) + 0.07 * np.sin(3 * p)
     s.add(36.31, x * (0.79 + 0.21 * np.sin(tau * 178 * u)), -26.4, 0.61 * np.sin(tau * u), 0.46, 0.42)
-    s.add(41.47, sample("catch", 0.76, 0.025, 0.325, (160, 3200)), -27.3, 0.17, 0.009, 0.18)
+    # The bars in the red lens close while the event log is still sweeping.
+    at = armillary["lockAt"]
+    s.add(at - 0.04, sample("catch", 0.78, 0.025, 0.44, (160, 3200)), -23.7, 0.3, 0.009, 0.18)
+    s.thump(at, 94, -24.2, 0.31, 0.21)
     s.ring(42.28, 88, -24.4, 0.22, 1.86)
     s.gust(42.72, -25.5, (0.17, -0.26), 0.5)
 
 
 def globe(s):
-    # Six incoming threads, eight panels lifting from the brass armillary.
-    for i in range(6):
-        at = 42.74 + 0.5 * beat * i
-        s.gust(at + 0.548, -32.2, (-0.56, 0.28), 0.86 + i * 0.05, (420, 4300))
-    for i, key in enumerate((74, 76, 78, 81, 83, 86, 88, 90)):
-        pan = 0.52 * np.sin((i + 0.5) * tau / 8)
-        at = (96 + 0.5 * i) * beat
-        s.add(at + 0.192, sample("switch", 1.15, 0, 0.135, (430, 3800)), -31, pan)
-        s.ring(at + 0.275, key, -26.7 - 0.25 * i, pan, 0.86)
-    # The globe keeps turning as light streams outward through the panels.
-    s.gleam(45.24, 4.5, -31.2, (0.43, -0.37), 74)
-    s.gust(49.9, -25.4, (-0.33, 0.39), 0.39)
-    for i in range(8):
-        at = (112 + 0.5 * i) * beat
-        pan = 0.66 * np.sin((i + 0.5) * tau / 8)
-        s.gust(at - 0.2, -27.6, (0, pan), 1 - 0.04 * i, (300, 5800))
-        s.gleam(at - 0.85, 1.52, -34.1, (0, pan), (78, 81, 83, 86)[i % 4], 0.29)
+    # Each pulse has one destination. Follow its actual time in the air
+    # and along the brass, then strike the glass on the written beat.
+    for i, panel in enumerate(armillary["shields"]):
+        octants = panel["octants"]
+        pan = -0.53 * np.cos(octants * tau / 8)
+        hinge = contacts[i] - armillary["hingeSeconds"]
+        join = hinge - abs(octants) * armillary["rimSecondsPerOctant"]
+        s.gust(join - 0.5 * armillary["flightSeconds"], -32, (-0.59, 0.05), 0.86 + 0.045 * i, (420, 4300))
+        s.ring(contacts[i], panel["note"], -26.1 - 0.15 * i, pan, 0.92)
+    # Resolve inwards, then wait for Kimi before the first outward pass.
+    sealed = contacts[-1] + 0.5 * armillary["rimSecondsPerOctant"]
+    s.gleam(contacts[0], sealed - contacts[0] + 1.5, -31.8, (-0.41, 0.38), 74)
+    s.gust(sealed + 0.58, -27.2, (0.44, 0.05), 0.57)
+    s.ring(sealed + 1.03, 86, -28.1, 0.08, 1.07)
+    for i, panel in enumerate(armillary["shields"]):
+        at = (armillary["firstDownloadBeat"] + 0.5 * i) * beat
+        pan = -0.66 * np.cos(panel["octants"] * tau / 8)
+        s.gust(at + 0.31, -27.6, (0, pan), 1 - 0.04 * i, (300, 5800))
+        s.gleam(at - 0.09, 1.52, -34.1, (0, pan), (78, 81, 83, 86)[i % 4], 0.29)
     s.gleam(52, 2.97, -30.4, (0.38, -0.1), 78, 0.14)
     s.ring(55.35, 88, -26.6, 0.15, 1.17, True)
 
@@ -430,8 +438,9 @@ def verify(music, fx):
         ("vault", 33.46, 0.63),
         ("dial", 36.35, 1.65),
         ("sweep", 38.8, 2.45),
-        ("panels", 43.96, 1.76),
-        ("signals", 50.1, 2.32),
+        ("interlock", armillary["lockAt"], 0.26),
+        *(("glass", at, 0.26) for at in contacts),
+        ("signals", armillary["firstDownloadBeat"] * beat, 2.32),
         ("letter", 56.1, 1.57),
         ("signatures", 57.8, 3.1),
         ("underline", 61.4, 1.2),
