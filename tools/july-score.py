@@ -7,6 +7,7 @@
 The opening train pulls out of June. The score stays on one clock even
 as the news gets closer together. Each section can be rehearsed alone.
 """
+from functools import partial
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import math
@@ -298,10 +299,11 @@ def air(at,duration,level,pan,lo,hi,attack,release):
           np.interp(t,(0,duration),pan),.25,.18)
 
 
-def railway():
-    u.ribbon(-1.29,69,-29.7,1.81,-.24)
-    for n,key in enumerate((66,69,74)):
-        electric(-1.094+.227*n,key,-32.5+n*1.17,-.41+.34*n,1.21)
+def railway(scored=True):
+    if scored:
+        u.ribbon(-1.29,69,-29.7,1.81,-.24)
+        for n,key in enumerate((66,69,74)):
+            electric(-1.094+.227*n,key,-32.5+n*1.17,-.41+.34*n,1.21)
     air(-.818,1.92,-33.8,(-.61,.48),191,3840,1.17,.72)
     u.signal(3*beat,True)
     # A steam whistle voiced in fifths above the wheels.
@@ -332,7 +334,7 @@ def railway():
                   -34.7+k*.45,.38-.18*k,.31,.18)
 
 
-def stands():
+def stands(scored=True):
     # A band-limited crowd of vowels, not sampled commentary.
     for i,side in enumerate((-.62,.67)):
         t=time(16.1)
@@ -346,14 +348,17 @@ def stands():
         place((33+2*k)*beat,x*fade(t,.003,.07),-27.12+.39*k,side,.24,.29)
     for i,key in enumerate((66,69,74)):
         at=(44+i)*beat
-        wind(at-.11,key,-29.8,.89,True)
+        if scored:
+            wind(at-.11,key,-29.8,.89,True)
         air(at-.31,2.87,-40+i,(-.35,.64),743,4394,.93,1.86)
+    if not scored:
+        return
     for i,key in enumerate((66,71,74,78,81,86)):
         at=24.35+.192*i
         harp(at,key,-31.1+i*.47,-.47+.17*i,1.71)
 
 
-def archive():
+def archive(scored=True):
     # At the edge of the test enclosure the score narrows to the centre.
     air(26,2.68,-30.4,(.62,0),134,1342,1.62,.93)
     for at,lo in ((28.35,56),(31.04,44),(33.58,39),(36.60,61),(42.39,80)):
@@ -372,12 +377,12 @@ def archive():
     for k,note in enumerate((62,66,69,74,76,78,81,86)):
         for step in (96,112):
             at=(step+k*.5)*beat
-            if at<54:
+            if scored and at<54:
                 harp(at,note,-31.7+.36*k,math.sin(tau*k/8)*.52,1.23)
     air(48.29,3.17,-34.8,(-.17,.66),608,5403,2.07,1.05)
 
 
-def dispatch():
+def dispatch(scored=True):
     for k,(at,span,dir) in enumerate(((54.68,2.69,1),(56.41,1.58,-1),(61.82,2.24,1))):
         o.paper(at,span,-34.1,dir*.47,-dir*.61,1.1)
     for i in range(6):
@@ -388,12 +393,18 @@ def dispatch():
         t=time(length)
         p=tau*np.cumsum(hz(42)*2**(2.36*smooth(t/length)))/sr
         soft=np.sin(p)+.31*np.sin(3*p+np.sin(2*p))
-        x=soft+.34*noise(t,337,2007)
+        x=soft+.34*noise(t,337,2007) if scored else noise(t,337,2007)
         place(t0,x*fade(t,.62*length,.35*length),-32.21,k*(t/length-.5),.088,.44)
     for n,key in enumerate((76,80,83,88)):
         at=(158+2*n)*beat
-        electric(at,key,-29.3+.57*n,.17,.917)
-        harp(at,key-12,-32,-.14,1.21)
+        if scored:
+            electric(at,key,-29.3+.57*n,.17,.917)
+            harp(at,key-12,-32,-.14,1.21)
+        else:
+            # A wooden catch turns the bridge on March's puzzle board.
+            t=time(.19)
+            knock=u.resonance(t,[(177,.77,.047),(321,.36,.038),(534,.15,.013)])
+            place(at,knock*fade(t,.001,.09),-31.2-.85*n,.19,.085,.11)
     for n in range(4):
         air(75.56+.624*n,1.73,-32.4-.8*n,(-.75,.69),240,2770,.67,.98)
 
@@ -402,8 +413,15 @@ music = (rhythm, engine_room, melody, investigation)
 effects = (railway, stands, archive, dispatch)
 
 
-def chapter(parts=music+effects):
-    return a.perform(START,DURATION,tuple((640+(music+effects).index(p),p) for p in parts),
+def chapter(parts=music+effects,*,scored=True):
+    """Render the selected parts, optionally omitting pitched accents from the effects."""
+    # Retain the original seed for every part when rendering the stems alone.
+    cues = tuple(
+        (640 + (music + effects).index(part),
+         partial(part, scored=scored) if part in effects else part)
+        for part in parts
+    )
+    return a.perform(START,DURATION,cues,
         (-2,0,7,14,20,25,28,32,36,43,46,51,56,58,63,67,71,75,80),
         (.94,1.02,1.09,.96,1.24,1.17,.73,.69,.84,1.07,1.19,1.14,.9,.84,1,1.12,.96,1.24,1.15))
 
