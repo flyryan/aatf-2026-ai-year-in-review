@@ -1,7 +1,8 @@
 import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
 import {watch} from './typingFace.ts'
-import {ceiling,drawRoom,framing} from './typingFrame.ts'
-import {command,enter,typedAt} from './timing.ts'
+import {boot,bootFrame,status} from './boot.ts'
+import {ceiling,drawRoom} from './typingFrame.ts'
+import {command,enter,typedAt,may} from './timing.ts'
 import {typeCommand} from './paws.ts'
 import {Postcard,type Scenery} from './weather.ts'
 
@@ -18,10 +19,9 @@ function set(a:WinterArt){
   return movie
 }
 
-// One composition, no camera track. On a phone the wall above the
-// original cel carries the caption. On a desktop it sits by the lamp.
-function room(c:C,w:number,h:number,image:HTMLImageElement){
-  const {k,left,bottom,top}=framing(w,h)
+// Pull back before the first typing frame, then hold the original shot.
+function room(c:C,w:number,h:number,image:HTMLImageElement,t:number){
+  const {k,left,bottom,top}=bootFrame(w,h,t)
   c.scale(k,k);c.translate(-left,-top)
   const y0=ceiling,y1=ceiling+image.height*1000/image.width
   c.fillStyle='#0f1b28';c.fillRect(left,top,w/k,h/k)
@@ -57,6 +57,8 @@ function display(c:C,clip:HTMLCanvasElement,t:number){
   // Both the picture and the input line follow the tilt of the CRT.
   c.transform(1,-.126,.045,1,274,141)
   c.drawImage(clip,-5,-5,253,175)
+  const loading=t+may.winter-may.boot
+  if(t<0)boot(c,clip,loading)
   c.fillStyle=tint(c,0,0,241,0,'#19223175','#15253500','#13273400','#07132000','#10203000','#0413255e')
   c.fillRect(-2,-6,256,178)
   c.fillStyle=tint(c,0,-5,0,32,'#09122492','#22314300')
@@ -65,6 +67,7 @@ function display(c:C,clip:HTMLCanvasElement,t:number){
     tint(c,17,12,34,71,'#fffce965','#fcf7de29','#eef4ff02'))
   c.fillStyle='#090d14';c.fillRect(-3,169,259,44)
   c.fillStyle='#e5e7cb86';c.fillRect(0,168.4,241,.64)
+  if(t<0)status(c,loading)
   const typed=typedAt(t)
   const input=command.slice(0,typed)
   const send=ease(enter,enter+.24,t)
@@ -72,7 +75,7 @@ function display(c:C,clip:HTMLCanvasElement,t:number){
   const start=121-.5*c.measureText(command).width
   c.fillStyle='#fff8e4';c.fillText(input,start,186.35)
   if(send<1){
-    c.globalAlpha*=(1-send)*(.43+.57*ease(1.56,1.89,t)+(.27-.27*ease(1.56,1.89,t))*Math.cos(t*7))
+    c.globalAlpha*=ease(-2.1,-1.64,t)*(1-send)*(.43+.57*ease(1.56,1.89,t)+(.27-.27*ease(1.56,1.89,t))*Math.cos(t*7))
     c.fillStyle='#ffd176';c.fillRect(start+c.measureText(input).width+1.5,171,1.9,16.3)
   }
   c.restore()
@@ -90,11 +93,11 @@ export function prepareWinter(a:WinterArt){
 }
 
 export function winter(c:C,w:number,h:number,age:number,low:boolean,a:WinterArt){
-  const t=low?(age<2?.075:age<4.5?4.08:10.05):age
+  const t=low?(age<0?-3.48:age<2?.075:age<4.5?4.08:10.05):age
   c.save()
-  room(c,w,h,a['typing-room'])
+  room(c,w,h,a['typing-room'],t)
   display(c,set(a).frame(t),t)
-  typeCommand(c,t,a['empty-keys'],a['typing-room'])
-  watch(c,t,a['typing-room'],a['empty-keys'],ease(4.5,7.76,t))
+  typeCommand(c,Math.max(t,0),a['empty-keys'],a['typing-room'])
+  watch(c,Math.max(t,0),a['typing-room'],a['empty-keys'],ease(4.5,7.76,t))
   c.restore()
 }
