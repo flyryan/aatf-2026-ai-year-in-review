@@ -356,6 +356,24 @@ def signal(at,proceed):
         electric(at,78,-26.2,side,1.91,.41)
 
 
+def joint(distance,span):
+    """Invert the integrated speed ramp from src/june/timing.ts.
+
+    Distance is measured in seconds of travel at cruising speed. The
+    locomotive eases up over 3.47 s, or eases down in reverse over 3.1 s.
+    """
+    if distance>=span/2:
+        return distance+span/2
+    lo,hi = 0.,1.
+    for _ in range(34):
+        u = .5*(lo+hi)
+        if span*u**3*(1-.5*u)<distance:
+            lo = u
+        else:
+            hi = u
+    return span*(lo+hi)*.5
+
+
 def induction():
     # Much shorter than the electric piano, a spun-up bank of slightly
     # detuned oscillators opens on the offbeats. The delay runs along
@@ -392,8 +410,8 @@ def induction():
 
 def rails():
     signal(3.60,True)
-    # Let pitch carry the acceleration. A second pulse tracking the
-    # wheels would drift in and out of time with the music.
+    # A small flywheel under tension. The pitch climbs, then its motion
+    # becomes the paired piston beat. Keep the centre free for the bass.
     t = time(mapped_duration(4.3,7.63))
     ramp = mapped_duration(4.3,3.47)
     u = smooth(t/ramp)
@@ -401,8 +419,25 @@ def rails():
     phase = TAU*np.cumsum(f)/SR
     hum = .76*np.sin(phase)+.47*np.sin(phase*2+.31)+.23*np.sin(phase*4+.87)
     air = noise(t,94,480)+.27*noise(t,563,2270)
-    steam = (.65*hum+.51*air)*(.68+.15*u)
+    wobble = .74+.23*np.cos(TAU*np.cumsum(4*u)/(SR*mapped_duration(4.3,1)))
+    steam = (.65*hum+.51*air)*wobble
     place(4.30,steam*fade(t,.35,2.03),-30.3,-.09+.39*u,.17,.24)
+    # These are physical wheel contacts, separate from the musical pulse.
+    # Each pair of wheelsets travels the same distance through the
+    # motion ramp, then crosses 4.4 joints per second at full speed.
+    o.tap(4.30,-32.6,-.19,.63)
+    for i in range(18):
+        for wheel in range(2):
+            dt = joint(.045+.25*i+.056*wheel,3.47)
+            u = smooth(dt/3.47)
+            t = time(.174)
+            r = uniform(.95,1.08)
+            flange = resonance(t*r,[(148,.73,.041),(286,.91,.033),
+                                     (781,.53,.019),(1542,.22,.023)])
+            flange += .31*noise(t,710,3320)*np.exp(-t/.009)
+            side = -.27+.44*u+.06*wheel
+            level = -32.3+1.7*u-wheel*3.72-4*max(0,dt-4.83)
+            place(4.30+dt,flange*fade(t,.0018,.049),level,side,.24,.1)
     crossing(9.49,2.63,-1,-35.7,.41)
 
 
@@ -525,6 +560,12 @@ def brake():
     tread = np.sin(phase)+.54*np.sin(2.012*phase)+.31*np.sin(4*phase)
     x = (.54*tread+noise(t,105,646)+.24*noise(t,672,1930))*np.sqrt(v)
     place(25.70,x*fade(t,.34,.47),-34.1,.09+.21*v,.21,.17)
+    for i in range(6):
+        dt = 3.1-joint(1.50-.25*i,3.10)
+        t = time(.219)
+        rim = resonance(t,[(156,.67,.048),(291,.93,.039),(799,.34,.021)])
+        grit = .23*noise(t,710,2920)*np.exp(-t/.011)
+        place(25.7+dt,(rim+grit)*fade(t,.0017,.091),-35-i*.84,.18,.13,.13)
     o.tap(28.80,-32.4,.16,1.09)
     for side in (-.26,.31):
         o.air(28.31,2.37,-41.4,621,4860,side,.49,1.81,.22)
