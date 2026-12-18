@@ -52,7 +52,7 @@ export const news:Story[]=[
    follow:[3.87,'In the lab, the chip','ran Codex-Spark.'],
    scene:'Skunky looks through a magnifying glass. A miniature city rises from the chip as the circuits light up.'},
   {at:june.signals,day:'Meta  ·  June 29, 2026',
-   lines:['Meta’s AI decoded','what people typed','from their brain','activity.'],
+   lines:['Meta’s AI used brain','signals to decode','what people typed.'],
    follow:[5.59,'Across nine volunteers,','the model averaged','61% word accuracy.'],
    scene:'Skunky types under a brain scanner. The screen shows an example sentence. Sixty-one of a hundred lights illustrate the average score.'}
 ]

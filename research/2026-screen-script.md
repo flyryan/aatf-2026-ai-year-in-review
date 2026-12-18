@@ -312,7 +312,7 @@ Cross the rainy window before the lamp lights Skunky’s desk. Follow the wiring
 
 **08:07–08:18** · 11 seconds
 
-> Meta’s AI decoded what people typed from their brain activity. Across nine volunteers, the model averaged 61% word accuracy.
+> Meta’s AI used brain signals to decode what people typed. Across nine volunteers, the model averaged 61% word accuracy.
 
 Carry light from the chip into a laboratory. Follow the signal from the scanner as Skunky types. Illuminate 61 of 100 lights on the display. *Sync twenty keystrokes to the fingers. Run a rising melody under the tally and give the last note room to ring.* [Jun 29 · Meta](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/)
 

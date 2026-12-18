@@ -59,10 +59,12 @@ export const arms={
   right:rig([814,395,117],[739,446,207],[652,424,312],
     {outside:[607,408],middle:[587,407],index:[574,419],thumb:[598,442]})
 }
-export function position(t:number,hand:Hand){
-  const left=hand==='left',arm=arms[hand]
-  const own=keysInUse.filter(k=>k.hand===hand)
-  const press=Math.max(...own.map(k=>weight(t,k)))
+export type Performance={
+  contacts:Key[]
+  path:(t:number,left:boolean)=>{dx:number,dy:number,playing:number}
+}
+
+function commandPath(t:number,left:boolean){
   const playing=windowed(t,.66,1.54,left?3.43:4.21,5.02)
   const dx=left?
     keys(t,[[0,0],[.88,0],[1.52,-55],[1.76,-53],[2.03,-42],[2.31,-28],[2.61,-25],
@@ -74,6 +76,14 @@ export function position(t:number,hand:Hand){
       [3.42,-10],[3.82,-19],[4.34,-17],[4.64,1],[4.9,0]]):
     keys(t,[[0,0],[.93,0],[1.29,-21],[1.6,4],[1.92,-5],[2.37,-10],[2.72,-7],[3.12,7],
       [3.26,-6],[3.68,6],[3.99,-21],[4.16,-1],[4.48,-13],[4.95,0]])
+  return {dx,dy,playing}
+}
+export const commandMotion:Performance={contacts:keysInUse,path:commandPath}
+export function position(t:number,hand:Hand,action=commandMotion){
+  const left=hand==='left',arm=arms[hand]
+  const own=action.contacts.filter(k=>k.hand===hand)
+  const press=Math.max(...own.map(k=>weight(t,k)))
+  const {dx,dy,playing}=action.path(t,left)
   const x=dx+Math.sin(3.17*t)*.61
   const y=dy+press*2.24+Math.sin(t*2.84+(left?0:1.3))*.69
   function finger(name:Finger){

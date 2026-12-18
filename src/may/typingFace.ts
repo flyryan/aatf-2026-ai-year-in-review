@@ -93,13 +93,14 @@ function smile(c:C,down:number){
   paint(c,'M637 306 Q660 303 674 280 M665 279 Q677 277 687 285',null,2.9,'#291819')
 }
 
-export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,cold:number){
+export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,cold:number,behind?:(c:C)=>void){
   const down=windowed(t,.812,1.19,4.4,4.86)
   const look=windowed(t,.826,1.06,4.28,4.61)
   const lift=keys(t,[[0,0],[4.3,0],[4.55,-.013],[4.88,.037],[5.37,.01],[6.7,.017],[8.32,.034],[10.8,.017]])
   const angle=-.103*down+lift+.006*Math.sin(2.94*t)
   c.save();c.clip(aboveScarf)
   c.drawImage(empty,0,0,1000,562.5)
+  behind?.(c)
   paint(c,'M710 356 L700 331 L842 285 L844 343Z','#28252b')
   c.translate(769+lift*72,336+1.34*Math.sin(t*2.6)+1.72*down)
   c.rotate(angle);c.translate(-769,-336)

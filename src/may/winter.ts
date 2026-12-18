@@ -7,7 +7,7 @@ import {typeCommand} from './paws.ts'
 import {Postcard,type Scenery} from './weather.ts'
 
 export type WinterArt=Scenery&{'typing-room':HTMLImageElement,'empty-keys':HTMLImageElement}
-const glass=new Path2D('M277 145 Q277 132 291 129 C353 117 446 112 501 117 Q511 118 512 137 Q525 220 520 286 C519 296 518 299 504 303 Q410 327 299 330 Q288 330 287 315 Q276 245 277 145 Z')
+export const glass=new Path2D('M277 145 Q277 132 291 129 C353 117 446 112 501 117 Q511 118 512 137 Q525 220 520 286 C519 296 518 299 504 303 Q410 327 299 330 Q288 330 287 315 Q276 245 277 145 Z')
 const cache=new WeakMap<HTMLImageElement,Postcard>()
 function set(a:WinterArt){
   const image=a['typing-room']
@@ -20,8 +20,8 @@ function set(a:WinterArt){
 }
 
 // Pull back before the first typing frame, then hold the original shot.
-function room(c:C,w:number,h:number,image:HTMLImageElement,t:number){
-  const {k,left,bottom,top}=bootFrame(w,h,t)
+export function room(c:C,w:number,h:number,image:HTMLImageElement,t:number,view=bootFrame(w,h,t)){
+  const {k,left,bottom,top}=view
   c.scale(k,k);c.translate(-left,-top)
   const y0=ceiling,y1=ceiling+image.height*1000/image.width
   c.fillStyle='#0f1b28';c.fillRect(left,top,w/k,h/k)

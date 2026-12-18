@@ -1,5 +1,5 @@
 import {type C,type Point,ease,mix,oval,paint,sheet,spot,tint} from '../overture/paint.ts'
-import {position,keysInUse,weight,type Pose,type Finger} from './keyboard.ts'
+import {position,commandMotion,weight,type Pose,type Finger,type Key} from './keyboard.ts'
 import {drawRoom} from './typingFrame.ts'
 
 const ink='#110e12'
@@ -23,10 +23,10 @@ function drawBoard(c:C,image:HTMLImageElement){
   c.drawImage(insert,328,334,405,230)
 }
 
-function keys(c:C,t:number,image:HTMLImageElement){
+function keys(c:C,t:number,image:HTMLImageElement,contacts:Key[]){
   c.save()
   drawBoard(c,image)
-  for(const key of keysInUse){
+  for(const key of contacts){
     const f=weight(t,key)
     if(f<.005)continue
     const space=key.width===115
@@ -209,9 +209,9 @@ function sleeve(room:HTMLImageElement){
   return layer
 }
 
-export function typeCommand(c:C,t:number,image:HTMLImageElement,room:HTMLImageElement){
-  const left=position(t,'left'),right=position(t,'right')
-  keys(c,t,image)
+export function typeCommand(c:C,t:number,image:HTMLImageElement,room:HTMLImageElement,action=commandMotion){
+  const left=position(t,'left',action),right=position(t,'right',action)
+  keys(c,t,image,action.contacts)
   c.save();c.clip(rearLimit)
   shadow(c,right)
   rear(c,right)

@@ -80,7 +80,7 @@ function panel(c:C,p:Pane,t:number,highlight:number){
   c.restore()
 }
 
-export function shield(c:C,t:number,flare:HTMLImageElement){
+export function shield(c:C,t:number,flare:CanvasImageSource){
   if(t<events.latch(0)-.57)return
   const shine=ease(87.72,89.24,t)
   for(const p of patches)panel(c,p,t,shine)
