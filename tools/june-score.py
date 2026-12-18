@@ -22,7 +22,7 @@ ROOT = HERE.parent
 PREVIOUS = ROOT / "working/may/score.wav"
 WAV = ROOT / "working/june/score.wav"
 AAC = ROOT / "public/june/score.m4a"
-JUNE, START, LENGTH = 374, -2, 90
+JUNE, START, LENGTH = 374, -2, 92
 END = JUNE + LENGTH
 
 spec = spec_from_file_location("may", HERE / "may-score.py")
@@ -651,6 +651,30 @@ def machine():
     o.tap(75.96,-33.1,.14,.68)
 
 
+
+def pane():
+    # The microphone passes the glass before the ear picks up a note.
+    # Air from the room and rain outside share a quiet half-second.
+    for side in (-.7,.7):
+        t = time(5.78)
+        splatter = noise(t,238,1028)+.7*noise(t,1040,2960)+.33*noise(t,2820,5940)
+        gust = .91+.19*o.drift(t,2.1)+.081*o.drift(t,13)
+        place(79.06,splatter*gust*fade(t,1.12,2.68),-35.2,side,.088,0)
+    for _ in range(94):
+        at = uniform(79.34,83.21)
+        t = time(.083)
+        bead = noise(t,uniform(390,850),uniform(1810,4430))*np.exp(-t/uniform(.004,.012))
+        place(at,bead*fade(t,.0015,.033),uniform(-49.9,-42.4),uniform(-.82,.82),.101,0)
+    # The worker, recording light and headline are now out of frame.
+    # D and A hang under the view of the city. F sharp answers on the lamp.
+    strings(80.38,3.47,50,-34.2,-.25,.13,.91,1.48,3)
+    piano(80.52,57,-30.8,-.18,3.02,.31)
+    wind(80.97,64,-33.9,1.63,flute=False)
+    strings(81.16,2.71,57,-34.7,.18,.14,.84,1.15,3)
+    piano(81.66,66,-30.3,.12,2.36,.32)
+    harp(82.21,62,-31.7,.21,1.91)
+
+
 def lamp():
     # A physical switch on the next desk. The cabinet and loose shade
     # move together, then the brighter upper modes settle on their own.
@@ -658,27 +682,27 @@ def lamp():
     body = resonance(t,[(166,.58,.047),(364,.71,.039),(694,.46,.022),
                         (1328,.26,.017),(2193,.19,.021)])
     spring = .45*noise(t,680,4920)*np.exp(-t/.006)
-    place(80.60,(body+spring)*fade(t,.0011,.086),-26.1,.21,.19,.09)
-    o.tap(80.65,-31.6,.18,.54)
+    place(81.34,(body+spring)*fade(t,.0011,.086),-26.1,.21,.19,.09)
+    o.tap(81.39,-31.6,.18,.54)
 
 
 def silicon():
-    # Let the lamp open the picture before any pitch returns. One
+    # Answer the lamp's piano notes with the station melody. One
     # sustained strand at first. The first conducting trace is a pulse.
-    section(80.71,2.37,(47,54,62),-34.5,.98,.67)
-    ribbon(80.81,66,-34.7,2.12,-.21)
-    harp(81.25,59,-29.6,-.08,1.94)
-    piano(81.82,66,-27.9,.12,1.86)
-    chime(82.25,-26.9,-.12,hz(74),.41,1.18)
-    carriage(82.25,84.50,31,(43,50,59,66),.89)
+    section(82.71,2.37,(47,54,62),-34.5,.98,.67)
+    ribbon(82.81,66,-34.7,2.12,-.21)
+    harp(83.25,59,-29.6,-.08,1.94)
+    piano(83.82,66,-27.9,.12,1.86)
+    chime(84.25,-26.9,-.12,hz(74),.41,1.18)
+    carriage(84.25,86.50,31,(43,50,59,66),.89)
     for i,key in enumerate((62,64,66,69)):
-        at = 82.25+.5625*i
+        at = 84.25+.5625*i
         electric(at,key,-27.3+.39*i,.16,1.28,.79)
         wind(at-.018,key,-32.5+.47*i,.71,False)
         harp(at+.26,key+12,-32.1+.48*i,-.29+.14*i,1.59)
     # The traces fan out. Each pass carries the rhythm to a new octave.
-    for i,(at,root,chord) in enumerate(((84.50,38,(50,57,64,66)),
-                                        (86.00,35,(47,54,62,69)))):
+    for i,(at,root,chord) in enumerate(((86.50,38,(50,57,64,66)),
+                                        (88.00,35,(47,54,62,69)))):
         section(at-.23,2.13,chord,-31.1+1.05*i,.58,.63)
         bass(at,root,-25.1+.57*i,1.79)
         tessellate(at+.024,at+1.50,chord,-34.7+.69*i,(-1)**i)
@@ -688,19 +712,19 @@ def silicon():
             piano(on,n,-26.6+.36*i-k*.31,-.12,1.67)
             strings(on-.15,1.04,n,-32+.64*i,-.24,.12,.37,.46,4)
             axle(on+.249,root+(7,12,7)[k],-29.8+.61*i,.26)
-    section(87.23,1.52,(45,52,61,67),-31.3,.47,.66)
-    bass(87.5,33,-26.4,1.14)
-    horn(87.31,57,-30.3,1.14)
+    section(89.23,1.52,(45,52,61,67),-31.3,.47,.66)
+    bass(89.5,33,-26.4,1.14)
+    horn(89.31,57,-30.3,1.14)
     # The five station pitches return at the chip. The last note lands
     # on the lit city, leaving D and A ringing for the start of July.
     for i,(dt,key) in enumerate(zip((0,.207,.394,.582,.75),CALL)):
-        harp(87.50+dt,key,-27.4+.41*i,.31-.13*i,2.03)
-        electric(87.50+dt,key-12,-29.5-.34*i,.12,1.44,.52)
-    section(88.07,2.44,(38,50,57,64,66),-29.9,.46,.87)
-    piano(88.25,62,-24.6,-.12,2.41,.58)
-    wind(88.25,74,-30.4,1.91)
-    horn(88.08,57,-30.1,2.09)
-    ribbon(88.16,69,-33.8,2.11,-.26)
+        harp(89.50+dt,key,-27.4+.41*i,.31-.13*i,2.03)
+        electric(89.50+dt,key-12,-29.5-.34*i,.12,1.44,.52)
+    section(90.07,2.44,(38,50,57,64,66),-29.9,.46,.87)
+    piano(90.25,62,-24.6,-.12,2.41,.58)
+    wind(90.25,74,-30.4,1.91)
+    horn(90.08,57,-30.1,2.09)
+    ribbon(90.16,69,-33.8,2.11,-.26)
 
 
 def chapter():
@@ -730,11 +754,12 @@ def chapter():
                      (.92,.93,.91,.94,.93))
     x[(65-START)*SR:(83-START)*SR] += room
 
-    # The switch and score for the following desk have their own bus.
-    chip = a.perform(79,LENGTH,((516,lamp),(517,silicon)),(79,81,84,87,89,90),
-                     (.91,.88,1.05,1.19,1.04,.96))
-    chip[:round(1.6*SR)] = 0
-    x[(79-START)*SR:] += chip
+    # Keep the worker's room dry. The city and the desk take over as
+    # the camera travels past the window, in the same acoustic space.
+    chip = a.perform(78,LENGTH,((518,pane),(516,lamp),(517,silicon)),
+                     (78,80,81,83,86,89,91,92),(.94,1.09,.91,.88,1.05,1.19,1.04,.96))
+    chip[:SR] = 0
+    x[(78-START)*SR:] += chip
     return x
 
 
@@ -751,7 +776,7 @@ def verify(path,previous):
         assert -19.2<loudness<-16.8 and peak < -1.0
     assert np.max(np.abs(audio[-SR//50:])) < amp(-80)
     for start,end in ((-2,0),(0,11),(11,24),(24,35),(35,48),
-                      (48,58),(58,68),(68,76),(76,80),(80,89)):
+                      (48,58),(58,68),(68,76),(76,80),(80,82),(82,91)):
         x = audio[(JUNE+start)*SR:(JUNE+end)*SR]
         floor = np.mean(x.reshape(-1,SR//10,2)**2,axis=1).min()
         mono = np.mean(x.mean(axis=1)**2)/np.mean(x**2)

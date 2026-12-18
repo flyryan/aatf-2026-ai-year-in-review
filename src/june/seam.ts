@@ -182,6 +182,8 @@ export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   const closer=ease(68.2,75.67,t)-.28*ease(76,79.2,t)
   const k=1-.264*closer
   const f=wide(w,h,451-81*closer,392+57*closer,1560*k,1073*k,.693,.522)
+  // Track right past the stationary machine as the window enters.
+  if(!low)f.left+=.27*f.width*ease(78.82,80.58,t)
   c.save();lens(c,f)
   surround(c,a.floor,f,-1041,-565,3185,1365,'#131e25','#202328')
   c.fillStyle='#11202d41';c.fillRect(f.left-1,f.top-2,f.width+3,f.width*h/w+3)
@@ -195,7 +197,7 @@ export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   // recording indicator comes on.
   c.fillStyle='rgba(21,36,46,'+(.12+.10*rec)+')';c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)
   c.restore()
-  const active=windowed(t,cues.tally-.022,cues.tally+.06,78.85,79.18)
+  const active=windowed(t,cues.tally-.022,cues.tally+.06,78.53,78.89)
   if(active>0){
     c.save();c.globalAlpha=active
     const small=w/h<1.12,m=Math.min(w,h)

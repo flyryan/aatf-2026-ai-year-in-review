@@ -92,10 +92,10 @@
       ],
       "film": {
         "order": 7,
-        "seconds": 12,
+        "seconds": 14,
         "line": "Indian factories asked garment workers to film their hands for robot training. Workers at six factories got no extra pay for the footage.",
         "move": "Follow the gold thread under the needle. Show the cloth feeding forward through a camera viewfinder and credit The Guardian.",
-        "sound": "Leave only the room, the motor, the needle and the recorder. The last stitch stops before the shot ends."
+        "sound": "Leave only the room, the motor, the needle and the recorder. The room falls quiet after the last stitch. Rain against the window carries us outside."
       }
     },
     {
@@ -115,8 +115,8 @@
         "order": 8,
         "seconds": 10,
         "line": "IBM packed nearly 100 billion transistors onto a test chip the size of a fingernail.",
-        "move": "Hold on the quiet sewing room. After the date changes, Skunky’s lamp lights up. Follow the wiring through the magnifying glass as a miniature city rises from the chip.",
-        "sound": "Let the lamp click on before the music returns. The five notes from the station pick up as the circuits light."
+        "move": "Pass the rain on the window and look across the city from the opening. Let the lamp light Skunky’s desk before the IBM headline appears. Follow the wiring through the magnifying glass as a miniature city rises from the chip.",
+        "sound": "A low piano note under the rain resolves as the lamp comes on. The five notes from the station pick up as the circuits light."
       }
     },
     {
@@ -165,7 +165,7 @@
   "summary": "Three days later, Anthropic suspended both models worldwide. Sony disclosed two wins over an Olympic medalist. Doctors at Boston Children’s Hospital used AI to revisit unsolved cases.",
   "caption": "Anthropic released Fable 5 and Mythos 5 on June 9. Three days later, US export controls prompted the company to suspend both worldwide.",
   "spot": "m49",
-  "seconds": 90,
+  "seconds": 92,
   "direction": "Keep the train and scoreboard in the same station. Distinguish the April matches from Sony’s June report and the First Proof results from the June 16 preprint.",
   "feature": "m49",
   "film": {

@@ -13,6 +13,7 @@ import {rallyAt} from '../src/june/board.ts'
 import {reading} from '../src/june/clock.ts'
 import {yields,drops,liquid,lensCenter} from '../src/june/lab.ts'
 import {sewingAt} from '../src/june/seam.ts'
+import {windowAt} from '../src/june/window.ts'
 import {pins} from '../src/june/package.ts'
 
 const read=p=>readFileSync(p,'utf8')
@@ -24,9 +25,9 @@ test('June starts at 6:14 and its eight stories match the timed script and sourc
   const film=[m,...m.beats].filter(b=>b.film).sort((a,b)=>a.film.order-b.film.order)
   const ids=['m49','ace','m50','s29','s30','rare-case','b7','w44']
   assert.equal(mayLength,june.start)
-  assert.equal(length,464)
+  assert.equal(length,466)
   assert.deepEqual(film.map(s=>s.refs[0]),ids)
-  assert.equal(m.seconds,90)
+  assert.equal(m.seconds,92)
   let seconds=0
   for(const [i,s] of film.entries()){
     assert.equal(starts[i],seconds)
@@ -170,6 +171,21 @@ test('All 24 stitches advance the fabric with the needle clear of the cloth',()=
   close(sewingAt(release).run,24);close(sewingAt(release).turn,24)
   close(sewingAt(release+.43).foot,1)
   assert.ok(sewingAt(79).x<sewingAt(76.25).x)
+})
+
+test('Both sides of the window pass in one direction and the lamp comes on after the factory exits',()=>{
+  let previous=windowAt(78).left
+  for(let i=0;i<=300;i++){
+    const {left,right,light}=windowAt(78+i/60)
+    assert.ok(left<=previous)
+    assert.ok(right-left>1.5)
+    if(light>0)assert.ok(left<0&&right<.5)
+    previous=left
+  }
+  const centre=windowAt(80.38)
+  assert.ok(centre.left<0&&centre.right>1)
+  close(centre.light,0)
+  close(windowAt(june.silicon+.56).light,1)
 })
 
 test('Each of the 98 traveling lights starts on a physical terminal of the chip',async()=>{

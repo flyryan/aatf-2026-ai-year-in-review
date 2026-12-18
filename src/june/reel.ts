@@ -8,6 +8,7 @@ import {bezel} from './framing.ts'
 import {afterglow,watch} from './clock.ts'
 import {laboratory,lensCenter} from './lab.ts'
 import {chart} from './gene.ts'
+import {crossing} from './window.ts'
 import {factory} from './seam.ts'
 import {chip,prepareChip} from './silicon.ts'
 import {caption} from './captions.ts'
@@ -21,8 +22,7 @@ export const joins=[
   [34.62,june.proof,35.48],
   [47.14,june.lab,48.79],
   [57.12,june.case,58.66],
-  [67.18,june.seam,68.26],
-  [79.29,june.silicon,80.35]
+  [67.18,june.seam,68.26]
 ] as const
 
 // Collect light at the surface of the second cylinder. A widening
@@ -77,10 +77,12 @@ export class June{
     if(t<0||(!low&&t===0)){this.previous.frameAt(time,low);return}
     this.previous.leaveInstrument(low)
     const {width:w,height:h}=this.canvas,c=this.c
-    const i=joins.findLastIndex(([,at,out])=>t>=(low?at:out))+1
+    const i=t>=june.silicon?5:joins.findLastIndex(([,at,out])=>t>=(low?at:out))+1
     const join=joins[i]
     c.save()
-    this.draw(c,w,h,t,low,i)
+    if(!low&&i===4){
+      crossing(c,w,h,t,this.a.character.skyline,()=>this.draw(c,w,h,t,false,4),()=>this.draw(c,w,h,t,false,5))
+    }else this.draw(c,w,h,t,low,i)
     if(!low&&join&&t>join[0]){
       const [from,at,to]=join,u=ease(from,to,t)
       if(this.composite?.canvas.width!==w||this.composite.canvas.height!==h)this.composite=sheet(w,h)

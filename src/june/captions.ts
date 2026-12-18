@@ -18,10 +18,11 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const size=small?Math.min(.0575*w,.033*h):Math.min(w*.0292,h*.052)
   const area=w*(small?.884:.366)
   const appear=at===0?.89:at===june.silicon?.47:.04
-  const out=next===june.silicon?.88:.49
+  const out=next===june.silicon?3.06:.49
   const opacity=low?1:ease(at+appear,at+appear+.44,t)*(1-ease(next-out,next-out+.41,t))
   c.save()
-  if(!low)c.globalAlpha*=ease(.53,1.19,t)
+  // The window has no caption. Let the whole skyline come into view.
+  if(!low)c.globalAlpha*=ease(.53,1.19,t)*(1-ease(79.06,79.79,t)+ease(81.88,82.62,t))
   if(small){
     const end=y+size*9.67
     c.fillStyle=tint(c,0,0,0,end,ink,ink+'fc',ink+'f0',ink+'db',ink+'81',ink+'00')

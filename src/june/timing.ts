@@ -2,7 +2,7 @@ import {may} from '../may/timing.ts'
 import {ease} from '../overture/paint.ts'
 
 export const june={
-  start:may.start+may.end,launch:0,ace:11,stop:24,proof:35,lab:48,case:58,seam:68,silicon:80,end:90
+  start:may.start+may.end,launch:0,ace:11,stop:24,proof:35,lab:48,case:58,seam:68,silicon:82,end:92
 } as const
 export const length=june.start+june.end
 export const starts=[june.launch,june.ace,june.stop,june.proof,june.lab,june.case,june.seam,june.silicon]
@@ -10,7 +10,7 @@ export const cues={
   bell:2.1,green:3.6,leave:4.3,flips:[11.75,17.82],hits:[13.80,14.62],returns:[14.20,15.03],
   red:25.54,brake:25.7,halt:28.8,calendar:39.8,hands:43.24,checks:[45.03,45.34,45.65],
   liquid:[[50.42,51.9],[53.49,55.4]],missing:60.44,confirmed:64.30,
-  pedal:69.8,period:.25,release:75.8,tally:73.06,thread:77.3,lamp:80.6,trace:82.25,spread:84.5,lit:87.5,resolve:88.25
+  pedal:69.8,period:.25,release:75.8,tally:73.06,thread:77.3,lamp:81.34,trace:84.25,spread:86.5,lit:89.5,resolve:90.25
 } as const
 
 // Integrate the ease-in speed rather than accelerating in steps.

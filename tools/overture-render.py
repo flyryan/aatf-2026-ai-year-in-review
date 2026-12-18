@@ -3,7 +3,8 @@ Run from the project root after npm run opening and tools/overture-score.py.
 For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
-Use --june for the first 464 seconds or --june --chapter for 90 seconds.
+Use --june for the first 466 seconds or --june --chapter for 92 seconds.
+Use --june --window for the factory, rain and return to the desk at 60 fps.
 Use --may for the first 374 seconds or --may --chapter for 136 seconds.
 Use --may --hall for the butterfly, the racks and the newspaper at 60 fps.
 Use --may --lamp for the 60 fps move from the plant to Google I/O.
@@ -29,6 +30,7 @@ args.add_argument("--january",action="store_true")
 args.add_argument("--february",action="store_true")
 args.add_argument("--june",action="store_true")
 args.add_argument("--may",action="store_true")
+args.add_argument("--window",action="store_true")
 args.add_argument("--hall",action="store_true")
 args.add_argument("--lamp",action="store_true")
 args.add_argument("--typing",action="store_true")
@@ -55,6 +57,8 @@ if opts.june and (opts.may or opts.april or opts.march or opts.february or opts.
     args.error("Choose one cut at a time.")
 if opts.may and (opts.april or opts.march or opts.february or opts.january or opts.flight):
     args.error('Choose one cut at a time.')
+if opts.window and (not opts.june or opts.chapter):
+    args.error('Use --june --window for the sewing room transition.')
 if opts.hall and (not opts.may or opts.chapter or opts.lamp or opts.typing):
     args.error("Use --may --hall to review the server and funding shots.")
 if opts.lamp and (not opts.may or opts.chapter or opts.typing):
@@ -73,12 +77,17 @@ january=not (opts.june or opts.may or opts.april or opts.march or opts.february)
 edition="June" if opts.june else "May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
 base="AATF-2026-"+edition
 offset=(374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
-duration=(464 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
+duration=(466 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
 fps=30
 extra=[]
-if opts.hall:
+if opts.window:
+    stem=base+"-Window"+("-Portrait" if opts.portrait else "")
+    offset,duration,fps=441,25,60
+    w,h=(720,1280) if opts.portrait else (1280,720)
+    extra=["-t",str(duration),"-force_key_frames","1,6.06,8.8,12,13.38,14.34,15.47,17.25,23.25","-af","afade=t=in:d=0.09"]
+elif opts.hall:
     stem=base+"-Hall"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=343,18,60
     w,h=(720,1280) if opts.portrait else (1280,720)
@@ -119,7 +128,7 @@ elif opts.flight:
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
 elif opts.june or opts.may or opts.april or opts.march or opts.february:
-    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,385,398,409,422,432,442,454) if offset<t<offset+duration]
+    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,385,398,409,422,432,442,456) if offset<t<offset+duration]
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]
