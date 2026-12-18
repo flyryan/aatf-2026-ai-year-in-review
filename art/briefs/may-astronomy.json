@@ -1,0 +1,10 @@
+{
+  "prompt": "Create a clean wide BACKGROUND PLATE in exactly the same 2D animation art direction as the supplied keyframe(s). Rich ink, subtle grain, restrained brushwork with depth and crisp edges. Render a full painting with NO text, type, UI, graphic overlays, labels, diagrams, characters, insects or numbers. No vignette. Fill every edge. Repaint the celestial map of reference 1 without the actual stars in it. The low corner of the sheet, brass compass and work desk as in reference at the bottom, 17% of the frame. Everything from top down to 78 percent is empty midnight-blue space with a faint haze of fine muted ink blue pigment and a very soft distant amber light. Keep the blue map mostly blank, aged ivory paper underneath it just visible. No rings, no floating light, no markings above the horizon, no type of any kind, no letters. The compass, map and desk are in the extreme lower right. The camera is at a low angle so most of the scene is dark space above the desk.",
+  "refs": [
+    "masters/may-atlas.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2304
+}

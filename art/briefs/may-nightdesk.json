@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a clean wide BACKGROUND PLATE in exactly the same 2D animation art direction as the supplied keyframe(s). Rich ink, subtle grain, restrained brushwork with depth and crisp edges. Render a full painting with NO text, type, UI, graphic overlays, labels, diagrams, characters, insects or numbers. No vignette. Fill every edge. Extra-wide panorama of this exact same detailed dark walnut paneled newsroom at night, under rain, cinematic inky blue shadows. Tall windows with distant city lights in the background, a single lit brass articulated desk lamp left of center at 32% from left, casting a warm pool of light on the desk. The main desk must be long enough to cover the full width extending offscreen to left and right, a beautiful rectangle filling the bottom 38 percent of the painting. Viewed straight ahead. Rear edge of the desk perfectly horizontal all the way across at 62% image height. We will pan horizontally along this desk. Golden wood grain in perspective. Completely clear continuous tabletop from left to right. No machine, paper, model or bell jar.",
+  "refs": [
+    "masters/may-wire.png",
+    "masters/may-range.png",
+    "masters/may-study.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 3000
+}

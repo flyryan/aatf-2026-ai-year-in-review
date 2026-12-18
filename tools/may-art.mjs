@@ -3,9 +3,10 @@ import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {matte} from './character-matte.mjs'
-const studies=['paper','ledger','fold','colossus','winter','typing','keys','compass','hinge','return','funding','workflows']
-const sets=['study','workbench','portrait-bench','memphis','hall','print','empty-keys','typing-room']
-const parts=['grasp','board','cheek']
+const studies=['paper','ledger','fold','colossus','winter','typing','keys','compass','hinge','return','funding','workflows',
+  'wire','range','parallel','atlas','editions']
+const sets=['study','workbench','portrait-bench','memphis','hall','print','empty-keys','typing-room','nightdesk','astronomy']
+const parts=['grasp','board','cheek','teleprinter','bell']
 const inserts=['typing-seat']
 // Retain the original receipts without shipping superseded artwork.
 const retired=['account','nib','viewer','joy','monitor','smile']
@@ -30,7 +31,19 @@ for(const slug of [...studies,...inserts,...sets,...parts,...retired]){
     if(!alpha)throw Error('Expected a transparent cel for '+id)
     const {data,info}=await pipeline.raw().toBuffer({resolveWithObject:true})
     if(info.channels!==4)throw Error('Check alpha on '+id)
-    matte(data,width,height)
+    // Preserve the very light window reflections and the transparency
+    // *inside* the glass. Only the exterior needs the silhouette pass.
+    if(slug==='bell'){
+      const outside=Buffer.from(data)
+      matte(outside,width,height)
+      for(let i=0;i<height;i++) {
+        let left=width,right=-1
+        const alpha=j=>4*(i*width+j)+3
+        for(let j=0;j<width;j++)if(outside[alpha(j)]>64){left=j;break}
+        for(let j=width-1;j>=0;j--)if(outside[alpha(j)]>64){right=j;break}
+        for(let j=0;j<width;j++)if(j<left||j>right)data[alpha(j)]=outside[alpha(j)]
+      }
+    }else matte(data,width,height)
     pipeline=sharp(data,{raw:{width,height,channels:4}})
   }
   // Register the wall above the lamp and the stool below the desk to

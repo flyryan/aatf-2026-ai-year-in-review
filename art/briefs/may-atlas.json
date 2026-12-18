@@ -1,0 +1,12 @@
+{
+  "prompt": "Paint a single cinematic 16:9 key visual, a showcase mockup for the very same hand-inked animated AATF Year in Review feature as the references. Rich painterly cel art, restrained soft gouache light, fine confident dark contours, subtle brushgrain, warmly worn brass details, midnight navy, muted robin's egg blue, amber illumination and deep shadows. Bold silhouettes. Specific old-fashioned technology made by hand. No vector UI panels, photorealism or 3D render, no borders. Stage the illustrated action in the RIGHT 62 percent. Fade left into midnight blue, left dateline in small gold bold monospaced type, left headline in large warm ivory Gotham bold with only the key figure in gold. No logos. The point grid at the end of a proof breaks through into an astonishing immense golden star atlas floating above the shadowed ink-blue desk. Hundreds of tiny illuminated points arranged along deep concentric tilted elliptical orbits, etched brass instrument quality, fine glowing ink-blue paper and lines. Exactly nine prominent luminous gold constellations among them marked by distinguished rings of starlight, shivering coronas and tiny paper flags with a handwritten problem number, distributed around the map. Floating over a dark midnight blue drafting chart scored with faint mathematical markings, field of stars like the mind of a mathematician. Delicate warm glow on the paper edge. No characters or people. Left dateline 'May 21, 2026' and headline 'DeepMind’s AI solved nine open Erdős problems.'",
+  "refs": [
+    "masters/may-return.png",
+    "masters/january-proof.png",
+    "masters/may-hinge.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2176
+}

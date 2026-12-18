@@ -1,0 +1,11 @@
+{
+  "prompt": "Paint a single cinematic 16:9 key visual, a showcase mockup for the very same hand-inked animated AATF Year in Review feature as the references. Rich painterly cel art, restrained soft gouache light, fine confident dark contours, subtle brushgrain, warmly worn brass details, midnight navy, muted robin's egg blue, amber illumination and deep shadows. Bold silhouettes. Specific old-fashioned technology made by hand. No vector UI panels, photorealism or 3D render, no borders. Stage the illustrated action in the RIGHT 62 percent. Fade left into midnight blue, left dateline in small gold bold monospaced type, left headline in large warm ivory Gotham bold with only the key figure in gold. No logos. Revise the composition of the first drawing, retaining the same happy skunk watching the action and the stream of paper planes. Replace the book and machine with TWO separate beautiful books on ONE wooden reading stand. They are distinct objects with a gap between: on the left a completed CLOSED distinguished midnight teal old leather volume, gold title \"Zig\", simple elegant gold ornamentation. On the right a SEPARATE OPEN wine red leather volume, creamy pages, both visible pages have computer code in the same language, headed \"Rust\". A stream of small golden paper planes pours from the top of the old Zig volume, circles around the room and unfolds into new crisp pages landing in the new volume, a different color. Exactly TWO volumes. Below both one brass plate inscribed \"Bun\" on the single reading stand. Neither lettering nor artwork should be split over a binding. The same Skunky smiling, paws resting on desk on the right, in red bandanna, no teeth, gazing at books. Header 'May 28, 2026', headline 'Jarred Sumner and his agents ported Bun to Rust in 11 days.'",
+  "refs": [
+    "masters/may-workflows.png",
+    "masters/may-compass.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2176
+}

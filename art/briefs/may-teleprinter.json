@@ -1,0 +1,10 @@
+{
+  "prompt": "Make a single isolated high-resolution fully painted object cel on a real transparent background with alpha. Only the main prop from my first reference, inked and painted in EXACTLY the same sumptuous 2D hand-drawn animation style, colors and angle, meticulous outline and depth, well-lit with amber light from above left and blue reflected shadows from right. Center it, comfortably filling the frame with at least 4% completely transparent margin on all sides. No graphics or lettering, no cast shadow, no icons, no watermark. The subject is exclusively the beautiful antique dark petrol-blue news teletype machine, the small readout wheels and brass trim and the ruby red glass beacon on top. The beacon is off, made of dark red translucent glass. The machine is seen at the original 3/4 angle. Keep the wide creamy off-white paper fully draped over the top roller and down to its brass lip as in the reference, paper must have no print, make it the widest area on the machine so we can add type ourselves. NO characters, NO words, NO writing on the paper, no strips or tape coming from machine, no table, no lamp, no loose paper.",
+  "refs": [
+    "masters/may-wire.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1296
+}

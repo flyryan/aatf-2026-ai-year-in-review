@@ -1,0 +1,11 @@
+{
+  "prompt": "Paint a single cinematic 16:9 key visual, a showcase mockup for the very same hand-inked animated AATF Year in Review feature as the references. Rich painterly cel art, restrained soft gouache light, fine confident dark contours, subtle brushgrain, warmly worn brass details, midnight navy, muted robin's egg blue, amber illumination and deep shadows. Bold silhouettes. Specific old-fashioned technology made by hand. No vector UI panels, photorealism or 3D render, no borders. Stage the illustrated action in the RIGHT 62 percent. Fade left into midnight blue, left dateline in small gold bold monospaced type, left headline in large warm ivory Gotham bold with only the key figure in gold. No logos. Dramatic extreme close view of the exact same blue CRT monitor on the wooden desk as the first image, in the dark. Black curved glass with blooming rich jewel-like gold and teal light. It is displaying a glorious, legible miniature pixel art illustration of a night sky of dozens of small gold and cyan trails, each a different agent, sweeping from different parts of a starfield together and assembling a beautiful 16-bit windmill on a seaside cliff, bottom of the screen already complete. Small luminous terminal font at lower left of the curved CRT reads '93 agents'. Keep all graphics within the monitor, no characters, no people. Widescreen caption left 'Google I/O  ·  May 19, 2026' and headline 'Google used 93 agents to build an operating system.'",
+  "refs": [
+    "masters/may-typing.png",
+    "masters/january-flight.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2176
+}

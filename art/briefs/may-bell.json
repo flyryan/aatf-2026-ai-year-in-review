@@ -1,0 +1,10 @@
+{
+  "prompt": "Make a single isolated high-resolution fully painted object cel on a real transparent background with alpha. Only the main prop from my first reference, inked and painted in EXACTLY the same sumptuous 2D hand-drawn animation style, colors and angle, meticulous outline and depth, well-lit with amber light from above left and blue reflected shadows from right. Center it, comfortably filling the frame with at least 4% completely transparent margin on all sides. No graphics or lettering, no cast shadow, no icons, no watermark. Just the wonderful tiny scale model power station under a closed crystal glass display dome with its brass knob and oval polished walnut base. It has two concrete hyperboloidal cooling towers, miniature teal generator houses with window panels, no smoke or plumes. No glasswing or lighting effects. The panes of the houses are dark, the power is switched off, no little lights or lamps around the base. Preserve a polished empty wide brass band across the bottom between the mahogany foot and the hills where I will add the 10 bulbs on my end. The two windows reflected on the front of the bell jar should be subtle, its empty glass should be see-through and show the alpha channel behind, no strip of wooden room. No butterfly, no bugs, no furniture, no sparks, no background, no text. Camera angled slightly down as indicated.",
+  "refs": [
+    "masters/may-range.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1450
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Paint a single cinematic 16:9 key visual, a showcase mockup for the very same hand-inked animated AATF Year in Review feature as the references. Rich painterly cel art, restrained soft gouache light, fine confident dark contours, subtle brushgrain, warmly worn brass details, midnight navy, muted robin's egg blue, amber illumination and deep shadows. Bold silhouettes. Specific old-fashioned technology made by hand. No vector UI panels, photorealism or 3D render, no borders. Stage the illustrated action in the RIGHT 62 percent. Fade left into midnight blue, left dateline in small gold bold monospaced type, left headline in large warm ivory Gotham bold with only the key figure in gold. No logos. We are inside Skunky's newsroom on a rainy night. Close on the desk. A beautiful antique dark blue teletype newswire machine with brass trim and a crimson glass beacon on top is printing a wide warm ivory news dispatch from its upper platen, like a Western Union telegram. Big bold dark red text 'ZERO-DAY' under the small name 'Google Threat Intelligence' on the paper. A curl of perforated ticker tape spills across the table in the foreground. A second ivory news sheet stamped with a sunrise and 'DAYBREAK' in blue slides out beside it. In the soft distance, through the newsroom window, lights in the city. Tall wooden furniture and brass lamp cast dramatic light. No people, no mascot. Caption on left: 'May 11, 2026' and 'Google found a zero-day exploit it believes criminals built with AI.'",
+  "refs": [
+    "masters/april-press.png",
+    "masters/may-compass.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2176
+}

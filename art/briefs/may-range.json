@@ -1,0 +1,12 @@
+{
+  "prompt": "Paint a single cinematic 16:9 key visual, a showcase mockup for the very same hand-inked animated AATF Year in Review feature as the references. Rich painterly cel art, restrained soft gouache light, fine confident dark contours, subtle brushgrain, warmly worn brass details, midnight navy, muted robin's egg blue, amber illumination and deep shadows. Bold silhouettes. Specific old-fashioned technology made by hand. No vector UI panels, photorealism or 3D render, no borders. Stage the illustrated action in the RIGHT 62 percent. Fade left into midnight blue, left dateline in small gold bold monospaced type, left headline in large warm ivory Gotham bold with only the key figure in gold. No logos. On the dark polished walnut tabletop of this same newsroom a beautiful little SIMULATION under a clear Victorian glass bell jar, with subtle tall curved reflections. A miniature model power station with two distinctive curved concrete hyperboloid steam cooling towers, one a bit taller, a neat instrument house, tiny trees, brass pipes, little dark teal buildings and amber windows on a low oval dark walnut plinth with brass trim and a neat row of ten tiny round brass indicator light sockets. A perfect tactile miniature world. No fire. One little luminous glasswing butterfly with golden points on its wings as in reference one hovers in front of the bell jar. The room is quiet, in shadow, a velvet night blue wooden paneled wall and tall windows to the right, distant city lights. Primary impression is wonder at this beautiful miniature power plant. No people. Left dateline 'UK lab test  ·  May 13, 2026'. Headline 'Mythos passed a power plant simulation it failed in April.'",
+  "refs": [
+    "masters/april-glasswing.png",
+    "masters/may-fold.png",
+    "masters/may-workflows.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2176
+}
