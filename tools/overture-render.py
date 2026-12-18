@@ -86,7 +86,7 @@ if opts.window:
     stem=base+"-Window"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=463,35,60
     w,h=(720,1280) if opts.portrait else (1280,720)
-    extra=["-t",str(duration),"-force_key_frames","1,6.06,8.8,12,13.38,14.34,15.47,17.25,23.25,24,26,30.31,32.9","-af","afade=t=in:d=0.09"]
+    extra=["-t",str(duration),"-force_key_frames","1,6.06,8.8,12,13.38,14.34,15.47,17.25,23.25,24,26.60,27.59,28.58,29.75,30.72,33","-af","afade=t=in:d=0.09"]
 elif opts.hall:
     stem=base+"-Hall"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=343,18,60
@@ -128,7 +128,7 @@ elif opts.flight:
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
 elif opts.june or opts.may or opts.april or opts.march or opts.february:
-    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,383,393,398.96,404,414,425,434,443,453,457.72,464,478,487) if offset<t<offset+duration]
+    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,383,393,398.96,404,414,425,434,443,453,458.56,464,478,487,489.60,490.59,491.58,492.75,493.72,496) if offset<t<offset+duration]
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]
