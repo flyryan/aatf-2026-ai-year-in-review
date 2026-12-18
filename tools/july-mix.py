@@ -13,6 +13,7 @@ import numpy as np
 from scipy import ndimage
 
 orchestra = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("july-orchestra.py"))))
+foley = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("july-foley.py"))))
 parts, s = orchestra.parts, orchestra.s
 sr, beat = s.sr, s.beat
 folder = s.ROOT / "working/july/mix"
@@ -66,6 +67,10 @@ def effects(cache=False):
             [-1.6, -1.6, -4.2, -4.5, 0, 0, -2.3, -3, -1.0, 0],
         )
     )[:, None]
+    fx = foley.soundtrack(fx)
+    # The same train reappears in the distance, running right to left.
+    train = s.u.Locomotive(fx[2 * sr :], 0, 0)
+    train.play(76.95, "rolling", 1.41, 2.83, -28.1, (0.38, -0.42), 0.5, 0.86, 0.95, (92, 2350))
     return fx
 
 
@@ -97,6 +102,7 @@ if __name__ == "__main__":
     folder.mkdir(parents=True, exist_ok=True)
     music = orchestra.performance()
     fx = effects(args.cache_effects)
+    foley.verify(music[2 * sr :], fx[2 * sr :])
     mix = master(music, fx)
     for name, data in [("Music", music), ("Foley", fx), ("July", mix)]:
         parts.save(folder / (name + ".wav"), data[2 * sr :])

@@ -1,0 +1,454 @@
+"""Picture-synchronous July effects. Times are local to the 80 s chapter.
+
+Mix at the film sample rate, on a separate bus from the orchestra. Timing
+and placement use the same curves as the illustrated scenes in src/july.
+"""
+
+import subprocess
+from functools import cache
+from pathlib import Path
+
+import numpy as np
+from scipy import signal
+
+library = Path(__file__).resolve().parents[1] / "art/july/foley"
+sr = 48000
+beat = 60 / 132
+tau = 2 * np.pi
+
+
+def gain(db):
+    return 10 ** (db / 20)
+
+
+def seconds(duration):
+    return np.arange(round(sr * duration)) / sr
+
+
+def ease(u):
+    v = np.clip(u, 0, 1)
+    return v * v * (3 - 2 * v)
+
+
+def filter_band(x, lo, hi):
+    return signal.sosfilt(signal.butter(2, (lo, hi), "bandpass", fs=sr, output="sos"), x)
+
+
+@cache
+def read(name):
+    raw = subprocess.check_output(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-i",
+            str(library / (name + ".flac")),
+            "-ac",
+            "1",
+            "-ar",
+            str(sr),
+            "-f",
+            "f32le",
+            "-",
+        ]
+    )
+    return np.frombuffer(raw, "<f4").astype(float)
+
+
+def sample(name, speed=1, start=0, end=None, band=None):
+    x = read(name)[round(start * sr) : None if end is None else round(end * sr)]
+    if speed < 0:
+        x = x[::-1]
+    if abs(speed) != 1:
+        x = signal.resample_poly(x, 100, round(abs(speed) * 100))
+    if band:
+        x = filter_band(x, *band)
+    return x
+
+
+def level(x):
+    """Loudest 50 ms. Short taps also have an independent peak ceiling."""
+    width = sr // 20
+    sums = np.cumsum(np.r_[0, x * x])
+    return np.sqrt(max(sums[width:] - sums[:-width]) / width)
+
+
+class Track:
+    def __init__(self, bus, seed):
+        self.bus = bus
+        self.rng = np.random.default_rng(seed)
+
+    def add(self, at, x, db, pan=0, attack=0.004, release=0.05, room=0.19):
+        t = np.arange(len(x)) / sr
+        x = x * ease(t / attack) * ease((t[-1] - t) / release)
+        # A close microphone and a few quieter reflections from the room.
+        # All delays remain on the same side of zero for a clean mono fold.
+        x *= min(gain(db) / level(x), 0.49 / np.max(abs(x)))
+        pos = np.interp(t, [0, t[-1]], pan) if isinstance(pan, tuple) else pan
+        for ch, sign in enumerate((-1, 1)):
+            direct = x * np.sqrt(1 + sign * pos)
+            self.send(at, direct, ch)
+            if room:
+                self.send(at + 0.023 + ch * 0.008, room * x, ch)
+                self.send(at + 0.062 - ch * 0.013, 0.58 * room * x, ch)
+                self.send(at + 0.113 + ch * 0.015, 0.31 * room * direct, ch)
+
+    def send(self, at, x, ch):
+        i = round((at + 2) * sr)
+        n = min(len(x), len(self.bus) - i)
+        self.bus[i : i + n, ch] += x[:n]
+
+    def air(self, t, lo, hi):
+        return filter_band(self.rng.normal(size=len(t)), lo, hi)
+
+    def gust(self, at, db, pan, rate=1, band=(70, 6200)):
+        # The middle of the pass, not the start of the clip, is the visual cue.
+        self.add(at - 0.381 / rate, sample("air", rate, band=band), db, pan, 0.04, 0.09)
+
+    def ring(self, at, key, db, pan, stretch=1, reverse=False):
+        # Pitch the real chime's strongest partial (2,236 Hz) to a note in
+        # this bar. Reversed tails lead up to the point where paths meet.
+        rate = 440 * 2 ** ((key - 69) / 12) / 2236
+        x = sample("chime", rate, 0, min(1, stretch * rate))
+        if reverse:
+            self.add(at - len(x) / sr, x[::-1], db, pan, 0.16, 0.048, 0.25)
+        else:
+            self.add(at - 0.016 / rate, x, db, pan, 0.004, 0.115, 0.26)
+
+    def gleam(self, at, duration, db, pan, key, shift=0):
+        # Bowed-glass sound made of airy partials. Detune individual bands
+        # slightly as the light moves, without retriggering a note.
+        t = seconds(duration)
+        u = t / duration
+        freq = 440 * 2 ** ((key - 69 + shift * ease(u)) / 12)
+        tone = 0
+        for i, weight in enumerate((1, 0.49, 0.32)):
+            air = self.air(t, 7, 41 + 22 * i)
+            phase = tau * np.cumsum(freq * (1 + i + 0.006 * np.sin(11 * t + i))) / sr
+            tone += weight * air * np.sin(phase)
+        self.add(at, tone * np.sin(u * np.pi) ** 1.2, db, pan, 0.03, 0.07, 0.32)
+
+    def thump(self, at, frequency, db, pan, tail=0.105):
+        t = seconds(5 * tail)
+        p = tau * (frequency * t + 1.6 * (1 - np.exp(-t / 0.016)))
+        x = np.sin(p) + 0.54 * np.sin(2.03 * p) + 0.32 * np.sin(3.94 * p) * np.exp(-t / 0.035)
+        self.add(at, x * np.exp(-t / tail), db, pan, 0.002, 0.08)
+
+
+def match(s):
+    # The signal changes, then six split flaps seat in each scoreboard row.
+    s.add(3 * beat - 0.023, sample("switch", 0.82), -24, 0.27)
+    for i in range(3):
+        at = (18 + 4 * i) * beat
+        for j in range(6):
+            rate = 0.76 + s.rng.uniform(-0.1, 0.23)
+            x = sample("switch", rate, end=0.117)
+            s.add(at + 0.113 + 0.011 * j - 0.025 / rate, x, -33 + 0.55 * j, 0.12 + j * 0.063, room=0.085)
+        s.add(at + 0.187, sample("catch", 1.38, 0, 0.185), -26.1, 0.35, room=0.12)
+    s.gust(13.99, -24, (0.58, -0.25), 0.53)
+    # The cheer builds while the ball is still in play. Its crest is at
+    # 4.10 s in the full stadium take, 780 ms after the fifth contact.
+    line = (41 * beat) + 0.78
+    cheer = sample("stands", band=(95, 6700))
+    s.add(line - (4.1 - 0.84), cheer, -24.2, (-0.22, 0.19), 0.62, 2.41, 0.29)
+    places = (-0.15, -0.13, 0.18, 0.06, 0.35, 0.42)
+    for i, k in enumerate((33, 35, 37, 39, 41)):
+        at = k * beat
+        a, b = places[i : i + 2]
+        # Five different kicks. Keep the quiet 24 ms before each impact.
+        s.add(
+            at - 0.024, sample("kick" + str(i + 1)), (-18, -18, -16.8, -18, -16.1)[i], a, 0.006, 0.11, 0.27
+        )
+        s.thump(at, (116, 127, 102, 121, 94)[i], -23 if i != 4 else -20, a, 0.066)
+        s.gust(at + 0.052, -26 if i not in (2, 4) else -23.5, (a - 0.1, b + 0.09), 1.69 if i != 2 else 1.1)
+        if i in (2, 4):
+            s.gust(at + 0.37, -28.8, (a, b), 0.84, (240, 3400))
+
+    # Reproduce the three spiral heads in final.ts. Each one rushes past
+    # the listener as it crosses the front of the orbit. Let the field
+    # recording and the chimes merge at the same point as the light.
+    for i, key in enumerate((86, 88, 93)):
+        dt = i * beat
+        t = seconds(5.15 + 0.114 * i - dt)
+        u = ease(t / t[-1])
+        angle = i * tau / 3 + 1.26 * tau * u + 0.61 * (t + dt - 2)
+        width = np.sin(np.pi * u)
+        near = 0.5 + 0.5 * np.cos(angle)
+        pan = 0.68 * np.sin(angle) * width
+        wind = s.air(t, 150 + 35 * i, 840 + 115 * i)
+        dust = s.air(t, 2200, 7300)
+        texture = (wind + 0.135 * dust * u) * (0.23 + 0.77 * near**3) * (0.25 + 0.75 * width)
+        s.add(20 + dt, texture, -28.6, pan, 0.49, 0.48, 0.24)
+        s.gust(20.42 + dt, -25.6, (-0.42, 0.41), 0.74 + i * 0.11)
+        s.gleam(20 + dt, t[-1] + 1 / sr, -30.4, pan, (74, 81, 86)[i])
+        for j, peak in enumerate(signal.find_peaks(near * width, height=0.52, distance=sr)[0]):
+            s.gust(
+                20 + dt + t[peak],
+                -25.4,
+                (float(pan[peak]) - 0.32, float(pan[peak]) + 0.32),
+                0.79 + 0.18 * j,
+            )
+            s.ring(20 + dt + t[peak] + 0.42, (86, 88, 93)[i], -32, 0.26 - 0.2 * i, 0.81, True)
+        s.ring(25.18 + 0.12 * i, key, -29.7, 0.44 - 0.34 * i, 1.45, True)
+    s.gust(25.23, -25.1, (-0.4, 0.32), 0.59)
+    s.ring(25.394, 100, -29.8, -0.26, 0.7, True)
+    s.ring(25.54, 88, -22.1, 0.09, 2.31)
+    s.ring(25.585, 93, -26.4, 0.38, 1.7)
+    s.ring(25.684, 100, -30.1, -0.3)
+    s.thump(25.54, 73.42, -24, 0.11, 0.166)
+
+
+def vault(s):
+    # The last warm speck cools into the enclosure. A live wire breaks
+    # the pane at exactly 31 s and skates away across the stone floor.
+    s.gust(28.045, -27.8, (0.31, -0.11), 0.45, (70, 920))
+    s.add(29.755, sample("spark", -0.79, band=(110, 2700)), -35, 0.22, 0.29, 0.055)
+    s.gleam(29.45, 1.64, -28, 0.18, 64)
+    s.gust(30.915, -24.4, (0.12, 0.29), 0.81)
+    s.add(30.983, sample("pane", band=(100, 9900)), -17.5, 0.22, 0.002, 0.14, 0.264)
+    s.add(30.995, sample("shards", 0.81, 0, 0.231, (140, 8100)), -21.2, 0.21, 0.002, 0.085)
+    s.thump(31, 82, -21, 0.22, 0.105)
+    # Brittle fragments land before the last pieces have finished turning.
+    s.add(31.28, sample("shards", 0.96, 0.32, 1.38, (500, 11300)), -23.7, (0.29, -0.22), 0.024, 0.18, 0.28)
+    s.add(31.466, sample("shards", 1.26, 0.244, 0.92, (580, 9500)), -27.1, (-0.25, 0.54))
+    s.gust(31.68, -28.5, (0.16, -0.35), 0.63)
+    s.add(31.57, sample("spark", 1.74, band=(680, 6100)), -34, (-0.36, 0.31), 0.16, 0.15)
+    s.gleam(31.26, 2.49, -27, (-0.37, 0.44), 66, 1)
+    s.gust(33.26, -25.4, (-0.32, 0.61), 0.74)
+    # The wheel remains closed. The strike sets the steel ringing and
+    # three short warning waves travel out from the centre of the lock.
+    s.add(33.45, sample("bolts", 0.86, end=1.345, band=(65, 5700)), -22.1, 0.38, 0.007, 0.75, 0.23)
+    s.gleam(33.45, 2.7, -31.3, 0.37, 54)
+    for i in range(3):
+        s.thump(33.46 + i * 0.105, 75 + 22 * i, -23.1 - i * 2, 0.41, 0.15)
+    s.gust(36.88, -26.1, (0.6, -0.39), 0.55, (150, 4800))
+    s.add(36.07, sample("dial", 0.86, band=(320, 5400)), -24.7, 0.3, 0.029, 0.24)
+    # Sweep the log bands once around the dial, matching its smoothstep.
+    t = seconds(5.22)
+    u = ease(t / 5.22)
+    rate = 4 * t / 5.22 * (1 - t / 5.22)
+    x = s.air(t, 168, 1690) * (0.34 + 0.66 * rate)
+    p = tau * np.cumsum(111 + 185 * rate) / sr
+    x += 0.16 * np.sin(p) + 0.07 * np.sin(3 * p)
+    s.add(36.31, x * (0.79 + 0.21 * np.sin(tau * 178 * u)), -26.4, 0.61 * np.sin(tau * u), 0.46, 0.42)
+    s.add(41.47, sample("catch", 0.76, 0.025, 0.325, (160, 3200)), -27.3, 0.17, 0.009, 0.18)
+    s.ring(42.28, 88, -24.4, 0.22, 1.86)
+    s.gust(42.72, -25.5, (0.17, -0.26), 0.5)
+
+
+def globe(s):
+    # Six incoming threads, eight panels lifting from the brass armillary.
+    for i in range(6):
+        at = 42.74 + 0.5 * beat * i
+        s.gust(at + 0.548, -32.2, (-0.56, 0.28), 0.86 + i * 0.05, (420, 4300))
+    for i, key in enumerate((74, 76, 78, 81, 83, 86, 88, 90)):
+        pan = 0.52 * np.sin((i + 0.5) * tau / 8)
+        at = (96 + 0.5 * i) * beat
+        s.add(at + 0.192, sample("switch", 1.15, 0, 0.135, (430, 3800)), -31, pan)
+        s.ring(at + 0.275, key, -26.7 - 0.25 * i, pan, 0.86)
+    # The globe keeps turning as light streams outward through the panels.
+    s.gleam(45.24, 4.5, -31.2, (0.43, -0.37), 74)
+    s.gust(49.9, -25.4, (-0.33, 0.39), 0.39)
+    for i in range(8):
+        at = (112 + 0.5 * i) * beat
+        pan = 0.66 * np.sin((i + 0.5) * tau / 8)
+        s.gust(at - 0.2, -27.6, (0, pan), 1 - 0.04 * i, (300, 5800))
+        s.gleam(at - 0.85, 1.52, -34.1, (0, pan), (78, 81, 83, 86)[i % 4], 0.29)
+    s.gleam(52, 2.97, -30.4, (0.38, -0.1), 78, 0.14)
+    s.ring(55.35, 88, -26.6, 0.15, 1.17, True)
+
+
+def petition(s):
+    # The window light gives way to paper in the air. Keep the pen dry
+    # and close, six rows of signatures followed by a single long stroke.
+    for i, at in enumerate((54.76, 55.58, 56.44)):
+        right = (1, -1, 1)[i] * 0.5
+        s.add(
+            at,
+            sample("sheet", 0.74 - 0.095 * i, band=(260, 7100)),
+            -26.7 + i * 0.68,
+            (right, -right),
+            0.31,
+            0.38,
+            0.08,
+        )
+    pencil = sample("graphite", band=(850, 7600))
+    for i in range(6):
+        start = round(i * 0.54 * sr)
+        x = pencil[start : start + round(0.519 * sr)]
+        s.add(57.81 + i * 0.527, np.tanh(14 * x), -28.2 + 0.18 * i, (-0.02, 0.39), 0.019, 0.041, 0.066)
+    t = seconds(1.42)
+    stroke = s.air(t, 981, 4978)
+    stroke += 0.63 * s.air(t, 360, 740)
+    s.add(61.37, stroke * (0.92 + 0.08 * np.sin(t * 77)), -30.1, (-0.1, 0.34), 0.29, 0.26, 0.09)
+    s.add(62.21, sample("sheet", -0.71, band=(160, 5400)), -28.7, (0.37, -0.44), 0.21, 0.42)
+    s.ring(63.34, 88, -28.7, 0.28, 1.24, True)
+    s.ring(63.35, 88, -26.7, 0.28, 0.93)
+
+
+def processor(s):
+    # First the longer path through the die, then the faster diagonal.
+    # Both ramp to the same endpoint. Current fans out across 24 pins.
+    for start, end, key in ((63.61, 65.81, 59), (65.42, 66.72, 66)):
+        span = end - start
+        t = seconds(span)
+        u = ease(t / span)
+        rate = 4 * u * (1 - u)
+        current = s.air(t, 312, 3250)
+        x = current * (0.21 + 0.79 * rate) * (0.8 + 0.2 * np.sin(tau * 54 * u))
+        s.add(start, x, -26.7, -0.32 + 0.8 * u, 0.13, 0.24)
+        s.gleam(start, span, -26.1, -0.32 + 0.8 * u, key, 0.27)
+        s.gleam(start + 0.25, span * 0.74, -30.4, (-0.4, 0.45), key + 19, 0.47)
+        s.gust(end - 0.185, -26.3, (-0.21, 0.55), 0.97)
+        s.add(end - 0.08, sample("spark", 1.12, 0.06, 0.58, (780, 6800)), -32.5, 0.41, 0.047, 0.098)
+    for i in range(11):
+        at = 65.96 + 0.097 * i
+        s.add(
+            at,
+            sample("switch", 1.23 + 0.043 * i, end=0.124, band=(490, 4850)),
+            -37.7 + i * 0.17,
+            -0.32 + 0.067 * i,
+            room=0.09,
+        )
+    for i in range(24):
+        lane = (14 - i) % 24
+        pan = 0.64 if 9 <= lane <= 19 else -0.56
+        at = 66.64 + i * beat * 0.169
+        s.gust(at + 0.349, -31.2, (0, pan), 1.23 + 0.024 * i, (450, 6000))
+    s.thump(66.72, 98, -23.5, 0.21, 0.18)
+    # A single wave of light reaches ten roof lines as the camera pulls back.
+    for i, (x, key) in enumerate(
+        zip((204, 272, 302, 581, 633, 670, 737, 785, 869, 878), (74, 76, 78, 81, 83, 86, 88, 90, 93, 95))
+    ):
+        at = 67.41 + i * 0.156
+        s.ring(at + 0.275, key, -28.9 + i * 0.25, x / 720 - 0.71, 0.87)
+    s.gleam(68.51, 2.5, -25, (0.51, -0.19), 78, 0.4)
+    s.gust(70.66, -22.9, (-0.36, 0.46), 0.52)
+    s.ring(71.015, 86, -25.8, 0.18, 1.12, True)
+    s.ring(71.03, 86, -24.4, 0.18, 1.73)
+
+
+def puzzle(s):
+    # Turn and release can be played in either order. Both are latched
+    # wooden parts. Follow each of the two actions with the same motion
+    # of the mechanism, and let the roll continue while the marble crosses.
+    for i in range(2):
+        at = (158 + 2 * i) * beat
+        s.add(at - 0.032, sample("marble", 0.82 + 0.07 * i), -18, 0.07, 0.003, 0.11, 0.16)
+        s.add(
+            at - 0.037,
+            sample("catch", 0.81 + 0.09 * i, end=0.32, band=(140, 3200)),
+            -22.4,
+            0.1,
+            0.014,
+            0.12,
+        )
+        s.thump(at, 181 - 24 * i, -19.6, 0.05, 0.075)
+        s.add(
+            at + 0.021,
+            sample("board", 1 + 0.07 * i, 1.67 * i, 1.09 + 1.67 * i, (120, 3850)),
+            -23.6,
+            (-0.17, 0.18),
+            0.13,
+            0.195,
+            0.11,
+        )
+    roll = sample("roll", 0.9, band=(85, 5300))
+    t = np.arange(len(roll)) / sr
+    s.add(
+        74.004,
+        np.tanh(16 * roll) * (0.83 + 0.17 * np.cos(15 * t)),
+        -19.8,
+        -0.22 + 0.68 * ease(t / t[-1]),
+        0.51,
+        0.42,
+    )
+    # The joints are at 159.55 and 349.55 units on the unprojected track.
+    for at, side in ((74.179, -0.12), (75.126, 0.34)):
+        s.add(at - 0.024, sample("marble", 1.12, band=(220, 4200)), -22.3, side, 0.012, 0.11, 0.09)
+    s.gust(75.58, -26, (-0.27, 0.55), 0.68, (185, 1690))
+    s.add(76.428, sample("marble", 0.93, band=(120, 3900)), -19.1, 0.32)
+    s.ring(76.59, 86, -22.7, 0.35, 1.74)
+    s.ring(76.663, 93, -27.6, 0.33, 1.41)
+    # The train moves back into the hills. Keep the last rush of air
+    # with the red plane, leaving the final piano decay free.
+    for i, at in enumerate((77.81, 78.31, 78.87, 79.36)):
+        sign = 1 if i % 2 else -1
+        s.gust(at, (-25.7, -24.2, -24.6, -21.5)[i], (0, sign * 0.66), (0.94, 1.04, 1.14, 1.08)[i])
+
+
+def soundtrack(base):
+    # The old sketch supplies the steam train, room tone and low impacts.
+    # Clear its scratch cues where the close recordings take their place.
+    x = np.arange(len(base)) / sr - 2
+    base *= np.interp(
+        x,
+        [0, 6, 7, 13.5, 15, 20, 26, 29, 32, 36, 42, 53, 55, 64, 70, 74, 77, 80],
+        [
+            1,
+            1,
+            0.47,
+            0.5,
+            0.39,
+            0.36,
+            0.58,
+            0.85,
+            0.57,
+            0.61,
+            0.79,
+            0.63,
+            0.42,
+            0.37,
+            0.36,
+            0.33,
+            0.54,
+            0.62,
+        ],
+    )[:, None]
+    for i, scene in enumerate((match, vault, globe, petition, processor, puzzle)):
+        scene(Track(base, 1001 + i))
+    return base
+
+
+def verify(music, fx):
+    """A full mix can pass loudness checks even if a whole scene loses its effects.
+
+    Test the stems separately, folded down to mono and band-limited to
+    reveal contacts that only have bass or disappear under the strings.
+    """
+    orchestra, effects = (filter_band(x.mean(axis=1), 220, 7000) for x in (music, fx))
+    cues = [
+        ("signal", 3 * beat, 0.15),
+        ("train", 4 * beat, 4.9),
+        *(("scoreboard", k * beat, 0.35) for k in (18, 22, 26)),
+        *(("kick", k * beat, 0.17) for k in (33, 35, 37, 39, 41)),
+        ("crowd", 19.3, 0.81),
+        ("spiral", 21.37, 3.45),
+        ("spark", 25.53, 0.63),
+        ("pane", 31, 0.33),
+        ("shards", 31.36, 0.51),
+        ("vault", 33.46, 0.63),
+        ("dial", 36.35, 1.65),
+        ("sweep", 38.8, 2.45),
+        ("panels", 43.96, 1.76),
+        ("signals", 50.1, 2.32),
+        ("letter", 56.1, 1.57),
+        ("signatures", 57.8, 3.1),
+        ("underline", 61.4, 1.2),
+        ("original circuit", 64, 1.29),
+        ("new circuit", 65.64, 1.06),
+        ("pins", 66.79, 1.2),
+        ("building lights", 68, 0.94),
+        ("pivot", 70.21, 0.8),
+        ("move 1", 158 * beat, 0.16),
+        ("move 2", 160 * beat, 0.16),
+        ("roll", 74.1, 2.2),
+        ("catch", 76.44, 0.34),
+        ("planes", 77.8, 1.72),
+    ]
+    for name, start, duration in cues:
+        samples = slice(round(sr * start), round(sr * (start + duration)))
+        bed, cue = [10 * np.log10(1e-15 + np.mean(x[samples] ** 2)) for x in (orchestra, effects)]
+        if cue < max(-36, bed - 13):
+            raise ValueError(f"{name} at {start:.3f} s: effects {cue:.1f} dBFS, music {bed:.1f} dBFS")
+    print(f"Checked {len(cues)} July cues against the orchestra in mono")

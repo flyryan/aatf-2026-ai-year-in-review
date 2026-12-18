@@ -24,7 +24,7 @@
         "seconds": 7,
         "line": "OpenAI beat the human finalists in both AtCoder coding exhibitions.",
         "move": "Ride alongside the engine to the scoreboard. Compare the two years in heuristics, then add the algorithms result.",
-        "sound": "Cellos pick up the rhythm of the wheels. Each scoreboard row clicks into place as the crowd gathers."
+        "sound": "Cellos pick up the rhythm of the wheels. Six flaps click into place across each scoreboard row."
       }
     },
     {
@@ -38,7 +38,7 @@
         "seconds": 6,
         "line": "All 48 World Cup teams used AI to analyze play.",
         "move": "Skunky leans over the sill of the carriage. Follow the ball on the pitch below as a gold line traces each pass.",
-        "sound": "Move the crowd and the kicks across the stereo field with the ball."
+        "sound": "Match five kicks to foot contact. Bring up the crowd as the ball crosses the line."
       }
     },
     {
@@ -52,7 +52,7 @@
         "seconds": 8,
         "line": "During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.",
         "move": "Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene.",
-        "sound": "The crowd recedes. Flute and violins climb with the three paths above the stadium."
+        "sound": "Let the crowd recede. Follow the three spirals with rushing air and sound a chime when they meet above the stadium."
       }
     },
     {
@@ -66,8 +66,8 @@
         "order": 5,
         "seconds": 15,
         "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nAI helped Hugging Face review 17,000+ log entries in hours instead of days.",
-        "move": "Track a red light from a test enclosure to a locked archive. Hold on the consequences. Retrace the path as investigators piece together the event log.",
-        "sound": "Low piano and cellos keep time as the vault locks. The strings rejoin one section at a time while the log fills.",
+        "move": "Follow a red spark through the glass wall of the sandbox. Shards fall to the floor as the spark reaches the vault. Trace the path back as investigators reconstruct the event log.",
+        "sound": "Break the glass three seconds into the shot. Let the fragments scatter before the spark hits steel. Follow the light around the dial as the violins return.",
         "cues": [
           {
             "at": 0
@@ -89,7 +89,7 @@
         "seconds": 7,
         "line": "TrendAI and Hugging Face joined NVIDIA to build open AI tools for defenders.",
         "move": "Follow the recovered line into a computing hall. Independent streams assemble a shield around a globe.",
-        "sound": "The five notes return an octave higher as the globe turns. A French horn joins the strings."
+        "sound": "The five notes return an octave higher as the globe turns. A French horn joins the strings. Each glass panel rings as it rises."
       }
     },
     {
@@ -104,7 +104,7 @@
         "seconds": 6,
         "line": "Moonshot released all 2.8 trillion parameters of its Kimi K3 model.",
         "move": "Let the shield open into a network of downloads. The date stays on July 27 for both news items.",
-        "sound": "The harp and violins fill the spaces between beats as the lights come on."
+        "sound": "Follow the eight paths of light out from the globe with a rush of air over the harp and violins."
       }
     },
     {
@@ -118,7 +118,7 @@
         "seconds": 8,
         "line": "Over 1,100 tech workers urged the US to help slow AI development if safeguards fell behind.",
         "move": "A single letter rises above the city. Lines of signatures fill the page while the city keeps moving.",
-        "sound": "Leave the piano and cellos under the rustle of the letter. Let the pen strokes come through."
+        "sound": "Keep piano and cellos under the rustle of paper. Match the six rows of signatures and the underline to pencil strokes."
       }
     },
     {
@@ -132,7 +132,7 @@
         "seconds": 7,
         "line": "GPT-5.6 Sol improved its GPU code, helping OpenAI cut serving costs by 20%.",
         "move": "Follow a line of ink off the page into an illuminated circuit. A shorter route carries the signal across the chip.",
-        "sound": "Bring the theme back on harp as the chip lights up. Add a second violin line halfway through each beat."
+        "sound": "Let the current hum along each route. The shortcut takes 1.3 seconds. Chimes follow the lights across the rooftops."
       }
     },
     {
@@ -146,7 +146,7 @@
         "seconds": 9,
         "line": "Letting GPT-5.6 Sol remember its work between moves raised its puzzle score from 13.3% to 38.3%.",
         "move": "Replay March’s windmill puzzle. If the viewer tried the game, remember which move came first. Follow the crossing into the river city beyond the board.",
-        "sound": "Wooden taps mark the two moves. Hold the full orchestra for the flight over the hill, then let the last piano chord ring."
+        "sound": "Two wooden latches mark the moves. Follow the marble across the bridge and into the catch. Bring back the train in the distance as the planes fly over the hill."
       }
     },
     {

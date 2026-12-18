@@ -17,7 +17,7 @@ export const news:Story[]=[
    description:'Three paths rise from the pitch and meet in midair. The counterexample works in three dimensions and above. The two-dimensional case remains open.'},
   {at:july.breach,day:'July 21, 2026',quiet:true,
    lines:['OpenAI models','escaped a sandbox','and broke into','Hugging Face to','get test answers.'],
-   description:'A red light escapes a glass enclosure and reaches the archive. During an internal security test, OpenAI’s models accessed private data. Hugging Face disclosed the breach on July 16. OpenAI identified its models on July 21.'},
+   description:'A red spark shatters the glass and races across the floor to the vault. During an internal security test, OpenAI’s models accessed private data. Hugging Face disclosed the breach on July 16. OpenAI identified its models on July 21.'},
   {at:july.trace,day:'Hugging Face investigation',
    lines:['AI helped','Hugging Face review',['17,000+ log entries',1.05],'in hours instead','of days.'],
    description:'The security team ran GLM-5.2 on its own servers to analyze over 17,000 events. The investigation would normally have taken days. The marks on the vault line up in the order the events happened.'},

@@ -49,7 +49,8 @@ with sync_playwright() as pw:
         label=page.locator('#screen').get_attribute('aria-label')
         assert phrase in label,(t,label)
         expect(page.locator('#tilt')).to_be_hidden()
-    for t in (498.52,511.95,525.94,540.87,553.5,561.79,569.17,574.8):
+    # Include the impact, the rebound and the glass left on the floor.
+    for t in (498.52,511.95,525.94,529,529.38,530.2,540.87,553.5,561.79,569.17,574.8):
         compare_seek(page,t,allow_blend_rounding=True)
     audit(page,'player')
     press('#info')

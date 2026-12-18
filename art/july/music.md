@@ -9,12 +9,15 @@ The [lead sheet](July.abc) gives the melody and chords for all 44 bars. The [orc
 | 0:00 | The harp picks up June’s last piano chord. The signal rings on beat four and the train pulls away on the next downbeat. |
 | 0:04 | The violins start plucking between the notes of the harp. |
 | 0:07 | The cellos take over the rhythm of the train. Each row clicks into place on the scoreboard. |
-| 0:14 | The five kicks move across the stereo field, two beats apart. The flute rises over the strings as the camera climbs above the stadium. |
-| 0:28 | The high melody drops out as the vault closes. The piano and low strings keep time. The violins return as the investigation unfolds. |
-| 0:43 | The opening melody returns an octave higher. The French horn joins beneath it. |
-| 0:56 | The pen and paper come forward. The piano and cellos play a quieter version of the same phrase under the letter. |
-| 1:04 | The high strings return over the chip. Overlapping eighth notes become a continuous line of sixteenths. |
-| 1:11 | Two wooden taps mark the bridge puzzle. The whole orchestra carries the paper planes across the valley and lands on D. |
+| 0:14 | Five kicks sound two beats apart. The crowd cheers as the shot crosses the line at 19.42 seconds. |
+| 0:20 | Three currents of air follow the spirals above the stadium. A chime rings as the spark flares at 25.55 seconds. |
+| 0:28 | The melody falls to piano and low strings. The pane breaks at 31 seconds. Shards scatter across the marble before the spark strikes the vault at 33.46. |
+| 0:36 | The lock rattles. A sweep follows the investigation around the dial as the violins return. |
+| 0:43 | Eight glass panels rise around the globe. The opening melody returns an octave higher, with a French horn underneath. |
+| 0:50 | Air rushes out through the panels as paths of light reach the machines. |
+| 0:56 | Paper rustles. Six rows of signatures fill the page. A long pencil stroke follows the underline. |
+| 1:04 | The chip hums along the original route, then the shortcut. A wave of chimes follows the lights across the rooftops. |
+| 1:11 | Two latches release. The marble rolls over the joints at 74.18 and 75.13 seconds and reaches the windmill at 76.46. A train crosses the viaduct under the last flight of planes. |
 
 ## Rebuild the recording
 
@@ -25,9 +28,11 @@ python3 -B tools/july-samples.py
 uv run tools/july-mix.py --master
 ```
 
-The recording uses the [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) instruments and [June’s railway recordings](../june/music.md#railway-recordings). The browser plays the finished mix. The instrument library and music models stay off the site.
+The recording uses the [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) instruments, [June’s railway recordings](../june/music.md#railway-recordings) and [20 short sound excerpts](foley/README.md). The [effects mix](../../tools/july-foley.py) follows the picture independently of the orchestra. The browser plays one finished soundtrack.
 
-The separate music and effects files in `working/july/mix` start at the first frame of July. `bridge.wav` holds the two seconds that overlap June. The mix leaves the earlier film unchanged through 8:16.70. The export checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:38. July measures −17.7 LUFS and −2.9 dBTP.
+The separate music and effects files in `working/july/mix` start at the first frame of July. `bridge.wav` holds the two seconds that overlap June. The mix leaves the earlier film unchanged through 8:16.70.
+
+The mix checks 33 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:38. July measures −17.8 LUFS and −2.5 dBTP.
 
 ## Carry the theme forward
 
