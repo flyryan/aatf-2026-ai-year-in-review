@@ -227,8 +227,8 @@
   "film": {
     "order": 8,
     "seconds": 25,
-    "line": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture.",
-    "move": "Skunky sets his compass to one unit. Tilt the top row until both diagonals also measure one unit. Pull out to a square grid and hold for seven seconds. Carry the points into the star chart.",
+    "line": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture. With six pins in a grid, seven pairs sit an inch apart. Tilt the top row 30° and nine pairs sit an inch apart. OpenAI’s model proved that far more pairs of dots can sit an inch apart than Erdős predicted. Nine mathematicians checked the proof.",
+    "move": "Skunky sets his compass to one inch. Tilt the top row until both diagonals also measure one inch. Label Erdős’s square grid and trace pairs one inch apart. Carry the points into the star chart.",
     "sound": "Seven links ring in sequence. Two more sound as the board settles."
   }
 }

@@ -72,7 +72,7 @@ export function instrument(canvas:HTMLCanvasElement,redraw:(t:number,low:boolean
     grip.style.width=(unit+radius)*2+'px'
     grip.style.height=radius*2+'px'
     slider.value=String(manual)
-    slider.setAttribute('aria-valuetext',manual+' degrees, '+pairs+' pairs one unit apart')
+    slider.setAttribute('aria-valuetext',manual+' degrees, '+pairs+' pairs one inch apart')
     caption.textContent=manual+'°'
     return manual
   }

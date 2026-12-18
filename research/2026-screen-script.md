@@ -214,9 +214,9 @@ Play the windmill clip on Skunky’s monitor. He types “Make it snow.” Snow 
 
 **05:09–05:34** · 25 seconds
 
-> An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture.
+> An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture. With six pins in a grid, seven pairs sit an inch apart. Tilt the top row 30° and nine pairs sit an inch apart. OpenAI’s model proved that far more pairs of dots can sit an inch apart than Erdős predicted. Nine mathematicians checked the proof.
 
-Skunky sets his compass to one unit. Tilt the top row until both diagonals also measure one unit. Pull out to a square grid and hold for seven seconds. Carry the points into the star chart. *Seven links ring in sequence. Two more sound as the board settles.* [May 20 · OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) · [May 20 · arXiv](https://arxiv.org/abs/2605.20579)
+Skunky sets his compass to one inch. Tilt the top row until both diagonals also measure one inch. Label Erdős’s square grid and trace pairs one inch apart. Carry the points into the star chart. *Seven links ring in sequence. Two more sound as the board settles.* [May 20 · OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) · [May 20 · arXiv](https://arxiv.org/abs/2605.20579)
 
 **05:34–05:44** · 10 seconds
 

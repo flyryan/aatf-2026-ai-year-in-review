@@ -37,8 +37,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number
   type(c,day,0,0,size*(portrait?.665:.615),gold,'600 Jet','left',area)
   let top=.29*size
   const main=angle===undefined?lines:angle===30
-    ?['At 30°, two diagonals','measure one unit too.','That makes nine pairs.']
-    :['Each brass rod spans','one unit. Tilt the pins','to find more pairs.']
+    ?['At 30°, two diagonals','measure an inch too.','That makes nine pairs.']
+    :['Each brass rod spans','an inch. Tilt the pins','to find more pairs.']
   for(const line of main){
     const accent=typeof line!=='string'
     const f=accent?line[1]*size:size

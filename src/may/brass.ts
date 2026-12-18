@@ -47,13 +47,13 @@ export function board(c:C,t:number,art:Art,over:number,manual?:number){
   c.drawImage(art.board,-225,-225,450,450)
   c.restore()
   c.save();c.globalAlpha*=over
-  type(c,'6 points',0,-124,25,'#fff6d7','italic Georgia','center')
+  type(c,'6 pins',0,-124,25,'#fff6d7','italic Georgia','center')
   // Show the count of completed connections, never a rounded distance.
   // The second pair is illuminated a beat later, but is already valid.
   const label=manual!==undefined||t>=8.11?count:edges.slice(0,7).filter((_,i)=>t>=linkAt(i)).length
   if(label>0){
     type(c,label+' '+(label===1?'pair':'pairs'),0,137,34,'#fff2c9','700 Gotham','center')
-    if(manual===undefined)type(c,'one unit apart',0,163,18,'#fff5d8','500 Work','center')
+    if(manual===undefined)type(c,'one inch apart',0,163,18,'#fff5d8','500 Work','center')
   }
   c.restore()
   for(const [i,[u,v]] of edges.entries()){

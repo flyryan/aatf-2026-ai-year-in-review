@@ -117,29 +117,29 @@ def board(p):
         state(p,'paused')
         assert frozen==read(p)
     drag(1)
-    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one inch apart')
     drag(-1)
-    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','0 degrees, 7 pairs one unit apart')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','0 degrees, 7 pairs one inch apart')
     seek(p,317.7)
     expect(p.locator('#tilt')).to_be_visible()
     controls(p,'#tilt input,#pinGrip,#modes button,#bar button,#position')
     state(p,'paused')
     p.locator('#angle').focus()
     p.keyboard.press('Home')
-    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','0 degrees, 7 pairs one unit apart')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','0 degrees, 7 pairs one inch apart')
     start=p.locator('#screen').evaluate('c=>c.toDataURL()')
     p.keyboard.press('End')
-    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one inch apart')
     assert p.locator('#screen').evaluate('c=>c.toDataURL()')!=start
     p.keyboard.press('ArrowLeft')
-    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','29.9 degrees, 7 pairs one unit apart')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','29.9 degrees, 7 pairs one inch apart')
     assert read(p)==317.7
     p.keyboard.press('Home')
     r=p.locator('#angle').bounding_box()
     x,y=r['x']+r['width']-2,r['y']+r['height']/2
     if phone:p.touchscreen.tap(x,y)
     else:p.mouse.click(x,y)
-    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one inch apart')
     p.screenshot(path=out/'nine.jpg',quality=95)
     audit(p,'paused board')
     activated(p,'#play')
@@ -151,7 +151,7 @@ def board(p):
     state(p,'paused')
     assert 317.7<read(p)<319.7
     seek(p,322)
-    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
+    expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one inch apart')
     seek(p,328)
     expect(p.locator('#tilt')).to_be_hidden()
     print('Pin control, resize, suspension and resume passed',flush=True)
@@ -178,7 +178,7 @@ with sync_playwright() as pw:
     board(p)
     for t,phrase in [(239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(268,'zero-day'),(273,'Daybreak'),
         (280,'power plant'),(284,'3 of 10'),(293,'93 AI agents'),(303,'Make it snow.'),
-        (311,'Erdős'),(322,'nine pairs'),(326,'any factor'),(329,'Erdős'),(333,'any factor'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),(356,'$65 billion'),(363,'hundreds'),(369,'11 days')]:
+        (311,'Erdős'),(322,'nine pairs'),(326,'OpenAI’s model proved'),(329,'an inch apart'),(333,'Nine mathematicians'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),(356,'$65 billion'),(363,'hundreds'),(369,'11 days')]:
         seek(p,t)
         assert abs(read(p)-t)<.01
         label=p.locator('#screen').get_attribute('aria-label')

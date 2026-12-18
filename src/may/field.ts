@@ -1,4 +1,4 @@
-import {type C,type Point,ease,spot,oval,TAU,mix,tint} from '../overture/paint.ts'
+import {type C,type Point,ease,spot,oval,TAU,mix,tint,type} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import type {Art} from './art.ts'
 
@@ -83,5 +83,26 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
   const src=k*mix(1.46,4,ease(6,7.25,t))
   c.drawImage(flare,-src,-src,src*2,src*2)
   oval(c,0,0,k*.111,k*.111,'#ffe497')
+  c.restore()
+  // Name the picture explicitly. It illustrates Erdős’s original grid,
+  // not one of the much larger arrangements from the new proof.
+  c.save()
+  const focus=alpha*ease(.58,1.41,t)*(1-ease(8.65,10.27,t))
+  const fs=tall?Math.min(.041*w,.024*h):Math.min(.0203*w,.036*h)
+  const heading=y-r-fs*1.73
+  c.globalAlpha=focus
+  spot(c,x,heading-.3*fs,fs*10,fs*1.9,'#081928ff','#081928ea','#07162500')
+  type(c,'Erdős’s square grid',x,heading,fs,'#fff5d4','700 Gotham','center')
+  // The pin board and this drawing use the same unit. Keep the ruler
+  // attached to one actual radius throughout the camera move.
+  if(t>4.45&&focus>.001){
+    c.globalAlpha*=ease(4.45,5.15,t)
+    const angle=Math.atan2(-1,8)+.07*ease(4.4,7,t)
+    c.translate(x,y);c.rotate(angle)
+    c.beginPath();c.moveTo(0,0);c.lineTo(r,0);c.lineWidth=k*.076;c.strokeStyle='#ffe49a';c.stroke()
+    c.translate(.54*r,0)
+    spot(c,0,0,fs*3.48,fs*1.82,'#081929','#081929','#12294200')
+    type(c,'1 inch',0,.29*fs,.89*fs,'#ffdb8d','700 Gotham','center')
+  }
   c.restore()
 }
