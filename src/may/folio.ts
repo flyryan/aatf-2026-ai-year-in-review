@@ -11,8 +11,8 @@ const cr=Math.cos(-.122),sr=Math.sin(-.122)
 function project(x:number,y:number,z:number):Point{
   const n=ct*z-st*y
   const dx=cy*x+sy*n,dy=-ct*y-st*z
-  const perspective=1060/(1060+sy*x-cy*n)
-  return [529+perspective*(cr*dx-sr*dy),450+perspective*(sr*dx+cr*dy)]
+  const perspective=.768*1060/(1060+sy*x-cy*n)
+  return [559+perspective*(cr*dx-sr*dy),438+perspective*(sr*dx+cr*dy)]
 }
 
 function outline(points:Point[]){
@@ -50,28 +50,22 @@ function line(c:C,f:Face,y:number,txt:string,size:number,colour:string,font:stri
   c.restore()
 }
 
-// Small paired examples illustrate the language change. The two pages
-// express the same operations, with the same inputs and return values.
-const zig=[
-  'pub fn sum(','    bytes: []const u8,',') u64 {','    var n: u64 = 0;','    for (bytes) |b| {',
-  '        n += b;','    }','    return n;','}', '',
-  'pub fn odd(n: u32) bool {','    return (n & 1) == 1;','}'
-]
+// Both leaves belong to the Rust edition. The code samples illustrate
+// the page contents, and are not excerpts from the Bun source tree.
 const rust=[
   'pub fn sum(','    bytes: &[u8],',') -> u64 {','    let mut n = 0;','    for &b in bytes {',
   '        n += b as u64;','    }','    n','}', '',
   'pub fn odd(n: u32) -> bool {','    (n & 1) == 1','}'
 ]
-export function leaf(c:C,f:Face,stock:HTMLImageElement,content:'Zig'|'Rust'|'blank',arriving=1){
+export function leaf(c:C,f:Face,stock:HTMLImageElement,content:'endpaper'|'Rust'|'blank',arriving=1){
   const rustPage=content==='Rust'
-  const accent=rustPage?'#094955':'#94261f'
+  const accent='#922f23'
   const paper=surface(f)
   const a=f(0,.52),b=f(1,.52)
-  const left=content==='Zig'
+  const left=content==='endpaper'
   const first=left?b:a,last=left?a:b
   const ivory=tint(c,...first,...last,'#c99564','#ffe6b7','#ffefc8','#fce6bd','#e1b581')
-  const aqua=tint(c,...first,...last,'#417574','#96c8b4','#c1e2c8','#b1d8bf','#649386')
-  paint(c,paper,rustPage?aqua:ivory,1.26,edge)
+  paint(c,paper,ivory,1.26,edge)
   c.save();c.clip(paper)
   const top=f(0,0),right=f(1,0),bottom=f(0,1)
   c.save()
@@ -79,14 +73,26 @@ export function leaf(c:C,f:Face,stock:HTMLImageElement,content:'Zig'|'Rust'|'bla
   c.globalAlpha*=.24
   c.drawImage(stock,-.21,-.24,1.44,1.48)
   c.restore()
-  if(content!=='blank'){
+  if(left){
+    const gilt='#b87a3c'
+    for(const k of [.082,.11]){
+      paint(c,outline([f(k,k*.66),f(1-k,k*.66),f(1-k,1-k*.66),f(k,1-k*.66)]),null,.74,gilt)
+    }
+    // A printer's ornament on the flyleaf repeats the glider on the binding.
+    const nose=f(.822,.324),tip=f(.194,.439),keel=f(.427,.503),wing=f(.575,.648)
+    paint(c,outline([tip,nose,keel]),'#d9a458',1.54,'#86572f')
+    paint(c,outline([keel,nose,wing]),'#995731',1.03,'#77301e')
+    paint(c,outline([f(.49,.485),nose,wing]),'#f3c874',1.11,'#86401f')
+    for(const y of [.271,.706])stroke(c,f,y,.26,.74,gilt,1.08)
+    for(const k of [.4,.5,.6])oval(c,...f(k,.79),k===.5?2.3:1.1,k===.5?2.3:1.1,gilt)
+  }else if(rustPage){
     c.save()
     c.globalAlpha*=ease(.11,.66,arriving)
     stroke(c,f,.076,.091,.909,accent,1.23)
     stroke(c,f,.249,.091,.909,accent,1.5)
     stroke(c,f,.262,.091,.909,accent,.61)
     line(c,f,.207,content,32,accent,'900 Gotham',true)
-    const code=rustPage?rust:zig
+    const code=rust
     for(let j=0;j<code.length;j++){
       const y=.336+.043*j
       if(code[j])line(c,f,y,code[j],6.97,code[j].startsWith('pub')?accent:'#39352a','600 Jet')
@@ -106,10 +112,13 @@ function corner(c:C,f:Face,x:number,y:number,dx:number,dy:number,metal:Ink){
   oval(c,...f(x+.27*dx,y+.27*dy),1.72,1.57,'#fff0b9',0,.67,edge)
 }
 
-function leather(c:C,f:Face,stock:HTMLImageElement,t:number){
+function leather(c:C,f:Face,stock:HTMLImageElement,t:number,title:'Zig'|'Rust'='Rust'){
+  const zig=title==='Zig'
   const [x,y]=f(0,0),[a,b]=f(1,1)
   const cover=surface(f)
-  paint(c,cover,tint(c,x,y,a,b,'#6f1c24','#b2392c','#8a2825','#681922','#43131d'),2.1,binding)
+  const dye=zig?tint(c,x,y,a,b,'#133746','#275a68','#1b4a57','#123540','#091e2c'):
+    tint(c,x,y,a,b,'#6f1c24','#b2392c','#8a2825','#681922','#43131d')
+  paint(c,cover,dye,2.1,zig?'#0c1621':binding)
   c.save();c.clip(cover)
   c.save();c.globalAlpha*=.061
   c.drawImage(stock,x-60,y-51,325,391)
@@ -122,21 +131,21 @@ function leather(c:C,f:Face,stock:HTMLImageElement,t:number){
   for(const left of [true,false])for(const top of [true,false])
     corner(c,f,left?0:1,top?0:1,left?.214:-.214,top?.147:-.147,gilt)
   const groove=(k:number,col:string,size:number)=>paint(c,outline([f(k,0),f(k,1)]),null,size,col)
-  groove(.041,'#531123',4)
-  groove(.054,'#e6866175',1.41)
+  groove(.041,zig?'#0a2232':'#531123',4)
+  groove(.054,zig?'#87cbbb9e':'#e6866175',1.41)
   // The same dart comes to rest as a gold impression in the leather.
   const nose=f(.759,.255),tip=f(.235,.33),keel=f(.446,.401),wing=f(.536,.478)
   paint(c,outline([tip,nose,keel]),gilt,1.17,'#592122')
   paint(c,outline([keel,nose,wing]),'#a65d34',1.04,'#501522')
   paint(c,outline([f(.506,.367),nose,wing]),gilt,1.07,'#4b1422')
-  line(c,f,.677,'Rust',35,'#511823','900 Gotham',true)
-  line(c,f,.665,'Rust',35,'#ffe59e','900 Gotham',true)
+  line(c,f,.677,title,38,zig?'#0b2430':'#511823','900 Gotham',true)
+  line(c,f,.665,title,38,'#ffe59e','900 Gotham',true)
   stroke(c,f,.737,.235,.765,gilt,1.2)
   for(const u of [.426,.5,.574]){
     const r=u===.5?.035:.013
     paint(c,outline([f(u-r,.79),f(u,.79-r*.7),f(u+r,.79),f(u,.79+r*.7)]),gilt)
   }
-  const shine=ease(10.64,11.47,t)
+  const shine=zig?ease(.49,1.69,t):ease(10.64,11.47,t)
   if(shine>0&&shine<1){
     const u=x-97+(a-x+157)*shine
     c.fillStyle=tint(c,u,y,u+65,y-27,'#ffecaa00','#ffeba421','#fff6c054','#ffeba421','#ffcf7700')
@@ -175,30 +184,31 @@ function board(c:C,f:Block,depth:number,show:boolean,stock:HTMLImageElement,t:nu
   else paint(c,surface((u,v)=>wrap(u,v,0)),'#942522',1.57,binding)
 }
 
+const carriage=(t:number)=>ease(10.34,10.816,t)
 function stand(c:C,t:number){
-  const close=ease(10.18,10.75,t)
-  c.save();c.translate(531+34*close,471-4*close);c.rotate(-.113)
-  c.scale(1-.247*close,1)
+  const close=carriage(t)
+  c.save();c.translate(491,473);c.rotate(-.113)
+  c.scale(1.422-.39*close,1)
   spot(c,6,19,229,44,'#3b1806de','#3b180690','#3b180600')
   spot(c,9,19,152,21,'#240c0cbf','#35150700')
-  for(const x of [-72+61*close,91-18*close]){
+  for(const x of [-74,91]){
     c.save();c.translate(x,0)
     paint(c,'M-75 -23L-30 -129L30 -22H10L-28 -92L-65 -22Z',
       tint(c,-48,-65,-6,-46,'#511d16','#d58739','#8b552f','#492414'),1.8,'#361c13')
     paint(c,'M-72 -25L-31 -122',null,1.12,'#ffc672')
-    paint(c,'M-75 -26L-83 -20L-78 -16L-55 -18L-61 -27Z','#71402b',1.85,edge)
+    paint(c,'M-61 -25L-63 -23L-60 -17L-55 -18L-61 -27Z','#71402b',1.85,edge)
     c.restore()
   }
-  paint(c,'M-134 -19L-157 -42H101L133 -20L129 -2H-132Z',
+  paint(c,'M-134 -19L-137 -35H101L133 -20L129 -2H-132Z',
     tint(c,0,-37,0,1,'#591e16','#b46b38','#783015','#571d14'),1.8,'#3b1716')
-  paint(c,'M-134 -19L-157 -42H101L133 -20Z','#e09857',1.58,'#351c14')
+  paint(c,'M-134 -19L-137 -35H101L133 -20Z','#e09857',1.58,'#351c14')
   c.restore()
 }
 
 export function plaque(c:C,t:number){
-  const close=ease(10.18,10.75,t)
-  c.save();c.translate(531+34*close,468-4*close);c.rotate(-.113)
-  c.save();c.scale(1-.247*close,1)
+  const close=carriage(t)
+  c.save();c.translate(491,469);c.rotate(-.113)
+  c.save();c.scale(1.422-.39*close,1)
   const trim=tint(c,0,-22,0,23,'#d89f4c','#ffe5a0','#c48139','#83471d','#c7893a','#764120')
   const dark='#412016'
   paint(c,'M-130 -21H128V-4L120 1H-122L-130 -3Z',trim,1.7,dark)
@@ -216,7 +226,7 @@ export function plaque(c:C,t:number){
     c.restore()
   }
   c.restore()
-  // The brass rails nest as the two covers meet. Keep the nameplate rigid.
+  // The two carriage rails meet at the fixed brass nameplate.
   const outline='M-76 -8L-68 -24Q-59 -24 -57 -32L57 -32Q59 -24 68 -24L76 -8L67 7Q59 7 56 14H-56Q-59 7 -67 7Z'
   c.save();c.translate(1,3)
   paint(c,outline,'#592919',1.6,dark);c.restore()
@@ -235,8 +245,35 @@ export function plaque(c:C,t:number){
   c.restore()
 }
 
+// The first volume stays closed. Project its page block, curved spine
+// and gilding through the same camera as the second book and the planes.
+function original(c:C,stock:HTMLImageElement,t:number){
+  const block:Block=(u,v,d)=>project(-323+W*u,H*(1-v),d+18)
+  const casing:Face=(u,v)=>block(u*1.058,v*1.063-.0315,6)
+  const back:Face=(u,v)=>block(u*1.058,v*1.063-.0315,-52)
+  paint(c,surface(back),'#173947',4,'#0f1620')
+  section(c,block,46,true)
+  const spine:Face=(u,v)=>{
+    const [x,y]=casing(0,v)
+    return [x-12.6*Math.cos(u*Math.PI*.5),y+17*(1-Math.sin(u*Math.PI*.5))*(1-ease(.88,1,v))+(1-u)*2]
+  }
+  const [x,y]=spine(0,0),[a,b]=spine(0,1)
+  const depth=tint(c,x,y,x+13,y-13*(a-x)/(b-y),'#0d1c27','#21455a','#376174','#1c3643')
+  paint(c,surface(spine),depth,1.74,'#151c26')
+  for(const v of [.09,.16,.84,.91]){
+    stroke(c,spine,v+.009,0,1,'#101924',2.6)
+    stroke(c,spine,v,0,1,'#dfb971',1.63)
+  }
+  leather(c,casing,stock,t,'Zig')
+}
+
 export function volume(c:C,stock:HTMLImageElement,t:number,n:number,total:number,last:number){
   stand(c,t)
+  const shift=carriage(t)
+  c.save()
+  c.translate(56*shift,-6.3*shift)
+  original(c,stock,t)
+  c.restore()
   const progress=ease(10.056,10.807,t)/ease(10.056,10.807,10.75)
   const close=Math.min(1,progress)
   const s=Math.sin(Math.PI*close),b=Math.cos(Math.PI*close)
@@ -250,8 +287,7 @@ export function volume(c:C,stock:HTMLImageElement,t:number,n:number,total:number
   const outside=(B[0]-A[0])*(C[1]-A[1])<(B[1]-A[1])*(C[0]-A[0])
   const rightDepth=27+height
   c.save()
-  const shift=ease(10.18,10.75,t)
-  c.translate(-29*shift,3.5*shift)
+  c.translate(-52*shift,5.9*shift)
   board(c,right,rightDepth,false,stock,t)
   section(c,right,rightDepth,true)
   leaf(c,surfaceR,stock,n?'Rust':'blank')
@@ -271,10 +307,20 @@ export function volume(c:C,stock:HTMLImageElement,t:number,n:number,total:number
   if(outside){
     section(c,left,18,false)
     board(c,left,18,true,stock,t)
+    // Wrap the spine continuously between both outer boards. Its
+    // leading edge follows the hinge during the entire closing stroke.
+    const binding:Face=(u,v)=>{
+      const p=right(0,v*1.063-.0315,-rightDepth-6)
+      const q=left(0,v*1.063-.0315,-24)
+      return [p[0]+u*(q[0]-p[0])-5.64*Math.sin(Math.PI*u),p[1]+u*(q[1]-p[1])]
+    }
+    const [x,y]=binding(0,0),[a,b]=binding(1,1)
+    paint(c,surface((u,v)=>binding(v,u)),tint(c,x,y,a,b,'#641a25','#ab312a','#561424'),1.7,'#42181b')
+    for(const v of [.09,.16,.84,.91])stroke(c,binding,v,0,1,'#deb571',1.5)
   }else{
     board(c,left,18,false,stock,t)
     section(c,left,18,false)
-    leaf(c,surfaceL,stock,'Zig')
+    leaf(c,surfaceL,stock,'endpaper')
   }
   c.restore()
   return (u:number,v:number,d:number)=>right(u,v,d)

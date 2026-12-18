@@ -134,10 +134,10 @@ export function workflows(c:C,w:number,h:number,age:number,low:boolean,art:Workf
   const compact=small?1-ease(.55,.965,a):0
   const push=low?0:ease(1.71,10.7,t)
   const settle=low?0:ease(10.16,11.29,t)
-  const width=(small?Math.max(614,a*811):Math.max(942,557*a))/(1+push*.041)
+  const width=(small?Math.max(682,a*811):Math.max(942,557*a))/(1+push*.041)
   // Ease left on the flight's descent. The raised corner of the turning
   // cover has to clear the last line of the headline on a 16:9 screen.
-  const focus:Point=small?[625-16*compact+7*settle,286+14*push]:[654-25*push+7*settle,277+2*push]
+  const focus:Point=small?[601-16*compact+4*settle,286+14*push]:[643-17*push+4*settle,277+2*push]
   const cam=shot(w,h,...focus,width,small?.5:.68,small?.629:.494)
   c.save()
   lens(c,cam);room(c,cam,art)

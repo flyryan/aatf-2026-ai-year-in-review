@@ -10,10 +10,12 @@ const arrivals=[3.2,3.73,4.08,4.96,5.21,5.48,6.24,6.43,6.64,6.86,
   7.49,7.68,7.81,7.97,8.12,8.80,8.93,9.05,9.19,9.32,9.46,9.7]
 const view:View={w:1000,h:562.5,focal:1110,scale:1000,mobile:false}
 const pi=Math.PI
+// The gilt glider on the Zig cover is the source of the flight.
+// Follow the reader's eye left to right, then bank back to the gutter.
 const track=[
-  [726,62,4.5,.72],[659,68,3.62,.78],[563,59,3.21,1.14],
-  [535,91,2.95,1.39],[600,110,2.48,.61],[654,137,2.02,.71],
-  [600,181,1.65,1.09],[538,214,1.26,.69],[547,264,.92,1.23],[563,307,.84,1.42]
+  [346,355,3.1,.99],[374,286,2.74,1.02],[442,214,2.86,.85],
+  [548,162,3.24,.74],[615,98,2.78,1.18],[602,62,2.37,1.33],
+  [538,103,1.73,.91],[525,171,1.41,.69],[552,237,1.13,1.28],[579,309,.92,1.42]
 ]
 
 type Flight={
@@ -42,7 +44,8 @@ function route(a:Flight,t:number){
   const u=sat((t-start)/(end-start))
   const g=a.slot,wing=g!==0
   const meet=ease(.68,.977,u)
-  const lag=wing?.053*(1-meet):0
+  const fork=ease(.009,.17,u)*(1-meet)
+  const lag=wing?.053*fork:0
   const f=(u-lag)*7.91
   const i=Math.max(0,Math.min(7,Math.floor(f))),v=f-i
   const A=track[Math.max(0,i-1)],B=track[i],D=track[i+1],E=track[i+2]
@@ -54,8 +57,8 @@ function route(a:Flight,t:number){
   const arc=windowed(u,.01,.21,.78,.99)
   const roll=ease(.88,1,u)
   return {
-    x:axis(0)+(a.arc+6*air)*arc+g*(15+11*Math.cos(u*6))*(1-meet),
-    y:axis(1)+(a.spread+11*air)*arc+g*(19+7*air)*(1-meet),
+    x:axis(0)+(a.arc+6*air)*arc+g*(15+11*Math.cos(u*6))*fork,
+    y:axis(1)+(a.spread+11*air)*arc+g*(19+7*air)*fork,
     z:axis(2)*(1+.14*air*arc+(wing?.65:0)*(1-meet)),
     bank:axis(3)+.23*air*(1-roll)+.159*g*(1-meet)
   }
@@ -67,10 +70,10 @@ function flying(a:Flight,t:number,compact:number):Plane{
   const p=route(a,at),prev=route(a,at-.059),next=route(a,at+.059)
   const bearing=Math.atan2(next.y-prev.y,next.x-prev.x)
   const angle=mix(bearing,1.44,land)
-  const high=1-ease(100,252,p.y)
+  const high=1-ease(100,234,p.y)
   return {
     id:a.red?0:a.id,group:0,gold:a.gold,x:p.x+land*9-15*compact*high,
-    y:p.y+land*17-compact*high*104,z:p.z*.675,
+    y:p.y+land*17-compact*high*84,z:p.z*.675,
     bank:mix(p.bank,1.46,land),fold:1-land,angle,pitch:mix(-.194,.08,land),
     span:mix((a.red?89:63)*(1+.12*high)/p.z,96,land)
   }
@@ -204,6 +207,11 @@ export function bind(c:C,t:number,stock:HTMLImageElement,compact:number){
     if(remaining<=0||remaining>a.duration)continue
     const opacity=ease(0,.209,a.duration-remaining)*(a.slot?ease(a.lead,a.lead+.21,remaining):1)
     if(opacity<=0)continue
+    if(!a.slot&&a.duration-remaining<.39){
+      c.save();c.globalCompositeOperation='screen';c.globalAlpha*=.7*pulse(a.duration-remaining,.106,.113)
+      spot(c,345,354,53,42,'#fff4b0','#ffc04e5e','#ffc04e00')
+      c.restore()
+    }
     if(remaining<a.lead*.72)sheets.push(a)
     else planes.push({a,p:flying(a,t,compact),opacity})
   }
