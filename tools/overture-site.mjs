@@ -62,7 +62,7 @@ if(review){
   if(included.includes('may'))chapters.may=['workbench','portrait-bench','board','cheek','grasp','hall','memphis',
     'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
   if(included.includes('june'))chapters.june=['engine','canopy','coach','river','concourse','watch','cylinders',
-    'workroom','machine','floor','chip','bench','panel','sensor']
+    'workroom','machine','floor','chip','bench','panel','sensor','listening']
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art)copy('public',chapter+'/'+name+'.webp')
   }

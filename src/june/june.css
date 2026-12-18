@@ -19,3 +19,20 @@
 @media(max-width:430px) and (max-aspect-ratio:28/25){
   #chapters{justify-content:space-between;width:calc(100% - 2 * var(--pad) + 20px)}
 }
+/* In short landscape windows (including 200% zoom), keep both logos
+   clear of the title and chapter row. This only applies to the hosted cover. */
+@media(max-height:304px) and (aspect-ratio > 28/25){
+  #still ~ #poster{--lift:max(4px,40vh - 74px)}
+  #still ~ #poster .brand{top:max(env(safe-area-inset-top),4px,9vh - 14px)}
+  #still ~ #poster .cover{top:auto;bottom:var(--lift);transform:none}
+  #still ~ #poster h1{font-size:clamp(15px,min(50vh - 73px,5.3vw),28px)}
+  #still ~ #poster .wrap{display:none}
+  #still ~ #poster #start{margin-top:5px}
+  #still ~ #poster .credit{
+    bottom:calc(var(--lift) + 58px);left:calc(var(--pad) + 188px);
+    filter:drop-shadow(0 1px 2px #04111e) drop-shadow(0 0 6px #04111e);
+  }
+  @media(min-width:410px){
+    #still ~ #poster .credit{left:auto;right:var(--pad);bottom:calc(var(--lift) + 14px)}
+  }
+}

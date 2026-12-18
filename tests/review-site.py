@@ -43,9 +43,15 @@ def take(p,name,canvas=False):
         p.screenshot(path=out/(name+'.jpg'),quality=92,caret='initial')
 
 def ready(p):
-    expect(p.locator('#start .invitation')).to_have_text('Play film',timeout=35000)
+    try:
+        expect(p.locator('#start .invitation')).to_have_text('Play film',timeout=35000)
+    except AssertionError:
+        print('Load errors',errors,flush=True)
+        raise
     expect(p.locator('#start time')).to_have_text('8:18')
     expect(p.locator('#chapters button')).to_have_text(['January','February','March','April','May','June'])
+    assert p.evaluate("""()=>[...document.querySelectorAll('#chapters button')].every(
+        b=>b.getAttribute('aria-label')==='Play from '+b.textContent)""")
     wait_for(p,"track.readyState>0 && Math.abs(track.duration-498)<.05")
     assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not errors,errors
@@ -88,9 +94,9 @@ def check_site(p):
     print(len(paths),'files match. Private project and staging paths absent.',flush=True)
 
 def layout(p):
-    # 640x360 and 720x450 also exercise the layout at 200% desktop zoom.
+    # Test the 200% zoom layouts for 844x390, 1280x720 and 1440x900.
     sizes=[(320,568),(390,844),(412,915),(430,932),(431,932),(530,690),(571,571),(768,1024),
-           (640,360),(720,450),
+           (422,195),(640,360),(720,450),(320,240),(356,284),(512,304),
            (480,320),(568,320),(710,420),(711,420),(844,390),(1000,420),(1120,1000),(1280,720),(1440,900)]
     for w,h in sizes:
         p.set_viewport_size({'width':w,'height':h})
@@ -113,6 +119,18 @@ def layout(p):
         }""")
         assert len(gaps)==5 and min(gaps)>15 and max(gaps)-min(gaps)<.5,(w,h,gaps)
         assert max(rows)-min(rows)<1,(w,h,rows)
+        overlaps=p.evaluate("""()=>{
+          const box=selector=>document.querySelector(selector).getBoundingClientRect()
+          const controls=[...document.querySelectorAll('#poster button,#poster h1,#modes')]
+          return ['.brand','.credit'].filter(selector=>{
+            const r=box(selector)
+            return controls.some(control=>{
+              const c=control.getBoundingClientRect()
+              return r.right>c.left && r.left<c.right && r.bottom>c.top && r.top<c.bottom
+            })
+          })
+        }""")
+        assert not overlaps,(w,h,overlaps)
         print(kind,w,h,'text gaps',[round(g,2) for g in gaps],flush=True)
         take(p,'cover-'+str(w))
     print(kind,len(sizes),'cover layouts checked',flush=True)
@@ -142,6 +160,7 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('console',lambda m:errors.append(m.text[:175]) if m.type=='error' else None)
     p.on('request',lambda r:errors.append(r.url[:145]) if urlsplit(r.url).netloc not in ('',host) else None)
+    p.on('requestfailed',lambda r:errors.append((r.failure,r.url[:115])) if r.failure!='net::ERR_ABORTED' else None)
     p.on('response',lambda r:errors.append((r.status,r.url[:115])) if r.status>=400 else None)
     p.add_init_script("""{
         window.seeks=0
@@ -216,13 +235,14 @@ with sync_playwright() as pw:
                         (239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(268,'zero-day'),(273,'Daybreak'),
                         (280,'power plant'),(293,'93 AI agents'),(303,'Make it snow.'),(311,'Erdős'),
                         (322,'nine pairs'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),
-                        (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'Claude'),(389,'Fable 5'),
+                        (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'one debug flag'),(389,'Fable 5'),
                         (397,'Sony'),(401,'Miu Hirano'),(411,'suspended Fable'),(422,'ProofCouncil'),
-                        (432,'10,080 reactions'),(440,'chromosome 22'),(449,'robot training'),(455,'June 22'),
-                        (461,'June 22'),(469,'garment workers'),(482,'Jalapeño'),(496,'61%')]:
+                        (432,'10,080 reactions'),(440,'genome sequencing'),(449,'robot training'),(455,'Australia and NZ'),
+                        (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]:
         seek(p,time)
         wait_for(p,'!track.seeking')
-        assert abs(read(p)-time)<.03 and phrase in p.locator('#screen').get_attribute('aria-label')
+        label=p.locator('#screen').get_attribute('aria-label')
+        assert abs(read(p)-time)<.03 and phrase in label,(time,phrase,label)
         take(p,'seek-'+str(time),True)
     seek(p,498)
     state(p,'end')
@@ -248,6 +268,7 @@ with sync_playwright() as pw:
     assert read(p)==374 and 'Claude' in p.locator('#screen').get_attribute('aria-label')
     assert p.evaluate('track.paused && !track.muted')
     assert not errors,errors
+    print(kind,'seeking, windmill, replay and direct links passed',flush=True)
     if not args.phone:check_site(p)
     assert not errors,errors
     browser.close()
