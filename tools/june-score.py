@@ -1125,6 +1125,86 @@ def expanded():
     return a.perform(START,92,parts,times,width)
 
 
+class Locomotive:
+    """Dry location recordings. Levels are per channel at the final master."""
+
+    def __init__(self,mix,first,trim):
+        self.mix = mix
+        self.first = first
+        self.trim = trim
+        self.audio = {}
+
+    def span(self,at,n):
+        i = round((at-self.first)*SR)
+        assert i>=0 and i+n<=len(self.mix)
+        return self.mix[i:i+n]
+
+    def duck(self,at,duration,db,attack,release):
+        t = time(duration)
+        self.span(at,len(t))[:] *= amp(-db*fade(t,attack,release))[:,None]
+
+    def play(self,at,clip,offset,length,level,pan,attack,release,
+             rate=1.,band=(55,7500)):
+        if clip not in self.audio:
+            path = ROOT / "art/june/rail" / (clip+".flac")
+            pcm = subprocess.check_output(["ffmpeg","-v","error","-i",str(path),
+                                           "-ar",str(SR),"-ac","1","-f","f32le","-"])
+            self.audio[clip] = np.frombuffer(pcm,"<f4")
+        pcm = self.audio[clip]
+        t = time(length)
+        # Source is band limited. A slower wheel also has a lower pitch.
+        idx = (offset+t*rate)*SR
+        i = idx.astype(int)
+        assert i[0]>=0 and i[-1]+1<len(pcm)
+        x = o.band(pcm[i]+(pcm[i+1]-pcm[i])*(idx-i),*band)
+        rms = math.sqrt(np.mean(x*x))
+        x *= fade(t,attack,release)*amp(level-self.trim)/rms
+        p = pan if np.isscalar(pan) else np.linspace(*pan,len(t))
+        target = self.span(at,len(t))
+        target[:,0] += x*np.sqrt(1-p)
+        target[:,1] += x*np.sqrt(1+p)
+
+    def departure(self,leave,ramp,duration,db=0):
+        # Start with one long exhaust stroke, then shorten the interval
+        # between strokes in proportion to the crank's angular velocity.
+        self.duck(leave-.53,duration+.63,2.9,.59,.94)
+        self.play(leave-.39,"valve",0,.74,-29+db,-.19,.05,.48)
+        self.play(leave+.01,"rolling",.12,duration-.01,-23+db,(-.22,.37),.61,1.08,
+                  .93,(44,4600))
+        strokes = (.024,.49,.94,1.36,1.78)
+        for k in range(19):
+            dt = joint(.226*k,ramp)
+            if dt>duration-.26: break
+            speed = smooth(dt/ramp)
+            rate = .74+.55*speed
+            tail = 10*smooth((dt-duration+1.27)/1.25)
+            self.play(leave+dt,"exhaust",strokes[k%5],.366/rate,
+                      -24.9+db-.94*(k%2)-tail,-.24+.53*speed,.025,.127,
+                      rate,(78,3950))
+
+    def arrival(self,red,brake,halt):
+        # Let the approaching wheels lead the cut back to the train.
+        self.duck(red-2.04,halt-red+3.87,3.3,.75,1.67)
+        self.play(red-1.97,"rolling",3.43,brake-red+2.74,-21.8,(-.14,.13),.75,.59)
+        self.play(brake-.26,"rolling",7.14,halt-brake+.29,-23.2,(.07,.22),.42,1.43,
+                  .87,(55,3800))
+        # Two wheelsets catch at different pitches. Keep the final metal
+        # scrape and joint knock in their original order at the last turn.
+        self.play(brake,"steel",.72,1.94,-24.7,-.08,.14,.29)
+        self.play(brake+.43,"steel",2.93,halt-brake-.36,-26.9,.27,.28,.23,
+                  .73,(132,5800))
+        self.play(halt-1.62,"steel",6.19,2.02,-24.2,.18,.17,.32)
+        # Slack goes out of the coupling before the driver vents the line.
+        self.play(halt-.056,"steel",7.75,.34,-25.7,.14,.012,.21,.65,(69,3910))
+        self.play(halt+.066,"valve",.01,1.89,-29.8,.17,.086,1.32,.81,(160,5330))
+
+
+def dub_train(x,trim):
+    train = Locomotive(x,START,trim)
+    train.departure(transport(4.3),mapped_duration(4.3,3.47),mapped_duration(4.3,6.7))
+    train.arrival(transport(25.54),transport(25.70),transport(28.80))
+
+
 def chapter():
     # Close the entire musical bus, including its reverb, before the
     # worker appears. The same dry machine pattern runs in real time.
@@ -1177,9 +1257,10 @@ def verify(path,previous):
 
 def render():
     x = chapter()
+    trim = 4.8  # Keep June’s original gain through the unscored passage.
+    dub_train(x,trim)
     raw = ["-f","f32le","-ar",str(SR),"-ac","2","-i","-"]
     loudness,_,peak = o.meter(raw,x.astype("<f4").tobytes())
-    trim = 4.8  # Keep June’s original gain through the unscored passage.
     print(f"June before mix  {loudness:.1f} LUFS  {peak:.1f} dBTP  trim {trim:+.1f} dB")
     previous = j.decoded(PREVIOUS)
     assert len(previous)==JUNE*SR
