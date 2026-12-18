@@ -61,9 +61,7 @@ TARGET = (9,19,30,40,51,60,69)
 ROOM_SHIFT = 22
 PINS = tuple(75.12+.306*i for i in range(8))
 PATCHES = np.linspace(84.48,87.84,37)
-TYPING = (115,115.19,115.31,115.56,115.83,116.15,116.42,116.57,116.93,117.12,
-          117.42,117.58,117.85,118.07,118.29,118.5,118.66,118.93,119.03,119.31)
-WORDS = np.linspace(119.72,121.90,61)
+DECODED = (115.60,116.59,117.58,118.75)
 
 
 def transport(at):
@@ -155,8 +153,8 @@ def pulse(at,level,side=0):
     t = time(.28)
     phase = TAU*(57*t+2.16*(1-np.exp(-t/.019)))
     head = np.sin(phase)+.38*np.sin(2*phase+.23)
-    contact = .34*noise(t,114,1203)*np.exp(-t/.008)
-    x = (head*np.exp(-t/.071)+contact)*fade(t,.0012,.09)
+    contact = .11*noise(t,114,620)*np.exp(-t/.011)
+    x = (head*np.exp(-t/.071)+contact)*fade(t,.006,.09)
     place(at,x,level,side,.066,.029)
 
 
@@ -189,12 +187,6 @@ def groove(at,end,root,voicing,lift=0):
         clav(on,key,level,pan,.59)
         if i in (1,4):
             clav(on+.75*beat,key+12,level-7.4,-pan,.62,.36)
-    # A light brush of wire against a metal edge, just behind the beat.
-    for step in (1.012,3.013):
-        t = time(.127)
-        wire = noise(t,1310,6417)+.63*noise(t,330,830)
-        x = wire*np.exp(-t/.024)*fade(t,.0021,.058)
-        place(at+beat*step,x,-36.3+.46*lift,.24,.11,.16)
     axle(at+3.48*beat,root+12,-31.4+lift,.48*beat)
 
 
@@ -364,24 +356,6 @@ def signal(at,proceed):
         electric(at,78,-26.2,side,1.91,.41)
 
 
-def joint(distance,span):
-    """Invert the integrated speed ramp from src/june/timing.ts.
-
-    Distance is measured in seconds of travel at cruising speed. The
-    locomotive eases up over 3.47 s, or eases down in reverse over 3.1 s.
-    """
-    if distance>=span/2:
-        return distance+span/2
-    lo,hi = 0.,1.
-    for _ in range(34):
-        u = .5*(lo+hi)
-        if span*u**3*(1-.5*u)<distance:
-            lo = u
-        else:
-            hi = u
-    return span*(lo+hi)*.5
-
-
 def induction():
     # Much shorter than the electric piano, a spun-up bank of slightly
     # detuned oscillators opens on the offbeats. The delay runs along
@@ -418,8 +392,8 @@ def induction():
 
 def rails():
     signal(3.60,True)
-    # A small flywheel under tension. The pitch climbs, then its motion
-    # becomes the paired piston beat. Keep the centre free for the bass.
+    # Let pitch carry the acceleration. A second pulse tracking the
+    # wheels would drift in and out of time with the music.
     t = time(mapped_duration(4.3,7.63))
     ramp = mapped_duration(4.3,3.47)
     u = smooth(t/ramp)
@@ -427,24 +401,8 @@ def rails():
     phase = TAU*np.cumsum(f)/SR
     hum = .76*np.sin(phase)+.47*np.sin(phase*2+.31)+.23*np.sin(phase*4+.87)
     air = noise(t,94,480)+.27*noise(t,563,2270)
-    wobble = .74+.23*np.cos(TAU*np.cumsum(4*u)/(SR*mapped_duration(4.3,1)))
-    steam = (.65*hum+.51*air)*wobble
+    steam = (.65*hum+.51*air)*(.68+.15*u)
     place(4.30,steam*fade(t,.35,2.03),-30.3,-.09+.39*u,.17,.24)
-    # Each pair of wheelsets travels the same distance through the
-    # motion ramp, then crosses 4.4 joints per second at full speed.
-    o.tap(4.30,-32.6,-.19,.63)
-    for i in range(18):
-        for wheel in range(2):
-            dt = joint(.045+.25*i+.056*wheel,3.47)
-            u = smooth(dt/3.47)
-            t = time(.174)
-            r = uniform(.95,1.08)
-            flange = resonance(t*r,[(148,.73,.041),(286,.91,.033),
-                                     (781,.53,.019),(1542,.22,.023)])
-            flange += .31*noise(t,710,3320)*np.exp(-t/.009)
-            side = -.27+.44*u+.06*wheel
-            level = -32.3+1.7*u-wheel*3.72-4*max(0,dt-4.83)
-            place(4.30+dt,flange*fade(t,.0018,.049),level,side,.24,.1)
     crossing(9.49,2.63,-1,-35.7,.41)
 
 
@@ -567,12 +525,6 @@ def brake():
     tread = np.sin(phase)+.54*np.sin(2.012*phase)+.31*np.sin(4*phase)
     x = (.54*tread+noise(t,105,646)+.24*noise(t,672,1930))*np.sqrt(v)
     place(25.70,x*fade(t,.34,.47),-34.1,.09+.21*v,.21,.17)
-    for i in range(6):
-        dt = 3.1-joint(1.50-.25*i,3.10)
-        t = time(.219)
-        rim = resonance(t,[(156,.67,.048),(291,.93,.039),(799,.34,.021)])
-        grit = .23*noise(t,710,2920)*np.exp(-t/.011)
-        place(25.7+dt,(rim+grit)*fade(t,.0017,.091),-35-i*.84,.18,.13,.13)
     o.tap(28.80,-32.4,.16,1.09)
     for side in (-.26,.31):
         o.air(28.31,2.37,-41.4,621,4860,side,.49,1.81,.22)
@@ -742,14 +694,12 @@ def chromosome():
     ribbon(62.78,69,-34.4,2.31,.24)
     # Clarinet and bowed strings return the note to the family of
     # the earlier D chords. No electronic attacks under the confirmation.
-    section(63.97,3.63,(50,57,64,66),-32.1,.86,1.11)
-    bass(64.30,38,-28.8,2.45)
-    piano(64.30,62,-25.6,-.11,2.77,.61)
-    wind(64.30,69,-31.6,1.41,False)
-    for i,note in enumerate((66,69,74)):
-        harp(64.36+.089*i,note,-30.7-.58*i,-.18+.13*i,2.46)
-    strings(64.08,2.79,74,-32.4,-.24,.21,.77,.89,4)
-    piano(65.73,66,-27.6,-.13,2.44)
+    section(63.97,3.63,(50,57,64,66),-33.4,1.05,1.11)
+    bass(64.30,38,-29.8,2.45)
+    piano(64.30,62,-28.1,-.11,2.77,.43)
+    wind(64.30,62,-32.4,1.71,False)
+    strings(64.08,2.79,74,-34.4,-.24,.21,.91,.89,4)
+    piano(65.73,66,-29.4,-.13,2.44)
 
 
 def fleet():
@@ -881,12 +831,12 @@ def latches():
         rate = uniform(.93,1.1)
         catch = resonance(t*rate,[(279,.65,.019),(621,.63,.014),(1198,.44,.009),
                                   (1973,.21,.008)])
-        catch += .51*noise(t,783,4420)*np.exp(-t/.0034)
-        level = -33.7+uniform(-.69,.61)+(1.82 if i%4==0 else 0)
+        catch += .12*noise(t,671,1950)*np.exp(-t/.005)
+        level = -38.7+uniform(-.69,.61)+(1.82 if i%4==0 else 0)
         if i==36:
             catch += resonance(t,[(144,.72,.038),(327,.68,.027)])
             level = -28.3
-        place(at,catch*fade(t,.00091,.041),level,pan,.14,.076)
+        place(at,catch*fade(t,.005,.041),level,pan,.14,.076)
 
 
 def cloth(at,span,level,side):
@@ -1049,8 +999,8 @@ def traces():
         at = 113.80+.296*i
         electric(at,note,-27.7-.38*i,.13,1.17,.69)
         clav(at+.15,note+12,-34.8,.39-i*.17,.46)
-    # Use the typewriter as the high percussion. The original terminal
-    # melody comes through in the electric keys below each pair of hands.
+    # The keys keep the pulse behind the recording. Each word resolves
+    # on an existing note, so there is only one audible clock.
     for i,(at,end,root,chord,keys) in enumerate((
         (115,116.59,31,(43,50,59,66),(67,71,74)),
         (116.59,118.17,38,(50,57,64,66),(69,74,76)),
@@ -1070,7 +1020,7 @@ def traces():
         ribbon(at+.47,chord[2]+12,-34.6+.68*i,1.62,.34)
     section(119.43,1.78,(43,50,59,62),-31.4,.53,.69)
     section(120.62,1.83,(45,52,61,67),-30.2,.49,.69)
-    # The last words trace the same rising line that crossed the train
+    # First snow traces the same rising line that crossed the train
     # signal. Let the high D catch the crest and leave E underneath it.
     for i,(key,on) in enumerate(zip((67,69,71,74,76,81),(119.72,120.09,120.46,120.83,121.20,121.57))):
         pulse(on,-29.2+.37*i)
@@ -1100,35 +1050,22 @@ def traces():
         harp(122+.074*i,key,-29.3-.47*i,-.26+.14*i,2.34)
 
 
-def typing():
-    # Each key has a different cap and the same soft desk mat below it.
-    for i,at in enumerate(TYPING):
-        t = time(.146)
-        side = .04+.22*math.sin(i*.98)
-        r = uniform(.87,1.08)
-        cap = resonance(t*r,[(241,.68,.024),(489,.57,.019),(883,.52,.015),
-                             (1521,.39,.011),(3074,.16,.008)])
-        touch = .59*noise(t,913,5100)*np.exp(-t/.0056)
-        level = -29.9+uniform(-1.03,.93)
-        place(at,(cap+touch)*fade(t,.0009,.047),level,side,.141,.028)
-        seat = resonance(t*r,[(214,.73,.013),(779,.57,.011),(1327,.4,.007)])
-        place(at+uniform(.053,.071),seat*fade(t,.0014,.056),level-7.6,side,.113,.026)
-
-
-def words():
-    # A stream of 61 luminous attacks. Keep the onset precise, but
-    # overlap the tails until they read as one spreading wave.
-    for i,at in enumerate(WORDS):
-        u = i/60
-        chord = (62,67,71,74,78) if i<31 else (61,64,69,73,76)
-        key = chord[(0,2,1,3,2,4,3,1)[i%8]]+12
-        t = time(.44)
-        f = hz(key)*uniform(.998,1.002)
-        tone = resonance(t,[(f,1,.099),(f*2.016,.25,.041),(f*.502,.57,.067)])
-        grit = .22*noise(t,1410,4770)*np.exp(-t/.009)
-        pan = .69*math.sin(TAU*(1.81*u-.24))*(1-.31*u)
-        level = -37.2+4.68*u+uniform(-.84,.71)
-        place(at,(tone+grit)*fade(t,.0054,.13),level,pan,.12,.49)
+def decoding():
+    # Follow four pulses across the stereo field from sensor to CRT.
+    # A bowed harmonic comes into tune at each word, without a key strike.
+    for at,key in zip(DECODED,(71,69,76,76)):
+        t = time(1.38)
+        u = smooth(t/.72)
+        f = hz(key+12)*(1-.027*(1-u)**2)
+        phase = TAU*np.cumsum(f)/SR
+        x = np.sin(phase)+.22*np.sin(phase*1.999)+.49*np.sin(phase*.50)
+        place(at-.72,x*fade(t,.72,.66),-33.3,.47-.61*u,.10,.46)
+    # A wash of upper harmonics opens as the windmill turns white.
+    for i,key in enumerate((79,83,86,88)):
+        t = time(2.17)
+        f = hz(key)
+        x = np.sin(TAU*f*t)+.48*np.sin(TAU*f*1.0032*t)
+        place(119.58+.113*i,x*fade(t,.61,1.56),-39.4-.61*i,(-1)**i*.42,.11,.48)
 
 
 def expanded():
@@ -1168,7 +1105,7 @@ def chapter():
     at = (78+ROOM_SHIFT-START)*SR
     x[at:at+len(chip)] += chip
     del chip
-    lab = a.perform(111,LENGTH,((526,traces),(527,typing),(528,words)),
+    lab = a.perform(111,LENGTH,((526,traces),(527,decoding)),
                     (111,113,115,118,121,122,124),(1,1.17,.91,.96,1.19,1.13,.98))
     lab[:round(1.5*SR)] = 0
     x[(111-START)*SR:] += lab
