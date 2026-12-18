@@ -94,7 +94,7 @@ function crossing(c:C,t:number){
 function sunset(c:C,a:JulyArt,f:ReturnType<typeof stage>,t:number){
   c.save();lens(c,f)
   panorama(c,a.highlands,f,'#84a9c2','#131b25')
-  if(f.top<4){
+  if(f.top<41){
     c.fillStyle=tint(c,0,Math.min(f.top,-80),0,41,'#152c43','#4e7fa7bf','#86adcd00')
     c.fillRect(f.left-2,f.top-2,f.width+4,44-f.top)
   }

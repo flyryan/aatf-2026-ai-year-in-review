@@ -2,7 +2,7 @@
 import {type C,type Point,paint,ease,oval,mix,spot,tint,windowed} from '../overture/paint.ts'
 import {mod,rand,sat} from '../stage/math.ts'
 import {dolly} from '../march/camera.ts'
-import {at,amber,filament,flare,lens,mint,panorama,shot,stage,xy} from './frame.ts'
+import {at,amber,filament,flare,lens,lowerEdge,mint,panorama,shot,stage,xy} from './frame.ts'
 import {beat} from './timing.ts'
 import {inkAt} from './letter.ts'
 import type {JulyArt} from './art.ts'
@@ -165,9 +165,12 @@ function power(c:C,t:number){
 export function silicon(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   const q=low?69.04:t,f=factoryView(w,h,q)
   c.save();lens(c,f)
-  panorama(c,a.foundry,f,'#0b1a30','#171725')
+  panorama(c,a.foundry,f,'#0b1a30',null)
   wafer(c,q)
   power(c,q)
+  // The last three pins run all the way to the edge of the painted
+  // board. They and their reflections disappear together on tall screens.
+  lowerEdge(c,f,'#171725')
   c.save()
   c.transform(.957,.26,-.61,.68,511.4,270.7)
   c.textAlign='center';c.textBaseline='middle';c.fillStyle='#512915';c.font='bold 17px Georgia, serif'

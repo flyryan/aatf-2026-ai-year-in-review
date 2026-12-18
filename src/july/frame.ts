@@ -6,6 +6,7 @@ export {shot,lens,bottom,at,type Frame}
 export const sky='#081929'
 export const amber='#ffd17a'
 export const mint='#85f5e8'
+const edge=3000/7
 
 export function stage(w:number,h:number,x:number,y:number,span:number,phone:number,ux=.69,uy=.512,py=.637){
   const aspect=w/h
@@ -16,24 +17,28 @@ export function stage(w:number,h:number,x:number,y:number,span:number,phone:numb
 // The paintings are 21:9 panoramas. Frame each lens inside the artwork.
 // Fade to the colour of the room beyond its borders on tall phones.
 // Never stretch a sill, bridge pier or reflection to fill the canvas.
-export function panorama(c:C,im:HTMLImageElement,f:Frame,above=sky,below='#0a1522'){
+export function lowerEdge(c:C,f:Frame,below:string){
+  const hi=bottom(f)
+  if(hi<=edge-68)return
+  c.fillStyle=tint(c,0,edge-68,0,edge,below+'00',below+'40',below)
+  c.fillRect(-1,edge-68,1002,69)
+  if(hi>edge){c.fillStyle=below;c.fillRect(f.left-1,edge-1,f.width+2,hi-edge+2)}
+}
+export function panorama(c:C,im:HTMLImageElement,f:Frame,above=sky,below:string|null='#0a1522'){
   const lo=f.top,hi=bottom(f),l=f.left,r=l+f.width
-  const end=3000/7
   c.fillStyle=above;c.fillRect(l-1,lo-1,r-l+2,hi-lo+2)
-  c.drawImage(source(im),0,0,1000,end)
-  if(lo<32){
+  c.drawImage(source(im),0,0,1000,edge)
+  // Start each feather at its transparent end so a moving camera never
+  // switches the treatment of pixels that are already on screen.
+  if(lo<52){
     c.fillStyle=tint(c,0,0,0,52,above,above+'65',above+'00');c.fillRect(-1,-1,1002,54)
   }
-  if(hi>end-22){
-    c.fillStyle=tint(c,0,end-68,0,end,below+'00',below+'40',below)
-    c.fillRect(-1,end-68,1002,69)
-    if(hi>end){c.fillStyle=below;c.fillRect(l-1,end-1,r-l+2,hi-end+2)}
-  }
-  if(l<28){
+  if(below!==null)lowerEdge(c,f,below)
+  if(l<89){
     c.fillStyle=tint(c,0,0,89,0,above,above+'00')
     c.fillRect(l-1,lo-1,91-l,hi-lo+2)
   }
-  if(r>992){
+  if(r>901){
     c.fillStyle=tint(c,901,0,1000,0,above+'00',above)
     c.fillRect(901,lo-1,r-900,hi-lo+2)
   }

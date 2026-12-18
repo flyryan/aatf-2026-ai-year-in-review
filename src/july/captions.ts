@@ -19,8 +19,10 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   // Keep a constant backing through headline changes, even on cuts
   // from a dark room to the sunlit hall.
   if(small){
-    const end=y+size*9.62
-    c.fillStyle=tint(c,0,0,0,end,sky,sky+'ff',sky+'f1',sky+'ce',sky+'7c',sky+'00')
+    // Hold the dark sky behind the last line as the bright city rises
+    // into frame. Keep the same profile across all eleven headlines.
+    const end=y+size*10.54
+    c.fillStyle=tint(c,0,y,0,end,sky,sky+'ff',sky+'f9',sky+'ed',sky+'cd',sky+'6a',sky+'00')
     c.fillRect(0,0,w,end)
   }else{
     c.save();c.scale(.657*w,Math.max(.98*h,size*18.7))
