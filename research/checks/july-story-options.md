@@ -36,9 +36,9 @@ Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its m
 
 [openai.com](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [OpenAI’s follow-up investigation](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) · [AATF · July 22](https://news.aatf.ai/?date=2026-07-22&category=news#item-a7786b3cd46b) · [Hugging Face’s disclosure](https://huggingface.co/blog/security-incident-july-2026) · [How Opus and Fable responded](https://huggingface.co/blog/agent-intrusion-technical-timeline) · [AATF · July 21](https://news.aatf.ai/?date=2026-07-21&category=news#item-f8fbb3064a44)
 
-### July 27 · 9:08 · Moonshot released the weights of its 2.8-trillion-parameter Kimi K3
+### July 27 · 9:08 · Moonshot released the weights for Kimi K3
 
-Moonshot introduced Kimi K3 on July 16. Eleven days later developers could download the model weights and run it under Moonshot’s license. The model accepts text, images and video.
+Moonshot introduced Kimi K3 on July 16. The model has 2.8 trillion parameters and accepts text, images and video. On July 27, developers could download the weights and run Kimi K3 on their own servers under Moonshot’s license.
 
 [huggingface.co](https://huggingface.co/moonshotai/Kimi-K3) · [AATF · July 28](https://news.aatf.ai/?date=2026-07-28&category=news#item-af1695d8bc2e) · [kimi.com](https://www.kimi.com/en/blog/kimi-k3) · [AATF · July 17](https://news.aatf.ai/?date=2026-07-17&category=news#item-27afa1e5bdaf)
 

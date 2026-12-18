@@ -8,7 +8,8 @@ faults=[]
 scenes=[
     (500.2,'Fable 5'),(509.2,'AtCoder'),(516.25,'48 World Cup teams'),
     (521.89,'in three dimensions'),(529.63,'escaped a sandbox'),
-    (537.14,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(545.35,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),(551.4,'Kimi K3'),
+    (537.14,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(545.35,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),
+    (551.4,'Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.'),
     (559.3,'1,100 tech'),(566.1,'costs by 20%'),(572.62,'13.3% to 38.3%'),
     (577.27,'13.3% to 38.3%')]
 

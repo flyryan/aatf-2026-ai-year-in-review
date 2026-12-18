@@ -82,8 +82,8 @@
       }
     },
     {
-      "title": "Moonshot released the weights of its 2.8-trillion-parameter Kimi K3",
-      "copy": "Moonshot introduced Kimi K3 on July 16. Eleven days later developers could download the model weights and run it under Moonshot’s license. The model accepts text, images and video.",
+      "title": "Moonshot released the weights for Kimi K3",
+      "copy": "Moonshot introduced Kimi K3 on July 16. The model has 2.8 trillion parameters and accepts text, images and video. On July 27, developers could download the weights and run Kimi K3 on their own servers under Moonshot’s license.",
       "refs": [
         "b10",
         "m60"
@@ -91,7 +91,7 @@
       "film": {
         "order": 6,
         "seconds": 6,
-        "line": "Moonshot released all 2.8 trillion parameters of its Kimi K3 model.",
+        "line": "Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.",
         "move": "Leave the terminal as the date changes to July 27. Follow the light from the servers around the brass rim. Eight glass panels light up and send rays outward as Moonshot makes Kimi K3 available to download.",
         "sound": "Each glass panel rings as it lights up. A rush of air follows the outgoing rays over the harp and violins."
       }
