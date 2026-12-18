@@ -43,6 +43,10 @@ The browser draws and animates the train, pin mechanisms, globe, needle, electri
 
 The globe uses [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), in the public domain. [The local rings](../../src/june/land.json) store alternating longitude and latitude in hundredths of a degree, rounded from [the GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson). The source file’s SHA-256 is `9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9`.
 
+### The city outside the window
+
+The [December city study](../studies/december-city-study.webp) sets the direction for the second half. Seven [June briefs](../briefs/june-jalapeno.json) used that drawing as a reference. The railway skyline and the lights inside Jalapeño give the audience a first glimpse of the city that Skunky could see from his window in December. The [study brief](../briefs/december-city-study.json) and [generation record](../studies/december-city-study.json) are separate from June’s 29 images.
+
 ## Build and check the local player
 
 The tracked plates and score suffice to build June. Run these from the project root. The browser checks run without sending audio to the computer’s speakers.

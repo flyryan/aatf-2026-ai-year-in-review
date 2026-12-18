@@ -1,0 +1,11 @@
+{
+  "name": "december-city-study",
+  "model": "google/gemini-nano-banana-3",
+  "provider": "OpenRouter",
+  "width": 2720,
+  "height": 1530,
+  "alpha": false,
+  "sha256": "6b86056aac5d9a5cfa8ed1c49a89d726b4fbc60587d2ec36575f5655d475f26b",
+  "costUSD": 0.0827205,
+  "previewSHA256": "cdec92e1c654c43c79d36f7cda6200c5901a1b0fa0593c3fcccee945225477f7"
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint a single breathtaking widescreen frame near the end of a hand-inked animated feature. Its intent is wonder and hope. Pay off the very same quiet river city of reference one and the same beloved little skunk as reference two. Over his shoulder and just to one side from inside his high window. His head, prominent white quiff, two round ears, happy toothless profile with a dark amber eye lit up watching this view, black and white tail and warm red bandana frame the lower LEFT foreground, at the familiar worn walnut desk with an open cream notebook, pencil and the old green banker's lamp. The city beyond fills 85% of the wide composition. Still exactly the same street grid leading into the distance, but now thousands of amber and cool turquoise lights trace its avenues and rise in slender curving threads of light off the rooftops. An optimistic future city of research labs, quiet elevated transparent trains, roof gardens, glass spires and domes opening onto the dawn in the distance. The threads resolve into one immense luminous whimsical three-dimensional armillary sphere of orbital arcs and stars made of intricate ribbons of handwritten golden mathematics from his notebook, including an elegant pearl-white spiral of fluid lines around the centre rising into the last stars in the sky. Several small ivory origami airplanes bank toward the horizon. One glowing little gold glasswing butterfly on the windowsill. A beautiful sense of enormous scale and optimism with the focal light glowing in the distance and near that familiar red bandana. Deep ultramarine indigo, rose apricot dawn, delicate teal and gold glints. Cinematic panoramic depth, atmospheric perspective and dramatic hand-drawn silhouettes. Same confident delicate brushwork and inked 2D traditional full animation painting style as all references, no photorealism, no 3D render, no HUD, no logos, no text, captions or numbers, no border.",
+  "refs": [
+    "masters/overture-skyline.png",
+    "masters/may-typing.png",
+    "masters/april-glasswing.png",
+    "masters/overture-desk.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2240
+}
