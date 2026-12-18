@@ -32,8 +32,8 @@ def controls(p,selectors):
 def open_player(p,url):
     p.goto(url)
     expect(p.locator('#start .invitation')).to_have_text('Play May',timeout=25000)
-    expect(p.locator('#start time')).to_have_text('1:33')
-    expect(p.locator('#full time')).to_have_text('5:31')
+    expect(p.locator('#start time')).to_have_text('2:16')
+    expect(p.locator('#full time')).to_have_text('6:14')
     assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not faults,faults
 
@@ -58,7 +58,7 @@ def touch_rail(b):
                  viewport={'width':390,'height':844})
     silence(p)
     p.on('pageerror',lambda e:faults.append(str(e)))
-    p.goto(base+'#t=284.7')
+    p.goto(base+'#t=317.7')
     state(p,'paused')
     device=p.context.new_cdp_session(p)
     slider=p.locator('#angle')
@@ -79,7 +79,7 @@ def touch_rail(b):
             device.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
             expect(slider).to_have_value(str(end))
             state(p,'paused')
-            assert read(p)==284.7
+            assert read(p)==317.7
             assert any(0<v<30 for v in values),values
             assert all(sign*(y-x)>=0 for x,y in zip(values,values[1:])),values
     p.locator('#play').tap()
@@ -93,7 +93,7 @@ def touch_rail(b):
     print('Continuous touch drags, rotation and keyboard activation passed',flush=True)
 
 def board(p):
-    seek(p,282.6)
+    seek(p,315.6)
     activated(p,'#play')
     state(p,'playing')
     expect(p.locator('#tiltInvite')).to_be_visible()
@@ -101,7 +101,7 @@ def board(p):
     activated(p,'#tiltInvite')
     state(p,'paused')
     frozen=read(p)
-    assert 282.6<=frozen<285.2
+    assert 315.6<=frozen<318.2
     expect(p.locator('#tiltInvite')).to_be_hidden()
     expect(p.locator('#pinGrip')).to_be_visible()
     def drag(direction):
@@ -120,7 +120,7 @@ def board(p):
     expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
     drag(-1)
     expect(p.locator('#angle')).to_have_attribute('aria-valuetext','0 degrees, 7 pairs one unit apart')
-    seek(p,284.7)
+    seek(p,317.7)
     expect(p.locator('#tilt')).to_be_visible()
     controls(p,'#tilt input,#pinGrip,#modes button,#bar button,#position')
     state(p,'paused')
@@ -133,7 +133,7 @@ def board(p):
     assert p.locator('#screen').evaluate('c=>c.toDataURL()')!=start
     p.keyboard.press('ArrowLeft')
     expect(p.locator('#angle')).to_have_attribute('aria-valuetext','29.9 degrees, 7 pairs one unit apart')
-    assert read(p)==284.7
+    assert read(p)==317.7
     p.keyboard.press('Home')
     r=p.locator('#angle').bounding_box()
     x,y=r['x']+r['width']-2,r['y']+r['height']/2
@@ -146,13 +146,13 @@ def board(p):
     state(p,'playing')
     expect(p.locator('#tilt')).to_be_hidden()
     expect(p.locator('#pinGrip')).to_be_hidden()
-    p.wait_for_function('track.currentTime>284.8')
+    p.wait_for_function('track.currentTime>317.8')
     p.keyboard.press('k')
     state(p,'paused')
-    assert 284.7<read(p)<286.7
-    seek(p,289)
+    assert 317.7<read(p)<319.7
+    seek(p,322)
     expect(p.locator('#angle')).to_have_attribute('aria-valuetext','30 degrees, 9 pairs one unit apart')
-    seek(p,295)
+    seek(p,328)
     expect(p.locator('#tilt')).to_be_hidden()
     print('Pin control, resize, suspension and resume passed',flush=True)
 
@@ -176,8 +176,9 @@ with sync_playwright() as pw:
     p.keyboard.press('k')
     state(p,'paused')
     board(p)
-    for t,phrase in [(239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(270,'Make it snow.'),
-        (278,'Erdős'),(289,'nine pairs'),(293,'any factor'),(296,'Erdős'),(300,'any factor'),(303,'10,000'),(313,'$65 billion'),(320,'hundreds'),(326,'11 days')]:
+    for t,phrase in [(239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(268,'zero-day'),(273,'Daybreak'),
+        (280,'power plant'),(284,'3 of 10'),(293,'93 AI agents'),(303,'Make it snow.'),
+        (311,'Erdős'),(322,'nine pairs'),(326,'any factor'),(329,'Erdős'),(333,'any factor'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),(356,'$65 billion'),(363,'hundreds'),(369,'11 days')]:
         seek(p,t)
         assert abs(read(p)-t)<.01
         label=p.locator('#screen').get_attribute('aria-label')
@@ -186,29 +187,29 @@ with sync_playwright() as pw:
     activated(p,'#info')
     expect(p.locator('#month')).to_have_value('238')
     sec=p.locator('[data-sources="238"]')
-    assert sec.locator('section').count()==8
-    assert sec.locator('details').count()==26
-    print('Scene descriptions, arbitrary seeking and 34 source entries passed',flush=True)
+    assert sec.locator('section').count()==12
+    assert sec.locator('details').count()==23
+    print('Scene descriptions, arbitrary seeking and 12 film notes and 23 additional reports passed',flush=True)
     audit(p,'sources')
     activated(p,'#story-s24 button')
     state(p,'playing')
-    p.wait_for_function('track.currentTime>276.1&&!track.seeking')
-    assert 276<=read(p)<278
+    p.wait_for_function('track.currentTime>309.1&&!track.seeking')
+    assert 309<=read(p)<311
     p.keyboard.press('k')
     activated(p,'#reduce')
     expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
-    for i,t in enumerate([241,252,263,271,279,284,289,293,298,307,315,328]):
+    for i,t in enumerate([241,252,263,268,273,280,284,291,296,304,312,317,322,326,331,341,350,358,371]):
         seek(p,t)
         p.screenshot(path=out/f'reduced-{i}.jpg',quality=88)
-    seek(p,331);state(p,'end')
+    seek(p,374);state(p,'end')
     controls(p,'#bar button,#modes button,#position')
     activated(p,'#replay');state(p,'playing')
     assert 238<=read(p)<240
     p.goto('about:blank')
-    open_player(p,base+'#t=286')
+    open_player(p,base+'#t=319')
     state(p,'paused')
     expect(p.locator('#tilt')).to_be_visible()
-    assert read(p)==286
+    assert read(p)==319
     if not phone:touch_rail(b)
     assert not faults,faults
     print('PASS',engine,flush=True)

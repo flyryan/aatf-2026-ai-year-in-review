@@ -1,26 +1,29 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
-import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt,linkAt} from '../src/may/timing.ts'
+import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt,linkAt,trials,powerOn,proofs} from '../src/may/timing.ts'
 import {news,descriptions} from '../src/may/copy.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,mx,my,yaw,slant,placement} from '../src/may/pins.ts'
 import {arm,lower,upper,span,tool,strip} from '../src/may/folding.ts'
 import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
 import {framing} from '../src/may/typingFrame.ts'
 import {ring} from '../src/may/field.ts'
+import {trialCount,deskFrame} from '../src/may/dispatch.ts'
+import {agentCount,jobs,bootFrame} from '../src/may/boot.ts'
+import {proofCount,results,sequences,sequenceCount,stars,starPath} from '../src/may/nexus.ts'
 import {wingPose} from '../src/may/hall.ts'
 import {april} from '../src/april/timing.ts'
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' vs '+b)
 const read=file=>readFileSync(file,'utf8')
-test('May adds eight dated scenes and 26 supporting reports to the approved April cut',()=>{
+test('May adds 12 dated scenes and 23 supporting reports to the approved April cut',()=>{
   const chapter=JSON.parse(read('research/outline/05.json'))
   const sections=[chapter,...chapter.beats].filter(s=>s.film).sort((a,b)=>a.film.order-b.film.order)
-  const refs=['primitive-paper','molmoact2','w32','m44','s24','glasswing-update','w36','m45']
+  const refs=['primitive-paper','molmoact2','w32','gtig-may','cooling-tower','antigravity-os','m44','s24','nexus-preprint','glasswing-update','w36','m45']
   assert.deepEqual(sections.map(s=>s.refs[0]),refs)
-  assert.deepEqual(sections.map(s=>s.film.seconds),[9,10,8,11,25,10,7,13])
+  assert.deepEqual(sections.map(s=>s.film.seconds),[9,10,8,11,11,11,11,25,10,10,7,13])
   assert.equal(may.start,april.end)
-  assert.equal(length,331)
+  assert.equal(length,374)
   assert.equal(chapter.seconds,may.end)
   let spent=0
   for(const [i,s] of sections.entries()){
@@ -28,14 +31,16 @@ test('May adds eight dated scenes and 26 supporting reports to the approved Apri
     assert.ok(news.some(n=>n.at===spent))
     spent+=s.film.seconds
   }
-  assert.equal(spent,93)
+  assert.equal(spent,136)
   assert.deepEqual(descriptions.map(d=>d[0]),news.map(n=>may.start+n.at))
   const html=read('may.html').split('data-sources="238"')[1].split('</dialog>')[0]
   assert.deepEqual(Array.from(html.matchAll(/<section id="story-([^"]+)"/g),m=>m[1]),refs)
   const jumps=Array.from(html.matchAll(/data-jump="(\d+)"[^>]+>.*?May (\d+)<\/button>/g))
   assert.deepEqual(jumps.map(m=>+m[1]),starts.map(t=>t+may.start))
-  assert.deepEqual(jumps.map(m=>+m[2]),[1,5,6,19,20,22,28,28])
-  assert.equal((html.match(/<details>/g)||[]).length,26)
+  assert.deepEqual(jumps.map(m=>+m[2]),[1,5,6,11,13,19,19,20,21,22,28,28])
+  assert.equal((html.match(/<details>/g)||[]).length,23)
+  for(const label of ['May 12 · News','May 12 · Social','UK AI Security Institute','How Google built the prototype','AlphaProof Nexus preprint'])assert.ok(html.includes(label),label)
+  assert.equal((html.match(/arxiv.org\/abs\/2605\.20579/g)||[]).length,1)
   assert.match(html,/allenai.org\/blog\/molmoact2/)
   assert.match(html,/14c63373b151/)
   assert.match(html,/May 14 merge/)
@@ -50,9 +55,9 @@ test('The paper, robot arms, light switches and rods stay on the recorded cues',
   near(stepAt(0),2.5);near(stepAt(4),4.7)
   near(may.fold+fold.pinch,12);near(may.fold+fold.land,15.94)
   near(may.colossus+rowsAt(0),19.75);near(may.colossus+rowsAt(3),24.25)
-  near(linkAt(0),44.4);near(linkAt(6),45.96)
-  near(linkAt(7),49.50);near(linkAt(8),49.82)
-  assert.ok(linkAt(6)<may.tilt && may.lock<linkAt(7))
+  near(may.compass+linkAt(0),77.4);near(may.compass+linkAt(6),78.96)
+  near(may.compass+linkAt(7),82.50);near(may.compass+linkAt(8),82.82)
+  assert.ok(may.compass+linkAt(6)<may.tilt && may.lock<may.compass+linkAt(7))
 })
 
 test('The left compass leg stays on D as the right leg rotates onto E',()=>{
@@ -62,7 +67,7 @@ test('The left compass leg stays on D as the right leg rotates onto E',()=>{
   ]
   const [dx,dy]=project(pins(0)[3]),[ex,ey]=project(pins(0)[4])
   for(let i=0;i<=153;i++){
-    const {angle,span,x,y}=placement(40.36+i/100)
+    const {angle,span,x,y}=placement(2.36+i/100)
     const c=Math.cos(angle),s=Math.sin(angle)
     near(x-span*c/2-135*s,dx)
     near(y-span*s/2+135*c,dy)
@@ -84,9 +89,9 @@ test('Every slider stop preserves seven unit links and exactly 30° adds both di
       else assert.ok(Math.hypot(dx,dy)>1)
     }
   }
-  assert.equal(tiltAt(may.tilt),0)
-  near(tiltAt((may.tilt+may.lock)/2),15)
-  assert.equal(tiltAt(may.lock),30)
+  assert.equal(tiltAt(may.tilt-may.compass),0)
+  near(tiltAt((may.tilt+may.lock)/2-may.compass),15)
+  assert.equal(tiltAt(may.lock-may.compass),30)
 })
 
 test('The square lattice draws all 16 distinct points on the circle',()=>{
@@ -116,8 +121,9 @@ test('The Glasswing butterfly keeps its back to the camera with four rigid wings
 test('The final explanation stays legible for seven seconds after the last line appears',()=>{
   const last=news.find(s=>s.at===may.field+.1)
   const complete=last.at+last.follow[0]+.42
-  assert.ok(may.hall-.42-complete>=7)
-  assert.equal(may.start+may.hall,301)
+  assert.ok(may.nexus-.42-complete>=7)
+  assert.equal(may.start+may.nexus,334)
+  assert.equal(may.start+may.hall,344)
 })
 
 test('Each strike types exactly one letter or space, followed by a separate Enter',()=>{
@@ -206,5 +212,45 @@ test('Both rigid arms keep their corners from the pinch through touchdown',()=>{
     assert.deepEqual(flat(0),done(0))
     assert.ok(Math.abs(flat(0)[1]-done(span)[1])<3)
     assert.ok(done(span)[2]>flat(0)[2])
+  }
+})
+
+test('The desk, monitor and chart keep the score’s counts and accent times',()=>{
+  for(const [at,count] of [[trials,trialCount],[jobs.map(j=>j.at),agentCount],
+                             [proofs,proofCount],[sequences,sequenceCount]]){
+    for(const [i,t] of at.entries()){
+      assert.equal(count(t-.0001),i)
+      assert.equal(count(t),i+1)
+    }
+  }
+  assert.equal(trialCount(10),3)
+  near(may.range+trials[0],44.1);near(may.range+trials[2],45.44)
+  assert.deepEqual([0,1,2,3,4].map(row=>jobs.filter(j=>j.row===row).length),[5,10,18,26,34])
+  near(may.boot+powerOn,56.4)
+  assert.equal(agentCount(powerOn),93)
+  assert.equal(stars.length,353)
+  assert.equal(new Set(stars.map(s=>s.gx+','+s.gy)).size,353)
+  assert.equal(results.length,9)
+  assert.deepEqual(results.map(r=>r.label),['12 (i)','12 (ii)','125','138','152','741 (i)','741 (ii)','846','26'])
+  assert.equal(proofCount(5.6),9)
+  assert.equal(sequences.length,44)
+  near(may.nexus+sequences.at(-1),104.49)
+  for(const [i,{gx,gy}] of stars.entries()){
+    const [x,y]=starPath(i,0,[631,312],33)
+    assert.ok(Math.hypot(x-631-33*(gx*Math.cos(.07)-gy*Math.sin(.07)),
+      y-312-33*(gx*Math.sin(.07)+gy*Math.cos(.07)))<.001)
+  }
+})
+
+test('The news desk pans continuously. The windmill shot locks before typing.',()=>{
+  for(const [w,h] of [[390,844],[843,846],[990,867],[1280,720],[1600,600]]){
+    let last=deskFrame(w,h,9.3).left
+    for(let j=1;j<=210;j++){
+      const frame=deskFrame(w,h,9.3+j/60)
+      const travel=frame.left-last
+      assert.ok(travel>=0 && travel<frame.width*.01)
+      last=frame.left
+    }
+    for(const t of [-.16,0,1.5,4.2,10.8])assert.deepEqual(bootFrame(w,h,t),framing(w,h))
   }
 })

@@ -3,6 +3,8 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
+  'gtig-may':'Google Threat Intelligence Group’s May report','cooling-tower':'UK AI Security Institute’s May evaluation',
+  'antigravity-os':'How Google built the prototype',
   'primitive-paper':'Primitive sets and von Mangoldt chains',global5:'Lighthouse Reports’ methods and limitations',
   molmoact2:'Ai2’s real-world robot tests',
   m46:'Runway’s technical account',w31:'Report on the lawsuit',w32:'Anthropic’s SpaceX agreement',w33:'European AI rules',
@@ -53,6 +55,10 @@ const primary={
   m18:'Nano Banana 2 release',w16:'OpenAI’s funding announcement',government:'OpenAI’s Pentagon agreement'
 }
 const extras={
+  'gtig-may':'A zero-day exploit takes advantage of a flaw before a software fix is available. Both reports on the printer appeared on May 11.',
+  'cooling-tower':'Each lamp represents one attempt. Three lit lamps mean the model reached the goal three times. The exercise measured what it could do once it was inside the network.',
+  'antigravity-os':'One high-level prompt set off 15,314 model calls. Google says its engineers gave the system no further guidance. The windmill on Skunky’s monitor is AATF’s illustration of the computer starting up.',
+  'nexus-preprint':'The nine flags mark results under seven problem numbers. Two parts of 12 and two parts of 741 count separately. The team studied a variant of 26 and a question about differences for 138. The blue trail tracks the separate sequence results.',
   'primitive-paper':'Follow the chain on the paper. Each number divides the one before it. A set in which no number divides another can contain at most one number from that chain. The authors used many such paths and calculated how often they visited each number.',
   molmoact2:'For the fold, each gripper has to hang on to its corner as the cloth sags between them. AATF illustrated the motion with a towel in Skunky’s colors.',
   w32:'The deal covered all the computing capacity at Colossus 1. The aerial view is an illustration of the scale of the site.',
@@ -87,11 +93,24 @@ const link=(url,label)=>{
 }
 const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
 const day=date=>months[Number(date.slice(5,7))].slice(0,3)+' '+Number(date.slice(-2))
-function links(r){
-  return '<p class="references">'+[
-    ...r.sources.map(({url,label})=>link(url,label==='Source'?primary[r.id]??new URL(url).hostname.replace(/^www\./,''):label)),
-    ...r.archive.map((url,i)=>link(url,'AATF · '+day(new URL(url).searchParams.get('date'))+(r.archive.length>1?' ('+(i+1)+')':'')))
-  ].join(' · ')+'</p>'
+function links(r,related=[]){
+  const seen=new Set(),sources=[],archive=[]
+  for(const item of [r,...related]){
+    for(const {url,label} of item.sources){
+      if(seen.has(url))continue
+      seen.add(url)
+      sources.push(link(url,label==='Source'?primary[item.id]??new URL(url).hostname.replace(/^www\./,''):label))
+    }
+    for(const [i,url] of item.archive.entries()){
+      if(seen.has(url))continue
+      seen.add(url)
+      const query=new URL(url).searchParams
+      const suffix=r.id==='gtig-may'?(query.get('category')==='news'?' · News':' · Social'):
+        item.archive.length>1?' ('+(i+1)+')':''
+      archive.push(link(url,'AATF · '+day(query.get('date'))+suffix))
+    }
+  }
+  return '<p class="references">'+[...sources,...archive].join(' · ')+'</p>'
 }
 
 function chapter(month,start,end){
@@ -105,13 +124,18 @@ function chapter(month,start,end){
     const id=refs[0],record=index.get(id)
     if(!record||used.has(id)||!extras[id])throw Error('Check story ID '+id)
     used.add(id)
+    const related=month===5?refs.slice(1).map(ref=>{
+      if(!index.has(ref))throw Error('Missing related story '+ref)
+      used.add(ref)
+      return index.get(ref)
+    }):[]
     const date=id==='s3'?'Jan 6 & 12':day(record.date)
     if(id==='s3'){
       copy='Paul Erdős, Ronald Graham, Imre Ruzsa and Ernst Straus posed the question in 1975. '+copy
       record.sources.push({label:'1975 paper, p. 91',url:'https://static.renyi.hu/~p_erdos/1975-27.pdf#page=9'})
     }
     const ui='<section id="story-'+id+'"><button data-jump="'+time+'" aria-label="Play '+clock(time)+' · '+html(title)+'"><span aria-hidden="true">▶</span> '+clock(time)+' · '+date+'</button>'+
-      '<h3>'+html(title)+'</h3><p>'+html(copy)+'</p><p>'+html(extras[id])+'</p>'+links(record)+'</section>'
+      '<h3>'+html(title)+'</h3><p>'+html(copy)+'</p><p>'+html(extras[id])+'</p>'+links(record,related)+'</section>'
     time+=film.seconds
     return ui
   })

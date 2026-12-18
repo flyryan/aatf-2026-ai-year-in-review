@@ -316,7 +316,7 @@ At Google I/O, Google showed how users could upload video and ask Gemini to chan
 
 ### Google DeepMind’s AlphaProof Nexus proved 44 conjectures about integer sequences
 
-In a May 21 preprint, Google DeepMind reported that its agent solved nine of the 353 open Erdős problems it tried. In a separate test, it proved 44 of 492 conjectures from the On-Line Encyclopedia of Integer Sequences. Lean checked the proofs. Researchers checked that the mathematical statements in the code matched the original questions. Science published the study in October. [May 21 · arXiv](https://arxiv.org/abs/2605.22763v1)
+On May 21, Google DeepMind reported that AlphaProof Nexus had solved nine of the 353 questions it tried from the Erdős problem list. In a second test it proved 44 of 492 conjectures from the On-Line Encyclopedia of Integer Sequences. Lean checked the proofs. Researchers checked that the statements in code matched the questions. Science published the study in October. [May 21 · arXiv](https://arxiv.org/abs/2605.22763v1)
 
 ### Mythos helped Glasswing teams find over 10,000 high or critical security flaws
 

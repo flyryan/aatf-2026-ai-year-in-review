@@ -190,21 +190,21 @@ Rise above the data center as row after row lights up. *Four waves build to a ch
 
 **04:25–04:36** · 11 seconds
 
-> Google suspected AI helped criminals develop a zero-day exploit. It was the first such case its threat team had seen.
+> Google suspects criminals used AI to build a zero-day exploit. OpenAI launched Daybreak that day to help defenders find and fix flaws.
 
-Skunky reads Google’s May 11 report. Hold the finding and its attribution together. Keep OpenAI’s Daybreak announcement in the source notes. *The newsroom printer stops. Skunky lifts the report.* [May 11 · Google](https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access) · [May 11 · X](https://x.com/OpenAI/status/2053939702110269822)
+Print Google’s report. Advance the same roll to reveal Daybreak above it. Follow April’s butterfly across the desk. *The first relay sounds at 28.4 seconds. The second answers at 33.* [May 11 · Google](https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access) · [May 11 · X](https://x.com/OpenAI/status/2053939702110269822)
 
 **04:36–04:47** · 11 seconds
 
-> Mythos failed April’s power plant simulation. A newer version finished 3 of 10 trials with initial access and no active defenders.
+> In April, Mythos couldn’t finish a simulated attack on a power plant. A newer version succeeded in 3 of 10 attempts in May.
 
-Cut to a model power station marked “UK lab simulation.” Show April’s incomplete test, then light three of ten indicators for May. The lights count successes across trials. *A low hum starts. Three switches click.* [May 13 · gov.uk](https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing)
+Follow the butterfly to the model power station under glass. Light three out of ten lamps along its base. *April’s Glasswing melody returns. Three notes ring out as the lamps light.* [May 13 · gov.uk](https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing)
 
 **04:47–04:58** · 11 seconds
 
-> Google gave Antigravity one prompt. Its 93 subagents built a basic operating system that ran the game Freedoom.
+> Google used 93 AI agents to build an operating system. One prompt set off 15,314 model calls. The prototype could run a game.
 
-The agents finish the kernel, file system and drivers. Skunky boots his computer. His illustrated windmill starts turning on the screen. *A startup chime resolves as the first sail turns.* [May 19 · antigravity.google](https://antigravity.google/blog/google-antigravity-built-an-os/)
+Five moving lights on Skunky’s screen multiply to 93. They assemble a pixelated version of January’s windmill. Pull back before Skunky starts typing. *Add voices in groups of 5, 10, 18, 26 and 34. They resolve into a startup chord.* [May 19 · antigravity.google](https://antigravity.google/blog/google-antigravity-built-an-os/)
 
 **04:58–05:09** · 11 seconds
 
@@ -216,13 +216,13 @@ Play the windmill clip on Skunky’s monitor. He types “Make it snow.” Snow 
 
 > An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture.
 
-Skunky sets the compass to one unit. The top row of pins pivots until both diagonals measure one unit. Pull back to show a square grid. Hold the result for two more bars before Skunky opens the star atlas. *Seven links ring in sequence. Two more sound as the board settles.* [May 20 · OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) · [May 20 · arXiv](https://arxiv.org/abs/2605.20579)
+Skunky sets his compass to one unit. Tilt the top row until both diagonals also measure one unit. Pull out to a square grid and hold for seven seconds. Carry the points into the star chart. *Seven links ring in sequence. Two more sound as the board settles.* [May 20 · OpenAI](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) · [May 20 · arXiv](https://arxiv.org/abs/2605.20579)
 
 **05:34–05:44** · 10 seconds
 
-> DeepMind’s AlphaProof Nexus solved 9 of 353 open Erdős problems. It also proved 44 of 492 conjectures about integer sequences.
+> DeepMind’s AI answered 9 of 353 Erdős questions. It also proved 44 of 492 conjectures about number sequences.
 
-Skunky opens an illustrated star atlas. Highlight nine of 353 stars on the Erdős chart. Turn the page to a separate chart for integer sequences and light 44 of 492. *A page turns between the two sets of notes.* [May 21 · arXiv](https://arxiv.org/abs/2605.22763v1)
+Raise the square grid into a star chart. Place nine flags among 353 points. Trace 44 blue lights across the paper below for the separate sequence study. *The nine flag notes get closer together. A separate sequence of 44 chimes crosses the desk.* [May 21 · arXiv](https://arxiv.org/abs/2605.22763v1)
 
 **05:44–05:54** · 10 seconds
 
@@ -240,7 +240,7 @@ The data center reappears as an engraving on the business page. *Newsprint rustl
 
 > Claude Code could run hundreds of agents at once. They helped rewrite Bun in Rust in 11 days.
 
-Leave Bun’s original Zig code open on Skunky’s desk. Paper planes fly in carrying new pages of Rust code. They fill a second book as Skunky follows the last plane. *The Rust book closes on the last chord.* [May 28 · Anthropic](https://www.anthropic.com/news/claude-opus-4-8)
+Gliders leave the gold emblem on the closed Zig volume and unfold into pages of Rust code. The red book closes beside the teal one. Both titles stay in view. *The Rust book closes on the last chord.* [May 28 · Anthropic](https://www.anthropic.com/news/claude-opus-4-8)
 
 ## June
 

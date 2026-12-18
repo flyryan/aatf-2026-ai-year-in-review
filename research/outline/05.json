@@ -59,9 +59,9 @@
       "film": {
         "order": 4,
         "seconds": 11,
-        "line": "Google suspected AI helped criminals develop a zero-day exploit. It was the first such case its threat team had seen.",
-        "move": "Skunky reads Google’s May 11 report. Hold the finding and its attribution together. Keep OpenAI’s Daybreak announcement in the source notes.",
-        "sound": "The newsroom printer stops. Skunky lifts the report."
+        "line": "Google suspects criminals used AI to build a zero-day exploit. OpenAI launched Daybreak that day to help defenders find and fix flaws.",
+        "move": "Print Google’s report. Advance the same roll to reveal Daybreak above it. Follow April’s butterfly across the desk.",
+        "sound": "The first relay sounds at 28.4 seconds. The second answers at 33."
       }
     },
     {
@@ -73,9 +73,9 @@
       "film": {
         "order": 5,
         "seconds": 11,
-        "line": "Mythos failed April’s power plant simulation. A newer version finished 3 of 10 trials with initial access and no active defenders.",
-        "move": "Cut to a model power station marked “UK lab simulation.” Show April’s incomplete test, then light three of ten indicators for May. The lights count successes across trials.",
-        "sound": "A low hum starts. Three switches click."
+        "line": "In April, Mythos couldn’t finish a simulated attack on a power plant. A newer version succeeded in 3 of 10 attempts in May.",
+        "move": "Follow the butterfly to the model power station under glass. Light three out of ten lamps along its base.",
+        "sound": "April’s Glasswing melody returns. Three notes ring out as the lamps light."
       }
     },
     {
@@ -87,9 +87,9 @@
       "film": {
         "order": 6,
         "seconds": 11,
-        "line": "Google gave Antigravity one prompt. Its 93 subagents built a basic operating system that ran the game Freedoom.",
-        "move": "The agents finish the kernel, file system and drivers. Skunky boots his computer. His illustrated windmill starts turning on the screen.",
-        "sound": "A startup chime resolves as the first sail turns."
+        "line": "Google used 93 AI agents to build an operating system. One prompt set off 15,314 model calls. The prototype could run a game.",
+        "move": "Five moving lights on Skunky’s screen multiply to 93. They assemble a pixelated version of January’s windmill. Pull back before Skunky starts typing.",
+        "sound": "Add voices in groups of 5, 10, 18, 26 and 34. They resolve into a startup chord."
       }
     },
     {
@@ -108,16 +108,16 @@
     },
     {
       "title": "Google DeepMind’s AlphaProof Nexus proved 44 conjectures about integer sequences",
-      "copy": "In a May 21 preprint, Google DeepMind reported that its agent solved nine of the 353 open Erdős problems it tried. In a separate test, it proved 44 of 492 conjectures from the On-Line Encyclopedia of Integer Sequences. Lean checked the proofs. Researchers checked that the mathematical statements in the code matched the original questions. Science published the study in October.",
+      "copy": "On May 21, Google DeepMind reported that AlphaProof Nexus had solved nine of the 353 questions it tried from the Erdős problem list. In a second test it proved 44 of 492 conjectures from the On-Line Encyclopedia of Integer Sequences. Lean checked the proofs. Researchers checked that the statements in code matched the questions. Science published the study in October.",
       "refs": [
         "nexus-preprint"
       ],
       "film": {
         "order": 9,
         "seconds": 10,
-        "line": "DeepMind’s AlphaProof Nexus solved 9 of 353 open Erdős problems. It also proved 44 of 492 conjectures about integer sequences.",
-        "move": "Skunky opens an illustrated star atlas. Highlight nine of 353 stars on the Erdős chart. Turn the page to a separate chart for integer sequences and light 44 of 492.",
-        "sound": "A page turns between the two sets of notes."
+        "line": "DeepMind’s AI answered 9 of 353 Erdős questions. It also proved 44 of 492 conjectures about number sequences.",
+        "move": "Raise the square grid into a star chart. Place nine flags among 353 points. Trace 44 blue lights across the paper below for the separate sequence study.",
+        "sound": "The nine flag notes get closer together. A separate sequence of 44 chimes crosses the desk."
       }
     },
     {
@@ -158,7 +158,7 @@
         "order": 12,
         "seconds": 13,
         "line": "Claude Code could run hundreds of agents at once. They helped rewrite Bun in Rust in 11 days.",
-        "move": "Leave Bun’s original Zig code open on Skunky’s desk. Paper planes fly in carrying new pages of Rust code. They fill a second book as Skunky follows the last plane.",
+        "move": "Gliders leave the gold emblem on the closed Zig volume and unfold into pages of Rust code. The red book closes beside the teal one. Both titles stay in view.",
         "sound": "The Rust book closes on the last chord."
       }
     },
@@ -228,7 +228,7 @@
     "order": 8,
     "seconds": 25,
     "line": "An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture.",
-    "move": "Skunky sets the compass to one unit. The top row of pins pivots until both diagonals measure one unit. Pull back to show a square grid. Hold the result for two more bars before Skunky opens the star atlas.",
+    "move": "Skunky sets his compass to one unit. Tilt the top row until both diagonals also measure one unit. Pull out to a square grid and hold for seven seconds. Carry the points into the star chart.",
     "sound": "Seven links ring in sequence. Two more sound as the board settles."
   }
 }
