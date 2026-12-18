@@ -6,12 +6,12 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const editions=['opening','january','february','march','april','may']
+const editions=['opening','january','february','march','april','may','june']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
-const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S'}[cut]
+const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S'}[cut]
 const media=review?cut:'overture'
 const bundle='working/'+media+'/release'
 const site='working/overture/site'
@@ -31,8 +31,12 @@ if(review){
   // the latest month first. The public player leads with the whole film.
   const months=[...html.matchAll(/<option value="(\d+)">([A-Za-z]+)<\/option>/g)].slice(1)
   if(months.map(m=>m[2].toLowerCase()).join()!==included.join())throw Error('Chapter list changed')
-  const buttons=months.map(([,start,name])=>
-    '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+name+'</button>')
+  const buttons=months.map(([,start,name])=>{
+    // Keep full accessible names and 44px targets when the row needs abbreviations.
+    const label=months.length<6||name.length<=3 ? name :
+      '<span>'+name.slice(0,3)+'<span class="suffix">'+name.slice(3)+'</span></span>'
+    return '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+label+'</button>'
+  })
   const full=html.match(/<button id="full"[^>]*>[^<]*(<time .*?<\/time>)<\/button>/)?.[1]
   if(!full?.includes(duration))throw Error('Check film duration')
   html=html.replace(' · '+name+'</title>','</title>')
@@ -57,6 +61,8 @@ if(review){
   if(included.includes('april'))chapters.april=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat']
   if(included.includes('may'))chapters.may=['workbench','portrait-bench','board','cheek','grasp','hall','memphis',
     'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
+  if(included.includes('june'))chapters.june=['engine','canopy','coach','river','concourse','watch','cylinders',
+    'workroom','machine','floor','chip','bench','panel','sensor']
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art)copy('public',chapter+'/'+name+'.webp')
   }

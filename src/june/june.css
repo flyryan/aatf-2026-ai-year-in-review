@@ -1,1 +1,21 @@
 @import "../may/may.css";
+
+/* Pad the letters equally. A fixed-width box around May would push both
+   neighboring underlines farther away. Align January with the play button. */
+#chapters{gap:clamp(0px,1.75vw - 20px,18px);margin-left:-10px}
+#chapters button{padding-inline:10px;flex:none;text-shadow:0 2px 4px #04111e}
+@media(aspect-ratio > 28/25){
+  /* The last months cross the bright rim of the glass. */
+  #chapters{position:relative;width:max-content;isolation:isolate}
+  #chapters::before{
+    content:"";position:absolute;inset:-55% -15%;pointer-events:none;z-index:-1;
+    background:radial-gradient(ellipse 41% 50% at 66% 50%,#061725ba 10%,#06172589 52%,transparent 100%);
+  }
+}
+@media(max-width:430px),(max-width:710px) and (min-aspect-ratio:28/25){
+  #chapters .suffix{display:none}
+  #chapters button{font-size:.91rem}
+}
+@media(max-width:430px) and (max-aspect-ratio:28/25){
+  #chapters{justify-content:space-between;width:calc(100% - 2 * var(--pad) + 20px)}
+}

@@ -44,9 +44,10 @@ def take(p,name,canvas=False):
 
 def ready(p):
     expect(p.locator('#start .invitation')).to_have_text('Play film',timeout=35000)
-    expect(p.locator('#start time')).to_have_text('6:14')
-    expect(p.locator('#chapters button')).to_have_text(['January','February','March','April','May'])
-    wait_for(p,"track.readyState>0 && Math.abs(track.duration-374)<.05")
+    expect(p.locator('#start time')).to_have_text('8:18')
+    expect(p.locator('#chapters button')).to_have_text(['January','February','March','April','May','June'])
+    wait_for(p,"track.readyState>0 && Math.abs(track.duration-498)<.05")
+    assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not errors,errors
 
 def check_headline(p,t):
@@ -82,22 +83,37 @@ def check_site(p):
           return [r.status,r.headers.get('x-robots-tag'),Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('')]
         }""",path)
         assert s==200 and 'noindex' in (directives or '') and digest==sha256(f.read_bytes()).hexdigest(),(path,s,digest)
-    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','public/','working/']:
+    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','art/june/usage.json','public/','working/']:
         assert p.request.get(base+path).status==404,path
     print(len(paths),'files match. Private project and staging paths absent.',flush=True)
 
 def layout(p):
-    sizes=[(320,568),(390,844),(412,915),(530,690),(571,571),(768,1024),
-           (480,320),(568,320),(844,390),(1000,420),(1120,1000),(1280,720),(1440,900)]
+    # 640x360 and 720x450 also exercise the layout at 200% desktop zoom.
+    sizes=[(320,568),(390,844),(412,915),(430,932),(431,932),(530,690),(571,571),(768,1024),
+           (640,360),(720,450),
+           (480,320),(568,320),(710,420),(711,420),(844,390),(1000,420),(1120,1000),(1280,720),(1440,900)]
     for w,h in sizes:
         p.set_viewport_size({'width':w,'height':h})
         p.wait_for_timeout(100)
         bad=p.evaluate("""()=>[...document.querySelectorAll('#poster button,#modes button')].filter(b=>{
           const r=b.getBoundingClientRect()
           return r.x<-.5||r.y<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5||
-             !b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))||r.height<43.99
+             !b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))||r.height<43.99||r.width<43.99
         }).map(b=>[b.id||b.innerText,b.getBoundingClientRect().toJSON()])""")
         assert not bad,(w,h,bad)
+        # Measure the visible text, not the button box. Short labels such as
+        # May used to have larger gaps on both sides despite equal flex gaps.
+        gaps,rows=p.evaluate("""()=>{
+          const text=[...document.querySelectorAll('#chapters button')].map(b=>{
+            const range=document.createRange()
+            range.selectNodeContents(b)
+            return range.getBoundingClientRect()
+          })
+          return [text.slice(1).map((r,i)=>r.left-text[i].right),text.map(r=>r.top)]
+        }""")
+        assert len(gaps)==5 and min(gaps)>15 and max(gaps)-min(gaps)<.5,(w,h,gaps)
+        assert max(rows)-min(rows)<1,(w,h,rows)
+        print(kind,w,h,'text gaps',[round(g,2) for g in gaps],flush=True)
         take(p,'cover-'+str(w))
     print(kind,len(sizes),'cover layouts checked',flush=True)
 
@@ -150,11 +166,13 @@ with sync_playwright() as pw:
         state(p,'playing')
         start=monotonic()
         for t in [2,9,24,38,49,52.1,66,77,86,92.1,106,118,129,131.25,135.5,144,150.3,151.4,157.83,158.37,161,166,
-                  172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2,240,246.8,248.8,253,261,266.8,268,272,280,294,303,311,318,327,338,349,357,365,366,367.5,372.5]:
+                  172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2,240,246.8,248.8,253,261,266.8,268,272,280,294,303,311,318,327,338,349,357,365,366,367.5,372.5,
+                  374.2,379,389,397,401,411,422,432,440,449,455,461,469,477,482,490,496]:
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
-            if t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,365,367.5,372.5):
+            if t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,365,367.5,372.5,
+                     379,389,397,401,411,422,432,440,449,455,461,469,482,490,496):
                 check_headline(p,t)
             take(p,'run-'+str(t),True)
         wait_for(p,"document.body.dataset.state==='end'")
@@ -163,7 +181,7 @@ with sync_playwright() as pw:
         game(p)
         p.reload()
         ready(p)
-    for offset in [0,52,92,131,169,238]:
+    for offset in [0,52,92,131,169,238,374]:
         if offset:
             p.reload()
             ready(p)
@@ -178,21 +196,35 @@ with sync_playwright() as pw:
         expect(p.locator('#notes')).to_be_visible()
         expect(p.locator('#month')).to_have_value(str(offset))
         expect(p.locator(f'[data-sources="{offset}"]')).to_be_visible()
+        if offset==374:
+            june=p.locator('[data-sources="374"]')
+            expect(june.locator('section')).to_have_count(12)
+            expect(june.locator('details')).to_have_count(27)
+            activate(p,'#story-ace button')
+            state(p,'playing')
+            wait_for(p,"!track.seeking&&track.currentTime>393.1")
+            assert 393<=read(p)<396
+            p.keyboard.press('k')
+            state(p,'paused')
+            continue
         activate(p,'#close')
         state(p,'paused')
-    print(kind,'opening, five chapter jumps and Sources passed',flush=True)
+    print(kind,'opening, six chapter jumps and Sources passed',flush=True)
     for time,phrase in [(135,'about 100'),(144,'tea bag'),(151.45,'your phone'),(159.5,'55 games'),(167,'0.51%'),
                         (174,'27-year-old'),(185,'181 times'),(198,'60-year-old'),(208,'Kimi K2.5'),
                         (214,'300'),(216.6,'271 security flaws'),(228,'April 2025'),(235,'four pros'),
                         (239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(268,'zero-day'),(273,'Daybreak'),
                         (280,'power plant'),(293,'93 AI agents'),(303,'Make it snow.'),(311,'Erdős'),
                         (322,'nine pairs'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),
-                        (356,'$65 billion'),(363,'hundreds'),(369,'11 days')]:
+                        (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'Claude'),(389,'Fable 5'),
+                        (397,'Sony'),(401,'Miu Hirano'),(411,'suspended Fable'),(422,'ProofCouncil'),
+                        (432,'10,080 reactions'),(440,'chromosome 22'),(449,'robot training'),(455,'June 22'),
+                        (461,'June 22'),(469,'garment workers'),(482,'Jalapeño'),(496,'61%')]:
         seek(p,time)
         wait_for(p,'!track.seeking')
         assert abs(read(p)-time)<.03 and phrase in p.locator('#screen').get_attribute('aria-label')
         take(p,'seek-'+str(time),True)
-    seek(p,374)
+    seek(p,498)
     state(p,'end')
     game(p)
     activate(p,'#replay')
@@ -209,6 +241,11 @@ with sync_playwright() as pw:
     ready(p)
     state(p,'paused')
     assert read(p)==238 and 'mathematicians' in p.locator('#screen').get_attribute('aria-label')
+    p.goto('about:blank')
+    p.goto(base+'#t=374')
+    ready(p)
+    state(p,'paused')
+    assert read(p)==374 and 'Claude' in p.locator('#screen').get_attribute('aria-label')
     assert p.evaluate('track.paused && !track.muted')
     assert not errors,errors
     if not args.phone:check_site(p)
