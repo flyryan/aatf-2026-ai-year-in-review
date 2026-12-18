@@ -126,9 +126,8 @@ function warnings(c:C,t:number,turn:number){
   c.restore()
 }
 
-export function earth(c:C,t:number){
+export function earth(c:C,t:number,turn=spin(t)){
   const alarm=windowed(t,78.4,79.12,83.58,84.51)
-  const turn=spin(t)
   c.save()
   const mask=oval(c,0,0,radius,radius,tint(c,-52,-189,25,166,'#257080','#14465a','#15394e','#092438','#081d31'),0,2.85,'#241923')
   c.clip(mask)

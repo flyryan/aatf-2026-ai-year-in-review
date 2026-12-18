@@ -1,0 +1,100 @@
+import {type C,type Point,tint,spot,paint,ease,mix,pulse} from '../overture/paint.ts'
+import {source} from '../overture/plates.ts'
+import {shot,lens,type Frame} from '../march/camera.ts'
+import {bottom,at} from '../june/camera.ts'
+export {shot,lens,bottom,at,type Frame}
+export const sky='#081929'
+export const amber='#ffd17a'
+export const mint='#85f5e8'
+
+export function stage(w:number,h:number,x:number,y:number,span:number,phone:number,ux=.69,uy=.512,py=.637){
+  const aspect=w/h
+  if(aspect<1.12)return shot(w,h,x,y,Math.max(phone,span*aspect*.8),.5,py)
+  return shot(w,h,x,y,Math.max(.896*span,span*aspect*9/16),ux,uy)
+}
+
+// The paintings are 21:9 panoramas. Frame each lens inside the artwork.
+// Fade to the colour of the room beyond its borders on tall phones.
+// Never stretch a sill, bridge pier or reflection to fill the canvas.
+export function panorama(c:C,im:HTMLImageElement,f:Frame,above=sky,below='#0a1522'){
+  const lo=f.top,hi=bottom(f),l=f.left,r=l+f.width
+  const end=3000/7
+  c.fillStyle=above;c.fillRect(l-1,lo-1,r-l+2,hi-lo+2)
+  c.drawImage(source(im),0,0,1000,end)
+  if(lo<32){
+    c.fillStyle=tint(c,0,0,0,52,above,above+'65',above+'00');c.fillRect(-1,-1,1002,54)
+  }
+  if(hi>end-22){
+    c.fillStyle=tint(c,0,end-68,0,end,below+'00',below+'40',below)
+    c.fillRect(-1,end-68,1002,69)
+    if(hi>end){c.fillStyle=below;c.fillRect(l-1,end-1,r-l+2,hi-end+2)}
+  }
+  if(l<28){
+    c.fillStyle=tint(c,0,0,89,0,above,above+'00')
+    c.fillRect(l-1,lo-1,91-l,hi-lo+2)
+  }
+  if(r>992){
+    c.fillStyle=tint(c,901,0,1000,0,above+'00',above)
+    c.fillRect(901,lo-1,r-900,hi-lo+2)
+  }
+}
+
+// A small hand-inked sparkle at an actual point of contact.
+export function flare(c:C,x:number,y:number,r:number,color=amber,power=1){
+  if(power<.002||r<=0)return
+  c.save()
+  c.translate(x,y);c.scale(r,r);c.globalAlpha*=power;c.globalCompositeOperation='screen'
+  spot(c,0,0,1,1,color,color+'63',color+'16',color+'00')
+  spot(c,0,0,2.1,.107,color+'af',color+'00')
+  paint(c,'M-.41 0Q-.023 -.018 0 -.63Q.02 -.02 .41 0Q.021 .016 0 .63Q-.021 .019 -.41 0','#fffae2')
+  c.restore()
+}
+
+export const xy=(p:Point,q:Point,u:number):Point=>[mix(p[0],q[0],u),mix(p[1],q[1],u)]
+export function cubic(p:Point,q:Point,r:Point,s:Point,u:number):Point{
+  const v=1-u
+  return [p[0]*v**3+3*q[0]*v*v*u+3*r[0]*v*u*u+s[0]*u**3,
+    p[1]*v**3+3*q[1]*v*v*u+3*r[1]*v*u*u+s[1]*u**3]
+}
+
+// The glows, moving point and strokes are all sampled from the same
+// curve. A short tail never overtakes its own tip, including on seeks.
+export function filament(c:C,point:(u:number)=>Point,from:number,to:number,color:string,weight=1,n=54){
+  if(to-from<.0001)return
+  c.save()
+  const path=new Path2D()
+  for(let i=0;i<=n;i++)path.lineTo(...point(mix(from,to,i/n)))
+  c.globalCompositeOperation='screen'
+  paint(c,path,null,weight*8,color+'19')
+  paint(c,path,null,weight*3.1,color+'61')
+  paint(c,path,null,weight,color)
+  c.restore()
+}
+export function lamp(c:C,x:number,y:number,t:number,k:number,r=3.5){
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha*=.47+.48*pulse(Math.sin(t*1.7+k*6.7),.81,.2)
+  spot(c,x,y,r*1.3,r,'#fff9d7ee','#ffe78761','#f3872700')
+  c.restore()
+}
+
+// Feathered circular aperture for the trip through the monitor, the
+// archive lock and the processor. Work in screen pixels on the spare frame.
+export function reveal(c:C,layer:C,x:number,y:number,u:number,width=.08){
+  if(u<=0)return
+  if(u<1){
+    const w=c.canvas.width,h=c.canvas.height
+    const far=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))
+    const radius=far*u*(1+width)
+    const edge=Math.min(radius*.73,width*far)
+    layer.save();layer.globalCompositeOperation='destination-in'
+    const g=layer.createRadialGradient(x,y,radius-edge,x,y,radius+edge)
+    g.addColorStop(0,'#000');g.addColorStop(.5,'#0009');g.addColorStop(1,'#0000')
+    layer.fillStyle=g;layer.fillRect(0,0,w,h);layer.restore()
+  }
+  c.drawImage(layer.canvas,0,0)
+}
+
+export function cross(c:C,layer:C,x:number,y:number,u:number){
+  c.save();c.globalAlpha*=ease(0,1,u)
+  c.drawImage(layer.canvas,0,0);c.restore()
+  flare(c,x,y,.27*Math.min(c.canvas.width,c.canvas.height),amber,.36*Math.sin(u*Math.PI)**2)
+}

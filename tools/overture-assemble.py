@@ -38,7 +38,7 @@ def verify_video(path,frames,cut):
 
 
 def assemble(edition,portrait):
-    months=['Opening','January','February','March','April','May','June']
+    months=['Opening','January','February','March','April','May','June','July']
     suffix='-Portrait.mp4' if portrait else '.mp4'
     root=Path(__file__).resolve().parents[1]
     lead=root/('AATF-2026-'+months[months.index(edition)-1]+suffix)
@@ -83,7 +83,7 @@ def assemble(edition,portrait):
 
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument('edition',choices=['January','February','March','April','May','June'])
+    parser.add_argument('edition',choices=['January','February','March','April','May','June','July'])
     parser.add_argument('--portrait',action='store_true')
     opts=parser.parse_args()
     assemble(opts.edition,opts.portrait)
