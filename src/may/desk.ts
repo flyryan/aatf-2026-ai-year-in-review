@@ -3,7 +3,8 @@ import {shot,lens,plate,dolly,type Frame} from '../march/camera.ts'
 import {clock,journal} from '../april/journal.ts'
 import {scorecard} from '../april/cards.ts'
 import type {Art} from './art.ts'
-import {steps,stepAt,stampAt} from './timing.ts'
+import {may,steps,stepAt} from './timing.ts'
+import {demonstration} from './grippers.ts'
 
 export const ink='#192a39',brown='#60381b'
 export function worktop(c:C,wood:HTMLImageElement,f:Frame){
@@ -87,51 +88,41 @@ function article(c:C,a:Art,t:number,entry:number){
   c.restore()
 }
 
-function house(c:C,x:number,on:number,stamp:number){
-  c.save();c.translate(x,0)
-  const tint=on>.42?'#ac3726':ink
-  c.scale(1+.035*stamp,1-.05*stamp)
-  c.lineWidth=4;c.lineCap='round';c.lineJoin='round'
-  paint(c,'M-29 -5L0 -30L29 -5 M-22 -11V22H-6V3H6V22H22V-11 M11 -21V-29H18V-15',null,4,tint)
-  if(on>0){
-    c.globalAlpha*=on
-    c.translate(0,-56-3*stamp)
-    paint(c,'M0 13V-16 M-12 -4L0 -16L12 -4',null,4.6,tint)
-  }
-  c.restore()
-}
-
-function ledger(c:C,a:Art,t:number){
-  const stamps=[0,1,2,3].map(i=>pulse(t,stampAt(i)+.023,.071))
-  c.save();c.translate(-1183,266);c.rotate(-.085)
+function workshop(c:C,f:Frame,width:number,small:boolean,a:Art,pan:number,t:number){
+  const tall=small||f.w/f.h<1.46
+  const image=tall?a['portrait-bench']:a.workbench
+  // Follow the camera more slowly than the objects on the desk. Cover
+  // the full view with one painting, including during the travelling shot.
+  const extent=Math.max(tall?1160:1040,width*1.04,f.width+4)
+  const height=extent*image.naturalHeight/image.naturalWidth
+  const left=Math.max(-1154-extent*(small?.65:.678),f.left+f.width-extent+1)
+  const top=294-height*(tall?.45:.584),bottom=top+height
   c.save()
-  c.shadowColor='#29130ee0';c.shadowOffsetX=-8;c.shadowOffsetY=12;c.shadowBlur=21
-  c.drawImage(a.account,-922,-460,1380,920)
+  c.globalAlpha*=ease(.53,.954,pan)
+  c.fillStyle='#091a29'
+  c.fillRect(left,top-1500,extent,1500)
+  c.drawImage(image,left,top,extent,height)
+  c.fillStyle=tint(c,0,top,0,top+119,'#091a29','#091a2900')
+  c.fillRect(left,top-1,extent,121)
+  c.fillStyle=tint(c,0,bottom-170,0,bottom,'#160e1700','#160e17')
+  c.fillRect(left,bottom-170,extent,1600)
   c.restore()
-  const blue='#23354e'
-  type(c,'Household spending',29,-185,36,blue,'bold Georgia','center',401)
-  type(c,'Poorest households in the test',29,-125,22,blue,'600 Work','center',404)
-  for(let i=0;i<5;i++)house(c,-141+85*i,i===4?0:ease(stampAt(i)-.027,stampAt(i)+.045,t),stamps[i]||0)
-  c.save();c.globalAlpha*=ease(5.49,6.06,t)
-  type(c,'4 in 5',29,125,69,'#a42f21','900 Gotham','center')
-  type(c,'estimates were too high',29,181,26,blue,'600 Work','center',390)
-  c.restore()
-  c.save();c.translate(-340,20);c.rotate(.216)
-  c.shadowColor='#180f0bc5';c.shadowOffsetX=-4;c.shadowOffsetY=7;c.shadowBlur=8
-  c.drawImage(a.nib,-62,-248,124,496);c.restore()
+  c.save();c.translate(-1154,408)
+  spot(c,15,-25,313,181,'#ffeaa33d','#ffbe7700')
+  demonstration(c,t-may.fold)
   c.restore()
 }
 
 export function documents(c:C,w:number,h:number,time:number,low:boolean,a:Art){
-  const t=low?time<9?7:16:time
+  const t=low?(time<may.fold?7:time<may.fold+3.34?11.96:time<may.fold+6.94?14.05:18):time
   const aspect=w/h,small=aspect<1.12
   const end=shot(w,h,691,255,(small?Math.max(582,aspect*786):Math.max(898,536*aspect))/1.033,small?.5:.681,small?.605:.462)
   const paperWidth=small?Math.max(542,aspect*811):Math.max(920,570*aspect)
-  const wide=small?Math.max(627,aspect*1005):Math.max(1084,730*aspect)
+  const wide=small?Math.max(723,aspect*925):Math.max(1154,603*aspect)
   const pan=ease(.09,1.93,t),left=ease(8.37,10.38,t)
   const u=small?.5:.698,v=small?.631:.506
   const f1=shot(w,h,-105,275,paperWidth/(1+.046*ease(1.65,8.2,t)),u,v)
-  const f2=shot(w,h,-1154,253,wide/(1+.077*ease(10.41,18.91,t)),u,v)
+  const f2=shot(w,h,-1154,279,wide/(1+.045*ease(10.41,18.91,t)),small?.5:.681,small?.592:.507)
   const f=dolly(dolly(end,f1,0,256,pan),f2,-491,263,left)
   c.save();lens(c,f)
   // Pick up April's last exposure exactly, including the extensions above
@@ -140,6 +131,9 @@ export function documents(c:C,w:number,h:number,time:number,low:boolean,a:Art){
   if(pan>0){
     c.save();c.globalAlpha=pan;worktop(c,a.walnut,f);c.restore()
   }
+  // As the camera tracks left it lifts off the page to reveal the room.
+  // The lamp and machinery move together throughout the pan.
+  if(left>0&&f.left< -790)workshop(c,f,wide,small,a,left,t)
   if(f.left+f.width>282){
     clock(c,11+t)
     journal(c,11+t,a.stock)
@@ -148,7 +142,6 @@ export function documents(c:C,w:number,h:number,time:number,low:boolean,a:Art){
   // The first sheet starts below the lens at every aspect ratio. Its
   // upper corner can be visible before the camera passes the scorecard.
   if(left<1||f.left+f.width>-409)article(c,a,t,end.top+end.width*h/w+35)
-  if(f.left< -810)ledger(c,a,t-9)
   c.save();c.globalCompositeOperation='screen'
   spot(c,mix(mix(892,12,pan),-778,left),mix(29,40,pan),mix(377,388,pan),mix(331,391,pan),'#ffc17324','#ffd66600')
   c.restore();c.restore()

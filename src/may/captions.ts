@@ -22,9 +22,9 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number
     c.fillRect(0,0,w,edge)
   }else{
     c.save()
-    c.scale(w*.704,edge)
-    const ledger=low?Number(at===may.ledger):windowed(t,8.36,10.36,18.29,19.71)
-    const blue=(a:number,b:number)=>'rgba(8,25,41,'+mix(a,b,ledger)/255+')'
+    const fold=low?Number(at===may.fold):windowed(t,8.36,10.36,18.29,19.71)
+    c.scale(w*mix(.704,.562,fold),edge)
+    const blue=(a:number,b:number)=>'rgba(8,25,41,'+mix(a,b,fold)/255+')'
     const shade=c.createRadialGradient(.16,.206,.193,.19,.232,.705)
     shade.addColorStop(0,ink);shade.addColorStop(.42,blue(228,250))
     shade.addColorStop(.69,blue(97,180));shade.addColorStop(1,ink+'00')

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {matte} from './character-matte.mjs'
 const studies=['paper','ledger','fold','colossus','winter','typing','compass','hinge','return','funding','workflows']
-const sets=['study','workbench','memphis','hall','print']
+const sets=['study','workbench','portrait-bench','memphis','hall','print']
 const parts=['grasp','board','monitor','joy','cheek']
 // Retain the original receipts without shipping superseded artwork.
 const retired=['account','nib','viewer']

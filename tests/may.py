@@ -32,8 +32,8 @@ def controls(p,selectors):
 def open_player(p,url):
     p.goto(url)
     expect(p.locator('#start .invitation')).to_have_text('Play May',timeout=25000)
-    expect(p.locator('#start time')).to_have_text('1:29')
-    expect(p.locator('#full time')).to_have_text('5:27')
+    expect(p.locator('#start time')).to_have_text('1:33')
+    expect(p.locator('#full time')).to_have_text('5:31')
     assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not faults,faults
 
@@ -176,8 +176,8 @@ with sync_playwright() as pw:
     p.keyboard.press('k')
     state(p,'paused')
     board(p)
-    for t,phrase in [(239,'two more'),(250,'four in five'),(261,'220,000'),(270,'Make it snow.'),
-        (278,'Erdős'),(289,'nine pairs'),(293,'grows'),(301,'10,000'),(309,'$65 billion'),(316,'hundreds'),(322,'11 days')]:
+    for t,phrase in [(239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(270,'Make it snow.'),
+        (278,'Erdős'),(289,'nine pairs'),(293,'any factor'),(296,'Erdős'),(300,'any factor'),(303,'10,000'),(313,'$65 billion'),(320,'hundreds'),(326,'11 days')]:
         seek(p,t)
         assert abs(read(p)-t)<.01
         label=p.locator('#screen').get_attribute('aria-label')
@@ -187,8 +187,8 @@ with sync_playwright() as pw:
     expect(p.locator('#month')).to_have_value('238')
     sec=p.locator('[data-sources="238"]')
     assert sec.locator('section').count()==8
-    assert sec.locator('details').count()==25
-    print('Scene descriptions, arbitrary seeking and 33 source entries passed',flush=True)
+    assert sec.locator('details').count()==26
+    print('Scene descriptions, arbitrary seeking and 34 source entries passed',flush=True)
     audit(p,'sources')
     activated(p,'#story-s24 button')
     state(p,'playing')
@@ -197,10 +197,10 @@ with sync_playwright() as pw:
     p.keyboard.press('k')
     activated(p,'#reduce')
     expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
-    for i,t in enumerate([241,252,263,271,279,284,289,293,303,311,324]):
+    for i,t in enumerate([241,252,263,271,279,284,289,293,298,307,315,328]):
         seek(p,t)
         p.screenshot(path=out/f'reduced-{i}.jpg',quality=88)
-    seek(p,327);state(p,'end')
+    seek(p,331);state(p,'end')
     controls(p,'#bar button,#modes button,#position')
     activated(p,'#replay');state(p,'playing')
     assert 238<=read(p)<240

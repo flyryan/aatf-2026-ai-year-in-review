@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.5590325,
+  "totalUSD": 1.6260345,
   "masters": [
     {
       "name": "may-paper",
@@ -130,6 +130,16 @@
       "alpha": false,
       "sha256": "b014134909a68839650c8584b2b7687bddedab655571bde17f0de5a29af1567b",
       "costUSD": 0.0719325
+    },
+    {
+      "name": "may-portrait-bench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false,
+      "sha256": "7fad7053fa5b594c29fd9570721ec9b0474d32e7b9569dc5705691957eaef069",
+      "costUSD": 0.067002
     },
     {
       "name": "may-memphis",

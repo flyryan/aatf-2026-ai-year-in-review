@@ -1,23 +1,24 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
-import {may,starts,length,steps,stepAt,stampAt,rowsAt,linkAt} from '../src/may/timing.ts'
+import {may,starts,length,steps,stepAt,fold,command,strikes,enter,typedAt,rowsAt,linkAt} from '../src/may/timing.ts'
 import {news,descriptions} from '../src/may/copy.ts'
 import {edges,pins,unitPairs,tiltAt,spacing,mx,my,yaw,slant,placement} from '../src/may/pins.ts'
+import {arm,lower,upper,span,tool,strip} from '../src/may/folding.ts'
 import {ring} from '../src/may/field.ts'
 import {wingPose} from '../src/may/hall.ts'
 import {april} from '../src/april/timing.ts'
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' vs '+b)
 const read=file=>readFileSync(file,'utf8')
-test('May adds eight dated scenes and 25 supporting reports to the approved April cut',()=>{
+test('May adds eight dated scenes and 26 supporting reports to the approved April cut',()=>{
   const chapter=JSON.parse(read('research/outline/05.json'))
   const sections=[chapter,...chapter.beats].filter(s=>s.film).sort((a,b)=>a.film.order-b.film.order)
-  const refs=['primitive-paper','global5','w32','m44','s24','glasswing-update','w36','m45']
+  const refs=['primitive-paper','molmoact2','w32','m44','s24','glasswing-update','w36','m45']
   assert.deepEqual(sections.map(s=>s.refs[0]),refs)
-  assert.deepEqual(sections.map(s=>s.film.seconds),[9,10,8,11,21,10,7,13])
+  assert.deepEqual(sections.map(s=>s.film.seconds),[9,10,8,11,25,10,7,13])
   assert.equal(may.start,april.end)
-  assert.equal(length,327)
+  assert.equal(length,331)
   assert.equal(chapter.seconds,may.end)
   let spent=0
   for(const [i,s] of sections.entries()){
@@ -25,14 +26,16 @@ test('May adds eight dated scenes and 25 supporting reports to the approved Apri
     assert.ok(news.some(n=>n.at===spent))
     spent+=s.film.seconds
   }
-  assert.equal(spent,89)
+  assert.equal(spent,93)
   assert.deepEqual(descriptions.map(d=>d[0]),news.map(n=>may.start+n.at))
   const html=read('may.html').split('data-sources="238"')[1].split('</dialog>')[0]
   assert.deepEqual(Array.from(html.matchAll(/<section id="story-([^"]+)"/g),m=>m[1]),refs)
   const jumps=Array.from(html.matchAll(/data-jump="(\d+)"[^>]+>.*?May (\d+)<\/button>/g))
   assert.deepEqual(jumps.map(m=>+m[1]),starts.map(t=>t+may.start))
-  assert.deepEqual(jumps.map(m=>+m[2]),[1,4,6,19,20,22,28,28])
-  assert.equal((html.match(/<details>/g)||[]).length,25)
+  assert.deepEqual(jumps.map(m=>+m[2]),[1,5,6,19,20,22,28,28])
+  assert.equal((html.match(/<details>/g)||[]).length,26)
+  assert.match(html,/allenai.org\/blog\/molmoact2/)
+  assert.match(html,/14c63373b151/)
   assert.match(html,/May 14 merge/)
   assert.match(html,/exact maximum remains open/)
   assert.match(html,/six pins illustrate the question/)
@@ -40,10 +43,10 @@ test('May adds eight dated scenes and 25 supporting reports to the approved Apri
   assert.match(descriptions.at(-1)[1],/before the public preview/)
 })
 
-test('The paper, ledger, light switches and rods stay on the recorded cues',()=>{
+test('The paper, robot arms, light switches and rods stay on the recorded cues',()=>{
   for(let i=1;i<steps.length;i++)assert.equal(steps[i-1]%steps[i],0)
   near(stepAt(0),2.5);near(stepAt(4),4.7)
-  near(may.ledger+stampAt(0),13);near(may.ledger+stampAt(3),14.38)
+  near(may.fold+fold.pinch,12);near(may.fold+fold.land,15.94)
   near(may.colossus+rowsAt(0),19.75);near(may.colossus+rowsAt(3),24.25)
   near(linkAt(0),44.4);near(linkAt(6),45.96)
   near(linkAt(7),49.50);near(linkAt(8),49.82)
@@ -105,5 +108,49 @@ test('The Glasswing butterfly keeps its back to the camera with four rigid wings
       const g=f.plane(side,hind)
       unit(g.along,g.axis,g.normal)
     }
+  }
+})
+
+test('The final explanation stays legible for seven seconds after the last line appears',()=>{
+  const last=news.find(s=>s.at===may.field+.1)
+  const complete=last.at+last.follow[0]+.42
+  assert.ok(may.hall-.42-complete>=7)
+  assert.equal(may.start+may.hall,301)
+})
+
+test('Each strike types exactly one letter or space, followed by a separate Enter',()=>{
+  assert.equal(command.length,strikes.length)
+  for(const [i,t] of strikes.entries()){
+    assert.equal(typedAt(t-1/60),i)
+    assert.equal(typedAt(t),i+1)
+  }
+  assert.ok(enter-strikes.at(-1)>.4)
+  assert.equal(typedAt(enter),command.length)
+})
+
+test('Both rigid arms keep their corners from the pinch through touchdown',()=>{
+  const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))
+  for(let frame=0;frame<=600;frame++){
+    const t=frame/60
+    for(const side of [-1,1]){
+      const {foot,shoulder,elbow,wrist,contact,open}=arm(t,side)
+      near(distance(shoulder,elbow),upper)
+      near(distance(elbow,wrist),lower)
+      near(distance(wrist,contact),tool)
+      assert.ok(elbow[2]>shoulder[2] && contact[2]>foot[2])
+      if(t>=fold.pinch&&t<=fold.land){
+        near(open,0)
+        near(distance(contact,strip(t,side)(span)),0)
+      }
+      if(t>=fold.rest)near(open,1)
+    }
+  }
+  const high=(fold.lift+fold.land)/2
+  assert.ok(strip(high,1)(span)[2]-strip(high,0)(span)[2]>22)
+  for(const u of [-1,-.5,0,.5,1]){
+    const flat=strip(0,u),done=strip(fold.rest,u)
+    assert.deepEqual(flat(0),done(0))
+    assert.ok(Math.abs(flat(0)[1]-done(span)[1])<3)
+    assert.ok(done(span)[2]>flat(0)[2])
   }
 })

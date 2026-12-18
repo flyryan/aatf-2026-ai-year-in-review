@@ -1,7 +1,7 @@
 import {resource} from '../overture/film.ts'
 import type {April} from '../april/reel.ts'
 
-const names=['account','board','cheek','grasp','hall','memphis','monitor','nib','print','study','viewer'] as const
+const names=['workbench','portrait-bench','board','cheek','grasp','hall','memphis','monitor','joy','print','study','viewer'] as const
 export type Plates=Record<typeof names[number],HTMLImageElement>
 export type Art=Plates&April['newsroom']
 export const mayArt=async()=>{
