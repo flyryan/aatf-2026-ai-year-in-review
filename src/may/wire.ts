@@ -144,13 +144,40 @@ function carriage(c:C,x:number,y:number,rx:number,ry:number,k:number){
   c.restore()
 }
 
+// Measured in the printer's 820-unit drawing. Both long sides recede
+// across the tabletop. The lamp is just behind the left foot, so the
+// cast shadow falls to the right while the feet stay in hard contact.
+let shadow:HTMLCanvasElement
+function footprint(){
+  if(shadow)return shadow
+  const c=sheet(1880,500)
+  c.scale(2,2);c.translate(0,-546)
+  const base=new Path2D('M40 634Q40 645 53 650L459 738Q482 743 498 736L742 613Q750 609 746 598L492 575L93 596Z')
+  const feet=new Path2D(
+    'M40 631Q39 646 52 650Q78 658 91 659L131 640L80 622Z '+
+    'M402 704L414 727Q477 746 499 736L542 715L550 688L460 675Z '+
+    'M675 616L712 627L745 611L749 593L691 595Z')
+  // Paint shadow only. Blur is in backing pixels, so cache the projection
+  // at a fixed resolution and move it in the same transform as the feet.
+  c.save();c.translate(-1100,0)
+  for(const [shape,x,y,blur,ink] of [
+    [base,73,12,23,'#29130a6e'],[base,24,7,10,'#210e099b'],
+    [base,3,3,5,'#160c08d2'],[feet,2,2,1.6,'#10090aef']
+  ] as const){
+    c.shadowColor=ink;c.shadowBlur=2*blur
+    c.shadowOffsetX=2*(1100+x);c.shadowOffsetY=2*y
+    c.fill(shape)
+  }
+  c.restore()
+  shadow=c.canvas
+  return shadow
+}
+
 export function wire(c:C,t:number,a:Art){
   const {travel,length,origin}=paperFeed(t)
   c.save()
   c.translate(270,32);c.scale(.45,.45)
-  spot(c,395,676,523,120,'#190f0bed','#1e0d0ad6','#1b0d0800')
-  spot(c,576,634,443,93,'#1b0e0cdb','#27130900')
-  spot(c,365,673,365,75,'#1c110de6','#1b070500')
+  c.drawImage(footprint(),0,546,940,250)
   c.drawImage(a.teleprinter,0,0,820,820)
   print(c,a.stock,length,origin)
   carriage(c,727,309,23,38,travel/242)
