@@ -4,7 +4,7 @@ For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
 Use --june for the first 498 seconds or --june --chapter for 124 seconds.
-Use --june --window for the factory, rain and return to the desk at 60 fps.
+Use --june --window for the factory, rain, chip and scanner at 60 fps.
 Use --may for the first 374 seconds or --may --chapter for 136 seconds.
 Use --may --hall for the butterfly, the racks and the newspaper at 60 fps.
 Use --may --lamp for the 60 fps move from the plant to Google I/O.
@@ -86,7 +86,7 @@ if opts.window:
     stem=base+"-Window"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=463,35,60
     w,h=(720,1280) if opts.portrait else (1280,720)
-    extra=["-t",str(duration),"-force_key_frames","1,6.06,8.8,12,13.38,14.34,15.47,17.25,23.25","-af","afade=t=in:d=0.09"]
+    extra=["-t",str(duration),"-force_key_frames","1,6.06,8.8,12,13.38,14.34,15.47,17.25,23.25,24,26,30.31,32.9","-af","afade=t=in:d=0.09"]
 elif opts.hall:
     stem=base+"-Hall"+("-Portrait" if opts.portrait else "")
     offset,duration,fps=343,18,60

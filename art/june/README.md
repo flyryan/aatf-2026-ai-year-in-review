@@ -1,0 +1,66 @@
+# AATF’s 2026 AI Year in Review · June
+
+Open the [local player](../../AATF-2026-June.html). **Play June** runs 2:04. **Play from the beginning** runs 8:18. Both start with sound when the viewer presses play. The local player also works offline.
+
+[June in landscape](../../AATF-2026-June-Only.mp4) · [June in portrait](../../AATF-2026-June-Only-Portrait.mp4) · [Full film in landscape](../../AATF-2026-June.mp4) · [Full film in portrait](../../AATF-2026-June-Portrait.mp4) · [The last 35 seconds at 60 fps](../../AATF-2026-June-Window.mp4)
+
+## Where the pace changes
+
+May and June each have twelve scenes. June takes twelve seconds less. A relay starts a 144 BPM rhythm. The train carries three stories through the station before it stops. Later the camera pulls back from one robot to eight, then follows one indicator into a globe. The 37 glass tiles click into place in time with the score.
+
+| June | Film | What to watch for |
+| --- | --- | --- |
+| 0:00 | 6:14 | [Claude finds one setting](https://www.anthropic.com/institute/recursive-self-improvement) that crashed tens of thousands of AI training runs. All 112 lamps on the switchboard recover. |
+| 0:09 | 6:23 | [Anthropic releases Fable 5](https://www.anthropic.com/news/claude-fable-5-mythos-5) and gives Glasswing partners Mythos 5. The green signal sends the train past Skunky. |
+| 0:19 | 6:33 | [Sony reports that Ace beat seven of eight pros](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players). The board flips again for its two wins against Miu Hirano. |
+| 0:30 | 6:44 | [Anthropic suspends both models](https://www.anthropic.com/news/fable-mythos-access) three days after launch. The train brakes. The red signal fills the frame. |
+| 0:40 | 6:54 | A watch rewinds from an estimate of four to five weeks. [ProofCouncil’s agents find another proof](https://arxiv.org/abs/2606.18119) in [7 hours, 32 minutes and 41 seconds](https://github.com/1stproof/batch-2/blob/main/batch-2-raw-outputs/IMProofBench/Logs/run_summary.json#L276-L321). |
+| 0:51 | 7:05 | [Molecule.one tests GPT-5.4’s suggestions in 10,080 reactions](https://openai.com/index/ai-chemist-improves-reaction/). Two cylinders show how much the average yield improved. |
+| 1:00 | 7:14 | [OpenAI’s o3 flags a possible deletion](https://openai.com/index/diagnose-rare-childhood-diseases/). A [genetic test](https://pubmed.ncbi.nlm.nih.gov/42529462/) confirms a child is missing a piece of chromosome 22. |
+| 1:09 | 7:23 | [Eight agents share what their robots learn](https://arxiv.org/html/2606.19980v1#S3.SS3). One pin hits the rim before the camera reveals all eight workstations. |
+| 1:19 | 7:33 | [Five Eyes warns about faster attacks](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf). A second headline at 7:37.72 covers the [37 patches maintainers merged](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/). Glass tiles cover the globe. |
+| 1:30 | 7:44 | [Indian garment workers record their hands for robot training](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots). The music stops. The needle, camera and rain carry the scene. |
+| 1:44 | 7:58 | At the far window the desk lamp comes back on. [OpenAI’s Jalapeño chip runs Codex-Spark in the lab](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/). Skunky watches its circuits become a city. |
+| 1:53 | 8:07 | [Meta’s Brain2Qwerty v2 decodes what people typed from their brain activity](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/). Skunky types under a scanner. Sixty-one of 100 lights come on. |
+
+## What the comparisons mean
+
+- Sony published its results on June 10. Sources gives the dates of the earlier matches. The stopwatch compares a human estimate with the runtime of a separate proof.
+- The robots reached the same near-perfect success rate in less elapsed time using eight stations. The Five Eyes statement and Patch the Planet were separate announcements. The 37 patches included tests as well as fixes.
+- In the garment factories, workers at six sites received no extra pay for being filmed. The music returns over the city as the camera leaves the factory.
+- [The chip team described using Codex](https://www.tomshardware.com/tech-industry/asics/this-is-how-ai-should-be-used-openai-head-of-hardware-breaks-down-the-ai-assisted-design-of-its-jalapeno-asic) after the June announcement. June’s hardware was a lab sample. IBM’s June 25 transistor result remains in Sources.
+- “Make it snow again.” is an example written for Skunky, echoing [May’s windmill](../may/README.md). Meta’s nine volunteers typed sentences for ten hours each while an external scanner recorded brain activity. The score is the study average across volunteers.
+
+Sources gives chapter jumps for all twelve scenes, plus 27 more June reports. The [editorial review](../../research/checks/june-story-options.md) includes other candidates and explains which events belong in July.
+
+## Art and music
+
+The [OpenRouter record](usage.json) covers 29 Nano Banana 3 images, including 13 studies, five sets, nine parts and two retired trials. The [briefs](../briefs/) describe the original drawings. The [score sheet](music.md) gives exact cues, arrangement and sound checks.
+
+[Switchboard](switchyard.webp) · [Train](departure.webp) · [Station](platform.webp) · [Signal](signal.webp) · [Watch](hours.webp) · [Lab](lab.webp) · [Chromosome](gap.webp) · [Robots](fleet.webp) · [Globe](globe.webp) · [Factory](line.webp) · [Chip](jalapeno.webp) · [Scanner](signals.webp)
+
+The browser draws and animates the train, pin mechanisms, globe, needle, electrical traces and typing. Each robot arm has two rigid segments that meet at an elbow. May’s keyboard and Skunky’s hand movements follow a new 20-key sequence. The player contains no generated video.
+
+The globe uses [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), in the public domain. [The local rings](../../src/june/land.json) store alternating longitude and latitude in hundredths of a degree, rounded from [the GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson). The source file’s SHA-256 is `9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9`.
+
+## Build and check the local player
+
+The tracked plates and score suffice to build June. Run these from the project root. The browser checks run without sending audio to the computer’s speakers.
+
+```sh
+npm run outline
+npm run june
+npm test
+uv run --offline --with playwright python -B tests/june.py
+PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" ENGINE=webkit uv run --offline --with playwright python -B tests/june.py
+```
+
+The film exports also require the local WAV master, FFmpeg and the approved May movies. The assembler checks every frame timestamp and verifies that both input video streams and the full soundtrack survive the join unchanged.
+
+```sh
+uv run --offline --with playwright python -B tools/overture-render.py --june --chapter --threads 2
+python3 -B tools/overture-assemble.py June
+uv run --offline --with playwright python -B tools/overture-render.py --june --chapter --portrait --threads 2
+python3 -B tools/overture-assemble.py June --portrait
+uv run --offline --with playwright python -B tools/overture-render.py --june --window --threads 2
+```
