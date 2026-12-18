@@ -66,7 +66,7 @@ if(review){
     'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
   if(included.includes('june'))chapters.june=['engine','canopy','coach','river','concourse','watch','cylinders',
     'workroom','machine','floor','chip','bench','panel','sensor','listening']
-  if(included.includes('july'))chapters.july=['waterfront','stadium','console','rotunda','rooftops','foundry',
+  if(included.includes('july'))chapters.july=['waterfront','stadium','locker','strongroom','door-back','console','rotunda','rooftops','foundry',
     'highlands','passenger','armillary','marquee']
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art)copy('public',chapter+'/'+name+'.webp')

@@ -1,11 +1,10 @@
 
-import {type C,type Point,ease,mix,oval,paint,pulse,sheet,spot,tint,windowed,TAU} from '../overture/paint.ts'
-import {source} from '../overture/plates.ts'
+import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,windowed,TAU} from '../overture/paint.ts'
 import {mod,rand,sat} from '../stage/math.ts'
 import {earth} from '../june/earth.ts'
 import {dust} from '../june/camera.ts'
 import {dolly} from '../march/camera.ts'
-import {at,amber,filament,flare,lens,mint,panorama,shot,stage} from './frame.ts'
+import {type Rect,at,amber,cutout,filament,flare,lens,mint,panorama,shot,stage} from './frame.ts'
 import {type Route,centre,facet,radial,rim,routes,sealed} from './signals.ts'
 import type {JulyArt} from './art.ts'
 
@@ -178,29 +177,20 @@ function illuminate(c:C,t:number){
   c.restore()
 }
 
-// Clip in the original painting's coordinates once. Clipping a rescaled
-// image on every frame made WebKit shade the brass differently on a seek.
+// Keep the hoop in front of the globe and the pedestal behind it.
 type Casting={foot:(c:C)=>void,ring:(c:C)=>void}
 let brass:Casting|undefined
 export function prepareBrass(plate:HTMLImageElement){
   if(brass)return brass
-  const sx=plate.naturalWidth/(615*.456),sy=plate.naturalHeight/(820*.456)
-  const x0=plate.naturalWidth/2,y0=292*.456*sy
-  function part(mask:Path2D,r:number,top:number,bottom:number){
-    const x=Math.floor(x0-r*sx)-1,y=Math.floor(y0+top*sy)-1
-    const w=Math.ceil(x0+r*sx)-x+1,h=Math.ceil(y0+bottom*sy)-y+1
-    const p=sheet(w,h)
-    p.setTransform(sx,0,0,sy,x0-x,y0-y)
-    p.clip(mask,'evenodd')
-    p.resetTransform()
-    p.drawImage(source(plate),-x,-y)
-    return (c:C)=>c.drawImage(p.canvas,(x-x0)/sx,(y-y0)/sy,w/sx,h/sy)
-  }
+  const plateRect:Rect=[-307.5*.456,-292*.456,615*.456,820*.456]
   const hoop=new Path2D()
   hoop.arc(0,0,114,0,TAU)
   hoop.arc(0,0,85,0,TAU,true)
   const shoe=new Path2D('M-132 96H132V241H-132Z')
-  brass={foot:part(shoe,132,96,241),ring:part(hoop,114,-114,114)}
+  brass={
+    foot:cutout(plate,shoe,plateRect,[-132,96,264,145]),
+    ring:cutout(plate,hoop,plateRect,[-114,-114,228,228])
+  }
   return brass
 }
 export function releaseBrass(){brass=undefined}

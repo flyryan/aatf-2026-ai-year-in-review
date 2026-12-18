@@ -49,8 +49,8 @@ with sync_playwright() as pw:
         label=page.locator('#screen').get_attribute('aria-label')
         assert phrase in label,(t,label)
         expect(page.locator('#tilt')).to_be_hidden()
-    # Include the glass, terminal refusals, switch, timeline and panel strikes.
-    for t in (498.52,511.95,525.94,529,529.38,530.2,533.6,535.8,536.64,538.45,540.82,541.3,542.54,544.39,545.73,546.87,548.47,549.59,551.41,553.5,561.79,569.17,574.8):
+    # Include the glass, safe, hinge crossing, desk pan, replies, switch and panel strikes.
+    for t in (498.52,511.95,525.94,528.5,528.88,529.7,530.46,530.95,531.7,531.76,532.23,533.2,533.6,535.8,536.64,538.45,540.82,541.3,542.54,544.39,545.73,546.87,548.47,549.59,551.41,553.5,561.79,569.17,574.8):
         compare_seek(page,t,allow_blend_rounding=True)
     audit(page,'player')
     press('#info')

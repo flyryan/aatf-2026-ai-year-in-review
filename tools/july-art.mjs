@@ -4,8 +4,8 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
-const comps=['skyline','crowd','observatory','archive','locker','investigation','terminal','partners','letter','turbine','passage']
-const sets=['waterfront','stadium','console','rotunda','rooftops','foundry','highlands']
+const comps=['skyline','crowd','observatory','archive','investigation','terminal','partners','letter','turbine','passage']
+const sets=['waterfront','stadium','locker','strongroom','door-back','console','rotunda','rooftops','foundry','highlands']
 const cels=['passenger','armillary','marquee']
 const masters=[]
 for(const path of ['art/july','public/july'])await mkdir(path,{recursive:true})
@@ -20,8 +20,15 @@ for(const slug of [...comps,...sets,...cels]){
   const proof=comps.includes(slug)
   if(cels.includes(slug)!==alpha)throw Error('Unexpected background on '+id)
   const dst=(proof?'art/':'public/')+'july/'+slug+'.webp'
-  await sharp(bytes).resize({width:proof?1000:spec.width,withoutEnlargement:true})
-    .webp({quality:alpha?94:90,alphaQuality:100,effort:5}).toFile(dst)
+  // The terminal sits in front of the archive. Retain the original
+  // reflections on the glass and cut only around its outer casing.
+  const layer=sharp(bytes).resize({width:proof?1000:spec.width,withoutEnlargement:true})
+  if(slug==='console'){
+    const edge='M517 429L534 400Q543 387 544 374L547 59Q549 39 566 39H951Q969 39 971 57L974 375Q975 388 984 400L1003 429Z'
+    const mask=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${spec.width}" height="${Math.round(spec.width*height/width)}" viewBox="0 0 1000 ${1000*height/width}"><path d="${edge}" fill="white"/></svg>`)
+    layer.composite([{input:mask,blend:'dest-in'}])
+  }
+  await layer.webp({quality:alpha?94:90,alphaQuality:100,effort:5}).toFile(dst)
 }
 const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
 await writeFile('art/july/usage.json',JSON.stringify({totalUSD,masters},null,2)+'\n')

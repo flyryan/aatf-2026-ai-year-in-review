@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.637307,
+  "totalUSD": 1.73343,
   "masters": [
     {
       "name": "july-skyline",
@@ -40,16 +40,6 @@
       "alpha": false,
       "sha256": "b04c98d160ec17bb4a541fdbd44a7b4c55370d729a0bea6bd49d20f9724f8345",
       "costUSD": 0.0733665
-    },
-    {
-      "name": "july-locker",
-      "model": "google/gemini-nano-banana-3",
-      "provider": "OpenRouter",
-      "width": 3061,
-      "height": 1312,
-      "alpha": false,
-      "sha256": "a5b93bee8eab08dff20699abad7c8c24afdc3992941c7d0de29987f397e51272",
-      "costUSD": 0.0692535
     },
     {
       "name": "july-investigation",
@@ -130,6 +120,36 @@
       "alpha": false,
       "sha256": "edea389b3ddb8153ee7b9175ac3fb82945c55f1b74b6103034c6d2b7fef40538",
       "costUSD": 0.0646695
+    },
+    {
+      "name": "july-locker",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "a5b93bee8eab08dff20699abad7c8c24afdc3992941c7d0de29987f397e51272",
+      "costUSD": 0.0692535
+    },
+    {
+      "name": "july-strongroom",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "3955c9d88c119f4ab959416f4495ec4a76738c1349448306a893c8fa88925bcc",
+      "costUSD": 0.0508995
+    },
+    {
+      "name": "july-door-back",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "01eea1b438335d5540a87623f21fd4a3c3078f6465a9763a0ec78cb6a132a2ed",
+      "costUSD": 0.0452235
     },
     {
       "name": "july-console",

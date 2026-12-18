@@ -17,6 +17,7 @@ armillary = json.loads((library.parent / "armillary.json").read_text())
 sr = 48000
 beat = 60 / 132
 tau = 2 * np.pi
+entry = armillary["breach"]
 terminal = armillary["terminal"]
 trace = [(terminal["firstTraceBeat"] + i) * beat for i in range(len(terminal["traceNotes"]))]
 contacts = [
@@ -207,29 +208,66 @@ def match(s):
 
 
 def investigation(s):
-    # The last warm speck cools into the enclosure. A live wire breaks
-    # the pane at exactly 31 s and skates away across the stone floor.
+    # The glass breaks where the arc passes through the front of the case.
+    hit, lock, release = entry["impact"], entry["contact"], entry["unbolt"]
     s.gust(28.045, -27.8, (0.31, -0.11), 0.45, (70, 920))
-    s.add(29.755, sample("spark", -0.79, band=(110, 2700)), -35, 0.22, 0.29, 0.055)
-    s.gleam(29.45, 1.64, -28, 0.18, 64)
-    s.gust(30.915, -24.4, (0.12, 0.29), 0.81)
-    s.add(30.983, sample("pane", band=(100, 9900)), -17.5, 0.22, 0.002, 0.14, 0.264)
-    s.add(30.995, sample("shards", 0.81, 0, 0.231, (140, 8100)), -21.2, 0.21, 0.002, 0.085)
-    s.thump(31, 82, -21, 0.22, 0.105)
-    # Brittle fragments land before the last pieces have finished turning.
-    s.add(31.28, sample("shards", 0.96, 0.32, 1.38, (500, 11300)), -23.7, (0.29, -0.22), 0.024, 0.18, 0.28)
-    s.add(31.466, sample("shards", 1.26, 0.244, 0.92, (580, 9500)), -27.1, (-0.25, 0.54))
-    s.gust(31.68, -28.5, (0.16, -0.35), 0.63)
-    s.add(31.57, sample("spark", 1.74, band=(680, 6100)), -34, (-0.36, 0.31), 0.16, 0.15)
-    s.gleam(31.26, 2.49, -27, (-0.37, 0.44), 66, 1)
-    s.gust(33.26, -25.4, (-0.32, 0.61), 0.74)
-    # The red filament reaches a trace on the CRT. The log folds into
-    # an attachment and stays there while the investigator types.
+    s.add(hit - 1.23, sample("spark", -0.79, band=(110, 2700)), -35, 0.22, 0.29, 0.055)
+    s.gleam(hit - 1.39, 1.48, -28, 0.18, 64)
+    s.gust(hit - 0.085, -24.4, (0.12, 0.29), 0.81)
+    s.add(hit - 0.017, sample("pane", band=(100, 9900)), -17.5, 0.22, 0.002, 0.14, 0.264)
+    s.add(hit - 0.005, sample("shards", 0.81, 0, 0.231, (140, 8100)), -21.2, 0.21, 0.002, 0.085)
+    s.thump(hit, 82, -21, 0.22, 0.105)
+    s.add(
+        hit + 0.28,
+        sample("shards", 0.96, 0.32, 1.38, (500, 11300)),
+        -23.7,
+        (0.29, -0.22),
+        0.024,
+        0.18,
+        0.28,
+    )
+    s.add(hit + 0.466, sample("shards", 1.26, 0.244, 0.92, (580, 9500)), -27.1, (-0.25, 0.54))
+    s.gust(hit + 0.68, -28.5, (0.16, -0.35), 0.63)
+    s.add(hit + 0.52, sample("spark", 1.74, band=(680, 6100)), -34, (-0.36, 0.31), 0.16, 0.15)
+    s.gleam(hit + 0.22, lock - hit, -27, (-0.19, 0.45), 66, 1)
+    s.gust(lock - 0.28, -25.4, (-0.12, 0.46), 0.87)
+
+    # A short rattle as the wheel spins, followed by the bolt withdrawing.
+    # Place the steel impacts at 0.135 s and 1.455 s in the original take.
+    s.add(lock - 0.016, sample("spark", 1.29, 0, 0.42, (410, 5800)), -25, 0.36, 0.008, 0.09)
+    s.add(lock + 0.023, sample("dial", 1.18, 0.166, 0.788, (190, 5170)), -27, 0.39, 0.026, 0.074)
+    s.thump(lock, 87.31, -24.7, 0.4, 0.114)
+    s.add(
+        release - 0.135 / 0.9,
+        sample("bolts", 0.9, end=0.99, band=(69, 4200)),
+        -21.1,
+        (0.4, 0.26),
+        0.046,
+        0.37,
+        0.18,
+    )
+    s.thump(release, 82.4, -23.2, 0.29, 0.192)
+    swing = (entry["swing"] + entry["open"]) / 2
+    s.gust(swing, -25.1, (0.38, -0.12), 0.66, (60, 1280))
+    s.gleam(swing - 0.47, 0.96, -32.5, (0.29, -0.06), 52, -2)
+    s.add(
+        entry["open"] - 0.195 / 0.8,
+        sample("bolts", 0.8, 1.26, 2.46, (72, 2290)),
+        -25.2,
+        0.014,
+        0.077,
+        0.39,
+        0.17,
+    )
+    s.thump(entry["open"], 67, -23.7, 0.02, 0.131)
+    s.gust((entry["pan"] + entry["desk"]) / 2, -28.5, (0.62, 0.14), 0.65, (154, 3116))
+
+    # The log folds into an attachment while the investigator types.
     at = terminal["alert"]
     s.add(at - 0.048, sample("spark", 1.25, 0.06, 0.65, (470, 6900)), -25.6, 0.39, 0.028, 0.13)
     s.thump(at, 109, -24.4, 0.36, 0.16)
     s.gleam(at - 0.08, 0.96, -29.3, 0.34, 59, -0.51)
-    s.gust(35.48, -29, (0.47, 0.18), 1.07, (310, 3490))
+    s.gust(terminal["keys"][0] - 0.22, -29.8, (0.47, 0.18), 1.24, (310, 3490))
     for i, at in enumerate(terminal["keys"]):
         space = i in (5, 9)
         rate = (0.92 if space else 1.39) + s.rng.uniform(-0.13, 0.17)
@@ -449,10 +487,14 @@ def verify(music, fx):
         ("crowd", 19.3, 0.81),
         ("spiral", 21.37, 3.45),
         ("spark", 25.53, 0.63),
-        ("pane", 31, 0.33),
-        ("shards", 31.36, 0.51),
+        ("pane", entry["impact"], 0.33),
+        ("shards", entry["impact"] + 0.36, 0.51),
+        ("wheel", entry["contact"], 0.4),
+        ("bolts", entry["unbolt"], 0.31),
+        ("swing", entry["swing"] + 0.33, 0.41),
+        ("open", entry["open"], 0.47),
         ("terminal", terminal["alert"], 0.42),
-        ("typing", terminal["keys"][0], 1.64),
+        ("typing", terminal["keys"][0], terminal["keys"][-1] - terminal["keys"][0]),
         *(("refusal", at, 0.32) for at in terminal["refusals"]),
         ("local", terminal["switch"], 0.27),
         *(("timeline", at, 0.26) for at in trace),

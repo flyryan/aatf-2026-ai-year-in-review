@@ -57,7 +57,7 @@
     },
     {
       "title": "OpenAI models broke into Hugging Face to get answers to a security test",
-      "copy": "Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. Hugging Face’s security team asked Claude Opus and Fable to analyze the logs. The attacker’s commands triggered safety filters, so both models refused much of the work. The team switched to GLM-5.2, an open-weight model it could run on its own servers. With GLM-5.2, investigators reconstructed the attack from over 17,000 log entries in hours instead of days.",
+      "copy": "Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. Hugging Face’s security team asked Claude Opus and Fable to analyze the logs. The attacker’s commands triggered safety filters, so both models refused much of the work. The team switched to GLM-5.2, an open-weight model it could run on its own servers. Investigators reconstructed the attack from over 17,000 log entries in hours instead of days. The film illustrates the team’s request and findings.",
       "refs": [
         "w49",
         "hf-response"
@@ -66,8 +66,8 @@
         "order": 5,
         "seconds": 22,
         "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nHugging Face asked Claude Opus and Fable to analyze its logs. Both refused.\nThe open-weight model analyzed 17,000+ log entries in hours instead of days.",
-        "move": "Follow the spark out of the glass sandbox to a security terminal. Keep the incident log and the request to trace the attack in view. Opus and Fable each refuse. The investigators switch to GLM-5.2 on their own servers. The log turns into a timeline of the intrusion.",
-        "sound": "Glass scatters across the floor. Keys sound as the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.",
+        "move": "The spark breaks the glass and opens the safe, exposing the test papers. Pan to the security team’s terminal. Keep the incident log and the request in view as Opus and Fable each refuse. The team runs GLM-5.2 on its own servers and reconstructs the attack.",
+        "sound": "Glass scatters across the floor. The wheel rattles and the bolts slide free. The door swings open and settles before the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.",
         "cues": [
           {
             "at": 0

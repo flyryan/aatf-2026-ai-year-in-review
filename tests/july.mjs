@@ -6,10 +6,11 @@ import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,ma
 import {news,narration} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
-import {breachTip,strike,trail,archiveView} from '../src/july/archive.ts'
-import {question,responseAt,monitor,logPort} from '../src/july/investigation.ts'
+import {breachTip,strike,trail,archiveView,vaultView,pan} from '../src/july/archive.ts'
+import {doorPose,wheel,hinge} from '../src/july/vault.ts'
+import {question,responseAt,monitor} from '../src/july/investigation.ts'
 import {impact,debris} from '../src/july/fracture.ts'
-import {centre,facet,radial,rim,routes,sealed,terminal,traceNotes} from '../src/july/signals.ts'
+import {centre,facet,radial,rim,routes,sealed,entry,terminal,traceNotes} from '../src/july/signals.ts'
 import {hallView} from '../src/july/armillary.ts'
 import {at} from '../src/july/frame.ts'
 import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
@@ -111,7 +112,7 @@ test('Twenty-two players share one pitch. The ball meets each runner, crosses th
 })
 
 test('The spark breaks the front glass. Shards fall, rebound and rest on the archive floor even after a seek',()=>{
-  close(impact,31)
+  close(impact,entry.impact)
   assert.ok(breachTip(impact)>0&&breachTip(impact)<.222)
   const start=debris(strike,0)
   for(const {vertices} of start){
@@ -131,8 +132,39 @@ test('The spark breaks the front glass. Shards fall, rebound and rest on the arc
   assert.deepEqual(debris(strike,0),start)
 })
 
-test('One incident log connects the escape, two refusals and the local investigation',()=>{
-  same(trail(breachTip(terminal.alert)),logPort)
+test('The spark opens the safe before the camera reaches the incident response desk',()=>{
+  same(trail(breachTip(entry.contact)),wheel)
+  const {contact,unbolt,swing,open,desk}=entry
+  assert.ok(impact<contact&&contact<unbolt&&unbolt<swing&&swing<open&&open<entry.pan)
+  assert.equal(doorPose(contact).turn,0)
+  assert.equal(doorPose(unbolt).turn,1)
+  assert.equal(doorPose(swing).released,1)
+  assert.equal(doorPose(swing).opening,0)
+  assert.equal(doorPose(open).opening,1)
+  assert.ok(doorPose(swing).across>0&&doorPose(open).across<0)
+  let last=1
+  for(let i=0;i<=120;i++){
+    const o=doorPose(swing+(open-swing)*i/120)
+    close(o.x-97.2*o.across,hinge[0])
+    assert.ok(o.dx>19&&o.across<=last)
+    last=o.across
+  }
+  assert.equal(pan(open),0)
+  assert.equal(pan(desk),1)
+  assert.ok(entry.pan<terminal.alert&&terminal.alert<desk&&desk<terminal.keys[0])
+  for(const [w,h] of [[320,568],[390,844],[768,1024],[960,540],[1200,900],[1600,600],[1024,990]]){
+    const view=vaultView(w,h,open)
+    assert.ok(at(view,502,230)[0]>.02*w&&at(view,900,230)[0]<.98*w)
+    assert.ok(at(archiveView(w,h,open),516,230)[0]>w)
+    for(let i=0;i<128;i++){
+      const t=impact+(contact-impact)*i/127
+      const [x,y]=at(vaultView(w,h,t),...trail(breachTip(t)))
+      assert.ok(x>.1*w&&x<.95*w&&y>.24*h&&y<.88*h)
+    }
+  }
+})
+
+test('One incident log connects both refusals and the local investigation',()=>{
   const {keys,refusals}=terminal
   assert.equal(keys.length,question.length)
   for(const [i,t] of keys.entries()){

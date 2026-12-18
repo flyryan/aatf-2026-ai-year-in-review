@@ -354,7 +354,7 @@ Let three paths lift off the pitch and weave together over the city. Their meeti
 
 > The open-weight model analyzed 17,000+ log entries in hours instead of days.
 
-Follow the spark out of the glass sandbox to a security terminal. Keep the incident log and the request to trace the attack in view. Opus and Fable each refuse. The investigators switch to GLM-5.2 on their own servers. The log turns into a timeline of the intrusion. *Glass scatters across the floor. Keys sound as the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+The spark breaks the glass and opens the safe, exposing the test papers. Pan to the security team’s terminal. Keep the incident log and the request in view as Opus and Fable each refuse. The team runs GLM-5.2 on its own servers and reconstructs the attack. *Glass scatters across the floor. The wheel rattles and the bolts slide free. The door swings open and settles before the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 **09:08–09:14** · 6 seconds
 

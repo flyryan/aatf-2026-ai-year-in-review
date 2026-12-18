@@ -1,10 +1,11 @@
 import {type C,type Point,TAU,ease,paint,spot,tint} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {xy} from './frame.ts'
+import {entry} from './signals.ts'
 
 // The same perimeter is the cutout in the pane and the outside edges of
 // the loose pieces. All measurements are in the archive painting's space.
-export const impact=31
+export const {impact}=entry
 const count=13
 const ray=(a:number,r:number):Point=>[r*Math.cos(a),r*Math.sin(a)]
 const cuts=Array.from({length:count},(_,i)=>{

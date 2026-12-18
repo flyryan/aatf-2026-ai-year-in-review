@@ -1,0 +1,8 @@
+{
+  "prompt": "One animation component for the REVERSE FACE of the round bank vault door in the reference, seen from the inside. This is the inner surface of the steel door itself. Single circular gunmetal plate, an exact full circle seen absolutely straight on, perfectly centered, fills nearly all of a square canvas with four equal thin margins. No oblique perspective, no thickness or side visible, no surroundings. Inked Art Deco craftsmanship, cool indigo-black blued steel, dark steel central locking hub and six neat articulated brass linkages running radially to six broad steel locking pins which are all RETRACTED flush with the rim. Small brushed steel rivets, a bevelled gunmetal outer rim, soft reflection across one edge. Very moody cool shadow, subtle flecks of warm reflected light run up the right edge. Use exactly the reference's graphic hand-painted ink linework, cel shading, delicate texture, refined animated feature illustration. Isolate just this one perfect disc on a solid plain grey background. No extra objects. No front wheel, no combination dial, no sunburst, no clock markings. Absolutely no text, no people.",
+  "refs": ["reference/july-vault-crop.png"],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 820
+}

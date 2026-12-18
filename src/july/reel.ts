@@ -12,6 +12,7 @@ import {caption} from './captions.ts'
 import {broadcast,departure,trainPose} from './express.ts'
 import {highPoint,stadium} from './final.ts'
 import {archive,archCentre} from './archive.ts'
+import {prepareVault,releaseVault} from './vault.ts'
 import {hall,outOfHall,prepareBrass,releaseBrass} from './armillary.ts'
 import {city,ballparkAt,inkAt} from './letter.ts'
 import {silicon,contactAt,waferAt} from './chip.ts'
@@ -31,6 +32,7 @@ export class July{
     this.c=canvas.getContext('2d',{alpha:false})!
     const train=[a.engine,a.coach,a.waterfront]
     const pitch=[a.stadium,a.passenger]
+    const archive=[a.locker,a.strongroom,a['door-back']]
     const light=[a.rotunda,a.armillary]
     const game=[a.game,a.plaster]
     // Start the next load before the first frame of each camera move.
@@ -40,9 +42,10 @@ export class July{
     mark(6.36,[...train,a.marquee])
     mark(13,[...train,a.marquee,...pitch])
     mark(15,pitch)
-    mark(27,[...pitch,a.console])
-    mark(29,[a.console])
-    scene(july.start+49,[a.console,...light],streaming?()=>{prepareBrass(a.armillary)}:undefined)
+    scene(july.start+27,[...pitch,...archive],streaming?()=>{prepareVault(a)}:undefined)
+    mark(29,archive)
+    mark(34,[...archive,a.console])
+    scene(july.start+49,[...archive,a.console,...light],streaming?()=>{prepareBrass(a.armillary)}:undefined)
     mark(51.55,light)
     mark(54,[...light,a.rooftops])
     mark(57,[a.rooftops])
@@ -53,7 +56,7 @@ export class July{
     scene(july.start+75.5,[...game,a.highlands,a.passenger],launch)
     this.warm=ahead([
       [0,15,...train],[6.4,15,a.marquee],[13,29,...pitch],
-      [27,51.55,a.console],[49,57,a.rotunda],[54,65,a.rooftops],[62.4,72,a.foundry],
+      [27,51.55,...archive],[34,51.55,a.console],[49,57,a.rotunda],[54,65,a.rooftops],[62.4,72,a.foundry],
       [69.8,80,...game],[75.5,80,a.highlands,a.passenger]
     ])
   }
@@ -150,6 +153,7 @@ export class July{
   }
   frameAt(time:number,low=false){
     const t=time-july.start
+    if(t<22||t>52)releaseVault()
     if(t<27||t>57)releaseBrass()
     if(t<0||(!low&&t===0)){this.previous.frameAt(time,low);return}
     const {width:w,height:h}=this.canvas,c=this.c

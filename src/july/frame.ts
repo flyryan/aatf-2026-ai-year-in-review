@@ -1,4 +1,4 @@
-import {type C,type Point,tint,spot,paint,ease,mix,pulse} from '../overture/paint.ts'
+import {type C,type Point,tint,spot,paint,ease,mix,pulse,sheet} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {shot,lens,type Frame} from '../march/camera.ts'
 import {bottom,at} from '../june/camera.ts'
@@ -12,6 +12,22 @@ export function stage(w:number,h:number,x:number,y:number,span:number,phone:numb
   const aspect=w/h
   if(aspect<1.12)return shot(w,h,x,y,Math.max(phone,span*aspect*.8),.5,py)
   return shot(w,h,x,y,Math.max(.896*span,span*aspect*9/16),ux,uy)
+}
+
+// Mask at the painting's native resolution. Reapplying a circular clip
+// after scaling gave the same frame different pixels on a return seek.
+export type Rect=[number,number,number,number]
+export function cutout(plate:HTMLImageElement,mask:Path2D,placement:Rect,bounds:Rect=placement){
+  const [left,top,w,h]=placement,[x,y,width,height]=bounds
+  const sx=plate.naturalWidth/w,sy=plate.naturalHeight/h
+  const px=Math.floor((x-left)*sx)-1,py=Math.floor((y-top)*sy)-1
+  const pw=Math.ceil((x+width-left)*sx)-px+1,ph=Math.ceil((y+height-top)*sy)-py+1
+  const part=sheet(pw,ph)
+  part.setTransform(sx,0,0,sy,-left*sx-px,-top*sy-py)
+  part.clip(mask,'evenodd')
+  part.resetTransform()
+  part.drawImage(source(plate),-px,-py)
+  return (c:C)=>c.drawImage(part.canvas,left+px/sx,top+py/sy,pw/sx,ph/sy)
 }
 
 // The paintings are 21:9 panoramas. Frame each lens inside the artwork.

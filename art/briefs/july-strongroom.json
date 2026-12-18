@@ -1,0 +1,8 @@
+{
+  "prompt": "Illustrate a clean production background for the same hand-painted cel animation as this exact reference. We are looking into this same Art Deco bank vault with the entire moving DOOR AND HINGES REMOVED. Leave only the stationary circular metal doorframe and its interior. Inside the circular opening, show a tiny private records archive. Two clear rows of large recognizable upright pale ochre manila file folders with staggered tabs on dark steel shelves. Tucked among them are a few ivory paper exam sheets with small multiple-choice circles and red checks. Some folders slightly leaning and projecting, with beautiful warm paper edges. The files should be LARGE simple recognizable silhouettes that read at a small size. Concentrate the most interesting files in the middle-right of the opening. Cool steel-blue interior, an amber task light inside over the top shelf, painted highlights and intricate mechanical detail on the recessed sides. Everything outside the circular metal doorframe is EXACTLY the same as the reference. Retain the same foreshortened perspective, viewing the mouth of this circular vault slightly from the left. IMPORTANT: The entire steel door and its wheels are out of the picture. No spokes, no bars, no open door in frame, no glass, no lock, no people or characters, no currency, no writing, no legible numbers, no signs, no light trails, no particles or explosions. The opening into the archive is in the exact position of the steel circle in the reference. Keep the precise dark outlines, paper grain, blue steel and beautiful classic inked cartoon style of this artwork.",
+  "refs": ["reference/july-vault-crop.png"],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 900
+}

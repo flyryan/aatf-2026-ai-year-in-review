@@ -11,7 +11,7 @@ The [lead sheet](July.abc) gives the melody and chords for all 44 bars. The [orc
 | 0:07 | The cellos take over the rhythm of the train. Each row clicks into place on the scoreboard. |
 | 0:14 | Five kicks sound two beats apart. The crowd cheers as the shot crosses the line at 19.42 seconds. |
 | 0:20 | Three currents of air follow the spirals above the stadium. A chime rings as the spark flares at 25.55 seconds. |
-| 0:28 | The melody falls to piano and low strings. The pane breaks at 31 seconds. Shards scatter across the marble. At 33.46 the spark lights up an entry in the incident log. |
+| 0:28 | The melody falls to piano and low strings. The pane breaks at 30.5 seconds. Shards scatter across the marble. The wheel spins at 32.46, the bolts withdraw at 32.95 and the heavy door comes to rest at 34.23. The sound follows the camera to the investigator’s desk. |
 | 0:36 | Keystrokes follow the investigator’s question. A low, descending sound marks each refusal. A switch clicks as the team starts GLM-5.2 locally. |
 | 0:43 | Eight chimes trace the events in the log. The opening melody returns an octave higher, with a French horn underneath. |
 | 0:50 | As Moonshot releases Kimi K3, the globe picks up the chimes at twice the pace. Eight lights travel around its brass rim. After the last panel lights up, the sound of rushing air follows each beam out. |
@@ -34,7 +34,7 @@ The separate music and effects files in `working/july/mix` start at the first fr
 
 The browser and mixer share [the terminal timings and the globe’s musical cues](armillary.json). The notes begin on beat 98, one per beat. Starting on beat 113½, the panels light up every half beat. Starting on beat 117½, the beams leave every quarter beat.
 
-The mix checks 51 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:38. July measures −17.7 LUFS and −2.9 dBTP.
+The mix checks 55 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:38. July measures −17.8 LUFS and −2.9 dBTP.
 
 ## Carry the theme forward
 

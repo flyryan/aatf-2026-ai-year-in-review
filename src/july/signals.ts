@@ -6,7 +6,7 @@ import score from '../../art/july/armillary.json' with {type:'json'}
 
 // The mixer reads the same notes, hinge times and positions. Measure
 // clockwise and anticlockwise from the feed on the left of the hoop.
-export const {terminal}=score
+export const {breach:entry,terminal}=score
 export const traceNotes=terminal.traceNotes.map((_,i)=>(terminal.firstTraceBeat+i)*beat)
 export const centre:Point=[635,157]
 export const rim=98,facet=133

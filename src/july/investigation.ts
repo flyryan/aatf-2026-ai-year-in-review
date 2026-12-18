@@ -6,7 +6,6 @@ import {amber,flare,mint} from './frame.ts'
 import {terminal,traceNotes} from './signals.ts'
 
 export const monitor:Point=[759,213]
-export const logPort:Point=[monitor[0]-134,monitor[1]+68]
 export const question='Trace the attack'
 const rejected='#ff917b',cream='#fff2cb'
 const names=['Claude Opus','Claude Fable'] as const
@@ -35,7 +34,7 @@ function text(c:C,s:string,x:number,y:number,em:number,colour:string,align:'left
 // An incoming line in the security log. The printed lines gather into
 // the little folded document which stays attached to the same request.
 function log(c:C,t:number){
-  const gather=ease(35.05,35.99,t),arrival=ease(terminal.alert-.12,terminal.alert+.33,t)
+  const gather=ease(terminal.alert+.43,terminal.keys[0],t),arrival=ease(terminal.alert-.1,terminal.alert+.26,t)
   c.save();c.globalAlpha*=ease(terminal.alert-.18,terminal.alert+.28,t)
   spot(c,0,-70,165,85,amber+'22',amber+'00')
   text(c,'Incident log',-102,-79,16.5,amber)
@@ -44,12 +43,12 @@ function log(c:C,t:number){
   c.restore()
   if(gather<1){
     c.save();c.globalAlpha*=1-gather
-    const flash=pulse(t,33.81,.44)
+    const flash=pulse(t,terminal.alert+.21,.32)
     spot(c,-65,66,111,24,'#f3553960','#af1f0f00')
     for(let i=0;i<10;i++){
       const y=mix(-50+i*13.1,-90+i*.94,gather)
       const hot=i===9
-      const n=ease(33.44+.047*(9-i),33.84+.058*(9-i),t)
+      const n=ease(terminal.alert-.06+.019*(9-i),terminal.alert+.14+.024*(9-i),t)
       if(!n)continue
       const x=mix(-132,-128,gather)
       c.save();c.globalAlpha*=(hot?.94:.51)*n
@@ -194,7 +193,7 @@ export function investigation(c:C,t:number,low:boolean){
   const blink=terminal.refusals.reduce((a,k)=>a+pulse(t,k,.18),0)
   const glow=warm*(1-stop)
   c.save();c.globalAlpha*=glow
-  const colour=s.local?mint:s.declined||t<35.76?'#ff703f':amber
+  const colour=s.local?mint:s.declined||t<terminal.keys[0]?'#ff703f':amber
   spot(c,75.1,162.9,20+16*blink,18+12*blink,colour+'aa',colour+'25',colour+'00')
   oval(c,75.1,162.9,3.49,3.46,colour)
   oval(c,74.5,162.2,1.53,1.42,'#ffffd8')
