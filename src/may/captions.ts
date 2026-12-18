@@ -9,7 +9,7 @@ const cream='#fff7e3',gold='#ffd17a',ink='#081929'
 export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number){
   const i=news.findLastIndex(n=>n.at<=t)
   if(i<0)return
-  const {at,day,lines,follow}=news[i],next=news[i+1]?.at??100
+  const {at,day,lines,follow}=news[i],next=news[i+1]?.at??may.end+2
   const portrait=w/h<1.12
   const area=portrait?.884*w:.369*w
   const size=portrait?Math.min(.0575*w,.033*h):Math.min(w*.0292,h*.052)
@@ -23,7 +23,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,angle?:number
   }else{
     c.save()
     const fold=low?Number(at===may.fold):windowed(t,8.36,10.36,18.29,19.71)
-    const winter=low?Number(at===may.winter):windowed(t,may.winter-.61,may.winter+.61,may.compass-.64,may.compass+.64)
+    const winter=low?Number(at===may.winter||at===may.boot):windowed(t,may.boot-.71,may.boot+.71,may.compass-.64,may.compass+.64)
     c.scale(w*mix(mix(.704,.562,fold),.513,winter),edge)
     const blue=(a:number,b:number)=>'rgba(8,25,41,'+mix(a,b,fold)/255+')'
     const shade=c.createRadialGradient(.16,.206,.193,.19,.232,.705)

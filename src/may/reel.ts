@@ -2,7 +2,7 @@ import {type C,ease,sheet} from '../overture/paint.ts'
 import {falloff} from '../february/desk.ts'
 import {April,length as start} from '../april/reel.ts'
 import {caption as previousCaption} from '../april/captions.ts'
-import {starts} from './timing.ts'
+import {may,starts} from './timing.ts'
 import {type Art,mayArt} from './art.ts'
 import {documents} from './desk.ts'
 import {colossus,funding} from './colossus.ts'
@@ -12,9 +12,13 @@ import {hall,lamps} from './hall.ts'
 import {workflows} from './workflows.ts'
 import {caption} from './captions.ts'
 import {instrument} from './instrument.ts'
+import {dispatch} from './dispatch.ts'
+import {atlas} from './atlas.ts'
 
 export {length} from './timing.ts'
-const cuts=[0,0,.71,.61,.64,.81,.65,.59]
+// A zero indicates a move on the same set, including the pull back
+// from the boot sequence into the locked Gemini shot.
+const cuts=[0,0,.71,.72,0,.71,0,.64,0,.81,.65,.59]
 
 export class May{
   private c:C
@@ -27,7 +31,7 @@ export class May{
   }
   constructor(private canvas:HTMLCanvasElement,private previous:April,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
-    this.board=instrument(canvas,(t,low)=>this.frameAt(start+t,low))
+    this.board=instrument(canvas,(t,low)=>this.frameAt(start+may.compass+t,low))
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare();prepareWinter(this.a);lamps(this.a)}
@@ -35,12 +39,15 @@ export class May{
   private paint(c:C,w:number,h:number,t:number,low:boolean,i:number){
     const age=t-starts[i],a=this.a
     c.fillStyle='#081929';c.fillRect(0,0,w,h)
-    if(i<=1)documents(c,w,h,t,low,a)
-    else if(i===2)colossus(c,w,h,age,low,a)
-    else if(i===3)winter(c,w,h,Math.max(0,age),low,a)
-    else if(i===4)compass(c,w,h,t,low,a,this.manual)
-    else if(i===5)hall(c,w,h,age,low,a)
-    else if(i===6)funding(c,w,h,age,low,a)
+    const at=starts[i]
+    if(at<=may.fold)documents(c,w,h,t,low,a)
+    else if(at===may.colossus)colossus(c,w,h,age,low,a)
+    else if(at<=may.range)dispatch(c,w,h,t-may.wire,low,a)
+    else if(at<=may.winter)winter(c,w,h,t-may.winter,low,a)
+    else if(at===may.compass)compass(c,w,h,age,low,a,this.manual)
+    else if(at===may.nexus)atlas(c,w,h,age,low,a)
+    else if(at===may.hall)hall(c,w,h,age,low,a)
+    else if(at===may.funding)funding(c,w,h,age,low,a)
     else workflows(c,w,h,Math.max(0,age),low,a)
   }
   frameAt(time:number,low=false){
@@ -49,7 +56,7 @@ export class May{
     if(t<0){this.previous.frameAt(time,low);return}
     const {width:w,height:h}=this.canvas,c=this.c
     const i=starts.findLastIndex(at=>at<=t)
-    // Share the desk across the first two shots. At other cuts composite
+    // At cuts between different locations composite
     // two fully opaque frames, then add the single live caption layer.
     const b=t<starts[i]+cuts[i]?i:t>starts[i+1]-cuts[i+1]?i+1:0
     c.save()
