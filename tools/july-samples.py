@@ -33,6 +33,12 @@ def matches(path):
         'Brass/F Horn/sus/.*_[ABCDEFG]#?[23]_v[23]|Brass/F Horn/sus/.*_[DF]4_',
         'Brass/Trumpet/susvib/.*_[ABCDEFG]#?[34]_v2',
         'Woodwinds/Flute/susvib/.*_[ABCDEFG]#?[345]_v1',
+        'Keys/Upright Nr1/UR1_[A-G]#?[1-6]_(pp|mf)_RR[12]',
+        'Strings/Violin Section/(susVib/.*_[A-G]#?[2-4]_v1|Pizz/.*_[A-G]#?[2-4]_v2)',
+        'Strings/Viola Section/susvib/.*_[A-G]#?[2-4]_v[12]',
+        'Strings/Cello Section/susvib/.*_[A-G]#?[1-3]_v1',
+        'Strings/Solo Contrabass/SusNV/.*_[A-G]#?[01]_v[13]',
+        'Percussion/(Glock|Marimba)/',
     ))
 
 

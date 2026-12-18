@@ -14,7 +14,6 @@ import numpy as np
 here=Path(__file__).resolve().parent
 score=SimpleNamespace(**runpy.run_path(str(here/'july-score.py')))
 dst=score.ROOT/'working/july/orchestra'
-out=score.ROOT/'art/july'
 names={score.D:'Dadd9',score.A:'A',score.G:'Gmaj7',score.Bm:'Bm7',score.Em:'Em7',
        score.F:'D/F#',score.As:'Asus4',score.B:'B7',score.E:'E',score.Cs:'C#m7',score.Fs:'F#m7'}
 
@@ -81,7 +80,8 @@ def save(path,wav):
 
 if __name__=='__main__':
     dst.mkdir(parents=True,exist_ok=True)
-    (out/'July.abc').write_text(abc())
+    # This is the early orchestration study. The film has its own lead sheet.
+    (dst/'guide.abc').write_text(abc())
     stems=score.chapter(score.music)
     save(dst/'guide.wav',stems[2*score.sr:])
     save(dst/'pickup.wav',stems[:2*score.sr])

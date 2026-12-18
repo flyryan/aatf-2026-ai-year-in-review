@@ -32,6 +32,28 @@ test('July runs 44 bars after June and uses the written tempo for its train, sco
   close(speed,541.2)
 })
 
+test('The five notes from the opening return over the globe and the lead sheet fits July',()=>{
+  const score=text('art/july/July.abc')
+  assert.match(score,/^L:1\/8$/m)
+  assert.match(score,/^K:D$/m)
+  const bars=score.split('\n').filter(l=>l.startsWith('"'))
+    .flatMap(line=>line.split('|').filter(Boolean)).map(bar=>bar.replace(/^"[^"]+"/,''))
+  assert.equal(bars.length,44)
+  for(const [i,bar] of bars.entries()){
+    const notes=bar.match(/[a-gA-Gz][,']?\d*-?/g)
+    assert.equal(notes?.join(''),bar)
+    assert.equal(notes.reduce((n,k)=>n+Number(k.match(/\d+/)?.[0]??1),0),8,'Bar '+(i+1))
+    if(bar.endsWith('-')){
+      const held=bar.match(/([a-gA-G][,']?)\d*-$/)[1]
+      assert.ok(bars[i+1]?.startsWith(held),'Tie from bar '+(i+1))
+    }
+  }
+  const theme=i=>(bars[i]+bars[i+1]).replace(/-[a-gA-G][,']?\d*/g,'').replace(/[\d-]/g,'')
+  assert.equal(theme(0),'DEFAd')
+  assert.equal(theme(24),"defad'")
+  assert.ok(Math.abs(24*4*beat-july.alliance)<1)
+})
+
 test('All eleven captions match the outline, their timestamps and accessible descriptions',()=>{
   const m=JSON.parse(text('research/outline/07.json'))
   const sections=[m,...m.beats].filter(s=>s.film).sort((a,b)=>a.film.order-b.film.order)

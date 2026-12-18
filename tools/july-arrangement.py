@@ -39,6 +39,10 @@ register={}
 for name,path in take.items():
     bank=register[name]={}
     for f in sorted((root/path).glob('*.wav')):
+        # Preserve the dynamic layers used by the first study when the
+        # quieter string recordings for the final score are also installed.
+        if name in ('vln','bow') and '_v1' in f.stem:
+            continue
         m=re.search(r'_([A-G])(#?)([0-9])_',f.name)
         num='C D EF G A B'.index(m[1])+int(bool(m[2]))+(int(m[3])+(1 if name=='harp' else 2))*12
         bank.setdefault(num,[]).append(f)

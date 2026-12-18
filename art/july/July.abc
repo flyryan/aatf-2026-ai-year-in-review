@@ -1,7 +1,7 @@
 X:1
-T:AATF 2026 - July
+T:AATF 2026 - July / Five notes
 M:4/4
-L:1/16
+L:1/8
 Q:1/4=132
 V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
 V: Ins clef=treble name="Ins Melody" snm="Inst."
@@ -10,54 +10,59 @@ K:D
 V: Vocal
 Z4|
 V: Ins
-"Dadd9"D5zE2^F5zA2-|"A"A3zE3zA2z^c3z2|"Bm7"d9zB4z2|"Gmaj7"A3zG6z2D3z|
-% verse
+"Dadd9"D3EF3A-|"Dadd9"A4d4-|"Gmaj7/D"d5B2A|"Gmaj7/D"G3FE4|
+% build
 V: Vocal
 Z4|
 V: Ins
-"Gmaj7"B,3z3D3z3G3z|"D/F#"^F11zD3z|"Asus4"E5zA2B5z3|"A"^c10A3z^c2|
+"D"D3EF3A-|"D"A3d4z|"Em7"e5d2B|"Em7"A3GE4|
+% build
+V: Vocal
+Z4|
+V: Ins
+"Bm7"D3EF3A-|"Bm7"A3d3e2|"Gmaj7"f5e2d|"Gmaj7"B3AG4|
+% bridge
+V: Vocal
+Z3|
+V: Ins
+"D/F#"A3Bd3e-|"Em7"e3dB3A-|"Asus4"A6z2|
+% bridge
+V: Vocal
+Z5|
+V: Ins
+"Bm"B,3CD4-|"Bm"D6B,2|"Gmaj7"B,3CD3F-|"Em7"F2E4D2|"Bm"B,6z2|
+% build
+V: Vocal
+Z4|
+V: Ins
+"Em7"E3FG3B-|"Em7"B2A4G2|"Gmaj7"F3AB3d-|"Asus4"d4e4|
+% chorus
+V: Vocal
+Z4|
+V: Ins
+"Dadd9"d3ef3a-|"Dadd9"a4d'4-|"Gmaj7"d'5b2a|"Gmaj7"g3fe4|
 % chorus
 V: Vocal
 Z3|
 V: Ins
-"Gmaj7"d5zB2A3zG3z|"Dadd9"^F5zA3zd5z|"A"e7z^c4z2A2|
+"Bm7"f3ab3a-|"D/F#"a3fe2d2|"Asus4"e6z2|
 % bridge
 V: Vocal
 Z4|
 V: Ins
-"Bm7"B9z^F3zA2|"Gmaj7"G5zB3zd5z|"Dadd9"^f10e2z2d2-|"Asus4"d5zA4z6|
-% break
-V: Vocal
-Z5|
-V: Ins
-"Bm7"B,14z2|"Bm7"B,14z2|"Gmaj7"G,14z2|"Em7"E,14z2|"Bm7"B,14z2|
+"Bm7"B,3CD3F-|"Gmaj7"F4D4-|"Em7"D3EG3B-|"Asus4"B3AE4|
 % build
 V: Vocal
 Z4|
 V: Ins
-"Em7"B4A4^F4D4|"Gmaj7"E4G4B4d4|"Asus4"e4d4B4A4|"A"E4A4^c4e4|
+"Gmaj7"D3EF3A-|"Gmaj7"A4d4-|"D/F#"d3ef3a-|"D/F#"a4f2e2|
 % chorus
 V: Vocal
 Z4|
 V: Ins
-"Dadd9"d9zA3zd2|"A"e5z^c3zA4z2|"Bm7"B6d2^f6z2|"Gmaj7"g5z^f3ze3z3|
-% verse
-V: Vocal
-Z3|
-V: Ins
-"Dadd9"d4A3z^F2zA3z2|"D/F#"d5ze2z2^f3z3|"Asus4"e7zA6z2|
-% break
-V: Vocal
-Z4|
-V: Ins
-"Bm7"B,8^C4D4-|"Gmaj7"D3zG8^F4|"Em7"E7zG6z2|"B7"^F6B8z2|
-% build
-V: Vocal
-Z4|
-V: Ins
-"E"E3^F2z^G4B5z|"B7"^d5zB2^F3zB3z|"C#m7"e5z^c3zB5z|"A"A5z^c3ze5z|
+"Em9"e3fg3b-|"Em9"b4a3g|"Gmaj7"f3ed3B-|"Asus4"B2A2B2c2|
 % outro
 V: Vocal
-Z5|
+Z1|
 V: Ins
-"E"e7z^f4^g4-|"F#m7"^g2z2^f3z^c3ze3z|"A"a4z2^g3ze5z|"B7"^f5z^d3zB4z2|"E"e14z2|
+"Dadd9"d8|

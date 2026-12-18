@@ -4,12 +4,13 @@
 # ///
 """July, 44 bars at 132 BPM. Run uv run --offline tools/july-score.py.
 
-The opening train pulls out of June. The score stays on one clock even
-as the news gets closer together. Each section can be rehearsed alone.
+Shared effects, the early sketch and the film audio export. The final
+arrangement reads the lead sheet in art/july/July.abc.
 """
 from functools import partial
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import math
 import subprocess
 import sys
@@ -395,9 +396,12 @@ def dispatch(scored=True):
         soft=np.sin(p)+.31*np.sin(3*p+np.sin(2*p))
         x=soft+.34*noise(t,337,2007) if scored else noise(t,337,2007)
         place(t0,x*fade(t,.62*length,.35*length),-32.21,k*(t/length-.5),.088,.44)
-    for n,key in enumerate((76,80,83,88)):
+    # The original sketch played four notes. The replay has exactly two
+    # mechanical inputs at 158 and 160 beats, in either visitor order.
+    for n in range(4 if scored else 2):
         at=(158+2*n)*beat
         if scored:
+            key=(76,80,83,88)[n]
             electric(at,key,-29.3+.57*n,.17,.917)
             harp(at,key-12,-32,-.14,1.21)
         else:
@@ -429,7 +433,7 @@ def chapter(parts=music+effects,*,scored=True):
 def verify(path,previous):
     x=j.decoded(path)
     assert len(x)==(JULY+DURATION)*sr and np.isfinite(x).all()
-    if path==WAV:
+    if path.suffix=='.wav':
         before=round((JULY+START+a.PICKUP-a.START)*sr)
         assert np.array_equal(x[:before],previous[:before])
     for name,params in ((path.name,[]),("July",["-ss",str(JULY)])):
@@ -461,13 +465,23 @@ def render(x=None):
     del x
     for path in (WAV,AAC):
         path.parent.mkdir(exist_ok=True,parents=True)
-    subprocess.run(["ffmpeg","-v","error","-y",*raw,"-c:a","pcm_s24le",str(WAV)],input=mix.tobytes(),check=True)
-    del mix
-    subprocess.run(["ffmpeg","-v","error","-y","-i",str(WAV),"-c:a","aac",
-        "-profile:a","aac_low","-b:a","192k","-movflags","+faststart",str(AAC)],check=True)
-    for path in (WAV,AAC):
-        verify(path,previous)
+    # Leave the last verified sound in place while encoding an audition.
+    # Readers with a file already open can finish playing that version.
+    with TemporaryDirectory(dir=WAV.parent) as scratch:
+        wav, aac = Path(scratch)/WAV.name, Path(scratch)/AAC.name
+        subprocess.run(["ffmpeg","-v","error",*raw,"-c:a","pcm_s24le",str(wav)],
+                       input=mix.tobytes(),check=True)
+        del mix
+        subprocess.run(["ffmpeg","-v","error","-i",str(wav),"-c:a","aac",
+            "-profile:a","aac_low","-b:a","192k","-movflags","+faststart",str(aac)],check=True)
+        for path in (wav,aac):
+            verify(path,previous)
+        wav.replace(WAV)
+        aac.replace(AAC)
 
 
 if __name__=="__main__":
-    render()
+    import runpy
+    if "--master" not in sys.argv:
+        sys.argv.append("--master")
+    runpy.run_path(str(HERE / "july-mix.py"), run_name="__main__")

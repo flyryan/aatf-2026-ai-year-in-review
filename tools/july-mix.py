@@ -1,0 +1,107 @@
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
+# ///
+"""Mix the July performance and physical effects against the approved June master."""
+
+import argparse
+import runpy
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+from scipy import ndimage
+
+orchestra = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("july-orchestra.py"))))
+parts, s = orchestra.parts, orchestra.s
+sr, beat = s.sr, s.beat
+folder = s.ROOT / "working/july/mix"
+
+
+def effects(cache=False):
+    target = folder / "effects.wav"
+    if not cache or not target.is_file():
+        parts.save(target, s.chapter(s.effects, scored=False))
+    fx = s.j.decoded(target).astype("f8")
+    # Keep air, frame contacts and the printed-card sounds separate from
+    # the music. The locomotive wheel speed is set by the camera move.
+    steam = np.zeros_like(fx[2 * sr :])
+    train = s.u.Locomotive(steam, 0, 1.64)
+    train.departure(4 * beat, 3.05, 7 - 4 * beat, -4.5)
+    levels = np.interp(
+        np.arange(len(fx)) / sr - 2,
+        [-2, 7, 9, 12, 15, 26, 28, 37, 42, 44, 49, 55, 57, 58, 61, 63, 65, 71, 75, 78, 80],
+        [
+            1,
+            0.84,
+            1.06,
+            1,
+            0.84,
+            0.94,
+            0.82,
+            0.85,
+            0.92,
+            1,
+            0.92,
+            0.80,
+            0.75,
+            0.55,
+            0.54,
+            0.71,
+            0.84,
+            1,
+            1,
+            1.04,
+            0.84,
+        ],
+    )
+    fx *= levels[:, None]
+    fx[2 * sr :] += steam
+    # Let the theme speak over the steam whistle, then clear the upper
+    # strings as the stadium opens up. Keep every contact on its frame.
+    fx *= s.amp(
+        np.interp(
+            np.arange(len(fx)) / sr - 2,
+            [0, 1.8, 2.2, 5.8, 7.2, 12, 14, 20, 22, 25],
+            [-1.6, -1.6, -4.2, -4.5, 0, 0, -2.3, -3, -1.0, 0],
+        )
+    )[:, None]
+    return fx
+
+
+def master(music, fx):
+    # Link both sides. Only catch transients, with no repeating beat pump.
+    x = music + fx
+    for _ in range(3):
+        loudness, _, peak = s.o.meter(
+            ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"], x.astype("<f4").tobytes()
+        )
+        if abs(loudness + 17.8) <= 0.11 and peak < -1.94:
+            break
+        x *= s.amp(-17.8 - loudness)
+        envelope = ndimage.maximum_filter1d(np.max(abs(x), axis=1), round(0.015 * sr))
+        gain = np.minimum(1, 0.71 / np.maximum(1e-7, envelope))
+        x *= ndimage.uniform_filter1d(gain, round(0.008 * sr))[:, None]
+    return x
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--master", action="store_true", help="Rebuild the full stereo film and player audio"
+    )
+    parser.add_argument(
+        "--cache-effects", action="store_true", help="Reuse effects for local arrangement tests"
+    )
+    args = parser.parse_args()
+    folder.mkdir(parents=True, exist_ok=True)
+    music = orchestra.performance()
+    fx = effects(args.cache_effects)
+    mix = master(music, fx)
+    for name, data in [("Music", music), ("Foley", fx), ("July", mix)]:
+        parts.save(folder / (name + ".wav"), data[2 * sr :])
+    parts.save(folder / "bridge.wav", mix[: 2 * sr])
+    parts.save(folder / "pickup.wav", music[: 2 * sr])
+    print("July", s.o.meter(["-i", str(folder / "July.wav")]))
+    if args.master:
+        s.render(mix)
