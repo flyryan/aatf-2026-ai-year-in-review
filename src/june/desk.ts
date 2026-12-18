@@ -4,8 +4,9 @@ import {chest,collar} from '../overture/arms.ts'
 import {blink} from '../february/desk.ts'
 import {studyRoom} from '../may/study.ts'
 import {workflows} from '../may/workflows.ts'
-import {lens,shot,dolly} from '../march/camera.ts'
+import {lens} from '../march/camera.ts'
 import {dust,passingPier} from './camera.ts'
+import {slope,scale,trackY,nose,exit,deskCamera} from './framing.ts'
 import {type JuneArt} from './art.ts'
 import {bevel,consist,rail,signal} from './train.ts'
 import {cues,departDistance} from './timing.ts'
@@ -30,7 +31,24 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   c.scale(.8,.8)
   chest(c,0,0);collar(c,p,0,0)
   c.restore()
-  if(!night){
+  if(night){
+    // The near shoulder follows the chest, with the elbow and both
+    // paws hidden below the edge of the table.
+    c.save();c.translate(x+88,y+42)
+    const arm='M-18 -2Q-30 13 -28 37Q-29 53 -37 61L-31 59Q-35 76 -28 115L59 135Q48 86 46 57Q47 36 42 24L45 26Q40 8 30 1'
+    const fur=tint(c,-24,22,39,70,'#4d413b','#393337','#2e2a2e','#1a1d27')
+    paint(c,arm+'Q16 -16 -3 -12L1 -15Q-6 -16 -18 -2',fur)
+    paint(c,arm,null,1.86,'#14141c')
+    spot(c,6,-6,30,17,'#2d2a31d1','#2d2a3100')
+    paint(c,'M-23 24Q-14 3 7 4L-6 11L1 10Q-12 15 -23 24Z','#67534a')
+    paint(c,'M-25 55L-23 48L-28 55Q-24 46 -25 33',null,1.13,'#635750')
+    for(let i=0;i<3;i++){
+      const j=i*11,b=39+j*.46
+      paint(c,'M'+(j-14)+' '+b+' l3 21l12 11l6 47',null,1.74,'#aea897')
+      oval(c,j-14,b,2.74,2.74,'#352f2b',0,1.67,'#c1b8a4')
+    }
+    c.restore()
+  }else{
     c.save();c.translate(805,318)
     paint(c,'M-11 31C4 -19 63 -19 75 28L92 109Q72 140 50 119Z',tint(c,25,15,61,93,'#685541','#373038','#151925'),1.8)
     c.restore()
@@ -60,10 +78,6 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   }
 }
 
-export const slope=.157,scale=.44
-export const trackY=(x:number)=>375+x*slope
-const exit=694
-export const nose=(t:number)=>exit+scale*departDistance(t)
 function platform(c:C,a:JuneArt,front:boolean){
   const column=(x:number,y:number,end:number)=>{
     const height=end-y
@@ -108,15 +122,6 @@ function platform(c:C,a:JuneArt,front:boolean){
     c.drawImage(a.canopy,0,0,555,555*3/7)
   }
   c.restore()
-}
-
-export function deskCamera(w:number,h:number,t:number){
-  const a=w/h,small=a<1.12,follow=ease(4.46,8.23,t)
-  const w0=(small?Math.max(666,826*a):Math.max(952,568*a))*(1.033-.048*ease(0,6.05,t))
-  const studio=shot(w,h,small?647:684,286,w0,small?.5:.689,small?.624:.499)
-  const focus=nose(t)-111
-  const macro=shot(w,h,focus,trackY(focus)-35,small?Math.max(304,a*379):Math.max(393,a*226),small?.5:.675,small?.637:.538)
-  return dolly(studio,macro,focus,trackY(focus)-35,follow)
 }
 
 // The back of the desk turns a corner before the first coach. Carry the

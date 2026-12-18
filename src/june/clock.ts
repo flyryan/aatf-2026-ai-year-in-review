@@ -2,7 +2,7 @@ import {type C,TAU,ease,mix,oval,paint,pulse,spot,tint,type,windowed} from '../o
 import {mod,rand} from '../stage/math.ts'
 import type {JuneArt} from './art.ts'
 import {cues} from './timing.ts'
-import {watchRadius} from './station.ts'
+import {bezel} from './framing.ts'
 
 const gold=['#663d27','#ffd483','#fff2bb','#b57533','#643721']
 const blue='#10243b'
@@ -164,12 +164,6 @@ function ribbons(c:C,t:number,foreground:boolean){
     }
   }
   c.restore()
-}
-
-export function bezel(w:number,h:number,t:number){
-  const small=w/h<1.12,x=w*(small?.5:.698),y=h*(small?.622:.519)
-  const main=watchRadius(w,h)*(1-.148*ease(35.25,37.52,t)+.092*ease(39.32,42.64,t))
-  return {x,y,main,r:main/341}
 }
 
 export function afterglow(c:C,w:number,h:number,t:number){

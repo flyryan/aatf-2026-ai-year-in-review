@@ -4,16 +4,13 @@ import {dolly,lens,shot} from '../march/camera.ts'
 import {studyRoom} from '../may/study.ts'
 import {spectator} from './desk.ts'
 import {cues} from './timing.ts'
+import {pins} from './package.ts'
 import {bottom,dust} from './camera.ts'
 import {bevel} from './train.ts'
 import type {JuneArt} from './art.ts'
 
 const cx=558,cy=504
 const dark='#281619'
-// The pin banks are not symmetric. The bottom edge has two more
-// terminals than the others. Numbers are in clockwise package coordinates.
-export const pins=[[185.5,815,24],[184,812.5,24],[177,823,26],[187.5,816,24]]
-  .map(([from,to,count])=>Array.from({length:count},(_,i)=>from+(to-from)*i/(count-1)-500))
 // A contact mask is sampled once from the illustrated copper itself.
 // Keep the printed bends, pads and pins in register during the push in.
 const masks=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
@@ -168,13 +165,22 @@ function traces(c:C,t:number,a:JuneArt){
 }
 
 function handle(c:C,depth:number){
-  c.save();c.scale(1,depth);c.rotate(-.707)
+  // The turned handle lies diagonally across the wood. Include the end
+  // cap and its shadow even when a tall crop reveals the whole desk.
+  c.save();c.scale(1,depth);c.rotate(-.099)
   const gold=tint(c,0,-22,0,23,...bevel)
-  paint(c,'M-558 -22L-222 -20L-193 -10H-146V10H-193L-222 20L-558 22Z',gold,2.73,dark)
-  for(const x of [-243,-222,-209,-176]){
-    oval(c,x,0,7,x===-176?16:23.7,gold,0,2,dark)
+  const grip=tint(c,0,-22,0,24,'#301921','#895338','#aa6c41','#653423','#341a19','#221519')
+  spot(c,-278,16,119,34,'#170d09c4','#1e0e0a91','#1a0e0900')
+  paint(c,'M-365 -22Q-308 -12 -235 -21L-206 -15L-193 -10H-146V10H-193L-206 15L-235 21Q-316 13 -365 22Z',grip,2.7,dark)
+  paint(c,'M-357 -11Q-321 -5 -257 -10',null,3.31,'#ffd9986f')
+  paint(c,'M-355 -6Q-316 -1 -266 -5',null,1.25,'#fff4b774')
+  paint(c,'M-240 -21L-222 -20L-193 -10H-146V10H-193L-222 20L-240 21Z',gold,2.74,dark)
+  for(const [x,h] of [[-367,23],[-354,22],[-244,22],[-231,23.5],[-221,22],[-209,18],[-176,15]]){
+    oval(c,x,0,7,h,gold,0,2,dark)
   }
-  paint(c,'M-542 12H-259',null,4.27,'#f5d491')
+  oval(c,-373,0,10,21.9,tint(c,-373,-20,-372,22,'#d8a75e','#a86a31','#693717'),0,2,dark)
+  oval(c,-374,0,5.8,15.2,'#814c29',0,1.51,'#eab962')
+  oval(c,-376,-4,1.38,6.1,'#ffdfa2')
   c.restore()
 }
 function magnifier(c:C,t:number,a:JuneArt){

@@ -15,7 +15,7 @@
       "film": {
         "order": 2,
         "seconds": 13,
-        "line": "Sony’s table tennis robot Ace beat seven of eight pros in its latest matches. On April 21, Ace beat Olympic medalist Miu Hirano twice.",
+        "line": "Sony’s table tennis robot Ace beat 7 of 8 pros. On April 21, Ace beat Olympic medalist Miu Hirano twice.",
         "move": "Keep the April 2025 result visible. Flip the row beneath it to seven of eight pros beaten from February through April 2026. Turn the second row to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7.",
         "sound": "Let the scoreboard flaps echo the two bounces from April."
       }
@@ -29,7 +29,7 @@
       "film": {
         "order": 3,
         "seconds": 11,
-        "line": "US export controls barred foreign nationals from using either model. Anthropic couldn’t verify nationality, so it suspended both worldwide.",
+        "line": "Three days after launch, Anthropic suspended Fable 5 and Mythos 5 worldwide. US export controls barred foreign nationals from using either model.",
         "move": "Advance to June 12. The signal turns red and the same train brakes to a stop. Hold close on the red lens.",
         "sound": "Slow the wheels to a stop. Let the last note hang."
       }
@@ -171,7 +171,7 @@
   "film": {
     "order": 1,
     "seconds": 11,
-    "line": "Anthropic released Fable 5 to the public. Selected security teams got Mythos 5, the same model with fewer safeguards.",
+    "line": "Anthropic released Claude Fable 5. Glasswing partners got Mythos 5, the same model with fewer safeguards.",
     "move": "Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board.",
     "sound": "A relay clicks and the wheels pick up speed."
   }

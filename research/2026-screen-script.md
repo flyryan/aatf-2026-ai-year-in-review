@@ -246,19 +246,19 @@ Gliders leave the gold emblem on the closed Zig volume and unfold into pages of 
 
 **06:14–06:25** · 11 seconds
 
-> Anthropic released Fable 5 to the public. Selected security teams got Mythos 5, the same model with fewer safeguards.
+> Anthropic released Claude Fable 5. Glasswing partners got Mythos 5, the same model with fewer safeguards.
 
 Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board. *A relay clicks and the wheels pick up speed.* [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
 **06:25–06:38** · 13 seconds
 
-> Sony’s table tennis robot Ace beat seven of eight pros in its latest matches. On April 21, Ace beat Olympic medalist Miu Hirano twice.
+> Sony’s table tennis robot Ace beat 7 of 8 pros. On April 21, Ace beat Olympic medalist Miu Hirano twice.
 
 Keep the April 2025 result visible. Flip the row beneath it to seven of eight pros beaten from February through April 2026. Turn the second row to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. *Let the scoreboard flaps echo the two bounces from April.* [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
 
 **06:38–06:49** · 11 seconds
 
-> US export controls barred foreign nationals from using either model. Anthropic couldn’t verify nationality, so it suspended both worldwide.
+> Three days after launch, Anthropic suspended Fable 5 and Mythos 5 worldwide. US export controls barred foreign nationals from using either model.
 
 Advance to June 12. The signal turns red and the same train brakes to a stop. Hold close on the red lens. *Slow the wheels to a stop. Let the last note hang.* [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access)
 

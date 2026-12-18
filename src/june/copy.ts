@@ -8,7 +8,7 @@ export const news:Story[]=[
    follow:[3.42,'Glasswing partners got','Mythos 5, the same model','with fewer safeguards.'],
    scene:'Skunky watches a miniature train leave the station. Its green light changes three days later.'},
   {at:june.ace,day:'Sony’s report  ·  June 10, 2026',
-   lines:['Sony’s table tennis','robot Ace beat',['7 of the 8 pros',1.14],'it faced this spring.'],
+   lines:['Sony’s table tennis','robot Ace beat',['7 of 8 pros.',1.35]],
    scene:'Sony reported results from February through April. Ace won at least one match against seven of the eight professionals it played.'},
   {at:17.65,day:'Sony’s report  ·  June 10, 2026',
    lines:['On April 21, Ace beat','Olympic medalist','Miu Hirano',['twice.',1.25]],
