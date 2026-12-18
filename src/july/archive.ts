@@ -1,12 +1,12 @@
 
-import {type C,type Point,ease,mix,oval,paint,pulse,sheet,spot,tint,windowed,TAU} from '../overture/paint.ts'
-import {rand,sat} from '../stage/math.ts'
+import {type C,type Point,ease,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
+import {sat} from '../stage/math.ts'
 import {dolly} from '../march/camera.ts'
 import {dust} from '../june/camera.ts'
 import {amber,at,cubic,filament,flare,lens,mint,panorama,shot,stage} from './frame.ts'
-import {dimmer,logged,records} from './timing.ts'
+import {dimmer} from './timing.ts'
 import {fracture,hole,impact} from './fracture.ts'
-import {lockAt} from './signals.ts'
+import {lockAt,requestStart,returnStart,returnEnd} from './signals.ts'
 import type {JulyArt} from './art.ts'
 
 const cell:Point=[370,250],lock:Point=[731,230],alarm='#ff5942'
@@ -136,26 +136,6 @@ function breach(c:C,t:number){
   c.restore()
 }
 
-// Pre-ink exactly 1,000 fine divisions on each of 17 bands, once.
-// The clock hand passes through them in chronological order on every
-// frame. At playback this takes a single masked draw, even on a seek.
-let dial:HTMLCanvasElement
-function divisions(){
-  if(dial)return dial
-  const s=sheet(1512,1512)
-  s.translate(756,756);s.scale(5,5)
-  for(let k=0;k<17;k++){
-    const r=55+5.14*k
-    for(let i=0;i<1000;i++){
-      const height=i%25===0?4.33:1.93+.99*rand(i+100*k)
-      s.fillStyle=i%10===0?'#fff2ac':k%4===0?'#ffcca3':i%3===0?'#f1c2a7ba':'#d18a6bca'
-      s.fillRect(-.451*Math.PI*r/1000,r,.902*Math.PI*r/1000,height)
-      s.rotate(TAU/1000)
-    }
-  }
-  dial=s.canvas
-  return dial
-}
 // Opposed locking bars slide into a red lens in the centre of the
 // wheel. Their meeting point stays closed until the camera moves on.
 function interlock(c:C,t:number){
@@ -180,41 +160,64 @@ function interlock(c:C,t:number){
   flare(c,0,0,21,amber,latch)
   c.restore()
 }
-function timeline(c:C,t:number){
-  const u=logged(t)/records
-  if(!u)return
-  const start=-Math.PI*.5
-  c.save();c.translate(...lock);c.scale(.928,1)
-  c.save();c.globalAlpha*=ease(0,.062,u)
-  const ring=c.createRadialGradient(0,0,48,0,0,150)
-  for(const [a,k] of [[0,'#04203100'],[.082,'#052231c8'],[.885,'#041829ab'],[1,'#041b2b00']] as const)ring.addColorStop(a,k)
-  c.fillStyle=ring;c.fillRect(-150,-150,300,300)
-  c.restore()
-  const th=start+TAU*u
-  c.save()
-  c.beginPath();c.moveTo(0,0);c.arc(0,0,150,start,th);c.closePath();c.clip()
-  c.imageSmoothingQuality='high'
-  c.drawImage(divisions(),-151.2,-151.2,302.4,302.4)
-  c.restore()
-  c.save();c.globalCompositeOperation='screen'
-  const fade=ease(0,.044,u)*(1-ease(41.66,42.63,t))
-  c.globalAlpha*=fade
-  for(const r of [51,144]){
-    const arc=new Path2D();arc.arc(0,0,r,start,th)
-    paint(c,arc,null,.91,'#e2dc9e')
+// One request travels from the log cabinet to the lock. Its leading
+// edge meets the glass just as the two bolts close, then turns back.
+const stopX=lock[0]-.928*25.6
+const box:Point=[561,247]
+export const requestAt=(t:number)=>ease(requestStart,lockAt,t)*(1-ease(returnStart,returnEnd,t))
+const reach=(u:number)=>cubic(box,[598,246],[637,167],[stopX,lock[1]],u)
+
+function blockedRequest(c:C,t:number){
+  if(t<requestStart)return
+  const u=requestAt(t),returning=t>=lockAt
+  const signal=returning?alarm:amber
+  const [x,y]=reach(u)
+  if(u>0){
+    c.save();c.globalAlpha*=ease(0,.08,u)
+    filament(c,reach,0,u,signal,.76)
+    filament(c,reach,Math.max(0,u-.24),u,returning?'#ffae79':'#fff2b8',1.47,16)
+    // The slip bows in flight and flattens against the lens.
+    const scale=.28+.72*ease(0,.47,u)
+    const bend=2.6*Math.sin(4.2*u)*(returning?-1:1)*Math.sin(Math.PI*u)
+    c.save();c.translate(x,y);c.scale(scale,scale);c.rotate(-.14*Math.sin(u*Math.PI))
+    spot(c,-28,1,52,46,signal+'7e',signal+'34',signal+'00')
+    const slip=new Path2D()
+    slip.moveTo(0,0);slip.lineTo(-1,-11);slip.lineTo(-11,-21)
+    slip.quadraticCurveTo(-34,-25+bend,-57,-18+bend)
+    slip.lineTo(-53,21+bend);slip.quadraticCurveTo(-32,15+bend,-2,21)
+    slip.closePath()
+    c.save();c.translate(1.2,2.1);paint(c,slip,'#170d0b78');c.restore()
+    paint(c,slip,tint(c,-57,3,0,-2,'#c9ae84','#fff7db','#f8e0b6','#fff1ca'),1.27,'#38231e')
+    c.save();c.clip(slip)
+    paint(c,'M-12 -21L-14 -8L-1 -10Z','#894b2e69')
+    paint(c,'M-11 -21L-11 -11L-1 -11Z','#fffbdf',.9,'#70462c')
+    for(let i=0;i<6;i++){
+      const y=-13+5*i
+      const ink=i===0?'#a53e2e':'#584637'
+      paint(c,'M-49 '+(y+bend)+'l4 -.65',null,1.48,ink)
+      const row=new Path2D()
+      row.moveTo(-42,y+bend-.88);row.quadraticCurveTo(-33,y-2+bend,-12-(i===0?10:i%3*4),y+.29)
+      paint(c,row,null,1.14,ink)
+    }
+    if(returning){
+      const ink=ease(lockAt,lockAt+.085,t)
+      c.translate(-24,bend*.5);c.scale(1.26-.26*ink,1.26-.26*ink);c.globalAlpha*=ink
+      const cross='M-12 -11Q-2 -1 12 12M-11 12Q2 -2 12 -12'
+      paint(c,cross,null,7.5,'#fff1cc')
+      paint(c,cross,null,4.8,'#b4231c')
+    }
+    c.restore();c.restore()
+    flare(c,x,y,12+13*pulse(t,lockAt,.18),signal)
+    c.restore()
   }
-  c.rotate(th)
-  spot(c,97,0,82,27,'#ffbd65d3','#ff915454','#ffc73100')
-  paint(c,'M33 0H148',null,1.2,'#f2ffe0')
-  flare(c,140,0,14,amber)
-  c.restore()
+  c.save();c.translate(...lock);c.scale(.928,1)
   interlock(c,t)
   flare(c,0,0,64,amber,pulse(t,42.36,.24))
   c.restore()
 }
 
 export function archive(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
-  const q=low?(t<36?33.85:41.54):t
+  const q=low?(t<36?33.85:returnStart+.37):t
   const f=vaultView(w,h,q)
   c.save();lens(c,f)
   panorama(c,a.locker,f)
@@ -229,7 +232,7 @@ export function archive(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   // edge of a narrow frame. Clip the fragments to the camera instead.
   fracture(c,strike,q)
   breach(c,q)
-  timeline(c,q)
+  blockedRequest(c,q)
   dust(c,f,q,26)
   c.restore()
 }

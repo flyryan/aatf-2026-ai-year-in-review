@@ -66,8 +66,8 @@
         "order": 5,
         "seconds": 22,
         "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nAI providers’ safety filters blocked requests to analyze the attack logs.\nGLM-5.2 reviewed 17,000+ log entries in hours instead of days.",
-        "move": "Follow a red spark through the glass to the vault. A warning light on the dial signals that the requests failed. Move through the dial to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield.",
-        "sound": "Shards scatter before the spark hits steel. A latch catches at the end of the sweep. The opening melody returns an octave higher. Each shield rings when the light reaches it.",
+        "move": "Follow a red spark through the glass to the vault. A request flies from the file drawers to the lock and comes back with a red X. Move through the lock to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield.",
+        "sound": "Shards scatter before the spark hits steel. The paper rustles and the bolts snap shut as the request reaches the lock. The opening melody returns an octave higher. Each shield rings when the light reaches it.",
         "cues": [
           {
             "at": 0

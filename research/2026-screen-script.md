@@ -354,7 +354,7 @@ Let three paths lift off the pitch and weave together over the city. Their meeti
 
 > GLM-5.2 reviewed 17,000+ log entries in hours instead of days.
 
-Follow a red spark through the glass to the vault. A warning light on the dial signals that the requests failed. Move through the dial to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield. *Shards scatter before the spark hits steel. A latch catches at the end of the sweep. The opening melody returns an octave higher. Each shield rings when the light reaches it.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+Follow a red spark through the glass to the vault. A request flies from the file drawers to the lock and comes back with a red X. Move through the lock to Hugging Face’s own servers. Each pulse travels along the brass rim and lights a glass shield. *Shards scatter before the spark hits steel. The paper rustles and the bolts snap shut as the request reaches the lock. The opening melody returns an octave higher. Each shield rings when the light reaches it.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 **09:08–09:14** · 6 seconds
 

@@ -12,7 +12,7 @@ The [effects track](../../../tools/july-foley.py) uses these [CC0](https://creat
 | `pane` | [Hard Glass Break 2](https://freesound.org/people/ElevatorFan2020/sounds/861043/) by ElevatorFan2020 | 0.045 | 1.008 |
 | `shards` | [Glass Burst](https://bigsoundbank.com/glass-burst-s0148.html) by Joseph Sardin | 0.000 | 1.395 |
 | `bolts` | [Key Steel Vault Lock Turn](https://freesound.org/people/fractionalist/sounds/643500/) by fractionalist | 0.004 | 3.380 |
-| `dial` | [Bank Vault Combination Lock Sound V5](https://freesound.org/people/Pixeliota/sounds/678253/) by Pixeliota | 0.487 | 1.940 |
+| `dial` (unused alternate) | [Bank Vault Combination Lock Sound V5](https://freesound.org/people/Pixeliota/sounds/678253/) by Pixeliota | 0.487 | 1.940 |
 | `catch` | [Lock and Big Key](https://bigsoundbank.com/lock-and-big-key-s0378.html) by Joseph Sardin | 6.538 | 0.558 |
 | `sheet` | [Paper Pages Shuffling](https://freesound.org/people/SecureSubset/sounds/783784/) by SecureSubset | 0.000 | 0.992 |
 | `graphite` | [Pencil #4](https://bigsoundbank.com/pencil-4-s3235.html) by Joseph Sardin and Axeline T. | 2.699 | 3.380 |

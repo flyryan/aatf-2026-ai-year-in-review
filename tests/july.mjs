@@ -2,13 +2,13 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {length as previous} from '../src/june/timing.ts'
-import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,records,logged,marks,exposure} from '../src/july/timing.ts'
+import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,marks,exposure} from '../src/july/timing.ts'
 import {news,narration} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
-import {breachTip,strike} from '../src/july/archive.ts'
+import {breachTip,strike,requestAt,vaultView} from '../src/july/archive.ts'
 import {impact,debris} from '../src/july/fracture.ts'
-import {centre,facet,radial,rim,routes,sealed,lockAt} from '../src/july/signals.ts'
+import {centre,facet,radial,rim,routes,sealed,lockAt,requestStart,returnStart,returnEnd} from '../src/july/signals.ts'
 import {hallView} from '../src/july/armillary.ts'
 import {at} from '../src/july/frame.ts'
 import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
@@ -130,19 +130,34 @@ test('The spark breaks the front glass. Shards fall, rebound and rest on the arc
   assert.deepEqual(debris(strike,0),start)
 })
 
-test('The vault fills with 17,000 marks and the lock closes before the local review',()=>{
-  assert.equal(records,17000)
-  assert.ok(july.trace<lockAt&&lockAt<july.local)
-  assert.equal(logged(july.trace),0)
+test('The request meets the closed lock, returns to its drawer and leaves the count to GLM-5.2',()=>{
+  assert.ok(july.trace<requestStart&&requestStart<lockAt&&lockAt<returnStart&&returnStart<returnEnd&&returnEnd<july.local)
+  assert.equal(requestAt(july.trace),0)
+  assert.equal(requestAt(lockAt),1)
+  assert.equal(requestAt(returnStart),1)
+  assert.equal(requestAt(returnEnd),0)
+  assert.equal(requestAt(july.local),0)
   let last=0
-  const frames=Array.from({length:421},(_,i)=>july.trace+i/60)
-  const counts=frames.map(logged)
-  for(const n of counts){
-    assert.ok(Number.isInteger(n)&&last<=n&&n<=records)
-    last=n
+  for(let i=0;i<=(july.local-july.trace)*60;i++){
+    const t=july.trace+i/60
+    const u=requestAt(t)
+    assert.ok(0<=u&&u<=1&&(t<=returnStart?last<=u:last>=u))
+    last=u
   }
-  assert.equal(last,records)
-  assert.deepEqual(frames.reverse().map(logged),counts.reverse())
+  const stat=news.filter(item=>sentence(item.lines).includes('17,000'))
+  assert.deepEqual(stat.map(item=>item.at),[july.local])
+  assert.match(sentence(stat[0].lines),/GLM-5.2/)
+})
+
+test('The returned slip and red lens are both in frame when the rejection is legible',()=>{
+  for(const [w,h] of [[320,568],[390,844],[768,1024],[960,540],[1200,900],[1600,600]]){
+    for(const t of [lockAt,returnStart,returnStart+.37]){
+      const view=vaultView(w,h,t)
+      // Include the full slip, the lens and the small gap that opens as the slip moves back.
+      const [x0,y0]=at(view,631,192),[x1,y1]=at(view,758,261)
+      assert.ok(x0>0&&x1<w&&y0>0&&y1<h,`${w}×${h} crops the blocked request`)
+    }
+  }
 })
 
 test('Each light enters the hoop, follows the brass to one shield and leaves only after Kimi appears',()=>{

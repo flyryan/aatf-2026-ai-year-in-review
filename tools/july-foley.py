@@ -225,19 +225,19 @@ def vault(s):
     for i in range(3):
         s.thump(33.46 + i * 0.105, 75 + 22 * i, -23.1 - i * 2, 0.41, 0.15)
     s.gust(36.88, -26.1, (0.6, -0.39), 0.55, (150, 4800))
-    s.add(36.07, sample("dial", 0.86, band=(320, 5400)), -24.7, 0.3, 0.029, 0.24)
-    # Sweep the log bands once around the dial, matching its smoothstep.
-    t = seconds(5.22)
-    u = ease(t / 5.22)
-    rate = 4 * t / 5.22 * (1 - t / 5.22)
-    x = s.air(t, 168, 1690) * (0.34 + 0.66 * rate)
-    p = tau * np.cumsum(111 + 185 * rate) / sr
-    x += 0.16 * np.sin(p) + 0.07 * np.sin(3 * p)
-    s.add(36.31, x * (0.79 + 0.21 * np.sin(tau * 178 * u)), -26.4, 0.61 * np.sin(tau * u), 0.46, 0.42)
-    # The bars in the red lens close while the event log is still sweeping.
+    # A single slip goes from the file drawers to the lock and back.
+    # Put the two air passes at the fastest part of each arc.
     at = armillary["lockAt"]
+    sent = at - armillary["requestSeconds"]
+    rejected = at + armillary["holdSeconds"]
+    back = rejected + armillary["returnSeconds"]
+    s.add(sent + 0.15, sample("sheet", 0.92, 0, 0.65, (300, 5900)), -26.9, (-0.23, -0.05), 0.08, 0.18)
+    s.gust((sent + at) / 2, -26.6, (-0.23, 0.28), 0.64, (160, 4100))
     s.add(at - 0.04, sample("catch", 0.78, 0.025, 0.44, (160, 3200)), -23.7, 0.3, 0.009, 0.18)
     s.thump(at, 94, -24.2, 0.31, 0.21)
+    s.add(rejected, sample("sheet", 0.77, 0.17, 0.92, (270, 5200)), -27.6, (0.26, -0.1), 0.1, 0.24)
+    s.gust((rejected + back) / 2, -26.6, (0.32, -0.18), 0.61, (120, 4200))
+    s.add(back - 0.77, sample("sheet", 1.05, 0.24, 0.94, (230, 4200)), -29.2, -0.19, 0.05, 0.28)
     s.ring(42.28, 88, -24.4, 0.22, 1.86)
     s.gust(42.72, -25.5, (0.17, -0.26), 0.5)
 
@@ -436,8 +436,8 @@ def verify(music, fx):
         ("pane", 31, 0.33),
         ("shards", 31.36, 0.51),
         ("vault", 33.46, 0.63),
-        ("dial", 36.35, 1.65),
-        ("sweep", 38.8, 2.45),
+        ("request", armillary["lockAt"] - armillary["requestSeconds"], armillary["requestSeconds"]),
+        ("refusal", armillary["lockAt"] + armillary["holdSeconds"], armillary["returnSeconds"]),
         ("interlock", armillary["lockAt"], 0.26),
         *(("glass", at, 0.26) for at in contacts),
         ("signals", armillary["firstDownloadBeat"] * beat, 2.32),

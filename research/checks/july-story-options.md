@@ -104,7 +104,7 @@ The announcement scored 74 in AATF’s News feed, third among 46 items in the Ju
 
 * AtCoder awarded the official tournament titles to humans. The comparison with 2025 concerns heuristics. In 2026 OpenAI entered two exhibitions.
 * July 19 dates the mathematical discovery. News coverage followed. The two-dimensional question remains open.
-* July 21 dates OpenAI’s account. Hugging Face disclosed the breach on July 16. No customer data appears in the animation. The points represent the scale of the log.
+* July 21 dates OpenAI’s account. Hugging Face disclosed the breach on July 16. The vault returns a single rejected request. The count of 17,000+ log entries appears once, when GLM-5.2 reviews the logs on Hugging Face’s servers. No customer data appears in the animation.
 * The outward paths begin with the July 27 release of Kimi K3’s weights. Hugging Face kept the log analysis on its own systems.
 * July 28’s letter asked for a way to slow automated research if necessary. A later pause belongs with the later news.
 * July 29’s 20% refers to what OpenAI spent to serve Sol. Its customers paid the same price. The puzzle comparison uses two settings on the same model. The score reflects both progress and how many moves it took. The windmill illustrates the challenge with AATF’s game from March.

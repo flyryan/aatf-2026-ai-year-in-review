@@ -1,6 +1,5 @@
 import {length as start,ramp} from '../june/timing.ts'
-import {ease,mix,windowed} from '../overture/paint.ts'
-import {sat} from '../stage/math.ts'
+import {ease,windowed} from '../overture/paint.ts'
 import {type Move,solvedAt} from '../march/turn.ts'
 import {crossingSeconds} from '../march/route.ts'
 
@@ -36,13 +35,4 @@ export function replayTime(sequence:Move[],seconds:number){
   return seconds+extra*ease(sequence[1].at,finish-crossingSeconds,seconds)
 }
 
-// Count the logged events at the vault. Their analysis comes later.
-export const records=17000
-export function readback(t:number){
-  return sat((t-36.31)/5.22)
-}
-export const logged=(t:number)=>Math.floor(records*ease(0,1,readback(t)))
-export function between(t:number,at:number,end:number){
-  return mix(0,1,sat((t-at)/(end-at)))
-}
 export const dimmer=(t:number)=>windowed(t,26.54,28.66,35.91,42.9)

@@ -20,7 +20,7 @@ export const news:Story[]=[
    description:'A red spark shatters the glass and races across the floor to the vault. During an internal security test, OpenAI’s models accessed private data. Hugging Face disclosed the breach on July 16. OpenAI identified its models on July 21.'},
   {at:july.trace,day:'Hugging Face investigation',quiet:true,
    lines:['AI providers’','safety filters','blocked requests','to analyze the','attack logs.'],
-   description:'The logs contained the attacker’s commands. When investigators sent those commands to hosted AI services for analysis, the services rejected the requests. A red light comes on at the vault.'},
+   description:'The logs contained the attacker’s commands. Those commands triggered safety filters when investigators asked AI services to analyze the logs. A paper request reaches the vault and comes back with a red X.'},
   {at:july.local,day:'On Hugging Face’s servers',
    lines:['GLM-5.2 reviewed',['17,000+ log entries',1.05],'in hours instead','of days.'],
    description:'Hugging Face ran the open model locally to reconstruct the attack and identify which credentials the attacker had accessed. Each pulse from the servers lights a glass shield around the globe.'},
