@@ -1,120 +1,165 @@
 {
   "month": 6,
-  "title": "Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano",
-  "copy": "Sony released the match records on June 10. On April 21, its upgraded Ace had beaten Hirano twice in straight games. The very next day, Nature published last year’s results, in which Ace lost to both professionals it faced.",
+  "title": "Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners",
+  "copy": "Fable 5 and Mythos 5 shared the same underlying model. Anthropic gave Fable 5 stricter safeguards for general use. A small group of Project Glasswing partners got Mythos 5 for defensive work, an upgrade from April’s Mythos Preview.",
   "refs": [
-    "ace"
+    "m49"
   ],
   "beats": [
     {
-      "title": "Indian garment workers filmed their hands amid demand for robot training data",
-      "copy": "Near Delhi, a garment worker told The Guardian that supervisors had asked her team to wear forehead cameras while sewing. The cameras recorded how she guided the fabric and aligned seams. She said nobody explained who would use the footage or why.",
+      "title": "Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice",
+      "copy": "On June 10, Sony released scores from February through April. Ace beat seven of eight professionals at least once. On April 21, it won both matches against Miu Hirano in straight games. The next day, Nature published the results of a 2025 test in which Ace lost to both professionals it faced.",
       "refs": [
-        "b7"
-      ],
-      "film": {
-        "order": 4,
-        "seconds": 10,
-        "line": "A garment worker filmed her hands without knowing why. Reporters traced demand for footage like hers to robot training.",
-        "move": "Credit The Guardian. Keep the worker’s account distinct from the earlier robot story. Do not infer who received her recording.",
-        "sound": "Stop the score. Let the sewing machine set the pace."
-      }
-    },
-    {
-      "title": "A US directive prompted Anthropic to suspend Fable 5 worldwide three days after launch",
-      "copy": "Anthropic launched Claude Fable 5 on June 9. On June 12, it suspended access to Fable 5 and Mythos 5 while responding to US restrictions on access by foreign nationals. Fable returned worldwide on July 1.",
-      "refs": [
-        "m49",
-        "m50"
+        "ace"
       ],
       "film": {
         "order": 2,
-        "seconds": 9,
-        "line": "A US directive prompted Anthropic to suspend Claude Fable 5 worldwide three days after launch.",
-        "move": "Put June 9 and June 12 on the same short strip of calendar. Mark July 1 as the return.",
-        "sound": ""
+        "seconds": 13,
+        "line": "On April 21, Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice. The next day, Nature published last year’s results. Both pros had beaten the robot.",
+        "move": "Flip the station scoreboard to April 21 and Hirano’s two matches. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. Turn the date to April 22 for the Nature paper. Keep 2025 on the earlier results.",
+        "sound": "Let the scoreboard flaps echo the two bounces from April."
       }
     },
     {
-      "title": "A GPT-5.4 suggestion raised average reaction yield from 16.6% to 25.2% in lab tests",
-      "copy": "OpenAI and Molecule.one tested the idea over two rounds of experiments in Maria Lab. The share of reactions with a yield above 30% more than doubled. Human chemists repeated a selection of the reactions.",
+      "title": "Anthropic suspended Fable 5 and Mythos 5 worldwide three days after launch",
+      "copy": "US export controls barred foreign nationals from using Fable 5 and Mythos 5, even inside the United States. Anthropic said it couldn’t verify users’ nationality in real time, so it suspended access for everyone. The controls ended June 30. Fable 5 returned worldwide on Anthropic’s services July 1. Mythos 5 stayed restricted to approved partners.",
+      "refs": [
+        "m50"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 11,
+        "line": "US export controls barred foreign nationals from using either model. Anthropic couldn’t verify nationality, so it suspended both worldwide.",
+        "move": "Advance to June 12. The signal turns red and the same train brakes to a stop. Hold close on the red lens.",
+        "sound": "Slow the wheels to a stop. Let the last note hang."
+      }
+    },
+    {
+      "title": "AI found a second proof in under eight hours. The first took weeks",
+      "copy": "Three mathematicians estimated they spent four to five weeks on a proof. Given the same problem, the AI system ProofCouncil found a different argument in 7 hours and 33 minutes. All three reviewers rated it essentially flawless. First Proof announced the results June 10 and posted the preprint on arXiv June 16.",
+      "refs": [
+        "s29"
+      ],
+      "film": {
+        "order": 4,
+        "seconds": 13,
+        "line": "Three mathematicians spent four to five weeks on a proof. AI found a different proof in under eight hours.",
+        "move": "Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date.",
+        "sound": "Let the held note open into the sound of moving water."
+      }
+    },
+    {
+      "title": "Molecule.one’s average reaction yield rose from 16.6% to 25.2% after a GPT-5.4 suggestion",
+      "copy": "Yield measures how much of the desired product a reaction makes compared with the theoretical maximum. OpenAI and Molecule.one tested GPT-5.4’s suggestion over two rounds of experiments at Maria Lab. Chemists repeated a selection of the tests by hand.",
       "refs": [
         "s30"
       ],
       "film": {
-        "order": 3,
-        "seconds": 9,
-        "line": "A GPT-5.4 suggestion raised average reaction yield from 16.6% to 25.2% in Molecule.one’s lab tests.",
-        "move": "Show the two averages on a shared scale. Keep the lab attribution visible.",
-        "sound": ""
+        "order": 5,
+        "seconds": 10,
+        "line": "Molecule.one tested a change GPT-5.4 suggested. Average reaction yield rose from 16.6% to 25.2%.",
+        "move": "Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible.",
+        "sound": "Two rising notes settle at different pitches."
       }
     },
     {
-      "title": "FirstProof published expert reviews of AI attempts at ten new math problems",
-      "copy": "The second FirstProof release put each model’s working notes beside the human solution and the referees’ reports. Readers could see which step convinced a reviewer or broke an argument.",
+      "title": "OpenAI’s o3 helped doctors find a missing piece of chromosome 22 in a child",
+      "copy": "Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. In one child’s case, o3 Deep Research suggested a piece of chromosome 22 was missing. Follow-up testing confirmed it. Across the study, doctors made 18 diagnoses after reviewing the model’s suggestions and checking the evidence.",
       "refs": [
-        "s29"
+        "rare-case"
+      ],
+      "film": {
+        "order": 6,
+        "seconds": 10,
+        "line": "OpenAI’s o3 suspected a child was missing part of chromosome 22. Follow-up testing confirmed it.",
+        "move": "Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives.",
+        "sound": "Give the confirmation one quiet note."
+      }
+    },
+    {
+      "title": "Five Eyes agencies warned that AI could change cyber risks within months",
+      "copy": "The agencies urged business leaders to review their defenses. The same day, OpenAI announced Patch the Planet. In its first week, Trail of Bits engineers helped maintainers on 19 open-source projects. The maintainers merged 37 patches, including fixes and new tests.",
+      "refs": [
+        "w42",
+        "patch-planet"
       ]
     },
     {
-      "title": "Claude made 80% of coding decisions while people did most of the planning",
-      "copy": "Anthropic analyzed roughly 400,000 sessions and estimated who made each decision. Users usually chose the approach. Claude more often decided how to express it in code.",
+      "title": "Indian factories asked garment workers to film their hands for robot training",
+      "copy": "A garment worker told The Guardian that supervisors asked everyone on her line to wear a camera on their forehead. It recorded her hands guiding fabric and lining up seams. The newspaper traced demand for footage like hers to companies training robots. Workers at six Indian factories got no extra pay for the recordings.",
       "refs": [
-        "sessions"
-      ]
+        "b7"
+      ],
+      "film": {
+        "order": 7,
+        "seconds": 12,
+        "line": "Indian factories asked garment workers to film their hands for robot training. Workers at six factories got no extra pay for the footage.",
+        "move": "Follow the gold thread under the needle. Show the cloth feeding forward through a camera viewfinder and credit The Guardian.",
+        "sound": "Bring the rhythm of the machine into the music. Let its last stitch ring out."
+      }
     },
     {
-      "title": "Heavy AI buyers employed 10.2% more people than comparable firms that adopted later",
-      "copy": "Ramp and Revelio Labs matched AI purchases to employment records at 21,559 companies over two years. The comparison used spending as a proxy for AI use. Other differences between the firms could help explain the gap.",
-      "refs": [
-        "b8"
-      ]
-    },
-    {
-      "title": "Anthropic and OpenAI filed confidential drafts for US stock offerings",
-      "copy": "Both confirmed submitting draft registrations to the US Securities and Exchange Commission. The filings left the dates, share counts and prices open.",
-      "refs": [
-        "w37",
-        "w39"
-      ]
-    },
-    {
-      "title": "OpenAI and Broadcom unveiled Jalapeño, a chip for running language models",
-      "copy": "The partners designed Jalapeño for inference, the work a model does when it generates a response. They targeted an initial deployment by the end of 2026.",
+      "title": "OpenAI’s first custom AI chip ran a Codex model in the lab",
+      "copy": "OpenAI and Broadcom reported that Jalapeño could run GPT-5.3-Codex-Spark. They designed the chip to run trained models and planned to start deploying it by the end of 2026.",
       "refs": [
         "w43"
+      ]
+    },
+    {
+      "title": "OpenAI limited its GPT-5.6 preview at the US government’s request",
+      "copy": "OpenAI briefed the US government on GPT-5.6 before launch. Only a small group of partners could try Sol, Terra and Luna in June. OpenAI said it expected to open access more widely within weeks.",
+      "refs": [
+        "m51"
+      ]
+    },
+    {
+      "title": "Firms with high AI spending per employee had 10.2% more staff than similar later adopters",
+      "copy": "Ramp and Revelio Labs matched AI purchases to employment records at 21,559 US companies. They compared early buyers with similar firms that bought AI tools later. The staffing gap covered the first two years after adoption. Some buyers were already growing faster, which makes it hard to tell how much of the gap AI caused.",
+      "refs": [
+        "b8"
       ]
     }
   ],
   "also": [
-    "m52",
-    "m53",
-    "w38",
-    "m48",
-    "w41",
-    "s31",
-    "w42",
-    "m56",
-    "m51",
-    "m57",
-    "b5",
-    "s28",
+    "w37",
     "copilot",
-    "b6"
+    "m52",
+    "s28",
+    "federal-preview",
+    "leiden",
+    "m53",
+    "b5",
+    "claude-lines",
+    "m54",
+    "w38",
+    "google-spacex",
+    "m48",
+    "w39",
+    "diffusiongemma",
+    "maxproof",
+    "w41",
+    "b6",
+    "sessions",
+    "m55",
+    "s31",
+    "s32",
+    "m56",
+    "w44",
+    "m57"
   ],
-  "shot": "Skunky turns the scorecard over. He looks at the publication date, then back at the two wins, one day earlier. He puts the card down before the worker’s account.",
-  "indexTitle": "Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano",
-  "summary": "A US directive interrupted access to Claude Fable 5. OpenAI and Broadcom unveiled their Jalapeño chip. OpenAI and Anthropic submitted confidential IPO filings.",
-  "caption": "Sony disclosed that Ace beat Olympic medalist Miu Hirano twice on April 21. The paper describing its earlier losses came out the next day.",
-  "spot": "ace",
-  "seconds": 41,
-  "direction": "Give the publication date and the match date the same size. Let the reader see the lag without a punchline.",
-  "feature": "ace",
+  "shot": "Skunky sends a miniature train out of the station. He checks the table-tennis scores as the board changes, then watches the train stop at the red signal.",
+  "indexTitle": "Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners",
+  "summary": "Three days later, Anthropic suspended both models worldwide. Sony disclosed two wins over an Olympic medalist. Doctors at Boston Children’s Hospital used AI to revisit unsolved cases.",
+  "caption": "Anthropic released Fable 5 and Mythos 5 on June 9. Three days later, US export controls prompted the company to suspend both worldwide.",
+  "spot": "m49",
+  "seconds": 80,
+  "direction": "Keep the train and scoreboard in the same station. Distinguish the April matches from Sony’s June report and the First Proof results from the June 16 preprint.",
+  "feature": "m49",
   "film": {
     "order": 1,
-    "seconds": 13,
-    "line": "Sony disclosed that Ace beat Olympic medalist Miu Hirano twice on April 21. The paper describing its earlier losses came out the next day.",
-    "move": "Show the date of Sony’s June disclosure first. Flip the April scorecard and align the journal’s publication date with the new matches.",
-    "sound": "Repeat the two bounces from April, then a clean return."
+    "seconds": 11,
+    "line": "Anthropic released Fable 5 to the public. Selected security teams got Mythos 5, the same model with fewer safeguards.",
+    "move": "Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board.",
+    "sound": "A relay clicks and the wheels pick up speed."
   }
 }

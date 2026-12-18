@@ -4,18 +4,20 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
-const mockups=['departure','platform','signal','hours','lab','gap','stitch']
+const mockups=['departure','platform','signal','hours','lab','gap','sewing']
+const retired=['stitch']
 const sets=['concourse','river','workroom']
 const parts=['canopy','engine','coach','watch','cylinders','machine']
 const masters=[]
 for(const path of ['art/june','public/june'])await mkdir(path,{recursive:true})
-for(const slug of [...mockups,...sets,...parts]){
+for(const slug of [...mockups,...sets,...parts,...retired]){
   const id='june-'+slug,path='working/masters/'+id
   const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(path+'.json','utf8'))
   const bytes=await readFile(path+'.png')
   if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
      createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Check the source of '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  if(retired.includes(slug))continue
   if(mockups.includes(slug)){
     await copyFile('working/art-review/'+id+'.webp','art/june/'+slug+'.webp')
     continue

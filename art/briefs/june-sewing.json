@@ -1,0 +1,10 @@
+{
+  "prompt": "Edit the supplied animation study. Keep composition, camera, beautiful hand-painted scene, sewing machine, cloth, light and drawing identical. Completely remove the old headline and date in the dark area on the left. Replace with amber monospaced 'June 24, 2026' and a bold cream Gotham left-aligned headline with the full sentence 'Indian factories asked garment workers to film their hands for robot training.' Make only 'robot training' gold. Fit all words at the left of the machine. No further words anywhere.",
+  "refs": [
+    "masters/june-stitch.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2180
+}

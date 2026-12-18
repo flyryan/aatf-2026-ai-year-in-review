@@ -93,10 +93,16 @@
     "title": "StepFun released Step 3.7 Flash with a 1.8-billion-parameter vision encoder"
   },
   "m49": {
-    "title": "Anthropic launched Fable 5 and restricted access to Mythos 5"
+    "title": "Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners",
+    "detail": "The two versions shared an underlying model. Fable 5 had stricter safeguards. A small group of Project Glasswing partners got Mythos 5 for defensive work, replacing April’s Mythos Preview."
   },
   "m50": {
-    "title": "US export controls interrupted access to Fable 5 and Mythos 5"
+    "title": "Anthropic suspended Fable 5 and Mythos 5 worldwide three days after launch",
+    "detail": "US export controls barred foreign nationals from using the models, including those living in the US. Anthropic said it couldn’t verify nationality in real time, so it suspended both worldwide. The controls ended June 30. Fable 5 returned worldwide on Anthropic’s services July 1. Mythos 5 remained restricted to approved partners.",
+    "archive": "https://news.aatf.ai/?date=2026-06-14&category=research#item-241e86cfa4db",
+    "links": {
+      "Anthropic’s timeline and July 1 return": "https://www.anthropic.com/news/redeploying-fable-5"
+    }
   },
   "m58": {
     "title": "GPT-Live could hear a caller interrupt it mid-sentence"
@@ -341,7 +347,9 @@
     "source": "https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/",
     "links": {
       "Quarterly filing": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm"
-    }
+    },
+    "title": "SpaceX reported $85.7 billion in net proceeds from its IPO",
+    "detail": "The company, which had acquired xAI in February, began trading on June 12. The offering closed June 15 at $135 a share, including the extra shares the underwriting banks bought."
   },
   "b15": {
     "links": {
@@ -399,8 +407,8 @@
     "title": "Claude Code’s creator ran 10 to 15 coding sessions at once"
   },
   "sessions": {
-    "detail": "Anthropic analyzed about 400,000 Claude Code sessions from October through April. On average it attributed about 70% of planning decisions to people and 80% of implementation decisions to Claude.",
-    "title": "People made 70% of planning decisions in Claude Code. Claude made 80% of implementation decisions"
+    "detail": "Anthropic analyzed about 400,000 sessions from October 2025 through April 2026. The estimates describe a typical session. People usually decided what to build. Claude more often chose how to build it.",
+    "title": "In Claude Code, people made 70% of planning decisions and Claude made 80% of implementation decisions"
   },
   "s19": {
     "title": "Boston Dynamics used Gemini to help Spot read gauges and inspect fluid levels"
@@ -502,7 +510,8 @@
     "title": "Claude Tag let teams assign work to Claude in a shared Slack channel"
   },
   "m57": {
-    "title": "Anthropic launched Sonnet 5 at $2 per million input tokens and $10 per million output tokens"
+    "title": "Anthropic made Sonnet 5 the default on Claude’s Free and Pro plans",
+    "detail": "The company set API prices at $2 per million input tokens and $10 per million output tokens. Anthropic later made those introductory rates permanent."
   },
   "b11": {
     "title": "OpenAI classified 16.8% of work messages in a US sample as tasks from another occupation"
@@ -719,22 +728,36 @@
     "title": "After 20 million driverless trips, Waymo announced free rides in its new Ojai robotaxi"
   },
   "ace": {
-    "title": "Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano"
+    "title": "Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice",
+    "detail": "On June 10, Sony released scores from February through April. Ace beat seven of eight professionals at least once. It won both matches against Hirano on April 21, a day before Nature published results from 2025 in which Ace lost to both pros.",
+    "links": {
+      "Nature paper published April 22": "https://www.nature.com/articles/s41586-026-10338-5"
+    }
   },
   "b7": {
-    "title": "Indian garment workers were asked to film their hands as demand for robot training footage grew"
+    "title": "Indian factories asked garment workers to film their hands for robot training",
+    "detail": "A worker told The Guardian that supervisors asked her line to wear cameras on their foreheads. The paper linked demand for footage like this to robot training. Workers at six Indian factories received no extra pay for recording their work."
   },
   "s30": {
-    "title": "Molecule.one raised average reaction yield from 16.6% to 25.2% after a GPT-5.4 suggestion"
+    "title": "Molecule.one’s average reaction yield rose from 16.6% to 25.2% after a GPT-5.4 suggestion",
+    "detail": "OpenAI and Molecule.one tested GPT-5.4’s suggestion over two rounds of experiments at Maria Lab. Average yield rose by 8.6 percentage points. Chemists repeated a selection of the tests by hand.",
+    "source": "https://openai.com/index/ai-chemist-improves-reaction/"
   },
   "s29": {
-    "title": "FirstProof published expert reviews of AI attempts at ten new math problems"
+    "title": "AI found a second proof in under eight hours. The first took weeks",
+    "detail": "First Proof announced the results June 10 and posted its preprint June 16. Three mathematicians estimated they spent four to five weeks on one proof. ProofCouncil took 7 hours and 33 minutes to find a different argument for the same problem. All three reviewers rated it essentially flawless.",
+    "links": {
+      "June 10 report, sections 3.5 and 5.5": "https://1stproof.org/assets/docs/report.pdf",
+      "ProofCouncil run times for problem 5": "https://github.com/1stproof/batch-2/blob/main/batch-2-raw-outputs/IMProofBench/Logs/run_summary.json#L276-L321"
+    }
   },
   "b8": {
-    "title": "US firms that spent the most on AI employed 10.2% more people than comparable later adopters"
+    "title": "Firms with high AI spending per employee had 10.2% more staff than similar later adopters",
+    "detail": "Ramp and Revelio Labs matched AI purchases with employment records for 21,559 US firms. The 10.2% gap covered the first two years after adoption. Some companies were already growing faster before they bought AI tools, so the study couldn’t establish how much growth AI caused."
   },
   "w43": {
-    "title": "OpenAI and Broadcom unveiled Jalapeño, a chip for running language models"
+    "title": "OpenAI’s first custom AI chip ran a Codex model in the lab",
+    "detail": "OpenAI and Broadcom tested Jalapeño on GPT-5.3-Codex-Spark. They designed the chip to run trained models and targeted the first deployment by the end of 2026."
   },
   "m65": {
     "title": "Gemini Robotics 2 controlled three different robot configurations with the same trained weights"
@@ -843,7 +866,8 @@
     }
   },
   "w42": {
-    "title": "Five Eyes security agencies warned business leaders that AI risks could change within months"
+    "title": "Five Eyes agencies warned that AI could change cyber risks within months",
+    "detail": "Cybersecurity agencies in Australia, Canada, New Zealand, the UK and the US urged business leaders to review their defenses. They expected AI to change how quickly attackers and defenders could act."
   },
   "s23": {
     "title": "Formal Conjectures distinguished open problems from known proofs still missing in Lean"
@@ -1023,5 +1047,54 @@
   },
   "w36": {
     "title": "Anthropic raised $65 billion at a $965 billion valuation"
+  },
+  "w37": {
+    "title": "Anthropic submitted a confidential draft for a US stock offering",
+    "detail": "The company sent a draft registration statement to the US Securities and Exchange Commission. It left the number of shares and their price open."
+  },
+  "s28": {
+    "title": "NVIDIA’s Cosmos 3 could predict a robot’s next move and what it would see",
+    "detail": "NVIDIA trained a family of models to work with video, images, sound, text and actions. The same model could predict what a robot’s camera would see next and generate actions for the robot."
+  },
+  "b5": {
+    "title": "Amazon tested a warehouse robot that followed instructions in plain language"
+  },
+  "m54": {
+    "title": "NVIDIA released Nemotron 3 Ultra with 550 billion parameters",
+    "detail": "The model used 55 billion of its parameters for each token it generated. NVIDIA published the model and a report on how it built it."
+  },
+  "w38": {
+    "title": "AirTrunk announced a $30 billion data center plan for India"
+  },
+  "m48": {
+    "title": "Apple showed Siri answering questions about what was on screen",
+    "detail": "At its developers conference, Apple demonstrated a version of Siri that could read the screen, find information across a user’s apps and search the web."
+  },
+  "w39": {
+    "title": "OpenAI confirmed it had filed a confidential draft for a US stock offering",
+    "detail": "A week after Anthropic’s announcement, OpenAI said it had also sent a draft registration statement to the US Securities and Exchange Commission. Neither lab announced an IPO date."
+  },
+  "w41": {
+    "title": "DeepSeek reportedly raised more than $7 billion in its first outside funding round"
+  },
+  "m55": {
+    "title": "Z.ai gave GLM-5.2 a million-token context window",
+    "detail": "The new version could work with up to a million tokens of instructions, documents and code in one conversation. Z.ai tested how well it handled longer tasks as the conversation grew.",
+    "links": {
+      "Z.ai’s GLM-5.2 release notes": "https://huggingface.co/blog/zai-org/glm-52-blog"
+    }
+  },
+  "s31": {
+    "title": "Google tested its medical AI against 21 doctors in simulated follow-up visits"
+  },
+  "s32": {
+    "title": "MIT used patterns in the arrangement of atoms to predict the properties of metal alloys"
+  },
+  "w44": {
+    "title": "IBM fit nearly 100 billion transistors on a test chip"
+  },
+  "m51": {
+    "title": "OpenAI limited its GPT-5.6 preview at the US government’s request",
+    "detail": "Only a small group of partners could try GPT-5.6 Sol, Terra and Luna at first. OpenAI said it had briefed the US government ahead of the preview and expected broader access within weeks."
   }
 }

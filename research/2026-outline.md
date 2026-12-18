@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 61 stories across twelve months. The reading edition has 136 stories and 156 source-linked entries in the main text. Another 150 appear in the monthly reading lists. December remains open.
+The film follows 64 stories across twelve months. The reading edition has 138 stories and 157 source-linked entries in the main text. Another 161 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -17,7 +17,7 @@ The film follows 61 stories across twelve months. The reading edition has 136 st
 | [March](#march) | Karpathy’s autoresearch could run about 100 training experiments overnight | Smart glasses could guide someone through making tea. Claude could operate a Mac from a request sent by phone. On a new test of unfamiliar games, the leading model scored 0.51%. |
 | [April](#april) | Anthropic gave defenders early access to Claude Mythos Preview through Project Glasswing | Opus 4.6 succeeded twice in Anthropic’s Firefox test. Mythos succeeded 181 times. On April 21, Mozilla shipped fixes for 271 flaws it found while testing the model. |
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
-| [June](#june) | Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano | A US directive interrupted access to Claude Fable 5. OpenAI and Broadcom unveiled their Jalapeño chip. OpenAI and Anthropic submitted confidential IPO filings. |
+| [June](#june) | Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners | Three days later, Anthropic suspended both models worldwide. Sony disclosed two wins over an Olympic medalist. Doctors at Boston Children’s Hospital used AI to revisit unsolved cases. |
 | [July](#july) | Levent Alpöge and Claude Fable disproved the Jacobian conjecture after 87 years | OpenAI nearly tripled GPT-5.6 Sol’s score on the same games by changing what the software remembered. Moonshot released the weights for its 2.8-trillion-parameter Kimi K3. |
 | [August](#august) | DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts | Claude raised the proven share of zeta zeros on Riemann’s line to at least 67.2%. Pixel 11 translated American Sign Language into written English. NVIDIA’s AVO finished all 183 public ARC-AGI-3 levels. |
 | [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
@@ -371,58 +371,77 @@ Waymo planned to invite selected riders in San Francisco, Los Angeles and Phoeni
 
 ## June
 
-### Sony’s table-tennis robot beat seven professionals, including Olympic medalist Miu Hirano
+### Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners
 
-Sony released the match records on June 10. On April 21, its upgraded Ace had beaten Hirano twice in straight games. The very next day, Nature published last year’s results, in which Ace lost to both professionals it faced. [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
+Fable 5 and Mythos 5 shared the same underlying model. Anthropic gave Fable 5 stricter safeguards for general use. A small group of Project Glasswing partners got Mythos 5 for defensive work, an upgrade from April’s Mythos Preview. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
-### Indian garment workers filmed their hands amid demand for robot training data
+### Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice
 
-Near Delhi, a garment worker told The Guardian that supervisors had asked her team to wear forehead cameras while sewing. The cameras recorded how she guided the fabric and aligned seams. She said nobody explained who would use the footage or why. [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)
+On June 10, Sony released scores from February through April. Ace beat seven of eight professionals at least once. On April 21, it won both matches against Miu Hirano in straight games. The next day, Nature published the results of a 2025 test in which Ace lost to both professionals it faced. [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
 
-### A US directive prompted Anthropic to suspend Fable 5 worldwide three days after launch
+### Anthropic suspended Fable 5 and Mythos 5 worldwide three days after launch
 
-Anthropic launched Claude Fable 5 on June 9. On June 12, it suspended access to Fable 5 and Mythos 5 while responding to US restrictions on access by foreign nationals. Fable returned worldwide on July 1. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access)
+US export controls barred foreign nationals from using Fable 5 and Mythos 5, even inside the United States. Anthropic said it couldn’t verify users’ nationality in real time, so it suspended access for everyone. The controls ended June 30. Fable 5 returned worldwide on Anthropic’s services July 1. Mythos 5 stayed restricted to approved partners. [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access)
 
-### A GPT-5.4 suggestion raised average reaction yield from 16.6% to 25.2% in lab tests
+### AI found a second proof in under eight hours. The first took weeks
 
-OpenAI and Molecule.one tested the idea over two rounds of experiments in Maria Lab. The share of reactions with a yield above 30% more than doubled. Human chemists repeated a selection of the reactions. [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction)
+Three mathematicians estimated they spent four to five weeks on a proof. Given the same problem, the AI system ProofCouncil found a different argument in 7 hours and 33 minutes. All three reviewers rated it essentially flawless. First Proof announced the results June 10 and posted the preprint on arXiv June 16. [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
 
-### FirstProof published expert reviews of AI attempts at ten new math problems
+### Molecule.one’s average reaction yield rose from 16.6% to 25.2% after a GPT-5.4 suggestion
 
-The second FirstProof release put each model’s working notes beside the human solution and the referees’ reports. Readers could see which step convinced a reviewer or broke an argument. [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
+Yield measures how much of the desired product a reaction makes compared with the theoretical maximum. OpenAI and Molecule.one tested GPT-5.4’s suggestion over two rounds of experiments at Maria Lab. Chemists repeated a selection of the tests by hand. [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction/)
 
-### Claude made 80% of coding decisions while people did most of the planning
+### OpenAI’s o3 helped doctors find a missing piece of chromosome 22 in a child
 
-Anthropic analyzed roughly 400,000 sessions and estimated who made each decision. Users usually chose the approach. Claude more often decided how to express it in code. [Jun 16 · Anthropic](https://www.anthropic.com/research/claude-code-expertise)
+Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. In one child’s case, o3 Deep Research suggested a piece of chromosome 22 was missing. Follow-up testing confirmed it. Across the study, doctors made 18 diagnoses after reviewing the model’s suggestions and checking the evidence. [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
 
-### Heavy AI buyers employed 10.2% more people than comparable firms that adopted later
+### Five Eyes agencies warned that AI could change cyber risks within months
 
-Ramp and Revelio Labs matched AI purchases to employment records at 21,559 companies over two years. The comparison used spending as a proxy for AI use. Other differences between the firms could help explain the gap. [Jun 30 · Ramp](https://ramp.com/data/ai-jobs-impact/paper)
+The agencies urged business leaders to review their defenses. The same day, OpenAI announced Patch the Planet. In its first week, Trail of Bits engineers helped maintainers on 19 open-source projects. The maintainers merged 37 patches, including fixes and new tests. [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
 
-### Anthropic and OpenAI filed confidential drafts for US stock offerings
+### Indian factories asked garment workers to film their hands for robot training
 
-Both confirmed submitting draft registrations to the US Securities and Exchange Commission. The filings left the dates, share counts and prices open. [Jun 1 · Anthropic](https://www.anthropic.com/news/confidential-draft-s1-sec) · [Jun 8 · OpenAI](https://openai.com/index/openai-submits-confidential-s-1/)
+A garment worker told The Guardian that supervisors asked everyone on her line to wear a camera on their forehead. It recorded her hands guiding fabric and lining up seams. The newspaper traced demand for footage like hers to companies training robots. Workers at six Indian factories got no extra pay for the recordings. [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)
 
-### OpenAI and Broadcom unveiled Jalapeño, a chip for running language models
+### OpenAI’s first custom AI chip ran a Codex model in the lab
 
-The partners designed Jalapeño for inference, the work a model does when it generates a response. They targeted an initial deployment by the end of 2026. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
+OpenAI and Broadcom reported that Jalapeño could run GPT-5.3-Codex-Spark. They designed the chip to run trained models and planned to start deploying it by the end of 2026. [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/)
+
+### OpenAI limited its GPT-5.6 preview at the US government’s request
+
+OpenAI briefed the US government on GPT-5.6 before launch. Only a small group of partners could try Sol, Terra and Luna in June. OpenAI said it expected to open access more widely within weeks. [Jun 26 · OpenAI](https://openai.com/index/previewing-gpt-5-6-sol/)
+
+### Firms with high AI spending per employee had 10.2% more staff than similar later adopters
+
+Ramp and Revelio Labs matched AI purchases to employment records at 21,559 US companies. They compared early buyers with similar firms that bought AI tools later. The staffing gap covered the first two years after adoption. Some buyers were already growing faster, which makes it hard to tell how much of the gap AI caused. [Jun 30 · Ramp](https://ramp.com/data/ai-jobs-impact/paper)
 
 ### More from June
 
-- **Jun 1** · MiniMax paired a million-token model with its coding app. [MiniMax](https://www.minimax.io/blog/minimax-m3) · [AATF · Jun 2](https://news.aatf.ai/?date=2026-06-02&category=news#item-ac3e89fe3e2e)
-- **Jun 1** · NVIDIA brings prediction and action into Cosmos 3. [arXiv](https://arxiv.org/abs/2606.02800) · [AATF · Jun 3](https://news.aatf.ai/?date=2026-06-03&category=research#item-8a48c0a9371d)
+- **Jun 1** · Anthropic submitted a confidential draft for a US stock offering. [Anthropic](https://www.anthropic.com/news/confidential-draft-s1-sec) · [AATF · Jun 2](https://news.aatf.ai/?date=2026-06-02&category=news#item-1bbfae130728)
 - **Jun 1** · GitHub began billing Copilot by model and token use. [GitHub](https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing) · [Usage reports](https://github.blog/changelog/2026-06-11-ai-usage-report-updates/) · [Team budgets](https://github.blog/changelog/2026-06-30-per-user-ai-credit-budgets-available-for-cost-centers/) · [AATF · Jun 2](https://news.aatf.ai/?date=2026-06-02&category=news#item-6165e3c51de1)
+- **Jun 1** · MiniMax paired a million-token model with its coding app. [MiniMax](https://www.minimax.io/blog/minimax-m3) · [AATF · Jun 2](https://news.aatf.ai/?date=2026-06-02&category=news#item-ac3e89fe3e2e)
+- **Jun 1** · NVIDIA’s Cosmos 3 could predict a robot’s next move and what it would see. [arXiv](https://arxiv.org/abs/2606.02800) · [AATF · Jun 3](https://news.aatf.ai/?date=2026-06-03&category=research#item-8a48c0a9371d)
+- **Jun 2** · The White House sought up to 30 days of early access to frontier AI models. [whitehouse.gov](https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/) · [AATF · Jun 3](https://news.aatf.ai/?date=2026-06-03&category=news#item-79dca8e6b270)
+- **Jun 2** · Mathematicians warned that AI could overwhelm peer reviewers. [mathunion.org](https://www.mathunion.org/cop/documents/documents-produced-or-endorsed-cop) · [The IMU secretary general on peer review](https://www.mathunion.org/imu-news/archive/2026/imu-news-137-may-2026) · [AATF · Jun 3](https://news.aatf.ai/?date=2026-06-03&category=news#item-8a93eab8e305)
 - **Jun 2** · Microsoft tested its MAI-Thinking-1 reasoning model on its own Maia 200 chip. [Microsoft](https://microsoft.ai/news/microsoft-build-2026-mai-keynote-transcript/) · [AATF · Jun 4](https://news.aatf.ai/?date=2026-06-04&category=news#item-776c8ea2346a)
-- **Jun 4** · Amazon tests a warehouse robot workers can talk to. [Amazon](https://www.aboutamazon.com/news/operations/amazon-proteus-robot-europe-investment-employee-support) · [AATF · Jun 5](https://news.aatf.ai/?date=2026-06-05&category=news#item-4a5d49a14965)
-- **Jun 5** · AirTrunk outlines a $30 billion plan for India. [airtrunk.com](https://airtrunk.com/blackstone-backed-airtrunk-invest-us30bn-5gw-india/) · [AATF · Jun 6](https://news.aatf.ai/?date=2026-06-06&category=news#item-458afb3c1f51)
-- **Jun 8** · Apple showed a Siri that could see the screen. [Apple](https://www.apple.com/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/) · [AATF · Jun 9](https://news.aatf.ai/?date=2026-06-09&category=news#item-ec282095f126)
-- **Jun 15** · DeepSeek reportedly raises more than $7 billion from outside investors. [The Information](https://www.theinformation.com/articles/deepseek-closes-record-7-billion-plus-funding-unusual-deal-structure) · [AATF · Jun 17](https://news.aatf.ai/?date=2026-06-17&category=news#item-63b463feff39)
-- **Jun 15** · SpaceX completes its share sale with xAI on board. [SpaceX](https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/) · [Quarterly filing](https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm) · [AATF · Jun 13](https://news.aatf.ai/?date=2026-06-13&category=news#item-691c85f2a1a7)
-- **Jun 17** · Google tests AMIE on follow-up visits. [Google](https://blog.google/innovation-and-ai/models-and-research/google-research/amie-for-disease-management-in-nature/) · [AATF · Jun 18](https://news.aatf.ai/?date=2026-06-18&category=news#item-c810d8a08e6e)
-- **Jun 22** · Five Eyes security agencies warned business leaders that AI risks could change within months. [gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [AATF · Jun 23](https://news.aatf.ai/?date=2026-06-23&category=news#item-bb03deff56dc)
+- **Jun 4** · Amazon tested a warehouse robot that followed instructions in plain language. [Amazon](https://www.aboutamazon.com/news/operations/amazon-proteus-robot-europe-investment-employee-support) · [AATF · Jun 5](https://news.aatf.ai/?date=2026-06-05&category=news#item-4a5d49a14965)
+- **Jun 4** · Anthropic credited Claude with over 80% of the lines of code it put into production. [Anthropic](https://www.anthropic.com/institute/recursive-self-improvement) · [AATF · Jun 5](https://news.aatf.ai/?date=2026-06-05&category=social#item-35e4a3828332)
+- **Jun 4** · NVIDIA released Nemotron 3 Ultra with 550 billion parameters. [NVIDIA](https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/) · [AATF · Jun 5](https://news.aatf.ai/?date=2026-06-05&category=news#item-e3e2704c4089)
+- **Jun 5** · AirTrunk announced a $30 billion data center plan for India. [airtrunk.com](https://airtrunk.com/blackstone-backed-airtrunk-invest-us30bn-5gw-india/) · [AATF · Jun 6](https://news.aatf.ai/?date=2026-06-06&category=news#item-458afb3c1f51)
+- **Jun 5** · Google agreed to pay SpaceX $920 million a month for computing capacity. [SEC filing](https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm) · [AATF · Jun 6](https://news.aatf.ai/?date=2026-06-06&category=news#item-c6d92a41505a)
+- **Jun 8** · Apple showed Siri answering questions about what was on screen. [Apple](https://www.apple.com/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/) · [AATF · Jun 9](https://news.aatf.ai/?date=2026-06-09&category=news#item-ec282095f126)
+- **Jun 8** · OpenAI confirmed it had filed a confidential draft for a US stock offering. [OpenAI](https://openai.com/index/openai-submits-confidential-s-1/) · [AATF · Jun 9](https://news.aatf.ai/?date=2026-06-09&category=news#item-8145bd0b1fad)
+- **Jun 10** · Google’s DiffusionGemma generated text in blocks of 256 tokens. [Google](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/) · [AATF · Jun 11](https://news.aatf.ai/?date=2026-06-11&category=news#item-cf5a5db31c90)
+- **Jun 11** · MiniMax scored 35 out of 42 on the 2025 International Mathematical Olympiad problems. [arXiv](https://arxiv.org/abs/2606.13473) · [AATF · Jun 12](https://news.aatf.ai/?date=2026-06-12&category=research#item-1fa65cac6648)
+- **Jun 15** · DeepSeek reportedly raised more than $7 billion in its first outside funding round. [The Information](https://www.theinformation.com/articles/deepseek-closes-record-7-billion-plus-funding-unusual-deal-structure) · [AATF · Jun 17](https://news.aatf.ai/?date=2026-06-17&category=news#item-63b463feff39)
+- **Jun 15** · SpaceX reported $85.7 billion in net proceeds from its IPO. [SpaceX](https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/) · [Quarterly filing](https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm) · [AATF · Jun 13](https://news.aatf.ai/?date=2026-06-13&category=news#item-691c85f2a1a7)
+- **Jun 16** · In Claude Code, people made 70% of planning decisions and Claude made 80% of implementation decisions. [Anthropic](https://www.anthropic.com/research/claude-code-expertise) · [AATF · Jun 17](https://news.aatf.ai/?date=2026-06-17&category=social#item-6f04227ff990)
+- **Jun 16** · Z.ai gave GLM-5.2 a million-token context window. [z.ai](https://z.ai/blog/glm-5.2) · [Z.ai’s GLM-5.2 release notes](https://huggingface.co/blog/zai-org/glm-52-blog) · [AATF · Jun 18](https://news.aatf.ai/?date=2026-06-18&category=news#item-f354cfca49ae)
+- **Jun 17** · Google tested its medical AI against 21 doctors in simulated follow-up visits. [Google](https://blog.google/innovation-and-ai/models-and-research/google-research/amie-for-disease-management-in-nature/) · [AATF · Jun 18](https://news.aatf.ai/?date=2026-06-18&category=news#item-c810d8a08e6e)
+- **Jun 19** · MIT used patterns in the arrangement of atoms to predict the properties of metal alloys. [MIT](https://news.mit.edu/2026/better-way-to-model-metal-alloys-behavior-0619) · [AATF · Jun 20](https://news.aatf.ai/?date=2026-06-20&category=research#item-d580d56bbbfb)
 - **Jun 23** · Claude Tag let teams assign work to Claude in a shared Slack channel. [Anthropic](https://claude.com/changelog/claude-tag-beta) · [AATF · Jun 24](https://news.aatf.ai/?date=2026-06-24&category=news#item-17f12c89e0e0)
-- **Jun 26** · OpenAI previewed three versions of GPT-5.6. [OpenAI](https://openai.com/index/previewing-gpt-5-6-sol/) · [AATF · Jun 27](https://news.aatf.ai/?date=2026-06-27&category=news#item-fa05db199c5c)
-- **Jun 30** · Anthropic launched Sonnet 5 at $2 per million input tokens and $10 per million output tokens. [Anthropic](https://www.anthropic.com/news/claude-sonnet-5) · [AATF · Jul 1](https://news.aatf.ai/?date=2026-07-01&category=news#item-ff98882c25e9)
+- **Jun 25** · IBM fit nearly 100 billion transistors on a test chip. [IBM](https://newsroom.ibm.com/2026-06-25-ibm-debuts-worlds-first-sub-1-nanometer-chip-technology) · [AATF · Jun 26](https://news.aatf.ai/?date=2026-06-26&category=news#item-186b791f1349)
+- **Jun 30** · Anthropic made Sonnet 5 the default on Claude’s Free and Pro plans. [Anthropic](https://www.anthropic.com/news/claude-sonnet-5) · [AATF · Jul 1](https://news.aatf.ai/?date=2026-07-01&category=news#item-ff98882c25e9)
 
 ---
 

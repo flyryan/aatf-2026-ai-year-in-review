@@ -1,14 +1,14 @@
 {
-  "Agents & software": "m1 m2 m3 m7 m10 m11 m14 m15 m19 m20 m24 m25 m27 m35 m37 m38 m40 m48 m56 m59 m69 m73 m74 m79 m80 m89 m96 m99 m101 m105 m112 m115 m116 w19 a1 a2 a5 b9 b12 c2 c16 antigravity-os",
-  "Models": "m8 m9 m13 m17 m23 m28 m29 m30 m32 m33 m42 m43 m45 m47 m49 m51 m52 m53 m54 m55 m57 m58 m60 m61 m64 m66 m67 m68 m76 m77 m82 m83 m84 m86 m87 m88 m90 m92 m93 m94 m95 m97 m100 m104 m106 m107 m108 m109 m111 m114 m117 a7 a11 b10 b15 c4 c7 c9 global2 astra instant",
+  "Agents & software": "m1 m2 m3 m7 m10 m11 m14 m15 m19 m20 m24 m25 m27 m35 m37 m38 m40 m48 m56 m59 m69 m73 m74 m79 m80 m89 m96 m99 m101 m105 m112 m115 m116 w19 a1 a2 a5 b9 b12 c2 c16 antigravity-os claude-lines",
+  "Models": "m8 m9 m13 m17 m23 m28 m29 m30 m32 m33 m42 m43 m45 m47 m49 m51 m52 m53 m54 m55 m57 m58 m60 m61 m64 m66 m67 m68 m76 m77 m82 m83 m84 m86 m87 m88 m90 m92 m93 m94 m95 m97 m100 m104 m106 m107 m108 m109 m111 m114 m117 a7 a11 b10 b15 c4 c7 c9 global2 astra instant diffusiongemma",
   "Media & language": "m4 m12 m18 m21 m26 m34 m36 m44 m46 m63 m70 m72 m85 m91 m102 m103 m110 m113 w53 w62 w68 w87 a4 a10 a14 c1 global3 global7 global8 global9 lyria3 lyria35 lyria4 translate",
-  "Mathematics": "s3 s12 s13 s14 s16 s23 s24 s27 s29 s35 s39 s42 s46 s47 s49 s50 s51 s56 s59 s60 s61 s64 s66 s67 c5 openmath primitive primitive-paper sawin rank eth vp sphere abc beal short withdraw nexus-preprint sum-product",
+  "Mathematics": "s3 s12 s13 s14 s16 s23 s24 s27 s29 s35 s39 s42 s46 s47 s49 s50 s51 s56 s59 s60 s61 s64 s66 s67 c5 openmath primitive primitive-paper sawin rank eth vp sphere abc beal short withdraw nexus-preprint sum-product leiden maxproof",
   "Science & climate": "s4 s5 s10 s17 s20 s25 s26 s30 s32 s36 s38 s41 s43 s44 s45 s48 s52 s53 s57 s65 s68 a3 a12 c12 c13 c15 global10 kinome",
-  "Health": "m5 s7 s11 s31 s37 s40 s63 w86 a15 c8 global4",
+  "Health": "m5 s7 s11 s31 s37 s40 s63 w86 a15 c8 global4 rare-case",
   "Robots & transport": "m65 s1 s8 s9 s15 s18 s19 s21 s22 s28 s34 s58 s62 w27 a8 a13 b4 b5 c10 global1 botq optimus swiss ace molmoact2",
-  "Chips & power": "w1 w2 w4 w13 w20 w24 w26 w28 w30 w32 w38 w43 w44 w48 w51 w55 w65 w67 w73 w79 w84 b1 rubin-ramp jalapeno rubin-cloud",
+  "Chips & power": "w1 w2 w4 w13 w20 w24 w26 w28 w30 w32 w38 w43 w44 w48 w51 w55 w65 w67 w73 w79 w84 b1 rubin-ramp jalapeno rubin-cloud google-spacex",
   "Work & business": "m16 m39 m41 w6 w9 w11 w15 w16 w17 w18 w23 w34 w36 w37 w39 w41 w46 w47 w50 w54 w56 w59 w60 w61 w69 w72 w75 w76 w80 w81 w85 a16 b2 b3 b6 b7 b8 b11 b14 b16 tabs copilot sessions labor",
-  "People & policy": "m6 m50 m75 w7 w8 w10 w12 w14 w22 w31 w33 w35 w45 w52 w57 w58 w63 w66 w70 w77 w78 w82 w83 w89 w90 a9 b13 c14 global5 global6 government appeal restore bocconi tokyo",
-  "Security & safety": "m22 m81 w25 w29 w42 w49 w64 w71 w74 w88 w91 c3 c6 c11 trend-name gateway trend-claude trend-opus trend-nv trend-sovereign daybreak gtig-may cooling-tower glasswing-update",
+  "People & policy": "m6 m50 m75 w7 w8 w10 w12 w14 w22 w31 w33 w35 w45 w52 w57 w58 w63 w66 w70 w77 w78 w82 w83 w89 w90 a9 b13 c14 global5 global6 government appeal restore bocconi tokyo federal-preview",
+  "Security & safety": "m22 m81 w25 w29 w42 w49 w64 w71 w74 w88 w91 c3 c6 c11 trend-name gateway trend-claude trend-opus trend-nv trend-sovereign daybreak gtig-may cooling-tower glasswing-update patch-planet",
   "Evaluation": "m31 m62 m71 m78 s33 s55 quality internal swe arc avo horizon arc-win a6"
 }

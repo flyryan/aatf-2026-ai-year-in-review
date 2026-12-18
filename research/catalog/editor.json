@@ -869,5 +869,110 @@
     "links": {
       "How the first proof influenced the second": "https://arxiv.org/html/2605.28781v1#S1"
     }
+  },
+  {
+    "key": "federal-preview",
+    "month": 6,
+    "date": "2026-06-02",
+    "title": "The White House sought up to 30 days of early access to frontier AI models",
+    "detail": "President Trump asked officials to design a voluntary program for AI developers. Participating companies could let federal agencies test certain models up to 30 days before other trusted partners saw them.",
+    "why": "The order asked for a voluntary framework. A separate US directive on June 12 restricted who could use two Anthropic models.",
+    "source": "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/",
+    "archive": "https://news.aatf.ai/?date=2026-06-03&category=news#item-79dca8e6b270",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "leiden",
+    "month": 6,
+    "date": "2026-06-02",
+    "title": "Mathematicians warned that AI could overwhelm peer reviewers",
+    "detail": "The International Mathematical Union endorsed the Leiden Declaration. Its authors warned that AI could produce long papers faster than reviewers could check them. They urged researchers to verify citations and credit earlier work.",
+    "why": "First Proof later published the referees’ judgments alongside the AI submissions they checked.",
+    "source": "https://www.mathunion.org/cop/documents/documents-produced-or-endorsed-cop",
+    "archive": "https://news.aatf.ai/?date=2026-06-03&category=news#item-8a93eab8e305",
+    "confidence": "primary",
+    "tier": 2,
+    "links": {
+      "The IMU secretary general on peer review": "https://www.mathunion.org/imu-news/archive/2026/imu-news-137-may-2026"
+    }
+  },
+  {
+    "key": "claude-lines",
+    "month": 6,
+    "date": "2026-06-04",
+    "title": "Anthropic credited Claude with over 80% of the lines of code it put into production",
+    "detail": "Anthropic counted lines of code it merged into production as of May. It excluded experimental code that engineers wrote and discarded. The company studied who made decisions in Claude Code sessions separately on June 16.",
+    "why": "Writing code and deciding what to build are different parts of an engineer’s job.",
+    "source": "https://www.anthropic.com/institute/recursive-self-improvement",
+    "archive": "https://news.aatf.ai/?date=2026-06-05&category=social#item-35e4a3828332",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "google-spacex",
+    "month": 6,
+    "date": "2026-06-05",
+    "title": "Google agreed to pay SpaceX $920 million a month for computing capacity",
+    "detail": "The deal covered about 110,000 NVIDIA GPUs. Google agreed to pay a reduced fee through September and the full monthly rate from October 2026 through June 2029 if SpaceX delivered the promised capacity.",
+    "why": "The filing spells out both the hardware commitment and when the monthly rate would take effect.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026041150/spacexagreementfwp.htm",
+    "archive": "https://news.aatf.ai/?date=2026-06-06&category=news#item-c6d92a41505a",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "diffusiongemma",
+    "month": 6,
+    "date": "2026-06-10",
+    "title": "Google’s DiffusionGemma generated text in blocks of 256 tokens",
+    "detail": "The experimental model worked on 256 tokens at once, refining each block over several passes. Google measured more than 700 tokens per second on a single NVIDIA GeForce RTX 5090.",
+    "why": "The test put a specific speed on a consumer graphics card. Performance depends on the hardware and the task.",
+    "source": "https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/",
+    "archive": "https://news.aatf.ai/?date=2026-06-11&category=news#item-cf5a5db31c90",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "maxproof",
+    "month": 6,
+    "date": "2026-06-11",
+    "title": "MiniMax scored 35 out of 42 on the 2025 International Mathematical Olympiad problems",
+    "detail": "MiniMax tested its M3 model on past contests. With MaxProof, the model wrote several proofs, checked them and chose one to submit for each problem. The team also reported 36 out of 42 on the 2026 US Math Olympiad problems.",
+    "why": "These were retrospective tests. The system did not compete for a medal.",
+    "source": "https://arxiv.org/abs/2606.13473",
+    "archive": "https://news.aatf.ai/?date=2026-06-12&category=research#item-1fa65cac6648",
+    "confidence": "primary",
+    "tier": 2
+  },
+  {
+    "key": "rare-case",
+    "month": 6,
+    "date": "2026-06-18",
+    "title": "OpenAI’s o3 helped doctors find a missing piece of chromosome 22 in a child",
+    "detail": "A team at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. In one child’s case, o3 Deep Research suggested a piece of chromosome 22 was missing. Follow-up testing confirmed the finding. Doctors made 18 diagnoses after reviewing the model’s suggestions and checking the evidence.",
+    "why": "The researchers asked the model to suggest leads. Physicians established each diagnosis.",
+    "source": "https://openai.com/index/diagnose-rare-childhood-diseases/",
+    "archive": "https://news.aatf.ai/?date=2026-06-19&category=social#item-a5a17dfc7e6d",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "NEJM AI study on PubMed": "https://pubmed.ncbi.nlm.nih.gov/42529462/"
+    }
+  },
+  {
+    "key": "patch-planet",
+    "month": 6,
+    "date": "2026-06-22",
+    "title": "Open-source maintainers merged 37 patches in the first week of Patch the Planet",
+    "detail": "Trail of Bits engineers used OpenAI’s tools to help maintainers on 19 projects. The first 37 patches included fixes, tests and other improvements. More than 30 projects, including Python and Go, had agreed to participate.",
+    "why": "The first week’s count covered changes maintainers had already accepted.",
+    "source": "https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/",
+    "archive": "https://news.aatf.ai/?date=2026-06-23&category=news#item-edaa85262a92",
+    "confidence": "primary",
+    "tier": 2,
+    "links": {
+      "OpenAI’s Patch the Planet announcement": "https://openai.com/index/patch-the-planet/"
+    }
   }
 ]

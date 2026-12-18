@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.112544,
+  "totalUSD": 1.1724,
   "masters": [
     {
       "name": "june-departure",
@@ -62,14 +62,14 @@
       "costUSD": 0.0798795
     },
     {
-      "name": "june-stitch",
+      "name": "june-sewing",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
       "width": 2720,
       "height": 1530,
       "alpha": false,
-      "sha256": "360eb2d2790204098177cd997901d5ee28f48c781fb9a1cb9d0f4a49440b6839",
-      "costUSD": 0.0672885
+      "sha256": "3a21323efd9c1b8dbf6c96b8317888bce1f12851d014c117546437e6d99d220e",
+      "costUSD": 0.059856
     },
     {
       "name": "june-concourse",
@@ -160,6 +160,16 @@
       "alpha": true,
       "sha256": "c4583a8d19afab5095e2b9201d032c8ac9dc3c7c0e495b0955a42967add1a8b3",
       "costUSD": 0.060105
+    },
+    {
+      "name": "june-stitch",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "360eb2d2790204098177cd997901d5ee28f48c781fb9a1cb9d0f4a49440b6839",
+      "costUSD": 0.0672885
     }
   ]
 }
