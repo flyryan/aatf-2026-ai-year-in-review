@@ -1,0 +1,63 @@
+X:1
+T:AATF 2026 - July
+M:4/4
+L:1/16
+Q:1/4=132
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:C
+% intro
+V: Vocal
+Z4|
+V: Ins
+"Dadd9"D5zE2^F5zA2-|"A"A3zE3zA2z^c3z2|"Bm7"d9zB4z2|"Gmaj7"A3zG6z2D3z|
+% verse
+V: Vocal
+Z4|
+V: Ins
+"Gmaj7"B,3z3D3z3G3z|"D/F#"^F11zD3z|"Asus4"E5zA2B5z3|"A"^c10A3z^c2|
+% chorus
+V: Vocal
+Z3|
+V: Ins
+"Gmaj7"d5zB2A3zG3z|"Dadd9"^F5zA3zd5z|"A"e7z^c4z2A2|
+% bridge
+V: Vocal
+Z4|
+V: Ins
+"Bm7"B9z^F3zA2|"Gmaj7"G5zB3zd5z|"Dadd9"^f10e2z2d2-|"Asus4"d5zA4z6|
+% break
+V: Vocal
+Z5|
+V: Ins
+"Bm7"B,14z2|"Bm7"B,14z2|"Gmaj7"G,14z2|"Em7"E,14z2|"Bm7"B,14z2|
+% build
+V: Vocal
+Z4|
+V: Ins
+"Em7"B4A4^F4D4|"Gmaj7"E4G4B4d4|"Asus4"e4d4B4A4|"A"E4A4^c4e4|
+% chorus
+V: Vocal
+Z4|
+V: Ins
+"Dadd9"d9zA3zd2|"A"e5z^c3zA4z2|"Bm7"B6d2^f6z2|"Gmaj7"g5z^f3ze3z3|
+% verse
+V: Vocal
+Z3|
+V: Ins
+"Dadd9"d4A3z^F2zA3z2|"D/F#"d5ze2z2^f3z3|"Asus4"e7zA6z2|
+% break
+V: Vocal
+Z4|
+V: Ins
+"Bm7"B,8^C4D4-|"Gmaj7"D3zG8^F4|"Em7"E7zG6z2|"B7"^F6B8z2|
+% build
+V: Vocal
+Z4|
+V: Ins
+"E"E3^F2z^G4B5z|"B7"^d5zB2^F3zB3z|"C#m7"e5z^c3zB5z|"A"A5z^c3ze5z|
+% outro
+V: Vocal
+Z5|
+V: Ins
+"E"e7z^f4^g4-|"F#m7"^g2z2^f3z^c3ze3z|"A"a4z2^g3ze5z|"B7"^f5z^d3zB4z2|"E"e14z2|
