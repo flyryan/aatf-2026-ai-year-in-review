@@ -6,7 +6,7 @@ import sharp from 'sharp'
 
 const mockups=['switchyard','fleet','globe','jalapeno','signals','departure','platform','signal','hours','lab','gap','line','silicon']
 const retired=['stitch','sewing']
-const sets=['concourse','river','workroom','floor','bench']
+const sets=['concourse','river','workroom','floor','bench','listening']
 const parts=['canopy','engine','coach','watch','cylinders','machine','chip','panel','sensor']
 const masters=[]
 for(const path of ['art/june','public/june'])await mkdir(path,{recursive:true})
@@ -24,8 +24,10 @@ for(const slug of [...mockups,...sets,...parts,...retired]){
   }
   const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
   if(parts.includes(slug)&&!alpha)throw Error('Expected transparent background for '+slug)
-  const pipeline=sharp(bytes).resize({width:spec.width,withoutEnlargement:true})
-  await pipeline.webp({quality:parts.includes(slug)?93:90,alphaQuality:100,effort:5})
+  // Match the calibrated coordinate system of the May workstation.
+  const pipeline=slug==='listening'?sharp(bytes).resize(spec.width,2600,{fit:'fill'}):
+    sharp(bytes).resize({width:spec.width,withoutEnlargement:true})
+  await pipeline.webp({quality:slug==='listening'?94:parts.includes(slug)?93:90,alphaQuality:100,effort:5})
     .toFile('public/june/'+slug+'.webp')
 }
 const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))

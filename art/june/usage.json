@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.0448705,
+  "totalUSD": 2.1205425,
   "masters": [
     {
       "name": "june-switchyard",
@@ -180,6 +180,16 @@
       "alpha": false,
       "sha256": "7c5962f421d6f6ec13b81d20d3aeae22a713f9ec6ae2a4aa3cd839ce541995e1",
       "costUSD": 0.076248
+    },
+    {
+      "name": "june-listening",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": false,
+      "sha256": "093a3afe3d2864a4e098e85f482a95fb0fa6733dd180153e0c70465692b3ac24",
+      "costUSD": 0.075672
     },
     {
       "name": "june-canopy",
