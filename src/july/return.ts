@@ -123,7 +123,7 @@ function boardFrame(w:number,h:number,t:number){
 }
 export const pivot=(w:number,h:number,t:number)=>at(boardFrame(w,h,t),...brass)
 
-export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,layer?:()=>C){
+export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,layer?:()=>C,window=true){
   const q=low?(t<76.9?75.65:79.36):t
   const sequence=moves(lastTurn())
   const elapsed=replayTime(sequence,Math.max(.001,q-158*beat))
@@ -167,6 +167,6 @@ export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,
       drawGlider(c,p)
     }
     c.restore()
-    carriageWindow(c,w,h,q,low,a.passenger,ease(77.57,79.24,q))
+    if(window)carriageWindow(c,w,h,q,low,a.passenger,ease(77.57,79.24,q))
   }
 }

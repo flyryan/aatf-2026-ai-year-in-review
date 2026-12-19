@@ -46,10 +46,10 @@ function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
   const dawn=t>70
   const phase=low?0:t
   const beat=low?0:kicks.reduce((v,x)=>v+pulse(t,x+.23,.21),0)
-  const look=low?0:dawn?ease(77.96,79.43,t):ease(19.71,21.76,t)
+  const look=low?0:dawn?ease(77.96,79.43,t)*(1-.86*windowed(t,81.4,83.53,85,86.87)):ease(19.71,21.76,t)
   const lean=low?0:dawn?ease(76.27,78.33,t):windowed(t,14.25,16,19.51,21.19)
-  const blink=low?0:Math.max(...[15.8,18.71,21.42,77.81].map(p=>windowed(t,p-.09,p-.013,p+.032,p+.146)))
-  const target=low?0:keys(phase,[[14,1],[15,-2],[15.6,3],[16.38,-2],[17.5,3],[18.25,-1],[19.24,4],[20.65,-1],[77,-2],[78,3],[79.4,-2]])
+  const blink=low?0:Math.max(...[15.8,18.71,21.42,77.81,81.18,84.44,87.23,89.83,92.21].map(p=>windowed(t,p-.09,p-.013,p+.032,p+.146)))
+  const target=low?0:keys(phase,[[14,1],[15,-2],[15.6,3],[16.38,-2],[17.5,3],[18.25,-1],[19.24,4],[20.65,-1],[77,-2],[78,3],[79.4,-2],[80,-2],[81.34,1],[83,-4],[85,-1],[85.9,3],[87.32,-4],[89.3,1],[90.86,3],[92,-1]])
   const nod=low?0:Math.sin(phase*3.12)*.008+.038*look-.023*lean-.016*beat
   const plate=source(image)
   c.save()
@@ -80,7 +80,7 @@ function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
   c.drawImage(plate,0,0,820,820);c.restore()
 }
 
-export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:HTMLImageElement,arrive:number){
+export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:HTMLImageElement,arrive:number,crop=1){
   if(arrive<=0)return
   const size=Math.min(w*(w/h<1.12?.796:.401),h*.716)
   const slide=low?0:1-arrive
@@ -90,7 +90,7 @@ export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:
   // Window frame and Skunky share the *same* carriage transform. The
   // window is in the foreground. Its wood doesn't move with the city.
   const rim=new Path2D()
-  const top=-y*820/size-60
+  const top=-(y+h*(1/crop-1))*820/size-60
   rim.moveTo(680,820);rim.lineTo(680,top+239)
   rim.quadraticCurveTo(680,top+107,576,top+69)
   rim.lineTo(180,top-54)
