@@ -41,10 +41,10 @@ function eyes(c:C,t:number,light:number,lift:number){
 
 // In units of the original 820-wide painting, relative to the paw. The
 // last angle stays on screen as Skunky raises his head to watch the vortex.
-export function witness(c:C,t:number,art:WitnessArt,light:number,r:Stance=profile){
-  const lift=travel(t,[[30,0],[33.1,.05],[34.6,.24],[35.52,.69],[36.81,1.05],[37.8,.97],[39.6,1.09],[41.01,.98],[43.8,.65],[45.02,.44],[46.2,.7]])
+export function witness(c:C,t:number,art:WitnessArt,light:number,r:Stance=profile,gaze?:number){
+  const lift=gaze===undefined?travel(t,[[30,0],[33.1,.05],[34.6,.24],[35.52,.69],[36.81,1.05],[37.8,.97],[39.6,1.09],[41.01,.98],[43.8,.65],[45.02,.44],[46.2,.7]]):ease(-.45,-.06,gaze)
   const wind=windowed(t,32.36,36.5,44.8,46.33)
-  const follow=travel(t,[[29,-.21],[33.58,-.26],[34.55,-.22],[35.7,-.012],[37.45,.10],[39.11,.062],[40.15,.13],[41.45,.069],[43.8,-.1],[45.71,-.18],[46.24,-.05]])
+  const follow=gaze??travel(t,[[29,-.21],[33.58,-.26],[34.55,-.22],[35.7,-.012],[37.45,.10],[39.11,.062],[40.15,.13],[41.45,.069],[43.8,-.1],[45.71,-.18],[46.24,-.05]])
   const breath=2.1*Math.sin(2.81*t)+.44*Math.sin(5.48*t)
   const {hips,foot,heel,orbit,root,bow,head,look}=r
   const side=ease(.055,.698,orbit)
