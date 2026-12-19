@@ -47,12 +47,13 @@ def production():
     for time,title,line,move,sound,src in book['opening']:
         doc.extend(['### '+time+' · '+title,'> '+line,move,'*'+sound+'*'+(' '+refs(src) if src else '')])
     doc.extend(['## Chapter plan','Times are targets for the uninterrupted path. Leave the final frame of each chapter available until the reader moves on in manual mode. Each quotation below is a possible chapter line. The full running order is in the timed script.'])
+    doc.append('**Next edit for ARC-AGI-3** · [Windmill route and chapter handoffs](windmill.md). Keep the marble where the last shot left it. Replace the March, July and August puzzle shots together.')
     for m,period in shots():
         doc.extend(['### '+period+' · '+m['name']+' · '+m['indexTitle'],
                     '> '+m['caption'],m['shot'],m['direction']+' '+refs(m['spot']),
                     '[Read the '+m['name']+' outline](2026-outline.md#'+m['slug']+')'])
     doc.extend(['## Final 28 seconds', *[f'**{time} · {headline}**  \n{body}' for time,headline,body in book['finale']],
-                '## What returns', *['**'+a+'**  \n'+c+' '+refs(b) for a,b,c in book['threads']],
+                '## What returns', *['**'+a+'**\n\n'+c+' '+refs(b) for a,b,c in book['threads']],
                 '## Animation tests', *['**'+a+'**  \n'+b for a,b in book['cast']],
                 '**Give each scene its own sound**', *book['soundChecks'],
                 '## Production order', *[f'{j}. **{a}**  \n   {b}' for j,(a,b) in enumerate(book['production'],1)],

@@ -494,7 +494,7 @@ Skunky fits the paper under the clock and marks eleven days. Keep the mark for N
 
 > On the same semi-private ARC-AGI-3 games, a software change raised GPT-6 Astra’s score from 62.7% to 98.6%.
 
-The board changes. Label both September runs, then add their respective costs of $26,098 and $17,332. [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
+Start with the first bell lit. Compare both runs on the semi-private set, including their costs of $26,098 and $17,332. The marble passes through the center again and reaches the second bell. The bridge opens. *Answer August’s bell with a higher note. Let the gears turn until the marble reaches the bridge.* [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
 
 **11:55–12:03** · 8 seconds
 

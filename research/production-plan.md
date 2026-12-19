@@ -79,6 +79,8 @@ Skunky rolls the pencil clear and lifts the corner of the sheet. The underlined 
 
 Times are targets for the uninterrupted path. Leave the final frame of each chapter available until the reader moves on in manual mode. Each quotation below is a possible chapter line. The full running order is in the timed script.
 
+**Next edit for ARC-AGI-3** · [Windmill route and chapter handoffs](windmill.md). Keep the marble where the last shot left it. Replace the March, July and August puzzle shots together.
+
 ### 00:52–01:32 · January · GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials
 
 > GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
@@ -105,7 +107,7 @@ Cut from the compiler’s three printouts to one pull request. Pull back to show
 
 Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. The windmill in the photo becomes the destination in a game about a movable bridge.
 
-Keep the game independent of the benchmark. Show the recorded move in the film and offer an untimed turn afterward. Save that move for July. [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch)
+In the next edit, stop on the first wheel. The bells and sails stay still. Hold that position through April’s opening and pick it up again in July. Let readers try the game on their own time. [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch)
 
 [Read the March outline](2026-outline.md#march)
 
@@ -145,7 +147,7 @@ After the factory, bring the station melody back as the desk lamp comes on. Foll
 
 Skunky rides the Fable train into a city where the World Cup final and a mathematical discovery happen at the same time. The view out of his window returns after March’s puzzle.
 
-Keep the camera moving from the station to the field. Let the breach and the call for safeguards interrupt the melody. Return to the same pulse as Sol improves the code it runs on. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
+Keep the camera moving from the station to the field. Let the breach and the call for safeguards interrupt the melody. Pick up the same pulse as Sol’s score rises. In the next edit, take the marble from March’s first wheel to the junction and then to the upper track. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
 [Read the July outline](2026-outline.md#july)
 
@@ -155,7 +157,7 @@ Keep the camera moving from the station to the field. Let the breach and the cal
 
 Over the viaduct, Skunky watches ten research results form a constellation. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.
 
-Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Let the last chord open out as the London skyline comes into focus. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
+Carry one motion across each change of scale. Hold the pulse under the employment and security reports. In the next edit, follow the 183-level count into one board and ring the first bell. Let the last chord open out as the London skyline comes into focus. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 
 [Read the August outline](2026-outline.md#august)
 
@@ -212,28 +214,36 @@ Return to the desk. Skunky slips his notes into the 2026 folder, opens a fresh n
 
 ## What returns
 
-**Software that remembers**  
-Let a reader make a move in March and see the board again in July. Use the same scale only within a given pair of tests. Keep public, semi-private and competition results separate. [Mar 5 · OpenAI](https://openai.com/index/introducing-gpt-5-4/) · [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch) · [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) · [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents) · [Sep 3 · ARC Prize](https://arcprize.org/blog/astra) · [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+**The marble’s route to the windmill**
 
-**How many people can check a proof?**  
+For the next edit, keep one windmill game across ARC-AGI-3 stories. March ends on the first wheel. July reaches the junction. The bells ring in August and September. Save the crossing for the return to Skunky’s desk. Each score belongs to its own test. [Mar 5 · OpenAI](https://openai.com/index/introducing-gpt-5-4/) · [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch) · [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/) · [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents) · [Sep 3 · ARC Prize](https://arcprize.org/blog/astra) · [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+**How many people can check a proof?**
+
 Early in the year, a short argument moves between a forum and a proof checker. By November one of the big jobs is turning a verified library into mathematics someone can teach. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421) · [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest) · [May 1 · arXiv](https://arxiv.org/abs/2605.00301) · [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) · [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
 
-**A skill leaves the lab**  
+**A skill leaves the lab**
+
 Return to a visible task. Lose a match, win a return, try the same task on a new machine. Show who demonstrated the movements. Insurers can measure claims per mile once cars are on the road. [Jan 5 · Boston Dynamics](https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/) · [Feb 6 · Waymo](https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/) · [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics) · [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players) · [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots) · [Jul 30 · Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) · [Nov 9 · NVIDIA](https://research.nvidia.com/labs/gear/gr00t-2/) · [Dec 10 · Swiss Re](https://www.swissre.com/reinsurance/insights/waymo-safety.html)
 
-**A model someone can afford to run**  
+**A model someone can afford to run**
+
 Distinguish a hosted model from downloadable weights, an announced release from a file people can obtain, and a lower token price from the cost of finishing a job. [Jan 27 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k2-5) · [Mar 19 · Cursor](https://cursor.com/blog/composer-2) · [Apr 20 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k2-6) · [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Aug 12 · Hugging Face](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) · [Sep 22 · OpenAI](https://openai.com/index/introducing-gpt-6-sol-and-luna/) · [Oct 15 · Hugging Face](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) · [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
-**From a prompt to an edit**  
+**From a prompt to an edit**
+
 Write an original four-bar phrase for the review. Bring it back at a new tempo in July, then change just one instrument in December. Label this as a production illustration. Do the same with the windmill and the sound of rain. [Jan 29 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/) · [Feb 18 · Google](https://blog.google/innovation-and-ai/products/gemini-app/lyria-3/) · [Apr 20 · Deezer](https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/) · [Jul 29 · Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/) · [Sep 9 · Suno](https://suno.com/blog/introducing-v6) · [Oct 27 · Google DeepMind](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) · [Dec 8 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) · [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)
 
-**What reached a patient or a worker?**  
+**What reached a patient or a worker?**
+
 Keep screening trials, simulations, payroll records and estimates in their own units. Leave room for the people whose work or access to a service was affected. [Jan 30 · PubMed](https://pubmed.ncbi.nlm.nih.gov/41620232/) · [Feb 23 · Nature](https://www.nature.com/articles/s41591-026-04297-7) · [Mar 18 · crosssense.com](https://www.crosssense.com/blog/crosssense-wins-the-longitude-prize-on-dementia/) · [May 4 · Lighthouse Reports](https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/) · [Jun 30 · Ramp](https://ramp.com/data/ai-jobs-impact/paper) · [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/) · [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) · [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/) · [Dec 15 · Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report)
 
-**Who could turn it off?**  
+**Who could turn it off?**
+
 One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
 
-**Where the power came from**  
+**Where the power came from**
+
 Follow the machine from January’s announcement to production, rented capacity and shipments. Give the water and land stories their own dates and locations. [Jan 5 · NVIDIA](https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer) · [Jan 9 · Meta](https://about.fb.com/news/2026/01/meta-nuclear-energy-projects-power-american-ai-leadership/) · [May 15 · The Guardian](https://www.theguardian.com/technology/2026/may/15/developer-withdraws-plans-for-perth-datacentre-after-fierce-community-opposition) · [May 31 · NVIDIA](https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory) · [Jun 24 · OpenAI](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/) · [Aug 25 · OpenAI](https://openai.com/index/jalapeno-first-results/) · [Sep 21 · California](https://www.gov.ca.gov/2026/09/21/governor-newsom-signs-most-comprehensive-data-center-laws-in-the-nation-providing-communities-more-control-on-water-electricity-and-land-use/) · [Sep 26 · The Guardian](https://www.theguardian.com/world/2026/sep/26/ai-datacentre-hyperscale-india-andhra-pradesh-village-google-confiscated-land) · [Oct 27 · NVIDIA](https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure) · [Nov 17 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/)
 
 ## Animation tests

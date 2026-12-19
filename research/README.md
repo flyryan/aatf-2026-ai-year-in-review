@@ -7,7 +7,7 @@ Open [the editorial outline](../AATF-2026-Editorial-Outline.html) in a browser. 
 1. Add evidence to `catalog/`. Give a new entry a unique `key` and assign it to a topic in `topics.json`. Several older files derive IDs from row position, so append to those files to keep existing references stable. `merged.json` groups duplicate records. `revisions.json` holds corrections and edited copy.
 2. In `outline/01.json` through `outline/12.json`, use `feature` to choose the story that opens the reading edition. Its headline and paragraph travel together. `film.order` controls playback separately. The `also` list supplies extra reading for that month.
 3. Keep the opening, closing and Skunky directions in `treatment.json`. Aim for about 15 minutes, including the 52-second opening and 28-second close. Let a headline stay readable and finish a camera move even if the film runs longer. Keep new scenes in event order. The clock uses `../src/fermat.js` in both versions. Its two captions occupy one shot, with a line break where the second run stops.
-4. Update the comparisons in `evidence.json`. The reports in `checks/` document the research behind the choices.
+4. Update the comparisons in `evidence.json`. The reports in `checks/` document the research behind the choices. For every ARC-AGI-3 appearance, follow the [windmill plan](windmill.md). It covers the next edit of the earlier chapters as well.
 5. From the project root, run `npm run outline` to rebuild the HTML, Markdown, JSON and CSV editions. Run `npm test` to check the timing, story selection, clock and archive dates. The browser checks in `tests/reader.py` and `tests/timing.py` exercise the offline file in Chrome and WebKit.
 
 ## Closing December
