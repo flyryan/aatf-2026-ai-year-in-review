@@ -1,7 +1,7 @@
-import {type C,type Point,ease,oval,paint,type,mix,tint,spot,TAU} from '../overture/paint.ts'
+import {type C,type Point,ease,oval,paint,type,tint,spot,TAU} from '../overture/paint.ts'
 import {rand, sat} from '../stage/math.ts'
 import {beat,cues,gameCount} from './timing.ts'
-import {type Shot,alpha,amber,at,box,cream,dark,edge,filament,flare,lens,mint,plane,plate,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,at,box,cream,edge,filament,flare,lens,mint,plane,plate,view,zoom} from './stage.ts'
 
 // Same mounted glass before, during and after the shutdown.
 const project=plane([671,202],[865,118],[879,448],[678,444])

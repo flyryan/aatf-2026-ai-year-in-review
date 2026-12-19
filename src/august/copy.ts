@@ -47,7 +47,7 @@ export const news:Story[]=[
    description:'Surgeons follow a live feed that also marks blood vessels.'},
   {at:august.patient,day:'Rhys Hibbert after surgery',
    lines:['“I could see','everything in','the room clearly.”'],
-   description:'The patient describes waking after the operation. London comes into focus through the train window.'}
+   description:'The patient describes waking after the operation. Skunky watches a paper plane fly over London as the city comes into focus.'}
 ]
 export const narration:[number,string][]=news.map(({at,day,lines,description})=>[
   august.start+at,[day.replace('  ·  ','. ')+'.',sentence(lines),description].join(' ')

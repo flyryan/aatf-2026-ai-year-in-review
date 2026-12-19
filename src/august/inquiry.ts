@@ -1,6 +1,6 @@
-import {type C,type Point,ease,mix,oval,pulse,spot,TAU,tint,type} from '../overture/paint.ts'
-import {rand,fract,sat} from '../stage/math.ts'
-import {type Shot,alpha,at,cream,edge,filament,lens,plane,plate,portrait,view,zoom} from './stage.ts'
+import {type C,type Point,ease,mix,oval,spot,tint,type} from '../overture/paint.ts'
+import {rand,sat} from '../stage/math.ts'
+import {type Shot,alpha,at,cream,filament,lens,plane,plate,portrait,view,zoom} from './stage.ts'
 import {cues} from './timing.ts'
 
 // One point per agent in the approximate count. These are the participants

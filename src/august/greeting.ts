@@ -11,7 +11,7 @@ const scarf=new Path2D('M253 213L271 205L291 181H373V280L290 268L253 229Z')
 const arm=new Path2D('M64 283Q85 260 104 263L135 296Q163 274 179 260Q231 216 237 288Q237 318 200 327L144 357L133 369H88Z')
 const paw=new Path2D('M21 193H111L103 261Q88 286 62 279L30 270Z')
 
-function eye(c:C,lid:number,look:number){
+export function profileEye(c:C,lid:number,look:number){
   const mask='M133 140L137 121L143 109Q154 102 161 125L162 143L138 149Z'
   paint(c,mask,tint(c,146,108,150,145,'#e9d8b6','#faefd9','#f9ebcc'))
   const top=112+lid*29.6
@@ -59,7 +59,7 @@ export function greet(c:C,im:HTMLImageElement,t:number,low:boolean,angle:number,
   c.save()
   c.translate(203,218+1.4*Math.sin(3.76*q));c.rotate(nod+angle);c.translate(-203,-218)
   draw(head)
-  eye(c,lid,glance)
+  profileEye(c,lid,glance)
   c.restore()
 
   c.save()

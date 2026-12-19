@@ -1,4 +1,4 @@
-import {type C,type Point,TAU,type,oval,spot,ease,mix,paint,pulse,tint} from '../overture/paint.ts'
+import {type C,type Point,type,oval,spot,ease,mix,paint,pulse,tint} from '../overture/paint.ts'
 import {cues,watch} from './timing.ts'
 import {type Shot,alpha,amber,at,box,cream,edge,flare,lens,mint,plate,view,zoom} from './stage.ts'
 

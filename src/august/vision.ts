@@ -1,10 +1,10 @@
-import {type C,type Point,TAU,type,mix,ease,oval,spot,tint,paint,pulse,sheet} from '../overture/paint.ts'
+import {type C,TAU,type,ease,oval,spot,tint,paint,pulse,sheet} from '../overture/paint.ts'
 import {Glider,drawGlider} from '../january/glider.ts'
-import {carriageWindow} from '../july/passenger.ts'
+import {lookout} from './lookout.ts'
 import {reveal} from '../july/frame.ts'
 import {rand} from '../stage/math.ts'
 import {cues} from './timing.ts'
-import {type Shot,alpha,at,cream,edge,flare,lens,plate,portrait,view,zoom} from './stage.ts'
+import {type Shot,alpha,at,cream,edge,flare,lens,plate,view,zoom} from './stage.ts'
 
 function camera(w:number,h:number,t:number){
   const push=ease(83.18,88.91,t),focus=ease(cues.focus-.78,90.35,t)
@@ -100,7 +100,7 @@ function feed(c:C,t:number,low:boolean){
 }
 
 let street:C|undefined,glider:Glider|undefined
-function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement){
+function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,passenger:HTMLImageElement,low:boolean){
   const look=ease(88.87,92.5,t)
   const f=zoom(view(w,h,631,215,792,458,.68,.539,.596),611,206,1.43-.32*look,-w*look*.04)
   c.save();lens(c,f)
@@ -119,8 +119,12 @@ function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement){
   glider??=new Glider(0,[[89.52,1023,113,641],[90.49,835,151,624],[91.16,684,115,821],
     [91.96,544,185,1365],[92.81,395,126,1806]],97)
   const pose=glider.pose(t)
-  if(pose)drawGlider(c,pose)
+  if(pose){
+    c.translate(0,-24*ease(1.8,2.8,w/h))
+    drawGlider(c,pose)
+  }
   c.restore()
+  lookout(c,w,h,t,passenger,low)
 }
 
 export const sight:Shot=(c,w,h,t,a,low)=>{
@@ -136,10 +140,10 @@ export const sight:Shot=(c,w,h,t,a,low)=>{
     c.restore();c.restore()
   }
   if(!iris)return
-  if(iris===1)vista(c,w,h,t,a.thames)
+  if(iris===1)vista(c,w,h,t,a.thames,a.lookout,low)
   else{
     if(street?.canvas.width!==w||street.canvas.height!==h)street=sheet(w,h)
-    vista(street,w,h,t,a.thames)
+    vista(street,w,h,t,a.thames,a.lookout,low)
     const [x,y]=at(f,762,263)
     reveal(c,street,x,y,iris**1.42,.34)
     alpha(c,.57*Math.sin(iris*Math.PI)**2,()=>{
@@ -147,9 +151,4 @@ export const sight:Shot=(c,w,h,t,a,low)=>{
       spot(c,x,y,.79*w,.851*h,'#fff3d7ec','#fedcb249','#f6cf8800')
     })
   }
-  // The original paper glider and passenger finish the trip.
-  const s=portrait(w,h)?.808:1
-  c.save();c.translate(w*(1-s),h*(1-s));c.scale(s,s)
-  carriageWindow(c,w,h,77.98+t-89.58,low,a.passenger,ease(89.97,91.82,t),s)
-  c.restore()
 }

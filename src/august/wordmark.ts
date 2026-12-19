@@ -1,7 +1,6 @@
-import {type C,type Point,TAU,type,ease,oval,paint,tint,spot,mix,pulse} from '../overture/paint.ts'
-import {sat} from '../stage/math.ts'
+import {type C,TAU,type,ease,oval,tint,spot} from '../overture/paint.ts'
 import {cues} from './timing.ts'
-import {type Shot,alpha,amber,at,box,cream,cubic,edge,filament,flare,lens,plane,plate,portrait,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,box,cream,cubic,edge,flare,lens,plane,plate,view,zoom} from './stage.ts'
 
 const page=plane([727,158],[945,225],[759,486],[512,379])
 const rows=['At dawn,','the train','crossed','the river.']

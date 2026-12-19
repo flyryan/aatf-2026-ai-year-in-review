@@ -1,10 +1,11 @@
-import {type C,type Point,oval,mix,ease,spot,type,pulse,windowed,TAU,tint} from '../overture/paint.ts'
+import {type C,oval,ease,spot,type,pulse,windowed,TAU} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {Glider,drawGlider} from '../january/glider.ts'
 import {rand} from '../stage/math.ts'
 import {carriageWindow} from '../july/passenger.ts'
+import {watchFlight} from './traveller.ts'
 import {cues} from './timing.ts'
-import {type Shot,alpha,amber,at,box,cream,cubic,filament,flare,lens,plate,portrait,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,at,box,cream,cubic,flare,lens,plate,portrait,view,zoom} from './stage.ts'
 
 function camera(w:number,h:number,t:number){
   const rise=ease(5.04,7.7,t),dive=ease(10.92,12.88,t)
@@ -105,11 +106,9 @@ export function mist(c:C,w:number,h:number,t:number){
   c.restore()
 }
 export function rider(c:C,w:number,h:number,t:number,a:HTMLImageElement,low:boolean){
-  const f=1-ease(10.56,11.96,t)
-  if(!f)return
   c.save()
   const s=portrait(w,h)?1-.26*ease(.02,2.52,t):1
   c.translate(w*(1-s),h*(1-s));c.scale(s,s)
-  carriageWindow(c,w,h,80+t,low,a,f,s)
+  carriageWindow(c,w,h,80+t,low,a,1,s,watchFlight(t,low))
   c.restore()
 }

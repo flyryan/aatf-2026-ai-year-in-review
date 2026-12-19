@@ -1,10 +1,10 @@
-import {type C,type Point,TAU,type,ease,oval,paint,tint,spot,mix,pulse} from '../overture/paint.ts'
+import {type C,TAU,ease,oval,spot,mix,pulse} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {Glider,drawGlider} from '../january/glider.ts'
 import {sat} from '../stage/math.ts'
 import waveform from '../../art/august/waveform.json' with {type:'json'}
 import {cues} from './timing.ts'
-import {type Shot,alpha,amber,at,box,cream,edge,flare,lens,plane,plate,portrait,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,at,cream,edge,flare,lens,plane,plate,view,zoom} from './stage.ts'
 
 function filmCam(w:number,h:number,t:number){
   const entry=ease(24.78,27.44,t),exit=ease(30.58,32.87,t)

@@ -1,7 +1,7 @@
-import {type C,type Point,ease,mix,oval,tint,paint,spot,pulse,TAU} from '../overture/paint.ts'
+import {type C,type Point,ease,oval,tint,paint,spot,pulse} from '../overture/paint.ts'
 import {railway} from './causeway.ts'
 import {cues} from './timing.ts'
-import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,plate,portrait,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,plate,view,zoom} from './stage.ts'
 
 function viaduct(w:number,h:number,t:number){
   const rise=ease(-.35,5.97,t),up=ease(4.41,7.32,t)

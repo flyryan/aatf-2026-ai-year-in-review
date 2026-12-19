@@ -42,7 +42,8 @@ function eye(c:C,near:boolean,lid:number,dy:number,dx:number,shine:number){
   c.restore()
 }
 
-function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
+export type PassengerPose={nod:number,blink:number,dx:number,dy:number,shine:number,reach:number,rise:number}
+function passengerPose(t:number,low:boolean):PassengerPose{
   const dawn=t>70
   const phase=low?0:t
   const beat=low?0:kicks.reduce((v,x)=>v+pulse(t,x+.23,.21),0)
@@ -51,6 +52,11 @@ function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
   const blink=low?0:Math.max(...[15.8,18.71,21.42,77.81,81.18,84.44,87.23,89.83,92.21].map(p=>windowed(t,p-.09,p-.013,p+.032,p+.146)))
   const target=low?0:keys(phase,[[14,1],[15,-2],[15.6,3],[16.38,-2],[17.5,3],[18.25,-1],[19.24,4],[20.65,-1],[77,-2],[78,3],[79.4,-2],[80,-2],[81.34,1],[83,-4],[85,-1],[85.9,3],[87.32,-4],[89.3,1],[90.86,3],[92,-1]])
   const nod=low?0:Math.sin(phase*3.12)*.008+.038*look-.023*lean-.016*beat
+  return {nod,blink,dx:target,dy:1.72*beat+3*lean-look*11,shine:.5+beat*.35,
+    reach:4*lean,rise:1.81*look-2.12*beat-Math.sin(phase*3.52)*1.3}
+}
+
+function rider(c:C,image:HTMLImageElement,t:number,low:boolean,pose:PassengerPose){
   const plate=source(image)
   c.save()
   c.clip(knot)
@@ -63,14 +69,13 @@ function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
   paint(c,'M343 421L545 367L575 414L590 439L547 451Q490 502 378 512Z','#2b2426')
   paint(c,'M367 464L528 412L482 464Q432 495 376 504Z','#f2e2d0')
   c.save()
-  c.translate(469-4*lean,463+2.12*beat-1.81*look+Math.sin(phase*3.52)*1.3)
-  c.rotate(nod);c.translate(-469,-463)
+  c.translate(469-pose.reach,463-pose.rise)
+  c.rotate(pose.nod);c.translate(-469,-463)
   c.save();c.clip(face)
   c.drawImage(plate,0,0,820,820)
   c.restore()
-  const dy=1.72*beat+3*lean-look*11
-  eye(c,true,blink,dy,target,.5+beat*.35)
-  eye(c,false,blink,dy,target,.5+beat*.35)
+  eye(c,true,pose.blink,pose.dy,pose.dx,pose.shine)
+  eye(c,false,pose.blink,pose.dy,pose.dx,pose.shine)
   c.restore()
   c.save()
   c.clip(chest);c.drawImage(plate,0,0,820,820)
@@ -80,7 +85,7 @@ function rider(c:C,image:HTMLImageElement,t:number,low:boolean){
   c.drawImage(plate,0,0,820,820);c.restore()
 }
 
-export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:HTMLImageElement,arrive:number,crop=1){
+export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:HTMLImageElement,arrive:number,crop=1,pose?:PassengerPose){
   if(arrive<=0)return
   const size=Math.min(w*(w/h<1.12?.796:.401),h*.716)
   const slide=low?0:1-arrive
@@ -109,7 +114,7 @@ export function carriageWindow(c:C,w:number,h:number,t:number,low:boolean,image:
   c.fillStyle=tint(c,-236,0,0,0,'#3b1c128f','#371a1100')
   c.fillRect(-328,679,328,143)
   c.restore()
-  rider(c,image,t,low)
+  rider(c,image,t,low,pose??passengerPose(t,low))
   c.save();c.globalCompositeOperation='screen'
   spot(c,223,433,224,203,t>70?'#ffd88230':'#ffdc871a','#ffd77700')
   c.restore()

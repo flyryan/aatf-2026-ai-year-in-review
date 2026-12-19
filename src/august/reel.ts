@@ -75,6 +75,9 @@ export class August{
       alpha(c,ease(.11,1.56,t),()=>c.drawImage(layer.canvas,0,0))
       mist(c,w,h,t)
     }else shots[next<0?shots.length-1:next-1](c,w,h,t,a,low)
+    // Hold the passenger and the sill together as the storm fills the
+    // window. The same circular reveal takes both into the station.
+    if(next===2)rider(c,w,h,t,a.passenger,low)
     if(next===-1||low||t<=cuts[next]-ranges[next])return
     const layer=this.layer(w,h)
     shots[next](layer,w,h,t,a,false)
@@ -113,7 +116,7 @@ export class August{
     c.save()
     const moment=low?stills[marks.slice(0,-1).findLastIndex(v=>t>=v)]:t
     this.paint(c,w,h,moment,low)
-    if(moment<11.96)rider(c,w,h,moment,this.a.passenger,low)
+    if(moment<cuts[1]+(low?0:ranges[1]))rider(c,w,h,moment,this.a.passenger,low)
     falloff(c,w,h)
     if(this.fromJuly&&!low&&t<.52)alpha(c,1-ease(0,.49,t),()=>julyCaption(c,w,h,july.end,false))
     caption(c,w,h,t,low)

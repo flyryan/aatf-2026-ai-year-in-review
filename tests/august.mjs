@@ -10,6 +10,7 @@ import {lengths,stepLength,stride} from '../src/august/stride.ts'
 import {agents,joined} from '../src/august/inquiry.ts'
 import {names} from '../src/august/art.ts'
 import {hand,response} from '../src/august/gesture.ts'
+import {watchFlight} from '../src/august/traveller.ts'
 import {signs,signTime,words} from '../src/august/timing.ts'
 import {rail,sails} from '../src/august/causeway.ts'
 import {leafAt} from '../src/august/almanac.ts'
@@ -129,6 +130,27 @@ test('Robot joints stay connected and the planted toe moves exactly with the tra
       }
       prev=p
     }
+  }
+})
+
+test('Skunky carries July’s pose over the cut and tracks the arch, the plane and the storm',()=>{
+  const first=watchFlight(0)
+  close(first.nod,.015+.008*Math.sin(80*3.12))
+  close(first.rise,1.81-1.3*Math.sin(80*3.52))
+  close(first.reach,4)
+  close(first.dx,-2)
+  close(first.dy,-8)
+  assert.ok(watchFlight(.65).dy>5&&watchFlight(3.1).dy< -12)
+  assert.ok(watchFlight(6.52).dx>0&&watchFlight(8.83).dx< -8)
+  assert.ok(watchFlight(9.93).dy>0)
+  let previous=first
+  for(let i=1;i<=780;i++){
+    const pose=watchFlight(i/60)
+    assert.ok(Math.abs(pose.nod-previous.nod)<.008)
+    assert.ok(Math.abs(pose.rise-previous.rise)<.45)
+    assert.ok(Math.abs(pose.reach-previous.reach)<.35)
+    assert.equal(watchFlight(i/60,true).blink,0)
+    previous=pose
   }
 })
 

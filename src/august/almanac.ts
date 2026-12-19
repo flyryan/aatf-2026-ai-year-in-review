@@ -2,7 +2,7 @@ import {type C,type Point,TAU,type,paint,oval,tint,pulse,ease,mix,spot} from '..
 import ink from '../../art/august/ink.json' with {type:'json'}
 import {rand,sat} from '../stage/math.ts'
 import {cues,leaves,spokenBound} from './timing.ts'
-import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,mint,plane,plate,portrait,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,mint,plane,plate,view,zoom} from './stage.ts'
 
 const sockets:Point[]=[[715.4,210.7],[740.4,204.6],[766.1,197.3],[793.7,188.9]]
 const stock=plane([675,239.6],[846,197.1],[845.5,456],[651,437])
@@ -158,7 +158,7 @@ export function pin(w:number,h:number,t:number){
   return at(dialCam(w,h,t),673.4+x,247+y)
 }
 
-export const meridian:Shot=(c,w,h,t,a,low)=>{
+export const meridian:Shot=(c,w,h,t,a)=>{
   const f=dialCam(w,h,t)
   c.save();lens(c,f);plate(c,f,a.ring)
   c.translate(673.4,247)

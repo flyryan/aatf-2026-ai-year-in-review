@@ -1,13 +1,13 @@
-import {type C,type Point,paint,oval,mix,ease,spot,tint,TAU,type,pulse,windowed} from '../overture/paint.ts'
+import {type C,type Point,oval,mix,ease,spot,tint,type,pulse,windowed} from '../overture/paint.ts'
 import {rand,mod} from '../stage/math.ts'
 import {source} from '../overture/plates.ts'
 import {cues,feet,clockText,raceTimes} from './timing.ts'
 import {drawRunner} from './runner.ts'
 import {stepLength,stride} from './stride.ts'
-import {type Shot,alpha,amber,box,cream,dark,edge,filament,flare,portrait,view,zoom} from './stage.ts'
+import {type Shot,alpha,cream,dark,edge,flare,portrait} from './stage.ts'
 
 const goal=feet(cues.finish)
-function tracking(w:number,h:number,t:number,low=false){
+function tracking(w:number,h:number,t:number){
   const narrow=portrait(w,h)
   const k=narrow?Math.min(w/480,h/638):Math.min(w/712,h/425)
   const floor=h*(narrow?.827:.866)
@@ -71,7 +71,7 @@ export function visor(w:number,h:number,t:number):Point{
   return [x+k*54,floor-k*(stride(t,0).high+118)]
 }
 export const race:Shot=(c,w,h,t,a,low)=>{
-  const {x,k,floor}=tracking(w,h,t,low)
+  const {x,k,floor}=tracking(w,h,t)
   c.save()
   crowd(c,w,h,t,k,floor,a.track)
   c.save();c.translate(x,floor);c.scale(k,k)
