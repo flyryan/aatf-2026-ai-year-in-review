@@ -1,6 +1,6 @@
 import {C, Paints, assets, ease, stops} from './paint.ts'
 import {loadCels,scene,lettering,streaming} from './stream.ts'
-import {Paper} from './paper.ts'
+import {Paper,type NotebookTurn} from './paper.ts'
 import {Studio} from './studio.ts'
 import {Vortex} from './vortex.ts'
 import {captions} from './captions.ts'
@@ -21,9 +21,9 @@ export class Film {
   private bg=document.createElement('canvas')
   private c:C
   private shade:CanvasGradient|undefined
-  constructor(private frame:HTMLCanvasElement,private art:Paints){
+  constructor(private frame:HTMLCanvasElement,private art:Paints,notebook?:NotebookTurn){
     this.c=frame.getContext('2d',{alpha:false})!
-    this.page=new Paper(art)
+    this.page=new Paper(art,notebook)
     this.room=new Studio(art,this.page)
     if(streaming){
       const desk=[art.desk,art.stock,art.crest]
@@ -60,7 +60,8 @@ export class Film {
     const {width:w,height:h}=this.frame,c=this.c
     const reveal=reduced?36:35.43
     const city=t>=21.2 && t<reveal
-    const room=t<0 || (t>=6.78 && t<12.13) || (t>=15.62 && t<21.87) || (t>=reveal && t<44.97)
+    const cut=this.page.notebook?.cut??12.13
+    const room=t<0 || (t>=6.78 && t<cut) || (t>=15.62 && t<21.87) || (t>=reveal && t<44.97)
     const reflect=!reduced && t>=reveal && t<39.47
     c.save()
     if(city||reflect)this.city!.draw(t,reduced)
@@ -77,7 +78,7 @@ export class Film {
       c.globalAlpha=1
     }
     c.fillStyle=this.shade!;c.fillRect(0,0,w,h)
-    if(room||city)captions(c,w,h,t,reduced,tab)
+    if(room||city)captions(c,w,h,t,reduced,tab,cut)
     c.restore()
   }
   dispose(){this.city?.dispose()}

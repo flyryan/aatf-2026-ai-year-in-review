@@ -32,13 +32,13 @@ function lines(c:C,a:string[],x:number,y:number,size:number,step:number,w:number
   a.forEach((line,i)=>type(c,line,x,y+i*step,size,color,font,center?'center':'left',w))
 }
 
-export function captions(c:C,w:number,h:number,t:number,reduced:boolean,tab?:[number,number]){
+export function captions(c:C,w:number,h:number,t:number,reduced:boolean,tab?:[number,number],cut=12.13){
   if(t<6.78)return
   c.save()
   const r=w/h,phone=r<1.12,ref=Math.min(w,h*2),l=w*.059,sw=phone?w*.88:w*.368
   const center=phone?w*.5:l
   if(t<12.16){
-    c.globalAlpha*=windowed(t,6.78,7.04,11.88,12.13)
+    c.globalAlpha*=windowed(t,6.78,7.04,cut-.25,cut)
     veil(c,w,h,phone,1,phone?h*.408:w*.468)
     const headline=['Boris Cherny ran five','Claude Code agents','in parallel']
     if(phone){

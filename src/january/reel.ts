@@ -1,4 +1,5 @@
 import {C,Paints,stops} from '../overture/paint.ts'
+import {notebook} from '../previously/timeline.ts'
 import {Film,loadArt} from '../overture/film.ts'
 import {loadCels,scene,streaming} from '../overture/stream.ts'
 import {Paper} from '../overture/paper.ts'
@@ -28,7 +29,7 @@ export class January {
     return new January(canvas,paints,extra)
   }
   constructor(private canvas:HTMLCanvasElement,private art:Paints,private images:Plates){
-    this.opening=new Film(canvas,art)
+    this.opening=new Film(canvas,art,notebook)
     this.c=canvas.getContext('2d',{alpha:false})!
     this.proof=new Proof(new Paper(art),art)
     if(streaming){

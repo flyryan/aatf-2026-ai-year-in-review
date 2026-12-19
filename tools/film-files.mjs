@@ -1,0 +1,46 @@
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {createHash} from 'node:crypto'
+import {asset} from '../worker/paths.mjs'
+
+// Start from the page, never from a recursive directory upload. A stray
+// .env, private storyboard or unapproved chapter cannot enter the release.
+export function filmFiles(root='working/overture/site'){
+  const files=new Map(),paths=new Map()
+  function add(name,contents){
+    if(paths.has(name))return paths.get(name)
+    if(!/^(?:[a-z]+\/)?[\w-]+\.[a-z0-9]+$/.test(name))throw Error('Invalid film path '+name)
+    let bytes=contents??readFileSync(join(root,name))
+    if(name.endsWith('.css')){
+      bytes=Buffer.from(bytes.toString().replace(/url\(\.\.\/(fonts\/[\w.-]+)\)/g,(_,font)=>'url('+add(font)+')'))
+      if(bytes.includes('../'))throw Error('Unresolved stylesheet URL')
+    }
+    const hash=createHash('sha256').update(bytes).digest('hex')
+    const path='/film/'+hash+'/'+name
+    if(!asset(path)||!bytes.length)throw Error('Unsupported film file '+name)
+    files.set(path,bytes)
+    paths.set(name,path)
+    return path
+  }
+
+  let page=readFileSync(join(root,'index.html'),'utf8')
+  const original=page.match(/<meta name="film-cels" content='([^']+)'>/)?.[1]
+  const cels=JSON.parse(original)
+  for(const [name,entry] of Object.entries(cels)){
+    const path=add(name)
+    if(!asset(path).hash.startsWith(entry[0])||files.get(path).length!==entry[1])throw Error('Stale artwork '+name)
+    entry.push(path)
+  }
+  // The logo also appears on the canvas, independent of the cover's <img>.
+  const crest=add('brand/aatf.webp')
+  cels['brand/aatf.webp']=[asset(crest).hash.slice(0,16),files.get(crest).length,crest]
+  const cover=add('cover.jpg'),licenses=add('licenses.txt'),robots=add('robots.txt')
+  page=page.replace(original,JSON.stringify(cels))
+    .replace(/\b(src|href|srcset|content)="\.\/([^"]+)"/g,(_,key,name)=>key+'="'+add(name)+'"')
+    .replace('https://2026.aatf.ai/cover.jpg','https://2026.aatf.ai'+cover)
+  if(!page.includes('name="film-audio" content="/film/')||!page.includes('name="film-rewind"')||
+     !page.includes('noindex,nofollow')||!page.includes('aria-label="Play from August"')||
+     /\b(?:src|href|srcset|content)="\.\//.test(page))throw Error('Incomplete hosted film')
+  const entry=add('index.html',Buffer.from(page))
+  return {files,release:{entry,cover,licenses,robots}}
+}

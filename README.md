@@ -1,16 +1,18 @@
 # AATF’s 2026 AI Year in Review
 
-[**Watch the film**](https://2026.aatf.ai/) · Through August · 11:13 · [Run it locally](#run-it-locally)
+[**Watch the film**](https://2026.aatf.ai/) · Through August · 11:45 · [Run it locally](#run-it-locally)
+
+The [first 32 seconds](https://2026.aatf.ai/#t=1) take us back to the last line of our 2025 review. “2026 will be faster.” Skunky copies the prediction into his notebook. You can still see it there when he starts counting agents.
 
 In January, Boris Cherny ran five Claude Code sessions at once in his terminal. In the opening scene, Skunky counts them as five terminal windows light up, each with its own note. By July, a harp and a piano play those five notes as a train pulls out of the station.
 
 This browser film follows 2026 through the stories we covered in [AI News Daily](https://news.aatf.ai/). Open **Sources** during playback to pause on a story, check the reporting or jump to another date. September is still in production.
 
-[![Skunky types at a wooden desk. On the monitor, snow falls around a windmill.](art/may/typing.webp)](https://2026.aatf.ai/#t=298)
+[![Skunky types at a wooden desk. On the monitor, snow falls around a windmill.](art/may/typing.webp)](https://2026.aatf.ai/#t=330)
 
 ## How Skunky learned to type
 
-[Watch the shot at 4:58](https://2026.aatf.ai/#t=298). Skunky types “Make it snow.” As he presses Enter, his eyes turn to the screen a fraction of a second before his head follows.
+[Watch the shot at 5:30](https://2026.aatf.ai/#t=330). Skunky types “Make it snow.” As he presses Enter, his eyes turn to the screen a fraction of a second before his head follows.
 
 In the first version, his arms disappeared below the frame. The paws at the keyboard looked like they belonged to someone else. We pulled the camera back until we could see both arms from shoulder to fingertip. The camera stays there for the whole shot.
 
@@ -22,28 +24,35 @@ In the first version, his arms disappeared below the frame. The paws at the keyb
 
 ## Follow a detail through the film
 
-**The windmill.** At [2:38](https://2026.aatf.ai/#t=158) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=569) and [August](https://2026.aatf.ai/#t=638), always starting where the marble last stopped. To open the bridge, you have to ring both bells. Turn one brass wheel and its neighbors turn the other way. The [rules and shortest solution](research/windmill.md) explain how it works and what an ARC-AGI-3 score measures.
+**The windmill.** At [3:10](https://2026.aatf.ai/#t=190) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=601) and [August](https://2026.aatf.ai/#t=670), always starting where the marble last stopped. To open the bridge, you have to ring both bells. Turn one brass wheel and its neighbors turn the other way. The [rules and shortest solution](research/windmill.md) explain how it works and what an ARC-AGI-3 score measures.
 
-**The music.** Listen to the [opening](https://2026.aatf.ai/#t=6), then [July’s train](https://2026.aatf.ai/#t=498). The [lead sheet](art/july/July.abc) gives the tune. The [cue sheet](art/july/music.md) marks the moment the cellos take over the rhythm of the wheels.
+**The music.** Listen to the [opening](https://2026.aatf.ai/#t=38), then [July’s train](https://2026.aatf.ai/#t=530). The [lead sheet](art/july/July.abc) gives the tune. The [cue sheet](art/july/music.md) marks the moment the cellos take over the rhythm of the wheels.
 
-**The greeting.** At [10:12](https://2026.aatf.ai/#t=612) a woman signs “Nice to meet you.” The phone translates, then Skunky waves. The [reference notes](art/august/README.md#the-greeting-at-1012) and [animation tests](tests/august.mjs) cover palm direction, fingertip contact and the pause before he answers.
+**The greeting.** At [10:44](https://2026.aatf.ai/#t=644) a woman signs “Nice to meet you.” The phone translates, then Skunky waves. The [reference notes](art/august/README.md#the-greeting-at-1012) and [animation tests](tests/august.mjs) cover palm direction, fingertip contact and the pause before he answers.
 
 **The observatory.** In September’s work in progress, the camera rises out of a pool and swings around Skunky. Compare the [Blender camera study](tools/navier-blender.py) with the [browser animation](src/september/witness.ts). The [flow notes](art/september/flow.md) describe how the lights trace the vortex.
 
 ## Run it locally
 
-From the repository root, use Node.js 24 and npm.
+Use Node.js 24, npm, Google Chrome and FFmpeg (including `ffprobe`). Run these commands from the repository root.
 
 ```sh
 npm ci
-npm run august
+npm run review:site
+node tools/check-film.mjs
 ```
 
-Open `AATF-2026-August.html` in a browser. The file includes the artwork, fonts and soundtrack. You can watch offline. The links to the original reporting need an internet connection.
+Open `AATF-2026-Film.html` to watch offline. The artwork, fonts and score are in the file. Links to the original reporting need an internet connection.
 
-- `npm run september` builds the work in progress as `AATF-2026-September.html`.
-- `npm run dev` starts a local server. Open `/august.html` or `/september.html` at the address it prints. The root page shows the early prototype.
-- `npm test` runs the automated checks. `npm run check` checks the TypeScript.
+To work on a chapter, switch to `dev` and run `npm run dev`. Open `/august.html` or `/september.html` on the local server. Those editing cuts start at Skunky’s desk. Add 32 seconds to find the same shot in the public film.
+
+## Release a cut
+
+Work on [dev](https://github.com/flyryan/2026-ai-year-in-review/tree/dev). The [release script](tools/review.mjs) selects the last approved month. Try the September cut with `npm run review:site -- --september`. Change the selected month only when that cut is ready for the site.
+
+Open a pull request from `dev` to `main`. [GitHub Actions](https://github.com/flyryan/2026-ai-year-in-review/actions/workflows/film.yml) runs the tests and opens the film in Chrome. After the merge, it stages the build on Cloudflare, checks playback and audio seeking there, then switches the live homepage. An interrupted upload leaves the previous release in place.
+
+See the [release notes for maintainers](docs/releases.md) for verification and rollback.
 
 ## Browse the production history
 
