@@ -1,0 +1,11 @@
+{
+  "prompt": "Draw ONLY a clean animation background, a precise reproduction of the first reference redesigned so we can animate it. No headline, no text, no numerals anywhere. Same arched hallway, same brass and teal cinema screen console on the right but TURN THE CONSOLE DIRECTLY TOWARD THE CAMERA, screen is seen squarely from directly in front as a PERFECTLY LEVEL RECTANGLE. No foreshortening or skew on front of machine. Keep left 40 percent of frame an empty view down the shadowy station hallway, look down a little, handsome studio. Widen the built-in cinema display to occupy nearly the full width of the console, centered at x=68%, y=44% of image. Provide ONLY A COMPLETELY BLANK BLACK SCREEN with no image or reflections. Two brass reels on top of the console should be seen directly from the front as two perfect circles, simple circles with flat disks, no holes, so we can animate. Below black screen keep the horizontal waveform display but also COMPLETELY BLANK BLACK with no markings or waves or film strips. Keep all the brass and teal details, levers, buttons and return to the same atmosphere as the first image. NO persons.",
+  "refs": [
+    "masters/august-cutting.png",
+    "masters/august-arcade.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

@@ -9,6 +9,7 @@ const primary={
   'global8':'Google’s sign language demonstration',
   'b16':'Stanford’s payroll study',
   'training-pause':'OpenAI’s August 18 account',
+  s39:'OpenAI’s ten results',m72:'LTX’s August 11 release notes',w53:'Anthropic’s watermarking plan',
   'avo':'NVIDIA’s AVO results',
   'race':'Official race results',
   'jalapeno':'OpenAI’s InferenceX measurements',

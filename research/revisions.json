@@ -530,7 +530,8 @@
     "title": "Google announced three Gemini Flash models for everyday work, high-volume requests and security"
   },
   "s39": {
-    "title": "An internal OpenAI model produced ten advances in math and computer science"
+    "title": "OpenAI published ten advances in math and computer science from Astra",
+    "detail": "An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning."
   },
   "m69": {
     "title": "Meta designed Muse Glimmer to run on a single consumer graphics card"
@@ -1146,5 +1147,17 @@
   },
   "w48": {
     "title": "New York paused permits for some large data centers"
+  },
+  "m72": {
+    "title": "LTX-2.5 could generate 1080p video from audio",
+    "source": "https://docs.ltx.io/changelog/2026/8/11",
+    "detail": "LTX added audio as a starting point for video. Both versions generated 1080p footage from audio. Editors could also use a single prompt for several shots and edit existing footage. The film here illustrates the feature with our own animation and score.",
+    "links": {
+      "NVIDIA’s August 11 release notes": "https://blogs.nvidia.com/blog/local-ai-open-source-models-agents-nemotron/"
+    }
+  },
+  "w53": {
+    "title": "Anthropic planned to watermark Claude’s text through word choice",
+    "detail": "Anthropic described a plan for future Claude models. When several words would fit, the model’s choices could leave a statistical pattern across a passage. The pattern could help estimate whether Claude wrote it. It would identify neither the author nor the chat."
   }
 }

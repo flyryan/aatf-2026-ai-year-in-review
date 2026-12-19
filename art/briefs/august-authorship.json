@@ -1,0 +1,12 @@
+{
+  "prompt": "A still from the same cinematic hand drawn animated film, inside the Art Deco train station, tight three-quarter overhead view of a SINGLE thick ivory typed sheet in a handsome brass writing tray on the right, an illuminated ornate handheld magnifying glass held above the ink on this cream sheet. A few words glow as the magnifier passes across a typed sentence about a night train crossing a river. Reader sees plain words outside the glass. Moody, beautiful blue with amber light and realistic shadows. There must be a large open flat central expanse of paper suited to typesetting with minimal clutter. Upper right a delicate Art Deco fountain pen parallel to the paper. No other hands or figures. The left third of the frame is dark negative space with small gold date 'August 14, 2026', and large bold cream sans-serif editorial copy 'Anthropic planned to watermark Claude’s writing through its choice of words.' No other text except the page and caption. Composition mock for our hand-illustrated almost Edwardian train themed magical film.",
+  "refs": [
+    "masters/august-calendar.png",
+    "masters/august-ring.png",
+    "masters/july-letter.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

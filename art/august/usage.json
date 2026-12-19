@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.323324,
+  "totalUSD": 1.7902815,
   "masters": [
     {
       "name": "august-orbit",
@@ -70,6 +70,36 @@
       "alpha": false,
       "sha256": "15a712b5e77031bacdc20ea0f56b6bdb80b6b0ef5990cda13362e3ae31fd4046",
       "costUSD": 0.0667215
+    },
+    {
+      "name": "august-advances",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "2c56cd4bb91255979394340c870fc1695b0ec2899fa891c1dbd8b5525e4002a4",
+      "costUSD": 0.0763935
+    },
+    {
+      "name": "august-cutting",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "e86c4df17e85f0d3d1becc1eafc9da4f8b37bc8f0c318018d11ad173d1ff97d1",
+      "costUSD": 0.0732315
+    },
+    {
+      "name": "august-authorship",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ccaa954ee98159cd2cb0c60cf5298c41a84e0c49cc1c5893962ede2a13ecc6bd",
+      "costUSD": 0.083394
     },
     {
       "name": "august-earth",
@@ -170,6 +200,36 @@
       "alpha": false,
       "sha256": "7a04af443e32d4f565d78ea35fdf5b721338a4b368e9a926c7acfc494db16748",
       "costUSD": 0.076788
+    },
+    {
+      "name": "august-viaduct",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ce9b1d9eaf13b5344f708a693840ef0a87a2bae91626635b0d2e3955f0dca58a",
+      "costUSD": 0.072114
+    },
+    {
+      "name": "august-editor",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "939fec7c65955d605af339b5de62e4b6c15d60ba75626d74259e9bd9cc5d5709",
+      "costUSD": 0.0788835
+    },
+    {
+      "name": "august-tray",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "be86f09122e94ef1f967376df96ed0d0cc24896d3638349a4427a364df874904",
+      "costUSD": 0.082941
     },
     {
       "name": "august-cyclone",

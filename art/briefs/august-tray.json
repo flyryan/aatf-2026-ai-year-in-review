@@ -1,0 +1,11 @@
+{
+  "prompt": "Make the clean animation background used to bring this first reference to life. Delete ALL the words, the magnifying glass, the shadow of the magnifying glass, no ink on the page, delete headline and dates and ALL letters. Keep beautiful real inked brass trim of the inclined wooden writing slope in the right two thirds of the frame filling the whole height, fountain pen at upper right, blank page. IMPORTANT change the angle, view from higher and rotate the paper COUNTERCLOCKWISE from reference by 17 degrees so it is only slightly tilted CLOCKWISE, nearly upright. It should be a large cream paper page near x=68%, high enough and wide enough to write a sentence on, occupying about 40% of picture width. Fill with warm and gentle light. Preserve the dark vaulted hall on the left. No text, no glass, no word marks at all. Same warm, fantastical hand-painted atmosphere.",
+  "refs": [
+    "masters/august-authorship.png",
+    "masters/august-arcade.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

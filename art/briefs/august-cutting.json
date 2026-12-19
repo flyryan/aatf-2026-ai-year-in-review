@@ -1,0 +1,12 @@
+{
+  "prompt": "A production composition frame for a hand-painted feature animation about using music to make a moving image. Evening in the beautiful Art Deco observation car. Looking squarely at a magnificent brass and dark teal 1930s style cinema film editing console in the right two thirds with a large built-in wide screen displaying the flying city from the second reference and a tiny red paper glider sweeping through the sky. Two brass film reels built in on top. A single long horizontal illuminated waveform of sound underneath the screen, glowing gold audio waveform lines transforming into tiny strips of film. Bronzed control levers, tiny heavy rivets and amber bank lighting. Dark arches, sweeping light and shadow. The left third of the frame is dark negative space with small gold date 'August 11, 2026', and large bold cream sans-serif editorial copy 'LTX-2.5 turned a soundtrack into 1080p video.' No other text. No people, no characters. Reference 1 for lighting and style. This is a warm and fantastical hand drawn animation background.",
+  "refs": [
+    "masters/august-calendar.png",
+    "masters/august-cloudport.png",
+    "masters/august-arcade.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

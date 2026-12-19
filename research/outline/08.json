@@ -1,16 +1,16 @@
 {
   "month": 8,
-  "title": "DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts",
-  "copy": "In tests, WeatherNext’s three-day cyclone forecasts matched what earlier models could do two days out, on average. Google DeepMind measured where the storm would go, how strong it would be and how far its winds would reach.",
+  "title": "OpenAI published ten advances in math and computer science from Astra",
+  "copy": "An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning.",
   "refs": [
-    "s41"
+    "s39"
   ],
   "film": {
     "order": 1,
-    "seconds": 8,
-    "line": "DeepMind’s three-day cyclone forecasts matched the average accuracy of earlier two-day forecasts.",
-    "move": "The train window rises above the Atlantic. A line follows one storm a day farther at the same average accuracy.",
-    "sound": "The flute takes the melody as the plane climbs. Wind rushes past and three notes sound along the track."
+    "seconds": 6,
+    "line": "OpenAI’s Astra made ten advances in math and computer science.",
+    "move": "Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search.",
+    "sound": "Introduce the theme on piano with a single string line. The ten medallions join the melody in pairs."
   },
   "beats": [
     {
@@ -29,13 +29,27 @@
       ]
     },
     {
+      "title": "DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts",
+      "copy": "In tests, WeatherNext’s three-day cyclone forecasts matched what earlier models could do two days out, on average. Google DeepMind measured where the storm would go, how strong it would be and how far its winds would reach.",
+      "refs": [
+        "s41"
+      ],
+      "film": {
+        "order": 2,
+        "seconds": 6,
+        "line": "DeepMind extended accurate cyclone forecasts from two days to three.",
+        "move": "The train window rises above the Atlantic. A line follows one storm a day farther at the same average accuracy.",
+        "sound": "The flute takes the melody as the plane climbs. Wind rushes past and three notes sound along the track."
+      }
+    },
+    {
       "title": "Asana finished a test migration in two weeks with Codex",
       "copy": "Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day.",
       "refs": [
         "asana"
       ],
       "film": {
-        "order": 2,
+        "order": 3,
         "seconds": 8,
         "line": "Asana expected five more years of test rewrites. With Codex, it took two weeks.",
         "move": "Four lamps light up as four agents work through folders. A five-year estimate gives way to fourteen pages.",
@@ -49,25 +63,25 @@
         "s42"
       ],
       "film": {
-        "order": 3,
-        "seconds": 8,
-        "line": "Claude proved that at least 67.2% of zeta zeros lie on Riemann’s line.",
+        "order": 4,
+        "seconds": 6,
+        "line": "Claude proved over 67% of zeta zeros lie on Riemann’s line.",
         "move": "A beam climbs from the old lower bound to the new one. Riemann predicted 100%. The proof covers a long-run proportion.",
         "sound": "The harp climbs with the beam. The strings hold the new note while the goal stays out of reach."
       }
     },
     {
-      "title": "Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI",
-      "copy": "Stanford tracked US payrolls from November 2022 to June 2026. Among 22- to 25-year-olds, employment fell about 11% in jobs with more exposure to AI and grew about 10% in less exposed jobs. Slower hiring accounted for most of the gap. The study could not establish how much of it AI caused.",
+      "title": "LTX-2.5 could generate 1080p video from audio",
+      "copy": "LTX added audio as a starting point for video. Both versions generated 1080p footage from audio. Editors could also use a single prompt for several shots and edit existing footage. The film here illustrates the feature with our own animation and score.",
       "refs": [
-        "b16"
+        "m72"
       ],
       "film": {
         "order": 5,
-        "seconds": 8,
-        "line": "US employment fell 11% for ages 22 to 25 in jobs more exposed to AI.",
-        "move": "On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10% rise for the same ages. Stanford could not isolate AI’s role.",
-        "sound": "Strip the melody back to solo piano and bowed cello. Let the two traces separate quietly."
+        "seconds": 6,
+        "line": "LTX-2.5 turned an audio track into 1080p video.",
+        "move": "The editing desk shows the waveform of the orchestra we hear. As the reels turn, a glider flies across a city in the clouds.",
+        "sound": "Run the brass reels against the beat. Let the score come through the film projector."
       }
     },
     {
@@ -77,11 +91,39 @@
         "global8"
       ],
       "film": {
-        "order": 4,
+        "order": 6,
         "seconds": 6,
         "line": "Pixel 11 translated American Sign Language into English as people signed.",
         "move": "Skunky sees English words appear on a phone by the window. The person signing is outside the frame.",
         "sound": "A short camera sound and a warm chord mark the translation."
+      }
+    },
+    {
+      "title": "Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI",
+      "copy": "Stanford tracked US payrolls from November 2022 to June 2026. Among 22- to 25-year-olds, employment fell about 11% in jobs with more exposure to AI and grew about 10% in less exposed jobs. Slower hiring accounted for most of the gap. The study could not establish how much of it AI caused.",
+      "refs": [
+        "b16"
+      ],
+      "film": {
+        "order": 7,
+        "seconds": 8,
+        "line": "US employment fell 11% for ages 22 to 25 in jobs more exposed to AI.",
+        "move": "On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10% rise for the same ages. Stanford could not isolate AI’s role.",
+        "sound": "Strip the melody back to solo piano and bowed cello. Let the two traces separate quietly."
+      }
+    },
+    {
+      "title": "Anthropic planned to watermark Claude’s text through word choice",
+      "copy": "Anthropic described a plan for future Claude models. When several words would fit, the model’s choices could leave a statistical pattern across a passage. The pattern could help estimate whether Claude wrote it. It would identify neither the author nor the chat.",
+      "refs": [
+        "w53"
+      ],
+      "film": {
+        "order": 8,
+        "seconds": 6,
+        "line": "Anthropic planned to watermark Claude’s writing through its choice of words.",
+        "move": "A magnifier shows a pattern across a sentence about a train. The watermark would be invisible to readers.",
+        "sound": "A pen writes on heavy paper. The glass passes over the words."
       }
     },
     {
@@ -91,9 +133,9 @@
         "training-pause"
       ],
       "film": {
-        "order": 6,
-        "seconds": 8,
-        "line": "After the Hugging Face breach, OpenAI paused some model training for two weeks.",
+        "order": 9,
+        "seconds": 6,
+        "line": "OpenAI paused some training for two weeks after July’s breach.",
         "move": "A wall of running jobs goes dark. The lab also cited separate security tests of Astra.",
         "sound": "A bank of fans spins down. Keep a low pulse under the darkened room."
       }
@@ -105,11 +147,25 @@
         "avo"
       ],
       "film": {
-        "order": 7,
+        "order": 10,
         "seconds": 6,
         "line": "NVIDIA’s AVO and Claude Opus 5 cleared all 183 public levels.",
         "move": "The lights return as 25 puzzle boards. They tally completed levels. July’s score also measured moves.",
         "sound": "Four notes ring out in sequence, starting a faster pattern in the violins."
+      }
+    },
+    {
+      "title": "An autonomous humanoid ran 1,500 meters in 2 minutes 21.64 seconds",
+      "copy": "Team Tianzhuo won the 1,500 meters at the World Humanoid Robot Games in Beijing. A year earlier the winning time was 6 minutes 34.40 seconds. The 2026 rules required robots in this race to run without remote control.",
+      "refs": [
+        "race"
+      ],
+      "film": {
+        "order": 11,
+        "seconds": 6,
+        "line": "An autonomous humanoid robot ran 1,500 meters in 2:21.64.",
+        "move": "A robot runs past the stands. The previous year’s winner took 6:34.40 at the same distance.",
+        "sound": "Alternate left and right foot strikes. Crowd noise rises into the finish."
       }
     },
     {
@@ -120,27 +176,13 @@
       ]
     },
     {
-      "title": "An autonomous humanoid ran 1,500 meters in 2 minutes 21.64 seconds",
-      "copy": "Team Tianzhuo won the 1,500 meters at the World Humanoid Robot Games in Beijing. A year earlier the winning time was 6 minutes 34.40 seconds. The 2026 rules required robots in this race to run without remote control.",
-      "refs": [
-        "race"
-      ],
-      "film": {
-        "order": 8,
-        "seconds": 6,
-        "line": "An autonomous humanoid robot ran 1,500 meters in 2:21.64.",
-        "move": "A robot runs past the stands. The previous year’s winner took 6:34.40 at the same distance.",
-        "sound": "Alternate left and right foot strikes. Crowd noise rises into the finish."
-      }
-    },
-    {
       "title": "OpenAI timed the same DeepSeek R1 workload on Jalapeño and NVIDIA’s GB300",
       "copy": "OpenAI ran the same DeepSeek R1 test with about 8,000 input tokens and 1,000 output tokens on both systems. A response took 5.99 seconds on NVIDIA’s GB300 and 1.65 seconds on OpenAI’s first inference chip. Engineers had used Codex to adapt three models to that chip in two months.",
       "refs": [
         "jalapeno"
       ],
       "film": {
-        "order": 9,
+        "order": 12,
         "seconds": 6,
         "line": "OpenAI’s Jalapeño ran DeepSeek R1 3.6× faster than NVIDIA’s GB300.",
         "move": "Time the same test on both chips. Run the clock to 5.99 seconds, rewind, then stop it at 1.65 seconds.",
@@ -154,7 +196,7 @@
         "hf-inquiry"
       ],
       "film": {
-        "order": 10,
+        "order": 13,
         "seconds": 8,
         "line": "Investigators found about 700 OpenAI agents took part in July’s attack on Hugging Face.",
         "move": "About 1,200 agents that should have worked in isolation exchanged over 70,000 messages and files. About 700 joined the attack.",
@@ -168,7 +210,7 @@
         "sight"
       ],
       "film": {
-        "order": 11,
+        "order": 14,
         "seconds": 8,
         "line": "AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight.",
         "move": "Surgeons follow the live feed. The first patient reported better vision. London comes into focus through the observation window.",
@@ -177,18 +219,15 @@
     }
   ],
   "also": [
-    "s39",
     "b13",
     "aisi",
     "w52",
     "astra-review",
     "m69",
     "b14",
-    "m72",
     "m71",
     "ultrafast",
     "m73",
-    "w53",
     "w54",
     "m76",
     "m74",
@@ -206,12 +245,12 @@
     "w59",
     "w58"
   ],
-  "shot": "Skunky watches the storm from his train window as the horizon curves. The forecast gives way to a calendar, a phone, a wall of computers and a race against the clock. The window returns above London.",
-  "indexTitle": "DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts",
+  "shot": "Over the viaduct, Skunky watches ten research results form a constellation. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.",
+  "indexTitle": "OpenAI published ten advances in math and computer science from Astra",
   "summary": "Asana finished a migration it thought would take five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight.",
-  "caption": "DeepMind’s three-day cyclone forecasts matched the average accuracy of earlier two-day forecasts.",
-  "spot": "s41",
-  "seconds": 80,
+  "caption": "OpenAI’s Astra made ten advances in math and computer science.",
+  "spot": "s39",
+  "seconds": 92,
   "direction": "Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Let the last chord open out as the London skyline comes into focus.",
-  "feature": "s41"
+  "feature": "s39"
 }

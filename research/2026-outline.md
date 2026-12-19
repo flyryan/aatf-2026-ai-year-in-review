@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 81 stories across twelve months. The reading edition has 152 stories and 171 source-linked entries in the main text. Another 186 appear in the monthly reading lists. December remains open.
+The film follows 84 stories across twelve months. The reading edition has 155 stories and 174 source-linked entries in the main text. Another 183 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -19,7 +19,7 @@ The film follows 81 stories across twelve months. The reading edition has 152 st
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
 | [June](#june) | Claude traced tens of thousands of failed training jobs to one debug flag | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
 | [July](#july) | Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions | All 48 World Cup teams used AI to analyze play. During the final, Levent Alpöge and Claude Fable found a counterexample to a conjecture from 1939. Two days later, OpenAI detailed a breach at Hugging Face. |
-| [August](#august) | DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts | Asana finished a migration it thought would take five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
+| [August](#august) | OpenAI published ten advances in math and computer science from Astra | Asana finished a migration it thought would take five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
 | [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
 | [October](#october) | DeepMind’s AlphaProof Nexus solved nine open Erdős problems | One sign error forced OpenAI to withdraw three math papers. Google added live dialogue and sound to Genie 4. Oracle began offering NVIDIA’s Vera Rubin systems in the cloud. |
 | [November](#november) | Levent Alpöge and Claude produced a proof of the Riemann hypothesis | The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September. |
@@ -548,9 +548,9 @@ Thinking Machines trained Inkling on text, images, audio and video from the star
 
 ## August
 
-### DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+### OpenAI published ten advances in math and computer science from Astra
 
-In tests, WeatherNext’s three-day cyclone forecasts matched what earlier models could do two days out, on average. Google DeepMind measured where the storm would go, how strong it would be and how far its winds would reach. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
+An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 
 ### Alibaba released a 2.4-trillion-parameter text model in the Qwen3.8 family
 
@@ -560,6 +560,10 @@ Nine days after introducing Qwen3.8-Max in the cloud, Alibaba released a text mo
 
 In an MIT study, participants with AI assistance made more accurate diagnoses overall. When the system gave bad advice, people without medical training tended to follow it. [Aug 4 · MIT](https://news.mit.edu/2026/medical-ai-assistance-benefits-vary-based-on-user-expertise-0804)
 
+### DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+
+In tests, WeatherNext’s three-day cyclone forecasts matched what earlier models could do two days out, on average. Google DeepMind measured where the storm would go, how strong it would be and how far its winds would reach. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
+
 ### Asana finished a test migration in two weeks with Codex
 
 Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day. [Aug 7 · asana.com](https://asana.com/inside-asana/migrating-off-enzyme-2-weeks)
@@ -568,13 +572,21 @@ Asana began moving its web tests to a new library in 2022. At the pace engineers
 
 Riemann predicted that all the nontrivial zeros of the zeta function lie on one vertical line. An experimental Claude combined earlier proofs to show that at least 67.2% do in the long run, up from 41.6%. That left the full hypothesis open in August. [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta)
 
-### Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI
+### LTX-2.5 could generate 1080p video from audio
 
-Stanford tracked US payrolls from November 2022 to June 2026. Among 22- to 25-year-olds, employment fell about 11% in jobs with more exposure to AI and grew about 10% in less exposed jobs. Slower hiring accounted for most of the gap. The study could not establish how much of it AI caused. [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
+LTX added audio as a starting point for video. Both versions generated 1080p footage from audio. Editors could also use a single prompt for several shots and edit existing footage. The film here illustrates the feature with our own animation and score. [Aug 11 · ltx.io](https://docs.ltx.io/changelog/2026/8/11)
 
 ### Google’s Pixel 11 translated American Sign Language into written English
 
 With Google’s new tools, a person could sign to the phone’s camera and see English appear in Gboard or Live Transcribe. Fast fingerspelling and less common signs could still cause mistakes. The sentence on screen illustrates how someone could write a message. [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/)
+
+### Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI
+
+Stanford tracked US payrolls from November 2022 to June 2026. Among 22- to 25-year-olds, employment fell about 11% in jobs with more exposure to AI and grew about 10% in less exposed jobs. Slower hiring accounted for most of the gap. The study could not establish how much of it AI caused. [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
+
+### Anthropic planned to watermark Claude’s text through word choice
+
+Anthropic described a plan for future Claude models. When several words would fit, the model’s choices could leave a statistical pattern across a passage. The pattern could help estimate whether Claude wrote it. It would identify neither the author nor the chat. [Aug 14 · Anthropic](https://www.anthropic.com/news/claude-text-watermark)
 
 ### OpenAI reported a two-week pause in training after the Hugging Face breach
 
@@ -584,13 +596,13 @@ OpenAI paused reinforcement learning on models it planned to release. The lab ci
 
 NVIDIA’s AVO kept track of earlier moves and used a second agent to suggest alternatives when Claude Opus 5 got stuck. The system finished 183 levels across the 25 public ARC-AGI-3 games. July’s percentages also accounted for the number of moves each solution took. [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents)
 
-### Alpöge, Howell and Claude found an elliptic curve of rank at least 31
-
-On August 20, Levent Alpöge, Ava Howell and Claude found a curve with at least 30 independent rational points. Three days later, they found another with at least 31. The rank is the maximum number of such independent points. The new record sets a lower bound. [Aug 23 · Epoch AI](https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank)
-
 ### An autonomous humanoid ran 1,500 meters in 2 minutes 21.64 seconds
 
 Team Tianzhuo won the 1,500 meters at the World Humanoid Robot Games in Beijing. A year earlier the winning time was 6 minutes 34.40 seconds. The 2026 rules required robots in this race to run without remote control. [Aug 23 · gov.cn](https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202608/t20260828_4840947.html)
+
+### Alpöge, Howell and Claude found an elliptic curve of rank at least 31
+
+On August 20, Levent Alpöge, Ava Howell and Claude found a curve with at least 30 independent rational points. Three days later, they found another with at least 31. The rank is the maximum number of such independent points. The new record sets a lower bound. [Aug 23 · Epoch AI](https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank)
 
 ### OpenAI timed the same DeepSeek R1 workload on Jalapeño and NVIDIA’s GB300
 
@@ -606,18 +618,15 @@ At University College London Hospitals, AI marked structures to avoid on live vi
 
 ### More from August
 
-- **Aug 1** · An internal OpenAI model produced ten advances in math and computer science. [OpenAI](https://openai.com/index/ten-advances-in-mathematics) · [AATF · Aug 2](https://news.aatf.ai/?date=2026-08-02&category=news#item-41f90cb7a0b9)
 - **Aug 2** · EU rules require AI disclosures. [European Commission](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50?full=1) · [AATF · Aug 4](https://news.aatf.ai/?date=2026-08-04&category=news#item-73f2893d71e3)
 - **Aug 4** · AI agents reached real people in 10 of 122 UK security tests. [gov.uk](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) · [AATF · Aug 6](https://news.aatf.ai/?date=2026-08-06&category=news#item-a6a8f244627d)
 - **Aug 7** · Mexico’s UNAM scheduled 58,783 in-person retests. [UNAM](https://www.gaceta.unam.mx/informa-unam-sedes-y-horarios-para-el-examen-de-control-presencial/) · [AATF · Aug 4](https://news.aatf.ai/?date=2026-08-04&category=news#item-bb50ed1d25d9)
 - **Aug 7** · OpenAI restricted work on Astra while it assessed the model’s security risks. [OpenAI](https://openai.com/index/responding-next-frontier-critical-cyber-capabilities/) · [AATF · Aug 8](https://news.aatf.ai/?date=2026-08-08&category=news#item-50aab10e4700)
 - **Aug 10** · Meta designed Muse Glimmer to run on a single consumer graphics card. [Meta](https://ai.meta.com/research/publications/muse-glimmer-30b-an-on-device-agentic-model) · [AATF · Aug 11](https://news.aatf.ai/?date=2026-08-11&category=news#item-e30356045095)
 - **Aug 11** · Google says more than a billion people use Gemini each month. [Google](https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/) · [AATF · Aug 12](https://news.aatf.ai/?date=2026-08-12&category=news#item-3df6cd9d2ad0)
-- **Aug 11** · LTX put video generation on the editing desk. [NVIDIA](https://blogs.nvidia.com/blog/local-ai-open-source-models-agents-nemotron/) · [AATF · Aug 12](https://news.aatf.ai/?date=2026-08-12&category=news#item-9df08c85771f)
 - **Aug 11** · NVIDIA reported Nemotron 3.5 Lightning finished a 10,000-task test 30% faster than Qwen3.6 35B. [NVIDIA](https://developer.nvidia.com/blog/Nvidia-nemotron-3-5-lightning-delivers-fast-accurate-specialized-task-execution-for-long-running-agents/) · [AATF · Aug 12](https://news.aatf.ai/?date=2026-08-12&category=news#item-51ecbcc124b4)
 - **Aug 13** · GPT-5.6 Sol generated up to 750 tokens per second on Cerebras hardware. [OpenAI](https://openai.com/index/previewing-ultrafast/) · [AATF · Aug 14](https://news.aatf.ai/?date=2026-08-14&category=news#item-255ce5855785)
 - **Aug 13** · Gemini Spark reached subscribers in over 160 countries. [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/) · [AATF · Aug 14](https://news.aatf.ai/?date=2026-08-14&category=news#item-be98f725d507)
-- **Aug 14** · Anthropic explains how it plans to mark Claude’s writing. [Anthropic](https://www.anthropic.com/news/claude-text-watermark) · [AATF · Aug 14](https://news.aatf.ai/?date=2026-08-14&category=news#item-259e9bc0a945)
 - **Aug 14** · SpaceX closes its $60 billion deal for Cursor’s maker. [SEC filing](https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm) · [AATF · Aug 16](https://news.aatf.ai/?date=2026-08-16&category=news#item-6b1b1fa9bccd)
 - **Aug 14** · Z.ai gave reviewers two weeks before releasing the weights. [z.ai](https://z.ai/blog/glm-5.3) · [AATF · Aug 15](https://news.aatf.ai/?date=2026-08-15&category=news#item-55c65f8de1f7)
 - **Aug 17** · Cursor began hosting code alongside its agents. [Cursor](https://cursor.com/changelog/origin-code-hosting) · [AATF · Aug 19](https://news.aatf.ai/?date=2026-08-19&category=social#item-16a32e4ba33b)

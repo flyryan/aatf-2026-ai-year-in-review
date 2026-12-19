@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a single gorgeous 16:9 shot composition for the opening of a new chapter in our hand-illustrated animated film. Seen through a train window, our original skunk Skunky (red bandanna, no teeth, bare ears, charcoal circuit traces on BOTH arms) occupying the LOWER RIGHT edge, smiling in wonder as he looks up at the sky. Same composition as the first reference, as the train climbs from the hillside and windmill of the second reference into the stratosphere on a summer morning. Keep a view of the ocean horizon. Across the upper centre of the high sky a beautiful arc of TEN small gold-rimmed medallions, each engraved with a different symbol for research such as a 3D cube, a diagram of dots and lines or intersecting circles. They connect into a constellation. Not checkboxes. Warmly lit with morning light. The dark left third has a bold editorial headline in heavy warm ivory text, 'OpenAI’s Astra advanced ten problems in math and computer science.' above it a smaller gold date 'August 1, 2026'. No other words. No modern dashboard or UI. Production concept frame, coherent hand-painted cinematic lighting and warm outline animation like the references.",
+  "refs": [
+    "masters/august-orbit.png",
+    "masters/july-highlands.png",
+    "masters/august-meridian.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

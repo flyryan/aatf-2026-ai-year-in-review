@@ -1,0 +1,11 @@
+{
+  "prompt": "Deliver only the painted moving animation background for the supplied approved scene, identical style. Remove ALL words, icons, glowing lines, medallions, the character, ALL window framing and foreground including the entire wood windowsill and train interior. Full bleed uninterrupted view from an adjacent aircraft over this impossibly high arching stone viaduct taking a steam locomotive from July's hillside out OVER EARTH. Tiny locomotive climbing the viaduct away from us towards the horizon. The tracks should curve across the frame from lower left to a distant vanishing point in the upper center, convey awe. The gentle curve of the Atlantic horizon is crucial. Preserve that warm sunrise flare. The sky should be deep navy for the top third, enough space for our overlays later. No stars larger than pinpricks, absolutely no words, NO graphics, NO gold coins, no skunk, no text, no border. Match the first picture exactly as to perspective, colour and ink.",
+  "refs": [
+    "masters/august-advances.png",
+    "masters/august-earth.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

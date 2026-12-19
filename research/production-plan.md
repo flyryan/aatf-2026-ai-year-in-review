@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **14:47**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through July](../AATF-2026-July.html).
+The timed script runs **14:59**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through August](../AATF-2026-August.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -17,7 +17,7 @@ The last page of the 2025 review stays on Skunky’s desk. January through March
 April through June revolve around the scorecard. A paper about losing to two professionals is already out of date when it appears. The person who turned the page gets to discover it. Let the sewing story interrupt the celebration.
 
 **The return**  
-In July and August, reuse the game board and a forecast clock. Let the reader see which input changed. In September, return to the glass of water. Count search time separately from checking time and credit the people who redirected the groups.
+In July and August, let the flight through the train window carry the reader from a game board to a viaduct. On the editing desk, the August score becomes the soundtrack for a new flying-city shot. In September, return to the glass of water. Count search time separately from checking time and credit the people who redirected the groups.
 
 **The cost of checking**  
 OpenAI withdrew three October papers after one sign error. In November, wind back the September clock and replay the Fermat run. After the stop at 30 hours, let the audience see how researchers checked the meaning and the logic of the Riemann proof.
@@ -149,17 +149,17 @@ Keep the camera moving from the station to the field. Let the breach and the cal
 
 [Read the July outline](2026-outline.md#july)
 
-### 09:38–10:58 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+### 09:38–11:10 · August · OpenAI published ten advances in math and computer science from Astra
 
-> DeepMind’s three-day cyclone forecasts matched the average accuracy of earlier two-day forecasts.
+> OpenAI’s Astra made ten advances in math and computer science.
 
-Skunky watches the storm from his train window as the horizon curves. The forecast gives way to a calendar, a phone, a wall of computers and a race against the clock. The window returns above London.
+Over the viaduct, Skunky watches ten research results form a constellation. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.
 
-Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Let the last chord open out as the London skyline comes into focus. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
+Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Let the last chord open out as the London skyline comes into focus. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 
 [Read the August outline](2026-outline.md#august)
 
-### 10:58–11:51 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### 11:10–12:03 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
 
 > OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
 
@@ -169,7 +169,7 @@ Distinguish the equations from a glass of real water. Keep the smooth force in v
 
 [Read the September outline](2026-outline.md#september)
 
-### 11:51–12:32 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 12:03–12:44 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
@@ -179,7 +179,7 @@ Keep the three withdrawn papers separate from the work on the Riemann hypothesis
 
 [Read the October outline](2026-outline.md#october)
 
-### 12:32–13:32 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 12:44–13:44 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -189,7 +189,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 13:32–14:19 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 13:44–14:31 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 

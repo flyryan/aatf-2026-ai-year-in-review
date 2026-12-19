@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 171,
+    "inCopy": 174,
     "selected": 357,
     "stories": 412,
     "prior": 99,
-    "words": 8115,
-    "scenes": 152,
+    "words": 8268,
+    "scenes": 155,
     "daily": 401,
     "links": 408,
     "firsthand": 395,
-    "sources": 511,
-    "guidedScenes": 81,
-    "guidedSeconds": 887,
+    "sources": 512,
+    "guidedScenes": 84,
+    "guidedSeconds": 899,
     "through": "2026-12-15"
   },
   "records": [
@@ -4865,8 +4865,8 @@
       "date": "2026-08-01",
       "month": 8,
       "topic": "Mathematics",
-      "title": "An internal OpenAI model produced ten advances in math and computer science",
-      "detail": "OpenAI published ten results from an internal version of Astra. Some solved open questions and others narrowed them. Humans and the model prepared the manuscripts, and the model supplied proofs in Lean.",
+      "title": "OpenAI published ten advances in math and computer science from Astra",
+      "detail": "An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -4877,7 +4877,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-02&category=news#item-41f90cb7a0b9"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "b13",
@@ -5097,19 +5097,23 @@
       "date": "2026-08-11",
       "month": 8,
       "topic": "Media & language",
-      "title": "LTX put video generation on the editing desk",
-      "detail": "LTX released LTX-2.5 with downloadable weights and support for NVIDIA hardware. Artists could generate video locally.",
+      "title": "LTX-2.5 could generate 1080p video from audio",
+      "detail": "LTX added audio as a starting point for video. Both versions generated 1080p footage from audio. Editors could also use a single prompt for several shots and edit existing footage. The film here illustrates the feature with our own animation and score.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
+          "url": "https://docs.ltx.io/changelog/2026/8/11"
+        },
+        {
+          "label": "NVIDIA’s August 11 release notes",
           "url": "https://blogs.nvidia.com/blog/local-ai-open-source-models-agents-nemotron/"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-08-12&category=news#item-9df08c85771f"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "m71",
@@ -5238,8 +5242,8 @@
       "date": "2026-08-14",
       "month": 8,
       "topic": "Media & language",
-      "title": "Anthropic explains how it plans to mark Claude’s writing",
-      "detail": "Anthropic said future Claude models would leave a statistical pattern in their word choices. Heavy editing could erase that signal.",
+      "title": "Anthropic planned to watermark Claude’s text through word choice",
+      "detail": "Anthropic described a plan for future Claude models. When several words would fit, the model’s choices could leave a statistical pattern across a passage. The pattern could help estimate whether Claude wrote it. It would identify neither the author nor the chat.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -5250,7 +5254,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-14&category=news#item-259e9bc0a945"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "w54",
