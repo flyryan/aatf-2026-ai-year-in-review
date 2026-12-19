@@ -77,7 +77,7 @@ test('Playback to EOF advances in contiguous spans without shortening exact seek
 test('Hosted player downloads only the desired shot and prepares upcoming transitions once',async t=>{
   const loaded=[]
   globalThis.window={}
-  globalThis.document={querySelector:()=>({content:'./audio/score.m4a'})}
+  globalThis.document={querySelector:key=>key.includes('film-audio')?{content:'./audio/score.m4a'}:null}
   globalThis.location={search:''}
   globalThis.Image=globalThis.HTMLImageElement=class {
     async decode(){
@@ -125,4 +125,73 @@ test('Hosted player downloads only the desired shot and prepares upcoming transi
   assert.equal(capture.streaming,false)
   await capture.loadCels('july',['first','shared'])
   assert.deepEqual(loaded.slice(-2),['./july/first.webp','./july/shared.webp'])
+})
+
+test('Warm in order, keep original cache keys and budget for a cold link near a cut',async t=>{
+  const manifest={'may/desk.webp':['one',400000],'may/press.webp':['two',440000],
+    'may/room.webp':['three',600000],'january/coast.webp':['four',530000],'july/field.webp':['five',880000]}
+  const requested=[],decoded=[]
+  globalThis.window={}
+  globalThis.document={querySelector:key=>({content:key.includes('film-audio')?'./audio/score.m4a':JSON.stringify(manifest)})}
+  globalThis.location={search:''}
+  globalThis.Image=globalThis.HTMLImageElement=class {
+    url=''
+    complete=true
+    naturalWidth=0
+    set src(url){requested.push(url);this.url=url;this.complete=false}
+    get src(){return this.url}
+    async decode(){
+      decoded.push(this.url)
+      if(!this.complete)await new Promise(resolve=>{this.finish=resolve})
+    }
+    arrive(ok=true){this.naturalWidth=ok?1200:0;this.complete=true;this.finish?.()}
+  }
+  t.after(()=>{for(const key of ['window','document','location','Image','HTMLImageElement'])delete globalThis[key]})
+  const {scene,loadCels,need,prefetch,lettering,reserve,transferRate}=await import('../src/overture/stream.ts?schedule')
+  const {desk,press,room}=await loadCels('may',['desk','press','room'])
+  const {coast}=await loadCels('january',['coast'])
+  const {field}=await loadCels('july',['field'])
+  const prepared=[]
+  lettering(Promise.resolve())
+  scene(238,[desk])
+  scene(240,[press,desk],()=>{prepared.push('press')})
+  scene(250,[press,room],()=>{prepared.push('room')})
+  scene(263,[room,coast],()=>{prepared.push('coast')})
+  scene(300,[field])
+  const rate=transferRate([{startTime:1,responseEnd:2001,transferSize:180000},
+    {startTime:1,responseEnd:3001,transferSize:300000},{startTime:0,responseEnd:7012,transferSize:0}])
+  assert.equal(rate,160000)
+  assert.equal(transferRate([]),Infinity)
+  assert.deepEqual(reserve(238,rate),[press])
+  assert.deepEqual(reserve(238,2000000),[])
+  assert.deepEqual(reserve(0,rate),[])
+  assert.deepEqual(requested,[])
+  let now=need(238,()=>{})
+  desk.arrive()
+  await now
+  prefetch(238,48)
+  prefetch(238,48)
+  assert.deepEqual(requested,['./may/desk.webp?v=one','./may/press.webp?v=two'])
+  press.arrive()
+  await need(240,()=>{})
+  prefetch(240,48)
+  assert.equal(requested.at(-1),'./may/room.webp?v=three')
+  assert.equal(requested.length,3)
+  room.arrive()
+  await need(250,()=>{})
+  prefetch(250,48)
+  assert.equal(requested.length,4)
+  coast.arrive()
+  await need(263,()=>{})
+  assert.deepEqual(prepared,['press','room','coast'])
+  assert.deepEqual(decoded,requested)
+  prefetch(263,48)
+  assert.equal(requested.length,5)
+  assert.equal(decoded.length,4)
+  assert.equal(field.fetchPriority,'low')
+  field.arrive(false)
+  now=need(300,()=>{})
+  assert.match(requested[5],/field\.webp\?v=five&retry=1$/)
+  field.arrive()
+  await now
 })

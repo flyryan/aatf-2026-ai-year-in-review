@@ -9,6 +9,8 @@ import {may} from './timing.ts'
 import type {Art} from './art.ts'
 
 const from=46.17,to=50.77
+export const roomEnters=46.75
+const sweep=1.91
 export const inFlight=(t:number)=>t>=from&&t<=to
 export const relight=48.12
 
@@ -41,7 +43,7 @@ export function bridge(c:C,w:number,h:number,t:number,a:Art){
   const sw=ease(relight,relight+.58,t)
   const age=t-may.winter
   const view=bootFrame(w,h,age)
-  const q=(t-46.75)/1.91
+  const q=(t-roomEnters)/sweep
   const start=()=>dispatch(c,w,h,t-may.wire,false,a,true)
   const end=()=>{
     winter(c,w,h,age,false,a)

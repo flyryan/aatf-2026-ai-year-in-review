@@ -8,8 +8,12 @@ export function resource(path:string){
   return files?.[path]||'./'+path
 }
 
+const manifest:Record<string,[string,number]>=streaming?
+  JSON.parse(document.querySelector<HTMLMetaElement>('meta[name="film-cels"]')?.content||'{}'):{}
+const sizes=new WeakMap<HTMLImageElement,number>()
 const sources=new WeakMap<HTMLImageElement,string>()
 const requests=new WeakMap<HTMLImageElement,Promise<void>>()
+const failed=new WeakSet<HTMLImageElement>()
 let retry=0
 function decode(image:HTMLImageElement){
   let task=requests.get(image)
@@ -17,10 +21,11 @@ function decode(image:HTMLImageElement){
     const src=sources.get(image)!
     // WebKit can reuse the failed response if we assign exactly the same
     // URL. Only a rejected request gets a fresh URL on the next visit.
-    image.src=streaming&&image.src?src+'?retry='+ ++retry:src
+    if(!image.src)image.src=src
+    else if(streaming&&(failed.has(image)||(image.complete&&!image.naturalWidth)))image.src=src+(src.includes('?')?'&':'?')+'retry='+ ++retry
     task=image.decode()
     requests.set(image,task)
-    task.catch(()=>requests.delete(image))
+    task.catch(()=>{failed.add(image);requests.delete(image)})
   }
   return task
 }
@@ -31,7 +36,10 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
   const result={} as Record<T,HTMLImageElement>
   await Promise.all(names.map(async name=>{
     const image=result[name]=new Image()
-    sources.set(image,resource(name==='crest'?'brand/aatf.webp':chapter+'/'+name+'.webp'))
+    const path=name==='crest'?'brand/aatf.webp':chapter+'/'+name+'.webp'
+    const entry=manifest[path]
+    sources.set(image,resource(path)+(entry?'?v='+entry[0]:''))
+    if(entry)sizes.set(image,entry[1])
     if(!streaming)await decode(image)
   }))
   return result
@@ -40,7 +48,7 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
 type Prepare=()=>void|Promise<void>
 type Progress=(loaded:number,total:number)=>void
 type Scene={
-  start:number,warmAt:number,images:HTMLImageElement[],prepare?:Prepare,pending?:Promise<void>,
+  start:number,stillAt:number,warmAt:number,images:HTMLImageElement[],prepare?:Prepare,pending?:Promise<void>,
   ready?:boolean,prefetched?:boolean,progress?:Progress,loaded:number
 }
 const scenes:Scene[]=[]
@@ -49,10 +57,10 @@ export function lettering(loading:Promise<unknown>){fonts=loading}
 
 // Start at the first frame of an overlap, listing both shots' art. A scene
 // can share its preparation step with other scenes (e.g. April's butterfly).
-export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap)[],prepare?:Prepare,warmAt=start-14){
+export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap)[],prepare?:Prepare,warmAt=start-14,stillAt=start){
   if(!streaming)return prepare?.()
   const plates=images.filter((im):im is HTMLImageElement=>im instanceof HTMLImageElement&&sources.has(im))
-  scenes.push({start,warmAt,images:[...new Set(plates)],prepare,loaded:0})
+  scenes.push({start,stillAt,warmAt,images:[...new Set(plates)],prepare,loaded:0})
   scenes.sort((a,b)=>a.start-b.start)
 }
 
@@ -90,16 +98,105 @@ function load(shot:Scene,progress?:Progress){
 }
 
 // No promises or new work on ordinary video frames.
-export function need(time:number,progress:Progress){
-  const shot=scenes.findLast(s=>s.start<=time)
+function currentShot(time:number,reduced:boolean){
+  // A reduced-motion still can show the completed picture before the
+  // corresponding animated reveal has exposed its first pixel.
+  return scenes.findLast(s=>(reduced?s.stillAt:s.start)<=time)
+}
+export function need(time:number,progress:Progress,reduced=false){
+  const shot=currentShot(time,reduced)
   return shot&&!shot.ready?load(shot,progress):undefined
 }
 
-export function prefetch(time:number){
+// A cold deep link may land a second before a major change of set.
+// Estimate the shortfall from this navigation's actual transferred bytes.
+// Cache hits and small samples don't tell us the speed of the connection.
+export function transferRate(resources:PerformanceResourceTiming[]){
+  let begin=Infinity,end=0,bytes=0
+  for(const {startTime,responseEnd,transferSize} of resources){
+    if(transferSize<1024||responseEnd<=startTime)continue
+    begin=Math.min(begin,startTime);end=Math.max(end,responseEnd);bytes+=transferSize
+  }
+  return bytes>=300000&&end-begin>=250?1000*bytes/(end-begin):Infinity
+}
+export function reserve(time:number,rate:number,reduced=false){
+  const current=currentShot(time,reduced)
+  if(!current||!Number.isFinite(rate))return []
+  const seen=new Set(current.images)
+  const queue:HTMLImageElement[]=[]
+  let total=0,shortfall=0
   for(const shot of scenes){
-    if(time<shot.warmAt||shot.start<=time||shot.pending||shot.prefetched)continue
-    shot.prefetched=true
-    // An explicit visit will retry if the connection was interrupted.
-    load(shot).catch(()=>{})
+    if(shot.start<=time)continue
+    if(shot.start-time>(time?54:7))break
+    for(const image of shot.images){
+      if(seen.has(image)||image.src)continue
+      seen.add(image)
+      queue.push(image)
+      total+=sizes.get(image)??0
+    }
+    // Allow bandwidth for the audio range, plus a little decode time.
+    shortfall=Math.max(shortfall,total-rate*.66*Math.max(0,shot.stillAt-time-.2))
+  }
+  const buffer:HTMLImageElement[]=[]
+  let bytes=0
+  // Cap the head start. On the cover, a modest deficit needs only
+  // the three small Skunky layers, not another full background.
+  const limit=!time&&rate>150000?260000:800000
+  for(const image of queue){
+    const size=sizes.get(image)??0
+    if(bytes>=shortfall||bytes+size>limit)break
+    buffer.push(image);bytes+=size
+  }
+  return buffer
+}
+export function openAt(time:number,progress:Progress,reduced=false){
+  if(currentShot(time,reduced)?.ready)return need(time,progress,reduced)
+  const buffer=reserve(time,transferRate(performance.getEntriesByType('resource') as PerformanceResourceTiming[]),reduced)
+  if(!buffer.length)return need(time,progress,reduced)
+  return buffered(time,progress,buffer,reduced)
+}
+async function buffered(time:number,progress:Progress,buffer:HTMLImageElement[],reduced:boolean){
+  let done=0,total=0,extra=0,active=true
+  const current=need(time,(n,m)=>{done=n;total=m;progress(n+extra,m+buffer.length)},reduced)
+  const early=buffer.map(async image=>{
+    try{await decode(image)}catch{/* The next shot can retry a failed speculative download. */}
+    extra++
+    if(active)progress(done+extra,total+buffer.length)
+  })
+  // A speculative request must never hold the requested scene hostage.
+  let timeout=0
+  try{
+    await current
+    await Promise.race([Promise.all(early),new Promise(resolve=>{timeout=window.setTimeout(resolve,2200)})])
+  }finally{
+    active=false
+    clearTimeout(timeout)
+  }
+}
+
+// Warm one set at a time in playback order. A distant scene may use
+// spare bandwidth, but can't race the next transition. Leave its full
+// decode and any canvas construction until the scene's normal warm time.
+export function prefetch(time:number,lead=0){
+  for(const shot of scenes){
+    if(shot.start<=time||shot.ready)continue
+    if(shot.pending)return
+    if(shot.prefetched)continue // A failed warm is retried on an explicit visit.
+    if(time>=shot.warmAt){
+      shot.prefetched=true
+      load(shot).catch(()=>{})
+      return
+    }
+    if(shot.start>time+lead)continue
+    let busy=false
+    for(const image of shot.images){
+      if(!image.src){
+        image.fetchPriority='low'
+        image.decoding='async'
+        image.src=sources.get(image)!
+      }
+      if(!image.complete)busy=true
+    }
+    if(busy)return
   }
 }

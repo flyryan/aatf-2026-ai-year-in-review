@@ -1,7 +1,7 @@
 import {source} from '../overture/plates.ts'
 import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
 import {watch} from './typingFace.ts'
-import {boot,bootFrame,status} from './boot.ts'
+import {boot,bootFrame,firstPixel,status} from './boot.ts'
 import {ceiling,drawRoom} from './typingFrame.ts'
 import {command,enter,typedAt,may} from './timing.ts'
 import {typeCommand} from './paws.ts'
@@ -52,12 +52,12 @@ export function room(c:C,w:number,h:number,image:HTMLImageElement,t:number,view=
   }
 }
 
-function display(c:C,clip:HTMLCanvasElement,t:number){
+function display(c:C,clip:HTMLCanvasElement|undefined,t:number){
   c.save();c.clip(glass)
   c.fillStyle='#0b1017';c.fillRect(270,108,267,231)
   // Both the picture and the input line follow the tilt of the CRT.
   c.transform(1,-.126,.045,1,274,141)
-  c.drawImage(clip,-5,-5,253,175)
+  if(clip)c.drawImage(clip,-5,-5,253,175)
   const loading=t+may.winter-may.boot
   if(t<0)boot(c,clip,loading)
   c.fillStyle=tint(c,0,0,241,0,'#19223175','#15253500','#13273400','#07132000','#10203000','#0413255e')
@@ -97,7 +97,9 @@ export function winter(c:C,w:number,h:number,age:number,low:boolean,a:WinterArt)
   const t=low?(age<0?-3.48:age<2?.075:age<4.5?4.08:10.05):age
   c.save()
   room(c,w,h,a['typing-room'],t)
-  display(c,postcard(a).frame(t),t)
+  // The opaque boot screen hides the postcard until its first tile.
+  const clip=t+may.winter-may.boot>firstPixel?postcard(a).frame(t):undefined
+  display(c,clip,t)
   typeCommand(c,Math.max(t,0),a['empty-keys'],a['typing-room'])
   watch(c,Math.max(t,0),a['typing-room'],a['empty-keys'],ease(4.5,7.76,t))
   c.restore()

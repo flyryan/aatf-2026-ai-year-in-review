@@ -95,7 +95,10 @@ function stream(c:C,t:number,j:typeof jobs[number]){
 
 // Coordinates local to the CRT. Leave its rim, window reflection
 // and slight keystone intact throughout both May 19 stories.
-export function boot(c:C,clip:HTMLCanvasElement,t:number){
+// The rising mask clears y=171 at 3.836s. Until then the entire
+// postcard is below the bottom of the glass, even on a large retina CRT.
+export const firstPixel=3.8
+export function boot(c:C,clip:HTMLCanvasElement|undefined,t:number){
   const reveal=ease(powerOn+.17,powerOn+1.49,t)
   if(reveal>=1)return
   c.save()
@@ -106,7 +109,7 @@ export function boot(c:C,clip:HTMLCanvasElement,t:number){
     const k=rand(i+97)*.6+.12
     oval(c,rand(i*26)*254,rand(i*13.07)*170,k,k,'#c4e5f6ab')
   }
-  if(t>2.91)pixels(c,clip,t)
+  if(clip&&t>firstPixel)pixels(c,clip,t)
   for(const job of jobs)stream(c,t,job)
   const burst=pulse(t,powerOn+.09,.176)
   if(burst>.001){

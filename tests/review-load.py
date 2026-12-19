@@ -12,6 +12,7 @@ from film_browser import silence, state, seek
 parser=argparse.ArgumentParser()
 parser.add_argument('url')
 parser.add_argument('--phone',action='store_true')
+parser.add_argument('--sustained',action='store_true',help='Keep throttling on through the May camera move in Chrome')
 args=parser.parse_args()
 base=args.url.rstrip('/')+'/'
 assert urlsplit(base).hostname in ('127.0.0.1','localhost','::1')
@@ -35,8 +36,8 @@ with sync_playwright() as pw:
         return draw.call(this,im,...args)
       }
     }""")
-    def wait(js):
-        deadline=monotonic()+10
+    def wait(js,seconds=10):
+        deadline=monotonic()+seconds
         while not p.evaluate(js):
             assert monotonic()<deadline,(js,errors)
             p.wait_for_timeout(35)
@@ -47,6 +48,35 @@ with sync_playwright() as pw:
         p.goto(base+('#t='+str(at) if at!='' else ''),wait_until='commit')
         wait("document.querySelector('#start:not(:disabled)')&&document.querySelector('body:not(.loading)')")
 
+    if args.sustained and not args.phone:
+        session=ctx.new_cdp_session(p)
+        session.send('Network.enable')
+        session.send('Network.emulateNetworkConditions',dict(offline=False,latency=115,
+            downloadThroughput=200000,uploadThroughput=250000))
+        p.goto(base+'#t=274',wait_until='commit')
+        wait("document.body?.dataset.state==='paused'&&track.readyState>=1",40)
+        p.evaluate("""()=>{
+            window.stops=[]
+            const screen=document.querySelector('#screen')
+            new MutationObserver(records=>{
+              if(records.some(r=>r.attributeName==='aria-busy'))stops.push(track.currentTime)
+            }).observe(screen,{attributes:true,attributeFilter:['aria-busy']})
+            track.addEventListener('pause',()=>stops.push(track.currentTime))
+        }""")
+        p.keyboard.press('k')
+        wait('track.currentTime>299',50)
+        assert not p.evaluate('stops'),p.evaluate('stops')
+        assert not p.evaluate('missing'),p.evaluate('missing')
+        p.keyboard.press('k')
+        session.detach()
+        # A second visit can reuse the exact version of the same art.
+        load(290)
+        wait("document.body.dataset.state==='paused'")
+        transfers=p.evaluate("""()=>performance.getEntriesByType('resource')
+          .filter(r=>/\\/may\\/(typing-room|empty-keys)\\.webp\\?v=/.test(r.name))
+          .map(r=>r.transferSize)""")
+        assert transfers==[0,0],transfers
+        print('PASS. Cold 1.6 Mbps May playback, no scene pauses and both monitor images reused.')
     if not args.phone:
         # Count bytes already arriving for in-flight requests, including
         # media requests that the browser can end early after metadata.
@@ -83,7 +113,7 @@ with sync_playwright() as pw:
     # pause. Completing the download must respect that choice.
     load()
     held=[]
-    p.route('**/june/panel.webp',lambda r:held.append(r))
+    p.route('**/june/panel.webp*',lambda r:held.append(r))
     p.locator('#chapters button[data-jump="374"]').click()
     expect(p.locator('#status progress')).to_be_visible()
     assert held and p.evaluate('track.paused')
@@ -114,13 +144,13 @@ with sync_playwright() as pw:
     assert len(attempts)==2 and not p.evaluate('window.missing')
 
     # The latest jump wins, even when an earlier one completes later.
-    p.route('**/overture/skyline.webp',lambda r:held.append(r))
+    p.route('**/overture/skyline.webp*',lambda r:held.append(r))
     seek(p,32)
     expect(p.locator('#status progress')).to_be_visible()
     seek(p,134)
     wait("!document.querySelector('#screen[aria-busy]')&&!track.seeking")
     held.pop().continue_()
-    wait("performance.getEntriesByType('resource').some(e=>e.name.endsWith('skyline.webp'))")
+    wait("performance.getEntriesByType('resource').some(e=>new URL(e.name).pathname.endsWith('skyline.webp'))")
     assert p.evaluate('track.paused&&Math.abs(track.currentTime-134)<.05')
     assert not p.evaluate('window.missing')
     load(0)

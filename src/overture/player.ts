@@ -1,4 +1,4 @@
-import {resource,soundtrack,streaming,need,prefetch} from './stream.ts'
+import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -47,6 +47,7 @@ export function player(options:Options){
   let film:Film|undefined
   let starting=true,buffering=false,request=0,notice=0,waitingAudio=0
   let dragging=false,scrub=0,preview:number|undefined
+  const lookAhead=48
   const still=document.getElementById('still')
   const game=document.querySelector<HTMLButtonElement>('#challenge')
   let coverReady=true
@@ -75,7 +76,7 @@ export function player(options:Options){
   audio.preload=soundtrack?'metadata':'auto'
   audio.src=soundtrack||resource(options.score)
   audio.addEventListener('loadedmetadata',()=>{
-    if(!poster&&time>0)audio.currentTime=time
+    if(time>0)audio.currentTime=time
   })
   if(streaming){
     // The native media clock can also wait for a new byte range after
@@ -169,13 +170,24 @@ export function player(options:Options){
     const atEnd=time===length
     time=Math.max(0,Math.min(t,length))
     epoch=performance.now()-time*1000
-    if(audio.readyState>0)audio.currentTime=time
+    if(audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
     if(time===length)pause()
     else if(atEnd)state()
     const interrupted=buffering
     if(waitForArt())return
     render()
     if(interrupted&&playing)run()
+    if(!playing)preroll()
+  }
+  // On a settled pause, give the next cut a head start. Never download
+  // the intervening scenes on a long swipe or animate a paused frame.
+  let primeTimer=0
+  function preroll(){
+    if(!streaming||poster||!time||time>=length)return
+    clearTimeout(primeTimer)
+    primeTimer=window.setTimeout(()=>{
+      if(!playing&&!buffering&&!dragging&&!document.hidden)prefetch(time,lookAhead)
+    },160)
   }
   function tick(now:number){
     if(poster){
@@ -195,7 +207,7 @@ export function player(options:Options){
       }
       if(streaming){
         if(waitForArt())return
-        prefetch(time)
+        prefetch(time,lookAhead)
       }
       render()
       film?.prepareNext?.(time)
@@ -207,10 +219,10 @@ export function player(options:Options){
   // On a cold seek, hold the last complete frame and the music at the
   // requested position. The latest jump owns the resume, even if an older
   // request finishes later. Pause, drag and backgrounding still win.
-  function waitForArt(gesture=false){
+  function waitForArt(gesture=false,launch=false){
     if(!streaming)return false
     const id=++request
-    const task=need(time,(done,total)=>{if(id===request)meter(done,total)})
+    const task=(launch?openAt:need)(time,(done,total)=>{if(id===request)meter(done,total)},reduced)
     if(buffering)clearLoad()
     if(!task)return false
     buffering=true
@@ -237,6 +249,7 @@ export function player(options:Options){
       clearLoad()
       resize()
       if(playing)run()
+      else preroll()
     },()=>{
       if(id!==request)return
       clearLoad()
@@ -273,7 +286,7 @@ export function player(options:Options){
     state()
     if(launch||fromStart)document.body.classList.add('away')
     else showControls()
-    if(waitForArt(true))return
+    if(waitForArt(true,launch||fromStart))return
     render()
     run()
   }
@@ -298,7 +311,10 @@ export function player(options:Options){
     if(value===reduced)return
     reduced=value;syncIcons()
     message(reduced?'Reduced motion':'Full motion')
+    const interrupted=buffering
+    if(!poster&&!starting&&waitForArt())return
     render()
+    if(interrupted&&playing)run()
   }
 
   icon('close','close','Close sources','Esc')
@@ -398,22 +414,33 @@ export function player(options:Options){
     film=await options.load(el)
     resize()
     if(streaming){
-      await need(direct?Math.max(0,Math.min(length,Number(at))):0,meter)
+      // Let the soundtrack seek in parallel with the art for a deep link.
+      if(direct){
+        time=Math.max(0,Math.min(length,Number(at)))
+        if(audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
+      }
+      await openAt(time,meter,reduced)
+      if(direct&&time>0)prefetch(time,lookAhead)
     }else film.prepare()
     starting=false
     if(!direct&&streaming){
       // The page already shows the film's own cover. Start the opening as
       // soon as the printed page is ready. Skunky can come to life while
       // the viewer chooses a chapter, without blocking that choice.
-      const animated=need(-1,()=>{})
-      if(still&&animated){
+      if(still){
         still.classList.add('waiting')
         coverReady=false
-        animated.then(()=>{
-          coverReady=true
-          if(poster)render()
-        },()=>{/* Keep the still. The first room shot retries its art. */})
-      }else await animated
+        // A quick chapter tap skips the two unused cover backgrounds.
+        // The original animated cover still plays if the viewer stays.
+        window.setTimeout(async()=>{
+          if(!poster)return
+          try{
+            await need(-1,()=>{})
+            coverReady=true
+            if(poster)render()
+          }catch{/* Keep the still. The first room shot retries its art. */}
+        },440)
+      }else await need(-1,()=>{})
     }
     if(!direct)render()
     document.body.classList.remove('loading')

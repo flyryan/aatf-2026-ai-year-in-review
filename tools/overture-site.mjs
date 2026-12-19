@@ -19,9 +19,14 @@ const site=process.env.REVIEW_OUTPUT||'working/overture/site'
 // served locally without replacing the currently approved release.
 if(site!=='working/overture/site'&&site!=='working/'+media+'/site')throw Error('Unexpected REVIEW_OUTPUT')
 const dest=name=>join(site,name)
+const cels={}
 const copy=(from,name)=>{
   mkdirSync(dirname(dest(name)),{recursive:true})
   copyFileSync(join(from,name),dest(name))
+  if(name.endsWith('.webp')&&!name.startsWith('brand/')){
+    const data=readFileSync(dest(name))
+    cels[name]=[createHash('sha256').update(data).digest('hex').slice(0,16),data.length]
+  }
 }
 let html=readFileSync(join(bundle,cut+'.html'),'utf8')
 const bundled=[...html.matchAll(/(?:src|href)="\.\/(assets\/[\w-]+\.(?:js|css))"/g)].map(m=>m[1])
@@ -126,7 +131,13 @@ const metadata=`  <meta name="description" content="${description}">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Skunky at his desk in the AI News Daily newsroom.">
   <meta name="twitter:card" content="summary_large_image">`
-const page=html.replace('<script type="module"', '<meta name="film-audio" content="./'+scoreFile+'">\n  <script type="module"')
+// Give each full-resolution plate a stable cache key across releases.
+// The hosted player can also estimate the cost of the next transition.
+const manifest=JSON.stringify(cels)
+if(!/^[a-z0-9_./,"{}[\]:-]+$/i.test(manifest))throw Error('Unexpected film asset path')
+const page=html.replace('<script type="module"', `<meta name="film-cels" content='${manifest}'>
+  <meta name="film-audio" content="./${scoreFile}">
+  <script type="module"`)
 if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENROUTER_API_KEY|\.env\b/i.test(page))throw Error('Private reference in public page')
 writeFileSync(dest('index.html'),page.replace('</head>',metadata+'\n</head>'))
 writeFileSync(dest('robots.txt'),'User-agent: *\nDisallow: /\n')
@@ -147,6 +158,8 @@ writeFileSync(dest('_headers'),`/*
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+${['overture',...included].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))

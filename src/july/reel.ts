@@ -153,7 +153,7 @@ export class July{
   }
   frameAt(time:number,low=false){
     const t=time-july.start
-    if(t<22||t>52)releaseVault()
+    if(t<13||t>52)releaseVault()
     if(t<27||t>57)releaseBrass()
     if(t<0||(!low&&t===0)){this.previous.frameAt(time,low);return}
     const {width:w,height:h}=this.canvas,c=this.c

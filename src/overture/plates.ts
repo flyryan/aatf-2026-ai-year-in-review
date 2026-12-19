@@ -6,9 +6,9 @@ export const source=(image:HTMLImageElement)=>prepared.get(image)??image
 
 type Span=readonly [start:number,end:number,...images:HTMLImageElement[]]
 async function decode(image:HTMLImageElement){
-  const response=await fetch(image.src,{cache:'force-cache'})
-  if(!response.ok)throw Error('Missing image')
-  return createImageBitmap(await response.blob())
+  // Reuse the browser's image request, including its decoded pixels.
+  await image.decode()
+  return createImageBitmap(image)
 }
 
 export function ahead(spans:readonly Span[],load=decode){

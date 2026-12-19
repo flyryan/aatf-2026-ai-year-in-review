@@ -8,13 +8,14 @@ import {type Art,mayArt} from './art.ts'
 import {documents,workshop} from './desk.ts'
 import {colossus,funding} from './colossus.ts'
 import {prepareWinter,winter} from './winter.ts'
+import {firstPixel} from './boot.ts'
 import {compass} from './compass.ts'
 import {hall,lamps} from './hall.ts'
 import {workflows} from './workflows.ts'
 import {caption} from './captions.ts'
 import {instrument} from './instrument.ts'
 import {dispatch} from './dispatch.ts'
-import {bridge,inFlight} from './recovery.ts'
+import {bridge,inFlight,roomEnters} from './recovery.ts'
 import {atlas} from './atlas.ts'
 
 export {length} from './timing.ts'
@@ -36,21 +37,37 @@ export class May{
     this.board=instrument(canvas,(t,low)=>this.frameAt(start+may.compass+t,low))
     if(streaming){
       const {stock,walnut,memphis,nightdesk,bell,teleprinter,wingPlate,study,character:p}=a
-      const desk=[stock,walnut,a.workbench,a['portrait-bench']]
-      const wire=[nightdesk,bell,teleprinter,stock,wingPlate]
-      const monitor=[a['typing-room'],a['empty-keys'],a.plaster,a.meadow,a.coast]
+      const workshop=[a.workbench,a['portrait-bench']]
+      const printer=[nightdesk,bell,teleprinter,stock]
+      const wire=[...printer,wingPlate]
+      const terminal=[a['typing-room'],a['empty-keys']]
+      const monitor=[...terminal,a.plaster,a.meadow,a.coast]
       const drawing=[p.head,p.tail,p.torso,study,a.cheek,a.grasp,walnut,a.board]
       const wings=()=>{void a.specimen.wings}
       // Include both sides of every moving cut. A direct link to the
       // middle of a dissolve renders the same pixels as continuous play.
-      scene(start,desk)
-      scene(start+may.colossus-cuts[2],[...desk,memphis])
-      scene(start+may.wire-cuts[3],[memphis,...wire],wings)
-      scene(start+46.17,[...wire,...monitor],()=>{wings();prepareWinter(a)})
-      scene(start+51,monitor,()=>prepareWinter(a))
+      scene(start,[stock,walnut])
+      scene(start+may.fold-cuts[1],[stock,walnut,...workshop])
+      scene(start+may.fold+cuts[1],workshop)
+      scene(start+may.colossus-cuts[2],[...workshop,memphis])
+      scene(start+may.colossus+cuts[2],[memphis])
+      scene(start+may.wire-cuts[3],[memphis,...printer])
+      scene(start+may.wire+cuts[3],printer)
+      // The butterfly first enters at 4.92s in the reduced-motion cut.
+      scene(start+may.wire+4.9,wire,wings)
+      // The camera crosses the window post before the CRT lights up.
+      // The postcard is first visible at boot in reduced motion.
+      scene(start+roomEnters,[...wire,...terminal],wings)
+      scene(start+may.boot,[...terminal,wingPlate],wings)
+      scene(start+51,terminal)
+      scene(start+may.boot+firstPixel,monitor,()=>prepareWinter(a),start+may.boot-14,start+may.boot)
       scene(start+may.compass-cuts[7],[...monitor,...drawing],()=>prepareWinter(a))
-      scene(start+may.compass+1,drawing)
-      scene(start+may.nexus-cuts[9],[a.astronomy,wingPlate,a.hall],()=>{wings();lamps(a)})
+      scene(start+may.compass+cuts[7],drawing)
+      scene(start+may.compass+5.62,[walnut,a.board])
+      scene(start+may.compass+15.17,[]) // The lattice is entirely procedural.
+      scene(start+may.nexus,[a.astronomy])
+      scene(start+may.hall-cuts[9],[a.astronomy,wingPlate,a.hall],()=>{wings();lamps(a)})
+      scene(start+may.hall+cuts[9],[wingPlate,a.hall],()=>{wings();lamps(a)})
       scene(start+may.funding-cuts[10],[a.hall,wingPlate,stock,walnut,a.print],()=>{wings();lamps(a)})
       scene(start+may.book-cuts[11],[stock,walnut,a.print,study,p.head,p.tail,a.rest])
     }
