@@ -1,0 +1,11 @@
+{
+  "prompt": "Draw a precisely FRONT-ON architectural elevation of a single isolated London Tower Bridge neo-Gothic stone tower for use on a 3D model in this animated film. Flat orthographic view from the river like the first reference. One tower alone including its entire low flared stone pier base down to a flat dark mossy waterline at the bottom. Include its four pointed slate turrets with little golden spikes above the central steep slate roof, pale warm stone blocks with thin ink outlines, golden window light in deep indigo recessed arrow windows, tall vertical ribs of cream stone, intricate gothic detailing. The tower stands in deep warm violet shadow lit by low amber light on the right edge. Tall and narrow, symmetrical, upright, parallel vertical lines. The wide stone foundation is only the bottom 18% of its height. Fill the height with a small clear margin above and below. TRUE transparent background. No other tower, no cables or suspension, no road, no walkway extending from the sides, no bridge decking, no water or sky or landscape or figures or flags. Only the single tower from pinnacles to foundation. Match the same luxurious hand-painted cel animation as these references. No lettering.",
+  "refs": [
+    "masters/august-thames.png",
+    "masters/september-vires.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 978
+}
