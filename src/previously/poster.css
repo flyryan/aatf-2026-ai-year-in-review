@@ -1,0 +1,40 @@
+/* The original artwork has characters at both edges. Frame the exhibition
+   copy with the controls in the margins so nobody wears a title or a button. */
+#poster{background:none}
+body[data-state=poster]{--picture:min(100vw,136.88vh);--gutter:clamp(3vw,calc((100vw - var(--picture)) / 2),16vw)}
+body[data-state=poster] .brand{left:var(--gutter);top:5.9vh;transform:translateY(-50%)}
+body[data-state=poster] .brand img{width:clamp(34px,6.6vh,65px)}
+body[data-state=poster] #modes{right:var(--gutter);top:5.9vh;transform:translateY(-50%)}
+body[data-state=poster] .cover{position:absolute;inset:0;transform:none;pointer-events:none}
+body[data-state=poster] h1{position:absolute;top:5.9vh;left:50%;transform:translate(-50%,-50%);font-size:min(2.48vw,4.2vh);line-height:1.05;letter-spacing:-.025em;white-space:nowrap}
+body[data-state=poster] h1 br{display:none}
+body[data-state=poster] #start{position:absolute;pointer-events:auto;left:var(--gutter);bottom:5.9vh;transform:translateY(50%);margin:0}
+body[data-state=poster] .seal{width:clamp(42px,7vh,74px)}
+body[data-state=poster] .credit{left:auto;right:var(--gutter);bottom:5.9vh;transform:translateY(50%);width:clamp(77px,14vh,146px)}
+@media(max-aspect-ratio:28/25){
+  body[data-state=poster]{--gutter:var(--pad)}
+  body[data-state=poster] h1{left:var(--gutter);top:calc(50vh - 28vw);transform:translate(0,-120%);font-size:min(9.55vw,5.8vh)}
+  body[data-state=poster] h1 br:first-of-type{display:inline}
+  body[data-state=poster] .brand,body[data-state=poster] #modes{top:max(7vh,35px)}
+  body[data-state=poster] .brand img{width:clamp(34px,5vh,52px)}
+  body[data-state=poster] .credit,body[data-state=poster] #start{bottom:clamp(41px,calc(50vh - 28vw - 76px),36vh)}
+  body[data-state=poster] .credit{width:clamp(71px,20vw,105px)}
+}
+@media(aspect-ratio>28/25) and (max-width:940px){
+  body[data-state=poster]{--gutter:clamp(3vw,calc((100vw - var(--picture)) / 2),7vw)}
+  body[data-state=poster] .brand{font-size:0;gap:0}
+  body[data-state=poster] h1{left:43%;font-size:3.12vw}
+}
+@media(aspect-ratio>28/25) and (max-width:680px){
+  body[data-state=poster] h1{left:39%;font-size:min(3.02vw,5.2vh)}
+  body[data-state=poster] .seal{width:36px}
+}
+
+@media(aspect-ratio>28/25) and (max-height:440px){
+  body[data-state=poster] #modes,body[data-state=poster] .brand,body[data-state=poster] h1{top:7.84vh}
+  body[data-state=poster] .credit,body[data-state=poster] #start{bottom:7.84vh}
+}
+@media(aspect-ratio>28/25) and (max-width:510px){
+  body[data-state=poster] h1{font-size:2.92vw;left:38%}
+  body[data-state=poster] #modes{gap:0;right:0}
+}

@@ -1,4 +1,4 @@
-import {player} from '../overture/player.ts'
+import {player} from '../previously/player.ts'
 import {chapterNotes} from '../overture/chapters.ts'
 import {prepareGame} from '../march/play.ts'
 import {length,start} from './timing.ts'
