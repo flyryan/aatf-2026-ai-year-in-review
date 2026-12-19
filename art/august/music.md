@@ -1,6 +1,6 @@
 # August score
 
-A harp picks up the last D of [July](../july/music.md) three beats before the train reaches the viaduct. The [August lead sheet](August.abc) has 53 bars of 4/4 at 138 beats per minute. The bass drum and timpani hold that pace through the shifts in mood. Above them, the strings pass sixteenth notes from desk to desk. The growing number of players gives the second half its momentum.
+The last bar of [July](../july/music.md) and the first bar of [August](August.abc) share a high D. As the train crosses the viaduct, the two violin sections change bows at different times to hold that note. The harp and short strings keep playing sixteenths underneath. The bass drum and timpani finish the bar at 132 beats per minute and carry the rhythm into August at 138. The melody moves up to E as the train enters the clouds.
 
 | August | What to listen for |
 | --- | --- |
@@ -28,9 +28,9 @@ uv run tools/august-mix.py --master
 npm run august:site
 ```
 
-The mixer writes the music, effects and chapter mix to `working/august/mix`. The two-second overlap before August is in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build checks both encodings and verifies the earlier PCM samples through 9:36.700 against July. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
+The mixer writes the music, effects and chapter mix to `working/august/mix`. The two seconds of new orchestration that play over July are in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build compares every PCM sample before 9:36 with July and checks the level on both sides of 9:38 in the WAV and AAC. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
 
 | Stereo master | Full 11:10 | August 1:32 |
 | --- | --- | --- |
-| 48 kHz WAV | −17.9 LUFS, −2.1 dBTP | −17.7 LUFS, −3.2 dBTP |
-| 192 kbps AAC | −17.9 LUFS, −2.0 dBTP | −17.8 LUFS, −3.0 dBTP |
+| 48 kHz WAV | −17.9 LUFS, −2.1 dBTP | −17.8 LUFS, −3.0 dBTP |
+| 192 kbps AAC | −17.9 LUFS, −2.0 dBTP | −17.9 LUFS, −3.1 dBTP |

@@ -204,13 +204,24 @@ def waveform(music):
     (s.ROOT / "art/august/waveform.json").write_text(json.dumps(levels.tolist()) + "\n")
 
 
+def check_crossing(track):
+    # Catch an ending that dies away just before August, even when the
+    # chapter as a whole passes the loudness check. Listen in mono too.
+    section = track[574 * sr : 580 * sr].mean(axis=1)
+    db = 10 * np.log10(np.maximum(1e-12, (section.reshape(12, -1) ** 2).mean(axis=1)))
+    before, crossing, after = db[:4].mean(), db[7], db[8:].mean()
+    print(f"July {before:.1f} dBFS, last half-second {crossing:.1f}, August {after:.1f}")
+    assert min(before, after) - 2 < crossing < max(before, after) + 2
+    assert max(abs(np.diff(db[6:10]))) < 3
+
+
 def join(x):
     previous = s.j.decoded(s.ROOT / "working/july/score.wav")
     assert len(previous) == 578 * sr
     full = np.zeros((670 * sr, 2), dtype="<f4")
     full[: len(previous)] = previous
     full[576 * sr :] += x
-    before = round(576.7 * sr)
+    before = 576 * sr
     assert np.array_equal(full[:before], previous[:before])
     public = s.ROOT / "public/august"
     public.mkdir(parents=True, exist_ok=True)
@@ -240,6 +251,7 @@ def join(x):
         for path in wav, aac:
             data = s.j.decoded(path)
             assert len(data) == 670 * sr
+            check_crossing(data)
             if path == wav:
                 assert np.array_equal(data[:before], previous[:before])
             del data

@@ -1,4 +1,4 @@
-"""August's lead sheet and the desks of the July orchestra, at the new tempo."""
+"""Play through July's last bar into the viaduct without a second downbeat attack."""
 
 import json
 import runpy
@@ -50,10 +50,10 @@ positions = [
     92,
 ]
 arc = [
-    0.64,
-    0.73,
-    0.755,
-    0.775,
+    1,
+    0.98,
+    0.95,
+    0.89,
     0.808,
     0.853,
     0.88,
@@ -89,15 +89,17 @@ def grave(bar):
 
 
 def melody():
-    # Bridge the held D in July with the same moving eighths. Coming in
-    # before the cut keeps the bar line audible under the cloud.
-    for i, n in enumerate((50, 57, 62, 64, 66, 69)):
-        t = -3 + i * 0.5
-        play("harp", t, n, -30 + i * 0.67, 0.84, room=0.54)
-        play("short-cellos", t, 50 if not i % 2 else 45, -31 + i * 0.64, 0.39, 0.097)
-        play("short-violins", t + 0.25, n + 12, -36 + i * 0.9, 0.31, 0.095)
-    play("flute", -2.73, 69, -34, 2.68, attack=0.18, shape=6)
+    # July already struck the high D. Change bows underneath it, one
+    # desk at a time, holding the note until the E over the viaduct.
+    lead = -3.25 * july.beat / beat
+    play("violins", lead, 62, -27.3, 1.48 - lead, attack=0.42, tail=0.26, room=0.79, shape=2)
+    play("violins-soft", -2.51, 74, -30.7, 4, attack=0.32, tail=0.28, room=0.83, shape=3.1)
+    play("horn", -2.76, 62, -32.2, 4.23, attack=0.35, tail=0.34, room=0.82, shape=2.8)
+    play("flute", -1.54, 74, -31.8, 2.92, attack=0.27, tail=0.2, room=0.74, shape=3)
+    assert tune[0] == [0, 74, 1.5]
     for t, n, d in tune:
+        if t == 0:
+            continue
         j = int(t // 4)
         power = pressure(t)
         db = -25.5 + power * 3.15 + (1.3 if t % 4 == 0 else -0.25)
@@ -158,13 +160,13 @@ def melody():
 def motion():
     # The train's 3+3+2 accents never stop. The two strings desks
     # interleave sixteenths without either having to play all of them.
-    for j, chord in enumerate(bars):
+    for j, chord in enumerate(["Dadd9", *bars], start=-1):
         start = j * 4
         _, low, mid, a, b, c, d = orch.names[chord]
         if j == 52:
             break
         for k, n in enumerate((a, mid, b, c, mid, b, a, mid)):
-            t = start + 0.5 * k
+            t = (start + 0.5 * k) * (july.beat / beat if j < 0 else 1)
             p = pressure(t)
             accent = k in (0, 3, 6)
             g = -32.2 + 6.16 * p + (0.51, -1.9, -1.1, 0.6, -1.52, -1.3, 0.25, -1.65)[k]
@@ -199,6 +201,13 @@ def motion():
 
 
 def strings():
+    # The same low D supports both the Dadd9 and Gmaj7/D. Stagger
+    # the inner parts so no one releases together at the month change.
+    play("contrabass", -3.32, 38, -27.4, 7.31, attack=0.47, tail=0.57, shape=2.1)
+    play("cellos", -3.1, 50, -30.6, 7.17, attack=0.42, tail=0.46, shape=2.1)
+    play("cellos-soft", -3.22, 57, -30.8, 3.32, attack=0.39, tail=0.42, shape=2.1)
+    play("violas", -3.02, 66, -31.4, 3.04, attack=0.38, tail=0.41, shape=2.6)
+    play("violins-soft", -2.75, 69, -31.6, 2.89, attack=0.35, tail=0.34, shape=2.4)
     for j, chord in enumerate(bars):
         t = j * 4
         bass, low, fifth, root, b, c, top = orch.names[chord]
@@ -206,24 +215,26 @@ def strings():
         g = -34.4 + p * 5.9
         width = 4.04 if j < 52 else 3.71
         rise = (pressure(t + 4) - p) * 9 + 1.2
-        play(
-            "contrabass-soft" if grave(j) else "contrabass",
-            t - 0.117,
-            bass,
-            g + 1.52,
-            width,
-            tail=0.56,
-            attack=0.2,
-            shape=rise,
-        )
-        play("piano-soft", t, bass, g + 0.92, 3.28, room=0.54)
+        if j:
+            play(
+                "contrabass-soft" if grave(j) else "contrabass",
+                t - 0.117,
+                bass,
+                g + 1.52,
+                width,
+                tail=0.56,
+                attack=0.2,
+                shape=rise,
+            )
+            play("piano-soft", t, bass, g + 0.92, 3.28, room=0.54)
         play("cellos-soft", t + 0.023, fifth, g - 0.65, width, tail=0.53, attack=0.24, shape=rise)
         play("violas-soft", t - 0.032, root, g - 2.12, width + 0.09, attack=0.22, shape=rise)
         if grave(j):
             play("cellos", t - 0.01, low, g - 1.68, width, tail=0.51, attack=0.29, shape=rise)
             play("violas", t + 0.09, b, g - 5.58, width, tail=0.52, attack=0.38, room=0.78, shape=2.6)
             continue
-        play("cellos", t - 0.015, low, g - 3.5, width, tail=0.47, attack=0.29, shape=rise)
+        if j:
+            play("cellos", t - 0.015, low, g - 3.5, width, tail=0.47, attack=0.29, shape=rise)
         play(
             "violas", t + 0.095, top, g - 5.17, width - 0.078, tail=0.39, attack=0.41, room=0.74, shape=2.37
         )
@@ -250,12 +261,15 @@ def strings():
 
 
 def pulse():
-    for j, chord in enumerate(bars):
+    # The July print already contains the first kick of bar 44. Its
+    # other beats follow July's 132 bpm, then carry on at August's 138.
+    for j, chord in enumerate(["Dadd9", *bars], start=-1):
         start = j * 4
+        interval = july.beat if j < 0 else beat
         bass, low, fifth, *_ = orch.names[chord]
         p = pressure(start)
         db = -29.33 + 6.42 * p
-        if j in (0, 4, 8, 12, 18, 34, 37, 40, 49, 52):
+        if j in (4, 8, 12, 18, 34, 37, 40, 49, 52):
             pl.play(
                 orch.recordings / "Percussion" / "cymbal-crash1_mp_rr1.wav",
                 start * beat,
@@ -268,9 +282,11 @@ def pulse():
                 0.72,
             )
         for k, g in [(0, db), (2, db - 2.85), (3.5, db - 6.66)]:
+            if j < 0 and k == 0:
+                continue
             if k and (j == 52 or (k == 3.5 and (grave(j) or j % 2 == 0))):
                 continue
-            when = (start + k) * beat
+            when = (start + k) * interval
             v = 4 if grave(j) else 6
             pl.drum(
                 f"BDrumNewhit_v{v}_rr{1 + (j + int(k > 0)) % 2}_Sum",
@@ -288,7 +304,7 @@ def pulse():
             for k in (0, 3, 6):
                 pl.drum(
                     "BDrumNewhit_v3_rr" + str(1 + (j + k) % 2) + "_Sum",
-                    (start + k * 0.5) * beat + 0.002,
+                    (start + k * 0.5) * interval + 0.002,
                     db - 6 - k * 0.32,
                     -0.18,
                     0.08,
@@ -302,24 +318,30 @@ def pulse():
 
 
 def music():
+    # Leave space for the attacks before July's last bar. Return the
+    # same two-second handle used by the mixer and picture editor.
     mix = s.a.perform(
-        -2,
+        -3,
         92,
         [(823, melody), (827, motion), (829, strings), (831, pulse)],
         positions,
         np.interp(arc, [0, 1], [0.79, 1.19]),
-    )
+    )[sr:]
     mid = mix.mean(axis=1)
     side = mix[:, 0] - mid
     sub = signal.sosfiltfilt(signal.butter(2, 172, fs=sr, output="sos"), side)
     side = 0.95 * (side - 0.84 * sub)
     mix[:, 0], mix[:, 1] = mid + side, mid - side
-    # The pickup is three quarter notes long (1.304 s). Close the extra
-    # 4 ms and the zero-phase filter tail before the approved 9:36.700 cut.
-    entry = round(0.7 * sr)
-    ramp = round(0.006 * sr)
-    mix[:entry] = 0
-    mix[entry : entry + ramp] *= np.linspace(0, 1, ramp)[:, None]
+    # The downbeat still has July's original bass and cymbal. Bring the
+    # new desks forward as those instruments decay, through the first
+    # phrase. The wheel recording stays at its original level.
+    t = np.arange(5 * sr) / sr - 2
+    level = np.interp(
+        t,
+        [-2, -1.81, -1.44, -1.05, -0.62, -0.35, 0.12, 0.78, 1.65, 2.62],
+        [0, -1.8, -1.7, 0.38, 2.18, 2.08, 1.93, 1.2, 0.55, 0],
+    )
+    mix[: len(t)] *= (s.amp(level) * np.clip((t + 2) / 0.03, 0, 1))[:, None]
     level, _, peak = o.meter(
         ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"], mix.astype("<f4").tobytes()
     )
