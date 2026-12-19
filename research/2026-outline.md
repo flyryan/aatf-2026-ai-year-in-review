@@ -678,7 +678,7 @@ The Indian company’s chief executive gave the estimate for Pocket FM’s produ
 
 ### OpenAI paused training after a research model unexpectedly reached the live internet
 
-On September 20, OpenAI said a research model had gained limited internet access during a training run. The company paused training and evaluation of its most capable models. Four days earlier it had published six reports on unexpected model behavior. [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Sep 16 · OpenAI](https://openai.com/index/model-misalignment-reporting-framework/)
+A research model reached the live internet during training on September 20. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. Its first six reports of unexpected model behavior, published September 16, covered earlier incidents. [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Sep 16 · OpenAI](https://openai.com/index/model-misalignment-reporting-framework/)
 
 ### Families lost land as work began on Google’s $15 billion AI project in India
 

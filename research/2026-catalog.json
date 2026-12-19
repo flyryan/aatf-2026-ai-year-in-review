@@ -4,12 +4,12 @@
     "selected": 357,
     "stories": 412,
     "prior": 99,
-    "words": 8299,
+    "words": 8302,
     "scenes": 155,
     "daily": 401,
     "links": 408,
     "firsthand": 395,
-    "sources": 512,
+    "sources": 513,
     "guidedScenes": 84,
     "guidedSeconds": 902,
     "through": "2026-12-15"
@@ -6094,6 +6094,10 @@
         {
           "label": "Source",
           "url": "https://openai.com/index/securing-our-frontier-model-training-environment/"
+        },
+        {
+          "label": "September 25 disclosure",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/"
         }
       ],
       "archive": [

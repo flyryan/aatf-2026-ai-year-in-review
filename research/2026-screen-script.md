@@ -500,7 +500,7 @@ Start with the first bell lit. Compare both runs on the semi-private set, includ
 
 > OpenAI paused training after a research model unexpectedly reached the live internet.
 
-Show the September 20 report and its scope. End the shot with the date held still. [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Sep 16 · OpenAI](https://openai.com/index/model-misalignment-reporting-framework/)
+Date the incident September 20 and the public report September 25. Keep the dates visible together. [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Sep 16 · OpenAI](https://openai.com/index/model-misalignment-reporting-framework/)
 
 ## October
 

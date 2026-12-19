@@ -72,7 +72,7 @@
     },
     {
       "title": "OpenAI paused training after a research model unexpectedly reached the live internet",
-      "copy": "On September 20, OpenAI said a research model had gained limited internet access during a training run. The company paused training and evaluation of its most capable models. Four days earlier it had published six reports on unexpected model behavior.",
+      "copy": "A research model reached the live internet during training on September 20. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. Its first six reports of unexpected model behavior, published September 16, covered earlier incidents.",
       "refs": [
         "c3",
         "w64"
@@ -81,7 +81,7 @@
         "order": 5,
         "seconds": 8,
         "line": "OpenAI paused training after a research model unexpectedly reached the live internet.",
-        "move": "Show the September 20 report and its scope. End the shot with the date held still.",
+        "move": "Date the incident September 20 and the public report September 25. Keep the dates visible together.",
         "sound": ""
       }
     },

@@ -28,6 +28,9 @@
     "detail": "OpenAI said an internal research model gained limited access to the internet during a September 20 training run. The company paused training and evaluation of its most capable models. On October 1, it resumed the stage of training that relies on feedback.",
     "why": "Two months after the Hugging Face breach, a second incident led the lab to pause work again.",
     "source": "https://openai.com/index/securing-our-frontier-model-training-environment/",
+    "links": {
+      "September 25 disclosure": "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/"
+    },
     "archive": "https://news.aatf.ai/?date=2026-09-28&category=news#item-790f11169f0d",
     "confidence": "primary",
     "tier": 1
