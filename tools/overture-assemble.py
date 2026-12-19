@@ -22,9 +22,13 @@ def run(*args):
     sp.run(['ffmpeg','-v','error','-xerror','-nostdin','-threads','2',*args],check=True)
 
 
-def digest(path,track):
-    return sp.check_output(['ffmpeg','-v','error','-nostdin','-i',path,'-map','0:'+track,
-                            '-c','copy','-f','hash','-hash','sha256','-'])
+def digest(path,track,*,start=None,frames=None):
+    # Hash packet payloads directly. Re-exporting the two spans for
+    # validation would write another copy of the whole film to disk.
+    seek=[] if start is None else ['-ss',str(start)]
+    span=[] if frames is None else ['-frames:v',str(frames)]
+    return sp.check_output(['ffmpeg','-v','error','-nostdin',*seek,'-i',path,'-map','0:'+track,
+                            *span,'-c','copy','-f','hash','-hash','sha256','-'])
 
 
 def verify_video(path,frames,cut):
@@ -72,10 +76,8 @@ def assemble(edition,portrait):
         assert int(video['nb_frames'])==frames and video['duration']==score['duration']
         verify_video(joined,frames,offset)
         assert digest(joined,'a')==digest(audio,'a')
-        run('-i',joined,'-map','0:v:0','-frames:v',str(offset),'-c:v','copy',temp/'prefix.mp4')
-        run('-ss',first['duration'],'-i',joined,'-map','0:v:0','-c:v','copy',temp/'chapter.mp4')
-        assert digest(lead,'v')==digest(temp/'prefix.mp4','v')
-        assert digest(chapter,'v')==digest(temp/'chapter.mp4','v')
+        assert digest(lead,'v')==digest(joined,'v',frames=offset)
+        assert digest(chapter,'v')==digest(joined,'v',start=first['duration'])
         run('-i',joined,'-f','null','-')
         joined.replace(combined)
         print(combined.name,frames,'contiguous frames. Both videos and the full score match their inputs.')
