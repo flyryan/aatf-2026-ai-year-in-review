@@ -10,7 +10,7 @@ export const intoCity=(t:number)=>ease(29.18,through,t)
 export const intoCabin=(t:number)=>ease(30.94,32.57,t)
 export function skyline(w:number,h:number,t:number){
   const drift=ease(29.68,32.43,t)
-  return shot(w,h,608+18*drift,227+4*drift,Math.min(311,274*w/h),.5,.5)
+  return shot(w,h,608+18*drift,191+4*drift,Math.min(311,274*w/h),.5,.5)
 }
 
 // Frame an anchor in the two views before interpolating magnification.
@@ -33,6 +33,16 @@ export function screenCamera(start:Frame,t:number){
 export function cabinCamera(end:Frame,t:number){
   return dolly(skyline(end.w,end.h,t),end,604,219,intoCabin(t))
 }
+
+// Only the distant town is seen through the glass. The frame, wooden sill,
+// dock, phone, its cast shadow and both of Skunky's paws share this lens.
+export function interior(far:Frame,t:number):Frame{
+  const d=.209+.791*intoCabin(t)
+  if(d===1)return far
+  return {...far,width:far.width*d,left:718+(far.left-718)*d,top:205+(far.top-205)*d}
+}
+
+export const town=[109,-27,1000,562.5] as const
 
 export function projection(start:Frame,t:number){
   // Project the same island into the tilted glass. As the lens comes

@@ -4,7 +4,7 @@ import {Glider,drawGlider} from '../january/glider.ts'
 import {sat} from '../stage/math.ts'
 import waveform from '../../art/august/waveform.json' with {type:'json'}
 import {cues} from './timing.ts'
-import {projection,screenCamera} from './passage.ts'
+import {projection,screenCamera,town} from './passage.ts'
 import {type Shot,alpha,amber,at,cream,edge,flare,lens,plane,plate,view,zoom} from './stage.ts'
 
 function filmCam(w:number,h:number,t:number){
@@ -62,13 +62,13 @@ export const editor:Shot=(c,w,h,t,a,low)=>{
   const show=low?1:ease(cues.projector-.21,cues.projector+.48,t)
   alpha(c,show,()=>{
     c.clip(glass)
-    const image=source(a.cloudport)
+    const image=source(a.skylight)
     const {sx,sy,x,y,slant}=projection(base,t)
     c.save()
     c.translate(f.left,f.top);c.scale(f.width/w,f.width/w)
     c.translate(x,y);c.transform(sx,-.071*slant*sx,.018*slant*sy,sy,0,0)
     c.translate(-604,-219)
-    c.drawImage(image,0,0,1000,1000*image.height/image.width)
+    c.drawImage(image,...town)
     c.restore()
     alpha(c,slant,()=>{c.fillStyle='#ffecb52d';c.fillRect(491,164,401,228)})
     const p=glider!.pose(t)

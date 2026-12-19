@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
 const comps=["orbit","time","meridian","sign","runner","threads","vision","advances","cutting","authorship","greeting","viaduct"]
-const sets=["earth","calendar","ring","cloudport","arcade","track","chronograph","isolation","clinic","thames","causeway","editor","tray","interpreter"]
+const sets=["earth","calendar","ring","cloudport","skylight","arcade","track","chronograph","isolation","clinic","thames","causeway","editor","tray","interpreter"]
 const cels=["cyclone","handset","lookout","meet","wave"]
 const requested=process.argv.slice(2)
 const masters=[]
