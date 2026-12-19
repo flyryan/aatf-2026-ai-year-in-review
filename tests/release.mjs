@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {SignJWT,generateKeyPair} from 'jose'
 import {identity,audience,publish,storeRelease} from '../worker/publish.mjs'
 import {asset} from '../worker/paths.mjs'
+import film from '../worker/film.mjs'
 
 const job={commit:'a'.repeat(40),run:'105',attempt:'1'}
 const slug='flyryan/2026-ai-year-in-review'
@@ -66,4 +67,15 @@ test('An incomplete upload or an older run cannot replace a working film',async(
   assert.equal((await send('activate',{...job,attempt:'0'})).status,409)
   bucket.put=async()=>null
   assert.equal((await send('activate')).status,409)
+})
+
+test('Both the staged page and the homepage prohibit edge injection and keep the CSP',async()=>{
+  const entry='/film/'+'f'.repeat(64)+'/index.html'
+  const bucket={get:async()=>({body:'test',size:4,httpEtag:'"page"',customMetadata:{entry,commit:job.commit}})}
+  for(const path of ['/',entry]){
+    const response=await film.fetch(new Request('https://2026.aatf.ai'+path),{RELEASES:bucket},{})
+    assert.match(response.headers.get('cache-control'),/no-transform/)
+    assert.match(response.headers.get('content-security-policy'),/^default-src 'self';/)
+    assert.equal(await response.text(),'test')
+  }
 })
