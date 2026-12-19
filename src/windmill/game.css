@@ -54,7 +54,7 @@ svg {
   box-shadow: 1px 3px 12px 3px rgb(0 0 0 / 47%);
 }
 #wheels .suggested {outline-color: var(--mint); outline-width: 4px}
-header, section {
+.goal, section {
   position: relative; width: min(31.5vw,32rem);
   text-wrap: pretty;
 }
@@ -111,7 +111,7 @@ h1 span {color: var(--honey); display: block}
   #scene::after {
     background: linear-gradient(#081826 0%,#081826db 14%,#08182600 31%,#08182600 66%,#081826e0 80%,#081826 96%);
   }
-  header, section {width: min(89%,35rem); text-align: center; text-wrap: balance}
+  .goal, section {width: min(89%,35rem); text-align: center; text-wrap: balance}
   h1 {font-size: clamp(1.45rem,7.35vw,3.25rem)}
   h1 span {display: inline}
   #gameSound {right: max(-4vw,-42px); top: calc(.55 * clamp(1.45rem,7.35vw,3.25rem) - 22px)}
@@ -123,7 +123,7 @@ h1 span {color: var(--honey); display: block}
 }
 @media (aspect-ratio > 6/5) and (max-width: 940px), (aspect-ratio > 6/5) and (max-height: 520px) {
   #game {padding: 4svh 0 2svh max(3.2vw,env(safe-area-inset-left))}
-  header, section {width: 34.4vw}
+  .goal, section {width: 34.4vw}
   h1 {font-size: clamp(1.65rem,min(4.9vw,8.1vh),3.6rem)}
   #playStatus, #goal {font-size: clamp(.9rem,min(2.2vw,4.1vh),1.15rem); line-height: 1.22}
   #goal {margin-top: .6em}
