@@ -19,7 +19,7 @@ export const display=(at:number,next:number)=>{
   // Wait until the signer's face clears that area before setting type.
   const from=at===0?.64:at===august.sign?at+.25:at+.02, last=next===august.end
   // Clear the headline before there is nothing but sky in the frame.
-  if(at===august.editor)return {from,full:from+.36,until:30.65,hidden:31.22}
+  if(at===august.editor)return {from,full:from+.36,until:30,hidden:30.62}
   return {from,full:from+.36,until:last?next:next-.39,hidden:last?next+.5:next-.02}
 }
 

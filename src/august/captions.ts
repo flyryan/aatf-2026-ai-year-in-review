@@ -21,7 +21,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   c.save()
   if(!low){
     const leave=display(august.editor,august.sign)
-    c.globalAlpha*=1-ease(leave.until,leave.hidden,t)+ease(32,32.475,t)
+    c.globalAlpha*=1-ease(leave.until,leave.hidden,t)+ease(31.87,32.48,t)
   }
   if(small){
     // Hold the dark sky behind the last line as the landscape rises

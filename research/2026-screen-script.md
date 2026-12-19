@@ -410,7 +410,7 @@ A beam climbs from the old lower bound to the new one. Riemann predicted 100%. T
 
 > LTX-2.5 turned an audio track into 1080p video.
 
-The editing desk shows the waveform of the orchestra we hear. As the reels turn, a glider flies across a city in the clouds. *Run the brass reels against the beat. Let the score come through the film projector.* [Aug 11 · ltx.io](https://docs.ltx.io/changelog/2026/8/11)
+A paper plane flies across the editor’s screen above the orchestra’s waveform. The city fills the frame. The camera pulls back through a cabin window to reveal Skunky and the phone. *Run the brass reels against the beat. Let the score come through the film projector.* [Aug 11 · ltx.io](https://docs.ltx.io/changelog/2026/8/11)
 
 **10:10–10:16** · 6 seconds
 
@@ -440,7 +440,7 @@ Most of the fans on the board stop. OpenAI also cited separate security tests of
 
 > Claude Opus 5 helped NVIDIA clear all 183 public ARC-AGI-3 levels.
 
-The lights return as 25 puzzle boards. They tally completed levels. July’s score also measured moves. *Four notes ring out in sequence, starting a faster pattern in the violins.* [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents)
+The lights return as 25 puzzle boards. They tally completed levels. July’s score also measured moves. *Nine notes rise with the lights. The stadium crowd comes in under the last few.* [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents)
 
 **10:42–10:48** · 6 seconds
 

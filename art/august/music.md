@@ -1,0 +1,36 @@
+# August score
+
+A harp picks up the last D of [July](../july/music.md) three beats before the train reaches the viaduct. The [August lead sheet](August.abc) has 53 bars of 4/4 at 138 beats per minute. The bass drum and timpani hold that pace through the shifts in mood. Above them, the strings pass sixteenth notes from desk to desk. The growing number of players gives the second half its momentum.
+
+| August | What to listen for |
+| --- | --- |
+| 0:00 | The wheel recording travels with the train. Ten notes follow the ten results over the viaduct. |
+| 0:06 | Wind rises over the carriage. Each forecast day gets its own note. |
+| 0:12 | Four switches click as the four lamps come on. The pages follow the speed of the moving calendar. |
+| 0:26 | A motor starts as the dial becomes a film reel. The editor displays six seconds of the actual orchestral waveform. |
+| 0:32 | The phone sounds three notes of G major, one per translated phrase. A soft rush follows Skunky’s raised paw. |
+| 0:38 | Low piano and viola carry the rhythm as the two employment figures diverge. |
+| 0:46 | The scratch of graphite follows the text. Air slows through the fans as training stops. |
+| 0:58 | Nine notes rise with the game board. The stadium crowd arrives under the last few lights. |
+| 1:04 | The runner lands twice per beat. The ankle motors sound while the feet are in the air. |
+| 1:10 | The clock rewinds before the second chip starts. |
+| 1:16 | The orchestra moves lower in its range. Short, uneven bursts travel between the agents. |
+| 1:24 | The high strings return. The camera moves through the hospital monitor and the final chord opens over the Thames. |
+
+## Rebuild the master
+
+The score uses the instruments listed in [July’s recording notes](../july/music.md#rebuild-the-recording), [the railway recordings](../june/music.md#railway-recordings) and [recorded effects](../july/foley/README.md). The [orchestration](../../tools/august-orchestra.py), [mixer](../../tools/august-mix.py) and player share the [cue times](cues.json).
+
+With the July instruments and `working/july/score.wav` available, run the following from the repository root.
+
+```sh
+uv run tools/august-mix.py --master
+npm run august:site
+```
+
+The mixer writes the music, effects and chapter mix to `working/august/mix`. The two-second overlap before August is in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build checks both encodings and verifies the earlier PCM samples through 9:36.700 against July. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
+
+| Stereo master | Full 11:10 | August 1:32 |
+| --- | --- | --- |
+| 48 kHz WAV | −17.9 LUFS, −2.1 dBTP | −17.7 LUFS, −3.2 dBTP |
+| 192 kbps AAC | −17.9 LUFS, −2.0 dBTP | −17.8 LUFS, −3.0 dBTP |

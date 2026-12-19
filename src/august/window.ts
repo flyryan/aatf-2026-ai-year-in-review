@@ -54,7 +54,7 @@ export const phone:Shot=(c,w,h,t,a,low)=>{
   const back=intoCabin(t)
   // Look between the phone and the passenger. As the lens retreats,
   // the nearer foreground clears the frame faster than the skyline.
-  const foreground=1/(.166+.834*back)
+  const foreground=1/(.209+.791*back)
   function near(){
     lens(c,f)
     c.translate(718,205);c.scale(foreground,foreground);c.translate(-718,-205)

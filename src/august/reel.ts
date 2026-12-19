@@ -23,10 +23,10 @@ import {chip,die,pinOut} from './chronograph.ts'
 import {network,signal} from './inquiry.ts'
 import {sight,lamp} from './vision.ts'
 
-const stills=[4.52,10.6,18.61,24.3,29.76,36.1,43.3,49.87,55.56,62.92,68.85,75.16,82.6,88.5,91.94]
+const stills=[4.52,10.6,18.61,24.3,29.12,36.1,43.3,49.87,55.56,62.92,68.85,75.16,82.6,88.5,91.94]
 // The two puzzle results share one continuous shot.
 const cuts=marks.filter(v=>v!==august.end&&v!==august.arc&&v!==august.patient)
-const ranges=[0,1.03,.95,.85,.84,.98,.93,.91,.89,.97,.92,.97,1.1]
+const ranges=[0,1.03,.95,.85,.84,1.18,.93,.91,.89,.97,.92,.97,1.1]
 const shots:Shot[]=[astra,orbit,almanac,meridian,editor,phone,work,watermark,boards,race,chip,network,sight]
 
 export class August{

@@ -17,7 +17,7 @@ export const news:Story[]=[
    description:'A beam climbs from the old lower bound to the new one. Riemann predicted 100%. The proof covers a long-run proportion.'},
   {at:august.editor,day:'August 11, 2026',
    lines:['LTX-2.5 turned','an audio track into',['1080p video.',1.188]],
-   description:'The editing desk shows the waveform of the orchestra we hear. As the reels turn, a glider flies across a city in the clouds.'},
+   description:'A paper plane crosses the editor’s screen above the orchestra’s waveform. The city fills the screen. The camera pulls back to reveal the same city outside Skunky’s window.'},
   {at:august.sign,day:'Pixel 11  ·  August 12, 2026',
    lines:['Pixel 11 translated','American Sign','Language into English','as people signed.'],
    description:'A woman signs “Nice to meet you.” The translation appears beneath her hands on the phone, and Skunky waves back.'},

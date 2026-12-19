@@ -5,11 +5,11 @@ import {at} from '../june/camera.ts'
 // The camera passes through the editor onto one skyline, then draws back
 // through the cabin window. Both shots use exactly this world-space crop
 // as they meet. Keep drifting past the tallest spire through the turn.
-export const through=31.39
-export const intoCity=(t:number)=>ease(29.97,through,t)
-export const intoCabin=(t:number)=>ease(31.51,32.57,t)
+export const through=30.88
+export const intoCity=(t:number)=>ease(29.18,through,t)
+export const intoCabin=(t:number)=>ease(30.94,32.57,t)
 export function skyline(w:number,h:number,t:number){
-  const drift=ease(30.32,32.43,t)
+  const drift=ease(29.68,32.43,t)
   return shot(w,h,608+18*drift,227+4*drift,Math.min(311,274*w/h),.5,.5)
 }
 
