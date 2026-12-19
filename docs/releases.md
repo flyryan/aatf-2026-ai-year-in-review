@@ -1,0 +1,34 @@
+# Publishing the film
+
+[The Flyryan repository](https://github.com/flyryan/2026-ai-year-in-review) publishes [2026.aatf.ai](https://2026.aatf.ai/). Keep story work on `dev` and merge approved cuts into `main`. Every push to `main` starts a production run, including a direct push. Use the pull request to check the cut before it goes live.
+
+## Before merging
+
+1. Check the month in [tools/review.mjs](../tools/review.mjs). Run `npm ci`, `npm test`, `npm run review:site` and `node tools/check-film.mjs` with Node 24, Chrome and FFmpeg installed.
+2. Open `AATF-2026-Film.html`. Check the handoff into the new chapter, then seek to a late scene and open Sources. When the running time changes, update the watch link and timestamps in the README.
+3. Push to `dev` and open a pull request into `main`. Wait for **Check the film** to pass. Publishing is skipped on branches and pull requests.
+
+## After merging
+
+Follow the [Film workflow](https://github.com/flyryan/2026-ai-year-in-review/actions/workflows/film.yml). **Publish to 2026.aatf.ai** uses the tested build from the same run. It uploads only files that Cloudflare doesn’t have, checks a seek near the end of the score and opens the staged film in Chrome. The last step replaces one entry page. Existing viewers keep their own copies of the artwork, code and score at stable URLs.
+
+Compare the public response with the merge commit. For a checkout with the Flyryan remote named `flyryan`, run
+
+```sh
+git ls-remote flyryan refs/heads/main
+curl -fsSI https://2026.aatf.ai/ | grep -i '^x-review-commit:'
+```
+
+The two commit IDs should match. A fresh clone usually calls the remote `origin`. To check playback again, build that commit locally and run `node tools/check-film.mjs https://2026.aatf.ai/`.
+
+## If a release fails
+
+If the entry page still identifies the previous commit, viewers still have the last good cut. Correct the build on `dev` or rerun a transient failure on the current `main` commit. The publisher rejects older runs.
+
+To undo a published change, revert the release pull request into a new branch from `main`. Keep the release workflow and the Worker in place. Run the checks, merge the revert and verify the new commit ID. Merge the fix back into `dev` before the next cut.
+
+## Cloudflare infrastructure
+
+The `aatf-2026-ai-review` Worker fronts a private R2 bucket. Only the designated GitHub-hosted job from this repository’s `main` branch can publish the site. It presents a short-lived GitHub identity. The Worker validates the signature, audience, owner, repository, ref, event and workflow. Every file has a SHA-256 address and R2 verifies the bytes during upload.
+
+Site releases have no account token and cannot modify the Worker. Changes to the Worker itself or its bindings need a separate infrastructure rollout by a Cloudflare maintainer. Build the current approved cut first, run `npx wrangler deploy --dry-run -c wrangler.opening.jsonc`, then stage a version with `npx wrangler versions upload -c wrangler.opening.jsonc`. Check the static assets and the private `RELEASES` binding before routing traffic to that version in Cloudflare. Keep the previous Worker version available for rollback. Normal film releases only need the GitHub merge.
