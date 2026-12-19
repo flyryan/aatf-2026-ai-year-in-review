@@ -21,7 +21,13 @@ for(const slug of [...comps,...sets,...cels]){
   if(cels.includes(slug)!==alpha)throw Error('Unexpected background on '+id)
   const dst=(proof?'art/':'public/')+'august/'+slug+'.webp'
   const layer=sharp(bytes).resize({width:proof?1000:spec.width,withoutEnlargement:true})
-  await layer.webp({quality:alpha?94:90,alphaQuality:100,effort:5}).toFile(dst)
+  // The web player can fetch one of two encodings. Make both from the
+  // signed-off master, at the same dimensions. The offline film stays WebP.
+  await layer.clone().webp({quality:alpha?94:90,alphaQuality:100,effort:5}).toFile(dst)
+  if(!proof&&slug!=='handset'){
+    await layer.avif({quality:alpha?76:77,effort:5,chromaSubsampling:'4:4:4'})
+      .toFile('public/august/'+slug+'.avif')
+  }
 }
 const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
 await writeFile('art/august/usage.json',JSON.stringify({totalUSD,masters},null,2)+'\n')

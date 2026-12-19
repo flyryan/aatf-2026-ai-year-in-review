@@ -12,6 +12,7 @@ const manifest:Record<string,[string,number]>=streaming?
   JSON.parse(document.querySelector<HTMLMetaElement>('meta[name="film-cels"]')?.content||'{}'):{}
 const sizes=new WeakMap<HTMLImageElement,number>()
 const sources=new WeakMap<HTMLImageElement,string>()
+const alternatives=new WeakMap<HTMLImageElement,string>()
 const requests=new WeakMap<HTMLImageElement,Promise<void>>()
 const failed=new WeakSet<HTMLImageElement>()
 let retry=0
@@ -23,7 +24,16 @@ function decode(image:HTMLImageElement){
     // URL. Only a rejected request gets a fresh URL on the next visit.
     if(!image.src)image.src=src
     else if(streaming&&(failed.has(image)||(image.complete&&!image.naturalWidth)))image.src=src+(src.includes('?')?'&':'?')+'retry='+ ++retry
+    const fallback=alternatives.get(image)
     task=image.decode()
+    if(fallback)task=task.catch(()=>{
+      // A browser without an AVIF decoder can still use the WebP master.
+      // Any later retry should target the compatible encoding directly.
+      alternatives.delete(image)
+      sources.set(image,fallback)
+      image.src=fallback
+      return image.decode()
+    })
     requests.set(image,task)
     task.catch(()=>{failed.add(image);requests.delete(image)})
   }
@@ -36,8 +46,11 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
   const result={} as Record<T,HTMLImageElement>
   await Promise.all(names.map(async name=>{
     const image=result[name]=new Image()
-    const path=name==='crest'?'brand/aatf.webp':chapter+'/'+name+'.webp'
+    const original=name==='crest'?'brand/aatf.webp':chapter+'/'+name+'.webp'
+    const alternate=chapter+'/'+name+'.avif'
+    const path=manifest[alternate]?alternate:original
     const entry=manifest[path]
+    if(path!==original)alternatives.set(image,resource(original)+'?v='+manifest[original][0])
     sources.set(image,resource(path)+(entry?'?v='+entry[0]:''))
     if(entry)sizes.set(image,entry[1])
     if(!streaming)await decode(image)
@@ -121,7 +134,7 @@ export function transferRate(resources:PerformanceResourceTiming[]){
 }
 export function reserve(time:number,rate:number,reduced=false){
   const current=currentShot(time,reduced)
-  if(!current||!Number.isFinite(rate))return []
+  if(!current||!Number.isFinite(rate)||rate<=0)return {buffer:[],grace:0}
   const seen=new Set(current.images)
   const queue:HTMLImageElement[]=[]
   let total=0,shortfall=0
@@ -141,21 +154,25 @@ export function reserve(time:number,rate:number,reduced=false){
   let bytes=0
   // Cap the head start. On the cover, a modest deficit needs only
   // the three small Skunky layers, not another full background.
-  const limit=!time&&rate>150000?260000:800000
+  const limit=!time&&rate>150000?260000:800*1024
   for(const image of queue){
     const size=sizes.get(image)??0
     if(bytes>=shortfall||bytes+size>limit)break
     buffer.push(image);bytes+=size
   }
-  return buffer
+  // The next shot can be larger than the first. A fixed timeout for
+  // this head start cuts playback into two starts on slower connections.
+  // Budget just the missing bytes, never longer than a short opening shot.
+  const grace=buffer.length?Math.min(6500,Math.max(2200,Math.ceil(1000*Math.min(bytes,shortfall)/rate))):0
+  return {buffer,grace}
 }
 export function openAt(time:number,progress:Progress,reduced=false){
   if(currentShot(time,reduced)?.ready)return need(time,progress,reduced)
-  const buffer=reserve(time,transferRate(performance.getEntriesByType('resource') as PerformanceResourceTiming[]),reduced)
+  const {buffer,grace}=reserve(time,transferRate(performance.getEntriesByType('resource') as PerformanceResourceTiming[]),reduced)
   if(!buffer.length)return need(time,progress,reduced)
-  return buffered(time,progress,buffer,reduced)
+  return buffered(time,progress,buffer,grace,reduced)
 }
-async function buffered(time:number,progress:Progress,buffer:HTMLImageElement[],reduced:boolean){
+async function buffered(time:number,progress:Progress,buffer:HTMLImageElement[],grace:number,reduced:boolean){
   let done=0,total=0,extra=0,active=true
   const current=need(time,(n,m)=>{done=n;total=m;progress(n+extra,m+buffer.length)},reduced)
   const early=buffer.map(async image=>{
@@ -167,7 +184,7 @@ async function buffered(time:number,progress:Progress,buffer:HTMLImageElement[],
   let timeout=0
   try{
     await current
-    await Promise.race([Promise.all(early),new Promise(resolve=>{timeout=window.setTimeout(resolve,2200)})])
+    await Promise.race([Promise.all(early),new Promise(resolve=>{timeout=window.setTimeout(resolve,grace)})])
   }finally{
     active=false
     clearTimeout(timeout)

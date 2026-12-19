@@ -162,9 +162,9 @@ test('Warm in order, keep original cache keys and budget for a cold link near a 
     {startTime:1,responseEnd:3001,transferSize:300000},{startTime:0,responseEnd:7012,transferSize:0}])
   assert.equal(rate,160000)
   assert.equal(transferRate([]),Infinity)
-  assert.deepEqual(reserve(238,rate),[press])
-  assert.deepEqual(reserve(238,2000000),[])
-  assert.deepEqual(reserve(0,rate),[])
+  assert.deepEqual(reserve(238,rate).buffer,[press])
+  assert.deepEqual(reserve(238,2000000),{buffer:[],grace:0})
+  assert.deepEqual(reserve(0,rate),{buffer:[],grace:0})
   assert.deepEqual(requested,[])
   let now=need(238,()=>{})
   desk.arrive()
@@ -194,4 +194,40 @@ test('Warm in order, keep original cache keys and budget for a cold link near a 
   assert.match(requested[5],/field\.webp\?v=five&retry=1$/)
   field.arrive()
   await now
+})
+
+test('A cold visit reserves the next large layer and can use WebP after a failed AVIF decode',async t=>{
+  const manifest={
+    'august/viaduct.avif':['av',232779],'august/viaduct.webp':['orig',292522],
+    'august/cyclone.avif':['cloud',801322],'august/cyclone.webp':['storm',2243976],
+    'august/earth.webp':['land',188848]
+  }
+  const urls=[]
+  globalThis.window={}
+  globalThis.document={querySelector:key=>({content:key.includes('film-audio')?'./audio/track.m4a':JSON.stringify(manifest)})}
+  globalThis.location={search:''}
+  globalThis.Image=globalThis.HTMLImageElement=class {
+    async decode(){
+      urls.push(this.src)
+      if(this.src.includes('viaduct.avif'))throw Error('Unsupported format')
+    }
+  }
+  t.after(()=>{for(const key of ['window','document','location','Image','HTMLImageElement'])delete globalThis[key]})
+  const {scene,loadCels,need,reserve}=await import('../src/overture/stream.ts?formats')
+  const {viaduct,cyclone,earth}=await loadCels('august',['viaduct','cyclone','earth'])
+  scene(578,[viaduct])
+  scene(582.93,[viaduct,cyclone,earth])
+  scene(585.07,[cyclone,earth])
+  const slow=reserve(578,110000)
+  assert.deepEqual(slow.buffer,[cyclone])
+  assert.ok(slow.grace>5000&&slow.grace<=6500)
+  assert.equal(reserve(578,15000).grace,6500)
+  assert.deepEqual(reserve(578,1250000),{buffer:[],grace:0})
+  assert.equal(urls.length,0)
+  await need(578,()=>{})
+  assert.equal(viaduct.src,'./august/viaduct.webp?v=orig')
+  await need(582.93,()=>{})
+  await need(585.07,()=>{})
+  assert.deepEqual(urls,['./august/viaduct.avif?v=av','./august/viaduct.webp?v=orig',
+    './august/cyclone.avif?v=cloud','./august/earth.webp?v=land'])
 })
