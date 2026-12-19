@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.577834,
+  "totalUSD": 2.636676,
   "masters": [
     {
       "name": "september-flight",
@@ -90,6 +90,16 @@
       "alpha": true,
       "sha256": "805a5752d0314e0379bb40b438d6e193c95d9c91f9c4e18a3c071ff6c4fae215",
       "costUSD": 0.0705225
+    },
+    {
+      "name": "september-drawers",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "431a8d8c26d49ecd3884fdab994c7cb109207781466b4d13e0032d49f181e6a8",
+      "costUSD": 0.064728
     },
     {
       "name": "september-allegro",
@@ -212,14 +222,14 @@
       "costUSD": 0.075732
     },
     {
-      "name": "september-drawers",
+      "name": "september-registry",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
       "width": 2720,
       "height": 1530,
       "alpha": false,
-      "sha256": "431a8d8c26d49ecd3884fdab994c7cb109207781466b4d13e0032d49f181e6a8",
-      "costUSD": 0.064728
+      "sha256": "6502035257e6c3a42ab1514b89504fe45870fe21d698e1b38b574cfd9fe8a446",
+      "costUSD": 0.058842
     },
     {
       "name": "september-kitchen",

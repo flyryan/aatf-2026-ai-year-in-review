@@ -1,4 +1,4 @@
-import {type C,ease,type as label,tint,spot,pulse,mix,oval,paint,windowed} from '../overture/paint.ts'
+import {type C,ease,type as label,tint,spot,pulse,mix,oval,paint} from '../overture/paint.ts'
 import {box} from '../august/stage.ts'
 import type {Shot} from './art.ts'
 import {travel} from './camera.ts'
@@ -62,64 +62,5 @@ export const hearings:Shot=(c,w,h,t,a)=>{
     oval(c,451.93,251.74,1.14,.84,'#ff8751')
   })
   dossier(c,t)
-  c.restore()
-}
-
-function archive(w:number,h:number,t:number){
-  const step=ease(159.67,162.56,t)
-  return scope(w,h,units*(362+12*step),units*(203-31*step),
-    travel(t,[[159,894],[160.64,722],[162.26,489],[165.93,434],[169.27,748]]),
-    345-95*step,.682,.516,.627)
-}
-export const notice=(w:number,h:number,t:number)=>at(archive(w,h,t),321.28*units,206.22*units)
-
-function report(c:C,t:number){
-  const u=ease(161.52,162.73,t)*(1-ease(166.71,167.79,t))
-  if(!u)return
-  // The sheet rises between two existing folders. Its bottom remains
-  // occluded by the tabs in front even when the label is fully raised.
-  c.save()
-  c.clip(new Path2D('M280 0H518V193L418 189L383 199L369 199L364 201L356 201L355 204L350 203L347 201L335 201L330 200L280 195Z'))
-  c.translate(361+16*u,222-63*u)
-  c.transform(.146+.565*u,.037-.063*u,-.017-.071*(1-u),.74+.21*u,0,0)
-  c.rotate(-.086*(1-u))
-  const cover=new Path2D('M-63-42V-54H-17L-11-48H63V46H-63Z')
-  paint(c,cover,tint(c,0,-50,0,44,'#ffebaf','#deaa67','#c5874e'),1.37,'#3c2c21')
-  box(c,-57,-43,114,86,1,tint(c,-31,-40,24,48,'#f9dfab','#fff7da','#f2cf99'),.85,'#9c6835')
-  label(c,'Medicare',0,-23,15,'#34282a','700 Gotham','center',99)
-  label(c,'statistics',0,-7.5,15,'#34282a','700 Gotham','center',99)
-  edge(c,[-46,-2],[46,-2],.84,'#9e7647')
-  label(c,'June 18',0,31,13,'#992e22','700 Gotham','center',99)
-  label(c,'Access date',0,12,10.3,'#775437','600 Jet','center',83)
-  alpha(c,windowed(t,162.54,162.92,165.75,166.64),()=>{
-    const draw=ease(162.54,163.38,t)
-    edge(c,[-39,34],[-39+draw*78,34],1.1,'#a7391d')
-  })
-  c.restore()
-}
-
-export const disclosure:Shot=(c,w,h,t,a)=>{
-  const f=archive(w,h,t)
-  set(c,f,a.drawers);c.scale(units,units)
-  flecks(c,t,239,132,361,280,96,.71)
-  const light=ease(160.635,160.73,t)*(.68+.21*Math.cos((t-160.67)*5.4))
-  alpha(c,light,()=>{
-    c.globalCompositeOperation='screen'
-    spot(c,321.24,206.18,22,23,'#ff6e41e8','#ff250061','#e4460a00')
-    oval(c,321.24,206.18,1.84,2.27,'#ffdbad')
-  })
-  // Metal latch lifts off the face as the record comes out.
-  const lift=ease(160.46,160.66,t)*(1-ease(160.71,161.15,t))
-  if(lift){
-    c.save();c.translate(300.1,243.39);c.rotate(.115)
-    paint(c,'M-10-1L-9 3Q0 7 10 3V-4H-10Z','#30383c')
-    paint(c,'M-10-1Q-4 0 10-1',null,2.38,'#201920')
-    c.translate(0,-3.41*lift)
-    paint(c,'M-10 0Q-2 2 10 0',null,2.71,'#241814')
-    paint(c,'M-10 0Q-2 2 10 0',null,1.64,'#c6862f')
-    paint(c,'M-10-.35Q-2 1 10-.35',null,.59,'#ffe3a0')
-    c.restore()
-  }
-  report(c,t)
   c.restore()
 }

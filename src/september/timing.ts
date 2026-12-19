@@ -8,7 +8,7 @@ export const length=start+end
 export const cuts=edit.shots.map(s=>bar(s.bar))
 export const at=Object.fromEntries(edit.shots.map((s,i)=>[s.id,cuts[i]]))
 export const still=[3.76,11.29,17.14,30,34.65,0,101.14,107.61,114.91,121.53,
-  128.19,135.56,143.66,149.82,158.01,166.49,172.81,180.43,190.78,198.94]
+  128.19,135.56,143.66,149.82,158.01,164.93,172.81,180.43,190.78,198.94]
 export const current=(t:number)=>Math.max(0,cuts.findLastIndex(c=>t+1e-9>=c))
 // An overlap starts before the next date. The audio and support files use
 // the same bar numbers, so the markers stay put through every page turn.

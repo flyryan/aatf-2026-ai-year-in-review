@@ -15,7 +15,8 @@ import {bridge,bridgePoint} from './bridge.ts'
 import {accord,firstMark,seal} from './accord.ts'
 import {city,sunPoint} from './city.ts'
 import {tidy,target,lid} from './kitchen.ts'
-import {hearings,disclosure,session,proposal,notice} from './records.ts'
+import {hearings,session,proposal} from './records.ts'
+import {disclosure,notice} from './registry.ts'
 import {discover,nucleus} from './glass.ts'
 import {library,doorway,bank} from './papers.ts'
 import {slow,rising,escape,needle,dome,loop,firstPane,firefly} from './carriage.ts'
@@ -45,7 +46,7 @@ export class September{
     const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
       [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
-      [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,a.grocer,...actor],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch]]
+      [a.blown],[a.council],[a.registry],[a.kitchen,a.android,a.grocer,...actor],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch]]
     // Replace August's window view while the patient's last line is still
     // visible. One camera draws the entire flight, including direct seeks.
     const ready=streaming?()=>prepareThames(a):undefined
