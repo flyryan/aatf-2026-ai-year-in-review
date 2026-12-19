@@ -14,6 +14,9 @@ import {watchFlight} from '../src/august/traveller.ts'
 import {signs,signTime,words} from '../src/august/timing.ts'
 import {rail,sails} from '../src/august/causeway.ts'
 import {leafAt} from '../src/august/almanac.ts'
+import {shot} from '../src/march/camera.ts'
+import {at,bottom} from '../src/june/camera.ts'
+import {cabinCamera,intoCabin,projection,screenCamera,skyline,through} from '../src/august/passage.ts'
 
 const text=path=>readFileSync(path,'utf8')
 const json=path=>JSON.parse(text(path))
@@ -156,6 +159,32 @@ test('Skunky carries July’s pose over the cut and tracks the arch, the plane a
     assert.ok(Math.abs(pose.reach-previous.reach)<.35)
     assert.equal(watchFlight(i/60,true).blink,0)
     previous=pose
+  }
+})
+
+test('The same skyline fills the editor and the cabin window at the turn, in both orientations',()=>{
+  assert.ok(display(august.editor,august.sign).hidden<through)
+  assert.ok(intoCabin(cues.greeting.start)>.99)
+  const next=display(august.sign,august.work)
+  assert.ok(intoCabin(next.from)>.76&&next.full<signs[0])
+  for(const [w,h] of [[320,760],[390,844],[768,1024],[1000,900],[1280,720],[1920,660],[3840,1080]]){
+    const editor=shot(w,h,655,251,952,.665,.502)
+    const cabin=shot(w,h,570,312,811,.532,.506)
+    assert.equal(screenCamera(editor,29.94),editor)
+    assert.equal(cabinCamera(cabin,32.6),cabin)
+    const f=screenCamera(editor,through)
+    assert.ok(f.left>510&&f.left+f.width<864&&f.top>225&&bottom(f)<356)
+    const {x,y,sx,sy,slant}=projection(editor,through)
+    const view=cabinCamera(cabin,through)
+    assert.deepEqual(view,skyline(w,h,through))
+    close(slant,0)
+    for(const [u,v] of [[604,219],[724,239],[528,290]]){
+      const [px,py]=at(view,u,v)
+      close(px,x+sx*(u-604))
+      close(py,y+sy*(v-219))
+    }
+    // Drift continues during the short interval with no frame around the city.
+    assert.ok(at(cabinCamera(cabin,through+.1),604,219)[0]<x)
   }
 })
 

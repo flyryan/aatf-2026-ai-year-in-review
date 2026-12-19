@@ -15,8 +15,14 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const size=small?Math.min(.0565*w,.032*h):Math.min(.0288*w,.052*h)
   const x=.058*w,y=h*(small?.057:.1)
   c.save()
+  // The editor's glass opens onto a clear sky. Bring the shaded area
+  // back as the cabin enters, before the Pixel caption needs it.
   if(!low)c.globalAlpha*=ease(.15,.78,t)
-  // Keep the backing continuous through headline changes.
+  c.save()
+  if(!low){
+    const leave=display(august.editor,august.sign)
+    c.globalAlpha*=1-ease(leave.until,leave.hidden,t)+ease(32,32.475,t)
+  }
   if(small){
     // Hold the dark sky behind the last line as the landscape rises
     // into frame. Keep the same profile across all fourteen headlines.
@@ -29,6 +35,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     for(const [s,a] of [[0,'ff'],[.27,'fa'],[.55,'d4'],[.79,'64'],[1,'00']] as const)g.addColorStop(s,sky+a)
     c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()
   }
+  c.restore()
   c.translate(x,y)
   c.globalAlpha*=opacity
   let dy=size*.29

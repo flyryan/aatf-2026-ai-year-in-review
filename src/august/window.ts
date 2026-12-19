@@ -4,6 +4,7 @@ import {cues,words} from './timing.ts'
 import {type Shot,alpha,at,box,cream,dark,edge,lens,mint,plate,portrait,shot,zoom} from './stage.ts'
 import {signer} from './signing.ts'
 import {greet} from './greeting.ts'
+import {cabinCamera,intoCabin} from './passage.ts'
 
 const device=[570,302] as Point
 function phoneCam(w:number,h:number,t:number){
@@ -15,7 +16,6 @@ function phoneCam(w:number,h:number,t:number){
   const [u,v]=at(f,570,428)
   return zoom(f,570,428,.94+.088*focus+.014*ease(32.5,37,t)+push*1.46,(w*.5-u)*push,(h*.5-v)*push)
 }
-export const cameraDot=(w:number,h:number,t:number)=>at(phoneCam(w,h,t),570,139)
 
 function translation(c:C,t:number,low:boolean,portrait:HTMLImageElement){
   c.save();c.translate(...device)
@@ -50,11 +50,23 @@ function translation(c:C,t:number,low:boolean,portrait:HTMLImageElement){
 }
 
 export const phone:Shot=(c,w,h,t,a,low)=>{
-  const f=phoneCam(w,h,t)
+  const f=cabinCamera(phoneCam(w,h,t),t)
+  const back=intoCabin(t)
+  // Look between the phone and the passenger. As the lens retreats,
+  // the nearer foreground clears the frame faster than the skyline.
+  const foreground=1/(.166+.834*back)
+  function near(){
+    lens(c,f)
+    c.translate(718,205);c.scale(foreground,foreground);c.translate(-718,-205)
+  }
   c.save();lens(c,f);plate(c,f,a.cloudport)
-  c.save();c.globalCompositeOperation='screen'
-  spot(c,728,239,155,106,'#fffaca89','#ffd46a30','#ffbd3600')
+  alpha(c,back,()=>{
+    c.globalCompositeOperation='screen'
+    spot(c,728,239,155,106,'#fffaca89','#ffd46a30','#ffbd3600')
+  })
   c.restore()
+  if(back===0)return
+  c.save();near()
   c.save();c.translate(573,493);c.rotate(-.181)
   spot(c,-43,7,170,28,'#0a0705f3','#2a0c04ab','#1b080100')
   c.restore()
@@ -72,7 +84,7 @@ export const phone:Shot=(c,w,h,t,a,low)=>{
   const x=narrow?619-44*tall:646
   const size=Math.min(h*home.width/w*(narrow?.724:.8),(home.left+home.width-(narrow?615:x))*(narrow?1.49:1.15))
   const floor=home.top+home.width*h/w
-  c.save();lens(c,f)
+  c.save();near()
   c.translate(x,floor-size*.983);c.scale(size/384,size/384)
   const aim=Math.atan2(floor-.65*size-206,x+size*.37-570)
   greet(c,a.wave,t,low,Math.min(.256,aim*.54-.192),.185*tall)

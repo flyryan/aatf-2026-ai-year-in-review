@@ -12,10 +12,11 @@ import {caption} from './captions.ts'
 import {type Shot,alpha,flare,wipe} from './stage.ts'
 import {eye,orbit,prepareOrbit,mist,rider} from './orbit.ts'
 import {almanac,meridian,pin,preparePaper,releasePaper} from './almanac.ts'
-import {cameraDot,phone,toChart,work} from './window.ts'
+import {phone,toChart,work} from './window.ts'
+import {through as throughScreen} from './passage.ts'
 import {boards} from './board.ts'
 import {astra,vanishing} from './constellation.ts'
-import {editor,hub,cityCentre,loadReel} from './projector.ts'
+import {editor,hub,loadReel} from './projector.ts'
 import {watermark} from './wordmark.ts'
 import {race,visor,record} from './race.ts'
 import {chip,die,pinOut} from './chronograph.ts'
@@ -68,6 +69,13 @@ export class August{
   private paint(c:C,w:number,h:number,t:number,low:boolean){
     const a=this.a
     const next=cuts.findIndex((cut,i)=>i>0&&t<cut+(low?0:ranges[i]))
+    // The glass fills the frame at the seam. Render one camera here,
+    // including on a seek, so there is never a double skyline.
+    if(cuts[next]===august.sign){
+      const active=t<(low?august.sign:throughScreen)?editor:phone
+      active(c,w,h,t,a,low)
+      return
+    }
     if(this.fromJuly&&!low&&t<1.8){
       this.previous.landscape(t,false)
       const layer=this.layer(w,h)
@@ -92,7 +100,6 @@ export class August{
       case 2: reveal(c,layer,...eye(w,h,t),u**1.28,.23);break
       case 3: wipe(c,layer,p,1,.07);break
       case 4: through(pin(w,h,t),hub(w,h,t),.5);break
-      case 5: through(cityCentre(w,h,t),cameraDot(w,h,t));break
       case 6: toChart(c,layer,w,h,t);break
       case 7: wipe(c,layer,p,1,-.04);break
       case 8: wipe(c,layer,p,-1,-.22);break

@@ -1,18 +1,18 @@
-import {type C,TAU,ease,oval,spot,mix,pulse} from '../overture/paint.ts'
+import {type C,TAU,ease,oval,spot,pulse} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {Glider,drawGlider} from '../january/glider.ts'
 import {sat} from '../stage/math.ts'
 import waveform from '../../art/august/waveform.json' with {type:'json'}
 import {cues} from './timing.ts'
+import {projection,screenCamera} from './passage.ts'
 import {type Shot,alpha,amber,at,cream,edge,flare,lens,plane,plate,view,zoom} from './stage.ts'
 
 function filmCam(w:number,h:number,t:number){
-  const entry=ease(24.78,27.44,t),exit=ease(30.58,32.87,t)
+  const entry=ease(24.78,27.44,t)
   const f=view(w,h,655,251,952,586,.665,.502,.611)
-  return zoom(f,688,271,.91+.144*entry+.061*ease(27,30.5,t)+1.52*exit,-.087*w*exit)
+  return zoom(f,688,271,.91+.144*entry+.061*ease(27,30.5,t))
 }
 export const hub=(w:number,h:number,t:number)=>at(filmCam(w,h,t),630,106)
-export const cityCentre=(w:number,h:number,t:number)=>at(filmCam(w,h,t),685,267)
 const glass=new Path2D('M503 238Q503 226 515 225L856 178Q868 177 870 192L877 341Q877 356 864 358L516 368Q503 368 503 357Z')
 const sound=plane([501,401],[871,396],[873,429],[495,427])
 
@@ -54,7 +54,7 @@ function soundhead(c:C,t:number,low:boolean){
 }
 
 export const editor:Shot=(c,w,h,t,a,low)=>{
-  const f=filmCam(w,h,t)
+  const base=filmCam(w,h,t),f=screenCamera(base,t)
   c.save();lens(c,f);plate(c,f,a.editor)
   spool(c,509.6,128.5,62,t);spool(c,630.4,105.5,66.1,t)
   soundhead(c,t,low)
@@ -63,17 +63,17 @@ export const editor:Shot=(c,w,h,t,a,low)=>{
   alpha(c,show,()=>{
     c.clip(glass)
     const image=source(a.cloudport)
-    const v=ease(27.29,31.7,t)
-    const u=image.width/1000
-    // Project the very same city we pass after the camera goes through
-    // this screen. The island and glider occupy separate depth planes.
-    c.save();c.transform(1,-.071,.018,1,497,197)
-    const width=mix(293,232,v)
-    c.drawImage(image,(468+54*v)*u,(160+41*v)*u,width*u,width*.61*u,0,0,386,220)
+    const {sx,sy,x,y,slant}=projection(base,t)
+    c.save()
+    c.translate(f.left,f.top);c.scale(f.width/w,f.width/w)
+    c.translate(x,y);c.transform(sx,-.071*slant*sx,.018*slant*sy,sy,0,0)
+    c.translate(-604,-219)
+    c.drawImage(image,0,0,1000,1000*image.height/image.width)
     c.restore()
-    c.fillStyle='#ffecb52d';c.fillRect(491,164,401,228)
+    alpha(c,slant,()=>{c.fillStyle='#ffecb52d';c.fillRect(491,164,401,228)})
     const p=glider!.pose(t)
     if(p)drawGlider(c,p)
+    c.globalAlpha*=slant
     c.save();c.globalCompositeOperation='screen'
     spot(c,770,230,68,64,'#fff3bd94','#ffaf4900');c.restore()
     for(let i=0;i<50;i++)edge(c,[490,188+i*4],[887,156+i*4],.56,'#1a192017')
