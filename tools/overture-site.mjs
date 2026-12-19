@@ -6,12 +6,12 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const editions=['opening','january','february','march','april','may','june','july']
+const editions=['opening','january','february','march','april','may','june','july','august']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
-const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M38S'}[cut]
+const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M38S',august:'PT11M10S'}[cut]
 const media=review?cut:'overture'
 const bundle='working/'+media+'/release'
 const site=process.env.REVIEW_OUTPUT||'working/overture/site'
@@ -23,7 +23,7 @@ const cels={}
 const copy=(from,name)=>{
   mkdirSync(dirname(dest(name)),{recursive:true})
   copyFileSync(join(from,name),dest(name))
-  if(name.endsWith('.webp')&&!name.startsWith('brand/')){
+  if(/\.(webp|avif)$/.test(name)&&!name.startsWith('brand/')){
     const data=readFileSync(dest(name))
     cels[name]=[createHash('sha256').update(data).digest('hex').slice(0,16),data.length]
   }
@@ -73,8 +73,12 @@ if(review){
     'workroom','machine','floor','chip','bench','panel','sensor','listening']
   if(included.includes('july'))chapters.july=['waterfront','stadium','locker','strongroom','door-back','console','rotunda','rooftops','foundry',
     'highlands','passenger','armillary','marquee']
+  if(included.includes('august'))chapters.august=["earth","calendar","ring","cloudport","arcade","track","chronograph","isolation","clinic","thames","cyclone","handset","viaduct","editor","tray"]
   for(const [chapter,art] of Object.entries(chapters)){
-    for(const name of art)copy('public',chapter+'/'+name+'.webp')
+    for(const name of art){
+      copy('public',chapter+'/'+name+'.webp')
+      if(chapter==='august'&&name!=='handset')copy('public',chapter+'/'+name+'.avif')
+    }
   }
 }
 const licenses=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt']

@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {readFileSync,statSync} from 'node:fs'
+import sharp from 'sharp'
+import {sentence} from '../src/february/copy.ts'
+import {length as previous} from '../src/july/timing.ts'
+import {news,narration} from '../src/august/copy.ts'
+import {august,beat,clockText,cues,display,gameCount,leaves,length,marks,raceTimes,spokenBound,watch} from '../src/august/timing.ts'
+import {lengths,stepLength,stride} from '../src/august/stride.ts'
+import {agents,joined} from '../src/august/inquiry.ts'
+import {names} from '../src/august/art.ts'
+
+const text=path=>readFileSync(path,'utf8')
+const json=path=>JSON.parse(text(path))
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' vs '+b)
+
+test('August keeps fourteen timed stories in order, with the patient speaking last',()=>{
+  const outline=json('research/outline/08.json')
+  const sections=[outline,...outline.beats].filter(s=>s.film).sort((a,b)=>a.film.order-b.film.order)
+  assert.equal(sections.length,14)
+  const lines=sections.flatMap(s=>s.film.line.split('\n'))
+  assert.equal(august.start,previous)
+  assert.equal(length,670)
+  assert.deepEqual(news.map(s=>sentence(s.lines)),lines)
+  assert.deepEqual([...news.map(s=>s.at),august.end],marks)
+  assert.deepEqual(narration.map(n=>n[0]),news.map(n=>previous+n.at))
+  const html=text('august.html')
+  let offset=0
+  for(const {film,refs} of sections){
+    assert.ok(html.includes('id="story-'+refs[0]+'"><button data-jump="'+(previous+offset)+'"'),refs[0])
+    offset+=film.seconds
+  }
+  assert.equal(offset,august.end)
+  assert.deepEqual(news.filter(s=>s.quiet).map(s=>s.at),[august.work,august.hold,august.network])
+  for(const [i,{at}] of news.entries()){
+    const next=marks[i+1]
+    const {from,full,until,hidden}=display(at,next)
+    assert.ok(at<=from&&from<full&&full<until&&until<hidden)
+    assert.ok(narration[i][1].includes(lines[i]))
+    if(next!==august.end){
+      assert.ok(hidden<=next)
+      assert.ok(lines[i].split(/\s+/).length*60<=150*(until-full),lines[i])
+    }else{
+      assert.ok(hidden>august.end&&until===august.end)
+      assert.match(lines[i],/^“I could see everything in the room clearly\.”$/)
+    }
+  }
+  for(const [at,phrase] of [[0,/ten advances/],[26,/LTX-2\.5/],[46,/watermark/]]){
+    assert.match(lines[marks.indexOf(at)],phrase)
+  }
+})
+
+test('The August lead sheet, waveform and screen actions use one clock',()=>{
+  const abc=text('art/august/August.abc')
+  assert.match(abc,/^M:4\/4$/m)
+  assert.match(abc,/^Q:1\/4=138$/m)
+  assert.equal(cues.tempo,138)
+  const bars=abc.split('\n').filter(l=>l.startsWith('"'))
+    .flatMap(l=>l.split('|').filter(b=>b.startsWith('"'))).map(b=>b.replace(/^"[^"]+"/,''))
+  assert.equal(bars.length,cues.bars)
+  assert.equal(Math.ceil(august.end/(4*beat)),bars.length)
+  for(const [i,bar] of bars.entries()){
+    const notes=bar.match(/[a-gA-Gz][,']?\d*-?/g)
+    assert.equal(notes?.join(''),bar)
+    assert.equal(notes.reduce((sum,n)=>sum+Number(n.match(/\d+/)?.[0]??1),0),8,'Bar '+(i+1))
+    if(bar.endsWith('-'))assert.ok(bars[i+1]?.startsWith(bar.match(/([a-gA-G][,']?)\d*-$/)[1]))
+  }
+  const sound=json('art/august/waveform.json')
+  assert.equal(sound.length,300)
+  assert.ok(sound.every(v=>v>=0&&v<=255)&&new Set(sound).size>75)
+  assert.equal(cues.results.length,10)
+  assert.equal(cues.days.length,3)
+  assert.equal(cues.workers.length,4)
+  assert.equal(leaves.length,14)
+  assert.equal(leaves[0],cues.flip)
+  assert.equal(leaves.at(-1),cues.stop)
+  assert.equal(spokenBound(20),41.6)
+  assert.equal(spokenBound(26),67.2)
+  assert.equal(gameCount(58),0)
+  assert.equal(gameCount(cues.board),183)
+  assert.equal(agents,1200)
+  assert.equal(joined,700)
+})
+
+test('The two chips use the same clock speed with a rewind between readings',()=>{
+  const {start,again,rate}=cues.chip
+  for(const [time,seconds,second] of [[start,5.99,false],[again,1.65,true]]){
+    close(watch(time).elapsed,0)
+    for(let n=1;n<=15;n++){
+      const t=time+.1*n/rate
+      const state=watch(t)
+      close(state.elapsed,.1*n)
+      assert.equal(state.second,second)
+      assert.ok(!state.done)
+    }
+    const hold=watch(time+seconds/rate+.12)
+    close(hold.elapsed,seconds)
+    assert.ok(hold.done)
+  }
+  const halfway=watch(again-.35)
+  assert.ok(halfway.rewind>0&&halfway.rewind<1)
+  assert.ok(!halfway.second&&!halfway.done)
+  close(watch(again-.03).elapsed,0)
+})
+
+test('Robot joints stay connected and the planted toe moves exactly with the track',()=>{
+  const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v)
+  assert.equal(clockText(raceTimes.old),'6:34.40')
+  assert.equal(clockText(raceTimes.now),'2:21.64')
+  for(const side of [0,1]){
+    let prev
+    for(let n=0;n<=6000;n++){
+      const p=stride(august.race+n/1000,side)
+      close(distance(p.hip,p.knee),lengths[0])
+      close(distance(p.knee,p.foot),lengths[1])
+      close(distance(p.shoulder,p.elbow),57)
+      close(distance(p.elbow,p.hand),51)
+      assert.ok(p.pivot[1]<=1e-8)
+      if(p.contact){
+        close(p.pivot[1],0)
+        close(p.pivot[0]+p.ph*stepLength,83)
+      }
+      if(prev)for(const joint of ['hip','knee','foot','pivot','elbow','hand']){
+        assert.ok(distance(prev[joint],p[joint])<2.35,joint+' at '+n+' ms')
+      }
+      prev=p
+    }
+  }
+})
+
+test('August artwork preserves the resolution of each source layer in the streaming cut',async()=>{
+  const {masters}=json('art/august/usage.json')
+  assert.equal(masters.length,25)
+  for(const m of masters){
+    assert.equal(m.provider,'OpenRouter')
+    assert.equal(m.model,'google/gemini-nano-banana-3')
+    assert.match(m.sha256,/^[a-f0-9]{64}$/)
+  }
+  let original=0,streamed=0
+  for(const name of names){
+    assert.ok(masters.some(m=>m.name==='august-'+name))
+    const path='public/august/'+name
+    const src=path+'.webp',alt=name==='handset'?src:path+'.avif'
+    const [a,b]=await Promise.all([src,alt].map(f=>sharp(f).metadata()))
+    assert.deepEqual([a.width,a.height,a.hasAlpha],[b.width,b.height,b.hasAlpha])
+    original+=statSync(src).size
+    streamed+=statSync(alt).size
+  }
+  assert.ok(streamed<.75*original)
+})

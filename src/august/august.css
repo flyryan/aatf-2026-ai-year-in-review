@@ -1,0 +1,35 @@
+@import "../july/july.css";
+
+/* Three letters in the time display's monospaced face keep even July's
+   narrow abbreviation centred on a full size target. */
+@media(max-width:630px),(max-width:1040px) and (min-aspect-ratio:28/25){
+  #chapters .suffix{display:none}
+  #chapters button{
+    font:650 .92rem/1.22 Jet,monospace;
+    padding-inline:10px;
+  }
+  #chapters button:last-child{justify-items:center}
+}
+@media(max-width:444px){
+  #chapters button{font-size:.875rem;padding-inline:8px}
+  #chapters{
+    width:calc(100vw - 2 * var(--indent));
+    --indent:clamp(2px,50vw - 176px,var(--pad) - 9px);
+    margin-left:calc(var(--indent) - var(--pad));
+    justify-content:space-between;
+  }
+}
+/* Eight 44px targets need 352 CSS pixels. Let them wrap in two equal
+   rows below that size, and keep both clear of the Play control. */
+@media(max-width:355px){
+  #chapters{display:grid;grid-template-columns:repeat(4,max-content);gap:0;--indent:calc(var(--pad) - 9px)}
+  #chapters button{font-size:15px}
+  @media(max-aspect-ratio:28/25){
+    #start{bottom:max(calc(env(safe-area-inset-bottom) + 98px),calc(2.5% + 93px))}
+    .credit{bottom:max(calc(env(safe-area-inset-bottom) + 110px),calc(2.5% + 105px))}
+  }
+  @media(aspect-ratio > 28/25){
+    #still ~ #poster{--lift:6px}
+    #still ~ #poster .credit{left:auto;right:var(--pad);bottom:calc(var(--lift) + 102px)}
+  }
+}

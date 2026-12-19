@@ -22,8 +22,14 @@ base=args.url.rstrip('/')+'/'
 host=urlsplit(base).netloc
 site=Path(environ.get('REVIEW_OUTPUT','working/overture/site'))
 july=(site/'july').is_dir()
-months=['January','February','March','April','May','June']+(['July'] if july else [])
-duration=578 if july else 498
+august=(site/'august').is_dir()
+august_checks=[
+    (582,'Astra'),(588,'cyclone'),(595,'Codex'),(602,'Riemann'),(608,'1080p video'),
+    (613,'American Sign Language'),(621,'fell 11%'),(628,'word choice'),(633,'reinforcement'),
+    (640,'183 public levels'),(645,'1,500 meters'),(652,'Jalapeño'),(659,'700 OpenAI'),
+    (665,'nerves'),(669,'the room clearly') ] if august else []
+months=['January','February','March','April','May','June']+(['July'] if july else [])+(['August'] if august else [])
+duration=670 if august else (578 if july else 498)
 kind='webkit' if args.phone else 'chrome'
 out=Path('working/qa/hosted')/host.replace(':','-')/('review-'+kind)
 out.mkdir(parents=True,exist_ok=True)
@@ -61,7 +67,7 @@ def ready(p):
         assert p.evaluate(f'track.seekable.length>0 && track.seekable.end(0)>{duration-.1}')
         if p.evaluate('document.body.dataset.state==="poster"'):
             assert p.evaluate(r"""()=>performance.getEntriesByType('resource').every(e=>
-              !/\/(january|february|march|april|may|june|july)\//.test(e.name))""")
+              !/\/(january|february|march|april|may|june|july|august)\//.test(e.name))""")
     assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not errors,errors
 
@@ -107,13 +113,13 @@ def check_site(p):
             assert r.status==206 and r.headers['content-range']==f'bytes {start}-{end}/{len(data)}'
             assert r.body()==data[start:end+1]
         assert p.request.get(endpoint,headers={'Range':f'bytes={len(data)}-'}).status==416
-    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','art/june/usage.json','public/','working/']:
+    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','art/june/usage.json','july.html','july/score.m4a','august.html','august/score.m4a','art/august/usage.json','public/','working/']:
         assert p.request.get(base+path).status==404,path
     print(len(paths),'files match. Private project and staging paths absent.',flush=True)
 
 def layout(p):
     # Test the 200% zoom layouts for 844x390, 1280x720 and 1440x900.
-    sizes=[(320,568),(390,844),(412,915),(430,932),(431,932),(530,690),(571,571),(768,1024),
+    sizes=[(320,568),(355,568),(356,568),(360,740),(390,844),(412,915),(430,932),(431,932),(530,690),(571,571),(768,1024),
            (422,195),(640,360),(720,450),(320,240),(356,284),(512,304),
            (480,320),(568,320),(710,420),(711,420),(844,390),(1000,420),(1120,1000),(1280,720),(1440,900)]
     for w,h in sizes:
@@ -133,16 +139,23 @@ def layout(p):
             range.selectNodeContents(b)
             return range.getBoundingClientRect()
           })
-          return [text.slice(1).map((r,i)=>r.left-text[i].right),text.map(r=>r.top)]
+          return [text.slice(1).flatMap((r,i)=>Math.abs(r.top-text[i].top)<1?[r.left-text[i].right]:[]),text.map(r=>r.top)]
         }""")
-        assert len(gaps)==len(months)-1 and min(gaps)>15 and max(gaps)-min(gaps)<.5,(w,h,gaps)
-        assert max(rows)-min(rows)<1,(w,h,rows)
+        lines=2 if august and w<356 else 1
+        assert len(gaps)==len(months)-lines and min(gaps)>15 and max(gaps)-min(gaps)<.5,(w,h,gaps)
+        if lines==2:
+            assert min(rows[4:])-max(rows[:4])>=43.99,(w,h,rows)
+            for group in (rows[:4],rows[4:]):
+                assert max(group)-min(group)<1,(w,h,rows)
+        else:
+            assert max(rows)-min(rows)<1,(w,h,rows)
         overlaps=p.evaluate("""()=>{
           const box=selector=>document.querySelector(selector).getBoundingClientRect()
           const controls=[...document.querySelectorAll('#poster button,#poster h1,#modes')]
-          return ['.brand','.credit'].filter(selector=>{
+          return ['.brand','.credit','#start'].filter(selector=>{
             const r=box(selector)
             return controls.some(control=>{
+              if(control.matches(selector))return false
               const c=control.getBoundingClientRect()
               return r.right>c.left && r.left<c.right && r.bottom>c.top && r.top<c.bottom
             })
@@ -212,11 +225,11 @@ with sync_playwright() as pw:
         for t in [2,9,24,38,49,52.1,66,77,86,92.1,106,118,129,131.25,135.5,144,150.3,151.4,157.83,158.37,161,166,
                   172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2,240,246.8,248.8,253,261,266.8,268,272,280,294,303,311,318,327,338,349,357,365,366,367.5,372.5,
                   374.2,379,389,397,401,411,422,432,440,449,455,461,469,477,482,490,496]+(
-                  [498.4,501,508,514,520,529,536,543,549,557,565,572,576] if july else []):
+                  [498.4,501,508,514,520,529,536,543,549,557,565,572,576] if july else [])+[time for time,_ in august_checks]:
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
-            if t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,365,367.5,372.5,
+            if t>=578 or t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,365,367.5,372.5,
                      379,389,397,401,411,422,432,440,449,455,461,469,482,490,496):
                 check_headline(p,t)
             take(p,'run-'+str(t),True)
@@ -224,10 +237,12 @@ with sync_playwright() as pw:
         assert p.evaluate('seeks')==0
         print(kind,'continuous play',round(monotonic()-start,2),'seconds, no restarts',flush=True)
         game(p)
+        p.wait_for_load_state('networkidle')
         p.reload()
         ready(p)
-    for offset in [0,52,92,131,169,238,374]+([498] if july else []):
+    for offset in [0,52,92,131,169,238,374]+([498] if july else [])+([578] if august else []):
         if offset:
+            p.wait_for_load_state('networkidle')
             p.reload()
             ready(p)
         activate(p,'#start' if not offset else f'#chapters button[data-jump="{offset}"]')
@@ -241,6 +256,11 @@ with sync_playwright() as pw:
         expect(p.locator('#notes')).to_be_visible()
         expect(p.locator('#month')).to_have_value(str(offset))
         expect(p.locator(f'[data-sources="{offset}"]')).to_be_visible()
+        if offset==578:
+            notes=p.locator('[data-sources="578"]')
+            expect(notes.locator('section')).to_have_count(14)
+            expect(notes.locator('details')).to_have_count(29)
+            expect(notes.locator('#story-w53 button')).to_have_attribute('data-jump','624')
         if offset==374:
             june=p.locator('[data-sources="374"]')
             expect(june.locator('section')).to_have_count(12)
@@ -266,7 +286,7 @@ with sync_playwright() as pw:
                         (432,'10,080 reactions'),(440,'genome sequencing'),(449,'trained one robot'),(455,'Australia and NZ'),
                         (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
                         [(501,'Fable'),(508,'AtCoder'),(514,'World Cup'),(520,'conjecture'),(529,'Hugging Face'),
-                         (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else []):
+                         (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else [])+august_checks:
         seek(p,time)
         wait_for(p,"!track.seeking && !document.getElementById('screen').hasAttribute('aria-busy')")
         label=p.locator('#screen').get_attribute('aria-label')
@@ -280,27 +300,38 @@ with sync_playwright() as pw:
     state(p,'playing')
     assert read(p)<2
     p.keyboard.press('k')
+    p.wait_for_load_state('networkidle')
     p.goto('about:blank')
     p.goto(base+'#t=169')
     ready(p)
     state(p,'paused')
     assert read(p)==169 and 'butterfly' in p.locator('#screen').get_attribute('aria-label')
+    p.wait_for_load_state('networkidle')
     p.goto('about:blank')
     p.goto(base+'#t=238')
     ready(p)
     state(p,'paused')
     assert read(p)==238 and 'mathematicians' in p.locator('#screen').get_attribute('aria-label')
+    p.wait_for_load_state('networkidle')
     p.goto('about:blank')
     p.goto(base+'#t=374')
     ready(p)
     state(p,'paused')
     assert read(p)==374 and 'Claude' in p.locator('#screen').get_attribute('aria-label')
     if july:
+        p.wait_for_load_state('networkidle')
         p.goto('about:blank')
         p.goto(base+'#t=498')
         ready(p)
         state(p,'paused')
         assert read(p)==498 and 'Fable' in p.locator('#screen').get_attribute('aria-label')
+    if august:
+        p.wait_for_load_state('networkidle')
+        p.goto('about:blank')
+        p.goto(base+'#t=578')
+        ready(p)
+        state(p,'paused')
+        assert read(p)==578 and 'Astra' in p.locator('#screen').get_attribute('aria-label')
     assert p.evaluate('track.paused && !track.muted')
     assert not errors,errors
     print(kind,'seeking, windmill, replay and direct links passed',flush=True)

@@ -64,7 +64,6 @@ export class July{
   prepare(){this.previous.prepare()}
   prepareNext(t:number){this.previous.prepareNext(t);this.warm(t-july.start)}
   get playset(){return this.previous.playset}
-  get lastScene(){return [this.a.highlands,this.a.passenger,this.a.game,this.a.plaster]}
   get windowSeat(){return this.a.passenger}
   // Continue the same camera, train and flight past the last July caption.
   landscape(t:number,window=true){

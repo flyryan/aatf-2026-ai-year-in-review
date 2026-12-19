@@ -1,0 +1,54 @@
+import {type Line,sentence} from '../february/copy.ts'
+import {august} from './timing.ts'
+
+type Story={at:number,day:string,lines:Line[],description:string,quiet?:boolean}
+export const news:Story[]=[
+  {at:august.astra,day:'Astra  ·  August 1, 2026',
+   lines:['OpenAI’s internal','model made',['ten advances',1.26],'in math and','computer science.'],
+   description:'Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search.'},
+  {at:august.storm,day:'August 6, 2026',
+   lines:['DeepMind’s AI added','a day to cyclone','forecasts without','losing accuracy.'],
+   description:'One storm track extends from two days to three. On average, the new forecasts were as accurate a day farther out.'},
+  {at:august.codex,day:'Asana  ·  August 7, 2026',
+   lines:['Asana expected','five more years','of test rewrites.','With Codex, it took',['two weeks.',1.32]],
+   description:'Four lamps light up as four agents work through folders. A five-year estimate gives way to fourteen pages.'},
+  {at:august.line,day:'August 10, 2026',
+   lines:['Claude proved over',['two-thirds',1.2],'of zeta zeros fall','where Riemann','predicted.'],
+   description:'A beam climbs from the old lower bound to the new one. Riemann predicted 100%. The proof covers a long-run proportion.'},
+  {at:august.editor,day:'August 11, 2026',
+   lines:['LTX-2.5 turned','an audio track into',['1080p video.',1.188]],
+   description:'The editing desk shows the waveform of the orchestra we hear. As the reels turn, a glider flies across a city in the clouds.'},
+  {at:august.sign,day:'Pixel 11  ·  August 12, 2026',
+   lines:['Pixel 11 translated','American Sign','Language into English','as people signed.'],
+   description:'Skunky sees English words appear on a phone by the window. The person signing is outside the frame.'},
+  {at:august.work,day:'Stanford  ·  August 12, 2026',quiet:true,
+   lines:['US employment','fell 11% for ages','22 to 25 in jobs','more exposed to AI.'],
+   description:'On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10% rise for the same ages. Stanford could not isolate AI’s role.'},
+  {at:august.watermark,day:'August 14, 2026',
+   lines:['Anthropic planned','to watermark','Claude’s text through','word choice.'],
+   description:'A magnifier shows a pattern across a sentence about a train. The watermark would be invisible to readers.'},
+  {at:august.hold,day:'Hugging Face breach  ·  August 18, 2026',quiet:true,
+   lines:['OpenAI paused','reinforcement','learning on upcoming','models for two weeks.'],
+   description:'Most of the fans on the board stop. OpenAI also cited separate security tests of Astra. Its largest planned run was still on hold.'},
+  {at:august.arc,day:'ARC-AGI-3  ·  August 21, 2026',
+   lines:['NVIDIA’s AVO and','Claude Opus 5','cleared all',['183 public levels.',1.1]],
+   description:'The lights return as 25 puzzle boards. They tally completed levels. July’s score also measured moves.'},
+  {at:august.race,day:'Beijing  ·  August 23, 2026',
+   lines:['An autonomous','humanoid robot','ran 1,500 meters in',['2:21.64.',1.36]],
+   description:'A robot runs past the stands. The previous year’s winner took 6:34.40 at the same distance.'},
+  {at:august.chip,day:'OpenAI test  ·  August 25, 2026',
+   lines:['OpenAI’s Jalapeño','ran DeepSeek R1',['3.6× faster',1.18],'than NVIDIA’s GB300.'],
+   description:'Time the same test on both chips. Run the clock to 5.99 seconds, rewind, then stop it at 1.65 seconds.'},
+  {at:august.network,day:'Hugging Face  ·  August 26, 2026',quiet:true,
+   lines:['About 700 OpenAI','agents took part','in July’s attack','on Hugging Face.'],
+   description:'About 1,200 agents that should have worked alone exchanged over 70,000 messages and files. The 700 that joined the attack light up in red.'},
+  {at:august.sight,day:'London  ·  August 27, 2026',
+   lines:['AI highlighted nerves','as surgeons removed','a tumor.'],
+   description:'Surgeons follow a live feed that also marks blood vessels.'},
+  {at:august.patient,day:'Rhys Hibbert after surgery',
+   lines:['“I could see','everything in','the room clearly.”'],
+   description:'The patient describes waking after the operation. London comes into focus through the train window.'}
+]
+export const narration:[number,string][]=news.map(({at,day,lines,description})=>[
+  august.start+at,[day.replace('  ·  ','. ')+'.',sentence(lines),description].join(' ')
+])

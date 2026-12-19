@@ -1,0 +1,45 @@
+import {type C,ease,tint,type} from '../overture/paint.ts'
+import {descriptions as before} from '../july/captions.ts'
+import {august,display} from './timing.ts'
+import {news,narration} from './copy.ts'
+import {amber,sky} from './stage.ts'
+
+export const descriptions:[number,string][]=[...before,...narration]
+
+export function caption(c:C,w:number,h:number,t:number,low:boolean){
+  const i=news.findLastIndex(s=>s.at<=t)
+  const {at,day,lines,quiet}=news[i]
+  const {from,full,until,hidden}=display(at,news[i+1]?.at??august.end)
+  const opacity=low?1:ease(from,full,t)*(1-ease(until,hidden,t))
+  const small=w/h<1.12,area=w*(small?.884:.36)
+  const size=small?Math.min(.0565*w,.032*h):Math.min(.0288*w,.052*h)
+  const x=.058*w,y=h*(small?.057:.1)
+  c.save()
+  if(!low)c.globalAlpha*=ease(.15,.78,t)
+  // Keep the backing continuous through headline changes.
+  if(small){
+    // Hold the dark sky behind the last line as the landscape rises
+    // into frame. Keep the same profile across all fourteen headlines.
+    const end=y+size*10.54
+    c.fillStyle=tint(c,0,y,0,end,sky,sky+'ff',sky+'f9',sky+'ed',sky+'cd',sky+'6a',sky+'00')
+    c.fillRect(0,0,w,end)
+  }else{
+    c.save();c.scale(.634*w,Math.max(.98*h,size*18.7))
+    const g=c.createRadialGradient(.155,.24,.146,.131,.248,.723)
+    for(const [s,a] of [[0,'ff'],[.27,'fa'],[.55,'d4'],[.79,'64'],[1,'00']] as const)g.addColorStop(s,sky+a)
+    c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()
+  }
+  c.translate(x,y)
+  c.globalAlpha*=opacity
+  let dy=size*.29
+  const rows=lines.map(line=>{
+    const accent=typeof line!=='string',em=size*(accent?line[1]:1)
+    dy+=1.125*em
+    return {text:accent?line[0]:line,em,accent,baseline:dy}
+  })
+  type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',area)
+  for(const {text,em,accent,baseline} of rows){
+    type(c,text,0,baseline,em,accent?amber:'#fff7e3',accent?'900 Gotham':'700 Gotham','left',area)
+  }
+  c.restore()
+}

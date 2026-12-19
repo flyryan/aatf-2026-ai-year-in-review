@@ -90,7 +90,7 @@ with sync_playwright() as pw:
         elapsed=p.evaluate("Math.round(performance.now())")
         print('10 Mbps, 60ms latency. Play enabled at',elapsed,'ms after',sum(sizes),'response bytes.')
         assert sum(sizes)<3_000_000,sizes[-10:]
-        assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/')) for url in requests)
+        assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/','/august/')) for url in requests)
         cdp.detach()
     else:
         # WebKit can initialize a direct link before the stylesheet arrives.

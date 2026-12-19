@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
 
-const cuts=['overture','january','february','march','april','may','june','july']
+const cuts=['overture','january','february','march','april','may','june','july','august']
 const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
 const chapter=latest==='overture'?'opening':latest
 const entry=chapter+'.html'

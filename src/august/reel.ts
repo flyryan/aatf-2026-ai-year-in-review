@@ -1,0 +1,123 @@
+import {type C,ease,mix,sheet} from '../overture/paint.ts'
+import {scene} from '../overture/stream.ts'
+import {ahead} from '../overture/plates.ts'
+import {falloff} from '../february/desk.ts'
+import {July} from '../july/reel.ts'
+import {july} from '../july/timing.ts'
+import {caption as julyCaption} from '../july/captions.ts'
+import {reveal} from '../july/frame.ts'
+import {augustArt,type AugustArt} from './art.ts'
+import {august,marks} from './timing.ts'
+import {caption} from './captions.ts'
+import {type Shot,alpha,flare,wipe} from './stage.ts'
+import {eye,orbit,prepareOrbit,mist,rider} from './orbit.ts'
+import {almanac,meridian,pin,preparePaper,releasePaper} from './almanac.ts'
+import {cameraDot,phone,work} from './window.ts'
+import {boards} from './board.ts'
+import {astra,vanishing} from './constellation.ts'
+import {editor,hub,cityCentre,loadReel} from './projector.ts'
+import {watermark} from './wordmark.ts'
+import {race,visor,record} from './race.ts'
+import {chip,die,pinOut} from './chronograph.ts'
+import {network,signal} from './inquiry.ts'
+import {sight,lamp} from './vision.ts'
+
+const stills=[4.52,10.6,18.61,24.3,29.76,36.1,43.3,49.87,55.56,62.92,68.85,75.16,82.6,88.5,91.94]
+// The two puzzle results share one continuous shot.
+const cuts=marks.filter(v=>v!==august.end&&v!==august.arc&&v!==august.patient)
+const ranges=[0,1.03,.95,.85,.84,.98,.93,.91,.89,.97,.92,.97,1.1]
+const shots:Shot[]=[astra,orbit,almanac,meridian,editor,phone,work,watermark,boards,race,chip,network,sight]
+
+export class August{
+  private c:C
+  private second?:C
+  private fromJuly=false
+  private warm:(t:number)=>void
+  static async load(canvas:HTMLCanvasElement){
+    const [previous,plates]=await Promise.all([July.load(canvas),augustArt()])
+    return new August(canvas,previous,{...plates,passenger:previous.windowSeat})
+  }
+  constructor(private canvas:HTMLCanvasElement,private previous:July,private a:AugustArt){
+    this.c=canvas.getContext('2d',{alpha:false})!
+    const flight=[a.cyclone,a.earth,a.passenger]
+    const entries=[[a.viaduct,a.passenger],flight,[a.calendar],[a.ring],[a.editor,a.cloudport],
+      [a.cloudport,a.handset,a.passenger],[],[a.tray],[a.arcade],[a.track],[a.chronograph],
+      [a.isolation],[a.clinic,a.thames,a.passenger]]
+    // A direct visit starts above the viaduct. The preceding landscape
+    // is already available when the train actually comes from July.
+    scene(august.start,entries[0])
+    const prepare=new Map<Shot,()=>void>([[orbit,prepareOrbit],[almanac,preparePaper],[editor,loadReel]])
+    entries.forEach((images,i)=>{
+      if(!i)return
+      const prep=prepare.get(shots[i])
+      const t=august.start+cuts[i]
+      scene(t-ranges[i]-.04,[...entries[i-1],...images],prep)
+      scene(t+ranges[i]+.04,images,prep)
+    })
+    this.warm=ahead(entries.map((images,i)=>[cuts[i]-ranges[i],(cuts[i+1]??august.end)+(ranges[i+1]??0),...images]))
+  }
+  resize(w:number,h:number){this.previous.resize(w,h)}
+  prepare(){this.previous.prepare()}
+  prepareNext(t:number){this.previous.prepareNext(t);this.warm(t-august.start)}
+  get playset(){return this.previous.playset}
+  private layer(w:number,h:number){
+    if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
+    this.second.clearRect(0,0,w,h)
+    return this.second
+  }
+  private paint(c:C,w:number,h:number,t:number,low:boolean){
+    const a=this.a
+    const next=cuts.findIndex((cut,i)=>i>0&&t<cut+(low?0:ranges[i]))
+    if(this.fromJuly&&!low&&t<1.8){
+      this.previous.landscape(t,false)
+      const layer=this.layer(w,h)
+      astra(layer,w,h,t,a,false)
+      alpha(c,ease(.11,1.56,t),()=>c.drawImage(layer.canvas,0,0))
+      mist(c,w,h,t)
+    }else shots[next<0?shots.length-1:next-1](c,w,h,t,a,low)
+    if(next===-1||low||t<=cuts[next]-ranges[next])return
+    const layer=this.layer(w,h)
+    shots[next](layer,w,h,t,a,false)
+    const p=.5+.5*(t-cuts[next])/ranges[next],u=ease(0,1,p)
+    function through([x,y]:number[],[endX,endY]:number[],light=0){
+      const xx=mix(x,endX,u),yy=mix(y,endY,u)
+      reveal(c,layer,xx,yy,u**1.34,.218)
+      if(light)flare(c,xx,yy,.255*Math.min(w,h),'#ffecb3',Math.sin(Math.PI*u)**2*light)
+    }
+    switch(next){
+      case 1: through(vanishing(w,h,t),eye(w,h,t),.23); break
+      case 2: reveal(c,layer,...eye(w,h,t),u**1.28,.23);break
+      case 3: wipe(c,layer,p,1,.07);break
+      case 4: through(pin(w,h,t),hub(w,h,t),.5);break
+      case 5: through(cityCentre(w,h,t),cameraDot(w,h,t));break
+      case 6: alpha(c,u,()=>c.drawImage(layer.canvas,0,0));break
+      case 7: wipe(c,layer,p,1,-.04);break
+      case 8: wipe(c,layer,p,-1,-.22);break
+      case 9: wipe(c,layer,p,1,.02);break
+      case 10: through(visor(w,h,t),die(w,h,t),.49);break
+      case 11: through(pinOut(w,h,t),signal(w,h,t));break
+      case 12: through(signal(w,h,t),lamp(w,h,t),.32);break
+    }
+  }
+  frameAt(time:number,low=false){
+    const t=time-august.start
+    if(t< -3||t>21.2)releasePaper()
+    if(t<0){
+      this.fromJuly=t>=-1.8
+      this.previous.frameAt(time,low)
+      return
+    }
+    if(t>=1.8)this.fromJuly=false
+    if(this.fromJuly&&!low&&t===0){this.previous.frameAt(time,false);return}
+    const {width:w,height:h}=this.canvas,c=this.c
+    c.save()
+    const moment=low?stills[marks.slice(0,-1).findLastIndex(v=>t>=v)]:t
+    this.paint(c,w,h,moment,low)
+    if(moment<11.96)rider(c,w,h,moment,this.a.passenger,low)
+    falloff(c,w,h)
+    if(this.fromJuly&&!low&&t<.52)alpha(c,1-ease(0,.49,t),()=>julyCaption(c,w,h,july.end,false))
+    caption(c,w,h,t,low)
+    if(t>=64&&t<70)record(c,w,h,moment,low)
+    c.restore()
+  }
+}
