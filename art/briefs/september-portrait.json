@@ -1,0 +1,12 @@
+{
+  "prompt": "Make a clean professional animation model sheet of ONLY Skunky's head, the exact charming character design from the FIRST provided drawing where he looks into the glass. Four equally sized drawings in ONE row, FOUR HEADS, pure transparent alpha around them, cropped under his chin. NO neck, no bandana, no body or props. VERY STRICT identity. Copy the original beautifully painted 2D frame with gentle shading and individual brush strokes, golden-brown reflections on velvet charcoal fur, buttery white cheek tufts, thin confident dark ink, plump cheek fur from the first drawing, big bright warm chestnut eyes looking down, a small round shiny brown-black triangular nose catching the light, small cheerful open smile with the pink tongue, soft ivory fur, exactly the same swept asymmetric white tuft pointing to the LEFT, rounded ears. Keep precisely the same design in all four. Innocent happy surprised expression. No teeth. Do not redesign. They are four views of ONE solid head. Each exactly the same height. At LEFT, direct FRONT portrait, symmetrical cheeks, nose centred, looking down at something just under camera. Second from left: turns 32 degrees to face LEFT, three-quarter view like the first reference, his eyes still focused on the SAME spot just below him, NOT looking at the camera. Third from left: turns further to 62 degrees LEFT, strongly foreshortened far eye and just a sliver of a far cheek visible, near ear on the right. At RIGHT, the SAME head at 85 degrees to the left, pure left PROFILE with the nose facing left like the second picture, one eye, smiling down. Keep snout short. Head level in all views, pupils looking down, mouth small but smiling naturally. Cutout transparent background fills every gap. No lettering or guide lines, no other items, no water, layout each quarter turned head in its own 1/4 with a small clear gap. Make each drawing take up almost the full height, absolutely no clipping, no outline sticker effect.",
+  "refs": [
+    "masters/overture-wide.png",
+    "masters/august-lookout.png",
+    "masters/september-witness.png"
+  ],
+  "ratio": "4:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 4096
+}
