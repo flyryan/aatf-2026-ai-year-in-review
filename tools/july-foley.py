@@ -397,7 +397,9 @@ def wheels(s, chapter):
         i, at, span = cue["move"], cue["at"], cue["duration"]
         end = at + span
         side = {2: 0.04, 3: 0.18, 4: 0.18, 5: 0.24, 6: 0.24, 7: 0.24,
-                8: 0.32, 9: 0.32, 10: 0.32, 11: 0.11}[i]
+                8: 0.32, 9: 0.32, 10: 0.32, 11: 0.11, 12: .11,
+                13: .07, 14: .21, 15: .21, 16: .19, 17: .41, 18: .22,
+                19: .26, 20: .26, 21: .26, 22: .45, 23: .49}[i]
         if cue["action"] == "turn":
             # A short ratchet under tension, with a wooden seat at the stop.
             # Its seven teeth cross the pawl at different speeds as it eases.
@@ -415,8 +417,9 @@ def wheels(s, chapter):
             s.add(end - 0.022, sample("marble", 0.74, 0, 0.12, (153, 2460)), -23, side)
         else:
             # Short free run, then one audible contact with the next socket.
-            pan = {3: 0.04, 5: 0.18, 8: 0.24, 11: 0.32}[i]
-            start = 0.11 + 0.11 * i
+            pan = {3: 0.04, 5: 0.18, 8: 0.24, 11: 0.32, 13: .11, 14: .07,
+                   16: .21, 17: .19, 18: .41, 19: .22, 22: .26, 23: .45}[i]
+            start = 0.11 + 0.11 * (i % 12)
             x = sample("roll", 1, start, start + span, (85, 4800))
             s.add(at, np.tanh(16 * x), -21.5, (pan, side), 0.052, 0.086)
             s.add(at - 0.016, sample("marble", 1.21, end=0.123), -26.8, pan)

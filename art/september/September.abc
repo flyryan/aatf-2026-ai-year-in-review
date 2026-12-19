@@ -1,0 +1,43 @@
+X:1
+T:AATF 2026 - Over the Thames
+M:4/4
+L:1/8
+Q:1/4=144
+K:D
+% 1–4. August sustains high D into this answering phrase.
+"Dadd9"d3AF2E2|"Gmaj7"D3EG3A|"Em9"B3de2f2|"Asus4"e4A4|
+% 5–8. Up from the river.
+"Bm7"B3de3f-|"Gmaj7"f3ed2B2|"D/F#"A3df3a-|"Asus4"a3ge2A2|
+% 9–12. The station.
+"Gmaj7"B3dg2f2|"D/F#"a4f3d|"Em9"e3fg2b2|"Asus4"a2g2e4|
+% 13–18. Room for the sound of the marble. High D at the second bell.
+"Dadd9"F3Ad3e|"Gmaj7/D"d4B2A2|"Asus4"E3FA3c|"Dadd9"d4A4|
+"Bm7"B3AF2D2|"Gmaj7"G2A2B2d2|
+% 19–22. Back to the desk.
+"Em9"e4B2G2|"Gmaj7"B2d2g3f|"Asus4"e3dA3G|"A"E4C4|
+% 23–58. Interpolate the 36 complete bars in Navier-Stokes.abc here.
+% 59–62. On the reel, the same first four notes under the high D.
+"Dadd9"D3EF3A-|"Gmaj7/D"A4d3e|"D/F#"f3ed2A2|"Asus4"e3dc2A2|
+% 63–70. The cab. Brass drops out. The low pulse continues.
+"Bm7"F4D3E|"Gmaj7"G4D2B,2|"Em9"E4F2G2|"Asus4"A6E2|
+"D/F#"F3Ad3e|"Gmaj7"d2B2A2G2|"Em9"E3GB3d|"Asus4"A6E2|
+% 71–74. A light slips out through the bars.
+"Bm7"B,3DF4|"Gmaj7"B,4D4|"Em7"E4G4|"Asus4"A6A2|
+% 75–82. Carry the escaped light across a stream of proofs.
+"Dadd9"D3EF3A-|"Gmaj7/D"A4d3e|"Em9"e3fg3b|"Asus4"a2g2e2A2|
+"Bm7"B3de3f-|"Gmaj7"f2ed3B2|"D/F#"A3df2a2|"Asus4"a3fe2d2|
+% 83–87. The view widens.
+"Em9"e3fg2b2|"Gmaj7"b2a2g3f|"Dadd9"f3ab3a|"Bm7"f4d4|"Asus4"e6A2|
+% 88–91. Glass.
+"Gmaj7"D3GB3d|"D/F#"d4f3e|"Em9"e3dB2G2|"Asus4"A6E2|
+% 92–101. Two reports with an unsettled end.
+"Bm7"F4D3E|"Gmaj7"G2F2D4|"Em9"E4B,4|"Bm7"D6B,2|"Asus4"A,8|
+"Bm7"B,3DE3F|"D/F#"F4A4|"Gmaj7"B4G2D2|"Em9"E3GB3A|"Asus4"A6E2|
+% 102–109. Return to daylight, first in woodwinds, then strings.
+"Dadd9"D3EF3A-|"Gmaj7/D"A4d3B|"D/F#"A3df2e2|"Gmaj7"g4d4|
+"Em9"B3de3f|"Gmaj7"g3fe2d2|"Bm7"f4d3B|"Asus4"e6A2|
+% 110–115. Over the city.
+"Dadd9"d3ef3a-|"Gmaj7"a2g2b3a|"D/F#"f3ad'4-|"Gmaj7"d'3ba2g2|
+"Em9"b2a2g2e2|"Asus4"a6e2|
+% 116–120. Bring the answer back to the original register.
+"Bm7"f4d3e|"Gmaj7"g3fd3B|"Em9"e3fg3b|"Asus4"a2g2e2A2|"Dadd9"d8|]
