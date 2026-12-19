@@ -109,8 +109,8 @@ export class Sound {
     if (immediate) this.clear()
     this.play([{...step,begin:0}],0,Infinity,immediate)
   }
-  replay(from: number, until: number) {
+  replay(from: number, until: number, steps = sequence) {
     this.clear()
-    if (until > from) this.play(sequence,from,until,false)
+    if (until > from) this.play(steps.filter(s => s.end > from),from,until,false)
   }
 }

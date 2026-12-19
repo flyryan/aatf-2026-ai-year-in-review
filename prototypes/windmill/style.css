@@ -137,5 +137,4 @@ h1 span {color: var(--honey); display: block}
 }
 @media (max-width: 660px) and (orientation: landscape) {
   .tools svg {display: none}
-  #review .tools svg {display: inline}
 }

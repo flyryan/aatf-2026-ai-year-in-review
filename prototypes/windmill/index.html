@@ -48,14 +48,15 @@
       <input id="seek" type="range" step="0.001" min="0" aria-label="Scrub the solution">
     </div>
     <div class="tools">
-      <button id="prev" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M5 4v16M18 5l-9 7 9 7"/></svg></button>
+      <button id="prev" aria-label="Previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M18 5l-9 7 9 7"/></svg>Previous</button>
       <button id="toggle">Play all</button>
-      <button id="advance" aria-label="Play to next stop">Next<svg viewBox="0 0 24 24"><path d="M19 4v16M6 5l9 7-9 7"/></svg></button>
+      <button id="advance" aria-label="Next move">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M6 5l9 7-9 7"/></svg></button>
     </div>
     <div class="foot">
       <button id="back">Back to game</button>
       <span id="mode" role="status"></span>
     </div>
+    <span class="sr" role="status" id="stepCue"></span>
   </section>
   <p class="sr" id="keys">Use Enter or Space on the marble to turn its wheel clockwise. Its neighbors turn the other way. Arrow keys roll the marble along joined rails. Tab through the available moves and controls. Press U to undo.</p>
 </main>

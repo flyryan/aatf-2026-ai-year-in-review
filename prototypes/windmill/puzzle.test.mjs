@@ -3,8 +3,47 @@ import assert from 'node:assert/strict'
 import {CUP, MILL, legal, neighbors, play, ports, signature, start} from './puzzle.ts'
 import {hint} from './hint.ts'
 import {replay, route, segment, sequence, stops, timeOf, total} from './replay.ts'
-import {center, crossing, plane, pitch} from './geometry.ts'
+import {center, crossing, marbleLens, plane, pitch} from './geometry.ts'
 import {cues, samples, rate} from './sound.ts'
+import {guided, guideAt, guideDuration, guideStops, nextMove, previousMove, tapPoint} from './guide.ts'
+
+test('every tap has a clean lead-in and one move, with no change to the film clock', () => {
+  assert.equal(total,17.75)
+  assert.equal(guideDuration,39.35)
+  assert.equal(guideAt(0).move,0)
+  assert.equal(previousMove(0),0)
+  assert.equal(nextMove(guideDuration),guideDuration)
+  for (const [i,step] of guided.entries()) {
+    const {cue,begin,end,before,after,move} = step
+    const [x,y] = center(before.at)
+    const target = move === 'turn' || before.at === CUP ? [x,y-13.02] : center(move)
+    const lens = marbleLens(replay(timeOf(i)))
+    assert.deepEqual([lens.x,lens.y],[x,y-13.02])
+    assert.ok(Math.abs(lens.r - 15.159) < 1e-9)
+    assert.deepEqual(tapPoint(step),target)
+    assert.ok(begin-cue >= .87)
+    assert.equal(previousMove(end),cue)
+    assert.equal(nextMove(cue),end)
+    assert.equal(previousMove(begin),cue)
+    assert.equal(nextMove(begin),end)
+    assert.equal(guideAt(end).move,i+1)
+    assert.equal(guideAt(end).phase,1)
+    const contact = cue + .8 * (begin-cue)
+    for (const low of [false,true]) {
+      const pending = guideAt(contact,low)
+      assert.ok(Math.abs(pending.phase-.8) < 1e-8)
+      assert.deepEqual(pending.frame,replay(timeOf(i),low))
+      assert.deepEqual(guideAt(begin+.04,low).frame.state,before)
+      assert.deepEqual(guideAt(end,low).frame,replay(timeOf(i+1),low))
+      assert.deepEqual(guideAt(end,low).frame.state,after)
+      assert.deepEqual(guideAt(contact,low),pending)
+    }
+  }
+  for (const [i,stop] of guideStops.entries()) {
+    assert.equal(stop.name,stops[i].name)
+    assert.deepEqual(guideAt(stop.time).frame,replay(stops[i].time))
+  }
+})
 
 test('release, opposing gear motion and joined rails follow the physical layout', () => {
   assert.deepEqual(legal(start),[6])

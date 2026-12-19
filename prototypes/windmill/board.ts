@@ -1,15 +1,16 @@
-import {type C, type Point, mix, oval, paint, pulse, TAU} from '../../src/overture/paint.ts'
+import {type C, oval, paint, pulse, TAU} from '../../src/overture/paint.ts'
 import {rand} from '../../src/stage/math.ts'
 import {type Frame as View, lens, plate, shot} from '../../src/march/camera.ts'
 import {model, atRest} from '../../src/march/windmill.ts'
 import {glass} from '../../src/march/marble.ts'
 import {type Frame} from './replay.ts'
 import {CUP, MILL, legal} from './puzzle.ts'
-import {center, crossing, tower} from './geometry.ts'
+import {center, marblePosition, marbleRadius, marbleScale, tower} from './geometry.ts'
 import {gears, light} from './gears.ts'
 import {posts, mechanisms} from './bells.ts'
 
 export type Art = {board: HTMLImageElement, plaster: HTMLImageElement}
+export {marblePosition, marbleLens} from './geometry.ts'
 export function view(w: number, h: number, stacked: boolean) {
   if (stacked) {
     // Reserve the upper title and lower controls as the phone approaches
@@ -18,13 +19,6 @@ export function view(w: number, h: number, stacked: boolean) {
     return shot(w,h,680,224,width,.5,.436 + .043*Math.min(1,Math.max(0,h/w-1.34)))
   }
   return shot(w,h,680,246,Math.max(932, 530*w/h),.683,.46)
-}
-
-export function marblePosition(frame: Frame): Point {
-  const {state, next, progress, move} = frame
-  if (move === MILL) return crossing(progress)
-  const [x,y] = center(state.at), [endX,endY] = center(next.at)
-  return [mix(x,endX,progress),mix(y,endY,progress)]
 }
 
 function ripples(c: C, t: number) {
@@ -40,17 +34,22 @@ function ripples(c: C, t: number) {
   }
 }
 
-export function render(c: C, f: View, art: Art, frame: Frame, aids = false) {
+export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
+  options: {surface?: () => void, hideMill?: boolean} = {}) {
   const {time, state, progress, move, finish} = frame
   c.save()
   lens(c,f)
-  plate(c,art.board,f)
+  if (options.surface) {
+    c.save()
+    options.surface()
+    c.restore()
+  } else plate(c,art.board,f)
   ripples(c,time)
   posts(c,frame)
   gears(c,frame,aids)
   mechanisms(c,frame)
   const angle = atRest - 1.47 * (finish - .43 * (1 - Math.exp(-finish/.43)))
-  model(c,art.plaster,tower.x,tower.y,tower.k,angle)
+  if (!options.hideMill) model(c,art.plaster,tower.x,tower.y,tower.k,angle)
   if (finish > 0) {
     light(c,tower.x,tower.y-82,pulse(finish,.16,.13))
     for (let j=0; j<11; j++) {
@@ -72,11 +71,12 @@ export function render(c: C, f: View, art: Art, frame: Frame, aids = false) {
     }
   }
   const [x,y] = marblePosition(frame)
-  const k = .93
+  const k = marbleScale
   c.save()
   c.translate(x,y)
   c.scale(k,k)
-  glass(c,0,0,move === 'turn' ? 0 : progress*90/k)
+  // One revolution seats the inner strands in the same pose at both ends.
+  glass(c,0,0,move === 'turn' ? 0 : progress*TAU*marbleRadius)
   c.restore()
   if (aids && state.at === CUP && move === undefined) {
     const t = time % 2.25

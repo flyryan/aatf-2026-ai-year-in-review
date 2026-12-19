@@ -5,7 +5,8 @@ import {existsSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {chromium, webkit} from 'playwright'
-import {sequence, stops, total} from './replay.ts'
+import {sequence} from './replay.ts'
+import {guided, guideDuration, guideStops} from './guide.ts'
 import {CUP, MILL, neighbors} from './puzzle.ts'
 
 const out = resolve('working/qa/windmill')
@@ -32,7 +33,7 @@ async function open(width,height,reduced = false) {
         const start = v.start.bind(v), stop = v.stop.bind(v), disconnect = v.disconnect.bind(v)
         v.connect = () => {window.audioLog.detached++}
         v.start = (t,offset=0) => {
-          window.audioLog.starts.push({t,offset,length:v.buffer.duration})
+          window.audioLog.starts.push({t,offset,length:v.buffer.duration,now:v.context.currentTime})
           start(t,offset)
         }
         v.stop = (...args) => {window.audioLog.stops++;stop(...args)}
@@ -53,7 +54,7 @@ async function open(width,height,reduced = false) {
   return p
 }
 const audio = p => p.evaluate(() => window.audioLog)
-const shot = (p,name) => p.screenshot({path:out+'/'+name+'.jpg',quality:92})
+const shot = (p,name) => p.screenshot({path:out+'/'+name+(engine === 'webkit' ? '-webkit' : '')+'.jpg',quality:92})
 const target = (p,i) => p.locator('[data-place="'+i+'"]')
 const click = (p,id) => p.locator('#'+id).click()
 async function audit(p) {
@@ -116,11 +117,20 @@ async function touchAndKeyboard() {
   await click(p,'watch')
   for (const [width,height] of [[390,844],[320,568],[820,780],[568,320],[1280,720]]) {
     await layout(p,width,height)
+    await p.locator('#seek').evaluate(el => {
+      el.value='2.52'; el.dispatchEvent(new Event('input'))
+    })
+    if ([320,390,568].includes(width)) await shot(p,'guide-'+width)
   }
   await p.locator('#stop').selectOption({label:'First bell'})
   assert.equal(await p.locator('#step').innerText(),'11 / 24')
   await click(p,'prev')
-  assert.equal(await p.locator('#step').innerText(),'8 / 24')
+  assert.equal(await p.locator('#step').innerText(),'10 / 24')
+  assert.equal(await p.locator('#stop').inputValue(),'')
+  await click(p,'advance')
+  await p.waitForFunction(() => document.querySelector('#mode').textContent === 'Paused')
+  assert.equal(await p.locator('#step').innerText(),'11 / 24')
+  assert.equal(await p.locator('#stop option:checked').innerText(),'First bell')
   await p.keyboard.press('Escape')
   assert.equal(await p.locator('#count').textContent(),'23 moves')
   await click(p,'reset')
@@ -152,7 +162,7 @@ async function playback() {
   await audit(p)
   assert.equal(await p.locator('#step').textContent(),'0 / 24')
   const prior = (await audio(p)).starts.length
-  for (const stop of stops) {
+  for (const stop of guideStops) {
     await p.locator('#stop').selectOption({label:stop.name})
     assert.equal(await p.locator('#step').innerText(),stop.moves+' / 24')
     if ([1,11,17,24].includes(stop.moves)) await shot(p,'stop-'+stop.moves)
@@ -160,13 +170,52 @@ async function playback() {
   const seek = t => p.locator('#seek').evaluate((el,t) => {
     el.value=t; el.dispatchEvent(new Event('input'))
   },t)
-  const pixels = () => p.locator('canvas').evaluate(el => el.toDataURL())
-  for (const t of [0,.35,2.61,5.67,10.44,12.18,14.83,16.69]) {
+  // Copy before reading the pixels so the board stays on the playback
+  // renderer. Allow only tiny WebKit edge rounding differences.
+  await p.locator('canvas').evaluate(el => {
+    const copy = document.createElement('canvas')
+    copy.width = el.width
+    copy.height = el.height
+    const c = copy.getContext('2d',{willReadFrequently:true})
+    const pixels = () => {
+      c.drawImage(el,0,0)
+      return c.getImageData(0,0,copy.width,copy.height).data
+    }
+    let before
+    window.remember = () => {before = pixels()}
+    window.delta = () => {
+      const after = pixels()
+      let changed = 0, peak = 0
+      for (let i=0; i<after.length; i++) {
+        const d = Math.abs(before[i] - after[i])
+        if (d) {changed++; peak = Math.max(d,peak)}
+      }
+      return {changed,peak}
+    }
+  })
+  const remember = () => p.evaluate(() => window.remember())
+  const delta = () => p.evaluate(() => window.delta())
+  async function unchanged(label) {
+    const {changed,peak} = await delta()
+    assert.ok(!changed || (engine === 'webkit' && peak <= 2 && changed <= 16),
+      label + ': ' + changed + ' changed channels, max difference ' + peak)
+  }
+  for (const t of [0,.35,2.61,5.67,10.44,12.18,14.83,16.69,22.76,26.11,34.91,38.57]) {
     await seek(t)
-    const before = await pixels()
-    await seek(total)
+    await remember()
+    await seek(guideDuration)
     await seek(t)
-    assert.equal(await pixels() === before,true,'unstable replay at '+t)
+    await unchanged('unstable replay at '+t)
+  }
+  for (const i of [0,1,2,10,23]) {
+    const {cue,begin} = guided[i]
+    await seek(cue)
+    await remember()
+    await seek(cue+.7*(begin-cue))
+    assert.ok((await delta()).changed > 1000,'no visible pre-tap cue at move '+(i+1))
+    await shot(p,'tap-'+(i+1))
+    await seek(begin)
+    await unchanged('board moved during the cue at move '+(i+1))
   }
   assert.equal((await audio(p)).starts.length,prior)
   await seek(0)
@@ -174,12 +223,19 @@ async function playback() {
   await p.waitForFunction(() => document.querySelector('#mode').textContent === 'Paused')
   assert.equal(await p.locator('#step').innerText(),'1 / 24')
   assert.equal((await audio(p)).starts.length,prior+1)
-  await seek(.22)
+  const launch = (await audio(p)).starts[prior]
+  assert.ok(Math.abs(launch.t - launch.now - guided[0].begin)<.12)
+  await seek(guided[0].begin+.22)
   await click(p,'toggle')
   const active = await audio(p)
   assert.ok(Math.abs(active.starts[prior+1].offset-.22)<.001)
   assert.equal(active.starts.length,prior+25)
   assert.equal(active.starts.length,active.detached)
+  const first = active.starts[prior+1]
+  for (const [i,s] of guided.entries()) {
+    const expected = Math.max(0,s.begin-guided[0].begin-.22)
+    assert.ok(Math.abs(active.starts[prior+1+i].t-first.t-expected)<.001)
+  }
   await click(p,'sound')
   const muted = await audio(p)
   assert.ok(muted.disconnected >= muted.starts.length)
@@ -204,7 +260,7 @@ async function playback() {
     requestAnimationFrame(record)
   })
   await click(p,'toggle')
-  await p.waitForFunction(() => document.querySelector('#mode').textContent === 'Finished',undefined,{timeout:23000})
+  await p.waitForFunction(() => document.querySelector('#mode').textContent === 'Finished',undefined,{timeout:45000})
   assert.equal(await p.locator('#step').textContent(),'24 / 24')
   assert.equal((await audio(p)).starts.length,afterSeek.starts.length)
   const frames = await p.evaluate(() => window.framesAt)

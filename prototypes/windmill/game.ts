@@ -2,7 +2,8 @@ import {render, view, type Art} from './board.ts'
 import {bells, center, tower} from './geometry.ts'
 import {hint} from './hint.ts'
 import {CUP, MILL, legal, names, neighbors, ports, start, type Move, type State} from './puzzle.ts'
-import {replay, route, sample, sequence, still, stops, total, transition, type Step} from './replay.ts'
+import {route, sample, still, transition, type Step} from './replay.ts'
+import {guided, guideAt, guideDuration, guideStops, nextMove, previousMove, tapHighlight} from './guide.ts'
 import {Sound} from './sound.ts'
 
 const element = (id: string) => document.getElementById(id)!
@@ -180,35 +181,39 @@ document.addEventListener('keydown',event => {
   }
 })
 
-seek.max = String(total)
-for (const s of stops) stop.add(new Option(s.name,String(s.time)))
-function syncReplay() {
-  const current = sequence.filter(s => seconds >= s.begin + s.duration - .00001).length
-  const point = stops.findLast(s => seconds >= s.time - .00001)!
-  stop.value = String(point.time)
+seek.max = String(guideDuration)
+const jump = new Option('Jump to…','')
+jump.disabled = true
+stop.add(jump)
+for (const s of guideStops) stop.add(new Option(s.name,String(s.time)))
+function syncReplay({move,label}: ReturnType<typeof guideAt>) {
+  const point = guideStops.find(s => seconds === s.time)
+  stop.value = point ? String(point.time) : ''
   seek.value = String(seconds)
-  seek.style.setProperty('--fill',(seconds/total*100)+'%')
-  seek.setAttribute('aria-valuetext',point.name + ', move ' + current + ' of ' + route.length)
-  element('step').textContent = current + ' / ' + route.length
-  button('toggle').textContent = until ? 'Pause' : seconds >= total ? 'Replay' : 'Play all'
+  seek.style.setProperty('--fill',(seconds/guideDuration*100)+'%')
+  if (element('stepCue').textContent !== label) {
+    element('stepCue').textContent = label
+    seek.setAttribute('aria-valuetext',label)
+    element('step').textContent = move + ' / ' + route.length
+  }
+  button('toggle').textContent = until ? 'Pause' : seconds >= guideDuration ? 'Replay' : seconds ? 'Play' : 'Play all'
   button('prev').disabled = seconds <= 0
-  button('advance').disabled = seconds >= total
-  const label = until ? 'Playing' : seconds >= total ? 'Finished' : 'Paused'
-  if (element('mode').textContent !== label) element('mode').textContent = label
+  button('advance').disabled = seconds >= guideDuration
+  const mode = until ? 'Playing' : seconds >= guideDuration ? 'Finished' : 'Paused'
+  if (element('mode').textContent !== mode) element('mode').textContent = mode
 }
 function seekTo(t: number, end = 0) {
   seconds = t
   until = end
-  sound.replay(t,end)
+  sound.replay(t,end,guided)
   clock = now() - seconds
-  syncReplay()
   paint()
 }
 button('watch').onclick = () => {
   reviewing = true
   board.hidden = element('play').hidden = true
   element('review').hidden = false
-  element('goal').textContent = 'Play the full route or follow it one stop at a time.'
+  element('goal').textContent = 'The pointer shows each tap. Next plays one move.'
   animation = undefined
   settling = false
   sync()
@@ -228,9 +233,9 @@ button('back').onclick = () => {
 }
 stop.onchange = () => seekTo(Number(stop.value))
 seek.oninput = () => seekTo(seek.valueAsNumber)
-button('prev').onclick = () => seekTo(stops.findLast(s => s.time < seconds - .001)?.time ?? 0)
-button('toggle').onclick = () => seekTo(seconds >= total ? 0 : seconds, until ? 0 : total)
-button('advance').onclick = () => seekTo(seconds,stops.find(s => s.time > seconds + .001)?.time ?? total)
+button('prev').onclick = () => seekTo(previousMove(seconds))
+button('toggle').onclick = () => seekTo(seconds >= guideDuration ? 0 : seconds, until ? 0 : guideDuration)
+button('advance').onclick = () => seekTo(seconds,nextMove(seconds))
 button('sound').onclick = () => {
   sound.enabled = !sound.enabled
   const label = sound.enabled ? 'Mute sound' : 'Unmute sound'
@@ -238,7 +243,7 @@ button('sound').onclick = () => {
   button('sound').title = label
   button('sound').toggleAttribute('data-muted',!sound.enabled)
   if (!sound.enabled) sound.clear()
-  else if (reviewing && until) sound.replay(seconds,until)
+  else if (reviewing && until) sound.replay(seconds,until,guided)
 }
 
 function paint() {
@@ -249,9 +254,11 @@ function paint() {
     if (until) {
       seconds = Math.min(until,t - clock)
       if (seconds >= until) until = 0
-      syncReplay()
     }
-    render(c,camera,art,replay(seconds,reduced.matches))
+    const guide = guideAt(seconds,reduced.matches)
+    syncReplay(guide)
+    render(c,camera,art,guide.frame)
+    tapHighlight(c,camera,guide.step,guide.phase,reduced.matches)
     if (until) raf = requestAnimationFrame(paint)
     return
   }

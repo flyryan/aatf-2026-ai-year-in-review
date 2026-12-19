@@ -1,6 +1,6 @@
 # The windmill puzzle
 
-This is AATF’s original game for the year in review. The current film uses the earlier board. This prototype reuses its wooden harbor and red glass marble, plus January’s windmill and limewash texture. The new gears, tracks, bells and latches are drawn in code.
+This is AATF’s original game for the year in review. This prototype reuses March’s wooden harbor and red glass marble, plus January’s windmill and limewash texture. The new gears, tracks, bells and latches are drawn in code.
 
 ## Play
 
@@ -13,7 +13,7 @@ Tap a lit socket to roll across two rails that meet. A ring marks each available
 - **Keyboard** — Tab to the board, press Space or Enter to release or turn, and use the arrow keys to roll in the board’s directions. U undoes the last action.
 - **Hint** — Ask for one move from your current position. The solver also works after a detour.
 - **Reset** — Start again. Undo immediately afterward restores the previous run.
-- **Watch solution** — The replay opens paused. Next plays to one stop and holds there. Choose a named stop, scrub in either direction, or play through. Back to game or Escape restores your own position.
+- **Watch solution** — The replay opens paused. Next shows where to tap, plays one move and stops. Previous returns to the preceding move. Use the menu to jump to a named stop, scrub in either direction, or play through. Back to game or Escape restores your own position.
 - **Sound** — The speaker button mutes the game. Audio starts only on user action. Leaving the tab stops audio and pauses a running replay. The system’s reduced-motion preference turns movement into discrete changes.
 
 ## Why the route takes planning
@@ -35,6 +35,8 @@ render(context, camera, {board, plaster}, frame)
 
 The example plays from the upper track to the first bell. Each segment holds its first and last frames for one tenth of its duration. Sampling adjacent segments at their shared stop returns identical frames. For an exact still, use `replay(timeOf(1))`. Keep the camera fixed across a matched cut. The new tower position and scale are in [geometry.ts](geometry.ts).
 
+For a handoff, `render(context, camera, art, frame, false, {surface, hideMill: true})` calls the supplied surface painter under the board transform and leaves the tower to the caller. `marbleLens(frame)` returns the visible glass center and radius in board coordinates. Each roll turns the inner strands through one full revolution.
+
 | Action | Stop | Board state |
 | ---: | --- | --- |
 | 0 | Start | Marble in its cup |
@@ -47,7 +49,13 @@ The example plays from the upper track to the first bell. Each segment holds its
 | 23 | Bridge | Third visit to the center complete, marble ready to cross |
 | 24 | Windmill | Marble seated at the mill and sails turning |
 
-The stops are editorial choices. No benchmark score determines an action count. Use the published evidence in the chapter captions. Preserve the frozen launch position in the handoff to April. The current film still has a separate two-action game and its own music.
+The stops are editorial choices. No benchmark score determines an action count. Use the published evidence in the chapter captions. Preserve the frozen launch position in the handoff to April.
+
+### Showing a tap
+
+[guide.ts](guide.ts) adds a separate 39.35-second clock for Watch solution. The original 17.75-second clock in [replay.ts](replay.ts) still drives the unannotated motion. The guided version holds the board still and places March’s pointer on the marble for release and turns, or on the destination socket for a roll. The pause before a tap lasts 0.88 seconds, with 1.12 seconds for the launch and final crossing. The sound for each move starts after its cue.
+
+To share the pointer with a film shot, render the board at the desired pre-action position, then call `tapHighlight(context, camera, sequence[moveNumber - 1], phase, reducedMotion)`. Use the same canvas transform as the call to `render`. The caller sets the duration. Phases 0 and 1 leave the board clear. The pointer touches down at 0.8. Reduced motion holds a stationary cue. `tapPoint(step)` returns the target in board coordinates.
 
 [sound.ts](sound.ts) keeps the demo’s audio independent. For a future soundtrack, each `sequence` entry has a start time, travel duration and settling time. Bell contact happens at `begin + duration`. The gear clicks follow the rotation curve. For a segment from stop A to stop B, an event at replay time t lands at `0.1 + 0.8 * (t - timeOf(A)) / (timeOf(B) - timeOf(A))` of the shot. The last D and the first movement of the sails follow the final crossing.
 
@@ -63,4 +71,4 @@ node --experimental-strip-types prototypes/windmill/browser.mjs
 PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" ENGINE=webkit node --experimental-strip-types prototypes/windmill/browser.mjs
 ```
 
-The browser suite checks touch and keyboard solves, 12 viewport sizes, undo and reset, hints, replay controls, frame equality after seeking, reduced motion, sound scheduling and cancellation. It also runs the project’s local axe audit in Chrome when available. The generated proof and browser captures stay under `working/qa/windmill/`.
+The browser suite checks touch and keyboard solves, 12 viewport sizes, undo and reset, hints, individual steps and named stops, the visible tap before motion, frame equality after seeking, reduced motion, sound scheduling and cancellation. It also runs the project’s local axe audit in Chrome when available. The generated proof and browser captures stay under `working/qa/windmill/`.
