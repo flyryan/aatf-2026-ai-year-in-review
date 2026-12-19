@@ -1,6 +1,7 @@
 """Local network checks for the hosted player. Run against wrangler dev --local.
 
     python tests/review-load.py http://127.0.0.1:8787 [--phone]
+    python tests/review-load.py http://127.0.0.1:8787 --through-september
 """
 import argparse
 from time import monotonic
@@ -13,7 +14,10 @@ parser=argparse.ArgumentParser()
 parser.add_argument('url')
 parser.add_argument('--phone',action='store_true')
 parser.add_argument('--sustained',action='store_true',help='Play the May camera move and London flight at 1.6 Mbps in Chrome')
+parser.add_argument('--through-september',action='store_true',help='Extend the Chrome network check through the hospital shot at the end of September')
 args=parser.parse_args()
+if args.through_september and args.phone:
+    parser.error('--through-september uses Chrome network throttling and cannot run with --phone')
 base=args.url.rstrip('/')+'/'
 assert urlsplit(base).hostname in ('127.0.0.1','localhost','::1')
 
@@ -49,7 +53,7 @@ with sync_playwright() as pw:
         p.goto(base+('#t='+str(at) if at!='' else ''),wait_until='commit')
         wait("document.querySelector('#start:not(:disabled)')&&document.querySelector('body:not(.loading)')")
 
-    if args.sustained and not args.phone:
+    if (args.sustained or args.through_september) and not args.phone:
         session=ctx.new_cdp_session(p)
         session.send('Network.enable')
         session.send('Network.emulateNetworkConditions',dict(offline=False,latency=115,
@@ -64,7 +68,12 @@ with sync_playwright() as pw:
                 new MutationObserver(records=>{
                   if(records.some(r=>r.attributeName==='aria-busy'))stops.push(track.currentTime)
                 }).observe(screen,{attributes:true,attributeFilter:['aria-busy']})
-                track.addEventListener('pause',()=>stops.push(track.currentTime))
+                // A streamed audio range can stall without a pause event or
+                // any missing scene art. Exclude initial buffering on seek.
+                track.addEventListener('playing',()=>{
+                    track.addEventListener('waiting',()=>stops.push(['audio',track.currentTime]))
+                },{once:true})
+                track.addEventListener('pause',()=>{if(!track.ended)stops.push(['pause',track.currentTime])})
             }""")
             p.keyboard.press('k')
             wait(f'track.currentTime>{end}',end-start+25)
@@ -73,7 +82,14 @@ with sync_playwright() as pw:
             p.keyboard.press('k')
 
         uninterrupted(274,299)
-        if p.locator('#chapters button[data-jump="673"]').count():
+        september=p.locator('#chapters button[data-jump="673"]').count()
+        if args.through_september:
+            assert september, 'The served cut must contain September'
+            # Enter via August with a cold cache and let all twenty scenes
+            # load as they do on a continuous play. Leave room for auto-pause.
+            uninterrupted(668,872.35)
+            print('PASS. All September scenes played at 1.6 Mbps without an audio or scene stall.')
+        elif september:
             # Begin in the operating room. Load the airship and the river
             # for the first time while the last August caption is visible.
             uninterrupted(668,689)
