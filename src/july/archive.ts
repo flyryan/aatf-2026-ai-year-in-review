@@ -19,10 +19,10 @@ export function vaultView(w:number,h:number,t:number){
   const a=w/h,small=a<1.12
   const from=shot(w,h,...cell,small?122:137,small?.5:.638,small?.59:.488)
   const first=stage(w,h,...cell,429,304,.635,.485)
-  const room=stage(w,h,614,256,802,508,.655,.49)
+  const room=stage(w,h,small?672:648,256,802,508,.612,.49)
   const chase=dolly(first,room,...cell,ease(29.28,32.11,t))
   const door=shot(w,h,731,232,small?Math.max(474,481*a):Math.max(588,338*a),
-    small?.555:.68,small?.61:.497)
+    small?.555:.665,small?.61:.497)
   const look=dolly(chase,door,...wheel,ease(31.7,33.98,t))
   const back=shot(w,h,783,241,small?664:Math.max(810,493*a),small?.08:.171,small?.48:.457)
   const settle=dolly(look,back,...wheel,pan(t))
@@ -102,9 +102,9 @@ function enclosure(c:C,t:number){
 const track:Point[][]=[
   [[370,250],[398,271],[390,320],[412,347]],
   [[412,347],[435,374],[539,339],[559,350]],
-  [[559,350],[590,365],[675,363],[709,350]],
-  [[709,350],[735,340],[746,312],[735,291]],
-  [[735,291],[728,275],[731,248],wheel]
+  [[559,350],[590,365],[675,363],[740,350]],
+  [[740,350],[768,340],[786,312],[775,291]],
+  [[775,291],[768,275],[775,248],wheel]
 ]
 const spans=[0,.222,.518,.765,.91,1]
 export function trail(u:number):Point{

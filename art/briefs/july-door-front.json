@@ -1,0 +1,10 @@
+{
+  "prompt": "Draw an isolated BLANK round brushed blue steel disk. Flat front plate as a base layer for an animatable lock. Match the hand-painted cel shading, inked edges and brass-toned reflections on the metal in the reference drawing. One exact circle in perfectly flat orthographic straight-on view. Fill almost the entire square, absolutely centered, equal tiny margins, on plain gray. One flat sheet of gently scuffed deep cool midnight blue steel with painterly, irregular silvery streaks of reflected light slashing diagonally from bottom left to upper right, softly gleaming, delicate scratches and machining marks across its surface. A narrow thin raised stepped steel lip and an evenly spaced line of tiny rivets only on its very outside edge. Empty flat area across the inner 88% of the circle. All hardware will be attached later. Absolutely NO locking mechanism, holes, center marking, door handle, spokes, grooves, hinges, dials, labels, numbers, text or imagery. The smooth blank plate alone. No visible sides, no other objects.",
+  "refs": [
+    "masters/july-strongroom.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 820
+}

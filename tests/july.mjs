@@ -7,7 +7,7 @@ import {news,narration,parameters} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
 import {breachTip,strike,trail,archiveView,vaultView,pan} from '../src/july/archive.ts'
-import {doorPose,wheel,hinge} from '../src/july/vault.ts'
+import {doorPose,wheel,hinge,locks} from '../src/july/vault.ts'
 import {question,responseAt,monitor} from '../src/july/investigation.ts'
 import {impact,debris} from '../src/july/fracture.ts'
 import {centre,facet,radial,rim,routes,sealed,entry,terminal,traceNotes,parameterLights} from '../src/july/signals.ts'
@@ -148,8 +148,11 @@ test('The spark opens the safe before the camera reaches the incident response d
   let last=1
   for(let i=0;i<=120;i++){
     const o=doorPose(swing+(open-swing)*i/120)
-    close(o.x-97.2*o.across,hinge[0])
-    assert.ok(o.dx>19&&o.across<=last)
+    close(o.x-(wheel[0]-hinge[0])*o.across,hinge[0])
+    assert.ok(o.dx>=0&&o.across<=last)
+    assert.ok(o.end<locks.edge)
+    if(i===0)assert.equal(o.dx,0)
+    if(Math.abs(o.across)<.05)assert.ok(o.dx>30)
     last=o.across
   }
   assert.equal(pan(open),0)
@@ -157,6 +160,10 @@ test('The spark opens the safe before the camera reaches the incident response d
   assert.ok(entry.pan<terminal.alert&&terminal.alert<desk&&desk<terminal.keys[0])
   for(const [w,h] of [[320,568],[390,844],[768,1024],[960,540],[1200,900],[1600,600],[1024,990]]){
     const view=vaultView(w,h,open)
+    for(const t of [contact,(contact+unbolt)/2,unbolt,swing]){
+      const moving=vaultView(w,h,t)
+      assert.ok(at(moving,wheel[0]+locks.locked,wheel[1])[0]<.98*w)
+    }
     assert.ok(at(view,502,230)[0]>.02*w&&at(view,900,230)[0]<.98*w)
     assert.ok(at(archiveView(w,h,open),516,230)[0]>w)
     for(let i=0;i<128;i++){
@@ -165,6 +172,30 @@ test('The spark opens the safe before the camera reaches the incident response d
       assert.ok(x>.1*w&&x<.95*w&&y>.24*h&&y<.88*h)
     }
   }
+})
+
+test('Flat bars travel under six wall loops before the July door leaves its jamb',()=>{
+  assert.equal(locks.count,6)
+  assert.ok(locks.locked>locks.keeper+locks.half)
+  assert.ok(locks.edge<locks.keeper-locks.half)
+  assert.ok(locks.free<locks.edge&&locks.free>locks.guide+locks.half)
+  assert.ok(entry.swing-entry.unbolt>=.12)
+  let radius=locks.locked,clear=0
+  for(let j=0;j<=240;j++){
+    const t=entry.contact+(entry.swing-entry.contact)*j/240
+    const pose=doorPose(t)
+    close(pose.x,wheel[0])
+    assert.equal(pose.angle,0)
+    assert.equal(pose.dx,0)
+    assert.ok(pose.end<=radius)
+    radius=pose.end
+    if(pose.end<locks.keeper-locks.half)clear++
+  }
+  assert.ok(clear>50&&clear<195)
+  close(radius,locks.free)
+  // Seek back through the contact frame from the open shelf.
+  assert.ok(doorPose(entry.open).across<0)
+  assert.equal(doorPose(entry.contact).end,locks.locked)
 })
 
 test('One incident log connects both refusals and the local investigation',()=>{
