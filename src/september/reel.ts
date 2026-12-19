@@ -127,6 +127,7 @@ export class September{
   }
   frameAt(time:number,low=false){
     const t=time-start
+    if(t<at.navier||t>=at.audio)this.proof?.invalidate()
     if(t<0){this.joining=t>=-1;this.previous.frameAt(time,low);return}
     if(t>1)this.joining=false
     const {width:w,height:h}=this.canvas,c=this.c

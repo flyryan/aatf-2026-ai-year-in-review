@@ -72,6 +72,7 @@ export class Feature {
     this.lastStill=undefined
   }
   prepare(){this.world.warm()}
+  invalidate(){this.lastStill=undefined}
   prepareNext(t:number){this.warm(t)}
   dispose(){this.warm(-1);this.world.dispose()}
   frameAt(clock:number,reduced=false){

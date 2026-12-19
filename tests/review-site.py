@@ -302,6 +302,19 @@ with sync_playwright() as pw:
         label=p.locator('#screen').get_attribute('aria-label')
         assert abs(read(p)-time)<.03 and phrase in label,(time,phrase,label)
         take(p,'seek-'+str(time),True)
+    if (site/'september').is_dir():
+        # Reduced motion caches the current still, but the chapters share
+        # one screen. Returning to a cached time must draw the still again.
+        activate(p,'#reduce')
+        expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
+        def picture(second):
+            seek(p,second)
+            wait_for(p,"!track.seeking && !document.getElementById('screen').hasAttribute('aria-busy')")
+            return p.locator('#screen').evaluate("c=>c.toDataURL('image/jpeg',.78)")
+        first=picture(725)
+        assert first!=picture(800)
+        assert first==picture(725)
+        activate(p,'#reduce')
     seek(p,duration)
     state(p,'end')
     wait_for(p,"!document.getElementById('screen').hasAttribute('aria-busy')")
