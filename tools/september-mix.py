@@ -66,22 +66,6 @@ def london(f):
         f.add(t-.397,sample("sheet",1.03,.006,.93),-24.58,pan,.091,.159)
 
 
-def city(f):
-    f.gust(181.65,-24.32,(-.74,.35),.51)
-    f.ring(182.14,74,-26.17,.21,2.05)
-    for i in range(3):
-        f.gust(183.2+2.03*i,-29.71,(-.6,.59) if i%2 else (.64,-.53),.65)
-    f.gleam(183.27,5.76,-30.78,(.55,-.35),66,15)
-    for t,key in [(184,74),(186.5,81),(188.38,86)]:
-        f.ring(t,key,-28.39,.27,1.85)
-    f.gust(191.52,-25.18,(.49,-.41),.66)
-    f.gleam(192.5,3.61,-32.18,(-.34,.28),57,9)
-    f.ring(195.71,71,-25,.31,1.41)
-    f.ring(195.776,78,-29.61,.28,1.67)
-    f.gleam(196.73,2.26,-32.45,(.25,.42),69,5)
-    f.ring(198.32,86,-28.72,.16,1.48)
-
-
 def record(music, stems=stem):
     effects = np.zeros_like(music)
     for seed, play in [(50905, london), (50910, sound.recorder), (50912, sound.throttle),
@@ -89,7 +73,7 @@ def record(music, stems=stem):
                        (50921, sound.stream), (50922, sound.value), (50923, sound.rebuild),
                        (50924, sound.enzyme), (50925, sound.hearing), (50926, sound.cabinet),
                        (50927, sound.cleanup), (50928, sound.seals),
-                       (50929, city)]:
+                       (50929, sound.sol), (50930, sound.argon)]:
         play(fx.Track(effects, seed))
     a,b=[round((2+t)*sr) for t in (first,last)]
     proof=decode(out/"score.wav")

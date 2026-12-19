@@ -346,3 +346,79 @@ def seals(f):
               -27.4 + .22*i, .41, .048, .107, .09)
         seat(f, at, -33.5 + .55*i, .37, base, .026, .18)
     bloom(f, 179.83, 2.91, -26.4, (.28, .09), [57, 62, 69, 76], .69)
+
+
+
+def brass(f, stop, pitch, side, friction):
+    """The moving rim excites the brass and leaves a soft ringing tail."""
+    t = sec(1.9)
+    force = np.zeros_like(t)
+    # Dampen the contact pressure as the carrier stops. Carry the lower
+    # modes past the endpoint instead of cutting the source there.
+    n = round(.36 * sr)
+    force[:n] = friction[-n:] * np.sin(np.pi * t[:n] / .36)**2
+    voice = 0
+    for ratio, strength, decay in [(1, 1, .42), (1.006, .3, .37), (2.012, .63, .27),
+                                   (3.025, .28, .21), (4.17, .13, .14)]:
+        freq = hz(pitch) * ratio
+        b, a = signal.iirpeak(freq, np.pi * freq * decay, fs=sr)
+        mode = signal.lfilter(b, a, force)
+        voice += strength * mode / np.max(abs(mode))
+    f.add(stop-.36, voice, -30.7, side, .24, .58, .36)
+
+
+def sol(f):
+    # The seal grows into the sun. A wide arc of burnished metal opens
+    # out to both sides as the armillary assembles over the water.
+    f.add(180.32, take("metal", -.46, 340, 3800, 0, .919), -26.9, (.13, .29), .62, .37)
+    pass_by(f, 181.89, 2.03, -22, (-.46, .39), 3150, 75)
+    bloom(f, 181.59, 2.83, -25.9, (.09, .41), [50, 57, 62, 66, 74], .57)
+    # The two brass carriers move 27.6% and 57% of one revolution. Use
+    # the orrery's common zero and its tilt to put the far side farther away.
+    for start, stop, score, lo, key, rim in ((182.14, 184, .276, 390, 74, 62),
+                                            (184.12, 186.5, .57, 190, 81, 66)):
+        dt = stop - start
+        t = sec(dt)
+        u = ease(t / dt)
+        phase = tau * (score * u - .255)
+        depth = np.sin(phase) * .68
+        side = .15 + .51*np.cos(phase)
+        friction = f.air(t, lo, 3700) + 1.98*f.air(t, lo*.55, lo)
+        velocity = np.sin(np.pi*t/dt)
+        f.add(start, friction * velocity * (1+.63*depth), -25.5, side, .07, .16, .22)
+        # The bright highlight is at rest on the last tick of each scale.
+        bloom(f, start, dt+.57, -26.4, (.16, side[-1]), [key-12, key-7, key], dt/(dt+.57))
+        brass(f, stop, rim, side[-1], friction)
+    # The scale keeps turning while the scores are held for comparison.
+    # Let the city and the river come forward as the instrument leaves.
+    t = sec(5.55)
+    f.add(186.53, f.air(t, 186, 1720)*(.66+.3*np.cos(t*4.2)), -29.3,
+          .18+.46*np.sin(1.52*t), .28, 1.9, .31)
+    luster(f, 186.44, 4.68, -28.7, (.33, -.16), [83, 86, 90, 95, 93], 43)
+    pass_by(f, 191.63, 2.75, -24.2, (.43, -.35), 1440, 54)
+
+
+def scan(f, start, end, level, side):
+    # Move the bright edge of a broad band of sound down as the line moves
+    # down. Keep the source diffuse, without a pitched scanner tone.
+    t = sec(end-start)
+    u = ease(t / (end-start))
+    high = f.air(t, 980, 3870)
+    mid = f.air(t, 353, 1710)
+    low = f.air(t, 120, 549)
+    edge = .56*(1-u)**2*high + 4*u*(1-u)*mid + 2.29*u*u*low
+    f.add(start, edge, level, side, .32, .22, .16)
+
+
+def argon(f):
+    f.add(189.72, take("river", .77, 58, 877), -31.8, (-.19, .13), 1.8, 1.53)
+    scan(f, 192.49, 195.84, -26.1, (.41, .17))
+    # The loupe rotates into focus over the window. The lock was already
+    # open. Only the glass moves, with no click, alarm or unlock sound.
+    pass_by(f, 195.87, 1.31, -25.2, (.31, .13), 1310, 96)
+    f.add(195.74, take("wrist", .33, 118, 1460), -32.6, .19, .31, .5)
+    scan(f, 196.37, 198.37, -28.9, (.11, .42))
+    # The gap becomes visible midway down the magnified face. Emphasise
+    # that moment once, in the low register. Leave the final beat clear.
+    bloom(f, 196.39, 2.42, -27.5, (.04, .25), [47, 52, 59], .41)
+    pass_by(f, 197.32, 1.39, -23.4, (.27, .12), 570, 56)

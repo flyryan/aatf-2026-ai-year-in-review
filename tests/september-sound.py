@@ -91,6 +91,18 @@ def check_contacts(x):
         assert -33 < power(x, at - .02, at + .09) < -26, at
 
 
+def check_observatory(x):
+    for a, b in [(182.14, 184), (184.12, 186.5), (187, 190),
+                 (192.49, 195.71), (195.8, 196.8), (197.12, 197.5)]:
+        assert power(x, a, b) > -33, (a, b)
+    # Both brass rims continue to resonate after the movement stops.
+    for at, frequency in [(184, 293.665), (186.5, 369.994)]:
+        tail = x[round(sr*(at+.15)):round(sr*(at+.51))].mean(axis=1)
+        phase = 2j * np.pi * frequency * np.arange(len(tail)) / sr
+        assert abs(np.mean(tail * np.exp(phase))) > 10**(-49/20), at
+    assert power(x, 198.42, 199) < -48
+
+
 if __name__ == "__main__":
     check_performance()
     effects = stem("Foley")
@@ -98,4 +110,5 @@ if __name__ == "__main__":
     check_academy(effects)
     check_desks(effects)
     check_contacts(effects)
+    check_observatory(effects)
     print("September stereo stems, score, feature, tape meter and picture cues OK")
