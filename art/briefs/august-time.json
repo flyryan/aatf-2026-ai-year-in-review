@@ -1,0 +1,12 @@
+{
+  "prompt": "Create one knockout epic cinematic keyframe in precisely this hand-drawn AATF film world. Looking down a long open Art Deco computing hall on a flying airship at blue hour, infinite perspective of painted ribs of antique brass over dark blue glass ceiling, warm golden window light from behind the right column. In the foreground at right, centre x=70%, a beautifully made vintage flip calendar of ivory paper, straight on, hung in an elegant navy enamel unit on two great gold rings. Its top edge has four little lit jewel lamps. A series of beautifully calligraphic, IDE-like amber columns of code resembling four concurrent cursors extends into the hall behind this. A long curved luminous flurry of hundreds of overlapping golden calendar pages sweeps toward the giant calendar, as if years compressed. Simple large legible words '2 weeks' on the paper and small date on top. LEFT third dark navy for typography, with small monospace amber date \"August 7, 2026\" above ivory bold sans-serif text “Asana expected five more years of test rewrites. With Codex, it took two weeks.” Bold, spare, cinematic. No characters or hands. One continuous composition. No dividers or panels, no borders.",
+  "refs": [
+    "masters/july-terminal.png",
+    "masters/august-orbit.png",
+    "masters/july-letter.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

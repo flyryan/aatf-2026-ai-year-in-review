@@ -1,0 +1,12 @@
+{
+  "prompt": "An unforgettable hand-illustrated movie frame about a mathematical discovery aboard an airborne observatory. Looking straight across a majestic Art Deco observatory suspended above the planet, vaulted glass panes like the first reference opening onto a magnificent midnight blue sky sweeping with milky way stars. At x=70% of frame is an elegant antique astronomical instrument, an almost full-height giant round polished brass meridian ring on a little bracket and pedestal silhouetted against the stars. A single thin vertical golden thread inside the ring marks the pole. The ring is seen DEAD FRONT ON as a true circle. No globe, this instrument frames only the starry sky through the open center. Golden light emanates from two tiny notches pointing inward at 42% and 67% up the ring. The starlight of this midnight blue and violet sky is focused in a single elegant column like golden pollen. Left third of image is dark negative space with tiny ochre date 'August 10, 2026' and clean bold ivory sans-serif “Claude proved that at least 67.2% of zeta zeros lie on Riemann’s line.” Our shot tells the story of how far a proof had reached. Immense, wondrous and exquisitely detailed without visual clutter.",
+  "refs": [
+    "masters/august-calendar.png",
+    "masters/july-partners.png",
+    "masters/august-orbit.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

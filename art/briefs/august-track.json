@@ -1,0 +1,11 @@
+{
+  "prompt": "For this animated shot we need the separate background for the running track, in the illustrator's richly detailed style. Direction of view perpendicular to a STRAIGHT SECTION of track, in profile. Side-scrolling panorama. Spectacular stands in a huge illuminated sports stadium in Beijing at sunset, deep indigo overhead, turquoise and amber sky band and sunlight from camera right and dazzling stadium lights, thousands of tiny cheering people and dots of light, painted architecture of intricate steel trusses. The bottom quarter below y=71% of the picture is the EMPTY red running track seen SIDE ON. ALL TRACK LANE MARKS ARE DEAD STRAIGHT HORIZONTAL parallel to the bottom edge of the canvas. Flat horizontal rows of stands, straight linear horizontal field, centered side elevation. No bends or turns. The camera is on the sideline looking across the track. Matching color treatment, jewel tones. NO runner, no robot, no close-up people, no text, no words anywhere, no logos, no numbers or symbols or flags or confetti or streaks of light. Single ultra-wide full bleed.",
+  "refs": [
+    "masters/august-runner.png",
+    "masters/july-stadium.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2520
+}

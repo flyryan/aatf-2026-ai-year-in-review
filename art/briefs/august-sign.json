@@ -1,0 +1,12 @@
+{
+  "prompt": "One beautiful mockup for the same cinematic AATF film. A sunny compartment on our brass observation airship, looking out through a large brass arch at dawn clouds and an impossibly fine city floating above the cloud deck. A close up of a single graphite Pixel phone leaning in a tiny solid dock on the sunny wood windowsill at x=68%. Its screen facing us squarely shows a soft, tasteful warm live camera of a human signing seen shoulders-up just from behind in silhouette in the distance, a few fine white tracking marks, and beneath the camera, on ivory, the plain English translation \"Meet me by the window.\" Slight foreground depth. No keyboard. No extra digits. A folded scarlet paper airplane tucked beside the phone. Cinematic illustrative composition. Upper left dark navy freespace shows tiny amber date above big bold cream Gotham type saying \"Pixel 11 translated American Sign Language into English as people signed.\" Strong warm cream light and atmospheric perspective. Do not put typography elsewhere. No characters outside of the video screen.",
+  "refs": [
+    "masters/august-orbit.png",
+    "masters/july-highlands.png",
+    "masters/july-console.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

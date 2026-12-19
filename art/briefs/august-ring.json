@@ -1,0 +1,11 @@
+{
+  "prompt": "Clean background for this cinematic animated frame from the first reference, keep this gorgeous art direction exactly. Remove all words, characters and foreground rails, repair the moonlit floor and window views. Keep the heavenly midnight blue glass arched observatory and the dark vaulted hall. Keep the brass instrument exactly as indicated. Fill the interior of its one perfect circular brass frame with a perfectly smooth flat deep navy-blue matte indigo panel, like the face of an astronomical clock seen head-on with NO MARKINGS. Center of the circle at 69% of the picture width and 50% of the picture height. The whole brass circle takes up 68% of the HEIGHT. Absolutely nothing inside its dark inky blue circle, no lines, no stars on the dial, no lights, no hands, no shadow, no glare. Empty blank dial for animation. Many little incised tick marks in brass around its perimeter only. Add no writing or signage. No Skunky, no rails. At extreme left edge deep blue midnight shadow. The crisp detail of the brass is exquisite.",
+  "refs": [
+    "masters/august-meridian.png",
+    "masters/august-calendar.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

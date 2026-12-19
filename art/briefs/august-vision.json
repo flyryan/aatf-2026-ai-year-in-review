@@ -1,0 +1,11 @@
+{
+  "prompt": "A moving, human and intimate single 16:9 animated movie concept painting in the inky hand painted style of the first reference, expressive gentle linework and soft light. The camera is just behind the shoulder of a masked surgeon, real adult focused and caring in midnight teal surgical cap, pale blue scrub mask and scrubs looking left to a large, luminous modern blue surgical monitor in the middle right of this cinematic widescreen frame. We see the near side of their face in profile intent on the screen, very little skin. Behind in amber and ultramarine bokeh are the operating theatre lights. On the monitor at 62% wide, 48% high, appears a tastefully simplified medical illustration like the branching of a tree on a dark indigo scan, delicate glowing gold outlines now picking out nerves and blood vessels, surreal lighting reflected back from the screen. Perfectly clean image, absolutely no surgery visible, no blood, no incisions, no patient shown. It is about a man's sight being saved by the surgeon using AI. A quiet respectful moment in the dark. No robots, no mascot. Dark inky blue atmosphere on left third allows big warm white heavy geometric sans headline \"AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight.\" with small amber date \"August 27, 2026\". One uninterrupted cinematic composition, no dividers or frames or other text or UI.",
+  "refs": [
+    "masters/august-orbit.png",
+    "masters/july-investigation.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

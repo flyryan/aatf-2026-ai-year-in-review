@@ -1,0 +1,28 @@
+// Verify the OpenRouter receipts before packaging art. Only animation
+// layers go into the player. Reference compositions stay in the art log.
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import sharp from 'sharp'
+
+const comps=["orbit","time","meridian","sign","runner","threads","vision"]
+const sets=["earth","calendar","ring","cloudport","arcade","track","chronograph","isolation","clinic","thames"]
+const cels=["cyclone","handset"]
+const masters=[]
+for(const path of ['art/august','public/august'])await mkdir(path,{recursive:true})
+for(const slug of [...comps,...sets,...cels]){
+  const id='august-'+slug,source='working/masters/'+id
+  const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(source+'.json','utf8'))
+  const bytes=await readFile(source+'.png')
+  if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
+     createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Check the source of '+id)
+  masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
+  const proof=comps.includes(slug)
+  if(cels.includes(slug)!==alpha)throw Error('Unexpected background on '+id)
+  const dst=(proof?'art/':'public/')+'august/'+slug+'.webp'
+  const layer=sharp(bytes).resize({width:proof?1000:spec.width,withoutEnlargement:true})
+  await layer.webp({quality:alpha?94:90,alphaQuality:100,effort:5}).toFile(dst)
+}
+const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
+await writeFile('art/august/usage.json',JSON.stringify({totalUSD,masters},null,2)+'\n')
+console.log(masters.length,'verified masters. USD',totalUSD)

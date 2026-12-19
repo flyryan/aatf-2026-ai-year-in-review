@@ -1,0 +1,10 @@
+{
+  "prompt": "Wide background only for our illustrated retro-future film. Exact same imposing cavernous architecture, dark steel Art Deco computer vault as first reference. Completely empty open floor across the bottom 60% of this frame. The field of little cube cells will be a separate animation overlay. Erase ALL BOXES, red lights and graphics from the floor. Retain the distant side walls with hundreds of tiny server drawers, the upper wall with the arched openings, overhead curved structure, very dim lights high in the distance. No foreground railings or bridges or balconies. Camera looking down at an angle from high above the empty floor. Steel and navy tones. Left half of image deep midnight blue. Full-bleed shot. No typography or numbers whatsoever. No characters.",
+  "refs": [
+    "masters/august-threads.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

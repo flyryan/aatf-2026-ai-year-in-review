@@ -1,0 +1,12 @@
+{
+  "prompt": "A single extraordinary 16:9 cinematic mockup of a frame from the same hand-drawn feature film. Over the course of one continuous flight from the river city in the reference we have climbed to the very edge of space. A vast sweep of the curved Earth from low orbit like a gorgeous detailed matte painting. A thin turquoise sky and a razor of gold sunlight at the rim of the Earth. Deep glowing petrol blue ocean, exquisite sweeps of white cloud, a little of the green coastline, twinkling city lights in shade. One immense spiral tropical cyclone with an unmistakable clear eye on the ocean in the right middle of frame, highlighted silver and peach on the lit side. On the far bottom right our happy wide-eyed mascot Skunky looks out the brass-rimmed airship observation window, leaning over a narrow brass sill in the exact design of reference 2, inquisitive gaze directed LEFT toward the great storm. Small foreground, still room to see the beautiful storm. A small signature folded red paper airplane soaring high above the clouds at centre left leaves a single thin curving gold dotted course toward the great eye. Illustration style matches the first with crisp ink contours and painterly watercolor. Romantic adventure at a majestic scale. The dark blue negative space on the upper left carries a small golden monospace “August 6, 2026” and under that in rich ivory rounded bold geometric sans serif “DeepMind’s AI gave forecasters an extra day to track a cyclone.” No other text, no UI, no dividers, no yellow boxes. One continuous edge-to-edge 16:9 painting.",
+  "refs": [
+    "masters/july-highlands.png",
+    "masters/july-passenger.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

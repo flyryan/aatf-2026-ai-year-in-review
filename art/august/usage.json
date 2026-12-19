@@ -1,0 +1,195 @@
+{
+  "totalUSD": 1.323324,
+  "masters": [
+    {
+      "name": "august-orbit",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "c8530842eded4bc251b0e122165f915747d36fc6a4f3065c2772f06f7bf15e07",
+      "costUSD": 0.0855705
+    },
+    {
+      "name": "august-time",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "7775098ee5b17893af081847ac7e35fd24faa09fadb5427ef1b5546e8729355f",
+      "costUSD": 0.0768915
+    },
+    {
+      "name": "august-meridian",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "2b04c64c2427da913bee6437d73b84596dc0a4e082116056eceefa2accc136cb",
+      "costUSD": 0.0900585
+    },
+    {
+      "name": "august-sign",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "2669f86c779e52b733d50bc3c11d4a29e0fba9c04e763ff67a8e4452198432f0",
+      "costUSD": 0.074877
+    },
+    {
+      "name": "august-runner",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "0d40ba0f951b7f27a183d2789f2bc5b95cdb8d82cdff9e77e042b484ce6582f3",
+      "costUSD": 0.0872115
+    },
+    {
+      "name": "august-threads",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "77fd1327b3f883b0f946892b0e9e88a2370dec85b07ca9d34e15d288bb271986",
+      "costUSD": 0.073404
+    },
+    {
+      "name": "august-vision",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "15a712b5e77031bacdc20ea0f56b6bdb80b6b0ef5990cda13362e3ae31fd4046",
+      "costUSD": 0.0667215
+    },
+    {
+      "name": "august-earth",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "0b74582efc7f4230d82351b7da2836fbf618164fcb43c7b75b1059094c679fa4",
+      "costUSD": 0.0593535
+    },
+    {
+      "name": "august-calendar",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "36d0cbdf7ec651614bf188487b562b6e46ada770179834b99b1bbad82f6c3c94",
+      "costUSD": 0.062058
+    },
+    {
+      "name": "august-ring",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "57b4096fe4a9a172eb26769c22b29d939a519dd46a26ef59fca13bb4b93aaa6b",
+      "costUSD": 0.066735
+    },
+    {
+      "name": "august-cloudport",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d5d461f740426f8da6fe66568f08e17445c61d657da946b379f74345e6308a8d",
+      "costUSD": 0.066807
+    },
+    {
+      "name": "august-arcade",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ae186c3fb0cf4adb96a855ea814fa6f236b3b152f91842d699bc26b02722db6e",
+      "costUSD": 0.0721605
+    },
+    {
+      "name": "august-track",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "71acb131c44c30b02e60e2431511c2849f6f1f8bf594e367b23797ddeca5398b",
+      "costUSD": 0.066159
+    },
+    {
+      "name": "august-chronograph",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "fac0c7a176c701987221db2c58578fb9ae349064bdd3a943cd9f954622933434",
+      "costUSD": 0.066528
+    },
+    {
+      "name": "august-isolation",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "849910a4cf92deac80fd290dc7230de5aaf9be0019554ecb3020feea9d1dd81d",
+      "costUSD": 0.067311
+    },
+    {
+      "name": "august-clinic",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "e38fc2bc501efaab5a6fabb29562a23cab57ac45f6741899e532c9ab437331a6",
+      "costUSD": 0.062142
+    },
+    {
+      "name": "august-thames",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "7a04af443e32d4f565d78ea35fdf5b721338a4b368e9a926c7acfc494db16748",
+      "costUSD": 0.076788
+    },
+    {
+      "name": "august-cyclone",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "728b338db7e6212f6748f1531771dc5feb4ba2a1ae4b0892e1a02a632adce0ef",
+      "costUSD": 0.06111
+    },
+    {
+      "name": "august-handset",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 832,
+      "height": 1248,
+      "alpha": true,
+      "sha256": "3e3d37ff50fcba21b3207c606d58e989697938026f41ee93c9c841d42505bf01",
+      "costUSD": 0.0414375
+    }
+  ]
+}

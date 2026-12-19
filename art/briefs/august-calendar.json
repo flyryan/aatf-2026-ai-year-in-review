@@ -1,0 +1,10 @@
+{
+  "prompt": "Produce just a clean painted set for this exact animation keyframe. Fill entire 16:9 widescreen area. Same beautiful deep blue cavernous art deco brass arched computing hall with distant tiny ochre punches of sunshine on dark teal, vanishing point at x=37%, rows of dark analog computers along the extreme left and right edges, big brass arch filigree, reflective dark blue floor in the foreground. ON THE RIGHT exactly as reference an elegant LARGE flip desk calendar hangs by two stout gold metal rings in navy blue enamel and brass trimmed holder, two looping rings pass through holes in the top edge of the paper. Entire calendar visible centered at x=72%, y=53% of screen. The calendar is angled only 5 degrees with top edge going very gently upward to the right. Calendar covers 30% of the canvas width and 53% canvas height. The thick pad of cream paper MUST BE BLANK smooth empty NO writing or graphics whatsoever. Four tiny identical unlit jewel indicator bulbs across brass top of calendar. Remove every loose flying page, every streak of light and all text. No characters, silhouettes, numbers or letters, no confetti, no charts, just this warm engraver's background.",
+  "refs": [
+    "masters/august-time.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

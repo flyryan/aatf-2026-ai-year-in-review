@@ -1,0 +1,12 @@
+{
+  "prompt": "A clean background cel for our cinematic film, extraordinary hand painted and inked mechanical prop with no lettering at all. Macro close-up head-on top down view across a midnight teal printed circuit board that fills the entire 16:9 frame. At x=70%, y=50%, one enormous square premium microchip housing of brushed muted golden brass and layered dark navy metal frames, width 34 percent of the shot. Neat short silver-gold pins on each of its four edges and a set of fine traces angle away into dark forests of tall little metal resistors, screws and brass solder glints. A red enamel identification notch on one corner of the chip. The inner two thirds of this square chip is absolutely blank pitch black slightly reflective flat rectangular dark glass under which we will later add a timer. It must have an actual blank center. No face, no numbers, no letters or markings anywhere. Precise technical inking, exquisite lighting, meticulous animated film design, brass edge-lit components and soft volumetric gleams like the reference. Shot straight from above, everything is parallel to frame without diagonal perspective. Left half dark, deep navy shadows, still filled with the intricate patterns of the same circuit board. No text, no timepiece or clock hands, no typography, no UI. No people.",
+  "refs": [
+    "masters/july-foundry.png",
+    "masters/august-time.png",
+    "masters/july-terminal.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

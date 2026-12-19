@@ -1,0 +1,11 @@
+{
+  "prompt": "Same shot as reference, illustrated animation background. Enormous brass observation window above the sunrise clouds and fantastical city of towers on a floating island. Same polished wooden sill with just one tiny folded scarlet paper airplane on the far right. Remove ALL PHONES, the dock, all people and all letters. LEFT two fifths of frame is the shadowy interior of this observation airship, an art deco dark deep teal ribbed curved paneled wood wall with minimal detail. Right 65% of frame is the window filling entire height. Top edge of polished wooden windowsill runs up gently from left at y=94% to right y=78%. We need to be able to draw the phone on the sill afterward so ensure it extends cleanly to the lower edge of frame. Same crisp inks warm vibrant lighting and clear beautiful scene of distant clouds, exquisite Art Deco floating metropolis. No phone, no stand, no text or symbols or watermark or interface.",
+  "refs": [
+    "masters/august-sign.png",
+    "masters/august-orbit.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

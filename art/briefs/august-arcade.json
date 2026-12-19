@@ -1,0 +1,12 @@
+{
+  "prompt": "Single animation production background painting. We are in a majestic cavernous computing room with polished marble floor, dark navy server racks on left wall, art deco faded brass and dark teal vaulting high overhead, hazy diffused sunset backlight, a few golden rays of light and a dramatic bank of unlit giant display glass waiting at right. Straight-on, perfect two dimensional front view. A theatre-sized square plate of pitch dark blue-black glass completely blank and unlit, like the screen of a huge analog supercomputer. The square display must be seen exactly straight on with NO tilt at all, at x=70%, y=48%, and covers 73% of the picture HEIGHT. The display has a single narrow rounded corner border in dark turquoise enamel and gold, restrained Art Deco details, rivets, tiny light bulbs a brass grounding wire, a couple dark ventilation panels. Whole huge reader is built into the wall. Needs full blank flat glass right across the inner square, uniformly dark glass and no interruptions whatsoever for animation to be added later. No lights illuminated on the panel. Same painted style as the reference. No letters, marks, numbers, panels within the glass, graphics, clocks, controls or gauges or figures or typography. Sharp detailed painting, beautifully finished edges.",
+  "refs": [
+    "masters/august-calendar.png",
+    "masters/july-terminal.png",
+    "masters/july-locker.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

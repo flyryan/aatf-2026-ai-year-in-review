@@ -1,0 +1,12 @@
+{
+  "prompt": "One ultrawide 21:9, exquisite painted ink animation BACKGROUND, a gentle and life-affirming panorama over London at sunrise. Seen above the glittering Thames looking toward London's Tower Bridge and the City of London from downstream. Low horizon, enormous sweeping sun-kissed Turner clouds and a long trail of radiant golden light on the Thames, candy pink and amber and pale violet sky shading to deep teal blue in top left, rim-lit rooftops and slate dark London Victorian waterfront buildings with tiny warm windows on the banks. Tower Bridge with its TWO distinctive stone towers and upper walkway and blue suspension cables, at x=66%, y=61%, majestic, a clear silhouette and recognisable. Sunlit water under the bridge glimmering beneath. In the distance the skyscrapers of the Square Mile tucked behind. Wide sparkling river widens to us, fills foreground to bottom edge. Just a few tiny white boats on horizon, no distracting foreground objects. Warm breathless spectacle of being able to see this view, incredibly fine and elegant with rhythmic sympathetic contours, crisp painted ink edges. Match the other references' cinematic sense of detail. No lettering or UI or characters or airplanes or other things in the sky. Single full-bleed environment for a multi-plane camera move, no typography.",
+  "refs": [
+    "masters/july-highlands.png",
+    "masters/august-orbit.png",
+    "masters/december-city-study.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2520
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Single clean 16:9 hand painted background for this exact camera shot of a masked adult surgeon looking into the medical monitor in the first reference. MATCH THIS EXACT PLACEMENT AND SIZE and beautiful quality of lighting and clean hand-drawn animation rendering. Remove ALL typography, no text whatsoever. The monitor must now have a single dark inky indigo EMPTY rectangular display from edge to edge, absolutely NO markings on the glass. Eliminate the circular diagram and the golden tree for our effects department, just a blank nearly black screen with a very subtle blue reflection at the edge. Keep the frame, controls, base, lights and face. The surgeon should be anonymous, in profile and masked as before, no visible procedure, blood, or patient. A deep blue out-of-focus band on the left 35%, no text or logos or buttons drawn on the screen.",
+  "refs": [
+    "masters/august-vision.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

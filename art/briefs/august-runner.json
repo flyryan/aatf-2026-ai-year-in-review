@@ -1,0 +1,12 @@
+{
+  "prompt": "An unforgettable, beautiful single widescreen mockup from an animated AATF film. Sports photography composition rendered in finely detailed hand painted animation style like the references with crisp ink outlines and glow. A heroic ROBOT RUNNER sprinting fast on a deep brick-red athletics track to the RIGHT, a METAL HUMANOID robot with exposed actuated mechanical round dark metal joints wearing streamlined hard ivory-white aerodynamic armor on thighs, torso, shins and arms, aerodynamic ivory helmet with sapphire visor. Profile view exactly side on. Whole body, both feet visible, believable gait, mid sprint airborne, at x=68% of this frame. The morning sun hits the upper right of the figure, white motion lines receding behind, dramatic architecture of Beijing Olympic athletics stadium and floodlit stands packed with tiny people cheering, scarlet track, strong perspective, night blue sky fading into sunrise. On the left the words 'The winning robot ran 1,500 meters in 2:21.64.' in bold cream sans serif with small gold date above and 2025  6:34.40 on one line below. No other lettering. No flags or brands or logos. Seamless and immersive.",
+  "refs": [
+    "masters/july-stadium.png",
+    "masters/july-crowd.png",
+    "masters/august-orbit.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

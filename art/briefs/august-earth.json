@@ -1,0 +1,10 @@
+{
+  "prompt": "Clean background painting only, exact full frame of the reference in this hand-painted animated adventure film. Remove all lettering, ALL characters including Skunky, the airplane, dotted line, window, frame, sill, all foreground objects. Repaint the areas behind them so all four edges bleed. The giant single hurricane will be animated as a separate cel, PAINT EMPTY BLUE OCEAN IN ITS PLACE. In the ocean directly under where the hurricane was there should now be a large open expanse of exquisite jewel-deep rich ocean blue with glimmer and sea texture. Keep the distant tiny cloud banks, delicate contours of the sun-kissed coast, lights, dramatic sun flare on the horizon, deep blue outer space and brilliant fine teal atmosphere in exactly the same places. Simple and crisp. The beautiful sweeping diagonal arc and land below it are essential. No text. No storm, absolutely no spiral in this clean painting.",
+  "refs": [
+    "masters/august-orbit.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

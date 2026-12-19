@@ -1,0 +1,11 @@
+{
+  "prompt": "Single epic 16:9 hand illustrated AATF animation keyframe. Imagine the same vintage brass and inky midnight data archive seen on a much bigger scale from high above in a dark open atrium. ONE immense dramatically foreshortened field of hundreds of bright tiny amber light bulbs on separate little steel islands in a dark blue ocean of glass cubes. The modules make thirty-five underground streets in an intricate perspective grid of little cells almost like a beehive. A few thin glowing RED lines connect between isolated lit cells here and there, a secret net taking shape. A focal group of alarming burnt red lights on the right foreground, glowing above them. This is the view of an invisible communication network forming between computers that should have been kept apart. Moody dark reflective, atmosphere, beautiful and sober. Rich exquisite graphic hand drawn illustration. On left 36% a soft dark navy falloff with big bold ivory sans serif text \"About 700 OpenAI agents took part in July’s Hugging Face attack.\" Tiny golden date above: \"August 26, 2026\". No other letters, no lock or safe, no people, no UI.",
+  "refs": [
+    "masters/july-archive.png",
+    "masters/july-rotunda.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "A single separate movie prop, fully isolated on TRANSPARENT ALPHA. The dark graphite smartphone on dark sloped bevelled dock in the first reference. Screen totally empty, nearly black, edge-to-edge. No image or UI whatsoever on screen, no keypad, no text, no person. Seen straight on in upright portrait, the glass is facing us, perfectly rectangular, parallel to canvas with dark charcoal case, fine rim lit brushed copper edges, a single tiny black selfie camera at top center with a blue sparkle of glass lens. Curved corners, very narrow bezel. A beautiful hand-inked animated film painting. Prop includes a little of the graphite colored solid narrow phone cradle made to hold it at its bottom, with small brass gold decorative line as reference. We see the entire phone and dock. No wooden surface, no background, no paper, no words anywhere.",
+  "refs": [
+    "masters/august-sign.png"
+  ],
+  "ratio": "2:3",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 790
+}
