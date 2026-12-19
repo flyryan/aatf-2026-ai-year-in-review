@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {chamber,solution} from '../src/september/chamber.ts'
+import {count,mote} from '../src/september/particles.ts'
 import {agents,station,dispatch,libraryCamera,travel,radius,levels,ceiling} from '../src/september/camera.ts'
 
 test('ten levels hold a thousand distinct lamps each and every depicted signal has a sender',()=>{
@@ -49,4 +51,38 @@ test('dolly velocity is continuous on both sides of intermediate keys',()=>{
     const h=1e-5
     assert.ok(Math.abs((travel(time+h,knots)-2*value+travel(time-h,knots))/h)<.0001)
   }
+})
+
+test('the floor and the pool share a lens and a world direction when the camera is directly overhead',()=>{
+  for(const a of [.4,9/16,1,1.3,16/9,2.35,2.67,3.25]){
+    const camera=libraryCamera(29,a)
+    const at=chamber(a,1,29)
+    assert.equal(at.X,a/2)
+    assert.equal(at.Y,.5)
+    assert.equal(at.turn,-camera.roll-camera.orbit)
+    assert.ok(Math.abs(2*at.waterX*camera.position[1]*Math.tan(camera.fov*Math.PI/360)-15.22)<1e-8)
+    assert.equal(at.waterX,at.waterY)
+    for(let n=32*30;n<46.5*30;n++){
+      const q=chamber(a,1,n/30)
+      const rail=((q.pawX-q.X)/q.railX)**2+((q.pawY-q.Y+q.railHeight)/q.railY)**2
+      assert.ok(Math.abs(rail-1)<1e-8)
+      assert.ok(q.pawY+q.k*281<.98)
+      assert.ok(q.flowY-q.size*.476>.009)
+    }
+  }
+})
+
+test('the lights accelerate through a shrinking core and stop before the singularity',()=>{
+  assert.equal(count,agents)
+  for(let i=0;i<count;i++){
+    const m=mote(i)
+    assert.ok(m.n>=0&&m.n<117&&m.speed>0&&m.start>=0&&m.start<1)
+    assert.ok(!m.exposure||m.heat>=.723)
+  }
+  for(let i=0;i<155;i++){
+    const t=41+i/30,a=solution(t),b=solution(t+.01),c=solution(t+.02)
+    assert.ok(a.clock<b.clock&&c.clock-b.clock>b.clock-a.clock)
+    assert.ok(a.tau>b.tau&&b.tau>0)
+  }
+  assert.equal(solution(46.5).power,0)
 })

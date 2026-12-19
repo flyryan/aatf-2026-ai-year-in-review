@@ -101,6 +101,7 @@ export function daylight(c:C,w:number,h:number,t:number){
     c.restore()
   }
   const fall=ease(22.08,26.38,t)
+  c.globalAlpha*=1-ease(28.47,29.,t)
   for(let i=0;i<164;i++){
     const phase=rand(90+i)
     const k=(rand(71+i)*3+t*(.08+.23*phase))%1

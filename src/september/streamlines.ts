@@ -46,7 +46,7 @@ export function core(tau:number) {
 // At fixed τ, r²u_z is constant on each streamline. Use that first
 // integral instead of stepping r numerically. In σ=log|z| the other
 // two integrands are dθ/dσ=uθ q/(4r) and d(time)/dσ=q/4.
-// Quadrature also gives the clock for the moving beads on the tubes.
+// Quadrature also gives the clock for the moving light.
 export function trace(r0:number,z0:number,z1:number,start:number,n:number){
   const k=r0*r0*Math.abs(z0)/qAt(z0), step=Math.log(z1/z0)/n
   const sample=(i:number)=>{

@@ -106,7 +106,7 @@ export function routes(uniforms:Uniforms){
       a.xy+=vec2(-dir.y,dir.x)*position.y*rad*3.35*a.w/viewport;
       gl_Position=a;
       trail=vec3(position.x,position.y,smoothstep(.0,.06,travel)*
-        (1.-smoothstep(.978,1.+length,travel))*(.47+.56*stamp.w));
+        (1.-smoothstep(28.46,29.,seconds))*(1.-smoothstep(.978,1.+length,travel))*(.47+.56*stamp.w));
       hue=mix(vec3(1.,.39,.122),vec3(1.,.854,.499),stamp.w);
     }`,`
     varying vec3 trail;

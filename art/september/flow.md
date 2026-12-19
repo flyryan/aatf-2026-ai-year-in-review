@@ -1,6 +1,6 @@
 # The Navier–Stokes shot
 
-The lights in the opening and the lines inside the observatory follow the same field. See [OpenAI’s illustration](https://openai.com/index/navier-stokes-solution/), [the description of the core and Figure 1](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=3) and [the inner reference profile, equation A.7 on page 129](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=129).
+The lights in the opening and the lights above the observatory pool follow the same field. See [OpenAI’s illustration](https://openai.com/index/navier-stokes-solution/), [the description of the core and Figure 1](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=3) and [the inner reference profile, equation A.7 on page 129](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=129).
 
 ## What we calculated
 

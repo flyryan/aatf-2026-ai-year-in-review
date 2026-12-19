@@ -1,6 +1,5 @@
 import * as T from 'three'
-import {rand} from '../stage/math.ts'
-import {Filaments,projection,tubeVertex,tubeFragment,washVertex,washFragment} from './filaments.ts'
+import {LightField,particles,trailVertex,trailFragment,sparksVertex,sparksFragment} from './particles.ts'
 import {segments,type FlowMap,type FlowPose} from './flow-map.ts'
 import {center,screenVertex,tunnelFragment} from './entrance.ts'
 import {Library} from './library.ts'
@@ -27,80 +26,32 @@ export function clockTexture(map:FlowMap){
   return new T.DataTexture(table,n+1,map.count,T.RedFormat,T.FloatType)
 }
 
-function sparks(map:FlowMap){
-  const count=3170,g=new T.InstancedBufferGeometry()
-  const heat=[]
-  for(let i=0;i<count;i++){
-    const row=i%map.count
-    heat.push(row,rand(31*i+3),map.labels[row].speed,rand(i*99+234))
-  }
-  g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,-1,1,0,1,1,0],3))
-  g.setAttribute('heat',new T.InstancedBufferAttribute(new Float32Array(heat),4))
-  g.setIndex([0,1,2,2,1,3])
-  g.instanceCount=count
-  return g
-}
-const sparksVertex=`
-uniform sampler2D moment;
-uniform vec4 curl;
-uniform float lens,width,aspect;
-attribute vec4 heat;
-varying vec4 arc;
-`+projection+`
-void main(){
-  float life=fract(heat.y+phase.x/heat.z);
-  float f=life*256.;
-  int i=int(f),n=int(heat.x);
-  float k=mix(texelFetch(moment,ivec2(i,n),0).x,
-    texelFetch(moment,ivec2(i+1,n),0).x,fract(f));
-  float wake=smoothstep(.0,.43,phase.y-.73*k-heat.w*.44);
-  if(wake<.01){gl_Position=vec4(-3.,0.,0.,1.);return;}
-  float brilliant=pow(heat.w,33.);
-  vec4 p=along(k,n,(heat.y-.5)*(.28+.72*heat.w));
-  vec3 b=sceneSpace(p);
-  b.z-=.11;
-  float projected=curl.z*width;
-  float size=max(1.6, (.0029+.0042*heat.w+.0114*brilliant)*projected*phase.w);
-  vec2 xy=position.xy;
-  b.xy+=xy*size*b.z/(lens*width);
-  gl_Position=vec4(2.*lens*b.x,2.*lens*aspect*b.y,1.00015*b.z-.8,b.z);
-  float transmittance=clamp(.58-p.z*1.46,.13,1.);
-  float show=wake*smoothstep(.0,.135,k)*(1.-smoothstep(.83,1.,k));
-  arc=vec4(xy,brilliant,transmittance*show);
-}
-`
-const sparksFragment=`
-varying vec4 arc;
-void main(){
-  float r=dot(arc.xy,arc.xy);
-  float flare=exp(-4.4*r)*exp(-36.*min(abs(arc.x),abs(arc.y)));
-  float energy=exp(-r*49.)+.38*exp(-r*11.)+.126*exp(-r*4.6)+arc.z*.97*flare;
-  gl_FragColor=vec4(1.,.653+.219*arc.z,.245+.328*arc.z,energy*arc.w);
-}`
-
 const poolFragment=water+`
 varying vec2 xy;
 uniform float seconds;
 uniform vec4 pool;
+uniform float turntable;
 void main(){
   vec2 p=(xy-pool.xy)/pool.zw;
   p.y=-p.y;
   if(dot(p,p)>1.)discard;
-  float now=seconds-29.;
-  p=turn(-.39-.136*now)*p;
-  float glow=smoothstep(34.,37.3,seconds);
-  float after=smoothstep(39.,44.,seconds);
-  float intensity=1.-.75*smoothstep(29.,32.,seconds)+.73*glow-.65*after;
-  vec3 color=whorl(p,seconds,mix(.9,.27,smoothstep(29.,32.,seconds))+.23*glow,intensity);
-  vec3 lights=vec3(1.,.625,.21)*exp(-18.*p.x*p.x)*exp(-1.47*p.y*p.y);
-  gl_FragColor=vec4(color+lights*(.64*glow*(1.-after)),1.-smoothstep(.978,1.,length(p)));
+  p=turn(turntable)*p;
+  float elapsed=max(0.,seconds-29.);
+  float now=29.+.079*elapsed+.737*(1.-exp(-1.25*elapsed));
+  float quiet=smoothstep(29.2,33.1,seconds);
+  float glow=smoothstep(33.68,36.48,seconds)*(1.-smoothstep(41.,46.2,seconds));
+  float intensity=1.037-.97*quiet+.71*glow;
+  vec3 color=whorl(p,now,.9,intensity);
+  color*=1.-.73*quiet;
+  vec3 lights=vec3(1.,.625,.21)*exp(-21.*p.x*p.x)*exp(-1.46*p.y*p.y);
+  gl_FragColor=vec4(color+lights*(.24*glow),1.-smoothstep(.978,1.,length(p)));
 }`
 
 function layer(g:T.BufferGeometry,uniforms:Uniforms,vertexShader:string,fragmentShader:string,
-    order:number,depthTest=false){
+    order:number){
   const shine=order>1
-  const mat=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,depthTest,
-    depthWrite:order===1,transparent:true,side:T.DoubleSide,
+  const mat=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,depthTest:false,
+    depthWrite:false,transparent:true,side:T.DoubleSide,
     blending:shine?T.AdditiveBlending:T.NormalBlending})
   mat.forceSinglePass=true
   const item=new T.Mesh(g,mat)
@@ -115,10 +66,10 @@ export class Optics{
   private wave=new T.Scene()
   private vortex=new T.Scene()
   private dive=new T.Scene()
-  private strands=new Filaments()
+  private field=new LightField()
   private u={
-    ...this.strands.uniform,moment:{value:clockTexture(this.strands.map)},
-    pool:{value:new T.Vector4()},seconds:{value:0},width:{value:1},aspect:{value:1},
+    ...this.field.uniform,moment:{value:clockTexture(this.field.map)},
+    pool:{value:new T.Vector4()},turntable:{value:0},seconds:{value:0},width:{value:1},aspect:{value:1},
     ratio:{value:1},lens:{value:1},center:{value:new T.Vector2()},curl:{value:new T.Vector4()}
   }
   private width=1
@@ -127,13 +78,12 @@ export class Optics{
     this.renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
     this.renderer.setClearColor(0x000000,0)
     this.library=new Library(books)
-    const u=this.u,g=this.strands.geometry
+    const u=this.u
     u.moment.value.needsUpdate=true
     this.dive.add(layer(new T.PlaneGeometry(2,2),u,screenVertex,tunnelFragment,0))
     this.wave.add(layer(new T.PlaneGeometry(2,2),u,screenVertex,poolFragment,0))
-    this.vortex.add(layer(g,u,tubeVertex,tubeFragment,1,true),
-      layer(g,u,washVertex,washFragment,2,true),
-      layer(sparks(this.strands.map),u,sparksVertex,sparksFragment,3,true))
+    this.vortex.add(layer(particles(true),u,trailVertex,trailFragment,2),
+      layer(particles(false),u,sparksVertex,sparksFragment,3))
   }
   resize(w:number,h:number){
     this.width=w;this.height=h
@@ -157,7 +107,8 @@ export class Optics{
     this.library.draw(this.renderer,t,this.width,this.height)
     return this.renderer.domElement
   }
-  pool(t:number,x:number,y:number,rx:number,ry:number){
+  pool(t:number,x:number,y:number,rx:number,ry:number,turn:number){
+    this.u.turntable.value=turn
     this.u.seconds.value=t
     this.u.pool.value.set(2*x/this.width-1,1-2*y/this.height,2*rx/this.width,2*ry/this.height)
     this.renderer.render(this.wave,this.identity)
@@ -165,20 +116,20 @@ export class Optics{
   }
   flow(p:FlowPose,x:number,y:number,diameter:number){
     const w=this.width,h=this.height
-    this.strands.set(p)
+    this.field.set(p)
     this.u.curl.value.set(x/w,y/h,diameter/w,diameter/h)
     this.renderer.render(this.vortex,this.identity)
     return this.renderer.domElement
   }
   dispose(){
     this.library.dispose()
-    this.strands.dispose()
+    this.field.dispose()
     this.u.moment.value.dispose()
     for(const s of [this.dive,this.wave,this.vortex]){
       for(const item of s.children){
         const mesh=item as Layer
         mesh.material.dispose()
-        if(mesh.geometry!==this.strands.geometry)mesh.geometry.dispose()
+        mesh.geometry.dispose()
       }
     }
     this.renderer.dispose()
