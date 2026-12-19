@@ -2,7 +2,7 @@ import {type C,type Paints,ease,oval,paint,spot,tint,mix} from '../overture/pain
 import {rand} from '../stage/math.ts'
 import {desk} from './relay.ts'
 import {lens,roomPlate} from './camera.ts'
-import {monitor} from './trials.ts'
+import {monitor,display} from './trials.ts'
 import {sleepy} from './rest.ts'
 
 // The aperture is inside the window frame. Occlude the moving lights
@@ -72,9 +72,16 @@ export function drawNight(c:C,w:number,h:number,s:number,low:boolean,p:Paints,wi
   }
   monitor(c,crt,t)
   sleepy(c,p,t,low,folded)
+  if(t<.03){
+    c.save();c.resetTransform()
+    c.globalAlpha*=1-ease(-1,-.2,t)
+    c.fillStyle='#111c23';c.fillRect(0,0,w,h)
+    c.restore()
+  }
+  display(c,t)
   if(!low&&t<2.83){
     c.save()
-    const light=1-ease(.25,2.83,t)
+    const light=ease(-1,-.2,t)*(1-ease(.25,2.83,t))
     c.globalAlpha*=light
     c.globalCompositeOperation='screen'
     spot(c,734,201,650,488,'#ffcb6d83','#ffab535b','#dd643000')

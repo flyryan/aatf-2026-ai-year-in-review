@@ -58,7 +58,6 @@ export class March {
     falloff(c,w,h)
     if(t<start)c.globalAlpha*=ease(change,start,t)
     caption(c,w,h,Math.max(t,start),low)
-    if(!low&&t<start){c.globalAlpha=1;relay(c,w,h,t)}
     c.restore()
   }
   dispose(){this.earlier.dispose()}
