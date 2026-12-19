@@ -26,7 +26,7 @@ august=(site/'august').is_dir()
 august_checks=[
     (582,'Astra'),(588,'cyclone'),(595,'Codex'),(602,'Riemann'),(608,'1080p video'),
     (613,'American Sign Language'),(621,'fell 11%'),(628,'word choice'),(633,'reinforcement'),
-    (640,'183 public levels'),(645,'1,500 meters'),(652,'Jalapeño'),(659,'700 OpenAI'),
+    (640,'183 public ARC-AGI-3 levels'),(645,'1,500 meters'),(652,'Jalapeño'),(659,'700 OpenAI'),
     (665,'nerves'),(669,'the room clearly') ] if august else []
 months=['January','February','March','April','May','June']+(['July'] if july else [])+(['August'] if august else [])
 duration=670 if august else (578 if july else 498)

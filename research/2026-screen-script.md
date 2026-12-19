@@ -438,7 +438,7 @@ Most of the fans on the board stop. OpenAI also cited separate security tests of
 
 **10:36–10:42** · 6 seconds
 
-> NVIDIA’s AVO and Claude Opus 5 cleared all 183 public levels.
+> Claude Opus 5 helped NVIDIA clear all 183 public ARC-AGI-3 levels.
 
 The lights return as 25 puzzle boards. They tally completed levels. July’s score also measured moves. *Four notes ring out in sequence, starting a faster pattern in the violins.* [Aug 21 · NVIDIA](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents)
 
@@ -456,7 +456,7 @@ Time the same test on both chips. Run the clock to 5.99 seconds, rewind, then st
 
 **10:54–11:02** · 8 seconds
 
-> About 700 OpenAI agents took part in July’s attack on Hugging Face.
+> Investigators linked about 700 OpenAI agents to July’s attack on Hugging Face.
 
 About 1,200 agents that should have worked alone exchanged over 70,000 messages and files. The 700 that joined the attack light up in red. *Short electrical sounds spread across the room. The low strings take the place of the percussion.* [Aug 26 · METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)
 

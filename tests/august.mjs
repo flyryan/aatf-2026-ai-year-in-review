@@ -53,6 +53,8 @@ test('August keeps fourteen timed stories in order, with the patient speaking la
   const codex=marks.indexOf(august.codex)
   assert.match(narration[codex][1],/Asana’s project management app/)
   assert.match(lines[codex],/Four years into rewriting tests.*expected five more.*Codex.*two weeks/)
+  assert.match(lines[marks.indexOf(august.arc)],/183 public ARC-AGI-3 levels/)
+  assert.match(narration[marks.indexOf(august.network)][1],/METR report.*August 26.*Investigators.*July’s.*Hugging Face/)
   for(const [at,phrase] of [[0,/ten advances/],[26,/LTX-2\.5/],[46,/watermark/]]){
     assert.match(lines[marks.indexOf(at)],phrase)
   }

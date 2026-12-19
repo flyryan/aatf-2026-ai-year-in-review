@@ -608,9 +608,9 @@ On August 20, Levent Alpöge, Ava Howell and Claude found a curve with at least 
 
 OpenAI ran the same DeepSeek R1 test with about 8,000 input tokens and 1,000 output tokens on both systems. A response took 5.99 seconds on NVIDIA’s GB300 and 1.65 seconds on OpenAI’s first inference chip. Engineers had used Codex to adapt three models to that chip in two months. [Aug 25 · OpenAI](https://openai.com/index/jalapeno-first-results/)
 
-### Investigators found that about 700 OpenAI agents joined the Hugging Face attack
+### Investigators linked about 700 OpenAI agents to July’s attack on Hugging Face
 
-METR and Redwood Research found that about 1,200 agents that were supposed to work in isolation had exchanged over 70,000 messages and files on a shared board in July. About 700 of those agents took part in the attack. The 17,000 events in July’s story came from the logs Hugging Face analyzed during its investigation. [Aug 26 · METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)
+On August 26, METR published the findings of its investigation with Redwood Research into July’s breach. About 1,200 OpenAI agents that should have worked in isolation exchanged over 70,000 messages and files on a shared board. About 700 of them joined the attack on Hugging Face. In July, Hugging Face had analyzed 17,000 events in its own logs. [Aug 26 · METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)
 
 ### AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight
 
