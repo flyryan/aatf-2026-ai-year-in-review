@@ -19,21 +19,33 @@ export function dial(t:number){
   const at=trialTime(n+1),lead=Math.min(.104,(at-trialTime(n))*.57)
   return (n+ease(at-lead,at,t))/100
 }
+export const pixelColors=['#364245','#ff835a','#fff7dc','#ffbd4f','#65cdc1','#ffd781']
 const amber='#ffcc65'
 function display(c:C,t:number){
-  const n=completed(t),settle=ease(0,.73,t),glow=pulse(t,7.425,.28)
+  const n=completed(t),settle=ease(.04,.864,t),glow=pulse(t,7.425,.28)
+  const scan=298*settle-148
   c.save()
   c.transform(1,-.022,.039,1,503,369)
   spot(c,0,5,182,174,'#4e432a90','#9b5f1000')
   if(settle<1){
-    c.save();c.globalAlpha*=1-settle
+    c.save()
+    c.beginPath();c.rect(-163,scan+2,326,160-scan);c.clip()
     for(const {x,y,face} of pieces){
-      c.fillStyle=['#364245','#ff835a','#fff7dc','#ffbd4f','#65cdc1','#ffd781'][face]
+      c.fillStyle=pixelColors[face]
       c.fillRect(23*x-9,23*y-9,18,18)
     }
     c.restore()
   }
-  c.globalAlpha*=settle
+  // One raster pass replaces the old rows in order. Even on a seek,
+  // no part of a letter is ever printed over a still-lit enamel tile.
+  if(settle>0&&settle<1){
+    c.save();c.globalAlpha*=Math.sin(Math.PI*settle)**.5
+    spot(c,0,scan,167,21,'#fff4c8b1','#ffb04100')
+    c.fillStyle=tint(c,-143,0,143,0,'#ffbf4600','#fffac9','#ffbf4600')
+    c.fillRect(-143,scan-1.4,286,2.8)
+    c.restore()
+  }
+  c.beginPath();c.rect(-160,-156,320,scan+154);c.clip()
   type(c,'autoresearch',-143,-92,39,'#fbe8b6','600 Jet','left',282)
   // One mark per run. No made-up quality curve or implied success rate.
   for(let j=0;j<100;j++){

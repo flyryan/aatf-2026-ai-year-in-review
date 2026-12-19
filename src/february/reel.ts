@@ -34,14 +34,14 @@ export class February {
     this.previous.prepare()
     prepareDrawer(this.art)
   }
-  frameAt(t:number,low=false){
+  frameAt(t:number,low=false,carry=false){
     if(t<92){this.previous.frameAt(t,low);return}
     const {width:w,height:h}=this.canvas
     const {c,art:p,images:im}=this
     c.save()
     if(t<105)drawPress(c,w,h,t-92,low,p,im.workshop,im.machine)
     else if(t<113)drawMerge(c,w,h,t-105,low,p,im.stamp)
-    else drawMusic(c,w,h,t-113,low,p,im.stage,im.case,im.postcard)
+    else drawMusic(c,w,h,t-113,low,p,im.stage,im.case,im.postcard,carry)
     falloff(c,w,h)
     caption(c,w,h,t,low)
     c.restore()

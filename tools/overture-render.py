@@ -32,6 +32,7 @@ from playwright.sync_api import sync_playwright
 args=argparse.ArgumentParser()
 args.add_argument("--september",action="store_true")
 args.add_argument("--handoff",action="store_true")
+args.add_argument("--overnight",action="store_true")
 args.add_argument("--boundaries",action="store_true",help="Audition 12 seconds around each chapter mark")
 args.add_argument("--portrait",action="store_true")
 args.add_argument("--window-study",action="store_true",help="Record only the separate window-light preview")
@@ -71,6 +72,8 @@ if opts.rally and (not opts.april or opts.chapter):
     args.error("Use --april --rally for the flight through the publication date.")
 if opts.ace and (not opts.april or opts.chapter or opts.rally or opts.glasswing):
     args.error("Use --april --ace for the table tennis scene alone.")
+if opts.overnight and (not opts.september or opts.chapter or opts.handoff or opts.boundaries):
+    args.error('Use --september --overnight for the music box to dawn.')
 if opts.boundaries and (not opts.september or opts.chapter or opts.handoff):
     args.error('Use --september --boundaries by itself.')
 if opts.handoff and (not opts.september or opts.chapter):
@@ -160,6 +163,10 @@ elif opts.flight:
     offset,duration,fps=60,17,60
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
+elif opts.overnight:
+    stem=base+"-Overnight"+("-Portrait" if opts.portrait else "")
+    offset,duration=124,16
+    extra=["-t","16","-af","afade=t=in:d=0.08,afade=t=out:st=15.62:d=0.38"]
 elif opts.boundaries:
     stem=base+"-Transitions"+("-Portrait" if opts.portrait else "")
     w,h=(720,1280) if opts.portrait else (1280,720)

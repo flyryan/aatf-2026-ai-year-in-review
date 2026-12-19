@@ -46,9 +46,10 @@ export const flipTime=.344
 // Projection of the recessed display in the existing 820-unit case drawing.
 // Keep the horizontal tile bearings parallel to the grain of the lid. The
 // near edge is slightly taller than the far edge in this three-quarter view.
-const p=(u:number,v:number):Point=>[
+export const socket=(u:number,v:number):Point=>[
   mix(139+24*v,477+24*v,u),mix(157+253*v,133+229*v,u)
 ]
+const p=socket
 const cut=(inset:number)=>{
   const path=new Path2D()
   for(const [x,y] of [[0,0],[1,0],[1,1],[0,1]]){

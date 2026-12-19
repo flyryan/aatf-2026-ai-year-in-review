@@ -1,13 +1,15 @@
 import {type C,type Paints,ease,oval,paint,spot,tint,mix} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {lens,roomPlate,shot,tallY} from './camera.ts'
+import {desk} from './relay.ts'
+import {lens,roomPlate} from './camera.ts'
 import {monitor} from './trials.ts'
 import {sleepy} from './rest.ts'
 
 // The aperture is inside the window frame. Occlude the moving lights
 // behind the distant rooftops instead of crossfading between two rooms.
 function dawn(c:C,t:number){
-  const day=ease(3.87,8.32,t),k=ease(.4,6.52,t)
+  const dusk=1-ease(.21,2.49,t)
+  const day=ease(4.41,8.16,t),k=ease(1.14,6.52,t)
   const x=808-207*k,y=86+164*k*k-18*k
   const sx=776+23*day,sy=322-207*day
   c.save()
@@ -18,6 +20,20 @@ function dawn(c:C,t:number){
   spot(c,0,0,78,78,'#fff6c96b','#fffcc314','#fffea300')
   paint(c,'M-6 -24 A25 25 0 1 1 -23 14 A23 23 0 0 0 -6 -24Z',tint(c,0,-25,0,25,'#fffbe9','#fff1ba','#ffdd95'))
   c.restore()
+  if(dusk>0){
+    c.save()
+    c.globalAlpha*=dusk
+    const set=ease(-.32,2.08,t)
+    const sx=693-42*set,sy=125+186*set
+    c.fillStyle=tint(c,0,-5,0,280,'#5a6891','#ac8187','#eca074','#ffe397')
+    c.fillRect(590,-500,300,900)
+    spot(c,sx,sy,132,94,'#fff3ab','#ffac645e','#ff871900')
+    oval(c,sx,sy,22,22,'#fff6ca')
+    for(const [dx,dy,r] of [[618,152,70],[766,182,52],[833,118,98]]){
+      spot(c,dx+42*set,dy,r,8,'#fff1d177','#ffead000')
+    }
+    c.restore()
+  }
   c.globalAlpha*=day
   c.fillStyle=tint(c,0,-40,0,251,'#679fbb','#faac83','#ffe9ac','#ffc689')
   c.fillRect(590,-1000,300,1350)
@@ -45,13 +61,7 @@ function dawn(c:C,t:number){
 
 export function drawNight(c:C,w:number,h:number,s:number,low:boolean,p:Paints,window:HTMLImageElement,crt:HTMLImageElement,folded:HTMLImageElement){
   const t=low?s<4.4?2.77:8.84:s
-  const a=w/h,phone=a<1.12
-  const focus=ease(1.02,6.7,t)-.73*ease(7.22,8.96,t)
-  const width=phone?Math.max(551,822*a):Math.max(1000,a*532)
-  const vw=width/(1+(phone?.042:.137)*focus)
-  const v=phone?shot(w,h,651,286,vw,.5,tallY(a)):
-    shot(w,h,668,320,vw,.736,mix(.565,.536,ease(1.77,2.43,a)))
-  if(phone&&v.left+v.width>1000)v.left=1000-v.width
+  const v=desk(w,h,t,low)
   c.save()
   lens(c,v)
   roomPlate(c,window,v,81.5)
@@ -62,6 +72,16 @@ export function drawNight(c:C,w:number,h:number,s:number,low:boolean,p:Paints,wi
   }
   monitor(c,crt,t)
   sleepy(c,p,t,low,folded)
+  if(!low&&t<2.83){
+    c.save()
+    const light=1-ease(.25,2.83,t)
+    c.globalAlpha*=light
+    c.globalCompositeOperation='screen'
+    spot(c,734,201,650,488,'#ffcb6d83','#ffab535b','#dd643000')
+    spot(c,501,486,455,76,'#fc9b494d','#e47a2f00')
+    paint(c,'M614 107L130 462H357L782 156Z',tint(c,669,91,272,465,'#ffcb6f26','#ffd37a00'))
+    c.restore()
+  }
   c.save();c.globalAlpha*=ease(5.3,8.3,t)
   c.globalCompositeOperation='screen'
   spot(c,801,183,325,339,'#ffd26e88','#ffbf6500')

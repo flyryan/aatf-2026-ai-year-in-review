@@ -1,7 +1,8 @@
-import {type C} from '../overture/paint.ts'
+import {type C,ease} from '../overture/paint.ts'
 import {loadCels,scene} from '../overture/stream.ts'
 import {February,length as start} from '../february/reel.ts'
 import {falloff} from '../february/desk.ts'
+import {change,relay} from './relay.ts'
 import {drawNight} from './night.ts'
 import {prepareTea,drawTea} from './tea.ts'
 import {preparePhoto} from './desktop.ts'
@@ -18,7 +19,7 @@ export class March {
   static async load(canvas:HTMLCanvasElement){
     const [earlier,plates]=await Promise.all([February.load(canvas),loadCels('march',names)])
     const p=earlier.character,actor=[p.head,p.tail,p.torso]
-    scene(start,[...actor,plates.window,plates.crt,plates['arms-rest']])
+    scene(change,[...actor,plates.window,plates.crt,plates['arms-rest']],undefined,change-14,start)
     const cup=[plates.kitchen,plates.specs,plates.cup]
     const tea=()=>prepareTea(plates.kitchen,plates.specs,plates.cup)
     await scene(140,[...actor,...cup],tea)
@@ -40,8 +41,12 @@ export class March {
   get character(){return this.earlier.character}
   get playset(){return {board:this.plates.board,plaster:this.earlier.plaster}}
   frameAt(t:number,low=false){
-    if(t<start){this.earlier.frameAt(t,low);return}
     const {width:w,height:h}=this.canvas
+    if(t<(low?start:change)){
+      this.earlier.frameAt(t,low,!low)
+      if(!low)relay(this.c,w,h,t)
+      return
+    }
     const {c,earlier,plates:im}=this
     const p=earlier.character,photo=earlier.windmillPhoto
     c.save()
@@ -51,7 +56,9 @@ export class March {
     else if(t<158.95&&!low)reveal(c,w,h,t-158,earlier.plaster,im.board,photo)
     else drawHarbor(c,w,h,t-158,low,earlier.plaster,im.board)
     falloff(c,w,h)
-    caption(c,w,h,t,low)
+    if(t<start)c.globalAlpha*=ease(change,start,t)
+    caption(c,w,h,Math.max(t,start),low)
+    if(!low&&t<start){c.globalAlpha=1;relay(c,w,h,t)}
     c.restore()
   }
   dispose(){this.earlier.dispose()}
