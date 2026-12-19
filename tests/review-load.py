@@ -91,7 +91,7 @@ with sync_playwright() as pw:
         elapsed=p.evaluate("Math.round(performance.now())")
         print('10 Mbps, 60ms latency. Play enabled at',elapsed,'ms after',sum(sizes),'response bytes.')
         assert sum(sizes)<3_000_000,sizes[-10:]
-        assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/','/august/')) for url in requests)
+        assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/','/august/','/september/')) for url in requests)
         cdp.detach()
     else:
         # WebKit can initialize a direct link before the stylesheet arrives.
@@ -196,6 +196,17 @@ with sync_playwright() as pw:
     wait("!document.querySelector('#screen[aria-busy]')&&Math.abs(track.currentTime-490)<.05")
     assert not any(url.startswith(('/april/','/february/')) for url in requests)
     assert not p.evaluate('window.missing')
+    if p.locator('#chapters button[data-jump="673"]').count():
+        # Start each shot without a preceding chapter to supply any art.
+        # The extended film replaces August's old pair of London paintings.
+        for t,expected in [(529,'/july/door-front.'),(614,'/august/skylight.'),
+                           (671,'/september/balustrade.'),(869,'/september/nightwatch.')]:
+            load(t)
+            wait("document.body.dataset.state==='paused'&&!document.querySelector('#screen[aria-busy]')")
+            assert any(path.startswith(expected) for path in requests),(t,expected,requests)
+            assert not p.evaluate('window.missing')
+            assert not any(path.startswith(('/august/thames.', '/august/lookout.')) for path in requests)
+        print('PASS. Direct links loaded the vault, cabin, railing and night scene.')
     assert not errors,errors
     print('PASS. Cold chapter pause, retry, competing seeks and rapid scrubbing.')
     browser.close()

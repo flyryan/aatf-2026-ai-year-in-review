@@ -30,13 +30,12 @@ const ranges=[0,1.03,.95,.85,.84,1.18,.93,.91,.89,.97,.92,.97,1.1]
 const shots:Shot[]=[astra,orbit,almanac,meridian,editor,phone,work,watermark,boards,race,chip,network,sight]
 
 export class August{
-  beyond?:WindowView
   private c:C
   private second?:C
   private fromJuly=false
   private warm:(t:number)=>void
-  static async load(canvas:HTMLCanvasElement){
-    const [previous,plates]=await Promise.all([July.load(canvas),augustArt()])
+  static async load(canvas:HTMLCanvasElement,beyond?:WindowView){
+    const [previous,plates]=await Promise.all([July.load(canvas),augustArt(beyond)])
     return new August(canvas,previous,{...plates,...previous.playset,passenger:previous.windowSeat})
   }
   constructor(private canvas:HTMLCanvasElement,private previous:July,private a:AugustArt){
@@ -44,7 +43,7 @@ export class August{
     const flight=[a.cyclone,a.earth,a.passenger]
     const entries=[[a.causeway,a.passenger],flight,[a.calendar],[a.ring],[a.editor,a.skylight],
       [a.cloudport,a.skylight,a.handset,a.interpreter,a.wave],[],[a.tray],[a.arcade,a.board,a.plaster],[a.track],[a.chronograph],
-      [a.isolation],[a.clinic,a.thames,a.lookout]]
+      [a.isolation],[a.clinic,...(typeof a.london==='function'?[]:Object.values(a.london))]]
     // A direct visit starts above the viaduct. The preceding landscape
     // is already available when the train actually comes from July.
     scene(august.start,entries[0])
@@ -62,7 +61,7 @@ export class August{
   prepare(){this.previous.prepare()}
   prepareNext(t:number){this.previous.prepareNext(t);this.warm(t-august.start)}
   get character(){return this.previous.character}
-  get london(){return {thames:this.a.thames,lookout:this.a.lookout,clinic:this.a.clinic}}
+  get clinic(){return this.a.clinic}
   get playset(){return this.previous.playset}
   private layer(w:number,h:number){
     if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
@@ -85,7 +84,7 @@ export class August{
       astra(layer,w,h,t,a,false)
       alpha(c,ease(.11,1.56,t),()=>c.drawImage(layer.canvas,0,0))
       mist(c,w,h,t)
-    }else if(next<0)sight(c,w,h,t,a,low,this.beyond)
+    }else if(next<0)sight(c,w,h,t,a,low)
     else shots[next-1](c,w,h,t,a,low)
     // Hold the passenger and the sill together as the storm fills the
     // window. The same circular reveal takes both into the station.

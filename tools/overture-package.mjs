@@ -1,4 +1,5 @@
 // Standalone, offline proofs. Each cut has its own release and media.
+import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
@@ -28,6 +29,10 @@ const audio=(navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
 const names=navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
+if(full&&!navier)for(const image of standaloneLondon){
+  const i=names.indexOf('august/'+image+'.webp')
+  if(i>=0)names.splice(i,1)
+}
 if(!names.includes(audio))throw Error('Missing score for '+chapter)
 names.push('brand/aatf.webp')
 const files=Object.fromEntries(names.map(n=>[n,inline(n)]))

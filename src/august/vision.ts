@@ -132,7 +132,7 @@ export function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,pass
 }
 
 export type WindowView=(c:C,w:number,h:number,t:number,low:boolean)=>void
-export const sight=(c:C,w:number,h:number,t:number,a:Parameters<Shot>[4],low:boolean,beyond?:WindowView)=>{
+export const sight:Shot=(c,w,h,t,a,low)=>{
   const f=camera(w,h,t)
   const iris=low?Number(t>=91):ease(cues.focus-.57,91.41,t)
   if(iris<1){
@@ -146,8 +146,8 @@ export const sight=(c:C,w:number,h:number,t:number,a:Parameters<Shot>[4],low:boo
   }
   if(!iris)return
   function outside(target:C){
-    if(beyond)beyond(target,w,h,t,low)
-    else vista(target,w,h,t,a.thames,a.lookout,low)
+    if(typeof a.london==='function')a.london(target,w,h,t,low)
+    else vista(target,w,h,t,a.london.thames,a.london.lookout,low)
   }
   if(iris===1)outside(c)
   else{

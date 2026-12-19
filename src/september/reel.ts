@@ -31,8 +31,10 @@ export class September{
   private warm:(t:number)=>void
   private joining=false
   static async load(canvas:HTMLCanvasElement){
-    const [previous,art,feature]=await Promise.all([August.load(canvas),rooms(),loadCels('september',cels)])
-    return new September(canvas,previous,{...previous.london,...previous.playset,...art,...feature})
+    const [previous,art,feature]=await Promise.all([
+      August.load(canvas,(c,w,h,t,low)=>londonView(c,w,h,t-93,plates,low)),rooms(),loadCels('september',cels)])
+    const plates:Art={clinic:previous.clinic,...previous.playset,...art,...feature}
+    return new September(canvas,previous,plates)
   }
   get playset(){return this.previous.playset}
   constructor(private canvas:HTMLCanvasElement,private previous:August,private a:Art){
@@ -46,7 +48,6 @@ export class September{
       [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,...actor],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch]]
     // Replace August's window view while the patient's last line is still
     // visible. One camera draws the entire flight, including direct seeks.
-    previous.beyond=(c,w,h,t,low)=>londonView(c,w,h,t-93,a,low)
     const ready=streaming?()=>prepareThames(a):undefined
     scene(start-3.26,[a.clinic,...entries[0]],ready)
     scene(start,entries[0],ready)
