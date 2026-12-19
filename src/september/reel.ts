@@ -46,7 +46,7 @@ export class September{
     const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
       [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
-      [a.blown],[a.council],[a.registry],[a.kitchen,a.android,a.grocer,...actor],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch,a.shackle]]
+      [a.blown],[a.council],[a.registry],[a.kitchen,a.android,a.grocer],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch,a.shackle]]
     // Replace August's window view while the patient's last line is still
     // visible. One camera draws the entire flight, including direct seeks.
     const ready=streaming?()=>prepareThames(a):undefined

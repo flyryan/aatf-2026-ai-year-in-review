@@ -209,13 +209,19 @@ with sync_playwright() as pw:
         # Start each shot without a preceding chapter to supply any art.
         # The extended film replaces August's old pair of London paintings.
         for t,expected in [(529,'/july/door-front.'),(614,'/august/skylight.'),
-                           (671,'/september/balustrade.'),(869,'/september/nightwatch.')]:
+                           (671,'/september/balustrade.'),(836,'/september/registry.'),
+                           (844,'/september/grocer.'),(871,'/september/shackle.')]:
             load(t)
             wait("document.body.dataset.state==='paused'&&!document.querySelector('#screen[aria-busy]')")
             assert any(path.startswith(expected) for path in requests),(t,expected,requests)
             assert not p.evaluate('window.missing')
             assert not any(path.startswith(('/august/thames.', '/august/lookout.')) for path in requests)
-        print('PASS. Direct links loaded the vault, cabin, railing and night scene.')
+            if t==844:
+                # The kitchen no longer borrows the observatory pose.
+                assert not any(path.startswith(('/september/portrait.', '/september/coat.', '/september/paw.')) for path in requests)
+            if t==871:
+                assert any(path.startswith('/september/nightwatch.') for path in requests)
+        print('PASS. Direct links loaded the vault, cabin, railing, archive, kitchen and night scene.')
     assert not errors,errors
     print('PASS. Cold chapter pause, retry, competing seeks and rapid scrubbing.')
     browser.close()
