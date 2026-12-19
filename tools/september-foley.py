@@ -123,7 +123,7 @@ def recorder(f):
     # The lamp and capstan engage together, .51 s into the shot. Use both
     # spool radii from recording.ts for the modulation in the tape hiss.
     on = 96 + 2/3 + .51
-    seat(f, on, -24, .14, 234, .028, .86)
+    seat(f, on, -22, .14, 234, .028, .86)
     t = sec(6.4)
     ramp = 1 - np.exp(-t/.26)
     distance = 337 * (t - .26 * ramp)
@@ -132,7 +132,9 @@ def recorder(f):
         angle = 2 * distance / (radius + np.sqrt(radius**2 + sign * .69 * distance))
         rustle *= 1 + .13 * np.sin(3 * angle)
     hiss = f.air(t, 1180, 4950)
-    f.add(on, (rustle + .23 * hiss) * ramp, -29.2, .13, .11, .94, .07)
+    # Bring the spool body through the page turn. Compensate the tape's
+    # top end before normalising the combined source in Track.add.
+    f.add(on, (rustle + .23 * 10 ** (-2/20) * hiss) * ramp, -27.5, .13, .11, .94, .07)
 
 
 def throttle(f):

@@ -50,10 +50,6 @@ def london(f):
     f.ring(8.75,86,-25.4,.18,1.32)
     f.gleam(8.67,3.5,-32.9,(-.12,.31),74,12)
     sound.hub(f)
-    fx.wheels(f,"september")
-    f.add(25.18,sample("bolts",1.51,0,.75,(109,3602)),-24.8,.43,.031,.125)
-    f.thump(25.61,119,-24.9,.36,.147)
-    f.ring(25.62,81,-29.14,.36,.98)
     f.gust(30,-26.42,(-.13,.37),.85)
     for i in range(11):
         f.add(30.25+i*.235,sample("graphite",1.47+.066*(i%3),.21,.59,(225,5700)),
@@ -66,8 +62,19 @@ def london(f):
         f.add(t-.397,sample("sheet",1.03,.006,.93),-24.58,pan,.091,.159)
 
 
+def puzzle(f):
+    fx.wheels(f, "september")
+    f.add(25.18, sample("bolts", 1.51, 0, .75, (109, 3602)), -24.8, .43, .031, .125)
+    f.thump(25.61, 119, -24.9, .36, .147)
+    f.ring(25.62, 81, -29.14, .36, .98)
+
+
 def record(music, stems=stem):
     effects = np.zeros_like(music)
+    # Trim the completed wheel track before adding anything else. Keep the
+    # original tooth, marble and bell balance and all the other months.
+    puzzle(fx.Track(effects, 50906))
+    effects *= 10 ** (-3 / 20)
     for seed, play in [(50905, london), (50910, sound.recorder), (50912, sound.throttle),
                        (50917, sound.tower), (50920, sound.firefly),
                        (50921, sound.stream), (50922, sound.value), (50923, sound.rebuild),
@@ -80,7 +87,9 @@ def record(music, stems=stem):
     assert len(proof)==b-a
     # An actual pickup rides the last note of each preceding section.
     # Keep the whole middle of the approved performance bit identical.
-    audio=nav.july.master(music,effects)
+    # Hold the reviewed +0.2 dB master trim. Renormalising this whole
+    # chapter after a local fader change also moves every other scene.
+    audio = nav.july.limited(music + effects, .2)
     audio[a:b]+=proof
     audio[a+2*sr:b-2*sr]=proof[2*sr:-2*sr]
     audio=nav.july.limited(audio,0)

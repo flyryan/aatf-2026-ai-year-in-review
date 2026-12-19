@@ -53,6 +53,27 @@ def power(x, start, end):
     return 10 * np.log10(max(1e-12, np.mean(segment**2)))
 
 
+def check_balance(x):
+    # Leave space for the score between ratchet accents. Check 100 ms
+    # windows in stereo so a panned contact cannot disappear in the fold.
+    def windows(stereo):
+        clips = stereo[sr*20:sr*30].reshape(-1, sr//10, 2)
+        return np.mean(clips**2, axis=(1, 2))
+
+    ratio = windows(x) / windows(stem("Music"))
+    assert np.count_nonzero(ratio > 1) <= 10
+    assert 1 < ratio.max() < 10**(.6)
+
+    # A distinct capstan contact and a low turning sound under the page.
+    assert -25 < power(x, 97.176, 97.24) < -21
+    deck = x[sr*98:sr*102].mean(axis=1)
+    spectrum = np.abs(np.fft.rfft(deck))**2
+    frequencies = np.fft.rfftfreq(len(deck), 1/sr)
+    body = spectrum[(frequencies > 100) & (frequencies < 835)].sum()
+    hiss = spectrum[(frequencies > 3320) & (frequencies < 6490)].sum()
+    assert body > 8 * hiss
+
+
 def check_railway(x):
     # The carriage is quieter after the throw, and a single cage impact
     # interrupts the wings. Check the mono fold as well as the stereo mix.
@@ -106,6 +127,7 @@ def check_observatory(x):
 if __name__ == "__main__":
     check_performance()
     effects = stem("Foley")
+    check_balance(effects)
     check_railway(effects)
     check_academy(effects)
     check_desks(effects)
