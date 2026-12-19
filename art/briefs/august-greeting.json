@@ -1,0 +1,12 @@
+{
+  "prompt": "One polished 16:9 keyframe for the same AATF hand-painted animation. This is a wide shot just INSIDE the train, looking at the sunlit wood window sill in reference one. Keep exact style, colors, brass details and sunrise. The left 37 percent stays still and dark with negative space for a heading later. NO heading or watermark. Central subject at x=56 percent is a huge almost front-on graphite Pixel phone on its dark charging cradle on the sill filling 92% of frame height. Centered in UPPER two thirds of the phone screen is a bright animated portrait of a fictional friendly adult woman in her 30s with short auburn curly hair, warm medium tan skin, plain fitted dark teal pullover. She is seen directly from the front waist-up with a tiny warm smile, eyes open, both forearms visible, hands in front of her dark sweater with two extended index fingers pointing UP, knuckles of her closed fists touching, as she uses American Sign Language. Below the camera preview show the translated phrase \"Nice to meet you.\" in ivory. The third character reference is Skunky. On the RIGHT in the foreground, show a large bust of this same Skunky with red bandanna at x=86%, turned three-quarters left toward the camera view of the woman on the phone, raising one black paw beside his face in a friendly wave. His other paw and lower body are below the shot. No railing in front of him. His eyes look at the signer. His ears are bare. Smile with small pink tongue and no teeth. No hands touching phone. No other people. The background has only one window, no second wooden rail. The style of film cel animation, amber sunlight on face, mature rich painted storybook light, fine ink outlines.",
+  "refs": [
+    "masters/august-cloudport.png",
+    "masters/august-handset.png",
+    "masters/july-passenger.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

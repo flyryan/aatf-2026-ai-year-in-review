@@ -73,7 +73,7 @@ if(review){
     'workroom','machine','floor','chip','bench','panel','sensor','listening']
   if(included.includes('july'))chapters.july=['waterfront','stadium','locker','strongroom','door-back','console','rotunda','rooftops','foundry',
     'highlands','passenger','armillary','marquee']
-  if(included.includes('august'))chapters.august=["earth","calendar","ring","cloudport","arcade","track","chronograph","isolation","clinic","thames","cyclone","handset","viaduct","editor","tray"]
+  if(included.includes('august'))chapters.august=["earth","calendar","ring","cloudport","arcade","track","chronograph","isolation","clinic","thames","cyclone","handset","causeway","editor","tray","interpreter","meet","lookout"]
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
       copy('public',chapter+'/'+name+'.webp')

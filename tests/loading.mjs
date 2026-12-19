@@ -198,7 +198,7 @@ test('Warm in order, keep original cache keys and budget for a cold link near a 
 
 test('A cold visit reserves the next large layer and can use WebP after a failed AVIF decode',async t=>{
   const manifest={
-    'august/viaduct.avif':['av',232779],'august/viaduct.webp':['orig',292522],
+    'august/causeway.avif':['av',232779],'august/causeway.webp':['orig',292522],
     'august/cyclone.avif':['cloud',801322],'august/cyclone.webp':['storm',2243976],
     'august/earth.webp':['land',188848]
   }
@@ -209,14 +209,14 @@ test('A cold visit reserves the next large layer and can use WebP after a failed
   globalThis.Image=globalThis.HTMLImageElement=class {
     async decode(){
       urls.push(this.src)
-      if(this.src.includes('viaduct.avif'))throw Error('Unsupported format')
+      if(this.src.includes('causeway.avif'))throw Error('Unsupported format')
     }
   }
   t.after(()=>{for(const key of ['window','document','location','Image','HTMLImageElement'])delete globalThis[key]})
   const {scene,loadCels,need,reserve}=await import('../src/overture/stream.ts?formats')
-  const {viaduct,cyclone,earth}=await loadCels('august',['viaduct','cyclone','earth'])
-  scene(578,[viaduct])
-  scene(582.93,[viaduct,cyclone,earth])
+  const {causeway,cyclone,earth}=await loadCels('august',['causeway','cyclone','earth'])
+  scene(578,[causeway])
+  scene(582.93,[causeway,cyclone,earth])
   scene(585.07,[cyclone,earth])
   const slow=reserve(578,110000)
   assert.deepEqual(slow.buffer,[cyclone])
@@ -225,9 +225,9 @@ test('A cold visit reserves the next large layer and can use WebP after a failed
   assert.deepEqual(reserve(578,1250000),{buffer:[],grace:0})
   assert.equal(urls.length,0)
   await need(578,()=>{})
-  assert.equal(viaduct.src,'./august/viaduct.webp?v=orig')
+  assert.equal(causeway.src,'./august/causeway.webp?v=orig')
   await need(582.93,()=>{})
   await need(585.07,()=>{})
-  assert.deepEqual(urls,['./august/viaduct.avif?v=av','./august/viaduct.webp?v=orig',
+  assert.deepEqual(urls,['./august/causeway.avif?v=av','./august/causeway.webp?v=orig',
     './august/cyclone.avif?v=cloud','./august/earth.webp?v=land'])
 })

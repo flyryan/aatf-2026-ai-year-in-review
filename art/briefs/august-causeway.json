@@ -1,0 +1,10 @@
+{
+  "prompt": "Background plate edit. Preserve the referenced painted background, camera, landmarks, linework, long curve of the stone railway viaduct, ocean, scale, daybreak, warm sunrise flare and dark navy sky precisely as drawn. This plate will go under animation. THREE SMALL CHANGES ONLY. Erase the locomotive and cars and smoke, leaving the two unbroken iron rails with wood sleepers continuing smoothly around the entire stone bridge, empty all the way. Remove the four BLADES ONLY from each of the TWO tiny white windmills on the grassy hills. Keep the windmill towers and their little red roofs and front hubs, now bare so the animator can draw the moving blades separately. Keep both windmills in place. Empty track. No other changes. No dots, writing, trains, clouds of smoke or characters.",
+  "refs": [
+    "masters/august-viaduct.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

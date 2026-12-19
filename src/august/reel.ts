@@ -40,9 +40,9 @@ export class August{
   constructor(private canvas:HTMLCanvasElement,private previous:July,private a:AugustArt){
     this.c=canvas.getContext('2d',{alpha:false})!
     const flight=[a.cyclone,a.earth,a.passenger]
-    const entries=[[a.viaduct,a.passenger],flight,[a.calendar],[a.ring],[a.editor,a.cloudport],
-      [a.cloudport,a.handset,a.passenger],[],[a.tray],[a.arcade],[a.track],[a.chronograph],
-      [a.isolation],[a.clinic,a.thames,a.passenger]]
+    const entries=[[a.causeway,a.passenger],flight,[a.calendar],[a.ring],[a.editor,a.cloudport],
+      [a.cloudport,a.handset,a.interpreter,a.meet],[],[a.tray],[a.arcade],[a.track],[a.chronograph],
+      [a.isolation],[a.clinic,a.thames,a.lookout]]
     // A direct visit starts above the viaduct. The preceding landscape
     // is already available when the train actually comes from July.
     scene(august.start,entries[0])

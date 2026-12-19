@@ -9,6 +9,7 @@ import {august,beat,clockText,cues,display,gameCount,leaves,length,marks,raceTim
 import {lengths,stepLength,stride} from '../src/august/stride.ts'
 import {agents,joined} from '../src/august/inquiry.ts'
 import {names} from '../src/august/art.ts'
+import {leafAt} from '../src/august/almanac.ts'
 
 const text=path=>readFileSync(path,'utf8')
 const json=path=>JSON.parse(text(path))
@@ -128,9 +129,26 @@ test('Robot joints stay connected and the planted toe moves exactly with the tra
   }
 })
 
+test('Every printed character has an outline and the calendar stays pinned during the turn',()=>{
+  const ink=json('art/august/ink.json')
+  for(const ch of new Set('EstimateDayWithCodexyearsweeks0123456789')){
+    assert.ok(ink[ch].width>0&&ink[ch].paths.length>0,ch)
+  }
+  assert.equal(leafAt(0).edge,1)
+  assert.equal(leafAt(1).edge,0)
+  let previous=1
+  for(let i=0;i<=100;i++){
+    const {edge,map}=leafAt(i/100)
+    assert.ok(edge>=0&&edge<=previous)
+    previous=edge
+    if(i<=54)assert.deepEqual(map(0,0),leafAt(0).map(0,0))
+    for(const v of [0,.14,.75,1])assert.ok(map(1,v)[0]>map(0,v)[0])
+  }
+})
+
 test('August artwork preserves the resolution of each source layer in the streaming cut',async()=>{
   const {masters}=json('art/august/usage.json')
-  assert.equal(masters.length,25)
+  assert.equal(masters.length,30)
   for(const m of masters){
     assert.equal(m.provider,'OpenRouter')
     assert.equal(m.model,'google/gemini-nano-banana-3')

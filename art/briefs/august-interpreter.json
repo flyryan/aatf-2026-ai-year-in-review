@@ -1,0 +1,10 @@
+{
+  "prompt": "Extract the illustrated young adult woman in the camera view of the Pixel phone in this picture. Draw one warmly lit animation portrait, standard straight-on medium shot facing us directly, top of head with air above down through her waist, IN EXACTLY THE SAME DRAWN STYLE. She is a friendly adult with warm brown eyes open, a small closed-lip smile and warm chestnut curly bob, tan complexion, deep petrol teal crew neck long-sleeved fitted sweater with a PLAIN DARK front to provide high signing contrast. Her arms rest on her SIDES going down, elbows close to the body and BOTH hands below the frame and completely OUT OF VIEW. Keep all the upper body's shoulders and arms visible. Her head occupies the upper 46 percent of the picture. A soft unfocused warm tan painted background with slight falloff, no furniture, nothing else. This is a flat hand drawn and hand painted animation frame with fine dark ink, no text and no phone frame. Output just one portrait.",
+  "refs": [
+    "masters/august-greeting.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 945
+}

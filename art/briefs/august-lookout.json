@@ -1,0 +1,12 @@
+{
+  "prompt": "A character layer for our hand-painted feature film. Skunky, the same warm black and white skunk from the references, is watching a red paper glider disappear into the distance, a moving, quiet final moment. From close behind his right shoulder, he faces LEFT and a little away from us, in partial rear three-quarter profile turned up gently to look towards the upper LEFT frame corner. Show a sliver of his smiling cheek, nose and single large open delighted brown eye in profile, lots of the back of his head and the soft sweeping ivory stripe. The eye catches a glint. Warm, beautiful thin sunset rim light from the upper left as in reference 2, edge of fur luminous, back shaded delicately deep blue. The tied red bandanna with both loose ends streaming behind him toward the RIGHT in a gust of wind. Under the bandanna the shoulder circuit marking is visible. Strong simple readable silhouette for use against London. Close waist-up framing, cut off across waist at the bottom. Leave the visible ear, whole head and scarf inside frame. The rest of the image is completely transparent alpha. No background at all. No aircraft, railing, window, prop, object, hands, table, text or extra figure. Keep the crisp hand-inked contours and painted texture.",
+  "refs": [
+    "masters/july-passenger.png",
+    "masters/august-thames.png",
+    "masters/august-greeting.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1184
+}

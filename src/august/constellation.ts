@@ -38,7 +38,7 @@ function seal(c:C,i:number){
 
 export const astra:Shot=(c,w,h,t,a,low)=>{
   const f=viaduct(w,h,t)
-  c.save();lens(c,f);plate(c,f,a.viaduct)
+  c.save();lens(c,f);plate(c,f,a.causeway)
   alpha(c,.43,()=>{
     c.globalCompositeOperation='screen'
     spot(c,589,219,135,111,'#ffeaab','#fddb7281','#ffab6300')

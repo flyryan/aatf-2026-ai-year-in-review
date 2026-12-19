@@ -1,0 +1,11 @@
+{
+  "prompt": "An animation cel on true TRANSPARENT ALPHA, extract only the same smiling black and white Skunky in the red scarf waving back at the signer. Absolutely match this reference's excited open happy mouth, white forelock, twinkling eyes looking slightly UP and LEFT towards his friend on phone, ears open, NO teeth. Body turned toward the left, seen from waist up, completely disconnected from objects. One paw raised on viewer LEFT gently waving next to his smiling face, palm visible with three softly rounded fingers and one thumb like the reference, other arm at viewer RIGHT resting down at his side. Keep the circuit traces on both arms. Keep the raised paw and arm OUTSIDE the silhouette of the head with generous clear gap so they can rotate separately, bent but connected elbow naturally at chest level. Feet not shown, crop only across belly, extend the torso down to the bottom edge of the image. Keep all of the head, ears, scarf ends, wrists and waving arm inside the clear frame. Completely blank transparent background, no railing, ledge, phone or other object, no backdrop, no visible lettering. Professional cel painting with fine dark ink like the picture.",
+  "refs": [
+    "masters/august-greeting.png",
+    "masters/july-passenger.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1250
+}
