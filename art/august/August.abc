@@ -1,0 +1,27 @@
+X:1
+T:AATF 2026 - August / An extra day
+M:4/4
+L:1/8
+Q:1/4=138
+K:D
+% The window. The flute answers the last D in July.
+"Dadd9"D3EF3A-|"Gmaj7/D"A2d4BA|"D/F#"F2A2d3e|"Gmaj7"f4ed2B|
+% Four folders. Carry the three-against-two figure into the calendar.
+"Em9"B2A2G3F|"Asus4"E3FG2A2|"D"F3Ad3A|"Gmaj7"B2d2B3A|
+"D/F#"A2F2D2E2|
+% A note climbs above the sustained string line.
+"Bm7"F3AB3d|"Gmaj7"d3ef2g2|"D/F#"a4f3e|"Em9"e2d2B2A2|"A"c3BA3z|
+% A sentence in the window.
+"Dadd9"d3ef3a-|"Gmaj7"a2b3a2g|"D/F#"f4e2d2|
+% Thin out to the piano and low strings. The bar line never moves.
+"Bm7"B3AF4|"Gmaj7"G4z2D2|"D/F#"F3ED4|"Em9"E4z2B,2|
+"Bm"B,6D2|"Gmaj7"D3B,G,4|"Em7"B,2E4z2|"Asus4"E3GF3E|"A"E4C2z2|
+% A signal in the dark. First two desks, then the whole section.
+"Dadd9"z2D2E2F2|"Dadd9"A2d3AB2|"Gmaj7"B2d2g3f|"A"e3AABc2|
+% The track and the two clocks.
+"D"D3EF3A-|"D/F#"A2d2f2e2|"Gmaj7"d3eg2f2|"Asus4"e4d2A2|
+"Bm7"F3Ad3e|"Gmaj7"g2f2e2d2|"A"c3BA4|
+% Below the archive.
+"Bm7"F6z2|"Gmaj7"D4z2B,2|"Em9"E4G3F|"Asus4"E4D2z2|
+% One held breath. London comes into focus.
+"Gmaj7"z2D2E2F2|"D/F#"A4d3e|"Em9"e3fg3b|"Asus4"a2g2e2A2|"Dadd9"d8|]

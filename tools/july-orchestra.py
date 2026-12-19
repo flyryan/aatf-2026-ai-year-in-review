@@ -34,10 +34,10 @@ names = {
 }
 
 
-def read_sheet():
-    # Two voices in the model's lead sheet. Vocal bars are all tacet.
+def read_sheet(sheet=sheet, bpm=132, bars=44):
+    # Instrumental bars start with a quoted chord symbol. Ignore vocal rests.
     score = sheet.read_text(encoding="utf-8")
-    assert "L:1/8\n" in score and "K:D\n" in score and "Q:1/4=132\n" in score
+    assert "L:1/8\n" in score and "K:D\n" in score and f"Q:1/4={bpm}\n" in score
     melody = []
     chords = []
     sustain = False
@@ -60,7 +60,7 @@ def read_sheet():
             sustain = bool(tie)
             pos += length
         assert pos == len(chords) * 4
-    assert len(chords) == 44 and not sustain
+    assert len(chords) == bars and not sustain
     return chords, melody
 
 
@@ -123,7 +123,7 @@ def source(path):
     return x[lead:] / np.sqrt(ref), centre
 
 
-def voice(k, t, n, g, d=1, tail=None, room=0.58, pan=None, attack=None, shape=0):
+def voice(k, t, n, g, d=1, tail=None, room=0.58, pan=None, attack=None, shape=0, *, beat=beat):
     """Place a recorded note. The inputs are instrument, beat, MIDI note,
     level in dB, duration in beats. Attack and tail are in seconds.
     Align the string attacks ahead of the beat so the bow speaks on time.
