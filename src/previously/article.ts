@@ -184,10 +184,17 @@ export class Article {
     const image=this.art['happy-new-year']
     const ratio=image.naturalWidth/image.naturalHeight
     const small=matchMedia('(max-height: 440px) and (orientation: landscape)').matches
-    const frame=Math.min(w,h*1.3688,small?h*1.23:w)
+    const regular=Math.min(w,h*1.3688,small?h*1.23:w)
+    // At 200% zoom in a short landscape window, leave space for the
+    // month links. Return to the film aperture before the digit turns.
+    const compact=innerWidth<=550&&w/h>1.12&&t<.45
+    const extra=innerWidth<356?44:0
+    const scale=w/innerWidth
+    const settle=compact?(low?+(t<0):1-ease(0,.45,t)):0
+    const frame=mix(regular,Math.max(1,Math.min(w-136*scale,(h-(88+extra)*scale)*ratio)),settle)
     const away=low?0:ease(at.reveal,at.rewind,Math.max(t,0))
     const wi=mix(frame,Math.min(w*.83,h*1.28),away),hi=wi/ratio
-    const x=(w-wi)/2,y=h*mix(.5,.51,away)-hi/2
+    const x=(w-wi)/2,y=h*mix(.5,.51,away)-hi/2-settle*extra*scale/2
     c.save()
     // No veil over the picture. The settings and title occupy the space
     // outside the frame. Both robots and both fireworks are always visible.

@@ -1,0 +1,79 @@
+// The release has a 32-second lead. Editorial source times, cues and past
+// studies stay on the original clock, including fractional musical downbeats.
+import {execFileSync} from 'node:child_process'
+import {mkdirSync} from 'node:fs'
+import {join} from 'node:path'
+import timings from '../src/previously/times.json' with {type:'json'}
+import article from '../src/previously/article.json' with {type:'json'}
+
+export const {lead}=timings
+export const pages=article.filter(r=>r.kind==='image').map(({txt})=>'previously/'+txt+'.jpg')
+export const featureDir='working/film'
+export const master=join(featureDir,'score.m4a')
+const clock=t=>Math.floor(t/60)+':'+String(Math.round(t)%60).padStart(2,'0')
+export const iso=t=>'PT'+Math.floor(t/60)+'M'+(t%60)+'S'
+const later=t=>Number(t)===0?'0':String(Number(t)+lead)
+
+export function releasePage(html){
+  const old=Number(html.match(/id="position"[^>]+max="(\d+)"/)?.[1])
+  const seconds=old+lead
+  if(!old||!html.includes(iso(old)))throw Error('Missing cut duration')
+  const page=html
+    .replace('</head>','  <meta name="film-rewind" content="'+lead+'">\n  <link rel="stylesheet" href="./src/previously/poster.css">\n</head>')
+    .replace('2026</span><br>AI Year','2026</span><br> AI Year')
+    .replace('Skunky at his desk in the AI News Daily newsroom.','Skunky celebrates under fireworks spelling 2027. Play rewinds to 2026.')
+    .replace('Skunky starts with the last line of AATF’s 2025 review. “2026 will be faster.”','AATF’s 2025 review ended with “2026 will be faster.” The opening revisits the illustrations and excerpts from that page.')
+    .replace('max="'+old+'"','max="'+seconds+'"')
+    .replace('0:00 / '+clock(old),'0:00 / '+clock(seconds))
+    .replace(iso(old)+'">'+clock(old),iso(seconds)+'">'+clock(seconds))
+    .replace(/(<option value=|data-sources=|data-jump=)"([\d.]+)"/g,(_,attr,t)=>attr+'"'+later(t)+'"')
+    .replace(/<button data-jump="([\d.]+)" aria-label="Play [^<]+<span [^>]+>▶<\/span> \d+:\d+/g,
+      (button,time)=>button.replace(/\d+:\d{2}/g,clock(Math.round(Number(time)))))
+  if(!page.includes('data-jump="'+(lead+52)+'"')||!page.includes(iso(seconds)))throw Error('Check the January seam')
+  return page
+}
+
+// Use stream copy on an AAC packet boundary. Both tracks share the same
+// 48 kHz stereo master here. copyts preserves the encoder's priming packet.
+export function joinScore(source,duration){
+  if(!/^([a-z]+)\/(review|score)\.m4a$/.test(source))throw Error('Unexpected chapter score')
+  mkdirSync(featureDir,{recursive:true})
+  const probe=file=>JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','a:0','-show_streams','-of','json',file])).streams[0]
+  const intro='public/previously/intro.m4a'
+  const body='public/'+source
+  const first=probe(intro),second=probe(body),end=Number(first.duration),resume=end-lead
+  for(const track of [first,second]){
+    if(track.codec_name!=='aac'||track.channels!==2||+track.sample_rate!==48000||+track.start_time!==0)
+      throw Error('Expected stereo 48 kHz AAC')
+  }
+  if(resume!==16||resume*48000%1024||end*48000%1024||Math.abs(+second.duration+lead-duration)>.001)
+    throw Error('Check the cut before joining audio')
+  const list=['file '+intro,'duration '+end,'file '+body,'inpoint '+resume].join('\n')+'\n'
+  execFileSync('ffmpeg',['-v','error','-y','-copyts','-protocol_whitelist','file,pipe','-f','concat','-safe','0',
+    '-i','pipe:0','-c:a','copy','-avoid_negative_ts','disabled','-movflags','+faststart',master],
+    {input:list.replaceAll('file public/','file file:public/')})
+  const result=probe(master)
+  if(Math.abs(+result.duration-duration)>.001||+result.nb_frames!==+second.nb_frames+lead*48000/1024||+result.start_time!==0)
+    throw Error('The joined score must retain every original frame after the handoff')
+}
+
+export function filmCover(html,included){
+  const name=included.at(-1)[0].toUpperCase()+included.at(-1).slice(1)
+  // Use the same start times as Sources. The local review file keeps
+  // the latest month first. The public player leads with the whole film.
+  const months=[...html.matchAll(/<option value="(\d+)">([A-Za-z]+)<\/option>/g)].slice(1)
+  if(months.map(m=>m[2].toLowerCase()).join()!==included.join())throw Error('Chapter list changed')
+  const buttons=months.map(([,start,name])=>{
+    // Keep full accessible names and 44px targets when the row needs abbreviations.
+    const label=months.length<6||name.length<=3 ? name :
+      '<span>'+name.slice(0,3)+'<span class="suffix">'+name.slice(3)+'</span></span>'
+    return '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+label+'</button>'
+  })
+  const full=html.match(/<button id="full"[^>]*>[^<]*(<time .*?<\/time>)<\/button>/)?.[1]
+  if(!full?.includes('datetime='))throw Error('Check film duration')
+  html=html.replace(' · '+name+'</title>','</title>')
+    .replace(/<time .*?<\/time>/,full)
+    .replace(/<button id="full".*?<\/button>/,'<nav id="chapters" aria-label="Start at a month">'+buttons.join('')+'</nav>')
+  if(!html.includes('id="chapters"')||html.includes('id="full"')||!html.includes(full))throw Error('Check cover controls')
+  return html
+}
