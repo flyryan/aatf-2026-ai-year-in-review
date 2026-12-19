@@ -188,7 +188,8 @@ export class Article {
     // At 200% zoom in a short landscape window, leave space for the
     // month links. Return to the film aperture before the digit turns.
     const compact=innerWidth<=550&&w/h>1.12&&t<.45
-    const extra=innerWidth<356?44:0
+    const months=document.getElementById('chapters')?.childElementCount??0
+    const extra=innerWidth<=(months>8?400:355)?44:0
     const scale=w/innerWidth
     const settle=compact?(low?+(t<0):1-ease(0,.45,t)):0
     const frame=mix(regular,Math.max(1,Math.min(w-136*scale,(h-(88+extra)*scale)*ratio)),settle)
