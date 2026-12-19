@@ -5,10 +5,12 @@ export const streaming=!!soundtrack&&!new URLSearchParams(location.search).has('
 
 export function resource(path:string){
   const files=(window as Window & {overtureFiles?:Record<string,string>}).overtureFiles
-  return files?.[path]||'./'+path
+  return files?.[path]||manifest[path]?.[2]||'./'+path
 }
 
-const manifest:Record<string,[string,number]>=streaming?
+// An edge release pins each image to its immutable URL. Local site builds
+// and existing standalone cuts continue to use the two-field entries.
+const manifest:Record<string,[string,number,string?]>=streaming?
   JSON.parse(document.querySelector<HTMLMetaElement>('meta[name="film-cels"]')?.content||'{}'):{}
 const sizes=new WeakMap<HTMLImageElement,number>()
 const sources=new WeakMap<HTMLImageElement,string>()
