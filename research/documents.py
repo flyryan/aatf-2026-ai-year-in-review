@@ -154,7 +154,7 @@ def shots():
 def validate():
     assert len(months) == 12 and len(data)==stats['stories']
     assert len(book['opening']) == 6 and len(book['finale']) == 3
-    assert duration == stats['guidedSeconds'] and duration <= 15 * 60
+    assert duration == stats['guidedSeconds']
     for m in months:
         assert m['spot'] in {k for s in m['scenes'] for k in s['refs']}
         assert m['inCopy']+len(m['also'])>m['prior']

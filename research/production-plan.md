@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **14:59**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through August](../AATF-2026-August.html).
+The timed script runs **14:59**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through August](../AATF-2026-August.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 

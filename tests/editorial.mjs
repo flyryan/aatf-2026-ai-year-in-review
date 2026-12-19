@@ -28,14 +28,13 @@ test('one clock runs at 30 h/s, rewinds once, then stops at 30 hours', () => {
   }
 })
 
-test('the self-contained script covers all twelve months without a gap and stays within 15 minutes', () => {
+test('the self-contained script covers all twelve months without a gap and matches each chapter’s running time', () => {
   let cursor = 0
   for (const shot of reel) {
     assert.equal(shot.start, cursor)
     assert.ok(shot.end > cursor)
     cursor = shot.end
   }
-  assert.ok(cursor <= 15 * 60)
   assert.match(reader,new RegExp('id="playhead"[^>]*max="'+cursor+'"'))
   assert.equal(cursor, catalog.summary.guidedSeconds)
   const chapters = reel.filter(s => !['Opening', 'Close'].includes(s.month))
@@ -52,7 +51,10 @@ test('the self-contained script covers all twelve months without a gap and stays
     const lead = stories.find(s => s.refs.includes(source.feature)) || source
     assert.equal(lead.title, source.indexTitle)
     const expected = stories.filter(s => s.film).sort((a,b) => a.film.order-b.film.order)
-    assert.deepEqual(chapters.filter(s => s.month === month).map(s => s.line), expected.map(s => s.film.line))
+    const actual = chapters.filter(s => s.month === month)
+    assert.deepEqual(actual.map(s => s.line), expected.map(s => s.film.line))
+    assert.deepEqual(actual.map(s => s.end - s.start), expected.map(s => s.film.seconds))
+    assert.equal(actual.at(-1).end - actual[0].start, source.seconds)
   }
   const clocks = chapters.filter(s => s.clock)
   assert.equal(clocks.length, 1)

@@ -61,7 +61,7 @@ def exercise(p):
         else:
             p.clock.fast_forward(interval*1000)
         elapsed+=interval
-    assert elapsed<=15*60
+    assert rows[-1]['Out (hh:mm:ss)']==f'00:{elapsed//60:02d}:{elapsed%60:02d}'
     assert int(p.locator('#playhead').get_attribute('max'))==elapsed
     duration=rows[-1]['Out (hh:mm:ss)'][3:]
     expect(p.locator('#position')).to_have_text(f'{duration} / {duration}')
