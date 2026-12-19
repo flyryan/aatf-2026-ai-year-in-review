@@ -292,7 +292,7 @@ function reflectedCity(c:Ctx,t:number,city:HTMLCanvasElement) {
   c.restore()
 }
 
-export function drawTumbler(c:Ctx,t:number,reflected:HTMLCanvasElement|null,reduced:boolean,city?:HTMLCanvasElement):void {
+export function drawTumbler(c:Ctx,t:number,reflected:HTMLCanvasElement|null,reduced:boolean,city?:HTMLCanvasElement,windows=true):void {
   c.save()
   c.lineCap='round'
   c.lineJoin='round'
@@ -314,6 +314,6 @@ export function drawTumbler(c:Ctx,t:number,reflected:HTMLCanvasElement|null,redu
   const sparkleTime=reduced?0:Math.min(39.5,t)
   sparkle(c,-26+Math.sin(sparkleTime*.7),-10,.57+.12*Math.cos(sparkleTime*1.8))
   sparkle(c,-20,10,.42+.1*Math.sin(sparkleTime*1.8))
-  if(t<36) panes(c,t,reduced)
+  if(windows&&t<36) panes(c,t,reduced)
   c.restore()
 }

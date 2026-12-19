@@ -84,7 +84,7 @@ export class Studio {
     }
     return next===this.p.studio?this.p['studio-phone']:this.p.studio
   }
-  draw(c:C,w:number,h:number,t:number,reduced:boolean,city?:HTMLCanvasElement){
+  draw(c:C,w:number,h:number,t:number,reduced:boolean,city?:HTMLCanvasElement,detail?:{surface:(ctx:C)=>void,approach:number}){
     const p=this.p, aspect=w/h, poster=t<0
     const tall=1-ease(.79,1.53,aspect)
     const phone=aspect<1.12
@@ -101,9 +101,11 @@ export class Studio {
     const lens=1+.051*drift
     const dive=reduced?0:through
     let scale=w/vw*lens*(vw/150)**dive*(1+back*(phone?.045:.255))
-    const move=ease(0,.89,dive)
+    const approach=detail?.approach??0
+    scale*=1+16*approach**3
+    const move=1-(1-ease(0,.89,dive))*(1-approach)
     const x=mix(centerX+(25-31*tall)*drift-(poster?35*(1-tall):0),gx,move)
-    const y=mix(centerY+15*drift+back*28,gy+65,move)
+    const y=mix(centerY+15*drift+back*28,gy+65-7*approach,move)
     let left=w/2-scale*x,top=h*(.5+.01*dive)-scale*y
     const at=pose(t,reduced)
     const eye=city&&eyeCamera(city,t,at.headX,at.headY,at.yaw,phone)
@@ -149,7 +151,8 @@ export class Studio {
     const r=this.reflection
     r.clearRect(0,0,r.canvas.width,r.canvas.height)
     r.drawImage(c.canvas,left+scale*(gx-100),top+scale*(gy-30),200*scale,240*scale,0,0,320,384)
-    drawTumbler(c,t,r.canvas,reduced,city)
+    drawTumbler(c,t,r.canvas,reduced,city,!detail)
+    detail?.surface(c)
     c.restore()
     // Anchor the fifth terminal to the tip of the extended paw at 10.20s.
     // Keep the type and windows fixed as the camera drifts behind them.
