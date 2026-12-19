@@ -62,7 +62,16 @@ def check_railway(x):
     assert power(x, 121.01, 121.29) > power(x, 122, 122.5) + 4
 
 
+def check_academy(x):
+    assert power(x, 124.32, 128.42) > -34
+    assert power(x, 130.34, 130.43) > power(x, 130.11, 130.23) + 6
+    assert power(x, 139.5, 141.4) > -34
+    assert power(x, 143, 144) < -48
+
+
 if __name__ == "__main__":
     check_performance()
-    check_railway(stem("Foley"))
-    print("September stereo stems, score, feature, tape meter and railway cues OK")
+    effects = stem("Foley")
+    check_railway(effects)
+    check_academy(effects)
+    print("September stereo stems, score, feature, tape meter and picture cues OK")

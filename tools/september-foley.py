@@ -106,13 +106,17 @@ def hub(f):
     rotation = (2.3 + .48 * ease(t / 6)) * t
     air = f.air(t, 52, 371) * (.72 + .21 * np.cos(tau * rotation))
     f.add(12.94, air, -30.2, (.33, .08), 1.03, 1.39)
-    # At 28% of each 3.89 s flight, gliders 12, 10 and 5 enter the near
-    # field from the left, right and left respectively (flight.ts).
-    for at, side, rate in ((13.97, -.57, .85), (15.34, .73, 1.27),
-                           (16.76, -.62, .97), (17.86, -.58, 1.36), (19.23, .66, .89)):
-        f.gust(at, -24.7, (side, .25), rate, (149, 5900))
+    # Red gliders cross close to camera. The lane of ivory gliders
+    # recedes towards the docking light between every other crossing.
+    f.gust(13.11, -26, (.67, -.36), .78, (170, 5950))
+    for at, side in ((14.21, -.52), (14.92, -.66), (15.89, -.52),
+                     (16.89, .62), (18.1, -.57), (18.81, -.68), (19.78, -.57)):
+        f.gust(at, -25, (side, .25), f.rng.uniform(.89, 1.34), (109, 5500))
+    for at in (15.58, 19.47):
+        pass_by(f, at, .68, -28.23, (.69, .22), 3100)
+    bloom(f, 12.64, 3.12, -30.3, (.14, .34), [62, 67, 71], .36)
     luster(f, 13.55, 5.82, -29.7, (.38, .15), [79, 81, 83, 86, 90, 93], 11)
-    pass_by(f, 19.99, 1.25, -25.5, (.49, -.18))
+    pass_by(f, 19.75, 2.08, -24.9, (.49, -.18), 2130)
 
 
 def recorder(f):
@@ -189,3 +193,79 @@ def firefly(f):
     pass_by(f, 121.15, 1.12, -26.1, (.27, .68), 4400, 162)
     pass_by(f, 122.55, 1.5, -29.6, (.58, .06), 3130, 190)
     f.add(121.87, take("crystal", .48, 1711, 8400, end=1.06), -32, (.56, .19), .4, .63, .27)
+
+def stream(f):
+    # In papers.ts, 103 sheets travel upstream. The first reaches the
+    # arch as it lights up. Bursts start low, sweep left and trail upwards.
+    pass_by(f, 123.4, 1.6, -25.6, (.49, -.27), 2140)
+    for j in range(3):
+        start = 123.38 + j * 1.77
+        pass_by(f, start + .69, 1.67, -29.5 + j * .67, (.59, -.08), 3400)
+        glints = take("crystal", .33 + j*.053, 1090, 5400, .21 + j*.33, 1.11 + j*.33)
+        f.add(start + .37, glints, -37.3 - j, (-.24, .52), .59, .87, .35)
+    bloom(f, 123.92, 5.12, -26, (.21, .41), [62, 66, 69, 74, 79, 83], .5)
+    luster(f, 124.08, 5.63, -32.2, (-.11, .41), [81, 86, 90, 93, 95], 58)
+    pass_by(f, 129.55, 2.04, -24.6, (-.59, .36), 1310)
+
+
+def value(f):
+    # The coin falls, bounces once, and stops. Only the first sheet has a
+    # coin. The spiral grows to 725, then fans back around the lens.
+    f.add(130.244, take("coin", .46, 490, 4120, end=.193), -29.6, .33, .02, .21)
+    seat(f, 130.34, -23.1, .32, 184, .043, .53)
+    seat(f, 130.84, -29.8, .32, 215, .027, .28)
+    t = sec(4.49)
+    spin = ease(t / 3.4)
+    f.add(130.88, f.air(t, 104, 931) * (.61+.23*np.sin(spin*tau*2)), -28.2,
+          .2 + .36*np.cos(tau*spin), 1.2, 1.37, .19)
+    bloom(f, 130.94, 4.93, -26.3, (.07, .42), [57, 62, 66, 69, 74, 81], .58)
+    luster(f, 131.2, 4.1, -30, (.51, -.19), [81, 83, 86, 90, 93, 95], 35)
+    pass_by(f, 136.49, 1.56, -22.5, (.65, -.17), 1980)
+
+
+def rebuild(f):
+    # A single page shrinks into position. Rain starts at its centre and
+    # travels out to the corners as the other 1,023 agents settle. Each
+    # landing has a slightly different mass and a very short decay.
+    pass_by(f, 137.07, .79, -28, (-.05, .25), 1380, 186)
+    idx = np.arange(1, 1024)
+    col, row = idx % 32 - 15.5, idx // 32 - 15.5
+    # Match rand(i*710+7) in src/stage/math.ts and the stagger in papers.ts.
+    stagger = 3.44 * np.hypot(col, row) / 32 + .29 * np.mod(
+        np.sin((idx*710+7)*31.753+19.413) * 45627.455, 1)
+    for mask, side in ((col<0, -.14), (col>0, .58)):
+        rain = np.zeros(round(sr*3.31))
+        arrival = np.round(sr*stagger[mask]).astype(int)
+        # Use the individual landings from a recording of wooden beads.
+        # Vary their rates but keep each one under its own on-screen cell.
+        taps = [.05, .228, .37, .553, .771, 1.111, 1.269]
+        drops = [take("tiles", rate, 220, 3730, at-.012, at+.027)
+                 for at in taps for rate in (.59, .86, 1.18)]
+        for i in arrival:
+            edge = drops[f.rng.integers(len(drops))]
+            rain[i:i+len(edge)] += f.rng.random() * edge * np.hanning(len(edge))
+        f.add(138.88, rain, -30.7, side, .08, .48, .21)
+    # Each score draws from left to right. The second goes farther.
+    for start, stop, side, keys, db in (
+        (137.73, 139.12, .14, [64, 71, 76], -27.8),
+        (140.05, 142.24, .32, [62, 69, 74, 78], -25),
+    ):
+        d = stop - start
+        pass_by(f, start+d/2, d, db-4, (-.23, side), 3220)
+        bloom(f, start, d+.72, db, (-.21, side), keys, d/(d+.72))
+    pass_by(f, 144.91, 1.53, -24.9, (.39, -.33), 2700)
+
+
+def enzyme(f):
+    # The moving liquid recedes into the room as four spokes reach the
+    # core. The fourth bubble in the hydrophone recording meets that pulse.
+    f.add(144.88, take("current", .87, 58, 810), -29.7, (.04, .28), .91, 1.76)
+    f.add(145.28, take("drops", .94, 207, 4150), -24.1, (.34, .08), .42, .89, .21)
+    for i in range(1, 5):
+        start = 146.19 + .19*i
+        stop = 148.24
+        side = .22 + .46*np.cos(i*tau/4 + stop*.197)
+        pass_by(f, (start+stop)/2, stop-start, -33, (.19, side), 3120, 201)
+    f.add(147.6, take("spray", .84, 470, 2720, .57, 1.77), -31, .19, .43, .61)
+    bloom(f, 147.79, 3.51, -27.9, (.33, .11), [62, 69, 74, 81], .29)
+    pass_by(f, 151.52, 1.81, -28.3, (.53, -.47), 1510)

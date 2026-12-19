@@ -10,6 +10,10 @@
 | `metal` | [Clang rake single](https://freesound.org/people/Fionnsty/sounds/273968/) by Fionnsty | 0.040 | 1.750 |
 | `spring` | [Large spring](https://bigsoundbank.com/large-spring-s0206.html) by Joseph Sardin | 39.935 | 1.880 |
 | `break` | [Steel Spring Bear Trap](https://freesound.org/people/fractionalist/sounds/644245/) by fractionalist | 0.744 | 1.186 |
+| `coin` | [Coin in cup #1](https://bigsoundbank.com/coin-in-cup-1-s0339.html) by DavidGreck | 0.000 | 0.724 |
+| `tiles` | [Beads Falling Onto Wood](https://freesound.org/people/juliansmart/sounds/345511/) by juliansmart | 2.811 | 1.437 |
+| `current` | [Underwater](https://freesound.org/people/colorsCrimsonTears/sounds/547522/) by colorsCrimsonTears | 0.092 | 5.780 |
+| `drops` | [Hydrophone water bubbles 4](https://freesound.org/people/thaighaudio/sounds/349885/) by thaighaudio | 12.022 | 5.680 |
 
 ## Audition a change
 

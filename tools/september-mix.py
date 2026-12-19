@@ -66,30 +66,6 @@ def london(f):
         f.add(t-.397,sample("sheet",1.03,.006,.93),-24.58,pan,.091,.159)
 
 
-def library(f):
-    f.gust(123.43,-26,(.49,-.59),.54)
-    for i in range(10):
-        f.add(124.21+.52*i,sample("sheet",1.33+.18*(i%4),.088,.857),
-              -32.38+1.29*(i%3),(-.51,.36),.047,.096)
-    f.gleam(125.78,3.66,-31.4,(.11,.27),66,8)
-    f.gust(129.92,-23.95,(-.46,.45),.77)
-    f.ring(130.33,74,-23.84,.28,1.3)
-    f.ring(130.388,86,-28.68,.21,1.24)
-    f.gleam(131.2,4.42,-30.61,(.05,.28),71,12)
-    for i in range(3):
-        f.gust(132.14+1.45*i,-29.5,(-.28,.23),.86,(161,4430))
-    f.add(136.75,sample("sheet",.91,.17,.79),-25.4,.18,.05,.13)
-    for i in range(6):
-        f.add(137.45+.28*i,sample("sheet",1.81+i*.14,.09,.87),-31+i*.79,(-.42,.39),.022,.11)
-    for k,t in [(66,138.44),(74,140.81),(81,142.95)]:
-        f.ring(t,k,-26.49,.27,1.48)
-    f.gust(144.91,-25.37,(.45,-.51),.51)
-    nav.water(f,145.12,5.61,-31.27,.11,1294)
-    f.gleam(145.73,4.57,-31,(.31,.05),71,11)
-    f.ring(148.24,83,-25.42,.32,2.35)
-    f.gust(151.52,-26.84,(-.51,.49),.61,(90,1700))
-
-
 def records(f):
     f.add(152.43,sample("switch",.69),-26.48,.33,.017,.067)
     f.add(153.34,sample("sheet",.748,.16,.88,(127,3800)),-27.97,.31,.032,.17)
@@ -140,7 +116,8 @@ def record(music, stems=stem):
     effects = np.zeros_like(music)
     for seed, play in [(50905, london), (50910, sound.recorder), (50912, sound.throttle),
                        (50917, sound.tower), (50920, sound.firefly),
-                       (50921, library), (50923, records), (50929, city)]:
+                       (50921, sound.stream), (50922, sound.value), (50923, sound.rebuild),
+                       (50924, sound.enzyme), (50925, records), (50929, city)]:
         play(fx.Track(effects, seed))
     a,b=[round((2+t)*sr) for t in (first,last)]
     proof=decode(out/"score.wav")
