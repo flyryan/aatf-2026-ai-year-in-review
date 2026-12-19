@@ -1,0 +1,136 @@
+// Torso, paws, legs and bandana. Both the player and the baker bind
+// points to the wrist in the same space and use the same camera.
+import {model,texture,bake,bell,color,lerp,blend,sat} from './navier-mesh.mjs'
+import {bind,view,coatSheet,bodyBasis} from '../src/september/pose.ts'
+
+const {loft,shapes}=model()
+const {sa,ca,st,ct}=bodyBasis
+const heroAt=await texture('public/september/witness.webp',820)
+
+function skin(name,rows,n=80,m=90){
+  loft(name,rows,n,m,([v,x,r,l,h],s,c)=>{
+    const u=(h+l-c*(h-l))*.5
+    return bind(x+r*(ca*-c+sa*s),u,v)
+  })
+}
+
+skin('Coat',[
+  [316,-95,45,349,413],[338,-95,59,342,416],[373,-95,76,312,434],[411,-95,89,301,448],
+  [456,-95,95,299,447],[498,-96,100,305,450],[532,-97,111,301,467],
+  [566,-98,113,305,481],[603,-96,108,313,476],[637,-96,95,332,449],
+  [656,-96,70,350,422],[676,-98,7,376,391]
+])
+skin('Far leg',[
+  [538,-153,20,408,442],[588,-151,50,390,482],[632,-153,51,404,486],
+  [663,-154,42,422,487],[700,-158,33,445,490],[716,-155,32,436,494],
+  [731,-156,29,437,492],[738,-153,6,462,478]
+])
+skin('Far foot',[
+  [700,-163,16,431,467],[708,-161,28,423,491],[717,-158,32,420,494],
+  [722,-159,35,425,494],[731,-157,31,438,492],[737,-155,14,458,488],[738,-155,1,473,475]
+],68,44)
+skin('Haunch',[
+  [530,-51,25,330,396],[563,-50,55,318,410],[606,-47,57,298,424],
+  [637,-47,57,293,414],[669,-46,45,305,390],[703,-45,35,324,375],
+  [722,-44,34,324,377],[741,-44,34,314,380],[747,-44,6,345,366]
+])
+skin('Toe',[
+  [706,-33,8,291,307],[713,-37,25,275,346],[726,-41,43,267,377],
+  [735,-39,42,271,379],[742,-41,34,300,378],[749,-43,18,335,375],[751,-42,1,356,365]
+],70,48)
+skin('Far arm',[
+  [376,-170,12,397,433],[419,-186,31,423,468],[458,-195,26,433,484],[481,-194,23,436,477],
+  [493,-188,4,447,455]
+],48,40)
+// The forearm and paw are a single continuous surface, starting at the toes of the paw.
+loft('Arm',[
+  [174,-4,1,468,471],[181,-1,15,457,475],[192,0,25,451,482],[204,0,30,446,491],
+  [222,1,29,453,491],[231,3,25,459,492],[261,10,26,451,500],
+  [279,11,30,442,503],[294,10,32,422,507],[317,2,34,394,493],
+  [334,-6,37,380,475],[361,-14,39,370,451],[378,-22,34,368,439],
+  [394,-26,24,371,431],[406,-30,3,397,407]
+],76,94,([u,x,w,t,b],s,c)=>bind(x+s*w,u,(t+b+(b-t)*c)*.5))
+
+// Tie the bandana around the neck. Its point hangs down over the chest.
+loft('Bandana',[
+ [0,338,57,327,418],[1,337,89,310,442],[2,344,88,305,446],[3,357,90,305,442],
+ [4,366,96,300,440],[5,371,98,294,437],[6,368,70,309,412],[7,363,62,320,404]
+],118,48,([t,v,r,l,h],s,c)=>{
+  const front=blend(-.33,.95,c)*blend(.68,-.36,s)
+  const point=1-Math.abs(Math.atan2(s,c)+.61)*.74
+  const length=blend(1,5,t)*(26*front+48*Math.max(0,point)**3)
+  const u=(l+h-(h-l)*c)*.5-(9*front+12*bell((s+.5)/.37,0)*blend(.3,.87,c))*blend(1,4,t)
+  return bind(-95+r*(-ca*c+sa*s),u,v+length)
+})
+function paint(name,x,y,z,yaw,n,co){
+  const u=198+ca*x-sa*z,v=469+ct*y+st*(sa*x+ca*z)
+  const tex=heroAt(u,v)
+  const dark=[30,28,36]
+  const warm=[89,72,59]
+  const side=blend(.02,.62,n)
+  if(name==='Arm'){
+    const l=.13+.68*bell((v-420)/64,(x+4)/43)
+    const fur=color(dark,[104,81,60],l+.15*blend(-38,13,x))
+    const follow=lerp(blend(.41,.93,n),side,blend(226,264,u))
+    return tex?color(fur,tex,follow):fur
+  }
+  if(name==='Bandana'){
+    const p=(v-340)/42
+    const radius=.46+.41*Math.sin(1.3+p*5.2+n)*blend(0,1,p)+.22*co
+    const silk=color([102,10,16],[235,48,31],sat(radius))
+    if(!tex||tex[0]<tex[1]*1.54)return silk
+    return color(silk,tex,side*blend(.14,.9,n))
+  }
+  if(name==='Coat'){
+    const azimuth=Math.atan2(n,co)
+    const d=(v-477)/114
+    const local=(azimuth+.52-.22*d)/(.80+.19*d)
+    const tufts=.023*Math.max(0,d+1)*(Math.cos(x*.19+y*.15)+.22*Math.cos(x*.52-y*.29))
+    const edge=1-local**2-d*d+tufts
+    const chest=blend(-.057,.05,edge)
+    const amber=bell((v-475)/111,(azimuth+.9)/1.44)
+    const fur=color(dark,warm,.12+.65*amber)
+    const light=color([155,126,96],[254,242,218],sat(1.12-.54*local**2-.54*d*d))
+    const up=blend(450,517,v)
+    const belly=color(fur,light,chest)
+    const right=blend(321,333,u)
+    const value=up*blend(-.4,-.12,n)*blend(.45,.12,n)*blend(603,571,v)*blend(-.5,.3,co)
+    const soft=color(belly,[244,225,192],value)
+    const front=blend(.09,.34,n)
+    const plate=tex?color([250,230,201],tex,Math.max(right,blend(563,592,v),blend(521,485,v))):tex
+    const facing=blend(372,403,v)*blend(361,398,u)
+    return plate?color(soft,plate,front*lerp(facing,1,blend(472,510,v))):soft
+  }
+  const toe=name==='Toe'||name==='Far foot'
+  const leg=name==='Haunch'||name==='Toe'
+  const a=leg?x+39:x+156
+  const high=leg?722:708
+  const toeLight=.64*bell((v-high)/13,(a+14)/44)
+  const legLight=bell((v-616)/65,(a+16)/81)*.31
+  let fur=color(dark,warm,toe?toeLight+.17:legLight+.023)
+  if(name==='Haunch')fur=color(fur,dark,blend(600,550,v))
+  if(toe){
+    const d=leg?u-276:u-421
+    const pad=blend(34,15,d)
+    const line=bell((Math.abs(a+2)-12.5)/1.93,(v-high-7)/11)
+    fur=color(fur,[13,11,14],line*pad)
+    return tex?color(fur,tex,blend(.32,.91,n)):fur
+  }
+  const normal=blend(.16,.81,n)
+  if(!tex)return fur
+  return color(fur,tex,normal)
+}
+
+function project(angle){
+  const {map,center}=view(angle)
+  return point=>{
+    const [x,y,z]=map(point)
+    return [x-center,y-53,z]
+  }
+}
+
+function outline(name,gap,edge){
+  if(gap>122||edge&&(name==='Arm'&&gap>12||name==='Bandana'||gap>67))return [26,19,19]
+}
+
+await bake({name:'coat',sheet:coatSheet,shapes,project,paint,outline,quality:86})

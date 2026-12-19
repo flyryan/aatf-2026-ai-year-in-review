@@ -15,7 +15,7 @@ import {reservoir,Reflections} from './reservoir.ts'
 import {lastLight} from './paper.ts'
 import {captions,stillTime} from './story.ts'
 
-const cels=['emissary','stack','witness','dome'] as const
+const cels=['emissary','stack','witness','dome','portrait','coat'] as const
 type Plates=Record<typeof cels[number],HTMLImageElement>
 
 export class Feature {
@@ -79,7 +79,7 @@ export class Feature {
       if(t>=open&&t<settled){
         const eye=ascent(w,h,t)
         c.drawImage(world.ascent(t,eye),0,0)
-        poolside(c,t,eye,this.plates.witness)
+        poolside(c,t,eye,this.plates)
         if(t<clear)c.drawImage(world.portal(t),0,0)
         if(world instanceof Optics&&t>=29.67&&t<=30.96)c.drawImage(world.cross(c.canvas,t),0,0)
         breach(c,eye,t,world instanceof CanvasOptics)

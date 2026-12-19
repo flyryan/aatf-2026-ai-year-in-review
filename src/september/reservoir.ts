@@ -2,7 +2,7 @@ import {type C,TAU,ease,pulse,windowed,oval,spot,tint,sheet} from '../overture/p
 import {source} from '../overture/plates.ts'
 import {rand} from '../stage/math.ts'
 import {chamber,type Chamber} from './chamber.ts'
-import {witness} from './witness.ts'
+import {witness,type WitnessArt} from './witness.ts'
 import {star} from './entrance.ts'
 import type {Optics} from './optics.ts'
 
@@ -107,7 +107,7 @@ function atrium(c:C,w:number,h:number,q:Chamber,t:number,im:HTMLImageElement){
   c.restore()
 }
 
-export interface RoomArt {dome:HTMLImageElement,witness:HTMLImageElement}
+export interface RoomArt extends WitnessArt {dome:HTMLImageElement}
 
 export function reservoir(c:C,w:number,h:number,t:number,art:RoomArt,world:Pick<Optics,'flow'|'pool'>,bloom:Reflections){
   const q=chamber(w,h,t)
@@ -145,8 +145,8 @@ export function reservoir(c:C,w:number,h:number,t:number,art:RoomArt,world:Pick<
     gallery(c,q,true)
     if(pawX-k*38<w){
       c.save()
-      c.translate(pawX,pawY);c.scale(k,k);c.translate(-198,-469)
-      witness(c,t,art.witness,sun)
+      c.translate(pawX,pawY);c.scale(k,k)
+      witness(c,t,art,sun)
       c.restore()
     }
   }

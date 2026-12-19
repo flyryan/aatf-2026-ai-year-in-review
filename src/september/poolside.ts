@@ -2,7 +2,9 @@ import {type C,oval,tint,spot} from '../overture/paint.ts'
 import {mix,smooth} from '../stage/math.ts'
 import {project,post,type Ascent,reach} from './ascent.ts'
 import {star} from './entrance.ts'
-import {actor,rig} from './turn.ts'
+import {grips} from './turn.ts'
+import {witness,type WitnessArt} from './witness.ts'
+import {rig} from './pose.ts'
 
 type Point=ReturnType<typeof project>
 type Rail={top:Point,foot:Point,width:number,front:boolean}
@@ -71,7 +73,7 @@ function banister(c:C,eye:Ascent,front:boolean){
   flush()
 }
 
-export function poolside(c:C,t:number,eye:Ascent,back:HTMLImageElement){
+export function poolside(c:C,t:number,eye:Ascent,art:WitnessArt){
   if(t<30.12)return
   c.save()
   c.globalAlpha*=smooth(30.15,30.65,t)
@@ -89,8 +91,19 @@ export function poolside(c:C,t:number,eye:Ascent,back:HTMLImageElement){
   }
   const inside=eye.orbit<.541
   const r=rig(eye)
-  if(inside)actor(c,t,r,back,false)
+  if(r.origin.d>=.03&&inside){
+    c.save()
+    c.translate(r.origin.x,r.origin.y)
+    c.scale(r.size,r.size)
+    witness(c,t,art,0,r)
+    c.restore()
+  }
   banister(c,eye,true)
-  actor(c,t,r,back,inside)
+  if(r.origin.d>=.03){
+    c.translate(r.origin.x,r.origin.y)
+    c.scale(r.size,r.size)
+    if(inside)grips(c,r)
+    else witness(c,t,art,0,r)
+  }
   c.restore()
 }
