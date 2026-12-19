@@ -1,5 +1,5 @@
 import {type C,type Point,ease,mix,oval,tint,paint,spot,pulse,TAU} from '../overture/paint.ts'
-import {rand,fract} from '../stage/math.ts'
+import {railway} from './causeway.ts'
 import {cues} from './timing.ts'
 import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,plate,portrait,view,zoom} from './stage.ts'
 
@@ -44,12 +44,7 @@ export const astra:Shot=(c,w,h,t,a,low)=>{
     spot(c,589,219,135,111,'#ffeaab','#fddb7281','#ffab6300')
     spot(c,589,219,282,5,'#fff0bde2','#ffca8500')
   })
-  // Tiny puffs above the stone arches carry the wind up to the stars.
-  for(let i=0;i<16;i++){
-    const u=fract(t*.65+i/16),r=5+u*17
-    alpha(c,.28*Math.sin(Math.PI*u),()=>spot(c,556-73*u,275-61*u+rand(i)*9,r,r,
-      '#fffbe6','#f4e6db60','#ffeed000'))
-  }
+  railway(c,t)
   const out=low?0:ease(4.7,6.5,t)
   c.lineCap='round'
   for(let i=0;i<stations.length;i++){

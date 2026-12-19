@@ -9,6 +9,7 @@ import {august,beat,clockText,cues,display,gameCount,leaves,length,marks,raceTim
 import {lengths,stepLength,stride} from '../src/august/stride.ts'
 import {agents,joined} from '../src/august/inquiry.ts'
 import {names} from '../src/august/art.ts'
+import {rail,sails} from '../src/august/causeway.ts'
 import {leafAt} from '../src/august/almanac.ts'
 
 const text=path=>readFileSync(path,'utf8')
@@ -127,6 +128,18 @@ test('Robot joints stay connected and the planted toe moves exactly with the tra
       prev=p
     }
   }
+})
+
+test('The August engine and the two sails keep moving through the camera rise',()=>{
+  let p=rail(-3.2)
+  for(let i=-319;i<=703;i++){
+    const q=rail(i/100)
+    assert.ok(q.g>0&&q.g<p.g&&q.y<p.y)
+    assert.ok(Math.hypot(q.x-p.x,q.y-p.y)<p.g*.14)
+    p=q
+  }
+  assert.ok(rail(4.7).x>rail(2).x&&rail(6.1).x<rail(4.7).x)
+  for(const near of [true,false])assert.ok(sails(0,near)-sails(6,near)>2*Math.PI)
 })
 
 test('Every printed character has an outline and the calendar stays pinned during the turn',()=>{
