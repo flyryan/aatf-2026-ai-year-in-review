@@ -43,25 +43,25 @@ export const titles:Title[]=[
     'AI agents had six','hours to rebuild','Pandoc, a document','converter.','+A team of 1,024 passed more','tests than one agent alone.'],
     action:'One agent passed 33.9% of the tests. The team passed 55.1%. The pages form a square.'},
   {id:'enzyme',stamp:'September 23, 2026',lines:[
-    'Claude helped','researchers discover','a previously unknown','system of enzymes.','+What those enzymes do in','nature is still an open question.'],
-    action:'A golden light travels through a branching glass sculpture.'},
+    'About 950 Claude','agents searched DNA','data for 21 hours.','+One discovered a new','enzyme system.'],
+    action:'One gold light branches out through a cluster of glass sculptures.'},
   {id:'council',stamp:'UN Security Council  ·  September 23',lines:[
-    'Hugging Face’s CEO','asked the UN to require','AI labs to share a full','record of what their','agents did during','an incident.'],
+    'After July’s breach,','Hugging Face’s CEO','urged the UN to require','AI labs to share full','logs of agent activity.'],
     action:'A trace leads from the company’s July breach to a file in the council chamber.',quiet:true},
-  {id:'medicare',stamp:'Australia  ·  September 24',lines:[
-    'Australia disclosed','that an OpenAI agent','had accessed restricted','Medicare statistics.','+Investigators found no evidence','it accessed patient records.'],
-    action:'A folder marked June 18 opens to a table of statistics.',quiet:true},
+  {id:'medicare',stamp:'September 24, 2026',lines:[
+    'Australia said an','OpenAI agent had','accessed restricted','Medicare statistics.','+Investigators found no evidence','it accessed patient records.'],
+    action:'A Medicare file rises in a drawer. Its label gives the date of access as June 18.',quiet:true},
   {id:'astra',stamp:'September 27, 2026',lines:[
-    'GPT‑6 Astra guided a','humanoid robot as it','tidied a kitchen it had','never seen before.','+It collected the coffee bags','and threw out old cartons.'],
+    'GPT‑6 Astra guided','a humanoid robot','as it cleaned up a','kitchen it had never','seen before.'],
     action:'Skunky watches the robot drop a carton into the bin.'},
   {id:'audits',stamp:'September 29, 2026',lines:[
-    'Six tech companies','agreed to let outside','auditors check their','AI safeguards.','+The voluntary agreement left','the pace of development up','to each company.'],
+    'Six AI companies','agreed to independent','safety audits.','+They made no commitment','to slow development.'],
     action:'Six names appear on the agreement.'},
   {id:'sol',stamp:'OpenAI  ·  September 29',lines:[
-    'A week after GPT‑6 Sol','launched, GPT‑6.1 Sol','more than doubled','its science score.','+Terminal-Bench Science 0.1','*27.6% to 57.0%','+Cost per task fell from','$12.18 to $5.47.'],
-    action:'Two orbital arcs trace the scores over London.'},
+    'In one week, OpenAI','more than doubled','its science score.','+Terminal-Bench Science 0.1','*27.6% to 57.0%','+Cost per task fell from','$12.18 to $5.47.'],
+    action:'Two orbital arcs trace the scores for GPT‑6 Sol and GPT‑6.1 Sol over London.'},
   {id:'argon',stamp:'Google  ·  September 30',lines:[
-    'Gemini 4 Argon found','a critical flaw in','hospital software','that earlier AI','models missed.','+The flaw put personal','information at risk.'],
+    'Gemini 4 Argon found','a critical flaw in','hospital software','that earlier AI','models missed.'],
     action:'A sweep of light reveals a break in a hospital’s defenses. Skunky watches from across the river.'}
 ]
 export const words=(s:Title)=>s.lines.map(row=>row.replace(/^[*+]/,'')).join(' ')

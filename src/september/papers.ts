@@ -131,7 +131,7 @@ function sunburst(c:C,t:number){
 function rebuild(c:C,t:number){
   const reveal=ease(136.45,137.24,t)
   if(!reveal)return
-  const finish=ease(143.69,145.97,t)
+  const finish=ease(144.25,145.82,t)
   const f=ease(137.64,141.33,t)
   const grid=281+f*26
   // The square is 32 by 32. No fractional agents or dummy positions.
@@ -161,11 +161,11 @@ function rebuild(c:C,t:number){
     c.globalAlpha=before
   }
   c.restore()
-  c.save();c.globalAlpha*=reveal*(1-finish);c.translate(0,4)
+  c.save();c.globalAlpha*=reveal*(1-ease(144,144.45,t));c.translate(0,4)
   const rise=ease(137.73,139.12,t)
   for(const [step,value,title,copy,fill] of [
     [rise,.3389,'1 agent','33.9%',cream],
-    [ease(140.05,142.97,t),.5506,'1,024 agents','55.1%',amber]
+    [ease(140.05,142.24,t),.5506,'1,024 agents','55.1%',amber]
   ] as const){
     const y=title==='1 agent'?140:200
     const x=-205,track=410

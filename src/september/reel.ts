@@ -11,12 +11,14 @@ import {start,at,cuts,current,overlap,still,end} from './timing.ts'
 import {headline} from './captions.ts'
 import {fly,station} from './flight.ts'
 import {bridge,bridgePoint} from './bridge.ts'
-import {library,doorway} from './papers.ts'
+import {hearings,disclosure,session,proposal,notice} from './records.ts'
+import {discover,nucleus} from './glass.ts'
+import {library,doorway,bank} from './papers.ts'
 import {slow,rising,escape,needle,dome,loop,firstPane,firefly} from './carriage.ts'
 import {recording,hub} from './recording.ts'
 import {folio,leaf,margin} from './fermat.ts'
 
-const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording,slow,rising,escape,library,library,library]
+const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording,slow,rising,escape,library,library,library,discover,hearings,disclosure]
 
 export class September{
   private c:C
@@ -108,6 +110,9 @@ export class September{
       case 8:iris(needle(w,h,t),firstPane(w,h,t),.17);break
       case 9:iris(dome(w,h,t),loop(w,h,t),.1);break
       case 10:iris(firefly(w,h,t),doorway(w,h,t),.5);break
+      case 13:iris(bank(w,h),nucleus(w,h,t),.32);break
+      case 14:iris(nucleus(w,h,t),session(w,h,t),.097);break
+      case 15:iris(proposal(w,h,t),notice(w,h,t),.058);break
       default:wipe(c,layer,p,1,-.18)
     }
   }
