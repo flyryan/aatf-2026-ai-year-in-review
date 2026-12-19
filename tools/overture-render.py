@@ -28,6 +28,8 @@ from playwright.sync_api import sync_playwright
 
 args=argparse.ArgumentParser()
 args.add_argument("--portrait",action="store_true")
+args.add_argument("--window-study",action="store_true",help="Record only the separate window-light preview")
+args.add_argument("--navier",action="store_true",help="Record September's Navier–Stokes feature")
 args.add_argument("--january",action="store_true")
 args.add_argument("--february",action="store_true")
 args.add_argument("--august",action="store_true")
@@ -143,10 +145,24 @@ elif opts.august or opts.july or opts.june or opts.may or opts.april or opts.mar
 elif january and not opts.chapter:
     extra=["-force_key_frames","52,63,72,82"]
 directory=Path("working")/(edition.lower() if edition!="Opening" else "overture")
+if opts.window_study or opts.navier:
+    if edition != "Opening" or (opts.window_study and opts.navier):
+        args.error("Choose one standalone study.")
+    if opts.window_study:
+        base="AATF-2026-Opening-Lights"
+        offset,duration=21,17
+        extra=["-t","17","-af","afade=t=in:d=0.07,afade=t=out:st=16.68:d=0.32"]
+    else:
+        directory=Path("working/september")
+        base="AATF-2026-Navier-Stokes"
+        edition="Navier–Stokes"
+        duration=60
+        extra=["-t","60","-force_key_frames","4,7,10,13,16,20,23,26,29,32,35,38,42,46,48,53,57"]
+    stem=base+("-Portrait" if opts.portrait else "")
 temporary=directory/(stem+".mp4")
 start=monotonic()
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(channel="chrome")
+    browser=pw.chromium.launch(channel="chrome",args=["--mute-audio"])
     page=browser.new_page(viewport=dict(width=w,height=h),offline=True)
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))

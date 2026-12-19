@@ -52,6 +52,15 @@ function filaments(city:Block){
   return g
 }
 
+// Optional motion study. The published opening keeps its own renderer.
+export interface WindowStudy {
+  uniforms:Record<string,T.IUniform>
+  panes:string
+  trails:{geometry:T.InstancedBufferGeometry,vertex:string,fragment:string}
+  dispose():void
+}
+export type StudyFactory=(city:Block)=>WindowStudy
+
 class Film {
   private renderer:T.WebGLRenderer
   private scene=new T.Scene()
@@ -68,11 +77,12 @@ class Film {
     town:{value:null as T.Texture|null}
   }
 
-  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,skyline:HTMLImageElement,geometry:Block) {
+  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,skyline:HTMLImageElement,geometry:Block,private study?:WindowStudy) {
     this.renderer=new T.WebGLRenderer({canvas,context:gl,alpha:false,antialias:false})
     this.skyline=new T.Texture(skyline)
     this.skyline.needsUpdate=true
     this.u.town.value=this.skyline
+    if(study)Object.assign(this.u,study.uniforms)
     const add=(g:T.BufferGeometry,vertexShader:string,fragmentShader:string,order:number)=>{
       const light=order>1
       const m=new T.ShaderMaterial({uniforms:this.u,vertexShader,fragmentShader,depthWrite:order===1,depthTest:order!==0,
@@ -86,8 +96,10 @@ class Film {
     }
     add(new T.PlaneGeometry(2,2),skyVertex,skyFragment,0)
     this.city=add(buildings(geometry),buildingVertex,buildingFragment,1)
-    this.fibers=add(filaments(geometry),threadVertex,threadFragment,2)
-    add(windows(geometry),paneVertex,paneFragment,3)
+    const trails=study?.trails
+    this.fibers=trails?add(trails.geometry,trails.vertex,trails.fragment,2):
+      add(filaments(geometry),threadVertex,threadFragment,2)
+    add(windows(geometry),study?.panes??paneVertex,paneFragment,3)
   }
   resize(w:number,h:number){
     this.w=w;this.h=h
@@ -111,6 +123,7 @@ class Film {
       mesh.geometry.dispose()
       mesh.material.dispose()
     }
+    this.study?.dispose()
     this.skyline.dispose()
     this.renderer.dispose()
   }
@@ -120,9 +133,9 @@ export class Vortex {
   private geometry=district()
   private film?:Film
   private context?:CanvasRenderingContext2D
-  constructor(private canvas:HTMLCanvasElement,private skyline:HTMLImageElement){
+  constructor(private canvas:HTMLCanvasElement,private skyline:HTMLImageElement,trial?:StudyFactory){
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true})
-    if(gl)this.film=new Film(canvas,gl,skyline,this.geometry)
+    if(gl)this.film=new Film(canvas,gl,skyline,this.geometry,trial?.(this.geometry))
     else this.context=canvas.getContext('2d',{alpha:false})!
   }
   resize(w:number,h:number){

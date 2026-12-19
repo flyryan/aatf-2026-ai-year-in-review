@@ -33,7 +33,8 @@ vec3 orbit(float u,vec4 seed,out float radius,out float nearness) {
   vec2 uv=shift+q.xy*curl.zw*64./d;
   return vec3(uv.x*d/lens,uv.y*d/aspect/lens,d);
 }
-vec3 spectrum(float r,float v){
+`
+export const spectrum=`vec3 spectrum(float r,float v){
   float j=r+.032*(v-.5);
   vec3 brass=vec3(1.,.459,.139);
   vec3 lamp=vec3(1.,.728,.344);
@@ -41,7 +42,7 @@ vec3 spectrum(float r,float v){
   return mix(mix(fire,lamp,smoothstep(.035,.145,j)),brass,smoothstep(.146,.385,j));
 }
 `
-export const paneVertex=current+`
+export const paneFlight=`
 attribute vec4 home, flight, variety;
 attribute vec3 paths;
 varying vec2 box;
@@ -106,6 +107,7 @@ void main(){
   emission=vec4(lit*energy,heat,bank,spark);
   tint=vec4(swirl,.5+.5*cos(age*4.+flight.z*19.),(1.-first)*step(.952,variety.w),first);
 }`
+export const paneVertex=current+spectrum+paneFlight
 export const paneFragment=optics+`
 varying vec2 box;
 varying vec4 emission;
@@ -144,7 +146,7 @@ void main(){
 }`
 
 // Thin, tapered shutter trails give the direction of the lit panes.
-export const threadVertex=current+`
+export const threadVertex=current+spectrum+`
 attribute vec4 seed;
 attribute vec4 brush;
 varying vec4 shade;
