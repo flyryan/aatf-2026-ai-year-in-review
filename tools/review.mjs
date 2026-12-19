@@ -2,7 +2,7 @@
 // separately once the cut has been approved for the site.
 import {execFileSync} from 'node:child_process'
 const cuts=['august','september']
-const published='august'
+const published='september'
 const arg=process.argv[2]
 const check=arg==='--check-preview'
 const cut=check?'--'+cuts.at(-1):arg??'--'+published
