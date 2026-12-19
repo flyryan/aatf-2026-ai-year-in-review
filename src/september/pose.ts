@@ -55,7 +55,7 @@ export function stance(orbit:number,other:{x:number,y:number}){
     far:joint(-180,440,410),farElbow:joint(-192,361,451),
     head:joint(-97,359,249),bow:joint(-113,421,355),
     hips:joint(-95,405,529),
-    foot:joint(-40,337,743),heel:joint(-158,461,727),
+    foot:joint(-40,337,743),heel:joint(-188,461,727),
     root:joint(-128,462,605)}
 }
 

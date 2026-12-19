@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import sharp from 'sharp'
-import {portraitSheet} from '../src/september/pose.ts'
+import {ascent,surfaceTime,settled} from '../src/september/ascent.ts'
+import {coatSheet,portraitSheet,rig} from '../src/september/pose.ts'
 
 async function sheet(name,{cols,rows,tile}){
   const {data,info}=await sharp('public/september/'+name+'.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true})
@@ -40,4 +41,18 @@ test('the muzzle sweeps continuously from front to profile across all head angle
     previous={area,x}
   }
   assert.ok(previous.x/tile<.32)
+})
+
+test('both feet meet their shadows and stay separated before they cross in profile',async()=>{
+  const {cols,rows,tile,span}=coatSheet
+  const {offset,data:raw}=await sheet('coat',coatSheet)
+  for(let frame=Math.ceil(surfaceTime*60);frame/60<settled;frame++){
+    const t=frame/60
+    const {foot,heel,yaw,center}=rig(ascent(1920,1080,t))
+    const i=Math.round(yaw*(cols*rows-1))
+    const coord=v=>Math.floor((.5+v/span)*tile)
+    const alpha=(x,y)=>raw[offset(i,coord(x-center),coord(y-53))+3]
+    for(const {x,y} of [foot,heel])assert.ok(alpha(x,y-20)>200,'foot missing at '+t)
+    if(t<=31.55)assert.ok(alpha((foot.x+heel.x)/2,(foot.y+heel.y)/2-16)<120,'legs merge before the turn at '+t)
+  }
 })
