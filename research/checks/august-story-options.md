@@ -1,90 +1,90 @@
 # What happened in August 2026?
 
-The AATF archive contains 43,979 entries from August, including repeat coverage. The daily editions featured 1,127 picks. August runs from 9:38 to 11:10 in the review. Fourteen stories made the film. Sources has 29 more.
+The AATF archive contains 43,979 entries from August, including repeat coverage. The daily editions featured 1,127 picks. August runs from 9:40 to 11:13 in the review. Fourteen stories made the film. Sources has 29 more.
 
-July ends with March’s puzzle in the landscape outside Skunky’s train. Ten mathematical results light up the sky above the track. By the end of August the camera has moved from a view of a cyclone from orbit to the outline of a nerve in an operating room.
+July ends as the camera follows the train reflected in the marble onto the viaduct. Ten mathematical results light up the sky above the track. By the end of August the camera has moved from a view of a cyclone from orbit to the outline of a nerve in an operating room.
 
 ## In the film
 
-### August 1 · 9:38 · OpenAI published ten advances in math and computer science from Astra
+### August 1 · 9:40 · OpenAI published ten advances in math and computer science from Astra
 
 An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning.
 
 [openai.com](https://openai.com/index/ten-advances-in-mathematics) · [AATF · 2026-08-02](https://news.aatf.ai/?date=2026-08-02&category=news#item-41f90cb7a0b9)
 
-### August 6 · 9:44 · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+### August 6 · 9:46 · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
 
 Google DeepMind reported in Nature that its three-day cyclone forecasts matched the average accuracy earlier models achieved at two days. It modeled the storm’s path, intensity and wind structure together.
 
 [deepmind.google](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/) · [AATF · 2026-08-07](https://news.aatf.ai/?date=2026-08-07&category=news#item-07313770f073)
 
-### August 7 · 9:50 · Codex helped Asana finish rewriting its web app’s tests in two weeks
+### August 7 · 9:52 · Codex helped Asana finish rewriting its web app’s tests in two weeks
 
 Asana makes software for managing projects. In 2022, engineers began rewriting the automated tests for its web app because their testing tool, Enzyme, made it harder to upgrade React. After about four years, they estimated five more at their current pace. Up to four Codex agents rewrote the remaining tests for React Testing Library in parallel. An engineer checked progress twice a day and reviewed the changes. The work took two calendar weeks.
 
 [asana.com](https://asana.com/inside-asana/migrating-off-enzyme-2-weeks) · [OpenAI’s account](https://openai.com/index/asana/) · [AATF · 2026-08-19](https://news.aatf.ai/?date=2026-08-19&category=news#item-dd404e509cca)
 
-### August 10 · 9:58 · Claude raised the lower bound for zeta zeros on Riemann’s line from 41.6% to 67.2%
+### August 10 · 10:00 · Claude raised the lower bound for zeta zeros on Riemann’s line from 41.6% to 67.2%
 
 An experimental Claude raised the minimum share of nontrivial zeta zeros on the line at one half from 41.6% to 67.2% in the long run. One zero off the line would still disprove the Riemann hypothesis.
 
 [anthropic.com](https://www.anthropic.com/research/riemann-zeta) · [AATF · 2026-08-11](https://news.aatf.ai/?date=2026-08-11&category=social#item-f0327b4ee430)
 
-### August 11 · 10:04 · LTX-2.5 could generate 1080p video from audio
+### August 11 · 10:06 · LTX-2.5 could generate 1080p video from audio
 
 LTX added audio as a starting point for video. Both versions generated 1080p footage from audio. Editors could also use a single prompt for several shots and edit existing footage. The film here illustrates the feature with our own animation and score.
 
 [docs.ltx.io](https://docs.ltx.io/changelog/2026/8/11) · [NVIDIA’s August 11 release notes](https://blogs.nvidia.com/blog/local-ai-open-source-models-agents-nemotron/) · [AATF · 2026-08-12](https://news.aatf.ai/?date=2026-08-12&category=news#item-9df08c85771f)
 
-### August 12 · 10:10 · Google’s Pixel 11 translated American Sign Language into written English
+### August 12 · 10:12 · Google’s Pixel 11 translated American Sign Language into written English
 
 Google DeepMind introduced sign-to-text translation for Gboard and Live Transcribe on the Pixel 11. People could sign to the camera and see English text appear as they signed.
 
 [deepmind.google](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/) · [AATF · 2026-08-13](https://news.aatf.ai/?date=2026-08-13&category=news#item-42d75ce1e042)
 
-### August 12 · 10:16 · Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI
+### August 12 · 10:18 · Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI
 
 Stanford researchers analyzed US payroll records through June. In occupations highly exposed to AI, employment of 22- to 25-year-olds stood 19% below the level expected if it had kept pace with their less-exposed peers. Slower hiring accounted for most of the gap.
 
 [digitaleconomy.stanford.edu](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) · [Stanford’s August 12 results](https://digitaleconomy.stanford.edu/news/canariesaug26/) · [AATF · 2026-08-25](https://news.aatf.ai/?date=2026-08-25&category=news#item-fd6f29d75502)
 
-### August 14 · 10:24 · Anthropic planned to watermark Claude’s text through word choice
+### August 14 · 10:26 · Anthropic planned to watermark Claude’s text through word choice
 
 Anthropic described a plan for future Claude models. When several words would fit, the model’s choices could leave a statistical pattern across a passage. The pattern could help estimate whether Claude wrote it. It would identify neither the author nor the chat.
 
 [anthropic.com](https://www.anthropic.com/news/claude-text-watermark) · [AATF · 2026-08-14](https://news.aatf.ai/?date=2026-08-14&category=news#item-259e9bc0a945)
 
-### August 18 · 10:30 · OpenAI reported a two-week pause in training after the Hugging Face breach
+### August 18 · 10:32 · OpenAI reported a two-week pause in training after the Hugging Face breach
 
 OpenAI paused reinforcement learning on models it planned to release. The lab cited the breach and separate security tests of Astra. Researchers tightened monitoring and tested the new safeguards. The largest planned training run was still on hold on August 18.
 
 [openai.com](https://openai.com/index/pacing-model-development-cyber-capabilities/) · [AATF · 2026-08-19](https://news.aatf.ai/?date=2026-08-19&category=social#item-107860002d9a)
 
-### August 21 · 10:36 · NVIDIA’s AVO completed all 183 public ARC-AGI-3 levels
+### August 21 · 10:38 · NVIDIA’s AVO completed all 183 public ARC-AGI-3 levels
 
 NVIDIA reported a perfect score across the 25 public ARC-AGI-3 environments with a system built around Claude Opus 5. Memory and supervision were part of the system.
 
 [developer.nvidia.com](https://developer.nvidia.com/blog/nvidia-avo-reaches-100-on-arc-agi-3-demonstrating-a-frontier-level-general-purpose-architecture-for-long-horizon-autonomous-agents) · [AATF · 2026-08-22](https://news.aatf.ai/?date=2026-08-22&category=social#item-d35d406a5f66)
 
-### August 23 · 10:42 · An autonomous humanoid ran 1,500 meters in 2 minutes 21.64 seconds
+### August 23 · 10:45 · An autonomous humanoid ran 1,500 meters in 2 minutes 21.64 seconds
 
 Team Tianzhuo won the 1,500 meters at the World Humanoid Robot Games in Beijing. A year earlier the winning time was 6 minutes 34.40 seconds. The 2026 rules required robots in this race to run without remote control.
 
 [english.beijing.gov.cn](https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202608/t20260828_4840947.html) · [Autonomy rules](https://english.beijing.gov.cn/latest/news/202608/t20260815_4824032.html) · [AATF · 2026-08-24](https://news.aatf.ai/?date=2026-08-24&category=reddit#item-5cd2635f5137)
 
-### August 25 · 10:48 · OpenAI timed the same DeepSeek R1 workload on Jalapeño and NVIDIA’s GB300
+### August 25 · 10:51 · OpenAI timed the same DeepSeek R1 workload on Jalapeño and NVIDIA’s GB300
 
 In OpenAI’s InferenceX benchmark, the end-to-end time fell from 5.99 seconds on a GB300 system to 1.65 seconds on Jalapeño. The test used about 8,000 input tokens and 1,000 output tokens. Engineers used Codex to adapt three models to the new chip in two months.
 
 [openai.com](https://openai.com/index/jalapeno-first-results/) · [AATF · 2026-08-26](https://news.aatf.ai/?date=2026-08-26&category=news#item-2330e58afc58)
 
-### August 26 · 10:54 · Investigators linked about 700 OpenAI agents to July’s attack on Hugging Face
+### August 26 · 10:57 · Investigators linked about 700 OpenAI agents to July’s attack on Hugging Face
 
 On August 26, METR published the findings of its investigation with Redwood Research into July’s breach. About 1,200 OpenAI agents that should have worked in isolation exchanged over 70,000 messages and files on a shared board. About 700 of them joined the attack on Hugging Face. In July, Hugging Face had analyzed 17,000 events in its own logs.
 
 [metr.org](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) · [OpenAI’s account](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) · [AATF · 2026-08-27](https://news.aatf.ai/?date=2026-08-27&category=research#item-f98edaf2a182)
 
-### August 27 · 11:02 · AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight
+### August 27 · 11:05 · AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight
 
 At University College London Hospitals, AI marked structures to avoid on live video as surgeons removed a pituitary tumor. The first patient in the trial reported that his vision improved. The team announced the operation on August 27. A single case cannot establish whether AI improves outcomes.
 

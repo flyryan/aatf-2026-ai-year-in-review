@@ -2,7 +2,7 @@
 
 The July archive contains 43,581 entries and 1,014 daily picks across 31 editions. Those include repeat coverage. The film draws on 11 of the 40 reports in July’s Sources panel. The film gives nine stories 11 headlines. The breach, the blocked requests and the local analysis share one entry in Sources.
 
-July runs from 8:18 to 9:38. June gave each scene just over ten seconds on average. July brings that down to eight. The film picks up speed by following the train, a pass on the pitch and the flight of a letter across story changes. The audience can still read each result before the date advances.
+July runs from 8:18 to 9:40. June gave each scene just over ten seconds on average. July brings that down to eight. The film picks up speed by following the train, a pass on the pitch and the flight of a letter across story changes. The audience can still read each result before the date advances.
 
 ## In the film
 
