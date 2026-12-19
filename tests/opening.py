@@ -2,6 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 import os
+from film_browser import silence
 
 root=Path(__file__).resolve().parents[1]
 base=(root/'AATF-2026-Opening.html').as_uri()
@@ -68,6 +69,7 @@ def check_reveal(p):
 def exercise(b,fallback):
     context=b.new_context(offline=True,has_touch=True,viewport={'width':1366,'height':768},reduced_motion='reduce' if fallback else 'no-preference')
     p=context.new_page();p.set_default_timeout(6500)
+    silence(p)
     errors=[];violations=[]
     p.on('pageerror',lambda err: errors.append(str(err)))
     p.on('request',lambda req:errors.append(req.url[:100]) if req.url.startswith('http') else None)

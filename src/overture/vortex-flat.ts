@@ -1,12 +1,14 @@
+import {openingPose,projector,segments,type FlowMap} from '../september/flow-map.ts'
+import {rand} from '../stage/math.ts'
 import { camera, clamp, framing, lights, progress, smooth, type Block } from './vortex-city.ts'
 
-const {abs,cos,exp,max,min,sin}=Math
+const {abs,max,min}=Math
 const order=new WeakMap<Block,number[]>()
 const honey=['#6c4627','#a66c33','#df9a4c','#f9c46e','#ffdfa3']
 
 // Canvas path for devices with no WebGL. Same addresses, lens, screen
 // composition and flight times. Use narrow strokes for the streamlines.
-export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElement,t:number){
+export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElement,t:number,map:FlowMap){
   const {width:w,height:h}=c.canvas, aspect=w/h
   const cam=camera(t,aspect), frame=framing(t,aspect)
   const sx=frame.sx*w,sy=frame.sy*h
@@ -119,37 +121,33 @@ export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElem
   glow.addColorStop(0,'#ef852340');glow.addColorStop(1,'#db761300')
   c.fillStyle=glow
   c.fillRect(0,0,w,h)
-  const rise=smooth(26.08,30.71,t), pinch=smooth(31.35,35.93,t)
-  const elev=.624-.318*rise+.155*pinch,st=sin(elev),ct=cos(elev),age=max(0,t-26)
-  const angle=.339*age+.039*age*age
-  let r=0,side=0
-  function orbit(u:number,a:number,b:number,d:number,e:number){
-    const k=1.21+.999*b+.25*pinch,phi=6.283185*a
-    const z=(.308+.185*abs(e*2-1))*(.238+.654*rise+.125*pinch)
-    const theta=phi+.181*sin(3*phi)+angle+u*(2.66+1.54*b)+u*u*(8.72+2.67*d+.34*age)
-    r=(.339+.19*d)*(1-.117*pinch)*exp(-k*u)
-    const height=Math.sign(e-.5)*z*exp(2*k*(min(1,u)-1))
-    const q=-r*cos(theta),depth=q*ct-height*st
-    const lens=64/(64+31*depth)
-    side=clamp(.5-depth*1.16)
-    x=w*frame.x+sx*r*sin(theta)*lens
-    y=h*frame.y-sy*(height*ct+q*st)*lens
+  const pose=openingPose(t),at=projector(map,pose)
+  let side=0,r=0
+  function orbit(u:number,row:number,offset=0){
+    const q=at(row,u,offset)
+    side=q.depth;r=q.r
+    x=w*frame.x+sx*q.x
+    y=h*frame.y-sy*q.y
   }
   const hue=()=> r>.236?'#ffad4b':r>.113?'#ffcd68':'#ffe7bc'
-  if(t>27.17){
-    for(let i=0;i<82;i++){
-      const a=i*.61803398875%1,b=variety[i*4+1],d=variety[i*4+2],e=(variety[i*4+3]*.95+(i%2))*.5
-      const maxU=clamp((t-26.89-b*.67-e*.61)/2.32)
-      const begin=(i%3)*.164,stop=min(maxU,begin+.37+.34*d,1)
-      for(let u=begin;u<stop;u+=.04){
+  if(t>26.94){
+    c.lineJoin='round';c.lineCap='round'
+    for(let i=0;i<map.count;i++){
+      const row=map.labels[i],seed=rand(2234+17*i)
+      const start=pose.reveal-.35*seed-.085*row.family
+      for(let k=0;k<segments;k+=12){
+        const show=smooth(0,.39,start-.72*(k+6)/segments)
+        if(!show)break
         c.beginPath()
-        for(let j=0;j<=6;j++) {
-          orbit(min(stop,u+.04*j/6),a,b,d,e)
+        for(let j=0;j<=12;j+=2){
+          orbit((k+j)/segments,i)
           if(j)c.lineTo(x,y);else c.moveTo(x,y)
         }
-        c.globalAlpha=.061+.214*side
-        c.strokeStyle=hue()
-        c.lineWidth=max(.38,sx*.005*(.21+.83*b)*sin(Math.PI*(u-begin)/(stop-begin)))
+        const addr=i*(segments+1)+k+6
+        const stroke=sx*.19*map.pen[addr]*show
+        c.globalAlpha=(.26+.55*side)*Math.min(1,stroke)
+        c.strokeStyle=row.hue>.8?'#ffebc1':row.family===2?'#cd6723':hue()
+        c.lineWidth=max(.64,stroke)
         c.stroke()
       }
     }
@@ -159,21 +157,23 @@ export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElem
     const life=t-flight[i+1]
     if(life<=0)continue
     const u=progress(city.paths,i/4,life)
-    if(u>=1.06)continue
+    if(u>=1)continue
     project(home[i],home[i+1],home[i+2])
     const x0=x,y0=y
     const p=smooth(.05,1.69,life*(.94+.16*flight[i+2]))
-    orbit(u,flight[i+3],variety[i+1],variety[i+2],flight[i+2])
+    const row=Math.floor(flight[i+3]*map.count)
+    const offset=(variety[i+2]-.5)*(.35+.62*variety[i+1])
+    orbit(u,row,offset)
     const endX=x,endY=y
     x=x0+(x-x0)*p;y=y0+(y-y0)*p-p*(1-p)*h*.18
     if(x<0||x>w||y<0||y>h)continue
     const size=max(.85,(.54+variety[i]**11*6)*sx*.0031)
     const dim=smooth(1.2,2.8,life)
-    c.globalAlpha=(.86-.39*dim)*(.41+side*.68)*(1-smooth(.94,1.06,u))
+    c.globalAlpha=(.81-.47*dim)*(.35+side*.61)*(1-smooth(.91,1,u))
     c.fillStyle=dim<.3?'#ffbe66':hue()
     if(size>2&&p>.25){
       const X=x,Y=y
-      orbit(u+.003,flight[i+3],variety[i+1],variety[i+2],flight[i+2])
+      orbit(u+.003,row,offset)
       const mag=Math.hypot(x-endX,y-endY)
       if(mag>.0001){
         const a=(x-endX)/mag,b=(y-endY)/mag

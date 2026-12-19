@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {h,A,D,XR,qAt,velocity,core,trace,streamlines,scale} from '../src/september/streamlines.ts'
 
+import {segments,makeFlow,projector,openingPose,diameter} from '../src/september/flow-map.ts'
+
 const near=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<=tol*(1+Math.abs(b)),a+' != '+b)
 test('A.7 profile is sampled before collapse, off axis and inside the reference region',()=>{
   assert.throws(()=>core(0))
@@ -63,6 +65,28 @@ test('time and azimuth quadrature converge and match a velocity tangent',()=>{
       const v=velocity(r,z)
       const d=k=>(full[i+1][k]-full[i-1][k])/(full[i+1].time-full[i-1].time)
       near(d('r'),v.ur,5e-6);near(d('theta')*r,v.ut,5e-6);near(d('z'),v.uz,5e-6)
+    }
+  }
+})
+
+test('screen lookup preserves the integrated path and the same camera after a seek',()=>{
+  const map=makeFlow(),rows=streamlines()
+  const straight=projector(map,{...openingPose(34),perspective:0,tau:1,tilt:0,azimuth:0})
+  for(const [i,curve] of rows.entries()){
+    for(const s of [0,.5,1]){
+      const [x,y,z]=curve.points[s*(curve.points.length-1)]
+      const sample=straight(i,s)
+      near(sample.x*diameter,x,2e-6)
+      near(sample.y*diameter,z,2e-6)
+      near(sample.z*diameter,y,2e-6)
+      near(map.clocks[(segments+1)*i+segments*s],curve.time[s*(curve.time.length-1)],1e-6)
+    }
+  }
+  for(const t of [27,28.5,33,35.42,36,39.25,28.5]){
+    const at=projector(map,openingPose(t))
+    for(let i=0;i<map.count;i++)for(let j=0;j<segments;j+=7){
+      const {x,y,depth}=at(i,j/segments)
+      assert.ok(Math.abs(x)<.5&&Math.abs(y)<.6&&depth>=0&&depth<=1)
     }
   }
 })
