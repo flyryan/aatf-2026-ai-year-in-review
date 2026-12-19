@@ -17,10 +17,25 @@ score = s.ROOT / 'art/august'
 cues = json.loads((score / 'cues.json').read_text())
 beat = 60 / cues['tempo']
 bars, tune = orch.read_sheet(score / 'August.abc', cues['tempo'], cues['bars'])
-assert len(bars) * 4 * beat == 80
+assert abs(len(bars) * 4 * beat - 92) < beat / 2
 play = partial(orch.voice, beat=beat)
-positions = [-2, 0, 7, 14, 21, 25, 29, 31, 37, 43, 46, 51, 55, 61, 63, 65, 70, 72, 75, 78, 80]
-arc = [.21, .48, .65, .76, .88, .58, .44, .14, .2, .11, .42, .81, 1, .95, .8, .15, .08, .17, .52, .94, .85]
+positions = [-2,0,4,7,11,18,24,28,32,35,37,39,43,46,49,51,53,55,57,58,63,67,73,75,77,82,84,87,90,92]
+arc = [.21,.41,.58,.66,.69,.77,.9,.94,.83,.6,.44,.19,.13,.27,.36,.28,.12,.14,.21,.42,.81,1,.95,.8,.15,.08,.17,.52,.94,.85]
+
+# Coordinate the orchestral entrances with each returning phrase. New
+# material for the viaduct and editor builds on the first two desks.
+def section(bar):
+    if bar < 4:
+        return -4 + bar
+    if bar < 7:
+        return bar - 4
+    if bar < 22:
+        return min(bar - 3,16)
+    if bar < 26:
+        return bar - 5
+    if bar < 30:
+        return 21 + (bar - 26) // 2
+    return bar - 7
 
 
 def pressure(t):
@@ -34,7 +49,7 @@ def melody():
     play('harp', -1, 64, -33.3, 1.15)
     play('flute', -1.6, 69, -34, 1.55, attack=.2, shape=5)
     for t, n, d in tune:
-        bar = int(t // 4)
+        bar = section(int(t // 4))
         p = pressure(t)
         db = -25.9 + 3.1 * p + (1.3 if t % 4 == 0 else 0)
         if 17 <= bar <= 25 or 37 <= bar <= 40:
@@ -48,7 +63,7 @@ def melody():
         if d >= .9:
             play('flute', t, n + (12 if n < 71 else 0), db - (6.1 if bar < 14 else 9.2),
                  .93 * d, tail=.3, attack=.05, room=.65, shape=1.35)
-        if 4 <= bar <= 16 or bar >= 27:
+        if -3 <= bar < 0 or 4 <= bar <= 16 or bar >= 27:
             play('violins-soft' if bar < 14 else 'violins', t - .014, n if n < 81 else n-12,
                  db - 5.35, .96 * d, tail=.24, room=.66, shape=2)
         if d >= 1.25 and bar >= 9:
@@ -63,8 +78,9 @@ def melody():
 def motion():
     # The four desks swap off-beats. During the race the second violins
     # answer between the eighths. The stride is exactly one eighth.
-    for j, chord in enumerate(bars):
-        start = j * 4
+    for physical, chord in enumerate(bars):
+        j = section(physical)
+        start = physical * 4
         bass, low, fifth, root, b, c, top = orch.names[chord]
         if j == 45:
             break
@@ -95,8 +111,9 @@ def motion():
 
 
 def strings():
-    for j, chord in enumerate(bars):
-        t = j * 4
+    for physical, chord in enumerate(bars):
+        j = section(physical)
+        t = physical * 4
         bass, low, fifth, root, b, c, top = orch.names[chord]
         p = pressure(t)
         g = -36 + 6.0 * p
@@ -121,8 +138,9 @@ def strings():
 
 
 def pulse():
-    for j, chord in enumerate(bars):
-        start = 4*j
+    for physical, chord in enumerate(bars):
+        j = section(physical)
+        start = 4*physical
         bass, _, fifth, *_ = orch.names[chord]
         p = pressure(start)
         if p < .28 or j in (17, 37):
@@ -145,7 +163,7 @@ def pulse():
 
 
 def music():
-    mix = s.a.perform(-2, 80, [(823, melody),(827, motion),(829, strings),(831, pulse)],
+    mix = s.a.perform(-2, 92, [(823, melody),(827, motion),(829, strings),(831, pulse)],
                       positions, np.interp(arc, [0,1], [.79,1.19]))
     mid = mix.mean(axis=1)
     side = mix[:,0] - mid

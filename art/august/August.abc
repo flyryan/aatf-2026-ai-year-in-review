@@ -1,21 +1,28 @@
 X:1
-T:AATF 2026 - August / An extra day
+T:AATF 2026 - August / The viaduct
 M:4/4
 L:1/8
 Q:1/4=138
 K:D
+% Ten results. Five rising answers across two desks.
+"Dadd9"D2F2A2d2|"Gmaj7"D2GAB3A|"Em9"F2E2G2BA|"Asus4"A3ED2E2|
 % The window. The flute answers the last D in July.
-"Dadd9"D3EF3A-|"Gmaj7/D"A2d4BA|"D/F#"F2A2d3e|"Gmaj7"f4ed2B|
+"Dadd9"D3EF3A-|"Gmaj7/D"A2d4BA|"D/F#"F2A2d3e|
 % Four folders. Carry the three-against-two figure into the calendar.
 "Em9"B2A2G3F|"Asus4"E3FG2A2|"D"F3Ad3A|"Gmaj7"B2d2B3A|
 "D/F#"A2F2D2E2|
 % A note climbs above the sustained string line.
-"Bm7"F3AB3d|"Gmaj7"d3ef2g2|"D/F#"a4f3e|"Em9"e2d2B2A2|"A"c3BA3z|
+"Bm7"F3AB3d|"Gmaj7"d3ef2g2|"D/F#"a4f3e|
+% Counterpoint on two film reels, then the sentence.
+"Em9"e2d2B2A2|"Gmaj7"GA2B2d2B|"A"c3BA3z|
 % A sentence in the window.
-"Dadd9"d3ef3a-|"Gmaj7"a2b3a2g|"D/F#"f4e2d2|
+"Dadd9"d3ef3a-|"Gmaj7"a2b3a2g|"D/F#"f4e2d2|"A"e2f2a4|
 % Thin out to the piano and low strings. The bar line never moves.
 "Bm7"B3AF4|"Gmaj7"G4z2D2|"D/F#"F3ED4|"Em9"E4z2B,2|
-"Bm"B,6D2|"Gmaj7"D3B,G,4|"Em7"B,2E4z2|"Asus4"E3GF3E|"A"E4C2z2|
+% The clue is in the words. Use the same motif in one new voicing.
+"Dadd9"D2E2F2A2|"Gmaj7"A2B2d2B2|"D/F#"A3FG2A2|"Em9"B2E4D2|
+% The training pause.
+"Bm"B,6D2|"Em7"B,2E4z2|"A"E4C2z2|
 % A signal in the dark. First two desks, then the whole section.
 "Dadd9"z2D2E2F2|"Dadd9"A2d3AB2|"Gmaj7"B2d2g3f|"A"e3AABc2|
 % The track and the two clocks.
