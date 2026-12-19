@@ -34,9 +34,10 @@ if segue:
 def time_of(t):
     if not segue or t < 200:
         return puzzle(t)
-    # Share the fraction of a beat between the last twelve attacks.
-    # Accelerate from 138 toward 144, reaching the river at 93 exactly.
-    return puzzle(200) + (t - 200) * (93 - puzzle(200)) / 12
+    # The August recorder trims one second of preroll from the two
+    # seconds printed by the sample player. Land the last two beats
+    # exactly on September's clock. Never resample the performance.
+    return puzzle(200) + (t - 200) * (94 - 2*60/144 - puzzle(200)) / 12
 
 
 play = partial(orch.voice, beat=beat, clock=time_of)
@@ -233,7 +234,7 @@ def strings():
         bass, low, fifth, root, b, c, top = orch.names[chord]
         p = pressure(t)
         g = -34.4 + p * 5.9
-        width = 4.04 if j < 52 else 3.71
+        width = 4.04 if j < 52 or segue else 3.71
         rise = (pressure(t + 4) - p) * 9 + 1.2
         if j:
             play(

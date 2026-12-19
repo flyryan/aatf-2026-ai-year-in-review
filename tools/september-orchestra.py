@@ -39,6 +39,16 @@ def melody():
     # voice in the tune sings across the edit while the new group enters.
     # August now plays all the way to the downbeat. Carry the open
     # fifth over from the other side, with the C-sharp on the last quaver.
+    for i, n in enumerate([69, 71, 76, 73]):
+        t = -2 + i * .5
+        play("piano", t, n, -24.68 - (i % 2)*.87, .79, room=.67)
+        play("harp", t+.017, n, -26.13, .96, room=.76)
+        play("short-violas", t, n-12, -28.3, .38, .1, room=.49)
+        play("short-cellos", t-.01, (45, 52, 57, 52)[i], -27.8, .4, .09, room=.49)
+        play("short-violins", t+.24, (76, 73, 69, 76)[i], -31.3, .27, .091)
+    play("horn", -2.11, 57, -30.92, 2.48, attack=.2, shape=2.31)
+    play("violas", -2.06, 61, -28.91, 2.01, attack=.16, shape=1.86)
+    pl.kettles(-2*beat, 45, -29.04, True)
     for j in [0, 58]:
         play("violins-soft", j*4 - 2.84, 76 if j == 0 else 74, -27.1, 4.7, attack=.35, shape=2.5, room=.76)
         play("cellos-soft", j*4 - 2.49, 57, -29.1, 4.1, attack=.31, shape=3.2)

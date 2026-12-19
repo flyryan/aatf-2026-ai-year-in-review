@@ -20,6 +20,7 @@ first,last=band.first,band.last
 beat,point,sample=band.beat,band.point,fx.sample
 save,decode=nav.orch.parts.save,s.j.decoded
 out,stem=nav.out,nav.stem
+through=SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("through-score.py"))))
 
 
 def london(f):
@@ -231,10 +232,18 @@ def assemble(x):
     blend=fx.ease(np.minimum(np.arange(right-left),np.arange(right-left)[::-1])/(sr*.365))
     full[left:right]+=(april[left:right]-previous[left:right])*blend[:,None]
     p=(start-2)*sr
+    through.join(full, sr)
     full[p:]+=x
-    assert np.array_equal(full[:left],previous[:left])
-    assert np.array_equal(full[right:p],previous[right:p])
+    windows = [(left,right)]+[((t-4)*sr,(t+6)*sr) for t in through.phrases]
+    a = 0
+    for b, after in sorted(windows + [(665*sr, p)]):
+        assert np.array_equal(full[a:b],previous[a:b])
+        a = after
+    for t in through.phrases:
+        idx = slice((t-4)*sr,(t+6)*sr)
+        full[idx]=nav.july.limited(full[idx],0)
     full[p:p+sr*3]=nav.july.limited(full[p:p+sr*3],0)
+    del previous, april
     public=s.ROOT/"public/september"
     with TemporaryDirectory(dir=out) as folder:
         wav,aac=Path(folder)/"review.wav",Path(folder)/"review.m4a"
@@ -243,7 +252,10 @@ def assemble(x):
         subprocess.run(["ffmpeg","-v","error","-i",str(wav),"-c:a","aac","-profile:a","aac_low",
                         "-b:a","192k","-movflags","+faststart",str(aac)],check=True)
         for file in [wav,aac]:
-            assert len(decode(file))==(start+duration)*sr
+            with subprocess.Popen(["ffmpeg","-v","error","-i",str(file),"-f","s16le","-"],
+                                  stdout=subprocess.PIPE) as reader:
+                size=sum(len(block) for block in iter(lambda:reader.stdout.read(2**18),b""))
+                assert reader.wait()==0 and size==(start+duration)*sr*4
             for seek in [0,start]:
                 lu,span,peak=s.o.meter(["-ss",str(seek),"-i",str(file)])
                 print(file.name,seek,lu,"LUFS",span,"LRA",peak,"dBTP",flush=True)
@@ -257,7 +269,9 @@ if __name__ == "__main__":
     args.add_argument("--cache-music",action="store_true")
     cache=stem/"overture.npy"
     stem.mkdir(exist_ok=True,parents=True)
-    if args.parse_args().cache_music:
+    args=args.parse_args()
+    through.write(args.cache_music)
+    if args.cache_music:
         music=np.load(cache)
     else:
         music=band.perform()

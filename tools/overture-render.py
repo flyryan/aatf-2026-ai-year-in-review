@@ -32,6 +32,7 @@ from playwright.sync_api import sync_playwright
 args=argparse.ArgumentParser()
 args.add_argument("--september",action="store_true")
 args.add_argument("--handoff",action="store_true")
+args.add_argument("--boundaries",action="store_true",help="Audition 12 seconds around each chapter mark")
 args.add_argument("--portrait",action="store_true")
 args.add_argument("--window-study",action="store_true",help="Record only the separate window-light preview")
 args.add_argument("--navier",action="store_true",help="Record September's Navier–Stokes feature")
@@ -70,6 +71,8 @@ if opts.rally and (not opts.april or opts.chapter):
     args.error("Use --april --rally for the flight through the publication date.")
 if opts.ace and (not opts.april or opts.chapter or opts.rally or opts.glasswing):
     args.error("Use --april --ace for the table tennis scene alone.")
+if opts.boundaries and (not opts.september or opts.chapter or opts.handoff):
+    args.error('Use --september --boundaries by itself.')
 if opts.handoff and (not opts.september or opts.chapter):
     args.error('Use --september --handoff for the London flight.')
 if opts.september and any((opts.august,opts.july,opts.june,opts.may,opts.april,opts.march,opts.february,opts.january,opts.flight)):
@@ -157,6 +160,17 @@ elif opts.flight:
     offset,duration,fps=60,17,60
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
+elif opts.boundaries:
+    stem=base+"-Transitions"+("-Portrait" if opts.portrait else "")
+    w,h=(720,1280) if opts.portrait else (1280,720)
+    cuts=[52,92,131,169,238,374,498,580,673]
+    offset,duration=0,len(cuts)*12
+    # Each extract has an uninterrupted six seconds either side. Fade the
+    # outside edges only, and never change the levels at the actual cuts.
+    slices=[f"[1:a]atrim={at-6}:{at+6},asetpts=PTS-STARTPTS,afade=in:d=0.13,afade=out:st=11.68:d=0.32[m{i}]"
+            for i,at in enumerate(cuts)]
+    combine="".join(f"[m{i}]" for i in range(len(cuts)))+f"concat=n={len(cuts)}:v=0:a=1[a]"
+    extra=["-filter_complex",";".join(slices+[combine]),"-map","0:v:0","-map","[a]","-t",str(duration)]
 elif opts.handoff:
     stem=base+"-Handoff"+("-Portrait" if opts.portrait else "")
     offset,duration=664,47
@@ -215,10 +229,14 @@ with sync_playwright() as pw:
         "-acodec","aac","-b:a","192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]
     with Popen(cmd,stdin=PIPE) as proc:
         for i in range(fps*duration):
+            time=offset+i/fps
+            if opts.boundaries:
+                part,frame=divmod(i,12*fps)
+                time=cuts[part]-6+frame/fps
             data=page.evaluate("""([t,w,h])=>{
                 window.capture(t,w,h)
                 return document.getElementById("screen").toDataURL("image/jpeg",.965).split(",")[1]
-            }""",[offset+i/fps,w,h])
+            }""",[time,w,h])
             proc.stdin.write(b64decode(data))
             if i%(fps*5)==0:print(i//fps,'s',round(monotonic()-start,1),'s elapsed',flush=True)
             assert not errors,errors[:1]
