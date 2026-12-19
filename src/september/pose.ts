@@ -29,6 +29,12 @@ export function view(angle:number){
 // The same angular tables are used by the offline sculpt and the browser.
 // Their origin is the near paw resting on the rail.
 export const portraitSheet={cols:12,rows:9,tile:264,span:460}
+// Socket from the held drawing. The browser uses this same outline for
+// the eye tracking and blinks, in the atlas artist’s 360-unit square.
+export const profileEye={
+  x:101,y:203,width:32,height:56,irisX:-12,irisY:10.5,
+  path:'M-19 31C-35 15 -26 -27 -6 -31C14 -36 36 -17 22 21Q5 23 -19 31Z'
+}
 export const coatSheet={cols:12,rows:11,tile:252,span:510}
 
 export const pawSheet={cols:12,rows:11,tile:54,span:88}
