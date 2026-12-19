@@ -44,13 +44,24 @@ function pinpoints(data:Uint8ClampedArray){
   return pins
 }
 
+// Render a featured glint at the current lens resolution. The particle
+// system caches this same drawing at a small size for distant points.
+export function drawFlare(c:C,x:number,y:number,r:number){
+  c.save()
+  c.translate(x,y);c.scale(r/64,r/64)
+  spot(c,0,0,63,63,'#fff8ce','#ffc44e7c','#ffe09824','#ffd68400')
+  paint(c,'M0 -63Q2 -2 44 0Q2 2 0 63Q-2 2 -44 0Q-2 -2 0 -63Z','#fff6cbef')
+  oval(c,0,0,6,6,'#fffef6')
+  c.restore()
+}
+
 function gleam(star:boolean){
   const c=sheet(128,128)
-  spot(c,64,64,63,63,'#fff8ce','#ffc44e7c','#ffe09824','#ffd68400')
-  if(star){
-    paint(c,'M64 1 Q66 62 108 64 Q66 66 64 127 Q62 66 20 64 Q62 62 64 1Z','#fff6cbef')
-    oval(c,64,64,6,6,'#fffef6')
-  }else oval(c,64,64,12,12,'#fffcef')
+  if(star)drawFlare(c,64,64,64)
+  else{
+    spot(c,64,64,63,63,'#fff8ce','#ffc44e7c','#ffe09824','#ffd68400')
+    oval(c,64,64,12,12,'#fffcef')
+  }
   return c.canvas
 }
 

@@ -4,6 +4,7 @@ import {rand} from '../stage/math.ts'
 import {field} from './field.ts'
 import {proofs} from './timing.ts'
 import {orbit,results,sequences,stars,starPath} from './nexus.ts'
+import {drawFlare} from '../april/specimen.ts'
 import type {Art} from './art.ts'
 
 export function chartFrame(w:number,h:number,t:number){
@@ -47,12 +48,11 @@ function engrave(c:C,t:number){
 function light(c:C,image:HTMLCanvasElement,x:number,y:number,size:number){
   c.drawImage(image,x-size,y-size,size*2,size*2)
 }
-function findings(c:C,a:Art,i:number,p:Point,t:number){
+function findings(c:C,i:number,p:Point,t:number){
   const time=t-proofs[i]
   if(time<0)return
   const k=ease(0,.3,time),heat=pulse(time,.072,.23)
   const [x,y]=p
-  const {flare}=a.specimen
   const label=results[i].label
   const r=23+7*rand(i+52)
   c.save();c.translate(x,y)
@@ -63,7 +63,7 @@ function findings(c:C,a:Art,i:number,p:Point,t:number){
   c.beginPath();c.arc(0,0,r,-1.48,-1.48+k*TAU);c.stroke()
   c.lineWidth=.7;c.strokeStyle='#ffd6708e'
   c.beginPath();c.arc(0,0,r+3.25,-1.48,-1.48+k*TAU);c.stroke()
-  light(c,flare,0,0,22+44*heat+2.6*Math.cos(3.25*t+i))
+  drawFlare(c,0,0,22+44*heat+2.6*Math.cos(3.25*t+i))
   c.restore()
   const unfold=ease(.045,.41,time)
   if(unfold>0){
@@ -157,9 +157,9 @@ export function atlas(c:C,w:number,h:number,age:number,low:boolean,a:Art){
   c.globalAlpha=appear
   const x=mix(origin[0],681,ease(.21,2.11,t)),y=mix(origin[1],230,ease(.21,2.11,t))
   spot(c,x,y,105,93,'#ffdb6677','#f4b94939','#f6bc6300')
-  light(c,flare,x,y,mix(3.93*pitch,31,gold)+4*Math.cos(3*t))
+  drawFlare(c,x,y,mix(3.93*pitch,31,gold)+4*Math.cos(3*t))
   c.restore()
   strand(c,t,a)
-  for(let i=0;i<results.length;i++)findings(c,a,i,points[i],t)
+  for(let i=0;i<results.length;i++)findings(c,i,points[i],t)
   c.restore()
 }

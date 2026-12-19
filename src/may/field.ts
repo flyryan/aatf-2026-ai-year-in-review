@@ -1,5 +1,6 @@
 import {type C,type Point,ease,spot,oval,TAU,mix,tint,type} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
+import {drawFlare} from '../april/specimen.ts'
 import type {Art} from './art.ts'
 
 // A genuine square lattice. With the grid spacing set to 1/sqrt(65),
@@ -24,7 +25,7 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
   c.fillRect(0,0,w,h)
   spot(c,x,y,2*r,2*r,'#32667e9a','#20375799','#132c4600')
   c.translate(x,y)
-  const {dot,flare}=a.specimen
+  const {dot}=a.specimen
   const draw=ease(0,1,t)
   c.rotate(-.18*(1-flight)+.07*ease(4.4,7,t))
   c.globalCompositeOperation='screen'
@@ -63,7 +64,7 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
       c.beginPath();c.moveTo(0,0);c.lineTo(i*size,j*size)
       c.strokeStyle='#ffcc879c';c.lineWidth=k*.068;c.stroke()
       const g=k*(.951+.236*Math.cos(3*t+Math.atan2(j,i)))
-      c.drawImage(flare,i*size-g,j*size-g,2*g,2*g)
+      drawFlare(c,i*size,j*size,g)
     }
     c.restore()
     // Expand from one socket to a second centre on the same lattice.
@@ -81,7 +82,7 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
     }
   }
   const src=k*mix(1.46,4,ease(6,7.25,t))
-  c.drawImage(flare,-src,-src,src*2,src*2)
+  drawFlare(c,0,0,src)
   oval(c,0,0,k*.111,k*.111,'#ffe497')
   c.restore()
   // Name the picture explicitly. It illustrates Erdős’s original grid,
@@ -100,8 +101,8 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
     const angle=Math.atan2(-1,8)+.07*ease(4.4,7,t)
     c.translate(x,y);c.rotate(angle)
     c.beginPath();c.moveTo(0,0);c.lineTo(r,0);c.lineWidth=k*.076;c.strokeStyle='#ffe49a';c.stroke()
-    c.translate(.54*r,0)
-    spot(c,0,0,fs*3.48,fs*1.82,'#081929','#081929','#12294200')
+    c.translate(.612*r,0)
+    spot(c,0,0,fs*2.46,fs*1.64,'#081929','#081929','#12294200')
     type(c,'1 inch',0,.29*fs,.89*fs,'#ffdb8d','700 Gotham','center')
   }
   c.restore()
