@@ -33,6 +33,7 @@ args=argparse.ArgumentParser()
 args.add_argument("--september",action="store_true")
 args.add_argument("--handoff",action="store_true")
 args.add_argument("--overnight",action="store_true")
+args.add_argument("--detail",choices=["vault","cabin"],help="Render the archive door or airship window from the assembled film")
 args.add_argument("--thames",action="store_true",help="Follow the London flight from the final seconds of August")
 args.add_argument("--boundaries",action="store_true",help="Audition 12 seconds around each chapter mark")
 args.add_argument("--portrait",action="store_true")
@@ -77,6 +78,8 @@ if opts.overnight and (not opts.september or opts.chapter or opts.handoff or opt
     args.error('Use --september --overnight for the music box to dawn.')
 if opts.boundaries and (not opts.september or opts.chapter or opts.handoff):
     args.error('Use --september --boundaries by itself.')
+if opts.detail and (not opts.september or opts.chapter or opts.handoff or opts.overnight or opts.thames or opts.boundaries):
+    args.error("Use --september --detail with a single shot name.")
 if opts.thames and (not opts.september or opts.chapter or opts.handoff or opts.overnight or opts.boundaries):
     args.error('Use --september --thames for the approach over the river.')
 if opts.handoff and (not opts.september or opts.chapter):
@@ -181,6 +184,10 @@ elif opts.boundaries:
             for i,at in enumerate(cuts)]
     combine="".join(f"[m{i}]" for i in range(len(cuts)))+f"concat=n={len(cuts)}:v=0:a=1[a]"
     extra=["-filter_complex",";".join(slices+[combine]),"-map","0:v:0","-map","[a]","-t",str(duration)]
+elif opts.detail:
+    stem=base+"-"+opts.detail.title()+("-Portrait" if opts.portrait else "")
+    offset,duration={"vault":(525,11),"cabin":(607,12)}[opts.detail]
+    extra=["-t",str(duration),"-af",f"afade=in:d=0.06,afade=out:st={duration-.31}:d=0.31"]
 elif opts.thames:
     stem=base+"-Thames"+("-Portrait" if opts.portrait else "")
     offset,duration=671,15
