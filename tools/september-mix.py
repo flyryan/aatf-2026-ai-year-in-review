@@ -171,7 +171,7 @@ def city(f):
     f.ring(198.32,86,-28.72,.16,1.48)
 
 
-def record(music):
+def record(music, stems=stem):
     f=fx.Track(np.zeros_like(music),50905)
     for play in [london,carriage,library,records,city]:
         play(f)
@@ -205,12 +205,12 @@ def record(music):
         assert db>-35 and mono-db>-4.5 and foley>-46
     assert np.all(np.isfinite(audio))
     assert abs(audio[-sr//50:]).max()<.00001
-    save(stem/"September-Foley.wav",effects[2*sr:])
-    save(stem/"September-Music.wav",music[2*sr:])
+    save(stems/"September-Foley.wav",effects[2*sr:])
+    save(stems/"September-Music.wav",music[2*sr:])
     return audio
 
 
-def meters(x):
+def meters(x, folder=band.score):
     # Ballistic VU needles, both driven by the stereo sound hitting the
     # tape. The browser can reconstruct the same reading on a random seek.
     i=round((2+point["audio"])*sr)
@@ -221,7 +221,7 @@ def meters(x):
         goal=np.clip((power+36)/24,0,1)
         v+=(goal-v)*np.where(goal>v,.52,.215)
         readings.append(np.round(v*100).astype(int).tolist())
-    (band.score/"meter.json").write_text(json.dumps(readings)+"\n")
+    (folder/"meter.json").write_text(json.dumps(readings)+"\n")
 
 
 def assemble(x):
@@ -271,16 +271,28 @@ def assemble(x):
 if __name__ == "__main__":
     args=argparse.ArgumentParser()
     args.add_argument("--cache-music",action="store_true")
+    args.add_argument("--candidate", action="store_true",
+                      help="Write September only, with isolated stems and tape meter, to working/september/soundstage")
     cache=stem/"overture.npy"
     stem.mkdir(exist_ok=True,parents=True)
     args=args.parse_args()
-    through.write(args.cache_music)
+    if not args.candidate:
+        through.write(args.cache_music)
     if args.cache_music:
         music=np.load(cache)
     else:
         music=band.perform()
-        np.save(cache,music)
+        if not args.candidate:
+            np.save(cache,music)
     assert len(music)==(duration+2)*sr
-    audio=record(music)
-    meters(audio)
-    assemble(audio)
+    if args.candidate:
+        candidate = out / "soundstage"
+        candidate.mkdir(exist_ok=True)
+        audio = record(music, candidate)
+        meters(audio, candidate)
+        # Start at the chapter marker. The two-second lead-in belongs to August.
+        save(candidate/"September-Preview.wav", audio[2*sr:])
+    else:
+        audio=record(music)
+        meters(audio)
+        assemble(audio)
