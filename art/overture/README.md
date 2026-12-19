@@ -6,11 +6,11 @@ The [desktop](wide.webp), [phone](phone.webp) and [city](field.webp) mockups set
 
 Open [the offline player](../../AATF-2026-Opening.html), or run `npm run dev` from the project root and visit `/opening.html`. The earlier full review prototype remains at `/`. The player’s sources panel explains the two stories and distinguishes the illustrated details from the reports.
 
-## Public preview through June
+## Public preview through July
 
-[2026.aatf.ai](https://2026.aatf.ai/) plays the opening and the first six months in 8:18. The cover has play buttons for [January](https://2026.aatf.ai/#t=52), [February](https://2026.aatf.ai/#t=92), [March](https://2026.aatf.ai/#t=131), [April](https://2026.aatf.ai/#t=169), [May](https://2026.aatf.ai/#t=238) and [June](https://2026.aatf.ai/#t=374). Direct links open paused. Anyone with the link can watch. The preview requests no indexing.
+[2026.aatf.ai](https://2026.aatf.ai/) plays the opening and the first seven months in 9:38. The cover has play buttons for [January](https://2026.aatf.ai/#t=52), [February](https://2026.aatf.ai/#t=92), [March](https://2026.aatf.ai/#t=131), [April](https://2026.aatf.ai/#t=169), [May](https://2026.aatf.ai/#t=238), [June](https://2026.aatf.ai/#t=374) and [July](https://2026.aatf.ai/#t=498). Direct links open paused. Anyone with the link can watch. The preview requests no indexing.
 
-The Worker `aatf-2026-ai-review` serves the files in `working/overture/site`. The tool `tools/overture-site.mjs --june` builds an allowlist, captures the approved cover for link previews and packages the seekable soundtrack. The HTML uses `no-transform` to preserve the original page under this zone’s analytics settings. The default Vite build in `dist` contains the earlier prototype.
+The Worker `aatf-2026-ai-review` serves the files in `working/overture/site`. The tool `tools/overture-site.mjs --july` builds an allowlist, captures the approved cover for link previews and packages the seekable soundtrack. The HTML uses `no-transform` to preserve the original page under this zone’s analytics settings. The default Vite build in `dist` contains the earlier prototype.
 
 Run from the project root. The last command checks the upload without publishing.
 
