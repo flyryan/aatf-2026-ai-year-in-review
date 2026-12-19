@@ -1,0 +1,11 @@
+{
+  "prompt": "Single cinematic feature animation storyboard keyframe. Follow on from our final frame (first reference). Our simple deep vermilion folded paper aeroplane, small, has flown OUT over the river in a bold swoop, sweeping us low along the water through the arch of Tower Bridge to an entirely new angle on the same scene. Show the sunset river in London as seen flying from below the open space UNDER the road deck, the open horizon of clouds and London towers and sunlight streaking gold along the water. Large carved stone bridge pillar and shadow/silhouette of overhead beams rush past above and left, framing the view, orange-pink and pale turquoise sky. Leading lines and a very strong sense of moving forward, warm and exuberant. The plane is at 64% across and 55% down, swooping up. No characters or other aircraft. Like the reference, the dark left third has a small amber monospace date 'September 1, 2026' then the bold cream headline 'World Labs turned one photo into a scene you could fly through.' This is the only text. Contemporary hand-drawn illustration with clean cel-inked line and lavish painterly environmental detail, like our other frames. 16:9 full bleed.",
+  "refs": [
+    "reference/september-london.jpg",
+    "masters/august-thames.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}

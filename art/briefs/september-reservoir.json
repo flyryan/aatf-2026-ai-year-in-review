@@ -1,0 +1,12 @@
+{
+  "prompt": "Our animated year in review needs an exceptional widescreen concept frame for the revelation in its September chapter. One hand-painted theatrical feature animation shot. Match the skunk and painterly linework of reference two. Reference one shows the whirling GOLDEN VORTEX to magnify. Reference three is our original room. Don't include reference lettering. Picture looking through a huge curved glass wall in a magnificent sunken circular water observatory at night. A vast column of glowing gold filaments whirls in the middle right, dazzling, many tiny individually glowing points like ten thousand fireflies all moving in densely interwoven tapered paths, spiraling inward at the waist and stretching upwards, reflections on the polished dark teal floor. Vast height and perspective, teal black, tungsten amber, ivory, the spectacular reveal of what was hidden inside a single glass of water. A small silhouette of our original cheerful Skunky with his unmistakeable white tuft, large striped tail and red scarf stands in the foreground lower RIGHT, back three quarter view gazing up in awe, rimlit by the massive light. Only 18% of height. The vault and several fine, brass, circular levels of the gallery diminish away in perspective, definitely a scientific instrument, not a catastrophe or tornado over land. Composition designed to leave left 37% in deep inky shadow, carrying a very legible editorial caption there. Small amber monospaced line 'September 8, 2026' then in large, heavy, warm ivory title 'OpenAI’s agents solved a Millennium Prize problem.' No further text. No rectangles, dividers, UI or diagrams. Proud, majestic, intimate and beautiful. Keep the thin atmospheric painted line of our movie.",
+  "refs": [
+    "reference/september-current.jpg",
+    "reference/september-london.jpg",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}
