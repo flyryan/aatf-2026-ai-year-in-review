@@ -20,7 +20,9 @@ async function read(request,bucket,file,entry,alias){
   const headers=new Headers(safe)
   headers.set('Content-Type',file.type)
   headers.set('ETag',item.httpEtag)
-  headers.set('Cache-Control',alias?'public, max-age=0, must-revalidate':
+  // Preserve the same HTML policy as the original static build. Edge
+  // script injection breaks both the CSP and the staged page comparison.
+  headers.set('Cache-Control',alias||file.name==='index.html'?'public, no-transform, max-age=0, must-revalidate':
     'public, max-age=31536000, immutable'+(audio||file.type.startsWith('image/')?', no-transform':''))
   if(entry)headers.set('X-Review-Commit',entry.customMetadata.commit)
   if(audio)headers.set('Accept-Ranges','bytes')
@@ -66,7 +68,8 @@ export default {
     const file=asset(path)
     // Keep old, already-open players and their original soundtrack working.
     if(!file)return original.fetch(request,env)
-    const cacheable=request.method==='GET'&&file.type!=='audio/mp4'&&!request.headers.has('if-none-match')
+    const cacheable=request.method==='GET'&&file.type!=='audio/mp4'&&file.name!=='index.html'&&
+      !request.headers.has('if-none-match')
     url.search=''
     if(cacheable){
       const hit=await caches.default.match(url.href)
