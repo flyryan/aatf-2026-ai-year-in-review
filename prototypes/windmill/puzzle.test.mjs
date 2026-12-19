@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {CUP, MILL, legal, neighbors, play, ports, signature, start} from './puzzle.ts'
-import {hint} from './hint.ts'
-import {replay, route, segment, sequence, stops, timeOf, total} from './replay.ts'
-import {center, crossing, marbleLens, plane, pitch} from './geometry.ts'
-import {cues, samples, rate} from './sound.ts'
-import {guided, guideAt, guideDuration, guideStops, nextMove, previousMove, tapPoint} from './guide.ts'
+import {CUP, MILL, legal, neighbors, play, ports, signature, start} from '../../src/windmill/puzzle.ts'
+import {hint} from '../../src/windmill/hint.ts'
+import {replay, route, segment, sequence, stops, timeOf, total} from '../../src/windmill/replay.ts'
+import {center, crossing, marbleLens, plane, pitch} from '../../src/windmill/geometry.ts'
+import {cues, samples, rate} from '../../src/windmill/sound.ts'
+import {guided, guideAt, guideDuration, guideStops, nextMove, previousMove, tapPoint} from '../../src/windmill/guide.ts'
 
 test('every tap has a clean lead-in and one move, with no change to the film clock', () => {
   assert.equal(total,17.75)

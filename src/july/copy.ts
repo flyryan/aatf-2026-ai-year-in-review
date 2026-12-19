@@ -39,7 +39,7 @@ export const news:Story[]=[
    description:'A shorter path lights up on a processor. OpenAI reported that Sol helped reduce its cost to serve requests. Customers paid the same price.'},
   {at:july.replay,day:'ARC-AGI-3  ·  July 29, 2026',
    lines:['Letting GPT-5.6 Sol','remember its work','between moves','raised its puzzle','score from',['13.3% to 38.3%.',1.12]],
-   description:'March’s windmill game plays out again. The train crosses the bridge as paper planes fly toward the city. OpenAI kept Sol’s reasoning and summarized older moves. The same model played the same public games in both tests.'}
+   description:'In AATF’s game, the marble picks up where it stopped in March. Seven moves bring it to the upper track. A train crosses a viaduct in the glass reflection. OpenAI kept Sol’s reasoning and summarized older moves. The same model played the same public games in both tests.'}
 ]
 export const narration:[number,string][]=news.map(({at,day,lines,description})=>[
   july.start+at,[day.replace('  ·  ','. ')+'.',sentence(lines),description].join(' ')

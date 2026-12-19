@@ -26,14 +26,14 @@ An independent breadth-first search of the rules finds **3,430,088 reachable pos
 
 ## Reuse in the film
 
-[replay.ts](replay.ts) constructs every step through the same legal moves as the player. [board.ts](board.ts) exports a silent canvas renderer. The standalone interface, solver and audio live in separate modules. The sampler has no dependency on session history, wall time or earlier draws.
+[replay.ts](../../src/windmill/replay.ts) constructs every step through the same legal moves as the player. [board.ts](../../src/windmill/board.ts) exports a silent canvas renderer. The standalone interface, solver and audio live in separate modules. The sampler has no dependency on session history, wall time or earlier draws.
 
 ```ts
 const frame = segment(8, 11, elapsed / shotDuration, reducedMotion)
 render(context, camera, {board, plaster}, frame)
 ```
 
-The example plays from the upper track to the first bell. Each segment holds its first and last frames for one tenth of its duration. Sampling adjacent segments at their shared stop returns identical frames. For an exact still, use `replay(timeOf(1))`. Keep the camera fixed across a matched cut. The new tower position and scale are in [geometry.ts](geometry.ts).
+The example plays from the upper track to the first bell. Each segment holds its first and last frames for one tenth of its duration. Sampling adjacent segments at their shared stop returns identical frames. For an exact still, use `replay(timeOf(1))`. Keep the camera fixed across a matched cut. The new tower position and scale are in [geometry.ts](../../src/windmill/geometry.ts).
 
 For a handoff, `render(context, camera, art, frame, false, {surface, hideMill: true})` calls the supplied surface painter under the board transform and leaves the tower to the caller. `marbleLens(frame)` returns the visible glass center and radius in board coordinates. Each roll turns the inner strands through one full revolution.
 
@@ -53,11 +53,11 @@ The stops are editorial choices. No benchmark score determines an action count. 
 
 ### Showing a tap
 
-[guide.ts](guide.ts) adds a separate 39.35-second clock for Watch solution. The original 17.75-second clock in [replay.ts](replay.ts) still drives the unannotated motion. The guided version holds the board still and places March’s pointer on the marble for release and turns, or on the destination socket for a roll. The pause before a tap lasts 0.88 seconds, with 1.12 seconds for the launch and final crossing. The sound for each move starts after its cue.
+[guide.ts](../../src/windmill/guide.ts) adds a separate 39.35-second clock for Watch solution. The original 17.75-second clock in [replay.ts](../../src/windmill/replay.ts) still drives the unannotated motion. The guided version holds the board still and places March’s pointer on the marble for release and turns, or on the destination socket for a roll. The pause before a tap lasts 0.88 seconds, with 1.12 seconds for the launch and final crossing. The sound for each move starts after its cue.
 
 To share the pointer with a film shot, render the board at the desired pre-action position, then call `tapHighlight(context, camera, sequence[moveNumber - 1], phase, reducedMotion)`. Use the same canvas transform as the call to `render`. The caller sets the duration. Phases 0 and 1 leave the board clear. The pointer touches down at 0.8. Reduced motion holds a stationary cue. `tapPoint(step)` returns the target in board coordinates.
 
-[sound.ts](sound.ts) keeps the demo’s audio independent. For a future soundtrack, each `sequence` entry has a start time, travel duration and settling time. Bell contact happens at `begin + duration`. The gear clicks follow the rotation curve. For a segment from stop A to stop B, an event at replay time t lands at `0.1 + 0.8 * (t - timeOf(A)) / (timeOf(B) - timeOf(A))` of the shot. The last D and the first movement of the sails follow the final crossing.
+[sound.ts](../../src/windmill/sound.ts) keeps the demo’s audio independent. For a future soundtrack, each `sequence` entry has a start time, travel duration and settling time. Bell contact happens at `begin + duration`. The gear clicks follow the rotation curve. For a segment from stop A to stop B, an event at replay time t lands at `0.1 + 0.8 * (t - timeOf(A)) / (timeOf(B) - timeOf(A))` of the shot. The last D and the first movement of the sails follow the final crossing.
 
 ## Verification
 

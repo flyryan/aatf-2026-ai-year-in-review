@@ -6,7 +6,7 @@ import {glassCamera} from '../src/april/glass.ts'
 import {april} from '../src/april/timing.ts'
 import {panToKey,panToPaper,panEnd,sketchStart} from '../src/april/track.ts'
 import {harborCamera} from '../src/march/harbor.ts'
-import {scripted} from '../src/march/route.ts'
+import {tower,center} from '../src/windmill/geometry.ts'
 import {shot} from '../src/march/camera.ts'
 
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0)
@@ -18,7 +18,7 @@ test('the camera starts on March’s last frame and keeps the board, key and pag
   }
   for(const [w,h] of views){
     const start=glassCamera(w,h,0),end=glassCamera(w,h,24)
-    match(panToKey(start,0).board,harborCamera(w,h,scripted(11)))
+    match(panToKey(start,0).board,harborCamera(w,h,11))
     match(panToKey(start,panEnd).camera,start)
     const tall=w/h<1.12
     const paper=shot(w,h,663,259,tall?Math.max(521,834*w/h):Math.max(891,540*w/h),tall?.5:.68,tall?.629:.466)
@@ -33,8 +33,8 @@ test('the camera starts on March’s last frame and keeps the board, key and pag
       const key=x(camera,608)
       if(i)assert.ok(last>=key-1e-8&&last-key<.011)
       last=key
-      if(key<1&&x(board,787)>.02&&y(board,105)<.98&&y(camera,422)>.02)shared++
-      if(x(camera,730)<1&&x(board,744)>.02&&y(board,105)<.98&&y(camera,422)>.02)both++
+      if(key<1&&x(board,tower.x)>.02&&y(board,tower.y-88)<.98&&y(camera,422)>.02)shared++
+      if(x(camera,730)<1&&x(board,center(2)[0])>.02&&y(board,tower.y-88)<.98&&y(camera,422)>.02)both++
       // Express both objects in the same world space at every frame.
       const root=(a,b)=>({left:a.left-b.left*a.width/b.width,top:a.top-b.top*a.width/b.width,width:a.width/b.width})
       const q=panToPaper(end,paper,paper,i/60)

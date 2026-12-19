@@ -1,0 +1,19 @@
+{
+  "march": [
+    {"move": 1, "at": 3.32, "duration": 0.84, "lead": 0.87, "action": "roll"}
+  ],
+  "july": [
+    {"move": 2, "at": 72.045, "duration": 0.404, "lead": 0.355, "action": "turn"},
+    {"move": 3, "at": 72.727, "duration": 0.418, "lead": 0.264, "action": "roll"},
+    {"move": 4, "at": 73.409, "duration": 0.404, "lead": 0.254, "action": "turn"},
+    {"move": 5, "at": 74.091, "duration": 0.418, "lead": 0.264, "action": "roll"},
+    {"move": 6, "at": 74.773, "duration": 0.404, "lead": 0.264, "action": "turn"},
+    {"move": 7, "at": 75.455, "duration": 0.404, "lead": 0.254, "action": "turn"},
+    {"move": 8, "at": 76.136, "duration": 0.418, "lead": 0.264, "action": "roll"}
+  ],
+  "august": [
+    {"move": 9, "at": 61.304, "duration": 0.383, "lead": 0.322, "action": "turn"},
+    {"move": 10, "at": 61.957, "duration": 0.383, "lead": 0.263, "action": "turn"},
+    {"move": 11, "at": 62.609, "duration": 0.410, "lead": 0.262, "action": "bell"}
+  ]
+}

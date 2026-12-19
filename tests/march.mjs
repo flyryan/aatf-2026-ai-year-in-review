@@ -6,8 +6,10 @@ import {sentence} from '../src/february/copy.ts'
 import {shots,descriptions} from '../src/march/copy.ts'
 import {shot,dolly} from '../src/march/camera.ts'
 import {bones,glass,reachAt} from '../src/march/reach.ts'
-import {approach,span,stop,distance,seat,ground,pointAt,scripted,legs} from '../src/march/route.ts'
-import {fromMoves,lastTurn,remember,solvedAt} from '../src/march/turn.ts'
+import {position,contact} from '../src/windmill/film.ts'
+import {CUP,legal,start} from '../src/windmill/puzzle.ts'
+import {center,marbleLens} from '../src/windmill/geometry.ts'
+import cues from '../art/windmill/cues.json' with {type:'json'}
 
 const read=path=>readFileSync(path,'utf8')
 const near=(x,y,tolerance=1e-7)=>assert.ok(Math.abs(x-y)<tolerance,x+' vs '+y)
@@ -116,54 +118,23 @@ test('camera travel keeps the Mac at a continuously increasing scale',()=>{
   }
 })
 
-test('the marble cannot cross the water before the bridge seats at both ends',()=>{
-  close(pointAt(0),legs[0][0])
-  close(pointAt(approach),seat(-1))
-  close(pointAt(approach+2*span),seat(1))
-  close(pointAt(distance),legs[3][3])
-  for(let i=1;i<legs.length;i++){
-    close(legs[i-1][3],legs[i][0])
-    const [a,b,c]=[legs[i-1][2],legs[i][0],legs[i][1]].map(ground)
-    const angle=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0])
-    near(angle(a,b),angle(b,c),.04)
+test('March releases once, stops on the first wheel and holds the unlit box for April',()=>{
+  assert.equal(cues.march.length,1)
+  const [{at,duration}]=cues.march
+  assert.equal(position('march',0).state.at,CUP)
+  near(contact('march',at).phase,.8)
+  assert.equal(contact('march',at).step.before,start)
+  const {state,finish}=position('march',at+duration)
+  assert.equal(state.at,6)
+  assert.deepEqual(legal(state),['turn'])
+  assert.deepEqual(state.wheels,start.wheels)
+  assert.equal(state.bells,0)
+  assert.equal(finish,0)
+  for(const t of [4.7,7.65,11,13,15]){
+    assert.deepEqual(position('march',t).state,state)
+    assert.equal(position('march',t).finish,0)
+    assert.equal(contact('march',t),undefined)
   }
-  let last=0
-  for(let i=0;i<=1320;i++){
-    const {turn,travel}=scripted(i/120)
-    assert.ok(turn===1||travel<=stop+1e-7)
-    assert.ok(Math.abs(travel-last)<3, 'travel discontinuity at '+i)
-    last=travel
-  }
-  near(scripted(3.5).travel,stop)
-  near(scripted(4.82).turn,1)
-  near(scripted(7.65).travel,distance)
-  near(scripted(11).finish,3.35)
-})
-
-test('either play order works, including fast taps, long pauses and reduced motion',()=>{
-  for(const [first,second] of [['release','turn'],['turn','release']]){
-    for(const when of [0,.27,1.37,3.8,46]){
-      const moves=[{action:first,at:0},{action:second,at:when}]
-      assert.equal(solvedAt(moves.slice(0,1)),Infinity)
-      const end=solvedAt(moves)
-      for(let i=0;i<=(end+.5)*120;i++){
-        const {t,turn,travel,finish}=fromMoves(moves,i/120)
-        assert.ok(turn===1||travel<=stop+1e-7)
-        if(t<end)assert.equal(finish,0)
-        else near(travel,distance)
-      }
-      near(fromMoves(moves,when,true).travel,distance)
-      near(fromMoves(moves,end+.2).finish,.2)
-      remember(moves)
-      const stored=lastTurn()
-      assert.deepEqual(stored,moves)
-      stored[0].at=56
-      assert.deepEqual(lastTurn(),moves)
-    }
-  }
-  const moves=[{action:'release',at:1.12},{action:'turn',at:3.92}]
-  for(let i=0;i<1100;i++){
-    const f=scripted(i/100),g=fromMoves(moves,i/100)
-    close([f.travel,f.turn,f.finish],[g.travel,g.turn,g.finish])
-  }
+  const midway=marbleLens(position('march',at+duration*.5))
+  near(midway.x,(center(CUP)[0]+center(6)[0])/2)
 })

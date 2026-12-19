@@ -1,4 +1,4 @@
-import {type C, type Ink, TAU, oval, paint, spot, tint} from '../../src/overture/paint.ts'
+import {type C, type Ink, TAU, oval, paint, spot, tint} from '../overture/paint.ts'
 import {bellAt, drive, legal, ports, CUP, MILL} from './puzzle.ts'
 import {bridge, center, plane} from './geometry.ts'
 import type {Frame} from './replay.ts'
@@ -39,15 +39,19 @@ function crown(r: number) {
   ring.closePath()
   return ring
 }
-const teeth = crown(38)
-const clutch = crown(47.5)
-const arm = new Path2D('M0 0 V-45')
-const lock = new Path2D()
-lock.moveTo(...bridge[0])
-lock.bezierCurveTo(...bridge[1],...bridge[2],...bridge[3])
-const approach = new Path2D()
-approach.moveTo(...center(CUP))
-approach.lineTo(...center(6))
+// Allocate the paths only when the box is first drawn. Loading the
+// camera and timing modules also works without a browser canvas.
+function paths(){
+  const arm = new Path2D('M0 0 V-45')
+  const lock = new Path2D()
+  lock.moveTo(...bridge[0])
+  lock.bezierCurveTo(...bridge[1],...bridge[2],...bridge[3])
+  const approach = new Path2D()
+  approach.moveTo(...center(CUP))
+  approach.lineTo(...center(6))
+  return {teeth:crown(38),clutch:crown(47.5),arm,lock,approach}
+}
+let parts:ReturnType<typeof paths>
 
 function rails(c: C, path: Path2D, active = false) {
   line(c, path, '#331a1588', 21, 3.3)
@@ -69,6 +73,7 @@ export function socket(c: C, radius = 11.5, lit = false) {
 }
 
 export function fixedRails(c: C, frame: Frame) {
+  const {approach,lock} = parts
   const live = frame.state.at === CUP
   rails(c, approach, live)
   rails(c, lock, frame.state.bells === 3 && frame.arrival > .55)
@@ -86,7 +91,7 @@ function base(c: C, load: number, i: number, angle: number) {
   c.save()
   c.transform(...plane,x,y)
   c.rotate(angle + (i%2 ? TAU/56 : 0))
-  const gear = load > 0 ? clutch : teeth
+  const gear = load > 0 ? parts.clutch : parts.teeth
   if (load > 0) {
     const scale = .8+.2*load
     c.scale(scale,scale)
@@ -131,7 +136,7 @@ function face(c: C, i: number, angle: number, seated: boolean, connected: number
     c.save()
     c.rotate(k*quarter)
     const d = (k + Math.round(angle / quarter) + 4) % 4
-    rails(c,arm,!moving && connected.includes(d))
+    rails(c,parts.arm,!moving && connected.includes(d))
     c.restore()
   }
   c.restore()
@@ -144,14 +149,15 @@ function face(c: C, i: number, angle: number, seated: boolean, connected: number
   }
   c.restore()
 }
-export function gears(c: C, frame: Frame, aids: boolean) {
+export function gears(c: C, frame: Frame, aids: boolean, track?:number) {
+  parts ??= paths()
   const {state, progress, move} = frame
   const turning = move === 'turn'
   const angles = state.wheels.map((n,i) => quarter*(n + (turning ? drive(state.at,i)*progress : 0)))
   const connected = state.wheels.map(() => [] as number[])
   const seated = state.at
-  if (aids && move === undefined) {
-    for (const to of legal(state)) {
+  if (aids && move === undefined || track !== undefined) {
+    for (const to of track === undefined ? legal(state) : [track]) {
       if (to === 'turn') continue
       if (seated === CUP) connected[6].push(3)
       else if (to === MILL) connected[2].push(1)
@@ -168,7 +174,7 @@ export function gears(c: C, frame: Frame, aids: boolean) {
     base(c,load,i,a)
   })
   fixedRails(c,frame)
-  angles.forEach((a,i) => face(c,i,a,aids && i === seated,connected[i],move !== undefined))
+  angles.forEach((a,i) => face(c,i,a,aids && i === seated,connected[i],move !== undefined && track === undefined))
 }
 
 export function light(c: C, x: number, y: number, size: number, ink = '#fffce0') {

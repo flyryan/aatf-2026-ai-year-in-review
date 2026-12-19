@@ -95,3 +95,96 @@ def compare_seek(p,t,*,allow_blend_rounding=False):
     # explicitly exercises a blend. Keep the local error bound as well.
     rounded=allow_blend_rounding and engine=='webkit' and delta['peak']<=1
     assert (delta['mean']<.001 or rounded) and delta['local']<1,delta
+
+
+def windmill_layout(p,w,h):
+    problems=p.evaluate("""()=>{
+      const root=document.getElementById('puzzle').shadowRoot
+      const bounds=s=>root.querySelector(s).getBoundingClientRect()
+      const title=bounds('h1'),status=bounds('#playStatus')
+      const bad=[]
+      const disjoint=(a,b)=>a.bottom<=b.top||a.right<=b.left||b.bottom<=a.top||b.right<=a.left
+      const exit=document.getElementById('returnFilm')
+      if(!disjoint(title,exit.getBoundingClientRect())&&getComputedStyle(root.querySelector('h1')).textAlign!=='center')bad.push('exit')
+      if(title.bottom>status.top)bad.push('title')
+      for(const button of [...root.querySelectorAll('button:not(:disabled)'),exit]){
+        const r=button.getBoundingClientRect()
+        if(!r.width || button.closest('#wheels')&&!button.hasAttribute('data-ready'))continue
+        if(r.width<43.9||r.height<43.9||r.x<-.5||r.y<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5)
+          bad.push([button.id||button.dataset.place,r.toJSON()])
+        else if(!button.contains(button.getRootNode().elementFromPoint(r.x+r.width/2,r.y+r.height/2)))
+          bad.push([button.id||button.dataset.place,'overlap'])
+        if(button.closest('#wheels')&&(!disjoint(r,title)||!disjoint(r,status)))bad.push('covered wheel')
+      }
+      return bad
+    }""")
+    assert not problems,(w,h,problems)
+
+
+def check_windmill(p,low,layout,seconds):
+    expect(p.locator('#challenge')).to_be_visible()
+    if not low:
+        audit(p,'end')
+        layout(p,'end')
+    p.locator('#challenge').tap()
+    expect(p.locator('#playroom')).to_be_visible()
+    status=p.locator('#playStatus')
+    expect(status).to_have_text('Tap the red marble to start.')
+    if not low:
+        audit(p,'table')
+        layout(p,'table')
+    p.set_viewport_size(dict(width=390,height=844))
+    p.wait_for_timeout(130)
+    def wheel(n):
+        return p.locator(f'#wheels [data-place="{n}"]')
+    wheel(9).tap()
+    expect(status).to_contain_text('turn its wheel clockwise')
+    wheel(1).tap()
+    expect(p.locator('#count')).to_have_text('1 move')
+    wheel(6).tap()
+    expect(status).to_contain_text('roll one space')
+    expect(wheel(7)).to_have_attribute('data-ready','')
+    wheel(7).focus()
+    p.keyboard.press('Enter')
+    expect(p.locator('#count')).to_have_text('3 moves')
+    expect(p.locator('#hint')).to_be_enabled()
+    p.locator('#hint').tap()
+    expect(p.locator('#wheels .suggested')).to_have_count(1)
+    p.keyboard.press('u')
+    expect(p.locator('#count')).to_have_text('2 moves')
+    expect(wheel(6)).to_be_focused()
+    p.keyboard.press('ArrowRight')
+    expect(p.locator('#count')).to_have_text('3 moves')
+    p.locator('#watch').tap()
+    expect(p.locator('#mode')).to_have_text('Paused')
+    p.locator('#advance').tap()
+    expect(p.locator('#mode')).to_have_text('Playing')
+    expect(p.locator('#mode')).to_have_text('Paused')
+    expect(p.locator('#step')).to_have_text('1 / 24')
+    p.locator('#stop').select_option(label='Windmill')
+    expect(p.locator('#step')).to_have_text('24 / 24')
+    p.keyboard.press('Escape')
+    expect(p.locator('#count')).to_have_text('3 moves')
+    p.locator('#reset').tap()
+    expect(p.locator('#count')).to_have_text('0 moves')
+    if low:
+        for move in [9,6,7,7,4,4,4,1,1,1,0,0,3,4,4,7,8,7,4,4,4,5,2,10]:
+            wheel(move).focus()
+            p.keyboard.press('Enter')
+        expect(status).to_contain_text('shortest route')
+        expect(p.locator('#count')).to_have_text('24 moves')
+        audit(p,'solved')
+        p.locator('#reset').tap()
+    p.keyboard.press('k')
+    p.keyboard.press('s')
+    state(p,'end')
+    assert read(p)==seconds
+    expect(p.locator('#notes')).to_be_hidden()
+    p.keyboard.press('Escape')
+    expect(p.locator('#playroom')).to_be_hidden()
+    expect(p.locator('#challenge')).to_be_focused()
+    p.locator('#challenge').tap()
+    expect(p.locator('#count')).to_have_text('0 moves')
+    p.locator('#returnFilm').tap()
+    expect(p.locator('#playroom')).to_be_hidden()
+    state(p,'end')

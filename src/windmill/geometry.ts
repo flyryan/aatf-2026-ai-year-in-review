@@ -1,5 +1,5 @@
-import type {Point} from '../../src/overture/paint.ts'
-import {mix} from '../../src/stage/math.ts'
+import type {Point} from '../overture/paint.ts'
+import {mix} from '../stage/math.ts'
 import {CUP, MILL} from './puzzle.ts'
 import type {Frame} from './replay.ts'
 

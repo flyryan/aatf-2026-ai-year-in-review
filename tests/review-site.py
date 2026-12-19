@@ -47,7 +47,7 @@ def take(p,name,canvas=False):
     # In WebKit the screenshot command inserts its own style tag. The
     # public CSP blocks that tag. Read native pixels and check DOM separately.
     if canvas or args.phone:
-        data=p.evaluate("(document.querySelector('#playroom[open] canvas')||document.querySelector('#screen')).toDataURL('image/jpeg',.95).split(',')[1]")
+        data=p.evaluate("(document.querySelector('#playroom[open] #puzzle')?.shadowRoot?.querySelector('canvas')||document.querySelector('#screen')).toDataURL('image/jpeg',.95).split(',')[1]")
         (out/(name+'.jpg')).write_bytes(b64decode(data))
     else:
         p.screenshot(path=out/(name+'.jpg'),quality=92,caret='initial')
@@ -174,11 +174,21 @@ def activate(p,key):
 def game(p):
     activate(p,'#challenge')
     expect(p.locator('#playroom')).to_be_visible()
-    activate(p,'#launch')
-    expect(p.locator('#playStatus')).to_have_text('The marble stopped at the gap.',timeout=6000)
-    activate(p,'#rotate')
-    expect(p.locator('#playStatus')).to_have_text('You started the windmill in two moves.',timeout=9500)
-    take(p,'solved')
+    activate(p,'#wheels [data-place="9"]')
+    expect(p.locator('#playStatus')).to_contain_text('turn its wheel clockwise')
+    activate(p,'#wheels [data-place="6"]')
+    expect(p.locator('#wheels [data-place="7"]')).to_have_attribute('data-ready','')
+    expect(p.locator('#playStatus')).to_contain_text('roll one space')
+    activate(p,'#wheels [data-place="7"]')
+    expect(p.locator('#count')).to_have_text('3 moves')
+    expect(p.locator('#hint')).to_be_enabled()
+    activate(p,'#hint')
+    expect(p.locator('#wheels .suggested')).to_have_count(1)
+    take(p,'next-move')
+    activate(p,'#undo')
+    expect(p.locator('#count')).to_have_text('2 moves')
+    activate(p,'#reset')
+    expect(p.locator('#count')).to_have_text('0 moves')
     activate(p,'#returnFilm')
     state(p,'end')
 

@@ -5,7 +5,7 @@ ENGINE=webkit PLAYWRIGHT_BROWSERS_PATH="$PWD/working/qa/browsers" uv run --offli
 """
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-from film_browser import audit, seek, state, read, engine, compare_seek, silence
+from film_browser import check_windmill, windmill_layout, audit, seek, state, read, engine, compare_seek, silence
 
 root = Path(__file__).resolve().parents[1]
 base = (root/'AATF-2026-April.html').as_uri()
@@ -32,18 +32,7 @@ def layout(p,mode):
         elif mode=='end':
             controls(p,'#bar button,#modes button,#position',w,h)
         else:
-            controls(p,'#playroom button',w,h)
-            fits=p.evaluate("""()=>{
-              const [title,status,launch,rotate] = ['gameTitle','playStatus','launch','rotate']
-                .map(id=>document.getElementById(id).getBoundingClientRect())
-              const disjoint=(a,b)=>a.bottom<=b.top||a.right<=b.left||b.bottom<=a.top||b.right<=a.left
-              const stacked=matchMedia('(max-aspect-ratio:28/25)').matches
-              const center=(rotate.x+rotate.width/2)/innerWidth
-              return Math.abs(center-(stacked?.5:.662))<.005
-                     &&title.bottom<=status.top&&disjoint(status,launch)&&disjoint(status,rotate)
-                     &&launch.width>=44&&launch.height>=44&&rotate.width>=44&&rotate.height>=44
-            }""")
-            assert fits,('game',w,h)
+            windmill_layout(p,w,h)
 
 def frames(p):
     p.goto(base+'?capture')
@@ -166,53 +155,6 @@ def frames(p):
         }""",[w,h,t,points])
         assert min(contrasts)>(11 if w>h else 40),('workbench edge',w,t,contrasts)
 
-def game(p,low):
-    expect(p.locator('#challenge')).to_be_visible()
-    if not low:
-        audit(p,'end')
-        layout(p,'end')
-    p.locator('#challenge').tap()
-    expect(p.locator('#playroom')).to_be_visible()
-    expect(p.locator('#playStatus')).to_contain_text('start the windmill')
-    if not low:
-        audit(p,'table')
-        layout(p,'table')
-    p.set_viewport_size(dict(width=390,height=844))
-    p.wait_for_timeout(130)
-    p.locator('#launch').tap()
-    expect(p.locator('#playStatus')).to_have_text('The marble stopped at the gap.')
-    expect(p.locator('#launch')).to_have_attribute('aria-disabled','true')
-    expect(p.locator('#launch')).to_have_attribute('tabindex','-1')
-    p.locator('#rotate').tap()
-    expect(p.locator('#playStatus')).to_have_text('You started the windmill in two moves.',timeout=6500)
-    if not low:audit(p,'solved')
-    p.locator('#resetGame').tap()
-    p.locator('#rotate').focus()
-    p.keyboard.press('Enter')
-    expect(p.locator('#playStatus')).to_have_text('The bridge lines up with the track.')
-    expect(p.locator('#launch')).to_be_focused()
-    p.keyboard.press('Space')
-    expect(p.locator('#playStatus')).to_have_text('You started the windmill in two moves.',timeout=6500)
-    expect(p.locator('#resetGame')).to_be_focused()
-    p.keyboard.press('Enter')
-    expect(p.locator('#rotate')).to_be_focused()
-    p.keyboard.press('k')
-    p.keyboard.press('ArrowLeft')
-    p.keyboard.press('s')
-    state(p,'end')
-    assert read(p)==238
-    expect(p.locator('#notes')).to_be_hidden()
-    p.keyboard.press('Escape')
-    expect(p.locator('#playroom')).to_be_hidden()
-    expect(p.locator('#challenge')).to_be_focused()
-    p.locator('#challenge').tap()
-    p.locator('#rotate').tap()
-    p.locator('#resetGame').tap()
-    expect(p.locator('#rotate')).to_be_enabled()
-    p.locator('#returnFilm').tap()
-    expect(p.locator('#playroom')).to_be_hidden()
-    state(p,'end')
-
 def exercise(browser,low=False):
     context=browser.new_context(offline=True,has_touch=True,viewport={'width':1280,'height':720},
                                 reduced_motion='reduce' if low else 'no-preference')
@@ -285,7 +227,7 @@ def exercise(browser,low=False):
     p.keyboard.press('k')
     p.keyboard.press('End')
     state(p,'end')
-    game(p,low)
+    check_windmill(p,low,layout,238)
     p.locator('#replay').click()
     state(p,'playing')
     assert 169<=read(p)<170.6

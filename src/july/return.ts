@@ -3,17 +3,17 @@ import {type C,type Point,ease,mix,paint,oval,spot,tint,windowed} from '../overt
 import {sat,rand,mod} from '../stage/math.ts'
 import {Glider,drawGlider} from '../january/glider.ts'
 import {dolly} from '../march/camera.ts'
-import {lastTurn,fromMoves,solvedAt} from '../march/turn.ts'
-import {modelBoard} from '../march/harbor.ts'
-import {model,atRest,onBoard} from '../march/windmill.ts'
-import {surround} from '../june/camera.ts'
+import {model,atRest} from '../march/windmill.ts'
+import {game} from '../windmill/draw.ts'
+import {position} from '../windmill/film.ts'
+import {center,marbleLens} from '../windmill/geometry.ts'
 import {amber,at,cubic,flare,lens,panorama,shot,stage} from './frame.ts'
 import {carriageWindow} from './passenger.ts'
-import {beat,moves,replayTime} from './timing.ts'
 import type {JulyArt} from './art.ts'
 
-const hill:Point=[734,274],tower:Point=[onBoard.x,onBoard.y]
-const brass:Point=[665,266]
+const hill:Point=[734,274]
+const brass=center(4)
+const top=marbleLens(position('july',80))
 const flock:Glider[]=[]
 
 // Reuse the folded January planes and their banked 3D flight paths. Form
@@ -116,57 +116,64 @@ function sunset(c:C,a:JulyArt,f:ReturnType<typeof stage>,t:number){
 function boardFrame(w:number,h:number,t:number){
   const small=w/h<1.12
   const begin=shot(w,h,...brass,small?135:167,small?.5:.669,small?.617:.535)
-  const game=stage(w,h,660,263,861,514,.689,.511,.618)
-  const camera=dolly(begin,game,...brass,ease(69.8,72.54,t))
-  const mill=stage(w,h,742,195,512,321,.667,.494,.628)
-  return dolly(camera,mill,...tower,ease(73.57,76.91,t))
+  const whole=stage(w,h,660,263,1024,634,.683,.508,.613)
+  const camera=dolly(begin,whole,...brass,ease(69.8,71.76,t))
+  const middle=stage(w,h,642,253,695,407,.676,.533,.599)
+  const near=dolly(camera,middle,...brass,ease(72.04,75.59,t))
+  const track=stage(w,h,top.x,top.y,410,255,.673,.524,.617)
+  const frame=dolly(near,track,top.x,top.y,ease(74.85,76.83,t))
+  // The camera enters the *glass* at the top of the board. The locked
+  // blades are never replaced with a moving copy of themselves.
+  const end=shot(w,h,top.x,top.y,1.77*top.r*w/Math.hypot(w,h),.5,.5)
+  return dolly(frame,end,top.x,top.y,ease(76.39,78.68,t))
 }
 export const pivot=(w:number,h:number,t:number)=>at(boardFrame(w,h,t),...brass)
 
-export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,layer?:()=>C,window=true){
-  const q=low?(t<76.9?75.65:79.36):t
-  const sequence=moves(lastTurn())
-  const elapsed=replayTime(sequence,Math.max(.001,q-158*beat))
-  const state=fromMoves(sequence,elapsed,low)
+function country(c:C,a:JulyArt,f:ReturnType<typeof stage>,q:number){
+  sunset(c,a,f,q)
+  c.save();lens(c,f)
+  model(c,a.plaster,...hill,.824,atRest-1.47*(q-76.35))
+  launch()
+  const planes=flock.flatMap(g=>g.pose(q)??[]).sort((a,b)=>a.position.z-b.position.z)
+  for(const p of planes)drawGlider(c,p)
+  c.restore()
+}
+
+export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,window=true){
+  const q=low?(t<77.65?76.56:79.36):t
   const board=boardFrame(w,h,q)
-  const change=low?Number(q>=76.9):ease(76.23,77.87,q)*ease(-.52,.88,elapsed-solvedAt(sequence))
-  // Keep one and only one windmill in view as each shore comes up
-  // underneath it. Match its foot and all four vane tips in screen space.
-  const [x0,y0]=at(board,...tower),k0=onBoard.k*w/board.width
   const aspect=w/h
   const land=aspect<1.12
     ?shot(w,h,613,205,Math.max(346,Math.min(645,648*aspect)),.5,.582)
     :shot(w,h,567,209,Math.min(960,Math.max(636,404*aspect)),.46,.507)
-  const [x1,y1]=at(land,...hill),k1=.824*w/land.width
-  const pull=ease(75.65,79.92,q)
-  const x=mix(x0,x1,pull),y=mix(y0,y1,pull),k=k0*(k1/k0)**pull
-  if(change<1){
-    const layout=shot(w,h,...tower,w*onBoard.k/k,x/w,y/h)
-    modelBoard(c,layout,state,a.plaster,a.game,false,(ctx,image,f)=>surround(ctx,image,f,0,0,1000,562.5))
+  const [x,y]=at(board,top.x,top.y),r=top.r*w/board.width
+  const rim=r*.927
+  const inside=rim>Math.hypot(Math.max(x,w-x),Math.max(y,h-y))
+  if(!inside)game(c,board,{board:a.game,plaster:a.plaster},'july',q,low)
+  if(q<=76.56)return
+
+  // The viaduct appears inside the curved red rim at its projected size.
+  // Ease the magnification off before the horizon takes over the frame.
+  const open=ease(76.89,78.46,q)
+  const [lx,ly]=at(land,574,221)
+  const scale=land.width+w*255/r*(1-open)**1.43
+  const f=shot(w,h,574,221,scale,mix(x,lx,open)/w,mix(y,ly,open)/h)
+  c.save()
+  if(!inside){
+    c.beginPath();c.arc(x,y,rim,0,Math.PI*2);c.clip()
+    c.globalAlpha*=ease(76.56,77.16,q)
   }
-  let final=land
-  if(change>0){
-    final=shot(w,h,...hill,w*.824/k,x/w,y/h)
-    if(change<1&&layer){
-      const landscape=layer()
-      sunset(landscape,a,final,q)
-      c.save();c.globalAlpha=change
-      c.drawImage(landscape.canvas,0,0);c.restore()
-    }else sunset(c,a,final,q)
+  country(c,a,f,q)
+  if(q<78.48){
+    c.globalAlpha*=1-ease(77.78,78.48,q)
+    const shade=c.createRadialGradient(x,y,rim*.45,x,y,rim)
+    shade.addColorStop(0,'#ffcc8600');shade.addColorStop(.74,'#ff884726')
+    shade.addColorStop(.99,'#952617c4');shade.addColorStop(1,'#602012ee')
+    c.fillStyle=shade;c.fillRect(x-r,y-r,2*r,2*r)
+    c.globalAlpha*=1-ease(77.36,78.15,q)
+    oval(c,x-.35*r,y-.59*r,r*.287,r*.136,'#fffde2c9',-.51)
+    oval(c,x+.13*r,y-.67*r,r*.078,r*.078,'#fffde2da')
   }
-  const angle=atRest-1.47*(state.finish-.43*(1-Math.exp(-state.finish/.43)))
-  c.save();c.imageSmoothingQuality='medium'
-  model(c,a.plaster,x,y,k,angle)
   c.restore()
-  if(q>=76.5){
-    launch()
-    const planes=flock.flatMap(g=>g.pose(q)??[]).sort((a,b)=>a.position.z-b.position.z)
-    c.save();lens(c,final)
-    for(const p of planes){
-      p.alpha*=change
-      drawGlider(c,p)
-    }
-    c.restore()
-    if(window)carriageWindow(c,w,h,q,low,a.passenger,ease(77.57,79.24,q))
-  }
+  if(window&&q>77.86)carriageWindow(c,w,h,q,low,a.passenger,ease(77.86,79.28,q))
 }

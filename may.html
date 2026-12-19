@@ -55,17 +55,12 @@
     <p id="caption" class="sr" aria-live="polite"></p>
     <noscript>Turn on JavaScript to watch the film.</noscript>
   </main>
-  <dialog id="playroom" aria-labelledby="gameTitle">
-    <h2 id="gameTitle">AATF’s windmill game</h2>
-    <div id="water">
-      <button id="rotate" aria-label="Turn the bridge" autofocus></button>
-      <button id="launch" aria-label="Release the marble"></button>
-    </div>
-    <div id="gameControls">
-      <p id="playStatus" role="status"></p>
-      <button id="resetGame">Reset</button>
-      <button id="returnFilm">Back to film</button>
-    </div>
+  <dialog id="playroom" aria-label="AATF’s windmill game">
+    <div id="puzzle"></div>
+    <button id="returnFilm" aria-label="Back to film" title="Back to film">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+      <span>Back to film</span>
+    </button>
   </dialog>
   <dialog id="notes" aria-labelledby="heading">
     <header class="sourceHeader"><button autofocus id="close" aria-label="Close sources"></button>

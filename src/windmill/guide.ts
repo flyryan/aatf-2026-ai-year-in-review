@@ -1,5 +1,5 @@
-import {type C, type Point, ease, oval, paint, pulse} from '../../src/overture/paint.ts'
-import {type Frame as Camera, lens} from '../../src/march/camera.ts'
+import {type C, type Point, ease, oval, paint, pulse} from '../overture/paint.ts'
+import {type Frame as Camera, lens} from '../march/camera.ts'
 import {center, marbleLens} from './geometry.ts'
 import {CUP, MILL, names} from './puzzle.ts'
 import {replay, sequence, still, stops, type Step} from './replay.ts'

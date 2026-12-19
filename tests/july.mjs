@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {length as previous} from '../src/june/timing.ts'
-import {length,july,beat,leave,signalAt,results,kicks,travel,moves,replayTime,marks,exposure} from '../src/july/timing.ts'
+import {length,july,beat,leave,signalAt,results,kicks,travel,marks,exposure} from '../src/july/timing.ts'
 import {news,narration,parameters} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
@@ -13,8 +13,11 @@ import {impact,debris} from '../src/july/fracture.ts'
 import {centre,facet,radial,rim,routes,sealed,entry,terminal,traceNotes,parameterLights} from '../src/july/signals.ts'
 import {hallView} from '../src/july/armillary.ts'
 import {at} from '../src/july/frame.ts'
-import {remember,lastTurn,fromMoves,solvedAt} from '../src/march/turn.ts'
-import {crossingSeconds,distance} from '../src/march/route.ts'
+import {position,contact,bellAt} from '../src/windmill/film.ts'
+import {sequence} from '../src/windmill/replay.ts'
+import {legal,play} from '../src/windmill/puzzle.ts'
+import {marbleLens} from '../src/windmill/geometry.ts'
+import wheelCues from '../art/windmill/cues.json' with {type:'json'}
 
 const close=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,a+' vs '+b)
 const same=(a,b)=>{assert.equal(a.length,b.length);a.forEach((v,i)=>close(v,b[i]))}
@@ -276,35 +279,44 @@ test('Each light enters the hoop, follows the brass to one shield and leaves onl
   }
 })
 
-test('The finale keeps either order of March moves but fits both into the same music',()=>{
-  assert.deepEqual(moves([]).map(s=>s.action),['release','turn'])
-  for(const order of [['release','turn'],['turn','release']]){
-    const input=order.map((action,i)=>({action,at:i*19+3.2}))
-    remember(input)
-    input[0].at=4.6
-    const saved=lastTurn()
-    assert.equal(saved[0].at,3.2)
-    const replay=moves(saved)
-    assert.deepEqual(replay.map(s=>s.action),order)
-    same(replay.map(s=>s.at),[0,2*beat])
-    for(const {at} of replay)close(replayTime(replay,at),at)
-    const reference=moves([])
-    const finish=solvedAt(reference)
-    for(let t=finish-crossingSeconds;t<finish+.51;t+=1/60){
-      const actual=fromMoves(replay,replayTime(replay,t))
-      const expected=fromMoves(reference,t)
-      close(actual.travel,expected.travel)
-      close(actual.finish,expected.finish)
-      close(actual.turn,1)
+test('The same legal route survives chapter jumps, scrubbing and reduced motion',()=>{
+  let next=1
+  for(const [chapter,events] of Object.entries(wheelCues)){
+    let cursor=0
+    for(const e of events){
+      const step=sequence[e.move-1]
+      assert.equal(e.move,next++)
+      assert.ok(e.at-e.lead>=cursor-1e-9)
+      cursor=e.at+e.duration
+      assert.deepEqual(position(chapter,e.at-e.lead).state,step.before)
+      assert.ok(legal(step.before).includes(step.move))
+      assert.equal(e.action,step.move==='turn'?'turn':step.before.bells!==step.after.bells?'bell':'roll')
+      const tap=contact(chapter,e.at)
+      close(tap.phase,.8)
+      assert.deepEqual(tap.step,step)
+      assert.equal(position(chapter,e.at).move,step.move)
+      close(position(chapter,e.at+e.duration*.5).progress,.5)
+      const result=position(chapter,cursor)
+      assert.deepEqual(result.state,play(step.before,step.move))
+      assert.equal(result.finish,0)
+      assert.equal(result.move,undefined)
+      if(e.action==='bell')assert.equal(result.arrival,0)
+      assert.deepEqual(position(chapter,0,true),position(chapter,100,true))
+      assert.equal(position(chapter,e.at,true).move,undefined)
     }
-    assert.ok(solvedAt(replay)+158*beat<77.87)
-    const first=fromMoves(replay,beat)
-    assert.equal(first.turn>0,order[0]==='turn')
-    assert.equal(first.travel>0,order[0]==='release')
-    for(const reduced of [false,true]){
-      const end=fromMoves(replay,77.87-158*beat,reduced)
-      close(end.travel,distance)
-      close(end.turn,1)
-    }
+  }
+  assert.equal(next,12)
+  const j=position('july',76.56)
+  assert.deepEqual(position('july',69.8).state,position('march',15).state)
+  assert.equal(j.state.at,1)
+  assert.equal(j.state.bells,0)
+  assert.deepEqual(j.state,position('august',60.2).state)
+  assert.deepEqual(marbleLens(j),marbleLens(position('august',61)))
+  assert.deepEqual(position('august',bellAt-.001).state.bells,0)
+  assert.deepEqual(position('august',bellAt).state.bells,1)
+  for(const chapter of ['march','july','august']){
+    const end=position(chapter,100)
+    assert.deepEqual(position(chapter,1,true).state,end.state)
+    assert.equal(end.finish,0)
   }
 })

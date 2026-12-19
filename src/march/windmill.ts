@@ -17,7 +17,7 @@ export function model(c:C,texture:HTMLImageElement,x:number,y:number,k:number,ro
 }
 export const atRest=-.82
 export const onCoast={x:719,y:371,k:1.87}
-export const onBoard={x:787,y:193,k:1.008}
+export {tower as onBoard} from '../windmill/geometry.ts'
 export function photograph(c:C,photo:HTMLImageElement,tex?:HTMLImageElement){
   c.drawImage(photo,0,0,1000,562.5)
   if(tex)model(c,tex,onCoast.x,onCoast.y,onCoast.k,atRest)

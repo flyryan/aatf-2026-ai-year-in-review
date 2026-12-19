@@ -1,16 +1,27 @@
-import {type C,type Point,ease,oval,paint,type,tint,spot,TAU} from '../overture/paint.ts'
-import {rand, sat} from '../stage/math.ts'
+import {type C,type Point,ease,mix,oval,paint,type,tint,spot,TAU} from '../overture/paint.ts'
+import {rand} from '../stage/math.ts'
+import {dolly} from '../march/camera.ts'
+import {reveal} from '../july/frame.ts'
+import {bells,marbleLens} from '../windmill/geometry.ts'
+import {glass} from '../march/marble.ts'
+import {bellAt,position} from '../windmill/film.ts'
+import {game} from '../windmill/draw.ts'
 import {beat,cues,gameCount} from './timing.ts'
-import {type Shot,alpha,amber,at,box,cream,edge,filament,flare,lens,mint,plane,plate,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,at,box,cream,edge,filament,flare,lens,mint,plane,plate,view,zoom,shot} from './stage.ts'
 
 // Same mounted glass before, during and after the shutdown.
 const project=plane([671,202],[865,118],[879,448],[678,444])
 const centre=project(.52,.47)
 
 function wallCam(w:number,h:number,t:number){
-  const enter=ease(50.96,53.42,t),play=ease(57.29,60.55,t),go=ease(62.94,65.2,t)
+  const enter=ease(50.96,53.42,t),play=ease(57.29,60.02,t)
   const f=view(w,h,...centre,640,351,.695,.51,.631)
-  return zoom(f,...centre,.899+enter*.115+.136*play+1.92*go,w*(.51*(1-enter)-go*.155))
+  const close=zoom(f,...centre,.899+enter*.115+.136*play,w*.51*(1-enter))
+  if(t<=60.2)return close
+  const target=tray(w,h,61)
+  const [x,y]=at(target,anchor.x,anchor.y)
+  const match=shot(w,h,...node,target.width*.219,x/w,y/h)
+  return dolly(close,match,...node,ease(60.2,61,t))
 }
 export const boardCenter=(w:number,h:number,t:number)=>at(wallCam(w,h,t),...centre)
 const paper=['#76d9cc','#d68149','#9ab0f2','#e7c67d','#e18083']
@@ -22,6 +33,15 @@ const tiles=Array.from({length:25},(_,i)=>{
   const [p,q]=project((k+.5)/5*.936+.032,(r+1.5)/5*.694+.118)
   return {x,y,u,v,p,q,r,k,maze,delay:(k+r)*beat*.36+.055*(r%2),ink:paper[(4*r+k+Math.floor(rand(1416*i)*13))%5]}
 })
+
+// The middle tile has a lit square in its third column. Match that
+// square to the marble where July left it, even after a direct seek.
+const anchor=marbleLens(position('july',80))
+const node:Point=(()=>{
+  const {x,y,p,q,maze}=tiles[12]
+  const row=(maze[2]-2)*5.72/35
+  return [x+row*(p-x),y+row*(q-y)]
+})()
 
 function info(c:C,text:string,u:number,v:number,em:number,color:string,limit:number){
   const [x,y]=project(u,v),[p,q]=project(u+.044,v),[i,j]=project(u,v+.044)
@@ -75,7 +95,7 @@ function racks(c:C,t:number,low:boolean){
       oval(c,-11.8,11.6,1.2,1.2,shade)
       spot(c,-11.8,11.6,4,4,shade+(off>.7?'35':'b9'),shade+'00')
     })
-    const done=low?play:ease(59.01+delay*2.57,59.45+delay*2.57,t)
+    const done=low?play:ease(58.42+delay*.94,58.81+delay*.94,t)
     if(wake>0)alpha(c,wake,()=>{
       const path=new Path2D()
       for(let j=0;j<5;j++){
@@ -112,29 +132,80 @@ function racks(c:C,t:number,low:boolean){
   c.restore()
 }
 
+function tray(w:number,h:number,t:number){
+  const full=view(w,h,670,256,989,599,.685,.51,.609)
+  const closer=view(w,h,622,204,638,381,.677,.496,.61)
+  return dolly(full,closer,612,181,ease(61.33,63.98,t))
+}
+
 export const boards:Shot=(c,w,h,t,a,low)=>{
   const f=wallCam(w,h,t)
-  c.save();lens(c,f);plate(c,f,a.arcade)
-  const action=low?Number(t>=58):ease(57.65,61.65,t)
-  const loss=(low?1:ease(53.36,54.76,t))*(1-action)
-  c.fillStyle='rgba(4,14,30,'+(.114+.354*loss)+')'
-  c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)
-  racks(c,t,low)
-  const neon=(low?Number(t>=58):ease(57.88,61.52,t))
-  alpha(c,neon,()=>{
-    c.globalCompositeOperation='screen'
-    spot(c,752,275,207,238,'#82e3ee18','#5ae0d812','#45b2c400')
-    spot(c,731,497,202,46,'#51ffe528','#5a8bfd14','#5a9ffe00')
-  })
-  // From the last solved tile to the lanes in the stadium.
-  if(!low&&t>62.83){
-    const travel=sat((t-62.83)/1.39)
-    for(let i=0;i<5;i++){
-      const [x,y]=project(.868,.188+.138*i)
-      const p=(v:number):Point=>[x+v*550,y+.27*v*61+i*27*v*v]
-      filament(c,p,0,travel,i%2?amber:cream,1.32)
-      flare(c,...p(travel),23,cream,.76)
+  if(t>=61){
+    game(c,tray(w,h,t),a,'august',t,low)
+  }else{
+    c.save();lens(c,f);plate(c,f,a.arcade)
+    const action=low?Number(t>=58):ease(57.65,60.03,t)
+    const loss=(low?1:ease(53.36,54.76,t))*(1-action)
+    c.fillStyle='rgba(4,14,30,'+(.114+.354*loss)+')'
+    c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)
+    racks(c,t,low)
+    const neon=low?Number(t>=58):ease(57.88,60.02,t)
+    alpha(c,neon,()=>{
+      c.globalCompositeOperation='screen'
+      spot(c,752,275,207,238,'#82e3ee18','#5ae0d812','#45b2c400')
+      spot(c,731,497,202,46,'#51ffe528','#5a8bfd14','#5a9ffe00')
+    })
+    if(t>60){
+      alpha(c,ease(60,60.48,t),()=>{
+        c.translate(...node)
+        c.scale(.219,.219)
+        glass(c,0,14,0)
+      })
     }
+    c.restore()
   }
-  c.restore()
+}
+
+// Keep a single marble in view. As the camera approaches, let the light
+// move out along the tracks from the red reflection in the glass.
+export function fromGrid(c:C,layer:C,w:number,h:number,t:number,a:Parameters<Shot>[4]){
+  const f=wallCam(w,h,t)
+  const [x,y]=at(f,...node),ratio=ease(60.37,61,t)
+  const end=tray(w,h,61)
+  const size=f.width/.219
+  const close=shot(w,h,anchor.x,anchor.y,size,x/w,y/h)
+  const camera=dolly(close,end,anchor.x,anchor.y,ease(60.75,61,t))
+  game(layer,camera,a,'august',t)
+  reveal(c,layer,x,y,ratio**1.54,.161)
+  const r=anchor.r*w/size
+  flare(c,x,y,6.7*r,amber,.86*Math.sin(ratio*Math.PI)**2)
+}
+
+// A bell struck in the upper left sends a wave across the board. The
+// lines straighten into the lane markings under the runner’s feet.
+export function ringOut(c:C,next:C,w:number,h:number,t:number){
+  const f=tray(w,h,t)
+  const [x,y]=at(f,bells[0][0],bells[0][1]-24)
+  const k=w/f.width,age=t-bellAt
+  const u=ease(.36,1.88,age)
+  reveal(c,next,x,y,u**1.38,.17)
+  const far=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))
+  const r=far*u**1.38*1.17
+  if(age<0||age>1.88)return
+  const level=ease(.04,.28,age)*(1-ease(1.13,1.66,age))
+  alpha(c,level,()=>{
+    const forward=ease(.64,1.63,age)
+    const floor=h*(w/h<1.12?.827:.866)
+    const scale=w/h<1.12?Math.min(w/480,h/638):Math.min(w/712,h/425)
+    for(let i=0;i<5;i++){
+      const radius=15*k+age*23*k+r*(.86+i*.024)+i*8*k
+      const arc=(v:number):Point=>{
+        const angle=-.42+v*3.08
+        const lane=[-53,-34,-9,27,77][i]
+        return [mix(x+radius*Math.cos(angle),w*(1.16-v*1.32),forward),
+          mix(y+radius*Math.sin(angle),floor+lane*scale,forward)]
+      }
+      filament(c,arc,0,ease(.02,.61,age),i%2?amber:cream,Math.min(3,1.11*k))
+    }
+  })
 }

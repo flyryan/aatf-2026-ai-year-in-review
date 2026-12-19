@@ -5,9 +5,9 @@ import {existsSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {chromium, webkit} from 'playwright'
-import {sequence} from './replay.ts'
-import {guided, guideDuration, guideStops} from './guide.ts'
-import {CUP, MILL, neighbors} from './puzzle.ts'
+import {sequence} from '../../src/windmill/replay.ts'
+import {guided, guideDuration, guideStops} from '../../src/windmill/guide.ts'
+import {CUP, MILL, neighbors} from '../../src/windmill/puzzle.ts'
 
 const out = resolve('working/qa/windmill')
 const url = pathToFileURL(out+'/Windmill.html').href
@@ -87,7 +87,7 @@ async function layout(p,width,height) {
 }
 async function touchAndKeyboard() {
   const p = await open(390,844,true)
-  await click(p,'sound')
+  await click(p,'gameSound')
   await audit(p)
   for (const [w,h] of [[1280,720],[1440,900],[2560,1080],[1024,768],[844,390],[568,320],
     [768,1024],[820,780],[600,560],[320,568],[360,640],[390,844]]) {
@@ -110,7 +110,7 @@ async function touchAndKeyboard() {
       assert.equal(await p.locator('#count').textContent(),'7 moves')
     }
   }
-  assert.match(await p.locator('#status').innerText(),/shortest/)
+  assert.match(await p.locator('#playStatus').innerText(),/shortest/)
   assert.equal((await audio(p)).contexts,0)
   await audit(p)
   await click(p,'undo')
@@ -141,7 +141,7 @@ async function touchAndKeyboard() {
       ['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][neighbors[i].indexOf(step.move)]
     await p.keyboard.press(key)
   }
-  assert.match(await p.locator('#status').innerText(),/shortest/)
+  assert.match(await p.locator('#playStatus').innerText(),/shortest/)
   await p.keyboard.press('u')
   assert.equal(await p.locator('#count').textContent(),'23 moves')
   assert.equal(await p.evaluate(() => document.activeElement.dataset.place),'2')
@@ -236,10 +236,10 @@ async function playback() {
     const expected = Math.max(0,s.begin-guided[0].begin-.22)
     assert.ok(Math.abs(active.starts[prior+1+i].t-first.t-expected)<.001)
   }
-  await click(p,'sound')
+  await click(p,'gameSound')
   const muted = await audio(p)
   assert.ok(muted.disconnected >= muted.starts.length)
-  await click(p,'sound')
+  await click(p,'gameSound')
   assert.ok((await audio(p)).starts.length > muted.starts.length)
   await p.evaluate(() => window.dispatchEvent(new Event('blur')))
   assert.equal(await p.locator('#mode').innerText(),'Paused')
@@ -249,7 +249,7 @@ async function playback() {
   await seek(8.23)
   const afterSeek = await audio(p)
   assert.equal(afterSeek.starts.length,afterSeek.disconnected)
-  await click(p,'sound')
+  await click(p,'gameSound')
   await seek(0)
   await p.evaluate(() => {
     window.framesAt=[]

@@ -32,7 +32,7 @@ export const news:Story[]=[
    description:'Most of the fans on the board stop. OpenAI also cited separate security tests of Astra. Its largest planned run was still on hold.'},
   {at:august.arc,day:'NVIDIA AVO  ·  August 21, 2026',
    lines:['Claude Opus 5 helped','NVIDIA clear all',['183 public',1.23],['ARC-AGI-3 levels.',1.08]],
-   description:'The lights return as 25 puzzle boards. They tally completed levels. July’s score also measured moves.'},
+   description:'NVIDIA’s system finished every level in 25 public games. July’s score also measured moves. In AATF’s game, the marble rings the first bell. The bridge still needs the second.'},
   {at:august.race,day:'Beijing  ·  August 23, 2026',
    lines:['An autonomous','humanoid robot','ran 1,500 meters in',['2:21.64.',1.36]],
    description:'A robot runs past the stands. The previous year’s winner took 6:34.40 at the same distance.'},

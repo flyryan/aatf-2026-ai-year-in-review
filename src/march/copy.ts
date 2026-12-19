@@ -18,11 +18,11 @@ export const shots:Shot[]=[
   {at:158,date:gameDate,
     headline:['AI agents had to learn',['55 games',1.36],'without instructions.'],
     detail:[],
-    scene:'In AATF’s own illustration, a red marble stops where the track ends. A bridge turns to connect two islands.'},
+    scene:'In AATF’s game, a tap sends a red marble onto the first of nine wheels. The rails ahead don’t line up.'},
   {at:162.8,date:gameDate,
     headline:['Claude Opus 4.6','ranked first with',['0.51%.',1.85]],
     detail:['Human players set the 100%','baseline for moves per level.'],
-    scene:'The launch score reflects levels cleared and moves taken. The marble crosses the bridge and starts the windmill.'}
+    scene:'The launch score reflects levels cleared and moves taken. Both bells are dark. The marble has made one move and the windmill is still.'}
 ]
 export const descriptions:[number,string][]=shots.map(({at,date,headline,detail,scene})=>
   [at,[date.replace('  ·  ','. ')+'.',sentence(headline),sentence(detail),scene].filter(Boolean).join(' ')])

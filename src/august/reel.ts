@@ -14,7 +14,7 @@ import {eye,orbit,prepareOrbit,mist,rider} from './orbit.ts'
 import {almanac,meridian,pin,preparePaper,releasePaper} from './almanac.ts'
 import {phone,toChart,work} from './window.ts'
 import {through as throughScreen} from './passage.ts'
-import {boards} from './board.ts'
+import {boards,ringOut,fromGrid} from './board.ts'
 import {astra,vanishing} from './constellation.ts'
 import {editor,hub,loadReel} from './projector.ts'
 import {watermark} from './wordmark.ts'
@@ -36,13 +36,13 @@ export class August{
   private warm:(t:number)=>void
   static async load(canvas:HTMLCanvasElement){
     const [previous,plates]=await Promise.all([July.load(canvas),augustArt()])
-    return new August(canvas,previous,{...plates,passenger:previous.windowSeat})
+    return new August(canvas,previous,{...plates,...previous.playset,passenger:previous.windowSeat})
   }
   constructor(private canvas:HTMLCanvasElement,private previous:July,private a:AugustArt){
     this.c=canvas.getContext('2d',{alpha:false})!
     const flight=[a.cyclone,a.earth,a.passenger]
     const entries=[[a.causeway,a.passenger],flight,[a.calendar],[a.ring],[a.editor,a.cloudport],
-      [a.cloudport,a.handset,a.interpreter,a.wave],[],[a.tray],[a.arcade],[a.track],[a.chronograph],
+      [a.cloudport,a.handset,a.interpreter,a.wave],[],[a.tray],[a.arcade,a.board,a.plaster],[a.track],[a.chronograph],
       [a.isolation],[a.clinic,a.thames,a.lookout]]
     // A direct visit starts above the viaduct. The preceding landscape
     // is already available when the train actually comes from July.
@@ -85,6 +85,7 @@ export class August{
     }else shots[next<0?shots.length-1:next-1](c,w,h,t,a,low)
     // Hold the passenger and the sill together as the storm fills the
     // window. The same circular reveal takes both into the station.
+    if(!low&&t>60.37&&t<61)fromGrid(c,this.layer(w,h),w,h,t,a)
     if(next===2)rider(c,w,h,t,a.passenger,low)
     if(next===-1||low||t<=cuts[next]-ranges[next])return
     const layer=this.layer(w,h)
@@ -103,7 +104,7 @@ export class August{
       case 6: toChart(c,layer,w,h,t);break
       case 7: wipe(c,layer,p,1,-.04);break
       case 8: wipe(c,layer,p,-1,-.22);break
-      case 9: wipe(c,layer,p,1,.02);break
+      case 9: ringOut(c,layer,w,h,t);break
       case 10: through(visor(w,h,t),die(w,h,t),.49);break
       case 11: through(pinOut(w,h,t),signal(w,h,t));break
       case 12: through(signal(w,h,t),lamp(w,h,t),.32);break

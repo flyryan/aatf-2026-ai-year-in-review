@@ -1,5 +1,5 @@
 import {CUP, MILL, play, start, type Move, type State} from './puzzle.ts'
-import {smooth, sat, mix} from '../../src/stage/math.ts'
+import {smooth, sat, mix} from '../stage/math.ts'
 
 // Entries are destinations or quarter turns. Every frame is a consequence
 // of a legal player action, including the first release and the final roll.

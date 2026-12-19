@@ -68,7 +68,7 @@ export class July{
   // Continue the same camera, train and flight past the last July caption.
   landscape(t:number,window=true){
     const {width,height}=this.canvas
-    returnTrip(this.c,width,height,july.end+t,false,this.a,undefined,window)
+    returnTrip(this.c,width,height,july.end+t,false,this.a,window)
   }
   private layer(w:number,h:number){
     if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
@@ -155,7 +155,7 @@ export class July{
       }
       return
     }
-    returnTrip(c,w,h,t,low,this.a,()=>this.layer(w,h))
+    returnTrip(c,w,h,t,low,this.a)
   }
   frameAt(time:number,low=false){
     const t=time-july.start

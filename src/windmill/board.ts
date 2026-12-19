@@ -1,8 +1,8 @@
-import {type C, oval, paint, pulse, TAU} from '../../src/overture/paint.ts'
-import {rand} from '../../src/stage/math.ts'
-import {type Frame as View, lens, plate, shot} from '../../src/march/camera.ts'
-import {model, atRest} from '../../src/march/windmill.ts'
-import {glass} from '../../src/march/marble.ts'
+import {type C, oval, paint, pulse, tint, TAU} from '../overture/paint.ts'
+import {rand} from '../stage/math.ts'
+import {type Frame as View, lens, shot} from '../march/camera.ts'
+import {model, atRest} from '../march/windmill.ts'
+import {glass} from '../march/marble.ts'
 import {type Frame} from './replay.ts'
 import {CUP, MILL, legal} from './puzzle.ts'
 import {center, marblePosition, marbleRadius, marbleScale, tower} from './geometry.ts'
@@ -34,8 +34,41 @@ function ripples(c: C, t: number) {
   }
 }
 
+// Extend only bare wood at its painted scale. Stretching the last row
+// would turn the shadow of the front corner into a vertical streak.
+export function desktop(c:C,im:HTMLImageElement,f:View){
+  const l=f.left-1,top=f.top-1,width=f.width+2,bot=f.top+f.width*f.h/f.w+1
+  const end=562.5,shade='#160f17',sky='#091928'
+  c.fillStyle=sky
+  c.fillRect(l,top,width,bot-top)
+  c.fillStyle=shade
+  c.fillRect(l,end-1,width,Math.max(0,bot-end+1))
+  function line(y:number,height:number,flip=false){
+    c.save()
+    if(flip){
+      c.translate(0,y===0?0:2*end)
+      c.scale(1,-1)
+    }
+    const sy=y*im.height/end,sh=height*im.height/end
+    c.drawImage(im,0,sy,im.width,sh,0,y,1000,height)
+    if(l+width>999)c.drawImage(im,im.width*.985,sy,im.width*.015,sh,999,y,l+width-999,height)
+    c.restore()
+  }
+  line(0,end)
+  if(top<47){
+    if(top<0)line(0,53,true)
+    c.fillStyle=tint(c,0,-54,0,47,sky,sky+'de',sky+'00')
+    c.fillRect(l,-54,width,101)
+  }
+  if(bot>end-26){
+    if(bot>end)line(end-26,26,true)
+    c.fillStyle=tint(c,0,end-26,0,end+26,shade+'00',shade+'ad',shade)
+    c.fillRect(l,end-26,width,53)
+  }
+}
+
 export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
-  options: {surface?: () => void, hideMill?: boolean} = {}) {
+  options: {surface?: () => void, hideMill?: boolean, track?:number} = {}) {
   const {time, state, progress, move, finish} = frame
   c.save()
   lens(c,f)
@@ -43,10 +76,10 @@ export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
     c.save()
     options.surface()
     c.restore()
-  } else plate(c,art.board,f)
+  } else desktop(c,art.board,f)
   ripples(c,time)
   posts(c,frame)
-  gears(c,frame,aids)
+  gears(c,frame,aids,options.track)
   mechanisms(c,frame)
   const angle = atRest - 1.47 * (finish - .43 * (1 - Math.exp(-finish/.43)))
   if (!options.hideMill) model(c,art.plaster,tower.x,tower.y,tower.k,angle)

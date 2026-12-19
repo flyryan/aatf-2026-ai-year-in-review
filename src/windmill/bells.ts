@@ -1,4 +1,4 @@
-import {type C, type Point, ease, oval, paint, pulse, spot, tint} from '../../src/overture/paint.ts'
+import {type C, type Point, ease, oval, paint, pulse, spot, tint} from '../overture/paint.ts'
 import {bellAt} from './puzzle.ts'
 import {bells, center, crossing} from './geometry.ts'
 import {bolt, brass, edge, light, line} from './gears.ts'

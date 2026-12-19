@@ -24,39 +24,14 @@
 #challenge{display:none;color:var(--honey);font:700 15px Gotham,sans-serif;padding:0 .65em;white-space:nowrap;text-decoration:underline;text-underline-offset:.25em}
 [data-state=end] #challenge{display:inline-grid}
 #challenge:hover{color:var(--ivory)}
-#playroom{background:#071624;color:var(--ivory);margin:0;border:none;padding:var(--edge) var(--pad);overflow:hidden;max-width:none;max-height:none;width:100%;height:100%}
+#playroom{background:var(--dusk);color:var(--ivory);margin:0;border:none;padding:0;overflow:auto;max-width:none;max-height:none;width:100%;height:100%}
 #playroom::backdrop{background:var(--dusk)}
-#water,#water canvas{position:absolute;inset:0;width:100%;height:100%}
-#water button{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;touch-action:manipulation}
-#water #rotate{aspect-ratio:1.44}
-#water button[aria-disabled=true]{pointer-events:none;outline:none}
-#water button:not([aria-disabled])::after{content:"";position:absolute;inset:3%;border-radius:50%;border:2px solid #fff0b3;box-shadow:0 1px 2px 1px #15151590;pointer-events:none}
-#water button:focus-visible::after,#water button:hover::after{display:none}
-#playroom.motion #water button::after{animation:showMove 1.7s ease-out 2 both}
-@keyframes showMove{
-  0%{opacity:0;transform:scale(.78)}
-  27%{opacity:.94}
-  100%{opacity:0;transform:scale(1.19)}
-}
-#water button:hover:not([aria-disabled]),#water button:focus-visible:not([aria-disabled]){outline:3px solid #fff3cd;outline-offset:2px;box-shadow:0 2px 12px #23191899}
-#gameControls,#gameTitle{position:absolute;z-index:1;left:max(5.8vw,env(safe-area-inset-left));width:28%;margin:0}
-#gameTitle{top:max(9%,env(safe-area-inset-top));font:900 clamp(1.2rem,min(3.65vw,6.8vh),4.25rem)/1.04 Gotham,sans-serif;letter-spacing:-.02em;pointer-events:none;text-wrap:balance}
-#gameControls{bottom:max(10%,env(safe-area-inset-bottom));display:flex;align-items:center;column-gap:1.35em;flex-wrap:wrap}
-#gameControls p{flex:1 0 100%;min-height:3.9em;font:600 clamp(1rem,min(2.08vw,4.55vh),2rem)/1.3 Work,sans-serif;margin:0 0 .45em;text-wrap:balance}
-#gameControls button{font:700 clamp(.875rem,1.5vw,1.125rem) Gotham,sans-serif;color:var(--honey);text-decoration:underline;text-underline-offset:.26em}
-#gameControls button:hover{color:var(--ivory)}
-.solved #playStatus{color:var(--honey)}
-@media(max-aspect-ratio:28/25){
-  #gameTitle,#gameControls{width:89%;text-align:center;justify-content:center}
-  #gameTitle{font-size:clamp(1.12rem,min(6.7vw,6vh),3rem);top:max(6%,env(safe-area-inset-top))}
-  #gameControls{bottom:max(3%,env(safe-area-inset-bottom));column-gap:2em}
-  #gameControls p{position:fixed;top:max(17vh,calc(env(safe-area-inset-top) + 4rem));left:8%;width:84%;min-height:0;font-size:clamp(1rem,4.6vw,1.42rem);pointer-events:none}
-  #water::after{content:"";inset:0;position:absolute;background:linear-gradient(#061621 0%,#061621d4 18%,transparent 33%,transparent 79%,#061621 99%);pointer-events:none}
-}
-@media(max-width:760px) and (min-aspect-ratio:28/25){
-  #gameControls{column-gap:.86em;bottom:5%;width:31%}
-  #gameControls button{font-size:.83rem}
-  #gameTitle{width:30%}
+#returnFilm{position:absolute;top:max(env(safe-area-inset-top),3.5vh);right:max(3vw,env(safe-area-inset-right));display:flex;align-items:center;gap:.44em;background:#071722d9;padding:0 1em 0 .64em;min-height:44px;border-radius:44px;font:600 1rem Work,sans-serif}
+#returnFilm:hover{color:var(--honey)}
+#returnFilm svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-aspect-ratio:6/5){
+  #returnFilm{right:auto;left:max(env(safe-area-inset-left),1.5vw);top:calc(max(4svh,env(safe-area-inset-top)) + .55 * clamp(1.19rem,6.15vw,2.95rem) - 22px);padding:0;width:44px;justify-content:center}
+  #returnFilm span{display:none}
 }
 @media(max-width:655px){
   [data-state=end] #elapsed{display:none}
@@ -75,9 +50,4 @@
   [data-state=end] #bar .buttons{gap:0;justify-content:space-between}
   #bar #challenge,#bar #info{font-size:14px;padding-inline:3px}
   #bar #replay{font-size:14px;width:81px}
-}
-@media(max-height:350px) and (min-aspect-ratio:28/25){
-  #gameControls p{font-size:.94rem;min-height:0}
-  #gameControls{bottom:2%;width:38%}
-  #gameTitle{top:5%;font-size:1.1rem}
 }

@@ -2,8 +2,8 @@ import {type C,ease,mix} from '../overture/paint.ts'
 import {lens,closeup} from './camera.ts'
 import {inDisplay,photoPlane} from './desktop.ts'
 import {model,atRest,photograph,onCoast,onBoard} from './windmill.ts'
-import {harborCamera,modelBoard} from './harbor.ts'
-import {scripted} from './route.ts'
+import {harborCamera} from './harbor.ts'
+import {game} from '../windmill/draw.ts'
 
 const coast=document.createElement('canvas')
 let oldPhoto:HTMLImageElement|undefined
@@ -21,8 +21,8 @@ function resolve(w:number,h:number,photo:HTMLImageElement){
 // sea on the monitor turns over, tile by tile, to reveal the wooden model.
 export function reveal(c:C,w:number,h:number,t:number,plaster:HTMLImageElement,board:HTMLImageElement,photo:HTMLImageElement){
   resolve(w,h,photo)
-  const state=scripted(t),f=harborCamera(w,h,state)
-  modelBoard(c,f,state,plaster,board,false)
+  const f=harborCamera(w,h,t)
+  game(c,f,{board,plaster},'march',t,false,{hideMill:true})
   const cols=w<h?9:13,rows=w<h?13:9
   const pivot=pose.e/w
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){

@@ -1,7 +1,8 @@
 import {type C,ease,spot,paint} from '../overture/paint.ts'
-import {type Frame,dolly,lens,plate} from '../march/camera.ts'
-import {harborCamera,modelBoard} from '../march/harbor.ts'
-import {scripted} from '../march/route.ts'
+import {type Frame,dolly,lens} from '../march/camera.ts'
+import {harborCamera} from '../march/harbor.ts'
+import {game} from '../windmill/draw.ts'
+import {desktop} from '../windmill/board.ts'
 import {backEdge} from './bench.ts'
 import {panEnd} from './timing.ts'
 
@@ -18,7 +19,7 @@ export function inDrawing(f:Frame,x:number,y:number,s:number):Frame{
   return {...f,left:(f.left-x)/s,top:(f.top-y)/s,width:f.width/s}
 }
 export function panToKey(end:Frame,t:number){
-  const from=harborCamera(end.w,end.h,scripted(11))
+  const from=harborCamera(end.w,end.h,11)
   // Ease into the move, stay wide while both props are in the shot,
   // and settle on the key before bringing in the first line of April.
   const u=ease(0,panEnd,t)
@@ -48,20 +49,20 @@ export function panToPaper(before:Frame,sketch:Frame,base:Frame,t:number){
 }
 
 // Follow the outline of the brass corners and the bottom of the box.
-// The rolling ball, mechanism, flowers and turning sails stay live.
+// Waves continue under the wheels. The marble stays at its first stop.
 const rim='M367 339 Q365 332 376 323L396 300L403 297L554 122L554 117L579 92Q584 87 595 90L954 165Q970 167 968 180L966 211L962 217L965 220L961 253L833 477L833 485L806 529Q803 535 792 532L385 416Q377 415 377 407L373 374Z'
 export function passBoard(c:C,move:ReturnType<typeof panToKey>,t:number,g:Board,ground:C){
   const {board,k}=move
   if(board.left>978)return
   const room=ease(.015,.37,k)
-  modelBoard(c,board,scripted(11+t),g.plaster,g.board,true,(ctx,im,f)=>{
-    if(!room){plate(ctx,im,f);return}
+  game(c,board,g,'march',11+t,false,{surface(){
+    const ctx=c,im=g.board,f=board
+    if(!room){desktop(ctx,im,f);return}
     if(room<1){
-      // March's wood grain includes several overlapping edge tiles.
-      // Change the light on that surface once, after joining the tiles.
+      // Composite the whole tabletop once, including its outer shadow.
       const layer=ground.canvas
       if(layer.width!==f.w||layer.height!==f.h){layer.width=f.w;layer.height=f.h}
-      ground.save();lens(ground,f);plate(ground,im,f);ground.restore()
+      ground.save();lens(ground,f);desktop(ground,im,f);ground.restore()
       ctx.save();ctx.resetTransform();ctx.globalAlpha*=1-room
       ctx.drawImage(layer,0,0)
       ctx.restore()
@@ -79,5 +80,5 @@ export function passBoard(c:C,move:ReturnType<typeof panToKey>,t:number,g:Board,
     ctx.clip(new Path2D(rim))
     ctx.drawImage(im,0,0,1000,562.5)
     ctx.restore()
-  })
+  }})
 }
