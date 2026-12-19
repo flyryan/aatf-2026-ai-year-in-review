@@ -24,6 +24,10 @@ through=SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("through-s
 
 
 def london(f):
+    # Paper crosses the railing while August's final line is still in view.
+    # The first pass starts inside the two-second pickup of this movement.
+    f.gust(-1.49,-25.5,(.71,-.07),1.02,(178,5250))
+    f.add(-1.82,sample("sheet",1.46,.12,.86,(510,5900)),-32.1,(.7,.01),.082,.136,.07)
     f.gust(.42,-28.5,(.49,-.42),.63)
     f.gleam(.43,2.24,-31,(.45,.16),74,7)
     f.ring(2.36,81,-28,.31,.95)
