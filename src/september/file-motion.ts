@@ -46,5 +46,9 @@ export function readingDesk(w:number,h:number,t:number){
   const width=travel(t,[[159.19,885],[160.63,694],[161.6,536],[162.96,417],[165.94,361],[167.52,598],[169.43,817]])
   const span=phone?Math.max(mix(335,218,reveal),width*.74*w/h):Math.max(width*.865,width*w/(1.78*h))
   const x=mix(651,571,following),y=travel(t,[[159.19,342],[160.7,349],[161.55,350],[162.88,264],[165.99,244],[167.41,339],[169.42,344]])
-  return {w,h,width:span,left:x-span*(phone?.5:.688),top:y-span*h/w*(phone?.627:.505)}
+  // On a tablet the caption sits over the drawer. Track the tab early,
+  // then let the camera settle while the file turns towards the reader.
+  const lift=phone?ease(.48,.71,w/h)*travel(t,[[161.31,0],[162.33,.1],[163.51,.057],[166.65,.05],[167.63,0]]):0
+  const anchor=phone?.627+lift:.505
+  return {w,h,width:span,left:x-span*(phone?.5:.688),top:y-span*h/w*anchor}
 }

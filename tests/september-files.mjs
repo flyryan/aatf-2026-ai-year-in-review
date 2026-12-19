@@ -34,3 +34,18 @@ test('the entire Medicare file stays visible on desktop and phone for the readin
     }
   }
 })
+
+test('the raised tab clears the last line of the caption while turning on tablets',()=>{
+  // The caption starts at .057h and can occupy .319h plus descenders.
+  for(const aspect of [.71,.75,.8,.9,1,780/710,1.119]){
+    for(let i=0;i<=620;i++){
+      const t=161.18+i/100
+      const {width,top}=readingDesk(aspect,1,t)
+      const point=filing(t).sheet(target).point
+      for(const [x,y,z] of [[-47,-7,-2],[-18,-7,-2],[-51,0,0],[51,0,0]]){
+        const edge=(point(x,y,z)[1]-top)*aspect/width
+        assert.ok(edge>.401,`tab at ${edge.toFixed(3)} on aspect ${aspect} at ${t}`)
+      }
+    }
+  }
+})
