@@ -1,0 +1,10 @@
+{
+  "prompt": "Paint a single background illustration in exact straight-on flat architectural elevation, filling a square. Subject is ONE full bay of fitted library book shelving in the immense brass observatory, viewed exactly perpendicular to the wall with absolutely no perspective. Five shelves of hardcover books tight side by side, tall narrow volumes of slightly varying heights, worn blue-black and teal leather binding, tiny graceful blind stamping without legible letters or icons, occasional wine red, muted ochre or steel blue, subtle glints of gold foil across the spines. Match the exquisite hand-inked animated-film period linework and softly lit bronze details in the reference, quiet and dignified. Each long horizontal shelf has a thin polished brass lip. Solid walnut uprights on the extreme left and right 2% edges only, top and bottom rails at the edges, all perfectly parallel lines. Squared off. This whole frame is book spines all the way out to every edge of the picture. Designed to repeat side by side across many library bays. NO solid frame around the outside of this image, vignette, characters, backlight, shine, particles, globes, adjacent walls, floor, window, ceiling, sky, text, glow or logos. The painting is a texture to be wrapped around the 3D interior of the library.",
+  "refs": [
+    "masters/september-dome.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 1024
+}

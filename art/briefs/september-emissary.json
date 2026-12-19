@@ -1,0 +1,11 @@
+{
+  "prompt": "Production animation component on transparent background, exactly one perfect tiny steampunk firefly automaton from this world. Exquisitely hand-painted high-end 2D feature animation, fine confident dark ink edge, brass edged instrument, a tiny copper head on the left, russet enamel thorax, clear glass abdomen on the RIGHT like a miniature vacuum lightbulb containing one softly glowing ivory gold filament. A few tiny clockwork legs neatly tucked in flight underneath, antennae. Show ONLY the wingless body, wings will be attached by animator. Crop complete object from front antenna tips on left to tail end fully in frame on right, a STRICT side profile flying horizontally left. Face understated and beautiful, compact simple proportions, two-thirds of total body length is the elegant illuminated teardrop bulb. A miniature sculpture designed by the most skilled Victorian jeweler. No gears outside body. NO wings visible, no background, no person, no shadow, no glare outside, no words, no particle trails. Transparent alpha cel.",
+  "refs": [
+    "masters/september-reservoir.png",
+    "masters/april-glasswing.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1152
+}

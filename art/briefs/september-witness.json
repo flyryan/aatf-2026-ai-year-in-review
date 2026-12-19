@@ -1,0 +1,12 @@
+{
+  "prompt": "Create one clean isolated 2D cel with a transparent alpha background. Reproduce ONLY the little standing Skunky character from the lower right of the first picture, drawn large in exactly the SAME pose, in the same drawing style. Full body head to feet and entire fluffy curled tail. He is standing turned away in rear three-quarter profile facing LEFT, white forelock and dark muzzle visible in profile, wide eyes gazing up in innocent wonder, ears cocked. LEFT arm is nearest viewer, reaches a little forward with both paws side by side resting together over an invisible handrail, all four paws visible. His little red neckerchief has loose ends on the right blowing back in a breeze, off his shoulders and away from his ears. Feet flat, tail not cut off. Original character proportions from the references, iconic white tail stripe, hand drawn gold rimlight from the left touching his fur, soft teal backlight on right side in shadow, charcoal fur with original thin circuit traces on arms and tail, warm golden highlights and fine outline ink, beautiful crisp clean cel, 2D. No foreground and no railing drawn. No halo, no shadow cast, no white sticker outline, no environment, no floor, no text. One small character and nothing else.",
+  "refs": [
+    "masters/september-reservoir.png",
+    "masters/august-lookout.png",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1152
+}

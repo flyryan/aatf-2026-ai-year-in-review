@@ -1,0 +1,10 @@
+{
+  "prompt": "Create the perfectly clean background plate of this hand-painted animation shot. Precisely preserve the glass and brass observatory architecture from this reference, with these specific changes. Empty building, clean wall, no silhouettes, NO LIGHT SPIRAL, NO GOLD SPARKS, NO FOG, NO LETTERS, NO HEADLINE, NO CHARACTERS AND NO FOREGROUND RAILING. Empty of props. All shadows and details of the structure are visible ACROSS THE ENTIRE FRAME all the way to the left edge where the headline was. Symmetrically center the ceiling dome and the circular pool at 50% width, with the far edge of the shallow pool at 73% height ITS OPPOSITE EDGE VISIBLE HERE NEAR THE VIEWER at 90% of frame height. Match a real circular pool seen in perspective, NO rail whatsoever, only a narrow rim set into the polished dark floor. Water surface almost completely smooth, ink-blue and peacock teal with very sparse tiny glints. Twilight outside that glorious brass gridded dome of windows, rich warm metallic detailing, elegant dark navy shadows, a few stars beyond the glass, glow of an unseen golden light source only reflected on the structure. No objects on the water. Dreamy hand painted feature animation with fine architectural lines. This is the background behind animated characters. No writing or symbols.",
+  "refs": [
+    "masters/september-reservoir.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2160
+}
