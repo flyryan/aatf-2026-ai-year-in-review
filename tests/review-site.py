@@ -308,8 +308,13 @@ with sync_playwright() as pw:
     game(p)
     activate(p,'#replay')
     state(p,'playing')
+    # A late chapter jump can leave the opening art unloaded. On replay,
+    # wait for the first moving frame before leaving the page. The document
+    # may have already reached networkidle long before the replay request.
+    wait_for(p,"!track.paused && !track.seeking && track.currentTime > .15 && !document.getElementById('screen').hasAttribute('aria-busy')")
     assert read(p)<2
     p.keyboard.press('k')
+    state(p,'paused')
     p.wait_for_load_state('networkidle')
     p.goto('about:blank')
     p.goto(base+'#t=169')
