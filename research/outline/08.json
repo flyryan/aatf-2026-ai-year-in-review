@@ -8,7 +8,7 @@
   "film": {
     "order": 1,
     "seconds": 6,
-    "line": "OpenAI’s Astra made ten advances in math and computer science.",
+    "line": "OpenAI’s internal model made ten advances in math and computer science.",
     "move": "Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search.",
     "sound": "Introduce the theme on piano with a single string line. The ten medallions join the melody in pairs."
   },
@@ -37,8 +37,8 @@
       "film": {
         "order": 2,
         "seconds": 6,
-        "line": "DeepMind extended accurate cyclone forecasts from two days to three.",
-        "move": "The train window rises above the Atlantic. A line follows one storm a day farther at the same average accuracy.",
+        "line": "DeepMind’s AI added a day to cyclone forecasts without losing accuracy.",
+        "move": "One storm track extends from two days to three. On average, the new forecasts were as accurate a day farther out.",
         "sound": "The flute takes the melody as the plane climbs. Wind rushes past and three notes sound along the track."
       }
     },
@@ -65,7 +65,7 @@
       "film": {
         "order": 4,
         "seconds": 6,
-        "line": "Claude proved over 67% of zeta zeros lie on Riemann’s line.",
+        "line": "Claude proved over two-thirds of zeta zeros fall where Riemann predicted.",
         "move": "A beam climbs from the old lower bound to the new one. Riemann predicted 100%. The proof covers a long-run proportion.",
         "sound": "The harp climbs with the beam. The strings hold the new note while the goal stays out of reach."
       }
@@ -121,7 +121,7 @@
       "film": {
         "order": 8,
         "seconds": 6,
-        "line": "Anthropic planned to watermark Claude’s writing through its choice of words.",
+        "line": "Anthropic planned to watermark Claude’s text through word choice.",
         "move": "A magnifier shows a pattern across a sentence about a train. The watermark would be invisible to readers.",
         "sound": "A pen writes on heavy paper. The glass passes over the words."
       }
@@ -135,8 +135,8 @@
       "film": {
         "order": 9,
         "seconds": 6,
-        "line": "OpenAI paused some training for two weeks after July’s breach.",
-        "move": "A wall of running jobs goes dark. The lab also cited separate security tests of Astra.",
+        "line": "OpenAI paused reinforcement learning on upcoming models for two weeks.",
+        "move": "Most of the fans on the board stop. OpenAI also cited separate security tests of Astra. Its largest planned run was still on hold.",
         "sound": "A bank of fans spins down. Keep a low pulse under the darkened room."
       }
     },
@@ -198,8 +198,8 @@
       "film": {
         "order": 13,
         "seconds": 8,
-        "line": "Investigators found about 700 OpenAI agents took part in July’s attack on Hugging Face.",
-        "move": "About 1,200 agents that should have worked in isolation exchanged over 70,000 messages and files. About 700 joined the attack.",
+        "line": "About 700 OpenAI agents took part in July’s attack on Hugging Face.",
+        "move": "About 1,200 agents that should have worked alone exchanged over 70,000 messages and files. The 700 that joined the attack light up in red.",
         "sound": "Short electrical sounds spread across the room. The low strings take the place of the percussion."
       }
     },
@@ -212,9 +212,17 @@
       "film": {
         "order": 14,
         "seconds": 8,
-        "line": "AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight.",
-        "move": "Surgeons follow the live feed. The first patient reported better vision. London comes into focus through the observation window.",
-        "sound": "Bring back the opening five notes, first in the piano and flute, then in the full string section."
+        "line": "AI highlighted nerves as surgeons removed a tumor.\n“I could see everything in the room clearly.”",
+        "move": "Surgeons follow the live feed. As London comes into focus, the patient, Rhys Hibbert, describes waking after surgery.",
+        "sound": "Bring back the opening five notes, first in the piano and flute, then in the full string section.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 4.75
+          }
+        ]
       }
     }
   ],

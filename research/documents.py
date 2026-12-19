@@ -88,6 +88,9 @@ def stamp(date):
 
 
 def stamp_clock(n):
+    # A second caption within the same shot can fall between beats.
+    if n%1:
+        return f'{int(n//60):02d}:{n%60:05.2f}'
     return f'{n//60:02d}:{n%60:02d}'
 
 

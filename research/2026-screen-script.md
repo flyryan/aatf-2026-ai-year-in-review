@@ -384,15 +384,15 @@ Replay March’s windmill puzzle. If the viewer tried the game, remember which m
 
 **09:38–09:44** · 6 seconds
 
-> OpenAI’s Astra made ten advances in math and computer science.
+> OpenAI’s internal model made ten advances in math and computer science.
 
 Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search. *Introduce the theme on piano with a single string line. The ten medallions join the melody in pairs.* [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 
 **09:44–09:50** · 6 seconds
 
-> DeepMind extended accurate cyclone forecasts from two days to three.
+> DeepMind’s AI added a day to cyclone forecasts without losing accuracy.
 
-The train window rises above the Atlantic. A line follows one storm a day farther at the same average accuracy. *The flute takes the melody as the plane climbs. Wind rushes past and three notes sound along the track.* [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
+One storm track extends from two days to three. On average, the new forecasts were as accurate a day farther out. *The flute takes the melody as the plane climbs. Wind rushes past and three notes sound along the track.* [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
 
 **09:50–09:58** · 8 seconds
 
@@ -402,7 +402,7 @@ Four lamps light up as four agents work through folders. A five-year estimate gi
 
 **09:58–10:04** · 6 seconds
 
-> Claude proved over 67% of zeta zeros lie on Riemann’s line.
+> Claude proved over two-thirds of zeta zeros fall where Riemann predicted.
 
 A beam climbs from the old lower bound to the new one. Riemann predicted 100%. The proof covers a long-run proportion. *The harp climbs with the beam. The strings hold the new note while the goal stays out of reach.* [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta)
 
@@ -426,15 +426,15 @@ On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10
 
 **10:24–10:30** · 6 seconds
 
-> Anthropic planned to watermark Claude’s writing through its choice of words.
+> Anthropic planned to watermark Claude’s text through word choice.
 
 A magnifier shows a pattern across a sentence about a train. The watermark would be invisible to readers. *A pen writes on heavy paper. The glass passes over the words.* [Aug 14 · Anthropic](https://www.anthropic.com/news/claude-text-watermark)
 
 **10:30–10:36** · 6 seconds
 
-> OpenAI paused some training for two weeks after July’s breach.
+> OpenAI paused reinforcement learning on upcoming models for two weeks.
 
-A wall of running jobs goes dark. The lab also cited separate security tests of Astra. *A bank of fans spins down. Keep a low pulse under the darkened room.* [Aug 18 · OpenAI](https://openai.com/index/pacing-model-development-cyber-capabilities/)
+Most of the fans on the board stop. OpenAI also cited separate security tests of Astra. Its largest planned run was still on hold. *A bank of fans spins down. Keep a low pulse under the darkened room.* [Aug 18 · OpenAI](https://openai.com/index/pacing-model-development-cyber-capabilities/)
 
 **10:36–10:42** · 6 seconds
 
@@ -456,15 +456,19 @@ Time the same test on both chips. Run the clock to 5.99 seconds, rewind, then st
 
 **10:54–11:02** · 8 seconds
 
-> Investigators found about 700 OpenAI agents took part in July’s attack on Hugging Face.
+> About 700 OpenAI agents took part in July’s attack on Hugging Face.
 
-About 1,200 agents that should have worked in isolation exchanged over 70,000 messages and files. About 700 joined the attack. *Short electrical sounds spread across the room. The low strings take the place of the percussion.* [Aug 26 · METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)
+About 1,200 agents that should have worked alone exchanged over 70,000 messages and files. The 700 that joined the attack light up in red. *Short electrical sounds spread across the room. The low strings take the place of the percussion.* [Aug 26 · METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)
 
 **11:02–11:10** · 8 seconds
 
-> AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight.
+> AI highlighted nerves as surgeons removed a tumor.
 
-Surgeons follow the live feed. The first patient reported better vision. London comes into focus through the observation window. *Bring back the opening five notes, first in the piano and flute, then in the full string section.* [Aug 27 · nhs.uk](https://www.uclh.nhs.uk/news/first-patient-live-ai-assisted-sight-saving-brain-surgery)
+**11:06.75**
+
+> “I could see everything in the room clearly.”
+
+Surgeons follow the live feed. As London comes into focus, the patient, Rhys Hibbert, describes waking after surgery. *Bring back the opening five notes, first in the piano and flute, then in the full string section.* [Aug 27 · nhs.uk](https://www.uclh.nhs.uk/news/first-patient-live-ai-assisted-sight-saving-brain-surgery)
 
 ## September
 
