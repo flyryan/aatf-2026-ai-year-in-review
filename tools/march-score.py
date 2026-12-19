@@ -10,6 +10,7 @@ desk, room and hall as the first two chapters, all synthesized locally.
 """
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+import json
 import math
 import subprocess
 import sys
@@ -271,7 +272,7 @@ def devices():
 
 def shore():
     # The wind in January's sails returns at the edge of the photograph.
-    # Close ripples on the tray give way to wider breakers as the mill grows.
+    # Water under the gears fills the stereo field as the camera pulls back.
     for sign in (-1,1):
         o.air(156.65,1.89,-33,92,343,.41*sign,1.32,.59,.34)
         o.air(156.88,1.82,-39,560,1630,.66*sign,.96,.86,.29)
@@ -296,23 +297,16 @@ def marble(start,end,pan0,pan1,level):
     t = time(length)
     u = t/length
     # The marble picks up speed quickly then coasts to the end of the rail.
-    distance = u*u*(1.76-.76*u)
-    speed = u*(3.52-2.28*u)
+    distance = u*u*(3-2*u)
+    speed = 6*u*(1-u)
     pan = pan0+(pan1-pan0)*distance
-    turns = 8.75*length*distance
+    turns = distance
     wobble = .84+.23*np.sin(TAU*turns)+.17*j.drift(t,53)
     rumble = noise(t,93,349)*.37+noise(t,370,910)*.32+noise(t,1760,3670)*.103
     rail = np.sin(TAU*np.cumsum(173+90*speed+3.4*j.drift(t,15))/SR)
     x = (rumble+.14*rail)*wobble*(.34+.57*speed)
     place(start,x*fade(t,.12,.082),level,pan,.25,.12)
-    # A tiny imperfection in the glass returns once every revolution.
-    # The pitch of the two rails changes as the ball approaches each joint.
-    for i in range(1,int(turns[-1])+1):
-        ix = np.searchsorted(turns,i)
-        s = time(.052)
-        tone = resonance(s,[(402,.46,.011),(1284,.23,.014),(2480,.13,.01)])
-        place(start+t[ix],tone*fade(s,.001,.021),level-12.8,pan[ix],.22,.09)
-    for joint in (.08,.346,.633,.89):
+    for joint in (.12,.37,.84):
         ix = np.searchsorted(distance,joint)
         s = time(.122)
         tone = resonance(s,[(389,.55,.017),(802,.29,.034),(1921,.17,.019)])
@@ -320,31 +314,18 @@ def marble(start,end,pan0,pan1,level):
 
 
 def mechanism():
-    # The first rail ends. A slight bounce before the pivot engages.
-    o.tap(159.12,-30,-.16,.43)
-    marble(159.12,160.80,-.16,.11,-30.2)
-    for at,level in ((160.80,-25.5),(160.925,-35)):
+    # One press, one short run from the cup, one wooden stop.
+    [cue] = json.loads((ROOT / "art/windmill/cues.json").read_text())["march"]
+    at = 158 + cue["at"]
+    stop = at + cue["duration"]
+    o.tap(at,-24.5,.04,.45)
+    marble(at,stop,.04,.24,-27.4)
+    o.tap(stop,-25.7,.24,.9)
+    for at,level in ((stop,-23.5),(stop+.093,-33.5)):
         t = time(.29)
         clink = resonance(t,[(318,.74,.032),(678,.43,.036),(1475,.26,.052),
                              (2653,.23,.043),(4133,.11,.025)])
         place(at,clink*fade(t,.0011,.077),level,.11,.22,.26)
-    # Ten teeth of the brass gear engage the pinion during the swing.
-    # Inverse cosine spaces the ticks over the eased quarter rotation.
-    o.tap(161.92,-30,.25,.47)
-    for i in range(1,11):
-        u = math.acos(1-2*i/11)/math.pi
-        t = time(.104)
-        cog = resonance(t*uniform(.86,1.13),[(187,.51,.027),(324,.62,.018),
-                                              (886,.21,.012),(1512,.15,.01)])
-        cog += .41*noise(t,580,2850)*np.exp(-t/.005)
-        place(161.92+.9*u,cog*fade(t,.0018,.023),-32.5,.14+.13*u,.23,.09)
-    o.air(161.92,.9,-41,121,579,.27,.44,.46)
-    o.tap(162.82,-24,.27,1.04)
-    t = time(.19)
-    bolt = resonance(t,[(473,.64,.029),(998,.46,.023),(1841,.21,.019)])
-    place(162.844,bolt*fade(t,.0012,.036),-27,.27,.25,.18)
-    marble(163,165.65,.11,.49,-29.5)
-    o.tap(165.65,-27,.49,.65)
 
 
 def crossing():
@@ -360,8 +341,7 @@ def crossing():
             wind(at-.016,key-12,-31,.58,flute=False)
         else:
             piano(at+.013,key,-29,.18,1.36)
-    # Against the gap the high E hangs over an A pedal. The pivot resolves
-    # a suspension from D to C sharp just before the bolt drops.
+    # The first roll resolves the suspended high E.
     section(160.54,1.86,(45,52,59,62),-33,.33,.51)
     strings(160.47,2.13,76,-34,-.25,.21,.58,.62,4)
     piano(160.95,64,-26,-.18,2.07)
@@ -371,7 +351,7 @@ def crossing():
         harp(161.99+.143*i,key,-31+.97*i,.24-.11*i,1.17)
 
     # Five notes for the five terminals in the opening. Stretch the January
-    # windmill phrase so its upper D lands exactly with the red glass marble.
+    # windmill phrase over the camera move back to the whole board.
     for i,(at,root,chord) in enumerate((
         (163.00,30,(42,50,57,62)), (164.01,31,(43,50,59,66)),
         (164.85,33,(45,52,61,67)),
@@ -391,11 +371,10 @@ def crossing():
         horn(at-.061,key-12,level-5.6,span+.25)
         strings(at-.087,span+.39,key+12,level-6.4,-.35,.21,.29,.34,4)
         wind(at-.029,key+12,level-9.3,span+.15)
-    # The sails turn. The major ninth relaxes into the tonic as the strings
+    # The major ninth relaxes into the tonic as the strings
     # and surf decay together. Leave the open fifth clear for April.
     section(165.39,3.66,(50,57,62,66,69),-28.4,.53,2.15)
     bass(165.65,38,-21.6,2.99)
-    chime(165.65,-28.7,.41,hz(86),.63,1.62)
     for i,key in enumerate((50,57,66,69,74,78)):
         harp(165.67+.062*i,key,-29.9-.65*i,.25-.083*i,2.47)
     # The falling B A F sharp from the second bar answers the five rising
@@ -421,7 +400,7 @@ def perform():
     x = o.band(o.mix,32,16150)
     t = time(END-START)+START
     # The night machine sits near the center. Open the room at sunrise,
-    # again at the edge of the photograph and finally with the turning sails.
+    # again at the edge of the photograph and the pullback over the water.
     width = np.interp(t,[129,132,136,139,142,149,153,157.8,161,165.72,169],
                       [.94,.77,.82,1.13,.96,.91,.84,1.22,.89,1.17,1])
     mid = x.mean(axis=1)

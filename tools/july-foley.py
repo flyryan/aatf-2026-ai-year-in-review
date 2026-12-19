@@ -14,6 +14,7 @@ from scipy import signal
 
 library = Path(__file__).resolve().parents[1] / "art/july/foley"
 armillary = json.loads((library.parent / "armillary.json").read_text())
+puzzle_cues = json.loads((library.parents[1] / "windmill/cues.json").read_text())
 sr = 48000
 beat = 60 / 132
 tau = 2 * np.pi
@@ -390,48 +391,48 @@ def processor(s):
     s.ring(71.03, 86, -24.4, 0.18, 1.73)
 
 
+def wheels(s, chapter):
+    """Each press drives the wheel under the marble or sends it along one rail."""
+    for cue in puzzle_cues[chapter]:
+        i, at, span = cue["move"], cue["at"], cue["duration"]
+        end = at + span
+        side = {2: 0.04, 3: 0.18, 4: 0.18, 5: 0.24, 6: 0.24, 7: 0.24,
+                8: 0.32, 9: 0.32, 10: 0.32, 11: 0.11}[i]
+        if cue["action"] == "turn":
+            # A short ratchet under tension, with a wooden seat at the stop.
+            # Its seven teeth cross the pawl at different speeds as it eases.
+            speed = 0.78 + 0.036 * (i % 5)
+            s.add(at - 0.035, sample("catch", speed, 0, 0.197, (130, 3600)), -23.5, side)
+            start = 0.31 + (i % 4) * 0.52
+            x = sample("board", 1, start, start + span, (106, 2650))
+            s.add(at, x, -25.1, side, 0.086, 0.112, 0.12)
+            for j in range(1, 8):
+                u = np.arccos(1 - 2 * j / 8) / np.pi
+                k = 0.93 + 0.034 * ((i + j * 3) % 5)
+                tooth = sample("catch", k, 0.022, 0.09, (230, 2620))
+                s.add(at + u * span - 0.01, tooth, -34 + 3.7 * np.sin(np.pi * u), side, 0.002, 0.037, 0.06)
+            s.thump(end, 157 + i, -22.6, side, 0.045)
+            s.add(end - 0.022, sample("marble", 0.74, 0, 0.12, (153, 2460)), -23, side)
+        else:
+            # Short free run, then one audible contact with the next socket.
+            pan = {3: 0.04, 5: 0.18, 8: 0.24, 11: 0.32}[i]
+            start = 0.11 + 0.11 * i
+            x = sample("roll", 1, start, start + span, (85, 4800))
+            s.add(at, np.tanh(16 * x), -21.5, (pan, side), 0.052, 0.086)
+            s.add(at - 0.016, sample("marble", 1.21, end=0.123), -26.8, pan)
+            s.add(end - 0.024, sample("marble", 0.91 + 0.04 * (i % 4)), -19.8, side)
+            s.thump(end, 131, -24.1, side, 0.062)
+            if cue["action"] == "bell":
+                s.ring(end, 74, -17.9, side, 2.18)
+                s.ring(end + 0.015, 86, -23.9, side, 1.58)
+                s.ring(end + 0.037, 93, -28.8, side, 1.18)
+
+
 def puzzle(s):
-    # Turn and release can be played in either order. Both are latched
-    # wooden parts. Follow each of the two actions with the same motion
-    # of the mechanism, and let the roll continue while the marble crosses.
-    for i in range(2):
-        at = (158 + 2 * i) * beat
-        s.add(at - 0.032, sample("marble", 0.82 + 0.07 * i), -18, 0.07, 0.003, 0.11, 0.16)
-        s.add(
-            at - 0.037,
-            sample("catch", 0.81 + 0.09 * i, end=0.32, band=(140, 3200)),
-            -22.4,
-            0.1,
-            0.014,
-            0.12,
-        )
-        s.thump(at, 181 - 24 * i, -19.6, 0.05, 0.075)
-        s.add(
-            at + 0.021,
-            sample("board", 1 + 0.07 * i, 1.67 * i, 1.09 + 1.67 * i, (120, 3850)),
-            -23.6,
-            (-0.17, 0.18),
-            0.13,
-            0.195,
-            0.11,
-        )
-    roll = sample("roll", 0.9, band=(85, 5300))
-    t = np.arange(len(roll)) / sr
-    s.add(
-        74.004,
-        np.tanh(16 * roll) * (0.83 + 0.17 * np.cos(15 * t)),
-        -19.8,
-        -0.22 + 0.68 * ease(t / t[-1]),
-        0.51,
-        0.42,
-    )
-    # The joints are at 159.55 and 349.55 units on the unprojected track.
-    for at, side in ((74.179, -0.12), (75.126, 0.34)):
-        s.add(at - 0.024, sample("marble", 1.12, band=(220, 4200)), -22.3, side, 0.012, 0.11, 0.09)
-    s.gust(75.58, -26, (-0.27, 0.55), 0.68, (185, 1690))
-    s.add(76.428, sample("marble", 0.93, band=(120, 3900)), -19.1, 0.32)
-    s.ring(76.59, 86, -22.7, 0.35, 1.74)
-    s.ring(76.663, 93, -27.6, 0.33, 1.41)
+    wheels(s, "july")
+    # Wind moves across the glass as the landscape comes into focus.
+    s.gleam(76.44, 1.55, -29.2, (0.28, 0.09), 81, 5)
+    s.gust(77.44, -25, (0.33, -0.17), 0.61, (185, 3100))
     # The train moves back into the hills. Keep the last rush of air
     # with the red plane, leaving the final piano decay free.
     for i, at in enumerate((77.81, 78.31, 78.87, 79.36)):
@@ -509,10 +510,8 @@ def verify(music, fx):
         ("pins", 66.79, 1.2),
         ("building lights", 68, 0.94),
         ("pivot", 70.21, 0.8),
-        ("move 1", 158 * beat, 0.16),
-        ("move 2", 160 * beat, 0.16),
-        ("roll", 74.1, 2.2),
-        ("catch", 76.44, 0.34),
+        *((cue["action"], cue["at"], cue["duration"] + 0.09) for cue in puzzle_cues["july"]),
+        ("reflection", 77.20, 0.44),
         ("planes", 77.8, 1.72),
     ]
     for name, start, duration in cues:

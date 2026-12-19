@@ -121,14 +121,16 @@ def effects():
     f.add(58.18, sample("switch", 0.92), -26.5, 0.23)
     for i in range(9):
         f.ring(
-            (134 + i) * beat,
+            (134 + 0.5 * i) * beat,
             (74, 76, 78, 81, 78, 81, 86, 88, 86)[i],
             -32.2 + 0.49 * i,
             0.18 + 0.05 * (i % 5),
             0.61,
         )
     f.add(cues["board"] - 0.06, sample("catch", 1.31), -25.2, 0.36)
-    f.gust(63.92, -24.6, (0.35, -0.12), 0.91)
+    f.gust(60.68, -26.4, (0.3, 0.16), 1.16, (96, 3120))
+    fx.wheels(f, "august")
+    f.gust(64.05, -24.6, (0.11, 0.42), 0.79)
     f.add(63.62, sample("stands", 1.016, band=(139, 6000)), -25.7, (-0.4, 0.29), 0.87, 1.55)
     for i in range(28):
         t = cues["foot"] + i * beat / 2
@@ -275,7 +277,9 @@ if __name__ == "__main__":
         np.save(cache, music)
     waveform(music)
     foley = effects()
-    audio = band.july.master(music, foley)
+    # Hold the approved orchestral level when the wheel sounds change.
+    # Re-measuring all 53 bars to tenths of a LU changed the July overlap.
+    audio = band.july.limited(music + foley, 0.5)
     scan(audio, foley)
     for label, track in [("August", audio), ("Music", music), ("Foley", foley)]:
         save(mix / (label + ".wav"), track[2 * sr :])

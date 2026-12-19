@@ -74,8 +74,16 @@ def effects(cache=False):
     return fx
 
 
-def master(music, fx):
+def limited(x, trim):
     # Link both sides. Only catch transients, with no repeating beat pump.
+    x *= s.amp(trim)
+    envelope = ndimage.maximum_filter1d(np.max(abs(x), axis=1), round(0.015 * sr))
+    gain = np.minimum(1, 0.71 / np.maximum(1e-7, envelope))
+    x *= ndimage.uniform_filter1d(gain, round(0.008 * sr))[:, None]
+    return x
+
+
+def master(music, fx):
     x = music + fx
     for _ in range(3):
         loudness, _, peak = s.o.meter(
@@ -83,10 +91,7 @@ def master(music, fx):
         )
         if abs(loudness + 17.8) <= 0.11 and peak < -1.94:
             break
-        x *= s.amp(-17.8 - loudness)
-        envelope = ndimage.maximum_filter1d(np.max(abs(x), axis=1), round(0.015 * sr))
-        gain = np.minimum(1, 0.71 / np.maximum(1e-7, envelope))
-        x *= ndimage.uniform_filter1d(gain, round(0.008 * sr))[:, None]
+        x = limited(x, -17.8 - loudness)
     return x
 
 

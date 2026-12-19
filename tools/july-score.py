@@ -396,19 +396,13 @@ def dispatch(scored=True):
         soft=np.sin(p)+.31*np.sin(3*p+np.sin(2*p))
         x=soft+.34*noise(t,337,2007) if scored else noise(t,337,2007)
         place(t0,x*fade(t,.62*length,.35*length),-32.21,k*(t/length-.5),.088,.44)
-    # The original sketch played four notes. The replay has exactly two
-    # mechanical inputs at 158 and 160 beats, in either visitor order.
-    for n in range(4 if scored else 2):
-        at=(158+2*n)*beat
-        if scored:
-            key=(76,80,83,88)[n]
+    # Keep the sketch melody. All contacts in the film come from the
+    # wheel sequence in july-foley.py, including both quarter turns.
+    if scored:
+        for n,key in enumerate((76,80,83,88)):
+            at=(158+2*n)*beat
             electric(at,key,-29.3+.57*n,.17,.917)
             harp(at,key-12,-32,-.14,1.21)
-        else:
-            # A wooden catch turns the bridge on March's puzzle board.
-            t=time(.19)
-            knock=u.resonance(t,[(177,.77,.047),(321,.36,.038),(534,.15,.013)])
-            place(at,knock*fade(t,.001,.09),-31.2-.85*n,.19,.085,.11)
     for n in range(4):
         air(75.56+.624*n,1.73,-32.4-.8*n,(-.75,.69),240,2770,.67,.98)
 
