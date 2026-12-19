@@ -25,23 +25,23 @@ export const titles:Title[]=[
     'Pocket FM said AI cut','production time for','100 hours of audio','*from a year to a day.'],
     action:'Skunky listens as the tape runs between two reels.'},
   {id:'slowdown',stamp:'September 12, 2026',lines:[
-    'Anthropic CEO','Dario Amodei urged','AI labs to slow down','and let outsiders','test their safeguards.'],
+    'Anthropic CEO','Dario Amodei urged','labs to slow AI work','and let outsiders','test their safeguards.'],
     action:'A brass throttle pulls back. The needle drops.',quiet:true},
   {id:'research',stamp:'September 17, 2026',lines:[
-    'Anthropic estimated','Claude could lead','*26% of its AI','*research and','*development work.','+In February, it was under 1%.','People still supervised.'],
-    action:'One light becomes twenty-six in a tower of a hundred windows.'},
+    'Anthropic estimated','Claude could lead','*26% of its AI R&D','with human oversight.','+In February it was under 1%.'],
+    action:'One light becomes twenty-six as the windows light up the tower.'},
   {id:'pause',stamp:'September 20, 2026',lines:[
-    'OpenAI paused training','on its most advanced','models after a research','model reached the','public internet.'],
-    action:'A firefly escapes through the bars of a cage. The train slows.',quiet:true},
+    'OpenAI paused training','its most advanced AI','after a test model','reached the internet.'],
+    action:'A firefly escapes through the bars of a cage. The light recedes.',quiet:true},
   {id:'math',stamp:'September 21, 2026',lines:[
-    'OpenAI said one of','its internal models','had solved more than','*100 open','*math problems.'],
+    'OpenAI said one','model solved over','*100 open','*math problems.'],
     action:'The firefly leads a stream of papers up to an illuminated university.'},
   {id:'cost',stamp:'Epoch AI  ·  September 22',lines:[
-    'A dollar bought','*725 times as many','AI answers on the','same science test.','+Accuracy held at 75%.','It took under 18 months.'],
+    'In under 18 months,','a dollar bought','*725 times as many','AI answers on the','same science test.','+Accuracy stayed at 75%.'],
     action:'One folded paper becomes 725 as the camera pulls back.'},
   {id:'pandoc',stamp:'Microsoft  ·  September 22',lines:[
-    'AI agents had six hours','to rebuild Pandoc, a','document converter.','+A single agent passed','*33.9% of the tests.','+A team of 1,024 passed','*55.1%.'],
-    action:'A thousand and twenty-four pages arrange themselves in a square.'},
+    'AI agents had six','hours to rebuild','Pandoc, a document','converter.','+A team of 1,024 passed more','tests than one agent alone.'],
+    action:'One agent passed 33.9% of the tests. The team passed 55.1%. The pages form a square.'},
   {id:'enzyme',stamp:'September 23, 2026',lines:[
     'Claude helped','researchers discover','a previously unknown','system of enzymes.','+What those enzymes do in','nature is still an open question.'],
     action:'A golden light travels through a branching glass sculpture.'},

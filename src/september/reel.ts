@@ -4,18 +4,19 @@ import {ahead} from '../overture/plates.ts'
 import {falloff} from '../february/desk.ts'
 import {reveal} from '../july/frame.ts'
 import {August} from '../august/reel.ts'
-import {caption as augustCaption} from '../august/captions.ts'
-import {alpha,flare,wipe} from '../august/stage.ts'
+import {flare,wipe} from '../august/stage.ts'
 import {type Shot,type Art,rooms} from './art.ts'
 import {Feature,cels} from './feature.ts'
 import {start,at,cuts,current,overlap,still,end} from './timing.ts'
 import {headline} from './captions.ts'
 import {fly,station} from './flight.ts'
 import {bridge,bridgePoint} from './bridge.ts'
+import {library,doorway} from './papers.ts'
+import {slow,rising,escape,needle,dome,loop,firstPane,firefly} from './carriage.ts'
 import {recording,hub} from './recording.ts'
 import {folio,leaf,margin} from './fermat.ts'
 
-const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording]
+const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording,slow,rising,escape,library,library,library]
 
 export class September{
   private c:C
@@ -35,7 +36,7 @@ export class September{
     const actor=[a.witness,a.portrait,a.coat,a.paw]
     const entries=[[a.thames,a.lookout],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
-      [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[],
+      [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
       [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,...actor],[a.vellum],[a.city],[a.city,a.ward,a.lookout]]
     scene(start,entries[0])
     scene(start+2.66,[...entries[0],...water])
@@ -103,6 +104,10 @@ export class September{
     switch(next){
       case 3:iris(station(w,h,t),bridgePoint(w,h,t),.45);break
       case 4:iris(bridgePoint(w,h,t),margin(w,h,t));break
+      case 7:iris(hub(w,h,t),needle(w,h,t),.18);break
+      case 8:iris(needle(w,h,t),firstPane(w,h,t),.17);break
+      case 9:iris(dome(w,h,t),loop(w,h,t),.1);break
+      case 10:iris(firefly(w,h,t),doorway(w,h,t),.5);break
       default:wipe(c,layer,p,1,-.18)
     }
   }
@@ -118,7 +123,6 @@ export class September{
       this.scene(w,h,t,low)
       falloff(c,w,h)
       const joining=this.joining&&!low&&t<.86
-      if(joining)alpha(c,1-ease(0,.404,t),()=>augustCaption(c,w,h,93,false))
       headline(c,w,h,t,low,joining)
       c.restore()
     }

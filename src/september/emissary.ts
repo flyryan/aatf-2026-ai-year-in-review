@@ -6,7 +6,7 @@ import {star} from './entrance.ts'
 // Two insect-sized mechanical couriers emerge against the unlit books.
 // Each articulated glass wing is hinged on the brass rivet in the thorax.
 // Project the long and short axes together as the wing tips towards us.
-function wing(c:C,far:boolean,t:number,pitch:number,bank:number){
+export function wing(c:C,far:boolean,t:number,pitch:number,bank:number){
   const side=far?-1:1
   const phase=t*TAU*4.27+.78*Math.sin(t*5.12)
   const flap=.865+.56*Math.sin(phase)

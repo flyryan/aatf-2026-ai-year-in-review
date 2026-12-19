@@ -1,6 +1,7 @@
 import {type C,ease,type as label} from '../overture/paint.ts'
 import {amber,cream,portrait,sky} from '../august/stage.ts'
 import {at,cuts,current,end} from './timing.ts'
+import {caption as augustCaption,shade} from '../august/captions.ts'
 import {titles,type Title} from './copy.ts'
 
 const titlesByStart=new Map(titles.map(s=>[at[s.id],s]))
@@ -17,8 +18,8 @@ function measure(c:C,text:string,font:string){
 }
 
 function layout(c:C,w:number,h:number,title:Title){
-  const tall=portrait(w,h),x=.056*w
-  const limit=w*(tall?.885:.371),top=h*(tall?.066:.092)
+  const tall=portrait(w,h),x=.058*w
+  const limit=w*(tall?.885:.371),top=h*(tall?.057:.1)
   const maxHeight=h*(tall?.319:.71)
   let em=Math.min(w*(tall?.055:.0297),h*(tall?.048:.054))
   let y=0,small=false
@@ -51,7 +52,9 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=fals
   if(opacity>0){
     c.save()
     c.globalAlpha*=opacity
-    if(portrait(w,h)){
+    if(t<at.windmill+1){
+      shade(c,w,h,93,low)
+    }else if(portrait(w,h)){
       const stop=Math.max(.347*h,Math.min(h*.51,bottom+h*.109))
       const g=c.createLinearGradient(0,0,0,stop)
       for(const [s,k] of [[0,'fc'],[.32,'f9'],[.61,'e6'],[.79,'bd'],[.888,'61'],[1,'00']] as const)g.addColorStop(s,sky+k)
@@ -62,6 +65,14 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=fals
       for(const [s,k] of [[0,'fc'],[.27,'f8'],[.46,'e6'],[.617,'c2'],[.78,'67'],[1,'00']] as const)g.addColorStop(s,sky+k)
       c.fillStyle=g;c.fillRect(0,0,1,1)
     }
+    c.restore()
+  }
+  // Hold the scrim once. Only the words crossfade, so the city cannot
+  // pulse darker or lose its sky at t=0, even on a frame-perfect seek.
+  if(joining&&t<.404){
+    c.save()
+    c.globalAlpha*=1-ease(0,.404,t)
+    augustCaption(c,w,h,93,false,false)
     c.restore()
   }
   if(a>0){

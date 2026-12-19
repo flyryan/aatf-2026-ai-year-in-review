@@ -6,18 +6,10 @@ import {amber,sky} from './stage.ts'
 
 export const descriptions:[number,string][]=[...before,...narration]
 
-export function caption(c:C,w:number,h:number,t:number,low:boolean){
-  const i=news.findLastIndex(s=>s.at<=t)
-  const {at,day,subject,lines,quiet}=news[i]
-  const {from,full,until,hidden}=display(at,news[i+1]?.at??august.end)
-  const opacity=low?1:ease(from,full,t)*(1-ease(until,hidden,t))
-  const small=w/h<1.12,area=w*(small?.884:.36)
+// The same London panorama crosses the August / September edit.
+export function shade(c:C,w:number,h:number,t:number,low:boolean){
+  const small=w/h<1.12,y=h*(small?.057:.1)
   const size=small?Math.min(.0565*w,.032*h):Math.min(.0288*w,.052*h)
-  const x=.058*w,y=h*(small?.057:.1)
-  c.save()
-  // The editor's glass opens onto a clear sky. Bring the shaded area
-  // back as the cabin enters, before the Pixel caption needs it.
-  if(!low)c.globalAlpha*=ease(.15,.78,t)
   c.save()
   if(!low){
     const leave=display(august.editor,august.sign)
@@ -36,6 +28,21 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()
   }
   c.restore()
+}
+
+export function caption(c:C,w:number,h:number,t:number,low:boolean,withShade=true){
+  const i=news.findLastIndex(s=>s.at<=t)
+  const {at,day,subject,lines,quiet}=news[i]
+  const {from,full,until,hidden}=display(at,news[i+1]?.at??august.end)
+  const opacity=low?1:ease(from,full,t)*(1-ease(until,hidden,t))
+  const small=w/h<1.12,area=w*(small?.884:.36)
+  const size=small?Math.min(.0565*w,.032*h):Math.min(.0288*w,.052*h)
+  const x=.058*w,y=h*(small?.057:.1)
+  c.save()
+  // The editor's glass opens onto a clear sky. Bring the shaded area
+  // back as the cabin enters, before the Pixel caption needs it.
+  if(!low)c.globalAlpha*=ease(.15,.78,t)
+  if(withShade)shade(c,w,h,t,low)
   c.translate(x,y)
   c.globalAlpha*=opacity
   let dy=size*.29
