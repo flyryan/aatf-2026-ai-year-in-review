@@ -19,7 +19,10 @@ cues = json.loads((score / "cues.json").read_text())
 beat = 60 / cues["tempo"]
 bars, tune = orch.read_sheet(score / "August.abc", cues["tempo"], cues["bars"])
 assert abs(len(bars) * 4 * beat - 92) < beat / 2
-play = partial(orch.voice, beat=beat)
+# Give the 183 count two beats of its own. Echo July's first interval
+# while the strings hold the top D into the G major phrase.
+puzzle = orch.PuzzleBar(beat, 136, 140, 146, (74, 76), 1)
+play = partial(orch.voice, beat=beat, clock=puzzle)
 positions = [
     -2,
     0,
@@ -153,7 +156,7 @@ def melody():
         # breath between answers, with no synthetic doubling of attacks.
         if (35 <= j < 44 or j >= 49) and d >= 1.45:
             pl.play_note(
-                "trumpet", t * beat, n if n < 75 else n - 12, db - 10.33, d * beat * 0.94, room=0.78
+                "trumpet", puzzle(t), n if n < 75 else n - 12, db - 10.33, d * beat * 0.94, room=0.78
             )
 
 
@@ -265,14 +268,14 @@ def pulse():
     # other beats follow July's 132 bpm, then carry on at August's 138.
     for j, chord in enumerate(["Dadd9", *bars], start=-1):
         start = j * 4
-        interval = july.beat if j < 0 else beat
+        when_played = (lambda t: t * july.beat) if j < 0 else puzzle
         bass, low, fifth, *_ = orch.names[chord]
         p = pressure(start)
         db = -29.33 + 6.42 * p
         if j in (4, 8, 12, 18, 34, 37, 40, 49, 52):
             pl.play(
                 orch.recordings / "Percussion" / "cymbal-crash1_mp_rr1.wav",
-                start * beat,
+                when_played(start),
                 db - 10.68,
                 -0.23,
                 1.21,
@@ -286,7 +289,7 @@ def pulse():
                 continue
             if k and (j == 52 or (k == 3.5 and (grave(j) or j % 2 == 0))):
                 continue
-            when = (start + k) * interval
+            when = when_played(start + k)
             v = 4 if grave(j) else 6
             pl.drum(
                 f"BDrumNewhit_v{v}_rr{1 + (j + int(k > 0)) % 2}_Sum",
@@ -304,7 +307,7 @@ def pulse():
             for k in (0, 3, 6):
                 pl.drum(
                     "BDrumNewhit_v3_rr" + str(1 + (j + k) % 2) + "_Sum",
-                    (start + k * 0.5) * interval + 0.002,
+                    when_played(start + k * 0.5) + 0.002,
                     db - 6 - k * 0.32,
                     -0.18,
                     0.08,
@@ -314,7 +317,7 @@ def pulse():
                 )
         if j in (3, 6, 11, 14, 17, 21, 32, 34, 36, 39, 42, 48, 51):
             for k in range(4):
-                pl.kettles((start + 2 + k * 0.5) * beat, fifth if k % 2 else low, db - 11.6 + k * 1.6, True)
+                pl.kettles(when_played(start + 2 + k * 0.5), fifth if k % 2 else low, db - 11.6 + k * 1.6, True)
 
 
 def music():
@@ -322,9 +325,9 @@ def music():
     # same two-second handle used by the mixer and picture editor.
     mix = s.a.perform(
         -3,
-        92,
-        [(823, melody), (827, motion), (829, strings), (831, pulse)],
-        positions,
+        93,
+        [(823, melody), (827, motion), (829, strings), (831, pulse), (833, puzzle.play)],
+        [t + puzzle.extra if t > 60 else t for t in positions],
         np.interp(arc, [0, 1], [0.79, 1.19]),
     )[sr:]
     mid = mix.mean(axis=1)

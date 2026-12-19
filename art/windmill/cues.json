@@ -1,19 +1,19 @@
 {
   "march": [
-    {"move": 1, "at": 3.32, "duration": 0.84, "lead": 0.87, "action": "roll"}
+    {"move": 1, "at": 3.73, "duration": 0.89, "lead": 0.79, "action": "roll"}
   ],
   "july": [
-    {"move": 2, "at": 72.045, "duration": 0.404, "lead": 0.355, "action": "turn"},
-    {"move": 3, "at": 72.727, "duration": 0.418, "lead": 0.264, "action": "roll"},
-    {"move": 4, "at": 73.409, "duration": 0.404, "lead": 0.254, "action": "turn"},
-    {"move": 5, "at": 74.091, "duration": 0.418, "lead": 0.264, "action": "roll"},
-    {"move": 6, "at": 74.773, "duration": 0.404, "lead": 0.264, "action": "turn"},
-    {"move": 7, "at": 75.455, "duration": 0.404, "lead": 0.254, "action": "turn"},
-    {"move": 8, "at": 76.136, "duration": 0.418, "lead": 0.264, "action": "roll"}
+    {"move": 2, "at": 73.264, "duration": 0.426, "lead": 0.435, "action": "turn"},
+    {"move": 3, "at": 73.959, "duration": 0.471, "lead": 0.266, "action": "roll"},
+    {"move": 4, "at": 74.886, "duration": 0.426, "lead": 0.363, "action": "turn"},
+    {"move": 5, "at": 75.582, "duration": 0.485, "lead": 0.266, "action": "roll"},
+    {"move": 6, "at": 76.277, "duration": 0.419, "lead": 0.210, "action": "turn"},
+    {"move": 7, "at": 76.973, "duration": 0.442, "lead": 0.273, "action": "turn"},
+    {"move": 8, "at": 77.900, "duration": 0.479, "lead": 0.397, "action": "roll"}
   ],
   "august": [
-    {"move": 9, "at": 61.304, "duration": 0.383, "lead": 0.322, "action": "turn"},
-    {"move": 10, "at": 61.957, "duration": 0.383, "lead": 0.263, "action": "turn"},
-    {"move": 11, "at": 62.609, "duration": 0.410, "lead": 0.262, "action": "bell"}
+    {"move": 9, "at": 62.250, "duration": 0.391, "lead": 0.355, "action": "turn"},
+    {"move": 10, "at": 62.918, "duration": 0.397, "lead": 0.277, "action": "turn"},
+    {"move": 11, "at": 63.587, "duration": 0.435, "lead": 0.269, "action": "bell"}
   ]
 }

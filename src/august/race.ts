@@ -11,13 +11,13 @@ function tracking(w:number,h:number,t:number){
   const narrow=portrait(w,h)
   const k=narrow?Math.min(w/480,h/638):Math.min(w/712,h/425)
   const floor=h*(narrow?.827:.866)
-  const travel=ease(63.05,69.43,t)
+  const travel=ease(64.05,70.43,t)
   const x=w*((narrow?.408:.546)+travel*(narrow?.156:.147))
   return {x,k,floor}
 }
 
 function crowd(c:C,w:number,h:number,t:number,k:number,floor:number,im:HTMLImageElement){
-  const u=ease(61.1,73.77,t)
+  const u=ease(62.1,74.77,t)
   const field=source(im)
   const iw=Math.max(w*1.51,h*2.52)
   const r=iw/1000,ih=iw*field.height/field.width
@@ -27,7 +27,7 @@ function crowd(c:C,w:number,h:number,t:number,k:number,floor:number,im:HTMLImage
   c.drawImage(field,x,y,iw,ih)
   c.save();c.globalCompositeOperation='screen'
   for(let i=0;i<65;i++){
-    const mark=rand(i+27)*6+63.53
+    const mark=rand(i+27)*6+64.53
     if(Math.abs(t-mark)>.27)continue
     const px=rand(i+622)*iw+x,py=y+ih*(.481+.231*rand(i*99+129))
     flare(c,px,py,9*r,'#ffffe9',pulse(t,mark,.066)*.7)
@@ -99,7 +99,7 @@ export const race:Shot=(c,w,h,t,a,low)=>{
 }
 
 export function record(c:C,w:number,h:number,t:number,low:boolean){
-  const appear=low?Number(t>=64&&t<70):windowed(t,64.81,65.21,69.53,69.93)
+  const appear=low?Number(t>=65&&t<71):windowed(t,65.81,66.21,70.53,70.93)
   const narrow=portrait(w,h),x=w*.058
   const s=narrow?Math.min(.0565*w,.032*h):Math.min(.0288*w,.052*h)
   alpha(c,appear,()=>{

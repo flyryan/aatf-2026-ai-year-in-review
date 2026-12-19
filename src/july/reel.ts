@@ -53,11 +53,11 @@ export class July{
     mark(65,[a.foundry])
     mark(69.8,[a.foundry,...game])
     mark(72,game)
-    scene(july.start+75.5,[...game,a.highlands,a.passenger],launch)
+    scene(july.start+77.5,[...game,a.highlands,a.passenger],launch)
     this.warm=ahead([
       [0,15,...train],[6.4,15,a.marquee],[13,29,...pitch],
       [27,51.55,...archive],[34,51.55,a.console],[49,57,a.rotunda],[54,65,a.rooftops],[62.4,72,a.foundry],
-      [69.8,80,...game],[75.5,80,a.highlands,a.passenger]
+      [69.8,july.end,...game],[77.5,july.end,a.highlands,a.passenger]
     ])
   }
   resize(w:number,h:number){this.previous.resize(w,h)}

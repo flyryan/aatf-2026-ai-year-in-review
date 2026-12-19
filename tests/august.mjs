@@ -28,7 +28,7 @@ test('August keeps fourteen timed stories in order, with the patient speaking la
   assert.equal(sections.length,14)
   const lines=sections.flatMap(s=>s.film.line.split('\n'))
   assert.equal(august.start,previous)
-  assert.equal(length,670)
+  assert.equal(length,673)
   assert.deepEqual(news.map(s=>sentence(s.lines)),lines)
   assert.deepEqual([...news.map(s=>s.at),august.end],marks)
   assert.deepEqual(narration.map(n=>n[0]),news.map(n=>previous+n.at))
@@ -71,7 +71,7 @@ test('The August lead sheet, waveform and screen actions use one clock',()=>{
   const bars=abc.split('\n').filter(l=>l.startsWith('"'))
     .flatMap(l=>l.split('|').filter(b=>b.startsWith('"'))).map(b=>b.replace(/^"[^"]+"/,''))
   assert.equal(bars.length,cues.bars)
-  assert.equal(Math.ceil(august.end/(4*beat)),bars.length)
+  assert.equal(Math.ceil((august.end-1)/(4*beat)),bars.length)
   for(const [i,bar] of bars.entries()){
     const notes=bar.match(/[a-gA-Gz][,']?\d*-?/g)
     assert.equal(notes?.join(''),bar)

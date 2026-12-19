@@ -24,12 +24,12 @@ site=Path(environ.get('REVIEW_OUTPUT','working/overture/site'))
 july=(site/'july').is_dir()
 august=(site/'august').is_dir()
 august_checks=[
-    (582,'Astra'),(588,'cyclone'),(595,'Codex'),(602,'Riemann'),(608,'1080p video'),
-    (613,'American Sign Language'),(621,'fell 11%'),(628,'word choice'),(633,'reinforcement'),
-    (640,'183 public ARC-AGI-3 levels'),(645,'1,500 meters'),(652,'Jalapeño'),(659,'700 OpenAI'),
-    (665,'nerves'),(669,'the room clearly') ] if august else []
+    (584,'Astra'),(590,'cyclone'),(597,'Codex'),(604,'Riemann'),(610,'1080p video'),
+    (615,'American Sign Language'),(623,'fell 11%'),(630,'word choice'),(635,'reinforcement'),
+    (642,'183 public ARC-AGI-3 levels'),(648,'1,500 meters'),(655,'Jalapeño'),(662,'700 OpenAI'),
+    (668,'nerves'),(672,'the room clearly') ] if august else []
 months=['January','February','March','April','May','June']+(['July'] if july else [])+(['August'] if august else [])
-duration=670 if august else (578 if july else 498)
+duration=673 if august else (580 if july else 498)
 kind='webkit' if args.phone else 'chrome'
 out=Path('working/qa/hosted')/host.replace(':','-')/('review-'+kind)
 out.mkdir(parents=True,exist_ok=True)
@@ -239,7 +239,7 @@ with sync_playwright() as pw:
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
-            if t>=578 or t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,365,367.5,372.5,
+            if t>=580 or t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,365,367.5,372.5,
                      379,389,397,401,411,422,432,440,449,455,461,469,482,490,496):
                 check_headline(p,t)
             take(p,'run-'+str(t),True)
@@ -250,7 +250,7 @@ with sync_playwright() as pw:
         p.wait_for_load_state('networkidle')
         p.reload()
         ready(p)
-    for offset in [0,52,92,131,169,238,374]+([498] if july else [])+([578] if august else []):
+    for offset in [0,52,92,131,169,238,374]+([498] if july else [])+([580] if august else []):
         if offset:
             p.wait_for_load_state('networkidle')
             p.reload()
@@ -266,11 +266,11 @@ with sync_playwright() as pw:
         expect(p.locator('#notes')).to_be_visible()
         expect(p.locator('#month')).to_have_value(str(offset))
         expect(p.locator(f'[data-sources="{offset}"]')).to_be_visible()
-        if offset==578:
-            notes=p.locator('[data-sources="578"]')
+        if offset==580:
+            notes=p.locator('[data-sources="580"]')
             expect(notes.locator('section')).to_have_count(14)
             expect(notes.locator('details')).to_have_count(29)
-            expect(notes.locator('#story-w53 button')).to_have_attribute('data-jump','624')
+            expect(notes.locator('#story-w53 button')).to_have_attribute('data-jump','626')
         if offset==374:
             june=p.locator('[data-sources="374"]')
             expect(june.locator('section')).to_have_count(12)
@@ -338,10 +338,10 @@ with sync_playwright() as pw:
     if august:
         p.wait_for_load_state('networkidle')
         p.goto('about:blank')
-        p.goto(base+'#t=578')
+        p.goto(base+'#t=580')
         ready(p)
         state(p,'paused')
-        assert read(p)==578 and 'Astra' in p.locator('#screen').get_attribute('aria-label')
+        assert read(p)==580 and 'Astra' in p.locator('#screen').get_attribute('aria-label')
     assert p.evaluate('track.paused && !track.muted')
     assert not errors,errors
     print(kind,'seeking, windmill, replay and direct links passed',flush=True)

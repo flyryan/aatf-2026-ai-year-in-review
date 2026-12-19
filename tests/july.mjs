@@ -26,10 +26,10 @@ const text=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8')
 test('July runs 44 bars after June and uses the written tempo for its train, scoreboard and kicks',()=>{
   assert.equal(previous,498)
   assert.equal(july.start,previous)
-  assert.equal(length,578)
+  assert.equal(length,580)
   assert.match(text('art/july/July.abc'),/^Q:1\/4=132$/m)
   assert.match(text('art/july/July.abc'),/^M:4\/4$/m)
-  close(44*4*beat,july.end)
+  close(44*4*beat+2,july.end)
   same([signalAt,leave,...results,...kicks].map(t=>t/beat),[3,4,18,22,26,33,35,37,39,41])
   assert.equal(travel(signalAt),0)
   assert.equal(travel(leave),0)
@@ -306,7 +306,7 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
     }
   }
   assert.equal(next,12)
-  const j=position('july',76.56)
+  const j=position('july',78.56)
   assert.deepEqual(position('july',69.8).state,position('march',15).state)
   assert.equal(j.state.at,1)
   assert.equal(j.state.bells,0)

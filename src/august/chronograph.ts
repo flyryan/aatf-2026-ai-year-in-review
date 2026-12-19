@@ -9,7 +9,7 @@ const arcStart=-Math.PI*1.25,arcLength=Math.PI*1.5
 const polar=(r:number,u:number):Point=>[r*Math.cos(arcStart+arcLength*u),r*Math.sin(arcStart+arcLength*u)]
 
 function macro(w:number,h:number,t:number){
-  const land=ease(69.08,71.18,t),move=ease(72.68,74.46,t),exit=ease(75.12,76.92,t)
+  const land=ease(70.08,72.18,t),move=ease(73.68,75.46,t),exit=ease(76.12,77.92,t)
   const f=view(w,h,...hub,774,396,.691,.515,.633)
   return zoom(f,...hub,.636+.468*land+.102*move+1.94*exit,-w*.42*exit,h*.165*exit)
 }
@@ -76,7 +76,7 @@ function light(c:C,t:number){
 function face(c:C,t:number){
   const {elapsed,progress,second,rewind,done}=watch(t)
   c.save();c.translate(...hub)
-  const color=second?mint:amber,scale=1-ease(75.21,76.05,t)
+  const color=second?mint:amber,scale=1-ease(76.21,77.05,t)
   box(c,-91,-91,182,182,9,tint(c,0,-91,0,91,'#152b33','#0e1b24','#0a111b'))
   c.globalAlpha*=scale
   for(let i=0;i<=60;i++){

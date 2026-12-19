@@ -47,7 +47,7 @@ test('March keeps four dated scenes and all 28 other reports with their own sour
 })
 
 test('the screen reader follows the film and keeps March’s new test separate from February’s scores',()=>{
-  assert.deepEqual(shots.map(s=>s.at),[131,140,149,158,162.8])
+  assert.deepEqual(shots.map(s=>s.at),[131,140,149,158,163.08])
   const cues=new Map(descriptions)
   for(const s of shots){
     assert.ok(cues.get(s.at).includes(sentence(s.headline)))
@@ -58,8 +58,8 @@ test('the screen reader follows the film and keeps March’s new test separate f
   assert.match(cues.get(149),/on your Mac/)
   assert.match(cues.get(158),/55 games without instructions/)
   assert.ok(!cues.get(158).includes('0.51%'))
-  assert.match(cues.get(162.8),/0\.51%.*100%.*moves per level/)
-  assert.doesNotMatch(cues.get(162.8),/77\.1%|win rate/)
+  assert.match(cues.get(163.08),/0\.51%.*100%.*moves per level/)
+  assert.doesNotMatch(cues.get(163.08),/77\.1%|win rate/)
 })
 
 test('100 visible trial marks land on the 100 audible gear clicks',()=>{

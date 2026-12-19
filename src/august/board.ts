@@ -17,11 +17,11 @@ function wallCam(w:number,h:number,t:number){
   const enter=ease(50.96,53.42,t),play=ease(57.29,60.02,t)
   const f=view(w,h,...centre,640,351,.695,.51,.631)
   const close=zoom(f,...centre,.899+enter*.115+.136*play,w*.51*(1-enter))
-  if(t<=60.2)return close
-  const target=tray(w,h,61)
+  if(t<=cues.zoom)return close
+  const target=tray(w,h,cues.tray)
   const [x,y]=at(target,anchor.x,anchor.y)
   const match=shot(w,h,...node,target.width*.219,x/w,y/h)
-  return dolly(close,match,...node,ease(60.2,61,t))
+  return dolly(close,match,...node,ease(cues.zoom,cues.tray,t))
 }
 export const boardCenter=(w:number,h:number,t:number)=>at(wallCam(w,h,t),...centre)
 const paper=['#76d9cc','#d68149','#9ab0f2','#e7c67d','#e18083']
@@ -36,7 +36,7 @@ const tiles=Array.from({length:25},(_,i)=>{
 
 // The middle tile has a lit square in its third column. Match that
 // square to the marble where July left it, even after a direct seek.
-const anchor=marbleLens(position('july',80))
+const anchor=marbleLens(position('august',0))
 const node:Point=(()=>{
   const {x,y,p,q,maze}=tiles[12]
   const row=(maze[2]-2)*5.72/35
@@ -135,12 +135,12 @@ function racks(c:C,t:number,low:boolean){
 function tray(w:number,h:number,t:number){
   const full=view(w,h,670,256,989,599,.685,.51,.609)
   const closer=view(w,h,622,204,638,381,.677,.496,.61)
-  return dolly(full,closer,612,181,ease(61.33,63.98,t))
+  return dolly(full,closer,612,181,ease(cues.tray+.31,64.98,t))
 }
 
 export const boards:Shot=(c,w,h,t,a,low)=>{
   const f=wallCam(w,h,t)
-  if(t>=61){
+  if(t>=cues.tray){
     game(c,tray(w,h,t),a,'august',t,low)
   }else{
     c.save();lens(c,f);plate(c,f,a.arcade)
@@ -155,8 +155,8 @@ export const boards:Shot=(c,w,h,t,a,low)=>{
       spot(c,752,275,207,238,'#82e3ee18','#5ae0d812','#45b2c400')
       spot(c,731,497,202,46,'#51ffe528','#5a8bfd14','#5a9ffe00')
     })
-    if(t>60){
-      alpha(c,ease(60,60.48,t),()=>{
+    if(t>cues.zoom-.25){
+      alpha(c,ease(cues.zoom-.25,cues.zoom+.26,t),()=>{
         c.translate(...node)
         c.scale(.219,.219)
         glass(c,0,14,0)
@@ -170,11 +170,11 @@ export const boards:Shot=(c,w,h,t,a,low)=>{
 // move out along the tracks from the red reflection in the glass.
 export function fromGrid(c:C,layer:C,w:number,h:number,t:number,a:Parameters<Shot>[4]){
   const f=wallCam(w,h,t)
-  const [x,y]=at(f,...node),ratio=ease(60.37,61,t)
-  const end=tray(w,h,61)
+  const [x,y]=at(f,...node),ratio=ease(cues.zoom+.15,cues.tray,t)
+  const end=tray(w,h,cues.tray)
   const size=f.width/.219
   const close=shot(w,h,anchor.x,anchor.y,size,x/w,y/h)
-  const camera=dolly(close,end,anchor.x,anchor.y,ease(60.75,61,t))
+  const camera=dolly(close,end,anchor.x,anchor.y,ease(cues.tray-.26,cues.tray,t))
   game(layer,camera,a,'august',t)
   reveal(c,layer,x,y,ratio**1.54,.161)
   const r=anchor.r*w/size

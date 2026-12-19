@@ -27,17 +27,17 @@ const links=Array.from({length:95},(_,i)=>{
   return {path,start,travel}
 })
 function hall(w:number,h:number,t:number){
-  const arrive=ease(74.8,77.48,t),push=ease(77.35,83.62,t),leave=ease(82.95,85.14,t)
+  const arrive=ease(75.8,78.48,t),push=ease(78.35,84.62,t),leave=ease(83.95,86.14,t)
   const f=view(w,h,663,309,879,554,.691,.53,.631)
   return zoom(f,683,293,.838+.162*arrive+.11*push+leave*1.47,w*(.147*(1-arrive)-.113*leave),-h*.072*push)
 }
 export const signal=(w:number,h:number,t:number)=>at(hall(w,h,t),683,293)
 
 function particles(c:C,t:number,low:boolean){
-  const shade=ease(80.43,81.02,t)
+  const shade=ease(81.43,82.02,t)
   c.save();c.globalCompositeOperation='screen'
   for(const p of points){
-    const arrive=low?1:ease(75.78+p.appear,76.31+p.appear,t)
+    const arrive=low?1:ease(76.78+p.appear,77.31+p.appear,t)
     const warning=p.order>=joined?0:ease(cues.joined-.12+p.order*.001,cues.joined+.24+p.order*.001,t)
     if(arrive<=0)continue
     const fade=1-.44*shade*(1-warning)
@@ -65,7 +65,7 @@ export const network:Shot=(c,w,h,t,a,low)=>{
   c.save();lens(c,f);plate(c,f,a.isolation)
   c.fillStyle=tint(c,0,184,0,480,'#07132098','#050f1a7a','#020a170d')
   c.fillRect(f.left,f.top,f.width,f.width*h/w)
-  const alarm=ease(cues.joined-.09,81.47,t)
+  const alarm=ease(cues.joined-.09,82.47,t)
   spot(c,671,330,244,111,'#75c7ea3a','#2e658d00')
   if(alarm)alpha(c,alarm,()=>spot(c,664,317,240,129,'#e961573b','#c5492100'))
   particles(c,t,low)
@@ -86,11 +86,11 @@ export const network:Shot=(c,w,h,t,a,low)=>{
   c.restore()
   const mobile=portrait(w,h),size=mobile?Math.min(.045*w,h*.023):Math.min(w*.022,h*.038)
   const x=mobile?w*.5:w*.695,y=mobile?h*.422:h*.224
-  const power=low?1:ease(76.29,76.73,t)*(1-ease(82.84,83.64,t))
+  const power=low?1:ease(77.29,77.73,t)*(1-ease(83.84,84.64,t))
   alpha(c,power,()=>{
     spot(c,x,y+size*.27,size*10,size*3.58,'#061524ef','#071626b5','#08152100')
     type(c,'~1,200 agents communicated',x,y,size*.89,cream,'700 Gotham','center',w*(mobile?.86:.49))
-    const sent=low?1:ease(78.1,78.71,t)
+    const sent=low?1:ease(79.1,79.71,t)
     const attack=low?1:ease(cues.joined-.06,cues.joined+.58,t)
     alpha(c,sent*(1-attack),()=>type(c,'70,000+ messages and files',x,y+size*1.27,size*.858,cold,'700 Gotham','center',w*(mobile?.87:.47)))
     alpha(c,attack,()=>type(c,'~700 joined the attack',x,y+size*1.27,size*.95,red,'700 Gotham','center',w*(mobile?.87:.47)))

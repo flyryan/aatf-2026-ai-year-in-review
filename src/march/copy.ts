@@ -19,7 +19,7 @@ export const shots:Shot[]=[
     headline:['AI agents had to learn',['55 games',1.36],'without instructions.'],
     detail:[],
     scene:'In AATF’s game, a tap sends a red marble onto the first of nine wheels. The rails ahead don’t line up.'},
-  {at:162.8,date:gameDate,
+  {at:163.08,date:gameDate,
     headline:['Claude Opus 4.6','ranked first with',['0.51%.',1.85]],
     detail:['Human players set the 100%','baseline for moves per level.'],
     scene:'The launch score reflects levels cleared and moves taken. Both bells are dark. The marble has made one move and the windmill is still.'}

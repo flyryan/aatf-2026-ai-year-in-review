@@ -31,7 +31,7 @@ def effects(cache=False):
     train.departure(4 * beat, 3.05, 7 - 4 * beat, -4.5)
     levels = np.interp(
         np.arange(len(fx)) / sr - 2,
-        [-2, 7, 9, 12, 15, 26, 28, 37, 42, 44, 49, 55, 57, 58, 61, 63, 65, 71, 75, 78, 80],
+        [-2, 7, 9, 12, 15, 26, 28, 37, 42, 44, 49, 55, 57, 58, 61, 63, 65, 71, 77, 80, 82],
         [
             1,
             0.84,
@@ -70,7 +70,7 @@ def effects(cache=False):
     fx = foley.soundtrack(fx)
     # The same train reappears in the distance, running right to left.
     train = s.u.Locomotive(fx[2 * sr :], 0, 0)
-    train.play(76.95, "rolling", 1.41, 2.83, -28.1, (0.38, -0.42), 0.5, 0.86, 0.95, (92, 2350))
+    train.play(78.95, "rolling", 1.41, 2.83, -28.1, (0.38, -0.42), 0.5, 0.86, 0.95, (92, 2350))
     return fx
 
 

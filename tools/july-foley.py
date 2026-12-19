@@ -1,4 +1,4 @@
-"""Picture-synchronous July effects. Times are local to the 80 s chapter.
+"""Picture-synchronous July effects. Times are local to the 82 s chapter.
 
 Mix at the film sample rate, on a separate bus from the orchestra. Timing
 and placement use the same curves as the illustrated scenes in src/july.
@@ -431,11 +431,11 @@ def wheels(s, chapter):
 def puzzle(s):
     wheels(s, "july")
     # Wind moves across the glass as the landscape comes into focus.
-    s.gleam(76.44, 1.55, -29.2, (0.28, 0.09), 81, 5)
-    s.gust(77.44, -25, (0.33, -0.17), 0.61, (185, 3100))
+    s.gleam(78.44, 1.55, -29.2, (0.28, 0.09), 81, 5)
+    s.gust(79.44, -25, (0.33, -0.17), 0.61, (185, 3100))
     # The train moves back into the hills. Keep the last rush of air
     # with the red plane, leaving the final piano decay free.
-    for i, at in enumerate((77.81, 78.31, 78.87, 79.36)):
+    for i, at in enumerate((79.81, 80.31, 80.87, 81.36)):
         sign = 1 if i % 2 else -1
         s.gust(at, (-25.7, -24.2, -24.6, -21.5)[i], (0, sign * 0.66), (0.94, 1.04, 1.14, 1.08)[i])
 
@@ -446,7 +446,7 @@ def soundtrack(base):
     x = np.arange(len(base)) / sr - 2
     base *= np.interp(
         x,
-        [0, 6, 7, 13.5, 15, 20, 26, 29, 32, 32.91, 33.4, 54.69, 55, 64, 70, 74, 77, 80],
+        [0, 6, 7, 13.5, 15, 20, 26, 29, 32, 32.91, 33.4, 54.69, 55, 64, 70, 76, 79, 82],
         [
             1,
             1,
@@ -511,8 +511,8 @@ def verify(music, fx):
         ("building lights", 68, 0.94),
         ("pivot", 70.21, 0.8),
         *((cue["action"], cue["at"], cue["duration"] + 0.09) for cue in puzzle_cues["july"]),
-        ("reflection", 77.20, 0.44),
-        ("planes", 77.8, 1.72),
+        ("reflection", 79.20, 0.44),
+        ("planes", 79.8, 1.72),
     ]
     for name, start, duration in cues:
         samples = slice(round(sr * start), round(sr * (start + duration)))

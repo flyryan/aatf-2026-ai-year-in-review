@@ -7,7 +7,7 @@ import {july} from '../july/timing.ts'
 import {caption as julyCaption} from '../july/captions.ts'
 import {reveal} from '../july/frame.ts'
 import {augustArt,type AugustArt} from './art.ts'
-import {august,marks} from './timing.ts'
+import {august,cues,marks} from './timing.ts'
 import {caption} from './captions.ts'
 import {type Shot,alpha,flare,wipe} from './stage.ts'
 import {eye,orbit,prepareOrbit,mist,rider} from './orbit.ts'
@@ -23,7 +23,7 @@ import {chip,die,pinOut} from './chronograph.ts'
 import {network,signal} from './inquiry.ts'
 import {sight,lamp} from './vision.ts'
 
-const stills=[4.52,10.6,18.61,24.3,29.12,36.1,43.3,49.87,55.56,62.92,68.85,75.16,82.6,88.5,91.94]
+const stills=[4.52,10.6,18.61,24.3,29.12,36.1,43.3,49.87,55.56,64.42,69.85,76.16,83.6,89.5,92.94]
 // The two puzzle results share one continuous shot.
 const cuts=marks.filter(v=>v!==august.end&&v!==august.arc&&v!==august.patient)
 const ranges=[0,1.03,.95,.85,.84,1.18,.93,.91,.89,.97,.92,.97,1.1]
@@ -85,7 +85,7 @@ export class August{
     }else shots[next<0?shots.length-1:next-1](c,w,h,t,a,low)
     // Hold the passenger and the sill together as the storm fills the
     // window. The same circular reveal takes both into the station.
-    if(!low&&t>60.37&&t<61)fromGrid(c,this.layer(w,h),w,h,t,a)
+    if(!low&&t>cues.zoom+.15&&t<cues.tray)fromGrid(c,this.layer(w,h),w,h,t,a)
     if(next===2)rider(c,w,h,t,a.passenger,low)
     if(next===-1||low||t<=cuts[next]-ranges[next])return
     const layer=this.layer(w,h)
@@ -128,7 +128,7 @@ export class August{
     falloff(c,w,h)
     if(this.fromJuly&&!low&&t<.52)alpha(c,1-ease(0,.49,t),()=>julyCaption(c,w,h,july.end,false))
     caption(c,w,h,t,low)
-    if(t>=64&&t<70)record(c,w,h,moment,low)
+    if(t>=august.race&&t<august.chip)record(c,w,h,moment,low)
     c.restore()
   }
 }

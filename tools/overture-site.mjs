@@ -11,7 +11,7 @@ const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
-const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M38S',august:'PT11M10S'}[cut]
+const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S'}[cut]
 const media=review?cut:'overture'
 const bundle='working/'+media+'/release'
 const site=process.env.REVIEW_OUTPUT||'working/overture/site'

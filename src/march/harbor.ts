@@ -10,7 +10,7 @@ export function harborCamera(w:number,h:number,t:number){
   const wide=shot(w,h,666,268,width,phone?.5:.686,phone?.594+.04*ease(.52,.83,a):.504)
   const focus=shot(w,h,529,291,phone?Math.max(385,a*549):Math.max(611,a*332),
     phone?.5:.662,phone?.621:.528)
-  const look=ease(.61,3.62,t)-ease(4.72,10.48,t)
+  const look=ease(.72,3.95,t)-ease(5.11,10.57,t)
   return dolly(wide,focus,528,302,look)
 }
 

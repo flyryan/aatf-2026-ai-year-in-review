@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **14:59**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through August](../AATF-2026-August.html).
+The timed script runs **15:02**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through August](../AATF-2026-August.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -105,9 +105,9 @@ Cut from the compiler’s three printouts to one pull request. Pull back to show
 
 > AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.
 
-Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. The windmill in the photo becomes the destination in a game about a movable bridge.
+Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. His windmill becomes the goal of a puzzle with nine interlocking wheels.
 
-In the next edit, stop on the first wheel. The bells and sails stay still. Hold that position through April’s opening and pick it up again in July. Let readers try the game on their own time. [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch)
+Stop on the first wheel. The bells and sails stay still. Hold that position through April’s opening and pick it up again in July. Let readers try the game on their own time. [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch)
 
 [Read the March outline](2026-outline.md#march)
 
@@ -141,27 +141,27 @@ After the factory, bring the station melody back as the desk lamp comes on. Foll
 
 [Read the June outline](2026-outline.md#june)
 
-### 08:18–09:38 · July · Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions
+### 08:18–09:40 · July · Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions
 
 > During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
 Skunky rides the Fable train into a city where the World Cup final and a mathematical discovery happen at the same time. The view out of his window returns after March’s puzzle.
 
-Keep the camera moving from the station to the field. Let the breach and the call for safeguards interrupt the melody. Pick up the same pulse as Sol’s score rises. In the next edit, take the marble from March’s first wheel to the junction and then to the upper track. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
+Keep the camera moving from the station to the field. Let the breach and the call for safeguards interrupt the melody. Pick up the same pulse as Sol’s score rises. Take the marble from March’s first wheel to the junction and then to the upper track. [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
 [Read the July outline](2026-outline.md#july)
 
-### 09:38–11:10 · August · OpenAI published ten advances in math and computer science from Astra
+### 09:40–11:13 · August · OpenAI published ten advances in math and computer science from Astra
 
 > OpenAI’s Astra made ten advances in math and computer science.
 
 Over the viaduct, Skunky watches ten research results form a constellation. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.
 
-Carry one motion across each change of scale. Hold the pulse under the employment and security reports. In the next edit, follow the 183-level count into one board and ring the first bell. Let the last chord open out as the London skyline comes into focus. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
+Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Follow the 183-level count into one board and ring the first bell. Let the last chord open out as the London skyline comes into focus. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 
 [Read the August outline](2026-outline.md#august)
 
-### 11:10–12:03 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### 11:13–12:06 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
 
 > OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
 
@@ -171,7 +171,7 @@ Distinguish the equations from a glass of real water. Keep the smooth force in v
 
 [Read the September outline](2026-outline.md#september)
 
-### 12:03–12:44 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 12:06–12:47 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
@@ -181,7 +181,7 @@ Keep the three withdrawn papers separate from the work on the Riemann hypothesis
 
 [Read the October outline](2026-outline.md#october)
 
-### 12:44–13:44 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 12:47–13:47 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -191,7 +191,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 13:44–14:31 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 13:47–14:34 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 

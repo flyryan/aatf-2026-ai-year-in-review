@@ -3,8 +3,8 @@ Run from the project root after npm run opening and tools/overture-score.py.
 For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
-Use --august for the first 670 seconds or --august --chapter for the last 92.
-Use --july for 578 seconds or --july --chapter for the new 80 seconds.
+Use --august for the first 673 seconds or --august --chapter for the last 93.
+Use --july for 580 seconds or --july --chapter for the new 82 seconds.
 Use --june for the first 498 seconds or --june --chapter for 124 seconds.
 Use --june --window for the factory, rain, chip and scanner at 60 fps.
 Use --may for the first 374 seconds or --may --chapter for 136 seconds.
@@ -84,8 +84,8 @@ if opts.puzzle and (not opts.february or opts.chapter):
 january=not (opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february) and (opts.january or opts.chapter or opts.flight)
 edition="August" if opts.august else "July" if opts.july else "June" if opts.june else "May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
 base="AATF-2026-"+edition
-offset=(578 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
-duration=(670 if opts.august else 578 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
+offset=(580 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
+duration=(673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
 fps=30
@@ -136,7 +136,7 @@ elif opts.flight:
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
 elif opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february:
-    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,383,393,398.96,404,414,425,434,443,453,458.56,464,478,487,489.60,490.59,491.58,492.75,493.72,496,498,505,512,518,526,534,541,548,554,562,569,574.90,578,584,590,598,604,610,616,624,630,636,642,648,654,662,666.9,669) if offset<t<offset+duration]
+    points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,383,393,398.96,404,414,425,434,443,453,458.56,464,478,487,489.60,490.59,491.58,492.75,493.72,496,498,505,512,518,526,534,541,548,554,562,569,576.90,580,586,592,600,606,612,618,626,632,638,645,651,657,665,669.9,672) if offset<t<offset+duration]
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]
@@ -155,7 +155,7 @@ with sync_playwright() as pw:
     page.evaluate("document.fonts.ready")
     if opts.august and opts.chapter:
         # This reel is also spliced to July. Pick up its continuous train shot.
-        page.evaluate("([w,h]) => window.capture(578 - 1/30, w, h)",[w,h])
+        page.evaluate("([w,h]) => window.capture(580 - 1/30, w, h)",[w,h])
     # Read the same composited pixels seen in the player. Exclude transport controls.
     workers=["-threads",str(opts.threads)] if opts.threads else []
     filters=["-filter_threads",str(opts.threads)] if opts.threads else []

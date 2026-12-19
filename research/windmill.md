@@ -1,6 +1,6 @@
 # The windmill in ARC-AGI-3
 
-**For the next edit across chapters.** The March, July and August cuts currently use the earlier game and the bank of screens. Replace their puzzle shots together so the positions match at every return. Keep the windmill in the upper right, the red marble and the wooden box. The [playable prototype](../prototypes/windmill/) uses those same assets. Run `node prototypes/windmill/preview.mjs` at the project root, then open [the offline game](../working/qa/windmill/Windmill.html).
+March, April, July and August now share one [board](../src/windmill/board.ts). The film and the playable puzzle follow the same [legal route](../src/windmill/replay.ts). [Cue times](../art/windmill/cues.json) set the pace of the film and the matching sound effects.
 
 ## What the viewer sees
 
@@ -8,7 +8,7 @@ The marble leaves its cup in March. Almost the entire route to the windmill lies
 
 There are nine brass wheels. The marble’s weight engages one wheel at a time. Give that wheel a quarter turn clockwise and its immediate neighbors turn the other way. The marble can move along two rails that meet. The bells sit at opposite corners. Each keeps its light once struck. The second bell opens the bridge.
 
-The shortest solution takes 24 actions. Both bells have to ring, but either can go first. The [sequence below](../prototypes/windmill/replay.ts) is an AATF illustration. Keep the published results in the captions. A score of 38.3% measures performance across games, including how efficiently the agent played. A percentage of the route would convey a different claim. Never put a percentage scale beside the marble.
+The shortest solution takes 24 actions. Both bells have to ring, but either can go first. The [sequence below](../src/windmill/replay.ts) is an AATF illustration. Keep the published results in the captions. A score of 38.3% measures performance across games, including how efficiently the agent played. A percentage of the route would convey a different claim. Never put a percentage scale beside the marble.
 
 | Return | Leave the board here | What the caption measures |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ February’s static tile pattern belongs to ARC-AGI-2. The windmill photo, the m
 ## Sound and playback
 
 - March gets one short roll and the wooden stop. Bring the other sounds in as the route develops. Give each bell its own note. Resolve the phrase as the sails turn.
-- Use the legal moves and named stops in [the replay](../prototypes/windmill/replay.ts). The first and last frames of a segment must agree with its neighbors when played forward, scrubbed or opened by chapter link.
+- Use the legal moves and named stops in [the replay](../src/windmill/replay.ts). The first and last frames of a segment must agree with its neighbors when played forward, scrubbed or opened by chapter link.
 - Keep the full visual state across cuts, including the three visits to the center, rail orientations, lights, gate and angle of the sails. Skip intermediate motion for readers who prefer reduced motion.
 - Let readers play on their own time with hints and undo. Keep their position separate from the film. Leave the film’s route intact even if a reader solves the puzzle early.
 - When these shots are integrated, update the scene descriptions, music cues, keyboard and touch tests, and the handoff to April. Check the continuous cut on phone, laptop and ultrawide screens before replacing the approved version.

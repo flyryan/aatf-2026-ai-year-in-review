@@ -123,7 +123,67 @@ def source(path):
     return x[lead:] / np.sqrt(ref), centre
 
 
-def voice(k, t, n, g, d=1, tail=None, room=0.58, pan=None, attack=None, shape=0, *, beat=beat):
+class PuzzleBar:
+    """Add a short answer to the tune, then rejoin the score on the old tempo.
+
+    The downbeat after the puzzle has to land exactly on a frame. Share
+    the fractional beat over this phrase when scheduling the players so
+    their recordings, pitch, attack and reverb all stay at native speed.
+    """
+
+    def __init__(self, beat, start, bar, end, notes, extra):
+        self.beat, self.start, self.bar = beat, start, bar
+        self.notes, self.extra = notes, extra
+        self.pulses = end - start + len(notes)
+        self.interval = ((end - start) * beat + extra) / self.pulses
+
+    def time(self, pulse):
+        if pulse <= self.start:
+            return pulse * self.beat
+        if pulse >= self.start + self.pulses:
+            return (pulse - len(self.notes)) * self.beat + self.extra
+        return self.start * self.beat + (pulse - self.start) * self.interval
+
+    def __call__(self, pulse):
+        # Keep the small anticipations of the bows with their downbeat.
+        return self.time(pulse + (len(self.notes) if pulse >= self.bar - 0.16 else 0))
+
+    def play(self):
+        # Sustain the D while the upper strings answer the melody. The
+        # sixteenths continue beneath the still board and its first tap.
+        length = len(self.notes)
+        def note(name, offset, key, level, span, **kwargs):
+            voice(name, self.bar + offset, key, level, span,
+                  beat=self.interval, clock=self.time, **kwargs)
+
+        for name, key, gain in [
+            ("contrabass", 38, -26.9), ("cellos", 50, -26.3), ("cellos-soft", 57, -29.4),
+            ("violas", 62, -29.7), ("horn", 50, -30.8), ("violins-soft", 66, -30.1),
+        ]:
+            note(name, 0, key, gain, length, attack=0.21, tail=0.43, room=0.79, shape=2.5)
+        for i, key in enumerate(self.notes):
+            note("violins", i, key, -25.1 + 0.47 * i, 1.16, tail=0.29, shape=0.89)
+            note("piano", i, key, -24.9 + i * 0.38, 1.41, room=0.71)
+            if i % 2 == 0:
+                t = self.time(self.bar + i)
+                pl.drum("BDrumNewhit_v6_rr1_Sum", t, -24.8 - i, 0.04, 0.47, 0.6, -2.78, 0.49)
+                pl.kettles(t, 38 if not i else 57, -29.2 - i, i > 0)
+        for k in range(2 * length):
+            t = k * 0.5
+            key = (62, 57, 64, 66, 57, 64, 62, 57)[k]
+            g = -29.7 + (1.3 if k % 3 == 0 else 0)
+            note("harp", t, key, g, 0.65, tail=0.28)
+            note("short-cellos", t, key - 12, g - 0.9, 0.42, tail=0.14)
+            note("short-violins", t + 0.25, key + 12, g - 4.2, 0.31, tail=0.1, pan=0.26)
+            note("harp", t + 0.25, key + 12, g - 5.83, 0.44)
+
+
+# One bar of D before the E minor chorus. The flight still starts on
+# the original beat and August receives the original final chord.
+puzzle = PuzzleBar(beat, 152, 156, 168, (74, 76, 78, 81), 2)
+
+
+def voice(k, t, n, g, d=1, tail=None, room=0.58, pan=None, attack=None, shape=0, *, beat=beat, clock=puzzle):
     """Place a recorded note. The inputs are instrument, beat, MIDI note,
     level in dB, duration in beats. Attack and tail are in seconds.
     Align the string attacks ahead of the beat so the bow speaks on time.
@@ -136,7 +196,7 @@ def voice(k, t, n, g, d=1, tail=None, room=0.58, pan=None, attack=None, shape=0,
     samples, off = source(file)
     rate = 2 ** (pitch / 12)
     offset = min((off / sr + 0.016 if slow else off / sr), 0.14 if slow else 0.043)
-    at = t * beat - offset + rng.normal(0, 0.0085 if slow else 0.0033)
+    at = clock(t) - offset + rng.normal(0, 0.0085 if slow else 0.0033)
     if pan is None:
         pan = library[k][2] + rng.uniform(-0.036, 0.036)
     if attack is None:
@@ -427,7 +487,7 @@ def pulse():
         dark = 15 <= j < 20 or 31 <= j < 34
         if j in (4, 8, 12, 24, 28, 35, 39, 43):
             path = recordings / "Percussion" / "cymbal-crash1_mp_rr1.wav"
-            pl.play(path, beat * start - 0.009, main - 10.6, -0.27, 1.18, 1.57, -0.9, 0.004, 0.76)
+            pl.play(path, puzzle(start) - 0.009, main - 10.6, -0.27, 1.18, 1.57, -0.9, 0.004, 0.76)
         for off, db in [(0, main), (2, main - 3.06), (3.5, main - 6.8)]:
             if off and (dark or j == 43 or j < 4):
                 continue
@@ -437,7 +497,7 @@ def pulse():
             when = start + off
             pl.drum(
                 f"BDrumNewhit_v{v}_rr{1 + (j + int(off > 0)) % 2}_Sum",
-                when * beat,
+                puzzle(when),
                 db,
                 0.03,
                 0.49,
@@ -446,12 +506,12 @@ def pulse():
                 0.49,
             )
             if off == 0 or j > 34:
-                pl.kettles(when * beat, bass if off == 0 else mid, db - 4.9, off != 0)
+                pl.kettles(puzzle(when), bass if off == 0 else mid, db - 4.9, off != 0)
         if not dark and j >= 4 and j != 43:
             for k in (0, 3, 6):
                 pl.drum(
                     "BDrumNewhit_v3_rr" + str(1 + (j + k) % 2) + "_Sum",
-                    (start + k * 0.5) * beat + 0.002,
+                    puzzle(start + k * 0.5) + 0.002,
                     main - 6.0 - k * 0.32,
                     -0.18,
                     0.08,
@@ -462,7 +522,7 @@ def pulse():
         if j in (7, 11, 14, 23, 27, 34, 38, 42):
             for k in range(4):
                 pl.kettles(
-                    (start + 2 + k * 0.5) * beat, mid if k % 2 == 0 else low, main - 10.55 + k * 1.44, True
+                    puzzle(start + 2 + k * 0.5), mid if k % 2 == 0 else low, main - 10.55 + k * 1.44, True
                 )
 
 
@@ -470,9 +530,9 @@ def performance():
     """Share the room and reverberation with the earlier chapters."""
     music = s.a.perform(
         -2,
-        80,
-        [(991, theme), (992, ostinato), (993, strings), (994, pulse)],
-        [-2, 0, 13, 27, 28, 36, 44, 55, 58, 63, 68, 75, 80],
+        s.DURATION,
+        [(991, theme), (992, ostinato), (993, strings), (994, pulse), (995, puzzle.play)],
+        [-2, 0, 13, 27, 28, 36, 44, 55, 58, 63, 68, 77, s.DURATION],
         [0.93, 1.0, 1.09, 1.14, 0.87, 0.92, 1.08, 1.16, 0.92, 1.0, 1.1, 1.19, 1.12],
     )
     # Centre the low strings and drums so the pulse holds up on a single

@@ -7,7 +7,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const idx=shots.findLastIndex(s=>s.at<=t)
   if(idx<0)return
   const s=shots[idx],mobile=w/h<1.12,night=idx===0,tea=idx===1,mac=idx===2,game=idx>=3
-  const at=s.at+(night?.14:idx===3?.35:.02)
+  const at=s.at+(night?.14:idx===3?.14:.02)
   const next=mac?156.68:shots[idx+1]?.at??180
   const show=low?1:ease(at,at+.28,t)*(1-ease(next-.31,next-.06,t))
   const opacity=low?1:mac?1-ease(156.12,157.24,t):game?ease(158,158.59,t):1
@@ -34,7 +34,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.restore()
   }
   // Drawing fully transparent glyphs can poison WebKit's glyph cache.
-  const label=game?(low?1:ease(158.32,158.68,t)):show
+  const label=game?(low?1:ease(158.14,158.44,t)):show
   if(label<=0){c.restore();return}
   c.translate(x,y)
   // Keep the date and the attribution immobile across the change of copy.

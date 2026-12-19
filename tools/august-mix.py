@@ -16,16 +16,17 @@ import numpy as np
 
 band = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("august-orchestra.py"))))
 s, fx, cues, beat, sr = band.s, band.fx, band.cues, band.beat, band.sr
+start, duration = s.JULY + s.DURATION, 93
 out = s.ROOT / "working/august"
 mix = out / "mix"
 raw = ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"]
-marks = [0, 6, 12, 20, 26, 32, 38, 46, 52, 58, 64, 70, 76, 84, 91]
+marks = [0, 6, 12, 20, 26, 32, 38, 46, 52, 58, 65, 71, 77, 85, 92]
 save = band.july.parts.save
 sample = fx.sample
 
 
 def effects():
-    f = fx.Track(np.zeros((sr * 94, 2)), 8013)
+    f = fx.Track(np.zeros((sr * (duration + 2), 2)), 8013)
     # Pick up the same wheel recording as July. Follow the engine from
     # the near left abutment until the exhaust disappears into the haze.
     train = s.u.Locomotive(f.bus, -2, 0)
@@ -121,17 +122,17 @@ def effects():
     f.add(58.18, sample("switch", 0.92), -26.5, 0.23)
     for i in range(9):
         f.ring(
-            (134 + 0.5 * i) * beat,
+            band.puzzle(134 + 0.5 * i),
             (74, 76, 78, 81, 78, 81, 86, 88, 86)[i],
             -32.2 + 0.49 * i,
             0.18 + 0.05 * (i % 5),
             0.61,
         )
     f.add(cues["board"] - 0.06, sample("catch", 1.31), -25.2, 0.36)
-    f.gust(60.68, -26.4, (0.3, 0.16), 1.16, (96, 3120))
+    f.gust(cues["zoom"] + 0.48, -26.4, (0.3, 0.16), 1.16, (96, 3120))
     fx.wheels(f, "august")
-    f.gust(64.05, -24.6, (0.11, 0.42), 0.79)
-    f.add(63.62, sample("stands", 1.016, band=(139, 6000)), -25.7, (-0.4, 0.29), 0.87, 1.55)
+    f.gust(65.05, -24.6, (0.11, 0.42), 0.79)
+    f.add(64.62, sample("stands", 1.016, band=(139, 6000)), -25.7, (-0.4, 0.29), 0.87, 1.55)
     for i in range(28):
         t = cues["foot"] + i * beat / 2
         v = min(1, min(i / 3, (28 - i) / 4))
@@ -157,8 +158,8 @@ def effects():
         f.add(t - 0.023, sample("switch", 0.8 + 0.32 * i), -27.2, 0.28)
         f.gleam(t, sec, -28.7, (0.48, -0.12), 62, 12)
         f.ring(t + sec, (81, 88)[i], -26.6, 0.37, 0.77)
-    f.add(73.15, sample("dial", -1.8, 0, 1.18), -26.1, (0.2, 0.46), 0.054, 0.072)
-    f.gust(76, -25.2, (0.4, -0.18), 0.54, (60, 2060))
+    f.add(74.15, sample("dial", -1.8, 0, 1.18), -26.1, (0.2, 0.46), 0.054, 0.072)
+    f.gust(77, -25.2, (0.4, -0.18), 0.54, (60, 2060))
     # Narrow, uneven signal bursts across the hall, no musical reward.
     for i in range(19):
         t = cues["contact"] + (i / 19) ** 0.77 * 3.38
@@ -170,13 +171,13 @@ def effects():
             0.014,
             0.054,
         )
-    f.gleam(77.82, 3.78, -34.8, (0.1, 0.52), 54, -7)
+    f.gleam(78.82, 3.78, -34.8, (0.1, 0.52), 54, -7)
     f.thump(cues["joined"], 63, -24.1, 0.12, 0.38)
-    f.gust(83.98, -30, (-0.22, 0.29), 0.57, (96, 1700))
+    f.gust(84.98, -30, (-0.22, 0.29), 0.57, (96, 1700))
     # The hospital image is quiet. No monitor warning or victory flourish.
-    f.gleam(85.31, 2.48, -32.4, 0.51, 62, 7)
-    f.gleam(87.19, 2.01, -34.4, 0.2, 69, 5)
-    f.gust(89.24, -30, (0.56, -0.06), 0.52, (195, 4400))
+    f.gleam(86.31, 2.48, -32.4, 0.51, 62, 7)
+    f.gleam(88.19, 2.01, -34.4, 0.2, 69, 5)
+    f.gust(90.24, -30, (0.56, -0.06), 0.52, (195, 4400))
     f.ring(cues["focus"] + 0.2, 86, -30, 0.27, 1.49)
     return f.bus
 
@@ -209,7 +210,7 @@ def waveform(music):
 def check_crossing(track):
     # Catch an ending that dies away just before August, even when the
     # chapter as a whole passes the loudness check. Listen in mono too.
-    section = track[574 * sr : 580 * sr].mean(axis=1)
+    section = track[(start - 4) * sr : (start + 2) * sr].mean(axis=1)
     db = 10 * np.log10(np.maximum(1e-12, (section.reshape(12, -1) ** 2).mean(axis=1)))
     before, crossing, after = db[:4].mean(), db[7], db[8:].mean()
     print(f"July {before:.1f} dBFS, last half-second {crossing:.1f}, August {after:.1f}")
@@ -219,11 +220,11 @@ def check_crossing(track):
 
 def join(x):
     previous = s.j.decoded(s.ROOT / "working/july/score.wav")
-    assert len(previous) == 578 * sr
-    full = np.zeros((670 * sr, 2), dtype="<f4")
+    assert len(previous) == start * sr
+    full = np.zeros(((start + duration) * sr, 2), dtype="<f4")
     full[: len(previous)] = previous
-    full[576 * sr :] += x
-    before = 576 * sr
+    before = (start - 2) * sr
+    full[before:] += x
     assert np.array_equal(full[:before], previous[:before])
     public = s.ROOT / "public/august"
     public.mkdir(parents=True, exist_ok=True)
@@ -252,12 +253,12 @@ def join(x):
         )
         for path in wav, aac:
             data = s.j.decoded(path)
-            assert len(data) == 670 * sr
+            assert len(data) == (start + duration) * sr
             check_crossing(data)
             if path == wav:
                 assert np.array_equal(data[:before], previous[:before])
             del data
-            for seek in (0, 578):
+            for seek in (0, start):
                 level, span, peak = s.o.meter(["-ss", str(seek), "-i", str(path)])
                 print(path.name, seek, level, "LUFS", span, "LU", peak, "dBTP", flush=True)
                 assert -19.2 < level < -16.8 and peak < -1
@@ -273,6 +274,7 @@ if __name__ == "__main__":
     mix.mkdir(exist_ok=True, parents=True)
     cache = mix / "session.npy"
     music = np.load(cache) if args.cache_music else band.music()
+    assert len(music) == (duration + 2) * sr, "Refresh the orchestra without --cache-music"
     if not args.cache_music:
         np.save(cache, music)
     waveform(music)

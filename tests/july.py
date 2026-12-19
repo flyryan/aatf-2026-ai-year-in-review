@@ -20,8 +20,8 @@ def press(target):
 def load(fragment=''):
     page.goto(url+fragment)
     expect(page.locator('#start .invitation')).to_have_text('Play July',timeout=25000)
-    expect(page.locator('#start time')).to_have_text('1:20')
-    expect(page.locator('#full time')).to_have_text('9:38')
+    expect(page.locator('#start time')).to_have_text('1:22')
+    expect(page.locator('#full time')).to_have_text('9:40')
     assert page.evaluate('track.paused && !track.muted && track.volume===1')
     assert not faults,faults
 
@@ -51,7 +51,7 @@ with sync_playwright() as pw:
         assert phrase in label,(t,label)
         expect(page.locator('#tilt')).to_be_hidden()
     # Include the glass, safe, hinge crossing, desk pan, replies, switch and panel strikes.
-    for t in (498.52,511.95,525.94,528.5,528.88,529.7,530.46,530.95,531.7,531.76,532.23,533.2,533.6,535.8,536.64,538.45,540.82,541.3,542.54,544.39,545.73,546.87,548.47,549.59,551.41,553.5,561.79,569.17,574.8):
+    for t in (498.52,511.95,525.94,528.5,528.88,529.7,530.46,530.95,531.7,531.76,532.23,533.2,533.6,535.8,536.64,538.45,540.82,541.3,542.54,544.39,545.73,546.87,548.47,549.59,551.41,553.5,561.79,569.17,571.26,574.8,576.42,577.16,578.81,579.62):
         compare_seek(page,t,allow_blend_rounding=True)
     audit(page,'player')
     press('#info')
@@ -75,9 +75,9 @@ with sync_playwright() as pw:
     press('#reduce')
     expect(page.locator('#reduce')).to_have_attribute('aria-pressed','true')
     for t,_ in scenes:compare_seek(page,t)
-    seek(page,578)
+    seek(page,580)
     state(page,'end')
-    expect(page.locator('#elapsed')).to_have_text('9:38 / 9:38')
+    expect(page.locator('#elapsed')).to_have_text('9:40 / 9:40')
     start('#replay',498)
     page.goto('about:blank')
     load('#t=541')

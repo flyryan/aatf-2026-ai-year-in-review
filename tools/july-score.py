@@ -2,7 +2,7 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""July, 44 bars at 132 BPM. Run uv run --offline tools/july-score.py.
+"""July, 44 bars at 132 BPM plus the puzzle variation. Run uv run --offline tools/july-score.py.
 
 Shared effects, the early sketch and the film audio export. The final
 arrangement reads the lead sheet in art/july/July.abc.
@@ -29,7 +29,7 @@ sr, tau, hz, amp = o.SR, o.TAU, o.hz, o.amp
 time, fade, noise, smooth = o.time, o.fade, o.noise, o.smooth
 electric, horn, harp, piano = u.electric, u.horn, u.harp, o.piano
 beat, bar = 60/132, 4*60/132
-START, JULY, DURATION = -2, 498, 80
+START, JULY, DURATION = -2, 498, 82
 PREVIOUS = ROOT / "working/june/score.wav"
 WAV = ROOT / "working/july/score.wav"
 AAC = ROOT / "public/july/score.m4a"
@@ -55,7 +55,7 @@ harmony = (
     Bm,G,Em,B,
     E,B,Cs,A, E,Fs,A,B,E,
 )
-assert len(harmony)*bar == DURATION
+assert len(harmony)*bar + 2 == DURATION
 # The first change of feel happens beneath the stadium. Nothing is retimed.
 energy = (
     .68,.82,.89,.94, .85,.86,.97,.88, 1.,.96,1., .91,.98,1.,.76,
@@ -390,7 +390,7 @@ def dispatch(scored=True):
         t=time(.38)
         x=noise(t,981,3845)*(1+.48*o.drift(t,26))
         place(57.83+i*.527,x*fade(t,.082,.18),-38+i*.29,.16+.074*i,.24,.09)
-    for t0,length,k in ((63.2,1.88,1),(66.65,1.93,1),(69.64,1.38,-1),(75.15,2.23,1)):
+    for t0,length,k in ((63.2,1.88,1),(66.65,1.93,1),(69.64,1.38,-1),(77.15,2.23,1)):
         t=time(length)
         p=tau*np.cumsum(hz(42)*2**(2.36*smooth(t/length)))/sr
         soft=np.sin(p)+.31*np.sin(3*p+np.sin(2*p))
@@ -404,7 +404,7 @@ def dispatch(scored=True):
             electric(at,key,-29.3+.57*n,.17,.917)
             harp(at,key-12,-32,-.14,1.21)
     for n in range(4):
-        air(75.56+.624*n,1.73,-32.4-.8*n,(-.75,.69),240,2770,.67,.98)
+        air(77.56+.624*n,1.73,-32.4-.8*n,(-.75,.69),240,2770,.67,.98)
 
 
 music = (rhythm, engine_room, melody, investigation)
@@ -420,7 +420,7 @@ def chapter(parts=music+effects,*,scored=True):
         for part in parts
     )
     return a.perform(START,DURATION,cues,
-        (-2,0,7,14,20,25,28,32,36,43,46,51,56,58,63,67,71,75,80),
+        (-2,0,7,14,20,25,28,32,36,43,46,51,56,58,63,67,71,77,82),
         (.94,1.02,1.09,.96,1.24,1.17,.73,.69,.84,1.07,1.19,1.14,.9,.84,1,1.12,.96,1.24,1.15))
 
 
@@ -435,7 +435,7 @@ def verify(path,previous):
         print(f"{name}  {loudness} LUFS  {lra} LU LRA  {peak} dBTP")
         assert -19.2<loudness<-16.8 and peak < -1
     assert np.max(np.abs(x[-sr//50:]))<amp(-80)
-    cuts=(-2,0,7,14,20,28,36,43,50,56,64,71,79)
+    cuts=(-2,0,7,14,20,28,36,43,50,56,64,71,81)
     for start,end in zip(cuts,cuts[1:]):
         y=x[(JULY+start)*sr:(JULY+end)*sr]
         floor=np.mean(y.reshape(-1,sr//10,2)**2,axis=1).min()

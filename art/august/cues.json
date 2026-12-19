@@ -48,16 +48,18 @@
   "pause": 53.54,
   "return": 57.8,
   "board": 60.03,
-  "foot": 63.91304347826087,
-  "finish": 68.91304347826087,
+  "zoom": 60.99,
+  "tray": 61.89,
+  "foot": 64.91304347826087,
+  "finish": 69.91304347826087,
   "chip": {
-    "start": 70.26,
+    "start": 71.26,
     "rate": 2.45,
     "first": 5.99,
     "next": 1.65,
-    "again": 73.81
+    "again": 74.81
   },
-  "contact": 78,
-  "joined": 80.73,
-  "focus": 89.5
+  "contact": 79,
+  "joined": 81.73,
+  "focus": 90.5
 }

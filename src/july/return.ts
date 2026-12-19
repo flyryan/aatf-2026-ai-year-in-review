@@ -9,11 +9,12 @@ import {position} from '../windmill/film.ts'
 import {center,marbleLens} from '../windmill/geometry.ts'
 import {amber,at,cubic,flare,lens,panorama,shot,stage} from './frame.ts'
 import {carriageWindow} from './passenger.ts'
+import {july} from './timing.ts'
 import type {JulyArt} from './art.ts'
 
 const hill:Point=[734,274]
 const brass=center(4)
-const top=marbleLens(position('july',80))
+const top=marbleLens(position('july',july.end))
 const flock:Glider[]=[]
 
 // Reuse the folded January planes and their banked 3D flight paths. Form
@@ -117,15 +118,15 @@ function boardFrame(w:number,h:number,t:number){
   const small=w/h<1.12
   const begin=shot(w,h,...brass,small?135:167,small?.5:.669,small?.617:.535)
   const whole=stage(w,h,660,263,1024,634,.683,.508,.613)
-  const camera=dolly(begin,whole,...brass,ease(69.8,71.76,t))
+  const camera=dolly(begin,whole,...brass,ease(69.8,71.93,t))
   const middle=stage(w,h,642,253,695,407,.676,.533,.599)
-  const near=dolly(camera,middle,...brass,ease(72.04,75.59,t))
+  const near=dolly(camera,middle,...brass,ease(72.94,77.26,t))
   const track=stage(w,h,top.x,top.y,410,255,.673,.524,.617)
-  const frame=dolly(near,track,top.x,top.y,ease(74.85,76.83,t))
+  const frame=dolly(near,track,top.x,top.y,ease(76.37,78.77,t))
   // The camera enters the *glass* at the top of the board. The locked
   // blades are never replaced with a moving copy of themselves.
   const end=shot(w,h,top.x,top.y,1.77*top.r*w/Math.hypot(w,h),.5,.5)
-  return dolly(frame,end,top.x,top.y,ease(76.39,78.68,t))
+  return dolly(frame,end,top.x,top.y,ease(78.28,80.68,t))
 }
 export const pivot=(w:number,h:number,t:number)=>at(boardFrame(w,h,t),...brass)
 
@@ -140,8 +141,10 @@ function country(c:C,a:JulyArt,f:ReturnType<typeof stage>,q:number){
 }
 
 export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,window=true){
-  const q=low?(t<77.65?76.56:79.36):t
-  const board=boardFrame(w,h,q)
+  const frame=low?(t<79.65?78.44:81.36):t
+  // Preserve the flight and Skunky's pose on both sides of the July seam.
+  const q=80+(frame-july.end)
+  const board=boardFrame(w,h,frame)
   const aspect=w/h
   const land=aspect<1.12
     ?shot(w,h,613,205,Math.max(346,Math.min(645,648*aspect)),.5,.582)
@@ -149,7 +152,7 @@ export function returnTrip(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt,
   const [x,y]=at(board,top.x,top.y),r=top.r*w/board.width
   const rim=r*.927
   const inside=rim>Math.hypot(Math.max(x,w-x),Math.max(y,h-y))
-  if(!inside)game(c,board,{board:a.game,plaster:a.plaster},'july',q,low)
+  if(!inside)game(c,board,{board:a.game,plaster:a.plaster},'july',frame,low)
   if(q<=76.56)return
 
   // The viaduct appears inside the curved red rim at its projected size.

@@ -4,7 +4,7 @@ import cues from '../../art/august/cues.json' with {type:'json'}
 
 export {cues}
 export const august={start,astra:0,storm:6,codex:12,line:20,editor:26,sign:32,work:38,
-  watermark:46,hold:52,arc:58,race:64,chip:70,network:76,sight:84,patient:88.75,end:92} as const
+  watermark:46,hold:52,arc:58,race:65,chip:71,network:77,sight:85,patient:89.75,end:93} as const
 export const length=start+august.end
 export const signTime=(t:number)=>(t-cues.greeting.start)*cues.greeting.speed
 export const signs=cues.greeting.strokes.map(s=>cues.greeting.start+s/cues.greeting.speed)

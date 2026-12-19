@@ -7,7 +7,7 @@ import {cues} from './timing.ts'
 import {type Shot,alpha,at,cream,edge,flare,lens,plate,view,zoom} from './stage.ts'
 
 function camera(w:number,h:number,t:number){
-  const push=ease(83.18,88.91,t),focus=ease(cues.focus-.78,90.35,t)
+  const push=ease(84.18,89.91,t),focus=ease(cues.focus-.78,91.35,t)
   const f=view(w,h,654,264,947,618,.673,.5,.626)
   return zoom(f,766,266,.872+.329*push+2.87*focus,-w*(.041*push+.184*focus))
 }
@@ -44,7 +44,7 @@ function feed(c:C,t:number,low:boolean){
   c.translate(762,263);c.transform(1,-.029,0,.984,0,0)
   c.save()
   c.beginPath();c.arc(0,0,116,0,TAU);c.clip()
-  const v=ease(84.4,88.93,t)
+  const v=ease(85.4,89.93,t)
   const tx=6-9*v,ty=2+5*Math.sin(t*1.6),angle=.023+.053*Math.cos(t),scale=.967+.13*v
   const co=Math.cos(angle)*scale,si=Math.sin(angle)*scale
   c.transform(co,si,-si,co,tx,ty)
@@ -80,7 +80,7 @@ function feed(c:C,t:number,low:boolean){
     paint(c,path,null,5.1,'#dece9a')
     paint(c,path,null,1.33,'#f7edc7d4')
   }
-  const nerve=low?1:ease(85.31,86.39,t),vessel=low?1:ease(87.19,88.12,t)
+  const nerve=low?1:ease(86.31,87.39,t),vessel=low?1:ease(88.19,89.12,t)
   highlight(c,nerves,gold,16,nerve)
   highlight(c,vessels,coral,23,vessel)
   c.restore()
@@ -101,7 +101,7 @@ function feed(c:C,t:number,low:boolean){
 
 let street:C|undefined,glider:Glider|undefined
 function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,passenger:HTMLImageElement,low:boolean){
-  const look=ease(88.87,92.5,t)
+  const look=ease(89.87,93.5,t)
   const f=zoom(view(w,h,631,215,792,458,.68,.539,.596),611,206,1.43-.32*look,-w*look*.04)
   c.save();lens(c,f)
   plate(c,f,image)
@@ -116,8 +116,8 @@ function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,passenger:H
     if(amount>.87)flare(c,x,y,(4.2+5*v)*amount,gold,.5*amount)
   }
   c.restore()
-  glider??=new Glider(0,[[89.52,1023,113,641],[90.49,835,151,624],[91.16,684,115,821],
-    [91.96,544,185,1365],[92.81,395,126,1806]],97)
+  glider??=new Glider(0,[[90.52,1023,113,641],[91.49,835,151,624],[92.16,684,115,821],
+    [92.96,544,185,1365],[93.81,395,126,1806]],97)
   const pose=glider.pose(t)
   if(pose){
     c.translate(0,-24*ease(1.8,2.8,w/h))
@@ -129,12 +129,12 @@ function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,passenger:H
 
 export const sight:Shot=(c,w,h,t,a,low)=>{
   const f=camera(w,h,t)
-  const iris=low?Number(t>=90):ease(cues.focus-.57,90.41,t)
+  const iris=low?Number(t>=91):ease(cues.focus-.57,91.41,t)
   if(iris<1){
     c.save();lens(c,f);plate(c,f,a.clinic)
     feed(c,t,low)
     c.save();c.globalCompositeOperation='screen'
-    const light=.59+.22*pulse(t,84.38,.36)
+    const light=.59+.22*pulse(t,85.38,.36)
     c.globalAlpha=light;spot(c,607,46,169,132,'#fff5d2b9','#f3cf8c00')
     spot(c,570,239,122,145,'#94caff33','#a4daee00')
     c.restore();c.restore()
