@@ -1,5 +1,6 @@
 // Only stage the approved player and its media. The default Vite build,
 // public directory and research archive also contain other projects.
+import {featureDir,master,filmCover,pages,iso,lead} from './previously-film.mjs'
 import { chromium } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -11,9 +12,11 @@ const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
-const duration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S',september:'PT14M33S'}[cut]
+const film=process.argv.includes('--film')
+const localDuration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S',september:'PT14M33S'}[cut]
+const duration=film?iso(({august:673,september:873})[cut]+lead):localDuration
 const media=review?cut:'overture'
-const bundle='working/'+media+'/release'
+const bundle=film?join(featureDir,'release'):'working/'+media+'/release'
 const site=process.env.REVIEW_OUTPUT||'working/overture/site'
 // Only clean these two disposable build paths. An in-progress cut can be
 // served locally without replacing the currently approved release.
@@ -23,7 +26,7 @@ const cels={}
 const copy=(from,name)=>{
   mkdirSync(dirname(dest(name)),{recursive:true})
   copyFileSync(join(from,name),dest(name))
-  if(/\.(webp|avif)$/.test(name)&&!name.startsWith('brand/')){
+  if(/\.(webp|avif|jpg)$/.test(name)&&!name.startsWith('brand/')){
     const data=readFileSync(dest(name))
     cels[name]=[createHash('sha256').update(data).digest('hex').slice(0,16),data.length]
   }
@@ -34,26 +37,14 @@ if(bundled.length!==2 || !bundled.every(f=>f.startsWith('assets/'+cut+'-')) ||
    !html.includes('noindex,nofollow') || !html.includes(duration)) {
   throw new Error('Expected the unlisted '+cut+' build')
 }
-if(review){
-  // Use the same start times as Sources. The local review file keeps
-  // the latest month first. The public player leads with the whole film.
-  const months=[...html.matchAll(/<option value="(\d+)">([A-Za-z]+)<\/option>/g)].slice(1)
-  if(months.map(m=>m[2].toLowerCase()).join()!==included.join())throw Error('Chapter list changed')
-  const buttons=months.map(([,start,name])=>{
-    // Keep full accessible names and 44px targets when the row needs abbreviations.
-    const label=months.length<6||name.length<=3 ? name :
-      '<span>'+name.slice(0,3)+'<span class="suffix">'+name.slice(3)+'</span></span>'
-    return '<button data-jump="'+start+'" aria-label="Play from '+name+'" disabled>'+label+'</button>'
-  })
-  const full=html.match(/<button id="full"[^>]*>[^<]*(<time .*?<\/time>)<\/button>/)?.[1]
-  if(!full?.includes(duration))throw Error('Check film duration')
-  html=html.replace(' · '+name+'</title>','</title>')
-    .replace(/<time .*?<\/time>/,full)
-    .replace(/<button id="full".*?<\/button>/,'<nav id="chapters" aria-label="Start at a month">'+buttons.join('')+'</nav>')
-  if(!html.includes('id="chapters"')||html.includes('id="full"')||!html.includes(full))throw Error('Check cover controls')
+if(review&&!film)html=filmCover(html,included)
+if(film){
+  const names=[...html.matchAll(/aria-label="Play from (\w+)"/g)].map(m=>m[1].toLowerCase())
+  if(!html.includes('name="film-rewind"')||names.join()!==included.join())throw Error('Check full release controls')
 }
 rmSync(site,{recursive:true,force:true})
 for(const file of bundled)copy(bundle,file)
+if(film)for(const file of pages)copy('public',file)
 for(const file of [
   'brand/aatf.webp','brand/favicon.png','brand/trendai.svg',
   'fonts/Gotham-Black.otf','fonts/Gotham-Bold.otf','fonts/work.woff2','fonts/jetbrains.woff2',
@@ -88,7 +79,7 @@ writeFileSync(dest('licenses.txt'),licenses.map(file=>readFileSync(file,'utf8'))
 
 // The host serves byte ranges from the same fast-start M4A as the local
 // proof. The browser can seek without downloading a full base64 script.
-const score=readFileSync('public/'+media+(cut==='september'?'/review.m4a':'/score.m4a'))
+const score=readFileSync(film?master:'public/'+media+(cut==='september'?'/review.m4a':'/score.m4a'))
 if(score.indexOf('moov')<0||score.indexOf('moov')>score.indexOf('mdat'))throw Error('Expected fast-start score')
 const scoreFile='audio/score-'+createHash('sha256').update(score).digest('hex').slice(0,16)+'-'+score.length+'.m4a'
 mkdirSync(dirname(dest(scoreFile)),{recursive:true})
@@ -98,11 +89,27 @@ writeFileSync(dest(scoreFile),score)
 const browser=await chromium.launch({channel:'chrome'})
 try {
   const page=await browser.newPage({viewport:{width:1200,height:630},offline:true,reducedMotion:'reduce'})
-  await page.goto(pathToFileURL(resolve('AATF-2026-'+name+'.html')).href)
+  await page.goto(pathToFileURL(resolve('AATF-2026-'+(film?'Film':name)+'.html')).href)
   await page.waitForFunction(()=>document.body.classList.contains('loading')===false)
   await page.evaluate(()=>document.fonts.ready)
-  await page.screenshot({path:dest('cover.jpg'),quality:93,style:'#modes,#start,#full{display:none!important}'})
-  if(review){
+  await page.screenshot({path:dest('cover.jpg'),quality:93,style:'#modes,#start,#full,#chapters{display:none!important}'})
+  if(film){
+    // Crop the animated cover exactly once. Its CSS frame uses the same
+    // aperture as Article.poster at every aspect ratio, including phones.
+    await page.setViewportSize({width:1376,height:1006})
+    await page.waitForFunction(()=>document.getElementById('screen').height===1006)
+    const encoded=await page.evaluate(()=>{
+      const image=document.createElement('canvas')
+      image.width=1376;image.height=768
+      image.getContext('2d').drawImage(document.getElementById('screen'),0,-119)
+      return image.toDataURL('image/webp',.93).split(',')[1]
+    })
+    const bytes=Buffer.from(encoded,'base64')
+    const file='assets/poster-'+createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.webp'
+    writeFileSync(dest(file),bytes)
+    const picture='<picture id="still" aria-hidden="true"><img alt="" fetchpriority="high" src="./'+file+'"></picture>'
+    html=html.replace('<canvas id="screen"',picture+'\n    <canvas id="screen"')
+  }else if(review){
     // Show the film's own still while the score and scene art load.
     // The real title and buttons stay in place when the canvas takes over.
     const sizes=[[780,1688],[1024,1024],[1440,810]]
@@ -135,7 +142,7 @@ const metadata=`  <meta name="description" content="${description}">
   <meta property="og:image" content="https://2026.aatf.ai/cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Skunky at his desk in the AI News Daily newsroom.">
+  <meta property="og:image:alt" content="${film?'Skunky celebrates under fireworks spelling 2027.':'Skunky at his desk in the AI News Daily newsroom.'}">
   <meta name="twitter:card" content="summary_large_image">`
 // Give each full-resolution plate a stable cache key across releases.
 // The hosted player can also estimate the cost of the next transition.
@@ -165,7 +172,7 @@ writeFileSync(dest('_headers'),`/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-${['overture',...included].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
+${['overture',...(film?['previously']:[]),...included].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))

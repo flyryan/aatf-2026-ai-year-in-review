@@ -42,11 +42,20 @@ export function decode(image:HTMLImageElement){
 
 // Register stable image objects. Later shots often reuse a plate from a
 // different month. Waiting on the plate never loads the rest of that month.
-export async function loadCels<T extends string>(chapter:string,names:readonly T[]){
+const shared=new Map<string,HTMLImageElement>()
+export async function loadCels<T extends string>(chapter:string,names:readonly T[],format:'webp'|'jpg'='webp'){
   const result={} as Record<T,HTMLImageElement>
   await Promise.all(names.map(async name=>{
+    const original=name==='crest'?'brand/aatf.webp':chapter+'/'+name+'.'+format
+    // The prologue borrows the desk from the opening and the CRT from May.
+    const reuse=shared.get(original)
+    if(reuse){
+      result[name]=reuse
+      if(!streaming)await decode(reuse)
+      return
+    }
     const image=result[name]=new Image()
-    const original=name==='crest'?'brand/aatf.webp':chapter+'/'+name+'.webp'
+    shared.set(original,image)
     const alternate=chapter+'/'+name+'.avif'
     const path=manifest[alternate]?alternate:original
     const entry=manifest[path]
@@ -75,6 +84,18 @@ export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap
   const plates=images.filter((im):im is HTMLImageElement=>im instanceof HTMLImageElement&&sources.has(im))
   scenes.push({start,stillAt,warmAt,images:[...new Set(plates)],prepare,loaded:0})
   scenes.sort((a,b)=>a.start-b.start)
+}
+
+// The chapters are authored on the original score clock. Move their
+// stream deadlines together before registering the prologue's own shots.
+export function prependScenes(seconds:number){
+  for(let i=scenes.length-1;i>=0;i--){
+    const shot=scenes[i]
+    if(shot.start<0){scenes.splice(i,1);continue} // replace the old cover
+    shot.start+=seconds
+    shot.stillAt+=seconds
+    shot.warmAt+=seconds
+  }
 }
 
 // The two-move game is available after the final frame, including a

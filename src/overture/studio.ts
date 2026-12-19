@@ -43,7 +43,7 @@ function tabletop(c:C,notes:HTMLCanvasElement|undefined){
   paint(c,'M154 600 Q169 521 238 542 Q351 573 537 600 Q609 612 565 671 L158 606Z',tint(c,328,551,312,598,'#765436','#eed8ae','#b08b62'),1.8,'#372522')
 }
 
-function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,phone:boolean,page:Paper,at:ReturnType<typeof pose>,reflection?:Reflection){
+function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,phone:boolean,page:Paper,at:ReturnType<typeof pose>,reflection?:Reflection,reach=0){
   const {dx,dy,headX,headY,yaw,tail}=at
   // Tail and spine behind the back edge of the desk.
   c.save()
@@ -52,11 +52,11 @@ function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,ph
   c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()
   c.restore()
   tabletop(c,poster?undefined:page.deskSheet(c.canvas.width/c.canvas.height<1.01,t>=15))
-  readingArm(c,dx,dy,gx,t,phone)
+  readingArm(c,dx,dy,gx,t,phone,reach)
   c.save();c.clip(new Path2D('M146 386 L1211 522 L1360 -181 L176 -190Z'))
   chest(c,dx,dy)
   c.restore()
-  writingArm(c,p,dx,dy,t,poster)
+  writingArm(c,p,dx,dy,t,poster,true,reach)
   spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
   head(c,p,t,headX,headY,yaw,reduced,phone,reflection)
 }
@@ -107,7 +107,12 @@ export class Studio {
     const x=mix(centerX+(25-31*tall)*drift-(poster?35*(1-tall):0),gx,move)
     const y=mix(centerY+15*drift+back*28,gy+65-7*approach,move)
     let left=w/2-scale*x,top=h*(.5+.01*dive)-scale*y
-    const at=pose(t,reduced)
+    // Leave the count on its own clock. As the last window lights, his
+    // eyes return to the book and the free paw goes to the near corner.
+    const leaf=t<13?this.page.notebook:undefined
+    const reach=leaf?ease(leaf.cut-.7,leaf.cut,t):0
+    const acting=leaf?t+reach*(11.85-leaf.cut):t
+    const at=pose(acting,reduced)
     const eye=city&&eyeCamera(city,t,at.headX,at.headY,at.yaw,phone)
     if(eye && t<37.79){
       const away=.335*ease(35.56,36.25,t)+.665*ease(36.17,37.79,t)
@@ -141,7 +146,7 @@ export class Studio {
         (phone?74:160)+rand(i*2.3)*281+Math.cos(life)*17,radius,radius,
         'rgba(255,233,179,'+(.105+Math.sin(life)*.102)+')')
     }
-    actor(c,p,t,gx,reduced,poster,phone,this.page,at,eye?.reflection)
+    actor(c,p,acting,gx,reduced,poster,phone,this.page,at,eye?.reflection,reach)
     const glow=poster?.12:.15*windowed(t,7.2,7.8,11.28,11.91)+.42*windowed(t,16.28,19.85,36.98,39.47)
     c.save();c.globalCompositeOperation='screen'
     c.globalAlpha*=glow
