@@ -62,3 +62,22 @@ test('both paws stay on the handrail as the camera passes above the airship',()=
     }
   }
 })
+
+test('the camera rises over the rail faster than the water moves below it',()=>{
+  for(const [w,h] of [[390,844],[820,1180],[768,768],[1024,900],[1280,720],[2560,960]]){
+    const cam=new PerspectiveCamera()
+    cameraAt(cam,w,h,-2)
+    // Follow a single point on the water rather than its moving ripples.
+    const ray=new Vector3(0,-.58,0).unproject(cam).sub(cam.position).normalize()
+    const water=cam.position.clone().addScaledVector(ray,-cam.position.y/ray.y)
+    function clearance(t){
+      const {x,y,k,roll}=balcony(w,h,t)
+      const rail=(y+329*k/Math.cos(roll)+(.5*w-x)*Math.tan(roll))/h
+      cameraAt(cam,w,h,t)
+      return rail-(1-water.clone().project(cam).y)*.5
+    }
+    const early=clearance(-2),pass=clearance(-1),over=clearance(-.65)
+    assert.ok(pass-early>(w/h<.6?.04:.075),w+'x'+h)
+    assert.ok(over>pass+.04)
+  }
+})

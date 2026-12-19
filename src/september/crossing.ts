@@ -21,7 +21,10 @@ export function chase(t:number){
     [3.82,.021],[4.78,.011],[5.44,-.008],[6.59,-.038],[7.55,-.018],[9.4,0]])
   const yaw=travel(t,[[-3.61,.04],[-1.61,.038],[.24,.019],[2,-.021],[3.49,-.037],
     [4.41,-.001],[5.49,.044],[6.42,.022],[8.25,-.041],[10.69,-.018]])
-  const tilt=travel(t,[[-3.43,.022],[-1.66,.018],[.04,-.051],[1.39,-.096],[2.57,-.053],
+  // Look down as we clear the rail. The piers and reflections travel
+  // up frame while the nearby posts disappear below the lens.
+  const tilt=travel(t,[[-3.43,.028],[-2.13,.021],[-1.36,-.016],[-.68,-.059],
+    [.04,-.076],[1.39,-.096],[2.57,-.053],
     [3.37,.058],[4.69,.076],[5.43,.019],[6.35,-.048],[7.52,-.057],[8.37,.131],[10.78,.37]])
   const rotation=new Quaternion().setFromEuler(new Euler(tilt,yaw,roll,'YXZ'))
   return {position:new Vector3(x,y,z),rotation}
@@ -73,15 +76,21 @@ export function cameraAt(cam:PerspectiveCamera,w:number,h:number,t:number){
   return {focus,center,water}
 }
 
-// The near plane of the airship. Move past the passenger, then clear
-// the brass rail. All dimensions are relative to the original cel.
+// The deck is close enough to see the camera climb over it before
+// pitching down after the dart. Resolve distance and height separately
+// around the contact point of Skunky's paws, including the camera bank.
 export function balcony(w:number,h:number,t:number){
   const small=w/h<1.12
-  const advance=ease(-3.34,-.86,t)*.067+.72*(Math.max(0,Math.min(1,(t+1.19)/2.41)))**2
-  const pull=1/(1-advance)
-  const base=Math.min(w*.00192,h*(small?.00121:.001449))
-  const aimX=w*(small?.37:.52),aimY=h*.295
-  const roll=-.047*ease(-1.62,.68,t)
-  return {x:aimX+(w-584*base-aimX)*pull,y:aimY+(h-437*base-aimY)*pull,
-    roll,k:base*pull}
+  const near=Math.min(w*.00191,h*(small?.00124:.00158))
+  const approach=travel(t,[[-3.46,0],[-2.33,.026],[-1.59,.078],[-1,.17],
+    [-.48,.312],[.31,.572],[1.21,.813]])
+  const pull=1/(1-approach),k=near*pull
+  const bank=travel(t,[[-3.38,.038],[-2.05,.028],[-1.13,.002],[.26,-.083],[1.3,-.14]])
+  const rise=travel(t,[[-3.46,0],[-2.26,.004],[-1.51,.026],[-.97,.068],[-.31,.172],[.79,.255]])
+  const aim=w*(small?.39:.54)
+  const contactX=aim+(w-281*near-aim)*pull
+  const lift=Math.min(1,near*820/h)
+  const contactY=h+((pull-1)*.334+rise*pull)*lift*h-121*k
+  const sin=Math.sin(bank),cos=Math.cos(bank)
+  return {x:contactX-k*(294*cos-329*sin),y:contactY-k*(294*sin+329*cos),roll:bank,k}
 }

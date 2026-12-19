@@ -48,13 +48,24 @@ export function passenger(c:C,w:number,h:number,time:number,image:HTMLImageEleme
   // Extend the brass rail at its natural interval. Each support moves
   // with the handhold, even as the lens goes right over it.
   const sx=art.width/600,sy=art.height/450
+  // The left end is higher when the deck banks. Continue the upright
+  // below the bottom of the painting even on a cinema-wide display.
+  const extra=Math.max(0,(h-y+x*Math.tan(roll))/(k*Math.cos(roll))-448)
+  function lower(){
+    if(extra>0)c.drawImage(art,0,441*sy,189*sx,8*sy,0,449,189,extra+2)
+    c.drawImage(art,0,329*sy,189*sx,28*sy,-.46,416,189.9,12)
+  }
   for(let n=0;n*189<x/k+190;n++){
     c.save()
     c.translate(-189*(n+n%2)+.35,0)
     c.scale(n%2?1:-1,1)
+    lower()
     c.drawImage(art,0,323*sy,189*sx,127*sy,-.46,323,189.9,127)
     c.restore()
   }
+  lower()
+  c.save();c.translate(189,0);lower();c.restore()
+  c.drawImage(art,0,329*sy,69*sx,28*sy,377,416,69,12)
   draw(still)
   c.save();c.translate(511,225);c.rotate(.069*Math.sin(6.8*t)+.033*Math.sin(10.8*t))
   c.translate(-511,-225);draw(scarf);c.restore()
