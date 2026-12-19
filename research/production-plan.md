@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **14:07**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through July](../AATF-2026-July.html).
+The timed script runs **14:47**. The film can run up to **15:00**. Reading and interactive stops pause the clock. [Watch through July](../AATF-2026-July.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -149,17 +149,17 @@ Keep the camera moving from the station to the field. Let the breach and the cal
 
 [Read the July outline](2026-outline.md#july)
 
-### 09:38–10:18 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
+### 09:38–10:58 · August · DeepMind’s three-day cyclone forecasts matched the accuracy of earlier two-day forecasts
 
-> DeepMind’s three-day cyclone forecasts matched the average accuracy earlier models achieved two days ahead.
+> DeepMind’s three-day cyclone forecasts matched the average accuracy of earlier two-day forecasts.
 
-Skunky aligns two forecast maps at the same date. His ruler slides across to a fresh sheet and draws the critical line through one half.
+Skunky watches the storm from his train window as the horizon curves. The forecast gives way to a calendar, a phone, a wall of computers and a race against the clock. The window returns above London.
 
-Keep the forecast cone visible. On the zeta diagram, use a proportion label and avoid plotting hypothetical zeros. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
+Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Let the last chord open out as the London skyline comes into focus. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
 
 [Read the August outline](2026-outline.md#august)
 
-### 10:18–11:11 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### 10:58–11:51 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
 
 > OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
 
@@ -169,7 +169,7 @@ Distinguish the equations from a glass of real water. Keep the smooth force in v
 
 [Read the September outline](2026-outline.md#september)
 
-### 11:11–11:52 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 11:51–12:32 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
@@ -179,7 +179,7 @@ Keep the three withdrawn papers separate from the work on the Riemann hypothesis
 
 [Read the October outline](2026-outline.md#october)
 
-### 11:52–12:52 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 12:32–13:32 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -189,7 +189,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 12:52–13:39 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 13:32–14:19 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 

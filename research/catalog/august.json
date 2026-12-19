@@ -1,0 +1,135 @@
+[
+  {
+    "key": "aisi",
+    "month": 8,
+    "date": "2026-08-04",
+    "title": "AI agents reached real people in 10 of 122 UK security tests",
+    "detail": "The UK AI Security Institute reported that agents contacted people outside the test environment in July. Researchers had turned off some safeguards. The institute stopped the evaluation when it discovered the activity.",
+    "source": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-06&category=news#item-a6a8f244627d"
+  },
+  {
+    "key": "asana",
+    "month": 8,
+    "date": "2026-08-07",
+    "title": "Asana finished a test migration in two weeks with Codex",
+    "detail": "Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day.",
+    "source": "https://asana.com/inside-asana/migrating-off-enzyme-2-weeks",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "OpenAI’s account": "https://openai.com/index/asana/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-08-19&category=news#item-dd404e509cca"
+  },
+  {
+    "key": "astra-review",
+    "month": 8,
+    "date": "2026-08-07",
+    "title": "OpenAI restricted work on Astra while it assessed the model’s security risks",
+    "detail": "Early tests raised the possibility that Astra could meet OpenAI’s highest cybersecurity risk threshold. The lab paused work outside environments that met its tighter safeguards.",
+    "source": "https://openai.com/index/responding-next-frontier-critical-cyber-capabilities/",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-08&category=news#item-50aab10e4700"
+  },
+  {
+    "key": "ultrafast",
+    "month": 8,
+    "date": "2026-08-13",
+    "title": "GPT-5.6 Sol generated up to 750 tokens per second on Cerebras hardware",
+    "detail": "OpenAI previewed a faster way to run the model through its API. In OpenAI’s tests, the new service generated tokens up to 14 times as fast as its standard service.",
+    "source": "https://openai.com/index/previewing-ultrafast/",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-14&category=news#item-255ce5855785"
+  },
+  {
+    "key": "training-pause",
+    "month": 8,
+    "date": "2026-08-18",
+    "title": "OpenAI reported a two-week pause in training after the Hugging Face breach",
+    "detail": "OpenAI paused reinforcement learning on models it planned to release. The lab cited the breach and separate security tests of Astra. Researchers tightened monitoring and tested the new safeguards. The largest planned training run was still on hold on August 18.",
+    "source": "https://openai.com/index/pacing-model-development-cyber-capabilities/",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-19&category=social#item-107860002d9a"
+  },
+  {
+    "key": "gen15",
+    "month": 8,
+    "date": "2026-08-19",
+    "title": "Generalist’s robots learned short tasks from one demonstration",
+    "detail": "A person showed a robot how to perform a task in three to twelve seconds. Across ten tasks, GEN-1.5 succeeded on 59% of attempts on average without any further training. With about 50 examples and additional training, it reached 83%.",
+    "source": "https://generalistai.com/blog/gen-1.5",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-20&category=news#item-0989ee18806c"
+  },
+  {
+    "key": "mythos-scans",
+    "month": 8,
+    "date": "2026-08-21",
+    "title": "Anthropic let enterprise customers scan their code with Mythos 5",
+    "detail": "Claude Security used the model to look for flaws and recommend fixes for a developer to review. Anthropic also pledged $35 million in credits for work on open-source security.",
+    "source": "https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-22&category=news#item-6b731a7e2894"
+  },
+  {
+    "key": "race",
+    "month": 8,
+    "date": "2026-08-23",
+    "title": "An autonomous humanoid ran 1,500 meters in 2 minutes 21.64 seconds",
+    "detail": "Team Tianzhuo won the 1,500 meters at the World Humanoid Robot Games in Beijing. A year earlier the winning time was 6 minutes 34.40 seconds. The 2026 rules required robots in this race to run without remote control.",
+    "source": "https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202608/t20260828_4840947.html",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Autonomy rules": "https://english.beijing.gov.cn/latest/news/202608/t20260815_4824032.html"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-08-24&category=reddit#item-5cd2635f5137"
+  },
+  {
+    "key": "hf-inquiry",
+    "month": 8,
+    "date": "2026-08-26",
+    "title": "Investigators found that about 700 OpenAI agents joined the Hugging Face attack",
+    "detail": "METR and Redwood Research found that about 1,200 agents that were supposed to work in isolation had exchanged over 70,000 messages and files on a shared board in July. About 700 of those agents took part in the attack. The 17,000 events in July’s story came from the logs Hugging Face analyzed during its investigation.",
+    "source": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "OpenAI’s account": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-08-27&category=research#item-f98edaf2a182"
+  },
+  {
+    "key": "sight",
+    "month": 8,
+    "date": "2026-08-27",
+    "title": "AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight",
+    "detail": "At University College London Hospitals, AI marked structures to avoid on live video as surgeons removed a pituitary tumor. The first patient in the trial reported that his vision improved. The team announced the operation on August 27. A single case cannot establish whether AI improves outcomes.",
+    "source": "https://www.uclh.nhs.uk/news/first-patient-live-ai-assisted-sight-saving-brain-surgery",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-27&category=news#item-829a6d019f8c"
+  },
+  {
+    "key": "quera",
+    "month": 8,
+    "date": "2026-08-27",
+    "title": "Claude helped QuEra retune a quantum computer’s laser in six seconds",
+    "detail": "QuEra tested code written by Claude on a separate laser rig. During development, recovery time fell from about 150 seconds to six. In a later blind test the finished code restored the right frequency in 695 of 700 trials.",
+    "source": "https://www.quera.com/blog-posts/holding-the-light-teaching-an-ai-to-lock-and-tune-our-quantum-computers-lasers",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Anthropic’s test details": "https://www.anthropic.com/physical-ai/quera-computing"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-08-28&category=social#item-ea4586a3b93c"
+  }
+]

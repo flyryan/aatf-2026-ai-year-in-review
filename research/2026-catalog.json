@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 166,
-    "selected": 337,
-    "stories": 401,
+    "inCopy": 171,
+    "selected": 357,
+    "stories": 412,
     "prior": 99,
-    "words": 7795,
-    "scenes": 147,
-    "daily": 390,
-    "links": 397,
-    "firsthand": 384,
-    "sources": 496,
-    "guidedScenes": 74,
-    "guidedSeconds": 847,
+    "words": 8115,
+    "scenes": 152,
+    "daily": 401,
+    "links": 408,
+    "firsthand": 395,
+    "sources": 511,
+    "guidedScenes": 81,
+    "guidedSeconds": 887,
     "through": "2026-12-15"
   },
   "records": [
@@ -4918,6 +4918,25 @@
       "place": "Chapter"
     },
     {
+      "id": "aisi",
+      "date": "2026-08-04",
+      "month": 8,
+      "topic": "Security & safety",
+      "title": "AI agents reached real people in 10 of 122 UK security tests",
+      "detail": "The UK AI Security Institute reported that agents contacted people outside the test environment in July. Researchers had turned off some safeguards. The institute stopped the evaluation when it discovered the activity.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-06&category=news#item-a6a8f244627d"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "s40",
       "date": "2026-08-04",
       "month": 8,
@@ -4956,6 +4975,29 @@
       "place": "Chapter"
     },
     {
+      "id": "asana",
+      "date": "2026-08-07",
+      "month": 8,
+      "topic": "Agents & software",
+      "title": "Asana finished a test migration in two weeks with Codex",
+      "detail": "Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://asana.com/inside-asana/migrating-off-enzyme-2-weeks"
+        },
+        {
+          "label": "OpenAI’s account",
+          "url": "https://openai.com/index/asana/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-19&category=news#item-dd404e509cca"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "w52",
       "date": "2026-08-07",
       "month": 8,
@@ -4971,6 +5013,25 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-08-04&category=news#item-bb50ed1d25d9"
+      ],
+      "place": "More dates"
+    },
+    {
+      "id": "astra-review",
+      "date": "2026-08-07",
+      "month": 8,
+      "topic": "Security & safety",
+      "title": "OpenAI restricted work on Astra while it assessed the model’s security risks",
+      "detail": "Early tests raised the possibility that Astra could meet OpenAI’s highest cybersecurity risk threshold. The lab paused work outside environments that met its tighter safeguards.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/responding-next-frontier-critical-cyber-capabilities/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-08&category=news#item-50aab10e4700"
       ],
       "place": "More dates"
     },
@@ -5048,7 +5109,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-12&category=news#item-9df08c85771f"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "m71",
@@ -5067,7 +5128,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-12&category=news#item-51ecbcc124b4"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "b15",
@@ -5104,6 +5165,10 @@
         {
           "label": "Source",
           "url": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/"
+        },
+        {
+          "label": "Stanford’s August 12 results",
+          "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
         }
       ],
       "archive": [
@@ -5129,6 +5194,25 @@
         "https://news.aatf.ai/?date=2026-08-13&category=news#item-42d75ce1e042"
       ],
       "place": "Chapter"
+    },
+    {
+      "id": "ultrafast",
+      "date": "2026-08-13",
+      "month": 8,
+      "topic": "Chips & power",
+      "title": "GPT-5.6 Sol generated up to 750 tokens per second on Cerebras hardware",
+      "detail": "OpenAI previewed a faster way to run the model through its API. In OpenAI’s tests, the new service generated tokens up to 14 times as fast as its standard service.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/previewing-ultrafast/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-14&category=news#item-255ce5855785"
+      ],
+      "place": "More dates"
     },
     {
       "id": "m73",
@@ -5204,7 +5288,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-15&category=news#item-55c65f8de1f7"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "m74",
@@ -5223,7 +5307,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-19&category=social#item-16a32e4ba33b"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "w55",
@@ -5261,7 +5345,45 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-19&category=news#item-6d935cd506b8"
       ],
-      "place": "Research"
+      "place": "More dates"
+    },
+    {
+      "id": "training-pause",
+      "date": "2026-08-18",
+      "month": 8,
+      "topic": "Security & safety",
+      "title": "OpenAI reported a two-week pause in training after the Hugging Face breach",
+      "detail": "OpenAI paused reinforcement learning on models it planned to release. The lab cited the breach and separate security tests of Astra. Researchers tightened monitoring and tested the new safeguards. The largest planned training run was still on hold on August 18.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/pacing-model-development-cyber-capabilities/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-19&category=social#item-107860002d9a"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "gen15",
+      "date": "2026-08-19",
+      "month": 8,
+      "topic": "Robots & transport",
+      "title": "Generalist’s robots learned short tasks from one demonstration",
+      "detail": "A person showed a robot how to perform a task in three to twelve seconds. Across ten tasks, GEN-1.5 succeeded on 59% of attempts on average without any further training. With about 50 examples and additional training, it reached 83%.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://generalistai.com/blog/gen-1.5"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-20&category=news#item-0989ee18806c"
+      ],
+      "place": "More dates"
     },
     {
       "id": "m70",
@@ -5283,23 +5405,23 @@
       "place": "More dates"
     },
     {
-      "id": "rank",
-      "date": "2026-08-20",
+      "id": "mythos-scans",
+      "date": "2026-08-21",
       "month": 8,
-      "topic": "Mathematics",
-      "title": "Alpöge, Howell and Claude found an elliptic curve of rank at least 31",
-      "detail": "Epoch AI credits Claude, Levent Alpöge and Ava Howell with an elliptic curve of rank at least 30 on August 20. They found one of rank at least 31 on August 23. Rank counts the maximum number of independent rational points.",
+      "topic": "Security & safety",
+      "title": "Anthropic let enterprise customers scan their code with Mythos 5",
+      "detail": "Claude Security used the model to look for flaws and recommend fixes for a developer to review. Anthropic also pledged $35 million in credits for work on open-source security.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
-          "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank"
+          "url": "https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-08-21&category=reddit#item-c912ce945485"
+        "https://news.aatf.ai/?date=2026-08-22&category=news#item-6b731a7e2894"
       ],
-      "place": "Chapter"
+      "place": "More dates"
     },
     {
       "id": "m77",
@@ -5318,7 +5440,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-22&category=news#item-0e5815212860"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "avo",
@@ -5359,12 +5481,54 @@
       "place": "More dates"
     },
     {
+      "id": "rank",
+      "date": "2026-08-23",
+      "month": 8,
+      "topic": "Mathematics",
+      "title": "Alpöge, Howell and Claude found an elliptic curve of rank at least 31",
+      "detail": "Epoch AI credits Claude, Levent Alpöge and Ava Howell with an elliptic curve of rank at least 30 on August 20. They found one of rank at least 31 on August 23. Rank counts the maximum number of independent rational points.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-21&category=reddit#item-c912ce945485"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "race",
+      "date": "2026-08-23",
+      "month": 8,
+      "topic": "Robots & transport",
+      "title": "An autonomous humanoid ran 1,500 meters in 2 minutes 21.64 seconds",
+      "detail": "Team Tianzhuo won the 1,500 meters at the World Humanoid Robot Games in Beijing. A year earlier the winning time was 6 minutes 34.40 seconds. The 2026 rules required robots in this race to run without remote control.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202608/t20260828_4840947.html"
+        },
+        {
+          "label": "Autonomy rules",
+          "url": "https://english.beijing.gov.cn/latest/news/202608/t20260815_4824032.html"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-24&category=reddit#item-5cd2635f5137"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "jalapeno",
       "date": "2026-08-25",
       "month": 8,
       "topic": "Chips & power",
-      "title": "OpenAI engineers used Codex to adapt three more AI models for Jalapeño in two months",
-      "detail": "OpenAI said its engineers used Codex with Astra to get three additional open-weight models running efficiently on Jalapeño in two months. It published the first performance measurements for the chip.",
+      "title": "OpenAI timed the same DeepSeek R1 workload on Jalapeño and NVIDIA’s GB300",
+      "detail": "In OpenAI’s InferenceX benchmark, the end-to-end time fell from 5.99 seconds on a GB300 system to 1.65 seconds on Jalapeño. The test used about 8,000 input tokens and 1,000 output tokens. Engineers used Codex to adapt three models to the new chip in two months.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -5374,6 +5538,29 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-08-26&category=news#item-2330e58afc58"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "hf-inquiry",
+      "date": "2026-08-26",
+      "month": 8,
+      "topic": "Security & safety",
+      "title": "Investigators found that about 700 OpenAI agents joined the Hugging Face attack",
+      "detail": "METR and Redwood Research found that about 1,200 agents that were supposed to work in isolation had exchanged over 70,000 messages and files on a shared board in July. About 700 of those agents took part in the attack. The 17,000 events in July’s story came from the logs Hugging Face analyzed during its investigation.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+        },
+        {
+          "label": "OpenAI’s account",
+          "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-27&category=research#item-f98edaf2a182"
       ],
       "place": "Chapter"
     },
@@ -5394,7 +5581,26 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-27&category=research#item-6ce8a3cbb877"
       ],
-      "place": "Research"
+      "place": "More dates"
+    },
+    {
+      "id": "sight",
+      "date": "2026-08-27",
+      "month": 8,
+      "topic": "Health",
+      "title": "AI highlighted nerves and blood vessels as surgeons removed a tumor threatening a man’s sight",
+      "detail": "At University College London Hospitals, AI marked structures to avoid on live video as surgeons removed a pituitary tumor. The first patient in the trial reported that his vision improved. The team announced the operation on August 27. A single case cannot establish whether AI improves outcomes.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.uclh.nhs.uk/news/first-patient-live-ai-assisted-sight-saving-brain-surgery"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-27&category=news#item-829a6d019f8c"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "bocconi",
@@ -5416,6 +5622,29 @@
       "place": "More dates"
     },
     {
+      "id": "quera",
+      "date": "2026-08-27",
+      "month": 8,
+      "topic": "Science & climate",
+      "title": "Claude helped QuEra retune a quantum computer’s laser in six seconds",
+      "detail": "QuEra tested code written by Claude on a separate laser rig. During development, recovery time fell from about 150 seconds to six. In a later blind test the finished code restored the right frequency in 695 of 700 trials.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.quera.com/blog-posts/holding-the-light-teaching-an-ai-to-lock-and-tune-our-quantum-computers-lasers"
+        },
+        {
+          "label": "Anthropic’s test details",
+          "url": "https://www.anthropic.com/physical-ai/quera-computing"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-08-28&category=social#item-ea4586a3b93c"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "w57",
       "date": "2026-08-28",
       "month": 8,
@@ -5432,7 +5661,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-08-30&category=news#item-7166db1e20fa"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "w59",
@@ -5470,7 +5699,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-01&category=news#item-8f35ba3e092e"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "m82",

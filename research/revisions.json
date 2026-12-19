@@ -406,7 +406,8 @@
   },
   "rank": {
     "detail": "Epoch AI credits Claude, Levent Alpöge and Ava Howell with an elliptic curve of rank at least 30 on August 20. They found one of rank at least 31 on August 23. Rank counts the maximum number of independent rational points.",
-    "title": "Alpöge, Howell and Claude found an elliptic curve of rank at least 31"
+    "title": "Alpöge, Howell and Claude found an elliptic curve of rank at least 31",
+    "date": "2026-08-23"
   },
   "tabs": {
     "detail": "Boris Cherny numbered five Claude Code terminal tabs and used notifications to tell him which session needed attention. He also kept five to ten sessions running in his browser.",
@@ -786,10 +787,14 @@
     "title": "MIT found clinicians spotted more AI errors than nonexperts in a study of skin conditions"
   },
   "b16": {
-    "title": "Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI"
+    "title": "Employment for 22- to 25-year-olds lagged by 19% in occupations most exposed to AI",
+    "links": {
+      "Stanford’s August 12 results": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
+    }
   },
   "jalapeno": {
-    "title": "OpenAI engineers used Codex to adapt three more AI models for Jalapeño in two months"
+    "title": "OpenAI timed the same DeepSeek R1 workload on Jalapeño and NVIDIA’s GB300",
+    "detail": "In OpenAI’s InferenceX benchmark, the end-to-end time fell from 5.99 seconds on a GB300 system to 1.65 seconds on Jalapeño. The test used about 8,000 input tokens and 1,000 output tokens. Engineers used Codex to adapt three models to the new chip in two months."
   },
   "avo": {
     "title": "NVIDIA’s AVO completed all 183 public ARC-AGI-3 levels"

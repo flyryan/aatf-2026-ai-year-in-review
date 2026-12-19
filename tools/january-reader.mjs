@@ -3,6 +3,17 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
+  's41':'Google DeepMind’s forecast tests',
+  'asana':'Asana’s engineering team',
+  's42':'Anthropic’s proof and verification',
+  'global8':'Google’s sign language demonstration',
+  'b16':'Stanford’s payroll study',
+  'training-pause':'OpenAI’s August 18 account',
+  'avo':'NVIDIA’s AVO results',
+  'race':'Official race results',
+  'jalapeno':'OpenAI’s InferenceX measurements',
+  'hf-inquiry':'METR and Redwood Research',
+  'sight':'University College London Hospitals',
   restore:'Anthropic’s July 1 notice',w45:'Cloudflare’s publisher controls',w46:'Microsoft’s plan',workspace:'Anthropic’s study',
   m63:'Meta’s Muse release',m58:'OpenAI’s GPT-Live demo',robostral:'Mistral’s navigation tests',m59:'ChatGPT release notes',
   s34:'MIT’s boat experiment',b9:'Ollama’s developer figures',s33:'AtCoder’s results',w47:'SK hynix listing notice',
