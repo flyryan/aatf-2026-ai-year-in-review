@@ -99,15 +99,20 @@ export function bascule(){
     }
     box(s*164,12,0,7,24,23,0x977757,0xe5b479,0x654734)
     box(s*164,2.7,0,11,5.6,26,0x604a3e,0xedc594,0x302226)
+    // Adjoining stretches of the embankment share an edge, including
+    // the coping. This keeps the river out of the gaps at shallow angles.
+    const bank=(i:number)=>s*(170+5*rand(43*i+s)+15*Math.abs(654-i*189)/580)
     for(let i=0;i<8;i++){
-      const z=654-i*189
-      const x=s*(170+5*rand(43*i+s)+15*Math.abs(z)/580)
+      const z=654-i*189,far=z-189
+      const x=bank(i),next=bank(i+1)
       const y=(31+12*rand(i+31*s))*(i===3?.89:1)*(i>5?(8-i)*.3:1)
       const u=rand(i+12*s)*.26
       // The masonry touches the water. The sky is visible between chimneys.
-      plane([x,y,z],[x,y,z-191],[x,-.77,z-191],[x,-.77,z],
+      plane([x,y,z],[next,y,far],[next,-.77,far],[x,-.77,z],
         s<0?0xe7dfd7:0xffe8c4,'wharf',[u,.334,1-.24*rand(i*7+s),.797])
-      box(x,.8,z-94,.7,2.52,191,0x705541,0xffbc76,0x312d31)
+      const nearLip=x-s*.51,farLip=next-s*.51
+      plane([nearLip,2.06,z],[farLip,2.06,far],[farLip,-.77,far],[nearLip,-.77,z],0x705541)
+      plane([nearLip,2.06,z],[farLip,2.06,far],[next,2.06,far],[x,2.06,z],0xffbc76)
     }
   }
   // The upper galleries and the roadway have independent depth.

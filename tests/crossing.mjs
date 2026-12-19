@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,PerspectiveCamera} from 'three'
+import {bascule} from '../src/september/bascule.ts'
 import {balcony,dart,chase,wing,deckHalfWidth,clearSpan,cameraAt} from '../src/september/crossing.ts'
 
 test('the same paper dart and camera pass under the central span in that order',()=>{
@@ -79,5 +80,18 @@ test('the camera rises over the rail faster than the water moves below it',()=>{
     const early=clearance(-2),pass=clearance(-1),over=clearance(-.65)
     assert.ok(pass-early>(w/h<.6?.04:.075),w+'x'+h)
     assert.ok(over>pass+.04)
+  }
+})
+
+test('the two embankments are continuous at the waterline',()=>{
+  const panels=bascule().filter(p=>p.skin==='wharf')
+  for(const s of [-1,1]){
+    const bank=panels.filter(({p})=>s*p[0][0]>0).sort((a,b)=>b.p[0][2]-a.p[0][2])
+    assert.ok(bank.length>1)
+    for(let i=1;i<bank.length;i++){
+      const far=bank[i-1].p[2],near=bank[i].p[3]
+      assert.ok(near[1]<0)
+      assert.deepEqual(far,near)
+    }
   }
 })
