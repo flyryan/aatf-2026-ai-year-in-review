@@ -1,4 +1,4 @@
-import {type C,type Point,TAU,paint,tint,spot,oval,ease,mix,pulse,windowed,type as label,sheet} from '../overture/paint.ts'
+import {type C,type Point,paint,tint,spot,oval,ease,mix,pulse,windowed,type as label} from '../overture/paint.ts'
 import {Glider,drawGlider,origin} from '../january/glider.ts'
 import {dolly,shot} from '../march/camera.ts'
 import {london,vista} from '../august/vision.ts'
@@ -12,17 +12,29 @@ const route=(p:number):Point=>p<.56?
   cubic([824,441],[782,322],[491,387],[561,334],p/.56):
   cubic([561,334],[591,314],[644,318],[643,297],(p-.56)/.44)
 function survey(c:C,w:number,h:number,t:number,a:Art,low:boolean){
-  const destination=shot(w,h,643,297,portrait(w,h)?97:181,portrait(w,h)?.5:.683,portrait(w,h)?.6:.56)
-  const first=london(w,h,93+t)
-  const dive=travel(t,[[0,0],[1,.037],[2.3,.235],[3.08,.616],[3.9,1]])
-  const f=dolly(first,destination,643,297,dive)
-  vista(c,w,h,93+t,a.thames,a.lookout,low,f,(portrait(w,h)?.805:.38)*ease(.03,1.63,t))
+  // Pitch down along the curve until the water fills the view. Track
+  // the same bend as the eye comes level with the arch on the next bank.
+  const first=london(w,h,93+t),aerial=portrait(w,h)
+  const height=travel(t,[[0,1],[1.24,.908],[2.1,.68],[2.62,.427],[3.2,.195],[3.63,.134]])
+  const width=height*mix(first.width,Math.min(first.width,643,360*w/h),ease(1.98,3.007,t))
+  const aim=travel(t,[[0,0],[1.28,.073],[2.27,.478],[3.08,1]])
+  const x=mix(first.left+first.width*.5,556,aim)+10*ease(3.1,3.59,t)
+  const y=mix(first.top+first.width*.5*h/w,354,aim)-16*ease(3.076,3.59,t)
+  const f=shot(w,h,x,y,width,.5,.5)
+  if(t<3.021)vista(c,w,h,93+t,a.thames,a.lookout,low,f,(aerial?.805:.38)*ease(.03,1.63,t))
+  if(t>2.34){
+    c.save();lens(c,f)
+    const inside=ease(422,399,f.top+width*h/w)
+    c.globalAlpha*=inside*ease(2.34,3.021,t)*(1-ease(3.021,3.32,t))
+    layer(c,a.thames,0,0,1000,0,0)
+    c.restore()
+  }
   c.save();lens(c,f)
   // Draw the route in the photo's coordinates, then push in along its
   // last tangent. The rings get smaller as they approach the bascule.
   const end=ease(.22,2.44,t)
-  const from=.99*ease(2.87,3.86,t)
-  alpha(c,1-ease(3.2,3.69,t),()=>{
+  const from=.99*ease(2.34,3.55,t)
+  alpha(c,1-ease(2.61,3.26,t),()=>{
     filament(c,route,from,end,'#ffbe53',1.71)
     filament(c,route,from,end,'#fff7c9',.56)
     for(const p of [.23,.44,.61,.77,.89,.984]){
@@ -36,20 +48,18 @@ function survey(c:C,w:number,h:number,t:number,a:Art,low:boolean){
     star(c,...route(end),mix(4.15,2.41,end),t)
   })
   c.restore()
-  return at(f,643,297)
 }
 
-// The old photograph gives way to a view from water level. The city,
-// stone span and the ironwork underneath it pass at different depths.
-const sun='#ffe6a1'
+// One flight path carries the plane past the camera and through the arch.
 let dart:Glider|undefined
 function pilot(c:C,t:number){
-  dart??=new Glider(0,[[3.27,343,441,555],[3.94,606,355,614],[4.46,708,287,676],
+  dart??=new Glider(0,[[2.15,970,861,331],[2.63,737,476,429],
+    [3.15,539,361,538],[3.54,543,353,595],[3.94,606,335,646],[4.46,708,287,696],
     [5.18,797,262,869],[5.99,658,304,1283],[6.77,506,241,1681],[7.57,445,91,2108],[8.36,503,-55,2610]],88)
   const p=dart.pose(t)
   if(!p)return
   const track=(u:number):Point=>{const {x,y}=origin(dart!.pose(u)??p);return [x,y]}
-  alpha(c,p.alpha*.75,()=>filament(c,track,Math.max(3.27,t-.36),t,'#fff2bb',1.33,21))
+  alpha(c,p.alpha*.75,()=>filament(c,track,Math.max(2.15,t-.36),t,'#fff2bb',1.33,21))
   drawGlider(c,p)
 }
 
@@ -199,11 +209,10 @@ function flight(c:C,w:number,h:number,t:number,a:Art){
     whale(c,t,a.whale,ease(7.52,8.5,t))
     spray(c,t)
   }
-  if(t<8.35)pilot(c,t)
   if(t>11.8)exchange(c,t,a.sorting)
   // The overhead deck and the bridge continue above the phone's view.
   // Blend the upper ends into the same shade as the date field.
-  const roof=62-164*ease(3.23,4.48,t)+114*ease(11.48,14.75,t)
+  const roof=mix(f.top-120,62-164*ease(3.23,4.48,t),ease(3.21,4.27,t))+114*ease(11.48,14.75,t)
   if(portrait(w,h)){
     c.save()
     c.globalAlpha*=1-windowed(t,4.78,5.82,11.9,13.39)
@@ -215,25 +224,12 @@ function flight(c:C,w:number,h:number,t:number,a:Art){
   alpha(c,windowed(t,6.64,7.17,12.13,12.77),()=>timer(c,w,h,t))
 }
 
-let second:C|undefined
 export const fly:Shot=(c,w,h,t,a,low)=>{
-  if(t>=3.69){flight(c,w,h,t,a);return}
-  const [x,y]=survey(c,w,h,t,a,low)
-  if(t<2.76)return
-  if(second?.canvas.width!==w||second.canvas.height!==h)second=sheet(w,h)
-  flight(second,w,h,t,a)
-  // A new surface develops outwards from the far end of the plotted route.
-  const u=ease(2.76,3.69,t),r=u*u*Math.max(w,h)*1.36,edge=Math.min(r*.73,h*.17)
-  second.save()
-  second.globalCompositeOperation='destination-in'
-  const g=second.createRadialGradient(x,y,r-edge,x,y,r+edge)
-  g.addColorStop(0,'#000');g.addColorStop(1,'#0000')
-  second.fillStyle=g;second.fillRect(0,0,w,h);second.restore()
-  c.drawImage(second.canvas,0,0)
-  alpha(c,.73*Math.sin(u*Math.PI)**2,()=>{
-    c.globalCompositeOperation='screen'
-    const rim=new Path2D();rim.arc(x,y,r,0,TAU)
-    paint(c,rim,null,1.08,sun)
-    star(c,x+r*.707,y-r*.707,.022*h)
-  })
+  if(t>=3.021)flight(c,w,h,t,a)
+  if(t<3.32)survey(c,w,h,t,a,low)
+  if(t>=2.15&&t<8.36){
+    c.save();lens(c,air(w,h,t))
+    pilot(c,t)
+    c.restore()
+  }
 }
