@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.402136,
+  "totalUSD": 0.479388,
   "masters": [
     {
       "name": "september-flight",
@@ -60,6 +60,16 @@
       "alpha": false,
       "sha256": "d46e2d1b2fb32bec02845d12710abcdc66a4c473db58783ece7abe412dda2943",
       "costUSD": 0.0544515
+    },
+    {
+      "name": "september-look-in",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 4096,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "60dd9d7429af451ba78ab41350b87e3993665a307a15e1422a3eb74b2aab2154",
+      "costUSD": 0.0772515
     }
   ]
 }

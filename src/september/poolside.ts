@@ -2,7 +2,7 @@ import {type C,oval,tint,spot} from '../overture/paint.ts'
 import {mix,smooth} from '../stage/math.ts'
 import {project,post,type Ascent,reach} from './ascent.ts'
 import {star} from './entrance.ts'
-import {witness} from './witness.ts'
+import {actor,rig} from './turn.ts'
 
 type Point=ReturnType<typeof project>
 type Rail={top:Point,foot:Point,width:number,front:boolean}
@@ -71,40 +71,7 @@ function banister(c:C,eye:Ascent,front:boolean){
   flush()
 }
 
-const views=[
-  {left:63,right:379,x:180,y:254,foot:380},
-  {left:412,right:791,x:505,y:253,foot:383},
-  {left:795,right:1178,x:869,y:253,foot:384},
-  {left:1180,right:1599,x:1236,y:252,foot:382}
-]
-
-function skunk(c:C,t:number,eye:Ascent,art:HTMLImageElement,back:HTMLImageElement,grip:boolean){
-  const {paw,orbit}=eye
-  const p=project(eye,paw.x,paw.y,paw.z)
-  if(p.d<.03)return
-  const i=orbit<.13?0:orbit<.29?1:orbit<.41?2:orbit<.69?3:4
-  c.save()
-  c.translate(p.x,p.y)
-  if(i===4){
-    const k=p.k*paw.y/232
-    c.scale(k,k);c.translate(-198,-469)
-    witness(c,t,back,0)
-  }else{
-    const {left,right,x,y,foot}=views[i]
-    const k=p.k*paw.y/(foot-y),m=art.naturalWidth/1600
-    c.scale(k,k);c.translate(-x,-y)
-    if(grip){
-      c.beginPath()
-      if(i===0){c.rect(89,220,71,48);c.rect(202,220,65,48)}
-      else c.rect(left,y-26,(i===1?592:i===2?966:1277)-left,38)
-      c.clip()
-    }else spot(c,x+31,foot,114,13,'#03121bbb','#03121b00')
-    c.drawImage(art,left*m,0,(right-left)*m,400*m,left,0,right-left,400)
-  }
-  c.restore()
-}
-
-export function poolside(c:C,t:number,eye:Ascent,art:HTMLImageElement,back:HTMLImageElement){
+export function poolside(c:C,t:number,eye:Ascent,back:HTMLImageElement){
   if(t<30.12)return
   c.save()
   c.globalAlpha*=smooth(30.15,30.65,t)
@@ -120,9 +87,10 @@ export function poolside(c:C,t:number,eye:Ascent,art:HTMLImageElement,back:HTMLI
     star(c,center.x,center.y,(4+10*Math.exp(-(((t-33.675)/.3)**2)))*r,t*.317)
     c.restore()
   }
-  const inside=eye.orbit<.453
-  if(inside)skunk(c,t,eye,art,back,false)
+  const inside=eye.orbit<.541
+  const r=rig(eye)
+  if(inside)actor(c,t,r,back,false)
   banister(c,eye,true)
-  skunk(c,t,eye,art,back,inside)
+  actor(c,t,r,back,inside)
   c.restore()
 }
