@@ -29,7 +29,7 @@ export function collar(c:C,p:Paints,x:number,y:number) {
   c.restore()
 }
 
-export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:boolean,withPencil=true){
+export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:boolean,withPencil=true,clear=0){
   const up=windowed(t,7.24,7.81,10.81,12.2)
   const poised=windowed(t,9.67,10.18,10.38,10.95)
   const set=poster?1:ease(15.71,16.37,t)
@@ -42,9 +42,9 @@ export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:bool
   const move=up*(1-.27*poised)
   // The forearm rolls down after the underline. The eraser arrives on the
   // table before the fingertips part. The pencil stays put when he lifts.
-  const wx=696+4*release+6*move+34*slide+19*follow+dx*.08
-  const wy=476-26*move-6*poised-lift-2*release-11*turn+44*follow
-  const ex=780+dx*.66+6*up+27*slide,ey=454-4*move-2*turn
+  const wx=696+4*release+6*move+34*slide+19*follow+dx*.08+70*clear
+  const wy=476-26*move-6*poised-lift-2*release-11*turn+44*follow-37*clear
+  const ex=780+dx*.66+6*up+27*slide+38*clear,ey=454-4*move-2*turn-14*clear
   const sx=753+dx,sy=339+dy
   const angle=mix(-.943+.043*Math.sin(3.08*t)-.055*poised,-.218,set)
   const tx=mix(wx-105,510,set)+101*slide
@@ -172,7 +172,7 @@ export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:bool
 
 // The last terminal illuminates as the fingertip reaches its edge. In the
 // vertical composition the windows are above his head and he follows by eye.
-export function readingArm(c:C,x:number,y:number,gx:number,t:number,vertical:boolean){
+export function readingArm(c:C,x:number,y:number,gx:number,t:number,vertical:boolean,corner=0){
   const point=vertical?0:windowed(t,8.03,9.91,10.21,11.78)
   const startle=pulse(t,10.5,.148)
   const arc=27*Math.sin(Math.PI*point)
@@ -180,7 +180,7 @@ export function readingArm(c:C,x:number,y:number,gx:number,t:number,vertical:boo
   const raised=point
   const phone=ease(366,450,gx)
   // When the pencil is clear, the other paw takes the corner of the leaf.
-  const reach=ease(43.76,44.95,t)
+  const reach=Math.max(corner,ease(43.76,44.95,t))
   const restX=mix(512+10*phone,558,reach)
   const restY=mix(431+2*phone,455,reach)-12*Math.sin(Math.PI*reach)
   const wx=mix(restX,410,point)+startle*11-arc*.62

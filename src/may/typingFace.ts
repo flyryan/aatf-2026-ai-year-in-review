@@ -13,6 +13,10 @@ const head=new Path2D(`M711 372 L699 349
  C836 90 873 130 854 160 Q862 179 879 187 L862 187
  C880 211 865 232 877 264 L865 254 Q853 281 853 300
  L847 295 L841 322 L798 369 Z`)
+// The painted knot belongs to the torso. Keep it out of the moving head cel.
+const readingCollar=new Path2D(`M540 20 H930 V280 L852 291 L844 305
+ Q838 304 834 309 Q822 305 816 320 Q769 318 712 354
+ L702 343 L665 355 L545 351 Z`)
 const aboveScarf=new Path2D(`M558 26 H905 V280 Q874 280 847 311
  Q844 306 835 311 Q823 307 817 322
  Q772 319 712 356 Q708 350 705 349 L686 367 L609 367 L558 342 Z`)
@@ -94,18 +98,21 @@ function smile(c:C,down:number){
   paint(c,'M637 306 Q660 303 674 280 M665 279 Q677 277 687 285',null,2.9,'#291819')
 }
 
-export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,cold:number,behind?:(c:C)=>void){
+export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,cold:number,behind?:(c:C)=>void,readLeft=0){
   const down=windowed(t,.812,1.19,4.4,4.86)
   const look=windowed(t,.826,1.06,4.28,4.61)
   const lift=keys(t,[[0,0],[4.3,0],[4.55,-.013],[4.88,.037],[5.37,.01],[6.7,.017],[8.32,.034],[10.8,.017]])
-  const angle=-.103*down+lift+.006*Math.sin(2.94*t)
+  // On the wider reading shot the page is beyond the left edge of the
+  // keyboard. Follow the blink with a deeper nod around the scarf.
+  const angle=-.103*down+lift+.006*Math.sin(2.94*t)-.145*readLeft
   c.save();c.clip(aboveScarf)
   c.drawImage(source(empty),0,0,1000,562.5)
   behind?.(c)
   paint(c,'M710 356 L700 331 L842 285 L844 343Z','#28252b')
-  c.translate(769+lift*72,336+1.34*Math.sin(t*2.6)+1.72*down)
+  c.translate(769+lift*72-4.2*readLeft,336+1.34*Math.sin(t*2.6)+1.72*down+3.4*readLeft)
   c.rotate(angle);c.translate(-769,-336)
   c.clip(head)
+  if(readLeft>0)c.clip(readingCollar)
   const jaw=chin(down)
   jaw.lineTo(920,364);jaw.lineTo(920,39);jaw.lineTo(555,39);jaw.lineTo(555,311)
   jaw.lineTo(630,310);jaw.closePath();c.clip(jaw)
