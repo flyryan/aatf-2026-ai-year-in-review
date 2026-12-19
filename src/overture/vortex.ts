@@ -1,9 +1,7 @@
 import * as T from 'three'
 import { camera, district, lights, framing, type Block } from './vortex-city.ts'
 import { buildingFragment, buildingVertex, skyFragment, skyVertex } from './vortex-ink.ts'
-import { paneFragment, paneVertex } from './vortex-current.ts'
-import { Filaments,tubeFragment,tubeVertex,washVertex,washFragment } from '../september/filaments.ts'
-import { openingPose,makeFlow,type FlowMap } from '../september/flow-map.ts'
+import { paneFragment, paneVertex, threadFragment, threadVertex } from './vortex-current.ts'
 import { drawFlat } from './vortex-flat.ts'
 
 function buildings(city:Block) {
@@ -27,6 +25,33 @@ function windows(city:Block){
   return g
 }
 
+function filaments(city:Block){
+  const g=new T.InstancedBufferGeometry()
+  const segment:number[]=[],index:number[]=[],seed:number[]=[],brush:number[]=[]
+  const n=112
+  for(let i=0;i<=n;i++){
+    const b=i*2,p=i/n
+    segment.push(p,-1,0,p,1,0)
+    if(i<n)index.push(b,b+1,b+2,b+1,b+3,b+2)
+  }
+  g.setAttribute('position',new T.Float32BufferAttribute(segment,3))
+  g.setIndex(index)
+  const count=129
+  for(let i=0;i<count;i++){
+    const [a,b,d,e]=city.variety.slice(i*4,i*4+4)
+    seed.push((i*.61803398875)%1,b,d,(e*.95+(i%2))*.5)
+    // Overlap staggered, tapered lengths. Avoid the silhouette of a slinky.
+    const low=i<41 ? a*.16 : i<82 ? a*.53+.085 : .418+.28*d
+    const high=i<41 ? .238+.284*b : i<82 ? .68+.29*d : .84+.16*a
+    const pen=i%3===0?.0042+.005*b:i%3===1?.00165+.0018*a:.00045+.00074*d
+    brush.push(pen,i%3===2?.55:.97,low,high)
+  }
+  g.setAttribute('seed',new T.InstancedBufferAttribute(new Float32Array(seed),4))
+  g.setAttribute('brush',new T.InstancedBufferAttribute(new Float32Array(brush),4))
+  g.instanceCount=count
+  return g
+}
+
 class Film {
   private renderer:T.WebGLRenderer
   private scene=new T.Scene()
@@ -34,12 +59,9 @@ class Film {
   private skyline:T.Texture
   private city:T.Mesh
   private fibers:T.Mesh
-  private scatter:T.Mesh
   private w=1
   private h=1
-  private flow=new Filaments()
   private u={
-    ...this.flow.uniform,
     time:{value:21},lens:{value:.9},width:{value:1},aspect:{value:1},
     view:{value:new T.Vector4()},eye:{value:new T.Vector3()},
     plate:{value:new T.Vector4()},curl:{value:new T.Vector4()},
@@ -52,9 +74,9 @@ class Film {
     this.skyline.needsUpdate=true
     this.u.town.value=this.skyline
     const add=(g:T.BufferGeometry,vertexShader:string,fragmentShader:string,order:number)=>{
-      const light=order>2
-      const m=new T.ShaderMaterial({uniforms:this.u,vertexShader,fragmentShader,depthWrite:order===1||order===2,depthTest:order!==0,
-        side:T.DoubleSide,transparent:order>1,blending:light?T.AdditiveBlending:order===2?T.NormalBlending:T.NoBlending})
+      const light=order>1
+      const m=new T.ShaderMaterial({uniforms:this.u,vertexShader,fragmentShader,depthWrite:order===1,depthTest:order!==0,
+        side:T.DoubleSide,transparent:order>1,blending:light?T.AdditiveBlending:T.NoBlending})
       m.forceSinglePass=true
       const mesh=new T.Mesh(g,m)
       mesh.renderOrder=order
@@ -64,9 +86,8 @@ class Film {
     }
     add(new T.PlaneGeometry(2,2),skyVertex,skyFragment,0)
     this.city=add(buildings(geometry),buildingVertex,buildingFragment,1)
-    this.fibers=add(this.flow.geometry,tubeVertex,tubeFragment,2)
-    this.scatter=add(this.flow.geometry,washVertex,washFragment,3)
-    add(windows(geometry),paneVertex,paneFragment,4)
+    this.fibers=add(filaments(geometry),threadVertex,threadFragment,2)
+    add(windows(geometry),paneVertex,paneFragment,3)
   }
   resize(w:number,h:number){
     this.w=w;this.h=h
@@ -81,17 +102,15 @@ class Film {
     u.lens.value=cam.lens
     u.plate.value.set(f.center,f.horizon,f.cropX,f.cropY)
     u.curl.value.set(f.x,f.y,f.sx,f.sy)
-    this.flow.set(openingPose(t))
-    this.fibers.visible=this.scatter.visible=t>=26.94
+    this.fibers.visible=t>=27.14
     this.renderer.render(this.scene,this.projection)
   }
   dispose(){
     for(const c of this.scene.children){
       const mesh=c as T.Mesh<T.BufferGeometry,T.ShaderMaterial>
-      if(mesh.geometry!==this.flow.geometry)mesh.geometry.dispose()
+      mesh.geometry.dispose()
       mesh.material.dispose()
     }
-    this.flow.dispose()
     this.skyline.dispose()
     this.renderer.dispose()
   }
@@ -100,7 +119,6 @@ class Film {
 export class Vortex {
   private geometry=district()
   private film?:Film
-  private paths?:FlowMap
   private context?:CanvasRenderingContext2D
   constructor(private canvas:HTMLCanvasElement,private skyline:HTMLImageElement){
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true})
@@ -117,7 +135,7 @@ export class Vortex {
     // Reduced motion is a sequence of stills on the same cuts. No camera sweep.
     if(reduced)t=t<23.7?21.45:t<25.7?24.41:t<28.6?26.62:t<31.55?30.13:t<33.55?32.9:35.36
     if(this.film)this.film.draw(t)
-    else if(this.context)drawFlat(this.context,this.geometry,this.skyline,t,this.paths??=makeFlow())
+    else if(this.context)drawFlat(this.context,this.geometry,this.skyline,t)
   }
   dispose(){this.film?.dispose()}
 }
