@@ -356,6 +356,11 @@ def wings():
         o.air(207.66,3.39,-35,68,520,side,2.53,.84,.35)
     pass_by(209.51,1.24,-1,-31,.29)
     pass_by(210.48,1.34,1,-23.6,.31)
+    # Three planes peel off the same row. The last wing carries the view
+    # into the workroom. Leave the still press its original quiet lead-in.
+    pass_by(211.46,.49,1,-32.4,.32)
+    pass_by(211.713,.52,1,-30.5,.34)
+    pass_by(212.015,.72,1,-23.7,.39)
 
 
 # The press and its audio share a time origin, shaft speed and gear ratio.

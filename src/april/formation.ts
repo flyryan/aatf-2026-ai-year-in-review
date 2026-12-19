@@ -45,6 +45,7 @@ const west:Knot[]=[
   [5.74,.626,.185,2.97,1.52],
   [6.14,.51,.286,3.12,.69],
   [6.57,.467,.412,2.73,.58],
+  [6.99,.465,.582,2.35,.45],
 ]
 const east:Knot[]=[
   [-.16,1.147,.448,2.14,1.34],
@@ -103,11 +104,10 @@ const schedule=Array.from({length:201},(_,n)=>{
 export const launchAt=(n:number)=>schedule[n]
 export function flightTime(t:number,low=false){
   if(low)return t<first?1.59:t<first+interval?first+interval:first+interval*2+.16
-  // Once the red plane clears the lens, ease the flock into a slow
-  // glide. Keep the same velocity at the join and never freeze a frame.
-  const after=t-7.7
-  if(after<=0)return t
-  return 7.7+.14*after+.86*.4*(1-Math.exp(-after/.4))
+  // Keep the two incoming streams flying at cruising speed through the
+  // last pass. Leave room for the tangent samples at the end of the track.
+  const after=Math.max(0,t-7.7)
+  return t-.14*(after-.26*(1-Math.exp(-after/.26)))
 }
 
 // Both the lettering and the launch schedule follow the same two waves.

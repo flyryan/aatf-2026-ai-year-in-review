@@ -12,6 +12,7 @@ Use --may --hall for the butterfly, the racks and the newspaper at 60 fps.
 Use --may --lamp for the 60 fps move from the plant to Google I/O.
 Use --may --typing for a 60 fps detail of the keyboard and the change of weather.
 Use --april for the first 238 seconds or --april --chapter for 69 seconds.
+Use --april --flyby for the wing wipe into the workshop.
 Use --april --glasswing for the 28-second pan and Mythos story at 60 fps.
 Use --april --rally for the flight, printing press and table tennis at 60 fps.
 Use --april --ace for the last 11 seconds with the rally and scorecard.
@@ -43,6 +44,7 @@ args.add_argument("--lamp",action="store_true")
 args.add_argument("--typing",action="store_true")
 args.add_argument("--april",action="store_true")
 args.add_argument("--rally",action="store_true")
+args.add_argument("--flyby",action="store_true")
 args.add_argument("--ace",action="store_true")
 args.add_argument("--glasswing",action="store_true")
 args.add_argument("--march",action="store_true")
@@ -56,6 +58,8 @@ if opts.portal and not opts.navier:
     args.error('Use --navier --portal for the water transition.')
 if opts.threads<0:
     args.error('The thread count must be nonnegative.')
+if opts.flyby and (not opts.april or opts.chapter or opts.rally or opts.ace or opts.glasswing):
+    args.error("Use --april --flyby for the transition to the printing press.")
 if opts.glasswing and (not opts.april or opts.chapter or opts.rally):
     args.error("Use --april --glasswing for the Mythos story.")
 if opts.rally and (not opts.april or opts.chapter):
@@ -120,6 +124,11 @@ elif opts.glasswing:
     offset,duration,fps=169,28,60
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-force_key_frames","4,10,15,20","-af","afade=t=in:d=0.012,afade=t=out:st=27.5:d=0.5"]
+elif opts.flyby:
+    stem=base+"-Flyby"+("-Portrait" if opts.portrait else "")
+    offset,duration,fps=207,13,60
+    w,h=(720,1280) if opts.portrait else (1280,720)
+    extra=["-t","13","-force_key_frames","5,8.46,9,10.42","-af","afade=t=in:d=0.04,afade=t=out:st=12.68:d=0.32"]
 elif opts.rally or opts.ace:
     stem=base+("-Ace" if opts.ace else "-Rally")+("-Portrait" if opts.portrait else "")
     offset,duration,fps=(227,11,60) if opts.ace else (207,31,60)

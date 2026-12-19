@@ -6,7 +6,7 @@ import {drawGlass} from './glass.ts'
 import {prepareSpecimen} from './specimen.ts'
 import {april as cut,dissolve,roomFade} from './timing.ts'
 import {drawProof,prepareProof} from './proof.ts'
-import {drawFlight} from './flight.ts'
+import {drawFlight,passLens} from './flight.ts'
 import {drawPress} from './press.ts'
 import {prepareBench,prepareNight,type Night,type Bench} from './bench.ts'
 import {paw} from './catch.ts'
@@ -83,7 +83,8 @@ export class April{
     }
     falloff(c,w,h)
     caption(c,w,h,t,low)
-    const ink=roomFade(t)
+    if(!low&&t>=cut.flight+7.84&&t<cut.press+.42)passLens(c,w,h,t-cut.press)
+    const ink=roomFade(t,low)
     if(ink>0){
       c.globalAlpha=ink;c.fillStyle='#081929';c.fillRect(0,0,w,h)
     }

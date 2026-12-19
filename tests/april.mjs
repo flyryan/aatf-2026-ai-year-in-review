@@ -96,7 +96,8 @@ test('the graphite tracks the point of the pencil and the chord follows the thre
 test('300 holds after the flyby, then the Firefox headline gets a full second before the gears turn',()=>{
   assert.equal(comparisonOpacity(cut.flight+8.4),1)
   assert.equal(comparisonOpacity(cut.press),0)
-  assert.equal(roomFade(cut.press),1)
+  assert.equal(roomFade(cut.press),0)
+  assert.equal(roomFade(cut.press,true),1)
   const motor=cut.pressAction+drive.motorStart
   near(motor,217.42)
   for(let i=0;i<=60;i++){

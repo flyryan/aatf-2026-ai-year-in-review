@@ -120,7 +120,7 @@ export function glider(c:C,v:View,p:Plane){
   // Painter's order on the transverse section. Each panel shares the
   // nose so the same order holds all the way from keel to point.
   edges.sort(([i,j],[m,n])=>(pts[m].dz+pts[n].dz)-(pts[i].dz+pts[j].dz)||i-m)
-  const weight=hero?Math.min(3.21*k,.84*k+.004*size):Math.max(.295,.424*k+.009*size)
+  const weight=hero?Math.min(3.21*k,.84*k+.004*size):Math.min(5.2*k,Math.max(.295,.424*k+.009*size))
   const depth=hero?0:ease(1.21,3.55,p.z)
   c.save()
   c.globalAlpha*=1-.529*depth
@@ -152,7 +152,7 @@ export function glider(c:C,v:View,p:Plane){
       lapel(c,a,root,tip,0,.126,hero?'#63202947':'#75533854')
       lapel(c,a,root,tip,.128,.01,'#fff8d469')
       lapel(c,a,root,tip,.947,.038,hero?'#ffb88170':'#fffde5af')
-      if(hero)grain(c,a,root,tip,size*.0025)
+      if(hero||size>200*k)grain(c,a,root,tip,Math.min(size*.0025,2.8*k))
     }else{
       lapel(c,a,b,d,0,.15,'#2a142239')
       lapel(c,a,b,d,.86,.122,'#42142665')

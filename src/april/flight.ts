@@ -1,5 +1,6 @@
 import {type C,ease,spot,pulse} from '../overture/paint.ts'
 import {type View,flightTime,flightView,formation} from './formation.ts'
+import {scouts,flyPast} from './flypast.ts'
 import {glider,wake} from './flightPaper.ts'
 
 // One unbroken view of the skyline. Keep the sun and the tower together
@@ -30,12 +31,13 @@ export function drawFlight(c:C,w:number,h:number,t:number,low:boolean,sky:HTMLIm
   const v=flightView(w,h)
   const age=flightTime(t,low)
   const planes=formation(v,t,low)
+  const close=low?[]:scouts.filter(s=>t>=9+s.start).map(s=>s.id)
   const sun=skyline(c,v,age,sky)
   // The large foreground scout is closer than the crossing flights.
   planes.sort((a,b)=>Number(a.id===0)-Number(b.id===0)||b.z-a.z)
   c.save()
   for(const p of planes){
-    if(p.id===0&&age>7.755)continue
+    if((p.id===0&&age>7.755)||close.includes(p.id))continue
     const craft=p.id===0
     if(craft||(!p.group&&p.span>v.scale*.039&&p.id%2===0)){
       const cloud=(1-ease(.29,.68,p.x/w))*ease(.36,.69,p.y/h)
@@ -47,7 +49,7 @@ export function drawFlight(c:C,w:number,h:number,t:number,low:boolean,sky:HTMLIm
     }
     wake(c,v,p,age)
   }
-  for(const p of planes)if(p.x<w*2.75)glider(c,v,p)
+  for(const p of planes)if(p.x<w*2.75&&!close.includes(p.id))glider(c,v,p)
   // Sunlit paper briefly transmits warm light at the top of the climb.
   if(age>1.5&&age<4.85){
     c.setTransform(sun)
@@ -56,4 +58,11 @@ export function drawFlight(c:C,w:number,h:number,t:number,low:boolean,sky:HTMLIm
     spot(c,836,194,153,6,'#fff9d652','#fff3af28','#ffea9700')
   }
   c.restore()
+}
+
+export function passLens(c:C,w:number,h:number,t:number){
+  const v=flightView(w,h)
+  const close=scouts.flatMap(s=>t>=s.start&&t<s.peak+.41?[flyPast(s,t,v)]:[])
+  close.sort((a,b)=>a.plane.span-b.plane.span)
+  for(const {view,plane} of close)glider(c,view,plane)
 }

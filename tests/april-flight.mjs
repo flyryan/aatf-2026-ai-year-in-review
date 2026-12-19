@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {flightCount,flightView,formation,planeAt,launchAt} from '../src/april/formation.ts'
+import {flyPast,scouts} from '../src/april/flypast.ts'
+import {flightCount,flightTime,flightView,formation,planeAt,launchAt} from '../src/april/formation.ts'
 import {geometry} from '../src/april/flightPaper.ts'
 import {flightLabel,labelPose} from '../src/april/flightLabel.ts'
 
@@ -135,5 +136,31 @@ test('reduced motion holds one composition per hundred, including on reverse see
     assert.equal(still.length,n)
     formation(v,7.48)
     assert.deepEqual(formation(v,b,true),still)
+  }
+})
+
+test('the flock keeps moving until a folded wing covers the change of room',()=>{
+  for(let i=465;i<540;i++)assert.ok(flightTime((i+1)/60)-flightTime(i/60)>.84/60)
+  for(const v of [...views,flightView(350,950),flightView(3440,1080)]){
+    for(const s of scouts){
+      const at=flyPast(s,s.start,v)
+      assert.deepEqual(at.plane,planeAt(v,s.id,flightTime(9+s.start)))
+      const out=flyPast(s,s.peak+.39,v)
+      assert.ok(geometry(out.view,out.plane).every(p=>p.x>v.w))
+    }
+    for(const t of [-1/60,0,1/60]){
+      const {view,plane}=flyPast(scouts[2],t,v)
+      const q=geometry(view,plane)
+      // Check all four folded panels rather than the bounding box.
+      for(let u=0;u<=10;u++)for(let j=0;j<=10;j++){
+        const x=v.w*u/10,y=v.h*j/10
+        const side=(a,b)=>(b.x-a.x)*(y-a.y)-(b.y-a.y)*(x-a.x)
+        const contains=([i,k])=>{
+          const d=[side(q[0],q[i]),side(q[i],q[k]),side(q[k],q[0])]
+          return Math.min(...d)>=0||Math.max(...d)<=0
+        }
+        assert.ok([[1,2],[2,3],[4,1],[5,4]].some(contains),'gap at '+[t,v.w,v.h,x,y])
+      }
+    }
   }
 })
