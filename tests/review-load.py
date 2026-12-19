@@ -172,8 +172,13 @@ with sync_playwright() as pw:
     assert held and p.evaluate('track.paused')
     p.keyboard.press('k')
     held.pop().continue_()
-    wait("!document.querySelector('#screen[aria-busy]')&&!track.seeking")
+    wait("!document.querySelector('#screen[aria-busy]')")
     state(p,'paused')
+    # WebKit can finish painting the frame before it receives metadata.
+    # The media element cannot seek until then. Check the visible position
+    # immediately, then the independent decoder clock after the seek.
+    assert p.evaluate('track.paused&&document.querySelector("#position").valueAsNumber===374')
+    wait("track.readyState>=1&&!track.seeking")
     assert p.evaluate('track.paused&&Math.abs(track.currentTime-374)<.05')
     p.keyboard.press('k')
     wait('!track.paused&&track.currentTime>374.1')
