@@ -37,14 +37,7 @@ function eye(c:C,t:number,low:boolean){
   paint(c,'M369 152Q378 146 395 146Q378 148 369 152','#312225')
 }
 
-export function passenger(c:C,w:number,h:number,time:number,image:HTMLImageElement,low:boolean){
-  const t=low?-1.93:time
-  const {x,y,k,roll}=balcony(w,h,t)
-  const art=source(image)
-  c.save();c.translate(x,y);c.rotate(roll);c.scale(k,k)
-  const draw=(p:Path2D)=>{
-    c.save();c.clip(p,'evenodd');c.drawImage(art,0,0,600,450);c.restore()
-  }
+function rail(c:C,art:HTMLImageElement|ImageBitmap,h:number,x:number,y:number,k:number,roll:number){
   // Extend the brass rail at its natural interval. Each support moves
   // with the handhold, even as the lens goes right over it.
   const sx=art.width/600,sy=art.height/450
@@ -66,6 +59,17 @@ export function passenger(c:C,w:number,h:number,time:number,image:HTMLImageEleme
   lower()
   c.save();c.translate(189,0);lower();c.restore()
   c.drawImage(art,0,329*sy,69*sx,28*sy,377,416,69,12)
+}
+
+export function passenger(c:C,w:number,h:number,time:number,image:HTMLImageElement,low:boolean){
+  const t=low?-1.93:time
+  const {x,y,k,roll}=balcony(w,h,t)
+  const art=source(image)
+  c.save();c.translate(x,y);c.rotate(roll);c.scale(k,k)
+  const draw=(p:Path2D)=>{
+    c.save();c.clip(p,'evenodd');c.drawImage(art,0,0,600,450);c.restore()
+  }
+  rail(c,art,h,x,y,k,roll)
   draw(still)
   c.save();c.translate(511,225);c.rotate(.069*Math.sin(6.8*t)+.033*Math.sin(10.8*t))
   c.translate(-511,-225);draw(scarf);c.restore()
@@ -76,5 +80,35 @@ export function passenger(c:C,w:number,h:number,time:number,image:HTMLImageEleme
   draw(head);eye(c,t,low);c.restore()
   c.globalCompositeOperation='screen'
   spot(c,326,138,146,160,'#ffb66743','#ffca6b12','#ffd68800')
+  c.restore()
+}
+
+// We return here after dark. The view is over his shoulder. He follows
+// the scan, then lifts his chin a beat after the glass picks out the flaw.
+const nape=new Path2D('M300 0H550V194H503L492 204L488 210L480 211L472 209L465 210L459 214Q428 208 388 225L354 225H300Z')
+const ribbon=new Path2D('M487 215Q516 187 571 192V280H520L506 263L488 249L484 239L489 232Z')
+const leaning=new Path2D()
+leaning.rect(-1,-1,602,452)
+leaning.addPath(nape);leaning.addPath(ribbon)
+export function onWatch(c:C,w:number,h:number,t:number,image:HTMLImageElement,tall:boolean){
+  const rise=ease(192.14,194.38,t)
+  if(!rise)return
+  const art=source(image)
+  const k=Math.min(w*(tall?.00159:.000744),h*(tall?.000946:.001138))*(1+.029*ease(194,200,t))
+  const x=w-588*k,y=h-k*(444-436*(1-rise))
+  c.save();c.translate(x,y);c.scale(k,k)
+  const draw=(mask:Path2D)=>{
+    c.save();c.clip(mask,'evenodd');c.drawImage(art,0,0,600,450);c.restore()
+  }
+  rail(c,art,h,x,y,k,0)
+  draw(leaning)
+  paint(c,'M385 209L390 228Q439 214 484 222L483 198Z','#211d24',1.48,'#18131c')
+  const nod=keys(t,[[192.2,.105],[195.59,-.053],[195.88,-.054],[196.45,.022],[197.16,-.024],[200,-.012]])
+  c.save();c.translate(432,215+1.86*Math.sin(3.15*t));c.rotate(nod);c.translate(-432,-215)
+  draw(nape);c.restore()
+  c.save();c.translate(482,225);c.rotate(.079*Math.sin(4.98*t)+.037*Math.sin(9.85*t))
+  c.translate(-482,-225);draw(ribbon);c.restore()
+  c.globalCompositeOperation='screen'
+  spot(c,341,188,127,155,'#69dfff42','#76b6ff00')
   c.restore()
 }

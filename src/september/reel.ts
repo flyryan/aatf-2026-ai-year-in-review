@@ -12,7 +12,8 @@ import {headline} from './captions.ts'
 import {londonView,prepareThames,releaseThames} from './flyover.ts'
 import {fly,station} from './flight.ts'
 import {bridge,bridgePoint} from './bridge.ts'
-import {accord,firstMark} from './accord.ts'
+import {accord,firstMark,seal} from './accord.ts'
+import {city,sunPoint} from './city.ts'
 import {tidy,target,lid} from './kitchen.ts'
 import {hearings,disclosure,session,proposal,notice} from './records.ts'
 import {discover,nucleus} from './glass.ts'
@@ -21,7 +22,7 @@ import {slow,rising,escape,needle,dome,loop,firstPane,firefly} from './carriage.
 import {recording,hub} from './recording.ts'
 import {folio,leaf,margin} from './fermat.ts'
 
-const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording,slow,rising,escape,library,library,library,discover,hearings,disclosure,tidy,accord]
+const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording,slow,rising,escape,library,library,library,discover,hearings,disclosure,tidy,accord,city,city]
 
 export class September{
   private c:C
@@ -42,7 +43,7 @@ export class September{
     const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
       [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
-      [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,...actor],[a.vellum],[a.city],[a.city,a.ward,a.lookout]]
+      [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,...actor],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch]]
     // Replace August's window view while the patient's last line is still
     // visible. One camera draws the entire flight, including direct seeks.
     previous.beyond=(c,w,h,t,low)=>londonView(c,w,h,t-93,a,low)
@@ -122,6 +123,7 @@ export class September{
       case 15:iris(proposal(w,h,t),notice(w,h,t),.058);break
       case 16:iris(notice(w,h,t),target(w,h,t),.16);break
       case 17:iris(lid(w,h,t),firstMark(w,h,t),.17);break
+      case 18:iris(seal(w,h,t),sunPoint(w,h,t),.39);break
       default:wipe(c,layer,p,1,-.18)
     }
   }
