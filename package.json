@@ -21,13 +21,14 @@
     "august:site": "npm run august && REVIEW_OUTPUT=working/august/site node tools/overture-site.mjs --august",
     "september": "node tools/january-reader.mjs --september && npm run check && node tools/overture-package.mjs --september",
     "september:site": "npm run september && REVIEW_OUTPUT=working/september/site node tools/overture-site.mjs --september",
-    "review:site": "npm run august && node tools/overture-site.mjs --august",
+    "review:site": "npm run check && node tools/review.mjs",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.mjs",
     "build": "npm run check && vite build && node tools/package.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "jose": "6.3.1",
     "three": "0.182.0"
   },
   "devDependencies": {

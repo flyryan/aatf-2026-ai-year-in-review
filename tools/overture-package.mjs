@@ -1,24 +1,29 @@
 // Standalone, offline proofs. Each cut has its own release and media.
 import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
+import {releasePage,featureDir,joinScore,master,pages,filmCover} from './previously-film.mjs'
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
 
 const cuts=['overture','january','february','march','april','may','june','july','august','september']
 const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
+const film=process.argv.includes('--film')
 const trial=process.argv.includes('--window-study')
 const navier=process.argv.includes('--navier')
 if((trial&&navier)||((trial||navier)&&latest!=='overture'))throw Error('Choose one cut')
 const chapter=navier?'navier':latest==='overture'?'opening':latest
 const entry=chapter+'.html'
-const outDir=trial?'working/september/window-study':navier?'working/september/navier-release':'working/'+latest+'/release'
-await build({build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
+if(film&&(trial||navier||cuts.indexOf(latest)<8))throw Error('Choose a full release')
+const outDir=film?join(featureDir,'release'):trial?'working/september/window-study':navier?'working/september/navier-release':'working/'+latest+'/release'
+const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>
+  filmCover(releasePage(html),cuts.slice(1,cuts.indexOf(latest)+1))}}]:[]
+await build({plugins,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
 const read=name=>readFileSync(join(outDir,name),'utf8')
-const mime={'.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.otf':'font/otf','.woff2':'font/woff2'}
+const mime={'.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.otf':'font/otf','.woff2':'font/woff2'}
 const inline=name=>{
   if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
-  const bytes=readFileSync(join('public',name))
+  const bytes=readFileSync(film&&name===audio?master:join('public',name))
   return 'data:'+mime[extname(name)]+';base64,'+bytes.toString('base64')
 }
 const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).map(n=>dir+'/'+n)
@@ -35,6 +40,11 @@ if(full&&!navier)for(const image of standaloneLondon){
 }
 if(!names.includes(audio))throw Error('Missing score for '+chapter)
 names.push('brand/aatf.webp')
+if(film){
+  names.push(...pages)
+  const duration=Number(read(entry).match(/id="position"[^>]+max="(\d+)"/)?.[1])
+  joinScore(audio,duration)
+}
 const files=Object.fromEntries(names.map(n=>[n,inline(n)]))
 const html=read(entry)
 const js=html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/)
@@ -48,7 +58,7 @@ const doc=html.replace(js[0],'').replace(css[0],()=>'<style>'+style+'</style>')
   .replace('</body>',()=>'<script>window.overtureFiles='+JSON.stringify(files)+'</script>\n<script type="module">'+main+'</script>\n</body>')
   .replace('</html>',()=>'<!--\n'+license.replaceAll('--','—')+'\n-->\n</html>')
 if(/OPENROUTER_API_KEY|\/Users\/|working\/masters|sk-or-v1-|(?:src|href)="\.\/|url\(\.\.\//.test(doc))throw new Error('Unexpected local reference in opening')
-const label=trial?'Opening-Lights':navier?'Navier-Stokes':chapter[0].toUpperCase()+chapter.slice(1)
+const label=film?'Film':trial?'Opening-Lights':navier?'Navier-Stokes':chapter[0].toUpperCase()+chapter.slice(1)
 const output='AATF-2026-'+label+'.html'
 writeFileSync(output,doc)
 console.log(output, (Buffer.byteLength(doc)/1048576).toFixed(2)+' MiB',createHash('sha256').update(doc).digest('hex').slice(0,16))

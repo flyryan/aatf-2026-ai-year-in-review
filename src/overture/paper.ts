@@ -40,7 +40,7 @@ function printedTabs(c:C,x:number,y:number,width:number){
   terminals(c,x-width/2,y-width*24/340,width,12,true,true)
 }
 
-function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'){
+function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'|'unfinished'){
   const c=sheet(w*2,h*2),m=w<550
   c.scale(2,2)
   c.drawImage(p.stock,0,0,w,h)
@@ -57,7 +57,7 @@ function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes')
     grain(c,w,h)
     return c.canvas
   }
-  if(edition==='quote'){
+  if(edition==='quote'||edition==='unfinished'){
     const logo=m?52:54
     c.drawImage(p.crest,left,37,logo,logo)
     if(m){
@@ -68,10 +68,10 @@ function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes')
     if(m){
       type(c,'“2026',left-5,230,86,black)
       type(c,'will be',left+7,313,83,black)
-      type(c,'faster.”',left+7,406,93,red,'900 Gotham','left',w-2*left-5)
+      if(edition==='quote')type(c,'faster.”',left+7,406,93,red,'900 Gotham','left',w-2*left-5)
     }else{
       type(c,'“2026 will be',left-3,234,90,black,'900 Gotham','left',w-2*left-8)
-      type(c,'faster.”',left+30,350,127,red)
+      if(edition==='quote')type(c,'faster.”',left+30,350,127,red)
     }
   }else{
     // Repeat the five terminal windows alongside the January dateline.
@@ -117,6 +117,13 @@ export function fold(w:number,h:number,p:number){
   const roll=along(end),v=h*cs-w*sn-rise(end)*.29
   return {angle,cs,sn,end,base,radius,u0,along,rise,
     x:roll*cs-v*sn,y:roll*sn+v*cs}
+}
+
+// The fingers follow the corner until they open. The page then continues
+// under its own momentum while the paw eases out of its path.
+function grip(w:number,h:number,progress:number){
+  const u=sat((progress-.43)/.15)
+  return fold(w,h,Math.min(progress,.43)+.15*(u-.5*u*u))
 }
 
 export function turn(c:C,front:HTMLCanvasElement,stock:HTMLImageElement,w:number,h:number,p:number){
@@ -193,9 +200,23 @@ export function shadeLeaf(c:C,W:number,H:number){
   c.restore()
 }
 
+// Optional lead-in. Once the pencil leaves the frame the normal animation
+// owns the page, including the one tap on the printed period.
+export type Inscription={
+  desk:number
+  hold:number
+  follow:number
+  draw:(c:C,W:number,H:number,plate:HTMLCanvasElement)=>void
+  pencil:(c:C,W:number,H:number)=>void
+}
+
+// The optional lead-in follows the same inscription through the reverse
+// angle. Its first turn fits between the fifth chime and the pencil stroke.
+export type NotebookTurn={cut:number,lift:number,settle:number}
+
 export class Paper {
   private plates=new Map<string,HTMLCanvasElement>()
-  constructor(private p:Paints){}
+  constructor(private p:Paints,readonly notebook?:NotebookTurn){}
   prepare(phone:boolean){
     const w=phone?410:710,h=phone?560:431
     for(const name of ['quote','notes','title'] as const){
@@ -215,7 +236,7 @@ export class Paper {
   // Project the same piece of paper into desk coordinates once. Supersampling
   // here keeps the oblique pencil marks stable even during a slow camera move.
   deskSheet(phone:boolean,written:boolean){
-    const key=(phone?410:710)+(written?'written':'notes')
+    const key=(phone?410:710)+(written?'written':this.notebook?'quote':'notes')
     if(!this.plates.has(key))this.prepare(phone)
     if(!this.plates.has(key+'desk')){
       const view=sheet(579*3,154*3)
@@ -230,7 +251,7 @@ export class Paper {
     return this.plates.get(key+'desk')!
   }
   draw(c:C,w:number,h:number,t:number,reduced:boolean,
-       nextLeaf?:(c:C,W:number,H:number,cover:HTMLCanvasElement)=>void) {
+       nextLeaf?:(c:C,W:number,H:number,cover:HTMLCanvasElement)=>void,copy?:Inscription) {
     const aspect=w/h,m=aspect<1.01
     const intro=t<7, writing=t>=7&&t<19
     const W=m?410:710, H=m?560:431
@@ -238,6 +259,8 @@ export class Paper {
     const plate=(name:'notes'|'title'|'quote'|'written')=>this.plates.get(W+name)!
     const push=reduced?0:intro?1-ease(0,2.95,t):writing?.91-.19*ease(11.8,15.6,t):1-ease(45.1,48.32,t)
     const title=!intro&&!writing
+    const leaf=writing?this.notebook:undefined
+    const curl=!leaf?1:reduced?+(t>=(leaf.lift+leaf.settle)*.5):ease(leaf.lift,leaf.settle,t)
     const zoom=1+(m?.071:intro?.159:writing?.135:.091)*push
     const roll=(intro?-.064:writing?-.045:-.027)*push
     const cx=w*.515,cy=h*(m?.467:title?.488:.496)
@@ -250,7 +273,7 @@ export class Paper {
     c.scale(zoom,zoom)
     c.rotate(roll)
     c.translate(-cx,-cy)
-    cover(c,this.p.desk,w,h)
+    if(!copy||copy.desk)cover(c,this.p.desk,w,h)
     c.save()
     c.translate(cx,cy)
     c.scale(fit,fit)
@@ -277,25 +300,36 @@ export class Paper {
       c.fillRect(i*.85,i*2.56,W+2,H+1.5)
       c.strokeStyle='#643915';c.lineWidth=.72;c.strokeRect(i*.85,i*2.56,W+2,H+1.5)
     }
-    c.drawImage(plate(intro?'quote':writing?'notes':'title'),0,0,W,H)
+    if(copy){
+      const key=W+'unfinished'
+      if(!this.plates.has(key))this.plates.set(key,letterpress(this.p,W,H,'unfinished'))
+      c.drawImage(this.plates.get(key)!,0,0,W,H)
+      copy.draw(c,W,H,plate('quote'))
+    }else c.drawImage(plate(intro?'quote':writing?'notes':'title'),0,0,W,H)
     // The spine shade falls on the bound paper, never on the airborne leaf.
     shadeLeaf(c,W,H)
     const progress=reduced?+(t>45.82):ease(45.08,46.74,t)
     if(nextLeaf)nextLeaf(c,W,H,plate('title'))
     else if(title)turn(c,plate('written'),this.p.stock,W,H,progress)
+    else if(curl<1)turn(c,plate('quote'),this.p.stock,W,H,curl)
 
-    const release=reduced?progress:ease(45.19,45.92,t)
+    // The right paw takes the corner and then braces the newly exposed leaf.
+    const reach=leaf?(reduced?1-curl:1-ease(leaf.settle-.16,12.4,t)):0
+    const release=leaf?reach:copy?1-copy.hold:reduced?progress:ease(45.19,45.92,t)
     if(release<1){
       const press=reduced?0:pulse(t,4.74,.19)+pulse(t,12.82,.42)+pulse(t,14.27,.43)
       const ax=(intro?-10:5)-214*release
       const ay=H*(intro?.635:.49)+release*153
       c.save()
       if(writing){c.translate(W,0);c.scale(-1,1)}
+      if(copy)c.translate(-release*W*.75,release*H*.23)
+      if(leaf&&reach)c.translate(-reach*W*.26,reach*H*.44)
       brace(c,ax,ay,m?.383:.505,-release*.27+.019*press,release)
       c.restore()
     }
 
-    if(intro){
+    copy?.pencil(c,W,H)
+    if(intro&&(!copy||copy.follow>0)){
       // Follow the two (three in portrait) baselines. The finger pauses on the
       // last word, lifts hesitantly, then taps the full stop once at 4.74 s.
       const at=reduced?3.46:t
@@ -312,6 +346,7 @@ export class Paper {
       const x=sweep+lift*4-4*pressure+leave*W*.37+6*pulse(at,4.39,.31)
       const y=baseline-lift*14-pressure*13+leave*H*.5
       const roll=-.38+.66*sweep/W+.047*pressure+.076*lift-.34*leave-.18*pulse(at,.21,.19)
+      if(copy)c.translate((1-copy.follow)*W*.14,(1-copy.follow)*H*1.18)
       readAlong(c,x,y,m?.417:.536,roll,flex,lift)
     }
     if(writing){
@@ -319,9 +354,13 @@ export class Paper {
       const {a:first,b:second}=write(c,W,H,at)
       if(!reduced){
         const u=ease(13.3,13.7,at),out=ease(14.6,15.61,at)
-        const lift=.32*Math.sin(Math.PI*u)+.32*(1-ease(12.06,12.4,at))+out
-        const x=mix(first[0],second[0],u)-out*W*.22
-        const y=mix(first[1],second[1],u)-lift*48
+        // Keep the pencil clear of the moving paper, then lower its tip
+        // onto the same first point as the original five.
+        const clear=leaf?1-ease(leaf.settle-.27,12.4,at):0
+        const rollBack=Math.sin(curl*Math.PI)*clear
+        const lift=.32*Math.sin(Math.PI*u)+.32*(1-ease(12.06,12.4,at))+out+.51*clear
+        const x=mix(first[0],second[0],u)-out*W*.22-W*.34*clear-14*rollBack
+        const y=mix(first[1],second[1],u)-lift*48+(H*.46+39)*clear+7*rollBack
         const pressure=(1-lift)*(.7+.29*Math.sin((at-12.4)*7.82))
         // Lower the eraser over the first stroke so the label remains readable.
         const flatten=windowed(at,13.08,13.58,13.91,14.66)
@@ -333,12 +372,17 @@ export class Paper {
         c.restore()
       }
     }
+    if(leaf&&!reduced&&curl<1){
+      const a=(t-leaf.lift)/(leaf.settle-leaf.lift)
+      const corner=grip(W,H,curl)
+      const leave=ease(.50,.85,a),enter=1-ease(-.12,.09,a)
+      const open=enter+ease(.44,.62,a)
+      const x=corner.x+5+leave*W*.71+enter*5
+      const y=corner.y-5+ease(.57,.88,a)*(H+115)-enter*12
+      pinchCorner(c,x,y,m?.58:.82,.22-.47*curl+.43*leave,open,Math.sin(curl*Math.PI))
+    }
     if(!reduced&&t>=44.97&&t<46.74){
-      // Follow the corner while pinched. Ease out of the page's trajectory
-      // as the fingers part, allowing the paper to continue on its own.
-      const u=sat((progress-.43)/.15)
-      const held=Math.min(progress,.43)+.15*(u-.5*u*u)
-      const corner=fold(W,H,held)
+      const corner=grip(W,H,progress)
       const withdraw=ease(45.94,46.58,t)
       const open=1-ease(44.97,45.22,t)+ease(45.84,46.12,t)
       const x=corner.x+10+withdraw*W*.34
@@ -346,6 +390,7 @@ export class Paper {
       pinchCorner(c,x,y,m?.58:.82,.22-.47*progress+.46*withdraw,open,Math.sin(progress*Math.PI))
     }
     c.restore()
+    if(copy)c.globalAlpha*=copy.desk
     c.globalCompositeOperation='screen'
     spot(c,w*.32,h*.16,w*.41,h*.52,'#ffcd6517','#ffcf6500')
     for(let j=1;j<=22;j++){

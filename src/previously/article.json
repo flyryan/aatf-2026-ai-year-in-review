@@ -1,0 +1,332 @@
+[
+  {
+    "kind": "title",
+    "txt": "AATF's 2025 AI Year in Review"
+  },
+  {
+    "kind": "tip",
+    "txt": "This is the AI Acceleration Task Force's curated compilation of key AI developments from 2025. We track these developments because they inform our work accelerating AI adoption within TrendAI. This represents our team's perspective on what mattered most for enterprise AI and agentic systems."
+  },
+  {
+    "kind": "intro",
+    "txt": "The Year of the Agent and Embodiment - If 2023 was the year of the chatbot (when conversational AI captured public imagination) and 2024 was the year of multimodality (when models learned to see, hear, and generate across formats), then 2025 was the year AI learned to act. Digital intelligence breached into kinetic reality and autonomous agency."
+  },
+  {
+    "kind": "image",
+    "txt": "hero-banner",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "What began as chat interfaces evolved into systems that could work autonomously for hours, executing multi-step workflows without human intervention. Humanoid robots graduated from carefully staged demo videos to actual factory floors, completing thousands of placements per day. The shift marked a categorical change. AI moved from a tool you talk to into infrastructure that works alongside you."
+  },
+  {
+    "kind": "section",
+    "txt": "Executive Overview"
+  },
+  {
+    "kind": "image",
+    "txt": "funding-chart",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "section",
+    "txt": "Month-by-Month Timeline"
+  },
+  {
+    "kind": "h",
+    "txt": "January 2025 - DeepSeek Disruption"
+  },
+  {
+    "kind": "image",
+    "txt": "january-deepseek",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "The year opened with a seismic shock that rewrote the economics of AI overnight. DeepSeek's R1 release demonstrated that frontier reasoning capabilities could be achieved at 96% lower cost, forcing every major lab to reconsider their pricing strategies and sending tremors through Silicon Valley valuations. Meanwhile, a new US administration rescinded existing AI safety orders on day one and announced the $500B Stargate infrastructure project, signaling a decisive policy shift from caution to acceleration."
+  },
+  {
+    "kind": "bullet",
+    "txt": "DeepSeek R1 released (Jan 20) - open-source reasoning model matching OpenAI o1 at 96% lower cost; 671B parameters with 37B activated per inference via mixture-of-experts"
+  },
+  {
+    "kind": "bullet",
+    "txt": "OpenAI Operator launched (Jan 23-24) - autonomous web agent combining GPT-4o vision with reasoning capabilities"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Anthropic computer use expanded (Jan 24) - new tool versions including hold_key, scroll, triple_click"
+  },
+  {
+    "kind": "h",
+    "txt": "February 2025 - Regulatory Lines Drawn"
+  },
+  {
+    "kind": "image",
+    "txt": "february-regulatory",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "As the US accelerated, Europe drew firm regulatory lines. The EU AI Act's first provisions took effect, banning social scoring and untargeted facial recognition, a stark philosophical divergence from Washington's deregulatory stance. Labs responded to the new reality by pushing hybrid reasoning architectures that could offer transparency into their \"thinking\" processes. Claude 3.7 Sonnet introduced controllable reasoning budgets, while Grok 3 showed what 200,000 GPUs could achieve."
+  },
+  {
+    "kind": "bullet",
+    "txt": "Claude 3.7 Sonnet released (Feb 24) - industry's first \"hybrid reasoning model\" with controllable reasoning budget up to 128K tokens; achieved 70.3% on SWE-bench Verified"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Gemini 2.0 Flash reached GA with 1M token context (Feb 5)"
+  },
+  {
+    "kind": "h",
+    "txt": "March 2025 - Record Funding Frenzy"
+  },
+  {
+    "kind": "p",
+    "txt": "The money bet on AI's future reached staggering new heights. OpenAI closed a $40B round at $300B valuation (the largest private tech funding round in history) while Anthropic nearly tripled its valuation to $61.5B. AI startups captured 58% of all global venture capital, up from 28% just a year earlier. Investors chased demonstrated capability as models crossed meaningful capability thresholds."
+  },
+  {
+    "kind": "bullet",
+    "txt": "OpenAI closed $40B Series F at $300B valuation (Mar 31) - largest private tech funding round ever"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Anthropic raised $3.5B at $61.5B valuation (Mar 3) - nearly tripling valuation from previous year"
+  },
+  {
+    "kind": "h",
+    "txt": "April 2025 - Agentic Era Begins"
+  },
+  {
+    "kind": "image",
+    "txt": "april-agentic",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "April marked a categorical shift in what AI could do. OpenAI's o3 and o4-mini became the first reasoning models with native tool use, meaning they could think through problems and execute solutions, working autonomously for 90+ minutes at a stretch. The AI-2027 forecast published this month predicted superhuman coding capabilities by 2027; skeptics found it harder to dismiss as SWE-bench scores climbed past 69%."
+  },
+  {
+    "kind": "bullet",
+    "txt": "OpenAI o3 & o4-mini released (Apr 16) - first reasoning models with native tool use; o3 achieved 69.1% on SWE-bench with 1.5 hours autonomous work capability"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Meta Llama 4 released (Apr 5) - 17B active parameters across 16 experts; 10M token context; Llama 4 Maverick scaled to 128 experts/400B parameters"
+  },
+  {
+    "kind": "h",
+    "txt": "May 2025 - Claude 4 and Veo 3"
+  },
+  {
+    "kind": "p",
+    "txt": "The autonomous work capability bar kept rising. Claude 4 arrived with the ability to work for up to 7 hours without human intervention, scoring over 72% on SWE-bench. Google I/O showcased Veo 3, the first video model with synchronized native audio, signaling that multimodal generation had matured beyond silent clips. The TAKE IT DOWN Act became the first federal AI law, criminalizing deepfakes, as lawmakers scrambled to address harms they could finally point to."
+  },
+  {
+    "kind": "bullet",
+    "txt": "Claude 4 released (May 22) - Opus achieved 72.5% on SWE-bench; Sonnet at 72.7%; autonomous work capability up to 7 hours"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Google I/O 2025 (May 20) - Gemini 2.5 Pro led benchmarks; Gemini 2.5 Deep Think introduced multi-agent AI capabilities"
+  },
+  {
+    "kind": "h",
+    "txt": "June 2025 - Enterprise Scale"
+  },
+  {
+    "kind": "image",
+    "txt": "june-enterprise",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "The hype translated to revenue. Menlo Ventures documented $37B in enterprise AI spending, a 3.2x increase from the prior year. Code agents alone exploded from a $550M niche to a $4B market. OpenAI reported that reasoning token consumption per enterprise customer had increased 320× year-over-year. The experimental phase had ended; enterprises deployed at scale."
+  },
+  {
+    "kind": "bullet",
+    "txt": "Menlo Ventures report documented enterprise AI spending at $37B (3.2x increase from $11.5B in 2024)"
+  },
+  {
+    "kind": "bullet",
+    "txt": "OpenAI enterprise report showed API reasoning token consumption increased 320× per organization year-over-year"
+  },
+  {
+    "kind": "h",
+    "txt": "July 2025 - Grok 4 and Global Summits"
+  },
+  {
+    "kind": "p",
+    "txt": "xAI proved that money and compute could buy a seat at the frontier table. Grok 4 delivered a 100× training improvement over its predecessor, arriving with native tool use and multi-agent capabilities that matched the leading labs. Meanwhile, geopolitics caught up to technology as China's World AI Conference produced a 13-point international cooperation roadmap, an acknowledgment that AI development required some framework for global coordination."
+  },
+  {
+    "kind": "bullet",
+    "txt": "xAI Grok 4 launched (Jul 9) - 100x training improvement over Grok 3, native tool use, real-time search, multi-agent capabilities"
+  },
+  {
+    "kind": "bullet",
+    "txt": "AlphaFold Database expanded (Jul 24) - coverage scaled with accuracy improvements for DNA, RNA, and ligand predictions (capabilities introduced with AlphaFold 3 in May 2024)"
+  },
+  {
+    "kind": "h",
+    "txt": "August 2025 - GPT-5 and EU Enforcement"
+  },
+  {
+    "kind": "p",
+    "txt": "GPT-5's release represented a philosophical shift for OpenAI: a unified architecture that combined base capabilities with reasoning in a single model, delivering 45% fewer factual errors with web search. Anthropic hit $5B+ run-rate revenue, validating the enterprise AI business model. And as the EU AI Act's governance rules for foundation models became applicable, the regulatory divergence between continents hardened into permanent infrastructure."
+  },
+  {
+    "kind": "bullet",
+    "txt": "OpenAI GPT-5 released (Aug 7) - unified reasoning architecture with 400K token context; ~45% fewer factual errors than GPT-4o (with web search); 94.6% on AIME 2025"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Anthropic Claude Opus 4.1 released (Aug 5) - 74.5% on SWE-bench with enhanced agentic capabilities"
+  },
+  {
+    "kind": "h",
+    "txt": "September 2025 - Near 80% on SWE-bench"
+  },
+  {
+    "kind": "image",
+    "txt": "september-near80",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "The 80% barrier on SWE-bench, once considered years away, came into view. Claude Sonnet 4.5 hit 77.2% (82% with parallel compute), capable of sustained autonomous focus for 30+ hours. With that trajectory, the \"superhuman coder by 2027\" prediction started to look conservative. Meanwhile, regulatory frameworks proliferated globally: China mandated AI content labels, Italy passed criminal penalties for malicious deepfakes, and the UK outlined its pro-innovation principles."
+  },
+  {
+    "kind": "bullet",
+    "txt": "Claude Sonnet 4.5 released (Sep 29) - 77.2% on SWE-bench Verified (82% with parallel compute); capable of 30+ hours sustained autonomous focus"
+  },
+  {
+    "kind": "bullet",
+    "txt": "China AI labeling rules took effect (Sep 1) - mandatory labels for AI-generated content"
+  },
+  {
+    "kind": "h",
+    "txt": "October 2025 - Efficiency and Safety Focus"
+  },
+  {
+    "kind": "p",
+    "txt": "Small models punched above their weight. Claude Haiku 4.5 matched Sonnet 4's coding performance at a fraction of the cost, proving that efficiency gains could outpace raw scale. But the industry also grappled with a paradox: models grew more capable yet more vulnerable. Research documented 100% jailbreak success rates against reasoning models, revealing that the very \"thinking\" capabilities making them powerful also created new attack surfaces. Copyright lawsuits exceeded 57, a DRAM crisis doubled prices since February, and Tesla's Optimus Gen 3 unveiled 22 degrees of freedom in its hands, bringing humanoid dexterity closer to human."
+  },
+  {
+    "kind": "bullet",
+    "txt": "Claude Haiku 4.5 released (Oct 15) - efficient model matching Sonnet 4 performance on coding tasks"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Tesla Optimus Gen 3 unveiled - 22 degrees of freedom in hands; performed martial arts, cooking, cleaning autonomously"
+  },
+  {
+    "kind": "h",
+    "txt": "November 2025 - Gemini 3 and Opus 4.5"
+  },
+  {
+    "kind": "image",
+    "txt": "november-80percent",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "The model triumvirate crystallized in November. Gemini 3 Pro became the first model to break 1500 Elo on LMArena and achieve IMO gold-medal performance on math benchmarks. Days later, Claude Opus 4.5 crossed 80% on SWE-bench (a threshold that would have seemed years away in January) while scoring higher on Anthropic's internal engineering test than any human candidate. With GPT-5 holding the logic crown, Opus 4.5 dominating coding, and Gemini 3 leading multimodal, the frontier had three clear peaks."
+  },
+  {
+    "kind": "bullet",
+    "txt": "Google Gemini 3 Pro launched (Nov 18) - 1501 Elo on LMArena (first to break 1500); 91.9% on GPQA Diamond; 37.5% on Humanity's Last Exam; IMO gold medal performance"
+  },
+  {
+    "kind": "bullet",
+    "txt": "Claude Opus 4.5 released (Nov 24) - 80.9% on SWE-bench Verified; 30+ hours autonomous operation; scored higher on Anthropic engineering test than any human candidate"
+  },
+  {
+    "kind": "h",
+    "txt": "December 2025 - Year-End Surge"
+  },
+  {
+    "kind": "image",
+    "txt": "december-surge",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "p",
+    "txt": "The year closed at full throttle. GPT-5.2 arrived with 24-hour autonomous coding capability and scores that would have seemed implausible twelve months earlier: 40% on FrontierMath, 53% on ARC-AGI-2. NVIDIA's $20B Groq deal (one of the largest AI acquisitions ever) signaled that inference speed had become as strategic as training scale, while xAI's Pentagon partnership put Grok models into defense infrastructure. The frontier labs ended the year more valuable, more capable, and more embedded in critical systems than anyone predicted in January."
+  },
+  {
+    "kind": "bullet",
+    "txt": "OpenAI GPT-5.2 released (Dec 11) - 93.2% on GPQA Diamond; 40.3% on FrontierMath; 52.9% on ARC-AGI-2; ~390× cost reduction vs o3-preview on ARC-AGI-1; 24+ hour autonomous coding capability"
+  },
+  {
+    "kind": "bullet",
+    "txt": "GPT-5.2-Codex released (Dec 18) - most advanced AI coding assistant; researchers using Codex tooling helped surface React Server Components vulnerabilities"
+  },
+  {
+    "kind": "section",
+    "txt": "The Silicon Engine: AI Chips in 2025"
+  },
+  {
+    "kind": "image",
+    "txt": "silicon-engine",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "section",
+    "txt": "AI-2027: A Reality Check"
+  },
+  {
+    "kind": "image",
+    "txt": "ai2027",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "section",
+    "txt": "Looking Ahead to 2026"
+  },
+  {
+    "kind": "image",
+    "txt": "looking-ahead",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "section",
+    "txt": "Conclusion"
+  },
+  {
+    "kind": "p",
+    "txt": "Three forces are now compounding: reasoning models that can think for extended periods, embodied systems that can act in physical space, and scientific AI accelerating discovery across domains. Each amplifies the others. Better reasoning enables more capable robots; AI-accelerated science produces better chips for inference; faster inference makes reasoning models practical for deployment."
+  },
+  {
+    "kind": "p",
+    "txt": "For enterprise AI strategy, the window for \"wait and see\" has closed. Organizations that treated 2025 as an observation year will find themselves competing against those that built autonomous workflows, deployed AI-native security, and architected for agent-to-agent collaboration. The AATF exists to help TrendAI teams do exactly that: co-building prototypes, extracting reusable patterns, and accelerating the path from capability to value."
+  },
+  {
+    "kind": "line",
+    "txt": "2026 will be faster."
+  },
+  {
+    "kind": "image",
+    "txt": "happy-new-year",
+    "width": 1376,
+    "height": 768
+  },
+  {
+    "kind": "footer",
+    "txt": "Last updated: December 2025"
+  }
+]
