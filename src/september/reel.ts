@@ -9,6 +9,7 @@ import {type Shot,type Art,rooms} from './art.ts'
 import {Feature,cels} from './feature.ts'
 import {start,at,cuts,current,overlap,still,end} from './timing.ts'
 import {headline} from './captions.ts'
+import {londonView,prepareThames,releaseThames} from './flyover.ts'
 import {fly,station} from './flight.ts'
 import {bridge,bridgePoint} from './bridge.ts'
 import {accord,firstMark} from './accord.ts'
@@ -36,17 +37,19 @@ export class September{
   constructor(private canvas:HTMLCanvasElement,private previous:August,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     const p=previous.character
-    const water=[a.river,a.vires],flight=[a.river,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
+    const water=[a.river,a.wharf,a.belfry],flight=[...water,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
     const actor=[a.witness,a.portrait,a.coat,a.paw]
-    const entries=[[a.thames,a.lookout],flight,clouds,[a.board,a.plaster],[a.folio],
+    const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
       [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
       [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,...actor],[a.vellum],[a.city],[a.city,a.ward,a.lookout]]
-    scene(start,entries[0])
-    scene(start+2.66,[...entries[0],...water])
-    scene(start+3.76,water)
-    scene(start+5.75,[...water,...flight])
-    scene(start+6.58,flight)
+    // Replace August's window view while the patient's last line is still
+    // visible. One camera draws the entire flight, including direct seeks.
+    previous.beyond=(c,w,h,t,low)=>londonView(c,w,h,t-93,a,low)
+    const ready=streaming?()=>prepareThames(a):undefined
+    scene(start-3.26,[a.clinic,...entries[0]],ready)
+    scene(start,entries[0],ready)
+    scene(start+5.75,flight,ready)
     scene(start+11.71,[...flight,...clouds])
     scene(start+14.1,clouds)
     entries.forEach((images,i)=>{
@@ -65,7 +68,7 @@ export class September{
     })
     this.warm=ahead([...entries.map((pictures,i):[number,number,...HTMLImageElement[]]=>[
       cuts[i]-overlap[i],(cuts[i+1]??end)+(overlap[i+1]??0),...pictures]),
-      [2.66,6.6,...water],[11.71,14.2,...clouds]])
+      [-3.26,6.6,...water,a.balustrade],[11.71,14.2,...clouds]])
   }
   private feature(){
     if(!this.proof){
@@ -81,6 +84,8 @@ export class September{
     this.previous.prepareNext(time)
     const t=time-start
     this.warm(t)
+    if(t>14||t< -21)releaseThames()
+    if(!streaming&&t>=-6&&t<0)prepareThames(this.a)
     if(!streaming&&t>at.navier-8&&t<at.audio&&!this.proof)this.feature()
     this.proof?.prepareNext(t-at.navier)
   }

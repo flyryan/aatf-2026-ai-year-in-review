@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.3699835,
+  "totalUSD": 2.445501,
   "masters": [
     {
       "name": "september-flight",
@@ -80,6 +80,16 @@
       "alpha": true,
       "sha256": "e7a88bb3090b53a41e66706a195679544387bec3fc675e67ff9d5c50fba9c98a",
       "costUSD": 0.066012
+    },
+    {
+      "name": "september-vires",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "805a5752d0314e0379bb40b438d6e193c95d9c91f9c4e18a3c071ff6c4fae215",
+      "costUSD": 0.0705225
     },
     {
       "name": "september-allegro",
@@ -242,14 +252,14 @@
       "costUSD": 0.0726075
     },
     {
-      "name": "september-vires",
+      "name": "september-balustrade",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
-      "width": 2720,
-      "height": 1530,
+      "width": 2336,
+      "height": 1752,
       "alpha": true,
-      "sha256": "805a5752d0314e0379bb40b438d6e193c95d9c91f9c4e18a3c071ff6c4fae215",
-      "costUSD": 0.0705225
+      "sha256": "2a1def7880da61cd4348925d33ba3c14b890e9162fda43b84099db434df3d6c5",
+      "costUSD": 0.0755175
     },
     {
       "name": "september-belfry",

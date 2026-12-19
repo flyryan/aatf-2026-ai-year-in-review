@@ -1,68 +1,14 @@
 import {type C,type Point,paint,tint,spot,oval,ease,mix,pulse,windowed,type as label} from '../overture/paint.ts'
 import {Glider,drawGlider,origin} from '../january/glider.ts'
 import {dolly,shot} from '../march/camera.ts'
-import {london,vista} from '../august/vision.ts'
-import {cubic,filament} from '../july/frame.ts'
+import {londonView} from './flyover.ts'
+import {filament} from '../july/frame.ts'
 import {type Art,type Shot} from './art.ts'
 import {travel} from './camera.ts'
-import {river,wake} from './river.ts'
+
 import {amber,rand,star,scope,at,alpha,layer,portrait,plate,lens,edge,source,rem,type Frame} from './stage.ts'
 
-const route=(p:number):Point=>p<.56?
-  cubic([824,441],[782,322],[491,387],[561,334],p/.56):
-  cubic([561,334],[591,314],[644,318],[643,297],(p-.56)/.44)
-function survey(c:C,w:number,h:number,t:number,a:Art,low:boolean){
-  // Pitch down along the curve until the water fills the view. Track
-  // the same bend as the eye comes level with the arch on the next bank.
-  const first=london(w,h,93+t),aerial=portrait(w,h)
-  const height=travel(t,[[0,1],[1.24,.908],[2.1,.68],[2.62,.427],[3.2,.195],[3.63,.134]])
-  const width=height*mix(first.width,Math.min(first.width,643,360*w/h),ease(1.98,3.007,t))
-  const aim=travel(t,[[0,0],[1.28,.073],[2.27,.478],[3.08,1]])
-  const x=mix(first.left+first.width*.5,556,aim)+10*ease(3.1,3.59,t)
-  const y=mix(first.top+first.width*.5*h/w,354,aim)-16*ease(3.076,3.59,t)
-  const f=shot(w,h,x,y,width,.5,.5)
-  if(t<3.021)vista(c,w,h,93+t,a.thames,a.lookout,low,f,(aerial?.805:.38)*ease(.03,1.63,t))
-  if(t>2.34){
-    c.save();lens(c,f)
-    const inside=ease(422,399,f.top+width*h/w)
-    c.globalAlpha*=inside*ease(2.34,3.021,t)*(1-ease(3.021,3.32,t))
-    layer(c,a.thames,0,0,1000,0,0)
-    c.restore()
-  }
-  c.save();lens(c,f)
-  // Draw the route in the photo's coordinates, then push in along its
-  // last tangent. The rings get smaller as they approach the bascule.
-  const end=ease(.22,2.44,t)
-  const from=.99*ease(2.34,3.55,t)
-  alpha(c,1-ease(2.61,3.26,t),()=>{
-    filament(c,route,from,end,'#ffbe53',1.71)
-    filament(c,route,from,end,'#fff7c9',.56)
-    for(const p of [.23,.44,.61,.77,.89,.984]){
-      const [x,y]=route(p)
-      alpha(c,ease(p-.052,p+.007,end)*(1-ease(p-.11,p,from)),()=>{
-        const r=mix(10.6,2.43,p)
-        oval(c,x,y,r*1.65,r,'#ffb34210',Math.sin(p*10)*.18,.85,'#ffedac')
-        oval(c,x,y,r*.25,r*.25,'#fff9de')
-      })
-    }
-    star(c,...route(end),mix(4.15,2.41,end),t)
-  })
-  c.restore()
-}
-
-// One flight path carries the plane past the camera and through the arch.
-let dart:Glider|undefined
-function pilot(c:C,t:number){
-  dart??=new Glider(0,[[2.15,970,861,331],[2.63,737,476,429],
-    [3.15,539,361,538],[3.54,543,353,595],[3.94,606,335,646],[4.46,708,287,696],
-    [5.18,797,262,869],[5.99,658,304,1283],[6.77,506,241,1681],[7.57,445,91,2108],[8.36,503,-55,2610]],88)
-  const p=dart.pose(t)
-  if(!p)return
-  const track=(u:number):Point=>{const {x,y}=origin(dart!.pose(u)??p);return [x,y]}
-  alpha(c,p.alpha*.75,()=>filament(c,track,Math.max(2.15,t-.36),t,'#fff2bb',1.33,21))
-  drawGlider(c,p)
-}
-
+const wake=(t:number)=>178*ease(7.51,8.98,t)
 const rearFluke=new Path2D('M0 178L104 224L124 236L143 320L0 320Z')
 const frontFin=new Path2D('M305 168Q308 148 335 148Q356 151 343 173Q326 195 325 204Q323 212 313 217L304 227Q298 234 282 244L272 254L220 288L208 275L247 235L260 221Q273 199 277 195Z')
 const finBay=new Path2D('M251 224L332 223L277 286L194 293Z')
@@ -195,7 +141,6 @@ export const station=(w:number,h:number,t:number)=>at(air(w,h,t),671,256)
 function flight(c:C,w:number,h:number,t:number,a:Art){
   const f=air(w,h,t),climb=ease(7.76,10.95,t)
   c.save();lens(c,f)
-  if(climb<1)river(c,f,t,a)
   if(climb>0){
     c.save()
     c.globalAlpha*=climb
@@ -225,11 +170,6 @@ function flight(c:C,w:number,h:number,t:number,a:Art){
 }
 
 export const fly:Shot=(c,w,h,t,a,low)=>{
-  if(t>=3.021)flight(c,w,h,t,a)
-  if(t<3.32)survey(c,w,h,t,a,low)
-  if(t>=2.15&&t<8.36){
-    c.save();lens(c,air(w,h,t))
-    pilot(c,t)
-    c.restore()
-  }
+  if(t<10.95)londonView(c,w,h,t,a,low)
+  if(t>=6)flight(c,w,h,t,a)
 }

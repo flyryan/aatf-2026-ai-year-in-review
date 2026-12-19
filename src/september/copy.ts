@@ -8,7 +8,7 @@ export type Title={id:string,stamp:string,lines:string[],quiet?:boolean,action:s
 export const titles:Title[]=[
   {id:'atlas',stamp:'World Labs  ·  September 1',lines:[
     'Atlas turned one photo','into a video that','followed a camera','path you drew.'],
-    action:'A path curves under Tower Bridge. The camera follows it over the Thames.'},
+    action:'Skunky watches a red paper plane bank over the Thames. The camera follows it under Tower Bridge.'},
   {id:'worlds',stamp:'Runway  ·  September 3',lines:[
     'Genie stopped after','*60 seconds.','+Runway’s Worlds 2 kept','generating video and sound','as you explored.'],
     action:'The clock passes a minute. A whale carries a village into the clouds.'},

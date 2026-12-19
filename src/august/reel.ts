@@ -21,7 +21,7 @@ import {watermark} from './wordmark.ts'
 import {race,visor,record} from './race.ts'
 import {chip,die,pinOut} from './chronograph.ts'
 import {network,signal} from './inquiry.ts'
-import {sight,lamp} from './vision.ts'
+import {sight,lamp,type WindowView} from './vision.ts'
 
 const stills=[4.52,10.6,18.61,24.3,29.12,36.1,43.3,49.87,55.56,64.42,69.85,76.16,83.6,89.5,92.94]
 // The two puzzle results share one continuous shot.
@@ -30,6 +30,7 @@ const ranges=[0,1.03,.95,.85,.84,1.18,.93,.91,.89,.97,.92,.97,1.1]
 const shots:Shot[]=[astra,orbit,almanac,meridian,editor,phone,work,watermark,boards,race,chip,network,sight]
 
 export class August{
+  beyond?:WindowView
   private c:C
   private second?:C
   private fromJuly=false
@@ -61,7 +62,7 @@ export class August{
   prepare(){this.previous.prepare()}
   prepareNext(t:number){this.previous.prepareNext(t);this.warm(t-august.start)}
   get character(){return this.previous.character}
-  get london(){return {thames:this.a.thames,lookout:this.a.lookout}}
+  get london(){return {thames:this.a.thames,lookout:this.a.lookout,clinic:this.a.clinic}}
   get playset(){return this.previous.playset}
   private layer(w:number,h:number){
     if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
@@ -84,7 +85,8 @@ export class August{
       astra(layer,w,h,t,a,false)
       alpha(c,ease(.11,1.56,t),()=>c.drawImage(layer.canvas,0,0))
       mist(c,w,h,t)
-    }else shots[next<0?shots.length-1:next-1](c,w,h,t,a,low)
+    }else if(next<0)sight(c,w,h,t,a,low,this.beyond)
+    else shots[next-1](c,w,h,t,a,low)
     // Hold the passenger and the sill together as the storm fills the
     // window. The same circular reveal takes both into the station.
     if(!low&&t>cues.zoom+.15&&t<cues.tray)fromGrid(c,this.layer(w,h),w,h,t,a)

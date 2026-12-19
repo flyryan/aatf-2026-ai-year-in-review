@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,PerspectiveCamera} from 'three'
-import {dart,chase,wing,deckHalfWidth,clearSpan,cameraAt} from '../src/september/crossing.ts'
+import {balcony,dart,chase,wing,deckHalfWidth,clearSpan,cameraAt} from '../src/september/crossing.ts'
 
 test('the same paper dart and camera pass under the central span in that order',()=>{
   let fore=false,behind=false
@@ -36,6 +36,29 @@ test('framing changes with the viewport without swapping the flight path',()=>{
       const {x,y,z}=dart(t).position.project(cam)
       assert.ok(Math.max(Math.abs(x),Math.abs(y),Math.abs(z))<1)
       assert.ok(cam.position.equals(chase(t).position))
+    }
+  }
+})
+
+test('both paws stay on the handrail as the camera passes above the airship',()=>{
+  for(const [w,h] of [[390,844],[820,1180],[768,768],[1280,720],[2560,960]]){
+    let last=0
+    for(let i=-180;i<=72;i++){
+      const {x,y,k,roll}=balcony(w,h,i/60)
+      const top=(u,v)=>[x+k*(u*Math.cos(roll)-v*Math.sin(roll)),y+k*(u*Math.sin(roll)+v*Math.cos(roll))]
+      const [left,rail]=top(0,329),[right,end]=top(600,329)
+      for(const u of [292,357]){
+        const [px,py]=top(u,329)
+        assert.ok(Math.abs(py-rail-(px-left)*(end-rail)/(right-left))<1e-7)
+      }
+      assert.ok(k>=last)
+      const onCamera=top(325,144)[0]<w&&top(435,23)[1]<h
+      if(last&&(onCamera||Math.min(rail,end)<h))assert.ok(k<last*1.035)
+      last=k
+      if(i===72){
+        assert.ok(Math.min(rail,end)>h)
+        assert.ok(top(325,139)[0]>w||top(325,24)[1]>h)
+      }
     }
   }
 })

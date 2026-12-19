@@ -136,7 +136,7 @@ export function origin(p:Pose){
   const [x,y]=lens(p.position)
   return {x,y,len:p.span*focal/-p.position.z}
 }
-export function drawGlider(c:C,pose:Pose){
+export function drawGlider(c:C,pose:Pose,lightLevel=1){
   const {orientation,span,position,red,alpha}=pose
   const {x,y,len}=origin(pose)
   if(len<.61||alpha<=0)return
@@ -166,7 +166,7 @@ export function drawGlider(c:C,pose:Pose){
     const underside=norm.dot(position)>0
     const sun=norm.dot(light)*(underside?-1:1)
     const brightness=sat(.228+lit*.452+.303*sun-(underside?.13:0)+Math.min(1,y/550)*.135)
-    const tone=brightness*7.78
+    const tone=brightness*7.78*lightLevel
     const shade=material[Math.round(tone)]
     const facet=new Path2D()
     facet.moveTo(...a);facet.lineTo(...b);facet.lineTo(...d);facet.closePath()

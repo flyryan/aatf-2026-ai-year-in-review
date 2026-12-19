@@ -31,9 +31,9 @@ export function chase(t:number){
 // pixels. The path, paper folds, wake and reflection use the same vertices.
 export function course(t:number){
   const p=chase(t).position
-  p.x+=travel(t,[[-2.57,7.8],[-2.09,3.66],[-1.53,.23],[-.72,-1.18],[.58,-1.914],
+  p.x+=travel(t,[[-2.57,7.8],[-2.14,3.66],[-1.56,-.52],[-.8,-1.73],[.58,-1.98],
     [1.28,-1.58],[2.26,-.51],[3.56,.95],[4.11,1.02],[5.31,-.41],[6.51,-1.54],[7.55,.78],[8.55,8]])
-  p.y+=travel(t,[[-2.57,3.33],[-1.91,.95],[-1.47,-.51],[-.61,-1.36],[.24,-1.29],
+  p.y+=travel(t,[[-2.57,3.33],[-1.96,1.98],[-1.54,1.54],[-1.06,.57],[-.45,-.98],[.24,-1.29],
     [1.27,-.38],[2.21,.43],[2.86,.69],[3.96,.19],[4.82,-.58],[5.93,-1.32],
     [6.56,-.82],[7.19,.52],[7.66,3.56],[8.46,19.5],[9.51,41.8]])
   p.z-=travel(t,[[-2.41,3.28],[-1.89,4.3],[-1.41,5.84],[.12,7.84],[2.25,9.38],
@@ -71,4 +71,17 @@ export function cameraAt(cam:PerspectiveCamera,w:number,h:number,t:number){
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
   cam.updateMatrixWorld()
   return {focus,center,water}
+}
+
+// The near plane of the airship. Move past the passenger, then clear
+// the brass rail. All dimensions are relative to the original cel.
+export function balcony(w:number,h:number,t:number){
+  const small=w/h<1.12
+  const advance=ease(-3.34,-.86,t)*.067+.72*(Math.max(0,Math.min(1,(t+1.19)/2.41)))**2
+  const pull=1/(1-advance)
+  const base=Math.min(w*.00192,h*(small?.00121:.001449))
+  const aimX=w*(small?.37:.52),aimY=h*.295
+  const roll=-.047*ease(-1.62,.68,t)
+  return {x:aimX+(w-584*base-aimX)*pull,y:aimY+(h-437*base-aimY)*pull,
+    roll,k:base*pull}
 }

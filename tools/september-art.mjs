@@ -8,7 +8,7 @@ const comps=['allegro','andante','vivace']
 const {sets,cels}=JSON.parse(await readFile('art/september/layers.json','utf8'))
 const prior=JSON.parse(await readFile('art/september/usage.json','utf8'))
 const requested=process.argv.slice(2)
-const masters=prior.masters.filter(m=>['flight','reservoir','dome','witness','emissary','stack','look-in','portrait'].includes(m.name.substring(10)))
+const masters=prior.masters.filter(m=>['flight','reservoir','dome','witness','emissary','stack','look-in','portrait','vires'].includes(m.name.substring(10)))
 for(const path of ['art/september','public/september'])await mkdir(path,{recursive:true})
 for(const slug of [...comps,...sets,...cels]){
   const id='september-'+slug,source='working/masters/'+id
