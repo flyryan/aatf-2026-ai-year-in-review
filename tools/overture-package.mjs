@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
 
-const cuts=['overture','january','february','march','april','may','june','july','august']
+const cuts=['overture','january','february','march','april','may','june','july','august','september']
 const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
 const trial=process.argv.includes('--window-study')
 const navier=process.argv.includes('--navier')
@@ -22,9 +22,13 @@ const inline=name=>{
 }
 const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).map(n=>dir+'/'+n)
 // Only the latest master includes the entire score through this chapter.
-const names=navier?[...media('overture').filter(path=>path!=='overture/score.m4a'),...media('september')]:cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>
-  media(dir).filter(file=>dir===latest||!file.endsWith('.m4a')))
-if(!names.includes((navier?'september':latest)+'/score.m4a'))throw Error('Missing score for '+chapter)
+const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
+const full=latest==='september'
+const audio=(navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
+const names=navier?
+  [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
+  cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
+if(!names.includes(audio))throw Error('Missing score for '+chapter)
 names.push('brand/aatf.webp')
 const files=Object.fromEntries(names.map(n=>[n,inline(n)]))
 const html=read(entry)

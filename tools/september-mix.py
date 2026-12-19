@@ -4,6 +4,7 @@
 # ///
 """Join the September orchestral movements, location sounds and feature."""
 import argparse
+import json
 import runpy
 import subprocess
 from pathlib import Path
@@ -204,6 +205,20 @@ def record(music):
     return audio
 
 
+def meters(x):
+    # Ballistic VU needles, both driven by the stereo sound hitting the
+    # tape. The browser can reconstruct the same reading on a random seek.
+    i=round((2+point["audio"])*sr)
+    readings=[]
+    v=np.zeros(2)
+    for chunk in np.split(x[i:i+8*sr],8*30):
+        power=20*np.log10(np.maximum(.001,np.mean(chunk**2,axis=0)**.5))
+        goal=np.clip((power+36)/24,0,1)
+        v+=(goal-v)*np.where(goal>v,.52,.215)
+        readings.append(np.round(v*100).astype(int).tolist())
+    (band.score/"meter.json").write_text(json.dumps(readings)+"\n")
+
+
 def assemble(x):
     previous=decode(s.ROOT/"working/august/score.wav")
     assert len(previous)==start*sr
@@ -248,4 +263,6 @@ if __name__ == "__main__":
         music=band.perform()
         np.save(cache,music)
     assert len(music)==(duration+2)*sr
-    assemble(record(music))
+    audio=record(music)
+    meters(audio)
+    assemble(audio)

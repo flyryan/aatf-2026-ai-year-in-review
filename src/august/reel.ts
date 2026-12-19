@@ -60,6 +60,8 @@ export class August{
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare()}
   prepareNext(t:number){this.previous.prepareNext(t);this.warm(t-august.start)}
+  get character(){return this.previous.character}
+  get london(){return {thames:this.a.thames,lookout:this.a.lookout}}
   get playset(){return this.previous.playset}
   private layer(w:number,h:number){
     if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)

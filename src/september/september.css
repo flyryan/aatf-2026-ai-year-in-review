@@ -1,0 +1,23 @@
+@import "../august/august.css";
+
+/* Leave a full-size tap target per month. */
+@media(max-width:710px),(max-width:1180px) and (min-aspect-ratio:28/25){
+  #chapters .suffix{display:none}
+  #chapters button{font:650 .92rem/1.22 Jet,monospace;padding-inline:10px}
+}
+@media(max-width:479px){
+  #chapters{
+    display:grid;
+    width:max-content;
+    grid-template-columns:repeat(5,minmax(44px,min(18vw,66px)));
+    --indent:calc(var(--pad) - 10px);
+    margin-left:calc(var(--indent) - var(--pad));
+    gap:0;
+    justify-content:start;
+  }
+  #chapters button,#chapters button:last-child{font-size:.94rem;justify-items:start}
+  @media(max-aspect-ratio:28/25){
+    #start{bottom:max(calc(env(safe-area-inset-bottom) + 98px),calc(2.5% + 93px))}
+    .credit{bottom:max(calc(env(safe-area-inset-bottom) + 110px),calc(2.5% + 105px))}
+  }
+}

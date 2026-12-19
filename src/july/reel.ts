@@ -63,6 +63,7 @@ export class July{
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare()}
   prepareNext(t:number){this.previous.prepareNext(t);this.warm(t-july.start)}
+  get character(){return this.a.character}
   get playset(){return this.previous.playset}
   get windowSeat(){return this.a.passenger}
   // Continue the same camera, train and flight past the last July caption.

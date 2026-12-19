@@ -22,7 +22,24 @@ assert abs(len(bars) * 4 * beat - 92) < beat / 2
 # Give the 183 count two beats of its own. Echo July's first interval
 # while the strings hold the top D into the G major phrase.
 puzzle = orch.PuzzleBar(beat, 136, 140, 146, (74, 76), 1)
-play = partial(orch.voice, beat=beat, clock=puzzle)
+# For longer cuts the mixer supplies the next movement's lead-in.
+# Keep the standalone August ending available for the August screener.
+segue = globals().get("lead_in")
+if segue:
+    chords, lead = orch.read_sheet(segue, cues["tempo"], 2)
+    bars[-2:] = chords
+    tune = [note for note in tune if note[0] < 204] + [[t + 204, k, d] for t, k, d in lead]
+
+
+def time_of(t):
+    if not segue or t < 200:
+        return puzzle(t)
+    # Share the fraction of a beat between the last twelve attacks.
+    # Accelerate from 138 toward 144, reaching the river at 93 exactly.
+    return puzzle(200) + (t - 200) * (93 - puzzle(200)) / 12
+
+
+play = partial(orch.voice, beat=beat, clock=time_of)
 positions = [
     -2,
     0,
@@ -156,7 +173,7 @@ def melody():
         # breath between answers, with no synthetic doubling of attacks.
         if (35 <= j < 44 or j >= 49) and d >= 1.45:
             pl.play_note(
-                "trumpet", puzzle(t), n if n < 75 else n - 12, db - 10.33, d * beat * 0.94, room=0.78
+                "trumpet", time_of(t), n if n < 75 else n - 12, db - 10.33, d * beat * 0.94, room=0.78
             )
 
 
@@ -166,7 +183,7 @@ def motion():
     for j, chord in enumerate(["Dadd9", *bars], start=-1):
         start = j * 4
         _, low, mid, a, b, c, d = orch.names[chord]
-        if j == 52:
+        if j == 52 and not segue:
             break
         for k, n in enumerate((a, mid, b, c, mid, b, a, mid)):
             t = (start + 0.5 * k) * (july.beat / beat if j < 0 else 1)
@@ -258,7 +275,7 @@ def strings():
             play("violins-soft", t + 0.096, top + 12, g - 6.37, width, tail=0.44, room=0.8, shape=2.98)
         if 12 <= j < 22 or 35 <= j <= 43 or j >= 49:
             play("horn", t + 0.14, fifth, g - 5.32, width, tail=0.47, room=0.82, shape=3.35, pan=0.31)
-        if j == 52:
+        if j == 52 and not segue:
             for i, n in enumerate((38, 50, 57, 62, 66, 69, 74, 76, 81, 86)):
                 play("harp" if n > 48 else "piano", t + i * 0.064, n, -29.43 - i * 0.56, 2.92, room=0.77)
 
@@ -268,11 +285,11 @@ def pulse():
     # other beats follow July's 132 bpm, then carry on at August's 138.
     for j, chord in enumerate(["Dadd9", *bars], start=-1):
         start = j * 4
-        when_played = (lambda t: t * july.beat) if j < 0 else puzzle
+        when_played = (lambda t: t * july.beat) if j < 0 else time_of
         bass, low, fifth, *_ = orch.names[chord]
         p = pressure(start)
         db = -29.33 + 6.42 * p
-        if j in (4, 8, 12, 18, 34, 37, 40, 49, 52):
+        if j in (4, 8, 12, 18, 34, 37, 40, 49) or (j == 52 and not segue):
             pl.play(
                 orch.recordings / "Percussion" / "cymbal-crash1_mp_rr1.wav",
                 when_played(start),
@@ -287,7 +304,7 @@ def pulse():
         for k, g in [(0, db), (2, db - 2.85), (3.5, db - 6.66)]:
             if j < 0 and k == 0:
                 continue
-            if k and (j == 52 or (k == 3.5 and (grave(j) or j % 2 == 0))):
+            if k and ((j == 52 and not segue) or (k == 3.5 and (grave(j) or j % 2 == 0))):
                 continue
             when = when_played(start + k)
             v = 4 if grave(j) else 6
@@ -303,7 +320,7 @@ def pulse():
             )
             if not k or not grave(j):
                 pl.kettles(when, fifth if k else bass, g - 4.67, k != 0)
-        if not grave(j) and j != 52:
+        if not grave(j) and (j != 52 or segue):
             for k in (0, 3, 6):
                 pl.drum(
                     "BDrumNewhit_v3_rr" + str(1 + (j + k) % 2) + "_Sum",
@@ -325,7 +342,7 @@ def music():
     # same two-second handle used by the mixer and picture editor.
     mix = s.a.perform(
         -3,
-        93,
+        95 if segue else 93,
         [(823, melody), (827, motion), (829, strings), (831, pulse), (833, puzzle.play)],
         [t + puzzle.extra if t > 60 else t for t in positions],
         np.interp(arc, [0, 1], [0.79, 1.19]),
@@ -346,7 +363,7 @@ def music():
     )
     mix[: len(t)] *= (s.amp(level) * np.clip((t + 2) / 0.03, 0, 1))[:, None]
     level, _, peak = o.meter(
-        ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"], mix.astype("<f4").tobytes()
+        ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"], mix[:95 * sr].astype("<f4").tobytes()
     )
     print("Orchestra", level, "LUFS", peak, "dBTP")
     return mix * s.amp(-18.63 - level)

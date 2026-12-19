@@ -3,6 +3,7 @@ Run from the project root after npm run opening and tools/overture-score.py.
 For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
+Use --september for 873 seconds, --chapter for the last 200, or --handoff for the London flight.
 Use --august for the first 673 seconds or --august --chapter for the last 93.
 Use --july for 580 seconds or --july --chapter for the new 82 seconds.
 Use --june for the first 498 seconds or --june --chapter for 124 seconds.
@@ -25,9 +26,12 @@ from pathlib import Path
 from subprocess import Popen,PIPE
 from time import monotonic
 import argparse
+import json
 from playwright.sync_api import sync_playwright
 
 args=argparse.ArgumentParser()
+args.add_argument("--september",action="store_true")
+args.add_argument("--handoff",action="store_true")
 args.add_argument("--portrait",action="store_true")
 args.add_argument("--window-study",action="store_true",help="Record only the separate window-light preview")
 args.add_argument("--navier",action="store_true",help="Record September's Navier–Stokes feature")
@@ -66,6 +70,10 @@ if opts.rally and (not opts.april or opts.chapter):
     args.error("Use --april --rally for the flight through the publication date.")
 if opts.ace and (not opts.april or opts.chapter or opts.rally or opts.glasswing):
     args.error("Use --april --ace for the table tennis scene alone.")
+if opts.handoff and (not opts.september or opts.chapter):
+    args.error('Use --september --handoff for the London flight.')
+if opts.september and any((opts.august,opts.july,opts.june,opts.may,opts.april,opts.march,opts.february,opts.january,opts.flight)):
+    args.error("Choose one cut at a time.")
 if opts.august and any((opts.july,opts.june,opts.may,opts.april,opts.march,opts.february,opts.january,opts.flight)):
     args.error('Choose one cut at a time.')
 if opts.july and (opts.june or opts.may or opts.april or opts.march or opts.february or opts.january or opts.flight):
@@ -90,11 +98,11 @@ if (opts.march and opts.february) or ((opts.march or opts.february) and (opts.ja
     args.error('Choose one cut at a time.')
 if opts.puzzle and (not opts.february or opts.chapter):
     args.error('Use --february --puzzle for the music box sequence.')
-january=not (opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february) and (opts.january or opts.chapter or opts.flight)
-edition="August" if opts.august else "July" if opts.july else "June" if opts.june else "May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
+january=not (opts.september or opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february) and (opts.january or opts.chapter or opts.flight)
+edition="September" if opts.september else "August" if opts.august else "July" if opts.july else "June" if opts.june else "May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
 base="AATF-2026-"+edition
-offset=(580 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
-duration=(673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
+offset=(673 if opts.september else 580 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
+duration=(873 if opts.september else 673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
 fps=30
@@ -149,8 +157,16 @@ elif opts.flight:
     offset,duration,fps=60,17,60
     w,h=(720,1280) if opts.portrait else (1280,720)
     extra=["-t",str(duration),"-af","afade=t=in:d=0.02,afade=t=out:st=16.74:d=0.26"]
-elif opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february:
+elif opts.handoff:
+    stem=base+"-Handoff"+("-Portrait" if opts.portrait else "")
+    offset,duration=664,47
+    extra=["-t","47","-af","afade=t=in:d=0.08,afade=t=out:st=46.45:d=0.55"]
+elif opts.september or opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february:
     points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,383,393,398.96,404,414,425,434,443,453,458.56,464,478,487,489.60,490.59,491.58,492.75,493.72,496,498,505,512,518,526,534,541,548,554,562,569,576.90,580,586,592,600,606,612,618,626,632,638,645,651,657,665,669.9,672) if offset<t<offset+duration]
+    if opts.september:
+        sheet=json.loads(Path("art/september/cues.json").read_text())
+        points.extend(round(sheet['start']+s['bar']*sheet['beats']*60/sheet['bpm']-offset,5)
+                      for s in sheet['shots'] if s['bar'] or not offset)
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]
@@ -184,7 +200,7 @@ with sync_playwright() as pw:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(Path(base+".html").resolve().as_uri()+"?capture")
-    page.wait_for_function('typeof window.capture==="function"',timeout=12000)
+    page.wait_for_function('typeof window.capture==="function"',timeout=30000)
     page.evaluate("document.fonts.ready")
     if opts.august and opts.chapter:
         # This reel is also spliced to July. Pick up its continuous train shot.
@@ -193,7 +209,7 @@ with sync_playwright() as pw:
     workers=["-threads",str(opts.threads)] if opts.threads else []
     filters=["-filter_threads",str(opts.threads)] if opts.threads else []
     cmd=["ffmpeg","-loglevel","error","-y",*filters,*workers,"-framerate",str(fps),"-f","image2pipe","-vcodec","mjpeg","-i","pipe:0",
-        "-ss",str(offset),"-i",str(directory/"score.wav"),*extra,"-vf","scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+        "-ss",str(offset),"-i",str(directory/("review.wav" if opts.september else "score.wav")),*extra,"-vf","scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
         "-colorspace","bt709","-color_trc","bt709","-color_primaries","bt709",
         "-vcodec","libx264",*workers,"-preset","fast","-crf","16","-g","60","-pix_fmt","yuv420p",
         "-acodec","aac","-b:a","192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]

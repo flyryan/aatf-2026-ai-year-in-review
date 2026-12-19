@@ -1,0 +1,130 @@
+import {type C,type Point,ease,mix,sheet} from '../overture/paint.ts'
+import {loadCels,scene,streaming} from '../overture/stream.ts'
+import {ahead} from '../overture/plates.ts'
+import {falloff} from '../february/desk.ts'
+import {reveal} from '../july/frame.ts'
+import {August} from '../august/reel.ts'
+import {caption as augustCaption} from '../august/captions.ts'
+import {alpha,flare,wipe} from '../august/stage.ts'
+import {type Shot,type Art,rooms} from './art.ts'
+import {Feature,cels} from './feature.ts'
+import {start,at,cuts,current,overlap,still,end} from './timing.ts'
+import {headline} from './captions.ts'
+import {fly,station} from './flight.ts'
+import {bridge,bridgePoint} from './bridge.ts'
+import {recording,hub} from './recording.ts'
+import {folio,leaf,margin} from './fermat.ts'
+
+const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording]
+
+export class September{
+  private c:C
+  private second?:C
+  private proof?:Feature
+  private warm:(t:number)=>void
+  private joining=false
+  static async load(canvas:HTMLCanvasElement){
+    const [previous,art,feature]=await Promise.all([August.load(canvas),rooms(),loadCels('september',cels)])
+    return new September(canvas,previous,{...previous.london,...previous.playset,...art,...feature})
+  }
+  get playset(){return this.previous.playset}
+  constructor(private canvas:HTMLCanvasElement,private previous:August,private a:Art){
+    this.c=canvas.getContext('2d',{alpha:false})!
+    const p=previous.character
+    const water=[a.river,a.vires],flight=[a.river,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
+    const actor=[a.witness,a.portrait,a.coat,a.paw]
+    const entries=[[a.thames,a.lookout],flight,clouds,[a.board,a.plaster],[a.folio],
+      [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
+      [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[],
+      [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,...actor],[a.vellum],[a.city],[a.city,a.ward,a.lookout]]
+    scene(start,entries[0])
+    scene(start+2.66,[...entries[0],...water])
+    scene(start+3.76,water)
+    scene(start+5.75,[...water,...flight])
+    scene(start+6.58,flight)
+    scene(start+11.71,[...flight,...clouds])
+    scene(start+14.1,clouds)
+    entries.forEach((images,i)=>{
+      if(i<3)return
+      const t=start+cuts[i]
+      if(i===5){
+        // The desk and the library can run before the four character
+        // sheets on the far side of the water have been requested.
+        const prepare=streaming?()=>{this.feature()}:undefined
+        scene(t,images,prepare,t-10)
+        scene(t+28.45,[...images,...actor],prepare)
+      }else if(overlap[i]){
+        scene(t-overlap[i]-.05,[...entries[i-1],...images])
+        scene(t+overlap[i]+.05,images)
+      }else scene(t,images)
+    })
+    this.warm=ahead([...entries.map((pictures,i):[number,number,...HTMLImageElement[]]=>[
+      cuts[i]-overlap[i],(cuts[i+1]??end)+(overlap[i+1]??0),...pictures]),
+      [2.66,6.6,...water],[11.71,14.2,...clouds]])
+  }
+  private feature(){
+    if(!this.proof){
+      this.proof=new Feature(this.canvas,this.previous.character,this.a)
+      this.proof.resize(this.canvas.width,this.canvas.height)
+      this.proof.prepare()
+    }
+    return this.proof
+  }
+  resize(w:number,h:number){this.previous.resize(w,h);this.proof?.resize(w,h)}
+  prepare(){this.previous.prepare()}
+  prepareNext(time:number){
+    this.previous.prepareNext(time)
+    const t=time-start
+    this.warm(t)
+    if(!streaming&&t>at.navier-8&&t<at.audio&&!this.proof)this.feature()
+    this.proof?.prepareNext(t-at.navier)
+  }
+  private layer(w:number,h:number){
+    if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
+    this.second.clearRect(0,0,w,h)
+    return this.second
+  }
+  private scene(w:number,h:number,t:number,low:boolean){
+    const c=this.c,a=this.a
+    const i=current(t)
+    if(low){shots[i](c,w,h,still[i],a,true);return}
+    const next=t<cuts[i]+overlap[i]?i:i+1
+    const cut=cuts[next],span=overlap[next]
+    if(!span||t<=cut-span||t>=cut+span){shots[i](c,w,h,t,a,false);return}
+    const layer=this.layer(w,h)
+    shots[next-1](c,w,h,t,a,false)
+    shots[next](layer,w,h,t,a,false)
+    const p=.5+.5*(t-cut)/span,u=ease(0,1,p)
+    function iris([x,y]:Point,[xx,yy]:Point,power=.23){
+      const X=mix(x,xx,u),Y=mix(y,yy,u)
+      reveal(c,layer,X,Y,u**1.42,.197)
+      flare(c,X,Y,.209*Math.min(w,h),'#ffecb5',power*Math.sin(Math.PI*u)**2)
+    }
+    switch(next){
+      case 3:iris(station(w,h,t),bridgePoint(w,h,t),.45);break
+      case 4:iris(bridgePoint(w,h,t),margin(w,h,t));break
+      default:wipe(c,layer,p,1,-.18)
+    }
+  }
+  frameAt(time:number,low=false){
+    const t=time-start
+    if(t<0){this.joining=t>=-1;this.previous.frameAt(time,low);return}
+    if(t>1)this.joining=false
+    const {width:w,height:h}=this.canvas,c=this.c
+    if(t>=at.navier&&t<at.audio){
+      this.feature().frameAt(t-at.navier,low)
+    }else{
+      c.save()
+      this.scene(w,h,t,low)
+      falloff(c,w,h)
+      const joining=this.joining&&!low&&t<.86
+      if(joining)alpha(c,1-ease(0,.404,t),()=>augustCaption(c,w,h,93,false))
+      headline(c,w,h,t,low,joining)
+      c.restore()
+    }
+    if(!low){
+      leaf(c,w,h,t,at.navier)
+      leaf(c,w,h,t,at.audio,true)
+    }
+  }
+}

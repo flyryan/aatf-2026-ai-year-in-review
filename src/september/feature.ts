@@ -16,8 +16,8 @@ import {reservoir,Reflections} from './reservoir.ts'
 import {lastLight} from './paper.ts'
 import {captions,stillTime} from './story.ts'
 
-const cels=['emissary','stack','witness','dome','portrait','coat','paw'] as const
-type Plates=Record<typeof cels[number],HTMLImageElement>
+export const cels=['emissary','stack','witness','dome','portrait','coat','paw'] as const
+export type Plates=Record<typeof cels[number],HTMLImageElement>
 
 // Use the packaged bytes directly. Passing a large HTMLImageElement to
 // createImageBitmap can force a synchronous WebP decode on the main thread.

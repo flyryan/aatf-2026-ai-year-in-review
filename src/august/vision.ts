@@ -100,9 +100,11 @@ function feed(c:C,t:number,low:boolean){
 }
 
 let street:C|undefined,glider:Glider|undefined
-function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,passenger:HTMLImageElement,low:boolean){
+export function london(w:number,h:number,t:number){
   const look=ease(89.87,93.5,t)
-  const f=zoom(view(w,h,631,215,792,458,.68,.539,.596),611,206,1.43-.32*look,-w*look*.04)
+  return zoom(view(w,h,631,215,792,458,.68,.539,.596),611,206,1.43-.32*look,-w*look*.04)
+}
+export function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,passenger:HTMLImageElement,low:boolean,f=london(w,h,t),move=0){
   c.save();lens(c,f)
   plate(c,f,image)
   c.save();c.globalCompositeOperation='screen'
@@ -124,7 +126,9 @@ function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,passenger:H
     drawGlider(c,pose)
   }
   c.restore()
+  c.save();c.translate(move*w,0)
   lookout(c,w,h,t,passenger,low)
+  c.restore()
 }
 
 export const sight:Shot=(c,w,h,t,a,low)=>{

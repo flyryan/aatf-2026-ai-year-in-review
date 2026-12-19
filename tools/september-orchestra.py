@@ -28,7 +28,7 @@ bars = [*range(22), *range(58, 120)]
 # brass and high strings at both safety reports without losing the beat.
 knots = [0, 2, 4, 7, 10, 12, 15, 17, 20, 22, 57, 59, 61, 62, 65, 68, 70, 72,
          74, 77, 81, 85, 88, 91, 94, 98, 100, 102, 105, 109, 112, 114, 115, 117, 119]
-energy = [.75,.81,.86,1,.93,.72,.64,.74,.88,.47,.78,.95,.91,.56,.48,.7,.44,.33,
+energy = [.955,.936,.94,1,.93,.72,.64,.74,.88,.47,.78,.95,.91,.56,.48,.7,.44,.33,
           .56,.86,.94,1,.89,.53,.39,.42,.62,.84,.92,1.01,1.12,1.07,.84,.93,1.03]
 def intensity(bar):
     return float(np.interp(bar, knots, energy))
@@ -37,10 +37,10 @@ def intensity(bar):
 def melody():
     # Play a pickup over the falloff in August. At both cuts the oldest
     # voice in the tune sings across the edit while the new group enters.
-    for t, key in [(-3, 66), (-2.5, 69), (-1.5, 74), (-1, 76), (-.5, 78)]:
-        play("harp", t, key, -27.5 + t * 1.35, 1.3, room=.8)
+    # August now plays all the way to the downbeat. Carry the open
+    # fifth over from the other side, with the C-sharp on the last quaver.
     for j in [0, 58]:
-        play("violins-soft", j*4 - 2.84, 74, -26.1, 4.7, attack=.35, shape=2.5, room=.76)
+        play("violins-soft", j*4 - 2.84, 76 if j == 0 else 74, -27.1, 4.7, attack=.35, shape=2.5, room=.76)
         play("cellos-soft", j*4 - 2.49, 57, -29.1, 4.1, attack=.31, shape=3.2)
     for t, key, length in lead:
         bar = bars[int(t//4)]
@@ -76,6 +76,22 @@ def melody():
 
 
 def rhythm():
+    # Continue August's short bows over its closing D. Ease from its
+    # 138 BPM to the new 144 in one bar. The same pickup joins the proof
+    # to the tape machine as the last page comes across the lens.
+    for j in (0,58):
+        for k,n in enumerate((50,45,50,50,50,45,50,45)):
+            off=k*.5-4
+            t=4*j+off*(1+.022*(off/4)**2 if j==0 else 1)
+            g=-29.65+1.93*(k in (0,3,6))+min(0,k-4)*1.36
+            play("short-cellos",t-.011,n,g,.37,tail=.093,room=.41)
+            play("short-violas",t+.01,(62,57,64,66,57,64,69,66)[k],
+                 g-2.21,.36,tail=.11,room=.53)
+            if k in (3,6):
+                pl.kettles(t*beat,45 if k==3 else 38,-32.4,True)
+        play("cellos-soft",j*4-3.65,50,-27.94,4.31,attack=.49,shape=2.14,room=.64)
+        play("violas",j*4-3.47,66,-28.71,3.82,attack=.45,shape=2.61,room=.79)
+        pl.drum("BDrumNewhit_v4_rr2_Sum",(j*4-2)*beat,-28.5,.04,.41,.59,-2.21,.46)
     for bar,chord in zip(bars,chords):
         bass,low,fifth,root,a,b,high=nav.orch.names[chord]
         for k in range(8):

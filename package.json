@@ -19,6 +19,8 @@
     "opening:site": "npm run opening && node tools/overture-site.mjs",
     "august": "node tools/january-reader.mjs --august && npm run check && node tools/overture-package.mjs --august",
     "august:site": "npm run august && REVIEW_OUTPUT=working/august/site node tools/overture-site.mjs --august",
+    "september": "node tools/january-reader.mjs --september && npm run check && node tools/overture-package.mjs --september",
+    "september:site": "npm run september && REVIEW_OUTPUT=working/september/site node tools/overture-site.mjs --september",
     "review:site": "npm run august && node tools/overture-site.mjs --august",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.mjs",
