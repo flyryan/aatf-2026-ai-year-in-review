@@ -1,85 +1,119 @@
-import {type C,type Point,TAU,sheet,type,paint,oval,tint,pulse,ease,mix,spot} from '../overture/paint.ts'
+import {type C,type Point,TAU,type,paint,oval,tint,pulse,ease,mix,spot} from '../overture/paint.ts'
+import ink from '../../art/august/ink.json' with {type:'json'}
 import {rand,sat} from '../stage/math.ts'
 import {cues,leaves,spokenBound} from './timing.ts'
 import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,mint,plane,plate,portrait,view,zoom} from './stage.ts'
 
 const sockets:Point[]=[[715.4,210.7],[740.4,204.6],[766.1,197.3],[793.7,188.9]]
 const stock=plane([675,239.6],[846,197.1],[845.5,456],[651,437])
-const cache=new Map<number,HTMLCanvasElement>()
+type Surface=(u:number,v:number)=>Point
+type Imprint={path:Path2D,color:string}[]
+const cache=new Map<number,Imprint>()
+const glyphs:Record<string,{width:number,paths:number[][][]}>=ink
 
-// Print each leaf once. The ink and paper then travel on the same
-// curved surface as the bottom edge lifts, rolls over and flies off.
-function page(day:number){
-  let leaf=cache.get(day)
-  if(!leaf){
-    const c=sheet(640,818)
-    const done=day===leaves.length
-    c.fillStyle=tint(c,0,110,488,731,'#fff6dd','#fffdf0','#ffefcd','#f9e4bd')
-    c.fillRect(0,0,640,818)
-    for(let i=0;i<2500;i++){
-      c.fillStyle=i%2?'#ab6d3311':'#fffeef56'
-      c.fillRect(640*rand(i*74),818*rand(i*3),rand(2*i)*6,rand(9*i)*2)
+// Carry the original Gotham curves onto the paper. A single contour
+// crosses the whole leaf, including the portion starting to curl.
+function lettering(word:string,baseline:number,em:number,map:Surface){
+  const line=new Path2D()
+  const run=Array.from(word,ch=>glyphs[ch])
+  const width=run.reduce((s,g)=>s+g.width,0)
+  const k=Math.min(em/1000,534/width)
+  let x=320-k*width/2
+  const onPaper=(u:number,v:number)=>map((x+k*u)/640,(baseline-k*v)/818)
+  for(const glyph of run){
+    for(const [start,...contour] of glyph.paths){
+      line.moveTo(...onPaper(start[0],start[1]))
+      for(const [a,b,d,e,f,g] of contour){
+        if(d===undefined)line.lineTo(...onPaper(a,b))
+        else line.bezierCurveTo(...onPaper(a,b),...onPaper(d,e),...onPaper(f,g))
+      }
+      line.closePath()
     }
-    const ink=done?'#105c58':'#88362b'
-    type(c,!day?'Estimate':done?'With Codex':'Day',320,193,72,'#50362a','700 Gotham','center',536)
-    edge(c,[81,239],[556,239],4,'#bc854c')
-    type(c,String(!day?5:done?2:day),320,day&&!done?607:554,368,ink,'900 Gotham','center',535)
-    if(done||!day)type(c,done?'weeks':'years',320,698,112,ink,'700 Gotham','center')
-    else for(let i=1;i<15;i++)oval(c,92+35*(i-1),714,10,10,i<=day?'#286465':'#cca577')
-    leaf=c.canvas
-    cache.set(day,leaf)
+    x+=glyph.width*k
   }
-  return leaf
+  return line
+}
+
+function imprint(day:number,map:Surface=stock){
+  const hit=cache.get(day)
+  if(hit&&map===stock)return hit
+  const done=day===leaves.length
+  const rule=new Path2D()
+  rule.moveTo(...map(.13,.289));rule.lineTo(...map(.87,.289))
+  rule.lineTo(...map(.87,.294));rule.lineTo(...map(.13,.294));rule.closePath()
+  const lines:Imprint=[
+    {path:lettering(!day?'Estimate':done?'With Codex':'Day',185,71,map),color:'#50362a'},
+    {path:rule,color:'#bc854c'},
+    {path:lettering(String(!day?5:done?2:day),day&&!done?606:558,350,map),color:done?'#105c58':'#88362b'}
+  ]
+  if(!day||done)lines.push({path:lettering(done?'weeks':'years',693,110,map),color:'#50362a'})
+  else for(let i=1;i<=14;i++){
+    const path=new Path2D()
+    path.arc(...map((92+35*(i-1))/640,.867),2.8,0,TAU)
+    lines.push({path,color:i<=day?'#286465':'#cca577'})
+  }
+  if(map===stock)cache.set(day,lines)
+  return lines
 }
 
 export function preparePaper(){
-  page(0);page(leaves.length)
+  imprint(0);imprint(leaves.length)
 }
 export function releasePaper(){cache.clear()}
 
+// Roll the free edge over a cylinder. The distance around the fold
+// comes out of the flat sheet. The back is blank and covers the ink.
+export function leafAt(turn:number){
+  const radius=.13
+  const arc=Math.PI*radius,fold=1-(1+arc)*ease(0,.85,turn)
+  const release=ease(.54,1,turn)
+  const edge=Math.max(0,Math.min(1,fold+arc/2))
+  function bend(v:number):Point{
+    const a=Math.PI*sat((v-fold)/arc)
+    return [Math.min(v,fold)+radius*Math.sin(a)-Math.max(0,v-fold-arc),
+      radius*(1-Math.cos(a))]
+  }
+  const [top,z0]=bend(0)
+  const map:Surface=(u,v)=>{
+    const [d,z]=bend(v)
+    const [x,y]=stock(u,d-top)
+    return [x-(z-z0)*171-release*(121+v*71),y-(z-z0)*63-release*(72+u*103)]
+  }
+  return {edge,map:turn?map:stock}
+}
+
 function sheetAt(c:C,index:number,turn:number){
-  const im=page(index)
-  const roll=ease(0,.91,turn)
-  const peel=ease(.31,1,turn)
-  const bottom=238*roll,offset=peel*206
-  // A circular curl travels up from the free edge. Upper corners stay
-  // pinned until the perforation releases.
-  const map=(u:number,v:number):Point=>{
-    const [x,y]=stock(u,v)
-    const z=ease(0,.86,v+.92*turn-.72)
-    const arc=Math.sin(Math.PI*v)
-    return [
-      x-(.53+.47*v)*offset-45*z*roll+16*arc*roll,
-      y-48*peel-bottom*v*(1.09+.16*u)-234*z*turn-82*peel*u
-    ]
+  const {edge,map}=leafAt(turn)
+  function section(from:number,to:number){
+    const p=new Path2D()
+    const count=turn?36:1
+    for(let j=0;j<=count;j++)p.lineTo(...map(0,mix(from,to,j/count)))
+    for(let j=count;j>=0;j--)p.lineTo(...map(1,mix(from,to,j/count)))
+    p.closePath()
+    return p
   }
-  const count=turn>0?31:22
-  c.save()
-  const path=new Path2D()
-  for(let i=0;i<=count;i++)path.lineTo(...map(0,i/count))
-  for(let i=count;i>=0;i--)path.lineTo(...map(1,i/count))
-  path.closePath()
-  if(turn>0){
-    c.save();c.translate(-4,6+15*roll)
-    paint(c,path,'#3417043d');c.restore()
-  }
-  paint(c,path,'#f6e3c1',1,'#866344')
-  c.clip(path)
-  for(let i=0;i<count;i++){
-    const u=i/count,v=(i+1)/count
-    const [x,y]=map(0,u),[r,b]=map(1,u),[l,k]=map(0,v),[s,n]=map(1,v)
+  if(edge>0){
+    const page=section(0,edge)
     c.save()
-    const dx=(l-x+s-r)*.5,dy=(k-y+n-b)*.5
-    c.transform(r-x,b-y,dx,dy,x,y)
-    if(dy>0)c.drawImage(im,0,u*im.height,im.width,im.height/count,-.007,-.09,1.014,1.192)
-    else {c.fillStyle=tint(c,0,0,1,0,'#edd8ab','#fff8e5','#f4e4bf');c.fillRect(-.01,-.14,1.02,1.35)}
+    if(turn){
+      c.save();c.translate(-3,5+14*turn)
+      paint(c,page,'#43221545');c.restore()
+    }
+    paint(c,page,tint(c,689,226,822,459,'#fff6df','#fffbee','#fff0d0','#f8e2bc'),.86,'#866344')
+    c.clip(page)
+    for(const {path,color} of imprint(index,map))paint(c,path,color)
+    if(turn){
+      const [x,y]=map(.5,edge)
+      c.fillStyle=tint(c,x,y-40,x,y,'#60351a00','#8a573b23','#5a2b1655')
+      c.fillRect(380,-280,550,800)
+    }
     c.restore()
   }
-  if(turn>0){
-    c.fillStyle=tint(c,0,173-235*roll,0,403-235*roll,'#f3be7200','#fffbdf49','#e7a55000','#8752245b')
-    c.fillRect(190,-700,800,1300)
+  if(edge<1){
+    const [x,y]=map(.5,edge)
+    paint(c,section(edge,1),tint(c,x,y-114,x+11,y,
+      '#ffedca','#f6dbad','#fffbee','#bc8658'),.85,'#966844')
   }
-  c.restore()
 }
 
 function calendarCam(w:number,h:number,t:number){
