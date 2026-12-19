@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081826">
+  <title>AATF’s windmill puzzle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game" aria-busy="true">
+  <div id="scene">
+    <canvas aria-hidden="true"></canvas>
+    <div id="wheels" role="group" aria-label="Windmill puzzle board" aria-describedby="keys"></div>
+  </div>
+  <header>
+    <h1>Start the <span>windmill.</span></h1>
+    <button id="sound" aria-label="Mute sound" title="Mute sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+        <path class="off" d="M16 9l6 6M16 15l6-6"/>
+      </svg>
+    </button>
+    <p id="goal">Roll the marble to both bells to open the bridge.</p>
+  </header>
+  <section id="play" aria-label="Game controls">
+    <p id="status" role="status">Setting up the board…</p>
+    <div class="tools">
+      <button id="undo" disabled><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h10c6 0 9 4 8 10"/></svg>Undo</button>
+      <button id="reset" disabled><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Reset</button>
+      <button id="hint" disabled><svg viewBox="0 0 24 24"><path d="M9 17q0-2-2-4a6.5 6.5 0 1 1 10 0q-2 2-2 4ZM10 21h4"/></svg>Hint</button>
+    </div>
+    <div class="foot">
+      <button id="watch" disabled>Watch solution</button>
+      <span id="count"></span>
+    </div>
+  </section>
+  <section id="review" aria-label="Solution replay" hidden>
+    <div class="transport">
+      <label for="stop" id="picker">
+        <select id="stop" aria-label="Jump to a stop"></select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </label>
+      <span id="step"></span>
+    </div>
+    <div id="rail">
+      <input id="seek" type="range" step="0.001" min="0" aria-label="Scrub the solution">
+    </div>
+    <div class="tools">
+      <button id="prev" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M5 4v16M18 5l-9 7 9 7"/></svg></button>
+      <button id="toggle">Play all</button>
+      <button id="advance" aria-label="Play to next stop">Next<svg viewBox="0 0 24 24"><path d="M19 4v16M6 5l9 7-9 7"/></svg></button>
+    </div>
+    <div class="foot">
+      <button id="back">Back to game</button>
+      <span id="mode" role="status"></span>
+    </div>
+  </section>
+  <p class="sr" id="keys">Use Enter or Space on the marble to turn its wheel clockwise. Its neighbors turn the other way. Arrow keys roll the marble along joined rails. Tab through the available moves and controls. Press U to undo.</p>
+</main>
+<script type="module" src="./game.ts"></script>
+</body>
+</html>

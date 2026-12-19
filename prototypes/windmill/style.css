@@ -1,0 +1,141 @@
+@font-face {font-family: Gotham; src: url('/fonts/Gotham-Black.otf') format('opentype'); font-weight: 900; font-display: swap}
+@font-face {font-family: Gotham; src: url('/fonts/Gotham-Bold.otf') format('opentype'); font-weight: 700; font-display: swap}
+@font-face {font-family: Work; src: url('/fonts/work.woff2') format('woff2'); font-weight: 100 900; font-display: swap}
+:root {
+  color-scheme: dark;
+  --dusk: #081826;
+  --ivory: #fff7e3;
+  --honey: #ffd27e;
+  --mint: #acffeb;
+  color: var(--ivory);
+  background: var(--dusk);
+  font: 500 16px/1.32 Work,sans-serif;
+  scrollbar-color: #796855 var(--dusk);
+}
+* {box-sizing: border-box}
+body, h1, p {margin: 0}
+[hidden] {display: none !important}
+.sr {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden}
+::selection {background: var(--honey); color: var(--dusk)}
+:focus-visible {outline: 3px solid var(--honey); outline-offset: 3px}
+button, input, select {
+  font: inherit; color: inherit; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+  background: transparent; border: none; padding: 0;
+  min-width: 44px; min-height: 44px;
+}
+button:disabled {cursor: default; color: #a39988}
+svg {
+  height: 1.23em; width: 1.23em; stroke: currentColor; fill: none;
+  stroke-linejoin: round; stroke-linecap: round; stroke-width: 2;
+}
+#game {
+  isolation: isolate;
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 100vh; min-height: 100svh;
+  padding: max(7vh,env(safe-area-inset-top)) 0 max(6vh,env(safe-area-inset-bottom)) max(5.5vw,env(safe-area-inset-left));
+  overflow: hidden;
+}
+#scene, #wheels, canvas {position: absolute; inset: 0; width: 100%; height: 100%}
+#scene {z-index: -1}
+#scene::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg,#081826 0,#081826d9 23%,#08182600 44%);
+  pointer-events: none;
+}
+#wheels button {
+  position: absolute; border-radius: 50%;
+  transform: translate(-50%, -50%); cursor: default;
+}
+#wheels [data-ready] {cursor: pointer}
+#wheels button:focus-visible, #wheels .suggested {
+  outline: 3px solid var(--ivory); outline-offset: 1px;
+  box-shadow: 1px 3px 12px 3px rgb(0 0 0 / 47%);
+}
+#wheels .suggested {outline-color: var(--mint); outline-width: 4px}
+header, section {
+  position: relative; width: min(31.5vw,32rem);
+  text-wrap: pretty;
+}
+h1 {
+  font: 900 clamp(2.5rem, min(5.05vw,8.95vh),6rem)/1.015 Gotham,sans-serif;
+  letter-spacing: -.034em;
+}
+h1 span {color: var(--honey); display: block}
+#sound {position: absolute; top: 0; right: 0; border-radius: 50%; background: #071722b3}
+#sound svg {width: 24px; height: 24px}
+#sound:not([data-muted]) .off, #sound[data-muted] .on {display: none}
+#goal, #status {
+  font-size: clamp(1.05rem,min(1.85vw,3.6vh),2rem);
+  line-height: 1.33;
+}
+#goal {margin-top: 1.1em; text-wrap: balance}
+#status {font-weight: 600; margin: 1.3em 0 .95em}
+#game[data-won] #status {color: var(--honey)}
+.tools, .foot, .transport {
+  display: flex; align-items: center; justify-content: space-between; gap: .35em;
+  font: 700 clamp(.93rem,1.3vw,1.25rem)/1.25 Gotham,sans-serif;
+}
+.foot {margin-top: .6em; border-top: 1px solid #fff2be4d; padding-top: max(8px,.6em)}
+.foot button, #toggle {
+  color: var(--honey);
+  text-decoration-line: underline;
+  text-underline-offset: .28em;
+  text-decoration-thickness: .09em;
+}
+.foot span, .transport span {
+  font: 500 .965em/1.2 Work,sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f3e5ca;
+}
+#picker {position: relative; color: var(--honey)}
+#picker svg {position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none}
+#stop {appearance: none; font-weight: 700; background: transparent; border: 0; padding: 0 1.5em 0 0; height: 44px}
+#stop option {background: var(--dusk); color: var(--ivory)}
+#rail {position: relative; height: 44px; display: grid; align-items: center}
+#seek {appearance: none; margin: 0; width: 100%; height: 44px; touch-action: none; background: transparent}
+#seek::-webkit-slider-runnable-track {background: linear-gradient(to right,var(--honey) var(--fill),#fff7e463 var(--fill)); height: 4px}
+#seek::-moz-range-track {background: linear-gradient(to right,var(--honey) var(--fill),#fff7e463 var(--fill)); height: 4px}
+#seek::-webkit-slider-thumb {appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--ivory); margin-top: -7px}
+#seek::-moz-range-thumb {width: 18px; height: 18px; border-radius: 50%; background: var(--ivory); border: none}
+@media (hover: hover) {
+  #wheels button[data-ready]:hover {outline: 3px solid var(--mint); outline-offset: 1px}
+  section button:not(:disabled):hover, #sound:hover {color: var(--mint)}
+}
+@media (max-aspect-ratio: 6/5) {
+  #game {
+    align-items: center; padding: max(4svh,env(safe-area-inset-top)) 0 max(2svh,env(safe-area-inset-bottom));
+    min-height: max(100svh, 550px);
+  }
+  #scene::after {
+    background: linear-gradient(#081826 0%,#081826db 14%,#08182600 31%,#08182600 66%,#081826e0 80%,#081826 96%);
+  }
+  header, section {width: min(89%,35rem); text-align: center; text-wrap: balance}
+  h1 {font-size: clamp(1.45rem,7.35vw,3.25rem)}
+  h1 span {display: inline}
+  #sound {right: max(-4vw,-42px); top: calc(.55 * clamp(1.45rem,7.35vw,3.25rem) - 22px)}
+  #status, #goal {font-size: clamp(1rem,min(4.6vw,2.7svh),1.52rem)}
+  #goal {margin-top: .7em}
+  #status {margin: 0 0 .65em; min-height: 2.66em}
+  .foot {margin-top: .18em}
+  .tools, .foot, .transport {font-size: clamp(.93rem,3.9vw,1.14rem)}
+}
+@media (aspect-ratio > 6/5) and (max-width: 940px), (aspect-ratio > 6/5) and (max-height: 520px) {
+  #game {padding: 4svh 0 2svh max(3.2vw,env(safe-area-inset-left))}
+  header, section {width: 34.4vw}
+  h1 {font-size: clamp(1.65rem,min(4.9vw,8.1vh),3.6rem)}
+  #status, #goal {font-size: clamp(.9rem,min(2.2vw,4.1vh),1.15rem); line-height: 1.22}
+  #goal {margin-top: .6em}
+  #status {margin: .45em 0}
+  .tools, .foot, .transport {font-size: clamp(.8rem,1.87vw,1rem)}
+  .foot {margin: 0}
+  #rail, #seek {height: 32px}
+}
+@media (max-width: 660px) and (orientation: landscape) {
+  .tools svg {display: none}
+  #review .tools svg {display: inline}
+}
