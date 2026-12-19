@@ -305,7 +305,7 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
       assert.equal(position(chapter,e.at,true).move,undefined)
     }
   }
-  assert.equal(next,12)
+  assert.equal(next,24)
   const j=position('july',78.56)
   assert.deepEqual(position('july',69.8).state,position('march',15).state)
   assert.equal(j.state.at,1)
@@ -314,7 +314,17 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
   assert.deepEqual(marbleLens(j),marbleLens(position('august',61)))
   assert.deepEqual(position('august',bellAt-.001).state.bells,0)
   assert.deepEqual(position('august',bellAt).state.bells,1)
-  for(const chapter of ['march','july','august']){
+  assert.deepEqual(position('september',20).state,position('august',66).state)
+  for(const cue of wheelCues.september){
+    const eighths=(cue.at-20)*144/30
+    assert.ok(Math.abs(eighths-Math.round(eighths))<.00001)
+  }
+  assert.equal(position('september',24.999).state.bells,1)
+  assert.equal(position('september',25).arrival,0)
+  assert.equal(position('september',25.61).state.bells,3)
+  close(position('september',25.61).arrival,.61)
+  assert.deepEqual(position('september',29.6).state,sequence[23].before)
+  for(const chapter of Object.keys(wheelCues)){
     const end=position(chapter,100)
     assert.deepEqual(position(chapter,1,true).state,end.state)
     assert.equal(end.finish,0)

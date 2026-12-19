@@ -15,5 +15,19 @@
     {"move": 9, "at": 62.250, "duration": 0.391, "lead": 0.355, "action": "turn"},
     {"move": 10, "at": 62.918, "duration": 0.397, "lead": 0.277, "action": "turn"},
     {"move": 11, "at": 63.587, "duration": 0.435, "lead": 0.269, "action": "bell"}
+  ],
+  "september": [
+    {"move": 12, "at": 20.833333, "duration": 0.390, "lead": 0.370, "action": "turn"},
+    {"move": 13, "at": 21.666667, "duration": 0.410, "lead": 0.305, "action": "roll"},
+    {"move": 14, "at": 22.291667, "duration": 0.415, "lead": 0.215, "action": "roll"},
+    {"move": 15, "at": 23.125000, "duration": 0.396, "lead": 0.338, "action": "turn"},
+    {"move": 16, "at": 23.958333, "duration": 0.410, "lead": 0.326, "action": "roll"},
+    {"move": 17, "at": 24.583333, "duration": 0.416667, "lead": 0.215, "action": "bell"},
+    {"move": 18, "at": 26.041667, "duration": 0.410, "lead": 0.295, "action": "roll"},
+    {"move": 19, "at": 26.666667, "duration": 0.410, "lead": 0.215, "action": "roll"},
+    {"move": 20, "at": 27.291667, "duration": 0.373, "lead": 0.215, "action": "turn"},
+    {"move": 21, "at": 27.916667, "duration": 0.385, "lead": 0.252, "action": "turn"},
+    {"move": 22, "at": 28.541667, "duration": 0.410, "lead": 0.240, "action": "roll"},
+    {"move": 23, "at": 29.166667, "duration": 0.416666, "lead": 0.215, "action": "roll"}
   ]
 }

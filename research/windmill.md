@@ -1,6 +1,6 @@
 # The windmill in ARC-AGI-3
 
-March, April, July and August now share one [board](../src/windmill/board.ts). The film and the playable puzzle follow the same [legal route](../src/windmill/replay.ts). [Cue times](../art/windmill/cues.json) set the pace of the film and the matching sound effects.
+March, April, July, August and September share one [board](../src/windmill/board.ts). The film and the playable puzzle follow the same [legal route](../src/windmill/replay.ts). [Cue times](../art/windmill/cues.json) set the pace of the film and the matching sound effects.
 
 ## What the viewer sees
 
@@ -23,8 +23,9 @@ February’s static tile pattern belongs to ARC-AGI-2. The windmill photo, the m
 
 ## Sound and playback
 
+- [September’s return](../src/september/bridge.ts) runs from 20 to 30 seconds on the chapter clock, with an extra second at each end for transitions. The 24 beats at 144 BPM carry moves 12–23. The second bell rings at 25 seconds. The striped gate swings clear by 25.61, before the next touch. The marble comes to rest at 29.583 seconds. December starts from that position and has one roll left.
 - March gets one short roll and the wooden stop. Bring the other sounds in as the route develops. Give each bell its own note. Resolve the phrase as the sails turn.
 - Use the legal moves and named stops in [the replay](../src/windmill/replay.ts). The first and last frames of a segment must agree with its neighbors when played forward, scrubbed or opened by chapter link.
 - Keep the full visual state across cuts, including the three visits to the center, rail orientations, lights, gate and angle of the sails. Skip intermediate motion for readers who prefer reduced motion.
 - Let readers play on their own time with hints and undo. Keep their position separate from the film. Leave the film’s route intact even if a reader solves the puzzle early.
-- For September and December, verify that the new sequence starts at the last recorded move. Check the musical cues, controls and transitions on phone, laptop and ultrawide screens.
+- When adding December, start with both bells lit and the bridge open. Check the musical cues, controls and transitions on phone, laptop and ultrawide screens.
