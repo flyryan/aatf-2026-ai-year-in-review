@@ -8,7 +8,7 @@ export type Title={id:string,stamp:string,lines:string[],quiet?:boolean,action:s
 export const titles:Title[]=[
   {id:'atlas',stamp:'World Labs  ·  September 1',lines:[
     'Atlas turned one photo','into a video that','followed a camera','path you drew.'],
-    action:'A path curves under Tower Bridge. The camera follows it over the Thames.'},
+    action:'Skunky watches a red paper plane bank over the Thames. The camera follows it under Tower Bridge.'},
   {id:'worlds',stamp:'Runway  ·  September 3',lines:[
     'Genie stopped after','*60 seconds.','+Runway’s Worlds 2 kept','generating video and sound','as you explored.'],
     action:'The clock passes a minute. A whale carries a village into the clouds.'},
@@ -58,10 +58,10 @@ export const titles:Title[]=[
     'Six AI companies','agreed to independent','safety audits.','+They made no commitment','to slow development.'],
     action:'Six names appear on the agreement.'},
   {id:'sol',stamp:'OpenAI  ·  September 29',lines:[
-    'In one week, OpenAI','more than doubled','its science score.','+Terminal-Bench Science 0.1','*27.6% to 57.0%','+Cost per task fell from','$12.18 to $5.47.'],
-    action:'Two orbital arcs trace the scores for GPT‑6 Sol and GPT‑6.1 Sol over London.'},
+    'Sol’s score on a','science benchmark','*more than doubled','in one week.','+Terminal-Bench Science 0.1'],
+    action:'GPT‑6 Sol scored 27.6% at an average cost of $12.18 per task. GPT‑6.1 Sol scored 57.0% at $5.47 per task. Two planets trace the scores over London.'},
   {id:'argon',stamp:'Google  ·  September 30',lines:[
-    'Gemini 4 Argon found','a critical flaw in','hospital software','that earlier AI','models missed.'],
+    'Gemini 4 Argon found','a critical flaw in','hospital software','that earlier AI','models missed.','+The flaw put personal data','at risk.'],
     action:'A sweep of light reveals a break in a hospital’s defenses. Skunky watches from across the river.'}
 ]
 export const words=(s:Title)=>s.lines.map(row=>row.replace(/^[*+]/,'')).join(' ')

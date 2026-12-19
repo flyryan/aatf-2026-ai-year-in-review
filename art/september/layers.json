@@ -18,19 +18,24 @@
     "cage",
     "school",
     "council",
-    "drawers",
+    "registry",
     "kitchen",
     "vellum",
     "city"
   ],
   "cels": [
-    "vires",
+    "balustrade",
+    "belfry",
+    "wharf",
     "whale",
     "sorting",
     "magnetic",
     "monitor",
     "blown",
     "android",
-    "ward"
+    "grocer",
+    "ward",
+    "shackle",
+    "nightwatch"
   ]
 }

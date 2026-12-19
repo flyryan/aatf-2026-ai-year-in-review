@@ -131,6 +131,7 @@ export function vista(c:C,w:number,h:number,t:number,image:HTMLImageElement,pass
   c.restore()
 }
 
+export type WindowView=(c:C,w:number,h:number,t:number,low:boolean)=>void
 export const sight:Shot=(c,w,h,t,a,low)=>{
   const f=camera(w,h,t)
   const iris=low?Number(t>=91):ease(cues.focus-.57,91.41,t)
@@ -144,10 +145,14 @@ export const sight:Shot=(c,w,h,t,a,low)=>{
     c.restore();c.restore()
   }
   if(!iris)return
-  if(iris===1)vista(c,w,h,t,a.thames,a.lookout,low)
+  function outside(target:C){
+    if(typeof a.london==='function')a.london(target,w,h,t,low)
+    else vista(target,w,h,t,a.london.thames,a.london.lookout,low)
+  }
+  if(iris===1)outside(c)
   else{
     if(street?.canvas.width!==w||street.canvas.height!==h)street=sheet(w,h)
-    vista(street,w,h,t,a.thames,a.lookout,low)
+    outside(street)
     const [x,y]=at(f,762,263)
     reveal(c,street,x,y,iris**1.42,.34)
     alpha(c,.57*Math.sin(iris*Math.PI)**2,()=>{

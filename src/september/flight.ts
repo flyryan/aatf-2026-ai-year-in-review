@@ -1,78 +1,29 @@
-import {type C,type Point,paint,tint,spot,oval,ease,mix,pulse,windowed,type as label} from '../overture/paint.ts'
-import {Glider,drawGlider,origin} from '../january/glider.ts'
-import {dolly,shot} from '../march/camera.ts'
-import {london,vista} from '../august/vision.ts'
-import {cubic,filament} from '../july/frame.ts'
+import {type C,type Point,paint,tint,spot,oval,ease,pulse,windowed,type as label} from '../overture/paint.ts'
+import {drawGlider,origin} from '../january/glider.ts'
+import {londonView} from './flyover.ts'
+import {filament} from '../july/frame.ts'
 import {type Art,type Shot} from './art.ts'
 import {travel} from './camera.ts'
-import {river,wake} from './river.ts'
-import {amber,rand,star,scope,at,alpha,layer,portrait,plate,lens,edge,source,rem,type Frame} from './stage.ts'
+import {air,approach,skyPlate,type Approach} from './interchange.ts'
+import {viaduct} from './viaduct.ts'
+import {mail} from './airmail.ts'
 
-const route=(p:number):Point=>p<.56?
-  cubic([824,441],[782,322],[491,387],[561,334],p/.56):
-  cubic([561,334],[591,314],[644,318],[643,297],(p-.56)/.44)
-function survey(c:C,w:number,h:number,t:number,a:Art,low:boolean){
-  // Pitch down along the curve until the water fills the view. Track
-  // the same bend as the eye comes level with the arch on the next bank.
-  const first=london(w,h,93+t),aerial=portrait(w,h)
-  const height=travel(t,[[0,1],[1.24,.908],[2.1,.68],[2.62,.427],[3.2,.195],[3.63,.134]])
-  const width=height*mix(first.width,Math.min(first.width,643,360*w/h),ease(1.98,3.007,t))
-  const aim=travel(t,[[0,0],[1.28,.073],[2.27,.478],[3.08,1]])
-  const x=mix(first.left+first.width*.5,556,aim)+10*ease(3.1,3.59,t)
-  const y=mix(first.top+first.width*.5*h/w,354,aim)-16*ease(3.076,3.59,t)
-  const f=shot(w,h,x,y,width,.5,.5)
-  if(t<3.021)vista(c,w,h,93+t,a.thames,a.lookout,low,f,(aerial?.805:.38)*ease(.03,1.63,t))
-  if(t>2.34){
-    c.save();lens(c,f)
-    const inside=ease(422,399,f.top+width*h/w)
-    c.globalAlpha*=inside*ease(2.34,3.021,t)*(1-ease(3.021,3.32,t))
-    layer(c,a.thames,0,0,1000,0,0)
-    c.restore()
-  }
-  c.save();lens(c,f)
-  // Draw the route in the photo's coordinates, then push in along its
-  // last tangent. The rings get smaller as they approach the bascule.
-  const end=ease(.22,2.44,t)
-  const from=.99*ease(2.34,3.55,t)
-  alpha(c,1-ease(2.61,3.26,t),()=>{
-    filament(c,route,from,end,'#ffbe53',1.71)
-    filament(c,route,from,end,'#fff7c9',.56)
-    for(const p of [.23,.44,.61,.77,.89,.984]){
-      const [x,y]=route(p)
-      alpha(c,ease(p-.052,p+.007,end)*(1-ease(p-.11,p,from)),()=>{
-        const r=mix(10.6,2.43,p)
-        oval(c,x,y,r*1.65,r,'#ffb34210',Math.sin(p*10)*.18,.85,'#ffedac')
-        oval(c,x,y,r*.25,r*.25,'#fff9de')
-      })
-    }
-    star(c,...route(end),mix(4.15,2.41,end),t)
-  })
-  c.restore()
-}
+import {amber,rand,star,at,alpha,portrait,plate,lens,edge,source,rem,type Frame} from './stage.ts'
 
-// One flight path carries the plane past the camera and through the arch.
-let dart:Glider|undefined
-function pilot(c:C,t:number){
-  dart??=new Glider(0,[[2.15,970,861,331],[2.63,737,476,429],
-    [3.15,539,361,538],[3.54,543,353,595],[3.94,606,335,646],[4.46,708,287,696],
-    [5.18,797,262,869],[5.99,658,304,1283],[6.77,506,241,1681],[7.57,445,91,2108],[8.36,503,-55,2610]],88)
-  const p=dart.pose(t)
-  if(!p)return
-  const track=(u:number):Point=>{const {x,y}=origin(dart!.pose(u)??p);return [x,y]}
-  alpha(c,p.alpha*.75,()=>filament(c,track,Math.max(2.15,t-.36),t,'#fff2bb',1.33,21))
-  drawGlider(c,p)
-}
-
+const wake=(t:number)=>178*ease(7.51,8.98,t)
 const rearFluke=new Path2D('M0 178L104 224L124 236L143 320L0 320Z')
 const frontFin=new Path2D('M305 168Q308 148 335 148Q356 151 343 173Q326 195 325 204Q323 212 313 217L304 227Q298 234 282 244L272 254L220 288L208 275L247 235L260 221Q273 199 277 195Z')
 const finBay=new Path2D('M251 224L332 223L277 286L194 293Z')
 const tailBay=new Path2D('M0 221L98 233L124 243L155 317H0Z')
 const body=new Path2D('M0 0H580V326H0Z')
 body.addPath(finBay);body.addPath(tailBay)
-function whale(c:C,t:number,im:HTMLImageElement,water:number){
-  const y=travel(t,[[6,616],[6.97,501],[7.83,370],[9.6,262],[11,220],[12.36,204],[13.75,408]])
-  const x=travel(t,[[6,521],[7.86,603],[10.22,671],[12.35,706],[13.8,878]])
-  const size=travel(t,[[6,.58],[7.61,.735],[10.83,.986],[12.27,1],[13.8,1.3]])
+function whale(c:C,t:number,im:HTMLImageElement,water:number,view:Approach){
+  // The whale is nearer to us than the terminal, so it passes below
+  // us faster as the lens tracks up and under the viaduct.
+  const rise=view.pitch+620*view.rise*view.scale(-250)
+  const y=rise+travel(t,[[6,616],[6.97,501],[7.83,370],[9.6,262],[11,220],[12.36,145],[13.98,93],[15.56,294]])
+  const x=travel(t,[[6,521],[7.86,603],[10.22,671],[12.35,738],[13.8,911],[15.54,1160]])
+  const size=travel(t,[[6,.58],[7.61,.735],[10.83,.986],[12.27,1],[13.8,1.3],[15.54,1.4]])
   c.save()
   if(water<1){
     // Let the water lap against the whale until the flukes clear it.
@@ -158,78 +109,43 @@ function timer(c:C,w:number,h:number,t:number){
   c.restore()
 }
 
-const boats:Glider[]=[]
-function exchange(c:C,t:number,im:HTMLImageElement){
-  const rise=travel(t,[[11.74,-393],[12.74,-201],[13.72,127],[14.92,241],[17.02,250],[18.64,254],[20.4,263]])
-  const grow=travel(t,[[11.83,.77],[13.09,.922],[15,1.06],[17.4,1.13],[18.93,1.287],[20.46,2.34]])
-  c.save();c.translate(671,rise);c.scale(grow,grow)
-  layer(c,im,0,0,773,.515,.455)
-  c.save();c.globalCompositeOperation='screen'
-  const intensity=.577+.103*Math.sin(3.77*t)
-  c.globalAlpha=intensity
-  spot(c,0,0,186,92,'#fff4c7da','#fed06079','#fa9a3900')
-  spot(c,0,0,326,4,'#fff4b5bd','#ffc34500')
-  c.restore()
-  for(let i=0;i<13;i++){
-    const forward=i%3!==1,dt=rem((t-12.13)/3.89+rand(i+483)),s=forward?1:-1
-    const x=s*685
-    boats[i]??=new Glider(i%4===0?0:i,[[0,504-x,553,414],[.26,490-x*.45,426+rand(i+43)*98,522],[.57,500+x*.19,360,829],[.79,500+x*.29,307,1006],[1,500,245,1131]],44+rand(i*6)*38)
-    const p=boats[i].pose(dt)
-    if(!p)continue
-    c.save();c.translate(-500,-245)
-    const coord=(u:number):Point=>{const {x,y}=origin(boats[i].pose(u)??p);return [x,y]}
-    alpha(c,.67*p.alpha,()=>filament(c,coord,Math.max(0,dt-.14),dt,i%2?'#e8ffc4':'#ffc754',1.02,18))
-    drawGlider(c,p)
+function exchange(c:C,t:number,im:HTMLImageElement,view:Approach,frame:Frame){
+  viaduct(c,view,t,im,frame)
+  for(const {i,dt,pose,route,lead} of mail(t)){
+    c.save()
+    if(!lead){
+      c.translate(...view.origin)
+      c.scale(view.scale(0),view.scale(0));c.translate(-500,-245)
+    }
+    const coord=(u:number):Point=>{const {x,y}=origin(route.pose(u)??pose);return [x,y]}
+    alpha(c,.69*pose.alpha,()=>filament(c,coord,Math.max(0,dt-.12),dt,i%2?'#e8ffc4':'#ffc754',lead?1.31:1.02,18))
+    drawGlider(c,pose)
     c.restore()
-    star(c,0,0,pulse(dt,.966,.034)*6.5)
+    star(c,...view.origin,pulse(dt,.966,.034)*6.5*view.scale(0))
   }
-  c.restore()
 }
-function air(w:number,h:number,t:number){
-  const small=portrait(w,h)
-  const f=scope(w,h,666,282,962,small?613:603,.685,.519,.616)
-  const target=scope(w,h,670,279,950,563,.695,.51,.627)
-  return dolly(f,target,671,229,ease(12,14.6,t))
-}
-export const station=(w:number,h:number,t:number)=>at(air(w,h,t),671,256)
+export const station=(w:number,h:number,t:number)=>at(air(w,h,t),...approach(t).origin)
 function flight(c:C,w:number,h:number,t:number,a:Art){
-  const f=air(w,h,t),climb=ease(7.76,10.95,t)
+  const f=air(w,h,t),climb=ease(7.76,10.95,t),view=approach(t)
   c.save();lens(c,f)
-  if(climb<1)river(c,f,t,a)
   if(climb>0){
     c.save()
     c.globalAlpha*=climb
-    const dx=-20*Math.sin(t*.361),dy=travel(t,[[7.76,-110],[10.7,-48],[13.83,0],[20.89,56]])
-    const k=(portrait(w,h)?Math.max(1.23,f.width*h/w/618):1.12)+.033*Math.sin(t*.653)
-    c.translate(500+dx,269+dy);c.scale(k,k);c.translate(-500,-310)
-    plate(c,{...f,left:-500,top:-900,width:2550},a.updraft,'#11263d')
+    const sky=skyPlate(f,t,view)
+    c.translate(sky.x,sky.y);c.scale(sky.scale,sky.scale);c.translate(-500,-310)
+    plate(c,sky.plate,a.updraft,'#11263d')
     c.restore()
   }
-  if(t>=6&&t<13.97){
-    whale(c,t,a.whale,ease(7.52,8.5,t))
+  if(t>=6&&t<15.6){
+    whale(c,t,a.whale,ease(7.52,8.5,t),view)
     spray(c,t)
   }
-  if(t>11.8)exchange(c,t,a.sorting)
-  // The overhead deck and the bridge continue above the phone's view.
-  // Blend the upper ends into the same shade as the date field.
-  const roof=mix(f.top-120,62-164*ease(3.23,4.48,t),ease(3.21,4.27,t))+114*ease(11.48,14.75,t)
-  if(portrait(w,h)){
-    c.save()
-    c.globalAlpha*=1-windowed(t,4.78,5.82,11.9,13.39)
-    c.fillStyle=tint(c,0,roof,0,roof+123,'#081929','#0819299b','#08192921','#08192900')
-    c.fillRect(f.left-1,f.top-1,f.width+2,Math.max(0,roof+124-f.top))
-    c.restore()
-  }
+  if(t>11.8)alpha(c,ease(11.8,12.1,t),()=>exchange(c,t,a.sorting,view,f))
   c.restore()
   alpha(c,windowed(t,6.64,7.17,12.13,12.77),()=>timer(c,w,h,t))
 }
 
 export const fly:Shot=(c,w,h,t,a,low)=>{
-  if(t>=3.021)flight(c,w,h,t,a)
-  if(t<3.32)survey(c,w,h,t,a,low)
-  if(t>=2.15&&t<8.36){
-    c.save();lens(c,air(w,h,t))
-    pilot(c,t)
-    c.restore()
-  }
+  if(t<10.95)londonView(c,w,h,t,a,low)
+  if(t>=6)flight(c,w,h,t,a)
 }

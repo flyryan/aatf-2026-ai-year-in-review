@@ -1,0 +1,12 @@
+{
+  "prompt": "A single beautifully drawn transparent animation cel. Exactly one isolated open brass padlock, centered upright in a 3/4 front view mildly looking down at it from above. Retro-futuristic hand-inked mechanical design. We are illustrating a flaw in hospital software. The lock body is a compact slab of antique navy enamel with two substantial worn brass rims on top and bottom, tiny corner screws and a brass keyhole plate with a cut-out dark KEYHOLE in the middle, NO LOGO. The MOST important detail is the dramatically wide open U-shaped thick polished steel shackle. Its left end is attached to the top plate on the left side. Its free right end is lifted HIGH above the EMPTY dark hole on the right side of that same plate, with a huge clearly visible air gap. Add a warm copper rim around the empty hole. Warm directional light from upper left, cool blue bounce from below, detailed copper and silver glints, understated painterly brushwork and distinctive dark inked silhouette edges in the classic 2D feature animation style, identical rendering style to mechanical props in the attached frames. Generous clear space outside the lock. Completely transparent background, no cast shadow, no holder, no words or letters or numbers, no other objects, no backplate, no scenery, no aura or halo. The references are only for painting style.",
+  "refs": [
+    "masters/september-ward.png",
+    "masters/september-cab.png",
+    "masters/july-archive.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 886
+}

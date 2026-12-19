@@ -6,7 +6,7 @@
 
 1. Check the month in [tools/review.mjs](../tools/review.mjs). Run `npm ci`, `npm test`, `npm run review:site` and `node tools/check-film.mjs` with Node 24, Chrome and FFmpeg installed.
 2. Open `AATF-2026-Film.html`. Check the handoff into the new chapter, then seek to a late scene and open Sources. When the running time changes, update the watch link and timestamps in the README.
-3. Push to `dev` and open a pull request into `main`. Wait for **Check the film** to pass. Publishing is skipped on branches and pull requests.
+3. Push to `dev` and open a pull request into `main`. Wait for **Check the film** to pass. The check also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
 
 ## After merging
 

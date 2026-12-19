@@ -32,7 +32,7 @@ export class July{
     this.c=canvas.getContext('2d',{alpha:false})!
     const train=[a.engine,a.coach,a.waterfront]
     const pitch=[a.stadium,a.passenger]
-    const archive=[a.locker,a.strongroom,a['door-back']]
+    const archive=[a.locker,a.strongroom,a['door-front'],a['door-back']]
     const light=[a.rotunda,a.armillary]
     const game=[a.game,a.plaster]
     // Start the next load before the first frame of each camera move.

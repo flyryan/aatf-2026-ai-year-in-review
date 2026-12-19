@@ -1,0 +1,11 @@
+{
+  "prompt": "Draw 3 perfectly matching inbetween frames, NO more, in one horizontal strip, from the Skunky turn animation. The first image reference is the exact identity, eyes, cheeks, tufts and color of the character. Reproduce the exact face from that drawing, looking down at something lovely with the same smile. The second reference shows his turn. We need THREE new poses to fill the GAP between heads 3 and 4 of the second reference. All are almost profile, still round and looking to the LEFT. All are the same level, with eyes looking down and the same pose and expression. In the FIRST new drawing the far cheek is strongly foreshortened and the leftmost eye is half the width of the nearer one. SECOND new drawing: almost profile, a SLIVER of far eyeball is still visible, the far outline of his cheek is almost hidden by his nose. THIRD drawing: LEFT PROFILE, only one eye visible. Match his original dark ink and brushwork, slim wispy fur details, round chestnut-black shiny nose, softly upraised eyebrow, mouth open in a happy smile showing a tiny pink tongue. Round cream-colored cheeks with tufted tips. The swoop of white hair points left. No redesign or new details. Full isolated heads on transparent background, no necks or other body parts. Draw each head the same size filling its square with a little clean margin. Don't draw other elements, light glows, borders, lettering or labels.",
+  "refs": [
+    "masters/overture-wide.png",
+    "masters/september-portrait.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 3200
+}

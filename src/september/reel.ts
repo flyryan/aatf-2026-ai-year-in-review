@@ -9,17 +9,21 @@ import {type Shot,type Art,rooms} from './art.ts'
 import {Feature,cels} from './feature.ts'
 import {start,at,cuts,current,overlap,still,end} from './timing.ts'
 import {headline} from './captions.ts'
+import {londonView,prepareThames,releaseThames} from './flyover.ts'
 import {fly,station} from './flight.ts'
 import {bridge,bridgePoint} from './bridge.ts'
-import {tidy,target} from './kitchen.ts'
-import {hearings,disclosure,session,proposal,notice} from './records.ts'
+import {accord,firstMark,seal} from './accord.ts'
+import {city,sunPoint} from './city.ts'
+import {tidy,target,lid} from './kitchen.ts'
+import {hearings,session,proposal} from './records.ts'
+import {disclosure,notice} from './registry.ts'
 import {discover,nucleus} from './glass.ts'
 import {library,doorway,bank} from './papers.ts'
 import {slow,rising,escape,needle,dome,loop,firstPane,firefly} from './carriage.ts'
 import {recording,hub} from './recording.ts'
 import {folio,leaf,margin} from './fermat.ts'
 
-const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording,slow,rising,escape,library,library,library,discover,hearings,disclosure,tidy]
+const shots:Shot[]=[fly,fly,fly,bridge,folio,()=>{},recording,slow,rising,escape,library,library,library,discover,hearings,disclosure,tidy,accord,city,city]
 
 export class September{
   private c:C
@@ -28,24 +32,27 @@ export class September{
   private warm:(t:number)=>void
   private joining=false
   static async load(canvas:HTMLCanvasElement){
-    const [previous,art,feature]=await Promise.all([August.load(canvas),rooms(),loadCels('september',cels)])
-    return new September(canvas,previous,{...previous.london,...previous.playset,...art,...feature})
+    const [previous,art,feature]=await Promise.all([
+      August.load(canvas,(c,w,h,t,low)=>londonView(c,w,h,t-93,plates,low)),rooms(),loadCels('september',cels)])
+    const plates:Art={clinic:previous.clinic,...previous.playset,...art,...feature}
+    return new September(canvas,previous,plates)
   }
   get playset(){return this.previous.playset}
   constructor(private canvas:HTMLCanvasElement,private previous:August,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     const p=previous.character
-    const water=[a.river,a.vires],flight=[a.river,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
+    const water=[a.river,a.wharf,a.belfry],flight=[...water,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
     const actor=[a.witness,a.portrait,a.coat,a.paw]
-    const entries=[[a.thames,a.lookout],flight,clouds,[a.board,a.plaster],[a.folio],
+    const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
       [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
-      [a.blown],[a.council],[a.drawers],[a.kitchen,a.android,...actor],[a.vellum],[a.city],[a.city,a.ward,a.lookout]]
-    scene(start,entries[0])
-    scene(start+2.66,[...entries[0],...water])
-    scene(start+3.76,water)
-    scene(start+5.75,[...water,...flight])
-    scene(start+6.58,flight)
+      [a.blown],[a.council],[a.registry],[a.kitchen,a.android,a.grocer],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch,a.shackle]]
+    // Replace August's window view while the patient's last line is still
+    // visible. One camera draws the entire flight, including direct seeks.
+    const ready=streaming?()=>prepareThames(a):undefined
+    scene(start-3.26,[a.clinic,...entries[0]],ready)
+    scene(start,entries[0],ready)
+    scene(start+5.75,flight,ready)
     scene(start+11.71,[...flight,...clouds])
     scene(start+14.1,clouds)
     entries.forEach((images,i)=>{
@@ -64,7 +71,7 @@ export class September{
     })
     this.warm=ahead([...entries.map((pictures,i):[number,number,...HTMLImageElement[]]=>[
       cuts[i]-overlap[i],(cuts[i+1]??end)+(overlap[i+1]??0),...pictures]),
-      [2.66,6.6,...water],[11.71,14.2,...clouds]])
+      [-3.26,6.6,...water,a.balustrade],[11.71,14.2,...clouds]])
   }
   private feature(){
     if(!this.proof){
@@ -80,6 +87,8 @@ export class September{
     this.previous.prepareNext(time)
     const t=time-start
     this.warm(t)
+    if(t>14||t< -21)releaseThames()
+    if(!streaming&&t>=-6&&t<0)prepareThames(this.a)
     if(!streaming&&t>at.navier-8&&t<at.audio&&!this.proof)this.feature()
     this.proof?.prepareNext(t-at.navier)
   }
@@ -115,11 +124,14 @@ export class September{
       case 14:iris(nucleus(w,h,t),session(w,h,t),.097);break
       case 15:iris(proposal(w,h,t),notice(w,h,t),.058);break
       case 16:iris(notice(w,h,t),target(w,h,t),.16);break
+      case 17:iris(lid(w,h,t),firstMark(w,h,t),.17);break
+      case 18:iris(seal(w,h,t),sunPoint(w,h,t),.39);break
       default:wipe(c,layer,p,1,-.18)
     }
   }
   frameAt(time:number,low=false){
     const t=time-start
+    if(t<at.navier||t>=at.audio)this.proof?.invalidate()
     if(t<0){this.joining=t>=-1;this.previous.frameAt(time,low);return}
     if(t>1)this.joining=false
     const {width:w,height:h}=this.canvas,c=this.c

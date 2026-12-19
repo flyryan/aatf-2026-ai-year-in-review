@@ -7,7 +7,7 @@ import {chromium} from '@playwright/test'
 import {lead} from './previously-film.mjs'
 
 const url=process.argv[2]||pathToFileURL('AATF-2026-Film.html').href
-const source=readFileSync('working/overture/site/index.html','utf8')
+const source=readFileSync((process.env.REVIEW_OUTPUT||'working/overture/site')+'/index.html','utf8')
 const duration=Number(source.match(/id="position"[^>]+max="(\d+)"/)?.[1])
 const starts=[...source.matchAll(/data-jump="(\d+)" aria-label="Play from (\w+)"/g)].map(m=>[Number(m[1]),m[2]])
 assert.ok(duration>=705&&starts[0][0]===lead+52)

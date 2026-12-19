@@ -1,12 +1,12 @@
 # AATF’s 2026 AI Year in Review
 
-[**Watch the film**](https://2026.aatf.ai/) · Through August · 11:45 · [Run it locally](#run-it-locally)
+[**Watch the film**](https://2026.aatf.ai/) · Through September · 15:05 · [Start September at 11:45](https://2026.aatf.ai/#t=705) · [Run it locally](#run-it-locally)
 
 The [first 32 seconds](https://2026.aatf.ai/#t=1) take us back to the last line of our 2025 review. “2026 will be faster.” Skunky copies the prediction into his notebook. You can still see it there when he starts counting agents.
 
 In January, Boris Cherny ran five Claude Code sessions at once in his terminal. In the opening scene, Skunky counts them as five terminal windows light up, each with its own note. By July, a harp and a piano play those five notes as a train pulls out of the station.
 
-This browser film follows 2026 through the stories we covered in [AI News Daily](https://news.aatf.ai/). Open **Sources** during playback to pause on a story, check the reporting or jump to another date. September is still in production.
+This browser film follows 2026 through the stories we covered in [AI News Daily](https://news.aatf.ai/). Open **Sources** during playback to pause on a story, check the reporting or jump to another date.
 
 [![Skunky types at a wooden desk. On the monitor, snow falls around a windmill.](art/may/typing.webp)](https://2026.aatf.ai/#t=330)
 
@@ -24,13 +24,13 @@ In the first version, his arms disappeared below the frame. The paws at the keyb
 
 ## Follow a detail through the film
 
-**The windmill.** At [3:10](https://2026.aatf.ai/#t=190) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=601) and [August](https://2026.aatf.ai/#t=670), always starting where the marble last stopped. To open the bridge, you have to ring both bells. Turn one brass wheel and its neighbors turn the other way. The [rules and shortest solution](research/windmill.md) explain how it works and what an ARC-AGI-3 score measures.
+**The windmill.** At [3:10](https://2026.aatf.ai/#t=190) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=601), [August](https://2026.aatf.ai/#t=670) and [September](https://2026.aatf.ai/#t=725), always starting where the marble last stopped. To open the bridge, you have to ring both bells. Turn one brass wheel and its neighbors turn the other way. The [rules and shortest solution](research/windmill.md) explain how it works and what an ARC-AGI-3 score measures.
 
 **The music.** Listen to the [opening](https://2026.aatf.ai/#t=38), then [July’s train](https://2026.aatf.ai/#t=530). The [lead sheet](art/july/July.abc) gives the tune. The [cue sheet](art/july/music.md) marks the moment the cellos take over the rhythm of the wheels.
 
 **The greeting.** At [10:44](https://2026.aatf.ai/#t=644) a woman signs “Nice to meet you.” The phone translates, then Skunky waves. The [reference notes](art/august/README.md#the-greeting-at-1012) and [animation tests](tests/august.mjs) cover palm direction, fingertip contact and the pause before he answers.
 
-**The observatory.** In September’s work in progress, the camera rises out of a pool and swings around Skunky. Compare the [Blender camera study](tools/navier-blender.py) with the [browser animation](src/september/witness.ts). The [flow notes](art/september/flow.md) describe how the lights trace the vortex.
+**The observatory.** At [12:52](https://2026.aatf.ai/#t=772), the camera rises out of a pool and swings around Skunky. Compare the [Blender camera study](tools/navier-blender.py) with the [browser animation](src/september/witness.ts). The [flow notes](art/september/flow.md) describe how the lights trace the vortex.
 
 ## Run it locally
 
@@ -48,7 +48,7 @@ To work on a chapter, switch to `dev` and run `npm run dev`. Open `/august.html`
 
 ## Release a cut
 
-Work on [dev](https://github.com/flyryan/2026-ai-year-in-review/tree/dev). The [release script](tools/review.mjs) selects the last approved month. Try the September cut with `npm run review:site -- --september`. Change the selected month only when that cut is ready for the site.
+Work on [dev](https://github.com/flyryan/2026-ai-year-in-review/tree/dev). The [release script](tools/review.mjs) selects the last approved month. Run `node tools/review.mjs --check-preview` to build and check a newer cut when one is available. Change the selected month only when that cut is ready for the site.
 
 Open a pull request from `dev` to `main`. [GitHub Actions](https://github.com/flyryan/2026-ai-year-in-review/actions/workflows/film.yml) runs the tests and opens the film in Chrome. After the merge, it stages the build on Cloudflare, checks playback and audio seeking there, then switches the live homepage. An interrupted upload leaves the previous release in place.
 

@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.73343,
+  "totalUSD": 1.7802375,
   "masters": [
     {
       "name": "july-skyline",
@@ -140,6 +140,16 @@
       "alpha": false,
       "sha256": "3955c9d88c119f4ab959416f4495ec4a76738c1349448306a893c8fa88925bcc",
       "costUSD": 0.0508995
+    },
+    {
+      "name": "july-door-front",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "sha256": "0bd9d060d9788b6bd58ccc8d8eb548c87558bfba7077628497159f9476661635",
+      "costUSD": 0.0468075
     },
     {
       "name": "july-door-back",

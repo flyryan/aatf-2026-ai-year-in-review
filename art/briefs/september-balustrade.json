@@ -1,0 +1,12 @@
+{
+  "prompt": "Continue the first character drawing farther out to the left and down, using the identical face and same delighted expression and sunlit colors from the first reference. A single foreground cel of Skunky at the high brass railing of a moving airship, watching a tiny distant object up to our LEFT as he leans on the rail. The object is outside the drawing. From just behind his right shoulder in LEFT facing profile, same angle as reference 1. Show one eye, his nose and welcoming toothless smile, his charcoal coat and white stripe, familiar red neckerchief tails blowing RIGHT in the wind, his near circuit-patterned forearm bent at the elbow and his two small dark paws resting together naturally over the top rail. His belly behind it. His forearm connects shoulder to elbow to paw continuously. His eye catches the warm light. The low sunset from screen upper left gilds the fur. Show him from head to a little below waist, cut across torso at bottom frame edge. Leave minimal space on right. A strong foreground silhouette, HANDS rest on ONE level polished golden brass cylindrical handrail that extends left all the way out of the left image edge in a perfectly straight HORIZONTAL line about 70% of the way down. Two elegant thin antique dark steel vertical posts with brass collars rise from the bottom edge to support it. Empty space to the left above the railing. Gentle, thoughtful anticipation, crisp dark contours and hand-painted shading. Entirely transparent background, including between posts and arms. Isolated skunk and handrail only. Absolutely no scenery, aircraft, backdrop, buildings, platform, object in sky, sparks, text, frame or white border.",
+  "refs": [
+    "masters/august-lookout.png",
+    "masters/august-greeting.png",
+    "masters/august-thames.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1624
+}

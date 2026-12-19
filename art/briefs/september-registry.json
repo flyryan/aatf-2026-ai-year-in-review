@@ -1,0 +1,10 @@
+{
+  "prompt": "One full-bleed 16:9 hand-painted cel animation background, held still in the same Australian records office. Keep the attached frame exactly, same moody blue filing drawers, aged brass pulls, warm light from the arched window, architecture, linework, camera angle and perspective. Make exactly one change. Close the open drawer completely flush with its neighbors so every drawer front is aligned on the same plane and the grid is continuous. All the files are inside out of sight. No protrusions, no visible papers, no people, no light on the drawers, labels blank, no writing.",
+  "refs": [
+    "masters/september-drawers.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

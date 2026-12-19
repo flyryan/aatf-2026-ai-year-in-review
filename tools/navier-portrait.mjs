@@ -1,271 +1,311 @@
-// Head loft and hand-registered texture coordinates. Run with --bake to
-// update the film, or without it to check ten angles on a contact sheet.
-import {model,texture,bake,bell,color,lerp,blend,sat} from './navier-mesh.mjs'
-import {portraitSheet} from '../src/september/pose.ts'
+// The head turns a little less than the body. Ink each view on the same
+// camera arc as the coat. The mouth, lashes and white tufts need their own
+// silhouettes as the lens clears the far cheek. Projecting a single profile
+// onto a sphere folds those details across his nose.
+//
+// Drawings measured in a 360-unit square from september-portrait, the
+// september-inbetweens study and the witness painting in its bind pose.
+// Run with --bake to publish the atlas, without for a contact sheet.
+import sharp from 'sharp'
+import {mkdir} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {smooth as ease} from '../src/stage/math.ts'
+import {portraitSheet,profileEye} from '../src/september/pose.ts'
 
-const {loft,shapes}=model()
-const heroAt=await texture('public/september/witness.webp',820)
-const sample=await texture('art/september/september-portrait.webp',460,'height')
-const deg=Math.PI/180
-const high=13*deg,rearAngle=106
-const endSin=Math.sin(deg*rearAngle),endCos=Math.cos(deg*rearAngle)
-const dx=.57*Math.cos(32*deg),dy=.57*Math.sin(32*deg)
-// The final painting and the front sheet share a coordinate system.
-// u is the projection on the horizontal axis of the final camera.
-function profile(u,y){
-  const px=392+dx*u-dy*(y-230),py=248+dy*u+dx*(y-230)
-  if(px<235||px>536||py<112||py>339||py>326&&px>459)return null
-  return heroAt(px,py)
-}
+const root=fileURLToPath(new URL('../',import.meta.url))
+const poses=[0,.29,.47,.714,1]
+const num=/-?(?:\d*\.)?\d+/g
+const ink='#181318'
+const fixed=x=>Number(x.toFixed(3))
 
-// Sections are indexed by height on the profile so the little concavity
-// under the muzzle survives in silhouette. Front and side measurements
-// determine each point's depth. This mesh is fixed for the whole turn.
-loft('Fur',[
- // height, width, silhouette, temple, back, lip width calibration
- [74,.2,-5,-4,-3,100],[82,34,-27,-17,23,100],[110,74,-71,-18,76,100],
- [139,112,-102,-14,112,100],[165,130,-123,-9,130,100],
- [180,137,-133,-7,141,100],[207,143,-142,-3,147,100],
- [235,148,-143,-2,149,100],[266,155,-146,2,149,100],
- [274,159,-151,4,148,100],[280,164,-164,5,148,100],
- [288,170,-176,6,146,100],[305,177,-180,8,144,96],
- [323,178,-183,8,141,89],[335,178,-182,9,124,82],
- [343,176,-178,10,108,75],[350,174,-172,10,96,65],
- [355,172,-167,10,88,53],[360,169,-159,9,81,54],
- [363,166,-150,8,76,53],[365,164,-131,7,72,52],
- [367,162,-119,6,70,51],[370,158,-112,4,66,50],
- [375,151,-111,0,59,47],[381,143,-110,-7,48,42],
- [387,132,-111,-13,39,34],[392,120,-113,-21,31,25],
- [398,102,-114,-32,23,17],[403,87,-111,-37,14,14],
- [411,46,-101,-57,-2,14],[414,23,-85,-66,-37,14],
- [414.5,.2,-71,-70,-69,14]
-],230,256,([v,r,left,right,back,lip],s,c)=>{
-  const x=r*s,a=Math.abs(x),q=Math.abs(s)
-  const fore=left+(right-left)*(1-c)
-  let u=right-(back-right)*c
-  if(c>0){
-    const socket=lerp(left,Math.max(left,-143),blend(1,37,a))+.223*a+.0038*a*a
-    const slope=blend(145,197,v)*blend(324,307,v)
-    const flatter=Math.max(-143,left)+2.8+.288*a+.00239*a*a
-    const ridge=lerp(socket,flatter,slope*blend(2,37,a))
-    const orbital=lerp(ridge,fore,blend(.64,.981,q))
-    // Each half of the smile recedes into the side of a round muzzle.
-    const t=Math.min(1,a/lip),g=t*t*(1.37-.37*t)
-    const corner=lerp(-95,-106,blend(379,397,v))
-    const lobe=blend(310,350,v)*blend(380,365,v)
-    const m=blend(345,360,v)
-    const cheek=Math.min(31,.57*lip)
-    const outward=Math.max(0,(a-cheek)/(lip-cheek))
-    const tip=left+(13+21*m)*blend(cheek,0,a)
-    let jaw=lerp(lerp(left,corner,g),lerp(tip,corner,Math.pow(outward,1.51)),lobe)
-    if(a>lip)jaw=lerp(corner,right,Math.pow((a-lip)/(r-lip),.96))
-    u=lerp(fore,orbital,blend(136,180,v)*blend(318,296,v))
-    u=lerp(u,jaw,blend(293,322,v)*blend(407,393,v))
+// Use one-sided slopes at the ends. Inside the arc, set the tangent to
+// zero at each extremum so even a tiny eyelid cannot fold over itself.
+function tween(angle){
+  const j=Math.max(0,poses.findIndex(a=>a>=angle)-1)
+  const dt=poses[j+1]-poses[j],p=(angle-poses[j])/dt
+  function value(...a){
+    const slope=i=>(a[i+1]-a[i])/(poses[i+1]-poses[i])
+    const smooth=(x,y)=>x*y>0?2*x*y/(x+y):0
+    const d=slope(j),l=j?smooth(slope(j-1),d):d,r=j<poses.length-2?smooth(d,slope(j+1)):d
+    return fixed(a[j]+dt*(p*p*(3-2*p)*d+p*(1-p)*(l*(1-p)-r*p)))
   }
-  const z=(a*endCos-u)/endSin-30*blend(81,157,-x)*blend(211,276,v)*blend(369,326,v)*blend(-.24,.24,c)
-  const rounded=.00119*Math.max(0,52-a)**2*blend(400,414,v)
-  const y=230+(v-230-Math.sin(high)*(a*endSin+z*endCos))/Math.cos(high)-rounded
-  return [x,y,z]
-})
-loft('Nose',[
- [302,.6,174,175],[306,21,171,193],[312,31,166,198],[320,36,165,201],
- [329,32,167,198],[338,24,171,194],[345,11,177,189],[347,.6,184,185]
-],68,46,([y,r,b,f],s,c)=>[s*r*1.057,y,(b+f)*.5+c*(f-b)*.5])
-for(const side of [1,-1]){
-  loft('Ear',[
-    [92,.5,135,1],[98,22,135,13],[111,35,135,21],[133,41,132,25],
-    [157,40,128,26],[180,33,124,17],[198,17,125,10],[200,1,123,1]
-  ],82,52,([y,r,x,h],s,c)=>side<0
-    ?[-x-r*s,143+(y-143)*.91,-86-r*s*.54+h*c*1.19]
-    :[x+r*s,y,-50-1.19*r*s+h*c*1.5+(y-142)*.275])
-}
-function locks(rows,side=1,stock='Locks'){
-  loft(stock,rows,42,40,([t,x,y,z,r,h,theta],s,c)=>{
-    const a=theta*deg
-    const w=x+r*s
-    return [side*w,y+h*c*Math.cos(a),z+h*c*Math.sin(a)-(side<0?49*blend(94,167,w)*blend(-77,-25,z):0)]
-  })
+  function trace(...keys){
+    const points=keys.map(s=>s.match(num).map(Number))
+    if(keys.length!==poses.length||keys.some(s=>s.replace(num,'')!==keys[0].replace(num,'')))throw Error('Check the strokes at '+keys[0])
+    let n=0
+    return keys[0].replace(num,()=>{const i=n++;return String(value(...points.map(row=>row[i])))})
+  }
+  return {value,trace}
 }
 
-// A lock grows from a rounded pad at the crown to a fine point. Its
-// cross-section is elliptical in the plane normal to the sweep.
-function tuft(slices,kind='Locks'){
-  loft(kind,slices,64,44,([t,x0,u0,v0,w,h,a],s,c)=>{
-    const x=x0+w*s
-    const u=u0+h*c*Math.sin(deg*a)
-    const v=v0+h*c*Math.cos(deg*a)
-    const z=(endCos*x-u)/endSin
-    const y=230+(v-230-Math.sin(high)*(endSin*x+endCos*z))/Math.cos(high)
-    return [x,y,z]
-  })
-}
-// Sweep the crown back behind the ears, with a pair of raised points.
-tuft([[0,2,92,123,5,1,0],[1,0,44,103,58,26,-27],[2,0,-6,91,68,32,0],[3,-2,-53,96,66,32,8],[4,-28,-89,124,33,22,33],[5,-31,-108,151,.5,.3,52]])
-tuft([[0,5,65,103,12,3,-42],[1,12,29,86,38,21,-34],[2,10,-5,62,29,15,-28],[3,10,-31,49,14,7,-18],[4,27,-49,34,.4,.3,-12]])
-tuft([[0,28,82,131,6,2,-48],[1,29,69,99,25,15,-38],[2,21,55,75,14,10,-36],[3,-5,49,48,.5,.1,-52]])
-// Three tips define the silhouette from the gallery. Their depth keeps
-// the fringe above the brow in the much lower, head-on view from the pool.
-tuft([[0,9,52,106,6,1,-9],[1,5,4,91,45,22,0],[2,1,-60,73,35,15,2],[3,-13,-101,76,18,10,17],[4,-26,-145,94,.2,.2,28]])
-tuft([[0,7,31,112,8,1,-21],[1,16,-23,102,47,22,-12],[2,12,-83,99,39,17,15],[3,-14,-121,115,19,12,33],[4,-17,-157,145,.32,.24,57]])
-tuft([[0,21,26,108,7,2,-14],[1,20,-31,118,41,26,0],[2,6,-95,125,24,21,21],[3,-8,-132,144,14,11,34],[4,-7,-164,170,.35,.21,45]])
-tuft([[0,44,10,127,12,2,-18],[1,23,-25,120,41,27,-13],[2,38,-79,116,29,20,8],[3,34,-115,129,18,13,22],[4,30,-141,153,.51,.15,45]])
-tuft([[0,40,32,119,4,2,-25],[1,46,7,110,38,28,-18],[2,53,-46,111,44,28,-12],[3,56,-84,123,24,14,12],[4,51,-118,161,.37,.3,34]])
-tuft([[0,21,28,158,10,2,-36],[1,47,21,116,46,31,-22],[2,58,-15,114,40,26,10],[3,64,-54,132,24,12,20],[4,70,-77,155,.5,.2,28]])
-// The short strands over his temples splay sideways.
-tuft([[0,43,65,132,6,3,8],[1,64,56,132,19,24,-27],[2,58,15,116,20,25,-20],[3,68,-26,132,16,14,-6],[4,96,-51,150,.4,.2,31]])
-tuft([[0,37,64,127,5,1,-21],[1,12,33,86,15,24,-20],[2,-22,2,73,29,17,-13],[3,-67,-11,80,19,11,11],[4,-89,-21,97,.4,.3,32]])
-tuft([[0,23,43,116,4,1,0],[1,7,26,88,25,14,5],[2,-21,-6,69,33,14,-3],[3,-62,-28,56,20,12,12],[4,-80,-48,51,.5,.2,32]])
-tuft([[0,30,60,105,5,2,-24],[1,4,-9,85,33,26,-16],[2,-27,-47,91,37,28,-22],[3,-52,-99,113,12,19,-41],[4,-49,-119,140,.21,.3,-57]])
-tuft([[0,3,-16,104,5,3,18],[1,26,-66,115,27,15,33],[2,19,-109,119,21,14,36],[3,17,-137,136,.23,.4,43]])
-// Darker locks break up the back edge of the stripe.
-tuft([[0,-56,106,180,11,1,0],[1,-25,149,182,42,23,-25],[2,-19,166,209,24,12,-27],[3,-28,195,236,.5,.3,20]],'Cowl')
-tuft([[0,-44,129,204,10,2,-8],[1,-29,150,222,44,26,-23],[2,-8,169,250,28,16,-10],[3,-22,182,278,.47,.25,14]],'Cowl')
-tuft([[0,-60,112,245,9,4,22],[1,-40,135,252,36,19,2],[2,-29,146,279,39,20,13],[3,-26,127,319,27,11,16],[4,-36,109,337,.4,.5,43]],'Cowl')
-tuft([[0,13,33,98,4,2,0],[1,4,-14,87,34,17,-10],[2,-32,-26,68,34,12,-6],[3,-69,-48,65,20,9,25],[4,-92,-56,68,.2,.2,0]])
-tuft([[0,44,-65,343,23,4,20],[1,25,-58,382,31,19,0],[2,9,-40,404,24,11,0],[3,-1,-24,410,.5,.4,30]],'Nape')
-// Small tapered wisps grow out of the cheekbone and turn towards the ear.
-for(const side of [-1,1]){
-  locks([[0,123,278,34,8,5,4],[1,145,268,36,21,17,12],[2,158,260,-11,25,6,23],[3,190,254,-45,.28,.3,0]],side,'Cheek')
-  locks([[0,122,292,46,21,11,2],[1,141,281,12,42,18,2],[2,169,279,-18,18,11,1],[3,191,302,-65,.23,.27,1]],side,'Cheek')
-  locks([[0,92,300,51,15,8,4],[1,124,302,37,53,31,4],[2,152,306,-24,27,21,16],[3,173,341,-64,.4,.3,0]],side,'Cheek')
+function portrait(angle,pixels){
+  const {value:v,trace}=tween(angle)
+  const side=ease(.4,.68,angle),back=ease(.68,1,angle)
+  const marks=[],defs=[]
+  function path(d,fill,width=0,stroke=ink,opacity=1){
+    marks.push(`<path d="${d}" fill="${fill}" stroke="${width?stroke:'none'}" stroke-width="${width}" opacity="${opacity}"/>`)
+  }
+  function oval(x,y,rx,ry,fill,stroke='none',width=0,rot=0){
+    marks.push(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" transform="rotate(${rot} ${x} ${y})"/>`)
+  }
+  function start(transform='',opacity=1){marks.push(`<g transform="${transform}" opacity="${opacity}">`)}
+  function clip(d){
+    const id='c'+defs.length
+    defs.push(`<clipPath id="${id}"><path d="${d}"/></clipPath>`)
+    marks.push(`<g clip-path="url(#${id})">`)
+  }
+  function end(){marks.push('</g>')}
+  function grad(stops,attribute='x2="0" y2="1"',type='linearGradient'){
+    const id='g'+defs.length
+    const colors=stops.split(' ')
+    defs.push(`<${type} id="${id}" ${attribute}>`+colors.map((color,i)=>
+      `<stop offset="${i/(colors.length-1)}" stop-color="#${color}"/>`).join('')+`</${type}>`)
+    return 'url(#'+id+')'
+  }
+  const warm=grad('6f5944 473b32 302b2b 22212b 191822','cx=".34" cy=".28" r=".75"','radialGradient')
+  const earTone=grad('71563c 3b302b 282228 211f27')
+  const blade=grad('fff6dc fffbed f9efdc d7cbbd b6b0af 8d8990','x1=".35" x2=".95" y2=".64"')
+  const plush=grad('fffbeb fff8e6 f8eed9 ecdccd d0c2b6 b1aaab','cx=".36" cy=".32" r=".7"','radialGradient')
+  function ear(x,y,w,h,turn,side=1){
+    start(`translate(${x} ${y}) rotate(${turn}) scale(${w/31*side} ${h/37})`)
+    path('M-29 -2C-29 -36 6 -50 23 -27C41 -2 27 35 6 36Q-31 38 -29 -2Z',earTone,3.4)
+    path('M-12 -29Q10 -44 24 -20Q7 -38 -12 -29','#b5a086')
+    path('M-21 -1C-15 -37 24 -33 21 1Q19 25 -2 27L2 21L-7 20Q6 6 -2 10L-11 14Q1 -5 -21 -1Z',grad('241c23 403138 785446 a4775e'),2.4)
+    path('M-4 18Q4 -5 12 -7Q20 3 10 17Q0 24 0 19Z','#d9a377',0,ink,.3)
+    end()
+  }
+
+  // The far ear passes behind the skull before reappearing behind the stripe.
+  ear(v(76,91,95,177,255),v(110,111,116,116,121),v(30,24,20,20,21),37,-19,-1)
+  oval(v(192,227,229,234,272),v(135,135,135,125,110),28,39,earTone,ink,3,-14)
+  const skull=trace(
+    'M52 211 C76 189 63 141 102 107 C139 76 214 63 264 115 C296 145 283 186 312 201 Q327 220 312 249 Q288 299 201 300 Q96 326 52 211Z',
+    'M51 211 C80 197 53 150 95 110 C132 73 218 55 264 101 C302 140 284 169 317 196 Q327 225 308 249 Q286 291 198 304 Q90 322 51 211Z',
+    'M51 212 C73 201 53 151 94 111 C134 73 212 55 265 99 C301 127 286 169 324 199 Q332 220 315 249 Q281 296 192 307 Q90 320 51 212Z',
+    'M61 224 C96 214 70 159 112 117 C161 66 226 56 271 107 C306 147 294 198 321 214 Q315 219 309 213 Q288 307 185 307 Q104 325 72 224Z',
+    'M75 224 C87 205 65 155 112 108 C161 61 234 52 277 107 C302 139 304 171 324 185 Q318 189 311 185 Q322 273 177 316 Q86 314 75 224Z')
+  path(skull,warm,3.6)
+  path(trace(
+    'M181 115 Q237 115 252 164 Q248 153 239 151 Q256 171 253 193 Q260 189 271 197 Q264 161 266 145 Q233 112 181 115Z',
+    'M164 99 Q229 102 259 164 Q253 154 245 154 Q262 172 256 195 Q269 189 278 199 Q266 170 270 146 Q237 98 164 99Z',
+    'M147 94 Q220 94 254 147 Q252 142 238 141 Q263 168 257 185 Q267 181 281 188 Q268 158 271 137 Q236 92 147 94Z',
+    'M125 99 Q202 84 237 139 Q229 135 218 133 Q242 151 246 183 Q254 177 271 187 Q260 158 257 131 Q221 78 125 99Z',
+    'M108 92 Q203 80 246 135 Q237 127 224 127 Q247 144 248 167 Q257 157 268 174 Q260 146 249 118 Q176 77 108 92Z'), '#918179',0,ink,.1)
+  if(back>0){
+    start('',back)
+    path('M165 83Q290 58 307 171L297 162Q321 196 312 217L302 202Q304 240 281 265Q262 257 246 247Q215 143 165 83Z','#26242d',2.6)
+    end()
+  }
+
+  // Cool stripe rolls over the nape and is joined to the crown. The near
+  // ear travels over that stripe rather than changing texture as it turns.
+  if(angle>.48){
+    const k=ease(.48,1,angle)
+    start('',ease(.48,.64,angle))
+    clip(skull)
+    start(`translate(${315-97*k} 74) scale(${k} 1)`)
+    path('M-69 7Q83 -21 95 120L83 110Q98 143 88 167L83 154Q76 189 47 202Q25 177 32 130L23 145C22 73 -24 38 -69 7Z',grad('ede7dd d4ced0 bdb7bf 928990 6e6770'))
+    path('M-29 14Q28 29 57 96L50 87Q68 121 63 143Q55 75 -29 14','#f0e9e2',0,ink,.33)
+    path('M21 42Q66 76 81 130Q74 86 21 42','#f0e9e2',0,ink,.35)
+    end()
+    end()
+    end()
+  }
+
+  // In front the far eye looks inward. The bridge of his nose occludes
+  // the entire socket and then the far cheek. Keep the iris inside the lid.
+  function eye(x,y,width,height,irisX,irisY,irisWidth,flip=false){
+    const k=width/54,dy=height/64
+    start(`translate(${x} ${y}) scale(${flip?-k:k} ${dy})`)
+    const white=profileEye.path
+    path('M-28 -18C-24 -48 15 -52 25 -18Q13 -37 -12 -28Z','#6c5545',0,ink,.2)
+    path('M-23 -24Q-5 -52 17 -28Q-6 -47 -23 -24','#4b3b33')
+    path(white,grad('adaaa9 f7f6ef fffcf7 fbf5e7'),2.3)
+    clip(white)
+    oval(irisX,irisY,irisWidth,20.5,grad('0b080c 100e12 211211 653719 a75c29'),ink,2.4)
+    oval(irisX-.54,irisY-1.2,irisWidth*.67,14.1,'#100c10')
+    oval(irisX+irisWidth*.37,irisY-9.3,Math.min(3.75,irisWidth*.32),4.2,'#fffee9','none',0,-22)
+    oval(irisX+irisWidth*.57,irisY-2.4,1.35,1.61,'#fff0b6')
+    end()
+    path('M-25 -12Q-20 -38 6 -35C18 -34 21 -23 33 -30Q30 -22 24 -21Q24 -13 26 -8Q18 -29 2 -29Q-13 -31 -25 -12Z','#171317')
+    path('M-23 -9Q-19 -30 -9 -31L-22 -34L-18 -30Z',ink,0,ink,.27+side*.73)
+    end()
+  }
+  const farWidth=1-ease(.423,.525,angle)
+  if(farWidth>0){
+    clip(skull)
+    const x=v(119,94,68,36,36),y=195
+    const w=v(1,.68,.42,.22,.14)*farWidth
+    start(`translate(${x} ${y}) scale(${w} 1)`)
+    path('M-46 19C-63 -33 -21 -92 9 -76Q47 -56 46 32Q26 53 -4 55Z',grad('f5ebd7 fff9e9 faedd9 f5e3d0'))
+    path('M-29 -44C-20 -69 4 -81 16 -60Q-10 -67 -29 -44Z','#201717',.85)
+    end()
+    eye(x,y,53*w,62,v(-10,-4.5,2,3,3),11,14,true)
+    end()
+  }
+  const mask=trace(
+    'M198 221 C192 191 200 125 235 116 C272 107 296 165 276 207 Q243 201 218 233Z',
+    'M136 222 C148 161 143 131 184 116 C221 103 268 163 243 204 Q196 207 176 237Z',
+    'M97 224 C107 166 115 128 150 117 C190 105 237 163 212 207 Q177 204 162 236Z',
+    'M90 222 C96 156 116 119 139 118 C169 117 213 174 184 213 Q162 206 143 238Z',
+    'M74 224 C81 190 77 125 100 140 C120 149 146 191 129 225 Q121 222 105 238Z')
+  path(mask,grad('f1e9db fcf6e4 f9f4e7 f3e4cd'))
+  clip(mask)
+  path(mask,'none',6,'#716355',.13)
+  end()
+  path(trace(
+    'M223 135 C224 116 252 120 265 147 Q248 127 223 135Z',
+    'M180 135 C183 115 214 122 226 147 Q207 126 180 135Z',
+    'M150 131 C156 111 188 122 199 144 Q175 124 150 131Z',
+    'M122 133 C127 115 155 127 166 148 Q147 127 122 133Z',
+    'M89 153 C95 132 114 150 120 167 Q102 142 89 153Z'),'#231a18',1.1)
+  const near=profileEye
+  eye(v(240,195,165,132,near.x),v(195,195,195,195,near.y),
+    v(53,55,54,47,near.width),v(64,63,64,63,near.height),
+    v(-10,-11,-12,-13,near.irisX),v(10,12,12.3,12.4,near.irisY),v(15,14,14,12,12))
+
+  // Ink the contour of the tufts and jaw on the visible side. The outline
+  // under the smile becomes the silhouette when the far cheek rolls away.
+  const jaw=trace(
+    'M39 204 Q52 202 63 192 Q70 188 84 205 Q92 211 95 211 Q139 219 154 227 Q181 216 204 228 Q227 211 266 208 Q295 190 323 204 L313 209 Q329 219 327 235 L317 227 Q326 245 311 264 L310 251 C298 294 237 299 212 313 Q174 328 151 311 Q128 303 107 298 Q80 290 68 281 C60 274 55 270 50 251 L49 263 Q35 249 43 227 L32 236 Q33 218 47 207Z',
+    'M47 206 Q59 205 70 194 Q76 200 79 204 Q87 211 91 214 Q99 217 104 222 Q121 213 144 230 Q174 211 208 209 Q276 175 322 208 L307 206 Q324 218 319 246 L310 232 Q313 256 297 268 L299 254 C276 290 225 295 177 315 Q147 329 126 309 Q112 305 91 297 Q75 291 66 286 C55 280 49 275 47 255 L43 262 Q38 245 50 228 L39 235 Q40 223 54 210Z',
+    'M52 222 Q61 220 65 209 Q63 209 72 217 Q76 220 79 221 Q82 221 85 222 Q94 216 115 230 Q155 208 190 209 Q267 175 322 212 L304 209 Q321 222 319 246 L310 234 Q312 255 297 268 L298 254 C273 291 214 299 164 315 Q132 327 112 308 Q100 300 88 294 Q80 289 78 286 C76 282 75 281 72 280 L61 276 Q51 267 47 256 L46 251 Q43 233 52 222Z',
+    'M35 232 Q55 225 67 217 Q78 216 87 219 Q95 220 98 222 Q103 222 106 223 Q116 221 128 228 Q150 210 186 208 Q214 181 265 199 L252 201 Q280 202 289 220 L274 217 Q296 226 291 248 L281 236 C282 279 228 308 164 307 Q146 307 132 313 Q117 318 107 309 Q103 304 106 296 C107 290 108 283 103 277 L87 280 Q67 283 55 276 L51 273 Q37 265 32 252Z',
+    'M43 231 Q63 226 71 216 Q78 215 81 221 Q85 224 89 224 Q93 226 93 226 Q93 229 94 230 Q114 222 125 222 Q148 210 165 216 L151 221 Q180 221 193 236 L181 233 Q199 244 200 263 L186 254 C191 293 154 307 136 310 Q128 311 117 312 Q105 312 98 305 Q97 302 101 296 C102 291 102 283 95 278 L84 280 Q71 280 62 275 L54 270 Q43 261 42 251Z')
+  path(jaw,plush)
+  clip(jaw)
+  // Cold reflected light on the far rim with warm, broken brushwork inside.
+  path(jaw,'none',16,'#69584d',.052)
+  const curl=trace(
+    'M277 208 Q305 194 331 205 Q311 203 307 212 Q327 213 333 246 Q320 231 314 230 Q322 259 302 286 L302 266 Q283 306 194 316 C244 295 285 271 287 239 L292 246 Q297 224 277 208Z',
+    'M218 208 Q277 168 327 208 Q313 201 296 206 Q321 210 329 257 Q325 247 306 231 Q317 250 285 290 L289 270 Q254 299 166 322 C209 299 256 268 263 232 L270 244 Q272 209 218 208Z',
+    'M199 207 Q264 166 326 211 Q312 205 285 210 Q317 216 324 262 Q322 249 305 233 Q317 258 280 292 L285 272 Q245 306 144 322 C219 297 253 256 252 229 L261 237 Q255 205 199 207Z',
+    'M190 207 Q240 172 285 200 Q264 197 244 204 Q275 204 303 227 Q288 217 267 218 Q303 238 297 272 L281 249 Q288 300 143 316 C209 294 238 260 234 238 L242 243 Q228 217 190 207Z',
+    'M128 225 Q163 198 178 213 Q160 219 152 221 Q187 219 202 237 Q193 235 177 232 Q211 253 201 272 L186 255 Q203 301 105 321 C132 306 156 285 156 261 L164 268 Q165 240 128 225Z')
+  path(curl,grad('fceedb cfc8c4 bab6b6 9998a1'),0,ink,.73)
+  path(curl,'none',4,'#d4c9b8',.22)
+  path(curl,'none',1.6,'#eadfcd',.25)
+  // Broken light along the temple, cheek tips and chin follows the
+  // underlying angles. Keep the bright rim inside the silhouette.
+  start(`translate(${v(269,252,243,199,132)} ${v(206,202,202,204,221)}) scale(${v(.95,1.14,1.26,1.36,.84)} 1)`,.54)
+  path('M-6 6Q19 -3 31 -4Q19 -7 7 -4Q33 -9 57 8Q27 -6 -6 6','#fff8e2')
+  path('M15 3Q37 14 50 27Q46 19 40 14Q59 23 64 35Q64 13 15 3','#faf3e3')
+  path('M14 9Q35 26 34 51Q29 34 27 36Q35 49 19 60Q29 31 14 9','#fff8eb')
+  path('M-66 109Q2 76 21 53Q7 82 -66 109','#f8ecdc')
+  path('M27 24Q40 47 31 70Q52 39 27 24','#eddfd1')
+  end()
+  const faceX=v(180,117,81,54,58),faceY=v(241,241,241,241,238)
+  start('',.25)
+  oval(faceX,faceY,70,31,grad('fff9e7 fbf4e5 fbeeda','cx=".5" cy=".5" r=".65"','radialGradient'))
+  end()
+  end()
+  const lip=trace(
+    'M144 274 Q160 281 180 273 Q218 289 239 248 C217 284 205 307 180 307 Q158 307 144 274Z',
+    'M113 274 Q127 282 146 280 Q175 280 198 248 C187 273 178 313 145 304 Q135 304 113 274Z',
+    'M82 274 Q95 280 112 280 Q143 282 169 248 C160 273 145 313 115 304 Q105 302 82 274Z',
+    'M102 278 Q105 277 108 274 Q127 266 142 248 C136 273 128 300 109 302 Q110 291 102 278Z',
+    'M94 276 Q95 276 97 271 Q104 266 106 262 C114 273 111 293 98 301 Q104 285 94 276Z')
+  path(lip,grad('221319 511c21 8a3436'),2.7)
+  clip(lip)
+  const tongueX=v(180,160,130,122,106)
+  start(`translate(${tongueX} 303) rotate(${v(0,-30,-33,-42,-49)})`)
+  path('M-34 -7Q-29 -22 -2 -15Q24 -20 37 -4V12H-34Z',grad('c46455 f38e7a ffad99'),1.55,'#681e25')
+  path('M-11 -16Q-4 -17 1 -8Q1 -15 6 -16','#94342d')
+  end()
+  end()
+  const cornerX=v(240,198,169,142,106),cornerY=v(248,248,248,248,262)
+  function dimple(x,y,s){
+    start(`translate(${x} ${y}) scale(${s} ${Math.abs(s)})`)
+    path('M-12 1Q-4 -8 16 3', 'none',7,'#816554',.22)
+    path('M-11 -1Q2 -9 16 4Q4 1 -11 -1Z',ink,1.03)
+    end()
+  }
+  dimple(cornerX,cornerY,v(1,1,1,1,.69))
+  // Draw both lobes of the muzzle on one curve. After the nose clears
+  // the outer cheek, the lower edge is the silhouette of this same curve.
+  const corner=v(120,82,50,39,43)
+  const recess=ease(.456,.535,angle)
+  if(recess<1){
+    // The split below the nose travels along the first arc of the lip.
+    // Attaching the strokes here avoids two diverging lines at half turn.
+    const [u,v0,x1,y1,x2,y2]=lip.match(num).map(Number)
+    const p=ease(.012,.187,angle),q=1-p
+    const x=p*p*u+2*p*q*x1+q*q*x2,y=p*p*v0+2*p*q*y1+q*q*y2
+    path(`M${v(180,111,73,46,46)} 258 Q${x-1} 267 ${x} ${y} M${u} ${v0} Q${v(129,91,59,52,52)} ${266+ease(.126,.29,angle)*v(24,24,16,9,9)} ${corner} 249`, 'none',2.55,'#20151b',1-recess)
+    dimple(corner,249,-v(1,.66,.3,.05,.05)*(1-recess))
+  }
+  const tip=jaw.indexOf('L'),point=jaw.substring(0,tip).trim().split(' ').slice(-2).join(' ')
+  // A small line of warm shadow tucks the nose into the cheek, turning
+  // into the actual edge of the snout once the far eye is hidden.
+  if(side>0){
+    const bridge=jaw.slice(0,jaw.indexOf('Q',jaw.indexOf('Q')+1))
+    path(bridge,'none',2.4,ink,ease(.46,.55,angle))
+  }
+  path('M'+point+' '+jaw.slice(tip,-1)+' L'+jaw.slice(1,jaw.indexOf('Q')),'none',2.64)
+
+  // The muzzle has a fixed bridge but the polished top of the nose turns
+  // into silhouette. Its specular spot stays on the lit edge.
+  const nose=trace(
+    'M153 243 C153 224 206 225 207 243 C208 253 191 263 181 264 Q161 261 153 243Z',
+    'M87 244 C88 227 136 229 137 244 C137 255 119 265 111 264 Q89 262 87 244Z',
+    'M49 244 C51 226 96 229 96 244 C96 255 79 266 72 264 Q53 262 49 244Z',
+    'M21 235 C20 221 54 221 53 234 C53 241 44 245 40 258 Q25 256 21 235Z',
+    'M36 237 C37 227 52 225 54 230 C57 238 50 239 49 252 Q37 249 36 237Z')
+  path(nose,grad('705341 433329 211a17 0d0d10 33231f'),2.85,'#151015')
+  clip(nose)
+  const highlight=v(180,106,69,34,43)
+  const w=v(20,17,16,9,6),y=v(238,239,239,232,233)
+  oval(highlight,y,w,w*.23,grad('f6d9ad 6c5240'), 'none',0,-3)
+  oval(highlight-w*.2,y-.74,w*.55,w*.115,'#fae3c4')
+  oval(v(199,130,89,47,52),v(253,255,255,249,244),6.73,3.62,'#110d0d','none',0,-38)
+  end()
+  ear(v(283,282,277,242,176),v(110,111,113,122,141),v(30,30,31,31,27),v(37,39,39,38,40),v(18,27,27,19,-7))
+  const hair=trace(
+    'M253 103 Q222 84 190 112 Q194 99 204 90 Q177 100 173 136 Q157 123 160 94 Q149 102 145 120 Q135 101 141 82 Q119 81 109 87 Q119 59 149 58 Q136 49 125 48 Q151 33 196 47 Q189 35 180 30 Q208 35 226 62 Q224 56 229 48 Q233 76 253 103Z',
+    'M252 100 Q210 76 156 111 Q164 97 170 93 Q143 99 125 136 Q112 112 126 85 Q100 93 91 107 Q95 79 132 65 Q105 65 96 71 Q116 44 163 50 Q156 40 144 31 Q192 28 218 59 Q215 47 218 36 Q225 57 237 67 Q241 71 244 75 Q251 88 252 100Z',
+    'M246 100 Q199 76 134 108 Q140 99 151 90 Q108 104 101 133 Q92 111 102 86 Q84 90 67 106 Q77 76 108 66 Q88 63 79 67 Q104 42 150 52 Q140 39 132 30 Q169 31 199 58 Q197 44 201 36 Q211 57 223 65 Q230 70 236 76 Q242 88 246 100Z',
+    'M232 98 Q191 83 129 106 Q138 95 150 91 Q110 104 91 128 Q93 111 103 93 Q91 93 79 105 Q84 75 124 62 Q108 58 97 61 Q125 36 180 56 Q171 42 153 31 Q190 34 215 59 Q211 50 214 38 Q221 61 234 69 Q244 76 250 88 Q241 97 232 98Z',
+    'M245 123 Q210 76 134 136 Q140 123 152 113 Q122 113 101 133 Q103 119 112 110 Q96 119 80 138 Q85 100 111 81 Q88 77 74 81 Q110 46 163 63 Q152 48 146 33 Q184 45 210 72 Q211 56 215 45 Q218 71 231 78 Q240 84 249 108 Q244 117 245 123Z')
+  start('translate(0 4)',.34)
+  path(hair,'#100c12')
+  end()
+  path(hair,blade,2.7)
+  clip(hair)
+  path(hair,'none',8,'#8e7f77',.18)
+  start(`translate(${v(45,19,8,21,17)} ${v(1,0,0,0,20)})`)
+  path('M61 116Q86 76 140 72L107 71Q126 63 191 78Q115 68 61 116','#fffdf3')
+  path('M45 103Q91 30 176 66Q113 46 45 103','#fffffa')
+  path('M97 150Q102 88 165 78Q123 85 97 150','#fffffe',0,ink,.96)
+  path('M112 137Q125 91 179 76Q137 85 112 137','#fffdf3')
+  path('M112 25Q162 35 178 74Q154 44 112 25','#e0cfb8',0,ink,.48)
+  path('M54 79Q86 46 147 58Q86 42 54 79','#e4d8cb')
+  path('M119 37Q168 39 193 77L174 65Q168 54 119 37','#fffcf1',0,ink,.94)
+  path('M231 119Q189 82 150 83L171 85Q144 85 124 94Q164 74 231 119','#b2aab1',0,ink,.54)
+  path('M215 84Q195 55 187 39Q183 58 215 84','#fffbeb',0,ink,.76)
+  path('M223 118Q207 83 176 73L191 86L166 79Q189 89 223 118','#d8cbc0',0,ink,.65)
+  end()
+  end()
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="${pixels}" height="${pixels}" stroke-linejoin="round" stroke-linecap="round"><defs>${defs.join('')}</defs>${marks.join('')}</svg>`)
 }
 
-function sideHeight(x,y,z){
-  return 230+Math.cos(high)*(y-230)+Math.sin(high)*(endSin*x+endCos*z)
+async function draw(bake){
+  const {cols,rows,tile}=portraitSheet
+  const width=bake?cols:4,count=bake?cols*rows:12,n=bake?tile:320
+  const cels=[]
+  for(let i=0;i<count;i++){
+    const input=await sharp(portrait(i/(count-1),n*3)).resize(n,n).png().toBuffer()
+    cels.push({input,left:i%width*n,top:Math.floor(i/width)*n})
+  }
+  const atlas=sharp({create:{width:width*n,height:count/width*n,channels:4,background:bake?'#0000':'#233846'}}).composite(cels)
+  if(!bake){
+    const dir=resolve(root,'working/qa/september/sculpt')
+    await mkdir(dir,{recursive:true})
+    await atlas.png().toFile(resolve(dir,'portrait-proof.png'))
+    return
+  }
+  const {size}=await atlas.webp({quality:90,alphaQuality:100,smartSubsample:true,effort:5})
+    .toFile(resolve(root,'public/september/portrait.webp'))
+  console.log('portrait',count,'views,',size,'bytes')
 }
-function behind(x,z){return x*endCos-endSin*z}
-function gaze(u,v,yaw,c){
-  if(!c||v<225||u> -86||v>295)return c
-  const slope=(v-258)/31
-  const outside=-125+7.7*slope*slope
-  const upper=225+Math.max(0,u+118)**1.48*.23
-  const lower=294-.39*(u+116)
-  if(v<=upper||v>=lower||u<outside||u>-94)return c
-  const ivory=color([138,132,126],[255,249,232],blend(224,251,v))
-  const focus=blend(34,96,yaw)
-  const x=lerp(-109.1,-111.98,focus),y=lerp(278,267.9,focus)
-  const s=(u-x-lerp(.114,.012,focus)*(v-y))/lerp(11.85,11.66,focus),t=(v-y)/lerp(26,29,focus)
-  const r=s*s+t*t
-  if(r>1)return ivory
-  if((s-.17)**2+((t+.50)*1.62)**2<.091)return [255,253,248]
-  if((s-.36)**2+((t+.045)*2.36)**2<.009)return [255,244,213]
-  if(r>.77)return [24,16,15]
-  if((s+.03)**2/.38+(t+.091)**2/.58>1)return color([34,20,19],[141,70,38],blend(-.2,.91,t))
-  return [16,13,17]
-}
-function lit(group,x,y,z,yaw){
-  const a=Math.abs(x)
-  const u=behind(a,z)
-  const v=sideHeight(a,y,z)
-  const side=profile(u,v)
-  if(group==='Cowl')return [34,32,40]
-  if(group==='Nape')return side||[54,46,42]
-  if(group==='Locks'){
-    const U=behind(x,z), V=sideHeight(x,y,z)
-    const paint=profile(U,V)
-    const gold=blend(-103,104,z)
-    const fur=color([154,146,154],[254,242,214],.15+gold*.85)
-    const hue=paint?color(fur,paint,blend(183,215,paint[0])):fur
-    const front=sample(230-x,Math.max(42,y-13),hue)
-    return color(hue,front,.74*blend(147,211,front[0])*blend(-11,139,z))
-  }
-  if(group==='Fur'){
-    const temple=blend(19,-4,z)*blend(251,157,v)*blend(62,97,a)*blend(74,39,yaw)
-    let skin=side?color(side,[46,40,43],temple):null
-    if(z<0&&v<226&&a>106&&skin)skin=color(skin,[51,43,42],blend(207,164,v)*blend(39,-12,z)*blend(88,48,yaw))
-    if(u< -50&&u> -127&&v>190&&v<299&&a>27)skin=gaze(u,v,yaw,skin)
-    if(u> -83&&u< -64&&v>345&&v<375&&a<115&&z>15)skin=profile(-61,v)
-    if(v<215&&v>103&&z>22){
-      const charcoal=color([58,49,48],[43,39,39],blend(55,110,a))
-      const arch=7.1*bell((a-79)/29,(v-180)/23)*(1-blend(9,81,yaw))
-      const fur=(a<32?[55,47,42]:profile(u,v+arch))||charcoal
-      if(v<160||a>32)return color(charcoal,fur,blend(147,175,v))
-    }
-    if(z>0&&a<36&&v<308){
-      const x0=230+x*.79,y0=Math.min(289,Math.max(197,y-9))
-      const front=color([55,47,43],sample(x0,y0,[47,38,37]),blend(179,221,v))
-      const f=blend(12,34,a)
-      if(v<270)return color(front,skin||front,f*blend(156,184,v))
-      const lower=color(front,[252,244,221],blend(283,303,v))
-      return color(lower,skin||lower,f)
-    }
-    if(u< -135&&v>315&&v<366&&a<56&&a>8)skin=profile(Math.max(-151,u+7),Math.min(v-7,354))||[243,229,208]
-    if(z>0&&v>=294&&v<368&&u< -127&&a>55){
-      const warm=profile(Math.max(-149,u+14),Math.min(v-5,353))||[248,232,203]
-      if(u< -162||!skin||skin[0]<91)return warm
-      skin=color(skin,warm,blend(-134,-179,u)*blend(86,0,a))
-    }
-    if(v>397&&u< -23)return profile(Math.max(-89,u),Math.min(402,v-1))||[209,190,168]
-    if(z>0&&v>299&&u< -78&&a<80){
-      const center=sample(230+x,Math.min(395,y-7),[204,187,163])
-      const muzzle=y<347?color([250,238,212],[253,244,225],blend(32,62,a)):center
-      const amount=blend(43,11,a)*blend(300,317,v)*blend(401,394,y)
-      const next=skin||profile(Math.max(-141,u+16),v-5)||muzzle
-      return color(next,muzzle,amount)
-    }
-    if(v>395&&u< -68)skin=profile(Math.max(-84,u),Math.min(v,405))||[176,157,140]
-    if(skin)return skin
-    return v>301&&z>30?[221,205,181]:[43,39,43]
-  }
-  if(group==='Ear'){
-    const inside=side||[36,30,34]
-    if(x<0){
-      const m=sample(364+(a-132)*.88,139+(y-139)*1.05,[34,28,33])
-      return color([36,30,34],m,blend(-88,-66,z+(a-132)*.54))
-    }
-    const face=sample(363+(a-132)*.87,142+(y-142)*.94,[37,32,40])
-    return color(color([40,34,39],face,blend(-58,-23,z+1.1*(a-132))),inside,blend(9,61,yaw)*blend(-70,-25,z+1.18*(a-132)))
-  }
-  if(group==='Nose'){
-    const highlight=sample(230+x*.902,313+(y-324)*.82,[39,24,15])
-    const face=color(highlight,[27,17,13],blend(180,166,z))
-    const glow=.68*bell((u+182)/8.2,(v-300)/4.83)*blend(0,25,x)
-    return color(face,[252,220,163],glow)
-  }
-  if(group==='Cheek'){
-    const colorAtRoot=profile(Math.max(-65,u),v)||[44,39,46]
-    return color(colorAtRoot,[170,163,162],.19*blend(21,-83,z)*(1-blend(32,67,yaw)))
-  }
-  throw new Error('Missing head material '+group)
-}
-function paint(group,x,y,z,yaw,s,c){
-  const u=behind(x,z),v=sideHeight(x,y,z)
-  let base=lit(group,x,y,z,yaw)
-  if((group==='Fur'||group==='Cheek')&&Math.abs(x)>71&&y>241&&yaw<86){
-    const paint=sample(230-x,Math.min(393,y),base)
-    const amount=blend(70,104,Math.abs(x))*blend(242,275,y)*blend(32,0,yaw)*blend(-40,27,z)
-    base=color(base,paint,amount*blend(111,168,paint[0]))
-  }
-  if(group==='Locks'){
-    const shadow=blend(.18,.93,c)*.41+blend(.75,1,Math.abs(s))*.22
-    base=color(base,[102,90,80],shadow*blend(103,69,yaw))
-    const cream=sample(230-x,Math.max(y+7,44),base)
-    base=color(base,cream,blend(105,194,cream[0])*blend(50,7,yaw)*blend(-51,112,z)*.58)
-  }
-  if(yaw<71)return base
-  // Keep one iris and one eyelid on the same surface throughout the shot.
-  if(u> -131&&u< -82&&v>214&&v<302)return base
-  const profileColor=profile(u,v)
-  if(!profileColor)return base
-  if(group==='Locks'&&profileColor[0]<84&&base[0]>166)return base
-  const ink=blend(73,105,yaw)
-  return color(base,profileColor,ink)
-}
-
-function project(yaw){
-  const sy=Math.sin(yaw*deg),cy=Math.cos(yaw*deg)
-  const alpha=high*blend(10,rearAngle,yaw)
-  const cp=Math.cos(alpha),sp=Math.sin(alpha)
-  return ([x,y,z])=>{
-    const h=y-230,d=z*cy+x*sy
-    return [x*cy-z*sy,cp*h+sp*d,d*cp-h*sp]
-  }
-}
-
-function outline(name,gap,edge,below,yaw){
-  if(name==='Locks'&&below==='Fur'&&yaw<90)return [53,43,38]
-  if(name==='Locks'&&gap>42&&gap<330)return color([159,140,113],[213,198,177],blend(46,86,yaw))
-  if(gap>348||name==='Nose'&&(gap>81||edge))return [26,20,20]
-}
-
-await bake({name:'portrait',sheet:portraitSheet,shapes,project,paint,outline,maximum:rearAngle,quality:87})
+await draw(process.argv.includes('--bake'))

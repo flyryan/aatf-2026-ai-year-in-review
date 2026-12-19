@@ -16,7 +16,7 @@ import {rail,sails} from '../src/august/causeway.ts'
 import {leafAt} from '../src/august/almanac.ts'
 import {shot} from '../src/march/camera.ts'
 import {at,bottom} from '../src/june/camera.ts'
-import {cabinCamera,intoCabin,projection,screenCamera,skyline,through} from '../src/august/passage.ts'
+import {cabinCamera,interior,intoCabin,projection,screenCamera,skyline,through} from '../src/august/passage.ts'
 
 const text=path=>readFileSync(path,'utf8')
 const json=path=>JSON.parse(text(path))
@@ -190,6 +190,25 @@ test('The same skyline fills the editor and the cabin window at the turn, in bot
   }
 })
 
+test('Cabin pullback keeps the feet of the Pixel dock on the same points of the wooden sill',()=>{
+  for(const [w,h] of [[390,844],[768,1024],[1280,720],[1920,650]]){
+    const end=shot(w,h,570,312,Math.max(358,457*w/h),.532,.506)
+    for(let i=0;i<=155;i++){
+      const t=through+i/60
+      const distant=cabinCamera(end,t),inside=interior(distant,t)
+      const [a,b]=at(inside,414,416)
+      const [c]=at(inside,814,416)
+      for(const x of [497.5,642.5]){
+        const y=495-.077*(x-570)
+        const [px,py]=at(inside,x,y)
+        close((px-a)/(c-a),(x-414)/400)
+        close((py-b)/(c-a),(y-416)/400)
+      }
+      if(t>=32.57)assert.deepEqual(inside,distant)
+    }
+  }
+})
+
 test('One brush, two upright index fingers, then the right index points at the viewer',()=>{
   assert.equal(cues.greeting.speed,2.5)
   assert.equal(words.length,3)
@@ -276,7 +295,7 @@ test('Every printed character has an outline and the calendar stays pinned durin
 
 test('August artwork preserves the resolution of each source layer in the streaming cut',async()=>{
   const {masters}=json('art/august/usage.json')
-  assert.equal(masters.length,31)
+  assert.equal(masters.length,32)
   for(const m of masters){
     assert.equal(m.provider,'OpenRouter')
     assert.equal(m.model,'google/gemini-nano-banana-3')

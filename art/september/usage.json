@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.2376715,
+  "totalUSD": 2.7724545,
   "masters": [
     {
       "name": "september-flight",
@@ -80,6 +80,36 @@
       "alpha": true,
       "sha256": "e7a88bb3090b53a41e66706a195679544387bec3fc675e67ff9d5c50fba9c98a",
       "costUSD": 0.066012
+    },
+    {
+      "name": "september-vires",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "805a5752d0314e0379bb40b438d6e193c95d9c91f9c4e18a3c071ff6c4fae215",
+      "costUSD": 0.0705225
+    },
+    {
+      "name": "september-drawers",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "431a8d8c26d49ecd3884fdab994c7cb109207781466b4d13e0032d49f181e6a8",
+      "costUSD": 0.064728
+    },
+    {
+      "name": "september-inbetweens",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": true,
+      "sha256": "b35a5ca115d7a143a5ed8abc11e9325440a4034182b19e06d48cad29442b5e01",
+      "costUSD": 0.0811215
     },
     {
       "name": "september-allegro",
@@ -202,14 +232,14 @@
       "costUSD": 0.075732
     },
     {
-      "name": "september-drawers",
+      "name": "september-registry",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
       "width": 2720,
       "height": 1530,
       "alpha": false,
-      "sha256": "431a8d8c26d49ecd3884fdab994c7cb109207781466b4d13e0032d49f181e6a8",
-      "costUSD": 0.064728
+      "sha256": "6502035257e6c3a42ab1514b89504fe45870fe21d698e1b38b574cfd9fe8a446",
+      "costUSD": 0.058842
     },
     {
       "name": "september-kitchen",
@@ -242,14 +272,34 @@
       "costUSD": 0.0726075
     },
     {
-      "name": "september-vires",
+      "name": "september-balustrade",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
-      "width": 2720,
-      "height": 1530,
+      "width": 2336,
+      "height": 1752,
       "alpha": true,
-      "sha256": "805a5752d0314e0379bb40b438d6e193c95d9c91f9c4e18a3c071ff6c4fae215",
-      "costUSD": 0.0705225
+      "sha256": "2a1def7880da61cd4348925d33ba3c14b890e9162fda43b84099db434df3d6c5",
+      "costUSD": 0.0755175
+    },
+    {
+      "name": "september-belfry",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1530,
+      "height": 2720,
+      "alpha": true,
+      "sha256": "49fd1448c0610f80339d9df5fcbafdb4ca20e67a3d57e2675322cf1323c38c57",
+      "costUSD": 0.0703095
+    },
+    {
+      "name": "september-wharf",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": true,
+      "sha256": "5b6bee88e8d1ef7cc929d058513b68b02026f1b2b5ea389bcb0beb4028d56f68",
+      "costUSD": 0.0620025
     },
     {
       "name": "september-whale",
@@ -312,6 +362,16 @@
       "costUSD": 0.070473
     },
     {
+      "name": "september-grocer",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "32abb9a38b03cc92179cf7baa188bda149c28c82b744e837add2f94add07f6aa",
+      "costUSD": 0.0557115
+    },
+    {
       "name": "september-ward",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -320,6 +380,26 @@
       "alpha": true,
       "sha256": "fc985e65d5170e108c033b89a3546cf1c4114807e0fa5e7162ed4b89b8530f0a",
       "costUSD": 0.0617595
+    },
+    {
+      "name": "september-shackle",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "aba96dbec6370d9ef51f2ad94cf8553c235e04b8d00764958410eb204f7fe5e3",
+      "costUSD": 0.054657
+    },
+    {
+      "name": "september-nightwatch",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": true,
+      "sha256": "cd1a575eaf7ed33a198c33014eba32f0a3531dda6020c37e40db727d270091be",
+      "costUSD": 0.0766215
     }
   ]
 }

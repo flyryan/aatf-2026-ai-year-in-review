@@ -157,6 +157,12 @@ export function transferRate(resources:PerformanceResourceTiming[]){
 }
 export function reserve(time:number,rate:number,reduced=false){
   const current=currentShot(time,reduced)
+  // A cached player may have no timing sample and still be missing the
+  // pictures on the other side of a cut. For a direct start only, budget
+  // for a slow link over the next three seconds. A cache hit finishes
+  // immediately. Never wait for later shots or delay the cover this way.
+  const unmeasured=time>0&&rate===Infinity
+  if(unmeasured)rate=160_000
   if(!current||!Number.isFinite(rate)||rate<=0)return {buffer:[],grace:0}
   const seen=new Set(current.images)
   const queue:HTMLImageElement[]=[]
@@ -166,7 +172,7 @@ export function reserve(time:number,rate:number,reduced=false){
   let total=0,shortfall=0
   for(const shot of scenes){
     if(shot.start<=time)continue
-    if(shot.start-time>(time?54:7))break
+    if(shot.start-time>(unmeasured?3:time?54:7))break
     for(const image of shot.images){
       if(seen.has(image)||image.src)continue
       seen.add(image)

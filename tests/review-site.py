@@ -23,13 +23,22 @@ host=urlsplit(base).netloc
 site=Path(environ.get('REVIEW_OUTPUT','working/overture/site'))
 july=(site/'july').is_dir()
 august=(site/'august').is_dir()
+september=(site/'september').is_dir()
+september_checks=[
+    (676,'Atlas'),(683,'Worlds 2'),(689,'$12.93 billion'),(697,'98.6%'),(706,'11 days'),
+    (712,'Navier–Stokes'),(718,'90 years'),(725,'10,000'),(729,'Codex'),(735,'130 billion'),
+    (741,'88 hours'),(745,'vortex'),(753,'break down'),(759,'Lean'),(766,'166-page'),
+    (773,'Pocket FM'),(780,'Amodei'),(786,'26%'),(792,'paused training'),(799,'100 open'),
+    (806,'725 times'),(813,'Pandoc'),(821,'enzyme'),(828,'UN'),(836,'Medicare'),
+    (844,'kitchen'),(851,'audits'),(860,'$5.47'),(869,'Argon')
+] if september else []
 august_checks=[
     (584,'Astra'),(590,'cyclone'),(597,'Codex'),(604,'Riemann'),(610,'1080p video'),
     (615,'American Sign Language'),(623,'fell 11%'),(630,'word choice'),(635,'reinforcement'),
     (642,'183 public ARC-AGI-3 levels'),(648,'1,500 meters'),(655,'Jalapeño'),(662,'700 OpenAI'),
     (668,'nerves'),(672,'the room clearly') ] if august else []
-months=['January','February','March','April','May','June']+(['July'] if july else [])+(['August'] if august else [])
-duration=673 if august else (580 if july else 498)
+months=['January','February','March','April','May','June']+(['July'] if july else [])+(['August'] if august else [])+(['September'] if september else [])
+duration=873 if september else 673 if august else (580 if july else 498)
 kind='webkit' if args.phone else 'chrome'
 out=Path('working/qa/hosted')/host.replace(':','-')/('review-'+kind)
 out.mkdir(parents=True,exist_ok=True)
@@ -67,7 +76,7 @@ def ready(p):
         assert p.evaluate(f'track.seekable.length>0 && track.seekable.end(0)>{duration-.1}')
         if p.evaluate('document.body.dataset.state==="poster"'):
             assert p.evaluate(r"""()=>performance.getEntriesByType('resource').every(e=>
-              !/\/(january|february|march|april|may|june|july|august)\//.test(e.name))""")
+              !/\/(january|february|march|april|may|june|july|august|september)\//.test(e.name))""")
     assert p.evaluate('track.paused && !track.muted && track.volume===1')
     assert not errors,errors
 
@@ -106,21 +115,21 @@ def check_site(p):
         assert s==200 and 'noindex' in (directives or '') and digest==sha256(f.read_bytes()).hexdigest(),(path,s,digest)
     for f in (site/'audio').glob('*.m4a'):
         data=f.read_bytes()
-        assert data==(Path('public')/months[-1].lower()/'score.m4a').read_bytes()
+        assert data==(Path('public')/months[-1].lower()/('review.m4a' if september else 'score.m4a')).read_bytes()
         endpoint=base+'audio/'+f.name
         for start,end in [(0,1),(11129,42380),(len(data)-917,len(data)-1)]:
             r=p.request.get(endpoint,headers={'Range':f'bytes={start}-{end}'})
             assert r.status==206 and r.headers['content-range']==f'bytes {start}-{end}/{len(data)}'
             assert r.body()==data[start:end+1]
         assert p.request.get(endpoint,headers={'Range':f'bytes={len(data)}-'}).status==416
-    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','art/june/usage.json','july.html','july/score.m4a','august.html','august/score.m4a','art/august/usage.json','public/','working/']:
+    for path in ['research/','AATF-2026-Editorial-Outline.html','AATF-AI-Year-in-Review-2026.html','_headers','art/march/usage.json','art/april/usage.json','may.html','art/may/usage.json','may/score.m4a','june.html','june/score.m4a','art/june/usage.json','july.html','july/score.m4a','august.html','august/score.m4a','art/august/usage.json','september.html','september/review.m4a','art/september/usage.json','public/','working/']:
         assert p.request.get(base+path).status==404,path
     print(len(paths),'files match. Private project and staging paths absent.',flush=True)
 
 def layout(p):
     # Test the 200% zoom layouts for 844x390, 1280x720 and 1440x900.
     sizes=[(320,568),(355,568),(356,568),(360,740),(390,844),(412,915),(430,932),(431,932),(530,690),(571,571),(768,1024),
-           (422,195),(640,360),(720,450),(320,240),(356,284),(512,304),
+           (399,252),(400,239),(422,195),(640,360),(720,450),(320,240),(356,284),(512,304),
            (480,320),(568,320),(710,420),(711,420),(844,390),(1000,420),(1120,1000),(1280,720),(1440,900)]
     for w,h in sizes:
         p.set_viewport_size({'width':w,'height':h})
@@ -141,11 +150,13 @@ def layout(p):
           })
           return [text.slice(1).flatMap((r,i)=>Math.abs(r.top-text[i].top)<1?[r.left-text[i].right]:[]),text.map(r=>r.top)]
         }""")
-        lines=2 if august and w<356 else 1
+        split=5 if september else 4
+        narrow=w<400 or (w<480 and w/h<=28/25)
+        lines=2 if (september and narrow) or (august and w<356) else 1
         assert len(gaps)==len(months)-lines and min(gaps)>15 and max(gaps)-min(gaps)<.5,(w,h,gaps)
         if lines==2:
-            assert min(rows[4:])-max(rows[:4])>=43.99,(w,h,rows)
-            for group in (rows[:4],rows[4:]):
+            assert min(rows[split:])-max(rows[:split])>=43.99,(w,h,rows)
+            for group in (rows[:split],rows[split:]):
                 assert max(group)-min(group)<1,(w,h,rows)
         else:
             assert max(rows)-min(rows)<1,(w,h,rows)
@@ -235,7 +246,7 @@ with sync_playwright() as pw:
         for t in [2,9,24,38,49,52.1,66,77,86,92.1,106,118,129,131.25,135.5,144,150.3,151.4,157.83,158.37,161,166,
                   172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2,240,246.8,248.8,253,261,266.8,268,272,280,294,303,311,318,327,338,349,357,365,366,367.5,372.5,
                   374.2,379,389,397,401,411,422,432,440,449,455,461,469,477,482,490,496]+(
-                  [498.4,501,508,514,520,529,536,543,549,557,565,572,576] if july else [])+[time for time,_ in august_checks]:
+                  [498.4,501,508,514,520,529,536,543,549,557,565,572,576] if july else [])+[time for time,_ in august_checks+september_checks]:
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
@@ -250,7 +261,7 @@ with sync_playwright() as pw:
         p.wait_for_load_state('networkidle')
         p.reload()
         ready(p)
-    for offset in [0,52,92,131,169,238,374]+([498] if july else [])+([580] if august else []):
+    for offset in [0,52,92,131,169,238,374]+([498] if july else [])+([580] if august else [])+([673] if september else []):
         if offset:
             p.wait_for_load_state('networkidle')
             p.reload()
@@ -266,6 +277,12 @@ with sync_playwright() as pw:
         expect(p.locator('#notes')).to_be_visible()
         expect(p.locator('#month')).to_have_value(str(offset))
         expect(p.locator(f'[data-sources="{offset}"]')).to_be_visible()
+        if offset==673:
+            notes=p.locator('[data-sources="673"]')
+            expect(notes.locator('section')).to_have_count(20)
+            expect(notes.locator('details')).to_have_count(28)
+            jump=notes.locator('#story-sol-science button').get_attribute('data-jump')
+            assert abs(float(jump)-(673+109*5/3))<1e-6
         if offset==580:
             notes=p.locator('[data-sources="580"]')
             expect(notes.locator('section')).to_have_count(14)
@@ -296,12 +313,25 @@ with sync_playwright() as pw:
                         (432,'10,080 reactions'),(440,'genome sequencing'),(449,'trained one robot'),(455,'Australia and NZ'),
                         (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
                         [(501,'Fable'),(508,'AtCoder'),(514,'World Cup'),(520,'conjecture'),(529,'Hugging Face'),
-                         (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else [])+august_checks:
+                         (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else [])+august_checks+september_checks:
         seek(p,time)
         wait_for(p,"!track.seeking && !document.getElementById('screen').hasAttribute('aria-busy')")
         label=p.locator('#screen').get_attribute('aria-label')
         assert abs(read(p)-time)<.03 and phrase in label,(time,phrase,label)
         take(p,'seek-'+str(time),True)
+    if september:
+        # Reduced motion caches the current still, but the chapters share
+        # one screen. Returning to a cached time must draw the still again.
+        activate(p,'#reduce')
+        expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
+        def picture(second):
+            seek(p,second)
+            wait_for(p,"!track.seeking && !document.getElementById('screen').hasAttribute('aria-busy')")
+            return p.locator('#screen').evaluate("c=>c.toDataURL('image/jpeg',.78)")
+        first=picture(725)
+        assert first!=picture(800)
+        assert first==picture(725)
+        activate(p,'#reduce')
     seek(p,duration)
     state(p,'end')
     wait_for(p,"!document.getElementById('screen').hasAttribute('aria-busy')")
@@ -347,6 +377,13 @@ with sync_playwright() as pw:
         ready(p)
         state(p,'paused')
         assert read(p)==580 and 'Astra' in p.locator('#screen').get_attribute('aria-label')
+    if september:
+        p.wait_for_load_state('networkidle')
+        p.goto('about:blank')
+        p.goto(base+'#t=673')
+        ready(p)
+        state(p,'paused')
+        assert read(p)==673 and 'Atlas' in p.locator('#screen').get_attribute('aria-label')
     assert p.evaluate('track.paused && !track.muted')
     assert not errors,errors
     print(kind,'seeking, windmill, replay and direct links passed',flush=True)

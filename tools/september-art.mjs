@@ -4,19 +4,21 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
+const studies=['inbetweens']
 const comps=['allegro','andante','vivace']
 const {sets,cels}=JSON.parse(await readFile('art/september/layers.json','utf8'))
 const prior=JSON.parse(await readFile('art/september/usage.json','utf8'))
 const requested=process.argv.slice(2)
-const masters=prior.masters.filter(m=>['flight','reservoir','dome','witness','emissary','stack','look-in','portrait'].includes(m.name.substring(10)))
+const masters=prior.masters.filter(m=>['flight','reservoir','dome','witness','emissary','stack','look-in','portrait','vires','drawers'].includes(m.name.substring(10)))
 for(const path of ['art/september','public/september'])await mkdir(path,{recursive:true})
-for(const slug of [...comps,...sets,...cels]){
+for(const slug of [...studies,...comps,...sets,...cels]){
   const id='september-'+slug,source='working/masters/'+id
   const {name,model,provider,width,height,alpha,sha256,usage}=JSON.parse(await readFile(source+'.json','utf8'))
   const bytes=await readFile(source+'.png')
   if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
      createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Check the source of '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  if(studies.includes(slug))continue
   const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
   if(requested.some(a=>!a.startsWith('--'))&&!requested.includes(slug))continue
   const proof=comps.includes(slug)

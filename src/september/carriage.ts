@@ -1,13 +1,15 @@
-import {type C, paint,oval,tint,spot,ease,mix,TAU} from '../overture/paint.ts'
-import {wing} from './emissary.ts'
-import {box} from '../august/stage.ts'
+import {type C, paint,oval,tint,spot,ease,TAU} from '../overture/paint.ts'
+import {clockwork} from './clockwork.ts'
+import {cage} from './cage.ts'
+import {flight} from './firefly.ts'
+import {lever} from './throttle.ts'
 import {type Shot} from './art.ts'
-import {alpha,arc,at,edge,flecks,ink,rem,scope,set,star,zoom} from './stage.ts'
+import {alpha,arc,at,edge,flecks,ink,portrait,rem,scope,set,star,zoom} from './stage.ts'
 import {travel} from './camera.ts'
 
 const u=5/3
 function carriage(w:number,h:number,t:number){
-  const f=scope(w,h,606,332,931,513,.646,.535,.597)
+  const f=scope(w,h,portrait(w,h)?580:606,332,931,513,.646,.535,.597)
   const k=travel(t,[[102.44,1.49],[103.83,1.18],[105.1,1.136],[108.4,1.03],[109.13,1.06],[110.81,2.07]])
   return zoom(f,407*u,254*u,k)
 }
@@ -51,43 +53,8 @@ function gauge(c:C,t:number,position:number){
   c.restore()
 }
 
-function lever(c:C,a:number){
-  // The pin runs in a slot on the console. Its foreshortened shadow
-  // follows the grip as it pivots towards the driver.
-  c.save();c.translate(302,243)
-  c.save()
-  c.transform(.88,.268,-.56,.713,0,0)
-  box(c,-19,-56,38,112,17,tint(c,-17,0,17,-6,'#985c31','#f4d993','#53311d','#ab7738'),1.72,ink)
-  box(c,-13,-50,26,100,12,'#443527',1,'#ffe29d')
-  box(c,-10,-46,20,92,10,'#0c1017',1,'#241510')
-  for(let i=-4;i<=4;i++)edge(c,[24,i*10],[i%2?28:33,i*10],1.95,'#edae58')
-  c.restore()
-  const offset=mix(-29,31,a)
-  c.translate(-.56*offset,.713*offset)
-  const s=mix(.41,-.22,a),x=Math.sin(s)*49,y=-Math.cos(s)*72-15*(1-a)
-  edge(c,[1,2],[x-49,y*.31],12,'#140c14a1')
-  spot(c,x-56,y*.33,44,14,'#180f16ae','#10081600')
-  c.save()
-  c.rotate(Math.atan2(y,x))
-  const r=Math.hypot(x,y)
-  for(const [q,width,col] of [[0,13.3,ink],[0,10.3,'#885127'],[-1,6.5,'#e8a750'],[-2,2,'#ffe5a3']] as const)
-    edge(c,[-1,q],[r,q],width,col)
-  box(c,r-20,-8,19,16,3,tint(c,0,-8,0,8,'#77411f','#ffefa2','#cf823c','#301818'),1.42,ink)
-  c.restore()
-  oval(c,0,0,11,8,tint(c,0,-9,0,7,'#ffe2a2','#b17a37','#4f281d'),.26,1.5,ink)
-  c.translate(x,y);c.rotate(.183+.06*a)
-  const red=tint(c,0,-13,0,13,'#732519','#ed8751','#ae311b','#481721','#36121b')
-  box(c,-39,-12,78,25,9.7,red,1.8,ink)
-  for(const i of [-1,1]){
-    const gold=tint(c,0,-14,1,13,'#78401f','#f6da8a','#a56637','#3c2019')
-    box(c,31*i-3,-13.7,6.8,27.4,2.05,gold,1.19,ink)
-  }
-  paint(c,'M-25-7 Q-15-10 19-7 L-6-5 Q-19-5-25-7','#ffd18d9b')
-  c.restore()
-}
 export const slow:Shot=(c,w,h,t,a)=>{
   const f=carriage(w,h,t)
-  const p=travel(t,[[105.16,0],[105.48,.09],[106.41,1],[106.5,.975],[106.64,1]])
   set(c,f,a.cab);c.scale(u,u)
   c.save()
   c.clip(new Path2D('M195 55Q261 62 289 165L273 171L267 177H195Z M266 71L353 37Q391 50 402 168L308 161Z M383 28L464 0H531Q560 55 564 174L560 183L429 170Z'))
@@ -100,7 +67,7 @@ export const slow:Shot=(c,w,h,t,a)=>{
   spot(c,463,120,126,120,'#fff6bd73','#f9b74000')
   c.restore()
   gauge(c,t,travel(t,[[105.27,0],[105.68,.054],[106.61,.67],[107.92,1.016],[108.36,.998],[109.14,1]]))
-  lever(c,p)
+  lever(c,t)
   flecks(c,t,401,124,486,362)
   c.restore()
 }
@@ -168,18 +135,11 @@ export const rising:Shot=(c,w,h,t,a)=>{
 }
 
 function compartment(w:number,h:number,t:number){
-  const pan=ease(120.41,122.59,t)
-  const f=scope(w,h,600+116*pan,277,867,456,.68,.5,.608)
-  const k=travel(t,[[115.81,1.72],[117.43,1.06],[119.63,1.19],[120.65,1.255],[121.78,1.03],[124.47,1.76]])
-  return zoom(f,627+173*pan,275,k)
-}
-function flight(t:number){
-  const x=travel(t,[[115.84,334],[117.87,337],[118.67,315],[119.63,362],[120.06,379],[120.54,402],[121.12,457],[121.66,486],[122.59,467],[124.36,505]])
-  const y=travel(t,[[115.85,225],[117.94,168],[118.72,210],[119.6,186],[120.11,191],[120.61,194],[121.27,137],[122.22,126],[124.36,77]])
-  const size=travel(t,[[115.8,46],[117.53,62],[119.42,56],[120.43,39],[121.12,104],[121.85,54],[122.62,12],[123.43,2],[124.3,1]])
-  const bob=1-ease(120.5,121.58,t)
-  const turn=travel(t,[[117.54,0],[118.13,-2.23],[118.6,-3.33],[119.1,-5.97],[119.79,-6.27],[120.49,-6.33],[121.34,-7.13],[122.24,-8.35],[123.97,-6.99]])
-  return {x:x+bob*1.68*Math.cos(t*4.3),y:y+bob*3.94*Math.sin(t*7.5),size,turn}
+  const pan=travel(t,[[119.79,0],[120.24,.055],[120.65,.26],[121.08,.62],[121.42,.904],[121.91,1],[122.78,1.073],[124.4,1.089]])
+  const push=ease(121.43,123.17,t)
+  const f=scope(w,h,600+172*pan,277-24*pan+21*push,867,456,.68-.17*push,.5,.608-.15*push)
+  const k=travel(t,[[115.81,1.72],[117.43,1.06],[119.63,1.19],[120.65,1.255],[121.27,1.146],[121.83,1.38],[122.32,2.31],[122.7,3.63],[123.12,5.72],[123.66,8.43],[124.76,12]])
+  return zoom(f,627+173*pan-21*push,275-4*push,k)
 }
 export function firefly(w:number,h:number,t:number){
   const {x,y}=flight(t)
@@ -188,50 +148,16 @@ export function firefly(w:number,h:number,t:number){
 export const loop=(w:number,h:number,t:number)=>at(compartment(w,h,t),358*u,42*u)
 export const escape:Shot=(c,w,h,t,a)=>{
   const f=compartment(w,h,t)
-  const {x,y,turn,size}=flight(t)
+  const bug=flight(t),{x,y}=bug
   set(c,f,a.cage);c.scale(u,u)
-  c.save()
-  const exit=ease(119.78,120.21,t)
-  // Close the broken bars first. The ends curl back towards the stubs
-  // painted on the cage, leaving a single opening level with the body.
-  if(exit<1){
-    for(const [x1,y1,x2,y2] of [[384,176,388,206],[408,170,410,207],[429,183,429,204]]){
-      if(x1>420)continue
-      const middle=.5*(y2+y1)
-      for(const [sx,sy,dx] of [[x1,y1,x2],[x2,y2,x1]]){
-        const tx=mix(sx+.5*(dx-sx),sx+(sx<400?-15:14),exit)
-        const ty=mix(middle,sy,exit)
-        edge(c,[sx,sy],[tx,ty],3.4,'#110e17')
-        edge(c,[sx-.38,sy],[tx-.38,ty],1.8,'#82664a')
-        edge(c,[sx-.93,sy],[tx-.93,ty],.5,'#e5ba79')
-      }
-    }
+  const near=bug.world([-22,0,0])[2]>0||t>121
+  const courier=()=>{
+    const bloom=(1-ease(120.12,120.71,t))*.44
+    alpha(c,bloom,()=>spot(c,x,243,60,14,'#ecad508c','#eeab4400'))
+    clockwork(c,bug,t)
   }
-  const left=ease(120.32,120.66,t)
-  alpha(c,.44*(1-left),()=>spot(c,353,232,132,95,'#eca64888','#ef982e00'))
-  c.save()
-  c.translate(x,y);c.rotate(turn)
-  c.scale(-size/540,size/540);c.translate(-270,-150)
-  wing(c,true,t,.17,.24)
-  c.drawImage(a.emissary,0,0,540,304)
-  wing(c,false,t,.17,.24)
-  c.globalCompositeOperation='screen'
-  spot(c,393,150,170,120,'#fffcd6','#edb52666','#df952000')
-  c.restore()
-  if(left<1){
-    c.save()
-    // Preserve the foreground iron on top of the courier until it
-    // emerges. Draw only the uninterrupted spans, never a second cage.
-    const bars=new Path2D()
-    for(const col of [277,284,296,310,327,347,368,423,432,439]){
-      const z=col<300||col>422?.89:1.04
-      bars.rect(col-1.93*z,127,3.93*z,122)
-    }
-    bars.rect(273,244,171,15)
-    c.clip(bars);c.drawImage(a.cage,0,0,600,600*a.cage.naturalHeight/a.cage.naturalWidth)
-    c.restore()
-  }
-  c.restore()
+  cage(c,a.cage,t,near?undefined:courier)
+  if(near)courier()
   const p=ease(121.96,122.72,t)
   if(p>0){
     c.save();c.globalCompositeOperation='lighter'

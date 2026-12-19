@@ -24,7 +24,9 @@ Run `node --experimental-strip-types tools/navier-prep.mjs` and then `blender --
 
 The camera rises from the water in front of Skunky and crosses the rail. Both paws have fixed positions on the curved bar. The head and body turn on separate pivots as the camera passes. The final view of each stays on screen when Skunky lifts his head. Dissolving to the full painting here would double his eyes and change his silhouette.
 
-The mesh uses the front reference in `art/september/september-portrait.webp` and the painted profile in `public/september/witness.webp`. Run `node --experimental-strip-types tools/navier-portrait.mjs --bake` and `node --experimental-strip-types tools/navier-coat.mjs --bake` to render the head, coat and grip sheets in `public/september`. Omit `--bake` to preview ten angles in `working/qa/september/sculpt`.
+The head turns through five hand-drawn poses based on `art/september/september-portrait.webp`, `art/september/september-inbetweens.webp` and the painted profile in `public/september/witness.webp`. The eye socket in the last drawing anchors the blink and the upward glance. The torso and limbs use a 3D mesh.
+
+Run `node --experimental-strip-types tools/navier-portrait.mjs --bake` and `node --experimental-strip-types tools/navier-coat.mjs --bake` to render the head, coat and grip sheets in `public/september`. Omit `--bake` to preview the angles in `working/qa/september/sculpt`.
 
 Run `npm run navier` followed by `node --experimental-strip-types tools/navier-playback.mjs --full`. The offline test checks that each frame draws a single head and body at full opacity, including when seeking backward through the turn.
 

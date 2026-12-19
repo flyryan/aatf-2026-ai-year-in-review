@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.207445,
+  "totalUSD": 2.270487,
   "masters": [
     {
       "name": "august-orbit",
@@ -160,6 +160,16 @@
       "alpha": false,
       "sha256": "d5d461f740426f8da6fe66568f08e17445c61d657da946b379f74345e6308a8d",
       "costUSD": 0.066807
+    },
+    {
+      "name": "august-skylight",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "cdc3fadb182e724daed9b44899cbad91d5b9ad986c1a99886a7ea5790bdb03f2",
+      "costUSD": 0.063042
     },
     {
       "name": "august-arcade",

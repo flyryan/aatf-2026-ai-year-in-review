@@ -4,7 +4,7 @@ import {cues,words} from './timing.ts'
 import {type Shot,alpha,at,box,cream,dark,edge,lens,mint,plate,portrait,shot,zoom} from './stage.ts'
 import {signer} from './signing.ts'
 import {greet} from './greeting.ts'
-import {cabinCamera,intoCabin} from './passage.ts'
+import {cabinCamera,interior,intoCabin,town} from './passage.ts'
 
 const device=[570,302] as Point
 function phoneCam(w:number,h:number,t:number){
@@ -49,30 +49,30 @@ function translation(c:C,t:number,low:boolean,portrait:HTMLImageElement){
   c.restore()
 }
 
+// Trace the opening on the room painting, inside its brass lip.
+const glass=new Path2D('M414 416C414 291 432 118 524 40Q563 3 608 15L842 74Q862 80 853 113C828 196 821 282 812 349Q807 372 786 377L446 441Q413 447 414 416Z')
 export const phone:Shot=(c,w,h,t,a,low)=>{
-  const f=cabinCamera(phoneCam(w,h,t),t)
-  const back=intoCabin(t)
-  // Look between the phone and the passenger. As the lens retreats,
-  // the nearer foreground clears the frame faster than the skyline.
-  const foreground=1/(.209+.791*back)
-  function near(){
-    lens(c,f)
-    c.translate(718,205);c.scale(foreground,foreground);c.translate(-718,-205)
-  }
+  const far=cabinCamera(phoneCam(w,h,t),t)
+  const f=interior(far,t),back=intoCabin(t)
+  // Paint the whole interior with one transform. Reproject the city only
+  // within the aperture, including the very first frame off the editor.
   c.save();lens(c,f);plate(c,f,a.cloudport)
+  c.save();c.clip(glass)
+  const k=f.width/far.width
+  c.translate(f.left-k*far.left,f.top-k*far.top)
+  c.scale(k,k)
+  c.drawImage(source(a.skylight),...town)
   alpha(c,back,()=>{
     c.globalCompositeOperation='screen'
-    spot(c,728,239,155,106,'#fffaca89','#ffd46a30','#ffbd3600')
+    spot(c,786,202,151,106,'#fffaca80','#ffbd3620','#ffbd3600')
   })
   c.restore()
-  if(back===0)return
-  c.save();near()
-  c.save();c.translate(573,493);c.rotate(-.181)
-  spot(c,-43,7,170,28,'#0a0705f3','#2a0c04ab','#1b080100')
-  c.restore()
+  // Both rubber feet meet the same line. Cast the softer shadow
+  // back underneath the stand, then darken the two points of contact.
   c.transform(1,-.077,0,1,0,570*.077)
-  for(const x of [497.5,642.5])spot(c,x,495,21.7,3.7,'#080506ed','#17070893','#13040000')
-  spot(c,570,494,112,9,'#121016f2','#200b0596','#15100c00')
+  spot(c,545,488,153,19,'#0a0705ef','#2a0c049d','#1b080100')
+  spot(c,570,494,113,7,'#121016f1','#200b05b9','#15100c00')
+  for(const x of [496,645])spot(c,x,496.2,25,3.6,'#080506ff','#100703e3','#13040000')
   c.drawImage(source(a.handset),426,92,288,432)
   translation(c,t,low,a.interpreter)
   c.restore()
@@ -84,7 +84,7 @@ export const phone:Shot=(c,w,h,t,a,low)=>{
   const x=narrow?619-44*tall:646
   const size=Math.min(h*home.width/w*(narrow?.724:.8),(home.left+home.width-(narrow?615:x))*(narrow?1.49:1.15))
   const floor=home.top+home.width*h/w
-  c.save();near()
+  c.save();lens(c,f)
   c.translate(x,floor-size*.983);c.scale(size/384,size/384)
   const aim=Math.atan2(floor-.65*size-206,x+size*.37-570)
   greet(c,a.wave,t,low,Math.min(.256,aim*.54-.192),.185*tall)

@@ -5,8 +5,9 @@ import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
 const comps=['skyline','crowd','observatory','archive','investigation','terminal','partners','letter','turbine','passage']
-const sets=['waterfront','stadium','locker','strongroom','door-back','console','rotunda','rooftops','foundry','highlands']
+const sets=['waterfront','stadium','locker','strongroom','door-front','door-back','console','rotunda','rooftops','foundry','highlands']
 const cels=['passenger','armillary','marquee']
+const requested=process.argv.slice(2)
 const masters=[]
 for(const path of ['art/july','public/july'])await mkdir(path,{recursive:true})
 for(const slug of [...comps,...sets,...cels]){
@@ -16,6 +17,7 @@ for(const slug of [...comps,...sets,...cels]){
   if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
      createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Check the source of '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
+  if(requested.length&&!requested.includes(slug))continue
   const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
   const proof=comps.includes(slug)
   if(cels.includes(slug)!==alpha)throw Error('Unexpected background on '+id)

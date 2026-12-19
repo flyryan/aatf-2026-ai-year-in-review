@@ -1,0 +1,11 @@
+{
+  "prompt": "This is a layer for our hand-inked animated film. Paint a long single row of 19th-century London warehouses and wharves, in an absolutely straight-on side view perpendicular to the shore. Use the references' beautiful pen detail and storybook color, low sunset rim lighting along the rooflines, warm windows, amber, ochre and indigo shadows. Fill the whole width with adjoining buildings of wonderfully varied heights. Three to five stories, old stone and brick, stepped slate rooflines, chimneys, dormers, wrought iron lamps and a very few silhouetted treetops. They stand on a single low straight stone embankment wall. The long base must form one level horizontal straight line. Strict orthographic elevation with zero perspective and no recession or depth, no vanishing point. Transparent background above roofline and below the quay wall. No reflections, no river, sky, people, bridge, boats, lettering, signs or other foreground. A full-width richly detailed 2D animation cel with real alpha.",
+  "refs": [
+    "masters/august-thames.png",
+    "masters/september-river.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2048
+}

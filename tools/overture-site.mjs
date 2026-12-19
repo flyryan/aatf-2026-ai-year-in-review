@@ -1,5 +1,7 @@
 // Only stage the approved player and its media. The default Vite build,
 // public directory and research archive also contain other projects.
+import {names as julyCels} from '../src/july/art.ts'
+import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {featureDir,master,filmCover,pages,iso,lead} from './previously-film.mjs'
 import { chromium } from '@playwright/test'
 import { createHash } from 'node:crypto'
@@ -62,9 +64,8 @@ if(review){
     'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
   if(included.includes('june'))chapters.june=['engine','canopy','coach','river','concourse','watch','cylinders',
     'workroom','machine','floor','chip','bench','panel','sensor','listening']
-  if(included.includes('july'))chapters.july=['waterfront','stadium','locker','strongroom','door-back','console','rotunda','rooftops','foundry',
-    'highlands','passenger','armillary','marquee']
-  if(included.includes('august'))chapters.august=["earth","calendar","ring","cloudport","arcade","track","chronograph","isolation","clinic","thames","cyclone","handset","causeway","editor","tray","interpreter","wave","lookout"]
+  if(included.includes('july'))chapters.july=julyCels
+  if(included.includes('august'))chapters.august=included.includes('september')?throughAugust:augustCels
   const {feature,sets,cels:actors}=JSON.parse(readFileSync('art/september/layers.json','utf8'))
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
   for(const [chapter,art] of Object.entries(chapters)){

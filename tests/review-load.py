@@ -1,6 +1,7 @@
 """Local network checks for the hosted player. Run against wrangler dev --local.
 
     python tests/review-load.py http://127.0.0.1:8787 [--phone]
+    python tests/review-load.py http://127.0.0.1:8787 --through-september
 """
 import argparse
 from time import monotonic
@@ -12,8 +13,11 @@ from film_browser import silence, state, seek
 parser=argparse.ArgumentParser()
 parser.add_argument('url')
 parser.add_argument('--phone',action='store_true')
-parser.add_argument('--sustained',action='store_true',help='Keep throttling on through the May camera move in Chrome')
+parser.add_argument('--sustained',action='store_true',help='Play the May camera move and London flight at 1.6 Mbps in Chrome')
+parser.add_argument('--through-september',action='store_true',help='Extend the Chrome network check through the hospital shot at the end of September')
 args=parser.parse_args()
+if args.through_september and args.phone:
+    parser.error('--through-september uses Chrome network throttling and cannot run with --phone')
 base=args.url.rstrip('/')+'/'
 assert urlsplit(base).hostname in ('127.0.0.1','localhost','::1')
 
@@ -49,26 +53,47 @@ with sync_playwright() as pw:
         p.goto(base+('#t='+str(at) if at!='' else ''),wait_until='commit')
         wait("document.querySelector('#start:not(:disabled)')&&document.querySelector('body:not(.loading)')")
 
-    if args.sustained and not args.phone:
+    if (args.sustained or args.through_september) and not args.phone:
         session=ctx.new_cdp_session(p)
         session.send('Network.enable')
         session.send('Network.emulateNetworkConditions',dict(offline=False,latency=115,
             downloadThroughput=200000,uploadThroughput=250000))
-        p.goto(base+'#t=274',wait_until='commit')
-        wait("document.body?.dataset.state==='paused'&&track.readyState>=1",40)
-        p.evaluate("""()=>{
-            window.stops=[]
-            const screen=document.querySelector('#screen')
-            new MutationObserver(records=>{
-              if(records.some(r=>r.attributeName==='aria-busy'))stops.push(track.currentTime)
-            }).observe(screen,{attributes:true,attributeFilter:['aria-busy']})
-            track.addEventListener('pause',()=>stops.push(track.currentTime))
-        }""")
-        p.keyboard.press('k')
-        wait('track.currentTime>299',50)
-        assert not p.evaluate('stops'),p.evaluate('stops')
-        assert not p.evaluate('missing'),p.evaluate('missing')
-        p.keyboard.press('k')
+        def uninterrupted(start,end):
+            p.goto('about:blank')
+            p.goto(base+f'#t={start}',wait_until='commit')
+            wait("document.body?.dataset.state==='paused'&&track.readyState>=1",40)
+            p.evaluate("""()=>{
+                window.stops=[]
+                const screen=document.querySelector('#screen')
+                new MutationObserver(records=>{
+                  if(records.some(r=>r.attributeName==='aria-busy'))stops.push(track.currentTime)
+                }).observe(screen,{attributes:true,attributeFilter:['aria-busy']})
+                // A streamed audio range can stall without a pause event or
+                // any missing scene art. Exclude initial buffering on seek.
+                track.addEventListener('playing',()=>{
+                    track.addEventListener('waiting',()=>stops.push(['audio',track.currentTime]))
+                },{once:true})
+                track.addEventListener('pause',()=>{if(!track.ended)stops.push(['pause',track.currentTime])})
+            }""")
+            p.keyboard.press('k')
+            wait(f'track.currentTime>{end}',end-start+25)
+            assert not p.evaluate('stops'),p.evaluate('stops')
+            assert not p.evaluate('missing'),p.evaluate('missing')
+            p.keyboard.press('k')
+
+        uninterrupted(274,299)
+        september=p.locator('#chapters button[data-jump="673"]').count()
+        if args.through_september:
+            assert september, 'The served cut must contain September'
+            # Enter via August with a cold cache and let all twenty scenes
+            # load as they do on a continuous play. Leave room for auto-pause.
+            uninterrupted(668,872.35)
+            print('PASS. All September scenes played at 1.6 Mbps without an audio or scene stall.')
+        elif september:
+            # Begin in the operating room. Load the airship and the river
+            # for the first time while the last August caption is visible.
+            uninterrupted(668,689)
+            print('PASS. The London flight reached the clouds at 1.6 Mbps without stopping.')
         session.detach()
         # A second visit can reuse the exact version of the same art.
         load(290)
@@ -91,7 +116,7 @@ with sync_playwright() as pw:
         elapsed=p.evaluate("Math.round(performance.now())")
         print('10 Mbps, 60ms latency. Play enabled at',elapsed,'ms after',sum(sizes),'response bytes.')
         assert sum(sizes)<3_000_000,sizes[-10:]
-        assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/','/august/')) for url in requests)
+        assert not any(url.startswith(('/january/','/february/','/march/','/april/','/may/','/june/','/july/','/august/','/september/')) for url in requests)
         cdp.detach()
     else:
         # WebKit can initialize a direct link before the stylesheet arrives.
@@ -147,8 +172,13 @@ with sync_playwright() as pw:
     assert held and p.evaluate('track.paused')
     p.keyboard.press('k')
     held.pop().continue_()
-    wait("!document.querySelector('#screen[aria-busy]')&&!track.seeking")
+    wait("!document.querySelector('#screen[aria-busy]')")
     state(p,'paused')
+    # WebKit can finish painting the frame before it receives metadata.
+    # The media element cannot seek until then. Check the visible position
+    # immediately, then the independent decoder clock after the seek.
+    assert p.evaluate('track.paused&&document.querySelector("#position").valueAsNumber===374')
+    wait("track.readyState>=1&&!track.seeking")
     assert p.evaluate('track.paused&&Math.abs(track.currentTime-374)<.05')
     p.keyboard.press('k')
     wait('!track.paused&&track.currentTime>374.1')
@@ -196,6 +226,23 @@ with sync_playwright() as pw:
     wait("!document.querySelector('#screen[aria-busy]')&&Math.abs(track.currentTime-490)<.05")
     assert not any(url.startswith(('/april/','/february/')) for url in requests)
     assert not p.evaluate('window.missing')
+    if p.locator('#chapters button[data-jump="673"]').count():
+        # Start each shot without a preceding chapter to supply any art.
+        # The extended film replaces August's old pair of London paintings.
+        for t,expected in [(529,'/july/door-front.'),(614,'/august/skylight.'),
+                           (671,'/september/balustrade.'),(836,'/september/registry.'),
+                           (844,'/september/grocer.'),(871,'/september/shackle.')]:
+            load(t)
+            wait("document.body.dataset.state==='paused'&&!document.querySelector('#screen[aria-busy]')")
+            assert any(path.startswith(expected) for path in requests),(t,expected,requests)
+            assert not p.evaluate('window.missing')
+            assert not any(path.startswith(('/august/thames.', '/august/lookout.')) for path in requests)
+            if t==844:
+                # The kitchen no longer borrows the observatory pose.
+                assert not any(path.startswith(('/september/portrait.', '/september/coat.', '/september/paw.')) for path in requests)
+            if t==871:
+                assert any(path.startswith('/september/nightwatch.') for path in requests)
+        print('PASS. Direct links loaded the vault, cabin, railing, archive, kitchen and night scene.')
     assert not errors,errors
     print('PASS. Cold chapter pause, retry, competing seeks and rapid scrubbing.')
     browser.close()

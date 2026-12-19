@@ -1,15 +1,13 @@
 import {type C,type Point,tint,ease,mix,spot,oval,paint,pulse} from '../overture/paint.ts'
 import {box} from '../august/stage.ts'
-import {witness} from './witness.ts'
-import {grips} from './turn.ts'
-import {profile} from './pose.ts'
+import {grocer} from './grocer.ts'
 import type {Art,Shot} from './art.ts'
-import {travel} from './camera.ts'
-import {alpha,edge,scope,set,at,flecks,source} from './stage.ts'
+import {room,unit} from './watch.ts'
+import {alpha,edge,set,at,flecks,source} from './stage.ts'
 import {axis,bin,location,scale,stand,retrieve,impact} from './reach.ts'
 
 type Move=ReturnType<typeof retrieve>
-const unit=5/3,ink='#251d20',bronze='#613d28'
+const ink='#251d20',bronze='#613d28'
 function joint(c:C,x:number,y:number,r:number,lamp=false){
   c.save();c.translate(x,y);c.scale(r,r)
   oval(c,0,0,1,1,tint(c,-1,0,1,0,'#141529','#666775','#34354b','#959499'),0,.114,ink)
@@ -171,56 +169,6 @@ function binFront(c:C,t:number,p:Move){
   c.restore()
 }
 
-function coffee(c:C,x:number,y:number,turn:number,clay:string){
-  c.save();c.translate(x,y);c.rotate(turn)
-  paint(c,'M-11 0L-9-24L-11-31H9L7-25L12 0Z',tint(c,-13,0,14,0,'#2c221a',clay,clay,'#c09964'),.91,ink)
-  paint(c,'M-10-28H8',null,1.01,'#f3c97c')
-  oval(c,0,-15,6.4,5.68,'#ffda91')
-  oval(c,-.26,-14.96,2.16,3.86,'#643822',.68)
-  paint(c,'M-2-12Q-2-15 2-18',null,.44,'#d4a56d')
-  c.restore()
-}
-
-// In profile the far hand sits just upstage of the near paw, along the handle.
-const cart={...profile,other:{x:84,y:-31},farElbow:{x:146,y:-39}}
-function helper(c:C,t:number,a:Art){
-  const s=.212
-  const x=421,y=222.7
-  const focus=travel(t,[[167,33.03],[168.84,33.9],[170.08,34.35],[171.57,36.75],[172.58,39.18],[174.94,44.92],[176.16,45.73]])
-  c.save();c.translate(x,y);c.scale(s,s)
-  // Follow the carton with a short reaction delay. Look back up at the robot after the lid shuts.
-  const gaze=travel(t,[[167,-.16],[168.67,-.133],[170.11,-.363],[170.31,-.38],[171.37,-.038],
-    [172.16,-.119],[172.62,-.55],[172.88,-.515],[173.45,-.527],[174.33,-.06],[175.8,-.11]])
-  witness(c,focus,a,.17,cart,gaze)
-  c.restore()
-  c.save();c.translate(x,y)
-  spot(c,-7,61,42,9,'#52271890','#653d1d00')
-  for(const u of [-13,20]){
-    spot(c,u,64.33,11,2,'#34171bf0','#37171605')
-    oval(c,u,59,5.33,5.77,'#484852',0,.98,ink)
-    oval(c,u,59,2.33,2.44,'#e9b865',0,.78,ink)
-  }
-  paint(c,'M-17 17L-13 54L21 53L21 38',null,4.89,ink)
-  paint(c,'M-17 17L-13 54L21 53L21 38',null,2.97,'#d69d54')
-  coffee(c,-7,31,-.083,'#843322')
-  coffee(c,12,30,.102,'#3b6c5f')
-  paint(c,'M-20 13H26L21 41L-15 42Z',tint(c,-15,11,15,38,'#c48439','#c69759','#7f5129'),1.26,ink)
-  for(const dy of [18,26,34]){
-    edge(c,[-18+(dy-16)*.17,dy],[24-(dy-16)*.18,dy-1],1.22,'#5d3820')
-    edge(c,[-18+(dy-16)*.17,dy+.96],[24-(dy-16)*.18,dy],.79,'#e5ac61')
-  }
-  for(const dx of [-11,15])box(c,dx,13,3.46,28,.71,'#d4a661',.75,'#734324')
-  paint(c,'M17 21L20-6M-4 14L0 1',null,5.1,ink)
-  paint(c,'M17 21L20-6M-4 14L0 1',null,3.19,'#c58c44')
-  for(const [d,color] of [[6.4,ink],[4.5,'#e3ae65'],[1.65,'#ffe099']] as const)
-    edge(c,[-4,2.42],[22,-7.09],d,color)
-  c.scale(s,s);grips(c,cart,a.paw)
-  c.restore()
-}
-function room(w:number,h:number,t:number){
-  const push=travel(t,[[167.19,0],[168.61,.35],[171.22,.88],[172.26,.97],[174.11,.36],[176,.05]])
-  return scope(w,h,(373+5*push)*unit,(169+7*push)*unit,888-82*push,560-41*push,.711,.516,.618)
-}
 export const target=(w:number,h:number,t:number)=>at(room(w,h,t),314*unit,188*unit)
 export const lid=(w:number,h:number,t:number)=>at(room(w,h,t),bin[0]*unit,bin[1]*unit)
 
@@ -230,7 +178,7 @@ export const tidy:Shot=(c,w,h,t,a)=>{
   flecks(c,t,345,145,312,285,64,.71)
   android(c,a,t,p)
   sideTable(c,t)
-  helper(c,t,a)
+  grocer(c,t,a.grocer)
   binBase(c,p)
   reach(c,p)
   binFront(c,t,p)
