@@ -1,7 +1,8 @@
 import * as T from 'three'
 import { camera, district, lights, framing, type Block } from './vortex-city.ts'
 import { buildingFragment, buildingVertex, skyFragment, skyVertex } from './vortex-ink.ts'
-import { paneFragment, paneVertex, threadFragment, threadVertex } from './vortex-current.ts'
+import { paneFragment } from './vortex-current.ts'
+import { windowsOnly } from './vortex-lights.ts'
 import { drawFlat } from './vortex-flat.ts'
 
 function buildings(city:Block) {
@@ -25,49 +26,14 @@ function windows(city:Block){
   return g
 }
 
-function filaments(city:Block){
-  const g=new T.InstancedBufferGeometry()
-  const segment:number[]=[],index:number[]=[],seed:number[]=[],brush:number[]=[]
-  const n=112
-  for(let i=0;i<=n;i++){
-    const b=i*2,p=i/n
-    segment.push(p,-1,0,p,1,0)
-    if(i<n)index.push(b,b+1,b+2,b+1,b+3,b+2)
-  }
-  g.setAttribute('position',new T.Float32BufferAttribute(segment,3))
-  g.setIndex(index)
-  const count=129
-  for(let i=0;i<count;i++){
-    const [a,b,d,e]=city.variety.slice(i*4,i*4+4)
-    seed.push((i*.61803398875)%1,b,d,(e*.95+(i%2))*.5)
-    // Overlap staggered, tapered lengths. Avoid the silhouette of a slinky.
-    const low=i<41 ? a*.16 : i<82 ? a*.53+.085 : .418+.28*d
-    const high=i<41 ? .238+.284*b : i<82 ? .68+.29*d : .84+.16*a
-    const pen=i%3===0?.0042+.005*b:i%3===1?.00165+.0018*a:.00045+.00074*d
-    brush.push(pen,i%3===2?.55:.97,low,high)
-  }
-  g.setAttribute('seed',new T.InstancedBufferAttribute(new Float32Array(seed),4))
-  g.setAttribute('brush',new T.InstancedBufferAttribute(new Float32Array(brush),4))
-  g.instanceCount=count
-  return g
-}
-
-// Optional motion study. The published opening keeps its own renderer.
-export interface WindowStudy {
-  uniforms:Record<string,T.IUniform>
-  panes:string
-  trails:{geometry:T.InstancedBufferGeometry,vertex:string,fragment:string}
-  dispose():void
-}
-export type StudyFactory=(city:Block)=>WindowStudy
-
 class Film {
   private renderer:T.WebGLRenderer
   private scene=new T.Scene()
   private projection=new T.Camera()
   private skyline:T.Texture
   private city:T.Mesh
-  private fibers:T.Mesh
+  private trails:T.Mesh
+  private lights:ReturnType<typeof windowsOnly>
   private w=1
   private h=1
   private u={
@@ -77,12 +43,13 @@ class Film {
     town:{value:null as T.Texture|null}
   }
 
-  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,skyline:HTMLImageElement,geometry:Block,private study?:WindowStudy) {
+  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,skyline:HTMLImageElement,geometry:Block) {
     this.renderer=new T.WebGLRenderer({canvas,context:gl,alpha:false,antialias:false})
     this.skyline=new T.Texture(skyline)
     this.skyline.needsUpdate=true
     this.u.town.value=this.skyline
-    if(study)Object.assign(this.u,study.uniforms)
+    this.lights=windowsOnly(geometry)
+    Object.assign(this.u,this.lights.uniforms)
     const add=(g:T.BufferGeometry,vertexShader:string,fragmentShader:string,order:number)=>{
       const light=order>1
       const m=new T.ShaderMaterial({uniforms:this.u,vertexShader,fragmentShader,depthWrite:order===1,depthTest:order!==0,
@@ -96,10 +63,9 @@ class Film {
     }
     add(new T.PlaneGeometry(2,2),skyVertex,skyFragment,0)
     this.city=add(buildings(geometry),buildingVertex,buildingFragment,1)
-    const trails=study?.trails
-    this.fibers=trails?add(trails.geometry,trails.vertex,trails.fragment,2):
-      add(filaments(geometry),threadVertex,threadFragment,2)
-    add(windows(geometry),study?.panes??paneVertex,paneFragment,3)
+    const {trails,panes}=this.lights
+    this.trails=add(trails.geometry,trails.vertex,trails.fragment,2)
+    add(windows(geometry),panes,paneFragment,3)
   }
   resize(w:number,h:number){
     this.w=w;this.h=h
@@ -114,7 +80,7 @@ class Film {
     u.lens.value=cam.lens
     u.plate.value.set(f.center,f.horizon,f.cropX,f.cropY)
     u.curl.value.set(f.x,f.y,f.sx,f.sy)
-    this.fibers.visible=t>=27.14
+    this.trails.visible=t>=27.14
     this.renderer.render(this.scene,this.projection)
   }
   dispose(){
@@ -123,7 +89,7 @@ class Film {
       mesh.geometry.dispose()
       mesh.material.dispose()
     }
-    this.study?.dispose()
+    this.lights.dispose()
     this.skyline.dispose()
     this.renderer.dispose()
   }
@@ -133,9 +99,9 @@ export class Vortex {
   private geometry=district()
   private film?:Film
   private context?:CanvasRenderingContext2D
-  constructor(private canvas:HTMLCanvasElement,private skyline:HTMLImageElement,trial?:StudyFactory){
+  constructor(private canvas:HTMLCanvasElement,private skyline:HTMLImageElement){
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true})
-    if(gl)this.film=new Film(canvas,gl,skyline,this.geometry,trial?.(this.geometry))
+    if(gl)this.film=new Film(canvas,gl,skyline,this.geometry)
     else this.context=canvas.getContext('2d',{alpha:false})!
   }
   resize(w:number,h:number){

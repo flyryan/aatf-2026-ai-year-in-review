@@ -1,39 +1,5 @@
 import {optics} from './vortex-ink.ts'
 
-// An illustration of radial contraction and axial stretching. Streamlines
-// wind about one vertical axis. Along any given path r² |z| is constant.
-// This is a cinematic analogy, not numerical integration of the proof.
-const current=optics+`
-const float tau=6.28318530718;
-vec3 orbit(float u,vec4 seed,out float radius,out float nearness) {
-  float rise=smoothstep(26.08,30.71,time);
-  float pinch=smoothstep(31.35,35.93,time);
-  float age=max(0.,time-26.);
-  float k=1.21+.999*seed.y+.25*pinch;
-  float initial=(.339+.19*seed.z)*(1.-.117*pinch);
-  float phi=tau*seed.x;
-  float family=sin(phi*3.0);
-  float a=phi+.181*family + .339*age+.039*age*age;
-  a+=u*(2.66+1.54*seed.y)+u*u*(8.72+2.67*seed.z+.34*age);
-  // Axial expansion is symmetric above and below the plane of inflow.
-  float polarity=sign(seed.w-.5);
-  float endZ=(.308+.185*abs(seed.w*2.-1.))*(.238+.654*rise+.125*pinch);
-  float axial=polarity*endZ*exp(2.*k*(min(1.,u)-1.));
-  radius=initial*exp(-k*u);
-  float y=axial+(.029*(seed.z-.5)+.017*sin(2.*a+phi))*(1.-smoothstep(.0,.63,u));
-  vec3 p=vec3(radius*sin(a),y,-radius*cos(a));
-  float elevation=.624-.318*rise+.155*pinch;
-  float cr=cos(elevation),sn=sin(elevation);
-  vec3 q=vec3(p.x,p.y*cr+p.z*sn,p.z*cr-p.y*sn);
-  nearness=clamp(.5-q.z*1.16,0.,1.);
-  // Perspective and a common depth buffer allow the near side to occlude
-  // the far side as the streamers pass in front of and behind the core.
-  float d=64.+q.z*31.;
-  vec2 shift=vec2(curl.x,1.-curl.y)-.5;
-  vec2 uv=shift+q.xy*curl.zw*64./d;
-  return vec3(uv.x*d/lens,uv.y*d/aspect/lens,d);
-}
-`
 export const spectrum=`vec3 spectrum(float r,float v){
   float j=r+.032*(v-.5);
   vec3 brass=vec3(1.,.459,.139);
@@ -75,7 +41,7 @@ void main(){
     float r,nearSide,vr,nd;
     vec3 b=orbit(u,seed,r,nearSide);
     vec3 a=orbit(u+.006,seed,vr,nd);
-    vec2 dir=normalize(a.xy/a.z-b.xy/b.z);
+    vec2 dir=normalize(a.xy/a.z-b.xy/b.z+vec2(1.e-12));
     // Leave a dark aperture in the tower and coast above the cornice first.
     float jump=4.*transfer*(1.-transfer);
     base+=vec3((variety.y-.5)*16.*rise, rise*(6.+variety.z*14.),-6.*rise);
@@ -107,7 +73,6 @@ void main(){
   emission=vec4(lit*energy,heat,bank,spark);
   tint=vec4(swirl,.5+.5*cos(age*4.+flight.z*19.),(1.-first)*step(.952,variety.w),first);
 }`
-export const paneVertex=current+spectrum+paneFlight
 export const paneFragment=optics+`
 varying vec2 box;
 varying vec4 emission;
@@ -143,50 +108,4 @@ void main(){
   vec3 light=mix(b,runner,w);
   light+=hot*emission.w*vec3(.52,.301,.107);
   gl_FragColor=vec4(light*emission.x,1.);
-}`
-
-// Thin, tapered shutter trails give the direction of the lit panes.
-export const threadVertex=current+spectrum+`
-attribute vec4 seed;
-attribute vec4 brush;
-varying vec4 shade;
-varying vec3 dye;
-varying vec3 surface;
-void main(){
-  float s=position.x;
-  float u=mix(brush.z,brush.w,s);
-  float r,nearSide,vr,vn;
-  vec3 b=orbit(u,seed,r,nearSide);
-  vec3 a=orbit(u+.002,seed,vr,vn);
-  vec2 dir=normalize(a.xy/a.z-b.xy/b.z);
-  vec2 normal=vec2(-dir.y,dir.x);
-  float start=26.89+seed.y*.67+seed.w*.61;
-  float ahead=time-start-2.32*u;
-  float show=smoothstep(0.,.85,ahead);
-  float thick=brush.x*(.87+.13*cos(time*.52+u*10.+seed.z*9.));
-  thick*=pow(max(.0,sin(s*3.14159265)),.54);
-  thick*=show*(1.+.27*smoothstep(31.21,34.65,time));
-  float size=width*curl.z*thick*.42*64./b.z;
-  b.xy+=normal*max(.61,size)*b.z/(lens*width)*position.y;
-  gl_Position=clip(b);
-  shade=vec4(position.y,min(1.,size/.72),nearSide,brush.y*show);
-  surface=vec3(dir,u);
-  dye=spectrum(r,seed.z);
-}`
-export const threadFragment=optics+`
-varying vec4 shade;
-varying vec3 dye;
-varying vec3 surface;
-void main(){
-  float v=shade.x;
-  float across=abs(v);
-  float aa=min(.96,fwidth(v)*.64);
-  float optical=shade.y*(1.-smoothstep(1.-aa,1.02,across));
-  float strength=optical*shade.w;
-  if(strength<.03)discard;
-  float pulse=.5+.5*cos(surface.z*32.-4.52*time+shade.z*3.);
-  float dash=.36+.315*pulse*pulse+.17*grain(gl_FragCoord.xy);
-  float fog=.119*strength*exp(-2.*v*v);
-  float line=.51*strength*dash*(.41+.58*shade.z)*exp(-8.*v*v);
-  gl_FragColor=vec4(dye*(line+fog),1.);
 }`

@@ -33,8 +33,8 @@ test('five reflected windows register with five distinct addresses in the same d
   }
 })
 
-test('every pane keeps spiraling inward after the initial burst, including slow entrants', () => {
-  // Radius is a decreasing exponential of the path parameter.
+test('every pane advances along its path after the initial burst, including slow entrants', () => {
+  // The flow curves turn out toward each tip. Progress must stay monotone.
   for(let i=0;i<lights;i++){
     let previous=0
     const end=39.47-city.flight[4*i+1]

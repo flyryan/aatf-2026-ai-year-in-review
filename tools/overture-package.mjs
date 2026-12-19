@@ -12,11 +12,7 @@ if((trial&&navier)||((trial||navier)&&latest!=='overture'))throw Error('Choose o
 const chapter=navier?'navier':latest==='overture'?'opening':latest
 const entry=chapter+'.html'
 const outDir=trial?'working/september/window-study':navier?'working/september/navier-release':'working/'+latest+'/release'
-const plugins=trial?[{
-  name:'separate-window-study',
-  transformIndexHtml:{order:'pre',handler:html=>html.replace('src/overture/opening.ts','src/september/opening-study.ts')}
-}]:[]
-await build({plugins,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
+await build({build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
 const read=name=>readFileSync(join(outDir,name),'utf8')
 const mime={'.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.otf':'font/otf','.woff2':'font/woff2'}
 const inline=name=>{
@@ -26,7 +22,7 @@ const inline=name=>{
 }
 const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).map(n=>dir+'/'+n)
 // Only the latest master includes the entire score through this chapter.
-const names=navier?[...media('overture').filter(path=>path!=='overture/score.m4a'&&path!=='overture/skyline.webp'),...media('september')]:cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>
+const names=navier?[...media('overture').filter(path=>path!=='overture/score.m4a'),...media('september')]:cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>
   media(dir).filter(file=>dir===latest||!file.endsWith('.m4a')))
 if(!names.includes((navier?'september':latest)+'/score.m4a'))throw Error('Missing score for '+chapter)
 names.push('brand/aatf.webp')

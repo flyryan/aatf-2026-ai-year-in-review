@@ -1,9 +1,8 @@
 import * as T from 'three'
-import {lights,type Block} from '../overture/vortex-city.ts'
-import {optics} from '../overture/vortex-ink.ts'
-import {paneFlight,spectrum} from '../overture/vortex-current.ts'
-import type {WindowStudy} from '../overture/vortex.ts'
-import {makeFlow,segments,diameter} from './flow-map.ts'
+import {lights,type Block} from './vortex-city.ts'
+import {optics} from './vortex-ink.ts'
+import {paneFlight,spectrum} from './vortex-current.ts'
+import {openingFlow,spin,segments,diameter} from '../september/flow-map.ts'
 
 // The texture is a list of coordinates. No part of that texture is painted.
 // Each address traces one path from its own start time. A short exposure of
@@ -23,8 +22,8 @@ vec3 follow(float u,vec4 seed,float now,out float radius,out float nearness){
   float pitch=.369+.357*(1.-lift)+.055*sin((now-33.36)*.89);
   // Let the windows bank faster as the swirl forms. Pivot the change
   // at the wide shot so the silhouette and the exit beat stay in place.
-  float dt=now-34.17;
-  float azimuth=.293*(now-33.75)-.74*(1.-lift)+dt*(.34+.012*dt);
+  float dt=now-${spin.pivot};
+  float azimuth=.293*(now-33.75)-.74*(1.-lift)+dt*(${spin.extra}+${spin.ramp}*dt);
   // A small spread in initial angle gives neighbouring windows distinct
   // paths through the same axisymmetric flow.
   float drift=(seed.y-.5)*(.71+1.94*seed.z);
@@ -108,8 +107,8 @@ export function shutter(city:Block){
   return g
 }
 
-export function windowsOnly(city:Block):WindowStudy{
-  const map=makeFlow()
+export function windowsOnly(city:Block){
+  const map=openingFlow()
   const coords=new T.DataTexture(map.data,segments+1,map.count,T.RGBAFormat,T.FloatType)
   coords.needsUpdate=true
   return {

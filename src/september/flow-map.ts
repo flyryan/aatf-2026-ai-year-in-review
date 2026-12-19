@@ -1,4 +1,4 @@
-import {core,elevation,streamlines} from './streamlines.ts'
+import {core,streamlines} from './streamlines.ts'
 import {sat,mix,smooth} from '../stage/math.ts'
 
 // Same compact table for WebGL, software rendering, and attached point lights.
@@ -29,17 +29,20 @@ export function makeFlow(){
   return {data,pen,clocks,labels,count:rows.length}
 }
 export type FlowMap=ReturnType<typeof makeFlow>
+// The table has no color or surface. Share it across repeated seeks and
+// between the two light sequences without uploading it for every frame.
+let shared:FlowMap|undefined
+export function openingFlow(){return shared??=makeFlow()}
+
+export const spin={pivot:34.17,extra:.34,ramp:.012}
 export function openingPose(t:number){
-  const up=smooth(26.1,31,t)
-  const reach=smooth(29,34.6,t)
+  const lift=smooth(26.52,31.42,t),dt=t-spin.pivot
   return {
-    azimuth:.155*(t-34.1)-.82*(1-up),
-    tilt:elevation+.54*(1-up)-.035*Math.sin((t-32)*.87)*up,
-    tau:1.07-.07*reach,
-    perspective:.14,
-    clock:(t-26)*.34,
-    reveal:(t-26.94)/2.65,
-    power:.655
+    azimuth:.293*(t-33.75)-.74*(1-lift)+dt*(spin.extra+spin.ramp*dt),
+    tilt:.369+.357*(1-lift)+.055*Math.sin((t-33.36)*.89),
+    tau:1,
+    perspective:11.5/64*1.034,
+    clock:t,reveal:1,power:1
   }
 }
 export type FlowPose=ReturnType<typeof openingPose>

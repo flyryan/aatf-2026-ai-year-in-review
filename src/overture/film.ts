@@ -2,7 +2,7 @@ import {C, Paints, assets, ease, stops} from './paint.ts'
 import {loadCels,scene,lettering,streaming} from './stream.ts'
 import {Paper} from './paper.ts'
 import {Studio} from './studio.ts'
-import {Vortex,type StudyFactory} from './vortex.ts'
+import {Vortex} from './vortex.ts'
 import {captions} from './captions.ts'
 
 export const length=52
@@ -21,7 +21,7 @@ export class Film {
   private bg=document.createElement('canvas')
   private c:C
   private shade:CanvasGradient|undefined
-  constructor(private frame:HTMLCanvasElement,private art:Paints,private trial?:StudyFactory){
+  constructor(private frame:HTMLCanvasElement,private art:Paints){
     this.c=frame.getContext('2d',{alpha:false})!
     this.page=new Paper(art)
     this.room=new Studio(art,this.page)
@@ -44,7 +44,7 @@ export class Film {
     this.shade=stops(this.c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
   }
   prepare(){
-    this.city??=new Vortex(this.bg,this.art.skyline,this.trial)
+    this.city??=new Vortex(this.bg,this.art.skyline)
     this.city.resize(this.frame.width,this.frame.height)
     this.city.draw(21,false)
     this.city.draw(29,false)

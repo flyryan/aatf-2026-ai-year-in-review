@@ -1,11 +1,13 @@
 import { camera, clamp, framing, lights, progress, smooth, type Block } from './vortex-city.ts'
 
-const {abs,cos,exp,max,min,sin}=Math
+import {openingFlow,openingPose,projector} from '../september/flow-map.ts'
+
+const {floor,max,min}=Math
 const order=new WeakMap<Block,number[]>()
 const honey=['#6c4627','#a66c33','#df9a4c','#f9c46e','#ffdfa3']
 
 // Canvas path for devices with no WebGL. Same addresses, lens, screen
-// composition and flight times. Use narrow strokes for the streamlines.
+// composition and flight times. Draw only the panes and their recent paths.
 export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElement,t:number){
   const {width:w,height:h}=c.canvas, aspect=w/h
   const cam=camera(t,aspect), frame=framing(t,aspect)
@@ -119,42 +121,55 @@ export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElem
   glow.addColorStop(0,'#ef852340');glow.addColorStop(1,'#db761300')
   c.fillStyle=glow
   c.fillRect(0,0,w,h)
-  const rise=smooth(26.08,30.71,t), pinch=smooth(31.35,35.93,t)
-  const elev=.624-.318*rise+.155*pinch,st=sin(elev),ct=cos(elev),age=max(0,t-26)
-  const angle=.339*age+.039*age*age
+  const map=openingFlow()
+  // Cache a small number of previous camera poses. This also makes a
+  // freshly sought frame independent of the playback history.
+  const view=(seconds:number)=>projector(map,openingPose(seconds))
+  const poses=[view(t)]
   let r=0,side=0
-  function orbit(u:number,a:number,b:number,d:number,e:number){
-    const k=1.21+.999*b+.25*pinch,phi=6.283185*a
-    const z=(.308+.185*abs(e*2-1))*(.238+.654*rise+.125*pinch)
-    const theta=phi+.181*sin(3*phi)+angle+u*(2.66+1.54*b)+u*u*(8.72+2.67*d+.34*age)
-    r=(.339+.19*d)*(1-.117*pinch)*exp(-k*u)
-    const height=Math.sign(e-.5)*z*exp(2*k*(min(1,u)-1))
-    const q=-r*cos(theta),depth=q*ct-height*st
-    const lens=64/(64+31*depth)
-    side=clamp(.5-depth*1.16)
-    x=w*frame.x+sx*r*sin(theta)*lens
-    y=h*frame.y-sy*(height*ct+q*st)*lens
+  function orbit(u:number,a:number,b:number,d:number,e:number,offset=0){
+    const scale=a<=.453?1.07+1.2*e:.63+.32*e
+    const row=min(map.count-1,floor(a*map.count))
+    const project=poses[offset]??=view(t-offset/30)
+    const p=project(row,clamp(u*.938)**scale,(b-.5)*(.71+1.94*d))
+    r=p.r*1.034
+    side=clamp(.5-p.z*1.034*1.23)
+    x=w*frame.x+sx*p.x*1.034
+    y=h*frame.y-sy*p.y*1.034
   }
-  const hue=()=> r>.236?'#ffad4b':r>.113?'#ffcd68':'#ffe7bc'
-  if(t>27.17){
-    for(let i=0;i<82;i++){
-      const a=i*.61803398875%1,b=variety[i*4+1],d=variety[i*4+2],e=(variety[i*4+3]*.95+(i%2))*.5
-      const maxU=clamp((t-26.89-b*.67-e*.61)/2.32)
-      const begin=(i%3)*.164,stop=min(maxU,begin+.37+.34*d,1)
-      for(let u=begin;u<stop;u+=.04){
-        c.beginPath()
-        for(let j=0;j<=6;j++) {
-          orbit(min(stop,u+.04*j/6),a,b,d,e)
-          if(j)c.lineTo(x,y);else c.moveTo(x,y)
+  const hue=()=> r>.236?'#ff7625':r>.113?'#ffb84e':'#ffe2ab'
+  c.globalCompositeOperation='lighter'
+  if(t>=27.14){
+    for(let i=0;i<lights*4;i+=4){
+      if(variety[i]<.816&&flight[i]>=19)continue
+      const age=t-flight[i+1]
+      if(age<1.62)continue
+      const life=progress(city.paths,i/4,age)
+      if(life>=1.058)continue
+      const interval=.195+.65*variety[i+3]+(variety[i]>=.966?1.02:0)
+      const count=variety[i]>.966?18:8
+      const hot=variety[i]**14
+      c.lineWidth=max(.44,sx*(.00071+.00064*hot))
+      c.beginPath()
+      for(let j=0;j<=count;j++){
+        const offset=Math.round(j*interval*30/count)
+        if(age-offset/30<1.62)break
+        const u=progress(city.paths,i/4,age-offset/30)
+        orbit(u,flight[i+3],variety[i+1],variety[i+2],flight[i+2],offset)
+        if(!j){
+          c.moveTo(x,y)
+          c.strokeStyle=hue()
+          c.globalAlpha=(.14+.18*hot)*(.34+.68*side)*smooth(1.62,2.13,age)*(1-smooth(.96,1.058,life))
+        }else c.lineTo(x,y)
+        if(j===count/2){
+          c.stroke();c.globalAlpha*=.27
+          c.beginPath();c.moveTo(x,y)
         }
-        c.globalAlpha=.061+.214*side
-        c.strokeStyle=hue()
-        c.lineWidth=max(.38,sx*.005*(.21+.83*b)*sin(Math.PI*(u-begin)/(stop-begin)))
-        c.stroke()
       }
+      c.stroke()
     }
   }
-  c.globalCompositeOperation='lighter'
+  c.globalAlpha=1
   for(let i=0;i<lights*4;i+=4){
     const life=t-flight[i+1]
     if(life<=0)continue
@@ -167,9 +182,12 @@ export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElem
     const endX=x,endY=y
     x=x0+(x-x0)*p;y=y0+(y-y0)*p-p*(1-p)*h*.18
     if(x<0||x>w||y<0||y>h)continue
-    const size=max(.85,(.54+variety[i]**11*6)*sx*.0031)
-    const dim=smooth(1.2,2.8,life)
-    c.globalAlpha=(.86-.39*dim)*(.41+side*.68)*(1-smooth(.94,1.06,u))
+    const dim=smooth(.7,2.2,life)
+    const boost=(flight[i]<19?1.15:0)+variety[i]**15
+    const size=max(.82,2*sx*(.00101+.00198*variety[i]+.015*boost)*
+      (.366+side*.693)*(1-.35*dim*(1-smooth(.063,.25,r))))
+    const bank=.36+.64*Math.abs(Math.cos(.967*Math.sin(flight[i+3]*6.28+life*2.58+variety[i+2]*2.25)))
+    c.globalAlpha=(.7-.22*dim)*(.39+side*.68)*(1-smooth(.94,1.06,u))
     c.fillStyle=dim<.3?'#ffbe66':hue()
     if(size>2&&p>.25){
       const X=x,Y=y
@@ -178,10 +196,10 @@ export function drawFlat(c:CanvasRenderingContext2D,city:Block,sky:HTMLImageElem
       if(mag>.0001){
         const a=(x-endX)/mag,b=(y-endY)/mag
         c.setTransform(a,b,-b,a,X,Y)
-        c.fillRect(-size*.5,-size*.28,size,size*.56)
+        c.fillRect(-size*.5,-size*.28*bank,size,size*.56*bank)
         c.resetTransform()
       }
-    }else c.fillRect(x,y,size,size*.66)
+    }else c.fillRect(x-size*.5,y-size*.33,size,size*.66*bank)
   }
   c.restore()
 }
