@@ -115,7 +115,7 @@ export function reservoir(c:C,w:number,h:number,t:number,art:RoomArt,world:Pick<
   c.save()
   atrium(c,w,h,q,t,art.dome)
   c.drawImage(world.pool(t,X,Y,waterX,waterY,turn),0,0)
-  if(t>=29.79){
+  if(t>=29){
     gallery(c,q,false)
     if(sun>0){
       c.save()

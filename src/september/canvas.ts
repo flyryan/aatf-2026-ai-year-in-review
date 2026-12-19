@@ -5,6 +5,8 @@ import {core} from './streamlines.ts'
 import {count,mote} from './particles.ts'
 import {inverseClock} from './optics.ts'
 import {CanvasHall,Pool} from './canvas-hall.ts'
+import {CanvasAtrium} from './canvas-atrium.ts'
+import type {Ascent} from './ascent.ts'
 
 // The software path keeps the same world coordinates, birth times and
 // shutter as the WebGL particles. Use cached light stamps for the halos.
@@ -16,6 +18,7 @@ function tip(color:string){
 export class CanvasOptics{
   private frame: C=sheet(1,1)
   private scene:CanvasHall
+  private atrium:CanvasAtrium
   private water=new Pool()
   private field=openingFlow()
   private clock=inverseClock(this.field)
@@ -25,7 +28,10 @@ export class CanvasOptics{
   })
   private amber=tip('#ff8a31')
   private gold=tip('#ffcf72')
-  constructor(books:HTMLImageElement){this.scene=new CanvasHall(books)}
+  constructor(books:HTMLImageElement,dome:HTMLImageElement){
+    this.scene=new CanvasHall(books)
+    this.atrium=new CanvasAtrium(dome)
+  }
   resize(w:number,h:number){
     this.frame.canvas.width=w
     this.frame.canvas.height=h
@@ -39,8 +45,11 @@ export class CanvasOptics{
     c.clearRect(0,0,c.canvas.width,c.canvas.height)
     return c
   }
+  ascent(t:number,p:Ascent){return this.atrium.draw(this.frame,t,p,this.water.paint(t))}
+  portal(t:number){return this.scene.draw(this.clear(),t,this.water)}
   pool(t:number,x:number,y:number,rx:number,ry:number,turn:number){
-    const c=this.clear(),water=this.water.paint(t)
+    const c=this.clear()
+    const water=this.water.paint(t)
     c.save()
     c.translate(x,y);c.scale(rx,ry)
     c.beginPath();c.arc(0,0,1,0,TAU);c.clip()

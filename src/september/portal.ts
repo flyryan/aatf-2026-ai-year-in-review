@@ -1,7 +1,6 @@
 import * as T from 'three'
-import {TAU,rand} from '../stage/math.ts'
-import {start,mouth,flume,depth,passageCamera} from './passage.ts'
-import {chamber} from './chamber.ts'
+import {TAU,rand,smooth} from '../stage/math.ts'
+import {start,open,through,mouth,flume,depth,passageCamera} from './passage.ts'
 import {water} from './light.ts'
 
 // The surface itself spirals. Every sample in the shaft sees the same
@@ -9,6 +8,7 @@ import {water} from './light.ts'
 const drift=`
 uniform float seconds;
 uniform float dive;
+uniform float enter;
 vec2 spine(float s) {
   float a=3.7*s+seconds*.81;
   return dive*smoothstep(.24,.89,s)*(.023+.014*s)*vec2(cos(a),sin(a));
@@ -26,7 +26,7 @@ vec3 displace(float a, float s, vec2 profile, out float front, out float ridge){
   float wave=a-1.95*seconds-5.6*s-1.1*s*s;
   float wake=sin(3.*wave+.65*sin(2.*wave+7.*s));
   float ripple=sin(7.*wave-5.*s+.9*wake);
-  float d=dive*smoothstep(0.,.32,s)*(1.-smoothstep(1.,1.34,s));
+  float d=dive*smoothstep(0.,.32,s)*(1.-smoothstep(1.,1.34,s))*(1.-.56*enter*smoothstep(.895,1.,s));
   float axial=14.5*profile.y-5.17*s;
   ridge=sin(2.*wave+axial+.41*wake+.98*sin(wave+axial*.36));
   front=.65*wake+.35*ripple;
@@ -61,7 +61,7 @@ void main(){
   float s=polar.y,r=polar.x;
   float dt=max(0.,seconds-29.);
   float now=min(seconds,29.)+.079*dt+.737*(1.-exp(-1.25*dt));
-  float quiet=smoothstep(29.2,33.1,seconds);
+  float quiet=.33*smoothstep(29.7,31.6,seconds);
   float spark=smoothstep(22.67,28.25,seconds);
   vec3 base=whorl(chart,now,.71+.19*spark,.09+spark*.947-.97*quiet);
   float deep=dive*smoothstep(.085,.493,s);
@@ -106,7 +106,12 @@ void main(){
   vec3 silver=mix(vec3(.282,.821,.856),vec3(1.,.717,.383),smoothstep(.52,1.,s));
   float fresnel=dive*smoothstep(.081,.289,s)*rimLight;
   base=mix(base,silver+.17*base,.616*fresnel);
-  float edge=1.-smoothstep(.978,1.,r)*smoothstep(29.,29.26,seconds);
+  float lip=smoothstep(.918,1.,s);
+  base+=vec3(1.,.69,.29)*enter*lip*(.53+.27*crest+.19*breaker);
+  if(s>1. && enter>.999)discard;
+  float band=mix(.979,.999,smoothstep(30.14,30.52,seconds));
+  float edge=1.-smoothstep(band,1.,s)*enter;
+  if(s>1.)edge=1.-enter;
   gl_FragColor=vec4(base*(1.-.73*quiet)*edge,edge);
 }`
 
@@ -128,7 +133,7 @@ void main(){
   gl_PointSize=clamp(px,1.3,pixels*.057);
   light=dive*smoothstep(.005,.166,u)*(1.-smoothstep(.87,1.,u))
         *smoothstep(.008,.09,d)*min(1.,px*.36)*(.47+.53*position.y);
-  light*=1.-smoothstep(30.41,32.13,seconds);
+  light*=1.-smoothstep(30.38,31.74,seconds);
   tint=mix(vec3(.45,.959,1.),vec3(1.,.739,.336),smoothstep(.18,.53,position.z));
   gl_Position=projectionMatrix*view;
 }`
@@ -141,15 +146,15 @@ void main(){
   gl_FragColor=vec4(tint,light*(.28*exp(-3.9*r)+.87*exp(-24.*r)));
 }`
 
-const sides=176
+const sides=176,throat=200
 function surface(){
-  const n=sides,m=232
+  const n=sides,m=throat+68
   const grid=new T.PlaneGeometry(1,1,n,m)
   const {position,uv}=grid.attributes
   const slope=new T.BufferAttribute(new Float32Array(2*position.count),2)
   grid.setAttribute('slope',slope)
   for(let j=0;j<=m;j++){
-    const s=1.34*j/m,{y,r}=flume(s),next=flume(s+.001)
+    const s=j/throat,{y,r}=flume(s),next=flume(s+.001)
     for(let i=0;i<=n;i++){
       const a=TAU*i/n,k=i+j*(n+1)
       position.setXYZ(k,r*Math.cos(a),y,r*Math.sin(a))
@@ -170,12 +175,12 @@ function mist(){
 // library owns those resources and disposes them with the other props.
 export class Portal{
   private pool=new T.Scene()
-  private deck=new T.Mesh(new T.RingGeometry(1,12,sides),new T.MeshBasicMaterial({colorWrite:false}))
+  private shaft=surface()
   private eye=new T.PerspectiveCamera()
-  private u={seconds:{value:0},dive:{value:0},pixels:{value:1}}
+  private u={seconds:{value:0},dive:{value:0},enter:{value:0},pixels:{value:1}}
   private floor:T.Object3D[]
   constructor(hall:T.Scene){
-    const walls=new T.Mesh(surface(),new T.ShaderMaterial({
+    const walls=new T.Mesh(this.shaft,new T.ShaderMaterial({
       uniforms:this.u,vertexShader:vertex,fragmentShader:fragment,side:T.DoubleSide
     }))
     const drops=new T.Points(mist(),new T.ShaderMaterial({
@@ -184,11 +189,6 @@ export class Portal{
     }))
     walls.frustumCulled=drops.frustumCulled=false
     this.pool.add(walls,drops)
-    // The floor is painted by the room. Give it a depth-only counterpart
-    // so the lower part of the column can't show underneath the deck.
-    this.deck.rotation.x=-Math.PI/2
-    this.deck.renderOrder=-1
-    this.pool.add(this.deck)
     this.floor=[walls.clone(),drops.clone()]
     for(const part of this.floor){
       part.scale.setScalar(mouth)
@@ -197,20 +197,18 @@ export class Portal{
   }
   prepare(t:number,h:number){
     this.u.seconds.value=t
+    this.u.enter.value=smooth(open,through,t)
+    this.shaft.setDrawRange(0,t>=through?6*sides*throat:Infinity)
     this.u.dive.value=depth(t)
     this.u.pixels.value=h
     for(const part of this.floor)part.visible=t>start
-  }
-  dispose(){
-    this.deck.geometry.dispose()
-    this.deck.material.dispose()
   }
   warm(renderer:T.WebGLRenderer){
     renderer.compile(this.pool,this.eye)
   }
   draw(renderer:T.WebGLRenderer,t:number,w:number,h:number){
     this.prepare(t,h)
-    passageCamera(this.eye,t,w,h,chamber(w,h,t))
+    passageCamera(this.eye,t,w,h)
     renderer.render(this.pool,this.eye)
   }
 }

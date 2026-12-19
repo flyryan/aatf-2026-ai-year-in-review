@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a character turnaround model sheet for the original hand-painted animated skunk mascot shown in the FIRST reference. Draw ONE ROW of FOUR full-body poses evenly spaced left to right on transparent alpha. We are circling a SINGLE standing character, so he stays frozen in the identical leaning forward pose with BOTH dark paws side by side flat on an invisible horizontal handrail about waist height, elbows just slightly bent and out. His body leans forward a little in curiosity. He tilts his head to peer DOWN into a magical pool just below his hands. His eyes look DOWN, delighted wide-eyed happy surprise with a small open toothless smile. All four paws visible if the angle permits. No railing, no water, no props, no text or shadows. Keep the exact proportions, large dark eyes, cream cheeks, white fluffy forelock, little red tied bandana, soft charcoal fur, thin circuit markings and big curved tail of the first reference. Golden light from the pool BELOW catches his cheeks and paws, teal rim light. Four drawings of the SAME character, all the exact same full-body size, feet and tail included. From LEFT TO RIGHT the viewer is moving in an arc around his LEFT side, never change the pose. First at far LEFT: full frontal view of the little skunk from a slightly low angle, his nose points down to the middle of the bottom edge, two paws foreshortened coming towards us. Second: slight 30 degree turn toward the LEFT of this image, still both eyes and both paws. Third: three-quarter view turning 60 degrees, nose points down LEFT with one ear farther away. Fourth at far RIGHT: strict side profile facing the LEFT of the image, nose tilted DOWN, tail arched up behind on the RIGHT. Hands RESTING. All FOUR figures are consistently drawn with clean ink, separated by transparent space. No panels, lines, words, labels, frame or ground. No teeth, no headphones. No part of a figure touches the edge of its space.",
+  "refs": [
+    "masters/september-witness.png",
+    "masters/august-lookout.png",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "4:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 3584
+}

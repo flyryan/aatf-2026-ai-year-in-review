@@ -3,8 +3,11 @@ import {LightField,particles,trailVertex,trailFragment,sparksVertex,sparksFragme
 import {segments,type FlowMap,type FlowPose} from './flow-map.ts'
 import {center,screenVertex,tunnelFragment} from './entrance.ts'
 import {Library} from './library.ts'
-import {clear} from './passage.ts'
 import {water} from './light.ts'
+import {type Ascent,surfaceTime} from './ascent.ts'
+import {observatoryFragment} from './observatory.ts'
+import {meniscus} from './breach.ts'
+import {smooth} from '../stage/math.ts'
 
 type Uniforms=Record<string,T.IUniform>
 type Layer=T.Mesh<T.BufferGeometry,T.ShaderMaterial>
@@ -70,7 +73,14 @@ export class Optics{
   private wave=new T.Scene()
   private vortex=new T.Scene()
   private dive=new T.Scene()
+  private room=new T.Scene()
+  private surface=new T.Scene()
+  private scene=new T.Texture()
   private field=new LightField()
+  private dome={
+    glass:{value:new T.Texture()},origin:{value:new T.Vector4()},angles:{value:new T.Vector4()},
+    film:{value:new T.Vector3()},screen:{value:new T.Vector2()}
+  }
   private u={
     ...this.field.uniform,moment:{value:clockTexture(this.field.map)},
     pool:{value:new T.Vector4()},turntable:{value:0},seconds:{value:0},width:{value:1},aspect:{value:1},
@@ -78,11 +88,17 @@ export class Optics{
   }
   private width=1
   private height=1
-  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,books:HTMLImageElement){
+  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,books:HTMLImageElement,dome:HTMLImageElement){
     this.renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
     this.renderer.setClearColor(0x000000,0)
     this.library=new Library(books)
+    this.dome.glass.value.image=dome
+    this.dome.glass.value.needsUpdate=true
     const u=this.u
+    this.scene.minFilter=this.scene.magFilter=T.LinearFilter
+    this.scene.generateMipmaps=false
+    this.surface.add(layer(new T.PlaneGeometry(2,2),{...u,scene:{value:this.scene}},screenVertex,meniscus,0))
+    this.room.add(layer(new T.PlaneGeometry(2,2),{...u,...this.dome},screenVertex,observatoryFragment,0))
     u.moment.value.needsUpdate=true
     this.dive.add(layer(new T.PlaneGeometry(2,2),u,screenVertex,tunnelFragment,0))
     this.wave.add(layer(new T.PlaneGeometry(2,2),u,screenVertex,poolFragment,0))
@@ -95,6 +111,8 @@ export class Optics{
     this.renderer.setSize(w,h,false)
   }
   warm(){
+    this.renderer.compile(this.surface,this.identity)
+    this.renderer.compile(this.room,this.identity)
     this.renderer.compile(this.dive,this.identity)
     this.renderer.compile(this.wave,this.identity)
     this.renderer.compile(this.vortex,this.identity)
@@ -112,11 +130,28 @@ export class Optics{
     this.library.draw(this.renderer,t,this.width,this.height)
     return this.renderer.domElement
   }
+  cross(frame:HTMLCanvasElement,t:number){
+    this.u.seconds.value=t
+    this.scene.image=frame
+    this.scene.needsUpdate=true
+    this.renderer.render(this.surface,this.identity)
+    return this.renderer.domElement
+  }
+  ascent(t:number,p:Ascent){
+    this.u.seconds.value=t
+    this.u.turntable.value=p.q.turn+.085*(33.31-t)
+    this.dome.origin.value.set(p.x,p.y,p.z,1-smooth(surfaceTime-.23,surfaceTime+.14,t))
+    this.dome.angles.value.set(p.cy,p.sy,p.cp,p.sp)
+    this.dome.film.value.set(p.u,p.v,p.f)
+    this.dome.screen.value.set(p.w,p.h)
+    this.renderer.render(this.room,this.identity)
+    return this.renderer.domElement
+  }
+  portal(t:number){
+    this.library.portal.draw(this.renderer,t,this.width,this.height)
+    return this.renderer.domElement
+  }
   pool(t:number,x:number,y:number,rx:number,ry:number,turn:number){
-    if(t<clear){
-      this.library.portal.draw(this.renderer,t,this.width,this.height)
-      return this.renderer.domElement
-    }
     this.u.turntable.value=turn
     this.u.seconds.value=t
     this.u.pool.value.set(2*x/this.width-1,1-2*y/this.height,2*rx/this.width,2*ry/this.height)
@@ -134,7 +169,9 @@ export class Optics{
     this.library.dispose()
     this.field.dispose()
     this.u.moment.value.dispose()
-    for(const s of [this.dive,this.wave,this.vortex]){
+    this.dome.glass.value.dispose()
+    this.scene.dispose()
+    for(const s of [this.dive,this.wave,this.vortex,this.room,this.surface]){
       for(const item of s.children){
         const mesh=item as Layer
         mesh.material.dispose()

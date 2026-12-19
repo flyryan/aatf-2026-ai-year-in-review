@@ -1,7 +1,9 @@
 // Software renderer for devices without WebGL2. Sample the cylindrical
 // book wall, roof and pool with rays through the same lens as the 3D scene.
 // The lights, messages, figures and type are drawn at display resolution.
-import {Matrix4,PerspectiveCamera} from 'three'
+import {PerspectiveCamera} from 'three'
+import {waterWall} from './canvas-passage.ts'
+import {mouth,start,matrix,passageCamera} from './passage.ts'
 import {type C,TAU,sheet,spot,tint,ease,mix,pulse} from '../overture/paint.ts'
 import {rand,sat} from '../stage/math.ts'
 import {agents,bays,ceiling,dispatch,floorHeight,radius,station} from './camera.ts'
@@ -98,20 +100,41 @@ export class CanvasHall {
     }
     const target=this.pixels.data,books=this.books
     const water=t<19.7?null:pool.paint(t).getContext('2d')!.getImageData(0,0,dim,dim).data
-    const eye=this.eye
-    align(eye,t,w,h)
-    eye.updateMatrixWorld()
-    const view=new Matrix4().multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse).elements
+    const eye=this.eye,exit=t>=29
+    if(exit)passageCamera(eye,t,w,h)
+    else{
+      align(eye,t,w,h)
+      eye.updateMatrixWorld()
+    }
+    const view=matrix(eye).elements
     const proj=eye.projectionMatrixInverse.elements,world=eye.matrixWorld.elements
     const {x:cx,y:cy,z:cz}=eye.position
     const ground=radius*radius-cx*cx-cz*cz
-    const dx=2*proj[0]/W
+    const units=exit?1:1/mouth
+    const wall=t>start&&water?waterWall(t,cy*units,water,dim,target):null
+    const step=2*proj[0]/W
+    const sx=step*world[0],sy=step*world[1],sz=step*world[2]
     for(let j=0,k=0;j<H;j++){
       const u=proj[12]+proj[0]*(1/W-1),v=proj[13]+proj[5]*(1-(2*j+1)/H)
       let x=world[0]*u+world[4]*v-world[8]
       let y=world[1]*u+world[5]*v-world[9]
       let z=world[2]*u+world[6]*v-world[10]
-      for(let i=0;i<W;i++,x+=dx*world[0],y+=dx*world[1],z+=dx*world[2]){
+      for(let i=0;i<W;i++,x+=sx,y+=sy,z+=sz){
+        if(wall&&y<0){
+          const dx=-x/y,dz=-z/y
+          const X=(cx+cy*dx)*units,Z=(cz+cy*dz)*units
+          if(cy<=0||X*X+Z*Z<1){
+            let span=Math.min(W-i-1,5)
+            const ey=y+sy*span,ex=-(x+sx*span)/ey,ez=-(z+sz*span)/ey
+            const U=(cx+cy*ex)*units,V=(cz+cy*ez)*units
+            if(ey>=0||(cy>0&&U*U+V*V>=1))span=0
+            wall(k,X,Z,dx,dz,span,ex,ez)
+            i+=span;x+=sx*span;y+=sy*span;z+=sz*span
+            k+=4*(1+span)
+            continue
+          }
+        }
+        if(exit){target[k+3]=0;k+=4;continue}
         const p=x*x+z*z,a=x*cx+z*cz
         const d=ground/(Math.sqrt(a*a+p*ground)+a)
         const vertical=cy+y*d
@@ -127,7 +150,7 @@ export class CanvasHall {
           target[k++]=value*(72+231*sun)
           target[k++]=value*(89+211*sun)
         }else if(vertical<0){
-          const q=-cy/y,X=(cx+x*q)/15.22,Z=(cz+z*q)/15.22
+          const q=-cy/y,X=(cx+x*q)/mouth,Z=(cz+z*q)/mouth
           const r=X*X+Z*Z
           if(r<1&&water){
             const id=4*(Math.floor((X+1)*dim*.5)+dim*Math.floor((Z+1)*dim*.5))
@@ -155,6 +178,7 @@ export class CanvasHall {
     }
     this.image.putImageData(this.pixels,0,0)
     c.drawImage(this.image.canvas,0,0,w,h)
+    if(exit)return c.canvas
     c.save()
     c.globalCompositeOperation='lighter'
     let X=0,Y=0

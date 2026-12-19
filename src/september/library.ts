@@ -149,7 +149,6 @@ export class Library{
       if(mesh instanceof T.InstancedMesh)mesh.dispose()
     })
     materials.forEach(m=>m.dispose())
-    this.portal.dispose()
     this.book.dispose()
   }
 }

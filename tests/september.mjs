@@ -53,15 +53,8 @@ test('dolly velocity is continuous on both sides of intermediate keys',()=>{
   }
 })
 
-test('the floor and the pool share a lens and a world direction when the camera is directly overhead',()=>{
+test('the witness stays anchored to the handrail and the full vortex fits both orientations',()=>{
   for(const a of [.4,9/16,1,1.3,16/9,2.35,2.67,3.25]){
-    const camera=libraryCamera(29,a)
-    const at=chamber(a,1,29)
-    assert.equal(at.X,a/2)
-    assert.equal(at.Y,.5)
-    assert.equal(at.turn,-camera.roll-camera.orbit)
-    assert.ok(Math.abs(2*at.waterX*camera.position[1]*Math.tan(camera.fov*Math.PI/360)-15.22)<1e-8)
-    assert.equal(at.waterX,at.waterY)
     for(let n=32*30;n<46.5*30;n++){
       const q=chamber(a,1,n/30)
       const rail=((q.pawX-q.X)/q.railX)**2+((q.pawY-q.Y+q.railHeight)/q.railY)**2

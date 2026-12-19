@@ -2,21 +2,22 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {PerspectiveCamera,Vector3} from 'three'
 import {align} from '../src/september/library.ts'
-import {chamber} from '../src/september/chamber.ts'
+import {ascent,post,project,altitude,settled,surfaceTime,shaft,throat} from '../src/september/ascent.ts'
 import {mouth,flume,depth,start,clear,passageCamera} from '../src/september/passage.ts'
 
 const aspects=[.42,9/16,1,1.275,16/9,2.36,3.25]
 
-test('the whirlpool has a narrowing profile, a closed bottom and a level rim',()=>{
-  assert.deepEqual([depth(start),depth(29),depth(30.5),depth(clear)],[0,1,1,0])
+test('the whirlpool has a narrowing profile, an illuminated extension past its outlet and a level rim',()=>{
+  assert.deepEqual([depth(start),depth(29),depth(30.5),depth(clear)],[0,1,1,1])
   assert.equal(flume(0).r,1)
   assert.ok(flume(0).y===0)
   let prev=flume(0)
   for(let i=1;i<=1340;i++){
     const p=flume(i/1000)
-    assert.ok(p.r<prev.r&&p.r>=0&&p.y<prev.y)
+    assert.ok(p.r<=prev.r&&p.r>=0&&p.y<prev.y)
     prev=p
   }
+  assert.deepEqual(flume(1),{r:throat,y:-shaft})
   assert.ok(prev.y< -4&&prev.r===0)
 })
 
@@ -25,7 +26,7 @@ test('the lens keeps its pose and field of view at the library handoff',()=>{
     const hall=new PerspectiveCamera(),water=new PerspectiveCamera()
     align(hall,29,w,1)
     hall.updateMatrixWorld()
-    passageCamera(water,29,w,1,chamber(w,1,29))
+    passageCamera(water,29,w,1)
     for(const s of [0,.34,.65,.81,1.24]){
       const {r,y}=flume(s)
       for(let i=0;i<12;i++){
@@ -37,40 +38,72 @@ test('the lens keeps its pose and field of view at the library handoff',()=>{
   }
 })
 
-test('the lens travels down into the open throat and clears the rim exactly once',()=>{
+test('a one-way dive through the library pool becomes a rise under the centre of the other pool',()=>{
   for(const w of aspects){
     const eye=new PerspectiveCamera()
-    let lowest=0,changes=0,submerged=false
-    for(let i=29*60;i<31*60;i++){
-      const t=i/60
-      passageCamera(eye,t,w,1,chamber(w,1,t))
+    let previous=Infinity,entered=0,exited=0
+    for(let i=29*120;i<clear*120;i++){
+      const t=i/120
+      passageCamera(eye,t,w,1)
       const {x,y,z}=eye.position
-      if((y<0)!==submerged)changes++
-      submerged=y<0
-      lowest=Math.min(lowest,y)
-      if(submerged){
-        const s=(-y/(depth(t)*1.83))**(1/3.39)
-        // Bound the lateral bend and the largest inward crest.
-        assert.ok(Math.hypot(x,z)+.037+eye.near<.82*flume(s).r)
+      assert.ok(y<previous)
+      if(previous>0&&y<=0)entered++
+      if(previous>-shaft&&y<=-shaft)exited++
+      if(y<0&&y>-shaft){
+        const s=(-y/shaft)**(1/3.39)
+        const a=3.7*s+t*.81
+        assert.ok(Math.hypot(x-.037*Math.cos(a),z-.037*Math.sin(a))<.82*flume(s).r)
       }
+      if(t>29.32)assert.ok(Math.abs(altitude(t)+(y+shaft)/throat)<1e-9)
+      previous=y
     }
-    assert.equal(changes,2)
-    assert.ok(lowest<-.75)
+    assert.equal(entered,1)
+    assert.equal(exited,1)
+    const start=ascent(w,1,surfaceTime)
+    assert.ok(Math.hypot(start.x,start.y,start.z)<1e-9)
+    assert.ok(start.sy*start.paw.x-start.cy*start.paw.z>1)
+    assert.ok(start.pitch>0)
   }
 })
 
-test('the perspective rim tracks the gallery until the surface settles',()=>{
-  const eye=new PerspectiveCamera()
+test('the crane clears the brass guard once, keeping Skunky in shot all the way round',()=>{
   for(const w of aspects){
-    for(let i=30.95*60;i<clear*60;i++){
-      const t=i/60,q=chamber(w,1,t)
-      passageCamera(eye,t,w,1,q)
-      for(let j=0;j<24;j++){
-        const a=j*Math.PI/12
-        const p=new Vector3(Math.cos(a),0,Math.sin(a)).project(eye)
-        const x=((p.x+1)*w/2-q.X)/q.waterX,y=((1-p.y)/2-q.Y)/q.waterY
-        assert.ok(Math.abs(Math.hypot(x,y)-1)<1e-8)
+    let previous=-Infinity,outer=false
+    for(let i=0;i<=360;i++){
+      const p=ascent(w,1,surfaceTime+(settled-surfaceTime)*i/360)
+      const hand=project(p,p.paw.x,p.paw.y,p.paw.z)
+      assert.ok(hand.d>0&&hand.x/w>.42&&hand.x/w<.84)
+      assert.ok(hand.y>.55&&hand.y<.87)
+      assert.ok(p.y>previous)
+      previous=p.y
+      const outside=Math.hypot(p.x,p.z)>=1
+      if(outside&&!outer){
+        assert.ok(p.y>.31&&p.x<-.7)
+        outer=true
       }
+      if(outer)assert.ok(outside)
     }
+    assert.ok(outer)
+  }
+})
+
+test('the projected water edge, every stanchion and the grip land on the original composition',()=>{
+  for(const w of aspects){
+    const p=ascent(w,1,settled)
+    const {q}=p
+    for(let i=0;i<112;i++){
+      const a=i*Math.PI/56
+      const rim=project(p,Math.cos(a),0,Math.sin(a))
+      const r=Math.hypot((rim.x-q.X)/q.waterX,(rim.y-q.Y)/q.waterY)
+      assert.ok(Math.abs(r-1)<1e-9)
+      const pole=post(a,q.railHeight/q.S)
+      const u=project(p,pole.x,pole.y,pole.z)
+      const v=project(p,pole.x,0,pole.z)
+      assert.ok(Math.abs(u.x-q.X-q.railX*Math.cos(a))<1e-9)
+      assert.ok(Math.abs(u.y-q.Y+q.railHeight-q.railY*Math.sin(a))<1e-9)
+      assert.ok(Math.abs(v.y-u.y-q.railHeight)<1e-9)
+    }
+    const hand=project(p,p.paw.x,p.paw.y,p.paw.z)
+    assert.ok(Math.hypot(hand.x-q.pawX,hand.y-q.pawY)<1e-9)
   }
 })
