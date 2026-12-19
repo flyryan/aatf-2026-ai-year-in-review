@@ -269,3 +269,80 @@ def enzyme(f):
     f.add(147.6, take("spray", .84, 470, 2720, .57, 1.77), -31, .19, .43, .61)
     bloom(f, 147.79, 3.51, -27.9, (.33, .11), [62, 69, 74, 81], .29)
     pass_by(f, 151.52, 1.81, -28.3, (.53, -.47), 1510)
+
+
+def hearing(f):
+    # The hall is empty. Reflections, a low room tone and the sound of
+    # the folder settling are enough. The microphone lamp is silent.
+    t = sec(8.8)
+    for side in [-.54, .6]:
+        f.add(151.44, f.air(t, 72, 277), -40.6, side, 1.01, .86, .27)
+    f.add(152.79, take("file", 1.34, 148, 3150), -26.2, (.06, .29), .17, .136, .21)
+    seat(f, 153.31, -29.4, .25, 122, .038, .14)
+    # The single soft imprint lands on the PROPOSAL contact.
+    f.add(156.582, take("press", .65, 168, 1820, 0, .27), -26.9, .25, .034, .18, .21)
+    seat(f, 156.704, -29.1, .23, 143, .04, .17)
+
+
+def cabinet(f):
+    # Stops at full extension, then a tab flexes free. The desk camera
+    # tracks that one folder for three seconds before it slips back inside.
+    pass_by(f, 159.94, 1.5, -30.7, (.24, -.16), 805)
+    f.add(159.73, f.air(sec(8.56), 85, 514), -40.7, .19, .49, .83)
+    f.add(160.67, take("drawer", .94, 76, 3720), -24, (.42, .12), .092, .27, .14)
+    seat(f, 161.449, -24.5, .14, 108, .042, .29)
+    f.add(161.55, take("fibre", 1.05, 201, 3900, 1.19, 2.344), -28.5, (.21, .37), .169, .39, .09)
+    f.add(162.28, take("card", .79, 164, 3010, .041, .508), -35, .41, .13, .24)
+    f.add(166.59, take("fibre", .88, 198, 3500, 0, .84), -27, (.41, .21), .19, .148)
+    seat(f, 167.393, -27.7, .21, 178, .035, .12)
+    # The first part of the cabinet recording is the slide. Its stop is
+    # 809 ms into the take, at 168.12 in the shortened closing movement.
+    f.add(167.48, take("shut", 1.27, 74, 2500), -24.2, (.14, .35), .08, .23, .14)
+
+
+def cleanup(f):
+    # Link motor speed to the reach. Use the recorded servos at different
+    # gear ratios for the approach, lift, wrist turn and arm's return.
+    for at, end, name, db, pan in [
+        (168.81, 169.98, "reach", -28.2, (.04, .14)),
+        (170.19, 171.01, "wrist", -28.1, (.16, .21)),
+        (170.73, 171.94, "reach", -29.7, (.15, .39)),
+        (172.33, 172.97, "wrist", -32.1, (.29, .19)),
+        (172.91, 174.24, "reach", -28.2, (.26, .04)),
+    ]:
+        t = sec(end - at)
+        velocity = np.sin(np.pi * t / (end-at))
+        position = np.cumsum(.81 + .19*velocity)
+        source = take(name, .26, 262, 2800)
+        friction = np.interp(position, np.arange(len(source)), source)
+        f.add(at, friction * velocity, db-6.2, pan, .091, .15, .087)
+        turn = tau * (321 if name == "reach" else 398) * position / sr
+        gear = np.sin(turn) + .45*np.sin(turn*2.01) + .2*np.sin(turn*3.98)
+        f.add(at, (gear + 1.5*f.air(t, 107, 1350))*velocity, db-3, pan, .145, .18, .106)
+    seat(f, 170.01, -24.7, .19, 228, .026, .26)
+    f.add(169.925, take("card", .91, 420, 4150, .59, .878), -26.6, .19, .034, .16)
+    f.add(171.05, take("bin", 1.17, 78, 3490, 0, .696), -23.7, .41, .051, .091)
+    f.add(172.003, take("bin", .89, 365, 4170, .865, 1.16), -30, .42, .037, .107)
+    # The carton accelerates towards the bottom, then the lid follows.
+    f.add(172.04, f.air(sec(.48), 291, 1885), -30.3, .39, .44, .038)
+    seat(f, 172.519, -21.2, .4, 164, .069, .42)
+    f.add(172.471, take("bin", .75, 144, 3880, .494, 1.17), -24.3, .42, .014, .36)
+    f.add(173.287, take("lid", 1.17, 103, 4540), -21.7, .39, .044, .151)
+
+
+def seals(f):
+    # A light runs across each name, then a red wax seal compresses on
+    # the vellum. A short, warm contact without a snare or pencil stroke.
+    pass_by(f, 174.91, 1.08, -28.2, (.37, -.18), 1710)
+    # Slight movement in the parchment while the light crosses the page.
+    f.add(175.48, take("fibre", .51, 390, 2680), -36.9, (.22, .36), .27, .72, .08)
+    contacts = [("press", .372, .88, 217), ("stack", .128, .79, 196),
+                ("press", .692, .84, 205), ("stack", .46, .75, 184),
+                ("press", 1.02, .82, 201), ("stack", .819, .78, 192)]
+    for i, (name, peak, rate, base) in enumerate(contacts):
+        start = 175.69 + .79*i
+        at = start + .417
+        f.add(at-.083/rate, take(name, rate, 255, 2790, peak-.083, peak+.181),
+              -27.4 + .22*i, .41, .048, .107, .09)
+        seat(f, at, -33.5 + .55*i, .37, base, .026, .18)
+    bloom(f, 179.83, 2.91, -26.4, (.28, .09), [57, 62, 69, 76], .69)

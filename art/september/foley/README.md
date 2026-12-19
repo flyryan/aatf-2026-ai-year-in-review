@@ -14,6 +14,12 @@
 | `tiles` | [Beads Falling Onto Wood](https://freesound.org/people/juliansmart/sounds/345511/) by juliansmart | 2.811 | 1.437 |
 | `current` | [Underwater](https://freesound.org/people/colorsCrimsonTears/sounds/547522/) by colorsCrimsonTears | 0.092 | 5.780 |
 | `drops` | [Hydrophone water bubbles 4](https://freesound.org/people/thaighaudio/sounds/349885/) by thaighaudio | 12.022 | 5.680 |
+| `drawer`, `shut` | [Filing Cabinet Drawer Open/Close](https://freesound.org/people/SamsterBirdies/sounds/581404/) by SamsterBirdies | 0.768, 2.910 | 1.020, 1.370 |
+| `file`, `card`, `fibre` | [Paper Shuffle and Stack](https://freesound.org/people/moose13088/sounds/182889/) by moose13088 | 3.331, 14.496, 33.044 | 0.956, 1.341, 2.721 |
+| `press`, `stack` | [Paper Shuffle and Stack](https://freesound.org/people/moose13088/sounds/182889/) by moose13088 | 0.354, 4.291 | 1.293, 1.498 |
+| `bin`, `lid` | [Trash can lid, openclose](https://freesound.org/people/cfedorek16/sounds/660566/) by cfedorek16 | 0.244, 2.480 | 1.200, 0.650 |
+| `reach` | [Servomotor 1, 180° #2](https://bigsoundbank.com/servomotor-1-180-2-s2912.html) by Joseph Sardin | 0.000 | 0.642 |
+| `wrist` | [Servomotor 2, 90° #1](https://bigsoundbank.com/servomotor-2-90-1-s2919.html) by Joseph Sardin | 0.000 | 0.400 |
 
 ## Audition a change
 

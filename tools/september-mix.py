@@ -66,36 +66,6 @@ def london(f):
         f.add(t-.397,sample("sheet",1.03,.006,.93),-24.58,pan,.091,.159)
 
 
-def records(f):
-    f.add(152.43,sample("switch",.69),-26.48,.33,.017,.067)
-    f.add(153.34,sample("sheet",.748,.16,.88,(127,3800)),-27.97,.31,.032,.17)
-    f.add(155,sample("graphite",.91,0,1.16),-30.72,(.12,.37),.133,.33)
-    f.thump(156.71,166,-24.61,.28,.108)
-    f.gust(160,-28.18,(-.38,.36),.74)
-    f.add(160.66,sample("bolts",.874,1.18,2.37,(95,3530)),-26.63,.32,.012,.19)
-    f.add(161.54,sample("sheet",.904,.1,.87),-25.34,(-.12,.29),.05,.13)
-    f.gleam(162.54,2.28,-36.65,(.06,.26),54,4)
-    f.add(166.71,sample("sheet",-.84,.12,.84),-28.9,.32,.024,.192)
-    f.gust(168.31,-26.57,(-.26,.43),.54)
-    for at,d,n in [(168.81,1.21,145),(170.14,1.72,196),(172.89,1.27,134)]:
-        t=fx.seconds(d)
-        hum=np.sin(fx.tau*n*(t-.061*np.sin(np.pi*t/d)))
-        noise=f.air(t,338,2277)+.5*hum+.17*np.sin(t*fx.tau*n*2.01)
-        f.add(at,noise,-31.7,(.01,.39),.19,.29,.094)
-    f.add(170.01,sample("catch",1.34),-26.7,.17)
-    f.add(171.05,sample("bolts",1.43,.01,.59),-29.65,.26)
-    f.add(172.03,sample("sheet",1.5,.21,.87),-27.1,.24,.041,.13)
-    f.thump(172.519,138.6,-23.68,.24,.074)
-    f.add(172.47,sample("board",1.37,.23,.56),-25.44,.19)
-    f.add(173.404,sample("catch",.853),-24.18,.27)
-    f.gust(174.92,-27.6,(.4,-.44),.681)
-    for i in range(6):
-        t=175.69+.79*i
-        f.add(t,sample("graphite",1.41+i*.048,.162,.955),-30.57,.25,.062,.147)
-        f.add(t+.417,sample("marble",.78,.04,.23),-29.65,.24,.018,.09)
-    f.gleam(179.93,1.91,-32.67,(.24,.46),74,7)
-
-
 def city(f):
     f.gust(181.65,-24.32,(-.74,.35),.51)
     f.ring(182.14,74,-26.17,.21,2.05)
@@ -117,7 +87,9 @@ def record(music, stems=stem):
     for seed, play in [(50905, london), (50910, sound.recorder), (50912, sound.throttle),
                        (50917, sound.tower), (50920, sound.firefly),
                        (50921, sound.stream), (50922, sound.value), (50923, sound.rebuild),
-                       (50924, sound.enzyme), (50925, records), (50929, city)]:
+                       (50924, sound.enzyme), (50925, sound.hearing), (50926, sound.cabinet),
+                       (50927, sound.cleanup), (50928, sound.seals),
+                       (50929, city)]:
         play(fx.Track(effects, seed))
     a,b=[round((2+t)*sr) for t in (first,last)]
     proof=decode(out/"score.wav")

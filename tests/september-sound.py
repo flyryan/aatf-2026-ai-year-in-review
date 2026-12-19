@@ -69,9 +69,33 @@ def check_academy(x):
     assert power(x, 143, 144) < -48
 
 
+def check_desks(x):
+    # Quiet Council microphones. Sound follows the folder, imprint and
+    # drawer, with only room tone while the camera holds the access date.
+    assert power(x, 152.2, 152.68) < -37 and power(x, 154.4, 156.4) < -37
+    assert power(x, 153.2, 153.49) > -35
+    assert -32 < power(x, 156.7, 156.81) < -25
+    pause = power(x, 164, 165)
+    assert pause < -39
+    for a, b in [(160.67, 161.53), (161.54, 162.95), (166.66, 167.4), (168.1, 168.22)]:
+        assert power(x, a, b) > pause + 5, (a, b)
+
+
+def check_contacts(x):
+    # Grip, open, drop and close. Keep the quick serial wax impressions
+    # appreciably lighter than the carton hitting the bottom of the bin.
+    for at in (170.01, 171.54, 172.519, 173.404):
+        assert power(x, at - .022, at + .042) > -27, at
+    for i in range(6):
+        at = 175.69 + .79 * i + .417
+        assert -33 < power(x, at - .02, at + .09) < -26, at
+
+
 if __name__ == "__main__":
     check_performance()
     effects = stem("Foley")
     check_railway(effects)
     check_academy(effects)
+    check_desks(effects)
+    check_contacts(effects)
     print("September stereo stems, score, feature, tape meter and picture cues OK")
