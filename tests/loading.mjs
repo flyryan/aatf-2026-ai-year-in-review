@@ -163,6 +163,12 @@ test('Warm in order, keep original cache keys and budget for a cold link near a 
   assert.equal(rate,160000)
   assert.equal(transferRate([]),Infinity)
   assert.deepEqual(reserve(238,rate).buffer,[press])
+  // A returning reader can have the entire player in cache and none of
+  // the next scene. Cover the first two seconds without warming the room.
+  const cached=transferRate([{startTime:110,responseEnd:113,transferSize:0}])
+  assert.deepEqual(reserve(238,cached).buffer,[press])
+  assert.deepEqual(reserve(240,cached),{buffer:[],grace:0})
+  assert.deepEqual(reserve(0,cached),{buffer:[],grace:0})
   assert.deepEqual(reserve(238,2000000),{buffer:[],grace:0})
   assert.deepEqual(reserve(0,rate),{buffer:[],grace:0})
   assert.deepEqual(requested,[])

@@ -12,7 +12,7 @@ from film_browser import silence, state, seek
 parser=argparse.ArgumentParser()
 parser.add_argument('url')
 parser.add_argument('--phone',action='store_true')
-parser.add_argument('--sustained',action='store_true',help='Keep throttling on through the May camera move in Chrome')
+parser.add_argument('--sustained',action='store_true',help='Play the May camera move and London flight at 1.6 Mbps in Chrome')
 args=parser.parse_args()
 base=args.url.rstrip('/')+'/'
 assert urlsplit(base).hostname in ('127.0.0.1','localhost','::1')
@@ -54,21 +54,30 @@ with sync_playwright() as pw:
         session.send('Network.enable')
         session.send('Network.emulateNetworkConditions',dict(offline=False,latency=115,
             downloadThroughput=200000,uploadThroughput=250000))
-        p.goto(base+'#t=274',wait_until='commit')
-        wait("document.body?.dataset.state==='paused'&&track.readyState>=1",40)
-        p.evaluate("""()=>{
-            window.stops=[]
-            const screen=document.querySelector('#screen')
-            new MutationObserver(records=>{
-              if(records.some(r=>r.attributeName==='aria-busy'))stops.push(track.currentTime)
-            }).observe(screen,{attributes:true,attributeFilter:['aria-busy']})
-            track.addEventListener('pause',()=>stops.push(track.currentTime))
-        }""")
-        p.keyboard.press('k')
-        wait('track.currentTime>299',50)
-        assert not p.evaluate('stops'),p.evaluate('stops')
-        assert not p.evaluate('missing'),p.evaluate('missing')
-        p.keyboard.press('k')
+        def uninterrupted(start,end):
+            p.goto('about:blank')
+            p.goto(base+f'#t={start}',wait_until='commit')
+            wait("document.body?.dataset.state==='paused'&&track.readyState>=1",40)
+            p.evaluate("""()=>{
+                window.stops=[]
+                const screen=document.querySelector('#screen')
+                new MutationObserver(records=>{
+                  if(records.some(r=>r.attributeName==='aria-busy'))stops.push(track.currentTime)
+                }).observe(screen,{attributes:true,attributeFilter:['aria-busy']})
+                track.addEventListener('pause',()=>stops.push(track.currentTime))
+            }""")
+            p.keyboard.press('k')
+            wait(f'track.currentTime>{end}',end-start+25)
+            assert not p.evaluate('stops'),p.evaluate('stops')
+            assert not p.evaluate('missing'),p.evaluate('missing')
+            p.keyboard.press('k')
+
+        uninterrupted(274,299)
+        if p.locator('#chapters button[data-jump="673"]').count():
+            # Begin in the operating room. Load the airship and the river
+            # for the first time while the last August caption is visible.
+            uninterrupted(668,689)
+            print('PASS. The London flight reached the clouds at 1.6 Mbps without stopping.')
         session.detach()
         # A second visit can reuse the exact version of the same art.
         load(290)
