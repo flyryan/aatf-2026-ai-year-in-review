@@ -1,5 +1,7 @@
-import {type C, paint,oval,tint,spot,ease,mix,TAU} from '../overture/paint.ts'
-import {wing} from './emissary.ts'
+import {type C, paint,oval,tint,spot,ease,TAU} from '../overture/paint.ts'
+import {clockwork} from './clockwork.ts'
+import {cage} from './cage.ts'
+import {flight} from './firefly.ts'
 import {lever} from './throttle.ts'
 import {type Shot} from './art.ts'
 import {alpha,arc,at,edge,flecks,ink,portrait,rem,scope,set,star,zoom} from './stage.ts'
@@ -133,18 +135,11 @@ export const rising:Shot=(c,w,h,t,a)=>{
 }
 
 function compartment(w:number,h:number,t:number){
-  const pan=ease(120.41,122.59,t)
-  const f=scope(w,h,600+116*pan,277,867,456,.68,.5,.608)
-  const k=travel(t,[[115.81,1.72],[117.43,1.06],[119.63,1.19],[120.65,1.255],[121.78,1.03],[124.47,1.76]])
-  return zoom(f,627+173*pan,275,k)
-}
-function flight(t:number){
-  const x=travel(t,[[115.84,334],[117.87,337],[118.67,315],[119.63,362],[120.06,379],[120.54,402],[121.12,457],[121.66,486],[122.59,467],[124.36,505]])
-  const y=travel(t,[[115.85,225],[117.94,168],[118.72,210],[119.6,186],[120.11,191],[120.61,194],[121.27,137],[122.22,126],[124.36,77]])
-  const size=travel(t,[[115.8,46],[117.53,62],[119.42,56],[120.43,39],[121.12,104],[121.85,54],[122.62,12],[123.43,2],[124.3,1]])
-  const bob=1-ease(120.5,121.58,t)
-  const turn=travel(t,[[117.54,0],[118.13,-2.23],[118.6,-3.33],[119.1,-5.97],[119.79,-6.27],[120.49,-6.33],[121.34,-7.13],[122.24,-8.35],[123.97,-6.99]])
-  return {x:x+bob*1.68*Math.cos(t*4.3),y:y+bob*3.94*Math.sin(t*7.5),size,turn}
+  const pan=travel(t,[[119.79,0],[120.24,.055],[120.65,.26],[121.08,.62],[121.42,.904],[121.91,1],[122.78,1.073],[124.4,1.089]])
+  const push=ease(121.43,123.17,t)
+  const f=scope(w,h,600+172*pan,277-24*pan+21*push,867,456,.68-.17*push,.5,.608-.15*push)
+  const k=travel(t,[[115.81,1.72],[117.43,1.06],[119.63,1.19],[120.65,1.255],[121.27,1.146],[121.83,1.38],[122.32,2.31],[122.7,3.63],[123.12,5.72],[123.66,8.43],[124.76,12]])
+  return zoom(f,627+173*pan-21*push,275-4*push,k)
 }
 export function firefly(w:number,h:number,t:number){
   const {x,y}=flight(t)
@@ -153,50 +148,16 @@ export function firefly(w:number,h:number,t:number){
 export const loop=(w:number,h:number,t:number)=>at(compartment(w,h,t),358*u,42*u)
 export const escape:Shot=(c,w,h,t,a)=>{
   const f=compartment(w,h,t)
-  const {x,y,turn,size}=flight(t)
+  const bug=flight(t),{x,y}=bug
   set(c,f,a.cage);c.scale(u,u)
-  c.save()
-  const exit=ease(119.78,120.21,t)
-  // Close the broken bars first. The ends curl back towards the stubs
-  // painted on the cage, leaving a single opening level with the body.
-  if(exit<1){
-    for(const [x1,y1,x2,y2] of [[384,176,388,206],[408,170,410,207],[429,183,429,204]]){
-      if(x1>420)continue
-      const middle=.5*(y2+y1)
-      for(const [sx,sy,dx] of [[x1,y1,x2],[x2,y2,x1]]){
-        const tx=mix(sx+.5*(dx-sx),sx+(sx<400?-15:14),exit)
-        const ty=mix(middle,sy,exit)
-        edge(c,[sx,sy],[tx,ty],3.4,'#110e17')
-        edge(c,[sx-.38,sy],[tx-.38,ty],1.8,'#82664a')
-        edge(c,[sx-.93,sy],[tx-.93,ty],.5,'#e5ba79')
-      }
-    }
+  const near=bug.world([-22,0,0])[2]>0||t>121
+  const courier=()=>{
+    const bloom=(1-ease(120.12,120.71,t))*.44
+    alpha(c,bloom,()=>spot(c,x,243,60,14,'#ecad508c','#eeab4400'))
+    clockwork(c,bug,t)
   }
-  const left=ease(120.32,120.66,t)
-  alpha(c,.44*(1-left),()=>spot(c,353,232,132,95,'#eca64888','#ef982e00'))
-  c.save()
-  c.translate(x,y);c.rotate(turn)
-  c.scale(-size/540,size/540);c.translate(-270,-150)
-  wing(c,true,t,.17,.24)
-  c.drawImage(a.emissary,0,0,540,304)
-  wing(c,false,t,.17,.24)
-  c.globalCompositeOperation='screen'
-  spot(c,393,150,170,120,'#fffcd6','#edb52666','#df952000')
-  c.restore()
-  if(left<1){
-    c.save()
-    // Preserve the foreground iron on top of the courier until it
-    // emerges. Draw only the uninterrupted spans, never a second cage.
-    const bars=new Path2D()
-    for(const col of [277,284,296,310,327,347,368,423,432,439]){
-      const z=col<300||col>422?.89:1.04
-      bars.rect(col-1.93*z,127,3.93*z,122)
-    }
-    bars.rect(273,244,171,15)
-    c.clip(bars);c.drawImage(a.cage,0,0,600,600*a.cage.naturalHeight/a.cage.naturalWidth)
-    c.restore()
-  }
-  c.restore()
+  cage(c,a.cage,t,near?undefined:courier)
+  if(near)courier()
   const p=ease(121.96,122.72,t)
   if(p>0){
     c.save();c.globalCompositeOperation='lighter'
