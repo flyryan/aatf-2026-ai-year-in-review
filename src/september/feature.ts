@@ -1,4 +1,5 @@
 import {loadArt} from '../overture/film.ts'
+import {ahead} from '../overture/plates.ts'
 import {loadCels} from '../overture/stream.ts'
 import {Studio} from '../overture/studio.ts'
 import {Paper} from '../overture/paper.ts'
@@ -18,18 +19,34 @@ import {captions,stillTime} from './story.ts'
 const cels=['emissary','stack','witness','dome','portrait','coat','paw'] as const
 type Plates=Record<typeof cels[number],HTMLImageElement>
 
+// Use the packaged bytes directly. Passing a large HTMLImageElement to
+// createImageBitmap can force a synchronous WebP decode on the main thread.
+async function turnBitmap(image:HTMLImageElement){
+  const url=image.currentSrc||image.src
+  if(url.startsWith('data:')){
+    const bytes=await (await fetch(url)).blob()
+    return createImageBitmap(bytes)
+  }
+  await image.decode()
+  return createImageBitmap(image)
+}
+
 export class Feature {
   private c:C
   private room:Studio
   private glow=new Reflections()
   private world:Optics|CanvasOptics
   private lastStill?:number
+  private warm:(t:number)=>void
 
   static async load(frame:HTMLCanvasElement){
     const [art,plates]=await Promise.all([loadArt(),loadCels('september',cels)])
     return new Feature(frame,art,plates)
   }
   constructor(private frame:HTMLCanvasElement,art:Paints,private plates:Plates){
+    // Decode the two turntables on separate frames during the dive. The
+    // first draw on the far side also needs the brasswork and the water pass.
+    this.warm=ahead([[30.12,47.57,plates.portrait,plates.coat,plates.paw,plates.witness]],turnBitmap)
     this.c=frame.getContext('2d',{alpha:false})!
     this.room=new Studio(art,new Paper(art))
     const target=document.createElement('canvas')
@@ -55,7 +72,8 @@ export class Feature {
     this.lastStill=undefined
   }
   prepare(){this.world.warm()}
-  dispose(){this.world.dispose()}
+  prepareNext(t:number){this.warm(t)}
+  dispose(){this.warm(-1);this.world.dispose()}
   frameAt(clock:number,reduced=false){
     const {width:w,height:h}=this.frame
     const c=this.c,world=this.world

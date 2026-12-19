@@ -4,6 +4,7 @@ import {PerspectiveCamera,Vector3} from 'three'
 import {align} from '../src/september/library.ts'
 import {ascent,post,project,altitude,settled,surfaceTime,shaft,throat} from '../src/september/ascent.ts'
 import {mouth,flume,depth,start,clear,passageCamera} from '../src/september/passage.ts'
+import {rig,profile} from '../src/september/pose.ts'
 
 const aspects=[.42,9/16,1,1.275,16/9,2.36,3.25]
 
@@ -84,6 +85,37 @@ test('the crane clears the brass guard once, keeping Skunky in shot all the way 
       if(outer)assert.ok(outside)
     }
     assert.ok(outer)
+  }
+})
+
+test('both hands stay planted on the curved rail as the camera turns',()=>{
+  for(const w of aspects){
+    let look=0,yaw=0
+    for(let i=0;i<=300;i++){
+      const t=surfaceTime+(settled-surfaceTime)*i/300
+      const p=ascent(w,1,t)
+      const r=rig(p)
+      assert.ok(r.look>=look&&r.look<=1&&r.yaw>=yaw&&r.yaw<=1)
+      look=r.look
+      yaw=r.yaw
+      const b=r.second
+      const span=Math.hypot(b.x-p.paw.x,b.z-p.paw.z)*232/p.paw.y
+      assert.ok(Math.abs(span-182)<.002)
+      const far=project(p,b.x,b.y,b.z)
+      assert.ok(Math.abs(far.x-r.origin.x-r.size*r.other.x)<1e-9)
+      assert.ok(Math.abs(far.y-r.origin.y-r.size*r.other.y)<1e-9)
+    }
+  }
+})
+
+test('the camera finishes the arc with the same profile and joint positions as the held shot',()=>{
+  for(const w of aspects){
+    for(const t of [32.54,32.83,settled-.001,settled]){
+      const r=rig(ascent(w,1,t))
+      for(const key of ['look','yaw','center','head','bow','hips','foot','heel','root']){
+        assert.deepEqual(r[key],profile[key],key+' moved at '+t+' on aspect '+w)
+      }
+    }
   }
 })
 

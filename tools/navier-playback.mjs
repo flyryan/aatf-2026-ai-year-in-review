@@ -5,9 +5,59 @@ import {chromium} from 'playwright'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+import {portraitSheet,coatSheet} from '../src/september/pose.ts'
+import {settled,surfaceTime} from '../src/september/ascent.ts'
 
 const url=pathToFileURL(resolve('AATF-2026-Navier-Stokes.html')).href
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio']})
+
+// The camera used to dissolve between two incompatible faces. Watch the
+// actual draw calls on either side of the old dissolve and while rewinding.
+async function checkTurn(){
+  const p=await browser.newPage({offline:true,viewport:{width:960,height:540}})
+  await p.goto(url+'?capture')
+  await p.waitForFunction(()=>typeof window.capture==='function')
+  const times=[]
+  for(let frame=Math.ceil(surfaceTime*60);frame/60<settled;frame++)times.push(frame/60)
+  times.push(settled-.001,settled,33.65)
+  const sheets={head:portraitSheet,body:coatSheet}
+  const samples=await p.evaluate(({times,sheets})=>{
+    const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage
+    let sample
+    proto.drawImage=function(img,...args){
+      for(const [key,{cols,rows,tile}] of Object.entries(sheets)){
+        if(img.width===cols*tile&&img.height===rows*tile){
+          const [x,y,w,h]=args
+          sample[key].push([x/tile+y/tile*cols,w,h,this.globalAlpha])
+        }
+      }
+      return draw.call(this,img,...args)
+    }
+    try{
+      return [...times,...times.slice().reverse()].map(t=>{
+        sample={head:[],body:[]}
+        window.capture(t)
+        return sample
+      })
+    }finally{proto.drawImage=draw}
+  },{times,sheets})
+  await p.close()
+  assert.deepEqual(samples.slice(times.length).reverse(),samples.slice(0,times.length))
+  for(const [key,{cols,rows,tile}] of Object.entries(sheets)){
+    let prev=-1
+    for(const [i,t] of times.entries()){
+      const views=samples[i][key]
+      assert.equal(views.length,1,key+' view count at '+t)
+      const [index,w,h,alpha]=views[0]
+      assert.deepEqual([w,h,alpha],[tile,tile,1])
+      assert.ok(Number.isInteger(index)&&index>=prev&&index<cols*rows)
+      if(i===0)assert.ok(index<cols*rows/2)
+      if(t>=32.54)assert.equal(index,cols*rows-1)
+      prev=index
+    }
+  }
+  console.log('Single portrait and coat through the turn and reverse seek passed')
+}
 
 async function trial(flat,width,height,full){
   const p=await browser.newPage({offline:true,viewport:{width,height}})
@@ -104,6 +154,7 @@ async function trial(flat,width,height,full){
 try{
   await trial(false,1440,810,process.argv.includes('--full'))
   await trial(true,390,844,false)
+  await checkTurn()
 }finally{
   await browser.close()
 }
