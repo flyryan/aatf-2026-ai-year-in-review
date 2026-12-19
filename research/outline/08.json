@@ -43,16 +43,16 @@
       }
     },
     {
-      "title": "Asana finished a test migration in two weeks with Codex",
-      "copy": "Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day.",
+      "title": "Codex helped Asana finish rewriting its web app’s tests in two weeks",
+      "copy": "Asana makes software for managing projects. In 2022, engineers began rewriting the automated tests for its web app because their testing tool, Enzyme, made it harder to upgrade React. After about four years, they estimated five more at their current pace. Up to four Codex agents rewrote the remaining tests for React Testing Library in parallel. An engineer checked progress twice a day and reviewed the changes. The work took two calendar weeks.",
       "refs": [
         "asana"
       ],
       "film": {
         "order": 3,
         "seconds": 8,
-        "line": "Asana expected five more years of test rewrites. With Codex, it took two weeks.",
-        "move": "Four lamps light up as four agents work through folders. A five-year estimate gives way to fourteen pages.",
+        "line": "Four years into rewriting tests, engineers expected five more. With Codex, they finished in two weeks.",
+        "move": "The heading identifies Asana’s project management app. Four lamps represent the Codex agents working in parallel. The calendar shows an estimate of five more years, then flips through two weeks.",
         "sound": "The lamps click on in sequence. A rush of paper ends in a firm page turn."
       }
     },
@@ -255,7 +255,7 @@
   ],
   "shot": "Over the viaduct, Skunky watches ten research results form a constellation. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.",
   "indexTitle": "OpenAI published ten advances in math and computer science from Astra",
-  "summary": "Asana finished a migration it thought would take five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight.",
+  "summary": "With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight.",
   "caption": "OpenAI’s Astra made ten advances in math and computer science.",
   "spot": "s39",
   "seconds": 92,

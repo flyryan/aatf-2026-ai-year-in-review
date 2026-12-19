@@ -396,9 +396,9 @@ One storm track extends from two days to three. On average, the new forecasts we
 
 **09:50–09:58** · 8 seconds
 
-> Asana expected five more years of test rewrites. With Codex, it took two weeks.
+> Four years into rewriting tests, engineers expected five more. With Codex, they finished in two weeks.
 
-Four lamps light up as four agents work through folders. A five-year estimate gives way to fourteen pages. *The lamps click on in sequence. A rush of paper ends in a firm page turn.* [Aug 7 · asana.com](https://asana.com/inside-asana/migrating-off-enzyme-2-weeks)
+The heading identifies Asana’s project management app. Four lamps represent the Codex agents working in parallel. The calendar shows an estimate of five more years, then flips through two weeks. *The lamps click on in sequence. A rush of paper ends in a firm page turn.* [Aug 7 · asana.com](https://asana.com/inside-asana/migrating-off-enzyme-2-weeks)
 
 **09:58–10:04** · 6 seconds
 

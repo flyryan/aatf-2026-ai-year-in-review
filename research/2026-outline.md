@@ -19,7 +19,7 @@ The film follows 84 stories across twelve months. The reading edition has 155 st
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
 | [June](#june) | Claude traced tens of thousands of failed training jobs to one debug flag | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
 | [July](#july) | Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions | All 48 World Cup teams used AI to analyze play. During the final, Levent Alpöge and Claude Fable found a counterexample to a conjecture from 1939. Two days later, OpenAI detailed a breach at Hugging Face. |
-| [August](#august) | OpenAI published ten advances in math and computer science from Astra | Asana finished a migration it thought would take five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
+| [August](#august) | OpenAI published ten advances in math and computer science from Astra | With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
 | [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
 | [October](#october) | DeepMind’s AlphaProof Nexus solved nine open Erdős problems | One sign error forced OpenAI to withdraw three math papers. Google added live dialogue and sound to Genie 4. Oracle began offering NVIDIA’s Vera Rubin systems in the cloud. |
 | [November](#november) | Levent Alpöge and Claude produced a proof of the Riemann hypothesis | The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September. |
@@ -564,9 +564,9 @@ In an MIT study, participants with AI assistance made more accurate diagnoses ov
 
 In tests, WeatherNext’s three-day cyclone forecasts matched what earlier models could do two days out, on average. Google DeepMind measured where the storm would go, how strong it would be and how far its winds would reach. [Aug 6 · Google DeepMind](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/)
 
-### Asana finished a test migration in two weeks with Codex
+### Codex helped Asana finish rewriting its web app’s tests in two weeks
 
-Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day. [Aug 7 · asana.com](https://asana.com/inside-asana/migrating-off-enzyme-2-weeks)
+Asana makes software for managing projects. In 2022, engineers began rewriting the automated tests for its web app because their testing tool, Enzyme, made it harder to upgrade React. After about four years, they estimated five more at their current pace. Up to four Codex agents rewrote the remaining tests for React Testing Library in parallel. An engineer checked progress twice a day and reviewed the changes. The work took two calendar weeks. [Aug 7 · asana.com](https://asana.com/inside-asana/migrating-off-enzyme-2-weeks)
 
 ### Claude raised the lower bound for zeta zeros on Riemann’s line from 41.6% to 67.2%
 

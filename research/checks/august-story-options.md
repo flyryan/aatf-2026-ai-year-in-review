@@ -18,9 +18,9 @@ Google DeepMind reported in Nature that its three-day cyclone forecasts matched 
 
 [deepmind.google](https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/) · [AATF · 2026-08-07](https://news.aatf.ai/?date=2026-08-07&category=news#item-07313770f073)
 
-### August 7 · 9:50 · Asana finished a test migration in two weeks with Codex
+### August 7 · 9:50 · Codex helped Asana finish rewriting its web app’s tests in two weeks
 
-Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day.
+Asana makes software for managing projects. In 2022, engineers began rewriting the automated tests for its web app because their testing tool, Enzyme, made it harder to upgrade React. After about four years, they estimated five more at their current pace. Up to four Codex agents rewrote the remaining tests for React Testing Library in parallel. An engineer checked progress twice a day and reviewed the changes. The work took two calendar weeks.
 
 [asana.com](https://asana.com/inside-asana/migrating-off-enzyme-2-weeks) · [OpenAI’s account](https://openai.com/index/asana/) · [AATF · 2026-08-19](https://news.aatf.ai/?date=2026-08-19&category=news#item-dd404e509cca)
 

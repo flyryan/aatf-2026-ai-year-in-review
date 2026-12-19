@@ -1,7 +1,7 @@
 import {type Line,sentence} from '../february/copy.ts'
 import {august} from './timing.ts'
 
-type Story={at:number,day:string,lines:Line[],description:string,quiet?:boolean}
+type Story={at:number,day:string,subject?:string,lines:Line[],description:string,quiet?:boolean}
 export const news:Story[]=[
   {at:august.astra,day:'Astra  ·  August 1, 2026',
    lines:['OpenAI’s internal','model made',['ten advances',1.26],'in math and','computer science.'],
@@ -9,9 +9,9 @@ export const news:Story[]=[
   {at:august.storm,day:'August 6, 2026',
    lines:['DeepMind’s AI added','a day to cyclone','forecasts without','losing accuracy.'],
    description:'One storm track extends from two days to three. On average, the new forecasts were as accurate a day farther out.'},
-  {at:august.codex,day:'Asana  ·  August 7, 2026',
-   lines:['Asana expected','five more years','of test rewrites.','With Codex, it took',['two weeks.',1.32]],
-   description:'Four lamps light up as four agents work through folders. A five-year estimate gives way to fourteen pages.'},
+  {at:august.codex,day:'August 7, 2026',subject:'Asana’s project management app',
+   lines:['Four years into','rewriting tests,','engineers expected','five more.','With Codex, they',['finished in two weeks.',1.03]],
+   description:'The team was replacing its old testing software. Four lamps represent the Codex agents working in parallel. The calendar flips through fourteen days.'},
   {at:august.line,day:'August 10, 2026',
    lines:['Claude proved over',['two-thirds',1.2],'of zeta zeros fall','where Riemann','predicted.'],
    description:'A beam climbs from the old lower bound to the new one. Riemann predicted 100%. The proof covers a long-run proportion.'},
@@ -49,6 +49,6 @@ export const news:Story[]=[
    lines:['“I could see','everything in','the room clearly.”'],
    description:'The patient describes waking after the operation. Skunky watches a paper plane fly over London as the city comes into focus.'}
 ]
-export const narration:[number,string][]=news.map(({at,day,lines,description})=>[
-  august.start+at,[day.replace('  ·  ','. ')+'.',sentence(lines),description].join(' ')
+export const narration:[number,string][]=news.map(({at,day,subject,lines,description})=>[
+  august.start+at,[day.replace('  ·  ','. ')+'.',subject&&subject+'.',sentence(lines),description].filter(Boolean).join(' ')
 ])

@@ -50,6 +50,9 @@ test('August keeps fourteen timed stories in order, with the patient speaking la
       assert.match(lines[i],/^“I could see everything in the room clearly\.”$/)
     }
   }
+  const codex=marks.indexOf(august.codex)
+  assert.match(narration[codex][1],/Asana’s project management app/)
+  assert.match(lines[codex],/Four years into rewriting tests.*expected five more.*Codex.*two weeks/)
   for(const [at,phrase] of [[0,/ten advances/],[26,/LTX-2\.5/],[46,/watermark/]]){
     assert.match(lines[marks.indexOf(at)],phrase)
   }
@@ -223,7 +226,7 @@ test('The August engine and the two sails keep moving through the camera rise',(
 
 test('Every printed character has an outline and the calendar stays pinned during the turn',()=>{
   const ink=json('art/august/ink.json')
-  for(const ch of new Set('EstimateDayWithCodexyearsweeks0123456789')){
+  for(const ch of new Set('EstimateDayWithCodexmoreyearsweeks0123456789')){
     assert.ok(ink[ch].width>0&&ink[ch].paths.length>0,ch)
   }
   assert.equal(leafAt(0).edge,1)

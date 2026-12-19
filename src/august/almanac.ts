@@ -46,7 +46,7 @@ function imprint(day:number,map:Surface=stock){
     {path:rule,color:'#bc854c'},
     {path:lettering(String(!day?5:done?2:day),day&&!done?606:558,350,map),color:done?'#105c58':'#88362b'}
   ]
-  if(!day||done)lines.push({path:lettering(done?'weeks':'years',693,110,map),color:'#50362a'})
+  if(!day||done)lines.push({path:lettering(done?'weeks':'more years',693,110,map),color:'#50362a'})
   else for(let i=1;i<=14;i++){
     const path=new Path2D()
     path.arc(...map((92+35*(i-1))/640,.867),2.8,0,TAU)

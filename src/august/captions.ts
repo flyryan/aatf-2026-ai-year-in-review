@@ -8,7 +8,7 @@ export const descriptions:[number,string][]=[...before,...narration]
 
 export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const i=news.findLastIndex(s=>s.at<=t)
-  const {at,day,lines,quiet}=news[i]
+  const {at,day,subject,lines,quiet}=news[i]
   const {from,full,until,hidden}=display(at,news[i+1]?.at??august.end)
   const opacity=low?1:ease(from,full,t)*(1-ease(until,hidden,t))
   const small=w/h<1.12,area=w*(small?.884:.36)
@@ -32,6 +32,10 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   c.translate(x,y)
   c.globalAlpha*=opacity
   let dy=size*.29
+  if(subject){
+    dy+=size*.54
+    type(c,subject,0,dy,size*.625,amber,'700 Gotham','left',area)
+  }
   const rows=lines.map(line=>{
     const accent=typeof line!=='string',em=size*(accent?line[1]:1)
     dy+=1.125*em

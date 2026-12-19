@@ -4,7 +4,7 @@
     "selected": 357,
     "stories": 412,
     "prior": 99,
-    "words": 8268,
+    "words": 8296,
     "scenes": 155,
     "daily": 401,
     "links": 408,
@@ -4979,8 +4979,8 @@
       "date": "2026-08-07",
       "month": 8,
       "topic": "Agents & software",
-      "title": "Asana finished a test migration in two weeks with Codex",
-      "detail": "Asana began moving its web tests to a new library in 2022. At the pace engineers could sustain alongside other work, they estimated five more years. They split the remaining folders among up to four Codex agents, let them work overnight and checked progress twice a day.",
+      "title": "Codex helped Asana finish rewriting its web app’s tests in two weeks",
+      "detail": "Asana makes software for managing projects. In 2022, engineers began rewriting the automated tests for its web app because their testing tool, Enzyme, made it harder to upgrade React. After about four years, they estimated five more at their current pace. Up to four Codex agents rewrote the remaining tests for React Testing Library in parallel. An engineer checked progress twice a day and reviewed the changes. The work took two calendar weeks.",
       "evidence": "Firsthand",
       "sources": [
         {
