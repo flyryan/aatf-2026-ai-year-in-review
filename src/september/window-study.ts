@@ -24,7 +24,7 @@ vec3 follow(float u,vec4 seed,float now,out float radius,out float nearness){
   // Let the windows bank faster as the swirl forms. Pivot the change
   // at the wide shot so the silhouette and the exit beat stay in place.
   float dt=now-34.17;
-  float azimuth=.293*(now-33.75)-.74*(1.-lift)+dt*(.14+.0055*dt);
+  float azimuth=.293*(now-33.75)-.74*(1.-lift)+dt*(.34+.012*dt);
   // A small spread in initial angle gives neighbouring windows distinct
   // paths through the same axisymmetric flow.
   float drift=(seed.y-.5)*(.71+1.94*seed.z);
