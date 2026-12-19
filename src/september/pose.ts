@@ -31,16 +31,22 @@ export function view(angle:number){
 export const portraitSheet={cols:12,rows:9,tile:264,span:460}
 export const coatSheet={cols:12,rows:11,tile:252,span:510}
 
+export const pawSheet={cols:12,rows:11,tile:54,span:88}
+
 export function stance(orbit:number,other:{x:number,y:number}){
   const yaw=travel(orbit,[[0,0],[.143,.154],[.31,.386],[.52,.668],[.685,.876],[.86,1]])
-  const {map,center}=view(yaw)
+  const {map}=view(yaw)
+  // A fractional centre would make the fingertip image slip on the
+  // forearm between samples. Only the joints move between angles.
+  const steps=coatSheet.rows*coatSheet.cols-1
+  const {center}=view(Math.round(yaw*steps)/steps)
   function joint(x:number,u:number,v:number){
     const [X,Y]=map(bind(x,u,v))
     return {x:X,y:Y}
   }
   const look=travel(orbit,[[0,.01],[.074,.081],[.34,.494],[.51,.746],[.675,.946],[.84,1]])
   return {orbit,yaw,look,center,other,
-    far:joint(-180,440,410),farElbow:joint(-198,361,471),
+    far:joint(-180,440,410),farElbow:joint(-192,361,451),
     head:joint(-97,359,249),bow:joint(-113,421,355),
     hips:joint(-95,405,529),
     foot:joint(-40,337,743),heel:joint(-158,461,727),

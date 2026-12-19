@@ -87,7 +87,7 @@ function render(shapes,span,angle,size,project,paint,outline){
         depth[pos]=z
         group[pos]=idx+1
         for(let part=0;part<3;part++)buffer[pos*4+part]=rgb[part]
-        buffer[pos*4+3]=255
+        buffer[pos*4+3]=rgb[3]??255
       }
     }
   }

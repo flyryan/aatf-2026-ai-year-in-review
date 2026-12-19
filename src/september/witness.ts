@@ -4,7 +4,7 @@ import {travel} from './camera.ts'
 import {profile,type Stance,portraitSheet,coatSheet} from './pose.ts'
 import {outsideArm,viewAt} from './turn.ts'
 
-export type WitnessArt={witness:HTMLImageElement,portrait:HTMLImageElement,coat:HTMLImageElement}
+export type WitnessArt={witness:HTMLImageElement,portrait:HTMLImageElement,coat:HTMLImageElement,paw:HTMLImageElement}
 
 const scarf=new Path2D('M427 342L442 338Q461 324 486 332L522 330L508 415H469L431 376Z')
 const tail=new Path2D('M515 237H808V695H521L477 654Q431 633 429 585L438 571Q445 577 448 571Q454 574 471 570Q489 564 501 527L514 490Z')
@@ -12,18 +12,22 @@ const eye=new Path2D('M317 245Q316 228 336 209Q342 204 343 223Q343 239 333.5 249
 
 function eyes(c:C,t:number,light:number,lift:number){
   const blink=windowed(t,33.54,33.61,33.643,33.751)+windowed(t,38.53,38.6,38.629,38.755)+windowed(t,44.84,44.91,44.93,45.091)
-  c.save()
-  c.clip(eye)
-  paint(c,eye,tint(c,329,209,337,246,'#918881','#fff9e4','#fff4e3'))
-  const gaze=4.7*(1-lift)
-  const x=325+.65*Math.sin(1.7*t)+gaze*.44,y=228+gaze
-  oval(c,x,y,6.65,16.43,tint(c,x,218,x,244,'#0d0b16','#160f12','#783914'),.53,1.13,'#191016')
-  oval(c,x+.8,y-.25,4.28,9.73,'#110e13',.52)
-  oval(c,x+5.27,y-6.61,2,2.94,'#fffef5',.41)
-  oval(c,x+2.44,y+.6,.74,.84,'#fff4cd')
-  c.globalAlpha*=light
-  oval(c,x-2.8,y+4.5,1.27,1.25,'#ffe69c')
-  c.restore()
+  // The iris in the sculpt follows a fixed point in the pool. Begin
+  // tracking the rising lights when he opens his eyes after his first blink.
+  if(t>=33.62){
+    c.save()
+    c.clip(eye)
+    paint(c,eye,tint(c,329,209,337,246,'#918881','#fff9e4','#fff4e3'))
+    const gaze=4.7*(1-lift)
+    const x=325+.65*Math.sin(1.7*t)+gaze*.44,y=228+gaze
+    oval(c,x,y,6.65,16.43,tint(c,x,218,x,244,'#0d0b16','#160f12','#783914'),.53,1.13,'#191016')
+    oval(c,x+.8,y-.25,4.28,9.73,'#110e13',.52)
+    oval(c,x+5.27,y-6.61,2,2.94,'#fffef5',.41)
+    oval(c,x+2.44,y+.6,.74,.84,'#fff4cd')
+    c.globalAlpha*=light
+    oval(c,x-2.8,y+4.5,1.27,1.25,'#ffe69c')
+    c.restore()
+  }
   if(blink>.003){
     c.save()
     const b=239-35*(1-blink)
@@ -66,7 +70,7 @@ export function witness(c:C,t:number,art:WitnessArt,light:number,r:Stance=profil
   spot(c,hips.x,foot.y-5,200,29,'#05101ddd','#06131cca','#10222600')
   for(const p of [heel,foot])spot(c,p.x,p.y,77,13,'#080f15e3','#03081433','#03081400')
   plume()
-  outsideArm(c,r)
+  outsideArm(c,r,art.paw)
   c.save()
   c.translate(bow.x,bow.y)
   c.rotate(-.104*wind+(.025+.051*wind)*Math.sin(t*4.92)+wind*.034*Math.sin(t*8.6))
@@ -99,7 +103,7 @@ export function witness(c:C,t:number,art:WitnessArt,light:number,r:Stance=profil
   const bindAngle=32*Math.PI/180
   c.rotate((bindAngle+angle)*look)
   viewAt(c,art.portrait,portraitSheet,look,0,0,mix(.674,.57,side))
-  if(look===1){
+  if(t>=33.54){
     c.rotate(-bindAngle)
     c.translate(-392,-248)
     eyes(c,t,light,lift)

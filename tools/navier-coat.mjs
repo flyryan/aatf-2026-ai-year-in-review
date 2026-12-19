@@ -1,7 +1,7 @@
 // Torso, paws, legs and bandana. Both the player and the baker bind
 // points to the wrist in the same space and use the same camera.
 import {model,texture,bake,bell,color,lerp,blend,sat} from './navier-mesh.mjs'
-import {bind,view,coatSheet,bodyBasis} from '../src/september/pose.ts'
+import {bind,view,coatSheet,pawSheet,bodyBasis} from '../src/september/pose.ts'
 
 const {loft,shapes}=model()
 const {sa,ca,st,ct}=bodyBasis
@@ -42,14 +42,28 @@ skin('Far arm',[
   [376,-170,12,397,433],[419,-186,31,423,468],[458,-195,26,433,484],[481,-194,23,436,477],
   [493,-188,4,447,455]
 ],48,40)
-// The forearm and paw are a single continuous surface, starting at the toes of the paw.
+// One continuous loft from knuckles to shoulder.
 loft('Arm',[
-  [174,-4,1,468,471],[181,-1,15,457,475],[192,0,25,451,482],[204,0,30,446,491],
+  [187,-1,2,460,468],[193,0,17,452,480],[199,0,25,448,486],[206,0,28,446,490],
   [222,1,29,453,491],[231,3,25,459,492],[261,10,26,451,500],
   [279,11,30,442,503],[294,10,32,422,507],[317,2,34,394,493],
   [334,-6,37,380,475],[361,-14,39,370,451],[378,-22,34,368,439],
   [394,-26,24,371,431],[406,-30,3,397,407]
 ],76,94,([u,x,w,t,b],s,c)=>bind(x+s*w,u,(t+b+(b-t)*c)*.5))
+
+// Three curled fingertips over the brass rail. They stay on the paw
+// as the camera crosses it. Positive z points into the pool.
+for(let i=-1;i<=1;i++){
+  loft('Finger'+i,[
+    [0,-9,-6,4],[1,-5,-11,11],[2,4,-12,11],[3,14,-7,11],
+    [4,17,1,10],[5,13,7,7],[6,7,8,1.2]
+  ],32,34,([t,z,y,w],s,c)=>{
+    const a=(t/6-.42)*3.15
+    const offset=blend(0,3,t)
+    const x=i*(16.7+offset*1.77)+(i<0?1:0)
+    return [x+s*w,y+(.37+2.2*offset)*i-2*offset+Math.sin(a)*w*c,z+Math.cos(a)*w*c-offset*(i*6+Math.abs(i)*2)]
+  })
+}
 
 // Tie the bandana around the neck. Its point hangs down over the chest.
 loft('Bandana',[
@@ -64,10 +78,23 @@ loft('Bandana',[
 })
 function paint(name,x,y,z,yaw,n,co){
   const u=198+ca*x-sa*z,v=469+ct*y+st*(sa*x+ca*z)
-  const tex=heroAt(u,v)
+  const textile=heroAt(u,v)
+  const diffuse=fabric(name,x,y,z,yaw,n,co,u,v,textile)
+  if(!textile||u>425&&v>560||name==='Coat'&&v<435&&u<360)return diffuse
+  return color(diffuse,textile,blend(.65,.99,yaw))
+}
+function fabric(name,x,y,z,yaw,n,co,u,v,tex){
   const dark=[30,28,36]
   const warm=[89,72,59]
   const side=blend(.02,.62,n)
+  if(name.startsWith('Finger')){
+    const mark=Number(name.slice(6))
+    const edge=blend(.57,.95,Math.abs(n))
+    const light=.22+.38*blend(14,-17,y)+.21*bell((y+11)/8,(x-18*mark)/8)
+    const skin=color(dark,[116,93,69],light*(1-edge*.58))
+    const highlight=color(skin,[207,174,122],.44*bell((x-18*mark-4)/4,(y+12)/2.7))
+    return tex?color(highlight,tex,blend(.38,.9,yaw)):highlight
+  }
   if(name==='Arm'){
     const l=.13+.68*bell((v-420)/64,(x+4)/43)
     const fur=color(dark,[104,81,60],l+.15*blend(-38,13,x))
@@ -130,7 +157,20 @@ function project(angle){
 }
 
 function outline(name,gap,edge){
+  if(name.startsWith('Finger')&&edge&&gap>6)return [27,18,16]
   if(gap>122||edge&&(name==='Arm'&&gap>12||name==='Bandana'||gap>67))return [26,19,19]
 }
 
 await bake({name:'coat',sheet:coatSheet,shapes,project,paint,outline,quality:86})
+
+// On the pool side the rail is in front of the torso. Keep the small
+// part of the hand in front of the metal as an occlusion pass.
+function fingers(name,x,y,z,...rest){
+  const rgb=paint(name,x,y,z,...rest)
+  // Trim the wrist after depth testing. Clipping the triangles here
+  // would ink a false outline on the join with the forearm.
+  if(name==='Arm')rgb.push(255*blend(41,26,Math.hypot(x,z)))
+  return rgb
+}
+const hand=shapes.filter(s=>s.name==='Arm'||s.name.startsWith('Finger'))
+await bake({name:'paw',sheet:pawSheet,shapes:hand,project:angle=>view(angle).map,paint:fingers,outline,quality:89})

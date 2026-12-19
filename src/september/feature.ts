@@ -15,7 +15,7 @@ import {reservoir,Reflections} from './reservoir.ts'
 import {lastLight} from './paper.ts'
 import {captions,stillTime} from './story.ts'
 
-const cels=['emissary','stack','witness','dome','portrait','coat'] as const
+const cels=['emissary','stack','witness','dome','portrait','coat','paw'] as const
 type Plates=Record<typeof cels[number],HTMLImageElement>
 
 export class Feature {

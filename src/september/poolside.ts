@@ -102,7 +102,7 @@ export function poolside(c:C,t:number,eye:Ascent,art:WitnessArt){
   if(r.origin.d>=.03){
     c.translate(r.origin.x,r.origin.y)
     c.scale(r.size,r.size)
-    if(inside)grips(c,r)
+    if(inside)grips(c,r,art.paw)
     else witness(c,t,art,0,r)
   }
   c.restore()

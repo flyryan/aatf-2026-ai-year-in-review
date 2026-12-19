@@ -1,6 +1,6 @@
 import {type C,paint,oval,tint,mix,ease} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
-import type {Stance,coatSheet} from './pose.ts'
+import {type Stance,pawSheet,type coatSheet} from './pose.ts'
 
 type Joint={x:number,y:number}
 const ink='#171117'
@@ -13,9 +13,9 @@ export function viewAt(c:C,image:HTMLImageElement,sheet:typeof coatSheet,angle:n
   c.drawImage(source(image),index%cols*tile,Math.floor(index/cols)*tile,tile,tile,x-d/2,y-d/2,d,d)
 }
 
-function sleeve(c:C,s:Joint,e:Joint,hand:Joint,far:boolean){
+function sleeve(c:C,s:Joint,e:Joint,hand:Joint){
   const a=s.x,b=s.y,x=e.x,y=e.y
-  const k=far?.92:1
+  const k=.92
   const line=new Path2D()
   line.moveTo(a,b)
   line.bezierCurveTo(mix(a,x,.54),mix(b,y,.4),mix(a,x,.72),y,x,y)
@@ -42,31 +42,22 @@ function sleeve(c:C,s:Joint,e:Joint,hand:Joint,far:boolean){
   c.restore()
 }
 
-function grip(c:C,p:Joint,far:boolean,side:number){
+// Both grips use the same fingers that were depth-rendered with the
+// sleeve. The far paw is slightly foreshortened around the curved railing.
+function outsideGrip(c:C,r:Stance,paw:HTMLImageElement){
   c.save()
-  c.translate(p.x,p.y)
-  c.rotate((far?1:-1)*.11*side)
-  c.scale(1,1-.29*side)
-  if(far)c.scale(-.91,.93)
-  const finger=tint(c,0,-20,0,21,'#836a4e','#4e4038','#3b322f','#24212a')
-  const w=side*5
-  const edge=`M${24+w} 16Q16 23 5 21Q0 21 -3 19Q-15 21 -19 14Q-31 16 -27 1
-    Q-19 -18 -6 -17Q3 -28 23 -16Q${29+w} -10 ${32+w} -9`
-  paint(c,edge+'Z',finger)
-  paint(c,edge,null,3.4,ink)
-  paint(c,`M-19 14Q-21 1 -10 -4Q-1 -7 3 -4M-3 19Q-8 6 2 3L11 2`,null,2.6,ink)
-  paint(c,'M-22 -1Q-13 -14 -5 -9Q-15 -8 -22 -1M-5 -13Q7 -22 16 -13Q1 -18 -5 -13','#dcaf72')
+  c.translate(r.other.x,r.other.y)
+  c.rotate(mix(-.09,.09,ease(0,.6,r.orbit)))
+  viewAt(c,paw,pawSheet,Math.min(1,r.yaw+.035),0,0,.924)
   c.restore()
 }
 
-
-export function outsideArm(c:C,r:Stance){
-  sleeve(c,r.far,r.farElbow,r.other,true)
-  grip(c,r.other,true,ease(.06,.62,r.orbit))
+export function outsideArm(c:C,r:Stance,paw:HTMLImageElement){
+  sleeve(c,r.far,r.farElbow,r.other)
+  outsideGrip(c,r,paw)
 }
 
-export function grips(c:C,r:Stance){
-  const side=ease(.06,.62,r.orbit)
-  grip(c,r.other,true,side)
-  grip(c,{x:0,y:0},false,side)
+export function grips(c:C,r:Stance,paw:HTMLImageElement){
+  outsideGrip(c,r,paw)
+  viewAt(c,paw,pawSheet,r.yaw,0,0)
 }

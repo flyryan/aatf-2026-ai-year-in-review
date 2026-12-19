@@ -29,15 +29,15 @@ loft('Fur',[
  [235,148,-143,-2,149,100],[266,155,-146,2,149,100],
  [274,159,-151,4,148,100],[280,164,-164,5,148,100],
  [288,170,-176,6,146,100],[305,177,-180,8,144,96],
- [323,177,-183,8,141,89],[335,174,-182,9,124,82],
- [343,169,-178,10,108,75],[350,164,-172,10,96,65],
- [355,159,-167,10,88,53],[360,151,-159,9,81,54],
- [363,146,-150,8,76,53],[365,143,-131,7,72,52],
- [367,139,-119,6,70,51],[370,135,-112,4,66,50],
- [375,128,-111,0,59,47],[381,118,-110,-7,48,42],
- [387,112,-111,-13,39,34],[392,105,-113,-21,31,25],
- [398,97,-114,-32,23,17],[403,87,-111,-37,14,14],
- [411,64,-101,-57,-2,14],[414,34,-85,-66,-37,14],
+ [323,178,-183,8,141,89],[335,178,-182,9,124,82],
+ [343,176,-178,10,108,75],[350,174,-172,10,96,65],
+ [355,172,-167,10,88,53],[360,169,-159,9,81,54],
+ [363,166,-150,8,76,53],[365,164,-131,7,72,52],
+ [367,162,-119,6,70,51],[370,158,-112,4,66,50],
+ [375,151,-111,0,59,47],[381,143,-110,-7,48,42],
+ [387,132,-111,-13,39,34],[392,120,-113,-21,31,25],
+ [398,102,-114,-32,23,17],[403,87,-111,-37,14,14],
+ [411,46,-101,-57,-2,14],[414,23,-85,-66,-37,14],
  [414.5,.2,-71,-70,-69,14]
 ],230,256,([v,r,left,right,back,lip],s,c)=>{
   const x=r*s,a=Math.abs(x),q=Math.abs(s)
@@ -45,7 +45,10 @@ loft('Fur',[
   let u=right-(back-right)*c
   if(c>0){
     const socket=lerp(left,Math.max(left,-143),blend(1,37,a))+.223*a+.0038*a*a
-    const orbital=lerp(socket,fore,blend(.73,1,q))
+    const slope=blend(145,197,v)*blend(324,307,v)
+    const flatter=Math.max(-143,left)+2.8+.288*a+.00239*a*a
+    const ridge=lerp(socket,flatter,slope*blend(2,37,a))
+    const orbital=lerp(ridge,fore,blend(.64,.981,q))
     // Each half of the smile recedes into the side of a round muzzle.
     const t=Math.min(1,a/lip),g=t*t*(1.37-.37*t)
     const corner=lerp(-95,-106,blend(379,397,v))
@@ -59,14 +62,15 @@ loft('Fur',[
     u=lerp(fore,orbital,blend(136,180,v)*blend(318,296,v))
     u=lerp(u,jaw,blend(293,322,v)*blend(407,393,v))
   }
-  const z=(a*endCos-u)/endSin
-  const y=230+(v-230-Math.sin(high)*(a*endSin+z*endCos))/Math.cos(high)
+  const z=(a*endCos-u)/endSin-30*blend(81,157,-x)*blend(211,276,v)*blend(369,326,v)*blend(-.24,.24,c)
+  const rounded=.00119*Math.max(0,52-a)**2*blend(400,414,v)
+  const y=230+(v-230-Math.sin(high)*(a*endSin+z*endCos))/Math.cos(high)-rounded
   return [x,y,z]
 })
 loft('Nose',[
  [302,.6,174,175],[306,21,171,193],[312,31,166,198],[320,36,165,201],
  [329,32,167,198],[338,24,171,194],[345,11,177,189],[347,.6,184,185]
-],68,46,([y,r,b,f],s,c)=>[s*r,y,(b+f)*.5+c*(f-b)*.5])
+],68,46,([y,r,b,f],s,c)=>[s*r*1.057,y,(b+f)*.5+c*(f-b)*.5])
 for(const side of [1,-1]){
   loft('Ear',[
     [92,.5,135,1],[98,22,135,13],[111,35,135,21],[133,41,132,25],
@@ -78,7 +82,8 @@ for(const side of [1,-1]){
 function locks(rows,side=1,stock='Locks'){
   loft(stock,rows,42,40,([t,x,y,z,r,h,theta],s,c)=>{
     const a=theta*deg
-    return [side*(x+r*s),y+h*c*Math.cos(a),z+h*c*Math.sin(a)]
+    const w=x+r*s
+    return [side*w,y+h*c*Math.cos(a),z+h*c*Math.sin(a)-(side<0?49*blend(94,167,w)*blend(-77,-25,z):0)]
   })
 }
 
@@ -98,14 +103,20 @@ function tuft(slices,kind='Locks'){
 tuft([[0,2,92,123,5,1,0],[1,0,44,103,58,26,-27],[2,0,-6,91,68,32,0],[3,-2,-53,96,66,32,8],[4,-28,-89,124,33,22,33],[5,-31,-108,151,.5,.3,52]])
 tuft([[0,5,65,103,12,3,-42],[1,12,29,86,38,21,-34],[2,10,-5,62,29,15,-28],[3,10,-31,49,14,7,-18],[4,27,-49,34,.4,.3,-12]])
 tuft([[0,28,82,131,6,2,-48],[1,29,69,99,25,15,-38],[2,21,55,75,14,10,-36],[3,-5,49,48,.5,.1,-52]])
-// Three points fan left above the brow.
-tuft([[0,13,47,113,4,1,-10],[1,1,-4,97,59,21,-14],[2,-11,-58,80,65,21,-9],[3,-47,-102,76,38,14,12],[4,-103,-145,94,.3,.4,28]])
-tuft([[0,9,53,143,4,1,-21],[1,13,-11,110,69,29,-12],[2,0,-74,105,69,26,7],[3,-26,-129,119,37,14,31],[4,-61,-160,146,.5,.25,57]])
-tuft([[0,48,13,129,8,2,0],[1,5,-46,120,55,20,0],[2,15,-98,127,51,21,17],[3,4,-130,137,29,16,29],[4,-14,-164,170,.48,.23,47]])
-tuft([[0,44,5,116,12,2,0],[1,26,-22,120,38,23,0],[2,39,-71,115,45,21,16],[3,37,-116,132,32,18,24],[4,22,-141,153,.51,.15,45]])
-
-tuft([[0,40,32,119,4,2,-25],[1,46,7,110,38,28,-18],[2,53,-46,111,47,28,-12],[3,60,-84,134,33,15,12],[4,46,-118,163,.37,.3,34]])
+// Three tips define the silhouette from the gallery. Their depth keeps
+// the fringe above the brow in the much lower, head-on view from the pool.
+tuft([[0,9,52,106,6,1,-9],[1,5,4,91,45,22,0],[2,1,-60,73,35,15,2],[3,-13,-101,76,18,10,17],[4,-26,-145,94,.2,.2,28]])
+tuft([[0,7,31,112,8,1,-21],[1,16,-23,102,47,22,-12],[2,12,-83,99,39,17,15],[3,-14,-121,115,19,12,33],[4,-17,-157,145,.32,.24,57]])
+tuft([[0,21,26,108,7,2,-14],[1,20,-31,118,41,26,0],[2,6,-95,125,24,21,21],[3,-8,-132,144,14,11,34],[4,-7,-164,170,.35,.21,45]])
+tuft([[0,44,10,127,12,2,-18],[1,23,-25,120,41,27,-13],[2,38,-79,116,29,20,8],[3,34,-115,129,18,13,22],[4,30,-141,153,.51,.15,45]])
+tuft([[0,40,32,119,4,2,-25],[1,46,7,110,38,28,-18],[2,53,-46,111,44,28,-12],[3,56,-84,123,24,14,12],[4,51,-118,161,.37,.3,34]])
 tuft([[0,21,28,158,10,2,-36],[1,47,21,116,46,31,-22],[2,58,-15,114,40,26,10],[3,64,-54,132,24,12,20],[4,70,-77,155,.5,.2,28]])
+// The short strands over his temples splay sideways.
+tuft([[0,43,65,132,6,3,8],[1,64,56,132,19,24,-27],[2,58,15,116,20,25,-20],[3,68,-26,132,16,14,-6],[4,96,-51,150,.4,.2,31]])
+tuft([[0,37,64,127,5,1,-21],[1,12,33,86,15,24,-20],[2,-22,2,73,29,17,-13],[3,-67,-11,80,19,11,11],[4,-89,-21,97,.4,.3,32]])
+tuft([[0,23,43,116,4,1,0],[1,7,26,88,25,14,5],[2,-21,-6,69,33,14,-3],[3,-62,-28,56,20,12,12],[4,-80,-48,51,.5,.2,32]])
+tuft([[0,30,60,105,5,2,-24],[1,4,-9,85,33,26,-16],[2,-27,-47,91,37,28,-22],[3,-52,-99,113,12,19,-41],[4,-49,-119,140,.21,.3,-57]])
+tuft([[0,3,-16,104,5,3,18],[1,26,-66,115,27,15,33],[2,19,-109,119,21,14,36],[3,17,-137,136,.23,.4,43]])
 // Darker locks break up the back edge of the stripe.
 tuft([[0,-56,106,180,11,1,0],[1,-25,149,182,42,23,-25],[2,-19,166,209,24,12,-27],[3,-28,195,236,.5,.3,20]],'Cowl')
 tuft([[0,-44,129,204,10,2,-8],[1,-29,150,222,44,26,-23],[2,-8,169,250,28,16,-10],[3,-22,182,278,.47,.25,14]],'Cowl')
@@ -114,9 +125,9 @@ tuft([[0,13,33,98,4,2,0],[1,4,-14,87,34,17,-10],[2,-32,-26,68,34,12,-6],[3,-69,-
 tuft([[0,44,-65,343,23,4,20],[1,25,-58,382,31,19,0],[2,9,-40,404,24,11,0],[3,-1,-24,410,.5,.4,30]],'Nape')
 // Small tapered wisps grow out of the cheekbone and turn towards the ear.
 for(const side of [-1,1]){
-  locks([[0,118,287,32,11,1,9],[1,141,268,27,22,16,1],[2,155,257,-26,24,14,5],[3,187,262,-54,.45,.23,0]],side,'Cheek')
-  locks([[0,123,292,45,22,4,2],[1,126,288,31,48,34,1],[2,151,274,-39,31,24,1],[3,188,301,-82,.41,.58,1]],side,'Cheek')
-  locks([[0,89,329,65,8,3,1],[1,113,308,30,59,34,5],[2,145,294,-18,36,31,12],[3,167,336,-68,.49,.43,0]],side,'Cheek')
+  locks([[0,123,278,34,8,5,4],[1,145,268,36,21,17,12],[2,158,260,-11,25,6,23],[3,190,254,-45,.28,.3,0]],side,'Cheek')
+  locks([[0,122,292,46,21,11,2],[1,141,281,12,42,18,2],[2,169,279,-18,18,11,1],[3,191,302,-65,.23,.27,1]],side,'Cheek')
+  locks([[0,92,300,51,15,8,4],[1,124,302,37,53,31,4],[2,152,306,-24,27,21,16],[3,173,341,-64,.4,.3,0]],side,'Cheek')
 }
 
 function sideHeight(x,y,z){
@@ -132,11 +143,12 @@ function gaze(u,v,yaw,c){
   if(v<=upper||v>=lower||u<outside||u>-94)return c
   const ivory=color([138,132,126],[255,249,232],blend(224,251,v))
   const focus=blend(34,96,yaw)
-  const x=lerp(-108.3,-116.1,focus),y=lerp(273,266,focus)
-  const s=(u-x)/lerp(13,9.6,focus),t=(v-y)/lerp(26,29,focus)
+  const x=lerp(-109.1,-111.98,focus),y=lerp(278,267.9,focus)
+  const s=(u-x-lerp(.114,.012,focus)*(v-y))/lerp(11.85,11.66,focus),t=(v-y)/lerp(26,29,focus)
   const r=s*s+t*t
   if(r>1)return ivory
-  if((s-.27)**2+((t+.46)*1.66)**2<.133)return [255,253,248]
+  if((s-.17)**2+((t+.50)*1.62)**2<.091)return [255,253,248]
+  if((s-.36)**2+((t+.045)*2.36)**2<.009)return [255,244,213]
   if(r>.77)return [24,16,15]
   if((s+.03)**2/.38+(t+.091)**2/.58>1)return color([34,20,19],[141,70,38],blend(-.2,.91,t))
   return [16,13,17]
@@ -158,13 +170,16 @@ function lit(group,x,y,z,yaw){
     return color(hue,front,.74*blend(147,211,front[0])*blend(-11,139,z))
   }
   if(group==='Fur'){
-    let skin=side
+    const temple=blend(19,-4,z)*blend(251,157,v)*blend(62,97,a)*blend(74,39,yaw)
+    let skin=side?color(side,[46,40,43],temple):null
+    if(z<0&&v<226&&a>106&&skin)skin=color(skin,[51,43,42],blend(207,164,v)*blend(39,-12,z)*blend(88,48,yaw))
     if(u< -50&&u> -127&&v>190&&v<299&&a>27)skin=gaze(u,v,yaw,skin)
     if(u> -83&&u< -64&&v>345&&v<375&&a<115&&z>15)skin=profile(-61,v)
-    if(v<195&&v>103&&z>22){
+    if(v<215&&v>103&&z>22){
       const charcoal=color([58,49,48],[43,39,39],blend(55,110,a))
-      const fur=(a<32?[55,47,42]:profile(u,v))||charcoal
-      if(v<167||a>32)return color(charcoal,fur,blend(161,181,v))
+      const arch=7.1*bell((a-79)/29,(v-180)/23)*(1-blend(9,81,yaw))
+      const fur=(a<32?[55,47,42]:profile(u,v+arch))||charcoal
+      if(v<160||a>32)return color(charcoal,fur,blend(147,175,v))
     }
     if(z>0&&a<36&&v<308){
       const x0=230+x*.79,y0=Math.min(289,Math.max(197,y-9))
@@ -199,7 +214,7 @@ function lit(group,x,y,z,yaw){
       return color([36,30,34],m,blend(-88,-66,z+(a-132)*.54))
     }
     const face=sample(363+(a-132)*.87,142+(y-142)*.94,[37,32,40])
-    return color(color([40,34,39],face,blend(-58,-23,z+1.1*(a-132))),inside,blend(9,61,yaw)*blend(-92,-24,z+1.185*(a-132)))
+    return color(color([40,34,39],face,blend(-58,-23,z+1.1*(a-132))),inside,blend(9,61,yaw)*blend(-70,-25,z+1.18*(a-132)))
   }
   if(group==='Nose'){
     const highlight=sample(230+x*.902,313+(y-324)*.82,[39,24,15])
@@ -207,15 +222,25 @@ function lit(group,x,y,z,yaw){
     const glow=.68*bell((u+182)/8.2,(v-300)/4.83)*blend(0,25,x)
     return color(face,[252,220,163],glow)
   }
-  if(group==='Cheek')return profile(Math.max(-65,u),v)||[44,39,46]
+  if(group==='Cheek'){
+    const colorAtRoot=profile(Math.max(-65,u),v)||[44,39,46]
+    return color(colorAtRoot,[170,163,162],.19*blend(21,-83,z)*(1-blend(32,67,yaw)))
+  }
   throw new Error('Missing head material '+group)
 }
-function paint(group,x,y,z,yaw){
+function paint(group,x,y,z,yaw,s,c){
   const u=behind(x,z),v=sideHeight(x,y,z)
   let base=lit(group,x,y,z,yaw)
+  if((group==='Fur'||group==='Cheek')&&Math.abs(x)>71&&y>241&&yaw<86){
+    const paint=sample(230-x,Math.min(393,y),base)
+    const amount=blend(70,104,Math.abs(x))*blend(242,275,y)*blend(32,0,yaw)*blend(-40,27,z)
+    base=color(base,paint,amount*blend(111,168,paint[0]))
+  }
   if(group==='Locks'){
+    const shadow=blend(.18,.93,c)*.41+blend(.75,1,Math.abs(s))*.22
+    base=color(base,[102,90,80],shadow*blend(103,69,yaw))
     const cream=sample(230-x,Math.max(y+7,44),base)
-    base=color(base,cream,blend(105,194,cream[0])*blend(61,7,yaw)*blend(-51,112,z))
+    base=color(base,cream,blend(105,194,cream[0])*blend(50,7,yaw)*blend(-51,112,z)*.58)
   }
   if(yaw<71)return base
   // Keep one iris and one eyelid on the same surface throughout the shot.
@@ -238,7 +263,8 @@ function project(yaw){
 }
 
 function outline(name,gap,edge,below,yaw){
-  if(name==='Locks'&&below==='Fur'&&yaw<90)return [54,48,48]
+  if(name==='Locks'&&below==='Fur'&&yaw<90)return [53,43,38]
+  if(name==='Locks'&&gap>42&&gap<330)return color([159,140,113],[213,198,177],blend(46,86,yaw))
   if(gap>348||name==='Nose'&&(gap>81||edge))return [26,20,20]
 }
 
