@@ -1,13 +1,13 @@
 import {type C, paint,oval,tint,spot,ease,mix,TAU} from '../overture/paint.ts'
 import {wing} from './emissary.ts'
-import {box} from '../august/stage.ts'
+import {lever} from './throttle.ts'
 import {type Shot} from './art.ts'
-import {alpha,arc,at,edge,flecks,ink,rem,scope,set,star,zoom} from './stage.ts'
+import {alpha,arc,at,edge,flecks,ink,portrait,rem,scope,set,star,zoom} from './stage.ts'
 import {travel} from './camera.ts'
 
 const u=5/3
 function carriage(w:number,h:number,t:number){
-  const f=scope(w,h,606,332,931,513,.646,.535,.597)
+  const f=scope(w,h,portrait(w,h)?580:606,332,931,513,.646,.535,.597)
   const k=travel(t,[[102.44,1.49],[103.83,1.18],[105.1,1.136],[108.4,1.03],[109.13,1.06],[110.81,2.07]])
   return zoom(f,407*u,254*u,k)
 }
@@ -51,43 +51,8 @@ function gauge(c:C,t:number,position:number){
   c.restore()
 }
 
-function lever(c:C,a:number){
-  // The pin runs in a slot on the console. Its foreshortened shadow
-  // follows the grip as it pivots towards the driver.
-  c.save();c.translate(302,243)
-  c.save()
-  c.transform(.88,.268,-.56,.713,0,0)
-  box(c,-19,-56,38,112,17,tint(c,-17,0,17,-6,'#985c31','#f4d993','#53311d','#ab7738'),1.72,ink)
-  box(c,-13,-50,26,100,12,'#443527',1,'#ffe29d')
-  box(c,-10,-46,20,92,10,'#0c1017',1,'#241510')
-  for(let i=-4;i<=4;i++)edge(c,[24,i*10],[i%2?28:33,i*10],1.95,'#edae58')
-  c.restore()
-  const offset=mix(-29,31,a)
-  c.translate(-.56*offset,.713*offset)
-  const s=mix(.41,-.22,a),x=Math.sin(s)*49,y=-Math.cos(s)*72-15*(1-a)
-  edge(c,[1,2],[x-49,y*.31],12,'#140c14a1')
-  spot(c,x-56,y*.33,44,14,'#180f16ae','#10081600')
-  c.save()
-  c.rotate(Math.atan2(y,x))
-  const r=Math.hypot(x,y)
-  for(const [q,width,col] of [[0,13.3,ink],[0,10.3,'#885127'],[-1,6.5,'#e8a750'],[-2,2,'#ffe5a3']] as const)
-    edge(c,[-1,q],[r,q],width,col)
-  box(c,r-20,-8,19,16,3,tint(c,0,-8,0,8,'#77411f','#ffefa2','#cf823c','#301818'),1.42,ink)
-  c.restore()
-  oval(c,0,0,11,8,tint(c,0,-9,0,7,'#ffe2a2','#b17a37','#4f281d'),.26,1.5,ink)
-  c.translate(x,y);c.rotate(.183+.06*a)
-  const red=tint(c,0,-13,0,13,'#732519','#ed8751','#ae311b','#481721','#36121b')
-  box(c,-39,-12,78,25,9.7,red,1.8,ink)
-  for(const i of [-1,1]){
-    const gold=tint(c,0,-14,1,13,'#78401f','#f6da8a','#a56637','#3c2019')
-    box(c,31*i-3,-13.7,6.8,27.4,2.05,gold,1.19,ink)
-  }
-  paint(c,'M-25-7 Q-15-10 19-7 L-6-5 Q-19-5-25-7','#ffd18d9b')
-  c.restore()
-}
 export const slow:Shot=(c,w,h,t,a)=>{
   const f=carriage(w,h,t)
-  const p=travel(t,[[105.16,0],[105.48,.09],[106.41,1],[106.5,.975],[106.64,1]])
   set(c,f,a.cab);c.scale(u,u)
   c.save()
   c.clip(new Path2D('M195 55Q261 62 289 165L273 171L267 177H195Z M266 71L353 37Q391 50 402 168L308 161Z M383 28L464 0H531Q560 55 564 174L560 183L429 170Z'))
@@ -100,7 +65,7 @@ export const slow:Shot=(c,w,h,t,a)=>{
   spot(c,463,120,126,120,'#fff6bd73','#f9b74000')
   c.restore()
   gauge(c,t,travel(t,[[105.27,0],[105.68,.054],[106.61,.67],[107.92,1.016],[108.36,.998],[109.14,1]]))
-  lever(c,p)
+  lever(c,t)
   flecks(c,t,401,124,486,362)
   c.restore()
 }
