@@ -1,8 +1,8 @@
 # July score
 
-The five notes that opened the terminal windows return as the Fable train leaves the station. Piano and harp play **D, E, F♯, A, D**. As the team traces the intrusion, the same phrase has climbed an octave. The harp and violins play between each other’s notes. The pulse stays at 132 beats per minute throughout the 80 seconds.
+The five notes that opened the terminal windows return as the Fable train leaves the station. Piano and harp play **D, E, F♯, A, D**. As the team traces the intrusion, the same phrase has climbed an octave. The harp and violins play between each other’s notes. The 82-second chapter starts at 132 beats per minute. The last five bars stretch slightly as the camera moves into the marble.
 
-The [lead sheet](July.abc) gives the melody and chords for all 44 bars. The [orchestration](../../tools/july-orchestra.py) assigns the parts, shapes each phrase and places the players in the same room as the earlier chapters.
+The [lead sheet](July.abc) gives the melody and chords for the original 44 bars. The recorded score adds four beats over D before returning to E minor. The [orchestration](../../tools/july-orchestra.py) assigns the parts, shapes each phrase and places the players in the same room as the earlier chapters.
 
 | Time in July | Music and sound |
 | --- | --- |
@@ -17,7 +17,7 @@ The [lead sheet](July.abc) gives the melody and chords for all 44 bars. The [orc
 | 0:50 | As Moonshot releases Kimi K3, the globe picks up the chimes at twice the pace. Eight lights travel around its brass rim. After the last panel lights up, the sound of rushing air follows each beam out. |
 | 0:56 | Paper rustles. Six rows of signatures fill the page. A long pencil stroke follows the underline. |
 | 1:04 | The chip hums along the original route, then the shortcut. A wave of chimes follows the lights across the rooftops. |
-| 1:11 | Two latches release. The marble rolls over the joints at 74.18 and 75.13 seconds and reaches the windmill at 76.46. A train crosses the viaduct under the last flight of planes. |
+| 1:11 | The marble starts where March left it. Four turns and three rolls carry it to the top row at 78.38 seconds. The train appears in the glass. The camera follows it onto the viaduct. |
 
 ## Rebuild the recording
 
@@ -34,7 +34,7 @@ The separate music and effects files in `working/july/mix` start at the first fr
 
 The browser and mixer share [the terminal timings and the globe’s musical cues](armillary.json). The notes begin on beat 98, one per beat. Starting on beat 113½, the panels light up every half beat. Starting on beat 117½, the beams leave every quarter beat.
 
-The mix checks 55 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:38. July measures −17.8 LUFS and −2.9 dBTP.
+The mix checks 59 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:40. July measures −17.8 LUFS and −2.8 dBTP.
 
 ## Carry the theme forward
 

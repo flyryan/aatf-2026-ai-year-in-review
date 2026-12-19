@@ -27,4 +27,4 @@ February’s static tile pattern belongs to ARC-AGI-2. The windmill photo, the m
 - Use the legal moves and named stops in [the replay](../src/windmill/replay.ts). The first and last frames of a segment must agree with its neighbors when played forward, scrubbed or opened by chapter link.
 - Keep the full visual state across cuts, including the three visits to the center, rail orientations, lights, gate and angle of the sails. Skip intermediate motion for readers who prefer reduced motion.
 - Let readers play on their own time with hints and undo. Keep their position separate from the film. Leave the film’s route intact even if a reader solves the puzzle early.
-- When these shots are integrated, update the scene descriptions, music cues, keyboard and touch tests, and the handoff to April. Check the continuous cut on phone, laptop and ultrawide screens before replacing the approved version.
+- For September and December, verify that the new sequence starts at the last recorded move. Check the musical cues, controls and transitions on phone, laptop and ultrawide screens.

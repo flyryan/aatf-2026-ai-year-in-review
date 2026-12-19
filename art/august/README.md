@@ -1,6 +1,6 @@
 # August in AATF’s 2026 AI Year in Review
 
-The chapter runs from 9:38 to 11:10. Its fourteen stories follow [the August outline](../../research/outline/08.json). The last two captions belong to the same report. The first describes what surgeons could see. The patient gets the last word.
+The chapter runs from 9:40 to 11:13. Its fourteen stories follow [the August outline](../../research/outline/08.json). The last two captions belong to the same report. The first describes what surgeons could see. The patient gets the last word.
 
 ## Picture
 
@@ -9,9 +9,10 @@ The chapter runs from 9:38 to 11:10. Its fourteen stories follow [the August out
 - The moving train and both sets of sails share the coordinates of [the viaduct](../../src/august/causeway.ts). [Skunky’s gaze](../../src/august/traveller.ts) starts in the same pose as the end of July. The window disappears with the storm when the next scene opens.
 - [The calendar](../../src/august/almanac.ts) projects the outlines of the letters directly onto the moving page. Run `uv run tools/august-ink.py` after changing the printed words or the typefaces.
 - [The camera](../../src/august/passage.ts) moves through the editor’s screen until the city fills the picture. At 30.88 seconds, the window and the screen show the same portion of the skyline. The spire keeps drifting as the camera pulls back. Leave the sky clear until the phone enters the frame. The Pixel headline waits until the signer’s face has passed.
+- The last of the 183 public levels stays lit before the camera pushes through a tile and finds the marble at the top of the [windmill puzzle](../../research/windmill.md). Two turns and one roll ring the first bell. The bridge stays closed.
 - [The view over the Thames](../../src/august/vision.ts) opens inside the surgeon’s monitor. The [foreground pose](../../src/august/lookout.ts) follows the paper plane with the eyes first and the head a fraction later.
 
-## The greeting at 10:10
+## The greeting at 10:12
 
 The signer says “Nice to meet you.” The movement follows [HandSpeak’s full demonstration](https://www.handspeak.com/translate/30/). ASL University shows the hand positions for [NICE](https://www.lifeprint.com/asl101/pages-signs/n/nice.htm) and [MEET](https://www.lifeprint.com/asl101/pages-signs/m/meet.htm).
 
@@ -38,4 +39,4 @@ npm test
 npm run august:site
 ```
 
-Open `AATF-2026-August.html` for the self-contained version. The staged site in `working/august/site` uses the same scene code with streamed sound and artwork. Playback begins on a viewer action. In the player, the August link starts at 9:38. See [the score notes](music.md) for the audio build.
+Open `AATF-2026-August.html` for the self-contained version. The staged site in `working/august/site` uses the same scene code with streamed sound and artwork. Playback begins on a viewer action. In the player, the August link starts at 9:40. See [the score notes](music.md) for the audio build.

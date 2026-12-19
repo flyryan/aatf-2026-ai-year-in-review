@@ -9,17 +9,17 @@ Open the [standalone player](../../AATF-2026-March.html) and select **Play March
 | 2:11–2:20 | 0:00–0:09 | February’s puzzle appears on a monitor. Skunky dozes off as an AI agent runs training experiments. The first three clicks are far apart. The hundredth arrives at sunrise. |
 | 2:20–2:29 | 0:09–0:18 | Skunky lifts the smart glasses. A question about the next step in making tea appears beside the cup. Watch the tea bag dip and its tag swing over the rim. |
 | 2:29–2:38 | 0:18–0:27 | The cup stays beside Skunky. He asks Claude to open his windmill photo. The camera follows the request from his phone into the next room, where the cursor opens the file on his Mac. |
-| 2:38–2:49 | 0:27–0:38 | The coast in the photo turns over in tiles. January’s windmill lands on the island. The bridge swings into place, the marble rolls across and the windmill starts. |
+| 2:38–2:49 | 0:27–0:38 | The coast in the photo turns over in tiles. January’s windmill lands on the island. One tap releases the marble onto the first wheel. The bridge stays closed and the sails stay still. |
 
-The [silent March cut](../../AATF-2026-March-Silent.mp4) has the same 38 seconds of video with the audio track removed. The [comparison](../../working/qa/march/anatomy/before-after.jpg) pairs the earlier and revised frames at the same timestamps.
+The [comparison](../../working/qa/march/anatomy/before-after.jpg) pairs the earlier and revised frames at the same timestamps.
 
 The night desk, kitchen and Dispatch room use square paintings with space below the desk. The camera can reveal the front edge and cabinetry on a taller display without bending the grain or changing the relative size of the props. The window and computer still align with the original sky and screen animation.
 
 ## Take a turn
 
-Choose **Try the game** at the end. Tap or click the marble and bridge in either order. Tab, Enter and Space also work. The controls give feedback after each move. **Reset** works during a move. **Back to film** or Escape returns to the end of the film. No response is required during playback.
+Choose **Windmill game** at the end, or **Try the game** in the standalone March player. Tap the marble to release it. Once it lands, tap it again to turn its wheel clockwise and the neighboring wheels counterclockwise. Select an adjacent wheel to roll one space when the rails meet. You can keep rolling along connected rails.
 
-The board uses the same track, camera geometry and animation timings in both modes. A completed turn stays in memory for the planned July callback. Closing the page clears it. The game sends no data. **Reduce motion** switches to still compositions and gives immediate feedback for both moves. Muting the film silences the game.
+Ring both bells to open the bridge. Cross it to start the sails. The [shortest route](../../research/windmill.md) takes 24 moves. **Hint**, **Undo**, **Reset** and **Watch solution** are available at any point between moves. The film follows its own route even if you finish the game early. **Back to film** or Escape returns to the player.
 
 ## Source notes
 
@@ -62,8 +62,4 @@ python3 tools/overture-assemble.py March
 
 Run each command again with `--portrait` for a vertical cut. Assembly checks both video streams, all 5,070 frame timestamps and the complete audio track against the inputs. If an earlier scene changes, use `uv run --offline --with playwright python tools/overture-render.py --march --threads 3` to render the full film from the browser.
 
-To refresh the silent review copy after a new landscape render, run the command below. The browser tests mute their own audio output while checking the film clock and the game.
-
-```sh
-ffmpeg -nostdin -v error -y -i AATF-2026-March-Only.mp4 -map 0:v:0 -an -c:v copy -movflags +faststart -metadata 'title=AATF’s 2026 AI Year in Review · March · Silent preview' AATF-2026-March-Silent.mp4
-```
+The browser tests mute their own audio output while checking the film clock and the game.

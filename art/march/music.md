@@ -17,10 +17,10 @@ Times are seconds from the first frame of the opening. The combined master retai
 | 154.97, 155.11 | The mouse double-clicks the photograph. |
 | 155.27, 155.92, 156.32 | The harp quotes the first three notes of January’s windmill melody. |
 | 156.65–158.00 | A sustained A and a rush of air carry the camera through the picture. Small waves spread out across the board. |
-| 159.12–160.80 | The marble rolls along the first rail. It stops at the gap, bounces once at 160.925 and waits. |
-| 161.92–162.82 | Ten teeth engage while the bridge turns. The pivot locks at 162.82 and the metal bolt seats at 162.844. |
-| 163.00–165.65 | The ball crosses on the rising five notes of the windmill theme. It reaches the mill on the high D. |
-| 165.65–169.00 | The sails catch the wind. The piano and flute answer the rising phrase with B, A, F♯, E and D. The last D rings over the surf. |
+| 158.00–161.73 | The rails come into view over three notes from January’s windmill theme. |
+| 161.73–162.62 | A tap releases the marble from the cup. A wooden knock marks its stop at the first wheel. |
+| 163.00–165.65 | The camera pulls back over the board as the five notes from the opening rise to a high D. |
+| 165.65–169.00 | Piano and flute answer with B, A, F♯, E and D. The last D rings over the surf. The bridge and sails stay still. |
 
 ## Timing the dial
 
