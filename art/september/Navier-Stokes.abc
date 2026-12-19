@@ -1,0 +1,24 @@
+X:1
+T:AATF 2026 - Navier-Stokes
+M:4/4
+L:1/8
+Q:1/4=144
+K:D
+% 1. A single light drops into the glass. The five-note phrase goes under.
+"Dadd9"D3EF3A-|"Gmaj7/D"A4d4-|"D/F#"d3AF2E2|"Em9"G3FE2B,2|
+% 5. A pair of lights. One answers the other over the same bass.
+"Gmaj7"B,3DE3G-|"Asus4"G2FE3A2|"Dadd9"A3de3f-|"Gmaj7/D"f4e2d2|
+% 9. Ten galleries. Repeated figures dovetail as the room opens out.
+"Bm7"B3de3f-|"Gmaj7"f2ed3B2|"D/F#"A3df3a-|"Asus4"a3fe2d2|
+% 13. Messages cross the open well. The low voices take the theme.
+"Em9"e3dB2A2|"Gmaj7"B3dB2A2|"D/F#"F3Ad3e-|"Asus4"e2d2A4|
+% 17. The downward spiral. A low D keeps moving while the bows come off.
+"Bm7"B2A2F2E2|"Gmaj7"D4B,4|"Dadd9"A,3DE3F-|"Gmaj7/D"F4G2A2|
+% 21. The pool. A rising octave across the bar line.
+"Em9"B3de2f2|"Gmaj7"g3fe2d2|"Asus4"e3fg2a2|
+% 24. 38.33 s. Let the high D ring across the entire view.
+"Dadd9"d'8-|"Gmaj7/D"d'4b2a2|"Bm7"f3af2d2|"Gmaj7"g3fe3d-|"Asus4"d2A4E2|
+% 29. 46.67 s. All the light is in one point again.
+"Dadd9"D3EF3A-|"Gmaj7"A4d3e|"Em9"e3fg2b2|"Asus4"a4e3d-|
+% 33. Pages fall around the diagram.
+"D/F#"d4A3B|"Gmaj7"d2e2g2f2|"Asus4"e3dc2A2|"Dadd9"d8|]
