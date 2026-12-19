@@ -52,7 +52,7 @@ export class Reflections {
     const w=light.width,h=light.height
     if(this.w!==w||this.h!==h){
       this.w=w;this.h=h
-      this.chain=[2,4,8,16,32].map(k=>sheet(Math.ceil(w/k),Math.ceil(h/k)))
+      this.chain=[2,4,8,16].map(k=>sheet(Math.ceil(w/k),Math.ceil(h/k)))
     }
     c.save()
     c.globalCompositeOperation='lighter'
@@ -64,7 +64,7 @@ export class Reflections {
       g.globalCompositeOperation='copy'
       g.drawImage(previous,0,0,target.width,target.height)
       previous=target
-      if(i===0||i===1||i===4)continue
+      if(i<2)continue
       c.save();c.globalAlpha*=i===2?.39:.25
       c.drawImage(target,0,0,w,h);c.restore()
     }
@@ -136,7 +136,7 @@ export function reservoir(c:C,w:number,h:number,t:number,art:RoomArt,world:Pick<
       bloom.paint(c,sparks,q)
     }
     if(t>45.68){
-      const small=ease(45.68,46.38,t)
+      const small=windowed(t,45.68,46.31,46.34,46.51)
       c.save()
       c.globalAlpha*=small
       star(c,X,flowY,Math.min(w,h)*(.022+.032*pulse(t,46.38,.192)),t*.34)

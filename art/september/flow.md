@@ -19,3 +19,9 @@ This depicts the explicit inner reference profile. It omits the regularization a
 Run `node --experimental-strip-types tools/navier-prep.mjs` and then `blender --background --factory-startup --python-exit-code 1 -P tools/navier-blender.py` from the project root. The script uses a fresh background process and writes the editable study under `working/september/blender/Observatory.blend`. The camera still lands in `working/qa/september/flow.png`.
 
 `node --experimental-strip-types --test tests/navier.mjs` checks the profile, scaling, divergence, direction, first integral and quadrature. These checks exercise our illustration, separate from [the Lean proof](https://github.com/openai/NavierStokesAndEuler).
+
+## The files behind the proof
+
+The outgoing light follows the shortest import paths from `NavierStokes.lean` to every local dependency in [the published project](https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd). The returning light waits for a file's last prerequisite. This gives 753 files including the root, 1,986 direct imports and 67 levels, excluding Mathlib and the separate Euler tree. Each point has a stable index in `src/september/imports.json`. The geometry, timing and illustrated paper cover are editorial choices. The animation shows the dependency order. It does not replay the agents' activity or execute a proof checker.
+
+To reproduce the counts, save [the pinned source archive](https://codeload.github.com/openai/NavierStokesAndEuler/tar.gz/f9e8bc5b38b6e212696e8a30e3e91517af887bbd) as `working/september/research/ns-lean.tar.gz`. Run `python3 tools/navier-dependencies.py --check`. Omit `--check` to regenerate the diagram data and a local `module-key.txt` beside the archive. The tool reads the import lines directly from the tarball.
