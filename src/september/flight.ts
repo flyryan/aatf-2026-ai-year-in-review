@@ -5,6 +5,7 @@ import {london,vista} from '../august/vision.ts'
 import {cubic,filament} from '../july/frame.ts'
 import {type Art,type Shot} from './art.ts'
 import {travel} from './camera.ts'
+import {river,wake} from './river.ts'
 import {amber,rand,star,scope,at,alpha,layer,portrait,plate,lens,edge,source,rem,type Frame} from './stage.ts'
 
 const route=(p:number):Point=>p<.56?
@@ -41,29 +42,6 @@ function survey(c:C,w:number,h:number,t:number,a:Art,low:boolean){
 // The old photograph gives way to a view from water level. The city,
 // stone span and the ironwork underneath it pass at different depths.
 const sun='#ffe6a1'
-function reflected(c:C,t:number){
-  c.save();c.globalCompositeOperation='screen'
-  for(let i=1;i<162;i++){
-    const d=rand(i*9),k=rem(rand(i*14)+t*.053),b=.53+.43*Math.sin(t*5+57*i)
-    const x=619+(d-.5)*(37+315*k)+13*Math.sin(i*61+t),y=362+170*k
-    c.globalAlpha=b*(1-ease(439,534,y))
-    edge(c,[x,y],[x+.61+28*k*rand(i*15),y],.48+1.9*k,'#ffe596d6')
-    if(i%6===0&&b>.73)star(c,x,y,k*b*5.14)
-  }
-  c.restore()
-}
-function span(c:C,t:number,im:HTMLImageElement){
-  const pass=travel(t,[[3,0],[3.9,.159],[4.83,.49],[5.5,.917],[5.85,1]])
-  const k=.845/(1-.92*pass)
-  if(k>5.4)return
-  c.save();c.translate(709-20*pass,304);c.scale(k,k);c.translate(-718,-303)
-  c.save();c.translate(0,692);c.scale(1,-.593)
-  c.globalAlpha=.094;layer(c,im,0,0,1000,0,0)
-  c.restore()
-  layer(c,im,0,0,1000,0,0)
-  c.restore()
-}
-
 let dart:Glider|undefined
 function pilot(c:C,t:number){
   dart??=new Glider(0,[[3.27,343,441,555],[3.94,606,355,614],[4.46,708,287,676],
@@ -87,7 +65,13 @@ function whale(c:C,t:number,im:HTMLImageElement,water:number){
   const size=travel(t,[[6,.58],[7.61,.735],[10.83,.986],[12.27,1],[13.8,1.3]])
   c.save()
   if(water<1){
-    c.clip(new Path2D('M-1100 -900H1810V'+(411+850*water)+'H-1100Z'))
+    // Let the water lap against the whale until the flukes clear it.
+    const surface=new Path2D('M-1100 -900H1810')
+    for(let u=1010;u>185;u-=3){
+      surface.lineTo(u,411+wake(t)+2.8*Math.sin(u*.116+t*10)+1.7*Math.cos(u*.254-t*8))
+    }
+    surface.closePath()
+    c.clip(surface)
   }
   c.translate(x,y);c.rotate(-.23+.317*ease(7.28,10.94,t)+.143*ease(11.41,13.45,t))
   c.scale(size,size);c.translate(-297,-164)
@@ -120,6 +104,7 @@ function whale(c:C,t:number,im:HTMLImageElement,water:number){
 }
 function spray(c:C,t:number){
   const level=ease(6.146,7.7,t)
+  c.save();c.translate(0,wake(t))
   c.save();c.globalCompositeOperation='screen'
   for(let i=1;i<=166;i++){
     const v=rand(i)*.69,u=(t-6.49-v)/1.42
@@ -131,6 +116,14 @@ function spray(c:C,t:number){
   }
   c.globalAlpha=level*(1-ease(7.195,8.81,t))
   spot(c,625,411,340,52,'#fff8d2','#f4cba860','#ffe4aa00')
+  const foam=windowed(t,6.69,7.25,7.69,8.4)
+  for(let j=0;j<119;j++){
+    const r=rem(rand(j*79)+t*.84),x=664+(rand(37*j)-.5)*411
+    const y=413+17*(rand(j+54)-.5)+2.8*Math.sin(x*.116+t*10)
+    c.globalAlpha=.88*foam*Math.sin(r*Math.PI)
+    oval(c,x,y,5+r*19,1+2*r,'#fffae1')
+  }
+  c.restore()
   c.restore()
 }
 const stopTime=8.75
@@ -192,15 +185,7 @@ export const station=(w:number,h:number,t:number)=>at(air(w,h,t),671,256)
 function flight(c:C,w:number,h:number,t:number,a:Art){
   const f=air(w,h,t),climb=ease(7.76,10.95,t)
   c.save();lens(c,f)
-  if(climb<1){
-    const tall=portrait(w,h)
-    const scale=tall?Math.max(1.18,f.width*h/w/638):1.078
-    c.save();c.translate(644,265);c.scale(scale,scale);c.translate(-644,-265)
-    plate(c,{...f,left:-600,top:-730,width:2300},a.river,'#172438')
-    reflected(c,t)
-    c.restore()
-    if(t<5.57)span(c,t,a.vires)
-  }
+  if(climb<1)river(c,f,t,a)
   if(climb>0){
     c.save()
     c.globalAlpha*=climb
