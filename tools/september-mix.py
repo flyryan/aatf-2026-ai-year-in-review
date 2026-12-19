@@ -14,6 +14,7 @@ from types import SimpleNamespace
 import numpy as np
 
 band=SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("september-orchestra.py"))))
+sound=SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("september-foley.py"))))
 s,sr,fx,nav=band.s,band.sr,band.fx,band.nav
 start,duration=band.start,band.duration
 first,last=band.first,band.last
@@ -31,7 +32,7 @@ def london(f):
     f.gust(.42,-28.5,(.49,-.42),.63)
     f.gleam(.43,2.24,-31,(.45,.16),74,7)
     f.ring(2.36,81,-28,.31,.95)
-    f.gust(3.22,-24.6,(-.16,.28),.59,(90,4200))
+    sound.thames(f)
     f.gust(4.63,-27.2,(.6,.26),.51,(45,920))
     f.gust(5.39,-23.7,(.59,-.58),.91,(176,4200))
     # Spilling water follows the camera over the river. A rising blow and
@@ -48,13 +49,7 @@ def london(f):
     f.add(7.31,voice,-26.2,(-.09,.47),.72,1.34,.47)
     f.ring(8.75,86,-25.4,.18,1.32)
     f.gleam(8.67,3.5,-32.9,(-.12,.31),74,12)
-    f.gust(12.94,-25.6,(-.42,.63),.57)
-    f.ring(13.57,74,-28.4,.31,2.13)
-    for i,t in enumerate([14.4,15.76,17.38,18.72]):
-        f.gust(t,-29.67+(i%2)*2.15,(-.5,.36) if i%2 else (.6,.09),1.16+.034*i)
-        f.add(t-.19,sample("sheet",1.6+.03*i,.12,.87),-34.81,.32,.051,.1)
-    f.gleam(17.67,2.36,-30.9,(.21,.31),69,5)
-    f.gust(19.99,-27.61,(.43,-.12),.72)
+    sound.hub(f)
     fx.wheels(f,"september")
     f.add(25.18,sample("bolts",1.51,0,.75,(109,3602)),-24.8,.43,.031,.125)
     f.thump(25.61,119,-24.9,.36,.147)
@@ -69,36 +64,6 @@ def london(f):
     for t,pan in [(first,(.54,-.5)),(last,(-.52,.52))]:
         f.gust(t,-26.1,pan,.82)
         f.add(t-.397,sample("sheet",1.03,.006,.93),-24.58,pan,.091,.159)
-
-
-def carriage(f):
-    f.add(last+.51,sample("switch",.87),-25,.16)
-    t=fx.seconds(6.33)
-    motor=f.air(t,84,463)+.12*f.air(t,555,2850)
-    speed=fx.ease(t/1.22)
-    f.add(last+.26,motor*(.65+.13*np.sin(t*(8+speed*6))),-32.3,.19,.44,1.1,.09)
-    f.gleam(99.63,2.71,-32,(.31,.04),66,8)
-    f.gust(point["slowdown"],-28.11,(-.18,.26),.64)
-    f.add(105.16,sample("bolts",.82,.076,1.11,(100,2636)),-25.9,.24,.041,.159)
-    f.add(105.27,sample("dial",.89,.056,1.09,(184,3417)),-31.16,.35,.16,.27)
-    f.thump(106.41,121,-21.4,.34,.17)
-    f.add(106.377,sample("catch",.77),-27.12,.3)
-    train=s.u.Locomotive(f.bus,-2,0)
-    train.play(102.91,"rolling",4.1,6.21,-30.4,(-.39,.43),1.24,2.1,.83,(73,1460))
-    f.gust(109.845,-29.2,(.12,-.53),.67)
-    f.ring(110.53,62,-27.66,.37,1.49)
-    f.gleam(111.63,3.44,-32.27,(-.45,.45),57,12)
-    for i,n in enumerate([69,74,79,81,83]):
-        f.ring(111.9+i*.496,n,-31.2,.27+.24*np.sin(i*4.2),1.19)
-    f.gust(116.63,-24.5,(.61,.18),.51,(74,1200))
-    f.add(117.45,sample("pane",.66,0,1.49,(85,2050)),-33.6,.24,.28,.58)
-    t=fx.seconds(5.96)
-    f.add(117.41,f.air(t,188,3050)*(.64+.36*np.sin(t*fx.tau*13)),
-          -34.6,(.23,.55),.72,.76)
-    f.add(119.79,sample("bolts",1.29,1.35,2.18,(99,5800)),-24.68,.24,.063,.25)
-    f.gust(120.59,-26.45,(.21,.62),1.003)
-    f.thump(121.15,82.41,-22.49,.18,.29)
-    f.gleam(121.48,3.36,-31.72,(.61,.21),57,12)
 
 
 def library(f):
@@ -172,10 +137,11 @@ def city(f):
 
 
 def record(music, stems=stem):
-    f=fx.Track(np.zeros_like(music),50905)
-    for play in [london,carriage,library,records,city]:
-        play(f)
-    effects=f.bus
+    effects = np.zeros_like(music)
+    for seed, play in [(50905, london), (50910, sound.recorder), (50912, sound.throttle),
+                       (50917, sound.tower), (50920, sound.firefly),
+                       (50921, library), (50923, records), (50929, city)]:
+        play(fx.Track(effects, seed))
     a,b=[round((2+t)*sr) for t in (first,last)]
     proof=decode(out/"score.wav")
     assert len(proof)==b-a

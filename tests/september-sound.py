@@ -48,7 +48,21 @@ def check_performance():
     assert levels.shape == (8 * 30, 2) and np.all((levels >= 0) & (levels <= 100))
 
 
+def power(x, start, end):
+    segment = x[round(sr * start):round(sr * end)].mean(axis=1)
+    return 10 * np.log10(max(1e-12, np.mean(segment**2)))
+
+
+def check_railway(x):
+    # The carriage is quieter after the throw, and a single cage impact
+    # interrupts the wings. Check the mono fold as well as the stereo mix.
+    assert power(x, 103.7, 105.1) > power(x, 107.4, 108.9) + 2
+    assert power(x, 106.41, 106.47) > power(x, 106.23, 106.38) + 4
+    assert power(x, 119.79, 119.92) > power(x, 119.55, 119.75) + 9
+    assert power(x, 121.01, 121.29) > power(x, 122, 122.5) + 4
+
+
 if __name__ == "__main__":
     check_performance()
-    stem("Foley")
-    print("September stereo stem lengths, score, feature and tape meter OK")
+    check_railway(stem("Foley"))
+    print("September stereo stems, score, feature, tape meter and railway cues OK")
