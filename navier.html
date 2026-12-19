@@ -8,6 +8,13 @@
   <title>AATF’s 2026 AI Year in Review · Navier–Stokes</title>
   <link rel="icon" href="./brand/favicon.png">
   <link rel="stylesheet" href="./src/overture/opening.css">
+  <style>
+    .chapter{margin:1.14em 0 0;font:600 clamp(14px,1.56vw,28px)/1.25 Jet,monospace;color:#ffda91}
+    @media(max-aspect-ratio:28/25){
+      .chapter{position:absolute;left:var(--pad);top:calc(max(13.3%,83px) + min(20.06vw,13.65vh));font-size:clamp(14px,4.15vw,23px)}
+    }
+    @media(max-height:510px) and (orientation:landscape){.chapter{margin-top:.52em}}
+  </style>
 </head>
 <body data-state="poster" class="loading">
   <main id="theater" aria-label="AATF’s 2026 AI Year in Review">
@@ -18,6 +25,7 @@
       </a>
       <div class="cover">
         <h1>AATF’s <span>2026</span><br>AI Year<br class="wrap"> in Review</h1>
+        <p class="chapter">September · Navier–Stokes</p>
         <button id="start" disabled>
           <span class="seal"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9Q6 1.8 8 3L21 10.7Q23 12 21 13.3L8 21Q6 22.2 6 20.1Z" fill="currentColor"/></svg></span>
           <span class="invitation">Loading film</span>

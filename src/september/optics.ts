@@ -11,7 +11,7 @@ type Layer=T.Mesh<T.BufferGeometry,T.ShaderMaterial>
 // Inverse lookup turns the streamline clock into distance along the
 // curve. A highlight accelerates as it approaches the axis and streams
 // out along +z or −z, even on a frame reached by dragging the playhead.
-export function clockTexture(map:FlowMap){
+export function inverseClock(map:FlowMap){
   const n=256,table=new Float32Array((n+1)*map.count)
   map.labels.forEach(({speed},j)=>{
     const offset=j*(segments+1)
@@ -23,7 +23,10 @@ export function clockTexture(map:FlowMap){
       table[j*(n+1)+i]=Math.min(1,(p+(t-a)/(b-a))/segments)
     }
   })
-  return new T.DataTexture(table,n+1,map.count,T.RedFormat,T.FloatType)
+  return table
+}
+export function clockTexture(map:FlowMap){
+  return new T.DataTexture(inverseClock(map),257,map.count,T.RedFormat,T.FloatType)
 }
 
 const poolFragment=water+`

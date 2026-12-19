@@ -35,6 +35,21 @@ function section(r:number,y:number,width:number,height=width,n=10):Profile{
   return Array.from({length:n+1},(_,j)=>[r+Math.cos(j*TAU/n)*width,y+Math.sin(j*TAU/n)*height])
 }
 
+// Share projection and lens shift with the Canvas path, including the
+// straight-down view where a fixed camera up vector would flip.
+export function align(c:T.PerspectiveCamera,t:number,w:number,h:number){
+  const p=libraryCamera(t,w/h)
+  c.position.set(...p.position)
+  // A fixed up vector becomes ambiguous when looking straight down.
+  // Use the direction perpendicular to the lens throughout the dive.
+  c.up.set(-Math.sin(p.pitch)*Math.cos(p.heading),Math.cos(p.pitch),Math.sin(p.pitch)*Math.sin(p.heading))
+  c.lookAt(...p.target)
+  c.rotateZ(p.roll)
+  c.fov=p.fov
+  c.setViewOffset(w,h,-w*p.shiftX,-h*p.shiftY,w,h)
+  c.updateProjectionMatrix()
+}
+
 export class Library{
   private world=new T.Scene()
   private eye=new T.PerspectiveCamera(61,16/9,.05,135)
@@ -117,17 +132,7 @@ export class Library{
   }
   draw(renderer:T.WebGLRenderer,t:number,w:number,h:number){
     const c=this.eye
-    const p=libraryCamera(t,w/h)
-    c.position.set(...p.position)
-    c.up.set(0,1,0)
-    // A fixed up vector becomes ambiguous when looking straight down.
-    // Use the direction perpendicular to the lens throughout the dive.
-    c.up.set(-Math.sin(p.pitch)*Math.cos(p.heading),Math.cos(p.pitch),Math.sin(p.pitch)*Math.sin(p.heading))
-    c.lookAt(...p.target)
-    c.rotateZ(p.roll)
-    c.fov=p.fov
-    c.setViewOffset(w,h,-w*p.shiftX,-h*p.shiftY,w,h)
-    c.updateProjectionMatrix()
+    align(c,t,w,h)
     this.uniforms.viewport.value.set(w,h)
     this.uniforms.seconds.value=t
     renderer.render(this.world,c)

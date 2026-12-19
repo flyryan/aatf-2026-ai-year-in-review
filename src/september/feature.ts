@@ -5,6 +5,7 @@ import {Paper} from '../overture/paper.ts'
 import {type C,type Paints} from '../overture/paint.ts'
 import {current,desk,lens} from './entrance.ts'
 import {couriers,daylight} from './emissary.ts'
+import {CanvasOptics} from './canvas.ts'
 import {Optics} from './optics.ts'
 import {reservoir,Reflections} from './reservoir.ts'
 import {lastLight} from './paper.ts'
@@ -17,7 +18,7 @@ export class Feature {
   private c:C
   private room:Studio
   private glow=new Reflections()
-  private world:Optics
+  private world:Optics|CanvasOptics
   private lastStill?:number
 
   static async load(frame:HTMLCanvasElement){
@@ -29,7 +30,19 @@ export class Feature {
     this.room=new Studio(art,new Paper(art))
     const target=document.createElement('canvas')
     const gl=target.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true})
-    this.world=new Optics(target,gl!,plates.stack)
+    if(gl){
+      try{
+        this.world=new Optics(target,gl,plates.stack)
+        target.addEventListener('webglcontextlost',()=>{
+          this.world.dispose()
+          this.world=new CanvasOptics(plates.stack)
+          this.resize(frame.width,frame.height)
+          frame.dispatchEvent(new Event('backdropready'))
+        },{once:true})
+        return
+      }catch{/* The browser may offer a context but reject the renderer. */}
+    }
+    this.world=new CanvasOptics(plates.stack)
   }
   resize(w:number,h:number){
     if(this.frame.width!==w)this.frame.width=w
