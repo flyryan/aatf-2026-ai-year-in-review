@@ -177,7 +177,7 @@ ${['overture',...(film?['previously']:[]),...included].map(dir=>'/'+dir+'/*\n  C
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))
   const preview={name:'aatf-review-local-'+media,compatibility_date,workers_dev:false,preview_urls:false,
-    main:'../../worker/score.mjs',assets:{...assets,directory:'./site'}}
+    main:'../../worker/score.mjs',assets:{...assets,directory:'./site',run_worker_first:['/audio/*']}}
   writeFileSync(join(dirname(site),'wrangler.preview.jsonc'),JSON.stringify(preview,null,2)+'\n')
 }
 console.log(cut+' ready in '+site)
