@@ -47,6 +47,33 @@ test('Worker serves the exact requested bytes and passes only cache validators t
   assert.equal((await worker.fetch(new Request('https://example.org/audio/secret'),env)).status,404)
 })
 
+test('Playback to EOF advances in contiguous spans without shortening exact seeks or downloads',async t=>{
+  globalThis.FixedLengthStream=class extends TransformStream{constructor(){super()}}
+  t.after(()=>{delete globalThis.FixedLengthStream})
+  const chunk=4*1024*1024
+  const size=2*chunk+347
+  const path='https://example.org/audio/score-0123456789abcdef-'+size+'.m4a'
+  const body=new Uint8Array(size)
+  for(let i=0;i<size;i++)body[i]=i%249
+  const env={ASSETS:{fetch:async()=>new Response(body)}}
+  const get=range=>worker.fetch(new Request(path,{headers:range?{Range:range}:{}}),env)
+  let start=0
+  for(const span of ['bytes=0-',`bytes=${chunk}-${size-1}`,`bytes=${chunk*2}-`]){
+    const response=await get(span)
+    const end=Math.min(size,start+chunk)
+    assert.equal(response.status,206)
+    assert.equal(response.headers.get('Content-Range'),`bytes ${start}-${end-1}/${size}`)
+    assert.equal(Number(response.headers.get('Content-Length')),end-start)
+    assert.deepEqual(new Uint8Array(await response.arrayBuffer()),body.subarray(start,end))
+    start=end
+  }
+  assert.equal(start,size)
+  for(const [header,length] of [[null,size],[`bytes=-${chunk+2}`,chunk+2],[`bytes=2-${chunk+4}`,chunk+3]]){
+    const result=await get(header)
+    assert.equal((await result.arrayBuffer()).byteLength,length)
+  }
+})
+
 test('Hosted player downloads only the desired shot and prepares upcoming transitions once',async t=>{
   const loaded=[]
   globalThis.window={}

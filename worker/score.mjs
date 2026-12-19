@@ -61,7 +61,13 @@ export default {
       headers.delete('Content-Length')
       return new Response(null,{status:416,headers})
     }
-    const [first,last]=range
+    // Chrome reads the media in bursts, leaving a single open-ended
+    // response idle for minutes. Finish each such request within two
+    // read-aheads. Upon cache revalidation Chrome supplies the actual
+    // length, so include a range to EOF, preserving suffixes and seeks.
+    const [first,requested]=range
+    const last=requested===size-1&&/^bytes=\d+-\d*$/i.test(request.headers.get('range')?.trim())
+      ?Math.min(first+4*1024*1024-1,requested):requested
     headers.set('Content-Range','bytes '+first+'-'+last+'/'+size)
     headers.set('Content-Length',String(last-first+1))
     if(first===0&&last===size-1)return new Response(asset.body,{status:206,headers})
