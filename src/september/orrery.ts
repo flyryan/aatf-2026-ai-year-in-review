@@ -92,7 +92,7 @@ export function orrery(c:C,t:number){
     const sample=track(roll+age*.033,pitch*tilt,yaw)
     const count=id===2?128:100,scale=id===2?1.78:id>2?.55:1.28
     const cut=id<2?sweep(id,t):0
-    const zero=-.22
+    const zero=-.255
     const point=(phase:number,q=r)=>sample(q,phase+zero)
     const width=scale*open
     for(let j=0;j<count;j++){
@@ -108,11 +108,18 @@ export function orrery(c:C,t:number){
           const inner=point(a,r-step)
           line(p.p,inner.p,size*.71,brass)
         }
+        // Each illuminated portion begins at the same mark. The raised
+        // collet leaves that origin visible after the planets move.
+        if(id<2&&j===0){
+          const [x,y]=p.p
+          oval(c,x,y,3.6*open,3.6*open,id?'#ffbc46':'#55ded4',0,.8,'#56341f')
+          oval(c,x-.64,y-.64,1.41*open,1.41*open,'#fff9d7')
+        }
         if(a<cut){
           const end=cut>=b?q:point(cut)
-          line(p.p,end.p,size*3.3,id?'#ffad388d':'#75fff68b')
-          line(p.p,end.p,size*1.91,id?'#ffdd70':'#97ffed')
-          line(p.p,end.p,size*.83,'#fffde5')
+          line(p.p,end.p,size*6.2,id?'#ffc22942':'#62fff350')
+          line(p.p,end.p,size*3.12,id?'#ffb729':'#30e6d9')
+          line(p.p,end.p,size*1.62,id?'#fff5a2':'#b8fff4')
         }
       })
     }
@@ -138,9 +145,9 @@ export function orrery(c:C,t:number){
   c.save()
   c.lineCap='round'
   c.rotate(-.105*opening-.271*ease(186.91,191.91,t))
-  orbit(68,.16,.939,0)
-  orbit(109,-.29,.827,1)
-  orbit(139,-.23,1.055,2)
+  orbit(68,-.194,.751,0)
+  orbit(109,-.194,.751,1)
+  orbit(139,-.23,.903,2)
   orbit(99,.945,.917,3)
   orbit(117,-.947,1.335,4)
   queue(0,()=>sun(c,t))

@@ -1,5 +1,6 @@
 import {type C,ease,type as label} from '../overture/paint.ts'
-import {amber,cream,portrait,sky} from '../august/stage.ts'
+import {trials} from './orbit.ts'
+import {amber,cream,portrait,sky,mint,alpha,edge} from '../august/stage.ts'
 import {at,cuts,current,end} from './timing.ts'
 import {caption as augustCaption,shade} from '../august/captions.ts'
 import {titles,type Title} from './copy.ts'
@@ -35,14 +36,35 @@ function layout(c:C,w:number,h:number,title:Title){
     return {text,k,font,color,y}
   })
   // Reserve the floor of the window for the subject, especially on small tablets.
-  em=Math.min(em,maxHeight/(y+.03))
-  return {rows,em,x,top,bottom:top+y*em+.19*em}
+  const chart=title.id==='sol'?3.56:0
+  em=Math.min(em,maxHeight/(y+.03+chart))
+  const last=top+y*em
+  return {rows,em,x,top,bottom:last+(.19+chart)*em,last,limit}
+}
+
+function scores(c:C,x:number,top:number,w:number,em:number,t:number){
+  const score=x+w*.604,price=x+w
+  for(const [name,u] of [['Model',x],['Score',score],['Avg. cost/task',price]] as const){
+    label(c,name,u,top+.889*em,em*.52,cream,'600 Jet',u===x?'left':'right')
+  }
+  edge(c,[x,top+1.13*em],[price,top+1.13*em],em*.029,'#e8f6f860')
+  for(const [i,trial] of trials.entries()){
+    const y=top+(2.014+1.106*i)*em
+    const color=i?amber:mint
+    alpha(c,ease(trial.begin-.25,trial.begin+.17,t),()=>{
+      label(c,trial.name,x,y,.752*em,cream,'700 Gotham')
+      alpha(c,ease(trial.stop-.53,trial.stop,t),()=>{
+        label(c,(trial.score*100).toFixed(1)+'%',score,y,.865*em,color,'900 Gotham','right')
+        label(c,'$'+trial.cost.toFixed(2),price,y,.865*em,color,'900 Gotham','right')
+      })
+    })
+  }
 }
 export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=false){
   const i=current(t),from=cuts[i],next=cuts[i+1]??end
   const title=titlesByStart.get(from)
   if(!title)return
-  const {rows,em,x,top,bottom}=layout(c,w,h,title)
+  const {rows,em,x,top,bottom,last,limit}=layout(c,w,h,title)
   const a=low?1:ease(from+(joining?.38:.025),from+(joining?.81:.36),t)*(next===end?1:1-ease(next-.46,next-.052,t))
   c.save()
   // Ease the matte too, including across the two edges of the feature.
@@ -78,6 +100,7 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=fals
   if(a>0){
     c.globalAlpha*=a
     for(const row of rows)label(c,row.text,x,top+row.y*em,em*row.k,row.color,row.font)
+    if(title.id==='sol')scores(c,x,last,limit,em,low?at.argon:t)
   }
   c.restore()
 }
