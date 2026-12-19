@@ -9,6 +9,8 @@ import {august,beat,clockText,cues,display,gameCount,leaves,length,marks,raceTim
 import {lengths,stepLength,stride} from '../src/august/stride.ts'
 import {agents,joined} from '../src/august/inquiry.ts'
 import {names} from '../src/august/art.ts'
+import {hand,response} from '../src/august/gesture.ts'
+import {signTime,words} from '../src/august/timing.ts'
 import {rail,sails} from '../src/august/causeway.ts'
 import {leafAt} from '../src/august/almanac.ts'
 
@@ -130,6 +132,55 @@ test('Robot joints stay connected and the planted toe moves exactly with the tra
   }
 })
 
+test('One brush, two upright index fingers, then the right index points at the viewer',()=>{
+  assert.equal(cues.greeting.speed,2.5)
+  assert.equal(words.length,3)
+  for(const [i,t] of words.entries())close(signTime(t),cues.greeting.strokes[i])
+  const [nice,meet,you]=cues.greeting.strokes
+  let before=Infinity
+  for(let i=0;i<=40;i++){
+    const t=1.19+(nice-1.19)*i/40
+    const upper=hand(t,1),lower=hand(t,-1)
+    assert.ok(upper.palm[1]>.94&&lower.palm[1]<-.94)
+    assert.ok(upper.w[0]<before&&upper.w[1]<lower.w[1])
+    assert.equal(upper.curl,0)
+    assert.equal(lower.curl,0)
+    close(lower.w[0],243)
+    before=upper.w[0]
+  }
+  const r=hand(meet,1),l=hand(meet,-1)
+  for(const h of [r,l]){
+    const [index,...other]=h.fingers.map(f=>f.at(-1))
+    assert.ok(h.palm[0]*h.side>.95)
+    assert.ok(other.every(tip=>tip[1]-index[1]>60))
+    assert.ok(Math.abs(index[0]-h.w[0])<3)
+  }
+  const gap=t=>hand(t,-1).fingers[2][1][0]-hand(t,1).fingers[2][1][0]
+  assert.ok(gap(2.16)>80&&gap(meet)<15)
+  assert.ok(l.fingers[0][3][0]-r.fingers[0][3][0]>60)
+  const reach=hand(you,1)
+  assert.ok(reach.fingers[0][3][2]>reach.w[2]+84&&hand(you,-1).w[1]>510)
+  assert.ok(response(words[2]).lift<-1)
+  assert.ok(response(words[2]+.73).lift>-.2)
+  assert.ok(response(words[2]+.7).wave>.14&&response(words[2]+1.04).wave<-.21)
+  assert.match(news.find(s=>s.at===august.sign).description,/Nice to meet you\./)
+})
+
+test('Finger segments keep their lengths as the wrists roll',()=>{
+  const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
+  for(const side of [1,-1]){
+    const rest=hand(0,side)
+    for(let i=0;i<=500;i++){
+      const {fingers,forward,palm,thumb}=hand(i/100,side)
+      for(const axis of [forward,palm,thumb])close(Math.hypot(...axis),1)
+      for(const [digit,joints] of fingers.entries())for(let j=1;j<joints.length;j++){
+        const lengths=rest.fingers[digit]
+        close(distance(joints[j-1],joints[j]),distance(lengths[j-1],lengths[j]))
+      }
+    }
+  }
+})
+
 test('The August engine and the two sails keep moving through the camera rise',()=>{
   let p=rail(-3.2)
   for(let i=-319;i<=703;i++){
@@ -161,7 +212,7 @@ test('Every printed character has an outline and the calendar stays pinned durin
 
 test('August artwork preserves the resolution of each source layer in the streaming cut',async()=>{
   const {masters}=json('art/august/usage.json')
-  assert.equal(masters.length,30)
+  assert.equal(masters.length,31)
   for(const m of masters){
     assert.equal(m.provider,'OpenRouter')
     assert.equal(m.model,'google/gemini-nano-banana-3')

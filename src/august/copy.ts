@@ -20,7 +20,7 @@ export const news:Story[]=[
    description:'The editing desk shows the waveform of the orchestra we hear. As the reels turn, a glider flies across a city in the clouds.'},
   {at:august.sign,day:'Pixel 11  ·  August 12, 2026',
    lines:['Pixel 11 translated','American Sign','Language into English','as people signed.'],
-   description:'Skunky sees English words appear on a phone by the window. The person signing is outside the frame.'},
+   description:'A woman signs “Nice to meet you.” The translation appears beneath her hands on the phone, and Skunky waves back.'},
   {at:august.work,day:'Stanford  ·  August 12, 2026',quiet:true,
    lines:['US employment','fell 11% for ages','22 to 25 in jobs','more exposed to AI.'],
    description:'On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10% rise for the same ages. Stanford could not isolate AI’s role.'},

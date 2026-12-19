@@ -6,7 +6,8 @@ import sharp from 'sharp'
 
 const comps=["orbit","time","meridian","sign","runner","threads","vision","advances","cutting","authorship","greeting","viaduct"]
 const sets=["earth","calendar","ring","cloudport","arcade","track","chronograph","isolation","clinic","thames","causeway","editor","tray","interpreter"]
-const cels=["cyclone","handset","lookout","meet"]
+const cels=["cyclone","handset","lookout","meet","wave"]
+const requested=process.argv.slice(2)
 const masters=[]
 for(const path of ['art/august','public/august'])await mkdir(path,{recursive:true})
 for(const slug of [...comps,...sets,...cels]){
@@ -17,7 +18,8 @@ for(const slug of [...comps,...sets,...cels]){
      createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Check the source of '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
   const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
-  const proof=comps.includes(slug)
+  if(requested.length&&!requested.includes(slug))continue
+  const proof=comps.includes(slug)||slug==='meet'
   if(cels.includes(slug)!==alpha)throw Error('Unexpected background on '+id)
   const dst=(proof?'art/':'public/')+'august/'+slug+'.webp'
   const layer=sharp(bytes).resize({width:proof?1000:spec.width,withoutEnlargement:true})

@@ -416,7 +416,7 @@ The editing desk shows the waveform of the orchestra we hear. As the reels turn,
 
 > Pixel 11 translated American Sign Language into English as people signed.
 
-Skunky sees English words appear on a phone by the window. The person signing is outside the frame. *A short camera sound and a warm chord mark the translation.* [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/)
+A woman signs “Nice to meet you.” The translation appears beneath her hands on the phone, and Skunky waves back. *Three notes follow the three signs in the greeting.* [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/)
 
 **10:16–10:24** · 8 seconds
 

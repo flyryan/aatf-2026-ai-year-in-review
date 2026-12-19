@@ -12,7 +12,7 @@ import {caption} from './captions.ts'
 import {type Shot,alpha,flare,wipe} from './stage.ts'
 import {eye,orbit,prepareOrbit,mist,rider} from './orbit.ts'
 import {almanac,meridian,pin,preparePaper,releasePaper} from './almanac.ts'
-import {cameraDot,phone,work} from './window.ts'
+import {cameraDot,phone,toChart,work} from './window.ts'
 import {boards} from './board.ts'
 import {astra,vanishing} from './constellation.ts'
 import {editor,hub,cityCentre,loadReel} from './projector.ts'
@@ -41,7 +41,7 @@ export class August{
     this.c=canvas.getContext('2d',{alpha:false})!
     const flight=[a.cyclone,a.earth,a.passenger]
     const entries=[[a.causeway,a.passenger],flight,[a.calendar],[a.ring],[a.editor,a.cloudport],
-      [a.cloudport,a.handset,a.interpreter,a.meet],[],[a.tray],[a.arcade],[a.track],[a.chronograph],
+      [a.cloudport,a.handset,a.interpreter,a.wave],[],[a.tray],[a.arcade],[a.track],[a.chronograph],
       [a.isolation],[a.clinic,a.thames,a.lookout]]
     // A direct visit starts above the viaduct. The preceding landscape
     // is already available when the train actually comes from July.
@@ -90,7 +90,7 @@ export class August{
       case 3: wipe(c,layer,p,1,.07);break
       case 4: through(pin(w,h,t),hub(w,h,t),.5);break
       case 5: through(cityCentre(w,h,t),cameraDot(w,h,t));break
-      case 6: alpha(c,u,()=>c.drawImage(layer.canvas,0,0));break
+      case 6: toChart(c,layer,w,h,t);break
       case 7: wipe(c,layer,p,1,-.04);break
       case 8: wipe(c,layer,p,-1,-.22);break
       case 9: wipe(c,layer,p,1,.02);break

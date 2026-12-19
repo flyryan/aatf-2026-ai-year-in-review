@@ -6,6 +6,8 @@ export {cues}
 export const august={start,astra:0,storm:6,codex:12,line:20,editor:26,sign:32,work:38,
   watermark:46,hold:52,arc:58,race:64,chip:70,network:76,sight:84,patient:88.75,end:92} as const
 export const length=start+august.end
+export const signTime=(t:number)=>(t-cues.greeting.start)*cues.greeting.speed
+export const words=cues.greeting.strokes.map(s=>cues.greeting.start+s/cues.greeting.speed)
 export const beat=60/cues.tempo
 export const marks=[august.astra,august.storm,august.codex,august.line,august.editor,august.sign,august.work,
   august.watermark,august.hold,august.arc,august.race,august.chip,august.network,august.sight,august.patient,august.end] as const
