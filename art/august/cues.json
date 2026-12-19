@@ -36,6 +36,7 @@
   "greeting": {
     "start": 32.56,
     "speed": 2.5,
+    "recognition": 0.42,
     "strokes": [1.64, 2.65, 3.51]
   },
   "compare": [

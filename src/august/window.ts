@@ -38,7 +38,7 @@ function translation(c:C,t:number,low:boolean,portrait:HTMLImageElement){
   paint(c,'M-15 47L-11 50L-15 53',null,1.15,mint)
   type(c,'English',-3,54,11.92,cream,'700 Gotham')
   function written(text:string,x:number,y:number,at:number){
-    const on=low?1:ease(at-.014,at+.118,t)
+    const on=low?1:ease(at,at+.132,t)
     alpha(c,on,()=>type(c,text,x,y+1.2*(1-on),21.45,cream,'700 Gotham'))
   }
   written('Nice',-58,83,words[0])
@@ -75,7 +75,7 @@ export const phone:Shot=(c,w,h,t,a,low)=>{
   c.save();lens(c,f)
   c.translate(x,floor-size*.983);c.scale(size/384,size/384)
   const aim=Math.atan2(floor-.65*size-206,x+size*.37-570)
-  greet(c,a.wave,t,low,Math.min(.256,aim*.54-.192))
+  greet(c,a.wave,t,low,Math.min(.256,aim*.54-.192),.185*tall)
   c.restore()
 }
 

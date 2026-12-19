@@ -10,7 +10,7 @@ import {lengths,stepLength,stride} from '../src/august/stride.ts'
 import {agents,joined} from '../src/august/inquiry.ts'
 import {names} from '../src/august/art.ts'
 import {hand,response} from '../src/august/gesture.ts'
-import {signTime,words} from '../src/august/timing.ts'
+import {signs,signTime,words} from '../src/august/timing.ts'
 import {rail,sails} from '../src/august/causeway.ts'
 import {leafAt} from '../src/august/almanac.ts'
 
@@ -135,7 +135,11 @@ test('Robot joints stay connected and the planted toe moves exactly with the tra
 test('One brush, two upright index fingers, then the right index points at the viewer',()=>{
   assert.equal(cues.greeting.speed,2.5)
   assert.equal(words.length,3)
-  for(const [i,t] of words.entries())close(signTime(t),cues.greeting.strokes[i])
+  for(const [i,t] of signs.entries()){
+    close(signTime(t),cues.greeting.strokes[i])
+    close(words[i]-t,.42)
+  }
+  assert.ok(words[0]>signs[1]&&words[1]>signs[2]&&august.work-words[2]>3)
   const [nice,meet,you]=cues.greeting.strokes
   let before=Infinity
   for(let i=0;i<=40;i++){
@@ -160,9 +164,11 @@ test('One brush, two upright index fingers, then the right index points at the v
   assert.ok(l.fingers[0][3][0]-r.fingers[0][3][0]>60)
   const reach=hand(you,1)
   assert.ok(reach.fingers[0][3][2]>reach.w[2]+84&&hand(you,-1).w[1]>510)
-  assert.ok(response(words[2]).lift<-1)
-  assert.ok(response(words[2]+.73).lift>-.2)
-  assert.ok(response(words[2]+.7).wave>.14&&response(words[2]+1.04).wave<-.21)
+  assert.ok(response(signs[2]).lift<-1)
+  assert.ok(response(words[2]+.3).lift<-1)
+  assert.ok(response(words[2]+.15).glance<-1&&response(words[2]+.51).glance>.65)
+  assert.ok(response(words[2]+1.09).lift>-.2)
+  assert.ok(response(words[2]+1.06).wave>.14&&response(words[2]+1.4).wave<-.21)
   assert.match(news.find(s=>s.at===august.sign).description,/Nice to meet you\./)
 })
 

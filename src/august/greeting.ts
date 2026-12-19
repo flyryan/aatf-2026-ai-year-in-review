@@ -37,12 +37,12 @@ function eye(c:C,lid:number,look:number){
   paint(c,'M135 149Q143 143 160 144Q149 144 135 149','#281b16')
 }
 
-export function greet(c:C,im:HTMLImageElement,t:number,low:boolean,angle:number){
+export function greet(c:C,im:HTMLImageElement,t:number,low:boolean,angle:number,raise:number){
   const b=source(im)
   const draw=(part:Path2D)=>{
     c.save();c.clip(part);c.drawImage(b,0,0,384,384);c.restore()
   }
-  const q=low?words[2]+1.28:t
+  const q=low?words[2]+1.64:t
   const {nod,glance,lid,lift,wave}=response(q)
   c.save()
   c.translate(263,223);c.rotate(.044*Math.sin(q*5.7)+.027*Math.sin(q*9.9))
@@ -63,7 +63,9 @@ export function greet(c:C,im:HTMLImageElement,t:number,low:boolean,angle:number)
   c.restore()
 
   c.save()
-  c.translate(204,288);c.rotate(lift);c.translate(-204,-288)
+  // Give the raised paw a clear silhouette above the playback controls
+  // on the tallest screens. The relaxed hand stays at the same point.
+  c.translate(204,288);c.rotate(lift+raise*Math.max(0,1+lift));c.translate(-204,-288)
   oval(c,85.3,268.52,20.9,20.9,'#332925',0,2.16,'#151015')
   draw(arm)
   c.translate(84,267);c.rotate(wave);c.translate(-84,-267)
