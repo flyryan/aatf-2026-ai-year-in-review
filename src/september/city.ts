@@ -1,8 +1,10 @@
-import {type C,type Point,TAU,paint,tint,oval,spot,ease,mix,pulse,windowed} from '../overture/paint.ts'
-import {type Shot} from './art.ts'
+import {type C,type Point,tint,oval,spot,ease,mix,pulse,windowed} from '../overture/paint.ts'
+import {type Art,type Shot} from './art.ts'
 import {alpha,edge,flare,star,source,rand,xy,set,portrait} from './stage.ts'
 import {orrery} from './orrery.ts'
 import {seal} from './accord.ts'
+import {inspect} from './loupe.ts'
+import {pane as windowPoint,scanY} from './aperture.ts'
 import {onWatch} from './deck.ts'
 
 const tilt=(t:number)=>ease(190.39,193.32,t)
@@ -43,46 +45,12 @@ function dusk(c:C,w:number,h:number,t:number,image:HTMLImageElement){
   c.restore();c.restore()
 }
 
-// Under the lens the one amber pane resolves into an already-open lock.
-// Leave it open. The story is the discovery of a risk to personal data.
-function inspection(c:C,t:number){
-  const open=ease(195.83,196.83,t)
-  if(!open)return
-  c.save();c.scale(open,open)
-  spot(c,0,0,79,79,'#ff8a398f','#e5782145','#dc702000')
-  const metal=tint(c,-34,-37,31,38,'#794825','#ffd580','#fffad5','#c78d48','#653325','#ebbf6a')
-  oval(c,0,0,44.5,44.5,metal,0,1.4,'#452738')
-  oval(c,0,0,41,41,tint(c,-32,-36,31,40,'#357088','#102f46','#172234','#402738'),0,1.16,'#653a20')
-  c.save();c.lineCap='round';c.lineJoin='round'
-  const shackle='M-11-1V-17A12 12 0 0 1 13-17V-10'
-  paint(c,shackle,null,8.5,'#251823')
-  paint(c,shackle,null,5.84,tint(c,-13,-18,14,-19,'#a77542','#fff5d7','#b57543','#ffc97d'))
-  paint(c,'M-12-8V-18Q-11-28-2-29',null,1.3,'#fff6d4')
-  paint(c,'M-18-3Q-18-5-15-5H15Q18-5 18-2V21Q18 24 15 24H-15Q-18 24-18 21Z',
-    tint(c,0,-5,0,24,'#fffacf','#ffcf66','#faa148','#b56429','#ffb552'),1.8,'#321829')
-  edge(c,[-15,-3],[14,-3],1,'#fff8b2')
-  oval(c,0,6,4.3,4.3,'#361d2b')
-  paint(c,'M-1.7 7L-3.2 17H3.2L1.7 7Z','#361d2b')
-  c.restore()
-  // A sliver of light sweeps over the convex surface as the lens settles.
-  const sheen=ease(196.71,198.32,t)
-  c.save()
-  c.clip(oval(c,0,0,40,40,'#88baff08'))
-  const x=mix(-69,61,sheen)
-  c.fillStyle=tint(c,x-24,16,x+20,2,'#cbf2ff00','#d4f2ff45','#fff8e000')
-  c.fillRect(-41,-41,82,82)
-  c.restore()
-  flare(c,28,-31,14,'#e4feff',.63*pulse(t,198.32,.18))
-  c.restore()
-}
-
-function scan(c:C,t:number){
+function scan(c:C,t:number,a:Art,phone:boolean,space:number){
   // Follow the curved bands of glass. Only the outer wall is scanned.
   const pane=new Path2D('M140 190Q156 116 302 117Q444 117 460 190V253L477 281V451H123V281L140 253Z')
-  const y=mix(137,299.7,ease(192.49,195.71,t))
   const found=ease(195.52,195.79,t)
-  const cx=270,cy=301
-  const beam=(x:number)=>y+.00147*(x-300)**2
+  const [cx,cy]=windowPoint
+  const beam=(x:number)=>scanY(x,t)
   alpha(c,windowed(t,192.4,192.91,195.74,196.47),()=>{
     c.clip(pane)
     c.globalCompositeOperation='screen'
@@ -111,7 +79,7 @@ function scan(c:C,t:number){
     }
     flare(c,0,0,23,'#ffe085',.81*pulse(t,195.76,.24))
     c.globalCompositeOperation='source-over'
-    inspection(c,t)
+    inspect(c,t,a.ward,a.shackle,phone,space)
   })
   c.save();c.globalCompositeOperation='screen'
   const react=pulse(t,192.53,.36)+.4*pulse(t,198.32,.52)
@@ -137,7 +105,7 @@ export const city:Shot=(c,w,h,t,a)=>{
   const crossY=h*(cy+(1-tilt(t))*1.1)-close*k*9
   c.save();c.translate(crossX,crossY);c.scale(k,k);c.translate(-300,-165)
   c.drawImage(source(a.ward),0,0,600,450)
-  scan(c,t)
+  scan(c,t,a,tall,w/k)
   c.restore()
   onWatch(c,w,h,t,a.nightwatch,tall)
 }

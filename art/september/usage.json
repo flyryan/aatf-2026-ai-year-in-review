@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.636676,
+  "totalUSD": 2.691333,
   "masters": [
     {
       "name": "september-flight",
@@ -370,6 +370,16 @@
       "alpha": true,
       "sha256": "fc985e65d5170e108c033b89a3546cf1c4114807e0fa5e7162ed4b89b8530f0a",
       "costUSD": 0.0617595
+    },
+    {
+      "name": "september-shackle",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "aba96dbec6370d9ef51f2ad94cf8553c235e04b8d00764958410eb204f7fe5e3",
+      "costUSD": 0.054657
     },
     {
       "name": "september-nightwatch",
