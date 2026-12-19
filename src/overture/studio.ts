@@ -4,6 +4,7 @@ import {head,eyeCamera,type Reflection} from './face.ts'
 import {chest,readingArm,writingArm} from './arms.ts'
 import {drawTumbler} from './tumbler.ts'
 import {rand} from '../stage/math.ts'
+import {decode} from './stream.ts'
 
 function pose(t:number,reduced:boolean){
   const rest=t<0, rt=reduced?0:t
@@ -62,7 +63,27 @@ function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,ph
 
 export class Studio {
   private reflection=sheet(320,384)
+  private requested?:HTMLImageElement
   constructor(private p:Paints,private page:Paper){}
+  backdrop(aspect:number){
+    return aspect<1.12?this.p['studio-phone']:this.p.studio
+  }
+  private background(c:C,aspect:number){
+    const next=this.backdrop(aspect)
+    if(next.complete&&next.naturalWidth){
+      this.requested=undefined
+      return next
+    }
+    // A rotation can call for the other painting. Keep a complete frame
+    // on screen until it arrives, even if the viewer has paused.
+    if(this.requested!==next){
+      this.requested=next
+      decode(next).then(()=>c.canvas.dispatchEvent(new Event('backdropready')),()=>{
+        // Keep the original room on a network error. A later rotation can retry.
+      })
+    }
+    return next===this.p.studio?this.p['studio-phone']:this.p.studio
+  }
   draw(c:C,w:number,h:number,t:number,reduced:boolean,city?:HTMLCanvasElement){
     const p=this.p, aspect=w/h, poster=t<0
     const tall=1-ease(.79,1.53,aspect)
@@ -106,7 +127,7 @@ export class Studio {
     const H=phone?Math.max(912,vh+20):Math.max(575,vh+20)
     const bx=phone?centerX-W*.5:500-W*.5
     const by=phone?445-H*.735:445-H*.79
-    const bg=phone?p['studio-phone']:p.studio
+    const bg=this.background(c,aspect)
     const y0=Math.min(by,y-h/2/scale-1), y1=Math.max(by+H,y+h/2/scale+1)
     const x0=Math.min(bx,x-w/2/scale-1),x1=Math.max(bx+W,x+w/2/scale+1)
     c.drawImage(bg,x0,y0,x1-x0,y1-y0)

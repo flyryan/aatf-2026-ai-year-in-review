@@ -16,7 +16,7 @@ const alternatives=new WeakMap<HTMLImageElement,string>()
 const requests=new WeakMap<HTMLImageElement,Promise<void>>()
 const failed=new WeakSet<HTMLImageElement>()
 let retry=0
-function decode(image:HTMLImageElement){
+export function decode(image:HTMLImageElement){
   let task=requests.get(image)
   if(!task){
     const src=sources.get(image)!
@@ -137,6 +137,9 @@ export function reserve(time:number,rate:number,reduced=false){
   if(!current||!Number.isFinite(rate)||rate<=0)return {buffer:[],grace:0}
   const seen=new Set(current.images)
   const queue:HTMLImageElement[]=[]
+  // At the beginning the browser is still filling its first audio
+  // range. One large painting can share the link with it for seconds.
+  const share=time===0?.5:.66
   let total=0,shortfall=0
   for(const shot of scenes){
     if(shot.start<=time)continue
@@ -147,14 +150,16 @@ export function reserve(time:number,rate:number,reduced=false){
       queue.push(image)
       total+=sizes.get(image)??0
     }
-    // Allow bandwidth for the audio range, plus a little decode time.
-    shortfall=Math.max(shortfall,total-rate*.66*Math.max(0,shot.stillAt-time-.2))
+    shortfall=Math.max(shortfall,total-rate*share*Math.max(0,shot.stillAt-time-.35))
   }
   const buffer:HTMLImageElement[]=[]
   let bytes=0
-  // Cap the head start. On the cover, a modest deficit needs only
-  // the three small Skunky layers, not another full background.
-  const limit=!time&&rate>150000?260000:800*1024
+  // For the opening, fetch the room first if the small character layers
+  // alone won't make up the shortfall. Otherwise leave it for playback.
+  if(!time&&queue.some(image=>(sizes.get(image)??0)>total-shortfall)){
+    queue.sort((a,b)=>(sizes.get(b)??0)-(sizes.get(a)??0))
+  }
+  const limit=800*1024
   for(const image of queue){
     const size=sizes.get(image)??0
     if(bytes>=shortfall||bytes+size>limit)break

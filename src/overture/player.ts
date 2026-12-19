@@ -339,6 +339,7 @@ export function player(options:Options){
     if(e.target===notes&&(e.clientX<b.x||e.clientX>b.right||e.clientY<b.y||e.clientY>b.bottom))notes.close()
   })
   el.addEventListener('click',()=>{if(!poster)toggle()})
+  el.addEventListener('backdropready',()=>{if(!playing)render()})
   window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showControls()})
   window.addEventListener('focusin',showControls)
   window.addEventListener('resize',resize)
@@ -407,13 +408,39 @@ export function player(options:Options){
     if(notes.open)notes.close()
     play(true,offset)
   }
+  function warmCover(still:HTMLElement){
+    // The static cover is already visible and the chapter buttons work.
+    // Give the viewer a chance to choose a chapter before spending their
+    // bandwidth on the opening. Some phones defer metadata until Play.
+    still.classList.add('waiting')
+    coverReady=false
+    async function warm(){
+      audio.removeEventListener('loadedmetadata',schedule)
+      if(!poster)return
+      try{
+        await openAt(0,()=>{},reduced)
+        if(!poster)return
+        await need(-1,()=>{})
+        coverReady=true
+        if(poster)render()
+      }catch{/* Keep the still. Play retries any missing art. */}
+    }
+    let timer=window.setTimeout(warm,3000)
+    function schedule(){
+      clearTimeout(timer)
+      timer=window.setTimeout(warm,750)
+    }
+    if(audio.readyState)schedule()
+    else audio.addEventListener('loadedmetadata',schedule,{once:true})
+  }
   async function start(){
     const at=new URLSearchParams(location.hash.slice(1)).get('t')
     const direct=at!==null&&Number.isFinite(Number(at))
     if(streaming)invitation.append(progress)
     film=await options.load(el)
     resize()
-    if(streaming){
+    if(streaming&&still&&!direct)warmCover(still)
+    else if(streaming){
       // Let the soundtrack seek in parallel with the art for a deep link.
       if(direct){
         time=Math.max(0,Math.min(length,Number(at)))
@@ -421,27 +448,9 @@ export function player(options:Options){
       }
       await openAt(time,meter,reduced)
       if(direct&&time>0)prefetch(time,lookAhead)
+      if(!direct)await need(-1,()=>{})
     }else film.prepare()
     starting=false
-    if(!direct&&streaming){
-      // The page already shows the film's own cover. Start the opening as
-      // soon as the printed page is ready. Skunky can come to life while
-      // the viewer chooses a chapter, without blocking that choice.
-      if(still){
-        still.classList.add('waiting')
-        coverReady=false
-        // A quick chapter tap skips the two unused cover backgrounds.
-        // The original animated cover still plays if the viewer stays.
-        window.setTimeout(async()=>{
-          if(!poster)return
-          try{
-            await need(-1,()=>{})
-            coverReady=true
-            if(poster)render()
-          }catch{/* Keep the still. The first room shot retries its art. */}
-        },440)
-      }else await need(-1,()=>{})
-    }
     if(!direct)render()
     document.body.classList.remove('loading')
     button('start').disabled=false

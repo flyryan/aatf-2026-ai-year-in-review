@@ -33,6 +33,7 @@ with sync_playwright() as pw:
       window.missing=[]
       CanvasRenderingContext2D.prototype.drawImage=function(im,...args){
         if(im instanceof HTMLImageElement&&(!im.complete||!im.naturalWidth))missing.push(im.src)
+        if(im instanceof HTMLImageElement&&im.src.includes('/overture/studio'))window.room=new URL(im.src).pathname
         return draw.call(this,im,...args)
       }
     }""")
@@ -109,6 +110,33 @@ with sync_playwright() as pw:
         wait("track.paused&&!track.seeking&&Math.abs(track.currentTime-383)<.05")
         print('PASS. A delayed stylesheet sized the paused train scene to the phone.')
 
+    # The animated cover and a paused opening should use just one room.
+    # On rotation, keep the previous painting until the other one arrives.
+    first,second='/overture/studio.webp','/overture/studio-phone.webp'
+    if args.phone:first,second=second,first
+    load()
+    wait(f"window.room==='{first}'&&!document.querySelector('#still.waiting')")
+    assert second not in requests and not p.evaluate('window.missing')
+    assert p.evaluate('track.paused && track.currentTime===0')
+    load(9)
+    wait(f"window.room==='{first}'")
+    assert second not in requests
+    rotated=[]
+    p.route('**'+second+'*',rotated.append,times=1)
+    size=p.viewport_size
+    p.set_viewport_size(dict(width=size['height'],height=size['width']))
+    expect(p.locator('#screen')).to_have_js_property('clientWidth',size['height'])
+    deadline=monotonic()+8
+    while not rotated and monotonic()<deadline:p.wait_for_timeout(40)
+    assert rotated and p.evaluate(f"window.room==='{first}'&&!missing.length")
+    rotated.pop().continue_()
+    wait(f"window.room==='{second}'")
+    p.set_viewport_size(size)
+    wait(f"window.room==='{first}'")
+    assert not p.evaluate('missing') and requests.count(first)==requests.count(second)==1
+    assert p.evaluate('track.paused && Math.abs(track.currentTime-9)<.05')
+    print('PASS. The cover loads one background and a paused rotation paints the other once.')
+
     # Hold back one plate after a real chapter click. The user can still
     # pause. Completing the download must respect that choice.
     load()
@@ -126,6 +154,8 @@ with sync_playwright() as pw:
     wait('!track.paused&&track.currentTime>374.1')
     p.keyboard.press('k')
     assert not p.evaluate('window.missing')
+    # June borrows Skunky's head, torso and tail, but not his opening set.
+    assert not set(requests).intersection([first,second,'/overture/desk.webp','/overture/stock.webp'])
 
     # The same image must be retried even on WebKit, which can remember
     # an interrupted download after reassigning the original image URL.

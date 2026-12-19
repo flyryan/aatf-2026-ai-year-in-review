@@ -231,3 +231,20 @@ test('A cold visit reserves the next large layer and can use WebP after a failed
   assert.deepEqual(urls,['./august/causeway.avif?v=av','./august/causeway.webp?v=orig',
     './august/cyclone.avif?v=cloud','./august/earth.webp?v=land'])
 })
+
+test('The opening accounts for the first audio range and the selected room size',async t=>{
+  const manifest=Object.fromEntries(Object.entries({desk:448000,head:94000,tail:63000,torso:79000,room:488000})
+    .map(([name,bytes])=>['overture/'+name+'.webp',['hash',bytes]]))
+  globalThis.window={}
+  globalThis.document={querySelector:key=>({content:key.includes('film-audio')?'./score.m4a':JSON.stringify(manifest)})}
+  globalThis.location={search:''}
+  globalThis.Image=globalThis.HTMLImageElement=class {}
+  t.after(()=>{for(const key of ['window','document','location','Image','HTMLImageElement'])delete globalThis[key]})
+  const {scene,loadCels,reserve}=await import('../src/overture/stream.ts?room')
+  const {desk,head,tail,torso,room}=await loadCels('overture',['desk','head','tail','torso','room'])
+  scene(0,[desk])
+  scene(6.78,[desk,head,tail,torso,room])
+  assert.deepEqual(reserve(0,120000).buffer,[room])
+  assert.deepEqual(reserve(0,200000).buffer,[head])
+  assert.deepEqual(reserve(0,1250000).buffer,[])
+})
