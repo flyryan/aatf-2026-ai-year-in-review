@@ -1,0 +1,12 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. A grand cloud ocean seen from above London from an open sky vista on the same sunset as in our first reference. Gold and turquoise cloud banks, broad, majestic and vast, shadows to the left. High above the tiny distant turns of river Thames below, soaring upward, gleaming air. The small radiant disk of the sun on the right shines up through the cloud sea, catching the edges on fire. Enormous radiant towering gold cumulus at the far right, billowing clouds under us. This background will pan vertically up into the high sky. No foreground objects at all, no structures in the sky, just the pure wonder of the clouds.",
+  "refs": [
+    "masters/september-river.png",
+    "masters/august-cloudport.png",
+    "masters/september-flight.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

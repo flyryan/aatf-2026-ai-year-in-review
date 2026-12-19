@@ -1,0 +1,13 @@
+{
+  "prompt": "Our hand-drawn cinematic adventure, the September installment. Make a film production color script consisting of FOUR equal 16:9 keyframes arranged in a clean TWO BY TWO grid, each full bleed, no borders or gutters and no words or lettering. Polished, intricately painted, luminous 2D feature animation, crisp ink contours, rich shades of ink navy, petrol and warm amber, hand painted soft caustics, bold scale, gorgeous material detail. It is a direct continuation of the attached storyboard. Strongly asymmetrical compositions with the subject on the right two thirds and uncluttered darkness on the left third where our credits will go. Each scene must have a clear focal point, be irresistible, with impossible perspectives, feeling of speed and substance. Top left. As we race beneath the elegant arch of Tower Bridge, a small folded red paper plane lifts up just above the river and a great hovering humpback whale, with islands and tiny towers on his back, leaps gracefully UP over the bridge into the orange clouds. Top right. Model-sharing as an endless railway mail exchange in the sky, an immense circular sorting machine with a softly luminous yellow disc, lines of vermilion paper planes carrying boxed packages fly in and away on golden flight paths. Bottom left. A tiny glowing brass marble has rolled out of our old windmill puzzle. A grand mathematics book, pages of calligraphic proof under an ornate brass reading lamp. A swarm of light from the pages of the book rises into gleaming mechanical lines of code. Bottom right. Our same smiling skunk Skunky with his red scarf wearing big studio headphones, looks over a vintage twin reel tape recorder in a recording booth in a luxurious Art Deco train with sunset over a city. Amber lamps. No text.",
+  "refs": [
+    "masters/september-flight.png",
+    "masters/september-reservoir.png",
+    "masters/may-compass.png",
+    "masters/august-vision.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. The recording booth in our luxurious Art Deco train, as in lower right of first reference. EMPTY SET, no characters. At right a broad single rectangular window at 64-96% across the whole frame, 13%-66% of height. We see a peaceful beautiful rich cloudscape and low evening sun through the clear glass. Walnut interior walls, decorative lines and brass lamp on the wall by the window. Left shadowed. In front of the window a wooden desk across entire image taking up bottom 30% of the picture. Bare flat uninterrupted dark mahogany top with soft oblique grain and warm sunset light spilling from the right. No gear or tape recorder, no console, no books or papers or objects on the tabletop and no chair. Close eye level view to be a stage for a character leaning over the desk, so avoid any other surfaces in the foreground.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/september-andante.png",
+    "masters/september-reservoir.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

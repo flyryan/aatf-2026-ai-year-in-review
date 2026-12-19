@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Dark regal archive room in a 1940s retro-futurist railway in Australia, angled late afternoon pale light. The entire right two thirds in the foreground filled by grid of tightly closed brass ring-handled charcoal blue metal filing cabinet drawers, square-on. One of the filing drawers is pulled straight out toward camera, at 65% of width from left and 63 percent down from top, with a stack of upright tabulated pale buff manila folders. The folders are blank with no writing at all. A red LED on the open drawer. The wall of drawers recedes to the left into darkness where the frosted glass window overlooks Sydney harbour bridge in distance. No person, no animal, no text, NO safe door, show a filing cabinet only.",
+  "refs": [
+    "masters/july-archive.png",
+    "masters/september-saloon.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

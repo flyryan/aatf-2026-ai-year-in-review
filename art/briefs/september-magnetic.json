@@ -1,0 +1,12 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. One single beautiful vintage twin reel-to-reel audio tape deck asset on a TRANSPARENT background. Centered clean head-on frontal view like a portable suitcase, standing upright, smooth rounded corners, casing dark teal enamel and rich polished wood, handle on its top. Warm golden brass accents. Two BIG equally sized CIRCULAR REEL MOUNTING PLATES with NO TAPE REELS, just two empty brushed brass uniform flat circular discs occupying most of the width on upper part of the panel. We will animate both turning tape spools later over these two discs. Two lit ivory backlit small VU gauges, two big brass knobs, tan transport keys and one warm red power light on lower edge. Big beautiful warm lifelike highlights and shadows. Camera exactly parallel to the face of machine, must be horizontal perfect symmetry and circles, no desk no ambient cast shadow, nothing cropped.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/april-printer.png",
+    "masters/august-chronograph.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1300
+}

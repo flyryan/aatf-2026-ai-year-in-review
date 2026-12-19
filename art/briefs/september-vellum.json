@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Luxurious top down closeup of a single BLANK large portrait ivory legal document on an art deco dark navy leather desk. The sheet fills most of the right two thirds of the frame, centered 62 percent across, entire document visible. Printed with thin gold guilloche filigree ornamental border. Totally horizontal alignment from directly overhead with no tilt. No embossing in middle. Blank cream writing area, subtle paper grain. A small brass inkwell and fountain pen NEXT TO it on the far right of the table, dramatic shadows. No lettering, text, seals, lines or markings on paper whatsoever. Nothing overlaps sheet. No people, no characters.",
+  "refs": [
+    "masters/september-folio.png",
+    "masters/september-saloon.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

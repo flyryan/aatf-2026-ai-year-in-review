@@ -1,0 +1,28 @@
+{
+  "start": 673,
+  "bpm": 144,
+  "beats": 4,
+  "bars": 120,
+  "shots": [
+    { "id": "atlas", "option": 19, "bar": 0 },
+    { "id": "worlds", "option": 8, "bar": 4 },
+    { "id": "hub", "option": 17, "bar": 8 },
+    { "id": "windmill", "option": 4, "bar": 12 },
+    { "id": "fermat", "option": 7, "bar": 18 },
+    { "id": "navier", "option": 1, "bar": 22 },
+    { "id": "audio", "option": 13, "bar": 58 },
+    { "id": "slowdown", "option": 9, "bar": 62 },
+    { "id": "research", "option": 3, "bar": 66 },
+    { "id": "pause", "option": 18, "bar": 70 },
+    { "id": "math", "option": 15, "bar": 74 },
+    { "id": "cost", "option": 11, "bar": 78 },
+    { "id": "pandoc", "option": 12, "bar": 82 },
+    { "id": "enzyme", "option": 14, "bar": 87 },
+    { "id": "council", "option": 26, "bar": 91 },
+    { "id": "medicare", "option": 5, "bar": 96 },
+    { "id": "astra", "option": 16, "bar": 101 },
+    { "id": "audits", "option": 10, "bar": 105 },
+    { "id": "sol", "option": 2, "bar": 109 },
+    { "id": "argon", "option": 6, "bar": 115 }
+  ]
+}

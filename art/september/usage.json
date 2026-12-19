@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.5454,
+  "totalUSD": 2.2376715,
   "masters": [
     {
       "name": "september-flight",
@@ -80,6 +80,246 @@
       "alpha": true,
       "sha256": "e7a88bb3090b53a41e66706a195679544387bec3fc675e67ff9d5c50fba9c98a",
       "costUSD": 0.066012
+    },
+    {
+      "name": "september-allegro",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d0d54fd3aaa1cfc3b9c57e77f3031ecc62b731e56087547f0b328d6db69f9eed",
+      "costUSD": 0.0831375
+    },
+    {
+      "name": "september-andante",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "3551bb225310e7a2022982102dd97cc50136647d65bf51c17dc66ac4cc138a60",
+      "costUSD": 0.0810435
+    },
+    {
+      "name": "september-vivace",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "976dbdcd38feca25e493507f198785006c33749d5511830971027cb725f67b27",
+      "costUSD": 0.0719265
+    },
+    {
+      "name": "september-river",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "e7bbb54b02f0c12ca8dc96574ab9e0dcae34af4f7cc2d50b3e273e3b875d0a90",
+      "costUSD": 0.076824
+    },
+    {
+      "name": "september-updraft",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "3bfff1391ac18291a547010456b99e318c42d5ed7c300d768f49f21329e39819",
+      "costUSD": 0.065748
+    },
+    {
+      "name": "september-folio",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "5a67562c5ff576076c1a15c20a6346daeec808acc73e7db6446fe84e3406c43c",
+      "costUSD": 0.069684
+    },
+    {
+      "name": "september-saloon",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d383732d3338665aa898bc39e07a2dc4fda9f0ccc88c01014baef7c0e68faa66",
+      "costUSD": 0.0807945
+    },
+    {
+      "name": "september-cab",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "905b7da1ab53458999fef045965f27f49b82d1962d35867d0bc6a6ae6be4fa0f",
+      "costUSD": 0.0674055
+    },
+    {
+      "name": "september-tower",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "46e548c0c95bb84b9030ec9f7afab450bd7f25ee18b0dfd05e46f7b54215402b",
+      "costUSD": 0.064749
+    },
+    {
+      "name": "september-cage",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f79c0888ecf3d564dad0e39407587b0e4730095cb2e5244a4941ca696f579412",
+      "costUSD": 0.068457
+    },
+    {
+      "name": "september-school",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "b1f53eba5c67ed5462ff8da714ea00b968511c94250e0ed483c99198a768cc61",
+      "costUSD": 0.068877
+    },
+    {
+      "name": "september-council",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "c5c7a5b577390ae0d64438a19e91e653b8ee45c4b3ac4fa56e30a6ac299ce31a",
+      "costUSD": 0.075732
+    },
+    {
+      "name": "september-drawers",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "431a8d8c26d49ecd3884fdab994c7cb109207781466b4d13e0032d49f181e6a8",
+      "costUSD": 0.064728
+    },
+    {
+      "name": "september-kitchen",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d8df729781c6c6b264afcc822867af49a954f3c337537e0b938141006855ba48",
+      "costUSD": 0.0657555
+    },
+    {
+      "name": "september-vellum",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "3532dc303ae4c3247923b55f7b676761f9aa29d59a42775ebd02abad47a392af",
+      "costUSD": 0.0723345
+    },
+    {
+      "name": "september-city",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d2abe51173ac1f75dde87eb7069355b8e3eb1f472e9dba22dfa244421a8e66d9",
+      "costUSD": 0.0726075
+    },
+    {
+      "name": "september-vires",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "805a5752d0314e0379bb40b438d6e193c95d9c91f9c4e18a3c071ff6c4fae215",
+      "costUSD": 0.0705225
+    },
+    {
+      "name": "september-whale",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "293c6b1cd0ae5246950d884c5123899ac7a985d3194cc02dbf5e1f1313a59d9c",
+      "costUSD": 0.0739065
+    },
+    {
+      "name": "september-sorting",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": true,
+      "sha256": "627d567c31fc97b7c2ab0ad94b0dbf7cc5f7c33711ec0e1f4aa9fa6b58a4f20d",
+      "costUSD": 0.0672795
+    },
+    {
+      "name": "september-magnetic",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": true,
+      "sha256": "77d8046b67bf3b03ec5bd0281fc4af5f8850656a59408e6e151ce6f773318013",
+      "costUSD": 0.0711405
+    },
+    {
+      "name": "september-monitor",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "d42c5af594309392942b919d0cdf2eae8e3d3fc95b72899ea44d9057975ff99a",
+      "costUSD": 0.0685365
+    },
+    {
+      "name": "september-blown",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "eca639f3727e2d4ea0f973cd8ca6a4663b5a09f2fe12f0440dc8747e372282f2",
+      "costUSD": 0.0588495
+    },
+    {
+      "name": "september-android",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1664,
+      "height": 2496,
+      "alpha": true,
+      "sha256": "3b7fe6c68b35d5f2f581dbb3ab2a80de9c74792dd5a1a6ecc2eeda98357384bb",
+      "costUSD": 0.070473
+    },
+    {
+      "name": "september-ward",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": true,
+      "sha256": "fc985e65d5170e108c033b89a3546cf1c4114807e0fa5e7162ed4b89b8530f0a",
+      "costUSD": 0.0617595
     }
   ]
 }

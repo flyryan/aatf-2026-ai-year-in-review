@@ -1,0 +1,12 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Reproduce the lower left of reference 1, on a big dark wooden worktable. Close shot, looking down. At right center, a lovely golden brown open antique thick mathematics book on the teak tabletop, its cream pages softly curved up near the binding. Pages both have dark brown fine vintage handwriting and half a dozen rows of delicate equations. A small ink diagram of a right triangle with a square on each of its sides, a small pencil. The book faces the viewer as a reader. A vintage brass reading lamp at left shining directly ON the book. Some warm dust against a dark navy background with a window in deep background. Book spread centered 66% across the frame, at 59% of the height, occupies 46% of the width. Table extends to bottom of frame. Quiet deep blue shadows at left third. No person, no glowing magic, no sparkles, no floating elements, no windmill and no ball.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/may-study.png",
+    "masters/september-reservoir.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

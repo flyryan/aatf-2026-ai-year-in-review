@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Full bleed frame, expand ONLY lower right scene of first grid of magnificent bright university campus on a soaring island with golden glowing windows floating above an ocean of moonlit clouds high above London, a few observatory domes below on bottom right beyond clouds. IMPORTANT: remove ALL paper, rays, trails, spirals or sparkle effects in sky. Leave near black deep indigo open sky and clouds in most of the picture with just the terracotta and gold floating island in upper right, center at 70 percent across, 36 percent down from top. No text, animals or people.",
+  "refs": [
+    "masters/september-andante.png",
+    "masters/september-updraft.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

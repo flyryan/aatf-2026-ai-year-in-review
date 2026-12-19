@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Paint a wide scene of a sunny family kitchen at sunrise, cozy vintage but optimistic retro-future style. View level just above standing eye height of a small child, looking straight at cream kitchen cabinets running across the back wall, open window high at center, morning sunbeams, golden tile backsplash and a few dishes, sink on right. Pale checker tiled floor with warm cast shadows fills the bottom 36 percent of the frame, clear and empty. Entire foreground MUST be empty with lots of space for animating characters later. No island, no table, no trash can. Keep the lower left third of the scene in shadow, right half bathed in glorious light. Empty background only, no people, no robot, no animals, no characters.",
+  "refs": [
+    "masters/september-saloon.png",
+    "masters/september-folio.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

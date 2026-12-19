@@ -1,0 +1,10 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. One delicate otherworldly blown-glass sculpture loosely suggesting a tiny shining fantastical enzyme from the TOP LEFT of ref 1, single sculpted ovoid jelly-like form on transparent background, central inner golden curl that emits warm refracted light through blue-green bent curling radial organic branches and tiny clear droplets tipped in amber, flowing asymmetrical and joyous with luminous highlights. Rich glass detail. One form only with no surroundings. No human, creature, equipment, extra objects or microbes. All tips inside the frame.",
+  "refs": [
+    "masters/september-vivace.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1456
+}

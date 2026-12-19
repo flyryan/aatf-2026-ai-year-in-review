@@ -1,0 +1,13 @@
+{
+  "prompt": "Our hand-drawn cinematic adventure, the September installment. Make a film production color script consisting of FOUR equal 16:9 keyframes arranged in a clean TWO BY TWO grid, each full bleed, no borders or gutters and no words or lettering. Polished, intricately painted, luminous 2D feature animation, crisp ink contours, rich shades of ink navy, petrol and warm amber, hand painted soft caustics, bold scale, gorgeous material detail. It is a direct continuation of the attached storyboard. Strongly asymmetrical compositions with the subject on the right two thirds and uncluttered darkness on the left third where our credits will go. Each scene must have a clear focal point, be irresistible, with impossible perspectives, feeling of speed and substance. Top left. A glistening school of tiny bioluminescent golden forms adrift beneath the microscope among two large intricate teal amber and magenta folded branching forms. Enzymes as lovely luminous glass sculptures, extreme makro. Top right. Moody view looking down on the UN Security Council room as seen from the high gallery. Empty horseshoe desk with many fine vintage chrome microphones and pale blue armchairs in a grand muralled room with warm tan art deco accents. One dark red folder lies on it in the foreground. Bottom left. A delighted version of Skunky in a light-filled modern futuristic kitchen watches a graceful white humanoid robot discard a single well-worn old-fashioned paper milk carton into a turquoise pedal bin. Skunk wears red bandana. Bottom right. At sunset, imagine a huge glittering and impossibly complex orrery for a scientific simulation, with stars and trails and levitating planets and rings, above a futuristic city of golden spires with parks and the lights coming on.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/september-reservoir.png",
+    "masters/august-orbit.png",
+    "masters/may-compass.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

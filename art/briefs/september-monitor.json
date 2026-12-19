@@ -1,0 +1,13 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Our SAME young mascot Skunky with the same canonical hand drawn eyes, plump white cheeks, black little nose, expressive swept white forelock, red bandana, clear silver circuits on his arms, near-black body with pale ivory belly. One single WAIST-UP character cel isolated, ALPHA TRANSPARENT BACKGROUND. His round rosy ears are just visible around big luxurious brass and teal closed-back music headphones with black padding seated on the ears. Audio monitoring, no microphone, no wire. He glances DOWN screen LEFT, delighted, happy, open smile with only the pink tongue visible, eyebrows raised a bit listening intently. Three quarter ANTERIOR view from the front, both eyes very visible, both shoulders, both upper arms hang down beside him. Upper body straight, head just cocked slightly to the left. Behind him to viewer right is a lovely fluffy striped tail. Paws are down below the bottom of the frame. Whole head inside frame. Light is warm peachy sunset from upper screen right rim, reflected brass warmth from the left. Absolutely nothing besides the character.",
+  "refs": [
+    "masters/september-witness.png",
+    "masters/september-portrait.png",
+    "masters/may-compass.png",
+    "masters/august-greeting.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1288
+}

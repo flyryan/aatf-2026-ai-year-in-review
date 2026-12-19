@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Create a clean, wide overscan painting of the sunny scene BEYOND the bridge in our first reference frame. Camera low over the sunlit river Thames at sunset. Retain the gorgeous London skyline, with the glass Shard and its reflections on the LEFT and distant ornate buildings on the right, an open vanishing point at x=56% y=58%. Amber sun at 61% from left, at about half height. Dramatic sweeping sunset clouds with broad sky above, turquoise and gold. Open water in foreground with only small ripples. The bridge is BEHIND the camera, the whole picture is JUST clear open sky and distant city on either shore of river. Absolutely no paper plane, no bridge, no foreground or overhead objects, no type or overlays.",
+  "refs": [
+    "masters/september-flight.png",
+    "masters/august-thames.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

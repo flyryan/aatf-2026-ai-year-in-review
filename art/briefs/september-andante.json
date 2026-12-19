@@ -1,0 +1,13 @@
+{
+  "prompt": "Our hand-drawn cinematic adventure, the September installment. Make a film production color script consisting of FOUR equal 16:9 keyframes arranged in a clean TWO BY TWO grid, each full bleed, no borders or gutters and no words or lettering. Polished, intricately painted, luminous 2D feature animation, crisp ink contours, rich shades of ink navy, petrol and warm amber, hand painted soft caustics, bold scale, gorgeous material detail. It is a direct continuation of the attached storyboard. Strongly asymmetrical compositions with the subject on the right two thirds and uncluttered darkness on the left third where our credits will go. Each scene must have a clear focal point, be irresistible, with impossible perspectives, feeling of speed and substance. A graceful progression from amber to stormy blue, to vivid glowing teal, warm whites and splashes of orange vermilion, in the same physical universe as the first storyboard. Top left. In the cockpit, CLOSE-UP of the brass speed lever of an Art Deco train pulled back, a big dial, speedometer lit from below with a single red needle moving into amber, a window with a view over the tops of storm clouds. Top right. Inside an extraordinary research laboratory, a monumental rising circular tower of hundreds of small workstations, cyan lamps, orbiting luminous streams over the workbenches, brilliant sunset sky above. Bottom left. An AI agent in quarantine as a single brilliant amber firefly escaping out between the bars of a broken faraday cage, an expansive night sky beyond a spy observatory. Bottom right. A river of innumerable brightly glowing completed mathematics proof manuscripts curling out of the observatory and up into a new thousands-windowed school of mathematics in the sky, joyous. ",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/september-flight.png",
+    "masters/september-reservoir.png",
+    "masters/july-strongroom.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

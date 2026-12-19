@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. A foreground cel with TRUE ALPHA transparency. Draw the Tower Bridge archway and piers in reference one, as viewed by our glider fast approaching the opening. Stone left and right towers at x 22% and 90%. Arch is at 39% height and the piers extend to the bottom at 93% height. Upper walkway ends above it. Lower steel and girder undersides visible in detail and a great sense of solid stone and rushing through the gap into the light. The mood and perspective should be very close to reference one. Only the stone and steel bridge itself. Cut out all sky, background, all river and everything through the arch and all paper airplanes to alpha. No scenery, splash or reflections. No dark shading over the left. Omit titles or any typography.",
+  "refs": [
+    "masters/september-flight.png",
+    "masters/august-thames.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2060
+}

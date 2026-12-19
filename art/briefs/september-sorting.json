@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. One complete floating architectural object on transparent background in true alpha. Reproduce JUST the spectacular aerial postal exchange of the TOP RIGHT panel of reference one. A massive ornate circular steampunk sorting facility like a central post office in the sky seen from below, a wide circular brass atrium, wrought iron balustrades, warmly lit arched windows, an enormous central circular gold light under the main ring, a little tapered turret hanging below, solid Art Nouveau details. Three or four delicate radial gangway arms fitting into the frame, with docking areas for the little model parcels. Strong three-quarter perspective from underneath, a little symmetrical, sunset light. One monumental solid station with a clean silhouette. NO sky, no clouds, no lines or light trails outside its frame, no crates, no paper planes, no hanging letters, no loops underneath, we animate those separately.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/september-river.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1630
+}

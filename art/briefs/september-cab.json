@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Inside a magnificent brass and dark navy art deco locomotive driving cab in the clouds at sunset, like the first quadrant of ref 1, in the same light as ref 2. Wide shot from driver's POV. Sun gilds edge of distant rolled clouds through panoramic locomotive windows. The bottom right two thirds of the frame is occupied by an EMPTY broad flat panel of navy blue-green enamel with rivets, facing viewer, absolutely no dial or lever on it, I will draw moving dials there. At far edges only, boiler, copper piping, tiny indicator lamps. Left third in shadows. No people.",
+  "refs": [
+    "masters/september-andante.png",
+    "masters/september-saloon.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

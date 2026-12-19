@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Beautiful dramatic hand-inked glass hospital tower isolated on transparent background, the top of a modern curving hospital building from the same city, front view from slightly below, with a big glowing turquoise hospital cross and brightly lit windows in a tall grid. Moonlit deep blue twilight glass reflections and gold window lights. Brass cornice, a few antennas, an empty helipad on top. NO medical detail visible, just a solitary architectural building, no sky, no surroundings. Entire top and both sides of building visible, extends off bottom of image. No symbols except the single medical cross. No words.",
+  "refs": [
+    "masters/september-river.png",
+    "masters/september-dome.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1520
+}

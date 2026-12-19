@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. A single adult human-sized friendly elegant biped household humanoid robot. Transparent background. FULL BODY head to both feet, standing in three-quarter RIGHT-facing profile looking gently DOWN toward the viewer's right edge. Clean white ceramic shell with beveled panels, black joint gaps, a small smoked blue faceplate with two expressive ice-blue oval lights. Backlit on right edge in golden sunshine. It has two complete legs standing naturally on the same floor plane with weight distributed, feet shoulder width apart. The far (left) arm is visible along back edge of silhouette, tucked naturally at rest. Special requirement for animation cel: NEAR arm completely REMOVED beneath the visible near circular shoulder joint. Show a flush circular steel attachment on that shoulder. I animate the near arm separately. Sleek futuristic realistic design. Just one subject. Empty hands. No cast shadows, no props.",
+  "refs": [
+    "masters/september-saloon.png",
+    "masters/september-magnetic.png"
+  ],
+  "ratio": "2:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 910
+}

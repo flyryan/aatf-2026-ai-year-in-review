@@ -1,0 +1,36 @@
+{
+  "feature": [
+    "emissary",
+    "stack",
+    "witness",
+    "dome",
+    "portrait",
+    "coat",
+    "paw"
+  ],
+  "sets": [
+    "river",
+    "updraft",
+    "folio",
+    "saloon",
+    "cab",
+    "tower",
+    "cage",
+    "school",
+    "council",
+    "drawers",
+    "kitchen",
+    "vellum",
+    "city"
+  ],
+  "cels": [
+    "vires",
+    "whale",
+    "sorting",
+    "magnetic",
+    "monitor",
+    "blown",
+    "android",
+    "ward"
+  ]
+}

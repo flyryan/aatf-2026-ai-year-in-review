@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. Paint ONLY the lower left of the first grid, full-bleed separate beautifully inked shot of a huge ornate brass birdcage curved at the very top near a tall arched window in a twilight railway carriage. Cage centers at 62 percent of width from left and 52 percent height. The iron bars of its foreground are slightly bent apart at front right, leaving a gap for a small firefly. No firefly, no particles, no sparkles. Cage completely empty, dark. Frame ominous, moonlight, dark stormy blue sky ahead. No people, no mascot.",
+  "refs": [
+    "masters/september-andante.png",
+    "masters/september-saloon.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2060
+}

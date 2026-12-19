@@ -1,0 +1,11 @@
+{
+  "prompt": "A single full-bleed 2D hand-inked feature animation shot, in the same exquisite style as the reference frames. Painterly cel detail, warm highlights, atmospheric depth, dark indigo shadows. This is a layer for animation. Keep it clean, no letters, no layout, no text, no border or UI. One object on a fully TRANSPARENT background for animation. A majestic, thrillingly enormous gentle humpback whale flying THROUGH THE SKY with a magnificent miniature island and a few ornate golden towers of a floating city built on its back, small waterfalls trailing from the island. Draw it swimming toward screen RIGHT, slightly upwards, at a readable three quarter side angle as in the upper left storyboard from reference 1. Foreground pectoral fin swooping down and back. Tail fork toward the lower left. Majestic warm dusk backlight coming from upper right catches the magnificent fluted cream belly and dark blue teal back. Stone miniature spires catching direct sun. Beautiful contour lines, restrained forms. Entire whale including tail and city in frame, narrow transparent margin. No scenery, clouds or planes, no bridge.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/september-flight.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1880
+}
