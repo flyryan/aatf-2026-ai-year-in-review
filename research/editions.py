@@ -26,7 +26,10 @@ def outline():
     for m in months:
         doc.extend(['---', '## '+m['name']])
         for s in m['scenes']:
-            doc.extend(['### '+s['title'],s['copy']+' '+refs(s['refs'])])
+            paragraphs=[s['copy'],*s.get('notes', [])]
+            links=(' · '.join(record_links(data[k],False) for k in s['refs'])
+                   if s.get('notes') else refs(s['refs']))
+            doc.extend(['### '+s['title'],*paragraphs[:-1],paragraphs[-1]+' '+links])
         doc.append('### More from '+m['name'])
         doc.append('\n'.join('- **'+stamp(data[k]['date'])+'** · '+data[k]['title']+'. '+
                              record_links(data[k],False,short=True) for k in m['also']))
@@ -38,7 +41,7 @@ def outline():
 
 def production():
     doc=['# '+book['title']+' · Production plan',
-         f'The timed script runs **{stamp_clock(duration)}**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through August](../AATF-2026-August.html).',
+         f'The timed script runs **{stamp_clock(duration)}**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).',
          book['sub'],'[Timed script for the entire sequence](2026-screen-script.md) · [Shot list for editing](2026-shot-list.csv)',
          '## How to pace the year',
          'Give the year’s biggest developments enough time to show what changed, who had access and what happened next. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.',

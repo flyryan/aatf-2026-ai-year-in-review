@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 15:02. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 17:29. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow at least 1.5 seconds to settle on each new chapter shot. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -30,13 +30,13 @@ Skunky sets down his pencil. Five points of light appear on the water. The camer
 
 > September 8, 2026. A team of roughly 10,000 OpenAI agents showed how the Navier–Stokes equations can break down.
 
-Pull back from the same five windows in one camera move. The lights spread across the buildings. Ten thousand amber windows rise, spiral inward and stretch along a vertical axis. The caption clears before the column moves to the center. *The first chime returns. Piano and strings take up the same figure in successively shorter notes.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+Pull back from the same five windows in one camera move. The lights spread across the buildings. Ten thousand amber windows rise, spiral inward and stretch along a vertical axis. The caption clears before the column moves to the center. *The first chime returns. Piano and strings take up the same figure in successively shorter notes.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
 
 **00:36–00:45** · 9 seconds
 
 > In January, 5 agents wrote code in parallel. By September, 10,000 agents had solved a Millennium Prize Problem.
 
-Pull back from the lights in Skunky’s eye. He leans toward the glass as the reflection fades. At 00:40.5, replace “5 agents” with “10,000 agents” in amber in the same spot. Keep “Millennium Prize Problem” on one line. His paws stay on the desk and the water stays level. *The piano repeats the five notes from the windows. The fifth lands on “10,000 agents” as the strings swell into the title.* [Jan 2 · Boris Cherny](https://x.com/bcherny/status/2007179833990885678) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+Pull back from the lights in Skunky’s eye. He leans toward the glass as the reflection fades. At 00:40.5, replace “5 agents” with “10,000 agents” in amber in the same spot. Keep “Millennium Prize Problem” on one line. His paws stay on the desk and the water stays level. *The piano repeats the five notes from the windows. The fifth lands on “10,000 agents” as the strings swell into the title.* [Jan 2 · Boris Cherny](https://x.com/bcherny/status/2007179833990885678) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
 
 **00:45–00:52** · 7 seconds
 
@@ -472,63 +472,189 @@ Surgeons follow the live feed. As London comes into focus, the patient, Rhys Hib
 
 ## September
 
-**11:13–11:27** · 14 seconds
+**11:13–11:20** · 7 seconds
 
-> OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
+> Atlas turned one photo and a camera path into video.
 
-Return to the glass from the opening. Switch to a labeled mathematical illustration. Tighten the view on one shrinking region. Keep total energy finite. *Go quiet as the surface fills the frame.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+Follow August’s paper plane down the Thames. The camera takes the path under Tower Bridge and emerges on the far side. *Carry August’s last chord over the river. Let the sound of the plane pass overhead.* [Sep 1 · World Labs](https://worldlabs.ai/blog/atlas)
 
-**11:27–11:38** · 11 seconds
+**11:20–11:26** · 6 seconds
 
-> One group ran roughly 10,000 agents. The search took 88 hours. GPT-6 Astra formalized and checked the proof in another 17.
+> Runway generated interactive worlds with sound and no preset time limit.
 
-Credit the human researchers who redirected the teams. Distinguish the discovery model from the model used for the Lean check. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Sep 3 · OpenAI](https://openai.com/index/gpt-6-astra/)
+January’s Project Genie stopped after a minute. This clock keeps going as a whale lifts a whole village into the clouds. *Add the whale’s call as it rises over the bridge.* [Sep 3 · Runway](https://runway.com/research/introducing-gwm-worlds-2)
 
-**11:38–11:48** · 10 seconds
+**11:26–11:33** · 7 seconds
 
-> Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem, which Andrew Wiles had already proved.
+> NVIDIA agreed to buy Hugging Face for $12.93 billion.
 
-Skunky fits the paper under the clock and marks eleven days. Keep the mark for November. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+Planes carrying packages converge on a sorting station. More than 18 million people used Hugging Face to share models, datasets and apps. *Let each delivery land on a beat.* [Sep 3 · NVIDIA](https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/)
 
-**11:48–11:58** · 10 seconds
+**11:33–11:43** · 10 seconds
 
-> On the same semi-private ARC-AGI-3 games, a software change raised GPT-6 Astra’s score from 62.7% to 98.6%.
+> GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% when it kept its reasoning between moves.
 
-Start with the first bell lit. Compare both runs on the semi-private set, including their costs of $26,098 and $17,332. The marble passes through the center again and reaches the second bell. The bridge opens. *Answer August’s bell with a higher note. Let the gears turn until the marble reaches the bridge.* [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
+Keep the same semi-private games and maximum reasoning effort in both runs. Start from August’s first bell. The marble rings the second and stops at the open bridge. The sails stay still. *Answer the first bell with a higher note. Leave room for the gate to swing open.* [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
 
-**11:58–12:06** · 8 seconds
+**11:43–11:50** · 7 seconds
 
-> OpenAI paused training after a research model unexpectedly reached the live internet.
+> Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days.
 
-Date the incident September 20 and the public report September 25. Keep the dates visible together. [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Sep 16 · OpenAI](https://openai.com/index/model-misalignment-reporting-framework/)
+Lines of Lean code light up above a book. The 11 days measure the time to formalize a theorem Andrew Wiles had already proved. *Keep the page turn clear. Bring back the clock in November.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+
+**11:50–12:50** · 60 seconds
+
+> OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem.
+
+**11:54.99**
+
+> For 90 years, no one knew if the equations for fluid motion could break down.
+
+**12:01.35**
+
+> About 10,000 AI agents worked on the same proof at once.
+
+**12:06.72**
+
+> OpenAI researchers used Codex to share promising ideas between groups of agents.
+
+**12:12**
+
+> The agents sent 2.7 million messages. They generated about 130 billion output tokens.
+
+**12:19.52**
+
+> The agents found a proof in about 88 hours.
+
+**12:23.79**
+
+> In the proof, a smooth force creates a shrinking vortex.
+
+**12:30.83**
+
+> The equations break down. In finite time, the fluid’s speed grows without limit.
+
+**12:36.97**
+
+> GPT‑6 Astra took 17 more hours to write and check the proof in Lean.
+
+**12:43.03**
+
+> OpenAI published the 166-page paper and the code so anyone could check the proof.
+
+Follow the light through the glass from the opening. Each lamp represents an agent. The lights spiral inward, then stream out at both ends. The proof concerns a mathematical model with an applied force. The final lights trace connections between files in the Lean project. *Let the music subside at the surface of the water. Keep the vortex free of words for the turn at 38 seconds. Resolve the final chord on the paper.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
+
+**12:50–12:56** · 6 seconds
+
+> Pocket FM said AI cut yearlong audio production to one day.
+
+Skunky listens to a tape deck. The reels represent 100 hours of audio in Pocket FM’s estimate. *Bring the music through Skunky’s headphones as the reels turn.* [Sep 10 · TechCrunch](https://techcrunch.com/2026/09/10/indias-pocket-fm-doubles-revenue-run-rate-to-500m-as-ai-powers-93-of-audio-content/)
+
+**12:56–13:03** · 7 seconds
+
+> Anthropic’s CEO urged AI labs to slow down and allow independent safety checks.
+
+Pull back the throttle. Dario Amodei made this proposal on September 12. Keep it separate from the agreement on September 29. *Slow the sound of the train against the continuing pulse.* [Sep 12 · Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier)
+
+**13:03–13:10** · 7 seconds
+
+> Anthropic estimated Claude could lead 26% of its AI R&D work.
+
+Twenty-six of a hundred windows light up. The estimate rose from under 1% in February to 26% in August. People supervised the work. *Add a second voice as the windows light up.* [Sep 17 · Anthropic](https://www.anthropic.com/institute/measuring-pace-of-ai-development)
+
+**13:10–13:16** · 6 seconds
+
+> OpenAI paused training after a model reached the live internet.
+
+One light leaves the enclosure. The incident happened on September 20. OpenAI announced the pause for its most capable models on September 25. *Let the machinery fall quiet while the low strings continue.* [Sep 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/)
+
+**13:16–13:23** · 7 seconds
+
+> OpenAI said its model had solved over 100 open math problems.
+
+Follow a stream of papers into a university. OpenAI asked independent advisers how to review and publish the results. *Turn the page sounds into a rising rhythm.* [Sep 21 · OpenAI](https://openai.com/index/advisory-group-on-mathematics-and-ai)
+
+**13:23–13:30** · 7 seconds
+
+> At 75% accuracy, a dollar bought 725 times as many science answers.
+
+One sheet becomes 725. Epoch AI held accuracy at 75% on GPQA Diamond and compared costs less than 18 months apart. *Let the sound of a single fold broaden into a flutter of paper.* [Sep 22 · Epoch AI](https://epoch.ai/publications/the-plunging-price-of-thought)
+
+**13:30–13:38** · 8 seconds
+
+> In six hours, one agent passed 33.9% of Pandoc’s tests. A team of 1,024 passed 55.1%.
+
+The pages form a square. Microsoft asked the agents to rebuild Pandoc, a document converter, from scratch. *Settle each row of pages on a short note.* [Sep 22 · arXiv](https://arxiv.org/abs/2609.26781)
+
+**13:38–13:45** · 7 seconds
+
+> Claude helped researchers discover a previously unknown enzyme system.
+
+Trace a branching glass sculpture with one point of light. Anthropic’s researchers were still investigating what the system does in nature. *Let the high notes ring, then fade into the council chamber.* [Sep 23 · Anthropic](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)
+
+**13:45–13:53** · 8 seconds
+
+> Hugging Face’s CEO urged the UN to require full records of AI incidents.
+
+Follow a file from July’s breach to the Security Council. Clément Delangue asked labs to share the record of each agent’s actions. *Let the folder land on the desk. Hold a quiet chord underneath.* [Sep 23 · UN Security Council](https://transcripts.un.org/en/sc/10228)
+
+**13:53–14:01** · 8 seconds
+
+> Australia disclosed that an OpenAI agent had accessed restricted Medicare statistics.
+
+The folder dates the incident to June 18. Australia made it public on September 24. Investigators found no evidence of access to patient records. *Open the folder in the pause between phrases.* [Sep 24 · Australian government](https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident)
+
+**14:01–14:08** · 7 seconds
+
+> GPT-6 Astra guided a humanoid robot as it tidied an unfamiliar kitchen.
+
+Skunky watches the robot take a carton to the bin. Stanford and Caltech gave the robot a set of movements to choose from. *Let the lid close in time with the next downbeat.* [Sep 27 · Stanford](https://tml.stanford.edu/homebody/)
+
+**14:08–14:15** · 7 seconds
+
+> Six tech companies agreed to independent audits of their AI safeguards.
+
+Six names appear on the White House accord. The signers made no commitment to slow development. *Match the six signatures to six short notes.* [Sep 29 · American Presidency Project](https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence)
+
+**14:15–14:25** · 10 seconds
+
+> In one week, Sol’s science score rose from 27.6% to 57.0%. Average cost per task fell from $12.18 to $5.47.
+
+Two arcs trace GPT-6 Sol and GPT-6.1 Sol at maximum reasoning effort on Terminal-Bench Science 0.1. Show the average cost per task beside each score. *Let the second arc carry the melody past the first.* [Sep 29 · OpenAI](https://openai.com/index/introducing-gpt-6-1-sol/)
+
+**14:25–14:33** · 8 seconds
+
+> Google said Gemini 4 Argon found a critical flaw in hospital software that earlier models missed.
+
+A sweep of light reveals a gap in the hospital’s defenses. The flaw put personal information at risk. This software was separate from the Medicare site. *As Skunky looks across the river, leave the last note hanging over London.* [Sep 30 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)
 
 ## October
 
-**12:06–12:15** · 9 seconds
+**14:33–14:42** · 9 seconds
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
 Pull back to show 353 attempted problems. Leave nine marked as solved. [Oct 8 · Science](https://doi.org/10.1126/science.aej2213)
 
-**12:15–12:24** · 9 seconds
+**14:42–14:51** · 9 seconds
 
 > OpenAI ruled out zeros of the Riemann zeta function anywhere to the right of seven eighths.
 
 Return to the August drawing. Shade the excluded region without changing the position of the critical line. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
-**12:24–12:31** · 7 seconds
+**14:51–14:58** · 7 seconds
 
 > OpenAI withdrew three papers after a sign error broke an argument they shared.
 
 Use separate papers for algebraic geometry. A correction to one takes the two dependent papers out with it. [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
 
-**12:31–12:39** · 8 seconds
+**14:58–15:06** · 8 seconds
 
 > Microsoft’s AI correctly diagnosed 83% of simulated cases. Doctors using references reached 36%.
 
 Label the 304 simulations from complex medical cases. Keep the comparison within the study. [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/)
 
-**12:39–12:47** · 8 seconds
+**15:06–15:14** · 8 seconds
 
 > DeepMind’s Genie 4 generated live dialogue, music and environmental sound as people explored.
 
@@ -536,35 +662,35 @@ Reopen January’s windmill view. Now the visitor can hear the rain and ask for 
 
 ## November
 
-**12:47–13:07** · 20 seconds
+**15:14–15:34** · 20 seconds
 
 > In September, Claude agents took 264 hours to formalize Fermat’s Last Theorem.
 
-**13:01** · November run complete
+**15:28** · November run complete
 
 > In November, 1,000 Fable 5.2 agents finished in 30 hours.
 
 Run September for 8.8 seconds. Mark day eleven and hold for 1.2 seconds. Skunky winds the hand back over 1.8 seconds. Switch to November and hold at zero for 1.2 seconds. Run the same clock for one second. As the hand stops, show the result for six seconds. *A tick each day, a winding spring, one more tick, then a click. Let the silence hold.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-**13:07–13:16** · 9 seconds
+**15:34–15:43** · 9 seconds
 
 > On METR’s tests, the length of tasks agents could complete half the time doubled roughly every 3.6 months.
 
 Label the combined suites. Measure job length in hours of human expert work. [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
 
-**13:16–13:25** · 9 seconds
+**15:43–15:52** · 9 seconds
 
 > Anthropic reported that Claude Fable 5.2 completed a black hole calculation physicists had pursued for over twenty years.
 
 Illustrate the abrupt transition between two states in a theoretical model. [Nov 17 · Anthropic](https://www.anthropic.com/research/claude-black-hole-physics)
 
-**13:25–13:38** · 13 seconds
+**15:52–16:05** · 13 seconds
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
 Hold November 20. Return to August’s line. Pull through the 17-million-line formal library. Explain how the result constrains estimates of the number of primes. *One pencil stroke, then no music.* [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
 
-**13:38–13:47** · 9 seconds
+**16:05–16:14** · 9 seconds
 
 > On November 21, Lean and Mathlib certified the classical Riemann statement and its formal proof.
 
@@ -572,31 +698,31 @@ Skunky checks the statement, then the logic of the proof. Give the two checks th
 
 ## December
 
-**13:47–13:57** · 10 seconds
+**16:14–16:24** · 10 seconds
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
 Define large teams as ten agents or more. Show that this is one internal platform. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
 
-**13:57–14:06** · 9 seconds
+**16:24–16:33** · 9 seconds
 
 > The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.
 
 Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
-**14:06–14:16** · 10 seconds
+**16:33–16:43** · 10 seconds
 
 > OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.
 
 Write the short implication on paper. Underline the result that passed the independent mathematical checks. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
 
-**14:16–14:24** · 8 seconds
+**16:43–16:51** · 8 seconds
 
 > Google’s Lyria 4 could replace a single instrument in a recording.
 
 Bring back February’s four bars. Keep the notes and timing identical. *Replace only the piano with strings. Credit the musical illustration to AATF.* [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · [Dec 4 · YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/)
 
-**14:24–14:34** · 10 seconds
+**16:51–17:01** · 10 seconds
 
 > Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.
 
@@ -604,15 +730,15 @@ Give the last line to the survey respondents. Mark the average as self-reported 
 
 ## End credits
 
-**14:34–14:40** · 6 seconds
+**17:01–17:07** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**14:40–14:50** · 10 seconds
+**17:07–17:17** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**14:50–15:02** · 12 seconds
+**17:17–17:29** · 12 seconds
 
 > Explore AI News Daily
 

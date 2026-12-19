@@ -60,6 +60,9 @@ names = {
     'oag.ca.gov':'California Attorney General','newsroom.ibm.com':'IBM','ai-act-service-desk.ec.europa.eu':'European Commission',
     'pmhayden.github.io':'Patrick Hayden','pub.sakana.ai':'Sakana AI',
     'ollama.com':'Ollama','ai-2027.com':'AI 2027','xenaproject.wordpress.com':'Xena',
+    'worldlabs.ai':'World Labs','runway.com':'Runway','techcrunch.com':'TechCrunch',
+    'mathandai.org':'Mathematicians’ declaration','transcripts.un.org':'UN Security Council',
+    'pmc.gov.au':'Australian government','presidency.ucsb.edu':'American Presidency Project',
 }
 names_by_id = {'tabs':'Boris Cherny','m2':'Anthropic','m46':'Runway','s51':'OpenAI','eth':'OpenAI',
                'abc':'MIT verification','s66':'MIT verification','s67':'MIT verification','short':'MIT verification',

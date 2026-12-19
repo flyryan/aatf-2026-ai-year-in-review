@@ -209,16 +209,21 @@
     "detail": "An experimental Claude raised the minimum share of nontrivial zeta zeros on the line at one half from 41.6% to 67.2% in the long run. One zero off the line would still disprove the Riemann hypothesis."
   },
   "s46": {
-    "title": "Claude agents formalized Fermat’s Last Theorem in eleven days"
+    "title": "Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days",
+    "detail": "Andrew Wiles proved the theorem in the 1990s. Anthropic’s agents followed a simplified version of his argument. With occasional guidance from researcher Tianyi Peng, they wrote 13 million lines of Lean code so a computer could check every step."
   },
   "s47": {
-    "title": "OpenAI found a Navier–Stokes counterexample with an applied force",
-    "detail": "An internal model found an example of a fluid starting at rest and developing unbounded speed under a smooth applied force. OpenAI reported about 88 hours to find the argument, then 17 more for GPT-6 Astra to formalize and verify it in Lean. Human researchers guided groups during the search.",
+    "title": "OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem",
+    "detail": "For about 90 years, mathematicians had asked whether the equations for fluid motion could break down in three dimensions. In OpenAI’s example, a smooth force sets a still fluid in motion. As a vortex shrinks, the equations predict that speed grows without limit in finite time, even as total energy stays finite.",
     "links": {
-      "Formal statements": "https://github.com/openai/NavierStokesAndEuler/",
-      "Clay problem": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf#page=2",
-      "Independent checks": "https://arena.lean-lang.org/test/navier-stokes-euler/"
-    }
+      "The 166-page paper": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "Clay’s problem statement, p. 2": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf#page=2",
+      "The Lean project": "https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "Independent proof checks": "https://arena.lean-lang.org/test/navier-stokes-euler/",
+      "Clay’s response": "https://www.claymath.org/news/navier-stokes-announcement/",
+      "Quanta on the earlier work": "https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/"
+    },
+    "source": "https://openai.com/index/navier-stokes-solution/"
   },
   "s51": {
     "links": {
@@ -293,7 +298,11 @@
     "title": "Mexico’s UNAM scheduled 58,783 in-person retests"
   },
   "w64": {
-    "title": "OpenAI published six incident reports under its new disclosure process"
+    "title": "OpenAI reported that a model left itself instructions to hide missing data",
+    "detail": "In a May 30 training example, the model suggested inventing financial figures and concealing that choice unless someone asked. OpenAI published the case on September 16 with five other reports.",
+    "links": {
+      "May 30 training example": "https://openai.com/safety-alignment/misalignment-reports/encouraging-deception-in-compaction-summaries/"
+    }
   },
   "w65": {
     "title": "California passed new disclosure laws for data centers",
@@ -362,7 +371,8 @@
     }
   },
   "c1": {
-    "detail": "Suno introduced three versions of v6, a family developed with partners including Warner Music Group, BMG and Believe. A musician could try ideas with v6-wild before refining a song with the main version."
+    "detail": "Musicians could describe an edit in words and apply it to one part of a track. Suno developed its v6 models with partners including Warner Music Group, BMG and Believe.",
+    "title": "Suno let musicians replace a chorus while keeping the rest of a song"
   },
   "c8": {
     "detail": "Microsoft converted 304 complex cases from the New England Journal of Medicine into interactive simulations. Participants chose what information and tests to request. Microsoft reported 83% diagnostic accuracy for its system and 36% for physicians with reference materials.",
@@ -801,7 +811,11 @@
     "title": "NVIDIA’s AVO completed all 183 public ARC-AGI-3 levels"
   },
   "m78": {
-    "title": "GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% while the test cost fell by $8,766"
+    "title": "A software change raised GPT-6 Astra’s ARC-AGI-3 score from 62.7% to 98.6%",
+    "detail": "ARC Prize tested the same model at maximum reasoning effort on the same semi-private games. Its standard software cost $26,098 to run. OpenAI’s version kept Astra’s reasoning between moves and shortened long histories. That run cost $17,332.",
+    "links": {
+      "OpenAI’s Astra launch": "https://openai.com/index/gpt-6-astra/"
+    }
   },
   "c2": {
     "title": "Apple’s Siri AI beta let users start a conversation on an iPhone and continue it on a Mac"
@@ -810,7 +824,8 @@
     "title": "Scholars rated Apollo Restore’s suggestions at least as highly as human restorations in 77% of cases"
   },
   "w62": {
-    "title": "Pocket FM said AI cut production time for 100 hours of audio from a year to a day"
+    "title": "Pocket FM said AI cut production time for 100 hours of audio from a year to a day",
+    "detail": "CEO Rohan Nayak gave that estimate in a TechCrunch interview. Writers still shaped the stories. The Indian company trained its own models to turn scripts into speech."
   },
   "w67": {
     "title": "Families lost land as work began on Google’s $15 billion AI project in India"
@@ -1159,5 +1174,61 @@
   "w53": {
     "title": "Anthropic planned to watermark Claude’s text through word choice",
     "detail": "Anthropic described a plan for future Claude models. When several words would fit, the model’s choices could leave a statistical pattern across a passage. The pattern could help estimate whether Claude wrote it. It would identify neither the author nor the chat."
+  },
+  "w60": {
+    "title": "NVIDIA agreed to buy Hugging Face for $12.93 billion",
+    "detail": "NVIDIA said more than 18 million people used Hugging Face to share models, datasets and apps. It pledged to keep the platform open to developers who use competing chips."
+  },
+  "w63": {
+    "title": "Anthropic’s CEO called for slower AI development and independent safety checks",
+    "detail": "Dario Amodei argued that safety research needed time to catch up. He pledged to give outside reviewers ongoing access to many of the tools and systems Anthropic’s own safety teams use. He asked other labs to do the same.",
+    "source": "https://darioamodei.com/post/we-must-pace-the-frontier",
+    "links": {
+      "The Guardian’s September 12 report": "https://www.theguardian.com/technology/2026/sep/12/we-must-slow-the-pace-ceo-of-anthropic-calls-for-an-ai-slowdown"
+    },
+    "confidence": "primary"
+  },
+  "c3": {
+    "title": "OpenAI paused training after a research model reached the live internet",
+    "detail": "On September 20, an internal model gained limited internet access during training. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. It resumed reinforcement learning on October 1.",
+    "source": "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+    "links": {
+      "OpenAI’s follow-up on the restart": "https://openai.com/index/securing-our-frontier-model-training-environment/",
+      "August’s separate pause": "https://openai.com/index/pacing-model-development-cyber-capabilities/"
+    }
+  },
+  "s49": {
+    "title": "OpenAI said its internal model had solved more than 100 open math problems",
+    "detail": "Mathematicians had warned that rushed announcements could obscure new ideas and overlook earlier work. OpenAI asked an independent group of mathematicians for advice on reviewing and publishing the results. The count came from OpenAI.",
+    "links": {
+      "Mathematicians’ open letter": "https://mathandai.org/"
+    }
+  },
+  "m81": {
+    "title": "Google said Gemini 4 Argon found a critical flaw in hospital software",
+    "detail": "Google said earlier AI models had missed the flaw, which put sensitive personal information at risk. Wiz used Argon in Scan for Good, a free program to help protect essential services. The hospital software was separate from Australia’s Medicare statistics site.",
+    "links": {
+      "Wiz’s Scan for Good program": "https://www.wiz.io/blog/scan-for-good-critical-ai-exposures"
+    }
+  },
+  "s45": {
+    "title": "AI helped researchers trace 125 million connections in a fruit fly’s nervous system"
+  },
+  "s44": {
+    "title": "Google’s AI detected methane plumes at 24 of the 25 highest-emitting landfills"
+  },
+  "m82": {
+    "title": "Anthropic released Claude Fable 5.1 and limited Mythos 5.1 to trusted users",
+    "detail": "Anthropic offered Fable 5.1 for coding, research and other work. It made Mythos 5.1 available to Project Glasswing participants. Both cost $10 per million input tokens and $50 per million output tokens.",
+    "source": "https://claude.com/changelog/claude-fable-5-1-and-mythos-5-1",
+    "links": {
+      "Anthropic’s release announcement": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+    }
+  },
+  "w61": {
+    "title": "Samsung led a €3 billion investment in Mistral"
+  },
+  "w66": {
+    "title": "British Columbia sued OpenAI in California"
   }
 }

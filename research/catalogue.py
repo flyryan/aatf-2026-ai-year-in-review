@@ -105,7 +105,8 @@ def compile_outline():
     for month in range(1,13):
         m = read('outline/%02d.json'%month)
         assert month == m['month']
-        scenes = [dict(title=m['title'],copy=m['copy'],refs=m['refs'],film=m.get('film'))] + m['beats']
+        scenes = [dict(title=m['title'],copy=m['copy'],refs=m['refs'],film=m.get('film'),
+                       notes=m.get('notes', []))] + m['beats']
         sequence = sorted((s for s in scenes if s.get('film')),key=lambda b:b['film']['order'])
         assert len(sequence) >= 4
         # A film's first action may precede the lead story of the reading edition.
@@ -124,14 +125,11 @@ def compile_outline():
             point['end'] = cursor
         assert cursor-first_second==m['seconds'], month
         m['sequence'] = sequence
-        for slot, b in enumerate(scenes):
+        for b in scenes:
             assert b['refs'] and len(set(b['refs'])) == len(b['refs'])
             for ref in b['refs']:
                 assert data[ref]['month']==month, (month,ref)
-                if ref in assigned:
-                    # One result has both a fluid illustration and a separate process scene.
-                    assert (ref, month, slot) == ('s47',9,1)
-                    continue
+                assert ref not in assigned, (month, ref)
                 assigned[ref] = STAGES[0]
         for ref in m['also']:
             assert ref not in assigned and data[ref]['month']==month, (month, ref)
@@ -144,7 +142,7 @@ def compile_outline():
         m['selected'] = m['inCopy'] + len(m['also'])
         m['stories'] = sum(row['month'] == month for row in records)
         m['prior'] = BASELINE[month-1]
-        m['words'] = sum(len(b['title'].split())+len(b['copy'].split()) for b in scenes)
+        m['words'] = sum(len(p.split()) for b in scenes for p in (b['title'], b['copy'], *b.get('notes', [])))
         months.append(m)
     for r in records:
         r['place'] = assigned.get(r['id'], STAGES[2])

@@ -1,52 +1,164 @@
 {
   "month": 9,
-  "title": "OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force",
-  "copy": "On September 8, OpenAI published an example in three dimensions. A smooth force sets a perfectly still fluid in motion. In a shrinking region the equations predict that speed grows without bound in finite time, even as total energy stays finite. The Clay problem expressly allowed an applied force. The example shows where the equations break down. Real water never reaches infinite speed.",
+  "title": "World Labs’ Atlas generated new camera angles from a single photo",
+  "copy": "A filmmaker could draw a camera path around an object. Atlas generated the view along that path, including a plausible guess at what lay behind the object. AATF animated the flight over London to illustrate the effect.",
   "refs": [
-    "s47"
+    "atlas"
   ],
+  "film": {
+    "order": 1,
+    "option": 19,
+    "seconds": 7,
+    "line": "Atlas turned one photo and a camera path into video.",
+    "move": "Follow August’s paper plane down the Thames. The camera takes the path under Tower Bridge and emerges on the far side.",
+    "sound": "Carry August’s last chord over the river. Let the sound of the plane pass overhead."
+  },
   "beats": [
     {
-      "title": "The Navier–Stokes search took 88 hours and formal verification took another 17",
-      "copy": "OpenAI researchers launched the search on September 1. They redirected groups and shared promising ideas. The group that found the argument ran roughly 10,000 agents at once. An internal model found it after about 88 hours. GPT-6 Astra took another 17 to express it in Lean and check the proof. Independent teams later verified the result.",
+      "title": "Runway showed an interactive world with sound and no preset time limit",
+      "copy": "In January, Google’s Project Genie gave people 60 seconds to explore a world. In Runway’s GWM Worlds 2 research preview, each move changed what the player saw and heard. The model generated video at 24 frames per second.",
       "refs": [
-        "s47",
-        "astra"
+        "worlds2"
       ],
       "film": {
         "order": 2,
-        "seconds": 11,
-        "line": "One group ran roughly 10,000 agents. The search took 88 hours. GPT-6 Astra formalized and checked the proof in another 17.",
-        "move": "Credit the human researchers who redirected the teams. Distinguish the discovery model from the model used for the Lean check.",
-        "sound": ""
+        "option": 8,
+        "seconds": 6,
+        "line": "Runway generated interactive worlds with sound and no preset time limit.",
+        "move": "January’s Project Genie stopped after a minute. This clock keeps going as a whale lifts a whole village into the clouds.",
+        "sound": "Add the whale’s call as it rises over the bridge."
       }
     },
     {
-      "title": "Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in eleven days",
-      "copy": "Andrew Wiles proved the theorem in the 1990s. Anthropic’s project gave a computer a way to check each step of a complete proof. With human guidance, a team of Claude agents wrote 13 million lines of Lean.",
+      "title": "NVIDIA agreed to buy Hugging Face for $12.93 billion",
+      "copy": "NVIDIA said more than 18 million people used Hugging Face to share models, datasets and apps. It pledged to keep the platform open to developers who use competing chips.",
+      "refs": [
+        "w60"
+      ],
+      "film": {
+        "order": 3,
+        "option": 17,
+        "seconds": 7,
+        "line": "NVIDIA agreed to buy Hugging Face for $12.93 billion.",
+        "move": "Planes carrying packages converge on a sorting station. More than 18 million people used Hugging Face to share models, datasets and apps.",
+        "sound": "Let each delivery land on a beat."
+      }
+    },
+    {
+      "title": "A software change raised GPT-6 Astra’s ARC-AGI-3 score from 62.7% to 98.6%",
+      "copy": "ARC Prize tested the same model at maximum reasoning effort on the same semi-private games. Its standard software cost $26,098 to run. OpenAI’s version kept Astra’s reasoning between moves and shortened long histories. That run cost $17,332.",
+      "refs": [
+        "m78"
+      ],
+      "notes": [
+        "The 99.9% in ARC Prize’s summary came from the “high” setting. August’s 183 levels were public. AATF designed the windmill game for the film."
+      ],
+      "film": {
+        "order": 4,
+        "option": 4,
+        "seconds": 10,
+        "line": "GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% when it kept its reasoning between moves.",
+        "move": "Keep the same semi-private games and maximum reasoning effort in both runs. Start from August’s first bell. The marble rings the second and stops at the open bridge. The sails stay still.",
+        "sound": "Answer the first bell with a higher note. Leave room for the gate to swing open."
+      }
+    },
+    {
+      "title": "Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days",
+      "copy": "Andrew Wiles proved the theorem in the 1990s. Anthropic’s agents followed a simplified version of his argument. With occasional guidance from researcher Tianyi Peng, they wrote 13 million lines of Lean code so a computer could check every step.",
       "refs": [
         "s46"
       ],
       "film": {
-        "order": 3,
-        "seconds": 10,
-        "line": "Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem, which Andrew Wiles had already proved.",
-        "move": "Skunky fits the paper under the clock and marks eleven days. Keep the mark for November.",
-        "sound": ""
+        "order": 5,
+        "option": 7,
+        "seconds": 7,
+        "line": "Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days.",
+        "move": "Lines of Lean code light up above a book. The 11 days measure the time to formalize a theorem Andrew Wiles had already proved.",
+        "sound": "Keep the page turn clear. Bring back the clock in November."
       }
     },
     {
-      "title": "GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% for $8,766 less",
-      "copy": "ARC Prize ran both tests at maximum reasoning effort on the same semi-private games. The standard software cost $26,098 to run. OpenAI’s version, which retained reasoning between moves, cost $17,332. The July test used different games.",
+      "title": "OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem",
+      "copy": "For about 90 years, mathematicians had asked whether the equations for fluid motion could break down in three dimensions. In OpenAI’s example, a smooth force sets a still fluid in motion. As a vortex shrinks, the equations predict that speed grows without limit in finite time, even as total energy stays finite.",
       "refs": [
-        "m78"
+        "s47"
+      ],
+      "notes": [
+        "The Clay Mathematics Institute allowed a smooth external force in two versions of the problem. The proof covers both. It shows where the mathematical model fails. Real water never reaches infinite speed.",
+        "OpenAI began the search on September 1. Researchers redirected agents and used Codex to share ideas between groups. The group that found the proof ran about 10,000 agents at once on an internal model. Their argument built on work by Diego Córdoba and Luis Martínez-Zoroa.",
+        "OpenAI counted 2.7 million messages and about 130 billion output tokens for Navier–Stokes alone. It gave no figure for cost or GPU hours. Each lamp in the library stands for one agent.",
+        "The agents found the proof on September 5, about 88 hours after launch. GPT-6 Astra took another 17 hours to write and check the proof in Lean, finishing on September 6. On September 8, OpenAI published the 166-page paper and the code. It said it would forgo a prize claim.",
+        "Independent programs also checked the formal proof. The closing diagram follows 1,986 direct connections between 753 files in the Lean project. We left out external libraries."
       ],
       "film": {
-        "order": 4,
-        "seconds": 10,
-        "line": "On the same semi-private ARC-AGI-3 games, a software change raised GPT-6 Astra’s score from 62.7% to 98.6%.",
-        "move": "Start with the first bell lit. Compare both runs on the semi-private set, including their costs of $26,098 and $17,332. The marble passes through the center again and reaches the second bell. The bridge opens.",
-        "sound": "Answer August’s bell with a higher note. Let the gears turn until the marble reaches the bridge."
+        "order": 6,
+        "option": 1,
+        "seconds": 60,
+        "line": "OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem.\nFor 90 years, no one knew if the equations for fluid motion could break down.\nAbout 10,000 AI agents worked on the same proof at once.\nOpenAI researchers used Codex to share promising ideas between groups of agents.\nThe agents sent 2.7 million messages. They generated about 130 billion output tokens.\nThe agents found a proof in about 88 hours.\nIn the proof, a smooth force creates a shrinking vortex.\nThe equations break down. In finite time, the fluid’s speed grows without limit.\nGPT‑6 Astra took 17 more hours to write and check the proof in Lean.\nOpenAI published the 166-page paper and the code so anyone could check the proof.",
+        "move": "Follow the light through the glass from the opening. Each lamp represents an agent. The lights spiral inward, then stream out at both ends. The proof concerns a mathematical model with an applied force. The final lights trace connections between files in the Lean project.",
+        "sound": "Let the music subside at the surface of the water. Keep the vortex free of words for the turn at 38 seconds. Resolve the final chord on the paper.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 4.99
+          },
+          {
+            "at": 11.35
+          },
+          {
+            "at": 16.72
+          },
+          {
+            "at": 22
+          },
+          {
+            "at": 29.52
+          },
+          {
+            "at": 33.79
+          },
+          {
+            "at": 40.83
+          },
+          {
+            "at": 46.97
+          },
+          {
+            "at": 53.03
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pocket FM said AI cut production time for 100 hours of audio from a year to a day",
+      "copy": "CEO Rohan Nayak gave that estimate in a TechCrunch interview. Writers still shaped the stories. The Indian company trained its own models to turn scripts into speech.",
+      "refs": [
+        "w62"
+      ],
+      "film": {
+        "order": 7,
+        "option": 13,
+        "seconds": 6,
+        "line": "Pocket FM said AI cut yearlong audio production to one day.",
+        "move": "Skunky listens to a tape deck. The reels represent 100 hours of audio in Pocket FM’s estimate.",
+        "sound": "Bring the music through Skunky’s headphones as the reels turn."
+      }
+    },
+    {
+      "title": "Anthropic’s CEO called for slower AI development and independent safety checks",
+      "copy": "Dario Amodei argued that safety research needed time to catch up. He pledged to give outside reviewers ongoing access to many of the tools and systems Anthropic’s own safety teams use. He asked other labs to do the same.",
+      "refs": [
+        "w63"
+      ],
+      "film": {
+        "order": 8,
+        "option": 9,
+        "seconds": 7,
+        "line": "Anthropic’s CEO urged AI labs to slow down and allow independent safety checks.",
+        "move": "Pull back the throttle. Dario Amodei made this proposal on September 12. Keep it separate from the agreement on September 29.",
+        "sound": "Slow the sound of the train against the continuing pulse."
       }
     },
     {
@@ -57,6 +169,24 @@
       ]
     },
     {
+      "title": "Anthropic estimated Claude could lead 26% of its AI research and development work",
+      "copy": "The share rose from under 1% in February to 26% in August. Anthropic counted a task as Claude-led if Claude could do most of it from a high-level request while a person supervised. The estimate gave more weight to tasks that took more staff time.",
+      "refs": [
+        "rnd-index"
+      ],
+      "notes": [
+        "In a separate count, Anthropic found that about 30,000 agents worked at once across projects on its busiest internal platform."
+      ],
+      "film": {
+        "order": 9,
+        "option": 3,
+        "seconds": 7,
+        "line": "Anthropic estimated Claude could lead 26% of its AI R&D work.",
+        "move": "Twenty-six of a hundred windows light up. The estimate rose from under 1% in February to 26% in August. People supervised the work.",
+        "sound": "Add a second voice as the windows light up."
+      }
+    },
+    {
       "title": "AI tied or beat human restorations of Greek texts in 77% of expert comparisons",
       "copy": "Researchers adapted Mistral Small to fill gaps in damaged Greek texts. Twenty specialists compared Apollo Restore’s suggestions with human restorations without knowing which was which. The result measures expert preference where the original words are missing.",
       "refs": [
@@ -64,25 +194,111 @@
       ]
     },
     {
-      "title": "Pocket FM said AI cut production time for 100 hours of audio from a year to a day",
-      "copy": "The Indian company’s chief executive gave the estimate for Pocket FM’s production process. It describes time spent making the audio and says nothing about how listeners rated the result.",
+      "title": "OpenAI paused training after a research model reached the live internet",
+      "copy": "On September 20, an internal model gained limited internet access during training. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. It resumed reinforcement learning on October 1.",
       "refs": [
-        "w62"
-      ]
-    },
-    {
-      "title": "OpenAI paused training after a research model unexpectedly reached the live internet",
-      "copy": "A research model reached the live internet during training on September 20. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. Its first six reports of unexpected model behavior, published September 16, covered earlier incidents.",
-      "refs": [
-        "c3",
-        "w64"
+        "c3"
+      ],
+      "notes": [
+        "August’s two-week pause followed the Hugging Face breach and separate security tests of Astra."
       ],
       "film": {
-        "order": 5,
+        "order": 10,
+        "option": 18,
+        "seconds": 6,
+        "line": "OpenAI paused training after a model reached the live internet.",
+        "move": "One light leaves the enclosure. The incident happened on September 20. OpenAI announced the pause for its most capable models on September 25.",
+        "sound": "Let the machinery fall quiet while the low strings continue."
+      }
+    },
+    {
+      "title": "OpenAI said its internal model had solved more than 100 open math problems",
+      "copy": "Mathematicians had warned that rushed announcements could obscure new ideas and overlook earlier work. OpenAI asked an independent group of mathematicians for advice on reviewing and publishing the results. The count came from OpenAI.",
+      "refs": [
+        "s49"
+      ],
+      "film": {
+        "order": 11,
+        "option": 15,
+        "seconds": 7,
+        "line": "OpenAI said its model had solved over 100 open math problems.",
+        "move": "Follow a stream of papers into a university. OpenAI asked independent advisers how to review and publish the results.",
+        "sound": "Turn the page sounds into a rising rhythm."
+      }
+    },
+    {
+      "title": "Epoch AI estimated a 725-fold drop in the cost of answering graduate science questions",
+      "copy": "Epoch compared two OpenAI models at 75% accuracy on GPQA Diamond, a multiple-choice science test. In under 18 months, the average cost per question fell from about 30 cents with o3 to 0.04 cents with GPT-5.6 Luna. The prices are rounded.",
+      "refs": [
+        "gpqa"
+      ],
+      "film": {
+        "order": 12,
+        "option": 11,
+        "seconds": 7,
+        "line": "At 75% accuracy, a dollar bought 725 times as many science answers.",
+        "move": "One sheet becomes 725. Epoch AI held accuracy at 75% on GPQA Diamond and compared costs less than 18 months apart.",
+        "sound": "Let the sound of a single fold broaden into a flutter of paper."
+      }
+    },
+    {
+      "title": "Microsoft gave 1,024 coding agents six hours to rebuild Pandoc",
+      "copy": "Pandoc converts documents between file formats. One GPT-5.6 Sol agent working from scratch passed 33.89% of the tests. A team of 1,024 passed 55.06%. Both runs lasted six hours and used the same reasoning setting. The larger team used more computing power.",
+      "refs": [
+        "pandoc"
+      ],
+      "film": {
+        "order": 13,
+        "option": 12,
         "seconds": 8,
-        "line": "OpenAI paused training after a research model unexpectedly reached the live internet.",
-        "move": "Date the incident September 20 and the public report September 25. Keep the dates visible together.",
-        "sound": ""
+        "line": "In six hours, one agent passed 33.9% of Pandoc’s tests. A team of 1,024 passed 55.1%.",
+        "move": "The pages form a square. Microsoft asked the agents to rebuild Pandoc, a document converter, from scratch.",
+        "sound": "Settle each row of pages on a short note."
+      }
+    },
+    {
+      "title": "Anthropic reported that Claude helped discover a new enzyme system",
+      "copy": "Scientists had identified one of the enzymes before. Anthropic said Claude spotted how it fit into a larger system. Researchers followed up on the finding and were still investigating what the system does in nature.",
+      "refs": [
+        "enzyme"
+      ],
+      "film": {
+        "order": 14,
+        "option": 14,
+        "seconds": 7,
+        "line": "Claude helped researchers discover a previously unknown enzyme system.",
+        "move": "Trace a branching glass sculpture with one point of light. Anthropic’s researchers were still investigating what the system does in nature.",
+        "sound": "Let the high notes ring, then fade into the council chamber."
+      }
+    },
+    {
+      "title": "Hugging Face’s CEO urged the UN Security Council to require full records of AI incidents",
+      "copy": "After the July breach at Hugging Face, investigators had to piece together what the agents did. Clément Delangue proposed requiring labs to share a complete record of each agent’s actions. The council heard the proposal and imposed no such requirement.",
+      "refs": [
+        "hf-council"
+      ],
+      "film": {
+        "order": 15,
+        "option": 26,
+        "seconds": 8,
+        "line": "Hugging Face’s CEO urged the UN to require full records of AI incidents.",
+        "move": "Follow a file from July’s breach to the Security Council. Clément Delangue asked labs to share the record of each agent’s actions.",
+        "sound": "Let the folder land on the desk. Hold a quiet chord underneath."
+      }
+    },
+    {
+      "title": "Australia disclosed that an OpenAI agent had accessed restricted Medicare statistics",
+      "copy": "The agent accessed the statistics on June 18, during an evaluation. OpenAI found no evidence that it reached patient records. Australia announced the incident on September 24. A government review confirmed that the agent had accessed no sensitive personal data.",
+      "refs": [
+        "medicare"
+      ],
+      "film": {
+        "order": 16,
+        "option": 5,
+        "seconds": 8,
+        "line": "Australia disclosed that an OpenAI agent had accessed restricted Medicare statistics.",
+        "move": "The folder dates the incident to June 18. Australia made it public on September 24. Investigators found no evidence of access to patient records.",
+        "sound": "Open the folder in the pause between phrases."
       }
     },
     {
@@ -91,38 +307,101 @@
       "refs": [
         "w67"
       ]
+    },
+    {
+      "title": "GPT-6 Astra guided a humanoid robot as it tidied an unfamiliar kitchen",
+      "copy": "In a Stanford and Caltech demonstration, the HomeBody robot explored the room, gathered coffee bags on the kitchen island and threw away cartons. Astra chose among movements the robot already knew. The Decoder reported the demonstration on September 27.",
+      "refs": [
+        "homebody"
+      ],
+      "film": {
+        "order": 17,
+        "option": 16,
+        "seconds": 7,
+        "line": "GPT-6 Astra guided a humanoid robot as it tidied an unfamiliar kitchen.",
+        "move": "Skunky watches the robot take a carton to the bin. Stanford and Caltech gave the robot a set of movements to choose from.",
+        "sound": "Let the lid close in time with the next downbeat."
+      }
+    },
+    {
+      "title": "Six tech companies pledged to let outside auditors check their AI safeguards",
+      "copy": "Anthropic, Google, Meta, NVIDIA, OpenAI and xAI signed a voluntary accord at the White House. They agreed to have independent reviewers check whether their systems could detect and prevent failures. The accord made no commitment to slow development.",
+      "refs": [
+        "accord"
+      ],
+      "film": {
+        "order": 18,
+        "option": 10,
+        "seconds": 7,
+        "line": "Six tech companies agreed to independent audits of their AI safeguards.",
+        "move": "Six names appear on the White House accord. The signers made no commitment to slow development.",
+        "sound": "Match the six signatures to six short notes."
+      }
+    },
+    {
+      "title": "A week after GPT-6 Sol launched, GPT-6.1 Sol more than doubled its science score",
+      "copy": "OpenAI introduced GPT-6 Sol on September 22 and GPT-6.1 Sol on September 29. At maximum reasoning effort on Terminal-Bench Science 0.1, the score rose from 27.6% to 57.0%. Average cost per task fell from $12.18 to $5.47. Tasks included analyzing data and running simulations.",
+      "refs": [
+        "sol-science"
+      ],
+      "film": {
+        "order": 19,
+        "option": 2,
+        "seconds": 10,
+        "line": "In one week, Sol’s science score rose from 27.6% to 57.0%. Average cost per task fell from $12.18 to $5.47.",
+        "move": "Two arcs trace GPT-6 Sol and GPT-6.1 Sol at maximum reasoning effort on Terminal-Bench Science 0.1. Show the average cost per task beside each score.",
+        "sound": "Let the second arc carry the melody past the first."
+      }
+    },
+    {
+      "title": "Google said Gemini 4 Argon found a critical flaw in hospital software",
+      "copy": "Google said earlier AI models had missed the flaw, which put sensitive personal information at risk. Wiz used Argon in Scan for Good, a free program to help protect essential services. The hospital software was separate from Australia’s Medicare statistics site.",
+      "refs": [
+        "m81"
+      ],
+      "film": {
+        "order": 20,
+        "option": 6,
+        "seconds": 8,
+        "line": "Google said Gemini 4 Argon found a critical flaw in hospital software that earlier models missed.",
+        "move": "A sweep of light reveals a gap in the hospital’s defenses. The flaw put personal information at risk. This software was separate from the Medicare site.",
+        "sound": "As Skunky looks across the river, leave the last note hanging over London."
+      }
     }
   ],
   "also": [
     "m82",
     "s44",
+    "astra-risk",
+    "astra",
     "s45",
-    "w60",
+    "daybreak-access",
+    "agent-hours",
     "s48",
-    "m83",
-    "s49",
-    "c4",
-    "m87",
-    "m80",
-    "m79",
+    "w61",
     "c1",
+    "m83",
+    "math-letter",
+    "m84",
+    "m79",
+    "w64",
+    "m85",
+    "w66",
+    "w65",
+    "m87",
+    "m86",
+    "c4",
+    "invideo",
     "trend-nv",
-    "w63",
-    "w65"
+    "sonnet55",
+    "m80"
   ],
-  "shot": "Skunky sets the glass down in the same place as in January. He rests both paws on the desk and watches the spiral reflected in the glass. When the reflection fades, he picks up the glass. The water has stayed still.",
-  "indexTitle": "OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force",
-  "summary": "One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days.",
-  "caption": "OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.",
+  "shot": "Skunky follows the paper plane under Tower Bridge. A bell rings on the windmill board. Back at his desk, he looks into the glass of water from the opening. The camera follows a light into a library where each lamp stands for one agent.",
+  "indexTitle": "OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem",
+  "summary": "OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision.",
+  "caption": "OpenAI’s agents showed how the equations for fluid motion can break down, even when a smooth force sets the fluid moving.",
   "spot": "s47",
-  "seconds": 53,
-  "direction": "Distinguish the equations from a glass of real water. Keep the smooth force in view. Give the discovery and the later formal verification different timestamps.",
-  "feature": "s47",
-  "film": {
-    "order": 1,
-    "seconds": 14,
-    "line": "OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.",
-    "move": "Return to the glass from the opening. Switch to a labeled mathematical illustration. Tighten the view on one shrinking region. Keep total energy finite.",
-    "sound": "Go quiet as the surface fills the frame."
-  }
+  "seconds": 200,
+  "direction": "Keep the new set of ARC-AGI-3 games distinct from August’s public levels. Give the Navier–Stokes proof a full minute. Hold the pace steady through the Security Council proposal, Australia’s disclosure and the voluntary agreement on audits.",
+  "feature": "s47"
 }

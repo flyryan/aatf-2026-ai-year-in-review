@@ -25,8 +25,36 @@
       "GPT-6 Astra on semi-private ARC-AGI-3 games",
       "62.7%",
       "98.6%",
-      "ARC Prize tested GPT-6 Astra at maximum reasoning effort. The standard software cost $26,098. The provider’s adapter cost $17,332. July’s public puzzles and December’s competition have different rules or test sets.",
+      "ARC Prize kept reasoning effort at maximum. Its standard software cost $26,098 to run. OpenAI’s version retained reasoning between moves, shortened long histories and cost $17,332. The 99.9% result used a different effort setting. July and August used public games.",
       "m78"
+    ],
+    [
+      "Share of Anthropic’s AI research and development work Claude could lead under supervision",
+      "Under 1% in February",
+      "26% in August",
+      "Anthropic weighted tasks by staff time. Claude qualified as the lead when it could do most of a task from a high-level request under human supervision. Anthropic published the estimates on September 17.",
+      "rnd-index"
+    ],
+    [
+      "Average cost per GPQA Diamond question at 75% accuracy",
+      "About 30 cents",
+      "About 0.04 cents",
+      "Epoch AI estimated a 725-fold drop between OpenAI o3 and GPT-5.6 Luna in under 18 months. Epoch rounded the prices. Its estimate applies to this graduate science test.",
+      "gpqa"
+    ],
+    [
+      "Pandoc tests that coding agents passed in six hours",
+      "33.89% with one agent",
+      "55.06% with 1,024 agents",
+      "Microsoft Research asked GPT-5.6 Sol agents to rebuild a document converter from scratch. Both runs had six hours. The larger team used more computing power.",
+      "pandoc"
+    ],
+    [
+      "OpenAI’s Sol models on Terminal-Bench Science 0.1",
+      "27.6% at $12.18 per task",
+      "57.0% at $5.47 per task",
+      "OpenAI launched GPT-6 Sol on September 22 and GPT-6.1 Sol on September 29. The figures compare the two models at maximum reasoning effort on the same tasks, including data analysis and simulations. Costs are averages.",
+      "m87 sol-science"
     ],
     [
       "How far ahead WeatherNext could predict a cyclone’s path",

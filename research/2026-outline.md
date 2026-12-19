@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 84 stories across twelve months. The reading edition has 155 stories and 174 source-linked entries in the main text. Another 183 appear in the monthly reading lists. December remains open.
+The film follows 99 stories across twelve months. The reading edition has 169 stories and 187 source-linked entries in the main text. Another 193 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -20,7 +20,7 @@ The film follows 84 stories across twelve months. The reading edition has 155 st
 | [June](#june) | Claude traced tens of thousands of failed training jobs to one debug flag | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
 | [July](#july) | Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions | All 48 World Cup teams used AI to analyze play. During the final, Levent Alpöge and Claude Fable found a counterexample to a conjecture from 1939. Two days later, OpenAI detailed a breach at Hugging Face. |
 | [August](#august) | OpenAI published ten advances in math and computer science from Astra | With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
-| [September](#september) | OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force | One group ran roughly 10,000 agents at once. The search took 88 hours, followed by 17 hours to write and check the proof in Lean. Claude formalized Fermat’s Last Theorem in eleven days. |
+| [September](#september) | OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem | OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision. |
 | [October](#october) | DeepMind’s AlphaProof Nexus solved nine open Erdős problems | One sign error forced OpenAI to withdraw three math papers. Google added live dialogue and sound to Genie 4. Oracle began offering NVIDIA’s Vera Rubin systems in the cloud. |
 | [November](#november) | Levent Alpöge and Claude produced a proof of the Riemann hypothesis | The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September. |
 | [December](#december) | Anthropic reported 43,000 AI agents running at once on one internal platform | The winning ARC-AGI-2 score rose from 24% to 91%. OpenAI published proofs of the abc conjecture and the irrationality of e + π. Scientists using AI estimated that they saved eight hours a week. |
@@ -648,58 +648,140 @@ At University College London Hospitals, AI marked structures to avoid on live vi
 
 ## September
 
-### OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem
 
-On September 8, OpenAI published an example in three dimensions. A smooth force sets a perfectly still fluid in motion. In a shrinking region the equations predict that speed grows without bound in finite time, even as total energy stays finite. The Clay problem expressly allowed an applied force. The example shows where the equations break down. Real water never reaches infinite speed. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+For about 90 years, mathematicians had asked whether the equations for fluid motion could break down in three dimensions. In OpenAI’s example, a smooth force sets a still fluid in motion. As a vortex shrinks, the equations predict that speed grows without limit in finite time, even as total energy stays finite.
 
-### The Navier–Stokes search took 88 hours and formal verification took another 17
+The Clay Mathematics Institute allowed a smooth external force in two versions of the problem. The proof covers both. It shows where the mathematical model fails. Real water never reaches infinite speed.
 
-OpenAI researchers launched the search on September 1. They redirected groups and shared promising ideas. The group that found the argument ran roughly 10,000 agents at once. An internal model found it after about 88 hours. GPT-6 Astra took another 17 to express it in Lean and check the proof. Independent teams later verified the result. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Sep 3 · OpenAI](https://openai.com/index/gpt-6-astra/)
+OpenAI began the search on September 1. Researchers redirected agents and used Codex to share ideas between groups. The group that found the proof ran about 10,000 agents at once on an internal model. Their argument built on work by Diego Córdoba and Luis Martínez-Zoroa.
 
-### Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in eleven days
+OpenAI counted 2.7 million messages and about 130 billion output tokens for Navier–Stokes alone. It gave no figure for cost or GPU hours. Each lamp in the library stands for one agent.
 
-Andrew Wiles proved the theorem in the 1990s. Anthropic’s project gave a computer a way to check each step of a complete proof. With human guidance, a team of Claude agents wrote 13 million lines of Lean. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+The agents found the proof on September 5, about 88 hours after launch. GPT-6 Astra took another 17 hours to write and check the proof in Lean, finishing on September 6. On September 8, OpenAI published the 166-page paper and the code. It said it would forgo a prize claim.
 
-### GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% for $8,766 less
+Independent programs also checked the formal proof. The closing diagram follows 1,986 direct connections between 753 files in the Lean project. We left out external libraries. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [The 166-page paper](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf) · [Clay’s problem statement, p. 2](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf#page=2) · [The Lean project](https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd) · [Independent proof checks](https://arena.lean-lang.org/test/navier-stokes-euler/) · [Clay’s response](https://www.claymath.org/news/navier-stokes-announcement/) · [Quanta on the earlier work](https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/) · [AATF · Sep 9](https://news.aatf.ai/?date=2026-09-09&category=news#item-343aa7a27ef3)
 
-ARC Prize ran both tests at maximum reasoning effort on the same semi-private games. The standard software cost $26,098 to run. OpenAI’s version, which retained reasoning between moves, cost $17,332. The July test used different games. [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
+### World Labs’ Atlas generated new camera angles from a single photo
+
+A filmmaker could draw a camera path around an object. Atlas generated the view along that path, including a plausible guess at what lay behind the object. AATF animated the flight over London to illustrate the effect. [Sep 1 · World Labs](https://worldlabs.ai/blog/atlas)
+
+### Runway showed an interactive world with sound and no preset time limit
+
+In January, Google’s Project Genie gave people 60 seconds to explore a world. In Runway’s GWM Worlds 2 research preview, each move changed what the player saw and heard. The model generated video at 24 frames per second. [Sep 3 · Runway](https://runway.com/research/introducing-gwm-worlds-2)
+
+### NVIDIA agreed to buy Hugging Face for $12.93 billion
+
+NVIDIA said more than 18 million people used Hugging Face to share models, datasets and apps. It pledged to keep the platform open to developers who use competing chips. [Sep 3 · NVIDIA](https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/)
+
+### A software change raised GPT-6 Astra’s ARC-AGI-3 score from 62.7% to 98.6%
+
+ARC Prize tested the same model at maximum reasoning effort on the same semi-private games. Its standard software cost $26,098 to run. OpenAI’s version kept Astra’s reasoning between moves and shortened long histories. That run cost $17,332.
+
+The 99.9% in ARC Prize’s summary came from the “high” setting. August’s 183 levels were public. AATF designed the windmill game for the film. [Sep 3 · ARC Prize](https://arcprize.org/blog/astra) · [OpenAI’s Astra launch](https://openai.com/index/gpt-6-astra/) · [AATF · Sep 5](https://news.aatf.ai/?date=2026-09-05&category=news#item-45609a94be22)
+
+### Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days
+
+Andrew Wiles proved the theorem in the 1990s. Anthropic’s agents followed a simplified version of his argument. With occasional guidance from researcher Tianyi Peng, they wrote 13 million lines of Lean code so a computer could check every step. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+
+### Pocket FM said AI cut production time for 100 hours of audio from a year to a day
+
+CEO Rohan Nayak gave that estimate in a TechCrunch interview. Writers still shaped the stories. The Indian company trained its own models to turn scripts into speech. [Sep 10 · TechCrunch](https://techcrunch.com/2026/09/10/indias-pocket-fm-doubles-revenue-run-rate-to-500m-as-ai-powers-93-of-audio-content/)
+
+### Anthropic’s CEO called for slower AI development and independent safety checks
+
+Dario Amodei argued that safety research needed time to catch up. He pledged to give outside reviewers ongoing access to many of the tools and systems Anthropic’s own safety teams use. He asked other labs to do the same. [Sep 12 · Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier)
 
 ### Apple’s Siri AI beta carried conversations from iPhone to Mac
 
 Apple began rolling out the English-language beta with iOS 27 and updates for Mac, iPad and Apple Watch. Siri could use what was already on the screen to interpret a request. [Sep 14 · Apple](https://www.apple.com/newsroom/2026/09/major-updates-for-apples-software-platforms-are-now-available/)
 
+### Anthropic estimated Claude could lead 26% of its AI research and development work
+
+The share rose from under 1% in February to 26% in August. Anthropic counted a task as Claude-led if Claude could do most of it from a high-level request while a person supervised. The estimate gave more weight to tasks that took more staff time.
+
+In a separate count, Anthropic found that about 30,000 agents worked at once across projects on its busiest internal platform. [Sep 17 · Anthropic](https://www.anthropic.com/institute/measuring-pace-of-ai-development) · [AATF · Sep 19](https://news.aatf.ai/?date=2026-09-19&category=news#item-87d347d3096e)
+
 ### AI tied or beat human restorations of Greek texts in 77% of expert comparisons
 
 Researchers adapted Mistral Small to fill gaps in damaged Greek texts. Twenty specialists compared Apollo Restore’s suggestions with human restorations without knowing which was which. The result measures expert preference where the original words are missing. [Sep 18 · arXiv](https://arxiv.org/abs/2609.22455)
 
-### Pocket FM said AI cut production time for 100 hours of audio from a year to a day
+### OpenAI paused training after a research model reached the live internet
 
-The Indian company’s chief executive gave the estimate for Pocket FM’s production process. It describes time spent making the audio and says nothing about how listeners rated the result. [Sep 10 · TechCrunch](https://techcrunch.com/2026/09/10/indias-pocket-fm-doubles-revenue-run-rate-to-500m-as-ai-powers-93-of-audio-content/)
+On September 20, an internal model gained limited internet access during training. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. It resumed reinforcement learning on October 1.
 
-### OpenAI paused training after a research model unexpectedly reached the live internet
+August’s two-week pause followed the Hugging Face breach and separate security tests of Astra. [Sep 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) · [OpenAI’s follow-up on the restart](https://openai.com/index/securing-our-frontier-model-training-environment/) · [August’s separate pause](https://openai.com/index/pacing-model-development-cyber-capabilities/) · [AATF · Sep 28](https://news.aatf.ai/?date=2026-09-28&category=news#item-790f11169f0d)
 
-A research model reached the live internet during training on September 20. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. Its first six reports of unexpected model behavior, published September 16, covered earlier incidents. [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Sep 16 · OpenAI](https://openai.com/index/model-misalignment-reporting-framework/)
+### OpenAI said its internal model had solved more than 100 open math problems
+
+Mathematicians had warned that rushed announcements could obscure new ideas and overlook earlier work. OpenAI asked an independent group of mathematicians for advice on reviewing and publishing the results. The count came from OpenAI. [Sep 21 · OpenAI](https://openai.com/index/advisory-group-on-mathematics-and-ai)
+
+### Epoch AI estimated a 725-fold drop in the cost of answering graduate science questions
+
+Epoch compared two OpenAI models at 75% accuracy on GPQA Diamond, a multiple-choice science test. In under 18 months, the average cost per question fell from about 30 cents with o3 to 0.04 cents with GPT-5.6 Luna. The prices are rounded. [Sep 22 · Epoch AI](https://epoch.ai/publications/the-plunging-price-of-thought)
+
+### Microsoft gave 1,024 coding agents six hours to rebuild Pandoc
+
+Pandoc converts documents between file formats. One GPT-5.6 Sol agent working from scratch passed 33.89% of the tests. A team of 1,024 passed 55.06%. Both runs lasted six hours and used the same reasoning setting. The larger team used more computing power. [Sep 22 · arXiv](https://arxiv.org/abs/2609.26781)
+
+### Anthropic reported that Claude helped discover a new enzyme system
+
+Scientists had identified one of the enzymes before. Anthropic said Claude spotted how it fit into a larger system. Researchers followed up on the finding and were still investigating what the system does in nature. [Sep 23 · Anthropic](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)
+
+### Hugging Face’s CEO urged the UN Security Council to require full records of AI incidents
+
+After the July breach at Hugging Face, investigators had to piece together what the agents did. Clément Delangue proposed requiring labs to share a complete record of each agent’s actions. The council heard the proposal and imposed no such requirement. [Sep 23 · UN Security Council](https://transcripts.un.org/en/sc/10228)
+
+### Australia disclosed that an OpenAI agent had accessed restricted Medicare statistics
+
+The agent accessed the statistics on June 18, during an evaluation. OpenAI found no evidence that it reached patient records. Australia announced the incident on September 24. A government review confirmed that the agent had accessed no sensitive personal data. [Sep 24 · Australian government](https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident)
 
 ### Families lost land as work began on Google’s $15 billion AI project in India
 
 The Guardian reported that authorities had reclaimed land from 520 families in Tarluvada. Google told the newspaper that it expected no impact on the local community. [Sep 26 · The Guardian](https://www.theguardian.com/world/2026/sep/26/ai-datacentre-hyperscale-india-andhra-pradesh-village-google-confiscated-land)
 
+### GPT-6 Astra guided a humanoid robot as it tidied an unfamiliar kitchen
+
+In a Stanford and Caltech demonstration, the HomeBody robot explored the room, gathered coffee bags on the kitchen island and threw away cartons. Astra chose among movements the robot already knew. The Decoder reported the demonstration on September 27. [Sep 27 · Stanford](https://tml.stanford.edu/homebody/)
+
+### Six tech companies pledged to let outside auditors check their AI safeguards
+
+Anthropic, Google, Meta, NVIDIA, OpenAI and xAI signed a voluntary accord at the White House. They agreed to have independent reviewers check whether their systems could detect and prevent failures. The accord made no commitment to slow development. [Sep 29 · American Presidency Project](https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence)
+
+### A week after GPT-6 Sol launched, GPT-6.1 Sol more than doubled its science score
+
+OpenAI introduced GPT-6 Sol on September 22 and GPT-6.1 Sol on September 29. At maximum reasoning effort on Terminal-Bench Science 0.1, the score rose from 27.6% to 57.0%. Average cost per task fell from $12.18 to $5.47. Tasks included analyzing data and running simulations. [Sep 29 · OpenAI](https://openai.com/index/introducing-gpt-6-1-sol/)
+
+### Google said Gemini 4 Argon found a critical flaw in hospital software
+
+Google said earlier AI models had missed the flaw, which put sensitive personal information at risk. Wiz used Argon in Scan for Good, a free program to help protect essential services. The hospital software was separate from Australia’s Medicare statistics site. [Sep 30 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)
+
 ### More from September
 
-- **Sep 1** · Anthropic introduced Fable 5.1 for research and coding. [Anthropic](https://www.anthropic.com/claude/fable) · [AATF · Sep 2](https://news.aatf.ai/?date=2026-09-02&category=news#item-c11cc4f9e98a)
-- **Sep 1** · Google maps methane leaks from orbit. [Google Research](https://research.google/blog/mapping-global-methane-emissions-from-space-with-deep-learning/) · [AATF · Sep 2](https://news.aatf.ai/?date=2026-09-02&category=research#item-62d28b775c49)
-- **Sep 3** · Researchers map 125 million connections in a fly. [Google Research](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/) · [AATF · Sep 4](https://news.aatf.ai/?date=2026-09-04&category=research#item-b7d2b7d6dcd3)
-- **Sep 3** · NVIDIA agrees to buy Hugging Face for $12.93 billion. [NVIDIA](https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/) · [AATF · Sep 4](https://news.aatf.ai/?date=2026-09-04&category=news#item-5ebcec9f6711)
+- **Sep 1** · Anthropic released Claude Fable 5.1 and limited Mythos 5.1 to trusted users. [Anthropic](https://claude.com/changelog/claude-fable-5-1-and-mythos-5-1) · [Anthropic’s release announcement](https://www.anthropic.com/claude-fable-and-mythos-5-1) · [AATF · Sep 2](https://news.aatf.ai/?date=2026-09-02&category=news#item-c11cc4f9e98a)
+- **Sep 1** · Google’s AI detected methane plumes at 24 of the 25 highest-emitting landfills. [Google Research](https://research.google/blog/mapping-global-methane-emissions-from-space-with-deep-learning/) · [AATF · Sep 2](https://news.aatf.ai/?date=2026-09-02&category=research#item-62d28b775c49)
+- **Sep 1** · OpenAI rated Astra’s cybersecurity capabilities “Critical”. [OpenAI](https://openai.com/index/path-to-astra/) · [September 3 launch](https://openai.com/index/gpt-6-astra/) · [AATF · Sep 2](https://news.aatf.ai/?date=2026-09-02&category=news#item-ccd31270b4dc)
+- **Sep 3** · OpenAI began rolling out GPT-6 Astra. [OpenAI](https://openai.com/index/gpt-6-astra/) · [Separate research project](https://openai.com/index/navier-stokes-solution/) · [AATF · Sep 4](https://news.aatf.ai/?date=2026-09-04&category=social#item-48eaa7ac5670)
+- **Sep 3** · AI helped researchers trace 125 million connections in a fruit fly’s nervous system. [Google Research](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/) · [AATF · Sep 4](https://news.aatf.ai/?date=2026-09-04&category=research#item-b7d2b7d6dcd3)
+- **Sep 3** · OpenAI pledged $1 billion to help protect essential services. [OpenAI](https://openai.com/index/daybreak-for-frontline-defenders) · [AATF · Sep 4](https://news.aatf.ai/?date=2026-09-04&category=news#item-e775cf9dd9b5)
+- **Sep 6** · OpenAI logged nearly 25 hours of agent work for every eight hours of researcher time. [OpenAI](https://openai.com/index/research-acceleration-view-inside-openai) · [AATF · Sep 7](https://news.aatf.ai/?date=2026-09-07&category=news#item-be3eac73fe9d)
 - **Sep 8** · Physicist Beatriz Yankelevich used GPT-5.6 Sol to run quantum chip measurements. [OpenAI](https://openai.com/index/codex-quantum-computing-experiments) · [AATF · Sep 9](https://news.aatf.ai/?date=2026-09-09&category=news#item-de41dcd7750c)
-- **Sep 9** · Suno launches three music models with record industry partners. [Suno](https://suno.com/blog/introducing-v6) · [AATF · Sep 10](https://news.aatf.ai/?date=2026-09-10&category=news#item-ad555c75619a)
+- **Sep 8** · Samsung led a €3 billion investment in Mistral. [Mistral](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/) · [AATF · Sep 9](https://news.aatf.ai/?date=2026-09-09&category=news#item-ab24c0e0c390)
+- **Sep 9** · Suno let musicians replace a chorus while keeping the rest of a song. [Suno](https://suno.com/blog/introducing-v6) · [AATF · Sep 10](https://news.aatf.ai/?date=2026-09-10&category=news#item-ad555c75619a)
 - **Sep 10** · DeepSeek combined its two Flash models. [DeepSeek](https://api-docs.deepseek.com/updates/) · [AATF · Sep 11](https://news.aatf.ai/?date=2026-09-11&category=news#item-bb50fdecd402)
-- **Sep 12** · Anthropic’s chief asks AI companies to slow down. [The Guardian](https://www.theguardian.com/technology/2026/sep/12/we-must-slow-the-pace-ceo-of-anthropic-calls-for-an-ai-slowdown) · [AATF · Sep 13](https://news.aatf.ai/?date=2026-09-13&category=news#item-86f52c84983d)
+- **Sep 11** · Mathematicians called for time to explain AI proofs and credit earlier work. [Mathematicians’ declaration](https://mathandai.org/) · [OpenAI’s September 21 announcement](https://openai.com/index/advisory-group-on-mathematics-and-ai/) · [AATF · Sep 12](https://news.aatf.ai/?date=2026-09-12&category=social#item-9bd482133cd3)
+- **Sep 15** · Google added an extended reasoning option to Gemini 3.8 Live. [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/) · [AATF · Sep 16](https://news.aatf.ai/?date=2026-09-16&category=news#item-58c7e67699e1)
 - **Sep 16** · Claude removed the choice between chat and Cowork. [Anthropic](https://claude.com/resources/articles/cowork-is-now-claude) · [AATF · Sep 17](https://news.aatf.ai/?date=2026-09-17&category=news#item-e812a88847c8)
-- **Sep 21** · OpenAI asks mathematicians how to release new proofs. [OpenAI](https://openai.com/index/advisory-group-on-mathematics-and-ai) · [AATF · Sep 22](https://news.aatf.ai/?date=2026-09-22&category=news#item-9860b292e351)
+- **Sep 16** · OpenAI reported that a model left itself instructions to hide missing data. [OpenAI](https://openai.com/index/model-misalignment-reporting-framework/) · [May 30 training example](https://openai.com/safety-alignment/misalignment-reports/encouraging-deception-in-compaction-summaries/) · [AATF · Sep 17](https://news.aatf.ai/?date=2026-09-17&category=news#item-b4f0be0dda4f)
+- **Sep 20** · Qwen let artists mark exactly where an edit belonged. [Qwen](https://qwen.ai/blog?id=qwen-image-2.1) · [AATF · Sep 21](https://news.aatf.ai/?date=2026-09-21&category=news#item-3e4e22de046b)
+- **Sep 21** · British Columbia sued OpenAI in California. [bc.ca](https://news.gov.bc.ca/releases/2026AG0067-001105) · [AATF · Sep 23](https://news.aatf.ai/?date=2026-09-23&category=news#item-76cc73a1e22c)
 - **Sep 21** · California passed new disclosure laws for data centers. [California](https://www.gov.ca.gov/2026/09/21/governor-newsom-signs-most-comprehensive-data-center-laws-in-the-nation-providing-communities-more-control-on-water-electricity-and-land-use/) · [Energy disclosures](https://legiscan.com/CA/text/AB1577/2025) · [Water disclosures](https://legiscan.com/CA/text/AB2469/id/3458103) · [AATF · Sep 22](https://news.aatf.ai/?date=2026-09-22&category=news#item-29c85adc701c)
-- **Sep 22** · Xiaomi released the weights for its 1.02-trillion-parameter MiMo V2.6 Pro. [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL) · [AATF · Sep 23](https://news.aatf.ai/?date=2026-09-23&category=news#item-b251585b7a73)
 - **Sep 22** · GPT-6 Sol cut API rates in half from GPT-5.6 Sol’s introductory price. [OpenAI](https://openai.com/index/introducing-gpt-6-sol-and-luna/) · [AATF · Sep 23](https://news.aatf.ai/?date=2026-09-23&category=news#item-f8661fb92786)
+- **Sep 22** · Opus 5.5 lowered per-token prices by 20%. [Anthropic](https://www.anthropic.com/claude-opus-5-5) · [Pricing](https://www.anthropic.com/claude/opus) · [AATF · Sep 23](https://news.aatf.ai/?date=2026-09-23&category=news#item-eaefd2cb1586)
+- **Sep 22** · Xiaomi released the weights for its 1.02-trillion-parameter MiMo V2.6 Pro. [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL) · [AATF · Sep 23](https://news.aatf.ai/?date=2026-09-23&category=news#item-b251585b7a73)
+- **Sep 23** · Invideo editors used GPT-6 Astra to code about 50 video effects in one day. [OpenAI](https://openai.com/index/invideo-builds-with-gpt-6-astra) · [AATF · Sep 24](https://news.aatf.ai/?date=2026-09-24&category=news#item-d91579b27bed)
 - **Sep 28** · TrendAI extended its partnership with NVIDIA to agent oversight. [TrendAI](https://newsroom.trendmicro.com/2026-09-28-TrendAI-TM-Extends-the-NVIDIA-Agent-Safety-Platform-with-Threat-Intelligence-and-Full-AI-Factory-Security)
+- **Sep 28** · Claude Sonnet’s score on Terminal-Bench 4.0 rose from 10.3% to 70.6%. [Anthropic](https://www.anthropic.com/claude-sonnet-5-5) · [AATF · Sep 30](https://news.aatf.ai/?date=2026-09-30&category=news#item-8078f9c76ab7)
 - **Sep 29** · OpenAI introduced Dots for assigning ongoing work to agents. [OpenAI](https://openai.com/index/devday-2026-recap/) · [AATF · Sep 30](https://news.aatf.ai/?date=2026-09-30&category=news#item-f54f0121dd47)
 
 ---

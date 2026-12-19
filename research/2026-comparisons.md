@@ -22,7 +22,27 @@ OpenAI ran GPT-5.6 Sol on the public ARC-AGI-3 games. The software could retain 
 ### GPT-6 Astra on semi-private ARC-AGI-3 games
 
 **62.7% → 98.6%**  
-ARC Prize tested GPT-6 Astra at maximum reasoning effort. The standard software cost $26,098. The provider’s adapter cost $17,332. July’s public puzzles and December’s competition have different rules or test sets. [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
+ARC Prize kept reasoning effort at maximum. Its standard software cost $26,098 to run. OpenAI’s version retained reasoning between moves, shortened long histories and cost $17,332. The 99.9% result used a different effort setting. July and August used public games. [Sep 3 · ARC Prize](https://arcprize.org/blog/astra)
+
+### Share of Anthropic’s AI research and development work Claude could lead under supervision
+
+**Under 1% in February → 26% in August**  
+Anthropic weighted tasks by staff time. Claude qualified as the lead when it could do most of a task from a high-level request under human supervision. Anthropic published the estimates on September 17. [Sep 17 · Anthropic](https://www.anthropic.com/institute/measuring-pace-of-ai-development)
+
+### Average cost per GPQA Diamond question at 75% accuracy
+
+**About 30 cents → About 0.04 cents**  
+Epoch AI estimated a 725-fold drop between OpenAI o3 and GPT-5.6 Luna in under 18 months. Epoch rounded the prices. Its estimate applies to this graduate science test. [Sep 22 · Epoch AI](https://epoch.ai/publications/the-plunging-price-of-thought)
+
+### Pandoc tests that coding agents passed in six hours
+
+**33.89% with one agent → 55.06% with 1,024 agents**  
+Microsoft Research asked GPT-5.6 Sol agents to rebuild a document converter from scratch. Both runs had six hours. The larger team used more computing power. [Sep 22 · arXiv](https://arxiv.org/abs/2609.26781)
+
+### OpenAI’s Sol models on Terminal-Bench Science 0.1
+
+**27.6% at $12.18 per task → 57.0% at $5.47 per task**  
+OpenAI launched GPT-6 Sol on September 22 and GPT-6.1 Sol on September 29. The figures compare the two models at maximum reasoning effort on the same tasks, including data analysis and simulations. Costs are averages. [Sep 22 · OpenAI](https://openai.com/index/introducing-gpt-6-sol-and-luna/) · [Sep 29 · OpenAI](https://openai.com/index/introducing-gpt-6-1-sol/)
 
 ### How far ahead WeatherNext could predict a cyclone’s path
 
@@ -63,7 +83,7 @@ Between March and October, OpenAI researchers estimated that agents doubled thei
 
 ### OpenAI reported 98% on FrontierMath Tier 4 with GPT-6 Astra
 
-**Mathematicians already knew the answers to those test problems.** On two open problems, mathematicians had to check the model’s interpretation as well as its logic. The Navier–Stokes example used an external force that the prize rules explicitly allow. For the Riemann hypothesis, independent reviewers checked that the Lean statement matched the classical conjecture before certifying the proof. [Jan 27 · Epoch AI](https://epoch.ai/latest/benchmarking-ai-on-unsolved-math-problems) · [Sep 3 · OpenAI](https://openai.com/index/gpt-6-astra/) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
+**Mathematicians already knew the answers to those test problems.** On two open problems, mathematicians had to check the model’s interpretation as well as its logic. The Navier–Stokes example used an external force that the prize rules explicitly allow. For the Riemann hypothesis, independent reviewers checked that the Lean statement matched the classical conjecture before certifying the proof. [Jan 27 · Epoch AI](https://epoch.ai/latest/benchmarking-ai-on-unsolved-math-problems) · [Sep 3 · OpenAI](https://openai.com/index/gpt-6-astra/) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
 
 ### NVIDIA’s Rubin chips entered production and reached Oracle Cloud
 
@@ -75,7 +95,7 @@ Trend Micro named its enterprise business TrendAI in March. Its public announcem
 
 ### Independent reviewers checked the Riemann proof and its precise claim
 
-The verified statements have different scopes. Clay allows smooth external forcing in its Navier–Stokes alternatives C and D. The separate November unforced claim still needs a numerical component checked. The November 21 certification covers the classical Riemann hypothesis. Neither Millennium result had received a Clay prize by the cutoff. [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/abc/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/erh/)
+The verified statements have different scopes. Clay allows smooth external forcing in its Navier–Stokes alternatives C and D. The separate November unforced claim still needs a numerical component checked. The November 21 certification covers the classical Riemann hypothesis. Neither Millennium result had received a Clay prize by the cutoff. [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/abc/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/erh/)
 
 ## Year-over-year evidence
 
@@ -122,14 +142,14 @@ The verified statements have different scopes. Clay allows smooth external forci
 | June | 9 | 15 | 16 | 24 | 40 |
 | July | 4 | 14 | 17 | 23 | 40 |
 | August | 7 | 17 | 18 | 25 | 43 |
-| September | 6 | 9 | 10 | 15 | 31 |
+| September | 6 | 23 | 23 | 25 | 48 |
 | October | 6 | 12 | 13 | 13 | 32 |
 | November | 8 | 12 | 13 | 12 | 33 |
 | December | 14 | 14 | 17 | 12 | 37 |
-| **Year** | 99 | 155 | 174 | 183 | 412 |
+| **Year** | 99 | 169 | 187 | 193 | 429 |
 
 **What the counts mean**  
-The 2025 timeline contained 99 bullets. The reading edition has 155 stories drawing on 174 catalog entries. The film follows 84 of the stories. The dated lists add 183 more. Another 55 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
+The 2025 timeline contained 99 bullets. The reading edition has 169 stories drawing on 187 catalog entries. The film follows 99 of the stories. The dated lists add 193 more. Another 49 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
 
 **How we built the file**  
 We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Separate reviews covered models, software and media, science and medicine, and the businesses and communities affected. Further passes checked every four-month stretch for gaps, then checked the chapter copy against the evidence. We combined duplicate accounts of the same event and kept follow-up results with new evidence.
@@ -138,7 +158,7 @@ We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Sepa
 The catalog uses the date of the release, announcement, paper or update described. When a later report revealed an earlier event, both dates appear where the difference matters. AATF links point to the edition that carried the story or relevant context. The January 2 through December 16 editions cover the preceding days in US Eastern time.
 
 **What a source means**  
-401 of 412 entries have matching AATF coverage. The remaining 11 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
+418 of 429 entries have matching AATF coverage. The remaining 11 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
 
 **Why the totals differ**  
 The index lists 544,466 item slots. The available files contain 544,462 rows and 526,676 distinct item IDs. Four feeds are one row short of their manifest totals. They are the January 13 social feed, the February 5 news and research feeds and the April 12 social feed. Reposts, repeated records and follow-ups mean even unique IDs overcount distinct events.

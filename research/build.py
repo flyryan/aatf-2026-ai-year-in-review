@@ -58,10 +58,15 @@ def cue_note(s):
             f'{lines}<p>{h(cue["move"])}</p>{sound}</aside>')
 
 
+def story_notes(s):
+    notes = ''.join(f'<p>{h(note)}</p>' for note in s.get('notes', []))
+    return f'<div>{notes}</div>' if notes else ''
+
+
 def chapter(m):
     name,slug=m['name'],m['slug']
     scenes = ''.join(f'<article class="beat" id="{slug}-{i}"><h3>{h(s["title"])}</h3>'
-                     f'<p>{h(s["copy"])}</p>{sources(s["refs"])}{cue_note(s)}</article>' for i,s in enumerate(m['scenes'],1))
+                     f'<p>{h(s["copy"])}</p>{story_notes(s)}{sources(s["refs"])}{cue_note(s)}</article>' for i,s in enumerate(m['scenes'],1))
     dates = ''.join(more_date(k) for k in m['also'])
     label = str(len(m['also']))+' more stories from '+name
     timed = stamp_clock(m['seconds'])

@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **15:02**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through August](../AATF-2026-August.html).
+The timed script runs **17:29**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -57,7 +57,7 @@ Skunky sets down his pencil. Five points of light appear on the water. The camer
 
 Pull back from the same five windows in one camera move. The lights spread across the buildings. Ten thousand amber windows rise, spiral inward and stretch along a vertical axis. The caption clears before the column moves to the center.
 
-*The first chime returns. Piano and strings take up the same figure in successively shorter notes.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+*The first chime returns. Piano and strings take up the same figure in successively shorter notes.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
 
 ### 00:36–00:45 · Five agents in January, 10,000 in September
 
@@ -65,7 +65,7 @@ Pull back from the same five windows in one camera move. The lights spread acros
 
 Pull back from the lights in Skunky’s eye. He leans toward the glass as the reflection fades. At 00:40.5, replace “5 agents” with “10,000 agents” in amber in the same spot. Keep “Millennium Prize Problem” on one line. His paws stay on the desk and the water stays level.
 
-*The piano repeats the five notes from the windows. The fifth lands on “10,000 agents” as the strings swell into the title.* [Jan 2 · Boris Cherny](https://x.com/bcherny/status/2007179833990885678) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+*The piano repeats the five notes from the windows. The fifth lands on “10,000 agents” as the strings swell into the title.* [Jan 2 · Boris Cherny](https://x.com/bcherny/status/2007179833990885678) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
 
 ### 00:45–00:52 · AATF’s 2026 AI Year in Review
 
@@ -161,17 +161,17 @@ Carry one motion across each change of scale. Hold the pulse under the employmen
 
 [Read the August outline](2026-outline.md#august)
 
-### 11:13–12:06 · September · OpenAI found a counterexample to Navier–Stokes regularity with a smooth external force
+### 11:13–14:33 · September · OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem
 
-> OpenAI found a Navier–Stokes counterexample. A smooth force sets a still fluid moving. In finite time, the equations predict unbounded speed.
+> OpenAI’s agents showed how the equations for fluid motion can break down, even when a smooth force sets the fluid moving.
 
-Skunky sets the glass down in the same place as in January. He rests both paws on the desk and watches the spiral reflected in the glass. When the reflection fades, he picks up the glass. The water has stayed still.
+Skunky follows the paper plane under Tower Bridge. A bell rings on the windmill board. Back at his desk, he looks into the glass of water from the opening. The camera follows a light into a library where each lamp stands for one agent.
 
-Distinguish the equations from a glass of real water. Keep the smooth force in view. Give the discovery and the later formal verification different timestamps. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution)
+Keep the new set of ARC-AGI-3 games distinct from August’s public levels. Give the Navier–Stokes proof a full minute. Hold the pace steady through the Security Council proposal, Australia’s disclosure and the voluntary agreement on audits. [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
 
 [Read the September outline](2026-outline.md#september)
 
-### 12:06–12:47 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 14:33–15:14 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
 
 > DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
 
@@ -181,7 +181,7 @@ Keep the three withdrawn papers separate from the work on the Riemann hypothesis
 
 [Read the October outline](2026-outline.md#october)
 
-### 12:47–13:47 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 15:14–16:14 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -191,7 +191,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 13:47–14:34 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 16:14–17:01 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
@@ -220,7 +220,7 @@ For the next edit, keep one windmill game across ARC-AGI-3 stories. March ends o
 
 **How many people can check a proof?**
 
-Early in the year, a short argument moves between a forum and a proof checker. By November one of the big jobs is turning a verified library into mathematics someone can teach. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421) · [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest) · [May 1 · arXiv](https://arxiv.org/abs/2605.00301) · [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) · [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
+Early in the year, a short argument moves between a forum and a proof checker. By November one of the big jobs is turning a verified library into mathematics someone can teach. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421) · [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest) · [May 1 · arXiv](https://arxiv.org/abs/2605.00301) · [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) · [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
 
 **A skill leaves the lab**
 
@@ -240,7 +240,7 @@ Keep screening trials, simulations, payroll records and estimates in their own u
 
 **Who could turn it off?**
 
-One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Sep 20 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
+One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Sep 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
 
 **Where the power came from**
 

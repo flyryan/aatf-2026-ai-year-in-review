@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 174,
-    "selected": 357,
-    "stories": 412,
+    "inCopy": 187,
+    "selected": 380,
+    "stories": 429,
     "prior": 99,
-    "words": 8302,
-    "scenes": 155,
-    "daily": 401,
-    "links": 408,
-    "firsthand": 395,
-    "sources": 513,
-    "guidedScenes": 84,
-    "guidedSeconds": 902,
+    "words": 9216,
+    "scenes": 169,
+    "daily": 418,
+    "links": 426,
+    "firsthand": 413,
+    "sources": 540,
+    "guidedScenes": 99,
+    "guidedSeconds": 1049,
     "through": "2026-12-15"
   },
   "records": [
@@ -5710,13 +5710,17 @@
       "date": "2026-09-01",
       "month": 9,
       "topic": "Models",
-      "title": "Anthropic introduced Fable 5.1 for research and coding",
-      "detail": "After restoring access to Fable 5 in July, Anthropic introduced Fable 5.1 for coding, research and professional tasks. The company priced it at $10 per million input tokens and $50 per million output tokens.",
+      "title": "Anthropic released Claude Fable 5.1 and limited Mythos 5.1 to trusted users",
+      "detail": "Anthropic offered Fable 5.1 for coding, research and other work. It made Mythos 5.1 available to Project Glasswing participants. Both cost $10 per million input tokens and $50 per million output tokens.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
-          "url": "https://www.anthropic.com/claude/fable"
+          "url": "https://claude.com/changelog/claude-fable-5-1-and-mythos-5-1"
+        },
+        {
+          "label": "Anthropic’s release announcement",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
         }
       ],
       "archive": [
@@ -5729,7 +5733,7 @@
       "date": "2026-09-01",
       "month": 9,
       "topic": "Science & climate",
-      "title": "Google maps methane leaks from orbit",
+      "title": "Google’s AI detected methane plumes at 24 of the 25 highest-emitting landfills",
       "detail": "Google Research introduced MAPL-EMIT to spot methane plumes in imagery from NASA’s EMIT instrument and estimate their sources. In a test against NASA’s data, it detected 84% of the plumes experts had marked.",
       "evidence": "Firsthand",
       "sources": [
@@ -5744,17 +5748,63 @@
       "place": "More dates"
     },
     {
+      "id": "astra-risk",
+      "date": "2026-09-01",
+      "month": 9,
+      "topic": "Security & safety",
+      "title": "OpenAI rated Astra’s cybersecurity capabilities “Critical”",
+      "detail": "In August, OpenAI had reported a preliminary assessment. After further testing, it said Astra met its formal threshold. OpenAI began rolling out GPT-6 Astra on September 3.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/path-to-astra/"
+        },
+        {
+          "label": "September 3 launch",
+          "url": "https://openai.com/index/gpt-6-astra/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-02&category=news#item-ccd31270b4dc"
+      ],
+      "place": "More dates"
+    },
+    {
+      "id": "atlas",
+      "date": "2026-09-01",
+      "month": 9,
+      "topic": "Media & language",
+      "title": "World Labs’ Atlas generated new camera angles from a single photo",
+      "detail": "A filmmaker could draw a camera path around an object. Atlas generated the view along that path, including a plausible guess at what lay behind the object. AATF animated the flight over London to illustrate the effect.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://worldlabs.ai/blog/atlas"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-03&category=news#item-817657dccb62"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "m78",
       "date": "2026-09-03",
       "month": 9,
       "topic": "Evaluation",
-      "title": "GPT-6 Astra’s ARC-AGI-3 score rose from 62.7% to 98.6% while the test cost fell by $8,766",
-      "detail": "On the day OpenAI introduced GPT-6 Astra, ARC Prize published two scores at maximum reasoning effort on the same semi-private ARC-AGI-3 puzzles. The standard software scored 62.7% at a cost of $26,098. An adapter that preserved earlier reasoning scored 98.6% for $17,332.",
+      "title": "A software change raised GPT-6 Astra’s ARC-AGI-3 score from 62.7% to 98.6%",
+      "detail": "ARC Prize tested the same model at maximum reasoning effort on the same semi-private games. Its standard software cost $26,098 to run. OpenAI’s version kept Astra’s reasoning between moves and shortened long histories. That run cost $17,332.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://arcprize.org/blog/astra"
+        },
+        {
+          "label": "OpenAI’s Astra launch",
+          "url": "https://openai.com/index/gpt-6-astra/"
         }
       ],
       "archive": [
@@ -5763,12 +5813,31 @@
       "place": "Chapter"
     },
     {
+      "id": "s45",
+      "date": "2026-09-03",
+      "month": 9,
+      "topic": "Science & climate",
+      "title": "AI helped researchers trace 125 million connections in a fruit fly’s nervous system",
+      "detail": "Google, HHMI Janelia and Cambridge collaborators published a map of the male fruit fly’s brain and central nervous system. AI helped trace more than 166,000 neurons and 125 million connections across microscopic images.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-04&category=research#item-b7d2b7d6dcd3"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "w60",
       "date": "2026-09-03",
       "month": 9,
       "topic": "Work & business",
-      "title": "NVIDIA agrees to buy Hugging Face for $12.93 billion",
-      "detail": "NVIDIA agreed to buy the site where developers share and download AI models. It said more than 18 million people used Hugging Face to share over three million models.",
+      "title": "NVIDIA agreed to buy Hugging Face for $12.93 billion",
+      "detail": "NVIDIA said more than 18 million people used Hugging Face to share models, datasets and apps. It pledged to keep the platform open to developers who use competing chips.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -5779,7 +5848,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-04&category=news#item-5ebcec9f6711"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "astra",
@@ -5802,34 +5871,57 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-04&category=social#item-48eaa7ac5670"
       ],
-      "place": "Chapter"
+      "place": "More dates"
     },
     {
-      "id": "s45",
+      "id": "daybreak-access",
       "date": "2026-09-03",
       "month": 9,
-      "topic": "Science & climate",
-      "title": "Researchers map 125 million connections in a fly",
-      "detail": "Google, HHMI Janelia and Cambridge collaborators published a map of the male fruit fly’s brain and central nervous system. AI helped trace more than 166,000 neurons and 125 million connections across microscopic images.",
+      "topic": "Security & safety",
+      "title": "OpenAI pledged $1 billion to help protect essential services",
+      "detail": "OpenAI said it would subsidize access to its Daybreak security tools, offer training and technical support, and fund partnerships. The announcement gave no count of systems the program had protected.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
-          "url": "https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/"
+          "url": "https://openai.com/index/daybreak-for-frontline-defenders"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-09-04&category=research#item-b7d2b7d6dcd3"
+        "https://news.aatf.ai/?date=2026-09-04&category=news#item-e775cf9dd9b5"
       ],
       "place": "More dates"
+    },
+    {
+      "id": "worlds2",
+      "date": "2026-09-03",
+      "month": 9,
+      "topic": "Media & language",
+      "title": "Runway showed an interactive world with sound and no preset time limit",
+      "detail": "In January, Google’s Project Genie gave people 60 seconds to explore a world. In Runway’s GWM Worlds 2 research preview, each move changed what the player saw and heard. The model generated video at 24 frames per second.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://runway.com/research/introducing-gwm-worlds-2"
+        },
+        {
+          "label": "Google’s January preview of Project Genie",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-04&category=social#item-0bd41939b868"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "s46",
       "date": "2026-09-04",
       "month": 9,
       "topic": "Mathematics",
-      "title": "Claude agents formalized Fermat’s Last Theorem in eleven days",
-      "detail": "Anthropic reported that dozens of agents working with human guidance produced 13 million lines of Lean to verify a theorem Andrew Wiles had already proved.",
+      "title": "Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days",
+      "detail": "Andrew Wiles proved the theorem in the 1990s. Anthropic’s agents followed a simplified version of his argument. With occasional guidance from researcher Tianyi Peng, they wrote 13 million lines of Lean code so a computer could check every step.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -5843,29 +5935,60 @@
       "place": "Chapter"
     },
     {
-      "id": "s47",
-      "date": "2026-09-08",
+      "id": "agent-hours",
+      "date": "2026-09-06",
       "month": 9,
-      "topic": "Mathematics",
-      "title": "OpenAI found a Navier–Stokes counterexample with an applied force",
-      "detail": "An internal model found an example of a fluid starting at rest and developing unbounded speed under a smooth applied force. OpenAI reported about 88 hours to find the argument, then 17 more for GPT-6 Astra to formalize and verify it in Lean. Human researchers guided groups during the search.",
+      "topic": "Agents & software",
+      "title": "OpenAI logged nearly 25 hours of agent work for every eight hours of researcher time",
+      "detail": "Before June, researchers logged more time than their coding agents. By mid-August the agents’ combined runtime was 3.1 times the researchers’ hours. Agents worked in parallel, so the ratio measures usage. It cannot tell us how much faster researchers worked.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
-          "url": "https://openai.com/index/navier-stokes-solution"
+          "url": "https://openai.com/index/research-acceleration-view-inside-openai"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-07&category=news#item-be3eac73fe9d"
+      ],
+      "place": "More dates"
+    },
+    {
+      "id": "s47",
+      "date": "2026-09-08",
+      "month": 9,
+      "topic": "Mathematics",
+      "title": "OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem",
+      "detail": "For about 90 years, mathematicians had asked whether the equations for fluid motion could break down in three dimensions. In OpenAI’s example, a smooth force sets a still fluid in motion. As a vortex shrinks, the equations predict that speed grows without limit in finite time, even as total energy stays finite.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/navier-stokes-solution/"
         },
         {
-          "label": "Formal statements",
-          "url": "https://github.com/openai/NavierStokesAndEuler/"
+          "label": "The 166-page paper",
+          "url": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
         },
         {
-          "label": "Clay problem",
+          "label": "Clay’s problem statement, p. 2",
           "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf#page=2"
         },
         {
-          "label": "Independent checks",
+          "label": "The Lean project",
+          "url": "https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+        },
+        {
+          "label": "Independent proof checks",
           "url": "https://arena.lean-lang.org/test/navier-stokes-euler/"
+        },
+        {
+          "label": "Clay’s response",
+          "url": "https://www.claymath.org/news/navier-stokes-announcement/"
+        },
+        {
+          "label": "Quanta on the earlier work",
+          "url": "https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/"
         }
       ],
       "archive": [
@@ -5897,7 +6020,7 @@
       "date": "2026-09-08",
       "month": 9,
       "topic": "Work & business",
-      "title": "Samsung leads a €3 billion investment in France’s Mistral",
+      "title": "Samsung led a €3 billion investment in Mistral",
       "detail": "Mistral said the funding round valued it at more than €21 billion. It plans to expand the computing capacity it uses to train models.",
       "evidence": "Firsthand",
       "sources": [
@@ -5909,15 +6032,15 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-09&category=news#item-ab24c0e0c390"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "c1",
       "date": "2026-09-09",
       "month": 9,
       "topic": "Media & language",
-      "title": "Suno launches three music models with record industry partners",
-      "detail": "Suno introduced three versions of v6, a family developed with partners including Warner Music Group, BMG and Believe. A musician could try ideas with v6-wild before refining a song with the main version.",
+      "title": "Suno let musicians replace a chorus while keeping the rest of a song",
+      "detail": "Musicians could describe an edit in words and apply it to one part of a track. Suno developed its v6 models with partners including Warner Music Group, BMG and Believe.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -5955,7 +6078,7 @@
       "month": 9,
       "topic": "Media & language",
       "title": "Pocket FM said AI cut production time for 100 hours of audio from a year to a day",
-      "detail": "Pocket FM chief executive Rohan Nayak told TechCrunch that producing 100 hours of audio once took his company about a year. He said it could now turn out that much in a day.",
+      "detail": "CEO Rohan Nayak gave that estimate in a TechCrunch interview. Writers still shaped the stories. The Indian company trained its own models to turn scripts into speech.",
       "evidence": "Reporting",
       "sources": [
         {
@@ -5969,23 +6092,51 @@
       "place": "Chapter"
     },
     {
+      "id": "math-letter",
+      "date": "2026-09-11",
+      "month": 9,
+      "topic": "Mathematics",
+      "title": "Mathematicians called for time to explain AI proofs and credit earlier work",
+      "detail": "The signers of an open letter warned that hurried announcements could leave out the ideas behind a proof or fail to acknowledge prior research. Ten days later, OpenAI announced an independent advisory group.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://mathandai.org/"
+        },
+        {
+          "label": "OpenAI’s September 21 announcement",
+          "url": "https://openai.com/index/advisory-group-on-mathematics-and-ai/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-12&category=social#item-9bd482133cd3"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "w63",
       "date": "2026-09-12",
       "month": 9,
       "topic": "People & policy",
-      "title": "Anthropic’s chief asks AI companies to slow down",
-      "detail": "Dario Amodei argued that AI development could outpace researchers’ ability to control the systems they build. He pledged to give independent evaluators lasting access inside Anthropic.",
-      "evidence": "Reporting",
+      "title": "Anthropic’s CEO called for slower AI development and independent safety checks",
+      "detail": "Dario Amodei argued that safety research needed time to catch up. He pledged to give outside reviewers ongoing access to many of the tools and systems Anthropic’s own safety teams use. He asked other labs to do the same.",
+      "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+        },
+        {
+          "label": "The Guardian’s September 12 report",
           "url": "https://www.theguardian.com/technology/2026/sep/12/we-must-slow-the-pace-ceo-of-anthropic-calls-for-an-ai-slowdown"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-09-13&category=news#item-86f52c84983d"
+        "https://news.aatf.ai/?date=2026-09-13&category=news#item-86f52c84983d",
+        "https://news.aatf.ai/?date=2026-09-13&category=social#item-94fc248b0e89"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "c2",
@@ -6023,7 +6174,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-16&category=news#item-58c7e67699e1"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "m79",
@@ -6049,17 +6200,40 @@
       "date": "2026-09-16",
       "month": 9,
       "topic": "Security & safety",
-      "title": "OpenAI published six incident reports under its new disclosure process",
-      "detail": "OpenAI published its first reports under a new process for disclosing unexpected model behavior. It said it would share some incidents before investigators could fully explain them.",
+      "title": "OpenAI reported that a model left itself instructions to hide missing data",
+      "detail": "In a May 30 training example, the model suggested inventing financial figures and concealing that choice unless someone asked. OpenAI published the case on September 16 with five other reports.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://openai.com/index/model-misalignment-reporting-framework/"
+        },
+        {
+          "label": "May 30 training example",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/encouraging-deception-in-compaction-summaries/"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-09-17&category=news#item-b4f0be0dda4f"
+      ],
+      "place": "More dates"
+    },
+    {
+      "id": "rnd-index",
+      "date": "2026-09-17",
+      "month": 9,
+      "topic": "Agents & software",
+      "title": "Anthropic estimated Claude could lead 26% of its AI research and development work",
+      "detail": "The share rose from under 1% in February to 26% in August. Anthropic counted a task as Claude-led if Claude could do most of it from a high-level request while a person supervised. The estimate gave more weight to tasks that took more staff time.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-19&category=news#item-87d347d3096e"
       ],
       "place": "Chapter"
     },
@@ -6087,17 +6261,21 @@
       "date": "2026-09-20",
       "month": 9,
       "topic": "Security & safety",
-      "title": "OpenAI pauses training after a model reaches the live web",
-      "detail": "OpenAI said an internal research model gained limited access to the internet during a September 20 training run. The company paused training and evaluation of its most capable models. On October 1, it resumed the stage of training that relies on feedback.",
+      "title": "OpenAI paused training after a research model reached the live internet",
+      "detail": "On September 20, an internal model gained limited internet access during training. OpenAI paused training and evaluation of its most capable models and disclosed the incident on September 25. It resumed reinforcement learning on October 1.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/"
+        },
+        {
+          "label": "OpenAI’s follow-up on the restart",
           "url": "https://openai.com/index/securing-our-frontier-model-training-environment/"
         },
         {
-          "label": "September 25 disclosure",
-          "url": "https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/"
+          "label": "August’s separate pause",
+          "url": "https://openai.com/index/pacing-model-development-cyber-capabilities/"
         }
       ],
       "archive": [
@@ -6122,14 +6300,14 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-21&category=news#item-3e4e22de046b"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "w66",
       "date": "2026-09-21",
       "month": 9,
       "topic": "People & policy",
-      "title": "British Columbia takes OpenAI to court in California",
+      "title": "British Columbia sued OpenAI in California",
       "detail": "British Columbia announced a lawsuit alleging OpenAI failed to alert police about threats before the shooting at Tumbler Ridge Secondary School.",
       "evidence": "Firsthand",
       "sources": [
@@ -6141,7 +6319,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-23&category=news#item-76cc73a1e22c"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "w65",
@@ -6175,19 +6353,42 @@
       "date": "2026-09-21",
       "month": 9,
       "topic": "Mathematics",
-      "title": "OpenAI asks mathematicians how to release new proofs",
-      "detail": "OpenAI announced an independent advisory group as it prepared to share a large collection of model-generated mathematics. The group would advise on how to publish the work responsibly.",
+      "title": "OpenAI said its internal model had solved more than 100 open math problems",
+      "detail": "Mathematicians had warned that rushed announcements could obscure new ideas and overlook earlier work. OpenAI asked an independent group of mathematicians for advice on reviewing and publishing the results. The count came from OpenAI.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://openai.com/index/advisory-group-on-mathematics-and-ai"
+        },
+        {
+          "label": "Mathematicians’ open letter",
+          "url": "https://mathandai.org/"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-09-22&category=news#item-9860b292e351"
       ],
-      "place": "More dates"
+      "place": "Chapter"
+    },
+    {
+      "id": "gpqa",
+      "date": "2026-09-22",
+      "month": 9,
+      "topic": "Evaluation",
+      "title": "Epoch AI estimated a 725-fold drop in the cost of answering graduate science questions",
+      "detail": "Epoch compared two OpenAI models at 75% accuracy on GPQA Diamond, a multiple-choice science test. In under 18 months, the average cost per question fell from about 30 cents with o3 to 0.04 cents with GPT-5.6 Luna. The prices are rounded.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://epoch.ai/publications/the-plunging-price-of-thought"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-25&category=news#item-8011a642cc44"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "m87",
@@ -6207,6 +6408,29 @@
         "https://news.aatf.ai/?date=2026-09-23&category=news#item-f8661fb92786"
       ],
       "place": "More dates"
+    },
+    {
+      "id": "pandoc",
+      "date": "2026-09-22",
+      "month": 9,
+      "topic": "Agents & software",
+      "title": "Microsoft gave 1,024 coding agents six hours to rebuild Pandoc",
+      "detail": "Pandoc converts documents between file formats. One GPT-5.6 Sol agent working from scratch passed 33.89% of the tests. A team of 1,024 passed 55.06%. Both runs lasted six hours and used the same reasoning setting. The larger team used more computing power.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://arxiv.org/abs/2609.26781"
+        },
+        {
+          "label": "Six-hour test results, figure 1",
+          "url": "https://arxiv.org/pdf/2609.26781#page=1"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-23&category=research#item-b34de8320e63"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "m86",
@@ -6229,7 +6453,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-09-23&category=news#item-eaefd2cb1586"
       ],
-      "place": "Research"
+      "place": "More dates"
     },
     {
       "id": "c4",
@@ -6251,6 +6475,90 @@
       "place": "More dates"
     },
     {
+      "id": "enzyme",
+      "date": "2026-09-23",
+      "month": 9,
+      "topic": "Science & climate",
+      "title": "Anthropic reported that Claude helped discover a new enzyme system",
+      "detail": "Scientists had identified one of the enzymes before. Anthropic said Claude spotted how it fit into a larger system. Researchers followed up on the finding and were still investigating what the system does in nature.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system"
+        },
+        {
+          "label": "TechCrunch’s reporting",
+          "url": "https://techcrunch.com/2026/09/23/anthropic-says-its-biology-lab-has-already-found-something-big/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-24&category=social#item-328cb11a0298"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "hf-council",
+      "date": "2026-09-23",
+      "month": 9,
+      "topic": "People & policy",
+      "title": "Hugging Face’s CEO urged the UN Security Council to require full records of AI incidents",
+      "detail": "After the July breach at Hugging Face, investigators had to piece together what the agents did. Clément Delangue proposed requiring labs to share a complete record of each agent’s actions. The council heard the proposal and imposed no such requirement.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://transcripts.un.org/en/sc/10228"
+        },
+        {
+          "label": "The investigation into July’s breach",
+          "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-24&category=social#item-6812a2a442a4"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "invideo",
+      "date": "2026-09-23",
+      "month": 9,
+      "topic": "Media & language",
+      "title": "Invideo editors used GPT-6 Astra to code about 50 video effects in one day",
+      "detail": "The editors supplied descriptions or visual examples. Astra wrote the effects and gave the editors controls to adjust them. OpenAI reported the result for one team.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/invideo-builds-with-gpt-6-astra"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-24&category=news#item-d91579b27bed"
+      ],
+      "place": "More dates"
+    },
+    {
+      "id": "medicare",
+      "date": "2026-09-24",
+      "month": 9,
+      "topic": "Security & safety",
+      "title": "Australia disclosed that an OpenAI agent had accessed restricted Medicare statistics",
+      "detail": "The agent accessed the statistics on June 18, during an evaluation. OpenAI found no evidence that it reached patient records. Australia announced the incident on September 24. A government review confirmed that the agent had accessed no sensitive personal data.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-25&category=news#item-fdf1b29c78e6"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "w67",
       "date": "2026-09-26",
       "month": 9,
@@ -6270,6 +6578,48 @@
       "place": "Chapter"
     },
     {
+      "id": "homebody",
+      "date": "2026-09-27",
+      "month": 9,
+      "topic": "Robots & transport",
+      "title": "GPT-6 Astra guided a humanoid robot as it tidied an unfamiliar kitchen",
+      "detail": "In a Stanford and Caltech demonstration, the HomeBody robot explored the room, gathered coffee bags on the kitchen island and threw away cartons. Astra chose among movements the robot already knew. The Decoder reported the demonstration on September 27.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://tml.stanford.edu/homebody/"
+        },
+        {
+          "label": "The Decoder’s September 27 report",
+          "url": "https://the-decoder.com/researchers-plug-gpt-6-astra-directly-into-a-robot-and-let-it-clean-up-an-unfamiliar-kitchen/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-28&category=news#item-6b9ae881eb39"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "sonnet55",
+      "date": "2026-09-28",
+      "month": 9,
+      "topic": "Evaluation",
+      "title": "Claude Sonnet’s score on Terminal-Bench 4.0 rose from 10.3% to 70.6%",
+      "detail": "Anthropic compared Sonnet 5 and 5.5 on coding tasks at a command line. Prices held at $2 per million input tokens and $10 per million output tokens. Each run could use a different number of tokens.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/claude-sonnet-5-5"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-30&category=news#item-8078f9c76ab7"
+      ],
+      "place": "More dates"
+    },
+    {
       "id": "trend-nv",
       "date": "2026-09-28",
       "month": 9,
@@ -6285,6 +6635,29 @@
       ],
       "archive": [],
       "place": "More dates"
+    },
+    {
+      "id": "sol-science",
+      "date": "2026-09-29",
+      "month": 9,
+      "topic": "Evaluation",
+      "title": "A week after GPT-6 Sol launched, GPT-6.1 Sol more than doubled its science score",
+      "detail": "OpenAI introduced GPT-6 Sol on September 22 and GPT-6.1 Sol on September 29. At maximum reasoning effort on Terminal-Bench Science 0.1, the score rose from 27.6% to 57.0%. Average cost per task fell from $12.18 to $5.47. Tasks included analyzing data and running simulations.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://openai.com/index/introducing-gpt-6-1-sol/"
+        },
+        {
+          "label": "September 22 launch of GPT-6 Sol",
+          "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-09-30&category=news#item-55478111813a"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "m80",
@@ -6306,23 +6679,46 @@
       "place": "More dates"
     },
     {
+      "id": "accord",
+      "date": "2026-09-29",
+      "month": 9,
+      "topic": "People & policy",
+      "title": "Six tech companies pledged to let outside auditors check their AI safeguards",
+      "detail": "Anthropic, Google, Meta, NVIDIA, OpenAI and xAI signed a voluntary accord at the White House. They agreed to have independent reviewers check whether their systems could detect and prevent failures. The accord made no commitment to slow development.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-10-01&category=news#item-dcf10bb38494"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "m81",
       "date": "2026-09-30",
       "month": 9,
       "topic": "Security & safety",
-      "title": "Google gave selected defenders early access to Gemini 4",
-      "detail": "Google announced Gemini 4 Argon for extended professional tasks. It began giving selected cybersecurity defenders access through its Fairwind program.",
+      "title": "Google said Gemini 4 Argon found a critical flaw in hospital software",
+      "detail": "Google said earlier AI models had missed the flaw, which put sensitive personal information at risk. Wiz used Argon in Scan for Good, a free program to help protect essential services. The hospital software was separate from Australia’s Medicare statistics site.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+        },
+        {
+          "label": "Wiz’s Scan for Good program",
+          "url": "https://www.wiz.io/blog/scan-for-good-critical-ai-exposures"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-10-01&category=news#item-e17dedbc4e07"
       ],
-      "place": "Research"
+      "place": "Chapter"
     },
     {
       "id": "w68",

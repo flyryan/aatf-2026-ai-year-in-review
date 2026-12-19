@@ -1,6 +1,8 @@
 # September 2026
 
-The film covers 20 stories, up from 14 in August. We chose the first 19 and added number 26, Clément Delangue’s request to the UN Security Council. The original numbers stay here for reference. The Navier–Stokes proof gets the longest sequence.
+September runs from 11:13 to 14:33. The film covers 20 stories, up from 14 in August. We chose the first 19 and added number 26, Clément Delangue’s request to the UN Security Council. Sources includes 28 more reports. The numbers below preserve the original selection order.
+
+The [storyboard](../2026-screen-script.md#september) follows event dates and rounds times to the nearest second. The [Sources buttons](../../september.html) use the exact starts in the [score](../../art/september/cues.json). Each bar lasts five thirds of a second at 144 beats per minute. The Navier–Stokes sequence starts at bar 22 and runs for 36 bars, or one minute.
 
 ## Selected for the film
 
@@ -237,6 +239,14 @@ Navier–Stokes returns to the glass of water from January. The clock starts whe
 In July, investigators struggled to reconstruct the Hugging Face attack. In August we saw what they uncovered. On September 23, the CEO asks the UN Security Council for full records of agents’ actions during incidents. The proposal would give investigators evidence to work with.
 
 The September 12 call for a slowdown and the September 29 pledge belong on separate dates. The six companies agreed to independent audits. They made no pledge to slow development. Australia’s Medicare disclosure and Google’s hospital software finding concern different systems.
+
+## How to check the comparisons
+
+- **ARC-AGI-3.** Use the row marked “max” in [ARC Prize’s table](https://arcprize.org/blog/astra). The 99.9% in the summary uses “high” for the second run. OpenAI’s software preserved the model’s reasoning between moves and shortened long histories. The experiment changed both together.
+- **Anthropic’s AI research.** The [September 17 report](https://www.anthropic.com/institute/measuring-pace-of-ai-development) compares a fixed set of tasks weighted by the time staff spent on them in July. People supervised the work at level four. Anthropic assigned no category to level five, full autonomy.
+- **GPQA Diamond.** [Epoch AI](https://epoch.ai/publications/the-plunging-price-of-thought) held accuracy at 75% and estimated a 725-fold drop. The two prices in the text are rounded. Use Epoch’s ratio directly.
+- **Pandoc.** [Figure 1](https://arxiv.org/pdf/2609.26781#page=1) compares runs with one and 1,024 agents, both using GPT-5.6 Sol at high reasoning effort for six hours. The percentages count software tests passed. They do not measure the fraction of the project the team finished.
+- **Terminal-Bench Science 0.1.** In [OpenAI’s September 29 chart](https://openai.com/index/introducing-gpt-6-1-sol/), the maximum-effort points are 27.59% at $12.1803 per task for GPT-6 Sol and 57.02% at $5.4652 for GPT-6.1 Sol. The one-week interval separates the [first launch](https://openai.com/index/introducing-gpt-6-sol-and-luna/) and the second.
 
 ## Coverage
 

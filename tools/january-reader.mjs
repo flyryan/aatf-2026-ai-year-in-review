@@ -3,6 +3,22 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const {records}=JSON.parse(readFileSync('research/2026-catalog.json','utf8'))
 const primary={
+  atlas:'World Labs’ camera demonstrations',worlds2:'Runway’s GWM Worlds 2 preview',w60:'NVIDIA’s acquisition announcement',
+  m78:'ARC Prize’s test results and costs',s46:'Anthropic’s Lean project',s47:'OpenAI’s account of the search',
+  w62:'TechCrunch’s interview with Pocket FM',w63:'Dario Amodei’s proposal','rnd-index':'Anthropic’s R&D measurements',
+  c3:'OpenAI’s September 25 disclosure',s49:'OpenAI’s announcement',gpqa:'Epoch AI’s price comparison',
+  pandoc:'Microsoft Research’s Agensh paper',enzyme:'Anthropic’s research report','hf-council':'UN Security Council transcript',
+  medicare:'Australian government review',homebody:'Stanford and Caltech’s HomeBody demonstration',
+  accord:'White House accord and signatures','sol-science':'OpenAI’s GPT-6.1 Sol results',m81:'Google’s Gemini 4 Argon announcement',
+  m82:'Anthropic’s September release notes',s44:'Google’s methane maps',s45:'Google’s account of the fly atlas',
+  astra:'OpenAI’s GPT-6 Astra launch',s48:'Beatriz Yankelevich’s experiment',w61:'Mistral’s funding announcement',
+  c1:'Suno’s v6 release',m83:'DeepSeek’s release notes',c2:'Apple’s September software release',m84:'Google’s Gemini Live release',
+  m79:'Anthropic’s Cowork update',w64:'OpenAI’s disclosure framework',global9:'Apollo Restore study',m85:'Qwen’s image editing release',
+  w66:'British Columbia’s statement',w65:'California’s disclosure laws',m87:'OpenAI’s GPT-6 Sol and Luna launch',
+  m86:'Anthropic’s Opus 5.5 pricing',c4:'Xiaomi’s model card',w67:'The Guardian’s reporting from Tarluvada',
+  'trend-nv':'TrendAI’s announcement',m80:'OpenAI’s DevDay recap','agent-hours':'OpenAI’s agent usage data',
+  sonnet55:'Anthropic’s Sonnet 5.5 results',invideo:'OpenAI’s account of the edits','daybreak-access':'OpenAI’s Daybreak pledge',
+  'math-letter':'Mathematicians’ declaration','astra-risk':'OpenAI’s risk assessment',
   's41':'Google DeepMind’s forecast tests',
   'asana':'Asana’s engineering team',
   's42':'Anthropic’s proof and verification',
@@ -147,7 +163,7 @@ function links(r,related=[]){
       if(seen.has(url))continue
       seen.add(url)
       const query=new URL(url).searchParams
-      const suffix=r.id==='gtig-may'?(query.get('category')==='news'?' · News':' · Social'):
+      const suffix=r.id==='gtig-may'||r.id==='w63'?(query.get('category')==='news'?' · News':' · Social'):
         item.archive.length>1?' ('+(i+1)+')':''
       archive.push(link(url,'AATF · '+day(query.get('date'))+suffix))
     }
@@ -158,12 +174,20 @@ function links(r,related=[]){
 function chapter(month,start,end){
   const outline=JSON.parse(readFileSync('research/outline/'+String(month).padStart(2,'0')+'.json','utf8'))
   const shots=[outline,...outline.beats].filter(b=>b.film).sort((a,b)=>a.film.order-b.film.order)
+  // The outline and visible timecodes use whole seconds. Seek to the
+  // downbeat itself so a jump never cuts into the next shot's first beat.
+  const score=month===9?JSON.parse(readFileSync('art/september/cues.json','utf8')):null
+  const barTime=bar=>start+bar*score.beats*60/score.bpm
+  if(score&&(score.start!==start||barTime(score.bars)!==end||score.shots.length!==shots.length))
+    throw Error('September score and outline differ')
   const reports=records.filter(r=>r.month===month).sort((a,b)=>a.date.localeCompare(b.date))
   const index=new Map(reports.map(r=>[r.id,r]))
   const used=new Set(['tabs'])
   let time=start
-  const sec=shots.map(({film,title,copy,refs})=>{
+  const sec=shots.map(({film,title,copy,refs,notes=[]},i)=>{
     const id=refs[0],record=index.get(id)
+    const cue=score?.shots[i],jump=cue?barTime(cue.bar):time
+    if(cue&&(cue.option!==film.option||Math.round(jump)!==time))throw Error('Check September cue '+cue.id)
     if(!record||used.has(id)||(month<6&&!extras[id]))throw Error('Check story ID '+id)
     used.add(id)
     const related=month>=5?refs.slice(1).map(ref=>{
@@ -176,8 +200,8 @@ function chapter(month,start,end){
       copy='Paul Erdős, Ronald Graham, Imre Ruzsa and Ernst Straus posed the question in 1975. '+copy
       record.sources.push({label:'1975 paper, p. 91',url:'https://static.renyi.hu/~p_erdos/1975-27.pdf#page=9'})
     }
-    const ui='<section id="story-'+id+'"><button data-jump="'+time+'" aria-label="Play '+clock(time)+' · '+html(title)+'"><span aria-hidden="true">▶</span> '+clock(time)+' · '+date+'</button>'+
-      '<h3>'+html(title)+'</h3><p>'+html(copy)+'</p>'+(extras[id]?'<p>'+html(extras[id])+'</p>':'')+links(record,related)+'</section>'
+    const ui='<section id="story-'+id+'"><button data-jump="'+jump+'" aria-label="Play '+clock(time)+' · '+html(title)+'"><span aria-hidden="true">▶</span> '+clock(time)+' · '+date+'</button>'+
+      '<h3>'+html(title)+'</h3>'+[copy,...notes,extras[id]].filter(Boolean).map(p=>'<p>'+html(p)+'</p>').join('')+links(record,related)+'</section>'
     time+=film.seconds
     return ui
   })
