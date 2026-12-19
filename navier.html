@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1923">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AATF’s 2026 AI Year in Review · Navier–Stokes</title>
+  <link rel="icon" href="./brand/favicon.png">
+  <link rel="stylesheet" href="./src/overture/opening.css">
+</head>
+<body data-state="poster" class="loading">
+  <main id="theater" aria-label="AATF’s 2026 AI Year in Review">
+    <canvas id="screen" aria-label="Skunky watches the lights trace a vortex in an observatory." role="img"></canvas>
+    <section id="poster" aria-label="Navier–Stokes, September 2026">
+      <a class="brand" href="https://news.aatf.ai/" target="_blank" rel="noopener noreferrer">
+        <img src="./brand/aatf.webp" width="64" height="64" alt="AATF">AI News Daily
+      </a>
+      <div class="cover">
+        <h1>AATF’s <span>2026</span><br>AI Year<br class="wrap"> in Review</h1>
+        <button id="start" disabled>
+          <span class="seal"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9Q6 1.8 8 3L21 10.7Q23 12 21 13.3L8 21Q6 22.2 6 20.1Z" fill="currentColor"/></svg></span>
+          <span class="invitation">Loading film</span>
+          <time datetime="PT1M">1:00</time>
+        </button>
+      </div>
+      <img class="credit" src="./brand/trendai.svg" alt="TrendAI">
+    </section>
+    <nav id="modes" aria-label="Film settings">
+      <button id="sound" aria-label="Mute" title="Mute (M)"></button>
+      <button id="reduce" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"></button>
+      <button id="expand" aria-label="Fullscreen" title="Fullscreen (F)"></button>
+    </nav>
+    <div id="bar" role="group" aria-label="Film controls" hidden>
+      <input id="position" type="range" min="0" max="60" step=".01" value="0" aria-label="Navier–Stokes playback position">
+      <div class="buttons">
+        <button id="play" aria-label="Pause" title="Pause (Space)"></button>
+        <button id="again" aria-label="Restart" title="Restart (R)"></button>
+        <button id="replay" title="Play again (R)" hidden>Play again</button>
+        <time id="elapsed">0:00 / 1:00</time>
+        <button id="info" aria-haspopup="dialog">Sources</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <p id="caption" class="sr" aria-live="polite"></p>
+    <noscript>Turn on JavaScript to watch the film.</noscript>
+  </main>
+  <dialog id="notes" aria-labelledby="heading">
+    <button autofocus id="close" aria-label="Close sources"></button>
+    <h2 id="heading">The Navier–Stokes proof</h2>
+    <p>Engineers use these equations to predict how air moves over a wing. They also describe blood flow and weather. Since the 1930s, mathematicians had asked whether smooth fluid motion could break down in three dimensions.</p>
+    <p><a href="https://www.claymath.org/millennium/navier-stokes-equation/" target="_blank" rel="noopener noreferrer">The Millennium Prize Problem</a> · <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf#page=2" target="_blank" rel="noopener noreferrer">Official problem statement</a></p>
+    <h3>September 1–5 · The search</h3>
+    <p>OpenAI used an internal model. Researchers redirected agents from other problems and used Codex to pass promising ideas between groups. The group that found the proof ran roughly 10,000 agents at once. Each lamp in the library represents one of them.</p>
+    <p>OpenAI reported 2.7 million messages and about 130 billion output tokens for Navier–Stokes alone. The report gives no GPU hours or cost. The paths between lamps illustrate the exchange of ideas.</p>
+    <p>The result builds on work by Diego Córdoba and Luis Martínez-Zoroa. The agents found a proof about 88 hours after the search began.</p>
+    <p><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">OpenAI’s account</a> · <a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/" target="_blank" rel="noopener noreferrer">Quanta’s reporting</a></p>
+    <h3>Why the equations break down</h3>
+    <p>The proof starts with a fluid at rest. A carefully chosen smooth force sets it moving. As a vortex shrinks, its speed grows without limit in finite time, even though its total kinetic energy stays finite. That gives a counterexample for the two versions of the problem that allow an external force.</p>
+    <p>The proof tells us where a mathematical model fails. Real water never reaches infinite speed. In the film, lights trace the inner flow described in the paper. We chose the scale, timing and color for the illustration.</p>
+    <p><a href="https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=3" target="_blank" rel="noopener noreferrer">The authors’ explanation</a> · <a href="https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=129" target="_blank" rel="noopener noreferrer">Equation A.7</a></p>
+    <h3>September 6–8 · Checking the proof</h3>
+    <p>GPT‑6 Astra took another 17 hours to write and check the proof in Lean, a language for computer verification. On September 8, OpenAI published the 166-page paper and the Lean project. OpenAI said it would forgo a claim to the prize.</p>
+    <p>In the closing diagram, each light represents a file. Starting with <code>NavierStokes.lean</code>, we counted 753 files connected by 1,986 direct imports within the project. We excluded external libraries. The animation follows those dependencies. The cover is our illustration.</p>
+    <p><a href="https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd" target="_blank" rel="noopener noreferrer">The Lean project</a> · <a href="https://arena.lean-lang.org/test/navier-stokes-euler/" target="_blank" rel="noopener noreferrer">Independent checks</a> · <a href="https://www.claymath.org/news/navier-stokes-announcement/" target="_blank" rel="noopener noreferrer">Clay’s announcement</a> · <a href="https://news.aatf.ai/?date=2026-09-09&amp;category=news#item-343aa7a27ef3" target="_blank" rel="noopener noreferrer">AATF’s September 9 edition</a></p>
+  </dialog>
+  <script type="module" src="./src/september/navier.ts"></script>
+</body>
+</html>

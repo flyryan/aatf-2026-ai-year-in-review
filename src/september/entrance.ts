@@ -94,7 +94,7 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
     g.globalAlpha*=k
     g.globalCompositeOperation='screen'
     spot(g,x,y,24+touch*29,21+touch*28,'#fff9bf','#feb13142','#ffa63700')
-    star(g,x,y,3.1+5.7*touch+t*.792,t*.52)
+    star(g,x,y,5.2+5.7*touch+t*.956,t*.52)
     spot(g,x,58,11,1.1+fall*2.1,'#ffd868a5','#ea913e00')
     g.restore()
     for(let n=0;n<4;n++){

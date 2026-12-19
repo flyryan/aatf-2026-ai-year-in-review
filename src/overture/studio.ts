@@ -102,7 +102,7 @@ export class Studio {
     const dive=reduced?0:through
     let scale=w/vw*lens*(vw/150)**dive*(1+back*(phone?.045:.255))
     const approach=detail?.approach??0
-    scale*=1+16*approach**3
+    scale*=1+Math.max(16,10.1/aspect)*approach**3
     const move=1-(1-ease(0,.89,dive))*(1-approach)
     const x=mix(centerX+(25-31*tall)*drift-(poster?35*(1-tall):0),gx,move)
     const y=mix(centerY+15*drift+back*28,gy+65-7*approach,move)

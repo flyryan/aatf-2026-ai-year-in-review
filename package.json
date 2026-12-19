@@ -7,6 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "outline": "python3 -B research/build.py",
     "opening": "npm run check && node tools/overture-package.mjs",
+    "navier": "npm run check && node tools/overture-package.mjs --navier",
     "january": "node tools/january-reader.mjs && npm run check && node tools/overture-package.mjs --january",
     "february": "node tools/january-reader.mjs --february && npm run check && node tools/overture-package.mjs --february",
     "march": "node tools/january-reader.mjs --march && npm run check && node tools/overture-package.mjs --march",
