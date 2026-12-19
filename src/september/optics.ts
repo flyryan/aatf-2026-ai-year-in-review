@@ -3,6 +3,7 @@ import {LightField,particles,trailVertex,trailFragment,sparksVertex,sparksFragme
 import {segments,type FlowMap,type FlowPose} from './flow-map.ts'
 import {center,screenVertex,tunnelFragment} from './entrance.ts'
 import {Library} from './library.ts'
+import {clear} from './passage.ts'
 import {water} from './light.ts'
 
 type Uniforms=Record<string,T.IUniform>
@@ -97,6 +98,7 @@ export class Optics{
     this.renderer.compile(this.dive,this.identity)
     this.renderer.compile(this.wave,this.identity)
     this.renderer.compile(this.vortex,this.identity)
+    this.library.portal.warm(this.renderer)
     this.hall(11.7)
   }
   tunnel(t:number){
@@ -111,6 +113,10 @@ export class Optics{
     return this.renderer.domElement
   }
   pool(t:number,x:number,y:number,rx:number,ry:number,turn:number){
+    if(t<clear){
+      this.library.portal.draw(this.renderer,t,this.width,this.height)
+      return this.renderer.domElement
+    }
     this.u.turntable.value=turn
     this.u.seconds.value=t
     this.u.pool.value.set(2*x/this.width-1,1-2*y/this.height,2*rx/this.width,2*ry/this.height)

@@ -1,6 +1,7 @@
 import {mix,sat,smooth,TAU} from '../stage/math.ts'
 import {travel,libraryCamera} from './camera.ts'
 import {elevation} from './streamlines.ts'
+import {mouth} from './passage.ts'
 import type {FlowPose} from './flow-map.ts'
 
 // A time-lapse of successively smaller reference fields. A single fast
@@ -19,14 +20,13 @@ export function solution(t:number):FlowPose{
   }
 }
 
-// At 29s the camera looks straight down. The projected floor circle is
-// larger than the viewport. Continue from the same radius and world angle
-// until the brass lip is out of sight. Level out over the far side.
+// The projection of the mouth stays locked to the gallery. During the
+// passage the lens itself goes below the surface (see passage.ts).
 export function chamber(w:number,h:number,t:number){
   const phone=1-smooth(.94,1.33,w/h)
   const camera=libraryCamera(t,w/h)
   const angle=-camera.orbit-camera.roll
-  const rx=h*15.22/(2*Math.tan(TAU*camera.fov/720)*camera.position[1])
+  const rx=h*mouth/(2*Math.tan(TAU*camera.fov/720)*camera.position[1])
   const rise=travel(t,[[33.31,0],[34.04,.089],[35.21,.648],[36.93,.943],[39.6,1],[41.7,.971],[45.5,.835]])
   const hero=smooth(36.33,39.38,t)*(1-smooth(40.13,42.36,t))
   const center=smooth(29.98,32.95,t)
@@ -39,7 +39,7 @@ export function chamber(w:number,h:number,t:number){
     (1+.066*hero+.037*smooth(42,46,t))
   const radius=278*S,flat=36*S
   const handoff=smooth(29.22,29.88,t)
-  const flip=smooth(29.34,30.32,t)
+  const flip=travel(t,[[30.13,0],[30.42,.78],[30.58,.977],[30.76,.99],[31.04,1]])
   const waterX=mix(rx,radius,handoff)
   const waterY=mix(waterX,flat,flip)
   const sun=smooth(33.33,37.68,t)*(1-smooth(41.48,46.49,t))
@@ -49,7 +49,7 @@ export function chamber(w:number,h:number,t:number){
   const anchor=railY*Math.sqrt(1-(dx/railX)**2)-railHeight
   // Keep the contact shadows on screen once the initial pullback clears.
   const lift=smooth(31.1,31.98,t)*Math.max(0,.843*h+anchor+281*k-.972*h)
-  const Y=h*(.5+.343*smooth(29.91,30.89,t))-lift
+  const Y=h*(.5+.343*smooth(30.19,30.98,t))-lift
   const pawX=X+dx,pawY=Y+anchor
   const full=Math.min(h*(.875-.233*phone),w*(.785+.23*phone))
   const size=full*rise*(1-lift/(h*.86))

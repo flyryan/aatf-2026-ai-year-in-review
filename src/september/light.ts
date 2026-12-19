@@ -1,3 +1,5 @@
+import {mouth,start} from './passage.ts'
+
 // Screen-facing points are placed in world space. The glass room and
 // the incoming messages use the same handedness as the vortex camera.
 export const grain=`
@@ -164,10 +166,11 @@ export const libraryFloor=water+`
 uniform float seconds;
 varying vec3 pos;
 void main(){
-  vec2 p=pos.xz/15.22;
+  vec2 p=pos.xz/${mouth};
   float r=length(p),a=atan(p.x,p.y);
   float spark=smoothstep(22.67,28.25,seconds);
   if(r<1.){
+    if(seconds>${start})discard;
     vec3 pool=whorl(p,seconds,.71+.19*spark,.09+spark*.947);
     gl_FragColor=vec4(pool,1.);
   } else {

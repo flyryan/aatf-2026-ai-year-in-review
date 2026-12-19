@@ -30,6 +30,7 @@ args=argparse.ArgumentParser()
 args.add_argument("--portrait",action="store_true")
 args.add_argument("--window-study",action="store_true",help="Record only the separate window-light preview")
 args.add_argument("--navier",action="store_true",help="Record September's Navier–Stokes feature")
+args.add_argument("--portal",action="store_true",help="Review the library to observatory move in --navier at 60 fps")
 args.add_argument("--january",action="store_true")
 args.add_argument("--february",action="store_true")
 args.add_argument("--august",action="store_true")
@@ -51,6 +52,8 @@ args.add_argument("--flight",action="store_true")
 args.add_argument("--puzzle",action="store_true")
 args.add_argument("--threads",type=int,default=0,help="Limit FFmpeg worker threads. Zero selects automatically.")
 opts=args.parse_args()
+if opts.portal and not opts.navier:
+    args.error('Use --navier --portal for the water transition.')
 if opts.threads<0:
     args.error('The thread count must be nonnegative.')
 if opts.glasswing and (not opts.april or opts.chapter or opts.rally):
@@ -159,6 +162,11 @@ if opts.window_study or opts.navier:
         duration=60
         extra=["-t","60","-force_key_frames","4,7,10,13,16,20,23,26,29,32,35,38,42,46,48,53,57"]
     stem=base+("-Portrait" if opts.portrait else "")
+    if opts.portal:
+        stem+="-Portal"
+        offset,duration,fps=24,12,60
+        w,h=(900,1600) if opts.portrait else (1600,900)
+        extra=["-t","12","-af","afade=t=in:d=0.07,afade=t=out:st=11.75:d=0.25"]
 temporary=directory/(stem+".mp4")
 start=monotonic()
 with sync_playwright() as pw:

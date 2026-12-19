@@ -69,7 +69,7 @@ async function trial(flat,width,height,full){
   }
   await p.click('#screen')
   assert.equal(await p.evaluate(()=>track.paused),true)
-  for(const t of [18.48,28.99,39.52,50.87,58.36,2.07,38.63]){
+  for(const t of [18.48,28.99,29.82,30.54,31.27,33.35,39.52,50.87,58.36,2.07,38.63]){
     await p.evaluate(t=>{
       const el=document.querySelector('#position')
       el.value=t;el.dispatchEvent(new Event('input'))

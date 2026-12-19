@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {Portal} from './portal.ts'
 import {bays,ceiling,floorHeight,levels,libraryCamera,radius} from './camera.ts'
 import {boothVertex,brass,bookcase,cupola,libraryFloor} from './light.ts'
 import {stations,routes} from './signals.ts'
@@ -52,6 +53,7 @@ export function align(c:T.PerspectiveCamera,t:number,w:number,h:number){
 
 export class Library{
   private world=new T.Scene()
+  portal=new Portal(this.world)
   private eye=new T.PerspectiveCamera(61,16/9,.05,135)
   private book:T.Texture
   private uniforms={seconds:{value:0},viewport:{value:new T.Vector2()}}
@@ -133,6 +135,7 @@ export class Library{
   draw(renderer:T.WebGLRenderer,t:number,w:number,h:number){
     const c=this.eye
     align(c,t,w,h)
+    this.portal.prepare(t,h)
     this.uniforms.viewport.value.set(w,h)
     this.uniforms.seconds.value=t
     renderer.render(this.world,c)
@@ -146,6 +149,7 @@ export class Library{
       if(mesh instanceof T.InstancedMesh)mesh.dispose()
     })
     materials.forEach(m=>m.dispose())
+    this.portal.dispose()
     this.book.dispose()
   }
 }
