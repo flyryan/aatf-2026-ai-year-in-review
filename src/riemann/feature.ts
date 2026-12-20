@@ -16,6 +16,7 @@ import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
 import {television} from './switch.ts'
+import {stageTime,credit} from './interview.ts'
 import {clock,dialCamera,clearDials} from './ephemeris.ts'
 import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
@@ -93,9 +94,10 @@ export class Riemann{
     const poster=seconds<0
     // Start at the same end of the bridge as the first frame. A closer
     // crop of the pub makes the camera jump backwards on Play.
-    const t=poster?0:reduced?stillTime(seconds):seconds
-    if((reduced||poster)&&this.still===t)return
-    this.still=reduced||poster?t:undefined
+    const elapsed=poster?0:reduced?stillTime(seconds):seconds
+    const t=stageTime(elapsed)
+    if((reduced||poster)&&this.still===elapsed)return
+    this.still=reduced||poster?elapsed:undefined
     c.save()
     c.scale(v.q,v.q)
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
@@ -122,14 +124,15 @@ export class Riemann{
         const r=f.r*ease(34.05,34.52,t)
         c.beginPath();c.ellipse(f.x,f.y,r,r*.9696,0,0,TAU);c.clip()
       }
-      const {x,y,k}=dialCamera(v,t),s=dialCamera(v,Math.min(50.66,t))
-      if(t<53.22)universe(c,this.art,v,s.x,s.y,t,.27*ease(34,37.9,t)+.018*(t-37),.45*ease(34.2,37.24,t)+.022*(t-37))
+      const {x,y,k}=dialCamera(v,t,elapsed),s=dialCamera(v,Math.min(50.66,t),elapsed)
+      if(t<53.22)universe(c,this.art,v,s.x,s.y,elapsed,.27*ease(34,37.9,t)+.018*(elapsed-37),.45*ease(34.2,37.24,t)+.022*(elapsed-37))
       if(t>50.63)highair(c,v,t,this.art)
       if(t<52.85){
-        clock(c,v,t,this.art)
-        sparks(c,x,y,405*k,t,.03*t,.23,ease(35,36.5,t)*(1-ease(51.15,52.8,t)))
+        sparks(c,x,y,405*k,elapsed,.03*elapsed,.23,ease(35,36.5,t)*(1-ease(51.15,52.8,t)))
+        clock(c,v,t,this.art,elapsed,reduced)
       }
       vignette(c,v,.49)
+      credit(c,v,elapsed,x,y,k)
       flash(c,v,.54*(1-ease(34.46,35.37,t)),'#ffb746')
       c.restore()
     }
@@ -166,7 +169,7 @@ export class Riemann{
         clouds(c,v,t,g,this.art,true)
       })
     }
-    if(!poster)captions(c,v,t)
+    if(!poster)captions(c,v,elapsed)
     c.restore()
   }
 }

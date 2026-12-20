@@ -1,6 +1,10 @@
 {
-  "duration": 144,
+  "duration": 154,
   "switchOff": 15.46,
+  "interview": {
+    "at": 43.76,
+    "duration": 10
+  },
   "cuts": {
     "rain": 0,
     "sill": 5.2,
@@ -13,17 +17,19 @@
     "crossing": 34,
     "years": 36,
     "numberphile": 43,
-    "duet": 52,
-    "dance": 58,
-    "question": 64,
-    "saha": 69,
-    "loom": 75,
-    "replay": 84,
-    "certified": 90,
-    "theorem": 98,
-    "primes": 105,
-    "corollaries": 113,
-    "earthquake": 121,
-    "dawn": 127
+    "outlook": 53,
+    "days": 55,
+    "duet": 62,
+    "dance": 68,
+    "question": 74,
+    "saha": 79,
+    "loom": 85,
+    "replay": 94,
+    "certified": 100,
+    "theorem": 108,
+    "primes": 115,
+    "corollaries": 123,
+    "earthquake": 131,
+    "dawn": 137
   }
 }

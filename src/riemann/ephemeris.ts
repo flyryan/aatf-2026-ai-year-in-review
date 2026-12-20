@@ -3,13 +3,14 @@ import {lights,glass} from '../october/shutters.ts'
 import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,pen,sparkle,track} from './light.ts'
 import {metal,ring,armillary} from './brass.ts'
+import {filmTime,comparison,documentary,closeUp,lastFrame,outlook,squareOn} from './interview.ts'
 import type {Art} from './art.ts'
 
 // Dates are recorded by light, one sector for every year since the
 // conjecture, then a smaller circle for the days since Numberphile.
 export const years=2026-1859
 export const days=(Date.UTC(2026,10,20)-Date.UTC(2026,9,15))/86400000
-const sweep=(t:number,n:number)=>n===years?ease(35.97,40.04,t):ease(44.32,48.52,t)
+const sweep=(t:number,n:number)=>n===years?ease(35.97,40.04,t):ease(44.78,48.52,t)
 export const illuminated=(t:number,n:number)=>Math.floor(n*sweep(t,n)+1e-9)
 const faceRadius=271
 const point=(a:number,r:number):Point=>[Math.sin(a)*r,-Math.cos(a)*r]
@@ -203,33 +204,51 @@ function meridian(c:C,t:number){
   c.restore()
 }
 
-function face(c:C,art:Art,t:number,n:number){
-  c.drawImage(dial(art,n),-372,-372,744,744)
-  hand(c,t,n)
-  const daysFace=n===days
-  if(!daysFace)meridian(c,t)
+// The centre is a brass register. At the first beat after Tao, the
+// far side names his horizon. It turns once, carrying the unit with it.
+function register(c:C,n:number){
+  const daysFace=n===days,forecast=n===outlook
   const warm=daysFace?'#fff3ce':'#fee099'
-  const year=daysFace?'OCT 15  –  NOV 20':'1859  –  2026'
-  const arrive=daysFace?ease(43.73,44.38,t):revealYear(t)
-  dissolve(c,arrive,()=>{
-    const typesize=daysFace?172:156
-    const score=String(n)
-    spot(c,0,0,179,181,'#0e203306','#0d1929b1','#10203300')
-    text(c,year,0,-109,daysFace?24:28,'#ffdc8f','600 Jet','center',236)
-    for(const [dy,col] of [[6,'#1b1020'],[2,'#804627'],[0,'#fff7d3']] as const){
-      text(c,score,0,44+dy,typesize,col,'900 Gotham','center',298)
-    }
-    text(c,daysFace?'days':'years',0,113,56,warm,'700 Gotham','center')
-    line(c,[-100,underline],[100,underline],1.4,'#eabb65')
-    sparkle(c,0,underline,16,0,'#fff7c9')
-  })
-  // The turned glass catches a single moving reflection.
-  const pos=260*Math.sin(t*1.456)
-  const light=tint(c,pos-85,-355,pos+318,355,'#e0faff00','#fcf4dd00','#ffdf9919','#fff1d604','#fff6bf00')
-  oval(c,0,0,319,319,light)
+  const year=forecast?'2026  –  2050':daysFace?'OCT 15  –  NOV 20':'1859  –  2026'
+  const typesize=daysFace?172:156
+  const score=String(n)
+  spot(c,0,0,179,181,'#0e203306','#0d1929b1','#10203300')
+  text(c,year,0,-109,daysFace?24:28,'#ffdc8f','600 Jet','center',236)
+  for(const [dy,col] of [[6,'#1b1020'],[2,'#804627'],[0,'#fff7d3']] as const){
+    text(c,score,0,44+dy,typesize,col,'900 Gotham','center',298)
+  }
+  text(c,daysFace?'days':'years',0,113,56,warm,'700 Gotham','center')
+  line(c,[-100,underline],[100,underline],1.4,'#eabb65')
+  sparkle(c,0,underline,16,0,'#fff7c9')
 }
 
-export function dialCamera(v:View,t:number){
+function face(c:C,art:Art,t:number,n:number,s:number,low:boolean){
+  c.drawImage(dial(art,n),-372,-372,744,744)
+  hand(c,t,n)
+  if(n===years){
+    meridian(c,t)
+    dissolve(c,revealYear(t),()=>register(c,years))
+  }else{
+    const u=comparison(s),a=Math.PI*u
+    dissolve(c,ease(lastFrame+.24,lastFrame+.46,s),()=>{
+      // Foreshorten about a horizontal axle, keeping the date, number
+      // and unit together. The rim and the hand stay in the same plane.
+      const side=Math.sin(a)
+      dissolve(c,Math.min(1,side*2),()=>{
+        oval(c,0,0,184,181*Math.abs(Math.cos(a))+8*side,'#091931',0,3*side,'#e6b66e')
+      })
+      c.scale(1,Math.max(.0001,Math.abs(Math.cos(a))))
+      register(c,u<.5?outlook:days)
+    })
+  }
+  // The turned glass catches a single moving reflection.
+  const pos=260*Math.sin(s*1.456)
+  const light=tint(c,pos-85,-355,pos+318,355,'#e0faff00','#fcf4dd00','#ffdf9919','#fff1d604','#fff6bf00')
+  oval(c,0,0,319,319,light)
+  if(n===days)documentary(c,art.numberphile,s,low)
+}
+
+export function dialCamera(v:View,t:number,s=filmTime(t)){
   const {w,h,portrait:p}=v
   // Keep the outer brass orbit clear of the last line of type. Pull back
   // before the two birds leave the glass, then follow their ascent.
@@ -240,18 +259,23 @@ export function dialCamera(v:View,t:number){
   const zoom=track(t,[[34.2,.093],[35.21,.47,.687],[36.21,.985,.092],[38.81,1.032],[41.53,1.087],[43.41,.936],[45.74,1],[48.23,1.038],[50.68,.943,-.091],[52.8,.571]])
   const roll=track(t,[[34.43,-.68],[36.9,-.018,.02],[39,.01],[41.6,-.02],[43.48,.22],[44.97,.006,-.009],[47,-.008],[50,.011],[52.96,-.37]])
   const twist=track(t,[[34.18,-1.08],[36.95,-.12,.061],[39.12,.044],[41.83,.005],[43.377,1.57,2.63],[44.98,Math.PI+.02],[47.42,Math.PI-.108],[50.5,Math.PI+.02],[52.86,Math.PI-.788]])
-  return {x,y,k:scale*zoom,roll,twist}
+  const open=closeUp(s),aligned=squareOn(s)
+  if(!open&&!aligned)return {x,y,k:scale*zoom,roll,twist}
+  const size=Math.min(w*(p?.43:.238),h*(p?.217:.371))/410
+  return {x:mix(x,w*(p?.5:.714),open),y:mix(y,h*(p?.628:.43),open),
+    k:mix(scale*zoom,size,open),roll:roll*(1-aligned),twist:mix(twist,Math.PI,aligned)}
 }
 
-export function clock(c:C,v:View,t:number,art:Art){
-  const {x,y,k,roll,twist}=dialCamera(v,t)
+export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
+  const {x,y,k,roll,twist}=dialCamera(v,t,s)
   c.save()
   c.translate(x,y);c.scale(k,k);c.rotate(roll)
   const faceOn=Math.abs(Math.cos(twist)),side=Math.sin(twist)
   const cross=ease(35.26,37.83,t)
   const rings=(front:boolean)=>{
-    armillary(c,435,.355+Math.sin(t)*.169,.55+.169*t,front,6.2,-.137*t,cross)
-    armillary(c,512,.704+.247*Math.cos(t*1.31),-1.08-.144*t,front,6.86,-.16*t,cross)
+    const open=closeUp(s)
+    armillary(c,435,(.355+Math.sin(s)*.169)*(1-.62*open),.55+.169*s,front,6.2,-.137*s,cross)
+    armillary(c,512,(.704+.247*Math.cos(s*1.31))*(1-.69*open),-1.08-.144*s,front,6.86,-.16*s,cross)
   }
   rings(false)
   const dark=tint(c,0,-386,0,386,'#412a22','#b37839','#563118','#ffe98d','#41251d','#945f2e','#191722')
@@ -265,8 +289,8 @@ export function clock(c:C,v:View,t:number,art:Art){
     c.save()
     c.translate(side*21*(Math.cos(twist)<0?-1:1),0)
     c.scale(faceOn,1)
-    if(k<4)ring(c,art,1,410,.104*t)
-    face(c,art,t,Math.cos(twist)>0?years:days)
+    if(k<4)ring(c,art,1,410,.104*s)
+    face(c,art,t,Math.cos(twist)>0?years:days,s,low)
     c.restore()
   }
   if(k<3.4)rings(true)

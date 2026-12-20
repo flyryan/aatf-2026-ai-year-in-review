@@ -23,7 +23,7 @@ music = SimpleNamespace(**runpy.run_path(str(here / "riemann-score.py")))
 fx, sr, stems, duration = music.fx, music.sr, music.stems, music.duration
 band, sec, smooth, tau = fx.filter_band, fx.seconds, fx.ease, fx.tau
 save = music.orch.parts.save
-edit = music.cues
+edit = music.cuts
 
 
 @cache
@@ -231,7 +231,7 @@ def clocks(f, q):
         f.add(at-.932, x, -31.39, (side*.774, -side*.533), .799, .744, .214)
     glint(f, at, 81, -34.57, (.56, .03), 1.147, True)
     glint(f, at+.11, 79, -33.96, (.14, -.46), 1.71)
-    sweep(f, q["days"], [86, 90, 93, 95, 83, 81, 88, 93, 95, 90, 98], -38.51)
+    sweep(f, [t+music.insert for t in q["days"]], [86, 90, 93, 95, 83, 81, 88, 93, 95, 90, 98], -38.51)
     # The inner wire reads top to bottom over the much quicker sweep.
     # Those seven accents follow the turn in the melody from A to B minor.
     for i, (t, key) in enumerate(zip(q["meridian"], [97, 93, 88, 85, 83, 81, 78])):
@@ -239,6 +239,21 @@ def clocks(f, q):
     last = q["meridian"][-1]
     glint(f, last, 90, -39.5, .24, 1.163)
     f.gleam(last-.13, .775, -43.7, (.22, .056), 81)
+
+
+def numberphile(f):
+    # The same room tone and all 224 frames. With one voice in the master
+    # the speaker stays in sync during mute, seek and reduced motion.
+    take = json.loads((music.art.parent/"october"/"numberphile.json").read_text())
+    voice = read("numberphile")
+    assert len(voice)*take["fps"] == sr*take["frames"]
+    at = music.edit["interview"]["at"] + take["lead"]
+    f.add(at, voice, -13.8, 0, .004, .05, 0)
+    # Let the question land. Only the inner register turns this time.
+    glint(f, edit["outlook"]+.36, 86, -36.4, .14, 1.15)
+    crosswind(f, edit["days"]-.25, .721, -30.08, (.14, .22), 2620)
+    f.add(edit["days"]+.052, clip("catch", .8, 168, 3480, .082, .29),
+          -34.12, .15, .014, .105, .18)
 
 
 def wings(f, peaks, chase):
@@ -533,11 +548,12 @@ def effects():
     q = json.loads(events())
     # A fixed seed for each shot. A change at the pub must not change the
     # flight. Track uses two seconds of pre-roll for backward envelopes.
-    desk = fx.Track(np.zeros(((duration+2)*sr, 2)), 0)
+    bus = np.zeros(((duration+2)*sr, 2))
     for i, perform in enumerate((evening, horizon, clocks, waltz, fracture, checks, anthem, causeway, flight)):
-        desk.rng = np.random.default_rng(20261119+i)
-        perform(desk, q)
-    out = music.o.band(desk.bus[sr*2:], 27, 15800)
+        offset = 0 if perform in (evening, horizon, clocks) else music.insert
+        perform(fx.Track(bus[offset*sr:], 20261119+i), q)
+    numberphile(fx.Track(bus, 20261015))
+    out = music.o.band(bus[sr*2:], 27, 15800)
     t = np.arange(len(out))/sr
     envelope = 1-smooth((t-15.921)/.076)+smooth((t-edit["post"])/.313)
     out *= (envelope*smooth((duration-.02-t)/.48))[:, None]
@@ -568,6 +584,8 @@ def check_mix(x, foley):
         else:
             assert loss > -4.5 and sfx > -55 and level > -49
     for at in [34, 71.7, 89.51, 97.91, 123.75, 128.33, 130.92, 132.75, 142.66]:
+        if at > edit["numberphile"]:
+            at += music.insert
         assert rms(foley[round(sr*at):round(sr*(at+.19))]) > -37
 
 

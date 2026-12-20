@@ -34,7 +34,7 @@ const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).m
 const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
 const full=cuts.indexOf(latest)>=cuts.indexOf('september')
 const audio=(riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
-const names=riemann?[...media('riemann'),'october/vault.webp']:navier?
+const names=riemann?[...media('riemann'),'october/vault.webp','october/numberphile.webp']:navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
 if(full&&!navier)for(const image of standaloneLondon){

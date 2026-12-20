@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import {view} from '../src/riemann/light.ts'
 import {bound,lights,glass} from '../src/october/shutters.ts'
 import {years,days,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
+import {stageTime,filmTime,imageLevel,comparison,excerpt,lastFrame,outlook} from '../src/riemann/interview.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {pubCamera,pint} from '../src/riemann/tavern.ts'
@@ -110,12 +111,44 @@ test('one lamp per year, then one lamp per day between the interview and announc
   }
 })
 
+test('Numberphile plays at native speed in the stationary glass before 24 years turns into 36 days',()=>{
+  assert.equal(excerpt.at,44)
+  assert.equal(lastFrame-excerpt.at,8.96)
+  assert.equal(outlook,24)
+  assert.equal(days,36)
+  assert.equal(stageTime(cuts.duet),52)
+  assert.equal(filmTime(stageTime(length)),length)
+  for(const [w,h] of [[1920,1080],[844,390],[1161,1000],[1159,1000],[390,844]]){
+    const v=view(w,h)
+    const dial=s=>dialCamera(v,stageTime(s),s)
+    const locked=dial(excerpt.at)
+    const {x,y,k}=locked
+    assert.ok(x-306*k>0&&x+306*k<v.w&&y-306*k>0&&y+306*k<v.h)
+    for(let i=0;i<224;i++){
+      const s=excerpt.at+(i+.5)/25
+      assert.equal(imageLevel(s),1)
+      assert.deepEqual(dial(s),locked)
+    }
+    for(let t=excerpt.at;t<55.12;t+=.02){
+      assert.ok(Math.abs(dial(t).roll)<1e-10&&Math.abs(dial(t).twist-Math.PI)<1e-10)
+    }
+  }
+  assert.equal(imageLevel(53.2),0)
+  assert.equal(comparison(54.4),0)
+  assert.equal(comparison(55.12),1)
+  const caption=t=>copyAt(t,1280,720).words
+  assert.equal(caption(48.05),'On the Riemann hypothesis')
+  assert.ok(!caption(51).includes('Who knows'))
+  assert.ok(caption(52.5).includes('Who knows'))
+  assert.equal(caption(53.9),'')
+})
+
 test('the orbit leaves room for the captions right up to the flight out of the dial',()=>{
   for(const [w,h] of [[1920,1080],[1512,715],[1366,1024],[1161,1000],[1159,1000],[768,1024],[1080,1920],[390,852]]){
     const v=view(w,h)
-    for(const [start,end,space] of [[36.46,42.15,.35],[43.89,50.81,.39]]){
+    for(const [start,end,space] of [[36.46,42.15,.35],[43.89,53.35,.35],[54.94,60.81,.39]]){
       for(let t=start;t<end;t+=1/60){
-        const {x,y,k}=dialCamera(v,t)
+        const {x,y,k}=dialCamera(v,stageTime(t),t)
         const radius=525*k // outer band plus its raised edge
         if(v.portrait){
           assert.ok(y-radius>v.h*space,'orbit behind type at '+t)
@@ -225,7 +258,7 @@ test('one light per Lean file, and both verification waves clear every file befo
   assert.equal(fileCount,175187)
   assert.equal(xyz.length,3*fileCount)
   assert.ok(xyz.every(Number.isFinite))
-  const start=waves(cuts.replay),end=waves(cuts.certified)
+  const start=waves(stageTime(cuts.replay)),end=waves(stageTime(cuts.certified))
   assert.equal(order.length,fileCount)
   assert.ok(order.every((n,i)=>start.reveal>n+seed[i]*17))
   assert.ok(order.every(n=>start.inbound>n&&end.inbound<n))
@@ -310,7 +343,7 @@ test('every prime in the pass has a plate, the beam strikes each on time and rea
     assert.deepEqual(p(0),road(a.at))
     assert.equal(answer(a,0),ignition(a.at))
     assert.equal(answer(a,a.touch),a.arrival)
-    assert.ok(answer(a,a.len)<cuts.dawn)
+    assert.ok(answer(a,a.len)<stageTime(cuts.dawn))
   }
   const b=bridgeGeometry()
   const pos=b.getAttribute('position')
@@ -705,11 +738,14 @@ test('each headline has identical words on a phone and leaves a beat before the 
   let prior='',pause=0,headlines=0
   for(let n=0;n<length*30;n++){
     const t=n/30
-    const {shade,words}=copyAt(t,1920,1080)
+    const desktop=copyAt(t,1920,1080)
+    const {shade}=desktop
+    // The speaker stays on screen through the breath between sentences.
+    const words=desktop.words.replace(/^On the Riemann hypothesis ?/,'')
     const phone=copyAt(t,390,844)
-    assert.equal(words,phone.words,'mismatched copy at '+t)
+    assert.equal(desktop.words,phone.words,'mismatched copy at '+t)
     assert.equal(shade,phone.shade)
-    if(t>=36.3&&t<96.82)assert.ok(shade>=.875,'shadow blink at '+t)
+    if(t>=36.3&&t<106.82)assert.ok(shade>=.875,'shadow blink at '+t)
     if(!words){pause++;continue}
     if(prior&&!words.startsWith(prior)&&!prior.startsWith(words)){
       assert.ok(pause>=12,'missing hold before '+words)
@@ -717,25 +753,27 @@ test('each headline has identical words on a phone and leaves a beat before the 
     }
     prior=words;pause=0
   }
-  assert.equal(headlines,13)
+  assert.equal(headlines,15)
 })
 test('reduced motion keeps Skunky in frame for the catch and waits for each second line',()=>{
   assert.ok(stillTime(32.6)>32.4&&stillTime(32.6)<33.49)
   assert.ok(stillTime(37)<readEnd&&stillTime(40)>readEnd)
-  for(const [before,after,copy] of [[46,48,'36 days'],[77,80,'175,187'],[107,109,'margin of error'],[115,118,'that assumption']]){
+  for(const [before,after,copy] of [[51,52.5,'Who knows?'],[53,56,'36 days'],[87,90,'175,187'],[117,119,'margin of error'],[125,128,'that assumption']]){
     for(const [w,h] of [[1920,1080],[390,844]]){
       assert.ok(!copyAt(stillTime(before),w,h).words.includes(copy))
       assert.ok(copyAt(stillTime(after),w,h).words.includes(copy))
     }
   }
-  assert.ok(stillTime(length)>142.7)
+  assert.ok(stillTime(length)>152.7)
 })
 
 test('the central measurements retain their meaning and chronology in the film',()=>{
   const copy=t=>copyAt(stillTime(t),1280,720).words
   assert.match(copy(cuts.years),/He thought they all lined up/)
   assert.ok(copy(cuts.primes).startsWith(primelights.length+' of the first '+tiles+' numbers are prime.'))
-  assert.match(copy(cuts.numberphile+4),/getting closer to a proof in 2050.*36 days after the interview aired/)
+  assert.match(copy(cuts.numberphile+4),/beyond current AI is needed/)
+  assert.match(copy(52.6),/maybe .* in 2050 or something .* Who knows/)
+  assert.match(copy(cuts.days),/36 days after the interview aired/)
   assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
   assert.match(copy(cuts.loom+4),/17 million lines\. One light for each of the 175,187 files/)
   const numbers=readFileSync('riemann.html','utf8').match(/([\d,]+) lines, including ([\d,]+) lines of code and ([\d,]+) blank lines/)

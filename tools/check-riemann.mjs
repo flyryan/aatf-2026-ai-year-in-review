@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 import {chromium,webkit} from '@playwright/test'
+import interview from '../art/october/numberphile.json' with {type:'json'}
 import edit from '../art/riemann/edit.json' with {type:'json'}
 
 const safari=process.argv.includes('--webkit')
@@ -16,6 +17,12 @@ try{
   page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url().slice(0,168))})
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,168))})
   await page.addInitScript(forceCanvas=>{
+    const create=document.createElement
+    document.createElement=function(...args){
+      const node=create.apply(this,args)
+      if(node instanceof HTMLVideoElement)window.interview=node
+      return node
+    }
     const Audio=window.Audio
     window.Audio=class extends Audio{constructor(...a){super(...a);window.music=this}}
     const get=HTMLCanvasElement.prototype.getContext
@@ -80,13 +87,31 @@ try{
   await page.waitForFunction(()=>music.currentTime>.2)
   await page.keyboard.press('k')
   assert.equal(await page.evaluate(()=>music.paused&&!music.muted),true)
-  assert.match(await seek(136),/city/)
+  assert.match(await seek(146),/city/)
   assert.match(await seek(2),/mathematicians/)
   assert.match(await seek(17),/dark/)
   assert.match(await seek(19),/Armstrong/)
   assert.match(await seek(26),/Claude/)
-  assert.match(await seek(82),/175,187/)
-  assert.match(await seek(101),/Proved/)
+  // The master carries the sole speaking voice even on a backward seek.
+  {
+    const start=edit.interview.at+interview.lead
+    const text=await seek(start+2)
+    assert.match(text,/Terence Tao.*Numberphile/)
+    await page.waitForFunction(()=>window.interview?.readyState>=2&&!interview.seeking&&Math.abs(interview.currentTime-2)<.05)
+    const info=await page.evaluate(()=>[interview.paused,interview.playsInline,interview.muted,interview.duration])
+    assert.deepEqual(info,[true,true,true,interview.frames/interview.fps])
+    await page.keyboard.press('k')
+    await page.waitForFunction(t=>music.currentTime>t+2.7&&!music.paused&&!interview.paused&&
+      !interview.seeking&&Math.abs(music.currentTime-t-interview.currentTime)<.1,start)
+    await page.keyboard.press('k')
+    await page.waitForFunction(()=>music.paused&&interview.paused)
+    await seek(start+.32)
+    await page.waitForFunction(()=>interview.paused&&!interview.seeking&&Math.abs(interview.currentTime-.32)<.05)
+    assert.match(await seek(56),/36 days/)
+    assert.ok(await page.evaluate(()=>interview.paused))
+  }
+  assert.match(await seek(92),/175,187/)
+  assert.match(await seek(111),/Proved/)
   await press('info')
   assert.ok(await page.locator('#notes[open] a').count()>=18)
   await press('close')
@@ -140,7 +165,7 @@ async function contrast([width,height]){
     boxes.push([word,Math.floor(left),Math.ceil(left+span),Math.floor((y-a.actualBoundingBoxAscent)*m.d+m.f),Math.ceil((y+a.actualBoundingBoxDescent)*m.d+m.f)])
   }
   try{
-    for(const at of [1.74,4.7,7,11,37,41.5,48,50.51,53.2,55.2,56,59,62,67.8,72,79,82,84.72,86,88.72,91,93.5,95.4,109,118,123]){
+    for(const at of [1.74,4.7,7,11,37,41.5,45,46.9,50.4,52.52,55.6,58,60.51,63.2,65.2,66,69,72,77.8,82,89,92,94.72,96,98.72,101,103.5,105.4,119,128,133]){
       boxes.length=0
       ink.resetTransform()
       ink.clearRect(0,0,width,height)

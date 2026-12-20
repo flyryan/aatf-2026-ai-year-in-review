@@ -38,7 +38,7 @@ export class Footage {
     return this.loading
   }
 
-  frame(still:HTMLImageElement,low:boolean){
+  frame(still:HTMLImageElement|HTMLCanvasElement,low:boolean){
     const v=this.video
     if(low||!v||v.error)return still
     return v.readyState>=2?v:this.held??still

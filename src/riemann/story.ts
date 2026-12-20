@@ -1,6 +1,7 @@
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {type C,type as text,windowed,ease} from '../overture/paint.ts'
 import {type View,dissolve} from './light.ts'
+import {stageTime,filmTime} from './interview.ts'
 import {handle,words} from './letter.ts'
 
 export const {duration:length,cuts}=edit
@@ -12,7 +13,10 @@ export const cues:[number,string][]=[
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
   [cuts.years,'In 1859, Bernhard Riemann linked primes to a set of points. He thought they all lined up. The dial lights up once for every year until 2026, 167 years in all.'],
-  [cuts.numberphile,'Terence Tao imagined people and AI getting closer to a proof in 2050. Alpöge announced a proof 36 days after Tao’s Numberphile interview aired on October 15.'],
+  [cuts.numberphile,'Terence Tao on the Riemann hypothesis, Numberphile, October 15, 2026. “I mean, something beyond current AI is needed.'],
+  [48.28,'So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”'],
+  [cuts.outlook,'2050 was 24 years away.'],
+  [cuts.days,'Alpöge announced a proof just 36 days after the interview aired.'],
   [cuts.duet,'Anthropic mathematician Levent Alpöge and Claude spent six weeks building the proof together. Two paper swallows weave between the telescopes.'],
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
   [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?”'],
@@ -31,11 +35,13 @@ export const cues:[number,string][]=[
 const stills=[
   [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],
   [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
-  [36,37.89],[39.15,40.44],[43,45.35],[47,48.81],
+  [36,37.89],[39.15,40.44],[43,46.21],[48.28,50.67],[52,52.58],[53,53.85],[55,58.81],
+  ...[
   [52,55.52],[58,62.74],[64,65.71],[69,71.73],
   [75,77.27],[78.6,81.78],[84,87.74],[90,94.72],[98,101.66],
   [105,106.47],[107.67,110.95],[113,114.59],[116.63,119.88],[121,124.45],
   [127,130.66],[134,137.46],[139,139.98],[141.6,143.08]
+  ].map(pair=>pair.map(filmTime))
 ]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
@@ -55,14 +61,17 @@ function shadow(c:C,{w,h,portrait}:View,a:number){
     c.fillStyle=g;c.fillRect(0,0,w,h)
   })
 }
-type Layout={wide:string[],narrow:string[],high?:boolean,by?:string,sign?:string,after?:{lines:string[],opacity:number}}
+type Lines={wide:string[],narrow:string[]}
+type Layout=Lines&{high?:boolean,by?:string,sign?:string,after?:{lines:string[],opacity:number},
+  reading?:{other:Lines,opacity:number,last:number}}
 function block(c:C,v:View,copy:Layout,at:number){
   const {w,h,portrait:p}=v,lines=p?copy.narrow:copy.wide
   const align=p?'center':'left'
   const x=w*(p?.5:.055),limit=w*(p?.923:.357)
   let y=p?Math.min((copy.high?.082:.108)*h,w*.19):h*.114
   let size=Math.min(p?.062*w:.033*w,p?h*(copy.high?.043:.048):h*.056)
-  for(const line of lines){
+  const other=copy.reading?.other
+  for(const line of other?lines.concat(p?other.narrow:other.wide):lines){
     c.font=(line[0]==='*'?'900 ':'700 ')+size+'px Gotham'
     size*=Math.min(1,limit/c.measureText(line.replace(/^\*/,'')).width)
   }
@@ -71,7 +80,9 @@ function block(c:C,v:View,copy:Layout,at:number){
       text(c,copy.by,x,y,size*.596,'#ffd27c','700 Jet',align,limit)
       y+=size*1.31
     }else y+=size*.48
-    for(const line of lines){
+    if(copy.reading)c.globalAlpha*=copy.reading.opacity
+    for(const [i,line] of lines.entries()){
+      if(copy.reading&&i===lines.length-1)c.globalAlpha*=copy.reading.last
       const gold=line[0]==='*'
       text(c,gold?line.slice(1):line,x,y,size,gold?'#ffd27c':'#fff8e8',gold?'900 Gotham':'700 Gotham',align)
       y+=size*1.142
@@ -86,7 +97,8 @@ function block(c:C,v:View,copy:Layout,at:number){
     })
   })
 }
-export function captions(c:C,v:View,t:number){
+export function captions(c:C,v:View,elapsed:number){
+  const t=stageTime(elapsed)
   // One continuous shade across both responses, including the camera
   // move from Skunky’s eye through the surface of the crystal.
   if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8))
@@ -109,12 +121,30 @@ export function captions(c:C,v:View,t:number){
       wide:['Bernhard Riemann','linked primes to','a set of points.','*He thought they','*all lined up.'],
       narrow:['Bernhard Riemann linked','primes to a set of points.','*He thought they','*all lined up.']
     },windowed(t,35.97,36.69,42.04,42.56))
+    if(elapsed>43.16&&elapsed<53.35){
+      // Hold one heading and one type size through the pause in the
+      // interview. Let Tao ask his closing question before it lights up.
+      const first={
+        wide:['“I mean, something','beyond current AI','is needed.'],
+        narrow:['“I mean, something beyond','current AI is needed.']
+      }
+      const second={
+        wide:['So maybe some','combination of humans','and AIs in 2050 or','something will make','a further progress.','*Who knows?”'],
+        narrow:['So maybe some combination','of humans and AIs in 2050 or','something will make a','further progress.','*Who knows?”']
+      }
+      const opening=elapsed<48.28
+      block(c,v,{
+        high:true,by:'On the Riemann hypothesis',...opening?first:second,
+        reading:{other:opening?second:first,
+          opacity:opening?windowed(elapsed,43.71,44.1,47.53,47.83):ease(48.28,48.54,elapsed),
+          last:opening?1:ease(52.16,52.38,elapsed)}
+      },windowed(elapsed,43.16,43.8,52.97,53.35))
+    }
     block(c,v,{
-      high:true,by:'Numberphile  ·  October 15',
-      wide:['Terence Tao imagined','people and AI getting','closer to a proof','*in 2050.'],
-      narrow:['Terence Tao imagined','people and AI getting','*closer to a proof in 2050.'],
-      after:{lines:v.portrait?['Alpöge announced a proof 36 days','after the interview aired.']:['Alpöge announced a proof','36 days after the','interview aired.'],opacity:ease(46.5,47.09,t)}
-    },windowed(t,43.19,43.89,50.63,51.16))
+      by:'November 20, 2026',
+      wide:['Alpöge announced','a proof just','*36 days','after the interview','aired.'],
+      narrow:['Alpöge announced a proof','*just 36 days','after the interview aired.']
+    },windowed(elapsed,54.94,55.46,60.63,61.16))
     block(c,v,{
       by:'Anthropic',
       wide:['Mathematician','Levent Alpöge and','Claude spent','*six weeks','building the','proof together.'],

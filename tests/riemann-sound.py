@@ -31,7 +31,7 @@ def read(path):
         assert info["format"]["tags"]["comment"] == (art/"credit.txt").read_text().strip()
     else:
         assert track["codec_name"] == "pcm_s24le"
-    data = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-"])
+    data = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-t", str(duration), "-f", "f32le", "-"])
     audio = np.frombuffer(data, "<f4").reshape(-1, 2)
     assert audio.shape == (sample_rate*duration, 2) and np.isfinite(audio).all()
     assert abs(audio).max() < .95
@@ -87,20 +87,36 @@ def check_stems():
     def gain(at):
         return db(fx[span(at+.01, at+.105)])-db(fx[span(at-.1, at-.01)])
 
+    # Compare the actual dialogue against the source, including the
+    # pauses and the last question. Never infer sync from file lengths.
+    take = json.loads((art.parent/"october/numberphile.json").read_text())
+    first = edit["interview"]["at"] + take["lead"]
+    region = span(first, first+take["frames"]/take["fps"])
+    source = np.frombuffer(subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", str(art.parent/"october/foley/numberphile.flac"), "-f", "f32le", "-"
+    ]), "<f4")
+    speech = fx[region].mean(axis=1)
+    relative = db(speech) - db(music[region])
+    for chunk in np.array_split(np.arange(len(source)), 4):
+        assert np.corrcoef(source[chunk], speech[chunk])[0, 1] > .97
+    assert relative > 8
+    print(f"Numberphile in sync at {first:.2f}, voice {relative:.1f} dB above orchestra")
+    offset = edit["interview"]["duration"]
     assert gain(q["receive"]) > 2.1
-    assert gain(q["shatter"]) > 23
-    assert gain(q["impact"]) > 6
+    assert gain(q["shatter"]+offset) > 23
+    assert gain(q["impact"]+offset) > 6
     for lamp in q["primes"]:
-        assert gain(lamp["t"]) > 1.55, lamp
+        assert gain(lamp["t"]+offset) > 1.55, lamp
     for fork in q["forks"]:
-        t = fork["end"]
+        t = fork["end"] + offset
         hit = fx[span(t+.01, t+.156)]
         assert db(hit)-db(fx[span(t-.14, t-.01)]) > 3, fork
         assert fork["side"]*(db(hit[:, 1])-db(hit[:, 0])) > 1.5, fork
     for flight in ["duet", "chase"]:
-        t = min(q[flight], key=lambda b: b["z"])["t"]
+        t = min(q[flight], key=lambda b: b["z"])["t"] + offset
         assert db(fx[span(t-.05, t+.05)]) > db(fx[span(t-.17, t-.08)])+1.1
-    for t in q["arches"]+q["rings"]:
+    for onset in q["arches"]+q["rings"]:
+        t = onset + offset
         assert db(fx[span(t-.07, t+.14)]) > -34
     print("Shutters, birds, sphere, numbered lights, wave, arches and spire in sync")
 

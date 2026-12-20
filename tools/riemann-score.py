@@ -2,7 +2,7 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""Tomorrow. A 79-bar orchestral cue for the November feature.
+"""Tomorrow. An orchestral cue in 79 bars with a five-bar interview insert.
 
 Run july-samples.py and riemann-samples.py first. Times at the podium are
 in bars, player instructions within a bar are in quarter notes. The render
@@ -30,7 +30,12 @@ out = s.ROOT / "working/riemann"
 samples, stems = out / "samples", out / "mix"
 art = s.ROOT / "art/riemann"
 edit = json.loads((art / "edit.json").read_text())
-duration, cues = edit["duration"], edit["cuts"]
+duration, cuts = edit["duration"], edit["cuts"]
+insert = edit["interview"]["duration"]
+# Keep the original bar numbers. Five measures enter at the caesura
+# between bars 18 and 19. The bows on either side keep their duration.
+cues = {key: value - (insert if value > cuts["outlook"] else 0)
+        for key, value in cuts.items() if key not in {"days", "outlook"}}
 bars, melody = orch.read_sheet(art / "Tomorrow.abc", 138, 79)
 play = partial(orch.voice, beat=1, clock=lambda seconds: seconds)
 rng = np.random.default_rng(20261120)
@@ -49,7 +54,7 @@ stations, clock = list(marks), list(marks.values())
 
 
 def at(bar, beats=0):
-    return float(np.interp(bar + beats / 4, stations, clock))
+    return float(np.interp(bar + beats / 4, stations, clock)) + (insert if bar >= 19 else 0)
 
 
 def span(bar, beats=4, offset=0):
@@ -538,7 +543,7 @@ def percussion():
         centre = peak / bend
         pl.play(cymbal, at(beat)-centre, db + 2.94, -.139 if beat % 2 else .24, centre,
                 .9 if beat != 51 else .35, 12*np.log2(bend), centre * .74, .76)
-    for t, g in [(34, -31.74), (98, -33.59), (123.75, -30.84)]:
+    for t, g in [(at(14), -31.74), (at(52), -33.59), (at(66), -30.84)]:
         pl.play(samples / "Percussion/gongHit_p.wav", t + .034, g + 3.2, -.072, 1.16, 2.92, -4.6, .038, .95)
 
 
@@ -592,13 +597,40 @@ def bass_air():
              span(b) * .986, attack=.128, tail=.289, pan=-.112, shape=1.83, room=.36)
 
 
+def interview():
+    """Five two-second bars in D, under the original voice."""
+    # The first open fifth answers the A suspended at the end of bar 18.
+    # Return to G as the dial turns.
+    start = cuts["numberphile"]
+    assert start + insert == at(19) and insert == 10
+    for i, name in enumerate(("D5", "Gmaj7/D", "Bm7", "D/F#", "Asus4")):
+        bass, cello, low, alto, high, top, _ = voicings[name]
+        t = start+2*i
+        move = (1.7, -.6, -1.7, -1.6, -.8)[i]
+        play("cellos-soft", t-.056, cello, -35.8+move, 2,
+             attack=.21, tail=.46, room=.83, shape=1.54)
+        play("violas-soft", t+.014, alto, -37.8+move, 1.96,
+             attack=.25, tail=.45, room=.82, shape=1.87)
+        play("violins-soft", t-.022, top, -40.1+move, 2,
+             attack=.38, tail=.48, room=.95, shape=2.21)
+        if i != 1:
+            play("contrabass-soft", t, bass, -39.6+move, 1.92,
+                 attack=.25, tail=.48, room=.64, shape=2)
+        for j, note in enumerate((low, high, alto, top)):
+            play("harp", t+.5*j, note, -40.8+move-.8*j, .92, tail=.67, room=.91)
+    for when, n, gain, span in [(0, 74, -34, 2.7), (4.1, 69, -37.5, 1.72),
+                                (8.52, 64, -38, .45), (9, 69, -36.6, .46),
+                                (9.5, 74, -35.4, .53)]:
+        play("piano-soft", start+when, n, gain, span, tail=.8, room=.93)
+
+
 def perform():
     seats()
     o.FRAMES = (duration + 2) * sr
     o.mix = np.zeros((o.FRAMES, 2))
     o.hall = np.zeros_like(o.mix)
     o.room = np.zeros_like(o.mix)
-    for i, part in enumerate((theme, ground, pulse, counterpoint, percussion, chorus, low_desk, bass_air)):
+    for i, part in enumerate((theme, ground, pulse, counterpoint, percussion, chorus, low_desk, bass_air, interview)):
         s.j.seed(1120 + i)
         for k, generator in enumerate((rng, orch.rng, pl.rng)):
             generator.bit_generator.state = np.random.default_rng(1859 + i*32 + k).bit_generator.state
@@ -613,7 +645,8 @@ def perform():
     # the switch snaps. Only the footnote brings the music back.
     level = 1 - s.smooth((t-edit["switchOff"]+.048)/.051) + s.smooth((t-27.99)/.059)
     level *= s.smooth(t/.15) * s.smooth((duration-.018-t)/.639)
-    width = np.interp(t, [0, 10, 15, 30, 34, 43, 52, 58, 64, 69, 81, 95, 97.5, 98.7, 105, 118, 124, 144],
+    base = t - np.clip(t - cuts["numberphile"], 0, insert)
+    width = np.interp(base, [0, 10, 15, 30, 34, 43, 52, 58, 64, 69, 81, 95, 97.5, 98.7, 105, 118, 124, 144],
                       [.92, .94, 1.16, .64, 1.28, 1.14, 1.22, 1.23, .96, 1.1, 1.15, 1.28, .73, 1.3, 1.13, 1.2, 1.28, 1.32])
     # Gently balance the distant brass and the close microphones. Below
     # 100 Hz hear the instruments in the middle, including in mono on phones.
@@ -632,7 +665,8 @@ def perform():
 
 def check_performance(score):
     def power(a, b):
-        return np.mean(score[round(sr*a):round(sr*b)]**2)
+        offset = insert if a >= cues["numberphile"] else 0
+        return np.mean(score[round(sr*(offset+a)):round(sr*(offset+b))]**2)
 
     # Keep both the held breath and the lift, even after a re-orchestration.
     assert power(13, 15.8) > power(0, 4) * 1.55
