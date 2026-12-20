@@ -632,7 +632,7 @@ A sweep of light reveals a gap in the hospital’s defenses. The flaw put person
 
 **14:33–14:38** · 5 seconds
 
-> Google and Planet launched an AI satellite.
+> Google and Planet Labs launched an AI satellite.
 
 The hospital windows reflect a launch. Follow Google’s satellite into orbit. *Carry September’s last notes into the launch.* [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
 

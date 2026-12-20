@@ -4,7 +4,7 @@
     "selected": 406,
     "stories": 460,
     "prior": 99,
-    "words": 10177,
+    "words": 10178,
     "scenes": 185,
     "daily": 450,
     "links": 474,
@@ -6725,7 +6725,7 @@
       "date": "2026-10-01",
       "month": 10,
       "topic": "Chips & power",
-      "title": "Google and Planet launched a satellite to run AI in orbit",
+      "title": "Google and Planet Labs launched a satellite to run AI in orbit",
       "detail": "The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth.",
       "evidence": "Firsthand",
       "sources": [

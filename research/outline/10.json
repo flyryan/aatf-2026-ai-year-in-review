@@ -1,6 +1,6 @@
 {
   "month": 10,
-  "title": "Google and Planet launched a satellite to run AI in orbit",
+  "title": "Google and Planet Labs launched a satellite to run AI in orbit",
   "copy": "The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth.",
   "refs": [
     "suncatcher"
@@ -9,7 +9,7 @@
     "order": 1,
     "option": 6,
     "seconds": 5,
-    "line": "Google and Planet launched an AI satellite.",
+    "line": "Google and Planet Labs launched an AI satellite.",
     "move": "The hospital windows reflect a launch. Follow Google’s satellite into orbit.",
     "sound": "Carry September’s last notes into the launch."
   },

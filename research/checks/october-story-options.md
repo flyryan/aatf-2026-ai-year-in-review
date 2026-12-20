@@ -79,7 +79,7 @@ Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw
 
 ### 06 · October 1 and 30 · Google launched a satellite that wrote a haiku in orbit and sent it back to Earth
 
-Google and Planet launched the Suncatcher prototype on October 1. On October 30, Google reported that Gemma 4 had written a poem aboard the satellite. The reply came down as it passed over Svalbard, Norway.
+Google and Planet Labs launched the Suncatcher prototype on October 1. On October 30, Google reported that Gemma 4 had written a poem aboard the satellite. The reply came down as it passed over Svalbard, Norway.
 
 [October 1 launch](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/) · [October 30 report and poem](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/) · [AATF · October 2](https://news.aatf.ai/?date=2026-10-02&category=reddit#item-c7941fcfa6c8) · [AATF · October 31](https://news.aatf.ai/?date=2026-10-31&category=news#item-77992678cb80)
 

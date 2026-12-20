@@ -792,7 +792,7 @@ Google said earlier AI models had missed the flaw, which put sensitive personal 
 
 OpenAI grouped the manuscripts into 372 families. Some results filled several papers. Folder 003, for instance, contained three. The model worked on the problems over time. October 6 was the day the public could read the collection. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
 
-### Google and Planet launched a satellite to run AI in orbit
+### Google and Planet Labs launched a satellite to run AI in orbit
 
 The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth. [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
 
