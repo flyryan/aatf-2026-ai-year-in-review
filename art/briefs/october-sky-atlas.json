@@ -1,0 +1,13 @@
+{
+  "prompt": "Create a lavish color script for six sequences in a hand-inked 2D animated feature. Draw exactly SIX equally sized cinematic frames arranged in TWO COLUMNS of THREE ROWS, each panel widescreen, a full-bleed seamless grid. They are different views in one continuous camera move. No text, letters, numerals, symbols, captions, border, gutter or brands. Match the reference films' adult adventure storybook style: complex exquisite contour ink, autumn light, indigo teal shadows, atmospheric gouache depth, delicate warm rim highlights. Dark quiet LEFT third of every shot, action to the right. Upper left: a white slender space rocket reflected in the curving grid of windows on a glass hospital tower at twilight, a molten gold flame and mist of white gold smoke billowing below. Upper right: a shiny little gold foil and titanium satellite with two delicate cobalt blue solar wings drifts above the dramatic curving edge of planet Earth, first sunrise blazing a gold rim behind the satellite, a cloudstorm far beneath it. Middle left: bird's eye view of a recognisable hurricane spiraling anticlockwise above the turquoise Gulf of Mexico in the last of the light with sparkling coastal towns. Middle right: a breathtaking celestial panorama of the Milky Way in ultraviolet, veils of cobalt, periwinkle and gold stardust, sweeping into a turning brass celestial sphere, beyond a circular observatory skylight. Lower left: the star dust turns into a torrent of gilded teal, red and amber clothbound books flying down toward a walnut desk with a luminous stack of old cream physics exam papers and a single red pencil under a brass banker's lamp in an observatory library. Lower right: our golden little satellite sends a thin, golden light down to a rim-lit radio dish on a jagged snowy Svalbard fjord, and an extraordinary aurora unfurls in the green and violet Arctic night. One image, six panels. Do not draw people or characters.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/september-andante.png",
+    "masters/august-earth.png",
+    "masters/september-city.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2200
+}

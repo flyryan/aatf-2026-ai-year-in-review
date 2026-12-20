@@ -1,0 +1,11 @@
+{
+  "prompt": "ONE full-bleed 16:9 production background, no insets. A perfectly north-up straight down orthographic aerial painting of the Gulf of Mexico from orbit in the same rich hand-painted adventure animation style as the reference plates, reproduce the geography in middle LEFT panel of the first storyboard, but REMOVE THE HURRICANE and REMOVE ALL CLOUDS. The storm and weather tracks will be animated separately. Carefully preserve the accurate coastline shape of Texas, Louisiana with its Mississippi delta, Alabama, the Florida panhandle, the long peninsula of Florida pointing directly south and the keys towards Cuba at the lower right, the Yucatán peninsula at bottom center. Entire Mexico coast visible in the left third, all of Florida on the right with the southern tip near the bottom. Large open field of blue water filling most of the middle. Tiny amber pinpricks of coastal lights illuminate the Gulf coastline at deep blue hour, with detailed inky teal forests on land, turquoise bathymetry around the shore, coral reefs and sand banks in the shallows, beautiful organic swirls of petrol blue over dark indigo in the deepest water. A few fine wisps of marine haze. No clouds, no hurricane or weather systems, no panels, no symbols, no lettering, no borders or contour lines, no characters, no horizon and no perspective foreshortening, the view is straight down.",
+  "refs": [
+    "masters/october-sky-atlas.png",
+    "masters/august-earth.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2100
+}

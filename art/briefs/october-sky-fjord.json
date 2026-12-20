@@ -1,0 +1,11 @@
+{
+  "prompt": "Paint ONE uninterrupted full-bleed 16:9 cinematic landscape plate for an animated feature, no contact sheet. Work up the bottom-right Svalbard fjord field from the first storyboard, merging with the moonlight from the second storyboard. Exact same traditional hand-inked cel adventure art with exquisite atmospheric gouache skies and textured contour work. This is a vintage expedition out on a deep blue October night. A towering sharply inked snow-loaded Arctic mountain descends on the LEFT into a broad misty fjord leading away into deep space toward the center. On the near RIGHT snowy shoreline in the lower fifth at x=72%, y=77%, one beautifully drawn medium-large parabolic radio satellite dish on an articulated support, its luminous ivory interior facing UP and LEFT into a dark sky. One tiny amber light in a hut window near its base. Arctic blue layered crags behind the dish and pale glowing sea ice, marine haze, faint points of harbour lighting along distant shore. The lower edge is entirely snowy rocks and water with reflected blue light. The whole upper 62 percent is wide open navy velvet sky, loose pinpricks of stars, a whisper of pale turquoise and violet auroral glow towards the right. Quiet darkest left third. NO solid aurora curtain yet, no moon, no sun, no satellite in sky and no light beam: all those are animated separately. No text, words, captions, logos, grids, watermarks, people or characters. Make the radio telescope silhouette distinct against sky and water.",
+  "refs": [
+    "masters/october-sky-atlas.png",
+    "masters/october-overture.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2200
+}

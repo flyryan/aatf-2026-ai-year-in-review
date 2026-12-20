@@ -1,0 +1,10 @@
+{
+  "prompt": "ONE transparent animation cel. Isolate the tiny satellite from top-right panel of the reference and render it alone on a fully transparent background. A small low-earth-orbit experiment satellite viewed in three-quarter perspective slightly above the central body. Show it in the richest, clearest hand-drawn ink-and-cel style with dark fine outlines. Small boxy body clad with luminous gold insulating foil, immaculate brushed silver edge trim, exquisite cable and antenna detail, one circular silver shallow antenna mounted obliquely on its front left, and two symmetrical long cobalt blue photovoltaic wings, each in three sections with a fine grid and highlights, projecting off to either side as one continuous NEARLY HORIZONTAL axis. Crisp white-gold back rim from upper right and soft icy blue shadows below, clean precise metallic details, midtone blue on the panels. It is the beautiful star of a feature film. Entire satellite visible edge to edge, small even external margins so both solar wings are fully included. There is only this one spacecraft. No text, decals, lettering, logos, characters, glowing halos, scenic elements, planets, stars, engines, exhaust, gradients in background or shadows on ground. The empty areas MUST be actual transparency. No grid in the background.",
+  "refs": [
+    "masters/october-sky-atlas.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1536
+}
