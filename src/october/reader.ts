@@ -34,7 +34,7 @@ export function reader(c:C,a:Art,x:number,y:number,size:number,t:number,rise:boo
   const look=rise&&t>14.81
   const nod=rise?travel(t,[[11,0],[12.42,.038],[13.7,-.028],[14.56,-.086],[15.26,.135],[15.86,.11],[17.35,.186],[23,.164]]):
     -.05+.038*Math.sin((t-30)*2.32)
-  const blinkTimes=rise?[12.97,14.81,18.87]:[30.66,32.85,202.63,204.44]
+  const blinkTimes=rise?[12.97,14.81,18.87,105.52,110.36,112.91]:[30.66,32.85,202.63,204.44]
   const closed=Math.max(...blinkTimes.map(v=>1-ease(.021,.116,Math.abs(t-v))))
   const plate=source(look?a.listener:a.reader)
   const draw=(path:string)=>{
