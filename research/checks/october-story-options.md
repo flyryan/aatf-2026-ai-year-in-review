@@ -1,14 +1,14 @@
 # October 2026 · Story choices
 
-**I’d put 01–23 in the film and keep 24–48 in Sources.** October would cover 23 stories in about 3:25. September covered 20 in 3:20. The numbers rank the choices. The film follows the dates.
+**The film includes 01–23 and 27.** October covers 24 stories across 28 scenes in 3:33. September covered 20 in 3:20. The numbers rank the original choices. The film follows the dates.
 
 Give [the OpenAI math releases](october-math.md) **52 seconds** spread across the month. Start with the 722 manuscripts and let Skunky pull out folder 003. It contains the quasi-Riemann result. Come back for Terence Tao’s interview, then the Exponential Time Hypothesis and Daniel Lokshtanov’s estimate that he might have to reconsider 50 of his own papers.
 
 For the clearest comparison with September, go back to Microsoft’s 1,024 agents. In October a single agent passed more tests in the same six hours. For the ending, follow the satellite we watched leave Earth on October 1. The reply comes back over the Arctic.
 
-**Where I’d draw the line.** I’d stop after Asana’s 32-book search. You can see how Asana got a $36 task down to 47 cents in two steps. The next choice, GPT-6.1 Terra, would put two versions of a science benchmark near the end of the same chapter. If we add it, extend September’s graph for four seconds. Kling’s 30-second shot and Mistral’s open release are the next two I’d consider. I’d hold Anthropic’s IPO for November, when it priced its shares.
+**The cutoff.** Keep the paired comparisons for Asana and Anthropic. The October 26 IPO filing showed a fourteenfold rise in first-half revenue. Save the share price for November. Keep 24–26 and 28–48 in Sources.
 
-## Proposed running order
+## Running order
 
 Times start at the opening of October. Repeated numbers mark a return to an earlier story. Let the camera carry the pace while the captions stay long enough to read.
 
@@ -29,22 +29,23 @@ Times start at the opening of October. Repeated numbers mark a return to an earl
 | 1:23 | 13 | 15 | Daily code merges grow more than twelvefold at Anthropic. Follow one through review. |
 | 1:30 | 13 | 18 | Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. |
 | 1:37 | 14 | 20 | A fake job offer triggers a warning on the phone. |
-| 1:44 | 15 | 02 | Let Tao’s voice take over. Keep his uncertainty in the edit. |
+| 1:44 | 15 | 02 | Hold the band of light open. Attribute the paraphrase to Terence Tao on Numberphile and link to his words. |
 | 1:54 | 15 | 10 | A patient reads before the visit. Compare the two median times. |
 | 2:02 | 16 | 17 | At Anthropic, highlight junior recruits in two groups of 100 technical hires. |
 | 2:09 | 21 | 05 | Move back four days from public disclosure of the PHP flaw to the attempt Amazon reported. |
 | 2:18 | 22 | 14 | Shift to a simulated case. Show who could consult references. |
-| 2:26 | 26 | 04 | One light overtakes September’s 1,024 on the same Pandoc tests. |
-| 2:36 | 26 | 03 | Trace one citation to a shelf of work built on the Exponential Time Hypothesis. |
-| 2:45 | 27 | 16 | The visitor in January’s windmill world answers as the weather changes. |
-| 2:52 | 27 | 09 | Flip a coin out of the analysts’ sight. Show how often their choices agree with it. |
-| 3:00 | 28 | 21 | Show Gemini 4’s science scores four weeks apart. Keep them separate from OpenAI’s chart. |
-| 3:07 | 29 | 03 | Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. |
-| 3:17 | 30 | 06 | Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November. |
+| 2:26 | 26 | 27 | Use the revenue numbers in Anthropic’s IPO filing to raise two brass columns to scale. |
+| 2:34 | 26 | 04 | One light overtakes September’s 1,024 on the same Pandoc tests. |
+| 2:44 | 26 | 03 | Trace one citation to a shelf of work built on the Exponential Time Hypothesis. |
+| 2:53 | 27 | 16 | The visitor in January’s windmill world answers as the weather changes. |
+| 3:00 | 27 | 09 | Flip a coin out of the analysts’ sight. Show how often their choices agree with it. |
+| 3:08 | 28 | 21 | Show Gemini 4’s science scores four weeks apart. Keep them separate from OpenAI’s chart. |
+| 3:15 | 29 | 03 | Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. |
+| 3:25 | 30 | 06 | Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November. |
 
-Keep a pulse through the month. Let the storm, the false police tip and the security incidents lose the bright melody. Edis’s printer gives the orchestra its rhythm back. Under Tao, make room for his voice. On October 29, hold a low note beneath Lokshtanov’s words and let the reply from orbit lift the score into November.
+Keep a pulse through the month. Let the storm, the false police tip and the security incidents lose the bright melody. Edis’s printer gives the orchestra its rhythm back. Leave space under the paraphrase of Tao’s remarks. On October 29, hold a low note beneath Lokshtanov’s words and let the reply from orbit lift the score into November.
 
-## Recommended for the film
+## In the film
 
 ### 01 · October 6–7 · OpenAI published 722 math papers written by one AI model
 
@@ -184,6 +185,12 @@ A browser agent collected six facts about each of 32 books. Letting it reuse mor
 
 [Asana’s study](https://asana.com/inside-asana/cut-browsers-agent-cost) · [OpenAI’s October 9 cost breakdown](https://openai.com/index/asana-browser-agent/) · [AATF · October 10](https://news.aatf.ai/?date=2026-10-10&category=news#item-5c4a44c4fabd)
 
+### 27 · October 26 · Anthropic’s IPO filing showed first-half revenue jumping from $1.2 billion to $16.3 billion
+
+The comparison covers the first six months of 2025 and 2026. Anthropic still recorded a $693 million operating loss in the latter period. The company priced its shares on November 18.
+
+[Original SEC filing, Management’s Discussion and Analysis](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm) · [Filing announcement](https://www.anthropic.com/news/s1-sec) · [November pricing](https://www.anthropic.com/news/anthropic-prices-initial-public-offering) · [AATF · October 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-d90afb84ccde)
+
 ## Other October stories
 
 ### 24 · October 26 · GPT-6.1 Terra edged past Sol on science tasks at 24% lower cost
@@ -203,12 +210,6 @@ February’s Kling 3.0 stopped at 15 seconds. Kuaishou said Kling 4.0 could gene
 Mistral Large 4 went from 28.3% in the October 6 preview to 41% on Terminal-Bench 4.0 in 23 days. Mistral said the downloadable version generated 30% fewer output tokens.
 
 [Preview](https://mistral.ai/news/mistral-large-4/) · [Updated scores](https://mistral.ai/news/mistral-large-4-oss/) · [Hugging Face release](https://huggingface.co/blog/mistral-large4) · [AATF · October 30](https://news.aatf.ai/?date=2026-10-30&category=news#item-eaa396c50b67)
-
-### 27 · October 26 · Anthropic’s IPO filing showed first-half revenue jumping from $1.2 billion to $16.3 billion
-
-The comparison covers the first six months of 2025 and 2026. Anthropic still recorded a $693 million operating loss in the latter period. The company priced its shares on November 18.
-
-[Original SEC filing, Management’s Discussion and Analysis](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm) · [Filing announcement](https://www.anthropic.com/news/s1-sec) · [November pricing](https://www.anthropic.com/news/anthropic-prices-initial-public-offering) · [AATF · October 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-d90afb84ccde)
 
 ### 28 · October 8 · DeepMind’s AI solved nine open problems posed by Paul Erdős
 

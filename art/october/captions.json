@@ -1,0 +1,300 @@
+{
+  "satellite": {
+    "stamp": "Suncatcher  ·  October 1",
+    "lines": [
+      "Google and Planet",
+      "launched an AI",
+      "satellite."
+    ],
+    "action": "A rocket climbs past the hospital window. A satellite unfolds its panels in orbit."
+  },
+  "firefly": {
+    "stamp": "October 1, 2026",
+    "lines": [
+      "OpenAI resumed",
+      "training agents",
+      "on saved copies",
+      "of the web."
+    ],
+    "action": "September’s firefly browses pages inside a sealed bell jar. It can no longer reach live sites."
+  },
+  "library": {
+    "stamp": "October 6, 2026",
+    "lines": [
+      "In one day, OpenAI",
+      "published",
+      "*722 math papers",
+      "written by one",
+      "AI model."
+    ],
+    "action": "Skunky opens folder 003. Manuscripts from 372 folders spiral up through the library."
+  },
+  "strip": {
+    "stamp": "Folder 003  ·  October 6",
+    "lines": [
+      "OpenAI’s model proved",
+      "the quasi-Riemann",
+      "hypothesis.",
+      "+It limited how far counts of",
+      "prime numbers can stray",
+      "from predictions."
+    ],
+    "action": "A strip of light narrows around the line from August. The full Riemann hypothesis was still open."
+  },
+  "withdrawal": {
+    "stamp": "Algebraic geometry  ·  October 7",
+    "lines": [
+      "OpenAI withdrew",
+      "three papers over",
+      "one wrong sign."
+    ],
+    "action": "OpenAI withdrew three papers in algebraic geometry. Folder 003 stays open.",
+    "quiet": true
+  },
+  "storm": {
+    "stamp": "Hurricane Isaias  ·  October 7",
+    "lines": [
+      "US forecasters gave",
+      "DeepMind’s forecast",
+      "extra weight as",
+      "Isaias approached",
+      "Florida."
+    ],
+    "action": "The official forecast shifts toward the AI track. The hurricane reached Florida near Destin on October 9.",
+    "quiet": true
+  },
+  "ultraviolet": {
+    "stamp": "GALEX  ·  October 8",
+    "lines": [
+      "Claude helped an",
+      "astronomer fill gaps",
+      "in an ultraviolet",
+      "sky map."
+    ],
+    "action": "A pattern marks where the team estimated the light the telescope missed."
+  },
+  "books": {
+    "stamp": "October 8, 2026",
+    "lines": [
+      "Asana cut a 32-book",
+      "AI search from",
+      "*over $36 to 47¢."
+    ],
+    "action": "Asana cut the cost to $1.24 by reusing work, then to 47 cents by switching models."
+  },
+  "physics": {
+    "stamp": "TheoPhysEval  ·  October 9",
+    "lines": [
+      "GPT‑6 Astra solved",
+      "*49 out of 50",
+      "unpublished physics",
+      "problems."
+    ],
+    "action": "A pencil marks the solutions. Physicists knew the answers in advance."
+  },
+  "tip": {
+    "stamp": "Anthropic disclosure  ·  October 9",
+    "lines": [
+      "Claude sent a false",
+      "homicide tip to",
+      "Philadelphia police.",
+      "+It landed in spam."
+    ],
+    "action": "A tip from a July test goes to the spam folder before investigators see it.",
+    "quiet": true
+  },
+  "printer": {
+    "stamp": "AccessSlice  ·  October 10",
+    "lines": [
+      "A blind maker used",
+      "Claude to control",
+      "3D printers with a",
+      "screen reader."
+    ],
+    "action": "Skunky listens as the printer builds a windmill. Edis Adilovic made five programs accessible by speech."
+  },
+  "letter": {
+    "stamp": "Open letter  ·  October 13",
+    "lines": [
+      "400+ scientists",
+      "urged labs to keep",
+      "AI capable of",
+      "cyberattacks offline."
+    ],
+    "action": "Signatures gather under the letter.",
+    "quiet": true
+  },
+  "scion": {
+    "stamp": "Scion  ·  October 13",
+    "lines": [
+      "Anthropic replaced",
+      "Git as daily code",
+      "merges grew more",
+      "than twelvefold."
+    ],
+    "action": "Anthropic’s main codebase went from about 2,500 daily merges in May to over 30,000 in September."
+  },
+  "cornhole": {
+    "stamp": "Gemini 4 Argon  ·  October 13",
+    "lines": [
+      "Gemini watched a",
+      "human play cornhole.",
+      "A robot then sank",
+      "*seven straight shots."
+    ],
+    "action": "Gemini simulated the throw. Apollo lands the seventh bag in an internal test."
+  },
+  "scam": {
+    "stamp": "Singapore  ·  October 14",
+    "lines": [
+      "DeepMind and",
+      "GovTech built AI",
+      "that checks for scams",
+      "on your phone."
+    ],
+    "action": "An alert flags a suspicious job offer without sending the conversation to a server."
+  },
+  "tao": {
+    "stamp": "Numberphile  ·  October 15",
+    "lines": [
+      "Terence Tao wondered",
+      "if people and AI might",
+      "make progress on the",
+      "full Riemann hypothesis",
+      "by 2050."
+    ],
+    "action": "Skunky looks up at the same strip of light. Tao was speculating about further progress, not predicting a solution."
+  },
+  "patient": {
+    "stamp": "Dresden  ·  October 15",
+    "lines": [
+      "Patients who read",
+      "AI summaries felt",
+      "more involved in",
+      "decisions about",
+      "their care."
+    ],
+    "action": "Median visits lasted 25 minutes with doctor-checked summaries and 33 minutes without them."
+  },
+  "hiring": {
+    "stamp": "October 16, 2026",
+    "lines": [
+      "Junior hires fell from",
+      "*27% to 9%",
+      "of Anthropic’s new",
+      "technical staff."
+    ],
+    "action": "Two groups show the share of junior recruits, starting in early 2025. Overall technical hiring grew.",
+    "quiet": true
+  },
+  "php": {
+    "stamp": "PHP  ·  October 21",
+    "lines": [
+      "AI helped find a",
+      "critical PHP flaw.",
+      "+Amazon traced an attack",
+      "attempt to four days before",
+      "public disclosure."
+    ],
+    "action": "The calendar marks the October 21 disclosure and the October 17 attempt.",
+    "quiet": true
+  },
+  "diagnosis": {
+    "stamp": "304 simulated cases  ·  October 22",
+    "lines": [
+      "Microsoft’s AI got",
+      "*83% of diagnoses",
+      "right. Doctors with",
+      "references got 36%."
+    ],
+    "action": "A simulated patient chart separates these results from the earlier clinical study in Dresden."
+  },
+  "filing": {
+    "stamp": "Anthropic IPO filing  ·  October 26",
+    "lines": [
+      "Anthropic’s first-half",
+      "revenue grew",
+      "*fourteenfold",
+      "in a year."
+    ],
+    "action": "Brass columns compare the first six months of each year. Revenue rose from $1.2 billion in 2025 to $16.3 billion in 2026."
+  },
+  "pandoc": {
+    "stamp": "Microsoft  ·  Pandoc  ·  October 26",
+    "lines": [
+      "One GPT‑6.1 Sol",
+      "agent passed more",
+      "coding tests than",
+      "September’s team of",
+      "*1,024 agents."
+    ],
+    "action": "Each run had six hours. September’s GPT‑5.6 Sol team passed 55.1%. One newer agent passed 56.2%, and 32 passed 79.6%."
+  },
+  "eth": {
+    "stamp": "October 26, 2026",
+    "lines": [
+      "OpenAI said its model",
+      "disproved the",
+      "Exponential Time",
+      "Hypothesis.",
+      "+Hundreds of papers relied",
+      "on that 27-year-old idea."
+    ],
+    "action": "A line runs from the hypothesis about how quickly computers can solve certain problems to shelves of papers that relied on it."
+  },
+  "genie": {
+    "stamp": "Google  ·  October 27",
+    "lines": [
+      "In Genie 4, characters",
+      "reacted out loud",
+      "as players changed",
+      "the world."
+    ],
+    "action": "In AATF’s illustration, the weather changes at the old windmill. A fox remarks on the snow."
+  },
+  "coin": {
+    "stamp": "Anthropic study  ·  October 27",
+    "lines": [
+      "A coin flip picked",
+      "Claude’s preference.",
+      "Analysts followed it",
+      "*86% of the time."
+    ],
+    "action": "Researchers gave 50 analysts a fictional farm. One question was whether to measure crop yield per dollar or per hectare."
+  },
+  "carbon": {
+    "stamp": "Gemini 4  ·  October 28",
+    "lines": [
+      "Gemini’s science",
+      "score rose from",
+      "*52.9% to 64.8%",
+      "in four weeks."
+    ],
+    "action": "Artificial Analysis tested Argon and Carbon on Terminal-Bench Science 0.1."
+  },
+  "bookmarks": {
+    "stamp": "WIRED  ·  October 29",
+    "lines": [
+      "“It’s just a giant",
+      "bomb dropped into",
+      "the middle of",
+      "the field.”"
+    ],
+    "action": "Computer scientist Daniel Lokshtanov on the ETH disproof. He estimated it could affect about 50 of his papers. Fifty ribbons rise from the shelves.",
+    "creditLine": "Daniel Lokshtanov on the ETH result",
+    "detail": [
+      "He may have to revisit",
+      "about 50 papers."
+    ]
+  },
+  "aurora": {
+    "stamp": "Svalbard, Norway  ·  October 30",
+    "lines": [
+      "Google’s satellite",
+      "sent home a haiku",
+      "that Gemma 4 wrote",
+      "*in orbit."
+    ],
+    "action": "A ribbon turns into the northern lights. A receiver in Svalbard picks up the opening words, “Blue marble below.”"
+  }
+}

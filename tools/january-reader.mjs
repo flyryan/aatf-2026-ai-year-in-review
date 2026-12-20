@@ -176,18 +176,18 @@ function chapter(month,start,end){
   const shots=[outline,...outline.beats].filter(b=>b.film).sort((a,b)=>a.film.order-b.film.order)
   // The outline and visible timecodes use whole seconds. Seek to the
   // downbeat itself so a jump never cuts into the next shot's first beat.
-  const score=month===9?JSON.parse(readFileSync('art/september/cues.json','utf8')):null
+  const score=month>=9?JSON.parse(readFileSync('art/'+months[month].toLowerCase()+'/cues.json','utf8')):null
   const barTime=bar=>start+bar*score.beats*60/score.bpm
-  if(score&&(score.start!==start||barTime(score.bars)!==end||score.shots.length!==shots.length))
-    throw Error('September score and outline differ')
+  if(score&&(score.start!==start||(score.duration?start+score.duration:barTime(score.bars))!==end||score.shots.length!==shots.length))
+    throw Error(months[month]+' score and outline differ')
   const reports=records.filter(r=>r.month===month).sort((a,b)=>a.date.localeCompare(b.date))
   const index=new Map(reports.map(r=>[r.id,r]))
   const used=new Set(['tabs'])
   let time=start
   const sec=shots.map(({film,title,copy,refs,notes=[]},i)=>{
     const id=refs[0],record=index.get(id)
-    const cue=score?.shots[i],jump=cue?barTime(cue.bar):time
-    if(cue&&(cue.option!==film.option||Math.round(jump)!==time))throw Error('Check September cue '+cue.id)
+    const cue=score?.shots[i],jump=cue?(cue.start===undefined?barTime(cue.bar):start+cue.start):time
+    if(cue&&(cue.option!==film.option||Math.round(jump)!==time))throw Error('Check '+months[month]+' cue '+cue.id)
     if(!record||used.has(id)||(month<6&&!extras[id]))throw Error('Check story ID '+id)
     used.add(id)
     const related=month>=5?refs.slice(1).map(ref=>{
