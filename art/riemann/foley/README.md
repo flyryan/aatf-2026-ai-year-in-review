@@ -11,7 +11,7 @@ Only the mastered stereo track ships with the player.
 | 0:00–0:16 | Open water and rain beyond the pub. Conversations come into focus as the camera passes through the window. The lamps, room and orchestra die together. |
 | 0:16–0:28 | Two seconds of black in complete silence. A little air moves with the paper when the letter fills the frame. |
 | 0:28–0:52 | A single D, then converging brass rails. The shutters meet. The light escapes and each date sounds in its own position on the dial. |
-| 0:52–1:09 | Two different wing strokes made of paper, cloth and air. The wings recede with distance. The last trace of each bird is in the eye. |
+| 0:52–1:09 | Two different wing strokes made of paper, cloth and the sound of real wings. The model planets turn as the first trail reaches the spire. The wings recede with distance. The last trace of each bird is in the eye. |
 | 1:09–1:15 | A hollow glass sphere breaks at 1:11.70. Pieces pass on both sides. |
 | 1:15–1:38 | All 175,187 lights excite resonators when they appear and on both passes of the verification wave. Height and colour determine pitch, lateral position determines balance. |
 | 1:38–1:45 | Wordless choir. Light sweeps from the P to the full stop. The rose window opens. |
@@ -20,14 +20,15 @@ Only the mastered stereo track ships with the player.
 
 ## Recordings
 
-These two stereo excerpts were trimmed at their original speed and
-transcoded to 48 kHz FLAC. Both were released under
+These stereo excerpts were trimmed at their original speed and
+transcoded to 48 kHz FLAC. All three were released under
 [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 | File | Recording | Source interval |
 | --- | --- | --- |
 | `rain.flac` | [Gentle Rain from Window by YostPeter](https://freesound.org/people/YostPeter/sounds/523405/) | [HQ MP3](https://cdn.freesound.org/previews/523/523405_8448725-hq.mp3), 5.000 to 17.000 seconds |
 | `pub.flac` | [Very Busy Bar by richwise](https://freesound.org/people/richwise/sounds/497421/) | [HQ MP3](https://cdn.freesound.org/previews/497/497421_1481531-hq.mp3), 4.500 to 17.500 seconds |
+| `dove.flac` | [Pigeon, Flies Away, Flapping Wings by Kinoton](https://freesound.org/people/Kinoton/sounds/689998/) | [HQ MP3](https://cdn.freesound.org/previews/689/689998_2247456-hq.mp3), first 1.890 seconds, −3 dB for headroom |
 
 Glass, paper, brass, water and fabric use the recordings credited in
 [July](../../july/foley/README.md), [September](../../september/foley/README.md)

@@ -216,28 +216,39 @@ def clocks(f, q):
 
 
 def wings(f, peaks, chase):
-    # The two swallows have different creases. Sample the weave at peak
-    # velocity. Each stroke starts with a soft puff then the paper flexes.
-    brush = clip("ribbon", 1, 118, 4750)
-    origami = clip("sheet", 1, 228, 6830)
-    fabric = np.arange(len(brush))
-    paper = np.arange(len(origami))
+    # Isolate the individual strokes of a real pigeon taking off. Re-space
+    # them at the peak velocity of the animated wing, not at the pigeon's
+    # own rate. The red swallow is lighter and a little higher in pitch.
+    feather = clip("dove", 1, 121, 9830)
+    brush = clip("ribbon", 1, 135, 3270)
+    origami = clip("sheet", 1, 820, 7690)
+    sources = np.arange(len(feather)), np.arange(len(brush)), np.arange(len(origami))
+    crests = [.928, 1.042, 1.168, 1.298, 1.402, 1.512, 1.622, 1.738]
+    last = [-1, -1]
     for beat in peaks:
         n, at, pan, z = [beat[k] for k in ["id", "t", "pan", "z"]]
         z = z/7.2 if chase else z
         rng = f.rng
-        db = (-30.15 if chase else -28.83)-20*np.log10(z)+rng.uniform(-1, 1)
+        db = (-30.26 if chase else -30.18)-19*np.log10(z)+rng.uniform(-1.6, .5)
+        near = np.clip((4.23-z)/3.2, 0, 1)
         span = (.384 if n else .462)*rng.uniform(.93, 1.05)
         t = sec(span)-span*.431
         flow = np.exp(-.5*(t/(.073*span/.4))**2)
         rate = (.879 if n else .671)*rng.uniform(.76, 1.21)
         crest = rng.choice([.232, 1.128, 1.614, 2.061, 2.658])
-        stroke = np.interp(sr*(crest+t*rate), fabric, brush, left=0, right=0)
-        flex = np.interp(sr*(.792+(t-.027)*rate), paper, origami, left=0, right=0)
-        f.add(at-span*.431, stroke*flow, db, pan, .043, .093, .123)
-        f.add(at-span*.431, flex*flow**1.49, db-4.4, pan, .068, .12, .083)
-        wake = f.air(t, 118, 684) * np.exp(-.5*((t+.01)/.048)**2)
-        f.add(at-span*.431, wake, db-3.17, pan, .054, .09, .09)
+        stroke = np.interp(sr*(crest+t*rate), sources[1], brush, left=0, right=0)
+        flex = np.interp(sr*(.792+(t-.018)*rate), sources[2], origami, left=0, right=0)
+        index = (last[n]+rng.integers(1, len(crests))) % len(crests)
+        last[n] = index
+        # Duck the next stroke in the recording before it starts.
+        u = t*rate*.88
+        flap = np.interp(sr*(crests[index]+u), sources[0], feather, left=0, right=0)
+        flap *= smooth((.064-np.abs(u))/.029)
+        f.add(at-span*.431, flap, db-2.6+.56*near, pan, .032, .075, .154)
+        f.add(at-span*.431, stroke*flow, db-7.21, pan, .043, .093, .123)
+        f.add(at-span*.431, flex*flow**1.49, db-8.03+.82*near, pan, .068, .12, .083)
+        wake = f.air(t, 93, 472) * np.exp(-.5*((t+.01)/.048)**2)
+        f.add(at-span*.431, wake, db-4.23, pan, .054, .09, .09)
 
 
 def waltz(f, q):
@@ -256,6 +267,14 @@ def waltz(f, q):
             (64.067, 64.612, -.37, -.91, 86, -35.19)):
         path(f, a, b, [key, 93, 86, 90, 95, 100], 9, db, (first, second))
         crosswind(f, (a+b)/2, b-a, db+5.6, (first, second), 2460, .84)
+    # The antenna catches a spark from the gold bird. Each orbit opens
+    # with a note of its own. The second pass picks the light back up.
+    a, b = q["catchLight"], q["releaseLight"]
+    glint(f, a, 83, -35.31, .51, .925)
+    for i, key in enumerate([79, 86, 90]):
+        point(f, a+.14+i*.18, key, -36.85, .61-.11*i, 1.32)
+    path(f, b-.189, b+.67, [81, 85, 88, 93], 8, -42.12, (.151, .56))
+    glint(f, b, 88, -34.59, .202, 1.15)
     # A last glimpse of each trail in the pupil, then a bloom of light.
     for side, pitches in [(-1, [83, 86, 90]), (1, [79, 83, 86])]:
         path(f, 66.267, 68.643, pitches, 10, -46.36, (.12+.3*side, .12-.09*side), .936)
