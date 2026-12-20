@@ -43,6 +43,26 @@ test('the muzzle sweeps continuously from front to profile across all head angle
   assert.ok(previous.x/tile<.32)
 })
 
+test('the far eye stays open until the nose passes in front of it',async()=>{
+  const {cols,rows,tile}=portraitSheet
+  const {offset,data}=await sheet('portrait',portraitSheet)
+  // Check the actual tiles seen on the approach to profile. The eyebrow,
+  // forehead stripe and nose are outside this crop of the far socket.
+  for(const t of [31.57,31.645,31.72,31.756]){
+    const {look}=rig(ascent(1920,1080,t))
+    const frame=Math.round(look*(cols*rows-1))
+    let pupil=0,white=0
+    for(let y=124;y<151;y++)for(let x=41;x<69;x++){
+      const p=offset(frame,x,y)
+      if(data[p+3]<220)continue
+      if(data[p+1]>175)white++
+      if(y>141&&data[p+1]<20)pupil++
+    }
+    assert.equal(tile,264)
+    assert.ok(white>205&&pupil>30,'far eye closed at '+t)
+  }
+})
+
 test('both feet meet their shadows and stay separated before they cross in profile',async()=>{
   const {cols,rows,tile,span}=coatSheet
   const {offset,data:raw}=await sheet('coat',coatSheet)
