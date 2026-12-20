@@ -1,0 +1,11 @@
+{
+  "prompt": "Single full bleed PANORAMIC matte painting of the sky above this world, moments before the sun breaks through. This is a SKY ONLY distant background plate, no land no sea no sun disk no sun rays no stars. Deep turquoise-blue of the upper sky, sweeping high sheets of finely brushed soft dappled clouds picked out in apricot and palest yellow at left and right sides with cottony cumulus banks low in the frame. A huge open expanse of light and air in the center. It should be palest yellow-gold in the central half at 68% height. ALL OF THE BOTTOM QUARTER pale amber-gold glowing mist fading almost to ivory. Rich and vibrant colors, delicate painterly brushwork and many tiny detailed cloud wisps. Rich enough to be beautiful close up. Nothing close to the viewer. No objects of any kind. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-causeway.png",
+    "masters/riemann-tomorrow.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2560
+}

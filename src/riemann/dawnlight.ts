@@ -1,0 +1,275 @@
+// Fixed morning sun. A single depth pass gives the road, masonry and
+// river the same pattern of shade. No per-frame scene traversal here.
+const sunspace=`
+vec3 morning(vec3 p) {
+  vec3 d=normalize(vec3(.337,.649,-.82));
+  vec3 x=normalize(cross(vec3(0.,1.,0.),d)),y=cross(d,x);
+  vec3 v=p-vec3(0.,35.,-299.);
+  return vec3(dot(x,v),dot(y,v),-dot(d,v))/vec3(304.,290.,620.);
+}
+`
+export const shadowVertex=sunspace+`
+attribute vec2 cue;
+varying vec2 ink;
+varying float kind;
+void main(){
+  kind=cue.x;
+  ink=uv;
+  gl_Position=vec4(morning(position),1.);
+}
+`
+export const shadowFragment=`
+uniform sampler2D trees;
+uniform sampler2D rock;
+uniform sampler2D islands;
+varying vec2 ink;
+varying float kind;
+void main(){
+  if(kind>9.5){
+    if((kind<10.5?texture2D(trees,ink):texture2D(rock,ink)).a<.58)discard;
+  }else if(abs(kind-7.)<.5&&texture2D(islands,ink).a<.58)discard;
+  gl_FragColor=vec4(1.);
+}
+`
+const shade=sunspace+`
+uniform sampler2D penumbra;
+float shadow(vec3 p){
+  vec3 uv=morning(p)*.5+.5;
+  float m=max(abs(uv.x-.5),abs(uv.y-.5));
+  if(m>.5)return 0.;
+  float d=uv.z-.00047;
+  float n=0.;
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+    float z=texture2D(penumbra,uv.xy+.000486*vec2(float(i),float(j))).r;
+    n+=smoothstep(.00012,.0026,d-z);
+  }
+  return n*(1.-smoothstep(.397,.5,m))/9.;
+}
+`
+// All pigment, haze and caustics here are in display space, as in the
+// painted cels. The sky and its mirror use the very same ray directions.
+const air=shade+`
+uniform float t;
+uniform float mirrored;
+uniform vec3 solar;
+float noise2(vec2 p) {
+  vec3 q=fract(p.xyx*vec3(.18307,.1262,.1699));
+  q+=dot(q,q.yzz+33.3);
+  return fract((q.x+q.y)*q.z);
+}
+float noise(vec2 p){
+  vec2 a=floor(p), f=fract(p);
+  f=f*f*(3.-2.*f);
+  return mix(mix(noise2(a),noise2(a+vec2(1.,0.)),f.x),
+             mix(noise2(a+vec2(0.,1.)),noise2(a+1.),f.x),f.y);
+}
+float day(){return .09*smoothstep(108.,117.,t)+.27*smoothstep(113.,123.4,t)+.64*smoothstep(123.95,129.4,t);}
+vec3 east(){
+  return mix(mix(vec3(.096,.212,.372),vec3(.67,.412,.519),smoothstep(111.,122.8,t)),
+     vec3(1.,.88,.657),smoothstep(122.5,127.89,t));
+}
+float strike(vec3 p){return exp(-abs(t-123.75-length(p.xz-vec2(-11.,-147.))*.00346)*7.2);}
+`
+
+export const heavensVertex=`
+varying vec2 pixel;
+void main(){pixel=uv;gl_Position=vec4(position.xy,1.,1.);}
+`
+export const heavens=air+`
+uniform sampler2D sky;
+uniform sampler2D night;
+uniform sampler2D reflection;
+uniform mat4 unproject;
+uniform mat4 toWorld;
+varying vec2 pixel;
+vec3 clouds(vec3 ray){
+  float sun=clamp(dot(ray,solar),0.,1.);
+  float dusk=day();
+  float a=atan(ray.x,-ray.z);
+  vec2 uv=vec2(.5+a*.325-.0014*(t-127.),.902-.835*ray.y);
+  vec3 ivory=texture2D(sky,clamp(uv,.002,.998)).rgb;
+  vec2 stars=vec2(a*.5+.46,.872-1.27*ray.y);
+  vec3 blue=texture2D(night,clamp(stars,.001,.999)).rgb;
+  vec3 deep=vec3(.039,.082,.18);
+  vec3 cold=deep+vec3(.024,.109,.153)*exp(-ray.y*7.)+.58*blue;
+  vec3 base=mix(cold,ivory,pow(dusk,.97));
+  base+=vec3(.31,.077,.08)*smoothstep(111.,124.,t)*(1.-smoothstep(124.,129.,t))*exp(-3.2*abs(ray.y-.095));
+  base=mix(base,east(),.64*exp(-13.*abs(ray.y)));
+  vec3 d=ray-solar;
+  float r=length(d);
+  float beam=pow(.5+.5*cos(atan(d.y,d.x)*29.+.19*t),3.)*.108;
+  float disc=.9*(1.-smoothstep(.033,.035,r));
+  base+=vec3(1.,.8,.23)*(disc+(.48+beam)*exp(-12.*r)+.23*exp(-4.*r))*dusk;
+  return base;
+}
+void main(){
+  vec4 pick=unproject*vec4(pixel*2.-1.,1.,1.);
+  vec3 ray=normalize((toWorld*vec4(pick.xyz/pick.w,0.)).xyz);
+  if(mirrored>.5||ray.y>-.002){
+    if(mirrored>.5)ray.y=max(0.,-ray.y);
+    gl_FragColor=vec4(clouds(ray),1.);
+    return;
+  }
+  float far=-cameraPosition.y/ray.y;
+  vec3 world=cameraPosition+far*ray;
+  float s=clamp(-ray.y,0.,1.);
+  vec2 p=world.xz;
+  vec2 chord=vec2(.24*p.x,.73*p.y);
+  float wavelength=1./(1.+.0017*far);
+  float drift=t-104.;
+  float a=noise(chord*.24+vec2(.19,-.41)*drift);
+  float b=noise(chord*.73+vec2(.91,.13)*drift-a*.76);
+  float h=a*.47+b*.34+.19*noise(chord*1.317+vec2(-.27,1.)*drift);
+  vec2 split=vec2(.0031,.0207)*vec2(a-.5,h-.49)*min(1.,wavelength*2.);
+  vec3 image=texture2D(reflection,clamp(pixel+split,.003,.997)).rgb;
+  float sunline=abs(normalize(ray.xz).x-normalize(solar.xz).x)+.053*(h-.43);
+  float under=shadow(world);
+  float shine=exp(-sunline*10.5)*smoothstep(123.,127.,t)*(1.-under*.928);
+  float sand=noise(p*.074+a*.27);
+  vec3 surface=mix(vec3(.03,.134,.262),vec3(.065,.436,.589),day());
+  surface+=vec3(.05,.143,.13)*(sand-.48);
+  vec3 ink=mix(surface,image,.617-.268*s);
+  ink*=1.-vec3(.46,.33,.234)*under*(.47+.53*day());
+  ink+=vec3(.21,.26,.29)*(.21+day()*.41)*(h-.54)*wavelength;
+  ink+=vec3(.59,.41,.133)*shine*(.59-s*.498);
+  float ridge=smoothstep(.698,.87,h);
+  ink+=vec3(.91,.917,.77)*ridge*(.16+.27*day()+shine*1.74)*wavelength;
+  ink+=vec3(.68,.47,.19)*strike(world)*(.12+ridge*.74);
+  float haze=smoothstep(1000.,3200.,far);
+  gl_FragColor=vec4(mix(ink,east(),haze),1.);
+}
+`
+
+export const landscapeVertex=`
+attribute vec3 pigment;
+attribute vec2 cue;
+varying vec2 art;
+varying vec3 pos;
+varying vec3 rgb;
+varying vec2 stamp;
+void main(){
+  pos=position;
+  art=uv;
+  rgb=pigment;
+  stamp=cue;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(pos,1.);
+}
+`
+export const landscape=air+`
+uniform sampler2D trees;
+uniform sampler2D rock;
+uniform sampler2D slabs;
+uniform sampler2D towers;
+uniform sampler2D islands;
+uniform sampler2D brass;
+varying vec2 art;
+varying vec3 pos;
+varying vec3 rgb;
+varying vec2 stamp;
+void main(){
+  if(pos.y<-.014)discard;
+  vec3 eye=cameraPosition;
+  eye.y*=1.-2.*mirrored;
+  vec3 along=normalize(eye-pos);
+  vec3 N=normalize(cross(dFdx(pos),dFdy(pos)));
+  if(dot(N,along)<0.)N=-N;
+  float distanceToEye=length(eye-pos);
+  float dayBreak=day();
+  float heat=strike(pos);
+  float facing=smoothstep(-.29,.84,dot(N,normalize(vec3(.537,.61,-.498))));
+  float skyward=smoothstep(-.1,.86,N.y);
+  float light=.128+.448*facing+.121*skyward;
+  float stoneContrast=.88+.117*noise(pos.xz*.071+pos.y*.36);
+  vec3 dawn=mix(vec3(.168,.268,.437),vec3(1.02,.943,.842),dayBreak);
+  vec3 am=mix(vec3(.445,.552,.73),vec3(.431,.472,.578),dayBreak);
+  vec3 grade=mix(dawn*am,dawn*vec3(1.33,1.254,1.046),light);
+  vec3 paint=rgb*grade;
+  float k=stamp.x;
+  float lag=t-stamp.y;
+  float on=smoothstep(-.13,.19,lag);
+  float passing=exp(-abs(lag)*6.);
+  vec3 sun=vec3(1.,.855,.432);
+  float gloss=dot(reflect(-along,N),normalize(vec3(.29,.52,-.84)));
+  float seam=sin(dot(pos,vec3(15.,7.,11.)));
+  float shine=pow(max(gloss,0.),16.)+.41*max(0.,seam)*.07;
+  if(k>9.5){
+    vec4 garden=k<10.5?texture2D(trees,art):texture2D(rock,art);
+    if(garden.a<.39)discard;
+    paint=garden.rgb*mix(vec3(.19,.30,.46),vec3(1.03,1.02,.968),dayBreak);
+    paint+=vec3(.31,.223,.146)*passing*(.94-art.y);
+  }else if(k<.5||abs(k-8.)<.5){
+    vec3 tile=texture2D(slabs,art).rgb;
+    paint*=tile*vec3(1.038,1.088,1.163)*stoneContrast;
+    paint+=vec3(.07,.067,.061)*skyward*shine;
+    paint+=vec3(.34,.2,.08)*passing*skyward;
+  }else if(k<1.5||k>8.5){
+    float edge=pow(1.-abs(dot(N,along)),2.);
+    float streak=.5+.5*sin(21.*N.x+N.y*8.+.026*pos.z+.7*along.z);
+    paint=rgb*(.27+.84*dayBreak)*(.56+.23*streak+facing*.27);
+    paint+=shine*.63*sun+edge*sun*.25+passing*.44*sun;
+    if(k>8.5)paint+=vec3(1.,.87,.51)*(.16+pow(max(cos(art.x*37.699+t*1.035),0.),28.));
+  }else if(k<2.5){
+    paint=vec3(.136,.117,.099)+rgb*(.22*dayBreak+on*.932);
+    paint+=on*vec3(.095,.116,.098)+passing*vec3(1.);
+    if(N.y>.7)paint+=sun*on*.41;
+  }else if(k<4.5){
+    vec2 cell=art*vec2(24.,1.);
+    vec2 q=fract(cell);
+    vec2 dist=abs(q-vec2(.5,.75))*vec2(2.26,4.73);
+    float arch=1.-smoothstep(.91,1.,length(vec2(dist.x,max(0.,q.y-.73)*4.27)));
+    float sill=smoothstep(.033,.076,q.y)*(1.-smoothstep(.91,.95,q.y));
+    float inset=1.-smoothstep(.211,.237,abs(abs(q.x-.5)-.24));
+    float mullion=k<3.5?1.:sill*arch*(.517+.483*inset);
+    float line=1.-smoothstep(.004,.011,abs(fract(q.y*4.)-.5));
+    mullion*=1.-.412*line;
+    float pane=smoothstep(.097,.9,q.y)*.272+.512;
+    float pattern=noise2(floor(cell)+vec2(37.22,7.15));
+    paint=mix(vec3(.048,.124,.217),rgb*.736,dayBreak)*(.223+mullion*pane)*(.47+.68*facing);
+    float echo=.5+.5*sin(art.x*62.8318+.5);
+    paint+=vec3(.027,.076,.12)*echo;
+    if(k>3.5){
+      float sign=smoothstep(.06,.95,pattern);
+      float time=smoothstep(-.13,.13,lag-.32*art.y-.27*pattern);
+      paint=mix(paint,sun,mullion*time*(.38+.62*sign)*(1.-dayBreak*.92));
+      paint+=time*mullion*(.15+sign*.38)*vec3(.978,.655,.275)*(1.-.855*dayBreak);
+    }
+  }else if(k<5.5){
+    // The plate is struck only at a prime. Keep the engraving dark
+    // as the enamel around it receives the travelling light.
+    vec3 engraving=texture2D(brass,art).rgb;
+    float ink=engraving.g;
+    float high=engraving.r;
+    paint=engraving*vec3(.82,.888,1.07)+shine*.043;
+    vec3 lit=mix(vec3(.16,.066,.027)+ink*.11,vec3(1.,.632,.171)+vec3(.04,.31,.53)*ink,smoothstep(.296,.5,high));
+    paint=mix(paint,lit,on)+sun*passing*.39;
+  }else{
+    vec4 cel=k<6.5?texture2D(towers,art):texture2D(islands,art);
+    if(cel.a<.34)discard;
+    paint=cel.rgb;
+    float lightness=dot(paint,vec3(.3,.5,.2));
+    vec3 dark=mix(vec3(.021,.044,.117),vec3(.171,.332,.52),lightness*lightness);
+    paint=mix(dark,paint,dayBreak);
+    float pulse=smoothstep(.08,.97,lag+art.y*.794-.44*abs(art.x-.5));
+    float grain=noise2(floor(art*vec2(169.,81.)));
+    float fleck=smoothstep(.47,.76,lightness);
+    float lamps=smoothstep(.67,.94,grain)*fleck;
+    paint+=vec3(.974,.69,.26)*lamps*(.046+.868*pulse*(1.-dayBreak*.79));
+    paint+=vec3(.22,.156,.054)*passing*fleck;
+  }
+  float waterline=smoothstep(0.,4.,pos.y);
+  paint*=.62+waterline*.38;
+  paint+=vec3(.391,.209,.07)*heat*(.42+light);
+  if(k<1.5||(k>2.5&&k<4.5)||k>6.5){
+    float below=shadow(pos+.26*N);
+    paint*=1.-vec3(.581,.429,.229)*below*(.183+dayBreak*.817);
+    paint+=vec3(.009,.019,.039)*below;
+  }
+  vec3 haze=east();
+  float distanceFog=1.-exp(-distanceToEye*(.00076-.00032*dayBreak));
+  paint=mix(paint,haze,distanceFog*(k>5.5&&k<7.5?.66:.81));
+  float toward=pow(max(0.,dot(-along,solar)),18.);
+  paint+=vec3(.176,.119,.067)*toward*dayBreak;
+  paint=(paint-.42)*1.033+.42;
+  gl_FragColor=vec4(paint,1.);
+}
+`

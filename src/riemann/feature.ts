@@ -4,6 +4,8 @@ import {view,vignette,dissolve,flash} from './light.ts'
 import {rosette} from './rosette.ts'
 import {aisle,Lights} from './lightfield.ts'
 import {verdict,afterimage} from './verdict.ts'
+import {Airborne} from './city.ts'
+import {flyby} from './causeway.ts'
 import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
@@ -16,6 +18,7 @@ import {letter} from './letter.ts'
 import {captions,stillTime} from './story.ts'
 
 export class Riemann{
+  private city?:Airborne
   private c:C
   private lights=new Lights()
   private river=new River()
@@ -34,7 +37,7 @@ export class Riemann{
   }
   prepare(){this.lights.prepare()}
   prepareNext(t:number){if(t>15.99&&t<18)this.prepare()}
-  dispose(){this.river.dispose();this.pub.dispose();this.lights.dispose()}
+  dispose(){this.river.dispose();this.pub.dispose();this.city?.dispose();this.lights.dispose()}
   frameAt(seconds:number,reduced=false){
     const c=this.c,v=view(this.frame.width,this.frame.height)
     const poster=seconds<0
@@ -86,6 +89,11 @@ export class Riemann{
       }
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)
+    }
+    if(t>=105.4){
+      const g=flyby(t,v)
+      this.city??=new Airborne(this.art)
+      this.city.render(c,v,t,g)
     }
     if(!poster)captions(c,v,t)
     c.restore()

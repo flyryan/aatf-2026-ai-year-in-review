@@ -1,0 +1,12 @@
+{
+  "prompt": "A SINGLE meticulously hand-painted cutout on transparent background of the magnificent CENTRAL CITY of tomorrow. No quadrants. Look at the distant city from the third reference image (third frame) style in the other images. Design this as an architectural epic reveal. Entire subject including ground must fit in this WIDE image. Islands on a level, invisible sea, bases all at bottom. Cinematic level perspective, straight-on over the harbor towards the heart of the capital from a long lens. A huge airy, clean and incredibly intricately detailed SOLARPUNK city of the future, build a magnificent luminous silver and IVORY and gold central citadel around and under one ultra slim ultra TALL gleaming crystalline spire in the geometric center above a few slender spires, its tip just inside the top border. The central spire rises far above everything, with decorative gilt bands, narrow glowing light blue glass, no orbit rings around it. Lit from behind it and to the right by the golden morning sun. The many levels, beautiful Mediterranean white stone, teal glass, copper-gold domes and clusters of towers of the rest of the city step down in height towards the left and right, with many colorful trees and parks between them. Sweeping arches link these lower towers over the gardens. Small boats moored and tiny marina in front. Floating heavenly, audaciously new. City built on a hill, silhouette ends in low waterfront on both sides. MUST have a flat horizontal lower edge along quayside, and alpha transparency outside. No water, bridges extending away, no orbit rings, no boats out of the harbor, no sky or clouds, no islands further away, no spacecraft. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-causeway.png",
+    "masters/riemann-tomorrow.png",
+    "masters/riemann-rose.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2330
+}

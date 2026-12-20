@@ -1,0 +1,13 @@
+{
+  "prompt": "Create a single spectacular hand-drawn transparent animation cel for the finale, using the third reference LOWER LEFT pose. The same Skunky mascot from references one and two standing on the BRIGHT TOP EDGE OF A POLISHED BRASS PROW of a magical flying ART NOUVEAU airship high in the air. See the heroic figure of the black and white skunk from THREE-QUARTER REAR over his RIGHT shoulder. He stands on the bow facing away towards the RIGHT and into the distance, head slightly raised into the sunrise, looking to the upper right. At most a sliver of the soft cheek and a hint of black nose visible. NO need to turn his head. Same character as reference, spiky white crest, white stripe down the BACK of his head, plump dark ears, charcoal fur body with fine gold circuits, BIG FLOWING bushy tail with white stripe blowing away to the LEFT, red neckerchief with one long ribbon trailing left. Hands relaxed at his sides, both little black feet firmly planted on top of the golden metal at the VERY TIP of the curving narrow deck. He's fearless, takes in the sunrise. Rim-lit in joyous pale gold on the right. Skunky himself large, about 63% of the height from feet to hair, near the center. Airship bow is gleaming white enamel with decorative sweeping sophisticated brass ornaments and curves at the front, some light teak wood, entering from lower left, cropping cleanly on bottom and left and rising in an elegant scrolled thin brass pointed tip in the lower right corner like a Venetian gondola, as in the third reference. See the silhouette of the front curved tip. Nothing else in the shot. No rails crossing the character, NO other ship parts or subjects, no background, no birds, no text, no light halos outside the character. Isolated on transparent background. Keep his entire tail, hair, and ears inside image. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/september-witness.png",
+    "masters/riemann-lookout.png",
+    "masters/riemann-tomorrow.png",
+    "reference/mascot.jpg"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1980
+}

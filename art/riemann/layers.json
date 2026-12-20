@@ -5,7 +5,8 @@
     "tomorrow",
     "wonder",
     "pasdedeux",
-    "rose"
+    "rose",
+    "causeway"
   ],
   "backgrounds": [
     "quay",
@@ -14,7 +15,9 @@
     "oak",
     "gallery",
     "sidereal",
-    "afterglow"
+    "afterglow",
+    "alba",
+    "travertine"
   ],
   "overlays": [
     "arch",
@@ -27,6 +30,11 @@
     "cloister",
     "luna",
     "highcloud",
-    "rosette"
+    "rosette",
+    "keys",
+    "olympus",
+    "figurehead",
+    "grove",
+    "parterre"
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "prompt": "Create a sheet of four connected extremely cinematic concept frames for an AT-ONCE nostalgic and NEW magical SOLARPUNK sequence, no image borders, no gutter, equal quadrants each 16:9. Look forward in time. The four matching scenes reveal the same future city as the sky changes from brilliant starry dark blue to pink-gold sunrise. A radiant white and gold futuristic metropolis in the sky made of stepped streamlined Art Nouveau towers with golden crowns and orbit rings and lush gardens, needle spires, white marble sweeping arcs, glowing amber windows, brass aerial tracks linking the towers above blue Mediterranean sea and thick clouds. TOP LEFT: close flyover of the main elevated causeway that spans from bottom left to far right over clouds in the deep blue starry night. Periodically spaced across the path square raised brass tiles, some of them glowing brilliant yellow-gold, cast rays and light along the path. This is a road made of light high over the city, no train. TOP RIGHT: high above the city at blue hour, looking down on the sweep of the long golden viaduct gently curving towards the horizon with smaller branches winding off it linking cities, most of the city asleep, several first lights glow in towers. BOTTOM LEFT: the same city at dawn as a colossal luminous wave races along the paths and bridges and lights up each gleaming gold tower. BOTTOM RIGHT: ride the light road through an underpass, very low high speed cinematic first person camera, gorgeous tall ivory and gilt viaducts crossing overhead, glories of sunrise, clouds, gardens on sunlit cliffs, water far below, the feeling of wind in your hair. No characters or animals. Space for awe. No numbered labels or writing, no graphic overlays. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-tomorrow.png",
+    "masters/riemann-rose.png",
+    "masters/riemann-nova.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1920
+}

@@ -172,3 +172,74 @@ test('every light gets its own place in the verdict and the lettering stays in f
     }
   }
 })
+
+import {PerspectiveCamera,Vector3} from 'three'
+import {align} from '../src/riemann/city.ts'
+import {avenues,branch,flyby,road,lightsAt,pitch,tiles,primelights,travel} from '../src/riemann/causeway.ts'
+import {ignition,answer,bridgeGeometry,overpass,highCrossings} from '../src/riemann/viaduct.ts'
+
+test('every prime in the pass has a plate, the beam strikes each on time and reaches all six districts',()=>{
+  assert.equal(tiles,20)
+  assert.deepEqual(primelights,[2,3,5,7,11,13,17,19])
+  for(let n=1;n<=tiles;n++){
+    assert.equal(ignition(pitch*n),lightsAt(n))
+    assert.ok(Math.abs(travel(lightsAt(n))-pitch*n)<.01)
+  }
+  for(const a of avenues){
+    const p=branch(a)
+    assert.deepEqual(p(0),road(a.at))
+    assert.equal(answer(a.at,0),ignition(a.at))
+    assert.ok(answer(a.at,a.len)<cuts.dawn)
+  }
+  const b=bridgeGeometry()
+  const pos=b.getAttribute('position')
+  const cue=b.getAttribute('cue')
+  assert.ok(pos.array.every(Number.isFinite)&&cue.array.every(Number.isFinite))
+  assert.equal(pos.count,cue.count)
+  const on=[]
+  for(let i=0;i<cue.count;i+=4){
+    if(cue.getX(i)===5&&cue.getY(i)<length)on.push(+(cue.getY(i).toFixed(3)))
+  }
+  assert.deepEqual(on,primelights.map(n=>+lightsAt(n).toFixed(3)))
+  b.dispose()
+})
+test('the flight preserves its heading, crosses each opening once and clears the deck',()=>{
+  const v=view(1920,1080),transit=[]
+  let last=flyby(104,v)
+  for(let i=104*60+1;i<=144*60;i++){
+    const t=i/60,shot=flyby(t,v)
+    assert.ok(dot(last.dir,shot.dir)>.99988)
+    assert.ok(dot(last.X,shot.X)>.99988)
+    assert.ok(Math.hypot(...delta(shot.camera,last.camera))<1.04)
+    assert.ok(shot.center>last.center)
+    for(const span of highCrossings){
+      const [x,,z]=road(span),[cx,cy,cz]=shot.camera
+      const [dx,dy,dz]=overpass(span)(cx-x)
+      if(Math.abs(dz-cz)>3.4)continue
+      if(transit.at(-1)!==span)transit.push(span)
+      assert.ok(Math.abs(dx-x)<6.1)
+      assert.ok(dy-cy>14)
+      assert.ok(cy-road(shot.center)[1]>3.9)
+    }
+    last=shot
+  }
+  assert.deepEqual(transit,highCrossings)
+})
+
+test('renderer and projection of lights stay aligned through the bank on phone and desktop',()=>{
+  const c=new PerspectiveCamera(75,1,.2,3400)
+  for(const [w,h] of [[1280,720],[430,932],[1080,1080],[720,1280],[1440,900]]){
+    const v=view(w,h)
+    for(let i=0;i<=144;i++){
+      const t=104+40*i/144,shot=flyby(t,v)
+      align(c,v,shot)
+      for(const side of [-1,0,1]){
+        const pt=road(shot.center+19,side*3.02,5)
+        const p=new Vector3(...pt).project(c)
+        const q=shot.world(pt)
+        assert.ok(Math.abs(q.x-(p.x+1)*v.w/2)<.0001)
+        assert.ok(Math.abs(q.y-(1-p.y)*v.h/2)<.0001)
+      }
+    }
+  }
+})
