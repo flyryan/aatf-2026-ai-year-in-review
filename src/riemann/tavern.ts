@@ -13,16 +13,24 @@ const card={x:24,z:0}
 type Eye={
   cx:number,cy:number,eye:number,dist:number,dx:number,f:number,cs:number,sn:number
 }
-function lens(t:number,{w,h,portrait}:View):Eye{
-  const f=Math.max(w*.69,h*(1.12-(portrait?.29:0)*ease(6.8,12.7,t)))
-  const eye=track(t,[[3.82,83,-5],[7.56,68.3],[11,104,5],[14,99,-3],[16,92,-4]])
-  const dist=track(t,[[3.8,240,-29],[7.65,155,-13],[9.8,94,-36],[12,61,-7],[16,36,-6]])
-  const center=w*track(t,[[3.9,.53,.038],[7.6,.66,.018],[11,.691],[16,.668,-.009]])
+export function pubCamera(t:number,{w,h,portrait}:View):Eye{
+  // Clear the window far enough back to see the three places. As
+  // the camera cranes down, keep the coaster growing all the way
+  // through the move, including on square and very narrow screens.
+  const approach=1-ease(6.34,11.7,t)
+  const opening=Math.min(1.365,Math.max(.69,1.12*h/w))
+  const finish=portrait?Math.max(.99,Math.min(1.69,.83*h/w)):opening
+  const f=w*mix(finish,opening,approach)
+  const room=approach*(portrait?Math.max(0,opening*175-175):opening*284-146)
+  const eye=room*(portrait?.48:.345)+track(t,[[3.82,83,-5],[7.56,68.3],[11,104,5],[14,99,-3],[16,92,-4]])
+  const dist=room+track(t,[[3.8,240,-29],[7.65,155,-13],[9.8,94,-36],[12,61,-7],[16,36,-6]])
+  const center=w*track(t,[[3.9,.608,.028],[7.6,.677,.009],[11,.691],[16,.668,-.009]])
   const cx=w*.5,cy=h*.49
-  const goal=h*track(t,[[3.8,.813,.01],[7.7,.799,-.01],[10,portrait?.679:.616,-.09],[12,portrait?.636:.521],[16,portrait?.615:.505,-.01]])
+  const lift=.046*ease(.91,1.68,h/w)-.069*ease(1.827,2.64,h/w)
+  const goal=-lift*h*approach+h*track(t,[[3.8,.813,.01],[7.7,.799,-.01],[10,portrait?.679:.616,-.09],[12,portrait?.636:.521],[16,portrait?.615:.505,-.01]])
   const tilt=Math.atan2(eye,dist)-Math.atan2(goal-cy,f)
   const cs=Math.cos(tilt),sn=Math.sin(tilt)
-  const dx=card.x-(portrait?0:(center-cx)*(dist*cs+eye*sn)/f)
+  const dx=card.x+(portrait?12.35*approach:-(center-cx)*(dist*cs+eye*sn)/f)
   return {cx,cy,f,sn,cs,eye,dist,dx}
 }
 function point(m:Eye,x:number,z:number,y=0){
@@ -113,15 +121,18 @@ function table(art:Art){
   return b.canvas
 }
 
-function ale(c:C,t:number,im:Cel,m:Eye,i:number){
+export function pint(m:Eye,i:number){
   const {x,z,kind}=places[i],high=49
   const foot=point(m,x,z),top=point(m,x,z,high)
   const r=13.18*mix(top.k,foot.k,.30)
   const rim=Math.hypot(m.eye-high,2)/Math.hypot(m.eye-high,m.dist+z)
+  return {kind,foot,top,r,rim,base:point(m,x,z-10.2)}
+}
+function ale(c:C,t:number,im:Cel,m:Eye,i:number){
+  const {kind,foot,top,r,rim,base}=pint(m,i)
   const [center,topOfGlass,bottom]=[[124,69,334],[339,69,334],[554,70,334]][kind]
   const sx=im.width/680
   if(top.x<-r*2||top.x>m.cx*2+r*2)return
-  const base=point(m,x,z-10.2)
   // The near edge of the heel covers the rear of the glass footprint.
   // Draw only the small, occluded contact shadow below it.
   c.save()
@@ -219,7 +230,7 @@ export class Tavern{
     return c.canvas
   }
   draw(c:C,v:View,t:number,art:Art){
-    const m=lens(t,v)
+    const m=pubCamera(t,v)
     c.fillStyle='#23151a';c.fillRect(0,0,v.w,v.h)
     inn(c,v,t,m,art)
     map(c,this.wood??=table(art),m,v,-half,2*half,far,near)

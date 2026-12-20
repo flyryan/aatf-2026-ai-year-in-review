@@ -6,6 +6,7 @@ import {bound,lights,glass} from '../src/october/shutters.ts'
 import {years,days,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
+import {pubCamera,pint} from '../src/riemann/tavern.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
 import {bird,unit,dot,delta,project} from '../src/riemann/origami.ts'
 import {positionInWord,lockup,inkAt,clearTitle} from '../src/riemann/verdict.ts'
@@ -34,6 +35,27 @@ test('the camera travels into one pane without reversing or missing the window',
   }
 })
 
+test('three glasses stay in the frame for two seconds before the move onto the coaster',()=>{
+  for(const [w,h] of [[320,830],[390,844],[1080,1920],[768,1024],[960,960],[1110,970],[1170,990],[1920,1080],[2560,1080]]){
+    const v=view(w,h)
+    let size=0
+    for(let frame=130;frame<480;frame++){
+      const t=frame/30
+      const m=pubCamera(t,v)
+      const scale=m.f/(m.dist*m.cs+m.eye*m.sn)
+      assert.ok(scale>=size,'camera backed away at '+t+' on '+w+' by '+h)
+      size=scale
+      if(frame<155||frame>215)continue
+      for(const j of [0,1,2]){
+        const {top,r,base}=pint(m,j)
+        assert.ok(top.x>r&&top.x<v.w-r)
+        assert.ok(base.x>r&&base.x<v.w-r)
+        assert.ok(top.y>v.h*.30&&base.y<v.h*.93)
+        if(!v.portrait)assert.ok(top.x-r>.44*v.w)
+      }
+    }
+  }
+})
 test('the last pub light is followed by darkness, Armstrong’s post, then Alpöge’s own words',()=>{
   assert.equal(cuts.post-cuts.black,2)
   for(const [w,h] of [[1600,900],[1200,1080],[980,980],[1024,1366],[393,852]]){
