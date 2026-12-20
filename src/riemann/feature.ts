@@ -1,6 +1,7 @@
 import {type C,ease,mix,TAU} from '../overture/paint.ts'
 import {type Art,loadArt} from './art.ts'
 import {view,vignette,dissolve,flash} from './light.ts'
+import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
 import {clock,dialCamera} from './ephemeris.ts'
@@ -67,6 +68,12 @@ export class Riemann{
       sunburst(c,v,mix(f.x,cam.x,u),mix(f.y,cam.y,u),t-34)
     }
     if(t>=50.49&&t<69)journey(c,v,t,this.art)
+    if(t>68.34&&t<105.88){
+      const {x,y}=crystalCentre(v,t)
+      dissolve(c,ease(68.38,68.985,t),()=>universe(c,this.art,v,x,y,t,(t-68.5)*.039,.165-.032*(t-69)))
+      if(t<77.1)glass(c,v,t)
+      vignette(c,v,.48)
+    }
     if(!poster)captions(c,v,t)
     c.restore()
   }

@@ -8,6 +8,7 @@ import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
 import {bird,unit,dot,delta,project} from '../src/riemann/origami.ts'
+import {facets,crystalCentre,shard,shatter} from '../src/riemann/crystal.ts'
 import {closeCamera} from '../src/riemann/closeup.ts'
 import {words,handle} from '../src/riemann/letter.ts'
 import {cuts,cues,length,stillTime} from '../src/riemann/story.ts'
@@ -102,4 +103,27 @@ test('the camera tracks the near eye and the red swallow turns short of the face
     assert.ok(Math.hypot(x-v.w/2,y-v.h/2)<1e-8)
     assert.ok(zoom>60)
   }
+})
+
+test('the light in the reflection becomes a closed glass shell before it shatters',()=>{
+  for(const [w,h] of [[1366,768],[600,950],[884,884]]){
+    const v=view(w,h)
+    const g=crystalCentre(v,68.4),eye=closeCamera(v,68.4)
+    assert.ok(Math.hypot(g.x-eye.x,g.y-eye.y)<.1)
+    const k=crystalCentre(v,70.52)
+    assert.ok(k.x+k.r<w/v.q&&k.y+k.r<h/v.q)
+  }
+  const shared=new Map()
+  const key=p=>p.map(x=>Math.round(x*1e5)).join(',')
+  for(let i=0;i<facets.length;i++){
+    const {p,q,r}=shard(i,shatter-.4)
+    for(const [a,b] of [[p,q],[q,r],[r,p]]){
+      const edge=[key(a),key(b)].sort().join(' ')
+      shared.set(edge,(shared.get(edge)??0)+1)
+    }
+    const a=shard(i,shatter+.63)
+    assert.ok(Math.abs(Math.hypot(...delta(p,q))-Math.hypot(...delta(a.p,a.q)))<1e-10)
+    assert.ok(Math.hypot(...a.center)>1)
+  }
+  assert.ok([...shared.values()].every(n=>n===2))
 })

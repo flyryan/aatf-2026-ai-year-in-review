@@ -20,6 +20,7 @@ export function universe(c:C,art:Art,v:View,cx:number,cy:number,t:number,flight:
   c.restore()
   c.save()
   c.globalCompositeOperation='screen'
+  const sky=c.globalAlpha
   for(const [i,s] of firmament.entries()){
     const z=fract(s.z-flight),d=r*.88/(z+.29)*s.r,f=s.a+bank
     const x=cx+Math.cos(f)*d,y=cy+Math.sin(f)*d
@@ -27,7 +28,7 @@ export function universe(c:C,art:Art,v:View,cx:number,cy:number,t:number,flight:
     const fade=ease(0,.082,z)*(1-ease(.86,.99,z))
     const amp=fade*(.67+.33*Math.cos(2.8*t+s.z*11+i))
     const power=(1.16-.5*z)*s.size
-    c.globalAlpha=.82*amp
+    c.globalAlpha=.82*amp*sky
     if(s.size<1.68){
       c.fillStyle=i%3===0?'#ffffda':'#97d1ff'
       c.fillRect(x,y,power,power)

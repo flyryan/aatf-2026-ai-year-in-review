@@ -15,9 +15,20 @@ export const cues:[number,string][]=[
   [cuts.numberphile,'Terence Tao wondered if humans and AI might make more progress in 2050. Just 36 days passed between his Numberphile interview airing on October 15 and the announcement.'],
   [cuts.duet,'At Anthropic, mathematician Levent Alpöge spent six weeks trading ideas with Claude. Two paper swallows weave between the telescopes.'],
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
-  [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?”']
+  [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?”'],
+  [cuts.saha,'“This claimed proof, if correct, shatters my model of reality.” Abhishek Saha, Queen Mary University of London.'],
+  [cuts.loom,'The proof project filled over 17 million lines in Lean, a language computers can check. Each of the 175,187 lights represents one file.'],
+  [cuts.replay,'Mathematicians checked the question. Independent programs checked the proof.'],
+  [cuts.certified,'November 21. “We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.” Lean FRO and Mathlib Initiative.'],
+  [cuts.theorem,'The Riemann hypothesis. Proved. A Millennium Prize Problem, open since 1859.'],
+  [cuts.primes,'Prime numbers turn up at irregular intervals. The proof limits how far their count can stray from the predicted total.'],
+  [cuts.corollaries,'Many other results assumed Riemann was right. They now hold without that assumption.'],
+  [cuts.earthquake,'“It’s an earthquake throughout mathematics.” Ken Ono.'],
+  [cuts.dawn,'A tide of light moves across the city and the sky opens up.']
 ]
-const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72],[34,35.42],[36,40.44],[43,48.81],[51.6,55.52],[58,62.74],[64,65.71]]
+const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72],[34,35.42],[36,40.44],[43,48.81],[51.6,55.52],[58,62.74],[64,65.71],
+  [69,71.73],[75,81.78],[84,87.74],[90,94.72],[98,101.66],
+  [105,110.69],[113,118.61],[121,124.45],[127,130.66],[134,136.81],[140,142.56]]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
 function shadow(c:C,{w,h,portrait}:View,a:number){
@@ -102,5 +113,12 @@ export function captions(c:C,v:View,t:number){
       narrow:['“Is this real?”'],
       sign:'Jack Thorne  ·  Cambridge'
     },windowed(t,64.39,64.94,67.96,68.51))
+  }  if(t>68.98&&t<90.24){
+    shadow(c,v,.878*windowed(t,69,69.67,89.12,89.96))
+    block(c,v,{
+      wide:['“This claimed','proof, if correct,','*shatters my','*model of reality.”'],
+      narrow:['“This claimed proof,','if correct, shatters my','*model of reality.”'],
+      sign:'Abhishek Saha'
+    },windowed(t,69.13,69.74,74.19,74.73))
   }
 }
