@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. Single full bleed wide plate in the lofty library looking up through the large round opening at the bottom LEFT of my storyboard. The inner dome of a round brass lattice observatory flanks a wide open deep petrol night sky. Put the center of the aperture at middle of frame. Very thin elegant curved glinting golden brass traceries around the outside 10 percent, painted arcades of the library at the two far lower corners, cavernous empty middle. Enchanting. We see a very faint hazy Milky Way behind a few hundred very small, distant silver pinprick stars in a deep navy sky. The starry sky must fill 85% of the image. Entirely still. No stream, no streaks, no beams of light, no celestial bodies, no columns of light, no aurora, no curtains, no paper, no pages or character anywhere. This is the empty night sky background.",
+  "refs": [
+    "masters/october-overture.png",
+    "masters/october-stacks.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. A single breathtaking full bleed background painting for the TOP RIGHT frame in the reference. CAMERA INSIDE THE CYLINDER, a little below the middle balcony in a vast circular Victorian library with thousands of real bound books shelved edge to edge. Three levels of cast brass and mahogany balconies with art nouveau arches curve away from camera, a deep midnight blue sky full of tiny stars visible through a monumental elliptical Art Nouveau glass oculus overhead. The oculus is centered horizontally at 52% of width, opening to sky between y=0% and 26% of the image. The room curves down to a circular parquet floor and round rug at y=90%, a single tiny desk and a green banker's lamp on the right of the rug give the sense of enormous scale. Architectural grandeur, visual hush, no railing across foreground. NO white sheets, no paper in the air, NO effects, NO trails, no light beam. Center clear for later animation. Fill the WHOLE frame edge to edge, no vignette or dark region. One image only.",
+  "refs": [
+    "masters/october-overture.png",
+    "masters/september-reservoir.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2030
+}

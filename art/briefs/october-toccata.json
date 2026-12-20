@@ -1,0 +1,13 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. Four equal 16:9 keyframes for the rest of an animated film production color script. TWO BY TWO grid full bleed, no gutters. Each shot a single focal point right of center, active film composition, left third quiet in shade for later titles. Top left. A luminous golden glass-bodied mechanical firefly flies inside a huge spherical glass bell with a brass base in a study surrounded by the blurry blue-green ghostlike reflection of archives of documents. Top right. Macro view of a magnificently decorated antique dark walnut and brass stock exchange adding machine on an office desk with an ivory ticker tape rolling out, two lustrous vertical bars of brass rising side by side from a single base, one dramatically taller than the other. Bottom left. A windmill on a sea cliff, a lovely warmly dressed little red fox in a green knit scarf and winter hat talks out loud as the weather turns to snow. Bottom right. A hefty gold coin spiraling above a scale model of two little wheat farms set on an analytical engine in a circle of golden light on a library desk. Irresistible, feature-animation quality. No words.",
+  "refs": [
+    "masters/october-overture.png",
+    "masters/september-emissary.png",
+    "masters/may-typing.png",
+    "masters/september-cab.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

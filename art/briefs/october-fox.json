@@ -1,0 +1,10 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. Paint a single animation cel, the same friendly little russet fox from the lower left of my storyboard. Whole character only, seated in a three-quarter profile, facing LEFT, one paw raised slightly, looking up with its mouth CLOSED in a happy, calm smile at a visitor to the left. Pine green scarf. All legs visible, fluffy curled brush with a white tip resting on the ground to the right. Soft golden backlight, fresh daylight. Preserve its carefully outlined face, big dark expressive eyes, short muzzle. Natural proportions. No shadow, no backdrop, no props, no snow, transparent all around. Leave 8% transparent padding.",
+  "refs": [
+    "masters/october-toccata.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1050
+}

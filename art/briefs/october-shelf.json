@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. Create one wide painting like the bottom RIGHT of reference 1 but with NO ribbons or bookmarks and only a full closeup of its bookcase. Full-bleed view of the fine old mathematical library, magnificent high shelves of many closely packed leather books with gilded bindings, mossy teal and maroon and dark ochre spines. Cinematic near field tight shot, camera straight on to books, no vanishing points, no yaw, no tilt, exactly parallel to shelves. 4 horizontal rows of books cover the full image from edge to edge. Center 2 complete rows of about 26 to 30 distinct uneven narrow bindings each at eye level, cropped row bottom edge and cropped row top edge. Warm polished walnut wood, hairlines of brass inlay. Tiny imperfections, crest gilding, diamond decorations. There are NO letters or words. Cool dim twilight blue light and shadows, subtle gold window light from left on spines in middle rows. No lamps or people or ladders. No ribbons, no bookmarks, NO windows visible, no objects other than books.",
+  "refs": [
+    "masters/october-overture.png",
+    "masters/october-stacks.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}
