@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.0812475,
+  "totalUSD": 0.455754,
   "masters": [
     {
       "name": "october-people-roomtone",
@@ -10,6 +10,66 @@
       "alpha": false,
       "sha256": "41fb77a33446f1e9ff61bdd6674df01343271c7560ac45c51494022c84095dc9",
       "costUSD": 0.0812475
+    },
+    {
+      "name": "october-people-station",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "bf63f7f101dec974d417c6352af62552be82a2ae1c6784f814ec0bd8fc866c93",
+      "costUSD": 0.0666645
+    },
+    {
+      "name": "october-people-bench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "4fad280f076c49cb3284a769482c6669cba17f5bed86921e681833e559a299db",
+      "costUSD": 0.0784305
+    },
+    {
+      "name": "october-people-maker",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "caf1826870cc2921a58893ddf5d3cbad7c19c8875ad329277e60721c2277c555",
+      "costUSD": 0.05286
+    },
+    {
+      "name": "october-people-head",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "3bd19749d2a7db62e457733bbdcc0c46814877bf86f915f7e8d3c172ba2a8dbf",
+      "costUSD": 0.041406
+    },
+    {
+      "name": "october-people-appeal",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "a48cb699a5ea7b6410d6fdae973dbe6a53060cfa3707490d604d809601e09227",
+      "costUSD": 0.0706485
+    },
+    {
+      "name": "october-people-exchange",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "483b52ca7f97b91f475875e4fa55e20b694d28f912297499763035b3e4715104",
+      "costUSD": 0.064497
     }
   ]
 }
