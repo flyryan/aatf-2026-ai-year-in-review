@@ -8,6 +8,7 @@ import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {pubCamera,pint} from '../src/riemann/tavern.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
+import {reflex} from '../src/riemann/reflection.ts'
 import {bird,unit,dot,delta,project} from '../src/riemann/origami.ts'
 import {positionInWord,lockup,inkAt,clearTitle} from '../src/riemann/verdict.ts'
 import {lattice,fileCount} from '../src/riemann/tracery.ts'
@@ -127,6 +128,21 @@ test('the orbit leaves room for the captions right up to the flight out of the d
     }
     const {x,y,k}=dialCamera(v,50.55),[u,b]=landing(v,50.55)
     assert.ok(Math.hypot(u-x,b-y-143*k)<1e-5)
+  }
+})
+
+test('both swallows stay upright in the sky and in the eye, including the turn across the moon',()=>{
+  for(const id of [0,1]){
+    for(const [pose,start,end] of [[gesture,50.56,id?65.44:63.58],[reflex,63.48,68.84]]){
+      let previous
+      for(let i=0;start+i/60<end;i++){
+        const t=start+i/60
+        const body=bird(pose(id,t),t*11,.85)
+        assert.ok(body.up[1]<-.08,'belly above the wing roots at '+t)
+        if(previous)assert.ok(dot(previous,body.lateral)>.985,'wing axis snapped at '+t)
+        previous=body.lateral
+      }
+    }
   }
 })
 

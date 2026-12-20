@@ -1,11 +1,10 @@
 import {type Point,mix,ease,TAU} from '../overture/paint.ts'
-import {type Vec,type Pose,type Paper,unit,delta,cross,project} from './origami.ts'
+import {type Vec,type Pose,type Paper,unit,delta,cross,dot,mul,plus,project} from './origami.ts'
 import {type View} from './light.ts'
 import {dialCamera} from './ephemeris.ts'
 
 // Each key describes a screen position at a distance of four, then
-// depth and bank. Interpolate the reconstructed 3D positions so each
-// bank brings the swallow naturally into alignment with its own wake.
+// depth and the animator's trim on the bank.
 type Cue=[time:number,x:number,y:number,z:number,bank:number]
 const parts:[Cue[],Cue[]]=[[
   [50.55,0,.4,5.5,-.7],[51.2,-.29,.137,4.65,-.6],
@@ -46,14 +45,33 @@ function vertex(id:Paper,t:number){
 }
 export const position=(id:Paper,t:number)=>vertex(id,t).p
 export const wingCycle=(id:Paper,t:number)=>TAU*((t-50.55)*(id===1?1.69:1.487)+.083*Math.sin((t-50.55)*2.4)+id*.18)
+// Use the same horizon as the closing flight. Near a vertical climb
+// there is almost no horizontal velocity, so the bearing can race by
+// half a turn while the nose barely moves. Let the wings follow that
+// turn over a quarter of a second on either side of the summit.
+function level(heading:Vec){return unit(cross([0,-1,0],heading))}
+function horizon(id:Paper,t:number,heading:Vec){
+  const side=level(heading)
+  let turn=0
+  for(let i=-8;i<=8;i++){
+    if(i===0)continue
+    const dt=i/30
+    const axis=level(delta(position(id,t+dt+.04),position(id,t+dt-.04)))
+    turn+=Math.atan2(cross(side,axis)[1],dot(side,axis))
+  }
+  const angle=heading[1]*turn/17
+  return plus(mul(side,Math.cos(angle)),mul(cross(heading,side),Math.sin(angle)))
+}
 export function gesture(id:Paper,t:number):Pose{
   const {p,bank}=vertex(id,t)
   const tangent=unit(delta(position(id,t+.04),position(id,t-.04)))
-  // The tip always leads. Our guide vector is the viewing ray, so
-  // the frame remains continuous even over the top of a steep climb.
-  const side=unit(cross(p,tangent))
+  const side=horizon(id,t,tangent)
+  const approach=unit(delta(p,position(id,t-.36)))
+  const departure=unit(delta(position(id,t+.46),p))
+  const turn=-Math.atan(.82*dot(delta(departure,approach),side))+.16*bank
+  const roll=turn*(1-tangent[1]**2)
   const size=(id===0?.399:.451)*ease(50.5,51.48,t)
-  return {at:p,heading:tangent,roll:bank,size,side}
+  return {at:p,heading:tangent,roll,size,side}
 }
 
 // On tall phones and nearly-square tablets the snout occupies more

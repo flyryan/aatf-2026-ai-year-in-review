@@ -1,7 +1,7 @@
 import {type C,ease,TAU,paint,pulse,tint,mix,oval,spot} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {dissolve,halo,line,sparkle,track} from './light.ts'
-import {type Paper,type Pose,unit,cross,fold} from './origami.ts'
+import {type Paper,type Pose,unit,fold} from './origami.ts'
 
 export function eyes(t:number){
   // The closer eye leads the more distant one by just under two frames.
@@ -14,13 +14,13 @@ const field=Array.from({length:249},(_,i)=>({
   angle:i*TAU/249,r:.58+.2*rand(i+12),outer:.873+.06*rand(i*12),a:.19+.56*rand(i),
   width:.003+.012*rand(13*i),kind:rand(i*772)>.51?'#ffd479':'#371516'
 }))
-function reflex(id:Paper,t:number):Pose{
+export function reflex(id:Paper,t:number):Pose{
   const a=(t-63.8)*1.67+(id===1?.2:3.341)
   const z=4.42-.35*Math.sin(a)
   const collapse=1-ease(66.85,68.84,t)
   const pos:[number,number,number]=[.481*Math.cos(a)*collapse,-.202*Math.sin(2*a+.81*id)*collapse,z]
-  const heading=unit([-Math.sin(a),-.85*Math.cos(2*a+.81*id),-.26*Math.cos(a)])
-  return {at:pos,heading,roll:.26+.38*Math.cos(a*.887),side:unit(cross(pos,heading)),size:(.319+.072*id)*collapse}
+  const heading=unit([-.481*Math.sin(a),-.404*Math.cos(2*a+.81*id),-.35*Math.cos(a)])
+  return {at:pos,heading,roll:.26+.38*Math.cos(a*.887),size:(.319+.072*id)*collapse}
 }
 function reflected(c:C,t:number){
   const inView=ease(63.48,65.85,t)
