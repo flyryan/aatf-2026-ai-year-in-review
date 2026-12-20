@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,PerspectiveCamera} from 'three'
 import {bascule} from '../src/september/bascule.ts'
-import {balcony,dart,chase,wing,deckHalfWidth,clearSpan,cameraAt} from '../src/september/crossing.ts'
+import {balcony,dart,chase,wing,deckHalfWidth,clearSpan,cameraAt,paperInView} from '../src/september/crossing.ts'
 
 test('the same paper dart and camera pass under the central span in that order',()=>{
   let fore=false,behind=false
@@ -60,6 +60,25 @@ test('the nose leads both illuminated wing tips in the picture through the bridg
         assert.ok(tips.every(p=>Math.abs(p.x)<1&&Math.abs(p.y)<1))
       }
     }
+  }
+})
+
+test('the climbing dart clears the top once and cannot project back through the lens',()=>{
+  for(const [w,h] of [[1920,1080],[390,844],[320,932]]){
+    const camera=new PerspectiveCamera()
+    let cleared=false
+    for(let i=864;i<=1005;i++){
+      const t=i/120
+      cameraAt(camera,w,h,t)
+      const pose=paperInView(camera,t)
+      if(!pose){assert.ok(cleared);continue}
+      const above=[[.664,0,0],[-.536,.105,-.438],[-.536,.105,.438],[-.454,-.196,0]].every(v=>
+        new Vector3(...v).multiplyScalar(wing).applyQuaternion(pose.orientation).add(pose.position)
+          .applyMatrix4(camera.projectionMatrix).y>1)
+      if(cleared)assert.ok(above)
+      cleared=above
+    }
+    assert.ok(cleared)
   }
 })
 

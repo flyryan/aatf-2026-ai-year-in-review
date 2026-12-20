@@ -25,7 +25,7 @@ export function chase(t:number){
   // up frame while the nearby posts disappear below the lens.
   const tilt=travel(t,[[-3.43,.028],[-2.13,.021],[-1.36,-.016],[-.68,-.082],
     [.04,-.171],[1.39,-.205],[2.57,-.143],[3.65,-.088],[4.69,-.069],
-    [5.43,-.116],[6.35,-.151],[7.52,-.094],[8.37,.131],[10.78,.37]])
+    [5.43,-.116],[6.35,-.151],[7.52,-.094],[8.37,.034],[9.22,.101],[10.78,.37]])
   const rotation=new Quaternion().setFromEuler(new Euler(tilt,yaw,roll,'YXZ'))
   return {position:new Vector3(x,y,z),rotation}
 }
@@ -61,6 +61,16 @@ export function dart(t:number){
   const rotation=new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(forward,up,right))
   rotation.multiply(new Quaternion().setFromEuler(new Euler(bank,0,trim,'ZXY')))
   return {position,rotation}
+}
+
+// The lens passes below the dart on the pull-up. Cull the whole sheet
+// before any fold can cross the focal plane and project back into view.
+export function paperInView(cam:PerspectiveCamera,t:number){
+  const flight=dart(t)
+  const position=flight.position.clone().applyMatrix4(cam.matrixWorldInverse)
+  if(-position.z<=wing*.7)return
+  const orientation=cam.quaternion.clone().invert().multiply(flight.rotation)
+  return {position,orientation,z:flight.position.z}
 }
 
 export function cameraAt(cam:PerspectiveCamera,w:number,h:number,t:number){
