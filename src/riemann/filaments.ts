@@ -1,22 +1,12 @@
-import {type C,type Point,ease,mix,TAU,pulse,windowed} from '../overture/paint.ts'
+import {type C,type Point,ease,mix,pulse,windowed} from '../overture/paint.ts'
+import {shine,strand} from './traces.ts'
 import {hand,sparkOnArm,pivot,lift,shoulder} from './salute.ts'
 import {sat} from '../stage/math.ts'
 import {halo,sparkle,dissolve,line} from './light.ts'
 
 export const wake=139.091,send=139.989,cast=140.31,landing=141.38,reply=142.66
 
-// These are the circuit traces in the ink, in the same 840 by 630
-// coordinates as the figurehead. Third coordinates are brass eyelets.
-// Follow the actual bends at a fixed rate, even on the short branches.
-type Bend=[x:number,y:number,r?:number]
-function strand(delay:number,path:Bend[]){
-  const knots=[0]
-  for(let j=1;j<path.length;j++){
-    knots.push(knots[j-1]+Math.hypot(path[j][0]-path[j-1][0],path[j][1]-path[j-1][1]))
-  }
-  const length=knots[knots.length-1]
-  return {delay,knots,path,length}
-}
+// Back to paw, in the 840 by 630 space of the figurehead painting.
 export const speed=405
 export const veins=[
   strand(0,[[421.5,377.2,3.2],[422.1,370.4],[426.6,349.2],[449.1,338.8],[453.3,320.5,2.4]]),
@@ -35,46 +25,14 @@ export const veins=[
 ]
 
 function filament(c:C,t:number,back:boolean){
-  for(const {path,knots,length,delay} of veins){
+  for(const wire of veins){
+    const {delay}=wire
     const age=back?t-reply-.624-(.782-delay)*.577:t-wake-delay
     const reach=age*(back?478:speed)
     if(reach<0)continue
     c.save()
     if(delay>.4)pivot(c,shoulder,lift(t))
-    const lead=sat(reach/length)*length
-    const on=back?.72:1
-    const points:Point[]=[]
-    for(let j=0;j<path.length;j++){
-      const i=back?path.length-1-j:j
-      const [x,y,r]=path[i]
-      const d=back?length-knots[i]:knots[i]
-      if(d>lead){
-        const k=back?i+1:i-1
-        const [u,v]=path[k]
-        const step=Math.abs(knots[i]-knots[k])
-        const s=sat(1-(d-lead)/step)
-        points.push([mix(u,x,s),mix(v,y,s)])
-        break
-      }
-      points.push([x,y])
-      if(!r)continue
-      const flash=pulse(reach,d,37.1)
-      halo(c,x,y,r*(3+5*flash),r*(3+5*flash))
-      c.beginPath();c.arc(x,y,r,0,TAU)
-      c.lineWidth=.924;c.strokeStyle='#ffe697';c.stroke()
-      sparkle(c,x,y,r*(.71+flash*1.93),t*.571)
-    }
-    c.beginPath()
-    for(const [x,y] of points)c.lineTo(x,y)
-    for(const [width,shade] of [[6.5,'#ffb12c21'],[2.81,'#ffbb424a'],[1.18,'#ffe381da']] as const){
-      c.lineWidth=width;c.strokeStyle=shade;c.stroke()
-    }
-    const head=on*(1-ease(length,length+59,reach))
-    if(head>.01&&points.length){
-      const [x,y]=points[points.length-1]
-      halo(c,x,y,18.6*head,18.6*head)
-      sparkle(c,x,y,3.97*head,t)
-    }
+    shine(c,t,wire,reach,back)
     c.restore()
   }
 }

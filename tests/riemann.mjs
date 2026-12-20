@@ -650,3 +650,32 @@ test('the player releases the temporary paintings after a jump and never resizes
     else globalThis.document=previous
   }
 })
+
+import {leave,receive,palm,beam} from '../src/riemann/catch.ts'
+import {contact} from '../src/october/shutters.ts'
+
+test('the light clears the shutter shoes and meets both open paws before the rails close',()=>{
+  assert.ok(leave<receive&&receive<cuts.crossing)
+  for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
+    const v=view(w,h)
+    for(let n=0;n<=90;n++){
+      const t=leave+(receive-leave)*n/90
+      const {feet,y,r,actor,settle}=focus(v,t)
+      const k=v.h*.000364*actor,world=feet+87*k*(1-settle)
+      const b=stop(t),rim=r/glass.rx
+      for(const i of [0,1]){
+        const shoe=[(i?1:-1)*b*rim/k,(y-world+(contact(b)-14)*rim)/k]
+        const tip=palm(i,t)
+        const start=beam(i,t,shoe,0)
+        const end=beam(i,t,shoe,1)
+        assert.deepEqual(start,shoe)
+        assert.ok(Math.hypot(end[0]-tip[0],end[1]-tip[1])<1e-6)
+        assert.ok(end[1]>start[1]&&start[0]*end[0]>0)
+        const [x,dy]=beam(i,t,shoe,n/90)
+        const yy=world+dy*k
+        assert.ok(Math.abs(k*x)<v.w*.5&&yy>0&&yy<v.h)
+        assert.ok((i?x:-x)>96)
+      }
+    }
+  }
+})

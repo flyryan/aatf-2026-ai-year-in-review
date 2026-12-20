@@ -160,7 +160,8 @@ export function observatory(c:C,v:View,t:number,art:Art){
     c.translate(x,feet)
     const m=h*.000364*actor
     c.scale(m,m)
-    balcony(c,art,t,settle,charge)
+    const b=stop(t)
+    balcony(c,art,t,settle,charge,[b*scale/m,(y-feet+(contact(b)-14)*scale)/m])
     c.restore()
   }
   vignette(c,v,.74-.54*hit)

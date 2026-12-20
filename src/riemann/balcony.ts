@@ -1,4 +1,5 @@
-import {type C,TAU,spot,tint,paint,ease,oval} from '../overture/paint.ts'
+import {reach,shoulders,inlay,refraction,lightCoat} from './catch.ts'
+import {type C,type Point,TAU,spot,tint,paint,ease,oval} from '../overture/paint.ts'
 import {dissolve,halo,line,pen,sparkle} from './light.ts'
 import type {Art,Cel} from './art.ts'
 
@@ -19,18 +20,19 @@ function cut(c:C,art:Cel,shape:string,x=0,y=0,roll=0){
   c.drawImage(art,0,0,627,627)
   c.restore()
 }
-export function witness(c:C,art:Art,t:number,arms:number,tilt:number,lit:number){
+function witness(c:C,art:Art,t:number,arms:number,tilt:number,lit:number){
   const a=art.lookout
   c.save()
   c.translate(-314,-576)
-  const lift=.013*Math.sin(t*3.1)+arms*.209
+  const lift=reach(t)
   // Hide the pivot at each joint with the dark fur beneath the ruff.
   paint(c,'M247 323Q225 269 312 241Q388 254 381 321L351 385L353 481L303 491L236 503L224 479L277 331Z','#28272b')
   oval(c,313,241,49,45,'#211f24')
-  cut(c,a,left,267,300,lift)
-  cut(c,a,right,360,300,-lift)
+  cut(c,a,left,...shoulders[0],lift)
+  cut(c,a,right,...shoulders[1],-lift)
   cut(c,a,upper,314,257,tilt)
   cut(c,a,inner)
+  lightCoat(c,t)
   cut(c,a,brush,282,469,.061*Math.sin(t*2.07)-.034*arms)
   c.save();c.globalCompositeOperation='screen'
   dissolve(c,.12+lit*.64,()=>{
@@ -70,7 +72,7 @@ function arc(c:C,top:number,curve:number,d:number,width:number){
     c.restore()
   }
 }
-export function balcony(c:C,art:Art,t:number,u:number,lit:number){
+export function balcony(c:C,art:Art,t:number,u:number,lit:number,shoe:Point){
   const base=-96-12*(1-u),curve=.000021
   const y=(x:number)=>base+curve*x*x
   c.save()
@@ -124,12 +126,14 @@ export function balcony(c:C,art:Art,t:number,u:number,lit:number){
   c.save();c.globalCompositeOperation='screen'
   dissolve(c,.42+lit*.48,()=>halo(c,0,-73,521,142))
   c.restore()
+  inlay(c,t)
   spot(c,0,-1,249,34,'#140d12','#1b0d1190','#140c1400')
   for(const x of [-78,77]){
     pen(c,[[x-40,-4],[x+35,-4],[x*3+17,117],[x*3-98,117]],'#16121a9d')
     oval(c,x,-.4,50,8,'#100f17bb')
   }
   c.restore()
+  refraction(c,t,shoe[0],shoe[1]-87*(1-u))
   witness(c,art,t,ease(31.8,33.51,t),-.093+.138*ease(31.67,33.86,t),lit)
   c.restore()
 

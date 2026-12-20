@@ -79,6 +79,7 @@ def check_stems():
     def gain(at):
         return db(fx[span(at+.01, at+.105)])-db(fx[span(at-.1, at-.01)])
 
+    assert gain(q["receive"]) > 2.1
     assert gain(q["shatter"]) > 23
     assert gain(q["impact"]) > 6
     for lamp in q["primes"]:

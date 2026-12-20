@@ -171,7 +171,7 @@ def horizon(f, q):
         pressure_pan = s*.619*(1-ease)
         x = clip("roll", .66+.04*s, 82, 1733)[:len(t)]
         f.add(31.44, x*speed**1.1, -34.12, pressure_pan, .081, .134)
-        f.gleam(31.54, stop-31.54, -41.2, (s*.46, 0), 69+12*(s>0))
+        f.gleam(q["leave"], stop-q["leave"], -41.2, (s*.46, 0), 69+12*(s>0))
     f.add(stop-.076, clip("catch", .61, 48, 2150, .089, .348), -30.2)
     f.add(stop-.048, clip("shut", .69, 39, 616, .847), -27.2, 0, .01, .354, .12)
     glint(f, 34.021, 86, -32.4, 0, 1.683, True)
@@ -185,6 +185,15 @@ def horizon(f, q):
         f.add(34.057, x, -32.9, (0, side*.822), .049, 1.246, .32)
         path(f, 34.11, 35.733, [78, 81, 86, 88, 90, 93, 98], 31, -41.8, (0, side*.863), 1.64)
     crosswind(f, 35.134, 2.227, -26.1, (-.12, .45), 4931)
+    # The lens sends two glints out of the rails and into the open
+    # paws. A short, closely voiced echo follows them into the coat.
+    at = q["receive"]
+    glint(f, at, 93, -43.9, (.29, .116), at-q["leave"], True)
+    glint(f, at, 86, -41.2, (-.106, -.38), 1.484)
+    point(f, at-.021, 86, -35.95, (-.117, -.352), 1.573)
+    point(f, at-.014, 93, -40.24, (.117, .357), 1.116)
+    f.gleam(at-.095, .633, -42.2, (.117, .04), 93)
+    path(f, at+.071, at+.534, [81, 86, 93, 95, 98], 5, -48.32, (-.16, .169), .83)
 
 
 def sweep(f, times, notes, level):

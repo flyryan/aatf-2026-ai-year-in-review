@@ -16,7 +16,7 @@ export const bend=(t:number)=>track(t,[
 export function pivot(c:C,[x,y]:Point,a:number){
   c.translate(x,y);c.rotate(a);c.translate(-x,-y)
 }
-function joint([x,y]:Point,[a,b]:Point,r:number):Point{
+export function joint([x,y]:Point,[a,b]:Point,r:number):Point{
   const s=Math.sin(r),c=Math.cos(r)
   return [a+(x-a)*c-(y-b)*s,b+(x-a)*s+(y-b)*c]
 }
