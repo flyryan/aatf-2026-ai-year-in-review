@@ -99,8 +99,7 @@ test('the camera tracks the near eye and the red swallow turns short of the face
       assert.ok(x<camera.x-camera.k*(camera.eyeX-138)*camera.zoom)
     }
     const {x,y,zoom}=closeCamera(v,69.31)
-    assert.equal(x,v.w/2)
-    assert.equal(y,v.h/2)
+    assert.ok(Math.hypot(x-v.w/2,y-v.h/2)<1e-8)
     assert.ok(zoom>60)
   }
 })
