@@ -1,6 +1,7 @@
 import remark from '../../art/riemann/remark.json' with {type:'json'}
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {type C,type Point,ease,mix,sheet,paint,tint,type as text,windowed} from '../overture/paint.ts'
+import {paperLight,inkAt} from './paperLight.ts'
 import {rand,sat} from '../stage/math.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
 
@@ -24,32 +25,8 @@ const runs=[
   {span:114,rows:[[[0,22.05]],[[1,8.62]],[[2,0],[3,88.934]],[[4,9.52],[5,51.66]]],
     height:64.3,base:29.44,advance:17.42}
 ]
-// Let the edge of the light fall across the sheet. Its centre is below
-// the page, so it reaches the beginning of the quote first. One shadow
-// in page coordinates controls both the paper and the six ink colours.
-function penumbra(c:C,x:number,y:number,w:number,h:number,t:number){
-  const dx=.261*w,dy=.762*w
-  const cx=x+w/2+dx,cy=y+h/2+dy
-  const near=Math.hypot(dx,dy),far=Math.hypot(dx+w,dy+h)
-  const soft=.131*(far-near)
-  const r=mix(far+soft,near-soft,t)
-  const wash=c.createRadialGradient(cx,cy,r-soft,cx,cy,r+soft)
-  for(let i=0;i<=16;i++){
-    const v=ease(0,16,i),f=1-v
-    wash.addColorStop(i/16,`rgba(${Math.round(175*f)},${Math.round(106*f)},${Math.round(43*f)},${v})`)
-  }
-  // The polarity changes in a much narrower band than the soft shadow.
-  // This keeps the thin strokes legible on both sides of the boundary.
-  const ink=(x0:number,y0:number,k:number)=>{
-    const u=(cx-x0)/k,v=(cy-y0)/k,d=(r+.082*soft)/k
-    const g=c.createRadialGradient(u,v,d-.026*soft/k,u,v,d+.026*soft/k)
-    g.addColorStop(0,'#000');g.addColorStop(1,'#fff')
-    return g
-  }
-  return {wash,ink}
-}
 const forms:Path2D[]=[]
-function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number,lightAt?:ReturnType<typeof penumbra>['ink']){
+function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number,lightAt?:ReturnType<typeof inkAt>){
   const {span,height,rows,advance,base}=runs[narrow?1:0]
   const k=width/span
   const a=x-width/2,b=y-(height*.5-8.6)*k
@@ -69,6 +46,17 @@ function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number,lig
   const marker:Point=[a+(rows[index][0][1]+84.25)*k,b+(index*advance-5.7)*k]
   return {marker,creditY:y+(base+22)*k}
 }
+
+const aspect=(portrait:boolean)=>portrait?.724:.483
+let stock:{portrait:boolean,light:ReturnType<typeof paperLight>}|undefined
+export function preparePaper(portrait:boolean){
+  if(stock?.portrait===portrait)return stock.light
+  paper()
+  const light=paperLight(aspect(portrait),(c,x,y,w)=>note(c,x,y,w*.844,portrait,1))
+  stock={portrait,light}
+  return light
+}
+export function releasePaper(time=Infinity){if(time>=settled)stock=undefined}
 
 function post(c:C,w:number,h:number){
   // This is an attributed excerpt, no fabricated profile or engagement.
@@ -91,7 +79,7 @@ function post(c:C,w:number,h:number){
 // allow room for the extra line of the note and for the original date.
 export function announcement({w,h,portrait}:View){
   const start=Math.min(696,w*.846,h*(portrait?.658:.808))
-  const ratio=portrait?.724:.483
+  const ratio=aspect(portrait)
   const top=h*.544-start*(ratio/2+159/650)
   return {start,ratio,when:top-start*.083,width:start*.844,x:w*.5,y:h*.544}
 }
@@ -132,7 +120,7 @@ export function letter(c:C,v:View,t:number){
   dissolve(c,a*q.post,()=>{
     c.translate(x,y);post(c,start,H)
   })
-  const field=q.white>0&&q.white<1?penumbra(c,x,y,start,H,q.white):null
+  const flakes=q.white>0&&q.white<1?preparePaper(portrait):null
   if(q.paper>0)dissolve(c,a,()=>{
     const rect=new Path2D()
     rect.roundRect(x-start/2,y-H/2,start,H,15.2)
@@ -140,15 +128,13 @@ export function letter(c:C,v:View,t:number){
     c.fill(rect)
     c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
     c.fill(rect)
-    if(field){
-      c.globalCompositeOperation='multiply'
-      c.fillStyle=field.wash
-      c.fillRect(x-start/2-2,y-H/2-2,start+4,H+4)
-    }
+    flakes?.page(c,x,y,start,H,q.white)
   })
   c.save()
   c.globalAlpha=a*(1-ease(-.67,.85,beat))
-  const {marker,creditY}=note(c,x,y,width,portrait,q.white,field?.ink)
+  flakes?.dust(c,x,y,start,H,q.white)
+  const ink=flakes?inkAt(c,x,y,start,H,q.white):undefined
+  const {marker,creditY}=note(c,x,y,width,portrait,q.white,ink)
   dissolve(c,q.by,()=>{
     const em=portrait?Math.min(width*.064,46):Math.min(width*.047,43)
     const top=Math.min(creditY,h*.787)

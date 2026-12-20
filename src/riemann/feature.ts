@@ -22,7 +22,7 @@ import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
 import {universe,sunburst,sparks} from './space.ts'
 import {observatory,focus} from './observatory.ts'
-import {letter} from './letter.ts'
+import {letter,preparePaper,releasePaper} from './letter.ts'
 import {captions,stillTime} from './story.ts'
 
 export class Riemann{
@@ -58,7 +58,7 @@ export class Riemann{
   // empty frames to prime the expensive backgrounds, one shot at a time.
   // All draws also work cold on a direct seek, resize or reduced playback.
   prepareNext(t:number){
-    if(t<=16.08||t>=17.66||this.next>=7)return
+    if(t<=16.08||t>=17.66||this.next>=8)return
     switch(this.next++){
       case 0:case 1:this.city.prepare();break
       case 2:
@@ -79,10 +79,11 @@ export class Riemann{
         break
       case 5:this.plates.retain(69,'joy','cloister');break
       case 6:windowGlass(this.art.rosette);break
+      case 7:preparePaper(view(this.frame.width,this.frame.height).portrait);break
     }
   }
   dispose(){
-    clearDials();clearHorizon();clearGlass(this.art.rosette)
+    clearDials();clearHorizon();clearGlass(this.art.rosette);releasePaper()
     this.plates.release(Infinity)
     this.river.dispose()
     this.pub.dispose()
@@ -102,6 +103,7 @@ export class Riemann{
     c.scale(v.q,v.q)
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
     this.plates.release(t)
+    releasePaper(elapsed)
     if(t<16){
       // Seeking past the blackout can release these images without
       // ever running prepareNext. Reuse them on the way back in.

@@ -40,9 +40,13 @@ try{
   // glyph is drawn. A global crossfade can erase the entire sentence.
   await page.evaluate(async()=>{
     const canvas=document.querySelector('#screen'),c=canvas.getContext('2d')
-    const {fill,stroke}=c
+    const {fill,stroke,ellipse}=c
     const paths=new Map()
-    let recording=false,seen=0,paper
+    let recording=false,seen=0,paper,flakes
+    c.ellipse=function(...args){
+      if(flakes)flakes.push(...args)
+      return ellipse.apply(this,args)
+    }
     const pixels=()=>c.getImageData(0,0,canvas.width,canvas.height).data
     c.fill=function(path){
       if(path instanceof Path2D){
@@ -72,9 +76,10 @@ try{
         const reference=pixels(),cores=[]
         for(let i=1;i<reference.length;i+=4)if(reference[i]>160)cores.push(i)
         if(cores.length<200)throw Error('Missing reference text')
-        let last=0
+        let last=0,midway
         for(const t of [19,...Array.from({length:43},(_,i)=>20.25+i/12),24.75,25.9]){
           seen=0
+          flakes=t===22?[]:null
           await window.capture(t,w,h)
           if(seen!==6)throw Error('Missing text at '+t)
           const ink=pixels()
@@ -87,10 +92,27 @@ try{
           if(pale>cores.length*.045)throw Error('Type washed out at '+t)
           if(white<last||t<=20.25&&white||t>=23.75&&white!==cores.length)
             throw Error('Ink changed direction at '+t)
+          if(t===22){
+            // The post is gone. Dust has travelled beyond the paper's
+            // original left edge, clear of both the page and the type.
+            const left=w/2-(w>h?h*696/900:w*.846)/2
+            let dust=0
+            for(let y=0;y<h;y++)for(let x=0;x<left-2;x++)if(ink[4*(w*y+x)]>16)dust++
+            if(dust<12)throw Error('Paper disappeared without scattering')
+            if(flakes.length<700)throw Error('Missing detached pieces')
+            midway=flakes
+          }
+          if(t===23.75&&paper.some((v,i)=>i%4!==3&&v>0))throw Error('Debris on the isolated quote')
           last=white
         }
+        // Rebuild from cold and compare every drifting piece, including
+        // its rotation, without depending on browser antialiasing.
+        flakes=[]
+        await window.capture(22,w,h)
+        if(flakes.length!==midway.length||flakes.some((v,i)=>Math.abs(v-midway[i])>1e-6))
+          throw Error('Particles jumped on a reverse seek')
       }
-    }finally{c.fill=fill;c.stroke=stroke}
+    }finally{c.fill=fill;c.stroke=stroke;c.ellipse=ellipse}
   })
   // The camera must not jump backwards from the poster to the opening.
   // Compare only the far bank and water clear of the caption gradient.
