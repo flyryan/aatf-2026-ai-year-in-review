@@ -20,7 +20,7 @@ export const cues:[number,string][]=[
   [cuts.loom,'Claude used Lean to check its work. The published proof spanned over 17 million lines. Each of the 175,187 lights represents one file.'],
   [cuts.replay,'Mathematicians checked that the code asked Riemann’s question. Independent programs checked the proof.'],
   [cuts.certified,'November 21. “We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.” Lean FRO and Mathlib Initiative.'],
-  [cuts.theorem,'The Riemann hypothesis. Proved. One of seven Millennium Prize Problems.'],
+  [cuts.theorem,'The Riemann hypothesis. Proved.'],
   [cuts.primes,'8 of the first 20 numbers are prime. The light strikes 2, 3, 5, 7, 11, 13, 17 and 19. The proof lets us estimate much larger counts with a smaller margin of error.'],
   [cuts.corollaries,'Hundreds of other results depended on Riemann being right. They now hold without that assumption.'],
   [cuts.earthquake,'“It’s an earthquake throughout mathematics.” Ken Ono.'],

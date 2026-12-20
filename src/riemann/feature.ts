@@ -147,7 +147,7 @@ export class Riemann{
         rosette(c,v,t,this.art,cam)
         if(t>97.17)afterimage(c,v,t)
         this.lights.draw(c,v,t,cam)
-        if(t>headingShade&&t<clearTitle)verdict(c,v,t,this.lights.lettering())
+        if(t>headingShade&&t<clearTitle)verdict(c,v,t,this.lights.lettering(),{glass:this.art.rosette,radius:cam.r})
       }
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)
