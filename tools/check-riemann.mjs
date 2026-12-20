@@ -140,6 +140,39 @@ try{
       }
     }finally{c.fillText=draw}
   },edit.cuts.days)
+  // Count gold outside the moving armillary rings. The burst must also
+  // appear on a direct seek, then vanish again when scrubbing backwards.
+  await page.evaluate(async at=>{
+    const c=document.querySelector('#screen').getContext('2d')
+    const draw=c.drawImage
+    let dial
+    c.drawImage=function(image,x,y,w,h){
+      if(x===-372&&y===-372&&w===744&&h===744)dial=this.getTransform()
+      return draw.apply(this,arguments)
+    }
+    try{
+      for(const [w,h] of [[960,540],[390,844]]){
+        const measure=async delta=>{
+          dial=null
+          await window.capture(at+delta,w,h)
+          if(!dial)throw Error('Missing dial on seek')
+          const k=Math.hypot(dial.c,dial.d)
+          const pixels=c.getImageData(0,0,w,h).data
+          let gold=0
+          for(let y=Math.ceil(h*(w>h?.37:.25));y<h;y++)for(let x=0;x<w;x++){
+            const r2=((x-dial.e)**2+(y-dial.f)**2)/(k*k)
+            if(r2<535**2||r2>850**2)continue
+            const i=4*(y*w+x)
+            if(pixels[i]>148&&pixels[i]-pixels[i+2]>20)gold++
+          }
+          return gold
+        }
+        const after=await measure(.98),before=await measure(-1/60),peak=await measure(.18)
+        if(peak<Math.max(before,after)*2+120)throw Error('Missing burst behind dial at '+w+'×'+h+' '+[before,peak,after])
+        if(await measure(-1/60)!==before)throw Error('Residual sparks before the catch')
+      }
+    }finally{c.drawImage=draw}
+  },edit.cuts.days)
   // The camera must not jump backwards from the poster to the opening.
   // Compare only the far bank and water clear of the caption gradient.
   await page.evaluate(async()=>{

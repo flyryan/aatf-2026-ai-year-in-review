@@ -1,5 +1,5 @@
 import edit from '../../art/riemann/edit.json' with {type:'json'}
-import {type C,ease,mix,oval,paint,pulse,TAU,tint,type as text,windowed} from '../overture/paint.ts'
+import {type C,ease,mix,paint,pulse,TAU,tint,type as text,windowed} from '../overture/paint.ts'
 import {rand,sat} from '../stage/math.ts'
 import {dissolve,halo,line,sparkle} from './light.ts'
 import {outlook} from './interview.ts'
@@ -130,53 +130,116 @@ export function wake(c:C,s:number){
   c.restore()
 }
 
-// The sky winds up with the movement. At the catch, points peel away
-// from the engraved rim along their tangents and turn from blue to gold.
+// The cold streaks wind up with the movement. Let them coast to rest
+// before the catch so the bright particles have a single starting point.
 const dust=Array.from({length:296},(_,i)=>({
   a:TAU*rand(87*i),radius:rand(47*i)**1.76,depth:rand(i*71),power:rand(i*17)**3
 }))
 export function wakeSky(c:C,s:number){
-  if(s<=engage||s>=release+1.09)return
-  const dt=s-release,phase=rewindAngle(s),v=speed(s)
-  const escape=ease(0,1.09,dt),hit=pulse(dt,.058,.177)
-  const gold=ease(-.035,.12,dt),bright=Math.max(v,hit)*(1-escape)
+  if(s<=engage||s>=release)return
+  const phase=rewindAngle(s),v=speed(s)
   c.save()
   c.globalCompositeOperation='screen'
   for(const [i,p] of dust.entries()){
-    const a=p.a+phase*(.26+.32*p.depth)-escape*(.19+p.depth*.49)
-    const r=376+p.radius*634+escape*(212+536*p.depth)
-    const l=(.055+.29*p.power)*bright
-    const amp=(.25+.73*p.power)*Math.max(v,hit)**.84*(1-escape)
-    const intensity=(.25+.73*p.power)*gold*(1-escape)
+    const a=p.a+phase*(.26+.32*p.depth)
+    const r=376+p.radius*634
     const trail=new Path2D()
-    trail.arc(0,0,r,a,a+l*(1-gold))
-    if(gold>0)trail.lineTo((r-92*gold*(1-escape))*Math.cos(a+.083*gold),(r-92*gold*(1-escape))*Math.sin(a+.083*gold))
-    c.globalAlpha=amp*(1-gold)
+    trail.arc(0,0,r,a,a+(.055+.29*p.power)*v)
+    c.globalAlpha=(.25+.73*p.power)*v**.84
     paint(c,trail,null,1.24+3.1*p.power,'#95d5ff')
-    if(gold>0){
-      c.globalAlpha=intensity
-      paint(c,trail,null,.9+2.45*p.power,'#ffdb84')
-    }
-    c.globalAlpha=Math.max(amp,intensity)
-    const x=r*Math.cos(a),y=r*Math.sin(a)
     if(i%3===0){
-      const size=3+12*p.power+hit*11
-      halo(c,x,y,size*2,size*2,dt<0?'cyan':'gold')
+      const x=r*Math.cos(a),y=r*Math.sin(a),size=3+12*p.power
+      halo(c,x,y,size*2,size*2,'cyan')
       sparkle(c,x,y,size,a)
     }
   }
-  if(dt>0){
-    const r=354+escape*739
-    c.globalAlpha=1
-    dissolve(c,gold*(1-escape)*.54,()=>oval(c,0,0,r,r,'transparent',0,2.1,'#ffeeb0'))
+  c.restore()
+}
+
+// Sparks jet out of the back of the brass case. Each aperture sends
+// out a tight spray and a cloud of slower, smaller grains. Project
+// from behind the dial so the armillary rings can occlude the trails.
+const grains=34
+export const sparks=Array.from({length:days*grains},(_,i)=>{
+  const r=(n:number)=>rand(i*23+n+349)
+  const port=Math.floor(i/grains),fast=i%3===0
+  const centre=TAU*port/days+.107*(rand(port+341)-.5)
+  const a=centre+(r(1)-.5)*(fast?.035:.19)
+  const aim=a-.152+(r(2)-.5)*(fast?.19:.715)
+  const speed=(fast?911+1930*r(3):289+1317*r(4)**2)*(.68+.63*rand(port+857))
+  const drift=r(5)*2-1
+  const hot=r(6)**2
+  return {
+    x:386*Math.cos(a),y:386*Math.sin(a),
+    vx:speed*Math.cos(aim),vy:speed*Math.sin(aim),vz:drift*750,
+    drag:2.72+3.04*r(7),delay:.093*r(8)**3,life:.66+.66*r(9),
+    radius:(fast?1.63:.81)+2.72*hot,tail:fast?.035+.038*r(10):.004+.018*r(11),
+    star:i%9===0,hot,color:r(12)<.21?'#ff9e4d':r(13)<.54?'#ffdf89':'#fff9d8'
+  }
+})
+export const burstEnd=release+Math.max(...sparks.map(p=>p.delay+p.life))
+type Grain=typeof sparks[number]
+export function trajectory(p:Grain,t:number){
+  const d=(1-Math.exp(-p.drag*t))/p.drag
+  const z=1/(1-d*p.vz/1290)
+  return {x:(p.x+d*p.vx)*z,y:(p.y+d*p.vy+t*t*126)*z,z}
+}
+export const twinkle=(p:Grain,t:number)=>3.67+1.34*Math.sin(15*t+p.vx)
+
+export function burst(c:C,s:number){
+  if(s<release||s>=burstEnd)return
+  const time=s-release
+  c.save()
+  c.globalCompositeOperation='screen'
+  const heat=Math.exp(-5.3*time)
+  if(heat>.002){
+    const light=c.createRadialGradient(0,0,349,0,0,732)
+    light.addColorStop(0,'#fffae4')
+    light.addColorStop(.14,'#ffde88fc')
+    light.addColorStop(.28,'#ff903f9c')
+    light.addColorStop(.6,'#ff701a23')
+    light.addColorStop(1,'#ff640000')
+    c.globalAlpha=heat
+    c.fillStyle=light
+    c.fillRect(-732,-732,1464,1464)
+  }
+  c.lineCap='round'
+  for(const p of sparks){
+    const t=time-p.delay
+    if(t<=0||t>=p.life)continue
+    const {x,y,z}=trajectory(p,t)
+    const glow=(1-ease(.24*p.life,p.life,t))*(.7+.3*p.hot)*(.94+.06*Math.cos(15*t+p.vx))
+    const size=p.radius*z*(.625+.375*glow)
+    const {x:u,y:v}=trajectory(p,Math.max(0,t-p.tail))
+    // Taper each hot trail to its position a few frames ago. The
+    // trailing point nearly catches up as drag slows the grain.
+    if(p.tail>.03){
+      const w=size/Math.max(1,Math.hypot(x-u,y-v))
+      const nx=(v-y)*w,ny=(x-u)*w
+      c.globalAlpha=.28*glow
+      c.fillStyle='#ff9839'
+      c.beginPath()
+      c.moveTo(u,v);c.lineTo(x+nx*1.8,y+ny*1.8);c.lineTo(x-nx*1.8,y-ny*1.8)
+      c.fill()
+      c.globalAlpha=.86*glow
+      c.fillStyle=p.color
+      c.beginPath()
+      c.moveTo(u,v);c.lineTo(x+nx*.75,y+ny*.75);c.lineTo(x-nx*.75,y-ny*.75)
+      c.fill()
+    }
+    c.globalAlpha=glow
+    if(p.hot>.33||p.star)halo(c,x,y,6*size,6*size)
+    const tap=p.tail>.03?.913:.62
+    line(c,[mix(u,x,tap),mix(v,y,tap)],[x,y],size*1.86,p.color)
+    if(p.star)sparkle(c,x,y,size*twinkle(p,t),.56*t)
   }
   c.restore()
 }
 
 export function strike(c:C,s:number){
   const dt=s-release
-  if(dt<-.19||dt>dayEnd-release)return
-  const hit=pulse(dt,.112,.159),heat=ease(0,dayEnd-release,dt)
+  if(dt<0||dt>dayEnd-release)return
+  const hit=Math.exp(-dt*9.1),heat=ease(0,dayEnd-release,dt)
   c.save();c.globalCompositeOperation='screen'
   dissolve(c,hit,()=>{
     halo(c,0,-271,287,237,'white')

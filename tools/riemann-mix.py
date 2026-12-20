@@ -246,8 +246,7 @@ def clocks(f, q):
     f.gleam(last-.13, .775, -43.7, (.22, .056), 81)
 
 
-# The teeth return quickly from the case. Give the strings a longer
-# reflection from the observatory. Both share the same stereo layout.
+# Short reflections for the teeth and a longer decay for the catch.
 def clock_room(f, layer, at, size, delay, wet):
     tail = sec(size)
     for ch, channel in enumerate(layer.T):
@@ -255,8 +254,8 @@ def clock_room(f, layer, at, size, delay, wet):
         impulse /= np.linalg.norm(impulse)
         early = .82*channel + .37*layer[:, 1-ch]
         echo = signal.fftconvolve(early, impulse)
-        f.send(at-2, channel, ch)
-        f.send(at-2+delay+.0024*ch, wet*echo, ch)
+        f.send(at, channel, ch)
+        f.send(at+delay+.0024*ch, wet*echo, ch)
 
 
 def teeth(f, q, t, pan):
@@ -280,6 +279,8 @@ def teeth(f, q, t, pan):
     hits = [.3771, .5598, .2537, .7806, 1.1248, .9006, 1.2719]
     for bank, stops in enumerate(q["rewind"]):
         for i, at in enumerate(stops):
+            if at == end:
+                continue  # The latch replaces the last tooth on 36.
             seat = i == len(stops)-1
             hit = hits[(i*3+bank*2+i//7)%len(hits)]
             rate = .76+.09*np.sin(2.51*i+bank)
@@ -289,35 +290,64 @@ def teeth(f, q, t, pan):
                 click(spring, at, .0602, .63+.05*bank, -28.1, place, .032)
             else:
                 click(spring, at, .0295, rate, -39.8, place, .019)
-    clock_room(f, .84*case, start, .34, .0087, .315)
+    clock_room(f, .84*case, start-2, .34, .0087, .315)
 
 
-def flourish(f, q):
-    end = q["release"]
-    # Launch one arc through the orchestra with the gold lights. The horn
-    # opens in D. Bowed strings and flute reach A across the change of chord.
-    span = music.hold+music.insert+q["days"][-1]-end
-    layer = np.zeros((round((span+4)*sr), 2))
-    stage = fx.Track(layer, 20261136)
-    for part, key, u, length, db, place, attack in (
-            ("horn", 50, -.05, 1.03, -27.5, -.23, .154),
-            ("horn", 57, .013, 1.66, -29.8, .22, .222),
-            ("cellos", 50, -.02, .74, -29.8, .11, .071),
-            ("violas", 57, .052, .61, -30.3, .03, .121),
-            ("violas", 62, .16, .57, -30.4, -.21, .128),
-            ("violins", 66, .265, .553, -30.7, .3, .109),
-            ("violins", 69, .364, .468, -30.4, -.37, .127),
-            ("violins", 71, .462, .407, -31.9, .43, .103),
-            ("violins", 74, .539, .479, -31.6, -.46, .114),
-            ("violins", 76, .65, 1.234, -30.7, .36, .207),
-            ("flute", 81, .714, 1.121, -30.7, -.14, .22)):
-        notes = music.orch.banks[part]
-        near = min(notes, key=lambda k: abs(k-key))
-        bow, _ = music.orch.source(notes[near][0])
+def latch(f, at):
+    # A short scrape of steel leads into one catch. Align by the contact
+    # inside each recording, keeping the end of the key turn out of earshot.
+    case = np.zeros((sr*3, 2))
+    lock = fx.Track(case, 20261120)
+
+    def contact(name, peak, speed, low, high, cut, time, db, tail):
+        x = clip(name, speed, low, high, peak-.009, cut)
+        lock.add(time-.009/speed, x, db, 0, .004, tail, 0)
+
+    contact("shut", .806, .89, 537, 6123, .896, -.069, -28, .039)
+    contact("catch", .117, .76, 306, 9270, .215, 0, -18, .063)
+    contact("shut", .887, .70, 48, 645, 1.214, .001, -22.25, .22)
+    contact("catch", .030, .66, 82, 3355, .083, .009, -24.9, .037)
+
+    # Carry the impact out to either side with the sparks. Use a single
+    # low resonance in the case and let the score through as it decays.
+    t = sec(.592)
+    for side in (-1, 1):
+        air = lock.air(t, 161, 1083) + .22*lock.air(t, 1654, 4780)
+        lock.add(.001, air*np.exp(-8*t), -29.4, (0, side*.96), .023, .20, 0)
+    pressure(lock, 0, 26, -21.3, .859)
+    clock_room(f, case, at-2, .976, .018, .245)
+
+
+def starlight(f, q):
+    # One small D above the latch, with just the first strike of the chime.
+    hit = q["release"]
+    bell, lead = silver(86)
+    t = sec(len(bell)/sr)
+    note = bell*np.exp(-1.25*t)*smooth((.79-t)/.46)
+    f.add(hit+.035-lead, note, -30.3, .048, lead*.88, .37, .19)
+
+    # Scatter small pieces of wind chimes to either side. The stars set
+    # the time, position and strength of each grain as they leave the rim.
+    cloud = np.zeros((sr, 2))
+    rng = np.random.default_rng(20261136)
+    glass = clip("crystal", 1, 2500, 14700, .037, 1.968)
+    for p in q["starlight"]:
+        length = rng.uniform(.109, .362)
         t = sec(length)
-        sound = np.interp(sr*t*2**((key-near)/12), np.arange(len(bow)), bow.mean(axis=1))
-        stage.add(u*span, sound, db, place, attack, length*.54, .09)
-    clock_room(f, .85*layer, end, 1.59, .026, .43)
+        rate = rng.uniform(.45, .914)
+        start = rng.integers(0, len(glass)-int(len(t)*rate)-2)
+        data = glass[start:start+round(len(t)*rate)+1]
+        x = np.interp(sr*rate*t, np.arange(len(data)), data)/(np.std(data)+1e-6)
+        hz = 440*2**((rng.choice([93, 98, 102, 105, 110, 114, 117])-69)/12)
+        hz *= rng.uniform(.993, 1.007)
+        x += .4*np.sin(tau*hz*t+rng.uniform(0, tau))
+        x *= np.sin(np.pi*t/length)**1.65*p["weight"]
+        pan = np.sqrt([1-p["pan"], 1+p["pan"]])
+        i = round(p["at"]*sr)
+        cloud[i:i+len(t)] += x[:, None]*pan
+    cloud *= smooth((.61-sec(1))/.21)[:, None]
+    cloud *= fx.gain(-32.4)/max(fx.level(ch) for ch in cloud.T)
+    clock_room(f, cloud, hit, 1.77, .022, .78)
 
 
 def wind_back(f, q):
@@ -358,8 +388,8 @@ def wind_back(f, q):
     for side, channel in zip((-1, 1), roll.T):
         swell = channel[peak-len(t):peak+round(.48*sr)]
         f.add(start, band(swell, 261, 7070), -36.4, .73*side, 1.22, .5, .16)
-    pressure(f, end, 26, -23.1, 1.32)
-    flourish(f, q)
+    latch(f, end)
+    starlight(f, q)
 
 
 def numberphile(f, q):

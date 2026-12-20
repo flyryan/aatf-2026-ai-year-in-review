@@ -6,7 +6,7 @@ import {bound,lights,glass} from '../src/october/shutters.ts'
 import {years,days,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
 import edit from '../art/riemann/edit.json' with {type:'json'}
 import {stageTime,sceneTime,filmTime,imageLevel,excerpt,lastFrame,outlook} from '../src/riemann/interview.ts'
-import {scales,engage,release,dayEnd,durationDrum,rewindAngle,closeIn} from '../src/riemann/rewind.ts'
+import {scales,engage,release,dayEnd,durationDrum,rewindAngle,closeIn,sparks,trajectory,burstEnd} from '../src/riemann/rewind.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {pubCamera,pint} from '../src/riemann/tavern.ts'
@@ -174,6 +174,24 @@ test('the dial counts down durations, seating both sides of the two unit changes
   assert.ok(Math.abs(rewindAngle(engage+1))<Math.abs(rewindAngle(release-1)-rewindAngle(release)))
   assert.equal(illuminated(stageTime(release),days),0)
   assert.equal(illuminated(stageTime(dayEnd),days),36)
+})
+
+test('one burst leaves the rim on 36 and fades before the swallows take off',()=>{
+  assert.equal(release,cuts.days)
+  assert.ok(burstEnd<cuts.duet)
+  const sectors=new Set()
+  const radius=({x,y})=>Math.hypot(x,y)
+  for(const p of sparks){
+    assert.ok(p.delay>=0&&p.delay<.1)
+    const start=trajectory(p,0),early=trajectory(p,.06),late=trajectory(p,.18)
+    assert.ok(radius(start)>370&&radius(start)<410)
+    // Some dust recedes in depth behind the brass. All launch outward
+    // in the dial plane, and every audible star clears the rim on screen.
+    assert.ok(p.x*p.vx+p.y*p.vy>0)
+    if(p.star)assert.ok(radius(early)>radius(start)&&radius(late)>Math.max(410,radius(early)))
+    sectors.add(Math.round(Math.atan2(start.y,start.x)*days/(2*Math.PI)+days)%days)
+  }
+  assert.equal(sectors.size,days)
 })
 
 test('the orbit leaves room for the captions right up to the flight out of the dial',()=>{
@@ -680,6 +698,16 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
   assert.equal(revealYear(sound.years.at(-1)),1)
   assert.equal(sound.engage,engage)
   assert.equal(sound.release,cuts.days)
+  const stars=sparks.filter(p=>p.star)
+  assert.equal(sound.starlight.length,stars.length)
+  for(const [i,p] of stars.entries()){
+    const {at,pan,weight}=sound.starlight[i]
+    const t=at-p.delay
+    assert.ok(t>=0&&t<p.life&&weight>0)
+    const {x,y}=trajectory(p,t)
+    assert.ok(Math.hypot(x,y)>=410)
+    assert.equal(Math.sign(pan),Math.sign(x))
+  }
   assert.equal(sound.rotations.at(-1),-8*Math.PI)
   sound.rotations.forEach((a,i)=>assert.equal(a,rewindAngle(engage+i/60)))
   for(const [index,stops] of sound.rewind.entries()){
@@ -782,6 +810,11 @@ function copyAt(t,w,h){
   const c={
     globalAlpha:1,
     save(){stack.push(this.globalAlpha)},restore(){this.globalAlpha=stack.pop()},
+    scale(x,y){assert.ok(x>0&&y>0)},
+    createRadialGradient(x,y,r,u,v,end){
+      assert.ok([x,y,r,u,v,end].every(Number.isFinite)&&r>=0&&end>r)
+      return {addColorStop(){}}
+    },
     createLinearGradient(){return {addColorStop(){}}},
     fillRect(){shade+=this.globalAlpha*(1-shade)},
     measureText(line){return {width:line.length*.53*parseFloat(this.font.split(' ')[1])}},

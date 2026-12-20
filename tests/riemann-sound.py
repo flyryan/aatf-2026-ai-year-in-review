@@ -137,11 +137,23 @@ def check_stems():
         for at in roll:
             assert edge(at-.002, at+.007) > edge(at-.017, at-.007)+4, f"Missing click at {at}"
 
-    # The horn, strings and flute sustain the lit arcs after the hand stops.
-    # Keep the swell audible while limiting the sharp top end of the old chimes.
-    swell = db(fx[span(stop+.37, stop+1.46)])
-    assert -28 < swell < -19, "Missing or overpowering orchestral flourish"
-    assert edge(stop+.37, stop+1.46) < swell-15, "Ringing after the final catch"
+    # The last contact is the latch itself. It must seat as the hand
+    # stops, with a stronger attack than any of the preceding teeth.
+    earlier = max(edge(at-.002, at+.007) for roll in q["rewind"] for at in roll if at < stop)
+    assert edge(stop-.002, stop+.007) > earlier+4
+    impact = abs(np.diff(fx[span(stop-.09, stop+.4)], axis=0)).max(axis=1)
+    assert abs(impact.argmax()/sample_rate-.09) < .004
+
+    # A short D6 over the catch, with high, wide sparkles that clear
+    # before the wings enter. A mono hit alone must not pass this test.
+    note = fx[span(stop+.09, stop+.27)].mean(axis=1)
+    freqs = np.fft.rfftfreq(len(note), 1/sample_rate)
+    spectrum = abs(np.fft.rfft(note*np.hanning(len(note))))
+    band = (freqs > 1000) & (freqs < 1350)
+    assert abs(freqs[band][spectrum[band].argmax()]-1175) < 10
+    left, right = fx[span(stop+.25, stop+.45)].T
+    assert db(np.diff((left-right)*.5)) > -49
+    assert db(fx[span(stop+.84, stop+1.30)]) < -46
 
     body = fx[span(start+.22, stop-.03)]
     width = sample_rate//20
@@ -150,7 +162,7 @@ def check_stems():
     t = .22+(np.arange(len(side))+.5)*width/sample_rate
     pointer = np.interp(t*60, np.arange(len(q["rotations"])), q["rotations"])
     assert np.corrcoef(side, np.sin(pointer))[0, 1] > .7
-    print(f"57 clicks follow the pointer, orchestra rises on 36 days at {stop:.2f}")
+    print(f"56 clicks, one catch at {stop:.2f}, D6 and stereo sparks OK")
     hold = edit["hold"]["duration"]
     offset = hold+edit["interview"]["duration"]
     assert gain(q["receive"]+hold) > 2.1

@@ -4,7 +4,7 @@ import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,pen,sparkle,track} from './light.ts'
 import {metal,ring,armillary} from './brass.ts'
 import {filmTime,sceneTime,stageTime,documentary,closeUp,lastFrame,squareOn} from './interview.ts'
-import {days,release,dayEnd,rewindAngle,closeIn,counter,wake,wakeSky,strike} from './rewind.ts'
+import {days,release,dayEnd,rewindAngle,closeIn,counter,wake,wakeSky,burst,strike} from './rewind.ts'
 export {days} from './rewind.ts'
 import type {Art} from './art.ts'
 
@@ -268,6 +268,7 @@ export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
   const cross=ease(35.26,37.83,t)
   const phase=sceneTime(s)
   wakeSky(c,s)
+  burst(c,s)
   const spin=rewindAngle(s)*.5
   const rings=(front:boolean)=>{
     const open=closeUp(s)

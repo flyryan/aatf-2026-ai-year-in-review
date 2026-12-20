@@ -3,7 +3,7 @@ import {type C,type as text,windowed,ease} from '../overture/paint.ts'
 import {type View,dissolve} from './light.ts'
 import {stageTime,filmTime,sceneTime} from './interview.ts'
 import {handle,words} from './letter.ts'
-import {closeIn} from './rewind.ts'
+import {closeIn,release} from './rewind.ts'
 
 export const {duration:length,cuts}=edit
 export const cues:[number,string][]=[
@@ -48,13 +48,21 @@ const stills=[
 ]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
-function shadow(c:C,{w,h,portrait}:View,a:number,retreat=0){
+function shadow(c:C,{w,h,portrait}:View,a:number,retreat=0,spill=0){
   dissolve(c,a,()=>{
     // Carry the shade under the last letter on a square tablet, even
     // when the moon passes overhead. Give tall screens back their sky.
     const reach=portrait?Math.min(.575*h,.81*w):.627*w
     const slide=-.76*reach*retreat
-    const g=c.createLinearGradient(portrait?0:slide,portrait?slide:0,portrait?0:reach+slide,portrait?reach+slide:0)
+    // Curve the shade around the headline so the sparks can pass below it.
+    // An increasingly distant centre returns the curve to the usual line.
+    let g:CanvasGradient
+    if(!portrait&&spill>.001){
+      const r=reach*(1-spill)/spill
+      c.scale(1,h/w)
+      h=w
+      g=c.createRadialGradient(slide-r,.159*h,r,slide-r,.159*h,r+reach)
+    }else g=c.createLinearGradient(portrait?0:slide,portrait?slide:0,portrait?0:reach+slide,portrait?reach+slide:0)
     g.addColorStop(0,'#071424fc')
     g.addColorStop(.33,'#071729f3')
     g.addColorStop(.58,'#081828df')
@@ -105,7 +113,8 @@ export function captions(c:C,v:View,seconds:number){
   const t=stageTime(seconds),elapsed=sceneTime(seconds)
   // One continuous shade across both responses, including the camera
   // move from Skunky’s eye through the surface of the crystal.
-  if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8),closeIn(seconds))
+  if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8),
+    closeIn(seconds),windowed(seconds-release,-.56,.012,.65,1.52))
   if(t<16){
     shadow(c,v,(.67+.33*ease(.22,1.08,t))*(1-ease(14.56,15.39,t)))
     const q=windowed(t,.41,1.12,8.39,8.82)

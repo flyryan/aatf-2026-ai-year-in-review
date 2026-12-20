@@ -3,7 +3,7 @@
 import {fileURLToPath} from 'node:url'
 import {view} from '../src/riemann/light.ts'
 import {dialCamera,days,years,illuminated,beacons,needleY,readStart,readEnd} from '../src/riemann/ephemeris.ts'
-import {engage,release,scales,durationDrum,dayEnd,rewindAngle,travel} from '../src/riemann/rewind.ts'
+import {engage,release,scales,durationDrum,dayEnd,rewindAngle,travel,sparks,trajectory,twinkle} from '../src/riemann/rewind.ts'
 import {stageTime} from '../src/riemann/interview.ts'
 import {leave,receive} from '../src/riemann/catch.ts'
 import {shut} from '../src/riemann/observatory.ts'
@@ -54,12 +54,28 @@ function chase(id){
 function hours(n){
   return Array.from({length:n},(_,j)=>first(35,stageTime(dayEnd),t=>illuminated(t,n)>j))
 }
+// Each star contributes one grain, at its brightest point clear of the rim.
+function starlight(){
+  const glow=[]
+  for(const p of sparks){
+    if(!p.star)continue
+    let best=0,at,x
+    for(let i=1;i<60*p.life;i++){
+      const t=i/60,pos=trajectory(p,t)
+      if(Math.hypot(pos.x,pos.y)<410)continue
+      const light=twinkle(p,t)*pos.z*(1-t/p.life)
+      if(light>best){best=light;at=p.delay+t;x=pos.x}
+    }
+    if(best)glow.push({at,pan:Math.tanh(x/560),weight:p.radius*best})
+  }
+  return glow
+}
 export function soundCues(){
   return {
     shut,leave,receive,catchLight,releaseLight,shatter,impact,wake,elbowTime,send,cast,landing,reply,rings:rings.map(r=>r.on),
     turn:first(42,44,t=>dialCamera(v,t).twist>=Math.PI/2),
     years:hours(years),days:hours(days),
-    engage,release,
+    engage,release,starlight:starlight(),
     rotations:Array.from({length:Math.round((release-engage)*60)+1},(_,i)=>rewindAngle(engage+i/60)),
     rewind:scales.map(({start,end,from,to})=>Array.from({length:from-to},(_,i)=>
       first(start,end,s=>travel((s-start)/(end-start))*(from-to)>=i+1))),

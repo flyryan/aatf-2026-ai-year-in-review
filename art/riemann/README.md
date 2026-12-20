@@ -45,8 +45,9 @@ The [listening guide](foley/README.md) covers individual sound cues.
   1 year, 12 months to 2 months, then 60 days to 36 days. The month
   handoff uses a 30-day month. The last reading measures the actual
   interval between the interview’s release and the announcement.
-  The hand completes four turns at 1:05.30. All 36 lights come on in
-  two arcs that meet at the bottom of the dial.
+  The hand completes four turns at 1:05.30. The catch releases 36 sprays
+  of sparks behind the dial. All 36 lights come on in two arcs that meet
+  at the bottom of the dial.
 - The blue shutters return from [October](../../src/october/shutters.ts).
   The two birds stand for the collaborators. Each light in the hall
   represents one published file. The routes and buildings illustrate how
