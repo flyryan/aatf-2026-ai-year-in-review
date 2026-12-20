@@ -7,6 +7,14 @@ export const scale=.315,upper=52,lower=55.5
 export const axis:Point=[301,423]
 export const bin:Point=[364,219],stand:Point=[314,207]
 
+// Project the depth of the circular lid onto its rotating normal.
+// When the normal crosses the line of sight the rim is seen edge on.
+export function lidView(open:number){
+  const angle=1.76*open
+  const depth=9*Math.cos(angle)-5.7*Math.sin(angle)
+  return {angle,depth,cap:depth>=0?-8:0}
+}
+
 export function retrieve(t:number){
   // One fixed-length two-link arm. Solve from the wrist back to the
   // elbow, choosing the side below the forearm throughout the lift.
