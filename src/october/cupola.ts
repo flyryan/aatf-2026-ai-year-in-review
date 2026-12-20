@@ -7,6 +7,7 @@ import {room} from './studio.ts'
 // skylight. The camera leaves the balcony and looks up through that glass.
 export const bays=32,radius=11.4,level=3.85,eaves=9.35
 export const crown=12.4,opening=5.68
+export const glass={x:500,y:371,rx:345.7,ry:335.2}
 export const step=TAU/bays
 export type Position={x:number,y:number,z:number}
 export type Mark={x:number,y:number,depth:number}
@@ -33,8 +34,8 @@ export function aperture(w:number,h:number,t:number){
 // to subpixel precision. The interview can then use the usual 2D camera.
 export function crane(w:number,h:number,t:number){
   const narrow=portrait(w,h)
-  const glass=aperture(w,h,t)
-  const [gx,gy]=at(glass,500,371)
+  const frame=aperture(w,h,t)
+  const [gx,gy]=at(frame,glass.x,glass.y)
   const through=ease(19.35,20.95,t)
   const align=ease(15.27,17.58,t)*(1-ease(19.047,20.32,t))
   const cx=mix(w*(narrow?.5:.704+.011*align),gx,through)
@@ -46,11 +47,11 @@ export function crane(w:number,h:number,t:number){
   const bank=travel(t,[[14.35,0],[16.03,.084],[17.75,-.018],[18.85,0],[19.96,-.137],[20.95,0]])
   const k=Math.min(w*(narrow?.86:.515),h*(narrow?.662:.928))
   const f=mix(k*travel(t,[[11,1.137],[14.6,1.245],[16.28,.841],[17.84,.995],[19.23,1.012]]),
-    w/glass.width*345.7*(crown-altitude)/opening,through)
+    w/frame.width*glass.rx*(crown-altitude)/opening,through)
   const ca=Math.cos(axis),sa=Math.sin(axis)
   const cp=Math.cos(pitch),sp=Math.sin(pitch)
   const co=Math.cos(bank),si=Math.sin(bank)
-  const ratio=1-through*(1-335.2/345.7)
+  const ratio=1-through*(1-glass.ry/glass.rx)
   function project(x:number,y:number,z:number):Mark{
     const right=x*ca+z*sa
     const d=r-x*sa+z*ca

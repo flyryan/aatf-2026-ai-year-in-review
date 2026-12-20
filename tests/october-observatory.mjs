@@ -4,6 +4,20 @@ import take from '../art/october/numberphile.json' with {type:'json'}
 import {at,start} from '../src/october/timing.ts'
 import {span,bound,axis,aperture,excerpt} from '../src/october/observatory.ts'
 import {recall} from '../src/october/recall.ts'
+import {glass,contact,lights} from '../src/october/shutters.ts'
+
+test('both glass curtains slide on the ellipse and the plotted points stay on the guide',()=>{
+  for(let i=0;i<=216;i++){
+    const b=bound(22.94+i/60)
+    const y=contact(b)
+    assert.ok(Math.abs((b/glass.rx)**2+(y/glass.ry)**2-1)<1e-7)
+  }
+  assert.ok(lights.length)
+  for(const {x,y} of lights){
+    assert.equal(x,glass.x)
+    assert.ok(Math.abs(y-glass.y)<glass.ry)
+  }
+})
 
 test('both edges close by one eighth and remain fixed in the Numberphile cutaway',()=>{
   assert.equal(bound(22.98),span/2)

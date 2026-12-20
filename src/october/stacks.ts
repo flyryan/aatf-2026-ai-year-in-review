@@ -2,7 +2,7 @@ import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts
 import {alpha,edge,rand,source,sky} from '../september/stage.ts'
 import {enter,polygon} from './studio.ts'
 import {type Art} from './art.ts'
-import {type Camera,type Mark,bays,eaves,level,radius,opening,crown,step,point} from './cupola.ts'
+import {type Camera,type Mark,bays,eaves,level,radius,opening,crown,step,point,glass} from './cupola.ts'
 import {strike} from './catalogue.ts'
 
 // One family of brass spandrels and three sets of books, sampled from the
@@ -167,11 +167,11 @@ function roof(c:C,cam:Camera,t:number){
 function skylight(c:C,cam:Camera,a:Art){
   const {axis,bank,ring,f}=cam
   const back=ring(-axis,opening,crown),front=ring(Math.PI-axis,opening,crown)
-  const sx=f*opening/Math.sqrt(back.depth*front.depth)/345.7
-  const sy=Math.hypot(front.x-back.x,front.y-back.y)/(2*335.2)
+  const sx=f*opening/Math.sqrt(back.depth*front.depth)/glass.rx
+  const sy=Math.hypot(front.x-back.x,front.y-back.y)/(2*glass.ry)
   c.save()
   c.translate((front.x+back.x)/2,(front.y+back.y)/2);c.rotate(bank)
-  c.scale(sx,sy);c.translate(-500,-371)
+  c.scale(sx,sy);c.translate(-glass.x,-glass.y)
   enter(c,{w:1000,h:750,width:1000,left:0,top:0},a.vault)
   c.restore()
   c.restore()
