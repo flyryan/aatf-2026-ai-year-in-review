@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint a beautiful animation feature film color script for a sequence about how ordinary lives change. EXACT grid of two rows with two equally sized widescreen frames in each, borderless, edge to edge. Each individual frame is a sophisticated still from the SAME animated movie. Follow the painterly reference, subtle contour lines, deep petrol shadows and incredibly articulate shapes in warm practical light, quiet humanist mood, tactile metal and wood, saturated little pools of turquoise. Each individual left third is deep blue shadow, every focal object on the RIGHT. No labels, no typography, no logos or watermarks. TOP LEFT a dark, empty Philadelphia municipal office at dawn, an original, charming vintage chunky cream computer monitor with a small envelope on its glowing dark teal screen and an empty swivel chair in a pool of light, rainy sash windows. TOP RIGHT a maker’s 3D printer on a worn wooden workbench, open bed, needle extruding glowing amber filament to build a tiny tactile windmill for an unseen blind maker. Skunky, the small full-tailed white-quiffed black and white skunk in the references, red neckerchief, peers over the worktop in wonder, his paws touching the table. BOTTOM LEFT a single stuffed red cornhole bag arcs through afternoon sunlight from a white humanoid lab robot to a sloping birch cornhole board with a single dark round hole, indoor gym, giant light-filled arched windows. BOTTOM RIGHT gentle intimate close-up of a middle-aged female patient with elegant dark curls, in profile reading a cream page in a sunlit clinic waiting room. Autumn plane trees outside the windows. A quiet confidence before a visit. Be precise about human anatomy, hands and wrists. Modern-day equipment. No cartoonish emoji expressions or clipart, everything a work of painterly observation.",
+  "refs": [
+    "masters/september-allegro.png",
+    "masters/september-andante.png",
+    "masters/may-typing.png",
+    "masters/september-reservoir.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}
