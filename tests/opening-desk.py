@@ -75,7 +75,9 @@ with sync_playwright() as pw:
             const inverse=desk.inverse()
             for(const [x,y] of [[0,0],[w,0],[0,h],[w,h]]){
               const q=mark(inverse,x,y)
-              outside=Math.max(outside,-q.x,q.x-2304,-q.y,q.y-1296)
+              // Stay in the bare wood on desk.webp. The prop lamp extends
+              // to y=389 on the left and y=285 over the notebook.
+              outside=Math.max(outside,240-q.x,q.x-1880,398-q.y,q.y-1296)
             }
             const points=[mark(book,-7,-5),mark(book,380,400)]
             if(start>40){

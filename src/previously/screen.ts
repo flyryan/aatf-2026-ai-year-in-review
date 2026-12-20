@@ -1,4 +1,4 @@
-import {type C,type Paints,ease,mix,stops,cover} from '../overture/paint.ts'
+import {type C,type Paints,ease,mix,stops} from '../overture/paint.ts'
 import {Paper} from '../overture/paper.ts'
 import {room} from '../may/winter.ts'
 import {Tube,onGlass} from './tube.ts'
@@ -26,27 +26,13 @@ export class Reading {
   private tube=new Tube()
   private nib=new Writing()
   private shade?:CanvasGradient
-  constructor(private article:Article,private stills:Room,private art:Paints){
+  constructor(private article:Article,private stills:Room,art:Paints){
     this.page=new Paper(art)
   }
   resize(c:C,w:number,h:number){
     this.article.layout(c,w,h)
     this.tube.reset()
     this.shade=stops(c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
-  }
-  // The lamp hangs higher than the paper. Its rim and the items beside
-  // the book cross the edge of the aperture only as the lens tilts down.
-  private tabletopView(c:C,w:number,h:number,t:number,phone:boolean,low:boolean){
-    const level=low?1:ease(at.overhead-1.05,at.overhead-.07,t)
-    const rise=low?1:ease(at.overhead-1.04,at.overhead-.14,t)
-    if(!rise)return
-    const x=w*.515,y=h*(phone?.467:.496)
-    const z=(low?1:phone?1.071:1.159)*(1+(phone?.062:.105)*(1-level))
-    c.save()
-    c.globalAlpha=rise
-    c.translate(x,y);c.scale(z,z);c.rotate(low?0:-.064);c.translate(-x,-y)
-    cover(c,this.art.desk,w,h)
-    c.restore()
   }
   draw(c:C,w:number,h:number,time:number,low:boolean){
     const t=low&&time>=at.exit&&time<at.overhead
@@ -110,14 +96,16 @@ export class Reading {
         1-ease(.045,.48,pull),ease(at.exit+.15,at.exit+1.86,t))
       c.restore()
     }
-    if(pan>0)this.tabletopView(c,w,h,t,phone,low)
     if(pull>.25){
       c.save()
       if(pan<1){
         const r=camera.multiply(book).multiply(inv)
         c.transform(r.a,r.b,r.c,r.d,r.e,r.f)
       }
-      this.page.draw(c,w,h,Math.min(0,t-at.lead),low,undefined,this.nib.frame(t,low,0))
+      // The brass lamp has gone above the frame by now. Let the grain
+      // resolve on the same plane, through the same camera as the book.
+      const desk=low?pan:ease(at.overhead-.91,at.overhead-.08,t)
+      this.page.draw(c,w,h,Math.min(0,t-at.lead),low,undefined,this.nib.frame(t,low,desk))
       c.restore()
     }
     c.save();c.globalAlpha=pull

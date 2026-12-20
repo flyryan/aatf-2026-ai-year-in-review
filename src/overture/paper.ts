@@ -1,4 +1,4 @@
-import {C,Paints,Point,paint,spot,tint,oval,sheet,keys,ease,pulse,windowed,mix,type,cover} from './paint.ts'
+import {C,Paints,Point,paint,spot,tint,oval,sheet,keys,ease,pulse,windowed,mix,type} from './paint.ts'
 import {brace,readAlong,pencil,grasp,pinchCorner} from './hands.ts'
 import {terminals} from './terminals.ts'
 import {sat,rand} from '../stage/math.ts'
@@ -266,14 +266,25 @@ export class Paper {
     const cx=w*.515,cy=h*(m?.467:title?.488:.496)
     const fit=Math.min(w/(W*(m?1.16:1.25)),h/(H*(title&&!m?1.31:1.27)))
     const z=fit*zoom
-    // One camera above the entire desk. The lamp, wood grain, book and
+    // One camera above the entire desk. The wood grain, book and
     // resting pencil must keep their positions relative to one another.
     c.save()
     c.translate(cx,cy)
     c.scale(zoom,zoom)
     c.rotate(roll)
     c.translate(-cx,-cy)
-    if(!copy||copy.desk)cover(c,this.p.desk,w,h)
+    const grain=copy?.desk??1
+    if(grain>0){
+      // Use the clear patch of timber in front of the CRT. The top of this
+      // illustration contains a second, green lamp and a different book.
+      const wood=this.p.desk
+      const k=Math.max(w/(wood.width*.68),h/(wood.height*.636))
+      const dw=wood.width*k,dh=wood.height*k
+      c.save()
+      c.globalAlpha*=grain
+      c.drawImage(wood,w/2-dw*.47,h/2-dh*.645,dw,dh)
+      c.restore()
+    }
     c.save()
     c.translate(cx,cy)
     c.scale(fit,fit)
