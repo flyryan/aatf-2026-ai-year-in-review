@@ -57,7 +57,9 @@ export class Footage {
     const v=this.video
     if(!v||v.error)return
     if(!this.visible(t)){this.pause();return}
-    const play=running&&t>=0&&t<this.duration&&!this.manual
+    // WebKit can reach the last sample a tick before the score. Play on
+    // an ended element restarts the clip, so hold its final exposure instead.
+    const play=running&&t>=0&&t<this.duration-1/this.fps&&!this.manual
     this.redraw=running?undefined:redraw
     if(!play&&!v.paused)v.pause()
     if(v.readyState>=1&&!v.seeking){
@@ -66,7 +68,7 @@ export class Footage {
     }
     // In low-power mode muted play can be disallowed. Keep sampling the
     // source at the score position instead of freezing on the poster.
-    if(play&&v.paused)v.play().catch(err=>{
+    if(play&&v.paused&&!v.ended)v.play().catch(err=>{
       if(err.name==='NotAllowedError')this.manual=true
     })
   }
