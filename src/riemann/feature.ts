@@ -7,6 +7,8 @@ import {verdict,afterimage} from './verdict.ts'
 import {Airborne} from './city.ts'
 import {clouds} from './mist.ts'
 import {passenger} from './prow.ts'
+import {coronation} from './crown.ts'
+import {flotilla} from './fleet.ts'
 import {riders} from './flight.ts'
 import {passThrough,illumination} from './conduct.ts'
 import {flyby} from './causeway.ts'
@@ -102,8 +104,10 @@ export class Riemann{
         vignette(c,v,.41)
         illumination(c,v,t,g)
         clouds(c,v,t,g,this.art,false)
+        flotilla(c,v,t,g)
         riders(c,g,t)
         passenger(c,v,t,g,this.art)
+        coronation(c,v,t,g)
         clouds(c,v,t,g,this.art,true)
       })
     }

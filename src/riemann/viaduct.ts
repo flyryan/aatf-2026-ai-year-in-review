@@ -373,6 +373,15 @@ function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crown
   peak(0,head+.925*lift,0,r*.748)
   if(seed>.467)saturn(B,x,head+.59*lift,z,r*1.024,r*.027,.245*(x<0?1:-1),at+.37)
 }
+export const rings=[
+  {y:408,r:135,tilt:.139,wire:3.74,on:141.91},
+  {y:446,r:186,tilt:-.11,wire:3.98,on:142.12},
+  {y:505,r:69,tilt:-.176,wire:2.04,on:142.36}
+]
+export function orbitPoint(y:number,r:number,tilt:number,a:number):Vec{
+  const s=Math.sin(a)*r
+  return [s*Math.cos(tilt),y+s*Math.sin(tilt),-1740+r*Math.cos(a)]
+}
 function saturn(B:Batch,x:number,y:number,z:number,r:number,thickness:number,tilt:number,t:number){
   const n=128,sections=6
   const a=(i:number,j:number):Vec=>{
@@ -432,9 +441,7 @@ function districts(B:Batch){
     [-272,-674,54,25,122.89],[275,-818,37,21,123.44],
     [-144,-920,39,22,123.6],[187,-1007,72,28,124.7]
   ])observatory(B,x,z,h,r,t)
-  saturn(B,0,408,-1740,135,3.74,.139,125.88)
-  saturn(B,0,446,-1740,186,3.98,-.11,126.02)
-  saturn(B,0,505,-1740,69,2.04,-.176,126.21)
+  for(const {y,r,tilt,wire,on} of rings)saturn(B,0,y,-1740,r,wire,tilt,on)
 }
 export function bridgeGeometry(){
   const batch=new Batch()

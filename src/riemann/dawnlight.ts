@@ -100,9 +100,11 @@ vec3 clouds(vec3 ray){
   base=mix(east(),base,smoothstep(-.001,.17,ray.y));
   vec3 d=ray-solar;
   float r=length(d);
-  float beam=pow(.5+.5*cos(atan(d.y,d.x)*29.+.19*t),3.)*.108;
-  float disc=.9*(1.-smoothstep(.033,.035,r));
-  base+=vec3(1.,.8,.23)*(disc+(.48+beam)*exp(-12.*r)+.23*exp(-4.*r))*dusk*smoothstep(-.001,.071,ray.y);
+  float theta=atan(d.y,d.x);
+  float beam=.16*pow(.5+.5*cos(theta*29.+.19*t),3.)+.105*pow(.5+.5*cos(theta*13.-.177*t),5.);
+  float disc=1.13*(1.-smoothstep(.024,.042,r))+.37*exp(-17.*r);
+  base+=vec3(1.,.84,.228)*(disc+(.48+beam)*exp(-12.*r)+.23*exp(-4.*r))*dusk*smoothstep(-.001,.071,ray.y);
+  base+=vec3(.21,.124,.049)*exp(-abs(d.y)*90.-abs(d.x)*6.)*dusk;
   return base;
 }
 void main(){
@@ -211,6 +213,10 @@ void main(){
     paint=rgb*(.27+.84*dayBreak)*(.56+.23*streak+facing*.27);
     paint+=shine*.63*sun+edge*sun*.25+passing*.44*sun;
     if(k>8.5)paint+=vec3(1.,.87,.51)*(.16+pow(max(cos(art.x*37.699+t*1.035),0.),28.));
+    if(stamp.y>141.){
+      float travel=min(art.x,1.-art.x)*1.276;
+      paint+=sun*(.254*smoothstep(-.061,.04,lag-travel)+.39*exp(-14.*abs(lag-travel)));
+    }
   }else if(k<2.5){
     paint=vec3(.136,.117,.099)+rgb*(.22*dayBreak+on*.932);
     paint+=on*vec3(.095,.116,.098)+passing*vec3(1.);
@@ -258,6 +264,13 @@ void main(){
     float lamps=smoothstep(.67,.94,grain)*fleck;
     paint+=vec3(.974,.69,.26)*lamps*(.046+.868*pulse*(1.-dayBreak*.79));
     paint+=vec3(.22,.156,.054)*passing*fleck;
+    if(k<6.5){
+      float scope=length(vec2(.89*pos.x,pos.y-126.));
+      float impulse=t-141.38-.00304*scope;
+      float crest=exp(-5.41*abs(impulse));
+      paint+=sun*crest*(.13+.31*fleck);
+      paint+=vec3(.44,.284,.116)*lamps*smoothstep(-.06,.14,impulse)*(.96+.17*cos(t*4.3+grain*153.));
+    }
   }
   float waterline=smoothstep(0.,4.,pos.y);
   paint*=.62+waterline*.38;

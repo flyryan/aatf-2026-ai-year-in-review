@@ -305,3 +305,31 @@ test('the bow continues out of frame while his feet, tail and scarf stay aboard'
     }
   }
 })
+
+import {glide} from '../src/riemann/fleet.ts'
+import {beacon,cast,landing as beaconArrival,signal,root as pedestal} from '../src/riemann/crown.ts'
+
+test('gliders fly nose first, roll continuously and clear the bow',()=>{
+  const v=view(1280,720)
+  for(let j=0;j<5;j++)for(let i=0;i<431;i++){
+    const t=136.85+i/60,g=glide(j,t),next=glide(j,t+1/60)
+    assert.ok(g.heading[2]<-.694)
+    assert.ok(dot(g.heading,next.heading)>.99975)
+    assert.ok(dot(g.axis,next.axis)>.9996)
+    assert.ok(Math.abs(dot(g.axis,g.up))<1e-6)
+    const camera=flyby(t,v)
+    assert.ok(Math.hypot(...delta(g.at,camera.camera))>19)
+  }
+})
+test('the last signal leaves the tip of the bow and reaches the base of the illuminated tower',()=>{
+  for(const [w,h] of [[1920,1080],[1024,768],[820,1180],[390,844],[720,1280]]){
+    const v=view(w,h)
+    const a=flyby(cast,v),d=dock(v,a,cast)
+    const [x,y]=signal(v,cast,a,0)
+    assert.ok(Math.abs(Math.hypot(x-d.x,y-d.y)-Math.hypot(181,116)*d.k)<1e-6)
+    const b=flyby(beaconArrival,v)
+    assert.deepEqual(signal(v,beaconArrival,b,1),b.pixel(pedestal))
+    const [u,l]=flyby(143,v).pixel(beacon)
+    assert.ok(u>0&&u<v.w&&l>0&&l<v.h*.5)
+  }
+})
