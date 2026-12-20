@@ -6,6 +6,7 @@ import {city} from '../../september/city.ts'
 import {onWatch} from '../../september/deck.ts'
 import type {Art as September} from '../../september/art.ts'
 import {antenna,craft} from './craft.ts'
+import {blendSky} from './voyage.ts'
 
 function flareStack(c:C,t:number){
   const fire=ease(.19,.59,t)
@@ -76,7 +77,9 @@ export const satellite:Shot=(c,w,h,t,a)=>{
     c.restore()
   }
   if(t<=0)return
-  alpha(c,climb,()=>orbit(c,w,h,t,a))
+  // Fade the finished night sky once so the edge of the Earth painting
+  // cannot darken a moving rectangle across the hospital windows.
+  blendSky(c,w,h,climb,frame=>orbit(frame,w,h,t,a))
   if(t>2.87)return
   const u=travel(t,[[0,0],[.53,.06],[1.31,.13],[1.82,.24],[2.39,1.02],[2.86,1.62]])
   c.save();c.translate(x,y);c.scale(k,k)

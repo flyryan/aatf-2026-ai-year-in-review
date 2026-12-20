@@ -2,6 +2,30 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {antenna,panels} from '../src/october/sky/craft.ts'
 import {arcticFrame,replies} from '../src/october/sky/aurora.ts'
+import {blendSky} from '../src/october/sky/voyage.ts'
+
+test('liftoff dissolves the stars and the Earth painting as one exposure',()=>{
+  const layers=[],backing=[]
+  const target={globalAlpha:1,save(){},restore(){this.globalAlpha=1},
+    drawImage(canvas){layers.push([canvas.width,canvas.height,this.globalAlpha])}}
+  const original=globalThis.document
+  globalThis.document={createElement(){
+    const ctx={globalAlpha:1,canvas:{getContext(){return ctx}}}
+    return ctx.canvas
+  }}
+  try{
+    for(const [w,h] of [[1280,720],[390,844]]){
+      blendSky(target,w,h,.56,frame=>backing.push([frame!==target,frame.globalAlpha]))
+    }
+    assert.deepEqual(backing,[[true,1],[true,1]])
+    assert.deepEqual(layers,[[1280,720,.56],[390,844,.56]])
+    blendSky(target,390,844,0,()=>assert.fail('invisible sky'))
+    blendSky(target,390,844,1,frame=>assert.equal(frame,target))
+  }finally{
+    if(original)globalThis.document=original
+    else delete globalThis.document
+  }
+})
 
 function project(panel,[x,y]){
   const {origin:[a,b],dx,dy,xx,xy,yx,yy}=panel

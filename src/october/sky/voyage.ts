@@ -9,15 +9,21 @@ import {notebook} from './notebook.ts'
 // Render only one field at rest. During the shared moves, composite the
 // whole incoming field once, not each transparent layer independently.
 let spare:C|undefined
+export function blendSky(c:C,w:number,h:number,opacity:number,draw:(frame:C)=>void){
+  if(opacity<=0)return
+  if(opacity>=1)return draw(c)
+  if(spare?.canvas.width!==w||spare.canvas.height!==h)spare=sheet(w,h)
+  const frame=spare
+  draw(frame)
+  alpha(c,opacity,()=>c.drawImage(frame.canvas,0,0))
+}
+
 function through(outgoing:Shot,incoming:Shot,begin:number,end:number):Shot{
   return (c,w,h,t,a,low)=>{
     if(t>=end)return incoming(c,w,h,t,a,low)
     outgoing(c,w,h,t,a,low)
     if(t<=begin)return
-    if(spare?.canvas.width!==w||spare.canvas.height!==h)spare=sheet(w,h)
-    const frame=spare
-    incoming(frame,w,h,t,a,low)
-    alpha(c,ease(begin,end,t),()=>c.drawImage(frame.canvas,0,0))
+    blendSky(c,w,h,ease(begin,end,t),frame=>incoming(frame,w,h,t,a,low))
   }
 }
 const rooms=through(through(gulf,deepSky,41.04,42.61),room,47.97,49.12)
