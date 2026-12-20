@@ -9,12 +9,12 @@ The last bar of [July](../july/music.md) and the first bar of [August](August.ab
 | 0:12 | Four switches click as the four lamps come on. The pages follow the speed of the moving calendar. |
 | 0:26 | A motor starts as the dial becomes a film reel. The editor displays six seconds of the actual orchestral waveform. |
 | 0:32 | The phone sounds three notes of G major, one per translated phrase. A soft rush follows Skunky’s raised paw. |
-| 0:38 | Low piano and viola carry the rhythm as the two employment figures diverge. |
-| 0:46 | The scratch of graphite follows the text. Air slows through the fans as training stops. |
+| 0:38 | The markers move together along the baseline. A glass tone rises to +10%, then a second falls to −11%. Each settles with its dot. |
+| 0:46 | The four lines of type make four soft impressions. Air slows through the fans as training stops. |
 | 0:58 | Nine notes rise as the board fills. The strings carry two more beats as the counter holds at 183. Two turns of the wheel lead into the roll. The bell rings at 1:04.02 and the stadium crowd takes over. |
 | 1:05 | The runner lands twice per beat. The ankle motors sound while the feet are in the air. |
 | 1:11 | The clock rewinds before the second chip starts. |
-| 1:17 | The orchestra moves lower in its range. Short, uneven bursts travel between the agents. |
+| 1:17 | The hum builds as the server hall comes into view. Five signals travel with the paths of the lights. A lower tone spreads with the red group. |
 | 1:25 | The high strings return. The camera moves through the hospital monitor and the final chord opens over the Thames. |
 
 ## Rebuild the master
@@ -28,9 +28,9 @@ uv run tools/august-mix.py --master
 npm run august:site
 ```
 
-The mixer writes the music, effects and chapter mix to `working/august/mix`. The two seconds of new orchestration that play over July are in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build compares every PCM sample before 9:38 with July and checks the level on both sides of 9:40 in the WAV and AAC. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
+Run `uv run tests/august-sound.py` after mixing to check the timing, pitch contours and signal levels against the animation. The mixer writes the music, effects and chapter mix to `working/august/mix`. The two seconds of new orchestration that play over July are in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build compares every PCM sample before 9:38 with July and checks the level on both sides of 9:40 in the WAV and AAC. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
 
 | Stereo master | Full 11:13 | August 1:33 |
 | --- | --- | --- |
-| 48 kHz WAV | −17.9 LUFS, −2.1 dBTP | −17.8 LUFS, −3.0 dBTP |
-| 192 kbps AAC | −17.9 LUFS, −2.0 dBTP | −17.8 LUFS, −3.0 dBTP |
+| 48 kHz WAV | −17.9 LUFS, −2.1 dBTP | −17.7 LUFS, −3.0 dBTP |
+| 192 kbps AAC | −17.9 LUFS, −2.0 dBTP | −17.8 LUFS, −3.1 dBTP |

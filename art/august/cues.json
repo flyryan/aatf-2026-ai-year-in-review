@@ -39,6 +39,8 @@
     "recognition": 0.42,
     "strokes": [1.64, 2.65, 3.51]
   },
+  "baseline": [38.64, 39.12],
+  "lineRise": [-0.16, 1.33],
   "compare": [
     39.3,
     41.32
