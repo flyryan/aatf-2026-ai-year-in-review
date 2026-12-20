@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.455754,
+  "totalUSD": 1.0643265,
   "masters": [
     {
       "name": "october-people-roomtone",
@@ -70,6 +70,96 @@
       "alpha": false,
       "sha256": "483b52ca7f97b91f475875e4fa55e20b694d28f912297499763035b3e4715104",
       "costUSD": 0.064497
+    },
+    {
+      "name": "october-people-gym",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "83e12ab917ca99f02af303019d9b81d931fa70bf0ac5016aca7a37f16de57676",
+      "costUSD": 0.076419
+    },
+    {
+      "name": "october-people-player",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1664,
+      "height": 2496,
+      "alpha": true,
+      "sha256": "8c685b50898bd771184eb79f1383d7071c9b9e0572ed7cc19606558f1596c92a",
+      "costUSD": 0.06456
+    },
+    {
+      "name": "october-people-apollo",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1664,
+      "height": 2496,
+      "alpha": true,
+      "sha256": "692a69253d1e1015e0e3a7b7b03cd0ea3f6ba8787971a940942de3162a78f7cd",
+      "costUSD": 0.074955
+    },
+    {
+      "name": "october-people-coast",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "7d11cdab01bd4da8b6516e6746d9c1b30fc090a3f3550f9545fb621ee38361c5",
+      "costUSD": 0.0681945
+    },
+    {
+      "name": "october-people-clinic",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "8cc19155615544ce50f9687b1187cda76d7fc4139ecc9c1b7d8208daa7f0e8d4",
+      "costUSD": 0.0642945
+    },
+    {
+      "name": "october-people-reader",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1664,
+      "height": 2496,
+      "alpha": true,
+      "sha256": "19f7ca45d829ae0027dc2656a3c6447d161aaed820cdf1e300f2ecd02ad96e6f",
+      "costUSD": 0.059775
+    },
+    {
+      "name": "october-people-reception",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "f696df9a1b6e046a349ae0ad81fc39074b52ce9085e09dfe0635e19e7da4b83b",
+      "costUSD": 0.072927
+    },
+    {
+      "name": "october-people-midnight",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "bde676af7fc16b631842a131f8c93f5c1bc18621bf19182b525c0ff1b64fbe45",
+      "costUSD": 0.0629685
+    },
+    {
+      "name": "october-people-archive",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "44252e9a8b784884222e5be3f61d55b648fa1257196e7ae26ae2d679baba1869",
+      "costUSD": 0.064479
     }
   ]
 }

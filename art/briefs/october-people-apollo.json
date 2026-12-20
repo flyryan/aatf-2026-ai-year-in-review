@@ -1,0 +1,11 @@
+{
+  "prompt": "A single isolated animation cel on a fully transparent background for compositing, in the very same ink-and-paint feature animation style as those references, fine dark warm contours, confident subtle cel shading, glancing amber sunlight and reflected cool shadows. One full-body Apptronik Apollo industrial humanoid robot, shirtless in matte ivory polymer panels, blue-gray flexible sleeves at black joints. Strict side profile facing RIGHT, white rounded rectangular smooth head, a small dark round forward facing camera eye on its warm white face, black horizontal mouth LED slit on the lower part of the face. Head turned a few degrees towards us. A black rectangular industrial display inset on chest. Neutral athletic stance, feet shoulder-width apart, slight flex in knees, balancing as it prepares to throw an underarm cornhole toss. Black and white boots, left foot forward. ONLY the far-side arm is visible, lifted slightly forward, hanging out of the way; the entire NEAR arm is completely REMOVED at circular attachment on shoulder to allow animator to attach a moving arm. Draw shoulder socket clearly, entirely clean sides below it. NO bag or board. Golden sunlight reflecting off metal from right, neutral cel shading, warm edge. Robot only, no props or labels. Transparent background essential. Object fully in frame, no floor, no shadow outside the figure, no sticker border or background, no lettering or numbers, no floating props, no watermark.",
+  "refs": [
+    "masters/september-android.png",
+    "masters/october-people-roomtone.png"
+  ],
+  "ratio": "2:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 830
+}
