@@ -23,8 +23,9 @@ def line(bar):
     return [(q % 4, pitch, length) for q, pitch, length in band.tune if q//4 == bar]
 
 
+assert np.isclose(clock(19*4), shots["tao"] + .6)
 assert line(0) == line(128)
-assert all(not line(bar) for bar in (39, 40, 41, 42, 43, 122, 123, 124, 125))
+assert all(not line(bar) for bar in (45, 46, 47, 48, 49, 122, 123, 124, 125))
 assert line(132) == [(0, 74, 4)]
 pickup = band.s.j.decoded(band.out/"bridge.wav")
 music = band.s.j.decoded(band.out/"October-Music.wav")
@@ -42,6 +43,6 @@ def power(start, end):
     return np.mean(music[start*sr:end*sr]**2)
 
 
-assert power(154, 164) > 2*power(104, 114)
+assert power(154, 164) > 2*power(30, 40)
 assert power(205, 212) > 2*power(195, 202)
 print("October's score covers all 28 shots, from the pickup to the last D.")

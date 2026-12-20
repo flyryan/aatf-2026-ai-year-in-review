@@ -37,11 +37,12 @@ notes = {
 arcs = [
     (-1, .77), (1, .96), (2, 1), (4, .76), (6, .79),
     (8, .9), (10, .94), (13, 1.1), (14, 1.01), (17, .85), (18, .66),
-    (20, .5), (22, .51), (24, .64), (25, .64), (27, .91), (29, .99),
-    (32, .81), (34, .84), (36, .98), (38, .74), (39, .44), (41, .39),
-    (43, .44), (44, .52), (46, .84), (47, .86), (49, .62), (51, .69),
-    (53, .85), (55, .96), (58, 1.07), (60, .87), (61, .52), (63, .53),
-    (65, .47), (68, .42), (70, .58), (72, .81), (75, .76), (77, .62),
+    (19, .47), (22, .42), (24, .5),
+    (26, .5), (28, .51), (30, .64), (31, .64), (33, .91), (35, .99),
+    (38, .81), (40, .84), (42, .98), (44, .74), (45, .44), (47, .39),
+    (49, .44), (50, .52), (52, .84), (53, .86), (55, .62), (57, .69),
+    (59, .85), (61, .96), (64, 1.07), (66, .87), (67, .52), (69, .53),
+    (72, .81), (75, .76), (77, .62),
     (79, .56), (81, .44), (84, .57), (85, .57), (87, .71), (90, .76),
     (92, .81), (94, .91), (96, 1.01), (99, 1.08), (101, 1.02),
     (102, .86), (105, .84), (107, .91), (109, .78), (111, .83),
@@ -90,12 +91,12 @@ def melody():
     for q, n, d in tune:
         bar = int(q // 4)
         e = energy(q / 4)
-        shaded = 19 <= bar < 26 or 60 < bar < 71 or 76 <= bar < 86 or bar in (126, 127)
-        timber = 31 <= bar < 35 or 44 <= bar < 48 or 112 <= bar < 117
-        brass = 7 <= bar < 16 or 56 <= bar < 60 or 96 <= bar < 102 or bar >= 128
+        shaded = 19 <= bar < 32 or 66 < bar < 71 or 76 <= bar < 86 or bar in (126, 127)
+        timber = 37 <= bar < 41 or 50 <= bar < 54 or 112 <= bar < 117
+        brass = 7 <= bar < 16 or 62 <= bar < 66 or 96 <= bar < 102 or bar >= 128
         db = -25.4 + 3.68*e + (.72 if q % 4 == 0 else -.29)
         key = n - 12 if n > 81 else n
-        if shaded or bar < 7 or bar in (26, 35, 52, 71, 91, 96, 108, 117, 128):
+        if shaded or bar < 7 or bar in (32, 41, 58, 71, 91, 96, 108, 117, 128):
             play("piano-soft" if shaded else "piano", q, key, db-.42, d+.53, room=.69)
         elif timber:
             play("marimba", q, key, db-1.6, d+.16, tail=.28, room=.55)
@@ -113,18 +114,18 @@ def melody():
             play("flute", q+.016, n+12 if n < 69 else n, db-7.08, d*.92, room=.79, shape=1.35)
         if brass and d >= 1.26:
             play("horn", q-.05, low, db-5.05, d+.06, tail=.48, room=.81, shape=2.5)
-            if bar in (11, 13, 58, 96, 99, 100, 128, 130, 132):
+            if bar in (11, 13, 64, 96, 99, 100, 128, 130, 132):
                 pl.play_note("trumpet", clock(q), n-12 if n>76 else n,
                              db-11.36, clock(q+d)-clock(q), room=.8)
-        if bar in (1, 13, 14, 26, 29, 58, 100, 119, 129, 130) and d >= 1.5:
+        if bar in (1, 13, 14, 32, 35, 64, 100, 119, 129, 130) and d >= 1.5:
             play("bells", q+.023, n+12, db-13.76, d+.35, tail=.63, room=.88)
 
     # Four-bar questions travel from the lower desks to the woodwind.
     # Land on a common pitch as the melody passes overhead.
     for bar, instrument, phrase, db in [
         (7, "horn", (50, 54, 55, 59, 64, 57), -29),
-        (26, "cellos", (50, 57, 54, 55, 57), -28.7),
-        (52, "flute", (69, 71, 74, 73, 74, 76, 78, 74), -32.1),
+        (32, "cellos", (50, 57, 54, 55, 57), -28.7),
+        (58, "flute", (69, 71, 74, 73, 74, 76, 78, 74), -32.1),
         (91, "cellos", (50, 54, 55, 52, 57), -27.8),
         (96, "horn", (50, 52, 54, 55, 59, 57), -28.1),
         (117, "cellos", (50, 55, 54, 55, 57), -27.75),
@@ -158,10 +159,10 @@ def sustained():
         if e >= .9:
             play("horn", q+.067, root_note, db-3.34, 4.08, tail=.54, attack=.35, shape=change)
             play("violas", q-.018, second, db-2.81, 3.91, tail=.46, attack=.3, shape=change)
-        if bar in (20, 40, 61, 65, 67, 80, 82, 122, 124):
+        if bar in (19, 21, 26, 46, 67, 80, 82, 122, 124):
             # The bow change spans two bar lines. Let the new chords
             # gather around the common tone.
-            n = 59 if bar >= 122 else 62 if bar in (65, 67) else fifth
+            n = 59 if bar >= 122 else 62 if bar in (19, 21) else fifth
             play("violas-soft", q, n, db-.5, 8.05, tail=.77, attack=.53, shape=2.5, room=.9)
 
 
@@ -179,19 +180,19 @@ def pulse():
             upper = (home, fifth, a, b, fifth, a, top, b)[k]
             if bar % 4 == 3:
                 upper = (b, home, top, a, b, home, a, fifth)[k]
-            sparse = 39 <= bar <= 44 or 65 <= bar < 70 or 122 <= bar < 126
+            sparse = 45 <= bar <= 50 or 19 <= bar < 24 or 122 <= bar < 126
             if not sparse or k in (0, 3, 6):
                 play("short-cellos", q-.011, cello, g-(2 if sparse else 0), .37, tail=.093, room=.41)
             if e < .65:
                 play("piano-soft", q+.009, upper-12, g-3.57, .62, room=.67)
             else:
                 play("short-violas", q+.016, upper, g-2.29, .37, tail=.11, room=.5)
-            if 30 < bar < 39 or 44 < bar < 48 or 53 <= bar < 60 or 108 <= bar < 117:
+            if 36 < bar < 45 or 50 < bar < 54 or 59 <= bar < 66 or 108 <= bar < 117:
                 play("plucked-violins", q+.022, upper+12, g-5.22, .48, room=.52)
             if e >= .88 and (bar >= 96 or k in (2, 5, 7)):
                 play("short-violins", q+.246, upper+12, g-5.91, .26, tail=.081, room=.54,
                      pan=-.25 if k % 2 else -.48)
-        if bar in (2, 6, 10, 12, 25, 28, 34, 47, 55, 57, 70, 90, 95, 98, 107, 116, 119, 127, 129):
+        if bar in (2, 6, 10, 12, 24, 31, 34, 40, 53, 61, 63, 90, 95, 98, 107, 116, 119, 127, 129):
             for i, n in enumerate((low, fifth, home, a, b, top, home+12, a+12, b+12, top+12)):
                 step = (i+1)/10
                 play("harp", 4*(bar+1)-2.15*(1-step)**1.3, n,
@@ -224,7 +225,7 @@ def light():
             s.j.place(clock(q), x, db, pan, .11, .7)
             if e > .64:
                 s.j.place(clock(q+.75), x, db-7.17, -.88*pan, .09, .88)
-        if bar in (0, 3, 9, 13, 26, 35, 48, 56, 65, 71, 86, 91, 96, 100, 108, 117, 122, 128, 130):
+        if bar in (0, 3, 9, 13, 19, 32, 41, 54, 62, 71, 86, 91, 96, 100, 108, 117, 122, 128, 130):
             # Open a pair of detuned harmonics. Let the root ring on
             # while it's a chord tone, then release it before a clash.
             span = 1
@@ -242,19 +243,19 @@ def light():
 
 
 def percussion():
-    crowns = (0, 7, 13, 26, 35, 52, 56, 58, 71, 91, 96, 99, 108, 117, 120, 128, 130, 132)
+    crowns = (0, 7, 13, 32, 41, 58, 62, 64, 71, 91, 96, 99, 108, 117, 120, 128, 130, 132)
     for i, name in enumerate(bars):
         bass, low, fifth, *_ = notes[name]
         q, e = 4*i, energy(i)
         g = -29.55 + 6.51*e
         if i in crowns:
-            strength = "mf" if i in (13, 58, 96, 128) else "mp"
+            strength = "mf" if i in (13, 64, 96, 128) else "mp"
             pl.play(orch.recordings/"Percussion"/f"cymbal-crash1_{strength}_rr{1+i%2}.wav",
                     clock(q), g-12.88, -.17, .89, 2.17, -.83, .006, .74)
-        if i in (43, 44, 66, 67, 68, 123, 124, 125):
+        if i in (20, 21, 22, 49, 50, 123, 124, 125):
             continue
         for k, trim in ((0, 0), (2, -2.37), (3.5, -6.67)):
-            if k and (e < .54 or i in (18, 38, 60, 121, 132) or (k > 3 and i % 2 == 0)):
+            if k and (e < .54 or i in (18, 44, 66, 121, 132) or (k > 3 and i % 2 == 0)):
                 continue
             hit = 6 if e > .66 else 4
             when = clock(q+k)
