@@ -204,7 +204,9 @@ elif opts.october or opts.september or opts.august or opts.july or opts.june or 
     points=[t-offset for t in (52,63,72,82,92,105,113,121,131,140,149,158,169,173,179,184,189,197,207,216,227,230.58,232.08,238,247,257,265,271,276,287,294.4,298,309,314,320.5,323,334,344,354,361,366.28,374,383,393,398.96,404,414,425,434,443,453,458.56,464,478,487,489.60,490.59,491.58,492.75,493.72,496,498,505,512,518,526,534,541,548,554,562,569,576.90,580,586,592,600,606,612,618,626,632,638,645,651,657,665,669.9,672) if offset<t<offset+duration]
     if opts.september or (opts.october and not opts.chapter):
         sheet=json.loads(Path("art/september/cues.json").read_text())
-        points.extend(round(sheet['start']+s['bar']*sheet['beats']*60/sheet['bpm']-offset,5)
+        # Preserve repeating thirds. Rounding 6 2/3 to 6.66667 makes
+        # FFmpeg wait until frame 201 instead of cutting at frame 200.
+        points.extend(sheet['start']-offset+s['bar']*sheet['beats']*60/sheet['bpm']
                       for s in sheet['shots'] if s['bar'] or not offset)
     if opts.october:
         sheet=json.loads(Path("art/october/cues.json").read_text())
