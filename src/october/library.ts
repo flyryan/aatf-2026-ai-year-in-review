@@ -1,5 +1,5 @@
 import type {Art,Shot} from './art.ts'
-import {type C,ease,paint,spot,pulse,tint} from '../overture/paint.ts'
+import {type C,paint,spot,pulse,tint,oval} from '../overture/paint.ts'
 import {alpha,edge,flecks,lens,source} from '../september/stage.ts'
 import {atDesk} from './reader.ts'
 import {folders} from './folders.ts'
@@ -7,29 +7,60 @@ import {crane,deskCamera} from './cupola.ts'
 import {stacks} from './stacks.ts'
 import {manuscripts} from './manuscripts.ts'
 
+function cutout(){
+  const shape=new Path2D('M0 0H476V326Q491 333 476 366V405L485 413 477 438V446L1000 489V523L477 467V538L1000 602V750H0Z')
+  for(const x of [495.5,528,562,598,637,681,729,779,835,891,950]){
+    const y=462.1+.106*(x-442),base=535+.126*(x-440)
+    const w=11+.012*(x-495)
+    shape.moveTo(x-w,y-1);shape.lineTo(x+w,y-1)
+    shape.lineTo(x+w,y+11);shape.lineTo(x+.51*w,y+21)
+    shape.quadraticCurveTo(x+.36*w,y+29,x+.809*w,base)
+    shape.lineTo(x-.809*w,base)
+    shape.quadraticCurveTo(x-.36*w,y+29,x-.51*w,y+21)
+    shape.lineTo(x-w,y+11);shape.closePath()
+  }
+  return shape
+}
+
+function cornice(c:C,t:number){
+  const wood=tint(c,0,-36,0,17,'#2e171c','#a8844c','#62452b','#392423','#1f1920')
+  const gold=tint(c,404,-3,474,-19,'#35221b','#704225','#ebb970','#8b5435','#35221b')
+  paint(c,'M0 -34H484V-7L476 1V14L411 7 0 20Z',wood,2,'#1e1418')
+  edge(c,[0,-24],[481,-24],2,'#b08a55')
+  edge(c,[0,-19],[467,-19],3.5,'#362121')
+  paint(c,'M394 -39H486V-26H481L468 -15V-1H407V-15L394 -29Z',wood,2,'#25171b')
+  paint(c,'M403 -26H479L468 -12H411Z',gold,2,'#2b171d')
+  paint(c,'M417 -6H457L463 4H410Z',gold,1.7,'#28161c')
+  oval(c,438,-34,28,5,'#26121988')
+  oval(c,438,-48,15,15,tint(c,420,-56,452,-43,'#1f1514','#926034','#eeb268','#45241c'),0,2.1,'#201518')
+  oval(c,441,-54,4,2,'#fad696',-.54)
+  alpha(c,pulse(t,15.875,.143),()=>{
+    c.globalCompositeOperation='screen'
+    spot(c,441,-54,53,53,'#fdb647b4','#f89c1500')
+  })
+}
+
 // The worktable, lamp, reader and rail occupy the same balcony. Leave the
 // arch open to the moving bookcases beyond, including between the balusters.
 function balcony(c:C,w:number,h:number,t:number,a:Art){
   const f=deskCamera(w,h,t)
-  if(f.top+f.width*h/w< -43)return
+  if(f.top+f.width*h/w< -68)return
   c.save()
   lens(c,f)
   c.save()
-  c.clip(new Path2D('M0 0H476V326Q491 333 476 366V405L485 413 477 438V447L1000 491V750H0Z'))
+  c.clip(cutout())
   c.drawImage(source(a.desk),0,0,1000,750)
   c.restore()
-  paint(c,'M0 -34H484V-7L476 1V14L411 7 0 20Z',tint(c,0,-36,0,19,'#2e171c','#a8844c','#62452b','#392423','#1f1920'),2,'#1e1418')
-  edge(c,[0,-24],[481,-24],2,'#b08a55')
+  if(f.top<21)cornice(c,t)
   atDesk(c,a,t,true)
   folders(c,t,true)
-  const right=f.left+f.width
+  if(f.left<0){
+    c.fillStyle='#071625'
+    c.fillRect(f.left-2,-34,3-f.left,785)
+  }
   if(f.left<125){
     c.fillStyle=tint(c,0,0,125,0,'#071625','#07162500')
     c.fillRect(-1,-34,126,797)
-  }
-  if(right>945){
-    c.fillStyle=tint(c,948,0,1000,0,'#07162500','#071625')
-    c.fillRect(948,482,52,268)
   }
   c.fillStyle=tint(c,0,678,0,750,'#07162500','#071625')
   c.fillRect(f.left-2,678,f.width+4,73)
@@ -45,5 +76,5 @@ function balcony(c:C,w:number,h:number,t:number,a:Art){
 export const library:Shot=(c,w,h,t,a)=>{
   const cam=crane(w,h,t)
   stacks(c,cam,t,a)
-  manuscripts(c,cam,t,t<16.55?()=>balcony(c,w,h,t,a):undefined)
+  manuscripts(c,cam,t,t<16.79?()=>balcony(c,w,h,t,a):undefined)
 }

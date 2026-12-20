@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {folders,papers,manuscript} from '../src/october/catalogue.ts'
 import {aperture,crane,deskCamera,opening,crown} from '../src/october/cupola.ts'
 import {pose} from '../src/october/manuscripts.ts'
+import {ignition} from '../src/october/light.ts'
 import {at} from '../src/september/stage.ts'
 
 const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
@@ -94,6 +95,16 @@ test('the moving roof registers with the fixed brass aperture at the shot bounda
     }
   }
 })
+test('the two-beat sweep lights every page when it is in its place',()=>{
+  for(const p of papers){
+    const t=ignition(p)
+    assert.ok(t>p.settle&&t<p.leave)
+    assert.ok(t>=17.76&&t<=18.64)
+    const lit=manuscript(p,t)
+    assert.equal(lit.alpha,1)
+  }
+})
+
 test('the lamp and folder stay on the same desk and clear the controls on wide and narrow screens',()=>{
   for(const [w,h] of screens){
     const f=deskCamera(w,h,14.07)
@@ -102,5 +113,9 @@ test('the lamp and folder stay on the same desk and clear the controls on wide a
     assert.ok(x>.44&&x<.93&&y<.9)
     const [face,forehead]=fraction(689,224)
     assert.ok(face<.89&&forehead>(w/h<1.12?.39:.1))
+    for(let i=0;i<148;i++){
+      const shot=deskCamera(w,h,11+i/30)
+      assert.ok(shot.left+shot.width<1000)
+    }
   }
 })

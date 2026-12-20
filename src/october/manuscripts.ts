@@ -1,5 +1,6 @@
-import {type C,type Point,ease,mix,paint,pulse,spot,tint,type as label,TAU} from '../overture/paint.ts'
-import {alpha,at,edge,rand,star} from '../september/stage.ts'
+import {type C,type Point,ease,mix,pulse,tint,type as label,TAU} from '../overture/paint.ts'
+import {alpha,at,edge,rand,star,portrait} from '../september/stage.ts'
+import {backlight,afterglow,ignition} from './light.ts'
 import {polygon} from './studio.ts'
 import {type Camera,crane,deskCamera,point} from './cupola.ts'
 import {type Paper,papers,manuscript} from './catalogue.ts'
@@ -25,7 +26,8 @@ export function pose(p:Paper,t:number,cam:Camera){
     const lane=at(desk,499+3.1*k,391)[0]
     const clearing=ease(.568-.056*k,1.111-.07*k,age)
     const join=ease(15.63+.14*k,16.61,t)
-    const high=cam.cy-cam.k*(.277+.064*Math.sin(k*4.7+2.8*age))
+    const headroom=portrait(cam.w,cam.h)?Math.min(cam.k,.469*cam.h):cam.k
+    const high=cam.cy-headroom*(.277+.064*Math.sin(k*4.7+2.8*age))
     const s=mix(x,lane,ease(0,.31,age))
     center.x=mix(mix(s,cam.cx+cam.k*(k-1)*.227,clearing),center.x,join)
     center.y=mix(mix(y,high,ease(0,.799-.054*k,age)),center.y,join)
@@ -34,25 +36,63 @@ export function pose(p:Paper,t:number,cam:Camera){
   }
   return {p,leaf,at:center,radius:leaf.width*cam.f/Math.max(.15,center.depth)}
 }
-type Pose=ReturnType<typeof pose>
+export type Pose=ReturnType<typeof pose>
+type Face=(u:number,v:number)=>Point
+
+function colophon(c:C,f:Face,r:number,id:string){
+  const [x,y]=f(0,-.272),[u,v]=f(.389,-.272),[a,b]=f(0,-.121)
+  const area=(u-x)*(b-y)-(v-y)*(a-x)
+  if(area<r*r*.017)return
+  c.save()
+  c.transform((u-x)/38.9,(v-y)/38.9,(a-x)/18.9,(b-y)/18.9,x,y)
+  label(c,id,0,0,19,'#8e321f','700 Jet','center')
+  c.restore()
+  const copper='#a8642d'
+  edge(c,f(-.391,-.424),f(.391,-.424),r*.009,copper)
+  edge(c,f(-.391,-.224),f(.391,-.224),r*.009,copper)
+  for(const sign of [-1,1]){
+    const x=sign*.326
+    polygon(c,[f(x,-.358),f(x-.026,-.321),f(x,-.29),f(x+.026,-.321)],copper)
+  }
+}
+
+// The folio is branded with the same narrow brass lens that the camera
+// passes into a beat later. Its engraved thread stays on the centreline.
+function plate(c:C,f:Face,r:number){
+  const xy=(a:number,s:number)=>f(s*Math.cos(a),.049+.8*s*Math.sin(a))
+  const rim=(s:number)=>Array.from({length:48},(_,i)=>xy(i*TAU/48,s))
+  polygon(c,rim(.251),'#eed49e73',r*.009,'#a96c39')
+  polygon(c,rim(.225),'#103b42',r*.011,'#ce9656')
+  for(let i=0;i<24;i++)edge(c,xy(i*TAU/24,.225),xy(i*TAU/24,.249),r*.007,'#925329')
+  for(const sign of [-1,1])edge(c,f(.096*sign,-.111),f(.096*sign,.21),r*.0061,'#7fe0d2')
+  edge(c,f(0,-.126),f(0,.224),r*.009,'#fff7be')
+  for(const y of [-.05,.021,.075,.143])star(c,...f(0,y),r*.014)
+  for(let i=0;i<3;i++){
+    const w=[.37,.354,.293][i]
+    edge(c,f(-w,.32+.041*i),f(w,.32+.041*i),r*.011,'#82512694')
+  }
+}
 
 // Roll, pitch and yaw are independent. The paper bends along its moving
 // centreline. Edges and ink share the same surface and lighting normal.
-function page(c:C,cam:Camera,{p,leaf,at,radius:r}:Pose,t:number){
-  const {width,roll,yaw,pitch,bend,light,set,lift}=leaf
+function page(c:C,cam:Camera,{p,leaf,radius:r}:Pose,t:number){
+  const {width,roll,yaw,pitch,bend,light}=leaf
   const ca=Math.cos(yaw),sa=Math.sin(yaw)
   const cp=Math.cos(pitch),sp=Math.sin(pitch)
   const cr=Math.cos(roll),sr=Math.sin(roll)
+  const fan=p.hero&&p.k?(.219*(p.k===1?-1:1))*ease(20.31,20.944,t)*(1-ease(21.361,21.761,t)):0
+  const cf=Math.cos(fan),sf=Math.sin(fan)
   function pos(u:number,v:number):Point{
     const b=bend*(1-4*v*v)
-    const x=(u*ca+b*sa)*width
-    const d=(-u*sa+b*ca)*width
-    const y=-v*width*1.25*cp-d*sp
-    const z=-v*width*1.25*sp+d*cp
+    const U=u*cf-v*1.25*sf,V=v*1.25*cf+u*sf
+    const x=(U*ca+b*sa)*width
+    const d=(-U*sa+b*ca)*width
+    const y=-V*width*cp-d*sp
+    const z=-V*width*sp+d*cp
     return point(cam.project(leaf.x+x*cr+y*sr,leaf.y+y*cr-x*sr,leaf.z+z))
   }
   const front=pos(-.5,-.5),top=pos(.5,-.5),right=pos(.5,.5),base=pos(-.5,.5)
-  const beam=pulse(t,18.139+.105*p.slot.x,.168)
+  const beam=pulse(t,ignition(p),.128)
   const shade=light*.3+.5+.17*Math.sin(p.spin+2.4*t)+beam
   const gilded=shade>.932?'#fffddc':shade>.79?'#ffe7a7':shade>.65?'#ffd474':shade>.393?'#d9994f':'#aa653d'
   const size=r/cam.k
@@ -76,72 +116,45 @@ function page(c:C,cam:Camera,{p,leaf,at,radius:r}:Pose,t:number){
   for(let i=1;i<=6;i++)shape.push(pos(.5,i/6-.5))
   shape.push(base)
   for(let i=1;i<6;i++)shape.push(pos(-.5,.5-i/6))
-  const fill=tint(c,...front,...right,'#e3a55c','#fff1b4',gilded,'#fff8d4','#d79544')
-  polygon(c,shape,fill,r*.012,'#744123')
-  const weight=r*.017
-  const color=light>0?'#703a2282':'#9b5b3033'
-  for(let j=0;j<9;j++){
-    const v=-.274+j*.084
-    edge(c,pos(-.37,v),pos(.315+.048*Math.sin(p.seed+j*12),v),j===0?weight*1.71:weight,color)
-  }
+  const fill=p.hero?tint(c,...front,...right,'#efc281','#fff9de','#feefc5','#f4d5a4','#cb8847'):
+    tint(c,...front,...right,'#c78e4c','#fcebb8',gilded,'#fbdda2','#ba7c43')
+  polygon(c,shape,fill,r*.011,p.hero?'#64311d':'#9e683a')
   edge(c,front,top,r*.019,'#fff4c5')
-  if(leaf.alpha>.007&&r>41&&light>.013){
-    const [x,y]=pos(0,-.359),[u,v]=pos(.5,-.359),[a,b]=pos(0,-.206)
-    c.save()
-    c.transform((u-x)/50,(v-y)/50,(a-x)/18,(b-y)/18,x,y)
-    label(c,p.id,0,0,14,'#993920','700 Jet','center')
-    edge(c,[-36,3],[36,3],.99,'#b28948')
-    c.restore()
+  const seal=p.hero&&p.k===0?ease(20.441,20.894,t):0
+  if(p.hero){
+    alpha(c,ease(.02,.31,light),()=>colophon(c,pos,r,p.id))
+    alpha(c,seal*(1-ease(21.951,22.256,t)),()=>plate(c,pos,r))
   }
-}
-
-function light(c:C,cam:Camera,t:number){
-  const {cx,cy,k}=cam
-  c.save()
-  c.globalCompositeOperation='screen'
-  const blast=pulse(t,16.214,.285)
-  const hold=ease(16.8,17.82,t)*(1-ease(19.237,20.143,t))
-  const dawn=pulse(t,20.27,.577)
-  alpha(c,.189*hold+.716*blast+.291*dawn,()=>{
-    spot(c,cx,cy,k*.814,k*.544,'#fff2ab','#f9ad4faa','#ed6f0600')
+  const weight=r*.015
+  alpha(c,(1-seal)*(.43+.57*ease(-.31,.16,light)),()=>{
+    const head=p.hero?-.151:-.392
+    const rows=p.hero?9:13
+    for(let j=0;j<rows;j++){
+      const v=head+j*.067
+      const end=j%4===3?.147:.32+.051*Math.sin(p.seed+j*12)
+      edge(c,pos(-.37,v),pos(end,v),j===0?weight*1.77:weight,j===0?'#773524aa':'#6339226b')
+    }
   })
-  if(hold>.001){
-    const focus=cam.project((t-18.139)/.105,3.59,0)
-    alpha(c,hold*.436,()=>spot(c,focus.x,focus.y,.18*k,.41*k,'#ffdc74','#e7912700'))
-  }
-  if(t>=15.62&&t<17.88){
-    const age=(t-15.62)/(17.88-15.62)
-    const u=ease(0,.74,age)
-    const p=cam.project(-.65,3.385,.94)
-    alpha(c,Math.sin(age*Math.PI)**2*.67,()=>{
-      const path=new Path2D()
-      for(let i=0;i<128;i++){
-        const a=i*TAU/128+rand(i)*.04
-        const r=k*u*(.33+.86*rand(78*i))
-        const x=r*Math.cos(a),y=r*Math.sin(a)
-        path.moveTo(p.x+x,p.y+y)
-        const k0=.641+.335*rand(74*i)
-        path.lineTo(p.x+x*k0,p.y+y*k0)
-      }
-      paint(c,path,null,.00087*k,'#ffc77977')
-    })
-  }
-  c.restore()
 }
 
 export function manuscripts(c:C,cam:Camera,t:number,balcony?:()=>void){
   if(t<14.618||t>22.29){balcony?.();return}
-  const {w,h}=cam
+  const {w,h}=cam,narrow=portrait(w,h)
   const visible:Pose[]=[]
   for(const p of papers){
     if(t<=p.release||t>21.73&&!p.hero)continue
     const m=pose(p,t,cam)
     const {x,y,depth}=m.at,r=m.radius
+    // Attenuate the far side of the swarm before any bright page can
+    // cross the lettering. Keep the lower left open below the headline.
+    const shade=narrow?ease(.314,.425,(y-r)/h):
+      Math.max(ease(.376,.459,(x-r)/w),ease(.462,.601,(y-r)/h))
+    if(!p.hero)m.leaf.alpha*=shade
     if(depth<=.2||x<-r||x>w+r||y<-r||y>h+r||m.leaf.alpha<.002)continue
     visible.push(m)
   }
   visible.sort((a,b)=>b.at.depth-a.at.depth)
-  light(c,cam,t)
+  backlight(c,cam,t,visible)
   c.save()
   function draw(m:Pose){
     c.globalAlpha=m.leaf.alpha
@@ -150,8 +163,13 @@ export function manuscripts(c:C,cam:Camera,t:number,balcony?:()=>void){
   if(balcony){
     for(const m of visible)if(!m.p.hero)draw(m)
     c.globalAlpha=1
+    afterglow(c,cam,t)
     balcony()
     for(const m of visible)if(m.p.hero)draw(m)
-  }else for(const m of visible)draw(m)
+  }else{
+    for(const m of visible)draw(m)
+    c.globalAlpha=1
+    afterglow(c,cam,t)
+  }
   c.restore()
 }

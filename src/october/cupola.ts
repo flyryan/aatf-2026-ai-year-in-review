@@ -15,7 +15,12 @@ export function deskCamera(w:number,h:number,t:number){
   const k=travel(t,[[11,.96],[12.4,1],[14.07,1.078],[15.41,1.043],[16.84,1.23]])
   const x=travel(t,[[14.31,596],[15.27,573],[16.91,872]])
   const y=travel(t,[[14.47,434],[15.1,412],[15.58,237],[16.72,-714]])
-  return room(w,h,x,y,667,539,k,.69,.51,.633)
+  const f=room(w,h,x,y,667,539,k,.69,.51,.633)
+  // The desk and its rail continue beyond the right side of frame.
+  // Ease the pan over on very wide windows to keep that edge off film.
+  const extra=f.left+f.width-992
+  f.left-=(extra+Math.hypot(extra,17))*.5
+  return f
 }
 
 export function aperture(w:number,h:number,t:number){
