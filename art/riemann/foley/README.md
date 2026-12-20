@@ -8,8 +8,8 @@ Only the mastered stereo track ships with the player.
 
 | Time | What to listen for |
 | --- | --- |
-| 0:00–0:16 | Open water and rain beyond the pub. Conversations come into focus as the camera passes through the window. The lamps, room and orchestra die together. |
-| 0:16–0:28 | Two seconds of black in complete silence. A little air moves with the paper when the letter fills the frame. |
+| 0:00–0:16 | Open water and rain beyond the pub. Conversations come into focus as the camera passes through the window. Joseph Sardin’s electric switch from the July recordings cuts the room and orchestra at 15.46. A low hum follows the scan line into darkness. |
+| 0:16–0:28 | Two seconds of black in complete silence. Armstrong’s post appears in silence. Room tone returns as the white words emerge from the fading page. |
 | 0:28–0:52 | A single D, then converging brass rails. The shutters meet. The light escapes and each date sounds in its own position on the dial. |
 | 0:52–1:09 | Two different wing strokes made of paper, cloth and the sound of real wings. The model planets turn as the first trail reaches the spire. The wings recede with distance. The last trace of each bird is in the eye. |
 | 1:09–1:15 | A hollow glass sphere breaks at 1:11.70. Pieces pass on both sides. |

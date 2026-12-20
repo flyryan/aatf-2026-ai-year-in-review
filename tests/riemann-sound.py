@@ -76,6 +76,14 @@ def check_stems():
     fx = read(out/"mix/Foley.wav")
     assert not fx[span(cuts["black"], cuts["post"])].any()
 
+    # The two physical clicks are 33 ms apart. The louder, second
+    # contact kills the room and starts the vertical scan collapse.
+    off = edit["switchOff"]
+    snap = np.abs(fx[span(off-.08, off+.17)]).max(axis=1)
+    assert abs(snap.argmax()/sample_rate-.08) < .002
+    assert db(music[span(off+.01, cuts["black"])]) < -95
+    assert db(fx[span(off-.04, off+.03)]) > db(fx[span(off+.25, off+.4)]) + 9
+
     def gain(at):
         return db(fx[span(at+.01, at+.105)])-db(fx[span(at-.1, at-.01)])
 

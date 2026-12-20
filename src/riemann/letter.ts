@@ -24,16 +24,23 @@ const runs=[
     height:64.3,base:29.44,advance:17.42}
 ]
 const forms:Path2D[]=[]
-function note(c:C,x:number,y:number,width:number,narrow:boolean){
+function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number){
   const {span,height,rows,advance,base}=runs[narrow?1:0]
   const k=width/span
   const a=x-width/2,b=y-(height*.5-8.6)*k
   c.save()
   c.translate(a,b);c.scale(k,k)
-  c.fillStyle='#17191b'
+  // Let the fine strokes survive the instant when ink and paper
+  // reverse polarity. The same paths carry through the whole shot.
+  const ink=Math.round(255*light)
+  c.fillStyle='rgb('+ink+','+ink+','+ink+')'
+  c.strokeStyle='rgba(0,0,0,'+(.83*4*light*(1-light))+')'
+  c.lineJoin='round';c.lineWidth=.53
   for(const [j,row] of rows.entries())for(const [i,u] of row){
     c.save();c.translate(u,j*advance)
-    c.fill(forms[i]??=new Path2D(remark.phrases[i].d))
+    const path=forms[i]??=new Path2D(remark.phrases[i].d)
+    if(light>0&&light<1)c.stroke(path)
+    c.fill(path)
     c.restore()
   }
   c.restore()
@@ -69,43 +76,50 @@ export function announcement({w,h,portrait}:View){
   return {start,ratio,when:top-start*.083}
 }
 
-// The post and the paper occupy one plane. Follow the printed words
-// into the light, with no cut or substitute type between the two.
+// The attachment stays at its original size. Release the ink from the
+// page only as the paper disappears, then give the words a beat alone.
+const settled=22.56
+export function exposure(t:number){
+  return {
+    post:1-ease(20.57,21.32,t),
+    paper:1-ease(20.7,21.47,t),
+    white:ease(21.076,21.163,t),
+    move:ease(21.2,settled,t),
+    by:windowed(t,settled+1,settled+1.66,27.36,28.2)
+  }
+}
 export function letter(c:C,v:View,t:number){
   const {w,h,portrait}=v
-  const frame=ease(20.66,22.84,t),next=ease(26.92,29.32,t)*(1-ease(29.85,30.72,t))
   const {start,ratio,when}=announcement(v)
-  dissolve(c,windowed(t,18,18.55,20.48,20.97),()=>{
-    text(c,'The next day',w*.5,when,start*.051,'#ffd27c','600 Jet','center')
-  })
-  const width=mix(start*.844,Math.min(w*(portrait?.852:.738),h*(portrait?.79:1.32)),frame)
+  const q=exposure(t)
+  const next=ease(26.92,29.32,t)*(1-ease(29.85,30.72,t))
+  const x=w*.5,at=h*.544,H=start*ratio
   const a=ease(18,18.84,t)
-  const radius=15.2*(1-frame)
-  const k=start*(1+frame*(portrait?.25:1))
-  const x=w*.5,y=h*mix(.544,.454,frame)
-  const H=k*ratio
-  const rect=new Path2D()
-  const W=mix(k,w+20,ease(.43,1,frame))
-  const height=mix(H,1.21*h,ease(.46,1,frame))
-  rect.roundRect(x-W/2,y-height/2,W,height,radius)
-  c.save()
-  c.globalAlpha=a
-  dissolve(c,1-ease(20.64,21.51,t),()=>{
-    c.translate(x,y);post(c,k,H)
+  dissolve(c,ease(18,18.55,t)*q.post,()=>{
+    text(c,'The next day',x,when,start*.051,'#ffd27c','600 Jet','center')
   })
-  c.clip(rect)
-  c.globalAlpha=a*(1-ease(27.72,29.64,t))
-  c.fillStyle=c.createPattern(paper(),'repeat')!
-  c.fillRect(0,0,w,h)
-  c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
-  c.fillRect(0,0,w,h)
+  dissolve(c,a*q.post,()=>{
+    c.translate(x,at);post(c,start,H)
+  })
+  dissolve(c,a*q.paper,()=>{
+    const rect=new Path2D()
+    rect.roundRect(x-start/2,at-H/2,start,H,15.2)
+    c.fillStyle=c.createPattern(paper(),'repeat')!
+    c.fill(rect)
+    c.globalAlpha*=q.paper
+    c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
+    c.fill(rect)
+  })
+  const width=mix(start*.844,Math.min(w*(portrait?.852:.738),h*(portrait?.79:1.32)),q.move)
+  const y=h*mix(.544,.454,q.move)
+  c.save()
   c.globalAlpha=a*(1-ease(27.33,28.85,t))
-  const {marker,creditY}=note(c,x,y,width,portrait)
-  dissolve(c,windowed(t,22.26,23.06,27.49,28.2),()=>{
+  const {marker,creditY}=note(c,x,y,width,portrait,q.white)
+  dissolve(c,q.by,()=>{
     const em=portrait?Math.min(width*.064,46):Math.min(width*.047,43)
     const top=Math.min(creditY,h*.787)
-    text(c,'Levent Alpöge',x,top,em,'#261d19','700 Gotham','center')
-    text(c,'Anthropic  ·  November 20, 2026',x,top+em*1.16,em*.65,'#764221','600 Jet','center')
+    text(c,'Levent Alpöge',x,top,em,'#fff','700 Gotham','center')
+    text(c,'Anthropic',x,top+em*1.16,em*.67,'#eee','500 Jet','center')
   })
   c.restore()
   if(next>0){

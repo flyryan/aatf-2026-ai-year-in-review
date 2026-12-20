@@ -138,16 +138,26 @@ def evening(f, _):
     glint(f, 9.226, 81, -39.5, .21, .734)
     f.gleam(9.243, 1.269, -33.7, (.4, -.09), 74)
     glint(f, 10.478, 78, -32.2, .15, 1.85)
-    # The lamps and every last reflection go out in the same 76 ms.
-    t = sec(.748)
-    speed = 140*(1-.81*smooth(t/.729))
-    theta = tau*np.cumsum(speed)/sr
-    sag = np.sin(theta)+.42*np.sin(2*theta)+.12*np.sin(3*theta)
-    f.add(15.25, sag, -30.9, .03, .41, .13, 0)
-    crosswind(f, 15.817, .789, -28.1, (.02, -.09), 620)
-    # The post appears in silence. The texture of the attached letter is
-    # the first sound after black. Leave the first sentence almost alone.
-    # An unbroken, dry air sound. No page flip or notification.
+    # Take the room away with the switch. Keep both parts of the real
+    # rocker mechanism. Its second contact is the start of raster collapse.
+    off = music.edit["switchOff"]
+    room = np.arange(len(f.bus)) / sr - 2
+    f.bus *= (1-smooth((room-off+.037)/.048))[:, None]
+    switch = clip("switch", 1, 71, 13900)
+    contact = np.argmax(np.abs(switch)) / sr
+    f.add(off-contact, switch, -20.4, -.025, .006, .046, .051)
+    # The transformer unloads into the little line of light. Let the low
+    # end die before the last speck of phosphor fades to black.
+    t = sec(.429)
+    run = np.exp(-t/.155)
+    coils = tau * (43*t+16.4*(1-run))
+    hum = np.sin(coils)+.41*np.sin(2*coils)+.16*np.sin(3*coils)
+    f.add(off, hum*run, -31.6, 0, .012, .134, 0)
+    t = sec(.336)
+    field = np.exp(-((t-.156)/.085)**2)
+    flyback = f.air(t, 875, 8420)*field + .61*f.air(t, 155, 726)*field
+    f.add(off+.045, flyback, -39.8, 0, .026, .14, 0)
+    # Hold the post in silence. A low room tone stirs as the ink lifts.
     t = sec(1.736)
     x = f.air(t, 161, 621) + .183*f.air(t, 765, 4030)
     f.add(20.716, x, -45.4, (-.17, .24), .784, .979, .039)

@@ -15,6 +15,7 @@ import {flyby} from './causeway.ts'
 import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
+import {television} from './switch.ts'
 import {clock,dialCamera,clearDials} from './ephemeris.ts'
 import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
@@ -107,8 +108,10 @@ export class Riemann{
       // On reduced motion the opening caption is already legible on
       // Play. Keep the same camera position under it in both modes.
       const riverTime=reduced&&t===stillTime(0)?0:t
-      this.river.draw(c,v,riverTime,this.art,()=>this.pub.draw(c,v,t,this.art))
-      vignette(c,v,.55)
+      television(c,v,t,()=>{
+        this.river.draw(c,v,riverTime,this.art,()=>this.pub.draw(c,v,t,this.art))
+        vignette(c,v,.55)
+      })
     }
     if(t>=29.6&&t<34.84)observatory(c,v,t,this.art)
     if(t>=18&&t<30.72)letter(c,v,t)

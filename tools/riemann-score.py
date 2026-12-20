@@ -609,9 +609,9 @@ def perform():
     x = o.band(o.mix[2*sr:], 29, 16450)
     o.mix = o.hall = o.room = None
     t = np.arange(len(x)) / sr
-    # Keep the silence real. The whole room closes in 76 ms, including
-    # the hall returns. Only the footnote brings the music back.
-    level = 1 - s.smooth((t-15.921)/.076) + s.smooth((t-27.99)/.059)
+    # Cut through the orchestra, including the hall returns, just as
+    # the switch snaps. Only the footnote brings the music back.
+    level = 1 - s.smooth((t-edit["switchOff"]+.048)/.051) + s.smooth((t-27.99)/.059)
     level *= s.smooth(t/.15) * s.smooth((duration-.018-t)/.639)
     width = np.interp(t, [0, 10, 15, 30, 34, 43, 52, 58, 64, 69, 81, 95, 97.5, 98.7, 105, 118, 124, 144],
                       [.92, .94, 1.16, .64, 1.28, 1.14, 1.22, 1.23, .96, 1.1, 1.15, 1.28, .73, 1.3, 1.13, 1.2, 1.28, 1.32])

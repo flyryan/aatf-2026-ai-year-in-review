@@ -241,14 +241,6 @@ export class Tavern{
     c.globalAlpha=.13+.02*Math.sin(t*6.8)+.018*Math.sin(t*15)
     halo(c,p.x,p.y,61*p.k,53*p.k)
     c.restore()
-    if(t>15.1){
-      const end=ease(15.15,15.91,t)
-      const radius=1+(1-end)*Math.hypot(v.w,v.h)
-      const g=c.createRadialGradient(p.x,p.y,.01,p.x,p.y,radius)
-      g.addColorStop(0,'#170c0900');g.addColorStop(.42,'#11091145');g.addColorStop(1,'#020203')
-      dissolve(c,ease(15.15,15.55,t),()=>{c.fillStyle=g;c.fillRect(0,0,v.w,v.h)})
-      dissolve(c,ease(15.8,16,t),()=>{c.fillStyle='#000';c.fillRect(0,0,v.w,v.h)})
-    }
   }
   dispose(){this.wood=undefined;this.answer=undefined}
 }

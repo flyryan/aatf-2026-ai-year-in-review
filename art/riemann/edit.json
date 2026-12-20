@@ -1,5 +1,6 @@
 {
   "duration": 144,
+  "switchOff": 15.46,
   "cuts": {
     "rain": 0,
     "sill": 5.2,

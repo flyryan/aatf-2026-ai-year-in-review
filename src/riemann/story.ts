@@ -7,7 +7,7 @@ export const {duration:length,cuts}=edit
 export const cues:[number,string][]=[
   [0,'November 19, 2026. Three mathematicians at a pub wondered when someone would prove the Riemann hypothesis.'],
   [cuts.clock,'Cambridge mathematician Jack Thorne guessed ten years.'],
-  [cuts.black,'The room goes dark.'],
+  [cuts.black,'A switch clicks. The picture collapses to a point of light and goes dark.'],
   [cuts.post,'The next day, November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
@@ -91,7 +91,7 @@ export function captions(c:C,v:View,t:number){
   // move from Skunky’s eye through the surface of the crystal.
   if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8))
   if(t<16){
-    shadow(c,v,(.67+.33*ease(.22,1.08,t))*(1-ease(14.65,15.83,t)))
+    shadow(c,v,(.67+.33*ease(.22,1.08,t))*(1-ease(14.56,15.39,t)))
     const q=windowed(t,.41,1.12,8.39,8.82)
     const a=windowed(t,9.24,9.77,14.26,14.84)
     if(q>0)block(c,v,{
