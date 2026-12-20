@@ -532,15 +532,24 @@ def bindings(f, at):
         f.add(at+.027, echo, -25.3, (.14*sign, .79*sign), .07, .47, .05)
 
 
+def out_of_shelf(f, start, clear, side, db):
+    # The same leather binding twice. Scale the drag so the book clears
+    # the shelf just as its front cover comes into view.
+    span = clear-start
+    slide = sample(str(library/"book"), .492/span, .027, .626, (84, 3110))
+    # Keep the grain audible above the brass on small speakers.
+    slide += 1.36*band(slide, 740, 2970)
+    f.add(start, slide, db, side, .026, .081, .113)
+    current(f, start, span+.06, db-1.9, side, 93, 651, .68)
+
+
 def eth(f):
     marks = cues()
-    # Leather rubbing on wood. One volume clears its neighbours, then
-    # pivots in the air and a fine thread runs out from the gilt rosette.
-    f.add(163.89, take("card", .69, 81, 2910, .24, .66), -27.3, (.27, .08), .031, .123)
-    current(f, 163.89, .49, -27.6, (.22, .15), 83, 786, .67)
-    pass_by(f, 164.62, .94, -28.4, (.34, -.17), 1520, 133)
-    f.add(164.3, sample("sheet", -.91, .17, .846, (205, 3720)), -33, (.33, -.13), .15, .2)
-    f.gleam(164.9, 1.19, -31.9, .03, 83)
+    pull = marks.pull
+    out_of_shelf(f, pull["start"], pull["clear"], (.24, .11), -26.2)
+    # Only the cover turns here. All the pages are still bound shut.
+    pass_by(f, (pull["clear"]+pull["face"])/2, .94, -28.8, (.34, -.17), 1470, 121)
+    f.gleam(pull["face"]-.2, 1.19, -33.1, .03, 71)
     for sign in (-1, 1):
         lights = [p for p in marks.flares if (p[1] < 0) == (sign < 0)]
         flecks(f, lights, -31.8, (.02*sign, .68*sign), [74, 79, 83, 86, 90], .266)
@@ -562,12 +571,13 @@ def eth(f):
         luster(f, at+.457, 2.91, -33.7, (.83*sign, .19*sign), [83, 86, 90, 93], 11)
     bloom(f, at+.04, 2.861, -28.2, (.12, -.09), [47, 54, 59, 62, 69], .19)
 
-    # Just one page peels away. The incoming wind takes over as its back
-    # comes into view. Keep the fox's first footfall outside the turn.
-    f.add(171.31, take("file", .69, 311, 4630, .228, .571), -33.6, (.26, .07), .051, .09)
-    pass_by(f, 172.204, 1.38, -27.4, (.29, -.25), 3360, 127)
-    f.add(171.89, sample("sheet", .68, .09, .68, (307, 5860)),
-          -31.2, (.16, -.25), .097, .28)
+    # One distant sheet turns edge-on, then its landscape fills the frame.
+    # The air takes over from the paper as the camera clears the edge.
+    f.add(marks.departure, sample("sheet", .57, .19, .471, (217, 2330)),
+          -36.9, (.26, .07), .072, .129)
+    pass_by(f, marks.edgeOn, 1.42, -29.6, (.29, -.25), 2410, 109)
+    f.add(marks.edgeOn-.323, sample("sheet", .74, .06, .561, (235, 3870)),
+          -34.1, (.16, -.25), .129, .182)
 
 
 def crunch(f, at, side, weight):
@@ -684,10 +694,21 @@ def bookmarks(f):
         current(f, marks.answer+.02, 2.23, -36.9, side, 121, 1378, .43)
     bloom(f, marks.answer, 2.972, -31.1, (-.09, .13), [35, 47, 54, 59], .39)
     current(f, 197.42, 5.1, -39.7, (.17, -.16), 112, 740, .35)
-    # Leave the quote in the hush before the one book is carried away.
-    f.add(202.34, take("card", .87, 147, 3400, .15, .79), -28.4, (.31, -.28), .06, .113)
-    pass_by(f, 202.962, .89, -30, (.31, -.19), 1630, 91)
-    paper(f, 203.41, -26.3, -.23, .73)
+    # The same book leaves its shelf, sweeps past the camera and lands.
+    out_of_shelf(f, marks.leave, marks.change-.285, (.13, .04), -29.6)
+    pass_by(f, marks.change, .91, -29.1, (.31, -.19), 1390, 91)
+    desk = sample(str(library/"desk"), band=(61, 3260))
+    desk += 1.82*band(desk, 544, 2410)
+    f.add(marks.landing-.107, desk, -23.4, .12, .036, .203, .12)
+    # These are the four quieter leaves behind the opening cover.
+    for i, page in enumerate(marks.leaves):
+        middle = (page["from"]+page["to"])/2
+        rate = .79+.11*i
+        a = .055+.037*i
+        sound = sample("sheet", rate, a, a+.32*rate, (181, 4170))
+        f.add(middle-.16, sound, -38.1-.85*i, (.12, -.31), .096, .13, .107)
+    cover = sample(str(library/"book"), 1.09, 2.103, 2.57, (91, 2670))
+    f.add(marks.coverRest-.09, cover, -30.8, -.26, .029, .136, .12)
     current(f, 203.99, 1.57, -31.4, (-.46, .53), 126, 1780, .62)
     f.gust(204.76, -29.4, (.38, -.54), .53, (117, 3900))
 

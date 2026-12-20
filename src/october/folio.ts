@@ -101,8 +101,10 @@ function front(c:C,angle:number){
   c.restore()
 }
 
+export const leaves=Array.from({length:4},(_,i)=>({from:203.54+i*.064,to:204.08+i*.052}))
 function inside(c:C,i:number,t:number){
-  const u=ease(203.54+i*.064,204.08+i*.052,t)
+  const {from,to}=leaves[i]
+  const u=ease(from,to,t)
   const wx=Math.cos(Math.PI*u)
   const bend=-30*Math.sin(Math.PI*u)
   c.save()
@@ -125,9 +127,9 @@ function inside(c:C,i:number,t:number){
 // Start on the actual red volume at (524, 488). The camera passes
 // its gold rosette as it turns from spine to cover. The next set is
 // already behind it when all four corners clear the viewport.
-export const change=202.959
+export const change=202.959,landing=203.47,coverRest=203.98
 export function folioPose(w:number,h:number,t:number){
-  const flight=ease(leave,change,t),land=ease(change,203.47,t)
+  const flight=ease(leave,change,t),land=ease(change,landing,t)
   const f=desk(w,h,t)
   const [X,Y]=at(f,625,627)
   const [sx,sy]=binding(w,h,t)
@@ -158,7 +160,7 @@ export const bookmarks:Shot=(c,w,h,t,a,low)=>{
   c.scale(unit,unit)
   c.transform(1,land*.14,-.342*land,1-.653*land,0,0)
   c.translate(-90*ratio,-112)
-  const angle=Math.PI*ease(203.31,203.98,t)
+  const angle=Math.PI*ease(203.31,coverRest,t)
   if(flight<.94){
     const spine=-thickness*230/bookHeight*(1-flight)
     c.drawImage(marked(a.shelf),spine,0,-spine,230)
@@ -174,7 +176,7 @@ export const bookmarks:Shot=(c,w,h,t,a,low)=>{
   // The cover is nearer than the sheets until it passes the line of sight.
   const over=angle<Math.PI*.76
   if(!over)front(c,angle)
-  if(angle>.02)for(let i=0;i<4;i++)inside(c,i,t)
+  if(angle>.02)for(let i=0;i<leaves.length;i++)inside(c,i,t)
   if(over)front(c,angle)
   c.restore()
   if(land===1){

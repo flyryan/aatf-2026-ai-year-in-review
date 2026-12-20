@@ -110,10 +110,11 @@ export function tab(cam:Orbit,v:Volume,wind:number){
 // Coordinates of the red binding as it emerges, clears both neighbours,
 // turns to face the audience and opens about its left edge.
 export const thickness=34,width=133,height=176,top=424
+export const pull={start:163.89,clear:164.29,face:165.1}
 export function folio(t:number){
-  const turn=Math.PI*.5*(1-ease(164.29,165.1,t))
+  const turn=Math.PI*.5*(1-ease(pull.clear,pull.face,t))
   const opening=Math.PI*ease(168.06,168.84,t)
-  const reach=travel(t,[[163.89,-width/2],[164.19,44],[164.31,89],[165.02,106],[166.63,83],[167.89,62],[168.24,83],[170.24,119],[172.09,187],[174,237]])
+  const reach=travel(t,[[pull.start,-width/2],[164.19,44],[164.31,89],[165.02,106],[166.63,83],[167.89,62],[168.24,83],[170.24,119],[172.09,187],[174,237]])
   const x0=axis+ease(168.09,168.8,t)*width/2
   const y0=top-22*ease(163.92,164.31,t)-6*Math.sin(t*2.7)*ease(165,166,t)
   const cos=Math.cos(turn),sin=Math.sin(turn)

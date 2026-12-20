@@ -106,6 +106,22 @@ for cue in marks.returns:
 assert positions[0] < -4 < positions[1] < 0 < positions[2]
 rest = delay+marks.coverTurn[1]
 assert db(rest-.036, rest+.069) > db(rest-.2, rest-.094)+6
+# Two trips from the shelf, a quieter single turn, then two contacts on
+# the desk. Keep the leather's midrange and tame the edge of the paper.
+clear = marks.pull["clear"]
+assert db(clear-.13, clear+.03, 260, 1400) > -34
+assert db(clear-.13, clear+.03, 2100, 7000) < -39
+assert -39 < db(marks.edgeOn-.094, marks.edgeOn+.076, 2100, 7000) < -32
+assert db(marks.leave, marks.change-.279, 260, 1400) > -40
+assert len(marks.leaves) == 4
+for at in (marks.landing, marks.coverRest):
+    window = mono[round((at-.038)*sr):round((at+.064)*sr)]
+    assert abs(np.argmax(abs(window))/sr-.038) < .012
+assert balance(marks.landing-.037, marks.landing+.064) < -.5
+assert balance(marks.coverRest-.017, marks.coverRest+.064) > .5
+assert db(marks.landing-.037, marks.landing+.064, 260, 1400) > -34
+assert -45 < db(marks.leaves[0]["from"], marks.coverRest, 2100, 7000) < -36
+
 # The first ribbon falls quietly before the impact. The others brush
 # the leather in waves. The detail dies out while we read the quote.
 for _, spine, path in marks.silk:

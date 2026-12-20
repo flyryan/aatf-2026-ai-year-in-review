@@ -36,7 +36,7 @@ export function surface(cam:Orbit,origin:Mark,w:number,h:number,
   }
 }
 export type Sheet=ReturnType<typeof surface>
-export const departure=171.31,arrival=173.768
+export const departure=171.31,edgeOn=172.204,arrival=173.768
 export function leaf(cam:Orbit){
   const {w,h,t,focal}=cam
   const {page}=folio(t)
@@ -60,7 +60,7 @@ export function leaf(cam:Orbit){
   const rise=windowed(t,departure,171.999,172.01,172.83)
   const x=mix(book.x,px,start)-rise*.043*w
   const y=mix(book.y,py,start)-rise*.079*h
-  const yaw=cam.yaw*(1-start)+travel(t,[[departure,0],[171.78,-.336],[172.204,Math.PI/2],[172.71,3.062],[173.11,Math.PI]])
+  const yaw=cam.yaw*(1-start)+travel(t,[[departure,0],[171.78,-.336],[edgeOn,Math.PI/2],[172.71,3.062],[173.11,Math.PI]])
   const tilt=mix(cam.tilt,0,start)+travel(t,[[departure,0],[171.93,-.42],[172.49,.141],[173.11,0]])
   const roll=travel(t,[[departure,0],[171.72,.17],[172.29,-.167],[173.11,0]])
   const bend=travel(t,[[departure,0],[171.61,-1.06],[171.98,.833],[172.38,-.94],[172.91,.22],[173.11,0]])
