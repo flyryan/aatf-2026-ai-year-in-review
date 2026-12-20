@@ -39,7 +39,7 @@ Times start at the opening of October. Repeated numbers mark a return to an earl
 | 2:45 | 27 | 16 | The visitor in January’s windmill world answers as the weather changes. |
 | 2:52 | 27 | 09 | Flip a coin out of the analysts’ sight. Show how often their choices agree with it. |
 | 3:00 | 28 | 21 | Show Gemini 4’s science scores four weeks apart. Keep them separate from OpenAI’s chart. |
-| 3:07 | 29 | 03 | One researcher’s shelf moves. Give Lokshtanov’s words the whole frame. |
+| 3:07 | 29 | 03 | Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. |
 | 3:17 | 30 | 06 | Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November. |
 
 Keep a pulse through the month. Let the storm, the false police tip and the security incidents lose the bright melody. Edis’s printer gives the orchestra its rhythm back. Under Tao, make room for his voice. On October 29, hold a low note beneath Lokshtanov’s words and let the reply from orbit lift the score into November.
@@ -60,9 +60,9 @@ The proof tightened the limit on how far the count of primes can stray from pred
 
 ### 03 · October 26 and 29 · OpenAI reported that its model disproved the Exponential Time Hypothesis
 
-Hundreds of papers had relied on a 27-year-old assumption about how fast computers can solve certain logic problems. Daniel Lokshtanov told WIRED he might have to revisit about 50 of his own papers. Anthropic also released a disproof.
+Hundreds of papers had relied on a 27-year-old assumption about how fast computers can solve certain logic problems. Anthropic also released a disproof. Daniel Lokshtanov told WIRED he might have to revisit about 50 of his own papers. Victor Lagerkvist planned to return to problems he had set aside.
 
-[OpenAI](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [TechCrunch](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) · [Lokshtanov in WIRED](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/) · [AATF · October 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-7bfcccc7d821) · [AATF · October 28](https://news.aatf.ai/?date=2026-10-28&category=news#item-3263c7ea52bf) · [AATF · October 30](https://news.aatf.ai/?date=2026-10-30&category=reddit#item-8d4e07fb26ea)
+[OpenAI](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [TechCrunch](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) · [Lokshtanov and Lagerkvist in WIRED](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/) · [AATF · October 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-7bfcccc7d821) · [AATF · October 28](https://news.aatf.ai/?date=2026-10-28&category=news#item-3263c7ea52bf) · [AATF · October 30](https://news.aatf.ai/?date=2026-10-30&category=reddit#item-8d4e07fb26ea)
 
 ### 04 · October 26 · One GPT-6.1 Sol agent passed more coding tests than September’s team of 1,024
 

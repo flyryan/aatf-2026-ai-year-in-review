@@ -62,7 +62,9 @@ Date the public news to October 26. OpenAI obtained its result on October 16 and
 
 **Daniel Lokshtanov, computer scientist at UC Santa Barbara, speaking to [WIRED](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/)** · [AATF · October 30](https://news.aatf.ai/?date=2026-10-30&category=reddit#item-8d4e07fb26ea)
 
-Return to the shelf. Put one bookmark in a paper, then let a single low note set the whole shelf vibrating as the remaining bookmarks rise. The camera reveals how much of one career fits on that shelf. Give the quote its own frame. The pages settle and the music can finally lift again.
+Return to the shelf. Put one bookmark in a paper, then let a single low note set the whole shelf vibrating as the remaining bookmarks rise. The camera reveals how much of one career fits on that shelf. Give the quote its own frame.
+
+In the same interview, computer scientist Victor Lagerkvist said he planned to return to problems he had set aside. As the pages settle, Skunky pulls an old problem from the shelf and opens it on his desk. Follow the ribbon between the pages into the aurora over Svalbard. Bring the high strings back as the satellite replies.
 
 The quote concerns the ETH announcement. The count was Lokshtanov’s estimate of the work he might have to reconsider. Avoid a literal explosion or a claim that 50 papers had been retracted. Save the blackout for [November](millennium-cues.md).
 
