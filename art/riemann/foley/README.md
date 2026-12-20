@@ -17,7 +17,8 @@ Only the mastered stereo track ships with the player.
 | 1:38–1:45 | Wordless choir. Light sweeps from the P to the full stop. The rose window opens. |
 | 1:45–1:53 | The lit numbers play the melody on real harp and glockenspiel. The first four notes come from bar one. The gaps between the primes set the rhythm. |
 | 1:53–2:04 | Harp notes land on the same side as each of six towers just as they light up. Three more bridges send light to six more towers. All twelve answer together as the key changes. |
-| 2:04–2:24 | The three arches cast moving echoes over the river. Listen for the near glider to the right, followed by the bow, the three rings and the beacon. |
+| 2:04–2:19 | The three arches cast moving echoes over the river. Listen for the near glider on the right as the clouds clear. |
+| 2:19–2:24 | High glass notes rise through the lines on Skunky’s back. A harp answers at his elbow. The spark leaves his paw, reaches the bow, then races up the spire through three rings. The last chord spreads out with the halo. |
 
 ## Recordings
 

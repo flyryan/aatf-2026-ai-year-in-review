@@ -479,14 +479,28 @@ def flight(f, q):
     path(f, 135.851, 137.626, [80, 83, 88, 92, 95], 28, -39.67, (-.774, .825), 1.513)
     crosswind(f, 138.989, 1.149, -23.93, (.839, .281), 2419)
     f.add(138.529, clip("current", .991, 101, 1253, .065, 2.213), -31.63, (.712, .21), .528, 1.32)
+    # The glow travels up the traces on his coat and out through the
+    # raised paw. It takes another third of a second to reach the bow.
+    a, b, c, d = (q[k] for k in ["wake", "elbowTime", "send", "cast"])
+    f.gleam(a, c-a, -36.94, (-.58, -.356), 76)
+    path(f, a, b, [76, 80, 85, 88], 13, -40.51, (-.586, -.421))
+    pluck(f, b, "harp", 76, -32.73, -.46, 1.31)
+    glint(f, c, 88, -34.65, -.38, .73)
+    path(f, c, d, [81, 88, 92, 97], 7, -39.24, (-.41, -.315), .664)
     glint(f, q["cast"], 83, -28.24, -.322, 1.14)
     path(f, q["cast"], q["landing"], [83, 88, 92, 95], 17, -37.88, (-.346, .317), 1.08)
     pressure(f, q["landing"], 35, -26.51, 1.58)
     for key, side, t in zip([78, 83, 88], [-.19, .46, .211], q["rings"]):
         glint(f, t, key, -28.34, side, 1.38)
         point(f, t+.013, key+12, -34.44, (.21, side), 1.383)
-    pressure(f, 142.66, 28, -24.91, 1.68)
-    path(f, 142.554, 143.294, [88, 92, 95, 100], 28, -39.51, (.026, .593), .807)
+    # When the signal reaches the top, a halo opens out in stereo.
+    at = q["reply"]
+    pressure(f, at, 28, -24.91, 1.68)
+    for side, key in ((-1, 80), (1, 83)):
+        f.gleam(at, 1.215, -38.21, (.281, .911*side), key, .18)
+        path(f, at, at+.84, [key, 88, 92, 95, 100], 16, -40.26,
+             (.258, .764*side), .826)
+    pluck(f, at+.816, "harp", 83, -35.23, -.47, 1.122)
 
 
 def effects():
