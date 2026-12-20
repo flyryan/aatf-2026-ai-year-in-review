@@ -11,7 +11,7 @@ export const cues:[number,string][]=[
   [cuts.post,'The next day, November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
-  [cuts.years,'In 1859, Bernhard Riemann linked the pattern of prime numbers to a single line. The dial lights up once for every year until 2026, 167 years in all.'],
+  [cuts.years,'In 1859, Bernhard Riemann linked primes to a set of points. He thought they all lined up. The dial lights up once for every year until 2026, 167 years in all.'],
   [cuts.numberphile,'Terence Tao imagined people and AI getting closer to a proof in 2050. Alpöge announced a proof 36 days after Tao’s Numberphile interview aired on October 15.'],
   [cuts.duet,'Anthropic mathematician Levent Alpöge and Claude spent six weeks building the proof together. Two paper swallows weave between the telescopes.'],
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
@@ -21,7 +21,7 @@ export const cues:[number,string][]=[
   [cuts.replay,'Mathematicians checked that the code asked Riemann’s question. Independent programs checked the proof.'],
   [cuts.certified,'November 21. “We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.” Lean FRO and Mathlib Initiative.'],
   [cuts.theorem,'The Riemann hypothesis. Proved. One of seven Millennium Prize Problems.'],
-  [cuts.primes,'How many primes are there below a given number? The proof sharply narrowed the margin of error in our estimates.'],
+  [cuts.primes,'8 of the first 20 numbers are prime. The light strikes 2, 3, 5, 7, 11, 13, 17 and 19. The proof lets us estimate much larger counts with a smaller margin of error.'],
   [cuts.corollaries,'Hundreds of other results depended on Riemann being right. They now hold without that assumption.'],
   [cuts.earthquake,'“It’s an earthquake throughout mathematics.” Ken Ono.'],
   [cuts.dawn,'A tide of light moves across the city and the sky opens up.']
@@ -90,8 +90,8 @@ export function captions(c:C,v:View,t:number){
   }else if(t>=35.4&&t<69){
     block(c,v,{
       by:'1859',
-      wide:['Bernhard Riemann','linked the pattern','of prime numbers','*to a single line.'],
-      narrow:['Bernhard Riemann linked','the pattern of prime numbers','*to a single line.']
+      wide:['Bernhard Riemann','linked primes to','a set of points.','*He thought they','*all lined up.'],
+      narrow:['Bernhard Riemann linked','primes to a set of points.','*He thought they','*all lined up.']
     },windowed(t,35.97,36.69,42.04,42.56))
     block(c,v,{
       high:true,by:'Numberphile  ·  October 15',
@@ -140,9 +140,9 @@ export function captions(c:C,v:View,t:number){
     shadow(c,v,windowed(t,105.26,105.99,126.38,127.47))
     block(c,v,{
       high:true,
-      wide:['*How many primes','are there below','a given number?'],
-      narrow:['*How many primes are','there below a given number?'],
-      after:{lines:v.portrait?['The proof sharply narrowed the','margin of error in our estimates.']:['The proof sharply narrowed','the margin of error','in our estimates.'],opacity:ease(107.74,108.37,t)}
+      wide:['*8 of the first 20','numbers are prime.'],
+      narrow:['*8 of the first 20','numbers are prime.'],
+      after:{lines:v.portrait?['The proof lets us estimate much','larger counts with a smaller','margin of error.']:['The proof lets us estimate','much larger counts with a','smaller margin of error.'],opacity:ease(107.32,107.89,t)}
     },windowed(t,105.5,106.11,112.02,112.52))
     block(c,v,{
       high:true,

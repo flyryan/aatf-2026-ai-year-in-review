@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {view} from '../src/riemann/light.ts'
 import {bound,lights,glass} from '../src/october/shutters.ts'
-import {years,days,dialCamera,illuminated} from '../src/riemann/ephemeris.ts'
+import {years,days,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
@@ -490,6 +490,14 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
   const sound=soundCues(),v=view(1920,1080)
   assert.ok(Math.abs(dialCamera(v,sound.turn).twist-Math.PI/2)<.00001)
   assert.equal(stop(sound.shut),0)
+  assert.deepEqual(lineY,lights.map(l=>(l.y-glass.y)*174/glass.ry))
+  assert.equal(beacons.length,7)
+  for(const [j,t] of sound.meridian.entries()){
+    assert.ok(Math.abs(needleY(t)-beacons[j])<.0001)
+    assert.equal(revealYear(t),0)
+  }
+  assert.equal(sound.meridian.at(-1),readEnd)
+  assert.equal(revealYear(sound.years.at(-1)),1)
   assert.equal(sound.shatter,shatter)
   assert.equal(sound.impact,impact)
   assert.equal(sound.cast,cast)
@@ -606,6 +614,8 @@ test('each headline has identical words on a phone and leaves a beat before the 
 })
 test('the central measurements retain their meaning and chronology in the film',()=>{
   const copy=t=>copyAt(stillTime(t),1280,720).words
+  assert.match(copy(cuts.years),/He thought they all lined up/)
+  assert.ok(copy(cuts.primes).startsWith(primelights.length+' of the first '+tiles+' numbers are prime.'))
   assert.match(copy(cuts.numberphile),/getting closer to a proof in 2050.*36 days after the interview aired/)
   assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
   assert.match(copy(cuts.loom),/17 million lines\. One light for each of the 175,187 files/)

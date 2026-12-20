@@ -222,6 +222,13 @@ def clocks(f, q):
     glint(f, at, 81, -34.57, (.56, .03), 1.147, True)
     glint(f, at+.11, 79, -33.96, (.14, -.46), 1.71)
     sweep(f, q["days"], [86, 90, 93, 95, 83, 81, 88, 93, 95, 90, 98], -38.51)
+    # The inner wire reads top to bottom over the much quicker sweep.
+    # Those seven accents follow the turn in the melody from A to B minor.
+    for i, (t, key) in enumerate(zip(q["meridian"], [97, 93, 88, 85, 83, 81, 78])):
+        point(f, t-.024, key, -38.74-.43*i, .174, 1.272)
+    last = q["meridian"][-1]
+    glint(f, last, 90, -39.5, .24, 1.163)
+    f.gleam(last-.13, .775, -43.7, (.22, .056), 81)
 
 
 def wings(f, peaks, chase):

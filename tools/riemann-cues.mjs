@@ -2,7 +2,7 @@
 // from the same scene functions that drive the two layouts in the player.
 import {fileURLToPath} from 'node:url'
 import {view} from '../src/riemann/light.ts'
-import {dialCamera,days,years,illuminated} from '../src/riemann/ephemeris.ts'
+import {dialCamera,days,years,illuminated,beacons,needleY,readStart,readEnd} from '../src/riemann/ephemeris.ts'
 import {leave,receive} from '../src/riemann/catch.ts'
 import {shut} from '../src/riemann/observatory.ts'
 import {position,wingCycle} from '../src/riemann/choreography.ts'
@@ -57,6 +57,7 @@ export function soundCues(){
     shut,leave,receive,catchLight,releaseLight,shatter,impact,wake,elbowTime,send,cast,landing,reply,rings:rings.map(r=>r.on),
     turn:first(42,44,t=>dialCamera(v,t).twist>=Math.PI/2),
     years:hours(years),days:hours(days),
+    meridian:beacons.map(y=>first(readStart,readEnd,t=>needleY(t)>=y)),
     duet:[...duet(0),...duet(1)].sort((a,b)=>a.t-b.t),
     checks:[first(83,85,t=>waves(t).outbound>=0),first(89,90,t=>waves(t).inbound<=0)],
     primes:primelights.map(n=>({n,t:lightsAt(n)})),

@@ -1,4 +1,5 @@
 import {type C,type Point,ease,mix,TAU,tint,spot,sheet,paint,oval,type as text,pulse} from '../overture/paint.ts'
+import {lights,glass} from '../october/shutters.ts'
 import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,pen,sparkle,track} from './light.ts'
 import {metal,ring,armillary} from './brass.ts'
@@ -137,13 +138,79 @@ function hand(c:C,t:number,n:number){
   c.restore()
 }
 
+// Recall the observatory inside the timepiece. The gold meridian
+// stays fixed while the map turns. Its original 31 lights never have
+// to jump sideways to make the line true.
+export const readStart=36.24,readEnd=38.627
+export const revealYear=(t:number)=>ease(readEnd,readEnd+.688,t)
+export const lineY=lights.map(l=>(l.y-glass.y)*174/glass.ry)
+const underline=lineY[lineY.length-1]
+export const beacons=lineY.filter((_,i)=>i%5===0)
+export const needleY=(t:number)=>mix(-164,underline,ease(readStart,readEnd,t))
+function meridian(c:C,t:number){
+  if(t<=35.48||revealYear(t)===1)return
+  const on=ease(35.48,36.35,t)
+  const off=ease(readEnd-.42,readEnd+.017,t)
+  const R=172
+  const centre=TAU*(t-35.74)/23
+  c.save()
+  dissolve(c,on*(1-off),()=>{
+    oval(c,0,0,R,R,tint(c,0,-R,0,R,'#0916287c','#051730ed','#091a3985'))
+  })
+  c.globalCompositeOperation='screen'
+  dissolve(c,on*(1-off),()=>{
+    // Keep the glass blue enough to read each gold point on the line.
+    dissolve(c,.181,()=>halo(c,0,0,195,191,'cyan'))
+    // Brass rim and latitude rings in the glass.
+    c.save()
+    c.beginPath();c.arc(0,0,R,0,TAU);c.clip()
+    for(let i=-5;i<=5;i++){
+      const a=i*Math.PI/11
+      const r=R*Math.sin(centre+a)
+      if(Math.abs(r)>2.2)oval(c,0,0,Math.abs(r),R,'transparent',0,1.14,'#7cb3cc6a')
+      const y=R*Math.sin(a)
+      line(c,[-R,y],[R,y],i===0?2:1.31,i===0?'#fac13e85':'#7ce0ff57')
+    }
+    c.restore()
+    oval(c,0,0,R,R,'transparent',0,2,'#eec270cb')
+    oval(c,0,0,R-5,R-5,'transparent',0,1,'#64d0eaaf')
+  })
+  const lead=needleY(t)
+  dissolve(c,on*(1-off),()=>{
+    const low=mix(-177,underline,off),high=mix(177,underline,off)
+    line(c,[0,low],[0,high],1.56,'#fff0a9a0')
+    dissolve(c,.14,()=>halo(c,0,(low+high)/2,12,(high-low)*.68))
+    for(const [j,y] of lineY.entries()){
+      const l=lights[j].size
+      const flicker=.5+.5*Math.sin(5.73*t+j*3.56)
+      const bright=beacons.includes(y),passing=pulse(lead,y,11)
+      const r=(bright?9.93:1.87+.302*l)*(.82+.33*flicker+.5*passing)
+      oval(c,0,y,r*.51,r*.51,'#ffe086')
+      if(bright||passing>.12)sparkle(c,0,y,r*(bright?1.806:1.31))
+      dissolve(c,bright?.841:.41,()=>halo(c,0,y,r*4,r*2.21))
+    }
+    for(const sign of [-1,1])sparkle(c,0,sign*R,19.4)
+  })
+  const onLine=ease(readStart-.18,readStart+.138,t)*(1-revealYear(t))
+  dissolve(c,onLine,()=>{
+    const land=pulse(t,readEnd,.26)
+    halo(c,0,lead,76+78*land,7+10*land)
+    halo(c,0,lead,26,27)
+    sparkle(c,0,lead,15+12*land)
+    const r=100*ease(readEnd-.126,readEnd+.37,t)
+    line(c,[-r,underline],[r,underline],1.46,'#eac56d')
+  })
+  c.restore()
+}
+
 function face(c:C,art:Art,t:number,n:number){
   c.drawImage(dial(art,n),-372,-372,744,744)
   hand(c,t,n)
   const daysFace=n===days
+  if(!daysFace)meridian(c,t)
   const warm=daysFace?'#fff3ce':'#fee099'
   const year=daysFace?'OCT 15  –  NOV 20':'1859  –  2026'
-  const arrive=ease(daysFace?43.73:35.88,daysFace?44.38:36.84,t)
+  const arrive=daysFace?ease(43.73,44.38,t):revealYear(t)
   dissolve(c,arrive,()=>{
     const typesize=daysFace?172:156
     const score=String(n)
@@ -153,8 +220,8 @@ function face(c:C,art:Art,t:number,n:number){
       text(c,score,0,44+dy,typesize,col,'900 Gotham','center',298)
     }
     text(c,daysFace?'days':'years',0,113,56,warm,'700 Gotham','center')
-    line(c,[-100,143],[100,143],1.4,'#eabb65')
-    sparkle(c,0,143,16,0,'#fff7c9')
+    line(c,[-100,underline],[100,underline],1.4,'#eabb65')
+    sparkle(c,0,underline,16,0,'#fff7c9')
   })
   // The turned glass catches a single moving reflection.
   const pos=260*Math.sin(t*1.456)
