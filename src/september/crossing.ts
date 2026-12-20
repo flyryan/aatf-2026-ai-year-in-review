@@ -12,20 +12,20 @@ export function chase(t:number){
   const z=travel(t,[[-3.47,654],[-2.23,617],[-1.06,553],[.21,458],[1.72,314],
     [3.11,178],[4.16,84],[4.91,25],[5.39,0],[5.86,-24],[6.61,-76],[7.96,-175],[11,-323]])
   const y=travel(t,[[-3.48,59],[-2.47,58],[-1.5,56],[0,49],[1.33,28],
-    [2.45,10.3],[3.58,4.15],[4.88,3.75],[5.47,3.47],[6.16,3.73],[7.62,5.88],[10.96,13]])
+    [2.45,12.4],[3.58,7.45],[4.88,6.53],[5.47,6.19],[6.16,6.38],[7.62,7.3],[10.96,13]])
   const x=travel(t,[[-3.45,28],[-2.34,27.6],[-.5,14],[.96,-7.13],[1.95,-14],
     [2.68,-11],[4.01,.11],[4.62,2.67],[5.58,.34],[6.72,-6.27],[8.6,2.8],[11,23]])
   // A continuous crane move. A little roll follows the glider, coming
   // level with the river in time to see the underside of the bascules.
   const roll=travel(t,[[-3.61,0],[-1.68,.009],[.12,-.084],[1.21,-.14],[2.45,-.083],
     [3.82,.021],[4.78,.011],[5.44,-.008],[6.59,-.038],[7.55,-.018],[9.4,0]])
-  const yaw=travel(t,[[-3.61,.04],[-1.61,.038],[.24,.019],[2,-.021],[3.49,-.037],
-    [4.41,-.001],[5.49,.044],[6.42,.022],[8.25,-.041],[10.69,-.018]])
+  const yaw=travel(t,[[-3.61,.04],[-1.61,.038],[.24,.189],[1.61,.157],[3.49,.071],
+    [4.41,.009],[5.49,-.044],[6.76,.067],[8.25,-.041],[10.69,-.018]])
   // Look down as we clear the rail. The piers and reflections travel
   // up frame while the nearby posts disappear below the lens.
-  const tilt=travel(t,[[-3.43,.028],[-2.13,.021],[-1.36,-.016],[-.68,-.059],
-    [.04,-.076],[1.39,-.096],[2.57,-.053],
-    [3.37,.058],[4.69,.076],[5.43,.019],[6.35,-.048],[7.52,-.057],[8.37,.131],[10.78,.37]])
+  const tilt=travel(t,[[-3.43,.028],[-2.13,.021],[-1.36,-.016],[-.68,-.082],
+    [.04,-.171],[1.39,-.205],[2.57,-.143],[3.65,-.088],[4.69,-.069],
+    [5.43,-.116],[6.35,-.151],[7.52,-.094],[8.37,.131],[10.78,.37]])
   const rotation=new Quaternion().setFromEuler(new Euler(tilt,yaw,roll,'YXZ'))
   return {position:new Vector3(x,y,z),rotation}
 }
@@ -34,24 +34,30 @@ export function chase(t:number){
 // pixels. The path, paper folds, wake and reflection use the same vertices.
 export function course(t:number){
   const p=chase(t).position
-  p.x+=travel(t,[[-2.57,7.8],[-2.14,3.66],[-1.56,-.52],[-.8,-1.73],[.58,-1.98],
-    [1.28,-1.58],[2.26,-.51],[3.56,.95],[4.11,1.02],[5.31,-.41],[6.51,-1.54],[7.55,.78],[8.55,8]])
-  p.y+=travel(t,[[-2.57,3.33],[-1.96,1.98],[-1.54,1.54],[-1.06,.57],[-.45,-.98],[.24,-1.29],
-    [1.27,-.38],[2.21,.43],[2.86,.69],[3.96,.19],[4.82,-.58],[5.93,-1.32],
-    [6.56,-.82],[7.19,.52],[7.66,3.56],[8.46,19.5],[9.51,41.8]])
+  // Let the camera overtake the rail, then stay above the folded sheet
+  // through both turns. Passing through the wing plane hides the nose
+  // behind the trailing edge even with perfect 3D velocity alignment.
+  p.x+=travel(t,[[-2.57,7.8],[-2.14,3.66],[-1.56,1.15],[-.8,-.93],[.58,-3.23],
+    [1.28,-3.36],[2.26,-2.36],[3.56,-.95],[4.11,.38],[5.06,1.36],[5.8,.25],[6.81,-2.03],[7.55,-.34],[8.55,8]])
+  p.y+=travel(t,[[-2.57,2.95],[-1.96,.54],[-1.54,-.46],[-1.06,-1.28],[-.45,-2.28],[.24,-2.96],
+    [1.27,-2.78],[2.21,-2.35],[2.86,-2.06],[3.96,-1.87],[4.82,-2.13],[5.93,-2.56],
+    [6.36,-2.19],[6.86,-.94],[7.12,.37],[7.31,2.31],[7.42,4.69],[7.51,8.03],[7.63,15.6],[8.14,42.4],[9.51,106]])
+  // On the pull-up, trade horizontal speed for lift. The camera keeps
+  // running downriver as it passes below the climbing paper.
   p.z-=travel(t,[[-2.41,3.28],[-1.89,4.3],[-1.41,5.84],[.12,7.84],[2.25,9.38],
-    [3.94,8.63],[5.3,9.7],[6.42,10.3],[7.55,11.39],[8.96,17.83]])
+    [3.94,8.63],[5.3,9.7],[6.42,10.3],[7.28,11.27],[7.44,10.39],[7.59,6.92],[7.74,2.46],[8.96,1.8]])
   return p
 }
 
 export function dart(t:number){
   const position=course(t)
-  const forward=course(t+.046).sub(course(t-.046)).normalize()
+  const step=mix(.046,.014,ease(6.33,7.11,t))
+  const forward=course(t+step).sub(course(t-step)).normalize()
   const right=new Vector3().crossVectors(forward,new Vector3(0,1,0)).normalize()
   const up=new Vector3().crossVectors(right,forward)
-  const bank=travel(t,[[-2.64,.094],[-1.89,.421],[-1.17,.567],[.41,.658],[1.29,.748],
-    [2.02,.589],[2.88,-.277],[3.89,-.119],[4.63,.004],[5.28,.151],[6.27,.427],[7.08,.274],[7.82,-.28],[8.5,-.76]])
-  const trim=.071+.019*Math.sin(4.28*t)-.17*ease(1.36,2.75,t)*(1-ease(3.97,4.97,t))
+  const bank=travel(t,[[-2.64,-.38],[-1.89,-.52],[-1.17,-.21],[.41,.244],[1.29,.375],
+    [2.02,.326],[2.88,.206],[3.89,-.076],[4.63,-.326],[5.28,-.289],[6.27,.05],[7.08,.223],[7.82,.086],[8.5,-.43]])
+  const trim=.134+.009*Math.sin(4.28*t)+.059*ease(.32,1.66,t)*(1-ease(4.65,5.82,t))+.066*ease(6.46,7.24,t)*(1-ease(7.41,7.76,t))
   const rotation=new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(forward,up,right))
   rotation.multiply(new Quaternion().setFromEuler(new Euler(bank,0,trim,'ZXY')))
   return {position,rotation}

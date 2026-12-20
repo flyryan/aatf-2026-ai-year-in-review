@@ -41,6 +41,28 @@ test('framing changes with the viewport without swapping the flight path',()=>{
   }
 })
 
+test('the nose leads both illuminated wing tips in the picture through the bridge and pull-up',()=>{
+  const cam=new PerspectiveCamera()
+  for(const [w,h] of [[1920,1080],[2560,960],[820,1180],[390,844]]){
+    for(let i=-120;i<=906;i++){
+      const t=i/120
+      cameraAt(cam,w,h,t)
+      const {position,rotation}=dart(t)
+      const point=(x,y,z)=>new Vector3(x,y,z).multiplyScalar(wing)
+        .applyQuaternion(rotation).add(position).project(cam)
+      const nose=point(.664,0,0)
+      const tips=[-1,1].map(s=>point(-.536,.105,.438*s))
+      const width=Math.abs(tips[1].x-tips[0].x)*w
+      const rise=(nose.y-(tips[0].y+tips[1].y)*.5)*h
+      assert.ok(rise>width*.11, `end-on silhouette at ${t}s in ${w}x${h}`)
+      if(t>=0&&t<6.67){
+        assert.ok(tips.every(p=>p.y<nose.y), `inverted paper at ${t}s`)
+        assert.ok(tips.every(p=>Math.abs(p.x)<1&&Math.abs(p.y)<1))
+      }
+    }
+  }
+})
+
 test('both paws stay on the handrail as the camera passes above the airship',()=>{
   for(const [w,h] of [[390,844],[820,1180],[768,768],[1280,720],[2560,960]]){
     let last=0
