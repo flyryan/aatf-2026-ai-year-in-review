@@ -19,7 +19,7 @@ test('the picture closes vertically, then horizontally, leaving a fading point b
   assert.deepEqual(raster(cuts.black),{x:0,y:0,beam:0,ember:0})
 })
 
-test('The post appears on the chirp, then the paper recedes before the camera moves',()=>{
+test('The post appears on the chirp. Ink and paper fade in unison for 3.5 seconds',()=>{
   assert.equal(arrival(cuts.post+2/60),0)
   assert.ok(arrival(cuts.post+.2)>.5)
   assert.equal(arrival(cuts.post+.35),1)
@@ -33,10 +33,13 @@ test('The post appears on the chirp, then the paper recedes before the camera mo
     if(frame.white>0&&frame.white<1)ink++
     if(frame.paper>0&&frame.paper<1)paper++
     if(frame.move>0&&frame.move<1)push++
-    if(frame.paper>.3)assert.equal(frame.move,0)
+    assert.equal(frame.paper,1-frame.white)
+    if(frame.paper>.6)assert.equal(frame.move,0)
   }
-  assert.ok(ink>=109&&ink<=110)
-  assert.ok(paper>=145&&push>=100)
+  assert.equal(ink,209) // 210 intervals, excluding the two endpoints
+  assert.equal(ink,paper)
+  assert.equal(exposure(22).white,.5)
+  assert.ok(push>=100)
 })
 
 test('Alpöge’s words stay alone on black for one second before the credit',()=>{

@@ -25,29 +25,22 @@ const runs=[
     height:64.3,base:29.44,advance:17.42}
 ]
 const forms:Path2D[]=[]
-const wave=(light:number)=>mix(-.23,1.23,light)
 function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number){
   const {span,height,rows,advance,base}=runs[narrow?1:0]
   const k=width/span
   const a=x-width/2,b=y-(height*.5-8.6)*k
   c.save()
   c.translate(a,b);c.scale(k,k)
-  // Carry the light across the original strokes. Reversing all the
-  // ink at once would lose the whole sentence in the mid-grey paper.
-  const changing=light>0&&light<1
-  const front=span*wave(light)
-  c.fillStyle=light===1?'#fff':'#000'
-  c.lineJoin='round';c.lineWidth=.55
+  // One colour for the entire quotation. A fine dark edge keeps the
+  // strokes legible as the ink and paper pass through the same grey.
+  const grey=Math.round(light*255)
+  c.fillStyle='rgb('+grey+','+grey+','+grey+')'
+  c.lineJoin='round';c.lineWidth=.69
+  c.strokeStyle='rgba(0,0,0,'+3.88*light*(1-light)+')'
   for(const [j,row] of rows.entries())for(const [i,u] of row){
     c.save();c.translate(u,j*advance)
     const path=forms[i]??=new Path2D(remark.phrases[i].d)
-    if(changing){
-      const x=front-u-.28*(j*advance-(rows.length-1)*advance/2)
-      const dx=.149*span,dy=.28*dx
-      c.strokeStyle=tint(c,x-dx,-dy,x+dx,dy,'#0000','#000b','#000','#0009','#0000')
-      c.stroke(path)
-      c.fillStyle=tint(c,x-dx,-dy,x+dx,dy,'#fff','#fff','#fffae6','#191819','#000')
-    }
+    if(light>0&&light<1)c.stroke(path)
     c.fill(path)
     c.restore()
   }
@@ -84,17 +77,17 @@ export function announcement({w,h,portrait}:View){
   return {start,ratio,when:top-start*.083}
 }
 
-// The first chirp leads the post. Let its frame fall away
-// first, lift the original ink out of the page, then move in on the words.
+// The first chirp leads the post. Over the same 3.5 seconds the
+// paper fades to black and all six runs of type fade to white.
 const {post:sent,letter:turn}=edit.cuts
-const settled=turn+2.35
+const startFade=turn-1.35,settled=startFade+3.5
 export const arrival=(t:number)=>ease(sent+2/60,sent+.35,t)
 export function exposure(t:number){
+  const white=ease(startFade,settled,t)
   return {
-    post:1-ease(turn-1.37,turn+.02,t),
-    paper:1-ease(turn-1.14,turn+1.29,t),
-    white:ease(turn-.825,turn+.995,t),
-    move:ease(turn+.54,settled,t),
+    post:1-ease(startFade,turn+.17,t),
+    paper:1-white,white,
+    move:ease(turn+.28,settled,t),
     by:windowed(t,settled+1,settled+1.66,27.36,28.2)
   }
 }
@@ -111,34 +104,17 @@ export function letter(c:C,v:View,t:number){
   dissolve(c,a*q.post,()=>{
     c.translate(x,at);post(c,start,H)
   })
-  dissolve(c,a*q.paper,()=>{
-    const rect=new Path2D()
-    rect.roundRect(x-start/2,at-H/2,start,H,15.2)
-    // Let the shadow travel with the ink so the half of the quotation
-    // still printed in black keeps its contrast on the way out.
-    const fall=q.paper*(1-q.paper)
-    c.globalAlpha=a*(q.paper+.62*fall)
-    c.fillStyle=c.createPattern(paper(),'repeat')!
-    c.fill(rect)
-    c.globalAlpha*=q.paper
-    c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
-    c.fill(rect)
-    // Fall off at the margins first. Keep the original paper still.
-    c.globalAlpha=a*3.45*fall
-    const shade=c.createRadialGradient(x,at,0,x,at,start*.63)
-    shade.addColorStop(0,'#0000')
-    shade.addColorStop(.55,'#0002')
-    shade.addColorStop(1,'#000c')
-    c.fillStyle=shade
-    c.fill(rect)
-    const front=x+start*.844*(wave(q.white)-.5)
-    const dx=start*.136,dy=.28*dx
-    c.globalAlpha=a*2.41*fall
-    c.fillStyle=tint(c,front-dx,at-dy,front+dx,at+dy,'#000','#000d','#0007','#0001','#0000')
-    c.fill(rect)
-  })
   const width=mix(start*.844,Math.min(w*(portrait?.852:.738),h*(portrait?.79:1.32)),q.move)
   const y=h*mix(.544,.454,q.move)
+  dissolve(c,a*q.paper,()=>{
+    const frame=width/.844
+    const rect=new Path2D()
+    rect.roundRect(x-frame/2,y-frame*ratio/2,frame,frame*ratio,15.2*frame/start)
+    c.fillStyle=c.createPattern(paper(),'repeat')!
+    c.fill(rect)
+    c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
+    c.fill(rect)
+  })
   c.save()
   c.globalAlpha=a*(1-ease(27.33,28.85,t))
   const {marker,creditY}=note(c,x,y,width,portrait,q.white)
