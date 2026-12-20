@@ -35,7 +35,8 @@ test('The post appears on the chirp, then the paper recedes before the camera mo
     if(frame.move>0&&frame.move<1)push++
     if(frame.paper>.3)assert.equal(frame.move,0)
   }
-  assert.ok(ink>=50&&paper>=110&&push>=100)
+  assert.ok(ink>=109&&ink<=110)
+  assert.ok(paper>=145&&push>=100)
 })
 
 test('Alpöge’s words stay alone on black for one second before the credit',()=>{
