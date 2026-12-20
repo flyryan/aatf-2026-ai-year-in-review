@@ -6,7 +6,7 @@
 | --- | --- |
 | 0:00–0:12 | Ignition, acceleration through the clouds, the panel motor, glass closing around the firefly and a page diving past the camera |
 | 0:12–0:30 | Three folders fall on wood. Three leaves lift from 003. The stacks release 719 more. A glint on each page sweeps across the count at 0:17.8, followed by two glass edges sliding inward. |
-| 0:30–0:40 | In the observatory window, Terence Tao speaks. Give the question at the end room to land. |
+| 0:30–0:40 | In the observatory window, Terence Tao speaks. Begin with the room tone before “I mean” and leave a pause after his question. |
 | 0:40–0:45 | Three falling notes follow the three withdrawn papers. |
 | 0:45–1:13 | Wind and waves under two forecasts, a star field, tumbling spines, three book prices, 49 two-stroke pencil marks and a final tap |
 | 1:13–1:54 | The form lands in spam. The screen reader speaks. The printer reverses direction at each pass. A pen, a review click, many merges, two throws, a board strike, the drop and three phone alerts follow. |
@@ -20,13 +20,13 @@ The effects samples come from the [July](../../july/foley/README.md) and [Septem
 
 | Recording | Entry | Production |
 | --- | --- | --- |
-| `numberphile.flac` | 0:30.48 | [Terence Tao on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s), October 15, 2026, 17:25.92–17:34.64. His voice and room tone are from the same take as the picture. |
+| `numberphile.flac` | 0:30.24 | [Terence Tao on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s), October 15, 2026, 17:25.68–17:34.64. His voice and room tone are from the same take as the picture. |
 | `ready.flac` | 1:20.15 | “Ready to print.” [eSpeak NG](https://github.com/espeak-ng/espeak-ng), American English, 123 words per minute. This is the printer’s screen reader. |
 | `fox.flac` | 2:57.10 | “My paws are freezing!” [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), `af_heart` at 0.92 speed. A variable playback curve lifts the two stressed vowels. This is dialogue for the illustrated fox. |
 
 ## Interview source
 
-The [cut list](../numberphile.json) sets the in-point, frame count and position in the scene. To recreate the excerpt from a local 1080p25 copy of the original video, run `node tools/october-interview.mjs /path/to/interview.mp4`. For a partial copy, append its starting time in seconds. The converter keeps the full height in a fixed square crop, writes 218 silent frames for the player, saves a poster for reduced motion and sends the matching voice to the master. Keep both the name and the dated Numberphile credit on screen.
+The [cut list](../numberphile.json) sets the in-point, frame count and position in the scene. To recreate the excerpt from a local 1080p25 copy of the original video, run `node tools/october-interview.mjs /path/to/interview.mp4`. For a partial copy, append its starting time in seconds. The converter keeps the full height in a fixed square crop, writes 224 silent frames for the player, saves a poster for reduced motion and sends the matching voice to the master. Keep both the name and the dated Numberphile credit on screen.
 
 ## Check the effects
 

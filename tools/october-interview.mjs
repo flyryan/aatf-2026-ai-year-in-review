@@ -22,13 +22,13 @@ execFileSync('ffmpeg',[...input,'-an','-vf',
 const [picture,extra]=info(target)
 if(extra||Number(picture.nb_frames)!==take.frames||Number(picture.duration)!==seconds)
   throw Error('Check the cut before the interviewer returns')
-// The first 24 ms are the tail of the preceding word. Keep the picture and
-// audio on the same clock while fading in just before the initial sibilant.
+// Begin in the room tone before “I mean”. The fades stay inside the
+// original pauses, keeping the first consonant and final question intact.
 execFileSync('ffmpeg',[...input,'-vn','-af',
-  'atrim=start='+start+':end='+end+',asetpts=PTS-STARTPTS,afade=in:st=0.024:d=0.012,afade=out:st=8.62:d=0.1',
+  'atrim=start='+start+':end='+end+',asetpts=PTS-STARTPTS,afade=in:st=0:d=0.037,afade=out:st='+(seconds-.1)+':d=0.1',
   '-ar','48000','-ac','1','-sample_fmt','s32','art/october/foley/numberphile.flac'])
 // Reduced motion gets a real frame, with the same original sound.
-const still=execFileSync('ffmpeg',['-v','error','-ss','6.92','-i',target,'-frames:v','1','-c:v','png','-f','image2pipe','-'],{maxBuffer:5e6})
+const still=execFileSync('ffmpeg',['-v','error','-ss',String(seconds-1.8),'-i',target,'-frames:v','1','-c:v','png','-f','image2pipe','-'],{maxBuffer:5e6})
 for(const format of ['webp','avif']){
   await sharp(still)[format]({quality:format==='avif'?66:90,effort:5})
     .toFile(target.replace('.mp4','.'+format))

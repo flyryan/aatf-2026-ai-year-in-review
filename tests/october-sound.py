@@ -68,8 +68,8 @@ def check_cut(path, codec, reference):
     mono = october.mean(axis=1)
     # The first word and the closing question must stay on the same frames
     # as the original source, including after AAC encoder delay removal.
-    a = round(30.48*sr)
-    for offset in (0, round(7.72*sr)):
+    a = round(30.24*sr)
+    for offset in (0, round(7.96*sr)):
         span = slice(a+offset, a+offset+sr)
         assert np.corrcoef(mono[span], effects[span])[0, 1] > .8
     shots = json.loads((root/"art/october/cues.json").read_text())["shots"]

@@ -44,6 +44,8 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
 test('the QRH cutaway credits the original video and preserves the uncertainty of the answer',()=>{
   const source=JSON.parse(readFileSync('research/catalog/october.json')).find(s=>s.key==='tao-interview')
   assert.equal(source.source,take.source+'&t='+Math.floor(take.firstSecond)+'s')
+  assert.match(source.detail,/17:25\.68 to 17:34\.64/)
+  assert.match(captions.tao.lead,/^I mean, something beyond current AI/)
   assert.equal(captions.tao.creditLine,'Terence Tao')
   assert.equal(captions.tao.sourceLine,'Numberphile  ·  October 15, 2026')
   assert.match(captions.tao.stamp,/full Riemann hypothesis/)

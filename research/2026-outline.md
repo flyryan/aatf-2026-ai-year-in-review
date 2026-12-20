@@ -806,7 +806,7 @@ Mathematicians can estimate how many primes lie below a given number. The proof 
 
 ### Terence Tao on what it would take to go beyond the quasi-Riemann result
 
-Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview. [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s)
+Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.68 to 17:34.64 in Numberphile’s October 15 interview. [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s)
 
 ### OpenAI withdrew three algebraic geometry papers over one wrong sign
 

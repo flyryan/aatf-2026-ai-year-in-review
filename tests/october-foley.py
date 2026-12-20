@@ -79,10 +79,15 @@ for row, start in enumerate((66.72, 67.56, 68.4, 69.24, 70.08)):
     for col in range(10-int(row == 4)):
         at = start+.068*col
         assert -40 < db(at, at+.063) < -29
-assert fx.voice_at == 30.48
+assert fx.voice_at == 30.24
 voice = fx.sample(str(fx.library/"numberphile"))
 a = round(sr*fx.voice_at)
-assert len(voice) == 218*sr//25
+assert len(voice) == 224*sr//25
+# Begin in the pause before “I mean”. Preserve that quiet lead and
+# the short fricative in “something” before the first stressed syllable.
+assert db(30.245, 30.295) < -50
+assert db(30.354, 30.46) > -35
+assert db(30.52, 30.58, 4800, 12000) > -37
 assert np.corrcoef(voice, mono[a:a+len(voice)])[0, 1] > .99
 assert np.max(abs(mono[a+len(voice):round(sr*39.85)])) < .001
 assert db(195.65, 197.7) > db(198.6, 202) + 10

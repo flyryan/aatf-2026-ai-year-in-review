@@ -9,7 +9,11 @@ function tracks(file){
   return JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',file])).streams
 }
 
-test('the Numberphile excerpt retains all 218 frames and exactly one matching voice recording',async()=>{
+test('the Numberphile excerpt retains the opening pause and synchronizes all 224 original frames',async()=>{
+  assert.equal(take.frames,224)
+  assert.equal(take.firstSecond,1045.68)
+  assert.equal(Math.round(take.firstSecond*take.fps)+take.frames,26366) // 17:34.64
+  assert.equal(take.lead*take.fps+take.frames,230)
   const film='public/'+take.movie
   const [video,extra]=tracks(film)
   assert.equal(extra,undefined,'the master provides the voice')

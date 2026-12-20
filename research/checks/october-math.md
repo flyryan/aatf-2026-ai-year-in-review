@@ -30,7 +30,7 @@ The illustration answers a different question each time. August counted the shar
 
 The brass window now carries [Tao’s original Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) directly after the quasi-Riemann result. He speculates about further progress on the full problem. Keep the final “Who knows?” and the October 15 date with the credit as we step out of calendar order.
 
-Use 17:25.92–17:34.64 of the video, 218 frames at 25 fps. The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. The next scene returns to October 7 and a different group of papers.
+Use 17:25.68–17:34.64 of the video, 224 frames at 25 fps. The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. The next scene returns to October 7 and a different group of papers.
 
 [AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [Simons Foundation’s October 15 announcement of support for researchers studying AI results](https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/)
 
