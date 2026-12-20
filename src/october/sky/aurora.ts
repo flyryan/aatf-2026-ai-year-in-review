@@ -7,14 +7,18 @@ import {antenna,craft} from './craft.ts'
 // Clip the moving curtains at the distant mountains. Their reflection
 // comes back in short, horizontal strokes confined to the water.
 const ridge='M0 201L114 145L217 77L285 173L308 158L427 302L482 293L558 351L626 329L666 340L720 320L754 310L788 282L827 309L958 232L1000 246V-244H0Z'
+// In the preceding shot the bookmark unfurls into this same lower edge.
+export function curtainEdge(x:number,t:number,j=0){
+  const u=t-205.35
+  return 196+(714-x)*.286+32*Math.sin(x*.021+u*.72+j*2.3)+18*Math.sin(x*.042+u*.47+j*.83)-j*51
+}
 function north(c:C,t:number){
   const u=t-205.35
   const bloom=.63+.28*ease(-2,.76,u)+.44*pulse(u,5.45,1.05)
   c.save();c.globalCompositeOperation='screen'
   c.save();c.clip(new Path2D(ridge))
   for(let j=0;j<2;j++){
-    const edgeAt=(x:number)=>196+(714-x)*.286+32*Math.sin(x*.021+u*.72+j*2.3)+
-      18*Math.sin(x*.042+u*.47+j*.83)-j*51
+    const edgeAt=(x:number)=>curtainEdge(x,t,j)
     const colour=c.createLinearGradient(0,-1,0,0)
     colour.addColorStop(0,'#a579ff00')
     colour.addColorStop(.38,'#9069f837')
