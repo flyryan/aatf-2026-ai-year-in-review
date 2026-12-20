@@ -1,4 +1,4 @@
-import {type C,ease,type as label} from '../overture/paint.ts'
+import {type C,ease,TAU,oval,pulse,type as label} from '../overture/paint.ts'
 import {trials} from './orbit.ts'
 import {amber,cream,portrait,sky,mint,alpha,edge} from '../august/stage.ts'
 import {at,cuts,current,end} from './timing.ts'
@@ -37,10 +37,34 @@ function layout(c:C,w:number,h:number,title:Title){
     return {text,k,font,color,y}
   })
   // Reserve the floor of the window for the subject, especially on small tablets.
-  const chart=title.id==='sol'?3.56:0
+  const chart=title.id==='sol'?3.56:title.id==='worlds'?1.55:0
   em=Math.min(em,maxHeight/(y+.03+chart))
   const last=top+y*em
   return {rows,em,x,top,bottom:last+(.19+chart)*em,last,limit}
+}
+
+// The clock belongs to the comparison, clear of the whale and the river.
+// Its hand passes the minute mark on the chime and keeps going.
+function elapsed(c:C,x:number,y:number,em:number,t:number){
+  const seconds=60+t-8.75,whole=Math.floor(seconds)
+  const text=Math.floor(whole/60)+':'+String(whole%60).padStart(2,'0')
+  const tone=seconds>=60?amber:cream
+  c.save()
+  c.translate(x+.51*em,y+1.07*em)
+  c.scale(em,em)
+  c.lineCap='round'
+  oval(c,0,0,.444,.444,'transparent',0,.054,tone)
+  edge(c,[-.073,-.573],[.073,-.573],.061,tone)
+  edge(c,[0,-.544],[0,-.442],.055,tone)
+  const angle=TAU*seconds/60
+  edge(c,[0,0],[.315*Math.sin(angle),-.315*Math.cos(angle)],.055,tone)
+  oval(c,0,0,.058,.058,tone)
+  alpha(c,pulse(t,8.75,.32),()=>{
+    const r=.476+.22*ease(8.75,9.24,t)
+    oval(c,0,0,r,r,'transparent',0,.032,amber)
+  })
+  c.restore()
+  label(c,text,x+1.25*em,y+1.422*em,em*.981,tone,'600 Jet')
 }
 
 function scores(c:C,x:number,top:number,w:number,em:number,t:number){
@@ -105,6 +129,7 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=fals
   if(a>0){
     c.globalAlpha*=a
     for(const row of rows)label(c,row.text,x,top+row.y*em,em*row.k,row.color,row.font)
+    if(title.id==='worlds')elapsed(c,x,last,em,low?11.29:t)
     if(title.id==='sol')scores(c,x,last,limit,em,low?at.argon:t)
   }
   c.restore()
