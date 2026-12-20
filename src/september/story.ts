@@ -1,4 +1,5 @@
-import {type C,ease,type as text,windowed} from '../overture/paint.ts'
+import {type C,ease,mix,type as text,windowed} from '../overture/paint.ts'
+import sheet from '../../art/september/cues.json' with {type:'json'}
 
 type Line=[string,number?,number?]
 type Beat={
@@ -60,24 +61,29 @@ export function stillTime(t:number){
   return currentBeat(t)?.still??beats[0].still
 }
 
-export function captions(c:C,w:number,h:number,t:number,low:boolean){
-  const b=low?(isReveal(t)?undefined:currentBeat(t)):beats.find(a=>t>=a.from&&t<=a.until)
-  if(!b)return
-  const f=low?1:windowed(t,b.from,b.from+.362,b.until-.338,b.until)
-  const phone=w/h<1.205, x=w*(phone?.5:.055)
+// Keep at least one beat between successive blocks of type, split evenly
+// about the edit so the camera, musical accents and reading cues stay put.
+const beat=60/sheet.bpm
+const timing=beats.map(({from,until},i)=>{
+  const before=i?from-beats[i-1].until:Infinity
+  const after=beats[i+1]?beats[i+1].from-until:Infinity
+  return {
+    enter:from+Math.max(0,beat-before)/2,
+    exit:until-Math.max(0,beat-after)/2,
+    // Only clear the shade for a view that lasts at least a full second.
+    fadeIn:before>=1,fadeOut:after>=1
+  }
+})
+
+function layout(c:C,b:Beat,phone:boolean,y:number,max:number,limit:number){
   const lines=phone?(b.short||b.wide):b.wide
-  const limit=phone?.889*w:Math.min(w*.363,h*.69)
-  const max=Math.min(w*(phone?.0605:.0317),h*(phone?.046:.054))
   let em=max
-  c.save()
   for(const [line,ratio=1] of lines){
     c.font=(ratio<0?'900 ':'700 ')+Math.abs(ratio*max)+'px Gotham'
     em=Math.min(em,max*limit/c.measureText(line).width)
   }
   const pad=em*.398
   const stampH=b.stamp?em*.989:0
-  const align=phone?'center':'left'
-  const y=phone?Math.max(h*.083,Math.min(h*.135,w*.149)):h*.081
   let lineY=y+stampH,prev=1
   const baseline=lines.map(([,k=1])=>{
     if(Math.abs(k)<.91&&prev>=1)lineY+=pad
@@ -87,25 +93,55 @@ export function captions(c:C,w:number,h:number,t:number,low:boolean){
     prev=Math.abs(k)
     return start
   })
-  // The first caption sits above the water glass. Leave the falling
-  // light unobscured, including on tablets where it sits near the text.
-  const desk=!phone&&b.from===0
+  return {em,baseline,lineY,lines}
+}
+
+export function captions(c:C,w:number,h:number,t:number,low:boolean){
+  const i=beats.findLastIndex(a=>a.from<=t),b=beats[i]
+  if(!b||isReveal(t))return
+  const {enter,exit,fadeIn,fadeOut}=timing[i]
+  const f=low?1:windowed(t,enter,enter+.362,exit-.338,exit)
+  const opacity=low?1:(fadeIn?ease(enter,enter+.3,t):1)*(fadeOut?1-ease(exit-.3,exit,t):1)
+  const phone=w/h<1.205, x=w*(phone?.5:.055)
+  const y=phone?Math.max(h*.083,Math.min(h*.135,w*.149)):h*.081
+  const align=phone?'center':'left'
+  const limit=phone?.889*w:Math.min(w*.363,h*.69)
+  const max=Math.min(w*(phone?.0605:.0317),h*(phone?.046:.054))
   c.save()
-  if(desk){
-    c.translate(x+limit*.23,y+(lineY-y)*.36)
-    c.scale(limit*1.41,Math.max(.33*h,(lineY-y)*1.06))
+  const measure=(k:number)=>layout(c,beats[k],phone,y,max,limit)
+  const {lines,em,baseline,lineY}=measure(i)
+  // The top gradient can change height on a phone. Interpolate through
+  // the edit in both directions, including when seeking straight to it.
+  let depth=lineY
+  if(phone&&!low){
+    if(!fadeIn&&t<b.from+.7)depth=mix(measure(i-1).lineY,lineY,ease(-.7,.7,t-b.from))
+    if(!fadeOut&&t>beats[i+1].from-.7)depth=mix(lineY,measure(i+1).lineY,ease(-.7,.7,t-beats[i+1].from))
   }
-  const shade=desk?c.createRadialGradient(0,0,0,0,0,1)
-    :phone?c.createLinearGradient(0,0,0,lineY+h*.103):c.createLinearGradient(0,0,x+limit+w*.169,0)
-  shade.addColorStop(0,'#061624f9')
-  shade.addColorStop(.43,'#061829ed')
-  shade.addColorStop(.69,phone?'#071929d9':'#061825a5')
-  shade.addColorStop(1,'#071a2800')
-  c.globalAlpha*=low?1:Math.min(1,f*1.4)
-  c.fillStyle=shade
-  if(desk)c.fillRect(-1,-1,2,2)
-  else c.fillRect(0,0,w,h)
-  c.restore()
+  function backdrop(desk:boolean,amount:number){
+    if(amount<=0)return
+    c.save()
+    if(desk){
+      const bottom=i===0?lineY:measure(0).lineY
+      c.translate(x+limit*.23,y+(bottom-y)*.36)
+      c.scale(limit*1.41,Math.max(.33*h,(bottom-y)*1.06))
+    }
+    const shade=desk?c.createRadialGradient(0,0,0,0,0,1)
+      :phone?c.createLinearGradient(0,0,0,depth+h*.103):c.createLinearGradient(0,0,x+limit+w*.169,0)
+    shade.addColorStop(0,'#061624f9')
+    shade.addColorStop(.43,'#061829ed')
+    shade.addColorStop(.69,phone?'#071929d9':'#061825a5')
+    shade.addColorStop(1,'#071a2800')
+    c.globalAlpha*=opacity*amount
+    c.fillStyle=shade
+    if(desk)c.fillRect(-1,-1,2,2)
+    else c.fillRect(0,0,w,h)
+    c.restore()
+  }
+  // Keep the first pool of shade above the glass until the side gradient
+  // has taken its place in the tunnel.
+  const change=beats[1].from
+  if(!phone)backdrop(true,low?Number(i===0):1-ease(change,change+.62,t))
+  backdrop(false,phone?1:low?Number(i>0):ease(change-.62,change,t))
   c.globalAlpha=f
   if(b.stamp)text(c,b.stamp,x,y+em*.474,em*.64,'#ffce75','600 Jet',align,limit)
   for(let i=0;i<lines.length;i++){
