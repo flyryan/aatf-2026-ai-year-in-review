@@ -133,7 +133,7 @@ function board(c:C,t:number){
   box(c,-168,-102,336,206,13,tint(c,0,-102,0,101,'#3d5154','#1a252f'),2,ebony)
   for(const x of [-154,154])screw(c,x,-85,5)
   label(c,'Daily merges',0,-61,28,milk,'700 Gotham','center')
-  counter(c,-153,-47,'May','2,500',ease(85.51,86.2,t))
+  counter(c,-153,-47,'May','≈2,500',ease(85.51,86.2,t))
   counter(c,-153,26,'Sep','30,000+',ease(86.6,87.21,t))
   c.restore()
 }
