@@ -1,0 +1,27 @@
+{
+  "duration": 132,
+  "cuts": {
+    "rain": 0,
+    "sill": 5.2,
+    "clock": 9.2,
+    "black": 16,
+    "post": 18,
+    "letter": 21.6,
+    "spark": 28,
+    "iris": 30,
+    "crossing": 34,
+    "years": 36,
+    "numberphile": 43,
+    "duet": 52,
+    "dance": 58,
+    "question": 64,
+    "loom": 69,
+    "replay": 78,
+    "certified": 84,
+    "theorem": 92,
+    "primes": 99,
+    "corollaries": 107,
+    "earthquake": 115,
+    "dawn": 121
+  }
+}

@@ -1,0 +1,39 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {view} from '../src/riemann/light.ts'
+import {dolly} from '../src/riemann/river.ts'
+import {words,handle} from '../src/riemann/letter.ts'
+import {cuts,cues,length,stillTime} from '../src/riemann/story.ts'
+
+test('the camera travels into one pane without reversing or missing the window',()=>{
+  for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
+    const v=view(w,h)
+    let depth=Infinity
+    for(let i=0;i<=520;i++){
+      const g=dolly(i/100,v)
+      assert.ok(g.z<depth)
+      depth=g.z
+      if(g.z<6.35){
+        const x=g.u+(329.6-g.x)*g.f/g.z
+        const y=g.v+(234.9-g.y)*g.f/g.z
+        assert.ok(Math.max(x,v.w-x)<36*.179*g.f/g.z)
+        assert.ok(Math.max(y,v.h-y)<53*.221*g.f/g.z)
+      }
+    }
+  }
+})
+
+test('the last pub light is followed by darkness, Armstrong’s post, then Alpöge’s own words',()=>{
+  assert.equal(cuts.post-cuts.black,2)
+  assert.equal(handle,'@__alpoge__')
+  assert.equal(words,'I believe I have, working with Claude, discovered a proof¹ of the Riemann Hypothesis.')
+  assert.ok(cues.some(([t,line])=>t===cuts.post&&line.includes('Scott Armstrong')&&line.includes('ftw ?')))
+  assert.ok(cues.some(([t,line])=>t===cuts.letter&&line.includes('Levent Alpöge')&&line.includes(words)))
+  assert.ok(cuts.spark-cuts.letter>=6)
+  for(let t=cuts.black;t<cuts.post;t+=.017)assert.ok(stillTime(t)>=cuts.black&&stillTime(t)<cuts.post)
+  const html=readFileSync('riemann.html','utf8')
+  assert.ok(html.includes('max="'+length+'"'))
+  assert.ok(html.includes('https://x.com/scottnarmstrong/status/2123773647919661288'))
+  assert.ok(html.includes('https://alpo.ge/remark.pdf'))
+})

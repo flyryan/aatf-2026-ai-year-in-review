@@ -1,0 +1,65 @@
+import edit from '../../art/riemann/edit.json' with {type:'json'}
+import {type C,type as text,tint,windowed,ease} from '../overture/paint.ts'
+import {type View,dissolve} from './light.ts'
+import {handle,words} from './letter.ts'
+
+export const {duration:length,cuts}=edit
+export const cues:[number,string][]=[
+  [0,'November 19, 2026. Three mathematicians at a pub wondered when someone would prove the Riemann hypothesis.'],
+  [cuts.clock,'Cambridge mathematician Jack Thorne guessed ten years.'],
+  [cuts.black,'The room goes dark.'],
+  [cuts.post,'November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
+  [cuts.letter,'Levent Alpöge, Anthropic. '+words],
+  [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.']
+]
+const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85]]
+export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
+
+function shadow(c:C,{w,h,portrait}:View,a:number){
+  dissolve(c,a,()=>{
+    const g=portrait?
+      tint(c,0,0,0,h*.528,'#07131efa','#071525ef','#091627c1','#10172a19','#1a213100'):
+      tint(c,0,0,w*.61,0,'#071424fc','#071729f4','#071828d7','#07172880','#0a1a2b10','#0b192300')
+    c.fillStyle=g;c.fillRect(0,0,w,h)
+  })
+}
+type Layout={wide:string[],narrow:string[],by?:string,sign?:string}
+function block(c:C,v:View,copy:Layout,at:number){
+  const {w,h,portrait:p}=v,lines=p?copy.narrow:copy.wide
+  const align=p?'center':'left'
+  const x=w*(p?.5:.055),limit=w*(p?.923:.357)
+  let y=p?Math.min(.123*h,w*.197):h*.114
+  let size=Math.min(p?.062*w:.033*w,p?h*.048:h*.056)
+  for(const line of lines){
+    c.font=(line[0]==='*'?'900 ':'700 ')+size+'px Gotham'
+    size*=Math.min(1,limit/c.measureText(line.replace(/^\*/,'')).width)
+  }
+  dissolve(c,at,()=>{
+    if(copy.by){
+      text(c,copy.by,x,y,size*.596,'#ffd27c','700 Jet',align,limit)
+      y+=size*1.31
+    }else y+=size*.48
+    for(const line of lines){
+      const gold=line[0]==='*'
+      text(c,gold?line.slice(1):line,x,y,size,gold?'#ffd27c':'#fff8e8',gold?'900 Gotham':'700 Gotham',align)
+      y+=size*1.142
+    }
+    if(copy.sign)text(c,copy.sign,x,y+size*.184,size*.6,'#ffdb92','600 Jet',align,limit)
+  })
+}
+export function captions(c:C,v:View,t:number){
+  if(t<16){
+    shadow(c,v,(.67+.33*ease(.22,1.08,t))*(1-ease(14.65,15.83,t)))
+    const q=windowed(t,.41,1.12,8.39,8.82)
+    const a=windowed(t,9.24,9.77,14.26,14.84)
+    if(q>0)block(c,v,{
+      by:'November 19, 2026',
+      wide:['Three mathematicians','at a pub wondered','when someone','would prove the','*Riemann hypothesis.'],
+      narrow:['Three mathematicians','at a pub wondered when','someone would prove the','*Riemann hypothesis.']
+    },q)
+    if(a>0)block(c,v,{
+      wide:['Jack Thorne’s','*guess'],narrow:['Jack Thorne’s guess'],
+      sign:'University of Cambridge'
+    },a)
+  }
+}
