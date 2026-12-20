@@ -1,5 +1,5 @@
 import {type C,ease,mix,type as text,windowed} from '../overture/paint.ts'
-import sheet from '../../art/september/cues.json' with {type:'json'}
+import {beat} from './headline.ts'
 
 type Line=[string,number?,number?]
 type Beat={
@@ -63,7 +63,6 @@ export function stillTime(t:number){
 
 // Keep at least one beat between successive blocks of type, split evenly
 // about the edit so the camera, musical accents and reading cues stay put.
-const beat=60/sheet.bpm
 const timing=beats.map(({from,until},i)=>{
   const before=i?from-beats[i-1].until:Infinity
   const after=beats[i+1]?beats[i+1].from-until:Infinity

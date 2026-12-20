@@ -1,6 +1,7 @@
-import {type C,ease,type as label,mix} from '../overture/paint.ts'
+import {type C,ease,type as label} from '../overture/paint.ts'
 import {amber,cream,portrait,sky,alpha} from '../august/stage.ts'
 import {titles as september} from '../september/copy.ts'
+import {beat,headlines,shadeDepth} from '../september/headline.ts'
 import {titles,type Card} from './copy.ts'
 import {cuts,current,end} from './timing.ts'
 
@@ -45,19 +46,16 @@ export function layout(c:C,w:number,h:number,card:Card){
 // between two different heights while the camera moves through a scene.
 export function headline(c:C,w:number,h:number,t:number,low=false,joining=false){
   const i=current(t),from=cuts[i],next=cuts[i+1]??end
-  const old=september.at(-1)!
   c.save()
   const card=layout(c,w,h,titles[i])
-  const previous=joining&&t<.84?layout(c,w,h,old):null
+  // The first three bars of October keep September's tempo.
+  const previous=joining&&i===0?layout(c,w,h,september.at(-1)!):null
+  const {incoming,outgoing}=headlines(t,from,cuts[i+1],i===0?beat:60/150,previous?.34:0)
   if(portrait(w,h)){
-    const depth=(b:number)=>Math.max(.347*h,Math.min(h*.51,b+h*.109))
-    let b=depth(card.bottom)
-    if(!low&&t<from+.7&&(i||previous)){
-      const last=previous??layout(c,w,h,titles[i-1])
-      b=mix(depth(last.bottom),b,ease(-.7,.7,t-from))
-    }else if(!low&&t>next-.7&&next<end){
-      b=mix(b,depth(layout(c,w,h,titles[i+1]).bottom),ease(-.7,.7,t-next))
-    }
+    const b=shadeDepth(h,t,from,next,card.bottom,direction=>{
+      const other=titles[i+direction]
+      return other?layout(c,w,h,other).bottom:(previous??card).bottom
+    },low)
     const g=c.createLinearGradient(0,0,0,b)
     for(const [s,k] of [[0,'fc'],[.32,'f9'],[.61,'e6'],[.79,'bd'],[.888,'61'],[1,'00']] as const)g.addColorStop(s,sky+k)
     c.fillStyle=g;c.fillRect(0,0,w,b)
@@ -76,8 +74,7 @@ export function headline(c:C,w:number,h:number,t:number,low=false,joining=false)
       }
     })
   }
-  if(previous)text(previous,1-ease(0,.34,t))
-  const a=low?1:ease(from+(previous?.26:.016),from+(previous?.58:.326),t)*(next===end?1:1-ease(next-.406,next-.048,t))
-  text(card,a)
+  if(previous)text(previous,outgoing)
+  text(card,low?1:incoming)
   c.restore()
 }

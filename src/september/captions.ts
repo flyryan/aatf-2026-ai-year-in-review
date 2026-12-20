@@ -4,6 +4,7 @@ import {amber,cream,portrait,sky,mint,alpha,edge} from '../august/stage.ts'
 import {at,cuts,current,end} from './timing.ts'
 import {caption as augustCaption,shade} from '../august/captions.ts'
 import {titles,type Title} from './copy.ts'
+import {beat,headlines,shadeDepth} from './headline.ts'
 
 const titlesByStart=new Map(titles.map(s=>[at[s.id],s]))
 const metric=new Map<string,number>()
@@ -65,7 +66,8 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=fals
   const title=titlesByStart.get(from)
   if(!title)return
   const {rows,em,x,top,bottom,last,limit}=layout(c,w,h,title)
-  const a=low?1:ease(from+(joining?.38:.025),from+(joining?.81:.36),t)*(next===end?1:1-ease(next-.46,next-.052,t))
+  const {incoming,outgoing}=headlines(t,from,cuts[i+1],beat,joining?.404:0)
+  const a=low?1:incoming
   c.save()
   // Ease the matte too, including across the two edges of the feature.
   const matte=low?1:ease(at.navier-.53,at.navier-.02,t)*(1-ease(at.audio+.025,at.audio+.364,t))
@@ -77,7 +79,10 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=fals
     if(t<at.windmill+1){
       shade(c,w,h,93,low)
     }else if(portrait(w,h)){
-      const stop=Math.max(.347*h,Math.min(h*.51,bottom+h*.109))
+      const stop=shadeDepth(h,t,from,next,bottom,direction=>{
+        const other=titlesByStart.get(cuts[i+direction])
+        return other?layout(c,w,h,other).bottom:bottom
+      },low)
       const g=c.createLinearGradient(0,0,0,stop)
       for(const [s,k] of [[0,'fc'],[.32,'f9'],[.61,'e6'],[.79,'bd'],[.888,'61'],[1,'00']] as const)g.addColorStop(s,sky+k)
       c.fillStyle=g;c.fillRect(0,0,w,stop)
@@ -89,11 +94,11 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,joining=fals
     }
     c.restore()
   }
-  // Hold the scrim once. Only the words crossfade, so the city cannot
+  // Hold the scrim once. Only the words fade, so the city cannot
   // pulse darker or lose its sky at t=0, even on a frame-perfect seek.
-  if(joining&&t<.404){
+  if(outgoing>0){
     c.save()
-    c.globalAlpha*=1-ease(0,.404,t)
+    c.globalAlpha*=outgoing
     augustCaption(c,w,h,93,false,false)
     c.restore()
   }

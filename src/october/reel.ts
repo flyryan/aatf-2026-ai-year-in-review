@@ -130,12 +130,12 @@ export class October{
       this.previous.frameAt(time,low)
       return
     }
-    if(t>1)this.joining=false
+    if(t>1.2)this.joining=false
     const {width:w,height:h}=this.canvas,c=this.c
     c.save()
     this.render(c,w,h,t,low)
     falloff(c,w,h)
-    headline(c,w,h,t,low,this.joining&&!low&&t<.86)
+    headline(c,w,h,t,low,this.joining&&!low)
     c.restore()
   }
 }

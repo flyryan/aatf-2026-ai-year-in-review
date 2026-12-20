@@ -133,7 +133,7 @@ export class September{
     const t=time-start
     if(t<at.navier||t>=at.audio)this.proof?.invalidate()
     if(t<0){this.joining=t>=-1;this.previous.frameAt(time,low);return}
-    if(t>1)this.joining=false
+    if(t>1.2)this.joining=false
     const {width:w,height:h}=this.canvas,c=this.c
     if(t>=at.navier&&t<at.audio){
       this.feature().frameAt(t-at.navier,low)
@@ -141,7 +141,7 @@ export class September{
       c.save()
       this.scene(w,h,t,low)
       falloff(c,w,h)
-      const joining=this.joining&&!low&&t<.86
+      const joining=this.joining&&!low
       headline(c,w,h,t,low,joining)
       c.restore()
     }
