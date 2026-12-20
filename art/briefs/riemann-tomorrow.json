@@ -1,0 +1,13 @@
+{
+  "prompt": "Pre-production color script for the transition into the future. EXACTLY FOUR ultra-cinematic animated film frames aligned in an even 2 by 2 grid, each 16:9 edge to edge, no gutters. The same world across four views. Draw the MOST OPTIMISTIC, genuinely inventive vision of a gorgeous civilization of the future. Solar style, the lightness and elegance of a violin, white stone, elegant fine gold filigree, sunlit bridges, great sail-like curves, turquoise glass, tiny verdant hanging gardens, brass trim, luminous propulsion, life everywhere. Sunrise on a high ocean of rosy-gold clouds above the ocean on a little blue planet at the edge of space. (1) A sweeping overview of a city on a coastline in morning light. In the center an extraordinarily tall slender tower reaching up along a gold beam carrying three golden megastructure halos connected around the top, shaped like huge curved nested musical tuning forks of white ceramic. Piercing the clouds. A thrilling sense of VAST scale. Sun low to the right. (2) Camera screams down through these towers just above a glittering gold track sweeping over the water towards that central tower like the bridge in reference one transformed, weaving past elegant flying ships with wide luminous manta ray wings. (3) Our skunk, reference four, wearing his red kerchief blowing back, full body in rear view, standing absolutely tiny on the prow of a magnificent winged white and gold airship admiring this skyline stretching beyond the horizon. (4) The ship in flight, full view from above and slightly behind, huge outstretched wings like a white paper plane glider evolved into a glorious art nouveau solar sailing ship, with red velvet accents, skimming across a sea of dreamlike cotton clouds. A second moon high in a blue sky and a curving golden ring structure stretching across the heavens. A genuine rush of euphoria, fresh summer light. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/august-causeway.png",
+    "masters/august-track.png",
+    "masters/september-reservoir.png",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1920
+}

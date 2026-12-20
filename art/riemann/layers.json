@@ -1,0 +1,18 @@
+{
+  "proofs": [
+    "eve",
+    "nova",
+    "tomorrow"
+  ],
+  "backgrounds": [
+    "quay",
+    "pane",
+    "snug",
+    "oak"
+  ],
+  "overlays": [
+    "arch",
+    "pints",
+    "dial"
+  ]
+}

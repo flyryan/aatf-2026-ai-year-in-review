@@ -1,0 +1,105 @@
+{
+  "totalUSD": 0.678651,
+  "masters": [
+    {
+      "name": "riemann-eve",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "3ec82069fbad1892ed8007805794725e4d03057fa48e7e846fc0e6d74fd9abe7",
+      "costUSD": 0.0700395
+    },
+    {
+      "name": "riemann-nova",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "ceffa916fd20f467aaf1fb2d6301b00cb45c9e091c320176bfa81609a06c3772",
+      "costUSD": 0.0823665
+    },
+    {
+      "name": "riemann-tomorrow",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "f82a88edaf4d0bc59375e48cb57a9c1bafdeb89ea9b4d8bf7946874fbddf397a",
+      "costUSD": 0.0710205
+    },
+    {
+      "name": "riemann-quay",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "570da6c28478b9b19caab0ae939070a81da3cb292f065dde7f0e34d05055dfa7",
+      "costUSD": 0.07539
+    },
+    {
+      "name": "riemann-pane",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "11e676ab6e28e1807dc77053f3fcf26370b9643a3bf3180b260aad780c69ff80",
+      "costUSD": 0.0644025
+    },
+    {
+      "name": "riemann-snug",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "b549a331282e9c8ef04c144bf59e41b3eb4404bbc89eda5fe852b5a54b476ff7",
+      "costUSD": 0.0645525
+    },
+    {
+      "name": "riemann-oak",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false,
+      "sha256": "46d2e051e91e5d18afad2add324464be48c44e9686ddcbb61badfc0ed80e3a9b",
+      "costUSD": 0.066351
+    },
+    {
+      "name": "riemann-arch",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "5a702e971131d7c27a0263263c23e84355e020b71868b8e2560a940391756e9c",
+      "costUSD": 0.066627
+    },
+    {
+      "name": "riemann-pints",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "3f14fca7839a8762fabc1f61ca976406751f6654398952608fcf2d7fc02744c5",
+      "costUSD": 0.0677475
+    },
+    {
+      "name": "riemann-dial",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "3c6e8be5b0693581c405041a3b8c52746567c338875a3a3f50150bb6183f2a22",
+      "costUSD": 0.050154
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Square texture map for a wooden table. One empty pub tavern tabletop straight from above, camera pointing vertically DOWN, no perspective. This is the tabletop in the first and second reference, but only the wooden table surface fills the whole frame. Exceptionally fine, rich layers of subtle brushwork, knots and woodgrain. Broad warm honey oak plank boards running VERTICALLY, seven boards, narrow inky ridges. Old and lovingly worn, two or three partial faint ring stains from a drink. NO objects. NO border, no angle, no edge, just the wood. Fairly evenly lit with warm tones. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-snug.png",
+    "masters/riemann-eve.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1720
+}

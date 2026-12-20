@@ -1,0 +1,11 @@
+{
+  "prompt": "A single vista from the first storyboard. Take the top right story frame in the 4-up guide and PAINT A NEW WIDE SINGLE IMAGE. We are across a very narrow river looking directly at that lovely pub, straight on, square to the camera, central symmetrical view. One timber framed old English tavern. A warm glowing amber projecting three-sided bay with BIG central leaded diamond window on the ground floor EXACTLY at the image center. Warm dark walnut frames in oak and plaster, hanging gold comet sign and amber brass sconces, canal-side with silhouettes of two bicycles, glistening cobbles, ancient stone walkway with waiting mooring posts directly above the water surface. Old picturesque medieval university buildings continuing end to end to both sides. Dramatic luminous midnight blue sky above distant spires behind. Night in November. The dark water surface, rippling amber reflections, occupies the bottom 31 percent. Cinematic, evocative and rainy but DO NOT paint falling rain, we will animate it. No foreground occluder. No people, animals, no character, plane or birds or vehicles. No vignette. The middle third of the image is the hero pub view including its whole roof in the shot. Only one scene, no panels. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-eve.png",
+    "masters/august-thames.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2380
+}
