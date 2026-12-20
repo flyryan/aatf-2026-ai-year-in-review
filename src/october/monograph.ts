@@ -32,8 +32,8 @@ function binding(){
   star(c,0,0,5.8)
   c.restore()
   for(const [dy,col] of [[.87,'#260d18'],[0,'#ffe3a1']] as const){
-    label(c,'ETH',70,131+dy,26,col,'900 Gotham','center')
-    label(c,'1999',70,154+dy,15.2,col,'600 Jet','center')
+    label(c,'ETH',70,131+dy,27.4,col,'900 Gotham','center')
+    label(c,'1999',70,154+dy,17.2,col,'600 Jet','center')
   }
   for(const x of [32,95])edge(c,[x,148],[x+13,148],.88,gold)
   paint(c,'M0 0H133V176H0Z',null,2.75,'#35111a')
@@ -49,8 +49,8 @@ function spine(){
     edge(c,[0,y],[34,y],1.47,'#edb356')
   }
   c.save();c.translate(17,85);c.rotate(-Math.PI/2)
-  label(c,'ETH',20,7,20,'#ffdc83','900 Gotham','center')
-  label(c,'1999',-26,5,12,'#ffdc83','600 Jet','center')
+  label(c,'ETH',20,7,21.2,'#ffdc83','900 Gotham','center')
+  label(c,'1999',-26,5,13.8,'#ffdc83','600 Jet','center')
   c.restore()
   return c.canvas
 }

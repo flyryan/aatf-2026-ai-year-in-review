@@ -37,7 +37,7 @@ export function layout(c:C,w:number,h:number,card:Card){
     const source=i===credit&&!!card.sourceLine
     const speaker=byline&&!!card.sourceLine
     const font=!i||source?'600 Jet':gold?'900 Gotham':'700 Gotham'
-    const k=!i?(narrow?.68:.607):source?.565:speaker?.738:byline?.537:gold?1.122:small?.76:1
+    const k=!i?(narrow?.68:.607):source?.565:speaker?.738:byline?(narrow?.745:.627):gold?1.122:small?.76:1
     em=Math.min(em,limit/(k*measure(c,text,font)))
     const color=source?'#eadfcf':!i&&card.quiet?'#f9debd':!i||gold||byline?amber:cream
     if(i)y+=(speaker?.445:p||byline?.296:i===1?.272:source?.232:.098)+k*.995
