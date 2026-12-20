@@ -731,6 +731,12 @@ test('the player releases the temporary paintings after a jump and never resizes
     plates.release(16)
     assert.equal(plates.art.snug,source.snug)
     assert.equal(room.width,1)
+    plates.retain(16,'snug')
+    const replay=plates.art.snug
+    assert.notEqual(room,replay)
+    assert.equal(replay.width,source.snug.width)
+    plates.retain(16,'snug')
+    assert.equal(replay,plates.art.snug)
     plates.retain(35,'gallery')
     plates.retain(53,'orbits')
     plates.release(42)
@@ -738,7 +744,8 @@ test('the player releases the temporary paintings after a jump and never resizes
     assert.notEqual(plates.art.orbits,source.orbits)
     plates.release(Infinity)
     assert.equal(plates.art.orbits,source.orbits)
-    assert.deepEqual(panes,[source.snug,source.gallery,source.orbits])
+    assert.equal(replay.width,1)
+    assert.deepEqual(panes,[source.snug,source.snug,source.gallery,source.orbits])
     assert.equal(source.orbits.width,2410)
     const original={width:1830,height:1830}
     const cache=windowGlass(original)

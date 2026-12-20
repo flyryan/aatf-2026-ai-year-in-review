@@ -98,7 +98,10 @@ export class Riemann{
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
     this.plates.release(t)
     if(t<16){
-      if(this.next){this.next=0;this.plates.retain(16,'snug','dial','pints')}
+      // Seeking past the blackout can release these images without
+      // ever running prepareNext. Reuse them on the way back in.
+      this.next=0
+      this.plates.retain(16,'snug','dial','pints')
       this.river.draw(c,v,t,this.art,()=>this.pub.draw(c,v,t,this.art))
       vignette(c,v,.55)
     }
