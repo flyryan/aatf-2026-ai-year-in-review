@@ -29,7 +29,12 @@ export function closeCamera(v:View,t:number){
   const x=mix(eyeW,aimX,pull),y=mix(eyeH,aimY,pull)
   const zoom=Math.exp(track(t,[[60,-.154],[61.89,-.04,.058],[63.59,.044,.092],
     [64.41,.149,.40],[65.65,1.18,.94],[66.96,2.029,.408],[67.52,2.282,.678],[68.82,3.876,1.84],[69.82,6.061,2]]))
-  return {x,y,eyeX,eyeY,k,roll,zoom,drift}
+  // Keep the balcony behind him until every corner falls on opaque fur.
+  // A fixed zoom cutoff leaves the distant columns visible on wide screens.
+  const magnification=k*zoom
+  const covers=eyeX-x/magnification>=222&&eyeX+(w-x)/magnification<=518&&
+    eyeY-y/magnification>=213&&eyeY+(h-y)/magnification<=463
+  return {x,y,eyeX,eyeY,k,roll,zoom,drift,covers}
 }
 
 function knots(c:C,a:Cel,t:number){
@@ -78,7 +83,7 @@ export function closeup(c:C,v:View,t:number,art:Art){
   const {drift,x,y,zoom,eyeX,eyeY}=g
   const size=Math.max(2.24*w,h*3.17)
   c.save()
-  if(zoom<3.56){
+  if(!g.covers){
     // The arcade is farther away than the balcony, the far stone
     // pillars crossing more slowly than the near edge of the terrace.
     const z=1-.39*(1-zoom)

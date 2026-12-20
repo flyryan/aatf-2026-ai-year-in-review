@@ -135,6 +135,30 @@ test('the camera tracks the near eye and the red swallow turns short of the face
   }
 })
 
+test('the balcony stays behind the close-up until the painting hides the whole frame',async()=>{
+  const {default:sharp}=await import('sharp')
+  const {data,info}=await sharp('public/riemann/joy.webp').extractChannel('alpha').raw().toBuffer({resolveWithObject:true})
+  for(const [w,h] of [[2560,1080],[1920,1080],[1100,940],[940,1100],[390,844]]){
+    const v=view(w,h)
+    let hidden=false
+    for(let t=65;t<68.4;t+=1/30){
+      const {covers,x,y,eyeX,eyeY,roll,k,zoom}=closeCamera(v,t)
+      if(hidden)assert.ok(covers)
+      if(!covers)continue
+      hidden=true
+      const u=Math.cos(roll),z=Math.sin(roll)
+      for(let a=0;a<=8;a++)for(let b=0;b<=8;b++){
+        const dx=eyeX-353+(v.w*a/8-x)/(k*zoom)
+        const dy=eyeY-555+(v.h*b/8-y)/(k*zoom)
+        const ix=Math.floor(info.width*(353+u*dx+z*dy)/801)
+        const iy=Math.floor(info.height*(555-z*dx+u*dy)/801)
+        assert.ok(data[iy*info.width+ix]>=250,'missing background at '+t)
+      }
+    }
+    assert.ok(hidden)
+  }
+})
+
 test('the light in the reflection becomes a closed glass shell before it shatters',()=>{
   for(const [w,h] of [[1366,768],[600,950],[884,884]]){
     const v=view(w,h)
