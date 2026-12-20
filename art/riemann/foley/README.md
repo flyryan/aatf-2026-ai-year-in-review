@@ -10,7 +10,7 @@ Only the mastered stereo track ships with the player.
 | Time | What to listen for |
 | --- | --- |
 | 0:00–0:16 | Open water and rain beyond the pub. Conversations come into focus as the camera passes through the window. Joseph Sardin’s electric switch from the July recordings cuts the room and orchestra at 15.46. A low hum follows the scan line into darkness. |
-| 0:16–0:28 | Two seconds of black in complete silence. A synthesized double chirp introduces Armstrong’s post. The room goes quiet again. A low swell follows the ink turning white and fades before the credit. |
+| 0:16–0:28 | Two seconds of black in complete silence. The Twitter chirp introduces Armstrong’s post. The room goes quiet again. A low swell follows the ink turning white and fades before the credit. |
 | 0:28–0:43 | A single D, then converging brass rails. The shutters meet. The light escapes and each year sounds in its own position on the dial. |
 | 0:43–0:53 | The brass recedes. Terence Tao speaks at 0:44 in the original [Numberphile recording](../numberphile.json). The interview keeps its pauses and its room tone. |
 | 0:53–1:02 | A glint on 24 years, then a soft mechanical catch on 36 days. The 36 lights answer around the dial. |
@@ -22,6 +22,10 @@ Only the mastered stereo track ships with the player.
 | 2:03–2:14 | Harp notes land on the same side as each of six towers just as they light up. Three more bridges send light to six more towers. All twelve answer together as the key changes. |
 | 2:14–2:29 | The three arches cast moving echoes over the river. Listen for the near glider on the right as the clouds clear. |
 | 2:29–2:34 | High glass notes rise through the lines on Skunky’s back. A harp answers at his elbow. The spark leaves his paw, reaches the bow, then races up the spire through three rings. The last chord spreads out with the halo. |
+
+## Twitter notification
+
+`tweet.flac` is the chirp from [Sound Wala’s Twitter Notifications](https://www.youtube.com/watch?v=b8HbliNN3Gw), 0.416–0.940 s. The source has two identical channels. One channel was saved at its original 48 kHz sample rate, with the leading and trailing silence trimmed. The mix places it in the centre at 0:18.028, with only a level adjustment.
 
 ## Interview source
 

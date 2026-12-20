@@ -52,17 +52,24 @@ def check_master():
     assert not x[span(cuts["black"], cuts["post"])].any()
     # AAC can carry a little of the shutdown into the first 1024-sample frame.
     assert not y[span(cuts["black"]+.03, cuts["post"])].any()
-    # The first whistle leads the picture by two frames. It should be
-    # distinct from its answer, with room to read in silence afterwards.
+    # The actual reference chirp, including the gap between syllables.
+    # Require the original waveform, speed and position in both masters.
+    ref = np.frombuffer(subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", str(art/"foley/tweet.flac"), "-f", "f32le", "-"
+    ]), "<f4")
     post = cuts["post"]
+    assert len(ref) == round(.524*sample_rate)
     for audio in (x, y):
+        part = audio[span(post+.028, post+.552)]
+        for channel in part.T:
+            assert np.corrcoef(channel, ref)[0, 1] > .995
         attack = np.flatnonzero(abs(audio[span(post, post+.1), 0]) > .001)
-        assert 0 < attack[0]/sample_rate < 2/60
-        gap = db(audio[span(post+.104, post+.142)])
-        for a, b in ((0, .10), (.15, .29)):
+        assert .01 < attack[0]/sample_rate < 2/60
+        gap = db(audio[span(post+.123, post+.172)])
+        for a, b in ((.045, .108), (.212, .310)):
             level = db(audio[span(post+a, post+b)])
             assert -32 < level < -21 and level > gap+14
-        assert db(audio[span(post+.47, post+2)]) < -93
+        assert db(audio[span(post+.56, post+2)]) < -93
     assert abs(y[span(duration-.01, duration)]).max() < .0001
     for second in range(duration):
         a, b = (w[span(second, second+1)] for w in (x, y))
