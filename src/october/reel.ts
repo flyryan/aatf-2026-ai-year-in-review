@@ -11,7 +11,7 @@ import {headline} from './captions.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis} from './people/index.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
-import {library,roof} from './library.ts'
+import {library} from './library.ts'
 import {strip,tao,axis,excerpt} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
 import {filing,till} from './filing.ts'
@@ -31,7 +31,7 @@ const borrowed:Record<string,string[]>={
   september:['city','ward','nightwatch']
 }
 export const artwork:Record<string,string[]>={
-  ...skyArt,...peopleArt,firefly:['bell'],library:['desk','reader','listener','stacks'],
+  ...skyArt,...peopleArt,firefly:['bell'],library:['desk','reader','listener','shelf','vault'],
   strip:['vault'],withdrawal:['desk'],tao:['vault','numberphile'],filing:['exchange'],
   pandoc:['vault'],eth:['shelf'],genie:['fox',...borrowed.january],coin:['farm'],
   carbon:['vault'],bookmarks:['shelf','desk','reader','listener']
@@ -55,7 +55,6 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
   switch(id){
     case 'firefly':through([w*(narrow?.404:.64),h*(narrow?.62:.51)],jar(w,h,t),.39);break
     case 'library':throughPage(c,layer,w,h,t);break
-    case 'strip':through(roof(w,h,t),axis(w,h,t),.52);break
     case 'withdrawal':through(axis(w,h,t),subject,0,.32);break
     case 'storm':through(ledger(w,h,stageTime(next-1,t)),subject,0,.341);break
     case 'printer':through(subject,subject,.082,.386);break

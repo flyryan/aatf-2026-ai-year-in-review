@@ -1,8 +1,8 @@
 import {type C,type Point,ease,oval,paint,spot,tint,pulse,windowed,TAU} from '../overture/paint.ts'
 import {alpha,at,edge,flecks,rand,rem,star,tone} from '../september/stage.ts'
-import {travel} from '../september/camera.ts'
-import {leaf} from './folders.ts'
-import {room,enter} from './studio.ts'
+import {aperture,crane} from './cupola.ts'
+import {manuscripts} from './manuscripts.ts'
+import {enter} from './studio.ts'
 import {Footage} from '../overture/footage.ts'
 import take from '../../art/october/numberphile.json' with {type:'json'}
 import {at as begins,start} from './timing.ts'
@@ -16,10 +16,7 @@ export function bound(t:number){
   return span*(.5-.125*ease(22.99,26.49,t))
 }
 const point=(side:number,u:number,b:number):Point=>[500+side*b,107+u*483]
-export function aperture(w:number,h:number,t:number){
-  const k=travel(t,[[20,1.74],[21.76,1.281],[23.5,1.069],[26.45,1],[30.5,.91],[38.9,.926],[41,1.22]])
-  return room(w,h,499,369,676,635,k,.702,.502,.635)
-}
+export {aperture}
 export const axis=(w:number,h:number,t:number)=>at(aperture(w,h,t),500,340)
 
 function curtain(c:C,side:number,t:number,b:number){
@@ -95,32 +92,10 @@ function sky(c:C,t:number){
   c.restore()
 }
 
-function remnants(c:C,t:number){
-  const p=ease(20.34,23.72,t)
-  const fade=windowed(t,20.04,21,22.42,23.95)
-  for(let i=0;i<256;i++){
-    const u=rem(rand(i*17)+.43*t),a=TAU*(u*1.26-.41*t)
-    const reach=(1-p)*(91+80*rand(i*7))
-    const x=500+reach*Math.sin(a)
-    const y=648-614*u+reach*Math.cos(a)*.36
-    alpha(c,fade*Math.sin(u*Math.PI),()=>{
-      if(i%9===0&&p<.86){
-        const w=39*(1-p)*Math.cos(7*u+i)
-        leaf(c,x,y,w,45*(1-p),1.04*Math.sin(a),w*.27,.5)
-      }else{
-        const r=.6+1.37*rand(i)
-        oval(c,x,y,r,r,'#fff4ab')
-        if(i%13===4)star(c,x,y,5.72*rand(i))
-      }
-    })
-  }
-}
-
 export const strip:Shot=(c,w,h,t,a)=>{
   const f=aperture(w,h,t)
   enter(c,f,a.vault)
   sky(c,t)
-  if(t<24)remnants(c,t)
   const shine=pulse(t,26.53,.54)
   const k=ease(25.23,28.32,t)
   alpha(c,1-ease(begins.tao-.72,begins.tao,t),()=>{
@@ -128,6 +103,7 @@ export const strip:Shot=(c,w,h,t,a)=>{
     flecks(c,t,480,302,617,599,69)
   })
   c.restore()
+  if(t<22.29)manuscripts(c,crane(w,h,t),t)
 }
 
 // Hold on the observatory. The same brass rim frames the interview and

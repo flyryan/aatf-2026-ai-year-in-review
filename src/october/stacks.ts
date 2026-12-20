@@ -1,0 +1,192 @@
+import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
+import {alpha,edge,rand,source,sky} from '../september/stage.ts'
+import {enter,polygon} from './studio.ts'
+import {type Art} from './art.ts'
+import {type Camera,type Mark,bays,eaves,level,radius,opening,crown,step,point} from './cupola.ts'
+import {strike} from './catalogue.ts'
+
+// One family of brass spandrels and three sets of books, sampled from the
+// same painted bindings we'll meet close-up in the second half of October.
+const brass=['#1b1217','#805029','#dba86b','#885131','#392230','#27171a']
+const dark='#170f18'
+function shelves(pic:HTMLImageElement,variant:number){
+  const c=sheet(216,388)
+  const im=source(pic),s=im.width/1000
+  c.fillStyle=tint(c,0,0,20,388,'#1e191c','#462733','#784426','#2c1520')
+  c.fillRect(0,0,216,388)
+  c.save()
+  const arch='M17 373V117A91 91 0 0 1 199 117V373Z'
+  c.clip(new Path2D(arch))
+  for(let row=0;row<5;row++){
+    const x=rand(3*variant+21*row)*488
+    const y=[0,153,379,601][(variant+row)%4]
+    c.drawImage(im,x*s,y*s,498*s,Math.min(221,750-y)*s,15,20+row*74,186,74)
+  }
+  c.fillStyle=tint(c,0,0,0,390,'#170d1de8','#0d141c33','#180a1328','#160a16ba')
+  c.fillRect(0,0,216,389)
+  c.fillStyle=tint(c,18,0,198,0,'#21111ddd','#29191f17','#13081700','#29191f17','#140718db')
+  c.fillRect(0,0,216,389)
+  c.restore()
+  paint(c,arch,null,9,dark)
+  paint(c,arch,null,4.2,tint(c,10,0,197,62,...brass))
+  paint(c,'M9 113A99 99 0 0 1 207 113',null,4,'#714831')
+  for(const side of [0,1]){
+    c.save()
+    if(side){c.translate(216,0);c.scale(-1,1)}
+    paint(c,'M0 110V21H60Q13 44 0 110Z','#4f3126',2,dark)
+    paint(c,'M0 83V30H34Q14 41 0 83Z','#211521',1.8,'#9b683a')
+    oval(c,7,37,5.2,5.2,'#985e33',0,2,dark)
+    c.fillStyle=tint(c,-14,0,13,0,...brass)
+    c.fillRect(0,116,11,258)
+    paint(c,'M0 108H18L15 118H9L10 129H0Z',tint(c,-15,0,14,0,...brass),2,dark)
+    paint(c,'M0 364H16L10 342H0Z',tint(c,-21,0,14,0,...brass),2,dark)
+    c.restore()
+  }
+  for(const [y,h] of [[0,17],[361,27]]){
+    c.fillStyle=tint(c,0,y,0,y+h,...brass)
+    c.fillRect(0,y,216,h)
+  }
+  paint(c,'M92 15H124L116 36H100Z',tint(c,97,0,123,0,...brass),2.1,dark)
+  return c.canvas
+}
+
+function rail(){
+  const c=sheet(216,138)
+  const metal=(x:number)=>tint(c,x-8,0,x+8,0,...brass)
+  for(let i=0;i<=6;i++){
+    c.save();c.translate(36*i,0)
+    paint(c,'M-6 101V93Q-1 90 -2 72Q-11 64 -6 44Q-3 36 -6 16H6Q3 36 6 44Q11 64 2 72Q1 90 6 93V101Z',metal(0),2,dark)
+    c.restore()
+  }
+  for(const [y,h] of [[3,14],[96,32],[127,11]]){
+    c.fillStyle=tint(c,0,y,0,y+h,...brass)
+    c.fillRect(0,y,216,h)
+  }
+  return c.canvas
+}
+const texture=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement}>()
+function bind(pic:HTMLImageElement){
+  let entry=texture.get(pic)
+  if(!entry){
+    entry={volumes:[0,1,2].map(i=>shelves(pic,i)),rail:rail()}
+    texture.set(pic,entry)
+  }
+  return entry
+}
+
+function outside(cam:Camera,a:Mark,b:Mark,d:Mark,e:Mark){
+  const {w,h}=cam
+  return a.depth<=0&&b.depth<=0&&d.depth<=0&&e.depth<=0||
+    a.x<0&&b.x<0&&d.x<0&&e.x<0||a.y<0&&b.y<0&&d.y<0&&e.y<0||
+    a.x>w&&b.x>w&&d.x>w&&e.x>w||a.y>h&&b.y>h&&d.y>h&&e.y>h
+}
+
+// Texture one panel. Its left and right sides are projected separately,
+// including the inner gallery, so the rail moves past the books in depth.
+function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark){
+  function half(p:Mark,q:Mark,r:Mark,flipped=false){
+    const ux=q.x-p.x,uy=q.y-p.y,vx=r.x-p.x,vy=r.y-p.y
+    const area=ux*vy-vx*uy
+    if(area<.8)return
+    c.save()
+    c.transform(ux,uy,vx,vy,p.x,p.y)
+    const dz=.57*Math.hypot(ux-vx,uy-vy)/area,px=.38/Math.hypot(ux,uy),py=.38/Math.hypot(vx,vy)
+    c.beginPath();c.moveTo(-px,-py);c.lineTo(1+dz,-py);c.lineTo(-px,1+dz);c.closePath();c.clip()
+    if(flipped)c.transform(-1,0,0,-1,1,1)
+    c.drawImage(im,-px,-py,1+2*px,1+2*py)
+    c.restore()
+  }
+  half(a,b,e)
+  half(d,e,b,true)
+}
+
+function walls(c:C,cam:Camera,art:Art,t:number){
+  const {volumes,rail}=bind(art.shelf)
+  const shell=(i:number,r:number,y:number)=>cam.ring((i-.5)*step,r,y)
+  for(let i=0;i<bays;i++){
+    const a=(i<=bays/2?i:i-bays)*step
+    for(let j=0;j<6;j++){
+      const y=eaves-level*j
+      const A=shell(i,radius,y),B=shell(i+1,radius,y)
+      const D=shell(i+1,radius,y-level),E=shell(i,radius,y-level)
+      if(outside(cam,A,B,D,E))continue
+      panel(c,volumes[(i*5+j)%3],A,B,D,E)
+      const lit=t-strike(a,y-level*.5)
+      const flash=.74*pulse(lit,.15,.23)+.187*ease(0,.46,lit)
+      if(flash>.005&&j<5){
+        const p=cam.ring(a,radius-.11,y-1.7),s=cam.f/p.depth
+        if(p.depth>.6)alpha(c,flash,()=>{
+          c.globalCompositeOperation='screen'
+          spot(c,p.x,p.y,s*1.8,s*2.14,'#ffdf87','#f7aa43ca','#fe6e0600')
+        })
+      }
+    }
+  }
+
+  const inner=radius-1.17
+  for(let i=0;i<bays;i++){
+    for(let j=0;j<6;j++){
+      const y=eaves-level*j-.05
+      const A=shell(i,inner,y+1.03),B=shell(i+1,inner,y+1.03)
+      const D=shell(i+1,inner,y-.38),E=shell(i,inner,y-.38)
+      if(outside(cam,A,B,D,E))continue
+      const floor=y>cam.altitude?y-.27:y
+      polygon(c,[shell(i,radius,floor),shell(i+1,radius,floor),shell(i+1,inner,floor),shell(i,inner,floor)].map(point),floor<cam.altitude?'#775137':'#29191d',1.3,dark)
+      panel(c,rail,A,B,D,E)
+    }
+  }
+}
+function roof(c:C,cam:Camera,t:number){
+  const ray=(i:number,v:number)=>{
+    const r=opening+(radius-opening)*Math.sin(v*Math.PI*.5)
+    return cam.ring((i-.5)*step,r,eaves+(crown-eaves)*Math.cos(v*Math.PI*.5))
+  }
+  const metal=tint(c,0,0,cam.w,cam.h,'#352331','#cca265','#966138','#4f2a21')
+  for(let i=0;i<bays;i++){
+    for(let j=0;j<4;j++){
+      const a=ray(i,j/4),b=ray(i+1,j/4),d=ray(i+1,(j+1)/4),e=ray(i,(j+1)/4)
+      if(outside(cam,a,b,d,e))continue
+      polygon(c,[a,b,d,e].map(point),tint(c,a.x,a.y,e.x,e.y,'#0e2434dd','#224554ce','#122935d9'),1.3,dark)
+      const k=cam.f/Math.max(1,a.depth)
+      edge(c,point(a),point(e),k*.143,dark)
+      edge(c,point(a),point(e),k*.097,metal)
+      edge(c,point(a),point(b),k*.056,metal)
+      if(j===0||j===3){
+        const v=point(j===0?a:e),lamp=pulse(t,19.89+.032*Math.sin(i),.34)
+        if(k>0&&k<cam.k*.5){
+          oval(c,...v,.049*k,.049*k,'#ffe7a6',0,.052*k,metal)
+          alpha(c,.16+.82*lamp,()=>spot(c,...v,.96*k,.96*k,'#eee7ae','#f8963f63','#ff8f1100'))
+        }
+      }
+    }
+  }
+}
+// In a tilted view the centre of the ellipse is not the projection of
+// the centre of the glass. Project its extrema so there's never a gap
+// between the brass lip and the stars, even at the start of the tilt.
+function skylight(c:C,cam:Camera,a:Art){
+  const {axis,bank,ring,f}=cam
+  const back=ring(-axis,opening,crown),front=ring(Math.PI-axis,opening,crown)
+  const sx=f*opening/Math.sqrt(back.depth*front.depth)/345.7
+  const sy=Math.hypot(front.x-back.x,front.y-back.y)/(2*335.2)
+  c.save()
+  c.translate((front.x+back.x)/2,(front.y+back.y)/2);c.rotate(bank)
+  c.scale(sx,sy);c.translate(-500,-371)
+  enter(c,{w:1000,h:750,width:1000,left:0,top:0},a.vault)
+  c.restore()
+  c.restore()
+}
+
+export function stacks(c:C,cam:Camera,t:number,a:Art){
+  const {w,h}=cam
+  c.fillStyle=sky;c.fillRect(0,0,w,h)
+  skylight(c,cam,a)
+  alpha(c,1-ease(20.16,20.93,t),()=>{
+    walls(c,cam,a,t)
+    roof(c,cam,t)
+  })
+  const shade=.131+.35*ease(16.24,17.79,t)
+  alpha(c,shade*(1-ease(19.41,20.74,t)),()=>{
+    c.fillStyle='#081528';c.fillRect(0,0,w,h)
+  })
+}

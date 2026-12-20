@@ -1,10 +1,13 @@
-import {type C, type Point,ease,mix,paint,tint,spot,oval,type as label,pulse} from '../overture/paint.ts'
+import {type C, type Point,ease,paint,tint,spot,type as label,pulse} from '../overture/paint.ts'
 import {edge,alpha,rand,star} from '../september/stage.ts'
 import {polygon} from './studio.ts'
+import {papers} from './catalogue.ts'
+
+const departing=papers.filter(p=>p.hero)
 
 // Project a hinged, two-leaf folio onto the same plane as the lamp base.
 // Sheets and lettering travel with the spine until the cover opens.
-function folio(c:C,t:number,i:number,x:number,y:number,cover:number){
+function folio(c:C,t:number,i:number,x:number,y:number,cover:number,release=false){
   const dt=t-(12.4+.6*i)
   const arrival=ease(-.69,.01,dt)
   if(arrival<=0)return
@@ -25,11 +28,12 @@ function folio(c:C,t:number,i:number,x:number,y:number,cover:number){
   const folder=(p:(x:number,y:number)=>Point)=>[p(0,0),p(14,0),p(18,-9),p(63,-9),p(70,0),p(130,0),p(130,164),p(0,164)]
   polygon(c,folder(flat),'#103b39',2.1,'#2a201b')
   polygon(c,[flat(0,165),flat(130,165),local(130,165,3),local(0,165,3)],'#d49748',1.7)
-  for(let j=0;j<(i?3:1);j++){
+  const remaining=release?departing.filter(p=>t<p.release+.052).length:i?3:1
+  for(let j=0;j<remaining;j++){
     const lift=3.45+j*1.64
     polygon(c,[[4,3],[127,3],[127,161],[4,161]].map(([x,y])=>local(x,y,lift)),'#fff0bd',1,'#966d46')
   }
-  if(cover>.02){
+  if(cover>.02&&remaining){
     c.save()
     c.translate(left,.145*left-7)
     c.transform(1,.145,-.39,.365,0,0)
@@ -56,11 +60,11 @@ function folio(c:C,t:number,i:number,x:number,y:number,cover:number){
   c.restore()
 }
 
-export function folders(c:C,t:number){
+export function folders(c:C,t:number,release=false){
   const open=ease(13.83,14.75,t)
   folio(c,t,0,801,608,0)
   folio(c,t,1,710,599,0)
-  folio(c,t,2,619,591,open)
+  folio(c,t,2,619,591,open,release)
   alpha(c,open,()=>{
     c.globalCompositeOperation='screen'
     const strength=.27+.73*ease(14.36,15.42,t)
@@ -96,18 +100,4 @@ export function leaf(c:C,x:number,y:number,w:number,h:number,tilt:number,curve:n
     }
   }
   c.restore()
-}
-
-export function lift(c:C,t:number){
-  for(let i=2;i>=0;i--){
-    const age=t-14.53-i*.246
-    if(age<0)continue
-    const p=ease(0,1.63,age),u=ease(0,.63,age)
-    const x=590-165*Math.sin(p*3.06)+54*i*p
-    const y=608-670*(.84*p**1.3+.16*p)
-    const width=mix(114,80,p)*Math.cos(p*2.74+i*.305*p)
-    const height=mix(57,130,u)
-    const bend=-21*Math.sin(p*6.3)
-    alpha(c,ease(0,.09,age),()=>leaf(c,x,y,width,height,.14-.63*u+1.66*p,bend,.72))
-  }
 }
