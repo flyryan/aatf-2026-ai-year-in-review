@@ -64,7 +64,7 @@ function post(c:C,w:number,h:number){
 // into the light, with no cut or substitute type between the two.
 export function letter(c:C,v:View,t:number){
   const {w,h,portrait}=v
-  const frame=ease(20.66,22.84,t),next=ease(26.92,29.32,t)
+  const frame=ease(20.66,22.84,t),next=ease(26.92,29.32,t)*(1-ease(29.85,30.72,t))
   const start=Math.min(696,w*.846,h*.808)
   const width=mix(start*.844,Math.min(w*(portrait?.852:.738),h*(portrait?.79:1.32)),frame)
   const a=ease(18,18.84,t)

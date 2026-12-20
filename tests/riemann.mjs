@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {view} from '../src/riemann/light.ts'
+import {bound,lights,glass} from '../src/october/shutters.ts'
+import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {words,handle} from '../src/riemann/letter.ts'
 import {cuts,cues,length,stillTime} from '../src/riemann/story.ts'
@@ -36,4 +38,19 @@ test('the last pub light is followed by darkness, Armstrong’s post, then Alpö
   assert.ok(html.includes('max="'+length+'"'))
   assert.ok(html.includes('https://x.com/scottnarmstrong/status/2123773647919661288'))
   assert.ok(html.includes('https://alpo.ge/remark.pdf'))
+})
+
+test('the October limits close on the axis before the crossing',()=>{
+  assert.equal(stop(cuts.iris),bound(29))
+  assert.equal(stop(cuts.iris),160.5)
+  assert.equal(stop(cuts.crossing),0)
+  assert.ok(lights.every(({x})=>x===glass.x))
+  for(let i=0;i<400;i++)assert.ok(stop(30+i/100)>=stop(30+(i+1)/100))
+  for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
+    const v=view(w,h)
+    const {y,r,feet,actor}=focus(v,32.53)
+    assert.ok(y-r>0&&r<v.w*.43)
+    assert.ok(feet<v.h)
+    assert.ok(y+r*1.32<feet-actor*v.h*.000364*477)
+  }
 })

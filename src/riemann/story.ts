@@ -12,7 +12,7 @@ export const cues:[number,string][]=[
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.']
 ]
-const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85]]
+const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72]]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
 function shadow(c:C,{w,h,portrait}:View,a:number){
