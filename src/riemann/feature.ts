@@ -90,7 +90,9 @@ export class Riemann{
   frameAt(seconds:number,reduced=false){
     const c=this.c,v=view(this.frame.width,this.frame.height)
     const poster=seconds<0
-    const t=poster?2.35:reduced?stillTime(seconds):seconds
+    // Start at the same end of the bridge as the first frame. A closer
+    // crop of the pub makes the camera jump backwards on Play.
+    const t=poster?0:reduced?stillTime(seconds):seconds
     if((reduced||poster)&&this.still===t)return
     this.still=reduced||poster?t:undefined
     c.save()
@@ -102,7 +104,10 @@ export class Riemann{
       // ever running prepareNext. Reuse them on the way back in.
       this.next=0
       this.plates.retain(16,'snug','dial','pints')
-      this.river.draw(c,v,t,this.art,()=>this.pub.draw(c,v,t,this.art))
+      // On reduced motion the opening caption is already legible on
+      // Play. Keep the same camera position under it in both modes.
+      const riverTime=reduced&&t===stillTime(0)?0:t
+      this.river.draw(c,v,riverTime,this.art,()=>this.pub.draw(c,v,t,this.art))
       vignette(c,v,.55)
     }
     if(t>=29.6&&t<34.84)observatory(c,v,t,this.art)

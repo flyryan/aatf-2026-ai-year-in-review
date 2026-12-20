@@ -29,6 +29,27 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   const duration=await page.evaluate(()=>music.duration)
   assert.ok(Math.abs(duration-edit.duration)<.05)
+  // The camera must not jump backwards from the poster to the opening.
+  // Compare only the far bank and water clear of the caption gradient.
+  await page.evaluate(async()=>{
+    const screen=document.querySelector('#screen')
+    const {width,height}=screen
+    const c=screen.getContext('2d',{alpha:false})
+    for(const [w,h] of [[640,360],[384,816]]){
+      const x=w>h?Math.round(.7*w):0,y=w>h?0:Math.round(.66*h)
+      const bank=()=>c.getImageData(x,y,w-x,h-y).data
+      for(const reduced of [false,true]){
+        await window.capture(-1,w,h,reduced)
+        const a=bank()
+        await window.capture(0,w,h,reduced)
+        const b=bank()
+        let error=0
+        for(let i=0;i<a.length;i++)error+=Math.abs(a[i]-b[i])
+        if(error/a.length>.25)throw Error('Camera jump on Play at '+w+'×'+h+', reduced motion '+reduced)
+      }
+    }
+    await window.capture(-1,width,height)
+  })
   for(const [width,height] of [[320,568],[390,844],[840,390],[768,1024],[1024,825],[1280,720]]){
     await page.setViewportSize({width,height})
     const overlaps=await page.evaluate(()=>{
