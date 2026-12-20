@@ -5,6 +5,7 @@ import {flight} from './firefly.ts'
 import {lever} from './throttle.ts'
 import {type Shot} from './art.ts'
 import {alpha,arc,at,edge,flecks,ink,portrait,rem,scope,set,star,zoom} from './stage.ts'
+import {panes,towerScale} from './panes.ts'
 import {travel} from './camera.ts'
 
 const u=5/3
@@ -72,16 +73,6 @@ export const slow:Shot=(c,w,h,t,a)=>{
   c.restore()
 }
 
-// These are the reveals inside the actual architraves, in the column
-// detail at 440 px. Keep the leading edges behind the stone mullions.
-const rows=[
-  [545,630, [128,164,200,238,276,313], [21,27,32,32,29,23]],
-  [432,499, [293,264,230,196,164,130], [22,25,29,29,24,20]],
-  [336,390, [161,192,224,255,284], [22,26,27,25,20]],
-  [255,300, [278,247,219,189], [18,22,24,22]],
-  [185,221, [159,185,214], [17,21,21]],
-  [130,157, [219,185], [13,13]]
-] as const
 function gallery(w:number,h:number,t:number){
   const f=scope(w,h,697,299,902,442,.686,.527,.61)
   const y=travel(t,[[109.17,289],[110.63,268],[111.76,251],[114.91,160],[117.48,117]])
@@ -89,42 +80,37 @@ function gallery(w:number,h:number,t:number){
   return zoom(f,417*u,294,k,0,(179-y)*u*w/f.width*k)
 }
 export const dome=(w:number,h:number,t:number)=>at(gallery(w,h,t),417*u,52*u)
-const stride=180/440
-const centerOf=(x:number,y:number)=>[335+x*stride,29+y*stride] as const
 export const firstPane=(w:number,h:number,t:number)=>{
-  const [x,y]=centerOf(128,591)
-  return at(gallery(w,h,t),x*u,y*u)
+  const {mid,light}=panes[0]
+  return at(gallery(w,h,t),(1150+mid)*towerScale,(100+light)*towerScale)
 }
 export const rising:Shot=(c,w,h,t,a)=>{
   const f=gallery(w,h,t)
-  set(c,f,a.tower);c.scale(u,u)
-  c.save();c.translate(335,29);c.scale(stride,stride)
-  let j=0
-  for(const [top,bottom,X,W] of rows){
-    for(let k=0;k<X.length;k++,j++){
-      const on=j===0?110.53:111.78+.104*j
-      if(t<on-.04)continue
-      const x=X[k],y=top+.00099*(x-220)**2
-      const hh=bottom-y+.00057*(x-230)**2,r=W[k]/2
-      const strength=ease(on-.04,on+.193,t)
-      c.save();c.translate(x,y)
-      const path=new Path2D()
-      path.moveTo(-r,hh);path.lineTo(-r,r+.45)
-      path.bezierCurveTo(-r,-2.8,r,-3.8,r,r+.39)
-      path.lineTo(r,hh);path.closePath()
-      const level=strength*(.955+.037*Math.sin(t*4+j))
-      c.globalAlpha*=level
-      paint(c,path,tint(c,0,0,0,hh,'#e68938','#ffeab2','#ffc364','#e47d35'),.4,'#ffe2a3')
-      edge(c,[0,1],[0,hh],1.45,'#855432aa')
-      edge(c,[-r,.43*hh],[r,.43*hh],1.4,'#b57336a3')
-      c.globalCompositeOperation='lighter'
-      spot(c,0,hh*.51,r*3.75,hh,'#f5a33452','#f2902422','#fd780000')
-      const flare=Math.exp(-6*(t-on))
-      if(flare>.016)star(c,0,hh*.43,flare*26,.14)
-      c.restore()
-    }
+  set(c,f,a.tower)
+  c.save();c.scale(towerScale,towerScale);c.translate(1150,100)
+  for(const [j,{on,glass,top,y,width,sill,mid,light}] of panes.entries()){
+    if(t<on-.04)break
+    const strength=ease(on-.04,on+.24,t)
+    const path=new Path2D(glass)
+    const height=sill-y
+    c.save()
+    c.globalAlpha*=strength*(.94+.031*Math.sin(t*4+j))
+    c.globalCompositeOperation='screen'
+    // A little bounced light on brass, with the bright part of the
+    // reflection confined to the recess, behind the balcony.
+    spot(c,mid,light,width*1.43,height*.81,'#fbac4d50','#fda23a22','#fa872400')
+    c.clip(path)
+    paint(c,path,tint(c,top,y,mid,sill,'#78340f','#e98a30','#ffc361','#ec9133','#813410'))
+    spot(c,mid,light,width*.74,height*.6,'#fff5aaf8','#ffbb6568','#ffb32100')
+    // Keep the shadow cast by the recess along the jambs and crown.
+    c.globalCompositeOperation='source-over'
+    paint(c,path,null,Math.min(width*.19,5),'#71340d5a')
+    c.globalCompositeOperation='screen'
+    const flare=Math.exp(-5*Math.max(t-on,0))
+    if(flare>.016)star(c,mid,light,flare*width*.52,.11)
+    c.restore()
   }
-  c.restore()
+  c.restore();c.scale(u,u)
   alpha(c,ease(114.34,115.24,t),()=>{
     c.globalCompositeOperation='lighter'
     spot(c,412,46,77,93,'#fbc666a1','#ee903328','#f5841400')
