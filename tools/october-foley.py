@@ -17,6 +17,9 @@ take, sample, seat, pass_by = sep.take, sep.sample, sep.seat, sep.pass_by
 bloom, luster = sep.bloom, sep.luster
 library = sep.library.parents[1]/"october"/"foley"
 sheet = json.loads((library.parent/"cues.json").read_text())
+interview = json.loads((library.parent/"numberphile.json").read_text())
+voice_at = next(r["start"] for r in sheet["shots"] if r["id"] == "tao") + interview["lead"]
+voice_span = interview["frames"]/interview["fps"]
 
 
 def small_switch(f, at, db, pan, rate=1):
@@ -302,7 +305,7 @@ def cornhole(f):
 
 
 def scam(f):
-    # Keep notifications restrained. The third falls away before Tao.
+    # Let the last notification fall away before the clinic.
     for i, at in enumerate((97.85, 99.10, 100.55)):
         side = -.24 if i == 0 else .19
         for j, n in enumerate(((71, 76), (71, 78), (74, 69))[i]):
@@ -317,10 +320,11 @@ def scam(f):
 
 
 def tao(f):
-    # A soft page breath and a desk in a quiet room. No simulated quote.
-    current(f, 103.72, 10.86, -38.9, (-.18, .13), 141, 1120, .25, .47)
-    f.add(104.16, sample("sheet", .69, band=(158, 3130)), -34.9, (.28, -.22), .13, .38)
-    f.add(111.04, take("fibre", .92, 181, 2390, end=1.78), -36, (.19, -.16), .34, .39)
+    # Preserve the interview's own room and pauses. The picture is silent
+    # so play, mute and seek always have a single source of sound.
+    voice = sample(str(library/"numberphile"))
+    assert len(voice) == round(sr*voice_span)
+    f.add(voice_at, voice, -13.8, 0, .004, .05, 0)
 
 
 def patient(f):
@@ -548,12 +552,12 @@ def perform():
     events = {
         "satellite": (0, satellite), "firefly": (5, firefly),
         "library": (12, library_shot), "strip": (21, strip),
-        "withdrawal": (30, withdrawal), "storm": (35, storm),
+        "tao": (30, tao), "withdrawal": (30, withdrawal), "storm": (35, storm),
         "ultraviolet": (42, ultraviolet), "books": (49, books),
         "physics": (56, physics), "tip": (63, tip),
         "printer": (70, printer), "letter": (77, letter),
         "scion": (83, scion), "cornhole": (90, cornhole),
-        "scam": (97, scam), "tao": (104, tao),
+        "scam": (97, scam),
         "patient": (114, patient), "hiring": (122, hiring),
         "php": (129, php), "diagnosis": (138, diagnosis),
         "filing": (146, filing), "pandoc": (154, pandoc),
@@ -562,11 +566,14 @@ def perform():
         "bookmarks": (195, bookmarks), "aurora": (205, aurora),
     }
     assert {name: mark for name, (mark, _) in events.items()} == {
-        row["id"]: row["start"] for row in sheet["shots"]
+        row["id"]: row.get("stage", row["start"]) for row in sheet["shots"]
     }
     bus = np.zeros(((2+sheet["duration"])*sr, 2), dtype=np.float32)
-    for mark, play in events.values():
-        play(sep.july["Track"](bus, 20261000+mark))
+    for row in sheet["shots"]:
+        mark, play = events[row["id"]]
+        delay = row["start"] - mark
+        assert delay >= 0
+        play(sep.july["Track"](bus[delay*sr:], 20261000+mark))
     bus[-sr:] *= ease((sec(1)[::-1]-.045)/.91)[:, None]
     assert np.isfinite(bus).all()
     return bus

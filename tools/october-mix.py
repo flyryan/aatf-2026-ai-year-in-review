@@ -34,6 +34,12 @@ def record(cache_music):
     effects = fx.perform()
     assert music.shape == effects.shape == ((duration+2)*sr, 2)
     fx.under_fox(music, -2.28)
+    # Lower the orchestra on the approach, well before the first consonant.
+    a = round(sr*(2+fx.voice_at-1))
+    bed = music[a:a+round(sr*(fx.voice_span+2))]
+    t = np.arange(len(bed))/sr - 1
+    depth = fx.ease((t+.78)/.68)*fx.ease((fx.voice_span+.72-t)/.84)
+    bed *= 10**(-7*depth[:, None]/20)
     audio = band.july.master(music, effects)
     assert np.isfinite(audio).all() and np.max(abs(audio)) < .83
     assert np.max(abs(audio[-sr//50:])) < 1.e-6

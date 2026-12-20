@@ -2,7 +2,7 @@
 
 [October’s lead sheet](music.abc) starts on the D that closes September. The harp and cellos play D, E, F♯, A, D in the pickup. The violins take the first four notes up an octave during the launch. When the satellite answers at 3:25, the cellos stretch those five notes over the last five bars.
 
-The first three bars keep September’s 144 beats per minute. The last 130 run at 150. The first strong arrival falls on the cut from the library to the stars at 0:21. The upper melody drops out for the false tip. The printer brings it back one desk at a time. Piano and soft strings leave room for Tao’s paraphrase at 1:44. A synthesized glass tone plays between the bows, moving up an octave when the lights come on at 2:34. The brass falls away for the quotation before the return to orbit.
+The first three bars keep September’s 144 beats per minute. The last 130 run at 150. The first strong arrival falls on the cut from the library to the stars at 0:21. At 0:30 the piano and soft strings make room for Terence Tao’s interview. The upper melody drops out for the false tip. The printer brings it back one desk at a time. A synthesized glass tone plays between the bows, moving up an octave when the lights come on at 2:34. The brass falls away for the quotation before the return to orbit.
 
 The [orchestration](../../tools/october-orchestra.py) uses [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) recordings from the [July instrument library](../july/music.md#rebuild-the-recording). The low percussion comes from sampled orchestral bass drums and timpani. Cymbal swells mark the larger arrivals.
 
@@ -20,7 +20,7 @@ The two seconds of `working/october/mix/bridge.wav` overlap September. `October-
 
 ## Mix the chapter and authoring cut
 
-The [effects notes](foley/README.md) credit the recordings and describe the two spoken lines. The mix reads the checked-in FLACs directly. After the instrument library is available, run the following from the project root with the 14:33 lossless September master at `working/september/review.wav`.
+The [effects notes](foley/README.md) credit the recordings and describe the Numberphile excerpt and both illustrated voices. The mix reads the checked-in FLACs directly. After the instrument library is available, run the following from the project root with the 14:33 lossless September master at `working/september/review.wav`.
 
 ```sh
 uv run tools/october-mix.py --master
@@ -31,4 +31,4 @@ uv run tests/october-sound.py
 
 To audition October alone, omit `--master`. Use `--cache-music` to reuse a previous orchestral render while adjusting effects. The isolated effects and chapter mix are `October-Foley.wav` and `October-Preview.wav` in `working/october/mix/`.
 
-The full render preserves the first 14:31 of September’s master sample for sample. It writes a 24-bit stereo WAV to `working/october/review.wav` and a fast-start 48 kHz AAC-LC file to `public/october/review.m4a`. The AAC measures −17.9 LUFS and −1.9 dBTP across 18:06. October alone measures −17.9 LUFS and −3.1 dBTP. The 176 kbps encoding leaves room for the opening within [the host’s 25 MiB asset limit](https://developers.cloudflare.com/workers/platform/limits/#static-assets). With the 32-second opening, the soundtrack runs 18:38.
+The full render preserves the first 14:31 of September’s master sample for sample. It writes a 24-bit stereo WAV to `working/october/review.wav` and a fast-start 48 kHz AAC-LC file to `public/october/review.m4a`. The AAC measures −17.9 LUFS and −1.9 dBTP across 18:06. October alone measures −17.9 LUFS and −3.0 dBTP. The 176 kbps encoding leaves room for the opening within [the host’s 25 MiB asset limit](https://developers.cloudflare.com/workers/platform/limits/#static-assets). With the 32-second opening, the soundtrack runs 18:38.

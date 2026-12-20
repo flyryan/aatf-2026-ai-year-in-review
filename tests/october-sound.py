@@ -66,6 +66,12 @@ def check_cut(path, codec, reference):
             got, expected = october[section], reference[section]
             assert power(got-expected) < .05*power(expected), i
     mono = october.mean(axis=1)
+    # The first word and the closing question must stay on the same frames
+    # as the original source, including after AAC encoder delay removal.
+    a = round(30.48*sr)
+    for offset in (0, round(7.72*sr)):
+        span = slice(a+offset, a+offset+sr)
+        assert np.corrcoef(mono[span], effects[span])[0, 1] > .8
     shots = json.loads((root/"art/october/cues.json").read_text())["shots"]
     cuts = [row["start"]*sr for row in shots] + [213*sr]
     for a, b in zip(cuts, cuts[1:]):
@@ -77,11 +83,11 @@ assert prefix(master) == prefix(root/"working/september/review.wav")
 assert player.stat().st_size+(root/"public/previously/intro.m4a").stat().st_size < 25*1024**2
 encoded = player.read_bytes()
 assert 0 < encoded.find(b"moov") < encoded.find(b"mdat")
-check_cut(master, "pcm_s24le", preview)
-check_cut(player, "aac", preview)
 music = decode(work/"mix/October-Music.wav").mean(axis=1)
 effects = decode(work/"mix/October-Foley.wav").mean(axis=1)
-for at in (70.15, 177.1):
+check_cut(master, "pcm_s24le", preview)
+check_cut(player, "aac", preview)
+for at in (80.15, 177.1):
     a = round(at*sr)
     assert power(effects[a:a+sr]) > 1.5*power(music[a:a+sr])
 print("Verified the 14:31 unchanged prefix, two-second pickup, 3:33 chapter and 18:06 authoring master.")

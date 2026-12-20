@@ -5,20 +5,27 @@
 | Local time | Action |
 | --- | --- |
 | 0:00–0:12 | Ignition, acceleration through the clouds, the panel motor, glass closing around the firefly and a page diving past the camera |
-| 0:12–0:35 | Three folders falling on wood, 722 overlapping page fragments, two curtains of sound converging on the line and three falling notes as papers withdraw |
-| 0:35–1:03 | Wind and waves under two forecasts, a star field, tumbling spines, three book prices, 49 two-stroke pencil marks and a final tap |
-| 1:03–1:44 | The form lands in spam. The screen reader speaks. The printer reverses direction at each pass. A pen, a review click, many merges, two throws, a board strike, the drop and three phone alerts follow. |
-| 1:44–2:26 | A quiet room under the paraphrase, paper, a clock sweep, two groups of recruits, four backward dial stops and two results inside a case file |
+| 0:12–0:30 | Three folders fall on wood. The sound of 722 page fragments gives way to two curtains converging on the line. |
+| 0:30–0:40 | In the observatory window, Terence Tao speaks. Give the question at the end room to land. |
+| 0:40–0:45 | Three falling notes follow the three withdrawn papers. |
+| 0:45–1:13 | Wind and waves under two forecasts, a star field, tumbling spines, three book prices, 49 two-stroke pencil marks and a final tap |
+| 1:13–1:54 | The form lands in spam. The screen reader speaks. The printer reverses direction at each pass. A pen, a review click, many merges, two throws, a board strike, the drop and three phone alerts follow. |
+| 1:54–2:26 | A patient turns a page, then a clock sweeps around. Two groups of recruits follow, with four backward dial stops and two results inside a case file. |
 | 2:26–2:53 | The filing unrolls, two brass columns rise, 1,024 lights yield to a chime and 32 replies, and pages zip towards the shelves |
 | 2:53–3:15 | Windmill sails, snow, five footsteps, the fox’s reaction, a real coin ringing faster as it falls flat, columns aligning and two stars |
 | 3:15–3:33 | Fifty fragments of rubbing fibre rise on one bass note, leaving room for the quotation. A book opens, the fabric goes by again and the receiver answers three times. |
 
-The recordings come from the [July](../../july/foley/README.md) and [September](../../september/foley/README.md) CC0 libraries. Those lists credit each recordist and link to the source. The coin is DavidGreck’s recording. The paper and fibre come from moose13088 and SecureSubset. Both voice excerpts here are original 48 kHz mono FLACs produced locally for the illustrated scenes.
+The effects samples come from the [July](../../july/foley/README.md) and [September](../../september/foley/README.md) CC0 libraries. Those lists credit each recordist and link to the source. The coin is DavidGreck’s recording. The paper and fibre come from moose13088 and SecureSubset. The illustrated voices were made locally. The documentary recording comes from Numberphile. All three are 48 kHz mono FLACs.
 
 | Recording | Entry | Production |
 | --- | --- | --- |
-| `ready.flac` | 1:10.15 | “Ready to print.” [eSpeak NG](https://github.com/espeak-ng/espeak-ng), American English, 123 words per minute. This is the printer’s screen reader. |
+| `numberphile.flac` | 0:30.48 | [Terence Tao on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s), October 15, 2026, 17:25.92–17:34.64. His voice and room tone are from the same take as the picture. |
+| `ready.flac` | 1:20.15 | “Ready to print.” [eSpeak NG](https://github.com/espeak-ng/espeak-ng), American English, 123 words per minute. This is the printer’s screen reader. |
 | `fox.flac` | 2:57.10 | “My paws are freezing!” [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), `af_heart` at 0.92 speed. A variable playback curve lifts the two stressed vowels. This is dialogue for the illustrated fox. |
+
+## Interview source
+
+The [cut list](../numberphile.json) sets the in-point, frame count and position in the scene. To recreate the excerpt from a local 1080p25 copy of the original video, run `node tools/october-interview.mjs /path/to/interview.mp4`. For a partial copy, append its starting time in seconds. The converter keeps the full height in a fixed square crop, writes 218 silent frames for the player, saves a poster for reduced motion and sends the matching voice to the master. Keep both the name and the dated Numberphile credit on screen.
 
 ## Check the effects
 
