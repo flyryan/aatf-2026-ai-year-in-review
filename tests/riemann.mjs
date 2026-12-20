@@ -6,6 +6,9 @@ import {bound,lights,glass} from '../src/october/shutters.ts'
 import {years,days,dialCamera,illuminated} from '../src/riemann/ephemeris.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
+import {gesture,position,landing} from '../src/riemann/choreography.ts'
+import {bird,unit,dot,delta,project} from '../src/riemann/origami.ts'
+import {closeCamera} from '../src/riemann/closeup.ts'
 import {words,handle} from '../src/riemann/letter.ts'
 import {cuts,cues,length,stillTime} from '../src/riemann/story.ts'
 
@@ -71,5 +74,33 @@ test('one lamp per year, then one lamp per day between the interview and announc
       assert.ok(v.portrait ? y-361*k>v.h*.32 : x-299*k>v.w*.417)
       assert.ok(y+300*k<v.h)
     }
+  }
+})
+
+test('both swallows lead with the beak, even on the bank toward the camera',()=>{
+  for(const id of [0,1]){
+    for(let i=1;i<=(id?423:353);i++){
+      const t=50.58+i/30,p=gesture(id,t),q=gesture(id,t+1/30)
+      const g=bird(p,t*11,.85),forward=unit(delta(position(id,t+.002),position(id,t-.002)))
+      assert.ok(dot(g.forward,forward)>.99)
+      assert.ok(dot(delta(g.beak,g.stern),g.forward)>0)
+      assert.ok(dot(p.side,q.side)>.91)
+      assert.ok(Math.abs(dot(g.lateral,g.forward))<1e-7)
+      assert.ok(g.facets.every(f=>[f.a,f.b,f.d].every(v=>v[2]>0&&project(v).every(Number.isFinite))))
+    }
+  }
+})
+
+test('the camera tracks the near eye and the red swallow turns short of the face',()=>{
+  for(const [w,h] of [[1280,720],[1366,1024],[1161,1000],[1080,1080],[750,1334],[430,932],[1080,2480]]){
+    const v=view(w,h)
+    for(let i=0;i<51;i++){
+      const t=62.11+i/30,[x]=landing(v,t),camera=closeCamera(v,t)
+      assert.ok(x<camera.x-camera.k*(camera.eyeX-138)*camera.zoom)
+    }
+    const {x,y,zoom}=closeCamera(v,69.31)
+    assert.equal(x,v.w/2)
+    assert.equal(y,v.h/2)
+    assert.ok(zoom>60)
   }
 })

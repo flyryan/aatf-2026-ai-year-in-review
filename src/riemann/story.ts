@@ -12,9 +12,12 @@ export const cues:[number,string][]=[
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
   [cuts.years,'Bernhard Riemann made a prediction about prime numbers in 1859. The dial lights up once for every year until 2026, 167 years in all.'],
-  [cuts.numberphile,'Terence Tao wondered if humans and AI might make more progress in 2050. Just 36 days passed between his Numberphile interview airing on October 15 and the announcement.']
+  [cuts.numberphile,'Terence Tao wondered if humans and AI might make more progress in 2050. Just 36 days passed between his Numberphile interview airing on October 15 and the announcement.'],
+  [cuts.duet,'At Anthropic, mathematician Levent Alpöge spent six weeks trading ideas with Claude. Two paper swallows weave between the telescopes.'],
+  [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
+  [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?”']
 ]
-const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72],[34,35.42],[36,40.44],[43,48.81]]
+const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72],[34,35.42],[36,40.44],[43,48.81],[51.6,55.52],[58,62.74],[64,65.71]]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
 function shadow(c:C,{w,h,portrait}:View,a:number){
@@ -70,8 +73,8 @@ export function captions(c:C,v:View,t:number){
       wide:['Jack Thorne’s','*guess'],narrow:['Jack Thorne’s guess'],
       sign:'University of Cambridge'
     },a)
-  }else if(t>=35.4&&t<51.7){
-    const a=windowed(t,35.5,36.29,50.62,51.69)
+  }else if(t>=35.4&&t<69){
+    const a=windowed(t,35.5,36.29,67.77,68.97)
     shadow(c,v,a*.921)
     block(c,v,{
       by:'1859',
@@ -84,5 +87,20 @@ export function captions(c:C,v:View,t:number){
       narrow:['Terence Tao wondered if','humans and AI might make','*more progress in 2050.'],
       after:{lines:v.portrait?['The announcement came 36 days later.']:['The announcement came','36 days later.'],opacity:ease(46.46,47.17,t)}
     },windowed(t,43.19,43.89,50.63,51.16))
+    block(c,v,{
+      by:'Anthropic',
+      wide:['Mathematician','Levent Alpöge spent','*six weeks','trading ideas','with Claude.'],
+      narrow:['Mathematician','Levent Alpöge spent','*six weeks trading ideas','with Claude.']
+    },windowed(t,51.91,52.6,57.36,57.79))
+    block(c,v,{
+      wide:['“Claude flew,','and danced,','*and sparkled','near that','finish line.”'],
+      narrow:['“Claude flew, and danced,','*and sparkled near','that finish line.”'],
+      sign:'Levent Alpöge'
+    },windowed(t,58.19,58.79,63.51,63.94))
+    block(c,v,{
+      wide:['“Is this real?”'],
+      narrow:['“Is this real?”'],
+      sign:'Jack Thorne  ·  Cambridge'
+    },windowed(t,64.39,64.94,67.96,68.51))
   }
 }
