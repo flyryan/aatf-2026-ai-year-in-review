@@ -333,3 +333,38 @@ test('the last signal leaves the tip of the bow and reaches the base of the illu
     assert.ok(u>0&&u<v.w&&l>0&&l<v.h*.5)
   }
 })
+
+import {paperCity} from '../src/riemann/paperCity.ts'
+
+test('the canvas route paints the same numbers, buildings and sky while WebGL is unavailable',()=>{
+  const blank={width:1600,height:900}
+  const art={keys:blank,olympus:blank,alba:blank},plate={}
+  const attempt=(w,h,t)=>{
+    const v=view(w,h),g=flyby(t,v),painted=new Set()
+    let draws=0
+    const noop=(...args)=>assert.ok(args.every(x=>typeof x!=='number'||Number.isFinite(x)))
+    const c=new Proxy({
+      createLinearGradient(){return {addColorStop:noop}},
+      drawImage(source,...args){
+        noop(...args)
+        if(source===plate)painted.add(Math.floor(args[0]/216)+5*Math.floor(args[1]/216)+1)
+        draws++
+      },
+      fill(){draws++}
+    },{get:(obj,x)=>obj[x]??noop})
+    paperCity(c,v,t,g,art,plate)
+    assert.ok(draws>4)
+    return painted
+  }
+  const mock=globalThis.Path2D
+  try{
+    globalThis.Path2D=class{moveTo(){} lineTo(){} closePath(){}}
+    for(const [w,h] of [[1280,720],[390,844]]){
+      for(const n of primelights)assert.ok(attempt(w,h,lightsAt(n)).has(n))
+      for(const t of [114,119,123.75,127.6,128.36,132.74,135.7,139.7,143.9])attempt(w,h,t)
+    }
+  }finally{
+    if(mock)globalThis.Path2D=mock
+    else delete globalThis.Path2D
+  }
+})

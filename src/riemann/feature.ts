@@ -4,7 +4,7 @@ import {view,vignette,dissolve,flash} from './light.ts'
 import {rosette} from './rosette.ts'
 import {aisle,Lights} from './lightfield.ts'
 import {verdict,afterimage} from './verdict.ts'
-import {Airborne} from './city.ts'
+import {Crossing} from './city.ts'
 import {clouds} from './mist.ts'
 import {passenger} from './prow.ts'
 import {coronation} from './crown.ts'
@@ -24,7 +24,7 @@ import {letter} from './letter.ts'
 import {captions,stillTime} from './story.ts'
 
 export class Riemann{
-  private city?:Airborne
+  private city:Crossing
   private c:C
   private lights=new Lights()
   private river=new River()
@@ -34,6 +34,7 @@ export class Riemann{
     return new Riemann(frame,await loadArt())
   }
   constructor(private frame:HTMLCanvasElement,private art:Art){
+    this.city=new Crossing(art)
     this.c=frame.getContext('2d',{alpha:false})!
   }
   resize(w:number,h:number){
@@ -42,8 +43,8 @@ export class Riemann{
     this.still=undefined
   }
   prepare(){this.lights.prepare()}
-  prepareNext(t:number){if(t>15.99&&t<18)this.prepare()}
-  dispose(){this.river.dispose();this.pub.dispose();this.city?.dispose();this.lights.dispose()}
+  prepareNext(t:number){if(t>16.08&&t<17.83){this.prepare();this.city.prepare()}}
+  dispose(){this.river.dispose();this.pub.dispose();this.city.dispose();this.lights.dispose()}
   frameAt(seconds:number,reduced=false){
     const c=this.c,v=view(this.frame.width,this.frame.height)
     const poster=seconds<0
@@ -98,9 +99,8 @@ export class Riemann{
     }
     if(t>=104.24){
       const g=flyby(t,v)
-      this.city??=new Airborne(this.art)
       passThrough(c,v,t,g,()=>{
-        this.city!.render(c,v,t,g)
+        this.city.draw(c,v,t,g)
         vignette(c,v,.41)
         illumination(c,v,t,g)
         clouds(c,v,t,g,this.art,false)

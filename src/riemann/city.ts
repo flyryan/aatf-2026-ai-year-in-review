@@ -1,11 +1,11 @@
 import * as T from 'three'
 import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts'
-import {type View,halo,dissolve,sparkle,line} from './light.ts'
+import {type View,view,line} from './light.ts'
 import {type Art} from './art.ts'
-import {type Flight,flyby,pitch,tiles,road,primelights,lightsAt} from './causeway.ts'
+import {type Flight,flyby,tiles} from './causeway.ts'
 import {bridgeGeometry} from './viaduct.ts'
 import {shadowVertex,shadowFragment,landscapeVertex,landscape,heavensVertex,heavens} from './dawnlight.ts'
-import {rand} from '../stage/math.ts'
+import {paperCity} from './paperCity.ts'
 
 export function numerals(){
   const N=216,c=sheet(N*5,N*4)
@@ -58,7 +58,7 @@ export function align(c:T.PerspectiveCamera,v:View,g:Flight){
   c.updateMatrixWorld()
 }
 
-export class Airborne{
+class Airborne{
   private renderer:T.WebGLRenderer
   private mirror=new T.WebGLRenderTarget(1,1,{samples:0})
   private sundial=new T.WebGLRenderTarget(2048,2048,{depthTexture:new T.DepthTexture(2048,2048)})
@@ -75,12 +75,10 @@ export class Airborne{
   private returned={value:null as T.Texture|null}
   private bad=false
   private canvas:HTMLCanvasElement
-  constructor(a:Art){
-    const canvas=this.canvas=document.createElement('canvas')
-    const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true})
-    if(!gl)throw Error('WebGL unavailable')
+  constructor(a:Art,gl:WebGL2RenderingContext,canvas:HTMLCanvasElement,labels:HTMLCanvasElement){
+    this.canvas=canvas
     const renderer=this.renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true})
-    const textures=this.textures=[page(a.alba),page(a.sidereal),page(a.travertine,true),page(a.olympus),page(a.keys),page(numerals()),page(a.grove),page(a.parterre)]
+    const textures=this.textures=[page(a.alba),page(a.sidereal),page(a.travertine,true),page(a.olympus),page(a.keys),page(labels),page(a.grove),page(a.parterre)]
     const common={t:this.clock,mirrored:this.inverted,solar:this.sun,penumbra:{value:this.sundial.depthTexture}}
     this.shade=new T.ShaderMaterial({
       uniforms:{islands:{value:textures[4]},trees:{value:textures[6]},rock:{value:textures[7]}},
@@ -149,5 +147,41 @@ export class Airborne{
     this.renderer.setSize(1,1,false)
     this.renderer.dispose()
     this.renderer.forceContextLoss()
+  }
+}
+
+export class Crossing{
+  private city?:Airborne
+  private plates?:HTMLCanvasElement
+  private warmed=false
+  private art:Art
+  constructor(art:Art){this.art=art}
+  private init(){
+    if(this.plates)return
+    this.plates=numerals()
+    const canvas=document.createElement('canvas')
+    const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true})
+    if(!gl)return
+    try{this.city=new Airborne(this.art,gl,canvas,this.plates)}
+    catch(e){console.warn('Using the canvas crossing',e)}
+  }
+  // Use the unlit hold between scenes to make the mesh and submit a
+  // first small draw. Scrubbing straight to the city works independently.
+  prepare(){
+    if(this.warmed)return
+    if(!this.plates){this.init();return}
+    if(this.city){
+      const c=sheet(288,162),v=view(288,162)
+      this.city.render(c,v,108,flyby(108,v))
+    }
+    this.warmed=true
+  }
+  draw(c:C,v:View,t:number,g:Flight){
+    this.init()
+    if(!this.city?.render(c,v,t,g))paperCity(c,v,t,g,this.art,this.plates!)
+  }
+  dispose(){
+    this.city?.dispose()
+    this.plates=undefined;this.city=undefined;this.warmed=false
   }
 }
