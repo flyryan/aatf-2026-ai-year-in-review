@@ -39,7 +39,20 @@ class Batch{
   }
 }
 type Visit=(s:number)=>number
-export const ignition=(s:number)=>s<82?lightsAt(s/pitch):s<214?111.238+Math.sqrt((s-82)*.21):116.5+(s-214)*.00475
+const endRail=82,point=214,t0=lightsAt(endRail/pitch),t1=116.5
+const speed=pitch/(lightsAt(2)-lightsAt(1))
+const acceleration=(point-endRail-speed*(t1-t0))/(t1-t0)**2
+const sprint=speed+2*acceleration*(t1-t0)
+const arrival=(s:number,v:number,a:number)=>2*s/(v+Math.sqrt(v*v+4*a*s))
+export function ignition(s:number){
+  if(s<endRail)return lightsAt(s/pitch)
+  return s<point?t0+arrival(s-endRail,speed,acceleration):t1+arrival(s-point,sprint,32)
+}
+export function energy(t:number){
+  if(t<t0)return endRail+(t-t0)*speed
+  if(t<t1)return endRail+(t-t0)*(speed+acceleration*(t-t0))
+  return point+(t-t1)*(sprint+32*(t-t1))
+}
 export const answer=(at:number,s:number)=>ignition(at)+s/48
 export const highCrossings=[248,355,447]
 export const overpass=(s:number):Place=>{
@@ -266,12 +279,21 @@ function garden(B:Batch,x:number,z:number,r:number,l:number,seed:number){
     sprig(rot+.17,d*(1.092+.112*crown),d*(.94+.623*tier),.708,-.38,rock,side)
   }
 }
-function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crowned=true){
-  B.when=at
+export function silhouette(x:number,z:number,h:number,r:number,crowned=true){
   const seed=rand(x+z)
   const high=h+Math.max(3,r*.36)
   const scale=Math.min(r*.8,high*.218)
   const floor=high-scale*.91
+  const top=floor+1.34
+  const head=top+scale*.84
+  const lift=r*(1.369+seed*.92)
+  const spire=crowned&&seed>=.22
+  const tip=spire?head+.925*lift+.885*r*.748:head+r*.747*.885
+  return {seed,high,scale,floor,top,head,lift,tip,spire}
+}
+function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crowned=true){
+  B.when=at
+  const {seed,high,scale,floor,top,head,lift,spire}=silhouette(x,z,h,r,crowned)
   const plinth=Math.min(r*.812,high*.44)
   const terrace=plinth+(floor-plinth)*.594
   const tint=seed<.34?0x579398:seed<.676?0x457c92:0x5b978f
@@ -287,7 +309,6 @@ function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crown
     [r*.858,floor+1.25,stone,white],[r*.83,floor+1.38,metal,honey]
   ]
   const N=crowned?20:24
-  const top=floor+1.34
   const hood=(a:number,b:number):Course=>[r*a,top+scale*b,glass,tint]
   stack.push(hood(.812,.116),hood(.74,.346),hood(.61,.584),hood(.446,.761),hood(.24,.856),
     [r*.217,top+.878*scale,metal,honey],[r*.206,top+.946*scale,metal,amber],[0,top+.969*scale,metal,honey])
@@ -311,7 +332,6 @@ function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crown
       B.quad(face(-r0,d+.062,y),face(r0,d+.062,y),face(r0,e+.062,l),face(-r0,e+.062,l),metal,j%3===0?honey:amber)
     }
   }
-  const head=top+scale*.84
   const peak=(dist:number,base:number,j:number,scale:number)=>{
     const theta=j*TAU/4
     const dx=x+Math.sin(theta)*dist,dz=z+Math.cos(theta)*dist
@@ -324,12 +344,11 @@ function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crown
     ]
     turning(B,dx,dz,spire,10)
   }
-  if(!crowned||seed<.22){
+  if(!spire){
     peak(0,head,0,r*.747)
     if(seed<.55)for(let i=0;i<4;i++)peak(r*.792,top-.4,i,r*.514)
     return
   }
-  const lift=r*(1.369+seed*.92)
   const tower:Course[]=[
     [.481*r,head-.43*scale,stone,white],[.362*r,head+.242*lift,window,0x62c8d2],
     [.482*r,head+.265*lift,metal,ochre],[.49*r,head+.298*lift,light,white],

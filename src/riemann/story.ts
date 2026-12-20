@@ -21,8 +21,8 @@ export const cues:[number,string][]=[
   [cuts.replay,'Mathematicians checked that the code asked Riemann’s question. Independent programs checked the proof.'],
   [cuts.certified,'November 21. “We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.” Lean FRO and Mathlib Initiative.'],
   [cuts.theorem,'The Riemann hypothesis. Proved. One of seven Millennium Prize Problems.'],
-  [cuts.primes,'Prime numbers turn up at irregular intervals. The proof limits how far their count can stray from the predicted total.'],
-  [cuts.corollaries,'Many other results assumed Riemann was right. They now hold without that assumption.'],
+  [cuts.primes,'Prime numbers are unevenly spaced. The proof limits how far their count can stray from a prediction.'],
+  [cuts.corollaries,'Hundreds of other results depended on Riemann being right. They now hold without that assumption.'],
   [cuts.earthquake,'“It’s an earthquake throughout mathematics.” Ken Ono.'],
   [cuts.dawn,'A tide of light moves across the city and the sky opens up.']
 ]
@@ -136,5 +136,24 @@ export function captions(c:C,v:View,t:number){
       narrow:['“We hereby certify that both','the statement and the proof of','the Riemann Hypothesis','*are correct.”'],
       sign:'Lean FRO & Mathlib Initiative'
     },windowed(t,89.99,90.56,96.83,97.28))
+  }else if(t>105.23&&t<127.48){
+    shadow(c,v,windowed(t,105.26,105.99,126.38,127.47))
+    block(c,v,{
+      high:true,
+      wide:['*Prime numbers','are unevenly','spaced.'],
+      narrow:['*Prime numbers','are unevenly spaced.'],
+      after:{lines:v.portrait?['The proof limits how far their count','can stray from a prediction.']:['The proof limits how far','their count can stray','from a prediction.'],opacity:ease(107.31,108,t)}
+    },windowed(t,105.5,106.11,112.02,112.52))
+    block(c,v,{
+      high:true,
+      wide:['*Hundreds of','*other results','depended on','Riemann being right.'],
+      narrow:['*Hundreds of other results','depended on Riemann','being right.'],
+      after:{lines:['They now hold without','that assumption.'],opacity:ease(116.16,116.75,t)}
+    },windowed(t,113,113.65,120.01,120.49))
+    block(c,v,{
+      wide:['“It’s an','*earthquake','throughout','mathematics.”'],
+      narrow:['“It’s an earthquake','*throughout mathematics.”'],
+      sign:'Ken Ono, mathematician'
+    },windowed(t,121.04,121.61,126.1,126.61))
   }
 }

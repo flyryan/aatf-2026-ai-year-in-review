@@ -68,7 +68,10 @@ vec3 east(){
   return mix(mix(vec3(.096,.212,.372),vec3(.67,.412,.519),smoothstep(111.,122.8,t)),
      vec3(1.,.88,.657),smoothstep(122.5,127.89,t));
 }
-float strike(vec3 p){return exp(-abs(t-123.75-length(p.xz-vec2(-11.,-147.))*.00346)*7.2);}
+float strike(vec3 p){
+  float dt=t-123.75-length(p.xz-vec2(-8.,-182.))*.00346;
+  return exp(-abs(dt)*13.)+.314*exp(-abs(dt-.109)*6.7);
+}
 `
 
 export const heavensVertex=`
@@ -134,7 +137,7 @@ void main(){
   ink+=vec3(.59,.41,.133)*shine*(.59-s*.498);
   float ridge=smoothstep(.698,.87,h);
   ink+=vec3(.91,.917,.77)*ridge*(.16+.27*day()+shine*1.74)*wavelength;
-  ink+=vec3(.68,.47,.19)*strike(world)*(.12+ridge*.74);
+  ink+=vec3(1.,.736,.306)*strike(world)*(.516+ridge*.974);
   float haze=smoothstep(1000.,3200.,far);
   gl_FragColor=vec4(mix(ink,east(),haze),1.);
 }
@@ -239,7 +242,7 @@ void main(){
     vec3 engraving=texture2D(brass,art).rgb;
     float ink=engraving.g;
     float high=engraving.r;
-    paint=engraving*vec3(.82,.888,1.07)+shine*.043;
+    paint=engraving*vec3(.58,.771,1.14)+shine*.043;
     vec3 lit=mix(vec3(.16,.066,.027)+ink*.11,vec3(1.,.632,.171)+vec3(.04,.31,.53)*ink,smoothstep(.296,.5,high));
     paint=mix(paint,lit,on)+sun*passing*.39;
   }else{
@@ -258,7 +261,7 @@ void main(){
   }
   float waterline=smoothstep(0.,4.,pos.y);
   paint*=.62+waterline*.38;
-  paint+=vec3(.391,.209,.07)*heat*(.42+light);
+  paint+=vec3(.513,.324,.136)*heat*(.57+light);
   if(k<1.5||(k>2.5&&k<4.5)||k>6.5){
     float below=shadow(pos+.26*N);
     paint*=1.-vec3(.581,.429,.229)*below*(.183+dayBreak*.817);

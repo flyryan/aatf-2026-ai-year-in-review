@@ -5,6 +5,8 @@ import {rosette} from './rosette.ts'
 import {aisle,Lights} from './lightfield.ts'
 import {verdict,afterimage} from './verdict.ts'
 import {Airborne} from './city.ts'
+import {riders} from './flight.ts'
+import {passThrough,illumination} from './conduct.ts'
 import {flyby} from './causeway.ts'
 import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
@@ -90,10 +92,15 @@ export class Riemann{
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)
     }
-    if(t>=105.4){
+    if(t>=104.24){
       const g=flyby(t,v)
       this.city??=new Airborne(this.art)
-      this.city.render(c,v,t,g)
+      passThrough(c,v,t,g,()=>{
+        this.city!.render(c,v,t,g)
+        vignette(c,v,.41)
+        illumination(c,v,t,g)
+        riders(c,g,t)
+      })
     }
     if(!poster)captions(c,v,t)
     c.restore()

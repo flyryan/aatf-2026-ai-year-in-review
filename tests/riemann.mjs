@@ -243,3 +243,43 @@ test('renderer and projection of lights stay aligned through the bank on phone a
     }
   }
 })
+
+import {skimming,posture} from '../src/riemann/flight.ts'
+import {energy} from '../src/riemann/viaduct.ts'
+import {channel,impact,source} from '../src/riemann/conduct.ts'
+
+test('the traveling ray follows the engraved plates and stays continuous as it branches',()=>{
+  for(let s=-20;s<1720;s+=.239)assert.ok(Math.abs(energy(ignition(s))-s)<.00001)
+  for(let n=1;n<=tiles;n++){
+    for(const sign of [-1,1]){
+      const p=channel(n*pitch,sign),q=road(n*pitch)
+      assert.ok(sign*(p[0]-q[0])>1.94&&p[1]>q[1]+.219)
+    }
+  }
+  assert.deepEqual(skimming(0,impact),source)
+  assert.deepEqual(skimming(1,impact),source)
+})
+
+test('the returning birds lead the camera through all three arches, without flipping or clipping a wing',()=>{
+  for(const [w,h] of [[1920,1080],[1024,900],[430,932]]){
+    const v=view(w,h)
+    for(let i=0;i<960;i++){
+      const t=124.05+i/48,g=flyby(t,v)
+      const a=skimming(0,t),b=skimming(1,t)
+      if(t>=124.56)assert.ok(Math.hypot(...delta(a,b))>4.7)
+      for(const id of [0,1]){
+        assert.ok(skimming(id,t+.002)[2]<skimming(id,t-.002)[2])
+        const p=posture(id,t,g)
+        assert.ok(p.at[2]>9)
+        assert.ok(dot(p.heading,posture(id,t-.008,g).heading)>.98)
+        for(const phase of [0,Math.PI/2,3*Math.PI/2]){
+          const body=bird(p,phase,.928)
+          for(const [x,y,z] of [...body.wingtips,body.stern,body.beak]){
+            const u=(g.x+g.f*x/z)/v.w,d=(g.y+g.f*y/z)/v.h
+            assert.ok(u>0&&u<1&&d>0&&d<1)
+          }
+        }
+      }
+    }
+  }
+})

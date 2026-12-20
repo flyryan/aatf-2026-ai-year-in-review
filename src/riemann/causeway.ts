@@ -24,7 +24,7 @@ export const beamAt=(t:number)=>pitch*(t-105.7)/.284+pitch
 export function travel(t:number){
   return track(t,[[104,beamAt(104),pitch/.284],[lightsAt(tiles),tiles*pitch,pitch/.284],[113.5,91,4],
     [117.5,109,5],[122.44,140,9],[125.4,172,13],[127.27,211,33],
-    [130.27,326,42],[132.93,455,53],[135.63,588,42],[139.85,726,24],[144,806,16]])
+    [130.27,326,42],[132.93,455,53],[135.63,588,42],[139.85,726,24],[144,806,16],[145,822,16]])
 }
 // A branching viaduct curls off the spine toward each sleeping district.
 export type Avenue={at:number,side:number,len:number,bend:number,tier:number}
