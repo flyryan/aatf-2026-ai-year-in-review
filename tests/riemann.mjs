@@ -13,7 +13,7 @@ import {lattice,fileCount} from '../src/riemann/tracery.ts'
 import {aisle,waves} from '../src/riemann/lightfield.ts'
 import {facets,crystalCentre,shard,shatter} from '../src/riemann/crystal.ts'
 import {closeCamera} from '../src/riemann/closeup.ts'
-import {words,handle} from '../src/riemann/letter.ts'
+import {words,handle,announcement} from '../src/riemann/letter.ts'
 import {captions,cuts,cues,length,stillTime} from '../src/riemann/story.ts'
 
 test('the camera travels into one pane without reversing or missing the window',()=>{
@@ -36,9 +36,15 @@ test('the camera travels into one pane without reversing or missing the window',
 
 test('the last pub light is followed by darkness, Armstrong’s post, then Alpöge’s own words',()=>{
   assert.equal(cuts.post-cuts.black,2)
+  for(const [w,h] of [[1600,900],[1200,1080],[980,980],[1024,1366],[393,852]]){
+    const v=view(w,h),{start,ratio,when}=announcement(v)
+    const top=v.h*.544-start*(ratio/2+159/650)
+    assert.ok(when-start*.052>v.h*.03&&when<top-.07*start)
+    assert.ok(v.h*.544+start*(ratio/2+80/650)<v.h*.927)
+  }
   assert.equal(handle,'@__alpoge__')
   assert.equal(words,'I believe I have, working with Claude, discovered a proof¹ of the Riemann Hypothesis.')
-  assert.ok(cues.some(([t,line])=>t===cuts.post&&line.includes('Scott Armstrong')&&line.includes('ftw ?')))
+  assert.ok(cues.some(([t,line])=>t===cuts.post&&line.startsWith('The next day')&&line.includes('Scott Armstrong')&&line.includes('ftw ?')))
   assert.ok(cues.some(([t,line])=>t===cuts.letter&&line.includes('Levent Alpöge')&&line.includes(words)))
   assert.ok(cuts.spark-cuts.letter>=6)
   for(let t=cuts.black;t<cuts.post;t+=.017)assert.ok(stillTime(t)>=cuts.black&&stillTime(t)<cuts.post)

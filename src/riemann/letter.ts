@@ -60,18 +60,30 @@ function post(c:C,w:number,h:number){
   line(c,[x,h/2+80*u],[-x,h/2+80*u],1.1*u,'#35404a')
 }
 
+// Keep the filmmaker’s time cue above the quoted post. On square screens
+// allow room for the extra line of the note and for the original date.
+export function announcement({w,h,portrait}:View){
+  const start=Math.min(696,w*.846,h*(portrait?.658:.808))
+  const ratio=portrait?.724:.483
+  const top=h*.544-start*(ratio/2+159/650)
+  return {start,ratio,when:top-start*.083}
+}
+
 // The post and the paper occupy one plane. Follow the printed words
 // into the light, with no cut or substitute type between the two.
 export function letter(c:C,v:View,t:number){
   const {w,h,portrait}=v
   const frame=ease(20.66,22.84,t),next=ease(26.92,29.32,t)*(1-ease(29.85,30.72,t))
-  const start=Math.min(696,w*.846,h*.808)
+  const {start,ratio,when}=announcement(v)
+  dissolve(c,windowed(t,18,18.55,20.48,20.97),()=>{
+    text(c,'The next day',w*.5,when,start*.051,'#ffd27c','600 Jet','center')
+  })
   const width=mix(start*.844,Math.min(w*(portrait?.852:.738),h*(portrait?.79:1.32)),frame)
   const a=ease(18,18.84,t)
   const radius=15.2*(1-frame)
   const k=start*(1+frame*(portrait?.25:1))
   const x=w*.5,y=h*mix(.544,.454,frame)
-  const H=k*(portrait?.724:.483)
+  const H=k*ratio
   const rect=new Path2D()
   const W=mix(k,w+20,ease(.43,1,frame))
   const height=mix(H,1.21*h,ease(.46,1,frame))

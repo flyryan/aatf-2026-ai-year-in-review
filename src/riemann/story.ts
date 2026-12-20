@@ -8,7 +8,7 @@ export const cues:[number,string][]=[
   [0,'November 19, 2026. Three mathematicians at a pub wondered when someone would prove the Riemann hypothesis.'],
   [cuts.clock,'Cambridge mathematician Jack Thorne guessed ten years.'],
   [cuts.black,'The room goes dark.'],
-  [cuts.post,'November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
+  [cuts.post,'The next day, November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
   [cuts.years,'In 1859, Bernhard Riemann linked the pattern of prime numbers to a single line. The dial lights up once for every year until 2026, 167 years in all.'],
