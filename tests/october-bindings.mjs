@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,tab,response} from '../src/october/bindings.ts'
 import {origins,pace,answer,timeFor,pennant,center} from '../src/october/ribbons.ts'
+import {margin} from '../src/october/margins.ts'
 import {ring} from '../src/october/resonance.ts'
 import {folioPose} from '../src/october/folio.ts'
 import captions from '../art/october/captions.json' with {type:'json'}
@@ -55,6 +56,26 @@ test('hundreds of distinct bindings respond in order and remain on their shelves
       return v.arrival<t&&x>=0&&x<w&&y>=0&&y<h
     })
     assert.ok(lit.length>400)
+  }
+})
+
+test('reflected pages lift from their individual spines as the wave arrives',()=>{
+  for(const [w,h] of screens){
+    for(const v of bindings){
+      if(v.range<140||v.range>979||v.serial%6!==1)continue
+      const cam=orbit(w,h,v.arrival),origin=cam.arc(v.x,v.top+(v.base-v.top)*.44,v.z)
+      const first=margin(cam,v)
+      near(first.at.x,origin.x)
+      near(first.at.y,origin.y)
+      near(first.at.depth,origin.depth)
+      near(first.w,0)
+      near(margin(cam,v,v.arrival-.1).w,0)
+      for(let dt=.1;dt<1.2;dt+=.2){
+        const p=margin(orbit(w,h,v.arrival+dt),v)
+        assert.ok(p.w>0&&p.at.depth>120)
+      }
+      near(margin(cam,v,v.arrival+2.1).w,0)
+    }
   }
 })
 
