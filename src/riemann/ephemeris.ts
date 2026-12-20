@@ -3,14 +3,15 @@ import {lights,glass} from '../october/shutters.ts'
 import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,pen,sparkle,track} from './light.ts'
 import {metal,ring,armillary} from './brass.ts'
-import {filmTime,sceneTime,comparison,documentary,closeUp,lastFrame,outlook,squareOn} from './interview.ts'
+import {filmTime,sceneTime,stageTime,documentary,closeUp,lastFrame,squareOn} from './interview.ts'
+import {days,release,dayEnd,rewindAngle,closeIn,counter,wake,wakeSky,strike} from './rewind.ts'
+export {days} from './rewind.ts'
 import type {Art} from './art.ts'
 
 // Dates are recorded by light, one sector for every year since the
 // conjecture, then a smaller circle for the days since Numberphile.
 export const years=2026-1859
-export const days=(Date.UTC(2026,10,20)-Date.UTC(2026,9,15))/86400000
-const sweep=(t:number,n:number)=>n===years?ease(35.97,40.04,t):ease(44.78,48.52,t)
+const sweep=(t:number,n:number)=>n===years?ease(35.97,40.04,t):ease(stageTime(release),stageTime(dayEnd),t)
 export const illuminated=(t:number,n:number)=>Math.floor(n*sweep(t,n)+1e-9)
 const faceRadius=271
 const point=(a:number,r:number):Point=>[Math.sin(a)*r,-Math.cos(a)*r]
@@ -94,24 +95,27 @@ function dial(art:Art,n:number){
   return c.canvas
 }
 
-function hand(c:C,t:number,n:number){
+function hand(c:C,t:number,n:number,s:number){
   const u=sweep(t,n),angle=TAU*u
-  const light=pulse(t,n===years?40.04:48.52,.47)
-  for(let i=0;i<illuminated(t,n);i++){
-    c.save();c.rotate(i*TAU/n);c.translate(0,-faceRadius)
+  const light=pulse(t,n===years?40.04:stageTime(dayEnd),.47)
+  const steps=illuminated(t,n)
+  const sector=(i:number)=>n===years?i:(i%2===1?1:-1)*Math.ceil(i/2)
+  for(let i=0;i<steps;i++){
+    c.save();c.rotate(sector(i)*TAU/n);c.translate(0,-faceRadius)
     aperture(c,n,true)
     c.restore()
   }
   c.save();c.globalCompositeOperation='screen'
   const path=new Path2D()
-  path.arc(0,0,faceRadius,-Math.PI/2-TAU/n/2,angle-Math.PI/2-TAU/n/2)
+  const start=-Math.PI/2-(n===days?angle*.5:TAU/n/2)
+  path.arc(0,0,faceRadius,start,start+angle)
   if(u>0){
     for(const [w,a] of [[131,.121],[82,.24],[19,.52]])dissolve(c,a+light*.19,()=>{
       paint(c,path,null,w,'#ff9039')
     })
   }
-  for(let i=0;i<illuminated(t,n);i++){
-    const [x,y]=point(i*TAU/n,faceRadius)
+  for(let i=0;i<steps;i++){
+    const [x,y]=point(sector(i)*TAU/n,faceRadius)
     const m=Math.pow(.5+.5*Math.sin(t*5+i*2.4),10)
     const s=(n===years?13:26)*(m+.324*light)
     if(s<1)continue
@@ -119,12 +123,13 @@ function hand(c:C,t:number,n:number){
     sparkle(c,x,y,s,.2)
   }
   c.restore()
-  c.save();c.rotate(angle)
+  if(n===days)wake(c,s)
+  c.save();c.rotate(n===days?rewindAngle(s):angle)
   paint(c,'M-23 -237L0 -315L23 -237L14 -224L-14 -224Z',tint(c,-22,0,22,0,...metal),2,'#251216')
   paint(c,'M-12 -246L0 -291L12 -246L0 -235Z','#8a2812',2,'#efbd62')
   oval(c,0,-247,7,7,'#fff6bc')
   c.globalCompositeOperation='screen'
-  const heat=.24+.76*ease(.002,.078,u)
+  const heat=n===days?.24:.24+.76*ease(.002,.078,u)
   dissolve(c,heat,()=>{
     halo(c,0,-faceRadius,62+light*99,88+light*81)
     halo(c,0,-faceRadius,126,8,'white')
@@ -204,41 +209,28 @@ function meridian(c:C,t:number){
   c.restore()
 }
 
-// The centre is a brass register. At the first beat after Tao, the
-// far side names his horizon. It turns once, carrying the unit with it.
-function register(c:C,n:number){
-  const daysFace=n===days,forecast=n===outlook
-  const warm=daysFace?'#fff3ce':'#fee099'
-  const year=forecast?'2026  –  2050':daysFace?'OCT 15  –  NOV 20':'1859  –  2026'
-  const typesize=daysFace?172:156
-  const score=String(n)
+function register(c:C){
+  const score=String(years)
   spot(c,0,0,179,181,'#0e203306','#0d1929b1','#10203300')
-  text(c,year,0,-109,daysFace?24:28,'#ffdc8f','600 Jet','center',236)
+  text(c,'1859  –  2026',0,-109,28,'#ffdc8f','600 Jet','center',236)
   for(const [dy,col] of [[6,'#1b1020'],[2,'#804627'],[0,'#fff7d3']] as const){
-    text(c,score,0,44+dy,typesize,col,'900 Gotham','center',298)
+    text(c,score,0,44+dy,156,col,'900 Gotham','center',298)
   }
-  text(c,daysFace?'days':'years',0,113,56,warm,'700 Gotham','center')
+  text(c,'years',0,113,56,'#fee099','700 Gotham','center')
   line(c,[-100,underline],[100,underline],1.4,'#eabb65')
   sparkle(c,0,underline,16,0,'#fff7c9')
 }
 
 function face(c:C,art:Art,t:number,n:number,s:number,low:boolean){
   c.drawImage(dial(art,n),-372,-372,744,744)
-  hand(c,t,n)
+  hand(c,t,n,s)
   if(n===years){
     meridian(c,t)
-    dissolve(c,revealYear(t),()=>register(c,years))
+    dissolve(c,revealYear(t),()=>register(c))
   }else{
-    const u=comparison(s),a=Math.PI*u
     dissolve(c,ease(lastFrame+.24,lastFrame+.46,s),()=>{
-      // Foreshorten about a horizontal axle, keeping the date, number
-      // and unit together. The rim and the hand stay in the same plane.
-      const side=Math.sin(a)
-      dissolve(c,Math.min(1,side*2),()=>{
-        oval(c,0,0,184,181*Math.abs(Math.cos(a))+8*side,'#091931',0,3*side,'#e6b66e')
-      })
-      c.scale(1,Math.max(.0001,Math.abs(Math.cos(a))))
-      register(c,u<.5?outlook:days)
+      counter(c,s)
+      strike(c,s)
     })
   }
   // The turned glass catches a single moving reflection.
@@ -262,8 +254,10 @@ export function dialCamera(v:View,t:number,s=filmTime(t)){
   const open=closeUp(s),aligned=squareOn(s)
   if(!open&&!aligned)return {x,y,k:scale*zoom,roll,twist}
   const size=Math.min(w*(p?.43:.238),h*(p?.217:.371))/410
-  return {x:mix(x,w*(p?.5:.714),open),y:mix(y,h*(p?.628:.43),open),
-    k:mix(scale*zoom,size,open),roll:roll*(1-aligned),twist:mix(twist,Math.PI,aligned)}
+  const rewind=closeIn(s),wide=Math.min(1.21*Math.min(w,h)/822,scale*1.66)
+  return {x:mix(mix(x,w*(p?.5:.714),open),w*.5,rewind),
+    y:mix(mix(y,h*(p?.628:.43),open),h*.5,rewind),
+    k:mix(mix(scale*zoom,size,open),wide,rewind),roll:roll*(1-aligned),twist:mix(twist,Math.PI,aligned)}
 }
 
 export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
@@ -273,10 +267,12 @@ export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
   const faceOn=Math.abs(Math.cos(twist)),side=Math.sin(twist)
   const cross=ease(35.26,37.83,t)
   const phase=sceneTime(s)
+  wakeSky(c,s)
+  const spin=rewindAngle(s)*.5
   const rings=(front:boolean)=>{
     const open=closeUp(s)
-    armillary(c,435,(.355+Math.sin(phase)*.169)*(1-.62*open),.55+.169*phase,front,6.2,-.137*phase,cross)
-    armillary(c,512,(.704+.247*Math.cos(phase*1.31))*(1-.69*open),-1.08-.144*phase,front,6.86,-.16*phase,cross)
+    armillary(c,435,(.355+Math.sin(phase)*.169)*(1-.62*open),.55+.169*phase+spin,front,6.2,-.137*phase,cross)
+    armillary(c,512,(.704+.247*Math.cos(phase*1.31))*(1-.69*open),-1.08-.144*phase-spin,front,6.86,-.16*phase,cross)
   }
   rings(false)
   const dark=tint(c,0,-386,0,386,'#412a22','#b37839','#563118','#ffe98d','#41251d','#945f2e','#191722')
@@ -290,7 +286,7 @@ export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
     c.save()
     c.translate(side*21*(Math.cos(twist)<0?-1:1),0)
     c.scale(faceOn,1)
-    if(k<4)ring(c,art,1,410,.104*phase)
+    if(k<4)ring(c,art,1,410,.104*phase+spin)
     face(c,art,t,Math.cos(twist)>0?years:days,s,low)
     c.restore()
   }

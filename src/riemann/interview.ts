@@ -1,7 +1,7 @@
 import take from '../../art/riemann/numberphile.json' with {type:'json'}
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {Footage} from '../overture/footage.ts'
-import {type C,type as text,TAU,ease,windowed} from '../overture/paint.ts'
+import {type C,type as text,TAU,windowed} from '../overture/paint.ts'
 import {dissolve,type View} from './light.ts'
 
 // Pause the choreography in two places without changing its tempo.
@@ -15,10 +15,8 @@ export const excerpt={at:insert.at+take.lead,clip:new Footage(take.movie,take.fp
 export const lastFrame=excerpt.at+take.frames/take.fps
 export const outlook=2050-2026
 export const closeUp=(s:number)=>windowed(s,excerpt.at-.61,excerpt.at-.03,lastFrame+.12,lastFrame+1.53)
-export const squareOn=(s:number)=>windowed(sceneTime(s),43.39,43.79,55.12,56.1)
+export const squareOn=(s:number)=>windowed(sceneTime(s),43.39,43.79,59.54,60.4)
 export const imageLevel=(s:number)=>windowed(s,excerpt.at-.21,excerpt.at,lastFrame,lastFrame+.24)
-
-export const comparison=(s:number)=>ease(54.42,55.12,sceneTime(s))
 
 export function documentary(c:C,still:HTMLImageElement|HTMLCanvasElement,s:number,low:boolean){
   // Screen the original, unwarped square frame inside the chapter ring.

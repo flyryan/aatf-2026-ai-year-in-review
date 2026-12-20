@@ -114,6 +114,32 @@ try{
       }
     }finally{c.fill=fill;c.stroke=stroke;c.ellipse=ellipse}
   })
+  // The drum draws the units digit first and recentres when the tens
+  // digit disappears. Read it in screen order, including on a cold seek.
+  await page.evaluate(async at=>{
+    const c=document.querySelector('#screen').getContext('2d')
+    const draw=c.fillText,digits=new Map(),labels=[]
+    c.fillText=function(word,x){
+      if(this.globalAlpha>.95){
+        // The brass edge of a digit shares its column on the tilted dial.
+        const m=this.getTransform()
+        if(/^\d+$/.test(word))digits.set(m.e+m.a*x,word)
+        if(/^(year|years|months|days)$/.test(word))labels.push(word)
+      }
+      return draw.apply(this,arguments)
+    }
+    try{
+      const stops=[[5,'24 years'],[2.86,'1 year'],[2.48,'12 months'],[1.65,'2 months'],[1.25,'60 days'],[-.6,'36 days']]
+      for(const [w,h] of [[960,540],[390,844]]){
+        for(const [delta,expected] of w>h?stops:stops.slice().reverse()){
+          digits.clear();labels.length=0
+          await window.capture(at-delta,w,h)
+          const n=[...digits.keys()].sort((a,b)=>a-b).map(x=>digits.get(x)).join('')
+          if(n+' '+labels.join(' ')!==expected)throw Error('Expected '+expected+' at '+w+'×'+h+', drew '+n+' '+labels)
+        }
+      }
+    }finally{c.fillText=draw}
+  },edit.cuts.days)
   // The camera must not jump backwards from the poster to the opening.
   // Compare only the far bank and water clear of the caption gradient.
   await page.evaluate(async()=>{
@@ -243,7 +269,7 @@ async function contrast([width,height,hold]){
     boxes.push([word,Math.floor(left),Math.ceil(left+span),Math.floor((y-a.actualBoundingBoxAscent)*m.d+m.f),Math.ceil((y+a.actualBoundingBoxDescent)*m.d+m.f)])
   }
   try{
-    for(const at of [1.74,4.7,7,11,37,41.5,45,46.9,50.4,52.52,55.6,58,60.51,63.2,65.2,66,69,72,77.8,82,89,92,94.72,96,98.72,101,103.5,105.4,119,128,133]){
+    for(const at of [1.74,4.7,7,11,37,41.5,45,46.9,50.4,52.52,54.32,59.9,60.51,61.1,63.2,65.2,66,69,72,77.8,82,89,92,94.72,96,98.72,101,103.5,105.4,119,128,133]){
       boxes.length=0
       ink.resetTransform()
       ink.clearRect(0,0,width,height)

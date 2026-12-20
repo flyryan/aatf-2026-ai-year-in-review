@@ -5,7 +5,8 @@ import {view} from '../src/riemann/light.ts'
 import {bound,lights,glass} from '../src/october/shutters.ts'
 import {years,days,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
 import edit from '../art/riemann/edit.json' with {type:'json'}
-import {stageTime,sceneTime,filmTime,imageLevel,comparison,excerpt,lastFrame,outlook} from '../src/riemann/interview.ts'
+import {stageTime,sceneTime,filmTime,imageLevel,excerpt,lastFrame,outlook} from '../src/riemann/interview.ts'
+import {scales,engage,release,dayEnd,durationDrum,rewindAngle,closeIn} from '../src/riemann/rewind.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {pubCamera,pint} from '../src/riemann/tavern.ts'
@@ -97,7 +98,7 @@ test('the October limits close on the axis before the crossing',()=>{
 test('one lamp per year, then one lamp per day between the interview and announcement',()=>{
   assert.equal(years,167)
   assert.equal(days,36)
-  for(const [n,start,end] of [[years,35.95,40.08],[days,44,48.6]]){
+  for(const [n,start,end] of [[years,35.95,40.08],[days,44,stageTime(dayEnd)+.1]]){
     const counts=new Set()
     for(let t=start;t<end;t+=1/120)counts.add(illuminated(t,n))
     assert.deepEqual([...counts],Array.from({length:n+1},(_,i)=>i))
@@ -106,7 +107,9 @@ test('one lamp per year, then one lamp per day between the interview and announc
     const v=view(w,h)
     for(let t=44.52;t<50.48;t+=1/60){
       const {x,y,k}=dialCamera(v,t)
-      assert.ok(v.portrait ? y-361*k>v.h*.32 : x-299*k>v.w*.417)
+      if(closeIn(filmTime(t))>0){
+        assert.ok(x-300*k>0&&x+300*k<v.w&&y-300*k>0)
+      }else assert.ok(v.portrait ? y-361*k>v.h*.32 : x-299*k>v.w*.417)
       assert.ok(y+300*k<v.h)
     }
   }
@@ -135,24 +138,59 @@ test('Numberphile plays at native speed in the stationary glass before 24 years 
     }
   }
   assert.equal(imageLevel(cuts.outlook+.2),0)
-  assert.equal(comparison(cuts.days-.6),0)
-  assert.equal(comparison(cuts.days+.12),1)
+  assert.deepEqual(durationDrum(cuts.outlook).old,{n:24,unit:'years'})
+  assert.deepEqual(durationDrum(cuts.days).old,{n:36,unit:'days'})
   const caption=t=>copyAt(t+edit.hold.duration,1280,720).words
   assert.equal(caption(48.05),'On the Riemann hypothesis')
   assert.ok(!caption(51).includes('Who knows'))
   assert.ok(caption(52.5).includes('Who knows'))
-  assert.equal(caption(53.9),'')
+  assert.equal(caption(53.52),'')
+  assert.ok(caption(54.38).includes('Tao’s estimate for further progress'))
+})
+
+test('the dial counts down durations, seating both sides of the two unit changes',()=>{
+  const expected=[]
+  for(const [start,end,unit] of [[24,1,'years'],[12,2,'months'],[60,36,'days']]){
+    for(let n=start;n>=end;n--)expected.push(n+' '+(n===1?'year':unit))
+  }
+  for(const fps of [30,60]){
+    const seen=[],stops=new Map()
+    let angle=0
+    for(let frame=Math.floor(engage*fps)-fps;frame<release*fps+fps;frame++){
+      const s=frame/fps,{old,next,u}=durationDrum(s)
+      const {n,unit}=u<.5?old:next
+      const value=n+' '+unit
+      if(seen.at(-1)!==value)seen.push(value)
+      if(u===0||u===1)stops.set(value,(stops.get(value)??0)+1)
+      assert.ok(rewindAngle(s)<=angle)
+      angle=rewindAngle(s)
+    }
+    assert.deepEqual(seen,expected)
+    for(const value of ['1 year','12 months','2 months','60 days']){
+      assert.ok(stops.get(value)>=Math.floor(fps*.16),'no pause on '+value)
+    }
+    assert.equal(angle,-8*Math.PI)
+  }
+  assert.ok(Math.abs(rewindAngle(engage+1))<Math.abs(rewindAngle(release-1)-rewindAngle(release)))
+  assert.equal(illuminated(stageTime(release),days),0)
+  assert.equal(illuminated(stageTime(dayEnd),days),36)
 })
 
 test('the orbit leaves room for the captions right up to the flight out of the dial',()=>{
   for(const [w,h] of [[1920,1080],[1512,715],[1366,1024],[1161,1000],[1159,1000],[768,1024],[1080,1920],[390,852]]){
     const v=view(w,h)
-    for(const [start,end,space] of [[36.46,42.15,.35],[43.89,53.35,.35],[54.94,60.81,.39]]){
+    for(const [start,end,space] of [[36.46,42.15,.35],[43.89,54.94,.35],[54.94,55.25,.39],[59.3,61.48,.39]]){
       for(let t=start;t<end;t+=1/60){
         const at=t+edit.hold.duration
         const {x,y,k}=dialCamera(v,stageTime(at),at)
         const radius=525*k // outer band plus its raised edge
-        if(v.portrait){
+        // Once the birds launch the rim drops out of shot. Check the
+        // distance to the corner of the last line through its fade.
+        if(t>60.81){
+          const dx=v.portrait?0:Math.max(0,x-v.w*space)
+          const dy=Math.max(0,y-v.h*(v.portrait?space:.34))
+          assert.ok(Math.hypot(dx,dy)>radius,'orbit touched the caption at '+t)
+        }else if(v.portrait){
           assert.ok(y-radius>v.h*space,'orbit behind type at '+t)
           assert.ok(y+radius<v.h,'orbit below frame at '+t)
         }else{
@@ -640,6 +678,24 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
   }
   assert.equal(sound.meridian.at(-1),readEnd)
   assert.equal(revealYear(sound.years.at(-1)),1)
+  assert.equal(sound.engage,engage)
+  assert.equal(sound.release,cuts.days)
+  assert.equal(sound.rotations.at(-1),-8*Math.PI)
+  sound.rotations.forEach((a,i)=>assert.equal(a,rewindAngle(engage+i/60)))
+  for(const [index,stops] of sound.rewind.entries()){
+    const {from,to,end}=scales[index]
+    assert.equal(stops.length,from-to)
+    assert.equal(stops.at(-1),end)
+    for(const [i,at] of stops.entries()){
+      assert.equal(durationDrum(at).old.n,from-i-1)
+      assert.equal(durationDrum(at-1/1000).old.n,from-i)
+    }
+  }
+  assert.deepEqual(sound.unitChanges.map(s=>{
+    const {old,next,u}=durationDrum(s)
+    assert.ok(Math.abs(u-.5)<.00001)
+    return [old.unit,next.unit]
+  }),[['year','months'],['months','days']])
   assert.equal(sound.shatter,shatter)
   assert.equal(sound.impact,impact)
   assert.equal(sound.cast,cast)
@@ -755,12 +811,12 @@ test('each headline has identical words on a phone and leaves a beat before the 
     }
     prior=words;pause=0
   }
-  assert.equal(headlines,15)
+  assert.equal(headlines,16)
 })
 test('reduced motion keeps Skunky in frame for the catch and waits for each second line',()=>{
   assert.ok(stageTime(stillTime(38.6))>32.4&&stageTime(stillTime(38.6))<33.49)
   assert.ok(stageTime(stillTime(43))<readEnd&&stageTime(stillTime(46))>readEnd)
-  for(const [before,after,copy] of [[51,52.5,'Who knows?'],[53,56,'36 days'],[87,90,'175,187'],[117,119,'margin of error'],[125,128,'that assumption']]){
+  for(const [before,after,copy] of [[51,52.5,'Who knows?'],[52.5,53,'Tao’s estimate'],[59.2,59.6,'36 days'],[87,90,'175,187'],[117,119,'margin of error'],[125,128,'that assumption']]){
     for(const [w,h] of [[1920,1080],[390,844]]){
       assert.ok(!copyAt(stillTime(before+edit.hold.duration),w,h).words.includes(copy))
       assert.ok(copyAt(stillTime(after+edit.hold.duration),w,h).words.includes(copy))
@@ -775,7 +831,9 @@ test('the central measurements retain their meaning and chronology in the film',
   assert.ok(copy(cuts.primes).startsWith(primelights.length+' of the first '+tiles+' numbers are prime.'))
   assert.match(copy(cuts.numberphile+4),/beyond current AI is needed/)
   assert.match(copy(cuts.outlook-.4),/maybe .* in 2050 or something .* Who knows/)
-  assert.match(copy(cuts.days),/36 days after the interview aired/)
+  assert.match(copy(cuts.outlook),/October 15, 2026 Tao’s estimate for further progress/)
+  assert.match(copy(cuts.days),/November 20, 2026 36 days later, Alpöge announced a proof/)
+  assert.match(cues.find(([at])=>at===cuts.days)[1],/36 days after the interview aired/)
   assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
   assert.match(copy(cuts.loom+4),/17 million lines\. One light for each of the 175,187 files/)
   const numbers=readFileSync('riemann.html','utf8').match(/([\d,]+) lines, including ([\d,]+) lines of code and ([\d,]+) blank lines/)

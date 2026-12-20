@@ -119,6 +119,38 @@ def check_stems():
         assert np.corrcoef(source[chunk], speech[chunk])[0, 1] > .97
     assert relative > 8
     print(f"Numberphile in sync at {first:.2f}, voice {relative:.1f} dB above orchestra")
+
+    # Every tooth has one short attack on the visible step. Compare the
+    # high frequencies with the gap immediately before it to exclude the
+    # continuous cello and air.
+    start, stop = q["engage"], q["release"]
+    one, two = q["unitChanges"]
+    assert db(fx[span(cuts["outlook"]+.3, start)]) < -85
+    sections = [db(fx[span(a, b)]) for a, b in ((start, one), (one, two), (two, stop))]
+    assert sections[0] < sections[1] < sections[2] < db(fx[span(stop, stop+.20)])
+
+    def edge(a, b):
+        return db(np.diff(fx[span(a, b)], axis=0))
+
+    assert [len(roll) for roll in q["rewind"]] == [23, 10, 24]
+    for roll in q["rewind"]:
+        for at in roll:
+            assert edge(at-.002, at+.007) > edge(at-.017, at-.007)+4, f"Missing click at {at}"
+
+    # The horn, strings and flute sustain the lit arcs after the hand stops.
+    # Keep the swell audible while limiting the sharp top end of the old chimes.
+    swell = db(fx[span(stop+.37, stop+1.46)])
+    assert -28 < swell < -19, "Missing or overpowering orchestral flourish"
+    assert edge(stop+.37, stop+1.46) < swell-15, "Ringing after the final catch"
+
+    body = fx[span(start+.22, stop-.03)]
+    width = sample_rate//20
+    power = np.mean(body[:len(body)//width*width].reshape(-1, width, 2)**2, axis=1)
+    side = (power[:, 1]-power[:, 0]) / power.sum(axis=1)
+    t = .22+(np.arange(len(side))+.5)*width/sample_rate
+    pointer = np.interp(t*60, np.arange(len(q["rotations"])), q["rotations"])
+    assert np.corrcoef(side, np.sin(pointer))[0, 1] > .7
+    print(f"57 clicks follow the pointer, orchestra rises on 36 days at {stop:.2f}")
     hold = edit["hold"]["duration"]
     offset = hold+edit["interview"]["duration"]
     assert gain(q["receive"]+hold) > 2.1

@@ -3,6 +3,7 @@ import {type C,type as text,windowed,ease} from '../overture/paint.ts'
 import {type View,dissolve} from './light.ts'
 import {stageTime,filmTime,sceneTime} from './interview.ts'
 import {handle,words} from './letter.ts'
+import {closeIn} from './rewind.ts'
 
 export const {duration:length,cuts}=edit
 export const cues:[number,string][]=[
@@ -15,7 +16,7 @@ export const cues:[number,string][]=[
   [cuts.years,'In 1859, Bernhard Riemann linked primes to a set of points. He thought they all lined up. The dial lights up once for every year until 2026, 167 years in all.'],
   [cuts.numberphile,'Terence Tao on the Riemann hypothesis, Numberphile, October 15, 2026. “I mean, something beyond current AI is needed.'],
   [cuts.numberphile+5.28,'So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”'],
-  [cuts.outlook,'2050 was 24 years away.'],
+  [cuts.outlook,'Tao’s estimate for further progress was around 2050, 24 years away. The clock winds back through years, months and days.'],
   [cuts.days,'Alpöge announced a proof just 36 days after the interview aired.'],
   [cuts.duet,'Anthropic mathematician Levent Alpöge and Claude spent six weeks building the proof together. Two paper swallows weave between the telescopes.'],
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
@@ -36,7 +37,7 @@ const stills=[
   [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[cuts.post,20.1],[cuts.letter,cuts.spark-1.2],
   ...[
   [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
-  [36,37.89],[39.15,40.44],[43,46.21],[48.28,50.67],[52,52.58],[53,53.85],[55,58.81],
+  [36,37.89],[39.15,40.44],[43,46.21],[48.28,50.67],[52,52.58],[53,54.37],[59.3,60.32],
   ].map(pair=>pair.map(t=>t+edit.hold.duration)),
   ...[
   [52,55.52],[58,62.74],[64,65.71],[69,71.73],
@@ -47,12 +48,13 @@ const stills=[
 ]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
-function shadow(c:C,{w,h,portrait}:View,a:number){
+function shadow(c:C,{w,h,portrait}:View,a:number,retreat=0){
   dissolve(c,a,()=>{
     // Carry the shade under the last letter on a square tablet, even
     // when the moon passes overhead. Give tall screens back their sky.
     const reach=portrait?Math.min(.575*h,.81*w):.627*w
-    const g=c.createLinearGradient(0,0,portrait?0:reach,portrait?reach:0)
+    const slide=-.76*reach*retreat
+    const g=c.createLinearGradient(portrait?0:slide,portrait?slide:0,portrait?0:reach+slide,portrait?reach+slide:0)
     g.addColorStop(0,'#071424fc')
     g.addColorStop(.33,'#071729f3')
     g.addColorStop(.58,'#081828df')
@@ -103,7 +105,7 @@ export function captions(c:C,v:View,seconds:number){
   const t=stageTime(seconds),elapsed=sceneTime(seconds)
   // One continuous shade across both responses, including the camera
   // move from Skunky’s eye through the surface of the crystal.
-  if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8))
+  if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8),closeIn(seconds))
   if(t<16){
     shadow(c,v,(.67+.33*ease(.22,1.08,t))*(1-ease(14.56,15.39,t)))
     const q=windowed(t,.41,1.12,8.39,8.82)
@@ -143,10 +145,15 @@ export function captions(c:C,v:View,seconds:number){
       },windowed(elapsed,43.16,43.8,52.97,53.35))
     }
     block(c,v,{
+      by:'October 15, 2026',
+      wide:['Tao’s estimate for','*further progress'],
+      narrow:['Tao’s estimate for','*further progress']
+    },windowed(elapsed,53.77,54.01,54.98,55.25))
+    block(c,v,{
       by:'November 20, 2026',
-      wide:['Alpöge announced','a proof just','*36 days','after the interview','aired.'],
-      narrow:['Alpöge announced a proof','*just 36 days','after the interview aired.']
-    },windowed(elapsed,54.94,55.46,60.63,61.16))
+      wide:['*36 days later,','Alpöge announced','a proof.'],
+      narrow:['*36 days later,','Alpöge announced a proof.']
+    },windowed(elapsed,59.3,59.61,61.1,61.48))
     block(c,v,{
       by:'Anthropic',
       wide:['Mathematician','Levent Alpöge and','Claude spent','*six weeks','building the','proof together.'],

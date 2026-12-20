@@ -229,8 +229,7 @@ def sweep(f, times, notes, level):
 
 def clocks(f, q):
     sweep(f, q["years"], [86, 90, 93, 88, 97, 93, 95, 78, 83, 90, 86], -40.73)
-    # Thrust the brass around both sides of the hall as the axle turns
-    # edge-on, then let the second register glow at a much lower density.
+    # Thrust the brass around both sides of the hall as the axle turns edge-on.
     at = q["turn"]
     crosswind(f, at, 1.683, -23.51, (.724, -.46), 3730)
     for side in (-1, 1):
@@ -238,7 +237,6 @@ def clocks(f, q):
         f.add(at-.932, x, -31.39, (side*.774, -side*.533), .799, .744, .214)
     glint(f, at, 81, -34.57, (.56, .03), 1.147, True)
     glint(f, at+.11, 79, -33.96, (.14, -.46), 1.71)
-    sweep(f, [t+music.insert for t in q["days"]], [86, 90, 93, 95, 83, 81, 88, 93, 95, 90, 98], -38.51)
     # The inner wire reads top to bottom over the much quicker sweep.
     # Those seven accents follow the turn in the melody from A to B minor.
     for i, (t, key) in enumerate(zip(q["meridian"], [97, 93, 88, 85, 83, 81, 78])):
@@ -248,7 +246,123 @@ def clocks(f, q):
     f.gleam(last-.13, .775, -43.7, (.22, .056), 81)
 
 
-def numberphile(f):
+# The teeth return quickly from the case. Give the strings a longer
+# reflection from the observatory. Both share the same stereo layout.
+def clock_room(f, layer, at, size, delay, wet):
+    tail = sec(size)
+    for ch, channel in enumerate(layer.T):
+        impulse = f.air(tail, 178, 3100)*np.exp(-6.91*tail/size)
+        impulse /= np.linalg.norm(impulse)
+        early = .82*channel + .37*layer[:, 1-ch]
+        echo = signal.fftconvolve(early, impulse)
+        f.send(at-2, channel, ch)
+        f.send(at-2+delay+.0024*ch, wet*echo, ch)
+
+
+def teeth(f, q, t, pan):
+    start, end = q["engage"], q["release"]
+    case = np.zeros((round((end-start+2.22)*sr), 2))
+    clicks = fx.Track(case, 20261120)
+
+    # Use the dry onset of beads hitting wood for the teeth. Isolate
+    # just one impact per number so the wood cannot rattle between stops.
+    wood = clip("tiles", 1, 145, 7310)
+    spring = clip("switch", 1, 119, 6210)
+
+    def click(source, at, peak, rate, db, place, tail):
+        span = sec(tail+.004)-.004
+        index = (peak + span*rate)*sr
+        x = np.interp(index, np.arange(len(source)), source)
+        x *= smooth((span[-1]-span)/(.88*tail))
+        # Pad to the meter’s 50 ms window after cutting the transient.
+        clicks.add(at-start-.004, np.pad(x, (0, sr//20-len(x))), db, place, .0021, .002, .08)
+
+    hits = [.3771, .5598, .2537, .7806, 1.1248, .9006, 1.2719]
+    for bank, stops in enumerate(q["rewind"]):
+        for i, at in enumerate(stops):
+            seat = i == len(stops)-1
+            hit = hits[(i*3+bank*2+i//7)%len(hits)]
+            rate = .76+.09*np.sin(2.51*i+bank)
+            place = np.interp(at-start, t, pan)
+            click(wood, at, hit, rate, -34.4+.93*np.cos(1.91*i), place, .030)
+            if seat:
+                click(spring, at, .0602, .63+.05*bank, -28.1, place, .032)
+            else:
+                click(spring, at, .0295, rate, -39.8, place, .019)
+    clock_room(f, .84*case, start, .34, .0087, .315)
+
+
+def flourish(f, q):
+    end = q["release"]
+    # Launch one arc through the orchestra with the gold lights. The horn
+    # opens in D. Bowed strings and flute reach A across the change of chord.
+    span = music.hold+music.insert+q["days"][-1]-end
+    layer = np.zeros((round((span+4)*sr), 2))
+    stage = fx.Track(layer, 20261136)
+    for part, key, u, length, db, place, attack in (
+            ("horn", 50, -.05, 1.03, -27.5, -.23, .154),
+            ("horn", 57, .013, 1.66, -29.8, .22, .222),
+            ("cellos", 50, -.02, .74, -29.8, .11, .071),
+            ("violas", 57, .052, .61, -30.3, .03, .121),
+            ("violas", 62, .16, .57, -30.4, -.21, .128),
+            ("violins", 66, .265, .553, -30.7, .3, .109),
+            ("violins", 69, .364, .468, -30.4, -.37, .127),
+            ("violins", 71, .462, .407, -31.9, .43, .103),
+            ("violins", 74, .539, .479, -31.6, -.46, .114),
+            ("violins", 76, .65, 1.234, -30.7, .36, .207),
+            ("flute", 81, .714, 1.121, -30.7, -.14, .22)):
+        notes = music.orch.banks[part]
+        near = min(notes, key=lambda k: abs(k-key))
+        bow, _ = music.orch.source(notes[near][0])
+        t = sec(length)
+        sound = np.interp(sr*t*2**((key-near)/12), np.arange(len(bow)), bow.mean(axis=1))
+        stage.add(u*span, sound, db, place, attack, length*.54, .09)
+    clock_room(f, .85*layer, end, 1.59, .026, .43)
+
+
+def wind_back(f, q):
+    # Pass the same air around the listener with the pointer.
+    # The blue wake falls away as the hand seats at twelve.
+    start, end = q["engage"], q["release"]
+    t = sec(end-start)
+    phase = np.interp(t*60, np.arange(len(q["rotations"])), q["rotations"])
+    turns = phase / phase[-1]
+    pan = .17*(1-turns) + .58*np.sin(phase)
+    drive = .42+.58*turns**.83
+    front = .81-.19*np.cos(phase)
+    for side in (-1, 1):
+        wind = f.air(t, 64, 396) + (.26+.15*turns)*f.air(t, 322, 1640)
+        f.add(start, wind*drive*front, -32.0, pan+.16*side, .28, .076, .21)
+    teeth(f, q, t, pan)
+
+    # The low string is already in motion on the turn out of 24 years.
+    bow, _ = music.orch.source(music.orch.banks["cellos-soft"][50][0])
+    note = bow[sr:sr+len(t)].mean(axis=1)
+    f.add(start, note[::-1]*front, -33.7, pan*.7, .48, .12, .26)
+
+    # Play the resonance of the harp backwards into each change of scale.
+    # D and A hold under the acceleration. Leave out the harp attacks.
+    one, two = q["unitChanges"]
+    for at, length, key, db, place in [
+            (one, one-start, 62, -32.0, -.28),
+            (two, two-one+.53, 69, -33.6, .32),
+            (end, end-two+.89, 62, -30.5, -.24),
+            (end, end-two+.17, 69, -31.8, .29)]:
+        note, _ = music.orch.source(music.orch.banks["harp"][key][0])
+        air = note[round(.142*sr):round(.142*sr)+round(length*sr)].mean(axis=1)
+        f.add(at-length, air[::-1], db, (place, .03), .74*length, .106, .27)
+
+    # A suspended cymbal blooms into the low D at the stroke of twelve.
+    roll = music.pl.wav(music.samples/"Percussion/susCymb1-cresc-Long_v1.wav")
+    peak = np.argmax(signal.fftconvolve((roll**2).mean(axis=1), np.ones(round(.085*sr)), mode="same"))
+    for side, channel in zip((-1, 1), roll.T):
+        swell = channel[peak-len(t):peak+round(.48*sr)]
+        f.add(start, band(swell, 261, 7070), -36.4, .73*side, 1.22, .5, .16)
+    pressure(f, end, 26, -23.1, 1.32)
+    flourish(f, q)
+
+
+def numberphile(f, q):
     # The same room tone and all 224 frames. With one voice in the master
     # the speaker stays in sync during mute, seek and reduced motion.
     take = json.loads((music.art/"numberphile.json").read_text())
@@ -256,11 +370,7 @@ def numberphile(f):
     assert len(voice)*take["fps"] == sr*take["frames"]
     at = music.edit["interview"]["at"] + take["lead"]
     f.add(at, voice, -13.8, 0, .004, .05, 0)
-    # Let the question land. Only the inner register turns this time.
-    glint(f, edit["outlook"]+.36, 86, -36.4, .14, 1.15)
-    crosswind(f, edit["days"]-.25, .721, -30.08, (.14, .22), 2620)
-    f.add(edit["days"]+.052, clip("catch", .8, 168, 3480, .082, .29),
-          -34.12, .15, .014, .105, .18)
+    wind_back(f, q)
 
 
 def wings(f, peaks, chase):
@@ -302,11 +412,12 @@ def wings(f, peaks, chase):
 def waltz(f, q):
     # The folded pieces of the dial take off together. They meet three
     # times on their flight past the moon and reflect in Skunky's eye.
-    glint(f, 50.87, 86, -33.89, (.38, .12), 1.778, True)
     crosswind(f, 51.203, 1.117, -27.16, (.19, -.21), 7670)
     wings(f, q["duet"], False)
+    # Leave the first lift to the paper and air. The high notes enter
+    # on the next pass, once the dial is clear of the frame.
+    crosswind(f, 51.6035, 1.393, -32.43, (-.03, .62), 2460, .84)
     for a, b, first, second, key, db in (
-            (50.907, 52.3, -.03, .62, 81, -38.03),
             (53.157, 54.39, .47, -.45, 86, -39.56),
             (55.036, 56.14, .56, -.48, 90, -39.86),
             (57.773, 58.94, .56, -.52, 83, -38.46),
@@ -561,7 +672,7 @@ def effects():
         if perform not in (evening, horizon, clocks):
             offset += music.insert
         perform(fx.Track(bus[offset*sr:], 20261119+i), q)
-    numberphile(fx.Track(bus, 20261015))
+    numberphile(fx.Track(bus, 20261015), q)
     out = music.o.band(bus[sr*2:], 27, 15800)
     t = np.arange(len(out))/sr
     envelope = 1-smooth((t-15.921)/.076)+smooth((t-edit["post"])/.012)

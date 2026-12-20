@@ -40,9 +40,13 @@ The [listening guide](foley/README.md) covers individual sound cues.
   takes a local copy of the PDF and preserves its footnote marker.
 - The dial holds the [Numberphile clip](numberphile.json) from
   0:50 to 0:58.96. Tao wondered whether people and AI might make further
-  progress together in 2050. He left the date of a full proof open. The
-  dial turns from the 24 years until 2050 to the 36 days between the
-  interview’s release and the announcement.
+  progress together in 2050. He left the date of a full proof open.
+  The [dial](../../src/riemann/rewind.ts) counts down from 24 years to
+  1 year, 12 months to 2 months, then 60 days to 36 days. The month
+  handoff uses a 30-day month. The last reading measures the actual
+  interval between the interview’s release and the announcement.
+  The hand completes four turns at 1:05.30. All 36 lights come on in
+  two arcs that meet at the bottom of the dial.
 - The blue shutters return from [October](../../src/october/shutters.ts).
   The two birds stand for the collaborators. Each light in the hall
   represents one published file. The routes and buildings illustrate how
