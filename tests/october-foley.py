@@ -106,6 +106,16 @@ for cue in marks.returns:
 assert positions[0] < -4 < positions[1] < 0 < positions[2]
 rest = delay+marks.coverTurn[1]
 assert db(rest-.036, rest+.069) > db(rest-.2, rest-.094)+6
+# The first ribbon falls quietly before the impact. The others brush
+# the leather in waves. The detail dies out while we read the quote.
+for _, spine, path in marks.silk:
+    p = np.array(path)
+    assert p.shape == (41, 3) and abs(spine-p[0, 0]) < 4
+    assert np.linalg.norm(p[:, :2]-p[0, :2], axis=1).max() > 40
+solo = db(marks.silk[0][0], marks.answer-.05, 2100, 6500)
+flutter = db(195.95, 197.59, 2100, 6500)
+assert -49 < solo < flutter-2 and -43 < flutter < -36
+assert db(198, 201.6, 2100, 6500) < flutter-16
 assert db(195.65, 197.7) > db(198.6, 202) + 10
 assert db(198.6, 202) < -37
 print(f"Checked 28 shots, {len(attacks)} attacks, 49 pencil marks, two lines and the interview.")

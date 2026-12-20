@@ -14,15 +14,16 @@
 | 2:26–2:44 | The filing unrolls, two brass columns rise and 1,024 lights give way to a chime and 32 replies. |
 | 2:44–2:53 | One binding turns. Light spreads along threads before the room answers on the downbeat at 2:48.2. A single turning page brings in the wind. |
 | 2:53–3:15 | Windmill sails, snow, five footsteps, the fox’s reaction, a real coin ringing faster as it falls flat, columns aligning and two stars |
-| 3:15–3:33 | The first ribbon lifts. A quieter echo marks the other 49 spines. The room falls still for the quote. The volume returns to the desk and the receiver answers three times. |
+| 3:15–3:33 | The first ribbon falls and a quieter echo reaches the other 49 spines. Each rustle follows the speed, position and twist of its ribbon. The room falls still for the quote. The volume returns to the desk and the receiver answers three times. |
 
-The effects samples come from the [July](../../july/foley/README.md) and [September](../../september/foley/README.md) CC0 libraries. Those lists credit each recordist and link to the source. The coin is DavidGreck’s recording. The paper and fibre come from moose13088 and SecureSubset. The illustrated voices were made locally. The documentary recording comes from Numberphile. All three are 48 kHz mono FLACs.
+Most effects samples come from the [July](../../july/foley/README.md) and [September](../../september/foley/README.md) CC0 libraries. Those lists credit each recordist and link to the source. The coin is DavidGreck’s recording. The paper and fibre come from moose13088 and SecureSubset. The illustrated voices were made locally. The documentary recording comes from Numberphile. The four recordings below are 48 kHz mono FLACs.
 
 | Recording | Entry | Production |
 | --- | --- | --- |
 | `numberphile.flac` | 0:30.24 | [Terence Tao on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s), October 15, 2026, 17:25.68–17:34.64. His voice and room tone are from the same take as the picture. |
 | `ready.flac` | 1:20.15 | “Ready to print.” [eSpeak NG](https://github.com/espeak-ng/espeak-ng), American English, 123 words per minute. This is the printer’s screen reader. |
 | `fox.flac` | 2:57.10 | “My paws are freezing!” [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), `af_heart` at 0.92 speed. A variable playback curve lifts the two stressed vowels. This is dialogue for the illustrated fox. |
+| `ribbon.flac` | 3:14.95 | [Cloth - Ribbon rustle by Vrymaa](https://freesound.org/people/Vrymaa/sounds/734619/) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)), 10.480–13.416 seconds of the [high quality MP3](https://cdn.freesound.org/previews/734/734619_13973196-hq.mp3). Each pull uses one of five rustles, timed to peak as the ribbon moves fastest. |
 
 ## Interview source
 

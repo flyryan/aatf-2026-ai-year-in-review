@@ -644,21 +644,45 @@ def carbon(f):
     pass_by(f, 194.48, 1.66, -27.8, (.61, -.31), 1800, 74)
 
 
+def silk(f, mark, brush, solo=False):
+    # Follow the free end of each ribbon. Place one of five real fabric
+    # movements at the fastest part of that particular ribbon’s pull.
+    at, _, path = mark
+    x, y, twist = np.transpose(path)
+    t = sec(1)
+
+    def motion(data):
+        return np.interp(t, np.linspace(0, 1, len(x)), data)
+
+    pan = np.clip(motion(x)/567, -.81, .81)
+    speed = motion(np.hypot(np.gradient(x), np.gradient(y))*(len(x)-1))
+    rush = speed/speed.max()
+    crest = 1.596 if solo else f.rng.choice([.242, 1.128, 1.614, 2.061, 2.658])
+    rate = .54 if solo else f.rng.uniform(.66, 1.14)
+    ix = sr*(crest+(t-t[np.argmax(speed)])*rate)
+    weave = np.interp(ix, np.arange(len(brush)), brush, left=0, right=0)
+    nap = .63+.37*np.abs(motion(twist))
+    sound = weave*nap*rush
+    db = (-33.3 if solo else -42.4)+10*np.log10(speed.max()/420)
+    f.add(at, sound, db, pan, .079, .21, .109)
+
+
 def bookmarks(f):
     marks = cues()
     first, *rest = marks.silk
     # A single loose ribbon lifts. The wave from the red binding returns,
     # softer and lower, then reaches the other forty-nine points of silk.
-    fibre = take("fibre", 1, 97, 2800, end=2.34)
-    f.add(first[0], fibre[sr:sr+round(sr*.4)], -30.5, (.14, -.23), .073, .174)
+    brush = sample(str(library/"ribbon"), band=(251, 5950))
+    silk(f, first, brush, solo=True)
     swell(f, marks.answer, 35, -26.6, -16.4)
+    for mark in rest:
+        silk(f, mark, brush)
     for sign in (-1, 1):
-        ribbons = [p for p in rest if (p[1] < 0) == (sign < 0)]
+        ribbons = [p[:2] for p in rest if (p[1] < 0) == (sign < 0)]
         side = (.1*sign, .61*sign)
-        flecks(f, ribbons, -36.8, side, (), .262, fibre)
-        flecks(f, ribbons, -32.6, side, [59, 62, 66, 71, 74, 78], .374)
-        current(f, marks.answer+.02, 2.57, -31.2, side, 121, 1378, .43)
-    bloom(f, marks.answer, 2.972, -29.2, (-.09, .13), [35, 47, 54, 59], .39)
+        flecks(f, ribbons, -35.7, side, [59, 62, 66, 71, 74, 78], .374)
+        current(f, marks.answer+.02, 2.23, -36.9, side, 121, 1378, .43)
+    bloom(f, marks.answer, 2.972, -31.1, (-.09, .13), [35, 47, 54, 59], .39)
     current(f, 197.42, 5.1, -39.7, (.17, -.16), 112, 740, .35)
     # Leave the quote in the hush before the one book is carried away.
     f.add(202.34, take("card", .87, 147, 3400, .15, .79), -28.4, (.31, -.28), .06, .113)
