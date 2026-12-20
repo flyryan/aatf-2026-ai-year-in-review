@@ -87,6 +87,27 @@ test('one lamp per year, then one lamp per day between the interview and announc
   }
 })
 
+test('the orbit leaves room for the captions right up to the flight out of the dial',()=>{
+  for(const [w,h] of [[1920,1080],[1512,715],[1366,1024],[1161,1000],[1159,1000],[768,1024],[1080,1920],[390,852]]){
+    const v=view(w,h)
+    for(const [start,end,space] of [[36.46,42.15,.35],[43.89,50.81,.39]]){
+      for(let t=start;t<end;t+=1/60){
+        const {x,y,k}=dialCamera(v,t)
+        const radius=525*k // outer band plus its raised edge
+        if(v.portrait){
+          assert.ok(y-radius>v.h*space,'orbit behind type at '+t)
+          assert.ok(y+radius<v.h,'orbit below frame at '+t)
+        }else{
+          assert.ok(x-radius>v.w*space,'orbit behind type at '+t)
+          assert.ok(x+410*k<v.w,'outer gear cropped at '+t)
+        }
+      }
+    }
+    const {x,y,k}=dialCamera(v,50.55),[u,b]=landing(v,50.55)
+    assert.ok(Math.hypot(u-x,b-y-143*k)<1e-5)
+  }
+})
+
 test('both swallows lead with the beak, even on the bank toward the camera',()=>{
   for(const id of [0,1]){
     for(let i=1;i<=(id?423:353);i++){

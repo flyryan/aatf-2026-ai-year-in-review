@@ -231,11 +231,13 @@ function face(c:C,art:Art,t:number,n:number){
 
 export function dialCamera(v:View,t:number){
   const {w,h,portrait:p}=v
-  const q=track(t,[[34.07,0],[35.28,.47,.61],[36.91,.966,.074],[38.1,1],[42.15,.96],[45,1.045,.025],[48,1.063],[49.88,1.01,-.13],[52,0]])
-  const sweepOut=ease(50.53,52.74,t)
-  const x=w*mix(.5,p?.5:.692,q)-sweepOut*w*.41,y=h*(mix(.502,p?.679:.519,q)+sweepOut*1.163)
-  const scale=Math.min(p?w*.878:w*.541,p?h*.557:h*.895)/822
-  const zoom=track(t,[[34.2,.093],[35.21,.47,.687],[36.21,.985,.092],[38.81,1.032],[41.53,1.087],[43.41,.936],[45.74,1],[49.59,1.061,.04],[50.68,1.07,-.04],[52.8,.571]])
+  // Keep the outer brass orbit clear of the last line of type. Pull back
+  // before the two birds leave the glass, then follow their ascent.
+  const q=track(t,[[34.07,0],[35.28,.47,.61],[36.91,.966,.074],[38.1,1],[42.15,.96],[45,1.045,.025],[48,1.063],[50.58,1.05,-.014],[52.32,0]])
+  const sweepOut=ease(50.68,52.74,t)
+  const x=w*mix(.5,p?.5:.708,q)-sweepOut*w*.41,y=h*(mix(.502,p?.684:.519,q)+sweepOut*1.163)
+  const scale=Math.min(p?w*.878:w*.495,p?h*.452:h*.873)/822
+  const zoom=track(t,[[34.2,.093],[35.21,.47,.687],[36.21,.985,.092],[38.81,1.032],[41.53,1.087],[43.41,.936],[45.74,1],[48.23,1.038],[50.68,.943,-.091],[52.8,.571]])
   const roll=track(t,[[34.43,-.68],[36.9,-.018,.02],[39,.01],[41.6,-.02],[43.48,.22],[44.97,.006,-.009],[47,-.008],[50,.011],[52.96,-.37]])
   const twist=track(t,[[34.18,-1.08],[36.95,-.12,.061],[39.12,.044],[41.83,.005],[43.377,1.57,2.63],[44.98,Math.PI+.02],[47.42,Math.PI-.108],[50.5,Math.PI+.02],[52.86,Math.PI-.788]])
   return {x,y,k:scale*zoom,roll,twist}
