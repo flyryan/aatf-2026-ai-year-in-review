@@ -164,9 +164,9 @@ Show the Firefox headline above the idle press for a second. The butterfly glint
 
 **03:47–03:58** · 11 seconds
 
-> Sony’s table tennis robot lost both matches against the pros. By the time Nature published the results, Ace had beaten four pros.
+> Sony’s robot Ace lost both matches against table tennis pros. By the time Nature published the results, Ace had beaten four pros.
 
-Ace drives the second return toward the camera. Skunky catches the ball, then turns his paw to show it. Turn the April 2025 scorecard to the later wins and show the publication date beside it. Bring both back in June. *Four racket hits, three bounces, a catch and the scorecard turning.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
+Ace drives the second return toward the camera. Skunky catches the ball, then turns his paw to show it. Roll April 2025 forward one year to the publication date as the scorecard turns to the later wins. Bring both back in June. *Four racket hits, three bounces, a catch and the scorecard turning.* [Apr 22 · Sony AI](https://ai.sony/archive/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics)
 
 ## May
 

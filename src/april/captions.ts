@@ -4,6 +4,7 @@ import {shots,descriptions} from './copy.ts'
 import {glassCaption} from './glassCaption.ts'
 import {april as cut,comparisonOpacity,dissolve} from './timing.ts'
 import {flightLabel} from './flightLabel.ts'
+import {aceDate} from './aceDate.ts'
 
 export const cues:[number,string][]=[...before,...descriptions]
 const ink='#081929',gold='#ffd17a',ivory='#fff7e3'
@@ -27,7 +28,8 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const next=i===0?cut.flight-.62:shots[index+1]?.at??cut.end+3
   // The workroom and court each fade in with their headline. Let the
   // picture carry the text so a second fade cannot darken it twice.
-  const enter=low||s.at===cut.press||s.at===cut.rally?1:ease(i===0?.23:.05,i===0?.64:.36,late)
+  const enter=low||s.at===cut.press||s.at===cut.rally?1:
+    s.at===cut.results?ease(.47,.84,late):ease(i===0?.23:.05,i===0?.64:.36,late)
   const leave=s.at===cut.flight?comparisonOpacity(t):low||s.at===cut.press?1:1-ease(next-.34,next-.05,t)
   const alpha=enter*leave
   const size=small?Math.min(.0575*w,h*(i===0?.0302:.0332)):Math.min(w*.0294,h*.052)
@@ -54,14 +56,19 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.fillStyle=shade;c.fillRect(0,0,1.1,1.2)
     c.restore()
   }
+  c.translate(x,y)
+  // Only the headlines fade. Keep the date on screen across the change
+  // of camera and the instant when neither headline is showing.
+  const ace=s.at===cut.rally||s.at===cut.results
+  if(ace)aceDate(c,t,size*(small?.665:.615),w*(small?.884:.37),low)
   if(alpha<=0){c.restore();return}
-  c.translate(x,y);c.globalAlpha*=alpha
+  c.globalAlpha*=alpha
   if(i===1){
     flightLabel(c,size,limit,small,late,low)
     c.restore()
     return
   }
-  type(c,s.date,0,0,size*(small?.665:.615),gold,'600 Jet','left',limit)
+  if(!ace)type(c,s.date,0,0,size*(small?.665:.615),gold,'600 Jet','left',limit)
   let top=.29*size
   for(const [j,line] of s.headline.entries()){
     const stress=typeof line!=='string',f=stress?line[1]*size:size
