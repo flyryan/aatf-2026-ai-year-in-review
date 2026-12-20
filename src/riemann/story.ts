@@ -26,9 +26,17 @@ export const cues:[number,string][]=[
   [cuts.earthquake,'“It’s an earthquake throughout mathematics.” Ken Ono.'],
   [cuts.dawn,'A tide of light moves across the city and the sky opens up.']
 ]
-const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72],[34,35.42],[36,40.44],[43,48.81],[51.6,55.52],[58,62.74],[64,65.71],
-  [69,71.73],[75,81.78],[84,87.74],[90,94.72],[98,101.66],
-  [105,110.69],[113,118.61],[121,124.45],[127,130.66],[134,136.81],[140,142.56]]
+// Hold a complete image for each beat when motion is reduced. In the
+// two-stage captions the supporting line still waits for its musical cue.
+const stills=[
+  [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],
+  [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
+  [36,37.89],[39.15,40.44],[43,45.35],[47,48.81],
+  [52,55.52],[58,62.74],[64,65.71],[69,71.73],
+  [75,77.27],[78.6,81.78],[84,87.74],[90,94.72],[98,101.66],
+  [105,106.47],[107.67,110.95],[113,114.59],[116.63,119.88],[121,124.45],
+  [127,130.66],[134,137.46],[139,139.98],[141.6,143.08]
+]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
 function shadow(c:C,{w,h,portrait}:View,a:number){

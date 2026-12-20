@@ -633,13 +633,25 @@ test('each headline has identical words on a phone and leaves a beat before the 
   }
   assert.equal(headlines,13)
 })
+test('reduced motion keeps Skunky in frame for the catch and waits for each second line',()=>{
+  assert.ok(stillTime(32.6)>32.4&&stillTime(32.6)<33.49)
+  assert.ok(stillTime(37)<readEnd&&stillTime(40)>readEnd)
+  for(const [before,after,copy] of [[46,48,'36 days'],[77,80,'175,187'],[107,109,'margin of error'],[115,118,'that assumption']]){
+    for(const [w,h] of [[1920,1080],[390,844]]){
+      assert.ok(!copyAt(stillTime(before),w,h).words.includes(copy))
+      assert.ok(copyAt(stillTime(after),w,h).words.includes(copy))
+    }
+  }
+  assert.ok(stillTime(length)>142.7)
+})
+
 test('the central measurements retain their meaning and chronology in the film',()=>{
   const copy=t=>copyAt(stillTime(t),1280,720).words
   assert.match(copy(cuts.years),/He thought they all lined up/)
   assert.ok(copy(cuts.primes).startsWith(primelights.length+' of the first '+tiles+' numbers are prime.'))
-  assert.match(copy(cuts.numberphile),/getting closer to a proof in 2050.*36 days after the interview aired/)
+  assert.match(copy(cuts.numberphile+4),/getting closer to a proof in 2050.*36 days after the interview aired/)
   assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
-  assert.match(copy(cuts.loom),/17 million lines\. One light for each of the 175,187 files/)
+  assert.match(copy(cuts.loom+4),/17 million lines\. One light for each of the 175,187 files/)
   const numbers=readFileSync('riemann.html','utf8').match(/([\d,]+) lines, including ([\d,]+) lines of code and ([\d,]+) blank lines/)
   assert.ok(numbers)
   const [total,code,blank]=numbers.slice(1).map(s=>Number(s.replaceAll(',','')))
