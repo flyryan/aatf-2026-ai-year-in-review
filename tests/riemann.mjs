@@ -369,7 +369,7 @@ test('the canvas route paints the same numbers, buildings and sky while WebGL is
   }
 })
 
-import {soundCues} from '../tools/riemann-cues.mjs'
+import {glassScore,soundCues} from '../tools/riemann-cues.mjs'
 import {wingCycle} from '../src/riemann/choreography.ts'
 import {cycle} from '../src/riemann/flight.ts'
 
@@ -379,6 +379,9 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
   assert.equal(stop(sound.shut),0)
   assert.equal(sound.shatter,shatter)
   assert.equal(sound.impact,impact)
+  assert.equal(sound.cast,cast)
+  assert.equal(sound.landing,beaconArrival)
+  assert.ok(sound.rings.every((t,i)=>t>(sound.rings[i-1]??beaconArrival)&&t<142.66))
   for(const list of [sound.years,sound.days]){
     assert.ok(list.length===years||list.length===days)
     for(const [i,t] of list.entries()){
@@ -399,5 +402,20 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
     const [x,,z]=flyby(t,v).camera
     const s=highCrossings[i]
     assert.ok(Math.abs(z-overpass(s)(x-road(s)[0])[2])<.0002)
+  }
+})
+
+test('each file sounds on the frame the light reaches it, on all three passes',()=>{
+  const score=glassScore(),{order,seed,xyz,heat}=lattice()
+  assert.equal(score.length,fileCount*7)
+  for(let i=0;i<fileCount;i++){
+    const j=i*7
+    assert.ok(Math.abs(waves(score[j]).reveal-order[i]-seed[i]*17)<.0001)
+    assert.ok(Math.abs(waves(score[j+1]).outbound-order[i])<.0001)
+    assert.ok(Math.abs(waves(score[j+2]).inbound-order[i])<.0001)
+    assert.equal(score[j+3],xyz[i*3])
+    assert.equal(score[j+4],xyz[i*3+1])
+    assert.equal(score[j+5],heat[i])
+    assert.equal(score[j+6],seed[i])
   }
 })

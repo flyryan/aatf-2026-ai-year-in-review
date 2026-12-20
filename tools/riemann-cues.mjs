@@ -7,9 +7,11 @@ import {shut} from '../src/riemann/observatory.ts'
 import {position,wingCycle} from '../src/riemann/choreography.ts'
 import {project} from '../src/riemann/origami.ts'
 import {shatter} from '../src/riemann/crystal.ts'
+import {lattice,fileCount} from '../src/riemann/tracery.ts'
 import {waves} from '../src/riemann/lightfield.ts'
 import {lightsAt,primelights,avenues,flyby,road} from '../src/riemann/causeway.ts'
-import {answer,ignition,highCrossings} from '../src/riemann/viaduct.ts'
+import {answer,ignition,highCrossings,rings} from '../src/riemann/viaduct.ts'
+import {cast,landing} from '../src/riemann/crown.ts'
 import {impact} from '../src/riemann/conduct.ts'
 import {skimming,cycle} from '../src/riemann/flight.ts'
 
@@ -50,7 +52,7 @@ function hours(n){
 }
 export function soundCues(){
   return {
-    shut,shatter,impact,
+    shut,shatter,impact,cast,landing,rings:rings.map(r=>r.on),
     turn:first(42,44,t=>dialCamera(v,t).twist>=Math.PI/2),
     years:hours(years),days:hours(days),
     duet:[...duet(0),...duet(1)].sort((a,b)=>a.t-b.t),
@@ -65,4 +67,25 @@ export function soundCues(){
     chase:[...chase(0),...chase(1)].sort((a,b)=>a.t-b.t)
   }
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))console.log(JSON.stringify(soundCues()))
+
+// Each point contributes a little attack to one of the panes of glass.
+// Seven float64s per light on stdout. Keep this out of the web player.
+export function glassScore(){
+  const {xyz,order,seed,heat}=lattice()
+  const music=new Float64Array(7*fileCount)
+  for(let i=0;i<fileCount;i++){
+    const o=order[i],d=o+17*seed[i],a=i*7
+    music[a]=first(72.16,80.83,t=>waves(t).reveal>=d)
+    music[a+1]=first(83,87,t=>waves(t).outbound>=o)
+    music[a+2]=first(87,90,t=>waves(t).inbound<=o)
+    music[a+3]=xyz[3*i]
+    music[a+4]=xyz[3*i+1]
+    music[a+5]=heat[i]
+    music[a+6]=seed[i]
+  }
+  return music
+}
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  if(process.argv.includes('--glass'))process.stdout.write(Buffer.from(glassScore().buffer))
+  else console.log(JSON.stringify(soundCues()))
+}
