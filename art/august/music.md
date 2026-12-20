@@ -14,7 +14,7 @@ The last bar of [July](../july/music.md) and the first bar of [August](August.ab
 | 0:58 | Nine notes rise as the board fills. The strings carry two more beats as the counter holds at 183. Two turns of the wheel lead into the roll. The bell rings at 1:04.02 and the stadium crowd takes over. |
 | 1:05 | The runner lands twice per beat. The ankle motors sound while the feet are in the air. |
 | 1:11 | The clock rewinds before the second chip starts. |
-| 1:17 | Soft glass notes follow all 95 light paths in stereo. The upper reflections share a D across the changes of harmony. The red group enters in a lower register. |
+| 1:19 | The first arc rises after two seconds on the grid. Soft glass notes follow all 95 light paths in stereo. The upper reflections share a D across the changes of harmony. The red group enters in a lower register. |
 | 1:25 | The high strings return. The camera moves through the hospital monitor and the final chord opens over the Thames. |
 
 ## Rebuild the master
@@ -28,7 +28,7 @@ uv run tools/august-mix.py --master
 npm run august:site
 ```
 
-Run `uv run tests/august-sound.py` after mixing to check timing, pitch contours and the harmony across all five bars of the investigation against the animation. The mixer writes the music, effects and chapter mix to `working/august/mix`. The two seconds of new orchestration that play over July are in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build compares every PCM sample before 9:38 with July and checks the level on both sides of 9:40 in the WAV and AAC. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
+Run `uv run tests/august-sound.py` after mixing to check timing, pitch contours and the harmony from the first moving light through the final trail against the animation. The mixer writes the music, effects and chapter mix to `working/august/mix`. The two seconds of new orchestration that play over July are in `bridge.wav`. Use `--cache-music` only for changes to the effects when the orchestration, lead sheet and tempo are unchanged. The master build compares every PCM sample before 9:38 with July and checks the level on both sides of 9:40 in the WAV and AAC. It replaces `working/august/score.wav` and `public/august/score.m4a` after those checks pass.
 
 | Stereo master | Full 11:13 | August 1:33 |
 | --- | --- | --- |

@@ -86,8 +86,9 @@ def network(f, fx, cues):
               (71, 76, 79, 83, 86, 88, 95),
               (69, 74, 76, 81, 86, 88, 93),
               (71, 74, 79, 83, 86, 91, 95))
-    start = 76.78
-    span = 7.98
+    start = min(p["start"] for p in paths)
+    last_trail = max(p["start"]+1.46*p["travel"] for p in paths)
+    span = last_trail-start+.34
     cloud = np.zeros((round(span*fx.sr),2))
     rnd = np.random.default_rng(726)
     def point(at, degree, pan, power, decay):
@@ -111,12 +112,9 @@ def network(f, fx, cues):
         p = np.clip(pan,-.91,.91)
         cloud[i:i+len(t)] += voice[:,None]*np.sqrt([1-p,1+p])
 
-    # The grid materialises back to front. Tiny individual starts bloom
-    # into one wide chord before any of the links cross the floor.
-    for j in range(34):
-        u = j/33
-        point(start+.15+u*1.49, (j*3+j//7)%6+1, rnd.uniform(-.54,.73),
-              (.19+.38*u)*rnd.uniform(.6,1), .14+.15*u)
+    # Keep the approved voicing of the moving lights. Skip the random
+    # draws for the 34 removed notes on the stationary grid.
+    rnd.bit_generator.advance(154)
     colors = f.rng.random((19,3))
     for j, path in enumerate(paths):
         depth, volume, trail = colors[j//5]
@@ -146,7 +144,7 @@ def network(f, fx, cues):
     cloud *= fx.gain(-24.6)/peak
     for ch in range(2):
         f.send(start,cloud[:,ch],ch)
-    f.gleam(78.82,3.78,-39.7,(.1,.52),74)
+    f.gleam(start,3.78,-39.7,(.1,.52),74)
     # The red group lights up in a lower register of the same chord.
     for k,hz in enumerate((220,293.665,329.628)):
         t = fx.seconds(1.82)
