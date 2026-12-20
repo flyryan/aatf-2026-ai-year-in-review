@@ -40,21 +40,6 @@
     ],
     "action": "A strip of light narrows around the line from August. The full Riemann hypothesis was still open."
   },
-  "tao": {
-    "stamp": "The full Riemann hypothesis",
-    "lines": [
-      "“So maybe some",
-      "combination of humans",
-      "and AIs in 2050 or",
-      "something will make",
-      "a further progress.",
-      "Who knows?”"
-    ],
-    "creditLine": "Terence Tao",
-    "sourceLine": "Numberphile  ·  October 15, 2026",
-    "lead": "I mean, something beyond current AI is needed.",
-    "action": "In a Numberphile interview, Terence Tao responds to the quasi-Riemann result."
-  },
   "withdrawal": {
     "stamp": "Algebraic geometry  ·  October 7",
     "lines": [
@@ -245,7 +230,7 @@
       "Hundreds of papers relied",
       "on that 27-year-old idea."
     ],
-    "detailAt": 166.48,
+    "detailAt": 156.48,
     "action": "A book marked ETH and 1999 opens. A wave of light spreads to shelf after shelf. The hypothesis concerned how quickly computers can solve certain problems."
   },
   "genie": {
@@ -286,7 +271,7 @@
       "the middle of",
       "the field.”"
     ],
-    "detailAt": 197.95,
+    "detailAt": 187.95,
     "action": "Computer scientist Daniel Lokshtanov on the ETH disproof. Fifty red ribbons rise from the shelves.",
     "creditLine": "Daniel Lokshtanov on the ETH result",
     "detail": [

@@ -4,7 +4,7 @@ For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
 Use --riemann for the standalone November feature, with --portrait for phones.
-Use --october for 1086 seconds or --october --chapter for the last 213.
+Use --october for 1076 seconds or --october --chapter for the last 203.
 Use --september for 873 seconds, --chapter for the last 200, or --handoff for the London flight.
 Use --august for the first 673 seconds or --august --chapter for the last 93.
 Use --july for 580 seconds or --july --chapter for the new 82 seconds.
@@ -119,8 +119,9 @@ if opts.puzzle and (not opts.february or opts.chapter):
 january=not (opts.october or opts.september or opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february) and (opts.january or opts.chapter or opts.flight)
 edition="October" if opts.october else "September" if opts.september else "August" if opts.august else "July" if opts.july else "June" if opts.june else "May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
 base="AATF-2026-"+edition
-offset=(873 if opts.october else 673 if opts.september else 580 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
-duration=(1086 if opts.october else 873 if opts.september else 673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
+october=json.loads(Path("art/october/cues.json").read_text()) if opts.october else None
+offset=(october["start"] if opts.october else 673 if opts.september else 580 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
+duration=(october["start"]+october["duration"] if opts.october else 873 if opts.september else 673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
 fps=30
@@ -211,8 +212,7 @@ elif opts.october or opts.september or opts.august or opts.july or opts.june or 
         points.extend(sheet['start']-offset+s['bar']*sheet['beats']*60/sheet['bpm']
                       for s in sheet['shots'] if s['bar'] or not offset)
     if opts.october:
-        sheet=json.loads(Path("art/october/cues.json").read_text())
-        points.extend(sheet['start']+s['start']-offset for s in sheet['shots'] if s['start'] or not offset)
+        points.extend(october['start']+s['start']-offset for s in october['shots'] if s['start'] or not offset)
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]

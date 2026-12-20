@@ -1,8 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import take from '../art/october/numberphile.json' with {type:'json'}
-import {at,start} from '../src/october/timing.ts'
-import {span,bound,axis,aperture,excerpt} from '../src/october/observatory.ts'
+import {at} from '../src/october/timing.ts'
+import {span,bound,axis,aperture} from '../src/october/observatory.ts'
 import {recall,coverTurn,returnCue} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
 
@@ -19,7 +18,7 @@ test('both glass curtains slide on the ellipse and the plotted points stay on th
   }
 })
 
-test('both edges close by one eighth and remain fixed in the Numberphile cutaway',()=>{
+test('both edges close by one eighth and hold through the start of the return to the desk',()=>{
   assert.equal(bound(22.98),span/2)
   let last=span/2
   for(let i=0;i<109;i++){
@@ -27,9 +26,9 @@ test('both edges close by one eighth and remain fixed in the Numberphile cutaway
     assert.ok(b<=last&&b>=3*span/8)
     last=b
   }
-  for(const t of [26.49,29,30,39])assert.equal(bound(t),span*3/8)
+  for(const t of [26.49,29,at.withdrawal,at.withdrawal+.78])assert.equal(bound(t),span*3/8)
   for(const [w,h] of [[320,770],[390,844],[840,868],[1024,576],[2000,700]]){
-    for(const t of [21,26,31,39]){
+    for(const t of [21,26,29,at.withdrawal]){
       const [x,y]=axis(w,h,t)
       assert.ok(x>w*.4&&x<w*.81&&y>h*.28&&y<h*.71)
     }
@@ -54,16 +53,13 @@ test('three different papers return to the left of the open 003 folder on their 
   assert.ok(previous<coverTurn[0]&&coverTurn[0]<coverTurn[1]&&coverTurn[1]<35)
 })
 
-test('the original take fits inside the observatory and ends before the papers return',()=>{
-  assert.equal(excerpt.at,start+at.tao+take.lead)
-  assert.equal(excerpt.clip.duration,take.frames/take.fps)
-  assert.ok(excerpt.at+excerpt.clip.duration<start+at.withdrawal-.7)
-  for(const [w,h] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[2048,800]]){
-    for(let i=0;i<take.frames;i++){
-      const f=aperture(w,h,at.tao+take.lead+i/take.fps)
-      const scale=w/f.width
-      assert.ok(f.left<=154&&(846-f.left)*scale<=w)
-      assert.ok(f.top<=35&&(707-f.top)*scale<h*.93)
+test('the camera moves through the glass into the withdrawal without a hold or jump',()=>{
+  for(const [w,h] of [[390,844],[1080,1080],[1920,1080]]){
+    let last=aperture(w,h,at.withdrawal-.8).width
+    for(let frame=-47;frame<=46;frame++){
+      const width=aperture(w,h,at.withdrawal+frame/60).width
+      assert.ok(width<last&&width>.995*last)
+      last=width
     }
   }
 })

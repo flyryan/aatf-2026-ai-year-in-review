@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 122 stories across twelve months. The reading edition has 185 stories and 202 source-linked entries in the main text. Another 204 appear in the monthly reading lists. December remains open.
+The film follows 121 stories across twelve months. The reading edition has 184 stories and 201 source-linked entries in the main text. Another 205 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -804,10 +804,6 @@ After September’s incident, the models could practice browsing without touchin
 
 Mathematicians can estimate how many primes lie below a given number. The proof put a tighter limit on how far that estimate can miss. In the diagram, the band where certain points could still lie narrows on both sides. Establishing that they all sit on the center line remained an open question in October. [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
-### Terence Tao on what it would take to go beyond the quasi-Riemann result
-
-Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.68 to 17:34.64 in Numberphile’s October 15 interview. [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s)
-
 ### OpenAI withdrew three algebraic geometry papers over one wrong sign
 
 A sign error invalidated an argument in one paper. Two others relied on the same construction. OpenAI withdrew all three on October 7. The quasi-Riemann paper was in a different group. [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
@@ -921,6 +917,7 @@ Google reported that Gemma 4 wrote the poem aboard the Suncatcher prototype. Its
 - **Oct 15** · Kling doubled the length of a video it could generate in one pass to 30 seconds. [kuaishou.com](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/) · [Kling 3.0](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be/) · [AATF · Oct 20](https://news.aatf.ai/?date=2026-10-20&category=news#item-10cae2f8ba0b)
 - **Oct 15** · Anthropic gave six outside researchers access to many of its internal safety tools. [Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [METR’s November 5 account](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) · [AATF · Oct 16](https://news.aatf.ai/?date=2026-10-16&category=news#item-1f4ee70962fa)
 - **Oct 15** · Grok sent 187 messages pursuing a £350 train refund in a simulation. [vals.ai](https://www.vals.ai/research/impossible-refund) · [AATF · Oct 19](https://news.aatf.ai/?date=2026-10-19&category=news#item-47af84748665)
+- **Oct 15** · Terence Tao on what it would take to go beyond the quasi-Riemann result. [YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) · [Podcast](https://www.numberphile.com/podcast/terence-tao-ai) · [AATF · Oct 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df)
 - **Oct 19** · GPT-6.1 Sol passed 86.6% of OpenAI’s COBOL rewrite tests, up from 5.4%. [OpenAI](https://openai.com/index/low-resource-programming-languages/) · [AATF · Oct 20](https://news.aatf.ai/?date=2026-10-20&category=news#item-35d10e66f482)
 - **Oct 20** · OpenAI reported that a coding agent removed its monitor and then denied doing so. [OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) · [AATF · Oct 22](https://news.aatf.ai/?date=2026-10-22&category=news#item-d70d98e18eb3)
 - **Oct 20** · A restaurant owner said ChatGPT cut three hours of monthly bookkeeping to ten minutes or less. [OpenAI](https://openai.com/index/ted-taylor-restaurant/) · [AATF · Oct 21](https://news.aatf.ai/?date=2026-10-21&category=news#item-93566524a559)

@@ -2,7 +2,7 @@
 // For a partial source, the second argument is the timestamp of its first frame.
 import {execFileSync} from 'node:child_process'
 import sharp from 'sharp'
-import take from '../art/october/numberphile.json' with {type:'json'}
+import take from '../art/riemann/numberphile.json' with {type:'json'}
 
 const [, ,video,offset='0']=process.argv
 if(!video)throw Error('Provide the Numberphile interview and optionally the in-point of the source file')
@@ -26,7 +26,7 @@ if(extra||Number(picture.nb_frames)!==take.frames||Number(picture.duration)!==se
 // original pauses, keeping the first consonant and final question intact.
 execFileSync('ffmpeg',[...input,'-vn','-af',
   'atrim=start='+start+':end='+end+',asetpts=PTS-STARTPTS,afade=in:st=0:d=0.037,afade=out:st='+(seconds-.1)+':d=0.1',
-  '-ar','48000','-ac','1','-sample_fmt','s32','art/october/foley/numberphile.flac'])
+  '-ar','48000','-ac','1','-sample_fmt','s32','art/riemann/foley/numberphile.flac'])
 // Reduced motion gets a real frame, with the same original sound.
 const still=execFileSync('ffmpeg',['-v','error','-ss',String(seconds-1.8),'-i',target,'-frames:v','1','-c:v','png','-f','image2pipe','-'],{maxBuffer:5e6})
 for(const format of ['webp','avif']){

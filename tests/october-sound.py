@@ -16,7 +16,7 @@ player = root/"public/october/review.m4a"
 sr = 48000
 
 
-def decode(path, start=0, duration=213):
+def decode(path, start=0, duration=203):
     # Decode from the start so the AAC encoder's priming is removed once.
     data = subprocess.check_output([
         "ffmpeg", "-v", "error", "-i", str(path), "-ss", str(start), "-t", str(duration),
@@ -48,8 +48,8 @@ def check_cut(path, codec, reference):
         assert track["profile"] == "LC" and float(track["start_time"]) == 0
     else:
         assert track["bits_per_sample"] == 24
-    assert track["time_base"] == "1/48000" and int(track["duration_ts"]) == 1086*sr
-    x = decode(path, 871, 215)
+    assert track["time_base"] == "1/48000" and int(track["duration_ts"]) == 1076*sr
+    x = decode(path, 871, 205)
     assert np.max(abs(x)) < .85 and np.max(abs(x[-sr//50:])) < 1.e-5
     # Keep 50 ms windows live across the pickup and launch.
     join = x[:4*sr].reshape(-1, sr//20, 2)
@@ -61,19 +61,17 @@ def check_cut(path, codec, reference):
     else:
         # Each second should line up with the lossless preview. This
         # catches offset, padding and chapter-order errors on the way out.
-        for i in range(213):
+        for i in range(203):
             section = slice(i*sr, (i+1)*sr)
             got, expected = october[section], reference[section]
             assert power(got-expected) < .05*power(expected), i
     mono = october.mean(axis=1)
-    # The first word and the closing question must stay on the same frames
-    # as the original source, including after AAC encoder delay removal.
-    a = round(30.24*sr)
-    for offset in (0, round(7.96*sr)):
-        span = slice(a+offset, a+offset+sr)
-        assert np.corrcoef(mono[span], effects[span])[0, 1] > .8
+    # The orchestra now plays straight from the shutters to the returns.
+    # A splice or silent patch at the old interview cut would be audible.
+    seam = mono[29*sr:31*sr].reshape(-1, sr//20)
+    assert np.min(np.mean(seam**2, axis=1)) > 1e-5
     shots = json.loads((root/"art/october/cues.json").read_text())["shots"]
-    cuts = [row["start"]*sr for row in shots] + [213*sr]
+    cuts = [row["start"]*sr for row in shots] + [203*sr]
     for a, b in zip(cuts, cuts[1:]):
         assert power(mono[a:b]) > .5*power(october[a:b]) > .0002
 
@@ -87,7 +85,7 @@ music = decode(work/"mix/October-Music.wav").mean(axis=1)
 effects = decode(work/"mix/October-Foley.wav").mean(axis=1)
 check_cut(master, "pcm_s24le", preview)
 check_cut(player, "aac", preview)
-for at in (80.15, 177.1):
+for at in (70.15, 167.1):
     a = round(at*sr)
     assert power(effects[a:a+sr]) > 1.5*power(music[a:a+sr])
-print("Verified the 14:31 unchanged prefix, two-second pickup, 3:33 chapter and 18:06 authoring master.")
+print("Verified the 14:31 unchanged prefix, two-second pickup, 3:23 chapter and 17:56 authoring master.")

@@ -12,7 +12,7 @@ Only the mastered stereo track ships with the player.
 | 0:00–0:16 | Open water and rain beyond the pub. Conversations come into focus as the camera passes through the window. Joseph Sardin’s electric switch from the July recordings cuts the room and orchestra at 15.46. A low hum follows the scan line into darkness. |
 | 0:16–0:28 | Two seconds of black in complete silence. Armstrong’s post appears in silence. Room tone returns as the white words emerge from the fading page. |
 | 0:28–0:43 | A single D, then converging brass rails. The shutters meet. The light escapes and each year sounds in its own position on the dial. |
-| 0:43–0:53 | The brass recedes. Terence Tao speaks at 0:44 in the original [Numberphile recording](../../october/numberphile.json). The interview keeps its pauses and its room tone. |
+| 0:43–0:53 | The brass recedes. Terence Tao speaks at 0:44 in the original [Numberphile recording](../numberphile.json). The interview keeps its pauses and its room tone. |
 | 0:53–1:02 | A glint on 24 years, then a soft mechanical catch on 36 days. The 36 lights answer around the dial. |
 | 1:02–1:19 | Two different wing strokes made of paper, cloth and the sound of real wings. The model planets turn as the first trail reaches the spire. The wings recede with distance. The last trace of each bird is in the eye. |
 | 1:19–1:25 | A hollow glass sphere breaks at 1:21.70. Pieces pass on both sides. |
@@ -23,7 +23,14 @@ Only the mastered stereo track ships with the player.
 | 2:14–2:29 | The three arches cast moving echoes over the river. Listen for the near glider on the right as the clouds clear. |
 | 2:29–2:34 | High glass notes rise through the lines on Skunky’s back. A harp answers at his elbow. The spark leaves his paw, reaches the bow, then races up the spire through three rings. The last chord spreads out with the halo. |
 
-## Recordings
+## Interview source
+
+[Terence Tao spoke to Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) in an interview published on October 15, 2026. The picture and `numberphile.flac` come from the same passage, 17:25.68–17:34.64. The excerpt plays from 0:44 to 0:52.96 in the film. Its credit stays beneath the dial.
+
+
+The [cut list](../numberphile.json) sets the in-point, frame count and position in the scene. To recreate the excerpt from a local 1080p25 copy of the original video, run `node tools/riemann-interview.mjs /path/to/interview.mp4`. For a partial copy, append its starting time in seconds. The converter keeps the full height in a fixed square crop, writes 224 silent frames for the player, saves a poster for reduced motion and sends the matching voice to the master. Keep both the name and the dated Numberphile credit on screen.
+
+## Sound effects recordings
 
 These stereo excerpts were trimmed at their original speed and
 transcoded to 48 kHz FLAC. All three were released under

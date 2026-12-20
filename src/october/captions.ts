@@ -21,26 +21,22 @@ function measure(c:C,s:string,font:string){
 // an emphasized result, + starts a smaller line, and the byline follows it.
 export function layout(c:C,w:number,h:number,card:Card){
   const narrow=portrait(w,h),limit=w*(narrow?.885:.371)
-  const storyWidth=narrow?(card.sourceLine?.066:.055):.0297
+  const storyWidth=narrow?.055:.0297
   let small=false,y=0,em=Math.min(w*storyWidth,h*(narrow?.048:.054))
   const top=h*(narrow?.057:.1)
   const lines=[card.stamp,...card.lines]
   if(card.creditLine)lines.push('~'+card.creditLine)
-  const credit=lines.length
-  if(card.sourceLine)lines.push(card.sourceLine)
   const after=lines.length
   if(card.detail)lines.push(...card.detail.map((s,i)=>i?s:'+'+s))
   const rows=lines.map((s,i)=>{
     const gold=s.startsWith('*'),p=s.startsWith('+'),byline=s.startsWith('~')
     if(p)small=true
     const text=s.replace(/^[*+~]/,'')
-    const source=i===credit&&!!card.sourceLine
-    const speaker=byline&&!!card.sourceLine
-    const font=!i||source?'600 Jet':gold?'900 Gotham':'700 Gotham'
-    const k=!i?(narrow?.68:.607):source?.565:speaker?.738:byline?(narrow?.745:.627):gold?1.122:small?.76:1
+    const font=!i?'600 Jet':gold?'900 Gotham':'700 Gotham'
+    const k=!i?(narrow?.68:.607):byline?(narrow?.745:.627):gold?1.122:small?.76:1
     em=Math.min(em,limit/(k*measure(c,text,font)))
-    const color=source?'#eadfcf':!i&&card.quiet?'#f9debd':!i||gold||byline?amber:cream
-    if(i)y+=(speaker?.445:p||byline?.296:i===1?.272:source?.232:.098)+k*.995
+    const color=!i&&card.quiet?'#f9debd':!i||gold||byline?amber:cream
+    if(i)y+=(p||byline?.296:i===1?.272:.098)+k*.995
     return {text,k,font,color,y,late:i>=after}
   })
   em=Math.min(em,h*(narrow?.319:.71)/(y+.03))

@@ -1,5 +1,5 @@
 // Standalone, offline proofs. Each cut has its own release and media.
-import take from '../art/october/numberphile.json' with {type:'json'}
+import take from '../art/riemann/numberphile.json' with {type:'json'}
 import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
 import {releasePage,featureDir,joinScore,master,pages,filmCover} from './previously-film.mjs'
@@ -34,14 +34,13 @@ const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).m
 const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
 const full=cuts.indexOf(latest)>=cuts.indexOf('september')
 const audio=(riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
-const names=riemann?[...media('riemann'),'october/vault.webp','october/numberphile.webp']:navier?
+const names=riemann?[...media('riemann'),'october/vault.webp',take.movie]:navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
   if(i>=0)names.splice(i,1)
 }
-if(names.includes('october/numberphile.webp'))names.push(take.movie)
 if(!names.includes(audio))throw Error('Missing score for '+chapter)
 names.push('brand/aatf.webp')
 if(film){

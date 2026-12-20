@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 import {chromium,webkit} from '@playwright/test'
-import interview from '../art/october/numberphile.json' with {type:'json'}
+import interview from '../art/riemann/numberphile.json' with {type:'json'}
 import edit from '../art/riemann/edit.json' with {type:'json'}
 
 const safari=process.argv.includes('--webkit')

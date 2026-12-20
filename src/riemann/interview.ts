@@ -1,4 +1,4 @@
-import take from '../../art/october/numberphile.json' with {type:'json'}
+import take from '../../art/riemann/numberphile.json' with {type:'json'}
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {Footage} from '../overture/footage.ts'
 import {type C,type as text,TAU,ease,windowed} from '../overture/paint.ts'

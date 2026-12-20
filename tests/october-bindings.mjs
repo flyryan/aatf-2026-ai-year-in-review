@@ -9,6 +9,7 @@ import {jacket} from '../src/october/cases.ts'
 import {margin} from '../src/october/margins.ts'
 import {ring} from '../src/october/resonance.ts'
 import {folioPose} from '../src/october/folio.ts'
+import {stageTime,ids} from '../src/october/timing.ts'
 import captions from '../art/october/captions.json' with {type:'json'}
 
 const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
@@ -109,7 +110,8 @@ test('reflected pages lift from their individual spines as the wave arrives',()=
 test('the returning wave strikes exactly fifty mapped silk roots before they unfurl',()=>{
   assert.equal(annotated.length,50)
   assert.deepEqual(bindings.filter(v=>jacket(v)===jacket(annotated[center])),[annotated[center]])
-  assert.ok(captions.bookmarks.detailAt>Math.max(...annotated.map(v=>timeFor(v.index)))+.3)
+  const detail=stageTime(ids.indexOf('bookmarks'),captions.bookmarks.detailAt)
+  assert.ok(detail>Math.max(...annotated.map(v=>timeFor(v.index)))+.3)
   for(const v of annotated){
     const {x,top,index}=v
     assert.deepEqual([x,top],origins[index])

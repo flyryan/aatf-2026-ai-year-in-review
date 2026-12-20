@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
-import take from '../art/october/numberphile.json' with {type:'json'}
+import take from '../art/riemann/numberphile.json' with {type:'json'}
 
 function tracks(file){
   return JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',file])).streams
@@ -24,7 +24,7 @@ test('the Numberphile excerpt retains the opening pause and synchronizes all 224
   assert.equal(Number(video.duration),take.frames/take.fps)
   const bytes=readFileSync(film)
   assert.ok(bytes.indexOf('moov')>0&&bytes.indexOf('moov')<bytes.indexOf('mdat'))
-  const [audio]=tracks('art/october/foley/numberphile.flac')
+  const [audio]=tracks('art/riemann/foley/numberphile.flac')
   assert.equal(audio.channels,1)
   assert.equal(Number(audio.sample_rate),48000)
   assert.equal(Number(audio.duration_ts),take.frames*48000/take.fps)
@@ -33,4 +33,14 @@ test('the Numberphile excerpt retains the opening pause and synchronizes all 224
     assert.equal(poster.width,video.width)
     assert.equal(poster.height,video.height)
   }
+})
+
+test('the cutaway credits Numberphile and preserves the uncertainty of the answer',()=>{
+  const source=JSON.parse(readFileSync('research/catalog/october.json')).find(s=>s.key==='tao-interview')
+  assert.equal(source.source,take.source+'&t='+Math.floor(take.firstSecond)+'s')
+  assert.match(source.detail,/17:25\.68 to 17:34\.64/)
+  const notes=readFileSync('riemann.html','utf8')
+  assert.ok(notes.includes(source.source.replace('&','&amp;')))
+  assert.match(notes,/Terence Tao.*17:25\.68 to 17:34\.64/)
+  assert.match(notes,/Tao speculated.*2050/)
 })

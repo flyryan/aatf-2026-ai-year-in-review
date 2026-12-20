@@ -25,13 +25,13 @@ export function deskCamera(w:number,h:number,t:number){
 }
 
 export function aperture(w:number,h:number,t:number){
-  const k=travel(t,[[20,1.74],[21.76,1.281],[23.5,1.069],[26.45,1],[30.5,.91],[38.9,.926],[41,1.22]])
+  const k=travel(t,[[20,1.74],[21.76,1.281],[23.5,1.069],[26.45,1],[28.9,.926],[31,1.22]])
   return room(w,h,499,369,676,635,k,.702,.502,.635)
 }
 
 // A single, asymmetric frustum leaves room for the text on either aspect.
 // At the end of the crane the projected glass and the painted glass agree
-// to subpixel precision. The interview can then use the usual 2D camera.
+// to subpixel precision. The shutters can then run on the painted glass.
 export function crane(w:number,h:number,t:number){
   const narrow=portrait(w,h)
   const frame=aperture(w,h,t)

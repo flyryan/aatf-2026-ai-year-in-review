@@ -6,13 +6,13 @@ import {reveal} from '../july/frame.ts'
 import {alpha,flare,portrait} from '../august/stage.ts'
 import {September} from '../september/reel.ts'
 import {cels,type Art,type Shot} from './art.ts'
-import {start,cuts,ids,current,overlap,still,end,stageTime} from './timing.ts'
+import {start,cuts,ids,current,overlap,still,end,at,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis} from './people/index.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
 import {library} from './library.ts'
-import {strip,tao,axis,excerpt} from './observatory.ts'
+import {strip,axis} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
 import {filing,till} from './filing.ts'
 import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
@@ -24,7 +24,7 @@ import {coin,field} from './diorama.ts'
 
 const takes:Record<string,Shot>={
   satellite,firefly,library,strip,withdrawal,storm,ultraviolet,books,physics,
-  tip,printer,letter,scion,cornhole,scam,tao,patient,hiring,php,diagnosis,
+  tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis,
   filing,pandoc,eth,genie,coin,carbon,bookmarks,aurora
 }
 const borrowed:Record<string,string[]>={
@@ -33,7 +33,7 @@ const borrowed:Record<string,string[]>={
 }
 export const artwork:Record<string,string[]>={
   ...skyArt,...peopleArt,firefly:['bell'],library:['desk','reader','listener','shelf','vault'],
-  strip:['vault'],withdrawal:['desk'],tao:['vault','numberphile'],filing:['exchange'],
+  strip:['vault'],withdrawal:['desk'],filing:['exchange'],
   pandoc:['vault'],eth:['shelf'],genie:['fox',...borrowed.january],coin:['farm'],
   carbon:['vault'],bookmarks:['shelf','desk','reader','listener']
 }
@@ -57,7 +57,7 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
     case 'firefly':through([w*(narrow?.404:.64),h*(narrow?.62:.51)],jar(w,h,t),.39);break
     case 'library':throughPage(c,layer,w,h,t);break
     case 'withdrawal':through(axis(w,h,t),subject,0,.32);break
-    case 'storm':through(ledger(w,h,stageTime(next-1,t)),subject,0,.341);break
+    case 'storm':through(ledger(w,h,t),subject,0,.341);break
     case 'printer':through(subject,subject,.082,.386);break
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
@@ -87,12 +87,11 @@ export class October{
   constructor(private canvas:HTMLCanvasElement,private previous:September,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     const entries=ids.map(id=>artwork[id].map(k=>a[k]))
-    const interview=()=>excerpt.clip.prepare()
     entries.forEach((images,i)=>{
       const cut=start+cuts[i],v=overlap[i]
-      const prepare=ids[i]==='tao'?interview:streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:undefined
+      const prepare=streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:undefined
       if(v){
-        scene(cut-v-.05,[...entries[i-1],...images],ids[i-1]==='tao'?interview:prepare)
+        scene(cut-v-.05,[...entries[i-1],...images],prepare)
         scene(cut+v+.05,images,prepare)
       }else scene(cut,images,prepare)
     })
@@ -104,7 +103,7 @@ export class October{
   prepareNext(time:number){
     this.previous.prepareNext(time)
     this.warm(time-start)
-    if(!streaming&&time>start+165&&time<start+172)prepareWeather(this.a)
+    if(!streaming&&time>start+at.genie-8&&time<start+at.genie-1)prepareWeather(this.a)
   }
   private render(c:C,w:number,h:number,t:number,low:boolean){
     const i=current(t)
@@ -119,9 +118,10 @@ export class October{
       layer.save()
       takes[ids[next]](layer,w,h,stageTime(next,t),this.a,false)
       layer.restore()
-      bridge(c,layer,w,h,t,next,ease(cut-span,cut+span,t))
+      bridge(c,layer,w,h,stageTime(next,t),next,ease(cut-span,cut+span,t))
     }else takes[ids[i]](c,w,h,stageTime(i,t),this.a,false)
-    if(t>203.91&&t<206.76)auroralSilk(c,w,h,t)
+    const stage=stageTime(i,t)
+    if(stage>203.91&&stage<206.76)auroralSilk(c,w,h,stage)
   }
   frameAt(time:number,low=false){
     const t=time-start

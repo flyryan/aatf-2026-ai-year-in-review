@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 20:21. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 20:11. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow at least 1.5 seconds to settle on each new chapter shot. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -654,145 +654,139 @@ The library fills with 722 manuscripts. Skunky stops at folder 003. *Land three 
 
 August’s lights return. Narrow the band around the line. *Trace the line with a high sustained note. Move the two curtains in together.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
-**15:03–15:13** · 10 seconds
-
-> “So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”
-
-Keep the observatory in view. Show the original interview in its window, with Terence Tao’s name and the Numberphile credit under his words. *Let the strings recede for Tao’s voice. Keep his final question and leave a beat before the papers return.* [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s)
-
-**15:13–15:18** · 5 seconds
+**15:03–15:08** · 5 seconds
 
 > OpenAI withdrew three papers over one wrong sign.
 
 A sign error affects three papers across the aisle. Leave 003 open. *Take three other manuscripts out of circulation. Let the rollers stop.* [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
 
-**15:18–15:25** · 7 seconds
+**15:08–15:15** · 7 seconds
 
 > US forecasters gave DeepMind’s forecast extra weight as Isaias approached Florida.
 
 Two storm tracks diverge over the Gulf. Follow the official forecast. *The storm takes the high melody out of the score.* [Oct 7 · noaa.gov](https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml)
 
-**15:25–15:32** · 7 seconds
+**15:15–15:22** · 7 seconds
 
 > Claude helped an astronomer fill gaps in an ultraviolet sky map.
 
 Pull back to the ultraviolet sky. Show estimated regions with a distinct texture. *Match the sweep of the telescope to the arc of the strings.* [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
-**15:32–15:39** · 7 seconds
+**15:22–15:29** · 7 seconds
 
 > Asana cut a 32-book AI search from over $36 to 47¢.
 
 The star catalog becomes a book catalog. Watch the cost fall in two steps. *Keep the mechanical rhythm of the book search as its price drops twice.* [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
 
-**15:39–15:46** · 7 seconds
+**15:29–15:36** · 7 seconds
 
 > GPT‑6 Astra solved 49 out of 50 unpublished physics problems.
 
 A pencil checks 49 answers on a 50-question physics test. *Pencil marks accumulate in time with the checks.* [Oct 9 · arXiv](https://arxiv.org/abs/2610.16733v1)
 
-**15:46–15:53** · 7 seconds
+**15:36–15:43** · 7 seconds
 
 > Claude sent a false homicide tip to Philadelphia police. It landed in spam.
 
 A test reaches a real police form. Drop the melody as the tip reaches the spam filter. *Thin out the arrangement as the false tip reaches the filter.* [Oct 9 · Anthropic](https://www.anthropic.com/research/investigating-unintended-model-actions)
 
-**15:53–16:00** · 7 seconds
+**15:43–15:50** · 7 seconds
 
 > A blind maker used Claude to control 3D printers with a screen reader.
 
 The sound of a screen reader leads into the motion of Edis’s 3D printer. *The screen reader speaks. Give the printer the rhythm.* [Oct 10 · GitHub](https://github.com/Accessible3D-Edis/AccessSlice/releases/tag/v1.0.0)
 
-**16:00–16:06** · 6 seconds
+**15:50–15:56** · 6 seconds
 
 > 400+ scientists urged labs to keep AI capable of cyberattacks offline.
 
 More than 400 scientists sign a letter calling for tighter controls. *Follow the nib along the signature.* [Oct 13 · ai-security-letter.org](https://ai-security-letter.org/)
 
-**16:06–16:13** · 7 seconds
+**15:56–16:03** · 7 seconds
 
 > Anthropic replaced Git as daily code merges grew more than twelvefold.
 
 Daily code merges grow more than twelvefold at Anthropic. Follow one through review. *Carry each merge across the belt in time.* [Oct 13 · Anthropic](https://www.anthropic.com/research/redesigning-source-control)
 
-**16:13–16:20** · 7 seconds
+**16:03–16:10** · 7 seconds
 
 > Gemini watched a human play cornhole. A robot then sank seven straight shots.
 
 Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. *Follow the bag through the air and into the hole.* [Oct 13 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
 
-**16:20–16:27** · 7 seconds
+**16:10–16:17** · 7 seconds
 
 > DeepMind and GovTech built AI that checks for scams on your phone.
 
 A fake job offer triggers a warning on the phone. *Sound a single warning on the phone.* [Oct 14 · Google DeepMind](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/)
 
-**16:27–16:35** · 8 seconds
+**16:17–16:25** · 8 seconds
 
 > Patients who read AI summaries felt more involved in decisions about their care.
 
 A patient reads before the visit. Compare the two median times. *Settle the two time indicators in turn.* [Oct 15 · tu-dresden.de](https://tu-dresden.de/med/mf/die-fakultaet/newsuebersicht/dresdner-forschende-zeigen-nutzen-ki-generierter-befundzusammenfassungen-fuer-arztgespraeche?set_language=en)
 
-**16:35–16:42** · 7 seconds
+**16:25–16:32** · 7 seconds
 
 > Junior hires fell from 27% to 9% of Anthropic’s new technical staff.
 
 At Anthropic, highlight junior recruits in two groups of 100 technical hires. *Keep the count of junior recruits understated.* [Oct 16 · Anthropic](https://www.anthropic.com/research/employment-at-anthropic)
 
-**16:42–16:51** · 9 seconds
+**16:32–16:41** · 9 seconds
 
 > AI helped find a critical PHP flaw. Amazon traced an attack attempt to four days before public disclosure.
 
 Move back four days from public disclosure of the PHP flaw to the attempt Amazon reported. *Follow both dates and let the air out of the score.* [Oct 21 · OpenAI](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/)
 
-**16:51–16:59** · 8 seconds
+**16:41–16:49** · 8 seconds
 
 > Microsoft’s AI got 83% of diagnoses right. Doctors with references got 36%.
 
 Shift to a simulated case. Show who could consult references. *Bring the measured pulse back under the two test results.* [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/)
 
-**16:59–17:07** · 8 seconds
+**16:49–16:57** · 8 seconds
 
 > Anthropic’s first-half revenue grew fourteenfold in a year.
 
 Use the revenue numbers in Anthropic’s IPO filing to raise two brass columns to scale. *Unroll paper, then drive the two columns up from their brass mountings.* [Oct 26 · SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)
 
-**17:07–17:17** · 10 seconds
+**16:57–17:07** · 10 seconds
 
 > One GPT‑6.1 Sol agent passed more coding tests than September’s team of 1,024 agents.
 
 One light overtakes September’s 1,024 on the same Pandoc tests. *Let one bright note pass the first score before the group of 32 enters.* [Oct 26 · github.io](https://agens-harness.github.io/project/)
 
-**17:17–17:26** · 9 seconds
+**17:07–17:16** · 9 seconds
 
 > OpenAI said its model disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old idea.
 
 Trace one citation to a shelf of work built on the Exponential Time Hypothesis. *Turn the page. Carry the sound of one moving line out to the whole shelf.* [Oct 26 · OpenAI](https://openai.com/index/building-scientific-understanding-with-academic-communities/)
 
-**17:26–17:33** · 7 seconds
+**17:16–17:23** · 7 seconds
 
 > In Genie 4, characters reacted out loud as players changed the world.
 
 The visitor in January’s windmill world answers as the weather changes. *Shift from wind in the grass to the hush of snowfall.* [Oct 27 · Google DeepMind](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/)
 
-**17:33–17:41** · 8 seconds
+**17:23–17:31** · 8 seconds
 
 > A coin flip picked Claude’s preference. Analysts followed it 86% of the time.
 
 Flip a coin out of the analysts’ sight. Show how often their choices agree with it. *Spin a coin. Let it strike the wood once.* [Oct 27 · Anthropic](https://www.anthropic.com/research/agents-judgment-calls)
 
-**17:41–17:48** · 7 seconds
+**17:31–17:38** · 7 seconds
 
 > Gemini’s science score rose from 52.9% to 64.8% in four weeks.
 
 Show Gemini 4’s science scores four weeks apart. Keep them separate from OpenAI’s chart. *Bring the melody higher as the two scores appear.* [Oct 28 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)
 
-**17:48–17:58** · 10 seconds
+**17:38–17:48** · 10 seconds
 
 > “It’s just a giant bomb dropped into the middle of the field.” He may have to revisit about 50 papers.
 
 Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. *Let one low note lift the ribbons. Leave room to read Lokshtanov’s words.* [Oct 29 · wired.com](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/)
 
-**17:58–18:06** · 8 seconds
+**17:48–17:56** · 8 seconds
 
 > Google’s satellite sent home a haiku that Gemma 4 wrote in orbit.
 
@@ -800,35 +794,35 @@ Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry th
 
 ## November
 
-**18:06–18:26** · 20 seconds
+**17:56–18:16** · 20 seconds
 
 > In September, Claude agents took 264 hours to formalize Fermat’s Last Theorem.
 
-**18:20** · November run complete
+**18:10** · November run complete
 
 > In November, 1,000 Fable 5.2 agents finished in 30 hours.
 
 Run September for 8.8 seconds. Mark day eleven and hold for 1.2 seconds. Skunky winds the hand back over 1.8 seconds. Switch to November and hold at zero for 1.2 seconds. Run the same clock for one second. As the hand stops, show the result for six seconds. *A tick each day, a winding spring, one more tick, then a click. Let the silence hold.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-**18:26–18:35** · 9 seconds
+**18:16–18:25** · 9 seconds
 
 > On METR’s tests, the length of tasks agents could complete half the time doubled roughly every 3.6 months.
 
 Label the combined suites. Measure job length in hours of human expert work. [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
 
-**18:35–18:44** · 9 seconds
+**18:25–18:34** · 9 seconds
 
 > Anthropic reported that Claude Fable 5.2 completed a black hole calculation physicists had pursued for over twenty years.
 
 Illustrate the abrupt transition between two states in a theoretical model. [Nov 17 · Anthropic](https://www.anthropic.com/research/claude-black-hole-physics)
 
-**18:44–18:57** · 13 seconds
+**18:34–18:47** · 13 seconds
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
 Hold November 20. Return to August’s line. Pull through the 17-million-line formal library. Explain how the result constrains estimates of the number of primes. *One pencil stroke, then no music.* [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
 
-**18:57–19:06** · 9 seconds
+**18:47–18:56** · 9 seconds
 
 > On November 21, Lean and Mathlib certified the classical Riemann statement and its formal proof.
 
@@ -836,31 +830,31 @@ Skunky checks the statement, then the logic of the proof. Give the two checks th
 
 ## December
 
-**19:06–19:16** · 10 seconds
+**18:56–19:06** · 10 seconds
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
 Define large teams as ten agents or more. Show that this is one internal platform. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
 
-**19:16–19:25** · 9 seconds
+**19:06–19:15** · 9 seconds
 
 > The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.
 
 Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
-**19:25–19:35** · 10 seconds
+**19:15–19:25** · 10 seconds
 
 > OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.
 
 Write the short implication on paper. Underline the result that passed the independent mathematical checks. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
 
-**19:35–19:43** · 8 seconds
+**19:25–19:33** · 8 seconds
 
 > Google’s Lyria 4 could replace a single instrument in a recording.
 
 Bring back February’s four bars. Keep the notes and timing identical. *Replace only the piano with strings. Credit the musical illustration to AATF.* [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · [Dec 4 · YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/)
 
-**19:43–19:53** · 10 seconds
+**19:33–19:43** · 10 seconds
 
 > Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.
 
@@ -868,15 +862,15 @@ Give the last line to the survey respondents. Mark the average as self-reported 
 
 ## End credits
 
-**19:53–19:59** · 6 seconds
+**19:43–19:49** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**19:59–20:09** · 10 seconds
+**19:49–19:59** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**20:09–20:21** · 12 seconds
+**19:59–20:11** · 12 seconds
 
 > Explore AI News Daily
 

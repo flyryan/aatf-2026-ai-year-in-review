@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 202,
+    "inCopy": 201,
     "selected": 406,
     "stories": 460,
     "prior": 99,
-    "words": 10168,
-    "scenes": 185,
+    "words": 10115,
+    "scenes": 184,
     "daily": 450,
     "links": 474,
     "firsthand": 442,
     "sources": 616,
-    "guidedScenes": 122,
-    "guidedSeconds": 1221,
+    "guidedScenes": 121,
+    "guidedSeconds": 1211,
     "through": "2026-12-15"
   },
   "records": [
@@ -7515,7 +7515,7 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df"
       ],
-      "place": "Chapter"
+      "place": "More dates"
     },
     {
       "id": "w72",

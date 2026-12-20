@@ -1,6 +1,6 @@
 // Only stage the approved player and its media. The default Vite build,
 // public directory and research archive also contain other projects.
-import take from '../art/october/numberphile.json' with {type:'json'}
+import october from '../art/october/cues.json' with {type:'json'}
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels} from '../src/october/art.ts'
@@ -17,8 +17,8 @@ const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
 const film=process.argv.includes('--film')
-const localDuration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S',september:'PT14M33S',october:'PT18M6S'}[cut]
-const duration=film?iso(({august:673,september:873,october:1086})[cut]+lead):localDuration
+const localDuration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S',september:'PT14M33S',october:iso(october.start+october.duration)}[cut]
+const duration=film?iso(({august:673,september:873,october:october.start+october.duration})[cut]+lead):localDuration
 const media=review?cut:'overture'
 const bundle=film?join(featureDir,'release'):'working/'+media+'/release'
 const site=process.env.REVIEW_OUTPUT||'working/overture/site'
@@ -72,7 +72,6 @@ if(review){
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
   if(included.includes('october')){
     chapters.october=octoberCels
-    copy('public',take.movie)
   }
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){

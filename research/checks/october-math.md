@@ -1,6 +1,6 @@
 # October 2026 · When OpenAI published 722 math papers
 
-Give this story **52 seconds across the month**. Open on the third folder in the collection. End at the desk of a computer scientist who wondered how much of his own work he would have to revisit.
+Give this story **42 seconds across the month**. Open on the third folder in the collection. End at the desk of a computer scientist who wondered how much of his own work he would have to revisit.
 
 ## October 6 · The first delivery · 9 seconds
 
@@ -23,16 +23,6 @@ Pick up the lights we left in August. Back then, Claude proved that at least 67.
 The illustration answers a different question each time. August counted the share on the line. October narrowed the area where any other points could lie. Use the September 30 manuscript released on October 6 for the boundaries at ⅛ and ⅞. Keep the fractions off screen. November still has the full Riemann hypothesis to resolve.
 
 [August’s result](https://www.anthropic.com/research/riemann-zeta) · [Quanta’s interviews with mathematicians who studied the proof](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/) · [AATF · October 8](https://news.aatf.ai/?date=2026-10-08&category=social#item-b76bab004867) · [AATF · October 21](https://news.aatf.ai/?date=2026-10-21&category=reddit#item-13fe3cf59998)
-
-## October 15 · Terence Tao on what might come next · 10 seconds
-
-**Terence Tao, mathematician · Numberphile · October 15**
-
-The brass window now carries [Tao’s original Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) directly after the quasi-Riemann result. He speculates about further progress on the full problem. Keep the final “Who knows?” and the October 15 date with the credit as we step out of calendar order.
-
-Use 17:25.68–17:34.64 of the video, 224 frames at 25 fps. The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. The next scene returns to October 7 and a different group of papers.
-
-[AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [Simons Foundation’s October 15 announcement of support for researchers studying AI results](https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/)
 
 ## October 7 · A correction · 5 seconds
 
@@ -67,6 +57,16 @@ Return to the shelf. Put one bookmark in a paper, then let a single low note set
 In the same interview, computer scientist Victor Lagerkvist said he planned to return to problems he had set aside. As the pages settle, Skunky pulls an old problem from the shelf and opens it on his desk. Follow the ribbon between the pages into the aurora over Svalbard. Bring the high strings back as the satellite replies.
 
 The quote concerns the ETH announcement. The count was Lokshtanov’s estimate of the work he might have to reconsider. Avoid a literal explosion or a claim that 50 papers had been retracted. Save the blackout for [November](millennium-cues.md).
+
+## November callback · Terence Tao’s October 15 interview · 10 seconds
+
+**Terence Tao, mathematician · Numberphile · October 15**
+
+The November dial shows [Tao’s original Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) just before the time comparison. He speculates about further progress on the full problem. Keep the final “Who knows?” and the October 15 date with the credit.
+
+Use 17:25.68–17:34.64 of the video, 224 frames at 25 fps. The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. The dial turns from the 24 years until 2050 to the 36 days between the interview’s release and Alpöge’s announcement on November 20.
+
+[AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [Simons Foundation’s October 15 announcement of support for researchers studying AI results](https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/)
 
 ## How to check the size of the first release
 

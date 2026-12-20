@@ -12,7 +12,7 @@ This is the longest story of September. Come back to the glass from the opening.
 
 The third-longest of the three features spans two announcements. [OpenAI shared a large collection of results on October 6](https://openai.com/index/sharing-ai-progress-in-mathematics/), including the quasi-Riemann hypothesis. Pick up August’s lights on a line. Narrow the region where the remaining lights can be, and leave the gap to the line clearly visible. Save the company’s separate announcement about the Exponential Time Hypothesis for [October 26](https://news.aatf.ai/?date=2026-10-27&category=news#item-7bfcccc7d821).
 
-Immediately after the October 6 result, let the music recede under [Terence Tao’s own voice on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s). Credit Numberphile and show the interview’s October 15 release date under his name. The video excerpt runs from 17:25.68 to 17:34.64. In the [official podcast](https://www.numberphile.com/podcast/terence-tao-ai) the passage runs approximately 18:45–18:54. Tao speculates that humans and AI might make further progress together in 2050. Keep “Who knows?” to convey that uncertainty.
+In November, as the dial turns, let the music recede under [Terence Tao’s own voice on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s). Credit Numberphile and show the interview’s October 15 release date under his name. The video excerpt runs from 17:25.68 to 17:34.64. In the [official podcast](https://www.numberphile.com/podcast/terence-tao-ai) the passage runs approximately 18:45–18:54. Tao speculates that humans and AI might make further progress together in 2050. Keep “Who knows?” to convey that uncertainty.
 
 ## November 20 · Levent Alpöge and Claude
 

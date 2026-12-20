@@ -60,28 +60,13 @@
       }
     },
     {
-      "title": "Terence Tao on what it would take to go beyond the quasi-Riemann result",
-      "copy": "Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.68 to 17:34.64 in Numberphile’s October 15 interview.",
-      "refs": [
-        "tao-interview"
-      ],
-      "film": {
-        "order": 5,
-        "option": 2,
-        "seconds": 10,
-        "line": "“So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”",
-        "move": "Keep the observatory in view. Show the original interview in its window, with Terence Tao’s name and the Numberphile credit under his words.",
-        "sound": "Let the strings recede for Tao’s voice. Keep his final question and leave a beat before the papers return."
-      }
-    },
-    {
       "title": "OpenAI withdrew three algebraic geometry papers over one wrong sign",
       "copy": "A sign error invalidated an argument in one paper. Two others relied on the same construction. OpenAI withdrew all three on October 7. The quasi-Riemann paper was in a different group.",
       "refs": [
         "withdraw"
       ],
       "film": {
-        "order": 6,
+        "order": 5,
         "option": 1,
         "seconds": 5,
         "line": "OpenAI withdrew three papers over one wrong sign.",
@@ -96,7 +81,7 @@
         "isaias"
       ],
       "film": {
-        "order": 7,
+        "order": 6,
         "option": 11,
         "seconds": 7,
         "line": "US forecasters gave DeepMind’s forecast extra weight as Isaias approached Florida.",
@@ -111,7 +96,7 @@
         "galex"
       ],
       "film": {
-        "order": 8,
+        "order": 7,
         "option": 22,
         "seconds": 7,
         "line": "Claude helped an astronomer fill gaps in an ultraviolet sky map.",
@@ -126,7 +111,7 @@
         "book-search"
       ],
       "film": {
-        "order": 9,
+        "order": 8,
         "option": 23,
         "seconds": 7,
         "line": "Asana cut a 32-book AI search from over $36 to 47¢.",
@@ -141,7 +126,7 @@
         "theo-phys"
       ],
       "film": {
-        "order": 10,
+        "order": 9,
         "option": 12,
         "seconds": 7,
         "line": "GPT‑6 Astra solved 49 out of 50 unpublished physics problems.",
@@ -156,7 +141,7 @@
         "philly"
       ],
       "film": {
-        "order": 11,
+        "order": 10,
         "option": 8,
         "seconds": 7,
         "line": "Claude sent a false homicide tip to Philadelphia police. It landed in spam.",
@@ -171,7 +156,7 @@
         "access-slice"
       ],
       "film": {
-        "order": 12,
+        "order": 11,
         "option": 7,
         "seconds": 7,
         "line": "A blind maker used Claude to control 3D printers with a screen reader.",
@@ -186,7 +171,7 @@
         "letter-offline"
       ],
       "film": {
-        "order": 13,
+        "order": 12,
         "option": 19,
         "seconds": 6,
         "line": "400+ scientists urged labs to keep AI capable of cyberattacks offline.",
@@ -201,7 +186,7 @@
         "scion"
       ],
       "film": {
-        "order": 14,
+        "order": 13,
         "option": 15,
         "seconds": 7,
         "line": "Anthropic replaced Git as daily code merges grew more than twelvefold.",
@@ -216,7 +201,7 @@
         "apollo-argon"
       ],
       "film": {
-        "order": 15,
+        "order": 14,
         "option": 18,
         "seconds": 7,
         "line": "Gemini watched a human play cornhole. A robot then sank seven straight shots.",
@@ -231,7 +216,7 @@
         "c6"
       ],
       "film": {
-        "order": 16,
+        "order": 15,
         "option": 20,
         "seconds": 7,
         "line": "DeepMind and GovTech built AI that checks for scams on your phone.",
@@ -246,7 +231,7 @@
         "clinic-dresden"
       ],
       "film": {
-        "order": 17,
+        "order": 16,
         "option": 10,
         "seconds": 8,
         "line": "Patients who read AI summaries felt more involved in decisions about their care.",
@@ -261,7 +246,7 @@
         "w72"
       ],
       "film": {
-        "order": 18,
+        "order": 17,
         "option": 17,
         "seconds": 7,
         "line": "Junior hires fell from 27% to 9% of Anthropic’s new technical staff.",
@@ -276,7 +261,7 @@
         "php-alert"
       ],
       "film": {
-        "order": 19,
+        "order": 18,
         "option": 5,
         "seconds": 9,
         "line": "AI helped find a critical PHP flaw. Amazon traced an attack attempt to four days before public disclosure.",
@@ -291,7 +276,7 @@
         "c8"
       ],
       "film": {
-        "order": 20,
+        "order": 19,
         "option": 14,
         "seconds": 8,
         "line": "Microsoft’s AI got 83% of diagnoses right. Doctors with references got 36%.",
@@ -306,7 +291,7 @@
         "w75"
       ],
       "film": {
-        "order": 21,
+        "order": 20,
         "option": 27,
         "seconds": 8,
         "line": "Anthropic’s first-half revenue grew fourteenfold in a year.",
@@ -324,7 +309,7 @@
         "pandoc-sol"
       ],
       "film": {
-        "order": 22,
+        "order": 21,
         "option": 4,
         "seconds": 10,
         "line": "One GPT‑6.1 Sol agent passed more coding tests than September’s team of 1,024 agents.",
@@ -339,7 +324,7 @@
         "eth"
       ],
       "film": {
-        "order": 23,
+        "order": 22,
         "option": 3,
         "seconds": 9,
         "line": "OpenAI said its model disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old idea.",
@@ -357,7 +342,7 @@
         "m91"
       ],
       "film": {
-        "order": 24,
+        "order": 23,
         "option": 16,
         "seconds": 7,
         "line": "In Genie 4, characters reacted out loud as players changed the world.",
@@ -372,7 +357,7 @@
         "co-op"
       ],
       "film": {
-        "order": 25,
+        "order": 24,
         "option": 9,
         "seconds": 8,
         "line": "A coin flip picked Claude’s preference. Analysts followed it 86% of the time.",
@@ -387,7 +372,7 @@
         "m97"
       ],
       "film": {
-        "order": 26,
+        "order": 25,
         "option": 21,
         "seconds": 7,
         "line": "Gemini’s science score rose from 52.9% to 64.8% in four weeks.",
@@ -402,7 +387,7 @@
         "eth-reaction"
       ],
       "film": {
-        "order": 27,
+        "order": 26,
         "option": 3,
         "seconds": 10,
         "line": "“It’s just a giant bomb dropped into the middle of the field.” He may have to revisit about 50 papers.",
@@ -420,7 +405,7 @@
         "suncatcher-reply"
       ],
       "film": {
-        "order": 28,
+        "order": 27,
         "option": 6,
         "seconds": 8,
         "line": "Google’s satellite sent home a haiku that Gemma 4 wrote in orbit.",
@@ -453,14 +438,15 @@
     "scent",
     "m89",
     "s52",
-    "maia"
+    "maia",
+    "tao-interview"
   ],
   "shot": "Follow a satellite into orbit. Enter a library where Skunky opens folder 003. Hundreds of papers pour up to the dome. Return to the shelves when Daniel Lokshtanov considers how many of his own papers he might have to revisit. Follow a ribbon into the northern lights as the satellite replies.",
   "indexTitle": "OpenAI released 722 math papers written by one AI model",
   "summary": "One OpenAI model wrote 722 math papers. In another release, OpenAI reported a result that called 27 years of work into question. In orbit, Google’s satellite used Gemma 4 to send a poem home.",
   "caption": "OpenAI grouped 722 manuscripts into 372 families. Three papers in folder 003 dealt with the quasi-Riemann hypothesis.",
   "spot": "s50",
-  "seconds": 213,
-  "direction": "Give each return to the library a different scale. The first release fills the room. The second sends one researcher back to his own shelf. Keep Terence Tao’s remarks tentative. Let the satellite carry the melody through to November.",
+  "seconds": 203,
+  "direction": "Give each return to the library a different scale. The first release fills the room. The second sends one researcher back to his own shelf. Follow the October 6 result directly with the October 7 corrections. Save the interview for November. Let the satellite carry the melody through to November.",
   "feature": "s50"
 }

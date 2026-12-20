@@ -19,9 +19,7 @@ take, sample, seat, pass_by = sep.take, sep.sample, sep.seat, sep.pass_by
 bloom, luster = sep.bloom, sep.luster
 library = sep.library.parents[1]/"october"/"foley"
 sheet = json.loads((library.parent/"cues.json").read_text())
-interview = json.loads((library.parent/"numberphile.json").read_text())
-voice_at = next(r["start"] for r in sheet["shots"] if r["id"] == "tao") + interview["lead"]
-voice_span = interview["frames"]/interview["fps"]
+genie_start = next(r["start"] for r in sheet["shots"] if r["id"] == "genie")
 
 
 def small_switch(f, at, db, pan, rate=1):
@@ -422,14 +420,6 @@ def scam(f):
     current(f, 100.82, 3.61, -34.6, (.21, -.24), 69, 367)
 
 
-def tao(f):
-    # Preserve the interview's own room and pauses. The picture is silent
-    # so play, mute and seek always have a single source of sound.
-    voice = sample(str(library/"numberphile"))
-    assert len(voice) == round(sr*voice_span)
-    f.add(voice_at, voice, -13.8, 0, .004, .05, 0)
-
-
 def patient(f):
     f.add(114.19, sample("sheet", 1.36), -27.5, (.31, -.21))
     paper(f, 114.5, -26.1, -.21, .9)
@@ -593,11 +583,11 @@ def crunch(f, at, side, weight):
     f.thump(at+.05, 97, -27.1+weight, side, .066)
 
 
-def under_fox(bus, db):
-    # Work from 176–179 s of picture. Both stems have a two-second pickup.
-    offset = (2+176)*sr
+def under_fox(bus, db, start=genie_start):
+    # Both stems have a two-second pickup. The voice enters 4.1 s into the scene.
+    offset = (2+start+3)*sr
     part = bus[offset:offset+3*sr]
-    t = sec(3)-(177.1-176)
+    t = sec(3)-1.1
     phrase = np.interp(t, [-.39, .02, 1.1, 1.68], [0, 1, 1, 0])
     part *= 10**(db*phrase[:, None]/20)
 
@@ -612,7 +602,7 @@ def genie(f):
         f.gleam(175.31, 1.75, -32.4, (.23*sign, .53*sign), 76+5*sign, 4)
     for i, at in enumerate((176.67, 177.32, 178.01, 178.62, 179.31)):
         crunch(f, at, -.32+i*.16, (-.2, .82, 0, 1.1, -1.11)[i])
-    under_fox(f.bus, -4.4)
+    under_fox(f.bus, -4.4, 173)
     voice = sample(str(library/"fox"), band=(102, 9530))
     f.add(177.1, voice, -14.67, -.075, .008, .067, .128)
 
@@ -732,7 +722,7 @@ def perform():
     events = {
         "satellite": (0, satellite), "firefly": (5, firefly),
         "library": (12, library_shot), "strip": (21, strip),
-        "tao": (30, tao), "withdrawal": (30, withdrawal), "storm": (35, storm),
+        "withdrawal": (30, withdrawal), "storm": (35, storm),
         "ultraviolet": (42, ultraviolet), "books": (49, books),
         "physics": (56, physics), "tip": (63, tip),
         "printer": (70, printer), "letter": (77, letter),
@@ -748,12 +738,15 @@ def perform():
     assert {name: mark for name, (mark, _) in events.items()} == {
         row["id"]: row.get("stage", row["start"]) for row in sheet["shots"]
     }
-    bus = np.zeros(((2+sheet["duration"])*sr, 2), dtype=np.float32)
+    # Each scene plays in its own stage coordinates, including effects
+    # that cross a cut. Reserve enough pre-roll for the earliest shift.
+    trim = max(row.get("stage", row["start"])-row["start"] for row in sheet["shots"])
+    bus = np.zeros(((2+trim+sheet["duration"])*sr, 2), dtype=np.float32)
     for row in sheet["shots"]:
         mark, play = events[row["id"]]
-        delay = row["start"] - mark
+        delay = trim + row["start"] - mark
         assert delay >= 0
         play(sep.july["Track"](bus[delay*sr:], 20261000+mark))
     bus[-sr:] *= ease((sec(1)[::-1]-.045)/.91)[:, None]
     assert np.isfinite(bus).all()
-    return bus
+    return bus[trim*sr:]

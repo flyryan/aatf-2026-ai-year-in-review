@@ -89,11 +89,11 @@ def check_stems():
 
     # Compare the actual dialogue against the source, including the
     # pauses and the last question. Never infer sync from file lengths.
-    take = json.loads((art.parent/"october/numberphile.json").read_text())
+    take = json.loads((art/"numberphile.json").read_text())
     first = edit["interview"]["at"] + take["lead"]
     region = span(first, first+take["frames"]/take["fps"])
     source = np.frombuffer(subprocess.check_output([
-        "ffmpeg", "-v", "error", "-i", str(art.parent/"october/foley/numberphile.flac"), "-f", "f32le", "-"
+        "ffmpeg", "-v", "error", "-i", str(art/"foley/numberphile.flac"), "-f", "f32le", "-"
     ]), "<f4")
     speech = fx[region].mean(axis=1)
     relative = db(speech) - db(music[region])

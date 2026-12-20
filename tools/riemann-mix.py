@@ -244,7 +244,7 @@ def clocks(f, q):
 def numberphile(f):
     # The same room tone and all 224 frames. With one voice in the master
     # the speaker stays in sync during mute, seek and reduced motion.
-    take = json.loads((music.art.parent/"october"/"numberphile.json").read_text())
+    take = json.loads((music.art/"numberphile.json").read_text())
     voice = read("numberphile")
     assert len(voice)*take["fps"] == sr*take["frames"]
     at = music.edit["interview"]["at"] + take["lead"]

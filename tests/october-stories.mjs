@@ -4,7 +4,6 @@ import {readFileSync} from 'node:fs'
 import edit from '../art/october/cues.json' with {type:'json'}
 import captions from '../art/october/captions.json' with {type:'json'}
 import outline from '../research/outline/10.json' with {type:'json'}
-import take from '../art/october/numberphile.json' with {type:'json'}
 import catalog from '../research/2026-catalog.json' with {type:'json'}
 
 test('October’s dated headlines, timecodes, source buttons and accessible notes agree',()=>{
@@ -23,7 +22,7 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
     const {lines,stamp,detail=[],action}=captions[id]
     assert.equal(film.line,[...lines,...detail].map(s=>s.replace(/^[*+]/,'')).join(' '))
     assert.ok(film.line.split(/\s+/).length*60 <= (film.seconds-1.5)*150,id)
-    assert.ok((id==='tao'?captions.tao.sourceLine:stamp).includes('October '+day))
+    assert.ok(stamp.includes('October '+day))
     assert.ok(action&&film.sound)
     const record=records.get(refs[0])
     assert.equal(Number(record.date.slice(-2)),day)
@@ -36,20 +35,16 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
   for(const key of outline.also){
     assert.ok(!visits.has(key)&&reader.includes(records.get(key).title.replaceAll('&','&amp;')),key)
   }
-  assert.equal(outline.also.length,24)
+  assert.equal(outline.also.length,25)
   assert.ok(visits.has('w75'))
   assert.ok(outline.also.includes('terra')&&outline.also.includes('kling4')&&outline.also.includes('mistral-release'))
 })
 
-test('the QRH cutaway credits the original video and preserves the uncertainty of the answer',()=>{
-  const source=JSON.parse(readFileSync('research/catalog/october.json')).find(s=>s.key==='tao-interview')
-  assert.equal(source.source,take.source+'&t='+Math.floor(take.firstSecond)+'s')
-  assert.match(source.detail,/17:25\.68 to 17:34\.64/)
-  assert.match(captions.tao.lead,/^I mean, something beyond current AI/)
-  assert.equal(captions.tao.creditLine,'Terence Tao')
-  assert.equal(captions.tao.sourceLine,'Numberphile  ·  October 15, 2026')
-  assert.match(captions.tao.stamp,/full Riemann hypothesis/)
-  assert.match(captions.tao.lines.join(' '),/humans and AIs in 2050 .*further progress\. Who knows\?”$/)
+test('the October source remains dated, with no duplicate video or jump to a removed shot',()=>{
+  const reader=readFileSync('october.html','utf8')
+  assert.ok(outline.also.includes('tao-interview'))
+  assert.ok(reader.includes('Numberphile interview at 17:25'))
+  assert.ok(!reader.includes('id="story-tao-interview"'))
 })
 
 test('leave time to read each detail after the main ETH headline',()=>{

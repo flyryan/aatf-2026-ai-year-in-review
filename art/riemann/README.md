@@ -35,7 +35,7 @@ The [listening guide](foley/README.md) covers individual sound cues.
   camera moves from the post to a sentence set in the original PDF’s
   letterforms. [The extraction script](../../tools/riemann-note.mjs)
   takes a local copy of the PDF and preserves its footnote marker.
-- The dial holds the [Numberphile clip](../october/numberphile.json) from
+- The dial holds the [Numberphile clip](numberphile.json) from
   0:44 to 0:52.96. Tao wondered whether people and AI might make further
   progress together in 2050. He left the date of a full proof open. The
   dial turns from the 24 years until 2050 to the 36 days between the
