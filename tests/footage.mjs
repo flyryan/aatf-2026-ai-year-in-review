@@ -59,3 +59,36 @@ test('A video insert follows the soundtrack, handles pauses and exports exact fr
   assert.equal(clip.frame('poster',false),'poster')
   await assert.rejects(clip.capture(1),/Cannot decode/)
 })
+
+test('a phone refusing muted play keeps the last picture between manual decodes',async t=>{
+  const v=Object.assign(new EventTarget(),{
+    paused:true,readyState:2,currentTime:.02,videoWidth:960,videoHeight:960,
+    play(){return Promise.reject(new DOMException('Low power','NotAllowedError'))}
+  })
+  const copies=[]
+  const canvas={getContext:()=>({drawImage:video=>copies.push(video.currentTime)})}
+  globalThis.document={createElement:tag=>tag==='video'?v:canvas}
+  globalThis.window={setTimeout}
+  t.after(()=>{delete globalThis.window;delete globalThis.document})
+  const clip=new Footage('film/clip.mp4',25,218)
+  const ready=clip.prepare()
+  v.dispatchEvent(new Event('loadeddata'))
+  await ready
+  clip.sync(0,true,()=>{})
+  await Promise.resolve()
+  clip.sync(.04,true,()=>{})
+  assert.deepEqual(copies,[.02])
+  assert.equal(v.currentTime,.06)
+  v.readyState=1
+  assert.equal(clip.frame('poster',false),canvas)
+  assert.equal(clip.frame('poster',true),'poster')
+  v.readyState=2
+  assert.equal(clip.frame('poster',false),v)
+  clip.sync(4.35,false,()=>{})
+  assert.deepEqual(copies,[.02,.06],'a paused scrub also preserves the last picture')
+  v.readyState=1
+  assert.equal(clip.frame('poster',false),canvas)
+  clip.sync(12,true,()=>{})
+  v.readyState=1
+  assert.equal(clip.frame('poster',false),'poster')
+})

@@ -9,6 +9,7 @@ export class Footage {
   private loading?:Promise<void>
   private video?:HTMLVideoElement
   private manual=false
+  private held?:HTMLCanvasElement
   private redraw?:()=>void
 
   constructor(path:string,fps:number,frames:number){
@@ -39,7 +40,8 @@ export class Footage {
 
   frame(still:HTMLImageElement,low:boolean){
     const v=this.video
-    return !low&&v&&!v.error&&v.readyState>=2?v:still
+    if(low||!v||v.error)return still
+    return v.readyState>=2?v:this.held??still
   }
 
   pause(){
@@ -56,7 +58,7 @@ export class Footage {
   sync(t:number,running:boolean,redraw:()=>void){
     const v=this.video
     if(!v||v.error)return
-    if(!this.visible(t)){this.pause();return}
+    if(!this.visible(t)){this.pause();this.held=undefined;return}
     // WebKit can reach the last sample a tick before the score. Play on
     // an ended element restarts the clip, so hold its final exposure instead.
     const last=this.duration-1/this.fps
@@ -67,7 +69,18 @@ export class Footage {
     if(!play&&!v.paused)v.pause()
     if(v.readyState>=1&&!v.seeking){
       const target=this.exposure(t)
-      if(Math.abs(v.currentTime-target)>(play?.075:.002))v.currentTime=target
+      if(Math.abs(v.currentTime-target)>(play?.075:.002)){
+        // A seek can take the decoder below HAVE_CURRENT_DATA. In particular,
+        // manual playback must never interleave the poster with live frames.
+        if(v.readyState>=2&&v.videoWidth&&v.videoHeight){
+          const frame=this.held??=document.createElement('canvas')
+          if(frame.width!==v.videoWidth||frame.height!==v.videoHeight){
+            frame.width=v.videoWidth;frame.height=v.videoHeight
+          }
+          frame.getContext('2d',{alpha:false})!.drawImage(v,0,0)
+        }
+        v.currentTime=target
+      }
     }
     // In low-power mode muted play can be disallowed. Keep sampling the
     // source at the score position instead of freezing on the poster.
