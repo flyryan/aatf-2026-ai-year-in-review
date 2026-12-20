@@ -685,8 +685,10 @@ def check_mix(x, foley):
 
     assert len(x) == len(foley) == duration*sr
     assert np.isfinite(x).all()
-    # Exact zeros from the blackout through the arrival of the tweet.
-    assert not np.any(x[edit["black"]*sr:edit["post"]*sr])
+    # Let the strings decay into black, then hold silence through the title.
+    quiet = music.edit["switchOff"] + music.HALL_TAIL
+    assert edit["black"] < quiet < edit["later"]
+    assert not np.any(x[round(quiet*sr):edit["post"]*sr])
     assert not np.any(x[-480:])
     marks = list(edit.values())+[duration]
     for a, b in zip(marks, marks[1:]):
@@ -695,7 +697,9 @@ def check_mix(x, foley):
         level = rms(x[clip])
         loss = rms(x[clip].mean(axis=1))-level
         print(f"{a:6g}  mix {level:6.1f}   mono {loss:+.1f}   foley {sfx:6.1f} dB")
-        if a in (edit["black"], edit["later"]):
+        if a == edit["black"]:
+            assert -55 < level < -45 and sfx < -135 and loss > -4.5
+        elif a == edit["later"]:
             assert level < -135
         elif a in (edit["post"], edit["letter"]):
             assert -71 < level < -38

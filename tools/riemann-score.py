@@ -20,6 +20,7 @@ import warnings
 
 import numpy as np
 from scipy import ndimage, signal
+from scipy.interpolate import PchipInterpolator
 from scipy.io import wavfile
 
 july = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("july-mix.py"))))
@@ -31,6 +32,7 @@ samples, stems = out / "samples", out / "mix"
 art = s.ROOT / "art/riemann"
 edit = json.loads((art / "edit.json").read_text())
 duration, cuts = edit["duration"], edit["cuts"]
+HALL_TAIL = 1.25
 insert = edit["leadIn"]
 hold = edit["hold"]["duration"]
 # The interview and the longer paper dissolve precede the downbeat at the spark.
@@ -601,8 +603,8 @@ def bass_air():
 
 
 def question():
-    # Keep the opening pulse under Tao. Hold the last suspension
-    # through “Who knows?” until the second contact of the switch.
+    # Keep the opening pulse under Tao. Swell on the suspension
+    # after “Who knows?” until the second contact of the switch.
     harmony, line = orch.read_sheet(art / "Question.abc", 172, 9)
     start = at(10)
     beat = (edit["switchOff"] - start) / (4 * len(harmony))
@@ -636,6 +638,68 @@ def question():
             pl.drum(f"BDrumNewhit_v6_rr{bar+1}_Sum", t, -19.9, .018, .334, .716, -2.92, .48)
 
 
+def concert_hall(score):
+    """Let the last A ring into black. Only the music feeds the hall."""
+    hit = round(edit["switchOff"] * sr)
+    lead = round(.91 * sr)
+    tail = score[hit:hit + round(HALL_TAIL * sr)]
+    t = np.arange(len(tail)) / sr
+    source = score[hit-lead:hit+round(.1*sr)]
+    u = (np.arange(len(source)) - lead) / sr
+    send = s.smooth((u+.91)/.23) * s.smooth((.095-u)/.12)
+    source = o.band(source * send[:, None], 112, 8400)
+
+    # Stagger the wall reflections between ears. The high frequencies
+    # fade first, leaving the lower strings in the room.
+    predelay, decay = .032, 2.60
+    bands = [(135, 430, 1.09, .71), (392, 1048, 1, 1),
+             (976, 2500, .83, 1.14), (2130, 6900, .54, 1.25)]
+    taps = [1, 1.32, 1.57, 1.76, 2.21, 2.64, 3.09, 3.37]
+    polarity = [-1, 1, 1, -1, 1, 1, -1, -1]
+    room = np.empty_like(tail)
+    random = np.random.default_rng(20261220)
+    for ear in range(2):
+        lag = np.arange(lead + len(tail))/sr - predelay*(1+.065*ear)
+        arrival = s.smooth(lag/(.042 + predelay*.75))
+        ir = np.zeros_like(lag)
+        for lo, hi, ratio, level in bands:
+            noise = o.band(random.normal(size=len(lag)), lo, hi)
+            ir += level * noise * arrival * np.exp(-6.91*lag/(ratio*decay))
+        ir /= np.linalg.norm(ir)
+        for j, tap in enumerate(taps):
+            delay = predelay*tap + .00071*((j+ear) % 2)
+            ir[round(delay*sr)] += polarity[j]*(.21-.017*j)
+        feed = .78*source[:, ear] + .22*source[:, 1-ear]
+        room[:, ear] = signal.fftconvolve(feed, ir)[lead:lead+len(tail)]
+
+    def db(x):
+        return 10*np.log10(1.e-16 + np.mean(x*x))
+
+    # Balance the stereo field against the final bow, keeping the body
+    # of the chord present when the two channels play through one speaker.
+    crest = db(score[hit-round(.1*sr):hit])
+    early = (t > .11) & (t < .26)
+    mid = room.mean(axis=1)
+    side = o.band((room[:, 0]-room[:, 1])*.5, 238, 6720)
+    mid *= amp(-db(mid[early]))
+    side *= .71 * amp(-db(side[early]))
+    wet = np.column_stack((mid+side, mid-side))
+    wet *= amp(crest - 5.45 - db(wet[early]))
+    fade = s.smooth(t/.109) * s.smooth((HALL_TAIL-t)/(.245*HALL_TAIL))
+    tail += wet * fade[:, None]
+
+    # Follow one continuous decay through the overlap with the existing
+    # room. A second peak here would sound like a new bow stroke.
+    times = np.array([.045, .130, .215, .325, .445, .580, .780])
+    widths = np.clip(times*.41, .048, .152)
+    levels = [db(tail[abs(t-at) < width]) for at, width in zip(times, widths)]
+    target = crest - 4.35 - (times-.12)*60/decay
+    target[0] = crest - 2.15
+    trim = np.clip(target-levels, -4, 4)
+    gain = PchipInterpolator([0, *times, t[-1]], [0, *trim, trim[-1]])
+    tail *= amp(gain(t))[:, None]
+
+
 def perform():
     seats()
     o.FRAMES = (duration + 2) * sr
@@ -664,12 +728,12 @@ def perform():
     x = o.band(o.mix[2*sr:], 29, 16450)
     o.mix = o.hall = o.room = None
     t = np.arange(len(x)) / sr
-    # Hold the dialogue level all the way to the switch. Let the hall
-    # power fall with the scan line. Leave two AAC frames for the
-    # encoder's overlapping windows so the blackout stays silent.
-    duck = s.smooth((t-first+.88)/1.12)
+    # The swell and near reflections follow the scan line. The longer
+    # concert hall return comes after the stereo balance below.
+    duck = s.smooth((t-first+.88)/1.12) * s.smooth((off-t)/.48)
+    lift = s.smooth((t-off+.525)/.51)
     tail_end = black - 2*1024/sr
-    level = amp(-7.1 * duck) * np.sqrt(s.smooth((tail_end-t)/(tail_end-off)))
+    level = amp(-7.1 * duck + 2.4 * lift) * np.sqrt(s.smooth((tail_end-t)/(tail_end-off)))
     level += s.smooth((t-cuts["spark"]+.01)/.059)
     level *= s.smooth(t/.15) * s.smooth((duration-.018-t)/.639)
     # Widen around the centered voice, then return to the original
@@ -686,8 +750,9 @@ def perform():
     side = signal.sosfilt(signal.butter(1, 98, btype="highpass", fs=sr, output="sos"), side)
     x[:, 0], x[:, 1] = mid+side, mid-side
     x *= level[:, None] * .724
+    concert_hall(x)
     assert len(x) == duration*sr and np.isfinite(x).all()
-    assert not np.any(x[cuts["black"]*sr:(cuts["spark"]-1)*sr])
+    assert not np.any(x[round((off+HALL_TAIL)*sr):(cuts["spark"]-1)*sr])
     assert np.max(abs(x)) < .97, "Clipping before the mix"
     return x
 

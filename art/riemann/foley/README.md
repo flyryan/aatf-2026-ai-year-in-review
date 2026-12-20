@@ -1,7 +1,7 @@
 # November at the observatory
 
 [Tomorrow](../Tomorrow.abc) carries into [nine more bars](../Question.abc)
-at the observatory. The orchestra rests from blackout through the
+at the observatory. The orchestra rests after the final chord through the
 announcement, then returns at the footnote and plays through the end
 of the 166-second film. The
 [conductor](../../../tools/riemann-score.py) keeps the orchestra on the
@@ -13,8 +13,8 @@ Only the mastered stereo track ships with the player.
 | --- | --- |
 | 0:00–0:13 | Rain beyond the pub gives way to conversation. A rising sound follows the circle on Thorne’s coaster. |
 | 0:13–0:19 | The pub fades as October’s blue shutters narrow. The strings carry the opening rhythm into the interview at 172 beats per minute. |
-| 0:19–0:29 | The melody slows over the moving cellos and violas, leaving the centre clear for Terence Tao. Keep the strings at the same level through the pause after “Who knows?” Joseph Sardin’s electric switch snaps at 0:28.46. The hall reverb and the low hum fade with the scan line. Both reach silence by 0:29. |
-| 0:29–0:50 | Two seconds of black, then three seconds of “36 days later…” alone. The Twitter chirp introduces Armstrong’s post. A low swell follows the ink turning white and fades before the credit. A low resonance returns under the camera move. |
+| 0:19–0:29 | The melody slows over the moving cellos and violas, leaving the centre clear for Terence Tao. The strings swell in the pause after “Who knows?” Joseph Sardin’s electric switch snaps at 0:28.46. The TV hum fades with the scan line. |
+| 0:29–0:50 | The picture holds on black for two seconds. Only the strings ring out in the concert hall, fading to silence by 0:29.71. “36 days later…” appears at 0:31. Three seconds later, the Twitter chirp introduces Armstrong’s post. A low swell follows the ink turning white and fades before the credit. A low resonance returns under the camera move. |
 | 0:50–1:06 | A single D, then converging brass rails. The shutters meet. The light escapes and each year sounds in its own position on the dial. |
 | 1:06–1:14 | Harp follows the start of each path. The air moves with each point of light. The cymbal swells until the two meet at 1:11.30. A key and a steel drawer land together. A soft D6 rings above the catch. Fragments of wind chimes follow the brightest sparks as they clear the rim. |
 | 1:14–1:31 | Two different wing strokes made of paper, cloth and the sound of real wings. The model planets turn as the first trail reaches the spire. The wings recede with distance. The last trace of each bird is in the eye. |
