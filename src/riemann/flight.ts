@@ -55,7 +55,7 @@ export function posture(id:Paper,t:number,g:Flight):Pose{
   return {at,side,heading,roll,size:2.916*ease(rail,124.58,t)}
 }
 
-const cycle=(id:Paper,t:number)=>TAU*((t-124)*(id?1.78:1.65)+.079*Math.sin(t*3.016)+id*.162)
+export const cycle=(id:Paper,t:number)=>TAU*((t-124)*(id?1.78:1.65)+.079*Math.sin(t*3.016)+id*.162)
 const flap=(id:Paper,t:number)=>.26+.58*Math.cos((t-126.73)*.79+id*.548)**2+.24*pulse(t,135.8,1.306)
 const point=(g:Flight,x:Vec):Point=>[g.x+g.f*x[0]/x[2],g.y+g.f*x[1]/x[2]]
 

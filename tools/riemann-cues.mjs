@@ -1,0 +1,68 @@
+// Sound editing list. Read the times and stereo positions directly
+// from the same scene functions that drive the two layouts in the player.
+import {fileURLToPath} from 'node:url'
+import {view} from '../src/riemann/light.ts'
+import {dialCamera,days,years,illuminated} from '../src/riemann/ephemeris.ts'
+import {shut} from '../src/riemann/observatory.ts'
+import {position,wingCycle} from '../src/riemann/choreography.ts'
+import {project} from '../src/riemann/origami.ts'
+import {shatter} from '../src/riemann/crystal.ts'
+import {waves} from '../src/riemann/lightfield.ts'
+import {lightsAt,primelights,avenues,flyby,road} from '../src/riemann/causeway.ts'
+import {answer,ignition,highCrossings} from '../src/riemann/viaduct.ts'
+import {impact} from '../src/riemann/conduct.ts'
+import {skimming,cycle} from '../src/riemann/flight.ts'
+
+const v=view(1920,1080)
+function first(a,b,test){
+  if(!test(b)||test(a))throw new Error(`Missing cue between ${a} and ${b}`)
+  for(let i=0;i<23;i++){
+    const m=(a+b)/2
+    if(test(m))b=m
+    else a=m
+  }
+  return b
+}
+function wings(id,start,end,cadence,place){
+  const phase=t=>cadence(id,t)/(2*Math.PI)
+  const downs=[]
+  // Fastest downstroke of the outer paper fold, slightly behind the elbow.
+  for(let p=Math.ceil(phase(start)-.55)+.55;p<phase(end);p++){
+    const t=first(start,end,q=>phase(q)>=p)
+    downs.push({id,t,...place(t)})
+  }
+  return downs
+}
+function duet(id){
+  return wings(id,50.85,id?64.76:63.14,wingCycle,t=>{
+    const p=position(id,t)
+    return {pan:Math.tanh(project(p)[0]*.71),z:p[2]}
+  })
+}
+function chase(id){
+  return wings(id,124.45,138.49,cycle,t=>{
+    const p=flyby(t,v).world(skimming(id,t))
+    return {pan:Math.tanh(2.31*(p.x/v.w-.5)),z:p.z}
+  })
+}
+function hours(n){
+  return Array.from({length:n},(_,j)=>first(35,49,t=>illuminated(t,n)>j))
+}
+export function soundCues(){
+  return {
+    shut,shatter,impact,
+    turn:first(42,44,t=>dialCamera(v,t).twist>=Math.PI/2),
+    years:hours(years),days:hours(days),
+    duet:[...duet(0),...duet(1)].sort((a,b)=>a.t-b.t),
+    checks:[first(83,85,t=>waves(t).outbound>=0),first(89,90,t=>waves(t).inbound<=0)],
+    primes:primelights.map(n=>({n,t:lightsAt(n)})),
+    forks:avenues.map(a=>({start:ignition(a.at),end:answer(a.at,a.len),side:a.side})),
+    arches:highCrossings.map(s=>first(126,135,t=>{
+      const [x,,z]=flyby(t,v).camera
+      // The crossbeams are at a slight diagonal to the road.
+      return z<=-s-.118*(x-road(s)[0])
+    })),
+    chase:[...chase(0),...chase(1)].sort((a,b)=>a.t-b.t)
+  }
+}
+if(process.argv[1]===fileURLToPath(import.meta.url))console.log(JSON.stringify(soundCues()))

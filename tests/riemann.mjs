@@ -368,3 +368,36 @@ test('the canvas route paints the same numbers, buildings and sky while WebGL is
     else delete globalThis.Path2D
   }
 })
+
+import {soundCues} from '../tools/riemann-cues.mjs'
+import {wingCycle} from '../src/riemann/choreography.ts'
+import {cycle} from '../src/riemann/flight.ts'
+
+test('the sound stage follows the dials, each light and the paper wings',()=>{
+  const sound=soundCues(),v=view(1920,1080)
+  assert.ok(Math.abs(dialCamera(v,sound.turn).twist-Math.PI/2)<.00001)
+  assert.equal(stop(sound.shut),0)
+  assert.equal(sound.shatter,shatter)
+  assert.equal(sound.impact,impact)
+  for(const list of [sound.years,sound.days]){
+    assert.ok(list.length===years||list.length===days)
+    for(const [i,t] of list.entries()){
+      assert.equal(illuminated(t-.00001,list.length),i)
+      assert.equal(illuminated(t,list.length),i+1)
+    }
+  }
+  for(const [list,fn] of [[sound.duet,wingCycle],[sound.chase,cycle]]){
+    assert.ok(list.length>32)
+    for(const {t,id,z,pan} of list){
+      assert.ok(Math.abs(fn(id,t)/(2*Math.PI)%1-.55)<.00001)
+      assert.ok(z>0&&Math.abs(pan)<1)
+    }
+  }
+  assert.deepEqual(sound.primes,primelights.map(n=>({n,t:lightsAt(n)})))
+  assert.equal(sound.forks.length,avenues.length)
+  for(const [i,t] of sound.arches.entries()){
+    const [x,,z]=flyby(t,v).camera
+    const s=highCrossings[i]
+    assert.ok(Math.abs(z-overpass(s)(x-road(s)[0])[2])<.0002)
+  }
+})

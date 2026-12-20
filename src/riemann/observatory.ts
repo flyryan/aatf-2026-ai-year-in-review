@@ -6,7 +6,7 @@ import type {Art} from './art.ts'
 import {armillary,metal,ring} from './brass.ts'
 import {balcony} from './balcony.ts'
 
-const shut=33.87
+export const shut=33.87
 export const stop=(t:number)=>bound(29)*(1-ease(31.44,shut,t))
 export function focus(v:View,t:number){
   const {w,h}=v
