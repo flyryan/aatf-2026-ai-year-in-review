@@ -228,6 +228,7 @@ if opts.riemann:
     stem=base+("-Portrait" if opts.portrait else "")
     edit=json.loads(Path("art/riemann/edit.json").read_text())
     duration=edit["duration"]
+    fps=60
     credit=Path("art/riemann/credit.txt").read_text().strip()
     extra=["-t",str(duration),"-force_key_frames",",".join(str(n) for n in edit["cuts"].values() if n>0),
            "-metadata","comment="+credit]
@@ -285,10 +286,12 @@ with sync_playwright() as pw:
             if opts.boundaries:
                 part,frame=divmod(i,12*fps)
                 time=cuts[part]-6+frame/fps
-            data=page.evaluate("""async ([t,w,h])=>{
+            # Chrome retains full chroma at quality 1. Leave the only 4:2:0
+            # conversion to the final encode for the fine lines in Riemann.
+            data=page.evaluate("""async ([t,w,h,quality])=>{
                 await window.capture(t,w,h)
-                return document.getElementById("screen").toDataURL("image/jpeg",.965).split(",")[1]
-            }""",[time,w,h])
+                return document.getElementById("screen").toDataURL("image/jpeg",quality).split(",")[1]
+            }""",[time,w,h,1 if opts.riemann else .965])
             proc.stdin.write(b64decode(data))
             if i%(fps*5)==0:print(i//fps,'s',round(monotonic()-start,1),'s elapsed',flush=True)
             assert not errors,errors[:1]
