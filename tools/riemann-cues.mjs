@@ -6,6 +6,7 @@ import {dialCamera,days,years,illuminated} from '../src/riemann/ephemeris.ts'
 import {shut} from '../src/riemann/observatory.ts'
 import {position,wingCycle} from '../src/riemann/choreography.ts'
 import {project} from '../src/riemann/origami.ts'
+import {catchLight,releaseLight} from '../src/riemann/orrery.ts'
 import {shatter} from '../src/riemann/crystal.ts'
 import {lattice,fileCount} from '../src/riemann/tracery.ts'
 import {waves} from '../src/riemann/lightfield.ts'
@@ -52,7 +53,7 @@ function hours(n){
 }
 export function soundCues(){
   return {
-    shut,shatter,impact,cast,landing,rings:rings.map(r=>r.on),
+    shut,catchLight,releaseLight,shatter,impact,cast,landing,rings:rings.map(r=>r.on),
     turn:first(42,44,t=>dialCamera(v,t).twist>=Math.PI/2),
     years:hours(years),days:hours(days),
     duet:[...duet(0),...duet(1)].sort((a,b)=>a.t-b.t),

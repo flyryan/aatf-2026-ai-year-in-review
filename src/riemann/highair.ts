@@ -1,6 +1,9 @@
-import {type C,ease,sheet,tint,windowed} from '../overture/paint.ts'
+import {type C,type Point,ease,mix,sheet,tint,windowed} from '../overture/paint.ts'
+import {mobile,skylights,axle,catchLight} from './orrery.ts'
+import {stage,position} from './choreography.ts'
+import {project} from './origami.ts'
 import {rand} from '../stage/math.ts'
-import {type View,halo,dissolve,track,sparkle} from './light.ts'
+import {type View,halo,dissolve,track,sparkle,line} from './light.ts'
 import type {Art} from './art.ts'
 
 type Zone={kind:number,x:number,h:number,size:number,offset:number}
@@ -16,6 +19,7 @@ const spires:Zone[]=[
   {kind:0,x:.38,h:.274,size:1.045,offset:1},
   {kind:2,x:1.048,h:-.082,size:1.356,offset:1.143}
 ]
+const starTower=spires[8]
 const towers=[[184,512],[827,577],[1528,535]]
 let skies:HTMLCanvasElement|undefined
 function horizonPlate(art:Art){
@@ -33,8 +37,13 @@ function spire(c:C,art:Art,t:number,z:Zone,scale:number,x:number,y:number,alpha:
   const k=z.size*scale/1249
   c.save();c.translate(x,y);c.scale(k,k)
   dissolve(c,alpha,()=>{
+    if(z===starTower)mobile(c,t,false)
     c.drawImage(art.astrolabes,l,0,width,1249,-width/2,0,width,1249)
-    const tip=[107,98,124][z.kind],dx=[10,-14,-16][z.kind]
+    if(z===starTower){
+      skylights(c,t)
+      mobile(c,t,true)
+    }
+    const tip=[140,184.5,132][z.kind],dx=[-5.5,-5.5,-7.5][z.kind]
     const b=1+Math.sin(t*3+z.x*61)
     c.globalCompositeOperation='screen'
     halo(c,dx,tip,21+12*b,25+13*b)
@@ -43,9 +52,7 @@ function spire(c:C,art:Art,t:number,z:Zone,scale:number,x:number,y:number,alpha:
   c.restore()
 }
 
-export function highair(c:C,v:View,t:number,art:Art){
-  const p=ease(50.63,53.19,t)
-  if(p<=0)return
+export function skyCamera(v:View,t:number){
   const {w,h,portrait}=v
   const bank=track(t,[[50,0],[52.86,-.071,-.12],[54.46,-.181],[56.98,.202],[59,-.042,-.12],[60.54,-.084],[62.27,0]])
   const pan=track(t,[[50,0],[52.83,.036,.14],[54.62,.326],[56.91,-.218],[58.73,.085,.31],[60.71,.845,.43],[62.91,1.274,.052],[67,1.407]])
@@ -55,6 +62,65 @@ export function highair(c:C,v:View,t:number,art:Art){
   const focus=w*(u-.5)
   const dawn=ease(54.63,63.28,t)
   const pull=track(t,[[50,0],[52,.06,.05],[55,.255,.075],[58.45,.529,.08],[61,.67,.025],[68,.738]])
+  return {horizon,s,bank,pan,pull,focus,dawn}
+}
+type Lens=ReturnType<typeof skyCamera>
+function place(z:Zone,{pull,horizon,s,focus,pan}:Lens){
+  const k=1/(1-z.offset*pull*.853)
+  const x=focus+s*(z.x-pan*z.offset)*k
+  const y=horizon+s*k*(z.h-.417)+.066*s*Math.cos(z.x)
+  return {x,y,scale:s*k}
+}
+
+export function finial(v:View,t:number){
+  const sky=skyCamera(v,t),z=starTower
+  const p=place(z,sky),k=z.size*p.scale/1249
+  const x=p.x+axle[0]*k,y=p.y+axle[1]*k
+  const a=Math.cos(sky.bank),b=Math.sin(sky.bank)
+  return {x:v.w/2+a*x-b*y,y:v.h/2+b*x+a*y,k}
+}
+
+export const shed=catchLight-.397
+export function ember(v:View,t:number):Point{
+  const a=stage(v,shed)
+  const [x0,y0]=project(position(0,shed))
+  const x=a.x+a.s*x0,y=a.y+a.s*y0
+  const end=finial(v,t)
+  const f=Math.min(1,Math.max(0,(t-shed)/(catchLight-shed)))
+  return [mix(x,end.x,f)+a.s*.12*Math.sin(Math.PI*f),mix(y,end.y,f)-a.s*.064*Math.sin(Math.PI*f)]
+}
+function carry(c:C,v:View,t:number){
+  if(t<shed||t>catchLight+.19)return
+  const age=t-shed
+  const left=1-ease(catchLight,catchLight+.19,t)
+  const {s}=stage(v,t)
+  const r=s*.081
+  const [x,y]=ember(v,t)
+  c.save()
+  c.globalCompositeOperation='screen'
+  let last:Point=[x,y]
+  for(let j=1;j<=23;j++){
+    const a=j/23
+    const p=ember(v,t-Math.min(age,.221)*a)
+    dissolve(c,(1-a)*left,()=>{
+      line(c,last,p,2.45,'#fff1c2')
+      halo(c,...p,r*.51,r*.4)
+    })
+    last=p
+  }
+  dissolve(c,left,()=>{
+    halo(c,x,y,r*2.8,r*2.8)
+    sparkle(c,x,y,r,t*.68)
+  })
+  c.restore()
+}
+
+export function highair(c:C,v:View,t:number,art:Art){
+  const p=ease(50.63,53.19,t)
+  if(p<=0)return
+  const {w,h,portrait}=v
+  const sky=skyCamera(v,t)
+  const {horizon,s,bank,pan,pull,focus,dawn}=sky
   c.save()
   c.translate(w*.5,h*.5);c.rotate(bank)
   dissolve(c,p,()=>{
@@ -105,10 +171,8 @@ export function highair(c:C,v:View,t:number,art:Art){
       })
     }
     for(const [i,z] of spires.entries()){
-      const k=1/(1-z.offset*pull*.853)
-      const x=focus+s*(z.x-pan*z.offset)*k
-      const y=horizon+s*k*(z.h-.417)+.066*s*Math.cos(z.x)
-      if(Math.abs(x)<.92*w+s*.33)spire(c,art,t,z,s*k,x,y,.426+.547*Math.min(z.offset,1))
+      const {x,y,scale}=place(z,sky)
+      if(Math.abs(x)<.92*w+s*.33)spire(c,art,t,z,scale,x,y,.426+.547*Math.min(z.offset,1))
       if(i===3||i===7)cloud(.23+i*.036,(i-5)*.27+.018*t,.2+.018*(i-5),1.92,.34+.026*i)
     }
     cloud(.817,.29+.025*(t-54),.456,2.53,.79)
@@ -124,4 +188,5 @@ export function highair(c:C,v:View,t:number,art:Art){
     c.fillRect(-w,-h,2*w,2*h)
   })
   c.restore()
+  carry(c,v,t)
 }

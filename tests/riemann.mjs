@@ -419,3 +419,36 @@ test('each file sounds on the frame the light reaches it, on all three passes',(
     assert.equal(score[j+6],seed[i])
   }
 })
+
+import {finial,shed,ember} from '../src/riemann/highair.ts'
+import {catchLight,releaseLight,unfolding,clockwork} from '../src/riemann/orrery.ts'
+import {stage} from '../src/riemann/choreography.ts'
+
+test('a light leaves the first swallow, strikes the rotating model and meets the second bird on the return',()=>{
+  const q=soundCues()
+  assert.equal(q.catchLight,catchLight)
+  assert.equal(q.releaseLight,releaseLight)
+  for(const [w,h] of [[1920,1080],[1080,1920],[390,844],[960,960],[844,390]]){
+    const v=view(w,h)
+    const [x,y]=ember(v,shed)
+    const [u,b]=project(position(0,shed))
+    const f=stage(v,shed)
+    assert.ok(Math.hypot(x-f.x-u*f.s,y-f.y-b*f.s)<.001)
+    const [x1,y1]=ember(v,catchLight),target=finial(v,catchLight)
+    assert.ok(Math.hypot(target.x-x1,target.y-y1)<.001)
+    const [redX,redY]=landing(v,releaseLight),pivot=finial(v,releaseLight)
+    assert.ok(Math.hypot(redX-pivot.x,redY-pivot.y)<pivot.k*110)
+  }
+  assert.equal(unfolding(catchLight).bloom,0)
+  assert.equal(unfolding(releaseLight).bloom,1)
+  for(let i=0;i<3;i++){
+    let near=false,far=false
+    for(let t=catchLight+.9;t<releaseLight+.5;t+=.02){
+      const {here,size}=clockwork(t,i)
+      near||=here.z<0
+      far||=here.z>0
+      assert.ok(size>1&&Number.isFinite(here.x+here.y))
+    }
+    assert.ok(near&&far)
+  }
+})
