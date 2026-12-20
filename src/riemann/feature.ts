@@ -1,6 +1,8 @@
 import {type C,ease,mix,TAU} from '../overture/paint.ts'
 import {type Art,loadArt} from './art.ts'
 import {view,vignette,dissolve,flash} from './light.ts'
+import {rosette} from './rosette.ts'
+import {aisle,Lights} from './lightfield.ts'
 import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
@@ -14,6 +16,7 @@ import {captions,stillTime} from './story.ts'
 
 export class Riemann{
   private c:C
+  private lights=new Lights()
   private river=new River()
   private pub=new Tavern()
   private still?:number
@@ -29,7 +32,8 @@ export class Riemann{
     this.still=undefined
   }
   prepare(){}
-  dispose(){this.river.dispose();this.pub.dispose()}
+  prepareNext(t:number){if(t>15.99&&t<18)this.lights.prepare()}
+  dispose(){this.river.dispose();this.pub.dispose();this.lights.dispose()}
   frameAt(seconds:number,reduced=false){
     const c=this.c,v=view(this.frame.width,this.frame.height)
     const poster=seconds<0
@@ -69,8 +73,14 @@ export class Riemann{
     }
     if(t>=50.49&&t<69)journey(c,v,t,this.art)
     if(t>68.34&&t<105.88){
-      const {x,y}=crystalCentre(v,t)
+      const cam=aisle(v,t)
+      const {x,y}=t>72?cam:crystalCentre(v,t)
       dissolve(c,ease(68.38,68.985,t),()=>universe(c,this.art,v,x,y,t,(t-68.5)*.039,.165-.032*(t-69)))
+      if(t>72.22){
+        flash(c,v,.74*ease(72.57,76.5,t),'#050b1c')
+        this.lights.draw(c,v,t,cam)
+        rosette(c,v,t,this.art,cam)
+      }
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)
     }

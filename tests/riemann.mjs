@@ -8,6 +8,8 @@ import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
 import {bird,unit,dot,delta,project} from '../src/riemann/origami.ts'
+import {lattice,fileCount} from '../src/riemann/tracery.ts'
+import {aisle,waves} from '../src/riemann/lightfield.ts'
 import {facets,crystalCentre,shard,shatter} from '../src/riemann/crystal.ts'
 import {closeCamera} from '../src/riemann/closeup.ts'
 import {words,handle} from '../src/riemann/letter.ts'
@@ -126,4 +128,33 @@ test('the light in the reflection becomes a closed glass shell before it shatter
     assert.ok(Math.hypot(...a.center)>1)
   }
   assert.ok([...shared.values()].every(n=>n===2))
+})
+
+test('one light per Lean file, and both verification waves clear every file before the certificate',()=>{
+  const {xyz,seed,order}=lattice()
+  assert.equal(fileCount,175187)
+  assert.equal(xyz.length,3*fileCount)
+  assert.ok(xyz.every(Number.isFinite))
+  const start=waves(cuts.replay),end=waves(cuts.certified)
+  assert.equal(order.length,fileCount)
+  assert.ok(order.every((n,i)=>start.reveal>n+seed[i]*17))
+  assert.ok(order.every(n=>start.inbound>n&&end.inbound<n))
+  assert.ok(order.every(n=>start.outbound<n&&end.outbound>n))
+  const html=readFileSync('riemann.html','utf8')
+  assert.ok(html.includes('175,187')&&html.includes('17,374,215')&&html.includes('https://math.mit.edu/~drew/grh/'))
+  assert.ok(cues.find(([t])=>t===cuts.certified)?.[1].startsWith('November 21. “We hereby certify'))
+})
+
+test('the camera moves forward continuously from the broken glass to the rosette',()=>{
+  for(const [w,h] of [[1920,1080],[1366,1024],[1030,1040],[1080,1920],[380,916]]){
+    const v=view(w,h)
+    let z=Infinity
+    for(let time=72;time<105.6;time+=1/24){
+      const a=aisle(v,time),[x,y]=a.image(0,0)
+      assert.ok(a.distance>0&&a.distance<z)
+      assert.ok(x>0&&x<v.w&&y>0&&y<v.h)
+      if(time<96.82)assert.ok(v.portrait?y-a.r>v.h*.29:x-a.r>v.w*.37)
+      z=a.distance
+    }
+  }
 })

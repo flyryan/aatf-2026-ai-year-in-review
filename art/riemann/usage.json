@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.5306315,
+  "totalUSD": 1.6722465,
   "masters": [
     {
       "name": "riemann-eve",
@@ -50,6 +50,16 @@
       "alpha": false,
       "sha256": "3b47248e51f0e716bec0be851975186f6f3fadc54cccf41a090c29d0766935d2",
       "costUSD": 0.075912
+    },
+    {
+      "name": "riemann-rose",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "3b4dbcc0fc4dadfe8b5bd2f3cd5f500226373460c15821e051ce5b94a57f670a",
+      "costUSD": 0.0760425
     },
     {
       "name": "riemann-quay",
@@ -220,6 +230,16 @@
       "alpha": true,
       "sha256": "c8123e57ea0ae2429aa63ad7e65639e95934d49a64127e558e4e44176d2b900d",
       "costUSD": 0.0620565
+    },
+    {
+      "name": "riemann-rosette",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "7e770bd1840691da10d882c192d9a67a0d6066868bc98fb8e2fe4dc87f7bcb62",
+      "costUSD": 0.0655725
     }
   ]
 }

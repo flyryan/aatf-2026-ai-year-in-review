@@ -17,10 +17,10 @@ export const cues:[number,string][]=[
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
   [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?”'],
   [cuts.saha,'“This claimed proof, if correct, shatters my model of reality.” Abhishek Saha, Queen Mary University of London.'],
-  [cuts.loom,'The proof project filled over 17 million lines in Lean, a language computers can check. Each of the 175,187 lights represents one file.'],
-  [cuts.replay,'Mathematicians checked the question. Independent programs checked the proof.'],
+  [cuts.loom,'Alpöge published over 17 million lines in Lean, a language computers can check. Each of the 175,187 lights represents one file.'],
+  [cuts.replay,'Mathematicians checked that the code asked Riemann’s question. Independent programs checked the proof.'],
   [cuts.certified,'November 21. “We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.” Lean FRO and Mathlib Initiative.'],
-  [cuts.theorem,'The Riemann hypothesis. Proved. A Millennium Prize Problem, open since 1859.'],
+  [cuts.theorem,'The Riemann hypothesis. Proved. One of seven Millennium Prize Problems.'],
   [cuts.primes,'Prime numbers turn up at irregular intervals. The proof limits how far their count can stray from the predicted total.'],
   [cuts.corollaries,'Many other results assumed Riemann was right. They now hold without that assumption.'],
   [cuts.earthquake,'“It’s an earthquake throughout mathematics.” Ken Ono.'],
@@ -113,12 +113,28 @@ export function captions(c:C,v:View,t:number){
       narrow:['“Is this real?”'],
       sign:'Jack Thorne  ·  Cambridge'
     },windowed(t,64.39,64.94,67.96,68.51))
-  }  if(t>68.98&&t<90.24){
-    shadow(c,v,.878*windowed(t,69,69.67,89.12,89.96))
+  }else if(t>68.98&&t<97.89){
+    shadow(c,v,.878*windowed(t,69,69.67,96.82,97.8))
     block(c,v,{
       wide:['“This claimed','proof, if correct,','*shatters my','*model of reality.”'],
       narrow:['“This claimed proof,','if correct, shatters my','*model of reality.”'],
       sign:'Abhishek Saha'
     },windowed(t,69.13,69.74,74.19,74.73))
+    block(c,v,{
+      high:true,
+      wide:['Alpöge published','*over 17 million','*lines in Lean,','a language computers','can check.'],
+      narrow:['Alpöge published','*over 17 million lines','in Lean, a language','computers can check.'],
+      after:{lines:v.portrait?['One light for each of the 175,187 files.']:['One light for each','of the 175,187 files.'],opacity:ease(78.07,78.76,t)}
+    },windowed(t,75.16,75.74,83.17,83.62))
+    block(c,v,{
+      wide:['Mathematicians checked','that the code asked','Riemann’s question.','*Independent programs','*checked the proof.'],
+      narrow:['Mathematicians checked','that the code asked Riemann’s','question. Independent programs','*checked the proof.']
+    },windowed(t,84.06,84.49,89.05,89.48))
+    block(c,v,{
+      high:true,by:'November 21, 2026',
+      wide:['“We hereby certify','that both the','statement and the','proof of the','Riemann Hypothesis','*are correct.”'],
+      narrow:['“We hereby certify that both','the statement and the proof of','the Riemann Hypothesis','*are correct.”'],
+      sign:'Lean FRO & Mathlib Initiative'
+    },windowed(t,89.99,90.56,96.83,97.28))
   }
 }
