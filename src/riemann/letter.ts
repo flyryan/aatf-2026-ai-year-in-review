@@ -1,7 +1,7 @@
 import remark from '../../art/riemann/remark.json' with {type:'json'}
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {type C,type Point,ease,mix,sheet,paint,tint,type as text,windowed} from '../overture/paint.ts'
-import {rand} from '../stage/math.ts'
+import {rand,sat} from '../stage/math.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
 
 export const handle='@__alpoge__'
@@ -24,19 +24,42 @@ const runs=[
   {span:114,rows:[[[0,22.05]],[[1,8.62]],[[2,0],[3,88.934]],[[4,9.52],[5,51.66]]],
     height:64.3,base:29.44,advance:17.42}
 ]
+// Let the edge of the light fall across the sheet. Its centre is below
+// the page, so it reaches the beginning of the quote first. One shadow
+// in page coordinates controls both the paper and the six ink colours.
+function penumbra(c:C,x:number,y:number,w:number,h:number,t:number){
+  const dx=.261*w,dy=.762*w
+  const cx=x+w/2+dx,cy=y+h/2+dy
+  const near=Math.hypot(dx,dy),far=Math.hypot(dx+w,dy+h)
+  const soft=.131*(far-near)
+  const r=mix(far+soft,near-soft,t)
+  const wash=c.createRadialGradient(cx,cy,r-soft,cx,cy,r+soft)
+  for(let i=0;i<=16;i++){
+    const v=ease(0,16,i),f=1-v
+    wash.addColorStop(i/16,`rgba(${Math.round(175*f)},${Math.round(106*f)},${Math.round(43*f)},${v})`)
+  }
+  // The polarity changes in a much narrower band than the soft shadow.
+  // This keeps the thin strokes legible on both sides of the boundary.
+  const ink=(x0:number,y0:number,k:number)=>{
+    const u=(cx-x0)/k,v=(cy-y0)/k,d=(r+.082*soft)/k
+    const g=c.createRadialGradient(u,v,d-.026*soft/k,u,v,d+.026*soft/k)
+    g.addColorStop(0,'#000');g.addColorStop(1,'#fff')
+    return g
+  }
+  return {wash,ink}
+}
 const forms:Path2D[]=[]
-function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number){
+function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number,lightAt?:ReturnType<typeof penumbra>['ink']){
   const {span,height,rows,advance,base}=runs[narrow?1:0]
   const k=width/span
   const a=x-width/2,b=y-(height*.5-8.6)*k
   c.save()
   c.translate(a,b);c.scale(k,k)
-  // Fill the original paths directly. No stroke, shadow or traveling mask.
-  const grey=Math.round(light*255)
-  c.fillStyle='rgb('+grey+','+grey+','+grey+')'
+  c.fillStyle=light===1?'#fff':'#000'
   for(const [j,row] of rows.entries())for(const [i,u] of row){
     c.save();c.translate(u,j*advance)
     const path=forms[i]??=new Path2D(remark.phrases[i].d)
+    if(lightAt)c.fillStyle=lightAt(a+u*k,b+j*advance*k,k)
     c.fill(path)
     c.restore()
   }
@@ -73,13 +96,13 @@ export function announcement({w,h,portrait}:View){
   return {start,ratio,when:top-start*.083,width:start*.844,x:w*.5,y:h*.544}
 }
 
-// The first chirp leads the post. Over the same 3.5 seconds the
-// paper fades to black and all six runs of type fade to white.
+// The chirp leads the post. The paper gives way to white lettering
+// over 3.5 seconds, at a constant rate across the whole page.
 const {post:sent,letter:turn,spark}=edit.cuts
 const settled=edit.hold.at,startFade=settled-3.5
 export const arrival=(t:number)=>ease(sent+2/60,sent+.35,t)
 export function exposure(t:number){
-  const white=ease(startFade,settled,t)
+  const white=sat((t-startFade)/(settled-startFade))
   return {
     post:1-ease(startFade,turn+.17,t),
     paper:1-white,white,
@@ -109,17 +132,23 @@ export function letter(c:C,v:View,t:number){
   dissolve(c,a*q.post,()=>{
     c.translate(x,y);post(c,start,H)
   })
-  dissolve(c,a*q.paper,()=>{
+  const field=q.white>0&&q.white<1?penumbra(c,x,y,start,H,q.white):null
+  if(q.paper>0)dissolve(c,a,()=>{
     const rect=new Path2D()
     rect.roundRect(x-start/2,y-H/2,start,H,15.2)
     c.fillStyle=c.createPattern(paper(),'repeat')!
     c.fill(rect)
     c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
     c.fill(rect)
+    if(field){
+      c.globalCompositeOperation='multiply'
+      c.fillStyle=field.wash
+      c.fillRect(x-start/2-2,y-H/2-2,start+4,H+4)
+    }
   })
   c.save()
   c.globalAlpha=a*(1-ease(-.67,.85,beat))
-  const {marker,creditY}=note(c,x,y,width,portrait,q.white)
+  const {marker,creditY}=note(c,x,y,width,portrait,q.white,field?.ink)
   dissolve(c,q.by,()=>{
     const em=portrait?Math.min(width*.064,46):Math.min(width*.047,43)
     const top=Math.min(creditY,h*.787)

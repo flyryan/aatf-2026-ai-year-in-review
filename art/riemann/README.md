@@ -33,7 +33,8 @@ The [listening guide](foley/README.md) covers individual sound cues.
   are illustrations. No one in the pub is identified by their likeness.
 - Scott Armstrong shared the announcement. Levent Alpöge wrote it. The
   camera moves from the post to a sentence set in the original PDF’s
-  letterforms. The ink and page exchange colours over 3.5 seconds.
+  letterforms. A soft shadow crosses the paper over 3.5 seconds. Each
+  letter turns white as its part of the page darkens.
   The name follows a second later. Only then does the camera approach
   the footnote. [The extraction script](../../tools/riemann-note.mjs)
   takes a local copy of the PDF and preserves its footnote marker.

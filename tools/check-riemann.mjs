@@ -36,14 +36,14 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   const duration=await page.evaluate(()=>music.duration)
   assert.ok(Math.abs(duration-edit.duration)<.05)
-  // Use the six paths in the isolated quotation to check the actual
-  // rendered lettering, including the midpoint where greys coincide.
+  // Measure actual contrast against the paper just before the first
+  // glyph is drawn. A global crossfade can erase the entire sentence.
   await page.evaluate(async()=>{
     const canvas=document.querySelector('#screen'),c=canvas.getContext('2d')
     const {fill,stroke}=c
     const paths=new Map()
-    let recording=false,seen=0
-    const inks=new Set()
+    let recording=false,seen=0,paper
+    const pixels=()=>c.getImageData(0,0,canvas.width,canvas.height).data
     c.fill=function(path){
       if(path instanceof Path2D){
         const m=this.getTransform()
@@ -51,8 +51,8 @@ try{
         if(recording)paths.set(path,pose)
         if(paths.has(path)){
           if(paths.get(path)!==pose)throw Error('Camera moved during the fade')
-          if(typeof this.fillStyle!=='string')throw Error('Wipe on the quote')
-          inks.add(this.fillStyle)
+          if(this.shadowBlur||this.shadowOffsetX||this.shadowOffsetY)throw Error('Shadow on the quote')
+          if(seen===0)paper=pixels()
           seen++
         }
       }
@@ -69,10 +69,25 @@ try{
         await window.capture(24,w,h)
         recording=false
         if(paths.size!==6)throw Error('Missing words on black')
-        for(const t of [19,20.25,21.5,22,22.5,23.75,24.75,25.9]){
-          seen=0;inks.clear()
+        const reference=pixels(),cores=[]
+        for(let i=1;i<reference.length;i+=4)if(reference[i]>160)cores.push(i)
+        if(cores.length<200)throw Error('Missing reference text')
+        let last=0
+        for(const t of [19,...Array.from({length:43},(_,i)=>20.25+i/12),24.75,25.9]){
+          seen=0
           await window.capture(t,w,h)
-          if(seen!==6||inks.size!==1)throw Error('Uneven fade at '+t)
+          if(seen!==6)throw Error('Missing text at '+t)
+          const ink=pixels()
+          let pale=0,white=0
+          for(const i of cores){
+            const delta=(ink[i]-paper[i])/reference[i]
+            if(Math.abs(delta)<.32)pale++
+            if(delta>0)white++
+          }
+          if(pale>cores.length*.045)throw Error('Type washed out at '+t)
+          if(white<last||t<=20.25&&white||t>=23.75&&white!==cores.length)
+            throw Error('Ink changed direction at '+t)
+          last=white
         }
       }
     }finally{c.fill=fill;c.stroke=stroke}
