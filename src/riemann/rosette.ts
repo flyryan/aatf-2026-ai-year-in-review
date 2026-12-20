@@ -1,6 +1,6 @@
-import {type C,TAU,ease,pulse,tint,oval} from '../overture/paint.ts'
+import {type C,TAU,ease,pulse,tint,oval,sheet} from '../overture/paint.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
-import type {Art} from './art.ts'
+import type {Art,Cel} from './art.ts'
 import {rand} from '../stage/math.ts'
 import {type Aisle,waves} from './lightfield.ts'
 import {windowRadius} from './tracery.ts'
@@ -29,6 +29,30 @@ export function shafts(c:C,x:number,y:number,r:number,t:number,brightness:number
   }
   c.restore()
 }
+// Keep the tracery sharp from a distant pinprick all the way to
+// full frame. Scaling the 1830px compressed original at each new size
+// used to decode it again as the window crossed each power of two.
+const panes=new WeakMap<Cel,HTMLCanvasElement[]>()
+export function windowGlass(source:Cel){
+  let levels=panes.get(source)
+  if(levels)return levels
+  levels=[]
+  let w=source.width
+  while(w>=48){
+    const plate=sheet(w,w)
+    plate.drawImage(levels.at(-1)??source,0,0,w,w)
+    levels.push(plate.canvas)
+    w=Math.ceil(w/2)
+  }
+  panes.set(source,levels)
+  return levels
+}
+export function clearGlass(source:Cel){
+  const levels=panes.get(source)
+  if(!levels)return
+  panes.delete(source)
+  for(const plate of levels)plate.width=plate.height=1
+}
 export function rosette(c:C,v:View,t:number,art:Art,cam:Aisle){
   const {x,y,r,a,b,e,f}=cam
   const {outbound,inbound}=waves(t)
@@ -41,7 +65,9 @@ export function rosette(c:C,v:View,t:number,art:Art,cam:Aisle){
     c.save();c.transform(a,e,-b,-f,x,y)
     const w=r*1.006
     c.beginPath();c.arc(0,0,r,0,TAU);c.clip()
-    c.drawImage(art.rosette,-w,-w,w*2,w*2)
+    const levels=windowGlass(art.rosette)
+    const glass=levels.findLast(plate=>plate.width>=w*2*v.q)??levels[0]
+    c.drawImage(glass,-w,-w,w*2,w*2)
     c.fillStyle='rgba(6,21,61,'+(.49*(1-approval))+')'
     c.fillRect(-r,-r,r*2,r*2)
     c.restore()

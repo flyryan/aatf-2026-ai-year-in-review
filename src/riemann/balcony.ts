@@ -1,6 +1,6 @@
 import {type C,TAU,spot,tint,paint,ease,oval} from '../overture/paint.ts'
 import {dissolve,halo,line,pen,sparkle} from './light.ts'
-import type {Art} from './art.ts'
+import type {Art,Cel} from './art.ts'
 
 // Skunky's rear view, registered on the two soles. The neck sits behind
 // the scarf. Each shoulder and the base of the tail stay on the torso.
@@ -10,7 +10,7 @@ const right='M505 240L403 237L353 281L372 335L381 360L420 370L470 344H505Z'
 const brush='M32 345H156Q205 358 242 421Q268 458 297 433Q320 428 310 469Q312 526 226 529L75 540L32 488Z'
 const inner='M258 256Q309 271 362 253L377 278L353 284L373 333L381 359L460 472V610H182L214 524L221 529L241 502L251 429L231 405L244 360L252 340L274 284L242 272Z'
 const paths=new Map<string,Path2D>()
-function cut(c:C,art:HTMLImageElement,shape:string,x=0,y=0,roll=0){
+function cut(c:C,art:Cel,shape:string,x=0,y=0,roll=0){
   let mask=paths.get(shape)
   if(!mask){mask=new Path2D(shape);paths.set(shape,mask)}
   c.save()

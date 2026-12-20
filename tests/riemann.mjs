@@ -603,3 +603,50 @@ test('the central measurements retain their meaning and chronology in the film',
   assert.equal(code+blank,total)
   assert.ok(code<17_000_000)
 })
+
+import {Plates} from '../src/riemann/art.ts'
+import {windowGlass,clearGlass} from '../src/riemann/rosette.ts'
+
+test('the player releases the temporary paintings after a jump and never resizes source art',()=>{
+  const source={gallery:{width:2352,height:1323},orbits:{width:2410,height:1033},snug:{width:2240,height:1260}}
+  const previous=globalThis.document
+  const panes=[]
+  try{
+    globalThis.document={createElement:tag=>{
+      assert.equal(tag,'canvas')
+      const canvas={getContext(){return {canvas,drawImage:img=>panes.push(img)}}}
+      return canvas
+    }}
+    const plates=new Plates(source)
+    plates.retain(16,'snug')
+    const room=plates.art.snug
+    assert.notEqual(room,source.snug)
+    assert.equal(room.width,source.snug.width)
+    plates.release(15.99)
+    assert.equal(plates.art.snug,room)
+    plates.release(16)
+    assert.equal(plates.art.snug,source.snug)
+    assert.equal(room.width,1)
+    plates.retain(35,'gallery')
+    plates.retain(53,'orbits')
+    plates.release(42)
+    assert.equal(plates.art.gallery,source.gallery)
+    assert.notEqual(plates.art.orbits,source.orbits)
+    plates.release(Infinity)
+    assert.equal(plates.art.orbits,source.orbits)
+    assert.deepEqual(panes,[source.snug,source.gallery,source.orbits])
+    assert.equal(source.orbits.width,2410)
+    const original={width:1830,height:1830}
+    const cache=windowGlass(original)
+    assert.deepEqual(cache.map(p=>p.width),[1830,915,458,229,115,58])
+    assert.equal(windowGlass(original),cache)
+    assert.equal(panes.filter(p=>p===original).length,1)
+    clearGlass(original)
+    assert.ok(cache.every(p=>p.width===1))
+    assert.notEqual(windowGlass(original),cache)
+    assert.equal(original.width,1830)
+  }finally{
+    if(previous===undefined)delete globalThis.document
+    else globalThis.document=previous
+  }
+})

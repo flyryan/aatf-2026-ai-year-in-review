@@ -58,7 +58,7 @@ export function type(c:C,txt:string,x:number,y:number,size:number,color:string,f
   else c.fillText(txt,x,y)
   c.restore()
 }
-export function cover(c:C,im:HTMLImageElement,w:number,h:number,x=.5,y=.5){
+export function cover(c:C,im:HTMLImageElement|HTMLCanvasElement,w:number,h:number,x=.5,y=.5){
   const k=Math.max(w/im.width,h/im.height)
   c.drawImage(im,(w-im.width*k)*x,(h-im.height*k)*y,im.width*k,im.height*k)
 }

@@ -22,7 +22,11 @@ const spires:Zone[]=[
 const starTower=spires[8]
 const towers=[[184,512],[827,577],[1528,535]]
 let skies:HTMLCanvasElement|undefined
-function horizonPlate(art:Art){
+export function clearHorizon(){
+  if(skies)skies.width=skies.height=1
+  skies=undefined
+}
+export function horizonPlate(art:Art){
   if(skies)return skies
   const a=art.afterglow,w=a.width,h=a.height,c=sheet(w,h)
   c.drawImage(a,0,0)

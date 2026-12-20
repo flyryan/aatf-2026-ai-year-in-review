@@ -1,7 +1,7 @@
-import {type C,ease,mix,TAU} from '../overture/paint.ts'
-import {type Art,loadArt} from './art.ts'
+import {type C,ease,mix,sheet,TAU} from '../overture/paint.ts'
+import {type Art,Plates,loadArt} from './art.ts'
 import {view,vignette,dissolve,flash} from './light.ts'
-import {rosette} from './rosette.ts'
+import {rosette,windowGlass,clearGlass} from './rosette.ts'
 import {aisle,Lights} from './lightfield.ts'
 import {verdict,afterimage} from './verdict.ts'
 import {Crossing} from './city.ts'
@@ -15,8 +15,8 @@ import {flyby} from './causeway.ts'
 import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
-import {clock,dialCamera} from './ephemeris.ts'
-import {highair} from './highair.ts'
+import {clock,dialCamera,clearDials} from './ephemeris.ts'
+import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
 import {universe,sunburst,sparks} from './space.ts'
 import {observatory,focus} from './observatory.ts'
@@ -30,11 +30,16 @@ export class Riemann{
   private river=new River()
   private pub=new Tavern()
   private still?:number
+  private next=0
+  private plates:Plates
+  private art:Art
   static async load(frame:HTMLCanvasElement){
     return new Riemann(frame,await loadArt())
   }
-  constructor(private frame:HTMLCanvasElement,private art:Art){
+  constructor(private frame:HTMLCanvasElement,art:Art){
     this.city=new Crossing(art)
+    this.plates=new Plates(art)
+    this.art=this.plates.art
     this.c=frame.getContext('2d',{alpha:false})!
   }
   resize(w:number,h:number){
@@ -42,9 +47,46 @@ export class Riemann{
     if(this.frame.height!==h)this.frame.height=h
     this.still=undefined
   }
-  prepare(){this.lights.prepare()}
-  prepareNext(t:number){if(t>16.08&&t<17.83){this.prepare();this.city.prepare()}}
-  dispose(){this.river.dispose();this.pub.dispose();this.city.dispose();this.lights.dispose()}
+  prepare(){
+    this.pub.prepare(this.art)
+    this.plates.retain(16,'snug','dial','pints')
+    this.lights.prepare()
+  }
+  // The blackout is two seconds on the audio clock. Use its otherwise
+  // empty frames to prime the expensive backgrounds, one shot at a time.
+  // All draws also work cold on a direct seek, resize or reduced playback.
+  prepareNext(t:number){
+    if(t<=16.08||t>=17.66||this.next>=7)return
+    switch(this.next++){
+      case 0:case 1:this.city.prepare();break
+      case 2:
+        this.plates.retain(35,'vault','gallery')
+        this.plates.retain(53,'orbits')
+        break
+      case 3:{
+        const c=sheet(160,90),v=view(160,90)
+        c.scale(v.q,v.q)
+        universe(c,this.art,v,v.w/2,v.h/2,40,.36,.57)
+        clock(c,v,40,this.art)
+        clock(c,v,46,this.art)
+        break
+      }
+      case 4:
+        horizonPlate(this.art)
+        this.plates.retain(69,'astrolabes','luna')
+        break
+      case 5:this.plates.retain(69,'joy','cloister');break
+      case 6:windowGlass(this.art.rosette);break
+    }
+  }
+  dispose(){
+    clearDials();clearHorizon();clearGlass(this.art.rosette)
+    this.plates.release(Infinity)
+    this.river.dispose()
+    this.pub.dispose()
+    this.city.dispose()
+    this.lights.dispose()
+  }
   frameAt(seconds:number,reduced=false){
     const c=this.c,v=view(this.frame.width,this.frame.height)
     const poster=seconds<0
@@ -54,7 +96,9 @@ export class Riemann{
     c.save()
     c.scale(v.q,v.q)
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
+    this.plates.release(t)
     if(t<16){
+      if(this.next){this.next=0;this.plates.retain(16,'snug','dial','pints')}
       this.river.draw(c,v,t,this.art,()=>this.pub.draw(c,v,t,this.art))
       vignette(c,v,.55)
     }

@@ -18,6 +18,10 @@ function rim(c:C,r:number,depth:number,color:string[]){
   oval(c,0,0,r-depth/2,r-depth/2,'#0000',0,1.95,'#381c1c')
 }
 const dials=new Map<number,HTMLCanvasElement>()
+export function clearDials(){
+  for(const d of dials.values())d.width=d.height=1
+  dials.clear()
+}
 function aperture(c:C,n:number,on:boolean){
   const w=TAU*faceRadius/n
   const a=w*(n===years?.361:.305),k=n===years?31:35

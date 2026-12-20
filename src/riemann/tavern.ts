@@ -1,7 +1,7 @@
 import {type C,TAU,ease,mix,oval,paint,sheet,spot,tint,type as text} from '../overture/paint.ts'
 import {fract,rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,track} from './light.ts'
-import type {Art} from './art.ts'
+import type {Art,Cel} from './art.ts'
 
 const far=154,near=-131,half=105
 const places=[
@@ -113,13 +113,13 @@ function table(art:Art){
   return b.canvas
 }
 
-function ale(c:C,t:number,im:HTMLImageElement,m:Eye,i:number){
+function ale(c:C,t:number,im:Cel,m:Eye,i:number){
   const {x,z,kind}=places[i],high=49
   const foot=point(m,x,z),top=point(m,x,z,high)
   const r=13.18*mix(top.k,foot.k,.30)
   const rim=Math.hypot(m.eye-high,2)/Math.hypot(m.eye-high,m.dist+z)
   const [center,topOfGlass,bottom]=[[124,69,334],[339,69,334],[554,70,334]][kind]
-  const sx=im.naturalWidth/680
+  const sx=im.width/680
   if(top.x<-r*2||top.x>m.cx*2+r*2)return
   const base=point(m,x,z-10.2)
   // The near edge of the heel covers the rear of the glass footprint.
@@ -198,6 +198,7 @@ function inn(c:C,v:View,t:number,m:Eye,art:Art){
 export class Tavern{
   private wood?:HTMLCanvasElement
   private answer?:C
+  prepare(art:Art){this.wood??=table(art)}
   private copy(t:number){
     const c=this.answer??=sheet(840,840)
     c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,840,840)

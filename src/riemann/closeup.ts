@@ -1,5 +1,5 @@
 import {type C,type Point,tint,paint,ease,mix,pulse,oval} from '../overture/paint.ts'
-import type {Art} from './art.ts'
+import type {Art,Cel} from './art.ts'
 import {type View,dissolve,track,halo,line} from './light.ts'
 import {clearance} from './choreography.ts'
 import {eyes,faceLight} from './reflection.ts'
@@ -32,7 +32,7 @@ export function closeCamera(v:View,t:number){
   return {x,y,eyeX,eyeY,k,roll,zoom,drift}
 }
 
-function knots(c:C,a:HTMLImageElement,t:number){
+function knots(c:C,a:Cel,t:number){
   const lift=.066*Math.sin(t*4)-.086*pulse(t,63.31,.55)
   c.save()
   c.translate(577,551);c.rotate(lift);c.translate(-577,-551)
