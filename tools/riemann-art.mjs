@@ -15,7 +15,7 @@ for(const slug of [...proofs,...backgrounds,...overlays]){
   const spec=JSON.parse(await readFile('art/briefs/'+id+'.json','utf8'))
   const bytes=await readFile(base+'.png')
   if(name!==id||provider!=='OpenRouter'||model!=='google/gemini-nano-banana-3'||
-    alpha!==overlays.includes(slug)||alpha!==spec.transparent||
+    (!proofs.includes(slug)&&alpha!==overlays.includes(slug))||alpha!==spec.transparent||
     createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error('Check '+id)
   masters.push({name,model,provider,width,height,alpha,sha256,costUSD:usage.cost})
   if(files.length&&!files.includes(slug))continue

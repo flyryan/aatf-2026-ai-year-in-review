@@ -1,0 +1,13 @@
+{
+  "prompt": "One exquisite small full-body animation cel of the SAME SKUNKY from the first and second reference. Perfectly from the REAR, head-on from directly behind and slightly below as in the TOP LEFT of the third reference. He faces directly AWAY from the camera and very much looks UP into the sky with his head tilted RIGHT BACK, feet planted a little apart, steady arms extended a little out to either side in a beautiful delighted gesture of disbelief and amazement. Both little hands are empty, open palms. His lush long white-striped bushy skunk tail curves elegantly off toward SCREEN LEFT, both ears symmetrical from the back, red neckerchief knot at his back, his fur has those delicate high-tech traces as in the first reference. Extremely consistent exact illustrated mascot proportions and appeal. The tiny tail ends of his red neckerchief go to the RIGHT in the wind. Very dark side in warm shade, fine bright golden rim light on horizon of ears, shoulders and tail from in front of him. No other objects, nothing else. Single whole silhouette with all of limbs and tail in frame, clear margin. TRANSPARENT background, no platform, shadow, or railing. No text, no front view. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/september-witness.png",
+    "masters/october-reader.png",
+    "masters/riemann-nova.png",
+    "reference/mascot.jpg"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1300
+}

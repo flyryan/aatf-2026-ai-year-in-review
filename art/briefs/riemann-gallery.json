@@ -1,0 +1,12 @@
+{
+  "prompt": "One empty circular astronomical library in the world's largest observatory, a direct continuation of the SECOND reference painting. The first reference is four possible views, make only the environment of the TOP LEFT as a single gorgeous cinemascope image. Low centered camera in front of a circular platform, looking UP in awe into an immense empty dome. Detailed thin antique dark bronze Gothic arches left and right. Paneled midnight blue sky full of minute pinprick stars through the glass. Deep atmospheric shafts of blue moonlight. Absolutely NOTHING in the center over the sky. The middle half of the frame is an unobstructed nearly blackish sapphire opening, let it be dark and vacant for an armillary sphere to be added. Near the bottom, dark arched windows and columns at the far side of this monumental room. A wide richly painted vista, rare copper glints scattered over worn carved panel edges, grand old-world scientific instrument patina. An iconic room with almost all the lamps OUT right now. Do NOT put anyone in the picture. No orrery, no globe, no clock, no central fixture at all, no beam of light or glow, no character, no lettering, no foreground, no floors, no railings. No panels, 1 shot edge-to-edge. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-nova.png",
+    "masters/october-vault.png",
+    "masters/riemann-snug.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2352
+}

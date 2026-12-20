@@ -1,0 +1,13 @@
+{
+  "prompt": "Single complete on-model illustrated animation cel of the character SKUNKY as seen in the FIRST THREE references, isolated on a transparent background. The FRONT of his FACE, filling 80 percent of the frame. Look LEFT in three-quarter view a little up with BEAMING, JOYOUS, delighted surprise and wonder. He is SMILING, absolutely thrilled, eyes wide-open, glossy large deep brown eyes, two tiny glints in each. Very important: a big warm open delighted SMILE with corners UP and the same character likeness as the SECOND reference. No whiskers, round black glossy nose. We see both eyes and his red bandanna. Crisp black and white fur and white tuft, red bandanna flowing back to the right, charcoal fur with the same fine tech pattern on the shoulder as the other references. Midnight, dramatic rim light, warm golden glow from the upper left on his cheek. Extremely valuable detailed hero closeup shot, the camera sees the top of his torso, rounded shoulders and head, both shoulders continue cleanly off the bottom of frame. No props, no hands and no tail in view. Leave his hair tuft in frame. No glow effects outside him. Very expressive. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/overture-wide.png",
+    "masters/october-reader.png",
+    "masters/september-portrait.png",
+    "reference/mascot.jpg"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1750
+}

@@ -2,17 +2,23 @@
   "proofs": [
     "eve",
     "nova",
-    "tomorrow"
+    "tomorrow",
+    "wonder"
   ],
   "backgrounds": [
     "quay",
     "pane",
     "snug",
-    "oak"
+    "oak",
+    "gallery",
+    "sidereal"
   ],
   "overlays": [
     "arch",
     "pints",
-    "dial"
+    "dial",
+    "lookout",
+    "orbits",
+    "joy"
   ]
 }
