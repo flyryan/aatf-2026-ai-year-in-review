@@ -1,5 +1,5 @@
 import edit from '../../art/riemann/edit.json' with {type:'json'}
-import {type C,type as text,tint,windowed,ease} from '../overture/paint.ts'
+import {type C,type as text,windowed,ease} from '../overture/paint.ts'
 import {type View,dissolve} from './light.ts'
 import {handle,words} from './letter.ts'
 
@@ -33,9 +33,17 @@ export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?
 
 function shadow(c:C,{w,h,portrait}:View,a:number){
   dissolve(c,a,()=>{
-    const g=portrait?
-      tint(c,0,0,0,h*.528,'#07131efa','#071525ef','#091627c1','#10172a19','#1a213100'):
-      tint(c,0,0,w*.61,0,'#071424fc','#071729f4','#071828d7','#07172880','#0a1a2b10','#0b192300')
+    // Carry the shade under the last letter on a square tablet, even
+    // when the moon passes overhead. Give tall screens back their sky.
+    const reach=portrait?Math.min(.575*h,.81*w):.627*w
+    const g=c.createLinearGradient(0,0,portrait?0:reach,portrait?reach:0)
+    g.addColorStop(0,'#071424fc')
+    g.addColorStop(.33,'#071729f3')
+    g.addColorStop(.58,'#081828df')
+    g.addColorStop(.66,'#09192acb')
+    g.addColorStop(.79,'#0c1a2c4a')
+    g.addColorStop(.9,'#1122350e')
+    g.addColorStop(1,'#14213800')
     c.fillStyle=g;c.fillRect(0,0,w,h)
   })
 }
@@ -44,7 +52,7 @@ function block(c:C,v:View,copy:Layout,at:number){
   const {w,h,portrait:p}=v,lines=p?copy.narrow:copy.wide
   const align=p?'center':'left'
   const x=w*(p?.5:.055),limit=w*(p?.923:.357)
-  let y=p?Math.min((copy.high?.087:.123)*h,w*.197):h*.114
+  let y=p?Math.min((copy.high?.082:.108)*h,w*.19):h*.114
   let size=Math.min(p?.062*w:.033*w,p?h*(copy.high?.043:.048):h*.056)
   for(const line of lines){
     c.font=(line[0]==='*'?'900 ':'700 ')+size+'px Gotham'
