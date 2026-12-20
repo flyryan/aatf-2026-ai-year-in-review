@@ -4,7 +4,7 @@ export {voyage as storm,voyage as ultraviolet,voyage as books,voyage as physics}
 
 const storm=['sky-gulf','cyclone','sky-starlight','sky-dome']
 export const assets:Record<string,string[]>={
-  satellite:['city','ward','shackle','nightwatch','earth','sky-booster','sky-catcher'],
+  satellite:['city','ward','nightwatch','earth','sky-booster','sky-catcher'],
   storm,
   ultraviolet:[...storm,'sky-study','sky-bindings'],
   books:['sky-starlight','sky-dome','sky-study','sky-bindings'],

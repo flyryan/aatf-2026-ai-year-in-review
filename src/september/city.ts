@@ -48,7 +48,7 @@ function dusk(c:C,w:number,h:number,t:number,image:HTMLImageElement){
 function scan(c:C,t:number,a:Art,phone:boolean,space:number){
   // Follow the curved bands of glass. Only the outer wall is scanned.
   const pane=new Path2D('M140 190Q156 116 302 117Q444 117 460 190V253L477 281V451H123V281L140 253Z')
-  const found=ease(195.52,195.79,t)
+  const found=ease(195.57,195.79,t)*(1-ease(200,200.55,t))
   const [cx,cy]=windowPoint
   const beam=(x:number)=>scanY(x,t)
   alpha(c,windowed(t,192.4,192.91,195.74,196.47),()=>{
@@ -71,7 +71,7 @@ function scan(c:C,t:number,a:Art,phone:boolean,space:number){
     c.translate(cx,cy)
     c.globalCompositeOperation='screen'
     spot(c,0,0,42,42,'#ff8f2ab6','#ff572045','#ff500000')
-    c.fillStyle='#ff9223d6';c.fillRect(-8,-8,16,16)
+    c.fillStyle='#ff9223d6';c.fillRect(-5.18,-8.5,10.36,17)
     for(let i=0;i<2;i++){
       const u=ease(195.71+i*.066,196.78+i*.16,t)
       const r=12+54*u
@@ -79,7 +79,7 @@ function scan(c:C,t:number,a:Art,phone:boolean,space:number){
     }
     flare(c,0,0,23,'#ffe085',.81*pulse(t,195.76,.24))
     c.globalCompositeOperation='source-over'
-    inspect(c,t,a.ward,a.shackle,phone,space)
+    inspect(c,t,a.ward,phone,space)
   })
   c.save();c.globalCompositeOperation='screen'
   const react=pulse(t,192.53,.36)+.4*pulse(t,198.32,.52)

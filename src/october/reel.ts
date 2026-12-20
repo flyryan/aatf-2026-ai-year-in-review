@@ -28,7 +28,7 @@ const takes:Record<string,Shot>={
 }
 const borrowed:Record<string,string[]>={
   january:['coast','meadow','plaster'],august:['earth','cyclone'],
-  september:['city','ward','shackle','nightwatch']
+  september:['city','ward','nightwatch']
 }
 export const artwork:Record<string,string[]>={
   ...skyArt,...peopleArt,firefly:['bell'],library:['desk','reader','listener','stacks'],
