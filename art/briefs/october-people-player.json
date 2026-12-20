@@ -1,0 +1,10 @@
+{
+  "prompt": "A single isolated animation cel on a fully transparent background for compositing, in the very same ink-and-paint feature animation style as those references, fine dark warm contours, confident subtle cel shading, glancing amber sunlight and reflected cool shadows. A single adult athletic female amateur player in the gym, dark brown hair in a neat bun, teal short sleeved t-shirt and navy joggers, white trainers. Full height, neutral focused expression, facing RIGHT in strict side profile, standing in the starting pose for UNDERARM cornhole. Her left foot is a step in front of her right, both feet planted naturally on the floor, athletic stance legs apart with knees slightly flexed. Her FAR arm reaches slightly forward to balance. Special animation layer requirement: omit her near-side arm, NEAR sleeve of t-shirt visible ending in a clean curved seam directly below shoulder, as a moving throwing arm will be painted separately. Empty hands, no props. Realistic beautiful human proportions with careful painterly outlines, soft golden edge lighting from the right including on her cheek. Transparent background essential. Object fully in frame, no floor, no shadow outside the figure, no sticker border or background, no lettering or numbers, no floating props, no watermark.",
+  "refs": [
+    "masters/october-people-roomtone.png"
+  ],
+  "ratio": "2:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 805
+}

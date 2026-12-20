@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **17:29**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **20:21**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -171,17 +171,17 @@ Keep the new set of ARC-AGI-3 games distinct from August’s public levels. Give
 
 [Read the September outline](2026-outline.md#september)
 
-### 14:33–15:14 · October · DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### 14:33–18:06 · October · OpenAI released 722 math papers written by one AI model
 
-> DeepMind’s AlphaProof Nexus solved nine open Erdős problems. Two had stood for 56 years.
+> OpenAI grouped 722 manuscripts into 372 families. Three papers in folder 003 dealt with the quasi-Riemann hypothesis.
 
-Skunky sets his pencil against the August line and shades only the region the new argument excludes. At the windmill, his ears move before his head does.
+Follow a satellite into orbit. Enter a library where Skunky opens folder 003. Hundreds of papers pour up to the dome. Return to the shelves when Daniel Lokshtanov considers how many of his own papers he might have to revisit. Follow a ribbon into the northern lights as the satellite replies.
 
-Keep the three withdrawn papers separate from the work on the Riemann hypothesis. The windmill is an AATF illustration of the change in Genie. [Oct 8 · Science](https://doi.org/10.1126/science.aej2213)
+Give each return to the library a different scale. The first release fills the room. The second sends one researcher back to his own shelf. Keep Terence Tao’s remarks tentative. Let the satellite carry the melody through to November. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
 
 [Read the October outline](2026-outline.md#october)
 
-### 15:14–16:14 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 18:06–19:06 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -191,7 +191,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 16:14–17:01 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 19:06–19:53 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
@@ -240,7 +240,7 @@ Keep screening trials, simulations, payroll records and estimates in their own u
 
 **Who could turn it off?**
 
-One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Sep 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
+One supplier restricted access, one incident crossed a company boundary and outside evaluators gained access with limits. The audience can trace who made each decision. [Apr 7 · Anthropic](https://www.anthropic.com/glasswing) · [Apr 21 · firefox.com](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) · [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access) · [Jul 1 · Anthropic](https://www.anthropic.com/news/redeploying-fable-5) · [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Sep 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) · [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [Oct 1 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/) · [Dec 11 · parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
 
 **Where the power came from**
 

@@ -220,33 +220,12 @@ def effects():
     water(f, 4.43, 3.67, -33.3, (-.47, .44), 671)
     f.gleam(6.71, 3.13, -33.26, (.43, .21), 71, 3)
     f.ring(9.77, 81, -32.2, (.47, .19), 1.57, True)
-    f.gust(9.97, -26.94, (.55, -.36), .83, (154, 4600))
-    # The glass wings beat at the angular rate used by emissary.ts.
-    for i in range(2):
-        t = fx.seconds(5.33)
-        q = 9.04 + t
-        phase = fx.tau*4.27*q + .78*np.sin(q*5.12)
-        flutter = (.5 + .5*np.sin(phase))**3.5 + .32*(.5 - .5*np.sin(phase))**3.8
-        air = f.air(t, 670, 4810) + 1.31*f.air(t, 122, 547)
-        f.add(9.04+.61*i, air*flutter*np.exp(-.33*t), -31.7-1.8*i,
-              (.7, -.11), .86, 1.41, .18)
-    for i, at in enumerate([11.82, 12.25, 12.71, 13.42, 14.14, 14.95, 15.67, 16.44]):
-        f.ring(at, (74, 76, 78, 81, 83, 86, 90, 86)[i], -34.3 + i*.58,
-               -.1 + .58*np.sin(i*1.42), 1.17)
-    f.gleam(11.63, 4.91, -33.5, (.38, -.39), 66, 8)
-    f.gust(16.53, -26.38, (.49, -.49), .55, (70, 4400))
-    # Light crosses the reading room in both directions. Let the air
-    # move between speakers as our line of sight swings past the roof.
-    for i in range(24):
-        m = i / 24
-        at = 15.4 + 10.29 * m + f.rng.uniform(-.22,.22)
-        side = (.62 if i % 2 else -.65)*f.rng.uniform(.58, 1)
-        f.gust(at, -36.6 + 4.33*m + f.rng.uniform(-1.9,1.74),
-               (side, -side), f.rng.uniform(.97, 2.19), (330, 6100))
-    for at, key, side in [(17.47, 78, .39), (19.56, 81, -.22), (21.89, 83, .29),
-                          (24.21, 81, .24), (24.4, 86, .32)]:
-        f.ring(at, key, -30.2, side, 1.17)
-    f.gust(24.76, -26, (-.32, .39), .41, (90, 2060))
+    # Give the gallery its own stream so changing a highlight can never
+    # reseed the water, tunnel or the rest of the approved performance.
+    flight = runpy.run_path(str(Path(__file__).with_name("navier-sound.py")))["flight"]
+    flight(fx.Track(f.bus, 9260), fx)
+    # Jump to the original PCG64 state at the first ripple in the pool.
+    f.rng.bit_generator.advance(1_768_704)
     water(f, 25.91, 5.91, -33.94, (-.49, .34), 852)
     f.gust(28.95, -23.28, (.45, -.48), .36, (59, 2240))
     f.thump(29.04, 77, -25.47, .12, .29)

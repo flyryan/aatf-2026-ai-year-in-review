@@ -1,0 +1,12 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. Only ONE transparent animation cel of Skunky as he appears in the TOP LEFT of the last reference. Foreground character layer. EXACT likeness, his little white quiff and muzzle, expressive wide brown eyes, subtle warm gold traces of circuitry on charcoal forearms. Red triangular scarf. Excited, happy wonder. Waist up. He is sitting just behind an imaginary desk, seen from the front turning slightly to face left, both little arms tucked straight down to the sides, both paws BELOW desk level out of sight. No upward arm motion. Tilt head slightly, looking down-left at a luminous paper that we will place at chest level. Large fluffy white-striped black tail arches behind him to our right. Warm lamplight from lower LEFT on his chin, glint in his eyes. Entire head, body sides, ears and tail seen, outside transparent. NO furniture, no desk, no object, no paper, no lamp, no background, no outline glow. End at waist.",
+  "refs": [
+    "masters/may-compass.png",
+    "masters/september-portrait.png",
+    "masters/october-overture.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1220
+}

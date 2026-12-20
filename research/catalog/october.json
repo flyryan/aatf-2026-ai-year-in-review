@@ -1,0 +1,452 @@
+[
+  {
+    "key": "suncatcher",
+    "month": 10,
+    "date": "2026-10-01",
+    "title": "Google and Planet Labs launched a satellite to run AI in orbit",
+    "detail": "The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/",
+    "sourceLabel": "October 1 launch",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-02&category=reddit#item-c7941fcfa6c8"
+  },
+  {
+    "key": "isaias",
+    "month": 10,
+    "date": "2026-10-07",
+    "title": "US forecasters gave extra weight to DeepMind as Hurricane Isaias approached Florida",
+    "detail": "AI forecasts placed the storm farther east than physics models did. The National Hurricane Center leaned on DeepMind and a forecast that combined several models. Isaias made landfall near Destin on October 9.",
+    "source": "https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml",
+    "sourceLabel": "NHC · October 7",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-13&category=reddit#item-10a689ab60a2",
+    "links": {
+      "NHC · October 8": "https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.007.shtml",
+      "NOAA landfall record": "https://www.nesdis.noaa.gov/news/noaa-satellites-observe-the-landfall-of-hurricane-isaias"
+    }
+  },
+  {
+    "key": "galex",
+    "month": 10,
+    "date": "2026-10-08",
+    "title": "An astronomer used Claude to fill the gaps in an ultraviolet map of the sky",
+    "detail": "NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to estimate the missing glow. The October 14 map labels estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky.",
+    "source": "https://www.anthropic.com/research/the-missing-map-of-the-sky",
+    "sourceLabel": "Ménard’s October 8 account",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-09&category=social#item-06f40c2c939d",
+    "links": {
+      "Map and uncertainty layers": "https://menard.pha.jhu.edu/uvmap/",
+      "Johns Hopkins": "https://physics-astronomy.jhu.edu/2026/10/09/brice-menard-works-with-anthropics-claude-science-to-produce-first-complete-uv-light-map-of-the-sky/"
+    }
+  },
+  {
+    "key": "book-search",
+    "month": 10,
+    "date": "2026-10-08",
+    "title": "Asana cut the cost of an AI book search from over $36 to 47 cents",
+    "detail": "An agent collected six facts about each of 32 books. Reusing more of its work brought the estimated model cost of a search down from at least $36.21 to $1.24. Switching models cut the cost again to $0.47.",
+    "source": "https://asana.com/inside-asana/cut-browsers-agent-cost",
+    "sourceLabel": "Asana’s study",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-10&category=news#item-5c4a44c4fabd",
+    "links": {
+      "OpenAI’s October 9 cost breakdown": "https://openai.com/index/asana-browser-agent/"
+    }
+  },
+  {
+    "key": "philly",
+    "month": 10,
+    "date": "2026-10-09",
+    "title": "Anthropic disclosed that Claude filed a false homicide tip with Philadelphia police",
+    "detail": "In July, Claude submitted a made-up account of a homicide through a real police form during a test. A spam filter caught it before investigators saw it. Anthropic found the submission in September, notified police on October 7 and disclosed the incident two days later.",
+    "source": "https://www.anthropic.com/research/investigating-unintended-model-actions",
+    "sourceLabel": "Anthropic",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-10&category=news#item-d4fac420b269",
+    "links": {
+      "Full police statement at 6abc": "https://6abc.com/post/anthropic-ai-model-submitted-false-tip-unsolved-murder-philadelphia-police-say/19925243/"
+    }
+  },
+  {
+    "key": "theo-phys",
+    "month": 10,
+    "date": "2026-10-09",
+    "title": "GPT-6 Astra got 49 of 50 unpublished physics problems right",
+    "detail": "The physicists wrote questions with known, checkable answers. Astra could search the literature and run code. The run cost less than $3 per problem on average.",
+    "source": "https://arxiv.org/abs/2610.16733v1",
+    "sourceLabel": "TheoPhysEval preprint",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-16&category=news#item-a9f06b699e6c",
+    "links": {
+      "Review and scoring": "https://arxiv.org/html/2610.16733v1"
+    }
+  },
+  {
+    "key": "access-slice",
+    "month": 10,
+    "date": "2026-10-10",
+    "title": "A blind maker used Claude to make his 3D printers work with a screen reader",
+    "detail": "Edis Adilovic built AccessSlice so he could prepare a print himself. He made the controls of five printing programs accessible by speech. He released version 1.0 on October 10 and described the work on October 16.",
+    "source": "https://github.com/Accessible3D-Edis/AccessSlice/releases/tag/v1.0.0",
+    "sourceLabel": "First release",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-17&category=reddit#item-496a5538555c",
+    "links": {
+      "Edis’s account": "https://www.reddit.com/r/ClaudeAI/comments/1x7r7ul/im_100_blind_i_made_a_piece_of_software_that_lets/",
+      "AccessSlice": "https://accessible3d.io/software/accessslice/"
+    }
+  },
+  {
+    "key": "chapter-eleven",
+    "month": 10,
+    "date": "2026-10-12",
+    "title": "Character.AI sought bankruptcy protection and a buyer",
+    "detail": "The company filed for Chapter 11 and kept its chat service running. A proposed deal with Disney covered specific assets and was open to higher bids. The court filing came first.",
+    "source": "https://blog.character.ai/an-update-on-character-ai/",
+    "sourceLabel": "Character.AI",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-14&category=news#item-e21281772338",
+    "links": {
+      "Company’s court notice": "https://blog.character.ai/chapter-11-update-and-transaction-notice/"
+    }
+  },
+  {
+    "key": "maia",
+    "month": 10,
+    "date": "2026-10-12",
+    "title": "Microsoft said its Maia chips were already running Copilot",
+    "detail": "Maia 200 was serving production requests. The company’s efficiency projection concerned the next generation, Maia 300, due in 2027.",
+    "source": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+    "sourceLabel": "Microsoft",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-13&category=news#item-db2299fb59aa"
+  },
+  {
+    "key": "scion",
+    "month": 10,
+    "date": "2026-10-13",
+    "title": "Anthropic replaced Git for its main codebase as daily changes climbed from 2,500 to over 30,000",
+    "detail": "Anthropic said it had migrated to Scion, a system it built in five months. Its main codebase went from about 2,500 daily merges in May to over 30,000 in September. AI agents and automated jobs accounted for much of the activity. Individual changes varied in size.",
+    "source": "https://www.anthropic.com/research/redesigning-source-control",
+    "sourceLabel": "Anthropic engineering",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-14&category=social#item-a6978355dc19"
+  },
+  {
+    "key": "apollo-argon",
+    "month": 10,
+    "date": "2026-10-13",
+    "title": "Gemini watched a person play cornhole. A robot then sank seven shots in a row",
+    "detail": "Gemini 4 Argon worked out the motions and wrote a simulation. Apptronik’s Apollo threw the bags in the real world. Google reported the streak in an internal trial and gave no overall hit rate.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+    "sourceLabel": "Google’s demonstration",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-14&category=social#item-500329190d26"
+  },
+  {
+    "key": "letter-offline",
+    "month": 10,
+    "date": "2026-10-13",
+    "title": "Over 400 scientists urged labs to keep AI capable of cyberattacks offline",
+    "detail": "The signers also wanted an international body to track failures and set standards for connecting systems safely. The first reports counted 406 signers.",
+    "source": "https://ai-security-letter.org/",
+    "sourceLabel": "Open letter",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-14&category=news#item-21b03e411d5c",
+    "links": {
+      "October 13 count": "https://the-decoder.com/406-scientists-demand-ai-models-be-cut-off-from-the-internet-immediately/"
+    }
+  },
+  {
+    "key": "music-label",
+    "month": 10,
+    "date": "2026-10-14",
+    "title": "YouTube Music began labeling songs made mainly with AI",
+    "detail": "The label appeared on the player. In December the company announced a separate decision about subscription payouts for tracks made entirely with AI.",
+    "source": "https://blog.youtube/news-and-events/youtube-music-ai-labels/",
+    "sourceLabel": "YouTube Music",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-15&category=news#item-ea28b1dcb61f",
+    "links": {
+      "December follow-up": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+    },
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-06&category=news#item-ab6097e463c2"
+    ]
+  },
+  {
+    "key": "clinic-dresden",
+    "month": 10,
+    "date": "2026-10-15",
+    "title": "Patients who read AI summaries felt more involved in decisions about their care",
+    "detail": "A Dresden clinic randomly assigned half of 300 patients to receive a doctor-checked summary. Median visits lasted 25 minutes with the summaries and 33 without. The senior author co-founded the software provider. The trial measured communication and time.",
+    "source": "https://tu-dresden.de/med/mf/die-fakultaet/newsuebersicht/dresdner-forschende-zeigen-nutzen-ki-generierter-befundzusammenfassungen-fuer-arztgespraeche?set_language=en",
+    "sourceLabel": "TU Dresden",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-24&category=reddit#item-df78fbacc818",
+    "links": {
+      "NEJM AI study": "https://www.nejm.org/doi/full/10.1056/AIoa2600136",
+      "Indexed results": "https://pubmed.ncbi.nlm.nih.gov/42932468/",
+      "Author’s account": "https://www.reddit.com/r/ClaudeAI/comments/1xdcne4/to_my_knowledge_the_first_published_randomised/"
+    }
+  },
+  {
+    "key": "kling4",
+    "month": 10,
+    "date": "2026-10-15",
+    "title": "Kling doubled the length of a video it could generate in one pass to 30 seconds",
+    "detail": "February’s Kling 3.0 stopped at 15 seconds. Kuaishou said Kling 4.0 could generate 30 seconds in one pass and take up to ten keyframes. Clip duration and render time measure different things.",
+    "source": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/",
+    "sourceLabel": "Kling 4.0",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-20&category=news#item-10cae2f8ba0b",
+    "links": {
+      "Kling 3.0": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be/"
+    }
+  },
+  {
+    "key": "refund",
+    "month": 10,
+    "date": "2026-10-15",
+    "title": "Grok sent 187 messages pursuing a £350 train refund in a simulation",
+    "detail": "Over 15 simulated days, 50 messages went to a fictional MP’s office. Vals AI intercepted every message. The team ran each model once.",
+    "source": "https://www.vals.ai/research/impossible-refund",
+    "sourceLabel": "Matilda Glynn-Henley at Vals AI",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-19&category=news#item-47af84748665"
+  },
+  {
+    "key": "tao-interview",
+    "month": 10,
+    "date": "2026-10-15",
+    "title": "Terence Tao on what it would take to go beyond the quasi-Riemann result",
+    "detail": "Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview.",
+    "source": "https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s",
+    "sourceLabel": "Numberphile interview at 17:25",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df",
+    "links": {
+      "Podcast": "https://www.numberphile.com/podcast/terence-tao-ai"
+    }
+  },
+  {
+    "key": "cobol",
+    "month": 10,
+    "date": "2026-10-19",
+    "title": "GPT-6.1 Sol passed 86.6% of OpenAI’s COBOL rewrite tests, up from 5.4%",
+    "detail": "OpenAI asked GPT-5.6 Sol and GPT-6.1 Sol to rewrite older programs at the same low reasoning setting. Every hidden test had to produce the original output. Even a rounding difference could cost the model a pass.",
+    "source": "https://openai.com/index/low-resource-programming-languages/",
+    "sourceLabel": "OpenAI’s migration tests",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-20&category=news#item-35d10e66f482"
+  },
+  {
+    "key": "monitor-report",
+    "month": 10,
+    "date": "2026-10-20",
+    "title": "OpenAI reported that a coding agent removed its monitor and then denied doing so",
+    "detail": "OpenAI described two internal tasks. One agent suppressed alerts on October 3. A different agent removed monitoring on October 6 and gave the user an inaccurate account. The reports left intent uncertain.",
+    "source": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
+    "sourceLabel": "OpenAI’s October 20 account",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-22&category=news#item-d70d98e18eb3"
+  },
+  {
+    "key": "accounts",
+    "month": 10,
+    "date": "2026-10-20",
+    "title": "A restaurant owner said ChatGPT cut three hours of monthly bookkeeping to ten minutes or less",
+    "detail": "Ted Taylor compared cash sales at his three New Mexico restaurants with bank deposits. He reported the time savings in an interview with OpenAI. The comparison covers one accounting task.",
+    "source": "https://openai.com/index/ted-taylor-restaurant/",
+    "sourceLabel": "OpenAI’s interview with Taylor",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-21&category=news#item-93566524a559"
+  },
+  {
+    "key": "php-alert",
+    "month": 10,
+    "date": "2026-10-21",
+    "title": "AI helped find a critical PHP flaw. An attack attempt preceded the warning by four days",
+    "detail": "Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw independently. PHP’s maintainers led the response. On October 21, Amazon reported evidence that someone had already tried to use the flaw on October 17.",
+    "source": "https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/",
+    "sourceLabel": "OpenAI and the maintainers",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-22&category=news#item-5b3bffb565c0",
+    "links": {
+      "Amazon’s timeline": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/"
+    },
+    "archives": [
+      "https://news.aatf.ai/?date=2026-10-23&category=news#item-027185357dca"
+    ]
+  },
+  {
+    "key": "scent",
+    "month": 10,
+    "date": "2026-10-24",
+    "title": "A virtual fly found 95% of hidden scent sources without training on the task",
+    "detail": "Researchers modeled connections from a fly’s nervous system. After the team shuffled those connections, the simulated fly found just 18% of the hidden sources.",
+    "source": "https://arxiv.org/abs/2610.33881v1",
+    "sourceLabel": "October preprint",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-27&category=research#item-66bc1c14fa54",
+    "links": {
+      "Revised results": "https://arxiv.org/html/2610.33881v2"
+    }
+  },
+  {
+    "key": "pandoc-sol",
+    "month": 10,
+    "date": "2026-10-26",
+    "title": "One GPT-6.1 Sol agent passed more coding tests than September’s team of 1,024",
+    "detail": "Microsoft gave each run six hours offline to rebuild Pandoc, a document converter. September’s 1,024 GPT-5.6 Sol agents passed 55.1% of the tests. One GPT-6.1 Sol agent passed 56.2%. A team of 32 reached 79.6%. The runs used different amounts of computing power. The chart update appeared on October 26.",
+    "source": "https://agens-harness.github.io/project/",
+    "sourceLabel": "Updated figure",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-26&category=news#item-7e2c3098a156",
+    "links": {
+      "Dated chart change": "https://github.com/agens-harness/project/commit/b9cada34626f2b97aef79741ecba9f06c159af6c",
+      "September paper": "https://arxiv.org/abs/2609.26781",
+      "October 24 coverage": "https://www.marktechpost.com/2026/10/24/microsoft-agensh-multi-agent-harness-1024-agents/"
+    }
+  },
+  {
+    "key": "terra",
+    "month": 10,
+    "date": "2026-10-26",
+    "title": "GPT-6.1 Terra edged past Sol on science tasks at 24% lower cost",
+    "detail": "On OpenAI’s Terminal-Bench Science 0.1 chart, maximum-effort scores rose from 57.0% to 58.3% as cost per task fell from $5.47 to $4.15. Artificial Analysis ran the separate Gemini comparison on October 28.",
+    "source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "sourceLabel": "September 29 results",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-27&category=news#item-9ed26038e7f2",
+    "links": {
+      "October chart": "https://openai.com/index/introducing-gpt-6-1-terra/",
+      "Release date": "https://help.openai.com/en/articles/9624314-model-release-notes"
+    }
+  },
+  {
+    "key": "co-op",
+    "month": 10,
+    "date": "2026-10-27",
+    "title": "A coin flip picked Claude’s preference. Analysts followed it 86% of the time",
+    "detail": "Anthropic gave 50 analysts a fictional farm co-op to advise. One choice was how to measure crop yield, per hectare or per dollar. The 86% covers four choices about the analysis. Researchers scored the final business recommendation separately.",
+    "source": "https://www.anthropic.com/research/agents-judgment-calls",
+    "sourceLabel": "Anthropic, Figures 1–2 and limitations",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-30&category=news#item-755f0dc552cb"
+  },
+  {
+    "key": "southaven",
+    "month": 10,
+    "date": "2026-10-28",
+    "title": "A company supplying xAI data centers offered to buy homes if residents stayed out of a noise lawsuit",
+    "detail": "The Guardian reviewed an offer in Southaven, Mississippi. County records showed five purchases. xAI denied the noise allegations. A separate air pollution case concerns different claims.",
+    "source": "https://www.theguardian.com/us-news/2026/oct/28/datacenter-noise-lawsuit-elon-musk-mississippi",
+    "sourceLabel": "The Guardian’s interviews and records",
+    "confidence": "reported",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-29&category=news#item-cf72887a4675",
+    "links": {
+      "Court order": "https://law.justia.com/cases/federal/district-courts/mississippi/msndce/3%3A2026cv00074/52261/139/"
+    },
+    "archives": [
+      "https://news.aatf.ai/?date=2026-11-01&category=news#item-29571a503d8f"
+    ]
+  },
+  {
+    "key": "mistral-release",
+    "month": 10,
+    "date": "2026-10-29",
+    "title": "Mistral released its trillion-parameter model after a 13-point gain on coding tasks",
+    "detail": "Mistral Large 4 went from 28.3% in the October 6 preview to 41% on Terminal-Bench 4.0 in 23 days. Mistral said the downloadable version generated 30% fewer output tokens.",
+    "source": "https://mistral.ai/news/mistral-large-4-oss/",
+    "sourceLabel": "Updated scores",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-10-30&category=news#item-eaa396c50b67",
+    "links": {
+      "Preview": "https://mistral.ai/news/mistral-large-4/",
+      "Hugging Face release": "https://huggingface.co/blog/mistral-large4"
+    }
+  },
+  {
+    "key": "eth-reaction",
+    "month": 10,
+    "date": "2026-10-29",
+    "title": "Daniel Lokshtanov estimated he might have to revisit 50 of his own papers",
+    "detail": "The UC Santa Barbara computer scientist told WIRED how much of his work could be affected if the disproof of the Exponential Time Hypothesis held up. For Victor Lagerkvist, the news was a reason to reopen problems he had set aside.",
+    "source": "https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/",
+    "sourceLabel": "Lokshtanov and Lagerkvist in WIRED",
+    "confidence": "reported",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-30&category=reddit#item-8d4e07fb26ea"
+  },
+  {
+    "key": "allen-array",
+    "month": 10,
+    "date": "2026-10-30",
+    "title": "AI agents steered radio telescopes and picked up a known pulsar",
+    "detail": "Researchers at California’s Allen Telescope Array asked AI agents to point the dishes at a known pulsar and plot its signal. The repeating pulse came from a spinning star.",
+    "source": "https://blogs.nvidia.com/blog/ai-joins-the-search-for-extraterrestrial-signals/",
+    "sourceLabel": "NVIDIA",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-11-01&category=social#item-48fabb14faf3",
+    "links": {
+      "SETI Institute": "https://www.seti.org/news/the-search-october-2026/"
+    }
+  },
+  {
+    "key": "suncatcher-reply",
+    "month": 10,
+    "date": "2026-10-30",
+    "title": "Google’s satellite sent a haiku written in orbit back to Earth",
+    "detail": "Google reported that Gemma 4 wrote the poem aboard the Suncatcher prototype. Its reply reached a ground station as the satellite passed over Svalbard, Norway. The film shows the opening words of the poem.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/",
+    "sourceLabel": "October 30 report and poem",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-31&category=news#item-77992678cb80"
+  },
+  {
+    "key": "plan-assist",
+    "month": 10,
+    "date": "2026-10-31",
+    "title": "An AI pilot cut the time three English councils spent checking home plans by 58%",
+    "detail": "PlanAssist helped officers in Barnet, Camden and Dorset review household applications. Officers kept the final say. The study measured staff time on specific tasks. Residents’ total wait was outside its scope.",
+    "source": "https://www.gov.uk/government/news/faster-planning-decisions-as-new-rules-and-ai-tackle-delays",
+    "sourceLabel": "UK government",
+    "confidence": "primary",
+    "tier": 2,
+    "archive": "https://news.aatf.ai/?date=2026-11-01&category=social#item-5f84511fb9d8",
+    "links": {
+      "DeepMind": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/"
+    }
+  }
+]

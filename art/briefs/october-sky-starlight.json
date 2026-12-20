@@ -1,0 +1,11 @@
+{
+  "prompt": "One single full-bleed 16:9 traditional painted 2D feature animation field. A sensuous, dazzling and tender ultraviolet portrait of our Milky Way, inspired by the starry sky in the middle right panel of storyboard. A wisp of icy electric periwinkle stardust runs from LEFT TO RIGHT across a deep ink blue sky, through a luminous core a little to the right of center, the core just above the horizontal centerline. Deep cobalt, brilliant azure, violet and honey ochre whorls of interstellar cirrus and dark meandering dust lanes edged in apricot gold. The galaxy covers the entire width of the image. Painted as exquisitely detailed, sumptuous traditional gouache and colored pencil with fine grain and expressive swirls of pigment. Thousands of tiny delicate pinpoints, subdued points away from the band. Strong value contrast. The upper and lower quarter are mostly deepest navy night sky, truly quiet. The stars are all tiny, the sweep of light magnificent. No architecture, typography or lettering, horizon, terrestrial objects, planets, architecture, foreground props, frame, black hole, circles, telescope, charts, arrows, nebula pillars or characters. One image edge to edge.",
+  "refs": [
+    "masters/october-sky-atlas.png",
+    "masters/october-overture.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

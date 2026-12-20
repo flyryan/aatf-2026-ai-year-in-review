@@ -1,0 +1,11 @@
+{
+  "prompt": "Single foreground illustration cel against transparent alpha, for the 2026 Year in Review animation. Recreate the wonderful architecture of the old observatory's open dome and ONLY the architecture, from middle RIGHT of first reference sheet. We are looking DIRECTLY up from inside an ornate old observatory through a beautiful open circular roof with brass concentric rim at the stars (will be added later). Use extreme foreshortening like an astronomical camera lens. The outside rim and dark inlaid wooden dome with warm golden light on brass studs, ornament and ironwork occupy the outer 18% of frame. A few VERY SLENDER gilded iron ribs gracefully span the gap and give way to a central circular OPEN unobstructed aperture surrounded by graduated brass tick marks like a vintage scientific instrument. Carefully CENTER the EXACT circular open aperture, radius about 32% of the image width. Absolutely no stars, no sky, no armillary sphere, no objects in the open central aperture, NO paint of any kind across that clear hole or the spaces between ribs, just transparent alpha there. No legible words, no person. Antique hand crafted majesty. Meticulous feature animation hand painted cel with fine and delicate woodcut-like black ink hatch marks for texture, satin walnut woods, midnight navy shadows, warm highlights, aged brass. The goal is the look and feel of the reference movie precisely. The dark painted dome architecture extends to EVERY edge with the transparent opening in centre.",
+  "refs": [
+    "masters/october-sky-atlas.png",
+    "masters/october-overture.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1800
+}

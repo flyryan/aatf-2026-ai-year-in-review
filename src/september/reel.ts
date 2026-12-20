@@ -46,7 +46,7 @@ export class September{
     const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
       [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
       [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
-      [a.blown],[a.council],[a.registry],[a.kitchen,a.android,a.grocer],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch,a.shackle]]
+      [a.blown],[a.council],[a.registry],[a.kitchen,a.android,a.grocer],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch]]
     // Replace August's window view while the patient's last line is still
     // visible. One camera draws the entire flight, including direct seeks.
     const ready=streaming?()=>prepareThames(a):undefined
@@ -133,7 +133,7 @@ export class September{
     const t=time-start
     if(t<at.navier||t>=at.audio)this.proof?.invalidate()
     if(t<0){this.joining=t>=-1;this.previous.frameAt(time,low);return}
-    if(t>1)this.joining=false
+    if(t>1.2)this.joining=false
     const {width:w,height:h}=this.canvas,c=this.c
     if(t>=at.navier&&t<at.audio){
       this.feature().frameAt(t-at.navier,low)
@@ -141,7 +141,7 @@ export class September{
       c.save()
       this.scene(w,h,t,low)
       falloff(c,w,h)
-      const joining=this.joining&&!low&&t<.86
+      const joining=this.joining&&!low
       headline(c,w,h,t,low,joining)
       c.restore()
     }

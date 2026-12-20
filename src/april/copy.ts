@@ -7,6 +7,8 @@ export const limits={
   name:'Kimi K2',action:' could run',amount:'up to ',unit:'agents at once',comparison:'triple January’s limit.'
 } as const
 
+export const aceDates=['April 2025  ·  One year earlier','April 22, 2026  ·  One year later'] as const
+
 type Shot={at:number,date:string,headline:Line[],detail:string[],scene:string}
 export const shots:Shot[]=[
   {at:cut.glass,date:'April 7, 2026',
@@ -37,11 +39,11 @@ export const shots:Shot[]=[
     headline:['Mozilla fixed',['271 security flaws',1.13],'it found in Firefox','while testing','Claude Mythos Preview.'],
     detail:[],
     scene:'A press prints one line for each fix. Skunky braces his right paw on the desk, leans over the stack and stamps the last sheet with his left.'},
-  {at:cut.rally,date:'April 2025  ·  Sony Ace',
-    headline:['Sony’s table tennis robot',['lost both matches',1.1],'against the pros.'],
+  {at:cut.rally,date:aceDates[0],
+    headline:['Sony’s robot Ace',['lost both matches',1.1],'against table tennis pros.'],
     detail:[],
     scene:'AATF illustrates the match with a rally. Ace returns two forehands. Skunky catches the second return and turns his paw to show us the ball. Ace won three of five matches against elite players in April 2025.'},
-  {at:cut.results,date:'April 22, 2026',
+  {at:cut.results,date:aceDates[1],
     headline:['By the time Nature','published the results,','Ace had beaten',['four pros.',1.44]],
     detail:[],
     scene:'The scorecard turns. Ace beat one pro in December 2025 and three more in March 2026. The paper appeared a year after the original matches.'}

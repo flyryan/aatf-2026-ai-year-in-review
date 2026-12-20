@@ -17,7 +17,7 @@ const points=Array.from({length:cols*rows},(_,i)=>{
 points.slice().sort((a,b)=>a.rank-b.rank).forEach((p,i)=>{p.order=i})
 export const agents=points.length,joined=points.filter(p=>p.order<700).length
 const bursts=Array.from({length:19},(_,k)=>cues.contact+(k/19)**.77*3.38)
-const links=Array.from({length:95},(_,i)=>{
+export const links=Array.from({length:95},(_,i)=>{
   const src=points[Math.floor(rand(i*31+5)*agents)]
   const dest=points[Math.floor(rand(i*39+457)*agents)]
   const start=bursts[Math.floor(i/5)]+i%5*.039

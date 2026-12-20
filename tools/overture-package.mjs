@@ -1,4 +1,5 @@
 // Standalone, offline proofs. Each cut has its own release and media.
+import take from '../art/october/numberphile.json' with {type:'json'}
 import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
 import {releasePage,featureDir,joinScore,master,pages,filmCover} from './previously-film.mjs'
@@ -6,7 +7,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
 
-const cuts=['overture','january','february','march','april','may','june','july','august','september']
+const cuts=['overture','january','february','march','april','may','june','july','august','september','october']
 const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
 const film=process.argv.includes('--film')
 const trial=process.argv.includes('--window-study')
@@ -20,7 +21,7 @@ const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler
   filmCover(releasePage(html),cuts.slice(1,cuts.indexOf(latest)+1))}}]:[]
 await build({plugins,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
 const read=name=>readFileSync(join(outDir,name),'utf8')
-const mime={'.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.otf':'font/otf','.woff2':'font/woff2'}
+const mime={'.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2'}
 const inline=name=>{
   if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
   const bytes=readFileSync(film&&name===audio?master:join('public',name))
@@ -29,7 +30,7 @@ const inline=name=>{
 const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).map(n=>dir+'/'+n)
 // Only the latest master includes the entire score through this chapter.
 const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
-const full=latest==='september'
+const full=cuts.indexOf(latest)>=cuts.indexOf('september')
 const audio=(navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
 const names=navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
@@ -38,6 +39,7 @@ if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
   if(i>=0)names.splice(i,1)
 }
+if(names.includes('october/numberphile.webp'))names.push(take.movie)
 if(!names.includes(audio))throw Error('Missing score for '+chapter)
 names.push('brand/aatf.webp')
 if(film){

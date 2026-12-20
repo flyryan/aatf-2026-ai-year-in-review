@@ -1,0 +1,13 @@
+{
+  "prompt": "A lavish production color script for the October crescendo of the hand-drawn animated feature in these references. Draw exactly four equal cinematic 16:9 frames as a seamless two-by-two contact sheet. No words, charts, watermarks, gutters or borders. Each frame has a dark quiet left third fading into a luminous scene on the right, for captions added later. Same adult-quality painted animation as references, velvety cool blue shadows, petrol green, practical brass and honey highlights, meticulously drawn physical detail, contour ink and hand-painted depth. New astronomical scale and an electric sense of discovery, never garish. Top left: Very close on the little skunk with white tousled quiff, lush tail, excited dark amber eyes and red bandanna, seen three quarters from the front as he opens one teal leather file of cream papers with thin red silk bookmark on the right of a walnut desk lit by an emerald banker's lamp in the grand circular library of a gilded sky observatory. No headset. Top right: Pull FAR back from this desk across an impossible colossal round astronomical library in space, a brilliant twisting tidal wave of individual illuminated loose pages racing between multiple real levels of beautifully carved wood balconies and arcing brass bookshelves. A dramatic oculus full of blue stars. Bottom left: Flow out of one brilliant page into a mysterious planetarium, many tiny golden stars pouring toward a thin straight vertical beam of white gold light inside two parallel tall curtains of soft cyan light in deep space. Bottom right: Close-up of richly textured clothbound deep teal volumes on a library shelf at night. A wave of fine, vivid flying red silk ribbon bookmarks lifts out of many books catching warm raking light as they ripple into a breathtaking green aurora over a moonlit Arctic fjord with a radio dish. One unified magical in-camera transition. No human beings. Keep the character's exact correct face, bare toothless smile, paws and bandanna as in the reference.",
+  "refs": [
+    "masters/may-compass.png",
+    "masters/may-typing.png",
+    "masters/september-reservoir.png",
+    "masters/august-vision.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

@@ -70,7 +70,7 @@ def make_record():
         date = dt.date.fromisoformat(row['date'])
         assert date.month == row['month'] and date.year == 2026 and date <= LAST, k
         assert row['confidence'] in CATEGORIES, k
-        refs = [{'label':'Source','url':row['source']}]
+        refs = [{'label':row.get('sourceLabel','Source'),'url':row['source']}]
         refs.extend(row.get('extra', []))
         refs.extend({'label':a,'url':b} for a,b in row.get('links',{}).items())
         seen, sources, archive_links = set(), [], []
@@ -81,14 +81,14 @@ def make_record():
             seen.add(url.rstrip('/'))
             sources.append({'label':ref['label'], 'url':url})
         for sibling in [row] + [raw[i] for i,j in mergers.items() if j == k]:
-            link = sibling.get('archive', '')
-            if not link or link in archive_links:
-                continue
-            match = AATF_LINK.fullmatch(link)
-            assert match, (k, link)
-            if archive:
-                assert archive.execute('SELECT 1 FROM items WHERE report=? AND cat=? AND id=?',match.groups()).fetchone(), (k,link)
-            archive_links.append(link)
+            for link in [sibling.get('archive', ''), *sibling.get('archives', [])]:
+                if not link or link in archive_links:
+                    continue
+                match = AATF_LINK.fullmatch(link)
+                assert match, (k, link)
+                if archive:
+                    assert archive.execute('SELECT 1 FROM items WHERE report=? AND cat=? AND id=?',match.groups()).fetchone(), (k,link)
+                archive_links.append(link)
         results.append(dict(id=k, date=date.isoformat(), month=date.month, topic=cat,
                             title=tidy(row['title']), detail=tidy(row['detail']),
                             evidence=CATEGORIES[row['confidence']], sources=sources, archive=archive_links))
@@ -117,7 +117,11 @@ def compile_outline():
         first_second = cursor
         for i, scene in enumerate(sequence,1):
             point = scene['film']
-            assert point['order']==i and point['seconds']>=6 and point['move']
+            # A brief first or second visit may share a story across the
+            # month. The reading budget still applies to each visit.
+            repeats = ('option' in point and
+                       sum(b['film'].get('option') == point['option'] for b in sequence) > 1)
+            assert point['order']==i and point['seconds']>=(5 if repeats else 6) and point['move']
             # Leave at least 1.5 seconds for orientation before estimating reading speed.
             assert len(point['line'].split())*60 <= 150*(point['seconds']-1.5), point
             point['start'] = cursor

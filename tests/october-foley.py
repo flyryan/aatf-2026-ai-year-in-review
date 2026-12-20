@@ -1,0 +1,66 @@
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
+# ///
+"""Check the October effects on their own, without the orchestral samples."""
+from pathlib import Path
+import runpy
+from types import SimpleNamespace
+
+import numpy as np
+
+fx = SimpleNamespace(**runpy.run_path(str(Path(__file__).resolve().parents[1]/"tools/october-foley.py")))
+sr = fx.sr
+bus = fx.perform()
+assert bus.shape == (215*sr, 2) and np.isfinite(bus).all()
+assert np.max(abs(bus)) < .81
+assert np.max(abs(bus[:sr])) == np.max(abs(bus[-sr//50:])) == 0
+mono = bus[2*sr:].mean(axis=1)
+
+
+def db(start, end, lo=None, hi=None):
+    x = mono[round(start*sr):round(end*sr)]
+    if lo:
+        x = fx.band(x, lo, hi)
+    return 10*np.log10(max(1.e-12, np.mean(x*x)))
+
+
+cuts = [shot["start"] for shot in fx.sheet["shots"]] + [213]
+assert len(cuts) == 29
+for a, b in zip(cuts, cuts[1:]):
+    assert -46 < db(a, b) < -21, a
+
+# Contacts must stand out from the 90 ms immediately before their mark.
+attacks = (
+    .28, 4.18, 12.4, 13, 13.6, 14.3, 41.2, 41.9, 42.6, 60.36, 62.27, 64.04,
+    70.76, 74.9, 76.8, 87.55, 94.45, 105.3, 105.65, 107.85, 109.1, 110.55,
+    114.5, 116.9, 119.6, 122.6, 124.9, 131.3, 131.95, 132.6, 133.25, 138.5,
+    141.1, 142.4, 151.8, 158.2, 180.8, 182.45, 206.8, 207.62, 208.44
+)
+for at in attacks:
+    assert db(at, at+.09) > db(at-.09, at)+3, at
+
+# The screen reader and fox must remain intelligible and synchronized.
+for name, at, limit in [("ready", 80.15, 81.65), ("fox", 177.1, 178.45)]:
+    original = fx.sample(str(fx.library/name))
+    a = round(sr*at)
+    assert sr <= len(original) <= round((limit-at)*sr)
+    assert np.corrcoef(original, mono[a:a+len(original)])[0, 1] > .7
+
+# Keep the body and the sparkle of the book wave in the fold-down.
+assert db(19.75, 21, 40, 180) > db(15, 16.25, 40, 180) + 9
+assert db(19.75, 21, 1100, 7500) > db(15, 16.25, 1100, 7500) + 3
+for row, start in enumerate((66.72, 67.56, 68.4, 69.24, 70.08)):
+    assert db(start-.08, start) < -52
+    for col in range(10-int(row == 4)):
+        at = start+.068*col
+        assert -40 < db(at, at+.063) < -29
+assert fx.voice_at == 30.48
+voice = fx.sample(str(fx.library/"numberphile"))
+a = round(sr*fx.voice_at)
+assert len(voice) == 218*sr//25
+assert np.corrcoef(voice, mono[a:a+len(voice)])[0, 1] > .99
+assert np.max(abs(mono[a+len(voice):round(sr*39.85)])) < .001
+assert db(195.65, 197.7) > db(198.6, 202) + 10
+assert db(198.6, 202) < -37
+print(f"Checked 28 shots, {len(attacks)} attacks, 49 pencil marks, two lines and the interview.")

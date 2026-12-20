@@ -1,0 +1,125 @@
+{
+  "totalUSD": 0.8906805,
+  "masters": [
+    {
+      "name": "october-overture",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "69584cd53a90805994eda51a5612a2abb33c82dfe92c92c3701d8aa16c568bda",
+      "costUSD": 0.089718
+    },
+    {
+      "name": "october-toccata",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "0f36daa6894a5996e17e60d9e46a58df4390c55c0e1982535bcc62d95019809a",
+      "costUSD": 0.0893265
+    },
+    {
+      "name": "october-desk",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "ee0437ac77293ec2209a79356eda1eb931d2732f3a5e5d423d443d2fb5bc9998",
+      "costUSD": 0.0917805
+    },
+    {
+      "name": "october-stacks",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "571f80e503417c90aac54eba6164830c42914389609c21e5bc69eab37fe2fecb",
+      "costUSD": 0.085353
+    },
+    {
+      "name": "october-vault",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "99d240263496285e6c49f5080af48f4a410e1f7ca9bd2fcf60ca27579afcb3ef",
+      "costUSD": 0.068787
+    },
+    {
+      "name": "october-bell",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "84837d7fb56320749d017dc93764da51be6a37b7ecb0725fd2f51f4e10e7bff8",
+      "costUSD": 0.066054
+    },
+    {
+      "name": "october-exchange",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "b5fc409e442a9ef64a2647d60f156612538e144b73e7e8ea38fac8565eae99c3",
+      "costUSD": 0.0755715
+    },
+    {
+      "name": "october-farm",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "e2d5abf5a6c34800fd0f1328b0b7075658853c56ab884d711cd751cd47fb43d2",
+      "costUSD": 0.064119
+    },
+    {
+      "name": "october-shelf",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "224cbb042bc5154dc9b0369d4b8047b31eca47ace722795dae741601d29e8613",
+      "costUSD": 0.0637005
+    },
+    {
+      "name": "october-reader",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "311a65436aa1858be6915892c2a4f1f46a90cf0e8fb1dab914b9b35634729a6a",
+      "costUSD": 0.0656175
+    },
+    {
+      "name": "october-listener",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "2144608684cd02a53a9af91d2592c7d43ba04e3f1bfbb4e33228bfb745369c99",
+      "costUSD": 0.0682185
+    },
+    {
+      "name": "october-fox",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "9fe7354fe8b73f67c041bc5d69539d1d4464562030a38cba7e341464c674518a",
+      "costUSD": 0.0624345
+    }
+  ]
+}

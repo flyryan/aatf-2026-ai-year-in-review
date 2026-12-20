@@ -128,7 +128,7 @@ export const work:Shot=(c,w,h,t,_a,low)=>{
   c.translate(x-w*.43*leave,y);c.scale(k,k)
   spot(c,0,4,478,449,'#213746','#12273a','#07162500')
   c.globalAlpha*=low?1:ease(38.15,38.84,t)
-  const start=low?1:ease(38.64,39.12,t)
+  const start=low?1:ease(cues.baseline[0],cues.baseline[1],t)
   for(let i=-4;i<=4;i++){
     edge(c,[i===0?-140:-222,i*35],[222,i*35],.87,i===0?'#bfd4dc':'#98acc01d')
   }
@@ -141,7 +141,7 @@ export const work:Shot=(c,w,h,t,_a,low)=>{
   type(c,'0%',-160,6.3,18.2,color,'600 Jet','right')
   for(let i=0;i<2;i++){
     const {label,change,color}=bars[i]
-    const pr=low?1:ease(cues.compare[i]-.16,cues.compare[i]+1.33,t)
+    const pr=low?1:ease(cues.compare[i]+cues.lineRise[0],cues.compare[i]+cues.lineRise[1],t)
     const endpoint=change*(-11.3)
     const point=(u:number):Point=>[mix(-140,140,u),u*endpoint*pr]
     // A straight comparison of the two endpoints. No invented monthly

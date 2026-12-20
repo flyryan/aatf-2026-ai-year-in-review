@@ -1,0 +1,12 @@
+{
+  "prompt": "A single clean cinematic painted background for the 2026 Year in Review animation. In the style of our reference art, continue the scene at the BOTTOM LEFT of the first proof. We are in the old observatory reading room, enchantingly tall circular vaulted library lit by a ribbon of cool blue moonlight through dark windows and orange sunset rim light from outside. Autumnal carved oak shelves recede upward through the TOP 55%, with rolling brass ladder, elegant carved rail, worn clothbound books, ornamental details in pen and ink. In the foreground a broad and VERY EMPTY antique golden walnut writing desk takes the LOWER 45% across frame. Camera slightly elevated looking down on the well-lit right side of the desk, which is entirely flat and EMPTY. One glowing amber glass banker's lamp at 38 percent of the canvas width near mid-height illuminates honey wood grain, a couple of fallen maple leaves beside lamp, everything else is clear. All action will be composited over the clear desk and shelves right of centre. Keep left third of composition in deep, dark walnut shadow. Hero animation cels will be added later, so no flying books, no paper of any kind on desk, no objects in middle or right of desk, no floating objects, absolutely no words. Fill frame, no borders or inset panels, no lettering. Same expressive sophisticated hand painted feature animation key art with luminous watercolor washes and fine dark linework, excellent draughtsmanship, visible pencil and natural textures as references.",
+  "refs": [
+    "masters/october-sky-atlas.png",
+    "masters/october-overture.png",
+    "masters/september-folio.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2048
+}

@@ -5,7 +5,6 @@ import {strike,contact} from './cage.ts'
 // The cage front is Z=0. Positive Z points out of the cage, toward the
 // viewer. The insect follows a single volume from behind the rails past
 // the lens and back down the length of the carriage.
-const focal=336,cx=437,cy=172
 export function flight(t:number){
   // Carry the nose into the left rod at speed. It rebounds briefly
   // while the torn rods clear a path for the wings.
@@ -17,6 +16,15 @@ export function flight(t:number){
   const yaw=travel(t,[[115,3.22],[117.39,3.38],[117.94,1.66],[118.43,.354],[119.11,-.16],[strike,.915],[120.41,1.401],[120.76,1.36],[121.09,.21],[121.31,-.22],[121.67,-1.32],[122.31,-1.41],[124.26,-1.6]])
   const pitch=travel(t,[[115,.15],[117.56,.79],[118.05,.09],[118.68,-.53],[119.37,.09],[strike,.056],[119.94,.18],[120.26,-.087],[120.76,.29],[121.17,.14],[121.83,.062],[122.53,.38],[123.62,.33]])
   const bank=travel(t,[[115,.11],[117.18,-.17],[117.9,-.49],[118.59,.22],[119.09,.12],[strike,-.05],[120.44,.31],[120.89,.14],[121.15,-.48],[121.7,.22],[122.34,-.22],[123.8,.12]])
+  const tuck=windowed(t,119.57,119.86,120.17,120.38)
+  const phase=(t-116)*TAU*4.24+.64*Math.sin(6.1*t)
+  return pose([X,Y,Z],[yaw,pitch,bank],tuck,phase)
+}
+
+// The carriage and the sealed reading room use the same hinged insect.
+// Only the path, lens, wing phase and roll about the spine change.
+export function pose([X,Y,Z]:Vec,[yaw,pitch,bank]:Vec,tuck:number,phase:number,
+  [cx,cy,focal]:Vec=[437,172,336]){
   const s=Math.sin(yaw),h=Math.cos(yaw),p=Math.sin(pitch),q=Math.cos(pitch),b=Math.sin(bank),a=Math.cos(bank)
   const forward:Vec=[q*h,-p,q*s]
   const down:Vec=[p*h*a-s*b,q*a,p*s*a+h*b]
@@ -36,8 +44,6 @@ export function flight(t:number){
   const dot=([x,y,z]:Vec)=>(x*(cx-X)+y*(cy-Y)+z*(focal-Z))/range
   const eye:Vec=[dot(forward),dot(down),dot(across)]
   const [x,y]=map([0,0,0])
-  const tuck=windowed(t,119.57,119.86,120.17,120.38)
-  const phase=(t-116)*TAU*4.24+.64*Math.sin(6.1*t)
   // Each wing flaps about its own longitudinal hinge, pitches into
   // the upstroke, then flexes slightly behind the leading edge.
   const wing=(side:number,u:number,v:number):Vec=>{

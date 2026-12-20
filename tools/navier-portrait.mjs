@@ -14,7 +14,7 @@ import {smooth as ease} from '../src/stage/math.ts'
 import {portraitSheet,profileEye} from '../src/september/pose.ts'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
-const poses=[0,.29,.47,.714,1]
+const poses=[0,.304,.532,.75,1]
 const num=/-?(?:\d*\.)?\d+/g
 const ink='#181318'
 const fixed=x=>Number(x.toFixed(3))
@@ -41,7 +41,7 @@ function tween(angle){
 
 function portrait(angle,pixels){
   const {value:v,trace}=tween(angle)
-  const side=ease(.4,.68,angle),back=ease(.68,1,angle)
+  const side=ease(.432,.75,angle),back=ease(.735,1,angle)
   const marks=[],defs=[]
   function path(d,fill,width=0,stroke=ink,opacity=1){
     marks.push(`<path d="${d}" fill="${fill}" stroke="${width?stroke:'none'}" stroke-width="${width}" opacity="${opacity}"/>`)
@@ -82,8 +82,8 @@ function portrait(angle,pixels){
   const skull=trace(
     'M52 211 C76 189 63 141 102 107 C139 76 214 63 264 115 C296 145 283 186 312 201 Q327 220 312 249 Q288 299 201 300 Q96 326 52 211Z',
     'M51 211 C80 197 53 150 95 110 C132 73 218 55 264 101 C302 140 284 169 317 196 Q327 225 308 249 Q286 291 198 304 Q90 322 51 211Z',
-    'M51 212 C73 201 53 151 94 111 C134 73 212 55 265 99 C301 127 286 169 324 199 Q332 220 315 249 Q281 296 192 307 Q90 320 51 212Z',
-    'M61 224 C96 214 70 159 112 117 C161 66 226 56 271 107 C306 147 294 198 321 214 Q315 219 309 213 Q288 307 185 307 Q104 325 72 224Z',
+    'M63 225 C68 201 50 151 92 111 C134 73 212 55 265 99 C301 127 286 169 324 199 Q332 220 315 249 Q281 296 192 307 Q90 320 63 225Z',
+    'M68 223 C80 203 50 155 101 112 C161 66 226 56 271 107 C306 147 294 198 321 214 Q315 219 309 213 Q288 307 185 307 Q104 325 68 223Z',
     'M75 224 C87 205 65 155 112 108 C161 61 234 52 277 107 C302 139 304 171 324 185 Q318 189 311 185 Q322 273 177 316 Q86 314 75 224Z')
   path(skull,warm,3.6)
   path(trace(
@@ -132,23 +132,24 @@ function portrait(angle,pixels){
     path('M-23 -9Q-19 -30 -9 -31L-22 -34L-18 -30Z',ink,0,ink,.27+side*.73)
     end()
   }
-  const farWidth=1-ease(.423,.525,angle)
-  if(farWidth>0){
+  // The far brow and iris travel behind the silhouette intact. Squeezing
+  // them shut would look like a wink well before the face reached profile.
+  if(angle<.735){
     clip(skull)
-    const x=v(119,94,68,36,36),y=195
-    const w=v(1,.68,.42,.22,.14)*farWidth
+    const x=v(119,96,82,31,6),y=v(195,195,194,192,192)
+    const w=v(1,.70,.56,.39,.23)
     start(`translate(${x} ${y}) scale(${w} 1)`)
     path('M-46 19C-63 -33 -21 -92 9 -76Q47 -56 46 32Q26 53 -4 55Z',grad('f5ebd7 fff9e9 faedd9 f5e3d0'))
     path('M-29 -44C-20 -69 4 -81 16 -60Q-10 -67 -29 -44Z','#201717',.85)
     end()
-    eye(x,y,53*w,62,v(-10,-4.5,2,3,3),11,14,true)
+    eye(x,y,53*w,62,v(-10,-6.2,-4.8,-2,3),10.5,v(15,16.4,16.8,16,15),true)
     end()
   }
   const mask=trace(
     'M198 221 C192 191 200 125 235 116 C272 107 296 165 276 207 Q243 201 218 233Z',
     'M136 222 C148 161 143 131 184 116 C221 103 268 163 243 204 Q196 207 176 237Z',
-    'M97 224 C107 166 115 128 150 117 C190 105 237 163 212 207 Q177 204 162 236Z',
-    'M90 222 C96 156 116 119 139 118 C169 117 213 174 184 213 Q162 206 143 238Z',
+    'M116 224 C128 162 134 128 166 116 C207 106 252 166 229 205 Q196 210 168 236Z',
+    'M76 222 C83 156 107 119 130 118 C163 117 206 165 177 211 Q156 207 136 238Z',
     'M74 224 C81 190 77 125 100 140 C120 149 146 191 129 225 Q121 222 105 238Z')
   path(mask,grad('f1e9db fcf6e4 f9f4e7 f3e4cd'))
   clip(mask)
@@ -157,22 +158,56 @@ function portrait(angle,pixels){
   path(trace(
     'M223 135 C224 116 252 120 265 147 Q248 127 223 135Z',
     'M180 135 C183 115 214 122 226 147 Q207 126 180 135Z',
-    'M150 131 C156 111 188 122 199 144 Q175 124 150 131Z',
-    'M122 133 C127 115 155 127 166 148 Q147 127 122 133Z',
+    'M163 133 C170 113 197 123 211 146 Q184 125 163 133Z',
+    'M118 133 C124 115 151 127 162 148 Q138 125 118 133Z',
     'M89 153 C95 132 114 150 120 167 Q102 142 89 153Z'),'#231a18',1.1)
   const near=profileEye
-  eye(v(240,195,165,132,near.x),v(195,195,195,195,near.y),
-    v(53,55,54,47,near.width),v(64,63,64,63,near.height),
-    v(-10,-11,-12,-13,near.irisX),v(10,12,12.3,12.4,near.irisY),v(15,14,14,12,12))
+  eye(v(240,199,179,130,near.x),v(195,195,195,195,near.y),
+    v(53,56,55,48,near.width),v(64,63,64,63,near.height),
+    v(-10,-11,-12,-14,near.irisX),v(10,10,10,10,near.irisY),v(15,15,15,13.4,12))
 
   // Ink the contour of the tufts and jaw on the visible side. The outline
   // under the smile becomes the silhouette when the far cheek rolls away.
-  const jaw=trace(
+  const lip=trace(
+    'M144 274 Q160 281 180 273 Q218 289 239 248 C217 284 205 307 180 307 Q158 307 144 274Z',
+    'M113 274 Q127 282 146 280 Q175 280 198 248 C187 273 178 313 145 304 Q135 304 113 274Z',
+    'M100 274 Q110 278 121 278 Q152 280 181 248 C174 275 155 312 129 304 Q118 302 100 274Z',
+    'M89 278 Q91 277 96 275 Q117 269 132 248 C128 273 120 297 96 302 Q100 288 87 277Z',
+    'M95 278 Q96 276 97 271 Q104 266 106 262 C114 273 111 293 98 301 Q104 285 94 276Z')
+  const [u,v0,x1,y1,x2,y2]=lip.match(num).map(Number)
+  const p=ease(.012,.187,angle),q=1-p
+  const x=p*p*u+2*p*q*x1+q*q*x2,y=p*p*v0+2*p*q*y1+q*q*y2
+  const nx=v(180,111,88,38,46),ny=v(259,258,259,256,248)
+  const mx=v(180,116,91,53,59),my=v(267,269,274,286,285)
+  let jaw=trace(
     'M39 204 Q52 202 63 192 Q70 188 84 205 Q92 211 95 211 Q139 219 154 227 Q181 216 204 228 Q227 211 266 208 Q295 190 323 204 L313 209 Q329 219 327 235 L317 227 Q326 245 311 264 L310 251 C298 294 237 299 212 313 Q174 328 151 311 Q128 303 107 298 Q80 290 68 281 C60 274 55 270 50 251 L49 263 Q35 249 43 227 L32 236 Q33 218 47 207Z',
     'M47 206 Q59 205 70 194 Q76 200 79 204 Q87 211 91 214 Q99 217 104 222 Q121 213 144 230 Q174 211 208 209 Q276 175 322 208 L307 206 Q324 218 319 246 L310 232 Q313 256 297 268 L299 254 C276 290 225 295 177 315 Q147 329 126 309 Q112 305 91 297 Q75 291 66 286 C55 280 49 275 47 255 L43 262 Q38 245 50 228 L39 235 Q40 223 54 210Z',
-    'M52 222 Q61 220 65 209 Q63 209 72 217 Q76 220 79 221 Q82 221 85 222 Q94 216 115 230 Q155 208 190 209 Q267 175 322 212 L304 209 Q321 222 319 246 L310 234 Q312 255 297 268 L298 254 C273 291 214 299 164 315 Q132 327 112 308 Q100 300 88 294 Q80 289 78 286 C76 282 75 281 72 280 L61 276 Q51 267 47 256 L46 251 Q43 233 52 222Z',
-    'M35 232 Q55 225 67 217 Q78 216 87 219 Q95 220 98 222 Q103 222 106 223 Q116 221 128 228 Q150 210 186 208 Q214 181 265 199 L252 201 Q280 202 289 220 L274 217 Q296 226 291 248 L281 236 C282 279 228 308 164 307 Q146 307 132 313 Q117 318 107 309 Q103 304 106 296 C107 290 108 283 103 277 L87 280 Q67 283 55 276 L51 273 Q37 265 32 252Z',
+    'M45 213 Q55 211 61 201 Q67 208 79 211 Q83 212 85 215 Q88 217 90 219 Q106 213 124 226 Q146 210 197 208 Q265 175 316 211 L304 209 Q321 222 319 246 L310 234 Q312 255 297 268 L298 254 C278 291 221 297 166 315 Q134 328 114 306 Q103 300 82 290 Q66 283 59 275 C52 268 46 255 47 247 L41 255 Q38 245 43 228 L35 231 Q38 218 49 215Z',
+    'M32 231 Q54 224 67 213 Q75 213 80 216 Q85 218 87 220 Q89 221 91 222 Q99 219 112 228 Q144 209 182 207 Q217 185 261 201 L247 202 Q274 207 277 225 L266 220 Q281 238 274 257 L268 245 C266 280 219 307 153 306 Q133 306 122 313 Q107 318 94 310 Q88 305 91 295 C93 288 92 284 89 278 L75 279 Q57 280 46 274 L41 271 Q30 262 29 252Z',
     'M43 231 Q63 226 71 216 Q78 215 81 221 Q85 224 89 224 Q93 226 93 226 Q93 229 94 230 Q114 222 125 222 Q148 210 165 216 L151 221 Q180 221 193 236 L181 233 Q199 244 200 263 L186 254 C191 293 154 307 136 310 Q128 311 117 312 Q105 312 98 305 Q97 302 101 296 C102 291 102 283 95 278 L84 280 Q71 280 62 275 L54 270 Q43 261 42 251Z')
+  // When the far cheek passes behind the nose the upper lip itself
+  // becomes the silhouette. Share the same curve in both directions,
+  // including its endpoints, so the chin stays attached in profile.
+  if(angle>.532){
+    const profile=ease(.532,.662,angle)
+    const chin=profile*(1-ease(.667,.75,angle))
+    const bridge=[nx-3,ny-27,60,224,67,211]
+    const outline=[x+15,y+35,x+5,y+30, x-2,y+28,x+2,y+18, x+4,y+11,x+4,y+6,x,y,
+      x,y,mx,my,nx,ny,
+      nx-3,ny-9,nx-4,ny-16,nx-4,ny-22]
+    const coords=jaw.match(num).map(Number)
+    const n=coords.length-outline.length
+    let i=0
+    const hide=chin
+    jaw=jaw.replace(num,raw=>{
+      const j=i++,k=j-n,current=+raw
+      if(j<bridge.length)return fixed(current+hide*(bridge[j]-current))
+      if(k<0)return raw
+      // Six control points round the chin, then follow the lip back to the nose.
+      const amount=k<12?chin:profile
+      return fixed(current+amount*(outline[k]-current))
+    })
+  }
   path(jaw,plush)
   clip(jaw)
   // Cold reflected light on the far rim with warm, broken brushwork inside.
@@ -195,26 +230,20 @@ function portrait(angle,pixels){
   path('M-66 109Q2 76 21 53Q7 82 -66 109','#f8ecdc')
   path('M27 24Q40 47 31 70Q52 39 27 24','#eddfd1')
   end()
-  const faceX=v(180,117,81,54,58),faceY=v(241,241,241,241,238)
+  const faceX=v(180,117,91,54,58),faceY=v(241,241,241,241,238)
   start('',.25)
   oval(faceX,faceY,70,31,grad('fff9e7 fbf4e5 fbeeda','cx=".5" cy=".5" r=".65"','radialGradient'))
   end()
   end()
-  const lip=trace(
-    'M144 274 Q160 281 180 273 Q218 289 239 248 C217 284 205 307 180 307 Q158 307 144 274Z',
-    'M113 274 Q127 282 146 280 Q175 280 198 248 C187 273 178 313 145 304 Q135 304 113 274Z',
-    'M82 274 Q95 280 112 280 Q143 282 169 248 C160 273 145 313 115 304 Q105 302 82 274Z',
-    'M102 278 Q105 277 108 274 Q127 266 142 248 C136 273 128 300 109 302 Q110 291 102 278Z',
-    'M94 276 Q95 276 97 271 Q104 266 106 262 C114 273 111 293 98 301 Q104 285 94 276Z')
   path(lip,grad('221319 511c21 8a3436'),2.7)
   clip(lip)
-  const tongueX=v(180,160,130,122,106)
+  const tongueX=v(180,160,140,110,106)
   start(`translate(${tongueX} 303) rotate(${v(0,-30,-33,-42,-49)})`)
   path('M-34 -7Q-29 -22 -2 -15Q24 -20 37 -4V12H-34Z',grad('c46455 f38e7a ffad99'),1.55,'#681e25')
   path('M-11 -16Q-4 -17 1 -8Q1 -15 6 -16','#94342d')
   end()
   end()
-  const cornerX=v(240,198,169,142,106),cornerY=v(248,248,248,248,262)
+  const cornerX=v(240,198,181,132,106),cornerY=v(248,248,248,248,262)
   function dimple(x,y,s){
     start(`translate(${x} ${y}) scale(${s} ${Math.abs(s)})`)
     path('M-12 1Q-4 -8 16 3', 'none',7,'#816554',.22)
@@ -224,23 +253,24 @@ function portrait(angle,pixels){
   dimple(cornerX,cornerY,v(1,1,1,1,.69))
   // Draw both lobes of the muzzle on one curve. After the nose clears
   // the outer cheek, the lower edge is the silhouette of this same curve.
-  const corner=v(120,82,50,39,43)
-  const recess=ease(.456,.535,angle)
-  if(recess<1){
-    // The split below the nose travels along the first arc of the lip.
-    // Attaching the strokes here avoids two diverging lines at half turn.
-    const [u,v0,x1,y1,x2,y2]=lip.match(num).map(Number)
-    const p=ease(.012,.187,angle),q=1-p
-    const x=p*p*u+2*p*q*x1+q*q*x2,y=p*p*v0+2*p*q*y1+q*q*y2
-    path(`M${v(180,111,73,46,46)} 258 Q${x-1} 267 ${x} ${y} M${u} ${v0} Q${v(129,91,59,52,52)} ${266+ease(.126,.29,angle)*v(24,24,16,9,9)} ${corner} 249`, 'none',2.55,'#20151b',1-recess)
-    dimple(corner,249,-v(1,.66,.3,.05,.05)*(1-recess))
+  const corner=v(120,82,61,36,43)
+  const recess=ease(.537,.632,angle)
+  // Follow the bottom of the muzzle all the way around. Its outline
+  // begins as the philtrum and becomes the outer edge of the snout. The
+  // shortening far smile disappears behind the nose, never the near lip.
+  {
+    path(`M${nx} ${ny} Q${mx} ${my} ${x} ${y}`, 'none',2.55,'#20151b')
+    if(recess<1){
+      path(`M${u} ${v0} Q${v(129,91,69,46,52)} ${266+ease(.126,.29,angle)*v(24,24,15,9,9)} ${corner} 249`, 'none',2.55,'#20151b',1-recess)
+      dimple(corner,249,-v(1,.66,.3,.05,.05)*(1-recess))
+    }
   }
   const tip=jaw.indexOf('L'),point=jaw.substring(0,tip).trim().split(' ').slice(-2).join(' ')
   // A small line of warm shadow tucks the nose into the cheek, turning
   // into the actual edge of the snout once the far eye is hidden.
   if(side>0){
     const bridge=jaw.slice(0,jaw.indexOf('Q',jaw.indexOf('Q')+1))
-    path(bridge,'none',2.4,ink,ease(.46,.55,angle))
+    path(bridge,'none',2.4,ink,ease(.575,.69,angle))
   }
   path('M'+point+' '+jaw.slice(tip,-1)+' L'+jaw.slice(1,jaw.indexOf('Q')),'none',2.64)
 
@@ -249,18 +279,18 @@ function portrait(angle,pixels){
   const nose=trace(
     'M153 243 C153 224 206 225 207 243 C208 253 191 263 181 264 Q161 261 153 243Z',
     'M87 244 C88 227 136 229 137 244 C137 255 119 265 111 264 Q89 262 87 244Z',
-    'M49 244 C51 226 96 229 96 244 C96 255 79 266 72 264 Q53 262 49 244Z',
+    'M65 242 C66 225 114 227 114 242 C114 252 97 264 89 263 Q69 261 65 242Z',
     'M21 235 C20 221 54 221 53 234 C53 241 44 245 40 258 Q25 256 21 235Z',
     'M36 237 C37 227 52 225 54 230 C57 238 50 239 49 252 Q37 249 36 237Z')
   path(nose,grad('705341 433329 211a17 0d0d10 33231f'),2.85,'#151015')
   clip(nose)
-  const highlight=v(180,106,69,34,43)
-  const w=v(20,17,16,9,6),y=v(238,239,239,232,233)
-  oval(highlight,y,w,w*.23,grad('f6d9ad 6c5240'), 'none',0,-3)
-  oval(highlight-w*.2,y-.74,w*.55,w*.115,'#fae3c4')
-  oval(v(199,130,89,47,52),v(253,255,255,249,244),6.73,3.62,'#110d0d','none',0,-38)
+  const highlight=v(180,106,84,34,43)
+  const w=v(20,17,16,9,6),shine=v(238,239,239,232,233)
+  oval(highlight,shine,w,w*.23,grad('f6d9ad 6c5240'), 'none',0,-3)
+  oval(highlight-w*.2,shine-.74,w*.55,w*.115,'#fae3c4')
+  oval(v(199,130,105,47,52),v(253,255,255,249,244),6.73,3.62,'#110d0d','none',0,-38)
   end()
-  ear(v(283,282,277,242,176),v(110,111,113,122,141),v(30,30,31,31,27),v(37,39,39,38,40),v(18,27,27,19,-7))
+  ear(v(283,282,277,252,176),v(110,111,113,122,141),v(30,30,31,31,27),v(37,39,39,38,40),v(18,27,27,19,-7))
   const hair=trace(
     'M253 103 Q222 84 190 112 Q194 99 204 90 Q177 100 173 136 Q157 123 160 94 Q149 102 145 120 Q135 101 141 82 Q119 81 109 87 Q119 59 149 58 Q136 49 125 48 Q151 33 196 47 Q189 35 180 30 Q208 35 226 62 Q224 56 229 48 Q233 76 253 103Z',
     'M252 100 Q210 76 156 111 Q164 97 170 93 Q143 99 125 136 Q112 112 126 85 Q100 93 91 107 Q95 79 132 65 Q105 65 96 71 Q116 44 163 50 Q156 40 144 31 Q192 28 218 59 Q215 47 218 36 Q225 57 237 67 Q241 71 244 75 Q251 88 252 100Z',

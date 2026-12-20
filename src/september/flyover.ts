@@ -4,7 +4,7 @@ import {drawGlider} from '../january/glider.ts'
 import {passenger} from './deck.ts'
 import {alpha,star} from './stage.ts'
 import type {Art} from './art.ts'
-import {cameraAt,dart,wing} from './crossing.ts'
+import {cameraAt,dart,paperInView,wing} from './crossing.ts'
 import {CanvasRiver} from './canvas-river.ts'
 import {Riverside} from './riverside.ts'
 
@@ -14,10 +14,10 @@ const tip=new Vector3()
 function courier(c:C,w:number,h:number,t:number){
   if(t< -2.44||t>8.38)return
   const {focus,center,water}=cameraAt(camera,w,h,t)
-  const flight=dart(t)
-  const position=flight.position.clone().applyMatrix4(camera.matrixWorldInverse)
-  const orientation=camera.quaternion.clone().invert().multiply(flight.rotation)
-  const shade=1-.38*(1-ease(8.67,17.8,Math.abs(flight.position.z)))
+  const pose=paperInView(camera,t)
+  if(!pose)return
+  const {position,orientation,z}=pose
+  const shade=1-.38*(1-ease(8.67,17.8,Math.abs(z)))
   c.save();c.translate(center*w,water*h);c.scale(focus/814,focus/814);c.translate(-508,-247)
   drawGlider(c,{position,orientation,span:wing,alpha:1,red:true,id:0},shade)
   c.restore()

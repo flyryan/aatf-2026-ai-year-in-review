@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. One single frame only, from the bottom right panel of first reference. An exquisite Victorian mechanical model of TWO tiny farms set side by side in a shared tabletop diorama of rolling golden wheat fields, one red cottage on each green hill. Warm pool of golden light. Two tiny rows of trees. Small wood fence and subtle hints of brass clockwork in the finely made wooden base. Camera close and frontal, both farms sit quite low and fill the lower 40 percent of the image. Place quiet very dark blue blurred-bookshelf background with empty space filling the upper 60 percent of this shot. NO big gears on top. NO coin or money, no light swirls. Empty air above the diorama, no writing, no people, no animals.",
+  "refs": [
+    "masters/october-toccata.png",
+    "masters/october-desk.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1550
+}

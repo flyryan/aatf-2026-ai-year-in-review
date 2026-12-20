@@ -1,0 +1,13 @@
+{
+  "prompt": "A single isolated animation cel on a fully transparent background for compositing, in the very same ink-and-paint feature animation style as those references, fine dark warm contours, confident subtle cel shading, glancing amber sunlight and reflected cool shadows. Draw only the single small skunk Skunky from the first reference, clothed in his classic red neckerchief. Preserve the precise canonical face, snout, large rounded ears, brown eyes, white crest and fluffy curled tail with delicate fine circuit markings, black body and his charcoal paws. Upper body close-up three-quarter profile, looking down and to his LEFT (viewer's left) with his head tilted toward a small object below and to the left. He leans in eagerly, captivated, mouth closed in a slight smile. His two paws reach forward and rest naturally side by side on an invisible tabletop level with his chest. Visible entire tail curling separately behind his right side with clear air gap between the tail and his head. Show his full upper body from waist to hair, not his legs, no table. Warm light from lower left of frame on the white fur, very fine beautiful fur. No goggles, headwear, headset, clothing or props. Transparent background essential. Object fully in frame, no floor, no shadow outside the figure, no sticker border or background, no lettering or numbers, no floating props, no watermark.",
+  "refs": [
+    "masters/overture-wide.png",
+    "masters/september-grocer.png",
+    "masters/september-witness.png",
+    "masters/october-people-roomtone.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1024
+}

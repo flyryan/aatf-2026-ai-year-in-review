@@ -99,7 +99,12 @@ test('the phone tap keeps the wrist attached and the pad on Send through contact
     if(t<1.54||t>=3.2)close(pose.tip,reachAt(0).tip)
     previous=pose
   }
-  near(reachAt(2.45).touch,1)
+  // In the March UI Send sits at the bottom right of the composer.
+  // The phone stays in the supporting paw as the tapping finger moves.
+  const tapping=reachAt(2.45)
+  close(tapping.tip,tapping.grip(253,366))
+  close(tapping.grip(210,369),[639.45,360])
+  near(tapping.touch,1)
   assert.ok(reachAt(2.4).sent===0 && reachAt(2.7).sent===1)
   assert.ok(dist(reachAt(2.86).tip,reachAt(2.86).button)>48)
 })

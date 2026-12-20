@@ -1,0 +1,23 @@
+@import "../september/september.css";
+
+/* A 440px minimum tap row for this ten-month cut. The full film shares
+   its controls with the rewind. Keep names accessible at both widths. */
+@container months (max-width:908px){
+  #theater #poster #chapters .suffix{display:none}
+  #theater #poster #chapters button{font:600 clamp(13px,3cqw,15px)/1.22 Jet,monospace;padding:0}
+}
+@media(max-aspect-ratio:28/25){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(10)):has(.cover){
+    --margin:clamp(1px,50vw - 220px,var(--pad))
+  }
+}
+@media(max-width:449px){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(10)):has(.cover){
+    --links:88px;--margin:var(--pad)
+  }
+  #theater #poster #chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+  @media(aspect-ratio>28/25){
+    body[data-state=poster]:has(#chapters>button:nth-child(10)){--mid:calc(50% - 22px)}
+    body:has(#chapters>button:nth-child(10)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
+  }
+}

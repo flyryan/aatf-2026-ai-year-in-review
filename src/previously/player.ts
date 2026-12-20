@@ -11,6 +11,7 @@ export function player(options:Parameters<typeof play>[0]){
   const {lead}=at
   play({
     ...options,length:options.length+lead,cues:withRewind(options.cues),
+    excerpt:options.excerpt&&{...options.excerpt,at:options.excerpt.at+lead},
     startAt:options.startAt?options.startAt+lead:0,
     async load(canvas){
       const [film,art,room,pages]=await Promise.all([

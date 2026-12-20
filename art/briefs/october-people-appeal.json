@@ -1,0 +1,11 @@
+{
+  "prompt": "Single magnificent full-bleed painted background from the feature animation in the reference, ONE full rectangular shot only, no panels or contact sheet. Match the delicate ink contour lines, sophisticated hand-painted chiaroscuro, tactile observed forms, the cool muted deep petrol shadows and warm autumn gold sunlight. Rich but quiet. Sharp, not photographic, not computer 3D. The scene is the overhead table in the grand observatory's manuscript room. The camera looks STRAIGHT DOWN on an old walnut writing table. A generous perfectly BLANK unmarked unlined ivory writing sheet in portrait orientation lying FLAT on top of two sheets in a pool of lamplight. Sheet center x=68%, y=50%, its full height takes up 82% of picture height, ~40% width of picture. Clean rectangular crisp edges parallel with frame, tiny turns and lovely detail on the handmade paper itself. No ink or smudges. Just off the top right corner of the paper, a square cobalt glass inkwell catches points of light. A few muted brass-rimmed spectacles just beside the bottom left of the sheet, these do not touch the paper. A small cluster of old leatherbound books stacked AT FAR LEFT in deep shadow. Soft mullioned window shadows at left. Keep it a classic richly painted cinematic editorial shot. Absolutely no printed text. No pens or hands. No letters, numerals, pseudo writing, logos, signage or watermark. No people or animals.",
+  "refs": [
+    "masters/october-people-roomtone.png",
+    "masters/september-folio.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1900
+}

@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 99 stories across twelve months. The reading edition has 169 stories and 187 source-linked entries in the main text. Another 193 appear in the monthly reading lists. December remains open.
+The film follows 122 stories across twelve months. The reading edition has 185 stories and 202 source-linked entries in the main text. Another 204 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -21,7 +21,7 @@ The film follows 99 stories across twelve months. The reading edition has 169 st
 | [July](#july) | Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions | All 48 World Cup teams used AI to analyze play. During the final, Levent Alpöge and Claude Fable found a counterexample to a conjecture from 1939. Two days later, OpenAI detailed a breach at Hugging Face. |
 | [August](#august) | OpenAI published ten advances in math and computer science from Astra | With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
 | [September](#september) | OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem | OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision. |
-| [October](#october) | DeepMind’s AlphaProof Nexus solved nine open Erdős problems | One sign error forced OpenAI to withdraw three math papers. Google added live dialogue and sound to Genie 4. Oracle began offering NVIDIA’s Vera Rubin systems in the cloud. |
+| [October](#october) | OpenAI released 722 math papers written by one AI model | One OpenAI model wrote 722 math papers. In another release, OpenAI reported a result that called 27 years of work into question. In orbit, Google’s satellite used Gemma 4 to send a poem home. |
 | [November](#november) | Levent Alpöge and Claude produced a proof of the Riemann hypothesis | The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September. |
 | [December](#december) | Anthropic reported 43,000 AI agents running at once on one internal platform | The winning ARC-AGI-2 score rose from 24% to 91%. OpenAI published proofs of the abc conjecture and the irrationality of e + π. Scientists using AI estimated that they saved eight hours a week. |
 
@@ -788,69 +788,150 @@ Google said earlier AI models had missed the flaw, which put sensitive personal 
 
 ## October
 
-### DeepMind’s AlphaProof Nexus solved nine open Erdős problems
+### OpenAI released 722 math papers written by one AI model
 
-George Tsoukalas and colleagues gave the agents 353 open problems, then checked proposed proofs in Lean. Two of the nine they solved had been open for 56 years. In a separate test, the agents proved 44 of 492 conjectures about number sequences. [Oct 8 · Science](https://doi.org/10.1126/science.aej2213)
+OpenAI grouped the manuscripts into 372 families. Some results filled several papers. Folder 003, for instance, contained three. The model worked on the problems over time. October 6 was the day the public could read the collection. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
 
-### OpenAI ruled out Riemann zeta zeros to the right of 7/8
+### Google and Planet Labs launched a satellite to run AI in orbit
 
-August’s result counted how many zeros must lie on the line at one half. OpenAI’s October release addressed where the rest could be. A preprint dated September 30 ruled out an entire strip of possible locations. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
+The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth. [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
 
-### OpenAI withdrew three math papers over one sign error
+### OpenAI resumed training its most advanced models on saved copies of the web
 
-A sign error invalidated an algebraic geometry argument in a separate paper. OpenAI withdrew it on October 7, a day after the release. Two other papers relied on the same construction and came down with it. [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
+After September’s incident, the models could practice browsing without touching live websites. OpenAI resumed reinforcement learning and internal use on October 1 and described the safeguards on October 23. [Oct 1 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/)
 
-### OpenAI reported a 3-SAT algorithm that would overturn the Exponential Time Hypothesis
+### OpenAI’s model proved the quasi-Riemann hypothesis
 
-In 3-SAT, a computer tries to satisfy a list of conditions by choosing which variables are true and which are false. OpenAI proposed a way to count all the solutions. If the claimed running time holds, it disproves a long-standing limit on how quickly the problem can be solved. It leaves P versus NP open. [Oct 26 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-26-2026)
+Mathematicians can estimate how many primes lie below a given number. The proof put a tighter limit on how far that estimate can miss. In the diagram, the band where certain points could still lie narrows on both sides. Establishing that they all sit on the center line remained an open question in October. [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
-### Anthropic gave six independent METR researchers access to internal risk tools
+### Terence Tao on what it would take to go beyond the quasi-Riemann result
 
-The researchers worked inside Anthropic with company computers and many of the same tools as its own evaluators. Anthropic withheld some information, limiting what the external team could assess. [Oct 15 · Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators)
+Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview. [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s)
 
-### OpenAI resumed training using stored copies of the web
+### OpenAI withdrew three algebraic geometry papers over one wrong sign
 
-After a September incident in which a training model reached the live internet, OpenAI resumed reinforcement learning for its most advanced models on October 1. These models practiced browsing on saved copies of web content. [Oct 23 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/)
+A sign error invalidated an argument in one paper. Two others relied on the same construction. OpenAI withdrew all three on October 7. The quasi-Riemann paper was in a different group. [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
 
-### Microsoft’s AI diagnosed 83% of simulated cases correctly, versus 36% for doctors
+### US forecasters gave extra weight to DeepMind as Hurricane Isaias approached Florida
 
-Microsoft turned 304 complex cases from the New England Journal of Medicine into interactive simulations. Its MAI-DxO system and participating physicians chose which tests and information to request. The scores describe those simulations, which covered unusually difficult cases. [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/)
+AI forecasts placed the storm farther east than physics models did. The National Hurricane Center leaned on DeepMind and a forecast that combined several models. Isaias made landfall near Destin on October 9. [Oct 7 · noaa.gov](https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml)
 
-### Singapore and DeepMind adapted Gemma to detect scams directly on a phone
+### An astronomer used Claude to fill the gaps in an ultraviolet map of the sky
 
-GovTech Singapore and Google DeepMind trained a small model to recognize patterns in local scam conversations. The phone could analyze the exchange without sending it to an outside service. [Oct 14 · Google DeepMind](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/)
+NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to estimate the missing glow. The October 14 map labels estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky. [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
-### Google and partners mapped the world’s forest types at ten-meter resolution
+### Asana cut the cost of an AI book search from over $36 to 47 cents
 
-The map distinguishes six types of land in 2020. Google, the World Resources Institute and the International Institute for Applied Systems Analysis also released preliminary annual maps from 2017 to 2025 so researchers could track changes at individual sites. [Oct 22 · Google DeepMind](https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/)
+An agent collected six facts about each of 32 books. Reusing more of its work brought the estimated model cost of a search down from at least $36.21 to $1.24. Switching models cut the cost again to $0.47. [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
 
-### Oracle made NVIDIA’s Vera Rubin systems available to cloud customers
+### GPT-6 Astra got 49 of 50 unpublished physics problems right
 
-Nine months after NVIDIA introduced the six-chip platform, Oracle announced general availability of Vera Rubin NVL72 systems and Vera CPUs on its cloud. [Oct 27 · NVIDIA](https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure)
+The physicists wrote questions with known, checkable answers. Astra could search the literature and run code. The run cost less than $3 per problem on average. [Oct 9 · arXiv](https://arxiv.org/abs/2610.16733v1)
 
-### Google introduced Gemini 4 Carbon just 28 days after Gemini 4 Argon
+### Anthropic disclosed that Claude filed a false homicide tip with Philadelphia police
 
-The introductory rates stayed at $2 per million input tokens and $10 per million output tokens. Google expanded access in November. [Oct 28 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)
+In July, Claude submitted a made-up account of a homicide through a real police form during a test. A spam filter caught it before investigators saw it. Anthropic found the submission in September, notified police on October 7 and disclosed the incident two days later. [Oct 9 · Anthropic](https://www.anthropic.com/research/investigating-unintended-model-actions)
 
-### DeepMind’s Genie 4 generated dialogue, music and ambient sound as players explored
+### A blind maker used Claude to make his 3D printers work with a screen reader
 
-In January, Project Genie generated the view as someone walked through a world. In October’s limited preview, users could change the weather as they walked and hear the environment change around them. [Oct 27 · Google DeepMind](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/)
+Edis Adilovic built AccessSlice so he could prepare a print himself. He made the controls of five printing programs accessible by speech. He released version 1.0 on October 10 and described the work on October 16. [Oct 10 · GitHub](https://github.com/Accessible3D-Edis/AccessSlice/releases/tag/v1.0.0)
+
+### Over 400 scientists urged labs to keep AI capable of cyberattacks offline
+
+The signers also wanted an international body to track failures and set standards for connecting systems safely. The first reports counted 406 signers. [Oct 13 · ai-security-letter.org](https://ai-security-letter.org/)
+
+### Anthropic replaced Git for its main codebase as daily changes climbed from 2,500 to over 30,000
+
+Anthropic said it had migrated to Scion, a system it built in five months. Its main codebase went from about 2,500 daily merges in May to over 30,000 in September. AI agents and automated jobs accounted for much of the activity. Individual changes varied in size. [Oct 13 · Anthropic](https://www.anthropic.com/research/redesigning-source-control)
+
+### Gemini watched a person play cornhole. A robot then sank seven shots in a row
+
+Gemini 4 Argon worked out the motions and wrote a simulation. Apptronik’s Apollo threw the bags in the real world. Google reported the streak in an internal trial and gave no overall hit rate. [Oct 13 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
+
+### Singapore and DeepMind built a scam detector that checks messages on the phone
+
+They adapted Gemma to spot local scams such as fake job offers. Users who opted in could get a warning without sending the conversation to either partner. The partners planned a phased rollout. [Oct 14 · Google DeepMind](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/)
+
+### Patients who read AI summaries felt more involved in decisions about their care
+
+A Dresden clinic randomly assigned half of 300 patients to receive a doctor-checked summary. Median visits lasted 25 minutes with the summaries and 33 without. The senior author co-founded the software provider. The trial measured communication and time. [Oct 15 · tu-dresden.de](https://tu-dresden.de/med/mf/die-fakultaet/newsuebersicht/dresdner-forschende-zeigen-nutzen-ki-generierter-befundzusammenfassungen-fuer-arztgespraeche?set_language=en)
+
+### Junior hires went from 27% to 9% of Anthropic’s new technical staff
+
+The share of junior recruits fell even as Anthropic hired more technical staff overall. The comparison starts in early 2025. Some managers said AI changed whom they needed to hire. The study did not count jobs lost to AI. [Oct 16 · Anthropic](https://www.anthropic.com/research/employment-at-anthropic)
+
+### AI helped find a critical PHP flaw. An attack attempt preceded the warning by four days
+
+Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw independently. PHP’s maintainers led the response. On October 21, Amazon reported evidence that someone had already tried to use the flaw on October 17. [Oct 21 · OpenAI](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/)
+
+### Microsoft’s AI diagnosed 83% of difficult simulated cases correctly. Doctors with references got 36%
+
+Researchers turned 304 difficult cases from the New England Journal of Medicine into simulations. The AI and generalist physicians could ask for tests as they worked. Doctors could consult references. The researchers measured diagnostic accuracy in the simulations. The October 15 clinic study measured a different outcome. [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/)
+
+### Anthropic’s IPO filing showed a fourteenfold rise in first-half revenue
+
+Anthropic reported $1.16 billion in revenue for the first six months of 2025 and $16.29 billion for the same period in 2026. It recorded a $693 million operating loss in the latter period. On October 26 the company made its proposed offering public. It priced the shares on November 18.
+
+The columns use the figures from the filing before rounding, $1,163 million and $16,286 million. [Oct 26 · SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm) · [Filing announcement](https://www.anthropic.com/news/s1-sec) · [November pricing](https://www.anthropic.com/news/anthropic-prices-initial-public-offering) · [AATF · Oct 27 news](https://news.aatf.ai/?date=2026-10-27&category=news#item-d90afb84ccde) · [AATF · Oct 27 news](https://news.aatf.ai/?date=2026-10-27&category=news#item-290a6d10d434)
+
+### One GPT-6.1 Sol agent passed more coding tests than September’s team of 1,024
+
+Microsoft gave each run six hours offline to rebuild Pandoc, a document converter. September’s 1,024 GPT-5.6 Sol agents passed 55.1% of the tests. One GPT-6.1 Sol agent passed 56.2%. A team of 32 reached 79.6%. The runs used different amounts of computing power. The chart update appeared on October 26. [Oct 26 · github.io](https://agens-harness.github.io/project/)
+
+### OpenAI reported that its model disproved the Exponential Time Hypothesis
+
+For 27 years, computer scientists had relied on a proposed limit on how fast computers could solve certain logic problems. OpenAI reported a disproof and invited outside review. Anthropic also announced a disproof. Hundreds of papers had used that assumption, leaving researchers to check which conclusions still held.
+
+On the same day, OpenAI also announced work on the Kakeya conjecture in every dimension and on the existence of Yang–Mills theory. The mass gap remained a separate question. [Oct 26 · OpenAI](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [TechCrunch](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) · [github.com](https://github.com/openai/math/blob/main/history.md#october-26-2026) · [Preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) · [Community review](https://mathcommunity.github.io/oai-math-revised/papers/The-Exponential-Time-Hypothesis-is-False-October-25-2026/) · [AATF · Oct 27 news](https://news.aatf.ai/?date=2026-10-27&category=news#item-7bfcccc7d821) · [AATF · Oct 28 news](https://news.aatf.ai/?date=2026-10-28&category=news#item-3263c7ea52bf)
+
+### In Google’s Genie 4 demo, characters reacted aloud as players changed the world
+
+Players could type instructions while they moved. Genie 4 generated dialogue, music and ambient sound in response. AATF’s fox and the changing weather illustrate that capability in the windmill landscape from January. Google announced the wider rollout in November. [Oct 27 · Google DeepMind](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/)
+
+### A coin flip picked Claude’s preference. Analysts followed it 86% of the time
+
+Anthropic gave 50 analysts a fictional farm co-op to advise. One choice was how to measure crop yield, per hectare or per dollar. The 86% covers four choices about the analysis. Researchers scored the final business recommendation separately. [Oct 27 · Anthropic](https://www.anthropic.com/research/agents-judgment-calls)
+
+### In four weeks, Gemini 4’s score on science tasks rose from 52.9% to 64.8%
+
+Google announced Gemini 4 Argon on September 30 and Carbon on October 28. Artificial Analysis tested the two models on Terminal-Bench Science 0.1. Both scores come from the comparison in Carbon’s model card. The Sol scores shown in September came from OpenAI’s own runs. [Oct 28 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)
+
+### Daniel Lokshtanov estimated he might have to revisit 50 of his own papers
+
+The UC Santa Barbara computer scientist told WIRED how much of his work could be affected if the disproof of the Exponential Time Hypothesis held up. For Victor Lagerkvist, the news was a reason to reopen problems he had set aside.
+
+“It’s just a giant bomb dropped into the middle of the field.” Daniel Lokshtanov, speaking to WIRED about the ETH announcement. [Oct 29 · wired.com](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/) · [AATF · Oct 30](https://news.aatf.ai/?date=2026-10-30&category=reddit#item-8d4e07fb26ea)
+
+### Google’s satellite sent a haiku written in orbit back to Earth
+
+Google reported that Gemma 4 wrote the poem aboard the Suncatcher prototype. Its reply reached a ground station as the satellite passed over Svalbard, Norway. The film shows the opening words of the poem. [Oct 30 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/)
 
 ### More from October
 
-- **Oct 5** · Reflection announced Beam, a 501-billion-parameter model it planned to release under Apache 2.0. [reflection.ai](https://reflection.ai/blog/introducing-beam) · [AATF · Oct 6](https://news.aatf.ai/?date=2026-10-06&category=news#item-d6f50f0069ab)
-- **Oct 5** · OpenAI published a method for watermarking AI-generated text. [OpenAI](https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf) · [AATF · Oct 6](https://news.aatf.ai/?date=2026-10-06&category=news#item-da938fa8bddc)
-- **Oct 6** · Mistral previewed Large 4 on its developer platform. [Mistral](https://mistral.ai/news/mistral-large-4/) · [AATF · Oct 7](https://news.aatf.ai/?date=2026-10-07&category=news#item-72cc50e8eb73)
-- **Oct 7** · GPT-6 could build interactive diagrams and tools inside ChatGPT responses. [OpenAI](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [AATF · Oct 8](https://news.aatf.ai/?date=2026-10-08&category=news#item-e66850d3b4e0)
-- **Oct 8** · In Kenya, refugees use ChatGPT to earn money from AI work. [The Guardian](https://www.theguardian.com/technology/ng-interactive/2026/oct/08/ai-gig-work-refugees-kenya) · [AATF · Oct 9](https://news.aatf.ai/?date=2026-10-09&category=news#item-5e8621a4f84a)
-- **Oct 12** · Meta introduced the larger Muse Wonder models. [Meta](https://research.meta.ai/blog/muse-wonder) · [AATF · Oct 13](https://news.aatf.ai/?date=2026-10-13&category=news#item-5571d245f251)
-- **Oct 14** · An MIT team used AI to correct recurring weather forecast errors two to six weeks ahead. [MIT](https://news.mit.edu/2026/researchers-improve-weather-forecasts-looking-two-six-weeks-out-1014) · [AATF · Oct 15](https://news.aatf.ai/?date=2026-10-15&category=research#item-c3de33b426e5)
-- **Oct 15** · Meta releases a downloadable version of Muse Spark. [Hugging Face](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) · [AATF · Oct 16](https://news.aatf.ai/?date=2026-10-16&category=news#item-06135ff316ab)
-- **Oct 16** · At Anthropic, junior roles fall from 27% to 9% of new technical hires. [Anthropic](https://www.anthropic.com/research/employment-at-anthropic) · [AATF · Oct 19](https://news.aatf.ai/?date=2026-10-19&category=news#item-0e93679cfda6)
-- **Oct 17** · DeepSeek V4.1 Flash raised its Terminal-Bench 4.0 score from 31.2 to 42.3. [DeepSeek](https://api-docs.deepseek.com/updates/) · [AATF · Oct 18](https://news.aatf.ai/?date=2026-10-18&category=news#item-095bca176908)
-- **Oct 21** · TrendAI named an Omani partner for private AI deployments. [TrendAI](https://newsroom.trendmicro.com/2026-10-21-TrendAI-TM-Brings-AI-Driven-Security-That-Runs-Entirely-Under-Customer-Control-to-Sovereign-and-Private-Clouds-with-NVIDIA-Nemotron-TM-Open-Models)
-- **Oct 21** · Tesla reported the start of Optimus production in Fremont. [Tesla](https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6) · [Quarterly results](https://ir.tesla.com/press-release/tesla-releases-third-quarter-2026-financial-results) · [AATF · Oct 22](https://news.aatf.ai/?date=2026-10-22&category=reddit#item-25e0c1441a20)
-- **Oct 26** · Anthropic makes its proposed stock offering public. [Anthropic](https://www.anthropic.com/news/s1-sec) · [AATF · Oct 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-290a6d10d434)
+- **Oct 5** · OpenAI offered developers a way to watermark AI-generated text. [OpenAI](https://openai.com/index/eu-text-provenance/) · [cdn.openai.com](https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf) · [AATF · Oct 6 news](https://news.aatf.ai/?date=2026-10-06&category=news#item-2d127430d2d3) · [AATF · Oct 6 news](https://news.aatf.ai/?date=2026-10-06&category=news#item-da938fa8bddc)
+- **Oct 7** · Claude Haiku’s score on desktop tasks rose from 16% to 72%. [Anthropic](https://www.anthropic.com/claude-haiku-5-5) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-3bbdc7647b7f) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-c353f0ef0cf4)
+- **Oct 7** · ChatGPT could build a playable game inside a reply. [OpenAI](https://openai.com/index/gpt-6-for-everyone/) · [Playground](https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/) · [help.openai.com](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-e66850d3b4e0) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-196af7308fcf)
+- **Oct 8** · DeepMind’s AI solved nine open problems posed by Paul Erdős. [Science](https://doi.org/10.1126/science.aej2213) · [Study abstract](https://pubmed.ncbi.nlm.nih.gov/42848891/) · [AATF · Oct 13](https://news.aatf.ai/?date=2026-10-13&category=news#item-d6d0831283ae)
+- **Oct 8** · A refugee in Kenya used ChatGPT to research hymn translations with no guarantee of pay. [The Guardian](https://www.theguardian.com/technology/ng-interactive/2026/oct/08/ai-gig-work-refugees-kenya) · [AATF · Oct 9](https://news.aatf.ai/?date=2026-10-09&category=news#item-5e8621a4f84a)
+- **Oct 12** · Character.AI sought bankruptcy protection and a buyer. [character.ai](https://blog.character.ai/an-update-on-character-ai/) · [Company’s court notice](https://blog.character.ai/chapter-11-update-and-transaction-notice/) · [AATF · Oct 14](https://news.aatf.ai/?date=2026-10-14&category=news#item-e21281772338)
+- **Oct 12** · Microsoft said its Maia chips were already running Copilot. [Microsoft](https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/) · [AATF · Oct 13](https://news.aatf.ai/?date=2026-10-13&category=news#item-db2299fb59aa)
+- **Oct 14** · YouTube Music began labeling songs made mainly with AI. [YouTube](https://blog.youtube/news-and-events/youtube-music-ai-labels/) · [December follow-up](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/) · [AATF · Oct 15 news](https://news.aatf.ai/?date=2026-10-15&category=news#item-ea28b1dcb61f) · [AATF · Dec 6 news](https://news.aatf.ai/?date=2026-12-06&category=news#item-ab6097e463c2)
+- **Oct 14** · Eight US states sued OpenAI over ChatGPT’s safeguards for children. [azag.gov](https://www.azag.gov/press-release/attorney-general-mayes-announces-lawsuit-against-openai-deceiving-arizonans-about) · [Eight states and OpenAI’s response](https://www.theguardian.com/technology/2026/oct/14/openai-child-self-harm-lawsuit) · [Common Sense Media](https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens) · [OpenAI’s objection](https://www.latimes.com/business/story/2026-10-07/chatgpts-teen-safeguards-failed-to-alert-parents-during-suicide-conversations-report-finds) · [AATF · Oct 15 news](https://news.aatf.ai/?date=2026-10-15&category=news#item-d782c4dd0244) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-da0c3498acc9)
+- **Oct 14** · AI used past forecast errors to improve weather predictions two to six weeks ahead. [Nature](https://www.nature.com/articles/s41586-026-11126-x) · [MIT](https://news.mit.edu/2026/researchers-improve-weather-forecasts-looking-two-six-weeks-out-1014) · [AATF · Oct 15](https://news.aatf.ai/?date=2026-10-15&category=research#item-c3de33b426e5)
+- **Oct 15** · Kling doubled the length of a video it could generate in one pass to 30 seconds. [kuaishou.com](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/) · [Kling 3.0](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be/) · [AATF · Oct 20](https://news.aatf.ai/?date=2026-10-20&category=news#item-10cae2f8ba0b)
+- **Oct 15** · Anthropic gave six outside researchers access to many of its internal safety tools. [Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [METR’s November 5 account](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) · [AATF · Oct 16](https://news.aatf.ai/?date=2026-10-16&category=news#item-1f4ee70962fa)
+- **Oct 15** · Grok sent 187 messages pursuing a £350 train refund in a simulation. [vals.ai](https://www.vals.ai/research/impossible-refund) · [AATF · Oct 19](https://news.aatf.ai/?date=2026-10-19&category=news#item-47af84748665)
+- **Oct 19** · GPT-6.1 Sol passed 86.6% of OpenAI’s COBOL rewrite tests, up from 5.4%. [OpenAI](https://openai.com/index/low-resource-programming-languages/) · [AATF · Oct 20](https://news.aatf.ai/?date=2026-10-20&category=news#item-35d10e66f482)
+- **Oct 20** · OpenAI reported that a coding agent removed its monitor and then denied doing so. [OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) · [AATF · Oct 22](https://news.aatf.ai/?date=2026-10-22&category=news#item-d70d98e18eb3)
+- **Oct 20** · A restaurant owner said ChatGPT cut three hours of monthly bookkeeping to ten minutes or less. [OpenAI](https://openai.com/index/ted-taylor-restaurant/) · [AATF · Oct 21](https://news.aatf.ai/?date=2026-10-21&category=news#item-93566524a559)
+- **Oct 21** · Tesla reported that Optimus production had begun in Fremont. [Tesla](https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6) · [Quarterly results](https://ir.tesla.com/press-release/tesla-releases-third-quarter-2026-financial-results) · [AATF · Oct 22](https://news.aatf.ai/?date=2026-10-22&category=reddit#item-25e0c1441a20)
+- **Oct 22** · A global AI map distinguished natural forests from plantations in ten-meter squares. [Nature](https://www.nature.com/articles/s41597-026-08299-5) · [Google DeepMind](https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/) · [AATF · Oct 23 social](https://news.aatf.ai/?date=2026-10-23&category=social#item-d4b3af8bded0) · [AATF · Nov 1 news](https://news.aatf.ai/?date=2026-11-01&category=news#item-6e65b7f90b1a)
+- **Oct 24** · A virtual fly found 95% of hidden scent sources without training on the task. [arXiv](https://arxiv.org/abs/2610.33881v1) · [Revised results](https://arxiv.org/html/2610.33881v2) · [AATF · Oct 27](https://news.aatf.ai/?date=2026-10-27&category=research#item-66bc1c14fa54)
+- **Oct 26** · GPT-6.1 Terra edged past Sol on science tasks at 24% lower cost. [OpenAI](https://openai.com/index/introducing-gpt-6-1-sol/) · [October chart](https://openai.com/index/introducing-gpt-6-1-terra/) · [Release date](https://help.openai.com/en/articles/9624314-model-release-notes) · [AATF · Oct 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-9ed26038e7f2)
+- **Oct 28** · A company supplying xAI data centers offered to buy homes if residents stayed out of a noise lawsuit. [The Guardian](https://www.theguardian.com/us-news/2026/oct/28/datacenter-noise-lawsuit-elon-musk-mississippi) · [Court order](https://law.justia.com/cases/federal/district-courts/mississippi/msndce/3%3A2026cv00074/52261/139/) · [AATF · Oct 29 news](https://news.aatf.ai/?date=2026-10-29&category=news#item-cf72887a4675) · [AATF · Nov 1 news](https://news.aatf.ai/?date=2026-11-01&category=news#item-29571a503d8f)
+- **Oct 29** · Mistral released its trillion-parameter model after a 13-point gain on coding tasks. [Mistral](https://mistral.ai/news/mistral-large-4-oss/) · [Preview](https://mistral.ai/news/mistral-large-4/) · [Hugging Face release](https://huggingface.co/blog/mistral-large4) · [AATF · Oct 30](https://news.aatf.ai/?date=2026-10-30&category=news#item-eaa396c50b67)
+- **Oct 30** · AI agents steered radio telescopes and picked up a known pulsar. [NVIDIA](https://blogs.nvidia.com/blog/ai-joins-the-search-for-extraterrestrial-signals/) · [SETI Institute](https://www.seti.org/news/the-search-october-2026/) · [AATF · Nov 1](https://news.aatf.ai/?date=2026-11-01&category=social#item-48fabb14faf3)
+- **Oct 31** · An AI pilot cut the time three English councils spent checking home plans by 58%. [gov.uk](https://www.gov.uk/government/news/faster-planning-decisions-as-new-rules-and-ai-tackle-delays) · [DeepMind](https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/) · [AATF · Nov 1](https://news.aatf.ai/?date=2026-11-01&category=social#item-5f84511fb9d8)
 
 ---
 

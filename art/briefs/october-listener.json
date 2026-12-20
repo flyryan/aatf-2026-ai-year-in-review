@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. Character cel for the same scene. Same character, same face proportions, ear and tail position and body, exactly as in the first picture. Skunky is still sitting facing to the left behind a desk but now his face tilts upward and he looks UP LEFT with a sense of awe and delight at the magnificent rising lights and fluttering loose pages in the sky. Brown eyes shining. Little closed smile, charcoal nose, flowing red bandana. Both little arms tucked down at sides with paws hidden below the waist, tail arching behind him to his right. We still see both eyes clearly. Rim light from the sky. Only character from waist up. NO background, NO objects, no desk, no paper, no sparks, no cast shadows. Leave padding transparent outside, whole head, waist and tail in frame.",
+  "refs": [
+    "masters/october-reader.png",
+    "masters/october-overture.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1100
+}

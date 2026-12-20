@@ -121,6 +121,12 @@ def check_observatory(x):
         tail = x[round(sr*(at+.15)):round(sr*(at+.51))].mean(axis=1)
         phase = 2j * np.pi * frequency * np.arange(len(tail)) / sr
         assert abs(np.mean(tail * np.exp(phase))) > 10**(-49/20), at
+    # As the horizontal beam meets the gap and the reticle closes,
+    # two short pulses rise out of the descending scanner.
+    for focus in [197.37, 197.62]:
+        before = power(x,focus-.07,focus)
+        after = power(x,focus+.01,focus+.082)
+        assert after > before+2, (focus,before,after)
     assert power(x, 198.42, 199) < -48
 
 

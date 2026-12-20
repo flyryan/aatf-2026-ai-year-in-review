@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. One scene, NOT a sheet. Top left of first reference, large empty laboratory glass bell cloche resting on round ornate brass plinth on the same desk inside a quiet library at blue twilight. The glass must be EMPTY with crisp gold edges and subtle highlights, through the glass we see the cool dark shelves behind, no light source other than two distant warm lights. Flat front view, base horizontal seen only slightly from above. Center the whole bell jar symmetrically at horizontal 52% width, complete top to bottom. Fit the whole cloche from y=9% to y=81% height. Wooden desktop continues uninterrupted to bottom of frame. NO animals nor firefly nor lights inside. Do NOT put anything inside or in front of the glass, no swirls or other panels. We add the moth later.",
+  "refs": [
+    "masters/october-toccata.png",
+    "masters/october-desk.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1690
+}

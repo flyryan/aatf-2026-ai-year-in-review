@@ -1,0 +1,10 @@
+{
+  "prompt": "A single isolated animation cel on a fully transparent background for compositing, in the very same ink-and-paint feature animation style as those references, fine dark warm contours, confident subtle cel shading, glancing amber sunlight and reflected cool shadows. One small extrusion head assembly from the 3D printer shown in top right, directly facing the viewer. Isolate ONLY a single neatly designed nearly square hot end carriage in gunmetal and muted red-orange, tiny chrome screws, a ribbed round fan guard with dark blades inside on the front, lower exposed brass heat block tapering to a tiny centered golden pointed nozzle tip at the bottom CENTER. Precisely symmetrical, front elevation, a slim dark outline and hand-painted glints of warm light reflecting across the metal, intricate craftsmanship. No wire, rods, oozing material, belt, supporting frame, rails, printer enclosure or spool, just the isolated carriage and its brass nozzle. Transparent background essential. Object fully in frame, no floor, no shadow outside the figure, no sticker border or background, no lettering or numbers, no floating props, no watermark.",
+  "refs": [
+    "masters/october-people-roomtone.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 550
+}

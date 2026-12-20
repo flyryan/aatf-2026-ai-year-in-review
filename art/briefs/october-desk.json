@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. One single background painting for the TOP LEFT panel of the attached color script. Wider view, slightly looking DOWN at a large EMPTY walnut writing desk, warm wood grain. A colossal multi-level, circular wooden library under a blue starry glass dome surrounds a night reading desk. The camera faces the reader who is NOT here yet. The tabletop horizontal back edge cuts across the frame at 67 percent height and the illuminated tabletop extends to and beyond the bottom of the frame. We will composite a character and book at the right in post. Empty tabletop all the way across. ONLY on the LEFT at x=30%, put one gorgeous emerald glass banker reading lamp on brass foot, shining amber light in a pool across the desk to its right. Dim quiet shadow behind the left half and shelves receding into depth at the right. Strong stage-like lighting, empty space above and on desk, shelf detail gently defocused. Absolutely NO books ON the desk, no paper clutter, no chair, no animals, no figures, no characters. Single unified camera shot, no panels.",
+  "refs": [
+    "masters/october-overture.png",
+    "masters/september-reservoir.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1880
+}

@@ -401,26 +401,35 @@ def sol(f):
 
 
 def scan(f, start, end, level, side):
-    # Move the bright edge of a broad band of sound down as the line moves
-    # down. Keep the source diffuse, without a pitched scanner tone.
+    # Keep the pitches on D while the descending beam sweeps the upper
+    # partials into the body of the note. Follow the beam's easing in pan.
     t = sec(end-start)
-    u = ease(t / (end-start))
-    high = f.air(t, 980, 3870)
-    mid = f.air(t, 353, 1710)
-    low = f.air(t, 120, 549)
-    edge = .56*(1-u)**2*high + 4*u*(1-u)*mid + 2.29*u*u*low
-    f.add(start, edge, level, side, .32, .22, .16)
+    u = ease(t/(end-start))
+    movement = 4*u*(1-u)
+    voice = np.zeros_like(t)
+    for order in (1,2,3,4,6,8,12,16):
+        phase = tau*hz(50)*order*t
+        pressure = np.exp(-((np.log2(order)-3.75*(1-u))/.9)**2)
+        colour = .67*np.sin(phase+.14*np.cos(t*3.1))+.33*np.sin(phase*1.0013)
+        streak = .59 + .41*np.sin(tau*(8*u+order*.083))**2
+        voice += colour*pressure*streak*(.60+.40*movement)
+    f.add(start, voice, level, side[0]+(side[1]-side[0])*u, .29, .19, .18)
 
 
 def argon(f):
     f.add(189.72, take("river", .77, 58, 877), -31.8, (-.19, .13), 1.8, 1.53)
-    scan(f, 192.49, 195.84, -26.1, (.41, .17))
-    # The loupe rotates into focus over the window. The lock was already
-    # open. Only the glass moves, with no click, alarm or unlock sound.
-    pass_by(f, 195.87, 1.31, -25.2, (.31, .13), 1310, 96)
-    f.add(195.74, take("wrist", .33, 118, 1460), -32.6, .19, .31, .5)
-    scan(f, 196.37, 198.37, -28.9, (.11, .42))
-    # The gap becomes visible midway down the magnified face. Emphasise
-    # that moment once, in the low register. Leave the final beat clear.
-    bloom(f, 196.39, 2.42, -27.5, (.04, .25), [47, 52, 59], .41)
-    pass_by(f, 197.32, 1.39, -23.4, (.27, .12), 570, 56)
+    scan(f, 192.49, 195.71, -27.0, (.41, .17))
+    # The image in the glass resolves at this window. No bolts or latch.
+    bloom(f, 195.71, 1.17, -27.6, (.17, .21), [50, 59, 66], .48)
+    scan(f, 196.37, 198.37, -31.2, (.19, .36))
+    # A low, soft double pulse follows the reticle as it focuses on the
+    # exposed edge. Let the orchestra alone carry the last held image.
+    for at, level, release in [(197.37, -24.4, .114), (197.62, -28.1, .147)]:
+        t = sec(5*release)
+        phase = tau*hz(38)*t
+        attack = ease(t/.023)*np.exp(-t/release)
+        # A short upper reflection makes the focus audible on a phone.
+        edge = np.sin(phase*8)+.47*np.sin(phase*12)+.23*np.sin(phase*16)
+        finding = np.sin(phase)+.76*np.sin(2*phase)+.49*np.sin(4*phase)
+        finding += .88*edge*ease(t/.034)*np.exp(-t/.113)
+        f.add(at, attack*finding, level, .36, .019, .14, .18)

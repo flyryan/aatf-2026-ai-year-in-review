@@ -23,6 +23,7 @@ raw = ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"]
 marks = [0, 6, 12, 20, 26, 32, 38, 46, 52, 58, 65, 71, 77, 85, 92]
 save = band.july.parts.save
 sample = fx.sample
+light = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("august-light.py"))))
 
 
 def effects():
@@ -97,10 +98,8 @@ def effects():
         f.ring(t, (79, 83, 86)[i], -32.7 + i * 1.12, 0.08, 0.53 + i * 0.27)
     f.gust(recognitions[-1] + 1.04, -37.1, (0.49, 0.37), 1.63, (385, 3650))
     f.gust(38.05, -28.4, (0.42, -0.14), 0.81, (150, 2200))
-    for i, t in enumerate(cues["compare"]):
-        f.add(t, sample("graphite", 0.78 + i * 0.11, 0.23, 1.54), -28.6, (0.13, 0.45), 0.114, 0.138)
     f.add(45.94, sample("sheet", 0.74), -27.8, (-0.28, 0.44))
-    f.add(cues["ink"], sample("graphite", 0.87, 0.11, 1.51), -28.6, (0.08, 0.52), 0.082, 0.12)
+    light.payroll(f, fx, cues)
     f.gleam(cues["lens"], 2.77, -34, (0.14, 0.53), 59, 5)
     # The ventilation slows as the selected machines go dark.
     t = fx.seconds(7)
@@ -160,19 +159,7 @@ def effects():
         f.ring(t + sec, (81, 88)[i], -26.6, 0.37, 0.77)
     f.add(74.15, sample("dial", -1.8, 0, 1.18), -26.1, (0.2, 0.46), 0.054, 0.072)
     f.gust(77, -25.2, (0.4, -0.18), 0.54, (60, 2060))
-    # Narrow, uneven signal bursts across the hall, no musical reward.
-    for i in range(19):
-        t = cues["contact"] + (i / 19) ** 0.77 * 3.38
-        f.add(
-            t,
-            sample("spark", f.rng.uniform(0.68, 1.44), 0, 0.21, band=(198, 1850)),
-            -40.7 + f.rng.uniform(-2, 3),
-            f.rng.uniform(-0.64, 0.64),
-            0.014,
-            0.054,
-        )
-    f.gleam(78.82, 3.78, -34.8, (0.1, 0.52), 54, -7)
-    f.thump(cues["joined"], 63, -24.1, 0.12, 0.38)
+    light.network(f, fx, cues)
     f.gust(84.98, -30, (-0.22, 0.29), 0.57, (96, 1700))
     # The hospital image is quiet. No monitor warning or victory flourish.
     f.gleam(86.31, 2.48, -32.4, 0.51, 62, 7)

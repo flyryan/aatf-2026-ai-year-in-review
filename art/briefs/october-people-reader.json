@@ -1,0 +1,10 @@
+{
+  "prompt": "A single isolated animation cel on a fully transparent background for compositing, in the very same ink-and-paint feature animation style as those references, fine dark warm contours, confident subtle cel shading, glancing amber sunlight and reflected cool shadows. Only the middle aged woman from the BOTTOM RIGHT of the contact sheet. She has dark warm olive skin, black-brown curls in a bob, a persimmon knitted sweater and navy trousers. In the same pose, she sits on a dark teal upholstered waiting room chair with bentwood arms, facing left 3/4 profile in a relaxed natural posture, avidly reading a single loose sheet of cream paper held lightly in BOTH hands. Her gaze meets the paper. Tender human proportions, natural adult eyes, warmth and quiet curiosity. Golden rim light on curls from behind on right. She is a complete full-body cel from top of head to SHOES and the wooden turquoise upholstered seat. Leave space around every edge. Nothing below, behind, beside or above the seated person except this chair. No other furniture. Transparent background essential. Object fully in frame, no floor, no shadow outside the figure, no sticker border or background, no lettering or numbers, no floating props, no watermark.",
+  "refs": [
+    "masters/october-people-roomtone.png"
+  ],
+  "ratio": "2:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 860
+}

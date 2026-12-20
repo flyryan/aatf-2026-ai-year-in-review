@@ -12,6 +12,7 @@ import drive from '../src/april/press-drive.json' with {type:'json'}
 import {flightAt,returns,playerAt,robotAt,lastDrive,catchTime} from '../src/april/ball.ts'
 import {incoming} from '../src/april/catch.ts'
 import {catchPose,finger,thumb,pocket} from '../src/april/grip.ts'
+import {aceCalendar} from '../src/april/aceDate.ts'
 import {scoreAt} from '../src/april/cards.ts'
 
 const read=path=>readFileSync(path,'utf8')
@@ -72,6 +73,28 @@ test('accessible descriptions separate January’s limit, the 2025 matches and t
   assert.match(cues.get(216),/April 21.*271 security flaws.*Firefox.*Claude Mythos Preview/)
   assert.match(cues.get(227),/April 2025.*lost both matches.*illustrates.*returns two forehands.*second return.*three of five/)
   assert.match(cues.get(232.24),/April 22, 2026.*four pros.*one pro in December 2025 and three more in March 2026/)
+})
+
+test('the Ace date rolls forward as the first scorecard turns',()=>{
+  assert.match(descriptions.find(([t])=>t===cut.rally)[1],/April 2025. One year earlier/)
+  assert.match(descriptions.find(([t])=>t===cut.results)[1],/April 22, 2026. One year later/)
+  const old={year:0,when:0,day:0},current={year:1,when:1,day:1}
+  assert.deepEqual(aceCalendar(cut.results-.6),old)
+  assert.deepEqual(aceCalendar(cut.results+1.69),current)
+  assert.deepEqual(aceCalendar(cut.results-.001,true),old)
+  assert.deepEqual(aceCalendar(cut.results,true),current)
+  assert.deepEqual(aceCalendar(cut.card),old)
+  assert.ok(aceCalendar(cut.rally+6.24).year>.8)
+  assert.equal(aceCalendar(cut.rally+6.48).year,1)
+  let previous=old
+  for(let i=-72;i<=210;i++){
+    const now=aceCalendar(cut.results+i/120)
+    for(const field of Object.keys(now)){
+      const step=now[field]-previous[field]
+      assert.ok(step>=0&&step<.032)
+    }
+    previous=now
+  }
 })
 
 test('the graphite tracks the point of the pencil and the chord follows the three pairwise factors',()=>{

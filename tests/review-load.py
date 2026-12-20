@@ -231,7 +231,7 @@ with sync_playwright() as pw:
         # The extended film replaces August's old pair of London paintings.
         for t,expected in [(529,'/july/door-front.'),(614,'/august/skylight.'),
                            (671,'/september/balustrade.'),(836,'/september/registry.'),
-                           (844,'/september/grocer.'),(871,'/september/shackle.')]:
+                           (844,'/september/grocer.'),(871,'/september/nightwatch.')]:
             load(t)
             wait("document.body.dataset.state==='paused'&&!document.querySelector('#screen[aria-busy]')")
             assert any(path.startswith(expected) for path in requests),(t,expected,requests)

@@ -4,7 +4,7 @@ import {grocer} from './grocer.ts'
 import type {Art,Shot} from './art.ts'
 import {room,unit} from './watch.ts'
 import {alpha,edge,set,at,flecks,source} from './stage.ts'
-import {axis,bin,location,scale,stand,retrieve,impact} from './reach.ts'
+import {axis,bin,lidView,location,scale,stand,retrieve,impact} from './reach.ts'
 
 type Move=ReturnType<typeof retrieve>
 const ink='#251d20',bronze='#613d28'
@@ -138,22 +138,50 @@ function sideTable(c:C,t:number){
   c.restore()
 }
 
-function binBase(c:C,p:Move){
+function binBase(c:C){
   c.save();c.translate(...bin)
   spot(c,-12,69,65,21,'#562715b7','#50281454','#8e512100')
   spot(c,0,75,45,9,'#371913d8','#30100002')
   oval(c,0,0,23,8.42,tint(c,-1,-8,1,8,'#10151b','#19211f','#4b453a'),0,2,'#22443b')
-  c.translate(22,-1);c.rotate(p.lid*1.713)
-  paint(c,'M-46 0V-5Q-45-16-22-16Q0-16 2-6L2 0Z',tint(c,-46,0,2,0,'#437066','#9accad','#cee8ca','#356151'),1.12,ink)
-  box(c,-28,-18,12,3.3,1.6,'#dcb36a',.85,ink)
-  oval(c,-22,0,24,8.78,tint(c,-46,0,2,0,'#346759','#6fa98e','#a6cfb3','#76a892','#26544a'),0,1,ink)
-  paint(c,'M-44 1C-38 8-11 9-3 2',null,1.02,'#e7ebc8')
-  alpha(c,ease(.04,.33,p.lid),()=>{
-    oval(c,-22,-.8,23,7.46,'#29453d',0,1,ink)
-    oval(c,-22,-1.8,21,5,'#305952',0,1,'#111f23')
-  })
   c.restore()
 }
+
+function cover(c:C,p:Move){
+  const {angle,depth,cap}=lidView(p.lid)
+  c.save()
+  c.translate(...bin);c.translate(22,0);c.rotate(angle);c.translate(-22,0)
+  const curve=Math.abs(depth)
+  const shell=tint(c,-24,0,24,0,'#173e39','#538873','#9eccac','#b3dec2','#72ab94','#37665b','#183d38')
+  const pull=()=>{
+    paint(c,'M-5 -8V-10Q-5-12-3-12H3Q5-12 5-10V-8',null,3.2,ink)
+    paint(c,'M-5 -8V-10Q-5-12-3-12H3Q5-12 5-10V-8',null,1.68,'#e2b46b')
+  }
+  if(depth<=0)pull()
+  // Only the front half of either rim can be seen past the metal skirt.
+  const band=new Path2D()
+  band.ellipse(0,-8,24,curve,0,Math.PI,0,true)
+  band.lineTo(24,0)
+  band.ellipse(0,0,24,curve,0,0,Math.PI)
+  band.closePath()
+  paint(c,band,shell,1.07,ink)
+  const trim=new Path2D()
+  trim.ellipse(0,-1.55,23.75,curve,0,.056,Math.PI-.056)
+  paint(c,trim,null,.85,'#ffe5a7')
+  // Keep a solid outer cap as it turns. The recessed gasket sits on
+  // the opposite face and comes into view only after the rim turns.
+  if(depth>0){
+    oval(c,0,cap,24,curve,tint(c,-16,-16,22,0,'#6d9a87','#c5e6c6','#86baa3','#38685d'),0,1,ink)
+    oval(c,0,cap,20,curve*.74,'#a9d3b73d',0,.54,'#407863')
+    oval(c,0,-8,7.5,depth/6,'#2c493fa1')
+    pull()
+  }else if(depth<0){
+    oval(c,0,cap,24,curve,'#284a43',0,1.1,ink)
+    oval(c,0,cap,21,curve*.88,'#213b36',0,.89,'#0e2524')
+    oval(c,0,cap,18,curve*.72,'#386759',0,.55,'#5cb295')
+  }
+  c.restore()
+}
+
 function binFront(c:C,t:number,p:Move){
   c.save();c.translate(...bin)
   const weight=pulse(t,impact,.058)+.5*pulse(t,173.404,.058)
@@ -165,8 +193,9 @@ function binFront(c:C,t:number,p:Move){
   paint(c,'M6 14L6 63',null,1.66,'#dbf3cf81')
   box(c,-7,12,14,5.4,2.5,'#163d39',1.1,'#21261e')
   oval(c,-3,14.6,1.68,1.43,p.lid?'#a7ffdb':'#ffe2a4')
-  joint(c,21,-1,3.6)
   c.restore()
+  cover(c,p)
+  joint(c,bin[0]+22,bin[1],3.6)
 }
 
 export const target=(w:number,h:number,t:number)=>at(room(w,h,t),314*unit,188*unit)
@@ -179,7 +208,7 @@ export const tidy:Shot=(c,w,h,t,a)=>{
   android(c,a,t,p)
   sideTable(c,t)
   grocer(c,t,a.grocer)
-  binBase(c,p)
+  binBase(c)
   reach(c,p)
   binFront(c,t,p)
   c.restore()

@@ -1,0 +1,95 @@
+{
+  "totalUSD": 0.6063495,
+  "masters": [
+    {
+      "name": "october-sky-atlas",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": false,
+      "sha256": "8575c3148c6643407649e1e636d4e59534b296bf4fafb8f244edcc664602a6a1",
+      "costUSD": 0.070425
+    },
+    {
+      "name": "october-sky-fjord",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "d053d26388738b355dc693f847d6d6dd97fec6b6b6ae0c0db120cc81130d034a",
+      "costUSD": 0.0701235
+    },
+    {
+      "name": "october-sky-catcher",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "418b0e286bf8e5008a175e3b5f5432fb9795692473440f5aabd700e1bc524ad4",
+      "costUSD": 0.063672
+    },
+    {
+      "name": "october-sky-booster",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 756,
+      "height": 1344,
+      "alpha": true,
+      "sha256": "e3e71a30f4b6746a8bb6d32ec49833d3e2aea9accb4a2708c1671cf4ff36180e",
+      "costUSD": 0.0453915
+    },
+    {
+      "name": "october-sky-gulf",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "c1bcb05b3a693ae3d678da579f53500b122edc5c47fe71716e471490dc12ae34",
+      "costUSD": 0.0789465
+    },
+    {
+      "name": "october-sky-starlight",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "1434915c22a8aafff6952e115dbf7bf578dd16e9c0cce2a73c8e78c8298bff91",
+      "costUSD": 0.0755835
+    },
+    {
+      "name": "october-sky-dome",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "b0b59185db6aa61b2ad2341dd92985da06a83be352731a1ae5a094f6f0cb36f5",
+      "costUSD": 0.062817
+    },
+    {
+      "name": "october-sky-study",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "fe5330a3d518350d9e76834f8c00fefc8ab59ddbb6d1c35a286c4b2804e599f0",
+      "costUSD": 0.076218
+    },
+    {
+      "name": "october-sky-bindings",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "e0f024b22183295b072353e0f46eb303f0bff3df6e2f4683160ccfd70ca64bf3",
+      "costUSD": 0.0631725
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "Illustration cel for 2026 Year in Review animated film, transparent sprite sheet. SIX SEPARATE, beautifully detailed antique clothbound books floating against transparency, their FRONT COVERS EXACTLY facing camera, all are identical size and shape, all upright without any perspective, no tilt. Laid flat. TWO straight rows with THREE equally spaced books per row in an EXACT THREE COLUMN BY TWO ROW grid, plenty of air between them. Each has a hand drawn gilded double filigree border, lightly scuffed clothbound texture, gilded embossed raised bands along spine of left edge and ONE different hand-tooled little scientific illustration in gold leaf at each centre: top left claret red astronomy sun, top middle teal botany maple leaf, top right midnight blue crescent moon, bottom left indigo old telescope, bottom middle amber geometric compass, bottom right green hurricane spiral. No letters, no typography, no writing, no labels, no shadows, no scenery, no floor, no surrounding rectangle or background. Isolate each cover separately. Like the flying books at bottom left of reference sheet, premium film animation cels hand painted watercolor gouache with rich painterly texture, crisp silhouettes, extremely fine sepia ink linework and varied pen strokes.",
+  "refs": [
+    "masters/october-sky-atlas.png",
+    "masters/october-overture.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1280
+}

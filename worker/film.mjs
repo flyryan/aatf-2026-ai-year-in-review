@@ -11,9 +11,11 @@ const safe={
 }
 const absent=()=>new Response(null,{status:404,headers:safe})
 
+const timed=file=>file.type==='audio/mp4'||file.type==='video/mp4'
+
 async function read(request,bucket,file,entry,alias){
-  const audio=file.type==='audio/mp4',head=request.method==='HEAD'
-  const range=audio&&!head&&request.headers.get('range')
+  const media=timed(file),head=request.method==='HEAD'
+  const range=media&&!head&&request.headers.get('range')
   // A seek starts at the requested byte in R2, even near the film's end.
   const item=entry||(head||range?await bucket.head(file.key):await bucket.get(file.key))
   if(!item)return absent()
@@ -23,9 +25,9 @@ async function read(request,bucket,file,entry,alias){
   // Preserve the same HTML policy as the original static build. Edge
   // script injection breaks both the CSP and the staged page comparison.
   headers.set('Cache-Control',alias||file.name==='index.html'?'public, no-transform, max-age=0, must-revalidate':
-    'public, max-age=31536000, immutable'+(audio||file.type.startsWith('image/')?', no-transform':''))
+    'public, max-age=31536000, immutable'+(media||file.type.startsWith('image/')?', no-transform':''))
   if(entry)headers.set('X-Review-Commit',entry.customMetadata.commit)
-  if(audio)headers.set('Accept-Ranges','bytes')
+  if(media)headers.set('Accept-Ranges','bytes')
   if(request.headers.get('if-none-match')===item.httpEtag){
     await item.body?.cancel()
     return new Response(null,{status:304,headers})
@@ -68,7 +70,7 @@ export default {
     const file=asset(path)
     // Keep old, already-open players and their original soundtrack working.
     if(!file)return original.fetch(request,env)
-    const cacheable=request.method==='GET'&&file.type!=='audio/mp4'&&file.name!=='index.html'&&
+    const cacheable=request.method==='GET'&&!timed(file)&&file.name!=='index.html'&&
       !request.headers.has('if-none-match')
     url.search=''
     if(cacheable){

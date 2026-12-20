@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand-inked cinematic animated feature, same art direction and finish as reference. Finely brushed cel shading, warm directional pools of amber, atmospheric midnight blue shadows, jewel petrol glass and patinated brass, tactile ink linework, dimensional painted detail. Crisp confident lines. No borders, lettering, signs, captions, diagrams, logos or words. One magnificent cinematic painted background layer for animation. From the top right reference use the antique adding machine, brass mechanical bank counter and a roll of receipt paper. Medium distance perfect straight-on frontal camera, vintage calculator of walnut on a wooden table with abundance of warm steam age steel and gold details, pair of MATCHED identical metal sockets recessed on its broad FLAT horizontal top panel facing up, centered at x=43% and 58% of the image. Show the whole machine centered, LOW at bottom quarter, its uppermost edge at y=66% of image. There is nothing coming out of the sockets yet, no bars sticking up. In front of it, at its RIGHT, a small scroll of ivory paper lies curling on the table. All the area above it between y=0% and 65% MUST be quiet shadowy midnight navy blue, background has indistinct dark out-of-focus bokeh that hints at a high wood paneled hall. Bright raking highlights low down only. Symmetry, tactile wood and metal precision. No lettering, NO rods, no abacus, no other instruments, no charts, no displays, no text. ONE single scene.",
+  "refs": [
+    "masters/october-toccata.png",
+    "masters/september-cab.png"
+  ],
+  "ratio": "4:3",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1650
+}

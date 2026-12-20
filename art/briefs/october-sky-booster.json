@@ -1,0 +1,10 @@
+{
+  "prompt": "Isolate ONE single very slender long rocket in the dark-ink-and-gouache film style of the reference. An exquisite cel of a launching modern white Falcon 9 space rocket from the side and slightly below. Long smooth ivory fuselage, a distinctive charcoal black interstage band at the top, white slightly bulbous streamlined enclosed payload fairing at the nose, four black folded landing legs near the bottom and a subtle black skirt of motor nozzles. Beautiful thin steel mechanical linework, ice blue moonlit shading down one side, warm amber edge-light on the other, rich dark contours, a soft warm reflection against its belly. The entire rocket points straight up, centered, from TOP TO BOTTOM of this tall frame. NO FLAME, NO SMOKE or light rays because we add these when we animate the jet. Do not crop any of the rocket. No scenery, words, flags, markings, type, watermark, logos or symbols. Background transparent, with a perfectly clear alpha channel. No people. One object, no other parts in image.",
+  "refs": [
+    "masters/october-sky-atlas.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 576
+}
