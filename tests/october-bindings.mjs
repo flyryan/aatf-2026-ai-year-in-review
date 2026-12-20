@@ -2,6 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,tab,response} from '../src/october/bindings.ts'
 import {origins,pace,answer,timeFor,pennant,center} from '../src/october/ribbons.ts'
+import {at} from '../src/september/stage.ts'
+import {glass} from '../src/october/cupola.ts'
+import {doorway} from '../src/october/comparison.ts'
 import {jacket} from '../src/october/cases.ts'
 import {margin} from '../src/october/margins.ts'
 import {ring} from '../src/october/resonance.ts'
@@ -11,6 +14,29 @@ import captions from '../art/october/captions.json' with {type:'json'}
 const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
 const length=(p,q)=>Math.hypot(...p.map((x,i)=>x-q[i]))
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.0001,a+' vs '+b)
+
+test('both passes through the glass follow its actual rim until it clears all four corners',()=>{
+  for(const [w,h] of screens)for(const cut of [164,195]){
+    const entry=doorway(w,h,cut-.59)
+    near(entry.advance,0)
+    near(entry.show,0)
+    let r=0
+    for(let t=cut-.53;t<cut+.65;t+=.015){
+      const {x,y,frame,rx,ry,advance,show}=doorway(w,h,t)
+      const [right,mid]=at(frame,glass.x+glass.rx,glass.y)
+      near(x+rx,right);near(y,mid)
+      const [centre,bottom]=at(frame,glass.x,glass.y+glass.ry)
+      near(x,centre);near(y+ry,bottom)
+      assert.ok(rx>=r-.01)
+      r=rx
+      if(advance===1){
+        near(show,1)
+        for(const X of [0,w])for(const Y of [0,h])assert.ok(Math.hypot((X-x)/rx,(Y-y)/ry)<1)
+      }
+    }
+    near(doorway(w,h,cut+.62).advance,1)
+  }
+})
 
 test('the red volume clears the shelf before turning and opens around one hinge',()=>{
   const v=annotated[center]

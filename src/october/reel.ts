@@ -15,8 +15,8 @@ import {library} from './library.ts'
 import {strip,tao,axis,excerpt} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
 import {filing,till} from './filing.ts'
-import {pandoc,carbon,astrolabe} from './comparison.ts'
-import {eth,binding} from './archive.ts'
+import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
+import {eth} from './archive.ts'
 import {throughLeaf} from './postcard.ts'
 import {bookmarks,auroralSilk} from './folio.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
@@ -65,16 +65,7 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
     case 'filing':through(subject,till(w,h,t),.085);break
     case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
     case 'eth':
-    case 'bookmarks':{
-      // Hold the instrument clear until its reading has faded. Match its
-      // gold light to the red spine, then open the whole library behind it.
-      const p=ease(id==='eth'?163.58:194.48,id==='eth'?164.49:195.26,t)
-      const [x,y]=astrolabe(w,h,t),[xx,yy]=binding(w,h,t)
-      const X=mix(x,xx,p),Y=mix(y,yy,p)
-      reveal(c,layer,X,Y,p**1.32,.136)
-      flare(c,X,Y,.284*Math.min(w,h),'#ffe5a9',.31*Math.sin(Math.PI*p)**2)
-      break
-    }
+    case 'bookmarks':throughGlass(c,layer,w,h,t);break
     case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break
     case 'carbon':through(field(w,h,t),astrolabe(w,h,t),.148);break
