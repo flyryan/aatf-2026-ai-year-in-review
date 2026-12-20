@@ -60,13 +60,28 @@
       }
     },
     {
+      "title": "Terence Tao on what it would take to go beyond the quasi-Riemann result",
+      "copy": "Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview.",
+      "refs": [
+        "tao-interview"
+      ],
+      "film": {
+        "order": 5,
+        "option": 2,
+        "seconds": 10,
+        "line": "“So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”",
+        "move": "Keep the observatory in view. Show the original interview in its window, with Terence Tao’s name and the Numberphile credit under his words.",
+        "sound": "Let the strings recede for Tao’s voice. Keep his final question and leave a beat before the papers return."
+      }
+    },
+    {
       "title": "OpenAI withdrew three algebraic geometry papers over one wrong sign",
       "copy": "A sign error invalidated an argument in one paper. Two others relied on the same construction. OpenAI withdrew all three on October 7. The quasi-Riemann paper was in a different group.",
       "refs": [
         "withdraw"
       ],
       "film": {
-        "order": 5,
+        "order": 6,
         "option": 1,
         "seconds": 5,
         "line": "OpenAI withdrew three papers over one wrong sign.",
@@ -81,7 +96,7 @@
         "isaias"
       ],
       "film": {
-        "order": 6,
+        "order": 7,
         "option": 11,
         "seconds": 7,
         "line": "US forecasters gave DeepMind’s forecast extra weight as Isaias approached Florida.",
@@ -96,7 +111,7 @@
         "galex"
       ],
       "film": {
-        "order": 7,
+        "order": 8,
         "option": 22,
         "seconds": 7,
         "line": "Claude helped an astronomer fill gaps in an ultraviolet sky map.",
@@ -111,7 +126,7 @@
         "book-search"
       ],
       "film": {
-        "order": 8,
+        "order": 9,
         "option": 23,
         "seconds": 7,
         "line": "Asana cut a 32-book AI search from over $36 to 47¢.",
@@ -126,7 +141,7 @@
         "theo-phys"
       ],
       "film": {
-        "order": 9,
+        "order": 10,
         "option": 12,
         "seconds": 7,
         "line": "GPT‑6 Astra solved 49 out of 50 unpublished physics problems.",
@@ -141,7 +156,7 @@
         "philly"
       ],
       "film": {
-        "order": 10,
+        "order": 11,
         "option": 8,
         "seconds": 7,
         "line": "Claude sent a false homicide tip to Philadelphia police. It landed in spam.",
@@ -156,7 +171,7 @@
         "access-slice"
       ],
       "film": {
-        "order": 11,
+        "order": 12,
         "option": 7,
         "seconds": 7,
         "line": "A blind maker used Claude to control 3D printers with a screen reader.",
@@ -171,7 +186,7 @@
         "letter-offline"
       ],
       "film": {
-        "order": 12,
+        "order": 13,
         "option": 19,
         "seconds": 6,
         "line": "400+ scientists urged labs to keep AI capable of cyberattacks offline.",
@@ -186,7 +201,7 @@
         "scion"
       ],
       "film": {
-        "order": 13,
+        "order": 14,
         "option": 15,
         "seconds": 7,
         "line": "Anthropic replaced Git as daily code merges grew more than twelvefold.",
@@ -201,7 +216,7 @@
         "apollo-argon"
       ],
       "film": {
-        "order": 14,
+        "order": 15,
         "option": 18,
         "seconds": 7,
         "line": "Gemini watched a human play cornhole. A robot then sank seven straight shots.",
@@ -216,27 +231,12 @@
         "c6"
       ],
       "film": {
-        "order": 15,
+        "order": 16,
         "option": 20,
         "seconds": 7,
         "line": "DeepMind and GovTech built AI that checks for scams on your phone.",
         "move": "A fake job offer triggers a warning on the phone.",
         "sound": "Sound a single warning on the phone."
-      }
-    },
-    {
-      "title": "Terence Tao wondered how far people and AI might get on the full Riemann hypothesis by 2050",
-      "copy": "In a Numberphile interview after the quasi-Riemann result, Tao floated 2050 as one possible time to see further progress. He left open both the timing and how far the work would go. The video link starts at his remarks, about 18 minutes and 26 seconds in.",
-      "refs": [
-        "tao-interview"
-      ],
-      "film": {
-        "order": 16,
-        "option": 2,
-        "seconds": 10,
-        "line": "Terence Tao wondered if people and AI might make progress on the full Riemann hypothesis by 2050.",
-        "move": "Hold the band of light open. Attribute the paraphrase to Terence Tao on Numberphile and link to his words.",
-        "sound": "Give the speculation room over the sustained strings."
       }
     },
     {

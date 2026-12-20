@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import edit from '../art/october/cues.json' with {type:'json'}
 import captions from '../art/october/captions.json' with {type:'json'}
 import outline from '../research/outline/10.json' with {type:'json'}
+import take from '../art/october/numberphile.json' with {type:'json'}
 import catalog from '../research/2026-catalog.json' with {type:'json'}
 
 test('October’s dated headlines, timecodes, source buttons and accessible notes agree',()=>{
@@ -22,7 +23,7 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
     const {lines,stamp,detail=[],action}=captions[id]
     assert.equal(film.line,[...lines,...detail].map(s=>s.replace(/^[*+]/,'')).join(' '))
     assert.ok(film.line.split(/\s+/).length*60 <= (film.seconds-1.5)*150,id)
-    assert.ok(stamp.includes('October '+day))
+    assert.ok((id==='tao'?captions.tao.sourceLine:stamp).includes('October '+day))
     assert.ok(action&&film.sound)
     const record=records.get(refs[0])
     assert.equal(Number(record.date.slice(-2)),day)
@@ -38,4 +39,13 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
   assert.equal(outline.also.length,24)
   assert.ok(visits.has('w75'))
   assert.ok(outline.also.includes('terra')&&outline.also.includes('kling4')&&outline.also.includes('mistral-release'))
+})
+
+test('the QRH cutaway credits the original video and preserves the uncertainty of the answer',()=>{
+  const source=JSON.parse(readFileSync('research/catalog/october.json')).find(s=>s.key==='tao-interview')
+  assert.equal(source.source,take.source+'&t='+Math.floor(take.firstSecond)+'s')
+  assert.equal(captions.tao.creditLine,'Terence Tao')
+  assert.equal(captions.tao.sourceLine,'Numberphile  ·  October 15, 2026')
+  assert.match(captions.tao.stamp,/full Riemann hypothesis/)
+  assert.match(captions.tao.lines.join(' '),/humans and AIs in 2050 .*further progress\. Who knows\?”$/)
 })

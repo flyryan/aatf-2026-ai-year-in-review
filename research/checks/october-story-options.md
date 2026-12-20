@@ -1,8 +1,8 @@
 # October 2026 · Story choices
 
-**The film includes 01–23 and 27.** October covers 24 stories across 28 scenes in 3:33. September covered 20 in 3:20. The numbers rank the original choices. The film follows the dates.
+**The film includes 01–23 and 27.** October covers 24 stories across 28 scenes in 3:33. September covered 20 in 3:20. The numbers rank the original choices. The film follows the dates, with one cutaway to Terence Tao’s reaction.
 
-Give [the OpenAI math releases](october-math.md) **52 seconds** spread across the month. Start with the 722 manuscripts and let Skunky pull out folder 003. It contains the quasi-Riemann result. Come back for Terence Tao’s interview, then the Exponential Time Hypothesis and Daniel Lokshtanov’s estimate that he might have to reconsider 50 of his own papers.
+Give [the OpenAI math releases](october-math.md) **52 seconds** spread across the month. Start with the 722 manuscripts and let Skunky pull out folder 003. It contains the quasi-Riemann result. Show Tao’s interview in the same window. Come back later for the Exponential Time Hypothesis and Daniel Lokshtanov’s estimate that he might have to reconsider 50 of his own papers.
 
 For the clearest comparison with September, go back to Microsoft’s 1,024 agents. In October a single agent passed more tests in the same six hours. For the ending, follow the satellite we watched leave Earth on October 1. The reply comes back over the Arctic.
 
@@ -18,18 +18,18 @@ Times start at the opening of October. Repeated numbers mark a return to an earl
 | 0:05 | 1 | 13 | From orbit, move into a copy of the web. September’s firefly can browse, but its enclosure stays shut. |
 | 0:12 | 6 | 01 | The library fills with 722 manuscripts. Skunky stops at folder 003. |
 | 0:21 | 6 | 02 | August’s lights return. Narrow the band around the line. |
-| 0:30 | 7 | 01 | A sign error affects three papers across the aisle. Leave 003 open. |
-| 0:35 | 7 | 11 | Two storm tracks diverge over the Gulf. Follow the official forecast. |
-| 0:42 | 8 | 22 | Pull back to the ultraviolet sky. Show estimated regions with a distinct texture. |
-| 0:49 | 8 | 23 | The star catalog becomes a book catalog. Watch the cost fall in two steps. |
-| 0:56 | 9 | 12 | A pencil checks 49 answers on a 50-question physics test. |
-| 1:03 | 9 | 08 | A test reaches a real police form. Drop the melody as the tip reaches the spam filter. |
-| 1:10 | 10 | 07 | The sound of a screen reader leads into the motion of Edis’s 3D printer. |
-| 1:17 | 13 | 19 | More than 400 scientists sign a letter calling for tighter controls. |
-| 1:23 | 13 | 15 | Daily code merges grow more than twelvefold at Anthropic. Follow one through review. |
-| 1:30 | 13 | 18 | Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. |
-| 1:37 | 14 | 20 | A fake job offer triggers a warning on the phone. |
-| 1:44 | 15 | 02 | Hold the band of light open. Attribute the paraphrase to Terence Tao on Numberphile and link to his words. |
+| 0:30 | 15 | 02 | In the observatory window, play Terence Tao’s response. Show his name and the Numberphile credit under his words. |
+| 0:40 | 7 | 01 | A sign error affects three papers across the aisle. Leave 003 open. |
+| 0:45 | 7 | 11 | Two storm tracks diverge over the Gulf. Follow the official forecast. |
+| 0:52 | 8 | 22 | Pull back to the ultraviolet sky. Show estimated regions with a distinct texture. |
+| 0:59 | 8 | 23 | The star catalog becomes a book catalog. Watch the cost fall in two steps. |
+| 1:06 | 9 | 12 | A pencil checks 49 answers on a 50-question physics test. |
+| 1:13 | 9 | 08 | A test reaches a real police form. Drop the melody as the tip reaches the spam filter. |
+| 1:20 | 10 | 07 | The sound of a screen reader leads into the motion of Edis’s 3D printer. |
+| 1:27 | 13 | 19 | More than 400 scientists sign a letter calling for tighter controls. |
+| 1:33 | 13 | 15 | Daily code merges grow more than twelvefold at Anthropic. Follow one through review. |
+| 1:40 | 13 | 18 | Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. |
+| 1:47 | 14 | 20 | A fake job offer triggers a warning on the phone. |
 | 1:54 | 15 | 10 | A patient reads before the visit. Compare the two median times. |
 | 2:02 | 16 | 17 | At Anthropic, highlight junior recruits in two groups of 100 technical hires. |
 | 2:09 | 21 | 05 | Move back four days from public disclosure of the PHP flaw to the attempt Amazon reported. |
@@ -43,7 +43,7 @@ Times start at the opening of October. Repeated numbers mark a return to an earl
 | 3:15 | 29 | 03 | Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. |
 | 3:25 | 30 | 06 | Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November. |
 
-Keep a pulse through the month. Let the storm, the false police tip and the security incidents lose the bright melody. Edis’s printer gives the orchestra its rhythm back. Leave space under the paraphrase of Tao’s remarks. On October 29, hold a low note beneath Lokshtanov’s words and let the reply from orbit lift the score into November.
+Keep a pulse through the month. Let the storm, the false police tip and the security incidents lose the bright melody. Edis’s printer gives the orchestra its rhythm back. Bring the strings down under Tao’s voice. On October 29, hold a low note beneath Lokshtanov’s words and let the reply from orbit lift the score into November.
 
 ## In the film
 
@@ -57,7 +57,7 @@ The launch catalog grouped related papers into 372 families. A day later, OpenAI
 
 The proof tightened the limit on how far the count of primes can stray from predictions. The full Riemann hypothesis was still open. On October 15, Terence Tao wondered aloud whether people and AI might make further progress by 2050.
 
-[Quanta’s interviews](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/) · [Tao on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1106s) · [Podcast](https://www.numberphile.com/podcast/terence-tao-ai) · [AATF · October 8](https://news.aatf.ai/?date=2026-10-08&category=social#item-b76bab004867) · [AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [AATF · October 21](https://news.aatf.ai/?date=2026-10-21&category=reddit#item-13fe3cf59998)
+[Quanta’s interviews](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/) · [Tao on Numberphile](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) · [Podcast](https://www.numberphile.com/podcast/terence-tao-ai) · [AATF · October 8](https://news.aatf.ai/?date=2026-10-08&category=social#item-b76bab004867) · [AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [AATF · October 21](https://news.aatf.ai/?date=2026-10-21&category=reddit#item-13fe3cf59998)
 
 ### 03 · October 26 and 29 · OpenAI reported that its model disproved the Exponential Time Hypothesis
 

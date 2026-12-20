@@ -804,6 +804,10 @@ After September’s incident, the models could practice browsing without touchin
 
 Mathematicians can estimate how many primes lie below a given number. The proof put a tighter limit on how far that estimate can miss. In the diagram, the band where certain points could still lie narrows on both sides. Establishing that they all sit on the center line remained an open question in October. [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
+### Terence Tao on what it would take to go beyond the quasi-Riemann result
+
+Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview. [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s)
+
 ### OpenAI withdrew three algebraic geometry papers over one wrong sign
 
 A sign error invalidated an argument in one paper. Two others relied on the same construction. OpenAI withdrew all three on October 7. The quasi-Riemann paper was in a different group. [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
@@ -847,10 +851,6 @@ Gemini 4 Argon worked out the motions and wrote a simulation. Apptronik’s Apol
 ### Singapore and DeepMind built a scam detector that checks messages on the phone
 
 They adapted Gemma to spot local scams such as fake job offers. Users who opted in could get a warning without sending the conversation to either partner. The partners planned a phased rollout. [Oct 14 · Google DeepMind](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/)
-
-### Terence Tao wondered how far people and AI might get on the full Riemann hypothesis by 2050
-
-In a Numberphile interview after the quasi-Riemann result, Tao floated 2050 as one possible time to see further progress. He left open both the timing and how far the work would go. The video link starts at his remarks, about 18 minutes and 26 seconds in. [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1106s)
 
 ### Patients who read AI summaries felt more involved in decisions about their care
 

@@ -40,6 +40,21 @@
     ],
     "action": "A strip of light narrows around the line from August. The full Riemann hypothesis was still open."
   },
+  "tao": {
+    "stamp": "The full Riemann hypothesis",
+    "lines": [
+      "“So maybe some",
+      "combination of humans",
+      "and AIs in 2050 or",
+      "something will make",
+      "a further progress.",
+      "Who knows?”"
+    ],
+    "creditLine": "Terence Tao",
+    "sourceLine": "Numberphile  ·  October 15, 2026",
+    "lead": "Something beyond current AI is needed.",
+    "action": "In a Numberphile interview, Terence Tao responds to the quasi-Riemann result."
+  },
   "withdrawal": {
     "stamp": "Algebraic geometry  ·  October 7",
     "lines": [
@@ -152,17 +167,6 @@
       "on your phone."
     ],
     "action": "An alert flags a suspicious job offer without sending the conversation to a server."
-  },
-  "tao": {
-    "stamp": "Numberphile  ·  October 15",
-    "lines": [
-      "Terence Tao wondered",
-      "if people and AI might",
-      "make progress on the",
-      "full Riemann hypothesis",
-      "by 2050."
-    ],
-    "action": "Skunky looks up at the same strip of light. Tao was speculating about further progress, not predicting a solution."
   },
   "patient": {
     "stamp": "Dresden  ·  October 15",

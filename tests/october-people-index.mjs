@@ -4,8 +4,8 @@ import * as people from '../src/october/people/index.ts'
 import cues from '../art/october/cues.json' with {type:'json'}
 import receipt from '../art/october/people-usage.json' with {type:'json'}
 
-test('Each October social shot declares the exact art to preload, omitting the study and Tao',()=>{
-  const shots=cues.shots.filter(({id,start})=>start>=63&&start<146&&id!=='tao')
+test('Each October social shot declares the exact art to preload, from the tip to the diagnosis',()=>{
+  const shots=cues.shots.filter(({start})=>start>=73&&start<146)
   assert.equal(shots.length,10)
   assert.deepEqual(Object.keys(people.assets),shots.map(shot=>shot.id))
   for(const {id} of shots){

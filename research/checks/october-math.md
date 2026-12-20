@@ -24,6 +24,16 @@ The illustration answers a different question each time. August counted the shar
 
 [August’s result](https://www.anthropic.com/research/riemann-zeta) · [Quanta’s interviews with mathematicians who studied the proof](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/) · [AATF · October 8](https://news.aatf.ai/?date=2026-10-08&category=social#item-b76bab004867) · [AATF · October 21](https://news.aatf.ai/?date=2026-10-21&category=reddit#item-13fe3cf59998)
 
+## October 15 · Terence Tao on what might come next · 10 seconds
+
+**Terence Tao, mathematician · Numberphile · October 15**
+
+The brass window now carries [Tao’s original Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) directly after the quasi-Riemann result. He speculates about further progress on the full problem. Keep the final “Who knows?” and the October 15 date with the credit as we step out of calendar order.
+
+Use 17:25.92–17:34.64 of the video, 218 frames at 25 fps. The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. The next scene returns to October 7 and a different group of papers.
+
+[AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [Simons Foundation’s October 15 announcement of support for researchers studying AI results](https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/)
+
 ## October 7 · A correction · 5 seconds
 
 **One sign error forced OpenAI to withdraw three other papers.**
@@ -31,16 +41,6 @@ The illustration answers a different question each time. August counted the shar
 Keep 003 open on Skunky’s desk. Across the aisle, a reviewer flags a paper in algebraic geometry. Two that relied on it follow. Let the audience hear the rollers stop.
 
 [OpenAI’s withdrawal record](https://github.com/openai/math/blob/main/history.md#october-7-2026) · [AATF · October 8, concerns over review](https://news.aatf.ai/?date=2026-10-08&category=news#item-db6637de01f1)
-
-## October 15 · Terence Tao on what might come next · 10 seconds
-
-**Terence Tao, mathematician · Numberphile · October 15**
-
-Let Tao speak about possible further progress on the full Riemann hypothesis with humans and AI working together, perhaps in 2050. Keep his final “Who knows?” Leave the strip of light visible. He was speculating about progress. A countdown to a predicted solution would misquote him.
-
-The video passage starts near [18:26](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1106s). The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. Check the exact edit and reuse terms before including the recording. The fallback is a short attributed paraphrase over the moving diagram with a link to his interview.
-
-[AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [Simons Foundation’s October 15 announcement of support for researchers studying AI results](https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/)
 
 ## October 26 · The second release · 9 seconds
 

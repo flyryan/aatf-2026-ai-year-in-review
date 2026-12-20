@@ -4,7 +4,7 @@
     "selected": 406,
     "stories": 460,
     "prior": 99,
-    "words": 10178,
+    "words": 10168,
     "scenes": 185,
     "daily": 450,
     "links": 474,
@@ -7499,13 +7499,13 @@
       "date": "2026-10-15",
       "month": 10,
       "topic": "Mathematics",
-      "title": "Terence Tao wondered how far people and AI might get on the full Riemann hypothesis by 2050",
-      "detail": "In a Numberphile interview after the quasi-Riemann result, Tao floated 2050 as one possible time to see further progress. He left open both the timing and how far the work would go. The video link starts at his remarks, about 18 minutes and 26 seconds in.",
+      "title": "Terence Tao on what it would take to go beyond the quasi-Riemann result",
+      "detail": "Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Tao on Numberphile",
-          "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1106s"
+          "label": "Numberphile interview at 17:25",
+          "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s"
         },
         {
           "label": "Podcast",

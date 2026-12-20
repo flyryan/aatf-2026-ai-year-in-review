@@ -654,77 +654,77 @@ The library fills with 722 manuscripts. Skunky stops at folder 003. *Land three 
 
 August’s lights return. Narrow the band around the line. *Trace the line with a high sustained note. Move the two curtains in together.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
-**15:03–15:08** · 5 seconds
+**15:03–15:13** · 10 seconds
+
+> “So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”
+
+Keep the observatory in view. Show the original interview in its window, with Terence Tao’s name and the Numberphile credit under his words. *Let the strings recede for Tao’s voice. Keep his final question and leave a beat before the papers return.* [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s)
+
+**15:13–15:18** · 5 seconds
 
 > OpenAI withdrew three papers over one wrong sign.
 
 A sign error affects three papers across the aisle. Leave 003 open. *Take three other manuscripts out of circulation. Let the rollers stop.* [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
 
-**15:08–15:15** · 7 seconds
+**15:18–15:25** · 7 seconds
 
 > US forecasters gave DeepMind’s forecast extra weight as Isaias approached Florida.
 
 Two storm tracks diverge over the Gulf. Follow the official forecast. *The storm takes the high melody out of the score.* [Oct 7 · noaa.gov](https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml)
 
-**15:15–15:22** · 7 seconds
+**15:25–15:32** · 7 seconds
 
 > Claude helped an astronomer fill gaps in an ultraviolet sky map.
 
 Pull back to the ultraviolet sky. Show estimated regions with a distinct texture. *Match the sweep of the telescope to the arc of the strings.* [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
-**15:22–15:29** · 7 seconds
+**15:32–15:39** · 7 seconds
 
 > Asana cut a 32-book AI search from over $36 to 47¢.
 
 The star catalog becomes a book catalog. Watch the cost fall in two steps. *Keep the mechanical rhythm of the book search as its price drops twice.* [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
 
-**15:29–15:36** · 7 seconds
+**15:39–15:46** · 7 seconds
 
 > GPT‑6 Astra solved 49 out of 50 unpublished physics problems.
 
 A pencil checks 49 answers on a 50-question physics test. *Pencil marks accumulate in time with the checks.* [Oct 9 · arXiv](https://arxiv.org/abs/2610.16733v1)
 
-**15:36–15:43** · 7 seconds
+**15:46–15:53** · 7 seconds
 
 > Claude sent a false homicide tip to Philadelphia police. It landed in spam.
 
 A test reaches a real police form. Drop the melody as the tip reaches the spam filter. *Thin out the arrangement as the false tip reaches the filter.* [Oct 9 · Anthropic](https://www.anthropic.com/research/investigating-unintended-model-actions)
 
-**15:43–15:50** · 7 seconds
+**15:53–16:00** · 7 seconds
 
 > A blind maker used Claude to control 3D printers with a screen reader.
 
 The sound of a screen reader leads into the motion of Edis’s 3D printer. *The screen reader speaks. Give the printer the rhythm.* [Oct 10 · GitHub](https://github.com/Accessible3D-Edis/AccessSlice/releases/tag/v1.0.0)
 
-**15:50–15:56** · 6 seconds
+**16:00–16:06** · 6 seconds
 
 > 400+ scientists urged labs to keep AI capable of cyberattacks offline.
 
 More than 400 scientists sign a letter calling for tighter controls. *Follow the nib along the signature.* [Oct 13 · ai-security-letter.org](https://ai-security-letter.org/)
 
-**15:56–16:03** · 7 seconds
+**16:06–16:13** · 7 seconds
 
 > Anthropic replaced Git as daily code merges grew more than twelvefold.
 
 Daily code merges grow more than twelvefold at Anthropic. Follow one through review. *Carry each merge across the belt in time.* [Oct 13 · Anthropic](https://www.anthropic.com/research/redesigning-source-control)
 
-**16:03–16:10** · 7 seconds
+**16:13–16:20** · 7 seconds
 
 > Gemini watched a human play cornhole. A robot then sank seven straight shots.
 
 Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. *Follow the bag through the air and into the hole.* [Oct 13 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
 
-**16:10–16:17** · 7 seconds
+**16:20–16:27** · 7 seconds
 
 > DeepMind and GovTech built AI that checks for scams on your phone.
 
 A fake job offer triggers a warning on the phone. *Sound a single warning on the phone.* [Oct 14 · Google DeepMind](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/)
-
-**16:17–16:27** · 10 seconds
-
-> Terence Tao wondered if people and AI might make progress on the full Riemann hypothesis by 2050.
-
-Hold the band of light open. Attribute the paraphrase to Terence Tao on Numberphile and link to his words. *Give the speculation room over the sustained strings.* [Oct 15 · YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1106s)
 
 **16:27–16:35** · 8 seconds
 
