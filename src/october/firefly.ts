@@ -18,6 +18,46 @@ export function jar(w:number,h:number,t:number):Point{
   return at(f,500+mix(bug.x*insectScale,0,a),mix(306+insectScale*bug.y,458,a))
 }
 
+// By the time we reach the front page it has turned square to the lens.
+// Its picture becomes the live library view. Keep the picture in proportion
+// as the browser chrome passes out of sight, even on a narrow screen.
+export function pageFrame(w:number,h:number,t:number){
+  const f=camera(w,h,t)
+  const opened=ease(10.34,11.64,t)
+  const y=mix(499+6*Math.sin(t*3),456,opened)
+  const [cx,cy]=at(f,500,y)
+  const unit=(w/f.width)*1.001*(1+1.32*opened)
+  const expand=ease(11.32,11.69,t)
+  const dive=ease(11.38,12.37,t)
+  const scale=1-(1-dive)**1.32
+  const width=w*(unit*mix(28,74,expand)/w)**(1-scale)
+  const height=h*(unit*mix(20,50,expand)/h)**(1-scale)
+  const x=mix(cx-17*unit*(1-expand),w/2,scale)-width/2
+  const top=mix(cy+unit*mix(-6,4,expand),h/2,scale)-height/2
+  return {x,top,width,height,expand,dive}
+}
+
+export function throughPage(c:C,incoming:C,w:number,h:number,t:number){
+  if(t<=11.31)return
+  const {x,top,width,height,expand,dive}=pageFrame(w,h,t)
+  if(dive===1){c.drawImage(incoming.canvas,0,0);return}
+  const ratio=Math.max(width/w,height/h)
+  const unit=width/74
+  c.save()
+  c.globalAlpha*=ease(11.31,11.48,t)
+  if(expand>.38)alpha(c,ease(.38,.99,expand),()=>{
+    box(c,x-unit,top-unit*10,width+2*unit,height+11*unit,unit*3,'#623719')
+    box(c,x,top-unit*10,width,height+10*unit,unit*2,'#194452')
+    for(let i=0;i<3;i++)oval(c,x+unit*(6+5*i),top-unit*5,unit*1.5,unit*1.5,
+      ['#ec856b','#eecc77','#99decc'][i])
+    box(c,x+24*unit,top-7*unit,45*unit,4*unit,2*unit,'#7facb0')
+  })
+  c.beginPath()
+  c.roundRect(x,top,width,height,unit*(1-dive)*1.7);c.clip()
+  c.drawImage(incoming.canvas,x+(width-w*ratio)*.728,top+(height-h*ratio)*.575,w*ratio,h*ratio)
+  c.restore()
+}
+
 // These are copies inside the glass. Each page turns with the track;
 // only the last copy opens out to meet the camera.
 function page(c:C,i:number,theta:number,t:number){

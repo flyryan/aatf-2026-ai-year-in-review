@@ -12,7 +12,6 @@ export function deskCamera(w:number,h:number,t:number){
   const dx=ease(14.59,16.45,t)
   return room(w,h,596-65*dx,434-120*dx,667,539,k,.69,.51,.633)
 }
-export const margin=(w:number,h:number,t:number)=>at(deskCamera(w,h,t),585,610)
 function stacksCamera(w:number,h:number,t:number){
   const p=ease(15.46,18.71,t)
   const flight=ease(19.12,21.97,t)

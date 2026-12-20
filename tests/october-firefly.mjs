@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {pageFrame} from '../src/october/firefly.ts'
 import {specimen,insectScale} from '../src/october/orbit.ts'
 
 test('October’s firefly faces into its orbit, clearing the jar even at full wingspan',()=>{
@@ -20,4 +21,17 @@ test('October’s firefly faces into its orbit, clearing the jar even at full wi
     }
   }
   assert.equal(directions.size,2)
+})
+
+test('The saved page expands in a single shot and fills the viewport at the library',()=>{
+  for(const [w,h] of [[390,844],[1280,720],[1024,915],[2090,768]]){
+    let prev=pageFrame(w,h,11.31)
+    for(let step=1;step<=108;step++){
+      const p=pageFrame(w,h,11.31+step*.01)
+      assert.ok(p.width>=prev.width&&p.height>=prev.height)
+      assert.ok(Math.abs(p.x-prev.x)<.04*w&&Math.abs(p.top-prev.top)<.04*h)
+      prev=p
+    }
+    assert.deepEqual([prev.x,prev.top,prev.width,prev.height],[0,0,w,h])
+  }
 })
