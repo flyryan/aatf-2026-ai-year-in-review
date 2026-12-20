@@ -8,7 +8,7 @@ import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
 import {bird,unit,dot,delta,project} from '../src/riemann/origami.ts'
-import {positionInWord,lockup} from '../src/riemann/verdict.ts'
+import {positionInWord,lockup,inkAt,clearTitle} from '../src/riemann/verdict.ts'
 import {lattice,fileCount} from '../src/riemann/tracery.ts'
 import {aisle,waves} from '../src/riemann/lightfield.ts'
 import {facets,crystalCentre,shard,shatter} from '../src/riemann/crystal.ts'
@@ -164,6 +164,13 @@ test('the camera moves forward continuously from the broken glass to the rosette
       z=a.distance
     }
   }
+})
+
+test('the title outlasts the dust and clears the glass before the bridge appears',()=>{
+  assert.equal(inkAt(98.3),0)
+  for(let t=98.85;t<103.64;t+=1/60)assert.equal(inkAt(t),1)
+  assert.ok((parting-clearTitle)*30>=4)
+  for(let t=clearTitle;t<105.84;t+=1/60)assert.equal(inkAt(t),0)
 })
 
 test('every light gets its own place in the verdict and the lettering stays in frame',()=>{
@@ -328,7 +335,7 @@ test('renderer and projection of lights stay aligned through the bank on phone a
 
 import {skimming,posture} from '../src/riemann/flight.ts'
 import {energy} from '../src/riemann/viaduct.ts'
-import {channel,impact,source,responders} from '../src/riemann/conduct.ts'
+import {channel,impact,parting,source,responders} from '../src/riemann/conduct.ts'
 
 test('the traveling ray follows the engraved plates and stays continuous as it branches',()=>{
   for(let s=-20;s<1720;s+=.239)assert.ok(Math.abs(energy(ignition(s))-s)<.00001)

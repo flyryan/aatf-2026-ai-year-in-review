@@ -1,4 +1,4 @@
-import {type C,sheet,ease,tint,type as text,windowed,pulse,TAU} from '../overture/paint.ts'
+import {type C,sheet,spot,ease,tint,type as text,windowed,pulse,TAU} from '../overture/paint.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
 import {rand} from '../stage/math.ts'
 import {fileCount} from './tracery.ts'
@@ -126,9 +126,12 @@ function gold(c:C,v:View,t:number,m:Impression){
   c.fillStyle=fill;c.fillText(word,x,bottom)
   c.fillStyle=burn;c.fillText(word,x,bottom)
 }
+// Leave the window unobstructed for a few frames before we go through it.
+export const headingShade=98.192,clearTitle=104.27
+export const inkAt=(t:number)=>windowed(t,98.31,98.849,103.642,clearTitle)
 export function verdict(c:C,v:View,t:number,m:Impression){
   const {w,h,portrait:p}=v
-  const stay=1-ease(103.53,104.53,t)
+  const stay=inkAt(t)
   const {x,y,s,top,bottom}=lockup(v,t,m)
   c.save()
   const size=Math.min(p?w*.078:w*.047,h*.076),lineH=size*1.096
@@ -140,7 +143,14 @@ export function verdict(c:C,v:View,t:number,m:Impression){
     text(c,word,w/2,at+sz*.092,sz,'#05111cce',font,'center',w*.884)
     text(c,word,w/2,at,sz,ink,font,'center',w*.884)
   }
-  dissolve(c,ease(98.06,98.76,t)*stay,()=>{
+  // Only the small heading needs separation from the circling dust.
+  // This falloff follows the type block as the camera moves forward.
+  dissolve(c,windowed(t,headingShade,98.66,99.19,99.96),()=>{
+    const midline=above-size*(p?.944:.366)
+    spot(c,x,midline,Math.min(w*.634,size*12),size*(p?2.24:1.47),
+      '#031127e0','#04122ec7','#061e3b82','#03142b00')
+  })
+  dissolve(c,stay,()=>{
     for(const [i,word] of title.entries())add(word,above+lineH*(i-title.length+1),size,'700 Gotham','#fff6e4')
   })
   dissolve(c,ease(99.53,100.19,t)*stay,()=>gold(c,v,t,m))

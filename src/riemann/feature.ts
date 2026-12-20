@@ -3,14 +3,14 @@ import {type Art,Plates,loadArt} from './art.ts'
 import {view,vignette,dissolve,flash} from './light.ts'
 import {rosette,windowGlass,clearGlass} from './rosette.ts'
 import {aisle,Lights} from './lightfield.ts'
-import {verdict,afterimage} from './verdict.ts'
+import {verdict,afterimage,headingShade,clearTitle} from './verdict.ts'
 import {Crossing} from './city.ts'
 import {clouds} from './mist.ts'
 import {passenger} from './prow.ts'
 import {coronation} from './crown.ts'
 import {flotilla} from './fleet.ts'
 import {riders} from './flight.ts'
-import {passThrough,illumination} from './conduct.ts'
+import {passThrough,illumination,parting} from './conduct.ts'
 import {flyby} from './causeway.ts'
 import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
@@ -136,12 +136,12 @@ export class Riemann{
         rosette(c,v,t,this.art,cam)
         if(t>97.17)afterimage(c,v,t)
         this.lights.draw(c,v,t,cam)
-        if(t>98.06&&t<104.53)verdict(c,v,t,this.lights.lettering())
+        if(t>headingShade&&t<clearTitle)verdict(c,v,t,this.lights.lettering())
       }
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)
     }
-    if(t>=104.24){
+    if(t>parting){
       const g=flyby(t,v)
       passThrough(c,v,t,g,()=>{
         this.city.draw(c,v,t,g)

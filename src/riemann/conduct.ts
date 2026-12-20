@@ -10,8 +10,10 @@ import {type View,dissolve,sparkle,halo,line} from './light.ts'
 const splits=avenues.map(a=>({a,path:branch(a)}))
 const courses=highCrossings.map(s=>({s,path:overpass(s)}))
 
+export const parting=104.422
 // The ray leaving the glass becomes the travelling light on the bridge.
 export function passThrough(c:C,v:View,t:number,g:Flight,draw:()=>void){
+  if(t<=parting)return
   if(t>=105.84){draw();return}
   const {w,h}=v
   const edge=ease(104.26,105.819,t)
@@ -19,7 +21,7 @@ export function passThrough(c:C,v:View,t:number,g:Flight,draw:()=>void){
   const source=g.world(road(energy(t),0,.32))
   const x=mix(w*.5,source.x,reached),y=mix(h*.5,source.y,reached)
   const horizon=Math.hypot(w,h)
-  const r=horizon*(.0071+.728*edge**2.39)
+  const r=horizon*(.0071+.728*edge**2.39)*ease(parting,104.731,t)
   const aperture=new Path2D()
   const ray=(a:number)=>r*(1+(.085*Math.cos(8*a)+.013*Math.cos(16*a))*(1-reached))
   for(let i=0;i<168;i++){
@@ -35,7 +37,7 @@ export function passThrough(c:C,v:View,t:number,g:Flight,draw:()=>void){
   c.restore()
   c.save()
   c.globalCompositeOperation='screen'
-  const mask=windowed(t,104.2,104.68,105.48,105.83)
+  const mask=windowed(t,parting,104.68,105.48,105.83)
   dissolve(c,mask,()=>{
     const glow=c.createRadialGradient(x,y,0,x,y,r*1.61)
     glow.addColorStop(0,'#ffbe4600');glow.addColorStop(.346,'#fff8c01b')
@@ -50,7 +52,7 @@ export function passThrough(c:C,v:View,t:number,g:Flight,draw:()=>void){
       line(c,[x+Math.cos(angle)*q,y+Math.sin(angle)*q],[x+Math.cos(angle)*d,y+Math.sin(angle)*d],.73+r*.0072*rand(i),'#ffedbb9c')
     }
   })
-  dissolve(c,windowed(t,104.21,104.67,104.92,105.629),()=>{
+  dissolve(c,windowed(t,parting,104.67,104.92,105.629),()=>{
     halo(c,x,y,w*.778,h*.303)
     halo(c,x,y,r*1.1,r*1.1,'white')
     halo(c,x,y,.208*w,.303*h,'white')
