@@ -14,7 +14,7 @@ function reach(p:Point,radians:number,length:number,across=0):Point{
 
 function pose(dt:number,robot:boolean){
   const shoulder:Point=robot?[220,217]:[211,226]
-  const wind=ease(-.86,-.36,dt),swing=ease(-.36,.24,dt),rest=ease(.38,1.31,dt)
+  const wind=ease(-.86,-.36,dt),swing=ease(-.36,.24,dt),rest=robot?ease(.8,1.89,dt):ease(.5,1.6,dt)
   const arm=.02-.92*wind+2.43*swing-1.5*rest
   const forearm=arm+.32+.18*pulse(dt,.17,.17)-.22*rest
   const elbow=reach(shoulder,arm,133)
