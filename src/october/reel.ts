@@ -6,13 +6,13 @@ import {reveal} from '../july/frame.ts'
 import {alpha,flare,portrait} from '../august/stage.ts'
 import {September} from '../september/reel.ts'
 import {cels,type Art,type Shot} from './art.ts'
-import {start,cuts,ids,current,overlap,still,end} from './timing.ts'
+import {start,cuts,ids,current,overlap,still,end,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis} from './people/index.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
 import {library,roof} from './library.ts'
-import {strip,tao,axis} from './observatory.ts'
+import {strip,tao,axis,excerpt} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
 import {filing,till} from './filing.ts'
 import {pandoc,carbon,astrolabe} from './comparison.ts'
@@ -32,7 +32,7 @@ const borrowed:Record<string,string[]>={
 }
 export const artwork:Record<string,string[]>={
   ...skyArt,...peopleArt,firefly:['bell'],library:['desk','reader','listener','stacks'],
-  strip:['vault'],withdrawal:['desk'],tao:['vault','listener'],filing:['exchange'],
+  strip:['vault'],withdrawal:['desk'],tao:['vault','numberphile'],filing:['exchange'],
   pandoc:['vault'],eth:['shelf'],genie:['fox',...borrowed.january],coin:['farm'],
   carbon:['vault'],bookmarks:['shelf','desk','reader','listener']
 }
@@ -43,7 +43,8 @@ async function plates():Promise<Art>{
 
 // Frame the action on either side of a join. The lens stays on the object
 // until the new camera has it. Quieter stories share a single slow dissolve.
-function bridge(c:C,layer:C,w:number,h:number,t:number,id:string,u:number){
+function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
+  const id=ids[next]
   const narrow=portrait(w,h)
   const subject:Point=narrow?[w*.5,h*.637]:[w*.709,h*.514]
   function through([x,y]:Point,[xx,yy]:Point=subject,glow=0,soft=.231){
@@ -56,13 +57,11 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,id:string,u:number){
     case 'library':throughPage(c,layer,w,h,t);break
     case 'strip':through(roof(w,h,t),axis(w,h,t),.52);break
     case 'withdrawal':through(axis(w,h,t),subject,0,.32);break
-    case 'storm':through(ledger(w,h,t),subject,0,.341);break
+    case 'storm':through(ledger(w,h,stageTime(next-1,t)),subject,0,.341);break
     case 'printer':through(subject,subject,.082,.386);break
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
     case 'scam':through([subject[0]+w*.147,subject[1]+h*.126],subject,0,.293);break
-    case 'tao':through(subject,axis(w,h,t),.084,.38);break
-    case 'patient':through(axis(w,h,t),subject,.131,.367);break
     case 'filing':through(subject,till(w,h,t),.085);break
     case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
     case 'eth':through(astrolabe(w,h,t),binding(w,h,t),.092);break
@@ -88,13 +87,14 @@ export class October{
   constructor(private canvas:HTMLCanvasElement,private previous:September,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     const entries=ids.map(id=>artwork[id].map(k=>a[k]))
+    const interview=()=>excerpt.clip.prepare()
     entries.forEach((images,i)=>{
       const cut=start+cuts[i],v=overlap[i]
-      const prepare=streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:undefined
+      const prepare=ids[i]==='tao'?interview:streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:undefined
       if(v){
-        scene(cut-v-.05,[...entries[i-1],...images],prepare)
+        scene(cut-v-.05,[...entries[i-1],...images],ids[i-1]==='tao'?interview:prepare)
         scene(cut+v+.05,images,prepare)
-      }else scene(cut,images)
+      }else scene(cut,images,prepare)
     })
     this.warm=ahead(entries.map((images,i):[number,number,...HTMLImageElement[]]=>[
       cuts[i]-overlap[i],(cuts[i+1]??end)+(overlap[i+1]??0),...images]))
@@ -108,19 +108,19 @@ export class October{
   }
   private render(c:C,w:number,h:number,t:number,low:boolean){
     const i=current(t)
-    if(low){takes[ids[i]](c,w,h,still[i],this.a,true);return}
+    if(low){takes[ids[i]](c,w,h,stageTime(i,still[i]),this.a,true);return}
     const next=t<cuts[i]+overlap[i]?i:i+1
     const cut=cuts[next],span=overlap[next]
     if(span&&t>cut-span&&t<cut+span){
       if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
       const layer=this.second
       layer.clearRect(0,0,w,h)
-      takes[ids[next-1]](c,w,h,t,this.a,false)
+      takes[ids[next-1]](c,w,h,stageTime(next-1,t),this.a,false)
       layer.save()
-      takes[ids[next]](layer,w,h,t,this.a,false)
+      takes[ids[next]](layer,w,h,stageTime(next,t),this.a,false)
       layer.restore()
-      bridge(c,layer,w,h,t,ids[next],ease(cut-span,cut+span,t))
-    }else takes[ids[i]](c,w,h,t,this.a,false)
+      bridge(c,layer,w,h,t,next,ease(cut-span,cut+span,t))
+    }else takes[ids[i]](c,w,h,stageTime(i,t),this.a,false)
     if(t>203.91&&t<206.76)auroralSilk(c,w,h,t)
   }
   frameAt(time:number,low=false){

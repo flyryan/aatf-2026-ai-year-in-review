@@ -1,10 +1,12 @@
-import {type C,type Point,ease,mix,oval,paint,spot,tint,pulse,windowed,TAU} from '../overture/paint.ts'
+import {type C,type Point,ease,oval,paint,spot,tint,pulse,windowed,TAU} from '../overture/paint.ts'
 import {alpha,at,edge,flecks,rand,rem,star,tone} from '../september/stage.ts'
 import {travel} from '../september/camera.ts'
 import {leaf} from './folders.ts'
 import {room,enter} from './studio.ts'
-import {reader} from './reader.ts'
-import type {Shot,Art} from './art.ts'
+import {Footage} from '../overture/footage.ts'
+import take from '../../art/october/numberphile.json' with {type:'json'}
+import {at as begins,start} from './timing.ts'
+import type {Shot} from './art.ts'
 
 // In August the dial measured the share of points known to be on the
 // center line. Here the shutters show an exclusion region. Only the two
@@ -15,10 +17,8 @@ export function bound(t:number){
 }
 const point=(side:number,u:number,b:number):Point=>[500+side*b,107+u*483]
 export function aperture(w:number,h:number,t:number){
-  const k=travel(t,[[20,1.74],[21.76,1.281],[23.5,1.069],[26.45,1],[29.1,1.082],[31.28,1.31],
-    [103,1.39],[105.36,1.078],[109.63,.948],[115,1.122]])
-  const down=t<100?0:ease(103.26,110.68,t)
-  return room(w,h,499+49*down,354+39*down,676,t<100?623:713,k,.702,.503,.622)
+  const k=travel(t,[[20,1.74],[21.76,1.281],[23.5,1.069],[26.45,1],[30.5,.91],[38.9,.926],[41,1.22]])
+  return room(w,h,499,369,676,635,k,.702,.502,.635)
 }
 export const axis=(w:number,h:number,t:number)=>at(aperture(w,h,t),500,340)
 
@@ -56,9 +56,9 @@ function curtain(c:C,side:number,t:number,b:number){
 }
 
 function sky(c:C,t:number){
-  const b=bound(t),second=t>100
-  const show=second?1:ease(21.37,22.99,t)
-  const glow=1+.5*pulse(t,26.51,.73)+.19*pulse(t,109.25,1.23)
+  const b=bound(t)
+  const show=windowed(t,21.37,22.99,begins.tao-.72,begins.tao)
+  const glow=1+.5*pulse(t,26.51,.73)
   c.save()
   c.beginPath();c.ellipse(500,367,342,329,0,0,TAU);c.clip()
   // An extremely faint curtain whose two edges mark the admissible band.
@@ -75,13 +75,13 @@ function sky(c:C,t:number){
     for(let i=1;i<27;i++){
       const u=(i+.03+.47*Math.cos(i*19))/28
       const p=point(0,u,b)
-      const a=second?.4+.4*pulse(t,104.64+u*7.8,.7):.36+.64*pulse(t,22.43+u*1.44,.39)
+      const a=.36+.64*pulse(t,22.43+u*1.44,.39)
       const y=p[1]+9*Math.sin(.7*t+u)
       const size=3.1+8.36*rand(i)**3+.9*Math.cos(t*3+i)
       oval(c,500,y,.43*size,.43*size,tone)
       star(c,500,y,size*glow*a,.187*Math.sin(i))
     }
-    if(!second)for(const s of [-1,1]){
+    for(const s of [-1,1]){
       const finish=ease(23.1,26.48,t)
       const [x,y]=point(s,.5,b)
       spot(c,x,y,6,94+76*pulse(t,26.48,.24),'#b3fff8da','#8cfff400')
@@ -123,56 +123,34 @@ export const strip:Shot=(c,w,h,t,a)=>{
   if(t<24)remnants(c,t)
   const shine=pulse(t,26.53,.54)
   const k=ease(25.23,28.32,t)
-  star(c,500,430-215*k,9+21*shine)
-  flecks(c,t,480,302,617,599,69)
+  alpha(c,1-ease(begins.tao-.72,begins.tao,t),()=>{
+    star(c,500,430-215*k,9+21*shine)
+    flecks(c,t,480,302,617,599,69)
+  })
   c.restore()
 }
 
-// The later shot looks back through the same window from the balcony.
-// The shutters have stayed open where October 6 left them.
-function balcony(c:C,t:number,a:Art,right:number){
-  const offset=22-39*ease(103.3,110.34,t)
-  c.save();c.translate(0,offset)
-  const rail='M-48 696 Q572 694 1050 620L'+right+' '+(620-(right-1050)*.155)
-  paint(c,rail+'V2360H-48Z',tint(c,0,605,0,862,'#0e14202c','#1b141e','#0e1522'))
-  for(let i=0;45+71*i<right;i++){
-    const x=45+71*i,u=(x+48)/1098,y=x>1050?620-(x-1050)*.155:696-74*u*u
-    paint(c,'M'+x+' '+y+'v1700',null,13,'#120f1a')
-    paint(c,'M'+x+' '+y+'v1700',null,8.5,tint(c,x-4,0,x+4,0,'#483123','#c6915d','#562f21','#2a1616'))
-    oval(c,x,y+22,9,5,tint(c,x-9,0,x+9,0,'#52301e','#ffc576','#46241a'),-.1,2,'#201321')
-  }
-  c.save()
-  c.clip(new Path2D(rail+'L1040 0H-48Z'))
-  const side=3*Math.sin(.95*t)
-  reader(c,a,728+side,682,.563,t,true,.7+.3*pulse(t,109.8,.95))
-  c.restore()
-  paint(c,rail,null,28,'#140f18')
-  paint(c,rail,null,21,'#51291f')
-  c.translate(0,-4)
-  paint(c,rail,null,14,tint(c,82,0,908,0,'#261d20','#91603b','#dc9959','#633524','#a16742','#2a2027'))
-  c.translate(0,-4)
-  paint(c,rail,null,3.2,'#fce2acb3')
-  c.restore()
+// Hold on the observatory. The same brass rim frames the interview and
+// the entire documentary shot runs at its original cadence and aspect.
+export const excerpt={
+  clip:new Footage(take.movie,take.fps,take.frames),
+  at:start+begins.tao+take.lead
 }
-
-export const tao:Shot=(c,w,h,t,a)=>{
+export const tao:Shot=(c,w,h,t,a,low)=>{
   const f=aperture(w,h,t)
   enter(c,f,a.vault)
-  sky(c,t)
-  const u=ease(104.41,112.26,t)
-  spot(c,505,590-u*425,137,191,'#ffb85e63','#ffaa5b00')
-  star(c,500,590-u*425,14+11*pulse(t,109.61,.81))
-  flecks(c,t,500,331,885,676,51)
-  for(const ts of [103.96,111.25]){
-    const age=(t-ts)/3.15
-    if(age<-.34||age>1)continue
-    const x=476+297*Math.cos(age*4.78+1.48)
-    const y=279+age*441
-    const k=42+27*age
-    alpha(c,windowed(age,-.34,.07,.81,1),()=>{
-      leaf(c,x,y,k*Math.cos(age*6),k*1.31,-.21+Math.sin(age*4.78),k*.19*Math.sin(age*7),.42)
-    })
-  }
-  balcony(c,t,a,Math.max(f.left+f.width+48,1060))
+  const show=low?1:windowed(t,begins.tao,begins.tao+take.lead,begins.withdrawal-.8,begins.withdrawal-.27)
+  if(t<begins.tao)sky(c,t)
+  alpha(c,show,()=>{
+    c.save()
+    c.beginPath();c.ellipse(500,371,345.7,335.2,0,0,TAU);c.clip()
+    c.drawImage(excerpt.clip.frame(a.numberphile,low),154,25,692,692)
+    const edge=c.createRadialGradient(500,371,295,500,371,346)
+    edge.addColorStop(0,'#0c0a1600')
+    edge.addColorStop(.76,'#130c2020')
+    edge.addColorStop(1,'#100b1880')
+    c.fillStyle=edge;c.fillRect(154,25,692,692)
+    c.restore()
+  })
   c.restore()
 }

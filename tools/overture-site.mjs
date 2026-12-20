@@ -1,5 +1,6 @@
 // Only stage the approved player and its media. The default Vite build,
 // public directory and research archive also contain other projects.
+import take from '../art/october/numberphile.json' with {type:'json'}
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels} from '../src/october/art.ts'
@@ -69,7 +70,10 @@ if(review){
   if(included.includes('august'))chapters.august=included.includes('september')?throughAugust:augustCels
   const {feature,sets,cels:actors}=JSON.parse(readFileSync('art/september/layers.json','utf8'))
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
-  if(included.includes('october'))chapters.october=octoberCels
+  if(included.includes('october')){
+    chapters.october=octoberCels
+    copy('public',take.movie)
+  }
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
       copy('public',chapter+'/'+name+'.webp')
