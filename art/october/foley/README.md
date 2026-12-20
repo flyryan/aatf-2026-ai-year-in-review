@@ -7,7 +7,7 @@
 | 0:00–0:12 | Ignition, acceleration through the clouds, the panel motor, glass closing around the firefly and a page diving past the camera |
 | 0:12–0:30 | Three folders fall on wood. Three leaves lift from 003. The stacks release 719 more. A glint on each page sweeps across the count at 0:17.8, followed by two glass edges sliding inward. |
 | 0:30–0:40 | In the observatory window, Terence Tao speaks. Begin with the room tone before “I mean” and leave a pause after his question. |
-| 0:40–0:45 | Three falling notes follow the three withdrawn papers. |
+| 0:40–0:45 | Three soft stamps travel from right to left. Each page flutters along its own arc and taps the tray. The cover settles over the last page. |
 | 0:45–1:13 | Wind and waves under two forecasts, a star field, tumbling spines, three book prices, 49 two-stroke pencil marks and a final tap |
 | 1:13–1:54 | The form lands in spam. The screen reader speaks. The printer reverses direction at each pass. A pen, a review click, many merges, two throws, a board strike, the drop and three phone alerts follow. |
 | 1:54–2:26 | A patient turns a page, then a clock sweeps around. Two groups of recruits follow, with four backward dial stops and two results inside a case file. |

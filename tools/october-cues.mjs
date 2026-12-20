@@ -5,9 +5,17 @@ import {ignition} from '../src/october/light.ts'
 import {bindings,annotated,axis,release} from '../src/october/bindings.ts'
 import {ignite,linked} from '../src/october/resonance.ts'
 import {answer,timeFor} from '../src/october/ribbons.ts'
+import {coverTurn,recall,returnCue} from '../src/october/recall.ts'
+
+const returns=[0,1,2].map(i=>{
+  const {ink,seal,fall,arrive}=returnCue(i)
+  const path=Array.from({length:17},(_,j)=>recall(i,fall+(arrive-fall)*j/16).x)
+  return {ink,seal,fall,arrive,path}
+})
 
 const times=rows=>rows.sort((a,b)=>a[0]-b[0])
 process.stdout.write(JSON.stringify({
+  returns,coverTurn,
   manuscript:times(papers.filter(p=>p.hero).map(p=>[p.release,p.burst.x])),
   lift:times(papers.filter(p=>!p.hero).map(p=>[p.release,p.start.x])),
   count:times(papers.map(p=>[ignition(p),p.slot.x])),

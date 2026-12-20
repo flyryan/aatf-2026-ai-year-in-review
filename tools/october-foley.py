@@ -239,19 +239,45 @@ def strip(f):
     luster(f, 28.682, 1.16, -33.4, (.09, -.07), [79, 83, 86, 93], 23)
 
 
+def impression(f, at, name, hit, rate, db, side, hi):
+    # Choose one contact per take. The high point of the sound belongs
+    # to the frame of impact, after a few milliseconds of the approach.
+    onset = .048
+    x = take(name, rate, 100, hi, hit-onset, hit+.127)
+    f.add(at-onset/rate, x, db, side, .012, .079, .09)
+
+
 def withdrawal(f):
-    t = sec(1.19)
-    f.add(29.98, take("spring", .7, 155, 3390, end=.82), -27, .19)
-    f.add(29.93, f.air(t, 65, 507)*np.sin(tau*7.2*t), -25, .02, .15, .32)
-    for i, at in enumerate((31.2, 31.9, 32.6)):
-        side = .3*(1-i)
-        rate = 1.5-.17*i
-        f.add(at-.015, sample("sheet", -rate, .2, .94, (248, 6090)),
-              -25.6, (side, -.24), .037, .06)
-        f.ring(at, (83, 78, 74)[i], -28.4, side, .56)
-        seat(f, at+.427+.042*i, -27.4, -.24, 219-21*i, hard=.28)
-    paper(f, 33.28, -25.6, -.1, .81)
-    current(f, 33.37, 3.07, -30.7, (-.31, .24), 130, 1180, .72)
+    marks = cues()
+    # Each stamp appears further left. Once stamped, each sheet takes
+    # a different path to the same tray. Follow its projected position.
+    takes = [("card", .11, .058, 3160), ("file", .305, .155, 2150),
+             ("fibre", 1.183, .227, 1760)]
+    for i, cue in enumerate(marks.returns):
+        begin, end = cue["fall"], cue["arrive"]
+        t = sec(end-begin)
+        u = t/(end-begin)
+        x = np.interp(u, np.linspace(0, 1, len(cue["path"])), cue["path"])
+        pan = (x-515)*.00257
+        when = cue["ink"] + .68*(cue["seal"]-cue["ink"])
+        impression(f, when, "press", (.086, .378, .695)[i],
+                   (.84, .78, .72)[i], -33.6, pan[0], 1670)
+
+        name, pos, delay, hi = takes[i]
+        rustle = take(name, 1, 340, hi, pos, pos+.34)
+        tip = np.interp(t, np.arange(len(rustle))/sr+delay, rustle, left=0, right=0)
+        tip *= ease((t-delay)/.097)*ease((delay+.34-t)/.115)
+        body = f.air(t, 165, 919-97*i)
+        crease = np.exp(-((u-.549)/.16)**2)+.58*np.exp(-((u-.813)/.09)**2)
+        flutter = tip + crease*1.36*np.std(tip)*body/np.std(body)
+        f.add(begin, flutter, -34-.62*i, pan, .049, .075, .1)
+        impression(f, end, ("stack", "press", "file")[i], (.133, 1.02, .735)[i],
+                   (1.11, 1.07, 1.24)[i], -29.8-.35*i, pan[-1], 2260)
+    lift, rest = marks.coverTurn
+    pass_by(f, (lift+rest)*.5, rest-lift, -35.9, (-.42, -.18), 1230, 125)
+    impression(f, rest-.016, "press", .695, .64, -28.9, -.19, 1590)
+    seat(f, rest-.016, -30.2, -.19, 173, .054, .23)
+    current(f, rest-.11, 2.43, -31.6, (-.21, .24), 130, 1180, .72)
 
 
 def storm(f):

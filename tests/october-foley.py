@@ -90,6 +90,22 @@ assert db(30.354, 30.46) > -35
 assert db(30.52, 30.58, 4800, 12000) > -37
 assert np.corrcoef(voice, mono[a:a+len(voice)])[0, 1] > .99
 assert np.max(abs(mono[a+len(voice):round(sr*39.85)])) < .001
+# Quiet until the three red impressions appear. The sounds pan from
+# the right sheet to the left one, then all arrive at the same tray.
+delay = next(row["start"]-row["stage"] for row in fx.sheet["shots"] if row["id"] == "withdrawal")
+assert db(39.85, 40.12) < -62
+positions = []
+for cue in marks.returns:
+    stamp = delay+cue["ink"]+.68*(cue["seal"]-cue["ink"])
+    positions.append(balance(stamp-.044, stamp+.092))
+    assert -43 < db(stamp-.044, stamp+.092) < -32
+    landing = delay+cue["arrive"]
+    assert balance(landing-.035, landing+.081) > 3.5
+    assert -39 < db(landing-.035, landing+.081) < -29
+    assert -52 < db(delay+cue["fall"], landing, 1350, 7000) < -38
+assert positions[0] < -4 < positions[1] < 0 < positions[2]
+rest = delay+marks.coverTurn[1]
+assert db(rest-.036, rest+.069) > db(rest-.2, rest-.094)+6
 assert db(195.65, 197.7) > db(198.6, 202) + 10
 assert db(198.6, 202) < -37
 print(f"Checked 28 shots, {len(attacks)} attacks, 49 pencil marks, two lines and the interview.")

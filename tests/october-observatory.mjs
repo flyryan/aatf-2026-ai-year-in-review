@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import take from '../art/october/numberphile.json' with {type:'json'}
 import {at,start} from '../src/october/timing.ts'
 import {span,bound,axis,aperture,excerpt} from '../src/october/observatory.ts'
-import {recall} from '../src/october/recall.ts'
+import {recall,coverTurn,returnCue} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
 
 test('both glass curtains slide on the ellipse and the plotted points stay on the guide',()=>{
@@ -36,8 +36,12 @@ test('both edges close by one eighth and remain fixed in the Numberphile cutaway
   }
 })
 test('three different papers return to the left of the open 003 folder on their own cues',()=>{
+  let previous=0
   for(let i=0;i<3;i++){
-    const {arrive}=recall(i,30)
+    const {ink,seal,fall,arrive}=returnCue(i)
+    assert.ok(ink<seal&&seal<fall&&previous<fall&&fall<arrive)
+    assert.equal(recall(i,fall).p,0)
+    previous=arrive
     const release=31.2+.7*i
     assert.equal(recall(i,release).sign,1)
     assert.ok(recall(i,release).y<401)
@@ -47,6 +51,7 @@ test('three different papers return to the left of the open 003 folder on their 
     assert.ok(copy.y>644&&copy.y<663)
     assert.equal(copy.x,recall(i,35).x)
   }
+  assert.ok(previous<coverTurn[0]&&coverTurn[0]<coverTurn[1]&&coverTurn[1]<35)
 })
 
 test('the original take fits inside the observatory and ends before the papers return',()=>{

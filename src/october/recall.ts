@@ -11,14 +11,18 @@ function review(w:number,h:number,t:number){
   return room(w,h,578-125*u,406+119*u,675,546,zoom,.695,.529,.635)
 }
 export const ledger=(w:number,h:number,t:number)=>at(review(w,h,t),295,624)
+export const coverTurn=[33.28,34.14] as const
+export function returnCue(i:number){
+  const cue=31.2+.7*i
+  return {ink:29.87+.24*i,seal:30.34+.27*i,fall:cue-.117,arrive:cue+.427+.042*i}
+}
 
 // These copies are collected in a second tray. Their arc ends at the desk's
 // actual vanishing angle, across the lamp from the unmarked folder 003.
 export function recall(i:number,t:number){
-  const cue=31.2+.7*i
-  const arrive=cue+.427+.042*i
+  const {ink,seal,fall,arrive}=returnCue(i)
   const enter=ease(28.78+.24*i,30.18+.13*i,t)
-  const p=ease(cue-.117,arrive,t)
+  const p=ease(fall,arrive,t)
   const x=744-i*165,y=327+(i-1)**2*28
   const idle=(1-p)*enter
   const [X,Y]=bezier([x,y],[x-51,y+83],[385,435],[303-5*i,659-3*i],p)
@@ -27,7 +31,7 @@ export function recall(i:number,t:number){
     slant:-.27*p+.04*idle*Math.cos(i+t*3.2),
     height:1-.79*p,
     curl:8*idle*Math.cos(t*3+i)+19*Math.sin(p*Math.PI),
-    sign:ease(29.87+.24*i,30.34+.27*i,t),p,arrive}
+    sign:ease(ink,seal,t),p,arrive}
 }
 
 function page(c:C,i:number,t:number){
@@ -57,7 +61,7 @@ function page(c:C,i:number,t:number){
   c.restore()
 }
 function tray(c:C,t:number){
-  const lift=ease(33.28,34.14,t)
+  const lift=ease(...coverTurn,t)
   // The cover rests open on the left, then turns around its own spine.
   // Project all parts on the same sloping desktop.
   const spine=[258,616]
