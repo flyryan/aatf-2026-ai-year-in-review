@@ -11,17 +11,17 @@ export const cues:[number,string][]=[
   [cuts.post,'November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
-  [cuts.years,'Bernhard Riemann made a prediction about prime numbers in 1859. The dial lights up once for every year until 2026, 167 years in all.'],
-  [cuts.numberphile,'Terence Tao wondered if humans and AI might make more progress in 2050. Just 36 days passed between his Numberphile interview airing on October 15 and the announcement.'],
-  [cuts.duet,'At Anthropic, mathematician Levent Alpöge spent six weeks trading ideas with Claude. Two paper swallows weave between the telescopes.'],
+  [cuts.years,'In 1859, Bernhard Riemann linked the pattern of prime numbers to a single line. The dial lights up once for every year until 2026, 167 years in all.'],
+  [cuts.numberphile,'Terence Tao imagined people and AI getting closer to a proof in 2050. Alpöge announced a proof 36 days after Tao’s Numberphile interview aired on October 15.'],
+  [cuts.duet,'Anthropic mathematician Levent Alpöge and Claude spent six weeks building the proof together. Two paper swallows weave between the telescopes.'],
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
   [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?”'],
   [cuts.saha,'“This claimed proof, if correct, shatters my model of reality.” Abhishek Saha, Queen Mary University of London.'],
-  [cuts.loom,'Alpöge published over 17 million lines in Lean, a language computers can check. Each of the 175,187 lights represents one file.'],
+  [cuts.loom,'Claude used Lean to check its work. The published proof spanned over 17 million lines. Each of the 175,187 lights represents one file.'],
   [cuts.replay,'Mathematicians checked that the code asked Riemann’s question. Independent programs checked the proof.'],
   [cuts.certified,'November 21. “We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.” Lean FRO and Mathlib Initiative.'],
   [cuts.theorem,'The Riemann hypothesis. Proved. One of seven Millennium Prize Problems.'],
-  [cuts.primes,'Prime numbers are unevenly spaced. The proof limits how far their count can stray from a prediction.'],
+  [cuts.primes,'How many primes are there below a given number? The proof sharply narrowed the margin of error in our estimates.'],
   [cuts.corollaries,'Hundreds of other results depended on Riemann being right. They now hold without that assumption.'],
   [cuts.earthquake,'“It’s an earthquake throughout mathematics.” Ken Ono.'],
   [cuts.dawn,'A tide of light moves across the city and the sky opens up.']
@@ -71,6 +71,9 @@ function block(c:C,v:View,copy:Layout,at:number){
   })
 }
 export function captions(c:C,v:View,t:number){
+  // One continuous shade across both responses, including the camera
+  // move from Skunky’s eye through the surface of the crystal.
+  if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8))
   if(t<16){
     shadow(c,v,(.67+.33*ease(.22,1.08,t))*(1-ease(14.65,15.83,t)))
     const q=windowed(t,.41,1.12,8.39,8.82)
@@ -85,23 +88,21 @@ export function captions(c:C,v:View,t:number){
       sign:'University of Cambridge'
     },a)
   }else if(t>=35.4&&t<69){
-    const a=windowed(t,35.5,36.29,67.77,68.97)
-    shadow(c,v,a*.921)
     block(c,v,{
       by:'1859',
-      wide:['Bernhard Riemann','made a prediction','about the pattern','*of prime numbers.'],
-      narrow:['Bernhard Riemann made','a prediction about the','*pattern of prime numbers.']
+      wide:['Bernhard Riemann','linked the pattern','of prime numbers','*to a single line.'],
+      narrow:['Bernhard Riemann linked','the pattern of prime numbers','*to a single line.']
     },windowed(t,35.97,36.69,42.04,42.56))
     block(c,v,{
       high:true,by:'Numberphile  ·  October 15',
-      wide:['Terence Tao wondered','if humans and AI','might make more','*progress in 2050.'],
-      narrow:['Terence Tao wondered if','humans and AI might make','*more progress in 2050.'],
-      after:{lines:v.portrait?['The announcement came 36 days later.']:['The announcement came','36 days later.'],opacity:ease(46.46,47.17,t)}
+      wide:['Terence Tao imagined','people and AI getting','closer to a proof','*in 2050.'],
+      narrow:['Terence Tao imagined','people and AI getting','*closer to a proof in 2050.'],
+      after:{lines:v.portrait?['Alpöge announced a proof 36 days','after the interview aired.']:['Alpöge announced a proof','36 days after the','interview aired.'],opacity:ease(46.5,47.09,t)}
     },windowed(t,43.19,43.89,50.63,51.16))
     block(c,v,{
       by:'Anthropic',
-      wide:['Mathematician','Levent Alpöge spent','*six weeks','trading ideas','with Claude.'],
-      narrow:['Mathematician','Levent Alpöge spent','*six weeks trading ideas','with Claude.']
+      wide:['Mathematician','Levent Alpöge and','Claude spent','*six weeks','building the','proof together.'],
+      narrow:['Mathematician','Levent Alpöge and Claude','spent six weeks building','*the proof together.']
     },windowed(t,51.91,52.6,57.36,57.79))
     block(c,v,{
       wide:['“Claude flew,','and danced,','*and sparkled','near that','finish line.”'],
@@ -113,8 +114,7 @@ export function captions(c:C,v:View,t:number){
       narrow:['“Is this real?”'],
       sign:'Jack Thorne  ·  Cambridge'
     },windowed(t,64.39,64.94,67.96,68.51))
-  }else if(t>68.98&&t<97.89){
-    shadow(c,v,.878*windowed(t,69,69.67,96.82,97.8))
+  }else if(t>=69&&t<97.89){
     block(c,v,{
       wide:['“This claimed','proof, if correct,','*shatters my','*model of reality.”'],
       narrow:['“This claimed proof,','if correct, shatters my','*model of reality.”'],
@@ -122,13 +122,13 @@ export function captions(c:C,v:View,t:number){
     },windowed(t,69.13,69.74,74.19,74.73))
     block(c,v,{
       high:true,
-      wide:['Alpöge published','*over 17 million','*lines in Lean,','a language computers','can check.'],
-      narrow:['Alpöge published','*over 17 million lines','in Lean, a language','computers can check.'],
+      wide:['Claude used Lean','to check its work.','The published proof','spanned over','*17 million lines.'],
+      narrow:['Claude used Lean to check','its work. The published','proof spanned over','*17 million lines.'],
       after:{lines:v.portrait?['One light for each of the 175,187 files.']:['One light for each','of the 175,187 files.'],opacity:ease(78.07,78.76,t)}
     },windowed(t,75.16,75.74,83.17,83.62))
     block(c,v,{
       wide:['Mathematicians checked','that the code asked','Riemann’s question.','*Independent programs','*checked the proof.'],
-      narrow:['Mathematicians checked','that the code asked Riemann’s','question. Independent programs','*checked the proof.']
+      narrow:['Mathematicians checked','that the code asked','Riemann’s question.','*Independent programs','*checked the proof.']
     },windowed(t,84.06,84.49,89.05,89.48))
     block(c,v,{
       high:true,by:'November 21, 2026',
@@ -140,9 +140,9 @@ export function captions(c:C,v:View,t:number){
     shadow(c,v,windowed(t,105.26,105.99,126.38,127.47))
     block(c,v,{
       high:true,
-      wide:['*Prime numbers','are unevenly','spaced.'],
-      narrow:['*Prime numbers','are unevenly spaced.'],
-      after:{lines:v.portrait?['The proof limits how far their count','can stray from a prediction.']:['The proof limits how far','their count can stray','from a prediction.'],opacity:ease(107.31,108,t)}
+      wide:['*How many primes','are there below','a given number?'],
+      narrow:['*How many primes are','there below a given number?'],
+      after:{lines:v.portrait?['The proof sharply narrowed the','margin of error in our estimates.']:['The proof sharply narrowed','the margin of error','in our estimates.'],opacity:ease(107.74,108.37,t)}
     },windowed(t,105.5,106.11,112.02,112.52))
     block(c,v,{
       high:true,

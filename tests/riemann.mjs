@@ -14,7 +14,7 @@ import {aisle,waves} from '../src/riemann/lightfield.ts'
 import {facets,crystalCentre,shard,shatter} from '../src/riemann/crystal.ts'
 import {closeCamera} from '../src/riemann/closeup.ts'
 import {words,handle} from '../src/riemann/letter.ts'
-import {cuts,cues,length,stillTime} from '../src/riemann/story.ts'
+import {captions,cuts,cues,length,stillTime} from '../src/riemann/story.ts'
 
 test('the camera travels into one pane without reversing or missing the window',()=>{
   for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
@@ -545,4 +545,51 @@ test('a light leaves the first swallow, strikes the rotating model and meets the
     }
     assert.ok(near&&far)
   }
+})
+
+function copyAt(t,w,h){
+  const stack=[],words=[]
+  let shade=0
+  const c={
+    globalAlpha:1,
+    save(){stack.push(this.globalAlpha)},restore(){this.globalAlpha=stack.pop()},
+    createLinearGradient(){return {addColorStop(){}}},
+    fillRect(){shade+=this.globalAlpha*(1-shade)},
+    measureText(line){return {width:line.length*.53*parseFloat(this.font.split(' ')[1])}},
+    fillText(word){if(this.globalAlpha>.005)words.push(word)}
+  }
+  captions(c,view(w,h),t)
+  assert.equal(stack.length,0)
+  return {shade,words:words.join(' ')}
+}
+
+test('each headline has identical words on a phone and leaves a beat before the next',()=>{
+  let prior='',pause=0,headlines=0
+  for(let n=0;n<length*30;n++){
+    const t=n/30
+    const {shade,words}=copyAt(t,1920,1080)
+    const phone=copyAt(t,390,844)
+    assert.equal(words,phone.words,'mismatched copy at '+t)
+    assert.equal(shade,phone.shade)
+    if(t>=36.3&&t<96.82)assert.ok(shade>=.875,'shadow blink at '+t)
+    if(!words){pause++;continue}
+    if(prior&&!words.startsWith(prior)&&!prior.startsWith(words)){
+      assert.ok(pause>=12,'missing hold before '+words)
+      headlines++
+    }
+    prior=words;pause=0
+  }
+  assert.equal(headlines,13)
+})
+test('the central measurements retain their meaning and chronology in the film',()=>{
+  const copy=t=>copyAt(stillTime(t),1280,720).words
+  assert.match(copy(cuts.numberphile),/getting closer to a proof in 2050.*36 days after the interview aired/)
+  assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
+  assert.match(copy(cuts.loom),/17 million lines\. One light for each of the 175,187 files/)
+  const numbers=readFileSync('riemann.html','utf8').match(/([\d,]+) lines, including ([\d,]+) lines of code and ([\d,]+) blank lines/)
+  assert.ok(numbers)
+  const [total,code,blank]=numbers.slice(1).map(s=>Number(s.replaceAll(',','')))
+  assert.equal(total,17374215)
+  assert.equal(code+blank,total)
+  assert.ok(code<17_000_000)
 })
