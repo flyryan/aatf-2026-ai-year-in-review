@@ -32,3 +32,7 @@ To undo a published change, revert the release pull request into a new branch fr
 The `aatf-2026-ai-review` Worker fronts a private R2 bucket. Only the designated GitHub-hosted job from this repository’s `main` branch can publish the site. It presents a short-lived GitHub identity. The Worker validates the signature, audience, owner, repository, ref, event and workflow. Every file has a SHA-256 address and R2 verifies the bytes during upload.
 
 Site releases have no account token and cannot modify the Worker. Changes to the Worker itself or its bindings need a separate infrastructure rollout by a Cloudflare maintainer. Build the current approved cut first, run `npx wrangler deploy --dry-run -c wrangler.opening.jsonc`, then stage a version with `npx wrangler versions upload -c wrangler.opening.jsonc`. Check the static assets and the private `RELEASES` binding before routing traffic to that version in Cloudflare. Keep the previous Worker version available for rollback. Normal film releases only need the GitHub merge.
+
+### October interview
+
+Before the first release containing October, verify the Worker supports `video/mp4` and byte ranges for the Numberphile clip. The site workflow cannot update the Worker. If the previous version is still serving, use the separate infrastructure rollout above first. Verify a request for bytes 0–1023 of the clip’s hashed URL returns 206 with the correct content type and range. Play the full interview and seek back into it on the published player.

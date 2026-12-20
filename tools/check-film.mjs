@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {chromium} from '@playwright/test'
+import interview from '../art/october/numberphile.json' with {type:'json'}
+import october from '../art/october/cues.json' with {type:'json'}
 import {lead} from './previously-film.mjs'
 
 const url=process.argv[2]||pathToFileURL('AATF-2026-Film.html').href
@@ -19,6 +21,12 @@ try{
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
   await page.addInitScript(()=>{
+    const create=document.createElement
+    document.createElement=function(...args){
+      const node=create.apply(this,args)
+      if(node instanceof HTMLVideoElement)window.interview=node
+      return node
+    }
     const Audio=window.Audio
     window.Audio=class extends Audio{constructor(...args){super(...args);window.track=this}}
   })
@@ -77,6 +85,23 @@ try{
     assert.equal(await page.locator('#month').inputValue(),String(t),name)
     assert.ok(await page.locator('[data-sources="'+t+'"]').isVisible())
     await page.locator('#close').click()
+  }
+  // Exercise a direct jump into the interview, natural playback, a paused
+  // backwards seek and leaving the shot, including the rewind's offset.
+  if(starts.some(([,name])=>name==='October')){
+    const start=lead+october.start+october.shots.find(s=>s.id==='tao').start+interview.lead
+    const text=await seek(start+2)
+    assert.match(text,/Terence Tao.*Numberphile/)
+    await page.waitForFunction(()=>window.interview?.readyState>=2&&!interview.seeking&&Math.abs(interview.currentTime-2)<.05)
+    const info=await page.evaluate(()=>[interview.paused,interview.playsInline,interview.muted,interview.duration])
+    assert.deepEqual(info,[true,true,true,interview.frames/interview.fps])
+    await page.keyboard.press('k')
+    await page.waitForFunction(t=>track.currentTime>t+2.7&&!track.paused&&!interview.paused&&
+      !interview.seeking&&Math.abs(track.currentTime-t-interview.currentTime)<.1,start)
+    await page.keyboard.press('k')
+    await page.waitForFunction(()=>track.paused&&interview.paused)
+    await seek(start+.32)
+    await page.waitForFunction(()=>interview.paused&&!interview.seeking&&Math.abs(interview.currentTime-.32)<.05)
   }
   await seek(duration)
   await page.locator('#challenge').click()
