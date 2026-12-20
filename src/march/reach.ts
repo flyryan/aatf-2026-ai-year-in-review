@@ -4,19 +4,22 @@ import {type Point,ease,mix,pulse} from '../overture/paint.ts'
 // the reaching paw. A tap moves the phone and fingertip together.
 // The grip is drawn in a 420 × 560 cel. The exposed middle finger is
 // about 49 units thick here. Match it to the 21-unit tapping finger.
-export const glass={x:210,y:369,k:.43}
+export const glass={x:253,y:366,k:.43}
 export const bones={upper:99,fore:92}
 export function reachAt(t:number){
   const sent=ease(2.44,2.67,t),down=ease(2.81,4.18,t)
   const touch=pulse(t,2.45,.095),lift=1-ease(.04,1.22,t)
   const reach=ease(1.54,2.423,t)-ease(2.55,3.192,t)
-  const button:Point=[636+5*reach-1.55*touch+49*down,358+8*lift+2*touch+35*down]
+  // Anchor the case in the supporting paw. Only the reaching arm changes
+  // when Send moves to the lower-right corner of the composer.
+  const center:Point=[636+5*reach-1.55*touch+49*down,358+8*lift+2*touch+35*down]
   const angle=-.072+.101*lift-.044*reach+.022*sent+.105*down
   const cos=glass.k*Math.cos(angle),sin=glass.k*Math.sin(angle)
   const grip=(x:number,y:number):Point=>[
-    button[0]+cos*(x-glass.x)-sin*(y-glass.y),
-    button[1]+sin*(x-glass.x)+cos*(y-glass.y)
+    center[0]+cos*(x-210)-sin*(y-369),
+    center[1]+sin*(x-210)+cos*(y-369)
   ]
+  const button=grip(glass.x,glass.y)
   const glance=ease(2.57,2.93,t),tap=pulse(t,2.45,.18)
   const x=843-8.5*glance-10*reach-3*tap
   const y=342+3*reach+4*tap-9*glance+2*Math.sin(t*2.2)

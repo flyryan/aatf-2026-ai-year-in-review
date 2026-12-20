@@ -1,5 +1,6 @@
-import {type C,type Paints,paint,tint,spot,oval,type} from '../overture/paint.ts'
+import {type C,type Paints,paint,tint,spot,oval} from '../overture/paint.ts'
 import {type Reach,glass} from './reach.ts'
+import {conversation} from './conversation.ts'
 
 const ink='#19151b'
 // Only use the bandanna and cream bib from the stock character cel.
@@ -88,15 +89,6 @@ export function handset(c:C,cell:HTMLImageElement,{button,angle,touch,sent}:Reac
   c.translate(...button);c.rotate(angle);c.scale(glass.k,glass.k);c.translate(-glass.x,-glass.y)
   c.clip(caseAndThumb)
   c.drawImage(cell,0,0,420,560)
-  const dark='#192f40',red='#bd3023'
-  type(c,'Dispatch',210,153,29,red,'700 Gotham','center',146)
-  for(const [i,str] of ['Open my','windmill','photo.'].entries()){
-    type(c,str,210,214-6*sent+i*39,32.5,dark,'700 Gotham','center',147)
-  }
-  const s=1-.13*touch
-  c.translate(glass.x,glass.y);c.scale(s,s)
-  oval(c,0,0,36,36,sent>.49?'#1a6b60':red)
-  if(sent<.49)paint(c,'M0 17V-15M-14 -1L0 -16L14 -1',null,6,'#fffae6')
-  else paint(c,'M-16 0L-4 12L16 -12',null,6,'#fffae6')
+  conversation(c,touch,sent)
   c.restore()
 }
