@@ -43,6 +43,18 @@ def power(start, end):
     return np.mean(music[start*sr:end*sr]**2)
 
 
+# Keep both downbeats with the picture. The anticipatory dip is shorter
+# than a quarter, leaving room for a lighter phrase under the quotation.
+for bar, mark in ((11, 17.8), (105, 168.2), (122, 195.4)):
+    assert np.isclose(clock(4*bar), mark)
+    if bar == 122:
+        continue
+    before = music[round((mark-.23)*sr):round((mark-.04)*sr)]
+    after = music[round(mark*sr):round((mark+.24)*sr)]
+    assert np.mean(after**2) > 5*np.mean(before**2)
+assert power(19, 21) > 1.38*power(12, 14)
+assert power(203, 205) > 3*power(198, 201)
+
 assert power(154, 164) > 2*power(30, 40)
 assert power(205, 212) > 2*power(195, 202)
 print("October's score covers all 28 shots, from the pickup to the last D.")

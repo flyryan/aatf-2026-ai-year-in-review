@@ -272,6 +272,147 @@ def percussion():
                 pl.kettles(clock(q+2+k*.5), low if k%2 else fifth, g-12.93+1.71*k, True)
 
 
+class Players:
+    """A small second orchestra, reading the same part and the same clock."""
+
+    def __init__(self, start):
+        self.start = start
+
+    def at(self, q):
+        return clock(q) - self.start - 2
+
+    def phrase(self, instrument, level, line, **colour):
+        for q, pitch, span, trim in line:
+            orch.voice(instrument, q, pitch, level+trim, span, beat=.4, clock=self.at, **colour)
+
+    def brass(self, instrument, level, line):
+        for q, pitch, span, trim in line:
+            pl.play_note(instrument, self.at(q), pitch, level+trim, .4*span, room=.78)
+
+    def accent(self, q, note, volume, take):
+        pl.kettles(self.at(q), note, volume)
+        pl.play(orch.recordings/"Percussion"/f"cymbal-crash1_mf_rr{take}.wav",
+                self.at(q), volume-7.5, -.24, 1.34, 1.97, -1.08, .008, .86)
+
+
+def skylight(p):
+    # A low answer as the three leaves take flight. Leave a small, audible
+    # space for the seven to catch the light on the first beat of bar 12.
+    p.phrase("cellos", -25.7, [
+        (34, 54, 1, -4), (35, 57, 1, -2), (36, 43, 2, 0), (38, 47, 1, -1),
+        (39, 50, 1, 0), (40, 54, 2.74, 1),
+    ], tail=.19, shape=2.25, room=.75)
+    p.phrase("horn", -28, [(36, 50, 4, 0), (40, 54, 2.68, 1.6)],
+             tail=.19, attack=.21, room=.73, shape=3.85)
+    p.phrase("violins-soft", -28.3, [(36, 71, 6.65, 0)], attack=.45, tail=.27, shape=4.8)
+    p.phrase("harp", -31.8, [
+        (41+i/4, pitch, .74, .26*i) for i, pitch in enumerate([54, 59, 62, 66, 69, 71, 74, 78])
+    ], tail=.18, room=.82)
+    p.accent(44, 40, -21.9, 1)
+
+    # The count answers in brass. The longer notes bridge the assembly,
+    # departure and narrowing of the light into a single breath.
+    p.phrase("contrabass", -24, [(44, 40, 3.84, 0), (48, 33, 3.92, -1),
+                                (52, 31, 3.96, -2)], tail=.28, room=.53)
+    p.phrase("cellos", -24.6, [(44, 52, 4, 0), (48, 57, 2, 0), (50, 52, 2, -1),
+                               (52, 55, 4, -1.5)], tail=.29, room=.7, shape=1.8)
+    p.phrase("horn", -24.2, [(44, 59, 4, 0), (48, 57, 4, 0), (52, 55, 4, -1.85),
+                             (56, 54, 3.93, -4)], tail=.4, room=.85, shape=2.54)
+    p.brass("horn", -27.3, [(44, 64, 2, 0), (46, 67, 1.96, 1.6),
+                            (48, 69, 3.94, .8), (52, 71, 4.01, 0), (56, 69, 1.96, -3)])
+    p.brass("trumpet", -31.1, [(44, 64, 1.93, -1), (46, 71, 1.88, 1.2),
+                               (48, 69, 3.92, 0), (52, 67, 1.98, -.9)])
+    p.phrase("violins", -25.8, [(44, 79, 2, 0), (46, 83, 2, 1), (48, 81, 2, 0),
+                                (50, 76, 2, 0), (52, 79, 2, 1), (54, 83, 3.82, -1)],
+             pan=-.18, room=.79, shape=2.18)
+    p.phrase("flute", -31.4, [(44.09, 88, 1.9, 0), (46, 86, 2, .6), (48, 88, 4, 0),
+                              (52, 86, 4, -1.8)], room=.83, shape=1.36)
+    p.phrase("violas", -27.4, [(44, 64, 2, 0), (46, 62, 2, 0), (48, 64, 2, .7),
+                               (50, 66, 2, 1.3), (52, 67, 2, 1.6), (54, 71, 2, 0),
+                               (56, 69, 4, -1)], pan=-.29, room=.68, shape=1.93)
+    # Two glass edges close. The desks share D while the brass recedes.
+    p.phrase("violins-soft", -30, [(56, 74, 8, 0), (64, 74, 6.4, -3)], room=.8,
+             shape=-1.2, tail=.76, attack=.66)
+    p.phrase("violas-soft", -29.5, [(56, 66, 4, 0), (60, 64, 4, 1), (64, 62, 4, 0),
+                                    (68, 59, 3, -2)], room=.77, tail=.42, attack=.19)
+
+
+def aftershock(p):
+    # The camera holds one title. Successively higher desks enter on the
+    # threads. Three groups of triplets contract into the opening chord.
+    p.phrase("cellos", -26.1, [(409, 47, 3, -2), (412, 50, 4, 0), (416, 54, 2.7, 1.4)],
+             attack=.27, room=.79, tail=.21, shape=4)
+    p.phrase("violas", -27, [(412, 59, 4, 0), (416, 62, 2.8, .7)],
+             attack=.28, tail=.21, room=.84, shape=4.2)
+    p.phrase("violins-soft", -28.6, [(412, 74, 6.9, 0)], room=.81, attack=.44, tail=.23, shape=5.5)
+    p.phrase("harp", -34, [
+        (413+i/3, pitch, .83, .36*i) for i, pitch in
+        enumerate((55, 59, 62, 67, 71, 74, 79, 78, 74, 69, 66, 62, 64, 66, 69, 74, 78, 81))
+    ], tail=.16, room=.77)
+    p.accent(420, 35, -20.9, 2)
+    p.phrase("contrabass", -23.2, [(420, 35, 3.93, 0), (424, 31, 3.9, -1),
+                                  (428, 33, 4.01, -2)], tail=.37, room=.53)
+    p.phrase("cellos", -23.8, [(420, 47, 4, 0), (424, 50, 2, -.8), (426, 55, 2, 0),
+                               (428, 57, 4, -1.9)], tail=.36, room=.68)
+    p.phrase("horn", -24.1, [(420, 54, 4, 0), (424, 55, 4, .26),
+                             (428, 57, 4, -1.1)], tail=.48, room=.88, shape=2)
+    p.brass("horn", -27, [(420, 62, 4, 0), (424, 67, 4, .7), (428, 64, 4, -1.7)])
+    p.brass("trumpet", -30, [(420, 74, 1.98, 0), (422, 71, 1.97, -1),
+                             (424, 67, 1.98, -1.7), (426, 71, 1.98, -2)])
+    p.phrase("violins", -25.2, [(420, 78, 2, 0), (422, 74, 2, 0), (424, 79, 2, .4),
+                                (426, 83, 2, -.7), (428, 81, 3.07, -1)],
+             room=.81, shape=2.5, tail=.38)
+    p.phrase("flute", -31, [(420, 86, 3.9, 0), (424, 83, 4, 0), (428, 81, 3.9, -2.6)],
+             room=.87, shape=2.4, tail=.61)
+    # Each rise passes to the next row of strings. One sheet remains.
+    p.phrase("short-violins", -33.4, [
+        (420+i*.5, pitch, .27, 1.34*(i % 3 == 0)) for i, pitch in
+        enumerate((62, 66, 71, 74, 78, 74, 71, 66, 62, 67, 71, 74, 79, 74, 71, 67))
+    ], room=.84)
+    p.phrase("harp", -31.5, [
+        (429.36+i*.134, pitch, .55, 0) for i, pitch in enumerate((81, 76, 74, 69, 64, 62, 57, 52))
+    ], tail=.42, room=.87)
+
+
+def footnote(p):
+    # B persists beneath the quotation. In the quietest passage, a single
+    # bow change lasts two measures. No bright rhythmic attack under the text.
+    for name, pitch, level in [("contrabass-soft", 35, -29.6), ("cellos-soft", 47, -28),
+                               ("violas-soft", 59, -30.8), ("violins-soft", 71, -35)]:
+        p.phrase(name, level, [(488, pitch, 8.03, 0), (496, pitch, 8.04, -1.5)],
+                 attack=.51, tail=.83, shape=2.6, room=.87)
+    p.phrase("cellos-soft", -30, [(488, 54, 4, .5), (492, 52, 4, 0),
+                                  (496, 54, 4, -.5), (500, 52, 4, 0)],
+             attack=.35, tail=.61, room=.81)
+
+
+def gallery(music):
+    # Record three independent performances. Blending here keeps the
+    # original ensemble's articulation and timing elsewhere in the score.
+    sessions = [
+        (12, 30, skylight, [(12, 0), (14.6, -.53), (16.2, -.6), (17.23, -1.2),
+                            (17.47, -7.6), (17.7, -15.7), (17.758, -14.4), (17.84, -.88),
+                            (20.22, -1.1),
+                            (21.4, -.76), (23, -.44), (26.49, 0), (30, 0)]),
+        (162, 176, aftershock, [(162, 0), (163.4, 0), (164.7, -1.2), (166.92, -.62),
+                               (167.74, -2.6), (167.96, -10.4), (168.11, -19.8),
+                               (168.17, -18.1), (168.25, -.56),
+                               (170.21, -1.1), (171.87, -.41), (173, 0), (176, 0)]),
+        (193, 206, footnote, [(193, 0), (194.68, 0), (195.4, -5.5), (196.9, -14),
+                              (197.75, -23), (201.36, -23), (202.13, -9.6), (203.4, 0), (206, 0)])
+    ]
+    for i, (start, stop, phrase, bed) in enumerate(sessions):
+        # The original desks use their own jitter for every attack.
+        orch.rng.bit_generator.state = np.random.default_rng(1031+i).bit_generator.state
+        pl.rng.bit_generator.state = np.random.default_rng(1041+i).bit_generator.state
+        at, end = -2, stop-start-2
+        layer = s.a.perform(at, end, [(1051+i, lambda: phrase(Players(start)))], [at, end], [1, 1])
+        chunk = music[(start+2)*sr:(stop+2)*sr]
+        shape = np.interp(np.arange(len(layer))/sr+start, *zip(*bed))
+        chunk *= s.amp(shape)[:, None]
+        chunk += layer
+
+
 raw = ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"]
 
 
@@ -288,7 +429,9 @@ def perform():
     music[:, 0], music[:, 1] = mid+side, mid-side
     loudness, lra, peak = o.meter(raw, music.astype("<f4").tobytes())
     print("October music", loudness, "LUFS", lra, "LU", peak, "dBTP")
-    return music*s.amp(-18.68-loudness)
+    music *= s.amp(-18.68-loudness)
+    gallery(music)
+    return music
 
 
 def record():

@@ -163,7 +163,7 @@ def flecks(f, marks, db, side, keys, tail=.142, material=None):
     f.add(start, cloud, db, pan, .031, tail*.51, .29)
 
 
-def swell(f, at, note, db):
+def swell(f, at, note, db, reflection=-6.3):
     """A deep arrival with a warm edge on phone speakers and a long tail."""
     t = sec(2.37)
     phase = tau*hz(note)*(t+.011*(1-np.exp(-t/.033)))
@@ -175,7 +175,7 @@ def swell(f, at, note, db):
         # travels the full width of the hall before reaching the listener.
         side = (.08*sign, .83*sign)
         air = f.air(t, 130, 5480)*np.exp(-7*t)+1.7*f.air(t, 64, 471)*np.exp(-1.98*t)
-        f.add(at+.009, air, db-6.3, side, .021, .39, .24)
+        f.add(at+.009, air, db+reflection, side, .021, .39, .24)
 
 
 def library_shot(f):
@@ -235,7 +235,8 @@ def strip(f):
     f.ring(26.49, 83, -31.1, 0, 1.27)
     f.gleam(26.217, 1.55, -32.2, (-.03, .03), 78)
     bloom(f, 26.49, 2.38, -30, (.14, -.06), [59, 62, 66, 71], .27)
-    luster(f, 28.48, 1.32, -31.1, (.09, -.07), [74, 79, 83, 86, 93], 23)
+    luster(f, 25.338, 3.35, -35.5, (-.08, .09), [66, 71, 74, 79, 83], 19)
+    luster(f, 28.682, 1.16, -33.4, (.09, -.07), [79, 83, 86, 93], 23)
 
 
 def withdrawal(f):
@@ -492,6 +493,19 @@ def pandoc(f):
     bloom(f, 160.02, 3.51, -26.5, (.22, -.29), [50, 55, 59, 62, 67], .65)
 
 
+def bindings(f, at):
+    # A close recording of a stack of paper supplies both the initial
+    # crack and the long, much lower rumble of the shelves behind it.
+    x = take("stack", .43, 51, 3880, .819, 1.127)
+    f.add(at, x, -23.6, .08, .003, .17, .11)
+    t = sec(2.86)
+    for sign in (-1, 1):
+        wall = f.air(t, 31, 148)+.39*f.air(t, 152, 511)+.17*f.air(t, 534, 1540)
+        impulse = wall*ease(t/.11)*np.exp(-1.88*t)
+        echo = signal.fftconvolve(x, impulse)
+        f.add(at+.027, echo, -25.3, (.14*sign, .79*sign), .07, .47, .05)
+
+
 def eth(f):
     marks = cues()
     # Leather rubbing on wood. One volume clears its neighbours, then
@@ -510,12 +524,13 @@ def eth(f):
     # One downbeat throws the covers apart. The response spreads through
     # the bindings at the speed of the pressure front in the painting.
     at = marks.release
-    swell(f, at, 35, -18.5)
+    swell(f, at, 35, -18.6, -11.4)
+    bindings(f, at)
     for sign in (-1, 1):
         side = (.02*sign, .83*sign)
         volumes = [p for p in marks.wave if (p[1] < 0) == (sign < 0)]
         flecks(f, volumes, -30.3, side, [62, 66, 71, 74, 78, 79, 83, 86], .327)
-        current(f, at+.091, 2.63, -27.7, side, 62, 717, .19)
+        current(f, at+.091, 2.63, -29.9, side, 62, 717, .19)
         current(f, at+.107, 1.71, -31.9, side, 230, 7510, .22)
         # Airborne paper catches the light well after the first impact.
         luster(f, at+.457, 2.91, -33.7, (.83*sign, .19*sign), [83, 86, 90, 93], 11)
@@ -523,10 +538,10 @@ def eth(f):
 
     # Just one page peels away. The incoming wind takes over as its back
     # comes into view. Keep the fox's first footfall outside the turn.
-    f.add(171.31, take("file", .69, 311, 5940, .228, .571), -30, (.26, .07), .051, .09)
-    pass_by(f, 172.204, 1.38, -25.8, (.29, -.25), 3360, 127)
+    f.add(171.31, take("file", .69, 311, 4630, .228, .571), -33.6, (.26, .07), .051, .09)
+    pass_by(f, 172.204, 1.38, -27.4, (.29, -.25), 3360, 127)
     f.add(171.89, sample("sheet", .68, .09, .68, (307, 5860)),
-          -29.8, (.16, -.25), .097, .28)
+          -31.2, (.16, -.25), .097, .28)
 
 
 def crunch(f, at, side, weight):
@@ -610,7 +625,7 @@ def bookmarks(f):
     # softer and lower, then reaches the other forty-nine points of silk.
     fibre = take("fibre", 1, 97, 2800, end=2.34)
     f.add(first[0], fibre[sr:sr+round(sr*.4)], -30.5, (.14, -.23), .073, .174)
-    swell(f, marks.answer, 35, -25.6)
+    swell(f, marks.answer, 35, -26.6, -16.4)
     for sign in (-1, 1):
         ribbons = [p for p in rest if (p[1] < 0) == (sign < 0)]
         side = (.1*sign, .61*sign)

@@ -2,7 +2,9 @@
 
 [October’s lead sheet](music.abc) starts on the D that closes September. The harp and cellos play D, E, F♯, A, D in the pickup. The violins take the first four notes up an octave during the launch. When the satellite answers at 3:25, the cellos stretch those five notes over the last five bars.
 
-The first three bars keep September’s 144 beats per minute. The last 130 run at 150. The first strong arrival falls on the cut from the library to the stars at 0:21. At 0:30 the piano and soft strings make room for Terence Tao’s interview. The upper melody drops out for the false tip. The printer brings it back one desk at a time. A synthesized glass tone plays between the bows, moving up an octave when the lights come on at 2:34. The brass falls away for the quotation before the return to orbit.
+The first three bars keep September’s 144 beats per minute. The last 130 run at 150. Three pages lift, then the cellos and horns climb as the rest of the papers leave their shelves. Just before 0:17.8 the players pull back for a fraction of a beat. Brass, timpani and high strings return together when the light reaches the 7 in 722. The phrase continues through the glass at 0:21. At 0:30 the piano and soft strings make room for Terence Tao’s interview. The upper melody drops out for the false tip. The printer brings it back one desk at a time. A synthesized glass tone plays between the bows, moving up an octave when the lights come on at 2:34.
+
+Harp triplets follow the threads leaving the red binding. The full orchestra returns on the first beat of bar 106 at 2:48.2, when the book opens. Three days of the story pass before a related chord sounds at 3:15.4. The strings hold B beneath the quotation while the pulse recedes.
 
 The [orchestration](../../tools/october-orchestra.py) uses [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) recordings from the [July instrument library](../july/music.md#rebuild-the-recording). The low percussion comes from sampled orchestral bass drums and timpani. Cymbal swells mark the larger arrivals.
 
