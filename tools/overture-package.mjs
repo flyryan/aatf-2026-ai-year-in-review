@@ -12,11 +12,13 @@ const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
 const film=process.argv.includes('--film')
 const trial=process.argv.includes('--window-study')
 const navier=process.argv.includes('--navier')
-if((trial&&navier)||((trial||navier)&&latest!=='overture'))throw Error('Choose one cut')
-const chapter=navier?'navier':latest==='overture'?'opening':latest
+const riemann=process.argv.includes('--riemann')
+const standalone=[trial,navier,riemann].filter(Boolean).length
+if(standalone>1||(standalone&&latest!=='overture'))throw Error('Choose one cut')
+const chapter=riemann?'riemann':navier?'navier':latest==='overture'?'opening':latest
 const entry=chapter+'.html'
-if(film&&(trial||navier||cuts.indexOf(latest)<8))throw Error('Choose a full release')
-const outDir=film?join(featureDir,'release'):trial?'working/september/window-study':navier?'working/september/navier-release':'working/'+latest+'/release'
+if(film&&(standalone||cuts.indexOf(latest)<8))throw Error('Choose a full release')
+const outDir=film?join(featureDir,'release'):trial?'working/september/window-study':navier?'working/september/navier-release':riemann?'working/riemann/release':'working/'+latest+'/release'
 const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>
   filmCover(releasePage(html),cuts.slice(1,cuts.indexOf(latest)+1))}}]:[]
 await build({plugins,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
@@ -31,8 +33,8 @@ const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).m
 // Only the latest master includes the entire score through this chapter.
 const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
 const full=cuts.indexOf(latest)>=cuts.indexOf('september')
-const audio=(navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
-const names=navier?
+const audio=(riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
+const names=riemann?[...media('riemann'),'october/vault.webp']:navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
 if(full&&!navier)for(const image of standaloneLondon){

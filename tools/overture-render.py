@@ -3,6 +3,7 @@ Run from the project root after npm run opening and tools/overture-score.py.
 For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
+Use --riemann for the standalone November feature, with --portrait for phones.
 Use --october for 1086 seconds or --october --chapter for the last 213.
 Use --september for 873 seconds, --chapter for the last 200, or --handoff for the London flight.
 Use --august for the first 673 seconds or --august --chapter for the last 93.
@@ -40,6 +41,7 @@ args.add_argument("--thames",action="store_true",help="Follow the London flight 
 args.add_argument("--boundaries",action="store_true",help="Audition 12 seconds around each chapter mark")
 args.add_argument("--portrait",action="store_true")
 args.add_argument("--window-study",action="store_true",help="Record only the separate window-light preview")
+args.add_argument("--riemann",action="store_true",help="Record November’s Riemann feature")
 args.add_argument("--navier",action="store_true",help="Record September's Navier–Stokes feature")
 args.add_argument("--portal",action="store_true",help="Review the library to observatory move in --navier at 60 fps")
 args.add_argument("--january",action="store_true")
@@ -217,7 +219,19 @@ elif opts.october or opts.september or opts.august or opts.july or opts.june or 
 elif january and not opts.chapter:
     extra=["-force_key_frames","52,63,72,82"]
 directory=Path("working")/(edition.lower() if edition!="Opening" else "overture")
-if opts.window_study or opts.navier:
+if opts.riemann:
+    if any(value for key,value in vars(opts).items() if key not in ("riemann","portrait","threads")):
+        args.error("Use --riemann on its own or with --portrait.")
+    base="AATF-2026-Riemann"
+    edition="Riemann"
+    directory=Path("working/riemann")
+    stem=base+("-Portrait" if opts.portrait else "")
+    edit=json.loads(Path("art/riemann/edit.json").read_text())
+    duration=edit["duration"]
+    credit=Path("art/riemann/credit.txt").read_text().strip()
+    extra=["-t",str(duration),"-force_key_frames",",".join(str(n) for n in edit["cuts"].values() if n>0),
+           "-metadata","comment="+credit]
+elif opts.window_study or opts.navier:
     if edition != "Opening" or (opts.window_study and opts.navier):
         args.error("Choose one standalone study.")
     if opts.window_study:
@@ -239,13 +253,19 @@ if opts.window_study or opts.navier:
 temporary=directory/(stem+".mp4")
 start=monotonic()
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(channel="chrome",args=["--mute-audio"])
+    browser=pw.chromium.launch(channel="chrome",args=["--mute-audio"]+(["--enable-unsafe-swiftshader"] if opts.riemann else []))
     page=browser.new_page(viewport=dict(width=w,height=h),offline=True)
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
+    if opts.riemann:
+        page.on("console",lambda m:errors.append(m.text[:160]) if m.type=="error" else None)
     page.goto(Path(base+".html").resolve().as_uri()+"?capture")
     page.wait_for_function('typeof window.capture==="function"',timeout=30000)
     page.evaluate("document.fonts.ready")
+    if opts.riemann:
+        # A blocked graphics context is useful for the interactive fallback
+        # test, but should never silently change a master render.
+        assert page.evaluate('!!document.createElement("canvas").getContext("webgl2")')
     if opts.august and opts.chapter:
         # This reel is also spliced to July. Pick up its continuous train shot.
         page.evaluate("([w,h]) => window.capture(580 - 1/30, w, h)",[w,h])
@@ -258,7 +278,7 @@ with sync_playwright() as pw:
         "-ss",str(offset),"-i",str(directory/("review.wav" if opts.october or opts.september else "score.wav")),*extra,"-vf","scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
         "-colorspace","bt709","-color_trc","bt709","-color_primaries","bt709",
         "-vcodec","libx264",*workers,"-preset","fast","-crf","16","-g","60","-pix_fmt","yuv420p",
-        "-acodec","aac","-b:a","192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]
+        "-acodec","aac","-b:a","224k" if opts.riemann else "192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]
     with Popen(cmd,stdin=PIPE) as proc:
         for i in range(fps*duration):
             time=offset+i/fps
