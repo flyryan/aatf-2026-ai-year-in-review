@@ -197,6 +197,16 @@ test('every prime in the pass has a plate, the beam strikes each on time and rea
   const cue=b.getAttribute('cue')
   assert.ok(pos.array.every(Number.isFinite)&&cue.array.every(Number.isFinite))
   assert.equal(pos.count,cue.count)
+  assert.equal(pos.count,b.getAttribute('uv').count)
+  assert.equal(pos.count,b.getAttribute('pigment').count)
+  const indices=b.index.array
+  assert.ok(indices instanceof Uint32Array)
+  assert.equal(indices.length,6*pos.count/4)
+  for(let j=0;j<indices.length;j+=6){
+    const a=4*j/6
+    assert.ok(indices[j]===a&&indices[j+1]===a+1&&indices[j+2]===a+2)
+    assert.ok(indices[j+3]===a&&indices[j+4]===a+2&&indices[j+5]===a+3)
+  }
   const on=[]
   for(let i=0;i<cue.count;i+=4){
     if(cue.getX(i)===5&&cue.getY(i)<length)on.push(+(cue.getY(i).toFixed(3)))

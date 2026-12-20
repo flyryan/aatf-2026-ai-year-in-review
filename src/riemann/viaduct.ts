@@ -10,32 +10,58 @@ import {type Place,type Avenue,turret,road,avenues,branch,pitch,tiles,primelight
 // one draw call, including the mirrored image on the water.
 const stone=0,metal=1,light=2,glass=3,window=4,number=5,city=6,key=7,shade=8,orbit=9,grove=10,rock=11
 const ochre=0xbb7030,bronze=0x794028,honey=0xf9c45f,white=0xfff0d2,bone=0xe8d1a9,amber=0xe19836,coal=0x423139
+// Stream into the actual GPU buffers. The city has about 91,000 quads.
+// Growing boxed arrays for all four attributes and then copying them to
+// Three took more temporary memory than the paintings put together.
 class Batch{
-  p:number[]=[]
-  paint:number[]=[]
-  uv:number[]=[]
-  index:number[]=[]
+  private capacity=96*1024
+  private pos=new Float32Array(this.capacity*12)
+  private rgb=new Float32Array(this.capacity*12)
+  private uv=new Float32Array(this.capacity*8)
+  private data=new Float32Array(this.capacity*8)
+  private index=new Uint32Array(this.capacity*6)
+  vertices=0
   when=0
+  private grow(){
+    const double=(a:Float32Array)=>{
+      const b=new Float32Array(a.length*2);b.set(a)
+      return b
+    }
+    this.capacity*=2
+    this.pos=double(this.pos);this.rgb=double(this.rgb)
+    this.uv=double(this.uv);this.data=double(this.data)
+    const ix=new Uint32Array(this.capacity*6)
+    ix.set(this.index);this.index=ix
+  }
+  climbFrom(first:number,at:number,sill:number,tip:number){
+    for(let i=first;i<this.vertices;i++)
+      this.data[2*i+1]=at+lanternDelay(this.pos[3*i+1],sill,tip)
+  }
   quad(a:Vec,b:Vec,c:Vec,d:Vec,skin:number,color:number,u0=0,v0=0,u1=1,v1=1,time0=this.when,time1=time0){
-    const n=this.p.length/3
+    const n=this.vertices
+    if(n===4*this.capacity)this.grow()
+    this.vertices+=4
+    const {pos,uv,rgb,index,data}=this
     const r=((color>>16)&255)/255,g=((color>>8)&255)/255,h=(color&255)/255
-    this.p.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2],d[0],d[1],d[2])
-    this.uv.push(u0,v0,u1,v0,u1,v1,u0,v1)
-    this.paint.push(r,g,h,skin,time0,r,g,h,skin,time1,r,g,h,skin,time1,r,g,h,skin,time0)
-    this.index.push(n,n+1,n+2,n,n+2,n+3)
+    for(let i=n;i<n+4;i++){
+      const point=i===n?a:i===n+1?b:i===n+2?c:d
+      const right=i===n+1||i===n+2,j=i*2,k=i*3
+      pos[k]=point[0];pos[k+1]=point[1];pos[k+2]=point[2]
+      rgb[k]=r;rgb[k+1]=g;rgb[k+2]=h
+      uv[j]=right?u1:u0;uv[j+1]=i<n+2?v0:v1
+      data[j]=skin;data[j+1]=right?time1:time0
+    }
+    const j=n*1.5
+    index[j]=n;index[j+1]=n+1;index[j+2]=n+2
+    index[j+3]=n;index[j+4]=n+2;index[j+5]=n+3
   }
   build(){
-    const g=new T.BufferGeometry()
-    g.setAttribute('position',new T.Float32BufferAttribute(this.p,3))
-    g.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
-    const rgb=new Float32Array(this.p.length),data=new Float32Array(this.p.length*2/3)
-    for(let i=0;i<this.p.length/3;i++){
-      rgb[i*3]=this.paint[5*i];rgb[i*3+1]=this.paint[5*i+1];rgb[i*3+2]=this.paint[5*i+2]
-      data[i*2]=this.paint[5*i+3];data[i*2+1]=this.paint[5*i+4]
-    }
-    g.setAttribute('pigment',new T.Float32BufferAttribute(rgb,3))
-    g.setAttribute('cue',new T.Float32BufferAttribute(data,2))
-    g.setIndex(this.index)
+    const g=new T.BufferGeometry(),n=this.vertices
+    g.setAttribute('position',new T.BufferAttribute(this.pos.subarray(0,n*3),3))
+    g.setAttribute('uv',new T.BufferAttribute(this.uv.subarray(0,n*2),2))
+    g.setAttribute('pigment',new T.BufferAttribute(this.rgb.subarray(0,n*3),3))
+    g.setAttribute('cue',new T.BufferAttribute(this.data.subarray(0,n*2),2))
+    g.setIndex(new T.BufferAttribute(this.index.subarray(0,n*1.5),1))
     return g
   }
 }
@@ -360,15 +386,11 @@ export function lanternDelay(y:number,floor:number,top:number){
   return y>=floor ? climb*(y-floor)/(top-floor) : .32*(floor-y)/floor
 }
 function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crowned=true){
-  const first=B.p.length/3
+  const first=B.vertices
   buildTower(B,x,z,h,r,at,crowned)
   const {tip}=silhouette(x,z,h,r,crowned)
   const sill=Math.max(1,h-(crowned?13:46))
-  for(let i=first;i<B.p.length/3;i++){
-    const y=B.p[i*3+1]
-    const when=at+lanternDelay(y,sill,tip)
-    B.paint[i*5+4]=when
-  }
+  B.climbFrom(first,at,sill,tip)
 }
 function buildTower(B:Batch,x:number,z:number,h:number,r:number,at:number,crowned=true){
   B.when=at
