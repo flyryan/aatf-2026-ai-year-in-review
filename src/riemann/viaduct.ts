@@ -416,7 +416,7 @@ function districts(B:Batch){
   for(const p of islands){
     const [, , ,kind,,at]=p
     B.when=at
-    const top=kind===1?.451:0,bottom=kind===0?.447:1
+    const top=kind===1?.477:0,bottom=kind===0?.447:1
     const cols=kind===2?46:18
     for(let i=0;i<cols;i++){
       const u=i/cols,v=(i+1)/cols

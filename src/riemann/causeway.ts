@@ -87,8 +87,8 @@ export function flyby(t:number,v:View){
   const Y=unit(cross(X,dir))
   const freedom=ease(125.4,127.54,t)
   const salute=ease(136.9,141.57,t)
-  const x=w*(.5+(p?0:.154)*ease(104.88,106,t)*(1-freedom)+(p?.062:.108)*salute)
-  const y=h*(.5+(p?.126:.046)*ease(104.88,106,t)*(1-freedom)-(p?.054:.041)*salute)
+  const x=w*(.5+(p?0:.154)*ease(104.88,106,t)*(1-freedom)+(p?.061:.153)*salute)
+  const y=h*(.5+(p?.126:.046)*ease(104.88,106,t)*(1-freedom)+(p?-.061:.004)*salute)
   const lens=track(t,[[104,1.13],[106.32,.998],[111,.991],[118,.874],[122,.96],[128,.745],[132,.754],[136,.886],[144,1.052,.013]])
   const f=lens*(p?Math.min(w*1.12,h*.996):Math.min(w*.827,h))
   const world=(point:Vec)=>{

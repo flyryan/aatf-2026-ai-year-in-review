@@ -97,12 +97,12 @@ vec3 clouds(vec3 ray){
   vec3 cold=deep+vec3(.024,.109,.153)*exp(-ray.y*7.)+.58*blue;
   vec3 base=mix(cold,ivory,pow(dusk,.97));
   base+=vec3(.31,.077,.08)*smoothstep(111.,124.,t)*(1.-smoothstep(124.,129.,t))*exp(-3.2*abs(ray.y-.095));
-  base=mix(base,east(),.64*exp(-13.*abs(ray.y)));
+  base=mix(east(),base,smoothstep(-.001,.17,ray.y));
   vec3 d=ray-solar;
   float r=length(d);
   float beam=pow(.5+.5*cos(atan(d.y,d.x)*29.+.19*t),3.)*.108;
   float disc=.9*(1.-smoothstep(.033,.035,r));
-  base+=vec3(1.,.8,.23)*(disc+(.48+beam)*exp(-12.*r)+.23*exp(-4.*r))*dusk;
+  base+=vec3(1.,.8,.23)*(disc+(.48+beam)*exp(-12.*r)+.23*exp(-4.*r))*dusk*smoothstep(-.001,.071,ray.y);
   return base;
 }
 void main(){

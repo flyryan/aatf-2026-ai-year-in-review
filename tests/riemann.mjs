@@ -283,3 +283,25 @@ test('the returning birds lead the camera through all three arches, without flip
     }
   }
 })
+
+import {dock,ribbon} from '../src/riemann/prow.ts'
+
+test('the bow continues out of frame while his feet, tail and scarf stay aboard',()=>{
+  for(const [w,h] of [[1920,1080],[1080,1080],[430,932],[1024,768],[720,1280],[2560,1080]]){
+    const v=view(w,h)
+    for(let i=0;i<=280;i++){
+      const t=137+i/40,d=dock(v,flyby(t,v),t)
+      const xy=(u,r)=>[
+        d.x+d.k*((u-447)*Math.cos(d.angle)-(r-482)*Math.sin(d.angle)),
+        d.y+d.k*((u-447)*Math.sin(d.angle)+(r-482)*Math.cos(d.angle))
+      ]
+      assert.deepEqual(ribbon(0,t),[407,215])
+      assert.ok(d.z>1)
+      if(t>=139.2){
+        for(const a of [518,630])assert.ok(xy(0,a)[0]<0)
+        assert.ok(xy(93,365)[0]>0&&xy(665,380)[0]<v.w)
+        assert.ok(xy(440,58)[1]>.22*v.h&&xy(502,486)[1]<v.h)
+      }
+    }
+  }
+})

@@ -5,6 +5,8 @@ import {rosette} from './rosette.ts'
 import {aisle,Lights} from './lightfield.ts'
 import {verdict,afterimage} from './verdict.ts'
 import {Airborne} from './city.ts'
+import {clouds} from './mist.ts'
+import {passenger} from './prow.ts'
 import {riders} from './flight.ts'
 import {passThrough,illumination} from './conduct.ts'
 import {flyby} from './causeway.ts'
@@ -99,7 +101,10 @@ export class Riemann{
         this.city!.render(c,v,t,g)
         vignette(c,v,.41)
         illumination(c,v,t,g)
+        clouds(c,v,t,g,this.art,false)
         riders(c,g,t)
+        passenger(c,v,t,g,this.art)
+        clouds(c,v,t,g,this.art,true)
       })
     }
     if(!poster)captions(c,v,t)
