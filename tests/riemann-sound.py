@@ -1,0 +1,96 @@
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = ["numpy==2.2.6"]
+# ///
+"""Check the printed stems and player master after uv run tools/riemann-mix.py."""
+import json
+from pathlib import Path
+import subprocess
+import numpy as np
+
+root = Path(__file__).resolve().parents[1]
+out = root/"working/riemann"
+art = root/"art/riemann"
+sample_rate = 48000
+edit = json.loads((art/"edit.json").read_text())
+cuts = edit["cuts"]
+duration = edit["duration"]
+
+
+def read(path):
+    # Decode from sample zero. Seeking by packet can miss the AAC priming edit.
+    info = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)
+    ]))
+    track, = info["streams"]
+    assert track["channels"] == 2 and track["time_base"] == "1/48000"
+    assert int(track["duration_ts"]) == duration*sample_rate
+    if path.suffix == ".m4a":
+        assert track["codec_name"] == "aac" and track["profile"] == "LC"
+        assert float(track["start_time"]) == 0
+        assert info["format"]["tags"]["comment"] == (art/"credit.txt").read_text().strip()
+    else:
+        assert track["codec_name"] == "pcm_s24le"
+    data = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-"])
+    audio = np.frombuffer(data, "<f4").reshape(-1, 2)
+    assert audio.shape == (sample_rate*duration, 2) and np.isfinite(audio).all()
+    assert abs(audio).max() < .95
+    return audio
+
+
+def span(a, b):
+    return slice(round(a*sample_rate), round(b*sample_rate))
+
+
+def db(x):
+    return 10*np.log10(1.e-16+np.mean(x*x, dtype=float))
+
+
+def check_master():
+    x = read(out/"score.wav")
+    y = read(root/"public/riemann/score.m4a")
+    assert not x[span(cuts["black"], cuts["post"])].any()
+    # AAC can carry a little of the shutdown into the first 1024-sample frame.
+    assert not y[span(cuts["black"]+.03, cuts["post"])].any()
+    assert abs(y[span(duration-.01, duration)]).max() < .0001
+    for second in range(duration):
+        a, b = (w[span(second, second+1)] for w in (x, y))
+        if not a.any():
+            assert db(b) < -95
+            continue
+        assert np.corrcoef(a.ravel(), b.ravel())[0, 1] > .986, second
+        # The small speaker mix must keep the motion and the melodic line.
+        assert db(b.mean(axis=1)) > db(b)-4.6, second
+    print("24-bit master, AAC credit, alignment, mono and blackout OK")
+
+
+def check_stems():
+    q = json.loads(subprocess.check_output([
+        "node", "--experimental-strip-types", "tools/riemann-cues.mjs"
+    ], cwd=root))
+    music = read(out/"mix/Music.wav")
+    assert db(music[span(cuts["black"], cuts["spark"])]) < -95
+    # The line of light emerges from silence, without a full orchestra underneath it.
+    assert db(music[span(cuts["spark"], cuts["iris"])])+14 < db(
+        music[span(cuts["crossing"], cuts["years"])])
+    fx = read(out/"mix/Foley.wav")
+    assert not fx[span(cuts["black"], cuts["post"])].any()
+
+    def gain(at):
+        return db(fx[span(at+.01, at+.105)])-db(fx[span(at-.1, at-.01)])
+
+    assert gain(q["shatter"]) > 23
+    assert gain(q["impact"]) > 6
+    for lamp in q["primes"]:
+        assert gain(lamp["t"]) > 1.55, lamp
+    for flight in ["duet", "chase"]:
+        t = min(q[flight], key=lambda b: b["z"])["t"]
+        assert db(fx[span(t-.05, t+.05)]) > db(fx[span(t-.17, t-.08)])+1.1
+    for t in q["arches"]+q["rings"]:
+        assert db(fx[span(t-.07, t+.14)]) > -34
+    print("Shutters, birds, sphere, numbered lights, wave, arches and spire in sync")
+
+
+if __name__ == "__main__":
+    check_master()
+    check_stems()

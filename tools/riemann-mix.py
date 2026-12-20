@@ -1,0 +1,533 @@
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
+# ///
+"""The November crossing. Perform the effects to picture, print stems and master the film.
+
+Build the instruments with july-samples.py and riemann-samples.py.
+Pass --cache-music to keep the existing orchestral performance.
+"""
+import argparse
+from functools import cache
+import json
+from pathlib import Path
+import runpy
+import subprocess
+from types import SimpleNamespace
+
+import numpy as np
+from scipy import signal
+
+here = Path(__file__).resolve().parent
+music = SimpleNamespace(**runpy.run_path(str(here / "riemann-score.py")))
+fx, sr, stems, duration = music.fx, music.sr, music.stems, music.duration
+band, sec, smooth, tau = fx.filter_band, fx.seconds, fx.ease, fx.tau
+save = music.orch.parts.save
+edit = music.cues
+
+
+@cache
+def read(name):
+    path, = (music.s.ROOT / "art").glob("*/foley/" + name + ".flac")
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1",
+                                   "-ar", str(sr), "-f", "f32le", "-"])
+    return np.frombuffer(raw, "<f4").astype(float)
+
+
+def clip(name, speed=1, low=65, high=8200, start=0, end=None):
+    x = read(name)[round(sr*start):None if end is None else round(sr*end)]
+    if speed < 0:
+        x = x[::-1]
+    if abs(speed) != 1:
+        x = signal.resample_poly(x, 100, round(100*abs(speed)))
+    return band(x, low, high)
+
+
+def stereo_room(f, name, at, db, inside, outside):
+    # Cross through a pane of glass. Preserve the actual stereo microphone
+    # image, but muffle the sounds on the opposite side of the window.
+    field = music.s.j.decoded(music.art / "foley" / (name + ".flac")).astype(float)
+    t = np.arange(len(field)) / sr + at
+    cross = smooth((t-4.045)/1.156)
+    for i, channel in enumerate(field.T):
+        x = band(channel, *inside)
+        y = band(channel, *outside)
+        mask = cross if name == "rain" else 1-cross
+        air = (x*cross + y*(1-cross)) * (1-.63*mask)
+        if name == "pub":
+            air *= smooth((t-at)/.71) * (1-.29*smooth((t-8.3)/1.95))
+        air *= smooth((t-at)/.22) * smooth((t[-1]-t)/1.69)
+        f.send(at, air*fx.gain(db)/fx.level(air), i)
+
+
+def crosswind(f, at, span, db, pan, edge=1700, weight=1):
+    # Keep the pressure wave ahead of the wake. Both travel through the
+    # listener at the moment of closest approach.
+    t = sec(span)
+    u = t/span-.428
+    body = f.air(t, 56, 352) * np.exp(-33*u*u)
+    sail = f.air(t, 315, edge) * np.exp(-49*(u-.06)**2)
+    wake = f.air(t, 37, 108) * np.exp(-17*(u-.103)**2)
+    sound = weight*(body+.97*wake) + .196*sail
+    f.add(at-.428*span, sound, db, pan, .15*span, .25*span, .115)
+
+
+def pressure(f, at, root, db, length):
+    # The expanding front hits, then the room resonates at the bass note.
+    # The octave and third harmonic leave a footprint on a phone speaker.
+    t = sec(length)
+    hz = 440*2**((root-69)/12)
+    phase = tau*(hz*t + 2.21*(1-np.exp(-23*t)))
+    pulse = np.sin(phase) + .52*np.sin(1.998*phase) + .28*np.sin(3.008*phase)
+    f.add(at, pulse*np.exp(-3.9*t/length), db, 0, .012, .193, .08)
+    for side in (-.56, .56):
+        air = f.air(t, 37, 174) + .36*f.air(t, 153, 606)
+        f.add(at+.009, air*np.exp(-4.52*t/length), db-5.2, side, .021, .33, .13)
+
+
+@cache
+def silver(key):
+    # Let the partials and attack of a real chime come through. Isolate its
+    # 2,235 Hz bell mode, then pitch the whole recording to the orchestra.
+    ratio = 440*2**((key-69)/12)/2235
+    x = clip("chime", 1, 1480, 6950, .003, .641)
+    x *= smooth(sec(len(x)/sr)/.004)*smooth(sec(len(x)/sr)[::-1]/.041)
+    return signal.resample(x, round(len(x)/ratio)), .017/ratio
+
+
+def glint(f, at, key, db, pan, span=1.2, reverse=False):
+    metal, delay = silver(key)
+    x = metal[:round(sr*span)]
+    if reverse:
+        f.add(at-len(x)/sr+delay, x[::-1], db, pan, span*.51, .123, .22)
+    else:
+        f.add(at-delay, x, db, pan, .015, span*.29, .26)
+
+
+def point(f, at, key, db, pan, length=.59, offset=0):
+    # A damped glass note with a long, slightly wider halo. Every point has
+    # its own resonant modes. No repeated sample at the fast end of a sweep.
+    t = sec(length)
+    rng = f.rng
+    hz = (440*2**((key-69)/12)) * rng.uniform(.997, 1.003)
+    a = tau*hz*t + offset
+    modes = np.sin(a) + .29*np.sin((2+rng.uniform(-.011, .013))*a)
+    modes += .113*np.sin(a*3.012)*np.exp(-13*t)
+    modes += .34*np.sin(a*rng.uniform(.991, 1.009)+.37)
+    f.add(at, modes*np.exp(-4.88*t/length), db, pan, min(.032, .06*length), .14*length, .31)
+
+
+def path(f, start, end, keys, count, db, pan, legato=.9):
+    times = np.linspace(start, end, count, endpoint=False)
+    for j, t in enumerate(times):
+        key = keys[j % len(keys)]
+        where = pan[0]+(pan[1]-pan[0])*j/count
+        peak = db-.53+f.rng.uniform(-2.25, 1.46)+2.52*np.sin(j*np.pi/count)
+        point(f, t, key, peak, where, legato*f.rng.uniform(.57, 1.23), f.rng.uniform(0, tau))
+
+
+def evening(f, _):
+    stereo_room(f, "rain", 0, -31.4, (164, 780), (102, 8530))
+    stereo_room(f, "pub", 3.93, -30.9, (133, 2880), (122, 539))
+    f.add(0, clip("river", .95, 106, 2420), -35.9, (-.37, .34), .21, 2.97, .09)
+    # Illuminate the first window and pass the leadwork. The sound of
+    # the room arrives from inside, well before the camera gets there.
+    crosswind(f, 4.637, 1.084, -36.9, (-.26, .22), 790)
+    f.gleam(4.19, 1.08, -43.6, (-.31, .41), 83)
+    # Once around the rim of the coaster. The pencil never moves.
+    glint(f, 9.226, 81, -39.5, .21, .734)
+    f.gleam(9.243, 1.269, -33.7, (.4, -.09), 74)
+    glint(f, 10.478, 78, -32.2, .15, 1.85)
+    # The lamps and every last reflection go out in the same 76 ms.
+    t = sec(.748)
+    speed = 140*(1-.81*smooth(t/.729))
+    theta = tau*np.cumsum(speed)/sr
+    sag = np.sin(theta)+.42*np.sin(2*theta)+.12*np.sin(3*theta)
+    f.add(15.25, sag, -30.9, .03, .41, .13, 0)
+    crosswind(f, 15.817, .789, -28.1, (.02, -.09), 620)
+    # The post appears in silence. The texture of the attached letter is
+    # the first sound after black. Leave the first sentence almost alone.
+    # An unbroken, dry air sound. No page flip or notification.
+    t = sec(1.736)
+    x = f.air(t, 161, 621) + .183*f.air(t, 765, 4030)
+    f.add(20.716, x, -45.4, (-.17, .24), .784, .979, .039)
+    t = sec(7.827)
+    f.add(20.23, f.air(t, 88, 366), -50, 0, 1.17, 1.26, 0)
+
+
+def horizon(f, q):
+    # The single D here is the first note in the orchestra. Nothing
+    # else strikes it. Let the two harmonics blossom into the room.
+    f.gleam(28.14, 2.399, -43.4, (.09, -.18), 74)
+    f.gleam(28.78, 2.116, -43.3, (.09, .34), 81)
+    crosswind(f, 30.795, 2.212, -35.4, (-.095, .1), 1410)
+    # A pair of heavy brass rails, converging in the central light.
+    stop = q["shut"]
+    t = sec(stop-31.44)
+    u = t/(stop-31.44)
+    ease = smooth(u)
+    for s in (-1, 1):
+        speed = 4*u*(1-u)
+        pressure_pan = s*.619*(1-ease)
+        x = clip("roll", .66+.04*s, 82, 1733)[:len(t)]
+        f.add(31.44, x*speed**1.1, -34.12, pressure_pan, .081, .134)
+        f.gleam(31.54, stop-31.54, -41.2, (s*.46, 0), 69+12*(s>0))
+    f.add(stop-.076, clip("catch", .61, 48, 2150, .089, .348), -30.2)
+    f.add(stop-.048, clip("shut", .69, 39, 616, .847), -27.2, 0, .01, .354, .12)
+    glint(f, 34.021, 86, -32.4, 0, 1.683, True)
+    # Break into the dial. The outward spokes continue the voice of the
+    # lamps high above the percussion in the score.
+    pressure(f, edit["crossing"], 26, -20.87, 3.478)
+    for side in (-1, 1):
+        f.add(34.025, clip("crystal", .358+.073*side, 880, 9910, .036, 1.458),
+              -33.3, (side*.045, side*.784), .29, 1.72, .28)
+        x = clip("pane", .172+.018*side, 438, 7130, .032, .792)
+        f.add(34.057, x, -32.9, (0, side*.822), .049, 1.246, .32)
+        path(f, 34.11, 35.733, [78, 81, 86, 88, 90, 93, 98], 31, -41.8, (0, side*.863), 1.64)
+    crosswind(f, 35.134, 2.227, -26.1, (-.12, .45), 4931)
+
+
+def sweep(f, times, notes, level):
+    # Date marks do not tick. Light excites a ring of differently pitched
+    # pieces of glass. Carry the image's circular path around the listener.
+    for i, t in enumerate(times):
+        u = (i+1) / len(times)
+        angle = tau*u
+        pan = .137+.511*np.sin(angle)
+        key = notes[i*7 % len(notes)]
+        dip = 1.41*np.cos(angle)-2.14*np.sin(angle*.5)
+        point(f, t, key, level+dip+f.rng.uniform(-1.33, 1.95),
+              pan, f.rng.uniform(.56, 1.31), f.rng.uniform(0, tau))
+    glint(f, times[-1], notes[0], level+12.2, .137, 1.557)
+
+
+def clocks(f, q):
+    sweep(f, q["years"], [86, 90, 93, 88, 97, 93, 95, 78, 83, 90, 86], -40.73)
+    # Thrust the brass around both sides of the hall as the axle turns
+    # edge-on, then let the second register glow at a much lower density.
+    at = q["turn"]
+    crosswind(f, at, 1.683, -23.51, (.724, -.46), 3730)
+    for side in (-1, 1):
+        x = clip("spring", .47+.03*side, 106, 1817, .125, 1.379)
+        f.add(at-.932, x, -31.39, (side*.774, -side*.533), .799, .744, .214)
+    glint(f, at, 81, -34.57, (.56, .03), 1.147, True)
+    glint(f, at+.11, 79, -33.96, (.14, -.46), 1.71)
+    sweep(f, q["days"], [86, 90, 93, 95, 83, 81, 88, 93, 95, 90, 98], -38.51)
+
+
+def wings(f, peaks, chase):
+    # The two swallows have different creases. Sample the weave at peak
+    # velocity. Each stroke starts with a soft puff then the paper flexes.
+    brush = clip("ribbon", 1, 118, 4750)
+    origami = clip("sheet", 1, 228, 6830)
+    fabric = np.arange(len(brush))
+    paper = np.arange(len(origami))
+    for beat in peaks:
+        n, at, pan, z = [beat[k] for k in ["id", "t", "pan", "z"]]
+        z = z/7.2 if chase else z
+        rng = f.rng
+        db = (-30.15 if chase else -28.83)-20*np.log10(z)+rng.uniform(-1, 1)
+        span = (.384 if n else .462)*rng.uniform(.93, 1.05)
+        t = sec(span)-span*.431
+        flow = np.exp(-.5*(t/(.073*span/.4))**2)
+        rate = (.879 if n else .671)*rng.uniform(.76, 1.21)
+        crest = rng.choice([.232, 1.128, 1.614, 2.061, 2.658])
+        stroke = np.interp(sr*(crest+t*rate), fabric, brush, left=0, right=0)
+        flex = np.interp(sr*(.792+(t-.027)*rate), paper, origami, left=0, right=0)
+        f.add(at-span*.431, stroke*flow, db, pan, .043, .093, .123)
+        f.add(at-span*.431, flex*flow**1.49, db-4.4, pan, .068, .12, .083)
+        wake = f.air(t, 118, 684) * np.exp(-.5*((t+.01)/.048)**2)
+        f.add(at-span*.431, wake, db-3.17, pan, .054, .09, .09)
+
+
+def waltz(f, q):
+    # The folded pieces of the dial take off together. They meet three
+    # times on their flight past the moon and reflect in Skunky's eye.
+    glint(f, 50.87, 86, -33.89, (.38, .12), 1.778, True)
+    crosswind(f, 51.203, 1.117, -27.16, (.19, -.21), 7670)
+    wings(f, q["duet"], False)
+    for a, b, first, second, key, db in (
+            (50.907, 52.3, -.03, .62, 81, -38.03),
+            (53.157, 54.39, .47, -.45, 86, -39.56),
+            (55.036, 56.14, .56, -.48, 90, -39.86),
+            (57.773, 58.94, .56, -.52, 83, -38.46),
+            (60.586, 61.504, .49, -.51, 88, -35.56),
+            (62.68, 63.361, -.38, .75, 90, -40.23),
+            (64.067, 64.612, -.37, -.91, 86, -35.19)):
+        path(f, a, b, [key, 93, 86, 90, 95, 100], 9, db, (first, second))
+        crosswind(f, (a+b)/2, b-a, db+5.6, (first, second), 2460, .84)
+    # A last glimpse of each trail in the pupil, then a bloom of light.
+    for side, pitches in [(-1, [83, 86, 90]), (1, [79, 83, 86])]:
+        path(f, 66.267, 68.643, pitches, 10, -46.36, (.12+.3*side, .12-.09*side), .936)
+    glint(f, 68.829, 86, -35.71, .052, 1.26)
+    f.gleam(67.766, 2.255, -40.87, (.27, .023), 78)
+    crosswind(f, 68.823, 1.49, -33.31, (.162, -.037), 1806)
+
+
+def fracture(f, q):
+    at = q["shatter"]
+    # Under Saha's words the object is still intact. Let a single edge
+    # of glass give way, then listen to the pieces fall away in depth.
+    f.gleam(69.416, at-69.41, -39.2, (.11, .32), 86)
+    f.add(69.642, clip("crystal", -.68, 918, 5904, .112, 1.487), -45.43, .27, .823, .35)
+    f.add(at-.011, clip("pane", .774, 246, 10540), -24.78, .173, .002, .41, .251)
+    pressure(f, at, 31, -27.33, 1.871)
+    for s in (-1, 1):
+        rate = .58+.123*s
+        f.add(at+.038, clip("shards", rate, 377, 8970), -31.16,
+              (.13, .78*s), .087, .62, .38)
+        # Each piece keeps the note of the shell. Let one row of shards
+        # pass the camera before the cold lights start filling the room.
+        path(f, at+.118, at+1.941, [86, 83, 79, 93, 78, 86, 90], 12,
+             -43.72, (.09, s*.867), 1.51)
+        crosswind(f, at+.479+.074*s, .945, -36.04, (.132, .89*s), 4836)
+    f.add(at+.533, clip("crystal", .41, 1071, 9848), -36.66, (.44, -.27), .33, 1.841, .36)
+
+
+def events(*flags):
+    return subprocess.check_output(["node", "--experimental-strip-types", str(here/"riemann-cues.mjs"), *flags])
+
+
+def glass(f):
+    # Sonify the same 175,187 points three times. A point excites a small
+    # resonator at the exact instant it lights, then again on each check.
+    # Height sets pitch, the warmer panes reach a partial higher, position
+    # sets stereo balance and the seed gives each attack its own polarity.
+    a, b, c, x, y, warmth, seed = np.frombuffer(events("--glass"), "=f8").reshape(-1, 7).T
+    assert len(a) == 175187
+    for times, db, shift in [(a, -31.67, 0), (b, -29.64, 2), (c, -28.1, 4)]:
+        keys = np.array([59, 62, 66, 69, 71, 74, 76, 78, 81, 83, 86, 90, 93, 98])
+        steps = shift + np.floor(smooth((y+180)/408)*8 + warmth*1.72).astype(int)
+        assert np.all((steps >= 0) & (steps < len(keys)))
+        pan = .774*np.tanh(x/65)+.114
+        sign = np.where(seed < .5, -1, 1)
+        strength = (.32+warmth*.43+.66*seed**2)*sign
+        # Accumulate each attack at audio rate. Convolving one bank per
+        # pane is identical to playing a separate strike for every light.
+        at = np.floor(times.min())
+        frame = np.round(sr*(times-at)).astype(int)
+        fade = 1.547
+        part = np.zeros((frame.max()+round(fade*sr), 2))
+        for k in np.unique(steps):
+            indices = steps == k
+            note = int(keys[k])
+            metal, delay = silver(note)
+            body = metal[round(delay*sr):round(delay*sr)+round(fade*sr)]
+            # Soft mallets. Leave the short percussive edge to the shards.
+            t = np.arange(len(body))/sr
+            body = body*smooth(t/.031)*smooth((t[-1]-t)/.413)
+            body *= (.88 if note > 80 else 1.11)/np.linalg.norm(body)
+            for side in range(2):
+                hits = strength[indices]*np.sqrt(1+(2*side-1)*pan[indices])
+                force = np.bincount(frame[indices], hits, minlength=frame.max()+1)
+                z = signal.fftconvolve(force, body)
+                part[:len(z), side] += z
+        crest = max(fx.level(x) for x in part.T)
+        for ch in range(2):
+            f.send(at, part[:, ch]*(fx.gain(db)/crest), ch)
+
+
+def checks(f, q):
+    glass(f)
+    # A flash travels from the window to the outer walls and the answer
+    # comes back. Keep the middle of each pass clear for the actual files.
+    a, b = q["checks"]
+    for n, side in enumerate((-1, 1)):
+        path(f, 74.951+.17*n, 79.871, [71, 74, 78, 81, 83, 86, 90, 93], 22,
+             -42.53, (.17, .74*side), 1.17)
+        f.gleam(75.116, 5.371, -39.49, (.14, side*.576), [71, 78][n])
+        crosswind(f, a+1.052, 1.953, -31.41, (.057, .862*side), 2674)
+        crosswind(f, b-1.211, 1.973, -32.23, (.86*side, .093), 3646)
+        path(f, a+.231, a+2.197, [76, 78, 83, 86, 90, 95], 17, -39.16, (.19, side*.9))
+        path(f, b-2.381, b-.176, [93, 90, 86, 88, 81], 21, -39.96, (side*.93, .174))
+    glint(f, a, 83, -30.44, .23, 1.432)
+    glint(f, b, 81, -30.82, .23, 1.817, True)
+    glint(f, b+.025, 86, -28.34, .23, 1.607)
+    pressure(f, b, 33, -27.3, 1.863)
+    # The window opens a little further with each change of harmony.
+    for j, key in enumerate([83, 86, 90, 95]):
+        t = 90.411+j*1.588
+        f.gleam(t, 2.17, -37-j*.31, (.037, .284), key)
+        path(f, t+.197, t+1.411, [key, 90, 93, 86], 8, -42.7, (-.27, .617), 1.213)
+
+
+def anthem(f, _):
+    # One breath, then the choir. The particles stream across the letters
+    # from the P to the period. The rose window fills the whole frame.
+    glint(f, 97.91, 81, -30.4, (.231, .015), 1.644, True)
+    pressure(f, 97.922, 26, -21.73, 3.041)
+    for side in (-1, 1):
+        crosswind(f, 98.289, 1.476, -30.71, (.02, side*.847), 6360)
+        f.add(97.96, clip("crystal", .43+.026*side, 1380, 9310, .028, 1.49), -31.54,
+              (.031, side*.75), .178, 1.463, .34)
+    path(f, 98.218, 99.675, [74, 78, 81, 86, 88, 90, 93, 98], 58,
+         -38.64, (-.741, .744), 1.217)
+    glint(f, 99.642, 86, -27.83, .61, 1.678)
+    path(f, 99.74, 102.711, [93, 90, 86, 81, 86, 90], 19, -38.95, (-.626, .611), 1.52)
+    f.add(103.938, clip("roll", .913, 123, 1402, .082, 1.846), -32.4, (.21, -.11), .41, .57)
+    crosswind(f, 104.868, 1.429, -24.94, (.16, .027), 3824)
+    glint(f, 105.334, 81, -32.63, .124, 1.1)
+
+
+def pluck(f, at, name, key, level, pan, hold):
+    bank = music.orch.banks[name]
+    base = min(bank, key=lambda n: abs(n-key))
+    x, lead = music.orch.source(bank[base][0])
+    ratio = 2**((key-base)/12)
+    y = x.mean(axis=1)
+    t = sec(min(len(y)/sr/ratio, hold))
+    z = np.interp(t*sr*ratio, np.arange(len(y)), y)
+    f.add(at-lead/(ratio*sr), z, level, pan, .0029, .42*hold, .362)
+
+
+def causeway(f, q):
+    # The rhythm comes from prime spacing. On each hit the two grooves
+    # sound together, harp on the left and luminous glass on the right.
+    # Start with the four notes from the opening over the Cam.
+    theme = [n+12 for _, n, _ in music.melody[:4]]
+    pitches = theme + [71, 74, 78, 81]
+    assert len(pitches) == len(q["primes"])
+    for i, (lamp, key) in enumerate(zip(q["primes"], pitches)):
+        at = lamp["t"]
+        db = [-.17, -.23, -.79, .08, -.81, -.07, -.58, .89][i]
+        pluck(f, at, "harp", key-12, -27.13+db, -.123, 1.69)
+        pluck(f, at+.012, "bells", key, -31.78+db, .25, 1.957)
+        point(f, at+.019, key+12, -35.34, .219, 1.519)
+    # A continuous friction under the two runners keeps the unlit
+    # spaces quiet without losing the sense of forward movement.
+    t = sec(6.218)
+    s = f.air(t, 157, 830) + .232*f.air(t, 1137, 3283)
+    f.add(105.38, s*(.71+.15*np.cos(t*5.4)), -38.2, (.06, .13), .382, .63)
+    for i, junction in enumerate(q["forks"]):
+        a, b, side = [junction[k] for k in ["start", "end", "side"]]
+        pan = (.124, side*(.584+.244*(i<2)))
+        key = [83, 86, 90, 83, 86, 88][i]
+        path(f, a, b, [key, 81, 83, 86, 90], 15, -43.1, pan, 1.049)
+        f.gleam(a, b-a, -36.61, pan, key-12)
+        glint(f, b, key, -31.07, pan[1], 1.217)
+    # Ken Ono's words hold for a beat. The six routes meet at the foot
+    # of the bridge on the first downbeat in E.
+    at = q["impact"]
+    for side in (-1, 1):
+        path(f, 121.49, at-.043, [83, 86, 90, 95, 99, 102], 19, -40.12,
+             (side*.738, .007), .868)
+        crosswind(f, at-.318, 1.622, -32.64, (.806*side, 0), 1827, 1.341)
+    glint(f, at-.009, 83, -29.63, .09, 2.041, True)
+    pressure(f, at, 28, -20.41, 3.22)
+    for side in (-1, 1):
+        crosswind(f, at+.166, 1.122, -27.91, (0, .731*side), 3575)
+        path(f, at+.014, at+1.231, [76, 80, 83, 88, 90, 92, 95], 21,
+             -37.67, (.09, side*.723), 1.383)
+
+
+def flight(f, q):
+    # Camera rides the slipstream, pushed up by each of the three spans.
+    wings(f, q["chase"], True)
+    for s in (-1, 1):
+        t = sec(12.78)
+        air = f.air(t, 59, 420) + .157*f.air(t, 407, 2147)
+        wave = .17*np.sin(t*3+s*.7) + .21*np.cos(t*1.42-s*1.37)
+        f.add(124.547, air*(.79+wave), -32.36, s*.651, 2.645, 1.817, .166)
+    for i, at in enumerate(q["arches"]):
+        side = (1 if i != 1 else -1)*.56
+        rate = .733+.128*i
+        f.gust(at, -23.36, (side, -.85*side), rate, (51, 2648+353*i))
+        crosswind(f, at+.045, 1.113/rate, -26.34, (-side, side), 5478)
+        # Distant echo under the stone. The filtered water only reaches
+        # the camera after the closest part of the sweep.
+        x = clip("river", .793+.152*i, 119, 1196, 3.2+.4*i, 4.17+.4*i)
+        f.add(at-.143, x, -33.72, (.76*side, -.85*side), .307, .471, .29)
+        path(f, at+.017, at+.68, [88, 92, 95], 6, -39.31, (.018, side), .797)
+    # Clear the bank of cloud and leave the cold air below. One skiff
+    # overtakes on the right before the airship's carved prow answers.
+    crosswind(f, 135.09, 2.416, -26.45, (-.214, .54), 1220)
+    f.add(134.373, clip("crystal", -.46, 1040, 8237, .069, 1.412), -39.63, (-.448, .59), .37, .91)
+    path(f, 135.851, 137.626, [80, 83, 88, 92, 95], 28, -39.67, (-.774, .825), 1.513)
+    crosswind(f, 138.989, 1.149, -23.93, (.839, .281), 2419)
+    f.add(138.529, clip("current", .991, 101, 1253, .065, 2.213), -31.63, (.712, .21), .528, 1.32)
+    glint(f, q["cast"], 83, -28.24, -.322, 1.14)
+    path(f, q["cast"], q["landing"], [83, 88, 92, 95], 17, -37.88, (-.346, .317), 1.08)
+    pressure(f, q["landing"], 35, -26.51, 1.58)
+    for key, side, t in zip([78, 83, 88], [-.19, .46, .211], q["rings"]):
+        glint(f, t, key, -28.34, side, 1.38)
+        point(f, t+.013, key+12, -34.44, (.21, side), 1.383)
+    pressure(f, 142.66, 28, -24.91, 1.68)
+    path(f, 142.554, 143.294, [88, 92, 95, 100], 28, -39.51, (.026, .593), .807)
+
+
+def effects():
+    q = json.loads(events())
+    # A fixed seed for each shot. A change at the pub must not change the
+    # flight. Track uses two seconds of pre-roll for backward envelopes.
+    desk = fx.Track(np.zeros(((duration+2)*sr, 2)), 0)
+    for i, perform in enumerate((evening, horizon, clocks, waltz, fracture, checks, anthem, causeway, flight)):
+        desk.rng = np.random.default_rng(20261119+i)
+        perform(desk, q)
+    out = music.o.band(desk.bus[sr*2:], 27, 15800)
+    t = np.arange(len(out))/sr
+    envelope = 1-smooth((t-15.921)/.076)+smooth((t-edit["post"])/.313)
+    out *= (envelope*smooth((duration-.02-t)/.48))[:, None]
+    assert np.isfinite(out).all() and np.max(abs(out)) < .92
+    return out
+
+
+def check_mix(x, foley):
+    def rms(block):
+        return 10*np.log10(max(1.e-14, np.mean(block*block)))
+
+    assert len(x) == len(foley) == duration*sr
+    assert np.isfinite(x).all()
+    # Exact zeros from the blackout through the arrival of the tweet.
+    assert not np.any(x[edit["black"]*sr:edit["post"]*sr])
+    assert not np.any(x[-480:])
+    marks = list(edit.values())+[duration]
+    for a, b in zip(marks, marks[1:]):
+        clip = slice(round(sr*a), round(sr*b))
+        sfx = rms(foley[clip])
+        level = rms(x[clip])
+        loss = rms(x[clip].mean(axis=1))-level
+        print(f"{a:6g}  mix {level:6.1f}   mono {loss:+.1f}   foley {sfx:6.1f} dB")
+        if a == edit["black"]:
+            assert level < -135
+        elif a in (edit["post"], edit["letter"]):
+            assert -71 < level < -38
+        else:
+            assert loss > -4.5 and sfx > -55 and level > -49
+    for at in [34, 71.7, 89.51, 97.91, 123.75, 128.33, 130.92, 132.75, 142.66]:
+        assert rms(foley[round(sr*at):round(sr*(at+.19))]) > -37
+
+
+def master():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache-music", action="store_true")
+    parser.add_argument("--preview", action="store_true", help="Leave masters in working/riemann/mix.")
+    args = parser.parse_args()
+    stems.mkdir(exist_ok=True, parents=True)
+    orchestral = stems/"Music.wav"
+    if not args.cache_music:
+        score = music.perform()
+        music.check_performance(score)
+        save(orchestral, score)
+        del score
+    track = music.s.j.decoded(orchestral).astype(float)
+    assert len(track) == duration*sr
+    sound = effects()
+    save(stems/"Foley.wav", sound)
+    mix = music.july.master(track, sound)
+    check_mix(mix, sound)
+    wav, aac = stems/"score.wav", stems/"score.m4a"
+    save(wav, mix)
+    credit = (music.art/"credit.txt").read_text().strip()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "224k",
+                    "-metadata", "comment="+credit, "-movflags", "+faststart", str(aac)], check=True)
+    for path in [wav, aac]:
+        loud, dynamic, peak = music.o.meter(["-i", str(path)])
+        print(path.name, loud, "LUFS", dynamic, "LU LRA", peak, "dBTP")
+        assert peak < -1.8 and abs(loud+17.8) < .42
+    if not args.preview:
+        wav.replace(music.out/wav.name)
+        aac.replace(music.s.ROOT/"public/riemann"/aac.name)
+
+
+if __name__ == "__main__":
+    master()
