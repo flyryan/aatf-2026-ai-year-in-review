@@ -373,6 +373,8 @@ test('the bow continues out of frame while his feet, tail and scarf stay aboard'
 })
 
 import {glide} from '../src/riemann/fleet.ts'
+import {wake,elbowTime,send,reply,toss,veins,speed,carvedTip} from '../src/riemann/filaments.ts'
+import {hand,sparkOnArm} from '../src/riemann/salute.ts'
 import {beacon,cast,landing as beaconArrival,signal,root as pedestal} from '../src/riemann/crown.ts'
 
 test('gliders fly nose first, roll continuously and clear the bow',()=>{
@@ -386,6 +388,28 @@ test('gliders fly nose first, roll continuously and clear the bow',()=>{
     const camera=flyby(t,v)
     assert.ok(Math.hypot(...delta(g.at,camera.camera))>19)
   }
+})
+test('the spark runs down the moving arm, leaves the lifted paw and reaches the carved tip',()=>{
+  const fingertip=hand(send)
+  const rest=hand(wake)
+  assert.ok(fingertip[0]>rest[0]+35&&fingertip[1]<rest[1]-40)
+  const lit=veins.map(v=>wake+v.delay+v.length/speed)
+  assert.equal(Math.max(...lit),elbowTime)
+  assert.ok(elbowTime<send&&send<cast)
+  for(let i=0;i<=140;i++){
+    const t=139+i/60
+    assert.deepEqual(sparkOnArm(t,1),hand(t))
+    assert.ok(Math.hypot(...hand(t).map((p,j)=>p-hand(t-1/60)[j]))<3.544)
+  }
+  assert.deepEqual(toss(0),fingertip)
+  assert.deepEqual(toss(1),carvedTip)
+  assert.ok(toss(.34)[1]<fingertip[1]-4.2)
+  const q=soundCues()
+  assert.equal(q.wake,wake)
+  assert.equal(q.send,send)
+  assert.equal(q.elbowTime,elbowTime)
+  assert.equal(q.reply,reply)
+  assert.ok(reply>q.rings.at(-1))
 })
 test('the last signal leaves the tip of the bow and reaches the base of the illuminated tower',()=>{
   for(const [w,h] of [[1920,1080],[1024,768],[820,1180],[390,844],[720,1280]]){

@@ -12,7 +12,7 @@ import {lattice,fileCount} from '../src/riemann/tracery.ts'
 import {waves} from '../src/riemann/lightfield.ts'
 import {lightsAt,primelights,avenues,flyby,road} from '../src/riemann/causeway.ts'
 import {ignition,highCrossings,rings,slide,terraceEdge,climb} from '../src/riemann/viaduct.ts'
-import {cast,landing} from '../src/riemann/crown.ts'
+import {wake,elbowTime,send,cast,landing,reply} from '../src/riemann/filaments.ts'
 import {impact,responders} from '../src/riemann/conduct.ts'
 import {skimming,cycle} from '../src/riemann/flight.ts'
 
@@ -53,7 +53,7 @@ function hours(n){
 }
 export function soundCues(){
   return {
-    shut,catchLight,releaseLight,shatter,impact,cast,landing,rings:rings.map(r=>r.on),
+    shut,catchLight,releaseLight,shatter,impact,wake,elbowTime,send,cast,landing,reply,rings:rings.map(r=>r.on),
     turn:first(42,44,t=>dialCamera(v,t).twist>=Math.PI/2),
     years:hours(years),days:hours(days),
     duet:[...duet(0),...duet(1)].sort((a,b)=>a.t-b.t),

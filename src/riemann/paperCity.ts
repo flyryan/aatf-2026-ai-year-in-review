@@ -1,6 +1,7 @@
 import {type C,type Point,type Ink,TAU,ease,tint,mix} from '../overture/paint.ts'
 import {type View,line,pen,dissolve} from './light.ts'
 import {type Vec} from './origami.ts'
+import {solarRing} from './crown.ts'
 import {inlet,quay,half,bays,pylons,cable,terminal} from './harbour.ts'
 import {type Art} from './art.ts'
 import {type Flight,type Place,road,branch,avenues,tiles,pitch,lightsAt,primelights} from './causeway.ts'
@@ -81,6 +82,7 @@ export function paperCity(c:C,v:View,t:number,g:Flight,art:Art,im:HTMLCanvasElem
   c.fillStyle=tint(c,0,0,0,1.39*g.f,fade('#364064','#edca86'),fade('#213250','#79bfb7'),fade('#0a172e','#347c8a'))
   c.fillRect(-barrel,-1,2*barrel,barrel*2)
   c.restore()
+  solarRing(c,g,t)
   for(const district of islands){
     const [x,z,W,kind]=district
     const f=kind===2?.895:kind===1?.943:.412,top=kind===1?.48:0

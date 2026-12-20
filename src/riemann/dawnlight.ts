@@ -1,4 +1,5 @@
 import {avenues} from './causeway.ts'
+import {reply,landing} from './filaments.ts'
 
 // Fixed morning sun. A single depth pass gives the road, masonry and
 // river the same pattern of shade. No per-frame scene traversal here.
@@ -122,6 +123,40 @@ vec3 clouds(vec3 ray){
   float disc=1.13*(1.-smoothstep(.024,.042,r))+.37*exp(-17.*r);
   base+=vec3(1.,.84,.228)*(disc+(.48+beam)*exp(-12.*r)+.23*exp(-4.*r))*dusk*smoothstep(-.001,.071,ray.y);
   base+=vec3(.21,.124,.049)*exp(-abs(d.y)*90.-abs(d.x)*6.)*dusk;
+  // The dawn clears behind the citadel. Let the blue and the amber
+  // separate so there is still room for the final ray to catch the sky.
+  float altitude=smoothstep(-.08,.53,ray.y);
+  float flying=smoothstep(134.,139.27,t);
+  vec3 blueglass=vec3(.11,.593,.779);
+  float clear=flying*altitude*(.86-.71*exp(-11.*r));
+  base=mix(base,blueglass,clear*(.86-.68*ivory.r));
+  base*=1.-vec3(.071,.056,.013)*clear;
+  if(t>${reply}){
+    // A cone of diffracted sunlight. Evaluate in ray space so the
+    // aureole expands around the spire in its reflection too.
+    vec3 eye=cameraPosition;
+    eye.y*=1.-2.*mirrored;
+    vec3 axis=normalize(vec3(0.,556.,-1740.)-eye);
+    vec3 direction=ray-axis;
+    float dt=t-${reply};
+    float angle=atan(direction.y,direction.x);
+    float scale=dt*(.327+.124*dt);
+    float radial=length(direction);
+    float phase=radial-scale;
+    float edge=abs(phase);
+    float on=smoothstep(0.,.096,dt)*smoothstep(.001,.15,ray.y);
+    float warm=exp(-8.*radial)*exp(-3.*dt);
+    float rays=.26*pow(.5+.5*cos(17.*angle+.291*t),7.)
+              +.095*pow(.5+.5*cos(39.*angle+.381*t),5.);
+    float arc=exp(-51.*edge)+.33*exp(-9.*edge);
+    float tail=exp(-77.*abs(phase+.044))+.42*exp(-128.*abs(phase+.056));
+    float w=sin(10.*angle+dt)*.012;
+    float band=exp(-19.*abs(phase+.092+w));
+    vec3 iridescent=.5+.5*cos((phase+.033)*38.+vec3(-.76,1.42,3.34));
+    base=mix(base,vec3(.135,.683,.896),band*on*.218);
+    base+=on*((.058+iridescent*.186+(.035+rays)*arc)*arc+
+      (.166*tail+warm*(.919+rays)+rays*exp(-6.*edge))*vec3(1.,.814,.353));
+  }
   return base;
 }
 void main(){
@@ -307,7 +342,7 @@ void main(){
     paint+=vec3(.22,.156,.054)*passing*fleck;
     if(k<6.5){
       float scope=length(vec2(.89*pos.x,pos.y-126.));
-      float impulse=t-141.38-.00304*scope;
+      float impulse=t-${landing}-.00304*scope;
       float crest=exp(-5.41*abs(impulse));
       paint+=sun*crest*(.13+.31*fleck);
       paint+=vec3(.44,.284,.116)*lamps*smoothstep(-.06,.14,impulse)*(.96+.17*cos(t*4.3+grain*153.));
@@ -324,9 +359,10 @@ void main(){
   paint+=emission;
   vec3 haze=east();
   float distanceFog=1.-exp(-distanceToEye*(.00076-.00032*dayBreak));
-  paint=mix(paint,haze,distanceFog*(k>5.5&&k<7.5?.66:.81));
+  float clarity=smoothstep(135.,140.18,t);
+  paint=mix(paint,haze,distanceFog*(k>5.5&&k<7.5?.66-.245*clarity:.81));
   float toward=pow(max(0.,dot(-along,solar)),18.);
-  paint+=vec3(.176,.119,.067)*toward*dayBreak;
+  paint+=vec3(.176,.119,.067)*toward*dayBreak*(1.-.657*clarity);
   paint=(paint-.42)*1.033+.42;
   gl_FragColor=vec4(paint,1.);
 }

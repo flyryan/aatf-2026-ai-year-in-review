@@ -2,20 +2,61 @@ import {type C,type Point,TAU,ease,mix,windowed} from '../overture/paint.ts'
 import {rand,sat} from '../stage/math.ts'
 import {type View,dissolve,sparkle,line,halo} from './light.ts'
 import {type Flight} from './causeway.ts'
-import {type Vec} from './origami.ts'
+import {type Vec,plus,mul,delta,unit,cross} from './origami.ts'
 import {orbitPoint,rings} from './viaduct.ts'
 import {dock} from './prow.ts'
-
-export const cast=140.31,landing=141.38
+import {cast,landing,reply,carvedTip} from './filaments.ts'
+export {cast,landing}
 export const beacon:Vec=[0,556,-1740]
 export const root:Vec=[0,126,-1740]
+
+// With WebGL switched off, project the same cone as the sky shader.
+// Draw before the islands so the wave passes behind the skyline.
+export function solarRing(c:C,g:Flight,t:number){
+  if(t<=reply)return
+  const axis=unit(delta(beacon,g.camera))
+  const X=unit(cross(axis,[0,1,0])),Y=cross(X,axis)
+  const dt=t-reply,arc=dt*(.327+.124*dt)
+  function pos(a:number,u:number){
+    const r=Math.tan(2*Math.asin(.5*Math.max(0,u)))
+    const point=plus(axis,plus(mul(X,r*Math.cos(a)),mul(Y,r*Math.sin(a))))
+    return {xy:g.pixel(plus(g.camera,mul(point,1100))),alpha:ease(.002,.144,point[1])}
+  }
+  dissolve(c,ease(0,.112,dt),()=>{
+    c.globalCompositeOperation='screen'
+    c.lineCap='butt'
+    for(const [r,weight,ink] of [
+      [-.071,.132,'#358dc533'],[-.054,.11,'#63c5f949'],[-.043,.019,'#f3bc7635'],
+      [0,.14,'#ffd58913'],[0,.087,'#eba53450'],[.003,.056,'#fcb06f49'],
+      [.008,.029,'#ffe07680'],[.015,.009,'#ffcc96aa']
+    ] as const){
+      if(r+arc<0)continue
+      let last=pos(0,r+arc)
+      for(let j=1;j<=96;j++){
+        const q=pos(j*TAU/96,r+arc)
+        dissolve(c,Math.min(q.alpha,last.alpha),()=>line(c,last.xy,q.xy,g.f*Math.min(weight,arc),ink))
+        last=q
+      }
+    }
+    c.lineCap='round'
+    for(let j=0;j<37;j++){
+      const angle=j*TAU/37+dt*.016
+      const a=pos(angle,arc-.17),b=pos(angle,arc+.071+rand(j*447)*.142)
+      dissolve(c,Math.min(a.alpha,b.alpha),()=>{
+        line(c,a.xy,b.xy,g.f*.022,'#fff4b533')
+        line(c,a.xy,b.xy,g.f*.006,'#ffedbd63')
+      })
+    }
+  })
+}
 
 // The spark takes off from the actual carved tip. In portrait the bow
 // is directly below the city, so give its trajectory more room to arc.
 export function signal(v:View,t:number,g:Flight,u:number):Point{
   const {x,y,k,angle}=dock(v,g,t)
-  const a=x+k*(181*Math.cos(angle)+116*Math.sin(angle))
-  const b=y+k*(181*Math.sin(angle)-116*Math.cos(angle))
+  const [u0,v0]=carvedTip
+  const a=x+k*((u0-447)*Math.cos(angle)-(v0-482)*Math.sin(angle))
+  const b=y+k*((u0-447)*Math.sin(angle)+(v0-482)*Math.cos(angle))
   const d=g.world(root)
   const e=1-(1-u)**1.72
   const height=4*e*(1-e)
@@ -55,7 +96,7 @@ function courier(c:C,v:View,t:number,g:Flight){
   }
 }
 
-const climb=(t:number)=>sat((t-landing)/1.279)
+const climb=(t:number)=>sat((t-landing)/(reply-landing))
 function spire(c:C,t:number,g:Flight){
   const p=g.world(root),f=g.f/p.z
   const entry=windowed(t,141.19,141.4,141.51,142.11)
