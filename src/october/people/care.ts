@@ -97,6 +97,8 @@ export const patient:Shot=(c,w,h,t,a,low)=>{
   alpha(c,ease(115.27,116.84,t),()=>{
     board(c,t)
   })
+  // The nearer chair moves past the frame faster than the wall behind it.
+  c.translate(235*pan,0)
   reader(c,a['people-reader'],t)
   c.restore()
 }
