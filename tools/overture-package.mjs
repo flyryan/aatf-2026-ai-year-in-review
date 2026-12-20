@@ -20,7 +20,7 @@ const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler
   filmCover(releasePage(html),cuts.slice(1,cuts.indexOf(latest)+1))}}]:[]
 await build({plugins,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
 const read=name=>readFileSync(join(outDir,name),'utf8')
-const mime={'.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.otf':'font/otf','.woff2':'font/woff2'}
+const mime={'.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2'}
 const inline=name=>{
   if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
   const bytes=readFileSync(film&&name===audio?master:join('public',name))

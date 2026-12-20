@@ -263,8 +263,8 @@ with sync_playwright() as pw:
             if opts.boundaries:
                 part,frame=divmod(i,12*fps)
                 time=cuts[part]-6+frame/fps
-            data=page.evaluate("""([t,w,h])=>{
-                window.capture(t,w,h)
+            data=page.evaluate("""async ([t,w,h])=>{
+                await window.capture(t,w,h)
                 return document.getElementById("screen").toDataURL("image/jpeg",.965).split(",")[1]
             }""",[time,w,h])
             proc.stdin.write(b64decode(data))

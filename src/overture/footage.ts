@@ -1,0 +1,99 @@
+import {resource} from './stream.ts'
+
+// A documentary insert follows the film's audio clock. The picture carries
+// no audio track. Its synchronized sound is in the ordinary stereo master.
+export class Footage {
+  private path:string
+  private fps:number
+  private duration:number
+  private loading?:Promise<void>
+  private video?:HTMLVideoElement
+  private manual=false
+  private redraw?:()=>void
+
+  constructor(path:string,fps:number,frames:number){
+    this.path=path
+    this.fps=fps
+    this.duration=frames/fps
+  }
+
+  // Hosted films call this with the shot's other art. Never fetch a later
+  // interview just to display the cover, or ask a phone to play two voices.
+  prepare(){
+    if(this.loading)return this.loading
+    const v=this.video=document.createElement('video')
+    v.muted=true
+    v.playsInline=true
+    v.preload='auto'
+    v.onseeked=()=>{this.redraw?.()}
+    this.loading=new Promise<void>(resolve=>{
+      // Data Saver can defer a loadeddata event until the first play.
+      const timer=window.setTimeout(resolve,5000)
+      function finish(){clearTimeout(timer);resolve()}
+      v.addEventListener('loadeddata',finish,{once:true})
+      v.addEventListener('error',finish,{once:true})
+      v.src=resource(this.path)
+    })
+    return this.loading
+  }
+
+  frame(still:HTMLImageElement,low:boolean){
+    const v=this.video
+    return !low&&v&&!v.error&&v.readyState>=2?v:still
+  }
+
+  pause(){
+    if(this.video&&!this.video.paused)this.video.pause()
+    this.redraw=undefined
+  }
+
+  // Request the middle of an exposure so a fractional seek cannot land
+  // on the adjacent frame when the browser quantizes presentation times.
+  private exposure(t:number){
+    return (Math.floor(Math.max(0,Math.min(t,this.duration-1/this.fps))*this.fps+1e-6)+.5)/this.fps
+  }
+
+  sync(t:number,running:boolean,redraw:()=>void){
+    const v=this.video
+    if(!v||v.error)return
+    if(!this.visible(t)){this.pause();return}
+    const play=running&&t>=0&&t<this.duration&&!this.manual
+    this.redraw=running?undefined:redraw
+    if(!play&&!v.paused)v.pause()
+    if(v.readyState>=1&&!v.seeking){
+      const target=this.exposure(t)
+      if(Math.abs(v.currentTime-target)>(play?.075:.002))v.currentTime=target
+    }
+    // In low-power mode muted play can be disallowed. Keep sampling the
+    // source at the score position instead of freezing on the poster.
+    if(play&&v.paused)v.play().catch(err=>{
+      if(err.name==='NotAllowedError')this.manual=true
+    })
+  }
+
+  // Frame exports do not play in real time. Wait for the original frame
+  // at the requested instant even after an out-of-order seek.
+  async capture(t:number){
+    await this.prepare()
+    const v=this.video!
+    this.pause()
+    if(v.error||v.readyState<1)throw Error('Cannot decode '+this.path)
+    const target=this.exposure(t)
+    if(Math.abs(v.currentTime-target)<.0001&&!v.seeking&&v.readyState>=2)return
+    await new Promise<void>((resolve,reject)=>{
+      const timer=window.setTimeout(fail,5000)
+      function clear(){
+        clearTimeout(timer)
+        v.removeEventListener('seeked',done)
+        v.removeEventListener('error',fail)
+      }
+      function done(){clear();resolve()}
+      function fail(){clear();reject(Error('Cannot seek '+v.currentSrc.slice(0,60)))}
+      v.addEventListener('seeked',done)
+      v.addEventListener('error',fail)
+      v.currentTime=target
+    })
+  }
+
+  visible(t:number){return t>=-.6&&t<=this.duration+.6}
+}

@@ -29,7 +29,7 @@ const cels={}
 const copy=(from,name)=>{
   mkdirSync(dirname(dest(name)),{recursive:true})
   copyFileSync(join(from,name),dest(name))
-  if(/\.(webp|avif|jpg)$/.test(name)&&!name.startsWith('brand/')){
+  if(/\.(webp|avif|jpg|mp4)$/.test(name)&&!name.startsWith('brand/')){
     const data=readFileSync(dest(name))
     cels[name]=[createHash('sha256').update(data).digest('hex').slice(0,16),data.length]
   }

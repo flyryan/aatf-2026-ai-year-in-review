@@ -1,4 +1,5 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
+import type {Footage} from './footage.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -13,12 +14,13 @@ interface Options {
   playLabel:string
   startAt?:number
   score:string
+  excerpt?:{at:number,clip:Footage}
   ready?(jump:(offset:number)=>void):void
   notes?(panel:HTMLDialogElement,time:number):void
 }
 
 export function player(options:Options){
-  const {length,cues}=options
+  const {length,cues,excerpt}=options
   const grab=(id:string)=>document.getElementById(id)!
   const button=(id:string)=>grab(id) as HTMLButtonElement
   const el=grab('screen') as HTMLCanvasElement
@@ -144,6 +146,10 @@ export function player(options:Options){
     position(time)
     if(buffering)return
     still?.classList.remove('waiting')
+    if(excerpt){
+      if(reduced)excerpt.clip.pause()
+      else excerpt.clip.sync(time-excerpt.at,playing,render)
+    }
     film.frameAt(time,reduced)
     let idx=cues.length-1
     while(idx>0&&cues[idx][0]>time)idx--
@@ -163,6 +169,7 @@ export function player(options:Options){
   }
   function pause(){
     playing=false;audio.pause()
+    excerpt?.clip.pause()
     cancelAnimationFrame(frame)
     state()
   }
@@ -235,6 +242,7 @@ export function player(options:Options){
       audio.play().catch(()=>{})
     }
     audio.pause()
+    excerpt?.clip.pause()
     el.setAttribute('aria-busy','true')
     render()
     notice=window.setTimeout(()=>{
@@ -463,6 +471,9 @@ export function player(options:Options){
       cancelAnimationFrame(frame)
       const capture=(t:number,w?:number,h?:number,low=false)=>{
         if(w&&h&&(el.width!==w||el.height!==h))film!.resize(w,h)
+        if(!low&&excerpt?.clip.visible(t-excerpt.at)){
+          return excerpt.clip.capture(t-excerpt.at).then(()=>film!.frameAt(t,false))
+        }
         film!.frameAt(t,low)
       }
       Object.assign(window,{capture})
