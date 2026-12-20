@@ -32,9 +32,10 @@ art = s.ROOT / "art/riemann"
 edit = json.loads((art / "edit.json").read_text())
 duration, cuts = edit["duration"], edit["cuts"]
 insert = edit["interview"]["duration"]
+hold = edit["hold"]["duration"]
 # Keep the original bar numbers. Five measures enter at the caesura
 # between bars 18 and 19. The bows on either side keep their duration.
-cues = {key: value - (insert if value > cuts["outlook"] else 0)
+cues = {key: value - (hold if value >= cuts["spark"] else 0) - (insert if value > cuts["outlook"] else 0)
         for key, value in cuts.items() if key not in {"days", "outlook"}}
 bars, melody = orch.read_sheet(art / "Tomorrow.abc", 138, 79)
 play = partial(orch.voice, beat=1, clock=lambda seconds: seconds)
@@ -601,7 +602,7 @@ def interview():
     """Five two-second bars in D, under the original voice."""
     # The first open fifth answers the A suspended at the end of bar 18.
     # Return to G as the dial turns.
-    start = cuts["numberphile"]
+    start = cues["numberphile"]
     assert start + insert == at(19) and insert == 10
     for i, name in enumerate(("D5", "Gmaj7/D", "Bm7", "D/F#", "Asus4")):
         bass, cello, low, alto, high, top, _ = voicings[name]
@@ -626,7 +627,8 @@ def interview():
 
 def perform():
     seats()
-    o.FRAMES = (duration + 2) * sr
+    played = duration - hold
+    o.FRAMES = (played + 2) * sr
     o.mix = np.zeros((o.FRAMES, 2))
     o.hall = np.zeros_like(o.mix)
     o.room = np.zeros_like(o.mix)
@@ -643,9 +645,9 @@ def perform():
     t = np.arange(len(x)) / sr
     # Cut through the orchestra, including the hall returns, just as
     # the switch snaps. Only the footnote brings the music back.
-    level = 1 - s.smooth((t-edit["switchOff"]+.048)/.051) + s.smooth((t-27.99)/.059)
-    level *= s.smooth(t/.15) * s.smooth((duration-.018-t)/.639)
-    base = t - np.clip(t - cuts["numberphile"], 0, insert)
+    level = 1 - s.smooth((t-edit["switchOff"]+.048)/.051) + s.smooth((t-cues["spark"]+.01)/.059)
+    level *= s.smooth(t/.15) * s.smooth((played-.018-t)/.639)
+    base = t - np.clip(t - cues["numberphile"], 0, insert)
     width = np.interp(base, [0, 10, 15, 30, 34, 43, 52, 58, 64, 69, 81, 95, 97.5, 98.7, 105, 118, 124, 144],
                       [.92, .94, 1.16, .64, 1.28, 1.14, 1.22, 1.23, .96, 1.1, 1.15, 1.28, .73, 1.3, 1.13, 1.2, 1.28, 1.32])
     # Gently balance the distant brass and the close microphones. Below
@@ -657,15 +659,19 @@ def perform():
     side = signal.sosfilt(signal.butter(1, 98, btype="highpass", fs=sr, output="sos"), side)
     x[:, 0], x[:, 1] = mid+side, mid-side
     x *= level[:, None] * .724
+    # Insert the additional rest after rendering the hall. This keeps
+    # the reverberation, bow attacks and note lengths of the original.
+    pause = round(edit["hold"]["at"] * sr)
+    x = np.concatenate((x[:pause], np.zeros((hold * sr, 2)), x[pause:]))
     assert len(x) == duration*sr and np.isfinite(x).all()
-    assert not np.any(x[cues["black"]*sr:(cues["spark"]-1)*sr])
+    assert not np.any(x[cuts["black"]*sr:(cuts["spark"]-1)*sr])
     assert np.max(abs(x)) < .97, "Clipping before the mix"
     return x
 
 
 def check_performance(score):
     def power(a, b):
-        offset = insert if a >= cues["numberphile"] else 0
+        offset = (hold if a >= cues["spark"] else 0) + (insert if a >= cues["numberphile"] else 0)
         return np.mean(score[round(sr*(offset+a)):round(sr*(offset+b))]**2)
 
     # Keep both the held breath and the lift, even after a re-orchestration.

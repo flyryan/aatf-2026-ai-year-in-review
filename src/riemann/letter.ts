@@ -31,16 +31,12 @@ function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number){
   const a=x-width/2,b=y-(height*.5-8.6)*k
   c.save()
   c.translate(a,b);c.scale(k,k)
-  // One colour for the entire quotation. A fine dark edge keeps the
-  // strokes legible as the ink and paper pass through the same grey.
+  // Fill the original paths directly. No stroke, shadow or traveling mask.
   const grey=Math.round(light*255)
   c.fillStyle='rgb('+grey+','+grey+','+grey+')'
-  c.lineJoin='round';c.lineWidth=.69
-  c.strokeStyle='rgba(0,0,0,'+3.88*light*(1-light)+')'
   for(const [j,row] of rows.entries())for(const [i,u] of row){
     c.save();c.translate(u,j*advance)
     const path=forms[i]??=new Path2D(remark.phrases[i].d)
-    if(light>0&&light<1)c.stroke(path)
     c.fill(path)
     c.restore()
   }
@@ -74,49 +70,55 @@ export function announcement({w,h,portrait}:View){
   const start=Math.min(696,w*.846,h*(portrait?.658:.808))
   const ratio=portrait?.724:.483
   const top=h*.544-start*(ratio/2+159/650)
-  return {start,ratio,when:top-start*.083}
+  return {start,ratio,when:top-start*.083,width:start*.844,x:w*.5,y:h*.544}
 }
 
 // The first chirp leads the post. Over the same 3.5 seconds the
 // paper fades to black and all six runs of type fade to white.
-const {post:sent,letter:turn}=edit.cuts
-const startFade=turn-1.35,settled=startFade+3.5
+const {post:sent,letter:turn,spark}=edit.cuts
+const settled=edit.hold.at,startFade=settled-3.5
 export const arrival=(t:number)=>ease(sent+2/60,sent+.35,t)
 export function exposure(t:number){
   const white=ease(startFade,settled,t)
   return {
     post:1-ease(startFade,turn+.17,t),
     paper:1-white,white,
-    move:ease(turn+.28,settled,t),
-    by:windowed(t,settled+1,settled+1.66,27.36,28.2)
+    by:windowed(t,settled+1,settled+2.17,spark-.64,spark+.2)
   }
+}
+// Once the attribution settles, take a separate seven seconds to lean
+// toward the footnote. The camera stays locked through the whole fade.
+export function framing(v:View,t:number){
+  const a=announcement(v)
+  const u=ease(settled+2.17,spark-.7,t)
+  const target=Math.min(v.w*(v.portrait?.834:.605),v.h*(v.portrait?.7:1.066))
+  const width=a.width*(Math.max(1,target/a.width)**u)
+  return {...a,width,y:mix(a.y,.461*v.h,u)}
 }
 export function letter(c:C,v:View,t:number){
   const {w,h,portrait}=v
-  const {start,ratio,when}=announcement(v)
+  const {start,ratio,when,width,x,y}=framing(v,t)
   const q=exposure(t)
-  const next=ease(26.92,29.32,t)*(1-ease(29.85,30.72,t))
-  const x=w*.5,at=h*.544,H=start*ratio
+  const beat=t-spark
+  const next=ease(-1.08,1.32,beat)*(1-ease(1.85,2.72,beat))
+  const H=start*ratio
   const a=arrival(t)
   dissolve(c,a*q.post,()=>{
     text(c,'The next day',x,when,start*.051,'#ffd27c','600 Jet','center')
   })
   dissolve(c,a*q.post,()=>{
-    c.translate(x,at);post(c,start,H)
+    c.translate(x,y);post(c,start,H)
   })
-  const width=mix(start*.844,Math.min(w*(portrait?.852:.738),h*(portrait?.79:1.32)),q.move)
-  const y=h*mix(.544,.454,q.move)
   dissolve(c,a*q.paper,()=>{
-    const frame=width/.844
     const rect=new Path2D()
-    rect.roundRect(x-frame/2,y-frame*ratio/2,frame,frame*ratio,15.2*frame/start)
+    rect.roundRect(x-start/2,y-H/2,start,H,15.2)
     c.fillStyle=c.createPattern(paper(),'repeat')!
     c.fill(rect)
     c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
     c.fill(rect)
   })
   c.save()
-  c.globalAlpha=a*(1-ease(27.33,28.85,t))
+  c.globalAlpha=a*(1-ease(-.67,.85,beat))
   const {marker,creditY}=note(c,x,y,width,portrait,q.white)
   dissolve(c,q.by,()=>{
     const em=portrait?Math.min(width*.064,46):Math.min(width*.047,43)
@@ -126,14 +128,14 @@ export function letter(c:C,v:View,t:number){
   })
   c.restore()
   if(next>0){
-    const flow=ease(28.21,30.12,t),sx=mix(marker[0],w*.5,flow),sy=mix(marker[1],h*.5,flow)
+    const flow=ease(.21,2.12,beat),sx=mix(marker[0],w*.5,flow),sy=mix(marker[1],h*.5,flow)
     c.save()
     c.globalCompositeOperation='screen'
     c.globalAlpha=next
     halo(c,sx,sy,next*205,next*215)
     halo(c,sx,sy,next*358,next*13,'white')
     sparkle(c,sx,sy,5+next*35,.37*(1-next))
-    const length=h*ease(28.96,30.2,t)
+    const length=h*ease(.96,2.2,beat)
     const g=tint(c,0,sy-length,0,sy+length,'#fff6b600','#ffd56a','#ffffd4','#ffedab','#fffaae00')
     for(const [r,a] of [[26,.048],[9,.13],[2,1]])dissolve(c,a,()=>line(c,[sx,sy-length],[sx,sy+length],r,g))
     c.restore()

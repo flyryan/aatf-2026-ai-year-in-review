@@ -16,7 +16,7 @@ import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
 import {television} from './switch.ts'
-import {stageTime,credit} from './interview.ts'
+import {stageTime,sceneTime,credit} from './interview.ts'
 import {clock,dialCamera,clearDials} from './ephemeris.ts'
 import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
@@ -95,7 +95,7 @@ export class Riemann{
     // Start at the same end of the bridge as the first frame. A closer
     // crop of the pub makes the camera jump backwards on Play.
     const elapsed=poster?0:reduced?stillTime(seconds):seconds
-    const t=stageTime(elapsed)
+    const t=stageTime(elapsed),sky=sceneTime(elapsed)
     if((reduced||poster)&&this.still===elapsed)return
     this.still=reduced||poster?elapsed:undefined
     c.save()
@@ -116,7 +116,7 @@ export class Riemann{
       })
     }
     if(t>=29.6&&t<34.84)observatory(c,v,t,this.art)
-    if(t>=18&&t<30.72)letter(c,v,t)
+    if(t>=18&&t<30.72)letter(c,v,elapsed)
     if(t>=34.05&&t<69){
       c.save()
       if(t<34.84){
@@ -125,10 +125,10 @@ export class Riemann{
         c.beginPath();c.ellipse(f.x,f.y,r,r*.9696,0,0,TAU);c.clip()
       }
       const {x,y,k}=dialCamera(v,t,elapsed),s=dialCamera(v,Math.min(50.66,t),elapsed)
-      if(t<53.22)universe(c,this.art,v,s.x,s.y,elapsed,.27*ease(34,37.9,t)+.018*(elapsed-37),.45*ease(34.2,37.24,t)+.022*(elapsed-37))
+      if(t<53.22)universe(c,this.art,v,s.x,s.y,sky,.27*ease(34,37.9,t)+.018*(sky-37),.45*ease(34.2,37.24,t)+.022*(sky-37))
       if(t>50.63)highair(c,v,t,this.art)
       if(t<52.85){
-        sparks(c,x,y,405*k,elapsed,.03*elapsed,.23,ease(35,36.5,t)*(1-ease(51.15,52.8,t)))
+        sparks(c,x,y,405*k,sky,.03*sky,.23,ease(35,36.5,t)*(1-ease(51.15,52.8,t)))
         clock(c,v,t,this.art,elapsed,reduced)
       }
       vignette(c,v,.49)

@@ -164,8 +164,12 @@ def evening(f, _):
     x = f.air(t, 123, 516) + .114*f.air(t, 765, 4030)
     f.add(turn-1.155, x, -46.2, (-.17, .24), 1.34, 1.96, .067)
     pressure(f, turn+.015, 26, -40.3, 2.14)
-    t = sec(7.827)
+    t = sec(7.827+music.hold)
     f.add(20.23, f.air(t, 88, 366), -50, 0, 1.17, 1.26, 0)
+    # A distant resonance creeps in under the long approach to the
+    # footnote. Leave the first second of white type completely alone.
+    for side in (-1, 1):
+        f.gleam(edit["spark"]-8.08, 8.08, -47.6, .55*side, 38, .025*side)
 
 
 def horizon(f, q):
@@ -190,7 +194,7 @@ def horizon(f, q):
     glint(f, 34.021, 86, -32.4, 0, 1.683, True)
     # Break into the dial. The outward spokes continue the voice of the
     # lamps high above the percussion in the score.
-    pressure(f, edit["crossing"], 26, -20.87, 3.478)
+    pressure(f, music.cues["crossing"], 26, -20.87, 3.478)
     for side in (-1, 1):
         f.add(34.025, clip("crystal", .358+.073*side, 880, 9910, .036, 1.458),
               -33.3, (side*.045, side*.784), .29, 1.72, .28)
@@ -553,7 +557,9 @@ def effects():
     # flight. Track uses two seconds of pre-roll for backward envelopes.
     bus = np.zeros(((duration+2)*sr, 2))
     for i, perform in enumerate((evening, horizon, clocks, waltz, fracture, checks, anthem, causeway, flight)):
-        offset = 0 if perform in (evening, horizon, clocks) else music.insert
+        offset = 0 if perform is evening else music.hold
+        if perform not in (evening, horizon, clocks):
+            offset += music.insert
         perform(fx.Track(bus[offset*sr:], 20261119+i), q)
     numberphile(fx.Track(bus, 20261015))
     out = music.o.band(bus[sr*2:], 27, 15800)
@@ -593,6 +599,7 @@ def check_mix(x, foley):
         else:
             assert loss > -4.5 and sfx > -55 and level > -49
     for at in [34, 71.7, 89.51, 97.91, 123.75, 128.33, 130.92, 132.75, 142.66]:
+        at += music.hold
         if at > edit["numberphile"]:
             at += music.insert
         assert rms(foley[round(sr*at):round(sr*(at+.19))]) > -37

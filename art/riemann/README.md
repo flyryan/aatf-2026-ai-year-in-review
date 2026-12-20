@@ -1,6 +1,6 @@
 # Riemann · November 19–21
 
-A standalone 2:34 scene for the November chapter. All times here start at
+A standalone 2:40 scene for the November chapter. All times here start at
 the first frame on the river. The [edit](edit.json) gives the timing in
 seconds. The [source list](../../riemann.html#notes) travels with the
 viewer. Keep it and the [music credit](credit.txt) in the full cut.
@@ -11,18 +11,18 @@ Carry the preceding story’s momentum into the reflections on the water.
 The opening ten bars accelerate from roughly 138 to 169 beats per minute.
 Let the room, music and light stop together at 0:16. There are two seconds
 of black, then only the announcement, with room to read it. The fifth note
-of the theme finally arrives as the footnote comes alight at 0:28.
+of the theme finally arrives as the footnote comes alight at 0:34.
 
-Leave space after the certification. At 1:48, pinpoints of light form
+Leave space after the certification. At 1:54, pinpoints of light form
 “PROVED” around the rose window. Let the flight run without captions after Ken Ono’s reaction.
 Skunky passes the light from his paw to the bow and the central spire
-answers. The camera is still moving at 2:34. For the next shot, start
+answers. The camera is still moving at 2:40. For the next shot, start
 from that last frame and carry the E major pulse across the join.
 
 The [score](../../tools/riemann-score.py) places the final downbeat
-at 2:32.660. The beat is 427.5 ms long.
+at 2:38.660. The beat is 427.5 ms long.
 Bring the next cue in under the sustained E major chord on beat two
-at 2:33.0875, before the standalone fade begins at 2:33.343. The next
+at 2:39.0875, before the standalone fade begins at 2:39.343. The next
 downbeat falls 370 ms into the following shot.
 
 The [listening guide](foley/README.md) covers individual sound cues.
@@ -33,10 +33,12 @@ The [listening guide](foley/README.md) covers individual sound cues.
   are illustrations. No one in the pub is identified by their likeness.
 - Scott Armstrong shared the announcement. Levent Alpöge wrote it. The
   camera moves from the post to a sentence set in the original PDF’s
-  letterforms. [The extraction script](../../tools/riemann-note.mjs)
+  letterforms. The ink and page exchange colours over 3.5 seconds.
+  The name follows a second later. Only then does the camera approach
+  the footnote. [The extraction script](../../tools/riemann-note.mjs)
   takes a local copy of the PDF and preserves its footnote marker.
 - The dial holds the [Numberphile clip](numberphile.json) from
-  0:44 to 0:52.96. Tao wondered whether people and AI might make further
+  0:50 to 0:58.96. Tao wondered whether people and AI might make further
   progress together in 2050. He left the date of a full proof open. The
   dial turns from the 24 years until 2050 to the 36 days between the
   interview’s release and the announcement.
@@ -53,7 +55,7 @@ The [listening guide](foley/README.md) covers individual sound cues.
 Run from the repository root. The shipped paintings and AAC are already
 in the repository. Open `AATF-2026-Riemann.html` after building to
 watch locally. The player works offline. For a quick review, append
-`#t=16` for the blackout, `#t=43` for Tao, `#t=100` for the certification or `#t=131`
+`#t=16` for the blackout, `#t=49` for Tao, `#t=106` for the certification or `#t=137`
 for the last flight.
 
 ```sh
@@ -86,7 +88,7 @@ uv run --python 3.10 tests/riemann-prints.py
 
 Keep the two compositions separate. The portrait camera, labels and
 line breaks are laid out again at capture time. Each print contains
-9,240 native frames at 60 fps. The print check decodes both films,
+9,600 native frames at 60 fps. The print check decodes both films,
 checks the cut points and the blackout, and compares the AAC packets
 with the player. It also checks the movement inside the dial against
 all 224 frames of the interview. Each original frame should last two

@@ -36,6 +36,47 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   const duration=await page.evaluate(()=>music.duration)
   assert.ok(Math.abs(duration-edit.duration)<.05)
+  // Use the six paths in the isolated quotation to check the actual
+  // rendered lettering, including the midpoint where greys coincide.
+  await page.evaluate(async()=>{
+    const canvas=document.querySelector('#screen'),c=canvas.getContext('2d')
+    const {fill,stroke}=c
+    const paths=new Map()
+    let recording=false,seen=0
+    const inks=new Set()
+    c.fill=function(path){
+      if(path instanceof Path2D){
+        const m=this.getTransform()
+        const pose=[m.a,m.b,m.c,m.d,m.e,m.f].join(',')
+        if(recording)paths.set(path,pose)
+        if(paths.has(path)){
+          if(paths.get(path)!==pose)throw Error('Camera moved during the fade')
+          if(typeof this.fillStyle!=='string')throw Error('Wipe on the quote')
+          inks.add(this.fillStyle)
+          seen++
+        }
+      }
+      return fill.apply(this,arguments)
+    }
+    c.stroke=function(path){
+      if(paths.has(path))throw Error('Outline on the quote')
+      return stroke.apply(this,arguments)
+    }
+    try{
+      for(const [w,h] of [[960,540],[390,844]]){
+        paths.clear()
+        recording=true
+        await window.capture(24,w,h)
+        recording=false
+        if(paths.size!==6)throw Error('Missing words on black')
+        for(const t of [19,20.25,21.5,22,22.5,23.75,24.75,25.9]){
+          seen=0;inks.clear()
+          await window.capture(t,w,h)
+          if(seen!==6||inks.size!==1)throw Error('Uneven fade at '+t)
+        }
+      }
+    }finally{c.fill=fill;c.stroke=stroke}
+  })
   // The camera must not jump backwards from the poster to the opening.
   // Compare only the far bank and water clear of the caption gradient.
   await page.evaluate(async()=>{
@@ -87,7 +128,7 @@ try{
   await page.waitForFunction(()=>music.currentTime>.2)
   await page.keyboard.press('k')
   assert.equal(await page.evaluate(()=>music.paused&&!music.muted),true)
-  assert.match(await seek(146),/city/)
+  assert.match(await seek(edit.cuts.dawn+9),/city/)
   assert.match(await seek(2),/mathematicians/)
   assert.match(await seek(17),/dark/)
   assert.match(await seek(19),/Armstrong/)
@@ -107,11 +148,11 @@ try{
     await page.waitForFunction(()=>music.paused&&interview.paused)
     await seek(start+.32)
     await page.waitForFunction(()=>interview.paused&&!interview.seeking&&Math.abs(interview.currentTime-.32)<.05)
-    assert.match(await seek(56),/36 days/)
+    assert.match(await seek(edit.cuts.days+1),/36 days/)
     assert.ok(await page.evaluate(()=>interview.paused))
   }
-  assert.match(await seek(92),/175,187/)
-  assert.match(await seek(111),/Proved/)
+  assert.match(await seek(edit.cuts.loom+5),/175,187/)
+  assert.match(await seek(edit.cuts.theorem+3),/Proved/)
   await press('info')
   assert.ok(await page.locator('#notes[open] a').count()>=18)
   await press('close')
@@ -127,7 +168,7 @@ try{
   if(canvas)assert.ok(await page.evaluate(()=>window.fallback))
   console.log('Offline controls, cues, audio, seek and replay passed',browser.browserType().name(),canvas?'(canvas)':'')
   for(const size of [[800,450],[516,531],[344,614],[340,742],[700,579],[921,401]]){
-    const {minimum,total,word,at}=await page.evaluate(contrast,size)
+    const {minimum,total,word,at}=await page.evaluate(contrast,[...size,edit.hold.duration])
     assert.ok(total>85,'too few captions sampled')
     assert.ok(minimum>=4.5,size+' low contrast under '+word+' at '+at+'s ('+minimum+')')
     console.log(size.join('×'),total,'lines, minimum',minimum.toFixed(2),'at',at)
@@ -137,7 +178,7 @@ try{
 
 // Draw the real captions into a separate mask. Sample the moving scene
 // through the solid interiors of the letters only, omitting fade frames.
-async function contrast([width,height]){
+async function contrast([width,height,hold]){
   const screen=document.querySelector('#screen')
   const film=screen.getContext('2d')
   function scratch(){
@@ -169,7 +210,7 @@ async function contrast([width,height]){
       boxes.length=0
       ink.resetTransform()
       ink.clearRect(0,0,width,height)
-      await window.capture(at,width,height)
+      await window.capture(at>=37?at+hold:at,width,height)
       image.drawImage(screen,0,0)
       const bg=image.getImageData(0,0,width,height).data
       const fg=ink.getImageData(0,0,width,height).data

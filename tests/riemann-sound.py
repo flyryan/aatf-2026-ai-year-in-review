@@ -119,8 +119,9 @@ def check_stems():
         assert np.corrcoef(source[chunk], speech[chunk])[0, 1] > .97
     assert relative > 8
     print(f"Numberphile in sync at {first:.2f}, voice {relative:.1f} dB above orchestra")
-    offset = edit["interview"]["duration"]
-    assert gain(q["receive"]) > 2.1
+    hold = edit["hold"]["duration"]
+    offset = hold+edit["interview"]["duration"]
+    assert gain(q["receive"]+hold) > 2.1
     assert gain(q["shatter"]+offset) > 23
     assert gain(q["impact"]+offset) > 6
     for lamp in q["primes"]:

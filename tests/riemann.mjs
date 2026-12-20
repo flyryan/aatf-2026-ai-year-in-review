@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs'
 import {view} from '../src/riemann/light.ts'
 import {bound,lights,glass} from '../src/october/shutters.ts'
 import {years,days,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
-import {stageTime,filmTime,imageLevel,comparison,excerpt,lastFrame,outlook} from '../src/riemann/interview.ts'
+import edit from '../art/riemann/edit.json' with {type:'json'}
+import {stageTime,sceneTime,filmTime,imageLevel,comparison,excerpt,lastFrame,outlook} from '../src/riemann/interview.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {pubCamera,pint} from '../src/riemann/tavern.ts'
@@ -79,9 +80,9 @@ test('the last pub light is followed by darkness, Armstrong’s post, then Alpö
 })
 
 test('the October limits close on the axis before the crossing',()=>{
-  assert.equal(stop(cuts.iris),bound(29))
-  assert.equal(stop(cuts.iris),160.5)
-  assert.equal(stop(cuts.crossing),0)
+  assert.equal(stop(stageTime(cuts.iris)),bound(29))
+  assert.equal(stop(stageTime(cuts.iris)),160.5)
+  assert.equal(stop(stageTime(cuts.crossing)),0)
   assert.ok(lights.every(({x})=>x===glass.x))
   for(let i=0;i<400;i++)assert.ok(stop(30+i/100)>=stop(30+(i+1)/100))
   for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
@@ -112,7 +113,7 @@ test('one lamp per year, then one lamp per day between the interview and announc
 })
 
 test('Numberphile plays at native speed in the stationary glass before 24 years turns into 36 days',()=>{
-  assert.equal(excerpt.at,44)
+  assert.equal(excerpt.at,50)
   assert.equal(lastFrame-excerpt.at,8.96)
   assert.equal(outlook,24)
   assert.equal(days,36)
@@ -129,14 +130,14 @@ test('Numberphile plays at native speed in the stationary glass before 24 years 
       assert.equal(imageLevel(s),1)
       assert.deepEqual(dial(s),locked)
     }
-    for(let t=excerpt.at;t<55.12;t+=.02){
+    for(let t=excerpt.at;t<cuts.days+.12;t+=.02){
       assert.ok(Math.abs(dial(t).roll)<1e-10&&Math.abs(dial(t).twist-Math.PI)<1e-10)
     }
   }
-  assert.equal(imageLevel(53.2),0)
-  assert.equal(comparison(54.4),0)
-  assert.equal(comparison(55.12),1)
-  const caption=t=>copyAt(t,1280,720).words
+  assert.equal(imageLevel(cuts.outlook+.2),0)
+  assert.equal(comparison(cuts.days-.6),0)
+  assert.equal(comparison(cuts.days+.12),1)
+  const caption=t=>copyAt(t+edit.hold.duration,1280,720).words
   assert.equal(caption(48.05),'On the Riemann hypothesis')
   assert.ok(!caption(51).includes('Who knows'))
   assert.ok(caption(52.5).includes('Who knows'))
@@ -148,7 +149,8 @@ test('the orbit leaves room for the captions right up to the flight out of the d
     const v=view(w,h)
     for(const [start,end,space] of [[36.46,42.15,.35],[43.89,53.35,.35],[54.94,60.81,.39]]){
       for(let t=start;t<end;t+=1/60){
-        const {x,y,k}=dialCamera(v,stageTime(t),t)
+        const at=t+edit.hold.duration
+        const {x,y,k}=dialCamera(v,stageTime(at),at)
         const radius=525*k // outer band plus its raised edge
         if(v.portrait){
           assert.ok(y-radius>v.h*space,'orbit behind type at '+t)
@@ -745,7 +747,7 @@ test('each headline has identical words on a phone and leaves a beat before the 
     const phone=copyAt(t,390,844)
     assert.equal(desktop.words,phone.words,'mismatched copy at '+t)
     assert.equal(shade,phone.shade)
-    if(t>=36.3&&t<106.82)assert.ok(shade>=.875,'shadow blink at '+t)
+    if(sceneTime(t)>=36.3&&sceneTime(t)<106.82)assert.ok(shade>=.875,'shadow blink at '+t)
     if(!words){pause++;continue}
     if(prior&&!words.startsWith(prior)&&!prior.startsWith(words)){
       assert.ok(pause>=12,'missing hold before '+words)
@@ -756,15 +758,15 @@ test('each headline has identical words on a phone and leaves a beat before the 
   assert.equal(headlines,15)
 })
 test('reduced motion keeps Skunky in frame for the catch and waits for each second line',()=>{
-  assert.ok(stillTime(32.6)>32.4&&stillTime(32.6)<33.49)
-  assert.ok(stillTime(37)<readEnd&&stillTime(40)>readEnd)
+  assert.ok(stageTime(stillTime(38.6))>32.4&&stageTime(stillTime(38.6))<33.49)
+  assert.ok(stageTime(stillTime(43))<readEnd&&stageTime(stillTime(46))>readEnd)
   for(const [before,after,copy] of [[51,52.5,'Who knows?'],[53,56,'36 days'],[87,90,'175,187'],[117,119,'margin of error'],[125,128,'that assumption']]){
     for(const [w,h] of [[1920,1080],[390,844]]){
-      assert.ok(!copyAt(stillTime(before),w,h).words.includes(copy))
-      assert.ok(copyAt(stillTime(after),w,h).words.includes(copy))
+      assert.ok(!copyAt(stillTime(before+edit.hold.duration),w,h).words.includes(copy))
+      assert.ok(copyAt(stillTime(after+edit.hold.duration),w,h).words.includes(copy))
     }
   }
-  assert.ok(stillTime(length)>152.7)
+  assert.ok(stillTime(length)>158.7)
 })
 
 test('the central measurements retain their meaning and chronology in the film',()=>{
@@ -772,7 +774,7 @@ test('the central measurements retain their meaning and chronology in the film',
   assert.match(copy(cuts.years),/He thought they all lined up/)
   assert.ok(copy(cuts.primes).startsWith(primelights.length+' of the first '+tiles+' numbers are prime.'))
   assert.match(copy(cuts.numberphile+4),/beyond current AI is needed/)
-  assert.match(copy(52.6),/maybe .* in 2050 or something .* Who knows/)
+  assert.match(copy(cuts.outlook-.4),/maybe .* in 2050 or something .* Who knows/)
   assert.match(copy(cuts.days),/36 days after the interview aired/)
   assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
   assert.match(copy(cuts.loom+4),/17 million lines\. One light for each of the 175,187 files/)
@@ -842,7 +844,7 @@ import {leave,receive,palm,beam} from '../src/riemann/catch.ts'
 import {contact} from '../src/october/shutters.ts'
 
 test('the light clears the shutter shoes and meets both open paws before the rails close',()=>{
-  assert.ok(leave<receive&&receive<cuts.crossing)
+  assert.ok(leave<receive&&receive<stageTime(cuts.crossing))
   for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
     const v=view(w,h)
     for(let n=0;n<=90;n++){

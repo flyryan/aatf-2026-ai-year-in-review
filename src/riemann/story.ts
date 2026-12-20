@@ -1,7 +1,7 @@
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {type C,type as text,windowed,ease} from '../overture/paint.ts'
 import {type View,dissolve} from './light.ts'
-import {stageTime,filmTime} from './interview.ts'
+import {stageTime,filmTime,sceneTime} from './interview.ts'
 import {handle,words} from './letter.ts'
 
 export const {duration:length,cuts}=edit
@@ -14,7 +14,7 @@ export const cues:[number,string][]=[
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
   [cuts.years,'In 1859, Bernhard Riemann linked primes to a set of points. He thought they all lined up. The dial lights up once for every year until 2026, 167 years in all.'],
   [cuts.numberphile,'Terence Tao on the Riemann hypothesis, Numberphile, October 15, 2026. “I mean, something beyond current AI is needed.'],
-  [48.28,'So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”'],
+  [cuts.numberphile+5.28,'So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”'],
   [cuts.outlook,'2050 was 24 years away.'],
   [cuts.days,'Alpöge announced a proof just 36 days after the interview aired.'],
   [cuts.duet,'Anthropic mathematician Levent Alpöge and Claude spent six weeks building the proof together. Two paper swallows weave between the telescopes.'],
@@ -33,9 +33,11 @@ export const cues:[number,string][]=[
 // Hold a complete image for each beat when motion is reduced. In the
 // two-stage captions the supporting line still waits for its musical cue.
 const stills=[
-  [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[cuts.post,20.1],[cuts.letter,25.84],
+  [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[cuts.post,20.1],[cuts.letter,cuts.spark-1.2],
+  ...[
   [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
   [36,37.89],[39.15,40.44],[43,46.21],[48.28,50.67],[52,52.58],[53,53.85],[55,58.81],
+  ].map(pair=>pair.map(t=>t+edit.hold.duration)),
   ...[
   [52,55.52],[58,62.74],[64,65.71],[69,71.73],
   [75,77.27],[78.6,81.78],[84,87.74],[90,94.72],[98,101.66],
@@ -97,8 +99,8 @@ function block(c:C,v:View,copy:Layout,at:number){
     })
   })
 }
-export function captions(c:C,v:View,elapsed:number){
-  const t=stageTime(elapsed)
+export function captions(c:C,v:View,seconds:number){
+  const t=stageTime(seconds),elapsed=sceneTime(seconds)
   // One continuous shade across both responses, including the camera
   // move from Skunky’s eye through the surface of the crystal.
   if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8))

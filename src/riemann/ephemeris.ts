@@ -3,7 +3,7 @@ import {lights,glass} from '../october/shutters.ts'
 import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,pen,sparkle,track} from './light.ts'
 import {metal,ring,armillary} from './brass.ts'
-import {filmTime,comparison,documentary,closeUp,lastFrame,outlook,squareOn} from './interview.ts'
+import {filmTime,sceneTime,comparison,documentary,closeUp,lastFrame,outlook,squareOn} from './interview.ts'
 import type {Art} from './art.ts'
 
 // Dates are recorded by light, one sector for every year since the
@@ -242,7 +242,7 @@ function face(c:C,art:Art,t:number,n:number,s:number,low:boolean){
     })
   }
   // The turned glass catches a single moving reflection.
-  const pos=260*Math.sin(s*1.456)
+  const pos=260*Math.sin(sceneTime(s)*1.456)
   const light=tint(c,pos-85,-355,pos+318,355,'#e0faff00','#fcf4dd00','#ffdf9919','#fff1d604','#fff6bf00')
   oval(c,0,0,319,319,light)
   if(n===days)documentary(c,art.numberphile,s,low)
@@ -272,10 +272,11 @@ export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
   c.translate(x,y);c.scale(k,k);c.rotate(roll)
   const faceOn=Math.abs(Math.cos(twist)),side=Math.sin(twist)
   const cross=ease(35.26,37.83,t)
+  const phase=sceneTime(s)
   const rings=(front:boolean)=>{
     const open=closeUp(s)
-    armillary(c,435,(.355+Math.sin(s)*.169)*(1-.62*open),.55+.169*s,front,6.2,-.137*s,cross)
-    armillary(c,512,(.704+.247*Math.cos(s*1.31))*(1-.69*open),-1.08-.144*s,front,6.86,-.16*s,cross)
+    armillary(c,435,(.355+Math.sin(phase)*.169)*(1-.62*open),.55+.169*phase,front,6.2,-.137*phase,cross)
+    armillary(c,512,(.704+.247*Math.cos(phase*1.31))*(1-.69*open),-1.08-.144*phase,front,6.86,-.16*phase,cross)
   }
   rings(false)
   const dark=tint(c,0,-386,0,386,'#412a22','#b37839','#563118','#ffe98d','#41251d','#945f2e','#191722')
@@ -289,7 +290,7 @@ export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
     c.save()
     c.translate(side*21*(Math.cos(twist)<0?-1:1),0)
     c.scale(faceOn,1)
-    if(k<4)ring(c,art,1,410,.104*s)
+    if(k<4)ring(c,art,1,410,.104*phase)
     face(c,art,t,Math.cos(twist)>0?years:days,s,low)
     c.restore()
   }
