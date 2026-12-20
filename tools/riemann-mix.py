@@ -17,6 +17,7 @@ from types import SimpleNamespace
 
 import numpy as np
 from scipy import signal
+from scipy.interpolate import PchipInterpolator
 
 here = Path(__file__).resolve().parent
 music = SimpleNamespace(**runpy.run_path(str(here / "riemann-score.py")))
@@ -126,6 +127,24 @@ def path(f, start, end, keys, count, db, pan, legato=.9):
         point(f, t, key, peak, where, legato*f.rng.uniform(.57, 1.23), f.rng.uniform(0, tau))
 
 
+def tweet(f):
+    # A close double chirp. Shape each whistle with a continuous bend in
+    # pitch so the second syllable lifts just as the post comes into view.
+    def whistle(seconds, pitches):
+        t = sec(seconds)
+        u = t/seconds
+        hz = PchipInterpolator(np.linspace(0, 1, len(pitches)), pitches)(u)
+        phase = tau*np.cumsum(hz)/sr
+        voice = np.sin(phase + .12*np.sin(phase)) + .118*np.sin(phase*2.016 + .42)
+        voice += .032*np.sin(3*phase) + .053*(np.sin(phase*.993+.7) + np.sin(phase*1.011))
+        return voice*np.sin(np.pi*u**.63)**1.6
+
+    first = whistle(.098, [1570, 2320, 2570, 1900, 1800])
+    second = whistle(.149, [1170, 1630, 2220, 2650, 2700, 2420])
+    sound = np.concatenate((.88*first, np.zeros(round(.029*sr)), second))
+    f.add(edit["post"]+.014, sound, -26.8, 0, .004, .027, .084)
+
+
 def evening(f, _):
     stereo_room(f, "rain", 0, -31.4, (164, 780), (102, 8530))
     stereo_room(f, "pub", 3.93, -30.9, (133, 2880), (122, 539))
@@ -157,10 +176,14 @@ def evening(f, _):
     field = np.exp(-((t-.156)/.085)**2)
     flyback = f.air(t, 875, 8420)*field + .61*f.air(t, 155, 726)*field
     f.add(off+.045, flyback, -39.8, 0, .026, .14, 0)
-    # Hold the post in silence. A low room tone stirs as the ink lifts.
-    t = sec(1.736)
-    x = f.air(t, 161, 621) + .183*f.air(t, 765, 4030)
-    f.add(20.716, x, -45.4, (-.17, .24), .784, .979, .039)
+    tweet(f)
+    # Leave space after the notification. One long swell follows the
+    # change of ink, then settles with the camera before the name appears.
+    turn = edit["letter"]
+    t = sec(3.325)
+    x = f.air(t, 123, 516) + .114*f.air(t, 765, 4030)
+    f.add(turn-1.155, x, -46.2, (-.17, .24), 1.34, 1.96, .067)
+    pressure(f, turn+.015, 26, -40.3, 2.14)
     t = sec(7.827)
     f.add(20.23, f.air(t, 88, 366), -50, 0, 1.17, 1.26, 0)
 
@@ -555,7 +578,7 @@ def effects():
     numberphile(fx.Track(bus, 20261015))
     out = music.o.band(bus[sr*2:], 27, 15800)
     t = np.arange(len(out))/sr
-    envelope = 1-smooth((t-15.921)/.076)+smooth((t-edit["post"])/.313)
+    envelope = 1-smooth((t-15.921)/.076)+smooth((t-edit["post"])/.012)
     out *= (envelope*smooth((duration-.02-t)/.48))[:, None]
     assert np.isfinite(out).all() and np.max(abs(out)) < .92
     return out

@@ -9,7 +9,7 @@ export const cues:[number,string][]=[
   [0,'November 19, 2026. Three mathematicians at a pub wondered when someone would prove the Riemann hypothesis.'],
   [cuts.clock,'Cambridge mathematician Jack Thorne guessed ten years.'],
   [cuts.black,'A switch clicks. The picture collapses to a point of light and goes dark.'],
-  [cuts.post,'The next day, November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
+  [cuts.post,'The next day, November 20, 2026. A double chirp. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
   [cuts.years,'In 1859, Bernhard Riemann linked primes to a set of points. He thought they all lined up. The dial lights up once for every year until 2026, 167 years in all.'],
@@ -33,7 +33,7 @@ export const cues:[number,string][]=[
 // Hold a complete image for each beat when motion is reduced. In the
 // two-stage captions the supporting line still waits for its musical cue.
 const stills=[
-  [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],
+  [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[cuts.post,20.1],[cuts.letter,25.84],
   [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
   [36,37.89],[39.15,40.44],[43,46.21],[48.28,50.67],[52,52.58],[53,53.85],[55,58.81],
   ...[

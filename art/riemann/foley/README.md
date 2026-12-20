@@ -10,7 +10,7 @@ Only the mastered stereo track ships with the player.
 | Time | What to listen for |
 | --- | --- |
 | 0:00–0:16 | Open water and rain beyond the pub. Conversations come into focus as the camera passes through the window. Joseph Sardin’s electric switch from the July recordings cuts the room and orchestra at 15.46. A low hum follows the scan line into darkness. |
-| 0:16–0:28 | Two seconds of black in complete silence. Armstrong’s post appears in silence. Room tone returns as the white words emerge from the fading page. |
+| 0:16–0:28 | Two seconds of black in complete silence. A synthesized double chirp introduces Armstrong’s post. The room goes quiet again. A low swell follows the ink turning white and fades before the credit. |
 | 0:28–0:43 | A single D, then converging brass rails. The shutters meet. The light escapes and each year sounds in its own position on the dial. |
 | 0:43–0:53 | The brass recedes. Terence Tao speaks at 0:44 in the original [Numberphile recording](../numberphile.json). The interview keeps its pauses and its room tone. |
 | 0:53–1:02 | A glint on 24 years, then a soft mechanical catch on 36 days. The 36 lights answer around the dial. |

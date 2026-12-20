@@ -52,6 +52,17 @@ def check_master():
     assert not x[span(cuts["black"], cuts["post"])].any()
     # AAC can carry a little of the shutdown into the first 1024-sample frame.
     assert not y[span(cuts["black"]+.03, cuts["post"])].any()
+    # The first whistle leads the picture by two frames. It should be
+    # distinct from its answer, with room to read in silence afterwards.
+    post = cuts["post"]
+    for audio in (x, y):
+        attack = np.flatnonzero(abs(audio[span(post, post+.1), 0]) > .001)
+        assert 0 < attack[0]/sample_rate < 2/60
+        gap = db(audio[span(post+.104, post+.142)])
+        for a, b in ((0, .10), (.15, .29)):
+            level = db(audio[span(post+a, post+b)])
+            assert -32 < level < -21 and level > gap+14
+        assert db(audio[span(post+.47, post+2)]) < -93
     assert abs(y[span(duration-.01, duration)]).max() < .0001
     for second in range(duration):
         a, b = (w[span(second, second+1)] for w in (x, y))

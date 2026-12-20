@@ -1,4 +1,5 @@
 import remark from '../../art/riemann/remark.json' with {type:'json'}
+import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {type C,type Point,ease,mix,sheet,paint,tint,type as text,windowed} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
@@ -30,16 +31,22 @@ function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number){
   const a=x-width/2,b=y-(height*.5-8.6)*k
   c.save()
   c.translate(a,b);c.scale(k,k)
-  // Let the fine strokes survive the instant when ink and paper
-  // reverse polarity. The same paths carry through the whole shot.
-  const ink=Math.round(255*light)
-  c.fillStyle='rgb('+ink+','+ink+','+ink+')'
-  c.strokeStyle='rgba(0,0,0,'+(.83*4*light*(1-light))+')'
-  c.lineJoin='round';c.lineWidth=.53
+  // Carry the light across the original strokes. Reversing all the
+  // ink at once would lose the whole sentence in the mid-grey paper.
+  const changing=light>0&&light<1
+  const front=span*mix(-.23,1.23,light)
+  c.fillStyle=light===1?'#fff':'#000'
+  c.lineJoin='round';c.lineWidth=.55
   for(const [j,row] of rows.entries())for(const [i,u] of row){
     c.save();c.translate(u,j*advance)
     const path=forms[i]??=new Path2D(remark.phrases[i].d)
-    if(light>0&&light<1)c.stroke(path)
+    if(changing){
+      const x=front-u-.28*(j*advance-(rows.length-1)*advance/2)
+      const dx=.149*span,dy=.28*dx
+      c.strokeStyle=tint(c,x-dx,-dy,x+dx,dy,'#0000','#000b','#000','#0009','#0000')
+      c.stroke(path)
+      c.fillStyle=tint(c,x-dx,-dy,x+dx,dy,'#fff','#fff','#fffae6','#191819','#000')
+    }
     c.fill(path)
     c.restore()
   }
@@ -76,15 +83,17 @@ export function announcement({w,h,portrait}:View){
   return {start,ratio,when:top-start*.083}
 }
 
-// The attachment stays at its original size. Release the ink from the
-// page only as the paper disappears, then give the words a beat alone.
-const settled=22.56
+// The first chirp leads the post by two frames. Let its frame fall away
+// first, lift the original ink out of the page, then move in on the words.
+const {post:sent,letter:turn}=edit.cuts
+const settled=turn+2.17
+export const arrival=(t:number)=>ease(sent+2/60,sent+.35,t)
 export function exposure(t:number){
   return {
-    post:1-ease(20.57,21.32,t),
-    paper:1-ease(20.7,21.47,t),
-    white:ease(21.076,21.163,t),
-    move:ease(21.2,settled,t),
+    post:1-ease(turn-1.37,turn+.02,t),
+    paper:1-ease(turn-.94,turn+.96,t),
+    white:ease(turn-.37,turn+.54,t),
+    move:ease(turn+.32,settled,t),
     by:windowed(t,settled+1,settled+1.66,27.36,28.2)
   }
 }
@@ -94,8 +103,8 @@ export function letter(c:C,v:View,t:number){
   const q=exposure(t)
   const next=ease(26.92,29.32,t)*(1-ease(29.85,30.72,t))
   const x=w*.5,at=h*.544,H=start*ratio
-  const a=ease(18,18.84,t)
-  dissolve(c,ease(18,18.55,t)*q.post,()=>{
+  const a=arrival(t)
+  dissolve(c,a*q.post,()=>{
     text(c,'The next day',x,when,start*.051,'#ffd27c','600 Jet','center')
   })
   dissolve(c,a*q.post,()=>{
@@ -108,6 +117,14 @@ export function letter(c:C,v:View,t:number){
     c.fill(rect)
     c.globalAlpha*=q.paper
     c.fillStyle=tint(c,w,0,w*.38,h,'#decba325','#fffafe58','#e7c58c22')
+    c.fill(rect)
+    // Fall off at the margins first. Keep the original paper still.
+    c.globalAlpha=a*3.45*q.paper*(1-q.paper)
+    const shade=c.createRadialGradient(x,at,0,x,at,start*.63)
+    shade.addColorStop(0,'#0000')
+    shade.addColorStop(.55,'#0002')
+    shade.addColorStop(1,'#000c')
+    c.fillStyle=shade
     c.fill(rect)
   })
   const width=mix(start*.844,Math.min(w*(portrait?.852:.738),h*(portrait?.79:1.32)),q.move)
