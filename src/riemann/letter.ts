@@ -114,8 +114,8 @@ export function letter(c:C,v:View,t:number){
   const next=ease(-1.08,1.32,beat)*(1-ease(1.85,2.72,beat))
   const H=start*ratio
   const a=arrival(t)
-  dissolve(c,a*q.post,()=>{
-    text(c,'The next day',x,when,start*.051,'#ffd27c','600 Jet','center')
+  dissolve(c,ease(edit.cuts.later,edit.cuts.later+.56,t)*q.post,()=>{
+    text(c,'36 days later…',x,when,start*.051,'#ffd27c','600 Jet','center')
   })
   dissolve(c,a*q.post,()=>{
     c.translate(x,y);post(c,start,H)

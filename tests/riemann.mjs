@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {view} from '../src/riemann/light.ts'
 import {bound,lights,glass} from '../src/october/shutters.ts'
-import {years,days,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
+import {years,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
 import edit from '../art/riemann/edit.json' with {type:'json'}
-import {stageTime,sceneTime,filmTime,imageLevel,excerpt,lastFrame,outlook} from '../src/riemann/interview.ts'
-import {scales,engage,release,dayEnd,durationDrum,rewindAngle,closeIn,sparks,trajectory,burstEnd} from '../src/riemann/rewind.ts'
+import {stageTime,filmTime,imageLevel,excerpt,lastFrame,aperture} from '../src/riemann/interview.ts'
+import {progress,begin,answer,release,filled,launch,tip,ports,sparks,trajectory,burstEnd} from '../src/riemann/partners.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {pubCamera,pint} from '../src/riemann/tavern.ts'
@@ -60,8 +60,9 @@ test('three glasses stay in the frame for two seconds before the move onto the c
     }
   }
 })
-test('the last pub light is followed by darkness, Armstrong’s post, then Alpöge’s own words',()=>{
-  assert.equal(cuts.post-cuts.black,2)
+test('the switch leaves two seconds of black, a silent heading, then the chirp and the post',()=>{
+  assert.equal(cuts.later-cuts.black,2)
+  assert.equal(cuts.post-cuts.later,1)
   for(const [w,h] of [[1600,900],[1200,1080],[980,980],[1024,1366],[393,852]]){
     const v=view(w,h),{start,ratio,when}=announcement(v)
     const top=v.h*.544-start*(ratio/2+159/650)
@@ -70,7 +71,7 @@ test('the last pub light is followed by darkness, Armstrong’s post, then Alpö
   }
   assert.equal(handle,'@__alpoge__')
   assert.equal(words,'I believe I have, working with Claude, discovered a proof¹ of the Riemann Hypothesis.')
-  assert.ok(cues.some(([t,line])=>t===cuts.post&&line.startsWith('The next day')&&line.includes('Scott Armstrong')&&line.includes('ftw ?')))
+  assert.ok(cues.some(([t,line])=>t===cuts.post&&line.startsWith('November 20, 2026')&&line.includes('Scott Armstrong')&&line.includes('ftw ?')))
   assert.ok(cues.some(([t,line])=>t===cuts.letter&&line.includes('Levent Alpöge')&&line.includes(words)))
   assert.ok(cuts.spark-cuts.letter>=6)
   for(let t=cuts.black;t<cuts.post;t+=.017)assert.ok(stillTime(t)>=cuts.black&&stillTime(t)<cuts.post)
@@ -95,89 +96,64 @@ test('the October limits close on the axis before the crossing',()=>{
   }
 })
 
-test('one lamp per year, then one lamp per day between the interview and announcement',()=>{
+test('the front traces 167 years, and the back only lights up when the two paths meet',()=>{
   assert.equal(years,167)
-  assert.equal(days,36)
-  for(const [n,start,end] of [[years,35.95,40.08],[days,44,stageTime(dayEnd)+.1]]){
+  assert.equal(illuminated(stageTime(release),ports),0)
+  for(const [n,start,end] of [[years,35.95,40.08],[ports,stageTime(release),stageTime(filled)+.1]]){
     const counts=new Set()
     for(let t=start;t<end;t+=1/120)counts.add(illuminated(t,n))
     assert.deepEqual([...counts],Array.from({length:n+1},(_,i)=>i))
   }
-  for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
-    const v=view(w,h)
-    for(let t=44.52;t<50.48;t+=1/60){
-      const {x,y,k}=dialCamera(v,t)
-      if(closeIn(filmTime(t))>0){
-        assert.ok(x-300*k>0&&x+300*k<v.w&&y-300*k>0)
-      }else assert.ok(v.portrait ? y-361*k>v.h*.32 : x-299*k>v.w*.417)
-      assert.ok(y+300*k<v.h)
-    }
-  }
 })
 
-test('Numberphile plays at native speed in the stationary glass before 24 years turns into 36 days',()=>{
-  assert.equal(excerpt.at,50)
-  assert.equal(lastFrame-excerpt.at,8.96)
-  assert.equal(outlook,24)
-  assert.equal(days,36)
+test('Numberphile stays in the stationary glass through the final breath and the switch',()=>{
+  assert.equal(excerpt.at,cuts.numberphile)
+  assert.ok(Math.abs(lastFrame-excerpt.at-8.96)<1e-8)
+  assert.ok(lastFrame<edit.switchOff&&edit.switchOff-lastFrame<.5)
   assert.equal(stageTime(cuts.duet),52)
   assert.equal(filmTime(stageTime(length)),length)
   for(const [w,h] of [[1920,1080],[844,390],[1161,1000],[1159,1000],[390,844]]){
-    const v=view(w,h)
-    const dial=s=>dialCamera(v,stageTime(s),s)
-    const locked=dial(excerpt.at)
-    const {x,y,k}=locked
+    const v=view(w,h),locked=aperture(v,excerpt.at)
+    const {x,y,k,tilt}=locked
+    assert.equal(tilt,1)
     assert.ok(x-306*k>0&&x+306*k<v.w&&y-306*k>0&&y+306*k<v.h)
     for(let i=0;i<224;i++){
       const s=excerpt.at+(i+.5)/25
       assert.equal(imageLevel(s),1)
-      assert.deepEqual(dial(s),locked)
-    }
-    for(let t=excerpt.at;t<cuts.days+.12;t+=.02){
-      assert.ok(Math.abs(dial(t).roll)<1e-10&&Math.abs(dial(t).twist-Math.PI)<1e-10)
+      assert.deepEqual(aperture(v,s),locked)
     }
   }
-  assert.equal(imageLevel(cuts.outlook+.2),0)
-  assert.deepEqual(durationDrum(cuts.outlook).old,{n:24,unit:'years'})
-  assert.deepEqual(durationDrum(cuts.days).old,{n:36,unit:'days'})
-  const caption=t=>copyAt(t+edit.hold.duration,1280,720).words
-  assert.equal(caption(48.05),'On the Riemann hypothesis')
-  assert.ok(!caption(51).includes('Who knows'))
-  assert.ok(caption(52.5).includes('Who knows'))
-  assert.equal(caption(53.52),'')
-  assert.ok(caption(54.38).includes('Tao’s estimate for further progress'))
+  const caption=s=>copyAt(s,1280,720).words
+  assert.match(caption(17),/quasi-Riemann hypothesis.*still open/)
+  assert.ok(!caption(excerpt.at+8).includes('Who knows'))
+  assert.ok(caption(edit.switchOff).includes('Who knows'))
+  assert.equal(imageLevel(edit.switchOff),1)
+  assert.equal(imageLevel(cuts.black),0)
+  assert.equal(caption(cuts.black),'')
 })
 
-test('the dial counts down durations, seating both sides of the two unit changes',()=>{
-  const expected=[]
-  for(const [start,end,unit] of [[24,1,'years'],[12,2,'months'],[60,36,'days']]){
-    for(let n=start;n>=end;n--)expected.push(n+' '+(n===1?'year':unit))
-  }
-  for(const fps of [30,60]){
-    const seen=[],stops=new Map()
-    let angle=0
-    for(let frame=Math.floor(engage*fps)-fps;frame<release*fps+fps;frame++){
-      const s=frame/fps,{old,next,u}=durationDrum(s)
-      const {n,unit}=u<.5?old:next
-      const value=n+' '+unit
-      if(seen.at(-1)!==value)seen.push(value)
-      if(u===0||u===1)stops.set(value,(stops.get(value)??0)+1)
-      assert.ok(rewindAngle(s)<=angle)
-      angle=rewindAngle(s)
+test('gold hands off at the spindle, red overtakes, and they launch from one position',()=>{
+  assert.ok(begin<answer&&answer<release)
+  assert.equal(progress(0,answer),1)
+  assert.equal(progress(1,answer),0)
+  assert.ok(progress(1,release-.4)>progress(0,release-.4))
+  for(const id of [0,1]){
+    for(const t of [answer,release])assert.ok(Math.hypot(...tip(id,t))<1e-6)
+    const [x,y]=tip(id,launch)
+    assert.ok(Math.hypot(x,y-143)<1e-6)
+    let prev=tip(id,begin)
+    for(let s=begin;s<launch;s+=1/60){
+      const next=tip(id,s)
+      assert.ok(Math.hypot(...next)<195)
+      assert.ok(Math.hypot(next[0]-prev[0],next[1]-prev[1])<24)
+      prev=next
     }
-    assert.deepEqual(seen,expected)
-    for(const value of ['1 year','12 months','2 months','60 days']){
-      assert.ok(stops.get(value)>=Math.floor(fps*.16),'no pause on '+value)
-    }
-    assert.equal(angle,-8*Math.PI)
   }
-  assert.ok(Math.abs(rewindAngle(engage+1))<Math.abs(rewindAngle(release-1)-rewindAngle(release)))
-  assert.equal(illuminated(stageTime(release),days),0)
-  assert.equal(illuminated(stageTime(dayEnd),days),36)
+  assert.ok(Math.abs(stageTime(launch)-50.55)<1e-8)
 })
 
-test('one burst leaves the rim on 36 and fades before the swallows take off',()=>{
-  assert.equal(release,cuts.days)
+test('one burst leaves the rim on contact and fades before the duet',()=>{
+  assert.equal(release,cuts.join)
   assert.ok(burstEnd<cuts.duet)
   const sectors=new Set()
   const radius=({x,y})=>Math.hypot(x,y)
@@ -189,26 +165,19 @@ test('one burst leaves the rim on 36 and fades before the swallows take off',()=
     // in the dial plane, and every audible star clears the rim on screen.
     assert.ok(p.x*p.vx+p.y*p.vy>0)
     if(p.star)assert.ok(radius(early)>radius(start)&&radius(late)>Math.max(410,radius(early)))
-    sectors.add(Math.round(Math.atan2(start.y,start.x)*days/(2*Math.PI)+days)%days)
+    sectors.add(Math.round(Math.atan2(start.y,start.x)*ports/(2*Math.PI)+ports)%ports)
   }
-  assert.equal(sectors.size,days)
+  assert.equal(sectors.size,ports)
 })
 
 test('the orbit leaves room for the captions right up to the flight out of the dial',()=>{
   for(const [w,h] of [[1920,1080],[1512,715],[1366,1024],[1161,1000],[1159,1000],[768,1024],[1080,1920],[390,852]]){
     const v=view(w,h)
-    for(const [start,end,space] of [[36.46,42.15,.35],[43.89,54.94,.35],[54.94,55.25,.39],[59.3,61.48,.39]]){
+    for(const [start,end,space] of [[36.46,42.15,.35],[43.89,49.17,.35]]){
       for(let t=start;t<end;t+=1/60){
-        const at=t+edit.hold.duration
-        const {x,y,k}=dialCamera(v,stageTime(at),at)
+        const {x,y,k}=dialCamera(v,t)
         const radius=525*k // outer band plus its raised edge
-        // Once the birds launch the rim drops out of shot. Check the
-        // distance to the corner of the last line through its fade.
-        if(t>60.81){
-          const dx=v.portrait?0:Math.max(0,x-v.w*space)
-          const dy=Math.max(0,y-v.h*(v.portrait?space:.34))
-          assert.ok(Math.hypot(dx,dy)>radius,'orbit touched the caption at '+t)
-        }else if(v.portrait){
+        if(v.portrait){
           assert.ok(y-radius>v.h*space,'orbit behind type at '+t)
           assert.ok(y+radius<v.h,'orbit below frame at '+t)
         }else{
@@ -364,7 +333,7 @@ import {PerspectiveCamera,Vector3} from 'three'
 import {align} from '../src/riemann/city.ts'
 import {avenues,branch,flyby,road,lightsAt,pitch,tiles,primelights,travel,level,
   crossingAt,forks,station,mainHalf,sideHalf,parapet} from '../src/riemann/causeway.ts'
-import {ignition,answer,bridgeGeometry,overpass,highCrossings,rate,slide,along,terraceEdge,climb,lanternDelay} from '../src/riemann/viaduct.ts'
+import {ignition,answer as bridgeAnswer,bridgeGeometry,overpass,highCrossings,rate,slide,along,terraceEdge,climb,lanternDelay} from '../src/riemann/viaduct.ts'
 
 test('all six forks join the deck at grade and neither parapet runs through the turn',()=>{
   assert.equal(forks.length,6)
@@ -399,9 +368,9 @@ test('every prime in the pass has a plate, the beam strikes each on time and rea
   for(const a of avenues){
     const p=branch(a)
     assert.deepEqual(p(0),road(a.at))
-    assert.equal(answer(a,0),ignition(a.at))
-    assert.equal(answer(a,a.touch),a.arrival)
-    assert.ok(answer(a,a.len)<stageTime(cuts.dawn))
+    assert.equal(bridgeAnswer(a,0),ignition(a.at))
+    assert.equal(bridgeAnswer(a,a.touch),a.arrival)
+    assert.ok(bridgeAnswer(a,a.len)<stageTime(cuts.dawn))
   }
   const b=bridgeGeometry()
   const pos=b.getAttribute('position')
@@ -443,7 +412,7 @@ test('each travelling light meets a tower face in frame before the windows and s
     for(let n=1;n<50;n++){
       const s=a.touch*n/50
       const ds=Math.hypot(...delta(path(s),path(s-a.touch/50)))
-      const dt=answer(a,s)-answer(a,s-a.touch/50)
+      const dt=bridgeAnswer(a,s)-bridgeAnswer(a,s-a.touch/50)
       assert.ok(Math.abs(ds/dt/rate(a)-1)<.005)
     }
     for(const [w,h] of sizes){
@@ -696,8 +665,8 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
   }
   assert.equal(sound.meridian.at(-1),readEnd)
   assert.equal(revealYear(sound.years.at(-1)),1)
-  assert.equal(sound.engage,engage)
-  assert.equal(sound.release,cuts.days)
+  assert.deepEqual(sound.threads.map(t=>t.start),[begin,answer])
+  assert.equal(sound.release,cuts.join)
   const stars=sparks.filter(p=>p.star)
   assert.equal(sound.starlight.length,stars.length)
   for(const [i,p] of stars.entries()){
@@ -708,33 +677,22 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
     assert.ok(Math.hypot(x,y)>=410)
     assert.equal(Math.sign(pan),Math.sign(x))
   }
-  assert.equal(sound.rotations.at(-1),-8*Math.PI)
-  sound.rotations.forEach((a,i)=>assert.equal(a,rewindAngle(engage+i/60)))
-  for(const [index,stops] of sound.rewind.entries()){
-    const {from,to,end}=scales[index]
-    assert.equal(stops.length,from-to)
-    assert.equal(stops.at(-1),end)
-    for(const [i,at] of stops.entries()){
-      assert.equal(durationDrum(at).old.n,from-i-1)
-      assert.equal(durationDrum(at-1/1000).old.n,from-i)
+  for(const [id,{start,pan}] of sound.threads.entries()){
+    assert.ok(pan.length>=60*(release-start))
+    for(const [i,pos] of pan.entries()){
+      const [x]=tip(id,start+i/(pan.length-1)*(release-start))
+      assert.equal(pos,x/257)
     }
   }
-  assert.deepEqual(sound.unitChanges.map(s=>{
-    const {old,next,u}=durationDrum(s)
-    assert.ok(Math.abs(u-.5)<.00001)
-    return [old.unit,next.unit]
-  }),[['year','months'],['months','days']])
   assert.equal(sound.shatter,shatter)
   assert.equal(sound.impact,impact)
   assert.equal(sound.cast,cast)
   assert.equal(sound.landing,beaconArrival)
   assert.ok(sound.rings.every((t,i)=>t>(sound.rings[i-1]??beaconArrival)&&t<142.66))
-  for(const list of [sound.years,sound.days]){
-    assert.ok(list.length===years||list.length===days)
-    for(const [i,t] of list.entries()){
-      assert.equal(illuminated(t-.00001,list.length),i)
-      assert.equal(illuminated(t,list.length),i+1)
-    }
+  assert.equal(sound.years.length,years)
+  for(const [i,t] of sound.years.entries()){
+    assert.equal(illuminated(t-.00001,years),i)
+    assert.equal(illuminated(t,years),i+1)
   }
   for(const [list,fn] of [[sound.duet,wingCycle],[sound.chase,cycle]]){
     assert.ok(list.length>32)
@@ -745,7 +703,7 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
   }
   assert.deepEqual(sound.primes,primelights.map(n=>({n,t:lightsAt(n)})))
   assert.deepEqual(sound.forks,avenues.map((a,j)=>({
-    start:answer(a,0),end:answer(a,a.touch),top:responders[j].lit,side:a.side
+    start:bridgeAnswer(a,0),end:bridgeAnswer(a,a.touch),top:responders[j].lit,side:a.side
   })))
   assert.deepEqual(sound.crossings,highCrossings.map(s=>({start:slide(s,0),end:slide(s,terraceEdge)})))
   assert.deepEqual(sound.echoes,responders.map(r=>({start:r.start,side:Math.sign(r.point[0])})))
@@ -805,7 +763,7 @@ test('a light leaves the first swallow, strikes the rotating model and meets the
 })
 
 function copyAt(t,w,h){
-  const stack=[],words=[]
+  const stack=[],words=[],rows=[]
   let shade=0
   const c={
     globalAlpha:1,
@@ -818,12 +776,28 @@ function copyAt(t,w,h){
     createLinearGradient(){return {addColorStop(){}}},
     fillRect(){shade+=this.globalAlpha*(1-shade)},
     measureText(line){return {width:line.length*.53*parseFloat(this.font.split(' ')[1])}},
-    fillText(word){if(this.globalAlpha>.005)words.push(word)}
+    fillText(word,x,y){
+      if(this.globalAlpha<=.005)return
+      words.push(word)
+      rows.push({word,y,size:parseFloat(this.font.split(' ')[1])})
+    }
   }
   captions(c,view(w,h),t)
   assert.equal(stack.length,0)
-  return {shade,words:words.join(' ')}
+  return {shade,rows,words:words.join(' ')}
 }
+
+test('Thorne’s reaction has space between the quote, byline and callback to the pub',()=>{
+  for(const [w,h] of [[1920,1080],[1161,1000],[982,982],[390,844]]){
+    const {rows}=copyAt(cuts.question+2.5,w,h)
+    assert.match(rows[1].word,/Jack Thorne/)
+    assert.match(rows[2].word,/night before/)
+    for(let i=1;i<rows.length;i++){
+      const prev=rows[i-1],row=rows[i]
+      assert.ok(row.y-.83*row.size>prev.y+.2*prev.size,row.word+' too close to '+prev.word)
+    }
+  }
+})
 
 test('each headline has identical words on a phone and leaves a beat before the next',()=>{
   let prior='',pause=0,headlines=0
@@ -832,11 +806,11 @@ test('each headline has identical words on a phone and leaves a beat before the 
     const desktop=copyAt(t,1920,1080)
     const {shade}=desktop
     // The speaker stays on screen through the breath between sentences.
-    const words=desktop.words.replace(/^On the Riemann hypothesis ?/,'')
+    const words=desktop.words.replace(/^On the full Riemann hypothesis ?/,'')
     const phone=copyAt(t,390,844)
     assert.equal(desktop.words,phone.words,'mismatched copy at '+t)
     assert.equal(shade,phone.shade)
-    if(sceneTime(t)>=36.3&&sceneTime(t)<106.82)assert.ok(shade>=.875,'shadow blink at '+t)
+    if(stageTime(t)>=36.3&&stageTime(t)<96.82)assert.ok(shade>=.875,'shadow blink at '+t)
     if(!words){pause++;continue}
     if(prior&&!words.startsWith(prior)&&!prior.startsWith(words)){
       assert.ok(pause>=12,'missing hold before '+words)
@@ -847,15 +821,15 @@ test('each headline has identical words on a phone and leaves a beat before the 
   assert.equal(headlines,16)
 })
 test('reduced motion keeps Skunky in frame for the catch and waits for each second line',()=>{
-  assert.ok(stageTime(stillTime(38.6))>32.4&&stageTime(stillTime(38.6))<33.49)
-  assert.ok(stageTime(stillTime(43))<readEnd&&stageTime(stillTime(46))>readEnd)
-  for(const [before,after,copy] of [[51,52.5,'Who knows?'],[52.5,53,'Tao’s estimate'],[59.2,59.6,'36 days'],[87,90,'175,187'],[117,119,'margin of error'],[125,128,'that assumption']]){
+  assert.ok(stageTime(stillTime(cuts.crossing-1.4))>32.4&&stageTime(stillTime(cuts.crossing-1.4))<33.49)
+  assert.ok(stageTime(stillTime(cuts.years+1))<readEnd&&stageTime(stillTime(cuts.years+4))>readEnd)
+  for(const [before,after,copy] of [[26.5,27.8,'Who knows?'],[65.4,66.3,'raced ahead'],[97,100,'175,187'],[127,129,'margin of error'],[135,138,'that assumption']]){
     for(const [w,h] of [[1920,1080],[390,844]]){
-      assert.ok(!copyAt(stillTime(before+edit.hold.duration),w,h).words.includes(copy))
-      assert.ok(copyAt(stillTime(after+edit.hold.duration),w,h).words.includes(copy))
+      assert.ok(!copyAt(stillTime(before),w,h).words.includes(copy),copy)
+      assert.ok(copyAt(stillTime(after),w,h).words.includes(copy),copy)
     }
   }
-  assert.ok(stillTime(length)>158.7)
+  assert.ok(stillTime(length)>length-1.3)
 })
 
 test('the central measurements retain their meaning and chronology in the film',()=>{
@@ -863,10 +837,11 @@ test('the central measurements retain their meaning and chronology in the film',
   assert.match(copy(cuts.years),/He thought they all lined up/)
   assert.ok(copy(cuts.primes).startsWith(primelights.length+' of the first '+tiles+' numbers are prime.'))
   assert.match(copy(cuts.numberphile+4),/beyond current AI is needed/)
-  assert.match(copy(cuts.outlook-.4),/maybe .* in 2050 or something .* Who knows/)
-  assert.match(copy(cuts.outlook),/October 15, 2026 Tao’s estimate for further progress/)
-  assert.match(copy(cuts.days),/November 20, 2026 36 days later, Alpöge announced a proof/)
-  assert.match(cues.find(([at])=>at===cuts.days)[1],/36 days after the interview aired/)
+  assert.match(copy(edit.switchOff-.1),/maybe .* in 2050 or something .* Who knows/)
+  assert.match(copy(cuts.quasi),/quasi-Riemann hypothesis/)
+  assert.match(copy(cuts.ideas),/Alpöge paired two ideas/)
+  const days=(Date.UTC(2026,10,20)-Date.UTC(2026,9,15))/86400000
+  assert.deepEqual(cues.filter(([,line])=>line.includes('36 days')),[[cuts.later,days+' days later…']])
   assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
   assert.match(copy(cuts.loom+4),/17 million lines\. One light for each of the 175,187 files/)
   const numbers=readFileSync('riemann.html','utf8').match(/([\d,]+) lines, including ([\d,]+) lines of code and ([\d,]+) blank lines/)

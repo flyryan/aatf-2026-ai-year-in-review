@@ -1,26 +1,28 @@
 import edit from '../../art/riemann/edit.json' with {type:'json'}
 import {type C,type as text,windowed,ease} from '../overture/paint.ts'
 import {type View,dissolve} from './light.ts'
-import {stageTime,filmTime,sceneTime} from './interview.ts'
+import {stageTime,filmTime} from './interview.ts'
 import {handle,words} from './letter.ts'
-import {closeIn,release} from './rewind.ts'
+import {answer,release} from './partners.ts'
 
 export const {duration:length,cuts}=edit
 export const cues:[number,string][]=[
-  [0,'November 19, 2026. Three mathematicians at a pub wondered when someone would prove the Riemann hypothesis.'],
+  [0,'Three mathematicians at a pub wondered when someone would prove the Riemann hypothesis.'],
   [cuts.clock,'Cambridge mathematician Jack Thorne guessed ten years.'],
+  [cuts.quasi,'On October 6 an OpenAI model proved the quasi-Riemann hypothesis. The full problem was still open.'],
+  [cuts.numberphile,'Terence Tao on the full Riemann hypothesis, Numberphile, October 15, 2026. “I mean, something beyond current AI is needed.'],
+  [cuts.numberphile+4.28,'So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”'],
   [cuts.black,'A switch clicks. The picture collapses to a point of light and goes dark.'],
-  [cuts.post,'The next day, November 20, 2026. The Twitter chirp. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
+  [cuts.later,'36 days later…'],
+  [cuts.post,'November 20, 2026. The Twitter chirp. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
   [cuts.years,'In 1859, Bernhard Riemann linked primes to a set of points. He thought they all lined up. The dial lights up once for every year until 2026, 167 years in all.'],
-  [cuts.numberphile,'Terence Tao on the Riemann hypothesis, Numberphile, October 15, 2026. “I mean, something beyond current AI is needed.'],
-  [cuts.numberphile+5.28,'So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”'],
-  [cuts.outlook,'Tao’s estimate for further progress was around 2050, 24 years away. The clock winds back through years, months and days.'],
-  [cuts.days,'Alpöge announced a proof just 36 days after the interview aired.'],
+  [cuts.ideas,'Alpöge paired two ideas from a simpler problem.'],
+  [answer,'Then Claude raced ahead. A red thread picks up the gold one. The two meet in a burst of light.'],
   [cuts.duet,'Anthropic mathematician Levent Alpöge and Claude spent six weeks building the proof together. Two paper swallows weave between the telescopes.'],
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
-  [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?”'],
+  [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?” The night before, he’d guessed ten years.'],
   [cuts.saha,'“This claimed proof, if correct, shatters my model of reality.” Abhishek Saha, Queen Mary University of London.'],
   [cuts.loom,'Claude used Lean to check its work. The published proof spanned over 17 million lines. Each of the 175,187 lights represents one file.'],
   [cuts.replay,'Mathematicians checked that the code asked Riemann’s question. Independent programs checked the proof.'],
@@ -34,12 +36,12 @@ export const cues:[number,string][]=[
 // Hold a complete image for each beat when motion is reduced. In the
 // two-stage captions the supporting line still waits for its musical cue.
 const stills=[
-  [0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[cuts.post,20.1],[cuts.letter,cuts.spark-1.2],
+  [0,2.98],[5.1,6.61],[9.2,11.7],[cuts.quasi,16.8],
+  [cuts.numberphile,21.46],[cuts.numberphile+4.28,25.75],[cuts.numberphile+8.16,27.92],
+  [cuts.black,30],[cuts.later,31.85],[cuts.post,34.1],[cuts.letter,cuts.spark-1.2],
   ...[
   [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
-  [36,37.89],[39.15,40.44],[43,46.21],[48.28,50.67],[52,52.58],[53,54.37],[59.3,60.32],
-  ].map(pair=>pair.map(t=>t+edit.hold.duration)),
-  ...[
+  [36,37.89],[39.15,40.44],[43.75,45.65],[stageTime(answer),48.04],[49.3,49.6],
   [52,55.52],[58,62.74],[64,65.71],[69,71.73],
   [75,77.27],[78.6,81.78],[84,87.74],[90,94.72],[98,101.66],
   [105,106.47],[107.67,110.95],[113,114.59],[116.63,119.88],[121,124.45],
@@ -48,12 +50,11 @@ const stills=[
 ]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
-function shadow(c:C,{w,h,portrait}:View,a:number,retreat=0,spill=0){
+function shadow(c:C,{w,h,portrait}:View,a:number,spill=0){
   dissolve(c,a,()=>{
     // Carry the shade under the last letter on a square tablet, even
     // when the moon passes overhead. Give tall screens back their sky.
     const reach=portrait?Math.min(.575*h,.81*w):.627*w
-    const slide=-.76*reach*retreat
     // Curve the shade around the headline so the sparks can pass below it.
     // An increasingly distant centre returns the curve to the usual line.
     let g:CanvasGradient
@@ -61,8 +62,8 @@ function shadow(c:C,{w,h,portrait}:View,a:number,retreat=0,spill=0){
       const r=reach*(1-spill)/spill
       c.scale(1,h/w)
       h=w
-      g=c.createRadialGradient(slide-r,.159*h,r,slide-r,.159*h,r+reach)
-    }else g=c.createLinearGradient(portrait?0:slide,portrait?slide:0,portrait?0:reach+slide,portrait?reach+slide:0)
+      g=c.createRadialGradient(-r,.159*h,r,-r,.159*h,r+reach)
+    }else g=c.createLinearGradient(0,0,portrait?0:reach,portrait?reach:0)
     g.addColorStop(0,'#071424fc')
     g.addColorStop(.33,'#071729f3')
     g.addColorStop(.58,'#081828df')
@@ -101,7 +102,7 @@ function block(c:C,v:View,copy:Layout,at:number){
     }
     if(copy.sign)text(c,copy.sign,x,y+size*.184,size*.6,'#ffdb92','600 Jet',align,limit)
     if(copy.after)dissolve(c,copy.after.opacity,()=>{
-      y+=size*.45
+      y+=size*(copy.sign?1.43:.45)
       for(const line of copy.after!.lines){
         text(c,line,x,y,size*.748,'#fff8e8','700 Gotham',align,limit)
         y+=size*.92
@@ -110,17 +111,16 @@ function block(c:C,v:View,copy:Layout,at:number){
   })
 }
 export function captions(c:C,v:View,seconds:number){
-  const t=stageTime(seconds),elapsed=sceneTime(seconds)
+  const t=stageTime(seconds)
   // One continuous shade across both responses, including the camera
   // move from Skunky’s eye through the surface of the crystal.
   if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8),
-    closeIn(seconds),windowed(seconds-release,-.56,.012,.65,1.52))
-  if(t<16){
-    shadow(c,v,(.67+.33*ease(.22,1.08,t))*(1-ease(14.56,15.39,t)))
+    windowed(seconds-release,-.56,.012,.65,1.52))
+  if(seconds<cuts.black){
+    shadow(c,v,(.67+.33*ease(.22,1.08,t)))
     const q=windowed(t,.41,1.12,8.39,8.82)
-    const a=windowed(t,9.24,9.77,14.26,14.84)
+    const a=windowed(t,9.24,9.77,11.91,12.35)
     if(q>0)block(c,v,{
-      by:'November 19, 2026',
       wide:['Three mathematicians','at a pub wondered','when someone','would prove the','*Riemann hypothesis.'],
       narrow:['Three mathematicians','at a pub wondered when','someone would prove the','*Riemann hypothesis.']
     },q)
@@ -128,15 +128,14 @@ export function captions(c:C,v:View,seconds:number){
       wide:['Jack Thorne’s','*guess'],narrow:['Jack Thorne’s guess'],
       sign:'University of Cambridge'
     },a)
-  }else if(t>=35.4&&t<69){
     block(c,v,{
-      by:'1859',
-      wide:['Bernhard Riemann','linked primes to','a set of points.','*He thought they','*all lined up.'],
-      narrow:['Bernhard Riemann linked','primes to a set of points.','*He thought they','*all lined up.']
-    },windowed(t,35.97,36.69,42.04,42.56))
-    if(elapsed>43.16&&elapsed<53.35){
-      // Hold one heading and one type size through the pause in the
-      // interview. Let Tao ask his closing question before it lights up.
+      by:'October 6, 2026',
+      wide:['An OpenAI model','proved the','*quasi-Riemann','*hypothesis.'],
+      narrow:['An OpenAI model proved the','*quasi-Riemann hypothesis.'],
+      after:{lines:['The full problem','was still open.'],opacity:ease(15.67,16.15,seconds)}
+    },windowed(seconds,cuts.quasi,13.37,17.92,18.42))
+    const voice=seconds-cuts.numberphile
+    if(voice>-.62){
       const first={
         wide:['“I mean, something','beyond current AI','is needed.'],
         narrow:['“I mean, something beyond','current AI is needed.']
@@ -145,24 +144,25 @@ export function captions(c:C,v:View,seconds:number){
         wide:['So maybe some','combination of humans','and AIs in 2050 or','something will make','a further progress.','*Who knows?”'],
         narrow:['So maybe some combination','of humans and AIs in 2050 or','something will make a','further progress.','*Who knows?”']
       }
-      const opening=elapsed<48.28
+      const opening=voice<4.28
       block(c,v,{
-        high:true,by:'On the Riemann hypothesis',...opening?first:second,
+        high:true,by:'On the full Riemann hypothesis',...opening?first:second,
         reading:{other:opening?second:first,
-          opacity:opening?windowed(elapsed,43.71,44.1,47.53,47.83):ease(48.28,48.54,elapsed),
-          last:opening?1:ease(52.16,52.38,elapsed)}
-      },windowed(elapsed,43.16,43.8,52.97,53.35))
+          opacity:opening?windowed(voice,-.29,.08,3.53,3.83):ease(4.28,4.54,voice),
+          last:opening?1:ease(8.16,8.38,voice)}
+      },ease(-.62,-.11,voice))
     }
+  }else if(t>=35.4&&t<69){
     block(c,v,{
-      by:'October 15, 2026',
-      wide:['Tao’s estimate for','*further progress'],
-      narrow:['Tao’s estimate for','*further progress']
-    },windowed(elapsed,53.77,54.01,54.98,55.25))
+      by:'1859',
+      wide:['Bernhard Riemann','linked primes to','a set of points.','*He thought they','*all lined up.'],
+      narrow:['Bernhard Riemann linked','primes to a set of points.','*He thought they','*all lined up.']
+    },windowed(t,35.97,36.69,42.04,42.56))
     block(c,v,{
-      by:'November 20, 2026',
-      wide:['*36 days later,','Alpöge announced','a proof.'],
-      narrow:['*36 days later,','Alpöge announced a proof.']
-    },windowed(elapsed,59.3,59.61,61.1,61.48))
+      wide:['Alpöge paired','*two ideas','from a simpler','problem.'],
+      narrow:['Alpöge paired two ideas','from a simpler problem.'],
+      after:{lines:['Then Claude raced ahead.'],opacity:ease(answer,answer+.48,seconds)}
+    },windowed(seconds,cuts.ideas,cuts.ideas+.59,release-.52,release-.14))
     block(c,v,{
       by:'Anthropic',
       wide:['Mathematician','Levent Alpöge and','Claude spent','*six weeks','building the','proof together.'],
@@ -176,7 +176,8 @@ export function captions(c:C,v:View,seconds:number){
     block(c,v,{
       wide:['“Is this real?”'],
       narrow:['“Is this real?”'],
-      sign:'Jack Thorne  ·  Cambridge'
+      sign:'Jack Thorne  ·  Cambridge',
+      after:{lines:['The night before, he’d','guessed ten years.'],opacity:ease(65.3,65.72,t)}
     },windowed(t,64.39,64.94,67.96,68.51))
   }else if(t>=69&&t<97.89){
     block(c,v,{

@@ -2,9 +2,8 @@
 // from the same scene functions that drive the two layouts in the player.
 import {fileURLToPath} from 'node:url'
 import {view} from '../src/riemann/light.ts'
-import {dialCamera,days,years,illuminated,beacons,needleY,readStart,readEnd} from '../src/riemann/ephemeris.ts'
-import {engage,release,scales,durationDrum,dayEnd,rewindAngle,travel,sparks,trajectory,twinkle} from '../src/riemann/rewind.ts'
-import {stageTime} from '../src/riemann/interview.ts'
+import {dialCamera,years,illuminated,beacons,needleY,readStart,readEnd} from '../src/riemann/ephemeris.ts'
+import {begin,answer,tip,release,sparks,trajectory,twinkle} from '../src/riemann/partners.ts'
 import {leave,receive} from '../src/riemann/catch.ts'
 import {shut} from '../src/riemann/observatory.ts'
 import {position,wingCycle} from '../src/riemann/choreography.ts'
@@ -51,8 +50,12 @@ function chase(id){
     return {pan:Math.tanh(2.31*(p.x/v.w-.5)),z:p.z}
   })
 }
-function hours(n){
-  return Array.from({length:n},(_,j)=>first(35,stageTime(dayEnd),t=>illuminated(t,n)>j))
+function threads(){
+  return [begin,answer].map((start,id)=>{
+    const samples=Math.ceil((release-start)*60)
+    const pan=Array.from({length:samples+1},(_,i)=>tip(id,start+i/samples*(release-start))[0]/257)
+    return {start,pan}
+  })
 }
 // Each star contributes one grain, at its brightest point clear of the rim.
 function starlight(){
@@ -74,15 +77,8 @@ export function soundCues(){
   return {
     shut,leave,receive,catchLight,releaseLight,shatter,impact,wake,elbowTime,send,cast,landing,reply,rings:rings.map(r=>r.on),
     turn:first(42,44,t=>dialCamera(v,t).twist>=Math.PI/2),
-    years:hours(years),days:hours(days),
-    engage,release,starlight:starlight(),
-    rotations:Array.from({length:Math.round((release-engage)*60)+1},(_,i)=>rewindAngle(engage+i/60)),
-    rewind:scales.map(({start,end,from,to})=>Array.from({length:from-to},(_,i)=>
-      first(start,end,s=>travel((s-start)/(end-start))*(from-to)>=i+1))),
-    unitChanges:scales.slice(1).map(({name,start},i)=>first(scales[i].end,start,s=>{
-      const {old,next,u}=durationDrum(s)
-      return (u<.5?old:next).unit===name
-    })),
+    years:Array.from({length:years},(_,j)=>first(35,41,t=>illuminated(t,years)>j)),
+    threads:threads(),release,starlight:starlight(),
     meridian:beacons.map(y=>first(readStart,readEnd,t=>needleY(t)>=y)),
     duet:[...duet(0),...duet(1)].sort((a,b)=>a.t-b.t),
     checks:[first(83,85,t=>waves(t).outbound>=0),first(89,90,t=>waves(t).inbound<=0)],

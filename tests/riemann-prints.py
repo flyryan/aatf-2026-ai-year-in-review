@@ -68,15 +68,15 @@ def check_picture(path, portrait):
             previous = picture
         assert not process.stdout.read(1) and process.wait() == 0
     assert dark and dark[0] == cuts["black"]*fps
-    assert cuts["post"]*fps <= dark[-1]+1 <= (cuts["post"]+.15)*fps
+    assert cuts["later"]*fps <= dark[-1]+1 <= (cuts["later"]+.15)*fps
     assert len(dark) == dark[-1]+1-dark[0], "Interrupted blackout"
 
 
 def check_interview(path, portrait):
-    # Match the movement in the dial to the documentary. A valid decoder
+    # Match the movement in the glass to the documentary. A valid decoder
     # and a moving background alone won't detect a frozen fallback poster.
     take = json.loads((art/"numberphile.json").read_text())
-    start = edit["interview"]["at"] + take["lead"]
+    start = cuts["numberphile"]
     length = take["frames"]/take["fps"]
     width, height = (1080, 1920) if portrait else (1920, 1080)
     cx, cy = width*(.5 if portrait else .714), height*(.628 if portrait else .43)

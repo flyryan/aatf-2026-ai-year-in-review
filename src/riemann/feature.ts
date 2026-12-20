@@ -16,14 +16,14 @@ import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
 import {television} from './switch.ts'
-import {stageTime,sceneTime,credit} from './interview.ts'
+import {stageTime,rise,settle,recollection} from './interview.ts'
 import {clock,dialCamera,clearDials} from './ephemeris.ts'
 import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
 import {universe,sunburst,sparks} from './space.ts'
 import {observatory,focus} from './observatory.ts'
 import {letter,preparePaper,releasePaper} from './letter.ts'
-import {captions,stillTime} from './story.ts'
+import {captions,stillTime,cuts} from './story.ts'
 
 export class Riemann{
   private city:Crossing
@@ -58,7 +58,7 @@ export class Riemann{
   // empty frames to prime the expensive backgrounds, one shot at a time.
   // All draws also work cold on a direct seek, resize or reduced playback.
   prepareNext(t:number){
-    if(t<=16.08||t>=17.66||this.next>=8)return
+    if(t<=cuts.black+.08||t>=cuts.black+1.66||this.next>=8)return
     switch(this.next++){
       case 0:case 1:this.city.prepare();break
       case 2:
@@ -96,7 +96,7 @@ export class Riemann{
     // Start at the same end of the bridge as the first frame. A closer
     // crop of the pub makes the camera jump backwards on Play.
     const elapsed=poster?0:reduced?stillTime(seconds):seconds
-    const t=stageTime(elapsed),sky=sceneTime(elapsed)
+    const t=stageTime(elapsed),sky=t
     if((reduced||poster)&&this.still===elapsed)return
     this.still=reduced||poster?elapsed:undefined
     c.save()
@@ -104,21 +104,25 @@ export class Riemann{
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
     this.plates.release(t)
     releasePaper(elapsed)
-    if(t<16){
+    if(elapsed<cuts.black){
       // Seeking past the blackout can release these images without
       // ever running prepareNext. Reuse them on the way back in.
       this.next=0
-      this.plates.retain(16,'snug','dial','pints')
+      if(elapsed<settle)this.plates.retain(16,'snug','dial','pints')
       // On reduced motion the opening caption is already legible on
       // Play. Keep the same camera position under it in both modes.
       const riverTime=reduced&&t===stillTime(0)?0:t
-      television(c,v,t,()=>{
-        this.river.draw(c,v,riverTime,this.art,()=>this.pub.draw(c,v,t,this.art))
-        vignette(c,v,.55)
+      television(c,v,elapsed,()=>{
+        if(elapsed<settle){
+          this.river.draw(c,v,riverTime,this.art,()=>this.pub.draw(c,v,t,this.art))
+          vignette(c,v,.55)
+        }
+        if(elapsed>rise)recollection(c,v,this.art,elapsed,reduced)
+        if(!poster)captions(c,v,elapsed)
       })
     }
     if(t>=29.6&&t<34.84)observatory(c,v,t,this.art)
-    if(t>=18&&t<30.72)letter(c,v,elapsed)
+    if(elapsed>=cuts.later&&t<30.72)letter(c,v,elapsed)
     if(t>=34.05&&t<69){
       c.save()
       if(t<34.84){
@@ -126,15 +130,14 @@ export class Riemann{
         const r=f.r*ease(34.05,34.52,t)
         c.beginPath();c.ellipse(f.x,f.y,r,r*.9696,0,0,TAU);c.clip()
       }
-      const {x,y,k}=dialCamera(v,t,elapsed),s=dialCamera(v,Math.min(50.66,t),elapsed)
+      const {x,y,k}=dialCamera(v,t),s=dialCamera(v,Math.min(50.66,t))
       if(t<53.22)universe(c,this.art,v,s.x,s.y,sky,.27*ease(34,37.9,t)+.018*(sky-37),.45*ease(34.2,37.24,t)+.022*(sky-37))
       if(t>50.63)highair(c,v,t,this.art)
       if(t<52.85){
         sparks(c,x,y,405*k,sky,.03*sky,.23,ease(35,36.5,t)*(1-ease(51.15,52.8,t)))
-        clock(c,v,t,this.art,elapsed,reduced)
+        clock(c,v,t,this.art)
       }
       vignette(c,v,.49)
-      credit(c,v,elapsed,x,y,k)
       flash(c,v,.54*(1-ease(34.46,35.37,t)),'#ffb746')
       c.restore()
     }
@@ -171,7 +174,7 @@ export class Riemann{
         clouds(c,v,t,g,this.art,true)
       })
     }
-    if(!poster)captions(c,v,elapsed)
+    if(!poster&&elapsed>=cuts.black)captions(c,v,elapsed)
     c.restore()
   }
 }

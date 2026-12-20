@@ -24,7 +24,7 @@ test('The post appears on the chirp. Ink and paper fade in unison for 3.5 second
   assert.equal(arrival(cuts.post+2/60),0)
   assert.ok(arrival(cuts.post+.2)>.5)
   assert.equal(arrival(cuts.post+.35),1)
-  assert.deepEqual(exposure(19.76),{post:1,paper:1,white:0,by:0})
+  assert.deepEqual(exposure(cuts.post+1.76),{post:1,paper:1,white:0,by:0})
   let ink=0,paper=0
   for(let i=cuts.post*60;i<cuts.spark*60;i++){
     const frame=exposure(i/60)
@@ -37,7 +37,7 @@ test('The post appears on the chirp. Ink and paper fade in unison for 3.5 second
   }
   assert.equal(ink,209) // 210 intervals, excluding the two endpoints
   assert.equal(ink,paper)
-  assert.equal(exposure(22).white,.5)
+  assert.equal(exposure(cuts.post+4).white,.5)
 })
 
 test('Alpöge’s words stay alone on black for one second before the credit',()=>{
@@ -51,7 +51,7 @@ test('Alpöge’s words stay alone on black for one second before the credit',()
   }
   assert.ok(alone>=60&&alone<=61)
   assert.equal(exposure(stillTime(cuts.letter)).by,1)
-  assert.equal(exposure(27.3).by,1)
+  assert.equal(exposure(cuts.post+9.3).by,1)
 })
 
 test('the camera waits for the attribution, then approaches the footnote over seven seconds',()=>{
@@ -60,7 +60,7 @@ test('the camera waits for the attribution, then approaches the footnote over se
     let moving=0,prev=initial
     for(let i=cuts.post*60;i<cuts.spark*60;i++){
       const t=i/60,next=framing(v,t)
-      if(t<25.92)assert.deepEqual(next,initial)
+      if(t<cuts.post+7.92)assert.deepEqual(next,initial)
       if(next.width!==prev.width||next.y!==prev.y)moving++
       assert.ok(next.width>=prev.width&&next.width/prev.width<1.002)
       assert.ok(next.y<=prev.y&&(prev.y-next.y)/v.h<.00032)

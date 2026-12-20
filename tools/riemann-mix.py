@@ -138,11 +138,18 @@ def evening(f, _):
     glint(f, 9.226, 81, -39.5, .21, .734)
     f.gleam(9.243, 1.269, -33.7, (.4, -.09), 74)
     glint(f, 10.478, 78, -32.2, .15, 1.85)
-    # Take the room away with the switch. Keep both parts of the real
-    # rocker mechanism. Its second contact is the start of raster collapse.
+    # The pub recedes as the coaster becomes the October observatory.
     off = music.edit["switchOff"]
     room = np.arange(len(f.bus)) / sr - 2
-    f.bus *= (1-smooth((room-off+.037)/.048))[:, None]
+    q = edit["quasi"]
+    f.bus *= (1-smooth((room-q+.51)/2.75))[:, None]
+    crosswind(f, q+.39, 2.17, -34.7, (.16, .23), 2230)
+    pluck(f, q+.43, "harp", 69, -32.8, .23, 2.64)
+    # Two gliding edges of the glass. Leave space for the interview.
+    for side in (-1, 1):
+        f.gleam(q+.96, 3.34, -39.7, (side*.56, side*.13), 76, .013*side)
+    glint(f, q+4.25, 81, -40.3, .15, 1.83)
+    # Cut power on the second contact of the actual rocker switch.
     switch = clip("switch", 1, 71, 13900)
     contact = np.argmax(np.abs(switch)) / sr
     f.add(off-contact, switch, -20.4, -.025, .006, .046, .051)
@@ -165,7 +172,7 @@ def evening(f, _):
     f.add(turn-1.155, x, -46.2, (-.17, .24), 1.34, 1.96, .067)
     pressure(f, turn+.015, 26, -40.3, 2.14)
     t = sec(7.827+music.hold)
-    f.add(20.23, f.air(t, 88, 366), -50, 0, 1.17, 1.26, 0)
+    f.add(edit["post"]+2.23, f.air(t, 88, 366), -50, 0, 1.17, 1.26, 0)
     # A distant resonance creeps in under the long approach to the
     # footnote. Leave the first second of white type completely alone.
     for side in (-1, 1):
@@ -246,7 +253,7 @@ def clocks(f, q):
     f.gleam(last-.13, .775, -43.7, (.22, .056), 81)
 
 
-# Short reflections for the teeth and a longer decay for the catch.
+# The latch and the spark cloud resonate in the same brass case.
 def clock_room(f, layer, at, size, delay, wet):
     tail = sec(size)
     for ch, channel in enumerate(layer.T):
@@ -256,41 +263,6 @@ def clock_room(f, layer, at, size, delay, wet):
         echo = signal.fftconvolve(early, impulse)
         f.send(at, channel, ch)
         f.send(at+delay+.0024*ch, wet*echo, ch)
-
-
-def teeth(f, q, t, pan):
-    start, end = q["engage"], q["release"]
-    case = np.zeros((round((end-start+2.22)*sr), 2))
-    clicks = fx.Track(case, 20261120)
-
-    # Use the dry onset of beads hitting wood for the teeth. Isolate
-    # just one impact per number so the wood cannot rattle between stops.
-    wood = clip("tiles", 1, 145, 7310)
-    spring = clip("switch", 1, 119, 6210)
-
-    def click(source, at, peak, rate, db, place, tail):
-        span = sec(tail+.004)-.004
-        index = (peak + span*rate)*sr
-        x = np.interp(index, np.arange(len(source)), source)
-        x *= smooth((span[-1]-span)/(.88*tail))
-        # Pad to the meter’s 50 ms window after cutting the transient.
-        clicks.add(at-start-.004, np.pad(x, (0, sr//20-len(x))), db, place, .0021, .002, .08)
-
-    hits = [.3771, .5598, .2537, .7806, 1.1248, .9006, 1.2719]
-    for bank, stops in enumerate(q["rewind"]):
-        for i, at in enumerate(stops):
-            if at == end:
-                continue  # The latch replaces the last tooth on 36.
-            seat = i == len(stops)-1
-            hit = hits[(i*3+bank*2+i//7)%len(hits)]
-            rate = .76+.09*np.sin(2.51*i+bank)
-            place = np.interp(at-start, t, pan)
-            click(wood, at, hit, rate, -34.4+.93*np.cos(1.91*i), place, .030)
-            if seat:
-                click(spring, at, .0602, .63+.05*bank, -28.1, place, .032)
-            else:
-                click(spring, at, .0295, rate, -39.8, place, .019)
-    clock_room(f, .84*case, start-2, .34, .0087, .315)
 
 
 def latch(f, at):
@@ -350,39 +322,31 @@ def starlight(f, q):
     clock_room(f, cloud, hit, 1.77, .022, .78)
 
 
-def wind_back(f, q):
-    # Pass the same air around the listener with the pointer.
-    # The blue wake falls away as the hand seats at twelve.
-    start, end = q["engage"], q["release"]
+def threads(f, q):
+    # The pen tips trace two parts of one rose. Follow their projected
+    # positions, opening the upper harmonics as the second one takes off.
+    end = q["release"]
+    for i, part in enumerate(q["threads"]):
+        start, pans = part["start"], part["pan"]
+        t = sec(end-start)
+        u = t/(end-start)
+        pan = np.interp(u, np.linspace(0, 1, len(pans)), pans)
+        wind = f.air(t, 122, 615) + (.21+.22*u)*f.air(t, 620, 2530+970*i)
+        swing = .58+.42*np.abs(pan)
+        f.add(start, wind*swing*(.47+.53*u), -34.4-i, pan, .18, .089, .26)
+        # Two harp resonances bloom into the handoff, then the clasp.
+        for stop, key, sustain in [(q["threads"][1]["start"], 69, 1.63), (end, 69 if i else 62, 2.42)]:
+            if stop <= start:
+                continue
+            note, _ = music.orch.source(music.orch.banks["harp"][key][0])
+            air = note[round(.142*sr):round((.142+sustain)*sr)].mean(axis=1)
+            f.add(stop-sustain, air[::-1], -32.6, ((1 if i else -1)*.35, .02),
+                  .7*sustain, .096, .26)
+        pluck(f, start, "harp", 76 if i else 71, -32.4, (-.08, -.48), 1.57)
+
+    # One uninterrupted cymbal swell. Only the meeting lights strike.
+    start = end-3.35
     t = sec(end-start)
-    phase = np.interp(t*60, np.arange(len(q["rotations"])), q["rotations"])
-    turns = phase / phase[-1]
-    pan = .17*(1-turns) + .58*np.sin(phase)
-    drive = .42+.58*turns**.83
-    front = .81-.19*np.cos(phase)
-    for side in (-1, 1):
-        wind = f.air(t, 64, 396) + (.26+.15*turns)*f.air(t, 322, 1640)
-        f.add(start, wind*drive*front, -32.0, pan+.16*side, .28, .076, .21)
-    teeth(f, q, t, pan)
-
-    # The low string is already in motion on the turn out of 24 years.
-    bow, _ = music.orch.source(music.orch.banks["cellos-soft"][50][0])
-    note = bow[sr:sr+len(t)].mean(axis=1)
-    f.add(start, note[::-1]*front, -33.7, pan*.7, .48, .12, .26)
-
-    # Play the resonance of the harp backwards into each change of scale.
-    # D and A hold under the acceleration. Leave out the harp attacks.
-    one, two = q["unitChanges"]
-    for at, length, key, db, place in [
-            (one, one-start, 62, -32.0, -.28),
-            (two, two-one+.53, 69, -33.6, .32),
-            (end, end-two+.89, 62, -30.5, -.24),
-            (end, end-two+.17, 69, -31.8, .29)]:
-        note, _ = music.orch.source(music.orch.banks["harp"][key][0])
-        air = note[round(.142*sr):round(.142*sr)+round(length*sr)].mean(axis=1)
-        f.add(at-length, air[::-1], db, (place, .03), .74*length, .106, .27)
-
-    # A suspended cymbal blooms into the low D at the stroke of twelve.
     roll = music.pl.wav(music.samples/"Percussion/susCymb1-cresc-Long_v1.wav")
     peak = np.argmax(signal.fftconvolve((roll**2).mean(axis=1), np.ones(round(.085*sr)), mode="same"))
     for side, channel in zip((-1, 1), roll.T):
@@ -398,9 +362,9 @@ def numberphile(f, q):
     take = json.loads((music.art/"numberphile.json").read_text())
     voice = read("numberphile")
     assert len(voice)*take["fps"] == sr*take["frames"]
-    at = music.edit["interview"]["at"] + take["lead"]
+    at = edit["numberphile"]
     f.add(at, voice, -13.8, 0, .004, .05, 0)
-    wind_back(f, q)
+    threads(f, q)
 
 
 def wings(f, peaks, chase):
@@ -698,14 +662,12 @@ def effects():
     # flight. Track uses two seconds of pre-roll for backward envelopes.
     bus = np.zeros(((duration+2)*sr, 2))
     for i, perform in enumerate((evening, horizon, clocks, waltz, fracture, checks, anthem, causeway, flight)):
-        offset = 0 if perform is evening else music.hold
-        if perform not in (evening, horizon, clocks):
-            offset += music.insert
+        offset = 0 if perform is evening else music.hold + music.insert
         perform(fx.Track(bus[offset*sr:], 20261119+i), q)
     numberphile(fx.Track(bus, 20261015), q)
     out = music.o.band(bus[sr*2:], 27, 15800)
     t = np.arange(len(out))/sr
-    envelope = 1-smooth((t-15.921)/.076)+smooth((t-edit["post"])/.012)
+    envelope = 1-smooth((t-edit["black"]+.079)/.076)+smooth((t-edit["post"])/.012)
     out *= (envelope*smooth((duration-.02-t)/.48))[:, None]
     # The supplied Twitter recording is already dry and at the mix rate.
     # Leave it out of the room filter. The short lead clears the blackout
@@ -733,16 +695,14 @@ def check_mix(x, foley):
         level = rms(x[clip])
         loss = rms(x[clip].mean(axis=1))-level
         print(f"{a:6g}  mix {level:6.1f}   mono {loss:+.1f}   foley {sfx:6.1f} dB")
-        if a == edit["black"]:
+        if a in (edit["black"], edit["later"]):
             assert level < -135
         elif a in (edit["post"], edit["letter"]):
             assert -71 < level < -38
         else:
             assert loss > -4.5 and sfx > -55 and level > -49
     for at in [34, 71.7, 89.51, 97.91, 123.75, 128.33, 130.92, 132.75, 142.66]:
-        at += music.hold
-        if at > edit["numberphile"]:
-            at += music.insert
+        at += music.hold + music.insert
         assert rms(foley[round(sr*at):round(sr*(at+.19))]) > -37
 
 

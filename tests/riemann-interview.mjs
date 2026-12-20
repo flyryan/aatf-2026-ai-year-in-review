@@ -13,7 +13,7 @@ test('the Numberphile excerpt retains the opening pause and synchronizes all 224
   assert.equal(take.frames,224)
   assert.equal(take.firstSecond,1045.68)
   assert.equal(Math.round(take.firstSecond*take.fps)+take.frames,26366) // 17:34.64
-  assert.equal(take.lead*take.fps+take.frames,230)
+  assert.equal(take.frames/take.fps,8.96)
   const film='public/'+take.movie
   const [video,extra]=tracks(film)
   assert.equal(extra,undefined,'the master provides the voice')

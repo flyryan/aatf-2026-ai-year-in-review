@@ -38,7 +38,7 @@ try{
   assert.ok(Math.abs(duration-edit.duration)<.05)
   // Measure actual contrast against the paper just before the first
   // glyph is drawn. A global crossfade can erase the entire sentence.
-  await page.evaluate(async()=>{
+  await page.evaluate(async settled=>{
     const canvas=document.querySelector('#screen'),c=canvas.getContext('2d')
     const {fill,stroke,ellipse}=c
     const paths=new Map()
@@ -70,16 +70,17 @@ try{
       for(const [w,h] of [[960,540],[390,844]]){
         paths.clear()
         recording=true
-        await window.capture(24,w,h)
+        await window.capture(settled+.25,w,h)
         recording=false
         if(paths.size!==6)throw Error('Missing words on black')
         const reference=pixels(),cores=[]
         for(let i=1;i<reference.length;i+=4)if(reference[i]>160)cores.push(i)
         if(cores.length<200)throw Error('Missing reference text')
         let last=0,midway
-        for(const t of [19,...Array.from({length:43},(_,i)=>20.25+i/12),24.75,25.9]){
+        for(const dt of [-4.75,...Array.from({length:43},(_,i)=>(i-42)/12),1,2.15]){
+          const t=settled+dt
           seen=0
-          flakes=t===22?[]:null
+          flakes=dt===-1.75?[]:null
           await window.capture(t,w,h)
           if(seen!==6)throw Error('Missing text at '+t)
           const ink=pixels()
@@ -90,9 +91,9 @@ try{
             if(delta>0)white++
           }
           if(pale>cores.length*.045)throw Error('Type washed out at '+t)
-          if(white<last||t<=20.25&&white||t>=23.75&&white!==cores.length)
+          if(white<last||dt<=-3.5&&white||dt>=0&&white!==cores.length)
             throw Error('Ink changed direction at '+t)
-          if(t===22){
+          if(dt===-1.75){
             // The post is gone. Dust has travelled beyond the paper's
             // original left edge, clear of both the page and the type.
             const left=w/2-(w>h?h*696/900:w*.846)/2
@@ -102,44 +103,48 @@ try{
             if(flakes.length<700)throw Error('Missing detached pieces')
             midway=flakes
           }
-          if(t===23.75&&paper.some((v,i)=>i%4!==3&&v>0))throw Error('Debris on the isolated quote')
+          if(dt===0&&paper.some((v,i)=>i%4!==3&&v>0))throw Error('Debris on the isolated quote')
           last=white
         }
         // Rebuild from cold and compare every drifting piece, including
         // its rotation, without depending on browser antialiasing.
         flakes=[]
-        await window.capture(22,w,h)
+        await window.capture(settled-1.75,w,h)
         if(flakes.length!==midway.length||flakes.some((v,i)=>Math.abs(v-midway[i])>1e-6))
           throw Error('Particles jumped on a reverse seek')
       }
     }finally{c.fill=fill;c.stroke=stroke;c.ellipse=ellipse}
-  })
-  // The drum draws the units digit first and recentres when the tens
-  // digit disappears. Read it in screen order, including on a cold seek.
-  await page.evaluate(async at=>{
+  },edit.hold.at)
+  // Read the actual text painted on either side of the blackout.
+  // Reverse the order on phones to force cold seeks in both directions.
+  await page.evaluate(async ({cuts,switchOff})=>{
     const c=document.querySelector('#screen').getContext('2d')
-    const draw=c.fillText,digits=new Map(),labels=[]
-    c.fillText=function(word,x){
-      if(this.globalAlpha>.95){
-        // The brass edge of a digit shares its column on the tilted dial.
-        const m=this.getTransform()
-        if(/^\d+$/.test(word))digits.set(m.e+m.a*x,word)
-        if(/^(year|years|months|days)$/.test(word))labels.push(word)
-      }
+    const draw=c.fillText,words=[]
+    c.fillText=function(word){
+      if(this.globalAlpha>.95)words.push(word)
       return draw.apply(this,arguments)
     }
     try{
-      const stops=[[5,'24 years'],[2.86,'1 year'],[2.48,'12 months'],[1.65,'2 months'],[1.25,'60 days'],[-.6,'36 days']]
+      const stops=[
+        [cuts.quasi+4,/quasi-Riemann hypothesis.*still open/],
+        [switchOff-.08,/Terence Tao.*Numberphile.*Who knows/],
+        [cuts.black+.25,/^$/],
+        [cuts.later+.8,/^36 days later…$/],
+        [cuts.post+.55,/36 days later….*Scott Armstrong/],
+        [cuts.ideas+1,/Alpöge paired two ideas/],
+        [cuts.join-1,/Claude raced ahead/],
+        [cuts.question+2.32,/Jack Thorne.*ten years/]
+      ]
       for(const [w,h] of [[960,540],[390,844]]){
-        for(const [delta,expected] of w>h?stops:stops.slice().reverse()){
-          digits.clear();labels.length=0
-          await window.capture(at-delta,w,h)
-          const n=[...digits.keys()].sort((a,b)=>a-b).map(x=>digits.get(x)).join('')
-          if(n+' '+labels.join(' ')!==expected)throw Error('Expected '+expected+' at '+w+'×'+h+', drew '+n+' '+labels)
+        for(const [time,pattern] of w>h?stops:stops.slice().reverse()){
+          words.length=0
+          await window.capture(time,w,h)
+          const line=words.join(' ')
+          if(!pattern.test(line)||/24 years|12 months|60 days/.test(line))throw Error('Unexpected caption at '+time+' in '+w+'×'+h+': '+line)
         }
       }
     }finally{c.fillText=draw}
-  },edit.cuts.days)
+  },edit)
   // Count gold outside the moving armillary rings. The burst must also
   // appear on a direct seek, then vanish again when scrubbing backwards.
   await page.evaluate(async at=>{
@@ -172,7 +177,7 @@ try{
         if(await measure(-1/60)!==before)throw Error('Residual sparks before the catch')
       }
     }finally{c.drawImage=draw}
-  },edit.cuts.days)
+  },edit.cuts.join)
   // The camera must not jump backwards from the poster to the opening.
   // Compare only the far bank and water clear of the caption gradient.
   await page.evaluate(async()=>{
@@ -226,12 +231,12 @@ try{
   assert.equal(await page.evaluate(()=>music.paused&&!music.muted),true)
   assert.match(await seek(edit.cuts.dawn+9),/city/)
   assert.match(await seek(2),/mathematicians/)
-  assert.match(await seek(17),/dark/)
-  assert.match(await seek(19),/Armstrong/)
-  assert.match(await seek(26),/Claude/)
+  assert.match(await seek(edit.cuts.black+.5),/dark/)
+  assert.match(await seek(edit.cuts.post+1),/Armstrong/)
+  assert.match(await seek(edit.cuts.letter+3),/Claude/)
   // The master carries the sole speaking voice even on a backward seek.
   {
-    const start=edit.interview.at+interview.lead
+    const start=edit.cuts.numberphile
     const text=await seek(start+2)
     assert.match(text,/Terence Tao.*Numberphile/)
     await page.waitForFunction(()=>window.interview?.readyState>=2&&!interview.seeking&&Math.abs(interview.currentTime-2)<.05)
@@ -244,7 +249,7 @@ try{
     await page.waitForFunction(()=>music.paused&&interview.paused)
     await seek(start+.32)
     await page.waitForFunction(()=>interview.paused&&!interview.seeking&&Math.abs(interview.currentTime-.32)<.05)
-    assert.match(await seek(edit.cuts.days+1),/36 days/)
+    assert.match(await seek(edit.cuts.later+.5),/36 days/)
     assert.ok(await page.evaluate(()=>interview.paused))
   }
   assert.match(await seek(edit.cuts.loom+5),/175,187/)
@@ -254,7 +259,7 @@ try{
   await press('close')
   await press('reduce')
   assert.equal(await page.locator('#reduce').getAttribute('aria-pressed'),'true')
-  await seek(38)
+  await seek(edit.cuts.ideas+1)
   await press('reduce')
   await seek(edit.duration)
   assert.equal(await page.getAttribute('body','data-state'),'end')
@@ -264,7 +269,7 @@ try{
   if(canvas)assert.ok(await page.evaluate(()=>window.fallback))
   console.log('Offline controls, cues, audio, seek and replay passed',browser.browserType().name(),canvas?'(canvas)':'')
   for(const size of [[800,450],[516,531],[344,614],[340,742],[700,579],[921,401]]){
-    const {minimum,total,word,at}=await page.evaluate(contrast,[...size,edit.hold.duration])
+    const {minimum,total,word,at}=await page.evaluate(contrast,size)
     assert.ok(total>85,'too few captions sampled')
     assert.ok(minimum>=4.5,size+' low contrast under '+word+' at '+at+'s ('+minimum+')')
     console.log(size.join('×'),total,'lines, minimum',minimum.toFixed(2),'at',at)
@@ -274,7 +279,7 @@ try{
 
 // Draw the real captions into a separate mask. Sample the moving scene
 // through the solid interiors of the letters only, omitting fade frames.
-async function contrast([width,height,hold]){
+async function contrast([width,height]){
   const screen=document.querySelector('#screen')
   const film=screen.getContext('2d')
   function scratch(){
@@ -302,11 +307,11 @@ async function contrast([width,height,hold]){
     boxes.push([word,Math.floor(left),Math.ceil(left+span),Math.floor((y-a.actualBoundingBoxAscent)*m.d+m.f),Math.ceil((y+a.actualBoundingBoxDescent)*m.d+m.f)])
   }
   try{
-    for(const at of [1.74,4.7,7,11,37,41.5,45,46.9,50.4,52.52,54.32,59.9,60.51,61.1,63.2,65.2,66,69,72,77.8,82,89,92,94.72,96,98.72,101,103.5,105.4,119,128,133]){
+    for(const at of [1.74,4.7,7,11,13.54,17,20,22,25,27.84,31.7,32.9,57,61.5,64.7,66.64,68.4,73.2,75.2,76,79,82,86.7,87.8,92,99,102,104.72,106,108.72,111,113.5,115.4,129,138,143]){
       boxes.length=0
       ink.resetTransform()
       ink.clearRect(0,0,width,height)
-      await window.capture(at>=37?at+hold:at,width,height)
+      await window.capture(at,width,height)
       image.drawImage(screen,0,0)
       const bg=image.getImageData(0,0,width,height).data
       const fg=ink.getImageData(0,0,width,height).data

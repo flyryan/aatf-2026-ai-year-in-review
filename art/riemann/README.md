@@ -1,6 +1,6 @@
 # Riemann · November 19–21
 
-A standalone 2:40 scene for the November chapter. All times here start at
+A standalone 2:44 scene for the November chapter. All times here start at
 the first frame on the river. The [edit](edit.json) gives the timing in
 seconds. The [source list](../../riemann.html#notes) travels with the
 viewer. Keep it and the [music credit](credit.txt) in the full cut.
@@ -9,20 +9,22 @@ viewer. Keep it and the [music credit](credit.txt) in the full cut.
 
 Carry the preceding story’s momentum into the reflections on the water.
 The opening ten bars accelerate from roughly 138 to 169 beats per minute.
-Let the room, music and light stop together at 0:16. There are two seconds
-of black, then only the announcement, with room to read it. The fifth note
-of the theme finally arrives as the footnote comes alight at 0:34.
+As the coaster becomes October’s observatory, let the room fade away.
+Tao speaks without music. After his final “Who knows?” the switch clicks
+at 0:28.46. Hold black for two seconds. “36 days later…” appears a second
+before the chirp. The fifth note of the theme arrives with the footnote
+at 0:48.
 
-Leave space after the certification. At 1:54, pinpoints of light form
+Leave space after the certification. At 1:58, pinpoints of light form
 “PROVED” around the rose window. Let the flight run without captions after Ken Ono’s reaction.
 Skunky passes the light from his paw to the bow and the central spire
-answers. The camera is still moving at 2:40. For the next shot, start
+answers. The camera is still moving at 2:44. For the next shot, start
 from that last frame and carry the E major pulse across the join.
 
 The [score](../../tools/riemann-score.py) places the final downbeat
-at 2:38.660. The beat is 427.5 ms long.
+at 2:42.660. The beat is 427.5 ms long.
 Bring the next cue in under the sustained E major chord on beat two
-at 2:39.0875, before the standalone fade begins at 2:39.343. The next
+at 2:43.0875, before the standalone fade begins at 2:43.343. The next
 downbeat falls 370 ms into the following shot.
 
 The [listening guide](foley/README.md) covers individual sound cues.
@@ -31,6 +33,11 @@ The [listening guide](foley/README.md) covers individual sound cues.
 
 - The pub comes from Jack Thorne’s account. The coaster and the interior
   are illustrations. No one in the pub is identified by their likeness.
+- The two blue lines recall [October’s partial result](../../src/october/shutters.ts).
+  They remain apart. The [Numberphile excerpt](numberphile.json) runs
+  from 0:19.20 to 0:28.16. Tao speculated about further progress in
+  2050. He left the timing of a full proof open. The 36 days measure
+  the interval from the interview’s publication to the announcement.
 - Scott Armstrong shared the announcement. Levent Alpöge wrote it. The
   camera moves from the post to a sentence set in the original PDF’s
   letterforms. Over 3.5 seconds the paper comes apart in the wake of a
@@ -38,17 +45,12 @@ The [listening guide](foley/README.md) covers individual sound cues.
   The name follows a second later. Only then does the camera approach
   the footnote. [The extraction script](../../tools/riemann-note.mjs)
   takes a local copy of the PDF and preserves its footnote marker.
-- The dial holds the [Numberphile clip](numberphile.json) from
-  0:50 to 0:58.96. Tao wondered whether people and AI might make further
-  progress together in 2050. He left the date of a full proof open.
-  The [dial](../../src/riemann/rewind.ts) counts down from 24 years to
-  1 year, 12 months to 2 months, then 60 days to 36 days. The month
-  handoff uses a 30-day month. The last reading measures the actual
-  interval between the interview’s release and the announcement.
-  The hand completes four turns at 1:05.30. The catch releases 36 sprays
-  of sparks behind the dial. All 36 lights come on in two arcs that meet
-  at the bottom of the dial.
-- The blue shutters return from [October](../../src/october/shutters.ts).
+- The dial traces the 167 years since 1859. On the reverse, [two lights](../../src/riemann/partners.ts)
+  draw a rose window together. Gold starts the pattern and red races ahead.
+  This illustrates how Alpöge described working with Claude. At 1:09.30
+  the two paths meet, the catch snaps and a burst of sparks clears the
+  brass rim. Both lights spiral to the spot where the swallows take off.
+- The blue shutters return from October.
   The two birds stand for the collaborators. Each light in the hall
   represents one published file. The routes and buildings illustrate how
   other results depended on the hypothesis. The windows, streets and six
@@ -61,8 +63,8 @@ The [listening guide](foley/README.md) covers individual sound cues.
 Run from the repository root. The shipped paintings and AAC are already
 in the repository. Open `AATF-2026-Riemann.html` after building to
 watch locally. The player works offline. For a quick review, append
-`#t=16` for the blackout, `#t=49` for Tao, `#t=106` for the certification or `#t=137`
-for the last flight.
+`#t=12` for October and Tao, `#t=28` for the blackout, `#t=63` for the
+two lights, `#t=110` for the certification or `#t=141` for the last flight.
 
 ```sh
 npm run riemann
@@ -94,9 +96,9 @@ uv run --python 3.10 tests/riemann-prints.py
 
 Keep the two compositions separate. The portrait camera, labels and
 line breaks are laid out again at capture time. Each print contains
-9,600 native frames at 60 fps. The print check decodes both films,
+9,840 native frames at 60 fps. The print check decodes both films,
 checks the cut points and the blackout, and compares the AAC packets
-with the player. It also checks the movement inside the dial against
+with the player. It also checks the movement in the glass against
 all 224 frames of the interview. Each original frame should last two
 or three frames at 60 fps. The films, player and stems are local build
 products.

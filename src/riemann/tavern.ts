@@ -38,6 +38,13 @@ function point(m:Eye,x:number,z:number,y=0){
   return {x:m.cx+k*(x-m.dx),y:m.cy+k*((m.eye-y)*m.cs-(m.dist+z)*m.sn),k}
 }
 
+// Follow the actual rim on the table until the glass tips up to camera.
+export function coaster(v:View,t:number){
+  const m=pubCamera(t,v)
+  const {x,y,k}=point(m,card.x,card.z)
+  return {x,y,r:24*k,ratio:m.eye/(m.dist*m.cs+m.eye*m.sn)}
+}
+
 // Project exact horizontal scanlines onto the tabletop. This includes
 // the shadows, drink rings, pencil, paper and moving hand of the dial.
 // Inverse projection keeps lines straight throughout a steep crane down.

@@ -108,38 +108,29 @@ def check_stems():
     # Compare the actual dialogue against the source, including the
     # pauses and the last question. Never infer sync from file lengths.
     take = json.loads((art/"numberphile.json").read_text())
-    first = edit["interview"]["at"] + take["lead"]
-    region = span(first, first+take["frames"]/take["fps"])
+    first = cuts["numberphile"]
+    last = first+take["frames"]/take["fps"]
+    region = span(first, last)
     source = np.frombuffer(subprocess.check_output([
         "ffmpeg", "-v", "error", "-i", str(art/"foley/numberphile.flac"), "-f", "f32le", "-"
     ]), "<f4")
     speech = fx[region].mean(axis=1)
-    relative = db(speech) - db(music[region])
     for chunk in np.array_split(np.arange(len(source)), 4):
         assert np.corrcoef(source[chunk], speech[chunk])[0, 1] > .97
-    assert relative > 8
-    print(f"Numberphile in sync at {first:.2f}, voice {relative:.1f} dB above orchestra")
+    assert db(music[region]) < -95 and last < off
+    print(f"Numberphile in sync at {first:.2f}, unaccompanied through {last:.2f}")
 
-    # Every tooth has one short attack on the visible step. Compare the
-    # high frequencies with the gap immediately before it to exclude the
-    # continuous cello and air.
-    start, stop = q["engage"], q["release"]
-    one, two = q["unitChanges"]
-    assert db(fx[span(cuts["outlook"]+.3, start)]) < -85
-    sections = [db(fx[span(a, b)]) for a, b in ((start, one), (one, two), (two, stop))]
-    assert sections[0] < sections[1] < sections[2] < db(fx[span(stop, stop+.20)])
-
+    # Two continuous passes under the score. Check the whole span for
+    # gaps, then require one sharp attack where both colours meet.
+    start, answer = [line["start"] for line in q["threads"]]
+    stop = q["release"]
+    assert cuts["ideas"] < start < answer < stop == cuts["join"]
+    for t in np.arange(start+.1, stop-.11, .10):
+        assert db(fx[span(t,t+.10)]) > -54
     def edge(a, b):
         return db(np.diff(fx[span(a, b)], axis=0))
 
-    assert [len(roll) for roll in q["rewind"]] == [23, 10, 24]
-    for roll in q["rewind"]:
-        for at in roll:
-            assert edge(at-.002, at+.007) > edge(at-.017, at-.007)+4, f"Missing click at {at}"
-
-    # The last contact is the latch itself. It must seat as the hand
-    # stops, with a stronger attack than any of the preceding teeth.
-    earlier = max(edge(at-.002, at+.007) for roll in q["rewind"] for at in roll if at < stop)
+    earlier = max(edge(at, at+.009) for at in np.arange(start, stop-.021, .009))
     assert edge(stop-.002, stop+.007) > earlier+4
     impact = abs(np.diff(fx[span(stop-.09, stop+.4)], axis=0)).max(axis=1)
     assert abs(impact.argmax()/sample_rate-.09) < .004
@@ -155,17 +146,12 @@ def check_stems():
     assert db(np.diff((left-right)*.5)) > -49
     assert db(fx[span(stop+.84, stop+1.30)]) < -46
 
-    body = fx[span(start+.22, stop-.03)]
-    width = sample_rate//20
-    power = np.mean(body[:len(body)//width*width].reshape(-1, width, 2)**2, axis=1)
-    side = (power[:, 1]-power[:, 0]) / power.sum(axis=1)
-    t = .22+(np.arange(len(side))+.5)*width/sample_rate
-    pointer = np.interp(t*60, np.arange(len(q["rotations"])), q["rotations"])
-    assert np.corrcoef(side, np.sin(pointer))[0, 1] > .7
-    print(f"56 clicks, one catch at {stop:.2f}, D6 and stereo sparks OK")
-    hold = edit["hold"]["duration"]
-    offset = hold+edit["interview"]["duration"]
-    assert gain(q["receive"]+hold) > 2.1
+    # The image and sound both move from the first petal into the hub.
+    left, right = fx[span(start+.54, answer-.4)].T
+    assert db(left) > db(right)+1
+    print(f"Two threads, one catch at {stop:.2f}, D6 and stereo sparks OK")
+    offset = edit["hold"]["duration"] + edit["leadIn"]
+    assert gain(q["receive"]+offset) > 2.1
     assert gain(q["shatter"]+offset) > 23
     assert gain(q["impact"]+offset) > 6
     for lamp in q["primes"]:

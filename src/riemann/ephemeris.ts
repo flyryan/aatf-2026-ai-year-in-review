@@ -3,15 +3,14 @@ import {lights,glass} from '../october/shutters.ts'
 import {rand} from '../stage/math.ts'
 import {type View,dissolve,halo,line,pen,sparkle,track} from './light.ts'
 import {metal,ring,armillary} from './brass.ts'
-import {filmTime,sceneTime,stageTime,documentary,closeUp,lastFrame,squareOn} from './interview.ts'
-import {days,release,dayEnd,rewindAngle,closeIn,counter,wake,wakeSky,burst,strike} from './rewind.ts'
-export {days} from './rewind.ts'
+import {filmTime,stageTime} from './interview.ts'
+import {ports,release,filled,weave,burst,strike} from './partners.ts'
 import type {Art} from './art.ts'
 
-// Dates are recorded by light, one sector for every year since the
-// conjecture, then a smaller circle for the days since Numberphile.
+// The front counts the years. On the back the clasp sparks travel in
+// opposite directions, meeting at the point of flight.
 export const years=2026-1859
-const sweep=(t:number,n:number)=>n===years?ease(35.97,40.04,t):ease(stageTime(release),stageTime(dayEnd),t)
+const sweep=(t:number,n:number)=>n===years?ease(35.97,40.04,t):ease(stageTime(release),stageTime(filled),t)
 export const illuminated=(t:number,n:number)=>Math.floor(n*sweep(t,n)+1e-9)
 const faceRadius=271
 const point=(a:number,r:number):Point=>[Math.sin(a)*r,-Math.cos(a)*r]
@@ -73,7 +72,7 @@ function dial(art:Art,n:number){
       const [x,y]=point(a,192)
       oval(c,x,y,4.1,4.1,'#d28b3b')
       sparkle(c,x,y,11.7,a)
-      if(n===days){
+      if(n===ports){
         for(let j=-1;j<=1;j+=2){
           const [ux,uy]=point(a+j*.063,195)
           oval(c,ux,uy,1.8,1.8,'#dfab53')
@@ -95,9 +94,9 @@ function dial(art:Art,n:number){
   return c.canvas
 }
 
-function hand(c:C,t:number,n:number,s:number){
+function hand(c:C,t:number,n:number){
   const u=sweep(t,n),angle=TAU*u
-  const light=pulse(t,n===years?40.04:stageTime(dayEnd),.47)
+  const light=pulse(t,n===years?40.04:stageTime(filled),.47)
   const steps=illuminated(t,n)
   const sector=(i:number)=>n===years?i:(i%2===1?1:-1)*Math.ceil(i/2)
   for(let i=0;i<steps;i++){
@@ -107,7 +106,7 @@ function hand(c:C,t:number,n:number,s:number){
   }
   c.save();c.globalCompositeOperation='screen'
   const path=new Path2D()
-  const start=-Math.PI/2-(n===days?angle*.5:TAU/n/2)
+  const start=-Math.PI/2-(n===ports?angle*.5:TAU/n/2)
   path.arc(0,0,faceRadius,start,start+angle)
   if(u>0){
     for(const [w,a] of [[131,.121],[82,.24],[19,.52]])dissolve(c,a+light*.19,()=>{
@@ -123,13 +122,13 @@ function hand(c:C,t:number,n:number,s:number){
     sparkle(c,x,y,s,.2)
   }
   c.restore()
-  if(n===days)wake(c,s)
-  c.save();c.rotate(n===days?rewindAngle(s):angle)
+  if(n===ports)return
+  c.save();c.rotate(angle)
   paint(c,'M-23 -237L0 -315L23 -237L14 -224L-14 -224Z',tint(c,-22,0,22,0,...metal),2,'#251216')
   paint(c,'M-12 -246L0 -291L12 -246L0 -235Z','#8a2812',2,'#efbd62')
   oval(c,0,-247,7,7,'#fff6bc')
   c.globalCompositeOperation='screen'
-  const heat=n===days?.24:.24+.76*ease(.002,.078,u)
+  const heat=.24+.76*ease(.002,.078,u)
   dissolve(c,heat,()=>{
     halo(c,0,-faceRadius,62+light*99,88+light*81)
     halo(c,0,-faceRadius,126,8,'white')
@@ -221,26 +220,23 @@ function register(c:C){
   sparkle(c,0,underline,16,0,'#fff7c9')
 }
 
-function face(c:C,art:Art,t:number,n:number,s:number,low:boolean){
+function face(c:C,art:Art,t:number,n:number,s:number){
   c.drawImage(dial(art,n),-372,-372,744,744)
-  hand(c,t,n,s)
+  hand(c,t,n)
   if(n===years){
     meridian(c,t)
     dissolve(c,revealYear(t),()=>register(c))
   }else{
-    dissolve(c,ease(lastFrame+.24,lastFrame+.46,s),()=>{
-      counter(c,s)
-      strike(c,s)
-    })
+    weave(c,s)
+    strike(c,s)
   }
   // The turned glass catches a single moving reflection.
-  const pos=260*Math.sin(sceneTime(s)*1.456)
+  const pos=260*Math.sin(t*1.456)
   const light=tint(c,pos-85,-355,pos+318,355,'#e0faff00','#fcf4dd00','#ffdf9919','#fff1d604','#fff6bf00')
   oval(c,0,0,319,319,light)
-  if(n===days)documentary(c,art.numberphile,s,low)
 }
 
-export function dialCamera(v:View,t:number,s=filmTime(t)){
+export function dialCamera(v:View,t:number){
   const {w,h,portrait:p}=v
   // Keep the outer brass orbit clear of the last line of type. Pull back
   // before the two birds leave the glass, then follow their ascent.
@@ -251,29 +247,22 @@ export function dialCamera(v:View,t:number,s=filmTime(t)){
   const zoom=track(t,[[34.2,.093],[35.21,.47,.687],[36.21,.985,.092],[38.81,1.032],[41.53,1.087],[43.41,.936],[45.74,1],[48.23,1.038],[50.68,.943,-.091],[52.8,.571]])
   const roll=track(t,[[34.43,-.68],[36.9,-.018,.02],[39,.01],[41.6,-.02],[43.48,.22],[44.97,.006,-.009],[47,-.008],[50,.011],[52.96,-.37]])
   const twist=track(t,[[34.18,-1.08],[36.95,-.12,.061],[39.12,.044],[41.83,.005],[43.377,1.57,2.63],[44.98,Math.PI+.02],[47.42,Math.PI-.108],[50.5,Math.PI+.02],[52.86,Math.PI-.788]])
-  const open=closeUp(s),aligned=squareOn(s)
-  if(!open&&!aligned)return {x,y,k:scale*zoom,roll,twist}
-  const size=Math.min(w*(p?.43:.238),h*(p?.217:.371))/410
-  const rewind=closeIn(s),wide=Math.min(1.21*Math.min(w,h)/822,scale*1.66)
-  return {x:mix(mix(x,w*(p?.5:.714),open),w*.5,rewind),
-    y:mix(mix(y,h*(p?.628:.43),open),h*.5,rewind),
-    k:mix(mix(scale*zoom,size,open),wide,rewind),roll:roll*(1-aligned),twist:mix(twist,Math.PI,aligned)}
+  const closer=ease(43.38,47.9,t)*(1-ease(48.45,50.53,t))
+  return {x,y,k:scale*zoom*(1+(p?.008:.044)*closer),roll,twist}
 }
 
-export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
-  const {x,y,k,roll,twist}=dialCamera(v,t,s)
+export function clock(c:C,v:View,t:number,art:Art){
+  const {x,y,k,roll,twist}=dialCamera(v,t),s=filmTime(t)
   c.save()
   c.translate(x,y);c.scale(k,k);c.rotate(roll)
   const faceOn=Math.abs(Math.cos(twist)),side=Math.sin(twist)
   const cross=ease(35.26,37.83,t)
-  const phase=sceneTime(s)
-  wakeSky(c,s)
+  const phase=t
   burst(c,s)
-  const spin=rewindAngle(s)*.5
+  const spin=ease(43.6,49.3,t)*Math.PI
   const rings=(front:boolean)=>{
-    const open=closeUp(s)
-    armillary(c,435,(.355+Math.sin(phase)*.169)*(1-.62*open),.55+.169*phase+spin,front,6.2,-.137*phase,cross)
-    armillary(c,512,(.704+.247*Math.cos(phase*1.31))*(1-.69*open),-1.08-.144*phase-spin,front,6.86,-.16*phase,cross)
+    armillary(c,435,(.355+Math.sin(phase)*.169),.55+.169*phase+spin,front,6.2,-.137*phase,cross)
+    armillary(c,512,(.704+.247*Math.cos(phase*1.31)),-1.08-.144*phase-spin,front,6.86,-.16*phase,cross)
   }
   rings(false)
   const dark=tint(c,0,-386,0,386,'#412a22','#b37839','#563118','#ffe98d','#41251d','#945f2e','#191722')
@@ -288,7 +277,7 @@ export function clock(c:C,v:View,t:number,art:Art,s=filmTime(t),low=false){
     c.translate(side*21*(Math.cos(twist)<0?-1:1),0)
     c.scale(faceOn,1)
     if(k<4)ring(c,art,1,410,.104*phase+spin)
-    face(c,art,t,Math.cos(twist)>0?years:days,s,low)
+    face(c,art,t,Math.cos(twist)>0?years:ports,s)
     c.restore()
   }
   if(k<3.4)rings(true)
