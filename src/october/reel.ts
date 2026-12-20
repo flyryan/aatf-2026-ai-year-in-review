@@ -17,6 +17,7 @@ import {withdrawal,ledger} from './recall.ts'
 import {filing,till} from './filing.ts'
 import {pandoc,carbon,astrolabe} from './comparison.ts'
 import {eth,binding} from './archive.ts'
+import {throughLeaf} from './postcard.ts'
 import {bookmarks,auroralSilk} from './folio.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
 import {coin,field} from './diorama.ts'
@@ -74,7 +75,7 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
       flare(c,X,Y,.284*Math.min(w,h),'#ffe5a9',.31*Math.sin(Math.PI*p)**2)
       break
     }
-    case 'genie':through(binding(w,h,t),snow(w,h,t),.124);break
+    case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break
     case 'carbon':through(field(w,h,t),astrolabe(w,h,t),.148);break
     case 'aurora':alpha(c,ease(.214,.874,u),()=>c.drawImage(layer.canvas,0,0));break

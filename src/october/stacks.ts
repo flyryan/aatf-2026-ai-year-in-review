@@ -83,7 +83,8 @@ function outside(cam:Camera,a:Mark,b:Mark,d:Mark,e:Mark){
 
 // Texture one panel. Its left and right sides are projected separately,
 // including the inner gallery, so the rail moves past the books in depth.
-export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark){
+export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark,
+  crop?:[number,number,number,number]){
   function half(p:Mark,q:Mark,r:Mark,flipped=false){
     const ux=q.x-p.x,uy=q.y-p.y,vx=r.x-p.x,vy=r.y-p.y
     const area=ux*vy-vx*uy
@@ -93,7 +94,10 @@ export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark){
     const dz=.57*Math.hypot(ux-vx,uy-vy)/area,px=.38/Math.hypot(ux,uy),py=.38/Math.hypot(vx,vy)
     c.beginPath();c.moveTo(-px,-py);c.lineTo(1+dz,-py);c.lineTo(-px,1+dz);c.closePath();c.clip()
     if(flipped)c.transform(-1,0,0,-1,1,1)
-    c.drawImage(im,-px,-py,1+2*px,1+2*py)
+    if(crop){
+      const [x,y,w,h]=crop
+      c.drawImage(im,x-px*w,y-py*h,w*(1+2*px),h*(1+2*py),-px,-py,1+2*px,1+2*py)
+    }else c.drawImage(im,-px,-py,1+2*px,1+2*py)
     c.restore()
   }
   half(a,b,e)

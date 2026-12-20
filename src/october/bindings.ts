@@ -42,7 +42,7 @@ export function orbit(w:number,h:number,t:number){
     const angle=(x-axis)/radius
     return flat(axis+(radius-z)*Math.sin(angle),y,radius-(radius-z)*Math.cos(angle))
   }
-  return {w,h,frame,cx,cy,t,focal,distance,eyeY,reaction,arc,flat}
+  return {w,h,frame,cx,cy,t,focal,distance,eyeY,yaw,tilt,reaction,arc,flat}
 }
 export type Orbit=ReturnType<typeof orbit>
 export type Volume={

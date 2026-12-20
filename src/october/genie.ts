@@ -1,3 +1,4 @@
+import {postcardFrame as lens} from './leaf.ts'
 import type {Art,Shot} from './art.ts'
 import {type C,paint,spot,oval,tint,ease,pulse,windowed,type as label} from '../overture/paint.ts'
 import {at,alpha,portrait,rand,rem,source} from '../september/stage.ts'
@@ -9,17 +10,6 @@ import {sky} from '../august/stage.ts'
 // the path in front of the mill. Keep its planted paw tied to that spot.
 let scene:Postcard|undefined,meadow:HTMLImageElement|undefined
 const weather=(t:number)=>4.5+(t-175.17)*1.86
-function lens(w:number,h:number,t:number){
-  const narrow=portrait(w,h)
-  const k=travel(t,[[172.08,1.17],[174.4,1],[175.54,1.02],[177.12,1.14],[178.65,1.179],[181,1.04]])
-  const speak=ease(175.31,177.49,t)
-  const s=Math.min(w*(narrow?.96:.61)/704,h*(narrow?.51:.979)/688)*k
-  const x=539-51*speak,y=365+49*speak
-  const width=w/s
-  const left=narrow?x-width*.5:x-width*.706
-  const top=y-(narrow?.628:.49)*h/s
-  return {w,h,left,top,width}
-}
 export const snow=(w:number,h:number,t:number)=>at(lens(w,h,t),508,417)
 const tail='M487 469L517 591Q561 599 601 528L727 401 817 479V718H539L509 667 495 602Z'
 const head='M58 34H470L428 306 402 344 361 341Q288 376 226 391Q166 389 165 361L59 339Z'

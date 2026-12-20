@@ -3,6 +3,7 @@ import {orbit,tab} from './bindings.ts'
 import {cases} from './cases.ts'
 import {monograph} from './monograph.ts'
 import {wake,flash} from './resonance.ts'
+import {lift} from './postcard.ts'
 import {silk,pennant} from './ribbons.ts'
 export {hall,binding} from './bindings.ts'
 
@@ -18,6 +19,7 @@ const scene:Shot=(c,w,h,t,a)=>{
     }
   }else monograph(c,cam)
   flash(c,cam)
+  if(!cam.reaction)lift(c,cam)
 }
 export const eth:Shot=scene
 export const archive:Shot=scene
