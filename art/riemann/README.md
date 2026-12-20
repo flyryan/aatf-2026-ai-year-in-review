@@ -88,7 +88,10 @@ Keep the two compositions separate. The portrait camera, labels and
 line breaks are laid out again at capture time. Each print contains
 9,240 native frames at 60 fps. The print check decodes both films,
 checks the cut points and the blackout, and compares the AAC packets
-with the player. The films, player and stems are local build products.
+with the player. It also checks the movement inside the dial against
+all 224 frames of the interview. Each original frame should last two
+or three frames at 60 fps. The films, player and stems are local build
+products.
 
 The [image receipts](usage.json) cover the seven studies and the 25
 picture layers listed in [layers.json](layers.json). The observatory

@@ -72,11 +72,47 @@ def check_picture(path, portrait):
     assert len(dark) == dark[-1]+1-dark[0], "Interrupted blackout"
 
 
+def check_interview(path, portrait):
+    # Match the movement in the dial to the documentary. A valid decoder
+    # and a moving background alone won't detect a frozen fallback poster.
+    take = json.loads((art/"numberphile.json").read_text())
+    start = edit["interview"]["at"] + take["lead"]
+    length = take["frames"]/take["fps"]
+    width, height = (1080, 1920) if portrait else (1920, 1080)
+    cx, cy = width*(.5 if portrait else .714), height*(.628 if portrait else .43)
+    ring = min(width*(.43 if portrait else .238), height*(.217 if portrait else .371))
+    size = round(612*ring/410)
+    x, y = round(cx-size/2), round(cy-size/2)
+    yy, xx = np.mgrid[:96, :96]
+    inside = (yy-47.5)**2 + (xx-47.5)**2 < 35**2
+
+    def movement(clip, seek=0, filters=""):
+        raw = sp.check_output(["ffmpeg", "-v", "error", "-xerror", "-threads", "3",
+                               "-ss", str(seek), "-i", str(clip), "-filter_threads", "3",
+                               "-vf", filters+"scale=96:96:flags=area,format=gray",
+                               "-an", "-f", "rawvideo", "-"])
+        images = np.frombuffer(raw, np.uint8).reshape(-1, 96, 96)
+        return np.diff(images[:, inside].astype(float), axis=0)
+
+    original = movement(root/"public"/take["movie"])
+    film = movement(path, start, f"trim=duration={length},crop={size}:{size}:{x}:{y}:exact=1,")
+    # At 60 fps each 25 fps source frame should last two or three exposures.
+    exposures = np.arange(len(film)+1)*take["fps"]//fps
+    assert exposures[-1] == len(original) == take["frames"]-1
+    changes = np.flatnonzero(np.diff(exposures))
+    delta = np.abs(film).mean(axis=1)
+    assert np.all(delta[changes] > np.maximum(delta[changes-1], delta[changes+1])), "Interview cadence"
+    motion = film[changes]
+    similarity = (motion*original).sum(axis=1)/(np.linalg.norm(motion, axis=1)*np.linalg.norm(original, axis=1))
+    assert similarity.min() > .5, f"Interview out of sync at source frame {similarity.argmin()+1}"
+
+
 def check_print(portrait):
     path = root/("AATF-2026-Riemann"+("-Portrait" if portrait else "")+".mp4")
     check_timeline(path, portrait)
+    check_interview(path, portrait)
     check_picture(path, portrait)
-    print(f"{path.name} · {duration*fps:,} frames, chapter seeks, audio, credit, blackout and flight OK")
+    print(f"{path.name} · {duration*fps:,} frames, chapter seeks, audio, credit, interview, blackout and flight OK")
 
 
 if __name__ == "__main__":
