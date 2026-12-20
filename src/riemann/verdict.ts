@@ -1,64 +1,34 @@
-import {type C,sheet,spot,ease,tint,type as text,windowed,pulse,TAU} from '../overture/paint.ts'
+import {type C,spot,ease,mix,windowed,pulse,TAU} from '../overture/paint.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
 import {rand} from '../stage/math.ts'
-import {fileCount} from './tracery.ts'
+import {aisle} from './lightfield.ts'
+import {constellation,particleSize,eye,span,flyThrough,rosettePan,type Impression} from './inscription.ts'
+import type {Cel} from './art.ts'
+import {windowGlass} from './rosette.ts'
 
-const word='Proved.'
-const family='900 Gotham'
-const em=336,mid=830
-export type Impression={px:Float32Array,py:Float32Array,emWidth:number,emTop:number}
-// Place the same 175,187 lights inside the drawn contours of the word.
-// Sample the real film font, so the dots match the final ink on every
-// device, including browsers with different text rasterizers.
-export const positionInWord=(index:number)=>(index*65371)%fileCount
-export function impression(){
-  const c=sheet(mid*2,em)
-  c.font='900 '+em+'px Gotham';c.textAlign='center'
-  const m=c.measureText(word)
-  const asc=m.actualBoundingBoxAscent
-  const baseline=(em+asc)*.5
-  c.fillText(word,mid,baseline)
-  const pixels=c.getImageData(0,0,mid*2,em).data
-  const filled=new Int32Array(pixels.length/4)
-  let count=0
-  for(let i=3;i<pixels.length;i+=4)if(pixels[i]>96)filled[count++]=i>>>2
-  const px=new Float32Array(fileCount),py=new Float32Array(fileCount)
-  for(let i=0;i<fileCount;i++){
-    const n=filled[Math.floor(i*count/fileCount)],j=positionInWord(i)
-    px[j]=((n%(mid*2))+.5-mid)/em
-    py[j]=(Math.floor(n/(mid*2))+.5-em*.5)/em
-  }
-  return {px,py,emWidth:m.width/em,emTop:asc/em}
-}
+export {lockup,positionInWord} from './inscription.ts'
 
-export function lockup(v:View,t:number,m:Impression){
-  const {w,h,portrait:p}=v
-  const s=Math.min(h*.317,w*(p?.84:.676)/m.emWidth)*(1+.025*(t-100))
-  const x=w*.5,y=h*(p?.521:.523)
-  const top=y-s*m.emTop*.5
-  const bottom=y+s*m.emTop*.5
-  return {x,y,s,top,bottom,width:s*m.emWidth}
-}
-
+const stars=Array.from({length:416},(_,i)=>({
+  a:TAU*rand(i*99),dist:rand(271*i),size:rand(319*i)**8,phase:328*i
+}))
 export function afterimage(c:C,v:View,t:number){
-  const {w,h}=v
-  const shadow=windowed(t,97.85,98.82,103.66,104.92)
-  const close=ease(97.15,98.14,t)
-  const r=Math.min(w,h)
-  const x=.5*w,y=.5*h
+  const {w,h}=v,r=Math.min(w,h)
+  const x=.5*w+rosettePan(v,t),y=.5*h
   const bloom=pulse(t,97.91,.294)
+  const shadow=windowed(t,97.85,98.83,103.65,104.23)
   c.save()
   c.translate(x,y)
-  const k=v.portrait?1.16:.73
-  c.scale(1,k)
-  const g=c.createRadialGradient(0,0,.13*r,0,0,Math.max(w*.63,k*h*.45))
-  g.addColorStop(0,'#030e20fa')
-  g.addColorStop(.38,'#06122cf3')
-  g.addColorStop(.61,'#071936ce')
-  g.addColorStop(.93,'#0225484a')
-  g.addColorStop(1,'#30292634')
+  // The window goes blue behind the lettering. Keep its circular plan
+  // and the shafts of light on either side of the inscription visible.
   dissolve(c,shadow,()=>{
-    c.fillStyle=g;c.fillRect(-x,-h,w,2*h)
+    const g=c.createRadialGradient(0,0,0,0,0,Math.hypot(w,h)*.6)
+    g.addColorStop(0,'#020d23f7')
+    g.addColorStop(.15,'#02132fee')
+    g.addColorStop(.42,'#031c429e')
+    g.addColorStop(.78,'#021536b8')
+    g.addColorStop(1,'#061636da')
+    c.fillStyle=g;c.fillRect(-x,-y,w,h)
+    spot(c,w/2-x,0,w*.92,Math.min(.39*w,.437*h),'#020a20f1','#041331ec','#05153386','#01102900')
   })
   c.globalCompositeOperation='screen'
   dissolve(c,bloom,()=>{
@@ -67,39 +37,36 @@ export function afterimage(c:C,v:View,t:number){
     halo(c,0,0,r*.081,h)
     halo(c,0,0,.46*r,.46*r,'white')
   })
-  if(t>98.05&&t<105.34){
-    const grow=windowed(t,98.05,99.8,104.28,105.34)
-    const t0=t-99.53
-    for(let i=0;i<931;i++){
-      const a=TAU*rand(i*99)-.03*t0,ds=rand(i*319),spread=rand(271*i)
-      const d=r*(.26+spread*.84+.089*t0*ds)
+  if(t>98.05&&t<104.51){
+    const age=t-99.53
+    const reach=1+.026*age+.56*ease(103,104.6,t)
+    const grow=windowed(t,98.05,99.7,103.75,104.51)
+    for(const s of stars){
+      const a=s.a-.019*age
+      const d=r*(.12+s.dist*1.13)*reach
       const dx=d*Math.cos(a),dy=d*Math.sin(a)
-      const hot=Math.cos(i*328+t*3.8)**4
-      const l=1+.105*r*(.01+ds**8)
-      c.globalAlpha=grow*(.19+.63*hot)*(.21+.68*spread)
-      if(l>2.3){
-        halo(c,dx,dy,.71*l,.71*l,i%3?'gold':'white')
-        if(i%3===1)sparkle(c,dx,dy,l*.412,t*.21)
+      const hot=Math.cos(s.phase+t*2.39)**4
+      const l=1+r*.024*s.size
+      c.globalAlpha=grow*(.15+.64*hot)*(.34+.69*s.dist)
+      if(l>3){
+        halo(c,dx,dy,1.7*l,1.7*l,s.phase%3?'gold':'white')
+        sparkle(c,dx,dy,l*.53,t*.07)
       }else{
-        c.fillStyle=i%5?'#ffec99':'#bce8ff'
+        c.fillStyle=s.phase%5?'#ffec99':'#bce8ff'
         c.fillRect(dx,dy,l,l)
       }
     }
-    dissolve(c,.37*grow,()=>{
-      halo(c,0,0,w*.821,r*.37,'cyan')
-      halo(c,0,r*.16,w*.643,21)
-    })
   }
   if(t>97.75&&t<99.94){
     const shift=ease(97.75,99.95,t)
-    for(let i=0;i<319;i++){
+    for(let i=0;i<184;i++){
       const a=TAU*rand(972*i)+.16*shift,z=shift-.074*rand(i*787)
       if(z<0)continue
       const d=(1-(1-z)**4)*r*(.27+1.11*rand(i*302))
       const dx=d*Math.cos(a),dy=d*Math.sin(a)
       const width=.34+1.84*rand(i*35)
       const ratio=1-.47*(1-shift)**3
-      c.globalAlpha=close*(1-shift)*(.25+.73*rand(i*49))
+      c.globalAlpha=(1-shift)*(.25+.73*rand(i*49))
       line(c,[dx*ratio,dy*ratio],[dx,dy],width,'#ffe79c')
       if(i%4===0)sparkle(c,dx,dy,width*7,a)
     }
@@ -107,68 +74,100 @@ export function afterimage(c:C,v:View,t:number){
   c.restore()
 }
 
-function gold(c:C,v:View,t:number,m:Impression){
-  const {x,s,top,bottom,width,y}=lockup(v,t,m)
-  const shimmer=ease(99.77,102.57,t)
-  const xh=x+width*(shimmer-.5)*1.15
-  const xi=s*.266
-  c.font='900 '+s+'px Gotham'
-  c.textAlign='center';c.textBaseline='alphabetic'
-  const edge=tint(c,x,top,x,bottom,'#ffffcf','#fce298','#9b5929','#c17630','#fffbb3')
-  const fill=tint(c,x,top,x,bottom,'#fffeda','#ffe183','#fac05d','#fdce67','#ffecb5')
-  const burn=tint(c,xh-xi,y+xi*.38,xh+xi,y-xi*.38,'#ffcc3400','#ffe38922','#ffffd5e8','#ffe79826','#ffefba00')
-  c.lineJoin='round'
-  c.lineWidth=.032*s
-  c.strokeStyle='#462114'
-  c.strokeText(word,x,bottom+.009*s)
-  c.lineWidth=.018*s
-  c.strokeStyle=edge;c.strokeText(word,x,bottom)
-  c.fillStyle=fill;c.fillText(word,x,bottom)
-  c.fillStyle=burn;c.fillText(word,x,bottom)
-}
-// Leave the window unobstructed for a few frames before we go through it.
-export const headingShade=98.192,clearTitle=104.27
+// The choir sustains while the letters catch a second reflection.
+// The O opens directly onto the rose window as the camera moves forward.
+export const headingShade=97.49,clearTitle=104.27
 export const inkAt=(t:number)=>windowed(t,98.31,98.849,103.642,clearTitle)
-export function verdict(c:C,v:View,t:number,m:Impression){
-  const {w,h,portrait:p}=v
-  const stay=inkAt(t)
-  const {x,y,s,top,bottom}=lockup(v,t,m)
+type Rose={glass:Cel,radius:number}
+function lens(c:C,v:View,t:number,r:number,source:Rose){
+  const d=r*1.006
+  const reveal=ease(99.27,99.92,t)*(1-ease(104.18,104.262,t))
+  const light=pulse(t,100.94,.53)
+  const depth=ease(103.24,104.18,t)
+  const levels=windowGlass(source.glass)
+  const glass=levels.findLast(p=>p.width>=d*2*v.q)??levels[0]
   c.save()
-  const size=Math.min(p?w*.078:w*.047,h*.076),lineH=size*1.096
-  const above=top-size*.688
-  const title=p?['The Riemann','hypothesis']:['The Riemann hypothesis']
-  const below=bottom+size*1.147
-  const label=p?['One of seven','Millennium Prize Problems']:['One of seven Millennium Prize Problems']
-  const add=(word:string,at:number,sz:number,font:string,ink:string)=>{
-    text(c,word,w/2,at+sz*.092,sz,'#05111cce',font,'center',w*.884)
-    text(c,word,w/2,at,sz,ink,font,'center',w*.884)
-  }
-  // Only the small heading needs separation from the circling dust.
-  // This falloff follows the type block as the camera moves forward.
-  dissolve(c,windowed(t,headingShade,98.66,99.19,99.96),()=>{
-    const midline=above-size*(p?.944:.366)
-    spot(c,x,midline,Math.min(w*.634,size*12),size*(p?2.24:1.47),
-      '#031127e0','#04122ec7','#061e3b82','#03142b00')
-  })
-  dissolve(c,stay,()=>{
-    for(const [i,word] of title.entries())add(word,above+lineH*(i-title.length+1),size,'700 Gotham','#fff6e4')
-  })
-  dissolve(c,ease(99.53,100.19,t)*stay,()=>gold(c,v,t,m))
-  dissolve(c,ease(100.04,100.76,t)*stay,()=>{
-    for(const [i,word] of label.entries())add(word,below+lineH*.636*i,size*(p?.622:.604),'600 Jet','#fff3d3')
-  })
+  c.globalAlpha=reveal
+  c.beginPath();c.arc(0,0,r,0,TAU)
+  c.save();c.clip();c.drawImage(glass,-d,-d,2*d,2*d);c.restore()
+  c.lineWidth=.031*r;c.strokeStyle='#ffe9b7';c.stroke()
   c.globalCompositeOperation='screen'
-  dissolve(c,stay,()=>{
-    for(let i=0;i<122;i++){
-      const k=(6891*i)%fileCount
-      const amp=pulse(t,99.51+(m.px[k]/m.emWidth+.5)*2.68+.39*rand(79*i),.192)
-      if(amp<.073)continue
-      const u=x+m.px[k]*s,z=y+m.py[k]*s
-      c.globalAlpha=amp*.73*stay
-      const r=s*(.04+rand(i*591)*.14)
-      halo(c,u,z,r,r)
-      if(i%4===1)sparkle(c,u,z,r,t*.31)
-    }
+  dissolve(c,.62+.35*light,()=>{
+    halo(c,0,0,r*2.56,r*2.56)
+    halo(c,0,0,r*3.7,r*.067,'white')
+    halo(c,0,0,r*.079,r*3.84,'gold')
+    halo(c,0,0,r*.63,r*.63,'white')
+    sparkle(c,0,0,r*(.57+.58*light))
   })
+  dissolve(c,.33*depth,()=>{
+    halo(c,0,0,r*1.71,r*1.71)
+    halo(c,0,0,r*.17,r*2.63)
+    halo(c,0,0,r*3.3,r*.054,'white')
+  })
+  c.restore()
+}
+
+const light=['#af5621','#d37026','#ed9235','#ffac45','#ffc660','#ffdc7a','#ffefac','#fff6d0','#fffdf2','#ffffff']
+export function verdict(c:C,v:View,t:number,m:Impression,source?:Rose){
+  const {x,y,k,r}=flyThrough(v,t,source?.radius??v.w)
+  const age=t-99.79
+  const enter=ease(97.67,98.37,t)
+  if(enter<=0)return
+  const rows=v.portrait?21:32
+  const motion=constellation(m,rows)
+  const cam=aisle(v,Math.min(t,98.11))
+  const {seed,xyz}=m.stars
+  const paths=light.map(()=>new Path2D())
+  const wave=(t-99.74)/(102.711-99.74)
+  const step=100/rows,burst=ease(103.39,104.12,t)
+  const lit=inkAt(t)
+  const shimmer=windowed(t,98.74,99.51,103.16,103.93)
+  c.save()
+  c.translate(x,y)
+  if(source&&t>99.27)lens(c,v,t,r,source)
+  for(const i of motion){
+    const sx=m.px[i]*100,sy=m.py[i]*100
+    const a=sx/span+.5,s=seed[i],b=seed[(i+913)%seed.length]
+    const ph=TAU*b
+    const depth=(s-.5)*2
+    const dz=1+burst*depth*.17
+    const dx=(sx+span/2-eye)*dz+step*(.64*Math.sin(age*.94+sy*.019)+.032*depth*Math.sin(age*1.26))
+    const dy=sy*dz+step*(.67*Math.cos(sx*.017+age*1.35)+.026*Math.sin(age*1.32+ph))
+    let X=k*dx,Y=k*dy
+    const stop=98.54+1.004*a+.189*b
+    const u=ease(97.43+.524*s,stop,t)
+    if(u<1){
+      const gain=cam.focal/Math.max(cam.distance+xyz[3*i+2],19)
+      const spread=Math.min(v.w,v.h)*u*(1-u)*(1.21+s*.81)
+      X=mix(cam.x-x+xyz[3*i]*gain,X,u)+spread*Math.cos(ph+.68*u)
+      Y=mix(cam.y-y-xyz[3*i+1]*gain,Y,u)+spread*Math.sin(ph+.68*u)
+    }
+    if(Math.abs(X+x-v.w/2)>v.w/2+58||Math.abs(Y)>v.h/2+58)continue
+    const heat=pulse(t,stop,.146)+pulse(wave,a,.075)
+    const twinkle=Math.cos(ph*7+age*(2.6+s*2.2))
+    const intensity=3.21+3.37*b+2.06*twinkle+heat*4.5+2.17*burst
+    const pitch=k*step*dz*particleSize(m,i)
+    const radius=Math.min(5.32,pitch*(.342+.024*b+.022*twinkle+.021*heat))
+    const path=paths[Math.max(0,Math.min(light.length-1,Math.round(intensity)))]
+    if(burst>.01){
+      // A short trail points back toward the rose as we overtake the
+      // sparks. Wind it like the disc so it can't cut a hole in the core.
+      const ray=burst*(.029+s*.087)
+      const d=radius/Math.max(1,Math.hypot(X,Y))
+      path.moveTo(X-Y*d,Y+X*d)
+      path.lineTo(X*(1-ray),Y*(1-ray))
+      path.lineTo(X+Y*d,Y-X*d)
+    }
+    path.moveTo(X+radius,Y)
+    path.arc(X,Y,radius,0,TAU)
+    // Tiny diffraction spikes catch the moving light individually.
+    // There is no bloom pass on the word, even at the crest of the choir.
+    const glint=shimmer*heat*twinkle**4
+    if(s>.78&&glint>.21)sparkle(c,X,Y,Math.min(pitch*.45,radius*(1+glint)),.178*age+ph)
+  }
+  c.globalAlpha=enter*(.6+.4*lit)
+  for(let i=0;i<paths.length;i++){
+    c.fillStyle=light[i];c.fill(paths[i])
+  }
   c.restore()
 }
