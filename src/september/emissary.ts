@@ -6,9 +6,10 @@ import {star} from './entrance.ts'
 // Two insect-sized mechanical couriers emerge against the unlit books.
 // Each articulated glass wing is hinged on the brass rivet in the thorax.
 // Project the long and short axes together as the wing tips towards us.
+export const wingPhase=(q:number)=>q*TAU*4.27+.78*Math.sin(q*5.12)
 export function wing(c:C,far:boolean,t:number,pitch:number,bank:number){
   const side=far?-1:1
-  const phase=t*TAU*4.27+.78*Math.sin(t*5.12)
+  const phase=wingPhase(t)
   const flap=.865+.56*Math.sin(phase)
   const up=Math.sin(flap),out=side*Math.cos(flap)
   const fore=.31+.13*Math.sin(phase+.49)
@@ -25,7 +26,7 @@ export function wing(c:C,far:boolean,t:number,pitch:number,bank:number){
   paint(c,'M15 1C65-4 142 21 180 5M56-17Q117-27 158-18',null,1.51,'#fff3c2')
   c.restore()
 }
-function position(t:number,w:number,h:number,i:number){
+export function position(t:number,w:number,h:number,i:number){
   const portrait=1-ease(.89,1.3,w/h)
   const q=t-(i?.61:0)
   const u=ease(10.34,14.72,q)
@@ -40,15 +41,13 @@ function position(t:number,w:number,h:number,i:number){
   const bank=.32+.19*Math.sin(q*3.46)+.048*Math.sin(7.7*t)
   const kx=size/540
   const bulb=122*Math.cos(pitch)*kx
-  return {x,y,roll,pitch,bank,kx,fx:x+bulb*Math.cos(roll),fy:y+bulb*Math.sin(roll)}
+  return {x,y,q,roll,pitch,bank,kx,presence:windowed(q,9.04,9.88,14.12,15.24),fx:x+bulb*Math.cos(roll),fy:y+bulb*Math.sin(roll)}
 }
 
 export function couriers(c:C,w:number,h:number,t:number,asset:HTMLImageElement){
   for(let i=1;i>=0;i--){
-    const q=t-(i?.61:0)
-    const presence=windowed(q,9.04,9.88,14.12,15.24)
+    const {x,y,q,presence,roll,pitch,bank,kx}=position(t,w,h,i)
     if(!presence)continue
-    const {x,y,roll,pitch,bank,kx}=position(t,w,h,i)
     c.save()
     c.globalAlpha*=presence
     c.save();c.globalCompositeOperation='lighter'
