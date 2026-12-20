@@ -102,20 +102,22 @@ function answer(c:C,t:number,tip:Point){
   spot(c,774,429,35+17*warm,11,'#f3964880','#ffba5400')
 }
 
-export const aurora:Shot=(c,w,h,t,a)=>{
-  const phone=portrait(w,h)
+export function arcticFrame(w:number,h:number,t:number){
   const move=ease(203,215,t)
-  const f=scope(w,h,674-16*move,261-20*move,972-127*move,451-33*move,.681,.46,.608)
+  const f=scope(w,h,674-16*move,261-20*move,972-127*move,451-33*move,.699,.46,.608)
+  const x=532+(t-204)*14.3,y=110-25*Math.sin(.22*(t-205))
+  const angle=Math.atan2(receiver[1]-y,receiver[0]-x)-Math.atan2(69,-106)
+  const scale=(portrait(w,h)?.119:.161)*(.9+.18*move)
+  return {f,pose:{x,y,angle,scale}}
+}
+export const aurora:Shot=(c,w,h,t,a)=>{
+  const {f,pose}=arcticFrame(w,h,t)
   set(c,f,a['sky-fjord'],'#071323')
   north(c,t)
   c.fillStyle=tint(c,0,-244,0,11,'#071323','#071323ad','#07132300')
   c.fillRect(0,-244,1000,255)
-  const x=532+(t-204)*14.3,y=110-25*Math.sin(.22*(t-205))
-  const angle=Math.atan2(receiver[1]-y,receiver[0]-x)-Math.atan2(69,-106)
-  const scale=(phone?.119:.161)*(.9+.18*move)
-  const pose={x,y,angle,scale}
   craft(c,pose,t,a['sky-catcher'])
-  star(c,x-1,y+5,2.4+5.2*pulse(t,205.35,.34)+3.5*pulse(t,210.8,.34))
+  star(c,pose.x-1,pose.y+5,2.4+5.2*pulse(t,205.35,.34)+3.5*pulse(t,210.8,.34))
   answer(c,t,antenna(pose))
   c.restore()
 }

@@ -1,5 +1,5 @@
 import type {Shot} from '../art.ts'
-import {type C,type Point,ease,mix,oval,paint,pulse,spot,windowed} from '../../overture/paint.ts'
+import {type C,type Point,ease,oval,paint,pulse,spot,windowed} from '../../overture/paint.ts'
 import {alpha,cubic,edge,filament,flare,portrait,shot,xy} from '../../august/stage.ts'
 import {travel} from '../../september/camera.ts'
 import {layer,rand,rem,set,star} from '../../september/stage.ts'

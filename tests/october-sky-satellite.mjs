@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {antenna,panels} from '../src/october/sky/craft.ts'
-import {replies} from '../src/october/sky/aurora.ts'
+import {arcticFrame,replies} from '../src/october/sky/aurora.ts'
 
 function project(panel,[x,y]){
   const {origin:[a,b],dx,dy,xx,xy,yx,yy}=panel
@@ -26,4 +26,19 @@ test('The downlink leaves the turning dish and lands in three beats',()=>{
   close(antenna({x:493,y:284,angle:0,scale:1}),[387,353])
   close(antenna({x:73,y:119,angle:Math.PI/2,scale:.5}),[73-34.5,119-53])
   assert.deepEqual(replies,[206.8,207.62,208.44])
+})
+
+test('The signal stays aimed at Svalbard and the opening words clear the headline',()=>{
+  for(const [w,h] of [[390,844],[1024,768],[1024,1024],[1280,720],[2560,1080]]){
+    for(const t of [...replies,211.1,213]){
+      const {f,pose}=arcticFrame(w,h,t)
+      const [x,y]=antenna(pose)
+      const dx=x-pose.x,dy=y-pose.y
+      assert.ok(dx>0&&dy>0)
+      assert.ok(Math.abs(dx*(326-y)-dy*(724-x))<1e-8)
+      assert.ok((494-f.left)/f.width>(w/h<1.12?.05:.45))
+      assert.ok((265-f.top)*w/f.width>h*.37)
+      assert.ok((724-f.left)/f.width<.95)
+    }
+  }
 })

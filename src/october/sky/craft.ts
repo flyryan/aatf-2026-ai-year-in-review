@@ -1,4 +1,4 @@
-import {type C,type Point,ease,mix,paint,pulse,tint} from '../../overture/paint.ts'
+import {type C,type Point,ease,mix,pulse,tint} from '../../overture/paint.ts'
 import {alpha,source,star} from '../../september/stage.ts'
 
 // Coordinates on the 1,000-unit painted cel. Start at the hinge attached
