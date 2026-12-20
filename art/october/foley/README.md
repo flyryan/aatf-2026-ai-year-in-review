@@ -5,15 +5,16 @@
 | Local time | Action |
 | --- | --- |
 | 0:00–0:12 | Ignition, acceleration through the clouds, the panel motor, glass closing around the firefly and a page diving past the camera |
-| 0:12–0:30 | Three folders fall on wood. The sound of 722 page fragments gives way to two curtains converging on the line. |
+| 0:12–0:30 | Three folders fall on wood. Three leaves lift from 003. The stacks release 719 more. A glint on each page sweeps across the count at 0:17.8, followed by two glass edges sliding inward. |
 | 0:30–0:40 | In the observatory window, Terence Tao speaks. Give the question at the end room to land. |
 | 0:40–0:45 | Three falling notes follow the three withdrawn papers. |
 | 0:45–1:13 | Wind and waves under two forecasts, a star field, tumbling spines, three book prices, 49 two-stroke pencil marks and a final tap |
 | 1:13–1:54 | The form lands in spam. The screen reader speaks. The printer reverses direction at each pass. A pen, a review click, many merges, two throws, a board strike, the drop and three phone alerts follow. |
 | 1:54–2:26 | A patient turns a page, then a clock sweeps around. Two groups of recruits follow, with four backward dial stops and two results inside a case file. |
-| 2:26–2:53 | The filing unrolls, two brass columns rise, 1,024 lights yield to a chime and 32 replies, and pages zip towards the shelves |
+| 2:26–2:44 | The filing unrolls, two brass columns rise and 1,024 lights give way to a chime and 32 replies. |
+| 2:44–2:53 | One binding turns. Light spreads along threads before the room answers on the downbeat at 2:48.2. A single turning page brings in the wind. |
 | 2:53–3:15 | Windmill sails, snow, five footsteps, the fox’s reaction, a real coin ringing faster as it falls flat, columns aligning and two stars |
-| 3:15–3:33 | Fifty fragments of rubbing fibre rise on one bass note, leaving room for the quotation. A book opens, the fabric goes by again and the receiver answers three times. |
+| 3:15–3:33 | The first ribbon lifts. A quieter echo marks the other 49 spines. The room falls still for the quote. The volume returns to the desk and the receiver answers three times. |
 
 The effects samples come from the [July](../../july/foley/README.md) and [September](../../september/foley/README.md) CC0 libraries. Those lists credit each recordist and link to the source. The coin is DavidGreck’s recording. The paper and fibre come from moose13088 and SecureSubset. The illustrated voices were made locally. The documentary recording comes from Numberphile. All three are 48 kHz mono FLACs.
 
@@ -29,7 +30,7 @@ The [cut list](../numberphile.json) sets the in-point, frame count and position 
 
 ## Check the effects
 
-The committed FLACs are sufficient for the mix. Run `uv run tests/october-foley.py` to perform the effects independently of the orchestra and check the timing against the recorded lines.
+[The cue export](../../../tools/october-cues.mjs) uses Node with TypeScript support to read exact positions and times from the player. Each glint, ripple and ribbon follows its own mark. All the required location recordings are in the repository. Run `uv run tests/october-foley.py` to perform the effects independently of the orchestra and check the timing against the recorded lines.
 
 ## Optional voice renders
 

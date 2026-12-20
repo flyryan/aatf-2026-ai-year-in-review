@@ -3,9 +3,11 @@
 Preserve one independent seed per shot. Picture changes can move a shot
 without changing the performance of the one that follows it.
 """
+from functools import lru_cache
 import json
 from pathlib import Path
 import runpy
+import subprocess
 from types import SimpleNamespace
 
 import numpy as np
@@ -123,43 +125,117 @@ def firefly(f):
     f.add(10.89, take("card", 1.06), -27.1, (.28, -.13), .1, .16)
 
 
+@lru_cache(maxsize=1)
+def cues():
+    # The player and the mix must agree even if we change the arrangement
+    # of the shelves later. Keep the animation as the only clock.
+    script = Path(__file__).with_name("october-cues.mjs")
+    return SimpleNamespace(**json.loads(subprocess.check_output(
+        ["node", "--experimental-strip-types", str(script)])))
+
+
+def flecks(f, marks, db, side, keys, tail=.142, material=None):
+    """One glint or brush of fabric per animated object, down to a sample."""
+    start, stop = marks[0][0], marks[-1][0]
+    cloud = np.zeros(round(sr*(stop-start+tail+.01)))
+    t = sec(tail)
+    if material is not None:
+        indices = np.arange(len(material))
+    for at, _ in marks:
+        age = (at-start)/(stop-start)
+        if material is not None:
+            speed = f.rng.uniform(.52, 1.06)
+            offset = f.rng.uniform(0, len(material)-sr*tail*speed)
+            sound = np.interp(offset+t*sr*speed, indices, material)
+            sound *= np.sin(np.pi*t/tail)**2
+        else:
+            # This is one continuous wash of overtones. No attack clicks
+            # or individual note changes interrupt the musicians.
+            index = round(np.clip(age+f.rng.normal(0, .144), 0, 1)*(len(keys)-1))
+            phase = tau*t*hz(keys[index])*f.rng.uniform(.997, 1.003) + f.rng.random()*tau
+            sound = np.sin(phase) + .13*np.sin(phase*2.003)
+            sound *= ease(t/.014)*ease((tail-t)/.067)*np.exp(-2.97*t/tail)
+        i = round((at-start)*sr)
+        cloud[i:i+len(t)] += f.rng.uniform(.36, 1)*sound
+    # Finish the move when the last object lights, letting its tail
+    # decay in place instead of dragging the whole pass out of sync.
+    pan = np.interp(np.arange(len(cloud))/sr, [0, stop-start], side)
+    f.add(start, cloud, db, pan, .031, tail*.51, .29)
+
+
+def swell(f, at, note, db):
+    """A deep arrival with a warm edge on phone speakers and a long tail."""
+    t = sec(2.37)
+    phase = tau*hz(note)*(t+.011*(1-np.exp(-t/.033)))
+    felt = np.sin(phase)+.71*np.sin(2*phase+.31)+.39*np.sin(3.002*phase)
+    felt += (.31*np.sin(4*phase)+.19*np.sin(6*phase))*np.exp(-4.3*t)
+    f.add(at, felt*np.exp(-2.64*t), db, 0, .012, .46, .094)
+    for sign in (1, -1):
+        # High, fast initial reflection off the glass. The lower response
+        # travels the full width of the hall before reaching the listener.
+        side = (.08*sign, .83*sign)
+        air = f.air(t, 130, 5480)*np.exp(-7*t)+1.7*f.air(t, 64, 471)*np.exp(-1.98*t)
+        f.add(at+.009, air, db-6.3, side, .021, .39, .24)
+
+
 def library_shot(f):
     for i, at in enumerate((12.4, 13, 13.6)):
         side = -.43 + i*.41
         paper(f, at, -22.4, side, 1.07-.13*i)
         f.thump(at, 91-8*i, -25, side)
-    f.add(14.26, sample("sheet", .9), -24, (.36, -.32))
+    f.add(14.26, sample("sheet", .9, end=.628, band=(153, 5320)), -24, (.36, -.32))
     f.add(14.3, take("press", 1.17, end=.66), -26.1, .23)
-    # Two shelves launch 361 sheets each. Accelerate the edges across
-    # the frame. The wake below and the light above crest in succession.
+    # Folder 003 is the first to stir. The whole room answers.
+    marks = cues()
+    for i, (at, x) in enumerate(marks.manuscript):
+        side = (.39, x*.254)
+        f.add(at, sample("sheet", 1.13+.12*i, start=.08, end=.457, band=(198, 2930)),
+              -33.3+i*.49, side, .054, .12)
     for sign in (-1, 1):
-        grains(f, 15, 6.06, 361, -25.1, (.64*sign, -.34*sign),
-               sample("sheet", band=(196, 9850)), (.053, .22), (.61, 1.73), .48)
-        current(f, 14.78, 6.89, -27.8, (.55*sign, -.26*sign), 59, 466, .78, 3.71)
-    for i in range(9):
-        a = 15.01+5.34*(i/8)**.72
-        p = (-1)**i
-        f.add(a, take("card", .87+.13*i, 230, 8200, .3, 1.18),
-              -29.2+i*.45, (.62*p, -.39*p), .034, .135)
-    bloom(f, 15.34, 5.97, -26.4, (.25, -.12), [43, 50, 55, 59, 62], .78)
-    luster(f, 17.38, 4.61, -28, (-.48, .42), [74, 78, 79, 81, 86, 88, 93], 34)
-    pass_by(f, 20.73, 2.1, -22.5, (.55, -.42), 3180, 52)
+        edge = [item for item in marks.lift if (item[1] < 0) == (sign < 0)]
+        flecks(f, edge, -38.8, (.64*sign, .07*sign), (), .094, sample("sheet", band=(320, 3050)))
+    bloom(f, 14.657, 1.55, -33.6, (.29, -.13), [55, 62, 71, 78], .67)
+    current(f, 15.16, 1.08, -34.7, (-.34, .17), 206, 2170, .73)
+    f.thump(16.20, hz(35), -23.2, 0, .146)
+    for sign in (-1, 1):
+        current(f, 16.2, 1.43, -32.7, (0, .78*sign), 146, 2370, .164)
+    bloom(f, 16.24, 1.32, -29.6, (-.17, .07), [47, 54, 62, 66, 71], .72)
+
+    # The left edge of the seven catches the first ray. The small pause
+    # between the two downbeats leaves space for that first spark.
+    swell(f, 17.8, 28, -19.4)
+    flecks(f, marks.count, -24.8, (-.72, .77), [71, 74, 76, 79, 83, 86, 88, 95], .257)
+    current(f, 17.8, 1.16, -31.5, (-.72, .74), 1340, 9920, .64)
+    bloom(f, 17.807, 1.86, -27.4, (-.23, .21), [52, 59, 64, 67, 74], .17)
+    f.ring(18.606, 88, -33.2, .36, 1.58)
+    # The count rises through the roof. The same three pages turn edge-on
+    # just beyond the glass and leave a single line suspended in the air.
+    for sign in (-1, 1):
+        side = (.58*sign, -.19*sign)
+        current(f, 19.09, 2.39, -25.4, side, 51, 308, .52)
+        current(f, 19.23, 1.92, -33.3, side, 232, 5490, .62)
+        luster(f, 19.12, 2.22, -28.3, side, [69, 74, 76, 81, 86, 88, 95], 29)
+    pass_by(f, 20.287, 1.89, -25.2, (-.39, .26), 1880, 62)
+    for i in range(3):
+        pass_by(f, 20.906+.103*i, .51, -30.6, (.47*(i-1), .02), 3280, 282)
 
 
 def strip(f):
-    f.gust(21, -23.4, (-.71, .52), .71)
-    f.ring(21, 83, -25.9, .2, 1.49)
-    bloom(f, 20.91, 3.11, -27.5, (-.43, .21), [55, 62, 67, 71, 79], .39)
-    f.gleam(22.71, 4.62, -27, .02, 74, 2)
-    # Two curtains meet at the line, with mirrored spectral motion.
+    bloom(f, 20.973, 1.96, -28.4, (-.07, .15), [55, 62, 67, 71, 79], .51)
+    f.gleam(21.517, 1.49, -28.6, (.24, .03), 83)
+    # Two crystal edges travel inward by an eighth each. The pitch
+    # holds steady while their reflections draw closer in stereo.
     for sign in (-1, 1):
-        move = (sign*.88, 0)
-        f.add(22.99, take("crystal", .62, 681), -28, move, .21, .34)
-        current(f, 22.9, 3.69, -28.4, move, 190, 3710, .75)
-        sweep(f, 23.1, 3.42, -32.6, move, 78+sign*7, 78)
-        f.ring(26.49, 90+sign*4, -29, sign*.16, 1.73, True)
-    f.ring(26.5, 90, -25.3, 0, 1.29)
-    luster(f, 26.37, 3.6, -29, (.27, -.24), [90, 86, 83, 81, 79], 12)
+        move = (sign*.78, sign*.23)
+        key = 74 if sign < 0 else 78
+        current(f, 22.99, 3.5, -33.4, move, 109, 682, .65)
+        f.gleam(22.99, 3.5, -32.1, move, key)
+        bloom(f, 22.99, 3.43, -34.8, move, [54, 62, 71, key], .58)
+        seat(f, 26.49, -30.1, sign*.29, hz(key-24), .093, .13)
+    f.ring(26.49, 83, -31.1, 0, 1.27)
+    f.gleam(26.217, 1.55, -32.2, (-.03, .03), 78)
+    bloom(f, 26.49, 2.38, -30, (.14, -.06), [59, 62, 66, 71], .27)
+    luster(f, 28.48, 1.32, -31.1, (.09, -.07), [74, 79, 83, 86, 93], 23)
 
 
 def withdrawal(f):
@@ -417,19 +493,40 @@ def pandoc(f):
 
 
 def eth(f):
-    f.add(163.73, take("card", .93, 114, 6420), -24.7, (.31, -.31))
-    f.add(164, sample("sheet", .77, band=(190, 5900)), -25.9, (.44, -.28))
-    sweep(f, 164.52, 1.36, -30.6, (-.36, .09), 66, 74)
+    marks = cues()
+    # Leather rubbing on wood. One volume clears its neighbours, then
+    # pivots in the air and a fine thread runs out from the gilt rosette.
+    f.add(163.89, take("card", .69, 81, 2910, .24, .66), -27.3, (.27, .08), .031, .123)
+    current(f, 163.89, .49, -27.6, (.22, .15), 83, 786, .67)
+    pass_by(f, 164.62, .94, -28.4, (.34, -.17), 1520, 133)
+    f.add(164.3, sample("sheet", -.91, .17, .846, (205, 3720)), -33, (.33, -.13), .15, .2)
+    f.gleam(164.9, 1.19, -31.9, .03, 83)
     for sign in (-1, 1):
-        side = (.09*sign, .67*sign)
-        grains(f, 166, 5.05, 86, -27.2, side, take("card"), (.061, .155), (.71, 1.8), .72)
-        luster(f, 166.14, 5.11, -31, side, [78, 81, 86, 83, 79], 9)
-    for i in range(10):
-        at = 166.01+4.68*(i/9)**.86
-        side = .58*(-1)**i
-        f.gust(at+.08, -28.2, (0, side), 1.67+.12*(i%4), (192, 6130))
-        seat(f, at+.29, -28.5, side, 135+8*i, .037, .25)
-    pass_by(f, 171.95, 1.6, -27.5, (-.44, .38), 1770)
+        lights = [p for p in marks.flares if (p[1] < 0) == (sign < 0)]
+        flecks(f, lights, -31.8, (.02*sign, .68*sign), [74, 79, 83, 86, 90], .266)
+    bloom(f, 165.312, 2.51, -28.3, (-.21, .18), [50, 54, 57, 62, 69, 74], .76)
+    current(f, 166.096, 1.89, -28.4, (.27, 0), 79, 1150, .81)
+
+    # One downbeat throws the covers apart. The response spreads through
+    # the bindings at the speed of the pressure front in the painting.
+    at = marks.release
+    swell(f, at, 35, -18.5)
+    for sign in (-1, 1):
+        side = (.02*sign, .83*sign)
+        volumes = [p for p in marks.wave if (p[1] < 0) == (sign < 0)]
+        flecks(f, volumes, -30.3, side, [62, 66, 71, 74, 78, 79, 83, 86], .327)
+        current(f, at+.091, 2.63, -27.7, side, 62, 717, .19)
+        current(f, at+.107, 1.71, -31.9, side, 230, 7510, .22)
+        # Airborne paper catches the light well after the first impact.
+        luster(f, at+.457, 2.91, -33.7, (.83*sign, .19*sign), [83, 86, 90, 93], 11)
+    bloom(f, at+.04, 2.861, -28.2, (.12, -.09), [47, 54, 59, 62, 69], .19)
+
+    # Just one page peels away. The incoming wind takes over as its back
+    # comes into view. Keep the fox's first footfall outside the turn.
+    f.add(171.31, take("file", .69, 311, 5940, .228, .571), -30, (.26, .07), .051, .09)
+    pass_by(f, 172.204, 1.38, -25.8, (.29, -.25), 3360, 127)
+    f.add(171.89, sample("sheet", .68, .09, .68, (307, 5860)),
+          -29.8, (.16, -.25), .097, .28)
 
 
 def crunch(f, at, side, weight):
@@ -506,31 +603,28 @@ def carbon(f):
     pass_by(f, 194.48, 1.66, -27.8, (.61, -.31), 1800, 74)
 
 
-def silk(f, at, span, count, db, side):
-    # Give each ribbon a soft contact along its fabric and a separate
-    # pressure wave when its loose end catches the air.
-    grains(f, at, span, count, db, side, take("fibre", 1, 171, 4920, end=2.34),
-           (.091, .43), (.49, 1.11), 1.15)
-    current(f, at-.05, span+.13, db+.85, side, 141, 1990, .54, 3.72)
-    t = sec(span)
-    ends = f.air(t, 1044, 7280)*(.55+.45*np.cos(tau*(3.85*t+1.34*t*t)))
-    f.add(at, ends, db-4.73, side, span*.53, span*.29, .17)
-
-
 def bookmarks(f):
-    t = sec(2.91)
-    shelf = f.air(t, 51, 220)+.43*f.air(t, 217, 560)
-    f.add(194.99, shelf*(1+.41*np.sin(41*t)), -26.4, .09, .23, .82)
-    f.add(195.07, sample("roll", .53, .21, 1.33, (76, 981)), -29.1, (-.22, .2), .21, .23)
+    marks = cues()
+    first, *rest = marks.silk
+    # A single loose ribbon lifts. The wave from the red binding returns,
+    # softer and lower, then reaches the other forty-nine points of silk.
+    fibre = take("fibre", 1, 97, 2800, end=2.34)
+    f.add(first[0], fibre[sr:sr+round(sr*.4)], -30.5, (.14, -.23), .073, .174)
+    swell(f, marks.answer, 35, -25.6)
     for sign in (-1, 1):
-        silk(f, 195.65, 2.05, 25, -28.1, (.69*sign, .08*sign))
-    bloom(f, 195.35, 4.71, -29.6, (-.09, .13), [35, 47, 54, 59], .39)
-    current(f, 197.42, 5.1, -38.6, (.17, -.16), 112, 740, .35)
-    f.add(202.45, take("card", .71, 147, 5700, end=.99), -26.4, (.31, -.28))
-    f.add(202.53, sample("roll", .67, .42, 1.21, (145, 1400)), -30.9, -.19)
+        ribbons = [p for p in rest if (p[1] < 0) == (sign < 0)]
+        side = (.1*sign, .61*sign)
+        flecks(f, ribbons, -36.8, side, (), .262, fibre)
+        flecks(f, ribbons, -32.6, side, [59, 62, 66, 71, 74, 78], .374)
+        current(f, marks.answer+.02, 2.57, -31.2, side, 121, 1378, .43)
+    bloom(f, marks.answer, 2.972, -29.2, (-.09, .13), [35, 47, 54, 59], .39)
+    current(f, 197.42, 5.1, -39.7, (.17, -.16), 112, 740, .35)
+    # Leave the quote in the hush before the one book is carried away.
+    f.add(202.34, take("card", .87, 147, 3400, .15, .79), -28.4, (.31, -.28), .06, .113)
+    pass_by(f, 202.962, .89, -30, (.31, -.19), 1630, 91)
     paper(f, 203.41, -26.3, -.23, .73)
-    silk(f, 203.99, 1.72, 9, -26.2, (-.46, .53))
-    f.gust(204.76, -26.4, (.38, -.54), .53, (117, 3900))
+    current(f, 203.99, 1.57, -31.4, (-.46, .53), 126, 1780, .62)
+    f.gust(204.76, -29.4, (.38, -.54), .53, (117, 3900))
 
 
 def aurora(f):

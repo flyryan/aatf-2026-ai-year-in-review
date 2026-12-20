@@ -1,0 +1,19 @@
+// Send actual positions and times to the October recording session. The
+// shutters, manuscript count and ribbons each play once per performance.
+import {papers} from '../src/october/catalogue.ts'
+import {ignition} from '../src/october/light.ts'
+import {bindings,annotated,axis,release} from '../src/october/bindings.ts'
+import {ignite,linked} from '../src/october/resonance.ts'
+import {answer,timeFor} from '../src/october/ribbons.ts'
+
+const times=rows=>rows.sort((a,b)=>a[0]-b[0])
+process.stdout.write(JSON.stringify({
+  manuscript:times(papers.filter(p=>p.hero).map(p=>[p.release,p.burst.x])),
+  lift:times(papers.filter(p=>!p.hero).map(p=>[p.release,p.start.x])),
+  count:times(papers.map(p=>[ignition(p),p.slot.x])),
+  flares:times(bindings.filter(linked)
+    .map(v=>[ignite(v),v.x-axis])),
+  release,answer,
+  wave:times(bindings.filter(v=>v.range>88&&v.range<1598).map(v=>[v.arrival,v.x-axis])),
+  silk:times(annotated.map(v=>[timeFor(v.index),v.x-axis]))
+}))

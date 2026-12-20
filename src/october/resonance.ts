@@ -8,6 +8,7 @@ import {center,timeFor,answer,pace} from './ribbons.ts'
 
 // One pulse travels through the entire wall on the announcement. A
 // smaller echo a few days later marks just one researcher's volumes.
+export const linked=(v:Volume)=>v.range>=108&&v.range<=728&&rand(v.serial+17)>=.33
 export const ignite=(v:Volume)=>164.96+v.range/330+.135*rand(v.serial*13)
 export function ring(cam:Orbit,t:number,angle:number,offset=0){
   const r=cam.reaction?(t-answer)*pace:(t-release)*548
@@ -60,7 +61,7 @@ function filaments(c:C,cam:Orbit,list:Visible[]){
   const fading=new Path2D(),fresh=new Path2D(),tips=new Path2D()
   for(const item of list){
     const {v,anchor:a}=item
-    if(v.range<108||v.range>728||rand(v.serial+17)<.33)continue
+    if(!linked(v))continue
     const dt=t-ignite(v)
     if(dt<=0)continue
     const advance=ease(0,.466,dt)
