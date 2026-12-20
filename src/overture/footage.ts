@@ -59,7 +59,10 @@ export class Footage {
     if(!this.visible(t)){this.pause();return}
     // WebKit can reach the last sample a tick before the score. Play on
     // an ended element restarts the clip, so hold its final exposure instead.
-    const play=running&&t>=0&&t<this.duration-1/this.fps&&!this.manual
+    const last=this.duration-1/this.fps
+    // Seeking inside the current exposure can discard it for one repaint.
+    if(t>=last&&v.currentTime>=last){this.pause();return}
+    const play=running&&t>=0&&t<this.duration&&!this.manual
     this.redraw=running?undefined:redraw
     if(!play&&!v.paused)v.pause()
     if(v.readyState>=1&&!v.seeking){

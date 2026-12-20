@@ -40,10 +40,12 @@ test('A video insert follows the soundtrack, handles pauses and exports exact fr
   v.ended=true
   clip.sync(8.716,true,()=>{})
   assert.equal(v.paused,true,'do not restart an ended clip on WebKit')
-  assert.equal(v.currentTime,8.7)
+  assert.equal(v.currentTime,clip.duration)
   v.ended=false
+  v.currentTime=8.693
   clip.sync(8.69,true,()=>{})
   assert.equal(v.paused,true,'hold the last frame even after seeked')
+  assert.equal(v.currentTime,8.693,'leave the already decoded last exposure alone')
   clip.sync(1.15,true,()=>{})
   assert.equal(v.paused,false,'a backward jump can still resume')
   for(const [time,frame] of [[8.87,217],[3.28,82],[0,0],[-.1,0]]){
