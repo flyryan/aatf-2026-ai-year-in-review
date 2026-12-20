@@ -11,9 +11,9 @@ import {shatter} from '../src/riemann/crystal.ts'
 import {lattice,fileCount} from '../src/riemann/tracery.ts'
 import {waves} from '../src/riemann/lightfield.ts'
 import {lightsAt,primelights,avenues,flyby,road} from '../src/riemann/causeway.ts'
-import {answer,ignition,highCrossings,rings} from '../src/riemann/viaduct.ts'
+import {ignition,highCrossings,rings,slide,terraceEdge,climb} from '../src/riemann/viaduct.ts'
 import {cast,landing} from '../src/riemann/crown.ts'
-import {impact} from '../src/riemann/conduct.ts'
+import {impact,responders} from '../src/riemann/conduct.ts'
 import {skimming,cycle} from '../src/riemann/flight.ts'
 
 const v=view(1920,1080)
@@ -59,7 +59,9 @@ export function soundCues(){
     duet:[...duet(0),...duet(1)].sort((a,b)=>a.t-b.t),
     checks:[first(83,85,t=>waves(t).outbound>=0),first(89,90,t=>waves(t).inbound<=0)],
     primes:primelights.map(n=>({n,t:lightsAt(n)})),
-    forks:avenues.map(a=>({start:ignition(a.at),end:answer(a.at,a.len),side:a.side})),
+    forks:avenues.map(a=>({start:ignition(a.at),end:a.arrival,top:a.arrival+climb,side:a.side})),
+    crossings:highCrossings.map(s=>({start:slide(s,0),end:slide(s,terraceEdge)})),
+    echoes:responders.map(({point,start})=>({start,side:Math.sign(point[0])})),
     arches:highCrossings.map(s=>first(126,135,t=>{
       const [x,,z]=flyby(t,v).camera
       // The crossbeams are at a slight diagonal to the road.

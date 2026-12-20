@@ -83,6 +83,11 @@ def check_stems():
     assert gain(q["impact"]) > 6
     for lamp in q["primes"]:
         assert gain(lamp["t"]) > 1.55, lamp
+    for fork in q["forks"]:
+        t = fork["end"]
+        hit = fx[span(t+.01, t+.156)]
+        assert db(hit)-db(fx[span(t-.14, t-.01)]) > 3, fork
+        assert fork["side"]*(db(hit[:, 1])-db(hit[:, 0])) > 1.5, fork
     for flight in ["duet", "chase"]:
         t = min(q[flight], key=lambda b: b["z"])["t"]
         assert db(fx[span(t-.05, t+.05)]) > db(fx[span(t-.17, t-.08)])+1.1

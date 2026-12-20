@@ -420,11 +420,26 @@ def causeway(f, q):
     for i, junction in enumerate(q["forks"]):
         a, b, side = [junction[k] for k in ["start", "end", "side"]]
         pan = (.124, side*(.584+.244*(i<2)))
-        key = [83, 86, 90, 83, 86, 88][i]
-        path(f, a, b, [key, 81, 83, 86, 90], 15, -43.1, pan, 1.049)
-        f.gleam(a, b-a, -36.61, pan, key-12)
-        glint(f, b, key, -31.07, pan[1], 1.217)
-    # Ken Ono's words hold for a beat. The six routes meet at the foot
+        key = [78, 83, 86, 90, 95, 88][i]
+        path(f, a, b, [key, 81, 83, 86, 90], 15, -43.72, pan, 1.049)
+        f.gleam(a, b-a, -37.05, pan, key-12)
+        # Six landings, two beats apart. Light runs up the glass while
+        # the lower harp note spreads out over the water.
+        glint(f, b, key, -32.78, pan[1], 1.217)
+        pluck(f, b, "harp", key-12, -32.09, .66*pan[1], 1.344)
+        f.gleam(b+.034, junction["top"]-b, -39.73, pan[1], key, .17)
+        point(f, junction["top"], [86, 90, 95, 93, 93, 97][i], -37.64, .85*pan[1], 1.18)
+    # The cross streets open in stereo. The high notes fold inward
+    # from the same side as the light which is returning to the bridge.
+    for i, deck in enumerate(q["crossings"]):
+        for side in (-1, 1):
+            f.gleam(deck["start"], deck["end"]-deck["start"], -45.7,
+                    (.1, .78*side), [76, 81, 85][i])
+    for i, ray in enumerate(q["echoes"]):
+        a = ray["start"]
+        note = [88, 93, 88, 93, 95, 98, 95, 90, 87, 90, 95, 99][i]
+        point(f, a, note, -43.91, (ray["side"]*.68, .03), .78)
+    # Ken Ono's words hold for a beat. The twelve replies meet at the foot
     # of the bridge on the first downbeat in E.
     at = q["impact"]
     for side in (-1, 1):

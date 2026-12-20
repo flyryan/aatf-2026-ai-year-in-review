@@ -437,7 +437,11 @@ test('the sound stage follows the dials, each light and the paper wings',()=>{
     }
   }
   assert.deepEqual(sound.primes,primelights.map(n=>({n,t:lightsAt(n)})))
-  assert.equal(sound.forks.length,avenues.length)
+  assert.deepEqual(sound.forks,avenues.map((a,j)=>({
+    start:answer(a,0),end:answer(a,a.touch),top:responders[j].lit,side:a.side
+  })))
+  assert.deepEqual(sound.crossings,highCrossings.map(s=>({start:slide(s,0),end:slide(s,terraceEdge)})))
+  assert.deepEqual(sound.echoes,responders.map(r=>({start:r.start,side:Math.sign(r.point[0])})))
   for(const [i,t] of sound.arches.entries()){
     const [x,,z]=flyby(t,v).camera
     const s=highCrossings[i]

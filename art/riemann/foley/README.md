@@ -16,7 +16,8 @@ Only the mastered stereo track ships with the player.
 | 1:15–1:38 | All 175,187 lights excite resonators when they appear and on both passes of the verification wave. Height and colour determine pitch, lateral position determines balance. |
 | 1:38–1:45 | Wordless choir. Light sweeps from the P to the full stop. The rose window opens. |
 | 1:45–1:53 | The lit numbers play the melody on real harp and glockenspiel. The first four notes come from bar one. The gaps between the primes set the rhythm. |
-| 1:53–2:24 | Six pulses race down their own paths. The key changes when they converge. The three arches cast moving echoes over the river. Listen for the near glider to the right, followed by the bow, the three rings and the beacon. |
+| 1:53–2:04 | Harp notes land on the same side as each of six towers just as they light up. Three more bridges send light to six more towers. All twelve answer together as the key changes. |
+| 2:04–2:24 | The three arches cast moving echoes over the river. Listen for the near glider to the right, followed by the bow, the three rings and the beacon. |
 
 ## Recordings
 
