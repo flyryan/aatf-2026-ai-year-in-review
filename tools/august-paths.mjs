@@ -1,9 +1,7 @@
-// Take five long crossing paths from the same reconstruction as the
-// player. A sustained sound can follow these without playing 95 attacks.
+// Use the start, lift, pan and arrival of every visible signal.
 import {links} from '../src/august/inquiry.ts'
 
-export const flights=[1,12,32,51,94].map(id=>{
-  const {start,travel,path}=links[id]
+export const flights=links.map(({start,travel,path})=>{
   const [x,y]=path(0),[endX,endY]=path(1)
   const lift=(y+endY)*.5-path(.5)[1]
   return {start,travel,x,endX,lift}

@@ -78,49 +78,77 @@ def network(f, fx, cues):
     paths = json.loads(subprocess.check_output([
         "node", "--experimental-strip-types", str(Path(__file__).with_name("august-paths.mjs")), "--export"
     ]))
-    # Ventilation at a distance. Back rows appear first, then the front
-    # rows. A gentle pressure change leads into the red group.
+    # The score here is Bm7, Gmaj7, Em9, Asus4, Gmaj7. Keep D as a
+    # common thread and move the lights between speakers, never in pitch.
+    beat = 60/cues["tempo"]
+    chords = ((71, 74, 78, 83, 86, 90, 95),
+              (71, 74, 79, 83, 86, 91, 95),
+              (71, 76, 79, 83, 86, 88, 95),
+              (69, 74, 76, 81, 86, 88, 93),
+              (71, 74, 79, 83, 86, 91, 95))
     start = 76.78
-    t = fx.seconds(7.73)
-    alarm = fx.ease((start+t-cues["joined"]+.12)/1.06)
-    machine = str(Path(__file__).resolve().parents[1]/"art/september/foley/current")
-    hum = fx.sample(machine, .71, band=(76,380))[:len(t)]
-    power = (.46 + .54*alarm)*fx.ease(t/1.49)
-    f.add(start, hum*power, -31, (.22,.03), .5, 1.46, .34)
+    span = 7.98
+    cloud = np.zeros((round(span*fx.sr),2))
+    rnd = np.random.default_rng(726)
+    def point(at, degree, pan, power, decay):
+        chord = min(4,max(0,int(at/(4*beat))-44))
+        # Reflections at the tail carry into G major. Keep those last
+        # highlights on D, which both harmonies share.
+        key = (74,86)[degree%2] if 48*4*beat-.52 <= at < 48*4*beat else chords[chord][degree]
+        hz = 440*2**((key-69)/12)
+        if degree < 4 and rnd.random() < .56 and key<86:
+            hz *= 2
+        i = round((at-start)*fx.sr)
+        t = fx.seconds(min(4.2*decay, span-(i+1)/fx.sr))
+        phase = fx.tau*hz*t
+        # A short bright core, two moving reflections and a much longer
+        # afterimage. The overtones fade first, as on a struck glass rod.
+        core = .72*np.sin(phase)+.61*np.sin(2*phase)*np.exp(-t*21)
+        core += .23*np.sin(3.004*phase)*np.exp(-t*28)
+        glow = np.sin(phase*1.0013+rnd.uniform(0,1))
+        env = fx.ease(t/rnd.uniform(.004,.017))*fx.ease((t[-1]-t)/.085)
+        voice = power*env*(core*np.exp(-2.42*t/decay)+.26*glow*np.exp(-t/decay))
+        p = np.clip(pan,-.91,.91)
+        cloud[i:i+len(t)] += voice[:,None]*np.sqrt([1-p,1+p])
 
-    # Nineteen groups of lights. Let the resonance of the hall absorb
-    # their arrivals, so the five foreground arcs have room to travel.
-    hall = f.rng.random((19,3))
-    wash = np.zeros_like(t)
-    for j, (delay, brightness, width) in enumerate(hall):
-        when = cues["contact"] + (j/19)**.77*3.38 + .16*delay
-        wash += (.36+.4*brightness) * np.exp(-((t+start-when-.42)/(.51+width*.34))**2)
-    f.add(start, wash*diffusion(fx, 123.47-13.47*alarm, 192), -32.6, .14, .47, .9, .33)
-    f.gleam(78.82, 3.78, -39, (.1,.52), 54, -7)
+    # The grid materialises back to front. Tiny individual starts bloom
+    # into one wide chord before any of the links cross the floor.
+    for j in range(34):
+        u = j/33
+        point(start+.15+u*1.49, (j*3+j//7)%6+1, rnd.uniform(-.54,.73),
+              (.19+.38*u)*rnd.uniform(.6,1), .14+.15*u)
+    colors = f.rng.random((19,3))
     for j, path in enumerate(paths):
-        duration = path["travel"]
-        t = fx.seconds(duration+.23)
-        u = np.minimum(t/duration, 1)
-        arch = 4*u*(1-u)
-        pan = ((1-u)*path["x"]+u*path["endX"]-680)/366+.17
-        pitch = (370, 293.66, 246.94, 293.66, 164.81)[j]
-        # The long curve is heard as a soft transfer from the sending
-        # side to the receiving side. Only the endpoints are in focus.
-        hz = pitch * (1+arch*path["lift"]*.0007-.062*u)
-        env = np.sin(np.pi*u)**1.72
-        thread = diffusion(fx, hz*(1.003-.083*u), 760+j)
-        f.add(path["start"], env*thread, -28.25-.35*j, pan, .073, .18, .32)
-        f.add(path["start"], env*glass(fx, hz*.5), -34, pan, .14, .18, .36)
-        for end, ratio in enumerate((2.0, 1.5)):
-            at = path["start"] + end*duration
-            tip = pluck(fx, pitch*ratio, .41)
-            tip += .35*pluck(fx,pitch*ratio*1.502,.41)
-            f.add(at, tip, -28.9-j*.33-end*2.1, pan[-1 if end else 0], .009, .1, .43)
+        depth, volume, trail = colors[j//5]
+        u = np.clip((path["lift"]-18)/97,0,1)
+        a = path["start"]
+        b = a+path["travel"]
+        left = (path["x"]-651)/286+.08
+        right = (path["endX"]-651)/286+.08
+        crossing = j%5 == 0
+        energy = (.29+.47*u)*(.73+volume*.48)
+        degree = (int(u*2+depth*5)+j*2)%5+1
+        point(a, degree, left, energy, .104+.064*trail)
+        # A few of the tallest arcs sparkle at the summit as well.
+        if u>.62 or crossing:
+            point((a+b)/2, min(degree+2,6), (left+right)/2, energy*.65, .11)
+        point(b, max(0,degree-1), right, energy*.58, .174+.115*trail)
 
-    # The warning spreads across the floor rather than hitting like a
-    # drum. Keep harmonics above 120 Hz audible in a phone speaker.
-    t = fx.seconds(2.44)
-    u = fx.ease(t/1.06)
-    phase = fx.tau*np.cumsum(82.41-27.41*u)/fx.sr
-    weight = np.sin(phase)+.61*np.sin(phase*2)+.38*np.sin(phase*3.01)
-    f.add(cues["joined"]-.12, weight, -26.25, .09, .52, 1.87, .27)
+    # Echo the constellation into the upper gallery. All delays use
+    # musical subdivisions. Use linked gain to retain the original pans.
+    dry = cloud.copy()
+    for taps, amount in ((.375,.32),(.75,.19),(1.125,.12),(1.5,.073)):
+        n = round(taps*beat*fx.sr)
+        cloud[n:] += amount*dry[:-n,::-1]
+    t = fx.seconds(span)
+    cloud *= (.99-.23*fx.ease((t+start-81.63)/1.07))[:,None]*fx.ease((span-t)/.59)[:,None]
+    peak = max(fx.level(ch) for ch in cloud.T)
+    cloud *= fx.gain(-24.6)/peak
+    for ch in range(2):
+        f.send(start,cloud[:,ch],ch)
+    f.gleam(78.82,3.78,-39.7,(.1,.52),74)
+    # The red group lights up in a lower register of the same chord.
+    for k,hz in enumerate((220,293.665,329.628)):
+        t = fx.seconds(1.82)
+        q = np.full_like(t,hz)
+        f.add(cues["joined"]-.07+k*.184,glass(fx,q),-34.8-k,(-.43+.37*k,.12),.29,1.12,.38)
