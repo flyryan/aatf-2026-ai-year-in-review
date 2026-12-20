@@ -1,6 +1,7 @@
 import {type C,type Point,type Ink,TAU,ease,tint,mix} from '../overture/paint.ts'
 import {type View,line,pen,dissolve} from './light.ts'
 import {type Vec} from './origami.ts'
+import {inlet,quay,half,bays,pylons,cable,terminal} from './harbour.ts'
 import {type Art} from './art.ts'
 import {type Flight,type Place,road,branch,avenues,tiles,pitch,lightsAt,primelights} from './causeway.ts'
 import {islands,shore,highCrossings,overpass,rings,orbitPoint,answer,ignition,silhouette,slide,terraceEdge,lanternDelay} from './viaduct.ts'
@@ -218,8 +219,27 @@ export function paperCity(c:C,v:View,t:number,g:Flight,art:Art,im:HTMLCanvasElem
     arcade(P,-225,225,9,3.11,u=>slide(at,u))
     for(const sign of [-1,1])beacon(P(225*sign),19.1,slide(at,terraceEdge))
   }
-  arcade(road,-70,960,32,4.4,ignition,true)
-  arcade(road,960,1740,15,5.8,ignition)
+  arcade(road,-70,inlet,32,4.4,ignition,true)
+  arcade(road,inlet,quay,bays,half,ignition)
+  arcade(road,quay,1756,1,half,ignition)
+  for(const [i,{s,r,h,width,arrival,foot}] of pylons.entries()){
+    for(const sign of [-1,1]){
+      const [x,y,z]=foot(sign)
+      const at=(l:number,m:number)=>road(s,sign*width+l*r,m)
+      queue([x,y,z],h,()=>{
+        const baseLine=([x,,z]:Vec):Vec=>[x,0,z]
+        shape([baseLine(at(-1.47,0)),baseLine(at(1.47,0)),at(.687,h*.433),at(-.687,h*.433)],stone,.48,base)
+        shape([at(-.87,h*.43),at(.87,h*.43),at(.776,h*.776),at(0,h),at(-.776,h*.776)],'#326271',.88,brass)
+        if(arrival){
+          const rim=(d:number)=>Array.from({length:15},(_,j)=>terminal(sign,j/14,d))
+          shape([...rim(-1.21),...rim(3.1).reverse()],stone,.7,brass)
+        }else{
+          const string=(d:number)=>Array.from({length:13},(_,j)=>cable(i,sign,j/12,d))
+          shape([...string(0),...string(.68).reverse()],brass)
+        }
+      },-4*r)
+    }
+  }
   c.save()
   c.lineJoin='round'
   world.sort((a,b)=>b.z-a.z)

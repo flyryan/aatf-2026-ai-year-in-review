@@ -5,10 +5,10 @@ import {type View,track} from './light.ts'
 // The city is built in metres, with the water at Y=0. North is -Z.
 // Every arch, branch, passenger and reflection uses the same route.
 export function bend(s:number){
-  return track(s,[[-95,-11,.24],[-16,0],[84,0],[156,-13],[251,10],[324,-19],[392,-12,.32],[499,27],[606,9,-.19],[785,0],[1050,0]])
+  return track(s,[[-95,-11,.24],[-16,0],[84,0],[156,-13],[251,10],[324,-19],[392,-12,.32],[499,27],[606,9,-.19],[785,0],[894,-13],[1130,77],[1468,-52],[1714,0]])
 }
 export function level(s:number){
-  return track(s,[[-80,27],[0,24],[84,24],[146,28],[220,24],[319,29],[377,19],[484,31,.156],[568,45],[820,21],[1480,18]])
+  return track(s,[[-80,27],[0,24],[84,24],[146,28],[220,24],[319,29],[377,19],[484,31,.156],[568,45],[820,21],[1057,25],[1218,33],[1400,25],[1513,27],[1716,17]])
 }
 export type Place=(s:number,u?:number,h?:number)=>Vec
 export const road:Place=(s,u=0,h=0)=>{

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {inlet,quay,half,bays,bay,pylons,cable,terminal} from './harbour.ts'
 import {rand} from '../stage/math.ts'
 import {type Vec} from './origami.ts'
 import {TAU,mix,ease} from '../overture/paint.ts'
@@ -81,6 +82,16 @@ function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at
       strip(-width,-thick,width,-thick,shade,0x997260)
       const w=p>81?(detail?.42:.316):.179
       strip(-w,.021,w,.021,metal,bronze)
+      if(p>=inlet&&P===road){
+        for(const sign of [-1,1]){
+          const u=width*sign
+          strip(u*.684,.058,u,.058,stone,0x435965,.22)
+          strip(u*.71,.075,u*.785,.075,metal,honey)
+          strip(u*.926,.075,u*1.035,.075,metal,amber)
+          strip(u*.944,.073,u*.944,1.314,stone,white)
+          strip(u*.936,1.32,u*1.005,1.32,metal,honey)
+        }
+      }
       if(p>=81){
         for(const e of [-1,1]){
           strip(e*w,.021,e*(w+.088),.027,metal,honey)
@@ -208,9 +219,53 @@ function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at
   }
 }
 
+function harbour(B:Batch){
+  for(const [i,{s,r,foot,arrival,h}] of pylons.entries()){
+    B.when=ignition(s)
+    for(const side of [-1,1]){
+      const [x,y,z]=foot(side)
+      // Masonry to below water, splayed foot, windows and a copper cupola.
+      const pillar:Course[]=[
+        [r*1.84,-1,stone,bone],[r*1.81,1.71,stone,white],
+        [r*1.293,3.2,metal,honey],[r*.98,y-3.7,stone,white],
+        [r*1.287,y-2.44,metal,ochre],[r*1.37,y-1.66,metal,honey],
+        [r*1.22,y+.52,stone,white],[r*.703,y+h*.418,stone,bone],
+        [r*.904,y+h*.45,metal,ochre],[r*.872,y+h*.677,window,0x47848a],
+        [r*.996,y+h*.702,metal,honey],[r*.867,y+h*.755,glass,0x238593],
+        [r*.604,y+h*.808,glass,0x1c7677],[r*.222,y+h*.832,metal,honey],
+        [r*.138,y+h*.989,metal,amber],[0,y+h,light,white]
+      ]
+      turning(B,x,z,pillar,arrival?14:8)
+      if(arrival){
+        const corner=(j:number,d:number,k=0)=>terminal(side,j/18,d,k)
+        for(let j=0;j<18;j++){
+          for(const [d0,d1,mat,col] of [[-1.21,0,metal,amber],[0,2.21,stone,white],[2.21,3.1,metal,honey]]){
+            B.quad(corner(j,d0,-2.8),corner(j+1,d0,-2.8),corner(j+1,d1,-2.8),corner(j,d1,-2.8),mat,col)
+          }
+          B.quad(corner(j,-1.21,-2.8),corner(j+1,-1.21,-2.8),corner(j+1,-1.21,2.8),corner(j,-1.21,2.8),shade,bronze)
+          B.quad(corner(j,3.1,-2.8),corner(j+1,3.1,-2.8),corner(j+1,3.1,2.8),corner(j,3.1,2.8),metal,honey)
+        }
+      }else{
+        for(let j=0;j<16;j++){
+          const a=j/16,b=(j+1)/16
+          const p=cable(i,side,a)
+          const bottom=road(s+a*bay*2,half*side)
+          B.quad(p,cable(i,side,b),cable(i,side,b,.68),cable(i,side,a,.68),metal,honey)
+          if(j%2===0){
+            B.quad(p,[p[0],p[1],p[2]+.31],[bottom[0],bottom[1],bottom[2]+.31],bottom,metal,ochre)
+            B.quad(p,[p[0]+.27,p[1],p[2]],[bottom[0]+.27,bottom[1],bottom[2]],bottom,metal,bronze)
+          }
+        }
+      }
+    }
+  }
+}
+
 function causeway(B:Batch){
-  spans(B,road,-70,960,32,4.4,ignition,true)
-  spans(B,road,960,1768,15,5.8,ignition)
+  spans(B,road,-70,inlet,32,4.4,ignition,true)
+  spans(B,road,inlet,quay,bays,half,ignition)
+  spans(B,road,quay,1756,1,half,ignition)
+  harbour(B)
   for(const a of avenues){
     const route=branch(a)
     spans(B,route,6,a.len,Math.ceil(a.len/22),2.25,s=>answer(a,s))

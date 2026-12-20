@@ -243,6 +243,32 @@ test('each travelling light meets a tower face in frame before the windows and s
   for(const r of responders)assert.ok(r.start>r.lit&&r.start<impact)
 })
 
+import {pylons,inlet,quay,bay,half,cable,terminal,collar} from '../src/riemann/harbour.ts'
+
+test('the final arcade carries the road all the way to the city and every cable lands on a pylon',()=>{
+  assert.deepEqual(road(quay),[0,17,-quay])
+  assert.ok(road(1130)[0]>50&&road(1468)[0]<-40)
+  for(const [i,a] of pylons.entries()){
+    assert.equal(a.s,inlet+bay*i*2)
+    assert.ok(a.width>half)
+    for(const side of [-1,1]){
+      const b=pylons[i+1]
+      if(!b){
+        assert.equal(a.s,quay)
+        assert.ok(Math.hypot(...delta(terminal(side,1),terminal(-side,1)))<.0001)
+        assert.equal(terminal(side,0)[0],a.foot(side)[0])
+        continue
+      }
+      assert.deepEqual(cable(i,side,0),road(a.s,a.width*side,a.h*collar))
+      assert.deepEqual(cable(i,side,1),road(b.s,b.width*side,b.h*collar))
+      for(let j=0;j<=100;j++){
+        const p=cable(i,side,j/100)
+        assert.ok(p[1]>road(a.s+(b.s-a.s)*j/100)[1]+3)
+      }
+    }
+  }
+})
+
 test('the flight preserves its heading, crosses each opening once and clears the deck',()=>{
   const v=view(1920,1080),transit=[]
   let last=flyby(104,v)
