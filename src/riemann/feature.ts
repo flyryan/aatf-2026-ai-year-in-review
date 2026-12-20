@@ -3,6 +3,7 @@ import {type Art,loadArt} from './art.ts'
 import {view,vignette,dissolve,flash} from './light.ts'
 import {rosette} from './rosette.ts'
 import {aisle,Lights} from './lightfield.ts'
+import {verdict,afterimage} from './verdict.ts'
 import {glass,crystalCentre} from './crystal.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
@@ -31,8 +32,8 @@ export class Riemann{
     if(this.frame.height!==h)this.frame.height=h
     this.still=undefined
   }
-  prepare(){}
-  prepareNext(t:number){if(t>15.99&&t<18)this.lights.prepare()}
+  prepare(){this.lights.prepare()}
+  prepareNext(t:number){if(t>15.99&&t<18)this.prepare()}
   dispose(){this.river.dispose();this.pub.dispose();this.lights.dispose()}
   frameAt(seconds:number,reduced=false){
     const c=this.c,v=view(this.frame.width,this.frame.height)
@@ -78,8 +79,10 @@ export class Riemann{
       dissolve(c,ease(68.38,68.985,t),()=>universe(c,this.art,v,x,y,t,(t-68.5)*.039,.165-.032*(t-69)))
       if(t>72.22){
         flash(c,v,.74*ease(72.57,76.5,t),'#050b1c')
-        this.lights.draw(c,v,t,cam)
         rosette(c,v,t,this.art,cam)
+        if(t>97.17)afterimage(c,v,t)
+        this.lights.draw(c,v,t,cam)
+        if(t>98.06&&t<104.53)verdict(c,v,t,this.lights.lettering())
       }
       if(t<77.1)glass(c,v,t)
       vignette(c,v,.48)

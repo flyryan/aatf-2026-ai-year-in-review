@@ -8,6 +8,7 @@ import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
 import {bird,unit,dot,delta,project} from '../src/riemann/origami.ts'
+import {positionInWord,lockup} from '../src/riemann/verdict.ts'
 import {lattice,fileCount} from '../src/riemann/tracery.ts'
 import {aisle,waves} from '../src/riemann/lightfield.ts'
 import {facets,crystalCentre,shard,shatter} from '../src/riemann/crystal.ts'
@@ -155,6 +156,19 @@ test('the camera moves forward continuously from the broken glass to the rosette
       assert.ok(x>0&&x<v.w&&y>0&&y<v.h)
       if(time<96.82)assert.ok(v.portrait?y-a.r>v.h*.29:x-a.r>v.w*.37)
       z=a.distance
+    }
+  }
+})
+
+test('every light gets its own place in the verdict and the lettering stays in frame',()=>{
+  const seats=new Set(Array.from({length:fileCount},(_,i)=>positionInWord(i)))
+  assert.equal(seats.size,fileCount)
+  for(const [w,h] of [[1920,1080],[804,360],[1366,1024],[1030,1040],[1080,1920],[380,916]]){
+    const v=view(w,h)
+    for(let t=97.31;t<=104.6;t+=.05){
+      const {width,top,bottom}=lockup(v,t,{emWidth:4.11,emTop:.781})
+      assert.ok(width<v.w*.965)
+      assert.ok(top>v.h*.25&&bottom<v.h*.75)
     }
   }
 })

@@ -1,6 +1,7 @@
 import {type C,type Point,sheet,mix,ease,windowed,pulse} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 import {type View,halo,sparkle,track,dissolve} from './light.ts'
+import {impression,lockup,type Impression} from './verdict.ts'
 import {type Stars,lattice,fileCount,windowRadius} from './tracery.ts'
 
 export function aisle(v:View,t:number){
@@ -53,12 +54,17 @@ function emit(dest:Uint32Array,index:number,amount:number,warm:number){
 export class Lights{
   private stars?:Stars
   private dots?:Dots
-  prepare(){this.stars??=lattice()}
-  dispose(){this.dots=undefined;this.stars=undefined}
+  private imprint?:Impression
+  lettering(){return this.imprint??=impression()}
+  prepare(){this.stars??=lattice();this.lettering()}
+  dispose(){this.dots=undefined;this.stars=undefined;this.imprint=undefined}
   draw(c:C,v:View,t:number,cam:Aisle){
-    if(t<=72.22||t>100)return
+    if(t<=72.22||t>100.42)return
     this.prepare()
     const {xyz,seed,heat,order}=this.stars!
+    const stamp=this.lettering()
+    const target=lockup(v,t,stamp)
+    const settling=t>=97.31
     const {x,y,distance,focal,a,b,d,e,f,g,j,k,l}=cam
     const {reveal,outbound,inbound}=waves(t)
     const q=Math.min(Math.max(.82,v.q),1600/Math.max(v.w,v.h),960/Math.min(v.w,v.h))
@@ -67,7 +73,7 @@ export class Lights{
     const {samples,pixels,image,full,half,small,mist}=layer
     const sparkleAge=t*4.32
     const exposure=.87+.24*ease(77,81,t)
-    const arrival=windowed(t,72.22,73.1,97.74,99.76)
+    const arrival=windowed(t,72.22,73.1,99.44,100.39)
     if(arrival===0)return
     c.save()
     c.globalCompositeOperation='screen'
@@ -81,22 +87,38 @@ export class Lights{
       if(u<=0)continue
       const X=xyz[3*i],Y=xyz[3*i+1],Z=xyz[3*i+2]
       const depth=distance+j*X+k*Y+l*Z
-      if(depth<19)continue
-      const scale=focal/depth
+      if(depth<19&&!settling)continue
+      const scale=focal/Math.max(depth,19)
       const lag=sat(1-u/45)
       const unstable=1+lag*lag*.153
-      const x0=centerX+(a*X+b*Y+d*Z)*scale*q*unstable
-      const y0=centerY+(e*X+f*Y+g*Z)*scale*q*unstable
+      let x0=centerX+(a*X+b*Y+d*Z)*scale*q*unstable
+      let y0=centerY+(e*X+f*Y+g*Z)*scale*q*unstable
+      let resolve=0
+      if(settling){
+        const px=stamp.px[i],py=stamp.py[i]
+        const start=97.31+s*.5
+        const end=99.22+.56*(px/stamp.emWidth)+.18*heat[i]
+        const u=ease(start,end,t)
+        const drift=u*(1-u)
+        resolve=u
+        // Float the same point off its vault into a slowly turning
+        // stream. As it settles the last arc is tangent to its letter.
+        const ax=q*(target.x+target.s*px),ay=q*(target.y+target.s*py)
+        const len=Math.max(.001,Math.sqrt(X*X+Y*Y))
+        const whirl=Math.min(w,h)*drift*(.54+.94*s)
+        x0=mix(x0,ax,u)-whirl*Y/len
+        y0=mix(y0,ay,u)+whirl*X/len
+      }
       if(x0<0||x0>=w-1||y0<0||y0>=h-1)continue
       const relight=outbound-o,replay=o-inbound
       const wave=Math.max(0,1-Math.min(Math.abs(relight),Math.abs(replay))/32)
       const passed=sat((relight+7)/19),retreat=sat((replay+7)/19)
       const warmth=mix(heat[i]*.56,.89,passed*.63+retreat*.37)
-      const warm=mix(warmth,.65,lag)
+      const warm=mix(mix(warmth,.65,lag),1,resolve)
       const flicker=Math.cos(s*1382+sparkleAge+o*.14)
       const energy=(.37+s*s*1.22)*(.91+.43*flicker)
-      const power=energy*(.63+wave*wave*3.91+1.35*lag+marked*.96)*sat(u*.33)*sat((depth-19)/58)
-      const amount=Math.min(1103,69*power*Math.min(5.44,scale*q)*exposure)
+      const power=energy*mix((.63+wave*wave*3.91+1.35*lag+marked*.96)*sat(u*.33)*sat((depth-19)/58),.31,resolve)
+      const amount=Math.min(1103,69*power*Math.min(5.44,scale*q)*exposure)*(1-.93*resolve*(1-resolve))
       const ix=x0|0,iy=y0|0
       const idx=iy*w+ix
       const dx=x0-ix,dy=y0-iy
