@@ -83,7 +83,7 @@ function outside(cam:Camera,a:Mark,b:Mark,d:Mark,e:Mark){
 
 // Texture one panel. Its left and right sides are projected separately,
 // including the inner gallery, so the rail moves past the books in depth.
-function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark){
+export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark){
   function half(p:Mark,q:Mark,r:Mark,flipped=false){
     const ux=q.x-p.x,uy=q.y-p.y,vx=r.x-p.x,vy=r.y-p.y
     const area=ux*vy-vx*uy

@@ -3,6 +3,9 @@ import {alpha,at,edge,star,flecks,rand,rem} from '../september/stage.ts'
 import {travel} from '../september/camera.ts'
 import {enter,room,polygon,bezier} from './studio.ts'
 import {archive,binding,hall} from './archive.ts'
+import {leave,axis,target,thickness,height as bookHeight,top} from './bindings.ts'
+import {silk,center} from './ribbons.ts'
+import {marked} from './cases.ts'
 import {arcticFrame,curtainEdge} from './sky/aurora.ts'
 import {atDesk} from './reader.ts'
 import type {Shot} from './art.ts'
@@ -124,24 +127,24 @@ function inside(c:C,i:number,t:number){
 // already behind it when all four corners clear the viewport.
 export const change=202.959
 export function folioPose(w:number,h:number,t:number){
-  const flight=ease(202.34,change,t),land=ease(change,203.47,t)
+  const flight=ease(leave,change,t),land=ease(change,203.47,t)
   const f=desk(w,h,t)
   const [X,Y]=at(f,625,627)
   const [sx,sy]=binding(w,h,t)
   const bookScale=w/hall(w,h,t).width
   const size=w/f.width
   const big=Math.max(w/158,h/204)*1.18
-  const ratio=mix(.02,1,ease(202.38,202.84,t))
-  const x=t<change?mix(sx+14*bookScale,w/2,flight):mix(w/2,X,land)
-  const y=t<change?mix(sy+19*bookScale,h/2,flight):mix(h/2,Y,land)
-  const height=mix(.78*bookScale,big,flight**3)
-  const unit=mix(height,size,land)
+  const ratio=mix(.0015,1,ease(202.38,202.84,t))
+  const fit=bookHeight/230
+  const x=t<change?mix(sx+(thickness/2+90*ratio*fit)*bookScale,w/2,flight):mix(w/2,X,land)
+  const y=t<change?mix(sy+(top-target+112*fit)*bookScale,h/2,flight):mix(h/2,Y,land)
+  const unit=mix(mix(fit*bookScale,big,flight**3),size,land)
   return {f,x,y,unit,ratio,land,flight}
 }
 export const bookmarks:Shot=(c,w,h,t,a,low)=>{
   if(t<change)archive(c,w,h,t,a,low)
   const {f,x,y,unit,ratio,land,flight}=folioPose(w,h,t)
-  if(t<202.34)return
+  if(t<leave)return
   if(t>=change){
     enter(c,f,a.desk)
     const read=t>204.44
@@ -157,9 +160,12 @@ export const bookmarks:Shot=(c,w,h,t,a,low)=>{
   c.translate(-90*ratio,-112)
   const angle=Math.PI*ease(203.31,203.98,t)
   if(flight<.94){
-    const spine=-34*(1-flight)
-    paint(c,'M0 -1L'+spine+' 2V231H0Z',tint(c,0,0,spine,0,'#5e1b14','#962b1f','#591722'),1.6,'#3d1c11')
-    for(const h of [14,21,179,201])edge(c,[spine,h],[0,h],2,'#e9a74d')
+    const spine=-thickness*230/bookHeight*(1-flight)
+    c.drawImage(marked(a.shelf),spine,0,-spine,230)
+    c.save()
+    c.translate(spine*.5,0);c.scale((1-flight)*230/bookHeight,230/bookHeight)
+    silk(c,center,t,(x,y)=>[x-axis,y-top],1)
+    c.restore()
   }
   c.scale(ratio,1)
   paint(c,'M0 -2H180V236H0Z','#902e20',3,'#39150c')

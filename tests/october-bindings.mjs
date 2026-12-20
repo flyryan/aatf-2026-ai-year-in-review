@@ -1,0 +1,97 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,tab,response} from '../src/october/bindings.ts'
+import {origins,pace,answer,timeFor,pennant,center} from '../src/october/ribbons.ts'
+import {ring} from '../src/october/resonance.ts'
+import {folioPose} from '../src/october/folio.ts'
+import captions from '../art/october/captions.json' with {type:'json'}
+
+const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
+const length=(p,q)=>Math.hypot(...p.map((x,i)=>x-q[i]))
+const near=(a,b)=>assert.ok(Math.abs(a-b)<.0001,a+' vs '+b)
+
+test('the red volume clears the shelf before turning and opens around one hinge',()=>{
+  const v=annotated[center]
+  assert.equal(v.width,thickness)
+  assert.equal(v.base-v.top,height)
+  const start=folio(163.3)
+  near(start.page(0,0)[0],v.x+thickness/2)
+  near(start.page(0,0,-thickness)[0],v.x-thickness/2)
+  near(start.page(0,0)[1],v.top)
+  near(start.page(0,0)[2],0)
+  for(let t=163.55;t<169.13;t+=.025){
+    const {turn,opening,page}=folio(t)
+    const p=page(0,0),q=page(1,0,0,opening)
+    near(length(p,page(0,0,-thickness)),thickness)
+    near(length(p,page(0,1)),height)
+    near(length(p,q),width)
+    near(length(p,page(0,0,0,opening)),0)
+    if(turn<Math.PI/2)assert.ok(page(1,1,-thickness)[2]>15)
+    for(const [w,h] of screens){
+      const cam=orbit(w,h,t)
+      for(const d of [0,-thickness])for(const i of [0,1])for(const j of [0,1]){
+        const {x,y,depth}=cam.flat(...page(i,j,d,d===0?opening:0))
+        assert.ok(depth>0&&x>w*.074&&x<w*.964&&y>h*.084&&y<h*.935,[t,w,x,y].join(' '))
+      }
+    }
+  }
+})
+
+test('hundreds of distinct bindings respond in order and remain on their shelves',()=>{
+  assert.equal(new Set(bindings.map(v=>v.serial)).size,bindings.length)
+  for(const {sections} of rows){
+    for(const section of sections)for(const [i,v] of section.entries()){
+      if(i)assert.ok(section[i-1].x+section[i-1].width/2<v.x-v.width/2)
+      assert.equal(response(v,v.arrival-.05).z,v.z)
+      assert.notEqual(response(v,v.arrival+.06).z,v.z)
+      assert.equal(response(v,v.arrival+1.2).z,v.z)
+    }
+  }
+  assert.ok(captions.eth.detailAt<release-1)
+  for(const [w,h] of screens){
+    const t=171.37,cam=orbit(w,h,t)
+    const lit=bindings.filter(v=>{
+      const {x,y}=cam.arc(v.x,v.top+80,v.z)
+      return v.arrival<t&&x>=0&&x<w&&y>=0&&y<h
+    })
+    assert.ok(lit.length>400)
+  }
+})
+
+test('the returning wave strikes exactly fifty mapped silk roots before they unfurl',()=>{
+  assert.equal(annotated.length,50)
+  assert.ok(captions.bookmarks.detailAt>Math.max(...annotated.map(v=>timeFor(v.index)))+.3)
+  for(const v of annotated){
+    const {x,top,index}=v
+    assert.deepEqual([x,top],origins[index])
+    if(index===center)continue
+    const t=answer+v.range/pace
+    assert.ok(timeFor(index)>t&&timeFor(index)<t+.18)
+    assert.ok(response(v,t+.08).stress>.70)
+    const cam=orbit(1330,811,t)
+    const p=ring(cam,t,Math.atan2(top-424,x-axis))
+    const q=cam.arc(x,top,24)
+    near(p.x,q.x);near(p.y,q.y)
+  }
+  for(const [w,h] of screens){
+    const t=199.36,cam=orbit(w,h,t)
+    for(const v of annotated){
+      const a=pennant(v.index,t,0),p=cam.arc(v.x,v.top,v.z)
+      const [x,y]=tab(cam,v,a.wind)(a.x,a.y,0)
+      near(x,p.x);near(y,p.y)
+      assert.ok(x>w*.03&&x<w*.98&&y>h*.10&&y<h*.83)
+      if(w/h>1.12)assert.ok(x>w*.43)
+    }
+  }
+})
+
+test('the returning volume stays attached to the same shelf through takeoff',()=>{
+  const v=annotated[center]
+  for(const [w,h] of screens){
+    const t=202.34,cam=orbit(w,h,t),pose=folioPose(w,h,t)
+    const top=cam.arc(v.x,v.top,0),s=w/cam.frame.width
+    near(pose.x-90*pose.unit*pose.ratio-.5*thickness*s,top.x)
+    near(pose.y-112*pose.unit,top.y)
+    near(pose.unit*230,(v.base-v.top)*s)
+  }
+})

@@ -3,7 +3,7 @@ import {alpha,rand} from '../september/stage.ts'
 import {polygon} from './studio.ts'
 
 // Registration marks on the top edges of individual volumes, by shelf.
-// Keep the angled spines and the spaces between them clear.
+// The coordinates are measured along the curved bookcase.
 const near:Point[]=[
   [130,227],[171,222],[215,194],[254,218],[289,212],[327,184],[392,212],
   [423,191],[455,214],[486,194],[519,219],[549,225],[610,185],[653,202],
@@ -17,13 +17,13 @@ const middle:Point[]=[
 const front:Point[]=[[211,674],[296,686],[434,666],[521,672],[589,674],[658,686],[758,673],[839,688]]
 export const origins=[...near,...middle,...front]
 export const center=near.length+middle.findIndex(([x])=>x===524)
-const order=[...origins.keys()].sort((a,b)=>{
-  const d=(i:number)=>Math.hypot(origins[i][0]-524,origins[i][1]-424)+57*rand(i*33)
-  return d(a)-d(b)
-})
+// The first discovery sends a smaller wave through the stacks. Every
+// other bookmark lifts a fraction of a beat after it reaches the spine.
+export const answer=195.4,pace=269
 export function timeFor(i:number){
-  const position=order.indexOf(i)
-  return position===0?194.95:195.65+1.742*(position-1)/48
+  if(i===center)return 194.95
+  const [x,y]=origins[i],[x0,y0]=origins[center]
+  return answer+Math.hypot(x-x0,y-y0)/pace+.05+.122*rand(i*17)
 }
 
 // A printed ribbon bends around the top of the spine, twists in a
@@ -42,41 +42,39 @@ export function pennant(i:number,t:number,u:number){
   const furl=.24*Math.sin(4*u-3.5*r)*u*uncurl
   const free=wind*k
   const front=i>=near.length+middle.length
-  const lean=({0:9,6:-14,10:24,11:25,18:-35,44:-12} as Record<number,number>)[i]??0
-  const xx=x+lean*k*(1-wind)+d*(.21*drift+side*free*(.41+.17*Math.sin(bend))+.096*furl)
-  const yy=y+d*(k*(front?.45:.95)-k*wind*(front?1.34:1.63)+free*(.2*Math.sin(3*u+bend)+furl))
+  const xx=x+d*(.21*drift+side*free*(.41+.17*Math.sin(bend))+.096*furl)
+  const yy=y+d*(k*(front?.417:.95)-k*wind*(front?1.34:1.63)+free*(.2*Math.sin(3*u+bend)+furl))
   const twist=Math.cos(2.503*wind*Math.sin(bend+2*u)+.27*Math.sin(t*1.78+i+u))
   return {x:xx,y:yy,width:(6+1.7*r)*(.2+.8*Math.abs(twist)),twist,wind,out}
 }
-export function swarm(c:C,t:number){
-  for(let i=0;i<origins.length;i++){
-    const a=pennant(i,t,0)
-    if(!a.out)continue
-    const red=i===center?['#7e170a','#ffac58','#f34925','#ae271a']:['#6b0f0e','#fa5836','#cd241e','#85221a']
-    const w=a.width
-    const steps=a.wind>.061?15:7
-    const left:Point[]=[],right:Point[]=[]
-    for(let j=0;j<=steps;j++){
-      const p=pennant(i,t,j/steps)
-      const u=(j/steps)*a.out
-      const v=3.6*a.wind*u*Math.sin(t*4.19+i+3*u)
-      left.push([p.x-p.width,p.y+v]);right.push([p.x+p.width,p.y-v])
-    }
-    const tip=pennant(i,t,1)
-    const half:Point=[tip.x,tip.y-(6.5-11*tip.wind)*a.out]
-    const edge=[...left,half,...right.reverse()]
-    alpha(c,a.out,()=>{
-      c.save();c.translate(2+3*a.wind,2+4*a.wind)
-      polygon(c,edge,'#150b10a5')
-      c.restore()
-      const g=tint(c,a.x-w,a.y,a.x+w+(tip.x-a.x)*.6,a.y+26,...red)
-      polygon(c,edge,g,1.33,'#6f211f')
-      const rim=new Path2D()
-      for(const p of left)rim.lineTo(...p)
-      paint(c,rim,null,1.37,'#ffbe71a5')
-      const lip=new Path2D()
-      lip.moveTo(a.x-w,a.y+2);lip.quadraticCurveTo(a.x,a.y-4,a.x+w,a.y+1)
-      paint(c,lip,null,1.37,'#ffc677')
-    })
+type Project=(x:number,y:number,u:number)=>Point
+export function silk(c:C,i:number,t:number,project:Project,k:number){
+  const a=pennant(i,t,0)
+  if(!a.out)return
+  const red=i===center?['#7e170a','#ffac58','#f34925','#ae271a']:['#6b0f0e','#fa5836','#cd241e','#85221a']
+  const start=project(a.x,a.y,0)
+  const steps=a.wind>.061?15:7
+  const left:Point[]=[],right:Point[]=[]
+  for(let j=0;j<=steps;j++){
+    const p=pennant(i,t,j/steps)
+    const u=(j/steps)*a.out
+    const v=3.6*a.wind*u*Math.sin(t*4.19+i+3*u)
+    left.push(project(p.x-p.width,p.y+v,u));right.push(project(p.x+p.width,p.y-v,u))
   }
+  const tip=pennant(i,t,1)
+  const half=project(tip.x,tip.y-(6.5-11*tip.wind)*a.out,a.out)
+  const edge=[...left,half,...right.reverse()]
+  alpha(c,a.out,()=>{
+    c.save();c.translate((2+3*a.wind)*k,(2+4*a.wind)*k)
+    polygon(c,edge,'#150b10a5')
+    c.restore()
+    const g=tint(c,...left[0],...project(a.x+a.width+(tip.x-a.x)*.39,a.y+17,.38),...red)
+    polygon(c,edge,g,1.33*k,'#6f211f')
+    const rim=new Path2D()
+    for(const p of left)rim.lineTo(...p)
+    paint(c,rim,null,1.37*k,'#ffbe71a5')
+    const lip=new Path2D()
+    lip.moveTo(...left[0]);lip.quadraticCurveTo(start[0],start[1]-4*k,...edge.at(-1)!)
+    paint(c,lip,null,1.37*k,'#ffc677')
+  })
 }

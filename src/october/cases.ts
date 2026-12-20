@@ -1,0 +1,159 @@
+import {type C,type Point,type Ink,sheet,spot,tint} from '../overture/paint.ts'
+import {alpha,edge,source} from '../september/stage.ts'
+import {type Mark,point} from './cupola.ts'
+import {polygon} from './studio.ts'
+import {panel} from './stacks.ts'
+import {center} from './ribbons.ts'
+import {type Orbit,type Volume,axis,interval,pitch,leave,rows,response} from './bindings.ts'
+
+// Sample only the leather faces, never the painted shelves or shadows.
+// Atlas bounds in the 1000 × 750 illustration.
+const spines=[
+  [34,208,35,152],[74,189,33,171],[150,221,40,139],[196,193,36,167],
+  [239,217,28,143],[273,211,31,149],[308,185,40,175],[408,192,30,168],
+  [472,194,25,166],[592,185,36,175],[634,201,34,159],[715,186,44,174],
+  [813,191,36,169],[931,188,33,172],[155,453,41,144],[203,426,34,171],
+  [510,427,29,170],[373,442,31,155],[734,426,30,171],[700,445,26,152]
+]
+const gloss=['#331819','#966038','#ce974f','#58301e','#1a1218']
+const leather=['#382023','#51251e','#612b22','#14272a','#553119','#43251e','#532b1d',
+  '#4e2719','#412821','#152331','#12302e','#591f1f','#4f2a20','#152526','#511c23',
+  '#13262a','#521f1f','#542714','#172424','#29191d']
+const cache=new WeakMap<HTMLImageElement,HTMLCanvasElement[]>()
+function skin(pic:HTMLImageElement){
+  let all=cache.get(pic)
+  if(!all){
+    const src=source(pic),s=src.width/1000
+    all=spines.map(([x,y,w,h],i)=>{
+      const c=sheet(92,400)
+      c.drawImage(src,x*s,y*s,w*s,h*s,0,0,92,400)
+      c.fillStyle=tint(c,0,0,92,0,'#1a0b1094','#ffeea715','#f5ae5a15','#150e161a','#140a0fb6')
+      c.fillRect(0,0,92,400)
+      c.fillStyle=tint(c,0,0,0,400,'#fff0bc32','#29131a00','#08112400','#1a111469')
+      c.fillRect(0,0,92,400)
+      c.lineWidth=3.4;c.strokeStyle='#120a12';c.strokeRect(0,0,92,400)
+      if(i===11||i===16)edge(c,[8,9],[83,9],2.5,'#ffdba6cf')
+      return c.canvas
+    })
+    cache.set(pic,all)
+  }
+  return all
+}
+export function marked(pic:HTMLImageElement){
+  return skin(pic)[16]
+}
+export type Visible={v:Volume,k:number,anchor:Mark,dt:number,z:number,lean:number,stress:number}
+function register(c:Orbit){
+  const list:Visible[]=[]
+  for(const {sections} of rows){
+    for(const section of sections){
+      for(const v of section){
+        if(v.index===center&&(!c.reaction||c.t>=leave))continue
+        const value=response(v,c.t)
+        const anchor=c.arc(v.x+value.lean*.56,v.top+(v.base-v.top)*.44,value.z)
+        if(anchor.depth<20)continue
+        const k=c.focal/anchor.depth,x=anchor.x,y=anchor.y
+        if(x<-168*k||x>c.w+168*k||y<-193*k||y>c.h+193*k)continue
+        list.push({v,k,anchor,...value})
+      }
+    }
+  }
+  return list.sort((a,b)=>b.anchor.depth-a.anchor.depth)
+}
+function binding(c:C,cam:Orbit,item:Visible,textures?:HTMLCanvasElement[]){
+  const {v,z,lean,k,stress}=item
+  const x1=v.x-v.width/2,x2=v.x+v.width/2
+  const a=cam.arc(x1+lean,v.top,z),b=cam.arc(x2+lean,v.top,z)
+  const d=cam.arc(x2,v.base,z),e=cam.arc(x1,v.base,z)
+  if(!textures){
+    const A=cam.arc(x1+lean,v.top,z-128),B=cam.arc(x2+lean,v.top,z-128)
+    const body=leather[v.skin]
+    // Top and side ink are occluded by each closer spine in draw order.
+    if(cam.eyeY<v.top){
+      polygon(c,[point(A),point(B),point(b),point(a)],'#805331',k*1.24,'#271319')
+      const off=Math.min(3.2*k,.18*(b.x-a.x))
+      const right=([x,y]:Point):Point=>[x+off,y],left=([x,y]:Point):Point=>[x-off,y]
+      polygon(c,[right(point(A)),left(point(B)),left(point(b)),right(point(a))],
+        k>.62?tint(c,A.x,A.y,a.x,a.y,'#21131a','#72462d','#e0b77d'):'#a97a51')
+    }
+    const left=A.x<a.x
+    const p=left?a:b,q=left?e:d,top=left?A:B
+    const rear=cam.arc(left?x1:x2,v.base,z-128)
+    polygon(c,[point(p),point(q),point(rear),point(top)],body,1.22*k,'#251218')
+    return
+  }
+  const index=v.index===center?16:v.skin
+  if(k>.76||v.index===center){
+    panel(c,textures[index],a,b,d,e)
+  }else{
+    c.save()
+    c.transform((b.x-a.x+d.x-e.x)*.5,(b.y-a.y+d.y-e.y)*.5,e.x-a.x,e.y-a.y,a.x,a.y)
+    c.drawImage(textures[index],0,0,1,1)
+    c.restore()
+  }
+  if(stress>.018){
+    alpha(c,stress*.79,()=>{
+      c.globalCompositeOperation='screen'
+      polygon(c,[point(a),point(b),point(d),point(e)],'#ffb334')
+      edge(c,point(a),point(b),3*k,'#fffac3')
+    })
+  }
+}
+
+// Split each course into short spans so both rows of brass stay tangent
+// to the wall. A raised lip occludes the feet of the volumes above.
+function moulding(c:C,cam:Orbit){
+  const rail=(x:number,y:number,z:number)=>point(cam.arc(x,y,z))
+  const side=(p:Point,q:Point,...colors:string[])=>tint(c,...p,...q,...colors)
+  for(const {sections,shelf} of rows){
+    for(const section of sections){
+      const x0=axis+Math.round((section[0].x-axis)/interval)*interval-interval/2
+      for(let j=0;j<8;j++){
+        const x=x0+j*interval/8,X=x+interval/8+.6
+        const y=shelf-2,Y=shelf+26,z=19
+        const p=cam.arc(x,y,z),q=cam.arc(X,y,z)
+        if(p.depth<10||q.depth<10)continue
+        const k=cam.focal/p.depth,margin=188*k
+        if((p.x<0&&q.x<0)||(p.x>cam.w&&q.x>cam.w)||Math.min(p.y,q.y)>cam.h+margin||Math.max(p.y,q.y)<-margin)continue
+        const a=point(p),b=point(q),d=rail(X,Y,z),e=rail(x,Y,z)
+        if(cam.eyeY<y)polygon(c,[a,b,rail(X,y,-7),rail(x,y,-7)],'#6c4229')
+        if(cam.eyeY>Y)polygon(c,[e,d,rail(X,Y,-135),rail(x,Y,-135)],'#20141a')
+        polygon(c,[a,b,d,e],side(a,e,'#88522e','#52291d','#40221c','#5a3023','#29151c'))
+        edge(c,a,b,k*1.24,'#e8aa63')
+        const from=rail(x,y+6.2,z),to=rail(X,y+6.2,z)
+        edge(c,from,to,k*4,'#301521')
+        edge(c,from,to,k*1.7,'#b67736')
+        edge(c,e,d,k*1.5,'#130d14')
+      }
+      // Stiles project further than the spines. Their capitals and striped
+      // edges make the dolly move easy to read at the widest end of the shot.
+      const p=cam.arc(x0,shelf,23)
+      if(p.depth<10)continue
+      const k=cam.focal/p.depth
+      if(p.x<-42*k||p.x>cam.w+42*k||p.y<0||p.y>cam.h+280*k)continue
+      const inset=(w:number,top:number,bottom:number,fill?:Ink)=>{
+        const a=rail(x0-w,top,23),b=rail(x0+w,top,23)
+        polygon(c,[a,b,rail(x0+w,bottom,23),rail(x0-w,bottom,23)],fill??side(a,b,...gloss),1.5*k,'#160f1a')
+      }
+      const top=shelf-pitch+26
+      inset(12.8,top,shelf-3)
+      inset(7,top+14,shelf-19,'#45251b')
+      inset(4.9,top+18,shelf-22)
+      inset(19.5,top,top+10)
+      inset(14.5,top+10,top+15)
+      inset(19,shelf-15,shelf-3)
+    }
+  }
+}
+export function cases(c:C,cam:Orbit,pic:HTMLImageElement){
+  const textures=skin(pic),list=register(cam)
+  const {w,h,cx,cy}=cam
+  c.fillStyle='#140d14';c.fillRect(0,0,w,h)
+  spot(c,cx,cy,h*1.18,h*.84,'#67352a','#33171b91','#1a101900')
+  for(const item of list)binding(c,cam,item)
+  for(const item of list)binding(c,cam,item,textures)
+  moulding(c,cam)
+  c.fillStyle='#110c232f';c.fillRect(0,0,w,h)
+  spot(c,cx,cy,h*.88,h*.87,'#f4ab4b13','#ff9c3d07','#941c2200')
+  return list
+}

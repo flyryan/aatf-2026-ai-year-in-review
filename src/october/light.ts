@@ -8,7 +8,7 @@ import {alpha,star,rand} from '../september/stage.ts'
 // catches the top of each page a fraction before the bottom.
 export const ignition=(p:Paper)=>17.8+.8*(p.slot.x+3.42)/6.84+.019*(3.59-p.slot.y)
 let haze:HTMLCanvasElement|undefined
-function glow(){
+export function glow(){
   if(haze)return haze
   const c=sheet(112,112)
   spot(c,56,56,56,56,'#fff6a7','#ffc14f65','#f478231c','#ed450a00')
