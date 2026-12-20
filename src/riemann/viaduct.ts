@@ -3,14 +3,14 @@ import {inlet,quay,half,bays,bay,pylons,cable,terminal} from './harbour.ts'
 import {rand} from '../stage/math.ts'
 import {type Vec} from './origami.ts'
 import {TAU,mix,ease} from '../overture/paint.ts'
-import {type Place,type Avenue,turret,road,avenues,branch,pitch,tiles,primelights,lightsAt} from './causeway.ts'
+import {type Place,type Avenue,turret,road,forks,crossingAt,station,mainHalf,parapet,sideHalf,pitch,tiles,primelights,lightsAt} from './causeway.ts'
 
 // The numbering here is shared by the fragment shader. A small set of
 // material types gives the whole bridge, districts and train of islands
 // one draw call, including the mirrored image on the water.
 const stone=0,metal=1,light=2,glass=3,window=4,number=5,city=6,key=7,shade=8,orbit=9,grove=10,rock=11
 const ochre=0xbb7030,bronze=0x794028,honey=0xf9c45f,white=0xfff0d2,bone=0xe8d1a9,amber=0xe19836,coal=0x423139
-// Stream into the actual GPU buffers. The city has about 91,000 quads.
+// Stream into the actual GPU buffers. The city has about 96,000 quads.
 // Growing boxed arrays for all four attributes and then copying them to
 // Three took more temporary memory than the paintings put together.
 class Batch{
@@ -90,7 +90,27 @@ export const overpass=(s:number):Place=>{
   const [x,y,z]=road(s)
   return (d,u=0,h=0)=>[x+d,y+h+24+.00019*d*d,z+u-.118*d]
 }
-function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at:Visit,hero=false,aqueduct=false){
+// Both railings end at the same joint. In particular, no part of the
+// brass guard on the spine crosses an entrance to one of the towers.
+function guard(B:Batch,P:Place,a:number,b:number,u:number,post:boolean){
+  if(b<=a+.001)return
+  const panel=(l:number,h:number,r:number,k:number,skin:number,color:number)=>{
+    B.quad(P(a,u+l,h),P(b,u+l,h),P(b,u+r,k),P(a,u+r,k),skin,color)
+  }
+  panel(0,.23,0,.298,metal,bronze)
+  panel(0,.59,0,.636,metal,honey)
+  panel(-.073,1.02,.073,1.02,metal,honey)
+  panel(-.076,.91,-.076,1.02,metal,ochre)
+  panel(.073,.908,.073,1.02,metal,honey)
+  panel(-.074,.89,.073,.89,shade,bronze)
+  if(post){
+    for(const dx of [-.052,.052])
+      B.quad(P(a-.068,u+dx),P(a+.068,u+dx),P(a+.068,u+dx,.95),P(a-.068,u+dx,.95),metal,honey)
+    B.quad(P(a+.069,u-.052),P(a+.069,u+.052),P(a+.069,u+.052,.95),P(a+.069,u-.052,.95),metal,bronze)
+    B.quad(P(a-.066,u-.052),P(a-.066,u+.052),P(a-.066,u+.052,.95),P(a-.066,u-.052,.95),metal,amber)
+  }
+}
+function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at:Visit,hero=false,aqueduct=false,spur=false){
   const length=(to-from)/bays
   const trim=hero?.26:.17
   const thick=hero?2.18:1.62
@@ -98,7 +118,9 @@ function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at
     const p=from+i*length,base=P(p),stop=P(p+length)
     const low=2-Math.min(base[1],stop[1])
     const detail=hero&&p<591
-    const n=detail?10:aqueduct?12:3
+    // Keep the arch tessellation close enough to the uphill curve
+    // that its stone stays below the illuminated track.
+    const n=detail?10:aqueduct?12:spur?11:3
     for(let j=0;j<n;j++){
       const a=p+j/n*length,b=p+(j+1)/n*length,age=at(a),next=at(b)
       const strip=(u:number,y:number,v:number,h:number,skin:number,color:number,scale=1)=>{
@@ -107,7 +129,7 @@ function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at
       strip(-width,0,width,0,stone,white,2*width/8)
       strip(-width,-thick,width,-thick,shade,0x997260)
       const w=p>81?(detail?.42:.316):.179
-      strip(-w,.021,w,.021,metal,bronze)
+      if(!spur)strip(-w,.021,w,.021,metal,bronze)
       if(p>=inlet&&P===road){
         for(const sign of [-1,1]){
           const u=width*sign
@@ -124,7 +146,7 @@ function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at
           strip(e*(w+.102),.019,e*(w+.147),.019,metal,ochre)
         }
       }
-      strip(-w*.61,.029,w*.61,.029,light,0xffd586)
+      if(!spur)strip(-w*.61,.029,w*.61,.029,light,0xffd586)
       for(const side of [-1,1]){
         const edge=side*width,face=(width+.09)*side
         strip(edge,-thick,edge,0,stone,bone,thick/8)
@@ -145,20 +167,14 @@ function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at
           strip(edge*.935,.014,edge*.765,.014,stone,0xcdb285,.12)
           strip(edge*.966,.028,edge*.914,.028,metal,amber)
           strip(edge*.784,.018,edge*.758,.018,metal,ochre)
-          const u=edge-.31*side
-          // Parapet carried on posts. The shadows stay on the deck.
-          if(side===1)strip(u-1.04,.017,u,.017,shade,0xbfa67c)
-          strip(u,.23,u,.298,metal,bronze)
-          strip(u,.59,u,.636,metal,honey)
-          strip(u-.073,1.02,u+.073,1.02,metal,honey)
-          strip(u-.076,.91,u-.076,1.02,metal,ochre)
-          strip(u+.073,.908,u+.073,1.02,metal,honey)
-          strip(u-.074,.89,u+.073,.89,shade,bronze)
-          if(j%2===0){
-            for(const dx of [-.052,.052])
-              B.quad(P(a-.068,u+dx),P(a+.068,u+dx),P(a+.068,u+dx,.95),P(a-.068,u+dx,.95),metal,honey)
-            B.quad(P(a+.069,u-.052),P(a+.069,u+.052),P(a+.069,u+.052,.95),P(a+.069,u-.052,.95),metal,bronze)
-            B.quad(P(a-.066,u-.052),P(a-.066,u+.052),P(a-.066,u+.052,.95),P(a-.066,u-.052,.95),metal,amber)
+          const u=parapet*side
+          const gap=crossingAt(side,a,b)
+          if(gap){
+            guard(B,P,a,gap.begin.main,u,j%2===0)
+            guard(B,P,gap.end.main,b,u,true)
+          }else{
+            if(side===1)strip(u-1.04,.017,u,.017,shade,0xbfa67c)
+            guard(B,P,a,b,u,j%2===0)
           }
         }
       }
@@ -287,16 +303,40 @@ function harbour(B:Batch){
   }
 }
 
+function turnout(B:Batch,{a,route,begin,end}:typeof forks[number]){
+  // Tuck the short overlap below the main paving. Continue the brass
+  // inlay from the centreline, on top of the joined surface.
+  const paving:Place=(s,u,h=0)=>{
+    const p=route(s,u,h)
+    if(s<=end.along+5)p[1]-=.089*(1-ease(mainHalf-.2,mainHalf+.23,Math.abs(station(p[0],p[2]).u)))
+    return p
+  }
+  spans(B,paving,6,a.len,Math.ceil(a.len/22),sideHalf,s=>answer(a,s),false,false,true)
+  for(const {u,along} of [begin,end]){
+    const n=Math.ceil((a.touch-along)/2)
+    for(let i=0;i<n;i++)guard(B,route,mix(along,a.touch+1,i/n),mix(along,a.touch+1,(i+1)/n),u,i%2===0)
+  }
+  const n=Math.ceil(a.touch/1.16)
+  for(let i=0;i<n;i++){
+    const from=(a.touch+1)*i/n,to=(a.touch+1)*(i+1)/n
+    const strip=(w:number,h:number,skin:number,color:number)=>{
+      B.quad(route(from,-w,h),route(to,-w,h),route(to,w,h),route(from,w,h),skin,color,0,0,1,1,answer(a,from),answer(a,to))
+    }
+    strip(.42,.076,metal,bronze)
+    strip(.31,.084,metal,honey)
+    strip(.211,.092,light,0xffd586)
+  }
+}
+
 function causeway(B:Batch){
-  spans(B,road,-70,inlet,32,4.4,ignition,true)
+  spans(B,road,-70,inlet,32,mainHalf,ignition,true)
   spans(B,road,inlet,quay,bays,half,ignition)
   spans(B,road,quay,1756,1,half,ignition)
   harbour(B)
-  for(const a of avenues){
-    const route=branch(a)
-    spans(B,route,6,a.len,Math.ceil(a.len/22),2.25,s=>answer(a,s))
-    const [x,y,z]=route(a.len)
-    observatory(B,x,z,y+13,turret,a.arrival)
+  for(const fork of forks){
+    turnout(B,fork)
+    const [x,y,z]=fork.route(fork.a.len)
+    observatory(B,x,z,y+13,turret,fork.a.arrival)
   }
   for(const s of highCrossings){
     const crossing=overpass(s)

@@ -31,6 +31,19 @@ export function travel(t:number){
 // away from the main road and enters its tower on the radius. Measure
 // distance along the curve so light crosses every span at constant speed.
 export const turret=11.75
+export const mainHalf=4.4,sideHalf=2.25
+export const parapet=mainHalf-.31,sideRail=sideHalf-.219
+// Project onto the local cross-section of the curved main deck. Even
+// the outside edges of each fork meet the road at the same elevation.
+export function station(x:number,z:number){
+  let s=-z
+  for(let i=0;i<6;i++){
+    const slope=bend(s+.5)-bend(s-.5)
+    s=-z+(x-bend(s))*slope
+  }
+  const dx=x-bend(s)
+  return {s,u:Math.sign(dx)*Math.hypot(dx,s+z)}
+}
 function district(at:number,x:number,north:number,tier:number,arrival:number){
   const side=Math.sign(x)
   const [start,height]=road(at)
@@ -39,15 +52,16 @@ function district(at:number,x:number,north:number,tier:number,arrival:number){
   const approach=at+D*.33
   function path(f:number):Vec{
     const u=1-f
-    return [
-      start*u**3+3*u*f*(u*(start+dx)+f*(x-side*.28*D))+x*f**3,
-      height+tier*ease(.067,.78,f),
-      -at*u**3-3*u**2*f*approach-north*f*f*(3-2*f)
-    ]
+    const X=start*u**3+3*u*f*(u*(start+dx)+f*(x-side*.28*D))+x*f**3
+    const Z=-at*u**3-3*u**2*f*approach-north*f*f*(3-2*f)
+    const {s,u:offset}=station(X,Z)
+    const climb=ease(6.53,18.5,Math.abs(offset))*ease(.08,.75,f)
+    return [X,mix(level(s),height+tier,climb),Z]
   }
-  const n=96
+  const n=224
+  const pathPoints=Array.from({length:n+1},(_,j)=>path(j/n))
   const length=[0]
-  for(let i=1;i<=n;i++)length.push(length[i-1]+Math.hypot(...delta(path(i/n),path((i-1)/n))))
+  for(let i=1;i<=n;i++)length.push(length[i-1]+Math.hypot(...delta(pathPoints[i],pathPoints[i-1])))
   const len=length[n]
   function point(s:number){
     let a=0,b=n
@@ -56,7 +70,8 @@ function district(at:number,x:number,north:number,tier:number,arrival:number){
       if(length[mid]>s)b=mid
       else a=mid
     }
-    return path((a+(s-length[a])/(length[b]-length[a]))/n)
+    const f=(s-length[a])/(length[b]-length[a]),p=pathPoints[a],q=pathPoints[b]
+    return [mix(p[0],q[0],f),mix(p[1],q[1],f),mix(p[2],q[2],f)] as Vec
   }
   // At the road level the face of the lantern room meets the beam.
   const touch=len-turret*.997
@@ -77,9 +92,33 @@ export function branch({point}:Avenue):Place{
     if(!u)return [p[0],p[1]+h,p[2]]
     const [x,,z]=delta(point(s+.1),point(s-.1))
     const length=Math.hypot(x,z)
-    return [p[0]-u*z/length,p[1]+h,p[2]+u*x/length]
+    const X=p[0]-u*z/length,Z=p[2]+u*x/length
+    const d=Math.abs(p[0]-bend(-p[2]))
+    if(d>=11)return [X,p[1]+h,Z]
+    const ramp=level(station(X,Z).s)
+    return [X,mix(ramp,p[1],ease(6.4,11,d))+h,Z]
   }
 }
+
+// The rail on the near side leaves the main deck first. The return
+// rail meets it farther along, leaving a real walkable opening.
+export const forks=avenues.map(a=>{
+  const route=branch(a)
+  function intersection(u:number){
+    let lo=0,hi=a.touch
+    for(let i=0;i<22;i++){
+      const p=(lo+hi)/2,[x,,z]=route(p,u)
+      if(a.side*station(x,z).u<parapet)lo=p
+      else hi=p
+    }
+    const [x,,z]=route(hi,u)
+    return {u,along:hi,main:station(x,z).s}
+  }
+  return {a,route,begin:intersection(a.side*sideRail),end:intersection(-a.side*sideRail)}
+})
+
+export const crossingAt=(side:number,start:number,end:number)=>
+  forks.find(f=>f.a.side===side&&end>f.begin.main&&start<f.end.main)
 
 export function flyby(t:number,v:View){
   const {w,h,portrait:p}=v

@@ -4,13 +4,21 @@ import {type Vec} from './origami.ts'
 import {solarRing} from './crown.ts'
 import {inlet,quay,half,bays,pylons,cable,terminal} from './harbour.ts'
 import {type Art} from './art.ts'
-import {type Flight,type Place,road,branch,avenues,tiles,pitch,lightsAt,primelights} from './causeway.ts'
+import {type Flight,type Place,road,mainHalf,sideHalf,parapet,crossingAt,forks,tiles,pitch,lightsAt,primelights} from './causeway.ts'
 import {islands,shore,highCrossings,overpass,rings,orbitPoint,answer,ignition,silhouette,slide,terraceEdge,lanternDelay} from './viaduct.ts'
 
 // Canvas fallback for WebViews without WebGL2 and for a lost context.
 // Same flight, geography, lighting cues and numbered plates. The scene
 // is painted at this camera position, so the beacons can never drift.
-const routes=avenues.map(a=>({a,P:branch(a)}))
+// Extend each inlay from its real fork. In the painter's pass the main
+// road covers the foot of a side bridge, so ink that short stretch again.
+const routes=forks.map(({a,route:P,end})=>{
+  const count=Math.ceil(end.along+2)
+  const ribbon=Array.from({length:count+1},(_,s)=>({
+    s,centre:P(s),left:P(s,-.325,.04),right:P(s,.325,.04)
+  }))
+  return {a,P,ribbon}
+})
 const crossings=highCrossings.map(at=>({at,P:overpass(at)}))
 type Stamp={z:number,paint:()=>void}
 type Projection=ReturnType<Flight['world']>
@@ -202,26 +210,42 @@ export function paperCity(c:C,v:View,t:number,g:Flight,art:Art,im:HTMLCanvasElem
           strip(-.34,.34,.03,time(m)<=t?'#fff6ad':brass)
           for(const sign of [-1,1]){
             const x=sign*(width-.1)
-            strip(x,x*.91,.063,brass)
+            const gap=main&&m>80&&m<254&&crossingAt(sign,m,l)
+            if(!gap)strip(x,x*.91,.063,brass)
             if(main&&a<660){
-              strip(x*.74,x*.72,.08,tile)
-              strip(x-.105,x+.105,1.02,brass,true)
-              shape([P(m,x),P(m+.13,x),P(m+.13,x,1.01),P(m,x,1.01)],brass)
+              const u=sign*parapet
+              const railing=(from:number,to:number)=>{
+                if(to<=from)return
+                shape([P(from,u-.1,1.02),P(from,u+.1,1.02),P(to,u+.1,1.02),P(to,u-.1,1.02)],brass,.84,shadow)
+                shape([P(from,u),P(from+.13,u),P(from+.13,u,1.01),P(from,u,1.01)],brass)
+              }
+              if(gap){
+                railing(m,gap.begin.main)
+                railing(gap.end.main,l)
+              }else{
+                strip(x*.74,x*.72,.08,tile)
+                railing(m,l)
+              }
             }
           }
         },main?-4.31:spill-step*.6)
       }
     }
   }
-  for(const {a,P} of routes){
-    arcade(P,6,a.len,Math.ceil(a.len/22),2.25,s=>answer(a,s))
+  for(const {a,P,ribbon} of routes){
+    arcade(P,6,a.len,Math.ceil(a.len/22),sideHalf,s=>answer(a,s))
+    for(let j=1;j<ribbon.length;j++){
+      const from=ribbon[j-1],to=ribbon[j]
+      queue(from.centre,2,()=>shape([from.left,to.left,to.right,from.right],
+        answer(a,from.s)<=t?'#fff6ad':brass,.59,brass),-6.6)
+    }
     beacon(P(a.len),11.75,a.arrival)
   }
   for(const {P,at} of crossings){
     arcade(P,-225,225,9,3.11,u=>slide(at,u))
     for(const sign of [-1,1])beacon(P(225*sign),19.1,slide(at,terraceEdge))
   }
-  arcade(road,-70,inlet,32,4.4,ignition,true)
+  arcade(road,-70,inlet,32,mainHalf,ignition,true)
   arcade(road,inlet,quay,bays,half,ignition)
   arcade(road,quay,1756,1,half,ignition)
   for(const [i,{s,r,h,width,arrival,foot}] of pylons.entries()){

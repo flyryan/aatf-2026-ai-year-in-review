@@ -233,9 +233,33 @@ test('every light gets its own place in the verdict and the lettering stays in f
 
 import {PerspectiveCamera,Vector3} from 'three'
 import {align} from '../src/riemann/city.ts'
-import {avenues,branch,flyby,road,lightsAt,pitch,tiles,primelights,travel} from '../src/riemann/causeway.ts'
+import {avenues,branch,flyby,road,lightsAt,pitch,tiles,primelights,travel,level,
+  crossingAt,forks,station,mainHalf,sideHalf,parapet} from '../src/riemann/causeway.ts'
 import {ignition,answer,bridgeGeometry,overpass,highCrossings,rate,slide,along,terraceEdge,climb,lanternDelay} from '../src/riemann/viaduct.ts'
 
+test('all six forks join the deck at grade and neither parapet runs through the turn',()=>{
+  assert.equal(forks.length,6)
+  for(const f of forks){
+    const {a,route,begin,end}=f
+    assert.ok(begin.along<end.along&&end.along<a.touch)
+    assert.ok(end.main-begin.main>5)
+    assert.equal(crossingAt(a.side,begin.main-1,begin.main),undefined)
+    assert.equal(crossingAt(a.side,end.main,end.main+1),undefined)
+    assert.equal(crossingAt(a.side,begin.main,end.main),f)
+    for(const joint of [begin,end]){
+      const across=route(joint.along,joint.u)
+      const north=road(joint.main,a.side*parapet)
+      assert.ok(Math.hypot(...delta(across,north))<.0001)
+    }
+    for(let d=0;d<end.along+1;d+=.25){
+      for(const lateral of [-sideHalf,0,sideHalf]){
+        const [x,y,z]=route(d,lateral)
+        const {s,u}=station(x,z)
+        if(Math.abs(u)<=mainHalf)assert.ok(Math.abs(y-level(s))<.001)
+      }
+    }
+  }
+})
 test('every prime in the pass has a plate, the beam strikes each on time and reaches all six districts',()=>{
   assert.equal(tiles,20)
   assert.deepEqual(primelights,[2,3,5,7,11,13,17,19])
