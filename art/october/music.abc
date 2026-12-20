@@ -1,0 +1,64 @@
+X:1
+T:Sunlight, Returned
+C:AATF 2026 · October
+M:4/4
+L:1/8
+Q:1/4=144
+K:D
+% 1–3. Strings carry September’s D. A falling third answers the launch.
+"Dadd9"d3ef2a2|"Gmaj7/D"b3af2d2|"A/C#"e6A2|
+Q:1/4=150
+% 4–7. Behind glass. Harp and bowed reply.
+"Bm7"B3AF3E|"D/A"D2F2A4|"Gmaj7"G3Bd2B2|"Asus4"A4A2Bc|
+% 8–13. Three folders. The answer rises one more step on each return.
+"Dadd9"d3FA3B|"D/F#"A3df3e|"Gmaj7"d3eg3a|"Bm7"b4a2f2|
+"Em9"e2fg b2g2|"Asus4"a4e2f2|
+% 14–19. Hold the high voice and narrow the space below it.
+"Gmaj7"g3ab4-|"D/F#"b2af d3e|"Em9"g3fe2B2|
+"Bm7"f3ed2A2|"Gmaj7"B3AG3F|"A"E6C2|
+% 20–26. Paper comes back. Stay in the lower strings through landfall.
+"Bm7"D6z2|"Bm/A"z4F2E2|"Gmaj7"D6B,2|
+"F#m7"C4A,4|"Bm7"B,6D2|"Em/B"E6D2|"Asus4"A,6E2|
+% 27–31. The missing sky.
+"Dadd9"F3Ad3e|"Gmaj7/D"g3fd3B|"D/F#"A2d2f3a|
+"Gmaj7"b2ag d2e2|"A"e4c2A2|
+% 32–39. Three prices. Send the phrase from the marimba to the winds.
+"Bm7"B2F2d3B|"D/A"A2F2A2d2|"Gmaj7"G2Bd B2A2|"Asus4"E3FG3A|
+"Dadd9"d3ef2a2|"D/F#"f2ed A3F|"Em9"G3BE3F|"A"E4C2z2|
+% 40–44. The form. No treble melody under the false report.
+"Bm7"z8|"Em/B"z8|"Bm7"z8|"Gmaj7"z8|"Asus4"z6z2|
+% 45–48. The printer restores the pulse.
+"Dadd9"z4D2EF|"F#m7"A2c2A3F|"Gmaj7"G2AG B2d2|"A"c4e2A2|
+% 49–52. Letter.
+"Bm7"B3Ad3B|"Gmaj7"G2F2D4|"Em7"E3DG2B2|"Asus4"A6E2|
+% 53–61. Merges. Lift the tune through seven throws.
+"Dadd9"F3Ad2e2|"Gmaj7"d2BG B2d2|"D/F#"f3ed3A|"A"c2de a4|
+"Gmaj7"b3ag3d|"A"e3fa3b|"Bm7"d'4b3a|"D/F#"f2af e2d2|"Gmaj7"g4d3B|
+% 62–65. Put away the brass.
+"Em9"G4E3D|"Bm7"F6D2|"Gmaj7/D"B,4D4|"Asus4"E6z2|
+% 66–71. The unanswered question.
+"Gmaj7/D"z4B2d2-|"Dadd9"d6z2|"Gmaj7/D"z4B2d2|
+"D/F#"e6z2|"Em9"z4G2F2|"Asus4"E6A2|
+% 72–80. A conversation, a clock, two groups of people.
+"Dadd9"F3AD2E2|"D/F#"F2Ad e2d2|"Gmaj7"B3AG3D|"Em9"E2FG B3d|"A"c4e4|
+"Bm7"d3BF3E|"D/A"A4D4|"Gmaj7"G2F2B,4|"Em9"E6D2|
+% 81–86. The date turns back. End on the suspended fourth.
+"Bm7"B,6z2|"Bm/A"A,6z2|"Gmaj7"G,6z2|"F#m7"F,6z2|"Em9"E,6G,2|"Asus4"A,4D4|
+% 87–96. Simulated cases, then the filing.
+"Gmaj7"B,3DE2G2|"D/F#"F3Ad2A2|"Bm7"B3AF2D2|"Em9"E2GB G2F2|"A"E4C2A,2|
+"Dadd9"D3EF3A|"D/F#"d4A2F2|"Gmaj7"G3Bd3e|"Em9"g3fe3B|"A"c2de a4|
+% 97–102. A new voice overtakes the square.
+"Dadd9"f3eA2d2|"A/C#"e4A3c|"Bm7"d3ef3a|"Gmaj7"b4d'3b|
+"Em9"g2b2e'3d'|"A"c'3ba2e2|
+% 103–108. Follow the line back through the archive.
+"Em9"e3fg2b2|"Gmaj7"b3ad2g2|"D/F#"f2ed A2B2|
+"Bm7"d4B2A2|"Gmaj7"G3Bd3B|"Asus4"A6G2|
+% 109–117. At the mill. Play the reply a beat late.
+"Dadd9"F3AD4|"Em9"z2G3BE2|"Gmaj7"B3Ad3e|"A"e6A2|
+"Bm7"B2dB F3E|"Gmaj7"G2BG D4|"D/A"F2AF d2A2|"Em9"B3de3f|"Asus4"a4e4|
+% 118–122. Two stars.
+"Dadd9"d3ef3a|"Gmaj7"b3ag2d2|"D/F#"f3ad'4-|"Gmaj7"d'2ba g2b2|"A"a4e4|
+% 123–128. Fifty bookmarks. One bass note through the quotation.
+"Bm7"z8|"Em/B"z8|"Bm7"z8|"Em/B"z8|"Em9"z4B,2D2|"Asus4"E2FA A4|
+% 129–133. The answer from above.
+"Dadd9"d3ef2a2|"Gmaj7"b4a2g2|"D/F#"f3ad'4-|"Asus4"d'3ba3e|"Dadd9"d8|]
