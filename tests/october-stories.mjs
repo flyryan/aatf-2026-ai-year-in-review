@@ -49,3 +49,12 @@ test('the QRH cutaway credits the original video and preserves the uncertainty o
   assert.match(captions.tao.stamp,/full Riemann hypothesis/)
   assert.match(captions.tao.lines.join(' '),/humans and AIs in 2050 .*further progress\. Who knows\?”$/)
 })
+
+test('leave time to read each detail after the main ETH headline',()=>{
+  for(const id of ['eth','bookmarks']){
+    const {detail,detailAt}=captions[id]
+    const i=edit.shots.findIndex(s=>s.id===id)
+    assert.ok(detailAt>edit.shots[i].start+2.4)
+    assert.ok(edit.shots[i+1].start-detailAt>detail.join(' ').split(/\s+/).length*.4+1.15)
+  }
+})

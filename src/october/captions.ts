@@ -44,7 +44,7 @@ export function layout(c:C,w:number,h:number,card:Card){
     return {text,k,font,color,y,late:i>=after}
   })
   em=Math.min(em,h*(narrow?.319:.71)/(y+.03))
-  return {rows,x:.058*w,top,em,bottom:top+(y+.19)*em,limit}
+  return {rows,detailAt:card.detailAt,x:.058*w,top,em,bottom:top+(y+.19)*em,limit}
 }
 
 // The portrait shade follows the text block, but it must never snap
@@ -71,10 +71,10 @@ export function headline(c:C,w:number,h:number,t:number,low=false,joining=false)
     c.fillStyle=g;c.fillRect(0,0,1,1)
     c.restore()
   }
-  function text({rows,x,top,em}:typeof card,opacity:number){
+  function text({rows,x,top,em,detailAt}:typeof card,opacity:number){
     alpha(c,opacity,()=>{
       for(const row of rows){
-        const a=low||!row.late?1:ease(197.95,198.64,t)
+        const a=low||!row.late||detailAt===undefined?1:ease(detailAt,detailAt+.69,t)
         alpha(c,a,()=>label(c,row.text,x,top+row.y*em,em*row.k,row.color,row.font))
       }
     })

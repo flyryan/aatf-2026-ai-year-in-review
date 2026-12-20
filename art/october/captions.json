@@ -239,11 +239,14 @@
       "OpenAI said its model",
       "disproved the",
       "Exponential Time",
-      "Hypothesis.",
-      "+Hundreds of papers relied",
+      "Hypothesis."
+    ],
+    "detail": [
+      "Hundreds of papers relied",
       "on that 27-year-old idea."
     ],
-    "action": "A line runs from the hypothesis about how quickly computers can solve certain problems to shelves of papers that relied on it."
+    "detailAt": 166.48,
+    "action": "A book marked ETH and 1999 opens. A wave of light spreads to shelf after shelf. The hypothesis concerned how quickly computers can solve certain problems."
   },
   "genie": {
     "stamp": "Google  ·  October 27",
@@ -283,7 +286,8 @@
       "the middle of",
       "the field.”"
     ],
-    "action": "Computer scientist Daniel Lokshtanov on the ETH disproof. He estimated it could affect about 50 of his papers. Fifty ribbons rise from the shelves.",
+    "detailAt": 197.95,
+    "action": "Computer scientist Daniel Lokshtanov on the ETH disproof. Fifty red ribbons rise from the shelves.",
     "creditLine": "Daniel Lokshtanov on the ETH result",
     "detail": [
       "He may have to revisit",
