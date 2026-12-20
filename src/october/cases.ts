@@ -1,5 +1,5 @@
-import {type C,type Point,type Ink,sheet,spot,tint} from '../overture/paint.ts'
-import {alpha,edge,source} from '../september/stage.ts'
+import {type C,type Point,type Ink,sheet,spot,tint,paint,oval,TAU} from '../overture/paint.ts'
+import {alpha,edge,source,rand} from '../september/stage.ts'
 import {type Mark,point} from './cupola.ts'
 import {polygon} from './studio.ts'
 import {panel} from './stacks.ts'
@@ -19,6 +19,34 @@ const gloss=['#331819','#966038','#ce974f','#58301e','#1a1218']
 const leather=['#382023','#51251e','#612b22','#14272a','#553119','#43251e','#532b1d',
   '#4e2719','#412821','#152331','#12302e','#591f1f','#4f2a20','#152526','#511c23',
   '#13262a','#521f1f','#542714','#172424','#29191d']
+// The first ribbon belongs to a later paper. Give that binding the same
+// tooling as its cover at the desk, with no date or ETH title on the spine.
+const edition=spines.length
+export const jacket=(v:Volume)=>v.index===center?edition:v.skin
+function cloth(){
+  const c=sheet(136,704)
+  c.scale(4,4)
+  c.fillStyle=tint(c,0,0,34,0,'#2c101b','#67211c','#a73720','#80241a','#3a1121')
+  c.fillRect(0,0,34,176)
+  for(let i=0;i<670;i++){
+    const x=34*rand(i+18),y=176*rand(i+245)
+    edge(c,[x,y],[x+.39+rand(i+42),y-.2],.25,i%2?'#ffe5a53e':'#2a08154f')
+  }
+  const gold=tint(c,1,0,34,0,'#bc7830','#ffef9f','#e9a440','#ffcd77','#954427')
+  for(const y of [9,19,132,151,161]){
+    edge(c,[0,y+1],[34,y+1],4.6,'#30101a')
+    edge(c,[0,y],[34,y],2.6,'#a04622')
+    edge(c,[0,y-.6],[34,y-.6],1.04,gold)
+  }
+  paint(c,'M5 26H29V126H5Z',null,.69,gold)
+  c.translate(17,104)
+  for(let i=0;i<8;i++){
+    c.rotate(TAU/8)
+    paint(c,'M0 0Q-4.5 -3 0 -8Q4.5 -3 0 0Z',null,.42,'#ffd574')
+  }
+  oval(c,0,0,1.8,1.8,'#ffefbc')
+  return c.canvas
+}
 const cache=new WeakMap<HTMLImageElement,HTMLCanvasElement[]>()
 function skin(pic:HTMLImageElement){
   let all=cache.get(pic)
@@ -35,12 +63,13 @@ function skin(pic:HTMLImageElement){
       if(i===11||i===16)edge(c,[8,9],[83,9],2.5,'#ffdba6cf')
       return c.canvas
     })
+    all.push(cloth())
     cache.set(pic,all)
   }
   return all
 }
 export function marked(pic:HTMLImageElement){
-  return skin(pic)[16]
+  return skin(pic)[edition]
 }
 export type Visible={v:Volume,k:number,anchor:Mark,dt:number,z:number,lean:number,stress:number}
 function register(c:Orbit){
@@ -67,7 +96,7 @@ function binding(c:C,cam:Orbit,item:Visible,textures?:HTMLCanvasElement[]){
   const d=cam.arc(x2,v.base,z),e=cam.arc(x1,v.base,z)
   if(!textures){
     const A=cam.arc(x1+lean,v.top,z-128),B=cam.arc(x2+lean,v.top,z-128)
-    const body=leather[v.skin]
+    const body=v.index===center?'#71241c':leather[v.skin]
     // Top and side ink are occluded by each closer spine in draw order.
     if(cam.eyeY<v.top){
       polygon(c,[point(A),point(B),point(b),point(a)],'#805331',k*1.24,'#271319')
@@ -82,7 +111,7 @@ function binding(c:C,cam:Orbit,item:Visible,textures?:HTMLCanvasElement[]){
     polygon(c,[point(p),point(q),point(rear),point(top)],body,1.22*k,'#251218')
     return
   }
-  const index=v.index===center?16:v.skin
+  const index=jacket(v)
   if(k>.76||v.index===center){
     panel(c,textures[index],a,b,d,e)
   }else{

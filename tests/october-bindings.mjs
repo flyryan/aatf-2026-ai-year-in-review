@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,tab,response} from '../src/october/bindings.ts'
 import {origins,pace,answer,timeFor,pennant,center} from '../src/october/ribbons.ts'
+import {jacket} from '../src/october/cases.ts'
 import {margin} from '../src/october/margins.ts'
 import {ring} from '../src/october/resonance.ts'
 import {folioPose} from '../src/october/folio.ts'
@@ -81,6 +82,7 @@ test('reflected pages lift from their individual spines as the wave arrives',()=
 
 test('the returning wave strikes exactly fifty mapped silk roots before they unfurl',()=>{
   assert.equal(annotated.length,50)
+  assert.deepEqual(bindings.filter(v=>jacket(v)===jacket(annotated[center])),[annotated[center]])
   assert.ok(captions.bookmarks.detailAt>Math.max(...annotated.map(v=>timeFor(v.index)))+.3)
   for(const v of annotated){
     const {x,top,index}=v
