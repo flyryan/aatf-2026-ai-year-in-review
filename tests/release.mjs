@@ -38,6 +38,29 @@ test('Only immutable public film paths and supported types can be stored',()=>{
   assert.equal(asset('/film/test/index.html'),undefined)
 })
 
+test('The interview serves byte ranges for inline video seeks without changing the audio route',async()=>{
+  const path='/film/'+'1'.repeat(64)+'/october/numberphile.mp4'
+  assert.equal(asset(path).type,'video/mp4')
+  const bucket={
+    head:async key=>{
+      assert.equal(key,path.slice(1))
+      return {size:10000,httpEtag:'"clip"'}
+    },
+    get:async(key,{range})=>{
+      assert.equal(key,path.slice(1))
+      assert.deepEqual(range,{offset:321,length:4})
+      return {body:'film'}
+    }
+  }
+  const req=new Request('https://2026.aatf.ai'+path,{headers:{range:'bytes=321-324'}})
+  const res=await film.fetch(req,{RELEASES:bucket},{})
+  assert.equal(res.status,206)
+  assert.equal(res.headers.get('Content-Type'),'video/mp4')
+  assert.equal(res.headers.get('Content-Range'),'bytes 321-324/10000')
+  assert.equal(res.headers.get('Accept-Ranges'),'bytes')
+  assert.equal(await res.text(),'film')
+})
+
 test('An incomplete upload or an older run cannot replace a working film',async()=>{
   const base='/film/'+'1'.repeat(64)+'/'
   const release={entry:base+'index.html',cover:base+'cover.jpg',licenses:base+'licenses.txt',robots:base+'robots.txt'}
