@@ -1,9 +1,11 @@
-import {type C} from '../overture/paint.ts'
+import {type C,ease,mix,TAU} from '../overture/paint.ts'
 import {type Art,loadArt} from './art.ts'
-import {view,vignette} from './light.ts'
+import {view,vignette,dissolve,flash} from './light.ts'
 import {River} from './river.ts'
 import {Tavern} from './tavern.ts'
-import {observatory} from './observatory.ts'
+import {clock,dialCamera} from './ephemeris.ts'
+import {universe,sunburst,sparks} from './space.ts'
+import {observatory,focus} from './observatory.ts'
 import {letter} from './letter.ts'
 import {captions,stillTime} from './story.ts'
 
@@ -40,6 +42,25 @@ export class Riemann{
     }
     if(t>=29.6&&t<34.84)observatory(c,v,t,this.art)
     if(t>=18&&t<30.72)letter(c,v,t)
+    if(t>=34.05&&t<53.25){
+      c.save()
+      if(t<34.84){
+        const f=focus(v,t)
+        const r=f.r*ease(34.05,34.52,t)
+        c.beginPath();c.ellipse(f.x,f.y,r,r*.9696,0,0,TAU);c.clip()
+      }
+      const {x,y,k}=dialCamera(v,t)
+      universe(c,this.art,v,x,y,t,.27*ease(34,37.9,t)+.018*(t-37),.45*ease(34.2,37.24,t)+.022*(t-37))
+      clock(c,v,t,this.art)
+      sparks(c,x,y,405*k,t,.03*t,.23,ease(35,36.5,t))
+      vignette(c,v,.49)
+      flash(c,v,.54*(1-ease(34.46,35.37,t)),'#ffb746')
+      c.restore()
+    }
+    if(t>33.69&&t<36.64){
+      const f=focus(v,t),cam=dialCamera(v,t),u=ease(34,34.68,t)
+      sunburst(c,v,mix(f.x,cam.x,u),mix(f.y,cam.y,u),t-34)
+    }
     if(!poster)captions(c,v,t)
     c.restore()
   }

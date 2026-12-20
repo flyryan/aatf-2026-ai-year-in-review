@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {view} from '../src/riemann/light.ts'
 import {bound,lights,glass} from '../src/october/shutters.ts'
+import {years,days,dialCamera,illuminated} from '../src/riemann/ephemeris.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
 import {dolly} from '../src/riemann/river.ts'
 import {words,handle} from '../src/riemann/letter.ts'
@@ -52,5 +53,23 @@ test('the October limits close on the axis before the crossing',()=>{
     assert.ok(y-r>0&&r<v.w*.43)
     assert.ok(feet<v.h)
     assert.ok(y+r*1.32<feet-actor*v.h*.000364*477)
+  }
+})
+
+test('one lamp per year, then one lamp per day between the interview and announcement',()=>{
+  assert.equal(years,167)
+  assert.equal(days,36)
+  for(const [n,start,end] of [[years,35.95,40.08],[days,44,48.6]]){
+    const counts=new Set()
+    for(let t=start;t<end;t+=1/120)counts.add(illuminated(t,n))
+    assert.deepEqual([...counts],Array.from({length:n+1},(_,i)=>i))
+  }
+  for(const [w,h] of [[1920,1080],[844,390],[900,900],[430,932],[1080,1920]]){
+    const v=view(w,h)
+    for(let t=44.52;t<50.48;t+=1/60){
+      const {x,y,k}=dialCamera(v,t)
+      assert.ok(v.portrait ? y-361*k>v.h*.32 : x-299*k>v.w*.417)
+      assert.ok(y+300*k<v.h)
+    }
   }
 })

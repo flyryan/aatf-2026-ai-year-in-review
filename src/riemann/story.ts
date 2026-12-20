@@ -10,9 +10,11 @@ export const cues:[number,string][]=[
   [cuts.black,'The room goes dark.'],
   [cuts.post,'November 20, 2026. Scott Armstrong shares Levent Alpöge’s announcement on X. '+handle+' ftw ?'],
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
-  [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.']
+  [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
+  [cuts.years,'Bernhard Riemann made a prediction about prime numbers in 1859. The dial lights up once for every year until 2026, 167 years in all.'],
+  [cuts.numberphile,'Terence Tao wondered if humans and AI might make more progress in 2050. Just 36 days passed between his Numberphile interview airing on October 15 and the announcement.']
 ]
-const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72]]
+const stills=[[0,2.98],[5.1,6.61],[9.2,12.54],[16,17],[18,20.2],[21.6,25.12],[28,29.85],[30,31.52],[32.74,33.72],[34,35.42],[36,40.44],[43,48.81]]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
 function shadow(c:C,{w,h,portrait}:View,a:number){
@@ -23,13 +25,13 @@ function shadow(c:C,{w,h,portrait}:View,a:number){
     c.fillStyle=g;c.fillRect(0,0,w,h)
   })
 }
-type Layout={wide:string[],narrow:string[],by?:string,sign?:string}
+type Layout={wide:string[],narrow:string[],high?:boolean,by?:string,sign?:string,after?:{lines:string[],opacity:number}}
 function block(c:C,v:View,copy:Layout,at:number){
   const {w,h,portrait:p}=v,lines=p?copy.narrow:copy.wide
   const align=p?'center':'left'
   const x=w*(p?.5:.055),limit=w*(p?.923:.357)
-  let y=p?Math.min(.123*h,w*.197):h*.114
-  let size=Math.min(p?.062*w:.033*w,p?h*.048:h*.056)
+  let y=p?Math.min((copy.high?.087:.123)*h,w*.197):h*.114
+  let size=Math.min(p?.062*w:.033*w,p?h*(copy.high?.043:.048):h*.056)
   for(const line of lines){
     c.font=(line[0]==='*'?'900 ':'700 ')+size+'px Gotham'
     size*=Math.min(1,limit/c.measureText(line.replace(/^\*/,'')).width)
@@ -45,6 +47,13 @@ function block(c:C,v:View,copy:Layout,at:number){
       y+=size*1.142
     }
     if(copy.sign)text(c,copy.sign,x,y+size*.184,size*.6,'#ffdb92','600 Jet',align,limit)
+    if(copy.after)dissolve(c,copy.after.opacity,()=>{
+      y+=size*.45
+      for(const line of copy.after!.lines){
+        text(c,line,x,y,size*.748,'#fff8e8','700 Gotham',align,limit)
+        y+=size*.92
+      }
+    })
   })
 }
 export function captions(c:C,v:View,t:number){
@@ -61,5 +70,19 @@ export function captions(c:C,v:View,t:number){
       wide:['Jack Thorne’s','*guess'],narrow:['Jack Thorne’s guess'],
       sign:'University of Cambridge'
     },a)
+  }else if(t>=35.4&&t<51.7){
+    const a=windowed(t,35.5,36.29,50.62,51.69)
+    shadow(c,v,a*.921)
+    block(c,v,{
+      by:'1859',
+      wide:['Bernhard Riemann','made a prediction','about the pattern','*of prime numbers.'],
+      narrow:['Bernhard Riemann made','a prediction about the','*pattern of prime numbers.']
+    },windowed(t,35.97,36.69,42.04,42.56))
+    block(c,v,{
+      high:true,by:'Numberphile  ·  October 15',
+      wide:['Terence Tao wondered','if humans and AI','might make more','*progress in 2050.'],
+      narrow:['Terence Tao wondered if','humans and AI might make','*more progress in 2050.'],
+      after:{lines:v.portrait?['The announcement came 36 days later.']:['The announcement came','36 days later.'],opacity:ease(46.46,47.17,t)}
+    },windowed(t,43.19,43.89,50.63,51.16))
   }
 }
