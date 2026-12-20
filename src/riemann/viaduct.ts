@@ -2,7 +2,7 @@ import * as T from 'three'
 import {rand} from '../stage/math.ts'
 import {type Vec} from './origami.ts'
 import {TAU,mix,ease} from '../overture/paint.ts'
-import {type Place,road,avenues,branch,pitch,tiles,primelights,lightsAt} from './causeway.ts'
+import {type Place,type Avenue,turret,road,avenues,branch,pitch,tiles,primelights,lightsAt} from './causeway.ts'
 
 // The numbering here is shared by the fragment shader. A small set of
 // material types gives the whole bridge, districts and train of islands
@@ -53,7 +53,11 @@ export function energy(t:number){
   if(t<t1)return endRail+(t-t0)*(speed+acceleration*(t-t0))
   return point+(t-t1)*(sprint+32*(t-t1))
 }
-export const answer=(at:number,s:number)=>ignition(at)+s/48
+export const rate=(a:Avenue)=>a.touch/(a.arrival-ignition(a.at))
+export const answer=(a:Avenue,s:number)=>ignition(a.at)+s/rate(a)
+export const slide=(s:number,u:number)=>119.51+(s-248)*.003+.008*Math.abs(u)
+export const along=(s:number,t:number)=>(t-slide(s,0))/.008
+export const terraceEdge=225-18.9
 export const highCrossings=[248,355,447]
 export const overpass=(s:number):Place=>{
   const [x,y,z]=road(s)
@@ -209,16 +213,16 @@ function causeway(B:Batch){
   spans(B,road,960,1768,15,5.8,ignition)
   for(const a of avenues){
     const route=branch(a)
-    spans(B,route,6,a.len,Math.ceil(a.len/32),2.25,s=>answer(a.at,s))
+    spans(B,route,6,a.len,Math.ceil(a.len/22),2.25,s=>answer(a,s))
     const [x,y,z]=route(a.len)
-    observatory(B,x,z,y+13,11.75,answer(a.at,a.len))
+    observatory(B,x,z,y+13,turret,a.arrival)
   }
   for(const s of highCrossings){
     const crossing=overpass(s)
-    spans(B,crossing,-225,225,9,3.11,u=>119+Math.abs(u)*.009+Math.abs(s-306)*.005,false,true)
+    spans(B,crossing,-225,225,9,3.11,u=>slide(s,u),false,true)
     for(const sign of [-1,1]){
       const [x,y,z]=crossing(225*sign)
-      observatory(B,x,z,y+46,19.1,120.41+s*.003,false)
+      observatory(B,x,z,y+46,19.1,slide(s,terraceEdge),false)
     }
   }
   // Twenty brass plates. One atlas in the roadway itself, so the
@@ -242,10 +246,13 @@ function turning(B:Batch,x:number,z:number,profile:Course[],n:number,from=0,to=T
   const ring=(r:number,h:number,s:number):Vec=>[x+Math.sin(s)*r,h,z+Math.cos(s)*r]
   for(let i=1;i<profile.length;i++){
     const [r1,y1]=profile[i-1],[r2,y2,mat,col]=profile[i]
+    // One arched pane per recess. Keep the mullions between the columns
+    // on the 10, 16, 20 and 24-sided sections alike.
+    const nScale=mat===window||mat===glass?1:1/n
     for(let j=0;j<n;j++){
       const a=mix(from,to,j/n),b=mix(from,to,(j+1)/n)
       B.quad(ring(r1,y1,a),ring(r1,y1,b),ring(r2,y2,b),ring(r2,y2,a),
-        mat,col,j/n,0,(j+1)/n,1)
+        mat,col,j*nScale,0,(j+1)*nScale,1)
     }
   }
 }
@@ -291,7 +298,24 @@ export function silhouette(x:number,z:number,h:number,r:number,crowned=true){
   const tip=spire?head+.925*lift+.885*r*.748:head+r*.747*.885
   return {seed,high,scale,floor,top,head,lift,tip,spire}
 }
+// A pulse runs up from the floor where the spur enters. Stamp every
+// vertex with its own arrival, including the mirrored view and gardens.
+export const climb=.898
+export function lanternDelay(y:number,floor:number,top:number){
+  return y>=floor ? climb*(y-floor)/(top-floor) : .32*(floor-y)/floor
+}
 function observatory(B:Batch,x:number,z:number,h:number,r:number,at:number,crowned=true){
+  const first=B.p.length/3
+  buildTower(B,x,z,h,r,at,crowned)
+  const {tip}=silhouette(x,z,h,r,crowned)
+  const sill=Math.max(1,h-(crowned?13:46))
+  for(let i=first;i<B.p.length/3;i++){
+    const y=B.p[i*3+1]
+    const when=at+lanternDelay(y,sill,tip)
+    B.paint[i*5+4]=when
+  }
+}
+function buildTower(B:Batch,x:number,z:number,h:number,r:number,at:number,crowned=true){
   B.when=at
   const {seed,high,scale,floor,top,head,lift,spire}=silhouette(x,z,h,r,crowned)
   const plinth=Math.min(r*.812,high*.44)
@@ -434,8 +458,8 @@ function districts(B:Batch){
     }
   }
   for(const [x,z,h,r,t] of [
-    [-81,-49,27,11,114.18],[89,-204,18,12,116.47],
-    [-89,-304,22,14,117.81],[67,-318,42,16,118.32],
+    [-81,-49,27,11,114.18],[125,-224,18,12,118.827],
+    [-89,-304,22,14,117.81],[112,-327,42,16,119.77],
     [-84,-400,27,9,118.43],[129,-399,47,22,118.92],
     [98,-526,29,12,120.4],[-81,-494,43,19,121.24],[70,-617,49,16,122.1],[-88,-722,31,18,123.11],
     [-272,-674,54,25,122.89],[275,-818,37,21,123.44],

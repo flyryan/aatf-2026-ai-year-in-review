@@ -27,26 +27,54 @@ export function travel(t:number){
     [130.27,326,42],[132.93,455,53],[135.63,588,42],[139.85,726,24],[144,806,16],[145,822,16]])
 }
 // A branching viaduct curls off the spine toward each sleeping district.
-export type Avenue={at:number,side:number,len:number,bend:number,tier:number}
-export const avenues:Avenue[]=[
-  {at:91,side:-1,len:195,bend:56,tier:-7},
-  {at:109,side:1,len:176,bend:30,tier:-11},
-  {at:130,side:-1,len:139,bend:20,tier:10},
-  {at:147,side:1,len:220,bend:138,tier:-5},
-  {at:165,side:-1,len:240,bend:156,tier:1},
-  {at:208,side:1,len:175,bend:60,tier:-9}
-]
-export function branch(a:Avenue):Place{
-  const {at,side,len,tier,bend:arc}=a
-  function point(s:number):Vec{
-    const f=s/len
-    const x=side*s*f*(1.76-.89*f)
-    const h=level(at)+tier*ease(0,.84,f)
-    const l=at+s*(1-f)**2+arc*f*f*(2-f)
-    return [bend(at)+x,h,-l]
+// Lay out the districts in pairs on the way north. Each approach curves
+// away from the main road and enters its tower on the radius. Measure
+// distance along the curve so light crosses every span at constant speed.
+export const turret=11.75
+function district(at:number,x:number,north:number,tier:number,arrival:number){
+  const side=Math.sign(x)
+  const [start,height]=road(at)
+  const D=Math.hypot(x-start,north-at)
+  const dx=(bend(at+.5)-bend(at-.5))*D*.33
+  const approach=at+D*.33
+  function path(f:number):Vec{
+    const u=1-f
+    return [
+      start*u**3+3*u*f*(u*(start+dx)+f*(x-side*.28*D))+x*f**3,
+      height+tier*ease(.067,.78,f),
+      -at*u**3-3*u**2*f*approach-north*f*f*(3-2*f)
+    ]
   }
+  const n=96
+  const length=[0]
+  for(let i=1;i<=n;i++)length.push(length[i-1]+Math.hypot(...delta(path(i/n),path((i-1)/n))))
+  const len=length[n]
+  function point(s:number){
+    let a=0,b=n
+    while(b-a>1){
+      const mid=(a+b)>>1
+      if(length[mid]>s)b=mid
+      else a=mid
+    }
+    return path((a+(s-length[a])/(length[b]-length[a]))/n)
+  }
+  // At the road level the face of the lantern room meets the beam.
+  const touch=len-turret*.997
+  return {at,side,len,touch,arrival,point}
+}
+export type Avenue=ReturnType<typeof district>
+export const avenues=[
+  district(91,-47,120,-9,115.061),
+  district(109,35,138,-5,115.91),
+  district(130,-43,182,2,116.758),
+  district(147,69,182,-1,117.606),
+  district(165,-82,213,0,118.454),
+  district(208,41,223,3,119.303)
+]
+export function branch({point}:Avenue):Place{
   return (s,u=0,h=0)=>{
     const p=point(s)
+    if(!u)return [p[0],p[1]+h,p[2]]
     const [x,,z]=delta(point(s+.1),point(s-.1))
     const length=Math.hypot(x,z)
     return [p[0]-u*z/length,p[1]+h,p[2]+u*x/length]
@@ -90,7 +118,11 @@ export function flyby(t:number,v:View){
   const x=w*(.5+(p?0:.154)*ease(104.88,106,t)*(1-freedom)+(p?.061:.153)*salute)
   const y=h*(.5+(p?.126:.046)*ease(104.88,106,t)*(1-freedom)+(p?-.061:.004)*salute)
   const lens=track(t,[[104,1.13],[106.32,.998],[111,.991],[118,.874],[122,.96],[128,.745],[132,.754],[136,.886],[144,1.052,.013]])
-  const f=lens*(p?Math.min(w*1.12,h*.996):Math.min(w*.827,h))
+  // Widen through the six landings so the outer two are still in shot
+  // on a phone. Keep the prime plates and the later flight at full scale.
+  const spread=ease(111.46,115.14,t)*(1-ease(122.45,126.74,t))
+  const padding=p?.214:.074+.112*(1-ease(1.16,1.61,w/h))
+  const f=lens*(p?Math.min(w*1.12,h*.996):Math.min(w*.827,h))*(1-padding*spread)
   const world=(point:Vec)=>{
     const offset=delta(point,camera)
     const z=dot(offset,dir)

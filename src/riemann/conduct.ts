@@ -2,7 +2,7 @@ import {type C,type Point,TAU,ease,mix,windowed,pulse} from '../overture/paint.t
 import {rand,sat} from '../stage/math.ts'
 import {type Vec} from './origami.ts'
 import {type Flight,type Place,pitch,lightsAt,primelights,road,avenues,branch} from './causeway.ts'
-import {silhouette,answer,ignition,energy,highCrossings,overpass} from './viaduct.ts'
+import {silhouette,rate,slide,along,terraceEdge,climb,ignition,energy,highCrossings,overpass} from './viaduct.ts'
 import {type View,dissolve,sparkle,halo,line} from './light.ts'
 
 // The gold and vermilion lights follow two engraved grooves, leaving
@@ -154,13 +154,13 @@ function run(c:C,g:Flight,P:Place,from:number,to:number,s:number,tail:number,spa
   c.restore()
 }
 function column(c:C,g:Flight,p:Vec,t:number,seed:number,big=false){
-  if(t<-.16||t>2.938)return
+  if(t<0||t>4.35)return
   const height=tip(p,big)[1]
   const base=g.world([p[0],p[1]+2,p[2]])
   const position=(s:number,angle:number,r:number)=>g.world([p[0]+Math.sin(angle)*r,p[1]+(height-p[1])*s,p[2]+Math.cos(angle)*r])
   const z=base.z
   if(z<.01)return
-  const pulseIn=windowed(t,-.126,.062,.31,1.79)
+  const pulseIn=windowed(t,0,.082,.31,1.79)
   const k=g.f/z
   dissolve(c,pulseIn,()=>{
     halo(c,base.x,base.y,k*27,k*27)
@@ -169,7 +169,7 @@ function column(c:C,g:Flight,p:Vec,t:number,seed:number,big=false){
   for(let j=0;j<3;j++){
     let last:Point|undefined
     for(let i=0;i<37;i++){
-      const d=t*1.113-i*.0121
+      const d=t/climb-i*.0121
       if(d>1||d<0)continue
       const a=d*7.68+j*TAU/3+seed*.241
       const r=(big?22.6:14.9)*(1-d**3)
@@ -182,7 +182,7 @@ function column(c:C,g:Flight,p:Vec,t:number,seed:number,big=false){
     }
   }
   const crest=position(1,0,0)
-  const cut=windowed(t,.416,.917,1,2.91)
+  const cut=windowed(t,climb-.197,climb,1,3.86)
   dissolve(c,cut,()=>{
     halo(c,crest.x,crest.y,k*22,k*23)
     halo(c,crest.x,crest.y,k*54,k*2.27,'white')
@@ -201,17 +201,34 @@ function column(c:C,g:Flight,p:Vec,t:number,seed:number,big=false){
 function chorus(c:C,g:Flight,t:number){
   if(t<110.97||t>126.14)return
   const s=energy(t)
-  run(c,g,road,80.4,218,s,18,1.609,'gold',ease(111.093,111.393,t))
+  run(c,g,road,80.4,447,s,24,1.609,'gold',ease(111.093,111.393,t)*(1-ease(117.64,118.95,t)*.52))
   for(const {a,path} of splits){
-    const s=(t-ignition(a.at))*48
-    run(c,g,path,1,a.len-10.92,s,31,2.42,a.side===1?'rose':'gold',1)
-    column(c,g,path(a.len),t-answer(a.at,a.len)+.216,a.at)
+    const s=(t-ignition(a.at))*rate(a)
+    run(c,g,path,1,a.touch,s,Math.min(a.touch*.51,29),2.42,a.side===1?'rose':'gold',1)
+    column(c,g,path(a.len),t-a.arrival,a.at)
   }
   for(const {s,path} of courses){
-    const p=(t-119-Math.abs(s-306)*.005)/.009
+    // The through-line stops under each arch. A point of light rises to
+    // the upper deck, then divides to meet the two towers on that level.
+    const p=along(s,t),rise=t-slide(s,0)
+    if(rise>-.729&&rise<.365){
+      const [x,y,z]=road(s)
+      const h=ease(-.729,0,rise)
+      const pos=g.world([x,y+24*h,z])
+      const k=g.f/pos.z
+      const intensity=windowed(rise,-.729,-.574,.041,.365)
+      dissolve(c,intensity,()=>{
+        for(let i=1;i<=16;i++){
+          const q=g.world([x,y+24*ease(-.729,0,rise-i*.0127),z])
+          dissolve(c,(1-i/16)*.41,()=>halo(c,q.x,q.y,k*1.22,k*1.87))
+        }
+        halo(c,pos.x,pos.y,k*6.71,k*6.95)
+        sparkle(c,pos.x,pos.y,k*1.941,t*.3)
+      })
+    }
     for(const side of [-1,1]){
-      run(c,g,path,0,211,p,53,3.92,'gold',.78,side)
-      column(c,g,path(225*side),t-120.41-s*.003,s*side,true)
+      run(c,g,path,0,terraceEdge,p,53,3.92,'gold',.78,side)
+      column(c,g,path(225*side),t-slide(s,terraceEdge),s*side,true)
     }
   }
   dissolve(c,windowed(t,122.87,123.49,123.67,124.31),()=>{
@@ -240,21 +257,25 @@ export function tip(p:Vec,big:boolean):Vec{
   const h=silhouette(p[0],p[2],p[1]+(big?46:13),big?19.1:11.75,!big)
   return [p[0],h.tip,p[2]]
 }
-const responders=[
-  ...splits.map(({a,path})=>tip(path(a.len),false)),
-  ...courses.flatMap(({path})=>[-1,1].map(s=>tip(path(225*s),true)))
-]
+export const responders=[
+  ...splits.map(({a,path})=>({point:tip(path(a.len),false),lit:a.arrival+climb})),
+  ...courses.flatMap(({path,s})=>[-1,1].map(side=>({
+    point:tip(path(225*side),true),lit:slide(s,terraceEdge)+climb
+  })))
+].map(({point,lit},j)=>{
+  const start=j<6 ? 119.94+j*.278 : lit+.082+.086*(j%2)
+  return {point,lit,start}
+})
 function gather(c:C,g:Flight,t:number){
   if(t<118||t>=126)return
   const focus=g.world(source)
   const glow=windowed(t,121.87,123.67,123.78,124.95)
   for(let j=0;j<responders.length;j++){
-    const p=responders[j],v=g.world(p)
-    if(v.z<2)continue
-    const speed=j<6?2.91+rand(13*j)*1.38:1.28+rand(j*24)*.616
-    const start=impact-speed
+    const {point:p,lit,start}=responders[j],v=g.world(p)
+    if(v.z<2||t<lit)continue
+    const speed=impact-start
     const a=(t-start)/speed
-    const light=windowed(t,start-.36,start+.19,impact-.13,impact+.497)
+    const light=windowed(t,Math.max(lit,start-.36),start+.19,impact-.13,impact+.497)
     const rise=15+rand(j*6)*34
     const longitude=p[0]<0?-1:1
     const sample=(u:number,h=0)=>{

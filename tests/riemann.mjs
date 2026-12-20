@@ -176,7 +176,7 @@ test('every light gets its own place in the verdict and the lettering stays in f
 import {PerspectiveCamera,Vector3} from 'three'
 import {align} from '../src/riemann/city.ts'
 import {avenues,branch,flyby,road,lightsAt,pitch,tiles,primelights,travel} from '../src/riemann/causeway.ts'
-import {ignition,answer,bridgeGeometry,overpass,highCrossings} from '../src/riemann/viaduct.ts'
+import {ignition,answer,bridgeGeometry,overpass,highCrossings,rate,slide,along,terraceEdge,climb,lanternDelay} from '../src/riemann/viaduct.ts'
 
 test('every prime in the pass has a plate, the beam strikes each on time and reaches all six districts',()=>{
   assert.equal(tiles,20)
@@ -188,8 +188,9 @@ test('every prime in the pass has a plate, the beam strikes each on time and rea
   for(const a of avenues){
     const p=branch(a)
     assert.deepEqual(p(0),road(a.at))
-    assert.equal(answer(a.at,0),ignition(a.at))
-    assert.ok(answer(a.at,a.len)<cuts.dawn)
+    assert.equal(answer(a,0),ignition(a.at))
+    assert.equal(answer(a,a.touch),a.arrival)
+    assert.ok(answer(a,a.len)<cuts.dawn)
   }
   const b=bridgeGeometry()
   const pos=b.getAttribute('position')
@@ -203,6 +204,45 @@ test('every prime in the pass has a plate, the beam strikes each on time and rea
   assert.deepEqual(on,primelights.map(n=>+lightsAt(n).toFixed(3)))
   b.dispose()
 })
+test('each travelling light meets a tower face in frame before the windows and spire reply',()=>{
+  assert.equal(avenues.length,6)
+  assert.equal(responders.length,12)
+  const sizes=[[1920,1080],[1080,1920],[390,844],[960,960],[844,390],[740,622],[1280,960]]
+  for(const [j,a] of avenues.entries()){
+    const path=branch(a)
+    const face=path(a.touch),heart=path(a.len)
+    const radius=Math.hypot(...delta(face,heart))
+    assert.ok(radius>11.4&&radius<11.75)
+    const {lit,point}=responders[j]
+    assert.equal(point[0],heart[0])
+    assert.equal(point[2],heart[2])
+    assert.equal(lanternDelay(face[1],face[1],point[1]),0)
+    assert.equal(lit,a.arrival+lanternDelay(point[1],face[1],point[1]))
+    assert.equal(lit,a.arrival+climb)
+    for(let n=1;n<50;n++){
+      const s=a.touch*n/50
+      const ds=Math.hypot(...delta(path(s),path(s-a.touch/50)))
+      const dt=answer(a,s)-answer(a,s-a.touch/50)
+      assert.ok(Math.abs(ds/dt/rate(a)-1)<.005)
+    }
+    for(const [w,h] of sizes){
+      const v=view(w,h)
+      for(const [t,p] of [[a.arrival,face],[lit,point]]){
+        const {x,y,z}=flyby(t,v).world(p)
+        assert.ok(z>0&&x>v.w*.07&&x<v.w*.94)
+        assert.ok(y>v.h*(v.portrait?.38:.25)&&y<v.h*.74)
+        if(!v.portrait&&y<v.h*.33)assert.ok(x>v.w*.365)
+      }
+    }
+  }
+  for(const [j,s] of highCrossings.entries()){
+    const both=responders.slice(6+j*2,8+j*2)
+    assert.ok(Math.abs(along(s,slide(s,terraceEdge))-terraceEdge)<1e-6)
+    for(const reply of both)assert.equal(reply.lit,slide(s,terraceEdge)+climb)
+  }
+  for(const r of responders)assert.ok(r.start>r.lit&&r.start<impact)
+})
+
 test('the flight preserves its heading, crosses each opening once and clears the deck',()=>{
   const v=view(1920,1080),transit=[]
   let last=flyby(104,v)
@@ -246,7 +286,7 @@ test('renderer and projection of lights stay aligned through the bank on phone a
 
 import {skimming,posture} from '../src/riemann/flight.ts'
 import {energy} from '../src/riemann/viaduct.ts'
-import {channel,impact,source} from '../src/riemann/conduct.ts'
+import {channel,impact,source,responders} from '../src/riemann/conduct.ts'
 
 test('the traveling ray follows the engraved plates and stays continuous as it branches',()=>{
   for(let s=-20;s<1720;s+=.239)assert.ok(Math.abs(energy(ignition(s))-s)<.00001)

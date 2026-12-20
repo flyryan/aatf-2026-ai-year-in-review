@@ -1,3 +1,5 @@
+import {avenues} from './causeway.ts'
+
 // Fixed morning sun. A single depth pass gives the road, masonry and
 // river the same pattern of shade. No per-frame scene traversal here.
 const sunspace=`
@@ -78,6 +80,12 @@ export const heavensVertex=`
 varying vec2 pixel;
 void main(){pixel=uv;gl_Position=vec4(position.xy,1.,1.);}
 `
+// A ring of reflected light spreads from each waterline, keyed to the
+// actual bridge contact and its position in the horizontal plane.
+const ripples=avenues.map(a=>{
+  const [x,,z]=a.point(a.len)
+  return '  response+=ripple(p,vec2('+x.toFixed(4)+','+z.toFixed(4)+'),t-'+a.arrival.toFixed(4)+',h);'
+}).join('\n')
 export const heavens=air+`
 uniform sampler2D sky;
 uniform sampler2D night;
@@ -85,6 +93,15 @@ uniform sampler2D reflection;
 uniform mat4 unproject;
 uniform mat4 toWorld;
 varying vec2 pixel;
+float ripple(vec2 p,vec2 centre,float lag,float h){
+  float age=lag-.22;
+  if(age<0.||age>2.51)return 0.;
+  float r=length(p-centre);
+  float phase=r-16.-age*(31.9-4.*age)+2.*(h-.5);
+  float front=exp(-.89*abs(phase))+.26*exp(-1.37*abs(phase+3.4));
+  float alive=smoothstep(0.,.158,age)*(1.-smoothstep(.42,2.51,age));
+  return alive*(front+.296*exp(-abs(phase)*.154));
+}
 vec3 clouds(vec3 ray){
   float sun=clamp(dot(ray,solar),0.,1.);
   float dusk=day();
@@ -134,12 +151,21 @@ void main(){
   vec3 surface=mix(vec3(.03,.134,.262),vec3(.065,.436,.589),day());
   surface+=vec3(.05,.143,.13)*(sand-.48);
   vec3 ink=mix(surface,image,.617-.268*s);
+  // Preserve lit windows in the rippled reflection after the sun has
+  // fallen behind the roofs.
+  float lamps=smoothstep(.48,.977,image.r)*smoothstep(.11,.37,image.r-image.b);
+  ink+=image*lamps*(.34+.22*h)*(1.-day());
   ink*=1.-vec3(.46,.33,.234)*under*(.47+.53*day());
   ink+=vec3(.21,.26,.29)*(.21+day()*.41)*(h-.54)*wavelength;
   ink+=vec3(.59,.41,.133)*shine*(.59-s*.498);
   float ridge=smoothstep(.698,.87,h);
   ink+=vec3(.91,.917,.77)*ridge*(.16+.27*day()+shine*1.74)*wavelength;
   ink+=vec3(1.,.736,.306)*strike(world)*(.516+ridge*.974);
+  if(t>115.20 && t<122.14){
+    float response=0.;
+${ripples}
+    ink+=vec3(.881,.532,.117)*response*(.19+.22*h+.84*ridge);
+  }
   float haze=smoothstep(1000.,3200.,far);
   gl_FragColor=vec4(mix(ink,east(),haze),1.);
 }
@@ -189,6 +215,7 @@ void main(){
   vec3 am=mix(vec3(.445,.552,.73),vec3(.431,.472,.578),dayBreak);
   vec3 grade=mix(dawn*am,dawn*vec3(1.33,1.254,1.046),light);
   vec3 paint=rgb*grade;
+  vec3 emission=vec3(0.);
   float k=stamp.x;
   float lag=t-stamp.y;
   float on=smoothstep(-.13,.19,lag);
@@ -222,25 +249,39 @@ void main(){
     paint+=on*vec3(.095,.116,.098)+passing*vec3(1.);
     if(N.y>.7)paint+=sun*on*.41;
   }else if(k<4.5){
-    vec2 cell=art*vec2(24.,1.);
-    vec2 q=fract(cell);
-    vec2 dist=abs(q-vec2(.5,.75))*vec2(2.26,4.73);
-    float arch=1.-smoothstep(.91,1.,length(vec2(dist.x,max(0.,q.y-.73)*4.27)));
-    float sill=smoothstep(.033,.076,q.y)*(1.-smoothstep(.91,.95,q.y));
-    float inset=1.-smoothstep(.211,.237,abs(abs(q.x-.5)-.24));
-    float mullion=k<3.5?1.:sill*arch*(.517+.483*inset);
-    float line=1.-smoothstep(.004,.011,abs(fract(q.y*4.)-.5));
-    mullion*=1.-.412*line;
-    float pane=smoothstep(.097,.9,q.y)*.272+.512;
-    float pattern=noise2(floor(cell)+vec2(37.22,7.15));
-    paint=mix(vec3(.048,.124,.217),rgb*.736,dayBreak)*(.223+mullion*pane)*(.47+.68*facing);
-    float echo=.5+.5*sin(art.x*62.8318+.5);
-    paint+=vec3(.027,.076,.12)*echo;
+    // The warm light lives behind the metalwork. UVs measure individual
+    // bays rather than a fixed count around the full circumference.
+    vec2 q=fract(art);
+    float bay=floor(art.x);
+    float variant=noise2(vec2(12.81*bay,1.34));
+    float mx=abs(2.*q.x-1.);
+    float slope=max(0.,q.y-.667);
+    float edge=length(vec2(mx,3.24*slope));
+    float arch=1.-smoothstep(.79,.95,edge);
+    float sill=smoothstep(.043,.09,q.y)*(1.-smoothstep(.922,.965,q.y));
+    float centre=smoothstep(.013,.092,mx);
+    float bars=smoothstep(.013,.052,abs(fract(q.y*3.)-.013));
+    float window=arch*sill*(.46+.54*centre)*(.48+.52*bars);
+    float strength=smoothstep(.085,.58,q.y)*.2+.74;
+    float flood=smoothstep(-.038,.128,lag-.082*variant);
+    float wall=mix(.66,1.,facing);
+    float gloss=.5+.5*sin((bay+q.x)*1.561+.5);
+    float light=smoothstep(.04,.24,lag)*(1.-smoothstep(123.72,129.5,t)*.923);
+    vec3 body=mix(vec3(.032,.095,.184),rgb*vec3(.636,.746,.74),dayBreak);
     if(k>3.5){
-      float sign=smoothstep(.06,.95,pattern);
-      float time=smoothstep(-.13,.13,lag-.32*art.y-.27*pattern);
-      paint=mix(paint,sun,mullion*time*(.38+.62*sign)*(1.-dayBreak*.92));
-      paint+=time*mullion*(.15+sign*.38)*vec3(.978,.655,.275)*(1.-.855*dayBreak);
+      paint=body*(.172+.604*window*strength)*wall+.073*shine;
+      float stud=smoothstep(.95,.991,edge)+1.-sill;
+      paint+=vec3(.176,.111,.034)*stud*(.44+dayBreak);
+      vec3 warm=mix(vec3(1.,.55,.174),vec3(1.,.926,.606),q.y*.78+variant*.2);
+      float throwing=flood*(1.-smoothstep(123.9,129.5,t)*.861);
+      emission=warm*throwing*(.136+window*(.83+.51*variant+.55*passing));
+      emission+=vec3(.077,.128,.117)*window*dayBreak;
+    }else{
+      // Curved translucent dome with a reflection of the early sun.
+      paint=body*(.763+.257*gloss)*wall+vec3(.096,.137,.143)*gloss;
+      paint+=vec3(.439,.256,.159)*shine*dayBreak;
+      emission=light*vec3(.04,.284,.231)*(.68+.32*gloss);
+      emission+=passing*vec3(.694,.54,.318)*smoothstep(.07,.2,q.x)*smoothstep(.07,.2,1.-q.x);
     }
   }else if(k<5.5){
     // The plate is struck only at a prime. Keep the engraving dark
@@ -280,6 +321,7 @@ void main(){
     paint*=1.-vec3(.581,.429,.229)*below*(.183+dayBreak*.817);
     paint+=vec3(.009,.019,.039)*below;
   }
+  paint+=emission;
   vec3 haze=east();
   float distanceFog=1.-exp(-distanceToEye*(.00076-.00032*dayBreak));
   paint=mix(paint,haze,distanceFog*(k>5.5&&k<7.5?.66:.81));

@@ -3,7 +3,7 @@ import {type View,line,pen,dissolve} from './light.ts'
 import {type Vec} from './origami.ts'
 import {type Art} from './art.ts'
 import {type Flight,type Place,road,branch,avenues,tiles,pitch,lightsAt,primelights} from './causeway.ts'
-import {islands,shore,highCrossings,overpass,rings,orbitPoint,answer,ignition,silhouette} from './viaduct.ts'
+import {islands,shore,highCrossings,overpass,rings,orbitPoint,answer,ignition,silhouette,slide,terraceEdge,lanternDelay} from './viaduct.ts'
 
 // Canvas fallback for WebViews without WebGL2 and for a lost context.
 // Same flight, geography, lighting cues and numbered plates. The scene
@@ -109,14 +109,14 @@ export function paperCity(c:C,v:View,t:number,g:Flight,art:Art,im:HTMLCanvasElem
   }
   const beacon=([x,y,z]:Vec,r:number,when:number)=>{
     const top=silhouette(x,z,y+(r>12?46:13),r,r<12).tip
-    const col=t>when?'#ffce6b':dual
+    const lightAt=(r:number)=>when+lanternDelay(top*r,y,top)
     queue([x,top/2,z],top,()=>{
       const root=g.world([x,0,z])
       if(root.z>1){
         const radius=r*g.f/root.z,beam=top*g.f/root.z
         c.save();c.translate(root.x,root.y)
         c.rotate(g.bank)
-        c.fillStyle=tint(c,0,0,0,beam*.86,'#1b264455','#1d474800')
+        c.fillStyle=tint(c,0,0,0,beam*.86,t>lightAt(.18)?'#fff0a85a':'#1b264455',t>lightAt(.51)?'#f791303e':'#13293a1a','#1d474800')
         c.beginPath()
         c.moveTo(-radius,0);c.lineTo(radius,0);c.lineTo(0,beam)
         c.fill();c.restore()
@@ -125,9 +125,13 @@ export function paperCity(c:C,v:View,t:number,g:Flight,art:Art,im:HTMLCanvasElem
         const at=(j:number,u:number,h:number):Vec=>[x+u*r*Math.cos(j*TAU/12),h,z+u*r*Math.sin(j*TAU/12)]
         if((x-g.camera[0])*Math.cos((i+.5)*TAU/12)+(z-g.camera[2])*Math.sin((i+.5)*TAU/12)>0)continue
         shape([at(i,1,0),at(i+1,1,0),at(i+1,.729,top*.67),at(i,.729,top*.67)],stone,1.2,shadow)
-        shape([at(i,.938,top*.152),at(i+.65,.938,top*.152),at(i+.65,.752,top*.58),at(i,.752,top*.58)],'#3e5662',.93,brass)
-        shape([at(i,.729,top*.67),at(i+1,.729,top*.67),at(i,0,top)],'#386072',1,brass)
-        for(const u of [.23,.45,.66])shape([at(i,1-u*.4,top*u),at(i+1,1-u*.4,top*u),at(i+1,.99-u*.4,top*(u-.046)),at(i,.99-u*.4,top*(u-.046))],col)
+        for(const u of [.13,.3,.47]){
+          const m=1-u*.403,shade=t>lightAt(u+.054)?'#fff1af':'#203354'
+          shape([at(i+.08,m,top*u),at(i+.92,m,top*u),at(i+.92,m-.04,top*(u+.12)),
+            at(i+.5,m-.059,top*(u+.15)),at(i+.08,m-.04,top*(u+.12))],shade,.932,brass)
+        }
+        shape([at(i,.729,top*.67),at(i+1,.729,top*.67),at(i,0,top)],t>lightAt(.78)?'#28868b':'#28405c',1,brass)
+        for(const u of [.298,.47,.66])shape([at(i,1-u*.4,top*u),at(i+1,1-u*.4,top*u),at(i+1,.99-u*.4,top*(u-.032)),at(i,.99-u*.4,top*(u-.032))],t>lightAt(u)?'#ffce6b':dual)
       }
     })
   }
@@ -207,12 +211,12 @@ export function paperCity(c:C,v:View,t:number,g:Flight,art:Art,im:HTMLCanvasElem
     }
   }
   for(const {a,P} of routes){
-    arcade(P,6,a.len,Math.ceil(a.len/32),2.25,s=>answer(a.at,s))
-    beacon(P(a.len),11.75,answer(a.at,a.len))
+    arcade(P,6,a.len,Math.ceil(a.len/22),2.25,s=>answer(a,s))
+    beacon(P(a.len),11.75,a.arrival)
   }
   for(const {P,at} of crossings){
-    arcade(P,-225,225,9,3.11,u=>119+Math.abs(u)*.009+Math.abs(at-306)*.005)
-    for(const sign of [-1,1])beacon(P(225*sign),19.1,120.41+at*.003)
+    arcade(P,-225,225,9,3.11,u=>slide(at,u))
+    for(const sign of [-1,1])beacon(P(225*sign),19.1,slide(at,terraceEdge))
   }
   arcade(road,-70,960,32,4.4,ignition,true)
   arcade(road,960,1740,15,5.8,ignition)
