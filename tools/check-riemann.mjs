@@ -130,6 +130,7 @@ try{
         [switchOff-.08,/Terence Tao.*Numberphile.*Who knows/],
         [cuts.black+.25,/^$/],
         [cuts.later+.8,/^36 days later…$/],
+        [cuts.post-1/60,/^36 days later…$/],
         [cuts.post+.55,/36 days later….*Scott Armstrong/],
         [cuts.ideas+1,/Alpöge paired two ideas/],
         [cuts.join-1,/Claude raced ahead/],
@@ -307,7 +308,7 @@ async function contrast([width,height]){
     boxes.push([word,Math.floor(left),Math.ceil(left+span),Math.floor((y-a.actualBoundingBoxAscent)*m.d+m.f),Math.ceil((y+a.actualBoundingBoxDescent)*m.d+m.f)])
   }
   try{
-    for(const at of [1.74,4.7,7,11,13.54,17,20,22,25,27.84,31.7,32.9,57,61.5,64.7,66.64,68.4,73.2,75.2,76,79,82,86.7,87.8,92,99,102,104.72,106,108.72,111,113.5,115.4,129,138,143]){
+    for(const at of [1.74,4.7,7,11,13.54,17,20,22,25,27.84,31.7,33.9,34.9,59,63.5,66.7,68.64,70.4,75.2,77.2,78,81,84,88.7,89.8,94,101,104,106.72,108,110.72,113,115.5,117.4,131,140,145]){
       boxes.length=0
       ink.resetTransform()
       ink.clearRect(0,0,width,height)

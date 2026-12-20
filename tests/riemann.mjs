@@ -60,9 +60,9 @@ test('three glasses stay in the frame for two seconds before the move onto the c
     }
   }
 })
-test('the switch leaves two seconds of black, a silent heading, then the chirp and the post',()=>{
+test('the switch leaves two seconds of black, three seconds of the heading alone, then the chirp and the post',()=>{
   assert.equal(cuts.later-cuts.black,2)
-  assert.equal(cuts.post-cuts.later,1)
+  assert.equal(cuts.post-cuts.later,3)
   for(const [w,h] of [[1600,900],[1200,1080],[980,980],[1024,1366],[393,852]]){
     const v=view(w,h),{start,ratio,when}=announcement(v)
     const top=v.h*.544-start*(ratio/2+159/650)
@@ -74,7 +74,9 @@ test('the switch leaves two seconds of black, a silent heading, then the chirp a
   assert.ok(cues.some(([t,line])=>t===cuts.post&&line.startsWith('November 20, 2026')&&line.includes('Scott Armstrong')&&line.includes('ftw ?')))
   assert.ok(cues.some(([t,line])=>t===cuts.letter&&line.includes('Levent Alpöge')&&line.includes(words)))
   assert.ok(cuts.spark-cuts.letter>=6)
-  for(let t=cuts.black;t<cuts.post;t+=.017)assert.ok(stillTime(t)>=cuts.black&&stillTime(t)<cuts.post)
+  for(let t=cuts.black;t<cuts.later;t+=.017)assert.ok(stillTime(t)>=cuts.black&&stillTime(t)<cuts.later)
+  for(let t=cuts.later;t<cuts.post;t+=.017)assert.ok(stillTime(t)>=cuts.later&&stillTime(t)<cuts.post)
+  assert.ok(stillTime(cuts.post)>cuts.post+.35&&stillTime(cuts.post)<edit.hold.at-3.5)
   const html=readFileSync('riemann.html','utf8')
   assert.ok(html.includes('max="'+length+'"'))
   assert.ok(html.includes('https://x.com/scottnarmstrong/status/2123773647919661288'))
@@ -823,7 +825,11 @@ test('each headline has identical words on a phone and leaves a beat before the 
 test('reduced motion keeps Skunky in frame for the catch and waits for each second line',()=>{
   assert.ok(stageTime(stillTime(cuts.crossing-1.4))>32.4&&stageTime(stillTime(cuts.crossing-1.4))<33.49)
   assert.ok(stageTime(stillTime(cuts.years+1))<readEnd&&stageTime(stillTime(cuts.years+4))>readEnd)
-  for(const [before,after,copy] of [[26.5,27.8,'Who knows?'],[65.4,66.3,'raced ahead'],[97,100,'175,187'],[127,129,'margin of error'],[135,138,'that assumption']]){
+  for(const [before,after,copy] of [
+    [26.5,27.8,'Who knows?'],[cuts.ideas+1.65,cuts.ideas+2.55,'raced ahead'],
+    [cuts.loom+2,cuts.loom+5,'175,187'],[cuts.primes+2,cuts.primes+4,'margin of error'],
+    [cuts.corollaries+2,cuts.corollaries+5,'that assumption']
+  ]){
     for(const [w,h] of [[1920,1080],[390,844]]){
       assert.ok(!copyAt(stillTime(before),w,h).words.includes(copy),copy)
       assert.ok(copyAt(stillTime(after),w,h).words.includes(copy),copy)

@@ -1,6 +1,6 @@
 # Riemann · November 19–21
 
-A standalone 2:44 scene for the November chapter. All times here start at
+A standalone 2:46 scene for the November chapter. All times here start at
 the first frame on the river. The [edit](edit.json) gives the timing in
 seconds. The [source list](../../riemann.html#notes) travels with the
 viewer. Keep it and the [music credit](credit.txt) in the full cut.
@@ -9,22 +9,23 @@ viewer. Keep it and the [music credit](credit.txt) in the full cut.
 
 Carry the preceding story’s momentum into the reflections on the water.
 The opening ten bars accelerate from roughly 138 to 169 beats per minute.
-As the coaster becomes October’s observatory, let the room fade away.
-Tao speaks without music. After his final “Who knows?” the switch clicks
-at 0:28.46. Hold black for two seconds. “36 days later…” appears a second
-before the chirp. The fifth note of the theme arrives with the footnote
-at 0:48.
+As the coaster becomes October’s observatory, let the pub fade away.
+The strings carry the pulse under Tao’s answer and fall silent for
+“Who knows?” The switch clicks at 0:28.46. Hold black for two seconds,
+then let “36 days later…” stand alone for three seconds. The chirp
+introduces the post. The fifth note of the theme arrives with the
+footnote at 0:50.
 
-Leave space after the certification. At 1:58, pinpoints of light form
+Leave space after the certification. At 2:00, pinpoints of light form
 “PROVED” around the rose window. Let the flight run without captions after Ken Ono’s reaction.
 Skunky passes the light from his paw to the bow and the central spire
-answers. The camera is still moving at 2:44. For the next shot, start
+answers. The camera is still moving at 2:46. For the next shot, start
 from that last frame and carry the E major pulse across the join.
 
 The [score](../../tools/riemann-score.py) places the final downbeat
-at 2:42.660. The beat is 427.5 ms long.
+at 2:44.660. The beat is 427.5 ms long.
 Bring the next cue in under the sustained E major chord on beat two
-at 2:43.0875, before the standalone fade begins at 2:43.343. The next
+at 2:45.0875, before the standalone fade begins at 2:45.343. The next
 downbeat falls 370 ms into the following shot.
 
 The [listening guide](foley/README.md) covers individual sound cues.
@@ -47,7 +48,7 @@ The [listening guide](foley/README.md) covers individual sound cues.
   takes a local copy of the PDF and preserves its footnote marker.
 - The dial traces the 167 years since 1859. On the reverse, [two lights](../../src/riemann/partners.ts)
   draw a rose window together. Gold starts the pattern and red races ahead.
-  This illustrates how Alpöge described working with Claude. At 1:09.30
+  This illustrates how Alpöge described working with Claude. At 1:11.30
   the two paths meet, the catch snaps and a burst of sparks clears the
   brass rim. Both lights spiral to the spot where the swallows take off.
 - The blue shutters return from October.
@@ -63,8 +64,8 @@ The [listening guide](foley/README.md) covers individual sound cues.
 Run from the repository root. The shipped paintings and AAC are already
 in the repository. Open `AATF-2026-Riemann.html` after building to
 watch locally. The player works offline. For a quick review, append
-`#t=12` for October and Tao, `#t=28` for the blackout, `#t=63` for the
-two lights, `#t=110` for the certification or `#t=141` for the last flight.
+`#t=12` for October and Tao, `#t=28` for the blackout, `#t=65` for the
+two lights, `#t=112` for the certification or `#t=149` for the last flight.
 
 ```sh
 npm run riemann
@@ -96,7 +97,7 @@ uv run --python 3.10 tests/riemann-prints.py
 
 Keep the two compositions separate. The portrait camera, labels and
 line breaks are laid out again at capture time. Each print contains
-9,840 native frames at 60 fps. The print check decodes both films,
+9,960 native frames at 60 fps. The print check decodes both films,
 checks the cut points and the blackout, and compares the AAC packets
 with the player. It also checks the movement in the glass against
 all 224 frames of the interview. Each original frame should last two

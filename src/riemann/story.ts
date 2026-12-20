@@ -38,7 +38,7 @@ export const cues:[number,string][]=[
 const stills=[
   [0,2.98],[5.1,6.61],[9.2,11.7],[cuts.quasi,16.8],
   [cuts.numberphile,21.46],[cuts.numberphile+4.28,25.75],[cuts.numberphile+8.16,27.92],
-  [cuts.black,30],[cuts.later,31.85],[cuts.post,34.1],[cuts.letter,cuts.spark-1.2],
+  [cuts.black,30],[cuts.later,cuts.later+.85],[cuts.post,cuts.post+2.1],[cuts.letter,cuts.spark-1.2],
   ...[
   [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
   [36,37.89],[39.15,40.44],[43.75,45.65],[stageTime(answer),48.04],[49.3,49.6],

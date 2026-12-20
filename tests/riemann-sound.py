@@ -80,9 +80,10 @@ def check_master():
         # The small speaker mix must keep the motion and the melodic line.
         assert db(b.mean(axis=1)) > db(b)-4.6, second
     print("24-bit master, AAC credit, alignment, mono and blackout OK")
+    return y
 
 
-def check_stems():
+def check_stems(player):
     q = json.loads(subprocess.check_output([
         "node", "--experimental-strip-types", "tools/riemann-cues.mjs"
     ], cwd=root))
@@ -99,7 +100,7 @@ def check_stems():
     off = edit["switchOff"]
     snap = np.abs(fx[span(off-.08, off+.17)]).max(axis=1)
     assert abs(snap.argmax()/sample_rate-.08) < .002
-    assert db(music[span(off+.01, cuts["black"])]) < -95
+    assert not music[span(off, cuts["black"])].any()
     assert db(fx[span(off-.04, off+.03)]) > db(fx[span(off+.25, off+.4)]) + 9
 
     def gain(at):
@@ -117,8 +118,24 @@ def check_stems():
     speech = fx[region].mean(axis=1)
     for chunk in np.array_split(np.arange(len(source)), 4):
         assert np.corrcoef(source[chunk], speech[chunk])[0, 1] > .97
-    assert db(music[region]) < -95 and last < off
-    print(f"Numberphile in sync at {first:.2f}, unaccompanied through {last:.2f}")
+    # Keep the orchestra through the answer, even when folded to mono.
+    # The last two words land alone, with no chord returning before the click.
+    question = first + take["questionAt"]
+    assert first < question < last < off
+    for t in np.arange(cuts["quasi"], question-.86, .1):
+        assert db(music[span(t, t+.2)].mean(axis=1)) > -45, t
+    answer = span(first, question)
+    margin = db(fx[answer]) - db(music[answer])
+    assert 5 < margin < 14, margin
+    assert not music[span(question, off)].any()
+    assert db(fx[span(question, last)]) > -33
+    # Check the player too. An isolated music stem can pass even if it
+    # has been accidentally muted under the dialogue in the master.
+    for start, end in [(cuts["quasi"], first), (first, question), (question, last), (last, off)]:
+        window = span(start, end)
+        combined = music[window] + fx[window]
+        assert np.corrcoef(combined.ravel(), player[window].ravel())[0, 1] > .985
+    print(f"Numberphile at {first:.2f}, voice {margin:.1f} dB above score, voice alone at {question:.2f}, switch at {off:.2f}")
 
     # Two continuous passes under the score. Check the whole span for
     # gaps, then require one sharp attack where both colours meet.
@@ -171,5 +188,4 @@ def check_stems():
 
 
 if __name__ == "__main__":
-    check_master()
-    check_stems()
+    check_stems(check_master())

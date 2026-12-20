@@ -2,7 +2,7 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""Tomorrow. An orchestral cue in 79 bars.
+"""Tomorrow. An orchestral cue with a nine-bar extension at the interview.
 
 Run july-samples.py and riemann-samples.py first. Times at the podium are
 in bars, player instructions within a bar are in quarter notes. The render
@@ -30,6 +30,7 @@ out = s.ROOT / "working/riemann"
 samples, stems = out / "samples", out / "mix"
 art = s.ROOT / "art/riemann"
 edit = json.loads((art / "edit.json").read_text())
+interview = json.loads((art / "numberphile.json").read_text())
 duration, cuts = edit["duration"], edit["cuts"]
 insert = edit["leadIn"]
 hold = edit["hold"]["duration"]
@@ -50,7 +51,10 @@ marks = {
     59: 105.7 + 24 * .284, 64: cues["earthquake"], 66: 123.75,
     69: 128.32, 70.75: 130.93, 72: 132.76, 75: 137.61, 78: 142.66, 79: 144.37,
 }
-stations, clock = list(marks), list(marks.values())
+# Keep the numbered bars of Tomorrow. Put the interview and the long
+# hold on the film clock before playing, so the bows share one room.
+stations = list(marks)
+clock = [t + (insert + hold if bar >= 11 else 0) for bar, t in marks.items()]
 
 
 def at(bar, beats=0):
@@ -225,7 +229,7 @@ def theme():
         t = at(pos / 4)
         d = span(pos / 4, length)
         n = written + key(bar)
-        # The last note before the blackout reaches right through the cut.
+        # Carry the A into the first B minor chord of the interview.
         if bar == 9:
             d += .28
         level = -25.1 + 3.17 * energy(pos / 4) + (.64 if pos % 4 == 0 else -.28)
@@ -455,7 +459,7 @@ def counterpoint():
         (30.39, 38, 3.6, -34.2), (31.41, 45, 2.58, -35.8), (32.67, 62, 1.32, -32.6),
         (34.0, 50, 3.37, -30.4), (38.96, 57, 1.78, -29.9),
     ]:
-        play("cellos-soft" if n < 60 else "violas-soft", t, n, g, d,
+        play("cellos-soft" if n < 60 else "violas-soft", t + insert + hold, n, g, d,
              attack=d * .36, tail=.58, room=.88, shape=5.5)
     # The high winds turn over each other at the change of scale.
     for b, keys in [
@@ -597,14 +601,49 @@ def bass_air():
              span(b) * .986, attack=.128, tail=.289, pan=-.112, shape=1.83, room=.36)
 
 
+def question():
+    # Carry the opening pulse into the interview. The switch still sets
+    # the tempo, but the last bow lifts before the spoken question.
+    harmony, line = orch.read_sheet(art / "Question.abc", 172, 9)
+    start = at(10)
+    beat = (edit["switchOff"] - start) / (4 * len(harmony))
+    for pos, n, length in line:
+        t, d = start + beat * pos, beat * length
+        play("violins", t - .027, n + 12, -25.7, d + .09, tail=.26, shape=2.1, pan=-.43, room=.79)
+        play("violas-soft", t, n, -26.8, d, tail=.35, shape=1.9, pan=.32, room=.68)
+        if pos < 8:
+            play("piano", t, n, -23.1, d + .14)
+    for bar, name in enumerate(harmony):
+        t = start + 4 * bar * beat
+        bass, lo, hi, mid, third, upper, top = voicings[name]
+        for desk, note, db in [("contrabass", bass, -26), ("cellos-soft", hi, -27.8),
+                               ("violas-soft", mid, -29), ("violins-soft", upper, -30.6)]:
+            play(desk, t - .046, note, db, 4 * beat + .08, attack=.161, tail=.36, shape=2.2)
+        # Pass each accent between the two sides of the orchestra. Thin
+        # the percussion under speech without losing the moving eighths.
+        for j, n in enumerate((lo, hi, lo, lo, hi, lo, hi, lo)):
+            when = t + j * beat / 2
+            accent = 0 if j in (0, 3, 6) else -3.4
+            play("short-cellos", when, n, -27.7 + accent, beat * .46, tail=.134, room=.62)
+            play("short-violas", when - .008, (mid, third, upper, mid, upper, third, mid, third)[j],
+                 -29.5 + accent, beat * .42, tail=.126, pan=-.32, room=.7)
+            if bar < 2 or bar >= 7:
+                k = (hi, mid, third, upper, mid, third, upper, top)[j]
+                play("short-violins", when + beat * .25, k + 12, -31.3 + accent,
+                     beat * .32, tail=.108, pan=.44, room=.72)
+            if j in (0, 4):
+                pl.kettles(when, hi if j else bass, (-23.5 if bar < 2 else -28.7) - .6*j, j > 0)
+        if bar < 2:
+            pl.drum(f"BDrumNewhit_v6_rr{bar+1}_Sum", t, -19.9, .018, .334, .716, -2.92, .48)
+
+
 def perform():
     seats()
-    played = duration - hold - insert
-    o.FRAMES = (played + 2) * sr
+    o.FRAMES = (duration + 2) * sr
     o.mix = np.zeros((o.FRAMES, 2))
     o.hall = np.zeros_like(o.mix)
     o.room = np.zeros_like(o.mix)
-    for i, part in enumerate((theme, ground, pulse, counterpoint, percussion, chorus, low_desk, bass_air)):
+    for i, part in enumerate((theme, ground, pulse, counterpoint, percussion, chorus, low_desk, bass_air, question)):
         s.j.seed(1120 + i)
         for k, generator in enumerate((rng, orch.rng, pl.rng)):
             generator.bit_generator.state = np.random.default_rng(1859 + i*32 + k).bit_generator.state
@@ -615,12 +654,18 @@ def perform():
     x = o.band(o.mix[2*sr:], 29, 16450)
     o.mix = o.hall = o.room = None
     t = np.arange(len(x)) / sr
-    # Let the orchestra recede into the October recollection. Keep the
-    # interview dry and leave the post in silence until the footnote.
-    level = 1 - s.smooth((t-13.1)/2.8) + s.smooth((t-cues["spark"]+.01)/.059)
-    level *= s.smooth(t/.15) * s.smooth((played-.018-t)/.639)
-    width = np.interp(t, [0, 10, 15, 30, 34, 43, 52, 58, 64, 69, 81, 95, 97.5, 98.7, 105, 118, 124, 144],
-                      [.92, .94, 1.16, .64, 1.28, 1.14, 1.22, 1.23, .96, 1.1, 1.15, 1.28, .73, 1.3, 1.13, 1.2, 1.28, 1.32])
+    # Ride under Tao's voice, then clear the orchestra and the hall
+    # together as he finishes “progress”. Leave “Who knows?” alone.
+    first, off = cuts["numberphile"], edit["switchOff"]
+    duck = s.smooth((t-first+.88)/1.12)
+    level = amp(-7.1 * duck) * s.smooth((first + interview["questionAt"] - t)/.86)
+    level += s.smooth((t-cuts["spark"]+.01)/.059)
+    level *= s.smooth(t/.15) * s.smooth((duration-.018-t)/.639)
+    # Widen around the centered voice, then return to the original
+    # stereo field for the solo piano and the flight.
+    after = np.array([15, 30, 34, 43, 52, 58, 64, 69, 81, 95, 97.5, 98.7, 105, 118, 124, 144]) + insert + hold
+    width = np.interp(t, [0, 10, 15, off, *after],
+                      [.92, .94, 1.16, 1.23, 1.16, .64, 1.28, 1.14, 1.22, 1.23, .96, 1.1, 1.15, 1.28, .73, 1.3, 1.13, 1.2, 1.28, 1.32])
     # Gently balance the distant brass and the close microphones. Below
     # 100 Hz hear the instruments in the middle, including in mono on phones.
     x += .217 * o.band(x, 3810, 14300)
@@ -630,10 +675,6 @@ def perform():
     side = signal.sosfilt(signal.butter(1, 98, btype="highpass", fs=sr, output="sos"), side)
     x[:, 0], x[:, 1] = mid+side, mid-side
     x *= level[:, None] * .724
-    # Insert the additional rest after rendering the hall. This keeps
-    # the reverberation, bow attacks and note lengths of the original.
-    pause = 16 * sr
-    x = np.concatenate((x[:pause], np.zeros(((hold + insert) * sr, 2)), x[pause:]))
     assert len(x) == duration*sr and np.isfinite(x).all()
     assert not np.any(x[cuts["black"]*sr:(cuts["spark"]-1)*sr])
     assert np.max(abs(x)) < .97, "Clipping before the mix"

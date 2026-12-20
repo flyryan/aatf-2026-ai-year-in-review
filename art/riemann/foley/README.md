@@ -1,8 +1,9 @@
 # November at the observatory
 
-[Tomorrow](../Tomorrow.abc) provides 79 bars. The opening phrase recedes
-before the interview. From the footnote, the score runs continuously
-through the end of the 164-second film. The
+[Tomorrow](../Tomorrow.abc) carries into [nine more bars](../Question.abc)
+at the observatory. The orchestra rests for Tao’s last question and the
+announcement, then returns at the footnote and plays through the end
+of the 166-second film. The
 [conductor](../../../tools/riemann-score.py) keeps the orchestra on the
 same clock as the camera. The [mix](../../../tools/riemann-mix.py) reads
 [events from the animation](../../../tools/riemann-cues.mjs) at build time.
@@ -11,23 +12,23 @@ Only the mastered stereo track ships with the player.
 | Time | What to listen for |
 | --- | --- |
 | 0:00–0:13 | Rain beyond the pub gives way to conversation. A rising sound follows the circle on Thorne’s coaster. |
-| 0:13–0:19 | The room falls away. Two high notes move closer together as October’s blue shutters narrow. |
-| 0:19–0:29 | Terence Tao speaks over the room tone from the original recording. Joseph Sardin’s electric switch snaps at 0:28.46. A low hum follows the scan line into darkness. |
-| 0:29–0:48 | Two seconds of black, then a silent heading. The Twitter chirp introduces Armstrong’s post. A low swell follows the ink turning white and fades before the credit. A low resonance returns under the camera move. |
-| 0:48–1:04 | A single D, then converging brass rails. The shutters meet. The light escapes and each year sounds in its own position on the dial. |
-| 1:04–1:12 | Harp follows the start of each path. The air moves with each point of light. The cymbal swells until the two meet at 1:09.30. A key and a steel drawer land together. A soft D6 rings above the catch. Fragments of wind chimes follow the brightest sparks as they clear the rim. |
-| 1:12–1:29 | Two different wing strokes made of paper, cloth and the sound of real wings. The model planets turn as the first trail reaches the spire. The wings recede with distance. The last trace of each bird is in the eye. |
-| 1:29–1:35 | A hollow glass sphere breaks at 1:31.70. Pieces pass on both sides. |
-| 1:35–1:58 | All 175,187 lights excite resonators when they appear and on both passes of the verification wave. Height and colour determine pitch, lateral position determines balance. |
-| 1:58–2:05 | Wordless choir. Light sweeps through the six letters. The rose window opens. |
-| 2:05–2:13 | The lit numbers play the melody on real harp and glockenspiel. The first four notes come from bar one. The gaps between the primes set the rhythm. |
-| 2:13–2:24 | Harp notes land on the same side as each of six towers just as they light up. Three more bridges send light to six more towers. All twelve answer together as the key changes. |
-| 2:24–2:39 | The three arches cast moving echoes over the river. Listen for the near glider on the right as the clouds clear. |
-| 2:39–2:44 | High glass notes rise through the lines on Skunky’s back. A harp answers at his elbow. The spark leaves his paw, reaches the bow, then races up the spire through three rings. The last chord spreads out with the halo. |
+| 0:13–0:19 | The pub fades as October’s blue shutters narrow. The strings carry the opening rhythm into the interview at 172 beats per minute. |
+| 0:19–0:29 | The melody slows over the moving cellos and violas, leaving the centre clear for Terence Tao. The orchestra and its reverb fall silent at 0:27.56 for “Who knows?” Joseph Sardin’s electric switch snaps at 0:28.46. A low hum follows the scan line into darkness. |
+| 0:29–0:50 | Two seconds of black, then three seconds of “36 days later…” alone. The Twitter chirp introduces Armstrong’s post. A low swell follows the ink turning white and fades before the credit. A low resonance returns under the camera move. |
+| 0:50–1:06 | A single D, then converging brass rails. The shutters meet. The light escapes and each year sounds in its own position on the dial. |
+| 1:06–1:14 | Harp follows the start of each path. The air moves with each point of light. The cymbal swells until the two meet at 1:11.30. A key and a steel drawer land together. A soft D6 rings above the catch. Fragments of wind chimes follow the brightest sparks as they clear the rim. |
+| 1:14–1:31 | Two different wing strokes made of paper, cloth and the sound of real wings. The model planets turn as the first trail reaches the spire. The wings recede with distance. The last trace of each bird is in the eye. |
+| 1:31–1:37 | A hollow glass sphere breaks at 1:33.70. Pieces pass on both sides. |
+| 1:37–2:00 | All 175,187 lights excite resonators when they appear and on both passes of the verification wave. Height and colour determine pitch, lateral position determines balance. |
+| 2:00–2:07 | Wordless choir. Light sweeps through the six letters. The rose window opens. |
+| 2:07–2:15 | The lit numbers play the melody on real harp and glockenspiel. The first four notes come from bar one. The gaps between the primes set the rhythm. |
+| 2:15–2:26 | Harp notes land on the same side as each of six towers just as they light up. Three more bridges send light to six more towers. All twelve answer together as the key changes. |
+| 2:26–2:41 | The three arches cast moving echoes over the river. Listen for the near glider on the right as the clouds clear. |
+| 2:41–2:46 | High glass notes rise through the lines on Skunky’s back. A harp answers at his elbow. The spark leaves his paw, reaches the bow, then races up the spire through three rings. The last chord spreads out with the halo. |
 
 ## Twitter notification
 
-`tweet.flac` is the chirp from [Sound Wala’s Twitter Notifications](https://www.youtube.com/watch?v=b8HbliNN3Gw), 0.416–0.940 s. The source has two identical channels. One channel was saved at its original 48 kHz sample rate, with the leading and trailing silence trimmed. The mix places it in the centre at 0:32.028, with only a level adjustment.
+`tweet.flac` is the chirp from [Sound Wala’s Twitter Notifications](https://www.youtube.com/watch?v=b8HbliNN3Gw), 0.416–0.940 s. The source has two identical channels. One channel was saved at its original 48 kHz sample rate, with the leading and trailing silence trimmed. The mix places it in the centre at 0:34.028, with only a level adjustment.
 
 ## Interview source
 
