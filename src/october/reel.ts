@@ -63,11 +63,20 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
     case 'scam':through([subject[0]+w*.147,subject[1]+h*.126],subject,0,.293);break
     case 'filing':through(subject,till(w,h,t),.085);break
     case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
-    case 'eth':through(astrolabe(w,h,t),binding(w,h,t),.092);break
+    case 'eth':
+    case 'bookmarks':{
+      // Hold the instrument clear until its reading has faded. Match its
+      // gold light to the red spine, then open the whole library behind it.
+      const p=ease(id==='eth'?163.58:194.48,id==='eth'?164.49:195.26,t)
+      const [x,y]=astrolabe(w,h,t),[xx,yy]=binding(w,h,t)
+      const X=mix(x,xx,p),Y=mix(y,yy,p)
+      reveal(c,layer,X,Y,p**1.32,.136)
+      flare(c,X,Y,.284*Math.min(w,h),'#ffe5a9',.31*Math.sin(Math.PI*p)**2)
+      break
+    }
     case 'genie':through(binding(w,h,t),snow(w,h,t),.124);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break
     case 'carbon':through(field(w,h,t),astrolabe(w,h,t),.148);break
-    case 'bookmarks':through(astrolabe(w,h,t),binding(w,h,t),0,.262);break
     case 'aurora':alpha(c,ease(.214,.874,u),()=>c.drawImage(layer.canvas,0,0));break
     default:alpha(c,u,()=>c.drawImage(layer.canvas,0,0))
   }

@@ -85,7 +85,7 @@ export const pandoc:Shot=(c,w,h,t,a)=>{
   enter(c,dome(w,h,t),a.vault)
   cluster(c,t)
   challenger(c,t)
-  const visible=ease(154.29,155.04,t)*(1-ease(163.58,164.34,t))
+  const visible=ease(154.29,155.04,t)*(1-ease(163.26,163.77,t))
   const X=238,L=524
   const reference=X+L*runs[0].score/100
   alpha(c,visible,()=>{
@@ -156,7 +156,7 @@ function instrument(c:C,t:number,i:number){
 export const carbon:Shot=(c,w,h,t,a)=>{
   enter(c,dome(w,h,t),a.vault)
   flecks(c,t,500,340,742,614,75)
-  alpha(c,1-ease(194.43,195.71,t),()=>{
+  alpha(c,1-ease(194.41,194.83,t),()=>{
     for(let i=0;i<2;i++)instrument(c,t,i)
     label(c,'Terminal-Bench Science 0.1',500,565,26,cream,'600 Jet','center')
     const rise=ease(190.49,190.98,t)
