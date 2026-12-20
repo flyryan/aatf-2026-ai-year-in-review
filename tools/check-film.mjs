@@ -30,9 +30,9 @@ try{
   assert.ok(Math.abs(initial[3]-duration)<.04)
   if(!url.startsWith('file:')){
     const early=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname))
-    assert.equal(early.some(p=>/\/(january|may|august|september)\//.test(p)),false)
+    assert.equal(early.some(p=>/\/(january|may|august|september|october)\//.test(p)),false)
   }
-  for(const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[1280,720],[1440,900]]){
+  for(const [width,height] of [[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]){
     await page.setViewportSize({width,height})
     const bad=await page.evaluate(()=>{
       const elements=[...document.querySelectorAll('#poster button,#modes button,#poster h1,.brand,.credit')]

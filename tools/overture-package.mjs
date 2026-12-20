@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
 
-const cuts=['overture','january','february','march','april','may','june','july','august','september']
+const cuts=['overture','january','february','march','april','may','june','july','august','september','october']
 const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
 const film=process.argv.includes('--film')
 const trial=process.argv.includes('--window-study')
@@ -29,7 +29,7 @@ const inline=name=>{
 const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).map(n=>dir+'/'+n)
 // Only the latest master includes the entire score through this chapter.
 const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
-const full=latest==='september'
+const full=cuts.indexOf(latest)>=cuts.indexOf('september')
 const audio=(navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
 const names=navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:

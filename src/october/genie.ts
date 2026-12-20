@@ -1,4 +1,4 @@
-import type {Shot} from './art.ts'
+import type {Art,Shot} from './art.ts'
 import {type C,paint,spot,oval,tint,ease,pulse,windowed,type as label} from '../overture/paint.ts'
 import {at,alpha,portrait,rand,rem,source} from '../september/stage.ts'
 import {travel} from '../september/camera.ts'
@@ -120,16 +120,19 @@ function dialog(c:C,w:number,h:number,t:number){
   })
 }
 
-export const genie:Shot=(c,w,h,t,a)=>{
+export function prepareWeather(a:Art){
   if(!scene||meadow!==a.meadow){
     meadow=a.meadow
     scene=new Postcard({coast:a.coast,plaster:a.plaster,meadow})
   }
+  return scene
+}
+export const genie:Shot=(c,w,h,t,a)=>{
   const f=lens(w,h,t)
   const s=w/f.width
   c.fillStyle=sky;c.fillRect(0,0,w,h)
   c.save();c.scale(s,s);c.translate(-f.left,-f.top)
-  const frame=scene.frame(weather(t))
+  const frame=prepareWeather(a).frame(weather(t))
   c.drawImage(frame,0,0,1000,700)
   fox(c,a.fox,t)
   const frost=ease(175.51,176.7,t)

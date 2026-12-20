@@ -2,6 +2,7 @@
 // public directory and research archive also contain other projects.
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
+import {cels as octoberCels} from '../src/october/art.ts'
 import {featureDir,master,filmCover,pages,iso,lead} from './previously-film.mjs'
 import { chromium } from '@playwright/test'
 import { createHash } from 'node:crypto'
@@ -9,14 +10,14 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const editions=['opening','january','february','march','april','may','june','july','august','september']
+const editions=['opening','january','february','march','april','may','june','july','august','september','october']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
 const film=process.argv.includes('--film')
-const localDuration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S',september:'PT14M33S'}[cut]
-const duration=film?iso(({august:673,september:873})[cut]+lead):localDuration
+const localDuration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S',september:'PT14M33S',october:'PT18M6S'}[cut]
+const duration=film?iso(({august:673,september:873,october:1086})[cut]+lead):localDuration
 const media=review?cut:'overture'
 const bundle=film?join(featureDir,'release'):'working/'+media+'/release'
 const site=process.env.REVIEW_OUTPUT||'working/overture/site'
@@ -68,10 +69,11 @@ if(review){
   if(included.includes('august'))chapters.august=included.includes('september')?throughAugust:augustCels
   const {feature,sets,cels:actors}=JSON.parse(readFileSync('art/september/layers.json','utf8'))
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
+  if(included.includes('october'))chapters.october=octoberCels
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
       copy('public',chapter+'/'+name+'.webp')
-      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name)))copy('public',chapter+'/'+name+'.avif')
+      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name))||chapter==='october')copy('public',chapter+'/'+name+'.avif')
     }
   }
 }
@@ -80,7 +82,7 @@ writeFileSync(dest('licenses.txt'),licenses.map(file=>readFileSync(file,'utf8'))
 
 // The host serves byte ranges from the same fast-start M4A as the local
 // proof. The browser can seek without downloading a full base64 script.
-const score=readFileSync(film?master:'public/'+media+(cut==='september'?'/review.m4a':'/score.m4a'))
+const score=readFileSync(film?master:'public/'+media+(included.includes('september')?'/review.m4a':'/score.m4a'))
 if(score.indexOf('moov')<0||score.indexOf('moov')>score.indexOf('mdat'))throw Error('Expected fast-start score')
 const scoreFile='audio/score-'+createHash('sha256').update(score).digest('hex').slice(0,16)+'-'+score.length+'.m4a'
 mkdirSync(dirname(dest(scoreFile)),{recursive:true})
