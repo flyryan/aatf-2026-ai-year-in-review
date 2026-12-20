@@ -30,7 +30,6 @@ out = s.ROOT / "working/riemann"
 samples, stems = out / "samples", out / "mix"
 art = s.ROOT / "art/riemann"
 edit = json.loads((art / "edit.json").read_text())
-interview = json.loads((art / "numberphile.json").read_text())
 duration, cuts = edit["duration"], edit["cuts"]
 insert = edit["leadIn"]
 hold = edit["hold"]["duration"]
@@ -602,8 +601,8 @@ def bass_air():
 
 
 def question():
-    # Carry the opening pulse into the interview. The switch still sets
-    # the tempo, but the last bow lifts before the spoken question.
+    # Keep the opening pulse under Tao. Hold the last suspension
+    # through “Who knows?” until the second contact of the switch.
     harmony, line = orch.read_sheet(art / "Question.abc", 172, 9)
     start = at(10)
     beat = (edit["switchOff"] - start) / (4 * len(harmony))
@@ -648,17 +647,29 @@ def perform():
         for k, generator in enumerate((rng, orch.rng, pl.rng)):
             generator.bit_generator.state = np.random.default_rng(1859 + i*32 + k).bit_generator.state
         part()
+    # Lift the bows at the switch, before computing the reflections.
+    # Send a little more of the final chord into the room and hall so
+    # their decay carries the note after the direct sound has stopped.
+    first, off, black = cuts["numberphile"], edit["switchOff"], cuts["black"]
+    a, b = round((2 + off - .30)*sr), round((2 + black)*sr)  # two seconds of pre-roll
+    contact = np.arange(a, b)/sr - 2 - off
+    release = s.smooth((.125 - contact)/.145)
+    send = release * amp(4 * s.smooth((contact + .30)/.245))
+    o.mix[a:b] *= release[:, None]
+    o.room[a:b] *= send[:, None]
+    o.hall[a:b] *= send[:, None]
     s.j.seed(1859)
     o.reverb(o.room, .593, .0083, .537)
     o.reverb(o.hall, 3.64, .027, .473)
     x = o.band(o.mix[2*sr:], 29, 16450)
     o.mix = o.hall = o.room = None
     t = np.arange(len(x)) / sr
-    # Ride under Tao's voice, then clear the orchestra and the hall
-    # together as he finishes “progress”. Leave “Who knows?” alone.
-    first, off = cuts["numberphile"], edit["switchOff"]
+    # Hold the dialogue level all the way to the switch. Let the hall
+    # power fall with the scan line. Leave two AAC frames for the
+    # encoder's overlapping windows so the blackout stays silent.
     duck = s.smooth((t-first+.88)/1.12)
-    level = amp(-7.1 * duck) * s.smooth((first + interview["questionAt"] - t)/.86)
+    tail_end = black - 2*1024/sr
+    level = amp(-7.1 * duck) * np.sqrt(s.smooth((tail_end-t)/(tail_end-off)))
     level += s.smooth((t-cuts["spark"]+.01)/.059)
     level *= s.smooth(t/.15) * s.smooth((duration-.018-t)/.639)
     # Widen around the centered voice, then return to the original

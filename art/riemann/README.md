@@ -10,9 +10,10 @@ viewer. Keep it and the [music credit](credit.txt) in the full cut.
 Carry the preceding story’s momentum into the reflections on the water.
 The opening ten bars accelerate from roughly 138 to 169 beats per minute.
 As the coaster becomes October’s observatory, let the pub fade away.
-The strings carry the pulse under Tao’s answer and fall silent for
-“Who knows?” The switch clicks at 0:28.46. Hold black for two seconds,
-then let “36 days later…” stand alone for three seconds. The chirp
+The strings hold steady through “Who knows?” and the pause that follows.
+The switch clicks at 0:28.46. Let the last chord fade with the TV picture.
+Hold black for two seconds starting at 0:29, then let “36 days later…”
+stand alone for three seconds. The chirp
 introduces the post. The fifth note of the theme arrives with the
 footnote at 0:50.
 
