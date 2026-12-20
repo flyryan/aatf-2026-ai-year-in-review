@@ -1,0 +1,11 @@
+{
+  "prompt": "A production-ready architectural OVERLAY. Exactly the tall dark open-air arched colonnade behind the main character in the BOTTOM LEFT storyboard frame of the first reference. Transparent alpha background. Front elevation of a long arcade, looking outward under a gently curved circular terrace with brass-and-dark teal ornate carved Art Nouveau archways in the ceiling. Pillars of bluish black stone with brass lighting accents and fluted detail, looping from the top of the frame down through the bottom of the frame. 3 or 4 wide arches. Twilight. Upper stone spandrels should be shaded in soft navy. Peach backlight and yellow highlights on inside left edge. All open sky between pillars should be transparent, with large negative space where the sky will be seen. No sky, clouds, floor, characters, birds, railing, objects, shadows, backgrounds. Just the row of arched stone pillars. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-pasdedeux.png",
+    "masters/riemann-gallery.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2210
+}

@@ -1,5 +1,5 @@
 {
-  "totalUSD": 1.1176815,
+  "totalUSD": 1.5306315,
   "masters": [
     {
       "name": "riemann-eve",
@@ -40,6 +40,16 @@
       "alpha": true,
       "sha256": "ed50f2bca4f8862bfc6da3115f3ea0f3e5c9eacec6e2c625e47f1556ec9847e7",
       "costUSD": 0.074727
+    },
+    {
+      "name": "riemann-pasdedeux",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "3b47248e51f0e716bec0be851975186f6f3fadc54cccf41a090c29d0766935d2",
+      "costUSD": 0.075912
     },
     {
       "name": "riemann-quay",
@@ -102,6 +112,16 @@
       "costUSD": 0.063891
     },
     {
+      "name": "riemann-afterglow",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": false,
+      "sha256": "d0e30728f2c1e53efb3f66426a4f59351531297a4e7a9918150c8ac38f763954",
+      "costUSD": 0.0758205
+    },
+    {
       "name": "riemann-arch",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -160,6 +180,46 @@
       "alpha": true,
       "sha256": "a6a630e2b57035f753801dab55f13b58e9220ad4eaf4c49a98e66d013ed64750",
       "costUSD": 0.069399
+    },
+    {
+      "name": "riemann-astrolabes",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "506b2e80e0706ff59e4b2edd5d7fcc63f30af59176145389beb76f3cfcd47b03",
+      "costUSD": 0.0806475
+    },
+    {
+      "name": "riemann-cloister",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": true,
+      "sha256": "98542500533b836c524926c1c29f5ba4f39cfb74fe750772f6ab92d2cda6d232",
+      "costUSD": 0.068751
+    },
+    {
+      "name": "riemann-luna",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "8e7eff5563c03abb705ce0c19160da4f19756a0544b8f58f964e3f875f90f15e",
+      "costUSD": 0.0497625
+    },
+    {
+      "name": "riemann-highcloud",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 3061,
+      "height": 1312,
+      "alpha": true,
+      "sha256": "c8123e57ea0ae2429aa63ad7e65639e95934d49a64127e558e4e44176d2b900d",
+      "costUSD": 0.0620565
     }
   ]
 }

@@ -3,7 +3,8 @@
     "eve",
     "nova",
     "tomorrow",
-    "wonder"
+    "wonder",
+    "pasdedeux"
   ],
   "backgrounds": [
     "quay",
@@ -11,7 +12,8 @@
     "snug",
     "oak",
     "gallery",
-    "sidereal"
+    "sidereal",
+    "afterglow"
   ],
   "overlays": [
     "arch",
@@ -19,6 +21,10 @@
     "dial",
     "lookout",
     "orbits",
-    "joy"
+    "joy",
+    "astrolabes",
+    "cloister",
+    "luna",
+    "highcloud"
   ]
 }

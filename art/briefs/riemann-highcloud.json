@@ -1,0 +1,11 @@
+{
+  "prompt": "Animated film production overlay on a transparent background, looking across the top of a rolling sea of clouds from the top right frame of the referenced film. ONE continuous wide long floating bank of big majestic soft blue-violet clouds, 3-dimensional voluminous, reaching up into about 78 percent of the height of the frame in big irregular curved formations, like cotton wool. Horizon beyond them is completely transparent. Clouds stretch the entire picture left to right and bottom of frame, filling the entire lower THIRD and light fluffy cumulus tops reaching to as high as 8% of the top edge. Lit from behind by beautiful pastel peach gold dawns early light. The rear edges of the clouds glow in peach radiance against deep navy mauve shadows. No framing, nothing but the clouds. No birds, no buildings, no sky, no horizon, no characters, no towers, no clock or stars. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-pasdedeux.png",
+    "masters/riemann-tomorrow.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2016
+}

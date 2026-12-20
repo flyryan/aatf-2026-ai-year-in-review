@@ -1,0 +1,10 @@
+{
+  "prompt": "A single large, exquisite silver-blue full moon, its whole DISC without halo, centered on an otherwise transparent background. In the illustrative style of the first reference, hazy delicate physical crater texture on its surface also visible on the upper left side like an engraving, bluish lavender-gray shadows with warm ivory line of delicate gold light along the right limb. Like a full moon at the very break of dawn, NO fantasy elements on the moon itself. Full circle. Fill the canvas with a very tight margin of 4% alpha on all sides. No external glow outside the disk, no other objects, no clouds, no birds, no characters, no stars. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-pasdedeux.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 940
+}
