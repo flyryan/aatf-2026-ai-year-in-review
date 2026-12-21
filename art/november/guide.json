@@ -52,6 +52,7 @@
   "departure": {
     "at": 9.83,
     "title": "The chip inquiry",
+    "source": "Board account, pages 30–31",
     "detail": "US investigators suspected Megaspeed diverted NVIDIA chips to China. NVIDIA’s board said CEO Jensen Huang wasn’t candid about his ties to a former Megaspeed executive. The clamps take his nameplate as he resigns."
   },
   "filing": {
@@ -102,6 +103,7 @@
   "return": {
     "at": 9.86,
     "title": "Why NVIDIA brought Huang back",
+    "source": "Board account, pages 30–31",
     "detail": "President Trump urged NVIDIA to reinstate Jensen Huang. The White House said his return posed no national security risk. The camera follows the desk from the phone to the empty holder. The plate settles as Huang returns."
   },
   "kepler": {

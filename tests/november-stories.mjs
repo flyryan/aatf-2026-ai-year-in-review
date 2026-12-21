@@ -37,6 +37,10 @@ test('November screen copy, source jumps and the two print guides follow the sam
     assert.ok(date>=days[0]&&date<=days.at(-1),id)
     assert.equal(record.title,title)
     assert.ok(record.archive.length&&record.sources.length)
+    if(guide[id].source){
+      const links=refs.flatMap(key=>records.get(key).sources)
+      assert.ok(links.some(link=>link.label===guide[id].source),id)
+    }
     assert.ok(reader.includes('id="story-'+record.id+'"><button data-jump="'+(edit.start+start)+'"'),id)
     visits.add(record.id)
     if(id==='riemann'){
@@ -75,6 +79,9 @@ test('Both decisions are revealed on contact, including on a reduced-motion seek
   assert.doesNotMatch([investigation,board].map(c=>script(c.card)).join(' '),/resign/i)
   assert.match(script(board.card),/^NVIDIA’s board said CEO Jensen Huang /)
   assert.doesNotMatch(board.card.stamp,/Huang|board/)
+  // The brief announcements omit the board’s reasons for its decisions.
+  assert.match(guide.departure.source,/Board account/)
+  assert.equal(guide.return.source,guide.departure.source)
   assert.match(script(left.card),/resigned/)
   assert.equal(left.start,presentation(hit.unlatch))
   assert.match(script(call.card),/urged NVIDIA to reinstate Jensen Huang/)
