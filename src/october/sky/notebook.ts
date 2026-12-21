@@ -1,12 +1,12 @@
 import type {Shot} from '../art.ts'
-import {type C,ease,mix,oval,paint,pulse,spot,tint,type as text} from '../../overture/paint.ts'
-import {alpha,box,edge} from '../../august/stage.ts'
-import {rand,star} from '../../september/stage.ts'
+import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as text} from '../../overture/paint.ts'
+import {alpha,box,cubic,edge,xy} from '../../august/stage.ts'
+import {rand} from '../../september/stage.ts'
 import {composition,count} from './catalog.ts'
 import {cover} from './library.ts'
 import {marks,pencilPass,markTime,square} from './pencil.ts'
 
-const ink='#313a43'
+const ink='#313a43',red='#9c3020'
 function leaf(c:C,side:number){
   c.save();c.scale(side,1)
   box(c,-1,-152,208,304,8,'#16454a',2,'#081f31')
@@ -24,53 +24,74 @@ function leaf(c:C,side:number){
     const x=199*rand(i*16),y=304*rand(i*73)-152
     edge(c,[x,y],[x+1+3*rand(i*28),y-.72],.72,'#7c48262a')
   }
-  for(const y of [-70,105])edge(c,[11,y],[187,y],1.1,'#a16042b0')
+  for(const y of [-85,75])edge(c,[11,y],[187,y],1.1,'#a16042b0')
   edge(c,[186,-131],[186,136],.76,'#a960458e')
   c.restore()
 }
 
-function orbits(c:C,t:number){
-  c.save();c.translate(-100,-105)
-  for(let i=0;i<3;i++){
-    const r=37+i*17,h=11+i*6,theta=(t-56)*(1.62-i*.327)+i*1.47
-    oval(c,0,0,r,h,'#00000000',-.117,1.1,ink)
-    const x=r*Math.cos(theta),y=h*Math.sin(theta)
-    c.save();c.rotate(-.117)
-    oval(c,x,y,3.1,3.1,i===1?'#b14e2b':'#45848c',0,1.18,ink)
-    c.restore()
+// A sketch of the trajectory physicists gave the agents, the only
+// problem Astra missed. Trace in (t, log10 value) so the near-vertical
+// rise at t=1 gets its own slice of drawing time. Fig. 5, appendix A.1b.
+// https://arxiv.org/pdf/2610.16733v1#page=11
+export function trajectory(u:number):Point{
+  if(u<.13)return cubic([0,-5.1],[.04,-5.6],[.48,-5.8],[.994,-5.94],u/.13)
+  if(u<.34)return xy([.994,-5.94],[1,.68],(u-.13)/.21)
+  if(u<.52)return cubic([1,.68],[1.04,1.87],[1.28,1.94],[2,2.1],(u-.34)/.18)
+  if(u<.68)return cubic([2,2.1],[2.09,3.4],[2.34,3.82],[3,4.03],(u-.52)/.16)
+  if(u<.85)return cubic([3,4.03],[3.46,5.86],[3.89,5.78],[4.11,6.04],(u-.68)/.17)
+  return cubic([4.11,6.04],[4.37,6.86],[4.62,7.45],[5,7.68],(u-.85)/(1-.85))
+}
+
+function problem(c:C,t:number){
+  text(c,'The one miss',-99,-106,20,red,'900 Gotham','center',160)
+  text(c,'Which equation',-99,100,19.5,ink,'700 Gotham','center',161)
+  text(c,'fits this curve?',-99,123,19.5,ink,'700 Gotham','center',161)
+  c.save();c.translate(-172,48)
+  for(let i=0;i<=10;i++){
+    const x=i*14.6
+    edge(c,[x,-120],[x,0],.77,'#4484927b')
+    if(i%2===0)text(c,String(i/2),x,16,12,ink,'700 Gotham','center')
   }
-  oval(c,0,0,8,8,'#d9902c',0,1.28,ink)
-  star(c,-2,-3,3.53)
+  for(let i=0;i<=15;i++)edge(c,[0,-8*i],[146,-8*i],.77,'#44849269')
+  edge(c,[0,-122],[0,0],1.43,ink);edge(c,[0,0],[149,0],1.43,ink)
+  const trace=new Path2D()
+  const u=ease(62.52,66.96,t)
+  for(let i=0;i<96*u;i++){
+    const [x,y]=trajectory(i/96)
+    trace.lineTo(x*29.2,-8*(y+7))
+  }
+  const [a,b]=trajectory(u),x=a*29.2,y=-8*(b+7)
+  trace.lineTo(x,y)
+  paint(c,trace,null,3.28,'#126573')
+  oval(c,x,y,3.31,3.31,'#f3b94f',0,1.36,ink)
   c.restore()
 }
-function wave(c:C,t:number){
-  const line=new Path2D()
-  for(let x=-176;x<=-20;x+=2)line.lineTo(x,124+8*Math.sin(.154*x-t*3.8)*Math.cos(.038*x+1.6*t))
-  edge(c,[-176,124],[-20,124],.89,'#88623a')
-  paint(c,line,null,1.57,'#33676f')
-}
+
 function result(c:C,t:number){
-  alpha(c,ease(61,61.28,t),()=>{
-    const k=1+.29*pulse(t,61.067,.103)
-    c.translate(99,121);c.rotate(-.041);c.scale(k,k)
-    text(c,'49 / 50',0,10,27,'#933023','900 Gotham','center',143)
+  alpha(c,ease(68.4,68.64,t),()=>{
+    const k=1+.133*pulse(t,68.58,.114)
+    c.translate(99,106);c.rotate(-.049);c.scale(k,k)
+    text(c,'49 / 50',0,10,29,red,'900 Gotham','center',134)
     const circle=new Path2D()
-    circle.ellipse(0,0,69,19,.015,-1.9,-1.9+6.53*ease(61.09,61.39,t))
-    paint(c,circle,null,1.79,'#ae3527')
+    circle.ellipse(0,0,74,23,.015,-1.9,-1.9+6.53*ease(68.61,68.99,t))
+    paint(c,circle,null,2.07,red)
   })
 }
-function checks(c:C,t:number,start:number){
-  for(let row=0;row<5;row++)for(let col=0;col<5;col++){
-    const i=row*10+col+start,[x,y]=square(i)
+function answers(c:C,t:number){
+  text(c,'Astra’s answers',99,-106,19.5,ink,'900 Gotham','center',161)
+  for(let i=0;i<50;i++){
+    const [x,y]=square(i)
     const p=pulse(t,markTime(i),.081)
-    box(c,x-12.9,y-12.93,25.8,25.8,1.53,'#fff6d99c',.96,'#747261a8')
-    if(p>.01)alpha(c,p,()=>oval(c,x,y,15,15,'#ffa93d42'))
+    box(c,x-7.46,y-10.4,14.92,20.8,1.52,'#fff6d99c',.96,'#747261a8')
+    if(p>.01)alpha(c,p,()=>oval(c,x,y,9,12,'#ffa93d62'))
   }
+  marks(c,t)
+  result(c,t)
 }
 
 // Fold the corner toward the camera before the following paperwork enters.
 function lift(c:C,t:number){
-  const u=ease(62.32,63.74,t)
+  const u=ease(70.28,71.74,t)
   if(!u)return
   const x=197-174*u,y=143-249*u
   const bend=`M${x} 143Q${197-92*u} ${143-116*u} 197 ${y}`
@@ -85,27 +106,24 @@ function lift(c:C,t:number){
 
 export const notebook:Shot=(c,w,h,t,a)=>{
   const {x,y,unit}=composition(w,h)
-  const open=ease(55.85,56.54,t),turn=Math.PI*open
-  const rest=ease(56.42,60.94,t),lifted=ease(62.19,63.89,t)
+  const open=ease(61.85,62.56,t),turn=Math.PI*open
+  const rest=ease(62.44,68.94,t),lifted=ease(70.19,71.89,t)
   const size=unit*(1+.028*rest+.53*lifted)
   c.save();c.translate(x-52*unit*lifted,y+unit*(5*rest-47*lifted));c.scale(size,size)
   c.rotate(mix(-.028,.016,rest)*open+.15*lifted)
-  spot(c,0,153,291,38,'#251117e3','#2a141c74','#28142700')
-  leaf(c,1)
-  text(c,'Physics',98,-93,29,ink,'700 Gotham','center',146)
-  checks(c,t,5)
+  alpha(c,ease(61.85,62.03,t),()=>{
+    spot(c,0,153,291,38,'#251117e3','#2a141c74','#28142700')
+    leaf(c,1)
+    answers(c,t)
+  })
   if(open>.5){
     c.save();c.scale(-Math.cos(turn),1);c.transform(1,.028*Math.sin(turn),0,1,0,0)
-    leaf(c,-1);orbits(c,t);wave(c,t);checks(c,t,0)
+    leaf(c,-1);problem(c,t)
     c.restore()
   }else if(open<.5){
     c.save();c.scale(1.04*Math.cos(turn),1.04);c.transform(1,-.028*Math.sin(turn),0,1,0,0)
     cover(c,a['sky-bindings'],count-1)
     c.restore()
-  }
-  if(t>=56.54){
-    marks(c,t)
-    result(c,t)
   }
   pencilPass(c,t)
   lift(c,t)
