@@ -120,3 +120,16 @@ test('Each clock period lights exactly one square pulse on the die',()=>{
   assert.equal(clockTime(1,hit.multiplier[1]),0)
   assert.equal(clockTime(1,hit.multiplier[2]),1)
 })
+
+import {hammer} from '../src/november/crossing/exchange.ts'
+test('A rigid Nasdaq striker touches the rim once, on the bell cue',()=>{
+  const length=Math.hypot(136-159,-60+1)
+  for(let frame=-90;frame<86;frame++){
+    const [x,y]=hammer(hit.bell+frame/60)
+    near(Math.hypot(x-159,y+1),length)
+    if(frame===0){
+      near(x-14,122)
+      near(y,-60)
+    }else assert.ok(x-14>122)
+  }
+})
