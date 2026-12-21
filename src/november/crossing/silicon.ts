@@ -1,11 +1,13 @@
 import {type C,type Point,type as text,TAU,ease,mix,oval,paint,pulse,spot,tint,windowed} from '../../overture/paint.ts'
 import {pins} from '../../june/package.ts'
+import {filament} from '../../july/frame.ts'
 import {rackView} from './elements.ts'
 import {focus,track,dissolve,line,halo,shine,rule,screw,source} from './stage.ts'
 import type {Shot} from '../art.ts'
 import {hit} from './timing.ts'
 
 const amber='#ffd179',aqua='#83fff3'
+const terminal:Point=[188,118]
 export function packageView(w:number,h:number,t:number){
   // Match the package in the socket down to its angle, pitch and apparent
   // width. From there push forward to the copper inside the central die.
@@ -21,6 +23,45 @@ export function packageView(w:number,h:number,t:number){
   const angle=track(t,[[95.28,s.angle],[96.71,-.025,.027],[98.79,.027,.017],[100.59,-.089]])
   const x=f.x-f.span*.38*ease(99.11,100.47,t)
   return {x,y:f.y,k:f.span*q/500*.202,tilt,angle}
+}
+
+// The output pad at the lower right of the die becomes the feed roller
+// on the register. Both cameras hold this contact through the change.
+export function outputPad(w:number,h:number,t:number):Point{
+  const v=packageView(w,h,t)
+  const [x,y]=terminal
+  return [v.x+v.k*(x*Math.cos(v.angle)-y*Math.sin(v.angle)),
+    v.y+v.k*v.tilt*(x*Math.sin(v.angle)+y*Math.cos(v.angle))]
+}
+
+function traces(c:C,t:number){
+  const power=windowed(t,95.13,95.54,95.65,96.39)
+  if(power<=0)return
+  dissolve(c,power,()=>{
+    c.globalCompositeOperation='screen'
+    spot(c,0,0,337,337,'#b3e7f97a','#5ce6da11','#0d4fff00')
+    // Four banks of copper run from the package leads to the exposed
+    // die. Follow their elbows and shorten the paths toward the center.
+    for(let i=0;i<4;i++){
+      for(let j=-2;j<=2;j++){
+        const out=j*47.2,inner=j*19.34
+        const start=j===0?-305:-361
+        const from=-261+Math.abs(j)*10
+        const to=from+Math.abs(out-inner)
+        const point=(s:number):Point=>{
+          const y=mix(start,-183,s)
+          return [mix(out,inner,j===0?1:Math.max(0,Math.min(1,(y-from)/(to-from)))),y]
+        }
+        const u=ease(95.12+.033*i,95.68+.051*i+.046*Math.abs(j),t)
+        if(u>0&&u<1){
+          filament(c,point,Math.max(0,u-.39),u,j?'#ffdc87':'#a0fff2',2.41,11)
+          halo(c,...point(u),17,17,j?'gold':'cyan')
+        }
+        dissolve(c,ease(.87,1,u),()=>halo(c,...point(1),22,22))
+      }
+      c.rotate(TAU/4)
+    }
+  })
 }
 
 function fan(c:C,t:number){
@@ -144,25 +185,16 @@ export const silicon:Shot=(c,w,h,t,a)=>{
   c.rotate(v.angle)
   fan(c,t)
   c.drawImage(source(a.chip),-500,-500,1000,1000)
-  const pulseOut=windowed(t,95.13,95.54,95.65,96.39)
-  dissolve(c,pulseOut,()=>{
-    c.globalCompositeOperation='screen'
-    spot(c,0,0,337,337,'#b3e7f97a','#5ce6da11','#0d4fff00')
-    for(let j=0;j<4;j++){
-      const f=ease(95.11,95.79,t)
-      const x=mix(-310,83,f),y=mix(-324,-143,f)
-      line(c,[x-39,y],[x,y],3.8,'#ffe488')
-      c.rotate(TAU/4)
-    }
-  })
+  traces(c,t)
   field(c,t)
-  const u=ease(98.53,100.49,t)
+  const u=ease(98.91,99.691,t)
   if(u){
-    const x=-13+u*531
-    line(c,[-13,115],[x,115],12,'#0d1e27')
-    line(c,[-13,115],[x,115],5.6,aqua)
-    line(c,[-13,115],[x,115],1.8,'#fffde8')
-    shine(c,x,115,73,ease(0,.14,u))
+    const x=mix(-13,terminal[0],u)
+    const y=mix(115,terminal[1],ease(151,177,x))
+    line(c,[-13,115],[x,y],12,'#0d1e27')
+    line(c,[-13,115],[x,y],5.6,aqua)
+    line(c,[-13,115],[x,y],1.8,'#fffde8')
+    shine(c,x,y,57+48*pulse(t,99.691,.154),ease(0,.14,u))
   }
   c.restore()
 }

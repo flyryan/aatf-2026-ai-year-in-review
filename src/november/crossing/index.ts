@@ -1,4 +1,4 @@
-import {type C,ease,mix,sheet,spot,tint} from '../../overture/paint.ts'
+import {type C,ease,sheet,spot} from '../../overture/paint.ts'
 import {reveal} from '../../july/frame.ts'
 import {dissolve} from './stage.ts'
 import {elements,observatory,rack} from './elements.ts'
@@ -8,7 +8,7 @@ import {hit} from './timing.ts'
 import {cosmos} from './cosmos.ts'
 import {mill,throughAxle,lensOfGlass} from './mill.ts'
 import {silicon,packageView} from './silicon.ts'
-import {exchange} from './exchange.ts'
+import {exchange,counter,printOverChip} from './exchange.ts'
 import {still} from '../timing.ts'
 import type {Shot} from '../art.ts'
 export {assets,shots} from './assets.ts'
@@ -54,17 +54,6 @@ function ruleOfLight(c:C,b:C,t:number,w:number,h:number,u:number){
   c.drawImage(b.canvas,0,0)
 }
 
-function scan(c:C,b:C,w:number,h:number,u:number){
-  const edge=mix(1.37,-.37,u)*w
-  const g=tint(b,edge+w*.12,h*.51,edge-w*.12,h*.49,'#000','#000a','#0002','#0000')
-  b.save()
-  b.globalCompositeOperation='destination-in'
-  b.fillStyle=g
-  b.fillRect(0,0,w,h)
-  b.restore()
-  c.drawImage(b.canvas,0,0)
-}
-
 const scenes:Shot[]=[elements,office,filing,cosmos,mill,elements,silicon,exchange]
 const cuts=[
   [62.65,63.38],[66.64,67.44],[72.61,73.45],[80.13,81.18],
@@ -89,7 +78,8 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
   const layer=second
   layer.clearRect(0,0,w,h)
   layer.save()
-  scenes[i+1](layer,w,h,t,a,low)
+  const incoming=i===6?counter:scenes[i+1]
+  incoming(layer,w,h,t,a,low)
   layer.restore()
   const u=ease(cut[0],cut[1],t)
   switch(i){
@@ -109,6 +99,6 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
       reveal(c,layer,chip.x,chip.y,u,.13)
       break
     }
-    default:scan(c,layer,w,h,u)
+    case 6:printOverChip(c,layer,w,h,t,u)
   }
 }

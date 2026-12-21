@@ -1,6 +1,8 @@
 import {type C,type Point,type as text,ease,mix,oval,paint,pulse,sheet,spot,tint,windowed} from '../../overture/paint.ts'
 import {room,enter} from '../../october/studio.ts'
 import {at} from '../../august/stage.ts'
+import {lens} from '../../march/camera.ts'
+import {outputPad} from './silicon.ts'
 import {River} from '../../riemann/river.ts'
 import {view,vignette} from '../../riemann/light.ts'
 import {dissolve,halo,line,metal,motes,outline,rand,rule,screw,shine,track} from './stage.ts'
@@ -94,49 +96,93 @@ function bell(c:C,t:number){
   }
 }
 
-// The curved strip is fed out through the register. Lettering, perforations
-// and highlights all advance by the same amount, with a pause on the price.
-function tape(c:C,t:number){
-  const exit=ease(101.98,103.25,t)
-  const x=track(t,[[99.45,491,-583],[100.21,124,-324],[100.81,3,-55],[101.82,-24,-31],[103.28,-596,-523]])
-  const base=462+103*exit
-  const dy=(s:number)=>6*Math.sin((s+213)*.012+t*.71)-9*Math.sin(s*.006)+.00016*s*s
-  c.save()
-  c.translate(400,base)
-  const strip=new Path2D()
-  for(let j=-37;j<=37;j++)strip.lineTo(18*j,dy(18*j)-36)
-  for(let j=37;j>=-37;j--)strip.lineTo(18*j,dy(18*j)+37)
-  strip.closePath()
-  c.save();c.translate(1,12)
-  paint(c,strip,'#130d15ad');c.restore()
-  const paper=tint(c,-361,-32,295,10,'#755236','#f9d28e','#fff4d2','#f3da9e','#ffefca','#945636')
-  paint(c,strip,paper,1.9,'#613923')
-  c.save();c.clip(strip)
-  for(let i=-65;i<65;i++){
-    const d=x+i*12
-    rule(c,d,dy(d)-32,5,3.22,1.61,'#73512d')
-    rule(c,d,dy(d)+29,5,3.22,1.61,'#73512d')
-  }
-  for(const j of [-1,0,1]){
-    for(const [word,mid,weight] of [['Anthropic',-96,29],['$83 a share',82,27]] as const){
-      const px=x+j*376+mid
-      c.save();c.translate(px,dy(px));c.rotate((dy(px+1)-dy(px-1))/2)
-      text(c,word,0,9,weight,mid<0?'#48271f':'#16524f','900 Gotham','center',162)
+// A single perforated slip. Its leading corner, the roller rotation and
+// all the letterforms advance together. The strip falls free of the roll
+// at the perforation, under its own weight, as we tilt up to the bell.
+const throat:Point=[574,458],length=384
+export function ticket(t:number){
+  const cycle=t-hit.ticker
+  const feed=track(cycle,[[-.34,0],[-.06,87,632],[.21,268,504],
+    [.67,361,32],[1.69,371,8],[2,length,115]])
+  const age=Math.max(0,cycle-2)
+  const left=throat[0]-feed-115*age-91*age*age
+  const right=left+feed
+  const curve=(x:number)=>5.3*Math.sin((x-213)*.016+t*3.3)+.000431*(x-433)**2
+  const drop=608*age*age
+  const y=(x:number)=>throat[1]+drop+curve(x)-curve(right)+age*.214*(right-x)
+  return {feed,left,right,y}
+}
+function tape(c:C,t:number,bottom:number){
+  const {feed,left,right,y}=ticket(t)
+  const roll=tint(c,557,0,586,0,...metal)
+  // Feed channel and toothed bottom race, set into the register stile.
+  rule(c,553,398,34,124,5,roll,2.4)
+  rule(c,559,411,26,94,2,'#1b0e16',1.93)
+  if(feed>.015&&y(right)-73<bottom){
+    const strip=new Path2D()
+    const n=37
+    strip.moveTo(left,y(left)-27)
+    const corner=Math.min(feed*.5,9)
+    for(let i=0;i<=n;i++){
+      const x=mix(left+corner,right,i/n)
+      strip.lineTo(x,y(x)-36)
+    }
+    for(let i=n;i>=0;i--){
+      const x=mix(left,right,i/n)
+      strip.lineTo(x,y(x)+36)
+    }
+    strip.closePath()
+    c.save();c.translate(2,12)
+    paint(c,strip,'#130d15ad');c.restore()
+    const paper=tint(c,left,-32,left+length,10,'#c49964','#ffe5ab','#fff4d2','#f5dea5','#fff1c5','#b58552')
+    paint(c,strip,paper,2.16,'#613923')
+    c.save();c.clip(strip)
+    for(let i=0;i<32;i++){
+      const d=left+5+i*12
+      for(const side of [-1,1])rule(c,d,y(d)+side*30-1.61,5,3.22,1.61,'#73512d')
+    }
+    for(let i=1;i<73;i++){
+      const d=left+length*rand(i*7)
+      const v=y(d)-33+rand(i*31)*66
+      line(c,[d,v],[d+4*rand(i*59),v+1],.74,'#79432852')
+    }
+    for(const [word,mid,weight] of [['Anthropic',96,29],['$83 a share',275,27]] as const){
+      const x=left+mid
+      c.save();c.translate(x,y(x));c.rotate(Math.atan((y(x+1)-y(x-1))/2))
+      text(c,word,0,9,weight,mid<170?'#48271f':'#16524f','900 Gotham','center',160)
       c.restore()
     }
-    const dot=x+j*376-8
-    oval(c,dot,dy(dot),3.62,3.6,'#a0582c')
+    const dot=left+185
+    oval(c,dot,y(dot),3.62,3.6,'#a0582c')
+    c.restore()
   }
-  c.restore()
-  c.restore()
+  rule(c,569,406,17,104,4,roll,1.85)
+  for(let i=0;i<5;i++){
+    const a=feed/8+i*1.257
+    if(Math.cos(a)<0)continue
+    line(c,[577+7*Math.sin(a),416],[577+7*Math.sin(a),499],1.42,'#533820')
+  }
+  for(const y of [408,508]){
+    rule(c,556,y-5,34,10,3,tint(c,0,y-5,0,y+5,...metal),1.72)
+    c.save();c.translate(569,y);c.rotate(-feed/39);screw(c,0,0,5.73);c.restore()
+  }
+  shine(c,...throat,41,pulse(t,99.742,.15))
 }
 function exchangeView(w:number,h:number,t:number){
   const z=track(t,[[99.52,1.28,-.25],[100.78,1.068,-.084],[101.75,.962,-.22],[102.75,.849],[103.43,1.092,.196],[104.42,1.125,.077],[105.49,1.32]])
   const y=track(t,[[99.5,459],[100.7,450,-16],[101.77,387,-122],[102.71,279,-32],[103.58,265,-10],[105.49,248]])
   const x=track(t,[[99.62,452,-72],[100.88,401,-14],[102.35,399],[103.43,419,4],[105.3,384,-41]])
-  return room(w,h,x*1.25,y*1.25,509,422,z,.717,.49,.61)
+  const frame=room(w,h,x*1.25,y*1.25,509,422,z,.717,.49,.61)
+  if(t<100.62){
+    const hold=1-ease(99.786,100.62,t)
+    const [u,v]=at(frame,throat[0]*1.25,throat[1]*1.25)
+    const [padX,padY]=outputPad(w,h,t)
+    frame.left+=(u-padX)*hold*frame.width/w
+    frame.top+=(v-padY)*hold*frame.width/w
+  }
+  return frame
 }
-const register:Shot=(c,w,h,t,a)=>{
+export const counter:Shot=(c,w,h,t,a)=>{
   const f=exchangeView(w,h,t)
   enter(c,f,a.exchange)
   c.scale(1.25,1.25)
@@ -148,9 +194,35 @@ const register:Shot=(c,w,h,t,a)=>{
   c.restore()
   bell(c,t);arm(c,t)
   c.restore()
-  if(t<103.25)tape(c,t)
   c.restore()
   motes(c,w,h,t,at(f,500,368),Math.min(w,h)*.63)
+}
+
+export function printer(w:number,h:number,t:number){
+  const frame=exchangeView(w,h,t)
+  const [x,y]=at(frame,throat[0]*1.25,throat[1]*1.25)
+  const advance=ticket(t).feed*1.25*w/frame.width
+  return {frame,x,y,advance}
+}
+function receipt(c:C,frame:ReturnType<typeof exchangeView>,t:number){
+  c.save()
+  lens(c,frame)
+  c.scale(1.25,1.25)
+  tape(c,t,(frame.top+frame.h*frame.width/frame.w)/1.25)
+  c.restore()
+}
+export function printOverChip(c:C,b:C,w:number,h:number,t:number,u:number){
+  const {frame,x,y,advance}=printer(w,h,t)
+  const shift=.114*w,edge=shift+advance*.94+Math.hypot(w,h)*u**4
+  const g=b.createRadialGradient(x+shift,y,edge*.67,x+shift,y,edge*1.11)
+  g.addColorStop(0,'#000');g.addColorStop(1,'#0000')
+  b.save()
+  b.globalCompositeOperation='destination-in'
+  b.fillStyle=g
+  b.fillRect(0,0,w,h)
+  b.restore()
+  dissolve(c,ease(0,.19,u),()=>c.drawImage(b.canvas,0,0))
+  dissolve(c,ease(0,.105,u),()=>receipt(c,frame,t))
 }
 
 let river:River|undefined
@@ -201,7 +273,10 @@ export function onRiver(c:C,w:number,h:number,t:number,a:Parameters<Shot>[4]){
 
 let layer:C|undefined
 export const exchange:Shot=(c,w,h,t,a,low)=>{
-  if(t<105.18)register(c,w,h,t,a,low)
+  if(t<105.18){
+    counter(c,w,h,t,a,low)
+    receipt(c,exchangeView(w,h,t),t)
+  }
   if(t<=103.925)return
   if(t>=105.18){
     onRiver(c,w,h,t,a)

@@ -9,8 +9,8 @@ import {hit} from '../src/november/crossing/timing.ts'
 import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
 import {glintPoint,groove,plateMotion} from '../src/november/crossing/office.ts'
 import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
-import {packageView,wave,clockTime} from '../src/november/crossing/silicon.ts'
-import {hammer} from '../src/november/crossing/exchange.ts'
+import {packageView,wave,clockTime,outputPad} from '../src/november/crossing/silicon.ts'
+import {hammer,printer,ticket} from '../src/november/crossing/exchange.ts'
 import {glint,pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
 import {stateOfGas} from '../src/november/crossing/cosmos.ts'
 
@@ -158,6 +158,43 @@ test('Each clock period lights exactly one square pulse on the die',()=>{
   assert.equal(clockTime(0,hit.multiplier[1]),1)
   assert.equal(clockTime(1,hit.multiplier[1]),0)
   assert.equal(clockTime(1,hit.multiplier[2]),1)
+})
+
+test('The output pad meets a real feed roller and one slip clears the register before the bell',()=>{
+  const start=hit.ticker
+  let advance=0
+  for(let i=0;i<=200;i++){
+    const t=start-.34+i/60
+    const {feed,left,right,y}=ticket(t)
+    assert.ok(feed>=advance&&feed<=384)
+    near(right-left,feed)
+    advance=feed
+    if(t<=start+2){
+      near(right,574)
+      near(y(right),458)
+    }else{
+      assert.ok(right<574&&y(right)>458)
+    }
+  }
+  for(const [w,h] of sizes){
+    for(let t=99.62;t<=99.786;t+=1/60){
+      const {x,y}=printer(w,h,t)
+      const [u,v]=outputPad(w,h,t)
+      near(x,u);near(y,v)
+    }
+    for(const t of [100.7,101,101.5,101.9]){
+      const {frame}=printer(w,h,t)
+      const {left,right,y}=ticket(t)
+      for(const x of [left+14,right-14])inShot(frame,[x*1.25,y(x)*1.25])
+    }
+    const t=hit.bell-.15
+    const {frame}=printer(w,h,t)
+    const {left,right,y}=ticket(t)
+    for(let x=left;x<=right;x+=12){
+      const [,v]=at(frame,x*1.25,(y(x)-36)*1.25)
+      assert.ok(v>h)
+    }
+  }
 })
 
 test('A rigid Nasdaq striker touches the rim once, on the bell cue',()=>{
