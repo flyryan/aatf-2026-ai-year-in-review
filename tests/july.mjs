@@ -232,8 +232,9 @@ test('One incident log connects both refusals and the local investigation',()=>{
   assert.doesNotMatch(sentence(earlier.lines),/GPT/)
   const stat=news.filter(item=>sentence(item.lines).includes('17,000'))
   assert.deepEqual(stat.map(item=>item.at),[july.local])
-  assert.match(stat[0].day,/switched to GLM-5\.2/)
-  assert.match(sentence(stat[0].lines),/open-weight model analyzed 17,000\+ log entries/)
+  // With the heading hidden, we still need to know which model did
+  // the work Claude declined, whose logs it read and how long it took.
+  assert.match(sentence(stat[0].lines),/Open-weight GLM-5\.2 analyzed Hugging Face’s 17,000\+ log entries in hours instead of days/)
 })
 
 test('All four corners of the question, replies and findings clear the headline and player controls',()=>{

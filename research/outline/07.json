@@ -65,7 +65,7 @@
       "film": {
         "order": 5,
         "seconds": 22,
-        "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nHugging Face asked Claude Opus and Fable to analyze its logs. Both refused.\nThe open-weight model analyzed 17,000+ log entries in hours instead of days.",
+        "line": "OpenAI models escaped a sandbox and broke into Hugging Face to get test answers.\nHugging Face asked Claude Opus and Fable to analyze its logs. Both refused.\nOpen-weight GLM-5.2 analyzed Hugging Face’s 17,000+ log entries in hours instead of days.",
         "move": "The spark breaks the glass and opens the safe, exposing the test papers. Pan to the security team’s terminal. Keep the incident log and the request in view as Opus and Fable each refuse. The team runs GLM-5.2 on its own servers and reconstructs the attack.",
         "sound": "Glass scatters across the floor. The wheel rattles and the bolts slide free. The door swings open and settles before the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.",
         "cues": [
