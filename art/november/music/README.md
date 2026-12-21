@@ -8,7 +8,7 @@ From 0:37.5 each of the five demonstrations gets one note of the theme, D, E, F�
 
 [No Push](NoPush.abc) enters on the second beat of Tomorrow’s last bar at 4:31.0875. The [choir and organ](../../../tools/november-audio/spire.py) carry the E major chord through the spire. The downbeat falls on the first glint at 4:32.37. Play the first ten bars one whole tone above the lead sheet. The music returns to D for the star, reaches 150 beats per minute at the haiku and holds that tempo through the last frame.
 
-The cellos follow Ben’s switches. Clarinet and oboe answer across the green. Nine pizzicati follow the ball into the next scene. As the sample tray slides in, the orchestra plays the five notes once more. The first drop meets the high D. The chapter ends on a tied A, half a beat before bar 42. December’s first downbeat is 0.20 seconds into the month.
+The cellos follow Ben’s switches. Clarinet and oboe answer across the green. Nine pizzicati travel from the centre of the pizza box clockwise around the edge. As the sample tray slides in, the orchestra plays the five notes once more. The first drop meets the high D. The chapter ends on a tied A, half a beat before bar 42. A second group of strings runs up to the B above it. That B falls on December’s first downbeat, 0.20 seconds into the month.
 
 ## Perform the score
 

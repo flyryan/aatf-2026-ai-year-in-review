@@ -289,8 +289,10 @@ class Movement:
                 self.play(name, 4*bar+2*i-.04, n, g+.63*np.sin(i*.77), 2.08, attack=.116,
                           tail=.24, room=.81, shape=1.96)
         if self.second:
+            # Centre first, then clockwise around the box.
+            seats = (0,-1,0,1,1,1,0,-1,-1)
             for i,n in enumerate([62,66,69,74,69,66,62,59,55]):
-                self.play("plucked-violins", 128+i, n, -25.79, .59, room=.54, pan=(i%3-1)*.28)
+                self.play("plucked-violins",128+i,n,-25.79,.59,room=.54,pan=.28*seats[i])
         else:
             for i,n in enumerate((45,50,52,54,57,62)):
                 self.play("harp", 90+i*2, n, -26.12, .88, room=.67)
@@ -330,6 +332,35 @@ class Movement:
                 for k in range(4):
                     pl.kettles(self.at(q+2+.5*k), root if k%2 else fifth, g-13.62+1.76*k, True)
 
+    def run(self):
+        # Keep the tied A on top. A second group of strings takes a run
+        # at the note above it and doesn't get there until December.
+        if not self.second:
+            return
+        strides = [
+            (152, [50,54,57,62,54,57,62,66]),
+            (156, [49,52,57,61,52,57,61,64]),
+            (160, [47,50,54,59,50,54,59,62]),
+            (164, [45,50,55,59,50,55,59,62]),
+            (168, [45,52,57,61,52,57,61,64]),
+            (172, [43,50,55,59,50,55,59,62]),
+        ]
+        for q, notes in strides:
+            for i, note in enumerate(notes):
+                t = q+.5*i
+                weight = min(1,(t-152)/15,(176-t)/6)
+                g = -28.6+6.1*weight+(1.47 if i in (0,3,6) else 0)
+                self.play("short-cellos",t+.215,note,g,.32,tail=.081,pan=.19)
+                self.play("short-violas",t+.228,note+12,g-1.51,.27,tail=.081,pan=-.22)
+                self.play("piano",t+.251,note,g-2.04,.63,tail=.21,room=.54)
+        climb = [59,62,66,69,67,69,71,74,71,74,76,79,83,81,76,73,69,71,73,76]
+        for j,n in enumerate(climb):
+            q = 162+.5*j
+            g = -22.8+3.7*np.sin(np.pi*j/len(climb))
+            self.play("violins-soft",q-.062,n,g,.56,attack=.061,tail=.154,room=.82,pan=.19)
+            self.play("flute",q-.037,n,g-2.1,.52,attack=.052,tail=.12,room=.89)
+            self.play("harp",q-.014,n-12,g-.81,.82,tail=.41,room=.76)
+
     def perform(self):
         # Play long enough for December to pick up the performance.
         # April's release envelope then lies outside the picture.
@@ -342,7 +373,7 @@ class Movement:
             return (seed, play)
 
         schedule = [part(fn, 20261100+10*self.second+i) for i, fn in enumerate((
-            self.pickup, self.line, self.long_bows, self.motion, self.replies, self.pulse, october.stage
+            self.pickup, self.line, self.long_bows, self.motion, self.replies, self.pulse, self.run, october.stage
         ))]
         bars = list(arcs[self.second])
         width = np.interp(list(arcs[self.second].values()), [.3,1.11], [.81,1.25])
