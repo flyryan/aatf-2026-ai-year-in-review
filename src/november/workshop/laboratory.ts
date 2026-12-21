@@ -36,9 +36,17 @@ export function labView(w:number,h:number,t:number){
     mix(sw,294,close),mix(sh,243,close))
 }
 
+// Keep the three reported settings distinct. During the intervening
+// lifts only the demonstration count changes.
+export function readings(t:number,n:number):[string,string,number][]{
+  return [
+    ['0 demos','40%',1],
+    ['1 demo','71%',ease(hits.examples[0],hits.examples[0]+.08,t)],
+    [n===5?'5 demos':n+' of 5 demos',n===5?'95%':'',ease(hits.examples[1],hits.examples[1]+.13,t)]
+  ]
+}
+
 function score(c:C,t:number,n:number){
-  // Report only the three measured settings. The intermediate lamps
-  // record demonstrations, never interpolated success rates.
   c.save();c.translate(406,406);c.transform(1,.039,.027,1,0,0)
   spot(c,11,103,152,24,'#301819e2','#412a1a00')
   for(const x of [-75,76])box(c,x-9.5,91,20,16,4,'#19202a',1.9,ink)
@@ -46,26 +54,24 @@ function score(c:C,t:number,n:number){
   box(c,-107,-98,213,195,13,tint(c,-102,-89,76,72,'#56616a','#121f2f','#314c52'),2.71,ink)
   box(c,-101,-92,201,183,9,null,1.2,'#af8d63')
   for(const x of [-96,95])for(const y of [-86,85])screw(c,x,y,3.31,x+y)
-  label(c,'50 tasks',0,-67,28.2,bone,'900 Gotham')
+  const on=windowed(t,36.425,36.592,41.427,41.604)
+  alpha(c,on,()=>label(c,'50 tasks',0,-67,28.2,bone,'900 Gotham'))
   for(const [i,start] of hits.examples.entries()){
     const x=-62+31*i,y=-37
     oval(c,x,y,7.1,7.1,brass(c,x-6,y-7,x+7,y+9),0,1.31,ink)
     oval(c,x,y,5.35,5.35,'#18242e')
-    alpha(c,ease(start-.07,start+.037,t),()=>{
+    alpha(c,on*ease(start-.07,start+.037,t),()=>{
       oval(c,x,y,5.1,5.1,gold)
       flare(c,x,y,17.3,'#ffcd78',.38+.62*pulse(t,start,.154))
     })
   }
   edge(c,[-82,-22],[82,-22],.9,'#cdaa77')
-  const rows:[string,string,number][]=[
-    ['0 demos','40%',1],['1 demo','71%',ease(hits.examples[0]-.06,hits.examples[0],t)],
-    [n+' demos',n===5?'95%':'',ease(hits.examples[1],hits.examples[1]+.13,t)]]
-  rows.forEach(([title,value,opacity],j)=>{
+  readings(t,n).forEach(([title,value,opacity],j)=>{
     const y=-2+j*32
     const goal=j===2&&n===5
-    alpha(c,opacity,()=>{
-      label(c,title,-86,y,19.7,goal?gold:bone,'700 Gotham',97,'left')
-      label(c,value,85,y,24.3,goal?gold:j===1?jade:bone,'900 Gotham',73,'right')
+    alpha(c,on*opacity,()=>{
+      label(c,title,-86,y,19.7,goal||!value?gold:bone,'700 Gotham',value?97:171,'left')
+      if(value)label(c,value,85,y,24.3,goal?gold:j===1?jade:bone,'900 Gotham',73,'right')
       if(goal)alpha(c,pulse(t,40.81,.16),()=>spot(c,52,y,53,18,'#ffcf723f','#f7a92200'))
     })
   })

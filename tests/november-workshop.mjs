@@ -145,7 +145,20 @@ test('The Paris pen writes on the cue and the finger never presses the switch',(
   }
 })
 
-import {shoulder,upper,lower,practice,labView} from '../src/november/workshop/laboratory.ts'
+import {shoulder,upper,lower,practice,labView,readings} from '../src/november/workshop/laboratory.ts'
+
+test('The test rig shows measured rates only for zero, one and five demonstrations',()=>{
+  for(let i=0;i<=720;i++){
+    const t=36+i/120,n=practice(t).n
+    const shown=readings(t,n).filter(([,,a])=>a>0)
+    const rates=shown.filter(([,value])=>value).map(([title,value])=>[title,value])
+    const expected=[['0 demos','40%']]
+    if(t>hits.examples[0])expected.push(['1 demo','71%'])
+    if(n===5)expected.push(['5 demos','95%'])
+    assert.deepEqual(rates,expected)
+    if(t>hits.examples[1]&&n<5)assert.equal(shown.at(-1)[0],n+' of 5 demos')
+  }
+})
 
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 test('All five grasps keep both jaws against the lifted piece with fixed arm lengths',()=>{
