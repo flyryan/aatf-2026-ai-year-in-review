@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review
 
-[**Watch the film**](https://2026.aatf.ai/) · Through October · 20:04 · [Start October at 15:05](https://2026.aatf.ai/#t=905) · [Run it locally](#run-it-locally)
+[**Watch the film**](https://2026.aatf.ai/) · Through November · 26:12 · [Start November at 20:04](https://2026.aatf.ai/#t=1204) · [Run it locally](#run-it-locally)
 
 The [first 32 seconds](https://2026.aatf.ai/#t=1) take us back to the last line of our 2025 review. “2026 will be faster.” Skunky copies the prediction into his notebook. You can still see it there when he starts counting agents.
 
@@ -24,7 +24,7 @@ In the first version, his arms disappeared below the frame. The paws at the keyb
 
 ## Follow a detail through the film
 
-**The windmill.** At [3:10](https://2026.aatf.ai/#t=190) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=601), [August](https://2026.aatf.ai/#t=670) and [September](https://2026.aatf.ai/#t=725), always starting where the marble last stopped. To open the bridge, you have to ring both bells. Turn one brass wheel and its neighbors turn the other way. The [rules and shortest solution](research/windmill.md) explain how it works and what an ARC-AGI-3 score measures.
+**The windmill.** At [3:10](https://2026.aatf.ai/#t=190) a marble leaves its cup. The puzzle returns in April, [July](https://2026.aatf.ai/#t=601), [August](https://2026.aatf.ai/#t=670) and [September](https://2026.aatf.ai/#t=725), always starting where the marble last stopped. Ring both bells to open the bridge. In [November](https://2026.aatf.ai/#t=1293), the marble crosses on its 24th move and the sails turn. The [rules and shortest solution](research/windmill.md) explain how it works and what an ARC-AGI-3 score measures.
 
 **The music.** Listen to the [opening](https://2026.aatf.ai/#t=38), then [July’s train](https://2026.aatf.ai/#t=530). The [lead sheet](art/july/July.abc) gives the tune. The [cue sheet](art/july/music.md) marks the moment the cellos take over the rhythm of the wheels.
 
@@ -46,7 +46,7 @@ Open `AATF-2026-Film.html` to watch offline. The artwork, fonts and score are in
 
 To work on a chapter, switch to `dev` and run `npm run dev`. Open `/august.html` or `/september.html` on the local server. Those editing cuts start at Skunky’s desk. Add 32 seconds to find the same shot in the public film.
 
-The [October scene guide](tools/scene-guide/README.md) pairs the landscape export with a private review notebook. Press **N** to pause and leave a note at the current time.
+Run `npm run november:guide` with the November landscape export to build the [private scene guide](tools/scene-guide/README.md). Press **N** to pause and leave a note at the current time.
 
 ## Release a cut
 
