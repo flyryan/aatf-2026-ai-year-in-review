@@ -144,3 +144,30 @@ test('The Paris pen writes on the cue and the finger never presses the switch',(
     }
   }
 })
+
+import {shoulder,upper,lower,practice,labView} from '../src/november/workshop/laboratory.ts'
+
+const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+test('All five grasps keep both jaws against the lifted piece with fixed arm lengths',()=>{
+  for(let i=0;i<=720;i++){
+    const t=36+i/120,p=practice(t)
+    assert.ok(Math.abs(distance(shoulder,p.bend)-upper)<1e-8)
+    assert.ok(Math.abs(distance(p.bend,p.wrist)-lower)<1e-8)
+    if(p.lift>0){
+      assert.equal(p.gap,48)
+      assert.equal(p.clearance,0)
+      assert.equal(p.x,p.wrist[0])
+      assert.ok(Math.abs(p.y-p.wrist[1]-129)<1e-10)
+    }
+  }
+  for(const [i,t] of hits.examples.entries()){
+    assert.equal(practice(t).n,i+1)
+    assert.equal(practice(t).gap,48)
+    assert.ok(practice(t+.2).lift>30)
+    for(const [w,h] of formats){
+      safe(labView(w,h,t),[320,343])
+      safe(labView(w,h,t),[489,470])
+    }
+  }
+  assert.equal(practice(42).gap,48)
+})
