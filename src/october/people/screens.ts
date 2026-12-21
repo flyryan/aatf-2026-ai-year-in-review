@@ -2,7 +2,7 @@ import type {Shot} from '../art.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
 import {rand,fract,sat} from '../../stage/math.ts'
-import {room,rectClip,milk,blue,gilt,ebony,tau} from './stage.ts'
+import {room,milk,blue,gilt,ebony,tau} from './stage.ts'
 
 const phosphor='#bdffde'
 
@@ -92,62 +92,5 @@ export const tip:Shot=(c,w,h,t,a,low)=>{
   c.fillStyle='#dfffd418'
   c.fillRect(-130,242*fract(.32*t)-121,260,3)
   c.restore()
-  c.restore()
-}
-
-function message(c:C,y:number,time:number,line1:string,line2:string){
-  const f=ease(-.15,.19,time)
-  alpha(c,f,()=>{
-    c.translate(15,y+(1-f)*28)
-    box(c,0,0,197,62,14,'#d8efef')
-    paint(c,'M0 42L-5 62L16 59Z','#d8efef')
-    label(c,line1,13,26,18,blue,'700 Gotham','left',174)
-    label(c,line2,13,47,18,blue,'700 Gotham','left',174)
-  })
-}
-
-function phone(c:C,t:number){
-  // Keep the screen registered to the long and short edges of the handset.
-  c.transform(1,.219,-.34,1,514,74)
-  rectClip(c,0,0,236,447,25)
-  const warning=ease(100.23,100.66,t)
-  const glow=pulse(t,97.85,.15)+pulse(t,99.1,.15)
-  spot(c,86,170,215,276,'#74ccff36','#9ae5fc00')
-  alpha(c,glow,()=>spot(c,12,138,145,265,'#9fdbff58','#9ae5fc00'))
-  label(c,'Unknown sender',117,58,18,milk,'700 Gotham','center')
-  edge(c,[13,73],[217,73],1,'#aacad26d')
-  c.translate(0,-14*warning)
-  message(c,107,t-97.85,'We have a job','for you.')
-  message(c,182,t-99.10,'Just pay a fee','to get started.')
-  alpha(c,warning,()=>{
-    c.translate(11,271+(1-warning)*90-4*pulse(t,100.53,.12))
-    box(c,0,5,215,133,16,'#0e1820')
-    box(c,0,0,215,133,16,tint(c,0,8,0,124,'#ffe9b1','#ffbd72'))
-    paint(c,'M107 12L128 49H86Z',null,3,'#582820')
-    edge(c,[107,25],[107,34],3.6,'#582820')
-    oval(c,107,41,2,2,'#582820')
-    label(c,'Possible scam',107,80,23,'#402424','900 Gotham','center',189)
-    label(c,'Pause before paying.',107,109,17,'#402424','700 Gotham','center',190)
-  })
-  const sheen=mix(-300,490,ease(96.4,103.5,t))
-  c.fillStyle=tint(c,sheen,0,sheen+130,0,'#ffffff00','#ffffff0c','#ffffff00')
-  c.fillRect(-10,0,260,470)
-}
-
-export const scam:Shot=(c,w,h,t,a,low)=>{
-  if(low)t=102.3
-  const near=ease(96.4,99.4,t),down=ease(99.85,101.86,t)
-  room(c,w,h,a['people-coast'],mix(485,575,near)-56*down,mix(312,249,near)+84*down,
-    530-185*near-12*down,478-136*near+44*down,'#201b1c')
-  for(let i=0;i<3;i++){
-    const y=178-182*fract(t*.39+i/3),x=189+i*26+6*Math.sin(t*1.9+i*5)
-    alpha(c,.26*Math.sin(Math.PI*fract(t*.39+i/3)),()=>{
-      const p=new Path2D()
-      p.moveTo(x,y)
-      p.bezierCurveTo(x-10,y-33,x+26,y-44,x+11,y-88)
-      paint(c,p,null,3.7,tint(c,0,y,0,y-76,'#fff5d900','#fff4d5','#fff5d900'))
-    })
-  }
-  phone(c,t)
   c.restore()
 }

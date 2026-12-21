@@ -1,4 +1,4 @@
-export {tip,scam} from './screens.ts'
+export {tip} from './screens.ts'
 export {printer} from './printer.ts'
 export {letter,scion} from './paper.ts'
 export {cornhole} from './court.ts'
@@ -11,7 +11,6 @@ export const assets:Record<string,string[]>={
   letter:['people-appeal'],
   scion:['people-exchange'],
   cornhole:['people-gym','people-player','people-apollo'],
-  scam:['people-coast'],
   patient:['people-clinic','people-reader'],
   hiring:['people-reception'],
   php:['people-midnight'],
