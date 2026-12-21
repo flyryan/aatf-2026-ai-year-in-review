@@ -105,8 +105,8 @@
       }
     },
     {
-      "title": "Claude matched professional work on 99 of 240 freelance projects in a test",
-      "copy": "Experts compared submissions with work clients had paid for. A year ago, the best AI met that standard on 2.5% of the projects. On the same Remote Labor Index, Fable 5.2 met it on 41.25%.",
+      "title": "Claude met client requirements as well as freelancers on 41% of projects",
+      "copy": "On the Remote Labor Index, experts compared work by Claude Fable 5.2 with work clients paid freelancers to do. They checked how well each submission met the same brief, from video editing to 3D modeling. Claude matched or beat the professional standard on 41.25% of projects, up from 2.5% for the best model a year earlier.",
       "refs": [
         "freelance"
       ],
@@ -114,12 +114,12 @@
         "order": 8,
         "option": 9,
         "seconds": 7,
-        "line": "Claude matched paid professionals on 99 of 240 freelance projects in a test.",
-        "move": "Two designs sit beside the same brief. One opens into a map of flight paths.",
+        "line": "Claude met client requirements at least as well as freelancers on 41% of test projects.",
+        "move": "A freelancer and Claude each design an airport guide for the same brief. Claude’s opens into a map of flight paths.",
         "sound": "Land three pieces of paper and follow the cover as it opens."
       },
       "notes": [
-        "The airport guide illustrates what it means to work from a brief. The test compared hundreds of projects across different professions."
+        "The two airport guides illustrate the comparison. The test covered work across 23 fields. Scale lists 240 projects, including 10 public examples excluded from leaderboard scoring. Use the published rate instead of inferring a count."
       ]
     },
     {

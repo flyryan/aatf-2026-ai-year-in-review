@@ -100,6 +100,12 @@ test('Both decisions are revealed on contact, including on a reduced-motion seek
   assert.ok(plateMotion(deskTime(freeze(back.start),1)).lift<.01)
 })
 
+test('The work comparison names both the client’s criterion and the reported rate',()=>{
+  assert.match(script(cards.brief),/Claude met client requirements at least as well as freelancers on 41% of test projects/)
+  assert.match(cards.brief.action,/freelancer.*Claude.*airport guide.*same brief/i)
+  assert.doesNotMatch(script(cards.brief),/99 of 240/)
+})
+
 test('The implant demonstration precedes the trial and the arcade has its own controls',()=>{
   const [demo,trial]=sections('link')
   assert.match(script(demo.card),/GTA VI with Neuralink’s brain implant/)

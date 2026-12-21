@@ -999,11 +999,11 @@ NVIDIA tested GR00T 2 on 50 tasks the robot had never performed. With instructio
 
 Gemini Robotics 2.5 guided the humanoid as it picked up metal brackets and packed them in order. The trial ran on two working production lines, in Hungary and Germany. [Nov 10 · Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/)
 
-### Claude matched professional work on 99 of 240 freelance projects in a test
+### Claude met client requirements as well as freelancers on 41% of projects
 
-Experts compared submissions with work clients had paid for. A year ago, the best AI met that standard on 2.5% of the projects. On the same Remote Labor Index, Fable 5.2 met it on 41.25%.
+On the Remote Labor Index, experts compared work by Claude Fable 5.2 with work clients paid freelancers to do. They checked how well each submission met the same brief, from video editing to 3D modeling. Claude matched or beat the professional standard on 41.25% of projects, up from 2.5% for the best model a year earlier.
 
-The airport guide illustrates what it means to work from a brief. The test compared hundreds of projects across different professions. [Nov 10 · scale.com](https://labs.scale.com/leaderboard/rli) · [November report](https://the-decoder.com/anthropics-fable-5-2-completes-41-percent-of-real-freelance-jobs-up-from-2-5-percent-a-year-ago/) · [AATF · Nov 11](https://news.aatf.ai/?date=2026-11-11&category=news#item-121cf62fd206)
+The two airport guides illustrate the comparison. The test covered work across 23 fields. Scale lists 240 projects, including 10 public examples excluded from leaderboard scoring. Use the published rate instead of inferring a count. [Nov 10 · scale.com](https://labs.scale.com/leaderboard/rli) · [November report](https://the-decoder.com/anthropics-fable-5-2-completes-41-percent-of-real-freelance-jobs-up-from-2-5-percent-a-year-ago/) · [AATF · Nov 11](https://news.aatf.ai/?date=2026-11-11&category=news#item-121cf62fd206)
 
 ### The FAA said AI rerouting saved ten minutes per flight near Washington
 

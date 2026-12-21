@@ -95,6 +95,13 @@ function client(c:C,t:number){
     const y=50+j*27
     box(c,-49,y-6.3,12.6,12.6,1.05,null,1.52,navy)
     label(c,line,-27,y,16.9,navy,'700 Gotham',80,'left')
+    const mark=ease(49.12+j*1.06,49.43+j*1.06,t)
+    if(mark>0){
+      c.save()
+      c.setLineDash([mark*24,28])
+      paint(c,'M-47 '+y+'l4 4 10 -13',null,2.98,'#006b60')
+      c.restore()
+    }
   }
   c.restore()
 }
@@ -128,8 +135,7 @@ function coverA(c:C,t:number){
   for(const y of [-5,2])edge(c,[-74,-5+y],[-16+17*u,-28+y-9*u],2.3,bone)
   plane(c,[1+12*u,-36-9*u],-.71,41,0)
   paint(c,'M-60 49L-25 42L35 54L60 48V103H-60Z','#5f2522')
-  alpha(c,print(t,1),()=>label(c,'A',0,76,28,gold,'900 Gotham'))
-  for(const sign of [-1,1])edge(c,[19*sign,75],[46*sign,75],1.12,gold)
+  alpha(c,print(t,1),()=>label(c,'Freelancer',0,76,18.2,gold,'900 Gotham',108))
   c.restore()
   box(c,-59,-100,118,200,1,null,1,'#7b3028')
 }
@@ -156,8 +162,7 @@ function coverB(c:C,t:number){
   plane(c,[-40+72*Math.cos(theta),18+72*Math.sin(theta)],theta+Math.PI/2,22,0)
   box(c,-58,54,116,47,0,sea)
   edge(c,[-56,54],[56,54],1.52,aqua)
-  alpha(c,print(t,2),()=>label(c,'B',0,76,28,gold,'900 Gotham'))
-  for(const side of [-1,1])edge(c,[19*side,75],[46*side,75],1.12,gold)
+  alpha(c,print(t,2),()=>label(c,'Claude',0,76,18.2,gold,'900 Gotham',108))
   c.restore()
 }
 

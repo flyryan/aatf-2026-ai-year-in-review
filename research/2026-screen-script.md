@@ -860,9 +860,9 @@ A robot arm packs metal brackets on an assembly line. *Carry the previous grip a
 
 **20:19–20:26** · 7 seconds
 
-> Claude matched paid professionals on 99 of 240 freelance projects in a test.
+> Claude met client requirements at least as well as freelancers on 41% of test projects.
 
-Two designs sit beside the same brief. One opens into a map of flight paths. *Land three pieces of paper and follow the cover as it opens.* [Nov 10 · scale.com](https://labs.scale.com/leaderboard/rli)
+A freelancer and Claude each design an airport guide for the same brief. Claude’s opens into a map of flight paths. *Land three pieces of paper and follow the cover as it opens.* [Nov 10 · scale.com](https://labs.scale.com/leaderboard/rli)
 
 **20:26–20:32** · 6 seconds
 

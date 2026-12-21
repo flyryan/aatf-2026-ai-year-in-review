@@ -74,13 +74,13 @@
   "brief": {
     "stamp": "November 10, 2026",
     "lines": [
-      "Claude matched paid",
-      "professionals on",
-      "*99 of 240",
-      "freelance projects",
-      "in a test."
+      "Claude met",
+      "client requirements",
+      "at least as well",
+      "as freelancers on",
+      "*41% of test projects."
     ],
-    "action": "Two designs sit beside the same brief. One opens into a map of flight paths."
+    "action": "A freelancer and Claude each design an airport guide for the same brief. Claude’s opens into a map of flight paths."
   },
   "routes": {
     "stamp": "FAA  ·  November 10",

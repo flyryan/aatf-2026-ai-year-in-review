@@ -4,7 +4,7 @@
     "selected": 429,
     "stories": 485,
     "prior": 99,
-    "words": 11905,
+    "words": 11939,
     "scenes": 207,
     "daily": 475,
     "links": 503,
@@ -8639,8 +8639,8 @@
       "date": "2026-11-10",
       "month": 11,
       "topic": "Evaluation",
-      "title": "Claude matched professional work on 99 of 240 freelance projects in a test",
-      "detail": "Experts compared submissions with work clients had paid for. A year ago, the best AI met that standard on 2.5% of the projects. On the same Remote Labor Index, Fable 5.2 met it on 41.25%.",
+      "title": "Claude met client requirements as well as freelancers on 41% of projects",
+      "detail": "On the Remote Labor Index, experts compared work by Claude Fable 5.2 with work clients paid freelancers to do. They checked how well each submission met the same brief, from video editing to 3D modeling. Claude matched or beat the professional standard on 41.25% of projects, up from 2.5% for the best model a year earlier.",
       "evidence": "Firsthand",
       "sources": [
         {
