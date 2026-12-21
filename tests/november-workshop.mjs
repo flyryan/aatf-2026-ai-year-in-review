@@ -291,3 +291,22 @@ test('All prototype nameplates fit together through the hold and fade before the
     }
   }
 })
+
+import {attention} from '../src/november/workshop/listener.ts'
+
+test('Skunky reacts on three replies and breathes between two blinks, with the face in frame',()=>{
+  for(const [i,t] of hits.speaker.entries()){
+    assert.ok(attention(t).light>.93)
+    assert.equal(attention(t).blink,0)
+    assert.ok(Math.abs(attention(t+.16).listen-[1,-.95,.75][i])<.01)
+    for(const [w,h] of formats){
+      const f=benchView(w,h,t)
+      safe(f,[657,199])
+      safe(f,[847,403])
+      safe(f,[379,496])
+    }
+  }
+  assert.equal(attention(2.89).blink,1)
+  assert.equal(attention(4.24).blink,1)
+  assert.ok(attention(1.36).breath<-.9&&attention(2.49).breath>.9)
+})

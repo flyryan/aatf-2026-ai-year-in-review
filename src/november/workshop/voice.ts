@@ -10,9 +10,9 @@ import {hits} from './timing.ts'
 
 const windowView=(w:number,h:number)=>shot(w,h,652,219,Math.min(149,189*w/h),.5,.5)
 export function benchView(w:number,h:number,t:number){
-  const wide=travel(t,[[1.17,0],[1.63,.255],[2.6,.94],[3.12,1],[3.55,.94],[4.55,.026],[5.1,0]])
-  const x=faceX+103*wide,y=faceY+8-11*wide
-  const f=camera(w,h,x,y,316+166*wide,271+54*wide)
+  const wide=travel(t,[[.79,0],[1.36,.91],[1.65,.94],[2.29,1],[3.32,.973],[3.97,.935],[4.35,.862],[5.24,.145],[5.7,0]])
+  const x=faceX+142*wide,y=faceY+8-11*wide
+  const f=camera(w,h,x,y,316+239*wide,271+61*wide)
   if(t<1.36){
     const start=windowView(w,h),u=ease(.274,1.36,t)
     const width=start.width*(f.width/start.width)**u
@@ -23,7 +23,7 @@ export function benchView(w:number,h:number,t:number){
   const focus=pose(t).world(trace(ease(...hits.trace,t)))
   const move=travel(t,[[4.37,0],[5.25,.076],[5.86,.465],[6.41,1]])
   const k=travel(t,[[4.37,0],[5.4,-.29],[5.92,-.75],[6.46,-1.24],[6.87,-1.59],[7.2,-2.1],[7.57,-3.88]])
-  return camera(w,h,mix(x,focus[0],move),mix(y,focus[1],move),(316+166*wide)*Math.exp(k),(271+54*wide)*Math.exp(k))
+  return camera(w,h,mix(x,focus[0],move),mix(y,focus[1],move),(316+239*wide)*Math.exp(k),(271+61*wide)*Math.exp(k))
 }
 
 // October's exact final camera starts inside the attic window. As we
