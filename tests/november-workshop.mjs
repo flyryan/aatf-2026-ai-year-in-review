@@ -171,3 +171,31 @@ test('All five grasps keep both jaws against the lifted piece with fixed arm len
   }
   assert.equal(practice(42).gap,48)
 })
+
+import {arm,forearm,packing,plantView,release} from '../src/november/workshop/conveyor.ts'
+
+test('Apollo matches the grasp, carries the bracket at belt speed and releases above the open pocket',()=>{
+  for(const [w,h] of formats){
+    const start=at(plantView(w,h,42),536,421)
+    const end=at(labView(w,h,42),616,482)
+    assert.ok(distance(start,end)<1e-9)
+    const tray=packing(hits.landing).tray
+    for(const x of [tray-169,tray+169])safe(plantView(w,h,hits.landing),[x,475])
+  }
+  for(let i=0;i<=600;i++){
+    const t=42+i/120,p=packing(t)
+    assert.ok(Math.abs(distance(p.shoulder,p.bend)-arm)<1e-8)
+    assert.ok(Math.abs(distance(p.wrist,p.bend)-forearm)<1e-8)
+    if(t<=release){
+      assert.equal(p.x,p.wrist[0])
+      assert.equal(p.gap,48)
+      assert.ok(Math.abs(p.y-p.wrist[1]-111)<1e-9)
+    }
+    if(t>=release)assert.ok(Math.abs(p.x-p.seat)<1e-9)
+    if(t<hits.landing)assert.ok(p.lift>0)
+    else assert.ok(p.lift>=0&&p.lift<3)
+  }
+  const apex=packing(release).lift
+  assert.equal(packing(hits.landing).lift,0)
+  assert.ok(Math.abs(packing((release+hits.landing)/2).lift-.75*apex)<1e-8)
+})
