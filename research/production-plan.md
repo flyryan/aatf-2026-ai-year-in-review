@@ -272,7 +272,7 @@ Listen to each finished chapter with the picture, first in stereo and then in mo
 ## Production order
 
 1. **Read the outline aloud**  
-   Check each name, date, verb and comparison against its source. Each headline should identify the event without relying on the art. Keep the two mathematical statements and the independent checking records beside the narration.
+   Check each name, date, verb and comparison against its source. Read the main captions in order with the artwork and small headings hidden. Can a first-time viewer tell who did what and why it matters? Introduce people by name and role before using a pronoun. If the story returns several minutes later, name the person again. Keep the two mathematical statements and the independent checking records beside the narration.
 
 2. **Mock up the two decisive frames**  
    Use Nano Banana 3 via OpenRouter for January’s intimate desk and September’s reverse view, with separate compositions for wide and tall screens. Keep the real AATF mark at the title and the TrendAI mark at the close. Test the compositions before coding the new showcase.
