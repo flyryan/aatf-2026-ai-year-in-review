@@ -1,4 +1,4 @@
-import {type C,type Point,TAU,ease,mix,oval,paint,pulse,sheet,spot,tint} from '../../overture/paint.ts'
+import {type C,TAU,ease,mix,oval,paint,pulse,sheet,spot,tint} from '../../overture/paint.ts'
 import {fract} from '../../stage/math.ts'
 import {universe} from '../../riemann/space.ts'
 import {view} from '../../riemann/light.ts'
@@ -31,8 +31,8 @@ type Gas=ReturnType<typeof stateOfGas>
 
 // Six octaves of seeded value noise make soft cloudlets with frayed edges.
 // Use their density for opacity so the hotter knots shine through the veil.
-function brush(colour:number[]){
-  const n=96,s=sheet(n,n),image=s.createImageData(n,n)
+function brushes(){
+  const n=96
   const noise=new Float32Array(n*n)
   for(let m=3;m<=n;m*=2){
     const field=Array.from({length:(m+1)**2},(_,i)=>rand(m*583+13*i))
@@ -45,20 +45,33 @@ function brush(colour:number[]){
   }
   for(let i=0;i<noise.length;i++){
     const r=Math.hypot(i%n-48,Math.floor(i/n)-48)/48
-    const a=Math.max(0,noise[i]+.47)*(1-ease(0,1,r))**1.64
-    for(let k=0;k<3;k++)image.data[i*4+k]=colour[k]
-    image.data[i*4+3]=a*188
+    noise[i]=Math.max(0,noise[i]+.47)*(1-ease(0,1,r))**1.64*188
   }
-  s.putImageData(image,0,0)
-  return s.canvas
+  return [[233,71,25],[255,162,57],[255,243,182],[102,165,244]].map(colour=>{
+    const s=sheet(n,n),image=s.createImageData(n,n)
+    for(let i=0;i<noise.length;i++){
+      for(let k=0;k<3;k++)image.data[i*4+k]=colour[k]
+      image.data[i*4+3]=noise[i]
+    }
+    s.putImageData(image,0,0)
+    return s.canvas
+  })
 }
 
 let steam:HTMLCanvasElement[]|undefined
-const cloud=(c:C,i:number,x:number,y:number,r:number,ry:number,angle:number)=>{
-  steam??=[[233,71,25],[255,162,57],[255,243,182],[102,165,244]].map(brush)
+function cloud(c:C,i:number,x:number,y:number,r:number,ry:number,angle:number,j=i,blend=0){
+  steam??=brushes()
   c.save()
   c.translate(x,y);c.rotate(angle)
-  c.drawImage(steam[i],-r,-ry,2*r,2*ry)
+  const a=c.globalAlpha
+  if(blend<1){
+    c.globalAlpha=a*(1-blend)
+    c.drawImage(steam[i],-r,-ry,2*r,2*ry)
+  }
+  if(blend>0){
+    c.globalAlpha=a*blend
+    c.drawImage(steam[j],-r,-ry,2*r,2*ry)
+  }
   c.restore()
 }
 const gas=Array.from({length:767},(_,i)=>{
@@ -91,10 +104,16 @@ function heating(c:C,t:number,s:Gas){
     const px=x*scale,py=(q*k-y*j)*scale
     const radius=(.32+.64*v)*scale*(.78+.25*Math.sin(az*2+u))
     const bri=.21+.21*u+.39*heat
-    const colour=r>1.65&&u>.78&&heat<.83?3:r<.87+heat*.43?2:v<.48?1:0
+    // Each parcel changes colour on its own thermal clock. Only the
+    // formation of the shadow should affect the whole image at once.
+    const outer=r>1.65&&u>.78
+    const base=v<.48?1:0
+    const cold=outer?3:base,hot=outer?base:2
+    const blend=outer?ease(.55+.17*v,.81+.18*v,heat):ease(r-.077,r+.077,.87+heat*.43)
+    const colour=blend<.5?cold:hot
     if(i<382){
       c.globalAlpha=bri*(.62+.38*rise)
-      cloud(c,colour,px,py,radius*1.25,radius*.68,az*1.38+u*4)
+      cloud(c,cold,px,py,radius*1.25,radius*.68,az*1.38+u*4,hot,blend)
     }
     if(i>=155){
       c.globalAlpha=.44+.44*u
@@ -176,7 +195,7 @@ function limb(c:C,t:number,s:Gas){
     const power=.58-.47*q
     c.globalAlpha=power*(.74+.26*Math.sin(age+j))
     const d=(35+54*q)*(.53+rand(j*241))
-    cloud(c,x>44?0:j%4===0?2:1,x,Math.sin(b)*y,d,.39*d,Math.atan2(y*Math.cos(b),-r*Math.sin(b)))
+    cloud(c,j%4===0?2:1,x,Math.sin(b)*y,d,.39*d,Math.atan2(y*Math.cos(b),-r*Math.sin(b)),0,ease(26,84,x))
   }
   const color=tint(c,-117,-31,121,23,'#fff8d9','#ffd47e','#fe8a3a','#fc4b23')
   for(const [width,alpha] of [[93,.045],[49,.105],[23,.184],[11,.49],[4,.86],[1.7,1]]){
@@ -213,11 +232,13 @@ function eventHorizon(c:C,t:number,s:Gas){
   // unobscured so the sudden black centre always reads at phone scale.
   c.save()
   c.globalCompositeOperation='screen'
-  c.globalAlpha=.36
   for(let i=1;i<96;i++){
-    const a=Math.PI*fract(rand(i*43)+age*.639)
     const r=115+rand(i*382)**2*79
+    const a=Math.PI*fract(rand(i*43)+age*.639*(115/r)**1.5)
     const x=r*Math.cos(a),y=s.pitch*r*Math.sin(a)
+    // At the two tangencies the same stream is already lit by the
+    // outer band. Fade this foreground sample there before recycling it.
+    c.globalAlpha=.38*ease(0,.19,Math.sin(a))
     cloud(c,i%4===0?2:1,x,y,44,13,Math.atan2(s.pitch*Math.cos(a),-Math.sin(a)))
   }
   c.restore()
