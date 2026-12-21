@@ -22,3 +22,59 @@ test('Workshop sets have verified OpenRouter receipts and both playback formats'
     }
   }
 })
+import {smooth} from '../src/stage/math.ts'
+import {hits,pending} from '../src/november/workshop/timing.ts'
+import {benchView} from '../src/november/workshop/voice.ts'
+import {faceX,faceY,pose,trace} from '../src/november/workshop/speaker.ts'
+import {reviewView,falling} from '../src/november/workshop/review.ts'
+import {at} from '../src/november/workshop/stage.ts'
+
+const formats=[[1280,720],[390,844],[1024,768],[800,800],[1720,720]]
+function safe(f,[x,y]){
+  const p=at(f,x,y),narrow=f.w/f.h<1.12
+  const u=p[0]/f.w,v=p[1]/f.h
+  assert.ok(u>=(narrow?.017:.42)&&u<.995&&v>=(narrow?.352:.022)&&v<.978,
+    f.w+'×'+f.h+' projected '+[x,y]+' outside the visible stage at '+[u,v])
+}
+
+test('Each speaker reply faces the viewer, then the back turns on a stationary axle',()=>{
+  for(const t of hits.speaker){
+    assert.equal(pose(t).side,1)
+    for(const [w,h] of formats)safe(benchView(w,h,t),pose(t).world([0,0]))
+  }
+  for(let i=0;i<=120;i++){
+    const p=pose(4+i/60)
+    assert.ok(Math.abs(p.sy**2+(p.offset/24)**2-1)<1e-10)
+    assert.deepEqual(p.world([0,0]),[faceX,faceY+p.offset])
+  }
+  assert.equal(pose(5.5).side,-1)
+})
+
+test('The macro camera follows the same copper lead all the way to the monitor',()=>{
+  assert.deepEqual(trace(0),[-76,27])
+  assert.deepEqual(trace(1),[17,0])
+  for(const [w,h] of formats)for(let i=0;i<=72;i++){
+    const t=hits.trace[0]+i/60
+    const point=pose(t).world(trace(smooth(...hits.trace,t)))
+    const f=benchView(w,h,t)
+    safe(f,point)
+    if(t>=6.41)assert.ok(Math.abs(at(f,...point)[0]/w-(w/h<1.12?.5:.71))<1e-8)
+  }
+})
+
+test('The queue counts proposed fixes and never clears or approves them',()=>{
+  let previous=0
+  for(let i=0;i<320;i++){
+    const count=pending(8+i/60)
+    assert.ok(count>=previous&&count<=948)
+    previous=count
+  }
+  assert.equal(pending(8.3),0)
+  assert.equal(pending(11),948)
+  assert.equal(pending(13.2),948)
+  for(let i=0;i<13;i++)assert.equal(falling(11.12,i).u,1)
+  for(const [w,h] of formats)for(const t of [8.84,9.43,11,12.35,13.1]){
+    safe(reviewView(w,h,t),[243,228])
+    safe(reviewView(w,h,t),[485,402])
+  }
+})
