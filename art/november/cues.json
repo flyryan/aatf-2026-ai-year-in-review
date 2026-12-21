@@ -17,7 +17,7 @@
     {"id": "brief", "start": 47, "option": 9, "day": "10", "hold": 3.6},
     {"id": "routes", "start": 54, "option": 14, "day": "10", "hold": 4.4},
     {"id": "hydrogen", "start": 60, "option": 38, "day": "12", "hold": 1.94},
-    {"id": "departure", "start": 63, "option": 24, "day": "12", "hold": 7.96},
+    {"id": "departure", "start": 63, "option": 24, "day": "12", "hold": 9.83},
     {"id": "filing", "start": 75, "option": 17, "day": "16", "hold": 4.28},
     {"id": "collapse", "start": 81, "option": 6, "day": "17", "hold": 5.83},
     {"id": "windmill", "start": 89, "option": 2, "day": "17", "hold": 8.61},

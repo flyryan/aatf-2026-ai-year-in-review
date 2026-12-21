@@ -36,7 +36,7 @@ When a scene moves inside another, `merged.id` and `merged.offsetSeconds` in the
 
 ## November review
 
-Start with the 1,528-second stereo master at `working/november/review.wav`. The November movie starts at 19:32 on the authoring clock and runs 5:56. The 32-second opening belongs to the full film and does not shift the chapter export or notes.
+Start with the 1,536-second stereo master at `working/november/review.wav`. The November movie starts at 19:32 on the authoring clock and runs 6:04. The 32-second opening belongs to the full film and does not shift the chapter export or notes.
 
 Run the landscape export and its checks from the project root. The two Python checks cover chapter markers, frame times, embedded credits and the motion of the Numberphile interview.
 
