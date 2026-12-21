@@ -5,36 +5,44 @@ import {falloff} from '../february/desk.ts'
 import {reveal} from '../july/frame.ts'
 import {alpha,flare,portrait} from '../august/stage.ts'
 import {September} from '../september/reel.ts'
-import {cels,type Art,type Shot} from './art.ts'
-import {start,cuts,ids,current,overlap,still,end,stageTime} from './timing.ts'
+import {cels,observatory,type Art,type Shot} from './art.ts'
+import {start,cuts,ids,current,overlap,end,at,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
+import {track,captionAt} from './cards.ts'
+import {antenna,flyby} from './sky/craft.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
-import {assets as peopleArt,tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis} from './people/index.ts'
+import {assets as peopleArt,tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis} from './people/index.ts'
+import {afternoon} from './people/stage.ts'
+import {hub} from './people/printer.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
-import {library,roof} from './library.ts'
-import {strip,tao,axis,excerpt} from './observatory.ts'
+import {library} from './library.ts'
+import {strip,axis} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
 import {filing,till} from './filing.ts'
-import {pandoc,carbon,astrolabe} from './comparison.ts'
-import {eth,binding} from './archive.ts'
-import {bookmarks,auroralSilk} from './folio.ts'
+import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
+import {eth} from './folio.ts'
+import {auroralSilk} from './polar.ts'
+import {throughLeaf} from './postcard.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
-import {coin,field} from './diorama.ts'
+import {coin,field,reading} from './diorama.ts'
 
 const takes:Record<string,Shot>={
-  satellite,firefly,library,strip,withdrawal,storm,ultraviolet,books,physics,
-  tip,printer,letter,scion,cornhole,scam,tao,patient,hiring,php,diagnosis,
-  filing,pandoc,eth,genie,coin,carbon,bookmarks,aurora
+  satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,books,physics,
+  tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis,
+  filing,pandoc,eth,genie,coin,carbon,aurora
 }
 const borrowed:Record<string,string[]>={
   january:['coast','meadow','plaster'],august:['earth','cyclone'],
-  september:['city','ward','nightwatch']
+  september:['city','ward','nightwatch'],riemann:observatory
 }
+const rotunda=['shelf','vault']
+const instruments=[...rotunda,'orbits']
 export const artwork:Record<string,string[]>={
-  ...skyArt,...peopleArt,firefly:['bell'],library:['desk','reader','listener','stacks'],
-  strip:['vault'],withdrawal:['desk'],tao:['vault','numberphile'],filing:['exchange'],
-  pandoc:['vault'],eth:['shelf'],genie:['fox',...borrowed.january],coin:['farm'],
-  carbon:['vault'],bookmarks:['shelf','desk','reader','listener']
+  ...skyArt,...peopleArt,firefly:['bell'],library:[...rotunda,'desk','reader','listener'],deluge:instruments,hours:instruments,
+  colors:instruments,witness:instruments,moonrise:[...instruments,'luna'],
+  strip:['vault','luna'],withdrawal:['desk'],filing:['exchange'],
+  pandoc:['vault'],eth:['shelf','desk','reader','listener'],genie:['fox',...borrowed.january],coin:['farm'],
+  carbon:['vault']
 }
 async function plates():Promise<Art>{
   const entries=[...Object.entries(borrowed),['october',cels] as const]
@@ -43,8 +51,8 @@ async function plates():Promise<Art>{
 
 // Frame the action on either side of a join. The lens stays on the object
 // until the new camera has it. Quieter stories share a single slow dissolve.
-function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
-  const id=ids[next]
+function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
+  const id=ids[next],t=stageTime(next,time)
   const narrow=portrait(w,h)
   const subject:Point=narrow?[w*.5,h*.637]:[w*.709,h*.514]
   function through([x,y]:Point,[xx,yy]:Point=subject,glow=0,soft=.231){
@@ -53,23 +61,34 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
     if(glow>0)flare(c,X,Y,.197*Math.min(w,h),'#ffe5a9',glow*Math.sin(Math.PI*u)**2)
   }
   switch(id){
-    case 'firefly':through([w*(narrow?.404:.64),h*(narrow?.62:.51)],jar(w,h,t),.39);break
-    case 'library':throughPage(c,layer,w,h,t);break
-    case 'strip':through(roof(w,h,t),axis(w,h,t),.52);break
-    case 'withdrawal':through(axis(w,h,t),subject,0,.32);break
-    case 'storm':through(ledger(w,h,stageTime(next-1,t)),subject,0,.341);break
+    case 'firefly':{
+      const launch=stageTime(next-1,time)
+      through(antenna(flyby(w,h,launch)),jar(w,h,t),.39)
+      break
+    }
+    case 'library':throughPage(c,layer,w,h,stageTime(next-1,time));break
+    case 'withdrawal':through(axis(w,h,stageTime(next-1,time)),subject,0,.32);break
+    case 'storm':through(ledger(w,h,stageTime(next-1,time)),subject,0,.341);break
     case 'printer':through(subject,subject,.082,.386);break
+    case 'letter':{
+      const [x,y]=hub(w,h,stageTime(next-1,time))
+      reveal(c,layer,x,y,ease(.218,.85,u)**1.42,.146)
+      flare(c,x,y,.14*Math.min(w,h),'#ffdda0',.47*Math.sin(Math.PI*ease(.1,.64,u))**2)
+      break
+    }
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
-    case 'scam':through([subject[0]+w*.147,subject[1]+h*.126],subject,0,.293);break
+    case 'patient':afternoon(c,layer,w,h,u);break
     case 'filing':through(subject,till(w,h,t),.085);break
     case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
-    case 'eth':through(astrolabe(w,h,t),binding(w,h,t),.092);break
-    case 'genie':through(binding(w,h,t),snow(w,h,t),.124);break
+    case 'eth':throughGlass(c,layer,w,h,t);break
+    case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break
-    case 'carbon':through(field(w,h,t),astrolabe(w,h,t),.148);break
-    case 'bookmarks':through(astrolabe(w,h,t),binding(w,h,t),0,.262);break
-    case 'aurora':alpha(c,ease(.214,.874,u),()=>c.drawImage(layer.canvas,0,0));break
+    case 'carbon':through(reading(w,h,stageTime(next-1,time)),astrolabe(w,h,t),.27,.142);break
+    case 'aurora':
+      throughGlass(c,layer,w,h,stageTime(next-1,time))
+      auroralSilk(c,w,h,t)
+      break
     default:alpha(c,u,()=>c.drawImage(layer.canvas,0,0))
   }
 }
@@ -87,12 +106,11 @@ export class October{
   constructor(private canvas:HTMLCanvasElement,private previous:September,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     const entries=ids.map(id=>artwork[id].map(k=>a[k]))
-    const interview=()=>excerpt.clip.prepare()
     entries.forEach((images,i)=>{
       const cut=start+cuts[i],v=overlap[i]
-      const prepare=ids[i]==='tao'?interview:streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:undefined
+      const prepare=streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:undefined
       if(v){
-        scene(cut-v-.05,[...entries[i-1],...images],ids[i-1]==='tao'?interview:prepare)
+        scene(cut-v-.05,[...entries[i-1],...images],prepare)
         scene(cut+v+.05,images,prepare)
       }else scene(cut,images,prepare)
     })
@@ -104,24 +122,42 @@ export class October{
   prepareNext(time:number){
     this.previous.prepareNext(time)
     this.warm(time-start)
-    if(!streaming&&time>start+165&&time<start+172)prepareWeather(this.a)
+    if(!streaming&&time>start+at.genie-8&&time<start+at.genie-1)prepareWeather(this.a)
   }
   private render(c:C,w:number,h:number,t:number,low:boolean){
     const i=current(t)
-    if(low){takes[ids[i]](c,w,h,stageTime(i,still[i]),this.a,true);return}
+    if(low){takes[ids[i]](c,w,h,stageTime(i,track[captionAt(t)].hold),this.a,true);return}
     const next=t<cuts[i]+overlap[i]?i:i+1
     const cut=cuts[next],span=overlap[next]
     if(span&&t>cut-span&&t<cut+span){
       if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
       const layer=this.second
       layer.clearRect(0,0,w,h)
+      const id=ids[next]
+      if(id==='tip'||id==='hiring'||id==='php'||id==='diagnosis'){
+        // Let the notebook close and the hanging signs rise above their
+        // next rooms. The other direction brings a sign or folder in.
+        const leaving=id==='tip'||id==='php'
+        const back=leaving?next:next-1,front=leaving?next-1:next
+        layer.save()
+        takes[ids[back]](layer,w,h,stageTime(back,t),this.a,false)
+        layer.restore()
+        const action=id==='tip'?physics:id==='diagnosis'?diagnosis:hiring
+        const amount=id==='tip'?ease(cut-.56,cut+.036,t):ease(cut-.67,cut+.33,t)
+        action(c,w,h,stageTime(front,t),this.a,false,()=>{
+          alpha(c,leaving?amount:1-amount,()=>{
+            c.resetTransform()
+            c.drawImage(layer.canvas,0,0)
+          })
+        })
+        return
+      }
       takes[ids[next-1]](c,w,h,stageTime(next-1,t),this.a,false)
       layer.save()
       takes[ids[next]](layer,w,h,stageTime(next,t),this.a,false)
       layer.restore()
       bridge(c,layer,w,h,t,next,ease(cut-span,cut+span,t))
     }else takes[ids[i]](c,w,h,stageTime(i,t),this.a,false)
-    if(t>203.91&&t<206.76)auroralSilk(c,w,h,t)
   }
   frameAt(time:number,low=false){
     const t=time-start

@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **20:21**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **21:47**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -171,17 +171,17 @@ Keep the new set of ARC-AGI-3 games distinct from August’s public levels. Give
 
 [Read the September outline](2026-outline.md#september)
 
-### 14:33–18:06 · October · OpenAI released 722 math papers written by one AI model
+### 14:33–19:32 · October · OpenAI released 722 math papers by one AI model
 
-> OpenAI grouped 722 manuscripts into 372 families. Three papers in folder 003 dealt with the quasi-Riemann hypothesis.
+> The launch catalog listed 722 manuscripts in 372 families. Folder 003 held three related papers on the quasi-Riemann hypothesis.
 
-Follow a satellite into orbit. Enter a library where Skunky opens folder 003. Hundreds of papers pour up to the dome. Return to the shelves when Daniel Lokshtanov considers how many of his own papers he might have to revisit. Follow a ribbon into the northern lights as the satellite replies.
+Follow the satellite’s light to the reading room. Let ten sparks from August open the skylight. Dive into a wave of 722 manuscripts. Return to the library when fifty bookmarks show what the October 26 result meant for one computer scientist. End under the northern lights as the satellite sends a poem home.
 
-Give each return to the library a different scale. The first release fills the room. The second sends one researcher back to his own shelf. Keep Terence Tao’s remarks tentative. Let the satellite carry the melody through to November. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
+Give the first release 87 seconds. Move from the ten lights of August to a wave of paper, then let two mathematicians describe the day. Show how far the quasi-Riemann proof went and why three other papers were withdrawn. Keep the interview for November. Later, stay on the same shelves through the October 26 result and the October 29 reaction. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
 
 [Read the October outline](2026-outline.md#october)
 
-### 18:06–19:06 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 19:32–20:32 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -191,7 +191,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 19:06–19:53 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 20:32–21:19 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
@@ -220,7 +220,7 @@ For the next edit, keep one windmill game across ARC-AGI-3 stories. March ends o
 
 **How many people can check a proof?**
 
-Early in the year, a short argument moves between a forum and a proof checker. By November one of the big jobs is turning a verified library into mathematics someone can teach. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421) · [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest) · [May 1 · arXiv](https://arxiv.org/abs/2605.00301) · [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) · [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
+Early in the year, a short argument moves between a forum and a proof checker. By November one of the big jobs is turning a verified library into mathematics someone can teach. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421) · [Apr 13 · Erdős Problems](https://www.erdosproblems.com/forum/thread/1196?order=oldest) · [May 1 · arXiv](https://arxiv.org/abs/2605.00301) · [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/) · [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Oct 7 · OpenAI](https://github.com/openai/math/blob/301488868beec11bfd897168433b0a64f5258559/history.md#october-7-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
 
 **A skill leaves the lab**
 
@@ -236,7 +236,7 @@ Write an original four-bar phrase for the review. Bring it back at a new tempo i
 
 **What reached a patient or a worker?**
 
-Keep screening trials, simulations, payroll records and estimates in their own units. Leave room for the people whose work or access to a service was affected. [Jan 30 · PubMed](https://pubmed.ncbi.nlm.nih.gov/41620232/) · [Feb 23 · Nature](https://www.nature.com/articles/s41591-026-04297-7) · [Mar 18 · crosssense.com](https://www.crosssense.com/blog/crosssense-wins-the-longitude-prize-on-dementia/) · [May 4 · Lighthouse Reports](https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/) · [Jun 30 · Ramp](https://ramp.com/data/ai-jobs-impact/paper) · [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/) · [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) · [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/) · [Dec 15 · Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report)
+Keep screening trials, simulations, payroll records and estimates in their own units. Leave room for the people whose work or access to a service was affected. [Jan 30 · PubMed](https://pubmed.ncbi.nlm.nih.gov/41620232/) · [Feb 23 · Nature](https://www.nature.com/articles/s41591-026-04297-7) · [Mar 18 · crosssense.com](https://www.crosssense.com/blog/crosssense-wins-the-longitude-prize-on-dementia/) · [May 4 · Lighthouse Reports](https://www.lighthousereports.com/methodology/how-we-investigated-kenyas-ai-means-testing-system/) · [Jun 30 · Ramp](https://ramp.com/data/ai-jobs-impact/paper) · [Aug 12 · Google DeepMind](https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/) · [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) · [Oct 22 · science.org](https://www.science.org/doi/10.1126/science.aeh7930) · [Dec 15 · Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report)
 
 **Who could turn it off?**
 

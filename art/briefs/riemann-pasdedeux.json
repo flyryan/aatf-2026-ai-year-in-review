@@ -1,0 +1,13 @@
+{
+  "prompt": "Develop a visual motion test as four equal widescreen storyboard frames in one 2x2 board. The whole scene belongs to the same animated feature as the reference. Viewers have just plunged through the face of an enormous celestial clock into a floating, never-ending observatory over a vast midnight blue sea of clouds, with the first sunrise on the horizon. Huge distant Edwardian brass and dark turquoise spires like elegant telescopes among cloud mountains. An actual setting, with light in the air and tremendous scale. Two SWALLOWS MADE OF FOLDED PAPER are dancing together. One warm parchment gold with subtle ink from an old mathematical manuscript. The other fine vermilion-orange origami, smaller. Expressive distinct pointed heads, two angular flying wings and forked tails, lightweight gorgeous paper forms. Upper left, camera catches up with the birds against a huge moon. Upper right, camera banks, gold and orange swallows loop around each other in a balletic figure-eight trailing sparkling light. Lower left, the orange origami swallow races ahead, swooping up in front of the familiar smiling skunk character in the second and third reference standing on his observatory balcony, as close as a handspan to his nose. Show his great joy and delight, his eye glints. Lower right extreme close-up, his enormous beautiful glossy brown eye reflects both brilliant trails of light. Vivid and full of wonder. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-nova.png",
+    "masters/riemann-joy.png",
+    "masters/september-portrait.png",
+    "masters/riemann-gallery.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 960
+}

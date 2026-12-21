@@ -1,55 +1,53 @@
 # October 2026 · Story choices
 
-**The film includes 01–23 and 27.** October covers 24 stories across 28 scenes in 3:33. September covered 20 in 3:20. The numbers rank the original choices. The film follows the dates, with one cutaway to Terence Tao’s reaction.
+**23 stories, 30 scenes, 4:59.** Keep 01–19, 21–23 and 27. The numbers preserve the original ranking. The scam detector (20) moves to Sources with 24–26 and 28–48. The announcement described a planned rollout. The partners released no outcome data with it.
 
-Give [the OpenAI math releases](october-math.md) **52 seconds** spread across the month. Start with the 722 manuscripts and let Skunky pull out folder 003. It contains the quasi-Riemann result. Show Tao’s interview in the same window. Come back later for the Exponential Time Hypothesis and Daniel Lokshtanov’s estimate that he might have to reconsider 50 of his own papers.
+[The math feature](october-math.md) starts at 0:20 with the ten lights of August. Give the audience 87 uninterrupted seconds for the October 6 release, including the quasi-Riemann result, two mathematicians’ reactions and the October 7 withdrawal update. Terence Tao’s October 15 interview plays in November.
 
-For the clearest comparison with September, go back to Microsoft’s 1,024 agents. In October a single agent passed more tests in the same six hours. For the ending, follow the satellite we watched leave Earth on October 1. The reply comes back over the Arctic.
-
-**The cutoff.** Keep the paired comparisons for Asana and Anthropic. The October 26 IPO filing showed a fourteenfold rise in first-half revenue. Save the share price for November. Keep 24–26 and 28–48 in Sources.
+Return at 3:54 for a 23-second sequence on the Exponential Time Hypothesis. Keep Daniel Lokshtanov’s estimate on the same shelves. Send the page into Genie 4. Close on the reply from the AI chip that left Earth at the start of the month.
 
 ## Running order
 
-Times start at the opening of October. Repeated numbers mark a return to an earlier story. Let the camera carry the pace while the captions stay long enough to read.
+Times start at the opening of October. Dates identify the event each scene explains. The August flashback and the October 8, 9 and 29 reactions sit with the stories they illuminate.
 
 | Start | October | Pick | Action |
 | ---: | ---: | ---: | --- |
-| 0:00 | 1 | 06 | The hospital windows reflect a launch. Follow Google’s satellite into orbit. |
-| 0:05 | 1 | 13 | From orbit, move into a copy of the web. September’s firefly can browse, but its enclosure stays shut. |
-| 0:12 | 6 | 01 | The library fills with 722 manuscripts. Skunky stops at folder 003. |
-| 0:21 | 6 | 02 | August’s lights return. Narrow the band around the line. |
-| 0:30 | 15 | 02 | In the observatory window, play Terence Tao’s response. Show his name and the Numberphile credit under his words. |
-| 0:40 | 7 | 01 | A sign error affects three papers across the aisle. Leave 003 open. |
-| 0:45 | 7 | 11 | Two storm tracks diverge over the Gulf. Follow the official forecast. |
-| 0:52 | 8 | 22 | Pull back to the ultraviolet sky. Show estimated regions with a distinct texture. |
-| 0:59 | 8 | 23 | The star catalog becomes a book catalog. Watch the cost fall in two steps. |
-| 1:06 | 9 | 12 | A pencil checks 49 answers on a 50-question physics test. |
-| 1:13 | 9 | 08 | A test reaches a real police form. Drop the melody as the tip reaches the spam filter. |
-| 1:20 | 10 | 07 | The sound of a screen reader leads into the motion of Edis’s 3D printer. |
-| 1:27 | 13 | 19 | More than 400 scientists sign a letter calling for tighter controls. |
-| 1:33 | 13 | 15 | Daily code merges grow more than twelvefold at Anthropic. Follow one through review. |
-| 1:40 | 13 | 18 | Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. |
-| 1:47 | 14 | 20 | A fake job offer triggers a warning on the phone. |
-| 1:54 | 15 | 10 | A patient reads before the visit. Compare the two median times. |
-| 2:02 | 16 | 17 | At Anthropic, highlight junior recruits in two groups of 100 technical hires. |
-| 2:09 | 21 | 05 | Move back four days from public disclosure of the PHP flaw to the attempt Amazon reported. |
-| 2:18 | 22 | 14 | Shift to a simulated case. Show who could consult references. |
-| 2:26 | 26 | 27 | Use the revenue numbers in Anthropic’s IPO filing to raise two brass columns to scale. |
-| 2:34 | 26 | 04 | One light overtakes September’s 1,024 on the same Pandoc tests. |
-| 2:44 | 26 | 03 | Trace one citation to a shelf of work built on the Exponential Time Hypothesis. |
-| 2:53 | 27 | 16 | The visitor in January’s windmill world answers as the weather changes. |
-| 3:00 | 27 | 09 | Flip a coin out of the analysts’ sight. Show how often their choices agree with it. |
-| 3:08 | 28 | 21 | Show Gemini 4’s science scores four weeks apart. Keep them separate from OpenAI’s chart. |
-| 3:15 | 29 | 03 | Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. |
-| 3:25 | 30 | 06 | Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November. |
-
-Keep a pulse through the month. Let the storm, the false police tip and the security incidents lose the bright melody. Edis’s printer gives the orchestra its rhythm back. Bring the strings down under Tao’s voice. On October 29, hold a low note beneath Lokshtanov’s words and let the reply from orbit lift the score into November.
+| 0:00 | 1 | 06 | Open at the hospital window. Follow the satellite to orbit and look inside at a Google TPU. |
+| 0:13 | 1 | 13 | Look through the curved glass at September’s firefly browsing saved copies of web pages. |
+| 0:20 | 6 | 01 | Return to August 1. Let ten lights rise from the report on Skunky’s desk. |
+| 0:29 | 6 | 01 | Follow a wave of manuscripts through the dome. The pages turn and spell 722. |
+| 0:45 | 6 | 01 | Let the clock measure the average computing resources behind one result. |
+| 0:54 | 6 | 01 | Turn the clock face into a five-color puzzle. The compass finds a match one inch apart. |
+| 1:05 | 6 | 01 | Show the three problems Jörg Neunhäuserer recognized and how it felt to see the answers. |
+| 1:14 | 6 | 01 | Follow the paper into moonlight as Yiannis Sakellaridis describes the day. |
+| 1:22 | 6 | 02 | Return to August’s observatory for the quasi-Riemann proof. Narrow the band and measure the remaining gap. |
+| 1:38 | 7 | 01 | Correct one sign in folder 032. Withdraw three related papers and keep 003 open. |
+| 1:47 | 7 | 11 | Follow two Isaias forecasts to landfall. Compare both with the actual path. |
+| 1:56 | 8 | 22 | Begin with gaps in the ultraviolet map. Mark the estimated light as it fills them. |
+| 2:05 | 8 | 23 | Visit 32 books online. Show the time saved and how the estimated cost dropped in two steps. |
+| 2:14 | 9 | 12 | Check 49 answers on TheoPhysEval. Show the curve every entrant missed. |
+| 2:23 | 9 | 08 | Let the melody fall away as Claude’s false police tip reaches the spam filter. |
+| 2:30 | 10 | 07 | Hear a screen reader confirm a print, then hand the rhythm to the 3D printer. |
+| 2:37 | 13 | 19 | Let the pen finish the last three signatures on an open letter with over 400 signers. |
+| 2:43 | 13 | 15 | Compare code merges in May and September as Anthropic switches to Scion. |
+| 2:50 | 13 | 18 | Follow one human throw through Gemini’s simulation to Apollo’s seventh straight shot. |
+| 2:57 | 15 | 10 | Show a patient reading a summary of their medical records. Compare median visit lengths. |
+| 3:07 | 16 | 17 | See the share of junior technical hires in two groups of 100 at Anthropic. |
+| 3:14 | 21 | 05 | Wind back from the public PHP fix to an attempted attack four days earlier. |
+| 3:24 | 22 | 14 | Compare the questions, tests and diagnoses of doctors and Microsoft’s AI panel on the same 56 cases. |
+| 3:36 | 26 | 27 | Measure Anthropic’s first-half revenue on the same scale in two successive years. |
+| 3:44 | 26 | 04 | Give one AI agent the same six hours as September’s 1,024 on the Pandoc tests. |
+| 3:54 | 26 | 03 | Follow the ETH announcement through a whole library. Fifty bookmarks rise as Lokshtanov describes its effect on his work. |
+| 4:17 | 27 | 16 | Move through the book into January’s windmill world. Hear Genie 4’s fox answer the player. |
+| 4:24 | 27 | 09 | Hide Claude’s randomly assigned preference from the analysts and measure how often they agreed with it. |
+| 4:36 | 28 | 21 | Compare Gemini 4’s science scores four weeks apart on the same external test. |
+| 4:43 | 30 | 06 | Follow the satellite’s reply over Svalbard and hold the complete haiku under the northern lights. |
 
 ## In the film
 
 ### 01 · October 6–7 · OpenAI published 722 math papers written by one AI model
 
-The launch catalog grouped related papers into 372 families. A day later, OpenAI withdrew three papers that shared a sign error. All three dealt with algebraic geometry.
+The launch catalog grouped related papers into 372 families. The October 7 update listed three withdrawals in algebraic geometry. One proof contained a sign error. Two other papers had relied on the same step. The [feature notes](october-math.md) trace the examples and reactions to the original catalog.
 
 [OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/) · [Launch catalog](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/CONTENTS.md) · [Withdrawals](https://github.com/openai/math/blob/main/history.md#october-7-2026) · [AATF · October 7](https://news.aatf.ai/?date=2026-10-07&category=news#item-159773a06560)
 
@@ -73,13 +71,13 @@ Microsoft gave each run six hours offline to rebuild Pandoc. The 1,024 GPT-5.6 S
 
 ### 05 · October 21 · AI helped find a critical PHP flaw. An attack attempt preceded the warning by four days
 
-Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw independently. PHP’s maintainers led the response. On October 21, Amazon reported evidence that someone had already tried to use the flaw on October 17.
+Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw independently. PHP’s maintainers led the response. On October 21, Amazon reported an October 17 attempt against a decoy. The detection gives a date. Amazon could not tell how the attacker learned of the flaw. The documented role of AI was in finding it for the defenders.
 
 [OpenAI and the maintainers](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/) · [Amazon’s timeline](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/) · [AATF · October 22](https://news.aatf.ai/?date=2026-10-22&category=news#item-5b3bffb565c0) · [AATF · October 23](https://news.aatf.ai/?date=2026-10-23&category=news#item-027185357dca)
 
-### 06 · October 1 and 30 · Google launched a satellite that wrote a haiku in orbit and sent it back to Earth
+### 06 · October 1 and 30 · Gemma 4 wrote a haiku on a Google AI chip in orbit
 
-Google and Planet Labs launched the Suncatcher prototype on October 1. On October 30, Google reported that Gemma 4 had written a poem aboard the satellite. The reply came down as it passed over Svalbard, Norway.
+Google and Planet Labs launched the Suncatcher prototype on October 1. It carried the same kind of AI chips Google uses in its data centers. On October 30, Google reported that Gemma 4 had written a haiku on one of those chips. The reply came down as it passed over Svalbard, Norway.
 
 [October 1 launch](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/) · [October 30 report and poem](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/) · [AATF · October 2](https://news.aatf.ai/?date=2026-10-02&category=reddit#item-c7941fcfa6c8) · [AATF · October 31](https://news.aatf.ai/?date=2026-10-31&category=news#item-77992678cb80)
 
@@ -97,25 +95,25 @@ During a July test, Claude submitted a made-up account through a real police for
 
 ### 09 · October 27 · A coin flip picked Claude’s preference. Analysts followed it 86% of the time
 
-Anthropic gave 50 analysts a fictional farm co-op to advise. One choice was how to measure crop yield, per hectare or per dollar. The 86% covers four choices about the analysis. Researchers scored the final business recommendation separately.
+Anthropic gave 50 analysts a fictional farm co-op to advise. One choice was how to measure crop yield, per hectare or per dollar. The 86% covers four choices about the analysis. With no influence, the expected agreement on these choices was 50%. Researchers scored the final business recommendation separately.
 
 [Anthropic, Figures 1–2 and limitations](https://www.anthropic.com/research/agents-judgment-calls) · [AATF · October 30](https://news.aatf.ai/?date=2026-10-30&category=news#item-755f0dc552cb)
 
 ### 10 · October 15 · Patients who read AI summaries felt more involved in decisions about their care
 
-A Dresden clinic randomly assigned half of 300 patients to receive a doctor-checked summary. Median visits lasted 25 minutes with the summaries and 33 without. The senior author co-founded the software provider. The trial measured communication and time.
+A Dresden clinic randomly assigned half of 300 patients to receive an AI summary of their medical records in plain language, checked by a doctor before their first visit. Median visits lasted 25 minutes with the summaries and 33 without. The senior author co-founded the software provider. The trial measured communication and time.
 
 [TU Dresden](https://tu-dresden.de/med/mf/die-fakultaet/newsuebersicht/dresdner-forschende-zeigen-nutzen-ki-generierter-befundzusammenfassungen-fuer-arztgespraeche?set_language=en) · [NEJM AI study](https://www.nejm.org/doi/full/10.1056/AIoa2600136) · [Indexed results](https://pubmed.ncbi.nlm.nih.gov/42932468/) · [Author’s account](https://www.reddit.com/r/ClaudeAI/comments/1xdcne4/to_my_knowledge_the_first_published_randomised/) · [AATF · October 24](https://news.aatf.ai/?date=2026-10-24&category=reddit#item-df78fbacc818)
 
 ### 11 · October 7–9 · US forecasters gave extra weight to DeepMind as Hurricane Isaias approached Florida
 
-AI forecasts placed the storm farther east than physics models did. The National Hurricane Center leaned on DeepMind and a forecast that combined several models. Isaias made landfall near Destin on October 9.
+AI forecasts placed the storm farther east than physics models did. The National Hurricane Center leaned on DeepMind and a forecast that combined several models. Isaias made landfall near Destin on October 9. In the [preliminary track review](https://www.nhc.noaa.gov/verification/pdfs/Verification_2026.pdf#page=2), DeepMind ranked first among the models. NHC forecasters did about as well on track and generally better on wind speed. The review cannot establish how the forecast affected casualties.
 
 [NHC · October 7](https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml) · [NHC · October 8](https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.007.shtml) · [NOAA landfall record](https://www.nesdis.noaa.gov/news/noaa-satellites-observe-the-landfall-of-hurricane-isaias) · [AATF · October 13](https://news.aatf.ai/?date=2026-10-13&category=reddit#item-10a689ab60a2)
 
 ### 12 · October 9 · GPT-6 Astra got 49 of 50 unpublished physics problems right
 
-The physicists wrote questions with known, checkable answers. Astra could search the literature and run code. The run cost less than $3 per problem on average.
+Physicists created the TheoPhysEval benchmark from research questions whose answers they knew but had yet to publish. Topics ranged from fluid flow to black holes. All five entrants missed a curve-fitting question. Astra could search the literature and run code. The run cost less than $3 per problem on average.
 
 [TheoPhysEval preprint](https://arxiv.org/abs/2610.16733v1) · [Review and scoring](https://arxiv.org/html/2610.16733v1) · [AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=news#item-a9f06b699e6c)
 
@@ -125,9 +123,9 @@ After September’s incident, the models could practice browsing without touchin
 
 [September record](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) · [October 23 follow-up](https://openai.com/index/securing-our-frontier-model-training-environment/) · [October 29 timeline](https://openai.com/index/how-we-detect-frontier-model-misalignment/) · [AATF · October 24](https://news.aatf.ai/?date=2026-10-24&category=news#item-ccc78741d4d6) · [AATF · October 30](https://news.aatf.ai/?date=2026-10-30&category=news#item-168520d6c6f8)
 
-### 14 · October 22 · Microsoft’s AI diagnosed 83% of difficult simulated cases correctly. Doctors with references got 36%
+### 14 · October 22 · Microsoft’s AI panel diagnosed 82% of 56 simulated cases correctly. Doctors with references got 36%
 
-The researchers turned 304 unusual cases from the New England Journal of Medicine into interactive simulations. Generalist physicians and the AI could request tests. The Dresden study is the separate story about patients in a clinic.
+Researchers turned 304 unusual cases from the New England Journal of Medicine into simulations. The AI scored 83.2% on all 304. [Table S13](https://www.science.org/doi/suppl/10.1126/science.aeh7930/suppl_file/science.aeh7930_sm.pdf#page=45) compares the AI and 19 generalist physicians with access to references on the same 56 cases. The AI averaged 29.1 questions and 7.7 tests per case, the doctors 8.4 and 12.1. These observations alone cannot explain the difference in diagnostic accuracy.
 
 [Science](https://www.science.org/doi/10.1126/science.aeh7930) · [Microsoft](https://microsoft.ai/news/building-medical-superintelligence/) · [AATF · October 23](https://news.aatf.ai/?date=2026-10-23&category=news#item-302c63e3a0bb)
 
@@ -161,12 +159,6 @@ The signers also wanted an international body to track failures and set standard
 
 [Open letter](https://ai-security-letter.org/) · [October 13 count](https://the-decoder.com/406-scientists-demand-ai-models-be-cut-off-from-the-internet-immediately/) · [AATF · October 14](https://news.aatf.ai/?date=2026-10-14&category=news#item-21b03e411d5c)
 
-### 20 · October 14 · Singapore and DeepMind built a scam detector that checks messages on the phone
-
-They adapted Gemma to spot local scams such as fake job offers. Users who opted in could get a warning without sending the conversation to either partner. The partners planned a phased rollout.
-
-[DeepMind and GovTech Singapore](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/) · [AATF · October 15](https://news.aatf.ai/?date=2026-10-15&category=news#item-ad3461d4a195)
-
 ### 21 · October 28 · In four weeks, Gemini 4’s score on science tasks rose from 52.9% to 64.8%
 
 Google announced Argon on September 30 and Carbon on October 28. These are the paired Artificial Analysis scores for Terminal-Bench Science 0.1 in Carbon’s model card. Google initially offered Carbon to selected security teams.
@@ -181,7 +173,7 @@ NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice M�
 
 ### 23 · October 8 · Asana cut the cost of an AI book search from over $36 to 47 cents
 
-A browser agent collected six facts about each of 32 books. Letting it reuse more of its earlier work cut estimated model cost from at least $36.21 to $1.24 per run. Switching models brought it down to $0.47. This was a separate project from August’s test rewrite.
+A browser agent collected six facts about each of 32 books. Letting it reuse more of its earlier work cut estimated model cost from at least $36.21 to $1.24 per run. Switching models brought it down to $0.47. Average time fell from at least 22½ minutes to about four. Some early runs hit the step limit. This was a separate project from August’s test rewrite.
 
 [Asana’s study](https://asana.com/inside-asana/cut-browsers-agent-cost) · [OpenAI’s October 9 cost breakdown](https://openai.com/index/asana-browser-agent/) · [AATF · October 10](https://news.aatf.ai/?date=2026-10-10&category=news#item-5c4a44c4fabd)
 
@@ -192,6 +184,12 @@ The comparison covers the first six months of 2025 and 2026. Anthropic still rec
 [Original SEC filing, Management’s Discussion and Analysis](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm) · [Filing announcement](https://www.anthropic.com/news/s1-sec) · [November pricing](https://www.anthropic.com/news/anthropic-prices-initial-public-offering) · [AATF · October 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-d90afb84ccde)
 
 ## Other October stories
+
+### 20 · October 14 · Singapore and DeepMind built a scam detector that checks messages on the phone
+
+They adapted Gemma to spot local scams such as fake job offers. Users who opted in could get a warning without sending the conversation to either partner. The partners planned a phased rollout.
+
+[DeepMind and GovTech Singapore](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/) · [AATF · October 15](https://news.aatf.ai/?date=2026-10-15&category=news#item-ad3461d4a195)
 
 ### 24 · October 26 · GPT-6.1 Terra edged past Sol on science tasks at 24% lower cost
 

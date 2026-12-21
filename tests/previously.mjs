@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {filmCover,lead,pages,releasePage} from '../tools/previously-film.mjs'
 import {withRewind} from '../src/previously/timeline.ts'
+import october from '../art/october/cues.json' with {type:'json'}
 import article from '../src/previously/article.json' with {type:'json'}
 
 test('The rewind includes only selected article text and individual illustrations',()=>{
@@ -18,7 +19,7 @@ test('The rewind includes only selected article text and individual illustration
 
 test('All public playback controls and accessible cues use the joined score clock',()=>{
   const months=['january','february','march','april','may','june','july','august','september','october']
-  for(const [cut,n] of [['august',673],['september',873],['october',1086]]){
+  for(const [cut,n] of [['august',673],['september',873],['october',october.start+october.duration]]){
     const draft=readFileSync(cut+'.html','utf8')
     const list=months.slice(0,months.indexOf(cut)+1)
     const full=filmCover(releasePage(draft),list)

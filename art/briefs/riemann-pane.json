@@ -1,0 +1,11 @@
+{
+  "prompt": "Close-up drill-in. Match the first image's projected leaded bay on the ground floor to the LEFT of the door below the sign of the comet. One SINGLE large projection window, seen exactly SQUARE ON. The whole wide frame shows that one bay and a few inches of timber framing, dark oak and deep red brick around the edges. The five casements have a thick dark vertical wood frame and a dark horizontal wooden transom near upper quarter. Central three panes are square to us, the two side panes recede to the sides, little reflecting details of water. Warm glowing amber glass in lead diamonds just like in the reference. We should see a hint of the warm scene of the second picture through those diamond panes, soft and indistinct in the light. NO chairs in foreground, no people. Deep midnight blue and bright amber through the glass. Period English pub at night. No bicycle or sign in shot, no rain. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-quay.png",
+    "masters/riemann-snug.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1920
+}

@@ -1,11 +1,25 @@
-import {type C,type Point,ease,mix,paint,oval,tint,spot,TAU,pulse} from '../overture/paint.ts'
-import {alpha,at,edge,flecks,rem,star} from '../september/stage.ts'
+import {type C,type Point,ease,mix,paint,oval,tint,spot,TAU} from '../overture/paint.ts'
+import {alpha,at,edge,flecks} from '../september/stage.ts'
 import {box} from '../august/stage.ts'
 import {clockwork} from '../september/clockwork.ts'
-import {travel} from '../september/camera.ts'
+import {travel,type Vec} from '../september/camera.ts'
 import {insectScale,specimen} from './orbit.ts'
 import {room,enter} from './studio.ts'
+import {frontGlass,refract} from './glass.ts'
 import type {Shot} from './art.ts'
+
+// Bend each projected point separately so a wing tip at the front
+// moves with the wing while the distant antenna remains on its far side.
+export function behindGlass(t:number){
+  const fly=specimen(t)
+  const map=(v:Vec):Point=>{
+    const [x,y]=fly.map(v)
+    const [u,w]=refract(x*insectScale,y*insectScale,fly.world(v)[2]*insectScale)
+    return [u/insectScale,w/insectScale]
+  }
+  const [x,y]=map([0,0,0])
+  return {...fly,map,x,y}
+}
 
 function camera(w:number,h:number,t:number){
   const landing=1-ease(4.4,6.1,t),dive=ease(10.6,12.9,t)
@@ -13,9 +27,9 @@ function camera(w:number,h:number,t:number){
   return room(w,h,500,375-99*landing+67*dive,496,644,k)
 }
 export function jar(w:number,h:number,t:number):Point{
-  const f=camera(w,h,t),bug=specimen(t)
+  const f=camera(w,h,t),{x,y}=behindGlass(t)
   const a=ease(9.93,11.3,t)
-  return at(f,500+mix(bug.x*insectScale,0,a),mix(306+insectScale*bug.y,458,a))
+  return at(f,500+mix(x*insectScale,0,a),mix(306+insectScale*y,458,a))
 }
 
 // By the time we reach the front page it has turned square to the lens.
@@ -66,9 +80,15 @@ function page(c:C,i:number,theta:number,t:number){
   const x=109*si*(1-open)
   const y=mix(470+29*co+6*Math.sin(t*3+i),456,open)
   const k=(.874+co*.127)*(1+1.32*open)
+  // Trace both edges through the cylinder. A page nearer the camera
+  // bends the other way from the one opposite it on the track.
+  const half=37*k*Math.max(.044,Math.abs(co))
+  const depth=109*co,tilt=37*k*si*co/Math.max(.16,Math.abs(co))
+  const [left]=refract(x-half,y-306,(depth+tilt)*(1-open))
+  const [right]=refract(x+half,y-306,(depth-tilt)*(1-open))
   c.save()
-  c.translate(500+x,y);c.scale(k,k)
-  c.transform(Math.max(.044,Math.abs(co)),.264*-si,0,1,0,0)
+  c.translate(500+(left+right)/2,y);c.scale(k,k)
+  c.transform((right-left)/(74*k),.264*-si,0,1,0,0)
   box(c,-36,-29,73,61,4,'#100b16aa',1)
   box(c,-37,-31,74,60,3,tint(c,-32,-30,38,29,'#ffedba','#fff7dd','#e7c186'),1.4,'#63351c')
   box(c,-37,-31,74,10,2,'#194452',1,'#493732')
@@ -96,7 +116,7 @@ function page(c:C,i:number,theta:number,t:number){
 export const firefly:Shot=(c,w,h,t,a)=>{
   const f=camera(w,h,t)
   enter(c,f,a.bell)
-  const bug=specimen(t)
+  const bug=behindGlass(t)
   const glowing=bug.map([-10,0,0]),x=500+glowing[0]*insectScale,y=306+glowing[1]*insectScale
   const color=.68+.08*Math.cos(11*t)
   spot(c,503,563,160,33,'#fff1a6d8','#ffc25446','#ffae4900')
@@ -123,7 +143,7 @@ export const firefly:Shot=(c,w,h,t,a)=>{
   c.translate(500,306)
   c.scale(insectScale,insectScale)
   for(let j=1;j<16;j++){
-    const f=specimen(t-j*.026)
+    const f=behindGlass(t-j*.026)
     const p=f.map([-10,0,0])
     oval(c,...p,.21+j*.023,.21+j*.023,'rgba(255,239,153,'+(.54-.035*j)+')')
   }
@@ -131,13 +151,7 @@ export const firefly:Shot=(c,w,h,t,a)=>{
   c.restore()
   browser(true)
   flecks(c,t,498,359,295,399,49)
-  const glint=rem((t-4.9)*.228)
-  alpha(c,.4+.19*Math.sin(t),()=>{
-    c.globalCompositeOperation='screen'
-    paint(c,'M361 544L355 337Q356 243 398 203Q368 271 392 547Z',tint(c,352,448,392,440,'#fffbe700','#ffefd95b','#ffefd900'))
-    paint(c,'M640 559L653 551V324Q653 266 633 228Q648 371 620 549Z','#fff9d531')
-    star(c,374+20*glint,214+305*glint,8.4*pulse(glint,.43,.19))
-  })
   c.restore()
+  frontGlass(c,t,x,y)
   c.restore()
 }

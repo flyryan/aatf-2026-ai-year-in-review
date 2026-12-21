@@ -1,78 +1,14 @@
 import {type C,type Point,ease,mix,tint,paint,oval,spot,pulse,TAU} from '../overture/paint.ts'
-import {alpha,at,edge,star,flecks,rand,rem} from '../september/stage.ts'
-import {travel} from '../september/camera.ts'
-import {enter,room,polygon,bezier} from './studio.ts'
+import {alpha,at,edge,star,flecks,rand} from '../september/stage.ts'
+import {desk,plane,delay,departure} from './leaf.ts'
+import {lift} from './postcard.ts'
+import {enter,polygon} from './studio.ts'
 import {archive,binding,hall} from './archive.ts'
-import {arcticFrame,curtainEdge} from './sky/aurora.ts'
+import {leave,axis,target,thickness,height as bookHeight,top} from './bindings.ts'
+import {silk,center,rise} from './ribbons.ts'
+import {marked} from './cases.ts'
 import {atDesk} from './reader.ts'
 import type {Shot} from './art.ts'
-
-function desk(w:number,h:number,t:number){
-  const zoom=travel(t,[[202.38,1.18],[203.92,1],[204.71,1.018],[206.93,1.34]])
-  return room(w,h,609,421-117*ease(204.2,206.42,t),649,556,zoom,.705,.503,.623)
-}
-export function fabric(w:number,h:number,t:number,u:number):Point{
-  const f=desk(w,h,t)
-  const v=Math.min(1,Math.max(0,u))
-  const [x,y]=bezier([572,619],[202,574],[518,258],[1031,156],v)
-  const sway=Math.sin(v*Math.PI)
-  return at(f,x-28*sway*Math.sin(22*v-4*t),y+sway*(54*Math.sin(14*v-3.97*t)))
-}
-// Keep the moving hem in world coordinates. The free end catches the
-// light first, then the trailing edge rises off the book to meet it.
-export function hem(w:number,h:number,t:number){
-  const frame=arcticFrame(w,h,t).f
-  return (p:number):Point=>{
-    const [x,y]=fabric(w,h,t,p)
-    const a=mix(514,937,p)
-    const [tx,ty]=at(frame,a,curtainEdge(a,t)-11)
-    const rise=ease(204.91-.41*p,205.91-.34*p,t)
-    // Carry the bright point above Skunky's eyeline before it turns
-    // right. Gravity gives way to the curtain's motion along its length.
-    const loft=Math.min(.8*w,h)*ease(.15,.56,p)*(1-ease(.6,.96,p))*(1-ease(205.2,205.85,t))
-    return [mix(x,tx,rise)-.074*loft,mix(y,ty,rise)-.199*loft]
-  }
-}
-
-export function auroralSilk(c:C,w:number,h:number,t:number){
-  const length=ease(203.91,205.81,t)
-  if(!length||t>206.76)return
-  const begin=ease(204.57,206.64,t)
-  const scale=Math.min(w*.00092,h*.00152)
-  const sky=ease(204.68,205.68,t)
-  const path=hem(w,h,t)
-  const point=(u:number,r:number):Point=>{
-    const p=mix(begin,length,u)
-    const [x,y]=path(p)
-    const width=(8+5*Math.cos(17*p-3*t))*(1-sky)+sky*(24+14*Math.sin(25*p-3*t))
-    const edge=r*scale*width*Math.max(0,Math.sin(Math.PI*u))**.69*Math.min(1,length*6)
-    return [x+edge*(.52-.37*sky),y-edge]
-  }
-  const edgeColor=tint(c,0,h*.83,0,.16*h,'#d84f18','#ffd574','#f8ffd2','#93ffde','#71fde1')
-  alpha(c,(1-ease(205.48,206.55,t))*.96,()=>{
-    c.globalCompositeOperation='screen'
-    // Separate strands of silk soften into vertical rays of the aurora.
-    for(const [r,tone] of [[-.31,'#d230168e'],[.11,'#ffab5470'],[.44,'#ffc4649f'],[1,'#fff4c33d']] as const){
-      const upper=r+.56+sky*.27
-      const line:Point[]=[]
-      for(let j=0;j<=112;j++)line.push(point(j/112,r))
-      for(let j=112;j>=0;j--)line.push(point(j/112,upper))
-      const colour=tint(c,0,h*.83,0,h*.28,tone,'#ffc77560','#65ffd853',r>.35?'#6973d81b':'#4ffbda5a')
-      polygon(c,line,colour)
-    }
-    const line=new Path2D()
-    for(let i=0;i<=112;i++)line.lineTo(...point(i/112,0))
-    paint(c,line,null,2.36*scale,edgeColor)
-    const [X,Y]=path(length)
-    star(c,X,Y,scale*(7+6*(1-sky))*ease(.04,.27,length))
-    for(let j=1;j<=62;j++){
-      const phase=rem(t*.48+rand(j))
-      const [x,y]=point(phase,rand(j*83)*1.85-.34)
-      const r=scale*Math.sin(phase*Math.PI)*(.78+.8*rand(j+7))*ease(0,.18,length)
-      oval(c,x,y,r,r,'#fffeedbe')
-    }
-  })
-}
 
 function front(c:C,angle:number){
   c.save()
@@ -98,8 +34,10 @@ function front(c:C,angle:number){
   c.restore()
 }
 
+export const leaves=Array.from({length:4},(_,i)=>({from:183.9+i*.064,to:184.44+i*.052}))
 function inside(c:C,i:number,t:number){
-  const u=ease(203.54+i*.064,204.08+i*.052,t)
+  const {from,to}=leaves[i]
+  const u=ease(from,to,t)
   const wx=Math.cos(Math.PI*u)
   const bend=-30*Math.sin(Math.PI*u)
   c.save()
@@ -119,33 +57,32 @@ function inside(c:C,i:number,t:number){
   c.restore()
 }
 
-// Start on the actual red volume at (524, 488). The camera passes
+// Start on the actual red volume three tiers above ETH. The camera passes
 // its gold rosette as it turns from spine to cover. The next set is
 // already behind it when all four corners clear the viewport.
-export const change=202.959
+export const change=183.319,landing=183.83,coverRest=184.34
 export function folioPose(w:number,h:number,t:number){
-  const flight=ease(202.34,change,t),land=ease(change,203.47,t)
+  const flight=ease(leave,change,t),land=ease(change,landing,t)
   const f=desk(w,h,t)
   const [X,Y]=at(f,625,627)
   const [sx,sy]=binding(w,h,t)
   const bookScale=w/hall(w,h,t).width
   const size=w/f.width
   const big=Math.max(w/158,h/204)*1.18
-  const ratio=mix(.02,1,ease(202.38,202.84,t))
-  const x=t<change?mix(sx+14*bookScale,w/2,flight):mix(w/2,X,land)
-  const y=t<change?mix(sy+19*bookScale,h/2,flight):mix(h/2,Y,land)
-  const height=mix(.78*bookScale,big,flight**3)
-  const unit=mix(height,size,land)
+  const ratio=mix(.0015,1,ease(182.74,183.2,t))
+  const fit=bookHeight/230
+  const x=t<change?mix(sx+(thickness/2+90*ratio*fit)*bookScale,w/2,flight):mix(w/2,X,land)
+  const y=t<change?mix(sy+(top-target+112*fit)*bookScale,h/2,flight):mix(h/2,Y,land)
+  const unit=mix(mix(fit*bookScale,big,flight**3),size,land)
   return {f,x,y,unit,ratio,land,flight}
 }
-export const bookmarks:Shot=(c,w,h,t,a,low)=>{
+export const eth:Shot=(c,w,h,t,a,low)=>{
   if(t<change)archive(c,w,h,t,a,low)
+  if(t<leave)return
   const {f,x,y,unit,ratio,land,flight}=folioPose(w,h,t)
-  if(t<202.34)return
   if(t>=change){
     enter(c,f,a.desk)
-    const read=t>204.44
-    atDesk(c,a,read?14.81+t-204.44:t,read)
+    atDesk(c,a,14.81+t-184.8,true)
     spot(c,614,641,238,56,'#201011db','#1e0b0b00')
     flecks(c,t,508,467,626,604,60)
     c.restore()
@@ -153,32 +90,62 @@ export const bookmarks:Shot=(c,w,h,t,a,low)=>{
   c.save()
   c.translate(x,y)
   c.scale(unit,unit)
-  c.transform(1,land*.14,-.342*land,1-.653*land,0,0)
+  c.transform(plane.xx,land*plane.xy,plane.yx*land,mix(1,plane.yy,land),0,0)
   c.translate(-90*ratio,-112)
-  const angle=Math.PI*ease(203.31,203.98,t)
+  const angle=Math.PI*ease(183.67,coverRest,t)
   if(flight<.94){
-    const spine=-34*(1-flight)
-    paint(c,'M0 -1L'+spine+' 2V231H0Z',tint(c,0,0,spine,0,'#5e1b14','#962b1f','#591722'),1.6,'#3d1c11')
-    for(const h of [14,21,179,201])edge(c,[spine,h],[0,h],2,'#e9a74d')
+    const spine=-thickness*230/bookHeight*(1-flight)
+    c.drawImage(marked(a.shelf),spine,0,-spine,230)
+    c.save()
+    c.translate(spine*.5,0);c.scale((1-flight)*230/bookHeight,230/bookHeight)
+    silk(c,center,t,(x,y)=>[x-axis,y-top+rise],1)
+    c.restore()
   }
   c.scale(ratio,1)
   paint(c,'M0 -2H180V236H0Z','#902e20',3,'#39150c')
   paint(c,'M3 0H177V229H3Z','#fff2ce',2,'#8e683d')
-  for(let i=0;i<18;i++)edge(c,[18,24+i*9],[122+28*rand(i),24+i*9],2.44,'#85664596')
+  for(let i=0;i<18;i++){
+    const y=24+i*9
+    if(i!==6&&i!==13)edge(c,[i===7||i===14?31:18,y],[i===5||i===12?96:134+29*rand(i),y],2.2,'#7056389e')
+  }
+  const flying=t-delay-departure
+  if(land===1&&flying<0){
+    // The printed leaf rests under the four turning pages. Draw it in
+    // the same lens as the meadow, then return to the plane of the desk.
+    c.restore()
+    lift(c,w,h,t-delay)
+    c.save()
+    c.translate(x,y);c.scale(unit,unit)
+    c.transform(plane.xx,plane.xy,plane.yx,plane.yy,0,0)
+    c.translate(-90,-112)
+  }
+  if(flying>=0)alpha(c,ease(0,.12,flying)*(1-ease(.12,.6,flying)),()=>spot(c,88,136,134,186,'#471e11a1','#69371200'))
   // The cover is nearer than the sheets until it passes the line of sight.
   const over=angle<Math.PI*.76
   if(!over)front(c,angle)
-  if(angle>.02)for(let i=0;i<4;i++)inside(c,i,t)
+  if(angle>.02)for(let i=0;i<leaves.length;i++)inside(c,i,t)
   if(over)front(c,angle)
+  // The red marker stays with the volume as the leaf flies free.
+  const ribbon=ease(184.23,184.63,t)
+  if(ribbon>0){
+    const sway=18*Math.sin(4*t)*Math.exp(-Math.max(0,t-184.53)*2)-7
+    c.save()
+    c.scale(1,ribbon)
+    const path=new Path2D('M-5 -4Q-17 68 -9 145T'+(sway-5)+' 259l5 -9 6 9Q-1 201 1 139T5 -4Z')
+    c.save();c.translate(3,5);paint(c,path,'#55271266');c.restore()
+    paint(c,path,tint(c,0,0,0,260,'#670d0d','#ee5732','#cd2113','#97231d','#f95122'),1.15,'#5d1310')
+    c.restore()
+  }
   c.restore()
   if(land===1){
     const [x,y]=at(f,570,620)
-    const glow=ease(203.39,204.06,t)
-    const r=unit*(.8+.21*pulse(t,203.91,.27))
+    const glow=ease(183.75,184.42,t)*(1-ease(185.08,185.65,t))
+    const r=unit*(.8+.21*pulse(t,184.27,.27))
     alpha(c,glow,()=>{
       c.globalCompositeOperation='screen'
       spot(c,x,y,195*r,112*r,'#ffdc8ddf','#ffba5000')
       star(c,x,y,24*r)
     })
+    if(flying>=0)lift(c,w,h,t-delay)
   }
 }

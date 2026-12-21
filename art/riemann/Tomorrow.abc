@@ -1,0 +1,50 @@
+X:1
+T:Tomorrow
+T:AATF 2026 - The Riemann hypothesis
+M:4/4
+L:1/8
+Q:1/4=138
+K:D
+% Bars numbered from zero like the conductor in tools/riemann-score.py.
+% 0. Three pints. The first four notes of the film's theme keep arriving
+% a little sooner. The fifth won't sound until the observatory opens.
+"D/A"z2 A,DF2 EF|"Gmaj7"B2A2G2D2|"D/F#"F3EF2A2|"Em9"B3A GFE2|
+"Bm7"B,3DE2 F2|"Gmaj7"G3BA2 G2|"Em7"E2 B,G FE D2|"D/F#"A,DFG A2F2|
+"G/A"D2 E2F2 A2|"A"A2 cB A4|
+% 10. Play Question.abc. Swell on the held A after Tao's last words.
+% Lift the bows at the switch. Let the hall ring down and rest through the announcement.
+"N.C."z8|
+% 11. The footnote. One high D, two cellos and a held breath.
+"D5"d8-|"D5"d4 z2 A,2|"A7sus"D3EF2A2|
+% 14. The stars ignite. Let the horns sing the long line.
+"Dadd9"d6 e2|"A/C#"c4 A3F|"Bm7"B2d2f3 e|"Gmaj7"d3BA2 B2|"Asus4"e3d A4|
+% 19. The telescope turns over. An answer in the low strings.
+"Gmaj7"B,2 D2E3 G|"D/F#"A4 F3 D|"Em9"E3 GA2B2|"D/A"A2 d2f3 e|"A"e2c2 A3F|
+% 24. Two paper birds. Heavy first beat, nearly weightless sixth and seventh.
+"Dadd9"D2 EFA2 d2|"Gmaj7"B3G dBG2|"D/F#"A2 FAd2 e2|"Em9"B3AG2 E2|
+"Gmaj7"G2 BAG2 d2|"A"e3A c2e2|"Bm7"f2 edB2 A2|"Gmaj7"d2 B3 G A2|
+% 32. The nearer eye.
+"D/F#"D3E F2A2|"Gmaj7"B2 d2e4|"Asus4"d6z2|
+% 35. Silver. The melody reaches back into the glass.
+"Bm9"F6 E2|"Gmaj7"D6 B,2|"A7sus"A,4z3 A,|
+% 38. Files appear on a single voice. Each reply keeps going underneath.
+"Bm7"B,2 CDE2 F2|"Gmaj7"G2 B,DE2 D2|"Dadd9"D2 EFA2 B2|"A/C#"c2 e2A3F|"Bm7"B3A F2D2|
+% 43. Two waves of checks.
+"Em9"E2 FGB2 e2|"Gmaj7"d3B A2 G2|"D/F#"F2 GA d2 f2|"A"e2 A2 c4|
+% 47. Signature.
+"Bm7"B2 d2e3f|"Gmaj7"g4 f2 d2|"Em9"e2 f2g2 b2|"A7sus"a4e2 d2|"A"c2 z6|
+% 52. The choir takes over. The entire room sings on the second bar.
+"Dadd9"d8-|"Gmaj7/D"d4 B2d2|"Bm7"f4 e2d2|"A"e6 c2|
+% 56. Keep the strings open above the eight lamps.
+"Dadd9"A8|"Gmaj7/D"B6 A2|"D/F#"F4 A4|
+% 59. The road divides.
+"Em9"B3d e2B2|"D/F#"A4 d2 A2|"Gmaj7"B3d g2f2|"Bm7"f3e d2B2|"A"e4 c2A2|
+% 64. Earthquake. F sharp remains in the violas over the change of key.
+"Gmaj7"B4A2 G2|"B7"F6 z2|
+% 66. The flight. Play this final system a whole step higher throughout.
+% The transposed score sounds in E major.
+"Dadd9"D3E F2 A2|"A/C#"e4 c2 A2|"Bm7"B2 d2e3 f|
+"Gmaj7"g4 d3 B|"D/F#"A2 B2 d2 f2|"A"e3c A2 E2|
+"Em9"G4 B2 e2|"D/F#"f3 ed2 A2|"G/A"B2 d2 e2 A2|
+% 75. Out over the clouds.
+"Dadd9"d6 A2|"Gmaj7/D"B2 d2 g3 f|"Asus4"e2f2 a4|"Dadd9"d'8|]

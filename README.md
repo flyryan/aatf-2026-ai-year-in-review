@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review
 
-[**Watch the film**](https://2026.aatf.ai/) · Through October · 18:38 · [Start October at 15:05](https://2026.aatf.ai/#t=905) · [Run it locally](#run-it-locally)
+[**Watch the film**](https://2026.aatf.ai/) · Through October · 20:04 · [Start October at 15:05](https://2026.aatf.ai/#t=905) · [Run it locally](#run-it-locally)
 
 The [first 32 seconds](https://2026.aatf.ai/#t=1) take us back to the last line of our 2025 review. “2026 will be faster.” Skunky copies the prediction into his notebook. You can still see it there when he starts counting agents.
 
@@ -45,6 +45,8 @@ node tools/check-film.mjs
 Open `AATF-2026-Film.html` to watch offline. The artwork, fonts and score are in the file. Links to the original reporting need an internet connection.
 
 To work on a chapter, switch to `dev` and run `npm run dev`. Open `/august.html` or `/september.html` on the local server. Those editing cuts start at Skunky’s desk. Add 32 seconds to find the same shot in the public film.
+
+The [October scene guide](tools/scene-guide/README.md) pairs the landscape export with a private review notebook. Press **N** to pause and leave a note at the current time.
 
 ## Release a cut
 

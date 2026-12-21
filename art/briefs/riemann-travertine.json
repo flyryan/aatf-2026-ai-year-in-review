@@ -1,0 +1,11 @@
+{
+  "prompt": "Draw ONE square TILEABLE seamless repeating material swatch. Exquisite brush-painted stone pavers in an ivory solarpunk Mediterranean metropolis as in these references. A close-up orthographic top view of the paving stone surface, NO perspective. Edge-to-edge seamlessly tiling, full bleed. Low contrast ivory and gold-beige warm weathered travertine stone, hand-painted flowing veins and little marks in the stone, delicate ink strokes and textural gouache detail. Large rectangular smooth blocks laid side by side in FOUR EVENLY SPACED ROWS of stone, three to five big blocks per row, little unevenness, very thin seams and a slight bevel, some amber sun gleams, shadowless natural light. No curved lines or circular patterns, no other things, no text, no debris, just the stone surface itself. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-causeway.png",
+    "masters/riemann-tomorrow.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": false,
+  "width": 960
+}

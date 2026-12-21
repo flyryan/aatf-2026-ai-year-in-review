@@ -1,0 +1,10 @@
+{
+  "prompt": "Transparent sprite sheet of exactly THREE separate individual different pint glasses for the tale in the reference. Each is the SAME SIZE and faces a camera level with its top, looking down at a very slight angle. Set them in a single horizontal row without touching, one in each third from left to right. All three different heights of liquid remaining: left almost empty amber ale with some foam rings, middle full of golden ale with creamy head of white foam, right half-full of copper ale seen through the glass. They are old English pint glasses reflecting little glints of golden firelight from left and cold blue moonlight from the right, in an English candlelit public house. Detailed strong refracted golden caustics and ink edges on thick glass. NO shadow underneath, no other objects. Absolutely clean transparent background all round each including underneath. No text. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-eve.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1750
+}

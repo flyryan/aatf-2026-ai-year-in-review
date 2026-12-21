@@ -1,19 +1,19 @@
 import type {Shot} from '../art.ts'
 import {type C,type Point,ease,oval,pulse,sheet,spot,tint,windowed} from '../../overture/paint.ts'
-import {alpha,box,edge,filament,shot} from '../../august/stage.ts'
+import {alpha,box,edge,filament,flare,shot} from '../../august/stage.ts'
 import {flecks,rand,set,source,star} from '../../september/stage.ts'
-import {composition,count,facts,spiral,volume} from './catalog.ts'
+import {composition,count,facts,landings,shelfX,shelfY,spiral,volume} from './catalog.ts'
 import {counter} from './receipt.ts'
 
 export const room:Shot=(c,w,h,t,a)=>{
   const {x,y,unit}=composition(w,h)
-  const fall=ease(47.61,50.06,t)
-  const lean=ease(53.8,57.83,t)
-  const width=w/unit*(1-.09*lean-.047*ease(49,54,t))
+  const fall=ease(51.61,54.06,t)
+  const lean=ease(59.8,63.83,t)
+  const width=w/unit*(1-.09*lean-.047*ease(53,60,t))
   const f=shot(w,h,612+51*fall+36*lean,24+266*fall+83*lean,width,x/w,y/h)
   set(c,f,a['sky-study'],'#231522')
   flecks(c,t,548,291,646,469,84,.73)
-  const glow=.61+.17*Math.sin(.87*t)+.19*pulse(t,55.85,.66)
+  const glow=.61+.17*Math.sin(.87*t)+.19*pulse(t,61.85,.66)
   c.globalCompositeOperation='screen'
   spot(c,431,304,136,138,'#ffbd60d5','#ff85382b','#ff9d2300')
   alpha(c,glow,()=>spot(c,467,450,187,66,'#ffb84d9d','#ffba5a00'))
@@ -54,16 +54,22 @@ function binding(c:C,t:number,i:number,cel:HTMLImageElement,v:ReturnType<typeof 
       edge(c,[p,-141],[p,142],1.86,'#985329')
     }
     c.translate(left,0);c.scale(breadth,1)
-    // A small six-line catalog slip rises from each cover as the facts
-    // are gathered. It returns inside the book before the cover opens.
-    const index=windowed(t,49.83+i*.037,50.28+i*.037,54.46,54.94)
-    if(index>0){
-      c.save();c.translate(98,-126-index*84)
+    // Raise one slip for each set of six facts. Pass back over those
+    // same slips when the agent can reuse what it has already read.
+    if(v.slip>0){
+      c.save();c.translate(98,-126-v.slip*84)
       box(c,-54,0,108,123,3,'#ffecbf',2,'#422315')
       for(let j=0;j<facts;j++)edge(c,[-40,11+j*8],[12+rand(i*7+j)*29,11+j*8],3.4,'#704c2a')
       c.restore()
     }
     cover(c,cel,i,v.width<58)
+    if(v.reuse>0){
+      c.save();c.translate(98,-139);c.rotate(-v.reuse*.083);c.scale(1,v.reuse)
+      box(c,-62,0,124,171,5,'#fff1cb',5,'#613515')
+      for(let j=0;j<facts;j++)edge(c,[-44,25+j*23],[9+rand(i*7+j)*34,25+j*23],6,'#704c2a')
+      flare(c,46,13,81,'#ffdf81',v.reuse)
+      c.restore()
+    }
     if(v.depth<0)alpha(c,-v.depth*.35,()=>box(c,4,-145,192,290,8,'#1c1425'))
   })
   alpha(c,(1-v.open)*v.visible,()=>star(c,v.x,v.y,4.5+2.6*Math.sin(t*3.6+i),t+i))
@@ -73,8 +79,8 @@ function wake(c:C,t:number){
     const {x,y}=spiral(t,v)
     return [x,y]
   }
-  const appear=ease(48.04,49.58,t)
-  const retire=ease(54.59,55.71,t)
+  const appear=ease(51.74,52.92,t)
+  const retire=ease(52.62,54.26,t)
   if(appear<=retire)return
   filament(c,point,retire,appear,'#ffd881',1.71,136)
   for(let i=1;i<117;i++){
@@ -88,22 +94,41 @@ function wake(c:C,t:number){
   }
 }
 
-// The books and their beacons stay in front of both rooms as we tilt
-// down from the telescope. A single orbiting book takes over at 55.85.
+function shelves(c:C,t:number){
+  alpha(c,windowed(t,52.51,53.38,60.69,61.39),()=>{
+    spot(c,0,-94,254,191,'#281321c7','#120c1e81','#180f2100')
+    for(let row=0;row<4;row++){
+      const y=shelfY(row)+20
+      const end=174-348*ease(52.46,54.29,t)
+      const wood=tint(c,0,y,0,y+5,'#ffda83','#ad612e','#412020')
+      box(c,end,y,174-end,5,2,wood,1.12,'#221423')
+      for(const [j,beat] of landings.entries()){
+        const x=shelfX(7-j)
+        const strike=pulse(t,beat,.096)
+        star(c,x,y,7.5*strike,.225)
+        flare(c,x,y,19,'#ffd184',.57*strike)
+      }
+    }
+  })
+}
+
+// Glints become books as the camera tilts down from the telescope.
+// Seat the books in eight columns so the audience can count the full job.
 export const shelf:Shot=(c,w,h,t,a)=>{
   const {x,y,unit}=composition(w,h)
   c.save();c.translate(x,y);c.scale(unit,unit)
-  alpha(c,ease(47.13,48.31,t),()=>{
+  alpha(c,ease(51.13,52.31,t),()=>{
     wake(c,t)
+    shelves(c,t)
     const order=Array.from({length:count},(_,i)=>({i,v:volume(t,i)}))
       .sort((a,b)=>a.v.depth-b.v.depth)
     let hero
     for(const {i,v} of order){
-      if(i===count-1&&t>55.12)hero=v
+      if(i===count-1&&t>60.72)hero=v
       else binding(c,t,i,a['sky-bindings'],v)
     }
     counter(c,t)
-    if(hero&&t<55.85)binding(c,t,count-1,a['sky-bindings'],hero)
+    if(hero&&t<61.85)binding(c,t,count-1,a['sky-bindings'],hero)
   })
   c.restore()
 }

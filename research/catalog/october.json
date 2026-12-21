@@ -3,8 +3,8 @@
     "key": "suncatcher",
     "month": 10,
     "date": "2026-10-01",
-    "title": "Google and Planet Labs launched a satellite to run AI in orbit",
-    "detail": "The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth.",
+    "title": "Google and Planet Labs sent data center AI chips into orbit",
+    "detail": "The Project Suncatcher satellite carried Google’s tensor processing units, or TPUs. Google wanted to test how the AI chips it uses in data centers would handle radiation and extreme temperatures in orbit.",
     "source": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/",
     "sourceLabel": "October 1 launch",
     "confidence": "primary",
@@ -15,8 +15,8 @@
     "key": "isaias",
     "month": 10,
     "date": "2026-10-07",
-    "title": "US forecasters gave extra weight to DeepMind as Hurricane Isaias approached Florida",
-    "detail": "AI forecasts placed the storm farther east than physics models did. The National Hurricane Center leaned on DeepMind and a forecast that combined several models. Isaias made landfall near Destin on October 9.",
+    "title": "DeepMind led the models for predicting Hurricane Isaias’s path",
+    "detail": "On October 7, US forecasters gave extra weight to DeepMind and to a forecast that combined several models. Isaias made landfall near Destin, Florida, two days later. The National Hurricane Center’s preliminary review ranked DeepMind first among the models for the storm’s path. The center’s own forecast was about as accurate for the path and generally better for wind speed.",
     "source": "https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml",
     "sourceLabel": "NHC · October 7",
     "confidence": "primary",
@@ -24,7 +24,8 @@
     "archive": "https://news.aatf.ai/?date=2026-10-13&category=reddit#item-10a689ab60a2",
     "links": {
       "NHC · October 8": "https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.007.shtml",
-      "NOAA landfall record": "https://www.nesdis.noaa.gov/news/noaa-satellites-observe-the-landfall-of-hurricane-isaias"
+      "NOAA landfall record": "https://www.nesdis.noaa.gov/news/noaa-satellites-observe-the-landfall-of-hurricane-isaias",
+      "NHC preliminary verification, pp. 2–4": "https://www.nhc.noaa.gov/verification/pdfs/Verification_2026.pdf#page=2"
     }
   },
   {
@@ -32,7 +33,7 @@
     "month": 10,
     "date": "2026-10-08",
     "title": "An astronomer used Claude to fill the gaps in an ultraviolet map of the sky",
-    "detail": "NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to estimate the missing glow. The October 14 map labels estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky.",
+    "detail": "NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to combine several surveys and estimate the missing light. The October 14 map marks estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky.",
     "source": "https://www.anthropic.com/research/the-missing-map-of-the-sky",
     "sourceLabel": "Ménard’s October 8 account",
     "confidence": "primary",
@@ -47,8 +48,8 @@
     "key": "book-search",
     "month": 10,
     "date": "2026-10-08",
-    "title": "Asana cut the cost of an AI book search from over $36 to 47 cents",
-    "detail": "An agent collected six facts about each of 32 books. Reusing more of its work brought the estimated model cost of a search down from at least $36.21 to $1.24. Switching models cut the cost again to $0.47.",
+    "title": "Asana’s browser agent cataloged 32 books in about four minutes",
+    "detail": "In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing.",
     "source": "https://asana.com/inside-asana/cut-browsers-agent-cost",
     "sourceLabel": "Asana’s study",
     "confidence": "primary",
@@ -77,15 +78,16 @@
     "key": "theo-phys",
     "month": 10,
     "date": "2026-10-09",
-    "title": "GPT-6 Astra got 49 of 50 unpublished physics problems right",
-    "detail": "The physicists wrote questions with known, checkable answers. Astra could search the literature and run code. The run cost less than $3 per problem on average.",
+    "title": "GPT-6 Astra answered 49 of 50 theoretical physics research questions correctly",
+    "detail": "For TheoPhysEval, physicists wrote 50 research problems whose answers they knew but had yet to publish. Topics ranged from fluid flow to black holes. With access to research papers and code, GPT-6 Astra got 49 right in one run. All five agents missed the same question, which asked for an equation to fit a curve.",
     "source": "https://arxiv.org/abs/2610.16733v1",
     "sourceLabel": "TheoPhysEval preprint",
     "confidence": "primary",
     "tier": 1,
     "archive": "https://news.aatf.ai/?date=2026-10-16&category=news#item-a9f06b699e6c",
     "links": {
-      "Review and scoring": "https://arxiv.org/html/2610.16733v1"
+      "Review and scoring": "https://arxiv.org/html/2610.16733v1",
+      "The missed problem, Figure 5": "https://arxiv.org/pdf/2610.16733v1#page=11"
     }
   },
   {
@@ -192,8 +194,8 @@
     "key": "clinic-dresden",
     "month": 10,
     "date": "2026-10-15",
-    "title": "Patients who read AI summaries felt more involved in decisions about their care",
-    "detail": "A Dresden clinic randomly assigned half of 300 patients to receive a doctor-checked summary. Median visits lasted 25 minutes with the summaries and 33 without. The senior author co-founded the software provider. The trial measured communication and time.",
+    "title": "Patients felt more involved in decisions after reading AI summaries of their medical records",
+    "detail": "A neurosurgery clinic in Dresden randomly assigned half of 300 patients to get plain-language summaries of their records before their first visit. Doctors checked what the AI wrote. Patients who got summaries reported more say in decisions about care. Their median visit lasted 25 minutes, compared with 33 minutes for patients who received usual care.",
     "source": "https://tu-dresden.de/med/mf/die-fakultaet/newsuebersicht/dresdner-forschende-zeigen-nutzen-ki-generierter-befundzusammenfassungen-fuer-arztgespraeche?set_language=en",
     "sourceLabel": "TU Dresden",
     "confidence": "primary",
@@ -237,7 +239,7 @@
     "month": 10,
     "date": "2026-10-15",
     "title": "Terence Tao on what it would take to go beyond the quasi-Riemann result",
-    "detail": "Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview.",
+    "detail": "Numberphile asked Terence Tao about the full Riemann hypothesis after OpenAI’s quasi-Riemann result. The November chapter shows his answer from 17:25.68 to 17:34.64 of the October 15 interview.",
     "source": "https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s",
     "sourceLabel": "Numberphile interview at 17:25",
     "confidence": "primary",
@@ -287,8 +289,8 @@
     "key": "php-alert",
     "month": 10,
     "date": "2026-10-21",
-    "title": "AI helped find a critical PHP flaw. An attack attempt preceded the warning by four days",
-    "detail": "Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw independently. PHP’s maintainers led the response. On October 21, Amazon reported evidence that someone had already tried to use the flaw on October 17.",
+    "title": "AI helped researchers find a PHP flaw. Amazon saw an attack attempt four days before the public fix",
+    "detail": "Researchers at Calif used GPT-5.6 Sol to find a security flaw in PHP, a programming language that runs many websites. Wiz found the flaw independently. On October 17 an Amazon decoy recorded an attempt to exploit it. PHP’s maintainers published the fix on October 21.",
     "source": "https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/",
     "sourceLabel": "OpenAI and the maintainers",
     "confidence": "primary",
@@ -353,8 +355,8 @@
     "key": "co-op",
     "month": 10,
     "date": "2026-10-27",
-    "title": "A coin flip picked Claude’s preference. Analysts followed it 86% of the time",
-    "detail": "Anthropic gave 50 analysts a fictional farm co-op to advise. One choice was how to measure crop yield, per hectare or per dollar. The 86% covers four choices about the analysis. Researchers scored the final business recommendation separately.",
+    "title": "Analysts followed Claude’s randomly assigned preference 86% of the time",
+    "detail": "Anthropic asked 50 analysts to advise a fictional farm cooperative. Each faced four choices, including whether to compare crop yields per hectare or per dollar. For each choice, the researchers secretly assigned Claude a preference at random. If it had no influence, the analysts would agree about half the time. They agreed 86% of the time.",
     "source": "https://www.anthropic.com/research/agents-judgment-calls",
     "sourceLabel": "Anthropic, Figures 1–2 and limitations",
     "confidence": "primary",
@@ -427,7 +429,7 @@
     "month": 10,
     "date": "2026-10-30",
     "title": "Google’s satellite sent a haiku written in orbit back to Earth",
-    "detail": "Google reported that Gemma 4 wrote the poem aboard the Suncatcher prototype. Its reply reached a ground station as the satellite passed over Svalbard, Norway. The film shows the opening words of the poem.",
+    "detail": "Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU aboard the satellite Google and Planet Labs launched on October 1. The reply came down over Svalbard, Norway. “Blue marble below / Data streams in silent grace / Starlight feeds my core. ✨”",
     "source": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/",
     "sourceLabel": "October 30 report and poem",
     "confidence": "primary",
@@ -447,6 +449,81 @@
     "archive": "https://news.aatf.ai/?date=2026-11-01&category=social#item-5f84511fb9d8",
     "links": {
       "DeepMind": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/"
+    }
+  },
+  {
+    "key": "math-august",
+    "month": 10,
+    "date": "2026-10-06",
+    "title": "Two months earlier, OpenAI had shared ten advances",
+    "detail": "On August 1, OpenAI published ten results from an internal model. They included both solutions and progress on unsolved problems. That earlier collection gives a sense of the scale of the October 6 release.",
+    "source": "https://openai.com/index/ten-advances-in-mathematics",
+    "sourceLabel": "August 1 · The original ten",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-08-02&category=news#item-41f90cb7a0b9",
+    "links": {
+      "October 6 · The new collection": "https://openai.com/index/sharing-ai-progress-in-mathematics/"
+    }
+  },
+  {
+    "key": "math-hours",
+    "month": 10,
+    "date": "2026-10-06",
+    "title": "How much computing power did each result take?",
+    "detail": "OpenAI gave the model about 4,000 problems. Each result used, on average, as much computing power as ChatGPT Pro would use in three hours of reasoning. Some results spanned several papers.",
+    "source": "https://openai.com/index/sharing-ai-progress-in-mathematics/",
+    "sourceLabel": "OpenAI’s estimate",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-07&category=social#item-29b82e61197b",
+    "links": {
+      "Procedure and exceptions": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/README.md"
+    }
+  },
+  {
+    "key": "math-five",
+    "month": 10,
+    "date": "2026-10-06",
+    "title": "Five colors cannot keep points an inch apart from matching",
+    "detail": "Imagine coloring every point on an endless sheet. Could you arrange five colors so that no two points exactly an inch apart share a color? Result 158 showed that any arrangement leaves at least one matching pair. The same rule works with any fixed distance. This narrowed the answer to six or seven colors.",
+    "source": "https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026",
+    "sourceLabel": "Result 158 · Coloring the plane",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-09&category=news#item-c45e5eb27858",
+    "links": {
+      "Launch catalog": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/CONTENTS.md"
+    }
+  },
+  {
+    "key": "math-relief",
+    "month": 10,
+    "date": "2026-10-08",
+    "title": "Three answers to problems Jörg Neunhäuserer had spent years on",
+    "detail": "The mathematician recognized three of his own research problems in the release. On October 8, he wrote that he felt relieved. His intuition had been right on all three. He also worried about what readers could learn from the way AI wrote mathematics.",
+    "source": "https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228",
+    "sourceLabel": "Neunhäuserer’s response, October 8",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-09&category=social#item-95b9e2b063c8",
+    "links": {
+      "Results 146, 148 and 153": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/CONTENTS.md"
+    }
+  },
+  {
+    "key": "math-moon",
+    "month": 10,
+    "date": "2026-10-09",
+    "title": "Yiannis Sakellaridis compared October 6 to the Moon landing",
+    "detail": "On October 9, mathematician Yiannis Sakellaridis called the release “some kind of moon-landing moment.” He also warned that mathematicians risked becoming dependent on a tool whose most powerful version they could not access.",
+    "source": "https://sakellar.wordpress.com/2026/10/09/october-6th/",
+    "sourceLabel": "Sakellaridis on the October 6 release",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-10-09&category=news#item-c45e5eb27858",
+    "links": {
+      "October 6 announcement": "https://openai.com/index/sharing-ai-progress-in-mathematics/"
     }
   }
 ]

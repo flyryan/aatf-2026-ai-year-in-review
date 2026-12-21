@@ -1,0 +1,10 @@
+{
+  "prompt": "Just one circular beautiful clock. Separated animation cel, a SINGLE vintage ivory-finish dial of an English pub clock mounted in a carved walnut housing with a bevelled brass trim, no hands or pointers of any kind, just a tiny hole at its direct center and evenly spaced very fine radial tick marks. A simple black Roman numeral XII at the top, III at right, VI at bottom and IX at left, all the other hours simply have black elongated roman hour marks but no numbers. Subtle engraved comet and little stars. The style is the pub clock on the right of this scene. Square on, camera straight on, no perspective or foreshortening, perfectly circular. Transparent background. NO HANDS, the clock hands to be added separately. Beautiful amber glow and a little soft blue from moonlight. Feature animation background painting in the illustrated style of the reference, traditional ink and gouache, fine-line detail. Only the clock and no other props, no surrounding shadow or framing.",
+  "refs": [
+    "masters/riemann-snug.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 920
+}

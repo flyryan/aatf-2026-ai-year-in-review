@@ -3,7 +3,9 @@ Run from the project root after npm run opening and tools/overture-score.py.
 For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
-Use --october for 1086 seconds or --october --chapter for the last 213.
+Use --riemann for the standalone November feature, with --portrait for phones.
+Use --october for the authoring cut or --october --chapter for the 60 fps
+October review with chapter markers from the scene guide.
 Use --september for 873 seconds, --chapter for the last 200, or --handoff for the London flight.
 Use --august for the first 673 seconds or --august --chapter for the last 93.
 Use --july for 580 seconds or --july --chapter for the new 82 seconds.
@@ -40,6 +42,7 @@ args.add_argument("--thames",action="store_true",help="Follow the London flight 
 args.add_argument("--boundaries",action="store_true",help="Audition 12 seconds around each chapter mark")
 args.add_argument("--portrait",action="store_true")
 args.add_argument("--window-study",action="store_true",help="Record only the separate window-light preview")
+args.add_argument("--riemann",action="store_true",help="Record November’s Riemann feature")
 args.add_argument("--navier",action="store_true",help="Record September's Navier–Stokes feature")
 args.add_argument("--portal",action="store_true",help="Review the library to observatory move in --navier at 60 fps")
 args.add_argument("--january",action="store_true")
@@ -117,11 +120,13 @@ if opts.puzzle and (not opts.february or opts.chapter):
 january=not (opts.october or opts.september or opts.august or opts.july or opts.june or opts.may or opts.april or opts.march or opts.february) and (opts.january or opts.chapter or opts.flight)
 edition="October" if opts.october else "September" if opts.september else "August" if opts.august else "July" if opts.july else "June" if opts.june else "May" if opts.may else "April" if opts.april else "March" if opts.march else "February" if opts.february else "January" if january else "Opening"
 base="AATF-2026-"+edition
-offset=(873 if opts.october else 673 if opts.september else 580 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
-duration=(1086 if opts.october else 873 if opts.september else 673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
+october=json.loads(Path("art/october/cues.json").read_text()) if opts.october else None
+offset=(october["start"] if opts.october else 673 if opts.september else 580 if opts.august else 498 if opts.july else 374 if opts.june else 238 if opts.may else 169 if opts.april else 131 if opts.march else 92 if opts.february else 52) if opts.chapter else 0
+duration=(october["start"]+october["duration"] if opts.october else 873 if opts.september else 673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
-fps=30
+october_review=opts.october and opts.chapter
+fps=60 if october_review else 30
 extra=[]
 if opts.window:
     stem=base+"-Window"+("-Portrait" if opts.portrait else "")
@@ -209,15 +214,27 @@ elif opts.october or opts.september or opts.august or opts.july or opts.june or 
         points.extend(sheet['start']-offset+s['bar']*sheet['beats']*60/sheet['bpm']
                       for s in sheet['shots'] if s['bar'] or not offset)
     if opts.october:
-        sheet=json.loads(Path("art/october/cues.json").read_text())
-        points.extend(sheet['start']+s['start']-offset for s in sheet['shots'] if s['start'] or not offset)
+        points.extend(october['start']+s['start']-offset for s in october['shots'] if s['start'] or not offset)
     extra=["-force_key_frames",",".join(map(str,points))]
     if opts.chapter:
         extra+=["-af","afade=t=in:d=0.012"]
 elif january and not opts.chapter:
     extra=["-force_key_frames","52,63,72,82"]
 directory=Path("working")/(edition.lower() if edition!="Opening" else "overture")
-if opts.window_study or opts.navier:
+if opts.riemann:
+    if any(value for key,value in vars(opts).items() if key not in ("riemann","portrait","threads")):
+        args.error("Use --riemann on its own or with --portrait.")
+    base="AATF-2026-Riemann"
+    edition="Riemann"
+    directory=Path("working/riemann")
+    stem=base+("-Portrait" if opts.portrait else "")
+    edit=json.loads(Path("art/riemann/edit.json").read_text())
+    duration=edit["duration"]
+    fps=60
+    credit=Path("art/riemann/credit.txt").read_text().strip()
+    extra=["-t",str(duration),"-force_key_frames",",".join(str(n) for n in edit["cuts"].values() if n>0),
+           "-metadata","comment="+credit]
+elif opts.window_study or opts.navier:
     if edition != "Opening" or (opts.window_study and opts.navier):
         args.error("Choose one standalone study.")
     if opts.window_study:
@@ -237,38 +254,69 @@ if opts.window_study or opts.navier:
         w,h=(900,1600) if opts.portrait else (1600,900)
         extra=["-t","12","-af","afade=t=in:d=0.07,afade=t=out:st=11.75:d=0.25"]
 temporary=directory/(stem+".mp4")
+markers=[]
+if october_review:
+    # Keep the movie's navigation in step with the private guide. Include
+    # public scene titles only, never local reviewer notes or the key.
+    titles=json.loads(Path("art/october/guide.json").read_text())
+    metadata=temporary.with_suffix(".ffmeta")
+    rows=[";FFMETADATA1","artist=AI Acceleration Task Force","album=AATF’s 2026 AI Year in Review"]
+    for index,shot in enumerate(october["shots"]):
+        begin=shot["start"]
+        end=october["shots"][index+1]["start"] if index+1<len(october["shots"]) else duration
+        title=titles[shot["id"]]["title"].strip()
+        if not 0<=begin<end<=duration or not title or len(title.splitlines())!=1:
+            raise ValueError(f"Check the guide entry for {shot['id']}")
+        escaped="".join(("\\" if ch in "\\=;#" else "")+ch for ch in title)
+        rows.extend(["[CHAPTER]","TIMEBASE=1/1000",f"START={round(1000*begin)}",
+                     f"END={round(1000*end)}",f"title={index+1:02} · {escaped}"])
+    metadata.write_text("\n".join(rows)+"\n",encoding="utf-8")
+    markers=["-f","ffmetadata","-i",str(metadata),"-map","0:v","-map","1:a",
+             "-map_metadata","2","-map_chapters","2","-t",str(duration)]
 start=monotonic()
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(channel="chrome",args=["--mute-audio"])
+    browser=pw.chromium.launch(channel="chrome",args=["--mute-audio"]+(["--enable-unsafe-swiftshader"] if opts.riemann else []))
     page=browser.new_page(viewport=dict(width=w,height=h),offline=True)
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
+    if opts.riemann:
+        page.on("console",lambda m:errors.append(m.text[:160]) if m.type=="error" else None)
     page.goto(Path(base+".html").resolve().as_uri()+"?capture")
     page.wait_for_function('typeof window.capture==="function"',timeout=30000)
     page.evaluate("document.fonts.ready")
+    if opts.riemann:
+        # A blocked graphics context is useful for the interactive fallback
+        # test, but should never silently change a master render.
+        assert page.evaluate('!!document.createElement("canvas").getContext("webgl2")')
     if opts.august and opts.chapter:
         # This reel is also spliced to July. Pick up its continuous train shot.
         page.evaluate("([w,h]) => window.capture(580 - 1/30, w, h)",[w,h])
-    if opts.october and opts.chapter:
-        page.evaluate("([w,h]) => window.capture(873 - 1/30, w, h)",[w,h])
+    if october_review:
+        page.evaluate("([w,h,t]) => window.capture(t, w, h)",[w,h,offset-1/fps])
     # Read the same composited pixels seen in the player. Exclude transport controls.
     workers=["-threads",str(opts.threads)] if opts.threads else []
     filters=["-filter_threads",str(opts.threads)] if opts.threads else []
+    # The browser JPEGs carry no transfer or primaries tags. Set those on
+    # the converted frames too, since FFmpeg 9 forwards them to the encoder.
+    picture=("scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,"
+             "format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709")
     cmd=["ffmpeg","-loglevel","error","-y",*filters,*workers,"-framerate",str(fps),"-f","image2pipe","-vcodec","mjpeg","-i","pipe:0",
-        "-ss",str(offset),"-i",str(directory/("review.wav" if opts.october or opts.september else "score.wav")),*extra,"-vf","scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+        "-ss",str(offset),"-i",str(directory/("review.wav" if opts.october or opts.september else "score.wav")),*markers,*extra,"-vf",picture,
         "-colorspace","bt709","-color_trc","bt709","-color_primaries","bt709",
         "-vcodec","libx264",*workers,"-preset","fast","-crf","16","-g","60","-pix_fmt","yuv420p",
-        "-acodec","aac","-b:a","192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]
+        "-acodec","aac","-b:a","256k" if october_review else "224k" if opts.riemann else "192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]
     with Popen(cmd,stdin=PIPE) as proc:
         for i in range(fps*duration):
             time=offset+i/fps
             if opts.boundaries:
                 part,frame=divmod(i,12*fps)
                 time=cuts[part]-6+frame/fps
-            data=page.evaluate("""async ([t,w,h])=>{
+            # Chrome retains full chroma at quality 1. Leave the only 4:2:0
+            # conversion to the final encode for fine lines and lettering.
+            data=page.evaluate("""async ([t,w,h,quality])=>{
                 await window.capture(t,w,h)
-                return document.getElementById("screen").toDataURL("image/jpeg",.965).split(",")[1]
-            }""",[time,w,h])
+                return document.getElementById("screen").toDataURL("image/jpeg",quality).split(",")[1]
+            }""",[time,w,h,1 if opts.riemann or october_review else .965])
             proc.stdin.write(b64decode(data))
             if i%(fps*5)==0:print(i//fps,'s',round(monotonic()-start,1),'s elapsed',flush=True)
             assert not errors,errors[:1]

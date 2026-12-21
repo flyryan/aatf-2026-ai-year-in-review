@@ -1,22 +1,15 @@
-import {type C, type Point,ease,mix,paint,tint,spot,oval,type as label,pulse} from '../overture/paint.ts'
+import {type C, type Point,paint,tint,spot,pulse,ease,type as label} from '../overture/paint.ts'
 import {edge,alpha,rand,star} from '../september/stage.ts'
 import {polygon} from './studio.ts'
 
+
 // Project a hinged, two-leaf folio onto the same plane as the lamp base.
 // Sheets and lettering travel with the spine until the cover opens.
-function folio(c:C,t:number,i:number,x:number,y:number,cover:number){
-  const dt=t-(12.4+.6*i)
-  const arrival=ease(-.69,.01,dt)
-  if(arrival<=0)return
-  const high=1-arrival
-  const X=x-high*(i===1?-154:123),Y=y+11*high
-  const offset=310*high+3*pulse(dt,.059,.061)
+function folio(c:C,i:number,x:number,y:number,cover:number){
   const color=i===2?'#246761':'#144752'
-  alpha(c,.94*arrival,()=>spot(c,X+11,Y+37,176,50,'#170c09dc','#1f0d0b82','#33100a00'))
+  alpha(c,.94,()=>spot(c,x+11,y+37,176,50,'#170c09dc','#1f0d0b82','#33100a00'))
   c.save()
-  c.globalAlpha*=ease(0,.57,arrival)
-  c.translate(X,Y-offset)
-  c.rotate(high*(i===1?.43:-.42))
+  c.translate(x,y)
   const left=-61,mid=66
   const angle=cover*Math.PI
   const local=(x:number,y:number,z=0):Point=>[left+x-.39*y,.145*(left+x)+.365*y-z]
@@ -25,17 +18,18 @@ function folio(c:C,t:number,i:number,x:number,y:number,cover:number){
   const folder=(p:(x:number,y:number)=>Point)=>[p(0,0),p(14,0),p(18,-9),p(63,-9),p(70,0),p(130,0),p(130,164),p(0,164)]
   polygon(c,folder(flat),'#103b39',2.1,'#2a201b')
   polygon(c,[flat(0,165),flat(130,165),local(130,165,3),local(0,165,3)],'#d49748',1.7)
-  for(let j=0;j<(i?3:1);j++){
+  const remaining=i?3:1
+  for(let j=0;j<remaining;j++){
     const lift=3.45+j*1.64
     polygon(c,[[4,3],[127,3],[127,161],[4,161]].map(([x,y])=>local(x,y,lift)),'#fff0bd',1,'#966d46')
   }
-  if(cover>.02){
+  if(cover>.02&&remaining){
     c.save()
     c.translate(left,.145*left-7)
     c.transform(1,.145,-.39,.365,0,0)
     edge(c,[15,23],[116,23],1.85,'#ae814b')
-    label(c,'003',mid,54,30,'#9f452b','600 Jet','center')
-    for(let j=0;j<8;j++)edge(c,[15,70+j*10],[94+21*rand(4*j),70+j*10],3.4,'#8e7153')
+    label(c,'003',mid,84,67,'#4e2920','700 Jet','center',102)
+    for(let j=0;j<5;j++)edge(c,[15,98+j*10],[94+21*rand(4*j),98+j*10],3.4,'#8e7153')
     c.restore()
   }
   const opening=Math.sin(angle)
@@ -57,57 +51,15 @@ function folio(c:C,t:number,i:number,x:number,y:number,cover:number){
 }
 
 export function folders(c:C,t:number){
-  const open=ease(13.83,14.75,t)
-  folio(c,t,0,801,608,0)
-  folio(c,t,1,710,599,0)
-  folio(c,t,2,619,591,open)
-  alpha(c,open,()=>{
-    c.globalCompositeOperation='screen'
-    const strength=.27+.73*ease(14.36,15.42,t)
-    spot(c,590,610,153*strength,63*strength,'#ffe793b1','#ffad3a00')
-    star(c,603,602,5+8*pulse(t,14.87,.214))
-  })
-}
-
-// One real bend along the length of a page. Silhouette, ink, and the
-// specular band follow the same evolving surface as it leaves the book.
-export function leaf(c:C,x:number,y:number,w:number,h:number,tilt:number,curve:number,light:number,detail=true){
+  folio(c,0,801,608,0)
+  folio(c,1,710,599,0)
+  folio(c,2,619,591,1)
   c.save()
-  c.translate(x,y);c.rotate(tilt)
-  const pos=(u:number,v:number):Point=>[w*(u-.5)+curve*Math.sin(v*3.14),
-    h*(v-.5)+curve*.72*(Math.cos(Math.PI*(v+.96*u))-.24)]
-  const shape:Point[]=[]
-  for(let j=0;j<=6;j++)shape.push(pos(j/6,0))
-  for(let j=1;j<=9;j++)shape.push(pos(1,j/9))
-  for(let j=5;j>=0;j--)shape.push(pos(j/6,1))
-  for(let j=8;j>0;j--)shape.push(pos(0,j/9))
-  const fill=light<0?tint(c,-w*.46,0,w*.32,h*.52,
-    '#ba723a','#edd39b','#e1b472','#a06032'):tint(c,0,-h*.48,.22*w,.46*h,light>.4?'#ffe7a7':'#cb8d46','#fffde2',light>.53?'#fff1b2':'#daaf72')
-  polygon(c,shape,fill,Math.min(2.7,Math.abs(w)*.02),'#8f552e')
-  if(detail&&Math.abs(w)>6){
-    const pen=Math.min(2.45,Math.abs(w)*.019)
-    for(let j=0;j<8;j++){
-      const v=.173+j*.091
-      const mid=pos(.5,v)
-      const p=new Path2D()
-      p.moveTo(...pos(.128,v))
-      p.quadraticCurveTo(mid[0],mid[1],...pos(j%3===2?.72:.86,v))
-      paint(c,p,null,pen*(j===0?2:1),j===0?'#86512d93':'#7e583b51')
-    }
-  }
+  c.globalCompositeOperation='screen'
+  const lit=pulse(t,105.9,.55)
+  spot(c,590,610,153,63,'#ffda734c','#ffad3a00')
+  const x=545+121*ease(105,106.26,t)
+  spot(c,x,593,16+31*lit,49,'#ffea866b','#ffa13100')
+  star(c,x,576+.145*(x-545),2+9*lit)
   c.restore()
-}
-
-export function lift(c:C,t:number){
-  for(let i=2;i>=0;i--){
-    const age=t-14.53-i*.246
-    if(age<0)continue
-    const p=ease(0,1.63,age),u=ease(0,.63,age)
-    const x=590-165*Math.sin(p*3.06)+54*i*p
-    const y=608-670*(.84*p**1.3+.16*p)
-    const width=mix(114,80,p)*Math.cos(p*2.74+i*.305*p)
-    const height=mix(57,130,u)
-    const bend=-21*Math.sin(p*6.3)
-    alpha(c,ease(0,.09,age),()=>leaf(c,x,y,width,height,.14-.63*u+1.66*p,bend,.72))
-  }
 }

@@ -1,44 +1,90 @@
 import type {Shot} from '../art.ts'
 import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
-import {alpha,box,edge} from '../../august/stage.ts'
+import {alpha,at,box,edge,portrait} from '../../august/stage.ts'
 import {rand,sat,fract} from '../../stage/math.ts'
-import {room,brass,screw,rectClip,gilt,ebony,milk,tau} from './stage.ts'
+import {camera,room,brass,screw,rectClip,gilt,ebony,milk} from './stage.ts'
+import {signed,strokes,settle,writingAt} from './signatures.ts'
+import {hub} from './printer.ts'
 
-function nib(c:C,t:number,x:number,y:number,lift:number){
+// A thin hairline on the return, with more ink under pressure on
+// downstrokes. Both passes end at the very same point under the nib.
+function ink(c:C,points:Point[],color:string,weight:number){
+  const line=new Path2D(),down=new Path2D()
+  line.moveTo(...points[0])
+  let heavy=false
+  for(let i=1;i<points.length;i++){
+    const [x,y]=points[i],[a,b]=points[i-1]
+    line.lineTo(x,y)
+    const press=y-b>.18*Math.abs(x-a)
+    if(press){
+      if(!heavy)down.moveTo(a,b)
+      down.lineTo(x,y)
+    }
+    heavy=press
+  }
+  paint(c,line,null,weight*1.04,color)
+  paint(c,down,null,weight*1.99,color)
+}
+
+function fountainPen(c:C,t:number,{tip:[x,y],lift}:ReturnType<typeof writingAt>){
+  const laid=ease(strokes[strokes.length-1].end,settle,t)
+  const angle=mix(.77+.044*Math.sin(6*t)+.0018*(x-641)+lift*.009,.185,laid)
   c.save()
-  c.translate(x,y-lift)
-  c.rotate(.86+.048*Math.sin(15*t)+.022*lift)
+  c.translate(x,y)
+  // The shadow leaves the point when the pen lifts. At rest the whole
+  // barrel lies near the desk and the shadow comes in close to the clip.
   c.save()
-  c.translate(10+lift,5+lift)
-  spot(c,0,-130,19,158,'#412412c5','#693b1500')
+  c.translate(1+lift*.48,1+lift*1.56)
+  c.rotate(angle+mix(.15,.026,laid))
+  spot(c,0,-118,23+lift*.43,152,'#2515149f','#31182053','#42221300')
+  spot(c,0,-56,12+lift*.6,80,'#291e2482','#42221300')
+  alpha(c,1-ease(0,6,lift),()=>spot(c,0,-4,6,10,'#23182796','#23182700'))
   c.restore()
-  const metal=brass(c,-12,0,12,0)
-  box(c,-11,-221,22,185,11,tint(c,-11,0,12,0,'#130e14','#283344','#6e7f86','#242533','#110d15'),2,'#100e15')
-  box(c,-12,-67,24,27,3,metal,1.4,ebony)
-  box(c,-9,-49,18,20,2,tint(c,-8,0,9,0,'#171521','#5e686e','#130e15'),1.4,ebony)
-  paint(c,'M0 0L-10 -23L-7 -30H7L10 -23Z',metal,1.1,ebony)
-  edge(c,[0,0],[0,-15],1.1,ebony)
-  oval(c,0,-16,2,2,ebony)
-  edge(c,[-4,-190],[-4,-79],1.4,'#d5e6e787')
-  box(c,-11,-199,22,5,1,metal,1,ebony)
+  c.rotate(angle)
+  const gold=brass(c,-11,0,11,0)
+  const lacquer=tint(c,-12,0,12,0,'#0c141d','#1f404c','#51727b','#172f40','#132434','#080f19')
+  box(c,-11.5,-224,23,169,11,lacquer,1.55,ebony)
+  box(c,-11.7,-213,23.4,7,1.7,gold,1,ebony)
+  paint(c,'M-1 -210Q4 -213 4 -207L3 -142Q6 -132 1 -131Q-4 -131 -2 -142Z',gold,1,ebony)
+  edge(c,[-5,-201],[-5,-93],1.3,'#b9ecfab5')
+  box(c,-12,-81,24,17,2,gold,1.2,ebony)
+  box(c,-12,-78,24,11,1,lacquer,1,ebony)
+  for(let i=-10;i<10;i+=5)paint(c,'M'+i+' -72l2.5 -4l2.5 4l-2.5 4Z',gold)
+  box(c,-11.9,-62,23.8,3,.8,gold,.8,ebony)
+  paint(c,'M-10 -59H10Q7 -48 9 -34H-9Q-7 -48 -10 -59Z',lacquer,1.2,ebony)
+  for(let i=0;i<5;i++)edge(c,[-8,-53+i*3],[8,-53+i*3],.84,'#121723af')
+  // Two polished tines, a dark breather hole and a chased chevron.
+  paint(c,'M0 0Q-3 -11 -10 -22L-7 -33H7L10 -22Q3 -11 0 0Z',gold,1.1,ebony)
+  paint(c,'M0 0L-6 -22L0 -17L6 -22Z','#ffefba')
+  paint(c,'M-7 -24L0 -19L7 -24M-6 -28L0 -23L6 -28',null,.82,'#7f522c')
+  edge(c,[0,0],[0,-15],1,ebony)
+  oval(c,0,-15,1.6,1.6,ebony)
+  edge(c,[-5,-18],[-2,-8],1.1,'#fff9df')
+  box(c,-10,-36,20,5,1,gold,1,ebony)
+  oval(c,0,0,.93,.93,'#192735')
   c.restore()
 }
 
-// A calligraphic flourish instead of fabricated names. The pen and the
-// ink use identical samples, even when seeking directly into a stroke.
-function mark(j:number,u:number):Point{
-  const x=514+j%3*91,y=303+Math.floor(j/3)*34
-  const phase=tau*u*(4+Math.floor(rand(j)*4))
-  const r=Math.max(0,1-u*3),ink=rand(j+5),slant=rand(j+61)-.45
-  return [x+u*(58+rand(j+31)*12)+(2+2*ink+8*r)*Math.sin(phase+ink*5),
-    y-(r*(10+6*ink)+5)*Math.sin(phase*(.69+.54*ink))+5*Math.cos(phase*.45+j)+4*Math.sin(j*5)-u*(6+9*slant)]
+// Follow the last row, then reveal the whole page as the pen comes to rest.
+export function letterView(w:number,h:number,t:number):[number,number,number,number]{
+  // Carry the brass highlight at the centre of the printed windmill
+  // into the point of the nib. Settle before the first downstroke.
+  if(t<77.74){
+    const [x,y]=hub(w,h,t)
+    const [a,b]=writingAt(77).tip
+    const f=camera(w,h,a,b,154,117),u=ease(77.1,77.74,t)
+    const [nx,ny]=at(f,a,b)
+    return [mix(a+(nx-x)*f.width/w,551,u),mix(b+(ny-y)*f.width/w,510,u),154,117]
+  }
+  const follow=ease(77.8,79.8,t)+ease(79.15,81.38,t)
+  const reveal=ease(81.05,settle,t)
+  return [mix(551+91*follow,636,reveal),mix(510,333,reveal),
+    mix(154+8*follow,portrait(w,h)?393:362,reveal),mix(117,459,reveal)]
 }
 
 export const letter:Shot=(c,w,h,t,a,low)=>{
-  if(low)t=81.95
-  const open=ease(78.15,81.73,t)
-  room(c,w,h,a['people-appeal'],mix(w/h<1.12?629:560,636,open),mix(305,333,open),
-    mix(w/h<1.12?286:182,362,open),mix(147,459,open),'#211d1e')
+  if(low)t=settle
+  const view=room(c,w,h,a['people-appeal'],...letterView(w,h,t),'#211d1e')
   const navy='#27374c'
   label(c,'Open letter',632,168,42,navy,'900 Gotham','center',256)
   edge(c,[500,190],[764,190],1.7,navy)
@@ -49,21 +95,18 @@ export const letter:Shot=(c,w,h,t,a,low)=>{
       edge(c,[x,y],[x+32+rand(row*7+col)*8,y],4.2,'#575553b0')
     }
   }
-  for(let j=0;j<24;j++){
-    const start=j%3===0?77.55+j/3*.52:78.3+Math.floor(j/3)*.36+(j%3)*.27
-    const u=sat((t-start)/.38)
-    if(u===0)continue
-    const line=new Path2D()
-    line.moveTo(...mark(j,0))
-    for(let n=1;n<=80*u;n++)line.lineTo(...mark(j,n/80))
-    line.lineTo(...mark(j,u))
-    paint(c,line,null,1.25+rand(j+4)*.7,navy)
+  for(const mark of signed){
+    for(const line of mark.strokes)ink(c,line,mark.ink,mark.weight)
   }
-  const row=Math.floor(Math.min(7,Math.max(0,(t-77.55)/.52)))
-  const p=t-77.55-row*.52,switchRow=row===7?0:ease(.38,.52,p)
-  const [x,y]=mark(row*3,sat(p/.38)),[nx,ny]=mark((row+1)*3,0)
-  const off=ease(81.57,82.21,t),swoop=19*Math.sin(switchRow*Math.PI)
-  nib(c,t,mix(x,nx,switchRow)+off*277,mix(y,ny,switchRow)-off*99,swoop+off*17)
+  const pen=writingAt(t)
+  for(let i=0;i<pen.done;i++)ink(c,strokes[i].points,navy,1)
+  if(pen.line.length)ink(c,pen.line,navy,1)
+  // Quiet the older marks as they pass behind the text in close-up.
+  const {left,top,width}=view,height=width*h/w
+  c.fillStyle=portrait(w,h)?tint(c,0,top+.18*height,0,top+.37*height,'#071625f0','#07162500'):
+    tint(c,left+.3*width,0,left+.505*width,0,'#071625f0','#07162500')
+  c.fillRect(left,top,width,height)
+  fountainPen(c,t,pen)
   c.restore()
 }
 

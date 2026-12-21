@@ -1,0 +1,11 @@
+{
+  "prompt": "Paint ONLY the background of the TOP RIGHT frame of this storyboard. A single panoramic deep twilight sky over a rolling ocean of blue clouds, viewed from an altitude above the clouds. The camera looks across the surface at the horizon. Sunrise just beginning, with a warm peach-pink glow on the horizon at 68% the height of picture. Dark blue sky, a few copper-gold dawn contrails, air of scale. Lighting like the UPPER LEFT and the UPPER RIGHT references. A few minuscule distant fantastical telescope towers and graceful elevated viaducts sinking between the clouds along the bottom third of the frame. Only very distant towers. No foreground. No clock, no moon, no suns, no stars, no characters, no animals, no birds, no swirls, no gold threads, no arcs, no foreground towers, no framing. A match for the style of the attached references. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-pasdedeux.png",
+    "masters/riemann-gallery.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2600
+}

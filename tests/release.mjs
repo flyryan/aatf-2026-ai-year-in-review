@@ -39,7 +39,7 @@ test('Only immutable public film paths and supported types can be stored',()=>{
 })
 
 test('The interview serves byte ranges for inline video seeks without changing the audio route',async()=>{
-  const path='/film/'+'1'.repeat(64)+'/october/numberphile.mp4'
+  const path='/film/'+'1'.repeat(64)+'/riemann/numberphile.mp4'
   assert.equal(asset(path).type,'video/mp4')
   const bucket={
     head:async key=>{

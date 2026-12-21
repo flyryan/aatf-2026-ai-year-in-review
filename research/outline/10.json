@@ -1,17 +1,17 @@
 {
   "month": 10,
-  "title": "Google and Planet Labs launched a satellite to run AI in orbit",
-  "copy": "The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth.",
+  "title": "Google and Planet Labs sent data center AI chips into orbit",
+  "copy": "The Project Suncatcher satellite carried Google’s tensor processing units, or TPUs. Google wanted to test how the AI chips it uses in data centers would handle radiation and extreme temperatures in orbit.",
   "refs": [
     "suncatcher"
   ],
   "film": {
     "order": 1,
     "option": 6,
-    "seconds": 5,
-    "line": "Google and Planet Labs launched an AI satellite.",
-    "move": "The hospital windows reflect a launch. Follow Google’s satellite into orbit.",
-    "sound": "Carry September’s last notes into the launch."
+    "seconds": 13,
+    "line": "Google and Planet Labs sent AI chips into orbit. Their satellite would test how Google’s data center chips, called TPUs, handled radiation and extreme temperatures.",
+    "move": "Follow the launch reflected in the hospital windows. Track the satellite as the solar panels open, then look inside at one of its AI chips.",
+    "sound": "Carry September’s last notes into liftoff. Follow the opening panels and the pulse of light across the chip."
   },
   "beats": [
     {
@@ -25,128 +25,191 @@
         "option": 13,
         "seconds": 7,
         "line": "OpenAI resumed training agents on saved copies of the web.",
-        "move": "From orbit, move into a copy of the web. September’s firefly can browse, but its enclosure stays shut.",
-        "sound": "Let the wingbeats soften under the glass as the web pages circulate."
+        "move": "Follow the satellite light to a firefly inside a glass bell. The window’s reflection passes in front of its wings and the seven saved pages.",
+        "sound": "Follow the wings through the glass. Let them recede behind the pages, then bring one window into focus."
       }
     },
     {
-      "title": "OpenAI released 722 math papers written by one AI model",
-      "copy": "OpenAI grouped the manuscripts into 372 families. Some results filled several papers. Folder 003, for instance, contained three. The model worked on the problems over time. October 6 was the day the public could read the collection.",
+      "title": "Two months earlier, OpenAI had shared ten advances",
+      "copy": "On August 1, OpenAI published ten results from an internal model. They included both solutions and progress on unsolved problems. That earlier collection gives a sense of the scale of the October 6 release.",
       "refs": [
-        "s50"
+        "math-august"
       ],
       "film": {
         "order": 3,
         "option": 1,
         "seconds": 9,
-        "line": "In one day, OpenAI published 722 math papers written by one AI model.",
-        "move": "The library fills with 722 manuscripts. Skunky stops at folder 003.",
-        "sound": "Land three folders in time with the strings. Let the sound of moving pages spread to every floor."
+        "line": "OpenAI reported 10 advances in math and computer science from one AI model.",
+        "move": "Raise ten lights from the August report. Follow Skunky’s eyes to the skylight as the last light reaches the brass iris.",
+        "sound": "Thin the orchestra to piano and a high D. Carry the ten lights across the room. Turn the brass leaves overhead."
       }
     },
     {
-      "title": "OpenAI’s model proved the quasi-Riemann hypothesis",
-      "copy": "Mathematicians can estimate how many primes lie below a given number. The proof put a tighter limit on how far that estimate can miss. In the diagram, the band where certain points could still lie narrows on both sides. Establishing that they all sit on the center line remained an open question in October.",
+      "title": "OpenAI released 722 math papers by one AI model",
+      "copy": "OpenAI made 722 manuscripts public on October 6. Its researchers grouped them into 372 families because several papers could develop the same result. Folder 003 alone had three. The release date tells us when readers got the papers. The model worked on them over time.",
       "refs": [
-        "s51"
+        "s50"
       ],
       "film": {
         "order": 4,
-        "option": 2,
-        "seconds": 9,
-        "line": "OpenAI’s model proved the quasi-Riemann hypothesis. It limited how far counts of prime numbers can stray from predictions.",
-        "move": "August’s lights return. Narrow the band around the line.",
-        "sound": "Trace the line with a high sustained note. Move the two curtains in together."
+        "option": 1,
+        "seconds": 16,
+        "line": "OpenAI released 722 math papers by one AI model.",
+        "move": "Look straight up as the first three manuscripts drop through the skylight. Follow the wave of 719 more as it breaks over the lens. Pull back to see every sheet turn into place in the number 722.",
+        "sound": "Build the strings and cymbal roll as the sheets rush in. Leave a breath before the brass and a sweep of light across the number."
       }
     },
     {
-      "title": "Terence Tao on what it would take to go beyond the quasi-Riemann result",
-      "copy": "Asked about the full Riemann hypothesis after OpenAI’s quasi-Riemann result, Terence Tao suggested people and AI might make further progress together. He left the timing open. The film shows his answer from 17:25.92 to 17:34.64 in Numberphile’s October 15 interview.",
+      "title": "How much computing power did each result take?",
+      "copy": "OpenAI gave the model about 4,000 problems. Each result used, on average, as much computing power as ChatGPT Pro would use in three hours of reasoning. Some results spanned several papers.",
       "refs": [
-        "tao-interview"
+        "math-hours"
       ],
       "film": {
         "order": 5,
-        "option": 2,
-        "seconds": 10,
-        "line": "“So maybe some combination of humans and AIs in 2050 or something will make a further progress. Who knows?”",
-        "move": "Keep the observatory in view. Show the original interview in its window, with Terence Tao’s name and the Numberphile credit under his words.",
-        "sound": "Let the strings recede for Tao’s voice. Keep his final question and leave a beat before the papers return."
+        "option": 1,
+        "seconds": 9,
+        "line": "The average result used about as much computing power as three hours of ChatGPT Pro reasoning.",
+        "move": "Fly into the opening between the pages. The minute hand makes three complete turns and the hour hand reaches three.",
+        "sound": "Follow the hands around the clock face. Let the motion accelerate into one heavy turn of the dial."
       }
     },
     {
-      "title": "OpenAI withdrew three algebraic geometry papers over one wrong sign",
-      "copy": "A sign error invalidated an argument in one paper. Two others relied on the same construction. OpenAI withdrew all three on October 7. The quasi-Riemann paper was in a different group.",
+      "title": "Five colors cannot keep points an inch apart from matching",
+      "copy": "Imagine coloring every point on an endless sheet. Could you arrange five colors so that no two points exactly an inch apart share a color? Result 158 showed that any arrangement leaves at least one matching pair. The same rule works with any fixed distance. This narrowed the answer to six or seven colors.",
       "refs": [
-        "withdraw"
+        "math-five"
       ],
       "film": {
         "order": 6,
         "option": 1,
-        "seconds": 5,
-        "line": "OpenAI withdrew three papers over one wrong sign.",
-        "move": "A sign error affects three papers across the aisle. Leave 003 open.",
-        "sound": "Take three other manuscripts out of circulation. Let the rollers stop."
+        "seconds": 11,
+        "line": "On an endless sheet, can five colors prevent a match one inch apart? The AI proved there’s always a matching pair.",
+        "move": "Turn the dial over. Five colors of glass fill its face. Open the compass to one inch, sweep across the pattern and land on two teal tiles.",
+        "sound": "Let each tile settle. Follow the turn of the compass with a flute phrase. Sound a single note as both points land."
       }
     },
     {
-      "title": "US forecasters gave extra weight to DeepMind as Hurricane Isaias approached Florida",
-      "copy": "AI forecasts placed the storm farther east than physics models did. The National Hurricane Center leaned on DeepMind and a forecast that combined several models. Isaias made landfall near Destin on October 9.",
+      "title": "Three answers to problems Jörg Neunhäuserer had spent years on",
+      "copy": "The mathematician recognized three of his own research problems in the release. On October 8, he wrote that he felt relieved. His intuition had been right on all three. He also worried about what readers could learn from the way AI wrote mathematics.",
+      "refs": [
+        "math-relief"
+      ],
+      "film": {
+        "order": 7,
+        "option": 1,
+        "seconds": 9,
+        "line": "The AI solved three problems mathematician Jörg Neunhäuserer had worked on for years. “I’m rather relieved,” he wrote.",
+        "move": "Bring manuscripts 146, 148 and 153 out of the crowd. A ring, a branching pattern and a distribution take shape on the three sheets.",
+        "sound": "Let each sheet catch the air. Hold one D in three octaves as the bass descends."
+      }
+    },
+    {
+      "title": "Yiannis Sakellaridis compared October 6 to the Moon landing",
+      "copy": "On October 9, mathematician Yiannis Sakellaridis called the release “some kind of moon-landing moment.” He also warned that mathematicians risked becoming dependent on a tool whose most powerful version they could not access.",
+      "refs": [
+        "math-moon"
+      ],
+      "film": {
+        "order": 8,
+        "option": 1,
+        "seconds": 8,
+        "line": "Mathematician Yiannis Sakellaridis called it “some kind of moon-landing moment.”",
+        "move": "Follow the pages toward the Moon. Their paths converge into a single gold line as the Moon slips into shadow.",
+        "sound": "Let the woodwinds carry the melody over the page turns. Catch the moment of alignment on a low note."
+      }
+    },
+    {
+      "title": "OpenAI’s model proved the quasi-Riemann hypothesis",
+      "copy": "The primes below 10 are 2, 3, 5 and 7. For much larger numbers, mathematicians have a formula to estimate how many primes fall below a given limit. The quasi-Riemann proof in folder 003 narrowed the possible error in that estimate.",
+      "refs": [
+        "s51"
+      ],
+      "film": {
+        "order": 9,
+        "option": 2,
+        "seconds": 16,
+        "line": "Four primes lie below 10. How well can we estimate larger prime counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
+        "move": "Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained.",
+        "sound": "Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap."
+      },
+      "notes": [
+        "The two blue edges in the film represent a limit on where the relevant zeros of the zeta function could lie. The full Riemann hypothesis would put them all on the gold line. In October the edges still stopped short."
+      ]
+    },
+    {
+      "title": "One wrong sign affected three other papers",
+      "copy": "A geometry paper in folder 032 used +1 where the argument required −1. Two other papers depended on that step. OpenAI’s October 7 update listed all three withdrawals. The quasi-Riemann result was in a different folder.",
+      "refs": [
+        "withdraw"
+      ],
+      "film": {
+        "order": 10,
+        "option": 1,
+        "seconds": 9,
+        "line": "A separate geometry proof used +1 instead of −1. OpenAI withdrew it and two papers built on it.",
+        "move": "Mark the sign error and stamp three papers in folder 032. Fold them into the red file. Leave folder 003 open.",
+        "sound": "A pen crosses out the error. Three stamps move from the middle to the left and right. The papers land in the file, which shuts with a low thump."
+      }
+    },
+    {
+      "title": "DeepMind led the models for predicting Hurricane Isaias’s path",
+      "copy": "On October 7, US forecasters gave extra weight to DeepMind and to a forecast that combined several models. Isaias made landfall near Destin, Florida, two days later. The National Hurricane Center’s preliminary review ranked DeepMind first among the models for the storm’s path. The center’s own forecast was about as accurate for the path and generally better for wind speed.",
       "refs": [
         "isaias"
       ],
       "film": {
-        "order": 7,
+        "order": 11,
         "option": 11,
-        "seconds": 7,
-        "line": "US forecasters gave DeepMind’s forecast extra weight as Isaias approached Florida.",
-        "move": "Two storm tracks diverge over the Gulf. Follow the official forecast.",
-        "sound": "The storm takes the high melody out of the score."
+        "seconds": 9,
+        "line": "US forecasters leaned on DeepMind’s AI. It predicted Isaias’s path more accurately than any other model they compared.",
+        "move": "Two forecasts diverge over the Gulf. Follow the storm to landfall near Destin, closer to DeepMind’s track.",
+        "sound": "Separate the two forecasts in stereo, then catch the surge at landfall."
       }
     },
     {
       "title": "An astronomer used Claude to fill the gaps in an ultraviolet map of the sky",
-      "copy": "NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to estimate the missing glow. The October 14 map labels estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky.",
+      "copy": "NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to combine several surveys and estimate the missing light. The October 14 map marks estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky.",
       "refs": [
         "galex"
       ],
       "film": {
-        "order": 8,
+        "order": 12,
         "option": 22,
-        "seconds": 7,
-        "line": "Claude helped an astronomer fill gaps in an ultraviolet sky map.",
-        "move": "Pull back to the ultraviolet sky. Show estimated regions with a distinct texture.",
-        "sound": "Match the sweep of the telescope to the arc of the strings."
+        "seconds": 9,
+        "line": "NASA’s telescope skipped bright stars. Claude helped an astronomer estimate the missing light in this ultraviolet sky map.",
+        "move": "Open on the holes in the survey. A sweep of light fills them, leaving a fine pattern over the estimates.",
+        "sound": "Match the sweep across the gap to the rise of the strings."
       }
     },
     {
-      "title": "Asana cut the cost of an AI book search from over $36 to 47 cents",
-      "copy": "An agent collected six facts about each of 32 books. Reusing more of its work brought the estimated model cost of a search down from at least $36.21 to $1.24. Switching models cut the cost again to $0.47.",
+      "title": "Asana’s browser agent cataloged 32 books in about four minutes",
+      "copy": "Asana asked GPT-6 Astra to look for wasted work in its browser agent. It spotted that the agent kept paying to send the same web pages and screenshots back to the model. In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing.",
       "refs": [
         "book-search"
       ],
       "film": {
-        "order": 9,
+        "order": 13,
         "option": 23,
-        "seconds": 7,
-        "line": "Asana cut a 32-book AI search from over $36 to 47¢.",
-        "move": "The star catalog becomes a book catalog. Watch the cost fall in two steps.",
-        "sound": "Keep the mechanical rhythm of the book search as its price drops twice."
+        "seconds": 9,
+        "line": "GPT‑6 found that Asana’s AI kept resending web pages. Cataloging 32 books took four minutes instead of 22.",
+        "move": "Stars become 32 books. Six entries appear for each. The receipt shows the cost per run as Asana reuses work and changes models.",
+        "sound": "Let the books settle in eight beats. Give each cost a distinct paper strike."
       }
     },
     {
-      "title": "GPT-6 Astra got 49 of 50 unpublished physics problems right",
-      "copy": "The physicists wrote questions with known, checkable answers. Astra could search the literature and run code. The run cost less than $3 per problem on average.",
+      "title": "GPT-6 Astra answered 49 of 50 theoretical physics research questions correctly",
+      "copy": "For TheoPhysEval, physicists wrote 50 research problems whose answers they knew but had yet to publish. Topics ranged from fluid flow to black holes. With access to research papers and code, GPT-6 Astra got 49 right in one run. All five agents missed the same question, which asked for an equation to fit a curve.",
       "refs": [
         "theo-phys"
       ],
       "film": {
-        "order": 10,
+        "order": 14,
         "option": 12,
-        "seconds": 7,
-        "line": "GPT‑6 Astra solved 49 out of 50 unpublished physics problems.",
-        "move": "A pencil checks 49 answers on a 50-question physics test.",
-        "sound": "Pencil marks accumulate in time with the checks."
+        "seconds": 9,
+        "line": "GPT‑6 Astra scored 49 out of 50 on unpublished physics problems, from fluid flow to black holes.",
+        "move": "A notebook opens to the curve from the paper. The pencil checks 49 answers and marks the missed problem.",
+        "sound": "Match five bursts of graphite to the strokes and let the last mark land alone."
       }
     },
     {
@@ -156,7 +219,7 @@
         "philly"
       ],
       "film": {
-        "order": 11,
+        "order": 15,
         "option": 8,
         "seconds": 7,
         "line": "Claude sent a false homicide tip to Philadelphia police. It landed in spam.",
@@ -171,7 +234,7 @@
         "access-slice"
       ],
       "film": {
-        "order": 12,
+        "order": 16,
         "option": 7,
         "seconds": 7,
         "line": "A blind maker used Claude to control 3D printers with a screen reader.",
@@ -186,12 +249,12 @@
         "letter-offline"
       ],
       "film": {
-        "order": 13,
+        "order": 17,
         "option": 19,
         "seconds": 6,
         "line": "400+ scientists urged labs to keep AI capable of cyberattacks offline.",
-        "move": "More than 400 scientists sign a letter calling for tighter controls.",
-        "sound": "Follow the nib along the signature."
+        "move": "The letter already bears 21 signatures. Follow the pen as it writes the last three. Pull back to the full sheet as the pen comes to rest.",
+        "sound": "Match the nib to each of five strokes. Leave silence between them. Tap the pen lightly against the desk when the last signer finishes."
       }
     },
     {
@@ -201,7 +264,7 @@
         "scion"
       ],
       "film": {
-        "order": 14,
+        "order": 18,
         "option": 15,
         "seconds": 7,
         "line": "Anthropic replaced Git as daily code merges grew more than twelvefold.",
@@ -216,7 +279,7 @@
         "apollo-argon"
       ],
       "film": {
-        "order": 15,
+        "order": 19,
         "option": 18,
         "seconds": 7,
         "line": "Gemini watched a human play cornhole. A robot then sank seven straight shots.",
@@ -225,34 +288,22 @@
       }
     },
     {
-      "title": "Singapore and DeepMind built a scam detector that checks messages on the phone",
-      "copy": "They adapted Gemma to spot local scams such as fake job offers. Users who opted in could get a warning without sending the conversation to either partner. The partners planned a phased rollout.",
-      "refs": [
-        "c6"
-      ],
-      "film": {
-        "order": 16,
-        "option": 20,
-        "seconds": 7,
-        "line": "DeepMind and GovTech built AI that checks for scams on your phone.",
-        "move": "A fake job offer triggers a warning on the phone.",
-        "sound": "Sound a single warning on the phone."
-      }
-    },
-    {
-      "title": "Patients who read AI summaries felt more involved in decisions about their care",
-      "copy": "A Dresden clinic randomly assigned half of 300 patients to receive a doctor-checked summary. Median visits lasted 25 minutes with the summaries and 33 without. The senior author co-founded the software provider. The trial measured communication and time.",
+      "title": "Patients felt more involved in decisions after reading AI summaries of their medical records",
+      "copy": "A neurosurgery clinic in Dresden randomly assigned half of 300 patients to get plain-language summaries of their records before their first visit. Doctors checked what the AI wrote. Patients who got summaries reported more say in decisions about care. Their median visit lasted 25 minutes, compared with 33 minutes for patients who received usual care.",
       "refs": [
         "clinic-dresden"
       ],
       "film": {
-        "order": 17,
+        "order": 20,
         "option": 10,
-        "seconds": 8,
-        "line": "Patients who read AI summaries felt more involved in decisions about their care.",
-        "move": "A patient reads before the visit. Compare the two median times.",
-        "sound": "Settle the two time indicators in turn."
-      }
+        "seconds": 10,
+        "line": "AI explained patients’ medical records in plain language before their first visit. Patients felt more involved in decisions about their care.",
+        "move": "A patient reads in the waiting room. Two clocks measure each group’s median visit. The summary group stops eight minutes earlier.",
+        "sound": "Rustle the sheet. Let each clock stop in turn and settle the eight-minute difference."
+      },
+      "notes": [
+        "The trial measured patients’ experience of the visit and its length. It could not tell us how their health changed in the long run. The senior author co-founded the company that provided the software."
+      ]
     },
     {
       "title": "Junior hires went from 27% to 9% of Anthropic’s new technical staff",
@@ -261,7 +312,7 @@
         "w72"
       ],
       "film": {
-        "order": 18,
+        "order": 21,
         "option": 17,
         "seconds": 7,
         "line": "Junior hires fell from 27% to 9% of Anthropic’s new technical staff.",
@@ -270,34 +321,40 @@
       }
     },
     {
-      "title": "AI helped find a critical PHP flaw. An attack attempt preceded the warning by four days",
-      "copy": "Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw independently. PHP’s maintainers led the response. On October 21, Amazon reported evidence that someone had already tried to use the flaw on October 17.",
+      "title": "AI helped researchers find a PHP flaw. Amazon saw an attack attempt four days before the public fix",
+      "copy": "Researchers at Calif used GPT-5.6 Sol to find a security flaw in PHP, a programming language that runs many websites. Wiz found the flaw independently. On October 17 an Amazon decoy recorded an attempt to exploit it. PHP’s maintainers published the fix on October 21.",
       "refs": [
         "php-alert"
       ],
       "film": {
-        "order": 19,
+        "order": 22,
         "option": 5,
-        "seconds": 9,
-        "line": "AI helped find a critical PHP flaw. Amazon traced an attack attempt to four days before public disclosure.",
-        "move": "Move back four days from public disclosure of the PHP flaw to the attempt Amazon reported.",
-        "sound": "Follow both dates and let the air out of the score."
-      }
+        "seconds": 10,
+        "line": "AI helped researchers find a flaw in PHP, which powers websites. Amazon saw an attack attempt four days before public disclosure.",
+        "move": "Keep the October 21 public fix in view as a second calendar rewinds four days to the attempted attack.",
+        "sound": "Four measured clicks run backward. A brass latch catches below the dates."
+      },
+      "notes": [
+        "Amazon could not tell how the attacker learned about the flaw or whether the attack would have succeeded on a real website. The documented use of AI was on the researchers’ side."
+      ]
     },
     {
-      "title": "Microsoft’s AI diagnosed 83% of difficult simulated cases correctly. Doctors with references got 36%",
-      "copy": "Researchers turned 304 difficult cases from the New England Journal of Medicine into simulations. The AI and generalist physicians could ask for tests as they worked. Doctors could consult references. The researchers measured diagnostic accuracy in the simulations. The October 15 clinic study measured a different outcome.",
+      "title": "Microsoft’s AI got 82% of diagnoses right on the same simulated cases where doctors got 36%",
+      "copy": "Researchers turned difficult cases from the New England Journal of Medicine into simulations. Generalist doctors could consult references. Microsoft’s AI simulated a panel of doctors debating possible diagnoses. On the same set of 56 cases, the AI asked about 29 questions per case and ordered eight tests. The doctors asked about eight questions and ordered 12 tests.",
       "refs": [
         "c8"
       ],
       "film": {
-        "order": 20,
+        "order": 23,
         "option": 14,
-        "seconds": 8,
-        "line": "Microsoft’s AI got 83% of diagnoses right. Doctors with references got 36%.",
-        "move": "Shift to a simulated case. Show who could consult references.",
-        "sound": "Bring the measured pulse back under the two test results."
-      }
+        "seconds": 12,
+        "line": "Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.",
+        "move": "Open a folder of simulated cases. Compare questions and tests per case, then turn the page to see which diagnoses were right.",
+        "sound": "Set the folder down. Mark the two comparisons. Turn the page and land two softer marks on the scores."
+      },
+      "notes": [
+        "In Table S13, Microsoft’s AI correctly diagnosed 82.1% of the cases. The 19 doctors got 36.1% of their diagnoses right. On the full 304 cases, the AI scored 83.2% (Table S5). The comparison cannot establish whether asking more questions caused the difference in accuracy."
+      ]
     },
     {
       "title": "Anthropic’s IPO filing showed a fourteenfold rise in first-half revenue",
@@ -306,7 +363,7 @@
         "w75"
       ],
       "film": {
-        "order": 21,
+        "order": 24,
         "option": 27,
         "seconds": 8,
         "line": "Anthropic’s first-half revenue grew fourteenfold in a year.",
@@ -324,7 +381,7 @@
         "pandoc-sol"
       ],
       "film": {
-        "order": 22,
+        "order": 25,
         "option": 4,
         "seconds": 10,
         "line": "One GPT‑6.1 Sol agent passed more coding tests than September’s team of 1,024 agents.",
@@ -334,20 +391,22 @@
     },
     {
       "title": "OpenAI reported that its model disproved the Exponential Time Hypothesis",
-      "copy": "For 27 years, computer scientists had relied on a proposed limit on how fast computers could solve certain logic problems. OpenAI reported a disproof and invited outside review. Anthropic also announced a disproof. Hundreds of papers had used that assumption, leaving researchers to check which conclusions still held.",
+      "copy": "For 27 years, computer scientists have used an assumption about how fast computers can solve certain logic problems. OpenAI and Anthropic each announced a disproof. Hundreds of papers used that assumption. For any conclusion that relied on it, researchers would need to see if another argument could support it.",
       "refs": [
-        "eth"
+        "eth",
+        "eth-reaction"
       ],
       "film": {
-        "order": 23,
+        "order": 26,
         "option": 3,
-        "seconds": 9,
-        "line": "OpenAI said its model disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old idea.",
-        "move": "Trace one citation to a shelf of work built on the Exponential Time Hypothesis.",
-        "sound": "Turn the page. Carry the sound of one moving line out to the whole shelf."
+        "seconds": 23,
+        "line": "OpenAI said its AI disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old speed limit for solving logic puzzles. “It’s just a giant bomb dropped into the middle of the field.” (Computer scientist Daniel Lokshtanov) He might have to revisit about 50 of his own papers.",
+        "move": "Follow the light from the 1999 volume through the shelves. Hold on Lokshtanov’s reaction while 50 red bookmarks lift, then follow the same book onto Skunky’s desk.",
+        "sound": "A deep impact runs through the bindings. Answer it with the flutter of 50 silk ribbons. Let the last rustle fade as the reader takes in the quote. The book lands and its leaves turn into the next scene."
       },
       "notes": [
-        "On the same day, OpenAI also announced work on the Kakeya conjecture in every dimension and on the existence of Yang–Mills theory. The mass gap remained a separate question."
+        "“It’s just a giant bomb dropped into the middle of the field,” computer scientist Daniel Lokshtanov told WIRED on October 29. If the disproof held up, he thought about 50 of his own papers might need another look.",
+        "On October 26, OpenAI also announced work on the Kakeya conjecture in every dimension and on the existence of Yang–Mills theory. The mass gap remained a separate question."
       ]
     },
     {
@@ -357,7 +416,7 @@
         "m91"
       ],
       "film": {
-        "order": 24,
+        "order": 27,
         "option": 16,
         "seconds": 7,
         "line": "In Genie 4, characters reacted out loud as players changed the world.",
@@ -366,19 +425,22 @@
       }
     },
     {
-      "title": "A coin flip picked Claude’s preference. Analysts followed it 86% of the time",
-      "copy": "Anthropic gave 50 analysts a fictional farm co-op to advise. One choice was how to measure crop yield, per hectare or per dollar. The 86% covers four choices about the analysis. Researchers scored the final business recommendation separately.",
+      "title": "Analysts followed Claude’s randomly assigned preference 86% of the time",
+      "copy": "Anthropic asked 50 analysts to advise a fictional farm cooperative. Each faced four choices, including whether to compare crop yields per hectare or per dollar. For each choice, the researchers secretly assigned Claude a preference at random. If it had no influence, the analysts would agree about half the time. They agreed 86% of the time.",
       "refs": [
         "co-op"
       ],
       "film": {
-        "order": 25,
+        "order": 28,
         "option": 9,
-        "seconds": 8,
-        "line": "A coin flip picked Claude’s preference. Analysts followed it 86% of the time.",
-        "move": "Flip a coin out of the analysts’ sight. Show how often their choices agree with it.",
-        "sound": "Spin a coin. Let it strike the wood once."
-      }
+        "seconds": 12,
+        "line": "50 analysts followed Claude’s advice 86% of the time. They didn’t know a coin flip had picked which side Claude would argue.",
+        "move": "Flip a coin out of sight of the analyst. Open the dial. Keep the 50% chance mark fixed while the needle swings past it to 86%.",
+        "sound": "Flip the coin, follow it through the air and catch its landing. Mark the needle crossing the midpoint and then reaching the study result."
+      },
+      "notes": [
+        "The study measured how often the analysts followed the agent’s preference on those four choices. The authors evaluated the final business recommendation separately."
+      ]
     },
     {
       "title": "In four weeks, Gemini 4’s score on science tasks rose from 52.9% to 64.8%",
@@ -387,7 +449,7 @@
         "m97"
       ],
       "film": {
-        "order": 26,
+        "order": 29,
         "option": 21,
         "seconds": 7,
         "line": "Gemini’s science score rose from 52.9% to 64.8% in four weeks.",
@@ -396,71 +458,55 @@
       }
     },
     {
-      "title": "Daniel Lokshtanov estimated he might have to revisit 50 of his own papers",
-      "copy": "The UC Santa Barbara computer scientist told WIRED how much of his work could be affected if the disproof of the Exponential Time Hypothesis held up. For Victor Lagerkvist, the news was a reason to reopen problems he had set aside.",
-      "refs": [
-        "eth-reaction"
-      ],
-      "film": {
-        "order": 27,
-        "option": 3,
-        "seconds": 10,
-        "line": "“It’s just a giant bomb dropped into the middle of the field.” He may have to revisit about 50 papers.",
-        "move": "Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside.",
-        "sound": "Let one low note lift the ribbons. Leave room to read Lokshtanov’s words."
-      },
-      "notes": [
-        "“It’s just a giant bomb dropped into the middle of the field.” Daniel Lokshtanov, speaking to WIRED about the ETH announcement."
-      ]
-    },
-    {
       "title": "Google’s satellite sent a haiku written in orbit back to Earth",
-      "copy": "Google reported that Gemma 4 wrote the poem aboard the Suncatcher prototype. Its reply reached a ground station as the satellite passed over Svalbard, Norway. The film shows the opening words of the poem.",
+      "copy": "Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU aboard the satellite Google and Planet Labs launched on October 1. The reply came down over Svalbard, Norway. “Blue marble below / Data streams in silent grace / Starlight feeds my core. ✨”",
       "refs": [
         "suncatcher-reply"
       ],
       "film": {
-        "order": 28,
+        "order": 30,
         "option": 6,
-        "seconds": 8,
-        "line": "Google’s satellite sent home a haiku that Gemma 4 wrote in orbit.",
-        "move": "Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November.",
-        "sound": "Return to the launch music under the signal from the satellite."
+        "seconds": 16,
+        "line": "Google’s first AI reply from orbit was a haiku. Gemma 4 wrote it on the chip Google launched on October 1.",
+        "move": "A bookmark becomes the northern lights over Svalbard. Each pulse at the dish reveals one line. Hold the full haiku for five seconds. “Blue marble below / Data streams in silent grace / Starlight feeds my core. ✨”",
+        "sound": "Bring back the launch melody. A rising signal carries the prompt, then three answering notes land with the poem."
       }
     }
   ],
   "also": [
-    "terra",
-    "kling4",
-    "mistral-release",
-    "c5",
-    "monitor-report",
-    "allen-array",
-    "cobol",
-    "global10",
-    "w71",
-    "m93",
-    "plan-assist",
-    "accounts",
-    "music-label",
-    "refund",
-    "southaven",
-    "w69",
-    "optimus",
     "w68",
-    "w70",
-    "chapter-eleven",
-    "scent",
+    "m93",
     "m89",
+    "c5",
+    "w69",
+    "chapter-eleven",
+    "maia",
+    "music-label",
+    "w70",
     "s52",
-    "maia"
+    "c6",
+    "kling4",
+    "w71",
+    "refund",
+    "tao-interview",
+    "cobol",
+    "monitor-report",
+    "accounts",
+    "optimus",
+    "global10",
+    "scent",
+    "terra",
+    "southaven",
+    "mistral-release",
+    "allen-array",
+    "plan-assist"
   ],
-  "shot": "Follow a satellite into orbit. Enter a library where Skunky opens folder 003. Hundreds of papers pour up to the dome. Return to the shelves when Daniel Lokshtanov considers how many of his own papers he might have to revisit. Follow a ribbon into the northern lights as the satellite replies.",
-  "indexTitle": "OpenAI released 722 math papers written by one AI model",
-  "summary": "One OpenAI model wrote 722 math papers. In another release, OpenAI reported a result that called 27 years of work into question. In orbit, Google’s satellite used Gemma 4 to send a poem home.",
-  "caption": "OpenAI grouped 722 manuscripts into 372 families. Three papers in folder 003 dealt with the quasi-Riemann hypothesis.",
+  "shot": "Follow the satellite’s light to the reading room. Let ten sparks from August open the skylight. Dive into a wave of 722 manuscripts. Return to the library when fifty bookmarks show what the October 26 result meant for one computer scientist. End under the northern lights as the satellite sends a poem home.",
+  "indexTitle": "OpenAI released 722 math papers by one AI model",
+  "summary": "OpenAI released 722 math papers by one model. Three took up problems a mathematician had spent years on. Later that month another result sent computer scientists back to hundreds of papers. A satellite launched on October 1 sent a haiku home on October 30.",
+  "caption": "The launch catalog listed 722 manuscripts in 372 families. Folder 003 held three related papers on the quasi-Riemann hypothesis.",
   "spot": "s50",
-  "seconds": 213,
-  "direction": "Give each return to the library a different scale. The first release fills the room. The second sends one researcher back to his own shelf. Keep Terence Tao’s remarks tentative. Let the satellite carry the melody through to November.",
+  "seconds": 299,
+  "direction": "Give the first release 87 seconds. Move from the ten lights of August to a wave of paper, then let two mathematicians describe the day. Show how far the quasi-Riemann proof went and why three other papers were withdrawn. Keep the interview for November. Later, stay on the same shelves through the October 26 result and the October 29 reaction.",
   "feature": "s50"
 }

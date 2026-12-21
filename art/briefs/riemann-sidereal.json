@@ -1,0 +1,11 @@
+{
+  "prompt": "Hand painted celestial panorama. Just the sky from the bottom left of the concept art guide BUT DO NOT PAINT THE LIGHT or the bright incandescence. Replace it with deep INDIGO outer space, a distant and infinitely deep spiral nebula forming a huge graceful brushwork current, curling upward. From deep blue at the top left to subtle glacial periwinkle and cyan gaseous clouds at the bottom right, with subtle pink bounces from beyond. Deep dark violet clouds with actual incredible layers; NO planets, no earth, no rings, no light rays, no bright lights, no visible sun, no noticeable large stars, no huge galaxy in the centre. There is a lot of depth and room in the centre for the animation, without silhouettes or large shapes. Soft speckled dust and frosted stars. Imagine the most breathtaking grand painted background you've seen in a hand-drawn animated epic. Single full-bleed composition. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-nova.png",
+    "masters/october-sky-starlight.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2200
+}

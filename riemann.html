@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1923">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AATF’s 2026 AI Year in Review · The Riemann hypothesis</title>
+  <link rel="icon" href="./brand/favicon.png">
+  <link rel="stylesheet" href="./src/overture/opening.css">
+  <style>
+    .chapter{margin:1.14em 0 0;font:600 clamp(14px,1.56vw,28px)/1.25 Jet,monospace;color:#ffda91}
+    @media(max-aspect-ratio:28/25){
+      .chapter{position:absolute;left:var(--pad);top:calc(max(13.3%,83px) + min(20.06vw,13.65vh));font-size:clamp(14px,4.15vw,23px)}
+    }
+    @media(max-height:510px) and (orientation:landscape){.chapter{margin-top:.52em}}
+  </style>
+</head>
+<body data-state="poster" class="loading">
+  <main id="theater" aria-label="AATF’s 2026 AI Year in Review">
+    <canvas id="screen" aria-label="A single spark opens a path through the observatory." role="img"></canvas>
+    <section id="poster" aria-label="The Riemann hypothesis, November 2026">
+      <a class="brand" href="https://news.aatf.ai/" target="_blank" rel="noopener noreferrer">
+        <img src="./brand/aatf.webp" width="64" height="64" alt="AATF">AI News Daily
+      </a>
+      <div class="cover">
+        <h1>AATF’s <span>2026</span><br>AI Year<br class="wrap"> in Review</h1>
+        <p class="chapter">November · Riemann</p>
+        <button id="start" disabled>
+          <span class="seal"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9Q6 1.8 8 3L21 10.7Q23 12 21 13.3L8 21Q6 22.2 6 20.1Z" fill="currentColor"/></svg></span>
+          <span class="invitation">Loading film</span>
+          <time datetime="PT2M46S">2:46</time>
+        </button>
+      </div>
+      <img class="credit" src="./brand/trendai.svg" alt="TrendAI">
+    </section>
+    <nav id="modes" aria-label="Film settings">
+      <button id="sound" aria-label="Mute" title="Mute (M)"></button>
+      <button id="reduce" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"></button>
+      <button id="expand" aria-label="Fullscreen" title="Fullscreen (F)"></button>
+    </nav>
+    <div id="bar" role="group" aria-label="Film controls" hidden>
+      <input id="position" type="range" min="0" max="166" step=".01" value="0" aria-label="The Riemann hypothesis playback position">
+      <div class="buttons">
+        <button id="play" aria-label="Pause" title="Pause (Space)"></button>
+        <button id="again" aria-label="Restart" title="Restart (R)"></button>
+        <button id="replay" title="Play again (R)" hidden>Play again</button>
+        <time id="elapsed">0:00 / 2:46</time>
+        <button id="info" aria-haspopup="dialog">Sources</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <p id="caption" class="sr" aria-live="polite"></p>
+    <noscript>Turn on JavaScript to watch the film.</noscript>
+  </main>
+  <dialog id="notes" aria-labelledby="heading">
+    <button autofocus id="close" aria-label="Close sources"></button>
+    <h2 id="heading">The Riemann hypothesis</h2>
+    <h3>November 19 · An evening at the pub</h3>
+    <p>Jack Thorne remembers discussing the problem with two other number theorists the night before the announcement. Ten years was the longest guess. The pub and the coaster are our illustrations.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://www.maths.cam.ac.uk/features/jack-thorne-proof-riemann-hypothesis">Thorne’s account at Cambridge</a></p>
+    <h3>October 6–15 · The question on Numberphile</h3>
+    <p>After an OpenAI model proved the quasi-Riemann hypothesis, Numberphile asked Terence Tao about the full problem. The narrowing band in the glass recalls the <a href="https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026" target="_blank" rel="noopener noreferrer">October result</a>.</p>
+    <p>The excerpt from Numberphile’s October 15 interview with Terence Tao runs from 17:25.68 to 17:34.64. Alpöge’s announcement followed 36 days after publication. Tao speculated about people and AI making further progress together in 2050. He left the timing of a full proof open.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=bAnwMdfcMVw&amp;t=1045s">Tao on Numberphile at 17:25</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai">Science News on the six weeks of collaboration and Ken Ono’s reaction</a></p>
+    <p>Abhishek Saha, a mathematician at Queen Mary University of London, had expected a wait of several years. He estimated that hundreds of other results depended on the hypothesis. <a href="https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked/" target="_blank" rel="noopener noreferrer">Saha’s reaction in Al Jazeera</a></p>
+    <h3>November 20 · The announcement</h3>
+    <p>Scott Armstrong shared a screenshot of a note by Levent Alpöge, a mathematician at Anthropic. We show Armstrong’s words on X and an excerpt from the note. The letters come from Alpöge’s PDF. We adjusted the line breaks and added the attribution.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://x.com/scottnarmstrong/status/2123773647919661288">Armstrong’s post</a> · <a target="_blank" rel="noopener noreferrer" href="https://alpo.ge/remark.pdf">Alpöge’s note</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.quantamagazine.org/updates/transformation/">Quanta’s interview with Armstrong</a></p>
+    <p>In his note, Alpöge describes how he brought two ideas from a simpler problem to the full one. The gold and red paths illustrate how he and Claude worked together.</p>
+    <h3>November 21 · Independent checks</h3>
+    <p>The Lean FRO and Mathlib Initiative certified both the statement and the proof of the classical Riemann hypothesis. Experts checked that the code asked the right question. Independently written programs checked the logic of the answer.</p>
+    <p>Claude used Lean, a language for expressing and checking proofs, to test its work. Each light in the hall represents one of the 175,187 files Alpöge released. At MIT, Andrew Sutherland counted 17,374,215 lines, including 15,531,759 lines of code and 1,842,456 blank lines. The arrangement of the lights is our illustration.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Joint certification</a> · <a target="_blank" rel="noopener noreferrer" href="https://math.mit.edu/~drew/grh/">Sutherland’s verification record at MIT</a></p>
+    <h3>What the proof tells us</h3>
+    <p>Bernhard Riemann proposed in 1859 that every nontrivial zero of his zeta function lies on one vertical line. The gold thread represents that line. The blue curtains show the range left open in October. The range narrows while the known points stay put.</p>
+    <p>The locations of the zeros constrain how far a count of prime numbers can stray from its expected trend. Results that depended only on the Riemann hypothesis now hold without that assumption.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay Mathematics Institute’s explanation</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/research/riemann-zeta">The August result</a> · <a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/sharing-ai-progress-in-mathematics/">The October result</a></p>
+    <p>Formal verification leaves another task for mathematicians. They are working out how to explain the argument to one another. The Millennium Prize has its own review process.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://www.claymath.org/news/millennium-prize-problems-update/">Clay’s December update</a> · <a target="_blank" rel="noopener noreferrer" href="https://news.aatf.ai/?date=2026-11-21&amp;category=news#item-020ed7103f06">AI News Daily on November 21</a></p>
+    <h3>Music · Tomorrow</h3>
+    <p>The film’s five-note theme returns here for orchestra and wordless choir. The recordings come from <a target="_blank" rel="noopener noreferrer" href="https://versilian-studios.com/vsco-community/">Versilian’s Community Orchestra</a> and <a target="_blank" rel="noopener noreferrer" href="https://shop.karoryfer.com/pages/free-big-rusty-drums">Karoryfer’s Big Rusty Drums</a>.</p>
+    <p>Choir samples derived from <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.5281/zenodo.1442513">VocalSet</a> (Wilkins, Seetharaman, Wahl, Pardo 2018), <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/thepok/epic-choir">epic-choir by thepok</a>. We retuned and layered the recordings for this score.</p>
+  </dialog>
+  <script type="module" src="./src/riemann/film.ts"></script>
+</body>
+</html>

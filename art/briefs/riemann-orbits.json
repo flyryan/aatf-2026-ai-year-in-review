@@ -1,0 +1,12 @@
+{
+  "prompt": "Hand painted alpha cel sheet of exactly THREE SEPARATED PERFECTLY CIRCULAR antique BRASS RINGS against TRANSPARENT alpha, in a single HORIZONTAL row occupying exactly equal space. Like the great brass astronomer's rings in the references, meticulously crafted. Front view. All three rings completely round. The inside of EACH is completely EMPTY and fully transparent. They are for a set of mechanical astronomical instruments. From left to right: One solid large copper-and-gold engraved ring, with a finely graduated rim of many little gold ticks and bolts, wide dark walnut steel edging and tiny turquoise stones around it. Second, an all brass gear with pronounced outer teeth and beautiful punched holes along its ring. Third a gold band made of exquisite celestial filigree tracery. All three have finishes with warm and cool gold shimmers, luminous gilded details and areas of dark reflected sky, timeworn. Each rim makes up less than 10% of the diameter, no spokes, no disk, no hands, no axles, nothing inside ANY of them. Three individual rings, each distinct, all seen HEAD ON. Every ring contained fully. Transparent open space separating them. No perspective view. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-nova.png",
+    "masters/october-vault.png",
+    "masters/riemann-dial.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2410
+}

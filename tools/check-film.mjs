@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {chromium} from '@playwright/test'
-import interview from '../art/october/numberphile.json' with {type:'json'}
 import october from '../art/october/cues.json' with {type:'json'}
+import octoberCopy from '../art/october/captions.json' with {type:'json'}
 import {lead} from './previously-film.mjs'
 
 const url=process.argv[2]||pathToFileURL('AATF-2026-Film.html').href
@@ -86,22 +86,20 @@ try{
     assert.ok(await page.locator('[data-sources="'+t+'"]').isVisible())
     await page.locator('#close').click()
   }
-  // Exercise a direct jump into the interview, natural playback, a paused
-  // backwards seek and leaving the shot, including the rewind's offset.
+  // The interview now plays only in the Riemann sequence. A jump to
+  // the end of the October 6 shot should continue straight into October 7.
   if(starts.some(([,name])=>name==='October')){
-    const start=lead+october.start+october.shots.find(s=>s.id==='tao').start+interview.lead
-    const text=await seek(start+2)
-    assert.match(text,/Terence Tao.*Numberphile/)
-    await page.waitForFunction(()=>window.interview?.readyState>=2&&!interview.seeking&&Math.abs(interview.currentTime-2)<.05)
-    const info=await page.evaluate(()=>[interview.paused,interview.playsInline,interview.muted,interview.duration])
-    assert.deepEqual(info,[true,true,true,interview.frames/interview.fps])
-    await page.keyboard.press('k')
-    await page.waitForFunction(t=>track.currentTime>t+2.7&&!track.paused&&!interview.paused&&
-      !interview.seeking&&Math.abs(track.currentTime-t-interview.currentTime)<.1,start)
-    await page.keyboard.press('k')
-    await page.waitForFunction(()=>track.paused&&interview.paused)
-    await seek(start+.32)
-    await page.waitForFunction(()=>interview.paused&&!interview.seeking&&Math.abs(interview.currentTime-.32)<.05)
+    const launch=lead+october.start
+    assert.match(await seek(launch+8),/TPUs/)
+    const cut=launch+october.shots.find(s=>s.id==='withdrawal').start
+    assert.match(await seek(cut-.1),/quasi-Riemann/)
+    assert.match(await seek(cut+.1),/withdrew it and two papers/)
+    const eth=launch+octoberCopy.eth.follow.at
+    assert.match(await seek(eth-.1),/Exponential Time/)
+    assert.match(await seek(eth+.1),/Lokshtanov.*50 of his/)
+    assert.equal(await page.evaluate(()=>!!window.interview),false)
+    const reply=await seek(launch+october.duration-2)
+    for(const line of octoberCopy.aurora.poem)assert.ok(reply.includes(line),line)
   }
   await seek(duration)
   await page.locator('#challenge').click()

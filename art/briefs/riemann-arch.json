@@ -1,0 +1,10 @@
+{
+  "prompt": "One separated foreground element, strict alpha transparent background inside and outside its silhouette. Front elevation of a single squat late Gothic English stone canal bridge as in the top left frame of the first storyboard. A wide low stone span seen from the water head-on. The camera has not yet gone beneath the arch. The opening measures about 80% of the image width and 74% of its height, underside clear, deep midnight blue stonework. Wet stone Gothic carvings including lovely delicate quatrefoil tracery in the spandrels, and a little gilded compass/star on the keystone. Two matching small glowing amber wall lamps at the extreme sides just above the bases. A low ornate stone balustrade along the top. Water and sky fully transparent and nothing else. Arch entirely TRANSPARENT inside, dark not black stone. The artwork goes to the absolute left and right edge, and both feet touch the bottom of the frame. One bridge. No people or animals. No buildings behind. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-eve.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2048
+}

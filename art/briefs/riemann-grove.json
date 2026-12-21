@@ -1,0 +1,11 @@
+{
+  "prompt": "Single full-width cutout. A detailed cluster of picturesque evergreen and cypress trees alternating with silver olive trees, a few dark-green rounded Italian stone pines of various heights and lush citrus trees mixed in, on a low mound of fresh spring grass. Include deep cool greens and golden sunlit leaves catching the morning sun from the UPPER RIGHT. Like the foreground trees in a spectacular Mediterranean solarpunk city. Especially deep and varied hand painted foliage. Straight-on side view. Wide, horizontal hedgerow, a natural varied outline, the full cluster ends within the frame. From a bit of a distance. Just this little grove of trees, low grass and shrubs; fill almost the whole image with them. At the bottom a nearly straight, horizontal baseline, bottom 6 percent empty transparent. NO cliffs, flowers, buildings, walls, water, sky, path, horizon or background. No shadows below the subject; must be a separate isolated cutout with TRANSPARENT background. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-causeway.png",
+    "masters/riemann-keys.png"
+  ],
+  "ratio": "21:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1670
+}

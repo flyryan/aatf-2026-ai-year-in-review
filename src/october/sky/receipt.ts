@@ -1,64 +1,80 @@
 import {type C,ease,oval,pulse,spot,tint,type as text,windowed} from '../../overture/paint.ts'
 import {alpha,box,edge,flare} from '../../august/stage.ts'
 import {rand,star} from '../../september/stage.ts'
-import {costs} from './catalog.ts'
+import {costs,facts} from './catalog.ts'
 
-function ticket(c:C,t:number,i:number){
-  const {time,label,amount}=costs[i]
-  const next=costs[i+1]?.time??59
-  const up=ease(time-.37,time,t)
-  const advance=ease(next-.37,next,t)
-  if(up<=0||advance>=1)return
+const feed=(t:number,i:number)=>ease(costs[i].time-.46,costs[i].time,t)
+const step=31
+// Keep every price on the same roll. Each paper strike advances one row,
+// leaving both the starting price and the intermediate comparison in view.
+export function paperTop(t:number){
+  return 151-37*feed(t,0)-step*costs.reduce((n,_,i)=>n+feed(t,i),0)
+}
+
+function ticket(c:C,t:number){
+  const y=paperTop(t)
+  if(y>=151)return
   c.save()
-  c.translate(0,101*(1-up-advance)+1.6*pulse(t,time+.033,.057))
-  c.fillStyle=tint(c,0,-51,0,51,'#aa673d','#feebae','#ffe8b1','#f6cc8d','#ad703d')
-  c.fillRect(-124,-51,248,102)
-  for(let j=0;j<53;j++){
-    const x=224*rand(j*56)-112,y=91*rand(j*12)-45
-    edge(c,[x,y],[x+1+rand(4*j)*4,y-.53],.67,'#88573234')
+  const slot=new Path2D()
+  slot.rect(-156,9,312,143);c.clip(slot)
+  c.translate(0,y)
+  const paper=new Path2D()
+  paper.moveTo(-150,140)
+  for(let j=0;j<=60;j++)paper.lineTo(5*j-150,3.1*(j%2))
+  paper.lineTo(150,140)
+  const cream=tint(c,-150,0,150,0,'#b06e3b','#ffdc99','#fff2d2','#ffebbe','#ffda96','#bd753c')
+  c.fillStyle=cream;c.fill(paper)
+  c.lineWidth=1.3;c.strokeStyle='#793d1e';c.stroke(paper)
+  for(let j=0;j<103;j++){
+    const x=269*rand(j*56)-135,v=128*rand(j*12)+5
+    edge(c,[x,v],[x+1+rand(4*j)*4,v-.53],.59,'#88573234')
   }
   for(const side of [-1,1]){
-    const x=side*112
-    edge(c,[x,-49],[x,48],.8,'#975f32')
-    for(let y=-41;y<=49;y+=13)oval(c,side*118,y,2.47,2.47,'#64381e')
+    const x=side*136
+    edge(c,[x,4],[x,140],.84,'#975f32')
+    for(let v=10;v<=142;v+=13)oval(c,side*143,v,2.47,2.47,'#64381e')
   }
-  text(c,label,0,-15,18,'#5b341e','700 Gotham','center',196)
-  text(c,amount,0,28,43,'#321e21','900 Gotham','center',204)
+  text(c,'Est. AI cost per run',0,23,17.1,'#68361e','700 Gotham','center',246)
+  edge(c,[-125,30],[125,30],1.04,'#9e5d34')
+  for(const [i,{label,amount}] of costs.entries()){
+    if(!feed(t,i))break
+    const v=54+i*step,last=i===costs.length-1
+    const ink=last?'#922b16':'#321e21'
+    text(c,label,-122,v,18.8,ink,'700 Gotham','left',144)
+    text(c,amount,122,v,last?27:22.4,ink,'900 Gotham','right',105)
+    if(!last)for(let x=-123;x<124;x+=8)edge(c,[x,v+7],[x+4,v+7],.9,'#975d3d8e')
+  }
   c.restore()
 }
+
 export function counter(c:C,t:number){
-  alpha(c,windowed(t,49.87,50.27,55.08,55.89),()=>{
-    const slide=1-ease(49.87,50.36,t)+ease(54.97,55.85,t)
-    c.translate(0,140+108*slide)
-    const hit=costs.reduce((s,k)=>s+pulse(t,k.time,.125),0)
-    c.translate(0,2*hit)
-    spot(c,5,54,207,26,'#35181cce','#3615188f','#54231600')
-    const iron=tint(c,0,-61,0,59,'#f9ca72','#7d4b34','#381c1d','#984e24','#49251e')
-    const brass=tint(c,0,-52,0,57,'#fbb955','#974719','#fbd687','#632c15','#ffd587')
-    box(c,-160,43,320,16,5,brass,2,'#361b18')
-    box(c,-151,-52,302,104,14,iron,2.3,'#281719')
+  alpha(c,windowed(t,53.27,53.94,60.81,61.53),()=>{
+    const slide=1-ease(53.27,54.06,t)+ease(60.78,61.58,t)
+    c.translate(0,95*slide)
+    const hit=costs.reduce((s,k)=>s+pulse(t,k.time,.088),0)
+    c.translate(0,1.8*hit)
+    spot(c,5,185,207,22,'#35181cce','#3615188f','#54231600')
+    const brass=tint(c,0,143,0,186,'#fbb955','#974719','#fbd687','#632c15','#ffd587')
+    const iron=tint(c,0,137,0,183,'#f9ca72','#7d4b34','#381c1d','#984e24','#49251e')
+    box(c,-166,139,332,41,9,iron,2.3,'#281719')
+    ticket(c,t)
+    box(c,-168,174,336,12,4,brass,1.9,'#301918')
+    box(c,-161,148,322,32,6,brass,1.9,'#27151b')
+    box(c,-147,151,294,26,3,iron,1.2,'#4c2618')
+    text(c,facts+' facts per book',0,171,19,'#ffe7b9','700 Gotham','center')
+    const rotation=paperTop(t)%4
     for(const s of [-1,1]){
-      const x=143*s
-      oval(c,x,-2,18,40,brass,0,1.7,'#3d211d')
-      const gear=tint(c,x-11,-33,x+9,33,'#823818','#f4b244','#904421','#e6c172','#4d281d')
-      oval(c,x,-1,12,30,gear,0,1.4,'#37201f')
-      for(let j=0;j<12;j++){
-        const v=(j+.3+hit*.58)/12
-        edge(c,[x-8,47*v-24],[x+7,47*v-25],1.57,'#48201aaa')
+      const x=165*s
+      oval(c,x,162,13,20,brass,0,1.7,'#3d211d')
+      const gear=tint(c,x-9,143,x+8,180,'#823818','#f4b244','#904421','#e6c172','#4d281d')
+      oval(c,x,162,9,16,gear,0,1.4,'#37201f')
+      for(let j=0;j<7;j++){
+        const v=150+4*j+rotation
+        edge(c,[x-6,v],[x+5,v-1],1.48,'#48201aaa')
       }
+      oval(c,130*s,164,3.1,3.1,brass,0,1,'#2d191a')
     }
-    box(c,-132,-50,264,100,6,brass,1.84,'#27151b')
-    box(c,-126,-45,252,90,2,'#43231e',1.38,'#4c2618')
-    c.save()
-    const print=new Path2D()
-    print.rect(-124,-45,248,90);c.clip(print)
-    for(let i=0;i<costs.length;i++)ticket(c,t,i)
-    c.restore()
-    for(const y of [-49,49]){
-      box(c,-128,y-3.5,256,7,3,tint(c,0,y-3,0,y+3,'#985322','#ffe798','#784124'),1.1,'#4b231c')
-      for(const x of [-120,120])oval(c,x,y,1.79,1.79,'#633318')
-    }
-    star(c,123,-48,10*hit,.2)
-    flare(c,-93,-47,23,'#ffd588',.76*hit)
+    star(c,158,150,9*hit,.2)
+    flare(c,-134,148,23,'#ffd588',.76*hit)
   })
 }

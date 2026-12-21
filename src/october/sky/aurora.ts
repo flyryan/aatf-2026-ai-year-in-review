@@ -1,6 +1,6 @@
 import type {Shot} from '../art.ts'
-import {type C,type Point,ease,oval,paint,pulse,spot,tint,type as text,windowed} from '../../overture/paint.ts'
-import {alpha,cubic,edge,filament,flare,portrait} from '../../august/stage.ts'
+import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,windowed} from '../../overture/paint.ts'
+import {alpha,edge,filament,flare,portrait} from '../../august/stage.ts'
 import {rand,scope,set,star,xy} from '../../september/stage.ts'
 import {antenna,craft} from './craft.ts'
 
@@ -14,7 +14,7 @@ export function curtainEdge(x:number,t:number,j=0){
 }
 function north(c:C,t:number){
   const u=t-205.35
-  const bloom=.63+.28*ease(-2,.76,u)+.44*pulse(u,5.45,1.05)
+  const bloom=.63+.28*ease(-2,.76,u)+.44*pulse(u,10.6,1.75)
   c.save();c.globalCompositeOperation='screen'
   c.save();c.clip(new Path2D(ridge))
   for(let j=0;j<2;j++){
@@ -62,54 +62,78 @@ function north(c:C,t:number){
 }
 
 const receiver:Point=[724,326]
-export const replies=[206.8,207.62,208.44]
+// Both the foley track and the words follow the arrival at the dish.
+// Allow one measure between lines, then five seconds with the full verse.
+export const prompt=[207.04,208.2]
+export const replies=[211.4,213,214.6]
+export const transit=1.11
 function answer(c:C,t:number,tip:Point){
-  const signal=windowed(t,205.8,206.36,208.46,209.53)
-  const returnPath=(u:number)=>xy(tip,receiver,u)
-  alpha(c,signal*.44,()=>filament(c,returnPath,0,1,'#ffe4a1',.82))
-  const warm=pulse(t,210.8,.82)
-  alpha(c,ease(206.61,207.48,t),()=>{
-    spot(c,584,299,151,88,'#09172ee3','#0b1a33c9','#0d1b3711','#0d1b3700')
-  })
-  for(let i=0;i<replies.length;i++){
-    const arrival=replies[i],dt=t-arrival
-    const u=ease(-.68,0,dt)
-    const x=494,y=286+23*i,len=[185,154,112][i]
-    if(dt>-.68&&dt<.14){
-      alpha(c,windowed(dt,-.68,-.49,-.03,.14),()=>{
-        filament(c,returnPath,Math.max(0,u-.29),u,'#ffe18d',1.85)
-        flare(c,...returnPath(u),13,'#ffdf8e')
-        star(c,...tip,2+4*(1-u))
-      })
-    }
-    if(dt<-.17)continue
-    flare(c,...receiver,34,'#ffce72',pulse(dt,0,.132))
-    const trace=(v:number)=>cubic(receiver,[681,351],[590,y-18],[x,y-4],v)
-    alpha(c,windowed(dt,0,.12,.21,.54),()=>filament(c,trace,0,ease(0,.23,dt),'#fbe09a',.81))
-    const reveal=ease(.12,.75,dt),end=x+reveal*len
-    if(!reveal)continue
-    c.save()
-    c.clip(new Path2D(`M${x-2} ${y-19}h${reveal*(len+4)}v26H${x-2}Z`))
-    if(i===0)text(c,'Blue marble below',x,y,20,'#fff3ce','700 Gotham','left',len)
-    else{
-      // Two more lines of radio light, keeping the rest of the poem in Sources.
-      for(let j=0;j<len;j+=6.05){
-        if((j>38&&j<49)||(j>102&&j<111))continue
-        const b=1.3*Math.cos(j*.237+i+t*2)
-        edge(c,[x+j,y-6],[x+j,y-2+b],2.9,'#ffd588')
-      }
-    }
-    c.restore()
-    star(c,end,y-7,5.6*Math.sin(reveal*Math.PI))
+  const path=(u:number)=>xy(tip,receiver,u)
+  const warm=pulse(t,215.72,1.16)
+  const signal=windowed(t,prompt[0],prompt[1],replies[2],replies[2]+.87)
+  alpha(c,signal*.28,()=>filament(c,path,0,1,'#a8f7ed',.69))
+  // One cool uplink from Svalbard, then a warm light for each reply.
+  function send(from:number,to:number,out:boolean){
+    const u=ease(from,to,t),colour=out?'#84f7ee':'#ffdf8e'
+    const tail=Math.max(0,u-.24)
+    alpha(c,windowed(t,from,from+.2,to-.15,to+.06),()=>{
+      filament(c,path,out?1-u:tail,out?1-tail:u,colour,1.57)
+      flare(c,...path(out?1-u:u),13,colour)
+    })
+    star(c,...(out?receiver:tip),8*pulse(t,from,.16))
+    const end=out?tip:receiver
+    flare(c,...end,39,colour,pulse(t,to,.19))
+    star(c,...end,12*pulse(t,to,.12))
   }
-  flare(c,...receiver,42,'#ffdc7a',.29*ease(206.8,208.55,t)+.48*warm)
+  send(prompt[0],prompt[1],true)
+  for(const arrival of replies)send(arrival-transit,arrival,false)
+  flare(c,...receiver,36,'#ffdc7a',.25*ease(replies[0],replies[2],t)+.42*warm)
   spot(c,774,429,35+17*warm,11,'#f3964880','#ffba5400')
 }
 
+// Typeset the actual reply in the reader's frame. Nothing in the poem
+// pans with the mountains, and the full middle line always fits one row.
+export function verse(c:C,w:number,h:number,t:number,lines:string[],bottom:number){
+  if(t<replies[0])return
+  const phone=portrait(w,h),x=.058*w
+  const width=w*(phone?.877:.404)
+  const font='Georgia, "Times New Roman", serif'
+  c.save()
+  c.textBaseline='alphabetic';c.textAlign='left'
+  c.font='100px '+font
+  const words=lines.map(line=>line.replace(' ✨',''))
+  const em=Math.min(h*(phone?.044:.064),width*100/Math.max(...words.map(line=>c.measureText(line).width)))
+  c.font=em+'px '+font
+  const top=bottom+h*(phone?.028:.067)
+  for(const [i,line] of words.entries()){
+    const dt=t-replies[i]
+    if(dt<=0)continue
+    const y=top+(.83+i*1.34)*em
+    const len=c.measureText(line).width
+    const u=ease(0,1.17,dt)
+    const pen=x+mix(-.35*em,len+.61*em,u)
+    c.fillStyle=u<1?tint(c,pen-.66*em,y,pen+.31*em,y,'#fff1ca','#fffadb','#ffc77600'):'#fff1ca'
+    c.fillText(line,x,y)
+    if(u<1)star(c,pen,y-.31*em,.145*em*Math.sin(Math.PI*u))
+    // The model ended its last line with ✨. Use the same three glints
+    // as the solar panels so this mark also survives monochrome fonts.
+    if(lines[i].endsWith('✨')){
+      const r=em*ease(.94,1.21,dt)*(.29+.087*pulse(dt,1.26,.17)+.016*Math.sin(dt*2.4))
+      star(c,x+len+.72*em,y-.34*em,r)
+      star(c,x+len+.37*em,y-.65*em,.45*r)
+      star(c,x+len+.35*em,y-.12*em,.34*r)
+    }
+  }
+  c.restore()
+}
+
 export function arcticFrame(w:number,h:number,t:number){
-  const move=ease(203,215,t)
-  const f=scope(w,h,674-16*move,261-20*move,972-127*move,451-33*move,.699,.46,.608)
-  const x=532+(t-204)*14.3,y=110-25*Math.sin(.22*(t-205))
+  const move=ease(203,224,t)
+  // Keep the aurora inside the painting, even on square and cinema screens.
+  const shelf=.642+.078*ease(.46,.78,w/h)
+  const f=scope(w,h,674-16*move,261-20*move,972-127*move,451-33*move,.699,.46,shelf)
+  f.left=Math.min(f.left,945-f.width)
+  const x=522+(t-204)*9.56,y=123-18*Math.sin(.21*(t-205))
   const angle=Math.atan2(receiver[1]-y,receiver[0]-x)-Math.atan2(69,-106)
   const scale=(portrait(w,h)?.119:.161)*(.9+.18*move)
   return {f,pose:{x,y,angle,scale}}
@@ -121,7 +145,7 @@ export const aurora:Shot=(c,w,h,t,a)=>{
   c.fillStyle=tint(c,0,-244,0,11,'#071323','#071323ad','#07132300')
   c.fillRect(0,-244,1000,255)
   craft(c,pose,t,a['sky-catcher'])
-  star(c,pose.x-1,pose.y+5,2.4+5.2*pulse(t,205.35,.34)+3.5*pulse(t,210.8,.34))
+  star(c,pose.x-1,pose.y+5,2.4+5.2*pulse(t,205.35,.34)+6*pulse(t,prompt[1],.45))
   answer(c,t,antenna(pose))
   c.restore()
 }

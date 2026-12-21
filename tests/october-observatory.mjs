@@ -1,11 +1,42 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import take from '../art/october/numberphile.json' with {type:'json'}
-import {at,start} from '../src/october/timing.ts'
-import {span,bound,axis,aperture,excerpt} from '../src/october/observatory.ts'
-import {recall} from '../src/october/recall.ts'
+import {stageAt} from '../src/october/timing.ts'
+import {flight,moonPhase} from '../src/october/moon.ts'
+import {span,bound,axis,aperture,shutterTime,closing,remaining,reach} from '../src/october/observatory.ts'
+import {numbers,primes,reaches,lamp,setting} from '../src/october/measure.ts'
+import {at} from '../src/september/stage.ts'
+import {review,recall,strike,revise,coverTurn,returnCue} from '../src/october/recall.ts'
+import {glass,contact,lights} from '../src/october/shutters.ts'
 
-test('both edges close by one eighth and remain fixed in the Numberphile cutaway',()=>{
+test('a light visits 1 through 9 and leaves only the primes illuminated before the shutters close',()=>{
+  assert.deepEqual(numbers,[1,2,3,4,5,6,7,8,9])
+  assert.deepEqual(primes,[2,3,5,7])
+  for(const n of numbers){
+    const t=reaches(n)
+    const [x,y]=lamp(t)
+    const {p:[a,b],lit,show}=setting(n,t)
+    assert.ok(show>.97&&Math.abs(a*y-x*b)<1e-8&&Math.hypot(x-a,y-b)<37)
+    assert.ok(lit<.62&&setting(n,t-.16).lit===0)
+    assert.equal(setting(n,85.4).lit,primes.includes(n)?1:0)
+    assert.equal(setting(n,87.31).show,primes.includes(n)?1:0)
+    assert.equal(setting(n,88.8).show,0)
+  }
+})
+
+test('both glass curtains slide on the ellipse and the plotted points stay on the guide',()=>{
+  for(let i=0;i<=216;i++){
+    const b=bound(22.94+i/60)
+    const y=contact(b)
+    assert.ok(Math.abs((b/glass.rx)**2+(y/glass.ry)**2-1)<1e-7)
+  }
+  assert.ok(lights.length)
+  for(const {x,y} of lights){
+    assert.equal(x,glass.x)
+    assert.ok(Math.abs(y-glass.y)<glass.ry)
+  }
+})
+
+test('both edges close by one eighth and hold through the start of the return to the desk',()=>{
   assert.equal(bound(22.98),span/2)
   let last=span/2
   for(let i=0;i<109;i++){
@@ -13,38 +44,76 @@ test('both edges close by one eighth and remain fixed in the Numberphile cutaway
     assert.ok(b<=last&&b>=3*span/8)
     last=b
   }
-  for(const t of [26.49,29,30,39])assert.equal(bound(t),span*3/8)
+  for(const t of [26.49,29,stageAt.withdrawal,stageAt.withdrawal+.78])assert.equal(bound(t),span*3/8)
   for(const [w,h] of [[320,770],[390,844],[840,868],[1024,576],[2000,700]]){
-    for(const t of [21,26,31,39]){
+    for(const t of [82,90,96,stageAt.withdrawal]){
       const [x,y]=axis(w,h,t)
       assert.ok(x>w*.4&&x<w*.81&&y>h*.28&&y<h*.71)
     }
   }
 })
 test('three different papers return to the left of the open 003 folder on their own cues',()=>{
+  assert.ok(strike[1]<revise[0]&&revise[1]<returnCue(0).ink)
+  let previous=0
   for(let i=0;i<3;i++){
-    const {arrive}=recall(i,30)
-    const release=31.2+.7*i
+    const {ink,seal,fall,arrive}=returnCue(i)
+    assert.ok(ink<seal&&seal<fall&&previous<fall&&fall<arrive)
+    assert.equal(recall(i,fall).p,0)
+    previous=arrive
+    const release=seal+.06
     assert.equal(recall(i,release).sign,1)
     assert.ok(recall(i,release).y<401)
     const copy=recall(i,arrive)
     assert.equal(copy.p,1)
     assert.ok(copy.x<317&&copy.x>275)
     assert.ok(copy.y>644&&copy.y<663)
-    assert.equal(copy.x,recall(i,35).x)
+    assert.equal(copy.x,recall(i,106).x)
+  }
+  assert.ok(previous<coverTurn[0]&&coverTurn[0]<coverTurn[1]&&coverTurn[1]<107)
+})
+
+test('the closed red folder and the open 003 manuscript can be read side by side',()=>{
+  for(const [w,h] of [[320,740],[390,844],[810,930],[960,810],[1920,1080],[2060,768]]){
+    for(let t=coverTurn[1];t<=106.22;t+=1/60){
+      const frame=review(w,h,t)
+      const [left,base]=at(frame,183,668)
+      const [right,top]=at(frame,673,594)
+      assert.ok(left>0&&right<w)
+      assert.ok(base<h*.92&&top>h*.36)
+    }
   }
 })
 
-test('the original take fits inside the observatory and ends before the papers return',()=>{
-  assert.equal(excerpt.at,start+at.tao+take.lead)
-  assert.equal(excerpt.clip.duration,take.frames/take.fps)
-  assert.ok(excerpt.at+excerpt.clip.duration<start+at.withdrawal-.7)
-  for(const [w,h] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[2048,800]]){
-    for(let i=0;i<take.frames;i++){
-      const f=aperture(w,h,at.tao+take.lead+i/take.fps)
-      const scale=w/f.width
-      assert.ok(f.left<=154&&(846-f.left)*scale<=w)
-      assert.ok(f.top<=35&&(707-f.top)*scale<h*.93)
+test('the camera moves through the glass into the withdrawal without a hold or jump',()=>{
+  for(const [w,h] of [[390,844],[1080,1080],[1920,1080]]){
+    let last=aperture(w,h,stageAt.withdrawal-.8).width
+    for(let frame=-47;frame<=46;frame++){
+      const width=aperture(w,h,stageAt.withdrawal+frame/60).width
+      assert.ok(width<last&&width>.995*last)
+      last=width
     }
   }
+})
+test('the orbiting sparks meet the same positions the shutters light, in both shots',()=>{
+  assert.equal(moonPhase(78).rise,1)
+  assert.equal(moonPhase(82).eclipse,1)
+  assert.equal(shutterTime(84),22.99)
+  assert.equal(shutterTime(closing),26.49)
+  assert.ok(bound(shutterTime(89))>bound(shutterTime(closing))+span/16)
+  assert.ok(closing>89&&closing<remaining)
+  assert.equal(reach(closing),0)
+  for(let t=closing;t<=97;t+=1/60){
+    assert.equal(bound(shutterTime(t)),3*span/8)
+    assert.ok(reach(t)<=3*span/8&&reach(t)<=reach(t+.001))
+  }
+  assert.equal(reach(remaining+1.04),3*span/8)
+  assert.equal(shutterTime(stageAt.withdrawal),30)
+  for(const [i,star] of lights.entries()){
+    const target=flight(i,82.68)
+    assert.equal(target.u,0)
+    assert.ok(Math.abs(target.b+glass.y-star.y)<1e-8)
+    const l=flight(i,82-.001),r=flight(i,82+.001)
+    assert.ok(Math.hypot(l.u-r.u,l.b-r.b)<1.8)
+  }
+  for(let t=82;t<98.77;t+=1/60)assert.ok(shutterTime(t)<shutterTime(t+.001))
 })

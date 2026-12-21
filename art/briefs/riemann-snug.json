@@ -1,0 +1,11 @@
+{
+  "prompt": "One single continuous full-frame background painting for the pub in the bottom left shot of the guide but now from a DIFFERENT ANGLE. We are sitting at one end of the table in this empty pub at night, looking over a plain, empty expanse of aged warm brown wooden tabletop. A single very large wood plank table spans from the 56% height point to completely fill the bottom of frame, strongly foreshortened, reflecting a glow of candle light. Absolutely NOTHING on this table. At the back of the table is the tall back of a wooden chair. Beyond it we see an immensely cozy intimate English tavern snug with soot-blackened brick fireplace with a few ember logs on left, oak beams on ceiling, oil wall lights, beautifully detailed paneling, dark wood shelves, a large round antique CLOCK on the right side of the frame clearly visible. Through a single small side leaded window beyond left we glimpse the cold blue wet night. Beautiful intimate lighting, copper, old timber floorboards and dark paneling. Offscreen candle glow from right to center. NO PEOPLE, no animals. Absolutely no drinks, paper or coasters on table yet. Only one scene. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-eve.png",
+    "masters/overture-wide.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2240
+}

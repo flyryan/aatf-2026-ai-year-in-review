@@ -4,8 +4,16 @@ import {readFileSync} from 'node:fs'
 import edit from '../art/october/cues.json' with {type:'json'}
 import captions from '../art/october/captions.json' with {type:'json'}
 import outline from '../research/outline/10.json' with {type:'json'}
-import take from '../art/october/numberphile.json' with {type:'json'}
 import catalog from '../research/2026-catalog.json' with {type:'json'}
+
+function script(card){
+  const {lines,creditLine,detail=[],follow}=card
+  const parts=lines.map(s=>s.replace(/^[*+]/,''))
+  if(creditLine)parts.push('('+creditLine+')')
+  parts.push(...detail)
+  if(follow)parts.push(script(follow))
+  return parts.join(' ')
+}
 
 test('October’s dated headlines, timecodes, source buttons and accessible notes agree',()=>{
   const records=new Map(catalog.records.filter(r=>r.month===10).map(r=>[r.id,r]))
@@ -20,13 +28,22 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
     assert.equal(film.order,i+1)
     assert.equal(film.option,option)
     assert.equal(film.seconds+start,edit.shots[i+1]?.start??edit.duration)
-    const {lines,stamp,detail=[],action}=captions[id]
-    assert.equal(film.line,[...lines,...detail].map(s=>s.replace(/^[*+]/,'')).join(' '))
-    assert.ok(film.line.split(/\s+/).length*60 <= (film.seconds-1.5)*150,id)
-    assert.ok((id==='tao'?captions.tao.sourceLine:stamp).includes('October '+day))
+    const {stamp,action,poem=[]}=captions[id]
+    assert.equal(film.line,script(captions[id]))
+    const words=[film.line,...poem].join(' ').split(/\s+/).filter(word=>word!=='✨')
+    assert.ok(words.length*60 <= (film.seconds-1.5)*150,id)
+    if(poem.length){
+      assert.ok(film.move.includes(poem.join(' / ')))
+      for(const line of poem)assert.ok(reader.includes(line),line)
+    }
+    if(id==='library')assert.equal(stamp,'August 1  ·  Two months earlier')
+    else assert.ok(stamp.includes('October '+day))
     assert.ok(action&&film.sound)
     const record=records.get(refs[0])
-    assert.equal(Number(record.date.slice(-2)),day)
+    // Both reactions look back at October 6. Keep the date of the
+    // comment or essay on its source, distinct from the event.
+    const published={witness:8,moonrise:9}
+    assert.equal(Number(record.date.slice(-2)),published[id]??day)
     assert.equal(record.title,title)
     assert.ok(record.archive.length&&record.sources.length)
     assert.ok(reader.includes('id="story-'+record.id+'"><button data-jump="'+(edit.start+start)+'"'))
@@ -36,16 +53,50 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
   for(const key of outline.also){
     assert.ok(!visits.has(key)&&reader.includes(records.get(key).title.replaceAll('&','&amp;')),key)
   }
-  assert.equal(outline.also.length,24)
+  assert.equal(outline.also.length,26)
+  assert.ok(outline.also.includes('c6'))
+  assert.ok(!reader.includes('id="story-c6"'))
+  const reaction=records.get('eth-reaction')
+  assert.ok(!reader.includes('id="story-eth-reaction"'))
+  assert.deepEqual(stories[edit.shots.findIndex(x=>x.id==='eth')].refs,['eth','eth-reaction'])
+  const eth=reader.split('id="story-eth"')[1].split('</section>')[0]
+  assert.ok(eth.includes(reaction.sources[0].url)&&eth.includes('Lokshtanov'))
   assert.ok(visits.has('w75'))
   assert.ok(outline.also.includes('terra')&&outline.also.includes('kling4')&&outline.also.includes('mistral-release'))
 })
 
-test('the QRH cutaway credits the original video and preserves the uncertainty of the answer',()=>{
-  const source=JSON.parse(readFileSync('research/catalog/october.json')).find(s=>s.key==='tao-interview')
-  assert.equal(source.source,take.source+'&t='+Math.floor(take.firstSecond)+'s')
-  assert.equal(captions.tao.creditLine,'Terence Tao')
-  assert.equal(captions.tao.sourceLine,'Numberphile  ·  October 15, 2026')
-  assert.match(captions.tao.stamp,/full Riemann hypothesis/)
-  assert.match(captions.tao.lines.join(' '),/humans and AIs in 2050 .*further progress\. Who knows\?”$/)
+test('the October source remains dated, with no duplicate video or jump to a removed shot',()=>{
+  const reader=readFileSync('october.html','utf8')
+  assert.ok(outline.also.includes('tao-interview'))
+  assert.ok(reader.includes('Numberphile interview at 17:25'))
+  assert.ok(reader.includes('The November chapter shows his answer'))
+  assert.ok(!reader.includes('id="story-tao-interview"'))
+  assert.doesNotMatch(JSON.stringify(captions),/Terence Tao|Numberphile|2050|Who knows\?/i)
+})
+
+test('leave time to read each detail after its headline',()=>{
+  const words=parts=>parts.join(' ').split(/\s+/).length
+  for(const [i,{id,start}] of edit.shots.entries()){
+    const card=captions[id],end=edit.shots[i+1]?.start??edit.duration
+    for(const {lines,detail,detailAt,follow,at=start} of [card,card.follow].filter(Boolean)){
+      if(!detail)continue
+      const stop=follow?.at??end
+      assert.ok(words([...lines,...detail])*.4<=stop-at-1.5,id)
+      assert.ok(detailAt-at>=words(lines)*.4+.4,id)
+      assert.ok(stop-detailAt>=words(detail)*.4+1.15,id)
+    }
+  }
+})
+
+test('the October running order keeps the original picks and times as scenes move',()=>{
+  const choices=readFileSync('research/checks/october-story-options.md','utf8')
+  const picks=part=>[...part.matchAll(/^### (\d+) · /gm)].map(m=>Number(m[1]))
+  const [film,archive]=choices.split('## Other October stories')
+  const selected=[...new Set(edit.shots.map(s=>s.option))].sort((a,b)=>a-b)
+  assert.deepEqual(picks(film),selected)
+  const all=[...selected,...picks(archive)].sort((a,b)=>a-b)
+  assert.deepEqual(all,Array.from({length:48},(_,i)=>i+1))
+  const table=[...choices.matchAll(/^\| (\d+):(\d\d) \| (\d+) \| (\d+) \|/gm)]
+  assert.deepEqual(table.map(([,m,s,d,p])=>[60*m+Number(s),Number(d),Number(p)]),
+    edit.shots.map(s=>[s.start,s.day,s.option]))
 })

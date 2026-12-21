@@ -1,0 +1,38 @@
+{
+  "duration": 166,
+  "hold": {
+    "at": 39.75,
+    "duration": 6
+  },
+  "switchOff": 28.46,
+  "leadIn": 16,
+  "cuts": {
+    "rain": 0,
+    "sill": 5.2,
+    "clock": 9.2,
+    "quasi": 12.75,
+    "numberphile": 19.2,
+    "black": 29,
+    "later": 31,
+    "post": 34,
+    "letter": 37.6,
+    "spark": 50,
+    "iris": 52,
+    "crossing": 56,
+    "years": 58,
+    "ideas": 65.75,
+    "join": 71.3,
+    "duet": 74,
+    "dance": 80,
+    "question": 86,
+    "saha": 91,
+    "loom": 97,
+    "replay": 106,
+    "certified": 112,
+    "theorem": 120,
+    "primes": 127,
+    "corollaries": 135,
+    "earthquake": 143,
+    "dawn": 149
+  }
+}

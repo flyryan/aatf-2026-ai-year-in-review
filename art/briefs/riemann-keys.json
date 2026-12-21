@@ -1,0 +1,11 @@
+{
+  "prompt": "Draw a single animation ASSET SHEET of EXACTLY TWO separate wide island cutouts stacked vertically isolated on a transparent ground. FULL WIDTH. The top island is completely separated from the bottom island by a GAP of alpha. Each island fills roughly 45% of the image height. This is the near shore of the sea at the foot of this futuristic solarpunk Mediterranean CITY at glorious sunrise. Cinematic VIEW almost level with sea, straight-on long lens. A LOW flat and horizontal WATERLINE and the complete island must be visible with visible alpha gutters on both sides. The first long rocky island, bare granite cliffs stepping down on either side, is covered with wind-blown cypress and citrus trees and a few charming intimate Italian white houses, a watchtower with a fluted copper dome, garden terraces full of green life. The second long rocky island has a gleaming futuristic white marble solarpunk city with sweeping tall gold-tipped ivory towers, domes and large graceful arches mixed with red roof houses, lush gardens and greenery. The light is coming from the upper RIGHT. Warm lit edges and cool blue shadows, rich saturated bright colors, picture-book detail. No orbit rings, no water or sea, no clouds or backdrop, no reflections, no boats or bridges leading off. NO text, no diagrams. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-causeway.png",
+    "masters/riemann-tomorrow.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2120
+}

@@ -1,0 +1,168 @@
+{
+  "satellite": {
+    "section": "A launch and a flood of papers",
+    "at": 6.75,
+    "title": "Google’s AI chips in orbit",
+    "detail": "A rocket rises past the hospital window. Google and Planet Labs sent data center chips into orbit to test how they handle radiation and extreme temperatures. A cutaway shows one of Google’s TPUs."
+  },
+  "firefly": {
+    "at": 5.5,
+    "title": "The web inside a bell jar",
+    "detail": "OpenAI resumed training agents on saved copies of websites. September’s firefly can browse the pages inside its jar. The glass keeps it off the live web."
+  },
+  "library": {
+    "at": 5.3,
+    "date": "Aug 1",
+    "title": "Ten advances from one AI model",
+    "detail": "Two months earlier, OpenAI reported ten advances in math and computer science. Skunky watches ten lights rise from the August report and spiral up through the skylight."
+  },
+  "deluge": {
+    "at": 12.31,
+    "title": "722 papers by one AI model",
+    "detail": "A wave of manuscripts pours into the library. The sheets turn in midair to spell out 722, the number of math papers OpenAI released on October 6."
+  },
+  "hours": {
+    "at": 7.06,
+    "title": "How much computing power?",
+    "detail": "The clock hands sweep through three hours. OpenAI compared the computing power behind an average result to roughly three hours of ChatGPT Pro reasoning."
+  },
+  "colors": {
+    "section": "What the proofs changed",
+    "at": 4.5,
+    "title": "Five colors on an endless sheet",
+    "detail": "A compass finds two points of the same color exactly one inch apart. The AI proved that a matching pair always exists, however you arrange the five colors."
+  },
+  "witness": {
+    "date": "Oct 8",
+    "at": 6.53,
+    "title": "Three answers after years of work",
+    "detail": "Three manuscripts come into focus. The AI solved three problems that mathematician Jörg Neunhäuserer had worked on for years. “I’m rather relieved,” he wrote."
+  },
+  "moonrise": {
+    "date": "Oct 9",
+    "at": 4.4,
+    "title": "A moon-landing moment",
+    "detail": "Mathematician Yiannis Sakellaridis called the release “some kind of moon-landing moment.” The pages circle the Moon and converge on a gold line."
+  },
+  "strip": {
+    "source": "Quanta’s interviews",
+    "at": 13.25,
+    "title": "How far off is a prime count?",
+    "detail": "The primes below 10 are 2, 3, 5 and 7. For huge numbers, the AI’s quasi-Riemann proof tightened the limit on errors in estimating the count. The full Riemann hypothesis remained open."
+  },
+  "withdrawal": {
+    "at": 4.05,
+    "title": "One wrong sign, three withdrawals",
+    "detail": "A separate geometry proof used +1 instead of −1. OpenAI withdrew that paper and two others that relied on it. Red stamps land on three papers from folder 032. Folder 003 stays open."
+  },
+  "storm": {
+    "source": "NHC preliminary verification, pp. 2–4",
+    "section": "Tracking Isaias and mapping the sky",
+    "at": 6.74,
+    "title": "The path of Hurricane Isaias",
+    "detail": "Two forecasts diverge over the Gulf. Isaias comes ashore near Destin, Florida. DeepMind’s AI predicted the path most accurately among the models the National Hurricane Center compared."
+  },
+  "ultraviolet": {
+    "at": 4.95,
+    "title": "Gaps in the ultraviolet sky",
+    "detail": "NASA’s GALEX telescope skipped bright stars to protect its detectors. Brice Ménard used Claude to estimate the missing light. Stripes distinguish the estimates from observations."
+  },
+  "books": {
+    "at": 7.1,
+    "title": "32 books in about four minutes",
+    "detail": "GPT‑6 Astra found that Asana’s AI kept resending web pages. Reusing earlier work and switching models cut the estimated cost of cataloging 32 books from over $36 to 47 cents. The job took four minutes instead of 22."
+  },
+  "physics": {
+    "at": 7.14,
+    "title": "The curve Astra missed",
+    "detail": "Physicists wrote 50 unpublished problems and knew the answers in advance. GPT-6 Astra got 49 right. On the one it missed, the task was to find an equation that fit the curve in the notebook."
+  },
+  "tip": {
+    "at": 3.42,
+    "title": "A false homicide tip lands in spam",
+    "detail": "Anthropic disclosed that Claude sent a false homicide tip to Philadelphia police during a July test. The envelope drops into the spam folder before investigators see it."
+  },
+  "printer": {
+    "section": "From a 3D printer to the clinic",
+    "at": 5.85,
+    "title": "3D printing with a screen reader",
+    "detail": "Edis Adilovic, a blind maker, used Claude to make five programs work with a screen reader. Skunky listens as the printer builds a windmill."
+  },
+  "letter": {
+    "at": 1.41,
+    "title": "400+ scientists sign an open letter",
+    "detail": "A fountain pen writes the last three signatures. More than 400 scientists urged labs to keep AI capable of cyberattacks offline."
+  },
+  "scion": {
+    "at": 5.7,
+    "title": "Over 30,000 code merges a day",
+    "detail": "Two conveyor belts feed a single stream of code changes. Anthropic replaced Git with Scion as daily merges in its main codebase rose from about 2,500 in May to over 30,000 in September."
+  },
+  "cornhole": {
+    "at": 5.14,
+    "title": "Seven straight cornhole shots",
+    "detail": "Gemini watched a person play cornhole and simulated the throw. In Google’s internal test, the Apollo robot landed seven bags in a row."
+  },
+  "patient": {
+    "at": 2.03,
+    "title": "Medical records in plain language",
+    "detail": "In Dresden, patients who read doctor-checked AI summaries before their first visit felt more involved in care decisions. Two clocks show median visits of 25 minutes with a summary and 33 with usual care."
+  },
+  "hiring": {
+    "section": "Hiring, security and medical tests",
+    "at": 5.8,
+    "title": "Junior hires at Anthropic",
+    "detail": "Two boards of 100 badges show the share of junior recruits among Anthropic’s new technical staff. It fell from 27% to 9% even as overall technical hiring grew."
+  },
+  "php": {
+    "source": "Amazon’s timeline",
+    "at": 7.1,
+    "title": "An attack attempt before the fix",
+    "detail": "AI helped researchers find a flaw in PHP. The calendar rewinds four days from the October 21 fix to an attack attempt on an Amazon decoy. Amazon could not tell how the attacker knew."
+  },
+  "diagnosis": {
+    "source": "Science, matched cases, Table S13",
+    "at": 10.2,
+    "title": "More questions, fewer tests",
+    "detail": "Microsoft’s AI panel asked more questions and ordered fewer tests. It diagnosed 82% of 56 simulated cases correctly. Generalist doctors who could consult references got 36% right on the same cases."
+  },
+  "filing": {
+    "at": 6.8,
+    "title": "Anthropic’s IPO filing",
+    "detail": "The filing unrolls from a brass register. Two columns compare Anthropic’s first-half revenue a year apart, from about $1.2 billion in 2025 to $16.3 billion in 2026."
+  },
+  "pandoc": {
+    "at": 8.8,
+    "title": "One coding agent against 1,024",
+    "detail": "Each team had six hours on the same Pandoc task. One GPT-6.1 Sol agent passed 56.2% of the tests, ahead of September’s 1,024 agents at 55.1%. A team of 32 reached 79.6%."
+  },
+  "eth": {
+    "date": "Oct 26 & 29",
+    "source": "Lokshtanov and Lagerkvist in WIRED",
+    "section": "Fifty papers and a poem from orbit",
+    "at": 18.7,
+    "merged": {"id": "bookmarks", "offsetSeconds": 13},
+    "title": "The Exponential Time Hypothesis",
+    "detail": "OpenAI said its AI disproved a 27-year-old conjecture about how fast computers can solve certain logic puzzles. Fifty red ribbons mark the papers Daniel Lokshtanov thought he might need to revisit."
+  },
+  "genie": {
+    "at": 5.6,
+    "title": "The fox answers back",
+    "detail": "Genie 4 characters reacted out loud when players changed the world. In AATF’s illustration, a player asks for snow at January’s windmill and the fox complains about its freezing paws."
+  },
+  "coin": {
+    "at": 9.85,
+    "title": "A coin picks Claude’s advice",
+    "detail": "Fifty analysts each made four choices about how to study farm data. They followed Claude’s advice 86% of the time, unaware that a coin flip had picked which side Claude would argue."
+  },
+  "carbon": {
+    "at": 5.08,
+    "title": "Four weeks between science scores",
+    "detail": "Two dials compare Gemini 4 models on the same science test. Artificial Analysis scored Argon at 52.9% and Carbon at 64.8% four weeks later."
+  },
+  "aurora": {
+    "at": 12.8,
+    "title": "A haiku from orbit",
+    "detail": "Gemma 4 wrote a haiku on the chip Google launched on October 1. Beneath the northern lights in Svalbard, a ground station receives the poem one line at a time."
+  }
+}

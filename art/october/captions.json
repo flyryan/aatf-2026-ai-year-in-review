@@ -3,9 +3,16 @@
     "stamp": "Suncatcher  ·  October 1",
     "lines": [
       "Google and Planet Labs",
-      "launched an AI satellite."
+      "*sent AI chips into orbit."
     ],
-    "action": "A rocket climbs past the hospital window. A satellite unfolds its panels in orbit."
+    "action": "A rocket climbs past the hospital window. The satellite unfolds its solar panels. A cutaway shows one of the AI chips, a Google tensor processing unit.",
+    "detailAt": 5.06,
+    "detail": [
+      "Their satellite would test how",
+      "Google’s data center chips,",
+      "called TPUs, handled radiation",
+      "and extreme temperatures."
+    ]
   },
   "firefly": {
     "stamp": "October 1, 2026",
@@ -18,93 +25,172 @@
     "action": "September’s firefly browses pages inside a sealed bell jar. It can no longer reach live sites."
   },
   "library": {
+    "stamp": "August 1  ·  Two months earlier",
+    "lines": [
+      "OpenAI reported",
+      "*10 advances",
+      "in math and",
+      "computer science",
+      "from one AI model."
+    ],
+    "action": "Ten points of light rise from the August report. Skunky follows them with his eyes as the skylight opens."
+  },
+  "deluge": {
     "stamp": "October 6, 2026",
     "lines": [
-      "In one day, OpenAI",
-      "published",
-      "*722 math papers",
-      "written by one",
-      "AI model."
+      "OpenAI released",
+      "*722",
+      "math papers by one AI model."
     ],
-    "action": "Skunky opens folder 003. Manuscripts from 372 folders spiral up through the library."
+    "action": "A breaking wave of papers pours down into the library. All 722 sheets turn in the air to spell the number."
+  },
+  "hours": {
+    "stamp": "OpenAI  ·  October 6",
+    "lines": [
+      "The average result",
+      "used about as much",
+      "computing power as",
+      "*three hours",
+      "of ChatGPT Pro",
+      "reasoning."
+    ],
+    "action": "The clock turns through three hours to show the average amount of computing power used per result."
+  },
+  "colors": {
+    "stamp": "Result 158  ·  October 6",
+    "lines": [
+      "On an endless",
+      "sheet, can",
+      "*five colors",
+      "prevent a match",
+      "one inch apart?"
+    ],
+    "action": "A compass finds two points of the same color exactly one inch apart.",
+    "detailAt": 59.82,
+    "detail": [
+      "The AI proved there’s always",
+      "a matching pair."
+    ]
+  },
+  "witness": {
+    "stamp": "On the October 6 papers",
+    "lines": [
+      "The AI solved",
+      "*three problems",
+      "mathematician",
+      "Jörg Neunhäuserer",
+      "had worked on",
+      "for years."
+    ],
+    "action": "Among hundreds of papers, manuscripts from groups 146, 148 and 153 come into focus. Neunhäuserer wrote about them on October 8.",
+    "detailAt": 70.68,
+    "detail": [
+      "“I’m rather relieved,”",
+      "he wrote."
+    ]
+  },
+  "moonrise": {
+    "stamp": "On the October 6 papers",
+    "lines": [
+      "Mathematician",
+      "Yiannis Sakellaridis",
+      "called it",
+      "*“some kind of",
+      "*moon-landing",
+      "*moment.”"
+    ],
+    "action": "The pages sweep back up toward the stars. They circle the Moon and converge on a single gold line."
   },
   "strip": {
     "stamp": "Folder 003  ·  October 6",
     "lines": [
-      "OpenAI’s model proved",
-      "the quasi-Riemann",
-      "hypothesis.",
-      "+It limited how far counts of",
-      "prime numbers can stray",
-      "from predictions."
+      "*Four primes",
+      "lie below 10."
     ],
-    "action": "A strip of light narrows around the line from August. The full Riemann hypothesis was still open."
-  },
-  "tao": {
-    "stamp": "The full Riemann hypothesis",
-    "lines": [
-      "“So maybe some",
-      "combination of humans",
-      "and AIs in 2050 or",
-      "something will make",
-      "a further progress.",
-      "Who knows?”"
+    "detailAt": 84.6,
+    "detail": [
+      "How well can we estimate",
+      "larger prime counts?"
     ],
-    "creditLine": "Terence Tao",
-    "sourceLine": "Numberphile  ·  October 15, 2026",
-    "lead": "Something beyond current AI is needed.",
-    "action": "In a Numberphile interview, Terence Tao responds to the quasi-Riemann result."
+    "action": "A light sweeps past 1 through 9. The four primes, 2, 3, 5 and 7, glow gold. Two glass edges close in on a line of stars.",
+    "follow": {
+      "at": 89,
+      "stamp": "Folder 003  ·  October 6",
+      "lines": [
+        "The AI proved the",
+        "*quasi-Riemann",
+        "*hypothesis,",
+        "narrowing the",
+        "margin of error."
+      ],
+      "detailAt": 93.92,
+      "detail": [
+        "The full Riemann hypothesis",
+        "was still open."
+      ],
+      "action": "The two edges stop short of the line. Riemann predicted that all the nontrivial zeros of the zeta function lie on that line."
+    }
   },
   "withdrawal": {
-    "stamp": "Algebraic geometry  ·  October 7",
+    "stamp": "Folder 032  ·  October 7 update",
     "lines": [
-      "OpenAI withdrew",
-      "three papers over",
-      "one wrong sign."
+      "A separate geometry",
+      "proof used +1",
+      "instead of −1."
     ],
-    "action": "OpenAI withdrew three papers in algebraic geometry. Folder 003 stays open.",
-    "quiet": true
+    "action": "A red line crosses out the plus one. Three papers in group 032 get withdrawal stamps. Folder 003 stays open.",
+    "quiet": true,
+    "detailAt": 102.08,
+    "detail": [
+      "OpenAI withdrew it and",
+      "two papers built on it."
+    ]
   },
   "storm": {
     "stamp": "Hurricane Isaias  ·  October 7",
     "lines": [
-      "US forecasters gave",
-      "DeepMind’s forecast",
-      "extra weight as",
-      "Isaias approached",
-      "Florida."
+      "US forecasters leaned",
+      "on DeepMind’s AI.",
+      "+It predicted Isaias’s path",
+      "more accurately than any",
+      "other model they compared."
     ],
-    "action": "The official forecast shifts toward the AI track. The hurricane reached Florida near Destin on October 9.",
+    "action": "Two forecasts diverge. The storm follows the eastern path more closely and makes landfall near Destin, Florida, on October 9.",
     "quiet": true
   },
   "ultraviolet": {
     "stamp": "GALEX  ·  October 8",
     "lines": [
-      "Claude helped an",
-      "astronomer fill gaps",
-      "in an ultraviolet",
-      "sky map."
+      "NASA’s telescope",
+      "skipped bright stars.",
+      "+Claude helped an astronomer",
+      "estimate the missing light",
+      "in this ultraviolet sky map."
     ],
-    "action": "A pattern marks where the team estimated the light the telescope missed."
+    "action": "The map starts with a dark gap across the Milky Way. Fine stripes mark the areas filled with estimates."
   },
   "books": {
-    "stamp": "October 8, 2026",
+    "stamp": "Browser test  ·  October 8",
     "lines": [
-      "Asana cut a 32-book",
-      "AI search from",
-      "*over $36 to 47¢."
+      "GPT‑6 found that",
+      "Asana’s AI kept",
+      "resending web pages.",
+      "+Cataloging 32 books took",
+      "four minutes instead of 22."
     ],
-    "action": "Asana cut the cost to $1.24 by reusing work, then to 47 cents by switching models."
+    "action": "The agent looked up six facts per book. Estimated model costs fell from at least $36.21 per run to $1.24 after it reused browsing history, then to 47 cents on a new model."
   },
   "physics": {
-    "stamp": "TheoPhysEval  ·  October 9",
+    "stamp": "TheoPhysEval test  ·  October 9",
     "lines": [
-      "GPT‑6 Astra solved",
+      "GPT‑6 Astra scored",
       "*49 out of 50",
-      "unpublished physics",
-      "problems."
+      "on unpublished",
+      "physics problems,",
+      "from fluid flow",
+      "to black holes."
     ],
-    "action": "A pencil marks the solutions. Physicists knew the answers in advance."
+    "action": "The notebook shows the one problem it missed. Find an equation that fits a curve. The physicists knew the answers in advance."
   },
   "tip": {
     "stamp": "Anthropic disclosure  ·  October 9",
@@ -158,26 +244,20 @@
     ],
     "action": "Gemini simulated the throw. Apollo lands the seventh bag in an internal test."
   },
-  "scam": {
-    "stamp": "Singapore  ·  October 14",
-    "lines": [
-      "DeepMind and",
-      "GovTech built AI",
-      "that checks for scams",
-      "on your phone."
-    ],
-    "action": "An alert flags a suspicious job offer without sending the conversation to a server."
-  },
   "patient": {
-    "stamp": "Dresden  ·  October 15",
+    "stamp": "Dresden  ·  300 patients  ·  October 15",
     "lines": [
-      "Patients who read",
-      "AI summaries felt",
-      "more involved in",
-      "decisions about",
-      "their care."
+      "AI explained patients’",
+      "medical records in",
+      "plain language before",
+      "their first visit."
     ],
-    "action": "Median visits lasted 25 minutes with doctor-checked summaries and 33 minutes without them."
+    "detail": [
+      "Patients felt more involved",
+      "in decisions about their care."
+    ],
+    "detailAt": 182.22,
+    "action": "A patient reads a summary a doctor checked. The median first visit lasted 33 minutes with usual care and 25 with a summary, a difference of eight minutes."
   },
   "hiring": {
     "stamp": "October 16, 2026",
@@ -193,24 +273,34 @@
   "php": {
     "stamp": "PHP  ·  October 21",
     "lines": [
-      "AI helped find a",
-      "critical PHP flaw.",
-      "+Amazon traced an attack",
-      "attempt to four days before",
+      "AI helped researchers",
+      "find a flaw in PHP,",
+      "which powers websites."
+    ],
+    "detail": [
+      "Amazon saw an attack",
+      "attempt four days before",
       "public disclosure."
     ],
-    "action": "The calendar marks the October 21 disclosure and the October 17 attempt.",
+    "detailAt": 198.82,
+    "action": "The calendar turns back four days from the public fix on October 21. Someone tried to exploit the flaw on an Amazon decoy on October 17. Amazon could not establish how the attacker knew.",
     "quiet": true
   },
   "diagnosis": {
-    "stamp": "304 simulated cases  ·  October 22",
+    "stamp": "56 simulated cases  ·  October 22",
     "lines": [
-      "Microsoft’s AI got",
-      "*83% of diagnoses",
-      "right. Doctors with",
-      "references got 36%."
+      "Microsoft’s AI panel",
+      "asked more questions",
+      "and ordered fewer",
+      "tests than doctors."
     ],
-    "action": "A simulated patient chart separates these results from the earlier clinical study in Dresden."
+    "detail": [
+      "Doctors got 36% of",
+      "diagnoses right.",
+      "The AI got 82%."
+    ],
+    "detailAt": 210.6,
+    "action": "The case file shows averages per simulation. Generalist doctors asked 8.4 questions and ordered 12.1 tests. The AI simulated a panel of doctors, asked 29.1 questions and ordered 7.7 tests."
   },
   "filing": {
     "stamp": "Anthropic IPO filing  ·  October 26",
@@ -236,14 +326,35 @@
   "eth": {
     "stamp": "October 26, 2026",
     "lines": [
-      "OpenAI said its model",
+      "OpenAI said its AI",
       "disproved the",
-      "Exponential Time",
-      "Hypothesis.",
-      "+Hundreds of papers relied",
-      "on that 27-year-old idea."
+      "*Exponential Time",
+      "*Hypothesis."
     ],
-    "action": "A line runs from the hypothesis about how quickly computers can solve certain problems to shelves of papers that relied on it."
+    "detailAt": 239.22,
+    "detail": [
+      "Hundreds of papers relied on",
+      "that 27-year-old speed limit",
+      "for solving logic puzzles."
+    ],
+    "action": "The hypothesis proposed a limit on how fast computers could solve certain logic problems. A book marked ETH and 1999 opens. A wave of light spreads to shelf after shelf.",
+    "follow": {
+      "at": 246,
+      "stamp": "In WIRED  ·  October 29",
+      "lines": [
+        "“It’s just a giant",
+        "bomb dropped into",
+        "the middle of",
+        "the field.”"
+      ],
+      "creditLine": "Computer scientist Daniel Lokshtanov",
+      "detailAt": 251.27,
+      "detail": [
+        "He might have to revisit",
+        "about 50 of his own papers."
+      ],
+      "action": "Fifty red ribbons mark books on the very same shelves. One opens on Skunky’s desk."
+    }
   },
   "genie": {
     "stamp": "Google  ·  October 27",
@@ -258,12 +369,17 @@
   "coin": {
     "stamp": "Anthropic study  ·  October 27",
     "lines": [
-      "A coin flip picked",
-      "Claude’s preference.",
-      "Analysts followed it",
+      "50 analysts followed",
+      "Claude’s advice",
       "*86% of the time."
     ],
-    "action": "Researchers gave 50 analysts a fictional farm. One question was whether to measure crop yield per dollar or per hectare."
+    "detailAt": 268.42,
+    "detail": [
+      "They didn’t know a coin flip",
+      "had picked which side",
+      "Claude would argue."
+    ],
+    "action": "Each analyst made four choices about how to study farm data. One was whether to compare crop yield per dollar or per hectare. Researchers secretly assigned Claude a random preference for each choice. With no influence, they expected about 50% agreement."
   },
   "carbon": {
     "stamp": "Gemini 4  ·  October 28",
@@ -275,29 +391,19 @@
     ],
     "action": "Artificial Analysis tested Argon and Carbon on Terminal-Bench Science 0.1."
   },
-  "bookmarks": {
-    "stamp": "WIRED  ·  October 29",
-    "lines": [
-      "“It’s just a giant",
-      "bomb dropped into",
-      "the middle of",
-      "the field.”"
-    ],
-    "action": "Computer scientist Daniel Lokshtanov on the ETH disproof. He estimated it could affect about 50 of his papers. Fifty ribbons rise from the shelves.",
-    "creditLine": "Daniel Lokshtanov on the ETH result",
-    "detail": [
-      "He may have to revisit",
-      "about 50 papers."
-    ]
-  },
   "aurora": {
     "stamp": "Svalbard, Norway  ·  October 30",
     "lines": [
-      "Google’s satellite",
-      "sent home a haiku",
-      "that Gemma 4 wrote",
-      "*in orbit."
+      "Google’s first AI reply",
+      "from orbit was a haiku.",
+      "+Gemma 4 wrote it on the chip",
+      "Google launched on October 1."
     ],
-    "action": "A ribbon turns into the northern lights. A receiver in Svalbard picks up the opening words, “Blue marble below.”"
+    "action": "A streak of light becomes the northern lights over Svalbard. A ground station receives the poem one line at a time.",
+    "poem": [
+      "Blue marble below",
+      "Data streams in silent grace",
+      "Starlight feeds my core. ✨"
+    ]
   }
 }

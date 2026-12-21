@@ -1,0 +1,11 @@
+{
+  "prompt": "PRODUCTION OVERLAY for the TOP LEFT frame of the first reference, on a transparent background. Exactly THREE separate individual cutouts aligned in a horizontal row. Each cutout is ONE magnificent tall tower housing an Edwardian ASTRONOMICAL OBSERVATORY, in the stunning detail of a large scale architectural painting. Dark TEAL ribbed copper domed roofs, bronze spires, sandstone pillars, delicate ornamental tracery, glowing amber slit windows, strong warm rim light from the left. Viewed slightly from above with a long lens. Each of the three has a different exterior and a unique enormous brass telescope pointed up into the sky coming out of the open dome or mounted on tall metal frame. Slightly different angles. These are landmark miniatures for the observatory forest. EACH TOWER is isolated with wide transparent blank padding left, right and above. No cropping tops. Do let the tubular base of each tall narrow tower run down to the lower edge of the canvas, blank padding between the towers goes all the way to the bottom. No clouds, no sky, no characters, no ground, no birds, no landscapes. Match the cinematic lighting of the top left frame. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/riemann-pasdedeux.png",
+    "masters/riemann-gallery.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2220
+}

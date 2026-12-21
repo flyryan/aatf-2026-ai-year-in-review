@@ -1,165 +1,118 @@
 import type {Art,Shot} from './art.ts'
-import {type C,ease,spot,tint,mix,pulse,oval,paint,windowed,type Point} from '../overture/paint.ts'
-import {star,alpha,at,flecks,portrait,rand,rem} from '../september/stage.ts'
-import {travel} from '../september/camera.ts'
-import {room,enter} from './studio.ts'
-import {atDesk,reader} from './reader.ts'
-import {folders,lift,leaf} from './folders.ts'
-import {current,manuscript,papers} from './catalogue.ts'
+import {type C,paint,spot,pulse,tint,oval,ease,type as label} from '../overture/paint.ts'
+import {alpha,edge,flecks,lens,source,star} from '../september/stage.ts'
+import {atDesk} from './reader.ts'
+import {crane,deskCamera} from './cupola.ts'
+import {stacks} from './stacks.ts'
+import {chronometer} from './chronometer.ts'
+import {dawn} from './light.ts'
+import {seals,lookUp} from './august.ts'
+import {manuscripts} from './manuscripts.ts'
 
-export function deskCamera(w:number,h:number,t:number){
-  const k=travel(t,[[11,.96],[12.4,1],[14.07,1.078],[15.37,1],[16.84,.849]])
-  const dx=ease(14.59,16.45,t)
-  return room(w,h,596-65*dx,434-120*dx,667,539,k,.69,.51,.633)
-}
-function stacksCamera(w:number,h:number,t:number){
-  const p=ease(15.46,18.71,t)
-  const flight=ease(19.12,21.97,t)
-  const zoom=travel(t,[[15.33,4.6],[15.84,3.91],[16.52,2.24],[17.53,1.25],[18.62,1],[19.3,1.003],[20.31,1.14],[21.26,1.82],[22.09,3.37]])
-  return room(w,h,540+188*(1-p),mix(616,382,p)-286*flight,670,657,zoom,.692,.514,.633)
-}
-export const roof=(w:number,h:number,t:number)=>at(stacksCamera(w,h,t),548,81)
-
-function stackLight(c:C,t:number){
-  const power=ease(15.77,18.54,t)
+// The August stack stays on the table. Only the loose corners lift
+// in the draught. Ten inked leaves, ten pinpricks of gold on the cover.
+function august(c:C,t:number){
+  const wind=ease(22.6,24.54,t)
+  spot(c,604,637,169,38,'#20120cd8','#28120a66','#210e0200')
   c.save()
-  c.globalCompositeOperation='screen'
-  for(let i=0;i<3;i++){
-    const y=474-i*115
-    for(let j=-4;j<=4;j++){
-      const lit=ease(16.09+.41*i+.073*Math.abs(j),17.04+.44*i+.079*Math.abs(j),t)
-      const x=549+104*j
-      const v=y+(.81-i)*j*j*1.84
-      alpha(c,lit*.38,()=>spot(c,x,v,103,92,'#fcbc4bac','#fa9b3900'))
-    }
+  c.transform(1,.121,-.493,.376,555,568)
+  for(let i=0;i<10;i++){
+    c.save()
+    c.translate((i%3)*2.6,-3.8*i);c.rotate((i%3-1)*.044)
+    const a=i>=5?wind*(i-4)*(.43+.57*Math.sin(t*11-i*.66)):0
+    const p=new Path2D()
+    p.moveTo(0,0);p.lineTo(160,0);p.lineTo(160,212);p.lineTo(27,212)
+    p.quadraticCurveTo(2,212-2*a,0,212-9*a);p.closePath()
+    paint(c,p,tint(c,11,218,133,29,'#dda958','#fff7cf','#f6da9c'),1.5,'#875025')
+    c.restore()
   }
-  alpha(c,.62*power,()=>{
-    spot(c,547,344,311,462,'#ffc965a2','#fca22b34','#ffc34500')
-    spot(c,524,642,191,53,'#f1d486','#f5860c15','#f3830800')
+  c.translate(0,-34);c.rotate(-.044)
+  label(c,'AUGUST',80,46,22,'#8a3920','700 Jet','center')
+  edge(c,[16,61],[144,61],2,'#ba8d51')
+  for(const {x,y,inked,rise} of seals){
+    const glow=ease(inked-.08,inked+.108,t)*(1-ease(rise,rise+.32,t))
+    oval(c,x,y,10,16,'#12405a',0,2,'#905335')
+    alpha(c,glow,()=>{
+      oval(c,x,y,8,12,'#b4510a')
+      spot(c,x,y,16,32,'#fff1a4','#feb531b6','#ffbd2e00')
+      star(c,x,y,8+11*pulse(t,inked+.03,.15))
+    })
+  }
+  for(let i=0;i<3;i++)edge(c,[27,158+12*i],[130-i*9,158+12*i],3.33,'#ba8d51')
+  c.restore()
+}
+
+function cutout(){
+  const shape=new Path2D('M0 0H476V326Q491 333 476 366V405L485 413 477 438V446L1000 489V523L477 467V538L1000 602V750H0Z')
+  for(const x of [495.5,528,562,598,637,681,729,779,835,891,950]){
+    const y=462.1+.106*(x-442),base=535+.126*(x-440)
+    const w=11+.012*(x-495)
+    shape.moveTo(x-w,y-1);shape.lineTo(x+w,y-1)
+    shape.lineTo(x+w,y+11);shape.lineTo(x+.51*w,y+21)
+    shape.quadraticCurveTo(x+.36*w,y+29,x+.809*w,base)
+    shape.lineTo(x-.809*w,base)
+    shape.quadraticCurveTo(x-.36*w,y+29,x-.51*w,y+21)
+    shape.lineTo(x-w,y+11);shape.closePath()
+  }
+  return shape
+}
+
+function cornice(c:C,t:number){
+  const wood=tint(c,0,-36,0,17,'#2e171c','#a8844c','#62452b','#392423','#1f1920')
+  const gold=tint(c,404,-3,474,-19,'#35221b','#704225','#ebb970','#8b5435','#35221b')
+  paint(c,'M0 -34H484V-7L476 1V14L411 7 0 20Z',wood,2,'#1e1418')
+  edge(c,[0,-24],[481,-24],2,'#b08a55')
+  edge(c,[0,-19],[467,-19],3.5,'#362121')
+  paint(c,'M394 -39H486V-26H481L468 -15V-1H407V-15L394 -29Z',wood,2,'#25171b')
+  paint(c,'M403 -26H479L468 -12H411Z',gold,2,'#2b171d')
+  paint(c,'M417 -6H457L463 4H410Z',gold,1.7,'#28161c')
+  oval(c,438,-34,28,5,'#26121988')
+  oval(c,438,-48,15,15,tint(c,420,-56,452,-43,'#1f1514','#926034','#eeb268','#45241c'),0,2.1,'#201518')
+  oval(c,441,-54,4,2,'#fad696',-.54)
+  alpha(c,pulse(t,26.331,.143),()=>{
+    c.globalCompositeOperation='screen'
+    spot(c,441,-54,53,53,'#fdb647b4','#f89c1500')
   })
-  alpha(c,ease(18.19,20.98,t),()=>{
-    spot(c,544,78,249,224,'#83f3ffad','#39dddc49','#44fafa00')
-    star(c,546,63,12+33*pulse(t,21,.351))
+}
+
+// The worktable, lamp, reader and rail occupy the same balcony. Leave the
+// arch open to the moving bookcases beyond, including between the balusters.
+function balcony(c:C,w:number,h:number,t:number,a:Art){
+  const f=deskCamera(w,h,t)
+  if(f.top+f.width*h/w< -68)return
+  c.save()
+  lens(c,f)
+  c.save()
+  c.clip(cutout())
+  c.drawImage(source(a.desk),0,0,1000,750)
+  c.restore()
+  if(f.top<21)cornice(c,t)
+  atDesk(c,a,12+(t-20)*.674,true)
+  august(c,t)
+  if(f.left<0){
+    c.fillStyle='#071625'
+    c.fillRect(f.left-2,-34,3-f.left,785)
+  }
+  if(f.left<125){
+    c.fillStyle=tint(c,0,0,125,0,'#071625','#07162500')
+    c.fillRect(-1,-34,126,797)
+  }
+  c.fillStyle=tint(c,0,678,0,750,'#07162500','#071625')
+  c.fillRect(f.left-2,678,f.width+4,73)
+  c.fillStyle='#071625';c.fillRect(f.left-2,750,f.width+4,f.width*h/w)
+  flecks(c,t,510,375,613,414,67)
+  alpha(c,pulse(t,24.24,.46)*.27,()=>{
+    c.globalCompositeOperation='screen'
+    spot(c,583,596,216,142,'#ffeb94','#ffae5500')
   })
-  c.restore()
-}
-
-// Small distant leaves use the same four corners as the larger curled
-// manuscripts. Batch their highlights into a few paths on a phone.
-function streamers(c:C,t:number){
-  const v=Math.max(0,(t-19.04)/2.35)
-  const u=Math.min(1.04,(t-14.91)/3.64)
-  if(u<=v)return
-  c.save()
-  c.globalCompositeOperation='screen'
-  for(let i=-6;i<=6;i++){
-    const thread=new Path2D()
-    const start=v+(u-v)*rand(i+6)*.16
-    const stop=u-(u-v)*rand(i+9)*.09
-    for(let j=0;j<=88;j++){
-      const p=mix(start,stop,j/88)
-      const {x,y}=current(p,t,1+.05*i+.044*Math.sin(p*14-t*5+i),.051*i)
-      thread.lineTo(x,y+i*3.31)
-    }
-    const wide=Math.abs(i)<2
-    if(wide)paint(c,thread,null,32,'#ff990e28')
-    paint(c,thread,null,wide?2.26:.87,wide?'#ffda8c94':'#ffc4607d')
-    for(let j=0;j<17;j++){
-      const k=rem(j/17+t*.29+rand(i*17))
-      const p=mix(start,stop,k)
-      const {x,y}=current(p,t,1+.051*i,.037*i)
-      const r=rand(i*107+j)**4
-      oval(c,x+Math.sin(j*2+t*3)*i,y+4.4*i+7*rand(j*6),.42+1.34*r,.51+1.81*r,'#fff19d')
-    }
-  }
-  c.restore()
-}
-function torrent(c:C,t:number){
-  streamers(c,t)
-  const leaves=papers.map(p=>manuscript(p,t)).filter(p=>p.alpha>0).sort((a,b)=>a.z-b.z)
-  const sparkles=new Path2D()
-  for(const p of leaves){
-    const {x,y,z,w,width,height,light,yaw,bend,alpha:k}=p
-    if(p.intensity>.85&&z>0&&w>13){
-      alpha(c,k,()=>leaf(c,x,y,width,height,yaw,bend*.54,light,z>59))
-    }else{
-      const a=Math.cos(yaw),b=Math.sin(yaw)
-      const ux=width*a*.5,uy=width*b*.5,vx=height*b*.5,vy=height*a*.5
-      c.globalAlpha=k*(z<0?.82:1)
-      c.fillStyle=light>.73?'#fffdeb':light>.48?'#ffdd92':light>.18?'#eab665':'#a36639'
-      c.beginPath()
-      c.moveTo(x-ux+vx,y-uy-vy);c.lineTo(x+ux+vx,y+uy-vy)
-      c.quadraticCurveTo(x+ux+bend,y+uy,x+ux-vx,y+uy+vy)
-      c.lineTo(x-ux-vx,y-uy+vy)
-      c.quadraticCurveTo(x-ux+bend,y-uy,x-ux+vx,y-uy-vy)
-      c.fill()
-      c.lineWidth=.74;c.strokeStyle='#7c4529ab';c.stroke()
-      c.beginPath()
-      c.moveTo(x-ux+vx,y-uy-vy);c.lineTo(x+ux+vx,y+uy-vy)
-      c.strokeStyle=light>.35?'#fff8cf':'#ffdc87';c.stroke()
-      if(w>12&&light>.16){
-        c.beginPath()
-        for(const step of [.29,.01,-.34]){
-          c.moveTo(x-ux*.71+vx*step+bend*.36,y-uy*.71-vy*step)
-          c.lineTo(x+ux*.71+vx*step+bend*.36,y+uy*.71-vy*step)
-        }
-        c.strokeStyle='#85523470';c.stroke()
-      }
-      if(light>.71&&k>.5){
-        sparkles.moveTo(x+ux-vx,y+uy+vy)
-        sparkles.arc(x+ux-vx,y+uy+vy,1.27,0,Math.PI*2)
-      }
-    }
-  }
-  c.globalAlpha=1
-  c.save()
-  c.globalCompositeOperation='screen'
-  c.fillStyle='#fffcd5';c.fill(sparkles)
-  for(let i=0;i<leaves.length;i+=9){
-    const {x,y,alpha:k,intensity,light}=leaves[i]
-    const r=25+44*intensity
-    c.globalAlpha=.19*k*light
-    spot(c,x,y,r,r,'#ffdfa9','#ffb82600')
-  }
-  c.restore()
-  for(let i=0;i<20;i++){
-    const index=Math.floor(rand(i*97)*papers.length),p=manuscript(papers[index],t)
-    if(p.alpha>0)star(c,p.x,p.y,7*p.alpha*pulse(rem(t*.654+i/15),.5,.14))
-  }
-}
-
-function gallery(c:C,w:number,h:number,t:number,a:Art){
-  const f=stacksCamera(w,h,t)
-  enter(c,f,a.stacks)
-  c.save()
-  c.clip(new Path2D('M717 570H852V689L758 650 717 661Z'))
-  reader(c,a,801,671,.083,t,true,.69)
-  c.restore()
-  stackLight(c,t)
-  flecks(c,t,531,342,832,637,132)
-  torrent(c,t)
   c.restore()
 }
 
 export const library:Shot=(c,w,h,t,a)=>{
-  const change=15.744
-  if(t<change){
-    const f=deskCamera(w,h,t)
-    enter(c,f,a.desk)
-    atDesk(c,a,t,true)
-    folders(c,t)
-    lift(c,t)
-    flecks(c,t,510,375,613,414,67)
-    c.restore()
-  }else gallery(c,w,h,t,a)
-
-  // A curved leaf flies past the lens as we clear the balcony. It must
-  // cover every corner on the joining frame, at any aspect ratio.
-  const phase=(t-change)/.472
-  if(Math.abs(phase)<1){
-    const near=1-phase*phase,r=Math.hypot(w,h)
-    const x=w*(portrait(w,h)?.5:.55)-r*1.74*phase
-    const y=h*.5-r*.75*phase
-    leaf(c,x,y,1.237*r*near,1.52*r*near,.34+.31*phase,r*.42*phase,-1)
-  }
+  const cam=crane(w,h,t)
+  stacks(c,cam,t,a)
+  dawn(c,cam,t)
+  if(t<28.45)balcony(c,w,h,t,a)
+  lookUp(c,cam,t)
+  manuscripts(c,cam,t,()=>chronometer(c,cam,t,a))
 }

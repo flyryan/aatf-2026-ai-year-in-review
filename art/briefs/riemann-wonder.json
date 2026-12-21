@@ -1,0 +1,13 @@
+{
+  "prompt": "Single animation cel of SKUNKY as seen in the TOP RIGHT of the third storyboard reference, isolated on a transparent background. From his CHEST UP with a three-quarter near profile view of his face and shoulders, looking LEFT and UP in open-mouthed, joyous awe and disbelief, as if a brilliant light has appeared in the sky to the left and all his dreams have come true. No objects around him and no light effect itself. Luminous amber light coming from above LEFT, icy blue rim light from right. It is a VERY important close-up, as in the other two references, exquisite subtle fur and eye details, beautiful silhouette. Stay EXACTLY on model to first two images and SAME face proportions, eyes large blissful glossy dark brown marbles and wet dark nose, WHITE SCALP stripe and hair tuft, warm red bandanna around his neck fluttering toward camera right, black fur with subtle silver circuit traces on the visible shoulder. FACE, CHEST UP only, no hands, no arms or tail in view. His face and wide-open discerning eyes are the focus. Make sure both eyes are clearly visible. Neither paws nor additional characters. Only one view. His entire hair tuft and both ears and full head must be visible inside frame. Feature animation designed for a discerning adult audience. Hand-drawn in precisely the painterly storybook style of these reference frames: clean expressive ink edges, exquisitely detailed and deep painted backgrounds, material-specific brushed gouache strokes, beautiful directional lighting. Cinematic depth, convincing scale and perspective, selective atmospheric haze. Extraordinary craft, inviting, hopeful, never childish. No words, labels, logos, lettering, UI, artificial frames or borders anywhere, even if present in the references. No clunky digital 3D render.",
+  "refs": [
+    "masters/october-reader.png",
+    "masters/overture-wide.png",
+    "masters/riemann-nova.png",
+    "reference/mascot.jpg"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1700
+}

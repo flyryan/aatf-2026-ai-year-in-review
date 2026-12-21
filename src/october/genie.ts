@@ -1,4 +1,6 @@
-import type {Art,Shot} from './art.ts'
+import {postcardFrame as lens} from './leaf.ts'
+import {postcard} from './windmill-cache.ts'
+import type {Shot} from './art.ts'
 import {type C,paint,spot,oval,tint,ease,pulse,windowed,type as label} from '../overture/paint.ts'
 import {at,alpha,portrait,rand,rem,source} from '../september/stage.ts'
 import {travel} from '../september/camera.ts'
@@ -7,19 +9,9 @@ import {sky} from '../august/stage.ts'
 
 // One time base for May's camera, the sail, and the snow. The fox sits on
 // the path in front of the mill. Keep its planted paw tied to that spot.
-let scene:Postcard|undefined,meadow:HTMLImageElement|undefined
+const village=postcard(({coast,plaster,meadow})=>new Postcard({coast,plaster,meadow}))
+export const prepareWeather=village.prepare
 const weather=(t:number)=>4.5+(t-175.17)*1.86
-function lens(w:number,h:number,t:number){
-  const narrow=portrait(w,h)
-  const k=travel(t,[[172.08,1.17],[174.4,1],[175.54,1.02],[177.12,1.14],[178.65,1.179],[181,1.04]])
-  const speak=ease(175.31,177.49,t)
-  const s=Math.min(w*(narrow?.96:.61)/704,h*(narrow?.51:.979)/688)*k
-  const x=539-51*speak,y=365+49*speak
-  const width=w/s
-  const left=narrow?x-width*.5:x-width*.706
-  const top=y-(narrow?.628:.49)*h/s
-  return {w,h,left,top,width}
-}
 export const snow=(w:number,h:number,t:number)=>at(lens(w,h,t),508,417)
 const tail='M487 469L517 591Q561 599 601 528L727 401 817 479V718H539L509 667 495 602Z'
 const head='M58 34H470L428 306 402 344 361 341Q288 376 226 391Q166 389 165 361L59 339Z'
@@ -120,19 +112,12 @@ function dialog(c:C,w:number,h:number,t:number){
   })
 }
 
-export function prepareWeather(a:Art){
-  if(!scene||meadow!==a.meadow){
-    meadow=a.meadow
-    scene=new Postcard({coast:a.coast,plaster:a.plaster,meadow})
-  }
-  return scene
-}
 export const genie:Shot=(c,w,h,t,a)=>{
   const f=lens(w,h,t)
   const s=w/f.width
   c.fillStyle=sky;c.fillRect(0,0,w,h)
   c.save();c.scale(s,s);c.translate(-f.left,-f.top)
-  const frame=prepareWeather(a).frame(weather(t))
+  const frame=village.read(a).frame(weather(t))
   c.drawImage(frame,0,0,1000,700)
   fox(c,a.fox,t)
   const frost=ease(175.51,176.7,t)
