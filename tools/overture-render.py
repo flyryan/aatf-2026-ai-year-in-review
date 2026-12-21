@@ -4,7 +4,7 @@ For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
 Use --riemann for the standalone November feature, with --portrait for phones.
-Use --october for 1076 seconds or --october --chapter for the last 203.
+Use --october for the authoring cut or --october --chapter for October alone.
 Use --september for 873 seconds, --chapter for the last 200, or --handoff for the London flight.
 Use --august for the first 673 seconds or --august --chapter for the last 93.
 Use --july for 580 seconds or --july --chapter for the new 82 seconds.

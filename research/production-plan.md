@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **20:11**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **20:27**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -171,7 +171,7 @@ Keep the new set of ARC-AGI-3 games distinct from August’s public levels. Give
 
 [Read the September outline](2026-outline.md#september)
 
-### 14:33–17:56 · October · OpenAI released 722 math papers written by one AI model
+### 14:33–18:12 · October · OpenAI released 722 math papers written by one AI model
 
 > OpenAI grouped 722 manuscripts into 372 families. Three papers in folder 003 dealt with the quasi-Riemann hypothesis.
 
@@ -181,7 +181,7 @@ Give each return to the library a different scale. The first release fills the r
 
 [Read the October outline](2026-outline.md#october)
 
-### 17:56–18:56 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 18:12–19:12 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
 
 > Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
 
@@ -191,7 +191,7 @@ One hand on one clock. Keep the September mark after the rewind. The hand stops 
 
 [Read the November outline](2026-outline.md#november)
 
-### 18:56–19:43 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 19:12–19:59 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 

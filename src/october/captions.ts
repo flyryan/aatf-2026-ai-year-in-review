@@ -3,7 +3,8 @@ import {amber,cream,portrait,sky,alpha} from '../august/stage.ts'
 import {titles as september} from '../september/copy.ts'
 import {beat,headlines,shadeDepth} from '../september/headline.ts'
 import {titles,type Card} from './copy.ts'
-import {cuts,current,end} from './timing.ts'
+import {cuts,current,end,stageTime} from './timing.ts'
+import {replies,verse} from './sky/aurora.ts'
 
 const widths=new Map<string,number>()
 function measure(c:C,s:string,font:string){
@@ -49,6 +50,7 @@ export function headline(c:C,w:number,h:number,t:number,low=false,joining=false)
   const i=current(t),from=cuts[i],next=cuts[i+1]??end
   c.save()
   const card=layout(c,w,h,titles[i])
+  const poem=titles[i].poem,stage=stageTime(i,t)
   // The first three bars of October keep September's tempo.
   const previous=joining&&i===0?layout(c,w,h,september.at(-1)!):null
   const {incoming,outgoing}=headlines(t,from,cuts[i+1],i===0?beat:60/150,previous?.34:0)
@@ -77,5 +79,6 @@ export function headline(c:C,w:number,h:number,t:number,low=false,joining=false)
   }
   if(previous)text(previous,outgoing)
   text(card,low?1:incoming)
+  if(poem)verse(c,w,h,low?replies[2]+3:stage,poem,card.bottom)
   c.restore()
 }

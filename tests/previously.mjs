@@ -18,7 +18,7 @@ test('The rewind includes only selected article text and individual illustration
 
 test('All public playback controls and accessible cues use the joined score clock',()=>{
   const months=['january','february','march','april','may','june','july','august','september','october']
-  for(const [cut,n] of [['august',673],['september',873],['october',1076]]){
+  for(const [cut,n] of [['august',673],['september',873],['october',1092]]){
     const draft=readFileSync(cut+'.html','utf8')
     const list=months.slice(0,months.indexOf(cut)+1)
     const full=filmCover(releasePage(draft),list)

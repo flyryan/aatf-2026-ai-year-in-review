@@ -5,7 +5,8 @@ import {travel} from '../../september/camera.ts'
 import {city} from '../../september/city.ts'
 import {onWatch} from '../../september/deck.ts'
 import type {Art as September} from '../../september/art.ts'
-import {antenna,craft} from './craft.ts'
+import {antenna,craft,flyby} from './craft.ts'
+import {payload} from './payload.ts'
 import {blendSky} from './voyage.ts'
 
 function flareStack(c:C,t:number){
@@ -33,9 +34,9 @@ function flareStack(c:C,t:number){
 }
 
 function orbit(c:C,w:number,h:number,t:number,a:Art){
-  const phone=portrait(w,h)
+  const drift=ease(3.1,15.5,t)
   const rise=travel(t,[[.55,0],[2.1,.68],[3.24,.92],[6,1]])
-  const f=scope(w,h,425+52*rise,198-42*rise,592+338*rise,274+154*rise,.688,.458, .598)
+  const f=scope(w,h,425+52*rise+81*drift,198-42*rise+19*drift,592+338*rise-93*drift,274+154*rise-43*drift,.688,.458, .598)
   // The camera overtakes the booster. Earth drops clear of the payload.
   f.top-=178*(1-rise)
   set(c,f,a.earth,'#081125')
@@ -47,16 +48,11 @@ function orbit(c:C,w:number,h:number,t:number,a:Art){
   }
   flare(c,428,181,64+24*Math.sin(t*1.9),'#ffe0a1',.84)
   c.restore()
-  const u=ease(2.37,4.32,t)
   if(t<=2.37)return
-  const size=Math.min(w*(phone?1.083:.656),h*(phone?.745:1.09))
-  const scale=size*travel(t,[[2.37,.013],[2.79,.30],[3.42,.82],[4.18,.945],[6,1.19]])/1000
-  const x=w*((phone?.5:.679)+.06*(1-u)+.021*(t-4))
-  const y=h*((phone?.624:.492)+.161*(1-u)-.036*(t-4))
-  const angle=travel(t,[[2.37,-1.41],[3.18,-.66],[4.12,-.079],[5.85,.176]])
-  const pose={x,y,scale,angle}
+  const pose=flyby(w,h,t)
   alpha(c,ease(2.37,2.77,t),()=>craft(c,pose,t,a['sky-catcher']))
-  flare(c,...antenna(pose),58*scale,'#ffe285',pulse(t,4.77,.19))
+  payload(c,pose,t)
+  flare(c,...antenna(pose),58*pose.scale,'#ffe285',pulse(t,4.77,.19)+pulse(t,12.49,.255))
 }
 
 // Start on the same curved facade as September's last drawing. The moving

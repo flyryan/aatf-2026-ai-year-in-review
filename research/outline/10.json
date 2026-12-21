@@ -1,17 +1,17 @@
 {
   "month": 10,
-  "title": "Google and Planet Labs launched a satellite to run AI in orbit",
-  "copy": "The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth.",
+  "title": "Google and Planet Labs sent data center AI chips into orbit",
+  "copy": "The Project Suncatcher satellite carried Google’s tensor processing units, or TPUs. Google wanted to test how the AI chips it uses in data centers would handle radiation and extreme temperatures in orbit.",
   "refs": [
     "suncatcher"
   ],
   "film": {
     "order": 1,
     "option": 6,
-    "seconds": 5,
-    "line": "Google and Planet Labs launched an AI satellite.",
-    "move": "The hospital windows reflect a launch. Follow Google’s satellite into orbit.",
-    "sound": "Carry September’s last notes into the launch."
+    "seconds": 13,
+    "line": "Google and Planet Labs sent AI chips into orbit. Their satellite would test how Google’s data center chips, called TPUs, handled radiation and extreme temperatures.",
+    "move": "Follow the launch reflected in the hospital windows. Track the satellite as the solar panels open, then look inside at one of its AI chips.",
+    "sound": "Carry September’s last notes into liftoff. Follow the opening panels and the pulse of light across the chip."
   },
   "beats": [
     {
@@ -400,17 +400,17 @@
     },
     {
       "title": "Google’s satellite sent a haiku written in orbit back to Earth",
-      "copy": "Google reported that Gemma 4 wrote the poem aboard the Suncatcher prototype. Its reply reached a ground station as the satellite passed over Svalbard, Norway. The film shows the opening words of the poem.",
+      "copy": "Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU aboard the satellite Google and Planet Labs launched on October 1. The reply came down over Svalbard, Norway. “Blue marble below / Data streams in silent grace / Starlight feeds my core. ✨”",
       "refs": [
         "suncatcher-reply"
       ],
       "film": {
         "order": 27,
         "option": 6,
-        "seconds": 8,
-        "line": "Google’s satellite sent home a haiku that Gemma 4 wrote in orbit.",
-        "move": "Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November.",
-        "sound": "Return to the launch music under the signal from the satellite."
+        "seconds": 16,
+        "line": "Google’s first AI reply from orbit was a haiku. Gemma 4 wrote it on the chip Google launched on October 1.",
+        "move": "A bookmark becomes the northern lights over Svalbard. Each pulse at the dish reveals one line. Hold the full haiku for five seconds. “Blue marble below / Data streams in silent grace / Starlight feeds my core. ✨”",
+        "sound": "Bring back the launch melody. A rising signal carries the prompt, then three answering notes land with the poem."
       }
     }
   ],
@@ -446,7 +446,7 @@
   "summary": "One OpenAI model wrote 722 math papers. In another release, OpenAI reported a result that called 27 years of work into question. In orbit, Google’s satellite used Gemma 4 to send a poem home.",
   "caption": "OpenAI grouped 722 manuscripts into 372 families. Three papers in folder 003 dealt with the quasi-Riemann hypothesis.",
   "spot": "s50",
-  "seconds": 203,
+  "seconds": 219,
   "direction": "Give each return to the library a different scale. The first release fills the room. The second sends one researcher back to his own shelf. Follow the October 6 result directly with the October 7 corrections. Save the interview for November. Let the satellite carry the melody through to November.",
   "feature": "s50"
 }

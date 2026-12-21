@@ -1,5 +1,6 @@
-import {type C,type Point,ease,mix,pulse,tint} from '../../overture/paint.ts'
-import {alpha,source,star} from '../../september/stage.ts'
+import {type C,type Point,ease,mix,pulse,tint,windowed} from '../../overture/paint.ts'
+import {travel} from '../../september/camera.ts'
+import {alpha,source,star,portrait} from '../../september/stage.ts'
 
 // Coordinates on the 1,000-unit painted cel. Start at the hinge attached
 // to the bus and walk toward the tip. Each cell bank opens independently.
@@ -33,10 +34,27 @@ export function panels(t:number,side:number){
   })
 }
 export type Pose={x:number,y:number,scale:number,angle:number}
-export function antenna({x,y,scale,angle}:Pose):Point{
-  const dx=-106*scale,dy=69*scale
+// Follow the bus as the panels open. For the cutaway, move the lens
+// toward its upper deck, then fall back to the dish for the glass match.
+export function flyby(w:number,h:number,t:number){
+  const phone=portrait(w,h)
+  const size=Math.min(w*(phone?1.083:.656),h*(phone?.745:1.09))
+  const u=1-ease(2.37,4.32,t),close=windowed(t,4.67,8.39,9.63,13.34)
+  const scale=size*travel(t,[[2.37,.013],[2.79,.30],[3.42,.82],[4.18,.945],
+    [4.92,1.057],[7.95,3.44],[9.48,3.67],[10.24,3.57],[12.84,1.16],[14.65,.91]])/1000
+  const angle=travel(t,[[2.37,-1.41],[3.18,-.66],[4.12,-.079],[5.11,.026],
+    [7.84,-.36],[9.75,-.444],[11.13,-.34],[14.73,.146]])
+  const drift=travel(t,[[2.37,-.034],[4.13,.002],[5.6,.023],[9.33,-.011],[14.11,.029]])
+  const x=w*((phone?.5:.679)+.06*u+drift)-close*scale*(6*Math.cos(angle)+57*Math.sin(angle))
+  const y=h*((phone?.624:.492)+.161*u-1.5*drift)+close*scale*(57*Math.cos(angle)-6*Math.sin(angle))
+  return {x,y,angle,scale}
+}
+
+export function onCraft({x,y,scale,angle}:Pose,u:number,v:number):Point{
+  const dx=(u-493)*scale,dy=(v-284)*scale
   return [x+dx*Math.cos(angle)-dy*Math.sin(angle),y+dy*Math.cos(angle)+dx*Math.sin(angle)]
 }
+export const antenna=(p:Pose)=>onCraft(p,387,353)
 export function craft(c:C,p:Pose,t:number,cel:HTMLImageElement){
   c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.scale(p.scale,p.scale);c.translate(-493,-284)
   const pic=source(cel)

@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {chromium} from '@playwright/test'
 import october from '../art/october/cues.json' with {type:'json'}
+import octoberCopy from '../art/october/captions.json' with {type:'json'}
 import {lead} from './previously-film.mjs'
 
 const url=process.argv[2]||pathToFileURL('AATF-2026-Film.html').href
@@ -88,10 +89,14 @@ try{
   // The interview now plays only in the Riemann sequence. A jump to
   // the end of the October 6 shot should continue straight into October 7.
   if(starts.some(([,name])=>name==='October')){
-    const cut=lead+october.start+october.shots.find(s=>s.id==='withdrawal').start
+    const launch=lead+october.start
+    assert.match(await seek(launch+8),/TPUs/)
+    const cut=launch+october.shots.find(s=>s.id==='withdrawal').start
     assert.match(await seek(cut-.1),/quasi-Riemann/)
     assert.match(await seek(cut+.1),/withdrew three papers/)
     assert.equal(await page.evaluate(()=>!!window.interview),false)
+    const reply=await seek(launch+october.duration-2)
+    for(const line of octoberCopy.aurora.poem)assert.ok(reply.includes(line),line)
   }
   await seek(duration)
   await page.locator('#challenge').click()

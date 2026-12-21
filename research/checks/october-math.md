@@ -62,7 +62,7 @@ The quote concerns the ETH announcement. The count was Lokshtanov’s estimate o
 
 **Terence Tao, mathematician · Numberphile · October 15**
 
-Keep the interview in October’s dated sources. At 0:30 follow the light between the shutters straight back to the desk. Let the strings carry through to the three withdrawal stamps. Folder 003 stays open.
+Keep the interview in October’s dated sources. At 0:38 follow the light between the shutters straight back to the desk. Let the strings carry through to the three withdrawal stamps. Folder 003 stays open.
 
 In the [November sequence](../../art/riemann/README.md), the blue shutters return just before [Tao’s Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s). The excerpt runs from 0:19.20 to 0:28.16 of that cut. Hold on “Who knows?” until the switch clicks. The screen goes dark, the chord decays and “36 days later…” holds for three seconds before the post.
 

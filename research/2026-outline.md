@@ -792,9 +792,9 @@ Google said earlier AI models had missed the flaw, which put sensitive personal 
 
 OpenAI grouped the manuscripts into 372 families. Some results filled several papers. Folder 003, for instance, contained three. The model worked on the problems over time. October 6 was the day the public could read the collection. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
 
-### Google and Planet Labs launched a satellite to run AI in orbit
+### Google and Planet Labs sent data center AI chips into orbit
 
-The Project Suncatcher prototype carried a Google processor into space. The partners planned to test whether the hardware could run AI models in orbit and send results back to Earth. [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
+The Project Suncatcher satellite carried Google’s tensor processing units, or TPUs. Google wanted to test how the AI chips it uses in data centers would handle radiation and extreme temperatures in orbit. [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
 
 ### OpenAI resumed training its most advanced models on saved copies of the web
 
@@ -900,7 +900,7 @@ The UC Santa Barbara computer scientist told WIRED how much of his work could be
 
 ### Google’s satellite sent a haiku written in orbit back to Earth
 
-Google reported that Gemma 4 wrote the poem aboard the Suncatcher prototype. Its reply reached a ground station as the satellite passed over Svalbard, Norway. The film shows the opening words of the poem. [Oct 30 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/)
+Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU aboard the satellite Google and Planet Labs launched on October 1. The reply came down over Svalbard, Norway. “Blue marble below / Data streams in silent grace / Starlight feeds my core. ✨” [Oct 30 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/)
 
 ### More from October
 

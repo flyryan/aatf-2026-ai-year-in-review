@@ -3,9 +3,16 @@
     "stamp": "Suncatcher  ·  October 1",
     "lines": [
       "Google and Planet Labs",
-      "launched an AI satellite."
+      "*sent AI chips into orbit."
     ],
-    "action": "A rocket climbs past the hospital window. A satellite unfolds its panels in orbit."
+    "action": "A rocket climbs past the hospital window. The satellite unfolds its solar panels. A cutaway shows one of the AI chips, a Google tensor processing unit.",
+    "detailAt": 5.06,
+    "detail": [
+      "Their satellite would test how",
+      "Google’s data center chips,",
+      "called TPUs, handled radiation",
+      "and extreme temperatures."
+    ]
   },
   "firefly": {
     "stamp": "October 1, 2026",
@@ -230,7 +237,7 @@
       "Hundreds of papers relied",
       "on that 27-year-old idea."
     ],
-    "detailAt": 156.48,
+    "detailAt": 164.48,
     "action": "A book marked ETH and 1999 opens. A wave of light spreads to shelf after shelf. The hypothesis concerned how quickly computers can solve certain problems."
   },
   "genie": {
@@ -271,7 +278,7 @@
       "the middle of",
       "the field.”"
     ],
-    "detailAt": 187.95,
+    "detailAt": 195.95,
     "action": "Computer scientist Daniel Lokshtanov on the ETH disproof. Fifty red ribbons rise from the shelves.",
     "creditLine": "Daniel Lokshtanov on the ETH result",
     "detail": [
@@ -282,11 +289,16 @@
   "aurora": {
     "stamp": "Svalbard, Norway  ·  October 30",
     "lines": [
-      "Google’s satellite",
-      "sent home a haiku",
-      "that Gemma 4 wrote",
-      "*in orbit."
+      "Google’s first AI reply",
+      "from orbit was a haiku.",
+      "+Gemma 4 wrote it on the chip",
+      "Google launched on October 1."
     ],
-    "action": "A ribbon turns into the northern lights. A receiver in Svalbard picks up the opening words, “Blue marble below.”"
+    "action": "A ribbon becomes the northern lights over Svalbard. A ground station receives the poem one line at a time.",
+    "poem": [
+      "Blue marble below",
+      "Data streams in silent grace",
+      "Starlight feeds my core. ✨"
+    ]
   }
 }

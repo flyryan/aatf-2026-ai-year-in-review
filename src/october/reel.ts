@@ -8,6 +8,7 @@ import {September} from '../september/reel.ts'
 import {cels,type Art,type Shot} from './art.ts'
 import {start,cuts,ids,current,overlap,still,end,at,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
+import {antenna,flyby} from './sky/craft.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis} from './people/index.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
@@ -44,8 +45,8 @@ async function plates():Promise<Art>{
 
 // Frame the action on either side of a join. The lens stays on the object
 // until the new camera has it. Quieter stories share a single slow dissolve.
-function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
-  const id=ids[next]
+function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
+  const id=ids[next],t=stageTime(next,time)
   const narrow=portrait(w,h)
   const subject:Point=narrow?[w*.5,h*.637]:[w*.709,h*.514]
   function through([x,y]:Point,[xx,yy]:Point=subject,glow=0,soft=.231){
@@ -54,7 +55,11 @@ function bridge(c:C,layer:C,w:number,h:number,t:number,next:number,u:number){
     if(glow>0)flare(c,X,Y,.197*Math.min(w,h),'#ffe5a9',glow*Math.sin(Math.PI*u)**2)
   }
   switch(id){
-    case 'firefly':through([w*(narrow?.404:.64),h*(narrow?.62:.51)],jar(w,h,t),.39);break
+    case 'firefly':{
+      const launch=stageTime(next-1,time)
+      through(antenna(flyby(w,h,launch)),jar(w,h,t),.39)
+      break
+    }
     case 'library':throughPage(c,layer,w,h,t);break
     case 'withdrawal':through(axis(w,h,t),subject,0,.32);break
     case 'storm':through(ledger(w,h,t),subject,0,.341);break
@@ -118,7 +123,7 @@ export class October{
       layer.save()
       takes[ids[next]](layer,w,h,stageTime(next,t),this.a,false)
       layer.restore()
-      bridge(c,layer,w,h,stageTime(next,t),next,ease(cut-span,cut+span,t))
+      bridge(c,layer,w,h,t,next,ease(cut-span,cut+span,t))
     }else takes[ids[i]](c,w,h,stageTime(i,t),this.a,false)
     const stage=stageTime(i,t)
     if(stage>203.91&&stage<206.76)auroralSilk(c,w,h,stage)

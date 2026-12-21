@@ -1,6 +1,6 @@
 # October 2026 · Story choices
 
-**The film includes 01–23 and 27.** October covers 24 stories across 27 scenes in 3:23. September covered 20 in 3:20. The numbers rank the original choices. The chapter follows the dates. Terence Tao’s October 15 interview plays in the November Riemann sequence.
+**The film includes 01–23 and 27.** October covers 24 stories across 27 scenes in 3:39. September covered 20 in 3:20. The numbers rank the original choices. The chapter follows the dates. Terence Tao’s October 15 interview plays in the November Riemann sequence.
 
 Give [the OpenAI math releases](october-math.md) **42 seconds** spread across the month. Start with the 722 manuscripts and let Skunky pull out folder 003. It contains the quasi-Riemann result. Come back later for the Exponential Time Hypothesis and Daniel Lokshtanov’s estimate that he might have to reconsider 50 of his own papers.
 
@@ -14,33 +14,33 @@ Times start at the opening of October. Repeated numbers mark a return to an earl
 
 | Start | October | Pick | Action |
 | ---: | ---: | ---: | --- |
-| 0:00 | 1 | 06 | The hospital windows reflect a launch. Follow Google’s satellite into orbit. |
-| 0:05 | 1 | 13 | From orbit, move into a copy of the web. September’s firefly can browse, but its enclosure stays shut. |
-| 0:12 | 6 | 01 | The library fills with 722 manuscripts. Skunky stops at folder 003. |
-| 0:21 | 6 | 02 | August’s lights return. Narrow the band around the line. |
-| 0:30 | 7 | 01 | A sign error affects three papers across the aisle. Leave 003 open. |
-| 0:35 | 7 | 11 | Two storm tracks diverge over the Gulf. Follow the official forecast. |
-| 0:42 | 8 | 22 | Pull back to the ultraviolet sky. Show estimated regions with a distinct texture. |
-| 0:49 | 8 | 23 | The star catalog becomes a book catalog. Watch the cost fall in two steps. |
-| 0:56 | 9 | 12 | A pencil checks 49 answers on a 50-question physics test. |
-| 1:03 | 9 | 08 | A test reaches a real police form. Drop the melody as the tip reaches the spam filter. |
-| 1:10 | 10 | 07 | The sound of a screen reader leads into the motion of Edis’s 3D printer. |
-| 1:17 | 13 | 19 | More than 400 scientists sign a letter calling for tighter controls. |
-| 1:23 | 13 | 15 | Daily code merges grow more than twelvefold at Anthropic. Follow one through review. |
-| 1:30 | 13 | 18 | Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. |
-| 1:37 | 14 | 20 | A fake job offer triggers a warning on the phone. |
-| 1:44 | 15 | 10 | A patient reads before the visit. Compare the two median times. |
-| 1:52 | 16 | 17 | At Anthropic, highlight junior recruits in two groups of 100 technical hires. |
-| 1:59 | 21 | 05 | Move back four days from public disclosure of the PHP flaw to the attempt Amazon reported. |
-| 2:08 | 22 | 14 | Shift to a simulated case. Show who could consult references. |
-| 2:16 | 26 | 27 | Use the revenue numbers in Anthropic’s IPO filing to raise two brass columns to scale. |
-| 2:24 | 26 | 04 | One light overtakes September’s 1,024 on the same Pandoc tests. |
-| 2:34 | 26 | 03 | Trace one citation to a shelf of work built on the Exponential Time Hypothesis. |
-| 2:43 | 27 | 16 | The visitor in January’s windmill world answers as the weather changes. |
-| 2:50 | 27 | 09 | Flip a coin out of the analysts’ sight. Show how often their choices agree with it. |
-| 2:58 | 28 | 21 | Show Gemini 4’s science scores four weeks apart. Keep them separate from OpenAI’s chart. |
-| 3:05 | 29 | 03 | Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. |
-| 3:15 | 30 | 06 | Follow a bookmark into the aurora over Svalbard. The satellite answers. Carry the music into November. |
+| 0:00 | 1 | 06 | Follow the launch from the hospital into orbit. Move in on a Google TPU as the solar panels open. |
+| 0:13 | 1 | 13 | From orbit, move into a copy of the web. September’s firefly can browse, but its enclosure stays shut. |
+| 0:20 | 6 | 01 | The library fills with 722 manuscripts. Skunky stops at folder 003. |
+| 0:29 | 6 | 02 | August’s lights return. Narrow the band around the line. |
+| 0:38 | 7 | 01 | A sign error affects three papers across the aisle. Leave 003 open. |
+| 0:43 | 7 | 11 | Two storm tracks diverge over the Gulf. Follow the official forecast. |
+| 0:50 | 8 | 22 | Pull back to the ultraviolet sky. Show estimated regions with a distinct texture. |
+| 0:57 | 8 | 23 | The star catalog becomes a book catalog. Watch the cost fall in two steps. |
+| 1:04 | 9 | 12 | A pencil checks 49 answers on a 50-question physics test. |
+| 1:11 | 9 | 08 | A test reaches a real police form. Drop the melody as the tip reaches the spam filter. |
+| 1:18 | 10 | 07 | The sound of a screen reader leads into the motion of Edis’s 3D printer. |
+| 1:25 | 13 | 19 | More than 400 scientists sign a letter calling for tighter controls. |
+| 1:31 | 13 | 15 | Daily code merges grow more than twelvefold at Anthropic. Follow one through review. |
+| 1:38 | 13 | 18 | Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. |
+| 1:45 | 14 | 20 | A fake job offer triggers a warning on the phone. |
+| 1:52 | 15 | 10 | A patient reads before the visit. Compare the two median times. |
+| 2:00 | 16 | 17 | At Anthropic, highlight junior recruits in two groups of 100 technical hires. |
+| 2:07 | 21 | 05 | Move back four days from public disclosure of the PHP flaw to the attempt Amazon reported. |
+| 2:16 | 22 | 14 | Shift to a simulated case. Show who could consult references. |
+| 2:24 | 26 | 27 | Use the revenue numbers in Anthropic’s IPO filing to raise two brass columns to scale. |
+| 2:32 | 26 | 04 | One light overtakes September’s 1,024 on the same Pandoc tests. |
+| 2:42 | 26 | 03 | Trace one citation to a shelf of work built on the Exponential Time Hypothesis. |
+| 2:51 | 27 | 16 | The visitor in January’s windmill world answers as the weather changes. |
+| 2:58 | 27 | 09 | Flip a coin out of the analysts’ sight. Show how often their choices agree with it. |
+| 3:06 | 28 | 21 | Show Gemini 4’s science scores four weeks apart. Keep them separate from OpenAI’s chart. |
+| 3:13 | 29 | 03 | Fifty bookmarks rise. Hold on Lokshtanov’s quote. Skunky reopens a problem someone had set aside. |
+| 3:23 | 30 | 06 | The launch melody returns. A ground station in Svalbard receives Gemma 4’s haiku. Show all three lines together. |
 
 Keep a pulse through the month. Let the storm, the false police tip and the security incidents lose the bright melody. Edis’s printer gives the orchestra its rhythm back. On October 29, hold a low note beneath Lokshtanov’s words and let the reply from orbit lift the score into November.
 
@@ -76,9 +76,9 @@ Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw
 
 [OpenAI and the maintainers](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/) · [Amazon’s timeline](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/) · [AATF · October 22](https://news.aatf.ai/?date=2026-10-22&category=news#item-5b3bffb565c0) · [AATF · October 23](https://news.aatf.ai/?date=2026-10-23&category=news#item-027185357dca)
 
-### 06 · October 1 and 30 · Google launched a satellite that wrote a haiku in orbit and sent it back to Earth
+### 06 · October 1 and 30 · Gemma 4 wrote a haiku on a Google AI chip in orbit
 
-Google and Planet Labs launched the Suncatcher prototype on October 1. On October 30, Google reported that Gemma 4 had written a poem aboard the satellite. The reply came down as it passed over Svalbard, Norway.
+Google and Planet Labs launched the Suncatcher prototype on October 1. It carried the same kind of AI chips Google uses in its data centers. On October 30, Google reported that Gemma 4 had written a haiku on one of those chips. The reply came down as it passed over Svalbard, Norway.
 
 [October 1 launch](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/) · [October 30 report and poem](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/) · [AATF · October 2](https://news.aatf.ai/?date=2026-10-02&category=reddit#item-c7941fcfa6c8) · [AATF · October 31](https://news.aatf.ai/?date=2026-10-31&category=news#item-77992678cb80)
 

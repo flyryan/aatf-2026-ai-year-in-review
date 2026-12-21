@@ -19,9 +19,14 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
     assert.equal(film.order,i+1)
     assert.equal(film.option,option)
     assert.equal(film.seconds+start,edit.shots[i+1]?.start??edit.duration)
-    const {lines,stamp,detail=[],action}=captions[id]
+    const {lines,stamp,detail=[],action,poem=[]}=captions[id]
     assert.equal(film.line,[...lines,...detail].map(s=>s.replace(/^[*+]/,'')).join(' '))
-    assert.ok(film.line.split(/\s+/).length*60 <= (film.seconds-1.5)*150,id)
+    const words=[film.line,...poem].join(' ').split(/\s+/).filter(word=>word!=='✨')
+    assert.ok(words.length*60 <= (film.seconds-1.5)*150,id)
+    if(poem.length){
+      assert.ok(film.move.includes(poem.join(' / ')))
+      for(const line of poem)assert.ok(reader.includes(line),line)
+    }
     assert.ok(stamp.includes('October '+day))
     assert.ok(action&&film.sound)
     const record=records.get(refs[0])
@@ -49,8 +54,8 @@ test('the October source remains dated, with no duplicate video or jump to a rem
   assert.doesNotMatch(JSON.stringify(captions),/Terence Tao|Numberphile|2050|Who knows\?/i)
 })
 
-test('leave time to read each detail after the main ETH headline',()=>{
-  for(const id of ['eth','bookmarks']){
+test('leave time to read each detail after its headline',()=>{
+  for(const id of ['satellite','eth','bookmarks']){
     const {detail,detailAt}=captions[id]
     const i=edit.shots.findIndex(s=>s.id===id)
     assert.ok(detailAt>edit.shots[i].start+2.4)

@@ -99,6 +99,20 @@ def satellite(f):
     seat(f, 3.8, -27.6, .21, 330, hard=.92)
     f.ring(4.18, 88, -25.6, .27)
     f.gleam(4.04, 1.08, -30.3, (.24, -.16), 81)
+    # A continuous band of light travels across the board. The four
+    # edges brighten within that sound, without restarting it each time.
+    marks = cues()
+    open_at, clear, close_at, shut = marks.scan
+    bloom(f, 4.91, 2.36, -28.4, (.04, .36), [50, 57, 66, 74, 81], .49)
+    f.gleam(open_at, clear-open_at, -27.8, (-.23, .46), 74)
+    glints = sorted((at+f.rng.uniform(-.49, .16), 0) for at in marks.charges for _ in range(23))
+    flecks(f, glints, -28.5, (.27, -.08), [62, 66, 71, 74, 78, 79, 83, 86, 90], .38)
+    for at, key, pan in zip(marks.charges, [66, 67, 71, 76], [.31, .49, .19, -.16]):
+        f.gleam(at-.33, .81, -34.6, (pan, .18), key)
+    bloom(f, close_at-.3, 2.42, -30.1, (.1, -.3), [40, 47, 55, 62, 66, 69], .47)
+    f.gleam(close_at, shut-close_at, -29.1, (.48, -.12), 76)
+    current(f, 11.18, 1.82, -28.7, (.26, -.23), 146, 2170, .59)
+    f.ring(12.49, 81, -27, .12, .73)
 
 
 def firefly(f):
@@ -706,16 +720,23 @@ def bookmarks(f):
 def aurora(f):
     current(f, 204.69, 3.06, -27.2, (-.49, .45), 74, 1230, .24)
     bloom(f, 205.16, 3.91, -28.2, (-.27, .28), [50, 57, 62, 66, 69], .39)
-    # The receiver replies with three tones.
-    for i, at in enumerate((206.8, 207.62, 208.44)):
-        key = (79, 83, 86)[i]
-        side = -.31+i*.29
-        f.ring(at, key, -24.8, side, .87)
-        f.gleam(at-.06, .71, -28.1, side, key)
-        sweep(f, at, .15, -30.3, side, key-7, key, .041)
-    luster(f, 208.92, 2.88, -29.5, (.38, -.31), [74, 78, 81, 86, 90, 93], 17)
-    bloom(f, 209.39, 3.14, -25.4, (.13, -.14), [38, 50, 57, 62, 66, 69, 74], .45)
-    f.ring(210.8, 86, -27, .11, 1.63)
+    marks = cues()
+    # Send one prompt up. A little energy in the middle register keeps
+    # it audible on a phone without making the replies into alerts.
+    send, receive = marks.prompt
+    f.gleam(send, receive-send, -28.4, (.47, -.1), 74)
+    f.ring(receive, 81, -26.9, .09, .91)
+    bloom(f, receive-.05, 2.41, -30.7, (-.11, .27), [50, 57, 62, 66, 69], .39)
+    for at, key in zip(marks.replies, [79, 81, 86]):
+        start = at-marks.transit
+        f.gleam(start, marks.transit, -33.2, (.08, .44), key-24)
+        f.ring(at, key, -26.1, .36, 1.08)
+        # Let the glow travel along the type, starting only at contact.
+        letters = [(at+.039+1.06*i/30, 0) for i in range(31)]
+        flecks(f, letters, -31.6, (-.46, -.04), [key-12, key-5, key, key+7], .26)
+    star = marks.replies[-1]+1.21
+    luster(f, star, 1.66, -30.4, (-.14, .26), [74, 78, 81, 86, 90], 11)
+    bloom(f, star+.28, 3.55, -27.8, (.34, -.31), [38, 50, 57, 62, 69, 74], .51)
 
 
 def perform():

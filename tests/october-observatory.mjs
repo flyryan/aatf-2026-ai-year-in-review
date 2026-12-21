@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {at} from '../src/october/timing.ts'
+import {stageAt} from '../src/october/timing.ts'
 import {span,bound,axis,aperture} from '../src/october/observatory.ts'
 import {recall,coverTurn,returnCue} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
@@ -26,9 +26,9 @@ test('both edges close by one eighth and hold through the start of the return to
     assert.ok(b<=last&&b>=3*span/8)
     last=b
   }
-  for(const t of [26.49,29,at.withdrawal,at.withdrawal+.78])assert.equal(bound(t),span*3/8)
+  for(const t of [26.49,29,stageAt.withdrawal,stageAt.withdrawal+.78])assert.equal(bound(t),span*3/8)
   for(const [w,h] of [[320,770],[390,844],[840,868],[1024,576],[2000,700]]){
-    for(const t of [21,26,29,at.withdrawal]){
+    for(const t of [21,26,29,stageAt.withdrawal]){
       const [x,y]=axis(w,h,t)
       assert.ok(x>w*.4&&x<w*.81&&y>h*.28&&y<h*.71)
     }
@@ -55,9 +55,9 @@ test('three different papers return to the left of the open 003 folder on their 
 
 test('the camera moves through the glass into the withdrawal without a hold or jump',()=>{
   for(const [w,h] of [[390,844],[1080,1080],[1920,1080]]){
-    let last=aperture(w,h,at.withdrawal-.8).width
+    let last=aperture(w,h,stageAt.withdrawal-.8).width
     for(let frame=-47;frame<=46;frame++){
-      const width=aperture(w,h,at.withdrawal+frame/60).width
+      const width=aperture(w,h,stageAt.withdrawal+frame/60).width
       assert.ok(width<last&&width>.995*last)
       last=width
     }
