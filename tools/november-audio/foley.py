@@ -768,10 +768,15 @@ def lab(f,q):
         f.add(stamp-.09/speed+.009,ripple,-25.1,side,.009,.078,.139)
 
 
-def effects(shots, duration):
+def picture():
+    return json.loads(check_output(["node","--experimental-strip-types",str(here/"cues.mjs")]))
+
+
+def effects(data, tail):
     # Independent seeds keep a change on one prop from affecting the
     # others. Each function draws on the corresponding shot's clock.
-    data = json.loads(check_output(["node","--experimental-strip-types",str(here/"cues.mjs")]))
+    shots = data["stage"]["shots"]
+    duration = data["stage"]["duration"] + tail
     sound = np.zeros(((duration+2)*sr,2),dtype="f4")
     applied = set()
     for section, actions in [

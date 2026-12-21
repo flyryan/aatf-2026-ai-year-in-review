@@ -2,6 +2,7 @@
 // doesn't leave old sound effects behind on the previous positions.
 import {pathToFileURL} from 'node:url'
 import {ease} from '../../src/overture/paint.ts'
+import {stageTime,shots,end} from '../../src/november/timing.ts'
 import {hits, elapsed, pending} from '../../src/november/workshop/timing.ts'
 import {pose, trace} from '../../src/november/workshop/speaker.ts'
 import {falling} from '../../src/november/workshop/review.ts'
@@ -53,6 +54,12 @@ export function picture() {
     return [which,collect(Math.round(hours(range[1])/step),i=>reaches(range,hours,(i+1)*step))]
   }))
   return {
+    // Keep the original motion, contact times and per-shot audio seeds.
+    // The mixer adds both visits to the desk after the original dub.
+    stage:{
+      duration:stageTime(end),
+      shots:Object.fromEntries(shots.map(s=>[s.id,stageTime(s.start)]))
+    },
     work:{
       ...hits, hands,
       tray:collect(13,i=>reaches([7,14],t=>falling(t,i).u,.976)),

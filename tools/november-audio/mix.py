@@ -13,7 +13,9 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 import foley
+import office
 import score
+from player import encode
 
 root = score.october.root
 out = score.out
@@ -21,7 +23,6 @@ sheet = json.loads((root/"art/november/cues.json").read_text())
 start, duration, sr = sheet["start"], sheet["duration"], score.sr
 tail = 8
 shots = {s["id"]:s["start"] for s in sheet["shots"]}
-river, city = shots["riemann"], shots["unforced"]
 wash, pickup = .69, .9125
 october = root/"working/october/review.wav"
 riemann = root/"working/riemann/score.wav"
@@ -42,14 +43,15 @@ def stereo(path, seconds):
     assert stream["duration_ts"] == seconds*sr, (path, stream)
 
 
-def dub(sound):
+def dub(sound, stage):
     # Both performances have two seconds of pre-roll. Take the next four
     # measures past the lab arm into December at the same tempo.
-    n, m = (river+3)*sr, (duration-city+2+tail)*sr
+    river, city = stage["shots"]["riemann"], stage["shots"]["unforced"]
+    n, m = (river+3)*sr, (stage["duration"]-city+2+tail)*sr
     first = decode(out/"Answer.wav")[:n].astype(float)
     last = decode(out/"NoPush.wav")[:m].astype(float)
     assert len(first)==n and len(last)==m
-    assert sound.shape == ((duration+2+tail)*sr, 2)
+    assert sound.shape == ((stage["duration"]+2+tail)*sr, 2)
     first = master(first, sound[:n])
     last = master(last, sound[city*sr:])
     assert len(last)==m
@@ -86,9 +88,7 @@ def dub(sound):
     release, guard = 2*1024, 384
     bus[-release:-guard] *= score.s.smooth(np.linspace(1,0,release-guard))[:,None]
     bus[-guard:] = 0
-    assert np.max(np.abs(bus)) < .84 and np.isfinite(bus).all()
-    save(out/"November-Preview.wav", bus[2*sr:])
-    return bus
+    return office.extend(bus, sound[:len(bus)], sheet["inserts"], city)
 
 
 def digest(path, seconds, at=0):
@@ -96,6 +96,18 @@ def digest(path, seconds, at=0):
         *ffmpeg, "-ss", str(at), "-i", str(path), "-t", str(seconds), "-c:a", "pcm_s24le",
         "-f", "hash", "-"
     ])
+
+
+def size_with_opening(path):
+    # Previously replaces the first 16 seconds with 48 seconds. Count
+    # both complete headers but only the AAC payload that actually plays.
+    intro = root/"public/previously/intro.m4a"
+    packets = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-read_intervals", "%17",
+        "-show_entries", "packet=pts,size", "-of", "json", str(path)
+    ]))["packets"]
+    replaced = sum(int(p["size"]) for p in packets if 0 <= p["pts"] < 16*sr)
+    return path.stat().st_size + intro.stat().st_size - replaced
 
 
 def assemble(chapter):
@@ -111,16 +123,14 @@ def assemble(chapter):
         stereo(wav, start+duration)
         assert digest(wav, start-2) == digest(october, start-2)
         assert digest(wav, duration, start) == digest(out/"November-Preview.wav", duration)
+        river, city = shots["riemann"], shots["unforced"]
         unchanged = city-river-wash-pickup
         assert digest(wav, unchanged, start+river+wash) == digest(riemann, unchanged, wash)
-        intro = (root/"public/previously/intro.m4a").stat().st_size
-        subprocess.run([
-            *ffmpeg, "-i", str(wav), "-c:a", "aac", "-profile:a", "aac_low",
-            "-b:a", "128k", "-movflags", "+faststart", "-metadata", "comment="+credit, str(aac)
-        ], check=True)
+        encode(wav, aac, sheet, credit, sr)
         stereo(aac, start+duration)
-        print(f"{aac.stat().st_size+intro} bytes including Previously", flush=True)
-        assert aac.stat().st_size + intro < 25*1024**2
+        maximum = size_with_opening(aac)
+        print(f"At most {maximum} bytes including Previously", flush=True)
+        assert maximum < 25*1024**2
         for path in (wav, aac):
             for seek in (0, start):
                 lu, lra, peak = score.o.meter(["-ss", str(seek), "-i", str(path)])
@@ -138,8 +148,11 @@ if __name__=="__main__":
     args = parser.parse_args()
     if not args.cache_music:
         score.record()
-    sound = foley.effects(shots,duration+tail)
-    save(out/"November-Foley.wav",sound[2*sr:(duration+2)*sr])
-    chapter = dub(sound)
+    picture = foley.picture()
+    chapter, fx = dub(foley.effects(picture,tail),picture["stage"])
+    assert chapter.shape == fx.shape == ((duration+2)*sr,2)
+    assert np.max(np.abs(chapter)) < .84 and np.isfinite(chapter).all()
+    save(out/"November-Foley.wav",fx[2*sr:])
+    save(out/"November-Preview.wav",chapter[2*sr:])
     if args.master:
         assemble(chapter)

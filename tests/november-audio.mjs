@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process'
 import {readFileSync,statSync} from 'node:fs'
 import test from 'node:test'
 import {picture} from '../tools/november-audio/cues.mjs'
+import {presentation,inserts} from '../src/november/timing.ts'
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
 const player='public/november/review.m4a'
@@ -56,12 +57,19 @@ test('November ships one fast-start stereo track with the Riemann credit and roo
   assert.equal(info.format.tags.comment,readFileSync('art/riemann/credit.txt','utf8').trim())
   const data=readFileSync(player)
   assert.ok(data.indexOf('moov')>0 && data.indexOf('moov')<data.indexOf('mdat'))
-  assert.ok(data.length+statSync('public/previously/intro.m4a').size<25*1024**2)
+  // The 48-second rewind replaces the opening 16 seconds on a packet
+  // boundary. Count the payload once and keep both headers as margin.
+  const {packets}=JSON.parse(execFileSync('ffprobe',['-v','error','-read_intervals','%17',
+    '-show_entries','packet=pts,size','-of','json',player]))
+  const skipped=packets.filter(p=>p.pts>=0 && p.pts<16*48000)
+  assert.equal(skipped.length,16*48000/1024)
+  const kept=data.length-skipped.reduce((n,p)=>n+Number(p.size),0)
+  assert.ok(kept+statSync('public/previously/intro.m4a').size<25*1024**2)
 })
 
 const whole=decode(player,start-2,duration+2)
 const month=whole.subarray(frame(2))
-const {work,crossing,flight}=picture()
+const {work,crossing,flight,stage}=picture()
 
 test('The pickup, river and spire keep moving in stereo and on one speaker',()=>{
   for(let i=0;i<shots.length;i++) {
@@ -117,13 +125,14 @@ test('Physical contacts land on their frames in the shipped AAC',()=>{
     crossing.bell,flight.ruler,...flight.doubles,crossing.reseat,
     flight.needle,...flight.aim,flight.select,flight.strength,
     flight.strike,flight.bank,...flight.pizzas,flight.tray[1]]
-  for(const t of events) {
+  for(const t of events.map(presentation)) {
     const dt=strongestEdge(slice(month,t-.069,t+.069)).offset-.069
     assert.ok(Math.abs(dt)<1/60,'Contact at '+t+' offset by '+dt)
   }
   // These field recordings include the rebound. The second impact
   // can be louder than the initial one, particularly inside the cup.
-  for(const t of [work.landing,crossing.fracture,flight.cup,...flight.months,...flight.droplets]) {
+  const rebounds=[work.landing,crossing.fracture,flight.cup,...flight.months,...flight.droplets]
+  for(const t of rebounds.map(presentation)) {
     const first=strongestEdge(slice(month,t-.016,t+.016)).peak
     const both=strongestEdge(slice(month,t-.069,t+.069)).peak
     assert.ok(first>.06 && first>.43*both,'Missing first contact at '+t)
@@ -131,10 +140,12 @@ test('Physical contacts land on their frames in the shipped AAC',()=>{
 })
 
 test('The hand hovers over the stop button twice without a switch click',()=>{
-  const t=flight.select
+  const t=presentation(flight.select)
   const click=strongestEdge(slice(month,t-.05,t+.05)).peak
   assert.ok(click>.25)
-  for(const [a,b] of [[work.pen[1]+1,times.grasp-.2],[flight.months[1]+.38,flight.tray[0]-.07]]) {
+  const pause=[work.pen[1]+1,stage.shots.grasp-.2]
+  const wait=[flight.months[1]+.38,flight.tray[0]-.07]
+  for(const [a,b] of [pause.map(presentation),wait.map(presentation)]) {
     assert.ok(strongestEdge(slice(month,a,b)).peak<.45*click,'Switch at '+a)
   }
 })
@@ -157,6 +168,34 @@ function note(track,key) {
   return 20*Math.log10(loudest)
 }
 
+function hears(t,key) {
+  const before=note(slice(month,t-.17,t-.02),key)
+  const after=note(slice(month,t+.02,t+.17),key)
+  assert.ok(after>-36 && after>before+5,'Expected MIDI note '+key+' at '+t)
+}
+
+test('The desk holds both new phrases and keeps the latch, chip and phone in time',()=>{
+  assert.deepEqual(inserts.map(({start,seconds})=>[start,seconds]),[[64,8],[293.5,8]])
+  assert.equal(presentation(crossing.unlatch),72.5)
+  assert.equal(presentation(crossing.reseat),302.5)
+  for(const {start,seconds} of inserts) {
+    for(const edge of [start,start+seconds]) {
+      const rms=Array.from({length:16},(_,i)=>{
+        const a=edge-.4+.05*i
+        return level(slice(month,a,a+.05))
+      })
+      assert.ok(Math.min(...rms)>-31 && Math.max(...rms)-Math.min(...rms)<6,'Seam at '+edge)
+    }
+  }
+  const [manifest,phone]=inserts.map(p=>p.start)
+  for(const [dt,key] of [[1.4,83],[4.7,86],[6.7,76]]) hears(manifest+dt,key)
+  for(const [dt,key] of [[1.6,76],[4.6,73]]) hears(phone+dt,key)
+  for(const t of [phone+.8,phone+7.3]) {
+    const {offset,peak}=strongestEdge(slice(month,t-.069,t+.069))
+    assert.ok(Math.abs(offset-.069)<1/60 && peak>.15,'Handset at '+t)
+  }
+})
+
 test('The haiku, star and four lit grooves sound their written pitches',()=>{
   for(const [events,keys] of [
     [work.speaker,[79,81,86]],
@@ -165,16 +204,12 @@ test('The haiku, star and four lit grooves sound their written pitches',()=>{
     [flight.grooves,[74,78,83,86]]
   ]) {
     assert.equal(events.length,keys.length)
-    for(const [i,t] of events.entries()) {
-      const before=note(slice(month,t-.17,t-.02),keys[i])
-      const after=note(slice(month,t+.02,t+.17),keys[i])
-      assert.ok(after>-36 && after>before+5,'Expected MIDI note '+keys[i]+' at '+t)
-    }
+    for(const [i,t] of events.map(presentation).entries()) hears(t,keys[i])
   }
 })
 
 test('Both computer requests play the same A under the moving needle',()=>{
-  for(const t of flight.requests) {
+  for(const t of flight.requests.map(presentation)) {
     const before=note(slice(month,t-.145,t-.035),57)
     const after=note(slice(month,t+.012,t+.122),57)
     assert.ok(after>-34 && after>before+5,'Expected the circuit board pulse at '+t)
