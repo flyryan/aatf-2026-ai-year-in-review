@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {foley} from '../src/november/finale/stage.ts'
+import {foley,focus} from '../src/november/finale/stage.ts'
 import {span} from '../src/november/finale/horizon.ts'
 import {flux} from '../src/november/finale/star.ts'
 import {satellite,orbitPoint} from '../src/november/finale/orbit.ts'
@@ -8,7 +8,7 @@ import {compact,original,concise,proof} from '../src/november/finale/proof.ts'
 import {consumption,rpm,armPose} from '../src/november/finale/instrument.ts'
 import {den,theatre} from '../src/november/finale/den.ts'
 import {dimples,course,roll,viewOfCourse,controls} from '../src/november/finale/course.ts'
-import {landing} from '../src/november/finale/delivery.ts'
+import {carton,deliveryView,landing,projectCarton} from '../src/november/finale/delivery.ts'
 import {monthGrid,turnAt,turnRows} from '../src/november/finale/calendar.ts'
 import {labMotion,labCamera,links,places} from '../src/november/finale/lab.ts'
 
@@ -220,25 +220,42 @@ test('The camera keeps the ball inside the TV and then the screen through the ba
   }
 })
 
-test('Nine pizzas touch down on the liner in order, bounce, then settle in separate places',()=>{
+test('One open pizza and eight separate cartons meet their supports on the nine music cues',()=>{
   assert.equal(foley.pizzas.length,9)
   const cells=new Set()
   for(const [i,t] of foley.pizzas.entries()){
     if(i)near(t-foley.pizzas[i-1],.4)
-    const p=landing(i,t)
-    assert.ok(landing(i,t-.05).z>0&&landing(i,t+.04).z>0)
-    near(p.z,0)
-    near(p.pitch,1)
-    near(p.size,1)
-    const rest=landing(i,t+1)
-    near(rest.z,0)
+    const p=landing(i,t),rest=landing(i,t+1)
+    assert.ok(landing(i,t-.05).gap>0&&landing(i,t+.04).gap>0)
+    near(p.gap,0)
+    near(rest.gap,0)
     near(rest.x,p.x)
     near(rest.y,p.y)
-    assert.ok([-218,0,218].includes(p.x)&&[-218,0,218].includes(p.y))
-    if(!i)near(Math.hypot(p.x,p.y),0)
-    cells.add(p.x+','+p.y)
+    near(p.z,i<3?0:landing(i-2,t).z+carton.height)
+    if(i>2){
+      near(p.x,landing(i-2,t).x)
+      near(p.y,landing(i-2,t).y)
+    }
+    if(i)assert.ok(Math.abs(p.x)>carton.half&&landing(0,t).y-p.y>2*carton.half)
+    else near(p.x,0)
+    cells.add([p.x,p.y,p.z].join(','))
   }
   assert.equal(cells.size,9)
+})
+
+test('All four corners of each box are in view when it lands on phones and wide screens',()=>{
+  for(const [i,t] of foley.pizzas.entries()){
+    const cam=deliveryView(t),box=projectCarton(landing(i,t),cam)
+    for(const [w,h] of sizes){
+      const {x,y,k}=focus(w,h)
+      for(const u of [-carton.half,carton.half])for(const v of [-carton.half,carton.half]){
+        const px=x+k*cam.zoom*(cam.dx+box.x+box.xx*u+box.yx*v)
+        const py=y+k*cam.zoom*(cam.dy+box.y+box.xy*u+box.yy*v)
+        const top=py-k*cam.zoom*box.sz*carton.height
+        assert.ok(px>0&&px<w&&top>0&&py<h,'carton '+i+' at '+w+'×'+h+' '+[px,top,py])
+      }
+    }
+  }
 })
 
 test('The year rolls over on the second turn and the sheet stays attached at constant length',()=>{

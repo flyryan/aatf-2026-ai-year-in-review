@@ -1095,7 +1095,9 @@ The family identifies the brothers by first name. The film introduces their rela
 
 ### An AI agent paid for nine mini pizzas by bank transfer
 
-In a UK trial, the customer authorized the agent to order food within a bank spending limit. The agent placed the order and paid directly from the account without a card. The Guardian reported the trial on November 27. [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/)
+In a UK trial, the customer authorized the agent to order food within a bank spending limit. The agent placed the order and paid directly from the account without a card. The Guardian reported the trial on November 27.
+
+The Guardian reported nine mini margheritas. The two stacks illustrate the size of the order. The packaging is illustrative. [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/) · [The Guardian](https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer) · [AATF · Nov 28](https://news.aatf.ai/?date=2026-11-28&category=news#item-1ae155b1d2a8)
 
 ### Anthropic delayed its next training run by at least six weeks
 

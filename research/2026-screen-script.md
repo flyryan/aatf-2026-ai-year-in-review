@@ -1094,7 +1094,7 @@ In minigolf, one switch moves the highlight. The other selects the shot. The bal
 
 > An AI agent bought pizza by bank transfer.
 
-Nine mini pizzas fill a box after the customer authorizes the purchase. *Fold the lid back and land nine soft beats in the box.* [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/)
+One margherita fills an open carton. Eight more boxes land in two stacks behind it. *Match the open carton to the first plucked note. Let the next eight cartons land alternately on the left and right.* [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/)
 
 **25:28–25:34** · 6 seconds
 

@@ -1,107 +1,193 @@
-import {type C,type Point,type Art,rect,tint,pen,paint,oval,line,cover,
-  TAU,rand,foley,track,focus,spot,dissolve,ease,mix,sat,halo,windowed} from './stage.ts'
+import {type C,type Art,rect,tint,pen,paint,oval,line,cover,
+  TAU,foley,track,focus,spot,dissolve,ease,mix,sat} from './stage.ts'
 
-const edge='#603724'
-const seats:Point[]=[[0,0],[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]]
-// A 3 by 3 order. Alternate the four new toppings with the hero pizza.
-const flavors=[0,2,4,1,3,2,1,3,4]
+const edge='#552c1e',tomato='#aa3623'
+// One open carton faces the viewer. The other eight stack
+// individually behind it, four on each side of the serving space.
+export const carton={half:184,height:61}
 export function landing(i:number,t:number){
-  const [sx,sy]=seats[i]
-  const hit=foley.pizzas[i],dt=t-hit
-  const u=sat(1+dt/.333)
-  const bounce=dt<0?0:Math.exp(-23*dt)*Math.abs(Math.sin(36*dt))
-  const z=(i?203:111)*(1-u*u)+19*bounce
-  const yaw=i*2.343+1.337*(1-u)+(i%2?.044:-.037)*bounce
-  const pitch=1-.195*(1-u)**2-.031*bounce
-  const size=1+z*.00169
-  const x=sx*218+(i?(1-u)*(sx*298+(i%2?193:33)):0)
-  const y=sy*218-(i?(1-u)*(451-52*sy):0)
-  return {x,y,z,yaw,pitch,size,dt}
-}
-function tray(c:C){
-  const dark=tint(c,0,-386,0,391,'#79482c','#d48b56','#a36333','#75402b')
-  const fold=tint(c,0,-386,0,380,'#f1c278','#aa7144','#eab36c','#f7c783')
-  spot(c,3,326,561,191,'#17061aea','#13090e90','#260e0600')
-  rect(c,-364,-357,728,747,17,dark,6,'#2b1618')
-  rect(c,-368,-371,736,747,9,fold,4,edge)
-  rect(c,-355,-356,710,716,5,tint(c,-266,-310,226,376,'#7e4530','#cd8951','#ac5e37','#f6cd94'),3,edge)
-  for(const s of [-1,1]){
-    pen(c,[[s*354,358],[s*354,-351],[s*334,-333],[s*334,333]],s>0?'#a96233':'#ecb57a',3,edge)
-    line(c,[s*344,-324],[s*344,324],2.28,'#68322777')
-  }
-  const liner=tint(c,-114,-356,39,347,'#be9963','#f4d397','#fae9c3','#ffe9b9','#e0b573')
-  rect(c,-334,-334,668,668,4,liner,3,'#552e20')
-  for(let i=0;i<24;i++)for(let j=i%2;j<24;j+=2){
-    c.fillStyle=i%5?'#c13a317f':'#bf363488'
-    c.fillRect(-333+27.75*i,-333+27.75*j,27.8,27.8)
-  }
-  // The raised lip is nearest the camera.
-  pen(c,[[-363,370],[363,370],[334,332],[-334,332]],'#d6985a',3,edge)
-  paint(c,'M-81 370L-74 347Q-73 343 -66 343H66Q74 343 76 351L81 370Z','#ebb878',3,edge)
-  line(c,[-333,375],[333,375],2.3,'#ffeab6')
-  for(let i=0;i<412;i++){
-    const px=rand(i*344)*654-327,py=rand(i*458+13)*654-327
-    c.fillStyle=i%3?'#aa612746':'#fffaf666'
-    c.fillRect(px,py,2.84,1.76)
-  }
-}
-function pie(c:C,t:number,i:number,a:Art){
-  const {x,y,z,yaw,pitch,size,dt}=landing(i,t)
-  if(dt<-.334&&i>0)return
-  c.save()
-  c.translate(x,y)
-  const diameter=i===0?238:228
-  const penumbra=129+.43*z
-  // Hold the shadow on the liner. Lift its caster out towards the lens.
-  c.save()
-  c.beginPath();c.rect(-334-x,-334-y,668,668);c.clip()
-  spot(c,7+z*.126,8+z*.193,penumbra,penumbra,
-    '#201009ee','#2e0e09cd',z>40?'#431e1677':'#391e1ae8','#34110d00')
-  c.restore()
-  c.translate(-z*.092,-z*(i?.64:.067))
-  c.scale(size,size*pitch)
-  oval(c,0,6,diameter*.413,diameter*.413,'#81401d')
-  c.rotate(yaw)
-  const f=flavors[i]-1
-  if(f<0)c.drawImage(a.margherita,-diameter/2,-diameter/2,diameter,diameter)
-  else{
-    const sprite=a.pizzeria,side=sprite.width/2
-    c.drawImage(sprite,side*(f%2),side*Math.floor(f/2),side,side,-diameter/2,-diameter/2,diameter,diameter)
-  }
-  c.restore()
-  // A few cornmeal crumbs bounce once on contact.
-  if(dt<0||dt>.76)return
-  dissolve(c,1-ease(.33,.75,dt),()=>{
-    for(let j=0;j<7;j++){
-      const v=i*157+j
-      const r=85+51*rand(v)*ease(0,.29,dt)
-      const a=rand(v*33.24)*TAU
-      const px=x+r*Math.cos(a),py=y+r*Math.sin(a)
-      const h=Math.max(0,dt*(.233-dt))*1077
-      if(Math.max(Math.abs(px),Math.abs(py))>333)continue
-      oval(c,px+2,py+3,3,2,'#49221b73')
-      oval(c,px,py-h,2.44,2.13,'#ffd77b')
-    }
-  })
+  const dt=t-foley.pizzas[i]
+  const side=i===0?0:i%2?-1:1
+  const level=i===0?0:Math.floor((i-1)/2)
+  const fall=Math.max(0,-dt/.37)
+  const u=sat(1-fall)
+  // Continue the approach past the top of the tallest viewport. Hard
+  // clipping at the start of a beat makes boxes pop into portrait shots.
+  const above=Math.max(0,fall-1)
+  const bounce=dt<0?0:Math.exp(-24*dt)*Math.abs(Math.sin(34*dt))
+  const gap=(i?710:65)*(1-u*(.74+.26*u)+above*(.74+1.45*above))+13*bounce
+  const x=side*(203+fall*fall*154)
+  const y=i?-194:206
+  const z=level*carton.height+gap
+  const yaw=i?side*(.025*Math.cos(11.4*i)+.162*(1-u)+.045*bounce):-.045
+  return {x,y,z,yaw,dt,gap,level}
 }
 
-function steam(c:C,t:number){
-  c.save();c.globalCompositeOperation='screen'
-  for(let i=0;i<foley.pizzas.length;i++){
-    const [sx,sy]=seats[i],dt=t-foley.pizzas[i]
-    if(dt<.044)continue
-    const x=218*sx,y=218*sy+15
-    for(let j=0;j<3;j++){
-      const p=(i*2.91+j*2.89+dt*4.1)
-      const start=x+49*Math.sin(i*3+5*j)
-      const cloud=new Path2D()
-      cloud.moveTo(start,y)
-      cloud.bezierCurveTo(start+35*Math.sin(p),y-60,start-47*Math.cos(p),y-95,start+41*Math.cos(p),y-167)
-      const fog=tint(c,start,y,start,y-167,'#fff9e900','#fff2d029','#ffe5bd0c','#fffae100')
-      dissolve(c,ease(.055,.51,dt),()=>{
-        paint(c,cloud,null,19,fog);paint(c,cloud,null,7,fog)
-      })
+type Pose=ReturnType<typeof landing>
+type Camera=ReturnType<typeof deliveryView>
+const {half:r,height:h}=carton
+
+// Begin over the round pizza at the centre of the cup iris. Pull up and
+// tilt gradually so we can see the depth of the two stacks behind it.
+export function deliveryView(t:number){
+  const pull=ease(323.92,324.86,t),turn=ease(323.84,327.97,t)
+  const elevation=mix(1.372,.716,ease(323.74,326.07,t))
+  const spin=mix(.134,-.129,turn)
+  const sx=Math.sin(elevation),sz=Math.cos(elevation)
+  const zoom=mix(1.685,.938,pull)+.044*ease(326.14,328.41,t)
+  const centre=landing(0,t)
+  const follow=1-ease(323.975,324.696,t)
+  const dx=follow*centre.y*Math.sin(spin)
+  const dy=follow*((centre.z+31)*sz-centre.y*Math.cos(spin)*sx)+76*ease(324.14,327.23,t)
+  return {spin,sx,sz,zoom,dx,dy}
+}
+
+// Every face and shadow uses the same two axes on the tabletop and
+// the same height scale. A new carton rests on the previous lid.
+export function projectCarton(p:Pose,cam:Camera){
+  const {spin,sx,sz}=cam
+  const co=Math.cos(spin),si=Math.sin(spin)
+  const x=co*p.x-si*p.y,y=(si*p.x+co*p.y)*sx-p.z*sz
+  const a=p.yaw+spin
+  const u=Math.cos(a),v=Math.sin(a)
+  return {x,y,v,xx:u,xy:v*sx,yx:-v,yy:u*sx,sz}
+}
+type Axes=ReturnType<typeof projectCarton>
+function flat(c:C,f:Axes,z:number){
+  c.transform(f.xx,f.xy,f.yx,f.yy,0,-z*f.sz)
+}
+
+function shadow(c:C,f:Axes,p:Pose){
+  const a=sat(1-p.gap/436)
+  if(!a)return
+  c.save()
+  flat(c,f,-p.gap)
+  c.translate(7+.063*p.gap,12+.15*p.gap)
+  // Soft at a distance, tight to the folded lip as it lands.
+  for(let i=0;i<6;i++){
+    const margin=(i-1)*(2+.049*p.gap)
+    rect(c,-r-margin,-r-margin,2*(r+margin),2*(r+margin),6+Math.max(0,margin),
+      'rgba(40,13,6,'+(.165*a*a)+')')
+  }
+  c.restore()
+}
+
+function face(c:C,f:Axes,front:boolean,inside=false){
+  // Local x follows the fold. Local y starts at the lid and descends to
+  // the table. The near edge of the open carton hides the pizza correctly.
+  const side=(f.v>0?1:-1)*(inside?-1:1)
+  const sign=front?(inside?-1:1):side
+  const dx=front?f.xx:f.yx,dy=front?f.xy:f.yy
+  const x=sign*r*(front?f.yx:f.xx),y=sign*r*(front?f.yy:f.xy)
+  if(Math.abs(dx)<.002)return
+  c.save()
+  c.transform(dx,dy,0,f.sz,x,y-h*f.sz)
+  const fill=inside?tint(c,0,0,0,h,'#84461f','#5f331c','#371811'):
+    front?tint(c,-r,0,r,0,'#cc8647','#ffda91','#db9145'):
+    tint(c,0,-4,0,h,'#8c491f','#a75729','#683015')
+  rect(c,-r,0,2*r,h,2,fill,2.65,edge)
+  if(!inside){
+    rect(c,-r,.3,2*r,7,2,'#8c4a2896')
+    rect(c,-r+2,h-12,2*r-4,6,0,tomato)
+    for(const s of [-1,1]){
+      line(c,[s*(r-23),3],[s*(r-23),h-5],2,'#954e2c91')
+      for(let i=0;i<7;i++){
+        const x=s*(42+i*15)
+        rect(c,x-6,13+(i%2)*14,14,14,1,'#992f1dec')
+        rect(c,x-6,27-(i%2)*14,14,14,1,'#ffe4b9')
+      }
     }
+    paint(c,'M-27 0L-22 16Q0 23 22 16L27 0Z','#773820')
+    paint(c,'M-22 0L-19 11Q0 15 19 11L22 0Z','#eeb36a',2,edge)
+    line(c,[-r+3,2],[r-3,2],3,'#ffe1a0')
+    line(c,[-r+3,h-3],[r-3,h-3],1.6,'#ffe2a5')
+  }
+  c.restore()
+}
+
+// A little one-colour pizzeria stamp, printed directly on the lid.
+function stamp(c:C){
+  const paper='#ffe3a5'
+  oval(c,0,0,109,109,'transparent',0,4,tomato)
+  oval(c,0,0,98,98,tomato)
+  c.save();c.rotate(.33)
+  paint(c,'M-64 -35Q-59 -46 -49 -42Q-2 -69 62 -52Q77 -49 72 -39L11 78Q4 86 -3 79Z',paper)
+  paint(c,'M-70 -41Q-82 -48 -67 -60Q-1 -99 72 -66Q88 -59 78 -46Q75 -39 66 -44Q8 -69 -60 -37Q-66 -34 -70 -41Z',
+    paper,5,tomato)
+  for(const [x,y] of [[-25,-17],[24,-24],[4,20]])oval(c,x,y,13,13,tomato)
+  c.restore()
+  for(const s of [-1,1]){
+    for(let j=-1;j<=1;j++)line(c,[s*121,j*16],[s*(j===0?154:139),j*16],4,tomato)
+  }
+}
+
+function lid(c:C,f:Axes){
+  c.save();flat(c,f,h)
+  const kraft=tint(c,-184,-42,177,103,'#e4ae6c','#ffdb9e','#f4bf79','#cd8846')
+  rect(c,-r,-r,2*r,2*r,3,kraft,3.45,edge)
+  rect(c,-r+8,-r+8,2*r-16,2*r-16,3,null,2.5,'#ffe6ab')
+  rect(c,-r+17,-r+22,2*r-34,2*r-44,6,null,2.5,tomato)
+  for(const s of [-1,1]){
+    for(const x of [-1,1])line(c,[x*(r-3),s*(r-37)],[x*(r-34),s*(r-2)],3,'#8b542e')
+    for(let j=0;j<11;j++){
+      const x=(j-5)*24
+      rect(c,x-11,s*136-8,22,16,1,tomato)
+    }
+    rect(c,s*59-15,-113,30,9,4,'#512816')
+    line(c,[s*59-12,-113],[s*59+12,-113],2.43,'#ad733f')
+  }
+  stamp(c)
+  c.restore()
+}
+
+function openCarton(c:C,f:Axes,a:Art){
+  c.save();flat(c,f,0)
+  rect(c,-r,-r,2*r,2*r,2,'#8c4e29',2,edge)
+  c.restore()
+  face(c,f,true,true);face(c,f,false,true)
+  c.save();flat(c,f,8)
+  const liner=tint(c,-154,-156,126,170,'#dca162','#ffebb4','#fae6bb','#d9a25f')
+  rect(c,-178,-178,356,356,4,liner,3,edge)
+  c.fillStyle='#b93726ad'
+  for(let y=0;y<16;y++)for(let x=y%2;x<16;x+=2){
+    if((x-7.5)**2+(y-7.5)**2<=39)continue
+    c.fillRect(-176+x*22,-176+y*22,22,22)
+  }
+  spot(c,4,11,188,185,'#17070be8','#200901ce','#240b07b2','#31100a9a','#30150900')
+  c.restore()
+  // The first quarter of the atlas is the basil and mozzarella pizza.
+  const size=a.pizzeria.width/2
+  for(const z of [13,18,23]){
+    c.save();flat(c,f,z)
+    oval(c,0,0,157,157,z===13?'#643217':z===18?'#ac5a20':'#ca7733')
+    c.restore()
+  }
+  c.save();flat(c,f,28)
+  c.drawImage(a.pizzeria,0,0,size,size,-182,-182,364,364)
+  c.restore()
+  for(const s of [-1,1])for(const d of [-1,1]){
+    c.save();flat(c,f,h);c.scale(s,d)
+    pen(c,[[r,r],[r-37,r],[r,r-37]],'#efbb73',2.7,edge)
+    line(c,[r-31,r-2],[r-2,r-31],2.1,'#ffeab3')
+    c.restore()
+  }
+}
+
+function steam(c:C,t:number,f:Axes){
+  const age=t-foley.pizzas[0]
+  if(age<=0)return
+  c.save();c.globalCompositeOperation='screen'
+  const a=ease(0,.44,age)
+  for(let i=0;i<3;i++){
+    const phase=age*3.5+i*2.5
+    const x=(i-1)*69+14*Math.sin(phase*.6)
+    const y=x*f.xy-32*f.sz
+    const top=y-138*a-22*Math.sin(phase*.9)
+    const p=new Path2D()
+    p.moveTo(x,y)
+    p.bezierCurveTo(x+44*Math.sin(phase),y-56*a,x-53*Math.cos(phase),y-82*a,x+31*Math.cos(phase),top)
+    const mist=tint(c,x,y,x,top,'#fff3b600','#fff0c93a','#fff7d621','#ffe7bf00')
+    paint(c,p,null,14,mist);paint(c,p,null,4.5,mist)
   }
   c.restore()
 }
@@ -119,15 +205,26 @@ export function order(c:C,w:number,h:number,t:number,a:Art){
     c.beginPath();c.arc(x,y,r,0,TAU);c.clip()
   }
   board(c,w,h,t,a)
+  const camera=deliveryView(t)
   c.translate(x,y)
-  const zoom=track(t,[[323.71,1.027],[324.2,1.031],[325.34,.907,-.027],[327.44,.914,.064],[328.6,1.046]])
-  c.scale(k*zoom,k*zoom*.993)
-  c.rotate(.124-.021*(t-323.8)-.085*ease(327.36,328.49,t))
-  tray(c)
-  for(let i=0;i<9;i++){
-    const show=i?ease(-.338,-.231,t-foley.pizzas[i]):1
-    dissolve(c,show,()=>pie(c,t,i,a))
+  c.scale(k*camera.zoom,k*camera.zoom)
+  c.translate(camera.dx,camera.dy)
+  // Stack each column from the table up. The unboxed pie
+  // remains in the near tray throughout the tilt.
+  for(let j=1;j<=foley.pizzas.length;j++){
+    const i=j%foley.pizzas.length
+    const p=landing(i,t)
+    const f=projectCarton(p,camera)
+    const low=f.y+r*(Math.abs(f.xy)+Math.abs(f.yy))
+    if(y+(low+camera.dy)*k*camera.zoom<-4)continue
+    c.save()
+    c.translate(f.x,f.y)
+    shadow(c,f,p)
+    if(!i)openCarton(c,f,a)
+    face(c,f,false);face(c,f,true)
+    if(i)lid(c,f)
+    else steam(c,t,f)
+    c.restore()
   }
-  steam(c,t)
   c.restore()
 }

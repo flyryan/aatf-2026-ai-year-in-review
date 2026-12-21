@@ -16,14 +16,14 @@ import {type C,windowed,sheet} from './stage.ts'
 export const assets:Record<string,string[]>={
   riemann:['sidereal','alba','travertine','olympus','keys','grove','parterre','figurehead','highcloud','oak'],
   october:['desk','sky-catcher'],august:['earth'],
-  'november/finale':['evening-room','gamer','links','headland','mill-house','margherita','pizzeria','plinth','lab','switchboard']
+  'november/finale':['evening-room','gamer','links','headland','mill-house','pizzeria','plinth','lab','switchboard']
 }
 export const shots:Record<number,string[]>={
   272:['sidereal'],278:['sidereal','desk','oak','switchboard'],285:['sidereal','oak','desk','switchboard'],
   288:['desk','switchboard','oak','sidereal','sky-catcher','earth'],295:['sidereal','earth','sky-catcher','plinth'],
   301:['earth','sidereal','plinth'],305:['plinth'],309:['plinth','evening-room','gamer','links','headland','mill-house'],
-  314:['plinth','evening-room','gamer','links','headland','mill-house','margherita','pizzeria'],
-  324:['links','headland','mill-house','margherita','pizzeria','plinth'],328:['margherita','pizzeria','plinth','lab'],334:['lab','plinth']
+  314:['plinth','evening-room','gamer','links','headland','mill-house','pizzeria'],
+  324:['links','headland','mill-house','pizzeria','plinth'],328:['pizzeria','plinth','lab'],334:['lab','plinth']
 }
 export function leaveCity(c:CanvasRenderingContext2D,w:number,h:number,t:number,draw:()=>void){
   const {dx,dy,zoom}=flight(w,h,t)

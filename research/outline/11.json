@@ -560,9 +560,12 @@
         "option": 20,
         "seconds": 4,
         "line": "An AI agent bought pizza by bank transfer.",
-        "move": "Nine mini pizzas fill a box after the customer authorizes the purchase.",
-        "sound": "Fold the lid back and land nine soft beats in the box."
-      }
+        "move": "One margherita fills an open carton. Eight more boxes land in two stacks behind it.",
+        "sound": "Match the open carton to the first plucked note. Let the next eight cartons land alternately on the left and right."
+      },
+      "notes": [
+        "The Guardian reported nine mini margheritas. The two stacks illustrate the size of the order. The packaging is illustrative."
+      ]
     },
     {
       "title": "Anthropic delayed its next training run by at least six weeks",

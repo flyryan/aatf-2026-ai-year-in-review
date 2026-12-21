@@ -36,7 +36,7 @@
     {"id": "record", "start": 329, "option": 12, "day": "25", "hold": 3.5},
     {"id": "link", "start": 334, "option": 45, "day": "25", "hold": 4.96},
     {"id": "putt", "start": 342, "option": 4, "day": "26", "hold": 9.19},
-    {"id": "pizza", "start": 352, "option": 20, "day": "27", "hold": 3.25},
+    {"id": "pizza", "start": 352, "option": 20, "day": "27", "hold": 3.52},
     {"id": "delay", "start": 356, "option": 7, "day": "30", "hold": 4.7},
     {"id": "lab", "start": 362, "option": 8, "day": "30", "hold": 4.53}
   ]
