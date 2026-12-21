@@ -145,6 +145,8 @@ export const office:Shot=(c,w,h,time,a,low)=>{
   const f=deskView(w,h,t)
   const span=Math.max(560,h/w*696)
   const {lift,reach,grip}=plateMotion(t,span)
+  c.save()
+  c.imageSmoothingQuality='medium'
   enter(c,f,a.desk)
   c.scale(1.25,1.25)
   // The lamp and the patch of light on the desk have separate falloffs.
@@ -159,6 +161,7 @@ export const office:Shot=(c,w,h,time,a,low)=>{
   stand(c)
   plate(c,lift,t)
   for(const sign of [-1,1])clamp(c,sign*195,lift,grip,reach,span)
+  c.restore()
   c.restore()
   c.restore()
   motes(c,w,h,t,groove(w,h,t),Math.min(w,h)*.78)

@@ -6,7 +6,6 @@ import {halo,sparkle} from '../../riemann/light.ts'
 
 export {portrait,rand}
 export {line,halo,sparkle,track,dissolve,pen} from '../../riemann/light.ts'
-export {source}
 export const outline='#24151a'
 export const metal=['#44251a','#9f5b25','#ffcb78','#fff2b7','#e59946','#86431d','#39241e']
 
@@ -25,7 +24,19 @@ export function rule(c:C,x:number,y:number,w:number,h:number,r:number,ink:Ink|nu
 export function back(c:C,im:HTMLImageElement,w:number,h:number,u:number,v:number,z:number){
   const wide=Math.max(w,h*im.width/im.height)*z
   const high=wide*im.height/im.width
+  c.save()
+  c.imageSmoothingQuality='medium'
   c.drawImage(source(im),(w-wide)*u,(h-high)*v,wide,high)
+  c.restore()
+}
+
+// Match the sampling in June. At the lip of the socket several copper
+// traces share a pixel, and both cameras must see the same filtered die.
+export function chip(c:C,im:HTMLImageElement,width:number){
+  c.save()
+  c.imageSmoothingQuality='medium'
+  c.drawImage(source(im),-width/2,-width/2,width,width)
+  c.restore()
 }
 
 export function screw(c:C,x:number,y:number,r:number){

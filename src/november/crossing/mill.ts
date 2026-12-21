@@ -208,8 +208,9 @@ function lightMill(c:C,age:number){
 export const mill:Shot=(c,w,h,time,a,low)=>{
   const t=low?hit.land+2.4:time
   const f=finalView(w,h,t)
-  const state=game(c,f,{board:a.board,plaster:a.plaster},'november',t,low)
   c.save()
+  c.imageSmoothingQuality='medium'
+  const state=game(c,f,{board:a.board,plaster:a.plaster},'november',t,low)
   lens(c,f)
   lightMill(c,state.finish)
   c.restore()

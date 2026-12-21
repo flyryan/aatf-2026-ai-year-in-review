@@ -2,7 +2,7 @@ import {type C,type Point,type as text,TAU,ease,mix,oval,paint,pulse,spot,tint,w
 import {pins} from '../../june/package.ts'
 import {filament} from '../../july/frame.ts'
 import {rackView} from './elements.ts'
-import {focus,track,dissolve,line,halo,shine,rule,screw,source} from './stage.ts'
+import {focus,track,dissolve,line,halo,shine,rule,screw,chip} from './stage.ts'
 import type {Shot} from '../art.ts'
 import {hit} from './timing.ts'
 
@@ -184,7 +184,7 @@ export const silicon:Shot=(c,w,h,t,a)=>{
   c.scale(v.k,v.k*v.tilt)
   c.rotate(v.angle)
   fan(c,t)
-  c.drawImage(source(a.chip),-500,-500,1000,1000)
+  chip(c,a.chip,1000)
   traces(c,t)
   field(c,t)
   const u=ease(98.91,99.691,t)

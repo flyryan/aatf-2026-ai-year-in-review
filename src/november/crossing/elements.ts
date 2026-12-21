@@ -1,6 +1,6 @@
 import {type C,type Ink,type Point,type as text,TAU,ease,mix,oval,paint,pulse,spot,tint} from '../../overture/paint.ts'
 import {instruments} from '../../october/comparison.ts'
-import {focus,back,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './stage.ts'
+import {focus,back,chip,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './stage.ts'
 import type {Shot} from '../art.ts'
 import {hit} from './timing.ts'
 
@@ -271,7 +271,7 @@ export const rack:Shot=(c,w,h,t,a)=>{
     c.save()
     c.translate(...center(3))
     c.clip(cut(c,101,14,null))
-    c.drawImage(a.chip,-101,-101,202,202)
+    chip(c,a.chip,202)
     c.restore()
   }
   for(let i=0;i<(neon?4:3);i++)tile(c,i,t,w,h)
