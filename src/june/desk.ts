@@ -6,7 +6,7 @@ import {blink} from '../february/desk.ts'
 import {studyRoom} from '../may/study.ts'
 import {lens} from '../march/camera.ts'
 import {dust} from './camera.ts'
-import {slope,scale,trackY,nose,exit,deskCamera} from './framing.ts'
+import {slope,scale,trackY,nose,deskPost,deskCamera} from './framing.ts'
 import {type JuneArt} from './art.ts'
 import {bevel,consist,rail,signal} from './train.ts'
 import {cues,departDistance} from './timing.ts'
@@ -203,7 +203,7 @@ export function railway(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   c.transform(scale,slope*scale,0,scale,0,375)
   rail(c,(f.left-50)/scale,(f.left+f.width+50)/scale,0,true)
   c.restore()
-  signal(c,exit+37,trackY(exit+37)-126,.51,1-ease(cues.green-.095,cues.green+.105,t))
+  signal(c,deskPost,1-ease(cues.green-.095,cues.green+.105,t))
   c.save();c.transform(scale,slope*scale,0,scale,front,trackY(front))
   consist(c,a,travel,(f.left-front-30)/scale,(f.left+f.width-front+30)/scale)
   c.restore()

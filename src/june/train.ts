@@ -7,13 +7,20 @@ const ink='#191721'
 export const bevel=['#593220','#be8951','#fce5a9','#bd8953','#714124','#33212a']
 const metal=['#15202c','#38565b','#88a5a0','#26434b','#112733','#09151f']
 export const tieSpacing=47,driverRadius=30.45
+// Track coordinates start at the near wheel contact. The sleepers reach
+// back to -40, just shy of the ledge carrying the signal's foot.
+const farEdge=-43
+export function signalMount(x:number,trackY:number,trackScale:number,scale:number){
+  const foot=trackY+farEdge*trackScale
+  return {x,y:foot-204*scale,scale,foot}
+}
 
 export function rail(c:C,left:number,right:number,travel:number,toy:boolean){
   const l=Math.floor((left-travel-75)/tieSpacing),r=Math.ceil((right-travel+71)/tieSpacing)
   c.save()
   if(!toy){
     c.fillStyle=tint(c,0,-42,0,80,'#273040','#312730','#1d202c','#191d29')
-    c.fillRect(left,-43,right-left,100)
+    c.fillRect(left,farEdge,right-left,57-farEdge)
   }
   // The contact patch of the near wheels is exactly y=0. The second
   // rail sits further from the lens and a little higher in the picture.
@@ -140,7 +147,7 @@ export function consist(c:C,a:JuneArt,travel:number,left:number,right:number,red
   }
 }
 
-export function signal(c:C,x:number,y:number,s:number,stop:number){
+export function signal(c:C,{x,y,scale:s}:ReturnType<typeof signalMount>,stop:number){
   c.save();c.translate(x,y);c.scale(s,s)
   const brass=tint(c,-13,0,14,0,...bevel)
   const base=tint(c,-20,0,23,0,...metal)
