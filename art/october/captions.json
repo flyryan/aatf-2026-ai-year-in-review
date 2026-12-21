@@ -25,14 +25,15 @@
     "action": "September’s firefly browses pages inside a sealed bell jar. It can no longer reach live sites."
   },
   "library": {
-    "stamp": "October 6, 2026",
+    "stamp": "August 1  ·  Two months earlier",
     "lines": [
-      "In August, an OpenAI",
-      "model made ten",
-      "advances in math and",
-      "computer science."
+      "OpenAI reported",
+      "*10 advances",
+      "in math and",
+      "computer science",
+      "from one AI model."
     ],
-    "action": "Skunky looks up from ten August papers. The brass skylight over the library opens."
+    "action": "Ten points of light rise from the August report. Skunky follows them with his eyes as the skylight opens."
   },
   "deluge": {
     "stamp": "October 6, 2026",
@@ -47,27 +48,27 @@
     "stamp": "OpenAI  ·  October 6",
     "lines": [
       "On average, each",
-      "result took as much",
+      "result used as much",
       "computing power as",
-      "*three hours",
-      "of ChatGPT Pro",
-      "thinking."
+      "running ChatGPT Pro",
+      "*for three hours."
     ],
     "action": "The clock turns through three hours to show the average amount of computing power used per result."
   },
   "colors": {
     "stamp": "Problem 158  ·  October 6",
     "lines": [
-      "Can you color an",
-      "endless sheet so",
-      "points an inch apart",
-      "never match?"
+      "Can you cover an",
+      "endless sheet in",
+      "*five colors",
+      "so points an inch",
+      "apart never match?"
     ],
     "action": "A compass finds two points of the same color exactly one inch apart.",
     "detailAt": 59.5,
     "detail": [
-      "The AI proved five colors",
-      "aren’t enough."
+      "The AI proved there’s always",
+      "a matching pair."
     ]
   },
   "witness": {
@@ -102,25 +103,25 @@
   "strip": {
     "stamp": "Folder 003  ·  October 6",
     "lines": [
-      "We can estimate",
-      "how many primes",
-      "lie below a",
-      "given number."
+      "The four primes",
+      "below 10 are",
+      "*2, 3, 5 and 7."
     ],
     "detailAt": 85.66,
     "detail": [
-      "How far off can we be?"
+      "For huge numbers, how well",
+      "can we estimate that count?"
     ],
     "action": "Two edges close in on a line of stars.",
     "follow": {
       "at": 89,
       "stamp": "Folder 003  ·  October 6",
       "lines": [
-        "One paper proved the",
+        "One AI paper proved the",
         "*quasi-Riemann",
         "*hypothesis,",
-        "tightening the limit",
-        "on that error."
+        "putting a tighter limit",
+        "on the possible error."
       ],
       "detailAt": 93.92,
       "detail": [
@@ -133,8 +134,9 @@
   "withdrawal": {
     "stamp": "Folder 032  ·  October 7 update",
     "lines": [
-      "One geometry proof",
-      "used +1 instead of −1."
+      "A separate geometry",
+      "proof used +1",
+      "instead of −1."
     ],
     "action": "A red line crosses out the plus one. Three papers in group 032 get withdrawal stamps. Folder 003 stays open.",
     "quiet": true,

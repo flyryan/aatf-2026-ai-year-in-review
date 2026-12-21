@@ -75,8 +75,8 @@ function field(c:C,t:number){
   }
   c.drawImage(glass,-360,-360,720,720)
 }
-function pin(c:C,x:number,y:number,heat:number){
-  c.save();c.translate(x,y)
+function pin(c:C,x:number,y:number,heat:number,seat:number){
+  c.save();c.translate(x,y);c.scale(1-.39*seat,1-.39*seat)
   oval(c,3,6,25,25,'#0f1026ae')
   oval(c,0,0,23,23,tint(c,-21,-4,22,9,...metal),0,2.72,'#321d1f')
   oval(c,0,0,15,15,'#0a2532',0,1.5,'#fbeca5')
@@ -112,9 +112,10 @@ function ruler(c:C,t:number){
     edge(c,[x,-9],[x,i%4?-2:6],i%4?1.45:2.31,'#4c311e')
   }
   c.restore()
-  pin(c,first.x,first.y,.16+.84*pulse(t,55.967,.29)+lock)
+  const seat=ease(contact+.043,contact+.402,t)
+  pin(c,first.x,first.y,.08+.92*pulse(t,55.967,.24)+lock,seat)
   const x=mix(first.x,mark.x,v),y=mix(first.y,mark.y,v)
-  pin(c,x,y,spotlight*.25+lock)
+  pin(c,x,y,spotlight*.08+lock,seat)
   alpha(c,ease(56.94,57.53,t),()=>{
     const mid:Point=[(x+first.x)/2,Math.min(y,first.y)-64]
     c.save()
@@ -134,21 +135,23 @@ export function plane(c:C,t:number){
   v.addColorStop(0,'#dffff514');v.addColorStop(.7,'#13112d29');v.addColorStop(1,'#030e20c5')
   oval(c,0,0,317,317,v)
   const pair=ease(59.24,59.86,t)
-  alpha(c,.63*pair,()=>{
+  alpha(c,.73*pair,()=>{
     c.fillStyle='#031729'
     c.fillRect(-320,-320,640,640)
   })
   for(const {x,y,ink} of [first,second]){
     const arrive=x<0?55.62:contact-.21
     const hit=ease(arrive,arrive+.45,t)
-    const flash=pulse(t,arrive+.21,.247)
+    const flash=pulse(t,arrive+.21,.129)
     alpha(c,hit,()=>{
       c.save();c.translate(x,y)
-      const scale=1+.146*hit+.081*Math.sin(3*(t-arrive))+.29*flash
+      const same=ease(contact-.12,contact+.381,t)
+      const scale=1+.123*hit+.059*Math.sin(3*(t-arrive))*(1-same)+.214*flash+.168*same
       c.scale(scale,scale)
       cell(c,0,0,ink,side)
       paint(c,hexagon(0,0,side),null,3.6,'#fff1b9')
-      alpha(c,.25+.75*flash,()=>{
+      alpha(c,.63*same,()=>paint(c,hexagon(0,0,side-3.6),'#04ceba'))
+      alpha(c,.081+.561*flash,()=>{
         c.globalCompositeOperation='screen'
         spot(c,0,0,97,97,'#aefffc','#39ffebbb','#19eacd00')
       })
