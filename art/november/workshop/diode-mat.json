@@ -1,0 +1,8 @@
+{
+  "prompt": "ONE gorgeous top-down 90-degree flat lay background painting in the hand-inked animated film style of these reference images. Fine dark outline, gouache paint strokes, old petrol green and brass. Directly overhead looking exactly DOWN on an engineer's electronics workbench. Rich patina. A worn deep blue-green cutting mat with faint extremely subtle precise drafting grid, under warm mellow glowing autumn daylight slanting down from the top right. Keep 80 percent of the image COMPLETELY EMPTY, pristine large clear illuminated space centred at x=60%, y=50% where animators will put machines. Very close to the picture edges ONLY we see the warm dark wood grain of the bench, a short lead of copper wire curving in, tiny components, burnished brass tweezers, wire cutters and a little bit of a soldering iron at the far left. The bottom right corner has the shadow of a plant. Dark around the outer edges. No characters, no phones or circuit boards, no hands, frames, emblems or panels. No signs, words, symbols, letters or numerals whatsoever. Image is a clean single empty animation background, not photographic and never 3D.",
+  "refs": ["masters/october-people-archive.png", "masters/october-people-bench.png", "masters/september-folio.png"],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1820
+}

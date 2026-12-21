@@ -1,0 +1,35 @@
+{
+  "masters": [
+    {
+      "name": "winter-bench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "83543b4743194f53cc7360060fe0a6510dc10494457aac392d4a6105fd3b5877",
+      "costUSD": 0.077904
+    },
+    {
+      "name": "relay-bench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "0a87a2f7a1ceeed831486b341b30d0c1c621d69c7ecd0599567cf63dba9c3634",
+      "costUSD": 0.073143
+    },
+    {
+      "name": "diode-mat",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "d846a3c60f31674927b337ac7df24d214fea6cea3da3b06681a8ff68a8fb4808",
+      "costUSD": 0.0728445
+    }
+  ],
+  "totalUSD": 0.2238915
+}
