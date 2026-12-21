@@ -233,8 +233,11 @@ function ripple(c:C,w:number,h:number,t:number){
   const k=Math.min(w*.72,h*.87)
   const x=mix(w*.662,.448*w,ease(103.99,105.85,t)),y=h*.729
   const image=reflected??=sheet(680,480)
+  // The bottom row supplies the very first ripple. Clear it as well on
+  // repeated seeks, before moving the origin to the foot of the bell.
+  image.resetTransform()
+  image.clearRect(0,0,image.canvas.width,image.canvas.height)
   image.setTransform(2,0,0,2,340,445)
-  image.clearRect(-170,-224,340,241)
   bell(image,t)
   c.save()
   c.globalCompositeOperation='screen'
