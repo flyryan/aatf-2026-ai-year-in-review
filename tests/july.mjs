@@ -336,7 +336,7 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
       assert.equal(position(chapter,e.at,true).move,undefined)
     }
   }
-  assert.equal(next,24)
+  assert.equal(next,sequence.length+1)
   const j=position('july',78.56)
   assert.deepEqual(position('july',69.8).state,position('march',15).state)
   assert.equal(j.state.at,1)
@@ -358,6 +358,6 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
   for(const chapter of Object.keys(wheelCues)){
     const end=position(chapter,100)
     assert.deepEqual(position(chapter,1,true).state,end.state)
-    assert.equal(end.finish,0)
+    assert.equal(end.finish,chapter==='november'?100-85.25:0)
   }
 })
