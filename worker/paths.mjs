@@ -6,10 +6,18 @@ const types={
   webp:'image/webp',avif:'image/avif',jpg:'image/jpeg',png:'image/png',
   svg:'image/svg+xml',otf:'font/otf',woff2:'font/woff2',m4a:'audio/mp4',mp4:'video/mp4'
 }
-export function asset(path){
-  const match=/^\/film\/([a-f0-9]{64})\/((?:[a-z]+\/)?[\w-]+\.([a-z0-9]+))$/.exec(path)
-  if(!match||!Object.hasOwn(types,match[3]))return
-  const [,hash,name,ext]=match
+// Check the same allowlist before reading a local file and before serving it.
+// Only November's two artwork folders need an extra level of nesting.
+export function filmType(name){
+  const ext=/^(?:[a-z]+\/)?[\w-]+\.([a-z0-9]+)$/.exec(name)?.[1]??
+    /^november\/(?:workshop|finale)\/[\w-]+\.(avif|webp)$/.exec(name)?.[1]
+  if(!ext||!Object.hasOwn(types,ext))return
   if(ext==='html'&&name!=='index.html')return
-  return {hash,name,type:types[ext],key:path.slice(1)}
+  return types[ext]
+}
+export function asset(path){
+  const match=/^\/film\/([a-f0-9]{64})\/(.+)$/.exec(path)
+  if(!match)return
+  const [,hash,name]=match,type=filmType(name)
+  if(type)return {hash,name,type,key:path.slice(1)}
 }

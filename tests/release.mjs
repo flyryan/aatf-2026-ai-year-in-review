@@ -38,6 +38,29 @@ test('Only immutable public film paths and supported types can be stored',()=>{
   assert.equal(asset('/film/test/index.html'),undefined)
 })
 
+test('Only the November workshop and finale can serve nested WebP and AVIF artwork',async()=>{
+  const hash='a'.repeat(64),base='/film/'+hash+'/'
+  for(const folder of ['workshop','finale'])for(const ext of ['webp','avif']){
+    const name='november/'+folder+'/scene-1.'+ext,path=base+name
+    const key=path.slice(1),type='image/'+ext
+    assert.deepEqual(asset(path),{hash,name,key,type})
+    const bucket={head:async requested=>{
+      assert.equal(requested,key)
+      return {size:123,httpEtag:'"art"'}
+    }}
+    const req=new Request('https://2026.aatf.ai'+path,{method:'HEAD'})
+    const res=await film.fetch(req,{RELEASES:bucket},{})
+    assert.equal(res.status,200)
+    assert.equal(res.headers.get('Content-Type'),type)
+    assert.equal(res.headers.get('Content-Length'),'123')
+  }
+  for(const name of [
+    'november/workshop/index.html','november/finale/score.m4a','november/finale/scene.mp4',
+    'november/workshop/script.js','november/finale/scene.svg','november/finale/more/art.avif',
+    'november/workshop/../art.webp','november/private/art.webp','october/workshop/art.webp'
+  ])assert.equal(asset(base+name),undefined,name)
+})
+
 test('The interview serves byte ranges for inline video seeks without changing the audio route',async()=>{
   const path='/film/'+'1'.repeat(64)+'/riemann/numberphile.mp4'
   assert.equal(asset(path).type,'video/mp4')

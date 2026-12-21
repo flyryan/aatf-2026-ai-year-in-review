@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
-import {asset} from '../worker/paths.mjs'
+import {asset,filmType} from '../worker/paths.mjs'
 
 // Start from the page, never from a recursive directory upload. A stray
 // .env, private storyboard or unapproved chapter cannot enter the release.
@@ -9,7 +9,7 @@ export function filmFiles(root='working/overture/site'){
   const files=new Map(),paths=new Map()
   function add(name,contents){
     if(paths.has(name))return paths.get(name)
-    if(!/^(?:[a-z]+\/)?[\w-]+\.[a-z0-9]+$/.test(name))throw Error('Invalid film path '+name)
+    if(!filmType(name))throw Error('Invalid film path '+name)
     let bytes=contents??readFileSync(join(root,name))
     if(name.endsWith('.css')){
       bytes=Buffer.from(bytes.toString().replace(/url\(\.\.\/(fonts\/[\w.-]+)\)/g,(_,font)=>'url('+add(font)+')'))
