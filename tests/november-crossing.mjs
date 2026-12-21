@@ -93,7 +93,12 @@ test('The sails make a complete turn in frame, starting from rest only once the 
   near(sailPhase(4.704)-sailPhase(0),Math.PI*2,.0015)
   for(let i=0;i<286;i++)for(const [w,h] of sizes){
     const f=finalView(w,h,hit.land+i/60)
-    inShot(f,vane(i/60,0,0),65)
+    const axis=vane(i/60,0,0)
+    inShot(f,axis,65)
+    if(w/h<1.12){
+      const [,y]=at(f,...axis)
+      assert.ok(y-65*w/f.width>h*.3,'The sail should clear the portrait headline')
+    }
   }
 })
 

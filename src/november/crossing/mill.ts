@@ -19,7 +19,10 @@ export function finalView(w:number,h:number,t:number){
   const close=shot(w,h,x,y,p?Math.max(62,a*126):Math.max(109,a*69),p?.5:.71,p?.631:.502)
   if(t<81.81)return dolly(close,wait,x,y,ease(80.28,81.81,t))
   if(t<=82.15)return wait
-  const roll=shot(w,h,833,p?212:192,p?Math.max(216,304*a):Math.max(359,243*a),p?.5:.702,p?.649:.505)
+  // On a square tablet the headline extends above the tower. Hold the
+  // rotor axis at the same height as on a phone as the bridge approaches.
+  const roll=p?shot(w,h,833,132,Math.max(216,333*a),.5,.488):
+    shot(w,h,833,192,Math.max(359,243*a),.702,.505)
   if(t<84.57)return dolly(wait,roll,833,221,ease(82.15,83.98,t))
   const age=t-hit.land
   const span=track(age,[[-.68,1.18],[1.15,1.077,-.038],[3.52,1.016,-.042],[4.74,.886,-.071],[6.05,.73]])
@@ -41,8 +44,8 @@ export function lensOfGlass(w:number,h:number,t:number){
   return {x:u,y:v,r:r*w/view.width}
 }
 
-// January's front elevation projects the actual axle, not the centre of
-// the roof. Keep the light on one lattice joint for a complete revolution.
+// Project the axle through January's front elevation and hold the light
+// on one lattice joint for a complete revolution.
 export function sailPhase(age:number){
   const t=Math.max(0,age)
   return -atRest+1.47*(t-.43*(1-Math.exp(-t/.43)))
