@@ -124,6 +124,14 @@ export function wake(c:C,cam:Orbit,list:Visible[]){
   c.restore()
 }
 
+// Bloom from the seal before the shelves light. The broad tail is still
+// luminous well before its centre, so giving it a hard start flashed the
+// entire wall for a frame just before the impact.
+export function bloom(dt:number){
+  const peak=pulse(dt,.084,.081),tail=pulse(dt,.24,.461)
+  return windowed(dt,-.183,.014,1.22,1.57)*(peak+.36*tail)
+}
+
 export function flash(c:C,cam:Orbit){
   const {t,reaction}=cam,k=cam.focal/cam.distance
   const dt=t-(reaction?answer:release)
@@ -136,9 +144,9 @@ export function flash(c:C,cam:Orbit){
       star(c,x,y,k*(11+31*surge))
     })
   }
-  if(dt<-.061||dt>1.57)return
-  const peak=pulse(dt,.084,.081),tail=pulse(dt,.24,.461)
-  const power=(reaction?.56:1)*(peak+.36*tail)
+  const power=(reaction?.56:1)*bloom(dt)
+  if(!power)return
+  const peak=pulse(dt,.084,.081)
   const m=folio(t)
   const p=reaction?cam.arc(axis,424-rise,22):cam.flat(...m.page(.88*(1-ease(-.01,.357,dt)),.536,3,m.opening*.68))
   const s=(reaction?.276:1)*cam.focal/p.depth

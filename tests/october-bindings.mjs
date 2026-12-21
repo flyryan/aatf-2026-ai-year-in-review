@@ -7,7 +7,7 @@ import {glass} from '../src/october/cupola.ts'
 import {doorway} from '../src/october/comparison.ts'
 import {jacket} from '../src/october/cases.ts'
 import {margin} from '../src/october/margins.ts'
-import {ring} from '../src/october/resonance.ts'
+import {bloom,ring} from '../src/october/resonance.ts'
 import {folioPose} from '../src/october/folio.ts'
 import {stageTime,ids} from '../src/october/timing.ts'
 import captions from '../art/october/captions.json' with {type:'json'}
@@ -15,6 +15,17 @@ import captions from '../art/october/captions.json' with {type:'json'}
 const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
 const length=(p,q)=>Math.hypot(...p.map((x,i)=>x-q[i]))
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.0001,a+' vs '+b)
+
+test('the ETH burst builds continuously into the impact and dies away before the pullback',()=>{
+  assert.equal(bloom(-.19),0)
+  assert.ok(bloom(-.13)>0)
+  assert.ok(bloom(.084)>1)
+  assert.equal(bloom(1.58),0)
+  for(let frame=-15;frame<0;frame++){
+    const d=bloom((frame+1)/60)-bloom(frame/60)
+    assert.ok(d>=0&&d<.18)
+  }
+})
 
 test('both passes through the glass follow its actual rim until it clears all four corners',()=>{
   for(const [w,h] of screens)for(const cut of [164,195]){
