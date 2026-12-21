@@ -7,10 +7,26 @@ import {center,crossing,marbleLens,pitch,plane,project,rise,sections,wheelPose} 
 import {direction} from '../src/windmill/rolling.ts'
 import {bellPose} from '../src/windmill/bells.ts'
 import {tapPoint} from '../src/windmill/guide.ts'
+import {at,cuts,overlap,revealAt} from '../src/september/timing.ts'
+import {position} from '../src/windmill/film.ts'
+import cues from '../art/windmill/cues.json' with {type:'json'}
 
 const near=(a,b,eps=1e-7)=>assert.ok(Math.abs(a-b)<eps,`${a} vs ${b}`)
 const same=(a,b)=>a.forEach((n,i)=>near(n,b[i]))
 const turn=Math.PI/2
+
+test('September shows the marble at the November starting point before the page opens',()=>{
+  const book=cuts.indexOf(at.fermat)
+  const last=cues.september.at(-1)
+  const arrival=last.at+last.duration
+  assert.ok(revealAt[book]-arrival>=.1)
+  assert.ok(cuts[book]+overlap[book]-revealAt[book]>1)
+  for(const t of [arrival,revealAt[book],at.fermat]){
+    const landed=position('september',t)
+    assert.deepEqual(landed.state,position('november',0).state)
+    assert.equal(landed.move,undefined)
+  }
+})
 
 test('the Blender tray, lip heights and tap centers share one orthographic projection',()=>{
   const [a,b,c,d]=plane
