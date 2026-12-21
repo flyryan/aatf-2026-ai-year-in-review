@@ -32,7 +32,7 @@ def decode(path, start=0, duration=duration):
 
 def prefix(path):
     return subprocess.check_output([
-        "ffmpeg", "-v", "error", "-i", str(path), "-t", "871",
+        "ffmpeg", "-v", "error", "-i", str(path), "-t", str(start-2),
         "-c:a", "pcm_s24le", "-f", "hash", "-"
     ])
 
@@ -91,4 +91,10 @@ check_cut(player, "aac", preview)
 for at in (times["printer"]+.15, times["genie"]+4.1):
     a = round(at*sr)
     assert power(effects[a:a+sr]) > 1.5*power(music[a:a+sr])
-print("Verified the 14:31 unchanged prefix, two-second pickup, 3:39 chapter and 18:12 authoring master.")
+
+def clock(seconds):
+    return f"{seconds//60}:{seconds%60:02d}"
+
+
+print(f"Verified the {clock(start-2)} unchanged prefix, two-second pickup, "
+      f"{clock(duration)} chapter and {clock(start+duration)} authoring master.")

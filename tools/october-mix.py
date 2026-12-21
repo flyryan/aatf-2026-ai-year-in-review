@@ -83,7 +83,7 @@ def assemble(audio):
         # Previously, even before the release packager removes the overlap.
         subprocess.run([
             *ffmpeg, "-i", str(wav), "-c:a", "aac", "-profile:a", "aac_low",
-            "-b:a", "176k", "-movflags", "+faststart", str(aac)
+            "-b:a", "166k", "-movflags", "+faststart", str(aac)
         ], check=True)
         length(aac, start+duration)
         intro = root/"public/previously/intro.m4a"
