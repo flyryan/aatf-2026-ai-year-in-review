@@ -229,8 +229,14 @@ elif sheet or opts.september or opts.august or opts.july or opts.june or opts.ma
         # independently seekable on the authoring clock, too.
         edit=json.loads(Path("art/riemann/edit.json").read_text())
         starts={s['id']:s['start'] for s in sheet['shots']}
-        if starts['unforced']-starts['riemann']!=edit['duration']:
-            raise ValueError("Check the Riemann edit against the November cue sheet")
+        # November keeps flying after the standalone feature. Its extra
+        # bars belong entirely to the city, after the last internal cut.
+        desk,city,*_=sheet['inserts']
+        elapsed=city['at']+desk['seconds']-starts['riemann']
+        if not max(edit['cuts'].values())<=elapsed<=edit['duration']:
+            raise ValueError("The city extension must follow the last Riemann cut")
+        if starts['unforced']-starts['riemann']!=edit['duration']+city['seconds']:
+            raise ValueError("Check the extended Riemann edit against the November cue sheet")
         feature=sheet['start']+starts['riemann']-offset
         points.extend(feature+t for t in edit['cuts'].values() if t>0)
     extra=["-force_key_frames",",".join(map(str,sorted(points)))]

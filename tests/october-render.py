@@ -53,7 +53,9 @@ def check(portrait, month="october"):
     if month == "november":
         feature = json.loads(Path("art/riemann/edit.json").read_text())
         starts = {shot["id"]: shot["start"] for shot in shots}
-        assert starts["unforced"]-starts["riemann"] == feature["duration"]
+        city = edit["inserts"][1]
+        assert city["seconds"] == 4
+        assert starts["unforced"]-starts["riemann"] == feature["duration"]+city["seconds"]
         assert meta["format"]["tags"]["comment"] == Path("art/riemann/credit.txt").read_text().strip()
         for name, t in feature["cuts"].items():
             assert round((starts["riemann"]+t)*60) in keys, name
