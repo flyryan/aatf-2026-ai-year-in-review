@@ -1,27 +1,27 @@
-// Only stage the approved player and its media. The default Vite build,
+// Only stage the selected player and its media. The default Vite build,
 // public directory and research archive also contain other projects.
-import october from '../art/october/cues.json' with {type:'json'}
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels,observatory} from '../src/october/art.ts'
-import {featureDir,master,filmCover,pages,iso,lead} from './previously-film.mjs'
+import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit} from './previously-film.mjs'
 import { chromium } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const editions=['opening','january','february','march','april','may','june','july','august','september','october']
+const editions=['opening','january','february','march','april','may','june','july','august','september','october','november']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
 const name=cut[0].toUpperCase()+cut.slice(1)
 const film=process.argv.includes('--film')
-const localDuration={opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S',august:'PT11M13S',september:'PT14M33S',october:iso(october.start+october.duration)}[cut]
-const duration=film?iso(({august:673,september:873,october:october.start+october.duration})[cut]+lead):localDuration
+const cues=included.includes('october')?JSON.parse(readFileSync('art/'+cut+'/cues.json','utf8')):null
+const seconds=cues?cues.start+cues.duration:{august:673,september:873}[cut]
+const duration=seconds?iso(seconds+(film?lead:0)):
+  {opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S'}[cut]
 const media=review?cut:'overture'
 const bundle=film?join(featureDir,'release'):'working/'+media+'/release'
-const site=process.env.REVIEW_OUTPUT||'working/overture/site'
 // Only clean these two disposable build paths. An in-progress cut can be
 // served locally without replacing the currently approved release.
 if(site!=='working/overture/site'&&site!=='working/'+media+'/site')throw Error('Unexpected REVIEW_OUTPUT')
@@ -70,10 +70,10 @@ if(review){
   if(included.includes('august'))chapters.august=included.includes('september')?throughAugust:augustCels
   const {feature,sets,cels:actors}=JSON.parse(readFileSync('art/september/layers.json','utf8'))
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
-  if(included.includes('october')){
-    chapters.october=octoberCels
-    chapters.riemann=observatory
-  }
+  if(included.includes('october'))chapters.october=octoberCels
+  if(included.includes('november')){
+    for(const file of await novemberMedia(true))copy('public',file)
+  }else if(included.includes('october'))chapters.riemann=observatory
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
       copy('public',chapter+'/'+name+'.webp')
@@ -81,8 +81,9 @@ if(review){
     }
   }
 }
-const licenses=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt']
-writeFileSync(dest('licenses.txt'),licenses.map(file=>readFileSync(file,'utf8')).join('\n'))
+const licenses=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(file=>readFileSync(file,'utf8'))
+if(included.includes('november'))licenses.push(credit())
+writeFileSync(dest('licenses.txt'),licenses.join('\n'))
 
 // The host serves byte ranges from the same fast-start M4A as the local
 // proof. The browser can seek without downloading a full base64 script.
@@ -96,7 +97,7 @@ writeFileSync(dest(scoreFile),score)
 const browser=await chromium.launch({channel:'chrome'})
 try {
   const page=await browser.newPage({viewport:{width:1200,height:630},offline:true,reducedMotion:'reduce'})
-  await page.goto(pathToFileURL(resolve('AATF-2026-'+(film?'Film':name)+'.html')).href)
+  await page.goto(pathToFileURL(resolve(film?filmFile:'AATF-2026-'+name+'.html')).href)
   await page.waitForFunction(()=>document.body.classList.contains('loading')===false)
   await page.evaluate(()=>document.fonts.ready)
   await page.screenshot({path:dest('cover.jpg'),quality:93,style:'#modes,#start,#full,#chapters{display:none!important}'})
@@ -179,7 +180,7 @@ writeFileSync(dest('_headers'),`/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-${['overture',...(film?['previously']:[]),...included].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
+${['overture',...(film?['previously']:[]),...included,...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))

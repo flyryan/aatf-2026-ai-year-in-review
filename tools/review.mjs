@@ -1,7 +1,7 @@
 // Append a chapter to cuts when it can be previewed. Advance published
 // separately once the cut has been approved for the site.
 import {execFileSync} from 'node:child_process'
-const cuts=['august','september','october']
+const cuts=['august','september','october','november']
 const published='october'
 const arg=process.argv[2]
 const check=arg==='--check-preview'

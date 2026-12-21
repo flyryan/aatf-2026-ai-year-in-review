@@ -1,15 +1,44 @@
 // The release has a 32-second lead. Editorial source times, cues and past
 // studies stay on the original clock, including fractional musical downbeats.
 import {execFileSync} from 'node:child_process'
-import {mkdirSync} from 'node:fs'
+import {mkdirSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import timings from '../src/previously/times.json' with {type:'json'}
 import article from '../src/previously/article.json' with {type:'json'}
+import layers from '../art/riemann/layers.json' with {type:'json'}
+import take from '../art/riemann/numberphile.json' with {type:'json'}
 
 export const {lead}=timings
 export const pages=article.filter(r=>r.kind==='image').map(({txt})=>'previously/'+txt+'.jpg')
-export const featureDir='working/film'
+// A local preview must leave the approved site, offline film and score
+// intact, including when running the two packaging scripts directly.
+const previewSite='working/november/site'
+export const site=process.env.REVIEW_OUTPUT||(process.argv.includes('--november')?previewSite:'working/overture/site')
+const preview=site===previewSite
+export const featureDir=preview?'working/november/film':'working/film'
+export const filmFile=join(preview?featureDir:'','AATF-2026-Film.html')
 export const master=join(featureDir,'score.m4a')
+export const credit=()=>readFileSync('art/riemann/credit.txt','utf8').trim()
+
+// Use the same inventory for the offline proof and the hosted manifest.
+// All other November images are already present in earlier chapters.
+export async function novemberMedia(hosted=false){
+  const [{assets:opening},{assets:ending}]=await Promise.all([
+    import('../src/november/workshop/index.ts'),import('../src/november/finale/index.ts')
+  ])
+  const files=[take.movie]
+  const sets={
+    'november/workshop':opening['november/workshop'],
+    'november/finale':ending['november/finale'],
+    riemann:[...layers.backgrounds,...layers.overlays,'numberphile']
+  }
+  for(const [folder,names] of Object.entries(sets))for(const name of names){
+    const file=folder+'/'+name
+    files.push(file+'.webp')
+    if(hosted&&(folder!=='riemann'||name==='numberphile'))files.push(file+'.avif')
+  }
+  return files
+}
 const clock=t=>Math.floor(t/60)+':'+String(Math.round(t)%60).padStart(2,'0')
 export const iso=t=>'PT'+Math.floor(t/60)+'M'+(t%60)+'S'
 const later=t=>Number(t)===0?'0':String(Number(t)+lead)
@@ -38,7 +67,11 @@ export function releasePage(html){
 export function joinScore(source,duration){
   if(!/^([a-z]+)\/(review|score)\.m4a$/.test(source))throw Error('Unexpected chapter score')
   mkdirSync(featureDir,{recursive:true})
-  const probe=file=>JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','a:0','-show_streams','-of','json',file])).streams[0]
+  const probe=file=>{
+    const info=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','a:0',
+      '-show_entries','stream=codec_name,channels,sample_rate,start_time,duration,nb_frames:format_tags=comment','-of','json',file]))
+    return {...info.streams[0],comment:info.format?.tags?.comment}
+  }
   const intro='public/previously/intro.m4a'
   const body='public/'+source
   const first=probe(intro),second=probe(body),end=Number(first.duration),resume=end-lead
@@ -49,10 +82,14 @@ export function joinScore(source,duration){
   if(resume!==16||resume*48000%1024||end*48000%1024||Math.abs(+second.duration+lead-duration)>.001)
     throw Error('Check the cut before joining audio')
   const list=['file '+intro,'duration '+end,'file '+body,'inpoint '+resume].join('\n')+'\n'
+  // The concat demuxer drops the second input's global attribution.
+  const comment=source==='november/review.m4a'?credit():null
   execFileSync('ffmpeg',['-v','error','-y','-copyts','-protocol_whitelist','file,pipe','-f','concat','-safe','0',
-    '-i','pipe:0','-c:a','copy','-avoid_negative_ts','disabled','-movflags','+faststart',master],
+    '-i','pipe:0','-c:a','copy','-avoid_negative_ts','disabled','-movflags','+faststart',
+    ...(comment?['-metadata','comment='+comment]:[]),master],
     {input:list.replaceAll('file public/','file file:public/')})
   const result=probe(master)
+  if(comment!==null&&result.comment!==comment)throw Error('Missing Riemann score and interview credit')
   if(Math.abs(+result.duration-duration)>.001||+result.nb_frames!==+second.nb_frames+lead*48000/1024||+result.start_time!==0)
     throw Error('The joined score must retain every original frame after the handoff')
 }
