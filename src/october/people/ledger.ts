@@ -76,8 +76,19 @@ export const hiring:Shot=(c,w,h,t,a,low)=>{
 }
 
 export const ticks=[131.30,131.95,132.60,133.25] as const
+const published=21,lastTick=ticks[ticks.length-1]
 export function dayAt(t:number){
-  return 21-ticks.filter(time=>time<=t).length
+  return published-ticks.filter(time=>time<=t).length
+}
+
+// Keep the public notice in place while the left dial counts back. Each
+// click lights one more interval. The plate turns only after the final flap.
+export function timelineAt(t:number){
+  const part=ease(130.48,131.43,t)
+  const rewind=ticks.reduce((sum,time)=>sum+ease(time-.32,time+.27,t),0)
+  const flip=ease(lastTick+.28,134.2,t)
+  return {part,left:mix(665,550,part),right:mix(665,777,part),rewind,
+    days:published-dayAt(t),flip}
 }
 
 function wheel(c:C,x:number,y:number,r:number,turn:number,teeth:number){
@@ -108,15 +119,16 @@ function wheel(c:C,x:number,y:number,r:number,turn:number,teeth:number){
 // tick. Preserve the outgoing lower half until the incoming face covers it.
 function flap(c:C,t:number,moving:boolean){
   const i=moving?ticks.findIndex(s=>Math.abs(t-s)<.247):-1
-  const base=moving?dayAt(t):21
-  const top=i<0?base:20-i,bottom=i<0?base:21-i
+  const base=moving?dayAt(t):published
+  const top=i<0?base:published-1-i,bottom=i<0?base:published-i
   const turn=i<0?0:Math.cos(Math.PI*ease(ticks[i]-.247,ticks[i]+.247,t))
   function half(day:number,upper:boolean,k=1){
     c.save()
     c.scale(1,k)
     rectClip(c,-89,upper?-69:0,178,69)
     box(c,-88,-68,176,136,4,tint(c,0,-68,0,68,'#fff5d2','#f3e1b9','#e2c597'))
-    label(c,String(day),0,40,118,'#1c2d3d','900 Gotham','center',160)
+    const ink=day===published-ticks.length?'#742f26':'#1c2d3d'
+    label(c,String(day),0,40,118,ink,'900 Gotham','center',160)
     c.restore()
   }
   half(top,true)
@@ -135,21 +147,46 @@ function calendar(c:C,t:number,x:number,moving:boolean){
   for(const x of [-88,88])screw(c,x,-114,4)
   label(c,'October',0,-84,27,gilt,'900 Gotham','center')
   flap(c,t,moving)
-  if(!moving)label(c,'Disclosure',0,111,25,milk,'900 Gotham','center',175)
-  else alpha(c,ease(133.3,133.74,t),()=>{
-    label(c,'Attempt',0,111,25,milk,'900 Gotham','center',175)
+  alpha(c,moving?ease(lastTick+.25,lastTick+.60,t):1,()=>{
+    label(c,moving?'Attempted':'Warning',0,96,24,milk,'900 Gotham','center',173)
+    label(c,moving?'attack':'and fix',0,122,24,milk,'900 Gotham','center',173)
   })
   c.restore()
 }
 
+function interval(c:C,days:number,flip:number,part:number){
+  if(!part)return
+  c.save()
+  c.translate(664,469)
+  c.scale(1,ease(0,.91,part))
+  c.translate(0,44)
+  box(c,-201,-30,402,70,8,'#100d15bb')
+  box(c,-203,-36,406,70,8,brass(c,0,-36,0,34),2,ebony)
+  box(c,-195,-29,390,56,4,'#0b141e',2,ebony)
+  const hinge=Math.cos(Math.PI*flip)
+  c.scale(1,Math.abs(hinge))
+  box(c,-180,-25,360,49,2,tint(c,0,-25,0,24,'#344956','#152232','#1d2c39'))
+  if(hinge>0){
+    for(let i=0;i<ticks.length;i++){
+      const x=120-i*80
+      box(c,x-30,-13,60,26,4,'#110f15',1.7,'#936e47')
+      const lit=i<days
+      if(lit)spot(c,x,0,43,29,'#ffc05e96','#ffb85200')
+      paint(c,'M'+(x-24)+' 0l10 -9h37v18h-37Z',lit?gilt:'#445769')
+    }
+  }else{
+    paint(c,'M-148 0L-131 -13V-4H-99V4H-131V13Z',gilt)
+    label(c,days+' days earlier',28,10,30,milk,'900 Gotham','center',236)
+  }
+  c.restore()
+}
+
 export const php:Shot=(c,w,h,t,a,low)=>{
-  if(low)t=135.9
-  const part=ease(130.48,131.43,t)
-  const stop=ease(133.33,135.48,t)
-  const rewind=ticks.reduce((sum,time)=>sum+ease(time-.32,time+.27,t),0)
-  const x=mix(665,777,part),left=mix(665,550,part)
-  room(c,w,h,a['people-midnight'],mix(665,661,stop),330,
-    mix(302,511,part)-39*stop,mix(298,372,part)-43*stop)
+  if(low)t=136.1
+  const {part,left,right,rewind,days,flip}=timelineAt(t)
+  const stop=ease(133.33,138.8,t)
+  room(c,w,h,a['people-midnight'],mix(665,663,part),mix(330,371,part),
+    mix(302,508,part)-41*stop,mix(298,415,part)-34*stop)
   spot(c,658,339,343,335,'#fcb7672c','#ecb86900')
   for(const x of [487,824]){
     edge(c,[x,331],[x,555],23,ebony)
@@ -164,7 +201,8 @@ export const php:Shot=(c,w,h,t,a,low)=>{
     const u=435+i*15
     edge(c,[u,320],[u,335],7,'#945a38')
   }
+  interval(c,days,flip,part)
   if(part)calendar(c,t,left,true)
-  calendar(c,t,x,false)
+  calendar(c,t,right,false)
   c.restore()
 }
