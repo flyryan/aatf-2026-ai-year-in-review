@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **26:51**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **26:59**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -191,7 +191,7 @@ Build speed toward the interview. Let the room go quiet when the television goes
 
 [Read the November outline](2026-outline.md#november)
 
-### 25:36–26:23 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 25:36–26:31 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 

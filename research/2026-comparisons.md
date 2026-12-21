@@ -145,11 +145,11 @@ The verified statements have different scopes. Clay allows smooth external forci
 | September | 6 | 23 | 23 | 25 | 48 |
 | October | 6 | 30 | 31 | 26 | 68 |
 | November | 8 | 31 | 32 | 10 | 52 |
-| December | 14 | 14 | 17 | 12 | 37 |
-| **Year** | 99 | 206 | 224 | 204 | 484 |
+| December | 14 | 15 | 18 | 12 | 38 |
+| **Year** | 99 | 207 | 225 | 204 | 485 |
 
 **What the counts mean**  
-The 2025 timeline contained 99 bullets. The reading edition has 206 stories drawing on 224 catalog entries. The film follows 150 of the stories. The dated lists add 204 more. Another 56 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
+The 2025 timeline contained 99 bullets. The reading edition has 207 stories drawing on 225 catalog entries. The film follows 151 of the stories. The dated lists add 204 more. Another 56 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
 
 **How we built the file**  
 We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Separate reviews covered models, software and media, science and medicine, and the businesses and communities affected. Further passes checked every four-month stretch for gaps, then checked the chapter copy against the evidence. We combined duplicate accounts of the same event and kept follow-up results with new evidence.
@@ -158,7 +158,7 @@ We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Sepa
 The catalog uses the date of the release, announcement, paper or update described. When a later report revealed an earlier event, both dates appear where the difference matters. AATF links point to the edition that carried the story or relevant context. The January 2 through December 16 editions cover the preceding days in US Eastern time.
 
 **What a source means**  
-474 of 484 entries have matching AATF coverage. The remaining 10 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
+475 of 485 entries have matching AATF coverage. The remaining 10 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
 
 **Why the totals differ**  
 The index lists 544,466 item slots. The available files contain 544,462 rows and 526,676 distinct item IDs. Four feeds are one row short of their manifest totals. They are the January 13 social feed, the February 5 news and research feeds and the April 12 social feed. Reposts, repeated records and follow-ups mean even unique IDs overcount distinct events.

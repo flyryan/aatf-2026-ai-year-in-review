@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 150 stories across twelve months. The reading edition has 206 stories and 224 source-linked entries in the main text. Another 204 appear in the monthly reading lists. December remains open.
+The film follows 151 stories across twelve months. The reading edition has 207 stories and 225 source-linked entries in the main text. Another 204 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -1125,6 +1125,10 @@ Gemini and Molecule.one’s Maria helped the team find a new chemical reaction. 
 ### Anthropic reported 43,000 AI agents running at once on one internal platform
 
 By October, Anthropic had about 5,300 employees and roughly 43,000 agents working at any given moment on its busiest platform. In March, 1% of the agents worked in groups of ten or more. By October, 72% did. The figures came from Anthropic’s December 15 study of its own staff. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+
+### Jensen Huang testified before the Senate about chip smuggling
+
+On December 3, Huang told the Senate Banking Committee he believed smugglers had brought computers containing NVIDIA chips into China. He said he did not believe Megaspeed had diverted chips there. In his written testimony, he said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them to China. [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
 
 ### The winning ARC-AGI-2 score rose from 24.03% in 2025 to 91.25% in 2026
 

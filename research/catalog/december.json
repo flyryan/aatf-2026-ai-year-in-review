@@ -1,0 +1,18 @@
+[
+  {
+    "key": "nvidia-senate",
+    "month": 12,
+    "date": "2026-12-03",
+    "title": "Jensen Huang testified before the Senate about chip smuggling",
+    "detail": "On December 3, Huang told the Senate Banking Committee he believed smugglers had brought computers containing NVIDIA chips into China. He said he did not believe Megaspeed had diverted chips there. In his written testimony, he said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them to China.",
+    "source": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/",
+    "sourceLabel": "Senate hearing",
+    "links": {
+      "Prepared testimony": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf",
+      "Questions from senators": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-04&category=news#item-cfead1e7b332"
+  }
+]

@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 224,
-    "selected": 428,
-    "stories": 484,
+    "inCopy": 225,
+    "selected": 429,
+    "stories": 485,
     "prior": 99,
-    "words": 11841,
-    "scenes": 206,
-    "daily": 474,
-    "links": 502,
-    "firsthand": 466,
-    "sources": 679,
-    "guidedScenes": 150,
-    "guidedSeconds": 1611,
+    "words": 11905,
+    "scenes": 207,
+    "daily": 475,
+    "links": 503,
+    "firsthand": 467,
+    "sources": 682,
+    "guidedScenes": 151,
+    "guidedSeconds": 1619,
     "through": "2026-12-15"
   },
   "records": [
@@ -9637,6 +9637,33 @@
         "https://news.aatf.ai/?date=2026-12-04&category=news#item-3e8eb0c2d23e"
       ],
       "place": "More dates"
+    },
+    {
+      "id": "nvidia-senate",
+      "date": "2026-12-03",
+      "month": 12,
+      "topic": "Work & business",
+      "title": "Jensen Huang testified before the Senate about chip smuggling",
+      "detail": "On December 3, Huang told the Senate Banking Committee he believed smugglers had brought computers containing NVIDIA chips into China. He said he did not believe Megaspeed had diverted chips there. In his written testimony, he said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them to China.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Senate hearing",
+          "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/"
+        },
+        {
+          "label": "Prepared testimony",
+          "url": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf"
+        },
+        {
+          "label": "Questions from senators",
+          "url": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-04&category=news#item-cfead1e7b332"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "s63",
