@@ -123,6 +123,8 @@ test('The light leaving the aircraft catches the same dial graduation on every f
       const [u,v]=incomingGlint(w,h,60+i/24)
       assert.ok(u>w*.19&&u<w*.79&&v>h*.337&&v<h*.78)
     }
+    const raised=rackView(w,h,63.38)
+    assert.ok(raised.y+raised.k*raised.tilt*382<0)
   }
 })
 

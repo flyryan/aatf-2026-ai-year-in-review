@@ -1,7 +1,7 @@
 import {type C,ease,mix,sheet,spot,tint} from '../../overture/paint.ts'
 import {reveal} from '../../july/frame.ts'
 import {dissolve} from './stage.ts'
-import {elements} from './elements.ts'
+import {elements,observatory,rack} from './elements.ts'
 import {office,groove} from './office.ts'
 import {filing,throughGlass} from './filing.ts'
 import {cosmos} from './cosmos.ts'
@@ -53,12 +53,9 @@ function ruleOfLight(c:C,b:C,t:number,w:number,h:number,u:number){
   c.drawImage(b.canvas,0,0)
 }
 
-function scan(c:C,b:C,w:number,h:number,u:number,horizontal:boolean){
-  const span=horizontal?w:h
-  const edge=mix(1.37,-.37,u)*span
-  const g=horizontal?
-    tint(b,edge+w*.12,h*.51,edge-w*.12,h*.49,'#000','#000a','#0002','#0000'):
-    tint(b,w*.533,edge-h*.17,w*.467,edge+h*.17,'#0000','#0003','#000b','#000')
+function scan(c:C,b:C,w:number,h:number,u:number){
+  const edge=mix(1.37,-.37,u)*w
+  const g=tint(b,edge+w*.12,h*.51,edge-w*.12,h*.49,'#000','#000a','#0002','#0000')
   b.save()
   b.globalCompositeOperation='destination-in'
   b.fillStyle=g
@@ -78,8 +75,9 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
   const i=cuts.filter(([,finish])=>t>=finish).length
   const cut=cuts[i]
   const blend=!low&&cut&&t>cut[0]
+  const first=blend&&i===0?observatory:scenes[i]
   c.save()
-  scenes[i](c,w,h,t,a,low)
+  first(c,w,h,t,a,low)
   c.restore()
   if(!blend){
     second=undefined
@@ -93,6 +91,10 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
   layer.restore()
   const u=ease(cut[0],cut[1],t)
   switch(i){
+    case 0:
+      dissolve(c,ease(0,.48,u),()=>c.drawImage(layer.canvas,0,0))
+      rack(c,w,h,t,a,low)
+      break
     case 1:ruleOfLight(c,layer,t,w,h,u);break
     case 2:reveal(c,layer,...throughGlass(w,h,t),u**2.6,.14);break
     case 3:matchGlass(c,layer,t,w,h);break
@@ -102,6 +104,6 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
       reveal(c,layer,chip.x,chip.y,u,.13)
       break
     }
-    default:scan(c,layer,w,h,u,i===6)
+    default:scan(c,layer,w,h,u)
   }
 }

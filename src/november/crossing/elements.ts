@@ -64,9 +64,11 @@ export function rackView(w:number,h:number,t:number){
   const q=t<80?track(t,[[59.58,1.24],[61.71,.936,-.017],[62.42,.959,.043],[63.65,1.29]]):
     track(t,[[90.05,1.144],[91.89,.929,-.013],[93.8,.993,.12],[95.28,2.46,.62]])
   const k=f.span*q/500
-  const tilt=t<80?.907+.066*enter:mix(.968,.893,push)
-  const angle=t<80?mix(-.134,.023,enter):mix(.023,-.097,push)
-  const x=f.x+k*91*(1-enter),y=f.y-k*62*(1-enter)
+  const raised=t<80?ease(62.65,63.38,t):0
+  const tilt=t<80?.907+.066*enter-.17*raised:mix(.968,.893,push)
+  const angle=t<80?mix(-.134,.023,enter)+.167*raised:mix(.023,-.097,push)
+  const x=f.x+k*(91*(1-enter)+28*raised)
+  const y=f.y-k*62*(1-enter)-raised*(f.y+411*k)
   return {x,y,k,tilt,angle,push}
 }
 export function rackTransform(c:C,g:ReturnType<typeof rackView>){
@@ -83,9 +85,19 @@ function cut(c:C,r:number,corner:number,ink:Ink|null,stroke=0,edge:Ink=outline){
 
 // The instrument hangs from the same observatory. Graduations move past
 // the fixed mounting points when the indexing wheel advances one detent.
-function instrument(c:C,t:number){
+function instrument(c:C,t:number,angle:number){
   const index=ease(-.14,.54,t-(t<80?hit.hydrogen:hit.neon))
   const metalFace=tint(c,-172,-304,243,267,...metal)
+  // The two mountings stay on the outer hoop as the scale advances.
+  for(const sign of [-1,1]){
+    c.save()
+    c.translate(131*sign,-345)
+    c.rotate(-angle)
+    rule(c,-4.1,-1900,8.2,1903,3,tint(c,-4,0,4,0,...metal),2)
+    oval(c,0,-18,14,16,'#6e4526',0,2.3,outline)
+    screw(c,0,-18,10)
+    c.restore()
+  }
   for(const [r,weight] of [[372,5],[357,6],[343,19],[314,4],[302,33]]){
     oval(c,0,0,r,r,'#0b20304f',0,weight+5,outline)
     oval(c,0,0,r,r,'transparent',0,weight,metalFace)
@@ -239,17 +251,21 @@ function tile(c:C,i:number,t:number,w:number,h:number){
   c.restore()
 }
 
-// At 94 seconds the Neon lid tips away from the viewer, revealing June's
-// original package. Pass the same die to the next shot without rescaling.
-export const elements:Shot=(c,w,h,t,a)=>{
-  const f=focus(w,h),g=rackView(w,h,t)
-  const neon=t>80
-  const local=t-(neon?91:60)
+export const observatory:Shot=(c,w,h,t,a)=>{
+  const f=focus(w,h)
+  const local=t-(t>80?91:60)
   back(c,a.vault,w,h,.52+.04*Math.sin(local),.45,1.13+.023*local)
   spot(c,f.x,f.y,f.span*1.24,f.span*.97,'#3774936f','#0d233038','#0b152000')
+}
+// The instrument lifts clear of the desk. On its return the Neon lid
+// tips over, revealing June's original package at the same scale.
+export const rack:Shot=(c,w,h,t,a)=>{
+  const f=focus(w,h),g=rackView(w,h,t)
+  const neon=t>80
   c.save()
   rackTransform(c,g)
-  instrument(c,t)
+  spot(c,9,49,499,411,'#120e12cd','#08152585','#08142200')
+  instrument(c,t,g.angle)
   for(let i=0;i<4;i++)mount(c,i)
   if(neon&&t>=94.17){
     c.save()
@@ -260,8 +276,13 @@ export const elements:Shot=(c,w,h,t,a)=>{
   }
   for(let i=0;i<(neon?4:3);i++)tile(c,i,t,w,h)
   c.restore()
-  motes(c,w,h,t,[f.x,f.y],f.span)
+  motes(c,w,h,t,[g.x,g.y],f.span)
   if(!neon){
     shine(c,...incomingGlint(w,h,t),f.span*.138,1-ease(60.03,60.7,t))
   }
+}
+
+export const elements:Shot=(...args)=>{
+  observatory(...args)
+  rack(...args)
 }
