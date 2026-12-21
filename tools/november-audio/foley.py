@@ -789,6 +789,8 @@ def effects(data, tail):
             name = "return" if action is return_plate else action.__name__
             action(Track(sound,20261100+shots[name]),cues)
             applied.add(name)
-    assert applied == set(shots)-{"riemann"}
+    # Tomorrow is a separate approved print. The virtual controls
+    # have their own performance inside the eight-second insert.
+    assert applied == set(shots)-{"riemann","link"}
     assert np.isfinite(sound).all() and abs(sound).max() < 1
     return sound

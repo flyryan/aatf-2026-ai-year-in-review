@@ -1,4 +1,4 @@
-"""Keep the original AAC outside the desk edits and the river approach.
+"""Keep the original AAC outside the cutaways and the river approach.
 
 The encoder allocates bits according to previous frames. Even an insertion
 of an exact number of AAC frames can change the sound of the interview a
@@ -21,12 +21,12 @@ def encode(baseline, wav, target, sheet, rain, credit, sr):
     original = target.with_name("original.m4a")
     extended = target.with_name("extended.m4a")
     # Start and stop are sample positions in the original film. The
-    # river approach replaces audio in place. Only the desks add time.
+    # river approach replaces audio in place. The cutaways add time.
     cuts, added = [(*rain,0)], 0
     for cue in sheet["inserts"]:
         at = sheet["start"]+cue["at"]
         length = cue["seconds"]
-        assert (2*at)%1 == 0 and (length*sr)%1024 == 0
+        assert abs(at*sr-round(at*sr)) < 1e-6 and (length*sr)%1024 == 0
         cuts.append((round(at*sr),round(at*sr),length*sr))
         added += length
     codec = ["-c:a", "aac", "-profile:a", "aac_low", "-b:a", "128k"]

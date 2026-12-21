@@ -161,31 +161,3 @@ def phone(f):
     down = foley.local("cradle",.91,limits=(96,5017))
     f.add(7.3-.1268/.91,down,-23.7,.23,.047,.27,.16)
     foley.seat(f,7.3,-26.1,.23,143,.064,.53)
-
-
-def seam(original, new, frame):
-    # Use the incoming bow and the moving latch as handles. Both
-    # crossfades stay entirely *inside* the new eight seconds so every
-    # original sample is still present. No time stretching or looping.
-    n = round(sr*.276)
-    ramp = score.s.smooth(np.linspace(0,1,n))[:,None]*np.pi/2
-    out,into = np.cos(ramp),np.sin(ramp)
-    new[:n] = out*original[frame:frame+n]+into*new[:n]
-    new[-n:] = out*new[-n:]+into*original[frame-n:frame]
-    return new.astype(original.dtype,copy=False)
-
-
-def extend(mix, effects, inserts, city):
-    # Both source tracks begin two seconds before the first picture.
-    sound, isolated = [], []
-    previous = 0
-    for cue in inserts:
-        at = cue["at"]
-        frame = round((at+2)*sr)
-        desk = Desk(at,cue["seconds"],city)
-        fx = desk.effects()
-        part = score.october.july.limited(desk.perform()+fx,0)
-        sound.extend([mix[previous:frame],seam(mix,part,frame)])
-        isolated.extend([effects[previous:frame],seam(effects,fx,frame)])
-        previous = frame
-    return np.concatenate([*sound,mix[previous:]]),np.concatenate([*isolated,effects[previous:]])

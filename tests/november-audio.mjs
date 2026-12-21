@@ -69,7 +69,7 @@ test('November ships one fast-start stereo track with the Riemann credit and roo
 
 const whole=decode(player,start-2,duration+2)
 const month=whole.subarray(frame(2))
-const {work,crossing,flight,stage}=picture()
+const {work,crossing,flight,link,stage}=picture()
 
 test('The pickup, river and spire keep moving in stereo and on one speaker',()=>{
   for(let i=0;i<shots.length;i++) {
@@ -207,10 +207,8 @@ function hears(t,key) {
   assert.ok(after>-36 && after>before+5,'Expected MIDI note '+key+' at '+t)
 }
 
-test('The desk holds both new phrases and keeps the latch, chip and phone in time',()=>{
-  assert.deepEqual(inserts.map(({start,seconds})=>[start,seconds]),[[64,8],[293.5,8]])
-  assert.equal(presentation(crossing.unlatch),72.5)
-  assert.equal(presentation(crossing.reseat),302.5)
+test('All three cutaways stay on the incoming bow without a dip at either edit',()=>{
+  assert.deepEqual(inserts.map(({start,seconds})=>[start,seconds]),[[64,8],[293.5,8],[329.6,8]])
   for(const {start,seconds} of inserts) {
     for(const edge of [start,start+seconds]) {
       const rms=Array.from({length:16},(_,i)=>{
@@ -220,6 +218,11 @@ test('The desk holds both new phrases and keeps the latch, chip and phone in tim
       assert.ok(Math.min(...rms)>-31 && Math.max(...rms)-Math.min(...rms)<6,'Seam at '+edge)
     }
   }
+})
+
+test('The desk holds both phrases and keeps the latch, chip and phone in time',()=>{
+  assert.equal(presentation(crossing.unlatch),72.5)
+  assert.equal(presentation(crossing.reseat),302.5)
   const [manifest,phone]=inserts.map(p=>p.start)
   for(const [dt,key] of [[1.4,83],[4.7,86],[6.7,76]]) hears(manifest+dt,key)
   for(const [dt,key] of [[1.6,76],[4.6,73]]) hears(phone+dt,key)
@@ -227,6 +230,35 @@ test('The desk holds both new phrases and keeps the latch, chip and phone in tim
     const {offset,peak}=strongestEdge(slice(month,t-.069,t+.069))
     assert.ok(Math.abs(offset-.069)<1/60 && peak>.15,'Handset at '+t)
   }
+})
+
+test('Light runs across twelve virtual inputs before either of Ben’s switches clicks',()=>{
+  const {start,seconds}=inserts[2]
+  assert.equal(start,presentation(stage.shots.link))
+  assert.equal(start+seconds+1,presentation(flight.aim[0]))
+  const marks=[link.glint,link.device,link.signal,link.split,link.arrive,...link.lamps,...link.pair]
+  const keys=[81,74,71,74,81,74,79,83,81,79,78,74,76,78,81,86,88,81,78]
+  assert.equal(link.lamps.length,12)
+  assert.equal(marks.length,keys.length)
+  for(const [i,dt] of marks.entries()) {
+    assert.ok(Math.abs(dt-(.2+i*.4))<1e-6)
+    hears(start+dt,keys[i])
+  }
+  // Compare the stereo balance of the picked attacks with the positions
+  // of the lights. Ignore the sustained bass under the two banks.
+  const balance=link.lamps.map(dt=>{
+    const attack=slice(month,start+dt+.004,start+dt+.069)
+    let left=0,right=0
+    for(let i=2;i<attack.length;i+=2) {
+      left+=(attack[i]-attack[i-2])**2
+      right+=(attack[i+1]-attack[i-1])**2
+    }
+    return Math.log(right/left)
+  })
+  assert.ok(correlation(link.x,balance)>.4)
+  const virtual=strongestEdge(slice(month,start,start+seconds))
+  const first=presentation(flight.aim[0])
+  assert.ok(virtual.peak<.6*strongestEdge(slice(month,first-.03,first+.03)).peak)
 })
 
 test('The haiku, star and four lit grooves sound their written pitches',()=>{

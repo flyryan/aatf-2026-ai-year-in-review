@@ -39,6 +39,7 @@ The [cue reader](../../../tools/november-audio/cues.mjs) samples the animation a
 | 4:40–4:53.5 | Two currents spiral around the camera. The brass ruler clicks through three doublings. |
 | 4:53.5–5:04 | The same room tone returns. Two telephone recordings mark the connection and the handset touching the cradle. Picked strings follow the two lights. The nameplate returns to its slot at 5:02.5. |
 | 5:04–5:11 | A harp descends on each dip in starlight. The two arpeggios meet on D. |
-| 5:11–5:30 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:26.2. Four picked notes play D, F♯, B and D. |
-| 5:30–5:44 | Ben moves with one switch and selects with the other. Follow the ball for four seconds, including one bank off the rail. The nine pizzas hit the box in time with the pizzicati. |
-| 5:44–5:56 | Listen for two pages turning. Again, the hand leaves the switch alone. The tray seats, five drops touch the surface and the motor carries on into December. |
+| 5:11–5:29.6 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:26.2. Four picked notes play D, F♯, B and D. |
+| 5:29.6–5:37.6 | Follow the harp from the record to the implant. The trace divides. Two banks of six virtual inputs light up from left to right, each with a picked note. Two final notes line up with the amber and cyan lights. |
+| 5:37.6–5:52 | Ben moves with one switch and selects with the other. His first switch clicks at 5:38.6. Follow the ball for four seconds, including one bank off the rail. The nine pizzas hit the box in time with the pizzicati. |
+| 5:52–6:04 | Listen for two pages turning. Again, the hand leaves the switch alone. The tray seats, five drops touch the surface and the motor carries on into December. |

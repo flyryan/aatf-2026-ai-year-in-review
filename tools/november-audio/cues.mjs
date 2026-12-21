@@ -22,6 +22,7 @@ import {flux} from '../../src/november/finale/star.ts'
 import {orbitPoint,satellite} from '../../src/november/finale/orbit.ts'
 import {compact} from '../../src/november/finale/proof.ts'
 import {consumption,rpm} from '../../src/november/finale/instrument.ts'
+import {lampPoint,linkHits} from '../../src/november/finale/link.ts'
 import {viewOfCourse} from '../../src/november/finale/course.ts'
 import {landing} from '../../src/november/finale/delivery.ts'
 import {turnAt,turnRows} from '../../src/november/finale/calendar.ts'
@@ -55,7 +56,7 @@ export function picture() {
   }))
   return {
     // Keep the original motion, contact times and per-shot audio seeds.
-    // The mixer adds both visits to the desk after the original dub.
+    // The mixer adds both desk visits and the link after the original dub.
     stage:{
       duration:stageTime(end),
       shots:Object.fromEntries(shots.map(s=>[s.id,stageTime(s.start)]))
@@ -104,6 +105,7 @@ export function picture() {
       ticket:samples(hit.ticker-.34,hit.ticker+2,t=>ticket(t).feed),
       hammer:samples(hit.bell-.58,hit.bell,hammer)
     },
+    link:{...linkHits,x:linkHits.lamps.map((_,i)=>lampPoint(i)[0])},
     flight:{
       ...flight,
       pages:samples(...flight.compact,compact),

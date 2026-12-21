@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+import controls
 import foley
 import office
 import score
@@ -70,7 +71,46 @@ def stereo(path, seconds):
     assert stream["duration_ts"] == seconds*sr, (path, stream)
 
 
-def dub(sound, stage):
+def seam(original, new, frame, fades):
+    # Use the incoming bow and its reflections as handles. Both
+    # crossfades stay entirely *inside* the new eight seconds so every
+    # original sample is still present. No time stretching or looping.
+    def blend(x,y):
+        ramp = score.s.smooth(np.linspace(0,1,len(x)))[:,None]*np.pi/2
+        return np.cos(ramp)*x+np.sin(ramp)*y
+    a,b = (round(sr*t) for t in fades)
+    new[:a] = blend(original[frame:frame+a],new[:a])
+    new[-b:] = blend(new[-b:],original[frame-b:frame])
+    return new.astype(original.dtype,copy=False)
+
+
+def extend(mix, effects, picture):
+    # Both source tracks begin two seconds before the first picture.
+    sound, isolated = [], []
+    previous = 0
+    stage = picture["stage"]["shots"]
+    city = stage["unforced"]
+    for cue in sheet["inserts"]:
+        at = cue["at"]
+        frame = round((at+2)*sr)
+        if at == stage["link"]:
+            # Let the record keep spinning under the glint, then
+            # return to the original cello bow inside the last eighth.
+            passage = controls.Link(cue,city,picture["link"])
+            fades = (.36,.114)
+        else:
+            passage = office.Desk(at,cue["seconds"],city)
+            fades = (.276,.276)
+        fx = passage.effects()
+        part = limit(passage.perform()+fx,0)
+        sound.extend([mix[previous:frame],seam(mix,part,frame,fades)])
+        isolated.extend([effects[previous:frame],seam(effects,fx,frame,fades)])
+        previous = frame
+    return np.concatenate([*sound,mix[previous:]]),np.concatenate([*isolated,effects[previous:]])
+
+
+def dub(sound, picture):
+    stage = picture["stage"]
     # Both performances have two seconds of pre-roll. Take the next four
     # measures past the lab arm into December at the same tempo.
     river, city = stage["shots"]["riemann"], stage["shots"]["unforced"]
@@ -115,7 +155,7 @@ def dub(sound, stage):
     release, guard = 2*1024, 384
     bus[-release:-guard] *= score.s.smooth(np.linspace(1,0,release-guard))[:,None]
     bus[-guard:] = 0
-    chapter, effects = office.extend(bus, sound[:len(bus)], sheet["inserts"], city)
+    chapter, effects = extend(bus, sound[:len(bus)], picture)
     before, delta = rain_lead()
     onset = (shots["riemann"]+2)*sr-before
     chapter[onset:onset+len(delta)] += delta
@@ -188,7 +228,7 @@ if __name__=="__main__":
     if not args.cache_music:
         score.record()
     picture = foley.picture()
-    chapter, fx, original, rain = dub(foley.effects(picture,tail),picture["stage"])
+    chapter, fx, original, rain = dub(foley.effects(picture,tail),picture)
     assert chapter.shape == fx.shape == ((duration+2)*sr,2)
     assert np.max(np.abs(chapter)) < .84 and np.isfinite(chapter).all()
     with TemporaryDirectory(dir=out) as folder:
