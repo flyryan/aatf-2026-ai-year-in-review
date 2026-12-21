@@ -32,7 +32,7 @@ export const isaias=track([
   [0,225,933],[6,227,923],[12,231,915],[18,234,906],[24,239,898],
   [30,248,890],[36,258,884],[42,270,876],[48,285,871],[54,302,866],[55.5,304,865]
 ])
-const start=isaias(0)
+const start=isaias(0),forecastEnd=deepMind(1),pinRadius=3.85
 const labels=[
   {point:gfs(.848),side:-1,name:'GFS model',color:gold},
   {point:deepMind(.848),side:1,name:'DeepMind',color:aqua}
@@ -79,7 +79,7 @@ function route(c:C,point:(u:number)=>Point,p:number,color:string,dash:number[],w
   paint(c,line,null,w,color)
   c.restore()
   const [x,y]=point(p)
-  oval(c,x,y,3.85,3.85,color,0,1.33,'#09182a')
+  oval(c,x,y,pinRadius,pinRadius,color,0,1.33,'#09182a')
   if(p<1)flare(c,x,y,12,color)
 }
 
@@ -91,13 +91,16 @@ export function gulfFrame(w:number,h:number,t:number){
   const focus=xy(xy(xy(start,[507,251],pan),[571,147],rise),coast,ease(42.42,43.82,t))
   const frame=shot(w,h,...focus,width,phone?.5:.696,phone?.631:.48)
   const em=width*Math.min(phone?.046:.0205,(phone?.031:.038)/ratio)
-  return {frame,em,leaders:labels.map(({point,side,name,color})=>{
+  // As the camera closes in, keep the date and city above the forecast
+  // pin even on a nearly square screen.
+  const landfallY=Math.min(coast[1]-2.54*em,forecastEnd[1]-pinRadius-em)
+  return {frame,em,landfallY,leaders:labels.map(({point,side,name,color})=>{
     const end:Point=[point[0]+side*.96*em,point[1]+.39*em]
     return {point,name,color,end,x:end[0]+side*3*em}
   })}
 }
 
-function captions(c:C,t:number,{leaders,em}:ReturnType<typeof gulfFrame>){
+function captions(c:C,t:number,{leaders,em,landfallY}:ReturnType<typeof gulfFrame>){
   alpha(c,ease(37.12,37.64,t),()=>{
     for(const {point,end,x,name,color} of leaders){
       edge(c,point,end,.21*em,'#08213a')
@@ -108,10 +111,11 @@ function captions(c:C,t:number,{leaders,em}:ReturnType<typeof gulfFrame>){
   })
   alpha(c,ease(40.71,41.2,t),()=>{
     const [x,y]=coast
-    edge(c,coast,[x+.66*em,y-1.3*em],.18*em,'#162138')
-    edge(c,coast,[x+.66*em,y-1.3*em],.087*em,ivory)
-    legend(c,'Landfall · Oct 9',x+1.4*em,y-3.68*em,.84*em,ivory)
-    legend(c,'Destin, Florida',x+1.4*em,y-2.54*em,em,ivory)
+    const leader:Point=[x+.66*em,landfallY+1.11*em]
+    edge(c,coast,leader,.18*em,'#162138')
+    edge(c,coast,leader,.087*em,ivory)
+    legend(c,'Landfall · Oct 9',x+1.4*em,landfallY-1.14*em,.84*em,ivory)
+    legend(c,'Destin, Florida',x+1.4*em,landfallY,em,ivory)
     oval(c,x,y,.2*em,.2*em,ivory,0,.079*em,'#091929')
     const ripple=ease(41.44,42.22,t)
     alpha(c,1-ripple,()=>oval(c,x,y,4+ripple*29,4+ripple*29,'#fff29b12',0,1.56,ivory))

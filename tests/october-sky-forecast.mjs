@@ -25,10 +25,10 @@ test('The two 7 October 18 UTC forecasts stay separate from the observed track t
   assert.ok(gfs(1)[0]<deepMind(1)[0]&&deepMind(1)[0]<isaias(1)[0])
 })
 
-const screens=[[320,568],[390,844],[768,1024],[1024,1024],[1024,768],[844,390],[1280,720],[2560,1080]]
+const screens=[[320,568],[390,844],[768,1024],[1024,1024],[1024,900],[1024,768],[844,390],[1280,720],[2560,1080]]
 test('The forecast endpoints and the landfall stay in view alongside the captions',()=>{
   for(const [w,h] of screens)for(let t=37.14;t<42.91;t+=.05){
-    const {frame,em,leaders}=gulfFrame(w,h,t),portrait=w/h<1.12
+    const {frame,em,leaders,landfallY}=gulfFrame(w,h,t),portrait=w/h<1.12
     for(const path of [gfs,deepMind,isaias]){
       const [x,y]=at(frame,...path(1))
       assert.ok(x/w>(portrait?.02:.43)&&x/w<.96)
@@ -39,6 +39,11 @@ test('The forecast endpoints and the landfall stay in view alongside the caption
       const pad=3*em/frame.width
       assert.ok(u/w-pad>(portrait?.02:.43)&&u/w+pad<.98)
       assert.ok(v/h>(portrait?.37:.045)&&v/h<.86)
+    }
+    if(t>=40.71){
+      const [right,top]=at(frame,isaias(1)[0]+5.25*em,landfallY-1.74*em)
+      assert.ok(top/h>(portrait?.36:.09)&&right/w<.95)
+      assert.ok(landfallY+.85*em<deepMind(1)[1]-3.85)
     }
     assert.ok(em*w/frame.width>=14)
   }
