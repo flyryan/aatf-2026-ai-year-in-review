@@ -15,7 +15,6 @@ sample_rate = 48000
 edit = json.loads((art/"edit.json").read_text())
 cuts = edit["cuts"]
 duration = edit["duration"]
-hall_end = edit["switchOff"] + 1.25
 
 
 def read(path):
@@ -50,18 +49,19 @@ def db(x):
 def check_master():
     x = read(out/"score.wav")
     y = read(root/"public/riemann/score.m4a")
-    silent_hold = cuts["later"] - 1.25
-    assert cuts["black"] < hall_end < silent_hold
-    assert not x[span(hall_end, cuts["post"])].any()
-    # Even after AAC window overlap, keep a full 1.25 seconds of silent
-    # black before the title and leave the title alone until the chirp.
-    assert not y[span(silent_hold, cuts["post"])].any()
+    title, post = cuts["later"], cuts["post"]
+    # One quiet beat before the title. The last reflections continue
+    # under the words, well below the level of the incoming chirp.
+    for track in (x, y):
+        assert -68 < db(track[span(title-.35, title)]) < -60
+        assert -74 < db(track[span(title, title+.2)]) < -64
+        assert db(track[span(title, post)]) < -70
+        assert db(track[span(post-.3, post)]) < -98
     # The actual reference chirp, including the gap between syllables.
     # Require the original waveform, speed and position in both masters.
     ref = np.frombuffer(subprocess.check_output([
         "ffmpeg", "-v", "error", "-i", str(art/"foley/tweet.flac"), "-f", "f32le", "-"
     ]), "<f4")
-    post = cuts["post"]
     assert len(ref) == round(.524*sample_rate)
     for audio in (x, y):
         part = audio[span(post+.028, post+.552)]
@@ -80,6 +80,11 @@ def check_master():
         if not a.any():
             assert db(b) < -95
             continue
+        # Near the quantization floor an absolute error bound is more
+        # useful than correlation between almost silent waveforms.
+        if db(a) < -115:
+            assert db(b-a) < -115, second
+            continue
         assert np.corrcoef(a.ravel(), b.ravel())[0, 1] > .986, second
         # The small speaker mix must keep the motion and the melodic line.
         assert db(b.mean(axis=1)) > db(b)-4.6, second
@@ -87,12 +92,31 @@ def check_master():
     return y
 
 
+def check_opening(music):
+    # In the two bars over the blue shutters, both halves of each long
+    # violin note must still come through the moving piano on a phone.
+    mono = music.mean(axis=1)
+    edges = np.linspace(13.08, 15.923, 5)
+    for note, a, b in zip((83, 86, 85, 81), edges, edges[1:]):
+        pitch = 440 * 2**((note - 69) / 12)
+        for phase in (.15, .55):
+            start = a + phase * (b-a)
+            block = mono[span(start, start + .36 * (b-a))]
+            hz = np.fft.rfftfreq(len(block), 1/sample_rate)
+            power = abs(np.fft.rfft(block * np.hanning(len(block))))**2
+            melody = power[abs(hz-pitch) < pitch*.019].sum()
+            band = power[(hz > 390) & (hz < 1350)].sum()
+            assert melody > .02 * band, (note, start)
+    assert db(mono[span(13.08, 15.923)]) > db(mono[span(8, 10)]) + 1
+
+
 def check_stems(player):
     q = json.loads(subprocess.check_output([
         "node", "--experimental-strip-types", "tools/riemann-cues.mjs"
     ], cwd=root))
     music = read(out/"mix/Music.wav")
-    assert db(music[span(hall_end, cuts["spark"])]) < -95
+    check_opening(music)
+    assert db(music[span(cuts["post"], cuts["spark"])]) < -110
     # The line of light emerges from silence, without a full orchestra underneath it.
     assert db(music[span(cuts["spark"], cuts["iris"])])+14 < db(
         music[span(cuts["crossing"], cuts["years"])])
@@ -113,12 +137,16 @@ def check_stems(player):
         room = db(track[span(off+.26, off+.35)])
         dark = db(track[span(cuts["black"], off+.78)])
         late = db(track[span(off+.84, off+1.02)])
-        end = db(track[span(hall_end-.15, hall_end)])
+        # Check the decay across both former gates (1.25 and 1.80 s)
+        # and into the title, without forcing the room to a hard stop.
+        tail = [db(track[span(off+t, off+t+.2)])
+                for t in (1.18, 1.78, 2.28, 2.78, 3.28, 3.78, 4.28, 4.78)]
         assert held-8 < early < held
         assert early-13 < room < early-3
         assert -50 < dark < room-3
         assert -58 < late < dark-3
-        assert -80 < end < late-10
+        assert -57 < tail[0] < late-2
+        assert all(2 < a-b < 14 for a, b in zip(tail, tail[1:])), tail
 
     def gain(at):
         return db(fx[span(at+.01, at+.105)])-db(fx[span(at-.1, at-.01)])
@@ -152,12 +180,13 @@ def check_stems(player):
     # Check the player too. An isolated music stem can pass even if it
     # has been accidentally muted under the dialogue in the master.
     for start, end in [(cuts["quasi"], first), (first, question), (question, last),
-                       (last, off), (off, cuts["black"]), (cuts["black"], hall_end)]:
+                       (last, off), (off, cuts["black"]), (cuts["black"], cuts["later"]),
+                       (cuts["later"], cuts["post"])]:
         window = span(start, end)
         combined = music[window] + fx[window]
         assert np.corrcoef(combined.ravel(), player[window].ravel())[0, 1] > .985
     print(f"Numberphile at {first:.2f}, voice {margin:.1f} dB above score, "
-          f"swell to {off:.2f}, reverb fades by {hall_end:.2f}")
+          f"swell to {off:.2f}, natural hall decay through the title")
 
     # Two continuous passes under the score. Check the whole span for
     # gaps, then require one sharp attack where both colours meet.

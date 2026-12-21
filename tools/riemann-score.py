@@ -32,7 +32,6 @@ samples, stems = out / "samples", out / "mix"
 art = s.ROOT / "art/riemann"
 edit = json.loads((art / "edit.json").read_text())
 duration, cuts = edit["duration"], edit["cuts"]
-HALL_TAIL = 1.25
 insert = edit["leadIn"]
 hold = edit["hold"]["duration"]
 # The interview and the longer paper dissolve precede the downbeat at the spark.
@@ -223,6 +222,11 @@ def chorus():
     voices_at(78, 3.7, (52, 59, 68, 76), -27.7, "ah", "f", -2)
 
 
+# Coaster to observatory, one half note per bow. The piano keeps the
+# original eighth notes in Tomorrow.abc underneath this rising line.
+opening_bows = {6: (64, 67), 7: (66, 69), 8: (71, 74), 9: (73, 69)}
+
+
 def theme():
     """Pass the line from strings to horns, two woodwinds, then the whole stage."""
     for pos, written, length in melody:
@@ -230,19 +234,28 @@ def theme():
         t = at(pos / 4)
         d = span(pos / 4, length)
         n = written + key(bar)
-        # Carry the A into the first B minor chord of the interview.
-        if bar == 9:
-            d += .28
         level = -25.1 + 3.17 * energy(pos / 4) + (.64 if pos % 4 == 0 else -.28)
-        if bar < 10:
+        if bar < 6:
             play("piano", t, n, level - .13, d + .184, room=.56)
             play("violas" if n > 55 else "cellos", t - .023, n, level - 3.67,
                  d, tail=.22, shape=2.73, room=.67)
-            if bar in (1, 3, 6, 7, 8, 9):
+            if bar in (1, 3):
                 play("violins", t + .014, n + 12, level - 5.7 + bar * .24,
                      d, tail=.2, shape=2.23)
-            if bar > 6 and length >= 1:
-                wind("clarinet", t, n, level - 7.2, d)
+        elif bar in opening_bows:
+            # Clear the pedal between passing notes, especially C#–B–A
+            # before the interview. The long bows carry across the turns.
+            play("piano", t, n, level - (4.2 if length < 1 else 1.4), d * .91,
+                 tail=min(.23, d * .74), room=.43)
+            if pos % 2 == 0:
+                pitch = opening_bows[bar][int(pos % 4 / 2)]
+                bow = span(pos / 4, 2)
+                play("violas", t - .028, pitch, level - 3.64, bow * .96, tail=.168, shape=2.12, room=.57)
+                play("violins", t - .019, pitch + 12, level - 3.22, bow * .98, tail=.15, shape=2.72, room=.69)
+                wind("clarinet", t, pitch, level - 10.2, bow * .88)
+            else:
+                play("violas-soft", t - .018, n, level - 17.1, d * .83, tail=.096, room=.38)
+                play("violins-soft", t - .015, n + 12, level - 20.7, d * .8, tail=.107, room=.41)
         elif bar < 14:
             if bar == 11:
                 # A single harmonic, sourced from the lit superscript.
@@ -349,7 +362,7 @@ def ground():
         change = 1.55 + 5 * (energy(b + 1) - p)
         quiet = p < .58
         big = b in (14, 15, 16, 17, 18) or 46 <= b <= 50 or 52 <= b < 56 or b >= 66
-        db = -34.2 + 6.06 * p
+        db = -34.2 + 6.06 * p + (2.1 if b in opening_bows else 0)
         if b == 12:
             play("cellos-soft", t, lo, db + .38, d, attack=.53, tail=.63, shape=6.45)
             continue
@@ -367,7 +380,7 @@ def ground():
                  tail=.76, shape=-2.58, room=.96)
             continue
         if b > 1:
-            play("violins-soft", t - .017, upper, db - 2.03, d + .012, attack=.172,
+            play("violins-soft", t - .017, upper, db - (6.9 if b in opening_bows else 2.03), d + .012, attack=.172,
                  tail=.4, room=.75, shape=change)
         if p > .51:
             play("violas", t - .056, third, db - 2.4, d + .045, attack=.215, tail=.397,
@@ -375,7 +388,7 @@ def ground():
             play("cellos", t - .082, lo, db + .1, .994 * d, attack=.184, tail=.476,
                  room=.73, shape=change)
         if p > .65:
-            play("violins-soft", t + .051, top + 12, db - 4.62, d, attack=.275,
+            play("violins-soft", t + .051, top + 12, db - (11.6 if b in opening_bows else 4.62), d, attack=.275,
                  tail=.43, room=.83, shape=change)
         if 24 <= b < 32:
             wind("clarinet" if b % 2 == 0 else "oboe", t, mid + 12, db - 3.11, .863 * d,
@@ -404,7 +417,7 @@ def pulse():
         high = (hi, mid, third, upper, mid, third, upper, top)
         if b % 4 in (1, 2):
             high = (hi, third, mid, top, upper, third, mid, hi)
-        running = b in (6, 7, 8, 9, 16, 17, 22, 23, 42, 45, 46, 48, 49, 50, 62, 63) or b >= 66
+        running = b in (16, 17, 22, 23, 42, 45, 46, 48, 49, 50, 62, 63) or b >= 66
         for step in range(8):
             t = at(b, step / 2)
             dt = span(b, .5, step / 2)
@@ -417,6 +430,17 @@ def pulse():
                 if step % 2 or strong:
                     play("plucked-violins", t + .014, middle[step] + 12, db - 2.27,
                          dt * 1.13, pan=-.31 if b % 2 else .31, room=.82)
+                continue
+            if b in opening_bows:
+                # One eighth-note rhythm across the section. Keep the
+                # 3+3+2 accents in the cellos under the longer melody.
+                pitch = (mid, third)[step % 2] + 12
+                play("short-cellos", t + swing, low[step], db + 1.8, dt * .926, tail=.131, room=.62)
+                play("short-violas", t - .007, middle[step], db - 6, dt * .87, tail=.127, room=.7)
+                play("short-violins", t - .006, pitch, db - (9.2 if strong else 14.7),
+                     dt * .80, pan=-.252, tail=.099, room=.59)
+                if p > .76 and step in (0, 1, 3, 6, 7):
+                    play("harp", t + .005, pitch, db - 10, dt * .93, tail=.18, room=.58)
                 continue
             if b not in (19, 20, 38, 39, 52) or strong:
                 play("short-cellos", t + swing, low[step], db, dt * .926,
@@ -532,11 +556,13 @@ def percussion():
             if p > .56 and not 24 <= b < 28:
                 pl.kettles(t + .007, hi if beat else bass, db + trim - 3.94, beat > 0)
         if b in (6, 7, 8, 9, 14, 15, 16, 17, 21, 22, 23) or 42 <= b < 51 or 59 <= b < 64 or 66 <= b < 78:
-            for k in (1.48, 3):
-                pl.kettles(at(b, k), lo if k < 2 else hi, db - (7.5 if k == 3 else 6.24), True)
+            # Tuck the pickups and roll beneath the two main drum hits.
+            pickups = (13, 13) if b in opening_bows else (6.24, 7.5)
+            for k, pitch, trim in zip((1.48, 3), (lo, hi), pickups):
+                pl.kettles(at(b, k), pitch, db - trim, True)
         if b in (9, 17, 23, 30, 42, 46, 49, 62, 68, 73, 77):
             for j in range(4):
-                pl.kettles(at(b, 2 + j*.5), hi if j % 2 else lo, db - 13.46 + 1.74*j, True)
+                pl.kettles(at(b, 2 + j*.5), hi if j % 2 else lo, db - (22 if b == 9 else 13.46) + 1.74*j, True)
     for b, dynamic, db in [(14, "mf", -32.1), (24, "pp", -37.6), (43, "mp", -37.2),
                            (52, "mf", -32.83), (66, "mf", -32.66), (75, "mp", -34.8),
                            (78, "mp", -34.4)]:
@@ -582,13 +608,13 @@ def low_desk():
             continue
         if b > 3:
             for k in (1, 3):
-                play("short-cellos", at(b, k), lo, db - 4.86, .185,
+                play("short-cellos", at(b, k), lo, db - (7.8 if b in opening_bows else 4.86), .185,
                      tail=.154, pan=-.087, room=.429)
                 if (b >= 42 and (b % 2 + k) > 2) or b in (8, 9, 16, 23, 30):
-                    tom(at(b, k), 14, db - 5.32, -.243, 1.31, 3*b+k)
+                    tom(at(b, k), 14, db - (10 if b < 10 else 5.32), -.243, 1.31, 3*b+k)
         if b in (9, 18, 23, 42, 46, 50, 63, 68, 71, 74, 77):
             for i, beat in enumerate((2.75, 3.25, 3.5, 3.75)):
-                tom(at(b, beat), 14 if i < 2 else 18, db - 7.32 + 1.2*i,
+                tom(at(b, beat), 14 if i < 2 else 18, db - (12 if b == 9 else 7.32) + 1.2*i,
                     -.36 + .2*i, -.5, b+i)
 
 
@@ -608,12 +634,21 @@ def question():
     harmony, line = orch.read_sheet(art / "Question.abc", 172, 9)
     start = at(10)
     beat = (edit["switchOff"] - start) / (4 * len(harmony))
+    # B, F# and D answer the opening bows. The tied A at beat seven
+    # leads straight into the original string part under the voice.
+    carried = {0: 2, 2: 2, 4: 3}
     for pos, n, length in line:
         t, d = start + beat * pos, beat * length
-        play("violins", t - .027, n + 12, -25.7, d + .09, tail=.26, shape=2.1, pan=-.43, room=.79)
-        play("violas-soft", t, n, -26.8, d, tail=.35, shape=1.9, pan=.32, room=.68)
+        if pos < 7:
+            bow = carried.get(pos, length) * beat
+            soft = 0 if pos in carried else 12
+            play("violins", t - .027, n + 12, -25.7 - soft, bow * .98, tail=.154, shape=2.31, pan=-.43, room=.75)
+            play("violas-soft", t, n, -26.8 - soft, bow * .97, tail=.18, shape=1.96, pan=.32, room=.65)
+        else:
+            play("violins", t - .027, n + 12, -25.7, d + .09, tail=.26, shape=2.1, pan=-.43, room=.79)
+            play("violas-soft", t, n, -26.8, d, tail=.35, shape=1.9, pan=.32, room=.68)
         if pos < 8:
-            play("piano", t, n, -23.1, d + .14)
+            play("piano", t, n, -25.0, d * .95, tail=.19, room=.44)
     for bar, name in enumerate(harmony):
         t = start + 4 * bar * beat
         bass, lo, hi, mid, third, upper, top = voicings[name]
@@ -625,25 +660,26 @@ def question():
         for j, n in enumerate((lo, hi, lo, lo, hi, lo, hi, lo)):
             when = t + j * beat / 2
             accent = 0 if j in (0, 3, 6) else -3.4
-            play("short-cellos", when, n, -27.7 + accent, beat * .46, tail=.134, room=.62)
+            play("short-cellos", when, n, (-25.3 if bar < 2 else -27.7) + accent, beat * .46, tail=.134, room=.62)
             play("short-violas", when - .008, (mid, third, upper, mid, upper, third, mid, third)[j],
-                 -29.5 + accent, beat * .42, tail=.126, pan=-.32, room=.7)
-            if bar < 2 or bar >= 7:
+                 (-33.5 if bar < 2 else -29.5) + accent, beat * .42, tail=.126, pan=-.32, room=.7)
+            if bar < 2:
+                play("short-violins", when - .006, (mid, third)[j % 2] + 12, -34.9 + accent,
+                     beat * .40, tail=.099, pan=.44, room=.59)
+            elif bar >= 7:
                 k = (hi, mid, third, upper, mid, third, upper, top)[j]
                 play("short-violins", when + beat * .25, k + 12, -31.3 + accent,
                      beat * .32, tail=.108, pan=.44, room=.72)
             if j in (0, 4):
-                pl.kettles(when, hi if j else bass, (-23.5 if bar < 2 else -28.7) - .6*j, j > 0)
+                pl.kettles(when, hi if j else bass, (-21.7 if bar < 2 else -28.7) - .6*j, j > 0)
         if bar < 2:
-            pl.drum(f"BDrumNewhit_v6_rr{bar+1}_Sum", t, -19.9, .018, .334, .716, -2.92, .48)
+            pl.drum(f"BDrumNewhit_v6_rr{bar+1}_Sum", t, -18.6, .018, .334, .716, -2.92, .48)
 
 
 def concert_hall(score):
     """Let the last A ring into black. Only the music feeds the hall."""
     hit = round(edit["switchOff"] * sr)
     lead = round(.91 * sr)
-    tail = score[hit:hit + round(HALL_TAIL * sr)]
-    t = np.arange(len(tail)) / sr
     source = score[hit-lead:hit+round(.1*sr)]
     u = (np.arange(len(source)) - lead) / sr
     send = s.smooth((u+.91)/.23) * s.smooth((.095-u)/.12)
@@ -651,53 +687,63 @@ def concert_hall(score):
 
     # Stagger the wall reflections between ears. The high frequencies
     # fade first, leaving the lower strings in the room.
-    predelay, decay = .032, 2.60
+    predelay, decay = .042, 3.71
     bands = [(135, 430, 1.09, .71), (392, 1048, 1, 1),
              (976, 2500, .83, 1.14), (2130, 6900, .54, 1.25)]
     taps = [1, 1.32, 1.57, 1.76, 2.21, 2.64, 3.09, 3.37]
     polarity = [-1, 1, 1, -1, 1, 1, -1, -1]
-    room = np.empty_like(tail)
+    # Preserve the original room's first 2.71 seconds of reflections in
+    # each band. Extend the same noise field before filtering it, until
+    # even the slowest band has decayed 150 dB (2.5 times its RT60).
     random = np.random.default_rng(20261220)
+    block = round(2.71 * sr)
+    blocks = int(np.ceil(2.5 * decay * max(b[2] for b in bands) * sr / block))
+    field = random.normal(size=(blocks, 2, len(bands), block))
+    delays = np.arange(blocks * block) / sr
+    room = np.empty((len(source) + len(delays) - 1 - lead, 2))
     for ear in range(2):
-        lag = np.arange(lead + len(tail))/sr - predelay*(1+.065*ear)
+        lag = delays - predelay*(1+.065*ear)
         arrival = s.smooth(lag/(.042 + predelay*.75))
         ir = np.zeros_like(lag)
-        for lo, hi, ratio, level in bands:
-            noise = o.band(random.normal(size=len(lag)), lo, hi)
+        for i, (lo, hi, ratio, level) in enumerate(bands):
+            noise = o.band(field[:, ear, i].ravel(), lo, hi)
             ir += level * noise * arrival * np.exp(-6.91*lag/(ratio*decay))
         ir /= np.linalg.norm(ir)
         for j, tap in enumerate(taps):
             delay = predelay*tap + .00071*((j+ear) % 2)
             ir[round(delay*sr)] += polarity[j]*(.21-.017*j)
         feed = .78*source[:, ear] + .22*source[:, 1-ear]
-        room[:, ear] = signal.fftconvolve(feed, ir)[lead:lead+len(tail)]
+        room[:, ear] = signal.fftconvolve(feed, ir)[lead:]
 
     def db(x):
         return 10*np.log10(1.e-16 + np.mean(x*x))
 
     # Balance the stereo field against the final bow, keeping the body
     # of the chord present when the two channels play through one speaker.
+    tail = score[hit:hit + len(room)]
+    t = np.arange(len(tail)) / sr
     crest = db(score[hit-round(.1*sr):hit])
     early = (t > .11) & (t < .26)
     mid = room.mean(axis=1)
     side = o.band((room[:, 0]-room[:, 1])*.5, 238, 6720)
     mid *= amp(-db(mid[early]))
-    side *= .71 * amp(-db(side[early]))
+    side *= .68 * amp(-db(side[early]))
     wet = np.column_stack((mid+side, mid-side))
-    wet *= amp(crest - 5.45 - db(wet[early]))
-    fade = s.smooth(t/.109) * s.smooth((HALL_TAIL-t)/(.245*HALL_TAIL))
-    tail += wet * fade[:, None]
+    wet *= amp(crest - 3.30 - db(wet[early]))
+    # Fade the return in once. Leave its whole decay on the timeline.
+    tail += wet * s.smooth(t/.109)[:, None]
 
     # Follow one continuous decay through the overlap with the existing
     # room. A second peak here would sound like a new bow stroke.
-    times = np.array([.045, .130, .215, .325, .445, .580, .780])
+    times = np.array([.045, .130, .215, .325, .445, .580, .780, 1.02, 1.24])
     widths = np.clip(times*.41, .048, .152)
     levels = [db(tail[abs(t-at) < width]) for at, width in zip(times, widths)]
-    target = crest - 4.35 - (times-.12)*60/decay
+    target = crest - 3.70 - (times-.12)*60/decay
     target[0] = crest - 2.15
     trim = np.clip(target-levels, -4, 4)
     gain = PchipInterpolator([0, *times, t[-1]], [0, *trim, trim[-1]])
     tail *= amp(gain(t))[:, None]
+    assert np.max(np.abs(tail[-sr:])) < 2**-24
 
 
 def perform():
@@ -729,7 +775,7 @@ def perform():
     o.mix = o.hall = o.room = None
     t = np.arange(len(x)) / sr
     # The swell and near reflections follow the scan line. The longer
-    # concert hall return comes after the stereo balance below.
+    # symphony hall return comes after the stereo balance below.
     duck = s.smooth((t-first+.88)/1.12) * s.smooth((off-t)/.48)
     lift = s.smooth((t-off+.525)/.51)
     tail_end = black - 2*1024/sr
@@ -752,7 +798,7 @@ def perform():
     x *= level[:, None] * .724
     concert_hall(x)
     assert len(x) == duration*sr and np.isfinite(x).all()
-    assert not np.any(x[round((off+HALL_TAIL)*sr):(cuts["spark"]-1)*sr])
+    assert not np.any(x[(cuts["spark"]-1)*sr:round((cuts["spark"]-.01)*sr)])
     assert np.max(abs(x)) < .97, "Clipping before the mix"
     return x
 

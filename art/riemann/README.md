@@ -11,11 +11,11 @@ Carry the preceding story’s momentum into the reflections on the water.
 The opening ten bars accelerate from roughly 138 to 169 beats per minute.
 As the coaster becomes October’s observatory, let the pub fade away.
 The strings swell in the pause after “Who knows?”
-The switch clicks at 0:28.46. The picture goes black at 0:29 and the
-last chord rings in the hall until 0:29.71. Leave the rest of the
-blackout silent. At 0:31, let “36 days later…” stand alone for three
-seconds. The chirp introduces the post. The fifth note of the theme
-arrives with the footnote at 0:50.
+The switch clicks at 0:28.46. The picture goes black at 0:29.
+Let the last chord die away naturally in the hall. After a quiet beat,
+“36 days later…” appears at 0:31. Only a faint echo remains under the
+words. The chirp introduces the post at 0:34. The fifth note of the
+theme arrives with the footnote at 0:50.
 
 Leave space after the certification. At 2:00, pinpoints of light form
 “PROVED” around the rose window. Let the flight run without captions after Ken Ono’s reaction.
