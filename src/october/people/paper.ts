@@ -1,9 +1,10 @@
 import type {Shot} from '../art.ts'
 import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
-import {alpha,box,edge,portrait} from '../../august/stage.ts'
+import {alpha,at,box,edge,portrait} from '../../august/stage.ts'
 import {rand,sat,fract} from '../../stage/math.ts'
-import {room,brass,screw,rectClip,gilt,ebony,milk} from './stage.ts'
+import {camera,room,brass,screw,rectClip,gilt,ebony,milk} from './stage.ts'
 import {signed,strokes,settle,writingAt} from './signatures.ts'
+import {hub} from './printer.ts'
 
 // A thin hairline on the return, with more ink under pressure on
 // downstrokes. Both passes end at the very same point under the nib.
@@ -66,6 +67,15 @@ function fountainPen(c:C,t:number,{tip:[x,y],lift}:ReturnType<typeof writingAt>)
 
 // Follow the last row, then reveal the whole page as the pen comes to rest.
 export function letterView(w:number,h:number,t:number):[number,number,number,number]{
+  // Carry the brass highlight at the centre of the printed windmill
+  // into the point of the nib. Settle before the first downstroke.
+  if(t<77.74){
+    const [x,y]=hub(w,h,t)
+    const [a,b]=writingAt(77).tip
+    const f=camera(w,h,a,b,154,117),u=ease(77.1,77.74,t)
+    const [nx,ny]=at(f,a,b)
+    return [mix(a+(nx-x)*f.width/w,551,u),mix(b+(ny-y)*f.width/w,510,u),154,117]
+  }
   const follow=ease(77.8,79.8,t)+ease(79.15,81.38,t)
   const reveal=ease(81.05,settle,t)
   return [mix(551+91*follow,636,reveal),mix(510,333,reveal),

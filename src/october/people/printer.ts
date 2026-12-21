@@ -1,8 +1,8 @@
 import type {Shot} from '../art.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint} from '../../overture/paint.ts'
 import {sat} from '../../stage/math.ts'
-import {alpha,box,edge} from '../../august/stage.ts'
-import {room,rectClip,sprite,brass,screw,tau,ebony} from './stage.ts'
+import {alpha,at,box,edge} from '../../august/stage.ts'
+import {camera,room,rectClip,sprite,brass,screw,tau,ebony} from './stage.ts'
 
 // The nozzle follows the narrowing arch of the object at its current layer.
 // Coordinates are shared by the clipping plane, light, X carriage and feed.
@@ -163,13 +163,20 @@ function machine(c:C,t:number,head:HTMLImageElement){
   })
 }
 
-export const printer:Shot=(c,w,h,t,a,low)=>{
-  if(low)t=75.85
+export function printerView(t:number):[number,number,number,number]{
   const close=ease(70.96,72.64,t)*(1-ease(74.27,75.88,t))
   const pan=ease(69.38,71.38,t)
   const see=ease(72,74.5,t)
-  room(c,w,h,a['people-bench'],mix(726-53*pan,553,close),mix(358,466-73*see,close),
-    mix(535,279,close),mix(402,259,close))
+  return [mix(726-53*pan,553,close),mix(358,466-73*see,close),mix(535,279,close),mix(402,259,close)]
+}
+
+export function hub(w:number,h:number,t:number){
+  return at(camera(w,h,...printerView(t)),556,431)
+}
+
+export const printer:Shot=(c,w,h,t,a,low)=>{
+  if(low)t=75.85
+  room(c,w,h,a['people-bench'],...printerView(t))
   maker(c,t,a['people-maker'])
   machine(c,t,a['people-head'])
   c.restore()

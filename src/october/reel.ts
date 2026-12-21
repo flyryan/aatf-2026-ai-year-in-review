@@ -13,6 +13,7 @@ import {antenna,flyby} from './sky/craft.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis} from './people/index.ts'
 import {afternoon} from './people/stage.ts'
+import {hub} from './people/printer.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
 import {library} from './library.ts'
 import {strip,axis} from './observatory.ts'
@@ -69,6 +70,12 @@ function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
     case 'withdrawal':through(axis(w,h,stageTime(next-1,time)),subject,0,.32);break
     case 'storm':through(ledger(w,h,stageTime(next-1,time)),subject,0,.341);break
     case 'printer':through(subject,subject,.082,.386);break
+    case 'letter':{
+      const [x,y]=hub(w,h,stageTime(next-1,time))
+      reveal(c,layer,x,y,ease(.218,.85,u)**1.42,.146)
+      flare(c,x,y,.14*Math.min(w,h),'#ffdda0',.47*Math.sin(Math.PI*ease(.1,.64,u))**2)
+      break
+    }
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
     case 'patient':afternoon(c,layer,w,h,u);break

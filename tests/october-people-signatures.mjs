@@ -3,6 +3,21 @@ import assert from 'node:assert/strict'
 import {signed,strokes,settle,writingAt} from '../src/october/people/signatures.ts'
 import {letterView} from '../src/october/people/paper.ts'
 import {camera} from '../src/october/people/stage.ts'
+import {hub} from '../src/october/people/printer.ts'
+import {at} from '../src/june/camera.ts'
+
+test('the pen arrives over the printed windmill hub with the last row still blank',()=>{
+  for(const [w,h] of [[320,780],[390,844],[820,820],[1366,768],[2048,878]]){
+    for(const t of [76.6,76.81,77,77.1]){
+      const pen=writingAt(t)
+      assert.equal(pen.done,0)
+      assert.ok(pen.lift>0&&!pen.line.length)
+      const [x,y]=at(camera(w,h,...letterView(w,h,t)),...pen.tip)
+      const [px,py]=hub(w,h,t)
+      assert.ok(Math.hypot(x-px,y-py)<1e-6)
+    }
+  }
+})
 
 test('Every initial and cursive ending has a distinct contour across all eight rows',()=>{
   // Compare vertical profiles so moving, resizing or slanting a repeated
