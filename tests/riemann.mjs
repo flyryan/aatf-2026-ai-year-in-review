@@ -826,7 +826,8 @@ test('reduced motion keeps Skunky in frame for the catch and waits for each seco
   assert.ok(stageTime(stillTime(cuts.crossing-1.4))>32.4&&stageTime(stillTime(cuts.crossing-1.4))<33.49)
   assert.ok(stageTime(stillTime(cuts.years+1))<readEnd&&stageTime(stillTime(cuts.years+4))>readEnd)
   for(const [before,after,copy] of [
-    [26.5,27.8,'Who knows?'],[cuts.ideas+1.65,cuts.ideas+2.55,'raced ahead'],
+    [26.5,27.8,'Who knows?'],[answer-.2,answer+.55,'with Claude.'],
+    [cuts.duet+2,cuts.duet+3.1,'Claude pulled ahead.'],
     [cuts.loom+2,cuts.loom+5,'175,187'],[cuts.primes+2,cuts.primes+4,'margin of error'],
     [cuts.corollaries+2,cuts.corollaries+5,'that assumption']
   ]){
@@ -845,10 +846,12 @@ test('the central measurements retain their meaning and chronology in the film',
   assert.match(copy(cuts.numberphile+4),/beyond current AI is needed/)
   assert.match(copy(edit.switchOff-.1),/maybe .* in 2050 or something .* Who knows/)
   assert.match(copy(cuts.quasi),/quasi-Riemann hypothesis/)
-  assert.match(copy(cuts.ideas),/Alpöge paired two ideas/)
+  assert.match(copy(cuts.ideas),/Anthropic mathematician Levent Alpöge spent six weeks/)
+  assert.equal(copy(answer+.5),cues.find(([t])=>t===cuts.ideas)[1])
   const days=(Date.UTC(2026,10,20)-Date.UTC(2026,9,15))/86400000
   assert.deepEqual(cues.filter(([,line])=>line.includes('36 days')),[[cuts.later,days+' days later…']])
-  assert.match(copy(cuts.duet),/Levent Alpöge and Claude spent six weeks/)
+  assert.equal(copy(cuts.duet),'He combined two ideas from a simpler problem.')
+  assert.equal(copy(cuts.duet+3.1),copy(cuts.duet)+' Then Claude pulled ahead.')
   assert.match(copy(cuts.loom+4),/17 million lines\. One light for each of the 175,187 files/)
   const numbers=readFileSync('riemann.html','utf8').match(/([\d,]+) lines, including ([\d,]+) lines of code and ([\d,]+) blank lines/)
   assert.ok(numbers)

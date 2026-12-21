@@ -31,6 +31,32 @@ downbeat falls 370 ms into the following shot.
 
 The [listening guide](foley/README.md) covers individual sound cues.
 
+## Caption plan
+
+The [captions and accessible descriptions](../../src/riemann/story.ts)
+follow one question from the pub to the proof. Times below use the
+standalone cut. The two clocks measure different things. **36 days**
+separate the interview from the announcement. **Six weeks** is the
+time [Alpöge and Claude spent on the problem](https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai).
+
+| Time | Picture | What the viewer learns |
+| --- | --- | --- |
+| 0:00 | Pub and coaster | How long would a proof take? Jack Thorne’s guess of ten years sets up his return. |
+| 0:13 | Blue shutters | October’s partial result left the full question open. |
+| 0:19 | Numberphile | Let Tao describe what further progress might take. His last words lead into the switch. |
+| 0:31 | Black screen, then the post | Hold “36 days later…” alone. Armstrong shares the news. The paper dissolves to reveal Alpöge’s words and credit. |
+| 0:58 | The dial counts 167 years | In 1859 Riemann thought the points lined up. That gives “prove it” a specific meaning. |
+| 1:05.75 | Gold light | “Anthropic mathematician Levent Alpöge spent six weeks trying to prove it” |
+| 1:08 | Red light | “with Claude.” Leave the burst of light free of type. |
+| 1:14 | The paper birds cross | “He combined two ideas from a simpler problem.” |
+| 1:16.5 | The red bird passes the gold one | “Then Claude pulled ahead.” |
+| 1:20 | The birds fly into the observatory | Give the finish to [Alpöge in his own words](https://alpo.ge/remark.pdf). His name here is the signature on the quote. |
+| 1:26 | Skunky’s eye and the crystal | Thorne’s disbelief recalls the coaster. Saha’s “if correct” raises the question of verification. |
+| 1:37 | The hall lights up | Show how Claude checked the work in Lean. The lights count files. The larger number counts lines. |
+| 1:46 | The checks and the rose window | People checked the question. Independent programs checked the proof. Show the dated certification before the particles spell “PROVED.” |
+| 2:07 | Primes and branching paths | Start with a count anyone can check. Explain what changes for larger counts and for results that relied on the hypothesis. |
+| 2:23 | The city at dawn | Ken Ono gets the last word. Let the remaining flight play without text. |
+
 ## Editorial continuity
 
 - The pub comes from Jack Thorne’s account. The coaster and the interior

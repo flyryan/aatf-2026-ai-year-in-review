@@ -132,8 +132,10 @@ try{
         [cuts.later+.8,/^36 days later…$/],
         [cuts.post-1/60,/^36 days later…$/],
         [cuts.post+.55,/36 days later….*Scott Armstrong/],
-        [cuts.ideas+1,/Alpöge paired two ideas/],
-        [cuts.join-1,/Claude raced ahead/],
+        [cuts.ideas+1,/Anthropic mathematician Levent Alpöge spent six weeks.*prove it$/],
+        [cuts.join-1,/trying to prove it with Claude\./],
+        [cuts.duet+1,/^He combined two ideas from a simpler problem\.$/],
+        [cuts.duet+3.5,/Then Claude pulled ahead\./],
         [cuts.question+2.32,/Jack Thorne.*ten years/]
       ]
       for(const [w,h] of [[960,540],[390,844]]){

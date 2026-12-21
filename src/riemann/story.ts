@@ -6,6 +6,7 @@ import {handle,words} from './letter.ts'
 import {answer,release} from './partners.ts'
 
 export const {duration:length,cuts}=edit
+const pullAhead=cuts.duet+2.5
 export const cues:[number,string][]=[
   [0,'Three mathematicians at a pub wondered when someone would prove the Riemann hypothesis.'],
   [cuts.clock,'Cambridge mathematician Jack Thorne guessed ten years.'],
@@ -18,9 +19,10 @@ export const cues:[number,string][]=[
   [cuts.letter,'Levent Alpöge, Anthropic. '+words],
   [cuts.spark,'A light rises from the footnote. The shutters in the observatory close on a single gold line.'],
   [cuts.years,'In 1859, Bernhard Riemann linked primes to a set of points. He thought they all lined up. The dial lights up once for every year until 2026, 167 years in all.'],
-  [cuts.ideas,'Alpöge paired two ideas from a simpler problem.'],
-  [answer,'Then Claude raced ahead. A red thread picks up the gold one. The two meet in a burst of light.'],
-  [cuts.duet,'Anthropic mathematician Levent Alpöge and Claude spent six weeks building the proof together. Two paper swallows weave between the telescopes.'],
+  [cuts.ideas,'Anthropic mathematician Levent Alpöge spent six weeks trying to prove it with Claude.'],
+  [answer,'A red thread joins the gold one. The two meet in a burst of light.'],
+  [cuts.duet,'He combined two ideas from a simpler problem. Two paper swallows weave between the telescopes.'],
+  [pullAhead,'Then Claude pulled ahead.'],
   [cuts.dance,'“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge.'],
   [cuts.question,'Jack Thorne, University of Cambridge. “Is this real?” The night before, he’d guessed ten years.'],
   [cuts.saha,'“This claimed proof, if correct, shatters my model of reality.” Abhishek Saha, Queen Mary University of London.'],
@@ -42,7 +44,7 @@ const stills=[
   ...[
   [28,29.85],[30,31.52],[32.4,33.35],[34,35.42],
   [36,37.89],[39.15,40.44],[43.75,45.65],[stageTime(answer),48.04],[49.3,49.6],
-  [52,55.52],[58,62.74],[64,65.71],[69,71.73],
+  [52,53.71],[stageTime(pullAhead),56.41],[58,62.74],[64,65.71],[69,71.73],
   [75,77.27],[78.6,81.78],[84,87.74],[90,94.72],[98,101.66],
   [105,106.47],[107.67,110.95],[113,114.59],[116.63,119.88],[121,124.45],
   [127,130.66],[134,137.46],[139,139.98],[141.6,143.08]
@@ -76,7 +78,7 @@ function shadow(c:C,{w,h,portrait}:View,a:number,spill=0){
 }
 type Lines={wide:string[],narrow:string[]}
 type Layout=Lines&{high?:boolean,by?:string,sign?:string,after?:{lines:string[],opacity:number},
-  reading?:{other:Lines,opacity:number,last:number}}
+  reading?:{other?:Lines,opacity:number,last:number}}
 function block(c:C,v:View,copy:Layout,at:number){
   const {w,h,portrait:p}=v,lines=p?copy.narrow:copy.wide
   const align=p?'center':'left'
@@ -158,15 +160,17 @@ export function captions(c:C,v:View,seconds:number){
       wide:['Bernhard Riemann','linked primes to','a set of points.','*He thought they','*all lined up.'],
       narrow:['Bernhard Riemann linked','primes to a set of points.','*He thought they','*all lined up.']
     },windowed(t,35.97,36.69,42.04,42.56))
+    // The dial has just counted 167 years. Name the mathematician on
+    // the gold path and let the red light complete the same sentence.
     block(c,v,{
-      wide:['Alpöge paired','*two ideas','from a simpler','problem.'],
-      narrow:['Alpöge paired two ideas','from a simpler problem.'],
-      after:{lines:['Then Claude raced ahead.'],opacity:ease(answer,answer+.48,seconds)}
+      wide:['Anthropic','mathematician','Levent Alpöge','*spent six weeks','trying to prove it','with Claude.'],
+      narrow:['Anthropic mathematician','Levent Alpöge','*spent six weeks','trying to prove it','with Claude.'],
+      reading:{opacity:1,last:ease(answer,answer+.48,seconds)}
     },windowed(seconds,cuts.ideas,cuts.ideas+.59,release-.52,release-.14))
     block(c,v,{
-      by:'Anthropic',
-      wide:['Mathematician','Levent Alpöge and','Claude spent','*six weeks','building the','proof together.'],
-      narrow:['Mathematician','Levent Alpöge and Claude','spent six weeks building','*the proof together.']
+      wide:['He combined','*two ideas','from a simpler','problem.'],
+      narrow:['He combined','*two ideas','from a simpler problem.'],
+      after:{lines:['Then Claude pulled ahead.'],opacity:ease(pullAhead,pullAhead+.5,seconds)}
     },windowed(t,51.91,52.6,57.36,57.79))
     block(c,v,{
       wide:['“Claude flew,','and danced,','*and sparkled','near that','finish line.”'],
