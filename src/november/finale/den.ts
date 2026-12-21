@@ -144,12 +144,12 @@ function player(c:C,t:number,a:Art,p:Camera,w:number,h:number){
 
 function score(c:C,t:number){
   const {scan,left:power,right,locked}=controls(t)
-  // The game itself names the player and explains the two switches.
+  // Keep the hole number and the two input choices visible on the course.
   c.save();c.translate(-298,-155)
   rect(c,0,0,146,54,13,'#132838ed',3,'#fce6a8')
   line(c,[21,38],[21,12],3,'#fff3d5')
   pen(c,[[21,13],[42,19],[21,25]],'#ff745a')
-  text(c,'Ben',49,38,35,'#fff8df','900 Gotham')
+  text(c,'Hole 1',46,36,27,'#fff8df','900 Gotham')
   const options=['Aim','Select']
   for(let i=0;i<2;i++){
     const selected=i===Number(t>=foley.select-.105)

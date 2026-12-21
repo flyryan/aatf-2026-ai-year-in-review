@@ -111,7 +111,8 @@ test('The implant demonstration precedes the trial and the arcade has its own co
   assert.match(script(demo.card),/GTA VI with Neuralink’s brain implant/)
   assert.match(script(trial.card),/FDA authorized Neuralink’s pivotal trial/)
   assert.ok(demo.start<trial.start&&trial.start<at.putt)
-  assert.match(script(cards.putt),/Claude.*free arcade.*brother Ben.*two head switches/)
+  assert.match(script(cards.putt),/caregiver.*Claude.*free arcade.*brother.*minigolf.*two head switches/)
+  assert.doesNotMatch(script(cards.putt)+cards.putt.action,/\b(Ari|Ben)\b/)
   assert.match(cards.putt.action,/minigolf/)
 })
 

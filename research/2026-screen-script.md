@@ -1086,9 +1086,9 @@ The record becomes a round implant. The player has paralysis and controls both j
 
 **25:14–25:24** · 10 seconds
 
-> With no coding experience, Ari used Claude to build a free arcade for his brother Ben. Ben plays with two head switches.
+> A caregiver with no coding experience used Claude to build a free arcade. His brother plays minigolf again with two head switches.
 
-In minigolf, one switch moves the highlight. The other selects the shot. Ben sinks a hole in one. *Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup.* [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/)
+In minigolf, one switch moves the highlight. The other selects the shot. The ball drops in for a hole in one. *Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup.* [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/)
 
 **25:24–25:28** · 4 seconds
 

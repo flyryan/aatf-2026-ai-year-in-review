@@ -1087,11 +1087,11 @@ On November 23, Neuralink showed Billy, a participant with paralysis, playing GT
 
 The game demonstration came from an earlier trial. The November 25 authorization was for a new study of device control in people with ALS. [Nov 25 · neuralink.com](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/) · [Billy’s demonstration](https://www.youtube.com/watch?v=05EgtB4L8x4) · [How the implant works](https://neuralink.com/technology/) · [Device control trials](https://neuralink.com/trials/device-control/) · [AATF · Nov 26 reddit](https://news.aatf.ai/?date=2026-11-26&category=reddit#item-4b09e7f76c76) · [AATF · Nov 21 reddit](https://news.aatf.ai/?date=2026-11-21&category=reddit#item-f675d0e44d6a)
 
-### Ari used Claude to build a free arcade his brother Ben could play with two switches
+### A caregiver built a free arcade with Claude so his brother could play minigolf again
 
-Ben loved Wii Golf until he lost the use of his hands. His brother Ari had no programming background. Over two years, he used Claude to build games and tested them with Ben. Every time something got in Ben’s way, the family added a rule for future games. They made the games and the rules free to use. On November 26, Ari shared a video of Ben sinking a hole in one.
+Ari, a full-time caregiver, had no coding experience. His younger brother Ben loved Wii Golf until he lost the use of his hands. Over two years, the brothers built and tested games together with Claude. They shared the games and their accessibility rules for free. In the family’s November 26 video, Ben uses two head switches to sink a hole in one.
 
-The film illustrates the controls with an original course. The family’s video shows Ben playing the actual game. [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/) · [Meet the family](https://switchedgames.org/aboutus.html) · [Source code](https://github.com/NARBEHOUSE/Ben-s-Software-) · [Games](https://www.switchedgames.org/) · [AATF · Nov 27](https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035)
+The family identifies the brothers by first name. The film introduces their relationship and shows the two switches on an original minigolf course. The family’s video shows the actual hole in one. [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/) · [Meet the family](https://switchedgames.org/aboutus.html) · [Source code](https://github.com/NARBEHOUSE/Ben-s-Software-) · [Games](https://www.switchedgames.org/) · [AATF · Nov 27](https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035)
 
 ### An AI agent paid for nine mini pizzas by bank transfer
 
