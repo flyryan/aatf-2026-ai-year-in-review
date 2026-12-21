@@ -814,7 +814,7 @@ A bookmark becomes the northern lights over Svalbard. Each pulse at the dish rev
 
 **19:32–19:39** · 7 seconds
 
-> Two staffers used Astra to design a voice device in under a week.
+> Two OpenAI staffers used Astra to design a Codex voice device in under a week.
 
 October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board. *Echo the satellite signal in the speaker. Catch the latch as the case turns.* [Nov 3 · OpenAI](https://openai.com/index/accelerating-engineering-for-the-physical-world/)
 
@@ -848,13 +848,13 @@ A hand hovers over a stop switch beside the pledge. *Let the nib follow the ink.
 
 **20:08–20:14** · 6 seconds
 
-> Five demonstrations per task raised a robot’s success rate from 40% to 95%.
+> With five examples per task, NVIDIA’s robot went from 40% to 95% success.
 
 A robot repeats a grasp. Researchers tested it on 50 tasks. *Repeat the gripper and motor with each demonstration.* [Nov 9 · NVIDIA](https://research.nvidia.com/labs/gear/gr00t-2/)
 
 **20:14–20:19** · 5 seconds
 
-> Apollo 2 packed car parts correctly 96% of the time.
+> At Mercedes, a humanoid robot packed parts with 96% accuracy.
 
 A robot arm packs metal brackets on an assembly line. *Carry the previous grip across the cut. Follow the last bracket into its slot.* [Nov 10 · Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/)
 
@@ -872,9 +872,9 @@ An air traffic controller selects a route around a storm. The trial covered 180 
 
 **20:32–20:35** · 3 seconds
 
-> Gemini 4 Hydrogen reached Search.
+> Google launched Gemini 4 Hydrogen.
 
-Hydrogen joins Argon and Carbon. One space stays open. *Let the glint on the jet become the sound of the enamel tile seating.* [Nov 12 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/)
+The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open. *Let the glint on the jet become the sound of the enamel tile seating.* [Nov 12 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/)
 
 **20:35–20:47** · 12 seconds
 
@@ -882,7 +882,7 @@ Hydrogen joins Argon and Carbon. One space stays open. *Let the glint on the jet
 
 **20:39.62**
 
-> NVIDIA CEO Jensen Huang wasn’t candid about ties to Megaspeed’s former chief.
+> NVIDIA’s board said CEO Jensen Huang wasn’t candid about his Megaspeed ties.
 
 **20:44.50**
 
@@ -910,9 +910,9 @@ The marble crosses the bridge on move 24. The windmill sails turn for the first 
 
 **21:11–21:15** · 4 seconds
 
-> Neon cost 32% less per task than Carbon.
+> Google’s Neon undercut Carbon by 32% per task.
 
-Neon fills the space beside Hydrogen. The cost comparison comes from Artificial Analysis. *Resolve the rotating sound on the new tile.* [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis. *Resolve the rotating sound on the new tile.* [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
 
 **21:15–21:20** · 5 seconds
 
@@ -1020,7 +1020,7 @@ Follow Thorne’s coaster into the observatory and the Numberphile excerpt. Cut 
 
 **24:12–24:18** · 6 seconds
 
-> That day, Alpöge and Buckmaster reported a Navier–Stokes breakdown without an outside force.
+> Alpöge and Tristan Buckmaster also reported a Navier–Stokes breakdown without an outside force.
 
 The light over the spire becomes the whirling pattern from September. Levent Alpöge and Tristan Buckmaster now report a case in which the fluid breaks down on its own. *Carry the choir through the spire and split the sound into two circling currents.* [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md)
 
@@ -1032,11 +1032,11 @@ A measure of human work doubles in length. The test holds the AI agents’ succe
 
 **24:25–24:36** · 11 seconds
 
-> President Trump urged NVIDIA to bring Huang back.
+> President Trump urged NVIDIA to reinstate Jensen Huang.
 
 **24:29.25**
 
-> The White House said his return posed no national security risk.
+> The White House said Huang’s return posed no national security risk.
 
 **24:34.10**
 
@@ -1052,7 +1052,7 @@ Two independent readings line up on the same dip in starlight. The cause is stil
 
 **24:43–24:49** · 6 seconds
 
-> The FCC conditionally approved up to a million computing satellites.
+> The FCC gave SpaceX conditional approval for up to a million computing satellites.
 
 The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX. *Repeat the opening signal as the first satellite recedes into the proposed network.* [Nov 25 · contentstack.com](https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf)
 
@@ -1064,35 +1064,35 @@ The same five statements take 112,827 lines to prove, down from 17,374,215. *Let
 
 **24:53–24:57** · 4 seconds
 
-> Claude helped cut CPU per request by 70%.
+> Claude’s API rewrite cut CPU time by 70%.
 
-A gauge falls from 100 to 30. Anthropic compared the CPU time needed to serve one request. *Give both requests a soft pulse. Follow the gauge as the needle drops.* [Nov 25 · Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)
+The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API. *Give both requests a soft pulse. Follow the gauge as the needle drops.* [Nov 25 · Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)
 
 **24:57–25:02** · 5 seconds
 
-> 96% of fully AI-generated tracks went unplayed for three months.
+> 96% of Tidal’s AI-generated tracks went unplayed for three months.
 
-Only four of a hundred grooves on a record light up. *Let the needle touch down before the four plucked notes.* [Nov 25 · tidal.com](https://tidal.com/magazine/article/ai-music-is-banned/1-99745)
+Only four of a hundred grooves light up. Tidal counted the tracks it flagged as entirely AI-generated. *Let the needle touch down before the four plucked notes.* [Nov 25 · tidal.com](https://tidal.com/magazine/article/ai-music-is-banned/1-99745)
 
 **25:02–25:10** · 8 seconds
 
-> A player with paralysis controlled GTA VI by thought.
+> A gamer controlled GTA VI with Neuralink’s brain implant.
 
 **25:06.40**
 
-> The FDA authorized a pivotal trial for ALS patients.
+> The FDA authorized Neuralink’s pivotal trial for ALS patients.
 
-The record becomes a round implant. Two joysticks respond to the player’s signals. Twelve button lights respond without a physical controller. *Follow a wireless signal from the implant to two joysticks. Let the last pair of lights become the switches on Ben’s chair.* [Nov 25 · neuralink.com](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/)
+The record becomes a round implant. The player has paralysis and controls both joysticks by thought. Twelve button lights respond without a physical controller. *Follow a wireless signal from the implant to two joysticks. Let the last pair of lights become the switches on Ben’s chair.* [Nov 25 · neuralink.com](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/)
 
 **25:10–25:20** · 10 seconds
 
-> With no coding experience, Ari used Claude to build a free arcade for his brother. Ben plays every game with two head switches.
+> With no coding experience, Ari used Claude to build a free arcade for his brother Ben. Ben plays with two head switches.
 
-One switch moves the highlight. The other selects the shot. Ben sinks a hole in one. *Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup.* [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/)
+In minigolf, one switch moves the highlight. The other selects the shot. Ben sinks a hole in one. *Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup.* [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/)
 
 **25:20–25:24** · 4 seconds
 
-> An AI agent paid for nine mini pizzas.
+> An AI agent bought pizza by bank transfer.
 
 Nine mini pizzas fill a box after the customer authorizes the purchase. *Fold the lid back and land nine soft beats in the box.* [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/)
 
@@ -1104,7 +1104,7 @@ The stop switch from Paris returns. The planned start moves from November to Jan
 
 **25:30–25:36** · 6 seconds
 
-> Chemists went from idea to lab tests in 31 days. Twice June’s pace.
+> AI took chemists from idea to testing in 31 days. Twice June’s pace.
 
 The calendar becomes a tray of samples. A laboratory robot swings across the wells. *Follow five drops into the tray. The rising strings and the moving arm carry on into December.* [Nov 30 · Molecule.one](https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria)
 

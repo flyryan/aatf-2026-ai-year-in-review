@@ -73,11 +73,11 @@ test('Both decisions are revealed on contact, including on a reduced-motion seek
   assert.equal(investigation.start,at.departure)
   assert.match(script(investigation.card),/suspected Megaspeed/)
   assert.doesNotMatch([investigation,board].map(c=>script(c.card)).join(' '),/resign/i)
-  assert.match(script(board.card),/^NVIDIA CEO Jensen Huang /)
-  assert.match(board.card.stamp,/NVIDIA’s board/)
+  assert.match(script(board.card),/^NVIDIA’s board said CEO Jensen Huang /)
+  assert.doesNotMatch(board.card.stamp,/Huang|board/)
   assert.match(script(left.card),/resigned/)
   assert.equal(left.start,presentation(hit.unlatch))
-  assert.match(script(call.card),/urged/)
+  assert.match(script(call.card),/urged NVIDIA to reinstate Jensen Huang/)
   assert.match(script(security.card),/White House/)
   assert.doesNotMatch([call,security].map(c=>script(c.card)).join(' '),/returned as CEO/)
   assert.match(script(back.card),/returned as CEO/)
@@ -95,8 +95,19 @@ test('Both decisions are revealed on contact, including on a reduced-motion seek
 
 test('The implant demonstration precedes the trial and the arcade has its own controls',()=>{
   const [demo,trial]=sections('link')
-  assert.match(script(demo.card),/by thought/)
-  assert.match(script(trial.card),/authorized a pivotal trial/)
+  assert.match(script(demo.card),/GTA VI with Neuralink’s brain implant/)
+  assert.match(script(trial.card),/FDA authorized Neuralink’s pivotal trial/)
   assert.ok(demo.start<trial.start&&trial.start<at.putt)
-  assert.match(script(cards.putt),/Claude.*free arcade.*two head switches/)
+  assert.match(script(cards.putt),/Claude.*free arcade.*brother Ben.*two head switches/)
+  assert.match(cards.putt.action,/minigolf/)
+})
+
+test('Quick headlines identify the subject even with the small date line hidden',()=>{
+  for(const [id,subject] of Object.entries({
+    voice:/OpenAI.*Codex/,grasp:/NVIDIA.s robot/,apollo:/Mercedes.*robot/,
+    hydrogen:/Google.*Gemini 4 Hydrogen/,neon:/Google.*Neon.*Carbon/,
+    unforced:/Alpöge and Tristan Buckmaster/,orbit:/FCC.*SpaceX/,
+    request:/Claude.*CPU time/,record:/Tidal.*AI-generated/,
+    pizza:/AI agent.*bank transfer/,lab:/AI.*chemists/
+  }))assert.match(script(cards[id]),subject,id)
 })

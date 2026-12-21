@@ -2,7 +2,7 @@
   "voice": {
     "at": 3.05,
     "title": "A voice for Codex",
-    "detail": "Two staffers used Astra to design a voice device in under a week. October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board."
+    "detail": "Two OpenAI staffers used Astra to design a Codex voice device in under a week. October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board."
   },
   "linux": {
     "at": 5.35,
@@ -17,7 +17,7 @@
   "fermat": {
     "at": 8.7,
     "title": "Fermat in 30 hours",
-    "detail": "Claude agents translated a proof of Fermat’s Last Theorem into a form computers could check. September took 11 days. November took 30 hours. Two hands on one clock compare the time it took to check the same theorem."
+    "detail": "Claude agents translated a proof of Fermat’s Last Theorem into a form computers could check. The first hand on the clock counts out September’s 11 days. The second stops at 30 hours in November."
   },
   "paris": {
     "at": 4.12,
@@ -27,12 +27,12 @@
   "grasp": {
     "at": 5.14,
     "title": "Learning by example",
-    "detail": "Five demonstrations per task raised a robot’s success rate from 40% to 95%. A robot repeats a grasp. Researchers tested it on 50 tasks."
+    "detail": "NVIDIA tested its robot on 50 unfamiliar tasks. With instructions alone it succeeded 40% of the time. Five demonstrations per task raised that to 95%."
   },
   "apollo": {
     "at": 3.6,
     "title": "Mercedes factory trial",
-    "detail": "Apollo 2 packed car parts correctly 96% of the time. A robot arm packs metal brackets on an assembly line."
+    "detail": "Mercedes tested the Apollo 2 humanoid robot on two production lines. It packed the parts in the right order 96% of the time."
   },
   "brief": {
     "at": 3.6,
@@ -47,12 +47,12 @@
   "hydrogen": {
     "at": 1.94,
     "title": "Gemini 4 Hydrogen",
-    "detail": "Gemini 4 Hydrogen reached Search. Hydrogen joins Argon and Carbon. One space stays open."
+    "detail": "Google launched Gemini 4 Hydrogen. The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open."
   },
   "departure": {
     "at": 9.83,
     "title": "The chip inquiry",
-    "detail": "US investigators suspected Megaspeed diverted NVIDIA chips to China. NVIDIA’s board said its CEO, Jensen Huang, wasn’t candid about ties to Megaspeed’s former chief. When the clamps close on his nameplate, we learn he resigned."
+    "detail": "US investigators suspected Megaspeed diverted NVIDIA chips to China. NVIDIA’s board said CEO Jensen Huang wasn’t candid about his ties to a former Megaspeed executive. The clamps take his nameplate as he resigns."
   },
   "filing": {
     "at": 4.28,
@@ -72,12 +72,12 @@
   "neon": {
     "at": 2.56,
     "title": "Gemini 4 Neon",
-    "detail": "Neon cost 32% less per task than Carbon. Neon fills the space beside Hydrogen. The cost comparison comes from Artificial Analysis."
+    "detail": "Google’s Neon undercut Carbon by 32% per task. Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis."
   },
   "chip": {
     "at": 3.76,
     "title": "Inside Jalapeño",
-    "detail": "AI cut one chip calculation from two cycles to one. Two pulses become one in the multiplier on June’s chip."
+    "detail": "On OpenAI’s Jalapeño chip, the circuit that multiplies numbers needed two clock cycles. After an AI-assisted redesign, it needed one. The two pulses merge."
   },
   "bell": {
     "at": 2.77,
@@ -87,22 +87,22 @@
   "riemann": {
     "at": 123.61,
     "title": "The Riemann hypothesis",
-    "detail": "A question in a pub, Terence Tao on Numberphile and the announcement 36 days later. Levent Alpöge shares a proof with Claude. The light from his footnote becomes a line, then a hall of 175,187 lights."
+    "detail": "In a pub, three mathematicians wonder when someone will prove the Riemann hypothesis. Terence Tao gives his estimate on Numberphile. Just 36 days later, Levent Alpöge announces a proof he found with Claude."
   },
   "unforced": {
     "at": 3.26,
     "title": "Navier–Stokes, unforced",
-    "detail": "That day, Alpöge and Buckmaster reported a Navier–Stokes breakdown without an outside force. The light over the spire becomes the whirling pattern from September. Levent Alpöge and Tristan Buckmaster now report a case in which the fluid breaks down on its own."
+    "detail": "The swirl from September returns. That model used an outside force. On the day of the Riemann announcement, Levent Alpöge and Tristan Buckmaster reported that the fluid’s own motion could cause a breakdown."
   },
   "horizon": {
     "at": 5.32,
     "title": "Longer tasks",
-    "detail": "The length of tasks AI could finish half the time doubled roughly every 3.6 months. A measure of human work doubles in length. The test holds the AI agents’ success rate at 50%."
+    "detail": "METR measured task length by how long a human expert needed. At a 50% success rate, the length of tasks AI agents could complete doubled roughly every 3.6 months."
   },
   "return": {
     "at": 9.86,
     "title": "Why NVIDIA brought Huang back",
-    "detail": "Trump urged NVIDIA to bring Huang back. The White House said his return posed no national security risk. The camera follows the desk from the phone to the empty holder. Huang returns as CEO when the plate clicks into place."
+    "detail": "President Trump urged NVIDIA to reinstate Jensen Huang. The White House said his return posed no national security risk. The camera follows the desk from the phone to the empty holder. The plate settles as Huang returns."
   },
   "kepler": {
     "at": 5.39,
@@ -112,7 +112,7 @@
   "orbit": {
     "at": 4.72,
     "title": "Computing in orbit",
-    "detail": "The FCC conditionally approved up to a million computing satellites. The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX."
+    "detail": "The FCC gave SpaceX conditional approval for up to a million computing satellites. The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX."
   },
   "shorter": {
     "at": 2.93,
@@ -122,27 +122,27 @@
   "request": {
     "at": 2.94,
     "title": "Claude’s own software",
-    "detail": "Claude helped cut CPU per request by 70%. A gauge falls from 100 to 30. Anthropic compared the CPU time needed to serve one request."
+    "detail": "Claude helped rewrite Anthropic’s Messages API in Rust. The gauge drops from 100 to 30. Each request took about 70% less CPU time."
   },
   "record": {
     "at": 3.5,
     "title": "Unplayed music",
-    "detail": "96% of fully AI-generated tracks went unplayed for three months. Only four of a hundred grooves on a record light up."
+    "detail": "Tidal flagged about 27 million tracks as entirely AI-generated. Over three months, 96% went unplayed. Just four grooves out of a hundred light up."
   },
   "link": {
     "at": 4.96,
     "title": "A trial for Neuralink’s brain implant",
-    "detail": "Neuralink showed Billy controlling GTA VI by thought. Two days later it announced FDA authorization for a pivotal trial in people with ALS. The implant remained experimental. Two of the twelve lights lead us to Ben’s chair."
+    "detail": "Billy, a player with paralysis, used Neuralink’s implant to control GTA VI. Two days after the demonstration, Neuralink announced FDA permission to run a pivotal trial in people with ALS."
   },
   "putt": {
     "at": 9.19,
     "title": "An arcade built for two switches",
-    "detail": "With no coding experience, Ari used Claude to build a free arcade for his brother. Ben plays every game with two head switches. One switch moves the highlight. The other selects the shot. Ben sinks a hole in one."
+    "detail": "Ari had no coding experience. He used Claude to build a free arcade for his brother Ben, who plays with two head switches. One switch moves the highlight. The other selects the shot."
   },
   "pizza": {
     "at": 3.25,
     "title": "Nine mini pizzas",
-    "detail": "An AI agent paid for nine mini pizzas. Nine mini pizzas fill a box after the customer authorizes the purchase."
+    "detail": "In a UK trial, a customer authorized an AI agent to order food and pay by bank transfer. Nine mini pizzas land in the box, one beat at a time."
   },
   "delay": {
     "at": 4.7,
@@ -152,6 +152,6 @@
   "lab": {
     "at": 4.53,
     "title": "An idea reaches the lab",
-    "detail": "Chemists went from idea to lab tests in 31 days. Twice June’s pace. The calendar becomes a tray of samples. A laboratory robot swings across the wells."
+    "detail": "With AI, chemists went from an idea to their first lab tests in 31 days, about twice the pace of a similar project in June. The calendar becomes a tray of samples."
   }
 }

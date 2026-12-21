@@ -9,7 +9,7 @@
     "order": 1,
     "option": 15,
     "seconds": 7,
-    "line": "Two staffers used Astra to design a voice device in under a week.",
+    "line": "Two OpenAI staffers used Astra to design a Codex voice device in under a week.",
     "move": "October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board.",
     "sound": "Echo the satellite signal in the speaker. Catch the latch as the case turns."
   },
@@ -84,7 +84,7 @@
         "order": 6,
         "option": 13,
         "seconds": 6,
-        "line": "Five demonstrations per task raised a robot’s success rate from 40% to 95%.",
+        "line": "With five examples per task, NVIDIA’s robot went from 40% to 95% success.",
         "move": "A robot repeats a grasp. Researchers tested it on 50 tasks.",
         "sound": "Repeat the gripper and motor with each demonstration."
       }
@@ -99,7 +99,7 @@
         "order": 7,
         "option": 10,
         "seconds": 5,
-        "line": "Apollo 2 packed car parts correctly 96% of the time.",
+        "line": "At Mercedes, a humanoid robot packed parts with 96% accuracy.",
         "move": "A robot arm packs metal brackets on an assembly line.",
         "sound": "Carry the previous grip across the cut. Follow the last bracket into its slot."
       }
@@ -150,8 +150,8 @@
         "order": 10,
         "option": 38,
         "seconds": 3,
-        "line": "Gemini 4 Hydrogen reached Search.",
-        "move": "Hydrogen joins Argon and Carbon. One space stays open.",
+        "line": "Google launched Gemini 4 Hydrogen.",
+        "move": "The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open.",
         "sound": "Let the glint on the jet become the sound of the enamel tile seating."
       }
     },
@@ -165,7 +165,7 @@
         "order": 11,
         "option": 24,
         "seconds": 12,
-        "line": "US investigators suspected Megaspeed diverted NVIDIA chips to China.\nNVIDIA CEO Jensen Huang wasn’t candid about ties to Megaspeed’s former chief.\nJensen Huang resigned as CEO.",
+        "line": "US investigators suspected Megaspeed diverted NVIDIA chips to China.\nNVIDIA’s board said CEO Jensen Huang wasn’t candid about his Megaspeed ties.\nJensen Huang resigned as CEO.",
         "move": "A map unfolds beside the chip. A dotted route from Singapore ends in a question mark. Huang’s nameplate sits on the desk. Two clamps lift the nameplate out of its holder.",
         "sound": "Follow the glint on the chip, the turning page and the dotted route. On the click of the clamps, show the resignation.",
         "cues": [
@@ -239,8 +239,8 @@
         "order": 15,
         "option": 38,
         "seconds": 4,
-        "line": "Neon cost 32% less per task than Carbon.",
-        "move": "Neon fills the space beside Hydrogen. The cost comparison comes from Artificial Analysis.",
+        "line": "Google’s Neon undercut Carbon by 32% per task.",
+        "move": "Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis.",
         "sound": "Resolve the rotating sound on the new tile."
       }
     },
@@ -378,7 +378,7 @@
         "order": 19,
         "option": 33,
         "seconds": 6,
-        "line": "That day, Alpöge and Buckmaster reported a Navier–Stokes breakdown without an outside force.",
+        "line": "Alpöge and Tristan Buckmaster also reported a Navier–Stokes breakdown without an outside force.",
         "move": "The light over the spire becomes the whirling pattern from September. Levent Alpöge and Tristan Buckmaster now report a case in which the fluid breaks down on its own.",
         "sound": "Carry the choir through the spire and split the sound into two circling currents."
       },
@@ -411,7 +411,7 @@
         "order": 21,
         "option": 24,
         "seconds": 11,
-        "line": "President Trump urged NVIDIA to bring Huang back.\nThe White House said his return posed no national security risk.\nHuang returned as CEO.",
+        "line": "President Trump urged NVIDIA to reinstate Jensen Huang.\nThe White House said Huang’s return posed no national security risk.\nHuang returned as CEO.",
         "move": "A brass cradle lifts the telephone receiver. The receiver settles back. The camera follows the desk to the empty holder. The same brass nameplate locks back into place.",
         "sound": "Let the telephone fall quiet before the camera reaches the holder. On the sound of the nameplate seating, show the return.",
         "cues": [
@@ -455,7 +455,7 @@
         "order": 23,
         "option": 21,
         "seconds": 6,
-        "line": "The FCC conditionally approved up to a million computing satellites.",
+        "line": "The FCC gave SpaceX conditional approval for up to a million computing satellites.",
         "move": "The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX.",
         "sound": "Repeat the opening signal as the first satellite recedes into the proposed network."
       }
@@ -485,8 +485,8 @@
         "order": 25,
         "option": 25,
         "seconds": 4,
-        "line": "Claude helped cut CPU per request by 70%.",
-        "move": "A gauge falls from 100 to 30. Anthropic compared the CPU time needed to serve one request.",
+        "line": "Claude’s API rewrite cut CPU time by 70%.",
+        "move": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API.",
         "sound": "Give both requests a soft pulse. Follow the gauge as the needle drops."
       }
     },
@@ -500,8 +500,8 @@
         "order": 26,
         "option": 12,
         "seconds": 5,
-        "line": "96% of fully AI-generated tracks went unplayed for three months.",
-        "move": "Only four of a hundred grooves on a record light up.",
+        "line": "96% of Tidal’s AI-generated tracks went unplayed for three months.",
+        "move": "Only four of a hundred grooves light up. Tidal counted the tracks it flagged as entirely AI-generated.",
         "sound": "Let the needle touch down before the four plucked notes."
       }
     },
@@ -523,8 +523,8 @@
             "at": 4.4
           }
         ],
-        "line": "A player with paralysis controlled GTA VI by thought.\nThe FDA authorized a pivotal trial for ALS patients.",
-        "move": "The record becomes a round implant. Two joysticks respond to the player’s signals. Twelve button lights respond without a physical controller.",
+        "line": "A gamer controlled GTA VI with Neuralink’s brain implant.\nThe FDA authorized Neuralink’s pivotal trial for ALS patients.",
+        "move": "The record becomes a round implant. The player has paralysis and controls both joysticks by thought. Twelve button lights respond without a physical controller.",
         "sound": "Follow a wireless signal from the implant to two joysticks. Let the last pair of lights become the switches on Ben’s chair."
       },
       "notes": [
@@ -541,8 +541,8 @@
         "order": 28,
         "option": 4,
         "seconds": 10,
-        "line": "With no coding experience, Ari used Claude to build a free arcade for his brother. Ben plays every game with two head switches.",
-        "move": "One switch moves the highlight. The other selects the shot. Ben sinks a hole in one.",
+        "line": "With no coding experience, Ari used Claude to build a free arcade for his brother Ben. Ben plays with two head switches.",
+        "move": "In minigolf, one switch moves the highlight. The other selects the shot. Ben sinks a hole in one.",
         "sound": "Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup."
       },
       "notes": [
@@ -559,7 +559,7 @@
         "order": 29,
         "option": 20,
         "seconds": 4,
-        "line": "An AI agent paid for nine mini pizzas.",
+        "line": "An AI agent bought pizza by bank transfer.",
         "move": "Nine mini pizzas fill a box after the customer authorizes the purchase.",
         "sound": "Fold the lid back and land nine soft beats in the box."
       }
@@ -589,7 +589,7 @@
         "order": 31,
         "option": 8,
         "seconds": 6,
-        "line": "Chemists went from idea to lab tests in 31 days. Twice June’s pace.",
+        "line": "AI took chemists from idea to testing in 31 days. Twice June’s pace.",
         "move": "The calendar becomes a tray of samples. A laboratory robot swings across the wells.",
         "sound": "Follow five drops into the tray. The rising strings and the moving arm carry on into December."
       }

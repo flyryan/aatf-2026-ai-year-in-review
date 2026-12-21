@@ -1,10 +1,10 @@
 {
   "voice": {
-    "stamp": "OpenAI  ·  November 3, 2026",
+    "stamp": "November 3, 2026",
     "lines": [
-      "Two staffers used",
-      "Astra to design a",
-      "voice device",
+      "Two OpenAI staffers",
+      "used Astra to design",
+      "a Codex voice device",
       "*in under a week."
     ],
     "action": "October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board."
@@ -52,21 +52,22 @@
     "action": "A hand hovers over a stop switch beside the pledge."
   },
   "grasp": {
-    "stamp": "NVIDIA  ·  November 9",
+    "stamp": "GR00T 2  ·  November 9",
     "lines": [
-      "Five demonstrations",
-      "per task raised a robot’s",
-      "success rate from",
-      "*40% to 95%."
+      "With five examples",
+      "per task, NVIDIA’s",
+      "robot went from",
+      "*40% to 95% success."
     ],
     "action": "A robot repeats a grasp. Researchers tested it on 50 tasks."
   },
   "apollo": {
-    "stamp": "Mercedes  ·  November 10",
+    "stamp": "Apollo 2  ·  November 10",
     "lines": [
-      "Apollo 2 packed",
-      "car parts correctly",
-      "*96% of the time."
+      "At Mercedes, a",
+      "humanoid robot",
+      "packed parts with",
+      "*96% accuracy."
     ],
     "action": "A robot arm packs metal brackets on an assembly line."
   },
@@ -92,12 +93,12 @@
     "action": "An air traffic controller selects a route around a storm. The trial covered 180 flights."
   },
   "hydrogen": {
-    "stamp": "Google  ·  November 12",
+    "stamp": "Google Search  ·  November 12",
     "lines": [
-      "Gemini 4 Hydrogen",
-      "*reached Search."
+      "Google launched",
+      "*Gemini 4 Hydrogen."
     ],
-    "action": "Hydrogen joins Argon and Carbon. One space stays open."
+    "action": "The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open."
   },
   "departure": {
     "stamp": "Singapore  ·  November 12",
@@ -110,12 +111,12 @@
     "action": "A map unfolds beside the chip. A dotted route from Singapore ends in a question mark.",
     "follow": {
       "at": 4.62,
-      "stamp": "According to NVIDIA’s board",
+      "stamp": "November 12, 2026",
       "lines": [
-        "NVIDIA CEO Jensen Huang",
+        "NVIDIA’s board said",
+        "CEO Jensen Huang",
         "wasn’t candid about",
-        "ties to Megaspeed’s",
-        "former chief."
+        "his Megaspeed ties."
       ],
       "action": "Huang’s nameplate sits on the desk."
     },
@@ -162,11 +163,11 @@
   "neon": {
     "stamp": "Gemini 4  ·  November 18",
     "lines": [
-      "Neon cost",
-      "*32% less per task",
-      "than Carbon."
+      "Google’s Neon",
+      "undercut Carbon by",
+      "*32% per task."
     ],
-    "action": "Neon fills the space beside Hydrogen. The cost comparison comes from Artificial Analysis."
+    "action": "Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis."
   },
   "chip": {
     "stamp": "Jalapeño  ·  November 18",
@@ -189,9 +190,9 @@
   "unforced": {
     "stamp": "November 20  ·  Riemann announcement",
     "lines": [
-      "That day, Alpöge and",
-      "Buckmaster reported",
-      "a Navier–Stokes",
+      "Alpöge and Tristan",
+      "Buckmaster also",
+      "reported a Navier–Stokes",
       "breakdown without",
       "*an outside force."
     ],
@@ -212,8 +213,9 @@
     "stamp": "11 days later  ·  November 23",
     "lines": [
       "President Trump",
-      "urged NVIDIA to",
-      "*bring Huang back."
+      "urged NVIDIA",
+      "to reinstate",
+      "*Jensen Huang."
     ],
     "action": "A brass cradle lifts the telephone receiver.",
     "follow": {
@@ -221,7 +223,7 @@
       "stamp": "Washington  ·  November 23",
       "lines": [
         "The White House",
-        "said his return",
+        "said Huang’s return",
         "posed no national",
         "*security risk."
       ],
@@ -249,10 +251,11 @@
     "action": "Two independent readings line up on the same dip in starlight. The cause is still unknown."
   },
   "orbit": {
-    "stamp": "SpaceX  ·  November 25",
+    "stamp": "November 25, 2026",
     "lines": [
-      "The FCC conditionally",
-      "approved up to",
+      "The FCC gave SpaceX",
+      "conditional approval",
+      "for up to",
       "*a million",
       "computing satellites."
     ],
@@ -268,38 +271,39 @@
     "action": "The same five statements take 112,827 lines to prove, down from 17,374,215."
   },
   "request": {
-    "stamp": "Anthropic API  ·  November 25",
+    "stamp": "Claude API  ·  November 25",
     "lines": [
-      "Claude helped cut",
-      "CPU per request",
+      "Claude’s API rewrite",
+      "cut CPU time",
       "*by 70%."
     ],
-    "action": "A gauge falls from 100 to 30. Anthropic compared the CPU time needed to serve one request."
+    "action": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API."
   },
   "record": {
-    "stamp": "Tidal  ·  November 25",
+    "stamp": "November 25, 2026",
     "lines": [
-      "96% of fully",
+      "96% of Tidal’s",
       "AI-generated tracks",
       "went unplayed for",
       "*three months."
     ],
-    "action": "Only four of a hundred grooves on a record light up."
+    "action": "Only four of a hundred grooves light up. Tidal counted the tracks it flagged as entirely AI-generated."
   },
   "link": {
-    "stamp": "Neuralink  ·  Brain implant",
+    "stamp": "Brain implant  ·  November 23",
     "lines": [
-      "A player with paralysis",
-      "controlled GTA VI",
-      "*by thought."
+      "A gamer controlled",
+      "GTA VI with",
+      "*Neuralink’s",
+      "*brain implant."
     ],
-    "action": "The record becomes a round implant. Two joysticks respond to the player’s signals.",
+    "action": "The record becomes a round implant. The player has paralysis and controls both joysticks by thought.",
     "follow": {
       "at": 4.4,
-      "stamp": "Neuralink  ·  November 25",
+      "stamp": "November 25, 2026",
       "lines": [
         "The FDA authorized",
-        "*a pivotal trial",
+        "*Neuralink’s pivotal trial",
         "for ALS patients."
       ],
       "action": "Twelve button lights respond without a physical controller."
@@ -312,20 +316,21 @@
       "experience, Ari used",
       "Claude to build",
       "*a free arcade",
-      "for his brother."
+      "for his brother Ben."
     ],
     "detailAt": 3.65,
     "detail": [
-      "Ben plays every game",
-      "with two head switches."
+      "Ben plays with",
+      "two head switches."
     ],
-    "action": "One switch moves the highlight. The other selects the shot. Ben sinks a hole in one."
+    "action": "In minigolf, one switch moves the highlight. The other selects the shot. Ben sinks a hole in one."
   },
   "pizza": {
-    "stamp": "UK bank transfer  ·  November 27",
+    "stamp": "UK trial  ·  November 27",
     "lines": [
-      "An AI agent paid for",
-      "*nine mini pizzas."
+      "An AI agent",
+      "bought pizza by",
+      "*bank transfer."
     ],
     "action": "Nine mini pizzas fill a box after the customer authorizes the purchase."
   },
@@ -340,10 +345,10 @@
     "action": "The stop switch from Paris returns. The planned start moves from November to January."
   },
   "lab": {
-    "stamp": "AI chemistry  ·  November 30",
+    "stamp": "November 30, 2026",
     "lines": [
-      "Chemists went from",
-      "idea to lab tests",
+      "AI took chemists",
+      "from idea to testing",
       "*in 31 days.",
       "+Twice June’s pace."
     ],
