@@ -1,4 +1,4 @@
-import {type C,type Point,TAU,ease,oval,paint,spot,tint} from '../../overture/paint.ts'
+import {type C,type Point,TAU,oval,paint,spot,tint} from '../../overture/paint.ts'
 import {box} from '../../august/stage.ts'
 import {bone,brass,copper,edge,ink,jade,ring,screw,steel} from './stage.ts'
 

@@ -8,9 +8,9 @@ import {alpha,bone,camera,dust,edge,flare,gold,ink,poly,room,screw,steel} from '
 import {elbow,joint,link} from './linkage.ts'
 import {hits} from './timing.ts'
 
-const pitch=.423,floor=475
+const pitch=.423,floor=475,actorX=984
 export const release=hits.landing-.22,arm=123,forearm=154
-export const beltX=(t:number)=>504+64*(hits.landing-t)
+export const beltX=(t:number)=>504+88*(hits.landing-t)
 
 export function packing(t:number){
   const pan=ease(45.74,46.96,t)
@@ -20,14 +20,14 @@ export function packing(t:number){
   const impact=sat((t-hits.landing)/.088)
   // The part and the palm acquire belt speed together. Between release
   // and contact only gravity changes the velocity of the part.
-  const rise=54+92*ease(42.106,43.34,t)-99*ease(44.14,release,t)
+  const rise=54+92*ease(42.106,43.15,t)-99*ease(44.14,release,t)
   const lift=rise-47*coast**2+4*impact*(1-impact)*2.7
   const x=mix(536,seat,ease(42.69,44.94,t)),y=floor-lift
   const back=ease(release,46.14,t),open=ease(release,release+.116,t)*.13+ease(release+.156,release+.39,t)*.87
-  const shift=263*(s-Math.sin(pitch))
+  const shift=388*(s-Math.sin(pitch))
   const gap=48+21*open
   const wrist:Point=[mix(x,593,back),floor-rise-111-65*ease(release,release+.272,t)-27*back-shift]
-  const shoulder:Point=[956-.83*220,91+.83*217-shift]
+  const shoulder:Point=[actorX-.83*220,91+.83*217-shift]
   const bend=elbow(shoulder,wrist,arm,forearm,-1)
   return {tray,seat,x,y,lift,wrist,shoulder,bend,gap,s,v,shift}
 }
@@ -56,7 +56,7 @@ function weld(c:C,t:number,x:number,y:number,seed:number){
 }
 
 function actor(c:C,t:number,im:HTMLImageElement,p:Packing){
-  c.save();c.translate(956,91-p.shift);c.scale(-.83,.83)
+  c.save();c.translate(actorX,91-p.shift);c.scale(-.83,.83)
   const head='M213 35H373V181L293 173L273 146L223 140Z'
   const body=new Path2D(head)
   body.rect(111,8,326,801)
@@ -69,6 +69,28 @@ function actor(c:C,t:number,im:HTMLImageElement,p:Packing){
   c.rotate(tilt);c.translate(-276,-143);c.clip(new Path2D(head))
   sprite(c,im,547)
   flare(c,320,111,9,'#9affef',.3+.52*pulse(t,hits.landing,.16))
+  c.restore()
+}
+
+function guard(c:C,p:Packing){
+  // The rear guard occludes the factory wall when the lens looks down.
+  // Its folding panels and bolts are fixed to the plant, unlike the belt.
+  const tilt=(p.s-Math.sin(pitch))/(1-Math.sin(pitch))
+  if(tilt<.01)return
+  const rear=floor-148*p.s,depth=322*tilt
+  c.save()
+  c.beginPath();c.rect(-1030,rear-depth,2520,depth);c.clip()
+  box(c,-1030,rear-depth,2520,depth,0,tint(c,0,rear-depth,0,rear,
+    '#263340','#17242f','#16212a','#485460','#161d26'))
+  edge(c,[-1030,rear-depth],[1490,rear-depth],4.5,'#596269')
+  for(let i=-5;i<=8;i++){
+    const x=i*157
+    edge(c,[x,rear-depth],[x,rear-6*tilt],3.7,'#17202b')
+    edge(c,[x+2,rear-depth],[x+2,rear-6*tilt],1.04,'#63737b')
+    for(const dx of [15,142])screw(c,x+dx,rear-23*tilt,3.6*tilt,i)
+    box(c,x+32,rear-31*tilt,93,17*tilt,3,'#253442',.74,ink)
+    for(let j=0;j<11;j++)edge(c,[x+41+7.5*j,rear-26*tilt],[x+39+7.5*j,rear-19*tilt],2.65*tilt,'#111920')
+  }
   c.restore()
 }
 
@@ -206,6 +228,7 @@ export const factory:Shot=(c,w,h,t,a)=>{
   weld(c,t,844,369,75)
   glass(c,t)
   actor(c,t,a['people-apollo'],p)
+  guard(c,p)
   conveyor(c,p)
   fixture(c,p)
   for(const dx of [-111,0])bracket(c,p.tray+dx,floor,p)

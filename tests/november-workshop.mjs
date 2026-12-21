@@ -191,6 +191,8 @@ test('Apollo matches the grasp, carries the bracket at belt speed and releases a
       assert.equal(p.gap,48)
       assert.ok(Math.abs(p.y-p.wrist[1]-111)<1e-9)
     }
+    // Clear both occupied slots by more than the height of their flanges.
+    for(const filled of [p.tray-111,p.tray])if(Math.abs(p.x-filled)<97)assert.ok(p.lift>68)
     if(t>=release)assert.ok(Math.abs(p.x-p.seat)<1e-9)
     if(t<hits.landing)assert.ok(p.lift>0)
     else assert.ok(p.lift>=0&&p.lift<3)
