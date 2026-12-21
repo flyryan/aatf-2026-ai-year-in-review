@@ -199,3 +199,30 @@ test('Apollo matches the grasp, carries the bracket at belt speed and releases a
   assert.equal(packing(hits.landing).lift,0)
   assert.ok(Math.abs(packing((release+hits.landing)/2).lift-.75*apex)<1e-8)
 })
+
+import {bookView,desk,opening,paperwork,takeoff} from '../src/november/workshop/brief.ts'
+
+test('The tray and review board share a boundary and the fold has a fixed hinge',()=>{
+  for(const [w,h] of formats){
+    const inlay=plantView(w,h,47),board=bookView(w,h,47)
+    for(const x of [-182,182])for(const y of [-108,108]){
+      assert.ok(distance(at(inlay,packing(47).tray+x,475+y),at(board,desk[0]+x*1.25,desk[1]+y*1.25))<1e-9)
+    }
+    for(const t of [48.25,49,50.6,51.76,52.9]){
+      const frame=bookView(w,h,t)
+      safe(frame,[desk[0]-208,desk[1]-106])
+      safe(frame,[desk[0]+208,desk[1]+106])
+    }
+  }
+  for(const [i,x] of [-142,0,142].entries()){
+    const leaf=paperwork(48.25,i)
+    assert.equal(leaf.x,x)
+    assert.equal(leaf.y,0)
+  }
+  for(let i=0;i<=150;i++){
+    const {tilt,height}=opening(51.7+i/120)
+    assert.ok(Math.abs(Math.hypot(tilt*134,height)-134)<1e-9)
+  }
+  assert.equal(opening(hits.fold).tilt,-1)
+  assert.ok(distance(takeoff(54),[0,-14])<1e-10)
+})
