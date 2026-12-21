@@ -1,6 +1,6 @@
 import {type C, type Point, ease, oval, paint, pulse} from '../overture/paint.ts'
 import {type Frame as Camera, lens} from '../march/camera.ts'
-import {center, marbleLens} from './geometry.ts'
+import {center, marbleLens, plane, rise, sections} from './geometry.ts'
 import {CUP, MILL, names} from './puzzle.ts'
 import {replay, sequence, still, stops, type Step} from './replay.ts'
 
@@ -24,8 +24,11 @@ export function tapHighlight(c: C, camera: Camera, step: Step, phase: number, re
   lens(c,camera)
   c.translate(...tapPoint(step))
   c.globalAlpha *= ease(0,.12,t) * (1 - ease(.88,1,t))
-  oval(c,0,0,radius,radius,'transparent',0,7.3,'#112f36')
-  oval(c,0,0,radius,radius,'transparent',0,4.15,press > .5 ? '#fff7cc' : '#a2ffed')
+  c.save()
+  if(step.before.at!==CUP&&step.move!=='turn')c.transform(...plane,0,-rise*sections.hub.top)
+  oval(c,0,0,radius,radius,'transparent',0,5.95,'#112f36')
+  oval(c,0,0,radius,radius,'transparent',0,3.26,press > .5 ? '#fff7cc' : '#a2ffed')
+  c.restore()
   c.translate(18*approach + 3*(1-press),19*approach + 3*(1-press))
   c.scale(scale,scale)
   paint(c,'M0 0V48L12 37L21 56L31 51L21 32H37Z','#14222e',3.8,'#fffbe5')
