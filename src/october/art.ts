@@ -4,6 +4,8 @@ import type {C} from '../overture/paint.ts'
 // the clock for the entire camera move, including a direct seek into it.
 export type Art=Record<string,HTMLImageElement>
 export type Shot=(c:C,w:number,h:number,t:number,a:Art,low:boolean)=>void
+// Change the room behind a solid object, without ghosting its lettering.
+export type Foreground=(...args:[...Parameters<Shot>,behind?:()=>void])=>void
 
 // The hosted build ships exactly these WebP plates and their AVIF pairs.
 export const cels=[

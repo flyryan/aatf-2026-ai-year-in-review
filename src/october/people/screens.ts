@@ -72,7 +72,8 @@ function filter(c:C,t:number){
 export const tip:Shot=(c,w,h,t,a,low)=>{
   if(low)t=68.45
   const near=ease(62.2,64.65,t)*.7+.3*ease(65.4,68,t),pull=ease(68.15,71,t)
-  room(c,w,h,a['people-station'],mix(621,658,near),332,mix(430,242,near)+46*pull,328-92*near+41*pull)
+  const pan=1-ease(62.33,63.66,t)
+  room(c,w,h,a['people-station'],mix(621,658,near),332+97*pan,mix(430,242,near)+46*pull,328-92*near+41*pull)
   rain(c,t)
   spot(c,433,328,113,104,'#ffce7635','#ffa25000')
   c.save()

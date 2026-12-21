@@ -127,16 +127,16 @@ export class October{
       const layer=this.second
       layer.clearRect(0,0,w,h)
       const id=ids[next]
-      if(id==='hiring'||id==='php'||id==='diagnosis'){
-        // The same hiring board descends over the clinic and rises in
-        // front of the calendar. Then a fresh case file lands on top.
-        const leaving=id==='php'
+      if(id==='tip'||id==='hiring'||id==='php'||id==='diagnosis'){
+        // Let the notebook close and the hanging signs rise above their
+        // next rooms. The other direction brings a sign or folder in.
+        const leaving=id==='tip'||id==='php'
         const back=leaving?next:next-1,front=leaving?next-1:next
         layer.save()
         takes[ids[back]](layer,w,h,stageTime(back,t),this.a,false)
         layer.restore()
-        const action=id==='diagnosis'?diagnosis:hiring
-        const amount=ease(cut-.67,cut+.33,t)
+        const action=id==='tip'?physics:id==='diagnosis'?diagnosis:hiring
+        const amount=id==='tip'?ease(cut-.56,cut+.036,t):ease(cut-.67,cut+.33,t)
         action(c,w,h,stageTime(front,t),this.a,false,()=>{
           alpha(c,leaving?amount:1-amount,()=>{
             c.resetTransform()

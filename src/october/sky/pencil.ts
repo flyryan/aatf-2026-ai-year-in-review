@@ -79,8 +79,9 @@ export function pencilPass(c:C,t:number){
   const setDown=ease(finished,68.97,t)
   // Stand the pencil up as it approaches the outer edge of the page.
   const angle=mix(.537-.00226*x+.031*Math.sin(7.48*t),-.025,setDown)
-  alpha(c,ease(62.41,62.72,t)*(1-ease(69.92,70.55,t)),()=>{
-    c.translate(x,y);c.rotate(angle);c.scale(.96,.9)
+  const lift=ease(69.53,70.63,t)
+  alpha(c,ease(62.41,62.72,t)*(1-ease(70.18,70.63,t)),()=>{
+    c.translate(x+297*lift,y-197*lift);c.rotate(angle+.46*lift);c.scale(.96,.9)
     spot(c,1,1,7,2.7,'#3b281b90','#38211800')
     paint(c,'M0 1L-3 -22L18 -169L33 -168L10 -22Z',
       tint(c,0,0,25,-170,'#482e217d','#32152e0e'))

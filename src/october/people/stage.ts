@@ -1,13 +1,9 @@
 import {type C, type Point, ease, tint, oval, paint, spot} from '../../overture/paint.ts'
 import {portrait, shot, lens, plate, edge, alpha} from '../../august/stage.ts'
 import {source} from '../../overture/plates.ts'
-import type {Shot} from '../art.ts'
 
 export const ebony='#211b22', milk='#fff4d5', blue='#152638', gilt='#ffd681'
 export const tau=Math.PI*2
-// A moving sign or folder can cover the neighbouring set while the two
-// rooms dissolve behind it. Leave the front surface completely opaque.
-export type Foreground=(...args:[...Parameters<Shot>,behind?:()=>void])=>void
 
 // The afternoon sun comes through two very different rooms. Match the
 // width of the openings and the intersection of their window bars.

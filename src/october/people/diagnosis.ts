@@ -1,6 +1,7 @@
 import {type C,ease,mix,paint,tint,type as label} from '../../overture/paint.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
-import {type Foreground,room,blue,ebony} from './stage.ts'
+import type {Foreground} from '../art.ts'
+import {room,blue,ebony} from './stage.ts'
 
 // Science, 10.1126/science.aeh7930, supplement Table S13, CPC rows.
 // The 83.2% in Table S5 is for all 304 cases. Only 56 were in both arms.

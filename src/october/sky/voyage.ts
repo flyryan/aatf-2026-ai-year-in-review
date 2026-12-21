@@ -1,4 +1,4 @@
-import type {Shot} from '../art.ts'
+import type {Foreground,Shot} from '../art.ts'
 import {type C,type Point,ease,sheet} from '../../overture/paint.ts'
 import {reveal} from '../../july/frame.ts'
 import {alpha,at} from '../../august/stage.ts'
@@ -31,8 +31,9 @@ function through(outgoing:Shot,incoming:Shot,begin:number,end:number,iris=false)
   }
 }
 const rooms=through(through(gulf,deepSky,43.14,44.32,true),room,51.97,53.12)
-export const voyage:Shot=(c,w,h,t,a,low)=>{
+export const voyage:Foreground=(c,w,h,t,a,low,behind)=>{
   rooms(c,w,h,t,a,low)
+  behind?.()
   if(t>=51.13&&t<62.36)shelf(c,w,h,t,a,low)
   if(t>=61.85)notebook(c,w,h,t,a,low)
 }

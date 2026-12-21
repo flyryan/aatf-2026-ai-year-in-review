@@ -1,7 +1,7 @@
-import type {Shot} from '../art.ts'
+import type {Foreground,Shot} from '../art.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
-import {type Foreground,room,link,brass,screw,rectClip,tau,blue,ebony,milk,gilt} from './stage.ts'
+import {room,link,brass,screw,rectClip,tau,blue,ebony,milk,gilt} from './stage.ts'
 
 // Exactly one hundred new hires in each cohort. Junior badges have both a
 // clipped corner and a different ink, so the comparison survives greyscale.

@@ -88,44 +88,52 @@ function answers(c:C,t:number){
   marks(c,t)
   result(c,t)
 }
-
-// Fold the corner toward the camera before the following paperwork enters.
-function lift(c:C,t:number){
-  const u=ease(70.28,71.74,t)
-  if(!u)return
-  const x=197-174*u,y=143-249*u
-  const bend=`M${x} 143Q${197-92*u} ${143-116*u} 197 ${y}`
-  const next=paint(c,bend+'L198 143H'+x+'Z',
-    tint(c,x,y,197,143,'#83502f','#e6b574','#ffe5af','#fff0c8'),1.2,'#6f4227')
-  c.save();c.clip(next)
-  for(let j=0;j<13;j++)edge(c,[16,136-20*j],[185,136-20*j],1.03,'#824b2c5c')
-  c.restore()
-  paint(c,bend+`Q${197-226*u} ${143-274*u} ${x} 143Z`,
-    tint(c,x,y,197,143,'#995328','#fff1d7','#edbf75','#fee498'),.93,'#8a6242')
+// Tilt past the desk to the computer. The same cover swings back about
+// its cloth hinge before the notebook passes below the lens.
+export function bookView(w:number,h:number,t:number){
+  const {x,y,unit}=composition(w,h)
+  const open=ease(61.85,62.56,t)*(1-ease(70.28,71.16,t))
+  const rest=ease(62.44,70.76,t),down=ease(70.47,71.64,t)
+  const size=unit*(1+.039*rest+.087*down)
+  return {x:x-12*unit*down,y:mix(y+5*unit*rest,h+size*201,down),size,
+    roll:mix(-.028,.016,rest)*ease(61.85,62.56,t)-.065*down,open,
+    axis:Math.cos(Math.PI*open),rise:Math.sin(Math.PI*open)}
 }
 
 export const notebook:Shot=(c,w,h,t,a)=>{
-  const {x,y,unit}=composition(w,h)
-  const open=ease(61.85,62.56,t),turn=Math.PI*open
-  const rest=ease(62.44,68.94,t),lifted=ease(70.19,71.89,t)
-  const size=unit*(1+.028*rest+.53*lifted)
-  c.save();c.translate(x-52*unit*lifted,y+unit*(5*rest-47*lifted));c.scale(size,size)
-  c.rotate(mix(-.028,.016,rest)*open+.15*lifted)
+  const {x,y,size,roll,open,axis,rise}=bookView(w,h,t)
+  c.save();c.translate(x,y);c.scale(size,size);c.rotate(roll)
   alpha(c,ease(61.85,62.03,t),()=>{
-    spot(c,0,153,291,38,'#251117e3','#2a141c74','#28142700')
+    spot(c,99*(1-open),153,165+126*open,38,'#251117e3','#2a141c74','#28142700')
     leaf(c,1)
     answers(c,t)
+    // The cover's shadow retreats across the answers on the way in.
+    const width=202*Math.max(0,axis+.28*rise)
+    if(width>.1)alpha(c,rise,()=>{
+      c.fillStyle=tint(c,0,0,width,0,'#3920179e','#58271c5c','#49271600')
+      c.fillRect(0,-144,width,287)
+    })
   })
-  if(open>.5){
-    c.save();c.scale(-Math.cos(turn),1);c.transform(1,.028*Math.sin(turn),0,1,0,0)
-    leaf(c,-1);problem(c,t)
-    c.restore()
-  }else if(open<.5){
-    c.save();c.scale(1.04*Math.cos(turn),1.04);c.transform(1,-.028*Math.sin(turn),0,1,0,0)
-    cover(c,a['sky-bindings'],count-1)
+  if(Math.abs(axis)>.0001){
+    c.save()
+    if(axis<0){
+      c.transform(-axis,.095*rise,0,1,0,0)
+      leaf(c,-1);problem(c,t)
+      alpha(c,rise,()=>{
+        c.fillStyle=tint(c,-201,0,0,0,'#ffcb732c','#7f40291e','#37161951')
+        c.fillRect(-202,-146,202,291)
+      })
+    }else{
+      c.transform(axis*1.04,-.095*rise,0,1.04,0,0)
+      cover(c,a['sky-bindings'],count-1)
+    }
     c.restore()
   }
+  if(rise>.001){
+    const tip=208*axis,top=-152-19*rise,wide=8*rise
+    box(c,tip-wide/2,top,wide,304,wide*.25,
+      tint(c,tip-wide/2,0,tip+wide/2,0,'#181d22','#cfa468','#ffefa7','#286260'),.8*rise,'#231c12')
+  }
   pencilPass(c,t)
-  lift(c,t)
   c.restore()
 }
