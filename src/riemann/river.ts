@@ -158,6 +158,15 @@ export function riverTime(t:number){
   return through*p*(1-.68*(1-p)*(1-1.37*p))
 }
 
+// Sample the same patch of water for the reflected bridges and anything
+// else caught on the surface during the transition into this shot.
+export function rippleAt(g:Camera,y:number,h:number,t:number){
+  const u=(y-g.v-g.f/g.z*(surface-g.y))/h
+  const beta=g.z-(surface-g.y)*g.f/(y-g.v)
+  const d=Math.sin(beta*1.14-2*t)+Math.sin(beta*2.03+3*t)*.43+.21*Math.sin(beta*7.4-t*9)
+  return {x:(3+53*u)*d,sh:Math.sin(.32*beta-5.31*t)*(1+24*u)}
+}
+
 export class River{
   private reflection?:C
   draw(c:C,v:View,t:number,art:Art,room:()=>void,camera=t){
@@ -193,11 +202,7 @@ export class River{
     c.globalAlpha=.78
     const dy=Math.max(1.46,1.5/v.q)
     for(let y=shore-1;y<=h+80;y+=dy){
-      const u=(y-shore)/h,p=1+24*u
-      const beta=g.z-(surface-g.y)*g.f/(y-g.v)
-      const d=Math.sin(beta*1.14-2*t)+Math.sin(beta*2.03+3*t)*.43+.21*Math.sin(beta*7.4-t*9)
-      const sh=Math.sin(.32*beta-5.31*t)*p
-      const x=(3+53*u)*d
+      const {x,sh}=rippleAt(g,y,h,t)
       c.drawImage(b.canvas,100-56*k+x*k,(y+sh)*k,(w+112)*k,dy*k,-56,y,w+112,dy+.65)
     }
     c.globalAlpha=.68

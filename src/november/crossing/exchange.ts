@@ -3,7 +3,7 @@ import {room,enter} from '../../october/studio.ts'
 import {at} from '../../august/stage.ts'
 import {lens} from '../../march/camera.ts'
 import {outputPad} from './silicon.ts'
-import {River,riverTime,approach} from '../../riemann/river.ts'
+import {River,dolly,rippleAt,riverTime,approach} from '../../riemann/river.ts'
 import {view,vignette} from '../../riemann/light.ts'
 import {dissolve,halo,line,metal,motes,outline,rand,rule,screw,shine,track} from './stage.ts'
 import {hit} from './timing.ts'
@@ -169,7 +169,7 @@ function tape(c:C,t:number,bottom:number){
   shine(c,...throat,41,pulse(t,99.742,.15))
 }
 function exchangeView(w:number,h:number,t:number){
-  const z=track(t,[[99.52,1.28,-.25],[100.78,1.068,-.084],[101.75,.962,-.22],[102.75,.849],[103.43,1.092,.196],[104.42,1.125,.077],[105.49,1.32]])
+  const z=track(t,[[99.52,1.28,-.25],[100.78,1.068,-.084],[101.75,.962,-.22],[102.75,.849],[103.43,1.092,.196],[104.42,1.125,.045],[105.9,1.164]])
   const y=track(t,[[99.5,459],[100.7,450,-16],[101.77,387,-122],[102.71,279,-32],[103.58,265,-10],[105.49,248]])
   const x=track(t,[[99.62,452,-72],[100.88,401,-14],[102.35,399],[103.43,419,4],[105.3,384,-41]])
   const frame=room(w,h,x*1.25,y*1.25,509,422,z,.717,.49,.61)
@@ -179,6 +179,16 @@ function exchangeView(w:number,h:number,t:number){
     const [padX,padY]=outputPad(w,h,t)
     frame.left+=(u-padX)*hold*frame.width/w
     frame.top+=(v-padY)*hold*frame.width/w
+  }
+  // As the desk falls away leave room below the casting for the water.
+  // Keep the same perspective on both sides of the transition.
+  if(t>103.7){
+    const [bx,by]=at(frame,hub[0]*1.25,(hub[1]+14)*1.25)
+    const u=ease(103.7,104.78,t)
+    const wide=w/h>=1.12
+    const target=Math.max(h*.704,h*.066+256*1.25*w/frame.width)
+    frame.left+=(bx-w*(wide?.676:.5))*u*frame.width/w
+    frame.top+=(by-target)*u*frame.width/w
   }
   return frame
 }
@@ -227,35 +237,49 @@ export function printOverChip(c:C,b:C,w:number,h:number,t:number,u:number){
 
 let river:River|undefined
 let reflected:C|undefined
+// The water meets the bottom of the brass foot. The bell, hammer and
+// the centre of every departing ring share the actual camera transform.
+export function reflection(w:number,h:number,t:number){
+  const f=exchangeView(w,h,t)
+  const [x,y]=at(f,hub[0]*1.25,(hub[1]+14)*1.25)
+  const k=1.25*w/f.width
+  return {x,y,k}
+}
+
 function ripple(c:C,w:number,h:number,t:number){
-  const alpha=windowed(t,103.91,104.42,105.18,105.976)
+  const alpha=windowed(t,103.91,104.35,104.66,105.976)
   if(alpha<=.002)return
-  const k=Math.min(w*.72,h*.87)
-  const x=mix(w*.662,.448*w,ease(103.99,105.85,t)),y=h*.729
-  const image=reflected??=sheet(680,480)
-  // The bottom row supplies the very first ripple. Clear it as well on
-  // repeated seeks, before moving the origin to the foot of the bell.
+  const {x,y,k}=reflection(w,h,t)
+  const image=reflected??=sheet(760,532)
   image.resetTransform()
-  image.clearRect(0,0,image.canvas.width,image.canvas.height)
-  image.setTransform(2,0,0,2,340,445)
-  bell(image,t)
+  image.clearRect(0,0,760,532)
+  image.setTransform(2,0,0,2,380,504)
+  bell(image,t);arm(image,t)
   c.save()
   c.globalCompositeOperation='screen'
-  c.globalAlpha*=.76*alpha
-  const dy=Math.max(1.14,h/553)
-  const length=.241*h,rate=dy/length
-  for(let s=0;s<1;s+=rate){
-    const dx=Math.sin(13*t+s*54)*k*.018+Math.sin(s*177-t*7)*.0067*k
-    const j=Math.sin(s*44+t*14)*9+Math.cos(s*96-t*5)*7
-    const width=k*(.84+.35*s)
-    c.drawImage(image.canvas,0,(1-s)*477+j,680,Math.max(1,479*rate),x+dx-.5*width,y+s*length,width,dy+1)
+  const strength=c.globalAlpha*alpha
+  const dy=Math.max(1,h/660)
+  const length=Math.min(264*k,(h-y)*1.18)
+  const scene=view(w,h)
+  const camera=dolly(riverTime(t-106),scene)
+  const age=ease(104.38,105.85,t)
+  for(let v=0;v<length;v+=dy){
+    const u=v/length
+    const surface=rippleAt(camera,(y+v)/scene.q,scene.h,t-106)
+    const wave=(.06+u*.68+age*1.48)*scene.q
+    const dx=-wave*surface.x
+    const j=wave*surface.sh*532/length
+    c.globalAlpha=strength*(.72-.31*u)*(.94+.06*Math.sin(261*u+19*t))
+    c.drawImage(image.canvas,0,(1-u)*531-j,760,Math.max(1,531*dy/length),
+      x+dx-190*k,y+v,k*380,dy+.65)
   }
+  c.globalAlpha=strength
   for(let i=0;i<5;i++){
-    const phase=(t-103.95-i*.18)/1.59
+    const phase=(t-104.02-i*.18)/1.59
     if(phase<=0||phase>=1)continue
-    dissolve(c,1-phase,()=>{
-      const width=k*(.053+.922*phase)
-      oval(c,x,y+.099*h,width,width*.124,'transparent',-.02,2.41,'#ffd589')
+    dissolve(c,.81*(1-phase)**1.4,()=>{
+      const width=k*(44+286*phase)
+      oval(c,x,y+.24*length,width,width*.114,'transparent',-.012,1.12*k,'#ffd589')
     })
   }
   c.restore()
@@ -288,11 +312,15 @@ export const exchange:Shot=(c,w,h,t,a,low)=>{
   }
   if(layer?.canvas.width!==w||layer.canvas.height!==h)layer=sheet(w,h)
   onRiver(layer,w,h,t,a)
-  const curtain=ease(106-approach,105.18,t)
-  const y=h*mix(1.164,-.163,curtain)
+  const water=reflection(w,h,t).y
+  // Let the reflected casting settle beneath the bell before the wipe
+  // crosses the original. The end of the reveal remains on the same cue.
+  const y=mix(1.164*h,water,ease(106-approach,104.36,t))
+          -(water+.163*h)*ease(104.52,105.18,t)
+  const soft=h*mix(.032,.16,ease(104.46,104.85,t))
   layer.save()
   layer.globalCompositeOperation='destination-in'
-  layer.fillStyle=tint(layer,0,y-h*.16,0,y+h*.16,'#0000','#0002','#0008','#000d','#000')
+  layer.fillStyle=tint(layer,0,y-soft,0,y+soft,'#0000','#0002','#0008','#000d','#000')
   layer.fillRect(0,0,w,h)
   layer.restore()
   c.drawImage(layer.canvas,0,0)

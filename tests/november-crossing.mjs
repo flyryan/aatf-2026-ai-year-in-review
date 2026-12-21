@@ -11,7 +11,7 @@ import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/cros
 import {glintPoint,groove,jaw,plateMotion} from '../src/november/crossing/office.ts'
 import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
 import {packageView,wave,clockTime,outputPad,conductors} from '../src/november/crossing/silicon.ts'
-import {hammer,printer,ticket} from '../src/november/crossing/exchange.ts'
+import {hammer,printer,reflection,ticket} from '../src/november/crossing/exchange.ts'
 import {glint,pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
 import {stateOfGas} from '../src/november/crossing/cosmos.ts'
 import {assets,shots} from '../src/november/crossing/assets.ts'
@@ -257,6 +257,24 @@ test('The output pad meets a real feed roller and one slip clears the register b
     for(let x=left;x<=right;x+=12){
       const [,v]=at(frame,x*1.25,(y(x)-36)*1.25)
       assert.ok(v>h)
+    }
+  }
+})
+
+test('The image on the river shares the foot, striker and rim of the moving Nasdaq bell',()=>{
+  for(const [w,h] of sizes){
+    for(let i=0;i<121;i++){
+      const t=103.93+i/60,{frame}=printer(w,h,t),{x,y,k}=reflection(w,h,t)
+      const [baseX,baseY]=at(frame,400*1.25,380*1.25)
+      near(x,baseX)
+      near(y,baseY)
+      const [striker]=hammer(t)
+      for(const dx of [-122,122,striker]){
+        const [u]=at(frame,(400+dx)*1.25,366*1.25)
+        near(x+k*dx,u)
+      }
+      assert.ok(x-122*k>0&&x+(striker+14)*k<w,'mirrored striker out of frame')
+      assert.ok(y>.65*h&&y<.893*h,'waterline out of frame')
     }
   }
 })
