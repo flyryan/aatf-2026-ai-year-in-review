@@ -310,3 +310,35 @@ test('Skunky reacts on three replies and breathes between two blinks, with the f
   assert.equal(attention(4.24).blink,1)
   assert.ok(attention(1.36).breath<-.9&&attention(2.49).breath>.9)
 })
+
+import {access} from 'node:fs/promises'
+import {assets,shots,exposure} from '../src/november/workshop/index.ts'
+import {shots as november,still} from '../src/november/timing.ts'
+
+test('Cold seeks have both sides of each dissolve and exactly one exposure on reduced-motion holds',async()=>{
+  const known=new Set()
+  for(const [folder,keys] of Object.entries(assets))for(const key of keys){
+    assert.ok(!known.has(key),key)
+    for(const ext of ['webp','avif'])await access('public/'+folder+'/'+key+'.'+ext)
+    known.add(key)
+  }
+  const starts=november.filter(s=>s.start<60).map(s=>s.start)
+  assert.deepEqual(starts,Object.keys(shots).map(Number))
+  assert.deepEqual(new Set(Object.values(shots).flat()),known)
+  const active=[['winter-bench','people-maker'],['relay-bench'],['diode-mat'],['folio'],
+    ['paris-call'],['test-cell'],['auto-line','people-apollo'],['drafting-table'],['airspace']]
+  for(const [i,t] of starts.entries()){
+    const until=starts[i+1]??60
+    assert.deepEqual(exposure(still(t)),{i,next:0})
+    assert.equal(still(t),still(until-.001))
+    const seen=new Set()
+    for(let f=0;f<(until-t)*120;f++){
+      const time=t+f/120
+      const p=exposure(time)
+      for(const k of active[p.i])seen.add(k)
+      if(p.next>0)for(const k of active[p.i+1])seen.add(k)
+      if(time<.893)for(const k of ['sky-fjord','sky-catcher'])seen.add(k)
+    }
+    assert.deepEqual(new Set(shots[t]),seen)
+  }
+})

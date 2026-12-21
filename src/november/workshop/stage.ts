@@ -18,6 +18,9 @@ export function camera(w:number,h:number,x:number,y:number,width:number,height:n
 export function room(c:C,f:Frame,im:HTMLImageElement,shade='#0a1824'){
   c.save()
   lens(c,f)
+  // Keep the desk grain and the strands of fur stable under a moving
+  // subpixel crop, including a seek back after another plate was decoded.
+  c.imageSmoothingQuality='high'
   plate(c,f,im,shade)
   c.lineJoin='round'
   c.lineCap='round'

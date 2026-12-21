@@ -31,6 +31,7 @@ export function benchView(w:number,h:number,t:number){
 let reflection:C|undefined
 function glass(c:C,w:number,h:number,t:number,a:Art){
   const f=windowView(w,h),stage=221+t
+  if(t>=.893)reflection=undefined
   c.save()
   c.clip(new Path2D('M564 151C564 48 739 45 739 151L739 323L564 326Z'))
   alpha(c,1-ease(.341,.893,t),()=>{
