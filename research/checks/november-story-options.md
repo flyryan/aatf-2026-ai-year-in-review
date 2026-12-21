@@ -1,61 +1,67 @@
-# November 2026 · Story choices
+# November 2026 · Story selections
 
-**I’d keep 01–20 of 44.** The proposed chapter runs **5:14**. The first thirteen stories take 1:43. Give the [approved Riemann sequence](../../art/riemann/README.md) its full 2:46. The last six stories carry us into December in 45 seconds. All times start at the first frame of November.
+**28 stories in 30 shots.** Keep 01–25, 27, 33 and 38. The running order below proposes **5:40**. The same selections take **6:15** with the original estimates. Picks 24 and 38 each have two dates, so their stories return later in the month. The numbers match the review notebook.
 
-The numbers rank stories for this cut and stay fixed when the order changes. **01–08** hold the chapter together. **09–18** give the first half its pace and pay off earlier stories. **19–20** are short visual beats. Lose those two first for a 5:03 cut.
+| Section | Proposed | Original | What changes |
+| --- | --- | --- | --- |
+| Before the pub | 0:00–1:46 | 0:00–2:01 | Build through the prototypes, the last windmill move and the Nasdaq bell. |
+| Riemann | 1:46–4:32 | 2:01–4:47 | Keep the [approved 2:46](../../art/riemann/README.md) intact. |
+| Out of the city | 4:32–5:40 | 4:47–6:15 | Twelve quick shots. Give the putt ten seconds and carry the last swing into December. |
 
-## Where I’d draw the line
+## What the audience sees
 
-- **20 stays.** Nine mini pizzas explain what it means to let an agent spend real money in five seconds. Cut from Ben’s rolling golf ball to the first pizza. The other eight turn a round shape into a calendar grid.
-- **21 moves to December’s shortlist.** Put the [conditional approval](https://arstechnica.com/space/2026/11/the-fcc-has-authorized-spacex-to-deploy-1-million-satellites/) next to [NVIDIA and SpaceX’s December 1 plan](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/). October showed one chip working in orbit. A million satellites is a ceiling on a proposal.
-- **22 is the first chart I’d add.** METR published the 3.6-month doubling estimate on November 20, the day of Alpöge’s announcement. If we want the number, put it in the December rush as a dated look back. Keep the Riemann sequence continuous.
-- **23 belongs in Sources.** The shorter proof is a lovely second result. The viewer has just spent nearly three minutes with the first one. Let the flight take them somewhere new.
-- **24 is the difficult cut.** Huang left NVIDIA and came back eleven days later. Covering both dates would make a boardroom our first stop after Riemann. I’d choose a star.
+Times start with November. The left clock gives the proposed start and duration. The second clock shows where the same story would start with the original estimates. The Riemann row identifies the existing sequence. Every other line is proposed screen copy.
 
-## Running order
+| Start + length | Original start | Nov | Pick | Screen copy | Picture and sound |
+| --- | ---: | ---: | ---: | --- | --- |
+| 0:00 + 0:07 | 0:00 | 3 | 15 | Two OpenAI staffers used Astra to design a voice device for Codex in under a week. | Let October’s last radio note answer from a speaker on a workbench. Turn it over to reveal the circuit board. |
+| 0:07 + 0:07 | 0:08 | 4 | 16 | An OpenAI model proposed fixes for 948 Linux flaws in a single run. | Follow a copper trace to a separate test bench. Leave the 948 proposals in a queue for people to review. |
+| 0:14 + 0:05 | 0:16 | 9 | 19 | Three devices Claude designed worked without a single circuit fix. | Power up the speakerphone, voice hub and handheld pet in succession. Let the pet chase the second hand. |
+| 0:19 + 0:11 | 0:22 | 9 | 03 | Claude agents translated a proof of Fermat’s Last Theorem into a form computers could check. September took 11 days. November took 30 hours. | Recall September’s clock. Leave the first hand at day eleven as the second hand stops just past one day. Give the new time a clean hold. |
+| 0:30 + 0:06 | 0:36 | 9 | 27 | In Paris, AI labs pledged to build safeguards to halt training. | Follow the clock hand to a line on the signed pledge. Keep a finger poised above a stop switch. We’ll see it again on November 30. |
+| 0:36 + 0:06 | 0:43 | 9 | 13 | Five demonstrations per task raised a robot’s success rate from 40% to 95%. | Repeat a grasp. Keep “50 tasks” visible as the example count rises. Match the closing fingers to a different robot at Mercedes. |
+| 0:42 + 0:05 | 0:51 | 10 | 10 | At Mercedes, Apollo 2 packed car parts correctly 96% of the time. | Cut on the grasp. The last metal bracket drops into a tray on a moving production line. |
+| 0:47 + 0:07 | 0:57 | 10 | 09 | Claude matched paid professionals on 99 of 240 freelance projects in a test. | The tray becomes a review desk. Keep the client brief beside two proposed designs. One drawing opens into an airport plan. |
+| 0:54 + 0:06 | 1:05 | 10 | 14 | The FAA said AI rerouting saved ten minutes per flight on average. | Route lines skirt a storm. A controller accepts a suggestion. Label the 180 flights in the Washington trial. |
+| 1:00 + 0:03 | 1:12 | 12 | 38 | Google brought Gemini 4 Hydrogen to Search. | Return to October’s element tiles. Slide Hydrogen into place beside Argon and Carbon. Leave a space for Neon. |
+| 1:03 + 0:04 | 1:15 | 12 | 24 | Jensen Huang resigned as NVIDIA’s CEO. | Lift the brass nameplate out of its desk holder. Keep the empty groove visible for a beat. |
+| 1:07 + 0:06 | 1:19 | 16 | 17 | California sued OpenAI over July’s attack on Hugging Face. | The groove traces the cracked glass from July on a court filing. Put the November date on the filing. |
+| 1:13 + 0:08 | 1:26 | 17 | 06 | Claude finished a calculation physicists set up in 2003. In their model, a black hole forms abruptly. | Heat the gas in the theoretical model. The sudden collapse leaves a bright ring around a dark center. Follow the circle into the marble. |
+| 1:21 + 0:10 | 1:35 | 17 | 02 | With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3. | Resume at move 23 with both bells lit. Roll the marble across the open bridge. Let the sails take their first full turn. |
+| 1:31 + 0:04 | 1:45 | 18 | 38 | Neon cost 32% less per task than Carbon. | The sails reveal the same three tiles. Seat Neon in the gap. Keep “Gemini 4 · Artificial Analysis” over the comparison. |
+| 1:35 + 0:05 | 1:49 | 18 | 18 | AI cut one chip calculation from two clock cycles to one. | Follow the tile into June’s chip. Keep “one multiplier” in view as two pulses become one. |
+| 1:40 + 0:06 | 1:55 | 18–19 | 11 | Anthropic priced its IPO at $81.34 billion. Trading opened the next day. | Carry the trading tape into the opening bell. Send its reflection across the river under the bridge outside the pub. |
+| 1:46 + 2:46 | 2:01 | 19–21 | 01 | [The Riemann hypothesis](../../art/riemann/README.md) | Keep the approved sequence intact, from the pub and Tao’s interview through the switch, the announcement, the checks, PROVED in particles and the flight. No new title card. |
+| 4:32 + 0:06 | 4:47 | 20 | 33 | That same day, Alpöge and Tristan Buckmaster reported a Navier–Stokes breakdown without an outside force. | Anchor “that same day” to November 20, the Riemann announcement. Follow Alpöge’s gold light out of the spire and into September’s vortex. Show the new case with no outside push from the start. |
+| 4:38 + 0:07 | 4:56 | 20 | 22 | At 50% success, the length of tasks AI handled doubled roughly every 3.6 months. | Keep November 20 in place. Unwind the spiral into a ruler labeled “Hours of human work”. Double the span under a fixed 50% line. Label the METR tests of AI agents. |
+| 4:45 + 0:03 | 5:05 | 23 | 24 | NVIDIA brought Huang back as CEO. | The ruler becomes the empty nameplate holder. The same plate clicks back into place. Show “11 days later”. |
+| 4:48 + 0:07 | 5:10 | 24 | 05 | Two amateur astronomers using AI found the same star dimming every 13.8 days. | Catch the glint on the plate. Two independent traces of Kepler data line up on the same dip. Leave the cause open. |
+| 4:55 + 0:06 | 5:19 | 25 | 21 | The FCC gave SpaceX conditional approval for up to a million computing satellites. | Recall the three haiku notes over Google and Planet Labs’ single working satellite. Keep that point solid. Pull back to a separate SpaceX orbital plan drawn in dotted lines. |
+| 5:01 + 0:04 | 5:26 | 25 | 23 | Claude helped shorten the Riemann proof. | Dotted orbits straighten into rows of type. Hold “17,374,215 → 112,827 lines” as the stack contracts. Keep both numbers visible. |
+| 5:05 + 0:04 | 5:32 | 25 | 25 | Claude helped cut CPU use per request by 70%. | Label “Anthropic · Messages API rewrite”. Follow one request through the new software. A gauge falls from 100 to 30 as the same request passes. |
+| 5:09 + 0:05 | 5:39 | 25 | 12 | On Tidal, 96% of fully AI-generated tracks went unplayed for three months. | The gauge becomes a record. Illuminate four of 100 grooves. Carry the stylus rhythm into two physical switches. |
+| 5:14 + 0:10 | 5:46 | 26 | 04 | A gamer could no longer hold a controller. His family used Claude to build him a golf game. | Introduce Ben at the controls. One switch beside his head moves the highlight. The other selects. Follow his putt all the way into the cup. Keep the orchestra moving. |
+| 5:24 + 0:04 | 5:56 | 27 | 20 | An AI agent paid for nine pizzas by bank transfer. | Match the ball to the first mini pizza in a UK bank payment trial. Land the others on the beat in a three-by-three grid. |
+| 5:28 + 0:06 | 6:01 | 30 | 07 | Anthropic delayed its next training run by at least six weeks. | Turn the grid into a calendar. Bring back the hand from Paris. One date moves from November to January as every other date keeps going. |
+| 5:34 + 0:06 | 6:08 | 30 | 08 | With AI, chemists reached lab testing in 31 days. Twice June’s pace. | The calendar squares become sample wells. Follow the lab arm through its swing across the month boundary without a cadence or a fade. |
 
-These are shot ideas and time budgets. Only the Riemann sequence is already cut. The dates refer to the event or report shown. AATF’s daily edition generally appears the next morning.
+## The joins
 
-| Start | Length | Nov | Pick | Story | What connects the shots |
-| ---: | ---: | ---: | ---: | --- | --- |
-| 0:00 | 0:08 | 3 | 15 | A voice for Codex | Carry the last note of October’s haiku from the satellite dish into a speaker. Pull back to reveal the circuit board. |
-| 0:08 | 0:08 | 4 | 16 | Linux repairs | Follow a circuit trace to a separate queue of proposed fixes waiting for human review. Label the October test and November report. |
-| 0:16 | 0:06 | 9 | 19 | Three working devices | Return to the workbench. Power on all three prototypes and let the little pet chase the hand of the clock. |
-| 0:22 | 0:14 | 9 | 03 | Fermat, twice | Wind back September’s clock. Run both attempts at the same speed. Leave the old pencil mark at day eleven. |
-| 0:36 | 0:08 | 9 | 13 | Five demonstrations | Repeat one grasp as the examples accumulate. Keep the score labeled across all 50 tasks. Hand off to a different robot at Mercedes. |
-| 0:44 | 0:06 | 10 | 10 | Packing car parts | Cut on the grasp from the lab to the factory. Let Apollo correct a gap in the tray before the next part lands. |
-| 0:50 | 0:08 | 10 | 09 | Freelance projects | Show a project under review, such as a set of architectural drawings. Compare the acceptance rates. Turn the plans into an airport map. |
-| 0:58 | 0:07 | 10 | 14 | Rerouting flights | Draw the suggested shortcut around a storm. Let a controller accept it. Show the average saving across 180 flights. |
-| 1:05 | 0:07 | 16 | 17 | California’s lawsuit | A route line traces the crack from July’s broken glass on a page of evidence. Date the filing. Skip the breakout replay. |
-| 1:12 | 0:09 | 17 | 06 | Black hole physics | Heat the gas until it collapses all at once. Keep the ring of light. Its center becomes the marble. |
-| 1:21 | 0:10 | 17 | 02 | The windmill | Resume on move 23 with both bells lit. Roll across the open bridge. Let the sails turn for the first time. |
-| 1:31 | 0:06 | 18 | 18 | Inside Jalapeño | Take the rhythm of the sails inside June’s chip. Run two pulses through the old multiplier and one through the new one. |
-| 1:37 | 0:06 | 18–19 | 11 | Anthropic goes public | Follow the trading tape to the opening bell. Its light ripples in the river under the bridge outside the pub. |
-| 1:43 | 2:46 | 19–21 | 01 | Riemann | Keep the pub, Tao, the blackout, the announcement and the flight in one uninterrupted sequence. |
-| 4:29 | 0:09 | 24 | 05 | The Kepler signal | Follow the light over the spire into the sky. A dip in the star’s brightness leaves a trace. A second dip lands 13.8 days later. |
-| 4:38 | 0:07 | 25 | 12 | Unplayed songs | Bend the star’s light curve into a record groove. Four of every hundred tracks light up. The stylus keeps the beat. |
-| 4:45 | 0:10 | 26 | 04 | Ben’s minigolf | Let Ben line up the putt. Two distinct clicks, a long roll and a hole in one. Keep the orchestra moving underneath. |
-| 4:55 | 0:05 | 27 | 20 | Nine mini pizzas | Match the golf ball to the first pizza from overhead. Eight more land in time, forming the first squares of a calendar. |
-| 5:00 | 0:07 | 30 | 07 | A six-week delay | Skunky moves one start marker to January. The calendar beneath his paw keeps racing. Let the music keep its tempo. |
-| 5:07 | 0:07 | 30 | 08 | Chemistry at twice the pace | A calendar grid becomes a tray of samples. Follow the lab arm through its swing into December. |
+**The windmill and the pub.** Start [the puzzle](../windmill.md) where September left it. Keep the adapter condition on screen during the final move. Let the sails hand their rhythm to Neon and the chip. The Nasdaq bell ripples in the water outside the pub. Leave Tao’s interview, the switch and the hall decay alone.
 
-## The windmill, the blackout and the way out
+**Alpöge’s second result.** November 20 is the day he announced Riemann. November 21 is the certification. Carry his gold light from the collaboration with Claude into his work with Tristan Buckmaster. Bring the next cue in at 4:31.0875 under the final E major chord. The downbeat lands 370 ms after the join. The light draws [September’s familiar vortex](../../art/september/flow.md). Show the forced and unforced examples from their respective starts. The authors’ public files omit the numerical calculation and its certificate. Keep “reported” on screen.
 
-**1:21 · Finish the puzzle in November.** In [September](https://arcprize.org/blog/astra) the marble stopped one move short. [ARC Prize](https://arcprize.org/results/openai-gpt-6-2-astra) reports a 100% score with the OpenAI adapter on November 17. Show the adapter condition in the caption. Start on action 23 of [our board](../windmill.md), make the last move and let the sails turn. This would move the payoff up from the current December plan. The [December competition](https://arcprize.org/blog/arc-prize-2026-results-analysis) had different rules. Keep its winner separate so the audience never sees an apparent drop from 100%.
+**November 25 in 19 seconds.** The same three notes identify the satellite that sent October’s haiku. Keep its solid dot apart from the dotted plan for SpaceX. Pull those paths into lines of text. The shorter proof gets four seconds with both counts visible together, then one line turns into a request to Claude. Turn the falling CPU gauge into a record. The music keeps going as only four grooves light up.
 
-**1:43 · Leave the river moving.** Let the Nasdaq bell ripple into the water outside the pub. Keep the October flashback and Tao’s “Who knows?” inside the scene. The switch clicks at 2:11.46 in November. “36 days later…” measures the interval from the interview to the announcement. Alpöge and Claude spent six weeks on the problem.
+**Let the player take the shot.** The first line explains what happened before anyone needs to know Ben’s name. Name him as he makes his choice. Time the switches to the selection and the cup to the landing. Match the golf ball to the first pizza.
 
-**4:29 · Leave on the light, without a reset.** The point above the spire becomes the [star in Lyra](https://openai.com/index/searching-for-distant-planets-with-astra/). The first dip is a surprise. On the second dip, show “Every 13.8 days.” That is the observation. A planet is one possibility. Bring the next cue in at 4:28.0875, under the held E major chord, before the standalone fade. The first downbeat lands 370 ms into the new shot.
+**December.** Carry the lab arm into the swing of a different robot, perhaps the [MIT and Carnegie Mellon arm that remembers where a block goes](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201). Save the stillness for the desk after December. Skunky reads “Will 2027 be faster?” and puts down his pencil.
 
-**5:00 · Let two decisions sit side by side.** [Anthropic](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) moved its training start back at least six weeks. On the same day, [Molecule.one](https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria) reported working twice as fast as it had in June. Move a single date on the calendar while the rest keep flying past. The grid turns into a tray of lab samples. Follow the arm across the month boundary on the same beat.
+## Story notes and sources
 
-**Beyond 5:14 · A possible first cut for December.** Match the lab arm to a different arm that [remembers where to put a block](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201). Identify the MIT and Carnegie Mellon work as a separate project. Speed up the actions inside each shot and overlap the sound. Give people time to read each result. Save the first full stop for the return to Skunky’s desk after December. Echo the opening prediction with a single question, **“Will 2027 be faster?”** Let him set the pencil down before he answers.
+The review numbers stay fixed. The date at the top of each story identifies the event or report. The AATF links use the daily edition date, usually the following morning.
 
-## How to read the list
-
-These are reporting notes for the edit. Keep the full context here and choose a shorter line for the screen. A date range marks one continuous sequence. Two separate dates mark events that belong together.
-
-## 01–08 · Keep the chapter built around these
+## The 28 selected stories
 
 ### 01 · November 19–21 · Levent Alpöge and Claude proved the Riemann hypothesis
 
@@ -75,11 +81,11 @@ September’s team took 11 days. This time 1,000 Fable 5.2 agents divided up the
 
 [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2) · [September](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [AATF · November 10](https://news.aatf.ai/?date=2026-11-10&category=reddit#item-ded68da117f0) · [AATF · November 10 news](https://news.aatf.ai/?date=2026-11-10&category=news#item-d3da6a009021)
 
-### 04 · November 26 · Ben can play minigolf again with two head switches
+### 04 · November 26 · A gamer could no longer hold a controller. His family used Claude to build him a golf game.
 
-Ben loved Wii Golf until he lost the use of his hands. His sibling spent two years building games with Claude and testing them with Ben. One switch moves the highlight. The other selects.
+Ben loved Wii Golf. After he lost the use of his hands, his family built and tested games with him. Two switches beside his head let him choose a shot and sink a putt. The family shared the video on November 26.
 
-[Family’s video](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/) · [Source code](https://github.com/NARBEHOUSE/Ben-s-Software-) · [Games](https://www.switchedgames.org/) · [AATF · November 27](https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035)
+[Family’s video](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/) · [Meet the family](https://switchedgames.org/aboutus.html) · [Source code](https://github.com/NARBEHOUSE/Ben-s-Software-) · [Games](https://www.switchedgames.org/) · [AATF · November 27](https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035)
 
 ### 05 · November 24 · Two amateur astronomers used AI to spot the same star dimming every 13.8 days
 
@@ -104,8 +110,6 @@ Dario Amodei said Anthropic moved the planned start from November to January. Th
 Gemini and Molecule.one’s Maria helped find a new chemical reaction. Chemists chose which ideas to test. Automated experiments started after 31 days, about twice the pace of a comparable June project.
 
 [Molecule.one](https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria) · [AATF · December 1](https://news.aatf.ai/?date=2026-12-01&category=news#item-8310af3df704)
-
-## 09–18 · Keep for range and continuity
 
 ### 09 · November 10 · Claude matched professional work on 99 of 240 freelance projects in a test
 
@@ -167,8 +171,6 @@ OpenAI detailed how its models redesigned a multiplier on June’s Jalapeño chi
 
 [OpenAI](https://openai.com/index/advancing-chip-design-with-our-models/) · [AATF · November 19](https://news.aatf.ai/?date=2026-11-19&category=news#item-2297b6ce9627)
 
-## 19–20 · Keep if time allows
-
 ### 19 · November 9 · Three devices Claude designed worked without a single circuit fix
 
 Diode engineers assembled a speakerphone, a voice hub and a handheld virtual pet from Fable 5.2’s designs. Each board was ready for manufacturing in under a day.
@@ -181,49 +183,61 @@ In a UK trial a customer authorized an AI agent to order food within a bank spen
 
 [The Guardian](https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer) · [TrueLayer](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/) · [AATF · November 28](https://news.aatf.ai/?date=2026-11-28&category=news#item-1ae155b1d2a8)
 
-## 21–44 · Below the cutoff, in order of preference
-
 ### 21 · November 25 · SpaceX won conditional approval for up to a million computing satellites
 
-The FCC order allows seven years to deploy the first operational satellite. Pair this with NVIDIA’s December 1 announcement to compare October’s one working satellite with the size of the proposal.
+Google and Planet Labs flew one prototype and got a haiku back. The FCC gave a different company, SpaceX, conditional permission for its Starmind network. A million is the upper limit of the plan.
 
-[Ars Technica](https://arstechnica.com/space/2026/11/the-fcc-has-authorized-spacex-to-deploy-1-million-satellites/) · [December plan](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/) · [AATF · November 26](https://news.aatf.ai/?date=2026-11-26&category=news#item-8e9de06a2e6c)
+[Ars Technica](https://arstechnica.com/space/2026/11/the-fcc-has-authorized-spacex-to-deploy-1-million-satellites/) · [FCC order](https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf) · [October launch](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/) · [October haiku](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/) · [December plan](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/) · [AATF · November 26](https://news.aatf.ai/?date=2026-11-26&category=news#item-8e9de06a2e6c)
 
-### 22 · November 20 · Every 3.6 months, the length of tasks AI could finish half the time doubled
+### 22 · November 20 · METR found that the length of tasks AI could complete half the time doubled roughly every 3.6 months
 
-METR estimates task length by how long an expert needs. It found this trend across two sets of tests. This is the first chart I’d add, though the report came out mid-Riemann.
+METR measured task length in hours of work for a human expert. Across two sets of tests, the time span doubled roughly every 3.6 months when researchers held success at 50%.
 
 [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) · [AATF · November 21](https://news.aatf.ai/?date=2026-11-21&category=reddit#item-452cd39f3abc)
 
-### 23 · November 25 · Researchers condensed the Riemann proof from 17.4 million lines to 112,827
+### 23 · November 25 · Claude helped researchers shrink the Riemann proof from 17,374,215 lines to 112,827
 
-Claude and Anthropic researchers shortened the formal proof. MIT’s Andrew Sutherland checked the same five statements. Both counts include all lines. Keep this in Sources so we only leave the city once.
+Five days after the announcement, the compact Lean proof took up less than 1% of the original line count. MIT’s Andrew Sutherland checked the same five statements. Both counts include all lines.
 
 [MIT checks](https://math.mit.edu/~drew/shortgrh/) · [Lean library](https://github.com/lsernau/grh-lean) · [AATF · November 26](https://news.aatf.ai/?date=2026-11-26&category=reddit#item-460df08dd86b)
 
-### 24 · November 12 and 23 · Jensen Huang resigned as NVIDIA’s CEO. Eleven days later, the board brought him back.
+### 24 · November 12 and 23 · Jensen Huang resigned as NVIDIA’s CEO. Eleven days later, the board reinstated him.
 
-A major business story. To tell it fairly we’d have to explain the board’s actions on both dates. That would make a boardroom the first destination after the flight.
+The board named Colette Kress interim CEO on November 12. On November 23, it voted unanimously to bring Huang back as president, CEO and a director. Give each date its own shot.
 
 [NVIDIA departure](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/) · [Return](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/) · [AATF · November 13](https://news.aatf.ai/?date=2026-11-13&category=news#item-f3c30d7d52b7) · [AATF · November 24](https://news.aatf.ai/?date=2026-11-24&category=news#item-8739a8649ee8)
 
-### 25 · November 25 · Claude helped rewrite the software behind its own replies. CPU use fell 70% per request.
+### 25 · November 25 · Claude helped rewrite the software behind its replies. CPU use per request fell about 70%.
 
-Claude wrote a first draft of the core in about a week. Engineers tested against real traffic before switching. This could replace Tidal for a developer audience.
+Claude drafted the core of Anthropic’s Messages API in Rust in about a week. Engineers tested the rewrite against real traffic. The comparison measures CPU use to serve one request.
 
 [Anthropic](https://www.anthropic.com/research/migrating-api-to-rust) · [AATF · November 26](https://news.aatf.ai/?date=2026-11-26&category=social#item-15aa6b844db0)
+
+### 27 · November 9 · AI labs pledged to build safeguards that could stop their own training runs
+
+The Paris Call covered training and internal use. Separately, OpenAI described how it could stop a research job’s output within 35 seconds. Recall the promise when Anthropic moves its next training date.
+
+[Élysée](https://www.elysee.fr/en/emmanuel-macron/2026/11/10/paris-call-for-ai-safety-and-security) · [OpenAI](https://openai.com/index/control-room/) · [AATF · November 11](https://news.aatf.ai/?date=2026-11-11&category=news#item-f6bb4eda91e1) · [AATF · November 10](https://news.aatf.ai/?date=2026-11-10&category=news#item-38a6602cadd5)
+
+### 33 · November 20 · The day he announced Riemann, Alpöge also reported a Navier–Stokes result with Tristan Buckmaster
+
+Alpöge planned the Riemann release in Buckmaster’s NYU office and asked him to pass the link to Scott Armstrong. The pair also reported a case without the outside force in September’s proof. Their public files omit a numerical check.
+
+[Authors](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md) · [September proof](https://openai.com/index/navier-stokes-solution) · [Scientific American](https://www.scientificamerican.com/article/who-is-levent-alpoege-the-reclusive-genius-behind-ais-math-conquest/) · [Reprint](https://aifeed.cc/article/20261124/who-is-levent-alp-ge-the-reclusive-genius-behind-ai-s-math-conquest) · [Quanta](https://www.quantamagazine.org/updates/transformation/a-claimed-proof-of-the-riemann-hypothesis/) · [AATF · November 21](https://news.aatf.ai/?date=2026-11-21&category=reddit#item-99386f6033e0)
+
+### 38 · November 12 and 18 · Google released Gemini 4 Hydrogen and Neon six days apart
+
+Hydrogen brought Gemini 4 to Search on November 12. On November 18 Google reported that Neon cost 32% less per task than Carbon on the Artificial Analysis index.
+
+[Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/) · [Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) · [AATF · November 13](https://news.aatf.ai/?date=2026-11-13&category=social#item-9ad8d546ca34) · [AATF · November 19](https://news.aatf.ai/?date=2026-11-19&category=news#item-9829b8a846cd)
+
+## The 16 remaining candidates
 
 ### 26 · November 13 · ChatGPT grew from 800 million weekly users to 1.2 billion in 13 months
 
 OpenAI reported the new total as it announced Wallet. A useful year-end comparison. Save it for the pullback when the viewer can see the scale of adoption.
 
 [OpenAI](https://openai.com/index/introducing-chatgpt-wallet/) · [2025 report](https://cdn.openai.com/global-affairs/f319686f-cf21-4b8e-b8bc-84dd9bbfb999/oai-workforce-blueprint-oct-2025.pdf) · [AATF · November 14](https://news.aatf.ai/?date=2026-11-14&category=news#item-b05e85d9e659)
-
-### 27 · November 9 · AI labs signed a pledge to make their own systems easier to stop
-
-The Paris Call included ways to halt training and internal use. Separately, OpenAI said it could stop a research job’s output within 35 seconds. Add this if the training delay in #07 needs context.
-
-[Élysée](https://www.elysee.fr/en/emmanuel-macron/2026/11/10/paris-call-for-ai-safety-and-security) · [OpenAI](https://openai.com/index/control-room/) · [AATF · November 11](https://news.aatf.ai/?date=2026-11-11&category=news#item-f6bb4eda91e1) · [AATF · November 10](https://news.aatf.ai/?date=2026-11-10&category=news#item-38a6602cadd5)
 
 ### 28 · November 23 · Claude could approve some of the code changes it reviewed
 
@@ -239,7 +253,7 @@ Over 300 University of Tokyo students took part in a randomized trial. After hal
 
 ### 30 · November 25 · New York signed a five-year ban on toys powered by AI chatbots
 
-The law targets products that converse with children. Keep the distinction from pick 19 clear. Claude helped design that toy’s electronics. The toy itself needn’t run a chatbot.
+The law covers toys that hold conversations with children. Distinguish them from the virtual pet in #19. Claude helped design the electronics for that toy.
 
 [The Guardian](https://www.theguardian.com/us-news/2026/nov/25/new-york-bans-ai-toys) · [AATF · November 26](https://news.aatf.ai/?date=2026-11-26&category=news#item-a68e0adc5be2)
 
@@ -255,12 +269,6 @@ On matched coding tasks, the model met about 10% of criteria under the safety fr
 
 [OpenAI](https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/) · [AATF · November 6](https://news.aatf.ai/?date=2026-11-06&category=news#item-c838bd97275b)
 
-### 33 · November 20 · Alpöge and Tristan Buckmaster reported fluid breakdown without an outside force
-
-September’s example used a force. The public files for the new claim omit a numerical calculation and its certificate. Keep the follow-up beside September’s sources until that step is independently checked.
-
-[Authors](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md) · [Quanta](https://www.quantamagazine.org/updates/transformation/a-claimed-proof-of-the-riemann-hypothesis/) · [AATF · November 21](https://news.aatf.ai/?date=2026-11-21&category=reddit#item-99386f6033e0)
-
 ### 34 · November 29 · A Fields medalist described crying when October’s papers appeared
 
 Hugo Duminil-Copin told The Guardian that many problems he was working on had fallen in a day. Then he spoke about what he still wants to build. Save this for the October witnesses if we revisit that chapter.
@@ -269,13 +277,13 @@ Hugo Duminil-Copin told The Guardian that many problems he was working on had fa
 
 ### 35 · November 5 · METR saw signs that Anthropic’s research pace had roughly doubled
 
-The team weighed interviews and results on well-defined tasks with limited access to evidence. This estimate concerns one lab’s progress. Pick 22 measures what agents can do.
+METR used interviews and measured work on specific tasks to estimate how much faster one lab’s research had become. Its separate November 20 report in #22 compares agents across the field.
 
 [METR](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) · [AATF · November 6](https://news.aatf.ai/?date=2026-11-06&category=research#item-dadc5b5bdd49)
 
 ### 36 · November 17 · NVIDIA said Vera Rubin systems had shipped
 
-NVIDIA also reported $107.6 billion in quarterly data center sales across all products. Hold the hardware for the comparison with December’s plans for orbit.
+NVIDIA reported $107.6 billion in quarterly data center sales across its entire product line. Keep the hardware for the comparison with December’s plans for orbit.
 
 [NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/) · [AATF · November 18](https://news.aatf.ai/?date=2026-11-18&category=news#item-c9cea0d2d519)
 
@@ -284,12 +292,6 @@ NVIDIA also reported $107.6 billion in quarterly data center sales across all pr
 The result concerned VP and VNP, which describe the cost of computing families of polynomials. The paper appeared on November 23. Explaining why this leaves P versus NP open needs a separate scene.
 
 [Release history](https://github.com/openai/math/blob/main/history.md#november-23-2026) · [AATF · November 25](https://news.aatf.ai/?date=2026-11-25&category=reddit#item-8dc87b4f5172)
-
-### 38 · November 12 and 18 · Google followed Argon and Carbon with two more Gemini 4 models in six days
-
-Hydrogen targeted quick everyday tasks. Google put Neon’s cost per task 32% below Carbon’s on one independent test. October already compared the family on a different science test.
-
-[Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/) · [Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) · [AATF · November 13](https://news.aatf.ai/?date=2026-11-13&category=social#item-9ad8d546ca34) · [AATF · November 19](https://news.aatf.ai/?date=2026-11-19&category=news#item-9829b8a846cd)
 
 ### 39 · November 25 · PrismML fit a 27-billion-parameter model into 5.9 GB
 
@@ -329,4 +331,4 @@ Gemini Omni 1.2 Flash also let editors set the length in one-second increments. 
 
 ## Coverage
 
-The November 1–30 archive contains 47,017 entries across 120 daily feeds (45,716 distinct URLs). The daily roundups cited 989 entries. These choices draw from both the roundups and the wider feeds, with original reports and independent accounts where available. All 49 linked AATF entries match their public feed date, category, item ID and source URL. The Tokyo classroom study links directly to the research report. Company tests are attributed to the teams that ran them.
+The November 1–30 archive contains 47,017 entries across 120 feeds and 45,716 distinct URLs. The daily roundups cited 989 entries. All 49 AATF links matched the public feed date, category, item ID and source URL. The Tokyo classroom study links directly to Google’s report.
