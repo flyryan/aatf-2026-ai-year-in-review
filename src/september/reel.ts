@@ -7,7 +7,7 @@ import {August} from '../august/reel.ts'
 import {flare,wipe} from '../august/stage.ts'
 import {type Shot,type Art,rooms} from './art.ts'
 import {Feature,cels} from './feature.ts'
-import {start,at,cuts,current,overlap,still,end} from './timing.ts'
+import {start,at,cuts,current,overlap,revealAt,still,end} from './timing.ts'
 import {headline} from './captions.ts'
 import {londonView,prepareThames,releaseThames} from './flyover.ts'
 import {fly,station} from './flight.ts'
@@ -102,12 +102,12 @@ export class September{
     const i=current(t)
     if(low){shots[i](c,w,h,still[i],a,true);return}
     const next=t<cuts[i]+overlap[i]?i:i+1
-    const cut=cuts[next],span=overlap[next]
-    if(!span||t<=cut-span||t>=cut+span){shots[i](c,w,h,t,a,false);return}
+    const from=revealAt[next],to=cuts[next]+overlap[next]
+    if(!overlap[next]||t<=from||t>=to){shots[i](c,w,h,t,a,false);return}
     const layer=this.layer(w,h)
     shots[next-1](c,w,h,t,a,false)
     shots[next](layer,w,h,t,a,false)
-    const p=.5+.5*(t-cut)/span,u=ease(0,1,p)
+    const p=(t-from)/(to-from),u=ease(0,1,p)
     function iris([x,y]:Point,[xx,yy]:Point,power=.23){
       const X=mix(x,xx,u),Y=mix(y,yy,u)
       reveal(c,layer,X,Y,u**1.42,.197)

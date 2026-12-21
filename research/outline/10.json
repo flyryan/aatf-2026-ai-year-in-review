@@ -348,7 +348,7 @@
         "order": 23,
         "option": 14,
         "seconds": 12,
-        "line": "Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.",
+        "line": "In 56 simulated cases, Microsoft’s AI asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.",
         "move": "Open a folder of simulated cases. Compare questions and tests per case, then turn the page to see which diagnoses were right.",
         "sound": "Set the folder down. Mark the two comparisons. Turn the page and land two softer marks on the scores."
       },

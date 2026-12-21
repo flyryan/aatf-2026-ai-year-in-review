@@ -1,0 +1,85 @@
+{
+  "masters": [
+    {
+      "name": "winter-bench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "83543b4743194f53cc7360060fe0a6510dc10494457aac392d4a6105fd3b5877",
+      "costUSD": 0.077904
+    },
+    {
+      "name": "relay-bench",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "0a87a2f7a1ceeed831486b341b30d0c1c621d69c7ecd0599567cf63dba9c3634",
+      "costUSD": 0.073143
+    },
+    {
+      "name": "diode-mat",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "d846a3c60f31674927b337ac7df24d214fea6cea3da3b06681a8ff68a8fb4808",
+      "costUSD": 0.0728445
+    },
+    {
+      "name": "paris-call",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "5774d8ce5a151ef77d0252eaff929c7bb73c928a8d61c6008faad277752a8e32",
+      "costUSD": 0.077661
+    },
+    {
+      "name": "test-cell",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "2afca7a46d0f51ad2b56cedf0e6a312c2d80ff55ca6ec3353b98ccc4d77278cd",
+      "costUSD": 0.0714165
+    },
+    {
+      "name": "auto-line",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "00f1d987293efa49438f58eaa6793e7835ac076658a3865037975c00d31ddbbf",
+      "costUSD": 0.0684375
+    },
+    {
+      "name": "drafting-table",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "a7e592dda9ff9b4b8fba2820cd52b7780cf848266c3ab57aef82331b4d4decab",
+      "costUSD": 0.073602
+    },
+    {
+      "name": "airspace",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "a50c48c17f76e6d3725b4c91bebe2cd554fdf24464f47b39f36a0ad83e5e2cd2",
+      "costUSD": 0.079473
+    }
+  ],
+  "totalUSD": 0.5944815
+}

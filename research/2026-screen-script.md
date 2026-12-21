@@ -1,8 +1,8 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 21:47. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 27:03. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
-Allow at least 1.5 seconds to settle on each new chapter shot. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
+Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
 [Editorial outline](2026-outline.md) · [Production plan](production-plan.md) · [Editing list](2026-shot-list.csv)
 
@@ -352,7 +352,7 @@ Let three paths lift off the pitch and weave together over the city. Their meeti
 
 **09:01**
 
-> The open-weight model analyzed 17,000+ log entries in hours instead of days.
+> Open-weight GLM-5.2 analyzed Hugging Face’s 17,000+ log entries in hours instead of days.
 
 The spark breaks the glass and opens the safe, exposing the test papers. Pan to the security team’s terminal. Keep the incident log and the request in view as Opus and Fable each refuse. The team runs GLM-5.2 on its own servers and reconstructs the attack. *Glass scatters across the floor. The wheel rattles and the bolts slide free. The door swings open and settles before the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
@@ -764,7 +764,7 @@ Keep the October 21 public fix in view as a second calendar rewinds four days to
 
 **17:57–18:09** · 12 seconds
 
-> Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.
+> In 56 simulated cases, Microsoft’s AI asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.
 
 Open a folder of simulated cases. Compare questions and tests per case, then turn the page to see which diagnoses were right. *Set the folder down. Mark the two comparisons. Turn the page and land two softer marks on the scores.* [Oct 22 · science.org](https://www.science.org/doi/10.1126/science.aeh7930)
 
@@ -812,67 +812,335 @@ A bookmark becomes the northern lights over Svalbard. Each pulse at the dish rev
 
 ## November
 
-**19:32–19:52** · 20 seconds
+**19:32–19:39** · 7 seconds
 
-> In September, Claude agents took 264 hours to formalize Fermat’s Last Theorem.
+> Two OpenAI staffers used Astra to design a Codex voice device in under a week.
 
-**19:46** · November run complete
+October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board. *Echo the satellite signal in the speaker. Catch the latch as the case turns.* [Nov 3 · OpenAI](https://openai.com/index/accelerating-engineering-for-the-physical-world/)
 
-> In November, 1,000 Fable 5.2 agents finished in 30 hours.
+**19:39–19:46** · 7 seconds
 
-Run September for 8.8 seconds. Mark day eleven and hold for 1.2 seconds. Skunky winds the hand back over 1.8 seconds. Switch to November and hold at zero for 1.2 seconds. Run the same clock for one second. As the hand stops, show the result for six seconds. *A tick each day, a winding spring, one more tick, then a click. Let the silence hold.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+> An OpenAI model proposed fixes for 948 Linux flaws in a single run.
 
-**19:52–20:01** · 9 seconds
+A copper trace leads to a test bench. The fixes wait for human review. *Follow the trace with a rising harmonic and let a flurry of submissions settle into the tray.* [Nov 4 · OpenAI](https://openai.com/index/a-thousand-fewer-paths-to-root/)
 
-> On METR’s tests, the length of tasks agents could complete half the time doubled roughly every 3.6 months.
+**19:46–19:51** · 5 seconds
 
-Label the combined suites. Measure job length in hours of human expert work. [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
+> Three devices Claude designed worked without a single circuit fix.
 
-**20:01–20:10** · 9 seconds
+A speakerphone, a voice hub and a handheld pet light up one by one. *Answer the speakerphone with the voice hub and then the pocket pet.* [Nov 9 · Anthropic](https://www.anthropic.com/research/claude-electronics-design)
 
-> Anthropic reported that Claude Fable 5.2 completed a black hole calculation physicists had pursued for over twenty years.
+**19:51–20:02** · 11 seconds
 
-Illustrate the abrupt transition between two states in a theoretical model. [Nov 17 · Anthropic](https://www.anthropic.com/research/claude-black-hole-physics)
+> In September, Claude agents formalized Fermat’s Last Theorem in 264 hours.
 
-**20:10–20:23** · 13 seconds
+**19:59** · November run complete
 
-> Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
+> In November, it took 30 hours.
 
-Hold November 20. Return to August’s line. Pull through the 17-million-line formal library. Explain how the result constrains estimates of the number of primes. *One pencil stroke, then no music.* [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
+Hold the September hand at 11 days. On the same dial, the second hand stops at one day and six hours. *Mark days on the first pass and hours on the second. Leave both hands in view.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-**20:23–20:32** · 9 seconds
+**20:02–20:08** · 6 seconds
 
-> On November 21, Lean and Mathlib certified the classical Riemann statement and its formal proof.
+> In Paris, AI labs pledged to build safeguards to halt training.
 
-Skunky checks the statement, then the logic of the proof. Give the two checks their own marks. [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/)
+A hand hovers over a stop switch beside the pledge. *Let the nib follow the ink. Keep the rain audible as the hand pauses over the switch.* [Nov 9 · elysee.fr](https://www.elysee.fr/en/emmanuel-macron/2026/11/10/paris-call-for-ai-safety-and-security)
+
+**20:08–20:14** · 6 seconds
+
+> With five examples per task, NVIDIA’s robot went from 40% to 95% success.
+
+A robot repeats a grasp. Researchers tested it on 50 tasks. *Repeat the gripper and motor with each demonstration.* [Nov 9 · NVIDIA](https://research.nvidia.com/labs/gear/gr00t-2/)
+
+**20:14–20:19** · 5 seconds
+
+> At Mercedes, a humanoid robot packed parts with 96% accuracy.
+
+A robot arm packs metal brackets on an assembly line. *Carry the previous grip across the cut. Follow the last bracket into its slot.* [Nov 10 · Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/)
+
+**20:19–20:26** · 7 seconds
+
+> Claude met client requirements at least as well as freelancers on 41% of test projects.
+
+A freelancer and Claude each design an airport guide for the same brief. Claude’s opens into a map of flight paths. *Land three pieces of paper and follow the cover as it opens.* [Nov 10 · scale.com](https://labs.scale.com/leaderboard/rli)
+
+**20:26–20:32** · 6 seconds
+
+> The FAA said AI rerouting saved ten minutes per flight on average.
+
+An air traffic controller selects a route around a storm. The trial covered 180 flights. *Bring the jet overhead as the alternate path clears the storm.* [Nov 10 · faa.gov](https://www.faa.gov/newsroom/statements/general-statements)
+
+**20:32–20:35** · 3 seconds
+
+> Google launched Gemini 4 Hydrogen.
+
+The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open. *Let the glint on the jet become the sound of the enamel tile seating.* [Nov 12 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/)
+
+**20:35–20:47** · 12 seconds
+
+> US investigators suspected Megaspeed diverted NVIDIA chips to China.
+
+**20:39.62**
+
+> NVIDIA’s board said CEO Jensen Huang wasn’t candid about his Megaspeed ties.
+
+**20:44.50**
+
+> Jensen Huang resigned as CEO.
+
+A map unfolds beside the chip. A dotted route from Singapore ends in a question mark. Huang’s nameplate sits on the desk. Two clamps lift the nameplate out of its holder. *Follow the glint on the chip, the turning page and the dotted route. On the click of the clamps, show the resignation.* [Nov 12 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/)
+
+**20:47–20:53** · 6 seconds
+
+> California sued OpenAI over July’s attack on Hugging Face.
+
+The crack in July’s glass reappears on a court filing. *Recall July’s glass. Catch the stamp where it hits the sheet.* [Nov 16 · California Attorney General](https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over)
+
+**20:53–21:01** · 8 seconds
+
+> Claude finished a calculation physicists set up in 2003. In their model, a black hole forms abruptly.
+
+As gas heats up in a model universe, a bright ring suddenly appears around a dark center. *Take the high frequencies out as the ring forms.* [Nov 17 · Anthropic](https://www.anthropic.com/research/claude-black-hole-physics)
+
+**21:01–21:11** · 10 seconds
+
+> With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3.
+
+The marble crosses the bridge on move 24. The windmill sails turn for the first time. *Let the marble roll over the last joint. Follow it with the sound of the sails turning.* [Nov 17 · ARC Prize](https://arcprize.org/results/openai-gpt-6-2-astra)
+
+**21:11–21:15** · 4 seconds
+
+> Google’s Neon undercut Carbon by 32% per task.
+
+Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis. *Resolve the rotating sound on the new tile.* [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+
+**21:15–21:20** · 5 seconds
+
+> AI cut one chip calculation from two cycles to one.
+
+Two pulses become one in the multiplier on June’s chip. *Answer two clock pulses with one.* [Nov 18 · OpenAI](https://openai.com/index/advancing-chip-design-with-our-models/)
+
+**21:20–21:26** · 6 seconds
+
+> Anthropic went public in an $81.34 billion IPO.
+
+Trading begins. Light from the bell sweeps onto a river outside a pub. *Tear the trading slip. Let the market bell ring through the stone arch.* [Nov 18 · Anthropic](https://www.anthropic.com/news/anthropic-prices-initial-public-offering)
+
+**21:26–24:16** · 170 seconds
+
+> At a pub, three mathematicians wondered when someone would prove the Riemann hypothesis.
+
+**21:35**
+
+> Jack Thorne guessed ten years.
+
+**21:39**
+
+> On October 6, an OpenAI model proved the quasi-Riemann hypothesis.
+
+**21:45**
+
+> Terence Tao on Numberphile, October 15. He wondered if people and AI might make further progress together in 2050.
+
+**21:55**
+
+**21:57**
+
+> 36 days later…
+
+**22:00**
+
+> Scott Armstrong shared Levent Alpöge’s announcement.
+
+**22:04**
+
+> “I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.”
+
+**22:16**
+
+> A light rises from the footnote.
+
+**22:24**
+
+> In 1859, Riemann linked primes to a set of points. He thought they all lined up.
+
+**22:32**
+
+> Anthropic mathematician Levent Alpöge spent six weeks trying to prove it with Claude.
+
+**22:40**
+
+> He combined two ideas from a simpler problem. Then Claude pulled ahead.
+
+**22:46**
+
+> “Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge
+
+**22:52**
+
+> “Is this real?” Jack Thorne
+
+**22:57**
+
+> “This claimed proof, if correct, shatters my model of reality.” Abhishek Saha
+
+**23:03**
+
+> Claude used Lean to check its work. Each light in the hall stands for one of 175,187 files.
+
+**23:12**
+
+> Mathematicians checked the statement. Independent programs checked the proof.
+
+**23:18**
+
+> November 21. Lean FRO and Mathlib certified the result.
+
+**23:26**
+
+> The Riemann hypothesis. Proved.
+
+**23:33**
+
+> Eight of the first twenty numbers are prime. Now we can estimate much larger counts more precisely.
+
+**23:41**
+
+> Hundreds of other results depended on Riemann being right. They now hold without that assumption.
+
+**23:49**
+
+> “It’s an earthquake throughout mathematics.” Ken Ono
+
+**23:55**
+
+> A wave of light crosses the city.
+
+Follow Thorne’s coaster into the observatory and the Numberphile excerpt. Cut the television off. Dissolve the paper until the words hang in the dark. Travel the line of zeros and follow two swallows through the hall. The lights form the verdict, then race across the city. *Carry the bell to the river. The music dies with the television after Tao’s last words. Leave space before the chirp. The orchestra and choir return as the points of light gather. A horn carries the melody over the city, then the strings take it into the next story.* [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+**24:16–24:22** · 6 seconds
+
+> Alpöge and Tristan Buckmaster also reported a Navier–Stokes breakdown without an outside force.
+
+The light over the spire becomes the whirling pattern from September. Levent Alpöge and Tristan Buckmaster now report a case in which the fluid breaks down on its own. *Carry the choir through the spire and split the sound into two circling currents.* [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md)
+
+**24:22–24:29** · 7 seconds
+
+> The length of tasks AI could finish half the time doubled roughly every 3.6 months.
+
+A measure of human work doubles in length. The test holds the AI agents’ success rate at 50%. *Catch the ends of the ruler on all three doublings.* [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
+
+**24:29–24:40** · 11 seconds
+
+> President Trump urged NVIDIA to reinstate Jensen Huang.
+
+**24:33.25**
+
+> The White House said Huang’s return posed no national security risk.
+
+**24:38.10**
+
+> Huang returned as CEO.
+
+A brass cradle lifts the telephone receiver. The receiver settles back. The camera follows the desk to the empty holder. The same brass nameplate locks back into place. *Let the telephone fall quiet before the camera reaches the holder. On the sound of the nameplate seating, show the return.* [Nov 23 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/)
+
+**24:40–24:47** · 7 seconds
+
+> Two amateur astronomers using AI found the same star dimming every 13.8 days.
+
+Two independent readings line up on the same dip in starlight. The cause is still unknown. *Play one harp figure for each dip in the starlight. Meet on the same note.* [Nov 24 · OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/)
+
+**24:47–24:53** · 6 seconds
+
+> The FCC gave SpaceX conditional approval for up to a million computing satellites.
+
+The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX. *Repeat the opening signal as the first satellite recedes into the proposed network.* [Nov 25 · contentstack.com](https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf)
+
+**24:53–24:57** · 4 seconds
+
+> Claude helped shorten the Riemann proof.
+
+The same five statements take 112,827 lines to prove, down from 17,374,215. *Let the rows gather and settle on the new line count.* [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/)
+
+**24:57–25:01** · 4 seconds
+
+> Claude’s API rewrite cut CPU time by 70%.
+
+The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API. *Give both requests a soft pulse. Follow the gauge as the needle drops.* [Nov 25 · Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)
+
+**25:01–25:06** · 5 seconds
+
+> 96% of Tidal’s AI-generated tracks went unplayed for three months.
+
+Only four of a hundred grooves light up. Tidal counted the tracks it flagged as entirely AI-generated. *Let the needle touch down before the four plucked notes.* [Nov 25 · tidal.com](https://tidal.com/magazine/article/ai-music-is-banned/1-99745)
+
+**25:06–25:14** · 8 seconds
+
+> A gamer controlled GTA VI with Neuralink’s brain implant.
+
+**25:10.40**
+
+> The FDA authorized Neuralink’s pivotal trial for ALS patients.
+
+The record becomes a round implant. The player has paralysis and controls both joysticks by thought. Twelve button lights respond without a physical controller. *Follow a wireless signal from the implant to two joysticks. Let the last pair of lights become the switches on Ben’s chair.* [Nov 25 · neuralink.com](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/)
+
+**25:14–25:24** · 10 seconds
+
+> A caregiver with no coding experience used Claude to build a free arcade. His brother plays minigolf again with two head switches.
+
+In minigolf, one switch moves the highlight. The other selects the shot. The ball drops in for a hole in one. *Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup.* [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/)
+
+**25:24–25:28** · 4 seconds
+
+> An AI agent bought pizza by bank transfer.
+
+One margherita fills an open carton. Eight more boxes land in two stacks behind it. *Match the open carton to the first plucked note. Let the next eight cartons land alternately on the left and right.* [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/)
+
+**25:28–25:34** · 6 seconds
+
+> Anthropic delayed training by at least six weeks. One risk was model theft.
+
+The stop switch from Paris returns. The planned start moves from November to January. *Turn two pages. Leave the switch silent as the hand stops just above it.* [Nov 30 · Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
+
+**25:34–25:40** · 6 seconds
+
+> AI took chemists from idea to testing in 31 days. Twice June’s pace.
+
+The calendar becomes a tray of samples. A laboratory robot swings across the wells. *Follow five drops into the tray. The rising strings and the moving arm carry on into December.* [Nov 30 · Molecule.one](https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria)
 
 ## December
 
-**20:32–20:42** · 10 seconds
+**25:40–25:48** · 8 seconds
+
+> Jensen Huang told senators he believed smugglers had brought computers with NVIDIA chips into China.
+
+Follow the last drop from the lab into the red light on a Senate microphone. Bring November’s folded map back into focus beside it. Keep the Megaspeed route marked with a question. *Carry the strings across the cut. Let the microphone pick up the sound of the hearing room.* [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
+
+**25:48–25:58** · 10 seconds
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
 Define large teams as ten agents or more. Show that this is one internal platform. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
 
-**20:42–20:51** · 9 seconds
+**25:58–26:07** · 9 seconds
 
 > The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.
 
 Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
-**20:51–21:01** · 10 seconds
+**26:07–26:17** · 10 seconds
 
 > OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.
 
 Write the short implication on paper. Underline the result that passed the independent mathematical checks. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
 
-**21:01–21:09** · 8 seconds
+**26:17–26:25** · 8 seconds
 
 > Google’s Lyria 4 could replace a single instrument in a recording.
 
 Bring back February’s four bars. Keep the notes and timing identical. *Replace only the piano with strings. Credit the musical illustration to AATF.* [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · [Dec 4 · YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/)
 
-**21:09–21:19** · 10 seconds
+**26:25–26:35** · 10 seconds
 
 > Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.
 
@@ -880,15 +1148,15 @@ Give the last line to the survey respondents. Mark the average as self-reported 
 
 ## End credits
 
-**21:19–21:25** · 6 seconds
+**26:35–26:41** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**21:25–21:35** · 10 seconds
+**26:41–26:51** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**21:35–21:47** · 12 seconds
+**26:51–27:03** · 12 seconds
 
 > Explore AI News Daily
 

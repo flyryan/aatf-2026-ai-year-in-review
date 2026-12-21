@@ -5,8 +5,9 @@ import {model, atRest} from '../march/windmill.ts'
 import {glass} from '../march/marble.ts'
 import {type Frame} from './replay.ts'
 import {CUP, MILL, legal} from './puzzle.ts'
-import {center, marblePosition, marbleRadius, marbleScale, tower} from './geometry.ts'
-import {gears, light} from './gears.ts'
+import {center, marblePosition, marbleScale, tower} from './geometry.ts'
+import {roll} from './rolling.ts'
+import {gears, light, mount} from './gears.ts'
 import {posts, mechanisms} from './bells.ts'
 
 export type Art = {board: HTMLImageElement, plaster: HTMLImageElement}
@@ -69,7 +70,7 @@ export function desktop(c:C,im:HTMLImageElement,f:View){
 
 export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
   options: {surface?: () => void, hideMill?: boolean, track?:number} = {}) {
-  const {time, state, progress, move, finish} = frame
+  const {time, state, move, finish} = frame
   c.save()
   lens(c,f)
   if (options.surface) {
@@ -93,10 +94,8 @@ export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
   if (aids && move === undefined) {
     for (const i of legal(state)) {
       if (i === 'turn') continue
-      const [x,y] = center(i)
       c.save()
-      c.translate(x,y)
-      c.transform(1,.2,-.45,.74,0,0)
+      mount(c,center(i))
       const r = (i === MILL ? 24 : 17) + Math.cos(time*3)*1.6
       oval(c,0,0,r,r,'transparent',0,5,'#123839')
       oval(c,0,0,r,r,'transparent',0,2.9,'#b9fff3')
@@ -109,7 +108,7 @@ export function render(c: C, f: View, art: Art, frame: Frame, aids = false,
   c.translate(x,y)
   c.scale(k,k)
   // One revolution seats the inner strands in the same pose at both ends.
-  glass(c,0,0,move === 'turn' ? 0 : progress*TAU*marbleRadius)
+  glass(c,0,0,0,ctx=>roll(ctx,frame))
   c.restore()
   if (aids && state.at === CUP && move === undefined) {
     const t = time % 2.25

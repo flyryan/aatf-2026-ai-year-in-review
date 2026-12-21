@@ -21,8 +21,8 @@ function measure(c:C,s:string,font:string){
 
 // Preserve deliberate breaks in names, units, and the quotation. A * marks
 // an emphasized result, + starts a smaller line, and the byline follows it.
-export function layout(c:C,w:number,h:number,card:Card){
-  const narrow=portrait(w,h),limit=w*(narrow?.885:.371)
+export function layout(c:C,w:number,h:number,card:Card,narrow=portrait(w,h)){
+  const limit=w*(narrow?.885:.371)
   const storyWidth=narrow?.055:.0297
   let small=false,y=0,em=Math.min(w*storyWidth,h*(narrow?.048:.054))
   const top=h*(narrow?.057:.1)

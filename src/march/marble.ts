@@ -1,6 +1,6 @@
 import {type C,oval,spot,paint} from '../overture/paint.ts'
 
-export function glass(c:C,x:number,y:number,d:number){
+export function glass(c:C,x:number,y:number,d:number,strand?:(c:C)=>void){
   const r=16.3
   c.save()
   spot(c,x+4.4,y+1,27,13,'#441705cf','#45170700')
@@ -14,9 +14,12 @@ export function glass(c:C,x:number,y:number,d:number){
   c.clip(circle)
   // The glass turns with the rolling ball. The reflection stays on the
   // side facing the window as the strands inside move past.
-  c.rotate(d/r)
-  paint(c,'M-18 -8Q-8 -13 6 -2Q11 3 16 0Q10 10 -1 2Q-11 -10 -18 -1Z','#ffac5269')
-  paint(c,'M-18 -3Q-8 -12 5 -1Q12 3 16 -1',null,1.42,'#ffc78a87')
+  if(strand)strand(c)
+  else{
+    c.rotate(d/r)
+    paint(c,'M-18 -8Q-8 -13 6 -2Q11 3 16 0Q10 10 -1 2Q-11 -10 -18 -1Z','#ffac5269')
+    paint(c,'M-18 -3Q-8 -12 5 -1Q12 3 16 -1',null,1.42,'#ffc78a87')
+  }
   c.restore()
   paint(c,'M-14 1Q-13 13 -1 15Q12 15 15 2Q8 11 -7 6Z','#ff6e3f9d')
   paint(c,'M-12 6Q-6 16 7 11Q-3 18 -12 6Z','#ffd87a')

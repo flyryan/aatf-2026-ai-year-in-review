@@ -1,0 +1,8 @@
+{
+  "prompt": "A single original transparent animation cel in the same painterly adventure film style as the supplied environment. One low wide isolated rocky sea cliff, like a little coastal headland with a broad, nearly flat velvety meadow on its top where we will later stand a windmill. The cliff is seen FROM THE SIDE but with a little of the horizontal top surface visible. Sparse beautiful hand inked outlines, textured gouache and charming, delicate gold hits, moss and scattered tiny white gull feathers, a few bunches of clover and tiny round yellow daisies along the edges only. Carefully paint the lit striated coastline rock wall beneath the grass, cool blue slate shadows and golden highlights on the left matching the reference. Let the land fill almost the whole width, in a shallow oval from a nearly level angle. Top surface is clear and level especially the middle. Keep its top quarter free of tall plants or sharp features. Outer contour fully visible. A cutout on TRANSPARENT BACKGROUND, nothing else at all in this image. No buildings, no sky or water, no boat, NO WINDMILL, no people, no paths, no animals, no lettering, no frame.",
+  "refs": ["masters/november-links.png","masters/january-mill.png"],
+  "ratio": "16:9",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1152
+}

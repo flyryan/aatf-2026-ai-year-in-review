@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 124 stories across twelve months. The reading edition has 187 stories and 205 source-linked entries in the main text. Another 206 appear in the monthly reading lists. December remains open.
+The film follows 151 stories across twelve months. The reading edition has 207 stories and 225 source-linked entries in the main text. Another 204 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -22,7 +22,7 @@ The film follows 124 stories across twelve months. The reading edition has 187 s
 | [August](#august) | OpenAI published ten advances in math and computer science from Astra | With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
 | [September](#september) | OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem | OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision. |
 | [October](#october) | OpenAI released 722 math papers by one AI model | OpenAI released 722 math papers by one model. Three took up problems a mathematician had spent years on. Later that month another result sent computer scientists back to hundreds of papers. A satellite launched on October 1 sent a haiku home on October 30. |
-| [November](#november) | Levent Alpöge and Claude produced a proof of the Riemann hypothesis | The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September. |
+| [November](#november) | Levent Alpöge and Claude proved the Riemann hypothesis | At a pub on November 19, Jack Thorne guessed that a proof might take ten years. The announcement came the next day. Two groups certified the proof on November 21. |
 | [December](#december) | Anthropic reported 43,000 AI agents running at once on one internal platform | The winning ARC-AGI-2 score rose from 24% to 91%. OpenAI published proofs of the abc conjecture and the irrationality of e + π. Scientists using AI estimated that they saved eight hours a week. |
 
 ---
@@ -957,53 +957,155 @@ Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU ab
 
 ## November
 
-### Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### Levent Alpöge and Claude proved the Riemann hypothesis
 
-On November 20, Alpöge released a Lean library of roughly 17 million lines. It showed that every nontrivial zero of the zeta function lies on the line where the real part is one half, as Riemann predicted in 1859. That result tightly limits how far the number of primes below any given number can stray from the estimate mathematicians use. [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
+Cambridge mathematician Jack Thorne recalled a conversation at a pub on November 19. Three number theorists tried to guess when someone would solve the problem. Thorne guessed ten years. The next day, Anthropic mathematician Levent Alpöge announced a proof with Claude.
 
-### Lean and Mathlib verified the classical Riemann proof a day after its release
+On October 15, after the quasi-Riemann result, Terence Tao told Numberphile that people and AI might make further progress together in 2050. He left the date of a full proof open. The interview in the film runs from 17:25.68 to 17:34.64. The announcement followed 36 days after publication.
 
-On November 21, the Lean Focused Research Organization and the Mathlib Initiative confirmed that the formal statement matched the classical hypothesis. Several independent programs checked the argument. By November 25, a shorter version of the library contained 112,827 lines. [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/)
+Scott Armstrong shared Alpöge’s note on November 20. Alpöge and Claude had spent six weeks on the question. Each of the 175,187 lights in the hall represents a file from the Lean library he released.
 
-### Alpöge and Buckmaster reported a Navier–Stokes breakdown without an external force
+On November 21, the Lean FRO and Mathlib Initiative certified the statement and the proof. Mathematicians checked that the code asked the right question. Independent programs checked the argument.
 
-The November 20 claim goes beyond September’s example, which used a smooth force. Levent Alpöge and Tristan Buckmaster’s Lean proof depends on a numerical calculation. Their public repository omitted both the calculation and its certificate, leaving that part unverified. [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md)
+In 1859, Bernhard Riemann proposed that every nontrivial zero of his zeta function lies on one vertical line. Knowing where those points lie limits how far the count of prime numbers can stray from the expected trend. Hundreds of results that assumed Riemann was right now hold without that assumption.
 
-### Claude agents cut the time to formalize Fermat’s Last Theorem from 264 hours to 30
+The pub, the coaster and the city are illustrations. The sound of the notification comes from Sound Wala. The score uses choir recordings from VocalSet by Wilkins, Seetharaman, Wahl and Pardo (2018), licensed under CC BY 4.0. We retuned and layered the recordings from epic-choir by thepok. [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Independent account](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) · [Numberphile](https://www.numberphile.com/podcast/terence-tao-ai) · [The Guardian](https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai) · [Thorne’s account at Cambridge](https://www.maths.cam.ac.uk/features/jack-thorne-proof-riemann-hypothesis) · [Tao on Numberphile at 17:25](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) · [Science News on the six weeks of collaboration and Ken Ono’s reaction](https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai) · [Armstrong’s post](https://x.com/scottnarmstrong/status/2123773647919661288) · [Quanta’s interview with Armstrong](https://www.quantamagazine.org/updates/transformation/) · [Clay Mathematics Institute’s explanation](https://www.claymath.org/millennium/riemann-hypothesis/) · [The August result](https://www.anthropic.com/research/riemann-zeta) · [The October result](https://openai.com/index/sharing-ai-progress-in-mathematics/) · [Clay’s December update](https://www.claymath.org/news/millennium-prize-problems-update/) · [Versilian’s Community Orchestra](https://versilian-studios.com/vsco-community/) · [Karoryfer’s Big Rusty Drums](https://shop.karoryfer.com/pages/free-big-rusty-drums) · [VocalSet](https://doi.org/10.5281/zenodo.1442513) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [epic-choir by thepok](https://github.com/thepok/epic-choir) · [Notification recording](https://www.youtube.com/watch?v=b8HbliNN3Gw) · [AATF · Nov 21](https://news.aatf.ai/?date=2026-11-21&category=news#item-020ed7103f06) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [MIT verification log](https://math.mit.edu/~drew/grh/) · [AATF · Nov 22](https://news.aatf.ai/?date=2026-11-22&category=reddit#item-ffa1a2a3c2db)
 
-On November 9, Anthropic reported a second attempt with 1,000 Fable 5.2 agents. They used a different model, organized the work differently and needed less human guidance. The new run took nine days and eighteen hours less. [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+### Two OpenAI staffers used Astra to design a voice device for Codex in under a week
 
-### Claude completed a black hole calculation that had eluded physicists for 20 years
+They worked on it alongside their regular jobs. GPT-6 Astra designed the case, the circuit board and the software. A manufacturer built the prototypes later. [Nov 3 · OpenAI](https://openai.com/index/accelerating-engineering-for-the-physical-world/)
 
-In a theoretical model of the universe, heating a gas past a threshold causes a black hole to form. Anthropic reported that Fable 5.2 showed the transition stays abrupt in a second regime physicists had struggled to calculate. In a separate problem, it proved how far one mathematical method could narrow the mass of the lightest black hole. [Nov 17 · Anthropic](https://www.anthropic.com/research/claude-black-hole-physics)
+### An OpenAI model proposed fixes for 948 flaws in Linux
 
-### Five examples per task raised NVIDIA’s robot success rate from 40% to 95%
+The model found and reproduced the flaws during an October test. The flaws could give a local user administrator privileges. OpenAI reported the results on November 4. Researchers still had to review the proposed fixes. [Nov 4 · OpenAI](https://openai.com/index/a-thousand-fewer-paths-to-root/)
 
-NVIDIA tested GR00T 2 on 50 tasks the target robot had never practiced. Instructions alone produced a 40% success rate. With 30 minutes of additional training, one demonstration per task brought success to 71% and five brought it to 95%. [Nov 9 · NVIDIA](https://research.nvidia.com/labs/gear/gr00t-2/)
+### Three devices Claude designed worked on the first circuit boards
 
-### OpenAI’s agents finished 46% of selected research tasks unaided, up from 23%
+Engineers at Diode built a speakerphone, a voice hub and a handheld virtual pet from Claude Fable 5.2’s designs. Each circuit board was ready to manufacture in less than a day. All three worked without a revision. [Nov 9 · Anthropic](https://www.anthropic.com/research/claude-electronics-design)
 
-OpenAI estimated that agents completed 46% of assigned research jobs without human intervention in October, up from 23% in March. The comparison covers work that would take a person two to four hours. Researchers changed which tasks they delegated over that period. [Nov 18 · OpenAI](https://openai.com/index/research-acceleration-jagged-frontier/)
+### Claude agents formalized Fermat’s Last Theorem in 30 hours, down from 264
 
-### METR estimated a 3.6-month doubling time for the length of tasks agents could handle
+Andrew Wiles had already proved the theorem. The task was to translate a proof into a form a computer could check. A team of Claude agents took 11 days in September. In November, 1,000 Fable 5.2 agents did it in 30 hours with less human guidance. [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-METR measured task length in hours of work for a human expert. It tracked how long a job an agent could finish with a 50% chance of success. The estimate came from two combined test suites and varied with the tasks researchers included. [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
+### AI labs pledged to build safeguards that could halt their own training runs
 
-### ChatGPT Wallet let an agent pay without seeing the buyer’s card number
+The Paris Call covered training and internal use. Separately, OpenAI described a control that could stop output from a research job within 35 seconds. [Nov 9 · elysee.fr](https://www.elysee.fr/en/emmanuel-macron/2026/11/10/paris-call-for-ai-safety-and-security)
 
-OpenAI began rolling out Wallet to eligible adult Pro users in the US. A purchasing agent could complete checkout while the card details stayed with the payment service. [Nov 13 · OpenAI](https://openai.com/index/introducing-chatgpt-wallet/)
+### Five examples per task raised a robot’s success rate from 40% to 95%
 
-### Anthropic priced its IPO at $83 a share for an $81.34 billion offering
+NVIDIA tested GR00T 2 on 50 tasks the robot had never performed. With instructions alone, it succeeded in 40% of trials. Watching one demonstration per task raised that to 71%. With five, it reached 95%. [Nov 9 · NVIDIA](https://research.nvidia.com/labs/gear/gr00t-2/)
 
-On November 18, Anthropic set the price for 980 million shares. Existing shareholders were selling some of those shares, so the total includes money that would go to them. [Nov 18 · Anthropic](https://www.anthropic.com/news/anthropic-prices-initial-public-offering)
+### Apollo 2 packed car parts correctly 96% of the time in a Mercedes-Benz trial
+
+Gemini Robotics 2.5 guided the humanoid as it picked up metal brackets and packed them in order. The trial ran on two working production lines, in Hungary and Germany. [Nov 10 · Google DeepMind](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/)
+
+### Claude met client requirements as well as freelancers on 41% of projects
+
+On the Remote Labor Index, experts compared work by Claude Fable 5.2 with work clients paid freelancers to do. They checked how well each submission met the same brief, from video editing to 3D modeling. Claude matched or beat the professional standard on 41.25% of projects, up from 2.5% for the best model a year earlier.
+
+The two airport guides illustrate the comparison. The test covered work across 23 fields. Scale lists 240 projects, including 10 public examples excluded from leaderboard scoring. Use the published rate instead of inferring a count. [Nov 10 · scale.com](https://labs.scale.com/leaderboard/rli) · [November report](https://the-decoder.com/anthropics-fable-5-2-completes-41-percent-of-real-freelance-jobs-up-from-2-5-percent-a-year-ago/) · [AATF · Nov 11](https://news.aatf.ai/?date=2026-11-11&category=news#item-121cf62fd206)
+
+### The FAA said AI rerouting saved ten minutes per flight near Washington
+
+Specialists reviewed each proposed change. The US Federal Aviation Administration credited the system with helping reroute 180 flights, saving ten minutes per flight on average. The FAA announced plans to expand it to all 22 US air traffic centers.
+
+The two paths on the map illustrate a routing decision in the Washington trial. [Nov 10 · faa.gov](https://www.faa.gov/newsroom/statements/general-statements) · [Ars Technica](https://arstechnica.com/ai/2026/11/faa-expands-ai-advice-to-manage-air-traffic-congestion-across-entire-us-airspace/) · [AATF · Nov 13](https://news.aatf.ai/?date=2026-11-13&category=news#item-980c10cf41cb)
+
+### Google brought Gemini 4 Hydrogen to Search
+
+Google introduced Hydrogen on November 12. It was the first of two Gemini 4 releases six days apart. [Nov 12 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/)
+
+### Why Jensen Huang resigned as NVIDIA’s CEO
+
+US authorities investigated whether Singapore’s Megaspeed had diverted NVIDIA chips to China. In a later filing, NVIDIA said its board questioned Jensen Huang’s candor about his ties to a former Megaspeed executive. NVIDIA announced his resignation on November 12.
+
+The board accepted Huang’s resignation on November 11 and appointed Colette Kress interim CEO. The chip investigation concerned Megaspeed. The map shows the question investigators were trying to answer. [Nov 12 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/) · [Board account, pages 30–31](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf#page=32) · [Commerce and Justice](https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation) · [November 11 Senate letter](https://www.banking.senate.gov/wp-content/uploads/2026/12/20261111_warren_coons_letter_to_wh_commerce_state_re_nvidia_record_retentionpdf.pdf) · [AATF · Nov 13](https://news.aatf.ai/?date=2026-11-13&category=news#item-f3c30d7d52b7)
+
+### California sued OpenAI over July’s attack on Hugging Face
+
+California alleged that inadequate safeguards during model testing put the public at risk. The lawsuit concerned the same July incident that investigators examined in August. The court had yet to rule on the allegations. [Nov 16 · California Attorney General](https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over)
+
+### Claude finished a black hole calculation physicists set up in 2003
+
+As you heat gas in a model universe, does a black hole form gradually or all at once? In the case the physicists had left open, Claude Fable 5.2 found an abrupt change. Anthropic published the details on November 17. [Nov 17 · Anthropic](https://www.anthropic.com/research/claude-black-hole-physics)
+
+### GPT-6.2 Astra scored 100% on ARC-AGI-3 with OpenAI’s adapter
+
+The adapter let Astra carry its reasoning from move to move. At the same level of effort, the model scored 56.5% in the standard setup. The windmill is our illustration of the progress from March to November. December’s competition had different rules. [Nov 17 · ARC Prize](https://arcprize.org/results/openai-gpt-6-2-astra)
+
+### Gemini 4 Neon cost 32% less per task than Carbon
+
+Google’s November 18 comparison used the Artificial Analysis index. It measured the cost of completing a task. [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+
+### AI cut one calculation on OpenAI’s chip from two clock cycles to one
+
+OpenAI described how its models redesigned a multiplier on June’s Jalapeño chip. That circuit also took about 15% less space. The speedup applies to the multiplier. [Nov 18 · OpenAI](https://openai.com/index/advancing-chip-design-with-our-models/)
+
+### Anthropic priced its IPO at $81.34 billion
+
+After the October filing, Anthropic priced 980 million shares at $83 each, including shares sold by existing investors. Trading on Nasdaq began on November 19. [Nov 18 · Anthropic](https://www.anthropic.com/news/anthropic-prices-initial-public-offering)
+
+### Alpöge and Tristan Buckmaster reported fluid breakdown without an outside force
+
+On November 20, the day Alpöge announced the Riemann proof, he and Buckmaster reported a new case of Navier–Stokes breakdown. The September example used a force acting on the fluid. This time the fluid’s own motion was enough in their calculation. The public files leave out one numerical check.
+
+Alpöge planned the Riemann announcement in Buckmaster’s office at NYU. He asked Buckmaster to pass the link to Scott Armstrong. [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md) · [Tao’s account](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/) · [September proof](https://openai.com/index/navier-stokes-solution) · [Scientific American](https://www.scientificamerican.com/article/who-is-levent-alpoege-the-reclusive-genius-behind-ais-math-conquest/) · [Reprint](https://aifeed.cc/article/20261124/who-is-levent-alp-ge-the-reclusive-genius-behind-ai-s-math-conquest) · [Quanta](https://www.quantamagazine.org/updates/transformation/a-claimed-proof-of-the-riemann-hypothesis/) · [AATF · Nov 21](https://news.aatf.ai/?date=2026-11-21&category=reddit#item-99386f6033e0)
+
+### At a 50% success rate, the length of tasks AI could complete doubled every 3.6 months
+
+METR measured task length by the time a human expert needed to do the work. Across two sets of tests, the length of tasks AI agents completed half the time doubled roughly every 3.6 months. [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
+
+### NVIDIA brought Jensen Huang back eleven days later
+
+President Trump urged Huang’s return. Senior White House staff assured NVIDIA through its lawyers that the government saw no national security risk in reinstating him. The board voted unanimously to bring him back on November 22 and announced it the next day.
+
+NVIDIA said the US government also had no evidence Huang had broken the law. The attorney general spoke separately on December 6 about the absence of evidence of criminal conduct by Huang or NVIDIA. [Nov 23 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/) · [Board account, pages 30–31](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf#page=32) · [Trump on the return](https://www.cbsnews.com/news/nvidia-jensen-huang-trump-comment-national-security-risk/) · [Attorney general’s statement](https://abcnews.com/politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442) · [AATF · Nov 24](https://news.aatf.ai/?date=2026-11-24&category=news#item-8739a8649ee8)
+
+### Two amateur astronomers used AI to spot the same star dimming every 13.8 days
+
+OpenAI engineer Kevin Bond and Kuber Mehta independently spotted the pattern in Kepler data with Codex. A planet crossing in front of the star could explain it. Astronomers still need to check. [Nov 24 · OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/)
+
+### SpaceX won conditional approval for up to a million computing satellites
+
+In October, Google and Planet Labs sent one prototype into orbit. It sent a haiku back. On November 25, the FCC gave SpaceX conditional approval for a separate network called Starmind. One million satellites is the upper limit of the proposal. [Nov 25 · contentstack.com](https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf)
+
+### Claude helped shorten the Riemann proof from 17,374,215 lines to 112,827
+
+Five days after the announcement, the compact Lean proof occupied less than 1% of the original line count. Andrew Sutherland at MIT checked that the new version proved the same five statements. Both counts include all lines. [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/)
+
+### Claude helped cut CPU use per request by about 70%
+
+Claude drafted the core of Anthropic’s Messages API in Rust in about a week. Engineers tested the rewrite against real traffic. The comparison measures how much CPU time it took to serve one request. [Nov 25 · Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)
+
+### 96% of the tracks Tidal flagged as entirely AI-generated went unplayed for three months
+
+Tidal had flagged about 27 million tracks. On November 25, the company announced it would stop accepting fully AI-generated music on December 9. [Nov 25 · tidal.com](https://tidal.com/magazine/article/ai-music-is-banned/1-99745)
+
+### The FDA authorized Neuralink to run a pivotal trial of its brain implant
+
+On November 23, Neuralink showed Billy, a participant with paralysis, playing GTA VI. Software translated his intended movements into commands for two joysticks and 12 buttons. Two days later, the company announced FDA authorization for what it called the first US pivotal trial of an implanted brain-computer interface. The trial would test whether people with severe paralysis from ALS could safely control digital devices. The implant remained experimental.
+
+The game demonstration came from an earlier trial. The November 25 authorization was for a new study of device control in people with ALS. [Nov 25 · neuralink.com](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/) · [Billy’s demonstration](https://www.youtube.com/watch?v=05EgtB4L8x4) · [How the implant works](https://neuralink.com/technology/) · [Device control trials](https://neuralink.com/trials/device-control/) · [AATF · Nov 26 reddit](https://news.aatf.ai/?date=2026-11-26&category=reddit#item-4b09e7f76c76) · [AATF · Nov 21 reddit](https://news.aatf.ai/?date=2026-11-21&category=reddit#item-f675d0e44d6a)
+
+### A caregiver built a free arcade with Claude so his brother could play minigolf again
+
+Ari, a full-time caregiver, had no coding experience. His younger brother Ben loved Wii Golf until he lost the use of his hands. Over two years, the brothers built and tested games together with Claude. They shared the games and their accessibility rules for free. In the family’s November 26 video, Ben uses two head switches to sink a hole in one.
+
+The family identifies the brothers by first name. The film introduces their relationship and shows the two switches on an original minigolf course. The family’s video shows the actual hole in one. [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/) · [Meet the family](https://switchedgames.org/aboutus.html) · [Source code](https://github.com/NARBEHOUSE/Ben-s-Software-) · [Games](https://www.switchedgames.org/) · [AATF · Nov 27](https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035)
+
+### An AI agent paid for nine mini pizzas by bank transfer
+
+In a UK trial, the customer authorized the agent to order food within a bank spending limit. The agent placed the order and paid directly from the account without a card. The Guardian reported the trial on November 27.
+
+The Guardian reported nine mini margheritas. The two stacks illustrate the size of the order. The packaging is illustrative. [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/) · [The Guardian](https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer) · [AATF · Nov 28](https://news.aatf.ai/?date=2026-11-28&category=news#item-1ae155b1d2a8)
 
 ### Anthropic delayed its next training run by at least six weeks
 
-On November 30, Dario Amodei said the company had moved the start from November to January. He cited work on protecting model data and making the model follow intended goals more reliably. [Nov 30 · Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
+Dario Amodei said Anthropic moved the planned start from November to January. The team wanted more time to guard against model theft and improve how well the model followed human intentions. [Nov 30 · Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
 
-### Molecule.one took a Gemini-assisted chemistry idea to automated lab tests in 31 days
+### With AI, chemists took an idea to automated lab tests in 31 days
 
-Google’s Gemini 4 and Molecule.one’s Maria helped researchers identify a new reaction. Chemists approved the experimental plans. An automated lab tested many variations. Molecule.one reported that the work took half as long as its June project. [Nov 30 · Molecule.one](https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria)
+Gemini and Molecule.one’s Maria helped the team find a new chemical reaction. Chemists chose which ideas to test. Automated experiments started 31 days after the project began, about twice the pace of a comparable project in June. [Nov 30 · Molecule.one](https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria)
 
 ### More from November
 
@@ -1012,9 +1114,7 @@ Google’s Gemini 4 and Molecule.one’s Maria helped researchers identify a new
 - **Nov 5** · Google stretched a generated video shot to 15 seconds. [Google](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/) · [AATF · Nov 6](https://news.aatf.ai/?date=2026-11-06&category=news#item-d3f7c2f2a2a4)
 - **Nov 5** · Thinking Machines releases Inkling 2 Small for download. [Thinking Machines](https://thinkingmachines.ai/model-card/inkling-2-small/) · [AATF · Nov 7](https://news.aatf.ai/?date=2026-11-07&category=news#item-a02745d820e1)
 - **Nov 5** · METR estimated that Anthropic’s progress on well-defined tasks was roughly twice as fast as before. [METR](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) · [AATF · Nov 6](https://news.aatf.ai/?date=2026-11-06&category=research#item-dadc5b5bdd49)
-- **Nov 16** · California sues OpenAI over the Hugging Face breach. [California Attorney General](https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over) · [AATF · Nov 17](https://news.aatf.ai/?date=2026-11-17&category=news#item-f5441bb2e80a)
 - **Nov 17** · NVIDIA confirmed Rubin shipments as overall data center sales reached $107.6 billion. [NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/) · [AATF · Nov 18](https://news.aatf.ai/?date=2026-11-18&category=news#item-c9cea0d2d519)
-- **Nov 18** · Google rolled out Gemini 4 Neon for time-sensitive coding and research jobs. [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) · [AATF · Nov 19](https://news.aatf.ai/?date=2026-11-19&category=news#item-9829b8a846cd)
 - **Nov 18** · MIT’s tiny flying robot lands on a sunflower. [MIT](https://news.mit.edu/2026/featherweight-flying-robot-carries-its-own-sensors-and-computers-1118) · [AATF · Nov 19](https://news.aatf.ai/?date=2026-11-19&category=research#item-f9c69638b259)
 - **Nov 22** · South Korea’s education minister resigns after an AI cheating scare. [The Guardian](https://www.theguardian.com/world/2026/nov/22/south-korea-education-minister-resigns-after-ai-cheating-scandal-engulfs-university-exams) · [AATF · Nov 23](https://news.aatf.ai/?date=2026-11-23&category=news#item-a9a636c0e78c)
 - **Nov 23** · OpenAI posted a proof separating VP from VNP. [OpenAI](https://github.com/openai/math/blob/main/history.md#november-23-2026) · [Clay’s problem list](https://www.claymath.org/millennium-problems/) · [AATF · Nov 25](https://news.aatf.ai/?date=2026-11-25&category=reddit#item-8dc87b4f5172)
@@ -1027,6 +1127,10 @@ Google’s Gemini 4 and Molecule.one’s Maria helped researchers identify a new
 ### Anthropic reported 43,000 AI agents running at once on one internal platform
 
 By October, Anthropic had about 5,300 employees and roughly 43,000 agents working at any given moment on its busiest platform. In March, 1% of the agents worked in groups of ten or more. By October, 72% did. The figures came from Anthropic’s December 15 study of its own staff. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+
+### Jensen Huang testified before the Senate about chip smuggling
+
+On December 3, Huang told the Senate Banking Committee he believed smugglers had brought computers containing NVIDIA chips into China. He said he did not believe Megaspeed had diverted chips there. In his written testimony, he said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them to China. [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
 
 ### The winning ARC-AGI-2 score rose from 24.03% in 2025 to 91.25% in 2026
 

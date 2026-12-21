@@ -1,0 +1,12 @@
+{
+  "prompt": "One original single unbroken full-bleed hand painted animation background, opaque all the way to the edges. Like the references, exquisite 2D hand-inked and gouache adventure feature film art, atmospheric perspective, carefully drawn edges with subtle calligraphic line weight, rich jewel tones, restrained textured shadow, warm light. A single full-bleed panoramic background painting of a cozy contemporary family living room at the golden hour in late autumn. A warm game night together. STRAIGHT ON centered eye-height camera exactly parallel to the back wall. Keep the whole middle area from x=20 percent to x=80 percent perfectly free, an empty area of warm desaturated teal plaster wall. Low walnut media console against the wall, flat empty top at 71 percent down the image to support a large television to be composited later. A couple game cases in shelves below it. On the far RIGHT a tall standing lamp with pleated cream shade, a potted plant, a few framed little children’s landscape drawings of a seaside golf green and small sailboat. On the far LEFT honey sunlight and distant fields through window curtains, soft patch of sunlight and amber reflections on polished wooden floor, edge of an armchair, shelves with little treasured objects. A few golden specks in the long shadows. Quiet tangible family details, nostalgic, not cluttered. No television, NO screen, NO chair in the foreground, NO person, no characters, no human in pictures. Absolutely NO letters, numbers, watermarks, words, logos, no extra panels or collage, no storyboard grid, no outer margins, no photorealism or 3D rendering.",
+  "refs": [
+    "masters/october-people-roomtone.png",
+    "masters/october-people-bench.png",
+    "masters/september-kitchen.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2192
+}

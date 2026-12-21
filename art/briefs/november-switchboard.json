@@ -1,0 +1,11 @@
+{
+  "prompt": "One original single isolated transparent animation cel. Like the references, exquisite 2D feature animation ink and gouache, precise calligraphic contours, fine painterly modeling, warm golden highlights from an old-fashioned green banker's desk lamp at upper left. Hero prop for the executive desk in the first picture. Draw ONLY a stunning, solid, handsome vintage late 1950s deep bottle-green Bakelite desktop rotary telephone with a few antique brass accents, seen almost squarely from the front and from above at about 30 degrees so we see the sloped front clearly, sitting on its four short dark feet with a large dark green handset resting properly across two cradle hooks on top. Convex tapering body with rounded corners. A delicate green coiled cord, correctly connected from the LEFT receiver, falls down and loops on the left to the base. Exquisitely detailed gold rotary finger dial with ten round finger holes and a round blank ivory center, centered on the front. On the LOW FRONT LIP under the dial one small, UNLIT, round amber indicator jewel. No text or numerals or graphics. The full prop and cord centered, all visibly in shot, light from upper left, dark outlines, top rim picks up warm lacquer shine. Transparent outside the crisp ink contours, no extra items, no environment, no desk, no person, no hands, no shadows outside the object, no cropping, no labels, no drawing of the lamp. Elegant, expensive craftsmanship on a real physical object.",
+  "refs": [
+    "masters/october-desk.png",
+    "masters/february-machine.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1024
+}

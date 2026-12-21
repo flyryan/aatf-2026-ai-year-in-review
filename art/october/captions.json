@@ -287,12 +287,13 @@
     "quiet": true
   },
   "diagnosis": {
-    "stamp": "56 simulated cases  ·  October 22",
+    "stamp": "October 22, 2026",
     "lines": [
-      "Microsoft’s AI panel",
-      "asked more questions",
-      "and ordered fewer",
-      "tests than doctors."
+      "In 56 simulated cases,",
+      "Microsoft’s AI asked",
+      "more questions and",
+      "ordered fewer tests",
+      "than doctors."
     ],
     "detail": [
       "Doctors got 36% of",

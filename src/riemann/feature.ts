@@ -13,7 +13,7 @@ import {riders} from './flight.ts'
 import {passThrough,illumination,parting} from './conduct.ts'
 import {flyby} from './causeway.ts'
 import {glass,crystalCentre} from './crystal.ts'
-import {River} from './river.ts'
+import {River,riverTime as approachTime} from './river.ts'
 import {Tavern} from './tavern.ts'
 import {television} from './switch.ts'
 import {stageTime,rise,settle,recollection} from './interview.ts'
@@ -38,7 +38,7 @@ export class Riemann{
   static async load(frame:HTMLCanvasElement){
     return new Riemann(frame,await loadArt())
   }
-  constructor(private frame:HTMLCanvasElement,art:Art){
+  constructor(private frame:HTMLCanvasElement,art:Art,private fromBell=false){
     this.city=new Crossing(art)
     this.plates=new Plates(art)
     this.art=this.plates.art
@@ -114,11 +114,12 @@ export class Riemann{
       const riverTime=reduced&&t===stillTime(0)?0:t
       television(c,v,elapsed,()=>{
         if(elapsed<settle){
-          this.river.draw(c,v,riverTime,this.art,()=>this.pub.draw(c,v,t,this.art))
+          const camera=this.fromBell&&!reduced?approachTime(t):riverTime
+          this.river.draw(c,v,riverTime,this.art,()=>this.pub.draw(c,v,t,this.art),camera)
           vignette(c,v,.55)
         }
         if(elapsed>rise)recollection(c,v,this.art,elapsed,reduced)
-        if(!poster)captions(c,v,elapsed)
+        if(!poster)captions(c,v,elapsed,this.fromBell)
       })
     }
     if(t>=29.6&&t<34.84)observatory(c,v,t,this.art)

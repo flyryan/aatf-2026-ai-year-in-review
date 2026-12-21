@@ -1,0 +1,159 @@
+{
+  "voice": {
+    "at": 3.05,
+    "title": "A voice for Codex",
+    "detail": "Two OpenAI staffers used Astra to design a Codex voice device in under a week. October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board."
+  },
+  "linux": {
+    "at": 5.35,
+    "title": "Linux repairs",
+    "detail": "An OpenAI model proposed fixes for 948 Linux flaws in a single run. A copper trace leads to a test bench. The fixes wait for human review."
+  },
+  "diode": {
+    "at": 3.55,
+    "title": "Three prototypes",
+    "detail": "Three devices Claude designed worked without a single circuit fix. A speakerphone, a voice hub and a handheld pet light up one by one."
+  },
+  "fermat": {
+    "at": 8.7,
+    "title": "Fermat in 30 hours",
+    "detail": "Claude agents translated a proof of Fermat’s Last Theorem into a form computers could check. The first hand on the clock counts out September’s 11 days. The second stops at 30 hours in November."
+  },
+  "paris": {
+    "at": 4.12,
+    "title": "A promise in Paris",
+    "detail": "In Paris, AI labs pledged to build safeguards to halt training. A hand hovers over a stop switch beside the pledge."
+  },
+  "grasp": {
+    "at": 5.14,
+    "title": "Learning by example",
+    "detail": "NVIDIA tested its robot on 50 unfamiliar tasks. With instructions alone it succeeded 40% of the time. Five demonstrations per task raised that to 95%."
+  },
+  "apollo": {
+    "at": 3.6,
+    "title": "Mercedes factory trial",
+    "detail": "Mercedes tested the Apollo 2 humanoid robot on two production lines. It packed the parts in the right order 96% of the time."
+  },
+  "brief": {
+    "at": 3.6,
+    "title": "One brief, two designs",
+    "detail": "Experts compared finished work for the same client brief. Claude did at least as well as the paid freelancer on 41% of projects. The airport guide illustrates how the test worked."
+  },
+  "routes": {
+    "at": 4.4,
+    "title": "Rerouting flights",
+    "detail": "The FAA said AI rerouting saved ten minutes per flight on average. An air traffic controller selects a route around a storm. The trial covered 180 flights."
+  },
+  "hydrogen": {
+    "at": 1.94,
+    "title": "Gemini 4 Hydrogen",
+    "detail": "Google launched Gemini 4 Hydrogen. The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open."
+  },
+  "departure": {
+    "at": 9.83,
+    "title": "The chip inquiry",
+    "source": "Board account, pages 30–31",
+    "detail": "US investigators suspected Megaspeed diverted NVIDIA chips to China. NVIDIA’s board said CEO Jensen Huang wasn’t candid about his ties to a former Megaspeed executive. The clamps take his nameplate as he resigns."
+  },
+  "filing": {
+    "at": 4.28,
+    "title": "California’s lawsuit",
+    "detail": "California sued OpenAI over July’s attack on Hugging Face. The crack in July’s glass reappears on a court filing."
+  },
+  "collapse": {
+    "at": 5.83,
+    "title": "Black hole physics",
+    "detail": "Claude finished a calculation physicists set up in 2003. In their model, a black hole forms abruptly. As gas heats up in a model universe, a bright ring suddenly appears around a dark center."
+  },
+  "windmill": {
+    "at": 8.61,
+    "title": "The last windmill move",
+    "detail": "With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3. The marble crosses the bridge on move 24. The windmill sails turn for the first time."
+  },
+  "neon": {
+    "at": 2.56,
+    "title": "Gemini 4 Neon",
+    "detail": "Google’s Neon undercut Carbon by 32% per task. Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis."
+  },
+  "chip": {
+    "at": 3.76,
+    "title": "Inside Jalapeño",
+    "detail": "On OpenAI’s Jalapeño chip, the circuit that multiplies numbers needed two clock cycles. After an AI-assisted redesign, it needed one. The two pulses merge."
+  },
+  "bell": {
+    "at": 2.77,
+    "title": "Anthropic goes public",
+    "detail": "Anthropic went public in an $81.34 billion IPO. Light from the bell sweeps onto a river outside a pub."
+  },
+  "riemann": {
+    "at": 123.61,
+    "title": "The Riemann hypothesis",
+    "detail": "In a pub, three mathematicians wonder when someone will prove the Riemann hypothesis. Terence Tao gives his estimate on Numberphile. Just 36 days later, Levent Alpöge announces a proof he found with Claude."
+  },
+  "unforced": {
+    "at": 3.26,
+    "title": "Navier–Stokes, unforced",
+    "detail": "The swirl from September returns. That model used an outside force. On the day of the Riemann announcement, Levent Alpöge and Tristan Buckmaster reported that the fluid’s own motion could cause a breakdown."
+  },
+  "horizon": {
+    "at": 5.32,
+    "title": "Longer tasks",
+    "detail": "METR measured task length by how long a human expert needed. At a 50% success rate, the length of tasks AI agents could complete doubled roughly every 3.6 months."
+  },
+  "return": {
+    "at": 9.86,
+    "title": "Why NVIDIA brought Huang back",
+    "source": "Board account, pages 30–31",
+    "detail": "President Trump urged NVIDIA to reinstate Jensen Huang. The White House said his return posed no national security risk. The camera follows the desk from the phone to the empty holder. The plate settles as Huang returns."
+  },
+  "kepler": {
+    "at": 5.39,
+    "title": "The Kepler signal",
+    "detail": "Two amateur astronomers using AI found the same star dimming every 13.8 days. Two independent readings line up on the same dip in starlight. The cause is still unknown."
+  },
+  "orbit": {
+    "at": 4.72,
+    "title": "Computing in orbit",
+    "detail": "The FCC gave SpaceX conditional approval for up to a million computing satellites. The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX."
+  },
+  "shorter": {
+    "at": 2.93,
+    "title": "A shorter Riemann proof",
+    "detail": "Claude helped shorten the Riemann proof. The same five statements take 112,827 lines to prove, down from 17,374,215."
+  },
+  "request": {
+    "at": 2.94,
+    "title": "Claude’s own software",
+    "detail": "Claude helped rewrite Anthropic’s Messages API in Rust. The gauge drops from 100 to 30. Each request took about 70% less CPU time."
+  },
+  "record": {
+    "at": 3.5,
+    "title": "Unplayed music",
+    "detail": "Tidal flagged about 27 million tracks as entirely AI-generated. Over three months, 96% went unplayed. Just four grooves out of a hundred light up."
+  },
+  "link": {
+    "at": 4.96,
+    "title": "A trial for Neuralink’s brain implant",
+    "detail": "A gamer with paralysis played GTA VI using Neuralink’s brain implant. Two days later, Neuralink announced that the FDA had authorized a pivotal trial for people with ALS."
+  },
+  "putt": {
+    "at": 9.19,
+    "title": "Minigolf with two head switches",
+    "detail": "A caregiver with no coding experience used Claude to build his brother a free arcade. His brother had lost the use of his hands. One head switch moves the highlight and the other selects the shot."
+  },
+  "pizza": {
+    "at": 3.52,
+    "title": "Nine mini pizzas",
+    "detail": "In a UK trial, a customer let an AI agent order nine mini margheritas and pay by bank transfer. We see one open carton as eight others stack up behind it."
+  },
+  "delay": {
+    "at": 4.7,
+    "title": "A six-week delay",
+    "detail": "Anthropic delayed training by at least six weeks. One risk was model theft. The stop switch from Paris returns. The planned start moves from November to January."
+  },
+  "lab": {
+    "at": 4.53,
+    "title": "An idea reaches the lab",
+    "detail": "With AI, chemists went from an idea to their first lab tests in 31 days, about twice the pace of a similar project in June. The calendar becomes a tray of samples."
+  }
+}

@@ -38,7 +38,8 @@ Use the actual AATF and TrendAI marks in distinct placements. Skunky is an activ
 
 ## Product Principles
 
-- Name the person or system and what changed. Give the reader enough detail to tell a genuine first from a familiar demo.
+- Read the main caption with the small heading covered. It should name the person or system and say what changed. Introduce people by name and role on first mention. Keep dates and extra context in the heading.
+- Give the reader enough detail to tell a genuine first from a familiar demo.
 - Put the human contribution and the limits of the evidence next to the result.
 - Revisit the same task when evidence allows a comparison. Explain changes in cost, tools, time and supervision.
 - Let the action carry the jokes. Headlines have to work even for someone who never sees the animation.

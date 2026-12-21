@@ -24,7 +24,7 @@ export const beamAt=(t:number)=>pitch*(t-105.7)/.284+pitch
 export function travel(t:number){
   return track(t,[[104,beamAt(104),pitch/.284],[lightsAt(tiles),tiles*pitch,pitch/.284],[113.5,91,4],
     [117.5,109,5],[122.44,140,9],[125.4,172,13],[127.27,211,33],
-    [130.27,326,42],[132.93,455,53],[135.63,588,42],[139.85,726,24],[144,806,16],[145,822,16]])
+    [130.27,326,42],[132.93,455,53],[135.63,588,42],[139.85,726,24],[144,806,16],[145,822,16],[150,899,18]])
 }
 // A branching viaduct curls off the spine toward each sleeping district.
 // Lay out the districts in pairs on the way north. Each approach curves
@@ -130,7 +130,7 @@ export function flyby(t:number,v:View){
   const altitude=track(t,[[104,19,-1.18],[106.36,13.89],[110,14.7,.66],[112.16,24.5,10.58],
     [116.26,73.2,8.57],[119.96,86.72],[123.57,70,-6.7],[125.17,46,-24.22],[126.77,13,-11.27],
     [127.98,4.51],[129.82,6.3],[131.26,4.21],[134.24,4.95,.73],[136,22,19.1],
-    [138.7,88,21.4],[142,133,9.7],[144,151,8.9]])
+    [138.7,88,21.4],[142,133,9.7],[144,151,8.9],[150,187,5]])
   const horizontal=track(t,[[104,15.6,-1.2],[107,12.2],[110.5,13.2,1.08],[114.01,44,10.44],[118,71.28,3.31],
     [121.56,80],[125.64,42.1,-20],[127.29,16.11,-8],[128.66,0]])
   const look=ease(111,119.91,t)*(1-ease(122.92,127.73,t))
@@ -139,7 +139,7 @@ export function flyby(t:number,v:View){
   const path=road(center,3.02*Math.sin((t-127)*.92),altitude)
   const approach=ease(125,127.94,t),launch=ease(133.46,138.73,t)
   const camera:Vec=plus(mul(crane,1-approach),mul(path,approach))
-  camera[0]+=launch*track(t,[[134,0],[136,9,8],[141,41,4.2],[144,52,2]])
+  camera[0]+=launch*track(t,[[134,0],[136,9,8],[141,41,4.2],[144,52,2],[150,62,1]])
   const near:Vec=plus(target,[0,27*look,-31*look])
   const heading=road(center+30+54*launch,0,6.37+launch*119)
   const follow=unit(delta(heading,camera))
@@ -155,8 +155,11 @@ export function flyby(t:number,v:View){
   const freedom=ease(125.4,127.54,t)
   const salute=ease(136.9,141.57,t)
   const x=w*(.5+(p?0:.154)*ease(104.88,106,t)*(1-freedom)+(p?.061:.153)*salute)
-  const y=h*(.5+(p?.126:.046)*ease(104.88,106,t)*(1-freedom)+(p?-.061:.004)*salute)
-  const lens=track(t,[[104,1.13],[106.32,.998],[111,.991],[118,.874],[122,.96],[128,.745],[132,.754],[136,.886],[144,1.052,.013]])
+  // Beyond the standalone ending the skiff keeps climbing. Bring the
+  // crown down into frame before we pass through its point of light.
+  const craneUp=ease(144,149.6,t)
+  const y=h*(.5+(p?.126:.046)*ease(104.88,106,t)*(1-freedom)+(p?-.061:.004)*salute+(p?.211:.164)*craneUp)
+  const lens=track(t,[[104,1.13],[106.32,.998],[111,.991],[118,.874],[122,.96],[128,.745],[132,.754],[136,.886],[144,1.052,.013],[150,1.11,.018]])
   // Widen through the six landings so the outer two are still in shot
   // on a phone. Keep the prime plates and the later flight at full scale.
   const spread=ease(111.46,115.14,t)*(1-ease(122.45,126.74,t))

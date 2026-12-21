@@ -3,12 +3,12 @@ import {observatory} from '../src/october/art.ts'
 import take from '../art/riemann/numberphile.json' with {type:'json'}
 import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
-import {releasePage,featureDir,joinScore,master,pages,filmCover} from './previously-film.mjs'
+import {releasePage,featureDir,filmFile,joinScore,master,pages,filmCover,novemberMedia,credit} from './previously-film.mjs'
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
 
-const cuts=['overture','january','february','march','april','may','june','july','august','september','october']
+const cuts=['overture','january','february','march','april','may','june','july','august','september','october','november']
 const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
 const film=process.argv.includes('--film')
 const trial=process.argv.includes('--window-study')
@@ -39,6 +39,7 @@ const names=riemann?[...media('riemann'),'october/vault.webp',take.movie]:navier
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
 if(latest==='october')names.push(...observatory.map(name=>'riemann/'+name+'.webp'))
+if(latest==='november')names.push(...await novemberMedia())
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
   if(i>=0)names.splice(i,1)
@@ -57,13 +58,14 @@ const css=html.match(/<link rel="stylesheet" crossorigin href="([^"]+)">/)
 if(!js||!css)throw new Error('Film entry point missing')
 const style=read(css[1]).replace(/url\(["']?(?:\.\.\/|\/)(fonts\/[\w.-]+)["']?\)/g,(_,path)=>'url('+inline(path)+')')
 const main=read(js[1]).replace(/<\/script/gi,'<\\/script')
-const license=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(n=>readFileSync(n,'utf8')).join('\n')
+const license=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(n=>readFileSync(n,'utf8'))
+if(latest==='november')license.push(credit())
 const doc=html.replace(js[0],'').replace(css[0],()=>'<style>'+style+'</style>')
   .replace(/\.\/(brand\/[\w.-]+)/g,(_,path)=>inline(path))
   .replace('</body>',()=>'<script>window.overtureFiles='+JSON.stringify(files)+'</script>\n<script type="module">'+main+'</script>\n</body>')
-  .replace('</html>',()=>'<!--\n'+license.replaceAll('--','—')+'\n-->\n</html>')
+  .replace('</html>',()=>'<!--\n'+license.join('\n').replaceAll('--','—')+'\n-->\n</html>')
 if(/OPENROUTER_API_KEY|\/Users\/|working\/masters|sk-or-v1-|(?:src|href)="\.\/|url\(\.\.\//.test(doc))throw new Error('Unexpected local reference in opening')
-const label=film?'Film':trial?'Opening-Lights':navier?'Navier-Stokes':chapter[0].toUpperCase()+chapter.slice(1)
-const output='AATF-2026-'+label+'.html'
+const label=trial?'Opening-Lights':navier?'Navier-Stokes':chapter[0].toUpperCase()+chapter.slice(1)
+const output=film?filmFile:'AATF-2026-'+label+'.html'
 writeFileSync(output,doc)
 console.log(output, (Buffer.byteLength(doc)/1048576).toFixed(2)+' MiB',createHash('sha256').update(doc).digest('hex').slice(0,16))

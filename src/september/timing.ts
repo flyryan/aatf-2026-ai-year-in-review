@@ -1,4 +1,5 @@
 import edit from '../../art/september/cues.json' with {type:'json'}
+import board from '../../art/windmill/cues.json' with {type:'json'}
 import {length as start} from '../august/timing.ts'
 
 export {start}
@@ -13,3 +14,9 @@ export const current=(t:number)=>Math.max(0,cuts.findLastIndex(c=>t+1e-9>=c))
 // An overlap starts before the next date. The audio and support files use
 // the same bar numbers, so the markers stay put through every page turn.
 export const overlap=[0,0,0,.89,.82,0,0,.86,.77,.82,.98,0,0,.91,.85,.76,.98,.88,1,0]
+
+// The next page opens from the marble itself. Give it a quarter beat in
+// the socket where November resumes, without moving the title or the score.
+const lastRoll=board.september.at(-1)!
+const settled=lastRoll.at+lastRoll.duration+(60/edit.bpm)/4
+export const revealAt=cuts.map((cut,i)=>cut===at.fermat?Math.max(cut-overlap[i],settled):cut-overlap[i])

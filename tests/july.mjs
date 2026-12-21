@@ -232,8 +232,9 @@ test('One incident log connects both refusals and the local investigation',()=>{
   assert.doesNotMatch(sentence(earlier.lines),/GPT/)
   const stat=news.filter(item=>sentence(item.lines).includes('17,000'))
   assert.deepEqual(stat.map(item=>item.at),[july.local])
-  assert.match(stat[0].day,/switched to GLM-5\.2/)
-  assert.match(sentence(stat[0].lines),/open-weight model analyzed 17,000\+ log entries/)
+  // With the heading hidden, we still need to know which model did
+  // the work Claude declined, whose logs it read and how long it took.
+  assert.match(sentence(stat[0].lines),/Open-weight GLM-5\.2 analyzed Hugging Face’s 17,000\+ log entries in hours instead of days/)
 })
 
 test('All four corners of the question, replies and findings clear the headline and player controls',()=>{
@@ -336,7 +337,7 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
       assert.equal(position(chapter,e.at,true).move,undefined)
     }
   }
-  assert.equal(next,24)
+  assert.equal(next,sequence.length+1)
   const j=position('july',78.56)
   assert.deepEqual(position('july',69.8).state,position('march',15).state)
   assert.equal(j.state.at,1)
@@ -358,6 +359,6 @@ test('The same legal route survives chapter jumps, scrubbing and reduced motion'
   for(const chapter of Object.keys(wheelCues)){
     const end=position(chapter,100)
     assert.deepEqual(position(chapter,1,true).state,end.state)
-    assert.equal(end.finish,0)
+    assert.equal(end.finish,chapter==='november'?100-85.25:0)
   }
 })

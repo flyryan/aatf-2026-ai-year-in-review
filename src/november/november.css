@@ -1,0 +1,59 @@
+@import "../october/october.css";
+
+/* Leave the entire year visible at once. On phones six months fit on
+   the first row, keeping November in the same column as May. */
+@container months (max-width:1000px){
+  #theater #poster #chapters .suffix{display:none}
+  #theater #poster #chapters button{font:600 clamp(13px,3cqw,15px)/1.22 Jet,monospace;padding:0}
+}
+/* Eleven 44px targets, even on a short, wide phone. Preserve the
+   picture's original margins at the top. Trade the clock and invitation
+   for room along the lower edge before giving Play its own row. */
+@media(aspect-ratio>28/25){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)){
+    --rail:clamp(2vw,50vw - 412px,var(--gutter))
+  }
+  @media(min-width:641px){
+    body[data-state=poster] #theater #poster .cover:has(#chapters>button:nth-child(11)){
+      padding-inline:var(--rail) calc(var(--rail) + var(--wordmark))
+    }
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)) .credit{right:var(--rail)}
+  }
+  @media(max-width:875px){
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)) #start time{display:none}
+  }
+  @media(max-width:765px){
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)) #start .invitation{
+      position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+    }
+  }
+  @media(550px < width <= 640px){
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)){
+      --wordmark:62px
+    }
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)) .cover{display:block;padding:0}
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)) #start{
+      position:absolute;top:50%;left:2vw;bottom:auto;transform:translateY(-50%);justify-content:center
+    }
+    body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)) .credit{
+      top:50%;right:1vw;bottom:auto;transform:translateY(-50%)
+    }
+    #theater #poster #chapters{position:absolute;inset:auto 2px 0;margin:0}
+    body:has(#chapters>button:nth-child(11)) #still img{width:min(100vw - 136px,(100vh - 88px)*1.79167)}
+  }
+}
+@media(max-aspect-ratio:28/25){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)):has(.cover){
+    --margin:clamp(1px,50vw - 242px,var(--pad))
+  }
+}
+@media(max-width:495px){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(11)):has(.cover){
+    --links:88px;--margin:var(--pad)
+  }
+  #theater #poster #chapters{display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:0}
+  @media(aspect-ratio>28/25){
+    body[data-state=poster]:has(#chapters>button:nth-child(11)){--mid:calc(50% - 22px)}
+    body:has(#chapters>button:nth-child(11)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Paint a square transparent animation spritesheet, a 2 x 2 grid of FOUR DISTINCT original fully cooked miniature pizzas. TOP DOWN camera directly overhead. Match the hand-painted illustrative movie warmth and slight ink outline of the style reference. Four separate individual pizzas with irregular round puffy golden toasted crusts, the same size, occupying 86 percent of each quadrant; keep the middle gap and every edge completely clear and transparent. The viewer can lift any one of these individual little whole pizzas. Top LEFT pizza is classic white buffalo mozzarella and red tomato sauce with two bright fresh basil leaves and NO MEAT. Top RIGHT is a pizza with black olive rings and mushrooms. Bottom LEFT is a pizza with sliced yellow peppers and cherry tomato halves, fresh green pesto drizzle. Bottom RIGHT is a simple classic bubbly golden plain cheese pizza with browned spots and a scattering of oregano. Make the placements delightfully organic, fresh from the oven, different irregular patterns of melted cheese on each pizza. Only the four pizzas. No plates, no shadows, no boards, no tables, no labels or type or borders. Empty space is pure transparency.",
+  "refs": ["masters/november-margherita.png"],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1024
+}

@@ -1,0 +1,12 @@
+{
+  "prompt": "One original single unbroken full-bleed hand painted animation background, opaque all the way to the edges. Like the references, exquisite 2D hand-inked and gouache adventure feature film art, atmospheric perspective, carefully drawn edges with subtle calligraphic line weight, rich jewel tones, restrained textured shadow, warm light. Inside an optimistic chemistry research lab at early morning atop a city in the clouds. Cinematic view from just above the lip of a gleaming empty teal-grey lab worktop in the foreground. A long, flat horizontal polished stone laboratory worktop occupies the full LOWER 33 percent of the frame, an absolutely clear unbroken tabletop from left to right that we will animate on top of. Its back edge is straight and horizontal. In the soft-focus background an elegant high window with warm sunlight, silver apricot and blue sky over towers and luminous morning mist. A row of small transparent traditional chemistry flasks of different shapes with tiny amounts of amber liquid in the distance and a teal shelf of scientific books and instruments on far left and right only. Through clear air on the RIGHT at x=65% the light shines onto the worktop. NO robot or equipment in foreground. NO people, animals, displays, furniture protruding over the edge of the tabletop or center of the image. A feeling of possibility, science, morning light. Rich layered painted shadows, amber edges, navy and teal details. Absolutely NO letters, numbers, watermarks, words, logos, no extra panels or collage, no storyboard grid, no outer margins, no photorealism or 3D rendering.",
+  "refs": [
+    "masters/october-people-roomtone.png",
+    "masters/october-people-bench.png",
+    "masters/riemann-alba.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2192
+}

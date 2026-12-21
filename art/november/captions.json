@@ -1,0 +1,357 @@
+{
+  "voice": {
+    "stamp": "November 3, 2026",
+    "lines": [
+      "Two OpenAI staffers",
+      "used Astra to design",
+      "a Codex voice device",
+      "*in under a week."
+    ],
+    "action": "October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board."
+  },
+  "linux": {
+    "stamp": "OpenAI  ·  November 4",
+    "lines": [
+      "An OpenAI model",
+      "proposed fixes for",
+      "*948 Linux flaws",
+      "in a single run."
+    ],
+    "action": "A copper trace leads to a test bench. The fixes wait for human review."
+  },
+  "diode": {
+    "stamp": "Diode  ·  November 9",
+    "lines": [
+      "Three devices",
+      "Claude designed",
+      "worked without a",
+      "*single circuit fix."
+    ],
+    "action": "A speakerphone, a voice hub and a handheld pet light up one by one."
+  },
+  "fermat": {
+    "stamp": "Fermat  ·  November 9",
+    "lines": [
+      "Claude agents translated",
+      "a proof of Fermat’s Last",
+      "Theorem into a form",
+      "computers could check.",
+      "+September took 11 days.",
+      "*November took 30 hours."
+    ],
+    "action": "Two hands on one clock compare the time it took to check the same theorem."
+  },
+  "paris": {
+    "stamp": "November 9, 2026",
+    "lines": [
+      "In Paris, AI labs",
+      "pledged to build",
+      "safeguards to",
+      "*halt training."
+    ],
+    "action": "A hand hovers over a stop switch beside the pledge."
+  },
+  "grasp": {
+    "stamp": "GR00T 2  ·  November 9",
+    "lines": [
+      "With five examples",
+      "per task, NVIDIA’s",
+      "robot went from",
+      "*40% to 95% success."
+    ],
+    "action": "A robot repeats a grasp. Researchers tested it on 50 tasks."
+  },
+  "apollo": {
+    "stamp": "Apollo 2  ·  November 10",
+    "lines": [
+      "At Mercedes, a",
+      "humanoid robot",
+      "packed parts with",
+      "*96% accuracy."
+    ],
+    "action": "A robot arm packs metal brackets on an assembly line."
+  },
+  "brief": {
+    "stamp": "November 10, 2026",
+    "lines": [
+      "Claude met",
+      "client requirements",
+      "at least as well",
+      "as freelancers on",
+      "*41% of test projects."
+    ],
+    "action": "A freelancer and Claude each design an airport guide for the same brief. Claude’s opens into a map of flight paths."
+  },
+  "routes": {
+    "stamp": "FAA  ·  November 10",
+    "lines": [
+      "The FAA said AI",
+      "rerouting saved",
+      "*ten minutes",
+      "per flight on average."
+    ],
+    "action": "An air traffic controller selects a route around a storm. The trial covered 180 flights."
+  },
+  "hydrogen": {
+    "stamp": "Google Search  ·  November 12",
+    "lines": [
+      "Google launched",
+      "*Gemini 4 Hydrogen."
+    ],
+    "action": "The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open."
+  },
+  "departure": {
+    "stamp": "Singapore  ·  November 12",
+    "lines": [
+      "US investigators",
+      "suspected Megaspeed",
+      "diverted NVIDIA chips",
+      "*to China."
+    ],
+    "action": "A map unfolds beside the chip. A dotted route from Singapore ends in a question mark.",
+    "follow": {
+      "at": 4.62,
+      "stamp": "November 12, 2026",
+      "lines": [
+        "NVIDIA’s board said",
+        "CEO Jensen Huang",
+        "wasn’t candid about",
+        "his Megaspeed ties."
+      ],
+      "action": "Huang’s nameplate sits on the desk."
+    },
+    "outcome": {
+      "at": 9.5,
+      "stamp": "NVIDIA  ·  November 12",
+      "lines": [
+        "Jensen Huang",
+        "*resigned as CEO."
+      ],
+      "action": "Two clamps lift the nameplate out of its holder."
+    }
+  },
+  "filing": {
+    "stamp": "November 16, 2026",
+    "lines": [
+      "California sued",
+      "OpenAI over July’s",
+      "attack on",
+      "*Hugging Face."
+    ],
+    "action": "The crack in July’s glass reappears on a court filing."
+  },
+  "collapse": {
+    "stamp": "Physics  ·  November 17",
+    "lines": [
+      "Claude finished a",
+      "calculation physicists",
+      "set up in 2003.",
+      "+In their model, a black",
+      "hole forms abruptly."
+    ],
+    "action": "As gas heats up in a model universe, a bright ring suddenly appears around a dark center."
+  },
+  "windmill": {
+    "stamp": "ARC-AGI-3  ·  November 17",
+    "lines": [
+      "With OpenAI’s adapter,",
+      "Astra scored",
+      "*100% on ARC-AGI-3."
+    ],
+    "action": "The marble crosses the bridge on move 24. The windmill sails turn for the first time."
+  },
+  "neon": {
+    "stamp": "Gemini 4  ·  November 18",
+    "lines": [
+      "Google’s Neon",
+      "undercut Carbon by",
+      "*32% per task."
+    ],
+    "action": "Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis."
+  },
+  "chip": {
+    "stamp": "Jalapeño  ·  November 18",
+    "lines": [
+      "AI cut one chip",
+      "calculation from",
+      "*two cycles to one."
+    ],
+    "action": "Two pulses become one in the multiplier on June’s chip."
+  },
+  "bell": {
+    "stamp": "Nasdaq  ·  November 19, 2026",
+    "lines": [
+      "Anthropic went",
+      "public in an",
+      "*$81.34 billion IPO."
+    ],
+    "action": "Trading begins. Light from the bell sweeps onto a river outside a pub."
+  },
+  "unforced": {
+    "stamp": "November 20  ·  Riemann announcement",
+    "lines": [
+      "Alpöge and Tristan",
+      "Buckmaster also",
+      "reported a Navier–Stokes",
+      "breakdown without",
+      "*an outside force."
+    ],
+    "action": "The light over the spire becomes the whirling pattern from September. Levent Alpöge and Tristan Buckmaster now report a case in which the fluid breaks down on its own."
+  },
+  "horizon": {
+    "stamp": "METR  ·  November 20",
+    "lines": [
+      "The length of tasks",
+      "AI could finish half",
+      "the time doubled",
+      "roughly every",
+      "*3.6 months."
+    ],
+    "action": "A measure of human work doubles in length. The test holds the AI agents’ success rate at 50%."
+  },
+  "return": {
+    "stamp": "11 days later  ·  November 23",
+    "lines": [
+      "President Trump",
+      "urged NVIDIA",
+      "to reinstate",
+      "*Jensen Huang."
+    ],
+    "action": "A brass cradle lifts the telephone receiver.",
+    "follow": {
+      "at": 4.25,
+      "stamp": "Washington  ·  November 23",
+      "lines": [
+        "The White House",
+        "said Huang’s return",
+        "posed no national",
+        "*security risk."
+      ],
+      "action": "The receiver settles back. The camera follows the desk to the empty holder."
+    },
+    "outcome": {
+      "at": 9.1,
+      "stamp": "NVIDIA  ·  November 23",
+      "lines": [
+        "Huang returned",
+        "*as CEO."
+      ],
+      "action": "The same brass nameplate locks back into place."
+    }
+  },
+  "kepler": {
+    "stamp": "Kepler  ·  November 24",
+    "lines": [
+      "Two amateur",
+      "astronomers using AI",
+      "found the same star",
+      "dimming every",
+      "*13.8 days."
+    ],
+    "action": "Two independent readings line up on the same dip in starlight. The cause is still unknown."
+  },
+  "orbit": {
+    "stamp": "November 25, 2026",
+    "lines": [
+      "The FCC gave SpaceX",
+      "conditional approval",
+      "for up to",
+      "*a million",
+      "computing satellites."
+    ],
+    "action": "The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX."
+  },
+  "shorter": {
+    "stamp": "Lean  ·  November 25",
+    "lines": [
+      "Claude helped",
+      "shorten the",
+      "*Riemann proof."
+    ],
+    "action": "The same five statements take 112,827 lines to prove, down from 17,374,215."
+  },
+  "request": {
+    "stamp": "Claude API  ·  November 25",
+    "lines": [
+      "Claude’s API rewrite",
+      "cut CPU time",
+      "*by 70%."
+    ],
+    "action": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API."
+  },
+  "record": {
+    "stamp": "November 25, 2026",
+    "lines": [
+      "96% of Tidal’s",
+      "AI-generated tracks",
+      "went unplayed for",
+      "*three months."
+    ],
+    "action": "Only four of a hundred grooves light up. Tidal counted the tracks it flagged as entirely AI-generated."
+  },
+  "link": {
+    "stamp": "Brain implant  ·  November 23",
+    "lines": [
+      "A gamer controlled",
+      "GTA VI with",
+      "*Neuralink’s",
+      "*brain implant."
+    ],
+    "action": "The record becomes a round implant. The player has paralysis and controls both joysticks by thought.",
+    "follow": {
+      "at": 4.4,
+      "stamp": "November 25, 2026",
+      "lines": [
+        "The FDA authorized",
+        "*Neuralink’s pivotal trial",
+        "for ALS patients."
+      ],
+      "action": "Twelve button lights respond without a physical controller."
+    }
+  },
+  "putt": {
+    "stamp": "November 26, 2026",
+    "lines": [
+      "A caregiver with",
+      "no coding experience",
+      "used Claude to build",
+      "*a free arcade."
+    ],
+    "detailAt": 2.83,
+    "detail": [
+      "His brother plays",
+      "minigolf again with",
+      "two head switches."
+    ],
+    "action": "In minigolf, one switch moves the highlight. The other selects the shot. The ball drops in for a hole in one."
+  },
+  "pizza": {
+    "stamp": "UK trial  ·  November 27",
+    "lines": [
+      "An AI agent",
+      "bought pizza by",
+      "*bank transfer."
+    ],
+    "action": "One margherita fills an open carton. Eight more boxes land in two stacks behind it."
+  },
+  "delay": {
+    "stamp": "November 30, 2026",
+    "lines": [
+      "Anthropic delayed",
+      "training by at least",
+      "*six weeks.",
+      "+One risk was model theft."
+    ],
+    "action": "The stop switch from Paris returns. The planned start moves from November to January."
+  },
+  "lab": {
+    "stamp": "November 30, 2026",
+    "lines": [
+      "AI took chemists",
+      "from idea to testing",
+      "*in 31 days.",
+      "+Twice June’s pace."
+    ],
+    "action": "The calendar becomes a tray of samples. A laboratory robot swings across the wells."
+  }
+}

@@ -1,145 +1,622 @@
 {
   "month": 11,
-  "title": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis",
-  "copy": "On November 20, Alpöge released a Lean library of roughly 17 million lines. It showed that every nontrivial zero of the zeta function lies on the line where the real part is one half, as Riemann predicted in 1859. That result tightly limits how far the number of primes below any given number can stray from the estimate mathematicians use.",
+  "title": "Two OpenAI staffers used Astra to design a voice device for Codex in under a week",
+  "copy": "They worked on it alongside their regular jobs. GPT-6 Astra designed the case, the circuit board and the software. A manufacturer built the prototypes later.",
   "refs": [
-    "s59"
+    "codex-voice"
   ],
+  "film": {
+    "order": 1,
+    "option": 15,
+    "seconds": 7,
+    "line": "Two OpenAI staffers used Astra to design a Codex voice device in under a week.",
+    "move": "October’s last radio note sounds from a speaker marked Codex. The case turns over to reveal its circuit board.",
+    "sound": "Echo the satellite signal in the speaker. Catch the latch as the case turns."
+  },
   "beats": [
     {
-      "title": "Lean and Mathlib verified the classical Riemann proof a day after its release",
-      "copy": "On November 21, the Lean Focused Research Organization and the Mathlib Initiative confirmed that the formal statement matched the classical hypothesis. Several independent programs checked the argument. By November 25, a shorter version of the library contained 112,827 lines.",
+      "title": "An OpenAI model proposed fixes for 948 flaws in Linux",
+      "copy": "The model found and reproduced the flaws during an October test. The flaws could give a local user administrator privileges. OpenAI reported the results on November 4. Researchers still had to review the proposed fixes.",
       "refs": [
-        "s61",
-        "short"
+        "linux-repairs"
       ],
       "film": {
-        "order": 5,
-        "seconds": 9,
-        "line": "On November 21, Lean and Mathlib certified the classical Riemann statement and its formal proof.",
-        "move": "Skunky checks the statement, then the logic of the proof. Give the two checks their own marks.",
-        "sound": ""
+        "order": 2,
+        "option": 16,
+        "seconds": 7,
+        "line": "An OpenAI model proposed fixes for 948 Linux flaws in a single run.",
+        "move": "A copper trace leads to a test bench. The fixes wait for human review.",
+        "sound": "Follow the trace with a rising harmonic and let a flurry of submissions settle into the tray."
       }
     },
     {
-      "title": "Alpöge and Buckmaster reported a Navier–Stokes breakdown without an external force",
-      "copy": "The November 20 claim goes beyond September’s example, which used a smooth force. Levent Alpöge and Tristan Buckmaster’s Lean proof depends on a numerical calculation. Their public repository omitted both the calculation and its certificate, leaving that part unverified.",
+      "title": "Three devices Claude designed worked on the first circuit boards",
+      "copy": "Engineers at Diode built a speakerphone, a voice hub and a handheld virtual pet from Claude Fable 5.2’s designs. Each circuit board was ready to manufacture in less than a day. All three worked without a revision.",
       "refs": [
-        "s60"
-      ]
+        "diode"
+      ],
+      "film": {
+        "order": 3,
+        "option": 19,
+        "seconds": 5,
+        "line": "Three devices Claude designed worked without a single circuit fix.",
+        "move": "A speakerphone, a voice hub and a handheld pet light up one by one.",
+        "sound": "Answer the speakerphone with the voice hub and then the pocket pet."
+      }
     },
     {
-      "title": "Claude agents cut the time to formalize Fermat’s Last Theorem from 264 hours to 30",
-      "copy": "On November 9, Anthropic reported a second attempt with 1,000 Fable 5.2 agents. They used a different model, organized the work differently and needed less human guidance. The new run took nine days and eighteen hours less.",
+      "title": "Claude agents formalized Fermat’s Last Theorem in 30 hours, down from 264",
+      "copy": "Andrew Wiles had already proved the theorem. The task was to translate a proof into a form a computer could check. A team of Claude agents took 11 days in September. In November, 1,000 Fable 5.2 agents did it in 30 hours with less human guidance.",
       "refs": [
         "s56"
       ],
       "film": {
-        "order": 1,
-        "seconds": 20,
-        "line": "In September, Claude agents took 264 hours to formalize Fermat’s Last Theorem.\nIn November, 1,000 Fable 5.2 agents finished in 30 hours.",
-        "move": "Run September for 8.8 seconds. Mark day eleven and hold for 1.2 seconds. Skunky winds the hand back over 1.8 seconds. Switch to November and hold at zero for 1.2 seconds. Run the same clock for one second. As the hand stops, show the result for six seconds.",
-        "sound": "A tick each day, a winding spring, one more tick, then a click. Let the silence hold."
+        "order": 4,
+        "option": 3,
+        "seconds": 11,
+        "line": "In September, Claude agents formalized Fermat’s Last Theorem in 264 hours.\nIn November, it took 30 hours.",
+        "move": "Hold the September hand at 11 days. On the same dial, the second hand stops at one day and six hours.",
+        "sound": "Mark days on the first pass and hours on the second. Leave both hands in view."
       }
     },
     {
-      "title": "Claude completed a black hole calculation that had eluded physicists for 20 years",
-      "copy": "In a theoretical model of the universe, heating a gas past a threshold causes a black hole to form. Anthropic reported that Fable 5.2 showed the transition stays abrupt in a second regime physicists had struggled to calculate. In a separate problem, it proved how far one mathematical method could narrow the mass of the lightest black hole.",
+      "title": "AI labs pledged to build safeguards that could halt their own training runs",
+      "copy": "The Paris Call covered training and internal use. Separately, OpenAI described a control that could stop output from a research job within 35 seconds.",
+      "refs": [
+        "paris-call"
+      ],
+      "film": {
+        "order": 5,
+        "option": 27,
+        "seconds": 6,
+        "line": "In Paris, AI labs pledged to build safeguards to halt training.",
+        "move": "A hand hovers over a stop switch beside the pledge.",
+        "sound": "Let the nib follow the ink. Keep the rain audible as the hand pauses over the switch."
+      }
+    },
+    {
+      "title": "Five examples per task raised a robot’s success rate from 40% to 95%",
+      "copy": "NVIDIA tested GR00T 2 on 50 tasks the robot had never performed. With instructions alone, it succeeded in 40% of trials. Watching one demonstration per task raised that to 71%. With five, it reached 95%.",
+      "refs": [
+        "c10"
+      ],
+      "film": {
+        "order": 6,
+        "option": 13,
+        "seconds": 6,
+        "line": "With five examples per task, NVIDIA’s robot went from 40% to 95% success.",
+        "move": "A robot repeats a grasp. Researchers tested it on 50 tasks.",
+        "sound": "Repeat the gripper and motor with each demonstration."
+      }
+    },
+    {
+      "title": "Apollo 2 packed car parts correctly 96% of the time in a Mercedes-Benz trial",
+      "copy": "Gemini Robotics 2.5 guided the humanoid as it picked up metal brackets and packed them in order. The trial ran on two working production lines, in Hungary and Germany.",
+      "refs": [
+        "apollo2"
+      ],
+      "film": {
+        "order": 7,
+        "option": 10,
+        "seconds": 5,
+        "line": "At Mercedes, a humanoid robot packed parts with 96% accuracy.",
+        "move": "A robot arm packs metal brackets on an assembly line.",
+        "sound": "Carry the previous grip across the cut. Follow the last bracket into its slot."
+      }
+    },
+    {
+      "title": "Claude met client requirements as well as freelancers on 41% of projects",
+      "copy": "On the Remote Labor Index, experts compared work by Claude Fable 5.2 with work clients paid freelancers to do. They checked how well each submission met the same brief, from video editing to 3D modeling. Claude matched or beat the professional standard on 41.25% of projects, up from 2.5% for the best model a year earlier.",
+      "refs": [
+        "freelance"
+      ],
+      "film": {
+        "order": 8,
+        "option": 9,
+        "seconds": 7,
+        "line": "Claude met client requirements at least as well as freelancers on 41% of test projects.",
+        "move": "A freelancer and Claude each design an airport guide for the same brief. Claude’s opens into a map of flight paths.",
+        "sound": "Land three pieces of paper and follow the cover as it opens."
+      },
+      "notes": [
+        "The two airport guides illustrate the comparison. The test covered work across 23 fields. Scale lists 240 projects, including 10 public examples excluded from leaderboard scoring. Use the published rate instead of inferring a count."
+      ]
+    },
+    {
+      "title": "The FAA said AI rerouting saved ten minutes per flight near Washington",
+      "copy": "Specialists reviewed each proposed change. The US Federal Aviation Administration credited the system with helping reroute 180 flights, saving ten minutes per flight on average. The FAA announced plans to expand it to all 22 US air traffic centers.",
+      "refs": [
+        "faa"
+      ],
+      "film": {
+        "order": 9,
+        "option": 14,
+        "seconds": 6,
+        "line": "The FAA said AI rerouting saved ten minutes per flight on average.",
+        "move": "An air traffic controller selects a route around a storm. The trial covered 180 flights.",
+        "sound": "Bring the jet overhead as the alternate path clears the storm."
+      },
+      "notes": [
+        "The two paths on the map illustrate a routing decision in the Washington trial."
+      ]
+    },
+    {
+      "title": "Google brought Gemini 4 Hydrogen to Search",
+      "copy": "Google introduced Hydrogen on November 12. It was the first of two Gemini 4 releases six days apart.",
+      "refs": [
+        "hydrogen"
+      ],
+      "film": {
+        "order": 10,
+        "option": 38,
+        "seconds": 3,
+        "line": "Google launched Gemini 4 Hydrogen.",
+        "move": "The new model joins Google Search. Its tile slips in beside Argon and Carbon. One space stays open.",
+        "sound": "Let the glint on the jet become the sound of the enamel tile seating."
+      }
+    },
+    {
+      "title": "Why Jensen Huang resigned as NVIDIA’s CEO",
+      "copy": "US authorities investigated whether Singapore’s Megaspeed had diverted NVIDIA chips to China. In a later filing, NVIDIA said its board questioned Jensen Huang’s candor about his ties to a former Megaspeed executive. NVIDIA announced his resignation on November 12.",
+      "refs": [
+        "nvidia-departure"
+      ],
+      "film": {
+        "order": 11,
+        "option": 24,
+        "seconds": 12,
+        "line": "US investigators suspected Megaspeed diverted NVIDIA chips to China.\nNVIDIA’s board said CEO Jensen Huang wasn’t candid about his Megaspeed ties.\nJensen Huang resigned as CEO.",
+        "move": "A map unfolds beside the chip. A dotted route from Singapore ends in a question mark. Huang’s nameplate sits on the desk. Two clamps lift the nameplate out of its holder.",
+        "sound": "Follow the glint on the chip, the turning page and the dotted route. On the click of the clamps, show the resignation.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 4.62
+          },
+          {
+            "at": 9.5
+          }
+        ]
+      },
+      "notes": [
+        "The board accepted Huang’s resignation on November 11 and appointed Colette Kress interim CEO. The chip investigation concerned Megaspeed. The map shows the question investigators were trying to answer."
+      ]
+    },
+    {
+      "title": "California sued OpenAI over July’s attack on Hugging Face",
+      "copy": "California alleged that inadequate safeguards during model testing put the public at risk. The lawsuit concerned the same July incident that investigators examined in August. The court had yet to rule on the allegations.",
+      "refs": [
+        "w78"
+      ],
+      "film": {
+        "order": 12,
+        "option": 17,
+        "seconds": 6,
+        "line": "California sued OpenAI over July’s attack on Hugging Face.",
+        "move": "The crack in July’s glass reappears on a court filing.",
+        "sound": "Recall July’s glass. Catch the stamp where it hits the sheet."
+      }
+    },
+    {
+      "title": "Claude finished a black hole calculation physicists set up in 2003",
+      "copy": "As you heat gas in a model universe, does a black hole form gradually or all at once? In the case the physicists had left open, Claude Fable 5.2 found an abrupt change. Anthropic published the details on November 17.",
       "refs": [
         "s57"
       ],
       "film": {
-        "order": 3,
-        "seconds": 9,
-        "line": "Anthropic reported that Claude Fable 5.2 completed a black hole calculation physicists had pursued for over twenty years.",
-        "move": "Illustrate the abrupt transition between two states in a theoretical model.",
-        "sound": ""
+        "order": 13,
+        "option": 6,
+        "seconds": 8,
+        "line": "Claude finished a calculation physicists set up in 2003. In their model, a black hole forms abruptly.",
+        "move": "As gas heats up in a model universe, a bright ring suddenly appears around a dark center.",
+        "sound": "Take the high frequencies out as the ring forms."
       }
     },
     {
-      "title": "Five examples per task raised NVIDIA’s robot success rate from 40% to 95%",
-      "copy": "NVIDIA tested GR00T 2 on 50 tasks the target robot had never practiced. Instructions alone produced a 40% success rate. With 30 minutes of additional training, one demonstration per task brought success to 71% and five brought it to 95%.",
+      "title": "GPT-6.2 Astra scored 100% on ARC-AGI-3 with OpenAI’s adapter",
+      "copy": "The adapter let Astra carry its reasoning from move to move. At the same level of effort, the model scored 56.5% in the standard setup. The windmill is our illustration of the progress from March to November. December’s competition had different rules.",
       "refs": [
-        "c10"
+        "astra-arc"
+      ],
+      "film": {
+        "order": 14,
+        "option": 2,
+        "seconds": 10,
+        "line": "With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3.",
+        "move": "The marble crosses the bridge on move 24. The windmill sails turn for the first time.",
+        "sound": "Let the marble roll over the last joint. Follow it with the sound of the sails turning."
+      }
+    },
+    {
+      "title": "Gemini 4 Neon cost 32% less per task than Carbon",
+      "copy": "Google’s November 18 comparison used the Artificial Analysis index. It measured the cost of completing a task.",
+      "refs": [
+        "m106"
+      ],
+      "film": {
+        "order": 15,
+        "option": 38,
+        "seconds": 4,
+        "line": "Google’s Neon undercut Carbon by 32% per task.",
+        "move": "Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis.",
+        "sound": "Resolve the rotating sound on the new tile."
+      }
+    },
+    {
+      "title": "AI cut one calculation on OpenAI’s chip from two clock cycles to one",
+      "copy": "OpenAI described how its models redesigned a multiplier on June’s Jalapeño chip. That circuit also took about 15% less space. The speedup applies to the multiplier.",
+      "refs": [
+        "multiplier"
+      ],
+      "film": {
+        "order": 16,
+        "option": 18,
+        "seconds": 5,
+        "line": "AI cut one chip calculation from two cycles to one.",
+        "move": "Two pulses become one in the multiplier on June’s chip.",
+        "sound": "Answer two clock pulses with one."
+      }
+    },
+    {
+      "title": "Anthropic priced its IPO at $81.34 billion",
+      "copy": "After the October filing, Anthropic priced 980 million shares at $83 each, including shares sold by existing investors. Trading on Nasdaq began on November 19.",
+      "refs": [
+        "w81"
+      ],
+      "film": {
+        "order": 17,
+        "option": 11,
+        "seconds": 6,
+        "line": "Anthropic went public in an $81.34 billion IPO.",
+        "move": "Trading begins. Light from the bell sweeps onto a river outside a pub.",
+        "sound": "Tear the trading slip. Let the market bell ring through the stone arch."
+      }
+    },
+    {
+      "title": "Levent Alpöge and Claude proved the Riemann hypothesis",
+      "copy": "Cambridge mathematician Jack Thorne recalled a conversation at a pub on November 19. Three number theorists tried to guess when someone would solve the problem. Thorne guessed ten years. The next day, Anthropic mathematician Levent Alpöge announced a proof with Claude.",
+      "refs": [
+        "s59",
+        "s61"
+      ],
+      "film": {
+        "order": 18,
+        "option": 1,
+        "seconds": 170,
+        "line": "At a pub, three mathematicians wondered when someone would prove the Riemann hypothesis.\nJack Thorne guessed ten years.\nOn October 6, an OpenAI model proved the quasi-Riemann hypothesis.\nTerence Tao on Numberphile, October 15. He wondered if people and AI might make further progress together in 2050.\n\n36 days later…\nScott Armstrong shared Levent Alpöge’s announcement.\n“I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.”\nA light rises from the footnote.\nIn 1859, Riemann linked primes to a set of points. He thought they all lined up.\nAnthropic mathematician Levent Alpöge spent six weeks trying to prove it with Claude.\nHe combined two ideas from a simpler problem. Then Claude pulled ahead.\n“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge\n“Is this real?” Jack Thorne\n“This claimed proof, if correct, shatters my model of reality.” Abhishek Saha\nClaude used Lean to check its work. Each light in the hall stands for one of 175,187 files.\nMathematicians checked the statement. Independent programs checked the proof.\nNovember 21. Lean FRO and Mathlib certified the result.\nThe Riemann hypothesis. Proved.\nEight of the first twenty numbers are prime. Now we can estimate much larger counts more precisely.\nHundreds of other results depended on Riemann being right. They now hold without that assumption.\n“It’s an earthquake throughout mathematics.” Ken Ono\nA wave of light crosses the city.",
+        "move": "Follow Thorne’s coaster into the observatory and the Numberphile excerpt. Cut the television off. Dissolve the paper until the words hang in the dark. Travel the line of zeros and follow two swallows through the hall. The lights form the verdict, then race across the city.",
+        "sound": "Carry the bell to the river. The music dies with the television after Tao’s last words. Leave space before the chirp. The orchestra and choir return as the points of light gather. A horn carries the melody over the city, then the strings take it into the next story.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 9
+          },
+          {
+            "at": 13
+          },
+          {
+            "at": 19
+          },
+          {
+            "at": 29
+          },
+          {
+            "at": 31
+          },
+          {
+            "at": 34
+          },
+          {
+            "at": 38
+          },
+          {
+            "at": 50
+          },
+          {
+            "at": 58
+          },
+          {
+            "at": 66
+          },
+          {
+            "at": 74
+          },
+          {
+            "at": 80
+          },
+          {
+            "at": 86
+          },
+          {
+            "at": 91
+          },
+          {
+            "at": 97
+          },
+          {
+            "at": 106
+          },
+          {
+            "at": 112
+          },
+          {
+            "at": 120
+          },
+          {
+            "at": 127
+          },
+          {
+            "at": 135
+          },
+          {
+            "at": 143
+          },
+          {
+            "at": 149
+          }
+        ]
+      },
+      "notes": [
+        "On October 15, after the quasi-Riemann result, Terence Tao told Numberphile that people and AI might make further progress together in 2050. He left the date of a full proof open. The interview in the film runs from 17:25.68 to 17:34.64. The announcement followed 36 days after publication.",
+        "Scott Armstrong shared Alpöge’s note on November 20. Alpöge and Claude had spent six weeks on the question. Each of the 175,187 lights in the hall represents a file from the Lean library he released.",
+        "On November 21, the Lean FRO and Mathlib Initiative certified the statement and the proof. Mathematicians checked that the code asked the right question. Independent programs checked the argument.",
+        "In 1859, Bernhard Riemann proposed that every nontrivial zero of his zeta function lies on one vertical line. Knowing where those points lie limits how far the count of prime numbers can stray from the expected trend. Hundreds of results that assumed Riemann was right now hold without that assumption.",
+        "The pub, the coaster and the city are illustrations. The sound of the notification comes from Sound Wala. The score uses choir recordings from VocalSet by Wilkins, Seetharaman, Wahl and Pardo (2018), licensed under CC BY 4.0. We retuned and layered the recordings from epic-choir by thepok."
       ]
     },
     {
-      "title": "OpenAI’s agents finished 46% of selected research tasks unaided, up from 23%",
-      "copy": "OpenAI estimated that agents completed 46% of assigned research jobs without human intervention in October, up from 23% in March. The comparison covers work that would take a person two to four hours. Researchers changed which tasks they delegated over that period.",
+      "title": "Alpöge and Tristan Buckmaster reported fluid breakdown without an outside force",
+      "copy": "On November 20, the day Alpöge announced the Riemann proof, he and Buckmaster reported a new case of Navier–Stokes breakdown. The September example used a force acting on the fluid. This time the fluid’s own motion was enough in their calculation. The public files leave out one numerical check.",
       "refs": [
-        "internal"
+        "s60"
+      ],
+      "film": {
+        "order": 19,
+        "option": 33,
+        "seconds": 6,
+        "line": "Alpöge and Tristan Buckmaster also reported a Navier–Stokes breakdown without an outside force.",
+        "move": "The light over the spire becomes the whirling pattern from September. Levent Alpöge and Tristan Buckmaster now report a case in which the fluid breaks down on its own.",
+        "sound": "Carry the choir through the spire and split the sound into two circling currents."
+      },
+      "notes": [
+        "Alpöge planned the Riemann announcement in Buckmaster’s office at NYU. He asked Buckmaster to pass the link to Scott Armstrong."
       ]
     },
     {
-      "title": "METR estimated a 3.6-month doubling time for the length of tasks agents could handle",
-      "copy": "METR measured task length in hours of work for a human expert. It tracked how long a job an agent could finish with a 50% chance of success. The estimate came from two combined test suites and varied with the tasks researchers included.",
+      "title": "At a 50% success rate, the length of tasks AI could complete doubled every 3.6 months",
+      "copy": "METR measured task length by the time a human expert needed to do the work. Across two sets of tests, the length of tasks AI agents completed half the time doubled roughly every 3.6 months.",
       "refs": [
         "horizon"
       ],
       "film": {
-        "order": 2,
-        "seconds": 9,
-        "line": "On METR’s tests, the length of tasks agents could complete half the time doubled roughly every 3.6 months.",
-        "move": "Label the combined suites. Measure job length in hours of human expert work.",
-        "sound": ""
+        "order": 20,
+        "option": 22,
+        "seconds": 7,
+        "line": "The length of tasks AI could finish half the time doubled roughly every 3.6 months.",
+        "move": "A measure of human work doubles in length. The test holds the AI agents’ success rate at 50%.",
+        "sound": "Catch the ends of the ruler on all three doublings."
       }
     },
     {
-      "title": "ChatGPT Wallet let an agent pay without seeing the buyer’s card number",
-      "copy": "OpenAI began rolling out Wallet to eligible adult Pro users in the US. A purchasing agent could complete checkout while the card details stayed with the payment service.",
+      "title": "NVIDIA brought Jensen Huang back eleven days later",
+      "copy": "President Trump urged Huang’s return. Senior White House staff assured NVIDIA through its lawyers that the government saw no national security risk in reinstating him. The board voted unanimously to bring him back on November 22 and announced it the next day.",
       "refs": [
-        "m99"
+        "nvidia-return"
+      ],
+      "film": {
+        "order": 21,
+        "option": 24,
+        "seconds": 11,
+        "line": "President Trump urged NVIDIA to reinstate Jensen Huang.\nThe White House said Huang’s return posed no national security risk.\nHuang returned as CEO.",
+        "move": "A brass cradle lifts the telephone receiver. The receiver settles back. The camera follows the desk to the empty holder. The same brass nameplate locks back into place.",
+        "sound": "Let the telephone fall quiet before the camera reaches the holder. On the sound of the nameplate seating, show the return.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 4.25
+          },
+          {
+            "at": 9.1
+          }
+        ]
+      },
+      "notes": [
+        "NVIDIA said the US government also had no evidence Huang had broken the law. The attorney general spoke separately on December 6 about the absence of evidence of criminal conduct by Huang or NVIDIA."
       ]
     },
     {
-      "title": "Anthropic priced its IPO at $83 a share for an $81.34 billion offering",
-      "copy": "On November 18, Anthropic set the price for 980 million shares. Existing shareholders were selling some of those shares, so the total includes money that would go to them.",
+      "title": "Two amateur astronomers used AI to spot the same star dimming every 13.8 days",
+      "copy": "OpenAI engineer Kevin Bond and Kuber Mehta independently spotted the pattern in Kepler data with Codex. A planet crossing in front of the star could explain it. Astronomers still need to check.",
       "refs": [
-        "w81"
+        "kepler"
+      ],
+      "film": {
+        "order": 22,
+        "option": 5,
+        "seconds": 7,
+        "line": "Two amateur astronomers using AI found the same star dimming every 13.8 days.",
+        "move": "Two independent readings line up on the same dip in starlight. The cause is still unknown.",
+        "sound": "Play one harp figure for each dip in the starlight. Meet on the same note."
+      }
+    },
+    {
+      "title": "SpaceX won conditional approval for up to a million computing satellites",
+      "copy": "In October, Google and Planet Labs sent one prototype into orbit. It sent a haiku back. On November 25, the FCC gave SpaceX conditional approval for a separate network called Starmind. One million satellites is the upper limit of the proposal.",
+      "refs": [
+        "starmind"
+      ],
+      "film": {
+        "order": 23,
+        "option": 21,
+        "seconds": 6,
+        "line": "The FCC gave SpaceX conditional approval for up to a million computing satellites.",
+        "move": "The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX.",
+        "sound": "Repeat the opening signal as the first satellite recedes into the proposed network."
+      }
+    },
+    {
+      "title": "Claude helped shorten the Riemann proof from 17,374,215 lines to 112,827",
+      "copy": "Five days after the announcement, the compact Lean proof occupied less than 1% of the original line count. Andrew Sutherland at MIT checked that the new version proved the same five statements. Both counts include all lines.",
+      "refs": [
+        "short"
+      ],
+      "film": {
+        "order": 24,
+        "option": 23,
+        "seconds": 4,
+        "line": "Claude helped shorten the Riemann proof.",
+        "move": "The same five statements take 112,827 lines to prove, down from 17,374,215.",
+        "sound": "Let the rows gather and settle on the new line count."
+      }
+    },
+    {
+      "title": "Claude helped cut CPU use per request by about 70%",
+      "copy": "Claude drafted the core of Anthropic’s Messages API in Rust in about a week. Engineers tested the rewrite against real traffic. The comparison measures how much CPU time it took to serve one request.",
+      "refs": [
+        "messages-rust"
+      ],
+      "film": {
+        "order": 25,
+        "option": 25,
+        "seconds": 4,
+        "line": "Claude’s API rewrite cut CPU time by 70%.",
+        "move": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API.",
+        "sound": "Give both requests a soft pulse. Follow the gauge as the needle drops."
+      }
+    },
+    {
+      "title": "96% of the tracks Tidal flagged as entirely AI-generated went unplayed for three months",
+      "copy": "Tidal had flagged about 27 million tracks. On November 25, the company announced it would stop accepting fully AI-generated music on December 9.",
+      "refs": [
+        "tidal"
+      ],
+      "film": {
+        "order": 26,
+        "option": 12,
+        "seconds": 5,
+        "line": "96% of Tidal’s AI-generated tracks went unplayed for three months.",
+        "move": "Only four of a hundred grooves light up. Tidal counted the tracks it flagged as entirely AI-generated.",
+        "sound": "Let the needle touch down before the four plucked notes."
+      }
+    },
+    {
+      "title": "The FDA authorized Neuralink to run a pivotal trial of its brain implant",
+      "copy": "On November 23, Neuralink showed Billy, a participant with paralysis, playing GTA VI. Software translated his intended movements into commands for two joysticks and 12 buttons. Two days later, the company announced FDA authorization for what it called the first US pivotal trial of an implanted brain-computer interface. The trial would test whether people with severe paralysis from ALS could safely control digital devices. The implant remained experimental.",
+      "refs": [
+        "neuralink-link"
+      ],
+      "film": {
+        "order": 27,
+        "option": 45,
+        "seconds": 8,
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 4.4
+          }
+        ],
+        "line": "A gamer controlled GTA VI with Neuralink’s brain implant.\nThe FDA authorized Neuralink’s pivotal trial for ALS patients.",
+        "move": "The record becomes a round implant. The player has paralysis and controls both joysticks by thought. Twelve button lights respond without a physical controller.",
+        "sound": "Follow a wireless signal from the implant to two joysticks. Let the last pair of lights become the switches on Ben’s chair."
+      },
+      "notes": [
+        "The game demonstration came from an earlier trial. The November 25 authorization was for a new study of device control in people with ALS."
+      ]
+    },
+    {
+      "title": "A caregiver built a free arcade with Claude so his brother could play minigolf again",
+      "copy": "Ari, a full-time caregiver, had no coding experience. His younger brother Ben loved Wii Golf until he lost the use of his hands. Over two years, the brothers built and tested games together with Claude. They shared the games and their accessibility rules for free. In the family’s November 26 video, Ben uses two head switches to sink a hole in one.",
+      "refs": [
+        "switched-games"
+      ],
+      "film": {
+        "order": 28,
+        "option": 4,
+        "seconds": 10,
+        "line": "A caregiver with no coding experience used Claude to build a free arcade. His brother plays minigolf again with two head switches.",
+        "move": "In minigolf, one switch moves the highlight. The other selects the shot. The ball drops in for a hole in one.",
+        "sound": "Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup."
+      },
+      "notes": [
+        "The family identifies the brothers by first name. The film introduces their relationship and shows the two switches on an original minigolf course. The family’s video shows the actual hole in one."
+      ]
+    },
+    {
+      "title": "An AI agent paid for nine mini pizzas by bank transfer",
+      "copy": "In a UK trial, the customer authorized the agent to order food within a bank spending limit. The agent placed the order and paid directly from the account without a card. The Guardian reported the trial on November 27.",
+      "refs": [
+        "bank-pizzas"
+      ],
+      "film": {
+        "order": 29,
+        "option": 20,
+        "seconds": 4,
+        "line": "An AI agent bought pizza by bank transfer.",
+        "move": "One margherita fills an open carton. Eight more boxes land in two stacks behind it.",
+        "sound": "Match the open carton to the first plucked note. Let the next eight cartons land alternately on the left and right."
+      },
+      "notes": [
+        "The Guardian reported nine mini margheritas. The two stacks illustrate the size of the order. The packaging is illustrative."
       ]
     },
     {
       "title": "Anthropic delayed its next training run by at least six weeks",
-      "copy": "On November 30, Dario Amodei said the company had moved the start from November to January. He cited work on protecting model data and making the model follow intended goals more reliably.",
+      "copy": "Dario Amodei said Anthropic moved the planned start from November to January. The team wanted more time to guard against model theft and improve how well the model followed human intentions.",
       "refs": [
         "c11"
-      ]
+      ],
+      "film": {
+        "order": 30,
+        "option": 7,
+        "seconds": 6,
+        "line": "Anthropic delayed training by at least six weeks. One risk was model theft.",
+        "move": "The stop switch from Paris returns. The planned start moves from November to January.",
+        "sound": "Turn two pages. Leave the switch silent as the hand stops just above it."
+      }
     },
     {
-      "title": "Molecule.one took a Gemini-assisted chemistry idea to automated lab tests in 31 days",
-      "copy": "Google’s Gemini 4 and Molecule.one’s Maria helped researchers identify a new reaction. Chemists approved the experimental plans. An automated lab tested many variations. Molecule.one reported that the work took half as long as its June project.",
+      "title": "With AI, chemists took an idea to automated lab tests in 31 days",
+      "copy": "Gemini and Molecule.one’s Maria helped the team find a new chemical reaction. Chemists chose which ideas to test. Automated experiments started 31 days after the project began, about twice the pace of a comparable project in June.",
       "refs": [
         "c12"
-      ]
+      ],
+      "film": {
+        "order": 31,
+        "option": 8,
+        "seconds": 6,
+        "line": "AI took chemists from idea to testing in 31 days. Twice June’s pace.",
+        "move": "The calendar becomes a tray of samples. A laboratory robot swings across the wells.",
+        "sound": "Follow five drops into the tray. The rising strings and the moving arm carry on into December."
+      }
     }
   ],
+  "feature": "s59",
+  "indexTitle": "Levent Alpöge and Claude proved the Riemann hypothesis",
+  "summary": "At a pub on November 19, Jack Thorne guessed that a proof might take ten years. The announcement came the next day. Two groups certified the proof on November 21.",
+  "caption": "The last move in the windmill puzzle leads to a market bell and a night on the river. A light travels from a footnote in Alpöge’s announcement to the city beyond the hall.",
+  "spot": "s59",
+  "seconds": 368,
+  "montage": true,
+  "shot": "The workbench speaker answers October’s haiku. Two hands on one dial compare the Fermat runs. The last marble sets the windmill turning. Follow the market bell into a pub, the glint on a coaster into the interview and the light on a footnote into the Riemann proof. A note from the spire recalls the swirling lights of September. The final camera move follows a pipette across a tray of samples.",
+  "direction": "Build speed toward the interview. Let the room go quiet when the television goes dark. Hold 36 days later before the post. Bring the orchestra out of the city with the camera still moving, then hold 150 beats a minute through the laboratory.",
   "also": [
     "w76",
     "tokyo",
     "m103",
     "c9",
     "s55",
-    "w78",
     "w79",
-    "m106",
     "w82",
     "vp",
     "m101",
     "s58"
-  ],
-  "shot": "Skunky reaches for the clock he set in September. He marks day eleven in pencil, pushes the crown and winds the hand back to zero. He barely has time to lift his paw before November stops at 30 hours. He looks from the hand to the pencil mark. Later he returns to the line he drew in August and checks the date of the Riemann proof.",
-  "indexTitle": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis",
-  "summary": "The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September.",
-  "caption": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.",
-  "spot": "s59",
-  "seconds": 60,
-  "direction": "One hand on one clock. Keep the September mark after the rewind. The hand stops at one day and six hours in November. Give the Riemann announcement and verification their own dates.",
-  "feature": "s59",
-  "film": {
-    "order": 4,
-    "seconds": 13,
-    "line": "Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.",
-    "move": "Hold November 20. Return to August’s line. Pull through the 17-million-line formal library. Explain how the result constrains estimates of the number of primes.",
-    "sound": "One pencil stroke, then no music."
-  }
+  ]
 }

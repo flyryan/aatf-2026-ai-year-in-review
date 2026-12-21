@@ -73,7 +73,7 @@ export function mountGame(root: Document | ShadowRoot,art:Art,low:()=>boolean){
     chimes.forEach((b,i) => {
       b.style.width = b.style.height = Math.max(44,50*k) + 'px'
       b.style.left = (bells[i][0] - camera.left)*k + 'px'
-      b.style.top = (bells[i][1] - 19 - camera.top)*k + 'px'
+      b.style.top = (bells[i][1] - 23 - camera.top)*k + 'px'
     })
     paint()
   }

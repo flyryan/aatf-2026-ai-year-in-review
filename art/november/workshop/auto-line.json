@@ -1,0 +1,8 @@
+{
+  "prompt": "Single film background painting. Match the animated reference art exactly: precise expressive dark fine ink lines over painterly gouache, subtle cool petrol shadows, warm copper tones. One very large automotive assembly hall in Germany late in the working day, observed straight on from chest height at a packing station. Multi-layered industrial depth. High overhead steel trusses, pendant work lamps, polished concrete floor, warm sun slanting in one large warehouse window to the left. A procession of half-assembled silver car body shells on a production line in profile view in the background. A few distant orange welding robots behind a metal guard rail flank those car chassis on the far-side assembly line. Industrial racks. Reflected warm gold sparks and dust in shafts of light. Keep this busy background a little out of focus, low contrast, cool and substantially darker blue towards the right to silhouette our character later. Completely clear foreground, nothing close to the camera, just dim open floor extending toward us for the entire bottom third. Ground will be covered by an animated conveyor belt added separately in front. A hand-painted feature animation environment, never photoreal or 3D. NO workers, no people, no figures, absolutely NO humanoid robots or nearby robot arms. No words, lettering, labels, numerals, logos, signage, branding, panels or borders.",
+  "refs": ["masters/october-people-bench.png", "masters/september-sorting.png", "masters/october-people-gym.png"],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1840
+}

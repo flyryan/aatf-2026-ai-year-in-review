@@ -313,7 +313,7 @@ with sync_playwright() as pw:
                         (432,'10,080 reactions'),(440,'genome sequencing'),(449,'trained one robot'),(455,'Australia and NZ'),
                         (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
                         [(501,'Fable'),(508,'AtCoder'),(514,'World Cup'),(520,'conjecture'),(529,'Hugging Face'),
-                         (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Hugging Face switched to GLM-5.2. The open-weight model analyzed 17,000+ log entries'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else [])+august_checks+september_checks:
+                         (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Open-weight GLM-5.2 analyzed Hugging Face’s 17,000+ log entries in hours instead of days.'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else [])+august_checks+september_checks:
         seek(p,time)
         wait_for(p,"!track.seeking && !document.getElementById('screen').hasAttribute('aria-busy')")
         label=p.locator('#screen').get_attribute('aria-label')

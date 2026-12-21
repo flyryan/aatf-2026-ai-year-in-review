@@ -1,0 +1,105 @@
+{
+  "totalUSD": 0.5584305,
+  "masters": [
+    {
+      "name": "november-evening-room",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "0d8aff189dca687c71b7f72cdf4ffdfcf4cd50ad127f1ff32cbdfbb95e43bf72",
+      "width": 1920,
+      "height": 1080,
+      "alpha": false,
+      "costUSD": 0.0654705
+    },
+    {
+      "name": "november-gamer",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "52a543a5aca6847264e66994bb053e261171077c8f5ac24755664aa23a5571d2",
+      "width": 900,
+      "height": 900,
+      "alpha": true,
+      "costUSD": 0.0470445
+    },
+    {
+      "name": "november-links",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "187250c04a663ed222eff722478df4f0d4e6dfa6e06eb54c388957e92a007d51",
+      "width": 2048,
+      "height": 1152,
+      "alpha": false,
+      "costUSD": 0.0740025
+    },
+    {
+      "name": "november-headland",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "0d85d88a764814844817e91fc8a0843ba3ef0f8cf331966cff14925963618058",
+      "width": 1152,
+      "height": 648,
+      "alpha": true,
+      "costUSD": 0.0448725
+    },
+    {
+      "name": "november-mill-house",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "e5fafa0d0c41cfac7739aff408310c6d1118c735a32f6e32028f2f5c3fa66d4c",
+      "width": 640,
+      "height": 640,
+      "alpha": true,
+      "costUSD": 0.051273
+    },
+    {
+      "name": "november-margherita",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "7be284062e167f72cd31f5bda81f6a18ac51dba3f49d91fd604580fecbfb5353",
+      "width": 620,
+      "height": 620,
+      "alpha": true,
+      "costUSD": 0.0482565
+    },
+    {
+      "name": "november-pizzeria",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "90a69b99f9249810813563aec162dac4e4ac9e07d636dd3b7048b78757613067",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "costUSD": 0.0442455
+    },
+    {
+      "name": "november-plinth",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "27d5af9878adf1347ed92b0d2321d53d65fce37f37c319dcebd64e58ecec1d34",
+      "width": 1750,
+      "height": 984,
+      "alpha": false,
+      "costUSD": 0.0628725
+    },
+    {
+      "name": "november-lab",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "56d1f1cdac4b6b80a5f80813cd1dc40aea9e81bf74f1a9a0ef5d7ec1317e86a7",
+      "width": 2048,
+      "height": 1152,
+      "alpha": false,
+      "costUSD": 0.0736155
+    },
+    {
+      "name": "november-switchboard",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "db94a8d9e676376cb47eca46486dfa963936bfbf97d540d20ebbfda34e0808e6",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "costUSD": 0.0467775
+    }
+  ]
+}

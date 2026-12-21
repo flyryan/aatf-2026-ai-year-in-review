@@ -29,5 +29,8 @@
     {"move": 21, "at": 27.916667, "duration": 0.385, "lead": 0.252, "action": "turn"},
     {"move": 22, "at": 28.541667, "duration": 0.410, "lead": 0.240, "action": "roll"},
     {"move": 23, "at": 29.166667, "duration": 0.416666, "lead": 0.215, "action": "roll"}
+  ],
+  "november": [
+    {"move": 24, "at": 84, "duration": 1.25, "lead": 0.36, "action": "roll"}
   ]
 }

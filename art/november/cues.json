@@ -1,0 +1,43 @@
+{
+  "start": 1172,
+  "duration": 368,
+  "inserts": [
+    {"at": 64, "seconds": 8},
+    {"at": 270, "seconds": 4},
+    {"at": 285.5, "seconds": 8},
+    {"at": 313.6, "seconds": 8}
+  ],
+  "shots": [
+    {"id": "voice", "start": 0, "option": 15, "day": "3", "hold": 3.05},
+    {"id": "linux", "start": 7, "option": 16, "day": "4", "hold": 5.35},
+    {"id": "diode", "start": 14, "option": 19, "day": "9", "hold": 3.55},
+    {"id": "fermat", "start": 19, "option": 3, "day": "9", "hold": 8.7},
+    {"id": "paris", "start": 30, "option": 27, "day": "9", "hold": 4.12},
+    {"id": "grasp", "start": 36, "option": 13, "day": "9", "hold": 5.14},
+    {"id": "apollo", "start": 42, "option": 10, "day": "10", "hold": 3.6},
+    {"id": "brief", "start": 47, "option": 9, "day": "10", "hold": 3.6},
+    {"id": "routes", "start": 54, "option": 14, "day": "10", "hold": 4.4},
+    {"id": "hydrogen", "start": 60, "option": 38, "day": "12", "hold": 1.94},
+    {"id": "departure", "start": 63, "option": 24, "day": "12", "hold": 9.83},
+    {"id": "filing", "start": 75, "option": 17, "day": "16", "hold": 4.28},
+    {"id": "collapse", "start": 81, "option": 6, "day": "17", "hold": 5.83},
+    {"id": "windmill", "start": 89, "option": 2, "day": "17", "hold": 8.61},
+    {"id": "neon", "start": 99, "option": 38, "day": "18", "hold": 2.56},
+    {"id": "chip", "start": 103, "option": 18, "day": "18", "hold": 3.76},
+    {"id": "bell", "start": 108, "option": 11, "day": "18–19", "hold": 2.77},
+    {"id": "riemann", "start": 114, "option": 1, "day": "19–21", "hold": 123.61},
+    {"id": "unforced", "start": 284, "option": 33, "day": "20", "hold": 3.26},
+    {"id": "horizon", "start": 290, "option": 22, "day": "20", "hold": 5.32},
+    {"id": "return", "start": 297, "option": 24, "day": "23", "hold": 9.86},
+    {"id": "kepler", "start": 308, "option": 5, "day": "24", "hold": 5.39},
+    {"id": "orbit", "start": 315, "option": 21, "day": "25", "hold": 4.72},
+    {"id": "shorter", "start": 321, "option": 23, "day": "25", "hold": 2.93},
+    {"id": "request", "start": 325, "option": 25, "day": "25", "hold": 2.94},
+    {"id": "record", "start": 329, "option": 12, "day": "25", "hold": 3.5},
+    {"id": "link", "start": 334, "option": 45, "day": "25", "hold": 4.96},
+    {"id": "putt", "start": 342, "option": 4, "day": "26", "hold": 9.19},
+    {"id": "pizza", "start": 352, "option": 20, "day": "27", "hold": 3.52},
+    {"id": "delay", "start": 356, "option": 7, "day": "30", "hold": 4.7},
+    {"id": "lab", "start": 362, "option": 8, "day": "30", "hold": 4.53}
+  ]
+}

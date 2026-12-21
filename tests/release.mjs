@@ -1,5 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {dirname,join} from 'node:path'
+import {filmFiles} from '../tools/film-files.mjs'
 import {SignJWT,generateKeyPair} from 'jose'
 import {identity,audience,publish,storeRelease} from '../worker/publish.mjs'
 import {asset} from '../worker/paths.mjs'
@@ -36,6 +41,52 @@ test('Only immutable public film paths and supported types can be stored',()=>{
   for(const name of ['foo.html','../secret.js','_headers','.env','dist/x/y.js','art/frame.blend'])
     assert.equal(asset(base+name),undefined)
   assert.equal(asset('/film/test/index.html'),undefined)
+})
+
+test('Hosted November cels keep their player keys and use single-directory URLs',t=>{
+  const root=mkdtempSync(join(tmpdir(),'film-release-'))
+  t.after(()=>rmSync(root,{force:true,recursive:true}))
+  const names=['november/workshop/bench.webp','november/finale/bench.avif','november/bench.webp']
+  const cels={}
+  for(const name of [...names,'brand/aatf.webp','cover.jpg','licenses.txt','robots.txt','audio/test.m4a']){
+    mkdirSync(dirname(join(root,name)),{recursive:true})
+    writeFileSync(join(root,name),name)
+    if(names.includes(name))cels[name]=[createHash('sha256').update(name).digest('hex').slice(0,16),name.length]
+  }
+  writeFileSync(join(root,'index.html'),`<meta name="film-cels" content='${JSON.stringify(cels)}'>
+    <meta name="film-audio" content="./audio/test.m4a"><meta name="film-rewind">
+    <meta name="robots" content="noindex,nofollow"><button aria-label="Play from August"></button>`)
+  const {files,release}=filmFiles(root)
+  const hosted=JSON.parse(files.get(release.entry).toString().match(/name="film-cels" content='([^']+)'/)[1])
+  for(const [index,key] of names.entries()){
+    const [hash,size,path]=hosted[key]
+    assert.deepEqual([hash,size],cels[key])
+    assert.equal(asset(path).name,['november/workshop-bench.webp','november/finale-bench.avif','november/bench.webp'][index])
+    assert.equal(files.get(path).toString(),key)
+  }
+})
+
+test('Only the November workshop and finale can serve nested WebP and AVIF artwork',async()=>{
+  const hash='a'.repeat(64),base='/film/'+hash+'/'
+  for(const folder of ['workshop','finale'])for(const ext of ['webp','avif']){
+    const name='november/'+folder+'/scene-1.'+ext,path=base+name
+    const key=path.slice(1),type='image/'+ext
+    assert.deepEqual(asset(path),{hash,name,key,type})
+    const bucket={head:async requested=>{
+      assert.equal(requested,key)
+      return {size:123,httpEtag:'"art"'}
+    }}
+    const req=new Request('https://2026.aatf.ai'+path,{method:'HEAD'})
+    const res=await film.fetch(req,{RELEASES:bucket},{})
+    assert.equal(res.status,200)
+    assert.equal(res.headers.get('Content-Type'),type)
+    assert.equal(res.headers.get('Content-Length'),'123')
+  }
+  for(const name of [
+    'november/workshop/index.html','november/finale/score.m4a','november/finale/scene.mp4',
+    'november/workshop/script.js','november/finale/scene.svg','november/finale/more/art.avif',
+    'november/workshop/../art.webp','november/private/art.webp','october/workshop/art.webp'
+  ])assert.equal(asset(base+name),undefined,name)
 })
 
 test('The interview serves byte ranges for inline video seeks without changing the audio route',async()=>{

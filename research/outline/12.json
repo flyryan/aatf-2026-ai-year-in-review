@@ -7,13 +7,27 @@
   ],
   "beats": [
     {
+      "title": "Jensen Huang testified before the Senate about chip smuggling",
+      "copy": "On December 3, Huang told the Senate Banking Committee he believed smugglers had brought computers containing NVIDIA chips into China. He said he did not believe Megaspeed had diverted chips there. In his written testimony, he said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them to China.",
+      "refs": [
+        "nvidia-senate"
+      ],
+      "film": {
+        "order": 1,
+        "seconds": 8,
+        "line": "Jensen Huang told senators he believed smugglers had brought computers with NVIDIA chips into China.",
+        "move": "Follow the last drop from the lab into the red light on a Senate microphone. Bring November’s folded map back into focus beside it. Keep the Megaspeed route marked with a question.",
+        "sound": "Carry the strings across the cut. Let the microphone pick up the sound of the hearing room."
+      }
+    },
+    {
       "title": "The winning ARC-AGI-2 score rose from 24.03% in 2025 to 91.25% in 2026",
       "copy": "Yi-Chia Chen won for Fields Model. Four teams cleared 85% under Kaggle’s computing limits without internet access. Tufa Labs won the separate contest for interactive ARC-AGI-3 games with 72.56%, under different rules from September’s test.",
       "refs": [
         "arc-win"
       ],
       "film": {
-        "order": 2,
+        "order": 3,
         "seconds": 9,
         "line": "The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.",
         "move": "Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games.",
@@ -41,7 +55,7 @@
         "s67"
       ],
       "film": {
-        "order": 3,
+        "order": 4,
         "seconds": 10,
         "line": "OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.",
         "move": "Write the short implication on paper. Underline the result that passed the independent mathematical checks.",
@@ -78,7 +92,7 @@
         "w87"
       ],
       "film": {
-        "order": 4,
+        "order": 5,
         "seconds": 8,
         "line": "Google’s Lyria 4 could replace a single instrument in a recording.",
         "move": "Bring back February’s four bars. Keep the notes and timing identical.",
@@ -121,7 +135,7 @@
         "s68"
       ],
       "film": {
-        "order": 5,
+        "order": 6,
         "seconds": 10,
         "line": "Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.",
         "move": "Give the last line to the survey respondents. Mark the average as self-reported and keep the source available.",
@@ -148,11 +162,11 @@
   "summary": "The winning ARC-AGI-2 score rose from 24% to 91%. OpenAI published proofs of the abc conjecture and the irrationality of e + π. Scientists using AI estimated that they saved eight hours a week.",
   "caption": "Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.",
   "spot": "c16",
-  "seconds": 47,
+  "seconds": 55,
   "direction": "Return to the human scale after the peak number of agents. Keep the time the scientists estimated separate from the time saved on formalizing a theorem.",
   "feature": "c16",
   "film": {
-    "order": 1,
+    "order": 2,
     "seconds": 10,
     "line": "Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.",
     "move": "Define large teams as ten agents or more. Show that this is one internal platform.",

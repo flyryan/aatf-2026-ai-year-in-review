@@ -6,21 +6,32 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from '@playwright/test'
 import october from '../art/october/cues.json' with {type:'json'}
 import octoberCopy from '../art/october/captions.json' with {type:'json'}
-import {lead} from './previously-film.mjs'
+import edition from '../art/riemann/edit.json' with {type:'json'}
+import interview from '../art/riemann/numberphile.json' with {type:'json'}
+import {site,lead,filmFile,credit,novemberMedia} from './previously-film.mjs'
 
-const url=process.argv[2]||pathToFileURL('AATF-2026-Film.html').href
-const source=readFileSync((process.env.REVIEW_OUTPUT||'working/overture/site')+'/index.html','utf8')
+const url=process.argv[2]||pathToFileURL(filmFile).href
+const offline=url.startsWith('file:')
+const source=readFileSync(site+'/index.html','utf8')
 const duration=Number(source.match(/id="position"[^>]+max="(\d+)"/)?.[1])
 const starts=[...source.matchAll(/data-jump="(\d+)" aria-label="Play from (\w+)"/g)].map(m=>[Number(m[1]),m[2]])
 assert.ok(duration>=705&&starts[0][0]===lead+52)
+const november=starts.find(([,name])=>name==='November')?.[0]
+if(site==='working/november/site')assert.ok(november,'Missing November chapter')
+if(november){
+  assert.equal(starts.length,11)
+  const manifest=JSON.parse(source.match(/<meta name="film-cels" content='([^']+)'/)?.[1])
+  for(const file of await novemberMedia(true))assert.ok(manifest[file]?.[1]>0,'Missing '+file)
+  assert.ok(readFileSync(site+'/licenses.txt','utf8').includes(credit()))
+}
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-unsafe-swiftshader','--autoplay-policy=user-gesture-required']})
 try{
-  const page=await browser.newPage({viewport:{width:1060,height:636},offline:url.startsWith('file:')})
+  const page=await browser.newPage({viewport:{width:1060,height:636},offline})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message.slice(0,160)))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
-  await page.addInitScript(()=>{
+  await page.addInitScript(checkVideo=>{
     const create=document.createElement
     document.createElement=function(...args){
       const node=create.apply(this,args)
@@ -29,18 +40,37 @@ try{
     }
     const Audio=window.Audio
     window.Audio=class extends Audio{constructor(...args){super(...args);window.track=this}}
-  })
+    if(checkVideo){
+      // A decoded video can still be hidden behind the fallback still.
+      // Observe the frames actually delivered to the film canvas.
+      window.clipFrames=[]
+      window.clipStills=0
+      const draw=CanvasRenderingContext2D.prototype.drawImage
+      CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
+        const result=draw.call(this,image,...args)
+        if(this.canvas.id==='screen'){
+          if(image===window.interview)clipFrames.push(image.currentTime)
+          else if(clipFrames.length&&image instanceof HTMLImageElement&&
+            (window.overtureFiles?image.src===overtureFiles['riemann/numberphile.webp']:
+              /\/riemann\/numberphile\.(avif|webp)(\?|$)/.test(image.src)))window.clipStills++
+        }
+        return result
+      }
+    }
+  },!!november)
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000})
   await page.waitForFunction(()=>!document.querySelector('#start').disabled&&window.track?.readyState>0,null,{timeout:90000})
   await page.evaluate(()=>document.fonts.ready)
   const initial=await page.evaluate(()=>[track.paused,track.muted,track.currentTime,track.duration])
   assert.deepEqual(initial.slice(0,3),[true,false,0])
   assert.ok(Math.abs(initial[3]-duration)<.04)
-  if(!url.startsWith('file:')){
+  if(!offline){
     const early=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname))
-    assert.equal(early.some(p=>/\/(january|may|august|september|october)\//.test(p)),false)
+    assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann)\//.test(p)),false)
   }
-  for(const [width,height] of [[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]){
+  const sizes=[[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]
+  if(november)sizes.push([568,320],[640,360],[740,360],[812,375])
+  for(const [width,height] of sizes){
     await page.setViewportSize({width,height})
     const bad=await page.evaluate(()=>{
       const elements=[...document.querySelectorAll('#poster button,#modes button,#poster h1,.brand,.credit')]
@@ -57,9 +87,9 @@ try{
     assert.deepEqual(bad,[],width+'x'+height+' '+bad.join(', '))
   }
   await page.setViewportSize({width:950,height:550})
-  const play=async selector=>{
+  const play=async (selector,from=0)=>{
     await page.locator(selector).click()
-    await page.waitForFunction(()=>!track.paused&&!track.seeking&&track.currentTime>.12&&!track.muted)
+    await page.waitForFunction(start=>!track.paused&&!track.seeking&&track.currentTime>start+.12&&!track.muted,from)
     await page.keyboard.press('k')
     await page.waitForFunction(()=>document.body.dataset.state==='paused')
   }
@@ -74,7 +104,11 @@ try{
     assert.ok(text.length>0)
     return text
   }
-  await play('#start')
+  if(november){
+    await play('#chapters [aria-label="Play from November"]',november)
+    assert.match(await page.locator('#caption').textContent(),/Astra/)
+    await play('#again')
+  }else await play('#start')
   for(const [t,match] of [[.5,/2027/],[3,/Previously/],[17,/faster/],[24,/notebook/],[30,/pencil/],[41,/Boris/],[43.8,/turns/],[44.8,/five/],[59,/10,000/]]){
     assert.match(await seek(t),match)
   }
@@ -97,9 +131,74 @@ try{
     const eth=launch+octoberCopy.eth.follow.at
     assert.match(await seek(eth-.1),/Exponential Time/)
     assert.match(await seek(eth+.1),/Lokshtanov.*50 of his/)
-    assert.equal(await page.evaluate(()=>!!window.interview),false)
+    // Standalone November decodes all its media up front. A streamed
+    // preview should still be waiting for the Riemann chapter.
+    assert.equal(await page.evaluate(()=>!!window.interview),!!november&&offline)
     const reply=await seek(launch+october.duration-2)
     for(const line of octoberCopy.aurora.poem)assert.ok(reply.includes(line),line)
+  }
+  if(november){
+    const {start,end,at,presentation,cityInsert}=await import('../src/november/timing.ts')
+    assert.equal(november,lead+start)
+    assert.equal(duration,november+end)
+    assert.equal(at.unforced-at.riemann,edition.duration+cityInsert.seconds)
+    const feature=november+at.riemann
+    const insert=feature+edition.cuts.numberphile
+    assert.match(await seek(november+at.hydrogen+1),/Hydrogen/)
+    const inquiry=november+at.departure
+    assert.match(await seek(inquiry+1),/suspected Megaspeed/)
+    const name=await seek(inquiry+7)
+    assert.match(name,/NVIDIA’s board said CEO Jensen Huang/)
+    assert.doesNotMatch(name,/resigned/)
+    assert.match(await seek(inquiry+10),/resigned as CEO/)
+    // Sample off the white centre line on either side of the one-cycle
+    // contact as the spark crosses to the printer. Both halves stay lit.
+    const {wave,packageView}=await import('../src/november/crossing/silicon.ts')
+    const exit=99.3
+    await seek(november+presentation(exit))
+    const [cw,ch]=await page.locator('#screen').evaluate(c=>[c.width,c.height])
+    const view=packageView(cw,ch,exit)
+    const pad=wave(1).at(-1)
+    const halves=await page.locator('#screen').evaluate((canvas,{x,y,k,tilt,angle,pad})=>{
+      const c=canvas.getContext('2d')
+      return [-3,3].map(offset=>{
+        const u=pad[0]+offset,v=pad[1]+4
+        return c.getImageData(x+k*(u*Math.cos(angle)-v*Math.sin(angle)),
+          y+k*tilt*(v*Math.cos(angle)+u*Math.sin(angle)),1,1).data[1]
+      })
+    },{...view,pad})
+    assert.ok(halves.every(g=>g>180),'Split one-cycle contact '+halves)
+    assert.match(await seek(feature+.4),/mathematicians.*pub/)
+    assert.match(await seek(insert+1.02),/Terence Tao.*Numberphile/)
+    await page.waitForFunction(()=>!interview.seeking&&Math.abs(clipFrames.at(-1)-1.02)<.01)
+    const video=await page.evaluate(()=>[interview.muted,interview.playsInline,interview.duration,interview.videoWidth])
+    assert.deepEqual(video.slice(0,2),[true,true])
+    assert.ok(Math.abs(video[2]-interview.frames/interview.fps)<.01&&video[3]>0)
+    await page.keyboard.press('k')
+    await page.waitForFunction(t=>!track.paused&&!interview.paused&&clipFrames.at(-1)>1.36&&
+      Math.abs(track.currentTime-t-clipFrames.at(-1))<.15,insert)
+    await page.keyboard.press('k')
+    await page.waitForFunction(()=>track.paused&&interview.paused)
+    await page.locator('#reduce').click()
+    const [frames,stills]=await page.evaluate(()=>[clipFrames.length,clipStills])
+    assert.match(await seek(insert+6.14),/2050/)
+    assert.equal(await page.evaluate(()=>clipFrames.length),frames,'Reduced motion should hold the interview still')
+    assert.ok(await page.evaluate(()=>clipStills)>stills,'Missing reduced-motion interview image')
+    await page.locator('#reduce').click()
+    await page.waitForFunction(()=>!interview.seeking&&Math.abs(clipFrames.at(-1)-6.14)<.01)
+    assert.match(await seek(feature+edition.cuts.black+.2),/goes dark/)
+    assert.match(await seek(feature+edition.cuts.later+.2),/36 days/)
+    assert.match(await seek(feature+edition.cuts.certified+.2),/hereby certify/)
+    assert.match(await seek(feature+edition.cuts.dawn+1),/city/)
+    assert.match(await seek(november+at.unforced+1),/Navier/)
+    assert.match(await seek(november+at.return+2),/reinstate Jensen Huang/)
+    assert.match(await seek(november+at.return+7),/empty holder/)
+    assert.match(await seek(november+at.return+10),/Huang returned as CEO/)
+    assert.match(await seek(november+at.link+1),/Neuralink’s brain implant/)
+    assert.match(await seek(november+at.link+5),/FDA authorized Neuralink’s pivotal trial/)
+    assert.match(await seek(november+at.putt+2),/two head switches.*minigolf/i)
+    assert.match(await seek(duration-1),/31 days/)
+    assert.ok(await page.evaluate(()=>interview.paused))
   }
   await seek(duration)
   await page.locator('#challenge').click()
@@ -109,5 +208,5 @@ try{
   await play('#replay')
   assert.ok(await page.evaluate(()=>track.currentTime<3))
   assert.deepEqual(errors,[])
-  console.log('Passed',duration+'s',starts.length,'chapters, Sources, game and replay.')
+  console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),'game and replay.')
 }finally{await browser.close()}
