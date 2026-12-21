@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {position,contact} from '../src/windmill/film.ts'
+import {sequence} from '../src/windmill/replay.ts'
+import {bells,crossing,marbleLens,tower} from '../src/windmill/geometry.ts'
+import {MILL,legal} from '../src/windmill/puzzle.ts'
+import {at,view} from '../src/august/stage.ts'
+import {hit} from '../src/november/crossing/timing.ts'
+import {finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
+
+const sizes=[[390,844],[430,932],[768,1024],[800,800],[1000,895],[1008,900],[1440,900],[1920,1080],[2560,1000]]
+const near=(a,b,tolerance=1e-7)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
+const inShot=(f,point,padding=0)=>{
+  const [x,y]=at(f,...point),m=padding*f.w/f.width
+  assert.ok(x>=m&&x<=f.w-m&&y>=m&&y<=f.h-m,`${f.w}x${f.h} lost ${point} at ${x}, ${y}`)
+}
+
+test('November recognizes the exact September position before asking for the only remaining roll',()=>{
+  const september=position('september',30)
+  assert.equal(sequence.length,24)
+  for(const t of [80.1,81,82,83,83.99]){
+    const here=position('november',t)
+    assert.deepEqual(here.state,september.state)
+    assert.equal(here.state.bells,3)
+    assert.equal(here.finish,0)
+    assert.deepEqual(marbleLens(here),marbleLens(september))
+    assert.ok(legal(here.state).includes(MILL))
+  }
+  for(const [w,h] of sizes){
+    const start=finalView(w,h,82)
+    assert.deepEqual(start,view(w,h,700,227,872,509,.689,.493,.629))
+    for(const point of bells)inShot(start,point,18)
+    inShot(start,[tower.x,tower.y])
+  }
+  assert.equal(contact('november',hit.roll).step,sequence[23])
+  assert.equal(hit.roll,84)
+  assert.equal(hit.land,85.25)
+})
+
+test('The marble stays on the shared curved bridge and stops in the socket',()=>{
+  for(let i=0;i<75;i++){
+    const t=hit.roll+i/60
+    const f=position('november',t)
+    assert.equal(f.move,MILL)
+    assert.equal(f.finish,0)
+    const [x,y]=crossing(f.progress)
+    near(marbleLens(f).x,x)
+    near(marbleLens(f).y,y-14*.93)
+    for(const [w,h] of sizes){
+      const lens=lensOfGlass(w,h,t)
+      assert.ok(lens.x-lens.r>0&&lens.x+lens.r<w&&lens.y+lens.r<h)
+    }
+  }
+  for(const t of [85.25,90,86,85.4,89.9]){
+    const arrived=position('november',t)
+    assert.equal(arrived.state.at,MILL)
+    assert.deepEqual(legal(arrived.state),[])
+    near(arrived.finish,t-hit.land)
+    assert.deepEqual(position('november',t,true),position('november',81,true))
+  }
+})
+
+test('The sails make a complete turn in frame, starting from rest only once the marble arrives',()=>{
+  near(sailPhase(-1),sailPhase(0))
+  near(sailPhase(.00001),sailPhase(0))
+  near(sailPhase(4.704)-sailPhase(0),Math.PI*2,.0015)
+  for(let i=0;i<286;i++)for(const [w,h] of sizes){
+    const f=finalView(w,h,hit.land+i/60)
+    inShot(f,vane(i/60,0,0),65)
+  }
+})
