@@ -26,6 +26,19 @@ test('The ten lights look back to August 1 before the October 6 release',()=>{
   assert.equal(shots.find(s=>s.id==='deluge').day,6)
 })
 
+test('The printed cut groups all 30 scenes and references the comparisons used in the film',()=>{
+  const pages=Object.values(descriptions).flatMap((row,i)=>row.section?[i]:[])
+  assert.deepEqual(pages,[0,5,10,15,20,25])
+  assert.equal(descriptions.eth.date,'Oct 26 & 29')
+  const {records}=JSON.parse(readFileSync(new URL('../research/2026-catalog.json',import.meta.url)))
+  const urls=Object.fromEntries(records.filter(r=>r.month===10)
+    .flatMap(r=>r.sources.map(({label,url})=>[label,url])))
+  assert.match(urls[descriptions.storm.source],/Verification_2026\.pdf#page=2$/)
+  assert.match(urls[descriptions.php.source],/^https:\/\/aws\.amazon\.com\//)
+  assert.match(urls[descriptions.diagnosis.source],/sm\.pdf#page=45$/)
+  assert.match(urls[descriptions.eth.source],/^https:\/\/www\.wired\.com\//)
+})
+
 const guide={title:'October 2026',format:'Landscape',cut:'new',duration:duration*1000,
   scenes:shots.map(({id,start},i)=>({id,number:i+1,...descriptions[id],
     start:start*1000,end:1000*(shots[i+1]?.start??duration)}))}

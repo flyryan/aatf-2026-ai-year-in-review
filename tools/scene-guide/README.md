@@ -16,11 +16,13 @@ Run these commands from the project root to export the landscape movie and updat
 npm run october
 uv run --with playwright python tools/overture-render.py --october --chapter
 python3 tests/october-render.py
-npm run review:guide
+npm run review:guide -- --pdf
 npm run review:guide:check
 ```
 
-For the phone movie, add `--portrait` to the renderer and the Python check. The note-taking guide uses the landscape movie. The builder uses FFmpeg, FFprobe and the project dependencies. It reads the chapter timings, `art/october/guide.json`, the story outline and the sources. The `at` field selects a thumbnail in seconds from the start of each scene. A flashback can use `date` to display an earlier date without moving the playback cue. The PDF link appears when the companion PDF exists.
+For the phone movie, add `--portrait` to the renderer and the Python check. The note-taking guide uses the landscape movie. The builder uses FFmpeg, FFprobe and the project dependencies. It reads the chapter timings, `art/october/guide.json`, the story outline and the sources. The `at` field selects a thumbnail in seconds from the start of each scene. Use `date` for a flashback or a later reaction. To link to a specific table or interview, set `source` to its exact label in one of that scene’s catalog records.
+
+The optional `--pdf` flag uses uv and Python 3.12 to generate a printable outline under `working/october/output/pdf/`. A `section` heading starts a new page with up to five scenes. The PDF uses the same frames and links as the interactive outline. Select a scene title to open the source. Review notes stay private. If the movie, timings, copy or catalog change, the next HTML build hides the old PDF link until you regenerate it.
 
 Run `npm run review:notes` to start the optional local receiver. Only one instance is needed. Reload the outline to merge any notes saved in this browser while the receiver was stopped. To test the full workflow against a temporary receiver and a fresh Chrome profile, run `npm run review:guide:check`. The smaller tests run in `npm test` without a video.
 

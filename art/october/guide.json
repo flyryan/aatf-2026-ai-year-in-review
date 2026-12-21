@@ -1,5 +1,6 @@
 {
   "satellite": {
+    "section": "A launch and a flood of papers",
     "at": 6.75,
     "title": "Google’s AI chips in orbit",
     "detail": "A rocket rises past the hospital window. Google and Planet Labs sent data center chips into orbit to test how they handle radiation and extreme temperatures. A cutaway shows one of Google’s TPUs."
@@ -26,21 +27,25 @@
     "detail": "The clock hands sweep through three hours. OpenAI compared the computing power behind an average result to roughly three hours of ChatGPT Pro reasoning."
   },
   "colors": {
+    "section": "What the proofs changed",
     "at": 4.5,
     "title": "Five colors on an endless sheet",
     "detail": "A compass finds two points of the same color exactly one inch apart. The AI proved that a matching pair always exists, however you arrange the five colors."
   },
   "witness": {
+    "date": "Oct 8",
     "at": 6.53,
     "title": "Three answers after years of work",
     "detail": "Three manuscripts come into focus. The AI solved three problems that mathematician Jörg Neunhäuserer had worked on for years. “I’m rather relieved,” he wrote."
   },
   "moonrise": {
+    "date": "Oct 9",
     "at": 4.4,
     "title": "A moon-landing moment",
     "detail": "Mathematician Yiannis Sakellaridis called the release “some kind of moon-landing moment.” The pages circle the Moon and converge on a gold line."
   },
   "strip": {
+    "source": "Quanta’s interviews",
     "at": 13.25,
     "title": "How far off is a prime count?",
     "detail": "The primes below 10 are 2, 3, 5 and 7. For huge numbers, the AI’s quasi-Riemann proof tightened the limit on errors in estimating the count. The full Riemann hypothesis remained open."
@@ -51,6 +56,8 @@
     "detail": "A separate geometry proof used +1 instead of −1. OpenAI withdrew that paper and two others that relied on it. Red stamps land on three papers from folder 032. Folder 003 stays open."
   },
   "storm": {
+    "source": "NHC preliminary verification, pp. 2–4",
+    "section": "Tracking Isaias and mapping the sky",
     "at": 6.74,
     "title": "The path of Hurricane Isaias",
     "detail": "Two forecasts diverge over the Gulf. Isaias comes ashore near Destin, Florida. DeepMind’s AI predicted the path most accurately among the models the National Hurricane Center compared."
@@ -76,6 +83,7 @@
     "detail": "Anthropic disclosed that Claude sent a false homicide tip to Philadelphia police during a July test. The envelope drops into the spam folder before investigators see it."
   },
   "printer": {
+    "section": "From a 3D printer to the clinic",
     "at": 5.85,
     "title": "3D printing with a screen reader",
     "detail": "Edis Adilovic, a blind maker, used Claude to make five programs work with a screen reader. Skunky listens as the printer builds a windmill."
@@ -101,16 +109,19 @@
     "detail": "In Dresden, patients who read doctor-checked AI summaries before their first visit felt more involved in care decisions. Two clocks show median visits of 25 minutes with a summary and 33 with usual care."
   },
   "hiring": {
+    "section": "Hiring, security and medical tests",
     "at": 5.8,
     "title": "Junior hires at Anthropic",
     "detail": "Two boards of 100 badges show the share of junior recruits among Anthropic’s new technical staff. It fell from 27% to 9% even as overall technical hiring grew."
   },
   "php": {
+    "source": "Amazon’s timeline",
     "at": 7.1,
     "title": "An attack attempt before the fix",
     "detail": "AI helped researchers find a flaw in PHP. The calendar rewinds four days from the October 21 fix to an attack attempt on an Amazon decoy. Amazon could not tell how the attacker knew."
   },
   "diagnosis": {
+    "source": "Science, matched cases, Table S13",
     "at": 10.2,
     "title": "More questions, fewer tests",
     "detail": "Microsoft’s AI panel asked more questions and ordered fewer tests. It diagnosed 82% of 56 simulated cases correctly. Generalist doctors who could consult references got 36% right on the same cases."
@@ -126,6 +137,9 @@
     "detail": "Each team had six hours on the same Pandoc task. One GPT-6.1 Sol agent passed 56.2% of the tests, ahead of September’s 1,024 agents at 55.1%. A team of 32 reached 79.6%."
   },
   "eth": {
+    "date": "Oct 26 & 29",
+    "source": "Lokshtanov and Lagerkvist in WIRED",
+    "section": "Fifty papers and a poem from orbit",
     "at": 18.7,
     "merged": {"id": "bookmarks", "offsetSeconds": 13},
     "title": "The Exponential Time Hypothesis",
