@@ -17,3 +17,20 @@ Each file below is a mono, 48 kHz, 16-bit FLAC excerpt from a [CC0](https://crea
 The brass desk bell uses Sojan's single strike, pitched down and layered with the resonance of a larger bell. The putter and cup come from separate takes so the ball can stay on the green for four seconds. For the nine pizzas, each of three impacts on a pizza box is paired once with each of three recordings of dough. The vinyl recording contains only a needle landing and surface noise. The four notes in the grooves are part of [November’s music](../music/README.md).
 
 Earlier recordings are credited in [July](../../july/foley/README.md), [September](../../september/foley/README.md), [October](../../october/foley/README.md) and [Riemann](../../riemann/foley/README.md).
+
+## Listening guide
+
+The [cue reader](../../../tools/november-audio/cues.mjs) samples the animation at 120 Hz. It also finds the instant a moving mark crosses a line between frames. The [effects mix](../../../tools/november-audio/foley.py) uses these positions to control pitch, speed, pressure and placement in stereo. Times below start with November’s first frame.
+
+| Time | What to follow |
+| --- | --- |
+| 0:01–0:14 | The speaker answers G, A, D. Listen for the catch on the back of the case, the changing harmonics along the copper and the flurry of 948 submissions beneath 13 falling sheets. |
+| 0:14–0:30 | Each of the three devices has a different voice. The clock ticks once per day on the first run and once per hour on the second. The hand stops on the same scale both times. |
+| 0:30–0:47 | The nib follows the signature. Rain continues as the hand hovers over the switch. Five lifts follow the practice grip. The last grip carries through to the factory. The bracket lands and bounces once. |
+| 0:47–1:13 | Three plans land, then the cover swings shut. A jet passes overhead after the route clears. Listen for the enamel of the first tile, the jaws releasing the nameplate, the glass and the filing stamp. |
+| 1:13–1:46 | The collapse takes the high frequencies away. Follow the last marble, each sail and the bright tip returning to the bearing. The second tile seats. Clock pulses excite the circuit board. The ticket tears free at 1:42 and the bell rings at 1:43.5. |
+| 1:46–4:32 | The [approved recording of Tomorrow](../../riemann/foley/README.md) runs throughout. The first reflections catch the bell. The choir holds through the last turn above the city. |
+| 4:32–4:55 | Two currents spiral around the camera. The brass ruler clicks through three doublings. The nameplate returns to the same slot. A harp descends on each dip in starlight. The two arpeggios meet on D. |
+| 4:55–5:14 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:10.2. Four picked notes play D, F♯, B and D. |
+| 5:14–5:28 | Ben moves with one switch and selects with the other. Follow the ball for four seconds, including one bank off the rail. The nine pizzas hit the box in time with the pizzicati. |
+| 5:28–5:40 | Listen for two pages turning. Again, the hand leaves the switch alone. The tray seats, five drops touch the surface and the motor carries on into December. |
