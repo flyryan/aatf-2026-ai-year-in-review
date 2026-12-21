@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {at} from '../src/september/stage.ts'
+import {survey} from '../src/october/sky/observatory.ts'
 import {deepMind,gfs,isaias,gulfFrame} from '../src/october/sky/weather.ts'
 
 test('The two 7 October 18 UTC forecasts stay separate from the observed track to Destin',()=>{
@@ -41,4 +42,20 @@ test('The forecast endpoints and the landfall stay in view alongside the caption
     }
     assert.ok(em*w/frame.width>=14)
   }
+})
+
+test('GALEX starts with the entire gap missing and fills it only once',()=>{
+  for(let y=160;y<=360;y+=2){
+    // The irregular strip and all six star masks lie between x=300 and 700.
+    let previous=-Infinity
+    for(let t=43;t<=53;t+=.05){
+      const x=survey(t).front(y)
+      assert.ok(x>=previous)
+      if(t<=46.58)assert.ok(x<300)
+      if(t>=50.15)assert.ok(x>700)
+      previous=x
+    }
+  }
+  assert.ok(survey(48.19).front(294)<516)
+  assert.ok(survey(48.48).front(294)>516)
 })
