@@ -80,7 +80,7 @@ test('The queue counts proposed fixes and never clears or approves them',()=>{
 })
 
 import {chase,centers,radius as watch,prototypesView} from '../src/november/workshop/prototypes.ts'
-import {angle,direction,pivot,radius as dialRadius,timeView,tip} from '../src/november/workshop/fermat.ts'
+import {angle,dialLight,direction,pivot,radius as dialRadius,timeView,tip} from '../src/november/workshop/fermat.ts'
 import {elapsed} from '../src/november/workshop/timing.ts'
 
 test('Each prototype receives its own cue, and the pet runs behind the hand on the LCD',()=>{
@@ -109,6 +109,8 @@ test('The second clock uses the original day scale and leaves the September hand
   for(let i=0;i<=360;i++)assert.equal(direction(23.3+i/60,false),angle(11*24))
   assert.deepEqual(elapsed(26.7),{september:264,november:30})
   assert.ok(Math.abs(direction(28,true)-Math.PI*1.25/6)<1e-10)
+  assert.equal(dialLight(29),1)
+  assert.equal(dialLight(29.25),0)
   for(const [w,h] of formats){
     for(const t of [23.31,25,26.7,27.7,28.87]){
       const f=timeView(w,h,t)
@@ -379,6 +381,7 @@ test('The copper glint meets the monitor and its brass dial registers with the f
 test('Printed labels keep a margin throughout each reading interval, including the orientation breakpoint',()=>{
   // The opposite corners of the lettering after each prop's tilt and perspective.
   const spans=[
+    [19,29.25,timeView,[[pivot[0]-84,pivot[1]-92],[pivot[0]+84,pivot[1]+92]]],
     [19.53,28.84,timeView,[[574,214],[814,298]]],
     [31.075,34.306,parisView,[[380,394],[592,454]]],
     [32.36,36,parisView,[[675,574],[765,601]]],

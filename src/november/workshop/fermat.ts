@@ -79,19 +79,18 @@ function dial(){
     const major=i%12===0,quarter=i%3===0
     const a=i*TAU/144
     edge(c,polar(a,major?86:quarter?89:92),polar(a,95),major?2.17:quarter?1.29:.62,major?bone:'#dcaf6d')
-    if(major){
-      const [x,y]=polar(a,69)
-      label(c,String(i/12),x,y+.48,15.9,'#fff2c4','700 Gotham')
-    }
   }
   for(let i=0;i<10;i++){
     const [x,y]=polar((i+.5)*TAU/10,103)
     screw(c,x,y,2.1,i)
   }
-  label(c,'DAYS',0,-42,10.5,'#ffe095','700 Gotham')
   oval(c,0,31,22,19,tint(c,0,14,0,48,'#07151a','#282024'),0,1.12,metal)
   return enamel=c.canvas
 }
+
+// The chapter ring remains engraved when the backlight goes out.
+// Clear its lettering before the nib fills the frame.
+export const dialLight=(t:number)=>1-ease(29.034,29.247,t)
 
 function casing(c:C,t:number){
   spot(c,-3,151,179,27,'#2e1713cd','#250f1300')
@@ -109,6 +108,13 @@ function casing(c:C,t:number){
   oval(c,2,4,112,112,copper(c,-76,-98,58,92),0,1.83,ink)
   oval(c,0,0,109,109,base,0,1.37,ink)
   c.drawImage(dial(),-536/4.7,-536/4.7,1072/4.7,1072/4.7)
+  alpha(c,dialLight(t),()=>{
+    for(let i=0;i<12;i++){
+      const [x,y]=polar(i*TAU/12,69)
+      label(c,String(i),x,y+.48,15.9,'#fff2c4','700 Gotham')
+    }
+    label(c,'DAYS',0,-42,10.5,'#ffe095','700 Gotham')
+  })
   c.save()
   c.beginPath();c.ellipse(0,31,21,18,0,0,TAU);c.clip()
   const {september,november}=elapsed(t)
