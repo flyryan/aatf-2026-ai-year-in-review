@@ -15,6 +15,12 @@ function script(card){
   return parts.join(' ')
 }
 
+test('The main diagnosis caption identifies the simulation before showing the scores',()=>{
+  const {lines,detail}=captions.diagnosis
+  assert.match(lines.join(' '),/56 simulated cases.*Microsoft’s AI.*doctors/)
+  assert.match(detail.join(' '),/Doctors got 36%.*AI got 82%/)
+})
+
 test('October’s dated headlines, timecodes, source buttons and accessible notes agree',()=>{
   const records=new Map(catalog.records.filter(r=>r.month===10).map(r=>[r.id,r]))
   const reader=readFileSync('october.html','utf8').split('data-sources="'+edit.start+'"')[1]

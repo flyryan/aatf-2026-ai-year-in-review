@@ -764,7 +764,7 @@ Keep the October 21 public fix in view as a second calendar rewinds four days to
 
 **17:57–18:09** · 12 seconds
 
-> Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.
+> In 56 simulated cases, Microsoft’s AI asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.
 
 Open a folder of simulated cases. Compare questions and tests per case, then turn the page to see which diagnoses were right. *Set the folder down. Mark the two comparisons. Turn the page and land two softer marks on the scores.* [Oct 22 · science.org](https://www.science.org/doi/10.1126/science.aeh7930)
 
