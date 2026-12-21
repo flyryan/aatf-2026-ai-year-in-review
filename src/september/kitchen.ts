@@ -4,7 +4,8 @@ import {grocer} from './grocer.ts'
 import type {Art,Shot} from './art.ts'
 import {room,unit} from './watch.ts'
 import {alpha,edge,set,at,flecks,source} from './stage.ts'
-import {axis,bin,lidView,location,scale,stand,retrieve,impact} from './reach.ts'
+import {cover} from './lid.ts'
+import {axis,bin,lidView,location,radius,scale,stand,retrieve,impact} from './reach.ts'
 
 type Move=ReturnType<typeof retrieve>
 const ink='#251d20',bronze='#613d28'
@@ -119,7 +120,6 @@ function reach(c:C,p:Move){
   shell(c,p.elbow,p.wrist,8.99,true)
   joint(c,...p.elbow,8.81)
   grip(c,p,false)
-  alpha(c,ease(201,235,p.carton[1]),()=>spot(c,p.carton[0],bin[1],19,6,'#040509d7','#141d2600'))
   milk(c,p)
   grip(c,p,true)
 }
@@ -138,64 +138,45 @@ function sideTable(c:C,t:number){
   c.restore()
 }
 
-function binBase(c:C){
+const hinge=lidView(0).point
+const farPin=hinge(radius,-3,0),nearPin=hinge(radius,3,0)
+function seat(c:C,t:number){
+  // Both halves turn together around the base. The lid stays on the
+  // same pin when the carton lands and when the cover seats.
+  function rock(start:number){
+    const dt=Math.max(0,t-start)
+    return Math.sin(dt*50)*Math.exp(-dt*16)
+  }
   c.save();c.translate(...bin)
+  c.translate(0,71);c.rotate(.013*rock(impact)-.007*rock(173.404));c.translate(0,-71)
+}
+function binBase(c:C,t:number,p:Move){
+  seat(c,t)
   spot(c,-12,69,65,21,'#562715b7','#50281454','#8e512100')
   spot(c,0,75,45,9,'#371913d8','#30100002')
-  oval(c,0,0,23,8.42,tint(c,-1,-8,1,8,'#10151b','#19211f','#4b453a'),0,2,'#22443b')
-  c.restore()
-}
-
-function cover(c:C,p:Move){
-  const {angle,depth,cap}=lidView(p.lid)
-  c.save()
-  c.translate(...bin);c.translate(22,0);c.rotate(angle);c.translate(-22,0)
-  const curve=Math.abs(depth)
-  const shell=tint(c,-24,0,24,0,'#173e39','#538873','#9eccac','#b3dec2','#72ab94','#37665b','#183d38')
-  const pull=()=>{
-    paint(c,'M-5 -8V-10Q-5-12-3-12H3Q5-12 5-10V-8',null,3.2,ink)
-    paint(c,'M-5 -8V-10Q-5-12-3-12H3Q5-12 5-10V-8',null,1.68,'#e2b46b')
-  }
-  if(depth<=0)pull()
-  // Only the front half of either rim can be seen past the metal skirt.
-  const band=new Path2D()
-  band.ellipse(0,-8,24,curve,0,Math.PI,0,true)
-  band.lineTo(24,0)
-  band.ellipse(0,0,24,curve,0,0,Math.PI)
-  band.closePath()
-  paint(c,band,shell,1.07,ink)
-  const trim=new Path2D()
-  trim.ellipse(0,-1.55,23.75,curve,0,.056,Math.PI-.056)
-  paint(c,trim,null,.85,'#ffe5a7')
-  // Keep a solid outer cap as it turns. The recessed gasket sits on
-  // the opposite face and comes into view only after the rim turns.
-  if(depth>0){
-    oval(c,0,cap,24,curve,tint(c,-16,-16,22,0,'#6d9a87','#c5e6c6','#86baa3','#38685d'),0,1,ink)
-    oval(c,0,cap,20,curve*.74,'#a9d3b73d',0,.54,'#407863')
-    oval(c,0,-8,7.5,depth/6,'#2c493fa1')
-    pull()
-  }else if(depth<0){
-    oval(c,0,cap,24,curve,'#284a43',0,1.1,ink)
-    oval(c,0,cap,21,curve*.88,'#213b36',0,.89,'#0e2524')
-    oval(c,0,cap,18,curve*.72,'#386759',0,.55,'#5cb295')
-  }
+  oval(c,0,0,24,9,tint(c,-24,-2,22,3,'#386357','#9ad3b0','#568a77','#234c43'),0,1.1,ink)
+  const mouth=oval(c,0,0,22.5,8.3,tint(c,-1,-8,1,8,'#346458','#141d1c','#1a2221','#494437'),0,.59,'#142e29')
+  alpha(c,p.lid*ease(158,219,p.carton[1]),()=>{
+    c.clip(mouth)
+    spot(c,p.carton[0]-bin[0],0,19,6,'#040509d7','#141d2600')
+  })
+  cover(c,p.lid)
   c.restore()
 }
 
 function binFront(c:C,t:number,p:Move){
-  c.save();c.translate(...bin)
-  const weight=pulse(t,impact,.058)+.5*pulse(t,173.404,.058)
-  c.translate(0,71);c.scale(1+.012*weight,1-.024*weight);c.translate(0,-71)
-  paint(c,'M-24 0C-20 12 17 12 24 0L21 66C20 78-19 78-21 66Z',
+  seat(c,t)
+  paint(c,'M-24 0A24 9 0 0 0 24 0L21 66C20 78-19 78-21 66Z',
     tint(c,-24,0,23,1,'#20463e','#558576','#7cb59d','#aadabe','#639a80','#386e62'),1.2,ink)
-  paint(c,'M-23 1C-18 11 18 11 23 1M-21 65C-17 73 16 73 21 65',null,1.37,'#e3e2bc')
-  paint(c,'M-22 3C-18 13 18 13 22 3M-21 67C-17 76 17 76 21 67',null,1.01,'#224137')
+  paint(c,'M-23 1A23 9 0 0 0 23 1M-21 65C-17 73 16 73 21 65',null,1.37,'#e3e2bc')
+  paint(c,'M-22 3A22 9 0 0 0 22 3M-21 67C-17 76 17 76 21 67',null,1.01,'#224137')
   paint(c,'M6 14L6 63',null,1.66,'#dbf3cf81')
   box(c,-7,12,14,5.4,2.5,'#163d39',1.1,'#21261e')
   oval(c,-3,14.6,1.68,1.43,p.lid?'#a7ffdb':'#ffe2a4')
+  edge(c,farPin,nearPin,5.6,ink)
+  edge(c,farPin,nearPin,4.23,'#6d6c72')
+  joint(c,...nearPin,3.07)
   c.restore()
-  cover(c,p)
-  joint(c,bin[0]+22,bin[1],3.6)
 }
 
 export const target=(w:number,h:number,t:number)=>at(room(w,h,t),314*unit,188*unit)
@@ -208,7 +189,7 @@ export const tidy:Shot=(c,w,h,t,a)=>{
   android(c,a,t,p)
   sideTable(c,t)
   grocer(c,t,a.grocer)
-  binBase(c)
+  binBase(c,t,p)
   reach(c,p)
   binFront(c,t,p)
   c.restore()
