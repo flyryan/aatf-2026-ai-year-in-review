@@ -118,3 +118,29 @@ test('The second clock uses the original day scale and leaves the September hand
     safe(timeView(w,h,30),tip(30))
   }
 })
+
+import {autograph,button,parisView,approach} from '../src/november/workshop/pledge.ts'
+import {capTop,fingertip} from '../src/november/workshop/stop.ts'
+
+test('The Paris pen writes on the cue and the finger never presses the switch',()=>{
+  assert.equal(autograph(30.67).progress,0)
+  assert.equal(autograph(32.01).progress,1)
+  for(let i=0;i<=78;i++){
+    const t=30.7+i/60
+    const nib=autograph(t)
+    assert.ok(nib.contact)
+    for(const [w,h] of formats)safe(parisView(w,h,t),[nib.x,nib.y])
+  }
+  for(let i=0;i<=206;i++){
+    const t=32.56+i/60
+    const [x,y]=fingertip(approach(t),t)
+    assert.ok(y+16<capTop)
+    if(t>=33.93){
+      assert.ok(Math.abs(x)<10)
+      for(const [w,h] of formats){
+        safe(parisView(w,h,t),[button[0]+x*.927,button[1]+y*.927])
+        safe(parisView(w,h,t),button)
+      }
+    }
+  }
+})
