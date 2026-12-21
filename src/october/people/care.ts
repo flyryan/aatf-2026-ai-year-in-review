@@ -2,7 +2,7 @@ import type {Shot} from '../art.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {sat,rand,fract} from '../../stage/math.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
-import {room,rectClip,sprite,brass,screw,tau,ebony,milk,blue,gilt} from './stage.ts'
+import {room,rectClip,sprite,brass,screw,tau,ebony,milk,blue,gilt,windowView} from './stage.ts'
 
 function reader(c:C,im:HTMLImageElement,t:number){
   spot(c,780,581,192,34,'#3b2719b8','#42271400')
@@ -94,8 +94,11 @@ export const patient:Shot=(c,w,h,t,a,low)=>{
   if(low)t=122.4
   const read=ease(113.48,116.47,t),pan=ease(116.19,118.14,t)
   const closer=ease(118.14,123.71,t)
-  room(c,w,h,a['people-clinic'],mix(776-11*read,511,pan),mix(334-12*read,215,pan),
-    mix(265-37*read,439,pan)-38*closer,mix(263-34*read,337,pan)-20*closer)
+  const down=ease(114.08,115.16,t),[x,y,sw,sh]=windowView(true)
+  room(c,w,h,a['people-clinic'],
+    mix(x,mix(776-11*read,511,pan),down),mix(y,mix(334-12*read,215,pan),down),
+    mix(sw,mix(265-37*read,439,pan)-38*closer,down),
+    mix(sh,mix(263-34*read,337,pan)-20*closer,down))
   leaves(c,t)
   alpha(c,ease(116.78,117.72,t),()=>board(c,t))
   // The nearer chair moves past the frame faster than the wall behind it.

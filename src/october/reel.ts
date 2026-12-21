@@ -12,6 +12,7 @@ import {track,captionAt} from './cards.ts'
 import {antenna,flyby} from './sky/craft.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis} from './people/index.ts'
+import {afternoon} from './people/stage.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
 import {library} from './library.ts'
 import {strip,axis} from './observatory.ts'
@@ -70,6 +71,7 @@ function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
     case 'printer':through(subject,subject,.082,.386);break
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
+    case 'patient':afternoon(c,layer,w,h,u);break
     case 'filing':through(subject,till(w,h,t),.085);break
     case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
     case 'eth':throughGlass(c,layer,w,h,t);break

@@ -2,7 +2,7 @@ import type {Shot} from '../art.ts'
 import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
 import {sat} from '../../stage/math.ts'
-import {room,rectClip,sprite,screw,milk,ebony} from './stage.ts'
+import {room,rectClip,sprite,screw,milk,ebony,windowView} from './stage.ts'
 
 const scale=.358,origin:Point=[278,237],contact:Point=[793,463],hole:Point=[824,466]
 
@@ -191,9 +191,12 @@ export const cornhole:Shot=(c,w,h,t,a,low)=>{
   const wide=ease(90.06,91.46,t)
   const end=ease(95.1,95.94,t)
   const accent=ease(93.18,93.56,t)*(1-ease(93.76,94.73,t))
-  const f=room(c,w,h,a['people-gym'],mix(mix(381,586,wide)-136*accent,799,end),
-    mix(mix(374,365,wide),449,end),mix(305+298*wide-196*accent,223,end),
-    mix(288+59*wide,168,end))
+  const up=ease(96.39,97.085,t),[x,y,sw,sh]=windowView(false)
+  const f=room(c,w,h,a['people-gym'],
+    mix(mix(mix(381,586,wide)-136*accent,799,end),x,up),
+    mix(mix(mix(374,365,wide),449,end),y,up),
+    mix(mix(305+298*wide-196*accent,223,end),sw,up),
+    mix(mix(288+59*wide,168,end),sh,up))
   alpha(c,1-sim,()=>{
     const robot=t>=92.5,dt=t-(robot?94.10:90.60)
     thrower(c,a[robot?'people-apollo':'people-player'],dt,robot)

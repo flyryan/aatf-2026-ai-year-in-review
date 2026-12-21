@@ -1,6 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {flight} from '../src/october/people/court.ts'
+import {camera,windowView} from '../src/october/people/stage.ts'
+
+test('the high gym window meets the clinic window with the same position and span',()=>{
+  for(const [w,h] of [[320,860],[412,847],[850,880],[1280,720],[2048,840]]){
+    function glass(clinic){
+      const [x,y,width,height]=windowView(clinic)
+      const f=camera(w,h,x,y,width,height)
+      return [x-f.left,y-f.top,clinic?167:107].map(v=>Math.round(v*w/f.width))
+    }
+    assert.deepEqual(glass(false),glass(true))
+  }
+})
 
 test('The demonstration and Apollo release at the hand, fly a parabola and brake at the hole',()=>{
   for(const robot of [false,true]){

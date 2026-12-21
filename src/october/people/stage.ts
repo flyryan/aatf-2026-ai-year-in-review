@@ -1,5 +1,5 @@
-import {type C, type Point, tint, oval, paint} from '../../overture/paint.ts'
-import {portrait, shot, lens, plate, edge} from '../../august/stage.ts'
+import {type C, type Point, ease, tint, oval, paint, spot} from '../../overture/paint.ts'
+import {portrait, shot, lens, plate, edge, alpha} from '../../august/stage.ts'
 import {source} from '../../overture/plates.ts'
 import type {Shot} from '../art.ts'
 
@@ -8,6 +8,25 @@ export const tau=Math.PI*2
 // A moving sign or folder can cover the neighbouring set while the two
 // rooms dissolve behind it. Leave the front surface completely opaque.
 export type Foreground=(...args:[...Parameters<Shot>,behind?:()=>void])=>void
+
+// The afternoon sun comes through two very different rooms. Match the
+// width of the openings and the intersection of their window bars.
+export function windowView(clinic:boolean):[number,number,number,number]{
+  const k=clinic?167/107:1
+  return [clinic?829:812,clinic?172:215,144*k,126*k]
+}
+export function afternoon(c:C,layer:C,w:number,h:number,u:number){
+  const blend=ease(.497,.659,u)
+  alpha(c,blend,()=>c.drawImage(layer.canvas,0,0))
+  const [x,y,sw,sh]=windowView(false),f=camera(w,h,x,y,sw,sh)
+  const k=w/f.width
+  alpha(c,ease(.25,.555,u)*(1-ease(.555,.88,u)),()=>{
+    c.globalCompositeOperation='screen'
+    const cx=(x-f.left)*k,cy=(y-f.top)*k
+    spot(c,cx,cy,183*k,158*k,'#ffedb4','#ffdc9180','#f8a04b16','#ff902300')
+    spot(c,cx-12*k,cy+39*k,84*k,96*k,'#fff7d0','#ffeab394','#ffa73900')
+  })
+}
 
 // Compose in plate coordinates (1,000 wide). The action box is kept clear
 // of the caption rail on desktop and below the copy on a narrow screen.
