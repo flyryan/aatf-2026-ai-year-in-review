@@ -88,6 +88,39 @@ test('The pickup, river and spire keep moving in stereo and on one speaker',()=>
   assert.ok(Math.max(Math.abs(month.at(-1)),Math.abs(month.at(-2)))<.004)
 })
 
+test('The same rain rises under the bell, holds through the arch and softens behind glass',()=>{
+  const bell=presentation(crossing.bell)
+  assert.equal(times.riemann-bell,2.5)
+  const lead=decode('art/november/foley/rain-lead.flac',0,2.9)
+  const opening=decode('art/riemann/foley/rain.flac',0,5.5)
+  assert.ok(correlation(slice(lead,2.6,2.8),slice(opening,.1,.3))>.999)
+  const rain=new Float32Array(frame(8))
+  rain.set(opening,frame(2.5))
+  rain.set(lead)
+  // Project 100 ms of the mix onto the recorded patter. First
+  // differences suppress the orchestra. The open-air filters delay
+  // the high frequencies by one sample at this analysis rate.
+  function strength(t) {
+    let energy=0,matched=0
+    for(let i=frame(t);i<frame(t+.1)-channels;i++) {
+      const k=frame(bell)+i+channels
+      const drop=rain[i+channels]-rain[i]
+      energy+=drop*drop
+      matched+=drop*(month[k+channels]-month[k])
+    }
+    return matched/energy
+  }
+  const outside=strength(3)
+  assert.ok(outside>1 && strength(.4)>.4*outside && strength(1)>outside)
+  // A second attack at the original edit would either leave a gap
+  // or double the level before the standalone fade completes.
+  for(let i=21;i<=29;i++) {
+    const ratio=strength(i/10)/outside
+    assert.ok(ratio>.7 && ratio<1.3,'Rain at '+(bell+i/10))
+  }
+  assert.ok(strength(6.3)>.7*outside && strength(6.9)>.3*outside && strength(7.6)<.15*outside)
+})
+
 test('Tao, the room decay, the chirp and the rest of Tomorrow retain their approved timing',()=>{
   assert.equal(times.unforced-times.riemann,rh.duration)
   const approved=decode('public/riemann/score.m4a',0,rh.duration)

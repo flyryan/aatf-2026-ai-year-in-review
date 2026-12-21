@@ -33,6 +33,33 @@ decode, save = score.s.j.decoded, score.orch.parts.save
 master, limit = score.october.july.master, score.october.july.limited
 
 
+def rain_lead():
+    # Start on the bell. The next 400 ms in the continuous field take
+    # cover the standalone print's 220 ms fade from silence.
+    lead = decode(foley.folder/"rain-lead.flac").astype(float)
+    rain = decode(root/"art/riemann/foley/rain.flac").astype(float)
+    before = round(2.5*sr)
+    overlap = len(lead)-before
+    assert np.array_equal(lead[before+sr//10:],rain[sr//10:overlap])
+    # Match the open-air microphone filters and channel levels in
+    # riemann-mix.stereo_room. Both loudest 50 ms windows are before
+    # the glass. Tomorrow's master adds 1.4 dB to the room bus.
+    outside = score.o.band(rain[:4*sr],102,8530)
+    outside *= foley.ease(score.s.time(4)/.22)[:,None]
+    level = foley.october.sep.july["level"]
+    gain = 10**((-31.4+1.4)/20) / np.array([level(x) for x in outside.T])
+    delta = score.o.band(lead,102,8530)
+    # Ride the rain over the last of the strings and the river wake.
+    # Settle at the printed level before reaching the original edit.
+    t = np.arange(len(lead))/sr
+    delta *= (foley.ease(t/.8)*(1+.48*foley.ease((2.33-t)/1.25)))[:,None]
+    # Fill only what the print leaves out, so no drop sounds twice.
+    delta[before:] -= outside[:overlap]
+    delta = score.o.band(delta*gain,27,15800)
+    assert np.max(abs(delta[-sr//20:])) < 1e-8
+    return before, delta
+
+
 def stereo(path, seconds):
     data = subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries", "stream=time_base,duration_ts,channels",
@@ -88,7 +115,13 @@ def dub(sound, stage):
     release, guard = 2*1024, 384
     bus[-release:-guard] *= score.s.smooth(np.linspace(1,0,release-guard))[:,None]
     bus[-guard:] = 0
-    return office.extend(bus, sound[:len(bus)], sheet["inserts"], city)
+    chapter, effects = office.extend(bus, sound[:len(bus)], sheet["inserts"], city)
+    before, delta = rain_lead()
+    onset = (shots["riemann"]+2)*sr-before
+    chapter[onset:onset+len(delta)] += delta
+    effects[onset:onset+len(delta)] += delta
+    cut = (river+start)*sr-before
+    return chapter, effects, bus, (cut,cut+len(delta))
 
 
 def digest(path, seconds, at=0):
@@ -110,23 +143,29 @@ def size_with_opening(path):
     return path.stat().st_size + intro.stat().st_size - replaced
 
 
-def assemble(chapter):
+def write_film(wav, chapter):
+    subprocess.run([
+        *ffmpeg, "-t", str(start-2), "-i", str(october), *score.october.raw,
+        "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1", "-c:a", "pcm_s24le",
+        "-metadata", "comment="+credit, str(wav)
+    ], input=chapter.astype("<f4").tobytes(), check=True)
+
+
+def assemble(chapter, original, rain):
     # Stream the lossless prefix. Never decode and re-encode last
     # month's AAC. Check both deliverables before replacing either.
     with TemporaryDirectory(dir=out) as folder:
         wav, aac = Path(folder)/"review.wav", Path(folder)/"review.m4a"
-        subprocess.run([
-            *ffmpeg, "-t", str(start-2), "-i", str(october), *score.october.raw,
-            "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1", "-c:a", "pcm_s24le",
-            "-metadata", "comment="+credit, str(wav)
-        ], input=chapter.astype("<f4").tobytes(), check=True)
+        baseline = Path(folder)/"original.wav"
+        write_film(wav, chapter)
+        write_film(baseline, original)
         stereo(wav, start+duration)
         assert digest(wav, start-2) == digest(october, start-2)
         assert digest(wav, duration, start) == digest(out/"November-Preview.wav", duration)
         river, city = shots["riemann"], shots["unforced"]
         unchanged = city-river-wash-pickup
         assert digest(wav, unchanged, start+river+wash) == digest(riemann, unchanged, wash)
-        encode(wav, aac, sheet, credit, sr)
+        encode(baseline, wav, aac, sheet, rain, credit, sr)
         stereo(aac, start+duration)
         maximum = size_with_opening(aac)
         print(f"At most {maximum} bytes including Previously", flush=True)
@@ -149,10 +188,13 @@ if __name__=="__main__":
     if not args.cache_music:
         score.record()
     picture = foley.picture()
-    chapter, fx = dub(foley.effects(picture,tail),picture["stage"])
+    chapter, fx, original, rain = dub(foley.effects(picture,tail),picture["stage"])
     assert chapter.shape == fx.shape == ((duration+2)*sr,2)
     assert np.max(np.abs(chapter)) < .84 and np.isfinite(chapter).all()
-    save(out/"November-Foley.wav",fx[2*sr:])
-    save(out/"November-Preview.wav",chapter[2*sr:])
+    with TemporaryDirectory(dir=out) as folder:
+        for stem, track in [("November-Foley.wav",fx), ("November-Preview.wav",chapter)]:
+            file = Path(folder)/stem
+            save(file,track[2*sr:])
+            file.replace(out/stem)
     if args.master:
-        assemble(chapter)
+        assemble(chapter, original, rain)

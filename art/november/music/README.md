@@ -40,7 +40,7 @@ Omit `--master` for a chapter audition. Add `--cache-music` to reuse the two mai
 
 The master preserves October’s first 19:30 sample for sample. The pickup enters two seconds before November. Only the first 690 ms and last 912.5 ms of Tomorrow overlap the new recordings. The mixer checks the rest against the approved master after writing the WAV.
 
-The 25:28 authoring cut is a 24-bit stereo WAV at `working/november/review.wav`. The player uses `public/november/review.m4a`, a 48 kHz fast-start AAC-LC file at 128 kbps. The [encoder](../../../tools/november-audio/player.py) encodes the WAV with and without the two desk passages. It copies the original packets between the desk edits, including all of Tomorrow, switching to the longer take on identical AAC frames. The AAC measures −17.9 LUFS and −1.7 dBTP overall, −18.0 LUFS and −2.7 dBTP for November. The full cut with Previously runs 26:00.
+The 25:28 authoring cut is a 24-bit stereo WAV at `working/november/review.wav`. The player uses `public/november/review.m4a`, a 48 kHz fast-start AAC-LC file at 128 kbps. The [encoder](../../../tools/november-audio/player.py) prints both the original performance and the version with the two desk passages and the earlier rain. It switches between them on identical AAC frames, preserving the original packets outside those three edits. The AAC measures −17.9 LUFS and −1.7 dBTP overall, −18.0 LUFS and −2.7 dBTP for November. The full cut with Previously runs 26:00.
 
 ## Continue into December
 

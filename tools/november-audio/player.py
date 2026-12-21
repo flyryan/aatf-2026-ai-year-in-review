@@ -1,8 +1,8 @@
-"""Keep the original AAC outside the two desk edits.
+"""Keep the original AAC outside the desk edits and the river approach.
 
 The encoder allocates bits according to previous frames. Even an insertion
 of an exact number of AAC frames can change the sound of the interview a
-minute later. Encode both timelines from the same lossless print and switch
+minute later. Encode both timelines from their lossless prints and switch
 between them where the two encoders produce an identical overlap frame.
 """
 import json
@@ -17,26 +17,22 @@ def packets(path):
     return {p["pts"]:p["data_hash"] for p in json.loads(data)["packets"]}
 
 
-def encode(wav, target, sheet, credit, sr):
+def encode(baseline, wav, target, sheet, rain, credit, sr):
     original = target.with_name("original.m4a")
     extended = target.with_name("extended.m4a")
-    # The editorial marks are on half seconds. Drop those blocks for
-    # the first performance, leaving the second complete.
-    cuts, omit, added = [], [], 0
+    # Start and stop are sample positions in the original film. The
+    # river approach replaces audio in place. Only the desks add time.
+    cuts, added = [(*rain,0)], 0
     for cue in sheet["inserts"]:
         at = sheet["start"]+cue["at"]
         length = cue["seconds"]
         assert (2*at)%1 == 0 and (length*sr)%1024 == 0
-        begin, end = at+added, at+added+length
-        omit.append(f"gte(t,{begin})*lt(t,{end})")
-        cuts.append((round(at*sr),length*sr))
+        cuts.append((round(at*sr),round(at*sr),length*sr))
         added += length
-    keep = f"asetnsamples=n={sr//2}:p=0,aselect='not({'+'.join(omit)})',asetpts=N/SR/TB"
     codec = ["-c:a", "aac", "-profile:a", "aac_low", "-b:a", "128k"]
     subprocess.run([
-        "ffmpeg","-v","error","-nostdin","-i",str(wav),
-        "-map","0:a","-af",keep,*codec,str(original),
-        "-map","0:a",*codec,str(extended)
+        "ffmpeg","-v","error","-nostdin","-i",str(baseline),"-i",str(wav),
+        "-map","0:a",*codec,str(original),"-map","1:a",*codec,str(extended)
     ], check=True)
     base, edit = packets(original), packets(extended)
     end = (sheet["start"]+sheet["duration"]-added)*sr
@@ -64,9 +60,10 @@ def encode(wav, target, sheet, credit, sr):
         expected.extend(frames[k] for k in range(first or -1024,stop,1024))
 
     cursor = offset = 0
-    for at,length in cuts:
-        left = match(at,offset,-1)
-        right = match(at,offset+length,1)
+    for start,stop,length in sorted(cuts):
+        left = match(start,offset,-1)
+        right = match(stop,offset+length,1)
+        assert cursor <= left <= right
         copy(original,base,cursor,left)
         copy(extended,edit,left+offset,right+offset+length)
         cursor,offset = right,offset+length

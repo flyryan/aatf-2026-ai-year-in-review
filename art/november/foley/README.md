@@ -1,6 +1,6 @@
 # November location recordings
 
-Each file below is a mono, 48 kHz, 16-bit FLAC excerpt from a [CC0](https://creativecommons.org/publicdomain/zero/1.0/) recording. The in and out points are in seconds at the recording's original speed. Only the stereo mix plays in the film.
+Each file below is a 48 kHz, 16-bit FLAC excerpt from a [CC0](https://creativecommons.org/publicdomain/zero/1.0/) recording. The rain keeps the original stereo image. The other excerpts are mono. The in and out points are in seconds at the recording's original speed. Only the stereo mix plays in the film.
 
 | File | Recording | Source interval |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Each file below is a mono, 48 kHz, 16-bit FLAC excerpt from a [CC0](https://crea
 | `cradle.flac` | [Phone Hangup.wav by ThunderQuads](https://freesound.org/people/ThunderQuads/sounds/467200/) | [HQ MP3](https://cdn.freesound.org/previews/467/467200_9871357-hq.mp3), 0.069–0.920 |
 | `tape.flac` | [Ticker Tape Machine FF651 by martinimeniscus](https://freesound.org/people/martinimeniscus/sounds/199483/) | [HQ MP3](https://cdn.freesound.org/previews/199/199483_2320755-hq.mp3), 16.200–19.600 |
 | `clapper.flac` | [Ship Bell Single Ring by Sojan](https://freesound.org/people/Sojan/sounds/353233/) | [HQ MP3](https://cdn.freesound.org/previews/353/353233_5477651-hq.mp3), 0.063–2.483 |
+| `rain-lead.flac` | [Gentle Rain from Window by YostPeter](https://freesound.org/people/YostPeter/sounds/523405/) | [HQ MP3](https://cdn.freesound.org/previews/523/523405_8448725-hq.mp3), 2.500–5.400 |
 | `needle.flac` | [Vinyl Needle Drop by eclectic-kitty](https://freesound.org/people/eclectic-kitty/sounds/757639/) | [HQ MP3](https://cdn.freesound.org/previews/757/757639_13041382-hq.mp3), 2.505–6.970 |
 | `putter.flac` | [putt by 170129](https://freesound.org/people/170129/sounds/408260/) | [HQ MP3](https://cdn.freesound.org/previews/408/408260_7906405-hq.mp3), 1.136–1.573 |
 | `cup.flac` | [golf_putting by inbeeld](https://freesound.org/people/inbeeld/sounds/21878/) | [HQ MP3](https://cdn.freesound.org/previews/21/21878_119168-hq.mp3), 0.364–1.324 |
@@ -33,7 +34,8 @@ The [cue reader](../../../tools/november-audio/cues.mjs) samples the animation a
 | 0:47–1:04 | Three plans land, then the cover swings shut. A jet passes overhead after the route clears. Listen for the enamel of the first tile. |
 | 1:04–1:21 | The harp follows two reflections on the chip and the manifest. A pencil traces the route. The jaws release the nameplate at 1:12.5. The glass and the filing stamp belong to the following story. |
 | 1:21–1:54 | The collapse takes the high frequencies away. Follow the last marble, each sail and the bright tip returning to the bearing. The second tile seats. Clock pulses excite the circuit board. The ticket tears free at 1:50 and the bell rings at 1:51.5. |
-| 1:54–4:40 | The [approved recording of Tomorrow](../../riemann/foley/README.md) runs throughout. The first reflections catch the bell. The choir holds through the last turn above the city. |
+| 1:51.5–1:59.2 | The rain rises under the bell. Its final 400 ms overlap the opening of [Tomorrow](../../riemann/foley/README.md) in the same recording. The mixer fills in the original fade so each drop sounds once. Listen for the rain softening as the camera passes through the glass. |
+| 1:54–4:40 | The [approved recording of Tomorrow](../../riemann/foley/README.md) runs throughout. The choir holds through the last turn above the city. |
 | 4:40–4:53.5 | Two currents spiral around the camera. The brass ruler clicks through three doublings. |
 | 4:53.5–5:04 | The same room tone returns. Two telephone recordings mark the connection and the handset touching the cradle. Picked strings follow the two lights. The nameplate returns to its slot at 5:02.5. |
 | 5:04–5:11 | A harp descends on each dip in starlight. The two arpeggios meet on D. |
