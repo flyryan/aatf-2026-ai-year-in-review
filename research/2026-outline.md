@@ -840,7 +840,7 @@ NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice M�
 
 ### Asana’s browser agent cataloged 32 books in about four minutes
 
-In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing. [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
+Asana asked GPT-6 Astra to look for wasted work in its browser agent. It spotted that the agent kept paying to send the same web pages and screenshots back to the model. In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing. [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
 
 ### GPT-6 Astra answered 49 of 50 theoretical physics research questions correctly
 

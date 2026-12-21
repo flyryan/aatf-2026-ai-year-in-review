@@ -63,7 +63,7 @@
   "books": {
     "at": 7.1,
     "title": "32 books in about four minutes",
-    "detail": "Asana timed its AI looking up six facts per book. A job that took over 22 minutes fell to about four. Reusing browsing history and switching models cut estimated costs from over $36 to 47 cents a run."
+    "detail": "GPT‑6 Astra found that Asana’s AI kept resending web pages. Reusing earlier work and switching models cut the estimated cost of cataloging 32 books from over $36 to 47 cents. The job took four minutes instead of 22."
   },
   "physics": {
     "at": 7.14,

@@ -109,8 +109,8 @@
     ],
     "detailAt": 84.6,
     "detail": [
-      "For huge numbers, how",
-      "accurate are our estimates?"
+      "How well can we estimate",
+      "larger prime counts?"
     ],
     "action": "A light sweeps past 1 through 9. The four primes, 2, 3, 5 and 7, glow gold. Two glass edges close in on a line of stars.",
     "follow": {
@@ -172,22 +172,23 @@
   "books": {
     "stamp": "Browser test  ·  October 8",
     "lines": [
-      "Asana’s AI reused",
-      "its browsing history.",
-      "+Looking up 32 books took",
+      "GPT‑6 found that",
+      "Asana’s AI kept",
+      "resending web pages.",
+      "+Cataloging 32 books took",
       "four minutes instead of 22."
     ],
     "action": "The agent looked up six facts per book. Estimated model costs fell from at least $36.21 per run to $1.24 after it reused browsing history, then to 47 cents on a new model."
   },
   "physics": {
-    "stamp": "TheoPhysEval  ·  October 9",
+    "stamp": "TheoPhysEval test  ·  October 9",
     "lines": [
-      "GPT‑6 Astra got",
-      "*49 of 50 right",
-      "on a test of",
-      "unpublished research",
-      "problems in",
-      "theoretical physics."
+      "GPT‑6 Astra scored",
+      "*49 out of 50",
+      "on unpublished",
+      "physics problems,",
+      "from fluid flow",
+      "to black holes."
     ],
     "action": "The notebook shows the one problem it missed. Find an equation that fits a curve. The physicists knew the answers in advance."
   },
@@ -272,16 +273,16 @@
   "php": {
     "stamp": "PHP  ·  October 21",
     "lines": [
-      "AI helped find",
-      "a flaw in PHP,",
+      "AI helped researchers",
+      "find a flaw in PHP,",
       "which powers websites."
     ],
     "detail": [
       "Amazon saw an attack",
       "attempt four days before",
-      "the fix."
+      "public disclosure."
     ],
-    "detailAt": 198.5,
+    "detailAt": 198.82,
     "action": "The calendar turns back four days from the public fix on October 21. Someone tried to exploit the flaw on an Amazon decoy on October 17. Amazon could not establish how the attacker knew.",
     "quiet": true
   },
@@ -294,8 +295,9 @@
       "tests than doctors."
     ],
     "detail": [
-      "Doctors got 36% right.",
-      "The AI panel got 82%."
+      "Doctors got 36% of",
+      "diagnoses right.",
+      "The AI got 82%."
     ],
     "detailAt": 210.6,
     "action": "The case file shows averages per simulation. Generalist doctors asked 8.4 questions and ordered 12.1 tests. The AI simulated a panel of doctors, asked 29.1 questions and ordered 7.7 tests."

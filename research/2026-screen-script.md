@@ -680,7 +680,7 @@ Follow the pages toward the Moon. Their paths converge into a single gold line a
 
 **15:55–16:11** · 16 seconds
 
-> Four primes lie below 10. For huge numbers, how accurate are our estimates? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
+> Four primes lie below 10. How well can we estimate larger prime counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
 
 Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained. *Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
@@ -704,13 +704,13 @@ Open on the holes in the survey. A sweep of light fills them, leaving a fine pat
 
 **16:38–16:47** · 9 seconds
 
-> Asana’s AI reused its browsing history. Looking up 32 books took four minutes instead of 22.
+> GPT‑6 found that Asana’s AI kept resending web pages. Cataloging 32 books took four minutes instead of 22.
 
 Stars become 32 books. Six entries appear for each. The receipt shows the cost per run as Asana reuses work and changes models. *Let the books settle in eight beats. Give each cost a distinct paper strike.* [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
 
 **16:47–16:56** · 9 seconds
 
-> GPT‑6 Astra got 49 of 50 right on a test of unpublished research problems in theoretical physics.
+> GPT‑6 Astra scored 49 out of 50 on unpublished physics problems, from fluid flow to black holes.
 
 A notebook opens to the curve from the paper. The pencil checks 49 answers and marks the missed problem. *Match five bursts of graphite to the strokes and let the last mark land alone.* [Oct 9 · arXiv](https://arxiv.org/abs/2610.16733v1)
 
@@ -758,13 +758,13 @@ At Anthropic, highlight junior recruits in two groups of 100 technical hires. *K
 
 **17:47–17:57** · 10 seconds
 
-> AI helped find a flaw in PHP, which powers websites. Amazon saw an attack attempt four days before the fix.
+> AI helped researchers find a flaw in PHP, which powers websites. Amazon saw an attack attempt four days before public disclosure.
 
 Keep the October 21 public fix in view as a second calendar rewinds four days to the attempted attack. *Four measured clicks run backward. A brass latch catches below the dates.* [Oct 21 · OpenAI](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/)
 
 **17:57–18:09** · 12 seconds
 
-> Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% right. The AI panel got 82%.
+> Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.
 
 Open a folder of simulated cases. Compare questions and tests per case, then turn the page to see which diagnoses were right. *Set the folder down. Mark the two comparisons. Turn the page and land two softer marks on the scores.* [Oct 22 · science.org](https://www.science.org/doi/10.1126/science.aeh7930)
 

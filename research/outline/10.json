@@ -129,7 +129,7 @@
         "order": 9,
         "option": 2,
         "seconds": 16,
-        "line": "Four primes lie below 10. For huge numbers, how accurate are our estimates? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
+        "line": "Four primes lie below 10. How well can we estimate larger prime counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
         "move": "Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained.",
         "sound": "Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap."
       },
@@ -184,7 +184,7 @@
     },
     {
       "title": "Asana’s browser agent cataloged 32 books in about four minutes",
-      "copy": "In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing.",
+      "copy": "Asana asked GPT-6 Astra to look for wasted work in its browser agent. It spotted that the agent kept paying to send the same web pages and screenshots back to the model. In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing.",
       "refs": [
         "book-search"
       ],
@@ -192,7 +192,7 @@
         "order": 13,
         "option": 23,
         "seconds": 9,
-        "line": "Asana’s AI reused its browsing history. Looking up 32 books took four minutes instead of 22.",
+        "line": "GPT‑6 found that Asana’s AI kept resending web pages. Cataloging 32 books took four minutes instead of 22.",
         "move": "Stars become 32 books. Six entries appear for each. The receipt shows the cost per run as Asana reuses work and changes models.",
         "sound": "Let the books settle in eight beats. Give each cost a distinct paper strike."
       }
@@ -207,7 +207,7 @@
         "order": 14,
         "option": 12,
         "seconds": 9,
-        "line": "GPT‑6 Astra got 49 of 50 right on a test of unpublished research problems in theoretical physics.",
+        "line": "GPT‑6 Astra scored 49 out of 50 on unpublished physics problems, from fluid flow to black holes.",
         "move": "A notebook opens to the curve from the paper. The pencil checks 49 answers and marks the missed problem.",
         "sound": "Match five bursts of graphite to the strokes and let the last mark land alone."
       }
@@ -330,7 +330,7 @@
         "order": 22,
         "option": 5,
         "seconds": 10,
-        "line": "AI helped find a flaw in PHP, which powers websites. Amazon saw an attack attempt four days before the fix.",
+        "line": "AI helped researchers find a flaw in PHP, which powers websites. Amazon saw an attack attempt four days before public disclosure.",
         "move": "Keep the October 21 public fix in view as a second calendar rewinds four days to the attempted attack.",
         "sound": "Four measured clicks run backward. A brass latch catches below the dates."
       },
@@ -348,7 +348,7 @@
         "order": 23,
         "option": 14,
         "seconds": 12,
-        "line": "Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% right. The AI panel got 82%.",
+        "line": "Microsoft’s AI panel asked more questions and ordered fewer tests than doctors. Doctors got 36% of diagnoses right. The AI got 82%.",
         "move": "Open a folder of simulated cases. Compare questions and tests per case, then turn the page to see which diagnoses were right.",
         "sound": "Set the folder down. Mark the two comparisons. Turn the page and land two softer marks on the scores."
       },
