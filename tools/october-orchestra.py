@@ -2,18 +2,20 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""Perform Sunlight, Returned, with the film's sampled orchestra and a glass synthesizer.
+"""Perform Sunlight, Returned, from the pickup through the northern lights.
 
-All score positions are zero-based quarter notes. Only the conductor changes
-tempo. No recorded sound is stretched to make it fit the picture.
+The lead sheet is in 4/4. The conductor and each section count from zero,
+using quarter notes for entries and bars for the larger changes of colour.
 """
-from pathlib import Path
 import json
+import re
 import runpy
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-from scipy import signal
+from scipy import ndimage, signal
+from scipy.interpolate import PchipInterpolator
 
 july = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("july-mix.py"))))
 orch, s, sr = july.orchestra, july.s, july.sr
@@ -23,47 +25,93 @@ score = root / "art/october"
 out = root / "working/october/mix"
 sheet = json.loads((score / "cues.json").read_text())
 duration = sheet["duration"]
-bars, tune = orch.read_sheet(score / "music.abc", 144, 137)
+bars, tune = orch.read_sheet(score / "music.abc", 144, 187)
 notes = {
     **orch.names,
-    "A/C#": (37, 45, 52, 61, 64, 69, 73),
-    "D/A": (33, 50, 57, 62, 64, 66, 69),
+    "A/C#": (37, 49, 52, 57, 61, 64, 69),
+    "D/A": (33, 45, 50, 57, 62, 66, 69),
+    "D/F#": (30, 42, 50, 57, 62, 66, 69),
     "Bm/A": (33, 47, 54, 59, 62, 66, 71),
     "F#m7": (30, 49, 54, 57, 61, 64, 69),
     "Em/B": (35, 47, 52, 55, 62, 64, 71),
+    "E7/G#": (32, 44, 52, 59, 62, 64, 68),
+    "F#m/A": (33, 45, 54, 57, 61, 66, 69),
+    "D7/C": (36, 45, 50, 57, 62, 66, 69),
+    "G/B": (35, 47, 50, 59, 62, 67, 71),
+    "Gm/Bb": (34, 46, 50, 58, 62, 67, 70),
+    "A7": (33, 45, 52, 55, 61, 64, 69),
+    "A7sus": (33, 45, 52, 55, 62, 64, 69),
 }
-# The same bar lines carry the rise across each cut. The high voices
-# leave during the storm, false police tip, PHP report and quotation.
+# Keep the four additional VSCO sections in the shared sample directory.
+samples = root / "working/riemann/samples"
+sections = {
+    "clarinet": ("Woodwinds/Clarinet/susLong", .17),
+    "oboe": ("Woodwinds/Oboe/Vib", -.14),
+    "trombone": ("Brass/Tenor Trombone/sus", .28),
+    "tuba": ("Brass/Tuba/sus", .075),
+}
+
+
+def seats():
+    # The July library includes a forte layer. Use a different take from the
+    # supporting horns so the two lines can meet on the same pitch.
+    orch.library["horn-forte"] = (orch.library["horn"][0], "v3", -.23)
+    orch.banks["horn-forte"] = {
+        note: [path for path in pl.register["horn"][note] if "_v3_" in path.stem]
+        for note in orch.banks["horn"]
+    }
+    for name, (path, pan) in sections.items():
+        bank = orch.banks[name] = {}
+        orch.library[name] = (path, "", pan)
+        for wav in sorted((samples / path).glob("*.wav")):
+            pitch = re.search(r"_([A-G])(#?)(\d)_", wav.stem)
+            key = "C D EF G A B".index(pitch[1]) + len(pitch[2]) + 12 * (int(pitch[3]) + 2)
+            bank.setdefault(key, []).append(wav)
+        if not bank:
+            raise FileNotFoundError(f"Missing {name}. Run python3 -B tools/october-samples.py first.")
+
+
+# The offset from 150 BPM changes smoothly. Leave the three bars shared
+# with September and the full-speed passages on the original pulse.
+marks = {
+    3: 5, 12.375: 20, 16: 26, 19: 31, 48: 77.4,
+    51: 82, 61: 98, 67: 107, 72.5: 116, 78: 125, 83.5: 134,
+    89: 143, 93.5: 150, 98: 157, 102: 163, 187: 299,
+}
+rubato = PchipInterpolator(list(marks), [seconds - 1.6*bar for bar, seconds in marks.items()])
+
+
+def clock(quarter):
+    if quarter < 12:
+        return quarter * 60 / 144
+    return quarter * .4 + float(rubato(quarter / 4))
+
+
+# Bow pressure, instrumentation and stereo width follow the same phrases.
 arcs = [
     (-1, .77), (1, .96), (2, 1), (3, .94), (5, .87), (6, .98), (7, .84), (9, .76), (11, .79),
-    (13, .9), (15, .94), (18, 1.1), (19, 1.01), (22, .85), (23, .66),
-    (24, .47),
-    (25, .5), (27, .51), (29, .64), (30, .64), (32, .91), (34, .99),
-    (37, .81), (39, .84), (41, .98), (43, .74), (44, .44), (46, .39),
-    (48, .44), (49, .52), (51, .84), (52, .86), (54, .62), (56, .69),
-    (58, .85), (60, .96), (63, 1.07), (65, .87), (66, .52), (68, .53),
-    (71, .81), (74, .76), (76, .62),
-    (78, .56), (80, .44), (83, .57), (84, .57), (86, .71), (89, .76),
-    (91, .81), (93, .91), (95, 1.01), (98, 1.08), (100, 1.02),
-    (101, .86), (104, .84), (106, .91), (108, .78), (110, .83),
-    (112, .89), (115, .93), (117, 1.04), (119, 1.07), (120, .88),
-    (121, .56), (123, .43), (124, .48), (125, .67), (126, .87),
-    (127, 1.05), (129, .98), (130, .81), (131, .78), (133, .91), (134, 1.1), (136, 1), (137, .81),
+    (12, .69), (12.5, .11), (13, .18), (14, .27), (15, .41), (16, .59), (18, .82),
+    (19, 1), (21, 1.01), (22.8, 1.09), (23.9, 1.02), (24, 1.18), (26, 1.13), (28, 1.02),
+    (29.5, 1.1), (31, .99), (32, .87), (34, .96), (35, .9), (36, .96), (38, 1.08),
+    (39, .99), (41, 1.06), (42, 1.08), (43, 1), (44, 1.14), (46, 1.09), (47, 1.01),
+    (49, 1.13), (50, 1.05), (51, .83), (52, .74), (53, .79), (54, .91), (55, .95),
+    (56, 1.08), (58, 1.13), (59, .95), (60, .73), (61, .47), (63, .44), (66, .51),
+    (67, .54), (69, .52), (71, .61), (72, .67), (74, .91), (76, .99),
+    (79, .81), (81, .84), (84, .98), (86, .89), (88, .74), (89, .44), (91, .39),
+    (93, .41), (94, .45), (96, .84), (97, .86), (99, .62), (101, .69),
+    (103, .85), (105, .96), (108, 1.07), (110, .87), (111, .57), (113, .72),
+    (115, .76), (117, .62), (119, .56), (121, .44), (124, .57), (126, .57),
+    (128, .71), (131, .76), (135, .81), (138, .91), (140, 1.01), (143, 1.08), (145, 1.02),
+    (146, .86), (148, .89), (149, 1.12), (151, .87), (153, .81), (154, .68),
+    (155, .45), (157, .36), (158, .39), (159, .57), (160, .76), (161, .8), (165, .91),
+    (167, .82), (169, .89), (172, .93), (174, 1), (175, 1.04), (176, .89),
+    (177, 1.05), (179, .98), (180, .81), (181, .78), (183, .91), (184, 1.1), (186, 1), (187, .81),
 ]
 positions, levels = map(np.array, zip(*arcs))
 
 
-def clock(quarter):
-    # Keep both sides at 150 after the launch. Through the six measures
-    # of moving glass, gain one beat with a gentle push and release.
-    if quarter < 12:
-        return quarter * 60 / 144
-    u = max(0, min(1, (quarter - 72) / 24))
-    return 5 + (quarter - 12) * .4 - .4*u*u*(3 - 2*u)
-
-
-assert clock(4 * len(bars)) == duration
-assert clock(4 * 18) == 29 and clock(4 * 127) == 203
+def energy(measure):
+    return float(np.interp(measure, positions, levels))
 
 
 def play(instrument, q, pitch, db, span, **kwargs):
@@ -71,8 +119,14 @@ def play(instrument, q, pitch, db, span, **kwargs):
                beat=(clock(q + span) - clock(q)) / span, **kwargs)
 
 
-def energy(measure):
-    return float(np.interp(measure, positions, levels))
+def wind(name, q, pitch, db, span, swell=1.8, pan=None):
+    seconds = clock(q+span)-clock(q)
+    play(name, q-.057, pitch, db, span, attack=min(.124, seconds*.23),
+         tail=min(.28, seconds*.41), room=.84, pan=pan, shape=swell)
+
+
+def horn_register(n):
+    return n - (24 if n > 76 else 12 if n > 64 else 0)
 
 
 def pickup():
@@ -91,24 +145,76 @@ def pickup():
     pl.kettles(clock(-1), 45, -29.5, True)
 
 
+def flight(q, n, d, db):
+    """One statement for piano, a second in the horns, a third in long bows."""
+    bar = int(q//4)
+    if bar == 12:
+        # Take the bow off the string. The room carries the end of the
+        # previous phrase beneath the very first page.
+        play("violas", q, n-12, -26.6, .73, tail=.19, shape=-2)
+        play("piano-soft", q, n, -26.1, .52, tail=.32, room=.56)
+    elif bar <= 15:
+        play("piano-soft", q, n, db-1.6, d+.63, tail=.71, room=.84)
+        if bar >= 14:
+            wind("clarinet", q, n-12, db-6.1, d, 3.6)
+    elif bar < 19:
+        db -= 2.66
+        play("cellos", q-.04, n-12, db-1.66, d, tail=.22, shape=2.95, room=.72)
+        play("violas", q, n, db-3.35, d, tail=.21, shape=3.29, room=.8)
+        play("harp", q+.02, n, db-4.37, d+.51, room=.79)
+        if bar == 18 and d >= 1:
+            wind("horn", q, n-12, db-4.12, d, 3.38)
+    elif 32 <= bar < 36 or 51 <= bar < 56:
+        # Keep moving inside the wave. The woodwind plays through the
+        # change of register and the cello takes the second half.
+        voice = "oboe" if bar in (32, 33, 51, 52) else "clarinet"
+        wind(voice, q, n, db-4.07, d, 2.52)
+        play("violas", q-.021, n, db-4.58, d, tail=.21, shape=1.83, room=.78)
+        play("piano-soft", q+.014, n-12 if n > 76 else n, db-3.35, d+.35, room=.73)
+        if d >= 1:
+            play("cellos", q-.038, n-12, db-4.68, d, tail=.29, room=.76, shape=2.65)
+    else:
+        tutti = 24 <= bar < 31 or 38 <= bar < 51 or 56 <= bar < 59
+        if 24 <= bar < 27:
+            db += 1.55
+        play("violins", q-.062, n, db+.46, d+.035, attack=min(.13, d*.076),
+             tail=min(.26, d*.183), shape=1.89, room=.81)
+        play("violas", q-.014, n-12, db-2.79, d+.028, tail=min(.24, d*.179),
+             shape=2.35, room=.68)
+        # Keep the octave leap intact in the horns. The same five notes
+        # rise from D3 to D4 under the violins' D5 to D6.
+        wind("horn-forte" if tutti else "horn", q, n-24, db-(1.88 if tutti else 3.6), d)
+        if d >= .99:
+            play("flute", q+.023, n, db-7.82, d,
+                 tail=.24, room=.88, shape=1.52)
+            if tutti:
+                pl.play_note("trumpet", clock(q), n-12, db-6.25, clock(q+d)-clock(q), room=.97)
+        if d >= 1.48 and tutti:
+            # The second violins approach from the right, taking longer
+            # to speak. They open out the back of each sustained note.
+            play("violins-soft", q-.15, n, db-4.23, d+.13, pan=.31, tail=.35,
+                 attack=.17, room=.97, shape=2.8)
+        if q % 4 == 0 or bar < 24:
+            play("piano", q, n-12, db-4.85, d+.13, room=.77)
+
+
 def melody():
     for q, n, d in tune:
-        bar = int(q // 4)
-        e = energy(q / 4)
-        shaded = 24 <= bar < 31 or 65 < bar < 70 or 75 <= bar < 85 or bar in (125, 126)
-        timber = 36 <= bar < 40 or 49 <= bar < 53 or 111 <= bar < 116
-        brass = 3 <= bar < 7 or 12 <= bar < 21 or 61 <= bar < 65 or 95 <= bar < 101 or bar >= 127
+        bar = int(q//4)
+        e = energy(q/4)
         db = -25.4 + 3.68*e + (.72 if q % 4 == 0 else -.29)
-        key = n - 12 if n > 81 else n
-        if shaded or bar < 12 or bar in (31, 40, 57, 70, 90, 95, 107, 116, 127):
-            play("piano-soft" if shaded else "piano", q, key, db-.42, d+.53, room=.69)
-        elif timber:
-            play("marimba", q, key, db-1.6, d+.16, tail=.28, room=.55)
-        else:
-            play("piano", q, key, db-2.7, d+.31, room=.65)
+        if 12 <= bar < 61:
+            flight(q, n, d, db)
+            continue
+        shaded = 61 <= bar < 73 or 111 <= bar < 127 or bar in (159, 160)
+        brass = 3 <= bar < 7 or 106 <= bar < 110 or 140 <= bar < 146 or bar >= 177
+        key = n-12 if n > 81 else n
+        foreground = shaded or bar < 12 or bar in (73, 83, 102, 135, 140, 161, 173, 177)
+        play("piano-soft" if shaded else "piano", q, key, db-(.42 if foreground else 2.7),
+             d+.43, room=.69)
         if not shaded and e > .61:
             play("harp", q+.018, n if n < 80 else n-12, db-3.31, d+.45, room=.7)
-        low = n - (24 if n > 77 else 12 if n > 65 else 0)
+        low = horn_register(n)
         if d >= .73:
             play("cellos-soft" if shaded else "violas", q-.033, low, db-4.8, d,
                  tail=.32, shape=2.36, room=.74)
@@ -117,66 +223,129 @@ def melody():
         if d >= 1.22 and not shaded and e > .69:
             play("flute", q+.016, n+12 if n < 69 else n, db-7.08, d*.92, room=.79, shape=1.35)
         if brass and d >= 1.26:
-            play("horn", q-.05, low, db-5.05, d+.06, tail=.48, room=.81, shape=2.5)
-            if bar in (16, 18, 63, 95, 98, 99, 127, 129, 134, 136):
-                pl.play_note("trumpet", clock(q), n-12 if n>76 else n,
-                             db-11.36, clock(q+d)-clock(q), room=.8)
-        if bar in (1, 18, 19, 31, 34, 63, 99, 118, 128, 129) and d >= 1.5:
-            play("bells", q+.023, n+12, db-13.76, d+.35, tail=.63, room=.88)
+            wind("horn", q, low, db-5.05, d, 2.5)
+            if bar in (108, 140, 143, 144, 177, 179, 184, 186):
+                pl.play_note("trumpet", clock(q), n-12 if n > 76 else n,
+                             db-10.86, clock(q+d)-clock(q), room=.8)
+        if 78 <= bar < 82 or 94 <= bar < 98 or 165 <= bar < 173:
+            wind("clarinet", q, key, db-4.62, d*.92)
 
-    # Four-bar questions travel from the lower desks to the woodwind.
-    # Land on a common pitch as the melody passes overhead.
-    for bar, instrument, phrase, db in [
-        (12, "horn", (50, 54, 55, 59, 64, 57), -29),
-        (31, "cellos", (50, 57, 54, 55, 57), -28.7),
-        (57, "flute", (69, 71, 74, 73, 74, 76, 78, 74), -32.1),
-        (90, "cellos", (50, 54, 55, 52, 57), -27.8),
-        (95, "horn", (50, 52, 54, 55, 59, 57), -28.1),
-        (116, "cellos", (50, 55, 54, 55, 57), -27.75),
-        (127, "cellos", (50, 52, 54, 57, 62), -26.23),
-        (132, "horn", (54, 59, 67, 64, 62), -28.5),
+
+def counterpoint():
+    # Each pair of notes takes a bar. Hold a single pitch for all four
+    # beats. Converge with the main line, then turn back against it.
+    for bar, name, level, phrase in [
+        (16, "cellos-soft", -28, [(42,), (43, 47), (45, 49)]),
+        (19, "cellos", -25.7, [(47, 50), (55,), (54, 50), (52,), (57, 52)]),
+        (24, "cellos", -24.3, [(54,), (52, 49), (47, 54), (55, 50),
+                               (50,), (55, 59), (55, 52), (49, 45)]),
+        (24, "horn", -26.1, [(57,), (61,), (62, 59), (59, 55), (57,), (62, 59), (55,), (52,)]),
+        (32, "flute", -28.6, [(86, 81), (78,), (79, 83), (81, 78)]),
+        (36, "cellos", -25.9, [(52, 55), (57, 61), (62, 57), (54,), (55, 50),
+                               (46, 50), (54, 57), (55, 52)]),
+        (38, "horn", -26, [(54,), (57,), (59,), (58,), (57,), (55, 52)]),
+        (44, "cellos", -24.2, [(50, 54), (59,), (55, 50), (49, 52), (54, 57),
+                               (59, 55), (52, 55)]),
+        (51, "cellos-soft", -26.6, [(50,), (55, 50), (47,), (52, 56), (57, 52)]),
+        (56, "cellos", -24.9, [(55,), (54, 50), (52, 55), (57,), (50,)]),
+        (56, "horn", -26.8, [(59,), (57,), (55,), (52,), (50,)]),
     ]:
-        for i, note in enumerate(phrase):
-            play(instrument, 4*(bar+i)-.067, note, db, 4.035, attack=.27,
-                 tail=.5, pan=.24 if instrument != "horn" else -.21, shape=2.84, room=.85)
+        for i, pair in enumerate(phrase):
+            length = 4/len(pair)
+            for k, n in enumerate(pair):
+                # Lift the low E with the violins. Leave the last beat
+                # before 722 to the suspended cymbal and the hall.
+                bow = 1 if bar+i == 23 and k else length
+                play(name, (bar+i)*4+k*length-.042, n, level, bow, attack=.154,
+                     room=.82, tail=.32, shape=2.24, pan=.19 if name == "horn" else None)
+
+    # Three entrances over the same D as the papers come into focus.
+    # At moonrise the upper line stays suspended between the brass and
+    # winds while the short bows fall away under it.
+    for instrument, bar, note, db in [
+        ("violas-soft", 40, 74, -30.1), ("clarinet", 41, 62, -28.9), ("flute", 42, 86, -30.3),
+    ]:
+        play(instrument, bar*4+.06, note, db, 4*(43-bar), attack=.37, tail=.49, shape=3.28, room=.97)
+    for i, n in enumerate((71, 69, 66, 67, 64)):
+        wind("clarinet", (46+i)*4, n, -27.96, 4, 2.7)
+    play("violas-soft", 48*4, 74, -28.53, 12.28, attack=.32, tail=.81, shape=3.37, room=.93)
+
+    for bar, name, phrase, db in [
+        (73, "cellos", (50, 57, 54, 55, 57), -28.7),
+        (102, "flute", (69, 71, 74, 73, 74, 76, 78, 74), -32.1),
+        (135, "cellos", (50, 54, 55, 52, 57), -27.8),
+        (140, "horn", (50, 52, 54, 55, 59, 57), -28.1),
+        (173, "cellos", (50, 55, 54, 57), -27.75),
+        (177, "cellos", (50, 52, 54, 57, 62), -26.23),
+        (182, "horn", (54, 59, 67, 64, 62), -28.5),
+    ]:
+        for i, n in enumerate(phrase):
+            play(name, 4*(bar+i)-.067, n, db, 4.035, attack=.27, tail=.5,
+                 pan=.24 if name != "horn" else -.21, shape=2.84, room=.85)
 
 
 def sustained():
+    # One narrow thread over the page. Give the soft violins room to
+    # emerge from the recorded bow noise before the lower voices enter.
+    play("violins-soft", 49.5, 74, -33.5, 14.5, attack=.72, tail=.77, shape=5.8, room=.98)
+    play("cellos-soft", 53, 50, -30.8, 7, attack=.64, tail=.59, shape=5.3, room=.9)
+    play("violas-soft", 55, 59, -33.5, 5, attack=.57, tail=.53, shape=4.6, room=.9)
+    play("cellos", 60, 45, -31, 4, attack=.37, tail=.24, shape=5.35)
+    play("violas", 60, 62, -31.6, 4, attack=.29, tail=.46, shape=5.78)
     for bar, chord in enumerate(bars):
-        q, e = 4 * bar, energy(bar)
-        bass, low, fifth, root_note, second, third, high = notes[chord]
+        if 12 <= bar < 16 or 155 <= bar < 159:
+            continue
+        q, e = 4*bar, energy(bar)
+        bass, low, fifth, home, second, third, high = notes[chord]
         db = -34.2 + 5.93*e
-        change = 1.41 + 6.8 * (energy(bar+1) - e)
+        change = 1.41 + 6.8*(energy(bar+1)-e)
         soft = e < .69
+        lift = bar in (11, 23, 148)
+        span = 3 if bar == 23 else 3.23 if lift else 4
+        tail = .24 if lift else .48
         for inst, n, gain, ahead in [
             ("contrabass-soft" if soft else "contrabass", bass, 1.66, -.075),
             ("cellos-soft", fifth, -.14, .03),
-            ("violas-soft", root_note, -1.13, -.047),
+            ("violas-soft", home, -1.13, -.047),
         ]:
-            play(inst, q+ahead, n, db+gain, 4.11, tail=.48, attack=.23, shape=change)
+            play(inst, q+ahead, n, db+gain, span+.07, tail=tail, attack=.23, shape=change)
         play("piano-soft", q+.01, bass, db+.39, 3, tail=.55, room=.77)
         if e >= .58:
-            play("violins-soft", q+.052, third, db-2.02, 4.04, tail=.54, attack=.33, shape=change)
+            play("violins-soft", q+.052, third, db-2.02, span+.04, tail=tail, attack=.33, shape=change)
         if e >= .72:
-            play("cellos", q-.03, low, db-1.37, 4.03, tail=.42, attack=.23, shape=change)
-            play("violins-soft", q+.09, high+12, db-6.32, 4, tail=.63, attack=.43,
+            play("cellos", q-.03, low, db-1.37, span+.03, tail=tail, attack=.23, shape=change)
+            play("violins-soft", q+.09, high+12, db-6.32, span, tail=tail, attack=.43,
                  pan=.31, shape=change+1.34, room=.9)
         if e >= .9:
-            play("horn", q+.067, root_note, db-3.34, 4.08, tail=.54, attack=.35, shape=change)
-            play("violas", q-.018, second, db-2.81, 3.91, tail=.46, attack=.3, shape=change)
-        if bar in (25, 45, 66, 79, 81, 121, 123):
-            # The bow change spans two bar lines. Let the new chords
-            # gather around the common tone.
-            n = 59 if bar >= 121 else fifth
-            play("violas-soft", q, n, db-.5, 8.05, tail=.77, attack=.53, shape=2.5, room=.9)
+            play("horn", q+.067, home, db-3.34, span+.08, tail=tail, attack=.35, shape=change)
+            play("violas", q-.018, second, db-2.81, span-.09, tail=tail, attack=.3, shape=change)
+        if 19 <= bar < 23:
+            play("contrabass-soft", q-.073, bass, db+1.06, 3.94, pan=-.12, room=.52, shape=2.17)
+        if 24 <= bar < 32 or 38 <= bar < 51 or 56 <= bar < 59 or 149 <= bar < 152:
+            swell = 2.52 if 24 <= bar < 27 else 1.06
+            wind("tuba", q, bass, db+swell, 3.91, change)
+            wind("trombone", q+.029, fifth, db+swell-1.15, 3.96, change)
+            play("contrabass-soft", q-.074, bass, db+swell, 3.97, pan=-.16, room=.53, shape=2.17)
+        if bar in (62, 67, 90, 111, 121, 123):
+            play("violas-soft", q, fifth, db-.5, 8.05, tail=.77, attack=.53, shape=2.5, room=.9)
 
 
-def pulse():
+def bows():
+    # Between sections the pulse changes hands. Each row of strings can
+    # breathe while the off-beats from the next row keep the air moving.
     for bar, name in enumerate(bars):
-        bass, low, fifth, home, a, b, top = notes[name]
+        if 12 <= bar < 15 or 155 <= bar < 159:
+            continue
+        _, low, fifth, home, a, b, top = notes[name]
+        piano = 61 <= bar < 67 or 89 <= bar < 94 or bar == 159
+        sparse = piano or bar in (15, 16, 60, 94, 111) or 121 <= bar < 126
+        lifting = 17 <= bar <= 23 or 36 <= bar < 44 or 53 <= bar < 56
+        running = 24 <= bar < 32 or 44 <= bar < 48 or 56 <= bar < 59
         for k in range(8):
-            if bar == 136 and k >= 2:
+            if (bar == 186 and k >= 2) or (bar in (11, 23, 148) and k >= 6) or (bar == 18 and k == 7):
                 break
+            if sparse and k not in (0, 3, 6):
+                continue
             q = 4*bar + .5*k
             e = energy(q/4)
             accent = (.91, -1.5, -1.18, .71, -1.57, -1.19, .45, -1.68)[k]
@@ -185,258 +354,137 @@ def pulse():
             upper = (home, fifth, a, b, fifth, a, top, b)[k]
             if bar % 4 == 0 and bar > 0:
                 upper = (b, home, top, a, b, home, a, fifth)[k]
-            sparse = 44 <= bar <= 49 or 121 <= bar < 125
-            if not sparse or k in (0, 3, 6):
-                play("short-cellos", q-.011, cello, g-(2 if sparse else 0), .37, tail=.093, room=.41)
+            if running or lifting:
+                # Rising open fifths give way to contrary motion as the
+                # bass turns back down. Keep the high figures off the tune.
+                cello = (low, fifth, home, low, fifth, home, fifth, low)[k]
+                upper = (fifth, home, a, b, top, b, a, home)[k]
+                if bar % 4 in (2, 3):
+                    upper = (b, a, home, fifth, a, top, b, home)[k]
+            if piano:
+                # After the descent only the piano takes the pattern.
+                # The first short bows return under the oncoming storm.
+                play("piano-soft", q, upper-12, g-3.12, 1.16, tail=.57, room=.85)
+                continue
+            if running or lifting:
+                g += 1.65
+            if 48 <= bar < 51:
+                g -= 1.3*(bar-47)
+            play("short-cellos", q-.011, cello, g-(4.3 if sparse else 0), .37, tail=.093, room=.41)
             if e < .65:
                 play("piano-soft", q+.009, upper-12, g-3.57, .62, room=.67)
             else:
                 play("short-violas", q+.016, upper, g-2.29, .37, tail=.11, room=.5)
-            if 35 < bar < 44 or 49 < bar < 53 or 58 <= bar < 65 or 107 <= bar < 116:
+            if 78 <= bar < 89 or 95 <= bar < 98 or 103 <= bar < 110 or 161 <= bar < 173:
                 play("plucked-violins", q+.022, upper+12, g-5.22, .48, room=.52)
-            if e >= .88 and (bar >= 95 or k in (2, 5, 7)):
+            if running or (lifting and k % 2) or (e >= .88 and (bar >= 140 or k in (2, 5, 7))):
                 play("short-violins", q+.246, upper+12, g-5.91, .26, tail=.081, room=.54,
                      pan=-.25 if k % 2 else -.48)
-        if bar in (2, 6, 11, 15, 17, 30, 33, 39, 52, 60, 62, 89, 94, 97, 106, 115, 118, 126, 128, 133):
+            if (running or lifting) and k in (1, 4, 7):
+                play("harp", q+.022, upper+12, g-6.13, .7, tail=.31, room=.84)
+        if bar in (2, 6, 17, 20, 27, 31, 35, 37, 43, 47, 50, 55, 66, 72, 75, 82, 97, 105,
+                   107, 134, 139, 142, 151, 160, 172, 176, 178, 183):
             for i, n in enumerate((low, fifth, home, a, b, top, home+12, a+12, b+12, top+12)):
                 step = (i+1)/10
                 play("harp", 4*(bar+1)-2.15*(1-step)**1.3, n,
                      -36.5+5.64*step, 1.5, tail=.45, room=.86, pan=-.4+.81*step)
 
 
-def light():
-    # A very soft electric response to the bows. Upper sidebands fade
-    # quickly, leaving the choral fundamental with a slow stereo echo.
-    # At first two fragments. At Pandoc the entire arpeggio comes forward.
-    t = np.arange(round(sr * .98)) / sr
-    tau = 2*np.pi
-    env = s.fade(t, .018, .35) * (np.exp(-6.5*t) + .31*np.exp(-1.79*t))
-    for bar, name in enumerate(bars):
-        bass, low, fifth, home, a, b, top = notes[name]
-        for k, key in enumerate((home, a, b, top, fifth, a, b, top)):
-            if bar == 136 or (bar < 12 and k not in (2, 6)):
-                continue
-            q = bar*4 + .5*k + .25
-            e = energy(q/4)
-            lead = 95 <= bar < 101 or 116 <= bar < 121 or 127 <= bar < 131 or bar >= 134
-            if (e < .55 and k not in (0, 3, 6)) or (e < .84 and k % 2):
-                continue
-            pan = .48 * np.sin(tau * q/11)
-            phase = tau * o.hz(key + 12*int(k in (3, 7) or lead)) * t
-            glow = (.59 + .29*lead)*np.sin(2.003 * phase)*np.exp(-10*t)
-            x = env * (.64*np.sin(phase+glow) + .36*np.sin(.995*phase) +
-                       .15*np.sin(3.009*phase+glow)*np.exp(-5*t))
-            db = -37.57 + 9.4*e + (2.67 if lead else 0) - (2 if bar < 12 else 0)
-            s.j.place(clock(q), x, db, pan, .11, .7)
-            if e > .64:
-                s.j.place(clock(q+.75), x, db-7.17, -.88*pan, .09, .88)
-        if bar in (0, 3, 8, 14, 18, 31, 40, 53, 61, 70, 85, 90, 95, 99, 107, 116, 121, 127, 129, 134):
-            # Open a pair of detuned harmonics. Let the root ring on
-            # while it's a chord tone, then release it before a clash.
-            span = 1
-            for following in bars[bar+1:bar+3]:
-                if not any((key-bass) % 12 == 0 for key in notes[following]):
-                    break
-                span += 1
-            u = np.arange(round(sr * (clock(4*(bar+span))-clock(4*bar)+.27)))/sr
-            w = tau * u * o.hz(bass)
-            swell = s.fade(u, .37, .87)
-            for sign in (-1, 1):
-                y = np.sin(w * 2 + .42 * np.sin(.18*tau*u + sign))
-                y += .45*np.sin(w * (4 + sign*.003)) + .11*np.sin(w * 6.02)
-                s.j.place(clock(4*bar), y*swell, -40.8+5.1*energy(bar), sign*.47, .05, .49)
-
-
 def percussion():
-    crowns = (0, 3, 12, 18, 31, 40, 57, 61, 63, 70, 90, 95, 98, 107, 116, 119, 127, 129, 134, 136)
+    # One pair of mallets shapes each rise. Leave the faster subdivisions
+    # to the bowed strings. The long cymbal roll crests with the count.
+    for bar, level, rate in [(19, -35.4, 1.03), (24, -29.8, .98), (38, -34.5, .95),
+                             (44, -32.3, .88), (56, -33.2, 1.12), (149, -33.7, 1.03)]:
+        cymbal = (samples/"Percussion/susCymb1-cresc-Long_v1.wav" if bar in (24, 44)
+                  else orch.recordings/"Percussion/susCymb1-cresc-Short_v1.wav")
+        take = pl.wav(cymbal)
+        swell = ndimage.uniform_filter1d((take**2).mean(axis=1), int(.085*sr))
+        lead = np.argmax(swell)/sr/rate
+        pl.play(cymbal, clock(4*bar)-lead, level, .24, lead, 1.84, 12*np.log2(rate), lead*.56, .87)
+    arrivals = (0, 3, 19, 24, 38, 44, 56, 73, 83, 102, 108, 135, 140, 149, 161, 173, 177, 184, 186)
     for i, name in enumerate(bars):
+        if 12 <= i < 17 or 61 <= i < 67 or 89 <= i < 95 or 155 <= i < 160:
+            continue
         bass, low, fifth, *_ = notes[name]
         q, e = 4*i, energy(i)
         g = -29.55 + 6.51*e
-        if i in crowns:
-            strength = "mf" if i in (18, 63, 95, 127) else "mp"
+        if i in (19, 24, 44, 56, 149):
+            g += 4.02 if i in (19, 24) else 2.76
+        if i in arrivals:
+            strength = "mf" if i in (24, 44, 108, 140, 149, 177) else "mp"
             pl.play(orch.recordings/"Percussion"/f"cymbal-crash1_{strength}_rr{1+i%2}.wav",
-                    clock(q), g-12.88, -.17, .89, 2.17, -.83, .006, .74)
-        if i in (48, 49, 122, 123, 124):
-            continue
-        for k, trim in ((0, 0), (2, -2.37), (3.5, -6.67)):
-            if k and (e < .54 or i in (23, 43, 65, 120, 136) or (k > 3 and i % 2 == 0)):
+                    clock(q), g-12.86,
+                    -.17, .89, 2.17, -.83, .006, .74)
+        for k, trim in ((0, 0), (2, -2.37)):
+            if k and (e < .54 or i in (11, 23, 60, 88, 110, 148, 154, 186)):
                 continue
-            hit = 6 if e > .66 else 4
+            hit = 7 if i in (19, 24, 44, 56, 149) and not k else 6 if e > .66 else 4
             when = clock(q+k)
             pl.drum(f"BDrumNewhit_v{hit}_rr{1+(i+int(k>0))%2}_Sum",
                     when, g+trim, .03, .45, .62, -2.6, .51)
             if e > .58:
-                pl.kettles(when, fifth if k else bass, g+trim-4.29, k!=0)
-        if e > .76 and i != 136:
-            for k in (0, 3, 6):
-                pl.drum(f"BDrumNewhit_v3_rr{1+(i+k)%2}_Sum", clock(q+.5*k)+.007,
-                        g-6.4-.26*k, -.18, .096, .21, 2.93, .24)
-        if i+1 in crowns:
+                pl.kettles(when, fifth if k else bass, g+trim-4.29, bool(k))
+        if i+1 in arrivals and i not in (23, 148):
             for k in range(4):
                 pl.kettles(clock(q+2+k*.5), low if k%2 else fifth, g-12.93+1.71*k, True)
 
 
-class Players:
-    """A small second orchestra, reading the same part and the same clock."""
-
-    def __init__(self, start):
-        self.start = start
-
-    def at(self, q):
-        return clock(q) - self.start - 2
-
-    def phrase(self, instrument, level, line, **colour):
-        for q, pitch, span, trim in line:
-            orch.voice(instrument, q, pitch, level+trim, span, beat=.4, clock=self.at, **colour)
-
-    def brass(self, instrument, level, line):
-        for q, pitch, span, trim in line:
-            pl.play_note(instrument, self.at(q), pitch, level+trim, .4*span, room=.78)
-
-    def accent(self, q, note, volume, take):
-        pl.kettles(self.at(q), note, volume)
-        pl.play(orch.recordings/"Percussion"/f"cymbal-crash1_mf_rr{take}.wav",
-                self.at(q), volume-7.5, -.24, 1.34, 1.97, -1.08, .008, .86)
-
-
-def skylight(p):
-    # A low answer as the three leaves take flight. Leave a small, audible
-    # space for the seven to catch the light on the first beat of bar 17.
-    p.phrase("cellos", -25.7, [
-        (54, 54, 1, -4), (55, 57, 1, -2), (56, 43, 2, 0), (58, 47, 1, -1),
-        (59, 50, 1, 0), (60, 54, 2.74, 1),
-    ], tail=.19, shape=2.25, room=.75)
-    p.phrase("horn", -28, [(56, 50, 4, 0), (60, 54, 2.68, 1.6)],
-             tail=.19, attack=.21, room=.73, shape=3.85)
-    p.phrase("violins-soft", -28.3, [(56, 71, 6.65, 0)], attack=.45, tail=.27, shape=4.8)
-    p.phrase("harp", -31.8, [
-        (61+i/4, pitch, .74, .26*i) for i, pitch in enumerate([54, 59, 62, 66, 69, 71, 74, 78])
-    ], tail=.18, room=.82)
-    p.accent(64, 40, -21.9, 1)
-
-    # The count answers in brass. The longer notes bridge the assembly,
-    # departure and narrowing of the light into a single breath.
-    p.phrase("contrabass", -24, [(64, 40, 3.84, 0), (68, 33, 3.92, -1),
-                                (72, 31, 3.96, -2)], tail=.28, room=.53)
-    p.phrase("cellos", -24.6, [(64, 52, 4, 0), (68, 57, 2, 0), (70, 52, 2, -1),
-                               (72, 55, 4, -1.5)], tail=.29, room=.7, shape=1.8)
-    p.phrase("horn", -24.2, [(64, 59, 4, 0), (68, 57, 4, 0), (72, 55, 4, -1.85),
-                             (76, 54, 3.93, -4)], tail=.4, room=.85, shape=2.54)
-    p.brass("horn", -27.3, [(64, 64, 2, 0), (66, 67, 1.96, 1.6),
-                            (68, 69, 3.94, .8), (72, 71, 4.01, 0), (76, 69, 1.96, -3)])
-    p.brass("trumpet", -31.1, [(64, 64, 1.93, -1), (66, 71, 1.88, 1.2),
-                               (68, 69, 3.92, 0), (72, 67, 1.98, -.9)])
-    p.phrase("violins", -25.8, [(64, 79, 2, 0), (66, 83, 2, 1), (68, 81, 2, 0),
-                                (70, 76, 2, 0), (72, 79, 2, 1), (74, 83, 3.82, -1)],
-             pan=-.18, room=.79, shape=2.18)
-    p.phrase("flute", -31.4, [(64.09, 88, 1.9, 0), (66, 86, 2, .6), (68, 88, 4, 0),
-                              (72, 86, 4, -1.8)], room=.83, shape=1.36)
-    p.phrase("violas", -27.4, [(64, 64, 2, 0), (66, 62, 2, 0), (68, 64, 2, .7),
-                               (70, 66, 2, 1.3), (72, 67, 2, 1.6), (74, 71, 2, 0),
-                               (76, 69, 4, -1)], pan=-.29, room=.68, shape=1.93)
-    # Two glass edges close. The desks share D while the brass recedes.
-    p.phrase("violins-soft", -30, [(76, 74, 8, 0), (84, 74, 6.4, -3)], room=.8,
-             shape=-1.2, tail=.76, attack=.66)
-    p.phrase("violas-soft", -29.5, [(76, 66, 4, 0), (80, 64, 4, 1), (84, 62, 4, 0),
-                                    (88, 59, 3, -2)], room=.77, tail=.42, attack=.19)
-
-
-def aftershock(p):
-    # The camera holds one title. Successively higher desks enter on the
-    # threads. Three groups of triplets contract into the opening chord.
-    p.phrase("cellos", -26.1, [(405, 47, 3, -2), (408, 50, 4, 0), (412, 54, 2.7, 1.4)],
-             attack=.27, room=.79, tail=.21, shape=4)
-    p.phrase("violas", -27, [(408, 59, 4, 0), (412, 62, 2.8, .7)],
-             attack=.28, tail=.21, room=.84, shape=4.2)
-    p.phrase("violins-soft", -28.6, [(408, 74, 6.9, 0)], room=.81, attack=.44, tail=.23, shape=5.5)
-    p.phrase("harp", -34, [
-        (409+i/3, pitch, .83, .36*i) for i, pitch in
-        enumerate((55, 59, 62, 67, 71, 74, 79, 78, 74, 69, 66, 62, 64, 66, 69, 74, 78, 81))
-    ], tail=.16, room=.77)
-    p.accent(416, 35, -20.9, 2)
-    p.phrase("contrabass", -23.2, [(416, 35, 3.93, 0), (420, 31, 3.9, -1),
-                                  (424, 33, 4.01, -2)], tail=.37, room=.53)
-    p.phrase("cellos", -23.8, [(416, 47, 4, 0), (420, 50, 2, -.8), (422, 55, 2, 0),
-                               (424, 57, 4, -1.9)], tail=.36, room=.68)
-    p.phrase("horn", -24.1, [(416, 54, 4, 0), (420, 55, 4, .26),
-                             (424, 57, 4, -1.1)], tail=.48, room=.88, shape=2)
-    p.brass("horn", -27, [(416, 62, 4, 0), (420, 67, 4, .7), (424, 64, 4, -1.7)])
-    p.brass("trumpet", -30, [(416, 74, 1.98, 0), (418, 71, 1.97, -1),
-                             (420, 67, 1.98, -1.7), (422, 71, 1.98, -2)])
-    p.phrase("violins", -25.2, [(416, 78, 2, 0), (418, 74, 2, 0), (420, 79, 2, .4),
-                                (422, 83, 2, -.7), (424, 81, 3.07, -1)],
-             room=.81, shape=2.5, tail=.38)
-    p.phrase("flute", -31, [(416, 86, 3.9, 0), (420, 83, 4, 0), (424, 81, 3.9, -2.6)],
-             room=.87, shape=2.4, tail=.61)
-    # Each rise passes to the next row of strings. One sheet remains.
-    p.phrase("short-violins", -33.4, [
-        (416+i*.5, pitch, .27, 1.34*(i % 3 == 0)) for i, pitch in
-        enumerate((62, 66, 71, 74, 78, 74, 71, 66, 62, 67, 71, 74, 79, 74, 71, 67))
-    ], room=.84)
-    p.phrase("harp", -31.5, [
-        (425.36+i*.134, pitch, .55, 0) for i, pitch in enumerate((81, 76, 74, 69, 64, 62, 57, 52))
-    ], tail=.42, room=.87)
-
-
-def footnote(p):
-    # B persists beneath the quotation. In the quietest passage, a single
-    # bow change lasts two measures. No bright rhythmic attack under the text.
-    for name, pitch, level in [("contrabass-soft", 35, -29.6), ("cellos-soft", 47, -28),
-                               ("violas-soft", 59, -30.8), ("violins-soft", 71, -35)]:
-        p.phrase(name, level, [(484, pitch, 8.03, 0), (492, pitch, 8.04, -1.5)],
+def book():
+    # The red volume. Harp triplets follow the binding back into the
+    # orchestra. A brief answer uses the same brass as the wave at 722.
+    for i, pitch in enumerate((55, 59, 62, 67, 71, 74, 79, 78, 74, 69, 66, 62, 64, 66, 69, 74, 78, 81)):
+        play("harp", 149*4-7+i/3, pitch, -34+.36*i, .83, tail=.16, room=.77)
+    play("violins-soft", 147*4, 74, -28.6, 6.9, room=.81, attack=.44, tail=.23, shape=5.5)
+    for i, (horn, tenor, v1, v2) in enumerate([(54, 62, 78, 74), (55, 67, 79, 83), (57, 64, 81, 76)]):
+        q = 4*(149+i)
+        wind("horn", q, horn, -23.7-1.25*i, 4, pan=-.23)
+        wind("trombone", q, tenor, -26.7-1.1*i, 3.94)
+        for k, pitch in enumerate((v1, v2)):
+            play("violins", q+2*k, pitch, -24.7-i, 2, room=.81, shape=2.5, tail=.28)
+            pl.play_note("trumpet", clock(q+2*k), pitch-12, -29.2-i, .78, room=.92)
+    # Four quiet measures for the quotation, two bows apiece. No high
+    # attack, rhythmic ostinato or drum stroke beneath the type.
+    for name, n, level in [("contrabass-soft", 35, -29.6), ("cellos-soft", 47, -28),
+                           ("violas-soft", 59, -30.8), ("violins-soft", 71, -35)]:
+        for i in range(2):
+            play(name, 4*(155+2*i), n, level-1.5*i, 8.03,
                  attack=.51, tail=.83, shape=2.6, room=.87)
-    p.phrase("cellos-soft", -30, [(484, 54, 4, .5), (488, 52, 4, 0),
-                                  (492, 54, 4, -.5), (496, 52, 4, 0)],
-             attack=.35, tail=.61, room=.81)
-
-
-def gallery(music):
-    # Record three independent performances. Blending here keeps the
-    # original ensemble's articulation and timing elsewhere in the score.
-    sessions = [
-        (20, 38, skylight, [(20, 0), (22.6, -.53), (24.2, -.6), (25.23, -1.2),
-                            (25.47, -7.6), (25.7, -15.7), (25.758, -14.4), (25.84, -.88),
-                            (28.22, -1.1),
-                            (29.4, -.76), (31, -.44), (34.49, 0), (38, 0)]),
-        (160, 174, aftershock, [(160, 0), (161.4, 0), (162.7, -1.2), (164.92, -.62),
-                               (165.74, -2.6), (165.96, -10.4), (166.11, -19.8),
-                               (166.17, -18.1), (166.25, -.56),
-                               (168.21, -1.1), (169.87, -.41), (171, 0), (174, 0)]),
-        (191, 204, footnote, [(191, 0), (192.68, 0), (193.4, -5.5), (194.9, -14),
-                              (195.75, -23), (199.36, -23), (200.13, -9.6), (201.4, 0), (204, 0)])
-    ]
-    for i, (start, stop, phrase, bed) in enumerate(sessions):
-        # The original desks use their own jitter for every attack.
-        orch.rng.bit_generator.state = np.random.default_rng(1031+i).bit_generator.state
-        pl.rng.bit_generator.state = np.random.default_rng(1041+i).bit_generator.state
-        at, end = -2, stop-start-2
-        layer = s.a.perform(at, end, [(1051+i, lambda: phrase(Players(start)))], [at, end], [1, 1])
-        chunk = music[(start+2)*sr:(stop+2)*sr]
-        shape = np.interp(np.arange(len(layer))/sr+start, *zip(*bed))
-        chunk *= s.amp(shape)[:, None]
-        chunk += layer
+    for i, pitch in enumerate((54, 52, 54, 52)):
+        play("cellos-soft", 4*(155+i), pitch, -29.5-.36*i, 4, attack=.35, tail=.61, room=.81)
 
 
 raw = ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"]
 
 
+def stage():
+    # Keep the melody in front of the room even at the loudest entrances.
+    # Leave room for the low brass before the shared stage's peak limiter.
+    o.mix *= .42
+    o.room *= .37
+    o.hall *= .317
+
+
 def perform():
-    schedule = [(1020, pickup), (1021, melody), (1022, sustained),
-                (1023, pulse), (1024, light), (1025, percussion)]
+    assert np.isclose(clock(4*len(bars)), duration)
+    seats()
+    orch.rng.bit_generator.state = np.random.default_rng(1226061).bit_generator.state
+    pl.rng.bit_generator.state = np.random.default_rng(71108).bit_generator.state
+    schedule = [(1020, pickup), (1021, melody), (1022, sustained), (1023, bows),
+                (1024, counterpoint), (1025, percussion), (1026, book), (1027, stage)]
     music = s.a.perform(-2, duration, schedule, [clock(4*i) for i in positions],
-                        np.interp(levels, [.39, 1.14], [.79, 1.23]))
+                        np.interp(levels, [.18, 1.18], [.77, 1.26]))
     # Reunite the low strings in the centre without closing up the hall.
     mid = music.mean(axis=1)
     side = music[:, 0]-mid
+    mid += .46*signal.sosfilt(signal.butter(1, 146, fs=sr, output="sos"), mid)
     bass = signal.sosfiltfilt(signal.butter(2, 179, fs=sr, output="sos"), side)
     side = .956*(side-.86*bass)
     music[:, 0], music[:, 1] = mid+side, mid-side
-    loudness, lra, peak = o.meter(raw, music.astype("<f4").tobytes())
-    print("October music", loudness, "LUFS", lra, "LU", peak, "dBTP")
-    music *= s.amp(-18.68-loudness)
-    gallery(music)
-    return music
+    loudness, _, _ = o.meter(raw, music.astype("<f4").tobytes())
+    # A linked ceiling for the few outlying attacks. The extra three
+    # decibels after July's limiter leave six for the effects dub.
+    trim = 3.13
+    return july.limited(music, -18.68+trim-loudness)*s.amp(-trim)
 
 
 def record():
@@ -444,6 +492,8 @@ def record():
     x = perform()
     july.parts.save(out/"bridge.wav", x[:2*sr])
     july.parts.save(out/"October-Music.wav", x[2*sr:])
+    level, spread, peak = o.meter(["-i", str(out/"October-Music.wav")])
+    print(f"October music, {level} LUFS, {spread} LU range, {peak} dBTP")
 
 
 if __name__ == "__main__":

@@ -1,24 +1,27 @@
 # Sunlight, Returned
 
-[October’s lead sheet](music.abc) starts on the D that closes September. The harp and cellos play D, E, F♯, A, D in the pickup. The violins take the first four notes up an octave during the launch. The winds take the tune through the close-up of the chip. At 3:23 the cellos bring those five notes back over the northern lights. In bars 132–134 the melody leaves the first beat free for the three signals that carry the haiku.
+[October’s lead sheet](music.abc) starts on the D that closes September. The harp and cellos play D, E, F♯, A, D in the pickup. The first three bars keep September’s 144 beats per minute. Bar four picks up to 150 as the satellite unfolds.
 
-The first three bars keep September’s 144 beats per minute. Bar four picks up to 150. Through bars 19–24 the players gain one beat, easing back to 150 by bar 25. Three pages lift, then the cellos and horns climb as the rest of the papers leave their shelves. Just before 0:25.8 the players pull back for a fraction of a beat. Brass, timpani and high strings return together when the light reaches the 7 in 722. The phrase continues through the glass at 0:29. As the camera returns to the desk, the lower strings leave room for the sound of three stamps. The upper melody drops out for the false tip. The printer brings it back one desk at a time. A synthesized glass tone plays between the bows, moving up an octave when the lights come on at 2:32.
+At 0:20 the bows lift. One high D hangs in the room as the piano plays the five notes. Cellos start the climb at 0:26 and the first wave of paper reaches the library at 0:31. The cymbal roll takes seven seconds to reach its crest. At 0:39 the horns, violins and trumpets play the piano’s phrase in octaves, taking twice as long to reach the high D. Trombones and tuba enter under the first stroke of light on 722.
 
-Harp triplets follow the threads leaving the red binding. The full orchestra returns on the first beat of bar 105 at 2:46.2, when the book opens. Three days of the story pass before a related chord sounds at 3:13.4. The strings hold B as the ribbons fall. The room stays quiet through the rest of the quotation until the book leaves its shelf again.
+The flute answers the oboe as the compass turns. Over the three manuscripts, violas, clarinet and flute hold D in three octaves while the bass descends through B, B♭ and A. As the moon rises, the short bows recede. The woodwinds carry the melody into the quasi-Riemann result at 1:22. The broad phrase comes back at 1:30 with one extra E on the way up. A low D opens the withdrawal at 1:38. The short bows return with the storm at 1:47.
 
-The [orchestration](../../tools/october-orchestra.py) uses [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) recordings from the [July instrument library](../july/music.md#rebuild-the-recording). The low percussion comes from sampled orchestral bass drums and timpani. Cymbal swells mark the larger arrivals.
+The melody drops out under the false tip. The printer brings it back one desk at a time. Harp triplets follow the threads leaving the red binding and the brass returns when the book opens at 3:58.2. The strings hold B through the quotation at 4:07.8. At 4:43 the cellos play the five opening notes under the northern lights. The tune leaves the first beats of bars 182–184 to the three signals carrying the haiku.
+
+The [orchestration](../../tools/october-orchestra.py) uses [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) recordings. The [July library](../july/music.md#rebuild-the-recording) supplies the strings, piano, harp, flute, horns, trumpet, timpani, bass drum and cymbals. The oboe, clarinet, trombone, tuba and long suspended cymbal roll share the [Riemann sample folder](../../tools/october-samples.py).
 
 ## Render just the score
 
-Run these from the project root with FFmpeg, Python and uv. The first command checks the instrument library and fetches missing samples.
+Run these from the project root with FFmpeg, Python and uv. The first two commands check the instrument libraries and fetch missing samples.
 
 ```sh
 python3 -B tools/july-samples.py
+python3 -B tools/october-samples.py
 uv run tools/october-orchestra.py
 uv run tests/october-score.py
 ```
 
-The two seconds of `working/october/mix/bridge.wav` overlap September. `October-Music.wav` in the same directory starts on the first frame of October and runs 3:39.
+The two seconds of `working/october/mix/bridge.wav` overlap September. `October-Music.wav` in the same directory starts on the first frame of October and runs 4:59.
 
 ## Mix the chapter and authoring cut
 
