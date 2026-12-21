@@ -138,7 +138,7 @@ try{
     for(const line of octoberCopy.aurora.poem)assert.ok(reply.includes(line),line)
   }
   if(november){
-    const {start,end,at}=await import('../src/november/timing.ts')
+    const {start,end,at,presentation}=await import('../src/november/timing.ts')
     assert.equal(november,lead+start)
     assert.equal(duration,november+end)
     assert.equal(at.unforced-at.riemann,edition.duration)
@@ -151,6 +151,23 @@ try{
     assert.match(name,/NVIDIA’s board said CEO Jensen Huang/)
     assert.doesNotMatch(name,/resigned/)
     assert.match(await seek(inquiry+10),/resigned as CEO/)
+    // Sample off the white centre line on either side of the one-cycle
+    // contact as the spark crosses to the printer. Both halves stay lit.
+    const {wave,packageView}=await import('../src/november/crossing/silicon.ts')
+    const exit=99.3
+    await seek(november+presentation(exit))
+    const [cw,ch]=await page.locator('#screen').evaluate(c=>[c.width,c.height])
+    const view=packageView(cw,ch,exit)
+    const pad=wave(1).at(-1)
+    const halves=await page.locator('#screen').evaluate((canvas,{x,y,k,tilt,angle,pad})=>{
+      const c=canvas.getContext('2d')
+      return [-3,3].map(offset=>{
+        const u=pad[0]+offset,v=pad[1]+4
+        return c.getImageData(x+k*(u*Math.cos(angle)-v*Math.sin(angle)),
+          y+k*tilt*(v*Math.cos(angle)+u*Math.sin(angle)),1,1).data[1]
+      })
+    },{...view,pad})
+    assert.ok(halves.every(g=>g>180),'Split one-cycle contact '+halves)
     assert.match(await seek(feature+.4),/mathematicians.*pub/)
     assert.match(await seek(insert+1.02),/Terence Tao.*Numberphile/)
     await page.waitForFunction(()=>!interview.seeking&&Math.abs(clipFrames.at(-1)-1.02)<.01)

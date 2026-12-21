@@ -132,6 +132,7 @@ export function clockTime(row:number,t:number){
   const start=row?last-.5:last-1
   return Math.min(1,Math.max(0,(t-start)/(last-start)))
 }
+
 function signal(c:C,row:number,t:number){
   const points=wave(row)
   const color=row?aqua:amber
@@ -162,6 +163,17 @@ function signal(c:C,row:number,t:number){
     paint(c,lit.line,null,1.34,'#feffec')
   }
   const p=points.at(-1)!
+  // Route both leads under the contact. Drawing the outgoing lead
+  // last would mask the right half of the disc with its dark outline.
+  if(row&&t>98.91){
+    const progress=ease(98.91,99.691,t)
+    const x=mix(p[0],terminal[0],progress)
+    const y=mix(p[1],terminal[1],ease(151,177,x))
+    line(c,p,[x,y],12,'#0d1e27')
+    line(c,p,[x,y],5.6,aqua)
+    line(c,p,[x,y],1.8,'#fffde8')
+    shine(c,x,y,57+48*pulse(t,99.691,.154),ease(0,.14,progress))
+  }
   oval(c,p[0],p[1],7,7,u===1?color:'#1d3440',0,1.87,'#0f1321')
   const heat=pulse(t,seconds,.153)
   if(u>0&&u<1||heat>.003){
@@ -214,14 +226,5 @@ export const silicon:Shot=(c,w,h,t,a)=>{
   chip(c,a.chip,1000,v.angle)
   traces(c,t)
   field(c,t)
-  const u=ease(98.91,99.691,t)
-  if(u){
-    const x=mix(-13,terminal[0],u)
-    const y=mix(115,terminal[1],ease(151,177,x))
-    line(c,[-13,115],[x,y],12,'#0d1e27')
-    line(c,[-13,115],[x,y],5.6,aqua)
-    line(c,[-13,115],[x,y],1.8,'#fffde8')
-    shine(c,x,y,57+48*pulse(t,99.691,.154),ease(0,.14,u))
-  }
   c.restore()
 }
