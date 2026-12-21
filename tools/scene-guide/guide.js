@@ -165,7 +165,10 @@ function commit(note){
 }
 
 function draw(){
-  const saved=rows.filter(n=>!n.deleted)
+  const saved=rows.filter(n=>!n.deleted).map(note=>{
+    const at=position(guide,note)
+    return {note,at,scene:at===null?note.scene:sceneAt(scenes,at).id}
+  })
   $('#notesTab span').textContent=saved.length
   $('#notesTab').classList.toggle('hasDraft',!!draft)
   $('#empty').hidden=!!saved.length||!!draft
@@ -182,10 +185,9 @@ function draw(){
   }
   const target=$('#entries')
   target.replaceChildren()
-  for(const note of saved){
-    const at=position(guide,note)
+  for(const {note,at,scene} of saved){
     const row=el('li'), head=el('div',undefined,'note-head')
-    row.dataset.scene=note.scene
+    row.dataset.scene=scene
     const mark=button(clock(note.time,true),()=>go(at),'mark')
     mark.disabled=at===null
     mark.title=at===null?'Scene missing from this cut':'Pause at '+clock(at,true)

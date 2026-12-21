@@ -126,6 +126,7 @@
   },
   "eth": {
     "at": 18.7,
+    "merged": {"id": "bookmarks", "offsetSeconds": 13},
     "title": "The Exponential Time Hypothesis",
     "detail": "OpenAI said its AI disproved a 27-year-old conjecture about how fast computers can solve certain logic puzzles. Fifty red ribbons mark the papers Daniel Lokshtanov thought he might need to revisit."
   },

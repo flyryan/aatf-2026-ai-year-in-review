@@ -14,13 +14,15 @@ export function pin(guide,seconds){
   const s=sceneAt(guide.scenes,time)
   return {cut:guide.cut,scene:s.id,number:s.number,title:s.title,time,offset:time-s.start}
 }
-// A new render can move a whole scene. Preserve the original mark for
-// feedback, and use its offset for playback only if that scene still exists.
+// Recut and merged scenes change the playback target only. The note keeps
+// the original scene, title, time and offset for editing and feedback.
 export function position(guide,mark){
-  const s=guide.scenes.find(s=>s.id===mark.scene)
+  const direct=guide.scenes.find(s=>s.id===mark.scene)
+  if(direct&&guide.cut===mark.cut)return mark.time
+  const s=direct??guide.scenes.find(s=>s.merged&&s.merged.id===mark.scene)
   if(!s)return null
-  if(guide.cut===mark.cut)return mark.time
-  return Math.min(s.start+mark.offset,s.end-1)
+  const origin=direct?s.start:s.start+Math.round(s.merged.offsetSeconds*1000)
+  return Math.min(origin+mark.offset,s.end-1)
 }
 export function cleanNote(n){
   const int=x=>Number.isSafeInteger(x)&&x>=0

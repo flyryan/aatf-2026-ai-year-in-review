@@ -38,13 +38,17 @@ for(const [i,shot] of shots.entries()){
   if(!desc||story.film.order!==i+1||story.film.seconds!==end-start||!(desc.at>=0&&desc.at<end-start)||
     !/^https?:/.test(ref)||probe.chapters.length&&Number(probe.chapters[i]?.start_time)!==start)
     throw Error('Check timing and source for '+id)
+  const {merged}=desc
+  if(merged&&(!merged.id||shots.some(s=>s.id===merged.id)||scenes.some(s=>s.merged?.id===merged.id)||
+    !Number.isFinite(merged.offsetSeconds)||merged.offsetSeconds<0||merged.offsetSeconds>=end-start))
+    throw Error('Check earlier scene and offset for '+id)
   // Pull the still from this exact export. A changed cut cannot silently
   // reuse a thumbnail from an earlier pass.
   const jpeg=execFileSync('ffmpeg',['-nostdin','-loglevel','error','-threads','3','-ss',String(start+desc.at),
     '-i',movie,'-frames:v','1','-c:v','mjpeg','-q:v','2','-f','image2pipe','pipe:1'],{maxBuffer:4*1024*1024})
   if(!i)poster=uri(await sharp(jpeg).resize(1280).jpeg({quality:94}).toBuffer(),'image/jpeg')
   const thumb=uri(await sharp(jpeg).resize(320).webp({quality:84}).toBuffer(),'image/webp')
-  scenes.push({id,number:i+1,title:desc.title,detail:desc.detail,day:chapter.slice(0,3)+' '+day,
+  scenes.push({id,number:i+1,title:desc.title,detail:desc.detail,day:chapter.slice(0,3)+' '+day,merged,
     start:Math.round(start*1000),end:Math.round(end*1000),ref,thumb})
 }
 let fonts=read('research/reader/reader.css').split(':root')[0]

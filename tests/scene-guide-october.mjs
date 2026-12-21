@@ -2,6 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {overlap} from '../src/october/timing.ts'
+import {feedback,merge,pin,position,sceneAt} from '../tools/scene-guide/notes.mjs'
 
 const read=name=>JSON.parse(readFileSync(new URL('../art/october/'+name+'.json',import.meta.url)))
 const {shots,duration}=read('cues'),descriptions=read('guide')
@@ -15,4 +16,35 @@ test('October’s 30 guide entries have distinct titles and show frames clear of
     assert.ok(title.trim()&&detail.trim(),id)
     assert.ok(at>overlap[i]&&start+at<end-(overlap[i+1]??0),id)
   }
+})
+
+const guide={title:'October 2026',format:'Landscape',cut:'new',duration:duration*1000,
+  scenes:shots.map(({id,start},i)=>({id,number:i+1,...descriptions[id],
+    start:start*1000,end:1000*(shots[i+1]?.start??duration)}))}
+
+test('Earlier bookmark notes play from the matching moment in ETH and retain their original metadata',()=>{
+  const original=Object.freeze({id:'ribbons',cut:'old',updated:1,scene:'bookmarks',number:26,
+    title:'Fifty papers to revisit',time:195345,offset:2345,text:'Check this ribbon.',deleted:false})
+  const beginning=position(guide,{...original,time:193000,offset:0})
+  assert.equal(beginning,247000)
+  assert.equal(beginning,1000*read('captions').eth.follow.at)
+  assert.equal(position(guide,original),249345)
+  assert.equal(sceneAt(guide.scenes,position(guide,original)).id,'eth')
+  assert.equal(position(guide,{...original,offset:11000}),256999)
+  const current=pin(guide,249.345)
+  assert.equal(current.scene,'eth')
+  assert.equal(current.offset,15345)
+  assert.equal(position(guide,current),249345)
+  assert.equal(position(guide,{...current,cut:'old',offset:2345}),236345)
+  const [edit]=merge([original],[{...original,updated:2,text:'Edited.'}])
+  assert.deepEqual(edit,{...original,updated:2,text:'Edited.'})
+  assert.equal(position(guide,edit),249345)
+  assert.match(feedback(guide,[edit]),/\[3:15.345\] Scene 26 · Fifty papers to revisit · \+0:02.345 · Earlier cut old\nEdited\./)
+})
+
+test('A note on the retired scam scene stays readable without a jump to unrelated footage',()=>{
+  const note={id:'phone',cut:'old',updated:1,scene:'scam',number:15,
+    title:'A scam warning on the phone',time:108654,offset:3654,text:'Original note.'}
+  assert.equal(position(guide,note),null)
+  assert.match(feedback(guide,merge([note])),/\[1:48.654\] Scene 15 · A scam warning on the phone · \+0:03.654 · Earlier cut old\nOriginal note\./)
 })
