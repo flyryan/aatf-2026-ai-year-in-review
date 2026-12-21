@@ -88,3 +88,35 @@ test('Both visits use the same holder and the same two positively held clamps',(
   assert.equal(plateMotion(hit.glint).reach,0)
   near(plateMotion(hit.glint).lift,0)
 })
+
+import {tilePose,tiles,rackView} from '../src/november/crossing/elements.ts'
+import {packageView,wave,clockTime} from '../src/november/crossing/silicon.ts'
+test('Neon joins the same three Gemini tiles, and its socket matches June’s chip',()=>{
+  assert.deepEqual(tiles.map(q=>q.name),['Argon','Carbon','Hydrogen','Neon'])
+  for(let i=0;i<3;i++)assert.deepEqual(tilePose(62.48,i),tilePose(92.81,i))
+  for(const [i,t] of [[2,hit.hydrogen],[3,hit.neon]]){
+    assert.ok(tilePose(t-.2,i).lift>0)
+    assert.equal(tilePose(t,i).lift,0)
+    assert.equal(tilePose(t+.3,i).lift,0)
+  }
+  for(const [w,h] of sizes){
+    const f=rackView(w,h,95.28),g=packageView(w,h,95.28)
+    for(const key of ['x','y','angle','tilt'])near(f[key],g[key])
+    near(202*f.k,1000*g.k)
+    assert.equal(f.push,1)
+  }
+})
+
+test('Each clock period lights exactly one square pulse on the die',()=>{
+  for(const row of [0,1]){
+    const p=wave(row),base=p[0][1]
+    const count=p.reduce((n,[,y],i)=>n+(i&&p[i-1][1]>y?1:0),0)
+    assert.equal(count,2-row)
+    assert.equal(p.at(-1)[1],base)
+    assert.equal(p.at(-1)[0]-p[0][0],95*count)
+  }
+  assert.equal(clockTime(0,hit.multiplier[0]),.5)
+  assert.equal(clockTime(0,hit.multiplier[1]),1)
+  assert.equal(clockTime(1,hit.multiplier[1]),0)
+  assert.equal(clockTime(1,hit.multiplier[2]),1)
+})
