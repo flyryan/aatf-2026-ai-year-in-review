@@ -29,23 +29,30 @@ def db(start, end, lo=None, hi=None):
 
 
 cuts = [*shots.values(), duration]
-assert len(cuts) == 28
+assert len(cuts) == 31
 for a, b in zip(cuts, cuts[1:]):
     assert -46 < db(a, b) < -21, a
 
 # Contacts must stand out from the 90 ms immediately before their mark.
 marks = fx.cues()
 attacks = (
-    .28, 4.18, 20.4, 21, 21.6, 22.3, 24.2, 25.8, 34.49, 39.2, 39.9, 40.6, 58.36, 60.27, 62.04,
-    68.76, 72.9, 74.8, 85.55, 92.45, 103.3, 103.65, 105.85, 107.1, 108.55,
-    112.5, 114.9, 117.6, 120.6, 122.9, 129.3, 129.95, 130.6, 131.25, 136.5,
-    139.1, 140.4, 149.8, 156.2, 166.2, 178.8, 180.45, 193.4
-) + tuple(shift["aurora"]+t for t in [marks.prompt[1], *marks.replies])
+    .28, 4.18, 13.2, marks.openAt, 31, 34.68, 39, *marks.hours,
+    55.84, 56.77, marks.contact, marks.conjunction, marks.closing, marks.strike[0],
+    *(cue["seal"] for cue in marks.returns), 103.711, 104.622, marks.coverTurn[-1],
+    113.44, 116.24, *(shift["books"]+t for t in marks.receipts),
+    shift["physics"]+marks.ticks[-1], 144.9, 146.8, 156.15, 157.15, shift["letter"]+marks.settle,
+    164.45, 177.5, 183.25, 183.9, 196.3, 196.95, 197.6, 198.25, 199.2,
+    204.5, 207.1, 208.4, 211.8, 213, 221.8, 228.2,
+    shift["eth"]+marks.release, shift["eth"]+marks.answer,
+    266.45, 271.38, 273.48, 280.8,
+    *(shift["aurora"]+t for t in [marks.prompt[1], *marks.replies])
+)
 for at in attacks:
     assert db(at, at+.09) > db(at-.09, at)+3, at
 
 # The screen reader and fox must remain intelligible and synchronized.
-for name, at, limit in [("ready", 78.15, 79.65), ("fox", 175.1, 176.45)]:
+for name, at, limit in [("ready", shots["printer"]+.15, shots["printer"]+1.65),
+                        ("fox", shots["genie"]+4.1, shots["genie"]+5.45)]:
     original = fx.sample(str(fx.library/name))
     a = round(sr*at)
     assert sr <= len(original) <= round((limit-at)*sr)
@@ -63,10 +70,10 @@ for leaf in marks.leaves:
     leaf["from"] += offset
 assert len(marks.lift) == 719 and len(marks.manuscript) == 3
 assert len(marks.count) == 722 and len(marks.silk) == 50
-assert marks.manuscript[-1][0] < marks.lift[0][0] < 15.5
-assert 17.74 < marks.count[0][0] < 17.8 < marks.count[-1][0] < 18.65
+assert marks.manuscript[-1][0] < marks.lift[0][0] < 30.5
+assert 38.96 < marks.count[0][0] < 39 < marks.count[-1][0] < 40.52
 assert marks.silk[0][0] < marks.answer < marks.silk[1][0]
-assert marks.release < marks.wave[0][0] < 166.4 < 169 < marks.wave[-1][0]
+assert marks.release < marks.wave[0][0] < 238.5 < 241 < marks.wave[-1][0]
 
 
 def balance(a, b):
@@ -75,38 +82,61 @@ def balance(a, b):
     return 10*np.log10(np.mean(left**2)/np.mean(right**2))
 
 
+# The insect is louder as it nears the front of the jar. Left and
+# right positions follow its orbit under a stationary glass reflection.
+assert db(15.82, 16.06, 1900, 6400) > db(17.29, 17.53, 1900, 6400)+7
+assert balance(15, 15.22) < balance(15.93, 16.15)-1
+
 # The bright streak travels left to right. Both big arrivals have a low
 # fundamental and enough upper harmonics to survive small speakers.
-assert balance(25.82, 26.04) > .75 and balance(26.43, 26.63) < -.75
-for at in (25.8, marks.release):
+assert balance(39.01, 39.26) > .75 and balance(40.32, 40.49) < -.75
+for at in (39, marks.release):
     assert db(at, at+.2, 40, 180) > -24
     assert db(at, at+.2, 180, 1800) > -29
 assert db(marks.release, marks.release+.2) > db(marks.answer, marks.answer+.2)+5
 
-# Keep the body and the sparkle of the book wave in the fold-down.
-assert db(27.75, 29, 40, 180) > db(23, 24.25, 40, 180) + 9
-assert db(27.75, 29, 1100, 7500) > db(23, 24.25, 1100, 7500) + 3
-for row, start in enumerate((64.72, 65.56, 66.4, 67.24, 68.08)):
-    assert db(start-.08, start) < -52
-    for col in range(10-int(row == 4)):
-        at = start+.068*col
-        assert -40 < db(at, at+.063) < -29
-# Quiet until the three red impressions appear. The sounds pan from
-# the right sheet to the left one, then all arrive at the same tray.
+# The sound of the breaking wave drops away before the light reaches the
+# number. Both the high paper edges and the lower rumble must be audible.
+assert db(32.8, 36, 40, 180) > db(41.7, 43.3, 40, 180)+10
+assert db(35.3, 36.8, 1100, 7500) > db(41.7, 43.3, 1100, 7500)+12
+assert db(38.8, 38.943) < -58
+assert len(marks.ticks) == 50
+for i, t in enumerate(marks.ticks[:-1]):
+    at = shift["physics"]+t
+    if i % 10 == 0:
+        assert db(at-.08, at) < -52
+    assert -41 < db(at, at+.052) < -31, at
+
+# Three signatures, five strokes. No writing while the nib is lifted,
+# including the move to the next name and the last lift to the pen rest.
+assert len(marks.pen) == 5
+sides = []
+for i, (start, end, _) in enumerate(marks.pen):
+    a, b = shift["letter"]+start, shift["letter"]+end
+    next_touch = marks.pen[i+1][0] if i+1 < len(marks.pen) else marks.settle
+    assert -40 < db(a, b) < -30
+    assert db(b+.003, shift["letter"]+next_touch-.003) < -65
+    sides.append(balance(a, b))
+assert all(a > b for a, b in zip(sides, sides[1:]))
+assert sides[0] > 0 > sides[-1]
+
+# Quiet until the three red impressions appear. The first stamp is in
+# the centre, then left and right. They all fall into the tray at left.
 delay = shift["withdrawal"]
-assert db(37.85, 38.12) < -62
+assert db(100.3, 100.78) < -62
 positions = []
 for cue in marks.returns:
-    stamp = delay+cue["ink"]+.68*(cue["seal"]-cue["ink"])
+    stamp = delay+cue["seal"]
     positions.append(balance(stamp-.044, stamp+.092))
-    assert -43 < db(stamp-.044, stamp+.092) < -32
+    assert -35 < db(stamp-.044, stamp+.092) < -27
     landing = delay+cue["arrive"]
     assert balance(landing-.035, landing+.081) > 3.5
     assert -39 < db(landing-.035, landing+.081) < -29
-    assert -52 < db(delay+cue["fall"], landing, 1350, 7000) < -38
-assert positions[0] < -4 < positions[1] < 0 < positions[2]
+    assert -55 < db(delay+cue["fall"], landing, 1350, 7000) < -39
+assert positions[2] < -4 < positions[0] < 0 < positions[1]
 rest = delay+marks.coverTurn[1]
 assert db(rest-.036, rest+.069) > db(rest-.2, rest-.094)+6
+
 # Two trips from the shelf, a quieter single turn, then two contacts on
 # the desk. Keep the leather's midrange and tame the edge of the paper.
 clear = marks.pull["clear"]
@@ -130,14 +160,19 @@ for _, spine, path in marks.silk:
     assert p.shape == (41, 3) and abs(spine-p[0, 0]) < 4
     assert np.linalg.norm(p[:, :2]-p[0, :2], axis=1).max() > 40
 solo = db(marks.silk[0][0], marks.answer-.05, 2100, 6500)
-flutter = db(193.95, 195.59, 2100, 6500)
+flutter = db(marks.answer+.13, marks.answer+1.79, 2100, 6500)
 assert -49 < solo < flutter-2 and -43 < flutter < -36
-assert db(196, 199.6, 2100, 6500) < flutter-16
-assert db(193.65, 195.7) > db(196.6, 200) + 10
-assert db(196.6, 200) < -37
+assert db(250.6, 252.41, 2100, 6500) < flutter-16
+assert db(247.8, 249.7) > db(250.6, 252.41) + 10
+assert db(250.6, 252.41) < -37
+
+# The flip goes left to right and is quietest at the top. The tap on
+# the table can be heard above the air and the soft secondary contact.
+assert balance(264.82, 265) > 1 and balance(266.18, 266.4) < -1
+assert db(265.47, 265.87)+11 < db(266.45, 266.55)
 # No empty bars under the cutaway. The prompt and the three replies
 # must stay within view and leave room for the receiver to ring out.
 assert all(-44 < db(t-.2, t+.2) < -24 for t in marks.charges)
 assert shots["aurora"] < shift["aurora"]+marks.prompt[0] < attacks[-4]
 assert attacks[-1] < duration-6
-print(f"Checked 27 shots, {len(attacks)} attacks, 49 pencil marks, two lines and the return to the desk.")
+print(f"Checked {len(shots)} shots, {len(attacks)} contacts, 49 checks, three signatures and two spoken lines.")
