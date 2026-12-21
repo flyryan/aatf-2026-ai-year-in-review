@@ -78,3 +78,43 @@ test('The queue counts proposed fixes and never clears or approves them',()=>{
     safe(reviewView(w,h,t),[485,402])
   }
 })
+
+import {chase,centers,radius as watch,prototypesView} from '../src/november/workshop/prototypes.ts'
+import {angle,direction,pivot,radius as dialRadius,timeView,tip} from '../src/november/workshop/fermat.ts'
+import {elapsed} from '../src/november/workshop/timing.ts'
+
+test('Each prototype receives its own cue, and the pet runs behind the hand on the LCD',()=>{
+  for(const [w,h] of formats)for(const [i,t] of hits.boot.entries())safe(prototypesView(w,h,t),centers[i])
+  for(let i=0;i<121;i++){
+    const t=16.5+i/60
+    const {point:[x,y],tip}=chase(t)
+    assert.ok(Math.hypot(x,y)+18<watch)
+    assert.ok(Math.hypot(40*Math.cos(tip)-x,40*Math.sin(tip)-y)>18)
+  }
+})
+
+test('The LCD and day dial meet at the same pixel and effective radius in every cut',()=>{
+  for(const [w,h] of formats){
+    const a=prototypesView(w,h,19),b=timeView(w,h,19)
+    const x=at(a,...centers[2]),y=at(b,...pivot)
+    assert.ok(Math.hypot(x[0]-y[0],x[1]-y[1])<1e-5)
+    assert.ok(Math.abs(watch/a.width-dialRadius/b.width)<1e-8)
+  }
+})
+
+test('The second clock uses the original day scale and leaves the September hand in place',()=>{
+  assert.deepEqual(elapsed(19),{september:0,november:0})
+  assert.deepEqual(elapsed(23.3),{september:264,november:0})
+  for(let i=0;i<=11;i++)assert.ok(Math.abs(elapsed(20+i*.3).september-i*24)<1e-9)
+  for(let i=0;i<=360;i++)assert.equal(direction(23.3+i/60,false),angle(11*24))
+  assert.deepEqual(elapsed(26.7),{september:264,november:30})
+  assert.ok(Math.abs(direction(28,true)-Math.PI*1.25/6)<1e-10)
+  for(const [w,h] of formats){
+    for(const t of [23.31,25,26.7,27.7,28.87]){
+      const f=timeView(w,h,t)
+      safe(f,[pivot[0]-106,pivot[1]+104])
+      safe(f,[pivot[0]+108,pivot[1]+137])
+    }
+    safe(timeView(w,h,30),tip(30))
+  }
+})
