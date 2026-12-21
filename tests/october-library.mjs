@@ -9,6 +9,7 @@ import {first,second,inch,gauge,contact} from '../src/october/tiling.ts'
 import {pose} from '../src/october/manuscripts.ts'
 import {ignition} from '../src/october/light.ts'
 import {at} from '../src/september/stage.ts'
+import {seals,spark} from '../src/october/august.ts'
 
 const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
 
@@ -115,6 +116,27 @@ test('the advancing sweep lights every page when it is in its place',()=>{
     assert.ok(t>=38.96&&t<=40.52)
     const lit=manuscript(p,t)
     assert.equal(lit.alpha,1)
+  }
+})
+
+test('ten marks lift off their own desk positions and reach the open roof in order',()=>{
+  assert.equal(seals.length,10)
+  assert.ok(seals.at(-1).inked<seals[0].rise)
+  assert.ok(seals.at(-1).arrive<papers.find(p=>p.hero).release)
+  for(const [w,h] of screens)for(const s of seals){
+    const start=crane(w,h,s.rise),end=crane(w,h,s.arrive)
+    assert.deepEqual(spark(start,s,s.rise),at(deskCamera(w,h,s.rise),...s.origin))
+    const target=end.project(0,crown,0)
+    const [x,y]=spark(end,s,s.arrive)
+    assert.ok(Math.hypot(x-target.x,y-target.y)<1e-7)
+    let p=spark(start,s,s.rise)
+    for(let frame=1;frame/60<s.arrive-s.rise;frame++){
+      const t=s.rise+frame/60
+      const [u,v]=spark(crane(w,h,t),s,t)
+      assert.ok(u>0&&u<w&&v>0&&v<h)
+      assert.ok(Math.hypot(u-p[0],v-p[1])<h*.019)
+      p=[u,v]
+    }
   }
 })
 

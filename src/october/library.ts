@@ -6,6 +6,7 @@ import {crane,deskCamera} from './cupola.ts'
 import {stacks} from './stacks.ts'
 import {chronometer} from './chronometer.ts'
 import {dawn} from './light.ts'
+import {seals,lookUp} from './august.ts'
 import {manuscripts} from './manuscripts.ts'
 
 // The August stack stays on the table. Only the loose corners lift
@@ -28,10 +29,14 @@ function august(c:C,t:number){
   c.translate(0,-34);c.rotate(-.044)
   label(c,'AUGUST',80,46,22,'#8a3920','700 Jet','center')
   edge(c,[16,61],[144,61],2,'#ba8d51')
-  for(let i=0;i<10;i++){
-    const x=33+(i%5)*23.5,y=89+Math.floor(i/5)*37
-    oval(c,x,y,10,13,'#17465c')
-    star(c,x,y,6+3*pulse(t,20.79+i*.253,.22))
+  for(const {x,y,inked,rise} of seals){
+    const glow=ease(inked-.08,inked+.108,t)*(1-ease(rise,rise+.32,t))
+    oval(c,x,y,10,16,'#12405a',0,2,'#905335')
+    alpha(c,glow,()=>{
+      oval(c,x,y,8,12,'#b4510a')
+      spot(c,x,y,16,32,'#fff1a4','#feb531b6','#ffbd2e00')
+      star(c,x,y,8+11*pulse(t,inked+.03,.15))
+    })
   }
   for(let i=0;i<3;i++)edge(c,[27,158+12*i],[130-i*9,158+12*i],3.33,'#ba8d51')
   c.restore()
@@ -96,7 +101,7 @@ function balcony(c:C,w:number,h:number,t:number,a:Art){
   c.fillRect(f.left-2,678,f.width+4,73)
   c.fillStyle='#071625';c.fillRect(f.left-2,750,f.width+4,f.width*h/w)
   flecks(c,t,510,375,613,414,67)
-  alpha(c,pulse(t,24.24,.46)*.53,()=>{
+  alpha(c,pulse(t,24.24,.46)*.27,()=>{
     c.globalCompositeOperation='screen'
     spot(c,583,596,216,142,'#ffeb94','#ffae5500')
   })
@@ -108,5 +113,6 @@ export const library:Shot=(c,w,h,t,a)=>{
   stacks(c,cam,t,a)
   dawn(c,cam,t)
   if(t<28.45)balcony(c,w,h,t,a)
+  lookUp(c,cam,t)
   manuscripts(c,cam,t,()=>chronometer(c,cam,t,a))
 }
