@@ -1,7 +1,7 @@
 import sheet from '../../art/november/cues.json' with {type:'json'}
 import {length as start} from '../october/timing.ts'
 
-// The two visits to the boardroom cut away to the desk. Keep the original
+// Add the two desk visits and the implant close-up. Keep the original
 // animation, key contacts, feature edit and foley on their stage clock.
 export {start}
 export const presentation=(s:number)=>sheet.inserts.reduce((t,p)=>s>p.at?t+p.seconds:t,s)

@@ -4,7 +4,7 @@ For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
 Use --november for the 1,528-second authoring cut or --november --chapter
-for the 356-second review at 60 fps, including the Numberphile interview.
+for the November review at 60 fps, including the Numberphile interview.
 Use --riemann for the standalone November feature, with --portrait for phones.
 Use --october for the authoring cut or --october --chapter for the 60 fps
 October review with chapter markers from the scene guide.
