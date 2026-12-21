@@ -3,7 +3,7 @@ import {type C,type Point,ease,mix,sheet,pulse,spot,tint,windowed} from '../../o
 import {type Frame,shot,cubic,filament} from '../../august/stage.ts'
 import {aurora,arcticFrame} from '../../october/sky/aurora.ts'
 import {travel} from '../../september/camera.ts'
-import {alpha,at,camera,dust,edge,flare,room,wire} from './stage.ts'
+import {alpha,at,camera,dust,edge,flare,phosphor,room,wire} from './stage.ts'
 import {listening} from './listener.ts'
 import {faceX,faceY,pose,speaker,trace} from './speaker.ts'
 import {hits} from './timing.ts'
@@ -22,8 +22,10 @@ export function benchView(w:number,h:number,t:number){
   if(t<4.37)return f
   const focus=pose(t).world(trace(ease(...hits.trace,t)))
   const move=travel(t,[[4.37,0],[5.25,.076],[5.86,.465],[6.41,1]])
-  const k=travel(t,[[4.37,0],[5.4,-.29],[5.92,-.75],[6.46,-1.24],[6.87,-1.59],[7.2,-2.1],[7.57,-3.88]])
-  return camera(w,h,mix(x,focus[0],move),mix(y,focus[1],move),(316+239*wide)*Math.exp(k),(271+61*wide)*Math.exp(k))
+  const final=phosphor.width*phosphor.start*phosphor.trace/phosphor.screen
+  const k=travel(t,[[4.37,0],[5.4,-.29],[5.92,-.75],[6.46,-1.24],[6.87,-1.59],[7.2,-2.1],[7.45,Math.log(final/316)]])
+  const high=mix(271+61*wide,316*phosphor.height/phosphor.width,ease(7.07,7.45,t))
+  return camera(w,h,mix(x,focus[0],move),mix(y,focus[1],move),(316+239*wide)*Math.exp(k),high*Math.exp(k))
 }
 
 // October's exact final camera starts inside the attic window. As we

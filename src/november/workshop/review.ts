@@ -1,19 +1,27 @@
 import type {Shot} from '../art.ts'
-import {type C,ease,mix,oval,paint,pulse,spot,tint,windowed} from '../../overture/paint.ts'
-import {box,cubic} from '../../august/stage.ts'
+import {type C,TAU,ease,oval,paint,pulse,spot,tint,windowed} from '../../overture/paint.ts'
+import {cubic} from '../../august/stage.ts'
+import {dolly} from '../../march/camera.ts'
 import {fract,rand} from '../../stage/math.ts'
 import {travel} from '../../september/camera.ts'
-import {camera,room,label,gold,jade,alpha,edge,flare,ink,dust} from './stage.ts'
+import {camera,room,label,gold,jade,alpha,edge,flare,ink,dust,phosphor,brass,ring} from './stage.ts'
+import {centers,prototypesView,speakerRadius} from './prototypes.ts'
 import {pending,hits} from './timing.ts'
 
-const center=[365,309] as const
-export const dial=[580,216] as const
+export const center=[365,309] as const
+export const dial=[580,214] as const,dialRadius=13.5
 export function reviewView(w:number,h:number,t:number){
-  const path=travel(t,[[7.4,0],[8.45,.64],[9.15,1],[10.54,.76],[12.2,.31],[13.06,.34]])
-  const turn=ease(13.17,14,t)
-  const k=Math.exp(-1.76*(1-ease(7.42,8.66,t))-1.68*turn)
-  return camera(w,h,mix(center[0]+path*43,dial[0],turn),mix(center[1]+path*24,dial[1],turn),
-    (321+128*path)*k,(253+104*path)*k)
+  const path=travel(t,[[7.59,0],[8.45,.64],[9.15,1],[10.54,.76],[12.2,.31],[13.06,.34]])
+  const k=phosphor.start**(1-ease(7.59,8.53,t))
+  const f=camera(w,h,center[0]+path*43,center[1]+path*24,
+    (phosphor.width+128*path)*k,(phosphor.height+104*path)*k)
+  if(t<=13.17)return f
+  // Land the monitor knob directly under the receiver. Its centre is
+  // off-axis so the three names can already fit on the first full frame.
+  const target=prototypesView(w,h,14),scale=dialRadius/speakerRadius
+  const left=dial[0]+(target.left-centers[0][0])*scale
+  const top=dial[1]+(target.top-centers[0][1])*scale
+  return dolly(f,{w,h,left,top,width:target.width*scale},...dial,ease(13.17,13.92,t))
 }
 
 function snow(c:C,t:number){
@@ -56,14 +64,15 @@ function screen(c:C,t:number){
   c.save()
   c.clip(new Path2D('M219 200Q223 184 354 183Q483 184 503 196C521 209 518 389 502 412Q492 427 360 432Q227 436 220 423Q199 312 219 200Z'))
   c.translate(...center)
-  const power=ease(8,8.34,t)
+  // Wait for the full type area to clear the bezel on both layouts.
+  const power=windowed(t,8.262,8.445,13.045,13.307)
   c.fillStyle=tint(c,0,-122,0,123,'#091c22','#113530','#0a2025')
   c.fillRect(-184,-139,362,271)
   spot(c,-8,-15,163,146,'#569f7c3a','#0d293500')
-  alpha(c,1-ease(7.45,8.3,t),()=>{
-    const x=146*ease(7.46,8.21,t)
+  alpha(c,1-ease(7.45,8.45,t)+windowed(t,13.05,13.24,13.37,13.55),()=>{
+    const x=146*ease(7.59,8.21,t)*(1-ease(13.24,13.53,t))
     edge(c,[-x,0],[x,0],1.82,jade)
-    flare(c,x,0,57,'#ffe89b')
+    flare(c,x,0,phosphor.screen,'#ffe89b')
   })
   alpha(c,power,()=>{
     c.transform(1,-.014,0,1,0,1)
@@ -89,6 +98,24 @@ function screen(c:C,t:number){
   c.restore()
 }
 
+function knob(c:C,t:number){
+  c.save();c.translate(...dial)
+  const gold=brass(c,-14,-7,13,9)
+  oval(c,-2.4,1,15,15,'#2b2226',0,.83,ink)
+  oval(c,0,0,dialRadius,dialRadius,gold,0,.56,ink)
+  ring(c,0,0,12.1,.4,ink)
+  oval(c,0,0,10.6,10.6,tint(c,-7,-9,10,8,'#f8a756','#ffefb2','#cf8046'),0,.4,ink)
+  c.rotate(-.3+1.94*ease(13.35,13.93,t))
+  for(let i=0;i<32;i++){
+    const a=TAU*i/32
+    edge(c,[11.3*Math.cos(a),11.3*Math.sin(a)],[13.2*Math.cos(a),13.2*Math.sin(a)],.33,'#58372e')
+  }
+  edge(c,[0,-10],[0,-3],1.85,'#5e3327')
+  edge(c,[.77,-9.85],[.77,-3.24],.49,'#fffbe1')
+  c.restore()
+  flare(c,...dial,63*dialRadius/speakerRadius,'#fff4a3',pulse(t,14,.107))
+}
+
 export const review:Shot=(c,w,h,t,a)=>{
   const f=reviewView(w,h,t)
   room(c,f,a['relay-bench'])
@@ -101,6 +128,6 @@ export const review:Shot=(c,w,h,t,a)=>{
     }
   })
   dust(c,t,534,351,503,412,33)
-  flare(c,...dial,21,'#ffeeb8',pulse(t,14,.11))
+  knob(c,t)
   c.restore()
 }

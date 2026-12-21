@@ -1,13 +1,14 @@
 import {type C,type Point,TAU,ease,mix,oval,paint,pulse,spot,tint,windowed} from '../../overture/paint.ts'
 import {box,filament} from '../../august/stage.ts'
 import {travel} from '../../september/camera.ts'
-import {alpha,brass,bone,camera,copper,dust,edge,flare,gold,hoop,ink,jade,label,ring,room,screw,steel,track,wire} from './stage.ts'
+import {alpha,brass,bone,camera,dust,edge,flare,gold,hoop,ink,jade,label,ring,room,screw,steel,track,wire} from './stage.ts'
 import {hits} from './timing.ts'
 import type {Shot} from '../art.ts'
 
 export const centers:Point[]=[[383,234],[628,222],[541,443]]
 const phone=centers[0],hub=centers[1],display=centers[2]
 export const radius=58
+export const speakerRadius=103
 export const tagLight=(t:number)=>windowed(t,13.95,14.16,17.56,17.73)
 
 export function prototypesView(w:number,h:number,t:number){
@@ -58,8 +59,8 @@ function speakerphone(c:C,t:number){
   const [x,y]=phone
   c.save();c.translate(x,y)
   spot(c,11,14,148,141,'#140d14ff','#111015b2','#17202200')
-  oval(c,3,9,103,103,steel(c,-88,-16,89,85),0,2.1,ink)
-  oval(c,0,0,103,103,tint(c,-80,-91,82,84,'#ffc56a','#e7dec5','#fdf6d6','#d2bea4','#59483e'),0,2,ink)
+  oval(c,3,9,speakerRadius,speakerRadius,steel(c,-88,-16,89,85),0,2.1,ink)
+  oval(c,0,0,speakerRadius,speakerRadius,tint(c,-80,-91,82,84,'#ffc56a','#e7dec5','#fdf6d6','#d2bea4','#59483e'),0,2,ink)
   hoop(c,98,4.4,brass(c,-73,-55,78,62))
   oval(c,0,0,85,85,tint(c,-73,-47,67,52,'#354a51','#1b2d35','#48595b','#253d41'),0,1.8,ink)
   paint(c,vents(),'#11131d')

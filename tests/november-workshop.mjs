@@ -342,3 +342,21 @@ test('Cold seeks have both sides of each dissolve and exactly one exposure on re
     assert.deepEqual(new Set(shots[t]),seen)
   }
 })
+
+import {phosphor} from '../src/november/workshop/stage.ts'
+import {center as monitor,dial as knob,dialRadius as knobRadius} from '../src/november/workshop/review.ts'
+import {speakerRadius} from '../src/november/workshop/prototypes.ts'
+
+test('The copper glint meets the monitor and its brass dial registers with the first prototype',()=>{
+  for(const [w,h] of formats){
+    for(const t of [7.451,7.5,7.589]){
+      const a=benchView(w,h,t),b=reviewView(w,h,t)
+      const point=pose(t).world(trace(smooth(...hits.trace,t)))
+      assert.ok(distance(at(a,...point),at(b,...monitor))<1e-8)
+      assert.ok(Math.abs(phosphor.trace/a.width-phosphor.screen/b.width)<1e-8)
+    }
+    const a=reviewView(w,h,14),b=prototypesView(w,h,14)
+    assert.ok(distance(at(a,...knob),at(b,...centers[0]))<1e-8)
+    assert.ok(Math.abs(knobRadius/a.width-speakerRadius/b.width)<1e-8)
+  }
+})

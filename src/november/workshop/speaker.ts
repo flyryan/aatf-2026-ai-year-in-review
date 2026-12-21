@@ -2,7 +2,7 @@ import {type C,type Point,TAU,ease,paint,oval,pulse,spot,tint,stops,windowed} fr
 import {box,filament} from '../../august/stage.ts'
 import {rand} from '../../stage/math.ts'
 import {hits} from './timing.ts'
-import {alpha,bone,brass,copper,edge,flare,gold,hoop,ink,jade,label,line,ring,screw,steel,track} from './stage.ts'
+import {alpha,bone,brass,copper,edge,flare,gold,hoop,ink,jade,label,line,phosphor,ring,screw,steel,track} from './stage.ts'
 
 const lead:Point[]=[[-76,27],[-48,27],[-36,39],[-4,39],[5,30],[5,17],[17,17],[17,0]]
 export const trace=track(lead)
@@ -68,7 +68,7 @@ function front(c:C,t:number){
     }
   })
   box(c,-31,73,62,19,5,brass(c,-30,67,27,100),1.4,ink)
-  label(c,'Codex',0,83,13.8,ink,'900 Gotham',50)
+  alpha(c,ease(1.16,1.31,t),()=>label(c,'Codex',0,83,13.8,ink,'900 Gotham',50))
   alpha(c,focus,()=>{
     for(const at of hits.speaker){
       const life=(t-at+.041)/.73
@@ -140,10 +140,10 @@ function circuit(c:C,t:number){
   line(c,lead,.74,'#ffe3a6')
   oval(c,-76,27,4.7,4.7,brass(c,-80,23,-73,30),0,1,ink)
   box(c,5,-10,24,19,2,'#0b2529',.88,'#cf9859')
-  const beam=windowed(t,5.79,6.25,7.47,7.63)
+  const beam=windowed(t,5.79,6.25,7.59,7.68)
   alpha(c,beam,()=>{
     filament(c,trace,Math.max(0,u-.19),u,'#ffe69b',1.36)
-    flare(c,...p,13.1,'#ffc457',.975)
+    flare(c,...p,phosphor.trace,'#ffc457',.975)
   })
 }
 

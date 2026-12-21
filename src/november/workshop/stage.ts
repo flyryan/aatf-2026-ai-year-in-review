@@ -7,6 +7,9 @@ import {star} from '../../september/entrance.ts'
 export {brass,screw,alpha,edge,at,flare,portrait,star}
 export const ink='#211720',gold='#ffdc92',bone='#fff4d0',jade='#8dffdc'
 
+// One glint crosses two sets at very different scales.
+export const phosphor={trace:9.2,screen:40,width:321,height:253,start:Math.exp(-1.76)}
+
 // Painted sets share a width of 1000. The performance box is the aperture
 // inside the headline shade, never a crop of the other orientation.
 export function camera(w:number,h:number,x:number,y:number,width:number,height:number){
