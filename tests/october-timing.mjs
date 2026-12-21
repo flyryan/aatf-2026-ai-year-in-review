@@ -22,6 +22,8 @@ test('The October 6 result leads into the October 7 withdrawals without the late
   assert.deepEqual(cues.shots.slice(i,i+2).map(s=>s.day),[6,7])
   assert.equal(at.withdrawal,30)
   assert.ok(!ids.includes('tao'))
+  assert.equal(ids[ids.indexOf('patient')-1],'scam')
+  assert.equal(at.patient,104)
   for(const [j,t] of cuts.entries()){
     const offset=t>=at.patient?-10:0
     for(const lead of [-overlap[j],0,.67])assert.ok(Math.abs(stageTime(j,t+lead)-(t-offset+lead))<1e-8)

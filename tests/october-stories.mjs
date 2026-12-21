@@ -44,7 +44,9 @@ test('the October source remains dated, with no duplicate video or jump to a rem
   const reader=readFileSync('october.html','utf8')
   assert.ok(outline.also.includes('tao-interview'))
   assert.ok(reader.includes('Numberphile interview at 17:25'))
+  assert.ok(reader.includes('The November chapter shows his answer'))
   assert.ok(!reader.includes('id="story-tao-interview"'))
+  assert.doesNotMatch(JSON.stringify(captions),/Terence Tao|Numberphile|2050|Who knows\?/i)
 })
 
 test('leave time to read each detail after the main ETH headline',()=>{

@@ -58,13 +58,15 @@ In the same interview, computer scientist Victor Lagerkvist said he planned to r
 
 The quote concerns the ETH announcement. The count was Lokshtanov’s estimate of the work he might have to reconsider. Avoid a literal explosion or a claim that 50 papers had been retracted. Save the blackout for [November](millennium-cues.md).
 
-## November callback · Terence Tao’s October 15 interview · 10 seconds
+## November only · Terence Tao’s October 15 interview
 
 **Terence Tao, mathematician · Numberphile · October 15**
 
-The November dial shows [Tao’s original Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) just before the time comparison. He speculates about further progress on the full problem. Keep the final “Who knows?” and the October 15 date with the credit.
+Keep the interview in October’s dated sources. At 0:30 follow the light between the shutters straight back to the desk. Let the strings carry through to the three withdrawal stamps. Folder 003 stays open.
 
-Use 17:25.68–17:34.64 of the video, 224 frames at 25 fps. The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. The dial turns from the 24 years until 2050 to the 36 days between the interview’s release and Alpöge’s announcement on November 20.
+In the [November sequence](../../art/riemann/README.md), the blue shutters return just before [Tao’s Numberphile interview](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s). The excerpt runs from 0:19.20 to 0:28.16 of that cut. Hold on “Who knows?” until the switch clicks. The screen goes dark, the chord decays and “36 days later…” holds for three seconds before the post.
+
+Use 17:25.68–17:34.64 of the video, 224 frames at 25 fps. The [podcast](https://www.numberphile.com/podcast/terence-tao-ai) has a different edit, around 18:45–18:54. The 36 days run from the interview’s release on October 15 to the announcement on November 20.
 
 [AATF · October 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df) · [Simons Foundation’s October 15 announcement of support for researchers studying AI results](https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/)
 
