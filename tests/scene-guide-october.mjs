@@ -18,6 +18,13 @@ test('October’s 30 guide entries have distinct titles and show frames clear of
   }
 })
 
+test('The ten lights look back to August 1 before the October 6 release',()=>{
+  assert.equal(descriptions.library.date,'Aug 1')
+  assert.match(read('captions').library.stamp,/^August 1 /)
+  assert.equal(descriptions.deluge.date,undefined)
+  assert.equal(shots.find(s=>s.id==='deluge').day,6)
+})
+
 const guide={title:'October 2026',format:'Landscape',cut:'new',duration:duration*1000,
   scenes:shots.map(({id,start},i)=>({id,number:i+1,...descriptions[id],
     start:start*1000,end:1000*(shots[i+1]?.start??duration)}))}

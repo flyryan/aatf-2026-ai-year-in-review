@@ -10,7 +10,7 @@ The outline uses the October film’s own clock. The first frame is 0:00.
 
 ## Regenerating the guide
 
-Run `npm run review:guide` from the project root after exporting the landscape MP4. The builder uses FFmpeg, FFprobe and the project dependencies. It reads the chapter timings, `art/october/guide.json`, the story outline and the sources. The `at` field selects a thumbnail in seconds from the start of each scene. The PDF link appears when the companion PDF exists.
+Run `npm run review:guide` from the project root after exporting the landscape MP4. The builder uses FFmpeg, FFprobe and the project dependencies. It reads the chapter timings, `art/october/guide.json`, the story outline and the sources. The `at` field selects a thumbnail in seconds from the start of each scene. A flashback can use `date` to display an earlier date without moving the playback cue. The PDF link appears when the companion PDF exists.
 
 Run `npm run review:notes` to start the optional local receiver. Only one instance is needed. Reload the outline to merge any notes saved in this browser while the receiver was stopped. To test the full workflow against a temporary receiver and a fresh Chrome profile, run `npm run review:guide:check`. The smaller tests run in `npm test` without a video.
 

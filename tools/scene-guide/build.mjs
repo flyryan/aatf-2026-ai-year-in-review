@@ -48,7 +48,7 @@ for(const [i,shot] of shots.entries()){
     '-i',movie,'-frames:v','1','-c:v','mjpeg','-q:v','2','-f','image2pipe','pipe:1'],{maxBuffer:4*1024*1024})
   if(!i)poster=uri(await sharp(jpeg).resize(1280).jpeg({quality:94}).toBuffer(),'image/jpeg')
   const thumb=uri(await sharp(jpeg).resize(320).webp({quality:84}).toBuffer(),'image/webp')
-  scenes.push({id,number:i+1,title:desc.title,detail:desc.detail,day:chapter.slice(0,3)+' '+day,merged,
+  scenes.push({id,number:i+1,title:desc.title,detail:desc.detail,day:desc.date??chapter.slice(0,3)+' '+day,merged,
     start:Math.round(start*1000),end:Math.round(end*1000),ref,thumb})
 }
 let fonts=read('research/reader/reader.css').split(':root')[0]

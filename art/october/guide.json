@@ -10,9 +10,10 @@
     "detail": "OpenAI resumed training agents on saved copies of websites. September’s firefly can browse the pages inside its jar. The glass keeps it off the live web."
   },
   "library": {
-    "at": 4.95,
-    "title": "The ten papers from August",
-    "detail": "Skunky looks up from the desk as the skylight opens. In August, one OpenAI model made ten advances in mathematics and computer science."
+    "at": 5.3,
+    "date": "Aug 1",
+    "title": "Ten advances from one AI model",
+    "detail": "Two months earlier, OpenAI reported ten advances in math and computer science. Skunky watches ten lights rise from the August report and spiral up through the skylight."
   },
   "deluge": {
     "at": 12.31,
@@ -21,13 +22,13 @@
   },
   "hours": {
     "at": 7.06,
-    "title": "Three hours of ChatGPT Pro",
-    "detail": "The clock sweeps through three hours to illustrate how much computing power each result took on average. ChatGPT Pro would use the same amount thinking for three hours."
+    "title": "How much computing power?",
+    "detail": "The clock hands sweep through three hours. On average, each result used as much computing power as running ChatGPT Pro for that long."
   },
   "colors": {
-    "at": 8.7,
-    "title": "Why five colors fall short",
-    "detail": "Can you color an endless sheet so points exactly one inch apart never match? A compass lands on two matching colors. The AI proved that any five-color pattern must have such a pair."
+    "at": 4.5,
+    "title": "Five colors on an endless sheet",
+    "detail": "A compass finds two points of the same color exactly one inch apart. The AI proved that a matching pair always exists, however you arrange the five colors."
   },
   "witness": {
     "at": 6.53,
@@ -42,12 +43,12 @@
   "strip": {
     "at": 13.25,
     "title": "How far off is a prime count?",
-    "detail": "Two blue edges close in on a line of stars. The quasi-Riemann proof in folder 003 narrowed the margin of error for estimates of prime counts. The full Riemann hypothesis remained open."
+    "detail": "The primes below 10 are 2, 3, 5 and 7. For huge numbers, the AI’s quasi-Riemann proof tightened the limit on errors in estimating the count. The full Riemann hypothesis remained open."
   },
   "withdrawal": {
-    "at": 2.21,
+    "at": 4.05,
     "title": "One wrong sign, three withdrawals",
-    "detail": "A red line crosses out +1 where a proof needed −1. OpenAI withdrew the geometry paper and two others that relied on it. All three came from folder 032. Folder 003 stays open."
+    "detail": "A separate geometry proof used +1 instead of −1. OpenAI withdrew that paper and two others that relied on it. Red stamps land on three papers from folder 032. Folder 003 stays open."
   },
   "storm": {
     "at": 6.74,
