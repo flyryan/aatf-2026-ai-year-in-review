@@ -5,6 +5,7 @@ import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {feedback,merge,pin,position} from '../tools/scene-guide/notes.mjs'
 import {project,receiver} from '../tools/scene-guide/receiver.mjs'
+import {printFields} from '../tools/scene-guide/sections.mjs'
 
 const guide={title:'October 2026',format:'Landscape',cut:'abc',duration:18000,scenes:[
   {id:'launch',number:1,title:'Launch',start:0,end:13000},
@@ -20,6 +21,29 @@ test('The October scene guide covers each shot and the poster comes from that sh
     const {title,at,detail}=details[s.id]
     assert.ok(title&&detail&&at>=0&&at<(shots[i+1]?.start??duration)-s.start,s.id)
   }
+})
+
+test('November can print the embedded Riemann scene without a regular headline card',()=>{
+  const {shots}=JSON.parse(readFileSync(new URL('../art/november/cues.json',import.meta.url)))
+  const unheaded=Object.fromEntries(shots.map(({id})=>[id,{}]))
+  const cards=Object.fromEntries(shots.filter(s=>s.id!=='riemann').map(({id})=>[id,{}]))
+  const fields=printFields('November',shots,unheaded,cards)
+  const pages=[]
+  for(const [i,shot] of shots.entries()){
+    if(fields[i].section)pages.push({heading:fields[i].section,ids:[]})
+    pages.at(-1).ids.push(shot.id)
+  }
+  assert.ok(pages.every(page=>page.ids.length>=3&&page.ids.length<=4))
+  assert.equal(pages.find(page=>page.ids.includes('riemann')).heading,'November 18–21')
+  assert.equal(fields[shots.findIndex(s=>s.id==='riemann')].poem,undefined)
+})
+
+test('Printing keeps October’s authored page breaks and quotation',()=>{
+  const read=file=>JSON.parse(readFileSync(new URL('../art/october/'+file+'.json',import.meta.url)))
+  const {shots}=read('cues'), guide=read('guide'), cards=read('captions')
+  const fields=printFields('October',shots,guide,cards)
+  assert.deepEqual(fields,shots.map(({id})=>({section:guide[id].section,poem:cards[id].poem})))
+  assert.ok(fields.some(row=>row.poem?.length))
 })
 
 test('Notes keep both their original playhead and the offset within the right scene',()=>{

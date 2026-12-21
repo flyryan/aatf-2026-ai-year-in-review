@@ -33,3 +33,22 @@ The receiver binds to `127.0.0.1:48326`. Only a local guide with the matching ke
 Read entries where `deleted` is false. `time` and `offset` are milliseconds within the reviewed film and the identified scene, respectively. `cut` identifies the MP4. The outline keeps the original time and uses the stable scene ID and offset to find the corresponding moment after a recut. An earlier note is still readable if its scene is gone. Avoid editing the JSON by hand because the browser merges updates by note ID and modification time.
 
 When a scene moves inside another, `merged.id` and `merged.offsetSeconds` in the new scene’s guide entry locate the earlier footage. October’s “Fifty papers to revisit” now starts 13 seconds into “The Exponential Time Hypothesis.” A note two seconds into that footage replays at 4:09. The timestamp and title in the exported note still describe the original cut.
+
+## November review
+
+Start with the 1,528-second stereo master at `working/november/review.wav`. The November movie starts at 19:32 on the authoring clock and runs 5:56. The 32-second opening belongs to the full film and does not shift the chapter export or notes.
+
+Run the landscape export and its checks from the project root. The two Python checks cover chapter markers, frame times, embedded credits and the motion of the Numberphile interview.
+
+```sh
+npm run november
+uv run --with playwright python tools/overture-render.py --november --chapter --threads 3
+python3 tests/october-render.py --november
+uv run --python 3.12 tests/riemann-prints.py --november
+npm run november:guide
+npm run november:guide:check
+```
+
+For the 1080 × 1920 phone movie, add `--portrait` to the renderer and both Python checks. Both orientations use 60 fps. The guide uses the landscape movie, `AATF-2026-November-Only.mp4`. Open `AATF-2026-November-Scenes.html` beside it. The printable outline lives in `working/november/output/pdf/`. To save notes locally, run `npm run review:notes -- november`. The private notes file is `working/feedback/november.json`.
+
+Each entry in `art/november/guide.json` needs `title`, `detail` and a thumbnail time `at` in seconds from the start of the scene. The Riemann sequence fills one 166-second entry with its own captions. Without `section` headings the printer groups up to four scenes per page by date. To choose page breaks, add a `section` title to the first scene of each page and use up to five scenes per page.

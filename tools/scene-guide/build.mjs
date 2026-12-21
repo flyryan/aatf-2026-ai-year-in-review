@@ -4,6 +4,7 @@ import {readFileSync,createReadStream,statSync,writeFileSync,renameSync} from 'n
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {port,project} from './receiver.mjs'
+import {printFields} from './sections.mjs'
 import sharp from 'sharp'
 
 const read=file=>readFileSync(file,'utf8')
@@ -33,7 +34,7 @@ const outline=json('research/outline/'+String(index).padStart(2,'0')+'.json')
 const stories=[outline,...outline.beats]
 const scenes=[]
 const rows=[]
-const captions=print?json(directory+'captions.json'):{}
+const fields=print?printFields(chapter,shots,descriptions,json(directory+'captions.json')):null
 let poster
 for(const [i,shot] of shots.entries()){
   const {id,start,day}=shot, end=shots[i+1]?.start??duration
@@ -58,7 +59,7 @@ for(const [i,shot] of shots.entries()){
   const row={id,number:i+1,title:desc.title,detail:desc.detail,day:desc.date??chapter.slice(0,3)+' '+day,
     start:Math.round(start*1000),end:Math.round(end*1000),ref}
   scenes.push({...row,merged,thumb})
-  if(print)rows.push({...row,section:desc.section,poem:captions[id].poem,
+  if(print)rows.push({...row,...fields[i],
     image:(await sharp(jpeg).resize(960).jpeg({quality:94}).toBuffer()).toString('base64')})
 }
 // The printable outline gets the public scene text and stills only. It
