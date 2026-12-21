@@ -69,3 +69,22 @@ test('The sails make a complete turn in frame, starting from rest only once the 
     inShot(f,vane(i/60,0,0),65)
   }
 })
+
+import {glintPoint,groove,plateMotion} from '../src/november/crossing/office.ts'
+test('Both visits use the same holder and the same two positively held clamps',()=>{
+  assert.equal(plateMotion(hit.unlatch).lift,0)
+  assert.equal(plateMotion(hit.unlatch).grip,1)
+  for(const [w,h] of sizes){
+    const span=Math.max(560,h/w*696)
+    assert.equal(plateMotion(hit.clear,span).lift,span)
+    assert.equal(plateMotion(285,span).lift,span)
+    const [gx,gy]=groove(w,h,285)
+    assert.ok(gx>w*.44&&gx<w*.8&&gy>h*.418&&gy<h*.74)
+    const [x,y]=glintPoint(w,h,hit.glint)
+    assert.ok(x>w*.64&&x<w*.935&&y>h*.337&&y<h*.71)
+  }
+  assert.equal(plateMotion(hit.reseat).lift,0)
+  assert.equal(plateMotion(hit.reseat).grip,1)
+  assert.equal(plateMotion(hit.glint).reach,0)
+  near(plateMotion(hit.glint).lift,0)
+})
