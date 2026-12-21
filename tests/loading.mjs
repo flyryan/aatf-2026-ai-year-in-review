@@ -47,6 +47,27 @@ test('Worker serves the exact requested bytes and passes only cache validators t
   assert.equal((await worker.fetch(new Request('https://example.org/audio/secret'),env)).status,404)
 })
 
+test('the preview can seek into the interview even if static assets omit Content-Length',async t=>{
+  globalThis.FixedLengthStream=class extends TransformStream{constructor(){super()}}
+  t.after(()=>{delete globalThis.FixedLengthStream})
+  const path='/riemann/numberphile.mp4'
+  const request=(file=path)=>new Request('https://example.org'+file,{headers:{Range:'bytes=4-7'}})
+  const env={
+    PREVIEW_VIDEO_SIZES:{[path]:12},
+    ASSETS:{fetch:async req=>{
+      assert.equal(req.headers.has('Range'),false)
+      return new Response('0123456789ab')
+    }}
+  }
+  const part=await worker.fetch(request(),env)
+  assert.equal(part.status,206)
+  assert.equal(part.headers.get('Content-Type'),'video/mp4')
+  assert.equal(part.headers.get('Content-Range'),'bytes 4-7/12')
+  assert.equal(await part.text(),'4567')
+  assert.equal((await worker.fetch(request('/riemann/other.mp4'),env)).status,404)
+  assert.equal((await worker.fetch(request(),{ASSETS:env.ASSETS})).status,404)
+})
+
 test('Playback to EOF advances in contiguous spans without shortening exact seeks or downloads',async t=>{
   globalThis.FixedLengthStream=class extends TransformStream{constructor(){super()}}
   t.after(()=>{delete globalThis.FixedLengthStream})

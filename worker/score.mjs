@@ -1,5 +1,5 @@
 // Workers Static Assets returns the entire file for Range requests. Serve
-// the soundtrack in browser-requested spans so WebKit and Chrome can seek.
+// the score and preview clips in requested spans so WebKit and Chrome can seek.
 // Every other matching asset bypasses this module.
 export function byteRange(value,size){
   const match=/^bytes=(\d*)-(\d*)$/i.exec(value?.trim())
@@ -31,12 +31,11 @@ async function copy(source,writer,first,last){
 export default {
   async fetch(request,env){
     const url=new URL(request.url)
-    // The internal static binding can omit Content-Length. Use the exact
-    // byte count recorded in the real asset name at build time in that case.
+    // The internal static binding can omit Content-Length. Use the byte
+    // count in the score name or the preview's list of bundled video clips.
     const score=/^\/audio\/score-[0-9a-f]{16}-(\d+)\.m4a$/.exec(url.pathname)
-    // All non-audio assets are served directly by Cloudflare. Unmatched
-    // paths can still reach the script and need an ordinary 404.
-    if(!score||!['GET','HEAD'].includes(request.method)){
+    const videoSize=env.PREVIEW_VIDEO_SIZES?.[url.pathname]
+    if((!score&&!videoSize)||!['GET','HEAD'].includes(request.method)){
       return new Response(null,{status:404,headers:{'X-Robots-Tag':'noindex, nofollow'}})
     }
     const incoming=new Headers()
@@ -48,9 +47,9 @@ export default {
     const asset=await env.ASSETS.fetch(new Request(url,{method:request.method,headers:incoming}))
     if(asset.status!==200)return asset
     const headers=new Headers(asset.headers)
-    headers.set('Content-Type','audio/mp4')
+    headers.set('Content-Type',score?'audio/mp4':'video/mp4')
     headers.set('Accept-Ranges','bytes')
-    const size=Number(headers.get('Content-Length')||score[1])
+    const size=Number(headers.get('Content-Length')||videoSize||score[1])
     const tag=request.headers.get('if-range')
     const range=request.method==='GET'&&size>0&&(!tag||tag===headers.get('etag'))
       ?byteRange(request.headers.get('range'),size):null

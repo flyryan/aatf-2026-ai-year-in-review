@@ -184,8 +184,13 @@ ${['overture',...(film?['previously']:[]),...included,...(included.includes('nov
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))
+  // Locally the interview comes from static assets. Give Chrome the same
+  // seekable MP4 it receives from the release bucket, even on a cold jump.
+  const videos=Object.fromEntries(Object.entries(cels).filter(([path])=>path.endsWith('.mp4'))
+    .map(([path,[,size]])=>['/'+path,size]))
   const preview={name:'aatf-review-local-'+media,compatibility_date,workers_dev:false,preview_urls:false,
-    main:'../../worker/score.mjs',assets:{...assets,directory:'./site',run_worker_first:['/audio/*']}}
+    main:'../../worker/score.mjs',vars:{PREVIEW_VIDEO_SIZES:videos},
+    assets:{...assets,directory:'./site',run_worker_first:['/audio/*',...Object.keys(videos)]}}
   writeFileSync(join(dirname(site),'wrangler.preview.jsonc'),JSON.stringify(preview,null,2)+'\n')
 }
 console.log(cut+' ready in '+site)
