@@ -1,0 +1,35 @@
+X:1
+T:Answer
+T:AATF 2026 - November
+M:4/4
+L:1/8
+Q:1/4=150
+K:D
+% 0. One pulse before the turn of the month. The speaker answers G, A, D.
+"Dadd9"F3E D2A,2|"Gmaj7/D"G2B2 A2F2|"D/F#"d4 A3F|"Em9"G3A B2E2|
+% 4. Trace down the board and across to the second desk.
+"Bm7"F2A2 B3d|"D/A"e2dA F2D2|"Gmaj7"B,3D E2G2|"Em9"F3E D4|
+% 8. Power on. Give each of the three devices a beat to itself.
+"Asus4"E4 A3B|"Gmaj7"z2B2 z2d2|"D/F#"z2Af e2d2|"A/C#"c2BA EFGA|
+% 12. Two measurements on the same dial. The faster line begins in canon.
+"Bm7"B,3D E2F2|"Gmaj7"G4 B2d2|"D/F#"A3F E2D2|"Em9"E3F G2B2|
+"Gmaj7"d3B A2G2|"D/A"F6 E2|
+% 18. Leave the question open over the pledge.
+"Bm9"D6 C2|"Gmaj7/B"B,3D F4|"Em/B"G4 F3E|"Asus4"D4 E4|
+% 22. Five demonstrations. One note of the theme for each lift.
+"Dadd9"F2E2 D2A,2|"Gmaj7"D4 E4|"D/F#"F4 A4|"A/C#"d2cB A4|
+"Bm7"f3e d2B2|"Gmaj7"g3f d3B|"A7sus"A2B2 d4|
+% 29. A line on the drawing becomes a route past the storm.
+"D/F#"F2A2 d3e|"Em9"B4 G3B|"Bm7"F3d B2A2|"A"e6 c2|
+"Gmaj7"g3f e2d2|"D/F#"a4 f2d2|"Em9"b3a g2e2|"Asus4"a6 e2|
+% 37. Hydrogen. The brass plate leaves its holder.
+"Dadd9"f4 d3A|"D/A"e3d A4|"Gmaj7"G4 F2D2|"Em9"E6 D2|
+% 41. The same glass as July. B in the bass until the stamp.
+"Bm7"B,4 F3E|"Em/B"D4 E4|"Gmaj7"B,3D G4|"F#m7"F6 E2|
+% 45. Rising temperature. On the collapse sustain the low D across the rim.
+"Em9"E2F2 G2B2|"A7sus"d2e2 a4|"D5"d8-|"Gm/Bb"d4 A2G2|"D/A"F3E D4|
+% 50. Move 24. Let the turn of the sails lift the five notes above the board.
+"Gmaj7"d3 e3 f2|"Asus4"a3 d'5|"Dadd9"f6 a2|"Gmaj7"b4 d'3b|
+"D/F#"a3f e2d2|"Em9"g2b2 e'4|"Gmaj7"d'3b g2d2|"A"c'2 b2 a4|
+% 58. A half-time answer. Leave the upper register to the opening bell.
+"Bm7"f3e d2A2|"D/A"A2 F2 E2 D2|"G/A"G3F E2 D2|"A7sus"A,4 E4|

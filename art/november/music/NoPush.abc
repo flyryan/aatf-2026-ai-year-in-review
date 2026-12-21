@@ -1,0 +1,31 @@
+X:2
+T:No Push
+T:AATF 2026 - November
+M:4/4
+L:1/8
+Q:1/4=140
+K:D
+% 0. Continue Tomorrow in E major, a whole tone above this reduction.
+% The last chord on the spire becomes the first beat of the pickup.
+"Gmaj7/D"b4 a2 g2|"D/F#"f3e d2A2|"Em9"G3A B2d2|"Asus4"e4 d4|
+% 4. The lengths double under a single line.
+"Bm7"B2 d2 e2 f2|"A/C#"e3c A4|"Dadd9"d4 e4|"Gmaj7"g4 f4|
+% 8. The same plate drops into place. The strings stay in E.
+"D/A"e2d2 A2F2|"Asus4"E3A d4|
+% 10. Wind the key back down to D for the two observatories.
+"Aadd9"c4 B2 A2|"Bm7"d3B F4|"Gmaj7"B4 A2 G2|"D/A"F4 E2 D2|
+% 14. Make space for the original three radio notes.
+"Gmaj7"z6 D2|"D/F#"z2A2 F2E2|"Bm7"z2d2 B3A|"A7sus"e4 d2A2|
+% 18. The short proof, then a single request.
+"Dadd9"d3e f2a2|"Gmaj7"b4 a2g2|"D/F#"f3e d3A|"Em9"G3A B2d2|"Asus4"e4 A4|
+% 23. Four turns of vinyl lead us to Ben's switches.
+"Bm7"B4 d3B|"Gmaj7"G3D E2G2|"D/A"F4 A4|
+% 26. The cello and the player. A woodwind answers across the green.
+"Dadd9"D3E F2A2|"Gmaj7"B4 d3B|"D/F#"A3F D2E2|"Em9"G4 B2d2|
+"Gmaj7"d4 g4|"Asus4"e3d A4|
+% 32. Three rows of three pizzicati. One date holds back.
+"Dadd9"F3A d2e2|"D7/C"f4 d3A|"G/B"B3d g4|"Bm7"f4 e2d2|
+"Em9"B3G E2F2|"Gmaj7"G4 B2d2|
+% 38. Begin an eight-bar phrase. December opens in the middle of it.
+"Dadd9"d3e f2a2|"A/C#"d'2 c'2 a2 e2|"Bm7"f3e d2B2|"G/A"g4 a4-|
+"Aadd9"a2 e2 c2 A2|"Gmaj7"b3a g2d2|"D/F#"f3d A2F2|"Em9"G2 B2 e4|
