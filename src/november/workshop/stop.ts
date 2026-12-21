@@ -1,6 +1,7 @@
 import {type C,type Point,ease,mix,oval,paint,spot,tint} from '../../overture/paint.ts'
 import {sat} from '../../stage/math.ts'
-import {alpha,brass,edge,ink,label,screw,steel,wire} from './stage.ts'
+import {alpha,edge,ink,label,screw,steel,wire} from './stage.ts'
+import {hand} from './reach.ts'
 
 // The switch is never touched. The same poised finger returns when the
 // November training date moves, at the far end of the chapter.
@@ -8,7 +9,8 @@ export const capRadius=60
 export const capTop=-24
 export function fingertip(approach:number,t:number):Point{
   const a=sat(approach)
-  return [mix(283,-7,a)+1.72*Math.sin(3.5*t),mix(-146,-53,a)+1.57*Math.cos(4.13*t)]
+  return [mix(283,1,a)+1.4*Math.sin(3.5*t),
+    mix(-146,-48,a)-30*Math.sin(Math.PI*a)+1.37*Math.cos(4.13*t)]
 }
 
 function box(c:C,light:number){
@@ -41,50 +43,6 @@ function box(c:C,light:number){
   edge(c,[-50,13],[-50,25],2.9,'#fc8048')
 }
 
-const edgeTone='#4d2520'
-function sleeve(c:C){
-  paint(c,'M180 -134L340 -216L414 -77L227 -39Z',
-    tint(c,186,-142,247,-43,'#eff3ea','#fff5d9','#cfbc9d','#635759'),2.4,ink)
-  paint(c,'M209 -161L371 -256L673 -345L695 -127L267 -34Q252 -33 243 -55Z',
-    tint(c,214,-157,270,-47,'#3d5265','#2c3c53','#1a2639','#111e31','#192430'),2.7,ink)
-  paint(c,'M219 -162L259 -48M256 -79Q365 -160 426 -142M275 -103Q401 -182 493 -192',
-    null,1.72,'#6573838c')
-  for(const [x,y] of [[280,-69],[304,-78]]){
-    oval(c,x,y,8,8,brass(c,x-7,y-6,x+7,y+7),0,1.66,ink)
-    edge(c,[x-2,y-1],[x+3,y+2],2,ink)
-  }
-}
-
-// Local (0,0) is the pad. The folded fingers are painted back to front.
-// Rotate around the first knuckle to let the index settle by itself.
-export function hand(c:C,t:number,a:number){
-  sleeve(c)
-  const flesh=tint(c,102,-101,139,-13,'#f4be86','#e69d6b','#b46243','#763b33')
-  paint(c,'M182 -123Q222 -124 233 -79Q239 -52 221 -37L179 -20Q156 -8 122 -7L63 -8Q35 -17 45 -42L84 -81L126 -113Z',
-    flesh,2.35,edgeTone)
-  const arcs=[
-    'M181 -56C186 -39 181 -7 161 3L141 7Q122 4 134 -9L152 -20L148 -43Z',
-    'M144 -62Q156 -38 148 -13Q141 5 119 11Q103 15 98 7Q94 -2 103 -9L119 -24L106 -47Z',
-    'M105 -72C121 -60 118 -32 109 -18L83 5Q72 11 63 4Q55 -3 65 -14L82 -37L73 -60Z'
-  ]
-  for(const [i,path] of arcs.entries()){
-    c.save();c.translate(0,(1-a)*(7-i)+Math.sin(t*2+i))
-    paint(c,path,tint(c,152-i*40,-52,154-i*40,11,'#b46140','#d4875d','#9c503a'),1.84,edgeTone)
-    c.restore()
-  }
-  paint(c,'M153 -13Q141 -6 125 -2Q117 -4 118 -11Q121 -23 135 -31L167 -51Q192 -51 202 -72',
-    tint(c,142,-12,124,-51,'#e3a071','#eba779','#c47958'),1.98,edgeTone)
-  paint(c,'M205 -120L172 -114C150 -110 133 -102 110 -96Q100 -95 88 -86L60 -68Q45 -62 32 -47L-7 -12Q-16 0 -8 8Q0 16 18 5L56 -25Q65 -32 73 -33L108 -48Q121 -49 144 -49Q175 -46 196 -60L216 -76',
-    tint(c,67,-79,96,-23,'#ffe1ac','#f5bb85','#e3976c','#bb6c4c'),2.25,edgeTone)
-  paint(c,'M-8 -9L34 -46Q48 -61 61 -64L103 -91Q92 -77 58 -54Q43 -45 36 -38Z','#fff3c59d')
-  paint(c,'M1 10Q14 9 39 -15L57 -31L76 -34Q106 -51 134 -52Q114 -58 81 -44L51 -37Q42 -22 2 4Z','#a5554099')
-  paint(c,'M-9 2Q-6 -9 5 -14Q15 -14 17 -5L5 5Q-1 9 -9 2Z',
-    tint(c,-6,-5,9,3,'#ffdfc3','#efab93','#f8cba8'),1.24,'#9e5744')
-  edge(c,[-5,-2],[1,-8],1.08,'#fff7d8')
-  paint(c,'M39 -43Q37 -37 44 -33M48 -53L56 -48M80 -74Q85 -70 87 -65M120 -86Q134 -94 154 -93M133 -33Q142 -42 151 -41',
-    null,1.29,'#91432f9e')
-}
-
 export function drawStop(c:C,x:number,y:number,scale:number,approach:number,t:number,light=1){
   const a=sat(approach)
   c.save();c.translate(x,y);c.scale(scale,scale)
@@ -92,8 +50,14 @@ export function drawStop(c:C,x:number,y:number,scale:number,approach:number,t:nu
   box(c,light)
   const [u,v]=fingertip(a,t)
   alpha(c,ease(0,.9,a),()=>{
-    spot(c,u+9,3,33,13,'#66111e85','#61132300')
-    spot(c,65,56,71,21,'#1f101b75','#3a151800')
+    // The fingertip shadow tightens on the raised cap. Keep the broader
+    // hand shadow on the desk and let it follow the approaching wrist.
+    spot(c,u+134,49+.11*v,116,39,'#391b1b92','#34171655','#3a151800')
+    c.save();c.beginPath();c.ellipse(0,0,capRadius-1,-capTop-1,0,0,Math.PI*2);c.clip()
+    c.translate(u+12,v*.07);c.rotate(-.16)
+    spot(c,35,0,52,16,'#6011218c','#70111e58','#73101b00')
+    spot(c,4,0,29-9*a,14-4*a,'#610f1d75','#65101b3f','#71111d00')
+    c.restore()
   })
   c.translate(u,v)
   c.rotate(-.06*(1-a)+.009*Math.cos(2.88*t))

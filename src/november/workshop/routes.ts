@@ -5,7 +5,7 @@ import {fract,rand,sat} from '../../stage/math.ts'
 import {focus,shine} from '../crossing/stage.ts'
 import {alpha,at,bone,brass,camera,edge,flare,gold,ink,jade,label,line,poly,ring,room,screw,track} from './stage.ts'
 import {heading,plane,runwayHeight,runwayWidth} from './aircraft.ts'
-import {hand} from './stop.ts'
+import {hand} from './reach.ts'
 import {hits} from './timing.ts'
 
 // Illustrative controller view. The Washington sample size is a property

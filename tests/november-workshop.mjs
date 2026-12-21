@@ -137,8 +137,13 @@ test('The Paris pen writes on the cue and the finger never presses the switch',(
     const t=32.56+i/60
     const [x,y]=fingertip(approach(t),t)
     assert.ok(y+16<capTop)
+    if(t>32.56&&t<33.93){
+      const [prevX,prevY]=fingertip(approach(t-1/60),t-1/60)
+      assert.ok(Math.hypot(x-prevX,y-prevY)<6.5,'no jump while the hand reaches in')
+    }
     if(t>=33.93){
-      assert.ok(Math.abs(x)<10)
+      assert.ok(Math.abs(x)<3,'the index pad should settle over the centre of the cap')
+      assert.ok(capTop-(y+5)>16&&capTop-(y+5)<23,'hold a visible gap below the pad')
       for(const [w,h] of formats){
         safe(parisView(w,h,t),[button[0]+x*.927,button[1]+y*.927])
         safe(parisView(w,h,t),button)
