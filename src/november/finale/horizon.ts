@@ -1,5 +1,5 @@
 import {type C, type Point, type Art,focus,ease,mix,tint,line,pen,oval,rect,brass,bolt,foley,track,text,halo,sparkle,dissolve,pulse,TAU} from './stage.ts'
-import {groove,office} from '../crossing/office.ts'
+import {receiverEdge,office} from '../crossing/office.ts'
 import {night} from './whirl.ts'
 
 // Show a ratio, not a fictional measurement of the test's absolute length.
@@ -78,19 +78,19 @@ function caliper(c:C,u:number,t:number){
   })
 }
 
-export function horizon(c:C,w:number,h:number,t:number,a:Art,low:boolean){
+export function horizon(c:C,w:number,h:number,t:number,a:Art,low:boolean,deskTime:number){
   const {x,y,k}=focus(w,h),ret=ease(284.18,285.15,t)
   if(t>284.18){
     c.save()
-    office(c,w,h,t,a,low)
+    office(c,w,h,deskTime,a,low)
     c.restore()
     dissolve(c,1-ret,()=>night(c,w,h,t,a))
   }
   if(ret>=1)return
-  const [dx,dy]=groove(w,h,t)
+  const [dx,dy]=receiverEdge(w,h,deskTime)
   c.save()
   c.translate(mix(x,dx,ret),mix(y,dy,ret))
-  c.rotate(.1263*ret)
+  c.rotate(.04*ret)
   const scale=track(t,[[277.44,1],[278.91,.96,.008],[283.48,1.036,.022],[285.2,.81]])
   c.scale(k*scale,k*scale)
   const u=ease(277.54,278.5,t)

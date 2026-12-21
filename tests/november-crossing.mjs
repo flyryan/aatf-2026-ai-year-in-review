@@ -8,7 +8,7 @@ import {MILL,legal} from '../src/windmill/puzzle.ts'
 import {at,view} from '../src/august/stage.ts'
 import {hit} from '../src/november/crossing/timing.ts'
 import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
-import {glintPoint,groove,jaw,plateMotion} from '../src/november/crossing/office.ts'
+import {glintPoint,groove,jaw,plateMotion,hoistSpan} from '../src/november/crossing/office.ts'
 import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
 import {packageView,wave,clockTime,outputPad,conductors} from '../src/november/crossing/silicon.ts'
 import {bell,hammer,printer,reflection,ticket} from '../src/november/crossing/exchange.ts'
@@ -32,14 +32,14 @@ test('Cold seeks load both sides of a moving cut and borrow only existing plates
   }
   assert.deepEqual(new Set(Object.values(shots).flat()),known)
   for(const [first,next,keys] of [
-    [60,63,['desk','vault']],[63,67,['desk','oak']],[67,73,['oak','sidereal']],
+    [60,63,['desk','vault','chip','oak']],[63,67,['desk','oak','switchboard']],[67,73,['oak','sidereal']],
     [73,81,['sidereal','board','plaster']],[81,91,['board','plaster','vault']],
     [91,95,['vault','chip']],[95,100,['chip','exchange']]
   ]){
     for(const key of keys)for(const time of [first,next])assert.ok(shots[time].includes(key),time+' '+key)
   }
   for(const key of ['arch','quay','pane'])assert.ok(shots[100].includes(key),key)
-  assert.deepEqual(shots[285],['desk'])
+  assert.deepEqual(shots[285],['desk','switchboard'])
 })
 
 test('November recognizes the exact September position before asking for the only remaining roll',()=>{
@@ -134,9 +134,9 @@ test('Both visits use the same holder and the same two positively held clamps',(
   assert.equal(plateMotion(hit.unlatch).lift,0)
   assert.equal(plateMotion(hit.unlatch).grip,1)
   for(const [w,h] of sizes){
-    const span=Math.max(560,h/w*696)
+    const span=hoistSpan(w,h)
     assert.equal(plateMotion(hit.clear,span).lift,span)
-    assert.equal(plateMotion(285,span).lift,span)
+    assert.equal(plateMotion(hit.lowerAt,span).lift,span)
     const [gx,gy]=groove(w,h,285)
     assert.ok(gx>w*.44&&gx<w*.8&&gy>h*.418&&gy<h*.74)
     const [x,y]=glintPoint(w,h,hit.glint)

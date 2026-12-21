@@ -9,6 +9,7 @@
   "multiplier": [96.5, 97, 98.5],
   "ticker": 100,
   "bell": 103.5,
-  "reseat": 286.5,
+  "lowerAt": 284.73,
+  "reseat": 286.1,
   "glint": 287.6
 }

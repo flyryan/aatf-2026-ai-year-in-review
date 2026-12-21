@@ -2,17 +2,17 @@ import {type C,ease,sheet,spot} from '../../overture/paint.ts'
 import {reveal} from '../../july/frame.ts'
 import {dissolve} from './stage.ts'
 import {elements,observatory,rack} from './elements.ts'
-import {office,groove,slope} from './office.ts'
+import {office,groove,slope,deskTime} from './office.ts'
 import {filing,throughGlass,lightAcrossDesk} from './filing.ts'
 import {hit} from './timing.ts'
 import {cosmos} from './cosmos.ts'
 import {mill,throughAxle,lensOfGlass} from './mill.ts'
 import {silicon,packageView} from './silicon.ts'
 import {exchange,counter,printOverChip} from './exchange.ts'
-import {stageStill as still} from '../timing.ts'
+import {stageTime,at} from '../timing.ts'
+import {manifest,releaseMap} from '../manifest.ts'
 import type {Shot} from '../art.ts'
 export {assets,shots} from './assets.ts'
-export const drawReturn=office
 
 function matchGlass(c:C,b:C,t:number,w:number,h:number){
   const {x,y,r}=lensOfGlass(w,h,t)
@@ -54,6 +54,10 @@ function ruleOfLight(c:C,b:C,t:number,w:number,h:number,u:number){
   c.drawImage(b.canvas,0,0)
 }
 
+const dossier:Shot=(c,w,h,time,a,low)=>manifest(c,w,h,time-at.departure,a,low)
+export function departureView(time:number){
+  return {fade:ease(at.departure+5.46,at.departure+6.22,time),desk:deskTime(time,0)}
+}
 const scenes:Shot[]=[elements,office,filing,cosmos,mill,elements,silicon,exchange]
 const cuts=[
   [62.65,63.38],[66.64,67.44],[72.61,73.45],[80.13,81.18],
@@ -61,14 +65,31 @@ const cuts=[
 ]
 let second:C|undefined
 export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
-  const t=low?still(time):time
+  const t=stageTime(time)
   const i=cuts.filter(([,finish])=>t>=finish).length
   const cut=cuts[i]
   const blend=!low&&cut&&t>cut[0]
-  const first=blend&&i===0?observatory:scenes[i]
-  c.save()
-  first(c,w,h,t,a,low)
-  c.restore()
+  // The rack lifts off the chip dossier. Do not run the grip on the
+  // original stage clock during the added eight seconds.
+  if(i===1){
+    const {fade,desk}=departureView(time)
+    if(fade<1){
+      dossier(c,w,h,time,a,low)
+      if(fade>0){
+        if(second?.canvas.width!==w||second.canvas.height!==h)second=sheet(w,h)
+        office(second,w,h,desk,a,low)
+        dissolve(c,fade,()=>c.drawImage(second!.canvas,0,0))
+      }
+      return
+    }
+    office(c,w,h,desk,a,low)
+  }else{
+    const first=blend&&i===0?observatory:scenes[i]
+    c.save()
+    first(c,w,h,t,a,low)
+    c.restore()
+  }
+  if(i!==0||!blend)releaseMap()
   if(!blend){
     second=undefined
     if(!low&&t>65.92&&t<hit.fracture+.045)lightAcrossDesk(c,w,h,t)
@@ -78,7 +99,7 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
   const layer=second
   layer.clearRect(0,0,w,h)
   layer.save()
-  const incoming=i===6?counter:scenes[i+1]
+  const incoming=i===0?dossier:i===6?counter:scenes[i+1]
   incoming(layer,w,h,t,a,low)
   layer.restore()
   const u=ease(cut[0],cut[1],t)

@@ -4,35 +4,65 @@ import {at} from '../../august/stage.ts'
 import {dissolve,halo,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './stage.ts'
 import type {Shot} from '../art.ts'
 import {hit} from './timing.ts'
+import {inserts} from '../timing.ts'
+import {telephone,phone,receiverLift} from '../telephone.ts'
 
 // Follow the slant of the desk in October's library. Positive z comes
 // towards the lens. The clamp, brass slip and hole all share this origin.
-const foot:Point=[548,532],unit=.54
+const foot:Point=[735,665],unit=.54
 export const slope=.127
 const plank=(x:number,y:number,z:number):Point=>[x-.71*z,y+.362*z]
+// The camera and the hoist keep moving while the surrounding scenes
+// wait for their cutaway. Count backwards from the end of that insert.
+export function deskTime(time:number,visit:0|1){
+  const {at,start,seconds}=inserts[visit]
+  return time-(start+seconds-at)
+}
 export function plateMotion(t:number,span=560){
   const returning=t>200
-  const move=returning?track(t,[[285.175,1],[hit.reseat,0,-.274]]):ease(hit.unlatch+.04,hit.clear,t)
+  const move=returning?track(t,[[hit.lowerAt,1],[hit.reseat,0,-.274]]):ease(hit.unlatch+.04,hit.clear,t)
   const bounce=returning&&t>hit.reseat?4.74*Math.exp(-17*(t-hit.reseat))*Math.abs(Math.sin(31*(t-hit.reseat))):0
   // Keep the first few inches of travel identical. Only accelerate the
   // hoist once the slip is clear, so a phone also sees the plate leave.
   const lift=560*move+bounce+(span-560)*ease(.29,1,move)
   const grip=returning?1-ease(hit.reseat+.092,hit.reseat+.239,t):ease(hit.unlatch-.138,hit.unlatch,t)
   const reach=returning?1-ease(hit.reseat+.15,hit.reseat+.88,t):ease(hit.unlatch-.98,hit.unlatch-.062,t)
-  return {returning,lift,grip,reach}
+  return {returning,visible:!returning||t>=hit.lowerAt,lift,grip,reach}
 }
 
-function deskView(w:number,h:number,time:number){
-  const {returning}=plateMotion(time)
-  const t=returning?mix(66.47,63.58,ease(284.65,288.43,time)):time
-  const z=track(t,[[62.51,1.114],[63.54,1.018,-.105],[64.77,.935],[65.57,.983,.154],[66.5,1.088,.168],[67.64,2.59]])
-  const x=track(t,[[62.51,570,-27],[64.31,548,-6],[65.71,541],[67.59,552,10]])
-  const y=track(t,[[62.51,471,5],[64.31,478],[65.12,453],[66.27,512,15],[67.55,523]])
-  return room(w,h,x*1.25,y*1.25,366*1.25,270*1.25,z,.711,.503,.618)
+// The telephone and holder stay on the same plank throughout both
+// visits. Only the lens moves. On the return, start at the receiver,
+// then follow the desk to the empty slot as the receiver settles.
+const calledAt=inserts[1].at-inserts[1].seconds
+export function deskView(w:number,h:number,time:number){
+  const returning=time>200
+  const t=returning?mix(66.17,63.58,ease(284.65,288.43,time)):time
+  const z=track(t,[[60.42,.943,.022],[63.54,1.018,.008],[64.77,.96],[65.57,.983,.124],[66.5,1.088,.168],[67.64,2.59]])
+  const dx=track(t,[[60.42,24,-6],[64.31,0,-6],[65.71,-7],[67.59,4,10]])
+  const dy=track(t,[[60.42,-67,6],[64.31,-54],[65.12,-79],[66.27,-20,15],[67.55,-9]])
+  const seconds=time-calledAt
+  const across=returning?ease(4.8,7.53,seconds):1
+  const scale=phone.k/.395
+  const close=track(seconds,[[-1.5,.944,.032],[3.74,1.084,.009],[4.75,1.091],[7.55,.966]])
+  const u=mix(phone.x+(-21+3.83*seconds)*scale,foot[0]+dx,across)
+  const v=mix(phone.y-(144+.129*receiverLift(seconds))*scale,foot[1]+dy,across)
+  const sway=.08*Math.sin(Math.PI*across)
+  const sx=mix(365*scale/close,366/z,across)
+  const sy=mix(327*scale/close,270/z,across)
+  return room(w,h,u,v,sx,sy,1-sway,.711,mix(.515,.503,across),mix(.64,.618,across))
+}
+// Park the jaws above the top of the picture on both journeys. Near
+// square aspect ratios expose more of the shelf than a 16:9 export.
+export function hoistSpan(w:number,h:number){
+  const top=Math.min(...[hit.unlatch-.98,hit.lowerAt,hit.reseat+.88].map(t=>deskView(w,h,t).top))
+  return Math.max(560,h/w*696,Math.ceil((foot[1]-top)/unit+63))
+}
+export function receiverEdge(w:number,h:number,time:number){
+  return at(deskView(w,h,time),phone.x,phone.y+(281-862)*phone.k)
 }
 
 function toScreen(w:number,h:number,t:number,x:number,y:number):Point{
-  return at(deskView(w,h,t),1.25*(foot[0]+unit*x),1.25*(foot[1]+unit*(y+x*slope)))
+  return at(deskView(w,h,t),foot[0]+unit*x,foot[1]+unit*(y+x*slope))
 }
 export const groove=(w:number,h:number,t:number,x=0)=>toScreen(w,h,t,x,-28)
 export const glintPoint=(w:number,h:number,t:number)=>toScreen(w,h,t,223,-148)
@@ -150,7 +180,7 @@ function plate(c:C,lift:number,t:number){
     text(c,'Jensen Huang',0,-93+1.93*d,51,ink,'900 Gotham','center',391)
     text(c,'NVIDIA  ·  CEO',0,-52+1.48*d,25,ink,'700 Gotham','center',318)
   }
-  const slide=t<200?ease(62.68,64.95,t):ease(286.53,287.66,t)
+  const slide=t<200?ease(60.84,64.91,t):ease(hit.reseat+.03,287.66,t)
   const x=mix(-408,298,slide)
   const beam=tint(c,x-95,-91,x+89,-46,'#fff1b300','#fffadb50','#fff4ae00')
   c.globalCompositeOperation='screen'
@@ -159,29 +189,31 @@ function plate(c:C,lift:number,t:number){
   shine(c,223,-148-lift,67,windowed(t,287.39,hit.glint,hit.glint+.1,288.36),-.19)
 }
 
-export const office:Shot=(c,w,h,time,a,low)=>{
-  const t=low?(time>200?287.35:66.14):time
+export const office:Shot=(c,w,h,t,a)=>{
   const f=deskView(w,h,t)
-  const span=Math.max(560,h/w*696)
-  const {lift,reach,grip}=plateMotion(t,span)
+  const span=hoistSpan(w,h)
+  const {returning,visible,lift,reach,grip}=plateMotion(t,span)
   c.save()
   c.imageSmoothingQuality='medium'
   enter(c,f,a.desk)
-  c.scale(1.25,1.25)
   // The lamp and the patch of light on the desk have separate falloffs.
   dissolve(c,.47+.04*Math.sin(t*2.7),()=>{
     c.globalCompositeOperation='screen'
-    halo(c,305,302,145,100)
-    spot(c,352,457,282,247,'#ffcb742f','#e78b0000')
+    halo(c,381,378,181,125)
+    spot(c,440,571,353,309,'#ffcb742f','#e78b0000')
   })
+  telephone(c,returning?t-calledAt:-2,a)
   c.save()
   c.translate(...foot);c.scale(unit,unit);c.transform(1,slope,0,1,0,0)
   shadow(c,lift)
   stand(c)
-  plate(c,lift,t)
-  for(const x of eyes){
-    clamp(c,x,lift,grip,reach,span)
-    shine(c,x-3,-148-lift,22,pulse(t,t<200?hit.unlatch:hit.reseat,.087),-.13)
+  // Nothing hangs over the holder before the hoist actually arrives.
+  if(visible){
+    plate(c,lift,t)
+    if(reach>0)for(const x of eyes){
+      clamp(c,x,lift,grip,reach,span)
+      shine(c,x-3,-148-lift,22,pulse(t,returning?hit.reseat:hit.unlatch,.087),-.13)
+    }
   }
   c.restore()
   c.restore()
