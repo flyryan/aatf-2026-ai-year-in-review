@@ -1,4 +1,4 @@
-"""Keep the original AAC outside the cutaways and the river approach.
+"""Keep the original AAC through the release of the chord above the city.
 
 The encoder allocates bits according to previous frames. Even an insertion
 of an exact number of AAC frames can change the sound of the interview a
@@ -18,35 +18,34 @@ def packets(path):
     return {p["pts"]:p["data_hash"] for p in json.loads(data)["packets"]}
 
 
-def encode(baseline, wav, target, sheet, rain, credit, sr, revision=None):
+def encode(baseline, wav, target, sheet, rain, credit, sr, handoff, reference=None):
     original = target.with_name("original.m4a")
     extended = target.with_name("extended.m4a")
-    # Start and stop are sample positions in the original film. The
-    # river approach replaces audio in place. The cutaways add time.
-    cuts, added = [(*rain,0)], 0
-    for cue in sheet["inserts"]:
-        at = sheet["start"]+cue["at"]
-        length = cue["seconds"]
-        assert abs(at*sr-round(at*sr)) < 1e-6 and (length*sr)%1024 == 0
-        cuts.append((round(at*sr),round(at*sr),length*sr))
-        added += length
+    cuts = []
     codec = ["-c:a", "aac", "-profile:a", "aac_low", "-b:a", "128k"]
-    if revision:
-        # In a foley-only revision the approved timeline is already
-        # full length. Keep its compressed packets outside the retakes.
-        reference, windows = revision
-        copyfile(reference,original)
-        cuts = [(round(a*sr),round(b*sr),0) for a,b in windows]
-        added = 0
+    if reference:
+        # The preceding master already includes the first desk and rain.
+        source,windows = reference
+        copyfile(source,original)
+        cuts.extend((round(a*sr),round(b*sr),0) for a,b in windows)
         subprocess.run(["ffmpeg","-v","error","-nostdin","-i",str(wav),*codec,str(extended)],
                        check=True)
     else:
+        # For a fresh build the short cut has neither. Use the long
+        # version through the entire clamp movement, then return to
+        # the short take on the identical chord.
+        cuts.append((*rain,0))
+        desk = sheet["inserts"][0]
+        at = (sheet["start"]+desk["at"])*sr
+        filing = next(s["start"] for s in sheet["shots"] if s["id"]=="filing")
+        stop = (sheet["start"]+filing-desk["seconds"])*sr
+        cuts.append((at,stop,desk["seconds"]*sr))
         subprocess.run([
             "ffmpeg","-v","error","-nostdin","-i",str(baseline),"-i",str(wav),
             "-map","0:a",*codec,str(original),"-map","1:a",*codec,str(extended)
         ], check=True)
     base, edit = packets(original), packets(extended)
-    end = (sheet["start"]+sheet["duration"]-added)*sr
+    end = (sheet["start"]+sheet["duration"])*sr
 
     def match(at, shift, direction):
         p = at//1024*1024
@@ -78,7 +77,13 @@ def encode(baseline, wav, target, sheet, rain, credit, sr, revision=None):
         copy(original,base,cursor,left)
         copy(extended,edit,left+offset,right+offset+length)
         cursor,offset = right,offset+length
-    copy(original,base,cursor,end)
+    # Four seconds at 48 kHz span 187.5 AAC frames. Switch at a shared
+    # frame just before the new horn line, then keep the long take all
+    # the way through December's pickup, including its last half-frame.
+    join = match(handoff-offset,offset,-1)
+    assert join >= cursor
+    copy(original,base,cursor,join)
+    copy(extended,edit,join+offset,end)
     subprocess.run([
         "ffmpeg","-v","error","-copyts","-protocol_whitelist","file,pipe",
         "-f","concat","-safe","0","-i","pipe:0","-c:a","copy",

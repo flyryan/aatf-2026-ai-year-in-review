@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process'
 import {readFileSync,statSync} from 'node:fs'
 import test from 'node:test'
 import {picture} from '../tools/november-audio/cues.mjs'
-import {presentation,inserts} from '../src/november/timing.ts'
+import {presentation,deskInserts,cityInsert,linkInsert} from '../src/november/timing.ts'
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
 const player='public/november/review.m4a'
@@ -77,10 +77,11 @@ test('The pickup, river and spire keep moving in stereo and on one speaker',()=>
     assert.ok(level(section)>-31,shots[i].id)
     assert.ok(level(section,true)>level(section)-4.6,shots[i].id)
   }
-  // The choir holds from beat two of Tomorrow's final bar until the
-  // next downbeat. A restart here used to lose 8 dB before the vortex.
+  // The last chord decays under the solo. The quieter measures still
+  // carry through the glint and the entrance of the full orchestra.
+  const chord=times.unforced-cityInsert.seconds
   for(const [a,b,floor] of [[-2,1,-31],[times.riemann-1,times.riemann+1,-33],
-    [times.unforced-.9,times.unforced+.35,-21],[duration-.5,duration,-23]]) {
+    [chord-.9,chord+1,-20],[chord+1,times.unforced+1,-25.5],[duration-.5,duration,-23]]) {
     for(let t=a;t+.05<=b+1e-6;t+=.05) {
       assert.ok(level(slice(whole,t+2,t+2.05))>floor,'Dip at '+t)
     }
@@ -122,9 +123,9 @@ test('The same rain rises under the bell, holds through the arch and softens beh
 })
 
 test('Tao, the room decay, the chirp and the rest of Tomorrow retain their approved timing',()=>{
-  assert.equal(times.unforced-times.riemann,rh.duration)
+  assert.equal(times.unforced-times.riemann,rh.duration+cityInsert.seconds)
   const approved=decode('public/riemann/score.m4a',0,rh.duration)
-  const scene=slice(month,times.riemann,times.unforced)
+  const scene=slice(month,times.riemann,times.riemann+rh.duration)
   for(let i=1;i<rh.duration-1;i++) {
     const got=slice(scene,i,i+1),ref=slice(approved,i,i+1)
     if(level(ref)<-70) assert.ok(level(got)<-68,'Room at '+i)
@@ -149,6 +150,16 @@ function strongestEdge(track) {
     if(edge>best) {hit=i;best=edge}
   }
   return {offset:Math.floor(hit/channels)/rate,peak:best}
+}
+
+// Use fast attacks to hear the moving sounds over the sustained strings.
+function balance(track) {
+  let left=0,right=0
+  for(let i=2;i<track.length;i+=2) {
+    left+=(track[i]-track[i-2])**2
+    right+=(track[i+1]-track[i-1])**2
+  }
+  return Math.log(right/left)
 }
 
 test('Physical contacts land on their frames in the shipped AAC',()=>{
@@ -183,6 +194,18 @@ test('The hand hovers over the stop button twice without a switch click',()=>{
   }
 })
 
+test('Eight cartons land on alternate stacks after the open pizza box',()=>{
+  const [open,...cartons]=flight.pizzas.map(presentation)
+  assert.equal(cartons.length,8)
+  const stereo=cartons.map((t,i)=>{
+    assert.ok(Math.abs(t-open-(i+1)*.4)<1e-6)
+    return balance(slice(month,t-.008,t+.013))
+  })
+  const positions=flight.order.slice(1)
+  assert.deepEqual(positions.map(Math.sign),[-1,1,-1,1,-1,1,-1,1])
+  assert.ok(correlation(positions,stereo)>.72)
+})
+
 // Look for the note independent of the level of the continuing strings.
 // Allow slight differences in tuning and flutter from the pickup.
 function note(track,key) {
@@ -207,8 +230,25 @@ function hears(t,key) {
   assert.ok(after>-36 && after>before+5,'Expected MIDI note '+key+' at '+t)
 }
 
-test('All three cutaways stay on the incoming bow without a dip at either edit',()=>{
-  assert.deepEqual(inserts.map(({start,seconds})=>[start,seconds]),[[64,8],[293.5,8],[329.6,8]])
+test('The hall rings through the horn answer before the strings carry it to the spire',()=>{
+  const t=times.riemann+rh.duration
+  assert.equal(cityInsert.start,278)
+  assert.equal(cityInsert.seconds,4)
+  assert.equal(t+cityInsert.seconds,times.unforced)
+  // Leave the first beat room to decay. The horn and the answering
+  // string octaves descend to E, then climb to C# over A major.
+  const last=level(slice(month,t-.5,t))
+  const horn=level(slice(month,t+.5,t+1))
+  const quiet=level(slice(month,t+1.5,t+3.5))
+  assert.ok(Math.abs(last-horn)<1.6 && horn-quiet>2 && horn-quiet<5.5)
+  for(const [dt,key] of [[.8,59],[1.6,68],[2,66],[2.6,76],[3.2,66],[3.6,68],[4.6,73]]) {
+    assert.ok(note(slice(month,t+dt,t+dt+.2),key)>-35,'Melody at '+(t+dt))
+  }
+})
+
+test('Both desks and the link stay on the incoming bow without a dip at either edit',()=>{
+  const inserts=[...deskInserts,linkInsert]
+  assert.deepEqual(inserts.map(({start,seconds})=>[start,seconds]),[[64,8],[297.5,8],[333.6,8]])
   for(const {start,seconds} of inserts) {
     for(const edge of [start,start+seconds]) {
       const rms=Array.from({length:16},(_,i)=>{
@@ -222,9 +262,9 @@ test('All three cutaways stay on the incoming bow without a dip at either edit',
 
 test('The desk holds both phrases and keeps the latch, chip and phone in time',()=>{
   assert.equal(presentation(crossing.unlatch),72.5)
-  assert.equal(presentation(crossing.reseat),302.1)
-  assert.equal(presentation(crossing.glint),303.6)
-  const [manifest,phone]=inserts.map(p=>p.start)
+  assert.equal(presentation(crossing.reseat),306.1)
+  assert.equal(presentation(crossing.glint),307.6)
+  const [manifest,phone]=deskInserts.map(p=>p.start)
   for(const [dt,key] of [[.6,83],[2.04,86],[3.55,76]]) hears(manifest+dt,key)
   for(const [dt,key] of [[1.6,76],[4.6,73]]) hears(phone+dt,key)
   const paper=strongestEdge(slice(month,manifest+1.99,manifest+2.09))
@@ -255,10 +295,10 @@ test('The pencil traces the route once at 66.97',()=>{
 test('The clamps and rail move once, after the evidence on each desk',()=>{
   // The mechanism starts on the outgoing side of each musical edit.
   // Mapping its start through presentation() would play it eight seconds early.
-  const [first,second]=inserts
+  const [first,second]=deskInserts
   assert.equal(presentation(crossing.unlatch)-.98,71.52)
   const lowerAt=crossing.lowerAt+(second.start+second.seconds-second.at)
-  assert.equal(lowerAt,300.73)
+  assert.equal(lowerAt,304.73)
   // Listen for repeated motor noise across the two sides of the edit.
   // The bow continues through both. Differences isolate the faster sounds.
   const movement=at=>{
@@ -268,13 +308,13 @@ test('The clamps and rail move once, after the evidence on each desk',()=>{
   for(const {start,seconds} of [first,second]) {
     assert.ok(correlation(movement(start),movement(start+seconds))<.78,'Repeated plate at '+start)
   }
-  for(const old of [300.8,302.5]) {
+  for(const old of [304.8,306.5]) {
     assert.ok(strongestEdge(slice(month,old-.06,old+.06)).peak<.14,'Old click at '+old)
   }
 })
 
 test('Light runs across twelve virtual inputs before either of Ben’s switches clicks',()=>{
-  const {start,seconds}=inserts[2]
+  const {start,seconds}=linkInsert
   assert.equal(start,presentation(stage.shots.link))
   assert.equal(start+seconds+1,presentation(flight.aim[0]))
   const marks=[link.glint,link.device,link.signal,link.split,link.arrive,...link.lamps,...link.pair]
@@ -287,16 +327,8 @@ test('Light runs across twelve virtual inputs before either of Ben’s switches 
   }
   // Compare the stereo balance of the picked attacks with the positions
   // of the lights. Ignore the sustained bass under the two banks.
-  const balance=link.lamps.map(dt=>{
-    const attack=slice(month,start+dt+.004,start+dt+.069)
-    let left=0,right=0
-    for(let i=2;i<attack.length;i+=2) {
-      left+=(attack[i]-attack[i-2])**2
-      right+=(attack[i+1]-attack[i-1])**2
-    }
-    return Math.log(right/left)
-  })
-  assert.ok(correlation(link.x,balance)>.4)
+  const stereo=link.lamps.map(dt=>balance(slice(month,start+dt+.004,start+dt+.069)))
+  assert.ok(correlation(link.x,stereo)>.4)
   const virtual=strongestEdge(slice(month,start,start+seconds))
   const first=presentation(flight.aim[0])
   assert.ok(virtual.peak<.6*strongestEdge(slice(month,first-.03,first+.03)).peak)

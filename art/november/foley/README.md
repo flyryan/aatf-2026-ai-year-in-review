@@ -18,7 +18,7 @@ Each file below is a 48 kHz, 16-bit FLAC excerpt from a [CC0](https://creativeco
 | `dough.flac` | [Punching Dough by qubodup](https://freesound.org/people/qubodup/sounds/172489/) | [HQ MP3](https://cdn.freesound.org/previews/172/172489_71257-hq.mp3), 5.960–8.220 |
 | `pipette.flac` | [Water Droplets by Legnalegna55](https://freesound.org/people/Legnalegna55/sounds/543649/) | [HQ MP3](https://cdn.freesound.org/previews/543/543649_10485775-hq.mp3), 1.370–6.320 |
 
-The brass desk bell uses Sojan's single strike, pitched down and layered with the resonance of a larger bell. The putter and cup come from separate takes so the ball can stay on the green for four seconds. For the nine pizzas, each of three impacts on a pizza box is paired once with each of three recordings of dough. The vinyl recording contains only a needle landing and surface noise. The four notes in the grooves are part of [November’s music](../music/README.md).
+The brass desk bell uses Sojan's single strike, pitched down and layered with the resonance of a larger bell. The putter and cup come from separate takes so the ball can stay on the green for four seconds. The open box pairs a carton impact with dough and a faint scattering of crumbs. Eight lighter impacts use the three carton recordings alone. The vinyl recording contains only a needle landing and surface noise. The four notes in the grooves are part of [November’s music](../music/README.md).
 
 Earlier recordings are credited in [July](../../july/foley/README.md), [September](../../september/foley/README.md), [October](../../october/foley/README.md) and [Riemann](../../riemann/foley/README.md).
 
@@ -35,11 +35,11 @@ The [cue reader](../../../tools/november-audio/cues.mjs) samples the animation a
 | 1:04–1:21 | A glint crosses the chip at 1:04.6. The page turns at 1:06.04. The pencil starts tracing at 1:06.97 and a picked string marks the question at 1:07.55. The clamps descend at 1:11.52 and click at 1:12.5. The glass and filing stamp belong to the following story. |
 | 1:21–1:54 | The collapse takes the high frequencies away. Follow the last marble, each sail and the bright tip returning to the bearing. The second tile seats. Clock pulses excite the circuit board. The ticket tears free at 1:50 and the bell rings at 1:51.5. |
 | 1:51.5–1:59.2 | The rain rises under the bell. Its final 400 ms overlap the opening of [Tomorrow](../../riemann/foley/README.md) in the same recording. The mixer fills in the original fade so each drop sounds once. Listen for the rain softening as the camera passes through the glass. |
-| 1:54–4:40 | The [approved recording of Tomorrow](../../riemann/foley/README.md) runs throughout. The choir holds through the last turn above the city. |
-| 4:40–4:53.5 | Two currents spiral around the camera. The brass ruler clicks through three doublings. |
-| 4:53.5–5:04 | The phone connects at 4:54.3. Picked strings follow the two lights. The receiver touches the cradle at 4:59.33. The nameplate starts down at 5:00.73 and seats at 5:02.1. The jaws withdraw before the glint at 5:03.6. |
-| 5:04–5:11 | A harp descends on each dip in starlight. The two arpeggios meet on D. |
-| 5:11–5:29.6 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:26.2. Four picked notes play D, F♯, B and D. |
-| 5:29.6–5:37.6 | Follow the harp from the record to the implant. The trace divides. Two banks of six virtual inputs light up from left to right, each with a picked note. Two final notes line up with the amber and cyan lights. |
-| 5:37.6–5:52 | Ben moves with one switch and selects with the other. His first switch clicks at 5:38.6. Follow the ball for four seconds, including one bank off the rail. The nine pizzas hit the box in time with the pizzicati. |
-| 5:52–6:04 | Listen for two pages turning. Again, the hand leaves the switch alone. The tray seats, five drops touch the surface and the motor carries on into December. |
+| 1:54–4:44 | The [approved recording of Tomorrow](../../riemann/foley/README.md) carries through the city. After the bell, the singers release their E and a horn answers over the last reflections. |
+| 4:44–4:57.5 | Two currents spiral around the camera. The brass ruler catches and clicks through three doublings. |
+| 4:57.5–5:08 | The phone connects at 4:58.3. Picked strings follow the two lights. The receiver touches the cradle at 5:03.33. The nameplate starts down at 5:04.73 and seats at 5:06.1. The jaws withdraw before the glint at 5:07.6. |
+| 5:08–5:15 | A harp descends on each dip in starlight. The two arpeggios meet on D. |
+| 5:15–5:33.6 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:30.2. Four picked notes play D, F♯, B and D. |
+| 5:33.6–5:41.6 | Follow the harp from the record to the implant. The trace divides. Two banks of six virtual inputs light up from left to right, each with a picked note. Two final notes line up with the amber and cyan lights. |
+| 5:41.6–5:56 | Ben moves with one switch and selects with the other. His first switch clicks at 5:42.6. Follow the ball for four seconds, including one bank off the rail. The open pizza box lands at 5:52.2. The next eight cartons alternate between two stacks in time with the pizzicati. |
+| 5:56–6:08 | Listen for two pages turning. Again, the hand leaves the switch alone. The tray seats, five drops touch the surface and the motor carries on into December. |

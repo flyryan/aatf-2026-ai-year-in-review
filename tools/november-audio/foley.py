@@ -251,7 +251,10 @@ def apollo(f, w):
     rhythm = .69+.31*np.cos(tau*trace(t,4.92,w.belt)/42)
     f.add(a, belt[:len(t)]*rhythm, -30.9, (-.19,.35),.41,.48)
     servo(f,a,w.release,-30.9,(.11,.41),path=w.carry)
-    servo(f,w.release,46.14,-33.5,(.42,.33),False,True,w.retract)
+    # The two fingers part while the wrist is already lifting. Keep
+    # following the joint as the arm folds back behind the belt.
+    servo(f,w.release,w.retractEnd,-33.5,(.42,.33),False,True,w.retract)
+    servo(f,w.release,w.release+.216,-35.4,.41,False,True,w.open)
     f.add(b-.049, take("metal",1,94,6453), -24.1, .36,.004,.46,.19)
     f.add(b-.21, take("shut",.92,66,2133,.615,1.192), -25.9,.37,.051,.19)
     f.add(b-.118,sample("catch",1,0,.247,(188,5033)),-26.3,.36,.067,.079,.085)
@@ -489,8 +492,8 @@ def bell(f,c):
 
 
 def unforced(f,q):
-    # The streamlines have been moving since September. The choir's
-    # final E is still sounding as we start to hear them circling us.
+    # The streamlines have been moving since September. Their first
+    # sweep comes in under the answering strings above the city.
     a,b = q.spire-1.2825,q.ruler+.45
     t = sec(b-a)
     age = t+a
@@ -523,6 +526,7 @@ def horizon(f,q):
     # Motes stretch across a line and settle into graduations in brass.
     t = sec(1.19)
     brush(f,q.ruler-.43,q.ruler+.76,-30.4,(-.12,.57),np.sin(np.pi*t/t[-1]),64)
+    key(f,q.ruler,-27.4,.13,.86)
     october.sep.brass(f,q.ruler+.19,64,.22,f.air(t,104,2603))
     seat(f,278.59,-27.5,.58,172,.063,.57)
     for i,(at,part) in enumerate(zip(q.doubles,q.carriage)):
@@ -535,7 +539,10 @@ def horizon(f,q):
             pan = side[min(len(side)-1,round((stamp-at+.80)*sr))]
             speed = f.rng.uniform(.84,1.01)
             tick = sample("dial", speed,.606,.685,(610,4400))
-            f.add(stamp-.019/speed,tick,-33.8,pan,.005,.03,.091)
+            # Lighten the final graduations as the carriage brakes.
+            # Leave the stronger catch for the instant it locks.
+            weight = -33.8-5.8*ease((stamp-at+.15)/.08)
+            f.add(stamp-.019/speed,tick,weight,pan,.005,.03,.091)
         side = side[-1]
         key(f,at,-26.9,side,.79+.04*i)
         seat(f,at,-23.7,side,213-24*i,.062,.68)
@@ -704,18 +711,29 @@ def putt(f,q):
 
 
 def pizza(f,q):
-    # Three takes of a real pizza carton. Let its resonance fall and
-    # the crust take more of the contact as the box fills.
+    # One pizza in the open box, then two stacks of closed cartons.
+    # Let each stack absorb a little more of the next impact.
+    height = {False:0,True:0}
     for i,at in enumerate(q.pizzas):
         pan = .23+.00121*q.order[i]
         carton = (.070,1.727,3.155)[i%3]
-        rate = 1.18-.035*i+f.rng.uniform(-.048,.048)
+        if i:
+            right = q.order[i]>0
+            tier = height[right]
+            height[right] += 1
+            rate = 1.22-.051*tier+f.rng.uniform(-.047,.047)
+            box = local("carton",rate,carton-.052,carton+.23,(118,4547))
+            # Bring out the folded edge, especially on the first take.
+            box += (1.03 if i%3==0 else .31)*band(box,1720,4470)
+            f.add(at-.052/rate,box,-25.2-.36*tier,pan,.017,.089,.064)
+            continue
+        rate = 1.18+f.rng.uniform(-.048,.048)
         box = local("carton",rate,carton-.052,carton+.274,(73,3913))
-        f.add(at-.052/rate,box,-24.9-.31*i,pan,.017,.103,.076)
-        hit = (.121,1.083,2.054)[(i//3+i)%3]
+        f.add(at-.052/rate,box,-24.9,pan,.017,.103,.076)
+        hit = .121
         rate = f.rng.uniform(.68,.85)
         dough = local("dough",rate,hit-.069,hit+.193,(113,2690))
-        f.add(at-.069/rate+.009,dough,-32.3+.26*i,pan,.024,.107,.055)
+        f.add(at-.069/rate+.009,dough,-32.3,pan,.024,.107,.055)
         # The crust rebounds once before its crumbs settle on the liner.
         crumb = sample("sheet",1.47,.61,.84,(1067,6115))
         f.add(at+np.pi/36,crumb,-40.1,pan,.037,.089,.054)

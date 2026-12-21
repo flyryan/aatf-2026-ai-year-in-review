@@ -56,7 +56,7 @@ export function picture() {
   }))
   return {
     // Keep the original motion, contact times and per-shot audio seeds.
-    // The mixer adds both desk visits and the link after the original dub.
+    // The mixer adds both desks, the city extension and the link later.
     stage:{
       duration:stageTime(end),
       shots:Object.fromEntries(shots.map(s=>[s.id,stageTime(s.start)]))
@@ -77,9 +77,11 @@ export function picture() {
       release,
       belt:samples(hits.match,hits.match+4.92,beltX),
       carry:samples(hits.match,release,t=>packing(t).wrist),
-      retract:samples(release,46.14,t=>{
-        const {wrist,shift}=packing(t)
-        return [wrist[0],wrist[1]+shift]
+      open:samples(release,release+.216,t=>[packing(t).gap]),
+      retractEnd:46.38,
+      retract:samples(release,46.38,t=>{
+        const {wrist,space}=packing(t)
+        return space(wrist)
       }),
       plans:collect(3,i=>reaches([46.9,48.5],t=>paperwork(t,i).u,1)),
       cover:samples(51.77,hits.fold,t=>opening(t).lift),

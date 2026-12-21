@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+import city as skyline
 import controls
 import foley
 import office
@@ -93,7 +94,15 @@ def extend(mix, effects, picture):
     for cue in sheet["inserts"]:
         at = cue["at"]
         frame = round((at+2)*sr)
-        if at == stage["link"]:
+        if at == city-skyline.lead:
+            assert cue["seconds"] == skyline.extra
+            end = (city+2+skyline.follow)*sr
+            part,fx = skyline.join(mix[frame:end],effects[frame:end])
+            sound.extend([mix[previous:frame],part])
+            isolated.extend([effects[previous:frame],fx])
+            previous = end
+            continue
+        elif at == stage["link"]:
             # Let the record keep spinning under the glint, then
             # return to the original cello bow inside the last eighth.
             passage = controls.Link(cue,city,picture["link"])
@@ -135,9 +144,8 @@ def dub(sound, picture):
     first = master(first, sound[:n])
     last = master(last, sound[city*sr:])
     assert len(last)==m
-    # Leave the original print at unity throughout the entire scene.
-    # A little of the reflection on the river reaches the first window.
-    # The opening of No Push comes in on beat two over the final E.
+    # Preserve the original short cut as the reference for the extra
+    # city measures. The new handoff replaces the last pickup in extend.
     first[-sr:] *= score.s.smooth((wash-score.s.time(1))/.74)[:,None]
     last[:2*sr] *= score.s.smooth((score.s.time(2)-(2-pickup))/.37)[:,None]
     bus = np.zeros_like(sound)
@@ -161,11 +169,11 @@ def dub(sound, picture):
     bus[:2*sr] += np.frombuffer(previous, "<f4").reshape(2*sr, 2)
     bus[:3*sr] = limit(bus[:3*sr], 0)
     # Keep the full lab swing for the through edit. In the standalone
-    # print, de-click just the final two AAC frames. A short guard
-    # leaves the transform window room to settle before playback stops.
+    # print, the new end falls halfway through an AAC frame. Leave its
+    # extra 512 samples clear of the tail of the transform window.
     save(out/"December-Pickup.wav", bus[-(2+tail)*sr:])
     bus = bus[:-tail*sr]
-    release, guard = 2*1024, 384
+    release, guard = 2*1024+512, 384+512
     bus[-release:-guard] *= score.s.smooth(np.linspace(1,0,release-guard))[:,None]
     bus[-guard:] = 0
     chapter, effects = extend(bus, sound[:len(bus)], picture)
@@ -205,17 +213,16 @@ def write_film(wav, chapter):
     ], input=chapter.astype("<f4").tobytes(), check=True)
 
 
-def desk_revision(wav, reference):
-    # An AAC encoder remembers earlier frames even if the waveform after
-    # the retake is unchanged. Verify the untouched PCM before copying the
-    # corresponding packets, including the gap between pickup and hangup.
+def city_revision(wav, reference, handoff):
+    # The changed pen, arm and marble paths update three effects. Verify
+    # sample identity everywhere else up to the new hall release before
+    # asking the encoder to reuse the corresponding compressed packets.
     previous = reference/"review.wav"
-    stereo(previous,start+duration)
-    stereo(reference/"review.m4a",start+duration)
-    windows = [(start+a,start+b) for a,b in
-               [(63.52,74.34),(293.175,293.78),(299.19,304.34)]]
+    stereo(previous,start+duration-skyline.extra)
+    stereo(reference/"review.m4a",start+duration-skyline.extra)
+    windows = [(start+a,start+b) for a,b in [(30.69,32.19),(42,46.56),(91.91,93.64)]]
     cursor = 0
-    for a,b in windows+[(start+duration,None)]:
+    for a,b in [*windows,(handoff,None)]:
         span = round(a-cursor,6)
         assert digest(previous,span,cursor) == digest(wav,span,cursor)
         cursor = b
@@ -229,16 +236,18 @@ def assemble(chapter, original, rain, reference):
         wav, aac = Path(folder)/"review.wav", Path(folder)/"review.m4a"
         baseline = Path(folder)/"original.wav"
         write_film(wav, chapter)
-        revision = desk_revision(wav,reference) if reference else None
-        if not revision:
+        river, city = shots["riemann"], shots["unforced"]
+        handoff = start+city-skyline.extra-pickup
+        if reference:
+            reference = city_revision(wav,reference,handoff)
+        else:
             write_film(baseline, original)
         stereo(wav, start+duration)
         assert digest(wav, start-2) == digest(october, start-2)
         assert digest(wav, duration, start) == digest(out/"November-Preview.wav", duration)
-        river, city = shots["riemann"], shots["unforced"]
-        unchanged = city-river-wash-pickup
+        unchanged = city-river-skyline.extra-wash-pickup
         assert digest(wav, unchanged, start+river+wash) == digest(riemann, unchanged, wash)
-        encode(baseline, wav, aac, sheet, rain, credit, sr, revision)
+        encode(baseline, wav, aac, sheet, rain, credit, sr, round(handoff*sr), reference)
         stereo(aac, start+duration)
         maximum = size_with_opening(aac)
         print(f"At most {maximum} bytes including Previously", flush=True)
@@ -255,12 +264,14 @@ def assemble(chapter, original, rain, reference):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache-music", action="store_true", help="Reuse Answer.wav and NoPush.wav")
+    parser.add_argument("--cache-music", action="store_true", help="Reuse Answer.wav, NoPush.wav and City.wav")
     parser.add_argument("--master", action="store_true", help="Write the complete authoring WAV and AAC")
-    parser.add_argument("--desk-reference", type=Path, help="Folder with the approved 25:36 WAV and AAC before the desk retake")
+    parser.add_argument("--city-reference", type=Path, help="Folder with the approved 25:36 WAV and AAC before the city extension")
     args = parser.parse_args()
     if not args.cache_music:
         score.record()
+    if not args.cache_music or not skyline.path.exists():
+        skyline.record()
     picture = foley.picture()
     chapter, fx, original, rain = dub(foley.effects(picture,tail),picture)
     assert chapter.shape == fx.shape == ((duration+2)*sr,2)
@@ -271,4 +282,4 @@ if __name__=="__main__":
             save(file,track[2*sr:])
             file.replace(out/stem)
     if args.master:
-        assemble(chapter, original, rain, args.desk_reference)
+        assemble(chapter, original, rain, args.city_reference)
