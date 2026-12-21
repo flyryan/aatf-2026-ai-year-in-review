@@ -93,7 +93,10 @@ try{
     assert.match(await seek(launch+8),/TPUs/)
     const cut=launch+october.shots.find(s=>s.id==='withdrawal').start
     assert.match(await seek(cut-.1),/quasi-Riemann/)
-    assert.match(await seek(cut+.1),/withdrew three papers/)
+    assert.match(await seek(cut+.1),/withdrew it and two papers/)
+    const eth=launch+octoberCopy.eth.follow.at
+    assert.match(await seek(eth-.1),/Exponential Time/)
+    assert.match(await seek(eth+.1),/Lokshtanov.*50 of his/)
     assert.equal(await page.evaluate(()=>!!window.interview),false)
     const reply=await seek(launch+october.duration-2)
     for(const line of octoberCopy.aurora.poem)assert.ok(reply.includes(line),line)

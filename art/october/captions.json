@@ -102,18 +102,33 @@
   "strip": {
     "stamp": "Folder 003  ·  October 6",
     "lines": [
-      "One paper proved the",
-      "*quasi-Riemann",
-      "*hypothesis."
+      "We can estimate",
+      "how many primes",
+      "lie below a",
+      "given number."
     ],
-    "action": "Two edges close in on the gold line. Riemann predicted all the nontrivial zeros of the zeta function lie on that line. His full prediction was still open.",
-    "detailAt": 86.45,
+    "detailAt": 85.66,
     "detail": [
-      "It tightened the limit on",
-      "how far counts of prime",
-      "numbers can stray from",
-      "predictions."
-    ]
+      "How far off can we be?"
+    ],
+    "action": "Two edges close in on a line of stars.",
+    "follow": {
+      "at": 89,
+      "stamp": "Folder 003  ·  October 6",
+      "lines": [
+        "One paper proved the",
+        "*quasi-Riemann",
+        "*hypothesis,",
+        "tightening the limit",
+        "on that error."
+      ],
+      "detailAt": 93.92,
+      "detail": [
+        "The full Riemann hypothesis",
+        "was still open."
+      ],
+      "action": "The two edges stop short of the line. Riemann predicted that all the nontrivial zeros of the zeta function lie on that line."
+    }
   },
   "withdrawal": {
     "stamp": "Folder 032  ·  October 7 update",
@@ -308,17 +323,36 @@
   "eth": {
     "stamp": "October 26, 2026",
     "lines": [
-      "OpenAI said its model",
+      "OpenAI said its AI",
       "disproved the",
-      "Exponential Time",
-      "Hypothesis."
+      "*Exponential Time",
+      "*Hypothesis."
     ],
+    "detailAt": 239.22,
     "detail": [
-      "Hundreds of papers relied",
-      "on that 27-year-old idea."
+      "Hundreds of papers relied on",
+      "that 27-year-old speed limit",
+      "for solving logic puzzles."
     ],
-    "detailAt": 239,
-    "action": "A book marked ETH and 1999 opens. A wave of light spreads to shelf after shelf. The hypothesis concerned how quickly computers can solve certain problems."
+    "action": "The hypothesis proposed a limit on how fast computers could solve certain logic problems. A book marked ETH and 1999 opens. A wave of light spreads to shelf after shelf.",
+    "follow": {
+      "at": 247,
+      "stamp": "In WIRED  ·  October 29",
+      "lines": [
+        "“It’s just a giant",
+        "bomb dropped into",
+        "the middle of",
+        "the field.”"
+      ],
+      "creditLine": "Computer scientist Daniel Lokshtanov",
+      "detailAt": 251.18,
+      "detail": [
+        "He estimated he might have",
+        "to revisit about 50 of his",
+        "own papers."
+      ],
+      "action": "Fifty red ribbons mark books on the very same shelves. One opens on Skunky’s desk."
+    }
   },
   "genie": {
     "stamp": "Google  ·  October 27",

@@ -2,8 +2,8 @@ import {type C,ease,type as label,tint} from '../overture/paint.ts'
 import {amber,cream,portrait,sky,alpha} from '../august/stage.ts'
 import {titles as september} from '../september/copy.ts'
 import {beat,headlines,shadeDepth} from '../september/headline.ts'
-import {titles,type Card} from './copy.ts'
-import {cuts,current,end,stageTime,ids} from './timing.ts'
+import {track,captionAt,type Card} from './cards.ts'
+import {end,stageTime,ids} from './timing.ts'
 import {fullStage} from './cupola.ts'
 import {replies,verse} from './sky/aurora.ts'
 
@@ -78,23 +78,23 @@ function release(c:C,w:number,h:number,t:number,low:boolean){
 // The portrait shade follows the text block, but it must never snap
 // between two different heights while the camera moves through a scene.
 export function headline(c:C,w:number,h:number,t:number,low=false,joining=false){
-  const i=current(t),from=cuts[i],next=cuts[i+1]??end
+  const cue=captionAt(t),{at:from,shot:i,card:copy}=track[cue],next=track[cue+1]?.at
   c.save()
   if(ids[i]==='deluge'){
     release(c,w,h,t,low)
     c.restore()
     return
   }
-  const card=layout(c,w,h,titles[i])
-  const poem=titles[i].poem,stage=stageTime(i,t)
+  const card=layout(c,w,h,copy)
+  const poem=copy.poem,stage=stageTime(i,t)
   // The first three bars of October keep September's tempo.
   const previous=joining&&i===0?layout(c,w,h,september.at(-1)!):null
-  const {incoming,outgoing}=headlines(t,from,cuts[i+1],i===0?beat:60/150,previous?.34:0)
+  const {incoming,outgoing}=headlines(t,from,next,i===0?beat:60/150,previous?.34:0)
   c.save()
   c.globalAlpha*=1-fullStage(t)
   if(portrait(w,h)){
-    const b=shadeDepth(h,t,from,next,card.bottom,direction=>{
-      const other=titles[i+direction]
+    const b=shadeDepth(h,t,from,next??end,card.bottom,direction=>{
+      const other=track[cue+direction]?.card
       return other?layout(c,w,h,other).bottom:(previous??card).bottom
     },low)
     const g=c.createLinearGradient(0,0,0,b)
