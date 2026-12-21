@@ -7,8 +7,8 @@ export const assets:Record<string,string[]>={
 }
 const tray=['board','plaster'],office=['desk','oak']
 export const shots:Record<number,string[]>={
-  60:['vault',...office],63:['vault',...office],67:[...office,'sidereal'],
+  60:['vault','desk'],63:['vault',...office],67:[...office,'sidereal'],
   73:['oak','sidereal',...tray],81:['sidereal',...tray,'vault'],
   91:[...tray,'vault','chip'],95:['vault','chip','exchange'],
-  100:['chip','exchange','arch','quay','pane'],285:office
+  100:['chip','exchange','arch','quay','pane'],285:['desk']
 }

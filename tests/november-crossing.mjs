@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {existsSync} from 'node:fs'
 import {position,contact} from '../src/windmill/film.ts'
 import {sequence} from '../src/windmill/replay.ts'
 import {bells,crossing,marbleLens,tower} from '../src/windmill/geometry.ts'
@@ -13,6 +14,7 @@ import {packageView,wave,clockTime,outputPad} from '../src/november/crossing/sil
 import {hammer,printer,ticket} from '../src/november/crossing/exchange.ts'
 import {glint,pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
 import {stateOfGas} from '../src/november/crossing/cosmos.ts'
+import {assets,shots} from '../src/november/crossing/assets.ts'
 
 const sizes=[[390,844],[430,932],[768,1024],[800,800],[1000,895],[1008,900],[1440,900],[1920,1080],[2560,1000]]
 const near=(a,b,tolerance=1e-7)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
@@ -20,6 +22,25 @@ const inShot=(f,point,padding=0)=>{
   const [x,y]=at(f,...point),m=padding*f.w/f.width
   assert.ok(x>=m&&x<=f.w-m&&y>=m&&y<=f.h-m,`${f.w}x${f.h} lost ${point} at ${x}, ${y}`)
 }
+
+test('Cold seeks load both sides of a moving cut and borrow only existing plates',()=>{
+  const known=new Set()
+  for(const [folder,keys] of Object.entries(assets))for(const key of keys){
+    assert.ok(!known.has(key),key)
+    assert.ok(existsSync(new URL('../public/'+folder+'/'+key+'.webp',import.meta.url)),key)
+    known.add(key)
+  }
+  assert.deepEqual(new Set(Object.values(shots).flat()),known)
+  for(const [first,next,keys] of [
+    [60,63,['desk','vault']],[63,67,['desk','oak']],[67,73,['oak','sidereal']],
+    [73,81,['sidereal','board','plaster']],[81,91,['board','plaster','vault']],
+    [91,95,['vault','chip']],[95,100,['chip','exchange']]
+  ]){
+    for(const key of keys)for(const time of [first,next])assert.ok(shots[time].includes(key),time+' '+key)
+  }
+  for(const key of ['arch','quay','pane'])assert.ok(shots[100].includes(key),key)
+  assert.deepEqual(shots[285],['desk'])
+})
 
 test('November recognizes the exact September position before asking for the only remaining roll',()=>{
   const september=position('september',30)
