@@ -223,7 +223,7 @@ export const routes:Shot=(c,w,h,t,a)=>{
   oval(c,...destination,4.5,4.5,gold)
   ring(c,...destination,14.5+4*Math.sin(5.4*t),1.16,'#ffeab486')
   flare(c,...destination,33,'#ffc468',.68+.29*Math.cos(5.34*t))
-  alpha(c,windowed(t,55.08,55.62,58.56,58.9),()=>controller(c,t))
+  alpha(c,windowed(t,55.08,55.62,58.485,58.698),()=>controller(c,t))
   alpha(c,.75*reach,()=>{
     c.fillStyle='#102532'
     c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)

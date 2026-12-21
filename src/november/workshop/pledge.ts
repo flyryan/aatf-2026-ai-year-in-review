@@ -1,5 +1,5 @@
 import type {Shot} from '../art.ts'
-import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint} from '../../overture/paint.ts'
+import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,windowed} from '../../overture/paint.ts'
 import {sat,rand,fract} from '../../stage/math.ts'
 import {travel} from '../../september/camera.ts'
 import {signed,strokes} from '../../october/people/signatures.ts'
@@ -66,8 +66,12 @@ function paper(c:C,t:number){
   }
   paint(c,'M210 244L212 230L237 233Z','#fff4d9',.98,'#b7854e')
   edge(c,[13,16],[221,16],1.3,'#b47c42')
-  label(c,'Paris Call',118,41,29,'#392222','bold Georgia',199)
-  label(c,'for AI Safety and Security',118,66,15.15,'#45312e','700 Gotham',201)
+  const title=windowed(t,30.81,31.069,34.311,34.563)
+  alpha(c,title,()=>{
+    label(c,'Paris Call',118,41,29,'#392222','bold Georgia',199)
+    label(c,'for AI Safety and Security',118,66,15.15,'#45312e','700 Gotham',201)
+  })
+  alpha(c,1-title,()=>spot(c,116,44,167,53,'#fff9db','#fff2bf00'))
   for(let i=0;i<7;i++){
     const y=86+9.1*i
     const len=i===3?108:i===6?140:194
@@ -139,7 +143,7 @@ export const pledge:Shot=(c,w,h,t,a)=>{
   rain(c,t)
   paper(c,t)
   nib(c,t)
-  drawStop(c,...button,.927,approach(t),t)
+  drawStop(c,...button,.927,approach(t),t,ease(32.158,32.36,t))
   dust(c,t,383,344,510,359,54)
   c.restore()
 }

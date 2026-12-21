@@ -375,3 +375,26 @@ test('The copper glint meets the monitor and its brass dial registers with the f
     assert.ok(Math.abs(knobRadius/a.width-speakerRadius/b.width)<1e-8)
   }
 })
+
+test('Printed labels keep a margin throughout each reading interval, including the orientation breakpoint',()=>{
+  // The opposite corners of the lettering after each prop's tilt and perspective.
+  const spans=[
+    [19.53,28.84,timeView,[[574,214],[814,298]]],
+    [31.075,34.306,parisView,[[380,394],[592,454]]],
+    [32.36,36,parisView,[[675,574],[765,601]]],
+    [36.6,41.42,labView,[[310,320],[496,478]]],
+    [48.25,52.9,bookView,[[desk[0]-201,desk[1]-89],[desk[0]+201,desk[1]+89]]],
+    [55.73,58.4,chartView,[[373,450],[850,511]]]
+  ]
+  for(const [w,h] of [...formats,[640,572],[640,568]]){
+    for(const [start,end,view,points] of spans){
+      for(let i=0;i<=Math.ceil((end-start)*60);i++){
+        const t=Math.min(start+i/60,end),f=view(w,h,t)
+        for(const point of points){
+          const [x,y]=at(f,...point)
+          assert.ok(Math.min(x/w,y/h,1-x/w,1-y/h)>.02,w+'×'+h+' at '+t+'s')
+        }
+      }
+    }
+  }
+})

@@ -151,6 +151,7 @@ function progress(c:C,t:number,now:boolean){
 // hand reaches it. Both remain open through the completed comparison.
 function counters(c:C,t:number){
   const {september,november}=elapsed(t)
+  const reveal=windowed(t,19.245,19.53,28.847,29.104)
   const base=brass(c,-130,72,116,149)
   box(c,-133,83,266,60,9,base,1.5,ink)
   box(c,-131,81,262,58,9,tint(c,0,84,0,142,'#4c5c56','#192f35','#0f222b','#1e3337'),1.4,ink)
@@ -163,13 +164,13 @@ function counters(c:C,t:number){
     const tone=now?warm:cold
     const k=now?ease(23.8,24.29,t):1
     box(c,x-56,104,112,27,3,tint(c,0,104,0,131,'#071019','#15252b','#08101b'),.78,'#b78151')
-    label(c,title,x,94.6,14.6,bone,'700 Gotham')
+    alpha(c,reveal,()=>label(c,title,x,94.6,14.6,bone,'700 Gotham'))
     const n=Math.floor(value+1e-8)
     const turn=ease(.79,1,value-n)
     c.save()
     c.beginPath();c.rect(x-56,105,112,25);c.clip()
     if(!k)edge(c,[x-9,117],[x+9,117],1.74,'#9e8762')
-    alpha(c,k,()=>{
+    alpha(c,k*reveal,()=>{
       for(let j=0;j<=1;j++){
         const unit=now?'hour':'day'
         label(c,String(n+j)+' '+unit+(n+j===1?'':'s'),x,118+(j-turn)*28,21.1,tone,'900 Gotham',106)

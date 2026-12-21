@@ -1,5 +1,5 @@
 import type {Shot} from '../art.ts'
-import {type C,type Point,TAU,ease,oval,paint,pulse,spot,tint} from '../../overture/paint.ts'
+import {type C,type Point,TAU,ease,oval,paint,pulse,spot,tint,windowed} from '../../overture/paint.ts'
 import {box} from '../../august/stage.ts'
 import {travel} from '../../september/camera.ts'
 import {rand,sat} from '../../stage/math.ts'
@@ -63,9 +63,29 @@ function clip(c:C,x:number,t:number,i:number){
   edge(c,[-23,7-9*k],[23,7-9*k],1.5,'#ffe09f')
   c.restore()
 }
-function client(c:C){
+function print(t:number,i:number){
+  return windowed(t,arrive[i]-.138,arrive[i]-.02,53.054,53.281)
+}
+function client(c:C,t:number){
   box(c,-half,-109,half*2,218,1.5,tint(c,-61,-86,69,96,'#f6e5bb','#ffefd1','#d6bb8e'),1,ink)
   box(c,-61,-103,122,206,1.2,null,1.01,'#b57646')
+  const visible=print(t,0)
+  // A compass watermark catches the light as the type recedes.
+  alpha(c,.08+.5*(1-visible),()=>{
+    c.save()
+    const copper='#995631'
+    ring(c,0,0,42,.84,copper)
+    ring(c,0,0,39,.47,copper)
+    for(let i=0;i<8;i++){
+      const r=i%2?25:50
+      poly(c,[[0,0],[0,-r],[6,-6]],copper)
+      poly(c,[[0,0],[0,-r],[-6,-6]],bone,.73,copper)
+      c.rotate(TAU/8)
+    }
+    oval(c,0,0,5,5,bone,0,1.2,copper)
+    c.restore()
+  })
+  c.save();c.globalAlpha*=visible
   label(c,'Client',0,-74,22.1,navy,'900 Gotham')
   label(c,'brief',0,-51,22.1,navy,'900 Gotham')
   edge(c,[-49,-31],[49,-31],1.42,crimson)
@@ -76,6 +96,7 @@ function client(c:C){
     box(c,-49,y-6.3,12.6,12.6,1.05,null,1.52,navy)
     label(c,line,-27,y,16.9,navy,'700 Gotham',80,'left')
   }
+  c.restore()
 }
 
 function tower(c:C,x:number,y:number,r:number){
@@ -107,7 +128,7 @@ function coverA(c:C,t:number){
   for(const y of [-5,2])edge(c,[-74,-5+y],[-16+17*u,-28+y-9*u],2.3,bone)
   plane(c,[1+12*u,-36-9*u],-.71,41,0)
   paint(c,'M-60 49L-25 42L35 54L60 48V103H-60Z','#5f2522')
-  label(c,'A',0,76,28,gold,'900 Gotham')
+  alpha(c,print(t,1),()=>label(c,'A',0,76,28,gold,'900 Gotham'))
   for(const sign of [-1,1])edge(c,[19*sign,75],[46*sign,75],1.12,gold)
   c.restore()
   box(c,-59,-100,118,200,1,null,1,'#7b3028')
@@ -135,7 +156,7 @@ function coverB(c:C,t:number){
   plane(c,[-40+72*Math.cos(theta),18+72*Math.sin(theta)],theta+Math.PI/2,22,0)
   box(c,-58,54,116,47,0,sea)
   edge(c,[-56,54],[56,54],1.52,aqua)
-  label(c,'B',0,76,28,gold,'900 Gotham')
+  alpha(c,print(t,2),()=>label(c,'B',0,76,28,gold,'900 Gotham'))
   for(const side of [-1,1])edge(c,[19*side,75],[46*side,75],1.12,gold)
   c.restore()
 }
@@ -146,7 +167,7 @@ function plan(c:C,t:number){
   for(let x=-120;x<130;x+=20)edge(c,[x,-103],[x,103],.45,'#bcf3db33')
   for(let y=-100;y<103;y+=20)edge(c,[-128,y],[128,y],.45,'#bcf3db33')
   for(const [dx,dy,text] of [[-80,-69,'Arrivals'],[82,76,'Parking']] as const){
-    label(c,text,dx,dy,16.5,gold,'700 Gotham')
+    alpha(c,1-ease(53.384,53.611,t),()=>label(c,text,dx,dy,16.5,gold,'700 Gotham'))
     for(let i=0;i<5;i++)box(c,dx-32+13*i,dy-23,11,9,1,'#547681',.67,'#9ee8cd')
   }
   for(let i=0;i<7;i++)for(let j=0;j<3;j++){
@@ -223,7 +244,7 @@ function leaf(c:C,t:number,i:number){
     const offset=14*(1-u)
     box(c,-63+offset,-105+offset,134,218,3,'#1a16197d')
     box(c,-64,-107,134,218,2,'#674933',.98,ink)
-    if(i===0)client(c)
+    if(i===0)client(c,t)
     if(i===1)coverA(c,t)
     if(i===2)fold(c,t)
     c.restore()

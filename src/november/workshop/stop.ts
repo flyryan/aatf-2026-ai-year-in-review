@@ -11,7 +11,7 @@ export function fingertip(approach:number,t:number):Point{
   return [mix(283,-7,a)+1.72*Math.sin(3.5*t),mix(-146,-53,a)+1.57*Math.cos(4.13*t)]
 }
 
-function box(c:C){
+function box(c:C,light:number){
   spot(c,26,108,147,46,'#331412e0','#210e1600')
   spot(c,6,100,134,29,'#110f17f4','#1d141800')
   wire(c,'M73 82Q146 84 147 56C149 18 169 19 270 9Q365 0 481 -53',9.13,'#29313a','#8b8d8b')
@@ -25,7 +25,7 @@ function box(c:C){
   paint(c,'M-94 77L95 90L90 115L-93 102Z',casing,1.66,ink)
   edge(c,[-79,104],[73,116],1.12,'#72838c')
   c.save();c.transform(1,.067,0,1,0,0)
-  label(c,'STOP',0,95,22,'#fff7d8','900 Gotham',104)
+  alpha(c,light,()=>label(c,'STOP',0,95,22,'#fff7d8','900 Gotham',104))
   c.restore()
   oval(c,5,44,66,24,'#9c4d28')
   oval(c,0,40,60,24,tint(c,-60,16,46,52,'#4b4245','#1d2330','#363542'),0,2.1,ink)
@@ -85,11 +85,11 @@ export function hand(c:C,t:number,a:number){
     null,1.29,'#91432f9e')
 }
 
-export function drawStop(c:C,x:number,y:number,scale:number,approach:number,t:number){
+export function drawStop(c:C,x:number,y:number,scale:number,approach:number,t:number,light=1){
   const a=sat(approach)
   c.save();c.translate(x,y);c.scale(scale,scale)
   c.lineJoin='round';c.lineCap='round'
-  box(c)
+  box(c,light)
   const [u,v]=fingertip(a,t)
   alpha(c,ease(0,.9,a),()=>{
     spot(c,u+9,3,33,13,'#66111e85','#61132300')
