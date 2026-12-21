@@ -8,7 +8,7 @@ import {at,view} from '../src/august/stage.ts'
 import {hit} from '../src/november/crossing/timing.ts'
 import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
 import {glintPoint,groove,plateMotion} from '../src/november/crossing/office.ts'
-import {tilePose,tiles,rackView} from '../src/november/crossing/elements.ts'
+import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
 import {packageView,wave,clockTime} from '../src/november/crossing/silicon.ts'
 import {hammer} from '../src/november/crossing/exchange.ts'
 import {pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
@@ -113,15 +113,30 @@ test('Both visits use the same holder and the same two positively held clamps',(
   near(plateMotion(hit.glint).lift,0)
 })
 
+test('The light leaving the aircraft catches the same dial graduation on every frame shape',()=>{
+  for(const [w,h] of sizes){
+    const p=w/h<1.12
+    const [x,y]=incomingGlint(w,h,60)
+    near(x,w*(p?.5:.685))
+    near(y,h*(p?.61:.48))
+    for(let i=0;i<36;i++){
+      const [u,v]=incomingGlint(w,h,60+i/24)
+      assert.ok(u>w*.19&&u<w*.79&&v>h*.337&&v<h*.78)
+    }
+  }
+})
+
 test('Neon joins the same three Gemini tiles, and its socket matches June’s chip',()=>{
   assert.deepEqual(tiles.map(q=>q.name),['Argon','Carbon','Hydrogen','Neon'])
-  for(let i=0;i<3;i++)assert.deepEqual(tilePose(62.48,i),tilePose(92.81,i))
-  for(const [i,t] of [[2,hit.hydrogen],[3,hit.neon]]){
-    assert.ok(tilePose(t-.2,i).lift>0)
-    assert.equal(tilePose(t,i).lift,0)
-    assert.equal(tilePose(t+.3,i).lift,0)
-  }
+  assert.equal(lidAngle(94.18),0)
+  assert.ok(lidAngle(94.99)>Math.PI/2)
   for(const [w,h] of sizes){
+    for(let i=0;i<3;i++)assert.deepEqual(tilePose(62.48,i,w,h),tilePose(92.81,i,w,h))
+    for(const [i,t] of [[2,hit.hydrogen],[3,hit.neon]]){
+      assert.ok(tilePose(t-.2,i,w,h).lift>0)
+      assert.equal(tilePose(t,i,w,h).lift,0)
+      assert.equal(tilePose(t+.3,i,w,h).lift,0)
+    }
     const f=rackView(w,h,95.28),g=packageView(w,h,95.28)
     for(const key of ['x','y','angle','tilt'])near(f[key],g[key])
     near(202*f.k,1000*g.k)

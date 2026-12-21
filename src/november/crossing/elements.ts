@@ -1,6 +1,6 @@
 import {type C,type Ink,type Point,type as text,TAU,ease,mix,oval,paint,pulse,spot,tint} from '../../overture/paint.ts'
 import {instruments} from '../../october/comparison.ts'
-import {dissolve,focus,back,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './stage.ts'
+import {focus,back,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './stage.ts'
 import type {Shot} from '../art.ts'
 import {hit} from './timing.ts'
 
@@ -13,18 +13,48 @@ export const tiles=[
   {name:'Neon',number:'10',symbol:'Ne',tone:'#ffcca7',ink:'#c34452',mid:'#7f223c'}
 ]
 const center=(i:number):Point=>[i%2?112:-112,i<2?-112:112]
-export function tilePose(t:number,i:number){
+const rotate=([x,y]:Point,a:number):Point=>
+  [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]
+const dialGlint:Point=[51,-48]
+const angleOfEntry=-.217,initialLift=81,pitchLoss=.24
+function facePoint(angle:number,lift:number,tilt:number){
+  const [x,y]=rotate([dialGlint[0]*(1+.002*lift),dialGlint[1]*tilt],angle)
+  return [x,y-lift] as Point
+}
+
+// Place a graduation on Hydrogen under the light from the previous shot.
+// Work back through the pitched plate to preserve that point on a phone.
+function arrival(w:number,h:number):Point{
+  const p=focus(w,h).p,g=rackView(w,h,60)
+  const x=(w*(p?.5:.685)-g.x)/g.k
+  const y=(h*(p?.61:.48)-g.y)/(g.k*g.tilt)
+  const [u,v]=rotate([x,y],-g.angle)
+  const [dx,dy]=facePoint(angleOfEntry,initialLift,1-pitchLoss)
+  return [u-dx,v-dy]
+}
+export function tilePose(t:number,i:number,w:number,h:number){
   const neon=i===3
   const land=neon?hit.neon:hit.hydrogen
   const [x,y]=center(i)
   const rest={x,y,lift:0,angle:0,tilt:1}
   if(i<2||t>=land+.26)return rest
-  const u=1-ease(land-1.34,land,t)
+  const u=1-ease(land-1.41,land,t)
   const z=1-ease(land-.81,land,t)**2
   const kick=Math.max(0,t-land)
-  const lift=z*81+5*Math.abs(Math.sin(27*kick))*Math.exp(-18*kick)
-  const angle=(neon?.128:-.122)*u
-  return {x:x+u*(neon?349:-177),y:y+u*(neon?242:137),lift,angle,tilt:1-.291*z}
+  const lift=z*initialLift+5*Math.abs(Math.sin(27*kick))*Math.exp(-18*kick)
+  const angle=(neon?.247:angleOfEntry)*u
+  const slide=1-ease(91.04,91.65,t)
+  const [fromX,fromY]=neon?[334+173*slide,297+68*slide]:arrival(w,h)
+  const arc=4*u*(1-u)
+  return {x:mix(x,fromX,u)+(neon?-43:12)*arc,
+    y:mix(y,fromY,u)+(neon?16:-9)*arc,lift,angle,tilt:1-pitchLoss*z}
+}
+export function incomingGlint(w:number,h:number,t:number):Point{
+  const g=rackView(w,h,t)
+  const {x,y,angle,lift,tilt}=tilePose(t,2,w,h)
+  const [dx,dy]=facePoint(angle,lift,tilt)
+  const [u,v]=rotate([x+dx,y+dy],g.angle)
+  return [g.x+g.k*u,g.y+g.k*g.tilt*v]
 }
 
 export function rackView(w:number,h:number,t:number){
@@ -146,10 +176,52 @@ function enamel(c:C,i:number,t:number){
   }
 }
 
-function tile(c:C,i:number,t:number){
-  const {x,y,tilt,angle,lift}=tilePose(t,i)
-  const open=i===3?ease(94.18,94.99,t):0
-  if(open>=1)return
+// A pin in the top rim keeps the lid attached as the front lip travels
+// toward the camera and over center. Its copper back comes into view.
+export const lidAngle=(t:number)=>.74*Math.PI*ease(94.18,95.188,t)
+function lid(c:C,t:number){
+  const a=lidAngle(t),scale=Math.cos(a),height=202*scale
+  const thickness=10*Math.sin(a)
+  c.save()
+  c.translate(0,-101)
+  if(scale>0){
+    c.save()
+    c.beginPath();c.rect(-101,0,202,202);c.clip()
+    const shadow=height+thickness*2
+    c.fillStyle=tint(c,0,shadow-27,0,shadow+19,'#020815ee','#040a19ac','#050b1600')
+    c.fillRect(-100,0,200,204)
+    c.restore()
+  }
+  if(Math.abs(scale)>.002){
+    c.save()
+    c.scale(1,scale)
+    c.translate(0,101)
+    if(scale>0)enamel(c,3,t)
+    else {
+      cut(c,101,14,tint(c,-82,-102,81,95,...metal),2)
+      cut(c,94,11,tint(c,0,91,0,-103,'#40221c','#934829','#4d291c'),2)
+      for(const x of [-73,73])for(const y of [-73,73])screw(c,x,y,5)
+      oval(c,0,0,51,51,'#301819',0,4,'#ba652c')
+      oval(c,0,0,37,37,tint(c,-26,-41,36,28,...metal),0,2,outline)
+      screw(c,0,0,19)
+    }
+    c.restore()
+  }
+  if(thickness>.7){
+    const edge=tint(c,-91,0,98,0,...metal)
+    rule(c,-87,height-1,174,thickness+1,1,edge,1.7)
+    line(c,[-86,height],[86,height],1.39,'#ffe597')
+    shine(c,mix(-76,71,ease(94.41,94.97,t)),height,31,pulse(t,94.78,.14))
+  }
+  for(const x of [-66,66]){
+    rule(c,x-18,-5,36,10,3,tint(c,0,-5,0,5,...metal),1.69)
+    for(const d of [-7,7])line(c,[x+d,-4],[x+d,4],1.74,'#5c3219')
+  }
+  c.restore()
+}
+
+function tile(c:C,i:number,t:number,w:number,h:number){
+  const {x,y,tilt,angle,lift}=tilePose(t,i,w,h)
   c.save()
   c.translate(x,y)
   if(lift>0){
@@ -158,12 +230,8 @@ function tile(c:C,i:number,t:number){
     c.rotate(angle)
     c.scale(1+lift*.002,tilt)
   }
-  if(open){
-    c.translate(0,-104)
-    c.scale(1,Math.cos(Math.PI*.5*open))
-    c.translate(0,104)
-  }
-  enamel(c,i,t)
+  if(i===3)lid(c,t)
+  else enamel(c,i,t)
   if(i>1){
     const touch=i===2?hit.hydrogen:hit.neon
     shine(c,91,-84,77,pulse(t,touch+.015,.18))
@@ -186,15 +254,14 @@ export const elements:Shot=(c,w,h,t,a)=>{
   if(neon&&t>=94.17){
     c.save()
     c.translate(...center(3))
+    c.clip(cut(c,101,14,null))
     c.drawImage(a.chip,-101,-101,202,202)
     c.restore()
   }
-  for(let i=0;i<(neon?4:3);i++)tile(c,i,t)
+  for(let i=0;i<(neon?4:3);i++)tile(c,i,t,w,h)
   c.restore()
   motes(c,w,h,t,[f.x,f.y],f.span)
   if(!neon){
-    const u=ease(59.97,60.8,t)
-    const [x,y]=[w*(f.p?.5:.685),h*(f.p?.61:.48)]
-    shine(c,mix(x,g.x,u),mix(y,g.y,u),f.span*.124,1-u)
+    shine(c,...incomingGlint(w,h,t),f.span*.138,1-ease(60.03,60.7,t))
   }
 }
