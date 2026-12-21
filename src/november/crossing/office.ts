@@ -12,7 +12,7 @@ export const slope=.127
 const plank=(x:number,y:number,z:number):Point=>[x-.71*z,y+.362*z]
 export function plateMotion(t:number,span=560){
   const returning=t>200
-  const move=returning?1-ease(285.175,hit.reseat,t):ease(hit.unlatch+.04,hit.clear,t)
+  const move=returning?track(t,[[285.175,1],[hit.reseat,0,-.274]]):ease(hit.unlatch+.04,hit.clear,t)
   const bounce=returning&&t>hit.reseat?4.74*Math.exp(-17*(t-hit.reseat))*Math.abs(Math.sin(31*(t-hit.reseat))):0
   // Keep the first few inches of travel identical. Only accelerate the
   // hoist once the slip is clear, so a phone also sees the plate leave.
@@ -57,10 +57,18 @@ function shadow(c:C,lift:number){
   c.restore()
 }
 
-// Two jaws pinch the lip. Only the slim chain travels beyond the upper
-// edge of the set. The same assembly comes back on the twenty-third.
+// Each pin has a narrow waist. The jaws close on that waist and the
+// upper shoulders take the weight. Both arms retain their full length.
+const pin=5.2,eyes=[-195,195],halfPad=6.2
+export function jaw(grip:number){
+  const gap=pin+(1-grip)*10
+  const x=gap+halfPad
+  const len=Math.hypot(pin+halfPad,41)
+  const y=Math.sqrt(len*len-x*x)
+  return {gap,x,y,angle:Math.atan2(x,y)}
+}
 function clamp(c:C,x:number,lift:number,grip:number,reach:number,span:number){
-  const gap=10*(1-grip)
+  const p=jaw(grip)
   c.save()
   c.translate(x,-lift-160-(span-161)*(1-reach))
   line(c,[0,-span-264],[0,-57],8.72,outline)
@@ -76,11 +84,16 @@ function clamp(c:C,x:number,lift:number,grip:number,reach:number,span:number){
   for(const d of [-1,1]){
     c.save()
     c.translate(0,-27)
-    c.rotate(-d*(.21*(1-grip)+.14))
-    paint(c,'M-5 -1Q-9 17 -6 40Q-3 46 4 45H7V31L5 -2Z',gold,2.1)
-    line(c,[-4,5],[-4,31],1.25,'#ffeca0')
+    c.rotate(-d*p.angle)
+    paint(c,'M-4 -1Q-7 17 -5 40Q-3 45 4 43H6V32L4 -2Z',gold,2.1)
+    line(c,[-3,5],[-3,31],1.25,'#ffeca0')
     c.restore()
-    rule(c,d*(8+gap)-8,5,16,18,3,tint(c,-4,2,5,22,'#e3a45e','#70401c','#473432'),1.87)
+    c.save()
+    c.translate(d*p.x,p.y-27)
+    rule(c,-halfPad,-9,2*halfPad,18,2.45,tint(c,-4,-7,4,8,'#ffe79d','#b2682b','#4c2e23'),1.82)
+    line(c,[-halfPad+2,-7],[halfPad-2,-7],1.18,'#fff4ce')
+    oval(c,0,-1,2.42,2.42,'#814320',0,.91,'#ffe291')
+    c.restore()
   }
   oval(c,0,-27,12,11,gold,0,1.7,outline)
   screw(c,0,-27,6.1)
@@ -126,6 +139,12 @@ function plate(c:C,lift:number,t:number){
   line(c,[-247,-154],[246,-154],2.27,'#fff3b0')
   rule(c,-237,-145,474,118,2,null,1.43,'#874622')
   for(const x of [-222,222])screw(c,x,-97,6.72)
+  for(const x of eyes){
+    oval(c,x+1,-144,9.6,9.7,'#52271791')
+    oval(c,x,-146,8.7,8.61,'#502519',0,1.34,'#ffe391')
+    oval(c,x,-146,pin,pin,tint(c,x-3,-152,x+4,-141,...metal),0,1.31,outline)
+    oval(c,x-1.35,-148,1.71,1.2,'#fff1aa')
+  }
   for(const d of [1,0]){
     const ink=d?'#fff5ab':'#231919'
     text(c,'Jensen Huang',0,-93+1.93*d,51,ink,'900 Gotham','center',391)
@@ -160,7 +179,10 @@ export const office:Shot=(c,w,h,time,a,low)=>{
   shadow(c,lift)
   stand(c)
   plate(c,lift,t)
-  for(const sign of [-1,1])clamp(c,sign*195,lift,grip,reach,span)
+  for(const x of eyes){
+    clamp(c,x,lift,grip,reach,span)
+    shine(c,x-3,-148-lift,22,pulse(t,t<200?hit.unlatch:hit.reseat,.087),-.13)
+  }
   c.restore()
   c.restore()
   c.restore()

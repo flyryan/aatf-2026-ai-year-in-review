@@ -8,7 +8,7 @@ import {MILL,legal} from '../src/windmill/puzzle.ts'
 import {at,view} from '../src/august/stage.ts'
 import {hit} from '../src/november/crossing/timing.ts'
 import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
-import {glintPoint,groove,plateMotion} from '../src/november/crossing/office.ts'
+import {glintPoint,groove,jaw,plateMotion} from '../src/november/crossing/office.ts'
 import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
 import {packageView,wave,clockTime,outputPad} from '../src/november/crossing/silicon.ts'
 import {hammer,printer,ticket} from '../src/november/crossing/exchange.ts'
@@ -117,6 +117,15 @@ test('The push through the axle ends on the center pin without uncovering a corn
 })
 
 test('Both visits use the same holder and the same two positively held clamps',()=>{
+  const open=jaw(0),shut=jaw(1)
+  assert.ok(open.gap>shut.gap)
+  near(shut.gap,5.2)
+  near(shut.y,41)
+  for(let f=0;f<=40;f++){
+    const p=jaw(f/40)
+    near(Math.hypot(p.x,p.y),Math.hypot(open.x,open.y))
+    assert.ok(p.gap>=shut.gap)
+  }
   assert.equal(plateMotion(hit.unlatch).lift,0)
   assert.equal(plateMotion(hit.unlatch).grip,1)
   for(const [w,h] of sizes){
@@ -130,6 +139,9 @@ test('Both visits use the same holder and the same two positively held clamps',(
   }
   assert.equal(plateMotion(hit.reseat).lift,0)
   assert.equal(plateMotion(hit.reseat).grip,1)
+  const approach=plateMotion(hit.reseat-.001).lift
+  const rebound=plateMotion(hit.reseat+.001).lift
+  assert.ok(approach>rebound&&rebound>0)
   assert.equal(plateMotion(hit.glint).reach,0)
   near(plateMotion(hit.glint).lift,0)
 })
