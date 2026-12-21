@@ -5,10 +5,10 @@ import {enter,room,bezier,polygon} from './studio.ts'
 import {folders} from './folders.ts'
 import type {Shot} from './art.ts'
 
-function review(w:number,h:number,t:number){
+export function review(w:number,h:number,t:number){
   const u=ease(103.47,106.78,t)
-  const zoom=travel(t,[[97.06,1.83],[99.52,1.394],[101.43,1],[103.88,.992],[105.67,1.36],[107.94,2.41]])
-  return room(w,h,578-216*u,365+247*u,675,546,zoom,.695,.529,.635)
+  const zoom=travel(t,[[97.06,1.83],[99.52,1.394],[101.43,1],[103.88,.992],[105.67,1.26],[106.22,1.421],[107.94,2.41]])
+  return room(w,h,578-154*u,365+247*u,675,546,zoom,.695,.529,.635)
 }
 export const ledger=(w:number,h:number,t:number)=>at(review(w,h,t),295,624)
 export const strike=[99.13,99.57] as const
@@ -96,7 +96,7 @@ function tray(c:C,t:number){
   paint(c,'M0 0H182V250H0Z','#501b16',4,'#291b12')
   paint(c,'M4 6H177V243H4Z',null,3,'#c98942')
   c.restore()
-  folders(c)
+  folders(c,t)
   const order=[0,1,2].sort((i,j)=>{
     const layer=(n:number)=>1-.04*n-recall(n,t).p*(1.05-.091*n)
     return layer(i)-layer(j)
@@ -112,7 +112,10 @@ function tray(c:C,t:number){
   paint(c,'M0 0H182V250H0Z',tint(c,8,106,182,248,'#852e22','#ad4b30','#75211c'),2.6,'#521b17')
   paint(c,'M8 9H174V241H8Z',null,1.7,'#eec583')
   c.globalAlpha*=ease(.852,.986,lift)
-  label(c,'WITHDRAWN',91,153,25,'#ffe3a0','700 Gotham','center',158)
+  edge(c,[17,72],[165,72],3,'#dda856')
+  label(c,'032',91,64,45,'#edbe75','700 Jet','center')
+  label(c,'WITHDRAWN',91,149,48,'#fff0c5','900 Gotham','center',154)
+  edge(c,[17,182],[165,182],3,'#dda856')
   c.restore()
 }
 

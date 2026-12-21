@@ -1,4 +1,4 @@
-import {type C, type Point,paint,tint,spot,type as label} from '../overture/paint.ts'
+import {type C, type Point,paint,tint,spot,pulse,ease,type as label} from '../overture/paint.ts'
 import {edge,alpha,rand,star} from '../september/stage.ts'
 import {polygon} from './studio.ts'
 
@@ -28,8 +28,8 @@ function folio(c:C,i:number,x:number,y:number,cover:number){
     c.translate(left,.145*left-7)
     c.transform(1,.145,-.39,.365,0,0)
     edge(c,[15,23],[116,23],1.85,'#ae814b')
-    label(c,'003',mid,54,30,'#9f452b','600 Jet','center')
-    for(let j=0;j<8;j++)edge(c,[15,70+j*10],[94+21*rand(4*j),70+j*10],3.4,'#8e7153')
+    label(c,'003',mid,84,67,'#4e2920','700 Jet','center',102)
+    for(let j=0;j<5;j++)edge(c,[15,98+j*10],[94+21*rand(4*j),98+j*10],3.4,'#8e7153')
     c.restore()
   }
   const opening=Math.sin(angle)
@@ -50,13 +50,16 @@ function folio(c:C,i:number,x:number,y:number,cover:number){
   c.restore()
 }
 
-export function folders(c:C){
+export function folders(c:C,t:number){
   folio(c,0,801,608,0)
   folio(c,1,710,599,0)
   folio(c,2,619,591,1)
   c.save()
   c.globalCompositeOperation='screen'
-  spot(c,590,610,153,63,'#ffe793b1','#ffad3a00')
-  star(c,603,602,5)
+  const lit=pulse(t,105.9,.55)
+  spot(c,590,610,153,63,'#ffda734c','#ffad3a00')
+  const x=545+121*ease(105,106.26,t)
+  spot(c,x,593,16+31*lit,49,'#ffea866b','#ffa13100')
+  star(c,x,576+.145*(x-545),2+9*lit)
   c.restore()
 }

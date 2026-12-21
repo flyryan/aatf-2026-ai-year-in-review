@@ -2,8 +2,9 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {stageAt} from '../src/october/timing.ts'
 import {flight,moonPhase} from '../src/october/moon.ts'
-import {span,bound,axis,aperture,shutterTime} from '../src/october/observatory.ts'
-import {recall,strike,revise,coverTurn,returnCue} from '../src/october/recall.ts'
+import {span,bound,axis,aperture,shutterTime,closing,remaining,reach} from '../src/october/observatory.ts'
+import {at} from '../src/september/stage.ts'
+import {review,recall,strike,revise,coverTurn,returnCue} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
 
 test('both glass curtains slide on the ellipse and the plotted points stay on the guide',()=>{
@@ -55,6 +56,18 @@ test('three different papers return to the left of the open 003 folder on their 
   assert.ok(previous<coverTurn[0]&&coverTurn[0]<coverTurn[1]&&coverTurn[1]<107)
 })
 
+test('the closed red folder and the open 003 manuscript can be read side by side',()=>{
+  for(const [w,h] of [[320,740],[390,844],[810,930],[960,810],[1920,1080],[2060,768]]){
+    for(let t=coverTurn[1];t<=106.22;t+=1/60){
+      const frame=review(w,h,t)
+      const [left,base]=at(frame,183,668)
+      const [right,top]=at(frame,673,594)
+      assert.ok(left>0&&right<w)
+      assert.ok(base<h*.92&&top>h*.36)
+    }
+  }
+})
+
 test('the camera moves through the glass into the withdrawal without a hold or jump',()=>{
   for(const [w,h] of [[390,844],[1080,1080],[1920,1080]]){
     let last=aperture(w,h,stageAt.withdrawal-.8).width
@@ -69,7 +82,15 @@ test('the orbiting sparks meet the same positions the shutters light, in both sh
   assert.equal(moonPhase(78).rise,1)
   assert.equal(moonPhase(82).eclipse,1)
   assert.equal(shutterTime(84),22.99)
-  assert.equal(shutterTime(90),26.49)
+  assert.equal(shutterTime(closing),26.49)
+  assert.ok(bound(shutterTime(89))>bound(shutterTime(closing))+span/16)
+  assert.ok(closing>89&&closing<remaining)
+  assert.equal(reach(closing),0)
+  for(let t=closing;t<=97;t+=1/60){
+    assert.equal(bound(shutterTime(t)),3*span/8)
+    assert.ok(reach(t)<=3*span/8&&reach(t)<=reach(t+.001))
+  }
+  assert.equal(reach(remaining+1.04),3*span/8)
   assert.equal(shutterTime(stageAt.withdrawal),30)
   for(const [i,star] of lights.entries()){
     const target=flight(i,82.68)
