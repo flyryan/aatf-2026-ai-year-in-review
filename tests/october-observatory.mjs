@@ -1,8 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {stageAt} from '../src/october/timing.ts'
-import {span,bound,axis,aperture} from '../src/october/observatory.ts'
-import {recall,coverTurn,returnCue} from '../src/october/recall.ts'
+import {flight,moonPhase} from '../src/october/moon.ts'
+import {span,bound,axis,aperture,shutterTime} from '../src/october/observatory.ts'
+import {recall,strike,revise,coverTurn,returnCue} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
 
 test('both glass curtains slide on the ellipse and the plotted points stay on the guide',()=>{
@@ -28,29 +29,30 @@ test('both edges close by one eighth and hold through the start of the return to
   }
   for(const t of [26.49,29,stageAt.withdrawal,stageAt.withdrawal+.78])assert.equal(bound(t),span*3/8)
   for(const [w,h] of [[320,770],[390,844],[840,868],[1024,576],[2000,700]]){
-    for(const t of [21,26,29,stageAt.withdrawal]){
+    for(const t of [82,90,96,stageAt.withdrawal]){
       const [x,y]=axis(w,h,t)
       assert.ok(x>w*.4&&x<w*.81&&y>h*.28&&y<h*.71)
     }
   }
 })
 test('three different papers return to the left of the open 003 folder on their own cues',()=>{
+  assert.ok(strike[1]<revise[0]&&revise[1]<returnCue(0).ink)
   let previous=0
   for(let i=0;i<3;i++){
     const {ink,seal,fall,arrive}=returnCue(i)
     assert.ok(ink<seal&&seal<fall&&previous<fall&&fall<arrive)
     assert.equal(recall(i,fall).p,0)
     previous=arrive
-    const release=31.2+.7*i
+    const release=seal+.06
     assert.equal(recall(i,release).sign,1)
     assert.ok(recall(i,release).y<401)
     const copy=recall(i,arrive)
     assert.equal(copy.p,1)
     assert.ok(copy.x<317&&copy.x>275)
     assert.ok(copy.y>644&&copy.y<663)
-    assert.equal(copy.x,recall(i,35).x)
+    assert.equal(copy.x,recall(i,106).x)
   }
-  assert.ok(previous<coverTurn[0]&&coverTurn[0]<coverTurn[1]&&coverTurn[1]<35)
+  assert.ok(previous<coverTurn[0]&&coverTurn[0]<coverTurn[1]&&coverTurn[1]<107)
 })
 
 test('the camera moves through the glass into the withdrawal without a hold or jump',()=>{
@@ -62,4 +64,19 @@ test('the camera moves through the glass into the withdrawal without a hold or j
       last=width
     }
   }
+})
+test('the orbiting sparks meet the same positions the shutters light, in both shots',()=>{
+  assert.equal(moonPhase(78).rise,1)
+  assert.equal(moonPhase(82).eclipse,1)
+  assert.equal(shutterTime(84),22.99)
+  assert.equal(shutterTime(90),26.49)
+  assert.equal(shutterTime(stageAt.withdrawal),30)
+  for(const [i,star] of lights.entries()){
+    const target=flight(i,82.68)
+    assert.equal(target.u,0)
+    assert.ok(Math.abs(target.b+glass.y-star.y)<1e-8)
+    const l=flight(i,82-.001),r=flight(i,82+.001)
+    assert.ok(Math.hypot(l.u-r.u,l.b-r.b)<1.8)
+  }
+  for(let t=82;t<98.77;t+=1/60)assert.ok(shutterTime(t)<shutterTime(t+.001))
 })

@@ -6,57 +6,82 @@ import {folders} from './folders.ts'
 import type {Shot} from './art.ts'
 
 function review(w:number,h:number,t:number){
-  const u=ease(30.85,34.66,t)
-  const zoom=travel(t,[[29.1,1.45],[30.44,1.13],[32.46,1],[34.07,1.16],[36,2.67]])
-  return room(w,h,578-125*u,406+119*u,675,546,zoom,.695,.529,.635)
+  const u=ease(103.47,106.78,t)
+  const zoom=travel(t,[[97.06,1.83],[99.52,1.394],[101.43,1],[103.88,.992],[105.67,1.36],[107.94,2.41]])
+  return room(w,h,578-216*u,365+247*u,675,546,zoom,.695,.529,.635)
 }
 export const ledger=(w:number,h:number,t:number)=>at(review(w,h,t),295,624)
-export const coverTurn=[33.28,34.14] as const
+export const strike=[99.13,99.57] as const
+export const revise=[99.58,99.94] as const
+export const coverTurn=[104.79,105.75] as const
 export function returnCue(i:number){
-  const cue=31.2+.7*i
-  return {ink:29.87+.24*i,seal:30.34+.27*i,fall:cue-.117,arrive:cue+.427+.042*i}
+  const fall=102.06+.911*i,seal=100.91+.53*i
+  return {ink:seal-.203,seal,fall,arrive:fall+.74}
 }
 
-// These copies are collected in a second tray. Their arc ends at the desk's
-// actual vanishing angle, across the lamp from the unmarked folder 003.
+// Separate the incorrect premise from both dependent papers. The first
+// paper comes straight down from the axis. Its neighbours unfurl behind it.
+// Each returns to the red cover, opposite the unmarked group 003.
 export function recall(i:number,t:number){
   const {ink,seal,fall,arrive}=returnCue(i)
-  const enter=ease(28.78+.24*i,30.18+.13*i,t)
+  const enter=ease(97.48,98.77,t)
+  const spread=ease(99.64,100.87+.12*i,t)
   const p=ease(fall,arrive,t)
-  const x=744-i*165,y=327+(i-1)**2*28
+  const x=577+spread*[0,-188,188][i],y=348+spread*[-46,17,17][i]
   const idle=(1-p)*enter
   const [X,Y]=bezier([x,y],[x-51,y+83],[385,435],[303-5*i,659-3*i],p)
-  return {x:X+131*(1-enter),y:Y-411*(1-enter)+5*Math.cos(t*2.13+i)*idle+2*pulse(t,arrive+.016,.04),
-    theta:mix((1-i)*.14+.04*Math.sin(t*1.5+i),.19-.03*i,p)+.314*(1-enter),
+  return {x:X+51*(1-enter),y:Y-411*(1-enter)+5*Math.cos(t*2.13+i)*idle+2*pulse(t,arrive+.016,.04),
+    theta:mix([-.025,-.151,.151][i]*spread+.031*Math.sin(t*1.5+i),.19-.03*i,p)+.314*(1-enter),
     slant:-.27*p+.04*idle*Math.cos(i+t*3.2),
-    height:1-.79*p,
-    curl:8*idle*Math.cos(t*3+i)+19*Math.sin(p*Math.PI),
-    sign:ease(ink,seal,t),p,arrive}
+    height:1-.79*p,scale:i===0?1+.56*(1-spread):.87+.13*spread,
+    curl:6*idle*Math.cos(t*3+i)+19*Math.sin(p*Math.PI),
+    sign:ease(ink,seal,t),p,arrive,spread}
+}
+
+const red='#ac2f1a'
+// The group's withdrawal notice identifies a +1 that should read −1.
+function correction(c:C,t:number,sign:number){
+  const stroke=ease(...strike,t),right=ease(...revise,t)
+  const x=-32*ease(98.88,99.52,t)
+  alpha(c,1-sign,()=>{
+    label(c,'+1',x,14,45,'#37292b','700 Jet','center')
+    if(stroke>0)edge(c,[x-27,18],[x-27+54*stroke,18-38*stroke],3.9,red)
+    alpha(c,right,()=>{
+      c.translate(33,0);c.rotate(-.125)
+      label(c,'−1',0,14,45,red,'700 Jet','center')
+    })
+  })
 }
 
 function page(c:C,i:number,t:number){
-  const {x,y,theta,slant,height,curl,sign,p}=recall(i,t)
+  const {x,y,theta,slant,height,scale,curl,sign,p}=recall(i,t)
+  const stamp=pulse(t,returnCue(i).seal,.08)
+  const k=scale*(1-.037*stamp)
   alpha(c,.23+.6*p,()=>spot(c,x+16,667-5*i,135,32,'#231517ce','#1b050000'))
-  c.save();c.translate(x,y);c.rotate(theta);c.transform(1,0,slant,height,0,0)
+  c.save();c.translate(x,y);c.rotate(theta);c.transform(k,0,slant,height*k,0,0)
   const xy=(u:number,v:number):[number,number]=>[u+curl*Math.cos(v*.019),v+curl*.52*Math.sin(u*.019)]
   const corners=[]
   for(let j=0;j<9;j++)corners.push(xy(-82+j*20.5,-114))
   for(let j=0;j<9;j++)corners.push(xy(82,-114+28.5*j))
   for(let j=0;j<9;j++)corners.push(xy(82-j*20.5,114))
   for(let j=0;j<9;j++)corners.push(xy(-82,114-28.5*j))
-  polygon(c,corners,tint(c,-63,-85,68,129,'#efcb92','#ffefd1','#fff7df','#f6e0b9','#bb8447'),2,'#613923')
-  for(let j=0;j<19;j++){
-    if(j===2||j===12)continue
+  polygon(c,corners,tint(c,-63,-85,68,129,'#efcb92','#ffefd1','#fff7df','#f6e0b9','#bb8447'),1.6,'#613923')
+  edge(c,xy(-66,-98),xy(66,-98),1.1,'#a76c37')
+  edge(c,xy(-66,-70),xy(66,-70),1.1,'#a76c37')
+  label(c,'032',0,-76,19,'#773c27','700 Jet','center')
+  for(let j=3;j<19;j++){
+    if(!i&&j>=6&&j<13)continue
     const y=-90+j*9.86
-    edge(c,xy(-62,y),xy((j===0||j===11)?42:33+27*rand(j*89+3*i),y),j===0?5.2:2.1,j<2?'#60321d':'#84674393')
+    edge(c,xy(-62,y),xy((j===3||j===12)?42:33+27*rand(j*89+3*i),y),j===3?4.1:2.1,'#84674393')
   }
+  if(!i)correction(c,t,sign)
   alpha(c,sign,()=>{
     c.translate(curl*.75,2);c.rotate(-.208)
     const k=1+.29*(1-sign)
     c.scale(k,k)
-    const red='#ac2f1a'
     paint(c,'M-75 -22H75V19H-75Z','#fff3d9',3,red)
-    label(c,'WITHDRAWN',0,6,18.6,red,'900 Gotham','center',141)
+    paint(c,'M-70 -17H70V14H-70Z',null,.76,red)
+    label(c,'WITHDRAWN',0,5,17.66,red,'900 Gotham','center',133)
   })
   c.restore()
 }
@@ -71,8 +96,12 @@ function tray(c:C,t:number){
   paint(c,'M0 0H182V250H0Z','#501b16',4,'#291b12')
   paint(c,'M4 6H177V243H4Z',null,3,'#c98942')
   c.restore()
-  folders(c,t)
-  for(let i=0;i<3;i++)page(c,i,t)
+  folders(c)
+  const order=[0,1,2].sort((i,j)=>{
+    const layer=(n:number)=>1-.04*n-recall(n,t).p*(1.05-.091*n)
+    return layer(i)-layer(j)
+  })
+  for(const i of order)page(c,i,t)
   polygon(c,[[178,672],[360,707],[360,712],[178,677]],'#6a241e',1.8)
   edge(c,[178,672],[360,707],2.6,'#dba65b')
   c.save()
