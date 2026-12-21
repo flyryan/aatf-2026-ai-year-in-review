@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.4674075,
+  "totalUSD": 0.511653,
   "masters": [
     {
       "name": "november-evening-room",
@@ -60,6 +60,16 @@
       "height": 620,
       "alpha": true,
       "costUSD": 0.0482565
+    },
+    {
+      "name": "november-pizzeria",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "90a69b99f9249810813563aec162dac4e4ac9e07d636dd3b7048b78757613067",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "costUSD": 0.0442455
     },
     {
       "name": "november-plinth",

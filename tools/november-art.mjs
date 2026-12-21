@@ -6,7 +6,7 @@ import sharp from 'sharp'
 
 const layers={
   'evening-room':1920,gamer:900,links:2048,headland:1152,'mill-house':640,
-  margherita:620,plinth:1750,lab:2048
+  margherita:620,pizzeria:1024,plinth:1750,lab:2048
 }
 const destination='public/november/finale'
 await mkdir(destination,{recursive:true})
