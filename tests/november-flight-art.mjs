@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import sharp from 'sharp'
 const read=async path=>JSON.parse(await readFile(path,'utf8'))
-test('November’s last movement uses nine matching pairs of painted plates and transparent cels',async()=>{
+test('November’s last movement uses ten matching pairs of painted plates and transparent cels',async()=>{
   const {masters,totalUSD}=await read('art/november/flight-art.json')
   assert.equal(totalUSD,Number(masters.reduce((s,r)=>s+r.costUSD,0).toFixed(8)))
   const names=masters.map(m=>m.name.slice('november-'.length))
-  assert.deepEqual(names.sort(),['evening-room','gamer','headland','lab','links','margherita','mill-house','pizzeria','plinth'])
+  assert.deepEqual(names.sort(),['evening-room','gamer','headland','lab','links','margherita','mill-house','pizzeria','plinth','switchboard'])
   for(const m of masters){
     const brief=await read('art/briefs/'+m.name+'.json')
     assert.match(m.sha256,/^[a-f0-9]{64}$/)

@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.511653,
+  "totalUSD": 0.5584305,
   "masters": [
     {
       "name": "november-evening-room",
@@ -90,6 +90,16 @@
       "height": 1152,
       "alpha": false,
       "costUSD": 0.0736155
+    },
+    {
+      "name": "november-switchboard",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "db94a8d9e676376cb47eca46486dfa963936bfbf97d540d20ebbfda34e0808e6",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "costUSD": 0.0467775
     }
   ]
 }
