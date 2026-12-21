@@ -4,6 +4,21 @@ import {signed,strokes,settle,writingAt} from '../src/october/people/signatures.
 import {letterView} from '../src/october/people/paper.ts'
 import {camera} from '../src/october/people/stage.ts'
 
+test('Every initial and cursive ending has a distinct contour across all eight rows',()=>{
+  // Compare vertical profiles so moving, resizing or slanting a repeated
+  // stroke cannot hide it. Ignore single-curve dots and crossing strokes.
+  const profiles=new Set()
+  for(const line of [...signed.flatMap(mark=>mark.strokes),...strokes.map(s=>s.points)]){
+    if(line.length<16)continue
+    const values=line.map(([,y])=>y)
+    const low=Math.min(...values),span=Math.max(...values)-low
+    const profile=values.map(y=>Math.round((y-low)*100/span)).join(',')
+    assert.ok(!profiles.has(profile),'Repeated signature stroke near '+line[0].map(Math.round))
+    profiles.add(profile)
+  }
+  assert.ok(profiles.size>=24)
+})
+
 test('The letter opens with seven inked rows, leaving only the final three signatures to write',()=>{
   assert.equal(signed.length,21)
   for(const mark of signed)assert.ok(mark.strokes.flat().every(([,y])=>y<515))
