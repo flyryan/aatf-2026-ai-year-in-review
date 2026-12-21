@@ -2,8 +2,9 @@ import {type C,ease,mix,sheet,spot,tint} from '../../overture/paint.ts'
 import {reveal} from '../../july/frame.ts'
 import {dissolve} from './stage.ts'
 import {elements,observatory,rack} from './elements.ts'
-import {office,groove} from './office.ts'
-import {filing,throughGlass} from './filing.ts'
+import {office,groove,slope} from './office.ts'
+import {filing,throughGlass,lightAcrossDesk} from './filing.ts'
+import {hit} from './timing.ts'
 import {cosmos} from './cosmos.ts'
 import {mill,throughAxle,lensOfGlass} from './mill.ts'
 import {silicon,packageView} from './silicon.ts'
@@ -41,8 +42,8 @@ function ruleOfLight(c:C,b:C,t:number,w:number,h:number,u:number){
   const d=u*(Math.max(y,h-y)+w*.152+band*2)-band
   b.save()
   b.globalCompositeOperation='destination-in'
-  const g=b.createLinearGradient(x,y,x-(d+band)*.125,y+d+band+.01)
-  const other=b.createLinearGradient(x,y,x+(d+band)*.125,y-d-band-.01)
+  const g=b.createLinearGradient(x,y,x-(d+band)*slope,y+d+band+.01)
+  const other=b.createLinearGradient(x,y,x+(d+band)*slope,y-d-band-.01)
   for(const gradient of [g,other]){
     gradient.addColorStop(0,'#000')
     gradient.addColorStop(Math.max(0,(d-band)/(d+band)),'#000')
@@ -81,6 +82,7 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
   c.restore()
   if(!blend){
     second=undefined
+    if(!low&&t>65.92&&t<hit.fracture+.045)lightAcrossDesk(c,w,h,t)
     return
   }
   if(second?.canvas.width!==w||second.canvas.height!==h)second=sheet(w,h)
@@ -95,7 +97,10 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
       dissolve(c,ease(0,.48,u),()=>c.drawImage(layer.canvas,0,0))
       rack(c,w,h,t,a,low)
       break
-    case 1:ruleOfLight(c,layer,t,w,h,u);break
+    case 1:
+      ruleOfLight(c,layer,t,w,h,u)
+      lightAcrossDesk(c,w,h,t)
+      break
     case 2:reveal(c,layer,...throughGlass(w,h,t),u**2.6,.14);break
     case 3:matchGlass(c,layer,t,w,h);break
     case 4:throughAxle(c,layer,t,w,h);break

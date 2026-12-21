@@ -7,7 +7,8 @@ import {hit} from './timing.ts'
 
 // Follow the slant of the desk in October's library. Positive z comes
 // towards the lens. The clamp, brass slip and hole all share this origin.
-const foot:Point=[548,532],unit=.54,slope=.127
+const foot:Point=[548,532],unit=.54
+export const slope=.127
 const plank=(x:number,y:number,z:number):Point=>[x-.71*z,y+.362*z]
 export function plateMotion(t:number,span=560){
   const returning=t>200
@@ -33,7 +34,7 @@ function deskView(w:number,h:number,time:number){
 function toScreen(w:number,h:number,t:number,x:number,y:number):Point{
   return at(deskView(w,h,t),1.25*(foot[0]+unit*x),1.25*(foot[1]+unit*(y+x*slope)))
 }
-export const groove=(w:number,h:number,t:number)=>toScreen(w,h,t,0,-28)
+export const groove=(w:number,h:number,t:number,x=0)=>toScreen(w,h,t,x,-28)
 export const glintPoint=(w:number,h:number,t:number)=>toScreen(w,h,t,223,-148)
 
 function shadow(c:C,lift:number){
@@ -158,12 +159,6 @@ export const office:Shot=(c,w,h,time,a,low)=>{
   stand(c)
   plate(c,lift,t)
   for(const sign of [-1,1])clamp(c,sign*195,lift,grip,reach,span)
-  const u=ease(65.92,67.37,t)
-  if(u>0&&u<1){
-    const x=mix(-226,232,u)
-    line(c,[-226,-27.8],[x,-27.8],1.55,'#fff5c8')
-    shine(c,x,-28,46,Math.sin(Math.PI*u),-.12)
-  }
   c.restore()
   c.restore()
   motes(c,w,h,t,groove(w,h,t),Math.min(w,h)*.78)

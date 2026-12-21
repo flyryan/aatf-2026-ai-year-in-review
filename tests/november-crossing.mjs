@@ -11,7 +11,7 @@ import {glintPoint,groove,plateMotion} from '../src/november/crossing/office.ts'
 import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
 import {packageView,wave,clockTime} from '../src/november/crossing/silicon.ts'
 import {hammer} from '../src/november/crossing/exchange.ts'
-import {pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
+import {glint,pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
 import {stateOfGas} from '../src/november/crossing/cosmos.ts'
 
 const sizes=[[390,844],[430,932],[768,1024],[800,800],[1000,895],[1008,900],[1440,900],[1920,1080],[2560,1000]]
@@ -169,6 +169,23 @@ test('A rigid Nasdaq striker touches the rim once, on the bell cue',()=>{
       near(x-14,122)
       near(y,-60)
     }else assert.ok(x-14>122)
+  }
+})
+
+test('One light crosses the empty groove and the filing rule to the exact July impact',()=>{
+  for(const [w,h] of sizes){
+    for(const [instant,point] of [[66.815,groove],[hit.fracture,throughGlass]]){
+      const [x,y]=glint(w,h,instant)
+      const [u,v]=point(w,h,instant)
+      near(x,u)
+      near(y,v)
+    }
+    let [x,y]=glint(w,h,65.92)
+    for(let f=1;f<=140;f++){
+      const [u,v]=glint(w,h,65.92+f/60)
+      assert.ok(Math.hypot(x-u,y-v)<Math.min(w,h)*.032)
+      x=u;y=v
+    }
   }
 })
 

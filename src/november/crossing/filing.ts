@@ -2,11 +2,13 @@ import {type C,type Point,type as text,ease,mix,oval,paint,pulse,spot,tint,windo
 import {strike} from '../../july/archive.ts'
 import {fracture,hole,impact} from '../../july/fracture.ts'
 import {filament} from '../../july/frame.ts'
+import {groove,slope} from './office.ts'
 import {back,dissolve,focus,line,metal,motes,outline,rand,rule,shine,track} from './stage.ts'
 import {hit} from './timing.ts'
 import type {Shot} from '../art.ts'
 
 const glass:Point=[-78,11],stamp:Point=[84,159]
+const ruleY=-128
 const ink='#33221c',vermilion='#a22f29'
 function docketView(w:number,h:number,t:number){
   const f=focus(w,h)
@@ -16,12 +18,57 @@ function docketView(w:number,h:number,t:number){
   const x=track(t,[[66.45,-67],[68.22,-18],[69.93,7,6],[71.52,22],[72.37,-34,-108],[73.25,glass[0]]])
   const y=track(t,[[66.45,-133],[67.53,-57,81],[68.37,-14,21],[70.61,16,7],[71.74,28],[73.27,glass[1]]])
   const pitch=.878+.074*ease(67,70.54,t)+.048*u
-  return {x,y,az,pitch,k:f.span*z/540,px:f.x,py:f.y}
+  const k=f.span*z/540
+  // At first the rule beneath the court heading lies precisely on top of
+  // the empty slot. The page resumes its own camera move as it opens.
+  if(t<67.54){
+    const [gx,gy]=groove(w,h,t)
+    const free=ease(66.92,67.54,t)
+    return {x:mix(-52,x,free),y:mix(ruleY,y,free),
+      az:mix(Math.atan(slope/pitch),az,free),pitch,k,
+      px:mix(gx,f.x,free),py:mix(gy,f.y,free)}
+  }
+  return {x,y,az,pitch,k,px:f.x,py:f.y}
 }
-export function throughGlass(w:number,h:number,t:number):Point{
-  const {x,y,px,py,az,pitch,k}=docketView(w,h,t)
-  const dx=glass[0]-x,dy=glass[1]-y
+function project(v:ReturnType<typeof docketView>,point:Point):Point{
+  const {x,y,px,py,az,pitch,k}=v
+  const dx=point[0]-x,dy=point[1]-y
   return [px+k*(dx*Math.cos(az)-dy*Math.sin(az)),py+k*pitch*(dy*Math.cos(az)+dx*Math.sin(az))]
+}
+export const throughGlass=(w:number,h:number,t:number)=>project(docketView(w,h,t),glass)
+
+// A single spark travels backwards along the holder, rounds the edge of
+// the photograph, then strikes the original July pane. Project the whole
+// trail in the current view to keep it fixed on the metal and paper.
+function trace(w:number,h:number,t:number){
+  const v=docketView(w,h,t)
+  const [x,y]=groove(w,h,t)
+  const width=groove(w,h,t,1)[0]-x
+  const paper=ease(66.64,66.965,t)
+  return (s:number):Point=>{
+    const tab=track(s,[[65.92,223],[66.815,0,-316],[67.26,-126]])
+    const px=track(s,[[66.43,59,-186],[66.815,-52,-333],[67.36,-183,-128],
+      [67.59,-211],[67.77,-190,167],[hit.fracture,glass[0],308]])
+    const py=track(s,[[67.36,ruleY],[67.64,-47,412],[67.85,23],
+      [68.11,-4],[hit.fracture,glass[1],221]])
+    const [u,vv]=project(v,[px,py])
+    return [mix(x+width*tab,u,paper),mix(y+width*tab*slope,vv,paper)]
+  }
+}
+export const glint=(w:number,h:number,t:number)=>trace(w,h,t)(t)
+export function lightAcrossDesk(c:C,w:number,h:number,t:number){
+  const path=trace(w,h,t)
+  const width=focus(w,h).span/520
+  const start=Math.max(65.92,t-.23)
+  const alpha=windowed(t,65.92,66.17,hit.fracture-.015,hit.fracture+.045)
+  dissolve(c,alpha,()=>{
+    const gold=new Path2D()
+    for(let i=0;i<=24;i++)gold.lineTo(...path(mix(start,t,i/24)))
+    paint(c,gold,null,width*4.1,'#b45316a4')
+    filament(c,path,start,t,'#fff3ac',1.65*width)
+    shine(c,...path(t),44*width,1,.125)
+    shine(c,...path(t-.094),9*width,.67,.125)
+  })
 }
 
 function leaf(c:C){
@@ -44,7 +91,7 @@ function leaf(c:C){
     const x=482*rand(3*i)-238,y=526*rand(13*i)-261
     line(c,[x,y],[x+.72+rand(i*7)*3,y+rand(i*4)],rand(5*i)+.43,'#9d71322d')
   }
-  for(const y of [-231,-226,-128,224])line(c,[-207,y],[216,y],y===-128?3.4:1.43,'#5d3725')
+  for(const y of [-231,-226,ruleY,224])line(c,[-207,y],[216,y],y===ruleY?3.4:1.43,'#5d3725')
   text(c,'COMPLAINT',4,-192,25,'#6d4126','600 Jet','center')
   text(c,'California v. OpenAI',4,-148,38,ink,'900 Gotham','center',428)
   for(let j=0;j<9;j++){
@@ -90,12 +137,6 @@ function pane(c:C,t:number){
   paint(c,'M341 182V330M397 201V318L433 324M341 330L397 318',null,1.04,'#bedee693')
   paint(c,'M345 185L429 191V320L345 327Z',null,.47,'#f3ffffc0')
   c.restore()
-  const origin=(u:number):Point=>[333+(strike[0]-333)*u,strike[1]+7.1*Math.sin(u*6.28)]
-  const u=ease(67.66,hit.fracture,t)
-  if(u>0&&u<1){
-    filament(c,origin,Math.max(0,u-.59),u,'#ffdd95',1.22)
-    shine(c,...origin(u),18)
-  }
   fracture(c,strike,impact+age)
   if(age>=0){
     const opening=hole(strike)
@@ -117,7 +158,7 @@ function pane(c:C,t:number){
 
 export function pressHeight(t:number){
   const age=t-hit.stamp
-  if(age<0)return 548*(1-ease(-.964,0,age)**2)
+  if(age<0)return track(age,[[-.96,548],[-.37,253,-918],[0,0,-491]])
   return 591*ease(.079,.724,age)
 }
 function seal(c:C,t:number){
@@ -139,7 +180,7 @@ function seal(c:C,t:number){
     dissolve(c,1-u,()=>{
       spot(c,24+u*128,-7-u*181,207+u*67,99+u*49,'#291215db','#2a192079','#1f0d1000')
     })
-    c.translate(distance*.67,-distance*1.31)
+    c.translate(distance*(.67+.94*ease(.58,.98,u)),-distance*1.31)
     c.rotate(u*.411)
     const k=1+.37*u
     c.scale(k,k)
@@ -169,8 +210,6 @@ export const filing:Shot=(c,w,h,t,a)=>{
   c.rotate(v.az)
   c.translate(-v.x,-v.y)
   leaf(c)
-  const handoff=windowed(t,66.82,67.02,67.46,67.92)
-  shine(c,mix(-157,185,ease(66.82,67.72,t)),-128,47,handoff)
   pane(c,t)
   seal(c,t)
   c.restore()
