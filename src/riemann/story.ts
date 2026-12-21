@@ -52,11 +52,14 @@ const stills=[
 ]
 export function stillTime(t:number){return stills.findLast(([start])=>t>=start)?.[1]??0}
 
-function shadow(c:C,{w,h,portrait}:View,a:number,spill=0){
+// The river has a few clear seconds to itself between the bell and the pub.
+// The shade returns just ahead of the new words, never at a cut.
+export const riverReach=({w,h,portrait}:View)=>portrait?Math.min(.575*h,.81*w):.627*w
+export function shadow(c:C,v:View,a:number,spill=0,reach=riverReach(v)){
+  let {w,h,portrait}=v
   dissolve(c,a,()=>{
     // Carry the shade under the last letter on a square tablet, even
     // when the moon passes overhead. Give tall screens back their sky.
-    const reach=portrait?Math.min(.575*h,.81*w):.627*w
     // Curve the shade around the headline so the sparks can pass below it.
     // An increasingly distant centre returns the curve to the usual line.
     let g:CanvasGradient
@@ -112,15 +115,15 @@ function block(c:C,v:View,copy:Layout,at:number){
     })
   })
 }
-export function captions(c:C,v:View,seconds:number){
+export function captions(c:C,v:View,seconds:number,fromBell=false){
   const t=stageTime(seconds)
   // One continuous shade across both responses, including the camera
   // move from Skunky’s eye through the surface of the crystal.
   if(t>=35.5&&t<97.8)shadow(c,v,(.921-.043*ease(67.77,70,t))*windowed(t,35.5,36.29,96.82,97.8),
     windowed(seconds-release,-.56,.012,.65,1.52))
   if(seconds<cuts.black){
-    shadow(c,v,(.67+.33*ease(.22,1.08,t)))
-    const q=windowed(t,.41,1.12,8.39,8.82)
+    shadow(c,v,fromBell?ease(1.7,2.59,t):.67+.33*ease(.22,1.08,t))
+    const q=windowed(t,fromBell?2.075:.41,fromBell?2.745:1.12,8.39,8.82)
     const a=windowed(t,9.24,9.77,11.91,12.35)
     if(q>0)block(c,v,{
       wide:['Three mathematicians','at a pub wondered','when someone','would prove the','*Riemann hypothesis.'],

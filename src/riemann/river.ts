@@ -119,9 +119,9 @@ function viaduct(c:C,t:number,art:Art,g:Camera,z:number,width:number,reflection=
 
 // Three sheets of rain, each in the camera's reference frame. A drop
 // falling close by crosses the lens faster and subtends a longer streak.
-function rain(c:C,v:View,t:number,g:Camera){
+function rain(c:C,v:View,t:number,g:Camera,camera:number){
   const {w,h}=v
-  const strength=1-ease(3.7,4.4,t)
+  const strength=1-ease(3.7,4.4,camera)
   if(!strength)return
   c.save()
   c.globalCompositeOperation='screen'
@@ -144,21 +144,35 @@ function rain(c:C,v:View,t:number,g:Camera){
   c.restore()
 }
 
+// The November approach begins in the bell reflection, before time zero
+// in the standalone feature. Extend the dolly over that whole distance
+// without slowing the weather or changing when we pass the window.
+export const approach=2.075
+const through=5.24
+export function riverTime(t:number){
+  if(t>=through)return t
+  const p=sat((t+approach)/(through+approach))
+  // Start moving while the reflection is forming. Ease through the
+  // first arch slowly enough to see its silhouette around the pub, and
+  // take speed off the last few inches as the leaded pane fills the lens.
+  return through*p*(1-.68*(1-p)*(1-1.37*p))
+}
+
 export class River{
   private reflection?:C
-  draw(c:C,v:View,t:number,art:Art,room:()=>void){
-    const {w,h}=v,g=dolly(t,v)
+  draw(c:C,v:View,t:number,art:Art,room:()=>void,camera=t){
+    const {w,h}=v,g=dolly(camera,v)
     if(g.z<1.2){room();return}
-    const roll=track(t,[[0,-.026,-.028],[1.33,.035],[2.89,-.022],[4.1,0]])
+    const roll=track(camera,[[0,-.026,-.028],[1.33,.035],[2.89,-.022],[4.1,0]])
     c.save();c.translate(.5*w,.5*h);c.rotate(roll);c.translate(-.5*w,-.5*h)
     if(g.z>6.35){
       facade(c,t,art,g)
-      if(t<3.7)this.water(c,v,g,t,art)
+      if(camera<3.7)this.water(c,v,g,t,art)
       viaduct(c,t,art,g,190,408)
       viaduct(c,t,art,g,337,273)
     }
-    panes(c,g,t,art,room)
-    rain(c,v,t,g)
+    panes(c,g,camera,art,room)
+    rain(c,v,t,g,camera)
     c.restore()
   }
   private water(c:C,v:View,g:Camera,t:number,art:Art){

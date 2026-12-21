@@ -22,7 +22,7 @@
     {"id": "windmill", "start": 89, "option": 2, "day": "17", "hold": 8.61},
     {"id": "neon", "start": 99, "option": 38, "day": "18", "hold": 2.56},
     {"id": "chip", "start": 103, "option": 18, "day": "18", "hold": 3.76},
-    {"id": "bell", "start": 108, "option": 11, "day": "18–19", "hold": 4.12},
+    {"id": "bell", "start": 108, "option": 11, "day": "18–19", "hold": 2.77},
     {"id": "riemann", "start": 114, "option": 1, "day": "19–21", "hold": 123.61},
     {"id": "unforced", "start": 280, "option": 33, "day": "20", "hold": 3.26},
     {"id": "horizon", "start": 286, "option": 22, "day": "20", "hold": 5.32},

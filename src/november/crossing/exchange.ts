@@ -3,7 +3,7 @@ import {room,enter} from '../../october/studio.ts'
 import {at} from '../../august/stage.ts'
 import {lens} from '../../march/camera.ts'
 import {outputPad} from './silicon.ts'
-import {River} from '../../riemann/river.ts'
+import {River,riverTime,approach} from '../../riemann/river.ts'
 import {view,vignette} from '../../riemann/light.ts'
 import {dissolve,halo,line,metal,motes,outline,rand,rule,screw,shine,track} from './stage.ts'
 import {hit} from './timing.ts'
@@ -265,9 +265,9 @@ export function onRiver(c:C,w:number,h:number,t:number,a:Parameters<Shot>[4]){
   const v=view(w,h)
   c.save();c.scale(v.q,v.q)
   c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
-  // Sample the real pub, rain, bridge and water on their own clock. At
-  // zero the frame is exactly feature.ts before its opening words enter.
-  ;(river??=new River()).draw(c,v,t-106,a,()=>{})
+  // Both renderers sample the same continuous approach through the arch.
+  const s=t-106
+  ;(river??=new River()).draw(c,v,s,a,()=>{},riverTime(s))
   vignette(c,v,.55)
   c.restore()
   ripple(c,w,h,t)
@@ -280,7 +280,7 @@ export const exchange:Shot=(c,w,h,t,a,low)=>{
     counter(c,w,h,t,a,low)
     receipt(c,exchangeView(w,h,t),t)
   }
-  if(t<=103.925)return
+  if(t<=106-approach)return
   if(t>=105.18){
     onRiver(c,w,h,t,a)
     layer=undefined
@@ -288,7 +288,7 @@ export const exchange:Shot=(c,w,h,t,a,low)=>{
   }
   if(layer?.canvas.width!==w||layer.canvas.height!==h)layer=sheet(w,h)
   onRiver(layer,w,h,t,a)
-  const curtain=ease(103.925,105.18,t)
+  const curtain=ease(106-approach,105.18,t)
   const y=h*mix(1.164,-.163,curtain)
   layer.save()
   layer.globalCompositeOperation='destination-in'

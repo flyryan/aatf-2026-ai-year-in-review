@@ -8,7 +8,7 @@ import edit from '../art/riemann/edit.json' with {type:'json'}
 import {stageTime,filmTime,imageLevel,excerpt,lastFrame,aperture} from '../src/riemann/interview.ts'
 import {progress,begin,answer,release,filled,launch,tip,ports,sparks,trajectory,burstEnd} from '../src/riemann/partners.ts'
 import {focus,stop} from '../src/riemann/observatory.ts'
-import {dolly} from '../src/riemann/river.ts'
+import {approach,dolly,riverTime} from '../src/riemann/river.ts'
 import {pubCamera,pint} from '../src/riemann/tavern.ts'
 import {gesture,position,landing} from '../src/riemann/choreography.ts'
 import {reflex} from '../src/riemann/reflection.ts'
@@ -36,6 +36,29 @@ test('the camera travels into one pane without reversing or missing the window',
         assert.ok(Math.max(y,v.h-y)<53*.221*g.f/g.z)
       }
     }
+  }
+})
+
+test('November moves from the first ripple through the arch without holding or speeding up at the edit',()=>{
+  assert.equal(riverTime(-approach),0)
+  assert.equal(riverTime(5.24),5.24)
+  const v=view(1600,900)
+  for(let i=0;i<877;i++){
+    const t=i/120-approach,step=1/120
+    const speed=(riverTime(t+step)-riverTime(t))/step
+    assert.ok(speed>.22&&speed<.92,'dolly rate '+speed+' at '+t)
+    assert.ok(dolly(riverTime(t),v).z>dolly(riverTime(t+step),v).z)
+  }
+  const before=riverTime(0)-riverTime(-1/60),after=riverTime(1/60)-riverTime(0)
+  assert.ok(Math.abs(after/before-1)<.005,'velocity changed at the edit')
+  for(const [w,h] of [[1920,1080],[1024,1024],[430,932]]){
+    for(let i=0;i<=17;i++){
+      const {shade,words}=copyAt(i/10,w,h,true)
+      assert.equal(shade,0)
+      assert.equal(words,'')
+    }
+    assert.match(copyAt(2.75,w,h,true).words,/Three mathematicians/)
+    assert.match(copyAt(1.3,w,h).words,/Three mathematicians/)
   }
 })
 
@@ -764,7 +787,7 @@ test('a light leaves the first swallow, strikes the rotating model and meets the
   }
 })
 
-function copyAt(t,w,h){
+function copyAt(t,w,h,fromBell=false){
   const stack=[],words=[],rows=[]
   let shade=0
   const c={
@@ -784,7 +807,7 @@ function copyAt(t,w,h){
       rows.push({word,y,size:parseFloat(this.font.split(' ')[1])})
     }
   }
-  captions(c,view(w,h),t)
+  captions(c,view(w,h),t,fromBell)
   assert.equal(stack.length,0)
   return {shade,rows,words:words.join(' ')}
 }
