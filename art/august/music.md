@@ -4,7 +4,7 @@ The last bar of [July](../july/music.md) and the first bar of [August](August.ab
 
 | August | What to listen for |
 | --- | --- |
-| 0:00 | The wheel recording travels with the train. Ten notes follow the ten results over the viaduct. |
+| 0:00 | The wheel recording travels with the train. The fifth note lights the five-star pattern, the sixth adds a star, and the final two pick out the gold and blue triangles. |
 | 0:06 | Wind rises over the carriage. Each forecast day gets its own note. |
 | 0:12 | Four switches click as the four lamps come on. The pages follow the speed of the moving calendar. |
 | 0:26 | A motor starts as the dial becomes a film reel. The editor displays six seconds of the actual orchestral waveform. |

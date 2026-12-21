@@ -3,9 +3,9 @@ import {august} from './timing.ts'
 
 type Story={at:number,day:string,subject?:string,lines:Line[],description:string,quiet?:boolean}
 export const news:Story[]=[
-  {at:august.astra,day:'Astra  ·  August 1, 2026',
-   lines:['OpenAI’s internal','model made',['ten advances',1.26],'in math and','computer science.'],
-   description:'Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search.'},
+  {at:august.astra,day:'August 1, 2026  ·  10 math results',
+   lines:['OpenAI’s Astra','solved a',['triangle puzzle',1.12],'Paul Erdős posed','decades ago.'],
+   description:'Connect each pair of five stars in gold or blue. Every triangle can have both colors. With six stars, at least two triangles must be a single color. Astra proved that the limit grows faster than exponentially as you add colors.'},
   {at:august.storm,day:'August 6, 2026',
    lines:['DeepMind’s AI added','a day to cyclone','forecasts without','losing accuracy.'],
    description:'One storm track extends from two days to three. On average, the new forecasts were as accurate a day farther out.'},

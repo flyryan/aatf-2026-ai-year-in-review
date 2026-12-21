@@ -637,8 +637,12 @@
     "title": "Google announced three Gemini Flash models for everyday work, high-volume requests and security"
   },
   "s39": {
-    "title": "OpenAI published ten advances in math and computer science from Astra",
-    "detail": "An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning."
+    "title": "Astra answered three questions Paul Erdős left open",
+    "detail": "OpenAI published ten results in math and computer science from an early version of Astra. Some answered open questions and others made partial progress. In one proof, Astra showed how rapidly the number of points you can connect without forming a single-color triangle grows as you add colors.",
+    "links": {
+      "Erdős’s triangle problem": "https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/MulticolorR3.html",
+      "Why six stars force two triangles (PDF)": "https://ms.ntub.edu.tw/~spade/teaching/DM2007/9-1-10.pdf"
+    }
   },
   "m69": {
     "title": "Meta designed Muse Glimmer to run on a single consumer graphics card"

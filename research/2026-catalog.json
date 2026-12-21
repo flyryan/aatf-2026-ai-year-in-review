@@ -4,12 +4,12 @@
     "selected": 429,
     "stories": 485,
     "prior": 99,
-    "words": 11961,
+    "words": 12046,
     "scenes": 207,
     "daily": 475,
     "links": 503,
     "firsthand": 467,
-    "sources": 682,
+    "sources": 684,
     "guidedScenes": 151,
     "guidedSeconds": 1623,
     "through": "2026-12-15"
@@ -4865,13 +4865,21 @@
       "date": "2026-08-01",
       "month": 8,
       "topic": "Mathematics",
-      "title": "OpenAI published ten advances in math and computer science from Astra",
-      "detail": "An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning.",
+      "title": "Astra answered three questions Paul Erdős left open",
+      "detail": "OpenAI published ten results in math and computer science from an early version of Astra. Some answered open questions and others made partial progress. In one proof, Astra showed how rapidly the number of points you can connect without forming a single-color triangle grows as you add colors.",
       "evidence": "Firsthand",
       "sources": [
         {
           "label": "Source",
           "url": "https://openai.com/index/ten-advances-in-mathematics"
+        },
+        {
+          "label": "Erdős’s triangle problem",
+          "url": "https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/MulticolorR3.html"
+        },
+        {
+          "label": "Why six stars force two triangles (PDF)",
+          "url": "https://ms.ntub.edu.tw/~spade/teaching/DM2007/9-1-10.pdf"
         }
       ],
       "archive": [

@@ -384,9 +384,9 @@ Pick up the marble on the first wheel. Show seven taps. When it reaches the uppe
 
 **09:40–09:46** · 6 seconds
 
-> OpenAI’s internal model made ten advances in math and computer science.
+> OpenAI’s Astra solved a triangle puzzle Paul Erdős posed decades ago.
 
-Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search. *Introduce the theme on piano with a single string line. The ten medallions join the melody in pairs.* [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
+Connect every pair of five stars above the train with gold or blue lines. Each triangle uses both colors. A sixth star forces single-color triangles. One shines gold and another blue. *The fifth note lights the five stars together. The sixth adds a star. The last two notes pick out the gold and blue triangles.* [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 
 **09:46–09:52** · 6 seconds
 
