@@ -30,10 +30,13 @@ The [cue reader](../../../tools/november-audio/cues.mjs) samples the animation a
 | 0:01–0:14 | The speaker answers G, A, D. Listen for the catch on the back of the case, the changing harmonics along the copper and the flurry of 948 submissions beneath 13 falling sheets. |
 | 0:14–0:30 | Each of the three devices has a different voice. The clock ticks once per day on the first run and once per hour on the second. The hand stops on the same scale both times. |
 | 0:30–0:47 | The nib follows the signature. Rain continues as the hand hovers over the switch. Five lifts follow the practice grip. The last grip carries through to the factory. The bracket lands and bounces once. |
-| 0:47–1:13 | Three plans land, then the cover swings shut. A jet passes overhead after the route clears. Listen for the enamel of the first tile, the jaws releasing the nameplate, the glass and the filing stamp. |
-| 1:13–1:46 | The collapse takes the high frequencies away. Follow the last marble, each sail and the bright tip returning to the bearing. The second tile seats. Clock pulses excite the circuit board. The ticket tears free at 1:42 and the bell rings at 1:43.5. |
-| 1:46–4:32 | The [approved recording of Tomorrow](../../riemann/foley/README.md) runs throughout. The first reflections catch the bell. The choir holds through the last turn above the city. |
-| 4:32–4:55 | Two currents spiral around the camera. The brass ruler clicks through three doublings. The nameplate returns to the same slot. A harp descends on each dip in starlight. The two arpeggios meet on D. |
-| 4:55–5:14 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:10.2. Four picked notes play D, F♯, B and D. |
-| 5:14–5:28 | Ben moves with one switch and selects with the other. Follow the ball for four seconds, including one bank off the rail. The nine pizzas hit the box in time with the pizzicati. |
-| 5:28–5:40 | Listen for two pages turning. Again, the hand leaves the switch alone. The tray seats, five drops touch the surface and the motor carries on into December. |
+| 0:47–1:04 | Three plans land, then the cover swings shut. A jet passes overhead after the route clears. Listen for the enamel of the first tile. |
+| 1:04–1:21 | The harp follows two reflections on the chip and the manifest. A pencil traces the route. The jaws release the nameplate at 1:12.5. The glass and the filing stamp belong to the following story. |
+| 1:21–1:54 | The collapse takes the high frequencies away. Follow the last marble, each sail and the bright tip returning to the bearing. The second tile seats. Clock pulses excite the circuit board. The ticket tears free at 1:50 and the bell rings at 1:51.5. |
+| 1:54–4:40 | The [approved recording of Tomorrow](../../riemann/foley/README.md) runs throughout. The first reflections catch the bell. The choir holds through the last turn above the city. |
+| 4:40–4:53.5 | Two currents spiral around the camera. The brass ruler clicks through three doublings. |
+| 4:53.5–5:04 | The same room tone returns. Two telephone recordings mark the connection and the handset touching the cradle. Picked strings follow the two lights. The nameplate returns to its slot at 5:02.5. |
+| 5:04–5:11 | A harp descends on each dip in starlight. The two arpeggios meet on D. |
+| 5:11–5:30 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:26.2. Four picked notes play D, F♯, B and D. |
+| 5:30–5:44 | Ben moves with one switch and selects with the other. Follow the ball for four seconds, including one bank off the rail. The nine pizzas hit the box in time with the pizzicati. |
+| 5:44–5:56 | Listen for two pages turning. Again, the hand leaves the switch alone. The tray seats, five drops touch the surface and the motor carries on into December. |

@@ -379,12 +379,7 @@ class Movement:
         width = np.interp(list(arcs[self.second].values()), [.3,1.11], [.81,1.25])
         x = s.a.perform(-2, end, schedule, [self.at(4*b) for b in bars], width)
         o.mix = o.room = o.hall = None
-        mid = x.mean(axis=1)
-        side = x[:,0]-mid
-        # Keep bass and significant contacts in the mono fold.
-        mid += .42*signal.sosfilt(signal.butter(1, 144, fs=sr, output="sos"), mid)
-        side -= .87*signal.sosfiltfilt(signal.butter(2, 172, fs=sr, output="sos"), side)
-        x[:,0], x[:,1] = mid+.96*side, mid-.96*side
+        center_bass(x)
         lufs, _, _ = o.meter(october.raw, x.astype("<f4").tobytes())
         trim = 3.18
         stem = october.july.limited(x, -18.75+trim-lufs)*s.amp(-trim)
@@ -395,6 +390,16 @@ class Movement:
         target = out/f"{self.name}.wav"
         orch.parts.save(target, stem)
         print(self.name, o.meter(["-i", str(target)]), flush=True)
+
+
+def center_bass(x):
+    # Keep the low strings in the same place on both visits to the
+    # desk and preserve the weight of the bass in a mono fold.
+    mid = x.mean(axis=1)
+    side = x[:,0]-mid
+    mid += .42*signal.sosfilt(signal.butter(1, 144, fs=sr, output="sos"), mid)
+    side -= .87*signal.sosfiltfilt(signal.butter(2, 172, fs=sr, output="sos"), side)
+    x[:,0], x[:,1] = mid+.96*side, mid-.96*side
 
 
 def record():
