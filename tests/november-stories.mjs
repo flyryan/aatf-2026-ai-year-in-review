@@ -73,6 +73,8 @@ test('Both decisions are revealed on contact, including on a reduced-motion seek
   assert.equal(investigation.start,at.departure)
   assert.match(script(investigation.card),/suspected Megaspeed/)
   assert.doesNotMatch([investigation,board].map(c=>script(c.card)).join(' '),/resign/i)
+  assert.match(script(board.card),/^NVIDIA CEO Jensen Huang /)
+  assert.match(board.card.stamp,/NVIDIA’s board/)
   assert.match(script(left.card),/resigned/)
   assert.equal(left.start,presentation(hit.unlatch))
   assert.match(script(call.card),/urged/)

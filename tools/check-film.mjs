@@ -145,6 +145,12 @@ try{
     const feature=november+at.riemann
     const insert=feature+edition.cuts.numberphile
     assert.match(await seek(november+at.hydrogen+1),/Hydrogen/)
+    const inquiry=november+at.departure
+    assert.match(await seek(inquiry+1),/suspected Megaspeed/)
+    const name=await seek(inquiry+7)
+    assert.match(name,/NVIDIA CEO Jensen Huang/)
+    assert.doesNotMatch(name,/resigned/)
+    assert.match(await seek(inquiry+10),/resigned as CEO/)
     assert.match(await seek(feature+.4),/mathematicians.*pub/)
     assert.match(await seek(insert+1.02),/Terence Tao.*Numberphile/)
     await page.waitForFunction(()=>!interview.seeking&&Math.abs(clipFrames.at(-1)-1.02)<.01)
@@ -168,7 +174,9 @@ try{
     assert.match(await seek(feature+edition.cuts.certified+.2),/hereby certify/)
     assert.match(await seek(feature+edition.cuts.dawn+1),/city/)
     assert.match(await seek(november+at.unforced+1),/Navier/)
-    assert.match(await seek(november+at.return+2),/Huang/)
+    assert.match(await seek(november+at.return+2),/bring Huang back/)
+    assert.match(await seek(november+at.return+7),/empty holder/)
+    assert.match(await seek(november+at.return+10),/Huang returned as CEO/)
     assert.match(await seek(november+at.putt+2),/minigolf/i)
     assert.match(await seek(duration-1),/31 days/)
     assert.ok(await page.evaluate(()=>interview.paused))

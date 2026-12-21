@@ -882,7 +882,7 @@ Hydrogen joins Argon and Carbon. One space stays open. *Let the glint on the jet
 
 **20:39.62**
 
-> NVIDIA said he wasn’t candid about ties to a former Megaspeed executive.
+> NVIDIA CEO Jensen Huang wasn’t candid about ties to Megaspeed’s former chief.
 
 **20:44.50**
 
