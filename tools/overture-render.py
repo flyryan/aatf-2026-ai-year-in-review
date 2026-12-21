@@ -4,7 +4,8 @@ For the combined edit, run npm run january and tools/january-score.py, then
 add --january here. Use --chapter for the 40-second excerpt or --flight
 for a 60 fps detail from the pencil stroke through the windmill reveal.
 Use --riemann for the standalone November feature, with --portrait for phones.
-Use --october for the authoring cut or --october --chapter for October alone.
+Use --october for the authoring cut or --october --chapter for the 60 fps
+October review with chapter markers from the scene guide.
 Use --september for 873 seconds, --chapter for the last 200, or --handoff for the London flight.
 Use --august for the first 673 seconds or --august --chapter for the last 93.
 Use --july for 580 seconds or --july --chapter for the new 82 seconds.
@@ -124,7 +125,8 @@ offset=(october["start"] if opts.october else 673 if opts.september else 580 if 
 duration=(october["start"]+october["duration"] if opts.october else 873 if opts.september else 673 if opts.august else 580 if opts.july else 498 if opts.june else 374 if opts.may else 238 if opts.april else 169 if opts.march else 131 if opts.february else 92 if january else 52)-offset
 w,h=(1080,1920) if opts.portrait else (1920,1080)
 stem=base+("-Only" if opts.chapter else "")+("-Portrait" if opts.portrait else "")
-fps=30
+october_review=opts.october and opts.chapter
+fps=60 if october_review else 30
 extra=[]
 if opts.window:
     stem=base+"-Window"+("-Portrait" if opts.portrait else "")
@@ -252,6 +254,25 @@ elif opts.window_study or opts.navier:
         w,h=(900,1600) if opts.portrait else (1600,900)
         extra=["-t","12","-af","afade=t=in:d=0.07,afade=t=out:st=11.75:d=0.25"]
 temporary=directory/(stem+".mp4")
+markers=[]
+if october_review:
+    # Keep the movie's navigation in step with the private guide. Include
+    # public scene titles only, never local reviewer notes or the key.
+    titles=json.loads(Path("art/october/guide.json").read_text())
+    metadata=temporary.with_suffix(".ffmeta")
+    rows=[";FFMETADATA1","artist=AI Acceleration Task Force","album=AATF’s 2026 AI Year in Review"]
+    for index,shot in enumerate(october["shots"]):
+        begin=shot["start"]
+        end=october["shots"][index+1]["start"] if index+1<len(october["shots"]) else duration
+        title=titles[shot["id"]]["title"].strip()
+        if not 0<=begin<end<=duration or not title or len(title.splitlines())!=1:
+            raise ValueError(f"Check the guide entry for {shot['id']}")
+        escaped="".join(("\\" if ch in "\\=;#" else "")+ch for ch in title)
+        rows.extend(["[CHAPTER]","TIMEBASE=1/1000",f"START={round(1000*begin)}",
+                     f"END={round(1000*end)}",f"title={index+1:02} · {escaped}"])
+    metadata.write_text("\n".join(rows)+"\n",encoding="utf-8")
+    markers=["-f","ffmetadata","-i",str(metadata),"-map","0:v","-map","1:a",
+             "-map_metadata","2","-map_chapters","2","-t",str(duration)]
 start=monotonic()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel="chrome",args=["--mute-audio"]+(["--enable-unsafe-swiftshader"] if opts.riemann else []))
@@ -270,16 +291,20 @@ with sync_playwright() as pw:
     if opts.august and opts.chapter:
         # This reel is also spliced to July. Pick up its continuous train shot.
         page.evaluate("([w,h]) => window.capture(580 - 1/30, w, h)",[w,h])
-    if opts.october and opts.chapter:
-        page.evaluate("([w,h]) => window.capture(873 - 1/30, w, h)",[w,h])
+    if october_review:
+        page.evaluate("([w,h,t]) => window.capture(t, w, h)",[w,h,offset-1/fps])
     # Read the same composited pixels seen in the player. Exclude transport controls.
     workers=["-threads",str(opts.threads)] if opts.threads else []
     filters=["-filter_threads",str(opts.threads)] if opts.threads else []
+    # The browser JPEGs carry no transfer or primaries tags. Set those on
+    # the converted frames too, since FFmpeg 9 forwards them to the encoder.
+    picture=("scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,"
+             "format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709")
     cmd=["ffmpeg","-loglevel","error","-y",*filters,*workers,"-framerate",str(fps),"-f","image2pipe","-vcodec","mjpeg","-i","pipe:0",
-        "-ss",str(offset),"-i",str(directory/("review.wav" if opts.october or opts.september else "score.wav")),*extra,"-vf","scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+        "-ss",str(offset),"-i",str(directory/("review.wav" if opts.october or opts.september else "score.wav")),*markers,*extra,"-vf",picture,
         "-colorspace","bt709","-color_trc","bt709","-color_primaries","bt709",
         "-vcodec","libx264",*workers,"-preset","fast","-crf","16","-g","60","-pix_fmt","yuv420p",
-        "-acodec","aac","-b:a","224k" if opts.riemann else "192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]
+        "-acodec","aac","-b:a","256k" if october_review else "224k" if opts.riemann else "192k","-movflags","+faststart","-metadata","title=AATF’s 2026 AI Year in Review · "+edition,str(temporary)]
     with Popen(cmd,stdin=PIPE) as proc:
         for i in range(fps*duration):
             time=offset+i/fps
@@ -287,11 +312,11 @@ with sync_playwright() as pw:
                 part,frame=divmod(i,12*fps)
                 time=cuts[part]-6+frame/fps
             # Chrome retains full chroma at quality 1. Leave the only 4:2:0
-            # conversion to the final encode for the fine lines in Riemann.
+            # conversion to the final encode for fine lines and lettering.
             data=page.evaluate("""async ([t,w,h,quality])=>{
                 await window.capture(t,w,h)
                 return document.getElementById("screen").toDataURL("image/jpeg",quality).split(",")[1]
-            }""",[time,w,h,1 if opts.riemann else .965])
+            }""",[time,w,h,1 if opts.riemann or october_review else .965])
             proc.stdin.write(b64decode(data))
             if i%(fps*5)==0:print(i//fps,'s',round(monotonic()-start,1),'s elapsed',flush=True)
             assert not errors,errors[:1]

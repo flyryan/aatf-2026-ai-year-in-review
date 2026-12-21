@@ -10,7 +10,17 @@ The outline uses the October film’s own clock. The first frame is 0:00.
 
 ## Regenerating the guide
 
-Run `npm run review:guide` from the project root after exporting the landscape MP4. The builder uses FFmpeg, FFprobe and the project dependencies. It reads the chapter timings, `art/october/guide.json`, the story outline and the sources. The `at` field selects a thumbnail in seconds from the start of each scene. A flashback can use `date` to display an earlier date without moving the playback cue. The PDF link appears when the companion PDF exists.
+Run these commands from the project root to export the landscape movie and update the guide together. The renderer reads the [October stereo master](../../art/october/music.md) at `working/october/review.wav`. It writes a 60 fps movie with a named, seekable chapter at each scene and keeps the previous movie in place until encoding finishes.
+
+```sh
+npm run october
+uv run --with playwright python tools/overture-render.py --october --chapter
+python3 tests/october-render.py
+npm run review:guide
+npm run review:guide:check
+```
+
+For the phone movie, add `--portrait` to the renderer and the Python check. The note-taking guide uses the landscape movie. The builder uses FFmpeg, FFprobe and the project dependencies. It reads the chapter timings, `art/october/guide.json`, the story outline and the sources. The `at` field selects a thumbnail in seconds from the start of each scene. A flashback can use `date` to display an earlier date without moving the playback cue. The PDF link appears when the companion PDF exists.
 
 Run `npm run review:notes` to start the optional local receiver. Only one instance is needed. Reload the outline to merge any notes saved in this browser while the receiver was stopped. To test the full workflow against a temporary receiver and a fresh Chrome profile, run `npm run review:guide:check`. The smaller tests run in `npm test` without a video.
 
