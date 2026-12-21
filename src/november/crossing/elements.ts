@@ -61,13 +61,17 @@ export function rackView(w:number,h:number,t:number){
   const f=focus(w,h)
   const enter=ease(59.84,61.66,t)
   const push=ease(93.76,95.28,t)
-  const q=t<80?track(t,[[59.58,1.24],[61.71,.936,-.017],[62.42,.959,.043],[63.65,1.29]]):
+  const initial=f.p?1.24:1.165
+  const q=t<80?track(t,[[59.58,initial],[61.71,.936,-.017],[62.42,.959,.043],[63.65,1.29]]):
     track(t,[[90.05,1.144],[91.89,.929,-.013],[93.8,.993,.12],[95.28,2.46,.62]])
   const k=f.span*q/500
   const raised=t<80?ease(62.65,63.38,t):0
   const tilt=t<80?.907+.066*enter-.17*raised:mix(.968,.893,push)
   const angle=t<80?mix(-.134,.023,enter)+.167*raised:mix(.023,-.097,push)
-  const x=f.x+k*(91*(1-enter)+28*raised)
+  // Leave room for the far bevel of Carbon while Hydrogen is in flight.
+  const margin=.021*Math.min(w,h)
+  const offset=Math.max(0,Math.min(91,(w-f.x-margin)*500/(initial*f.span)-219))
+  const x=f.x+k*(offset*(1-enter)+28*raised)
   const y=f.y-k*62*(1-enter)-raised*(f.y+411*k)
   return {x,y,k,tilt,angle,push}
 }

@@ -155,6 +155,13 @@ test('The light leaving the aircraft catches the same dial graduation on every f
     for(let i=0;i<36;i++){
       const [u,v]=incomingGlint(w,h,60+i/24)
       assert.ok(u>w*.19&&u<w*.79&&v>h*.337&&v<h*.78)
+      const g=rackView(w,h,60+i/24)
+      for(const cx of [-112,112])for(const dx of [-82,82])for(const y of [-191,-30]){
+        const x=cx+dx
+        const X=g.x+g.k*(x*Math.cos(g.angle)-y*Math.sin(g.angle))
+        const Y=g.y+g.k*g.tilt*(x*Math.sin(g.angle)+y*Math.cos(g.angle))
+        assert.ok(X>0&&X<w&&Y>0&&Y<h,'Both prior names and numbers should stay visible')
+      }
     }
     const raised=rackView(w,h,63.38)
     assert.ok(raised.y+raised.k*raised.tilt*382<0)
