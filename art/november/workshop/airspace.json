@@ -1,0 +1,8 @@
+{
+  "prompt": "A single, exquisite, illustrated aerial view straight DOWN from an extremely high altitude over a broad dark blue-green winter landscape by night. Top down quite flat, like a hand-painted aviation map, north up, no horizon or space. It is the lush, detailed and slightly stylised Mid Atlantic United States from high above. A single winding wide river, dark blue with cold reflected moonlight, passes through the landscape from the upper centre toward a loose amber luminous network of small and large city streets and roads on the far RIGHT. Gorgeous intricate points of gold light, fine inked cartographic detail, cerulean haze and little twinkling clusters. Across the middle and left of frame folded forested blue hills, some small warm towns, very sparse warm gold lights on the land, plenty of contrasty yet low-key negative space. In the bottom of the frame, a few painterly soft hazy slate storm clouds intrude from below. Keep the centre dark, atmospheric and fairly clear because flight lines will be added/separately animated later. Inky blue ultramarine, petrol and jade night shadows. Restrained golden light. Highly polished background art in the handcrafted animation style and colours from the references. No aircraft, no airports, buildings or lined runways in closeup. No diagrams, compass, arrows, straight lines, routes, dots, map markers or overlays. No text, lettering, signage or numbers. Not a photograph or a computer render.",
+  "refs": ["masters/september-city.png", "masters/october-sky-gulf.png", "masters/october-sky-fjord.png"],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 1970
+}

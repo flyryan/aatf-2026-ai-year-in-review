@@ -59,7 +59,27 @@
       "alpha": false,
       "sha256": "00f1d987293efa49438f58eaa6793e7835ac076658a3865037975c00d31ddbbf",
       "costUSD": 0.0684375
+    },
+    {
+      "name": "drafting-table",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "a7e592dda9ff9b4b8fba2820cd52b7780cf848266c3ab57aef82331b4d4decab",
+      "costUSD": 0.073602
+    },
+    {
+      "name": "airspace",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2496,
+      "height": 1664,
+      "alpha": false,
+      "sha256": "a50c48c17f76e6d3725b4c91bebe2cd554fdf24464f47b39f36a0ad83e5e2cd2",
+      "costUSD": 0.079473
     }
   ],
-  "totalUSD": 0.4414065
+  "totalUSD": 0.5944815
 }
