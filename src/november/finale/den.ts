@@ -11,7 +11,7 @@ const back='#151621'
 
 export function theatre(w:number,h:number,t:number){
   const {x,y,k,tall}=focus(w,h)
-  const press=ease(313.53,314.6,t)
+  const press=.89+.11*ease(313.1,314.6,t)
   const zoomIn=ease(318.615,319.638,t)
   const target=Math.max(w/box,h/(box*9/16))*1.016
   const z=k*(1+.033*ease(314.54,318.53,t))
