@@ -95,7 +95,7 @@ Trend Micro named its enterprise business TrendAI in March. Its public announcem
 
 ### Independent reviewers checked the Riemann proof and its precise claim
 
-The verified statements have different scopes. Clay allows smooth external forcing in its Navier–Stokes alternatives C and D. The separate November unforced claim still needs a numerical component checked. The November 21 certification covers the classical Riemann hypothesis. Neither Millennium result had received a Clay prize by the cutoff. [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/abc/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/erh/)
+The verified statements have different scopes. Clay allows smooth external forcing in its Navier–Stokes alternatives C and D. The separate November unforced claim still needs a numerical component checked. The November 21 certification covers the classical Riemann hypothesis. Neither Millennium result had received a Clay prize by the cutoff. [Aug 10 · Anthropic](https://www.anthropic.com/research/riemann-zeta) · [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/) · [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/abc/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/erh/)
 
 ## Year-over-year evidence
 
@@ -143,13 +143,13 @@ The verified statements have different scopes. Clay allows smooth external forci
 | July | 4 | 14 | 17 | 23 | 40 |
 | August | 7 | 17 | 18 | 25 | 43 |
 | September | 6 | 23 | 23 | 25 | 48 |
-| October | 6 | 27 | 27 | 25 | 63 |
+| October | 6 | 30 | 31 | 26 | 68 |
 | November | 8 | 12 | 13 | 12 | 33 |
 | December | 14 | 14 | 17 | 12 | 37 |
-| **Year** | 99 | 184 | 201 | 205 | 460 |
+| **Year** | 99 | 187 | 205 | 206 | 465 |
 
 **What the counts mean**  
-The 2025 timeline contained 99 bullets. The reading edition has 184 stories drawing on 201 catalog entries. The film follows 121 of the stories. The dated lists add 205 more. Another 54 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
+The 2025 timeline contained 99 bullets. The reading edition has 187 stories drawing on 205 catalog entries. The film follows 124 of the stories. The dated lists add 206 more. Another 54 remain in the research file. A scene can cover several events. These editorial counts say how much we chose to cover. They cannot measure the speed of AI progress.
 
 **How we built the file**  
 We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Separate reviews covered models, software and media, science and medicine, and the businesses and communities affected. Further passes checked every four-month stretch for gaps, then checked the chapter copy against the evidence. We combined duplicate accounts of the same event and kept follow-up results with new evidence.
@@ -158,7 +158,7 @@ We indexed all four AI News Daily feeds for 349 consecutive coverage dates. Sepa
 The catalog uses the date of the release, announcement, paper or update described. When a later report revealed an earlier event, both dates appear where the difference matters. AATF links point to the edition that carried the story or relevant context. The January 2 through December 16 editions cover the preceding days in US Eastern time.
 
 **What a source means**  
-450 of 460 entries have matching AATF coverage. The remaining 10 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
+455 of 465 entries have matching AATF coverage. The remaining 10 come from public sources outside the index. “Firsthand” identifies an original report, release, filing, paper, verification record or participant. A company’s result can be firsthand and still await independent testing. “Reporting” identifies journalism. A few publishers require a subscription, sign-in or browser check.
 
 **Why the totals differ**  
 The index lists 544,466 item slots. The available files contain 544,462 rows and 526,676 distinct item IDs. Four feeds are one row short of their manifest totals. They are the January 13 social feed, the February 5 news and research feeds and the April 12 social feed. Reposts, repeated records and follow-ups mean even unique IDs overcount distinct events.

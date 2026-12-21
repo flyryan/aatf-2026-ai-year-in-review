@@ -4,7 +4,7 @@ Working outline · January 1 through December 15, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 121 stories across twelve months. The reading edition has 184 stories and 201 source-linked entries in the main text. Another 205 appear in the monthly reading lists. December remains open.
+The film follows 124 stories across twelve months. The reading edition has 187 stories and 205 source-linked entries in the main text. Another 206 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -21,7 +21,7 @@ The film follows 121 stories across twelve months. The reading edition has 184 s
 | [July](#july) | Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions | All 48 World Cup teams used AI to analyze play. During the final, Levent Alpöge and Claude Fable found a counterexample to a conjecture from 1939. Two days later, OpenAI detailed a breach at Hugging Face. |
 | [August](#august) | OpenAI published ten advances in math and computer science from Astra | With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
 | [September](#september) | OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem | OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision. |
-| [October](#october) | OpenAI released 722 math papers written by one AI model | One OpenAI model wrote 722 math papers. In another release, OpenAI reported a result that called 27 years of work into question. In orbit, Google’s satellite used Gemma 4 to send a poem home. |
+| [October](#october) | OpenAI released 722 math papers by one AI model | OpenAI released 722 math papers by one model. Three took up problems a mathematician had spent years on. Later that month another result sent computer scientists back to hundreds of papers. A satellite launched on October 1 sent a haiku home on October 30. |
 | [November](#november) | Levent Alpöge and Claude produced a proof of the Riemann hypothesis | The Lean and Mathlib teams verified the classical proof on November 21. Earlier in the month, Anthropic repeated its Fermat project in 30 hours, down from 264 in September. |
 | [December](#december) | Anthropic reported 43,000 AI agents running at once on one internal platform | The winning ARC-AGI-2 score rose from 24% to 91%. OpenAI published proofs of the abc conjecture and the irrationality of e + π. Scientists using AI estimated that they saved eight hours a week. |
 
@@ -788,9 +788,9 @@ Google said earlier AI models had missed the flaw, which put sensitive personal 
 
 ## October
 
-### OpenAI released 722 math papers written by one AI model
+### OpenAI released 722 math papers by one AI model
 
-OpenAI grouped the manuscripts into 372 families. Some results filled several papers. Folder 003, for instance, contained three. The model worked on the problems over time. October 6 was the day the public could read the collection. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
+OpenAI made 722 manuscripts public on October 6. Its researchers grouped them into 372 families because several papers could develop the same result. Folder 003 alone had three. The release date tells us when readers got the papers. The model worked on them over time. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
 
 ### Google and Planet Labs sent data center AI chips into orbit
 
@@ -800,29 +800,51 @@ The Project Suncatcher satellite carried Google’s tensor processing units, or 
 
 After September’s incident, the models could practice browsing without touching live websites. OpenAI resumed reinforcement learning and internal use on October 1 and described the safeguards on October 23. [Oct 1 · OpenAI](https://openai.com/index/securing-our-frontier-model-training-environment/)
 
+### Two months earlier, OpenAI had shared ten advances
+
+On August 1, OpenAI published ten results from an internal model. They included both solutions and progress on unsolved problems. That earlier collection gives a sense of the scale of the October 6 release. [Oct 6 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
+
+### How much computing power did each result take?
+
+OpenAI gave the model about 4,000 problems. Each result used, on average, as much computing power as ChatGPT Pro would use in three hours of reasoning. Some results spanned several papers. [Oct 6 · OpenAI](https://openai.com/index/sharing-ai-progress-in-mathematics/)
+
+### Five colors cannot keep points an inch apart from matching
+
+Imagine coloring every point on an endless sheet. Could you arrange five colors so that no two points exactly an inch apart share a color? Result 158 showed that any arrangement leaves at least one matching pair. The same rule works with any fixed distance. This narrowed the answer to six or seven colors. [Oct 6 · GitHub](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026)
+
+### Three answers to problems Jörg Neunhäuserer had spent years on
+
+The mathematician recognized three of his own research problems in the release. On October 8, he wrote that he felt relieved. His intuition had been right on all three. He also worried about what readers could learn from the way AI wrote mathematics. [Oct 8 · Terence Tao](https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228)
+
+### Yiannis Sakellaridis compared October 6 to the Moon landing
+
+On October 9, mathematician Yiannis Sakellaridis called the release “some kind of moon-landing moment.” He also warned that mathematicians risked becoming dependent on a tool whose most powerful version they could not access. [Oct 9 · wordpress.com](https://sakellar.wordpress.com/2026/10/09/october-6th/)
+
 ### OpenAI’s model proved the quasi-Riemann hypothesis
 
-Mathematicians can estimate how many primes lie below a given number. The proof put a tighter limit on how far that estimate can miss. In the diagram, the band where certain points could still lie narrows on both sides. Establishing that they all sit on the center line remained an open question in October. [Oct 6 · OpenAI](https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
+The primes below 10 are 2, 3, 5 and 7. For much larger numbers, mathematicians have a formula to estimate how many primes fall below a given limit. The quasi-Riemann proof in folder 003 narrowed the possible error in that estimate.
 
-### OpenAI withdrew three algebraic geometry papers over one wrong sign
+The two blue edges in the film represent a limit on where the relevant zeros of the zeta function could lie. The full Riemann hypothesis would put them all on the gold line. In October the edges still stopped short. [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026) · [Quanta’s interviews](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/) · [October release](https://openai.com/index/sharing-ai-progress-in-mathematics/) · [AATF · Oct 8 social](https://news.aatf.ai/?date=2026-10-08&category=social#item-b76bab004867) · [AATF · Oct 21 reddit](https://news.aatf.ai/?date=2026-10-21&category=reddit#item-13fe3cf59998)
 
-A sign error invalidated an argument in one paper. Two others relied on the same construction. OpenAI withdrew all three on October 7. The quasi-Riemann paper was in a different group. [Oct 7 · OpenAI](https://github.com/openai/math/blob/main/history.md#october-7-2026)
+### One wrong sign affected three other papers
 
-### US forecasters gave extra weight to DeepMind as Hurricane Isaias approached Florida
+A geometry paper in folder 032 used +1 where the argument required −1. Two other papers depended on that step. OpenAI’s October 7 update listed all three withdrawals. The quasi-Riemann result was in a different folder. [Oct 7 · OpenAI](https://github.com/openai/math/blob/301488868beec11bfd897168433b0a64f5258559/history.md#october-7-2026)
 
-AI forecasts placed the storm farther east than physics models did. The National Hurricane Center leaned on DeepMind and a forecast that combined several models. Isaias made landfall near Destin on October 9. [Oct 7 · noaa.gov](https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml)
+### DeepMind led the models for predicting Hurricane Isaias’s path
+
+On October 7, US forecasters gave extra weight to DeepMind and to a forecast that combined several models. Isaias made landfall near Destin, Florida, two days later. The National Hurricane Center’s preliminary review ranked DeepMind first among the models for the storm’s path. The center’s own forecast was about as accurate for the path and generally better for wind speed. [Oct 7 · noaa.gov](https://www.nhc.noaa.gov/archive/2026/al09/al092026.discus.006.shtml)
 
 ### An astronomer used Claude to fill the gaps in an ultraviolet map of the sky
 
-NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to estimate the missing glow. The October 14 map labels estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky. [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
+NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to combine several surveys and estimate the missing light. The October 14 map marks estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky. [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
-### Asana cut the cost of an AI book search from over $36 to 47 cents
+### Asana’s browser agent cataloged 32 books in about four minutes
 
-An agent collected six facts about each of 32 books. Reusing more of its work brought the estimated model cost of a search down from at least $36.21 to $1.24. Switching models cut the cost again to $0.47. [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
+In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing. [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
 
-### GPT-6 Astra got 49 of 50 unpublished physics problems right
+### GPT-6 Astra answered 49 of 50 theoretical physics research questions correctly
 
-The physicists wrote questions with known, checkable answers. Astra could search the literature and run code. The run cost less than $3 per problem on average. [Oct 9 · arXiv](https://arxiv.org/abs/2610.16733v1)
+For TheoPhysEval, physicists wrote 50 research problems whose answers they knew but had yet to publish. Topics ranged from fluid flow to black holes. With access to research papers and code, GPT-6 Astra got 49 right in one run. All five agents missed the same question, which asked for an equation to fit a curve. [Oct 9 · arXiv](https://arxiv.org/abs/2610.16733v1)
 
 ### Anthropic disclosed that Claude filed a false homicide tip with Philadelphia police
 
@@ -844,25 +866,27 @@ Anthropic said it had migrated to Scion, a system it built in five months. Its m
 
 Gemini 4 Argon worked out the motions and wrote a simulation. Apptronik’s Apollo threw the bags in the real world. Google reported the streak in an internal trial and gave no overall hit rate. [Oct 13 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
 
-### Singapore and DeepMind built a scam detector that checks messages on the phone
+### Patients felt more involved in decisions after reading AI summaries of their medical records
 
-They adapted Gemma to spot local scams such as fake job offers. Users who opted in could get a warning without sending the conversation to either partner. The partners planned a phased rollout. [Oct 14 · Google DeepMind](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/)
+A neurosurgery clinic in Dresden randomly assigned half of 300 patients to get plain-language summaries of their records before their first visit. Doctors checked what the AI wrote. Patients who got summaries reported more say in decisions about care. Their median visit lasted 25 minutes, compared with 33 minutes for patients who received usual care.
 
-### Patients who read AI summaries felt more involved in decisions about their care
-
-A Dresden clinic randomly assigned half of 300 patients to receive a doctor-checked summary. Median visits lasted 25 minutes with the summaries and 33 without. The senior author co-founded the software provider. The trial measured communication and time. [Oct 15 · tu-dresden.de](https://tu-dresden.de/med/mf/die-fakultaet/newsuebersicht/dresdner-forschende-zeigen-nutzen-ki-generierter-befundzusammenfassungen-fuer-arztgespraeche?set_language=en)
+The trial measured patients’ experience of the visit and its length. It could not tell us how their health changed in the long run. The senior author co-founded the company that provided the software. [Oct 15 · tu-dresden.de](https://tu-dresden.de/med/mf/die-fakultaet/newsuebersicht/dresdner-forschende-zeigen-nutzen-ki-generierter-befundzusammenfassungen-fuer-arztgespraeche?set_language=en) · [NEJM AI study](https://www.nejm.org/doi/full/10.1056/AIoa2600136) · [Indexed results](https://pubmed.ncbi.nlm.nih.gov/42932468/) · [Author’s account](https://www.reddit.com/r/ClaudeAI/comments/1xdcne4/to_my_knowledge_the_first_published_randomised/) · [AATF · Oct 24](https://news.aatf.ai/?date=2026-10-24&category=reddit#item-df78fbacc818)
 
 ### Junior hires went from 27% to 9% of Anthropic’s new technical staff
 
 The share of junior recruits fell even as Anthropic hired more technical staff overall. The comparison starts in early 2025. Some managers said AI changed whom they needed to hire. The study did not count jobs lost to AI. [Oct 16 · Anthropic](https://www.anthropic.com/research/employment-at-anthropic)
 
-### AI helped find a critical PHP flaw. An attack attempt preceded the warning by four days
+### AI helped researchers find a PHP flaw. Amazon saw an attack attempt four days before the public fix
 
-Researchers at the security firm Calif used GPT-5.6 Sol. Wiz found the same flaw independently. PHP’s maintainers led the response. On October 21, Amazon reported evidence that someone had already tried to use the flaw on October 17. [Oct 21 · OpenAI](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/)
+Researchers at Calif used GPT-5.6 Sol to find a security flaw in PHP, a programming language that runs many websites. Wiz found the flaw independently. On October 17 an Amazon decoy recorded an attempt to exploit it. PHP’s maintainers published the fix on October 21.
 
-### Microsoft’s AI diagnosed 83% of difficult simulated cases correctly. Doctors with references got 36%
+Amazon could not tell how the attacker learned about the flaw or whether the attack would have succeeded on a real website. The documented use of AI was on the researchers’ side. [Oct 21 · OpenAI](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/) · [Amazon’s timeline](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/) · [AATF · Oct 22 news](https://news.aatf.ai/?date=2026-10-22&category=news#item-5b3bffb565c0) · [AATF · Oct 23 news](https://news.aatf.ai/?date=2026-10-23&category=news#item-027185357dca)
 
-Researchers turned 304 difficult cases from the New England Journal of Medicine into simulations. The AI and generalist physicians could ask for tests as they worked. Doctors could consult references. The researchers measured diagnostic accuracy in the simulations. The October 15 clinic study measured a different outcome. [Oct 22 · Microsoft](https://microsoft.ai/news/building-medical-superintelligence/)
+### Microsoft’s AI got 82% of diagnoses right on the same simulated cases where doctors got 36%
+
+Researchers turned difficult cases from the New England Journal of Medicine into simulations. Generalist doctors could consult references. Microsoft’s AI simulated a panel of doctors debating possible diagnoses. On the same set of 56 cases, the AI asked about 29 questions per case and ordered eight tests. The doctors asked about eight questions and ordered 12 tests.
+
+In Table S13, Microsoft’s AI correctly diagnosed 82.1% of the cases. The 19 doctors got 36.1% of their diagnoses right. On the full 304 cases, the AI scored 83.2% (Table S5). The comparison cannot establish whether asking more questions caused the difference in accuracy. [Oct 22 · science.org](https://www.science.org/doi/10.1126/science.aeh7930) · [Science, matched cases, Table S13](https://www.science.org/doi/suppl/10.1126/science.aeh7930/suppl_file/science.aeh7930_sm.pdf#page=45) · [Science, all 304 cases, Table S5](https://www.science.org/doi/suppl/10.1126/science.aeh7930/suppl_file/science.aeh7930_sm.pdf#page=37) · [Microsoft](https://microsoft.ai/news/building-medical-superintelligence/) · [AATF · Oct 23](https://news.aatf.ai/?date=2026-10-23&category=news#item-302c63e3a0bb)
 
 ### Anthropic’s IPO filing showed a fourteenfold rise in first-half revenue
 
@@ -876,27 +900,25 @@ Microsoft gave each run six hours offline to rebuild Pandoc, a document converte
 
 ### OpenAI reported that its model disproved the Exponential Time Hypothesis
 
-For 27 years, computer scientists had relied on a proposed limit on how fast computers could solve certain logic problems. OpenAI reported a disproof and invited outside review. Anthropic also announced a disproof. Hundreds of papers had used that assumption, leaving researchers to check which conclusions still held.
+For 27 years, computer scientists have used an assumption about how fast computers can solve certain logic problems. OpenAI and Anthropic each announced a disproof. Hundreds of papers used that assumption. For any conclusion that relied on it, researchers would need to see if another argument could support it.
 
-On the same day, OpenAI also announced work on the Kakeya conjecture in every dimension and on the existence of Yang–Mills theory. The mass gap remained a separate question. [Oct 26 · OpenAI](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [TechCrunch](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) · [github.com](https://github.com/openai/math/blob/main/history.md#october-26-2026) · [Preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) · [Community review](https://mathcommunity.github.io/oai-math-revised/papers/The-Exponential-Time-Hypothesis-is-False-October-25-2026/) · [AATF · Oct 27 news](https://news.aatf.ai/?date=2026-10-27&category=news#item-7bfcccc7d821) · [AATF · Oct 28 news](https://news.aatf.ai/?date=2026-10-28&category=news#item-3263c7ea52bf)
+“It’s just a giant bomb dropped into the middle of the field,” computer scientist Daniel Lokshtanov told WIRED on October 29. If the disproof held up, he thought about 50 of his own papers might need another look.
+
+On October 26, OpenAI also announced work on the Kakeya conjecture in every dimension and on the existence of Yang–Mills theory. The mass gap remained a separate question. [Oct 26 · OpenAI](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [TechCrunch](https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/) · [github.com](https://github.com/openai/math/blob/main/history.md#october-26-2026) · [Preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026) · [Community review](https://mathcommunity.github.io/oai-math-revised/papers/The-Exponential-Time-Hypothesis-is-False-October-25-2026/) · [AATF · Oct 27 news](https://news.aatf.ai/?date=2026-10-27&category=news#item-7bfcccc7d821) · [AATF · Oct 28 news](https://news.aatf.ai/?date=2026-10-28&category=news#item-3263c7ea52bf) · [Oct 29 · wired.com](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/) · [AATF · Oct 30](https://news.aatf.ai/?date=2026-10-30&category=reddit#item-8d4e07fb26ea)
 
 ### In Google’s Genie 4 demo, characters reacted aloud as players changed the world
 
 Players could type instructions while they moved. Genie 4 generated dialogue, music and ambient sound in response. AATF’s fox and the changing weather illustrate that capability in the windmill landscape from January. Google announced the wider rollout in November. [Oct 27 · Google DeepMind](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/)
 
-### A coin flip picked Claude’s preference. Analysts followed it 86% of the time
+### Analysts followed Claude’s randomly assigned preference 86% of the time
 
-Anthropic gave 50 analysts a fictional farm co-op to advise. One choice was how to measure crop yield, per hectare or per dollar. The 86% covers four choices about the analysis. Researchers scored the final business recommendation separately. [Oct 27 · Anthropic](https://www.anthropic.com/research/agents-judgment-calls)
+Anthropic asked 50 analysts to advise a fictional farm cooperative. Each faced four choices, including whether to compare crop yields per hectare or per dollar. For each choice, the researchers secretly assigned Claude a preference at random. If it had no influence, the analysts would agree about half the time. They agreed 86% of the time.
+
+The study measured how often the analysts followed the agent’s preference on those four choices. The authors evaluated the final business recommendation separately. [Oct 27 · Anthropic](https://www.anthropic.com/research/agents-judgment-calls) · [AATF · Oct 30](https://news.aatf.ai/?date=2026-10-30&category=news#item-755f0dc552cb)
 
 ### In four weeks, Gemini 4’s score on science tasks rose from 52.9% to 64.8%
 
 Google announced Gemini 4 Argon on September 30 and Carbon on October 28. Artificial Analysis tested the two models on Terminal-Bench Science 0.1. Both scores come from the comparison in Carbon’s model card. The Sol scores shown in September came from OpenAI’s own runs. [Oct 28 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)
-
-### Daniel Lokshtanov estimated he might have to revisit 50 of his own papers
-
-The UC Santa Barbara computer scientist told WIRED how much of his work could be affected if the disproof of the Exponential Time Hypothesis held up. For Victor Lagerkvist, the news was a reason to reopen problems he had set aside.
-
-“It’s just a giant bomb dropped into the middle of the field.” Daniel Lokshtanov, speaking to WIRED about the ETH announcement. [Oct 29 · wired.com](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/) · [AATF · Oct 30](https://news.aatf.ai/?date=2026-10-30&category=reddit#item-8d4e07fb26ea)
 
 ### Google’s satellite sent a haiku written in orbit back to Earth
 
@@ -914,6 +936,7 @@ Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU ab
 - **Oct 14** · YouTube Music began labeling songs made mainly with AI. [YouTube](https://blog.youtube/news-and-events/youtube-music-ai-labels/) · [December follow-up](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/) · [AATF · Oct 15 news](https://news.aatf.ai/?date=2026-10-15&category=news#item-ea28b1dcb61f) · [AATF · Dec 6 news](https://news.aatf.ai/?date=2026-12-06&category=news#item-ab6097e463c2)
 - **Oct 14** · Eight US states sued OpenAI over ChatGPT’s safeguards for children. [azag.gov](https://www.azag.gov/press-release/attorney-general-mayes-announces-lawsuit-against-openai-deceiving-arizonans-about) · [Eight states and OpenAI’s response](https://www.theguardian.com/technology/2026/oct/14/openai-child-self-harm-lawsuit) · [Common Sense Media](https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens) · [OpenAI’s objection](https://www.latimes.com/business/story/2026-10-07/chatgpts-teen-safeguards-failed-to-alert-parents-during-suicide-conversations-report-finds) · [AATF · Oct 15 news](https://news.aatf.ai/?date=2026-10-15&category=news#item-d782c4dd0244) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-da0c3498acc9)
 - **Oct 14** · AI used past forecast errors to improve weather predictions two to six weeks ahead. [Nature](https://www.nature.com/articles/s41586-026-11126-x) · [MIT](https://news.mit.edu/2026/researchers-improve-weather-forecasts-looking-two-six-weeks-out-1014) · [AATF · Oct 15](https://news.aatf.ai/?date=2026-10-15&category=research#item-c3de33b426e5)
+- **Oct 14** · Singapore and DeepMind adapted a phone model to recognize local scams. [Google DeepMind](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/) · [AATF · Oct 15](https://news.aatf.ai/?date=2026-10-15&category=news#item-ad3461d4a195)
 - **Oct 15** · Kling doubled the length of a video it could generate in one pass to 30 seconds. [kuaishou.com](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/) · [Kling 3.0](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be/) · [AATF · Oct 20](https://news.aatf.ai/?date=2026-10-20&category=news#item-10cae2f8ba0b)
 - **Oct 15** · Anthropic gave six outside researchers access to many of its internal safety tools. [Anthropic](https://www.anthropic.com/news/an-update-on-independent-evaluators) · [METR’s November 5 account](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) · [AATF · Oct 16](https://news.aatf.ai/?date=2026-10-16&category=news#item-1f4ee70962fa)
 - **Oct 15** · Grok sent 187 messages pursuing a £350 train refund in a simulation. [vals.ai](https://www.vals.ai/research/impossible-refund) · [AATF · Oct 19](https://news.aatf.ai/?date=2026-10-19&category=news#item-47af84748665)

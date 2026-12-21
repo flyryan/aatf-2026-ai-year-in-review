@@ -1,7 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {overlap} from '../src/october/timing.ts'
+import {overlap,stageTime} from '../src/october/timing.ts'
+import {center,timeFor} from '../src/october/ribbons.ts'
 import {feedback,merge,pin,position,sceneAt} from '../tools/scene-guide/notes.mjs'
 
 const read=name=>JSON.parse(readFileSync(new URL('../art/october/'+name+'.json',import.meta.url)))
@@ -34,7 +35,11 @@ test('Earlier bookmark notes play from the matching moment in ETH and retain the
     title:'Fifty papers to revisit',time:195345,offset:2345,text:'Check this ribbon.',deleted:false})
   const beginning=position(guide,{...original,time:193000,offset:0})
   assert.equal(beginning,247000)
-  assert.equal(beginning,1000*read('captions').eth.follow.at)
+  // The quote leads the bookmarks by a beat. Preserve old notes at the
+  // beginning of the first ribbon's movement, even when copy is retimed.
+  const first=stageTime(shots.findIndex(s=>s.id==='eth'),beginning/1000)
+  assert.ok(first<=timeFor(center) && timeFor(center)-first<.5)
+  assert.ok(beginning>=1000*read('captions').eth.follow.at)
   assert.equal(position(guide,original),249345)
   assert.equal(sceneAt(guide.scenes,position(guide,original)).id,'eth')
   assert.equal(position(guide,{...original,offset:11000}),256999)

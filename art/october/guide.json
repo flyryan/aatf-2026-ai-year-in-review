@@ -23,7 +23,7 @@
   "hours": {
     "at": 7.06,
     "title": "How much computing power?",
-    "detail": "The clock hands sweep through three hours. On average, each result used as much computing power as running ChatGPT Pro for that long."
+    "detail": "The clock hands sweep through three hours. OpenAI compared the computing power behind an average result to roughly three hours of ChatGPT Pro reasoning."
   },
   "colors": {
     "at": 4.5,

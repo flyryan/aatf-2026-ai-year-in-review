@@ -47,25 +47,26 @@
   "hours": {
     "stamp": "OpenAI  ·  October 6",
     "lines": [
-      "On average, each",
-      "result used as much",
+      "The average result",
+      "used about as much",
       "computing power as",
-      "running ChatGPT Pro",
-      "*for three hours."
+      "*three hours",
+      "of ChatGPT Pro",
+      "reasoning."
     ],
     "action": "The clock turns through three hours to show the average amount of computing power used per result."
   },
   "colors": {
-    "stamp": "Problem 158  ·  October 6",
+    "stamp": "Result 158  ·  October 6",
     "lines": [
-      "Can you cover an",
-      "endless sheet in",
+      "On an endless",
+      "sheet, can",
       "*five colors",
-      "so points an inch",
-      "apart never match?"
+      "prevent a match",
+      "one inch apart?"
     ],
     "action": "A compass finds two points of the same color exactly one inch apart.",
-    "detailAt": 59.5,
+    "detailAt": 59.82,
     "detail": [
       "The AI proved there’s always",
       "a matching pair."
@@ -82,7 +83,7 @@
       "for years."
     ],
     "action": "Among hundreds of papers, manuscripts from groups 146, 148 and 153 come into focus. Neunhäuserer wrote about them on October 8.",
-    "detailAt": 70.05,
+    "detailAt": 70.68,
     "detail": [
       "“I’m rather relieved,”",
       "he wrote."
@@ -103,25 +104,24 @@
   "strip": {
     "stamp": "Folder 003  ·  October 6",
     "lines": [
-      "The four primes",
-      "below 10 are",
-      "*2, 3, 5 and 7."
+      "*Four primes",
+      "lie below 10."
     ],
-    "detailAt": 85.66,
+    "detailAt": 84.6,
     "detail": [
-      "For huge numbers, how well",
-      "can we estimate that count?"
+      "How accurately can we",
+      "estimate much larger counts?"
     ],
-    "action": "Two edges close in on a line of stars.",
+    "action": "The primes are 2, 3, 5 and 7. Two glass edges close in on a line of stars.",
     "follow": {
       "at": 89,
       "stamp": "Folder 003  ·  October 6",
       "lines": [
-        "One AI paper proved the",
+        "The AI proved the",
         "*quasi-Riemann",
         "*hypothesis,",
-        "putting a tighter limit",
-        "on the possible error."
+        "narrowing the",
+        "margin of error."
       ],
       "detailAt": 93.92,
       "detail": [
@@ -140,10 +140,10 @@
     ],
     "action": "A red line crosses out the plus one. Three papers in group 032 get withdrawal stamps. Folder 003 stays open.",
     "quiet": true,
-    "detailAt": 101.23,
+    "detailAt": 102.08,
     "detail": [
       "OpenAI withdrew it and",
-      "two papers that relied on it."
+      "two papers built on it."
     ]
   },
   "storm": {
@@ -172,10 +172,9 @@
   "books": {
     "stamp": "Browser test  ·  October 8",
     "lines": [
-      "AI helped Asana",
-      "speed up its",
-      "browser agent.",
-      "+Cataloging 32 books took",
+      "Asana’s AI reused",
+      "its browsing history.",
+      "+Looking up 32 books took",
       "four minutes instead of 22."
     ],
     "action": "The agent looked up six facts per book. Estimated model costs fell from at least $36.21 per run to $1.24 after it reused browsing history, then to 47 cents on a new model."
@@ -256,7 +255,7 @@
       "Patients felt more involved",
       "in decisions about their care."
     ],
-    "detailAt": 181.35,
+    "detailAt": 182.22,
     "action": "A patient reads a summary a doctor checked. The median first visit lasted 33 minutes with usual care and 25 with a summary, a difference of eight minutes."
   },
   "hiring": {
@@ -282,7 +281,7 @@
       "attempt four days before",
       "the fix."
     ],
-    "detailAt": 198.06,
+    "detailAt": 198.5,
     "action": "The calendar turns back four days from the public fix on October 21. Someone tried to exploit the flaw on an Amazon decoy on October 17. Amazon could not establish how the attacker knew.",
     "quiet": true
   },
@@ -338,7 +337,7 @@
     ],
     "action": "The hypothesis proposed a limit on how fast computers could solve certain logic problems. A book marked ETH and 1999 opens. A wave of light spreads to shelf after shelf.",
     "follow": {
-      "at": 247,
+      "at": 246,
       "stamp": "In WIRED  ·  October 29",
       "lines": [
         "“It’s just a giant",
@@ -347,11 +346,10 @@
         "the field.”"
       ],
       "creditLine": "Computer scientist Daniel Lokshtanov",
-      "detailAt": 251.18,
+      "detailAt": 251.27,
       "detail": [
-        "He estimated he might have",
-        "to revisit about 50 of his",
-        "own papers."
+        "He might have to revisit",
+        "about 50 of his own papers."
       ],
       "action": "Fifty red ribbons mark books on the very same shelves. One opens on Skunky’s desk."
     }
