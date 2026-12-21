@@ -11,7 +11,7 @@ import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/cros
 import {glintPoint,groove,jaw,plateMotion} from '../src/november/crossing/office.ts'
 import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
 import {packageView,wave,clockTime,outputPad,conductors} from '../src/november/crossing/silicon.ts'
-import {hammer,printer,reflection,ticket} from '../src/november/crossing/exchange.ts'
+import {bell,hammer,printer,reflection,ticket} from '../src/november/crossing/exchange.ts'
 import {glint,pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
 import {stateOfGas} from '../src/november/crossing/cosmos.ts'
 import {assets,shots} from '../src/november/crossing/assets.ts'
@@ -276,6 +276,38 @@ test('The image on the river shares the foot, striker and rim of the moving Nasd
       assert.ok(x-122*k>0&&x+(striker+14)*k<w,'mirrored striker out of frame')
       assert.ok(y>.65*h&&y<.893*h,'waterline out of frame')
     }
+  }
+})
+
+test('Each far semicircle is hidden by the casting before the matching near arc crosses the front',t=>{
+  const prev={Path2D:globalThis.Path2D,document:globalThis.document}
+  t.after(()=>{
+    for(const [key,value] of Object.entries(prev)){
+      if(value===undefined)delete globalThis[key]
+      else globalThis[key]=value
+    }
+  })
+  globalThis.Path2D=class{
+    constructor(ink){this.casting=ink?.startsWith('M-122 3')}
+    ellipse(){} moveTo(){} quadraticCurveTo(){} roundRect(){}
+  }
+  const arcs=[[],[]],gradient=()=>({addColorStop(){}})
+  let face=0
+  const c=new Proxy({
+    globalAlpha:1,canvas:{},createLinearGradient:gradient,createRadialGradient:gradient,
+    fill(p){if(p?.casting)face++},
+    ellipse(...args){arcs[face].push(args)}
+  },{get:(obj,key)=>obj[key]??(()=>{})})
+  globalThis.document={createElement:()=>({getContext:()=>c})}
+  bell(c,hit.bell+.59)
+  assert.equal(face,1)
+  assert.equal(arcs[0].length,6)
+  assert.equal(arcs[1].length,6)
+  for(const [i,far] of arcs[0].entries()){
+    const near=arcs[1][i]
+    assert.deepEqual(far.slice(0,5),near.slice(0,5))
+    assert.deepEqual(far.slice(-2),[Math.PI,2*Math.PI])
+    assert.deepEqual(near.slice(-2),[0,Math.PI])
   }
 })
 

@@ -40,9 +40,33 @@ function arm(c:C,t:number){
   screw(c,...pivot,6)
 }
 
-function bell(c:C,t:number){
+// Positive canvas y is the near side of the ellipse. The casting and
+// the striker hide the far arc, even in the inverted image on the water.
+function resonance(c:C,age:number,near:boolean){
+  if(age<=0||age>=1.59)return
+  const start=near?0:Math.PI
+  for(let j=0;j<3;j++){
+    const phase=(age-j*.21)/1.17
+    if(phase<=0||phase>=1)continue
+    const r=117+193*phase
+    dissolve(c,(1-phase)**2,()=>{
+      c.globalCompositeOperation='screen'
+      c.lineCap='butt'
+      for(const rim of [false,true]){
+        c.beginPath()
+        c.ellipse(0,-59+34*phase,r+(rim?4:0),13+phase*19,0,start,start+Math.PI)
+        c.strokeStyle=rim?'#fffad3':'#febb53'
+        c.lineWidth=rim?1.02:3.44
+        c.stroke()
+      }
+    })
+  }
+}
+
+export function bell(c:C,t:number){
   const age=t-hit.bell,hot=pulse(t,hit.bell,.16)
   const wave=age<0?0:Math.sin(42*age)*Math.exp(-3.7*age)
+  resonance(c,age,false)
   const gold=tint(c,-123,0,123,0,...bass)
   spot(c,15,4,171,18,'#170e10ef','#21111199','#230e0e00')
   oval(c,0,2,104,12,gold,0,2.13,outline)
@@ -82,18 +106,8 @@ function bell(c:C,t:number){
   shine(c,-53,-116,25,.49+.13*Math.cos(t*6))
   shine(c,120,3,74,hot,-.26)
   c.restore()
-  if(age>0){
-    for(let j=0;j<3;j++){
-      const phase=(age-j*.21)/1.17
-      if(phase<=0||phase>=1)continue
-      const r=117+193*phase
-      dissolve(c,(1-phase)**2,()=>{
-        c.globalCompositeOperation='screen'
-        oval(c,0,-59+34*phase,r,13+phase*19,'transparent',0,3.44,'#febb53')
-        oval(c,0,-59+34*phase,r+4,14+phase*19,'transparent',0,1.02,'#fffad3')
-      })
-    }
-  }
+  arm(c,t)
+  resonance(c,age,true)
 }
 
 // A single perforated slip. Its leading corner, the roller rotation and
@@ -202,7 +216,7 @@ export const counter:Shot=(c,w,h,t,a)=>{
   spot(c,0,-86,234,250,'#faba5868','#ed924a15','#e4731100')
   dissolve(c,.072+.89*heat,()=>halo(c,122,-60,62+heat*127,49+heat*115))
   c.restore()
-  bell(c,t);arm(c,t)
+  bell(c,t)
   c.restore()
   c.restore()
   motes(c,w,h,t,at(f,500,368),Math.min(w,h)*.63)
@@ -254,7 +268,7 @@ function ripple(c:C,w:number,h:number,t:number){
   image.resetTransform()
   image.clearRect(0,0,760,532)
   image.setTransform(2,0,0,2,380,504)
-  bell(image,t);arm(image,t)
+  bell(image,t)
   c.save()
   c.globalCompositeOperation='screen'
   const strength=c.globalAlpha*alpha
