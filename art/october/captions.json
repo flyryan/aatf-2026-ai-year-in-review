@@ -367,16 +367,17 @@
   "coin": {
     "stamp": "Anthropic study  ·  October 27",
     "lines": [
-      "A coin toss decided",
-      "which advice Claude",
-      "gave 50 analysts."
+      "50 analysts followed",
+      "Claude’s advice",
+      "*86% of the time."
     ],
-    "action": "Researchers randomly chose which way the AI would lean on four decisions about how to analyze a farm’s data.",
-    "detailAt": 269.45,
+    "detailAt": 268.42,
     "detail": [
-      "The analysts followed",
-      "that advice 86% of the time."
-    ]
+      "They didn’t know a coin flip",
+      "had picked which side",
+      "Claude would argue."
+    ],
+    "action": "Each analyst made four choices about how to study farm data. One was whether to compare crop yield per dollar or per hectare. Researchers secretly assigned Claude a random preference for each choice. With no influence, they expected about 50% agreement."
   },
   "carbon": {
     "stamp": "Gemini 4  ·  October 28",

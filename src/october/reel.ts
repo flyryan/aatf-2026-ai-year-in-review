@@ -22,7 +22,7 @@ import {eth} from './folio.ts'
 import {auroralSilk} from './polar.ts'
 import {throughLeaf} from './postcard.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
-import {coin,field} from './diorama.ts'
+import {coin,field,reading} from './diorama.ts'
 
 const takes:Record<string,Shot>={
   satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,books,physics,
@@ -75,7 +75,7 @@ function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
     case 'eth':throughGlass(c,layer,w,h,t);break
     case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break
-    case 'carbon':through(field(w,h,t),astrolabe(w,h,t),.148);break
+    case 'carbon':through(reading(w,h,stageTime(next-1,time)),astrolabe(w,h,t),.27,.142);break
     case 'aurora':
       throughGlass(c,layer,w,h,stageTime(next-1,time))
       auroralSilk(c,w,h,t)
