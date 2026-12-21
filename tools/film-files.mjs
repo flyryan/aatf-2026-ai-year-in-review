@@ -16,7 +16,10 @@ export function filmFiles(root='working/overture/site'){
       if(bytes.includes('../'))throw Error('Unresolved stylesheet URL')
     }
     const hash=createHash('sha256').update(bytes).digest('hex')
-    const path='/film/'+hash+'/'+name
+    // Keep the original cel key for the player. The existing production
+    // Worker accepts one directory between the content hash and filename.
+    const hosted=name.replace(/^november\/(workshop|finale)\//,'november/$1-')
+    const path='/film/'+hash+'/'+hosted
     if(!asset(path)||!bytes.length)throw Error('Unsupported film file '+name)
     files.set(path,bytes)
     paths.set(name,path)
