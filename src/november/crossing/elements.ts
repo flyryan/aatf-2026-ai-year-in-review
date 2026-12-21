@@ -275,7 +275,7 @@ export const rack:Shot=(c,w,h,t,a)=>{
     c.save()
     c.translate(...center(3))
     c.clip(cut(c,101,14,null))
-    chip(c,a.chip,202)
+    chip(c,a.chip,202,g.angle)
     c.restore()
   }
   for(let i=0;i<(neon?4:3);i++)tile(c,i,t,w,h)

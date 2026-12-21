@@ -32,10 +32,19 @@ export function back(c:C,im:HTMLImageElement,w:number,h:number,u:number,v:number
 
 // Match the sampling in June. At the lip of the socket several copper
 // traces share a pixel, and both cameras must see the same filtered die.
-export function chip(c:C,im:HTMLImageElement,width:number){
+export function chip(c:C,im:HTMLImageElement,width:number,angle:number){
   c.save()
+  c.scale(width/1000,width/1000)
+  // The dark ceramic layers are behind the painted face. Their thickness
+  // projects down the camera axis while the package turns in its socket.
+  for(const [depth,ink] of [[26,'#061524'],[19,'#1c3143'],[7,'#426176']] as const){
+    c.save()
+    c.rotate(-angle);c.translate(0,depth);c.rotate(angle)
+    rule(c,-396,-396,792,792,24,ink)
+    c.restore()
+  }
   c.imageSmoothingQuality='medium'
-  c.drawImage(source(im),-width/2,-width/2,width,width)
+  c.drawImage(source(im),-500,-500,1000,1000)
   c.restore()
 }
 

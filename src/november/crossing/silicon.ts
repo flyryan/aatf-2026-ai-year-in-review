@@ -34,32 +34,59 @@ export function outputPad(w:number,h:number,t:number):Point{
     v.y+v.k*v.tilt*(x*Math.sin(v.angle)+y*Math.cos(v.angle))]
 }
 
+// Trace the actual gold leads, through the elbows, into five contacts
+// on each edge of June's die. The four banks have different spacing.
+const copper:Point[][]=[
+  [[410,142],[410,183],[462,235],[462,318]],
+  [[434,142],[434,185],[481,232],[481,318]],
+  [[501,201],[501,318]],
+  [[563,142],[563,192],[520,232],[520,318]],
+  [[639,142],[639,173],[559,246],[559,318]],
+  [[859,361],[821,361],[762,422],[684,422]],
+  [[859,410],[814,410],[762,461],[684,461]],
+  [[805,497],[802,501],[684,501]],
+  [[859,575],[820,575],[781,540],[684,540]],
+  [[859,622],[820,622],[755,560],[684,560]],
+  [[416,858],[416,818],[465,766],[465,685]],
+  [[440,858],[440,809],[484,763],[484,685]],
+  [[504,802],[504,685]],
+  [[580,858],[580,817],[523,763],[523,685]],
+  [[604,858],[604,819],[542,763],[542,685]],
+  [[140,337],[180,337],[259,422],[315,422]],
+  [[140,389],[176,389],[247,461],[315,461]],
+  [[199,503],[315,501]],
+  [[140,625],[171,625],[240,540],[315,540]],
+  [[140,648],[174,648],[251,561],[315,561]]
+]
+export const conductors=copper.map(route=>{
+  const distances=[0]
+  for(let i=1;i<route.length;i++){
+    const [x,y]=route[i], [a,b]=route[i-1]
+    distances.push(distances[i-1]+Math.hypot(x-a,y-b))
+  }
+  return (u:number):Point=>{
+    const d=distances.at(-1)!*u
+    const i=Math.max(1,distances.findIndex(distance=>distance>=d))
+    const k=(d-distances[i-1])/(distances[i]-distances[i-1])
+    const [x,y]=route[i-1],[a,b]=route[i]
+    return [mix(x,a,k)-500,mix(y,b,k)-500]
+  }
+})
+
 function traces(c:C,t:number){
   const power=windowed(t,95.13,95.54,95.65,96.39)
   if(power<=0)return
   dissolve(c,power,()=>{
     c.globalCompositeOperation='screen'
     spot(c,0,0,337,337,'#b3e7f97a','#5ce6da11','#0d4fff00')
-    // Four banks of copper run from the package leads to the exposed
-    // die. Follow their elbows and shorten the paths toward the center.
-    for(let i=0;i<4;i++){
-      for(let j=-2;j<=2;j++){
-        const out=j*47.2,inner=j*19.34
-        const start=j===0?-305:-361
-        const from=-261+Math.abs(j)*10
-        const to=from+Math.abs(out-inner)
-        const point=(s:number):Point=>{
-          const y=mix(start,-183,s)
-          return [mix(out,inner,j===0?1:Math.max(0,Math.min(1,(y-from)/(to-from)))),y]
-        }
-        const u=ease(95.12+.033*i,95.68+.051*i+.046*Math.abs(j),t)
-        if(u>0&&u<1){
-          filament(c,point,Math.max(0,u-.39),u,j?'#ffdc87':'#a0fff2',2.41,11)
-          halo(c,...point(u),17,17,j?'gold':'cyan')
-        }
-        dissolve(c,ease(.87,1,u),()=>halo(c,...point(1),22,22))
+    for(const [n,point] of conductors.entries()){
+      const i=Math.floor(n/5),j=n%5-2
+      const u=ease(95.12+.033*i,95.68+.051*i+.046*Math.abs(j),t)
+      if(u>0&&u<1){
+        filament(c,point,Math.max(0,u-.39),u,j?'#ffdc87':'#a0fff2',2.41,17)
+        halo(c,...point(u),17,17,j?'gold':'cyan')
       }
-      c.rotate(TAU/4)
+      dissolve(c,ease(.87,1,u),()=>halo(c,...point(1),22,22))
     }
   })
 }
@@ -184,7 +211,7 @@ export const silicon:Shot=(c,w,h,t,a)=>{
   c.scale(v.k,v.k*v.tilt)
   c.rotate(v.angle)
   fan(c,t)
-  chip(c,a.chip,1000)
+  chip(c,a.chip,1000,v.angle)
   traces(c,t)
   field(c,t)
   const u=ease(98.91,99.691,t)

@@ -10,7 +10,7 @@ import {hit} from '../src/november/crossing/timing.ts'
 import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
 import {glintPoint,groove,jaw,plateMotion} from '../src/november/crossing/office.ts'
 import {tilePose,tiles,rackView,incomingGlint,lidAngle} from '../src/november/crossing/elements.ts'
-import {packageView,wave,clockTime,outputPad} from '../src/november/crossing/silicon.ts'
+import {packageView,wave,clockTime,outputPad,conductors} from '../src/november/crossing/silicon.ts'
 import {hammer,printer,ticket} from '../src/november/crossing/exchange.ts'
 import {glint,pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
 import {stateOfGas} from '../src/november/crossing/cosmos.ts'
@@ -183,6 +183,25 @@ test('Neon joins the same three Gemini tiles, and its socket matches June’s ch
     for(const key of ['x','y','angle','tilt'])near(f[key],g[key])
     near(202*f.k,1000*g.k)
     assert.equal(f.push,1)
+  }
+})
+
+test('The copper pulses cross twenty continuous printed traces into the four banks',()=>{
+  assert.equal(conductors.length,20)
+  const inner=[-182,184,185,-185]
+  for(const [n,point] of conductors.entries()){
+    const side=Math.floor(n/5),axis=side%2?0:1
+    const finish=point(1)
+    near(finish[axis],inner[side])
+    assert.ok(Math.abs(finish[1-axis])<90)
+    let prior=point(0)
+    assert.ok(Math.abs(prior[axis])>=298)
+    for(let i=1;i<=150;i++){
+      const next=point(i/150)
+      const d=Math.hypot(next[0]-prior[0],next[1]-prior[1])
+      assert.ok(d>0&&d<1.9)
+      prior=next
+    }
   }
 })
 
