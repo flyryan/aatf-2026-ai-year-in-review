@@ -6,8 +6,9 @@ import {reveal} from '../july/frame.ts'
 import {alpha,flare,portrait} from '../august/stage.ts'
 import {September} from '../september/reel.ts'
 import {cels,observatory,type Art,type Shot} from './art.ts'
-import {start,cuts,ids,current,overlap,still,end,at,stageTime} from './timing.ts'
+import {start,cuts,ids,current,overlap,end,at,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
+import {track,captionAt} from './cards.ts'
 import {antenna,flyby} from './sky/craft.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis} from './people/index.ts'
@@ -17,7 +18,8 @@ import {strip,axis} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
 import {filing,till} from './filing.ts'
 import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
-import {eth} from './archive.ts'
+import {eth} from './folio.ts'
+import {auroralSilk} from './polar.ts'
 import {throughLeaf} from './postcard.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
 import {coin,field} from './diorama.ts'
@@ -74,7 +76,10 @@ function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
     case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break
     case 'carbon':through(field(w,h,t),astrolabe(w,h,t),.148);break
-    case 'aurora':alpha(c,ease(.214,.874,u),()=>c.drawImage(layer.canvas,0,0));break
+    case 'aurora':
+      throughGlass(c,layer,w,h,stageTime(next-1,time))
+      auroralSilk(c,w,h,t)
+      break
     default:alpha(c,u,()=>c.drawImage(layer.canvas,0,0))
   }
 }
@@ -112,7 +117,7 @@ export class October{
   }
   private render(c:C,w:number,h:number,t:number,low:boolean){
     const i=current(t)
-    if(low){takes[ids[i]](c,w,h,stageTime(i,still[i]),this.a,true);return}
+    if(low){takes[ids[i]](c,w,h,stageTime(i,track[captionAt(t)].hold),this.a,true);return}
     const next=t<cuts[i]+overlap[i]?i:i+1
     const cut=cuts[next],span=overlap[next]
     if(span&&t>cut-span&&t<cut+span){

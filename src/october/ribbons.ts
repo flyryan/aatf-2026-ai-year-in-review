@@ -15,13 +15,16 @@ const middle:Point[]=[
   [646,453],[680,434],[716,442],[749,425],[793,425],[836,438],[878,457],[911,458]
 ]
 const front:Point[]=[[211,674],[296,686],[434,666],[521,672],[589,674],[658,686],[758,673],[839,688]]
-export const origins=[...near,...middle,...front]
+// Three tiers above the original ETH volume. Both sets are in the room
+// from the first frame so the camera can follow the wave up the shelves.
+export const rise=3*230
+export const origins=[...near,...middle,...front].map(([x,y]):Point=>[x,y-rise])
 export const center=near.length+middle.findIndex(([x])=>x===524)
 // The first discovery sends a smaller wave through the stacks. Every
 // other bookmark lifts a fraction of a beat after it reaches the spine.
-export const answer=195.4,pace=269
+export const answer=177.8,pace=269
 export function timeFor(i:number){
-  if(i===center)return 194.95
+  if(i===center)return answer-.45
   const [x,y]=origins[i],[x0,y0]=origins[center]
   return answer+Math.hypot(x-x0,y-y0)/pace+.05+.122*rand(i*17)
 }
@@ -34,7 +37,7 @@ export function pennant(i:number,t:number,u:number){
   const r=rand(i+37),side=x<518?-1:1
   const elapsed=Math.max(0,t-timeFor(i))
   const out=ease(0,early?.417:.335,elapsed)
-  const wind=ease(195.38,195.86,t)*Math.exp(-Math.max(0,elapsed-.33)*1.63)
+  const wind=ease(answer-.02,answer+.46,t)*Math.exp(-Math.max(0,elapsed-.33)*1.63)
   const bend=(elapsed-u*.145)*4.14+r*TAU
   const k=out*u,d=96+44*r
   const drift=(Math.sin(bend)*.08+.13*Math.sin(t*1.84+4*r-3*u))*k

@@ -1,7 +1,6 @@
 import {type C,ease,mix,paint,spot,tint} from '../overture/paint.ts'
 import {alpha,edge,star} from '../september/stage.ts'
 import {point} from './cupola.ts'
-import {type Orbit,orbit} from './bindings.ts'
 import {type Sheet,leaf,arrival,departure} from './leaf.ts'
 import {polygon} from './studio.ts'
 import {panel} from './stacks.ts'
@@ -14,12 +13,12 @@ function crease(c:C,xy:Sheet,left:number,right:number,y:number,width:number,tone
 
 // One continuous lift from the right-hand page. Ink, gold edging and
 // contact shadows are attached to the same flexible surface.
-export function lift(c:C,cam:Orbit){
-  if(cam.t<=departure||cam.t>=arrival)return
-  const {at,scale}=leaf(cam)
-  const dim=.39*ease(departure,171.81,cam.t)
+export function lift(c:C,w:number,h:number,t:number){
+  if(t>=arrival)return
+  const {at,scale}=leaf(w,h,t)
+  const dim=.39*ease(departure,171.81,t)
   alpha(c,dim,()=>{
-    c.fillStyle='#080d1c';c.fillRect(0,0,cam.w,cam.h)
+    c.fillStyle='#080d1c';c.fillRect(0,0,w,h)
   })
   for(let i=0;i<14;i++){
     const a=point(at(i/14,0)),b=point(at((i+1)/14,0))
@@ -38,7 +37,7 @@ export function lift(c:C,cam:Orbit){
   }
   for(const v of [.026,.974])crease(c,at,.029,.971,v,1.41*scale,'#b66e2d')
   for(const u of [.029,.971])edge(c,point(at(u,.026)),point(at(u,.974)),1.41*scale,'#b66e2d')
-  const glint=Math.sin(ease(171.83,172.58,cam.t)*Math.PI)
+  const glint=Math.sin(ease(171.83,172.58,t)*Math.PI)
   alpha(c,glint,()=>{
     c.globalCompositeOperation='screen'
     const p=at(.86,.17)
@@ -51,7 +50,7 @@ export function lift(c:C,cam:Orbit){
 // At full magnification the crop and the incoming viewport coincide.
 export function throughLeaf(c:C,next:C,w:number,h:number,t:number){
   if(t>=arrival){c.drawImage(next.canvas,0,0);return}
-  const {at,px,py,sourceW,sourceH}=leaf(orbit(w,h,t))
+  const {at,px,py,sourceW,sourceH}=leaf(w,h,t)
   const margin=.04
   const n=t>=173.11?1:14,m=n===1?1:4
   for(let j=0;j<m;j++)for(let i=0;i<n;i++){

@@ -42,9 +42,10 @@ export function throughGlass(c:C,layer:C,w:number,h:number,t:number){
   c.globalAlpha=show*(1-ease(.514,1,advance))
   c.fillStyle=shadow;c.fillRect(-1,-1,2,2)
   c.restore()
+  if(t>=180){c.restore();return}
   // The leading point of light lands on a physical volume behind the lens.
-  const p=ease(-.31,.045,delta),a=at(frame,500,t<180?235:357)
-  const b=orbit(w,h,t).arc(axis,top+(t<180?24:0),0)
+  const p=ease(-.31,.045,delta),a=at(frame,500,235)
+  const b=orbit(w,h,t).arc(axis,top+24,0)
   const X=mix(a[0],b.x,p),Y=mix(a[1],b.y,p),r=Math.min(w,h)
   alpha(c,ease(-.325,-.121,delta)*(1-ease(-.004,.251,delta)),()=>{
     c.globalCompositeOperation='screen'

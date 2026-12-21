@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,tab,response} from '../src/october/bindings.ts'
-import {origins,pace,answer,timeFor,pennant,center} from '../src/october/ribbons.ts'
+import {orbit,rows,annotated,bindings,folio,thickness,height,width,axis,release,original,leave,tab,response} from '../src/october/bindings.ts'
+import {origins,pace,answer,timeFor,pennant,center,rise} from '../src/october/ribbons.ts'
 import {at} from '../src/september/stage.ts'
 import {glass} from '../src/october/cupola.ts'
 import {doorway} from '../src/october/comparison.ts'
@@ -40,7 +40,7 @@ test('both passes through the glass follow its actual rim until it clears all fo
 })
 
 test('the red volume clears the shelf before turning and opens around one hinge',()=>{
-  const v=annotated[center]
+  const v=bindings.find(v=>v.index===original)
   assert.equal(v.width,thickness)
   assert.equal(v.base-v.top,height)
   const start=folio(163.3)
@@ -76,7 +76,7 @@ test('hundreds of distinct bindings respond in order and remain on their shelves
       assert.equal(response(v,v.arrival+1.2).z,v.z)
     }
   }
-  assert.ok(captions.eth.detailAt<release-1)
+  assert.ok(stageTime(ids.indexOf('eth'),captions.eth.detailAt)<release+1.3)
   for(const [w,h] of screens){
     const t=171.37,cam=orbit(w,h,t)
     const lit=bindings.filter(v=>{
@@ -110,22 +110,22 @@ test('reflected pages lift from their individual spines as the wave arrives',()=
 test('the returning wave strikes exactly fifty mapped silk roots before they unfurl',()=>{
   assert.equal(annotated.length,50)
   assert.deepEqual(bindings.filter(v=>jacket(v)===jacket(annotated[center])),[annotated[center]])
-  const detail=stageTime(ids.indexOf('bookmarks'),captions.bookmarks.detailAt)
+  const detail=stageTime(ids.indexOf('eth'),captions.eth.follow.detailAt)
   assert.ok(detail>Math.max(...annotated.map(v=>timeFor(v.index)))+.3)
   for(const v of annotated){
     const {x,top,index}=v
     assert.deepEqual([x,top],origins[index])
     if(index===center)continue
-    const t=answer+v.range/pace
+    const t=answer+v.echo/pace
     assert.ok(timeFor(index)>t&&timeFor(index)<t+.18)
     assert.ok(response(v,t+.08).stress>.70)
     const cam=orbit(1330,811,t)
-    const p=ring(cam,t,Math.atan2(top-424,x-axis))
+    const p=ring(cam,t,Math.atan2(top-424+rise,x-axis))
     const q=cam.arc(x,top,24)
     near(p.x,q.x);near(p.y,q.y)
   }
   for(const [w,h] of screens){
-    const t=199.36,cam=orbit(w,h,t)
+    const t=180.94,cam=orbit(w,h,t)
     for(const v of annotated){
       const a=pennant(v.index,t,0),p=cam.arc(v.x,v.top,v.z)
       const [x,y]=tab(cam,v,a.wind)(a.x,a.y,0)
@@ -139,10 +139,30 @@ test('the returning wave strikes exactly fifty mapped silk roots before they unf
 test('the returning volume stays attached to the same shelf through takeoff',()=>{
   const v=annotated[center]
   for(const [w,h] of screens){
-    const t=202.34,cam=orbit(w,h,t),pose=folioPose(w,h,t)
+    const t=leave,cam=orbit(w,h,t),pose=folioPose(w,h,t)
     const top=cam.arc(v.x,v.top,0),s=w/cam.frame.width
     near(pose.x-90*pose.unit*pose.ratio-.5*thickness*s,top.x)
     near(pose.y-112*pose.unit,top.y)
     near(pose.unit*230,(v.base-v.top)*s)
+  }
+})
+test('the camera climbs three tiers to the reaction without moving either book',()=>{
+  const v=bindings.find(v=>v.index===original),f=annotated[center]
+  assert.equal(v.x,f.x)
+  assert.equal(v.top-f.top,rise)
+  for(const [w,h] of screens){
+    let last=orbit(w,h,171)
+    for(let i=1;i<=431;i++){
+      const cam=orbit(w,h,171+i/60)
+      for(const u of [v,f]){
+        const a=cam.arc(u.x,u.top+80,u.z)
+        const b=last.arc(u.x,u.top+80,u.z)
+        if(a.y<1.05*h&&a.y>=-.05*h)assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.031*h)
+      }
+      last=cam
+    }
+    const start=orbit(w,h,177)
+    assert.ok(start.arc(v.x,v.top,0).y>h)
+    assert.equal(start.reaction,true)
   }
 })

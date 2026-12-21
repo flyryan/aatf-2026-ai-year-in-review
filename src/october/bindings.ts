@@ -3,36 +3,38 @@ import {travel} from '../september/camera.ts'
 import {at,rand} from '../september/stage.ts'
 import {room} from './studio.ts'
 import {type Mark} from './cupola.ts'
-import {origins,center,answer,pace} from './ribbons.ts'
+import {origins,center,answer,pace,rise} from './ribbons.ts'
 
 // The shelf has a radius and a depth. Its fifty silk registration marks
 // are in arc length and elevation, the same coordinates used by the books.
 export const radius=4200,axis=524,target=488,base=600,pitch=230
 export const interval=950,tiers=8,bays=3
-export const release=168.2,leave=202.34
+export const release=168.2,leave=182.7,original=-2
+export const sightline=(t:number)=>target-rise*ease(171.56,177.13,t)
 export function hall(w:number,h:number,t:number){
-  const reaction=t>185
-  const zoom=reaction?travel(t,[[194,.927],[195.18,2.71],[196.24,1.9],[197.75,1.07],[199.29,.998],[201.36,1.078],[202.27,1.28],[203.39,1.87]]):
-    travel(t,[[163.01,1.73],[163.62,1.95],[164.11,2.4],[164.59,2.28],[165.43,2.23],[166.65,1.86],[167.84,1.58],[168.2,1.61],[168.62,.99],[169.52,.661],[171.14,.484],[172.1,.507],[173.95,.658]])
-  return room(w,h,axis,target,881,703,zoom,.704,.509,.626)
+  const zoom=travel(t,[[163.01,1.73],[163.62,1.95],[164.11,2.4],[164.59,2.28],[165.43,2.23],
+    [166.65,1.86],[167.84,1.58],[168.2,1.61],[168.62,.99],[169.52,.661],[171.14,.484],
+    [172.1,.495],[174.3,.822],[175.63,1.41],[177.38,2.6],[178.32,1.9],[179.92,1.058],
+    [181,.982],[182.03,1.04],[leave,1.28],[183.75,1.87]])
+  return room(w,h,axis,sightline(t),881,703,zoom,.704,.509,.626)
 }
-export const binding=(w:number,h:number,t:number)=>at(hall(w,h,t),axis,target)
+export const binding=(w:number,h:number,t:number)=>at(hall(w,h,t),axis,sightline(t))
 
 export function orbit(w:number,h:number,t:number){
-  const frame=hall(w,h,t)
-  const [cx,cy]=at(frame,axis,target)
-  const reaction=t>185
-  const yaw=reaction?travel(t,[[194,-.12],[195.13,-.052],[197.43,.19],[199.85,.036],[201.3,-.067],[202.34,0]]):
-    travel(t,[[163.04,.22],[164.74,.074],[166.77,-.166],[168.24,-.063],[169.41,.056],[171.51,.168],[174,-.27]])
-  const tilt=reaction?travel(t,[[194,.104],[195.23,.073],[197.04,.149],[200.62,.032],[202.34,0]]):
-    travel(t,[[163.1,.089],[164.49,.04],[166.15,.026],[168.06,-.073],[171.07,.119],[174,.13]])
+  const frame=hall(w,h,t),look=sightline(t)
+  const [cx,cy]=at(frame,axis,look)
+  const reaction=t>=176
+  const yaw=travel(t,[[163.04,.22],[164.74,.074],[166.77,-.166],[168.24,-.063],[169.41,.056],
+    [171.51,.168],[174.9,-.22],[177.31,-.052],[179.57,.138],[181.61,-.067],[leave,0]])
+  const tilt=travel(t,[[163.1,.089],[164.49,.04],[166.15,.026],[168.06,-.073],[171.07,.119],
+    [174.2,.178],[177.3,.073],[179.1,.139],[181.6,.032],[leave,0]])
   const focal=Math.min(w*1.28,h*1.21,Math.max(w*.78,h*.68))
   const distance=focal*frame.width/w
   const sy=Math.sin(yaw),by=Math.cos(yaw),sx=Math.sin(tilt),bx=Math.cos(tilt)
-  const eyeY=target-distance*sx
+  const eyeY=look-distance*sx
   // Project true 3D positions separately from points on the curve.
   function flat(x:number,y:number,z:number):Mark{
-    x-=axis;y-=target
+    x-=axis;y-=look
     const d=x*sy+z*by
     const depth=distance-d*bx+y*sx
     const k=focal/Math.max(1,depth)
@@ -47,13 +49,14 @@ export function orbit(w:number,h:number,t:number){
 export type Orbit=ReturnType<typeof orbit>
 export type Volume={
   x:number,top:number,base:number,width:number,z:number,index:number,skin:number,
-  serial:number,arrival:number,range:number
+  serial:number,arrival:number,range:number,echo:number
 }
 function volumes(row:number,bay:number){
   const bottom=base+row*pitch
   const mid=axis+interval*bay
   const marks=origins.map(([x,y],index)=>({x,y,index})).filter(p=>
     bay===0&&p.y<bottom&&p.y>bottom-pitch)
+  if(!row&&!bay)marks.push({x:axis,y:424,index:original})
   const seed=(row+tiers)*611+(bay+bays)*72
   const points:{x:number,y:number,index:number}[]=[]
   const left=mid-interval/2+13,right=mid+interval/2-13
@@ -72,10 +75,11 @@ function volumes(row:number,bay:number){
   return points.map<Volume>(({x,y,index},i)=>{
     const serial=seed+i
     const dx=Math.min(x-(points[i-1]?.x??2*left-x),(points[i+1]?.x??2*right-x)-x)
-    const width=index===center?34:dx-2
+    const hero=index===center||index===original
+    const width=hero?34:dx-2
     const range=Math.hypot(x-axis,y-424)
-    return {x,top:y,base:bottom,width,index,z:index===center?0:rand(serial+214)*14-7,
-      skin:Math.floor(rand(serial+109)*20),serial,arrival:release+range/548,range}
+    return {x,top:y,base:bottom,width,index,z:hero?0:rand(serial+214)*14-7,
+      skin:Math.floor(rand(serial+109)*20),serial,arrival:release+range/548,range,echo:Math.hypot(x-axis,y-424+rise)}
   })
 }
 export const rows=Array.from({length:tiers*2+1},(_,j)=>{
@@ -90,9 +94,9 @@ export const annotated=origins.map((_,i)=>bindings.find(v=>v.index===i)!)
 // A travelling disturbance rolls through intact volumes. Its reflection
 // on the return pass reaches only the part of the wall that carries silk.
 export function response(v:Volume,t:number){
-  const reaction=t>185
-  const dt=reaction?t-(answer+v.range/pace):t-v.arrival
-  const power=reaction?.78*(1-ease(488,921,v.range)):1
+  const reaction=t>=176
+  const dt=reaction?t-(answer+v.echo/pace):t-v.arrival
+  const power=reaction?.78*(1-ease(488,921,v.echo)):1
   const recoil=dt<=0||dt>1.1?0:power*Math.sin(dt*19)*Math.exp(-dt*5.16)
   const stress=power*pulse(dt,.052,.127)
   const z=v.z-22*recoil

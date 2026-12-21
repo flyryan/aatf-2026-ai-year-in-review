@@ -4,7 +4,7 @@ import {point} from './cupola.ts'
 import {type Orbit,type Volume,release,axis,folio} from './bindings.ts'
 import {glow} from './light.ts'
 import {type Visible} from './cases.ts'
-import {center,timeFor,answer,pace} from './ribbons.ts'
+import {center,timeFor,answer,pace,rise} from './ribbons.ts'
 
 // One pulse travels through the entire wall on the announcement. A
 // smaller echo a few days later marks just one researcher's volumes.
@@ -12,7 +12,7 @@ export const linked=(v:Volume)=>v.range>=108&&v.range<=728&&rand(v.serial+17)>=.
 export const ignite=(v:Volume)=>164.96+v.range/330+.135*rand(v.serial*13)
 export function ring(cam:Orbit,t:number,angle:number,offset=0){
   const r=cam.reaction?(t-answer)*pace:(t-release)*548
-  return cam.arc(axis+Math.cos(angle)*(r+offset),(cam.reaction?424:501)+Math.sin(angle)*(r+offset),24)
+  return cam.arc(axis+Math.cos(angle)*(r+offset),(cam.reaction?424-rise:501)+Math.sin(angle)*(r+offset),24)
 }
 const seal=(cam:Orbit)=>{
   const p=folio(cam.t)
@@ -94,11 +94,10 @@ function lamps(c:C,cam:Orbit,list:Visible[]){
   const {t,reaction}=cam,source=glow()
   const heads=new Path2D(),pins=new Path2D()
   for(const {k,v,anchor:{x,y},stress,dt} of list){
-    if(v.index===center)continue
+    if(reaction&&v.index===center)continue
     if(x<-120*k||x>cam.w+120*k||y<-120*k||y>cam.h+120*k)continue
     const tag=v.index>=0?timeFor(v.index):228
-    const lit=reaction?1-ease(194.38,195.34,t)+windowed(t,tag-.05,tag+.16,tag+.28,tag+.91):
-      1-ease(171.81,173.7,t)
+    const lit=1-ease(174.43,177.56,t)+windowed(t,tag-.05,tag+.16,tag+.28,tag+.91)
     const flame=reaction?pulse(t,tag+.041,.171):pulse(t,ignite(v)+.48,.165)
     const early=!reaction&&v.range>=108&&v.range<=728&&rand(v.serial+17)>=.33?
       ease(.392,.52,t-ignite(v)):0
@@ -141,7 +140,7 @@ export function flash(c:C,cam:Orbit){
   const peak=pulse(dt,.084,.081),tail=pulse(dt,.24,.461)
   const power=(reaction?.56:1)*(peak+.36*tail)
   const m=folio(t)
-  const p=reaction?cam.arc(axis,424,22):cam.flat(...m.page(.88*(1-ease(-.01,.357,dt)),.536,3,m.opening*.68))
+  const p=reaction?cam.arc(axis,424-rise,22):cam.flat(...m.page(.88*(1-ease(-.01,.357,dt)),.536,3,m.opening*.68))
   const s=(reaction?.276:1)*cam.focal/p.depth
   alpha(c,power,()=>{
     c.globalCompositeOperation='screen'

@@ -3,22 +3,24 @@ import assert from 'node:assert/strict'
 import {arcticFrame,curtainEdge} from '../src/october/sky/aurora.ts'
 import {at} from '../src/september/stage.ts'
 import {pennant,origins,timeFor,center} from '../src/october/ribbons.ts'
-import {change,folioPose,fabric,hem} from '../src/october/folio.ts'
+import {fabric,hem} from '../src/october/polar.ts'
+import {doorway,instruments} from '../src/october/comparison.ts'
+import {change,folioPose} from '../src/october/folio.ts'
 
 test('one volume leads the other 49, each ribbon anchored to its own spine',()=>{
   assert.equal(origins.length,50)
   assert.equal(new Set(origins.map(o=>o.join(','))).size,50)
-  assert.equal(timeFor(center),194.95)
-  assert.equal(origins.filter((_,i)=>pennant(i,195.55,0).out>0).length,1)
+  assert.ok(Math.abs(timeFor(center)-177.35)<1e-8)
+  assert.equal(origins.filter((_,i)=>pennant(i,177.95,0).out>0).length,1)
   for(const [i,[x,y]] of origins.entries()){
-    for(let t=194.91;t<202.93;t+=.17){
+    for(let t=177.31;t<182.68;t+=.17){
       const p=pennant(i,t,0)
       assert.equal(x,p.x)
       assert.equal(y,p.y)
     }
-    const {out,y:tip}=pennant(i,199.75,1)
+    const {out,y:tip}=pennant(i,181.15,1)
     assert.equal(out,1)
-    assert.ok(tip>y&&tip<744)
+    assert.ok(tip>y&&tip<54)
   }
 })
 test('the cover hides the switch to Skunky’s desk even on a wide or tall display',()=>{
@@ -28,14 +30,17 @@ test('the cover hides the switch to Skunky’s desk even on a wide or tall displ
       assert.ok(x-82*unit*ratio<0&&x+82*unit*ratio>w)
       assert.ok(y-104*unit<0&&y+104*unit>h)
     }
-    for(const t of [204.1,204.7,205.3]){
-      const [x,y]=fabric(w,h,t,0)
-      assert.ok(x>.36*w&&x<.77*w&&y>.45*h)
+    for(const t of [203.91,204.1,204.44]){
+      const {frame}=doorway(w,h,t-10)
+      const angle=2*Math.PI*(instruments[1].score/100-.25)
+      const [x,y]=at(frame,655+119*Math.cos(angle),357+119*Math.sin(angle))
+      const [X,Y]=hem(w,h,t)(0)
+      assert.ok(Math.hypot(X-x,Y-y)<.1)
     }
   }
 })
 
-test('the silk leaves the book and joins the moving edge of the northern lights',()=>{
+test('the signal leaves the science dial and joins the moving edge of the northern lights',()=>{
   for(const [w,h] of [[390,844],[1280,720],[1024,915],[2090,768]]){
     const opened=hem(w,h,203.91)
     assert.deepEqual(opened(0),fabric(w,h,203.91,0))

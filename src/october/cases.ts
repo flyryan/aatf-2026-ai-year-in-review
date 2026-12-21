@@ -4,7 +4,7 @@ import {type Mark,point} from './cupola.ts'
 import {polygon} from './studio.ts'
 import {panel} from './stacks.ts'
 import {center} from './ribbons.ts'
-import {type Orbit,type Volume,axis,interval,pitch,leave,rows,response} from './bindings.ts'
+import {type Orbit,type Volume,axis,interval,pitch,leave,original,rows,response} from './bindings.ts'
 
 // Sample only the leather faces, never the painted shelves or shadows.
 // Atlas bounds in the 1000 × 750 illustration.
@@ -77,7 +77,7 @@ function register(c:Orbit){
   for(const {sections} of rows){
     for(const section of sections){
       for(const v of section){
-        if(v.index===center&&(!c.reaction||c.t>=leave))continue
+        if(v.index===original||(v.index===center&&c.t>=leave))continue
         const value=response(v,c.t)
         const anchor=c.arc(v.x+value.lean*.56,v.top+(v.base-v.top)*.44,value.z)
         if(anchor.depth<20)continue
