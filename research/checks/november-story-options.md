@@ -1,5 +1,13 @@
 # November 2026 · Story selections
 
+**December 21 edit · 29 stories in 31 shots · 6:04**
+
+The current [shooting order](../outline/11.json) gives each visit to Jensen Huang’s desk eight more seconds. The Megaspeed investigation comes before the nameplate leaves. On the second visit, the camera travels from the telephone to the empty holder. The nameplate returns once.
+
+**45 · November 25 · Neuralink’s pivotal study** takes eight seconds just before Ben’s arcade. In a [November 23 demonstration](https://www.youtube.com/watch?v=05EgtB4L8x4), Billy controlled two joysticks and twelve buttons through an implanted interface. Neuralink [announced FDA authorization for the LINK trial](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/) two days later. The implant remained experimental. The last two lights land on Ben’s switches. The family story shows who could build games that worked with those switches.
+
+## Original selection and timing estimates
+
 **28 stories in 30 shots.** Keep 01–25, 27, 33 and 38. The running order below proposes **5:40**. The same selections take **6:15** with the original estimates. Picks 24 and 38 each have two dates, so their stories return later in the month. The numbers match the review notebook.
 
 | Section | Proposed | Original | What changes |

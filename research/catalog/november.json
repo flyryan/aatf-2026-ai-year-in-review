@@ -1,0 +1,284 @@
+[
+  {
+    "key": "codex-voice",
+    "month": 11,
+    "date": "2026-11-03",
+    "title": "Two OpenAI staffers used Astra to design a voice device for Codex in under a week",
+    "detail": "They worked on it alongside their regular jobs. GPT-6 Astra designed the case, the circuit board and the software. A manufacturer built the prototypes later.",
+    "source": "https://openai.com/index/accelerating-engineering-for-the-physical-world/",
+    "sourceLabel": "OpenAI",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-11-04&category=social#item-83a6f5584059"
+  },
+  {
+    "key": "linux-repairs",
+    "month": 11,
+    "date": "2026-11-04",
+    "title": "An OpenAI model proposed fixes for 948 flaws in Linux",
+    "detail": "The model found and reproduced the flaws during an October test. The flaws could give a local user administrator privileges. OpenAI reported the results on November 4. Researchers still had to review the proposed fixes.",
+    "source": "https://openai.com/index/a-thousand-fewer-paths-to-root/",
+    "sourceLabel": "OpenAI",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-11-05&category=news#item-c0b0724b50cc"
+  },
+  {
+    "key": "diode",
+    "month": 11,
+    "date": "2026-11-09",
+    "title": "Three devices Claude designed worked on the first circuit boards",
+    "detail": "Engineers at Diode built a speakerphone, a voice hub and a handheld virtual pet from Claude Fable 5.2’s designs. Each circuit board was ready to manufacture in less than a day. All three worked without a revision.",
+    "source": "https://www.anthropic.com/research/claude-electronics-design",
+    "sourceLabel": "Anthropic",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Launch": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-12&category=reddit#item-f7ff8adc7bcd"
+  },
+  {
+    "key": "paris-call",
+    "month": 11,
+    "date": "2026-11-09",
+    "title": "AI labs pledged to build safeguards that could halt their own training runs",
+    "detail": "The Paris Call covered training and internal use. Separately, OpenAI described a control that could stop output from a research job within 35 seconds.",
+    "source": "https://www.elysee.fr/en/emmanuel-macron/2026/11/10/paris-call-for-ai-safety-and-security",
+    "sourceLabel": "Élysée",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "OpenAI": "https://openai.com/index/control-room/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-11&category=news#item-f6bb4eda91e1",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-11-10&category=news#item-38a6602cadd5"
+    ]
+  },
+  {
+    "key": "apollo2",
+    "month": 11,
+    "date": "2026-11-10",
+    "title": "Apollo 2 packed car parts correctly 96% of the time in a Mercedes-Benz trial",
+    "detail": "Gemini Robotics 2.5 guided the humanoid as it picked up metal brackets and packed them in order. The trial ran on two working production lines, in Hungary and Germany.",
+    "source": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+    "sourceLabel": "Google DeepMind",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-11-11&category=social#item-9d2f9e3f94b4"
+  },
+  {
+    "key": "freelance",
+    "month": 11,
+    "date": "2026-11-10",
+    "title": "Claude matched professional work on 99 of 240 freelance projects in a test",
+    "detail": "Experts compared submissions with work clients had paid for. A year ago, the best AI met that standard on 2.5% of the projects. On the same Remote Labor Index, Fable 5.2 met it on 41.25%.",
+    "source": "https://labs.scale.com/leaderboard/rli",
+    "sourceLabel": "Scale Labs",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "November report": "https://the-decoder.com/anthropics-fable-5-2-completes-41-percent-of-real-freelance-jobs-up-from-2-5-percent-a-year-ago/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-11&category=news#item-121cf62fd206"
+  },
+  {
+    "key": "faa",
+    "month": 11,
+    "date": "2026-11-10",
+    "title": "The FAA said AI rerouting saved ten minutes per flight near Washington",
+    "detail": "Specialists reviewed each proposed change. The US Federal Aviation Administration credited the system with helping reroute 180 flights, saving ten minutes per flight on average. The FAA announced plans to expand it to all 22 US air traffic centers.",
+    "source": "https://www.faa.gov/newsroom/statements/general-statements",
+    "sourceLabel": "FAA",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Ars Technica": "https://arstechnica.com/ai/2026/11/faa-expands-ai-advice-to-manage-air-traffic-congestion-across-entire-us-airspace/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-13&category=news#item-980c10cf41cb"
+  },
+  {
+    "key": "hydrogen",
+    "month": 11,
+    "date": "2026-11-12",
+    "title": "Google brought Gemini 4 Hydrogen to Search",
+    "detail": "Google introduced Hydrogen on November 12. It was the first of two Gemini 4 releases six days apart.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/",
+    "sourceLabel": "Hydrogen",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-11-13&category=social#item-9ad8d546ca34"
+  },
+  {
+    "key": "nvidia-departure",
+    "month": 11,
+    "date": "2026-11-12",
+    "title": "Why Jensen Huang resigned as NVIDIA’s CEO",
+    "detail": "US authorities investigated whether Singapore’s Megaspeed had diverted NVIDIA chips to China. In a later filing, NVIDIA said its board questioned Jensen Huang’s candor about his ties to a former Megaspeed executive. NVIDIA announced his resignation on November 12.",
+    "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/",
+    "sourceLabel": "NVIDIA departure",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Board account, pages 30–31": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf#page=32",
+      "Commerce and Justice": "https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation",
+      "November 11 Senate letter": "https://www.banking.senate.gov/wp-content/uploads/2026/12/20261111_warren_coons_letter_to_wh_commerce_state_re_nvidia_record_retentionpdf.pdf"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-13&category=news#item-f3c30d7d52b7"
+  },
+  {
+    "key": "astra-arc",
+    "month": 11,
+    "date": "2026-11-17",
+    "title": "GPT-6.2 Astra scored 100% on ARC-AGI-3 with OpenAI’s adapter",
+    "detail": "The adapter let Astra carry its reasoning from move to move. At the same level of effort, the model scored 56.5% in the standard setup. The windmill is our illustration of the progress from March to November. December’s competition had different rules.",
+    "source": "https://arcprize.org/results/openai-gpt-6-2-astra",
+    "sourceLabel": "ARC Prize",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Adapter": "https://arcprize.org/blog/astra",
+      "Competition": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-18&category=reddit#item-bccd33e4ff06"
+  },
+  {
+    "key": "multiplier",
+    "month": 11,
+    "date": "2026-11-18",
+    "title": "AI cut one calculation on OpenAI’s chip from two clock cycles to one",
+    "detail": "OpenAI described how its models redesigned a multiplier on June’s Jalapeño chip. That circuit also took about 15% less space. The speedup applies to the multiplier.",
+    "source": "https://openai.com/index/advancing-chip-design-with-our-models/",
+    "sourceLabel": "OpenAI",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-11-19&category=news#item-2297b6ce9627"
+  },
+  {
+    "key": "nvidia-return",
+    "month": 11,
+    "date": "2026-11-23",
+    "title": "NVIDIA brought Jensen Huang back eleven days later",
+    "detail": "President Trump urged Huang’s return. Senior White House staff assured NVIDIA through its lawyers that the government saw no national security risk in reinstating him. The board voted unanimously to bring him back on November 22 and announced it the next day.",
+    "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/",
+    "sourceLabel": "Return",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Board account, pages 30–31": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf#page=32",
+      "Trump on the return": "https://www.cbsnews.com/news/nvidia-jensen-huang-trump-comment-national-security-risk/",
+      "Attorney general’s statement": "https://abcnews.com/politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-24&category=news#item-8739a8649ee8"
+  },
+  {
+    "key": "kepler",
+    "month": 11,
+    "date": "2026-11-24",
+    "title": "Two amateur astronomers used AI to spot the same star dimming every 13.8 days",
+    "detail": "OpenAI engineer Kevin Bond and Kuber Mehta independently spotted the pattern in Kepler data with Codex. A planet crossing in front of the star could explain it. Astronomers still need to check.",
+    "source": "https://openai.com/index/searching-for-distant-planets-with-astra/",
+    "sourceLabel": "OpenAI",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "The Decoder": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-25&category=social#item-8331c79ba55d"
+  },
+  {
+    "key": "starmind",
+    "month": 11,
+    "date": "2026-11-25",
+    "title": "SpaceX won conditional approval for up to a million computing satellites",
+    "detail": "In October, Google and Planet Labs sent one prototype into orbit. It sent a haiku back. On November 25, the FCC gave SpaceX conditional approval for a separate network called Starmind. One million satellites is the upper limit of the proposal.",
+    "source": "https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf",
+    "sourceLabel": "FCC order",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Ars Technica": "https://arstechnica.com/space/2026/11/the-fcc-has-authorized-spacex-to-deploy-1-million-satellites/",
+      "October launch": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/",
+      "October haiku": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/",
+      "December plan": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-26&category=news#item-8e9de06a2e6c"
+  },
+  {
+    "key": "messages-rust",
+    "month": 11,
+    "date": "2026-11-25",
+    "title": "Claude helped cut CPU use per request by about 70%",
+    "detail": "Claude drafted the core of Anthropic’s Messages API in Rust in about a week. Engineers tested the rewrite against real traffic. The comparison measures how much CPU time it took to serve one request.",
+    "source": "https://www.anthropic.com/research/migrating-api-to-rust",
+    "sourceLabel": "Anthropic",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-11-26&category=social#item-15aa6b844db0"
+  },
+  {
+    "key": "tidal",
+    "month": 11,
+    "date": "2026-11-25",
+    "title": "96% of the tracks Tidal flagged as entirely AI-generated went unplayed for three months",
+    "detail": "Tidal had flagged about 27 million tracks. On November 25, the company announced it would stop accepting fully AI-generated music on December 9.",
+    "source": "https://tidal.com/magazine/article/ai-music-is-banned/1-99745",
+    "sourceLabel": "Tidal",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-11-26&category=news#item-2e1f2482fb7c"
+  },
+  {
+    "key": "neuralink-link",
+    "month": 11,
+    "date": "2026-11-25",
+    "title": "The FDA authorized Neuralink to run a pivotal trial of its brain implant",
+    "detail": "On November 23, Neuralink showed Billy, a participant with paralysis, playing GTA VI. Software translated his intended movements into commands for two joysticks and 12 buttons. Two days later, the company announced FDA authorization for what it called the first US pivotal trial of an implanted brain-computer interface. The trial would test whether people with severe paralysis from ALS could safely control digital devices. The implant remained experimental.",
+    "source": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+    "sourceLabel": "Neuralink · LINK trial",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Billy’s demonstration": "https://www.youtube.com/watch?v=05EgtB4L8x4",
+      "How the implant works": "https://neuralink.com/technology/",
+      "Device control trials": "https://neuralink.com/trials/device-control/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-26&category=reddit#item-4b09e7f76c76",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-11-21&category=reddit#item-f675d0e44d6a"
+    ]
+  },
+  {
+    "key": "switched-games",
+    "month": 11,
+    "date": "2026-11-26",
+    "title": "Ari used Claude to build a free arcade his brother Ben could play with two switches",
+    "detail": "Ben loved Wii Golf until he lost the use of his hands. His brother Ari had no programming background. Over two years, he used Claude to build games and tested them with Ben. Every time something got in Ben’s way, the family added a rule for future games. They made the games and the rules free to use. On November 26, Ari shared a video of Ben sinking a hole in one.",
+    "source": "https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/",
+    "sourceLabel": "Family’s video",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "Meet the family": "https://switchedgames.org/aboutus.html",
+      "Source code": "https://github.com/NARBEHOUSE/Ben-s-Software-",
+      "Games": "https://www.switchedgames.org/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035"
+  },
+  {
+    "key": "bank-pizzas",
+    "month": 11,
+    "date": "2026-11-27",
+    "title": "An AI agent paid for nine mini pizzas by bank transfer",
+    "detail": "In a UK trial, the customer authorized the agent to order food within a bank spending limit. The agent placed the order and paid directly from the account without a card. The Guardian reported the trial on November 27.",
+    "source": "https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/",
+    "sourceLabel": "TrueLayer",
+    "confidence": "primary",
+    "tier": 1,
+    "links": {
+      "The Guardian": "https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-28&category=news#item-1ae155b1d2a8"
+  }
+]

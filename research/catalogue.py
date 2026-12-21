@@ -121,9 +121,11 @@ def compile_outline():
             # month. The reading budget still applies to each visit.
             repeats = ('option' in point and
                        sum(b['film'].get('option') == point['option'] for b in sequence) > 1)
-            assert point['order']==i and point['seconds']>=(5 if repeats else 6) and point['move']
-            # Leave at least 1.5 seconds for orientation before estimating reading speed.
-            assert len(point['line'].split())*60 <= 150*(point['seconds']-1.5), point
+            # The November montage carries one continuous camera and shade
+            # across the short visits. Each still has a separate reading budget.
+            floor,settle = (3,.8) if m.get('montage') else (5 if repeats else 6,1.5)
+            assert point['order']==i and point['seconds']>=floor and point['move']
+            assert len(point['line'].split())*60 <= 150*(point['seconds']-settle), point
             point['start'] = cursor
             cursor += point['seconds']
             point['end'] = cursor

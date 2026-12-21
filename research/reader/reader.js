@@ -203,11 +203,15 @@
         get("spoken").classList.toggle("noCaption",!cue);
       }
     }else if(shot.clock){
-      const state=fermatAt(at-shot.start);
+      // The inline clock follows the two passes in the November film.
+      // The separate, interactive replay below runs at a fixed 30 hours/s.
+      const t=at-shot.start, november=t>=5.5;
+      const hours=november?30*Math.min(1,(t-5.5)/2.2):264*Math.max(0,Math.min(1,(t-1)/3.3));
+      const state={hours,november,phase:t>=8?"done":november?"november":t>=4.3?"hold":"september"};
       const caption=shot.line.split("\n")[state.phase==="done"?1:0];
       if(get("spoken").textContent!==caption)get("spoken").textContent=caption;
       positionHand("play-",state);
-      const label=state.phase==="rewind"?"Rewinding":(state.november?"Nov":"Sep")+" · "+Math.floor(state.hours+1e-7)+" h";
+      const label=(state.november?"Nov":"Sep")+" · "+Math.floor(state.hours+1e-7)+" h";
       if(get("watchLabel").textContent!==label)get("watchLabel").textContent=label;
     }
     const now=Math.floor(at);

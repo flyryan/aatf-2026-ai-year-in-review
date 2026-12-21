@@ -1,17 +1,17 @@
 {
   "summary": {
-    "inCopy": 205,
-    "selected": 411,
-    "stories": 465,
+    "inCopy": 224,
+    "selected": 428,
+    "stories": 484,
     "prior": 99,
-    "words": 10626,
-    "scenes": 187,
-    "daily": 455,
-    "links": 479,
-    "firsthand": 447,
-    "sources": 625,
-    "guidedScenes": 124,
-    "guidedSeconds": 1307,
+    "words": 11841,
+    "scenes": 206,
+    "daily": 474,
+    "links": 502,
+    "firsthand": 466,
+    "sources": 679,
+    "guidedScenes": 150,
+    "guidedSeconds": 1611,
     "through": "2026-12-15"
   },
   "records": [
@@ -8350,6 +8350,44 @@
       "place": "More dates"
     },
     {
+      "id": "codex-voice",
+      "date": "2026-11-03",
+      "month": 11,
+      "topic": "Agents & software",
+      "title": "Two OpenAI staffers used Astra to design a voice device for Codex in under a week",
+      "detail": "They worked on it alongside their regular jobs. GPT-6 Astra designed the case, the circuit board and the software. A manufacturer built the prototypes later.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/accelerating-engineering-for-the-physical-world/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-04&category=social#item-83a6f5584059"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "linux-repairs",
+      "date": "2026-11-04",
+      "month": 11,
+      "topic": "Security & safety",
+      "title": "An OpenAI model proposed fixes for 948 flaws in Linux",
+      "detail": "The model found and reproduced the flaws during an October test. The flaws could give a local user administrator privileges. OpenAI reported the results on November 4. Researchers still had to review the proposed fixes.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/a-thousand-fewer-paths-to-root/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-05&category=news#item-c0b0724b50cc"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "m102",
       "date": "2026-11-04",
       "month": 11,
@@ -8426,17 +8464,45 @@
       "place": "More dates"
     },
     {
+      "id": "paris-call",
+      "date": "2026-11-09",
+      "month": 11,
+      "topic": "Security & safety",
+      "title": "AI labs pledged to build safeguards that could halt their own training runs",
+      "detail": "The Paris Call covered training and internal use. Separately, OpenAI described a control that could stop output from a research job within 35 seconds.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Élysée",
+          "url": "https://www.elysee.fr/en/emmanuel-macron/2026/11/10/paris-call-for-ai-safety-and-security"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/control-room/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-11&category=news#item-f6bb4eda91e1",
+        "https://news.aatf.ai/?date=2026-11-10&category=news#item-38a6602cadd5"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "s56",
       "date": "2026-11-09",
       "month": 11,
       "topic": "Mathematics",
-      "title": "Anthropic repeated its Fermat formalization in 30 hours, down from 264",
-      "detail": "Anthropic reported a 30-hour formalization of Fermat’s Last Theorem after September’s 264-hour effort. The new run used a different model, coordination method and less human guidance. It announced Fable 5.2 and Mythos 5.2 the same day.",
+      "title": "Claude agents formalized Fermat’s Last Theorem in 30 hours, down from 264",
+      "detail": "Andrew Wiles had already proved the theorem. The task was to translate a proof into a form a computer could check. A team of Claude agents took 11 days in September. In November, 1,000 Fable 5.2 agents did it in 30 hours with less human guidance.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Anthropic",
           "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        },
+        {
+          "label": "September",
+          "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
         }
       ],
       "archive": [
@@ -8450,17 +8516,22 @@
       "date": "2026-11-09",
       "month": 11,
       "topic": "Robots & transport",
-      "title": "Five examples per task raised NVIDIA’s robot success rate from 40% to 95%",
-      "detail": "NVIDIA tested GR00T 2 on 50 tasks the target robot had never practiced. It succeeded in 40% of trials with instructions alone. After 30 minutes of additional training, one example per task brought success to 71% and five to 95%.",
+      "title": "Five examples per task raised a robot’s success rate from 40% to 95%",
+      "detail": "NVIDIA tested GR00T 2 on 50 tasks the robot had never performed. With instructions alone, it succeeded in 40% of trials. Watching one demonstration per task raised that to 71%. With five, it reached 95%.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "NVIDIA research",
           "url": "https://research.nvidia.com/labs/gear/gr00t-2/"
+        },
+        {
+          "label": "Launch",
+          "url": "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-11-11&category=news#item-6a02df9c6ae6"
+        "https://news.aatf.ai/?date=2026-11-11&category=news#item-6a02df9c6ae6",
+        "https://news.aatf.ai/?date=2026-11-10&category=reddit#item-913710c1c75f"
       ],
       "place": "Chapter"
     },
@@ -8482,6 +8553,48 @@
         "https://news.aatf.ai/?date=2026-11-10&category=news#item-9b91a04d899a"
       ],
       "place": "Research"
+    },
+    {
+      "id": "diode",
+      "date": "2026-11-09",
+      "month": 11,
+      "topic": "Chips & power",
+      "title": "Three devices Claude designed worked on the first circuit boards",
+      "detail": "Engineers at Diode built a speakerphone, a voice hub and a handheld virtual pet from Claude Fable 5.2’s designs. Each circuit board was ready to manufacture in less than a day. All three worked without a revision.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/research/claude-electronics-design"
+        },
+        {
+          "label": "Launch",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-12&category=reddit#item-f7ff8adc7bcd"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "apollo2",
+      "date": "2026-11-10",
+      "month": 11,
+      "topic": "Robots & transport",
+      "title": "Apollo 2 packed car parts correctly 96% of the time in a Mercedes-Benz trial",
+      "detail": "Gemini Robotics 2.5 guided the humanoid as it picked up metal brackets and packed them in order. The trial ran on two working production lines, in Hungary and Germany.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-11&category=social#item-9d2f9e3f94b4"
+      ],
+      "place": "Chapter"
     },
     {
       "id": "w77",
@@ -8522,6 +8635,102 @@
       "place": "Research"
     },
     {
+      "id": "freelance",
+      "date": "2026-11-10",
+      "month": 11,
+      "topic": "Evaluation",
+      "title": "Claude matched professional work on 99 of 240 freelance projects in a test",
+      "detail": "Experts compared submissions with work clients had paid for. A year ago, the best AI met that standard on 2.5% of the projects. On the same Remote Labor Index, Fable 5.2 met it on 41.25%.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Scale Labs",
+          "url": "https://labs.scale.com/leaderboard/rli"
+        },
+        {
+          "label": "November report",
+          "url": "https://the-decoder.com/anthropics-fable-5-2-completes-41-percent-of-real-freelance-jobs-up-from-2-5-percent-a-year-ago/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-11&category=news#item-121cf62fd206"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "faa",
+      "date": "2026-11-10",
+      "month": 11,
+      "topic": "Robots & transport",
+      "title": "The FAA said AI rerouting saved ten minutes per flight near Washington",
+      "detail": "Specialists reviewed each proposed change. The US Federal Aviation Administration credited the system with helping reroute 180 flights, saving ten minutes per flight on average. The FAA announced plans to expand it to all 22 US air traffic centers.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "FAA",
+          "url": "https://www.faa.gov/newsroom/statements/general-statements"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/11/faa-expands-ai-advice-to-manage-air-traffic-congestion-across-entire-us-airspace/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-13&category=news#item-980c10cf41cb"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "hydrogen",
+      "date": "2026-11-12",
+      "month": 11,
+      "topic": "Models",
+      "title": "Google brought Gemini 4 Hydrogen to Search",
+      "detail": "Google introduced Hydrogen on November 12. It was the first of two Gemini 4 releases six days apart.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Hydrogen",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-Hydrogen/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-13&category=social#item-9ad8d546ca34"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "nvidia-departure",
+      "date": "2026-11-12",
+      "month": 11,
+      "topic": "Work & business",
+      "title": "Why Jensen Huang resigned as NVIDIA’s CEO",
+      "detail": "US authorities investigated whether Singapore’s Megaspeed had diverted NVIDIA chips to China. In a later filing, NVIDIA said its board questioned Jensen Huang’s candor about his ties to a former Megaspeed executive. NVIDIA announced his resignation on November 12.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "NVIDIA departure",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/"
+        },
+        {
+          "label": "Board account, pages 30–31",
+          "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf#page=32"
+        },
+        {
+          "label": "Commerce and Justice",
+          "url": "https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation"
+        },
+        {
+          "label": "November 11 Senate letter",
+          "url": "https://www.banking.senate.gov/wp-content/uploads/2026/12/20261111_warren_coons_letter_to_wh_commerce_state_re_nvidia_record_retentionpdf.pdf"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-13&category=news#item-f3c30d7d52b7"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "m99",
       "date": "2026-11-13",
       "month": 11,
@@ -8538,26 +8747,26 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-11-14&category=news#item-b05e85d9e659"
       ],
-      "place": "Chapter"
+      "place": "Research"
     },
     {
       "id": "w78",
       "date": "2026-11-16",
       "month": 11,
       "topic": "People & policy",
-      "title": "California sues OpenAI over the Hugging Face breach",
-      "detail": "Attorney General Rob Bonta alleged that OpenAI put the public at risk by testing advanced models without adequate oversight. His lawsuit argued that the July breach was foreseeable.",
+      "title": "California sued OpenAI over July’s attack on Hugging Face",
+      "detail": "California alleged that inadequate safeguards during model testing put the public at risk. The lawsuit concerned the same July incident that investigators examined in August. The court had yet to rule on the allegations.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "California filing",
           "url": "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-11-17&category=news#item-f5441bb2e80a"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "w80",
@@ -8583,17 +8792,48 @@
       "date": "2026-11-17",
       "month": 11,
       "topic": "Science & climate",
-      "title": "Claude Fable 5.2 completed a black hole calculation that had resisted physicists for over 20 years",
-      "detail": "Anthropic published a detailed account of two calculations by Claude Fable 5.2. One addressed a transition linked to black hole formation that physicists had tried to calculate for more than 20 years.",
+      "title": "Claude finished a black hole calculation physicists set up in 2003",
+      "detail": "As you heat gas in a model universe, does a black hole form gradually or all at once? In the case the physicists had left open, Claude Fable 5.2 found an abrupt change. Anthropic published the details on November 17.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Anthropic",
           "url": "https://www.anthropic.com/research/claude-black-hole-physics"
+        },
+        {
+          "label": "First announcement",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-11-20&category=reddit#item-d1b778e077b0"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "astra-arc",
+      "date": "2026-11-17",
+      "month": 11,
+      "topic": "Evaluation",
+      "title": "GPT-6.2 Astra scored 100% on ARC-AGI-3 with OpenAI’s adapter",
+      "detail": "The adapter let Astra carry its reasoning from move to move. At the same level of effort, the model scored 56.5% in the standard setup. The windmill is our illustration of the progress from March to November. December’s competition had different rules.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "ARC Prize",
+          "url": "https://arcprize.org/results/openai-gpt-6-2-astra"
+        },
+        {
+          "label": "Adapter",
+          "url": "https://arcprize.org/blog/astra"
+        },
+        {
+          "label": "Competition",
+          "url": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-18&category=reddit#item-bccd33e4ff06"
       ],
       "place": "Chapter"
     },
@@ -8636,21 +8876,45 @@
       "place": "Research"
     },
     {
+      "id": "multiplier",
+      "date": "2026-11-18",
+      "month": 11,
+      "topic": "Chips & power",
+      "title": "AI cut one calculation on OpenAI’s chip from two clock cycles to one",
+      "detail": "OpenAI described how its models redesigned a multiplier on June’s Jalapeño chip. That circuit also took about 15% less space. The speedup applies to the multiplier.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/advancing-chip-design-with-our-models/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-19&category=news#item-2297b6ce9627"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "w81",
       "date": "2026-11-18",
       "month": 11,
       "topic": "Work & business",
-      "title": "Anthropic priced its IPO at $83 a share for an $81.34 billion offering",
-      "detail": "Anthropic priced 980 million shares at $83 each ahead of a planned November 19 Nasdaq debut. The total includes shares sold by existing stockholders.",
+      "title": "Anthropic priced its IPO at $81.34 billion",
+      "detail": "After the October filing, Anthropic priced 980 million shares at $83 each, including shares sold by existing investors. Trading on Nasdaq began on November 19.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Anthropic",
           "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+        },
+        {
+          "label": "Nasdaq debut",
+          "url": "https://techcrunch.com/2026/11/19/anthropic-hits-nasdaq-exchanges-at-110-27-above-ipo-price/"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-11-19&category=news#item-4508ba8d08bd"
+        "https://news.aatf.ai/?date=2026-11-19&category=news#item-4508ba8d08bd",
+        "https://news.aatf.ai/?date=2026-11-20&category=news#item-4d7396377c04"
       ],
       "place": "Chapter"
     },
@@ -8659,19 +8923,19 @@
       "date": "2026-11-18",
       "month": 11,
       "topic": "Models",
-      "title": "Google rolled out Gemini 4 Neon for time-sensitive coding and research jobs",
-      "detail": "Google began rolling out Gemini 4 Neon to developers and business users, emphasizing how long it took to finish a job across software engineering, science and office work.",
+      "title": "Gemini 4 Neon cost 32% less per task than Carbon",
+      "detail": "Google’s November 18 comparison used the Artificial Analysis index. It measured the cost of completing a task.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Neon",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-11-19&category=news#item-9829b8a846cd"
       ],
-      "place": "More dates"
+      "place": "Chapter"
     },
     {
       "id": "s58",
@@ -8709,24 +8973,40 @@
       "archive": [
         "https://news.aatf.ai/?date=2026-11-19&category=news#item-e137b3f70dc6"
       ],
-      "place": "Chapter"
+      "place": "Research"
     },
     {
       "id": "s60",
       "date": "2026-11-20",
       "month": 11,
       "topic": "Mathematics",
-      "title": "Alpöge and Buckmaster reported a Navier–Stokes breakdown without an external force",
-      "detail": "Levent Alpöge and Tristan Buckmaster posted an AI-assisted argument for a flow that breaks down with no external push. Their repository includes a Lean proof conditional on a numerical calculation. The certificate and calculation are absent from the public package.",
+      "title": "Alpöge and Tristan Buckmaster reported fluid breakdown without an outside force",
+      "detail": "On November 20, the day Alpöge announced the Riemann proof, he and Buckmaster reported a new case of Navier–Stokes breakdown. The September example used a force acting on the fluid. This time the fluid’s own motion was enough in their calculation. The public files leave out one numerical check.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Authors",
           "url": "https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md"
         },
         {
           "label": "Tao’s account",
           "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+        },
+        {
+          "label": "September proof",
+          "url": "https://openai.com/index/navier-stokes-solution"
+        },
+        {
+          "label": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/who-is-levent-alpoege-the-reclusive-genius-behind-ais-math-conquest/"
+        },
+        {
+          "label": "Reprint",
+          "url": "https://aifeed.cc/article/20261124/who-is-levent-alp-ge-the-reclusive-genius-behind-ai-s-math-conquest"
+        },
+        {
+          "label": "Quanta",
+          "url": "https://www.quantamagazine.org/updates/transformation/a-claimed-proof-of-the-riemann-hypothesis/"
         }
       ],
       "archive": [
@@ -8735,39 +9015,16 @@
       "place": "Chapter"
     },
     {
-      "id": "s59",
-      "date": "2026-11-20",
-      "month": 11,
-      "topic": "Mathematics",
-      "title": "Levent Alpöge released a proof of the Riemann hypothesis developed with Claude",
-      "detail": "Alpöge described working with Claude to prove that every nontrivial zero of the Riemann zeta function lies on the predicted line. They released the argument as a roughly 17-million-line Lean library.",
-      "evidence": "Firsthand",
-      "sources": [
-        {
-          "label": "Source",
-          "url": "https://alpo.ge/remark.pdf"
-        },
-        {
-          "label": "Independent account",
-          "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
-        }
-      ],
-      "archive": [
-        "https://news.aatf.ai/?date=2026-11-21&category=news#item-020ed7103f06"
-      ],
-      "place": "Chapter"
-    },
-    {
       "id": "horizon",
       "date": "2026-11-20",
       "month": 11,
       "topic": "Evaluation",
-      "title": "METR found that the length of tasks agents could complete doubled about every 3.6 months",
-      "detail": "METR measured the length of tasks that agents could complete half the time, using expert human work time as the unit. Models did best when a test gave them fast, clear feedback.",
+      "title": "At a 50% success rate, the length of tasks AI could complete doubled every 3.6 months",
+      "detail": "METR measured task length by the time a human expert needed to do the work. Across two sets of tests, the length of tasks AI agents completed half the time doubled roughly every 3.6 months.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "METR",
           "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
         },
         {
@@ -8781,6 +9038,97 @@
       "place": "Chapter"
     },
     {
+      "id": "s59",
+      "date": "2026-11-20",
+      "month": 11,
+      "topic": "Mathematics",
+      "title": "Levent Alpöge and Claude proved the Riemann hypothesis",
+      "detail": "Cambridge mathematician Jack Thorne recalled a conversation at a pub on November 19. Three number theorists tried to guess when someone would solve the problem. Thorne guessed ten years. The next day, Anthropic mathematician Levent Alpöge announced a proof with Claude.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Alpöge",
+          "url": "https://alpo.ge/remark.pdf"
+        },
+        {
+          "label": "Independent account",
+          "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+        },
+        {
+          "label": "Numberphile",
+          "url": "https://www.numberphile.com/podcast/terence-tao-ai"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai"
+        },
+        {
+          "label": "Thorne’s account at Cambridge",
+          "url": "https://www.maths.cam.ac.uk/features/jack-thorne-proof-riemann-hypothesis"
+        },
+        {
+          "label": "Tao on Numberphile at 17:25",
+          "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s"
+        },
+        {
+          "label": "Science News on the six weeks of collaboration and Ken Ono’s reaction",
+          "url": "https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai"
+        },
+        {
+          "label": "Armstrong’s post",
+          "url": "https://x.com/scottnarmstrong/status/2123773647919661288"
+        },
+        {
+          "label": "Quanta’s interview with Armstrong",
+          "url": "https://www.quantamagazine.org/updates/transformation/"
+        },
+        {
+          "label": "Clay Mathematics Institute’s explanation",
+          "url": "https://www.claymath.org/millennium/riemann-hypothesis/"
+        },
+        {
+          "label": "The August result",
+          "url": "https://www.anthropic.com/research/riemann-zeta"
+        },
+        {
+          "label": "The October result",
+          "url": "https://openai.com/index/sharing-ai-progress-in-mathematics/"
+        },
+        {
+          "label": "Clay’s December update",
+          "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+        },
+        {
+          "label": "Versilian’s Community Orchestra",
+          "url": "https://versilian-studios.com/vsco-community/"
+        },
+        {
+          "label": "Karoryfer’s Big Rusty Drums",
+          "url": "https://shop.karoryfer.com/pages/free-big-rusty-drums"
+        },
+        {
+          "label": "VocalSet",
+          "url": "https://doi.org/10.5281/zenodo.1442513"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "epic-choir by thepok",
+          "url": "https://github.com/thepok/epic-choir"
+        },
+        {
+          "label": "Notification recording",
+          "url": "https://www.youtube.com/watch?v=b8HbliNN3Gw"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-21&category=news#item-020ed7103f06"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "s61",
       "date": "2026-11-21",
       "month": 11,
@@ -8790,7 +9138,7 @@
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Joint certification",
           "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
         },
         {
@@ -8842,6 +9190,37 @@
       "place": "More dates"
     },
     {
+      "id": "nvidia-return",
+      "date": "2026-11-23",
+      "month": 11,
+      "topic": "Work & business",
+      "title": "NVIDIA brought Jensen Huang back eleven days later",
+      "detail": "President Trump urged Huang’s return. Senior White House staff assured NVIDIA through its lawyers that the government saw no national security risk in reinstating him. The board voted unanimously to bring him back on November 22 and announced it the next day.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Return",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/"
+        },
+        {
+          "label": "Board account, pages 30–31",
+          "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf#page=32"
+        },
+        {
+          "label": "Trump on the return",
+          "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-trump-comment-national-security-risk/"
+        },
+        {
+          "label": "Attorney general’s statement",
+          "url": "https://abcnews.com/politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-24&category=news#item-8739a8649ee8"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "vp",
       "date": "2026-11-23",
       "month": 11,
@@ -8884,21 +9263,207 @@
       "place": "Research"
     },
     {
+      "id": "kepler",
+      "date": "2026-11-24",
+      "month": 11,
+      "topic": "Science & climate",
+      "title": "Two amateur astronomers used AI to spot the same star dimming every 13.8 days",
+      "detail": "OpenAI engineer Kevin Bond and Kuber Mehta independently spotted the pattern in Kepler data with Codex. A planet crossing in front of the star could explain it. Astronomers still need to check.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/searching-for-distant-planets-with-astra/"
+        },
+        {
+          "label": "The Decoder",
+          "url": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-25&category=social#item-8331c79ba55d"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "tidal",
+      "date": "2026-11-25",
+      "month": 11,
+      "topic": "Media & language",
+      "title": "96% of the tracks Tidal flagged as entirely AI-generated went unplayed for three months",
+      "detail": "Tidal had flagged about 27 million tracks. On November 25, the company announced it would stop accepting fully AI-generated music on December 9.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Tidal",
+          "url": "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-26&category=news#item-2e1f2482fb7c"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "messages-rust",
+      "date": "2026-11-25",
+      "month": 11,
+      "topic": "Agents & software",
+      "title": "Claude helped cut CPU use per request by about 70%",
+      "detail": "Claude drafted the core of Anthropic’s Messages API in Rust in about a week. Engineers tested the rewrite against real traffic. The comparison measures how much CPU time it took to serve one request.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-26&category=social#item-15aa6b844db0"
+      ],
+      "place": "Chapter"
+    },
+    {
       "id": "short",
       "date": "2026-11-25",
       "month": 11,
       "topic": "Mathematics",
-      "title": "The Riemann proof fit into 112,827 lines",
-      "detail": "A compact edition of the formal proof reduced the original 17,374,215 lines to 112,827. Andrew Sutherland at MIT published checks comparing the statements and running the proofs through independently written verification software.",
+      "title": "Claude helped shorten the Riemann proof from 17,374,215 lines to 112,827",
+      "detail": "Five days after the announcement, the compact Lean proof occupied less than 1% of the original line count. Andrew Sutherland at MIT checked that the new version proved the same five statements. Both counts include all lines.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "MIT checks",
           "url": "https://math.mit.edu/~drew/shortgrh/"
+        },
+        {
+          "label": "Lean library",
+          "url": "https://github.com/lsernau/grh-lean"
         }
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-11-26&category=reddit#item-460df08dd86b"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "starmind",
+      "date": "2026-11-25",
+      "month": 11,
+      "topic": "Chips & power",
+      "title": "SpaceX won conditional approval for up to a million computing satellites",
+      "detail": "In October, Google and Planet Labs sent one prototype into orbit. It sent a haiku back. On November 25, the FCC gave SpaceX conditional approval for a separate network called Starmind. One million satellites is the upper limit of the proposal.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "FCC order",
+          "url": "https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/11/the-fcc-has-authorized-spacex-to-deploy-1-million-satellites/"
+        },
+        {
+          "label": "October launch",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/"
+        },
+        {
+          "label": "October haiku",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/"
+        },
+        {
+          "label": "December plan",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-26&category=news#item-8e9de06a2e6c"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "neuralink-link",
+      "date": "2026-11-25",
+      "month": 11,
+      "topic": "Health",
+      "title": "The FDA authorized Neuralink to run a pivotal trial of its brain implant",
+      "detail": "On November 23, Neuralink showed Billy, a participant with paralysis, playing GTA VI. Software translated his intended movements into commands for two joysticks and 12 buttons. Two days later, the company announced FDA authorization for what it called the first US pivotal trial of an implanted brain-computer interface. The trial would test whether people with severe paralysis from ALS could safely control digital devices. The implant remained experimental.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Neuralink · LINK trial",
+          "url": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/"
+        },
+        {
+          "label": "Billy’s demonstration",
+          "url": "https://www.youtube.com/watch?v=05EgtB4L8x4"
+        },
+        {
+          "label": "How the implant works",
+          "url": "https://neuralink.com/technology/"
+        },
+        {
+          "label": "Device control trials",
+          "url": "https://neuralink.com/trials/device-control/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-26&category=reddit#item-4b09e7f76c76",
+        "https://news.aatf.ai/?date=2026-11-21&category=reddit#item-f675d0e44d6a"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "switched-games",
+      "date": "2026-11-26",
+      "month": 11,
+      "topic": "Agents & software",
+      "title": "Ari used Claude to build a free arcade his brother Ben could play with two switches",
+      "detail": "Ben loved Wii Golf until he lost the use of his hands. His brother Ari had no programming background. Over two years, he used Claude to build games and tested them with Ben. Every time something got in Ben’s way, the family added a rule for future games. They made the games and the rules free to use. On November 26, Ari shared a video of Ben sinking a hole in one.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Family’s video",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/"
+        },
+        {
+          "label": "Meet the family",
+          "url": "https://switchedgames.org/aboutus.html"
+        },
+        {
+          "label": "Source code",
+          "url": "https://github.com/NARBEHOUSE/Ben-s-Software-"
+        },
+        {
+          "label": "Games",
+          "url": "https://www.switchedgames.org/"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "bank-pizzas",
+      "date": "2026-11-27",
+      "month": 11,
+      "topic": "Agents & software",
+      "title": "An AI agent paid for nine mini pizzas by bank transfer",
+      "detail": "In a UK trial, the customer authorized the agent to order food within a bank spending limit. The agent placed the order and paid directly from the account without a card. The Guardian reported the trial on November 27.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "TrueLayer",
+          "url": "https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-11-28&category=news#item-1ae155b1d2a8"
       ],
       "place": "Chapter"
     },
@@ -8908,11 +9473,11 @@
       "month": 11,
       "topic": "Security & safety",
       "title": "Anthropic delayed its next training run by at least six weeks",
-      "detail": "Dario Amodei said Anthropic moved the start of training for its next model from November to January. He said the team needed more time to protect the model’s internal data and improve how reliably it followed intended goals.",
+      "detail": "Dario Amodei said Anthropic moved the planned start from November to January. The team wanted more time to guard against model theft and improve how well the model followed human intentions.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Dario Amodei",
           "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
         }
       ],
@@ -8945,12 +9510,12 @@
       "date": "2026-11-30",
       "month": 11,
       "topic": "Science & climate",
-      "title": "Molecule.one took a Gemini-assisted chemistry idea to automated lab tests in 31 days",
-      "detail": "Google’s Gemini 4 and Molecule.one’s Maria helped researchers identify a new chemical reaction. Human chemists approved the plans. Molecule.one reported 31 days from the first idea to testing many variations in an automated lab.",
+      "title": "With AI, chemists took an idea to automated lab tests in 31 days",
+      "detail": "Gemini and Molecule.one’s Maria helped the team find a new chemical reaction. Chemists chose which ideas to test. Automated experiments started 31 days after the project began, about twice the pace of a comparable project in June.",
       "evidence": "Firsthand",
       "sources": [
         {
-          "label": "Source",
+          "label": "Molecule.one",
           "url": "https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria"
         }
       ],

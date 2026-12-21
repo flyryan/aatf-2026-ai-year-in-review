@@ -256,29 +256,59 @@
     ]
   },
   "s56": {
-    "title": "Anthropic repeated its Fermat formalization in 30 hours, down from 264",
-    "detail": "Anthropic reported a 30-hour formalization of Fermat’s Last Theorem after September’s 264-hour effort. The new run used a different model, coordination method and less human guidance. It announced Fable 5.2 and Mythos 5.2 the same day."
+    "title": "Claude agents formalized Fermat’s Last Theorem in 30 hours, down from 264",
+    "detail": "Andrew Wiles had already proved the theorem. The task was to translate a proof into a form a computer could check. A team of Claude agents took 11 days in September. In November, 1,000 Fable 5.2 agents did it in 30 hours with less human guidance.",
+    "sourceLabel": "Anthropic",
+    "links": {
+      "September": "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
+    }
   },
   "s58": {
     "detail": "MIT researchers built a flapping-wing robot that carried 244 milligrams of sensors and electronics. It followed a complex path to land on a sunflower. A wire supplied power."
   },
   "s59": {
     "links": {
-      "Independent account": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+      "Independent account": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+      "Numberphile": "https://www.numberphile.com/podcast/terence-tao-ai",
+      "The Guardian": "https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai",
+      "Thorne’s account at Cambridge": "https://www.maths.cam.ac.uk/features/jack-thorne-proof-riemann-hypothesis",
+      "Tao on Numberphile at 17:25": "https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s",
+      "Science News on the six weeks of collaboration and Ken Ono’s reaction": "https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai",
+      "Armstrong’s post": "https://x.com/scottnarmstrong/status/2123773647919661288",
+      "Quanta’s interview with Armstrong": "https://www.quantamagazine.org/updates/transformation/",
+      "Clay Mathematics Institute’s explanation": "https://www.claymath.org/millennium/riemann-hypothesis/",
+      "The August result": "https://www.anthropic.com/research/riemann-zeta",
+      "The October result": "https://openai.com/index/sharing-ai-progress-in-mathematics/",
+      "Clay’s December update": "https://www.claymath.org/news/millennium-prize-problems-update/",
+      "Versilian’s Community Orchestra": "https://versilian-studios.com/vsco-community/",
+      "Karoryfer’s Big Rusty Drums": "https://shop.karoryfer.com/pages/free-big-rusty-drums",
+      "VocalSet": "https://doi.org/10.5281/zenodo.1442513",
+      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+      "epic-choir by thepok": "https://github.com/thepok/epic-choir",
+      "Notification recording": "https://www.youtube.com/watch?v=b8HbliNN3Gw"
     },
-    "title": "Levent Alpöge released a proof of the Riemann hypothesis developed with Claude"
+    "title": "Levent Alpöge and Claude proved the Riemann hypothesis",
+    "detail": "Cambridge mathematician Jack Thorne recalled a conversation at a pub on November 19. Three number theorists tried to guess when someone would solve the problem. Thorne guessed ten years. The next day, Anthropic mathematician Levent Alpöge announced a proof with Claude.",
+    "sourceLabel": "Alpöge"
   },
   "s60": {
     "links": {
-      "Tao’s account": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+      "Tao’s account": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+      "September proof": "https://openai.com/index/navier-stokes-solution",
+      "Scientific American": "https://www.scientificamerican.com/article/who-is-levent-alpoege-the-reclusive-genius-behind-ais-math-conquest/",
+      "Reprint": "https://aifeed.cc/article/20261124/who-is-levent-alp-ge-the-reclusive-genius-behind-ai-s-math-conquest",
+      "Quanta": "https://www.quantamagazine.org/updates/transformation/a-claimed-proof-of-the-riemann-hypothesis/"
     },
-    "title": "Alpöge and Buckmaster reported a Navier–Stokes breakdown without an external force"
+    "title": "Alpöge and Tristan Buckmaster reported fluid breakdown without an outside force",
+    "detail": "On November 20, the day Alpöge announced the Riemann proof, he and Buckmaster reported a new case of Navier–Stokes breakdown. The September example used a force acting on the fluid. This time the fluid’s own motion was enough in their calculation. The public files leave out one numerical check.",
+    "sourceLabel": "Authors"
   },
   "s61": {
     "title": "Lean and Mathlib certified the classical Riemann proof on November 21",
     "links": {
       "MIT verification log": "https://math.mit.edu/~drew/grh/"
-    }
+    },
+    "sourceLabel": "Joint certification"
   },
   "s64": {
     "links": {
@@ -427,8 +457,16 @@
     }
   },
   "c10": {
-    "detail": "NVIDIA tested GR00T 2 on 50 tasks the target robot had never practiced. It succeeded in 40% of trials with instructions alone. After 30 minutes of additional training, one example per task brought success to 71% and five to 95%.",
-    "title": "Five examples per task raised NVIDIA’s robot success rate from 40% to 95%"
+    "detail": "NVIDIA tested GR00T 2 on 50 tasks the robot had never performed. With instructions alone, it succeeded in 40% of trials. Watching one demonstration per task raised that to 71%. With five, it reached 95%.",
+    "title": "Five examples per task raised a robot’s success rate from 40% to 95%",
+    "sourceLabel": "NVIDIA research",
+    "links": {
+      "Launch": "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-11&category=news#item-6a02df9c6ae6",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-11-10&category=reddit#item-913710c1c75f"
+    ]
   },
   "c15": {
     "links": {
@@ -688,7 +726,9 @@
     "title": "Meta introduced Muse Ember for recurring tasks such as routing requests and extracting data"
   },
   "m106": {
-    "title": "Google rolled out Gemini 4 Neon for time-sensitive coding and research jobs"
+    "title": "Gemini 4 Neon cost 32% less per task than Carbon",
+    "detail": "Google’s November 18 comparison used the Artificial Analysis index. It measured the cost of completing a task.",
+    "sourceLabel": "Neon"
   },
   "m107": {
     "title": "Z.ai’s GLM-5.4 ran the same layers more than once to process an input"
@@ -1003,22 +1043,42 @@
     ]
   },
   "s57": {
-    "title": "Claude Fable 5.2 completed a black hole calculation that had resisted physicists for over 20 years"
+    "title": "Claude finished a black hole calculation physicists set up in 2003",
+    "detail": "As you heat gas in a model universe, does a black hole form gradually or all at once? In the case the physicists had left open, Claude Fable 5.2 found an abrupt change. Anthropic published the details on November 17.",
+    "sourceLabel": "Anthropic",
+    "links": {
+      "First announcement": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    }
   },
   "horizon": {
-    "title": "METR found that the length of tasks agents could complete doubled about every 3.6 months"
+    "title": "At a 50% success rate, the length of tasks AI could complete doubled every 3.6 months",
+    "detail": "METR measured task length by the time a human expert needed to do the work. Across two sets of tests, the length of tasks AI agents completed half the time doubled roughly every 3.6 months.",
+    "sourceLabel": "METR"
   },
   "m99": {
     "title": "ChatGPT Wallet let an agent pay without seeing the buyer’s card number"
   },
   "w81": {
-    "title": "Anthropic priced its IPO at $83 a share for an $81.34 billion offering"
+    "title": "Anthropic priced its IPO at $81.34 billion",
+    "detail": "After the October filing, Anthropic priced 980 million shares at $83 each, including shares sold by existing investors. Trading on Nasdaq began on November 19.",
+    "sourceLabel": "Anthropic",
+    "links": {
+      "Nasdaq debut": "https://techcrunch.com/2026/11/19/anthropic-hits-nasdaq-exchanges-at-110-27-above-ipo-price/"
+    },
+    "archive": "https://news.aatf.ai/?date=2026-11-19&category=news#item-4508ba8d08bd",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-11-20&category=news#item-4d7396377c04"
+    ]
   },
   "c11": {
-    "title": "Anthropic delayed its next training run by at least six weeks"
+    "title": "Anthropic delayed its next training run by at least six weeks",
+    "detail": "Dario Amodei said Anthropic moved the planned start from November to January. The team wanted more time to guard against model theft and improve how well the model followed human intentions.",
+    "sourceLabel": "Dario Amodei"
   },
   "c12": {
-    "title": "Molecule.one took a Gemini-assisted chemistry idea to automated lab tests in 31 days"
+    "title": "With AI, chemists took an idea to automated lab tests in 31 days",
+    "detail": "Gemini and Molecule.one’s Maria helped the team find a new chemical reaction. Chemists chose which ideas to test. Automated experiments started 31 days after the project began, about twice the pace of a comparable project in June.",
+    "sourceLabel": "Molecule.one"
   },
   "c16": {
     "title": "Anthropic reported 43,000 AI agents running at once on one internal platform"
@@ -1475,5 +1535,18 @@
     "archives": [
       "https://news.aatf.ai/?date=2026-10-08&category=news#item-da0c3498acc9"
     ]
+  },
+  "w78": {
+    "title": "California sued OpenAI over July’s attack on Hugging Face",
+    "detail": "California alleged that inadequate safeguards during model testing put the public at risk. The lawsuit concerned the same July incident that investigators examined in August. The court had yet to rule on the allegations.",
+    "sourceLabel": "California filing"
+  },
+  "short": {
+    "title": "Claude helped shorten the Riemann proof from 17,374,215 lines to 112,827",
+    "detail": "Five days after the announcement, the compact Lean proof occupied less than 1% of the original line count. Andrew Sutherland at MIT checked that the new version proved the same five statements. Both counts include all lines.",
+    "sourceLabel": "MIT checks",
+    "links": {
+      "Lean library": "https://github.com/lsernau/grh-lean"
+    }
   }
 }

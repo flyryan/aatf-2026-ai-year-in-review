@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **21:47**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **26:51**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -20,7 +20,7 @@ April through June revolve around the scorecard. A paper about losing to two pro
 In July and August, let the flight through the train window carry the reader from a game board to a viaduct. On the editing desk, the August score becomes the soundtrack for a new flying-city shot. In September, return to the glass of water. Count search time separately from checking time and credit the people who redirected the groups.
 
 **The cost of checking**  
-OpenAI withdrew three October papers after one sign error. In November, wind back the September clock and replay the Fermat run. After the stop at 30 hours, let the audience see how researchers checked the meaning and the logic of the Riemann proof.
+OpenAI withdrew three October papers after one sign error. In November, compare both Fermat runs on one dial. After the stop at 30 hours, let the audience see how researchers checked the meaning and the logic of the Riemann proof.
 
 **The extra day**  
 December ends on the eight hours that scientists using AI said they saved each week. Skunky opens a notebook for 2027. Readers can reopen the year at any date.
@@ -181,17 +181,17 @@ Give the first release 87 seconds. Move from the ten lights of August to a wave 
 
 [Read the October outline](2026-outline.md#october)
 
-### 19:32–20:32 · November · Levent Alpöge and Claude produced a proof of the Riemann hypothesis
+### 19:32–25:36 · November · Levent Alpöge and Claude proved the Riemann hypothesis
 
-> Levent Alpöge and Claude produced a proof of the Riemann hypothesis. Every nontrivial zeta zero lies on the line Riemann predicted in 1859.
+> The last move in the windmill puzzle leads to a market bell and a night on the river. A light travels from a footnote in Alpöge’s announcement to the city beyond the hall.
 
-Skunky reaches for the clock he set in September. He marks day eleven in pencil, pushes the crown and winds the hand back to zero. He barely has time to lift his paw before November stops at 30 hours. He looks from the hand to the pencil mark. Later he returns to the line he drew in August and checks the date of the Riemann proof.
+The workbench speaker answers October’s haiku. Two hands on one dial compare the Fermat runs. The last marble sets the windmill turning. Follow the market bell into a pub, the glint on a coaster into the interview and the light on a footnote into the Riemann proof. A note from the spire recalls the swirling lights of September. The final camera move follows a pipette across a tray of samples.
 
-One hand on one clock. Keep the September mark after the rewind. The hand stops at one day and six hours in November. Give the Riemann announcement and verification their own dates. [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
+Build speed toward the interview. Let the room go quiet when the television goes dark. Hold 36 days later before the post. Bring the orchestra out of the city with the camera still moving, then hold 150 beats a minute through the laboratory. [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf)
 
 [Read the November outline](2026-outline.md#november)
 
-### 20:32–21:19 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 25:36–26:23 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
@@ -281,7 +281,7 @@ Listen to each finished chapter with the picture, first in stereo and then in mo
    Build the quiet first 52 seconds and its September answer as one test. Use Blender for the set and character blocking, a glTF rig for contact animation and instanced lights in Three.js. Keep copy, dates and source actions in HTML. If the device cannot draw the lights smoothly, serve authored still compositions at the same story beats.
 
 4. **Replay the Fermat formalization on one clock**  
-   Run September at 30 hours per second. Hold at day eleven, wind the hand back to zero, then run November at exactly the same speed. It stops one second later. Leave a mark at day eleven so the reader can see all nine days and eighteen hours saved.
+   Leave September’s hand at day eleven while the November hand stops at 30 hours. The gap between them is nine days and eighteen hours. The reader can replay the comparison at a constant speed.
 
 5. **Build in chapters**  
    Load the current scene and prepare only the next. Support pause, resume, previous scene, next scene, a direct link to every month and a full text view. Pause when a source opens. Honor reduced motion with stills, no automated camera travel and manual advancement. Make replay deterministic after a seek.

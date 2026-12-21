@@ -41,7 +41,7 @@ def outline():
 
 def production():
     doc=['# '+book['title']+' · Production plan',
-         f'The timed script runs **{stamp_clock(duration)}**. Aim for about 15 minutes. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).',
+         f'The timed script runs **{stamp_clock(duration)}**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).',
          book['sub'],'[Timed script for the entire sequence](2026-screen-script.md) · [Shot list for editing](2026-shot-list.csv)',
          '## How to pace the year',
          'Give the year’s biggest developments enough time to show what changed, who had access and what happened next. Readers can pause to explore the rest of each chapter. Keep one sentence or one numerical comparison in focus at a time. Read mode retains context, limitations, dates and evidence. Pause for interaction or reading, and resume at the same instant.',
@@ -99,11 +99,11 @@ def screen_script():
     timeline = []
     doc = ['# '+book['title']+' · Screen script',
            f'Proposed uninterrupted runtime of {stamp_clock(duration)}. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.',
-           'Allow at least 1.5 seconds to settle on each new chapter shot. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.',
+           'Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.',
            '[Editorial outline](2026-outline.md) · [Production plan](production-plan.md) · [Editing list](2026-shot-list.csv)',
            '## Opening']
     rows = [['Chapter','In (hh:mm:ss)','Out (hh:mm:ss)','Seconds','On screen','Staging','Sound','Catalog IDs','Source links']]
-    def shot(name,start,end,line,staging,sound,ids,cues=None):
+    def shot(name,start,end,line,staging,sound,ids,cues=None,settling=1.5):
         time_in,time_out=stamp_clock(start),stamp_clock(end)
         clock='s56' in ids
         if clock:
@@ -113,13 +113,16 @@ def screen_script():
             assert not clock and cues[0]['at']>=0 and not cues[0].get('append')
             cuts=[start+cue['at'] for cue in cues]+[end]
         else:
-            cuts=[start,start+14,end] if clock else [start,end]
+            cuts=[start,start+8,end] if clock else [start,end]
         assert len(captions)==len(cuts)-1
         for caption,a,b in zip(captions,cuts,cuts[1:]):
             # A continuous shot needs one settling interval. A new
             # caption on the same picture can use its whole interval.
-            settle=max(0,1.5-(a-start)) if cues else 1.5
-            assert b > a and len(caption.split())*60 <= 150*(b-a-settle), (name, caption)
+            settle=max(0,settling-(a-start))
+            # Subtracting fractional cue times late in the reel can turn
+            # 3.6 seconds into 3.599999999999909. Compare at microsecond precision.
+            available=round(b-a-settle,6)
+            assert b > a and len(caption.split())*60 <= 150*available, (name, caption)
         timeline.append(dict(month=name, start=start, end=end, line=line,
                              direction=staging, sound=sound, refs=mini_links(ids),
                              clock=clock))
@@ -147,7 +150,8 @@ def screen_script():
         doc.append('## '+m['name'])
         for s in m['sequence']:
             r=s['film']
-            shot(m['name'],r['start'],r['end'],r['line'],r['move'],r.get('sound',''),s['refs'],r.get('cues'))
+            shot(m['name'],r['start'],r['end'],r['line'],r['move'],r.get('sound',''),s['refs'],
+                 r.get('cues'),.8 if m.get('montage') else 1.5)
     doc.append('## End credits')
     for t,title,body in book['finale']:
         a,b=span(t)

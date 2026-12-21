@@ -51,13 +51,13 @@ def exercise(p):
                 if mythos in caption:
                     sample(p,"script-glasswing")
             p.clock.fast_forward(8000)
-        elif row["Chapter"]=="November" and interval==20:
-            for dt, label in [(9,"Sep · 264 h"),(2,"Rewinding"),(1,"Nov · 0 h"),(2,"Nov · 30 h")]:
-                p.clock.fast_forward(dt*1000)
+        elif row["Chapter"]=="November" and "s56" in row["Catalog IDs"]:
+            for dt, label in [(5,"Sep · 264 h"),(.5,"Nov · 0 h"),(2.5,"Nov · 30 h")]:
+                p.clock.fast_forward(int(dt*1000))
                 expect(p.locator('#watchLabel')).to_have_text(label)
                 expect(p.locator('#spoken')).to_have_text(row["On screen"].splitlines()[int(label=="Nov · 30 h")])
             sample(p,"script-watch")
-            p.clock.fast_forward((interval-14)*1000)
+            p.clock.fast_forward((interval-8)*1000)
         else:
             p.clock.fast_forward(interval*1000)
         elapsed+=interval
