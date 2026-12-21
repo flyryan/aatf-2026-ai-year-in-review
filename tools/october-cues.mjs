@@ -16,6 +16,7 @@ import {elapsed,hours,turnover} from '../src/october/chronometer.ts'
 import {contact,tiles,gauge} from '../src/october/tiling.ts'
 import {recognize} from '../src/october/witness.ts'
 import {conjunction} from '../src/october/moon.ts'
+import {primes,reaches,lamp} from '../src/october/measure.ts'
 import {strokes,settle,writingAt} from '../src/october/people/signatures.ts'
 import {ignition} from '../src/october/light.ts'
 import {bindings,annotated,axis,release,pull,leave} from '../src/october/bindings.ts'
@@ -77,6 +78,7 @@ process.stdout.write(JSON.stringify({
   returns,coverTurn,scan,charges,wings,gleams,lights,closing,remaining,prompt,replies,transit,pen,settle,strike,revise,
   flip,dial:follow(187.57,189.48,agreement),
   landings,receipts:costs.map(p=>p.time),ticks:Array.from({length:50},(_,i)=>markTime(i)),
+  primeLights:primes.map(n=>[reaches(n),lamp(reaches(n))[0]/301]),
   bound:follow(84,closing,t=>2*bound(shutterTime(t))/span),
   openAt,clearAt,hours,hoursPath,turnover,contact,compass,recognize,conjunction,crest,
   enamel:times(tiles.map(tile=>[tile.arrival,tile.x])),

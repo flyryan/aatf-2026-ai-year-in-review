@@ -129,9 +129,9 @@
         "order": 9,
         "option": 2,
         "seconds": 16,
-        "line": "Four primes lie below 10. How accurately can we estimate much larger counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
-        "move": "Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained.",
-        "sound": "Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap."
+        "line": "Four primes lie below 10. For huge numbers, how accurate are our estimates? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
+        "move": "Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained.",
+        "sound": "Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap."
       },
       "notes": [
         "The two blue edges in the film represent a limit on where the relevant zeros of the zeta function could lie. The full Riemann hypothesis would put them all on the gold line. In October the edges still stopped short."

@@ -35,6 +35,15 @@ for a, b in zip(cuts, cuts[1:]):
 
 # Contacts must stand out from the 90 ms immediately before their mark.
 marks = fx.cues()
+# The four prime numbers pass the same lamp at different intervals. The
+# earlier chord is still ringing when the first two light up.
+assert len(marks.primeLights) == 4
+for (at, x), key in zip(marks.primeLights, (69, 74, 78, 83), strict=True):
+    assert 82 < at < 85 and abs(x) < 1
+    hz = fx.hz(key)
+    level = db(at, at+.105, hz-17, hz+17)
+    assert level > -44, (at, level)
+assert np.all(np.diff([x for at, x in marks.primeLights]) > 0)
 attacks = (
     .28, 4.18, 13.2, marks.openAt, 31, 34.68, 39, *marks.hours,
     55.84, 56.77, marks.contact, marks.conjunction, marks.closing, marks.strike[0],

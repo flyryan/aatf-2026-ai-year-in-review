@@ -9,7 +9,7 @@
 | 0:20–0:29 | Ten lights leave the report. They move across the stereo field toward the skylight. Brass shutters open overhead. |
 | 0:29–0:45 | Three pages arrive, then 719 more break over the camera. Each sheet contributes a rustle on its nearest pass. A brief hush separates the crest from the glints sweeping across 722 at 0:39. |
 | 0:45–1:05 | The clock speeds up, completes three turns and pivots over. Enamel tiles settle across its face. A compass scrapes an arc until both points meet teal tiles. |
-| 1:05–1:38 | Three papers rise from the stack. The bell fades into the moonrise. A low impact at the eclipse opens the observatory. Two panes of glass slide toward the line and stop short. |
+| 1:05–1:38 | Three papers rise from the stack. The bell fades into the moonrise. A low impact at the eclipse opens the observatory. Four bowed notes follow the lamp past 2, 3, 5 and 7. Two panes of glass slide toward the line and stop short. |
 | 1:38–1:47 | A pen crosses out +1. The stamp lands in the middle, then at left and right. Three papers fly into the red folder and its cover closes. |
 | 1:47–2:05 | Rain moves across the forecast. The light on the star map fills a gap in the Milky Way. |
 | 2:05–2:23 | Eight rows meet the shelf. The paper roll advances three times. A pencil draws 49 ticks, crosses the last box and circles the result. |

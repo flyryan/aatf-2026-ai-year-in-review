@@ -680,9 +680,9 @@ Follow the pages toward the Moon. Their paths converge into a single gold line a
 
 **15:55–16:11** · 16 seconds
 
-> Four primes lie below 10. How accurately can we estimate much larger counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
+> Four primes lie below 10. For huge numbers, how accurate are our estimates? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
 
-Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained. *Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
+Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained. *Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
 **16:11–16:20** · 9 seconds
 

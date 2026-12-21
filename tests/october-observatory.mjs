@@ -3,9 +3,25 @@ import assert from 'node:assert/strict'
 import {stageAt} from '../src/october/timing.ts'
 import {flight,moonPhase} from '../src/october/moon.ts'
 import {span,bound,axis,aperture,shutterTime,closing,remaining,reach} from '../src/october/observatory.ts'
+import {numbers,primes,reaches,lamp,setting} from '../src/october/measure.ts'
 import {at} from '../src/september/stage.ts'
 import {review,recall,strike,revise,coverTurn,returnCue} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
+
+test('a light visits 1 through 9 and leaves only the primes illuminated before the shutters close',()=>{
+  assert.deepEqual(numbers,[1,2,3,4,5,6,7,8,9])
+  assert.deepEqual(primes,[2,3,5,7])
+  for(const n of numbers){
+    const t=reaches(n)
+    const [x,y]=lamp(t)
+    const {p:[a,b],lit,show}=setting(n,t)
+    assert.ok(show>.97&&Math.abs(a*y-x*b)<1e-8&&Math.hypot(x-a,y-b)<37)
+    assert.ok(lit<.62&&setting(n,t-.16).lit===0)
+    assert.equal(setting(n,85.4).lit,primes.includes(n)?1:0)
+    assert.equal(setting(n,87.31).show,primes.includes(n)?1:0)
+    assert.equal(setting(n,88.8).show,0)
+  }
+})
 
 test('both glass curtains slide on the ellipse and the plotted points stay on the guide',()=>{
   for(let i=0;i<=216;i++){

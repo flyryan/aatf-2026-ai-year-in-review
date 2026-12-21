@@ -4,6 +4,7 @@ import {bound,glass,lights,sky} from './shutters.ts'
 import {aperture} from './cupola.ts'
 import {enter} from './studio.ts'
 import {moon} from './moon.ts'
+import {count} from './measure.ts'
 import {travel} from '../september/camera.ts'
 import type {Shot} from './art.ts'
 
@@ -67,6 +68,7 @@ export const strip:Shot=(c,w,h,t,a)=>{
   enter(c,f,a.vault)
   moon(c,a,t)
   sky(c,shutterTime(t),30)
+  count(c,t)
   distance(c,t)
   c.restore()
 }

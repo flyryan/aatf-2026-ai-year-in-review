@@ -433,6 +433,16 @@ def strip(f):
     bloom(f, stop, 1.74, -30.2, (.21, -.06), [47, 54, 59, 62, 66], .17)
     f.gleam(94.67, 1.73, -34.8, (.05, -.07), 74)
     bloom(f, 96.391, 1.39, -32.3, (.12, .24), [50, 57, 62, 69], .22)
+    # One upstroke for each illuminated number. Run the bow across
+    # four strings in the changing D and G chords, with overlapping tails.
+    bowing = [(69, -28.7), (74, -30.1), (78, -33.2), (83, -31.9)]
+    for (at, x), (key, db) in zip(marks.primeLights, bowing, strict=True):
+        t = sec(.92)
+        phase = tau*hz(key)*t
+        bow = f.air(t, 5, 27)
+        tone = ((.96+.21*bow)*np.sin(phase)+.52*np.sin(2.002*phase)
+                +.3*bow*np.sin(3.007*phase)+.19*np.sin(4.01*phase)*np.exp(-14*t))
+        f.add(at-.024, tone*np.exp(-5.24*t), db, .5*x+.1, .056, .17, .34)
 
 
 def impression(f, at, name, hit, rate, db, side, hi):
