@@ -124,6 +124,25 @@ export class October{
       if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
       const layer=this.second
       layer.clearRect(0,0,w,h)
+      const id=ids[next]
+      if(id==='hiring'||id==='php'||id==='diagnosis'){
+        // The same hiring board descends over the clinic and rises in
+        // front of the calendar. Then a fresh case file lands on top.
+        const leaving=id==='php'
+        const back=leaving?next:next-1,front=leaving?next-1:next
+        layer.save()
+        takes[ids[back]](layer,w,h,stageTime(back,t),this.a,false)
+        layer.restore()
+        const action=id==='diagnosis'?diagnosis:hiring
+        const amount=ease(cut-.67,cut+.33,t)
+        action(c,w,h,stageTime(front,t),this.a,false,()=>{
+          alpha(c,leaving?amount:1-amount,()=>{
+            c.resetTransform()
+            c.drawImage(layer.canvas,0,0)
+          })
+        })
+        return
+      }
       takes[ids[next-1]](c,w,h,stageTime(next-1,t),this.a,false)
       layer.save()
       takes[ids[next]](layer,w,h,stageTime(next,t),this.a,false)

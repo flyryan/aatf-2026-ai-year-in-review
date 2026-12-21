@@ -1,6 +1,23 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {dayAt,timelineAt} from '../src/october/people/ledger.ts'
+import {dayAt,timelineAt,lift} from '../src/october/people/ledger.ts'
+import {camera} from '../src/october/people/stage.ts'
+
+test('the hanging signs descend in order and leave on the same yoke before the split-flap calendar runs',()=>{
+  for(const [w,h] of [[320,844],[390,844],[880,918],[1920,1080],[2300,930]]){
+    const {top}=camera(w,h,668,324,472,400)
+    for(const at of [122.6,124.9]){
+      assert.ok(lift(top,at-.73,at)+328<top)
+      assert.ok(lift(top,at-.3,at)<200)
+      assert.equal(lift(top,128.4,at),200)
+      assert.ok(lift(top,129.48,at)+328<top)
+    }
+    for(let t=128.44;t<129.49;t+=1/60){
+      assert.equal(lift(top,t,122.6),lift(top,t,124.9))
+      assert.ok(lift(top,t+.01,122.6)<=lift(top,t,122.6))
+    }
+  }
+})
 
 test('PHP calendar steps back from disclosure to the reported attempt in four ticks',()=>{
   assert.equal(dayAt(128.2),21)

@@ -1,7 +1,6 @@
-import type {Shot} from '../art.ts'
 import {type C,ease,mix,paint,tint,type as label} from '../../overture/paint.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
-import {room,blue,ebony} from './stage.ts'
+import {type Foreground,room,blue,ebony} from './stage.ts'
 
 // Science, 10.1126/science.aeh7930, supplement Table S13, CPC rows.
 // The 83.2% in Table S5 is for all 304 cases. Only 56 were in both arms.
@@ -107,15 +106,16 @@ function reverse(c:C,turn:number,{top,bottom,xx,xy,yy,dx,dy}:Fold){
   c.restore()
 }
 
-export const diagnosis:Shot=(c,w,h,t,a,low)=>{
+export const diagnosis:Foreground=(c,w,h,t,a,low,behind)=>{
   if(low)t=148.2
   const enter=ease(137.48,138.44,t),open=ease(138.54,139.83,t)
   const f=caseAt(t)
   const fold=foldAt(f.turn)
   const near=.72*ease(139.09,141.24,t)+.28*ease(141.24,149.81,t)
-  room(c,w,h,a['people-archive'],mix(626,604,near),mix(323,348,near),
+  const desk=room(c,w,h,a['people-archive'],mix(626,604,near),mix(323,348,near),
     mix(554,422,near),mix(445,385,near),'#181b20')
-  c.translate(399+381*(1-enter),156-193*(1-enter))
+  behind?.()
+  c.translate(mix(desk.left+desk.width+16,399,enter),156-193*(1-enter))
   c.rotate(-.13*(1-enter)+.023-.042*open)
   box(c,7,12,414,388,11,'#151e1da6')
   box(c,0,0,414,388,10,tint(c,46,4,400,390,'#af7646','#e2b876','#87522d'),2.4,ebony)

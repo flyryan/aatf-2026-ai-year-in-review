@@ -1,7 +1,7 @@
 import type {Shot} from '../art.ts'
 import {type C,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
-import {room,link,brass,screw,rectClip,tau,blue,ebony,milk,gilt} from './stage.ts'
+import {type Foreground,room,link,brass,screw,rectClip,tau,blue,ebony,milk,gilt} from './stage.ts'
 
 // Exactly one hundred new hires in each cohort. Junior badges have both a
 // clipped corner and a different ink, so the comparison survives greyscale.
@@ -31,11 +31,18 @@ function passes(c:C,t:number,at:number,junior:9|27){
   paint(c,pins,'#384343')
 }
 
-function cohort(c:C,t:number,x:number,when:number,date:string,junior:9|27){
-  const k=ease(when-.73,when,t)
-  if(k===0)return
+// Both boards descend on the same winch. Take the yoke and both boards
+// up together to uncover the calendar without superimposing two dates.
+export function lift(top:number,t:number,when:number){
+  const down=ease(when-.73,when,t),up=ease(128.44,129.48,t)
+  return 200-Math.max(640,544-top)*(1-down+up)+6*pulse(t,when+.04,.095)
+}
+
+function cohort(c:C,t:number,top:number,x:number,when:number,date:string,junior:9|27){
+  const y=lift(top,t,when)
+  if(y+328<top)return
   c.save()
-  c.translate(x,200+(1-k)*786-9*pulse(t,when+.05,.11))
+  c.translate(x,y)
   c.rotate(.04*Math.sin(t*4.4)*(1-ease(when,when+1.6,t)))
   for(const dx of [-79,79]){
     link(c,[dx,-1040],[dx,3],4)
@@ -56,17 +63,18 @@ function cohort(c:C,t:number,x:number,when:number,date:string,junior:9|27){
   c.restore()
 }
 
-export const hiring:Shot=(c,w,h,t,a,low)=>{
+export const hiring:Foreground=(c,w,h,t,a,low,behind)=>{
   if(low)t=127.8
   const pan=ease(123.49,125.31,t),wide=ease(121.46,122.77,t)
   const end=ease(125.49,128.8,t)
-  room(c,w,h,a['people-reception'],mix(565,668,pan),mix(365,324,wide),
+  const {top}=room(c,w,h,a['people-reception'],mix(565,668,pan),mix(365,324,wide),
     mix(262,500,pan)-28*end,mix(333,414,pan)-14*end)
-  cohort(c,t,555,122.6,'Early 2025',27)
-  cohort(c,t,781,124.9,'2026',9)
+  behind?.()
+  cohort(c,t,top,555,122.6,'Early 2025',27)
+  cohort(c,t,top,781,124.9,'2026',9)
   // The common header slides into view once both denominators are visible.
   const descent=ease(123.85,124.86,t)
-  c.translate(668,160-465*(1-descent))
+  c.translate(668,lift(top,t,124.9)-40-Math.max(465,210-top)*(1-descent))
   for(const x of [-182,182])link(c,[x,-1240],[x,0],7)
   box(c,-221,-34,442,75,7,brass(c,-136,-47,208,54),2,ebony)
   box(c,-216,-29,432,65,3,blue,1.2,ebony)
