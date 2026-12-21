@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.422535,
+  "totalUSD": 0.4674075,
   "masters": [
     {
       "name": "november-evening-room",
@@ -30,6 +30,16 @@
       "height": 1152,
       "alpha": false,
       "costUSD": 0.0740025
+    },
+    {
+      "name": "november-headland",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "sha256": "0d85d88a764814844817e91fc8a0843ba3ef0f8cf331966cff14925963618058",
+      "width": 1152,
+      "height": 648,
+      "alpha": true,
+      "costUSD": 0.0448725
     },
     {
       "name": "november-mill-house",
