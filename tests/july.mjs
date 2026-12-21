@@ -3,6 +3,8 @@ import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {length as previous} from '../src/june/timing.ts'
 import {length,july,beat,leave,signalAt,results,kicks,travel,marks,exposure} from '../src/july/timing.ts'
+import {bridgeScale,deskPost,riverPost,scale,stopX,stopY,trackY} from '../src/june/framing.ts'
+import {departure,trainPose} from '../src/july/express.ts'
 import {news,narration,parameters} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
@@ -40,6 +42,62 @@ test('July runs 44 bars after June and uses the written tempo for its train, sco
     speed=v
   }
   close(speed,541.2)
+})
+
+test('The signal stands beyond the sleepers and stays on the same spot on the bridge as June',()=>{
+  function checkFoot(post,railY,k){
+    close(post.y+204*post.scale,post.foot)
+    close((post.foot-railY)/k,-43)
+  }
+  checkFoot(deskPost,trackY(deskPost.x),scale)
+  checkFoot(riverPost,stopY,bridgeScale)
+  for(const [w,h] of [[390,844],[768,1024],[1280,720],[844,390]]){
+    for(let i=0;i<=6*60;i++){
+      const {post,d,line,scale:k}=trainPose(w,h,i/60)
+      checkFoot(post,0,1)
+      close((post.x+d)*bridgeScale+stopX,riverPost.x)
+      assert.ok(line+(post.y-64*post.scale)*k>.10*h)
+    }
+  }
+})
+
+test('The monitor reveal follows the signal lens until the bridge camera takes over',()=>{
+  for(const [w,h] of [[390,844],[1280,720],[844,390]]){
+    const from=[w*.35,h*.48]
+    const lens=({nose,line,post,scale})=>[nose+post.x*scale,line+post.y*scale]
+    same(lens(trainPose(w,h,0,from)),from)
+    for(let i=0;i<=70;i++){
+      const t=i/60,base=trainPose(w,h,t),pan=trainPose(w,h,t,from)
+      const [x,y]=lens(base)
+      same(lens(pan),[x+pan.dx,y+pan.dy])
+      close(pan.nose-base.nose,pan.dx)
+      close(pan.line-base.line,pan.dy)
+    }
+    same(lens(trainPose(w,h,1.11,from)),lens(trainPose(w,h,1.11)))
+  }
+})
+
+test('The engine and coaches pass in front of the green signal, including the reduced-motion pose',t=>{
+  const art={engine:{},coach:{},waterfront:{}},order=[]
+  const prior=globalThis.Path2D
+  t.after(()=>{if(prior)globalThis.Path2D=prior;else delete globalThis.Path2D})
+  globalThis.Path2D=class{
+    ellipse(x,y,rx,ry){this.lens=x===0&&y===0&&rx===34&&ry===34}
+  }
+  const gradient=()=>({addColorStop(){}})
+  const c=new Proxy({
+    globalAlpha:1,createLinearGradient:gradient,createRadialGradient:gradient,
+    fill(p){if(p?.lens)order.push('signal')},
+    drawImage(image){if(image===art.engine||image===art.coach)order.push('train')}
+  },{get:(obj,key)=>obj[key]??(()=>{})})
+  for(const [w,h] of [[390,844],[1280,720]]){
+    for(const [time,low] of [[3.48,false],[3.96,false],[4.61,false],[4,true]]){
+      order.length=0
+      departure(c,w,h,time,low,art)
+      assert.equal(order[0],'signal')
+      assert.ok(order.includes('train'))
+    }
+  }
 })
 
 test('The five notes from the opening return as the investigators switch models and the lead sheet fits July',()=>{

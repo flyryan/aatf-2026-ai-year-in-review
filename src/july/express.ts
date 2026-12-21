@@ -1,15 +1,18 @@
-import {type C,TAU,paint,tint,oval,type,spot,ease,mix,pulse,windowed} from '../overture/paint.ts'
+import {type C,type Point,TAU,paint,tint,oval,type,spot,ease,mix,pulse,windowed} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {mod,rand} from '../stage/math.ts'
-import {consist,rail,signal,bevel} from '../june/train.ts'
+import {consist,rail,signal,signalMount,bevel} from '../june/train.ts'
+import {bridgeScale,riverPost,stopX} from '../june/framing.ts'
 import {ramp} from '../june/timing.ts'
 import type {JulyArt} from './art.ts'
 import {amber,mint,stage,panorama,flare,lens,lamp,shot} from './frame.ts'
 import {leave,results,signalAt,travel} from './timing.ts'
 
-function river(c:C,w:number,h:number,t:number,a:JulyArt){
+function river(c:C,w:number,h:number,t:number,a:JulyArt,dx:number,dy:number){
   const u=ease(.18,4.69,t)
   const f=stage(w,h,610+100*ease(1.57,8.62,t),198+12*u,520+149*u,302+164*u,.68,.416,.538)
+  f.left-=dx*f.width/w
+  f.top-=dy*f.width/w
   c.save();lens(c,f)
   panorama(c,a.waterfront,f,'#0c1a2e','#0e1a2e')
   const night=t+.72*ease(4,9,t)
@@ -65,17 +68,28 @@ function vapour(c:C,t:number){
   c.restore()
 }
 
-export function trainPose(w:number,h:number,t:number){
+// Start on the same stretch of track where the engine stopped in June.
+const gap=(riverPost.x-stopX)/bridgeScale
+const mast=signalMount(gap,0,1,.989)
+export function trainPose(w:number,h:number,t:number,from?:Point){
   const compact=w/h<1.12
   const d=travel(t),pull=ease(.28,4.24,t),board=ease(5.72,8.2,t)
-  const mag=Math.min(w*(compact?.00148:.000947),h*(compact?.00119:.0019))
-  const scale=mag*(1.21-.21*pull-.32*board)
+  // Keep the brass finial clear of the player controls on wide phones.
+  const fit=h*(.668-.11)/(64*mast.scale-mast.y)
+  const mag=Math.min(w*(compact?.00148:.000947),compact?h*.00119:fit)
+  const scale=mix(Math.min(mag*1.21,fit),mag,pull)-mag*.32*board
   // The signal is bolted to the bridge. The camera holds its ground
   // through the first wheel turn, then catches the locomotive.
   const nose=mix(w*(compact?.63:.67),w*(compact?.801:.827),pull)
     +scale*(.081*Math.min(863,d)+475*ramp(t-6.51,1.33))
   const line=h*((compact?.684:.668)+.079*pull+.139*board)
-  return {d,nose,line,scale,post:nose+(117-d)*scale}
+  const post={...mast,x:mast.x-d}
+  // Pan the entire view through the monitor so the first visible red
+  // light already belongs to the lens, even before the iris fills the frame.
+  const weight=1-ease(0,1.11,t)
+  const dx=from?(from[0]-nose-post.x*scale)*weight:0
+  const dy=from?(from[1]-line-post.y*scale)*weight:0
+  return {d,nose:nose+dx,line:line+dy,scale,post,dx,dy}
 }
 
 function gantry(c:C,w:number,h:number,t:number){
@@ -92,17 +106,19 @@ function gantry(c:C,w:number,h:number,t:number){
   }
 }
 
-function express(c:C,w:number,h:number,t:number,a:JulyArt){
-  const {d,nose,line,scale}=trainPose(w,h,t)
-  river(c,w,h,t,a)
+export function express(c:C,w:number,h:number,t:number,a:JulyArt,pose=trainPose(w,h,t)){
+  const {d,nose,line,scale,post,dx,dy}=pose
+  river(c,w,h,t,a,dx,dy)
   const left=-nose/scale-78,right=(w-nose)/scale+78
   const danger=1-ease(signalAt-.095,signalAt+.105,t)
   c.save();c.translate(nose,line);c.scale(scale,scale)
   bridge(c,left,right,d)
-  rail(c,left,right,-d,false)
+  rail(c,left,right,-stopX/bridgeScale-d,false)
+  // The lens, glow and pole all sit beyond the far rail. The engine
+  // and every following carriage occlude them as they pass.
+  if(post.x>=left-105)signal(c,post,danger)
   vapour(c,t)
   consist(c,a,d,left,right,danger)
-  if(117-d>=left-85)signal(c,117-d,-181,.989,danger)
   c.restore()
   gantry(c,w,h,t)
 }

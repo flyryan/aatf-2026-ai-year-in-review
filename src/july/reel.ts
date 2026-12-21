@@ -9,7 +9,7 @@ import {caption as juneCaption} from '../june/captions.ts'
 import {julyArt,type JulyArt} from './art.ts'
 import {july} from './timing.ts'
 import {caption} from './captions.ts'
-import {broadcast,departure,trainPose} from './express.ts'
+import {broadcast,departure,express,trainPose} from './express.ts'
 import {highPoint,stadium} from './final.ts'
 import {archive,archCentre} from './archive.ts'
 import {prepareVault,releaseVault} from './vault.ts'
@@ -81,13 +81,13 @@ export class July{
     const last=june.end+t
     const v=signalView(w,h,last)
     const sx=(399-v.left)*v.k,sy=(196-v.top)*v.k
-    const {scale,post,line}=trainPose(w,h,t)
-    const x=mix(sx,post,q),y=mix(sy,line-181*scale,q)
+    const pose=trainPose(w,h,t,[sx,sy])
+    const x=pose.nose+pose.post.x*pose.scale,y=pose.line+pose.post.y*pose.scale
     c.save();c.translate(x,y);c.scale(1+q*2.61,1+q*2.61);c.translate(-sx,-sy)
     signals(c,w,h,last,false,this.a)
     c.restore()
     const next=this.layer(w,h)
-    departure(next,w,h,t,false,this.a)
+    express(next,w,h,t,this.a,pose)
     reveal(c,next,x,y,ease(.13,1.11,t)**1.55,.23)
     const glow=Math.sin(q*Math.PI)**2
     c.save();c.globalCompositeOperation='screen';c.globalAlpha=.43*glow

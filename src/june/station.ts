@@ -4,7 +4,7 @@ import {rand} from '../stage/math.ts'
 import {bottom,passingPier,surround,dust} from './camera.ts'
 import {type JuneArt} from './art.ts'
 import {railway} from './desk.ts'
-import {platformCamera,engineView,horizon,stopY,stopNose,postX,postY,postScale,lantern,exit,scale} from './framing.ts'
+import {platformCamera,engineView,horizon,stopY,stopNose,bridgeScale,riverPost,lantern,exit,scale} from './framing.ts'
 import {board} from './board.ts'
 import {consist,rail,signal} from './train.ts'
 import {cues,departDistance,stationDistance} from './timing.ts'
@@ -111,18 +111,20 @@ function river(c:C,w:number,h:number,t:number,a:JuneArt){
   }
   c.restore()
   viaduct(c,f)
-  const l=(f.left-x)/.866-110,r=l+f.width/.866+220
-  c.save();c.translate(x,stopY);c.scale(.866,.866)
-  rail(c,l,r,-x/.866,false)
+  const l=(f.left-x)/bridgeScale-110,r=l+f.width/bridgeScale+220
+  c.save();c.translate(x,stopY);c.scale(bridgeScale,bridgeScale)
+  rail(c,l,r,-x/bridgeScale,false)
+  c.restore()
+  signal(c,riverPost,red)
+  c.save()
+  c.globalCompositeOperation='screen';c.globalAlpha=red
+  spot(c,riverPost.x,riverPost.foot+10,89,24,'#fe391785','#ed280c00')
+  spot(c,riverPost.x,riverPost.y,119,119,'#fc531622','#b9310a00')
+  c.restore()
+  c.save();c.translate(x,stopY);c.scale(bridgeScale,bridgeScale)
   consist(c,a,-stationDistance(t),l,r,red)
   c.restore()
   vapour(c,x,stopY,t)
-  signal(c,postX,postY,postScale,red)
-  c.save()
-  c.globalCompositeOperation='screen';c.globalAlpha=red
-  spot(c,postX,stopY+10,89,24,'#fe391785','#ed280c00')
-  spot(c,postX,postY,119,119,'#fc531622','#b9310a00')
-  c.restore()
   c.restore()
 }
 

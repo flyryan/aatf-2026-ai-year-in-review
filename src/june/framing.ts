@@ -2,10 +2,12 @@ import {ease,mix} from '../overture/paint.ts'
 import {type Frame,shot,dolly} from '../march/camera.ts'
 import {at,wide} from './camera.ts'
 import {cues,departDistance,stationDistance} from './timing.ts'
+import {signalMount} from './train.ts'
 
 export const slope=.157,scale=.44
 export const trackY=(x:number)=>375+x*slope
 export const exit=694
+export const deskPost=signalMount(exit+37,trackY(exit+37),scale,.51)
 export const nose=(t:number)=>exit+scale*departDistance(t)
 
 export function deskCamera(w:number,h:number,t:number){
@@ -40,8 +42,10 @@ export function platformCamera(w:number,h:number,t:number){
   return f
 }
 
-export const stopX=795,stopY=451,postX=884,postY=156,postScale=1.34
-export const stopNose=(t:number)=>stopX-.866*stationDistance(t)
+export const stopX=795,stopY=451,bridgeScale=.866
+export const riverPost=signalMount(884,stopY,bridgeScale,1.34)
+export const {x:postX,y:postY,scale:postScale}=riverPost
+export const stopNose=(t:number)=>stopX-bridgeScale*stationDistance(t)
 export const lantern=(t:number)=>ease(cues.red-.1,cues.red+.1,t)
 export function horizon(w:number,h:number,t:number){
   const a=w/h,small=a<1.12
