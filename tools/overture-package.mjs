@@ -1,4 +1,5 @@
 // Standalone, offline proofs. Each cut has its own release and media.
+import {observatory} from '../src/october/art.ts'
 import take from '../art/riemann/numberphile.json' with {type:'json'}
 import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
@@ -37,6 +38,7 @@ const audio=(riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/
 const names=riemann?[...media('riemann'),'october/vault.webp',take.movie]:navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
+if(latest==='october')names.push(...observatory.map(name=>'riemann/'+name+'.webp'))
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
   if(i>=0)names.splice(i,1)

@@ -5,12 +5,12 @@ import {falloff} from '../february/desk.ts'
 import {reveal} from '../july/frame.ts'
 import {alpha,flare,portrait} from '../august/stage.ts'
 import {September} from '../september/reel.ts'
-import {cels,type Art,type Shot} from './art.ts'
+import {cels,observatory,type Art,type Shot} from './art.ts'
 import {start,cuts,ids,current,overlap,still,end,at,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
 import {antenna,flyby} from './sky/craft.ts'
 import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
-import {assets as peopleArt,tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis} from './people/index.ts'
+import {assets as peopleArt,tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis} from './people/index.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
 import {library} from './library.ts'
 import {strip,axis} from './observatory.ts'
@@ -19,24 +19,26 @@ import {filing,till} from './filing.ts'
 import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
 import {eth} from './archive.ts'
 import {throughLeaf} from './postcard.ts'
-import {bookmarks,auroralSilk} from './folio.ts'
 import {genie,snow,prepareWeather} from './genie.ts'
 import {coin,field} from './diorama.ts'
 
 const takes:Record<string,Shot>={
-  satellite,firefly,library,strip,withdrawal,storm,ultraviolet,books,physics,
-  tip,printer,letter,scion,cornhole,scam,patient,hiring,php,diagnosis,
-  filing,pandoc,eth,genie,coin,carbon,bookmarks,aurora
+  satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,books,physics,
+  tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis,
+  filing,pandoc,eth,genie,coin,carbon,aurora
 }
 const borrowed:Record<string,string[]>={
   january:['coast','meadow','plaster'],august:['earth','cyclone'],
-  september:['city','ward','nightwatch']
+  september:['city','ward','nightwatch'],riemann:observatory
 }
+const rotunda=['shelf','vault']
+const instruments=[...rotunda,'orbits']
 export const artwork:Record<string,string[]>={
-  ...skyArt,...peopleArt,firefly:['bell'],library:['desk','reader','listener','shelf','vault'],
-  strip:['vault'],withdrawal:['desk'],filing:['exchange'],
-  pandoc:['vault'],eth:['shelf'],genie:['fox',...borrowed.january],coin:['farm'],
-  carbon:['vault'],bookmarks:['shelf','desk','reader','listener']
+  ...skyArt,...peopleArt,firefly:['bell'],library:[...rotunda,'desk','reader','listener'],deluge:instruments,hours:instruments,
+  colors:instruments,witness:instruments,moonrise:[...instruments,'luna'],
+  strip:['vault','luna'],withdrawal:['desk'],filing:['exchange'],
+  pandoc:['vault'],eth:['shelf','desk','reader','listener'],genie:['fox',...borrowed.january],coin:['farm'],
+  carbon:['vault']
 }
 async function plates():Promise<Art>{
   const entries=[...Object.entries(borrowed),['october',cels] as const]
@@ -60,17 +62,15 @@ function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
       through(antenna(flyby(w,h,launch)),jar(w,h,t),.39)
       break
     }
-    case 'library':throughPage(c,layer,w,h,t);break
-    case 'withdrawal':through(axis(w,h,t),subject,0,.32);break
-    case 'storm':through(ledger(w,h,t),subject,0,.341);break
+    case 'library':throughPage(c,layer,w,h,stageTime(next-1,time));break
+    case 'withdrawal':through(axis(w,h,stageTime(next-1,time)),subject,0,.32);break
+    case 'storm':through(ledger(w,h,stageTime(next-1,time)),subject,0,.341);break
     case 'printer':through(subject,subject,.082,.386);break
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
-    case 'scam':through([subject[0]+w*.147,subject[1]+h*.126],subject,0,.293);break
     case 'filing':through(subject,till(w,h,t),.085);break
     case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
-    case 'eth':
-    case 'bookmarks':throughGlass(c,layer,w,h,t);break
+    case 'eth':throughGlass(c,layer,w,h,t);break
     case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break
     case 'carbon':through(field(w,h,t),astrolabe(w,h,t),.148);break
@@ -125,8 +125,6 @@ export class October{
       layer.restore()
       bridge(c,layer,w,h,t,next,ease(cut-span,cut+span,t))
     }else takes[ids[i]](c,w,h,stageTime(i,t),this.a,false)
-    const stage=stageTime(i,t)
-    if(stage>203.91&&stage<206.76)auroralSilk(c,w,h,stage)
   }
   frameAt(time:number,low=false){
     const t=time-start

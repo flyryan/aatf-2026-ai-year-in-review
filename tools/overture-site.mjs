@@ -3,7 +3,7 @@
 import october from '../art/october/cues.json' with {type:'json'}
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
-import {cels as octoberCels} from '../src/october/art.ts'
+import {cels as octoberCels,observatory} from '../src/october/art.ts'
 import {featureDir,master,filmCover,pages,iso,lead} from './previously-film.mjs'
 import { chromium } from '@playwright/test'
 import { createHash } from 'node:crypto'
@@ -72,6 +72,7 @@ if(review){
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
   if(included.includes('october')){
     chapters.october=octoberCels
+    chapters.riemann=observatory
   }
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
