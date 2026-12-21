@@ -6,7 +6,7 @@ import sharp from 'sharp'
 
 const root='art/november/workshop'
 const destination='public/november/workshop'
-const names=['winter-bench','relay-bench','diode-mat']
+const names=['winter-bench','relay-bench','diode-mat','paris-call','test-cell','auto-line']
 const masters=[]
 await mkdir(destination,{recursive:true})
 for(const name of names){

@@ -1,0 +1,8 @@
+{
+  "prompt": "Single full-bleed painted set, one camera. Same hand-inked warm gouache cinematography as these reference backgrounds from this feature. Very detailed dimensional paint on quiet surfaces and fine linework. Paris on a rainy late autumn evening, inside a high old room looking down steeply across a very large empty polished honey walnut writing desk. In the upper third through tall open French windows we see the recognisable but distant silhouette of the Eiffel Tower over the Seine, evening lamps along the far bank, slate mansard roofs, a blue-green moody storm sky with one fine amber band low toward the horizon. Tower in the gap between two window frames, at 55% image width, small, spire tip at 6 percent height and foot at 32 percent height. The strong warm light of a little antique brass reading lamp which stands only on the far left at x=22% sweeps across the entire desk. The back edge of the desk cuts horizontally across at 39% of image height and its great empty clean uninterrupted surface fills the entire bottom 61% of the painting and extends well past all four corners of the foreground, a tactile rich wood grain, captured amber warmth. Empty table, no furniture on it except the lamp. Leave clear space from far left to far right for me to add a paper document later, NO paper. No people, no hands. No characters, words, inscriptions, logos or lettering. No text. A gorgeous single unified camera shot, not a collage, not a computer render or photograph.",
+  "refs": ["masters/september-folio.png", "masters/october-desk.png", "masters/september-city.png"],
+  "ratio": "3:2",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2100
+}
