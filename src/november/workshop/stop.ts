@@ -57,7 +57,7 @@ function sleeve(c:C){
 
 // Local (0,0) is the pad. The folded fingers are painted back to front.
 // Rotate around the first knuckle to let the index settle by itself.
-function hand(c:C,t:number,a:number){
+export function hand(c:C,t:number,a:number){
   sleeve(c)
   const flesh=tint(c,102,-101,139,-13,'#f4be86','#e69d6b','#b46243','#763b33')
   paint(c,'M182 -123Q222 -124 233 -79Q239 -52 221 -37L179 -20Q156 -8 122 -7L63 -8Q35 -17 45 -42L84 -81L126 -113Z',

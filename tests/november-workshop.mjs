@@ -226,3 +226,51 @@ test('The tray and review board share a boundary and the fold has a fixed hinge'
   assert.equal(opening(hits.fold).tilt,-1)
   assert.ok(distance(takeoff(54),[0,-14])<1e-10)
 })
+
+import {launch} from '../src/november/workshop/brief.ts'
+import {cell,chartView,destination,flight,origin,previous,suggestion,touch} from '../src/november/workshop/routes.ts'
+
+test('The printed plane lifts into the chart and takes the route only after the controller accepts',()=>{
+  for(const [w,h] of formats){
+    const left=bookView(w,h,54),right=chartView(w,h,54)
+    assert.ok(distance(at(left,...launch),at(right,...origin))<1e-9)
+    assert.ok(Math.abs(left.width-right.width)<1e-9)
+    for(const t of [55.73,56.88,58.4]){
+      safe(chartView(w,h,t),[373,450])
+      safe(chartView(w,h,t),[850,511])
+    }
+    const target=at(chartView(w,h,60),...destination)
+    const expected=w/h<1.12?[w*.5,h*.61]:[w*.685,h*.48]
+    assert.ok(distance(target,expected)<1e-8)
+  }
+  assert.equal(touch(hits.accept).press,1)
+  assert.equal(touch(hits.accept).a,1)
+  assert.deepEqual(flight(hits.flyby).pos,destination)
+  let prior=0
+  for(let i=0;i<=660;i++){
+    const t=54+i/120,p=flight(t)
+    if(t<hits.accept){
+      assert.equal(p.k,0)
+      assert.equal(p.approved,false)
+    }else{
+      assert.equal(p.approved,true)
+      assert.ok(p.k>=prior)
+      assert.ok(distance(suggestion(p.k),p.pos)<1e-8)
+      prior=p.k
+    }
+  }
+})
+test('Both drawn routes stay outside the moving storm contour',()=>{
+  // Undo the skew, aspect and tilt used for the rain cell. The outer
+  // envelope includes the maximum extent of all three contour harmonics.
+  const c=Math.cos(.214),s=Math.sin(.214)
+  for(let i=0;i<=275;i++){
+    const [cx,cy]=cell(54.84+i/60)
+    for(const curve of [previous,suggestion])for(let j=0;j<=128;j++){
+      const [x,y]=curve(j/128)
+      const v=((x-cx)*s+(y-cy)*c)/.726
+      const u=(x-cx)*c-(y-cy)*s+.099*v
+      assert.ok(Math.hypot(u,v)>107*(1+.09+.07+.043))
+    }
+  }
+})
