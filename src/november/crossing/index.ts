@@ -1,48 +1,17 @@
-import {type C,TAU,ease,mix,sheet,spot,tint} from '../../overture/paint.ts'
-import {at} from '../../august/stage.ts'
+import {type C,ease,mix,sheet,spot,tint} from '../../overture/paint.ts'
 import {reveal} from '../../july/frame.ts'
-import {dissolve,line,shine} from './stage.ts'
-import {hit} from './timing.ts'
+import {dissolve} from './stage.ts'
 import {elements} from './elements.ts'
 import {office,groove} from './office.ts'
 import {filing,throughGlass} from './filing.ts'
 import {cosmos} from './cosmos.ts'
-import {mill,finalView,vane,sailPhase,lensOfGlass} from './mill.ts'
+import {mill,throughAxle,lensOfGlass} from './mill.ts'
 import {silicon,packageView} from './silicon.ts'
 import {exchange} from './exchange.ts'
 import {still} from '../timing.ts'
 import type {Shot} from '../art.ts'
 export {assets,shots} from './assets.ts'
 export const drawReturn=office
-
-// Each turn of the sail becomes an opening in the brass instrument.
-// Advance from the actual axle of the little model, after the *full* turn.
-function shutter(c:C,b:C,t:number,w:number,h:number,u:number){
-  const [x,y]=at(finalView(w,h,t),...vane(0,0,0))
-  const a=sailPhase(t-hit.land),r=Math.hypot(w,h)
-  const p=new Path2D()
-  c.save()
-  for(let i=0;i<4;i++){
-    const edge=a+TAU*i/4
-    p.moveTo(x,y)
-    p.arc(x,y,r,edge-u*TAU/4,edge)
-    p.closePath()
-  }
-  c.save();c.clip(p)
-  c.drawImage(b.canvas,0,0)
-  c.restore()
-  dissolve(c,Math.sin(u*Math.PI),()=>{
-    c.translate(x,y)
-    c.rotate(a)
-    for(let i=0;i<4;i++){
-      c.rotate(TAU/4)
-      line(c,[0,0],[r,0],r*.005,'#8b4a22')
-      line(c,[0,0],[r,0],r*.0027,'#ffcd69')
-    }
-    shine(c,0,0,r*.058)
-  })
-  c.restore()
-}
 
 function matchGlass(c:C,b:C,t:number,w:number,h:number){
   const {x,y,r}=lensOfGlass(w,h,t)
@@ -127,7 +96,7 @@ export const drawCrossing:Shot=(c,w,h,time,a,low)=>{
     case 1:ruleOfLight(c,layer,t,w,h,u);break
     case 2:reveal(c,layer,...throughGlass(w,h,t),u**2.6,.14);break
     case 3:matchGlass(c,layer,t,w,h);break
-    case 4:shutter(c,layer,t,w,h,u);break
+    case 4:throughAxle(c,layer,t,w,h);break
     case 5:{
       const chip=packageView(w,h,t)
       reveal(c,layer,chip.x,chip.y,u,.13)

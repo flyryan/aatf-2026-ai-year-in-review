@@ -6,7 +6,13 @@ import {bells,crossing,marbleLens,tower} from '../src/windmill/geometry.ts'
 import {MILL,legal} from '../src/windmill/puzzle.ts'
 import {at,view} from '../src/august/stage.ts'
 import {hit} from '../src/november/crossing/timing.ts'
-import {finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
+import {bearing,finalView,lensOfGlass,sailPhase,vane} from '../src/november/crossing/mill.ts'
+import {glintPoint,groove,plateMotion} from '../src/november/crossing/office.ts'
+import {tilePose,tiles,rackView} from '../src/november/crossing/elements.ts'
+import {packageView,wave,clockTime} from '../src/november/crossing/silicon.ts'
+import {hammer} from '../src/november/crossing/exchange.ts'
+import {pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
+import {stateOfGas} from '../src/november/crossing/cosmos.ts'
 
 const sizes=[[390,844],[430,932],[768,1024],[800,800],[1000,895],[1008,900],[1440,900],[1920,1080],[2560,1000]]
 const near=(a,b,tolerance=1e-7)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
@@ -70,7 +76,25 @@ test('The sails make a complete turn in frame, starting from rest only once the 
   }
 })
 
-import {glintPoint,groove,plateMotion} from '../src/november/crossing/office.ts'
+test('The push through the axle ends on the center pin without uncovering a corner',()=>{
+  for(const [w,h] of sizes){
+    let previous=0
+    for(let frame=0;frame<=120;frame++){
+      const t=90.31+frame/120*1.01
+      const lens=bearing(w,h,t)
+      assert.ok(lens.r>=previous)
+      previous=lens.r
+    }
+    const lens=bearing(w,h,91.32)
+    const rack=rackView(w,h,91.32)
+    near(lens.x,rack.x)
+    near(lens.y,rack.y)
+    for(const x of [0,w])for(const y of [0,h]){
+      assert.ok(Math.hypot(x-rack.x,y-rack.y)<lens.r*155/200)
+    }
+  }
+})
+
 test('Both visits use the same holder and the same two positively held clamps',()=>{
   assert.equal(plateMotion(hit.unlatch).lift,0)
   assert.equal(plateMotion(hit.unlatch).grip,1)
@@ -89,8 +113,6 @@ test('Both visits use the same holder and the same two positively held clamps',(
   near(plateMotion(hit.glint).lift,0)
 })
 
-import {tilePose,tiles,rackView} from '../src/november/crossing/elements.ts'
-import {packageView,wave,clockTime} from '../src/november/crossing/silicon.ts'
 test('Neon joins the same three Gemini tiles, and its socket matches June’s chip',()=>{
   assert.deepEqual(tiles.map(q=>q.name),['Argon','Carbon','Hydrogen','Neon'])
   for(let i=0;i<3;i++)assert.deepEqual(tilePose(62.48,i),tilePose(92.81,i))
@@ -121,7 +143,6 @@ test('Each clock period lights exactly one square pulse on the die',()=>{
   assert.equal(clockTime(1,hit.multiplier[2]),1)
 })
 
-import {hammer} from '../src/november/crossing/exchange.ts'
 test('A rigid Nasdaq striker touches the rim once, on the bell cue',()=>{
   const length=Math.hypot(136-159,-60+1)
   for(let frame=-90;frame<86;frame++){
@@ -134,8 +155,6 @@ test('A rigid Nasdaq striker touches the rim once, on the bell cue',()=>{
   }
 })
 
-import {pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
-import {stateOfGas} from '../src/november/crossing/cosmos.ts'
 test('A November stamp follows the July fracture, then the gas threshold changes abruptly',()=>{
   assert.equal(hit.stamp,70.5)
   assert.ok(hit.fracture<hit.stamp)
