@@ -1,6 +1,36 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {toss,people,agreement,baseline,observed,reading} from '../src/october/diorama.ts'
+import {reveal} from '../src/july/frame.ts'
+import {ease} from '../src/overture/paint.ts'
+import {at,ids,overlap,stageTime} from '../src/october/timing.ts'
+
+test('the first fraction of a pixel over the dial cannot expose the entire next shot',()=>{
+  const i=ids.indexOf('carbon'),half=overlap[i]
+  const t=at.carbon-half,mask=[],draw=[]
+  const layer={
+    canvas:{},save(){},restore(){},fillRect(){},
+    createRadialGradient(x,y,r,x2,y2,R){
+      mask.push([r,R])
+      return {addColorStop(){}}
+    }
+  }
+  for(const [width,height] of [[1080,1920],[1920,1080],[390,844]]){
+    const c={canvas:{width,height},drawImage(image){draw.push(image)}}
+    const show=time=>reveal(c,layer,...reading(width,height,stageTime(i-1,time)),ease(t,t+2*half,time)**1.42,.142)
+    mask.length=draw.length=0
+    show(Math.ceil(60*t)/60)
+    assert.equal(mask.length,0)
+    assert.equal(draw.length,0)
+    show(t+.25)
+    assert.equal(mask.length,1)
+    assert.ok(mask[0][1]>1&&mask[0][1]<width/3)
+    assert.deepEqual(draw,[layer.canvas])
+    show(t+2*half)
+    assert.deepEqual(draw,[layer.canvas,layer.canvas])
+    assert.equal(mask.length,1)
+  }
+})
 
 test('the coin always clears the question and settles dollar-side up at the recorded contact',()=>{
   for(let t=180.8;t<182.4;t+=1/120){

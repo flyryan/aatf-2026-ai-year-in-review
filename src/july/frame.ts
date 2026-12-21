@@ -106,6 +106,9 @@ export function reveal(c:C,layer:C,x:number,y:number,u:number,width=.08){
     const far=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))
     const radius=far*u*(1+width)
     const edge=Math.min(radius*.73,width*far)
+    // With a subpixel iris Chrome can skip destination-in entirely and
+    // flash the unmasked frame. Keep the outgoing shot until it is visible.
+    if(radius+edge<.5)return
     layer.save();layer.globalCompositeOperation='destination-in'
     const g=layer.createRadialGradient(x,y,radius-edge,x,y,radius+edge)
     g.addColorStop(0,'#000');g.addColorStop(.5,'#0009');g.addColorStop(1,'#0000')
