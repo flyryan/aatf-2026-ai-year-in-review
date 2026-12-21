@@ -3,7 +3,8 @@ import {alpha,edge,rand,source,sky} from '../september/stage.ts'
 import {enter,polygon} from './studio.ts'
 import {type Art} from './art.ts'
 import {type Camera,type Mark,bays,eaves,level,radius,opening,crown,step,point,glass} from './cupola.ts'
-import {strike} from './catalogue.ts'
+import {iris} from './iris.ts'
+import {moon} from './moon.ts'
 
 // One family of brass spandrels and three sets of books, sampled from the
 // same painted bindings we'll meet close-up in the second half of October.
@@ -115,7 +116,7 @@ function walls(c:C,cam:Camera,art:Art,t:number){
       const D=shell(i+1,radius,y-level),E=shell(i,radius,y-level)
       if(outside(cam,A,B,D,E))continue
       panel(c,volumes[(i*5+j)%3],A,B,D,E)
-      const lit=t-strike(a,y-level*.5)
+      const lit=t-30.81-.431*Math.abs(a+.231)-.095*(eaves-y)
       const flash=.74*pulse(lit,.15,.23)+.187*ease(0,.46,lit)
       if(flash>.005&&j<5){
         const p=cam.ring(a,radius-.11,y-1.7),s=cam.f/p.depth
@@ -156,7 +157,7 @@ function roof(c:C,cam:Camera,t:number){
       edge(c,point(a),point(e),k*.097,metal)
       edge(c,point(a),point(b),k*.056,metal)
       if(j===0||j===3){
-        const v=point(j===0?a:e),lamp=pulse(t,19.89+.032*Math.sin(i),.34)
+        const v=point(j===0?a:e),lamp=pulse(t,26.61+.041*Math.min(i,bays-i),.49)+pulse(t,30.87,.41)
         if(k>0&&k<cam.k*.5){
           oval(c,...v,.049*k,.049*k,'#ffe7a6',0,.052*k,metal)
           alpha(c,.16+.82*lamp,()=>spot(c,...v,.96*k,.96*k,'#eee7ae','#f8963f63','#ff8f1100'))
@@ -168,15 +169,17 @@ function roof(c:C,cam:Camera,t:number){
 // In a tilted view the centre of the ellipse is not the projection of
 // the centre of the glass. Project its extrema so there's never a gap
 // between the brass lip and the stars, even at the start of the tilt.
-function skylight(c:C,cam:Camera,a:Art){
+function skylight(c:C,cam:Camera,a:Art,t:number){
   const {axis,bank,ring,f}=cam
   const back=ring(-axis,opening,crown),front=ring(Math.PI-axis,opening,crown)
+  if(back.depth<=0||front.depth<=0)return
   const sx=f*opening/Math.sqrt(back.depth*front.depth)/glass.rx
   const sy=Math.hypot(front.x-back.x,front.y-back.y)/(2*glass.ry)
   c.save()
   c.translate((front.x+back.x)/2,(front.y+back.y)/2);c.rotate(bank)
   c.scale(sx,sy);c.translate(-glass.x,-glass.y)
   enter(c,{w:1000,h:750,width:1000,left:0,top:0},a.vault)
+  moon(c,a,t)
   c.restore()
   c.restore()
 }
@@ -184,13 +187,14 @@ function skylight(c:C,cam:Camera,a:Art){
 export function stacks(c:C,cam:Camera,t:number,a:Art){
   const {w,h}=cam
   c.fillStyle=sky;c.fillRect(0,0,w,h)
-  skylight(c,cam,a)
-  alpha(c,1-ease(20.16,20.93,t),()=>{
+  skylight(c,cam,a,t)
+  iris(c,cam,t)
+  alpha(c,1-ease(76.14,77.94,t),()=>{
     walls(c,cam,a,t)
     roof(c,cam,t)
   })
-  const shade=.131+.35*ease(16.24,17.79,t)
-  alpha(c,shade*(1-ease(19.41,20.74,t)),()=>{
+  const shade=.093+.413*ease(26,31,t)+.134*ease(35.49,38.99,t)-.107*ease(46,55,t)
+  alpha(c,shade*(1-ease(71.41,76.74,t)),()=>{
     c.fillStyle='#081528';c.fillRect(0,0,w,h)
   })
 }

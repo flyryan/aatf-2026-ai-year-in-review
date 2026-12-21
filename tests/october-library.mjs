@@ -2,6 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {folders,papers,manuscript} from '../src/october/catalogue.ts'
 import {aperture,crane,deskCamera,opening,crown} from '../src/october/cupola.ts'
+import {irisSize} from '../src/october/iris.ts'
+import {recognize} from '../src/october/witness.ts'
+import {hours,elapsed,pivot,turnover} from '../src/october/chronometer.ts'
+import {first,second,inch,gauge,contact} from '../src/october/tiling.ts'
 import {pose} from '../src/october/manuscripts.ts'
 import {ignition} from '../src/october/light.ts'
 import {at} from '../src/september/stage.ts'
@@ -21,7 +25,7 @@ test('the release counts individual manuscripts inside the numbered October 6 fo
 test('one moving page per slot spells out the number across the entire held beat',()=>{
   assert.equal(new Set(papers.map(p=>p.slot)).size,papers.length)
   assert.deepEqual([-1,0,1].map(n=>papers.filter(p=>Math.round(p.slot.x/2.4)===n).length),[210,256,256])
-  for(const t of [17.8,18.3,18.72,18.94]){
+  for(const t of [39,40.15,42.63,43.64]){
     for(const [w,h] of screens){
       const cam=crane(w,h,t)
       const leaves=papers.map(p=>pose(p,t,cam))
@@ -29,8 +33,8 @@ test('one moving page per slot spells out the number across the entire held beat
         assert.equal(leaf.alpha,1)
         assert.equal(leaf.set,1)
         assert.equal(leaf.lift,0)
-        assert.ok(at.x-r>w*(w/h<1.12?.041:.44)&&at.x+r<w*.99)
-        assert.ok(at.y-r>h*(w/h<1.12?.415:.211)&&at.y+r<h*.86)
+        assert.ok(at.x-r>w*.034&&at.x+r<w*.96)
+        assert.ok(at.y-r>h*.193&&at.y+r<h*.796)
       }
       // Adjacent centres must remain distinct, including during the
       // ripple that passes along the thousands of little paper edges.
@@ -44,77 +48,86 @@ test('one moving page per slot spells out the number across the entire held beat
   }
 })
 
-test('the three leaves of 003 take off from the actual desk, clear the face and reunite in the lens',()=>{
+test('the full wave comes down through the skylight, led by the three papers in 003',()=>{
   const leads=papers.filter(p=>p.hero)
   assert.equal(leads.length,3)
-  for(const [w,h] of screens)for(const p of leads){
-    const desk=deskCamera(w,h,p.release),first=crane(w,h,p.release)
-    const contact=pose(p,p.release,first)
-    const [x,y]=at(desk,589,613+1.3*p.k)
-    assert.ok(Math.hypot(contact.at.x-x,contact.at.y-y)<1e-6)
-    for(let i=1;i<=30;i++){
-      const t=p.release+i/30
-      const f=deskCamera(w,h,t)
-      const {at:m,radius:r}=pose(p,t,crane(w,h,t))
-      const u=m.x*f.width/w+f.left,v=m.y*f.width/w+f.top
-      if(v>203&&v<429)assert.ok(u+.51*r*f.width/w<554)
-    }
-    const t=22.11
-    const center=pose(p,t,crane(w,h,t))
-    const [u,v]=at(aperture(w,h,t),500,371)
-    assert.ok(Math.hypot(center.at.x-u,center.at.y-v)<1e-6)
+  assert.ok(Math.min(...papers.filter(p=>!p.hero).map(p=>p.release))>leads.at(-1).release)
+  for(const p of papers){
+    const {x,y,z,alpha,width}=manuscript(p,p.release)
+    assert.equal(y,crown)
+    assert.equal(alpha,1)
+    // Inscribed radius of the twelve-sided inlet, with the entire
+    // half diagonal of each 4:5 page inside the leading edges.
+    const clearance=Math.min(opening,irisSize(p.release).tip*Math.cos(Math.PI/12))
+    assert.ok(Math.hypot(x,z)+width*.81<clearance)
+    assert.ok(manuscript(p,p.release-.1).y>crown)
+    assert.ok(manuscript(p,p.release+.1).y<crown)
+    for(let t=p.release+.3;t<39;t+=.114)assert.ok(manuscript(p,t).y<crown)
   }
 })
-test('719 other manuscripts fly through the opening and recede, never hitting the brasswork',()=>{
-  const cloud=papers.filter(p=>!p.hero)
-  assert.equal(cloud.length,719)
-  for(const p of cloud){
-    let crossing=0,last=manuscript(p,19.42)
-    for(let i=1;i<=128;i++){
-      const m=manuscript(p,19.42+i/60)
-      if(m.y>=crown&&last.y<crown){
-        assert.ok(Math.hypot(m.x,m.z)+m.width<opening)
-        assert.equal(m.alpha,1)
-        crossing++
-      }
-      last=m
+
+test('the hour hand seats three times, then the same spindle turns to reveal the puzzle',()=>{
+  assert.equal(elapsed(hours[0]-1),0)
+  for(const [i,t] of hours.entries())assert.equal(elapsed(t),i)
+  for(let t=46;t<52.4;t+=1/60)assert.ok(elapsed(t+1/60)>=elapsed(t))
+  const face=t=>pivot(crane(1280,720,t),t)
+  assert.ok(face(turnover[0]).turn>.98)
+  assert.ok(face(turnover[1]).turn<-.98)
+  for(let t=56.77;t<60;t+=1/60){
+    const {x,y}=gauge(t)
+    assert.ok(Math.abs(Math.hypot(x-first.x,y-first.y)-inch)<1e-7)
+  }
+  assert.equal(first.ink,second.ink)
+  assert.ok(Math.hypot(second.x-gauge(contact).x,second.y-gauge(contact).y)<1e-6)
+})
+
+test('the three illustrations rise from the corresponding manuscripts and stay clear of type',()=>{
+  const list=papers.filter(p=>['146','148','153'].includes(p.id))
+  assert.deepEqual(list.map(p=>p.id),['146','148','153'])
+  for(const [w,h] of screens)for(const [i,p] of list.entries()){
+    for(let t=recognize[i];t<71.52;t+=.24){
+      const cam=crane(w,h,t)
+      const {at,radius,detail,leaf}=pose(p,t,cam)
+      assert.equal(detail,1)
+      assert.equal(leaf.alpha,1)
+      const narrow=w/h<1.12
+      assert.ok(at.x-radius*.51>w*(narrow?.03:.46)&&at.x+radius*.51<w*.99)
+      assert.ok(at.y-radius*.63>h*(narrow?.346:.077)&&at.y+radius*.63<h*.923)
     }
-    assert.equal(crossing,1)
-    assert.ok(last.y>crown*2&&last.alpha===0)
   }
 })
 
 test('the moving roof registers with the fixed brass aperture at the shot boundary',()=>{
   for(const [w,h] of screens){
-    const eye=crane(w,h,21),f=aperture(w,h,21)
+    const eye=crane(w,h,82),f=aperture(w,h,82)
     for(let i=0;i<32;i++){
       const a=Math.PI*2*i/32
-      const projected=eye.ring(a,opening,crown)
+      const projected=eye.ring(a-eye.axis,opening,crown)
       const [x,y]=at(f,500+345.7*Math.sin(a),371+335.2*Math.cos(a))
       assert.ok(Math.hypot(projected.x-x,projected.y-y)<1e-6)
     }
   }
 })
-test('the two-beat sweep lights every page when it is in its place',()=>{
+test('the advancing sweep lights every page when it is in its place',()=>{
   for(const p of papers){
     const t=ignition(p)
     assert.ok(t>p.settle&&t<p.leave)
-    assert.ok(t>=17.76&&t<=18.64)
+    assert.ok(t>=38.96&&t<=40.52)
     const lit=manuscript(p,t)
     assert.equal(lit.alpha,1)
   }
 })
 
-test('the lamp and folder stay on the same desk and clear the controls on wide and narrow screens',()=>{
+test('the lamp and August pages stay on the same desk and clear the controls on wide and narrow screens',()=>{
   for(const [w,h] of screens){
-    const f=deskCamera(w,h,14.07)
+    const f=deskCamera(w,h,22.07)
     const fraction=(x,y)=>[(x-f.left)/f.width,(y-f.top)/f.width*w/h]
     const [x,y]=fraction(593,638)
     assert.ok(x>.44&&x<.93&&y<.9)
     const [face,forehead]=fraction(689,224)
     assert.ok(face<.89&&forehead>(w/h<1.12?.39:.1))
     for(let i=0;i<148;i++){
-      const shot=deskCamera(w,h,11+i/30)
+      const shot=deskCamera(w,h,19+i/30)
       assert.ok(shot.left+shot.width<1000)
     }
   }

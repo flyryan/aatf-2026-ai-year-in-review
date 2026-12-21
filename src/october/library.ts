@@ -1,11 +1,41 @@
 import type {Art,Shot} from './art.ts'
-import {type C,paint,spot,pulse,tint,oval} from '../overture/paint.ts'
-import {alpha,edge,flecks,lens,source} from '../september/stage.ts'
+import {type C,paint,spot,pulse,tint,oval,ease,type as label} from '../overture/paint.ts'
+import {alpha,edge,flecks,lens,source,star} from '../september/stage.ts'
 import {atDesk} from './reader.ts'
-import {folders} from './folders.ts'
 import {crane,deskCamera} from './cupola.ts'
 import {stacks} from './stacks.ts'
+import {chronometer} from './chronometer.ts'
+import {dawn} from './light.ts'
 import {manuscripts} from './manuscripts.ts'
+
+// The August stack stays on the table. Only the loose corners lift
+// in the draught. Ten inked leaves, ten pinpricks of gold on the cover.
+function august(c:C,t:number){
+  const wind=ease(22.6,24.54,t)
+  spot(c,604,637,169,38,'#20120cd8','#28120a66','#210e0200')
+  c.save()
+  c.transform(1,.121,-.493,.376,555,568)
+  for(let i=0;i<10;i++){
+    c.save()
+    c.translate((i%3)*2.6,-3.8*i);c.rotate((i%3-1)*.044)
+    const a=i>=5?wind*(i-4)*(.43+.57*Math.sin(t*11-i*.66)):0
+    const p=new Path2D()
+    p.moveTo(0,0);p.lineTo(160,0);p.lineTo(160,212);p.lineTo(27,212)
+    p.quadraticCurveTo(2,212-2*a,0,212-9*a);p.closePath()
+    paint(c,p,tint(c,11,218,133,29,'#dda958','#fff7cf','#f6da9c'),1.5,'#875025')
+    c.restore()
+  }
+  c.translate(0,-34);c.rotate(-.044)
+  label(c,'AUGUST',80,46,22,'#8a3920','700 Jet','center')
+  edge(c,[16,61],[144,61],2,'#ba8d51')
+  for(let i=0;i<10;i++){
+    const x=33+(i%5)*23.5,y=89+Math.floor(i/5)*37
+    oval(c,x,y,10,13,'#17465c')
+    star(c,x,y,6+3*pulse(t,20.79+i*.253,.22))
+  }
+  for(let i=0;i<3;i++)edge(c,[27,158+12*i],[130-i*9,158+12*i],3.33,'#ba8d51')
+  c.restore()
+}
 
 function cutout(){
   const shape=new Path2D('M0 0H476V326Q491 333 476 366V405L485 413 477 438V446L1000 489V523L477 467V538L1000 602V750H0Z')
@@ -34,7 +64,7 @@ function cornice(c:C,t:number){
   oval(c,438,-34,28,5,'#26121988')
   oval(c,438,-48,15,15,tint(c,420,-56,452,-43,'#1f1514','#926034','#eeb268','#45241c'),0,2.1,'#201518')
   oval(c,441,-54,4,2,'#fad696',-.54)
-  alpha(c,pulse(t,15.875,.143),()=>{
+  alpha(c,pulse(t,26.331,.143),()=>{
     c.globalCompositeOperation='screen'
     spot(c,441,-54,53,53,'#fdb647b4','#f89c1500')
   })
@@ -52,8 +82,8 @@ function balcony(c:C,w:number,h:number,t:number,a:Art){
   c.drawImage(source(a.desk),0,0,1000,750)
   c.restore()
   if(f.top<21)cornice(c,t)
-  atDesk(c,a,t,true)
-  folders(c,t,true)
+  atDesk(c,a,12+(t-20)*.674,true)
+  august(c,t)
   if(f.left<0){
     c.fillStyle='#071625'
     c.fillRect(f.left-2,-34,3-f.left,785)
@@ -66,7 +96,7 @@ function balcony(c:C,w:number,h:number,t:number,a:Art){
   c.fillRect(f.left-2,678,f.width+4,73)
   c.fillStyle='#071625';c.fillRect(f.left-2,750,f.width+4,f.width*h/w)
   flecks(c,t,510,375,613,414,67)
-  alpha(c,pulse(t,14.817,.174)*.53,()=>{
+  alpha(c,pulse(t,24.24,.46)*.53,()=>{
     c.globalCompositeOperation='screen'
     spot(c,583,596,216,142,'#ffeb94','#ffae5500')
   })
@@ -76,5 +106,7 @@ function balcony(c:C,w:number,h:number,t:number,a:Art){
 export const library:Shot=(c,w,h,t,a)=>{
   const cam=crane(w,h,t)
   stacks(c,cam,t,a)
-  manuscripts(c,cam,t,t<16.79?()=>balcony(c,w,h,t,a):undefined)
+  dawn(c,cam,t)
+  if(t<28.45)balcony(c,w,h,t,a)
+  manuscripts(c,cam,t,()=>chronometer(c,cam,t,a))
 }

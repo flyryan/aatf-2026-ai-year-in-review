@@ -1,40 +1,17 @@
-import {type C,type Point,ease,mix,pulse,tint,type as label,TAU} from '../overture/paint.ts'
-import {alpha,at,edge,rand,star,portrait} from '../september/stage.ts'
-import {backlight,afterglow,ignition} from './light.ts'
+import {type C,type Point,ease,mix,pulse,tint,paint,type as label,TAU} from '../overture/paint.ts'
+import {alpha,edge,rand,star} from '../september/stage.ts'
+import {backlight,afterglow,ignition,surf} from './light.ts'
 import {polygon} from './studio.ts'
-import {type Camera,crane,deskCamera,point} from './cupola.ts'
+import {type Camera,point,crown} from './cupola.ts'
+import {hole} from './iris.ts'
+import {focus,illustration} from './witness.ts'
 import {type Paper,papers,manuscript} from './catalogue.ts'
 
-// The first three leaves are the actual pages on the table. Cast a ray
-// through the open folder once at each release so they aren't tethered to
-// the moving desk after that frame. Seeking to any frame uses the same ray.
-export function releasePoint(p:Paper,w:number,h:number){
-  if(!p.hero)return p.start
-  const eye=crane(w,h,p.release)
-  const desk=deskCamera(w,h,p.release)
-  return eye.unproject(...at(desk,589,613+1.3*p.k),eye.f*p.size/(114*w/desk.width))
-}
 export function pose(p:Paper,t:number,cam:Camera){
-  const leaf=manuscript(p,t,releasePoint(p,cam.w,cam.h))
+  const leaf=manuscript(p,t)
+  const detail=focus(cam,t,p,leaf)
   const center=cam.project(leaf.x,leaf.y,leaf.z)
-  if(p.hero&&t<16.61){
-    // Guide the sheets through the narrow opening between the reader
-    // and the lamp. Release that constraint once they clear his ears.
-    const desk=deskCamera(cam.w,cam.h,t)
-    const [x,y]=at(deskCamera(cam.w,cam.h,p.release),589,613+1.3*p.k)
-    const age=t-p.release,k=p.k
-    const lane=at(desk,499+3.1*k,391)[0]
-    const clearing=ease(.568-.056*k,1.111-.07*k,age)
-    const join=ease(15.63+.14*k,16.61,t)
-    const headroom=portrait(cam.w,cam.h)?Math.min(cam.k,.469*cam.h):cam.k
-    const high=cam.cy-headroom*(.277+.064*Math.sin(k*4.7+2.8*age))
-    const s=mix(x,lane,ease(0,.31,age))
-    center.x=mix(mix(s,cam.cx+cam.k*(k-1)*.227,clearing),center.x,join)
-    center.y=mix(mix(y,high,ease(0,.799-.054*k,age)),center.y,join)
-    center.depth*=1+.537*ease(.137,.36,age)*(1-ease(.467,1.1,age))
-    Object.assign(leaf,cam.unproject(center.x,center.y,center.depth))
-  }
-  return {p,leaf,at:center,radius:leaf.width*cam.f/Math.max(.15,center.depth)}
+  return {p,leaf,detail,at:center,radius:leaf.width*cam.f/Math.max(.15,center.depth)}
 }
 export type Pose=ReturnType<typeof pose>
 type Face=(u:number,v:number)=>Point
@@ -56,8 +33,8 @@ function colophon(c:C,f:Face,r:number,id:string){
   }
 }
 
-// The folio is branded with the same narrow brass lens that the camera
-// passes into a beat later. Its engraved thread stays on the centreline.
+// The three manuscripts in family 003 lead the wave. The brass engraving
+// on the first foreshadows the shutters later in the observatory.
 function plate(c:C,f:Face,r:number){
   const xy=(a:number,s:number)=>f(s*Math.cos(a),.049+.8*s*Math.sin(a))
   const rim=(s:number)=>Array.from({length:48},(_,i)=>xy(i*TAU/48,s))
@@ -75,16 +52,14 @@ function plate(c:C,f:Face,r:number){
 
 // Roll, pitch and yaw are independent. The paper bends along its moving
 // centreline. Edges and ink share the same surface and lighting normal.
-function page(c:C,cam:Camera,{p,leaf,radius:r}:Pose,t:number){
+function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
   const {width,roll,yaw,pitch,bend,light}=leaf
   const ca=Math.cos(yaw),sa=Math.sin(yaw)
   const cp=Math.cos(pitch),sp=Math.sin(pitch)
   const cr=Math.cos(roll),sr=Math.sin(roll)
-  const fan=p.hero&&p.k?(.219*(p.k===1?-1:1))*ease(20.31,20.944,t)*(1-ease(21.361,21.761,t)):0
-  const cf=Math.cos(fan),sf=Math.sin(fan)
   function pos(u:number,v:number):Point{
     const b=bend*(1-4*v*v)
-    const U=u*cf-v*1.25*sf,V=v*1.25*cf+u*sf
+    const U=u,V=v*1.25
     const x=(U*ca+b*sa)*width
     const d=(-U*sa+b*ca)*width
     const y=-V*width*cp-d*sp
@@ -93,7 +68,7 @@ function page(c:C,cam:Camera,{p,leaf,radius:r}:Pose,t:number){
   }
   const front=pos(-.5,-.5),top=pos(.5,-.5),right=pos(.5,.5),base=pos(-.5,.5)
   const beam=pulse(t,ignition(p),.128)
-  const shade=light*.3+.5+.17*Math.sin(p.spin+2.4*t)+beam
+  const shade=light*.31+.481+.172*Math.sin(p.spin+2.4*t)+beam
   const gilded=shade>.932?'#fffddc':shade>.79?'#ffe7a7':shade>.65?'#ffd474':shade>.393?'#d9994f':'#aa653d'
   const size=r/cam.k
   if(size<.033){
@@ -116,60 +91,95 @@ function page(c:C,cam:Camera,{p,leaf,radius:r}:Pose,t:number){
   for(let i=1;i<=6;i++)shape.push(pos(.5,i/6-.5))
   shape.push(base)
   for(let i=1;i<6;i++)shape.push(pos(-.5,.5-i/6))
-  const fill=p.hero?tint(c,...front,...right,'#efc281','#fff9de','#feefc5','#f4d5a4','#cb8847'):
-    tint(c,...front,...right,'#c78e4c','#fcebb8',gilded,'#fbdda2','#ba7c43')
+  const fill=p.hero||detail>.1?tint(c,...front,...right,'#efc281','#fff9de','#feefc5','#f4d5a4','#cb8847'):
+    tint(c,...front,...right,light<0?'#927773':'#c78e4c',shade<.49?'#b9b0a4':'#fcebb8',gilded,shade<.38?'#a19d99':'#fbdda2','#ba7c43')
   polygon(c,shape,fill,r*.011,p.hero?'#64311d':'#9e683a')
   edge(c,front,top,r*.019,'#fff4c5')
-  const seal=p.hero&&p.k===0?ease(20.441,20.894,t):0
+  if(detail>.001)alpha(c,detail,()=>illustration(c,pos,p,r,t))
+  if(detail===1)return
+  const seal=p.hero&&p.k===0?ease(26,28,t)*(1-ease(34.2,36.9,t)):0
   if(p.hero){
-    alpha(c,ease(.02,.31,light),()=>colophon(c,pos,r,p.id))
-    alpha(c,seal*(1-ease(21.951,22.256,t)),()=>plate(c,pos,r))
+    alpha(c,ease(-.29,.08,light),()=>colophon(c,pos,r,p.id))
+    alpha(c,seal,()=>plate(c,pos,r))
   }
-  const weight=r*.015
-  alpha(c,(1-seal)*(.43+.57*ease(-.31,.16,light)),()=>{
-    const head=p.hero?-.151:-.392
-    const rows=p.hero?9:13
-    for(let j=0;j<rows;j++){
-      const v=head+j*.067
-      const end=j%4===3?.147:.32+.051*Math.sin(p.seed+j*12)
-      edge(c,pos(-.37,v),pos(end,v),j===0?weight*1.77:weight,j===0?'#773524aa':'#6339226b')
+  // Small type breaks into several arrangements of headings, parallel
+  // columns, tiny plots and short paragraphs. Draw strokes in batches.
+  if(seal>.999)return
+  const paper=p.seed%6,twins=paper===0||paper===3
+  const head=p.hero?-.151:-.364
+  const script=new Path2D()
+  const rows=p.hero?10:15
+  const chart=!p.hero&&(paper===1||paper===2||paper===4)&&size>.04
+  const start=p.hero?-.165:-.397
+  const colour=['#67321f','#075568','#8e3920','#61412c','#18554b','#7c3726'][paper]
+  const opacity=c.globalAlpha
+  c.globalAlpha=opacity*(1-detail)*(1-seal)*(.49+.5*ease(-.31,.16,light))
+  if(!p.hero){
+    const line=paper===3?.324:.241
+    edge(c,pos(-line,start),pos(line,start),r*.031,colour)
+  }
+  for(let j=0;j<rows;j++){
+    const v=head+j*.056
+    if(chart&&j>=4&&j<10)continue
+    const width=j%5===4?.147:.327+.046*Math.sin(p.seed+j*12)
+    script.moveTo(...pos(j%5===0?-.304:-.37,v))
+    if(twins&&j>1){
+      script.lineTo(...pos(-.041,v))
+      script.moveTo(...pos(.035,v))
     }
-  })
+    script.lineTo(...pos(width,v))
+  }
+  paint(c,script,null,r*.015,'#54332493')
+  if(chart){
+    const graph=new Path2D()
+    if(paper===1){
+      for(let i=0;i<=22;i++){
+        const x=i/22
+        graph.lineTo(...pos(-.32+.64*x,.006+.082*Math.sin(x*10+p.spin)))
+      }
+      edge(c,pos(-.35,.111),pos(.35,.111),r*.014,colour)
+    }else{
+      const d=paper===2?3:2
+      for(let i=0;i<=36;i++){
+        const a=i*TAU/36
+        graph.lineTo(...pos(.271*Math.sin(d*a),.014+.113*Math.sin((d+1)*a+.74)))
+      }
+    }
+    paint(c,graph,null,r*.019,colour)
+  }
+  c.globalAlpha=opacity
 }
 
-export function manuscripts(c:C,cam:Camera,t:number,balcony?:()=>void){
-  if(t<14.618||t>22.29){balcony?.();return}
-  const {w,h}=cam,narrow=portrait(w,h)
+export function manuscripts(c:C,cam:Camera,t:number,dial:()=>void){
+  if(t<27.63||t>75.64)return
+  const {w,h}=cam
   const visible:Pose[]=[]
   for(const p of papers){
-    if(t<=p.release||t>21.73&&!p.hero)continue
+    if(t<=p.release-1)continue
     const m=pose(p,t,cam)
     const {x,y,depth}=m.at,r=m.radius
-    // Attenuate the far side of the swarm before any bright page can
-    // cross the lettering. Keep the lower left open below the headline.
-    const shade=narrow?ease(.314,.425,(y-r)/h):
-      Math.max(ease(.376,.459,(x-r)/w),ease(.462,.601,(y-r)/h))
-    if(!p.hero)m.leaf.alpha*=shade
-    if(depth<=.2||x<-r||x>w+r||y<-r||y>h+r||m.leaf.alpha<.002)continue
+    if(depth<.24||x<-r||x>w+r||y<-r||y>h+r||m.leaf.alpha<.002)continue
+    m.leaf.alpha*=ease(.21,m.leaf.width*.56+.31,depth)
     visible.push(m)
   }
   visible.sort((a,b)=>b.at.depth-a.at.depth)
   backlight(c,cam,t,visible)
   c.save()
-  function draw(m:Pose){
+  const above:Pose[]=[]
+  let mask:Path2D|undefined
+  for(const m of visible){
+    if(m.detail>0){above.push(m);continue}
     c.globalAlpha=m.leaf.alpha
-    page(c,cam,m,t)
-  }
-  if(balcony){
-    for(const m of visible)if(!m.p.hero)draw(m)
-    c.globalAlpha=1
-    afterglow(c,cam,t)
-    balcony()
-    for(const m of visible)if(m.p.hero)draw(m)
-  }else{
-    for(const m of visible)draw(m)
-    c.globalAlpha=1
-    afterglow(c,cam,t)
+    if(m.leaf.y>crown){
+      c.save()
+      c.clip(mask??=hole(cam,t))
+      page(c,cam,m,t)
+      c.restore()
+    }else page(c,cam,m,t)
   }
   c.restore()
+  dial()
+  for(const m of above)alpha(c,m.leaf.alpha,()=>page(c,cam,m,t))
+  surf(c,cam,t,visible)
+  afterglow(c,cam,t)
 }

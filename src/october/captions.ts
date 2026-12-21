@@ -1,9 +1,10 @@
-import {type C,ease,type as label} from '../overture/paint.ts'
+import {type C,ease,type as label,tint} from '../overture/paint.ts'
 import {amber,cream,portrait,sky,alpha} from '../august/stage.ts'
 import {titles as september} from '../september/copy.ts'
 import {beat,headlines,shadeDepth} from '../september/headline.ts'
 import {titles,type Card} from './copy.ts'
-import {cuts,current,end,stageTime} from './timing.ts'
+import {cuts,current,end,stageTime,ids} from './timing.ts'
+import {fullStage} from './cupola.ts'
 import {replies,verse} from './sky/aurora.ts'
 
 const widths=new Map<string,number>()
@@ -44,16 +45,53 @@ export function layout(c:C,w:number,h:number,card:Card){
   return {rows,detailAt:card.detailAt,x:.058*w,top,em,bottom:top+(y+.19)*em,limit}
 }
 
+// The centre line is 722 leaves of paper. Give the crest the whole
+// screen first and wait until the number resolves to finish the sentence.
+function release(c:C,w:number,h:number,t:number,low:boolean){
+  const em=Math.min(w*.057,h*.051),n=portrait(w,h)
+  const center=w*.5
+  const top=n?Math.min(.299*h,.45*h-.224*w):.128*h
+  const under=n?Math.max(.711*h,.567*h+.221*w):.858*h
+  const show=low?1:1-ease(43.54,44.065,t)
+  const title=(words:string,y:number,color:string,font:string,size=em)=>{
+    label(c,words,center,y,size,color,font,'center',w*.9)
+  }
+  const date=(low?1:ease(37.85,38.45,t))*show
+  const pre=(low?1:ease(38,38.7,t))*show
+  const post=(low?1:ease(39.03,39.63,t))*show
+  alpha(c,date,()=>{
+    c.fillStyle=tint(c,0,0,0,top+2*em,'#05101ef9','#080e1da6','#06162400')
+    c.fillRect(0,0,w,top+2*em)
+    title('October 6, 2026',top-.91*em,amber,'600 Jet',em*.624)
+  })
+  alpha(c,pre,()=>title('OpenAI released',top+.35*em,cream,'700 Gotham'))
+  alpha(c,post,()=>{
+    c.fillStyle=tint(c,0,under-1.4*em,0,h,'#07172500','#03101dda','#020a14dd')
+    c.fillRect(0,under-1.4*em,w,h)
+    if(n){
+      title('math papers by',under,cream,'700 Gotham')
+      title('one AI model.',under+1.26*em,amber,'900 Gotham')
+    }else title('math papers by one AI model.',under,cream,'700 Gotham')
+  })
+}
+
 // The portrait shade follows the text block, but it must never snap
 // between two different heights while the camera moves through a scene.
 export function headline(c:C,w:number,h:number,t:number,low=false,joining=false){
   const i=current(t),from=cuts[i],next=cuts[i+1]??end
   c.save()
+  if(ids[i]==='deluge'){
+    release(c,w,h,t,low)
+    c.restore()
+    return
+  }
   const card=layout(c,w,h,titles[i])
   const poem=titles[i].poem,stage=stageTime(i,t)
   // The first three bars of October keep September's tempo.
   const previous=joining&&i===0?layout(c,w,h,september.at(-1)!):null
   const {incoming,outgoing}=headlines(t,from,cuts[i+1],i===0?beat:60/150,previous?.34:0)
+  c.save()
+  c.globalAlpha*=1-fullStage(t)
   if(portrait(w,h)){
     const b=shadeDepth(h,t,from,next,card.bottom,direction=>{
       const other=titles[i+direction]
@@ -69,6 +107,7 @@ export function headline(c:C,w:number,h:number,t:number,low=false,joining=false)
     c.fillStyle=g;c.fillRect(0,0,1,1)
     c.restore()
   }
+  c.restore()
   function text({rows,x,top,em,detailAt}:typeof card,opacity:number){
     alpha(c,opacity,()=>{
       for(const row of rows){
@@ -78,7 +117,7 @@ export function headline(c:C,w:number,h:number,t:number,low=false,joining=false)
     })
   }
   if(previous)text(previous,outgoing)
-  text(card,low?1:incoming)
+  text(card,low?1:incoming*(1-fullStage(t)))
   if(poem)verse(c,w,h,low?replies[2]+3:stage,poem,card.bottom)
   c.restore()
 }

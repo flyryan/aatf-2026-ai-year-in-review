@@ -13,40 +13,52 @@ export type Position={x:number,y:number,z:number}
 export type Mark={x:number,y:number,depth:number}
 
 export function deskCamera(w:number,h:number,t:number){
-  const k=travel(t,[[11,.96],[12.4,1],[14.07,1.078],[15.41,1.043],[16.84,1.23]])
-  const x=travel(t,[[14.31,596],[15.27,573],[16.91,872]])
-  const y=travel(t,[[14.47,434],[15.1,412],[15.58,237],[16.72,-714]])
+  const k=travel(t,[[18.6,1.176],[20.65,1.05],[23.84,1.082],[25.19,1.011],[27.7,.977]])
+  const x=travel(t,[[19,585],[23.4,598],[25.32,574],[27.59,881]])
+  const y=travel(t,[[18.6,452],[22.75,435],[24.84,427],[25.31,405],[26.08,174],[27.74,-863]])
   const f=room(w,h,x,y,667,539,k,.69,.51,.633)
-  // The desk and its rail continue beyond the right side of frame.
-  // Ease the pan over on very wide windows to keep that edge off film.
   const extra=f.left+f.width-992
   f.left-=(extra+Math.hypot(extra,17))*.5
   return f
 }
 
 export function aperture(w:number,h:number,t:number){
-  const k=travel(t,[[20,1.74],[21.76,1.281],[23.5,1.069],[26.45,1],[28.9,.926],[31,1.22]])
+  const k=travel(t,[[74,.972],[78,1.025],[82,1.19],[86,1.044],[90,1],[95.24,.921],[99.8,1.251]])
   return room(w,h,499,369,676,635,k,.702,.502,.635)
 }
 
-// A single, asymmetric frustum leaves room for the text on either aspect.
-// At the end of the crane the projected glass and the painted glass agree
-// to subpixel precision. The shutters can then run on the painted glass.
+// Both the breaking wave and the type use the full proscenium. Slide
+// the optical centre back over the desk for the clock. On the second
+// look up, the painted glass and the live 3D roof share a single rim.
+export const fullStage=(t:number)=>ease(25.85,27.66,t)*(1-ease(43.94,46.73,t))
+export const midline=3.59
 export function crane(w:number,h:number,t:number){
   const narrow=portrait(w,h)
   const frame=aperture(w,h,t)
   const [gx,gy]=at(frame,glass.x,glass.y)
-  const through=ease(19.35,20.95,t)
-  const align=ease(15.27,17.58,t)*(1-ease(19.047,20.32,t))
-  const cx=mix(w*(narrow?.5:.704+.011*align),gx,through)
-  const cy=mix(h*(narrow?.635:.512),gy,through)
-  const axis=travel(t,[[11,-.452],[14.64,-.421],[16.2,-.296],[17.84,-.081],[19.23,.072],[19.9,.124],[20.95,0]])
-  const r=travel(t,[[11,8.56],[14.74,8.413],[16.34,7.05],[17.96,7.435],[19.15,7.29],[19.88,4.03],[20.95,0]])
-  const altitude=travel(t,[[11,.84],[14.6,.984],[16.31,1.82],[17.97,2.8],[19.2,3.45],[19.87,4.94],[20.95,5.98]])
-  const pitch=travel(t,[[11,.161],[14.54,.148],[16.15,.171],[17.81,.102],[18.81,.046],[19.26,.028],[19.9,.711],[20.95,Math.PI*.5]])
-  const bank=travel(t,[[14.35,0],[16.03,.084],[17.75,-.018],[18.85,0],[19.96,-.137],[20.95,0]])
-  const k=Math.min(w*(narrow?.86:.515),h*(narrow?.662:.928))
-  const f=mix(k*travel(t,[[11,1.137],[14.6,1.245],[16.28,.841],[17.84,.995],[19.23,1.012]]),
+  const through=ease(74.41,77.96,t),full=fullStage(t)
+  const cx=mix(w*mix(narrow?.5:.704,.5,full),gx,through)
+  const cy=mix(h*mix(narrow?.635:.511,.492,full),gy,through)
+  const axis=travel(t,[[18,-.51],[24.2,-.461],[26.95,-.313],[30.7,-.599],[34.9,-.36],
+    [37.21,.141],[39.12,.036],[42.8,-.035],[46.44,-.193],[50.4,.271],[53,.119],
+    [58.36,-.033],[63.67,.021],[69.71,.255],[73.55,.563],[77.9,.81]])
+  const r=travel(t,[[18,8.65],[24.28,8.462],[27.71,6.12],[30.67,.75],[31.3,1.07],
+    [33.48,7.58],[34.91,8.67],[36.48,7.547],[37.56,6.89],[39,7.76],[43.68,7.39],
+    [45.11,5.48],[48.71,6.45],[53.4,5.15],[59,5.3],[64.4,4.94],[68.66,6.75],
+    [72.13,7.03],[75.49,1.36],[77.95,0]])
+  const altitude=travel(t,[[19,.84],[24.46,.934],[27.25,1.69],[30.62,2.65],[31.52,2.22],
+    [34.48,.42],[35.74,.8],[37.88,2.95],[40,3.35],[43.2,3.87],[45.18,4.03],[48.2,3.3],
+    [54.06,3.432],[61.8,3.65],[67,3.22],[70.82,2.95],[73.41,3.8],[77.98,5.71]])
+  const lift=travel(t,[[18,.147],[24.42,.155],[26.38,.307],[28.28,.844],[30.68,1.493],
+    [31.2,1.407],[33.39,.502],[34.82,.347],[36.78,.211],[38.28,.066]])
+  const pitch=mix(mix(lift,Math.atan2(midline-altitude,r),ease(36.6,38.87,t)),
+    Math.atan2(crown-altitude,r),ease(71.8,76.27,t))
+  const bank=travel(t,[[24.78,0],[28.71,.111],[30.92,-.178],[33.04,.174],[35.76,-.119],
+    [36.96,-.067],[39,.013],[42.8,-.009],[45.88,-.097],[49.2,.021],[54.4,.014],
+    [62.5,-.019],[65.81,.081],[69.2,-.018],[71.41,0],[74.25,-.22],[77.8,0]])
+  const k=Math.min(w*mix(narrow?.86:.515,.895,full),h*mix(narrow?.662:.928,1.09,full))
+  const f=mix(k*travel(t,[[19,1.137],[24.5,1.245],[27.25,.831],[30.8,.807],[34.41,.738],
+    [36.23,.789],[39.06,.985],[43.31,1.003],[46,.939],[63.6,1.015],[66.89,.981],[72,1.12],[75.43,.882]]),
     w/frame.width*glass.rx*(crown-altitude)/opening,through)
   const ca=Math.cos(axis),sa=Math.sin(axis)
   const cp=Math.cos(pitch),sp=Math.sin(pitch)
