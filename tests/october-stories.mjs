@@ -87,3 +87,16 @@ test('leave time to read each detail after its headline',()=>{
     }
   }
 })
+
+test('the October running order keeps the original picks and times as scenes move',()=>{
+  const choices=readFileSync('research/checks/october-story-options.md','utf8')
+  const picks=part=>[...part.matchAll(/^### (\d+) · /gm)].map(m=>Number(m[1]))
+  const [film,archive]=choices.split('## Other October stories')
+  const selected=[...new Set(edit.shots.map(s=>s.option))].sort((a,b)=>a-b)
+  assert.deepEqual(picks(film),selected)
+  const all=[...selected,...picks(archive)].sort((a,b)=>a-b)
+  assert.deepEqual(all,Array.from({length:48},(_,i)=>i+1))
+  const table=[...choices.matchAll(/^\| (\d+):(\d\d) \| (\d+) \| (\d+) \|/gm)]
+  assert.deepEqual(table.map(([,m,s,d,p])=>[60*m+Number(s),Number(d),Number(p)]),
+    edit.shots.map(s=>[s.start,s.day,s.option]))
+})
