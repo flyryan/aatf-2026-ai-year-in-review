@@ -133,3 +133,30 @@ test('A rigid Nasdaq striker touches the rim once, on the bell cue',()=>{
     }else assert.ok(x-14>122)
   }
 })
+
+import {pressHeight,throughGlass} from '../src/november/crossing/filing.ts'
+import {stateOfGas} from '../src/november/crossing/cosmos.ts'
+test('A November stamp follows the July fracture, then the gas threshold changes abruptly',()=>{
+  assert.equal(hit.stamp,70.5)
+  assert.ok(hit.fracture<hit.stamp)
+  assert.ok(pressHeight(hit.stamp-.01)>0)
+  assert.equal(pressHeight(hit.stamp),0)
+  assert.equal(pressHeight(hit.stamp+.05),0)
+  assert.ok(pressHeight(hit.stamp+.16)>0)
+  for(const [w,h] of sizes){
+    const g=stateOfGas(w,h,72.61)
+    assert.deepEqual([g.x,g.y],throughGlass(w,h,72.61))
+    const hot=stateOfGas(w,h,hit.collapse-.001)
+    const dark=stateOfGas(w,h,hit.collapse)
+    assert.ok(hot.heat>.99&&!hot.dark)
+    assert.ok(dark.dark&&dark.r>Math.min(w,h)*.1)
+    for(let i=0;i<45;i++){
+      const t=80.37+i/60
+      const {x,y,r}=stateOfGas(w,h,t)
+      const lens=lensOfGlass(w,h,t)
+      near(x,lens.x)
+      near(y,lens.y)
+      near(r,lens.r)
+    }
+  }
+})

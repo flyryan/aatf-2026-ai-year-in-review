@@ -9,7 +9,13 @@ const amber='#ffd179',aqua='#83fff3'
 export function packageView(w:number,h:number,t:number){
   // Match the package in the socket down to its angle, pitch and apparent
   // width. From there push forward to the copper inside the central die.
-  const f=focus(w,h),s=rackView(w,h,95.28)
+  const f=focus(w,h),s=rackView(w,h,Math.min(t,95.28))
+  if(t<=95.28){
+    const d=112*(1-s.push)*s.k
+    return {x:s.x+d*(Math.cos(s.angle)-Math.sin(s.angle)),
+      y:s.y+d*s.tilt*(Math.sin(s.angle)+Math.cos(s.angle)),
+      k:s.k*.202,tilt:s.tilt,angle:s.angle}
+  }
   const q=track(t,[[95.28,2.46,.62],[95.89,5.32,4.17],[96.77,6.39,.36],[98.78,6.92,.238],[100.55,8.36]])
   const tilt=track(t,[[95.28,s.tilt],[96.73,.931],[98.69,.966],[100.48,.83]])
   const angle=track(t,[[95.28,s.angle],[96.71,-.025,.027],[98.79,.027,.017],[100.59,-.089]])
