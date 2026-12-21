@@ -1,6 +1,7 @@
-"""Check a local October chapter MP4 against the picture edit and private guide.
+"""Check a local October or November chapter MP4 against the picture edit and guide.
 
-Run from the root after tools/overture-render.py --october --chapter.
+Run from the root after tools/overture-render.py --october --chapter, or
+pass --november after rendering the November chapter.
 Pass --portrait to check the phone export. No screen, network or notes needed.
 """
 import argparse
@@ -13,10 +14,11 @@ def probe(path, *options):
     return subprocess.check_output(["ffprobe", "-v", "error", *options, path])
 
 
-def check(portrait):
-    guide = json.loads(Path("art/october/guide.json").read_text())
-    edit = json.loads(Path("art/october/cues.json").read_text())
-    path = Path("AATF-2026-October-Only"+("-Portrait" if portrait else "")+".mp4")
+def check(portrait, month="october"):
+    art = Path("art")/month
+    guide = json.loads((art/"guide.json").read_text())
+    edit = json.loads((art/"cues.json").read_text())
+    path = Path(f"AATF-2026-{month.title()}-Only"+("-Portrait" if portrait else "")+".mp4")
     shots, length = edit["shots"], edit["duration"]
     meta = json.loads(probe(path, "-of", "json", "-show_streams", "-show_chapters", "-show_format"))
     assert len(meta["chapters"]) == len(shots)
@@ -48,10 +50,19 @@ def check(portrait):
     keys = {i for i, p in zip(frames, packets) if "K" in p["flags"]}
     for shot in shots:
         assert round(shot["start"]*60) in keys, shot
+    if month == "november":
+        feature = json.loads(Path("art/riemann/edit.json").read_text())
+        starts = {shot["id"]: shot["start"] for shot in shots}
+        assert starts["unforced"]-starts["riemann"] == feature["duration"]
+        assert meta["format"]["tags"]["comment"] == Path("art/riemann/credit.txt").read_text().strip()
+        for name, t in feature["cuts"].items():
+            assert round((starts["riemann"]+t)*60) in keys, name
     print(f"{path} · {length} s · {len(frames):,} frames · {len(shots)} chapter starts verified")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--portrait", action="store_true")
-    check(parser.parse_args().portrait)
+    parser.add_argument("--november", action="store_true")
+    args = parser.parse_args()
+    check(args.portrait, "november" if args.november else "october")

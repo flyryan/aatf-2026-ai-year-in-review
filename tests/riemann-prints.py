@@ -2,7 +2,8 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6"]
 # ///
-"""Validate both offline Riemann prints after tools/overture-render.py."""
+"""Validate the standalone prints, or check the interview inside --november."""
+import argparse
 import json
 from pathlib import Path
 import subprocess as sp
@@ -72,11 +73,11 @@ def check_picture(path, portrait):
     assert len(dark) == dark[-1]+1-dark[0], "Interrupted blackout"
 
 
-def check_interview(path, portrait):
+def check_interview(path, portrait, feature_start=0):
     # Match the movement in the glass to the documentary. A valid decoder
     # and a moving background alone won't detect a frozen fallback poster.
     take = json.loads((art/"numberphile.json").read_text())
-    start = cuts["numberphile"]
+    start = feature_start+cuts["numberphile"]
     length = take["frames"]/take["fps"]
     width, height = (1080, 1920) if portrait else (1920, 1080)
     cx, cy = width*(.5 if portrait else .714), height*(.628 if portrait else .43)
@@ -116,5 +117,17 @@ def check_print(portrait):
 
 
 if __name__ == "__main__":
-    check_print(False)
-    check_print(True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--november", action="store_true")
+    parser.add_argument("--portrait", action="store_true")
+    args = parser.parse_args()
+    if args.november:
+        shots = json.loads((root/"art/november/cues.json").read_text())["shots"]
+        feature = next(s["start"] for s in shots if s["id"] == "riemann")
+        movie = root/("AATF-2026-November-Only"+("-Portrait" if args.portrait else "")+".mp4")
+        check_interview(movie, args.portrait, feature)
+        print(movie.name, "· Numberphile frame sequence and cadence OK")
+    else:
+        if not args.portrait:
+            check_print(False)
+        check_print(True)
