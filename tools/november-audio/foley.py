@@ -317,20 +317,34 @@ def neon(f,c):
     tile(f, c.neon, c.rack[1], True)
 
 
-def plate(f, c, returning):
-    at = c.reseat if returning else c.unlatch
-    a,b = (285.175,at) if returning else (at,c.clear)
-    data = c.lower if returning else c.lift
-    fast = abs(np.gradient(data))
+def plate(data, name):
+    # Record the whole movement on a separate track. The grab and the
+    # lowering start before the music rejoins, so neither can share the
+    # orchestra's crossfades. The first two seconds are pre-roll.
+    origin = data["stage"]["shots"][name]
+    bus = np.zeros((6*sr,2),dtype="f4")
+    f = Track(bus,20261100+origin)
+    c = SimpleNamespace(**data["crossing"])
+    returning = name == "return"
+    at = (c.reseat if returning else c.unlatch)-origin
+    a,b = (c.lowerAt-origin,at) if returning else (at,c.clear-origin)
+    lift = c.lower if returning else c.lift
+    fast = abs(np.gradient(lift))
     weight = fast/fast.max()
     if not returning:
         servo(f,at-.98,at-.062,-31.1,(.42,.29),path=c.reach)
         key(f, at, -26.3, .28,.75)
         seat(f, at,-25.2,.27,186,.043,.68)
     brush(f, a,b,-30.3,.26,weight,59,(180,3447))
+    if returning:
+        # Keep the approved catch, spring, retreat and glint takes
+        # independent of the new travel time. In the original recording
+        # the rail drew 1.325 seconds of noise before those sounds.
+        f = Track(bus,20261100+origin)
+        f.rng.normal(size=round(1.325*sr))
     rail = take("drawer", 1, 221,3239)
     t = sec(b-a)
-    x = np.interp(trace(t,b-a,data)/560*(len(rail)-1),np.arange(len(rail)),rail)
+    x = np.interp(trace(t,b-a,lift)/560*(len(rail)-1),np.arange(len(rail)),rail)
     f.add(a,x*trace(t,b-a,weight),-32.7,.26,.083,.091)
     # The brass slips out of the base and rings freely until damped.
     friction = f.air(sec(.47), 163, 1898)
@@ -341,15 +355,11 @@ def plate(f, c, returning):
         seat(f, at+np.pi/31,-32.9,.26,208,.029,.51)
         key(f, at+.239, -32.3, .28, .75)
         servo(f,at+.15,at+.88,-33.1,(.29,.41),reverse=True,path=c.retreat)
-        f.gleam(c.glint-.21,.62,-30.7,(.43,.19),76)
-
-
-def departure(f,c):
-    plate(f,c,False)
-
-
-def return_plate(f,c):
-    plate(f,c,True)
+        f.gleam(c.glint-origin-.21,.62,-30.7,(.43,.19),76)
+    onset = round((2+(a if returning else at-.98))*sr)
+    assert not np.any(bus[:onset]) and np.any(bus[onset:onset+sr//1000])
+    assert not np.any(bus[-sr//8:])
+    return bus
 
 
 def filing(f,c):
@@ -781,16 +791,16 @@ def effects(data, tail):
     applied = set()
     for section, actions in [
         ("work",[voice,linux,diode,fermat,paris,grasp,apollo,brief,routes]),
-        ("crossing",[hydrogen,departure,filing,collapse,windmill,neon,chip,bell,return_plate]),
+        ("crossing",[hydrogen,filing,collapse,windmill,neon,chip,bell]),
         ("flight",[unforced,horizon,kepler,orbit,shorter,request,record,putt,pizza,delay,lab])
     ]:
         cues = SimpleNamespace(**data[section])
         for action in actions:
-            name = "return" if action is return_plate else action.__name__
+            name = action.__name__
             action(Track(sound,20261100+shots[name]),cues)
             applied.add(name)
-    # Tomorrow is a separate approved print. The virtual controls
-    # have their own performance inside the eight-second insert.
-    assert applied == set(shots)-{"riemann","link"}
+    # Tomorrow, both plate movements and the virtual controls are
+    # printed separately on the final playback clock.
+    assert applied == set(shots)-{"riemann","departure","return","link"}
     assert np.isfinite(sound).all() and abs(sound).max() < 1
     return sound

@@ -109,6 +109,19 @@ def extend(mix, effects, picture):
     return np.concatenate([*sound,mix[previous:]]),np.concatenate([*isolated,effects[previous:]])
 
 
+def plates(chapter, effects, picture):
+    # Place each take by its contact, including the approach that begins
+    # inside the desk scene. Keep Answer's and No Push's approved fader
+    # positions. Both the take and playback buses have two seconds of lead.
+    for name,contact,trim in [("departure","unlatch",.7),("return","reseat",.4)]:
+        hit = picture["crossing"][contact]
+        delay = sum(c["seconds"] for c in sheet["inserts"] if c["at"]<hit)
+        frame = (picture["stage"]["shots"][name]+delay)*sr
+        take = foley.plate(picture,name)
+        chapter[frame:frame+len(take)] += take*score.s.amp(trim)
+        effects[frame:frame+len(take)] += take
+
+
 def dub(sound, picture):
     stage = picture["stage"]
     # Both performances have two seconds of pre-roll. Take the next four
@@ -156,6 +169,7 @@ def dub(sound, picture):
     bus[-release:-guard] *= score.s.smooth(np.linspace(1,0,release-guard))[:,None]
     bus[-guard:] = 0
     chapter, effects = extend(bus, sound[:len(bus)], picture)
+    plates(chapter, effects, picture)
     before, delta = rain_lead()
     onset = (shots["riemann"]+2)*sr-before
     chapter[onset:onset+len(delta)] += delta
@@ -191,21 +205,40 @@ def write_film(wav, chapter):
     ], input=chapter.astype("<f4").tobytes(), check=True)
 
 
-def assemble(chapter, original, rain):
+def desk_revision(wav, reference):
+    # An AAC encoder remembers earlier frames even if the waveform after
+    # the retake is unchanged. Verify the untouched PCM before copying the
+    # corresponding packets, including the gap between pickup and hangup.
+    previous = reference/"review.wav"
+    stereo(previous,start+duration)
+    stereo(reference/"review.m4a",start+duration)
+    windows = [(start+a,start+b) for a,b in
+               [(63.52,74.34),(293.175,293.78),(299.19,304.34)]]
+    cursor = 0
+    for a,b in windows+[(start+duration,None)]:
+        span = round(a-cursor,6)
+        assert digest(previous,span,cursor) == digest(wav,span,cursor)
+        cursor = b
+    return reference/"review.m4a", windows
+
+
+def assemble(chapter, original, rain, reference):
     # Stream the lossless prefix. Never decode and re-encode last
     # month's AAC. Check both deliverables before replacing either.
     with TemporaryDirectory(dir=out) as folder:
         wav, aac = Path(folder)/"review.wav", Path(folder)/"review.m4a"
         baseline = Path(folder)/"original.wav"
         write_film(wav, chapter)
-        write_film(baseline, original)
+        revision = desk_revision(wav,reference) if reference else None
+        if not revision:
+            write_film(baseline, original)
         stereo(wav, start+duration)
         assert digest(wav, start-2) == digest(october, start-2)
         assert digest(wav, duration, start) == digest(out/"November-Preview.wav", duration)
         river, city = shots["riemann"], shots["unforced"]
         unchanged = city-river-wash-pickup
         assert digest(wav, unchanged, start+river+wash) == digest(riemann, unchanged, wash)
-        encode(baseline, wav, aac, sheet, rain, credit, sr)
+        encode(baseline, wav, aac, sheet, rain, credit, sr, revision)
         stereo(aac, start+duration)
         maximum = size_with_opening(aac)
         print(f"At most {maximum} bytes including Previously", flush=True)
@@ -224,6 +257,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache-music", action="store_true", help="Reuse Answer.wav and NoPush.wav")
     parser.add_argument("--master", action="store_true", help="Write the complete authoring WAV and AAC")
+    parser.add_argument("--desk-reference", type=Path, help="Folder with the approved 25:36 WAV and AAC before the desk retake")
     args = parser.parse_args()
     if not args.cache_music:
         score.record()
@@ -237,4 +271,4 @@ if __name__=="__main__":
             save(file,track[2*sr:])
             file.replace(out/stem)
     if args.master:
-        assemble(chapter, original, rain)
+        assemble(chapter, original, rain, args.desk_reference)

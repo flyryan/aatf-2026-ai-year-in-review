@@ -32,12 +32,12 @@ The [cue reader](../../../tools/november-audio/cues.mjs) samples the animation a
 | 0:14–0:30 | Each of the three devices has a different voice. The clock ticks once per day on the first run and once per hour on the second. The hand stops on the same scale both times. |
 | 0:30–0:47 | The nib follows the signature. Rain continues as the hand hovers over the switch. Five lifts follow the practice grip. The last grip carries through to the factory. The bracket lands and bounces once. |
 | 0:47–1:04 | Three plans land, then the cover swings shut. A jet passes overhead after the route clears. Listen for the enamel of the first tile. |
-| 1:04–1:21 | The harp follows two reflections on the chip and the manifest. A pencil traces the route. The jaws release the nameplate at 1:12.5. The glass and the filing stamp belong to the following story. |
+| 1:04–1:21 | A glint crosses the chip at 1:04.6. The page turns at 1:06.04. The pencil starts tracing at 1:06.97 and a picked string marks the question at 1:07.55. The clamps descend at 1:11.52 and click at 1:12.5. The glass and filing stamp belong to the following story. |
 | 1:21–1:54 | The collapse takes the high frequencies away. Follow the last marble, each sail and the bright tip returning to the bearing. The second tile seats. Clock pulses excite the circuit board. The ticket tears free at 1:50 and the bell rings at 1:51.5. |
 | 1:51.5–1:59.2 | The rain rises under the bell. Its final 400 ms overlap the opening of [Tomorrow](../../riemann/foley/README.md) in the same recording. The mixer fills in the original fade so each drop sounds once. Listen for the rain softening as the camera passes through the glass. |
 | 1:54–4:40 | The [approved recording of Tomorrow](../../riemann/foley/README.md) runs throughout. The choir holds through the last turn above the city. |
 | 4:40–4:53.5 | Two currents spiral around the camera. The brass ruler clicks through three doublings. |
-| 4:53.5–5:04 | The same room tone returns. Two telephone recordings mark the connection and the handset touching the cradle. Picked strings follow the two lights. The nameplate returns to its slot at 5:02.5. |
+| 4:53.5–5:04 | The phone connects at 4:54.3. Picked strings follow the two lights. The receiver touches the cradle at 4:59.33. The nameplate starts down at 5:00.73 and seats at 5:02.1. The jaws withdraw before the glint at 5:03.6. |
 | 5:04–5:11 | A harp descends on each dip in starlight. The two arpeggios meet on D. |
 | 5:11–5:29.6 | The satellite answers the opening speaker. Nine orbits stretch into lines of paper. The gauge responds twice to the same request. A stylus touches down at 5:26.2. Four picked notes play D, F♯, B and D. |
 | 5:29.6–5:37.6 | Follow the harp from the record to the implant. The trace divides. Two banks of six virtual inputs light up from left to right, each with a picked note. Two final notes line up with the amber and cyan lights. |

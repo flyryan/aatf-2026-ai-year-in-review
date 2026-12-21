@@ -94,7 +94,7 @@ export function picture() {
       reach:samples(hit.unlatch-.98,hit.unlatch-.062,t=>[plateMotion(t).reach]),
       retreat:samples(hit.reseat+.15,hit.reseat+.88,t=>[plateMotion(t).reach]),
       lift:samples(hit.unlatch,hit.clear,t=>plateMotion(t).lift),
-      lower:samples(285.175,hit.reseat,t=>plateMotion(t).lift),
+      lower:samples(hit.lowerAt,hit.reseat,t=>plateMotion(t).lift),
       marble:samples(hit.roll,hit.land,t=>{
         const {x,y}=lensOfGlass(1920,1080,t)
         return [x/1920,y/1080]

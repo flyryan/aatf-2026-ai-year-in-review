@@ -6,6 +6,7 @@ minute later. Encode both timelines from their lossless prints and switch
 between them where the two encoders produce an identical overlap frame.
 """
 import json
+from shutil import copyfile
 import subprocess
 
 
@@ -17,7 +18,7 @@ def packets(path):
     return {p["pts"]:p["data_hash"] for p in json.loads(data)["packets"]}
 
 
-def encode(baseline, wav, target, sheet, rain, credit, sr):
+def encode(baseline, wav, target, sheet, rain, credit, sr, revision=None):
     original = target.with_name("original.m4a")
     extended = target.with_name("extended.m4a")
     # Start and stop are sample positions in the original film. The
@@ -30,10 +31,20 @@ def encode(baseline, wav, target, sheet, rain, credit, sr):
         cuts.append((round(at*sr),round(at*sr),length*sr))
         added += length
     codec = ["-c:a", "aac", "-profile:a", "aac_low", "-b:a", "128k"]
-    subprocess.run([
-        "ffmpeg","-v","error","-nostdin","-i",str(baseline),"-i",str(wav),
-        "-map","0:a",*codec,str(original),"-map","1:a",*codec,str(extended)
-    ], check=True)
+    if revision:
+        # In a foley-only revision the approved timeline is already
+        # full length. Keep its compressed packets outside the retakes.
+        reference, windows = revision
+        copyfile(reference,original)
+        cuts = [(round(a*sr),round(b*sr),0) for a,b in windows]
+        added = 0
+        subprocess.run(["ffmpeg","-v","error","-nostdin","-i",str(wav),*codec,str(extended)],
+                       check=True)
+    else:
+        subprocess.run([
+            "ffmpeg","-v","error","-nostdin","-i",str(baseline),"-i",str(wav),
+            "-map","0:a",*codec,str(original),"-map","1:a",*codec,str(extended)
+        ], check=True)
     base, edit = packets(original), packets(extended)
     end = (sheet["start"]+sheet["duration"]-added)*sr
 

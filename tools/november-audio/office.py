@@ -135,17 +135,17 @@ class Desk:
 def manifest(f):
     # A slow reflection catches the metal. Each sweep finds a higher
     # harmonic. The second passes over the edge of the manifest.
-    for at,pitch in [(1.4,83),(4.7,86)]:
+    for at,pitch in [(.6,83),(2.04,86)]:
         f.gleam(at-.68,1.26,-34.7,(.02,.46),pitch-24)
         foley.pluck(f,at-.19,pitch-12,-33.8,.12)
         foley.pluck(f,at-.09,pitch-5,-32.8,.18)
         foley.pluck(f,at,pitch,-30.4,.24)
-    foley.october.paper(f,4.7,-30.3,.29,.81)
+    foley.october.paper(f,2.04,-30.3,.29,.81)
     # Leave the question open. A pencil traces the route on the sheet.
     x = foley.sample("graphite",.93,.67,1.42,(362,4290))
     t = np.linspace(0,1,len(x))
-    f.add(6.19,x*np.sin(np.pi*t)**2,-30.2,(.14,.38),.17,.21,.09)
-    foley.pluck(f,6.7,76,-28.7,.35,"plucked-violins")
+    f.add(2.97,x*np.sin(np.pi*t)**2,-30.2,(.14,.38),.17,.21,.09)
+    foley.pluck(f,3.55,76,-28.7,.35,"plucked-violins")
 
 
 def phone(f):
@@ -159,5 +159,5 @@ def phone(f):
         foley.pluck(f,at,n-12,db-1.7,.28,"plucked-violins")
         foley.seat(f,at,db-4.8,.27,foley.hz(n-24),.053,.24)
     down = foley.local("cradle",.91,limits=(96,5017))
-    f.add(7.3-.1268/.91,down,-23.7,.23,.047,.27,.16)
-    foley.seat(f,7.3,-26.1,.23,143,.064,.53)
+    f.add(5.83-.1268/.91,down,-23.7,.23,.047,.27,.16)
+    foley.seat(f,5.83,-26.1,.23,143,.064,.53)

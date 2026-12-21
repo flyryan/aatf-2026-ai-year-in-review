@@ -222,13 +222,54 @@ test('All three cutaways stay on the incoming bow without a dip at either edit',
 
 test('The desk holds both phrases and keeps the latch, chip and phone in time',()=>{
   assert.equal(presentation(crossing.unlatch),72.5)
-  assert.equal(presentation(crossing.reseat),302.5)
+  assert.equal(presentation(crossing.reseat),302.1)
+  assert.equal(presentation(crossing.glint),303.6)
   const [manifest,phone]=inserts.map(p=>p.start)
-  for(const [dt,key] of [[1.4,83],[4.7,86],[6.7,76]]) hears(manifest+dt,key)
+  for(const [dt,key] of [[.6,83],[2.04,86],[3.55,76]]) hears(manifest+dt,key)
   for(const [dt,key] of [[1.6,76],[4.6,73]]) hears(phone+dt,key)
-  for(const t of [phone+.8,phone+7.3]) {
+  const paper=strongestEdge(slice(month,manifest+1.99,manifest+2.09))
+  assert.ok(Math.abs(paper.offset-.05)<1/60 && paper.peak>.1)
+  for(const t of [phone+.8,phone+5.83]) {
     const {offset,peak}=strongestEdge(slice(month,t-.069,t+.069))
     assert.ok(Math.abs(offset-.069)<1/60 && peak>.15,'Handset at '+t)
+  }
+})
+
+test('The pencil traces the route once at 66.97',()=>{
+  const take=decode('art/july/foley/graphite.flac',.67,.75)
+  // Match the middle of the pencil stroke at its printed speed. At
+  // 24 kHz the filter delays the scratch by one sample.
+  const pencil=i=>{
+    const pos=i*.93, k=Math.floor(pos)
+    return take[2*k]+(pos-k)*(take[2*k+2]-take[2*k])
+  }
+  const edges=fn=>Float32Array.from({length:.35*rate},(_,j)=>{
+    const i=.2*rate+j
+    return fn(i+1)-fn(i)
+  })
+  const trace=at=>edges(i=>month[frame(at)+2*(i+1)]+month[frame(at)+2*(i+1)+1])
+  assert.ok(correlation(edges(pencil),trace(66.97))>.25)
+  assert.ok(Math.abs(correlation(edges(pencil),trace(70.19)))<.1)
+})
+
+test('The clamps and rail move once, after the evidence on each desk',()=>{
+  // The mechanism starts on the outgoing side of each musical edit.
+  // Mapping its start through presentation() would play it eight seconds early.
+  const [first,second]=inserts
+  assert.equal(presentation(crossing.unlatch)-.98,71.52)
+  const lowerAt=crossing.lowerAt+(second.start+second.seconds-second.at)
+  assert.equal(lowerAt,300.73)
+  // Listen for repeated motor noise across the two sides of the edit.
+  // The bow continues through both. Differences isolate the faster sounds.
+  const movement=at=>{
+    const x=slice(month,at-.13,at+.1)
+    return x.subarray(channels).map((sample,i)=>sample-x[i])
+  }
+  for(const {start,seconds} of [first,second]) {
+    assert.ok(correlation(movement(start),movement(start+seconds))<.78,'Repeated plate at '+start)
+  }
+  for(const old of [300.8,302.5]) {
+    assert.ok(strongestEdge(slice(month,old-.06,old+.06)).peak<.14,'Old click at '+old)
   }
 })
 

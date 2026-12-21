@@ -27,6 +27,8 @@ The [conductor](../../../tools/november-audio/score.py) counts bars from zero, w
 
 The mixer performs the [two desk passages](../../../tools/november-audio/office.py) separately. The first enters partway through bar 39 of Answer on G major seventh. The second enters partway through bar 7 of No Push on A major seventh. Each adds 19 quarter notes over eight seconds, with a single bar of three. The quarter note returns to its original length at the end of each passage. Both crossfades fall inside the added time.
 
+Each nameplate movement has its own effects track. The [mixer](../../../tools/november-audio/mix.py) positions it by the final latch contact after joining the music. This keeps the first descent out of the opening crossfade on both desks.
+
 The [control sequence](../../../tools/november-audio/controls.py) enters bar 25 of No Push after three eighth notes. The first and last measures of Link share its D/A chord. Start after the third eighth in the first measure and return after the third eighth in the last. The extra five bars take eight seconds. Both joins fall inside that interval, preserving every sample of the original recording.
 
 The orchestra uses [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) with the same [seating and instruments as October](../../../tools/october-orchestra.py). The singers are the same voices as in [Tomorrow](../../riemann/foley/README.md). These are retuned and layered [VocalSet](https://doi.org/10.5281/zenodo.1442513) recordings by Wilkins, Seetharaman, Wahl and Pardo (2018), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) via [epic-choir by thepok](https://github.com/thepok/epic-choir). Keep the [credit](../../riemann/credit.txt) in the full cut.
@@ -45,6 +47,8 @@ Omit `--master` for a chapter audition. Add `--cache-music` to reuse the two mai
 The master preserves October’s first 19:30 sample for sample. The pickup enters two seconds before November. Only the first 690 ms and last 912.5 ms of Tomorrow overlap the new recordings. The mixer checks the rest against the approved master after writing the WAV.
 
 The 25:36 authoring cut is a 24-bit stereo WAV at `working/november/review.wav`. The player uses `public/november/review.m4a`, a 48 kHz fast-start AAC-LC file at 128 kbps. The [encoder](../../../tools/november-audio/player.py) prints both the original performance and the version with the two desk passages, the earlier rain and Link. It switches between them on identical AAC frames, preserving the original packets outside those four edits. The AAC measures −17.9 LUFS and −1.7 dBTP overall, −18.0 LUFS and −2.7 dBTP for November. The full cut with Previously runs 26:08.
+
+For the desk retake, add `--desk-reference DIR` to `--master` with the approved 25:36 `review.wav` and `review.m4a` in `DIR`. This verifies the unchanged WAV samples and copies the corresponding AAC packets around the three revised intervals. A full rebuild from the original scores uses the command above.
 
 ## Continue into December
 
