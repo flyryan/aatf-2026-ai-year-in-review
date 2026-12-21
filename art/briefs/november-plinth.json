@@ -1,0 +1,11 @@
+{
+  "prompt": "One original single unbroken full-bleed hand painted animation background, opaque all the way to the edges. Like the references, exquisite 2D hand-inked and gouache adventure feature film art, atmospheric perspective, carefully drawn edges with subtle calligraphic line weight, rich jewel tones, restrained textured shadow, warm light. A close, strictly top down view of the gorgeous solid walnut lacquered plinth of a vintage audio console that stretches from one edge of the picture to the other. Warm polished rippled wood with subtle organic grain, not planks. Fill the entire picture all the way to the borders with smooth uninterrupted very rich dark amber walnut veneer. Everything is level. A warm stripe of light at upper right catches a couple of tiny signs of human use in the varnish. A very narrow ornate pair of subtly polished golden brass inlay lines running horizontally along the extreme top 6% and bottom 6% of the frame. Along the farthest left 18% an air vent of parallel machined narrow slots, a few fine brass screws in corners. The center and right are entirely empty glossy rich wood so we can animate a spinning record there. DO NOT paint any actual record, dial, turntable, tonearm, holes, instruments, speakers or knobs, no objects on top. Think classic musical listening cabinet, amber and deep mahogany, dramatic evening light leads from upper center to lower right. Absolutely NO letters, numbers, watermarks, words, logos, no extra panels or collage, no storyboard grid, no outer margins, no photorealism or 3D rendering.",
+  "refs": [
+    "masters/riemann-oak.png",
+    "masters/october-people-bench.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2192
+}

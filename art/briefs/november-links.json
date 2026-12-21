@@ -1,0 +1,12 @@
+{
+  "prompt": "One original single unbroken full-bleed hand painted animation background, opaque all the way to the edges. Like the references, exquisite 2D hand-inked and gouache adventure feature film art, atmospheric perspective, carefully drawn edges with subtle calligraphic line weight, rich jewel tones, restrained textured shadow, warm light. Paint the spacious, inviting environment BEHIND a little seaside miniature golf hole. Recall the cliff and playful inked contours of reference one. Wide dynamic theatrical view from the edge of a cliff-top meadow, facing the sea. The horizon is horizontal at y=46%, golden afternoon sun over the distant ocean, glittering foamy teal surf and distant painterly gentle islands. A few darling pastel cottages far away along the far LEFT hillside. Handful of soft windblown grass and white clover along bottom quarter, unobstructed grassy green foreground. On the right a gently rising cliff with a winding path where a miniature windmill could stand. Very blue sky with luminous butter yellow cumulus in the corners and clear space in the middle, a few tiny birds. A warmly exhilarating postcard sprung to life. NO windmill, NO golf course, no flag or ball, no people, no structures in foreground; game elements and windmill will be added later. Absolutely NO letters, numbers, watermarks, words, logos, no extra panels or collage, no storyboard grid, no outer margins, no photorealism or 3D rendering.",
+  "refs": [
+    "masters/january-mill.png",
+    "masters/april-sky.png",
+    "masters/riemann-parterre.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2192
+}

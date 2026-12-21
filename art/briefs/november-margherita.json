@@ -1,0 +1,11 @@
+{
+  "prompt": "One original single isolated transparent animation cel for compositing. Like the references, exquisite 2D hand-inked and gouache adventure feature film art, atmospheric perspective, carefully drawn edges with subtle calligraphic line weight, rich jewel tones, restrained textured shadow, warm light. One perfectly round oven-baked artisanal Italian mini pizza, the size of an outstretched hand. Exactly TOP VIEW, orthographic looking directly down at the circle, not oblique. Golden puffy crust with brushy toasty brown scorched blisters, pockets of deep red tomato sauce and delicious flowing ivory-gold pools of melted mozzarella, a few red pepperoni and a delicate sprig of green basil. Treat it as the appetizing hero prop in the cooking sequence of a classic animated feature. Playful bold readable forms, distinctive hand inked irregular contours in dark toasted umber, expressive textured painted color. The WHOLE round object floats by itself on transparent alpha, small clear margin on all sides. No drop shadow, no crumbs in the air, no plate, no utensils, no background or table. Uncut, NOT slices. Absolutely NO letters, numbers, watermarks, words, logos, no extra panels or collage, no storyboard grid, no outer margins, no photorealism or 3D rendering.",
+  "refs": [
+    "masters/september-kitchen.png",
+    "masters/october-people-bench.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1024
+}

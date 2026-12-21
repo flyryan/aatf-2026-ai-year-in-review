@@ -1,0 +1,11 @@
+{
+  "prompt": "One original single isolated transparent animation cel for compositing. Like the references, exquisite 2D hand-inked and gouache adventure feature film art, atmospheric perspective, carefully drawn edges with subtle calligraphic line weight, rich jewel tones, restrained textured shadow, warm light. A SINGLE full isolated coastal white windmill HOUSE from the first reference in straight front elevation. The white tapered plaster tower, red-brown narrow trim under a rust red conical roof and golden finial, three small dark windows on two floors with dark red shutters, arched rustic plank door, little sandstone blocks at foot. A single small brass hub in the center just under its roof. NO lattice blades AT ALL (will be animated separately), absolutely no parts of the rotor attached to the hub. The silhouette of the red roof must be clear. A tiny ivy tendril on the left of the door. Front full elevation seen from ground level. Warm sun on right edge, blue reflected shade to left as in the second image. Entire building in frame. No landscape, no sky, no hills, no grass, no floor or shadow outside the building. Transparent background. Absolutely NO letters, numbers, watermarks, words, logos, no extra panels or collage, no storyboard grid, no outer margins, no photorealism or 3D rendering.",
+  "refs": [
+    "masters/january-mill.png",
+    "masters/november-links.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1024
+}
