@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>@@title@@ · Scene guide | AATF</title>
+<style>@@fonts@@
+@@style@@</style>
+</head>
+<body>
+<header>
+  <img src="@@brand@@" alt="AATF" width="40" height="40"><h1>@@title@@</h1>
+  <div class="sub"><small id="runtime"></small>@@pdf@@</div>
+</header>
+<main>
+  <figure>
+    <video id="film" controls playsinline preload="auto" poster="@@poster@@" src="@@movie@@" aria-label="@@chapter@@ landscape cut"></video>
+    <div hidden id="err" role="alert">Keep this guide beside @@movie@@ to watch the film.</div>
+    <figcaption>
+      <div class="view">
+        <span id="counter"><span id="sceneNumber"></span><span id="total"></span> · <span id="range"></span></span>
+        <a href="" target="_blank" rel="noreferrer" id="source">Source</a>
+        <button class="primary" id="add" aria-keyshortcuts="N" title="Pause here and add a note (N)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM9 10h6m-3-3v6"/></svg>
+          <span>Add note</span><kbd aria-hidden="true">N</kbd>
+        </button>
+      </div>
+      <h2 id="name"></h2>
+      <p id="action"></p>
+    </figcaption>
+  </figure>
+  <aside aria-label="Review">
+    <div class="toolbar">
+      <button id="scenesTab" aria-controls="scenes" aria-pressed="true">Scenes <span></span></button>
+      <button id="notesTab" aria-controls="notes" aria-pressed="false">Notes <span>0</span></button>
+      <select id="jump" aria-label="Jump to a scene"></select>
+    </div>
+    <nav id="scenes" aria-label="@@chapter@@ scene list"><ol></ol></nav>
+    <section id="notes" hidden aria-label="Review notes">
+      <form id="editor" hidden>
+        <label for="body" id="pin"></label>
+        <textarea id="body" rows="4" maxlength="12000" placeholder="What would you change here?" required></textarea>
+        <div class="commands"><button type="button" id="cancel">Cancel</button>
+          <button class="primary" id="save" type="submit" aria-keyshortcuts="Meta+Enter Control+Enter" title="Save (⌘ or Ctrl + Enter)"><span></span><kbd aria-hidden="true"></kbd></button></div>
+      </form>
+      <div id="handoff" hidden>
+        <button id="copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>
+          Copy for Codex
+        </button>
+        <button id="download" title="Download notes as Markdown">Download</button>
+      </div>
+      <p id="storage" role="status"></p>
+      <p id="feedback" role="status"></p>
+      <div id="undo" hidden>Note removed. <button>Undo</button></div>
+      <div id="empty"><h3>No notes yet</h3><p>Choose <b>Add note</b> or press <b>N</b> as you watch. The film pauses and saves the time for you.</p></div>
+      <ol id="entries"></ol>
+    </section>
+  </aside>
+</main>
+<footer>AATF’s 2026 AI Year in Review<img width="86" src="@@credit@@" alt="TrendAI"></footer>
+<dialog id="manual" aria-labelledby="manual-label">
+  <label for="plain" id="manual-label">Copy these notes into the chat</label>
+  <textarea id="plain" readonly rows="10"></textarea>
+  <form method="dialog"><button class="primary">Done</button></form>
+</dialog>
+<template id="comment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg></template>
+<script type="application/json" id="data">@@data@@</script>
+<script type="module">@@script@@</script>
+</body>
+</html>

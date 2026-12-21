@@ -46,6 +46,8 @@ Open `AATF-2026-Film.html` to watch offline. The artwork, fonts and score are in
 
 To work on a chapter, switch to `dev` and run `npm run dev`. Open `/august.html` or `/september.html` on the local server. Those editing cuts start at Skunky’s desk. Add 32 seconds to find the same shot in the public film.
 
+The [October scene guide](tools/scene-guide/README.md) pairs the landscape export with a private review notebook. Press **N** to pause and leave a note at the current time.
+
 ## Release a cut
 
 Work on [dev](https://github.com/flyryan/2026-ai-year-in-review/tree/dev). The [release script](tools/review.mjs) selects the last approved month. Run `node tools/review.mjs --check-preview` to build and check a newer cut when one is available. Change the selected month only when that cut is ready for the site.

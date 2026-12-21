@@ -1,0 +1,68 @@
+// Build a private, self-contained reviewer alongside the chapter MP4.
+import {createHash} from 'node:crypto'
+import {readFileSync,createReadStream,existsSync,writeFileSync,renameSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {port,project} from './receiver.mjs'
+import sharp from 'sharp'
+
+const read=file=>readFileSync(file,'utf8')
+const json=file=>JSON.parse(read(file))
+const local=name=>read(new URL(name,import.meta.url))
+const uri=(bytes,type)=>'data:'+type+';base64,'+bytes.toString('base64')
+const image=file=>uri(readFileSync(file),file.endsWith('.svg')?'image/svg+xml':'image/webp')
+const month=process.argv[2]??'october'
+const connection=project(month)
+const chapter=month[0].toUpperCase()+month.slice(1)
+const directory='art/'+month+'/'
+const {shots,duration}=json(directory+'cues.json')
+const descriptions=json(directory+'guide.json')
+const {records}=json('research/2026-catalog.json')
+const title=chapter+' 2026'
+const prefix='AATF-2026-'+chapter
+const dest=prefix+'-Scenes.html',movie=prefix+'-Only.mp4'
+const pdf='working/'+month+'/output/pdf/'+prefix+'-Scenes.pdf'
+const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-show_format','-show_chapters','-of','json',movie]))
+if(Math.abs(Number(probe.format.duration)-duration)>.04)throw Error('Render the new cut before building its guide')
+const hash=createHash('sha256')
+for await(const bytes of createReadStream(movie))hash.update(bytes)
+const cut=hash.digest('hex').slice(0,10)
+const index=new Date('1 '+chapter+' 2026 UTC').getUTCMonth()+1
+const outline=json('research/outline/'+String(index).padStart(2,'0')+'.json')
+const stories=[outline,...outline.beats]
+const scenes=[]
+let poster
+for(const [i,shot] of shots.entries()){
+  const {id,start,day}=shot, end=shots[i+1]?.start??duration
+  const story=stories[i], desc=descriptions[id]
+  const ref=records.find(r=>r.id===story.refs[0]).sources[0].url
+  if(!desc||story.film.order!==i+1||story.film.seconds!==end-start||!(desc.at>=0&&desc.at<end-start)||
+    !/^https?:/.test(ref)||probe.chapters.length&&Number(probe.chapters[i]?.start_time)!==start)
+    throw Error('Check timing and source for '+id)
+  // Pull the still from this exact export. A changed cut cannot silently
+  // reuse a thumbnail from an earlier pass.
+  const jpeg=execFileSync('ffmpeg',['-nostdin','-loglevel','error','-threads','3','-ss',String(start+desc.at),
+    '-i',movie,'-frames:v','1','-c:v','mjpeg','-q:v','2','-f','image2pipe','pipe:1'],{maxBuffer:4*1024*1024})
+  if(!i)poster=uri(await sharp(jpeg).resize(1280).jpeg({quality:94}).toBuffer(),'image/jpeg')
+  const thumb=uri(await sharp(jpeg).resize(320).webp({quality:84}).toBuffer(),'image/webp')
+  scenes.push({id,number:i+1,title:desc.title,detail:desc.detail,day:chapter.slice(0,3)+' '+day,
+    start:Math.round(start*1000),end:Math.round(end*1000),ref,thumb})
+}
+let fonts=read('research/reader/reader.css').split(':root')[0]
+for(const [tag,name] of Object.entries({bold:'Gotham-Bold.otf',black:'Gotham-Black.otf',mono:'jetbrains.woff2',body:'work.woff2'})){
+  const type=name.endsWith('.otf')?'font/otf':'font/woff2'
+  fonts=fonts.replace('@@'+tag+'@@',uri(readFileSync('public/fonts/'+name),type))
+}
+const guide={id:month,title,format:'Landscape',cut,duration:Math.round(duration*1000),scenes,
+  posterTime:scenes[0].start+Math.round(descriptions[scenes[0].id].at*1000),
+  target:'http://127.0.0.1:'+port+connection.url,key:connection.key}
+const parts={fonts,title,poster,movie,chapter,brand:image('public/brand/aatf.webp'),credit:image('public/brand/trendai.svg'),
+  pdf:existsSync(pdf)?'<a href="'+pdf+'">PDF outline</a>':'',
+  style:local('guide.css'),data:JSON.stringify(guide).replaceAll('<','\\u003c'),
+  script:local('notes.mjs')+'\n'+local('guide.js')}
+const html=local('template.html').replace(/@@(\w+)@@/g,(_,key)=>{
+  if(!Object.hasOwn(parts,key))throw Error('Missing template value '+key)
+  return parts[key]
+})
+writeFileSync(dest+'.tmp',html,{mode:0o600})
+renameSync(dest+'.tmp',dest)
+console.log(dest,'·',scenes.length,'scenes ·',cut)
