@@ -1,9 +1,20 @@
 import sheet from '../../art/november/cues.json' with {type:'json'}
 import {length as start} from '../october/timing.ts'
 
-// All of the new animation runs on the same November clock. The feature
-// nested within it keeps its own shot, interview and sound coordinates.
+// The two visits to the boardroom cut away to the desk. Keep the original
+// animation, key contacts, feature edit and foley on their stage clock.
 export {start}
+export const presentation=(s:number)=>sheet.inserts.reduce((t,p)=>s>p.at?t+p.seconds:t,s)
+export const inserts=sheet.inserts.map(p=>({...p,start:presentation(p.at)}))
+export function stageTime(t:number){
+  let offset=0
+  for(const {at,start,seconds} of inserts){
+    if(t<=start)break
+    if(t<=start+seconds)return at
+    offset+=seconds
+  }
+  return t-offset
+}
 export const {duration:end,shots}=sheet
 export const length=start+end
 export const at=Object.fromEntries(shots.map(s=>[s.id,s.start]))
@@ -12,3 +23,4 @@ export function still(t:number){
   const shot=shots[shotAt(t)]
   return shot.start+shot.hold
 }
+export const stageStill=(s:number)=>stageTime(still(presentation(s)))

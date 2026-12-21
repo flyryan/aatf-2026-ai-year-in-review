@@ -9,7 +9,7 @@ import {cosmos} from './cosmos.ts'
 import {mill,throughAxle,lensOfGlass} from './mill.ts'
 import {silicon,packageView} from './silicon.ts'
 import {exchange,counter,printOverChip} from './exchange.ts'
-import {still} from '../timing.ts'
+import {stageStill as still} from '../timing.ts'
 import type {Shot} from '../art.ts'
 export {assets,shots} from './assets.ts'
 export const drawReturn=office
