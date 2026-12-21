@@ -138,10 +138,10 @@ try{
     for(const line of octoberCopy.aurora.poem)assert.ok(reply.includes(line),line)
   }
   if(november){
-    const {start,end,at,presentation}=await import('../src/november/timing.ts')
+    const {start,end,at,presentation,cityInsert}=await import('../src/november/timing.ts')
     assert.equal(november,lead+start)
     assert.equal(duration,november+end)
-    assert.equal(at.unforced-at.riemann,edition.duration)
+    assert.equal(at.unforced-at.riemann,edition.duration+cityInsert.seconds)
     const feature=november+at.riemann
     const insert=feature+edition.cuts.numberphile
     assert.match(await seek(november+at.hydrogen+1),/Hydrogen/)

@@ -1,11 +1,14 @@
 import sheet from '../../art/november/cues.json' with {type:'json'}
 import {length as start} from '../october/timing.ts'
 
-// Add the two desk visits and the implant close-up. Keep the original
-// animation, key contacts, feature edit and foley on their stage clock.
+// The two desk visits, extra flight over the city and implant close-up
+// have live local clocks while the supporting shots wait on the stage.
 export {start}
 export const presentation=(s:number)=>sheet.inserts.reduce((t,p)=>s>p.at?t+p.seconds:t,s)
 export const inserts=sheet.inserts.map(p=>({...p,start:presentation(p.at)}))
+const [departure,cityInsert,returnCall,linkInsert]=inserts
+export {cityInsert,linkInsert}
+export const deskInserts=[departure,returnCall] as const
 export function stageTime(t:number){
   let offset=0
   for(const {at,start,seconds} of inserts){

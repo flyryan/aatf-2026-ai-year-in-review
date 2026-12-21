@@ -4,7 +4,7 @@ import {at} from '../../august/stage.ts'
 import {dissolve,halo,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './stage.ts'
 import type {Shot} from '../art.ts'
 import {hit} from './timing.ts'
-import {inserts} from '../timing.ts'
+import {deskInserts} from '../timing.ts'
 import {telephone,phone,receiverLift} from '../telephone.ts'
 
 // Follow the slant of the desk in October's library. Positive z comes
@@ -15,7 +15,7 @@ const plank=(x:number,y:number,z:number):Point=>[x-.71*z,y+.362*z]
 // The camera and the hoist keep moving while the surrounding scenes
 // wait for their cutaway. Count backwards from the end of that insert.
 export function deskTime(time:number,visit:0|1){
-  const {at,start,seconds}=inserts[visit]
+  const {at,start,seconds}=deskInserts[visit]
   return time-(start+seconds-at)
 }
 export function plateMotion(t:number,span=560){
@@ -33,7 +33,7 @@ export function plateMotion(t:number,span=560){
 // The telephone and holder stay on the same plank throughout both
 // visits. Only the lens moves. On the return, start at the receiver,
 // then follow the desk to the empty slot as the receiver settles.
-const calledAt=inserts[1].at-inserts[1].seconds
+const calledAt=deskInserts[1].at-deskInserts[1].seconds
 export function deskView(w:number,h:number,time:number){
   const returning=time>200
   const t=returning?mix(66.17,63.58,ease(284.65,288.43,time)):time

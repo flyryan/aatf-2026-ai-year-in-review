@@ -9,7 +9,7 @@ import {night,whirl,flight} from './whirl.ts'
 import {kepler} from './star.ts'
 import {horizon} from './horizon.ts'
 import {deskTime} from '../crossing/office.ts'
-import {inserts,stageTime} from '../timing.ts'
+import {linkInsert,stageTime} from '../timing.ts'
 import {link} from './link.ts'
 import {type C,windowed,sheet} from './stage.ts'
 
@@ -38,7 +38,7 @@ let layer:C|undefined
 // share the precise position and movement of Ben’s head switches.
 export const drawFinale:Shot=(c,w,h,time,a,low)=>{
   const t=stageTime(time)
-  const insert=inserts[2],u=time-insert.start
+  const insert=linkInsert,u=time-insert.start
   if(t<284.18)dissolve(c,ease(272.23,foley.night,t),()=>night(c,w,h,t,a))
   if(t<278.48)dissolve(c,1-ease(277.93,278.48,t),()=>whirl(c,w,h,t))
   if(t>277.42&&t<288.44)horizon(c,w,h,t,a,low,deskTime(time,1))

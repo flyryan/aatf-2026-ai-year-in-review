@@ -87,7 +87,13 @@ export class November{
       return
     }
     if(t>1.2)this.joining=false
-    if(t>=at.riemann&&t<at.unforced){this.feature.draw(t,low);return}
+    if(t>=at.riemann&&t<at.unforced){
+      // Follow the beacon a beat before the new story. The final horn
+      // phrase still has room to finish under the camera move.
+      if(low||t<at.unforced-1)this.feature.draw(t,low)
+      else leaveCity(c,w,h,s,()=>this.feature.draw(t,false))
+      return
+    }
     c.save()
     if(t<at.hydrogen)drawWorkshop(c,w,h,t,this.a,low)
     else if(t<at.riemann)drawCrossing(c,w,h,picture,this.a,low)

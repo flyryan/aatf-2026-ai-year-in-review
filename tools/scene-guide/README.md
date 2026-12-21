@@ -36,7 +36,7 @@ When a scene moves inside another, `merged.id` and `merged.offsetSeconds` in the
 
 ## November review
 
-Start with the 1,536-second stereo master at `working/november/review.wav`. The November movie starts at 19:32 on the authoring clock and runs 6:04. The 32-second opening belongs to the full film and does not shift the chapter export or notes.
+Start with the 1,540-second stereo master at `working/november/review.wav`. The November movie starts at 19:32 on the authoring clock and runs 6:08. The 32-second opening belongs to the full film and does not shift the chapter export or notes.
 
 Run the landscape export and its checks from the project root. The two Python checks cover chapter markers, frame times, embedded credits and the motion of the Numberphile interview.
 
@@ -51,4 +51,4 @@ npm run november:guide:check
 
 For the 1080 × 1920 phone movie, add `--portrait` to the renderer and both Python checks. Both orientations use 60 fps. The guide uses the landscape movie, `AATF-2026-November-Only.mp4`. Open `AATF-2026-November-Scenes.html` beside it. The printable outline lives in `working/november/output/pdf/`. To save notes locally, run `npm run review:notes -- november`. The private notes file is `working/feedback/november.json`.
 
-Each entry in `art/november/guide.json` needs `title`, `detail` and a thumbnail time `at` in seconds from the start of the scene. The Riemann sequence fills one 166-second entry with its own captions. Without `section` headings the printer groups up to four scenes per page by date. To choose page breaks, add a `section` title to the first scene of each page and use up to five scenes per page.
+Each entry in `art/november/guide.json` needs `title`, `detail` and a thumbnail time `at` in seconds from the start of the scene. The Riemann sequence fills one 170-second entry with its own captions. Without `section` headings the printer groups up to four scenes per page by date. To choose page breaks, add a `section` title to the first scene of each page and use up to five scenes per page.

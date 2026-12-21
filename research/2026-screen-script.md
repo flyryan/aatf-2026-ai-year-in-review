@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 26:59. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 27:03. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -926,7 +926,7 @@ Two pulses become one in the multiplier on June’s chip. *Answer two clock puls
 
 Trading begins. Light from the bell sweeps onto a river outside a pub. *Tear the trading slip. Let the market bell ring through the stone arch.* [Nov 18 · Anthropic](https://www.anthropic.com/news/anthropic-prices-initial-public-offering)
 
-**21:26–24:12** · 166 seconds
+**21:26–24:16** · 170 seconds
 
 > At a pub, three mathematicians wondered when someone would prove the Riemann hypothesis.
 
@@ -1016,93 +1016,93 @@ Trading begins. Light from the bell sweeps onto a river outside a pub. *Tear the
 
 > A wave of light crosses the city.
 
-Follow Thorne’s coaster into the observatory and the Numberphile excerpt. Cut the television off. Dissolve the paper until the words hang in the dark. Travel the line of zeros and follow two swallows through the hall. The lights form the verdict, then race across the city. *Carry the bell to the river. The music dies with the television after Tao’s last words. Leave space before the chirp. The orchestra and choir return as the points of light gather.* [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+Follow Thorne’s coaster into the observatory and the Numberphile excerpt. Cut the television off. Dissolve the paper until the words hang in the dark. Travel the line of zeros and follow two swallows through the hall. The lights form the verdict, then race across the city. *Carry the bell to the river. The music dies with the television after Tao’s last words. Leave space before the chirp. The orchestra and choir return as the points of light gather. A horn carries the melody over the city, then the strings take it into the next story.* [Nov 20 · Levent Alpöge](https://alpo.ge/remark.pdf) · [Nov 21 · Lean and Mathlib](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
-**24:12–24:18** · 6 seconds
+**24:16–24:22** · 6 seconds
 
 > Alpöge and Tristan Buckmaster also reported a Navier–Stokes breakdown without an outside force.
 
 The light over the spire becomes the whirling pattern from September. Levent Alpöge and Tristan Buckmaster now report a case in which the fluid breaks down on its own. *Carry the choir through the spire and split the sound into two circling currents.* [Nov 20 · Buckmaster and Alpöge](https://github.com/tristanbuckmaster/navier-stokes/blob/main/README.md)
 
-**24:18–24:25** · 7 seconds
+**24:22–24:29** · 7 seconds
 
 > The length of tasks AI could finish half the time doubled roughly every 3.6 months.
 
 A measure of human work doubles in length. The test holds the AI agents’ success rate at 50%. *Catch the ends of the ruler on all three doublings.* [Nov 20 · METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
 
-**24:25–24:36** · 11 seconds
+**24:29–24:40** · 11 seconds
 
 > President Trump urged NVIDIA to reinstate Jensen Huang.
 
-**24:29.25**
+**24:33.25**
 
 > The White House said Huang’s return posed no national security risk.
 
-**24:34.10**
+**24:38.10**
 
 > Huang returned as CEO.
 
 A brass cradle lifts the telephone receiver. The receiver settles back. The camera follows the desk to the empty holder. The same brass nameplate locks back into place. *Let the telephone fall quiet before the camera reaches the holder. On the sound of the nameplate seating, show the return.* [Nov 23 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/)
 
-**24:36–24:43** · 7 seconds
+**24:40–24:47** · 7 seconds
 
 > Two amateur astronomers using AI found the same star dimming every 13.8 days.
 
 Two independent readings line up on the same dip in starlight. The cause is still unknown. *Play one harp figure for each dip in the starlight. Meet on the same note.* [Nov 24 · OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/)
 
-**24:43–24:49** · 6 seconds
+**24:47–24:53** · 6 seconds
 
 > The FCC gave SpaceX conditional approval for up to a million computing satellites.
 
 The satellite that sent October’s haiku shines above Earth. Dotted orbits show a separate proposal from SpaceX. *Repeat the opening signal as the first satellite recedes into the proposed network.* [Nov 25 · contentstack.com](https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf)
 
-**24:49–24:53** · 4 seconds
+**24:53–24:57** · 4 seconds
 
 > Claude helped shorten the Riemann proof.
 
 The same five statements take 112,827 lines to prove, down from 17,374,215. *Let the rows gather and settle on the new line count.* [Nov 25 · MIT verification](https://math.mit.edu/~drew/shortgrh/)
 
-**24:53–24:57** · 4 seconds
+**24:57–25:01** · 4 seconds
 
 > Claude’s API rewrite cut CPU time by 70%.
 
 The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API. *Give both requests a soft pulse. Follow the gauge as the needle drops.* [Nov 25 · Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)
 
-**24:57–25:02** · 5 seconds
+**25:01–25:06** · 5 seconds
 
 > 96% of Tidal’s AI-generated tracks went unplayed for three months.
 
 Only four of a hundred grooves light up. Tidal counted the tracks it flagged as entirely AI-generated. *Let the needle touch down before the four plucked notes.* [Nov 25 · tidal.com](https://tidal.com/magazine/article/ai-music-is-banned/1-99745)
 
-**25:02–25:10** · 8 seconds
+**25:06–25:14** · 8 seconds
 
 > A gamer controlled GTA VI with Neuralink’s brain implant.
 
-**25:06.40**
+**25:10.40**
 
 > The FDA authorized Neuralink’s pivotal trial for ALS patients.
 
 The record becomes a round implant. The player has paralysis and controls both joysticks by thought. Twelve button lights respond without a physical controller. *Follow a wireless signal from the implant to two joysticks. Let the last pair of lights become the switches on Ben’s chair.* [Nov 25 · neuralink.com](https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/)
 
-**25:10–25:20** · 10 seconds
+**25:14–25:24** · 10 seconds
 
 > With no coding experience, Ari used Claude to build a free arcade for his brother Ben. Ben plays with two head switches.
 
 In minigolf, one switch moves the highlight. The other selects the shot. Ben sinks a hole in one. *Match both switches to the controls. Follow the club, the bounce and the ball dropping into the cup.* [Nov 26 · reddit.com](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/)
 
-**25:20–25:24** · 4 seconds
+**25:24–25:28** · 4 seconds
 
 > An AI agent bought pizza by bank transfer.
 
 Nine mini pizzas fill a box after the customer authorizes the purchase. *Fold the lid back and land nine soft beats in the box.* [Nov 27 · truelayer.com](https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/)
 
-**25:24–25:30** · 6 seconds
+**25:28–25:34** · 6 seconds
 
 > Anthropic delayed training by at least six weeks. One risk was model theft.
 
 The stop switch from Paris returns. The planned start moves from November to January. *Turn two pages. Leave the switch silent as the hand stops just above it.* [Nov 30 · Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
 
-**25:30–25:36** · 6 seconds
+**25:34–25:40** · 6 seconds
 
 > AI took chemists from idea to testing in 31 days. Twice June’s pace.
 
@@ -1110,37 +1110,37 @@ The calendar becomes a tray of samples. A laboratory robot swings across the wel
 
 ## December
 
-**25:36–25:44** · 8 seconds
+**25:40–25:48** · 8 seconds
 
 > Jensen Huang told senators he believed smugglers had brought computers with NVIDIA chips into China.
 
 Follow the last drop from the lab into the red light on a Senate microphone. Bring November’s folded map back into focus beside it. Keep the Megaspeed route marked with a question. *Carry the strings across the cut. Let the microphone pick up the sound of the hearing room.* [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
 
-**25:44–25:54** · 10 seconds
+**25:48–25:58** · 10 seconds
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 
 Define large teams as ten agents or more. Show that this is one internal platform. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
 
-**25:54–26:03** · 9 seconds
+**25:58–26:07** · 9 seconds
 
 > The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.
 
 Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
-**26:03–26:13** · 10 seconds
+**26:07–26:17** · 10 seconds
 
 > OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.
 
 Write the short implication on paper. Underline the result that passed the independent mathematical checks. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
 
-**26:13–26:21** · 8 seconds
+**26:17–26:25** · 8 seconds
 
 > Google’s Lyria 4 could replace a single instrument in a recording.
 
 Bring back February’s four bars. Keep the notes and timing identical. *Replace only the piano with strings. Credit the musical illustration to AATF.* [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · [Dec 4 · YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/)
 
-**26:21–26:31** · 10 seconds
+**26:25–26:35** · 10 seconds
 
 > Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.
 
@@ -1148,15 +1148,15 @@ Give the last line to the survey respondents. Mark the average as self-reported 
 
 ## End credits
 
-**26:31–26:37** · 6 seconds
+**26:35–26:41** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**26:37–26:47** · 10 seconds
+**26:41–26:51** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**26:47–26:59** · 12 seconds
+**26:51–27:03** · 12 seconds
 
 > Explore AI News Daily
 

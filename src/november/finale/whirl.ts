@@ -9,7 +9,7 @@ import {view} from '../../riemann/light.ts'
 import {flyby} from '../../riemann/causeway.ts'
 import {beacon} from '../../riemann/crown.ts'
 import {stageTime} from '../../riemann/interview.ts'
-import {at,stageTime as stage} from '../timing.ts'
+import {at,presentation} from '../timing.ts'
 import {type C,type Art,focus,rand,sat,mix,ease,sheet,spot,halo,pulse,sparkle,track,cover,foley} from './stage.ts'
 
 function lamps(){
@@ -36,12 +36,14 @@ export function releaseWhirl(){field=undefined}
 // Use the same 3D camera and position as the spire in the film. Pull
 // forward along this ray, allowing the tip to move down into the shot.
 export function flight(w:number,h:number,t:number){
-  const v=view(w,h),time=stageTime(t-stage(at.riemann))
+  // The camera and skiff kept moving over the city during the coda.
+  // Project the beacon at the feature's actual exposure, including it.
+  const v=view(w,h),time=stageTime(presentation(t)-at.riemann)
   const [u,b]=flyby(time,v).pixel(beacon)
   const fx=u*v.q,fy=b*v.q
-  const {x,y,k}=focus(w,h),intro=ease(272.06,273.88,t)
+  const {x,y,k}=focus(w,h),intro=ease(271.06,273.62,t)
   const cx=mix(fx,x,intro),cy=mix(fy,y,intro)
-  const zoom=Math.max(1,cy/fy,cx/fx,1+intro*4.58)
+  const zoom=Math.max(1,cy/fy,cx/fx,5.58**intro)
   return {x:cx,y:cy,dx:cx-fx*zoom,dy:cy-fy*zoom,k,zoom}
 }
 

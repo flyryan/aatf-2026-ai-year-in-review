@@ -6,7 +6,7 @@ import {receiverLift} from '../src/november/telephone.ts'
 import {departureView} from '../src/november/crossing/index.ts'
 import {deskTime,deskView,groove,hoistSpan,plateMotion} from '../src/november/crossing/office.ts'
 import {hit} from '../src/november/crossing/timing.ts'
-import {at,inserts,presentation} from '../src/november/timing.ts'
+import {at,deskInserts,presentation} from '../src/november/timing.ts'
 
 const sizes=[[390,844],[1080,1920],[768,1024],[900,900],[1120,1000],[1280,1024],[1920,1080],[2560,1080]]
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' vs '+b)
@@ -41,7 +41,7 @@ test('A readable nameplate follows the investigation before either clamp descend
 })
 
 test('The phone and the empty holder share one uninterrupted move before the return',()=>{
-  const call=inserts[1].start,land=presentation(hit.reseat)
+  const call=deskInserts[1].start,land=presentation(hit.reseat)
   const down=call+5.83
   assert.ok(receiverLift(2)>80)
   near(receiverLift(down-call),0)

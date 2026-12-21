@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **26:59**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **27:03**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -181,7 +181,7 @@ Give the first release 87 seconds. Move from the ten lights of August to a wave 
 
 [Read the October outline](2026-outline.md#october)
 
-### 19:32–25:36 · November · Levent Alpöge and Claude proved the Riemann hypothesis
+### 19:32–25:40 · November · Levent Alpöge and Claude proved the Riemann hypothesis
 
 > The last move in the windmill puzzle leads to a market bell and a night on the river. A light travels from a footnote in Alpöge’s announcement to the city beyond the hall.
 
@@ -191,7 +191,7 @@ Build speed toward the interview. Let the room go quiet when the television goes
 
 [Read the November outline](2026-outline.md#november)
 
-### 25:36–26:31 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 25:40–26:35 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
 
 > Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
 

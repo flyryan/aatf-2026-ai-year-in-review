@@ -284,10 +284,10 @@
       "film": {
         "order": 18,
         "option": 1,
-        "seconds": 166,
+        "seconds": 170,
         "line": "At a pub, three mathematicians wondered when someone would prove the Riemann hypothesis.\nJack Thorne guessed ten years.\nOn October 6, an OpenAI model proved the quasi-Riemann hypothesis.\nTerence Tao on Numberphile, October 15. He wondered if people and AI might make further progress together in 2050.\n\n36 days later…\nScott Armstrong shared Levent Alpöge’s announcement.\n“I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.”\nA light rises from the footnote.\nIn 1859, Riemann linked primes to a set of points. He thought they all lined up.\nAnthropic mathematician Levent Alpöge spent six weeks trying to prove it with Claude.\nHe combined two ideas from a simpler problem. Then Claude pulled ahead.\n“Claude flew, and danced, and sparkled near that finish line.” Levent Alpöge\n“Is this real?” Jack Thorne\n“This claimed proof, if correct, shatters my model of reality.” Abhishek Saha\nClaude used Lean to check its work. Each light in the hall stands for one of 175,187 files.\nMathematicians checked the statement. Independent programs checked the proof.\nNovember 21. Lean FRO and Mathlib certified the result.\nThe Riemann hypothesis. Proved.\nEight of the first twenty numbers are prime. Now we can estimate much larger counts more precisely.\nHundreds of other results depended on Riemann being right. They now hold without that assumption.\n“It’s an earthquake throughout mathematics.” Ken Ono\nA wave of light crosses the city.",
         "move": "Follow Thorne’s coaster into the observatory and the Numberphile excerpt. Cut the television off. Dissolve the paper until the words hang in the dark. Travel the line of zeros and follow two swallows through the hall. The lights form the verdict, then race across the city.",
-        "sound": "Carry the bell to the river. The music dies with the television after Tao’s last words. Leave space before the chirp. The orchestra and choir return as the points of light gather.",
+        "sound": "Carry the bell to the river. The music dies with the television after Tao’s last words. Leave space before the chirp. The orchestra and choir return as the points of light gather. A horn carries the melody over the city, then the strings take it into the next story.",
         "cues": [
           {
             "at": 0
@@ -600,7 +600,7 @@
   "summary": "At a pub on November 19, Jack Thorne guessed that a proof might take ten years. The announcement came the next day. Two groups certified the proof on November 21.",
   "caption": "The last move in the windmill puzzle leads to a market bell and a night on the river. A light travels from a footnote in Alpöge’s announcement to the city beyond the hall.",
   "spot": "s59",
-  "seconds": 364,
+  "seconds": 368,
   "montage": true,
   "shot": "The workbench speaker answers October’s haiku. Two hands on one dial compare the Fermat runs. The last marble sets the windmill turning. Follow the market bell into a pub, the glint on a coaster into the interview and the light on a footnote into the Riemann proof. A note from the spire recalls the swirling lights of September. The final camera move follows a pipette across a tray of samples.",
   "direction": "Build speed toward the interview. Let the room go quiet when the television goes dark. Hold 36 days later before the post. Bring the orchestra out of the city with the camera still moving, then hold 150 beats a minute through the laboratory.",

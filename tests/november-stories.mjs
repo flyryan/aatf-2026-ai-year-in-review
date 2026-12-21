@@ -45,7 +45,7 @@ test('November screen copy, source jumps and the two print guides follow the sam
     visits.add(record.id)
     if(id==='riemann'){
       assert.ok(!sections(id)[0].card)
-      assert.equal(film.seconds,166)
+      assert.equal(film.seconds,170)
       assert.ok(film.cues.length>20)
       continue
     }
