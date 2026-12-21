@@ -5,6 +5,9 @@ Each file below is a mono, 48 kHz, 16-bit FLAC excerpt from a [CC0](https://crea
 | File | Recording | Source interval |
 | --- | --- | --- |
 | `overhead.flac` | [Jet Plane 6 by clif_creates](https://freesound.org/people/clif_creates/sounds/251962/) | [HQ MP3](https://cdn.freesound.org/previews/251/251962_3530854-hq.mp3), 6.400–12.300 |
+| `office.flac` | [Room Tone Office 13 by mzui](https://freesound.org/people/mzui/sounds/203306/) | [HQ MP3](https://cdn.freesound.org/previews/203/203306_658546-hq.mp3), 0.800–10.400 |
+| `pickup.flac` | [Telephone Pick Up And Hang Up by Mr.Epic777](https://freesound.org/people/Mr.Epic777/sounds/699159/) | [HQ MP3](https://cdn.freesound.org/previews/699/699159_15162102-hq.mp3), 0.063–0.325 |
+| `cradle.flac` | [Phone Hangup.wav by ThunderQuads](https://freesound.org/people/ThunderQuads/sounds/467200/) | [HQ MP3](https://cdn.freesound.org/previews/467/467200_9871357-hq.mp3), 0.069–0.920 |
 | `tape.flac` | [Ticker Tape Machine FF651 by martinimeniscus](https://freesound.org/people/martinimeniscus/sounds/199483/) | [HQ MP3](https://cdn.freesound.org/previews/199/199483_2320755-hq.mp3), 16.200–19.600 |
 | `clapper.flac` | [Ship Bell Single Ring by Sojan](https://freesound.org/people/Sojan/sounds/353233/) | [HQ MP3](https://cdn.freesound.org/previews/353/353233_5477651-hq.mp3), 0.063–2.483 |
 | `needle.flac` | [Vinyl Needle Drop by eclectic-kitty](https://freesound.org/people/eclectic-kitty/sounds/757639/) | [HQ MP3](https://cdn.freesound.org/previews/757/757639_13041382-hq.mp3), 2.505–6.970 |
