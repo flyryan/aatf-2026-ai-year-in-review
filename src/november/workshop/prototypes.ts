@@ -8,11 +8,15 @@ import type {Shot} from '../art.ts'
 export const centers:Point[]=[[383,234],[628,222],[541,443]]
 const phone=centers[0],hub=centers[1],display=centers[2]
 export const radius=58
+export const tagLight=(t:number)=>windowed(t,13.95,14.16,17.56,17.73)
+
 export function prototypesView(w:number,h:number,t:number){
-  const x=travel(t,[[14,phone[0]],[14.65,450],[15.33,521],[15.85,529],[16.4,538],[17.21,558],[18.17,547],[18.81,display[0]]])
-  const y=travel(t,[[14,phone[1]],[14.65,265],[15.3,286],[15.98,321],[16.41,368],[17.31,435],[18.55,443]])
-  const sw=travel(t,[[14,329],[14.62,412],[15.22,508],[15.83,522],[16.28,492],[17.12,313],[17.94,271],[18.39,239],[19,142]])
-  const sh=travel(t,[[14,249],[14.67,315],[15.12,372],[15.79,439],[16.15,428],[17.06,247],[18.03,194],[18.42,183],[19,139]])
+  // One lineup for the three power-ups. Keep all the nameplates in
+  // view through the low-motion hold, then push through the unlabelled LCD.
+  const x=travel(t,[[14,500],[14.65,503],[15.57,516],[16.43,520],[17.73,521],[18.25,555],[18.91,display[0]]])
+  const y=travel(t,[[14,316],[14.65,321],[15.57,326],[16.43,342],[17.73,346],[18.24,431],[18.63,443]])
+  const sw=travel(t,[[14,523],[14.75,503],[15.6,499],[16.6,497],[17.73,486],[18.28,268],[18.57,229],[19,142]])
+  const sh=travel(t,[[14,461],[14.8,458],[15.6,451],[16.6,442],[17.73,439],[18.28,207],[18.57,182],[19,139]])
   return camera(w,h,x,y,sw,sh)
 }
 
@@ -27,10 +31,12 @@ function diode(c:C,x:number,y:number,t:number,on:number,r=4.5){
   })
 }
 
-function medallion(c:C,x:number,y:number,text:string,width:number){
-  box(c,x-width*.5,y-11,width,22,4,brass(c,x-width*.54,y-3,x+width*.5,y+10),1.2,ink)
-  box(c,x-width*.5+2,y-9.5,width-4,19,2,tint(c,x,y-10,x,y+10,'#ffeabe','#e9b864','#eecb8c'))
-  label(c,text,x,y+.5,16.1,ink,'700 Gotham',width-9)
+function medallion(c:C,t:number,x:number,y:number,text:string,width:number){
+  alpha(c,tagLight(t),()=>{
+    box(c,x-width*.5,y-13,width,26,4,brass(c,x-width*.54,y-3,x+width*.5,y+10),1.2,ink)
+    box(c,x-width*.5+2,y-11,width-4,22,2,tint(c,x,y-10,x,y+10,'#fff3ce','#fad582','#ffdaa1'))
+    label(c,text,x,y+.5,18.9,ink,'700 Gotham',width-9)
+  })
 }
 
 let mesh:Path2D|undefined
@@ -78,7 +84,7 @@ function speakerphone(c:C,t:number){
     const a=(i+.5)*Math.PI*.5
     screw(c,89*Math.cos(a),89*Math.sin(a),3.7)
   }
-  medallion(c,0,66,'Speakerphone',139)
+  medallion(c,t,0,56,'Speakerphone',153)
   diode(c,0,-62,t,hits.boot[0])
   flare(c,0,0,63,'#fff4a3',pulse(t,14,.107))
   c.restore()
@@ -108,7 +114,7 @@ function voiceHub(c:C,t:number){
     ring(c,0,-16,41,1.45,gold)
     spot(c,0,-16,77,69,'#ffd57a66','#ffc15800')
   })
-  medallion(c,0,60,'Voice hub',109)
+  medallion(c,t,0,60,'Voice hub',117)
   for(const x of [-87,86])for(const y of [-61,73])screw(c,x,y,3.63,x+y)
   diode(c,71,60,t,on)
   c.restore()
@@ -182,20 +188,20 @@ function pocket(c:C,t:number){
   const live=ease(hits.boot[2]-.032,hits.boot[2]+.058,t)
   c.save();c.translate(...display)
   spot(c,45,12,183,123,'#10121bff','#130c169f','#09121500')
-  ring(c,160,-54,31,7.5,ink)
-  ring(c,160,-54,31,5.3,steel(c,134,-86,176,-29))
-  box(c,132,-64,30,19,6,brass(c,0,-64,0,-45),2,ink)
+  ring(c,169,-54,31,7.5,ink)
+  ring(c,169,-54,31,5.3,steel(c,143,-86,185,-29))
+  box(c,141,-64,30,19,6,brass(c,0,-64,0,-45),2,ink)
   // The bezel projects beyond the red shell, with a little exposed row
   // of speaker holes and two freely depressible thumb controls.
-  box(c,-82,-78,236,174,50,tint(c,0,-14,15,96,'#974039','#754133','#3d292d','#73342f'),2.3,ink)
-  box(c,-87,-87,236,174,50,tint(c,-87,-72,125,82,'#ffb86d','#ed7250','#ca4736','#8c2c2d'),2.3,ink)
-  box(c,-82,-82,225,162,46,null,1.8,'#ffbb778a')
+  box(c,-82,-78,250,174,40,tint(c,0,-14,15,96,'#974039','#754133','#3d292d','#73342f'),2.3,ink)
+  box(c,-87,-87,250,174,40,tint(c,-87,-72,125,82,'#ffb86d','#ed7250','#ca4736','#8c2c2d'),2.3,ink)
+  box(c,-82,-82,239,162,36,null,1.8,'#ffbb778a')
   oval(c,-1,3,73,73,'#7c322c',0,1.7,ink)
   oval(c,0,0,71,71,tint(c,-51,-58,52,54,'#29404f','#13242f','#274251'),0,1.5,ink)
   hoop(c,65,4.3,brass(c,-57,-39,37,42))
   oval(c,0,0,radius,radius,tint(c,-27,-22,35,41,'#17242c','#31383b','#141f2f'),0,1.7,ink)
   alpha(c,live,()=>lcd(c,t))
-  for(const [i,x] of [87,119].entries()){
+  for(const [i,x] of [95,130].entries()){
     const hit=hits.chase.reduce((s,v,j)=>s+(i===j%2?pulse(t,v,.059):0),0)
     const y=18-i*10
     oval(c,x,y+3,13.8,13.8,ink)
@@ -203,9 +209,9 @@ function pocket(c:C,t:number){
     if(i)edge(c,[x-5,y],[x+5,y],2,ink)
     else oval(c,x,y,4.1,4.1,'#0000',0,1.65,ink)
   }
-  for(let j=0;j<4;j++)edge(c,[87+j*9,-45],[82+j*9,-21],3.8,ink)
-  medallion(c,86,56,'Pocket pet',101)
-  for(const x of [-60,123])screw(c,x,-61,3.24,x)
+  for(let j=0;j<4;j++)edge(c,[98+j*9,-45],[93+j*9,-21],3.8,ink)
+  medallion(c,t,101,58,'Pocket pet',107)
+  for(const x of [-60,136])screw(c,x,-61,3.24,x)
   diode(c,63,-61,t,hits.boot[2],4.1)
   c.restore()
 }

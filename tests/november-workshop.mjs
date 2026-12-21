@@ -274,3 +274,20 @@ test('Both drawn routes stay outside the moving storm contour',()=>{
     }
   }
 })
+
+import {tagLight} from '../src/november/workshop/prototypes.ts'
+
+test('All prototype nameplates fit together through the hold and fade before the LCD zoom',()=>{
+  const bounds=[[[305,275],[461,304]],[[571,261],[694,302]],[[587,487],[697,516]]]
+  const sizes=[...formats,[320,568],[844,390],[430,932],[1024,920],[1024,908]]
+  for(let i=0;i<=300;i++){
+    const t=14+i/60
+    if(t>=14.17&&t<=17.55)assert.equal(tagLight(t),1)
+    if(t>=17.74)assert.equal(tagLight(t),0)
+    if(!tagLight(t))continue
+    for(const [w,h] of sizes){
+      const f=prototypesView(w,h,t)
+      for(const [a,b] of bounds){safe(f,a);safe(f,b)}
+    }
+  }
+})
