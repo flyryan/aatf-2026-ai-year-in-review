@@ -182,7 +182,7 @@ export function light(s:Set){
   const shift=86*(1-ease(.02,2,t))
   const headX=mix(x+k*(-321*base+shift),w*(tall?.159:.286),speed)
   const headY=mix(y+k*(235-(71+77)*base),h*(tall?.268:.172),speed)
-  const size=base+speed**3*5.7
+  const size=base+speed**3*5.7+7*ease(5.89,6.51,t)
   return {headX,headY,shift,size,speed}
 }
 export function waymo(s:Set){

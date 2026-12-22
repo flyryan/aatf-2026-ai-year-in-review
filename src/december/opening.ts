@@ -23,7 +23,16 @@ export function opening(s:Set,carry=false,drawDesk?:Draw){
   if(drawDesk&&t>at.astra-.49){
     const q=next(w,h)
     drawDesk({...s,c:q})
-    dissolve(c,ease(at.astra-.49,at.astra,t),()=>c.drawImage(q.canvas,0,0))
+    // Let the new room emerge from the edge of the cone. Only the
+    // matching lamp crosses the hot spot. Keep the wheel off the face.
+    const r=Math.hypot(w,h),p=ease(at.astra-.49,at.astra,t)
+    const band=r*.27,inner=(r+band)*(1-p)-band
+    const mask=q.createRadialGradient(x,y,Math.max(0,inner),x,y,Math.max(.01,inner+band))
+    mask.addColorStop(0,'rgba(0,0,0,'+Math.max(0,-inner/band)+')')
+    mask.addColorStop(1,'black')
+    q.save();q.globalCompositeOperation='destination-in';q.fillStyle=mask
+    q.fillRect(0,0,w,h);q.restore()
+    c.drawImage(q.canvas,0,0)
   }
   dissolve(c,gleam,()=>{
     const r=(163+850*tilt)*k
