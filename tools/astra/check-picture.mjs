@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {duration as chapter,hits} from '../../src/astra/cues.ts'
 import {loopLength} from '../../src/astra/roller.ts'
+import {captions} from './captions.mjs'
 
 const files=process.argv.slice(2)
 if(!files.length)files.push('AATF-2026-Astra.mp4')
@@ -11,9 +12,17 @@ for(const path of files){
   const loop=path.endsWith('-Loop.mp4')
   const duration=loop?loopLength:chapter
   const {streams,format}=JSON.parse(execFileSync('ffprobe',['-v','error','-show_format','-show_streams','-of','json',path]))
-  const [v,a]=streams
+  const [v,a,s]=streams
   const rate=Number(v.nb_frames)/duration
-  assert.equal(streams.length,2)
+  assert.equal(streams.length,3)
+  assert.equal(v.disposition.default,1)
+  assert.equal(a.disposition.default,1)
+  assert.equal(s.codec_name,'mov_text')
+  assert.equal(s.tags.language,'eng')
+  assert.equal(s.disposition.default,0)
+  assert.equal(s.disposition.forced,0)
+  const text=execFileSync('ffmpeg',['-nostdin','-v','error','-i',path,'-map','0:s:0','-f','srt','-'])
+  assert.equal(text.toString().replaceAll('\r',''),captions(loop))
   assert.ok([30,60].includes(rate))
   assert.equal(Number(v.duration),duration)
   assert.equal(Number(a.duration),duration)

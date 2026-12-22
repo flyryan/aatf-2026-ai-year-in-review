@@ -2,9 +2,10 @@
 // GPU. Only the integrated exposure needs to cross into the encoder.
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
-import {existsSync,mkdirSync,readFileSync,renameSync,rmSync} from 'node:fs'
+import {existsSync,mkdirSync,readFileSync,renameSync,rmSync,writeFileSync} from 'node:fs'
 import {parseArgs} from 'node:util'
 import {withCamera} from './camera.mjs'
+import {captions,optionalTrack} from './captions.mjs'
 import {duration,cues} from '../../src/astra/cues.ts'
 import {loopLength} from '../../src/astra/roller.ts'
 
@@ -18,6 +19,7 @@ const file='AATF-2026-Astra'
 const label=(v.portrait?'-Portrait':'')+(v.stills?'-Reduced':'')+(v.loop?'-Loop':'')
 const destination=v.proof?out+'/Review'+label+'.mp4':file+label+'.mp4'
 const tmp=out+'/render'+label+'-'+process.pid+'.mp4'
+const cc=tmp+'.srt'
 const span=v.loop?loopLength:duration
 const rate=v.proof?30:60,n=span*rate
 const [width,height]=v.proof?[1280,720]:[1920,1080]
@@ -30,7 +32,9 @@ const video='scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_ma
   'format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
 const transcode=mix.endsWith('wav')
 const opts=['-nostdin','-loglevel','error','-y','-framerate',String(rate),'-f','image2pipe',
-  '-vcodec','mjpeg','-i','pipe:0','-i',mix,'-map','0:v','-map','1:a',
+  '-vcodec','mjpeg','-i','pipe:0','-i',mix,'-i',cc,'-map','0:v','-map','1:a','-map','2:s:0',
+  '-c:s','mov_text','-disposition:s:0','0','-metadata:s:s:0','language=eng',
+  '-metadata:s:s:0','handler_name=English · Sounds and music',
   '-vf',video,'-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709',
   '-c:v','libx264','-pix_fmt','yuv420p','-crf',v.proof?'18':'15','-preset',v.proof?'veryfast':'fast',
   '-force_key_frames',cues.slice(1).map(c=>c[0]).join(','),'-g',String(rate*2),
@@ -41,6 +45,7 @@ const began=Date.now()
 await withCamera(async(page,check)=>{
   const length=await page.locator('#position').getAttribute('max')
   if(Number(length)!==duration)throw new Error('Rebuild the standalone film first')
+  writeFileSync(cc,captions(v.loop))
   const child=spawn('ffmpeg',opts,{stdio:['pipe','ignore','inherit']})
   const done=once(child,'exit')
   let error
@@ -86,10 +91,12 @@ await withCamera(async(page,check)=>{
     const [code]=await done
     if(code!==0)throw new Error('FFmpeg exited '+code)
     check()
+    optionalTrack(tmp)
     renameSync(tmp,destination)
     console.log(destination,n,'frames',Math.round((Date.now()-began)/1000),'s elapsed')
   }finally{
     if(child.exitCode===null)child.kill()
+    rmSync(cc,{force:true})
     rmSync(tmp,{force:true})
   }
 },v.offline?file+'.html':undefined,v.loop)
