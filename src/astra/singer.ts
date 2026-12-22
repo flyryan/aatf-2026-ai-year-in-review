@@ -2,6 +2,8 @@ import {DoubleSide,Matrix4,Mesh,ShaderMaterial} from 'three'
 import {smooth} from '../stage/math.ts'
 import {singer} from './body.ts'
 import {skin,Swim} from './swim.ts'
+import {Wake} from './wake.ts'
+import {Falls} from './fall.ts'
 import {Crown} from './crown.ts'
 import {Spray} from './spray.ts'
 import {BowWave} from './surf.ts'
@@ -205,6 +207,8 @@ export class Singer{
   readonly uniforms
   private bow:BowWave
   private crown:Crown
+  private falls:Falls
+  private wake:Wake
   private spray:Spray
   constructor(stage:Stage){
     const uniforms=this.uniforms={...stage.uniforms,joints:{value:this.swim.bones},
@@ -215,12 +219,16 @@ export class Singer{
     this.spray=new Spray(stage,skyCoat(this))
     this.bow=new BowWave(stage,this.mesh.geometry)
     this.crown=new Crown(stage,this)
+    this.falls=new Falls(stage)
+    this.wake=new Wake(stage,this.falls.paths)
   }
   draw(t:number,low:boolean){
     this.mesh.visible=t>=hits.breach[0]
     if(this.mesh.visible)this.swim.pose(t)
     this.spray.draw(t)
     this.crown.draw(t,low)
+    this.falls.draw(t,low)
+    this.wake.draw(t,low)
     this.bow.draw(t,this.swim)
     if(!this.mesh.visible)return
     const u=this.uniforms
