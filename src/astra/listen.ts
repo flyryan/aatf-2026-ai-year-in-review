@@ -7,7 +7,7 @@ import {rand,sat} from '../stage/math.ts'
 import {rim} from './hand.ts'
 import {span,rise,height,lights,reflect} from './catch.ts'
 import {aperture,glassWindow,studio} from './home.ts'
-import {tapArm} from './baton.ts'
+import {tapArm,tapPencil} from './baton.ts'
 import {gliss,bead,scattering} from './shine.ts'
 import {hits,decay,bounce} from './cues.ts'
 
@@ -224,11 +224,12 @@ export class Listening{
       c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()
       c.restore()
       spot(c,693,468,215,53,'#331716b0','#170f1a00')
-      tapArm(c,still,dx,dy)
+      const hand=tapArm(c,still,dx,dy)
       c.save();c.clip(new Path2D('M116 381 L1250 516 L1280 -197 L132 -197Z'))
       chest(c,dx,dy);c.restore()
       writingArm(c,p,dx,dy,18,true,false)
       spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
+      tapPencil(c,hand)
       head(c,p,1,hx,hy,angle,low,phone,undefined,gaze)
       const shine=bounce(rt,hits.reply,.57)*.27+bounce(rt,hits.glass,.24)*.13+bounce(rt,hits.return,.4)*.29
       if(shine>.001){

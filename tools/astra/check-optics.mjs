@@ -8,6 +8,8 @@ import {ball} from '../../src/astra/mallet.ts'
 import {Swim} from '../../src/astra/swim.ts'
 import {waterIndex} from '../../src/astra/subsurface.ts'
 import {hits} from '../../src/astra/cues.ts'
+import {baton,pinch} from '../../src/astra/hand.ts'
+import {studio} from '../../src/astra/home.ts'
 
 // Solve the ray independently by bisection. At this angle the submerged
 // throat appears much closer to the surface than straight projection.
@@ -28,6 +30,36 @@ function throat(lens,t,w,h){
 
 await withCamera(async(page,check)=>{
   for(const [w,h] of [[1220,686],[640,1138]]){
+    // Follow the barrel in the finished picture, including the in-between
+    // poses. The old grip left an unbroken red line through the fingers.
+    const poses=[.8,1.69,1.88,2.12,...hits.glass,4.84,5.16,5.64,52.12,54.94].map(t=>{
+      const {cx,cy,extent}=studio(t,w/h),scale=w/extent
+      const {x,y,angle}=baton(t)
+      const samples=[pinch-21,pinch+12,pinch+56].map(d=>[
+        Math.floor(w/2+(x-cx+d*Math.cos(angle))*scale),
+        Math.floor(h/2+(y-cy+d*Math.sin(angle))*scale)
+      ])
+      return {t,samples}
+    })
+    const grip=await page.evaluate(async({w,h,poses})=>{
+      const c=document.querySelector('#screen').getContext('2d')
+      const result=[]
+      for(const {t,samples} of poses){
+        await window.capture(t,w,h)
+        result.push(samples.map(([x,y])=>{
+          const d=c.getImageData(x-1,y-1,3,3).data
+          let red=0
+          for(let i=0;i<d.length;i+=4)red+=d[i]-d[i+1]
+          return red/9
+        }))
+      }
+      return result
+    },{w,h,poses})
+    check()
+    grip.forEach(([front,thumb,back],i)=>{
+      assert(front>80&&thumb<55&&back>80,`${w}×${h} pencil grip at ${poses[i].t}s (${grip[i]})`)
+    })
+
     // Meter the projected face of the golden note directly at impact.
     // A large white patch here makes it impossible to see what struck
     // the key, especially during the fast run of eighth notes.
@@ -120,5 +152,5 @@ await withCamera(async(page,check)=>{
     check()
     assert.deepEqual(bad,[],w+'×'+h+' black pixels around the station or trails')
   }
-  console.log('Gold on all '+keys.length+' keys. Trim, reflections, splash and the submerged whale passed in both orientations.')
+  console.log('Gold on all '+keys.length+' keys. Pencil grip, trim, reflections, splash and the submerged whale passed in both orientations.')
 },process.argv[2])

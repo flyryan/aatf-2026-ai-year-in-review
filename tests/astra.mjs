@@ -37,7 +37,7 @@ test('The whale answers the rhythm on the glass in double time values',()=>{
   assert.deepEqual(pitches.reply,pitches.return)
 })
 
-import {baton,rim} from '../src/astra/hand.ts'
+import {baton,grip,penLength,rim} from '../src/astra/hand.ts'
 import {acting,skip} from '../src/astra/performance.ts'
 import {lights,catches} from '../src/astra/catch.ts'
 
@@ -108,4 +108,24 @@ test('The paw lifts and lands on the first frame of the reel',()=>{
   assert(baton(t-.27).y<460)
   assert(baton(t).y===baton(54).y)
   assert(baton(t).x===baton(54).x)
+})
+
+test('The pencil clears the chin and the wrist never folds back past the elbow',()=>{
+  const {ex,ey}=grip(baton(0))
+  for(const [start,stop] of [[0,6],[54,hits.film[0]]]){
+    let last
+    for(let i=start*60;i<=Math.round(stop*60);i++){
+      const p=baton(i/60),g=grip(p)
+      const co=Math.cos(p.angle),si=Math.sin(p.angle)
+      const x=p.x+g.wristX*co-g.wristY*si,y=p.y+g.wristX*si+g.wristY*co
+      const forearm=g.dir+p.angle
+      assert(g.roll>=0&&g.roll<=1)
+      assert(p.y+penLength*si>355)
+      // Leave a wrist radius of room, even when he draws the arm back.
+      assert(ex-x>20)
+      assert(Math.hypot(x+g.length*Math.cos(forearm)-ex,y+g.length*Math.sin(forearm)-ey)<1e-6)
+      if(last)assert(Math.hypot(x-last.x,y-last.y)<6,`Wrist jumped at frame ${i}`)
+      last={x,y}
+    }
+  }
 })
