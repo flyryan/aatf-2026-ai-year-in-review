@@ -103,10 +103,22 @@ def check_desks(x):
 
 
 def check_contacts(x):
-    # Grip, open, drop and close. Keep the quick serial wax impressions
-    # appreciably lighter than the carton hitting the bottom of the bin.
-    for at in (170.01, 171.54, 172.519, 173.404):
+    cues = json.loads(subprocess.check_output(["node","--experimental-strip-types",
+        str(root/"tools/september-reach.mjs"),"--export"]))
+    # The two lid stops and the bottom of the bin should be distinct
+    # from the hinge and the rustle when the red stripe first goes inside.
+    for cue in ("contact", "clear", "impact", "shut"):
+        at = cues[cue]
         assert power(x, at - .022, at + .042) > -27, at
+    for cue in ("contact", "lift", "clear", "release", "impact", "shut"):
+        at = cues[cue]
+        strike = x[round(sr*(at-.058)):round(sr*(at+.067))].mean(axis=1)
+        assert abs(np.argmax(abs(strike))/sr-.058) < .009, cue
+    for cue in ("enter", "close"):
+        at = cues[cue]
+        assert power(x, at, at+.08) > power(x, at-.10, at-.02)+6, cue
+
+    # Keep the quick wax impressions lighter than the carton impact.
     for i in range(6):
         at = 175.69 + .79 * i + .417
         assert -33 < power(x, at - .02, at + .09) < -26, at

@@ -5,8 +5,10 @@ distinct random stream for each sequence so a change in one room cannot
 change the sound in another. The orchestra stays on its own bus.
 """
 from functools import cache
+import json
 from pathlib import Path
 import runpy
+import subprocess
 
 import numpy as np
 from scipy import signal
@@ -303,33 +305,61 @@ def cabinet(f):
 
 
 def cleanup(f):
-    # Link motor speed to the reach. Use the recorded servos at different
-    # gear ratios for the approach, lift, wrist turn and arm's return.
-    for at, end, name, db, pan in [
-        (168.81, 169.98, "reach", -28.2, (.04, .14)),
-        (170.19, 171.01, "wrist", -28.1, (.16, .21)),
-        (170.73, 171.94, "reach", -29.7, (.15, .39)),
-        (172.33, 172.97, "wrist", -32.1, (.29, .19)),
-        (172.91, 174.24, "reach", -28.2, (.26, .04)),
-    ]:
-        t = sec(end - at)
-        velocity = np.sin(np.pi * t / (end-at))
-        position = np.cumsum(.81 + .19*velocity)
-        source = take(name, .26, 262, 2800)
-        friction = np.interp(position, np.arange(len(source)), source)
-        f.add(at, friction * velocity, db-6.2, pan, .091, .15, .087)
-        turn = tau * (321 if name == "reach" else 398) * position / sr
-        gear = np.sin(turn) + .45*np.sin(turn*2.01) + .2*np.sin(turn*3.98)
-        f.add(at, (gear + 1.5*f.air(t, 107, 1350))*velocity, db-3, pan, .145, .18, .106)
-    seat(f, 170.01, -24.7, .19, 228, .026, .26)
-    f.add(169.925, take("card", .91, 420, 4150, .59, .878), -26.6, .19, .034, .16)
-    f.add(171.05, take("bin", 1.17, 78, 3490, 0, .696), -23.7, .41, .051, .091)
-    f.add(172.003, take("bin", .89, 365, 4170, .865, 1.16), -30, .42, .037, .107)
-    # The carton accelerates towards the bottom, then the lid follows.
-    f.add(172.04, f.air(sec(.48), 291, 1885), -30.3, .39, .44, .038)
-    seat(f, 172.519, -21.2, .4, 164, .069, .42)
-    f.add(172.471, take("bin", .75, 144, 3880, .494, 1.17), -24.3, .42, .014, .36)
-    f.add(173.287, take("lid", 1.17, 103, 4540), -21.7, .39, .044, .151)
+    script = Path(__file__).with_name("september-reach.mjs")
+    cues = json.loads(subprocess.check_output(["node", "--experimental-strip-types", str(script), "--export"]))
+    frames = cues["move"]
+    steps = [v["t"] for v in frames]
+    # Drive two small motors with the movement of the arm. Slow down
+    # and ease off as the gripper dwells over the table and the bin.
+    for i, (at, end, name, part, db) in enumerate([
+        (168.72, 169.97, "reach", "elbow", -31.1),
+        (170.09, 170.83, "wrist", "wrist", -32.6),
+        (170.64, 171.97, "reach", "elbow", -32.2),
+        (172.18, 172.86, "wrist", "wrist", -36.7),
+        (172.83, 174.32, "reach", "elbow", -32.1),
+    ]):
+        t = at + sec(end-at)
+        speed = np.interp(t, steps, [v[part] for v in frames])
+        velocity = ease((t-at)/.142)*ease((end-t)/.179) * np.sqrt(speed/speed.max())
+        pos = np.interp(t, steps, [v["x"] for v in frames])
+        source = take(name, 1, 153, 5120)
+        clock = np.cumsum(.83+.32*velocity)
+        # Use different stretches of the gripped and unloaded recordings.
+        u = (i*.017 + (.91-i*.019)*clock/clock[-1]) * (len(source)-1)
+        drive = np.interp(u, np.arange(len(source)), source)
+        bearing = band(drive, 147, 776)
+        phase = tau * (217 if name == 'reach' else 258) * clock / sr
+        gears = np.sin(phase) + .36*np.sin(2.015*phase)
+        bus = .62*drive/np.std(drive) + .86*bearing/np.std(bearing) + .85*gears
+        f.add(at, bus*velocity, db, .032+(pos-253)*.0031, .052, .071, .12)
+    grip, release, impact = cues["contact"], cues["release"], cues["impact"]
+    # The fingers press the sides of a light folded carton, then let go.
+    f.add(grip-.095, take("card", .92, 279, 3850, .59, .878), -26.1, .19, .034, .16)
+    seat(f, grip, -26, .19, 224, .022, .18)
+    f.add(release-.018, take("press", .84, 477, 4160, .081, .233), -31.8, .37, .023, .062)
+
+    # The opening take has two contacts, the catch and the stop, 498 ms
+    # apart. Leave the lid up until the carton is down.
+    rate = round(.498/(cues["clear"]-cues["lift"]), 2)
+    up = take("bin", rate, 91, 3670, 0, .671)
+    f.add(cues["clear"]-.553/rate, up, -22.8, (.38,.47), .022, .077, .14)
+    # The cardboard brushes the lip in flight. The drop itself excites
+    # the hollow interior, with a light crumple and little rebound.
+    f.add(cues["enter"]-.052, take("fibre", 1.38, 292, 4380, .217, .472),
+          -29.3, .38, .038, .066, .047)
+    knock = take("bin", .82, 106, 1910, .829, 1.159)
+    f.add(impact-(.938-.829)/.82, knock, -23.4, .38, .09, .185, .11)
+    t = sec(.418)
+    shell = sum(g*np.sin(tau*freq*t)*np.exp(-t/tail)
+                for g,freq,tail in ((1,147,.079), (.69,226,.083), (.4,509,.052), (.17,918,.033)))
+    f.add(impact, shell, -25.4, .39, .006, .126, .192)
+    # A quieter drag on the hinge during the return, then the gasket
+    # closes and the enamel cover rattles once.
+    duration = cues["shut"] - cues["close"]
+    hinge = take("bin", -.78, 314, 2650, .123, .482)[:round(duration*sr)]
+    f.add(cues["close"], hinge, -32.3, (.48,.395), .137, .087, .091)
+    lid = take("lid", 1.12, 103, 4700)
+    f.add(cues["shut"]-.145/1.12, lid, -22, .39, .033, .169, .18)
 
 
 def seals(f):
