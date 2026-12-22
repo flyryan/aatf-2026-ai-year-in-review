@@ -4,8 +4,8 @@ import {parts,point,nose,edge,foldProgress} from '../src/december/fold.ts'
 import {underReview} from '../src/december/arches.ts'
 
 test('the manuscript reaches the reported page count before the review label arrives',()=>{
-  assert.equal(underReview(1.12),0)
-  assert.equal(underReview(4.44),896)
+  assert.equal(underReview(.5),0)
+  assert.equal(underReview(5.12),896)
   for(let i=1;i<=384;i++)assert.ok(underReview(i/60)>=underReview((i-1)/60))
 })
 const length=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import {statSync} from 'node:fs'
+import {paintings} from '../src/december/media.ts'
 import test from 'node:test'
 import sheet from '../art/december/cues.json' with {type:'json'}
 import outline from '../research/outline/12.json' with {type:'json'}
@@ -46,4 +48,9 @@ test('a guest film can arrive without placeholder frames or displacing the intro
   }
   assert.throws(()=>splice(1,60.01))
   assert.equal(shots.at(-1).id,slots[1].after)
+})
+test('every December painting ships in both formats the site serves',()=>{
+  for(const name of paintings)for(const ext of ['webp','avif']){
+    assert.ok(statSync('public/december/'+name+'.'+ext).size>1000,name+'.'+ext)
+  }
 })
