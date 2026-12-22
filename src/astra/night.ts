@@ -18,6 +18,7 @@ import {Express} from './express.ts'
 import {Carillon} from './carillon.ts'
 import {Mallet} from './mallet.ts'
 import {Lens} from './lens.ts'
+import {optics} from './home.ts'
 import {snowdrift,lamplight} from './sparks.ts'
 import type {Build} from './build.ts'
 
@@ -167,7 +168,7 @@ export class Night implements Stage{
     u.reflected.value=0;this.basin.visible=true
     renderer.setRenderTarget(lens.exposure)
     renderer.render(scene,c)
-    lens.finish(renderer,this.opening,Math.min(w,h)*.0047*(1-smooth(28,32,t)))
+    lens.finish(renderer,this.opening,Math.min(w,h)*.0047*(1-smooth(28,32,t)),1,optics(t,w/h))
     return this.canvas
   }
   dispose(){

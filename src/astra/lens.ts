@@ -1,5 +1,6 @@
 import {WebGLRenderer,WebGLRenderTarget,HalfFloatType,UnsignedByteType,PlaneGeometry,
-  Scene,Mesh,OrthographicCamera,ShaderMaterial,Vector2} from 'three'
+  Scene,Mesh,OrthographicCamera,ShaderMaterial,Vector2,Vector4} from 'three'
+import type {Optics} from './home.ts'
 
 const vertexShader=/* glsl */`
 varying vec2 texel;
@@ -36,19 +37,47 @@ uniform float open;
 uniform float emulsion;
 uniform float focus;
 uniform vec2 reciprocal;
+uniform vec4 lensMap;
 varying vec2 texel;
-vec3 diffuse(sampler2D inputMap,vec2 spacing){
-  vec3 c=texture2D(inputMap,texel).rgb*.28;
+vec3 diffuse(sampler2D inputMap,vec2 spacing,vec2 at){
+  vec3 c=texture2D(inputMap,at).rgb*.28;
   vec2 x=vec2(spacing.x,0.),y=vec2(0.,spacing.y);
-  c+=.105*(texture2D(inputMap,texel+x).rgb+texture2D(inputMap,texel-x).rgb);
-  c+=.105*(texture2D(inputMap,texel+y).rgb+texture2D(inputMap,texel-y).rgb);
-  c+=.075*(texture2D(inputMap,texel+x+y).rgb+texture2D(inputMap,texel+x-y).rgb);
-  c+=.075*(texture2D(inputMap,texel-x+y).rgb+texture2D(inputMap,texel-x-y).rgb);
+  c+=.105*(texture2D(inputMap,at+x).rgb+texture2D(inputMap,at-x).rgb);
+  c+=.105*(texture2D(inputMap,at+y).rgb+texture2D(inputMap,at-y).rgb);
+  c+=.075*(texture2D(inputMap,at+x+y).rgb+texture2D(inputMap,at+x-y).rgb);
+  c+=.075*(texture2D(inputMap,at-x+y).rgb+texture2D(inputMap,at-x-y).rgb);
   return c;
 }
+// A round drop at the entrance and a tapered glass at the exit. Bend the
+// whole light field, including light that scattered in the city. The film
+// grain and the reflections painted on the outside stay in camera space.
+vec2 refractAt(vec2 st, out vec2 split){
+  split=vec2(0.);
+  float power=lensMap.w;
+  if(power==0.)return texel;
+  if(lensMap.x<0.){
+    vec2 p=st*lensMap.xy;
+    float r2=min(1.,dot(p,p));
+    float sphere=sqrt(1.-.96*r2)-.2;
+    split=vec2(-p.x,p.y)*(.86*r2*power)*reciprocal;
+    return .5+st/(1.+.255*sphere*power);
+  }
+  vec2 wall=st*lensMap.xy;
+  float side=clamp((wall.x+lensMap.z)/(54.-(44.-wall.y)*7./77.),-1.,1.);
+  float s2=side*side;
+  split=vec2(.86*power*side*s2*reciprocal.x,0.);
+  vec2 offset=vec2(st.x*(.251*s2*s2-.042),-s2*(3.27+1.4*st.y)/lensMap.y);
+  return texel+power*offset*(1.-4.*st*st);
+}
 void main(){
-  vec4 fig=texture2D(camera,texel);
+  vec2 fromCentre=texel-.5,split;
+  vec2 at=refractAt(fromCentre,split);
+  vec4 fig=texture2D(camera,at);
   vec3 scene=fig.rgb;
+  if(lensMap.w>0.){
+    scene.r=texture2D(camera,at-split).r;
+    scene.b=texture2D(camera,at+split).b;
+  }
   if(focus>.0001&&fig.a>.028){
     vec2 a=vec2(.803,.426);
     mat2 R=mat2(-.737368878,.675490293,-.675490293,-.737368878);
@@ -57,17 +86,16 @@ void main(){
     for(int j=0;j<10;j++){
       a=R*a;
       vec2 d=a*sqrt(float(j)+.5)*.33*reciprocal*focus*fig.a;
-      vec4 f=texture2D(camera,texel+d);
+      vec4 f=texture2D(camera,at+d);
       float w=.47+.62*smoothstep(.31,.98,f.r);
       c+=f.rgb*w;
       weight+=w;
     }
     scene=c/weight;
   }
-  vec3 grad1=diffuse(nearGlow,reciprocal*3.4);
-  vec3 grad2=diffuse(midGlow,reciprocal*8.9);
-  vec3 grad3=diffuse(air,reciprocal*19.8);
-  vec2 fromCentre=texel-.5;
+  vec3 grad1=diffuse(nearGlow,reciprocal*3.4,at);
+  vec3 grad2=diffuse(midGlow,reciprocal*8.9,at);
+  vec3 grad3=diffuse(air,reciprocal*19.8,at);
   vec3 c=scene+(grad1*.25+grad2*.34+grad3*.48)*vec3(1.06,.92,.85);
   float l=dot(c,vec3(.32,.54,.14));
   c=mix(vec3(l),c,1.068);
@@ -107,7 +135,8 @@ export class Lens{
     this.grade=new ShaderMaterial({vertexShader,fragmentShader:grade,depthTest:false,depthWrite:false,
       uniforms:{camera:{value:this.exposure.texture},nearGlow:{value:this.small[0].texture},
         midGlow:{value:this.small[1].texture},air:{value:this.small[2].texture},
-        reciprocal:{value:new Vector2()},open:{value:0},emulsion:{value:1},focus:{value:0}}})
+        lensMap:{value:new Vector4(0,0,0,0)},reciprocal:{value:new Vector2()},
+        open:{value:0},emulsion:{value:1},focus:{value:0}}})
     this.pass=new Mesh(new PlaneGeometry(),this.select)
     this.pass.frustumCulled=false
     this.scene.add(this.pass)
@@ -116,7 +145,7 @@ export class Lens{
     for(const [i,den] of [2,1,3,8,20].entries())this.targets[i].setSize(Math.ceil(w/den),Math.ceil(h/den))
     this.grade.uniforms.reciprocal.value.set(1/w,1/h)
   }
-  finish(renderer:WebGLRenderer,open:number,focus:number,emulsion=1){
+  finish(renderer:WebGLRenderer,open:number,focus:number,emulsion=1,glass?:Optics){
     this.pass.material=this.select
     let source=this.exposure
     for(const dest of this.small){
@@ -128,6 +157,7 @@ export class Lens{
       source=dest
     }
     this.pass.material=this.grade
+    this.grade.uniforms.lensMap.value.set(...(glass||[0,0,0,0]))
     this.grade.uniforms.emulsion.value=emulsion
     this.grade.uniforms.open.value=open
     this.grade.uniforms.focus.value=focus

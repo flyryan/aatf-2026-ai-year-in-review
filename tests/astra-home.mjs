@@ -3,11 +3,44 @@ import assert from 'node:assert/strict'
 import {PerspectiveCamera,Vector3} from 'three'
 import {singer} from '../src/astra/body.ts'
 import {Swim} from '../src/astra/swim.ts'
-import {framing,glassWindow,opticalPull} from '../src/astra/home.ts'
+import {aperture,studio,optics,framing,glassWindow,opticalPull} from '../src/astra/home.ts'
 import {rim} from '../src/astra/hand.ts'
 import {place} from '../src/astra/route.ts'
 
 const formats=[.414,9/16,1,4/3,1.59,16/9,2.17,2.39]
+
+test('The drop magnifies continuously, with no reverse zoom as refraction subsides',()=>{
+  for(const ratio of [.36,...formats,1.2,2.76]){
+    let previous=0,velocity=0
+    for(let f=0;f<120;f++){
+      const t=7.6+f/60
+      const {cx,cy,extent}=studio(t,ratio)
+      const {x,y,scale,radius,opacity,power}=aperture(t,ratio,extent)
+      // The masked camera must fill the drop or the full frame on both axes.
+      for(const [centre,target,size] of [[cx,x,1],[cy,y,1/ratio]]){
+        const bound=.5*size+Math.abs(target-centre)/extent
+        assert(scale*size*.5+1e-6>=Math.min(radius,bound))
+      }
+      // Centre derivative of the spherical sampling function in lens.ts.
+      const m=scale*(1+.255*.8*power)/opticalPull(t,ratio)
+      const v=(m-previous)*60
+      assert(m>=previous-1e-6&&m<=1+1e-6)
+      if(f>5)assert(Math.abs(v-velocity)<.1)
+      if(f>=115){
+        assert(Math.abs(m-1)<1e-6)
+        assert.equal(opacity,0)
+        assert.equal(power,0)
+      }
+      if(f>0){
+        const [dx,dy,,k]=optics(t,ratio)
+        assert(Math.abs(dx*radius+scale)<1e-6&&Math.abs(dy*radius*ratio-scale)<1e-6)
+        assert.equal(k,power)
+      }
+      previous=m;velocity=v
+    }
+  }
+  for(const t of [0,9.6,48.84,51.7,57.6])assert.equal(optics(t,16/9),undefined)
+})
 
 test('The two lenses give one continuous pull through the water',()=>{
   for(const ratio of formats){

@@ -4,7 +4,7 @@ import {chest,writingArm} from '../overture/arms.ts'
 import {drawTumbler} from '../overture/tumbler.ts'
 import {rand,sat} from '../stage/math.ts'
 import {rim} from './hand.ts'
-import {framing,glassWindow} from './home.ts'
+import {aperture,glassWindow,studio} from './home.ts'
 import {tapArm} from './baton.ts'
 import {gliss,bead,scattering} from './shine.ts'
 import {hits,decay,bounce} from './cues.ts'
@@ -42,15 +42,6 @@ function acting(t:number,low:boolean){
   const u=(229-410)*.409,v=(568-768)*.409
   const nose=[hx+u*Math.cos(angle)-v*Math.sin(angle),hy+u*Math.sin(angle)+v*Math.cos(angle)] as Point
   return {dx,dy,hx,hy,angle,gaze,tail,nose}
-}
-
-export function lens(t:number){
-  const dt=t-hits.reply[4],up=1-(1-sat(dt/.58))**2
-  return {
-    x:rim.x+36-up*14+5*Math.sin(4.6*dt),
-    y:pool-149*up-9*Math.sin(dt*2.94),
-    radius:6.5+11*up+6*ease(8.01,8.58,t)
-  }
 }
 
 function jet(c:C,d:number,x:number,top:number,r:number){
@@ -158,11 +149,11 @@ function foreground(c:C,t:number,nose:Point){
 
 function enter(c:C,t:number,city:HTMLCanvasElement|undefined){
   const {width:w,height:h}=c.canvas
-  const a=lens(t),m=c.getTransform(),zoom=m.a
+  const m=c.getTransform(),zoom=m.a
+  const a=aperture(t,w/h,w/zoom)
   const x=m.e+a.x*zoom,y=m.f+a.y*zoom
   const age=t-hits.reply[4]
-  const first=ease(0,.062,age)
-  const r=Math.max(.01,a.radius*zoom*first*Math.exp(ease(8.18,9.6,t)*1.57))
+  const r=Math.max(.01,a.radius*w)
   c.save();c.resetTransform()
   const lit=1-ease(8.55,9.46,t)
   if(lit>0){
@@ -176,15 +167,20 @@ function enter(c:C,t:number,city:HTMLCanvasElement|undefined){
     c.globalAlpha*=ease(7.61,8.29,t)
     // The aperture opens beyond all four corners before handoff, with
     // a continuously matched field of view on either side of the crossing.
-    const q=1-Math.max(0,1-2.08*r/Math.min(w,h))**1.16
+    const q=a.scale
     c.drawImage(city,-w*q/(2*r),-h*q/(2*r),w*q/r,h*q/r)
     const g=c.createRadialGradient(0,0,.37,0,0,.998)
     g.addColorStop(0,'#fff2c000');g.addColorStop(.66,'#65e9ff26')
     g.addColorStop(.94,'#c8faffd1');g.addColorStop(1,'#ffeab3f8')
-    c.globalAlpha*=1-ease(.46,.81,r/Math.hypot(w,h))
+    c.globalAlpha*=a.opacity
     c.fillStyle=g;c.fillRect(-1,-1,2,2)
-    oval(c,-.42,-.67,.31,.068,'#fffdebcc',-.59)
-    oval(c,-.718,-.39,.052,.041,'#fffbe4ee',-.92)
+    c.globalCompositeOperation='screen'
+    c.globalAlpha*=1-ease(8.54,9.11,t)
+    c.save();c.translate(-.42,-.67);c.rotate(-.59)
+    spot(c,0,0,.39,.127,'#fffdeaee','#ffe8aa97','#c8f9fc00')
+    oval(c,0,0,.29,.051,'#fffdeba3')
+    c.restore()
+    spot(c,-.718,-.39,.093,.107,'#fffef5','#fffbe4ba','#8eeffe00')
     c.restore()
   }
   c.restore()
@@ -214,26 +210,7 @@ export class Listening{
     const still=poster?-.01:rt
     const body=acting(still,low)
     const {dx,dy,hx,hy,angle,gaze,tail}=body
-    const move=low?0:.18*ease(.1,5.64,rt)+.82*ease(5.03,7.74,rt),focus=low?0:ease(4.72,7.52,rt)
-    const fresh=phone?Math.max(537,Math.min(678,aspect*871)):Math.max(1138,aspect*632)
-    const crop=poster?fresh:mix(fresh,phone?481:824,move)
-    let extent=crop
-    let cx=phone?531:mix(387,508,move)
-    let cy=phone?Math.max(176,301-fresh/aspect*.151):289
-    cy=mix(cy,phone?232:281,focus)
-    if(out){
-      const dolly=framing(t,aspect,low)
-      extent=dolly.extent
-      cx=dolly.cx
-      cy=dolly.cy
-    }else if(!low&&rt>7.42){
-      const approach=ease(7.42,9.60,rt)
-      const a=lens(rt)
-      extent=crop*(Math.min(86,aspect*86)/crop)**approach
-      const steer=1-(1-ease(7.42,8.79,rt))*extent/crop
-      cx=mix(cx,a.x,steer)
-      cy=mix(cy,a.y,steer)
-    }
+    const {extent,cx,cy,fresh}=studio(rt,aspect,low)
     const q=w/extent
     const visible=!out||extent>93||extent/aspect>71
     c.save()
