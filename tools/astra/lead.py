@@ -11,8 +11,11 @@ class Note(NamedTuple):
     span: float
 
 
-def score():
-    chart = (root / "art/astra/City.abc").read_text()
+def score(chart=None, bars=None):
+    if chart is None:
+        chart = (root / "art/astra/City.abc").read_text()
+    if bars is None:
+        bars = sheet["bars"]+2
     assert f'L:1/8\nQ:1/4={sheet["bpm"]}\nK:D\n' in chart
     lines = "".join(x for x in chart.splitlines() if x.startswith('"'))
     tune = []
@@ -39,7 +42,7 @@ def score():
             q += span
             tied = bool(slur)
         assert q == len(chords)*4, (len(chords), phrase)
-    assert not tied and len(chords) == sheet["bars"]+2
+    assert not tied and len(chords) == bars
     return chords, tune
 
 
