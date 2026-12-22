@@ -92,15 +92,15 @@ function wheels(c:C,distance:number){
   }
 }
 
-export function engine(c:C,a:JuneArt,travel:number,red=0){
+export function engine(c:C,a:Pick<JuneArt,'engine'>,travel:number,red=0,badge='Fable 5'){
   c.save()
   c.translate(-527.5,-208)
   c.drawImage(source(a.engine),0,0,555,555*3/7)
   wheels(c,travel)
   // A hand-set name stays with the enclosure.
   paint(c,'M170 87H322Q324 112 316 114H162Z',tint(c,0,86,0,113,'#0b2933','#21505b','#0c2c31'),1.17,'#a88352')
-  type(c,'Fable 5',243,108.9,24.8,'#382b22','bold Georgia','center')
-  type(c,'Fable 5',243,107.45,24.8,'#ffe4a1','bold Georgia','center')
+  type(c,badge,243,108.9,24.8,'#382b22','bold Georgia','center')
+  type(c,badge,243,107.45,24.8,'#ffe4a1','bold Georgia','center')
   for(const x of [175,311])oval(c,x,100,2.05,2.05,'#ffdf9d')
   const beam=(1-.53*red)
   c.save();c.globalCompositeOperation='screen'
@@ -120,7 +120,7 @@ export function engine(c:C,a:JuneArt,travel:number,red=0){
 }
 
 export const coupling=519
-export function carriage(c:C,a:JuneArt,x:number){
+export function carriage(c:C,a:Pick<JuneArt,'coach'>,x:number){
   c.save();c.translate(x,0)
   c.fillStyle='#231919';c.fillRect(-28,-34,58,9)
   c.fillStyle='#a4845d';c.fillRect(-28,-34,58,2)

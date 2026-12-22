@@ -1250,7 +1250,7 @@ The route marked pretraining closes. Work on a separate coding track continues. 
 
 **28:54–29:00** · 6 seconds
 
-> Anthropic waited 14 days before using new AI to improve AI.
+> Anthropic gave its safety researchers a 14-day head start with a new model.
 
 Safety tests keep moving while a separate track waits for two weeks. *Pass fourteen daylight changes over a sustained note.* [Dec 21 · Anthropic](https://www.anthropic.com/news/piloting-a-speed-limit)
 

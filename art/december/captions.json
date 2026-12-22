@@ -244,10 +244,10 @@
   "wait": {
     "stamp": "Anthropic pilot  ·  December 21",
     "lines": [
-      "Anthropic waited",
-      "*14 days",
-      "before using new AI",
-      "to improve AI."
+      "Anthropic gave its",
+      "safety researchers",
+      "*a 14-day head start",
+      "with a new model."
     ],
     "action": "Safety tests keep moving while a separate track waits for two weeks."
   },
