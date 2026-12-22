@@ -8,6 +8,7 @@ import {Swim} from '../../src/astra/swim.ts'
 import {departures} from '../../src/astra/arcs.ts'
 import {shimmer} from '../../src/astra/current.ts'
 import {towers} from '../../src/astra/turrets.ts'
+import {pitch,feed,rack} from '../../src/astra/roller.ts'
 
 const c=new PerspectiveCamera(),p=new Vector3(),local=new Vector3()
 const whale=new Swim()
@@ -29,6 +30,7 @@ const trace=(start,end,point)=>{
 }
 const fixed=items=>items.map(({t,contact})=>trace(t,t+3,()=>contact))
 console.log(JSON.stringify({
+  stock:Array.from({length:801},(_,i)=>[round(rack+i/200),feed(rack+i/200)/pitch]),
   train:trace(11,33,headlamp),
   wheel:2*Math.PI*wheelRadius(2)/speed,
   axles:wheelBase.map(z=>z/speed),
