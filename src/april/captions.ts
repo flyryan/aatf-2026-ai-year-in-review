@@ -5,39 +5,28 @@ import {glassCaption} from './glassCaption.ts'
 import {april as cut,comparisonOpacity,dissolve} from './timing.ts'
 import {flightLabel} from './flightLabel.ts'
 import {aceDate} from './aceDate.ts'
+import {before as lead,turning} from './whip.ts'
 
 export const cues:[number,string][]=[...before,...descriptions]
 const ink='#081929',gold='#ffd17a',ivory='#fff7e3'
 
-export function caption(c:C,w:number,h:number,t:number,low:boolean){
-  if(t<cut.proof){
-    const age=t-cut.glass,elapsed=t-cut.start
-    if(!low&&elapsed<.62){
-      c.save()
-      c.globalAlpha*=1-ease(0,.62,elapsed)
-      marchCaption(c,w,h,cut.start,false)
-      c.restore()
-    }
-    if(age>=0)glassCaption(c,w,h,age,low)
-    return
-  }
+// Where each headline sits, and how far the dark behind it must reach.
+function plan(w:number,h:number,t:number,low:boolean){
   const index=shots.findLastIndex(s=>s.at<=t)
   const i=index-shots.findIndex(s=>s.at===cut.proof)
-  const s=shots[index],a=w/h,small=a<1.12
-  const late=t-s.at
-  const next=i===0?cut.flight-.62:shots[index+1]?.at??cut.end+3
-  // The workroom and court each fade in with their headline. Let the
-  // picture carry the text so a second fade cannot darken it twice.
-  const enter=low||s.at===cut.press||s.at===cut.rally?1:
-    s.at===cut.results?ease(.47,.84,late):ease(i===0?.23:.05,i===0?.64:.36,late)
-  const leave=s.at===cut.flight?comparisonOpacity(t):low||s.at===cut.press?1:1-ease(next-.34,next-.05,t)
-  const alpha=enter*leave
+  const s=shots[index],a=w/h,small=a<1.12,late=t-s.at
   const size=small?Math.min(.0575*w,h*(i===0?.0302:.0332)):Math.min(w*.0294,h*.052)
-  const x=w*.058,y=h*(small?.057:.098),limit=w*(small?.884:i===3?.437:i===4?.335:.367)
   const paper=i===0?(low?1:1-ease(8.81,9.98,late)):0
   // The vignette belongs to the set. Keep it steady while the same
   // scorecard carries the old results into the publication date.
   const court=i===3?(low?Number(t<cut.card):1-ease(dissolve,cut.card,t)):0
+  return {index,i,s,small,late,size,paper,court,x:w*.058,y:h*(small?.057:.098)}
+}
+
+// The dark behind the words is part of the room. In the turn from the desk
+// to the court, each room carries its own.
+export function backing(c:C,w:number,h:number,t:number,low:boolean){
+  const {i,small,late,size,paper,court,y}=plan(w,h,t,low)
   const edge=[7.6+2.8*paper,7.6,8.12,mix(6.45,6.08,court),6.45][i]
   c.save()
   if(i===0&&!low)c.globalAlpha*=ease(0,.41,late)
@@ -56,11 +45,44 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.fillStyle=shade;c.fillRect(0,0,1.1,1.2)
     c.restore()
   }
+  c.restore()
+}
+
+export function caption(c:C,w:number,h:number,t:number,low:boolean){
+  if(t<cut.proof){
+    const age=t-cut.glass,elapsed=t-cut.start
+    if(!low&&elapsed<.62){
+      c.save()
+      c.globalAlpha*=1-ease(0,.62,elapsed)
+      marchCaption(c,w,h,cut.start,false)
+      c.restore()
+    }
+    if(age>=0)glassCaption(c,w,h,age,low)
+    return
+  }
+  const {index,i,s,small,late,size,x,y}=plan(w,h,t,low)
+  const next=i===0?cut.flight-.62:shots[index+1]?.at??cut.end+3
+  // The workroom fades in with its headline. Let the picture carry the text
+  // so a second fade cannot darken it twice. The words are off the screen
+  // while the camera turns to the court.
+  const settle=low||s.at!==cut.rally?1:ease(.13,.41,late)
+  const enter=low||s.at===cut.press?1:s.at===cut.rally?settle:
+    s.at===cut.results?ease(.47,.84,late):ease(i===0?.23:.05,i===0?.64:.36,late)
+  const leave=s.at===cut.flight?comparisonOpacity(t):low?1:s.at===cut.press?1-ease(next-lead-.2,next-lead+.05,t):1-ease(next-.34,next-.05,t)
+  const alpha=enter*leave
+  const limit=w*(small?.884:i===3?.437:i===4?.335:.367)
+  if(low||!turning(t-cut.rally))backing(c,w,h,t,low)
+  c.save()
+  if(i===0&&!low)c.globalAlpha*=ease(0,.41,late)
   c.translate(x,y)
   // Only the headlines fade. Keep the date on screen across the change
   // of camera and the instant when neither headline is showing.
   const ace=s.at===cut.rally||s.at===cut.results
-  if(ace)aceDate(c,t,size*(small?.665:.615),w*(small?.884:.37),low)
+  if(ace){
+    c.save();c.globalAlpha*=settle
+    aceDate(c,t,size*(small?.665:.615),w*(small?.884:.37),low)
+    c.restore()
+  }
   if(alpha<=0){c.restore();return}
   c.globalAlpha*=alpha
   if(i===1){

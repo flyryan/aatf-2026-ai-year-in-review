@@ -12,7 +12,8 @@ import {prepareBench,prepareNight,type Night,type Bench} from './bench.ts'
 import {paw} from './catch.ts'
 import {drawRally} from './rally.ts'
 import {drawScore} from './scorecard.ts'
-import {caption} from './captions.ts'
+import {Whip,turning} from './whip.ts'
+import {backing,caption} from './captions.ts'
 
 const names=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat'] as const
 type Plates=Record<typeof names[number],HTMLImageElement>
@@ -25,6 +26,7 @@ export class April{
   private bench!:Bench
   private night!:Night
   private desk?:C
+  private whip=new Whip()
   static async load(canvas:HTMLCanvasElement){
     const [earlier,plates]=await Promise.all([March.load(canvas),loadCels('april',names)])
     return new April(canvas,earlier,plates)
@@ -61,15 +63,26 @@ export class April{
     if(t<start){this.earlier.frameAt(t,low);return}
     const {width:w,height:h}=this.canvas
     const {c,proof,plates:im}=this
+    const press=(c:C,t:number)=>drawPress(c,w,h,t-cut.pressAction,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
+    const court=(c:C,age:number)=>drawRally(c,w,h,age,low,w/h<1.71?im.arena:im.hall,im.bat)
     c.save()
-    if(t<cut.proof)drawGlass(c,w,h,t-cut.glass,low,this.night,this.glass,this.playset)
+    if(!low&&turning(t-cut.rally)){
+      // Hold the ball at the start of its flight until the court is in frame.
+      const age=t-cut.rally
+      const dress=(c:C,t:number)=>{falloff(c,w,h);backing(c,w,h,t,low)}
+      this.whip.draw(c,w,h,age,c=>{
+        press(c,Math.min(t,cut.rally));dress(c,Math.min(t,cut.rally-1e-6))
+      },c=>{
+        court(c,Math.max(0,age));paw(c,w,h,Math.max(0,age));dress(c,Math.max(t,cut.rally))
+      })
+    }else if(t<cut.proof)drawGlass(c,w,h,t-cut.glass,low,this.night,this.glass,this.playset)
     else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.sky,this.night,this.glass)
     else if(t<cut.press)drawFlight(c,w,h,t-cut.flight,low,im.sky)
-    else if(t<cut.rally)drawPress(c,w,h,t-cut.pressAction,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
+    else if(t<cut.rally)press(c,t)
     else{
       const age=t-cut.rally
       if(t<cut.card){
-        drawRally(c,w,h,age,low,w/h<1.71?im.arena:im.hall,im.bat)
+        court(c,age)
         if(!low&&t>dissolve){
           if(this.desk?.canvas.width!==w||this.desk.canvas.height!==h)this.desk=sheet(w,h)
           drawScore(this.desk,w,h,age,false,im.walnut,im.stock)
@@ -81,7 +94,7 @@ export class April{
       if(!low)paw(c,w,h,age)
       else if(age>=3.52&&t<cut.card)paw(c,w,h,4.96)
     }
-    falloff(c,w,h)
+    if(low||!turning(t-cut.rally))falloff(c,w,h)
     caption(c,w,h,t,low)
     if(!low&&t>=cut.flight+7.84&&t<cut.press+.42)passLens(c,w,h,t-cut.press)
     const ink=roomFade(t,low)

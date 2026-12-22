@@ -5,6 +5,8 @@ import {sentence} from '../src/february/copy.ts'
 import {shots,descriptions} from '../src/april/copy.ts'
 import {strokes,factors,point,pencilAt} from '../src/april/nib.ts'
 import {april as cut,comparisonOpacity,roomFade} from '../src/april/timing.ts'
+import {after,before,frame,speed,turn} from '../src/april/whip.ts'
+const fade=roomFade
 import {pressPose,pressCamera,contact,compression,release} from '../src/april/pressPose.ts'
 import {machineX} from '../src/april/roll.ts'
 import {feed,fixCount,roller,wheel,gearAngle,stop} from '../src/april/counter.ts'
@@ -143,9 +145,28 @@ test('gear speed is continuous at the first sheet, the last imprint and the stop
   near(gearAngle(stop),gearAngle(contact))
 })
 
-test('the stamp clears before the room fades and the court is up ahead of the first forehand',()=>{
+test('the camera pans once from the desk to the court and rests before the first forehand',()=>{
+  assert.ok(cut.rally-before>cut.pressAction+release+1)
+  assert.ok(returns[1].t-after>=.27)
+  assert.equal(turn(-before),0)
+  near(turn(after),1+frame)
+  assert.equal(speed(-before),0);assert.equal(speed(after),0)
+  let previous=0
+  for(let i=1;i<=84;i++){
+    // Always the same way, with no jolt in speed between two frames at 120 Hz.
+    const age=-before+(before+after)*i/84
+    assert.ok(turn(age)>previous||i===84)
+    assert.ok(Math.abs(speed(age)-speed(age-(before+after)/84))<.13)
+    near((turn(age)-turn(age-1e-5))/1e-5,speed(age),1e-2)
+    previous=turn(age)
+  }
+  // The picture never goes dark on the way.
+  for(let i=0;i<=60;i++)assert.equal(roomFade(cut.rally-.6+i*.02),0)
+})
+
+test('with reduced motion the room fades and the court is up ahead of the first forehand',()=>{
+  const roomFade=t=>fade(t,true)
   const out=cut.rally-.54,up=cut.rally+.32
-  assert.ok(out>cut.pressAction+release+1)
   assert.ok(cut.rally+returns[1].t-up>=.29)
   assert.equal(roomFade(out),0)
   assert.equal(roomFade(cut.rally),1)
