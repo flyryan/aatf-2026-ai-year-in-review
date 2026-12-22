@@ -45,7 +45,10 @@ void main(){
   float waves=grit(f*vec2(1.83,6.52)-vec2(.52*time,-1.12*time));
   float foam=grit(f*vec2(7.172,3.08)+vec2(1.21*time,.81*time));
   float x=st.x*2.-1.+.123*stripe+.21*waves;
-  float u=st.y;
+  // At the edge of a multisampled triangle the pixel centre can lie
+  // beyond the ribbon, even with covered samples. A negative falloff
+  // raised to 1.36 would leave black specks across the water.
+  float u=clamp(st.y,0.,1.);
   float L=exp(-x*x*6.7)+.6*exp(-x*x*43.)+.48*exp(-x*x*279.);
   float R=exp(-pow(abs(x+.47-.133*sin(u*26.)),2.)*168.);
   float luminance=.33+.49*waves+.38*stripe+.12*foam;
