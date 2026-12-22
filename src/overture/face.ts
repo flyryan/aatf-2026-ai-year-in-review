@@ -1,5 +1,5 @@
 import {source} from './plates.ts'
-import {C, Paints, ease, keys, mix, oval, paint, pulse, spot, tint, windowed} from './paint.ts'
+import {type C,type Paints,ease,keys,mix,oval,paint,pulse,spot,tint,windowed} from './paint.ts'
 
 // All pivots use the 820-unit drawing grid of the face cel.
 function ear(c:C,x:number,y:number,far:boolean,rotation:number){

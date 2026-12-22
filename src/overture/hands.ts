@@ -1,4 +1,4 @@
-import {C,Point,paint,spot,tint,oval} from './paint.ts'
+import {type C,type Point,paint,spot,tint,oval} from './paint.ts'
 
 // Local x runs along the pencil from the writing point to the ferrule.
 export function pencil(c:C,x:number,y:number,angle:number,length=175,red=false){
@@ -246,6 +246,13 @@ export function grasp(c:C,tip:Point,angle:number,size:number,height:number,press
 
 // Index and thumb meet at the lifted corner. On release the pads separate
 // before the wrist rotates inward to follow the page down.
+// Skunky writes with his left paw. Mirror the pencil grip about its tip, so
+// the arm comes from the lower left and the shaft leans the other way.
+export function leftGrasp(c:C,[x,y]:Point,angle:number,size:number,height:number,pressure:number,red=false){
+  c.save();c.translate(x,y);c.scale(-1,1)
+  grasp(c,[0,0],angle,size,height,pressure,red)
+  c.restore()
+}
 export function pinchCorner(c:C,x:number,y:number,scale:number,roll:number,open:number,height:number){
   c.save()
   c.translate(x,y)

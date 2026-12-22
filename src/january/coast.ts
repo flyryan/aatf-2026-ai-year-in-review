@@ -1,4 +1,4 @@
-import {C,ease,paint,sheet} from '../overture/paint.ts'
+import {type C,ease,paint,sheet} from '../overture/paint.ts'
 import type {PaintBreak} from '../overture/stream.ts'
 import {rand} from '../stage/math.ts'
 import {Lens,camera} from './lens.ts'

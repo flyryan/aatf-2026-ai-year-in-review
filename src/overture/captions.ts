@@ -1,4 +1,4 @@
-import {C,ease,tint,type,windowed} from './paint.ts'
+import {type C,ease,tint,type,windowed} from './paint.ts'
 import {terminals} from './terminals.ts'
 const ivory='#fff7df',gold='#ffcc69'
 const january=['In January,','5 agents','wrote code in parallel.']

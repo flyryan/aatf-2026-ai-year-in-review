@@ -1,4 +1,4 @@
-import {C, Paints, assets, ease, stops} from './paint.ts'
+import {type C,type Paints,assets,ease,stops} from './paint.ts'
 import {loadCels,scene,lettering,streaming} from './stream.ts'
 import {Paper,type NotebookTurn} from './paper.ts'
 import {Studio} from './studio.ts'

@@ -1,4 +1,4 @@
-import {C,Paints,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet} from './paint.ts'
+import {type C,type Paints,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet} from './paint.ts'
 import type {Paper} from './paper.ts'
 import {head,eyeCamera,type Reflection} from './face.ts'
 import {chest,readingArm,writingArm} from './arms.ts'

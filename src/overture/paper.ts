@@ -1,7 +1,8 @@
-import {C,Paints,Point,paint,spot,tint,oval,sheet,keys,ease,pulse,windowed,mix,type} from './paint.ts'
-import {brace,readAlong,pencil,grasp,pinchCorner} from './hands.ts'
+import {type C,type Paints,type Point,paint,spot,tint,oval,sheet,keys,ease,pulse,windowed,mix,type} from './paint.ts'
+import {brace,readAlong,pencil,leftGrasp,pinchCorner} from './hands.ts'
 import {terminals} from './terminals.ts'
 import {sat,rand} from '../stage/math.ts'
+import {passing} from './shadow.ts'
 
 const red='#c12829', black='#232028',gray='#514e46'
 const graphite='#514338'
@@ -205,6 +206,7 @@ export function shadeLeaf(c:C,W:number,H:number){
 export type Inscription={
   desk:number
   hold:number
+  steady:number
   follow:number
   draw:(c:C,W:number,H:number,plate:HTMLCanvasElement)=>void
   pencil:(c:C,W:number,H:number)=>void
@@ -259,10 +261,12 @@ export class Paper {
     const plate=(name:'notes'|'title'|'quote'|'written')=>this.plates.get(W+name)!
     const push=reduced?0:intro?1-ease(0,2.95,t):writing?.91-.19*ease(11.8,15.6,t):1-ease(45.1,48.32,t)
     const title=!intro&&!writing
+    // The camera keeps closing in, very slowly, for as long as he reads.
+    const drift=reduced||!title?0:ease(46.5,49.5,t)*Math.max(0,t-46.5)/16.5
     const leaf=writing?this.notebook:undefined
     const curl=!leaf?1:reduced?+(t>=(leaf.lift+leaf.settle)*.5):ease(leaf.lift,leaf.settle,t)
-    const zoom=1+(m?.071:intro?.159:writing?.135:.091)*push
-    const roll=(intro?-.064:writing?-.045:-.027)*push
+    const zoom=1+(m?.071:intro?.159:writing?.135:.091)*push+(m?.02:.034)*drift
+    const roll=(intro?-.064:writing?-.045:-.027)*push+.011*drift
     const cx=w*.515,cy=h*(m?.467:title?.488:.496)
     const fit=Math.min(w/(W*(m?1.16:1.25)),h/(H*(title&&!m?1.31:1.27)))
     const z=fit*zoom
@@ -324,20 +328,27 @@ export class Paper {
     else if(title)turn(c,plate('written'),this.p.stock,W,H,progress)
     else if(curl<1)turn(c,plate('quote'),this.p.stock,W,H,curl)
 
+    if(title&&!reduced)passing(c,W,H,t)
+
     // The right paw takes the corner and then braces the newly exposed leaf.
     const reach=leaf?(reduced?1-curl:1-ease(leaf.settle-.16,12.4,t)):0
-    const release=leaf?reach:copy?1-copy.hold:reduced?progress:ease(45.19,45.92,t)
-    if(release<1){
+    const support=(release:number,right:boolean,height:number)=>{
+      if(release>=1)return
       const press=reduced?0:pulse(t,4.74,.19)+pulse(t,12.82,.42)+pulse(t,14.27,.43)
       const ax=(intro?-10:5)-214*release
-      const ay=H*(intro?.635:.49)+release*153
+      const ay=H*height+release*153
       c.save()
-      if(writing){c.translate(W,0);c.scale(-1,1)}
+      if(right){c.translate(W,0);c.scale(-1,1)}
       if(copy)c.translate(-release*W*.75,release*H*.23)
       if(leaf&&reach)c.translate(-reach*W*.26,reach*H*.44)
       brace(c,ax,ay,m?.383:.505,-release*.27+.019*press,release)
       c.restore()
     }
+    if(copy){
+      // Below the unfinished line, clear of the closing quotation mark.
+      support(1-copy.hold,true,.87)
+      support(1-copy.steady,false,.635)
+    }else support(leaf?reach:reduced?progress:ease(45.19,45.92,t),writing,intro?.635:.49)
 
     copy?.pencil(c,W,H)
     if(intro&&(!copy||copy.follow>0)){
@@ -378,9 +389,7 @@ export class Paper {
         const angle=mix(-.32,-.575,ease(12.45,13.17,at))+.24*flatten+
           .15*(x/W-.5)+.045*Math.sin((at-12.4)*5.9)-lift*.065
         // Reverse angle. The hand on our right in the desk shot is his left.
-        c.save();c.translate(x,y);c.scale(-1,1)
-        grasp(c,[0,0],angle,m?.269:.351,lift,pressure)
-        c.restore()
+        leftGrasp(c,[x,y],angle,m?.269:.351,lift,pressure)
       }
     }
     if(leaf&&!reduced&&curl<1){

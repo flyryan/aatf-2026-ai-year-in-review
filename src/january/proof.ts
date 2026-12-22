@@ -1,6 +1,6 @@
-import {C,Paints,type,paint,tint,keys,ease,pulse,mix,sheet,windowed} from '../overture/paint.ts'
+import {type C,type Paints,type,paint,tint,keys,ease,pulse,mix,sheet,windowed} from '../overture/paint.ts'
 import {fold,turn,Paper,shadeLeaf} from '../overture/paper.ts'
-import {grasp,pinchCorner,brace} from '../overture/hands.ts'
+import {leftGrasp,pinchCorner,brace} from '../overture/hands.ts'
 import {rand,sat} from '../stage/math.ts'
 
 const red='#b52924',black='#1d2226',jet='600 Jet'
@@ -134,7 +134,8 @@ export class Proof {
         if(!reduced&&t>7.26&&t<10.24){
           const inAir=1-ease(7.26,8.18,t),out=ease(9.01,10.24,t),z=inAir+out
           const lift=keys(t,[[7.26,1],[7.99,.48],[8.18,0],[9.01,0],[9.41,.56],[10.24,1]])
-          grasp(c,[u+W*(inAir*.91+out*.66),v-23*lift+z*H*.54],-.23-.11*ink+.14*z,
+          // Up from below and straight back down, so the note stays readable.
+          leftGrasp(c,[u-W*(inAir*.36+out*.24),v-23*lift+(inAir*.86+out*1.05)*H],.02+.11*ink+.14*z,
             m?.285:.37,lift,(1-lift)*.71,true)
         }
       }
