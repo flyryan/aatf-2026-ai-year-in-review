@@ -39,6 +39,8 @@ void main(){
     color=glow.rgb*alpha*(.65+.22*sin(1.9*fall+a))*(1.-low);
     if(reflected>.5)color=vec3(0.);
   }
+  // The filming lens meters for the headlamp and moving drop on the rail.
+  if(p.x<-18.)color*=1.-.6*smoothstep(14.6,16.7,time)*(1.-smoothstep(26.,30.,time));
   vec4 v=modelViewMatrix*vec4(p,1.);
   float d=-v.z;
   if(d<.04||length(color)<.0001||(reflected>.5&&p.y<0.)){

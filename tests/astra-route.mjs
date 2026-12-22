@@ -4,6 +4,7 @@ import {PerspectiveCamera,Vector3} from 'three'
 import {bells,keys,strings,drop,headlamp,point,place,landing,rail,trackZ} from '../src/astra/route.ts'
 import {hits} from '../src/astra/cues.ts'
 import {ball} from '../src/astra/mallet.ts'
+import {deflection,keyCap} from '../src/astra/keys.ts'
 
 test('Each carillon, train and bridge attack happens at contact in world space',()=>{
   for(const section of [bells,keys,strings]){
@@ -30,6 +31,26 @@ test('The leading edge strikes the lip, then the top of each bar and the side of
     }
   }
   assert(point(ball(15.8)).distanceTo(point(headlamp(15.8)).add(point([0,0,-.184])))<1e-5)
+})
+
+test('No key depresses early or misses the mallet, and lamp and drop stay distinguishable',()=>{
+  for(const key of keys){
+    const b=keyCap(key)
+    assert.equal(deflection(-1/60),0)
+    assert.equal(deflection(0),0)
+    assert(deflection(2/60)<-.05)
+    assert(deflection(5)<.00001)
+    assert(b.pigment.some((v,i)=>i%4===3&&v===14&&b.details[3*(i-3)/4+2]===key.t))
+  }
+  const c=new PerspectiveCamera(60,1,.08,900)
+  for(const a of [16/9,9/16,1]){
+    for(let i=16*60;i<24*60;i++){
+      const t=i/60
+      place(c,t,a)
+      const delta=point(ball(t)).project(c).sub(point(headlamp(t)).project(c))
+      assert(Math.hypot(delta.x,delta.y/a)>.16)
+    }
+  }
 })
 
 test('The camera keeps a clear margin on all sides of the note over the entire flight',()=>{

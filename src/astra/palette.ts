@@ -222,6 +222,25 @@ void main(){
     float rolling=flash(time-15.8-(world.z-engine.z+1.99)/16.,.387);
     float diagonal=.5+.5*sin(world.y*20.+(world.z-engine.z)*9.);
     paint=c*(.78+rolling*.53+.052*diagonal+.03*patina)+vec3(.094,.123,.178)*edge;
+  }else if(mode<14.5){
+    float dt=time-tag;
+    vec2 radial=vec2(world.x-3.57,world.z-(16.-tag)*16.);
+    float R=length(radial*vec2(.83,1.3));
+    float hit=flash(dt,.31);
+    float run=dt-.067*R;
+    float bright=flash(run,.268);
+    float overtone=smoothstep(0.,.035,run)*.35;
+    float fibre=grit(world.xz*vec2(5.,48.))*.045;
+    vec3 base=alloy(c,N,V,sun,edge,patina)*.69+.174*paint+fibre;
+    float grooves=abs(fract(radial.y*2.6+.62)-.5);
+    base*=.968+.032*smoothstep(.0,.057,grooves);
+    float echo=abs(fract(radial.x*1.2+.5)-.5);
+    float string=1.-smoothstep(.008,.028,echo);
+    vec3 glass=vec3(.111,.786,.948);
+    vec3 mist=vec3(.244,.706,.772);
+    paint=base*.856+glass*(.07*hit+.35*bright)+mist*overtone;
+    paint+=vec3(.54,.923,1.)*exp(-53.*abs(run-.019))*step(.0,run)*.39;
+    paint+=vec3(.19,.34,.44)*string*overtone;
   }
   // The leading note and headlamp carry their own pools of reflected
   // light. A surface facing away from them catches only a little bounce.
@@ -235,7 +254,7 @@ void main(){
   float awake=smoothstep(15.8,15.878,time);
   light+=lit*(.108+1.44*cone)*(.25+.75*awake)*vec3(1.,.66,.29);
   light+=swell*fall(world,whale,45.)*(.22+.78*above)*vec3(.235,.313,.34);
-  paint+=light*(.17+paint*.416);
+  paint+=light*(.17+paint*.416)*(mode>13.5?.21:1.);
   // Contact under the train, including the changing roll of its pilot.
   float axis=world.z-engine.z+1.93;
   float cover=smoothstep(.52,2.38,axis)*(1.-smoothstep(88.,90.,axis));
@@ -246,6 +265,8 @@ void main(){
   float ink=mix(.62,1.,smoothstep(.009,.15,facing));
   paint*=mode>2.5&&mode<4.5?1.:ink;
   float bokeh=smoothstep(11.,41.,distance(cameraPosition,world));
+  float lampFocus=smoothstep(14.6,16.7,time)*(1.-smoothstep(26.,30.,time));
+  paint*=1.-.284*bokeh*lampFocus;
   gl_FragColor=vec4(atmosphere(paint,world),bokeh);
 }`
 
