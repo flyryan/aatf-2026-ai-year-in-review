@@ -80,7 +80,7 @@ export function shadow(c:C,v:View,a:number,spill=0,reach=riverReach(v)){
   })
 }
 type Lines={wide:string[],narrow:string[]}
-type Layout=Lines&{high?:boolean,by?:string,sign?:string,after?:{lines:string[],opacity:number},
+type Layout=Lines&{high?:boolean,by?:string,sign?:string|string[],after?:{lines:string[],opacity:number},
   reading?:{other?:Lines,opacity:number,last:number}}
 function block(c:C,v:View,copy:Layout,at:number){
   const {w,h,portrait:p}=v,lines=p?copy.narrow:copy.wide
@@ -105,7 +105,8 @@ function block(c:C,v:View,copy:Layout,at:number){
       text(c,gold?line.slice(1):line,x,y,size,gold?'#ffd27c':'#fff8e8',gold?'900 Gotham':'700 Gotham',align)
       y+=size*1.142
     }
-    if(copy.sign)text(c,copy.sign,x,y+size*.184,size*.6,'#ffdb92','600 Jet',align,limit)
+    for(const [i,line] of [copy.sign??[]].flat().entries())
+      text(c,line,x,y+size*(.184+.84*i),size*.6,'#ffdb92','600 Jet',align,limit)
     if(copy.after)dissolve(c,copy.after.opacity,()=>{
       y+=size*(copy.sign?1.43:.45)
       for(const line of copy.after!.lines){
@@ -190,7 +191,7 @@ export function captions(c:C,v:View,seconds:number,fromBell=false){
     block(c,v,{
       wide:['“This claimed','proof, if correct,','*shatters my','*model of reality.”'],
       narrow:['“This claimed proof,','if correct, shatters my','*model of reality.”'],
-      sign:'Abhishek Saha'
+      sign:v.portrait?['Abhishek Saha','Queen Mary University of London']:['Abhishek Saha','Queen Mary','University of London']
     },windowed(t,69.13,69.74,74.19,74.73))
     block(c,v,{
       high:true,

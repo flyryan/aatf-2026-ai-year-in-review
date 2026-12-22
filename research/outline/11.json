@@ -254,7 +254,7 @@
         "order": 16,
         "option": 18,
         "seconds": 5,
-        "line": "AI cut one chip calculation from two cycles to one.",
+        "line": "AI cut a Jalapeño multiplier from two cycles to one.",
         "move": "Two pulses become one in the multiplier on June’s chip.",
         "sound": "Answer two clock pulses with one."
       }
@@ -485,7 +485,7 @@
         "order": 25,
         "option": 25,
         "seconds": 4,
-        "line": "Claude’s API rewrite cut CPU time by 70%.",
+        "line": "Claude’s Rust API rewrite cut CPU time 70%.",
         "move": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API.",
         "sound": "Give both requests a soft pulse. Follow the gauge as the needle drops."
       }

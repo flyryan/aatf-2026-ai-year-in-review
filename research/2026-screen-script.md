@@ -48,7 +48,7 @@ Skunky rolls the pencil clear and lifts the corner of the sheet. The underlined 
 
 **00:52–01:03** · 11 seconds
 
-> GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
+> GPT-5.2 Pro and Harmonic’s Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
 
 Date the Lean proof January 6. The page curls back to reveal the same condition in Nat Sothanaphan’s January 12 paper. Skunky underlines the factorial term in pencil. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421)
 
@@ -220,7 +220,7 @@ Skunky sets his compass to one inch. Tilt the top row until both diagonals also 
 
 **05:34–05:44** · 10 seconds
 
-> DeepMind’s AI answered 9 of 353 Erdős questions. It also proved 44 of 492 conjectures about number sequences.
+> DeepMind’s AlphaProof Nexus solved 9 of 353 Erdős problems. It also proved 44 of 492 conjectures about number sequences.
 
 Raise the square grid into a star chart. Place nine flags among 353 points. Trace 44 blue lights across the paper below for the separate sequence study. *The nine flag notes get closer together. A separate sequence of 44 chimes crosses the desk.* [May 21 · arXiv](https://arxiv.org/abs/2605.22763v1)
 
@@ -734,7 +734,7 @@ The letter already bears 21 signatures. Follow the pen as it writes the last thr
 
 **17:16–17:23** · 7 seconds
 
-> Anthropic replaced Git as daily code merges grew more than twelvefold.
+> Anthropic replaced Git with Scion as daily code merges grew more than twelvefold.
 
 Daily code merges grow more than twelvefold at Anthropic. Follow one through review. *Carry each merge across the belt in time.* [Oct 13 · Anthropic](https://www.anthropic.com/research/redesigning-source-control)
 
@@ -916,7 +916,7 @@ Neon fills the space beside Hydrogen. Google measured the cost on the Artificial
 
 **21:15–21:20** · 5 seconds
 
-> AI cut one chip calculation from two cycles to one.
+> AI cut a Jalapeño multiplier from two cycles to one.
 
 Two pulses become one in the multiplier on June’s chip. *Answer two clock pulses with one.* [Nov 18 · OpenAI](https://openai.com/index/advancing-chip-design-with-our-models/)
 
@@ -1064,7 +1064,7 @@ The same five statements take 112,827 lines to prove, down from 17,374,215. *Let
 
 **24:57–25:01** · 4 seconds
 
-> Claude’s API rewrite cut CPU time by 70%.
+> Claude’s Rust API rewrite cut CPU time 70%.
 
 The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API. *Give both requests a soft pulse. Follow the gauge as the needle drops.* [Nov 25 · Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)
 

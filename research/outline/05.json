@@ -115,7 +115,7 @@
       "film": {
         "order": 9,
         "seconds": 10,
-        "line": "DeepMind’s AI answered 9 of 353 Erdős questions. It also proved 44 of 492 conjectures about number sequences.",
+        "line": "DeepMind’s AlphaProof Nexus solved 9 of 353 Erdős problems. It also proved 44 of 492 conjectures about number sequences.",
         "move": "Raise the square grid into a star chart. Place nine flags among 353 points. Trace 44 blue lights across the paper below for the separate sequence study.",
         "sound": "The nine flag notes get closer together. A separate sequence of 44 chimes crosses the desk."
       }

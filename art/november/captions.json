@@ -175,8 +175,8 @@
   "chip": {
     "stamp": "Jalapeño  ·  November 18",
     "lines": [
-      "AI cut one chip",
-      "calculation from",
+      "AI cut a Jalapeño",
+      "multiplier from",
       "*two cycles to one."
     ],
     "action": "Two pulses become one in the multiplier on June’s chip."
@@ -276,9 +276,9 @@
   "request": {
     "stamp": "Claude API  ·  November 25",
     "lines": [
-      "Claude’s API rewrite",
-      "cut CPU time",
-      "*by 70%."
+      "Claude’s Rust",
+      "API rewrite cut",
+      "*CPU time 70%."
     ],
     "action": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API."
   },

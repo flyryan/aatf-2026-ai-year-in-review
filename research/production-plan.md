@@ -83,7 +83,7 @@ Times are targets for the uninterrupted path. Leave the final frame of each chap
 
 ### 00:52–01:32 · January · GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials
 
-> GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
+> GPT-5.2 Pro and Harmonic’s Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
 
 Skunky slides a pin into the gap between two banks of sand ripples. His eyes follow Perseverance along the revised route.
 

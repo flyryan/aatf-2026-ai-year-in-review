@@ -57,10 +57,11 @@ function print(c:C,stock:HTMLImageElement,w:number,h:number,first:boolean){
   }
   type(c,first?'January 6, 2026':'January 12, 2026',x,m?63:82,m?21:20,red,'700 Gotham')
   if(first){
-    const news=['GPT-5.2 Pro','and Aristotle','solved Erdős','problem 728.']
-    news.forEach((s,i)=>type(c,s,x,(m?111:143)+i*(m?41:45),m?37:40,black,'900 Gotham','left',m?340:331))
-    type(c,'The question about factorials',x,m?266:329,m?19:20,'#4c4337','600 Work','left',m?330:321)
-    type(c,'had been open since 1975.',x,m?289:352,m?19:20,'#4c4337','600 Work')
+    const news=m?['GPT-5.2 Pro and','Harmonic’s Aristotle','solved Erdős','problem 728.']:
+      ['GPT-5.2 Pro','and Harmonic’s','Aristotle solved','Erdős','problem 728.']
+    news.forEach((s,i)=>type(c,s,x,(m?110:134)+i*(m?41:40),m?34.5:37,black,'900 Gotham','left',m?340:300))
+    type(c,'The question about factorials',x,m?266:331,m?19:20,'#4c4337','600 Work','left',m?330:321)
+    type(c,'had been open since 1975.',x,m?289:354,m?19:20,'#4c4337','600 Work')
   }else{
     const news=m?['Nat Sothanaphan','published the Lean','proof in standard','math notation.']:['Nat Sothanaphan published','the Lean proof in standard','mathematical notation.']
     news.forEach((s,i)=>type(c,s,x,(m?122:142)+i*(m?42:41),m?34:36,black,'900 Gotham','left',m?344:618))

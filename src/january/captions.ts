@@ -2,7 +2,7 @@ import {type C,type,tint,ease,windowed} from '../overture/paint.ts'
 import {cues as intro} from '../overture/captions.ts'
 
 export const cues:[number,string][]=[...intro,
-  [52.47,'January 6, 2026. GPT-5.2 Pro and Aristotle solved Erdős problem 728. The question about factorials had been open since 1975. Lean checked the proof.'],
+  [52.47,'January 6, 2026. GPT-5.2 Pro and Harmonic’s Aristotle solved Erdős problem 728. The question about factorials had been open since 1975. Lean checked the proof.'],
   [57.95,'January 12. Nat Sothanaphan published the proof in standard mathematical notation. Skunky underlines a factorial in the paper.'],
   [63,'January 27. Moonshot’s Kimi K2.5 could assign up to 100 agents to one request. Folded paper planes take off from Skunky’s notebook.'],
   [69.21,'Two planes land on the book. Smoke clears to reveal a map and a sketch of a windmill.'],

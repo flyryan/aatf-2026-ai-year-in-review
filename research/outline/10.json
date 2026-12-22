@@ -267,7 +267,7 @@
         "order": 18,
         "option": 15,
         "seconds": 7,
-        "line": "Anthropic replaced Git as daily code merges grew more than twelvefold.",
+        "line": "Anthropic replaced Git with Scion as daily code merges grew more than twelvefold.",
         "move": "Daily code merges grow more than twelvefold at Anthropic. Follow one through review.",
         "sound": "Carry each merge across the belt in time."
       }

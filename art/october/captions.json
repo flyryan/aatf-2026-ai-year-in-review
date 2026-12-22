@@ -230,9 +230,10 @@
     "stamp": "Scion  ·  October 13",
     "lines": [
       "Anthropic replaced",
-      "Git as daily code",
-      "merges grew more",
-      "than twelvefold."
+      "Git with Scion as",
+      "daily code merges",
+      "grew more than",
+      "twelvefold."
     ],
     "action": "Anthropic’s main codebase went from about 2,500 daily merges in May to over 30,000 in September."
   },
