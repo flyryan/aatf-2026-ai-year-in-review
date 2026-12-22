@@ -1,4 +1,4 @@
-import {C,Paints,stops} from '../overture/paint.ts'
+import {type C,type Paints,stops} from '../overture/paint.ts'
 import {notebook} from '../previously/timeline.ts'
 import {Film,loadArt} from '../overture/film.ts'
 import {type PaintBreak,loadCels,scene,streaming} from '../overture/stream.ts'
@@ -7,7 +7,8 @@ import {Proof} from './proof.ts'
 import {flight} from './flight.ts'
 import {Squadron} from './planes.ts'
 import {Coast} from './coast.ts'
-import {drawMars} from './mars.ts'
+import {drawMars,pinHead} from './mars.ts'
+import {active,approach,ball} from '../february/handoff.ts'
 import {captions} from './captions.ts'
 
 const plates=['newsroom','terrain','meadow','trail','plaster','coast'] as const
@@ -58,16 +59,23 @@ export class January {
     if(!pause){this.coast.postcard(w,h);return}
     return this.coast.prepaint(w,h,pause)
   }
-  frameAt(t:number,reduced=false){
+  // The film continues into the workshop. January's own page ends on Mars.
+  frameAt(t:number,reduced=false,onward=false){
     if(t<52){this.opening.frameAt(t,reduced);return}
     const c=this.c,{width:w,height:h}=this.canvas
+    const pin=onward&&!reduced&&active(t)?pinHead(w,h,t-82):undefined
     c.save()
     if(t<63)this.proof.draw(c,w,h,t-52,reduced)
     else if(t<(reduced?72:72.24))flight(c,w,h,t-63,reduced,this.art,this.images.newsroom,this.coast.postcard(w,h),this.planes)
     else if(t<82)this.coast.draw(c,w,h,t-72,reduced)
-    else drawMars(c,w,h,t-82,reduced,this.images.terrain)
+    else{
+      const mars=()=>drawMars(c,w,h,t-82,reduced,this.images.terrain)
+      if(pin)approach(c,w,h,pin,t,mars)
+      else mars()
+    }
     c.fillStyle=this.shade!;c.fillRect(0,0,w,h)
-    captions(c,w,h,t,reduced)
+    captions(c,w,h,t,reduced,onward&&!reduced)
+    if(pin)ball(c,w,h,pin,t)
     c.restore()
   }
   dispose(){this.opening.dispose()}

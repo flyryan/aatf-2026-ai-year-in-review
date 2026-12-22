@@ -3,7 +3,8 @@ import {loadCels,scene} from '../overture/stream.ts'
 import {January} from '../january/reel.ts'
 import {falloff} from './desk.ts'
 import {caption} from './captions.ts'
-import {drawPress} from './press.ts'
+import {drawPress,lever} from './press.ts'
+import {active,approach,ball} from './handoff.ts'
 import {prepareDrawer,drawMerge} from './merge.ts'
 import {drawMusic,prepareMusic} from './music.ts'
 
@@ -35,15 +36,21 @@ export class February {
     prepareDrawer(this.art)
   }
   frameAt(t:number,low=false,carry=false){
-    if(t<92){this.previous.frameAt(t,low);return}
+    if(t<92){this.previous.frameAt(t,low,true);return}
     const {width:w,height:h}=this.canvas
     const {c,art:p,images:im}=this
+    const knob=!low&&active(t)?lever(w,h,t-92):undefined
     c.save()
-    if(t<105)drawPress(c,w,h,t-92,low,p,im.workshop,im.machine)
+    if(t<105){
+      const press=()=>drawPress(c,w,h,t-92,low,p,im.workshop,im.machine)
+      if(knob)approach(c,w,h,knob,t,press)
+      else press()
+    }
     else if(t<113)drawMerge(c,w,h,t-105,low,p,im.stamp)
     else drawMusic(c,w,h,t-113,low,p,im.stage,im.case,im.postcard,carry)
     falloff(c,w,h)
     caption(c,w,h,t,low)
+    if(knob)ball(c,w,h,knob,t)
     c.restore()
   }
   dispose(){this.previous.dispose()}

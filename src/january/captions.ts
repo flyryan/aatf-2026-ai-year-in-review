@@ -1,4 +1,4 @@
-import {C,type,tint,ease,windowed} from '../overture/paint.ts'
+import {type C,type,tint,ease,windowed} from '../overture/paint.ts'
 import {cues as intro} from '../overture/captions.ts'
 
 export const cues:[number,string][]=[...intro,
@@ -13,10 +13,10 @@ export const cues:[number,string][]=[...intro,
 
 const ivory='#fff7df',gold='#ffcd72'
 type Line=string|[string,number]
-export function captions(c:C,w:number,h:number,t:number,reduced:boolean){
+export function captions(c:C,w:number,h:number,t:number,reduced:boolean,onward=false){
   if(t<63)return
   const flight=t<72,day=t<82&&!flight,mars=t>=82,phone=w/h<1.12
-  const amount=flight?windowed(t,63.05,63.44,69.63,70.22):day?windowed(t,72.32,72.93,80.87,81.59):ease(82,82.38,t)
+  const amount=flight?windowed(t,63.05,63.44,69.63,70.22):day?windowed(t,72.32,72.93,80.87,81.59):ease(82,82.38,t)*(onward?1-ease(91.56,91.82,t):1)
   c.save()
   const paper=mars?'#291617':day?'#0a2433':'#071728'
   const f=phone?Math.min(w*.0587,h*.0363):Math.min(w*.0287,h*.053)

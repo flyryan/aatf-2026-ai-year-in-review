@@ -28,21 +28,29 @@ function performance(t:number,narrow:number,low:boolean):Pose{
     lean:-13*close-3*Math.sin(2.12*t),raise:4*Math.sin(1.87*t)+6*close-8*admire+6*stamp,
     tail:.032+.098*Math.sin(1.38*t)+.05*stamp}
 }
-export function drawPress(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,room:HTMLImageElement,machine:HTMLImageElement){
-  const u=reduced?(t<6.68?5.23:11.62):t
+// The ball on the end of the press lever, in the calibrated machine drawing.
+function layout(w:number,h:number,u:number,reduced:boolean){
   const narrow=1-ease(.85,1.65,w/h)
   const first=1-ease(.32,4.2,u),end=ease(7.44,11.4,u)
   const zoom=reduced?1:1+(.116-.068*narrow)*first+.03*end
   const v=framing(w,h,563,zoom)
   // Leave room for the cost line as the camera settles on the first key.
   v.left-=(1-narrow)*(11+20*first)*(1-ease(3.68,6.38,u))
+  return {narrow,v,k:mix(.504,.439,narrow),dx:mix(208,273,narrow),dy:mix(139,153,narrow)}
+}
+export function lever(w:number,h:number,t:number){
+  const {v,k,dx,dy}=layout(w,h,t,false)
+  return {x:(dx+720*k-v.left)*v.scale,y:(dy+190*k-v.top)*v.scale,r:25*k*v.scale}
+}
+export function drawPress(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,room:HTMLImageElement,machine:HTMLImageElement){
+  const u=reduced?(t<6.68?5.23:11.62):t
+  const {narrow,v,k,dx,dy}=layout(w,h,u,reduced)
   const scene=performance(u,narrow,reduced)
   c.save()
   backdrop(c,v,room)
   skunky(c,p,92+u,reduced,scene,'M0 0H1000V450L473 350H0Z')
   // The machine lives in a calibrated 1000 × 750 perspective drawing.
-  const a=operation(u),k=mix(.504,.439,narrow)
-  const dx=mix(208,273,narrow),dy=mix(139,153,narrow)
+  const a=operation(u)
   c.translate(dx,dy)
   c.scale(k,k)
   spot(c,514,622,462,102,'#281000d8','#2f110295','#2b170400')
