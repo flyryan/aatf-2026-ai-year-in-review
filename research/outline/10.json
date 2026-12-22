@@ -284,7 +284,7 @@
         "seconds": 7,
         "line": "Gemini watched a human play cornhole. A robot then sank seven straight shots.",
         "move": "Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole.",
-        "sound": "Follow the bag through the air and into the hole."
+        "sound": "The bag thumps against the wooden board. Hear the cloth slide and the filling shift as the bag folds through the hole. Bring in the applause as it clears the rim."
       }
     },
     {
@@ -332,7 +332,7 @@
         "seconds": 10,
         "line": "AI helped researchers find a flaw in PHP, which powers websites. Amazon saw an attack attempt four days before public disclosure.",
         "move": "Keep the October 21 public fix in view as a second calendar rewinds four days to the attempted attack.",
-        "sound": "Four measured clicks run backward. A brass latch catches below the dates."
+        "sound": "Give each of the four dates its own flap and catch on the left. Keep the right calendar quiet as the plaque below them turns."
       },
       "notes": [
         "Amazon could not tell how the attacker learned about the flaw or whether the attack would have succeeded on a real website. The documented use of AI was on the researchers’ side."

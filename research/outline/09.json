@@ -96,7 +96,7 @@
         "seconds": 60,
         "line": "OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem.\nFor 90 years, no one knew if the equations for fluid motion could break down.\nAbout 10,000 AI agents worked on the same proof at once.\nOpenAI researchers used Codex to share promising ideas between groups of agents.\nThe agents sent 2.7 million messages. They generated about 130 billion output tokens.\nThe agents found a proof in about 88 hours.\nIn the proof, a smooth force creates a shrinking vortex.\nThe equations break down. In finite time, the fluid’s speed grows without limit.\nGPT‑6 Astra took 17 more hours to write and check the proof in Lean.\nOpenAI published the 166-page paper and the code so anyone could check the proof.",
         "move": "Follow the light through the glass from the opening. Each lamp represents an agent. The lights spiral inward, then stream out at both ends. The proof concerns a mathematical model with an applied force. The final lights trace connections between files in the Lean project.",
-        "sound": "Let the music subside at the surface of the water. Keep the vortex free of words for the turn at 38 seconds. Resolve the final chord on the paper.",
+        "sound": "Follow a crest around the portal as the camera dives. Muffle the spray underwater, then bring it back as the lens clears. Let the water recede to the left as the camera sweeps around the rail. Keep the vortex free of words for the turn at 38 seconds. Resolve the final chord on the paper.",
         "cues": [
           {
             "at": 0
@@ -320,7 +320,7 @@
         "seconds": 7,
         "line": "GPT-6 Astra guided a humanoid robot as it tidied an unfamiliar kitchen.",
         "move": "Skunky watches the robot take a carton to the bin. Stanford and Caltech gave the robot a set of movements to choose from.",
-        "sound": "Let the lid close in time with the next downbeat."
+        "sound": "Let the motors follow the robot’s elbow and wrist. The lid swings up, the carton lands inside, then the lid settles against the rim."
       }
     },
     {
