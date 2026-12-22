@@ -21,6 +21,10 @@
   [data-state=end] #bar #challenge{justify-self:end}
   [data-state=end] #bar #replay{justify-self:start}
 }
+/* The closing links take a second row. Lift the settings clear of the timeline. */
+@media(max-width:529px) and (max-aspect-ratio:28/25){
+  body[data-state=end]:not([data-state=poster]) #modes{bottom:calc(133px + env(safe-area-inset-bottom))}
+}
 @media(max-height:460px){
   #notes [data-listen]{padding-block:5px;min-height:44px}
   #notes [data-listen] strong{display:inline;margin-right:.5em}
