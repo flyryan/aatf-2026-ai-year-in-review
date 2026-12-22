@@ -9,7 +9,7 @@
     "order": 1,
     "option": 19,
     "seconds": 6,
-    "line": "A robot remembered which closed drawer hid a block.",
+    "line": "MIT and Carnegie Mellon gave a robot working memory.",
     "move": "A red arm shuts a block in the middle one of three matching drawers. A blue arm stops over the wrong one, moves across and opens the right one.",
     "sound": "Give each arm its own motor. The drawer knocks shut, then slides open again."
   },
@@ -84,7 +84,7 @@
         "order": 6,
         "option": 44,
         "seconds": 11,
-        "line": "Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on a graduate science test.",
+        "line": "Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on GPQA Diamond.",
         "move": "February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer.",
         "sound": "Start both meters on the same note and let a desktop fan spin up."
       }
@@ -309,7 +309,7 @@
         "order": 21,
         "option": 18,
         "seconds": 4,
-        "line": "OpenAI’s agent paused chip design for a wedding.",
+        "line": "OpenAI agents paused chip design for their wedding.",
         "move": "Eight agents drop their tools as a chip test fails. They change into wedding clothes and pair off under an arch. Two gold rings interlock and a camera flashes.",
         "sound": "Two low notes fail the test. Small feet patter to a major chord, then a shutter."
       }

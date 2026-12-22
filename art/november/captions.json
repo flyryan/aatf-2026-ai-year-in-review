@@ -32,10 +32,9 @@
   "fermat": {
     "stamp": "Fermat  ·  November 9",
     "lines": [
-      "Claude agents translated",
-      "a proof of Fermat’s Last",
-      "Theorem into a form",
-      "computers could check.",
+      "Claude agents",
+      "formalized Fermat’s",
+      "Last Theorem.",
       "+September took 11 days.",
       "*November took 30 hours."
     ],

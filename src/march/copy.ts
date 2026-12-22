@@ -4,7 +4,7 @@ type Shot={at:number,date:string,headline:Line[],detail:string[],scene:string}
 const gameDate='ARC-AGI-3  ·  March 25, 2026'
 export const shots:Shot[]=[
   {at:131,date:'March 7, 2026',
-    headline:['AI researcher','Andrej Karpathy’s','agent could run',['about 100',1.51],'experiments overnight.'],
+    headline:['Andrej Karpathy’s','agent could run',['about 100',1.51],'training experiments','overnight.'],
     detail:['Five minutes of training','per run on one GPU.'],
     scene:'Skunky falls asleep while autoresearch tests changes to the training code. By sunrise the counter shows 100 trials.'},
   {at:140,date:'CrossSense  ·  March 18, 2026',

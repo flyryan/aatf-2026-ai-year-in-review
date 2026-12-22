@@ -72,7 +72,7 @@
         "order": 5,
         "option": 7,
         "seconds": 7,
-        "line": "Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days.",
+        "line": "Claude wrote a computer-checkable Lean proof of Fermat’s Last Theorem in 11 days.",
         "move": "Lines of Lean code light up above a book. The 11 days measure the time to formalize a theorem Andrew Wiles had already proved.",
         "sound": "Keep the page turn clear. Bring back the clock in November."
       }
@@ -236,7 +236,7 @@
         "order": 12,
         "option": 11,
         "seconds": 7,
-        "line": "At 75% accuracy, a dollar bought 725 times as many science answers.",
+        "line": "At 75% accuracy, a dollar bought 725 times as many GPQA Diamond answers.",
         "move": "One sheet becomes 725. Epoch AI held accuracy at 75% on GPQA Diamond and compared costs less than 18 months apart.",
         "sound": "Let the sound of a single fold broaden into a flutter of paper."
       }

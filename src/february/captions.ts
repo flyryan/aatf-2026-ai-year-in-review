@@ -40,7 +40,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   if(mobile){
     // At the fastest part of the pullback the tickets run under the
     // credit. Keep the dark field through that line, then taper it off.
-    const base=mobileSize*(stripe?10.52:music||puzzle?8.77:8.52)
+    const base=mobileSize*(stripe?11.66:music||puzzle?8.77:8.52)
     const bottom=y+base+(size*10.64-base)*reveal
     c.fillStyle=tint(c,0,0,0,bottom,tone+'fe',tone+'ee',tone+'d7',tone+(stripe?'cf':'bd'),tone+'00')
     c.fillRect(0,0,w,bottom)

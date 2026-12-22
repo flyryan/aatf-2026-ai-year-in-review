@@ -147,7 +147,7 @@
         "order": 10,
         "option": 1,
         "seconds": 9,
-        "line": "OpenAI withdrew three AI math papers over one wrong sign. Two relied on the flawed paper.",
+        "line": "OpenAI withdrew three papers because a geometry proof used +1 instead of −1. The others relied on it.",
         "move": "Mark the sign error and stamp three papers in folder 032. Fold them into the red file. Leave folder 003 open.",
         "sound": "A pen crosses out the error. Three stamps move from the middle to the left and right. The papers land in the file, which shuts with a low thump."
       }
@@ -177,7 +177,7 @@
         "order": 12,
         "option": 22,
         "seconds": 9,
-        "line": "Astrophysicist Brice Ménard used Claude to estimate the gaps in ultraviolet sky maps. NASA’s telescope skipped bright stars.",
+        "line": "Astrophysicist Brice Ménard used Claude to estimate the ultraviolet light NASA’s GALEX missed. The telescope skipped bright stars.",
         "move": "Open on the holes in the survey. A sweep of light fills them, leaving a fine pattern over the estimates.",
         "sound": "Match the sweep across the gap to the rise of the strings."
       }

@@ -130,7 +130,7 @@
   "film": {
     "order": 1,
     "seconds": 9,
-    "line": "AI researcher Andrej Karpathy’s agent could run about 100 experiments overnight.",
+    "line": "Andrej Karpathy’s agent could run about 100 training experiments overnight.",
     "move": "Skunky dozes off beside a computer. The first three trials run slowly enough to follow. A hundred marks fill the screen by sunrise.",
     "sound": "Match each trial to a mechanical click. The last click rings as Skunky wakes."
   }

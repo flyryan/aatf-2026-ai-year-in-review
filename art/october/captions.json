@@ -136,15 +136,15 @@
     "stamp": "Folder 032  ·  October 7 update",
     "lines": [
       "OpenAI withdrew three",
-      "AI math papers over",
-      "*one wrong sign."
+      "papers because a",
+      "geometry proof used",
+      "*+1 instead of −1."
     ],
     "action": "A red line crosses out the plus one. Three papers in group 032 get withdrawal stamps. Folder 003 stays open.",
     "quiet": true,
-    "detailAt": 102.45,
+    "detailAt": 103.65,
     "detail": [
-      "Two relied on",
-      "the flawed paper."
+      "The others relied on it."
     ]
   },
   "storm": {
@@ -163,10 +163,11 @@
     "stamp": "Anthropic research  ·  October 8",
     "lines": [
       "Astrophysicist",
-      "Brice Ménard used Claude",
-      "to estimate the gaps in",
-      "ultraviolet sky maps.",
-      "+NASA’s telescope",
+      "Brice Ménard used",
+      "Claude to estimate the",
+      "ultraviolet light",
+      "NASA’s GALEX missed.",
+      "+The telescope",
       "skipped bright stars."
     ],
     "action": "The map starts with a dark gap across the Milky Way. Fine stripes mark the areas filled with estimates. Ménard works at Johns Hopkins and Anthropic."

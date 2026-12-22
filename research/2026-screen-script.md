@@ -80,7 +80,7 @@ Start the 16 feeds in sequence. Print one slip for each processor family. Keep t
 
 **01:45–01:53** · 8 seconds
 
-> Stripe’s agents wrote every line of over 1,000 pull requests a week. People reviewed them all.
+> Stripe’s agents wrote every line of 1,000+ merged pull requests a week. Engineers reviewed them all.
 
 Follow the review stamp from one pull request to a drawer holding 1,000 tickets. Keep the February 19 figure in the reading edition. *Time the stamp to the downbeat. The next 1,000 clicks accelerate as the drawer fills.* [Feb 9 · Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)
 
@@ -92,7 +92,7 @@ Show February 18. Bring back the windmill picture from January. Credit AATF for 
 
 **02:01–02:11** · 10 seconds
 
-> Gemini’s score on a visual puzzle test more than doubled in three months. Gemini 3 Pro 31.1%. Gemini 3.1 Pro 77.1%.
+> Gemini’s ARC-AGI-2 score more than doubled in three months. Gemini 3 Pro 31.1%. Gemini 3.1 Pro 77.1%.
 
 Keep the camera on the music box. Fold the windmill down. Flip the postcard tiles to reveal one sail, then repeat it at quarter turns. Show the November score before February’s. Keep both numbers visible through the last chord. *Carry the last piano note into the first tile clicks. Each new sail answers the melody. Resolve the chord when the fourth sail locks into place.* [Feb 19 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/)
 
@@ -100,7 +100,7 @@ Keep the camera on the music box. Fold the windmill down. Flip the postcard tile
 
 **02:11–02:20** · 9 seconds
 
-> AI researcher Andrej Karpathy’s agent could run about 100 experiments overnight.
+> Andrej Karpathy’s agent could run about 100 training experiments overnight.
 
 Skunky dozes off beside a computer. The first three trials run slowly enough to follow. A hundred marks fill the screen by sunrise. *Match each trial to a mechanical click. The last click rings as Skunky wakes.* [Mar 7 · GitHub](https://github.com/karpathy/autoresearch)
 
@@ -238,7 +238,7 @@ The data center reappears as an engraving on the business page. *Newsprint rustl
 
 **06:01–06:14** · 13 seconds
 
-> Claude Code could run hundreds of agents at once. They helped rewrite Bun in Rust in 11 days.
+> Claude Code could run hundreds of agents at once. Jarred Sumner’s ported Bun from Zig to Rust in 11 days.
 
 Gliders leave the gold emblem on the closed Zig volume and unfold into pages of Rust code. The red book closes beside the teal one. Both titles stay in view. *The Rust book closes on the last chord.* [May 28 · Anthropic](https://www.anthropic.com/news/claude-opus-4-8)
 
@@ -376,7 +376,7 @@ Follow a line of ink off the page into an illuminated circuit. A shorter route c
 
 **09:29–09:40** · 11 seconds
 
-> Letting GPT-5.6 Sol remember its work between moves raised its puzzle score from 13.3% to 38.3%.
+> Letting GPT-5.6 Sol keep its reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%.
 
 Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, follow the train reflected in the glass. *The gears turn in time with the strings. Let the train rumble in the distance as the planes pass overhead.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
@@ -498,7 +498,7 @@ Keep the same semi-private games and maximum reasoning effort in both runs. Star
 
 **11:43–11:50** · 7 seconds
 
-> Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days.
+> Claude wrote a computer-checkable Lean proof of Fermat’s Last Theorem in 11 days.
 
 Lines of Lean code light up above a book. The 11 days measure the time to formalize a theorem Andrew Wiles had already proved. *Keep the page turn clear. Bring back the clock in November.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 
@@ -576,7 +576,7 @@ Follow a stream of papers into a university. OpenAI asked independent advisers h
 
 **13:23–13:30** · 7 seconds
 
-> At 75% accuracy, a dollar bought 725 times as many science answers.
+> At 75% accuracy, a dollar bought 725 times as many GPQA Diamond answers.
 
 One sheet becomes 725. Epoch AI held accuracy at 75% on GPQA Diamond and compared costs less than 18 months apart. *Let the sound of a single fold broaden into a flutter of paper.* [Sep 22 · Epoch AI](https://epoch.ai/publications/the-plunging-price-of-thought)
 
@@ -686,7 +686,7 @@ Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the g
 
 **16:11–16:20** · 9 seconds
 
-> OpenAI withdrew three AI math papers over one wrong sign. Two relied on the flawed paper.
+> OpenAI withdrew three papers because a geometry proof used +1 instead of −1. The others relied on it.
 
 Mark the sign error and stamp three papers in folder 032. Fold them into the red file. Leave folder 003 open. *A pen crosses out the error. Three stamps move from the middle to the left and right. The papers land in the file, which shuts with a low thump.* [Oct 7 · OpenAI](https://github.com/openai/math/blob/301488868beec11bfd897168433b0a64f5258559/history.md#october-7-2026)
 
@@ -698,7 +698,7 @@ Two forecasts diverge over the Gulf. Follow the storm to landfall near Destin, c
 
 **16:29–16:38** · 9 seconds
 
-> Astrophysicist Brice Ménard used Claude to estimate the gaps in ultraviolet sky maps. NASA’s telescope skipped bright stars.
+> Astrophysicist Brice Ménard used Claude to estimate the ultraviolet light NASA’s GALEX missed. The telescope skipped bright stars.
 
 Open on the holes in the survey. A sweep of light fills them, leaving a fine pattern over the estimates. *Match the sweep across the gap to the rise of the strings.* [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
@@ -1112,7 +1112,7 @@ The calendar becomes a tray of samples. A laboratory robot swings across the wel
 
 **25:40–25:46** · 6 seconds
 
-> A robot remembered which closed drawer hid a block.
+> MIT and Carnegie Mellon gave a robot working memory.
 
 A red arm shuts a block in the middle one of three matching drawers. A blue arm stops over the wrong one, moves across and opens the right one. *Give each arm its own motor. The drawer knocks shut, then slides open again.* [Dec 1 · MIT](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)
 
@@ -1142,7 +1142,7 @@ Colored tiles in the same ten-by-ten tray compare the two contest scores. *Run a
 
 **26:14–26:25** · 11 seconds
 
-> Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on a graduate science test.
+> Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on GPQA Diamond.
 
 February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer. *Start both meters on the same note and let a desktop fan spin up.* [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
@@ -1232,7 +1232,7 @@ Two of seven archways glow. Pages collect under a third with the proposed proof 
 
 **28:38–28:42** · 4 seconds
 
-> OpenAI’s agent paused chip design for a wedding.
+> OpenAI agents paused chip design for their wedding.
 
 Eight agents drop their tools as a chip test fails. They change into wedding clothes and pair off under an arch. Two gold rings interlock and a camera flashes. *Two low notes fail the test. Small feet patter to a major chord, then a shutter.* [Dec 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
 

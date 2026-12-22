@@ -19,7 +19,7 @@ export const titles:Title[]=[
     'GPT‑6 Astra’s score','jumped from','*62.7% to 98.6%','when it kept its','reasoning between','moves.','+ARC Prize used the same set','of semi-private games.'],
     action:'The marble rings the second bell and opens the bridge to the windmill.'},
   {id:'fermat',stamp:'September 4, 2026',lines:[
-    'Claude agents wrote a','computer-checkable','proof of Fermat’s','Last Theorem in','*11 days.'],
+    'Claude agents wrote a','computer-checkable','Lean proof of Fermat’s','Last Theorem in','*11 days.'],
     action:'Lines of code light up over the pages of the original proof.'},
   {id:'audio',stamp:'September 10, 2026',lines:[
     'Pocket FM said AI cut','production time for','100 hours of audio','*from a year to a day.'],
@@ -37,7 +37,7 @@ export const titles:Title[]=[
     'OpenAI said one','model solved over','*100 open','*math problems.'],
     action:'The firefly leads a stream of papers up to an illuminated university.'},
   {id:'cost',stamp:'Epoch AI  ·  September 22',lines:[
-    'In under 18 months,','a dollar bought','*725 times as many','AI answers on the','same science test.','+Accuracy stayed at 75%.'],
+    'In under 18 months,','a dollar bought','*725 times as many','AI answers on','GPQA Diamond.','+Accuracy stayed at 75%.'],
     action:'One folded paper becomes 725 as the camera pulls back.'},
   {id:'pandoc',stamp:'Microsoft  ·  September 22',lines:[
     'AI agents had six','hours to rebuild','Pandoc, a document','converter.','+A team of 1,024 passed more','tests than one agent alone.'],

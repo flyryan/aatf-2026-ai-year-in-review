@@ -2,10 +2,10 @@
   "memory": {
     "stamp": "Robot simulation  ·  December 1",
     "lines": [
-      "Robots struggle to",
-      "remember what they saw.",
       "MIT and Carnegie Mellon",
-      "taught one to recall",
+      "gave a robot",
+      "working memory.",
+      "It recalled",
       "*which closed drawer",
       "*hid a block."
     ],
@@ -59,8 +59,7 @@
     "lines": [
       "Alibaba’s Qwen4 nearly",
       "matched Claude Opus 4.6",
-      "on a graduate",
-      "*science test."
+      "*on GPQA Diamond."
     ],
     "action": "February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer.",
     "follow": {
@@ -218,8 +217,8 @@
   "wedding": {
     "stamp": "OpenAI experiment  ·  December 20",
     "lines": [
-      "AI agents at OpenAI",
-      "put a failing chip",
+      "OpenAI’s agents put",
+      "a failing chip design",
       "on hold for their own",
       "*group wedding."
     ],

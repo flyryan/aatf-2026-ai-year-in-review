@@ -37,8 +37,8 @@ export const news:Story[]=[
   {at:july.sol,day:'July 29, 2026',
    lines:['GPT-5.6 Sol improved','its GPU code, helping','OpenAI cut serving',['costs by 20%.',1.22]],
    description:'A shorter path lights up on a processor. OpenAI reported that Sol helped reduce its cost to serve requests. Customers paid the same price.'},
-  {at:july.replay,day:'ARC-AGI-3  ·  July 29, 2026',
-   lines:['Letting GPT-5.6 Sol','remember its work','between moves','raised its puzzle','score from',['13.3% to 38.3%.',1.12]],
+  {at:july.replay,day:'Interactive puzzles  ·  July 29, 2026',
+   lines:['Letting GPT-5.6 Sol','keep its reasoning','between moves raised','its ARC-AGI-3 score',['from 13.3% to 38.3%.',1]],
    description:'In AATF’s game, the marble picks up where it stopped in March. Seven moves bring it to the upper track. A train crosses a viaduct in the glass reflection. OpenAI kept Sol’s reasoning and summarized older moves. The same model played the same public games in both tests.'}
 ]
 export const narration:[number,string][]=news.map(({at,day,lines,description})=>[

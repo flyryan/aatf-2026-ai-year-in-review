@@ -28,8 +28,8 @@ export const shots:Shot[]=[
     description:'Three strips emerge from the front rollers, one for each processor family.'
   },{
     at:105,date:'February 9, 2026',
-    headline:['Stripe’s agents','wrote every line of',['over 1,000',1.94],'pull requests a week.'],
-    detail:['People reviewed them all.'],
+    headline:['Stripe’s agents','wrote every line of',['1,000+',1.94],'merged pull requests','a week.'],
+    detail:['Engineers reviewed them all.'],
     description:'Skunky stamps a pull request. The camera pulls back to show a thousand merged tickets.'
   },{
     at:113,date:'February 18, 2026',
@@ -37,8 +37,8 @@ export const shots:Shot[]=[
     detail:['Original score by AATF'],
     description:'January’s windmill unfolds inside a music box. Skunky taps along to the windmill melody.'
   },{
-    at:121,date:'ARC-AGI-2  ·  February 19, 2026',
-    headline:['Gemini’s score on','a visual puzzle test',['more than doubled',1.08],'in three months.'],
+    at:121,date:'Visual puzzles  ·  February 19, 2026',
+    headline:['Gemini’s','ARC-AGI-2 score',['more than doubled',1.08],'in three months.'],
     detail:[],
     description:'The windmill folds into the music box. Tiles turn over in the lid.'
   }
