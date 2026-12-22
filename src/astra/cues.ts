@@ -1,0 +1,35 @@
+import arrangement from '../../art/astra/pulse.json' with {type:'json'}
+
+// One sixteenth is 4,800 samples, or six frames of the 60 fps master.
+// The orchestra, foley and animation all read the same attack positions.
+export const step=60/arrangement.bpm/arrangement.division
+export const duration=arrangement.bars*arrangement.beatsPerBar*60/arrangement.bpm
+export const {pitches}=arrangement
+type Part=keyof typeof arrangement.beats
+export const hits=Object.fromEntries(Object.entries(arrangement.beats)
+  .map(([name,seq])=>[name,seq.map(i=>i*step)])) as Record<Part,number[]>
+
+export const caption='GPT-6.3 Astra could follow sound and motion together in a video.'
+export const credit='GPT-6.3 Astra was given 6 hours to make this sequence on its own.'
+export const cues:[number,string][]=[
+  [0,'December 11, 2026. '+caption+' '+credit],
+  [2.4,'Skunky taps five notes on the rim of his glass.'],
+  [5.6,'Five drops of water play the rhythm back to him.'],
+  [9.6,'Inside the last drop, the bells of a snowy city take up the tune.'],
+  [16,'A night train plays the tracks like a xylophone.'],
+  [24,'The cables of a bridge sing like harp strings.'],
+  [32,'Light dives beneath the water.'],
+  [35.2,'A whale made of light rises over the city.'],
+  [44.8,'The whale sings the five notes back.'],
+  [51.2,'Back at the desk, the last drop lands on Skunky’s nose.'],
+  [55.4,'The image travels along a strip of film.'],
+]
+
+// Return no energy before an impact. In particular the windows must not
+// light up while the leading edge of the mallet is still in the air.
+export function decay(t:number,arrivals:readonly number[],tau:number){
+  for(let j=arrivals.length-1;j>=0;j--){
+    if(t>=arrivals[j])return Math.exp((arrivals[j]-t)/tau)
+  }
+  return 0
+}
