@@ -2,6 +2,7 @@ import {DoubleSide,Matrix4,Mesh,ShaderMaterial} from 'three'
 import {smooth} from '../stage/math.ts'
 import {singer} from './body.ts'
 import {skin,Swim} from './swim.ts'
+import {Crown} from './crown.ts'
 import {Spray} from './spray.ts'
 import {BowWave} from './surf.ts'
 import {answer,skyCoat} from './constellation.ts'
@@ -203,6 +204,7 @@ export class Singer{
   readonly mesh:Mesh
   readonly uniforms
   private bow:BowWave
+  private crown:Crown
   private spray:Spray
   constructor(stage:Stage){
     const uniforms=this.uniforms={...stage.uniforms,joints:{value:this.swim.bones},
@@ -212,11 +214,13 @@ export class Singer{
     stage.scene.add(this.mesh)
     this.spray=new Spray(stage,skyCoat(this))
     this.bow=new BowWave(stage,this.mesh.geometry)
+    this.crown=new Crown(stage,this)
   }
   draw(t:number,low:boolean){
     this.mesh.visible=t>=hits.breach[0]
     if(this.mesh.visible)this.swim.pose(t)
     this.spray.draw(t)
+    this.crown.draw(t,low)
     this.bow.draw(t,this.swim)
     if(!this.mesh.visible)return
     const u=this.uniforms
