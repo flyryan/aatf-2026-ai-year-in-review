@@ -55,13 +55,13 @@ void main(){
   c+=vec3(.196,.29,.473)*pow(max(0.,.46*layer+.39*fleck+.47*w+.09),6.)*(1.-away);
   c+=vec3(.19,.248,.312)*dot(disturb,disturb);
   float caustic=.73+.49*ripple+.35*layer+.54*fleck;
-  c+=fall(world,note,2.62)*vec3(1.5,.79,.243)*caustic;
+  c+=fall(world,note,1.375)*vec3(1.094,.567,.152)*caustic;
   // Keep the music visible below the surface between the dive and the
   // breach. The pool brightens around five distinct seed points.
   vec2 flow=p-current.xz;
   float wave=length(flow)+.27*soft.y+.33*layer;
-  c+=vec3(.106,.524,.65)*exp(-.176*wave)*pulse*caustic;
-  c+=vec3(1.44,.721,.173)*exp(-.72*wave)*pulse*caustic;
+  c+=vec3(.057,.329,.453)*exp(-.236*wave)*pulse*caustic;
+  c+=vec3(.35,.229,.074)*exp(-1.08*wave)*pulse*caustic;
   c+=vec3(.122,.31,.39)*fall(world,whale,13.)*swell*caustic;
   c=mix(c,vec3(.145,.251,.443),away*.71);
   gl_FragColor=vec4(c,1.);

@@ -4,6 +4,7 @@ import {PerspectiveCamera,Vector3} from 'three'
 import {bells,keys,strings,drop,headlamp,point,place,landing,rail,trackZ} from '../src/astra/route.ts'
 import {hits} from '../src/astra/cues.ts'
 import {ball} from '../src/astra/mallet.ts'
+import {breach,shimmer} from '../src/astra/current.ts'
 import {deflection,keyCap} from '../src/astra/keys.ts'
 
 test('Each carillon, train and bridge attack happens at contact in world space',()=>{
@@ -66,6 +67,27 @@ test('The camera keeps a clear margin on all sides of the note over the entire f
       assert(up.clone().applyQuaternion(camera.quaternion).y>.68)
     }
   }
+})
+
+test('The five wakes start at the drop, stay in shot and meet the whale precisely on the downbeat',()=>{
+  const camera=new PerspectiveCamera(60,1,.08,900)
+  for(const i of [0,1,2,3,4]){
+    for(const [t,p] of [[hits.plunge[0],landing],[hits.breach[0],breach]]){
+      const [x,y,z]=shimmer(t,i)
+      assert(Math.hypot(x-p[0],z-p[2])<.000001)
+      assert(y>0&&y<.03)
+    }
+    for(const aspect of [9/19.5,9/16,1,16/9]){
+      for(let frame=32*60;frame<=35.2*60;frame++){
+        const t=frame/60
+        place(camera,t,aspect)
+        const s=point(shimmer(t,i)).project(camera)
+        assert(Math.abs(s.x)<.87&&Math.abs(s.y)<.75,`wake ${i} left the picture at ${t}, ${s.toArray()}`)
+      }
+    }
+  }
+  const gap=t=>shimmer(t,0)[0]-shimmer(t,4)[0]
+  assert(gap(33.15)<-6&&gap(34.36)>8)
 })
 
 test('The camera rounds the dives and banks without snapping toward an impact',()=>{

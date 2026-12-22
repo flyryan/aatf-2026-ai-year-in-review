@@ -7,6 +7,8 @@ import {drop,headlamp,place} from './route.ts'
 import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
+import {shimmer,Current} from './current.ts'
+import {Splash} from './splash.ts'
 import {Harp} from './harp.ts'
 import {Keyboard} from './keys.ts'
 import {Express} from './express.ts'
@@ -65,6 +67,8 @@ export class Night implements Stage{
   private express:Express
   private keys:Keyboard
   private harp:Harp
+  private splash:Splash
+  private current:Current
   private opening=0
   constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
     this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
@@ -98,6 +102,8 @@ export class Night implements Stage{
     this.express=new Express(this)
     this.keys=new Keyboard(this)
     this.harp=new Harp(this)
+    this.splash=new Splash(this)
+    this.current=new Current(this)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
@@ -119,8 +125,7 @@ export class Night implements Stage{
     u.spark.value=decay(t,strokes,.083)
     u.swell.value=smooth(34.05,37.4,t)*(.77+.23*decay(t,hits.song,.8))
     u.whale.value.set(44+(t-35.2)*4.31,Math.min(34,(t-35.2)*3.42),-282-(t-35.2)*3.22)
-    const q=smooth(32,35.4,t)
-    u.current.value.set(33+7*q+3.1*Math.sin(q*6.28),-.9,-256-24*q)
+    u.current.value.set(...shimmer(t,2))
     u.pulse.value=smooth(31.98,32.35,t)*(1-smooth(35.23,37.92,t))
     this.opening=smooth(32,38,t)
     this.mallet.draw(t,this.camera.position,low)
@@ -128,6 +133,8 @@ export class Night implements Stage{
     this.express.draw(t,low)
     this.keys.draw(t,low)
     this.harp.draw(t,low)
+    this.splash.draw(t,low)
+    this.current.draw(t,low)
   }
   render(t:number,w:number,h:number,low=false){
     this.prepare(t,w,h,low)
