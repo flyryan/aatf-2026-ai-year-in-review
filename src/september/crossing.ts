@@ -34,12 +34,14 @@ export function chase(t:number){
 // pixels. The path, paper folds, wake and reflection use the same vertices.
 export function course(t:number){
   const p=chase(t).position
+  // Dive from above the frame, down Skunky's line of sight. A path from
+  // the right passes behind his head and comes out at his nose.
   // Let the camera overtake the rail, then stay above the folded sheet
   // through both turns. Passing through the wing plane hides the nose
   // behind the trailing edge even with perfect 3D velocity alignment.
-  p.x+=travel(t,[[-2.57,7.8],[-2.14,3.66],[-1.56,1.15],[-.8,-.93],[.58,-3.23],
+  p.x+=travel(t,[[-2.57,.12],[-2.1,-.16],[-1.56,-.5],[-1.2,-.6],[-.8,-.93],[.58,-3.23],
     [1.28,-3.36],[2.26,-2.36],[3.56,-.95],[4.11,.38],[5.06,1.36],[5.8,.25],[6.81,-2.03],[7.55,-.34],[8.55,8]])
-  p.y+=travel(t,[[-2.57,2.95],[-1.96,.54],[-1.54,-.46],[-1.06,-1.28],[-.45,-2.28],[.24,-2.96],
+  p.y+=travel(t,[[-2.57,5.6],[-2.3,4.1],[-1.96,2.42],[-1.54,.96],[-1.06,-1.12],[-.45,-2.28],[.24,-2.96],
     [1.27,-2.78],[2.21,-2.35],[2.86,-2.06],[3.96,-1.87],[4.82,-2.13],[5.93,-2.56],
     [6.36,-2.19],[6.86,-.94],[7.12,.37],[7.31,2.31],[7.42,4.69],[7.51,8.03],[7.63,15.6],[8.14,42.4],[9.51,106]])
   // On the pull-up, trade horizontal speed for lift. The camera keeps
