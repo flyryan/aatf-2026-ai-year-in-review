@@ -80,6 +80,8 @@ function feed(c:C,t:number,low:boolean){
     paint(c,path,null,5.1,'#dece9a')
     paint(c,path,null,1.33,'#f7edc7d4')
   }
+  // The two labels go before the camera moves in towards the text.
+  const away=low?1:1-ease(cues.focus-.82,cues.focus-.5,t)
   const nerve=low?1:ease(86.31,87.39,t),vessel=low?1:ease(88.19,89.12,t)
   highlight(c,nerves,gold,16,nerve)
   highlight(c,vessels,coral,23,vessel)
@@ -87,7 +89,7 @@ function feed(c:C,t:number,low:boolean){
   oval(c,0,0,116,116,'transparent',0,2,'#83bbce72')
   for(const [amount,color,text,x,y,px,py] of [[nerve,gold,'Nerves',-119,-86,-45,-63],
     [vessel,coral,'Vessels',60,96,51,47]] as const){
-    alpha(c,amount,()=>{
+    alpha(c,amount*away,()=>{
       const dx=tx+co*px-si*py,dy=ty+si*px+co*py
       const u=x<0?x+23:x+12
       edge(c,[u,y+(y<0?4:-14)],[dx,dy],1.09,color)
