@@ -49,3 +49,13 @@ test('Both flukes and the nose clear the sloping sides of the water glass',()=>{
   }
   body.dispose()
 })
+
+test('The return keeps the glass, eyes and pencil contact on screen even at the extremes',()=>{
+  for(const ratio of [.36,...formats,2.76]){
+    for(const low of [true,false])for(let i=0;i<=264;i++){
+      const {extent,cx,cy}=framing(51.2+i/60,ratio,low)
+      assert(cx-.5*extent<rim.x-61 && cx+.5*extent>(i<18?696:778))
+      assert(cy-.5*extent/ratio<125 && cy+.5*extent/ratio>490)
+    }
+  }
+})
