@@ -33,6 +33,8 @@
     "december": "node tools/january-reader.mjs --december && npm run check && node tools/overture-package.mjs --december",
     "december:site": "npm run december && REVIEW_OUTPUT=working/december/site node tools/overture-site.mjs --december",
     "december:render": "node --experimental-strip-types tools/december-reel.mjs",
+    "december:guide": "npm run review:guide -- december --pdf",
+    "december:guide:check": "npm run review:guide:check -- AATF-2026-December-Scenes.html",
     "review:site": "npm run check && node tools/review.mjs",
     "review:guide": "node tools/scene-guide/build.mjs",
     "review:notes": "node tools/scene-guide/receiver.mjs",
