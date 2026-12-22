@@ -1,5 +1,5 @@
 {
-  "totalUSD": 2.7724545,
+  "totalUSD": 2.8529205,
   "masters": [
     {
       "name": "september-flight",
@@ -100,6 +100,16 @@
       "alpha": false,
       "sha256": "431a8d8c26d49ecd3884fdab994c7cb109207781466b4d13e0032d49f181e6a8",
       "costUSD": 0.064728
+    },
+    {
+      "name": "september-blown",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "eca639f3727e2d4ea0f973cd8ca6a4663b5a09f2fe12f0440dc8747e372282f2",
+      "costUSD": 0.0588495
     },
     {
       "name": "september-inbetweens",
@@ -342,14 +352,24 @@
       "costUSD": 0.0685365
     },
     {
-      "name": "september-blown",
+      "name": "september-transcriptase",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
       "width": 2048,
       "height": 2048,
       "alpha": true,
-      "sha256": "eca639f3727e2d4ea0f973cd8ca6a4663b5a09f2fe12f0440dc8747e372282f2",
-      "costUSD": 0.0588495
+      "sha256": "e1d22425beeb5cdd1f0d4a7c5530383c2f1c8a2362f557f4c1aace7289533d82",
+      "costUSD": 0.0751875
+    },
+    {
+      "name": "september-accessory",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "bcb835955877b77780fc255c6ddcaf3666a5cc2a2266c9e6913e82cc3ea3ff62",
+      "costUSD": 0.0599355
     },
     {
       "name": "september-android",
@@ -380,16 +400,6 @@
       "alpha": true,
       "sha256": "fc985e65d5170e108c033b89a3546cf1c4114807e0fa5e7162ed4b89b8530f0a",
       "costUSD": 0.0617595
-    },
-    {
-      "name": "september-shackle",
-      "model": "google/gemini-nano-banana-3",
-      "provider": "OpenRouter",
-      "width": 1024,
-      "height": 1024,
-      "alpha": true,
-      "sha256": "aba96dbec6370d9ef51f2ad94cf8553c235e04b8d00764958410eb204f7fe5e3",
-      "costUSD": 0.054657
     },
     {
       "name": "september-nightwatch",

@@ -1,0 +1,8 @@
+{
+  "prompt": "One isolated animation cel for a hand-inked 2D animated feature, in the painterly style, dark ink contour, warm highlights and teal light of the reference frames. Truly transparent background.\n\nSUBJECT: a single large folded PROTEIN, an enzyme, imagined as a blown-glass sculpture and based on how scientists draw protein structures. It is built from thick smooth ribbons of glass: several plump coiled ribbon helices, like short fat springs, packed side by side, joined by two or three broad flat curved arrow-shaped ribbon sheets and a few short rounded loops. Together they fold into one compact, asymmetrical rounded mass shaped like a cupped right hand or a mitten, with a deep smooth open groove across its LEFT side where a strand could lie. The groove is empty.\n\nMATERIAL: translucent blue-green and pale ice glass with soft lilac edges, clean curved highlights, thin dark teal ink outlines, a small warm golden light glowing deep inside the palm of the groove and refracting through the nearest coils.\n\nCOMPOSITION: seen three-quarter from the front, filling about 80 percent of a square frame, the whole form inside the frame with clear margin.\n\nMUST NOT APPEAR: spikes, spines, knobs on stalks, radial arms, tentacles, a ball covered in bumps, anything like a virus, microbe, flower, jellyfish or sea creature. No DNA, no text, no labels, no second object, no floor, no shadow on a background, no frame.",
+  "refs": ["masters/september-reservoir.png"],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1456
+}

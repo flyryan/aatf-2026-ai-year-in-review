@@ -590,7 +590,7 @@ The pages form a square. Microsoft asked the agents to rebuild Pandoc, a documen
 
 > Claude helped researchers discover a previously unknown enzyme system.
 
-Trace a branching glass sculpture with one point of light. Anthropic’s researchers were still investigating what the system does in nature. *Let the high notes ring, then fade into the council chamber.* [Sep 23 · Anthropic](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)
+950 points of light rush along a glass DNA strand. One turns gold and stops. Evenly spaced repeats light up on both sides, then the enzyme and its partner protein move into view. Anthropic’s researchers were still investigating what the system does in nature. *A small glass tick marks each passing base. The ticks slow to a stop, a bell marks the find, and every repeat answers with the same three notes.* [Sep 23 · Anthropic](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)
 
 **13:45–13:53** · 8 seconds
 

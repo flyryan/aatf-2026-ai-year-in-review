@@ -44,7 +44,7 @@ export const titles:Title[]=[
     action:'One agent passed 33.9% of the tests. The team passed 55.1%. The pages form a square.'},
   {id:'enzyme',stamp:'September 23, 2026',lines:[
     'About 950 Claude','agents searched DNA','data for 21 hours.','+One discovered a new','enzyme system.'],
-    action:'One gold light branches out through a cluster of glass sculptures.'},
+    action:'Hundreds of lights race along a strand of DNA. One turns gold beside a pattern that repeats at even intervals. An enzyme and a second protein, drawn by AATF, float up beside it. Researchers don’t yet know what the system does.'},
   {id:'council',stamp:'UN Security Council  ·  September 23',lines:[
     'After July’s breach,','Hugging Face’s CEO','urged the UN to require','AI labs to share full','logs of agent activity.'],
     action:'A trace leads from the company’s July breach to a file in the council chamber.',quiet:true},
