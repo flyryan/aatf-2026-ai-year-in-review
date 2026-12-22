@@ -117,6 +117,32 @@ vec3 alloy(vec3 c,vec3 N,vec3 V,float sun,float edge,float patina){
   vec3 brass=c*(vec3(.56,.7,.96)+vec3(.64,.45,.23)*sun)*polish;
   return brass+ref*mix(.29,.96,c.r)+patina*.065;
 }
+vec3 bell(vec3 brass,vec3 N,vec3 V,float sun,float edge,float patina,float dt,bool hollow){
+  vec2 uv=vDetail.xy;
+  float a=fract(uv.x)*6.283185307;
+  float y=uv.y;
+  vec3 coat=alloy(brass,N,V,sun,edge,patina)*vec3(.79,.745,.76);
+  float fade=flash(dt,1.17);
+  if(hollow)return coat*.47+fade*vec3(1.,.45,.094)*exp(-.89*y);
+  float stripe=.622+.061*cos(a*14.);
+  float curve=abs(y-stripe);
+  float scroll=(1.-smoothstep(.011,.017,curve))*.83;
+  float seam=abs(y-1.096-.017*cos(a*42.));
+  scroll+=.864*(1.-smoothstep(.006,.013,seam));
+  vec2 p=vec2(fract(uv.x*14.+.5)-.5,(y-.853)*3.4);
+  vec2 q=abs(p);
+  float emblem=pow(q.x,.54)+pow(q.y,.54);
+  float mark=1.-smoothstep(.614,.663,emblem);
+  float stars=1.-smoothstep(.463,.532,emblem);
+  coat=mix(coat,vec3(.097,.105,.14),mark);
+  coat=mix(coat,vec3(1.,.759,.358)*(.704+.427*sun+.28*edge),clamp(stars+scroll,0.,1.));
+  float pulseWave=exp(-25.*abs(dt-.16*min(a,6.283185-a)))*step(.0,dt);
+  float ring=exp(-24.*abs(y-.134));
+  float near=exp(-7.*abs(y-.397));
+  coat+=vec3(1.,.49,.096)*fade*(.109+.55*ring+.165*near+stars*.56+.32*scroll);
+  coat+=vec3(1.,.77,.32)*pulseWave*(.36+ring*.47+stars*.5);
+  return coat;
+}
 void main(){
   if(reflected>.5&&world.y<-.035)discard;
   vec3 N=normalize(vN);
@@ -138,7 +164,7 @@ void main(){
   if(mode<.5){
     paint+=c*.095*patina;
   }else if(mode<1.5){
-    paint=alloy(c,N,V,sun,edge,patina);
+    paint=alloy(c,N,V,sun,edge,patina)*.886;
   }else if(mode<2.5){
     float gritLight=.083*(patina+grit(xy*2.));
     paint=mix(vec3(.184,.251,.396),vec3(.454,.629,.741),.51*sun+.315*above);
@@ -176,19 +202,21 @@ void main(){
     paint=mix(vec3(.024,.065,.091),vec3(.074,.207,.256),sun+.22*sap);
     float frost=smoothstep(.083,.31,N.y-.11+sap*.26);
     paint+=frost*vec3(.255,.309,.415)*(.4+.52*sun);
+  }else if(mode<11.5){
+    paint=bell(c,N,V,sun,edge,patina,time-tag,mode>10.5);
   }
   // The leading note and headlamp carry their own pools of reflected
   // light. A surface facing away from them catches only a little bounce.
   vec3 nearNote=note-world;
-  float soft=fall(world,note,1.6);
+  float soft=fall(world,note,1.19);
   float beam=max(0.,dot(normalize(nearNote+vec3(0.,.0001,0.)),N));
-  float intensity=soft*(.15+beam*.9)*(1.+spark*1.5);
+  float intensity=soft*(.126+beam*.782)*(1.+spark*.97);
   vec3 light=vec3(1.,.565,.166)*intensity;
   float lit=fall(world,engine,3.24);
   float cone=smoothstep(.76,.94,dot(normalize(world-engine+vec3(0.,0.,.0001)),vec3(0.,-.12,-.99)));
   light+=lit*(.108+1.44*cone)*vec3(1.,.66,.29);
   light+=swell*fall(world,whale,45.)*(.22+.78*above)*vec3(.235,.313,.34);
-  paint+=light*(.21+paint*.5);
+  paint+=light*(.17+paint*.416);
   float ink=mix(.62,1.,smoothstep(.009,.15,facing));
   paint*=mode>2.5&&mode<4.5?1.:ink;
   float bokeh=smoothstep(11.,41.,distance(cameraPosition,world));

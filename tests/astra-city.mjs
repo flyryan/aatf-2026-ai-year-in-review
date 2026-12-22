@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
-import {strings} from '../src/astra/route.ts'
+import {bells,strings} from '../src/astra/route.ts'
+import {casting,swing} from '../src/astra/carillon.ts'
 
 function check(b){
   const n=b.xyz.length/3
@@ -30,6 +31,26 @@ test('The city can be culled in complete, nonempty batches and has one landmark 
   assert.equal(dial,4)
   for(const b of viaduct())check(b)
   assert(strings.every(({z})=>spanning(z)))
+})
+
+test('Bell lips coincide with the mallet, hang still until struck, and decay independently of the clappers',()=>{
+  for(const bell of bells){
+    const b=casting(bell.t)
+    check(b)
+    let touched=false
+    for(let i=0;i<b.xyz.length;i+=3){
+      const [x,y,z]=b.xyz.slice(i,i+3)
+      if(Math.abs(y-.15)<1e-6&&x>.99999&&z===0)touched=true
+    }
+    assert(touched)
+    for(const t of [bell.t-1,bell.t]){
+      const p=swing(bell,t)
+      assert(!p.housing&&!p.clapper)
+    }
+    const response=swing(bell,bell.t+.16)
+    assert(response.housing<0&&response.clapper>0)
+    assert(Math.abs(swing(bell,bell.t+7).housing)<.001)
+  }
 })
 
 test('Oblique and vertical struts keep their normals and assigned materials',()=>{

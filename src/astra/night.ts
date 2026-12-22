@@ -7,6 +7,7 @@ import {drop,headlamp,place} from './route.ts'
 import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
+import {Carillon} from './carillon.ts'
 import {Mallet} from './mallet.ts'
 import {Lens} from './lens.ts'
 import {snowdrift,lamplight} from './sparks.ts'
@@ -57,6 +58,7 @@ export class Night implements Stage{
   private basin:Mesh
   private lens:Lens
   private mallet:Mallet
+  private carillon:Carillon
   private opening=0
   constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
     this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
@@ -86,6 +88,7 @@ export class Night implements Stage{
     for(const section of viaduct())this.part(section)
     lamplight(this);snowdrift(this)
     this.mallet=new Mallet(this)
+    this.carillon=new Carillon(this)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
@@ -103,7 +106,7 @@ export class Night implements Stage{
     u.note.value.set(...drop(t))
     u.note.value.y-=Math.max(0,t-32)*12
     u.engine.value.set(...headlamp(t))
-    u.spark.value=decay(t,strokes,.178)
+    u.spark.value=decay(t,strokes,.083)
     u.swell.value=smooth(34.05,37.4,t)*(.77+.23*decay(t,hits.song,.8))
     u.whale.value.set(44+(t-35.2)*4.31,Math.min(34,(t-35.2)*3.42),-282-(t-35.2)*3.22)
     const q=smooth(32,35.4,t)
@@ -111,6 +114,7 @@ export class Night implements Stage{
     u.pulse.value=smooth(31.98,32.35,t)*(1-smooth(35.23,37.92,t))
     this.opening=smooth(32,38,t)
     this.mallet.draw(t,this.camera.position,low)
+    this.carillon.draw(t,low)
   }
   render(t:number,w:number,h:number,low=false){
     this.prepare(t,w,h,low)

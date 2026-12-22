@@ -78,7 +78,7 @@ export class Mallet{
       this.stone.scale.set(r*(1-.38*oblong),r*(1+oblong),r*(1-.38*oblong))
       const towards=eye.clone().sub(this.stone.position).normalize()
       const front=this.stone.position.clone().addScaledVector(towards,r*1.3).toArray() as Pt
-      this.wax.dot(p,r*19,candle,power*(.46+.41*spark),aura)
+      this.wax.dot(p,r*19,candle,power*(.333+.35*spark),aura)
       this.wax.dot(front,r*10,0xffda74,power*.078,aura)
       this.wax.dot(front,r*11,milk,power*.82*spark,star,.294+t*.09)
       this.wax.dot(front,r*(7+14*spark),milk,power*spark*.48,streak,.04)
@@ -93,8 +93,8 @@ export class Mallet{
       if(length>0){
         const trail=Array.from({length:111},(_,j)=>ball(end-j*length/110))
         const k=(1-age/dt)**1.45*power
-        this.tail.line(trail,0xff9631,q=>k*.47*(1-q)**1.72,q=>r*(1.38-q))
-        this.tail.line(trail,0xffed90,q=>k*1.24*(1-q),q=>.079*(1-q*.91))
+        this.tail.line(trail,0xff9631,q=>k*.407*(1-q)**1.72,q=>r*(1.38-q))
+        this.tail.line(trail,0xffed90,q=>k*1.24*(1-q),q=>.065*(1-q*.91))
         for(const way of [0,Math.PI]){
           const spiral=trail.map(([x,y,z],i):Pt=>{
             const a=end*5-i*.093+way,s=(i/110)**.69
@@ -111,8 +111,8 @@ export class Mallet{
         where[0]+=ago*(rand(i*18.9)-.5)*1.25
         where[1]+=ago*((rand(31*i)-.3)*1.48-ago*.74)
         where[2]+=ago*.48*Math.sin(i+t*1.72)
-        const scale=(.078+.432*rand(i*5.79)**3)*(.72+.27*Math.cos(phase*9.86+i))
-        this.wax.dot(where,scale,i%7===0?milk:candle,power*1.56*(1-v)**1.54,i%11===0?star:coreLight,i)
+        const scale=(.066+.341*rand(i*5.79)**3)*(.72+.27*Math.cos(phase*9.86+i))
+        this.wax.dot(where,scale,i%7===0?milk:candle,power*1.29*(1-v)**1.69,i%11===0?star:coreLight,i)
       }
     }
     for(const [j,strike] of strikes.entries()){
