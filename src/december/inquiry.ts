@@ -50,7 +50,10 @@ function thesis(c:C,n:number){
 export const order=[1,3,4,2,0]
 export const arrival=(i:number)=>.54+order[i]*.285
 function rack(c:C,t:number){
-  spot(c,0,60,375,55,'#121d28cf','#14233100')
+  // The tray stands on its lower rail. Keep the darkest part of the
+  // shadow under that edge and let the rest fall towards us.
+  spot(c,0,82,392,44,'#0a1018d9','#0d151f7a','#10192400')
+  for(let i=0;i<24;i++)rect(c,-312-i*1.5,60+i*.4,624+i*3,14+i*1.5,7+i*.8,'#080d150d')
   rect(c,-321,-84,642,159,15,enamel(c,-77,70),4,edge)
   for(const j of [4,3,0,1,2]){
     const start=arrival(j)
@@ -169,12 +172,17 @@ function notice(c:C,t:number){
   badge(c)
   c.restore()
 }
+// Leave enough desk between the pages for the first to clear a wide frame.
+// Otherwise its answers sit behind the next headline.
+export function pages(t:number,tall:boolean){
+  const gap=tall?923:1580,u=ease(tall?5.68:5.56,tall?6.89:6.98,t)
+  return {gap,u,x:7+16*u-gap*u}
+}
 export function oversight(s:Set){
   const {w,h,c,t,a}=s
   const age=t-6.4
-  const u=ease(5.68,6.89,t)
+  const {gap,x}=pages(t,s.tall),y=-19+.06*age
   const z=track(t,[[-.4,1.52,-.62],[.76,1.065,-.16],[3.42,.989,-.028],[5.9,.93,.005],[8,1,.035],[11.6,1.22,.13]])
-  const x=7-907*u,y=-19+.06*age
   c.save()
   const W=Math.max(2740,w/s.k*2.09,h/s.k*2.27),H=W*.5625
   locate(s,z,x,y,-.074+.009*t)
@@ -184,7 +192,7 @@ export function oversight(s:Set){
   spot(c,-28,34,497,431,'#2b0e10eb','#170e0600')
   answers(c,t)
   c.restore()
-  c.translate(923,0);c.rotate(.123)
+  c.translate(gap,0);c.rotate(.123)
   spot(c,-32,43,481,451,'#211011eb','#140b0500')
   notice(c,age)
   if(age>-.38){

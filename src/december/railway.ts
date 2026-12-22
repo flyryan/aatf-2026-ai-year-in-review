@@ -1,7 +1,7 @@
 import {type Set,type C,cover,locate,oval,rect,text,dissolve,tint,spot,edge,pearl,gold,cyan} from './stage.ts'
 import {enamel,brass,bolt,line,indicator,steel,paint,ease} from './stage.ts'
 import {engine,carriage,rail,signal,signalMount,coupling} from '../june/train.ts'
-import {descent,service} from './schedule.ts'
+import {descent,service,upper} from './schedule.ts'
 
 function arm(c:C,blade:number){
   c.save();c.translate(266,6)
@@ -90,10 +90,12 @@ export function pretraining(s:Set){
   for(let i=0;i<2;i++){
     const centre=i*847
     if(centre+(i?1440:764)<top||centre-365>bottom)continue
-    c.save();c.translate(0,centre)
-    if(i===1)register(c,service(t,true).day)
-    route(s,-58,l,r,i?'Improving AI':'Pretraining',false,!!i)
-    route(s,183,l,r,i?'Safety tests':'Coding',true,!!i)
-    c.restore()
+    dissolve(c,i?1:upper(t),()=>{
+      c.save();c.translate(0,centre)
+      if(i===1)register(c,service(t,true).day)
+      route(s,-58,l,r,i?'Improving AI':'Pretraining',false,!!i)
+      route(s,183,l,r,i?'Safety tests':'Coding',true,!!i)
+      c.restore()
+    })
   }
 }

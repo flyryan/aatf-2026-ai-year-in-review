@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {service,descent} from '../src/december/schedule.ts'
+import {service,descent,upper} from '../src/december/schedule.ts'
 test('only the internal line departs, after the safety window and blade have cleared',()=>{
   let day=0
   for(let i=0;i<=800;i++){
@@ -12,4 +12,9 @@ test('only the internal line departs, after the safety window and blade have cle
   }
   assert.equal(day,14)
   assert.ok(service(12.8,true).x>360)
+})
+test('the upper platform is dark before the pilot headline replaces it',()=>{
+  assert.equal(upper(3.05),1)
+  assert.equal(upper(6.4),0)
+  for(let t=3;t<7;t+=.05)assert.ok(upper(t+.05)<=upper(t))
 })

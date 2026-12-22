@@ -12,3 +12,6 @@ export function service(t:number,pilot:boolean){
   return {x,signal,blade,day}
 }
 export const descent=(t:number)=>ease(5.62,6.84,t)
+// On a phone the upper platform stops right behind the next headline. Its
+// lights go down as the lower one comes up into view.
+export const upper=(t:number)=>1-ease(.34,.7,descent(t))

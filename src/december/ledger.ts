@@ -145,13 +145,22 @@ function page(i:number){
   }
   return faces[i]
 }
+// The desk lamp only reaches the right-hand page. In a wide frame the
+// headline sits over the other one, so it has to fall into the dark.
+function dusk(c:C,level:number){
+  if(level>0)dissolve(c,level,()=>{
+    for(let i=0;i<4;i++)rect(c,-W-10-i*3,-8-i*3,W-20,H+16+i*6,4,
+      tint(c,-W,0,-30,0,'#071525','#0a1a2bf5','#101d2ac4','#1a1f2600'))
+  })
+}
 // Sweep the paper about its bound edge. Each strip is foreshortened
 // independently and casts its own shadow on the leaf beneath it.
-function turn(c:C,img:HTMLCanvasElement,u:number){
+function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
   if(u<=0){c.drawImage(img,0,0,W,H);return}
   if(u>=1){
     rect(c,-W,0,W,H,2,tint(c,-W,0,0,0,'#d7aa70','#fff0d4','#ffefcc','#dfbd8c'),2,'#834824')
     rect(c,-66,0,66,H,0,tint(c,-66,0,0,0,'#682e1700','#38221a66'))
+    dusk(c,shaded)
     return
   }
   const n=64
@@ -169,6 +178,7 @@ function turn(c:C,img:HTMLCanvasElement,u:number){
     }else rect(c,u1,top,-w+1,H*k,0,tint(c,u1,top,u1,H*k,'#cc935e','#ffeabe','#efc587'))
     v=u1
   }
+  dusk(c,shaded*ease(.5,.95,u))
 }
 export function papers(s:Set){
   const {w,h,c,t}=s
@@ -185,7 +195,7 @@ export function papers(s:Set){
   const dx=mix(-94,-303,look),dy=mix(163,-267,look)
   // The table's far edge rises with the tilt. Nothing on the desk
   // ghosts through the chamber walls during the camera move.
-  c.save();c.translate(-113-329*look,160-271*look);c.scale(1-.195*look,1-.41*look)
+  c.save();c.translate(-113-(s.tall?329:830)*look,160-271*look);c.scale(1-.195*look,1-.41*look)
   microphone(c,t);c.restore()
   c.save();c.translate(dx,dy);c.rotate(mix(-.039,.048,look)-.006*(t-2));c.scale(1,mix(.423,1,look))
   spot(c,W*.53,H*.66,W*.86,H*.68,'#100e1dc2','#190d1700')
@@ -196,8 +206,9 @@ export function papers(s:Set){
     leaf(c)
     chart(c,t-8)
   }
-  if(page1>0)turn(c,page(1),page2)
-  if(page2<1)turn(c,page(0),page1)
+  const shaded=s.tall?0:1
+  if(page1>0)turn(c,page(1),page2,shaded)
+  if(page2<1)turn(c,page(0),page1,shaded)
   if(t>=3.84&&t<7.24){
     const route=sat((t-4.17)/1.55)
     const point=(f:number):Point=>[264+199*f,238-39*Math.sin(f*Math.PI)+56*f]
