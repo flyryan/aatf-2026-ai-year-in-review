@@ -11,7 +11,11 @@ export async function withCamera(draw,offline,loop=false){
     let url
     if(offline)url=pathToFileURL(offline).href
     else{
-      server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},logLevel:'error'})
+      // Avoid scanning unrelated review exports and unexpanded guide templates.
+      server=await createServer({
+        server:{host:'127.0.0.1',port:0,hmr:false},
+        optimizeDeps:{entries:['astra.html']},logLevel:'error'
+      })
       await server.listen()
       url=server.resolvedUrls.local[0]+'astra.html'
     }
