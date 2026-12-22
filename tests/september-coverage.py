@@ -63,5 +63,22 @@ with sync_playwright() as pw:
         leaks = coverage(page, w, h)
         print(w, h, len(times), 'moving frames and', len(starts), 'stills', leaks[:4], flush=True)
         assert not leaks, (w, h, leaks)
+    # Turn the player while the city is under glass. The picture has to match
+    # one drawn at the new size from the start, not the old one squeezed in.
+    turned = """async(before)=>{
+      const screen=document.querySelector('#screen')
+      for(const [w,h] of [...before,[540,960]])capture(%s,w,h)
+      const small=document.createElement('canvas');small.width=54;small.height=96
+      const q=small.getContext('2d');q.drawImage(screen,0,0,54,96)
+      return [...q.getImageData(0,0,54,96).data]
+    }""" % (sheet['start'] + 66.4)
+    first = page.evaluate(turned, [[1600, 900]])
+    page.reload()
+    page.wait_for_function("typeof capture === 'function'")
+    page.evaluate('document.fonts.ready')
+    fresh = page.evaluate(turned, [])
+    change = sum(abs(a - b) for a, b in zip(first, fresh)) / len(fresh)
+    print('rotation', round(change, 3), flush=True)
+    assert change < 1, change
     assert not errors, errors
     browser.close()

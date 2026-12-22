@@ -109,6 +109,9 @@ export class Optics{
     this.width=w;this.height=h
     this.u.width.value=w;this.u.ratio.value=this.u.aspect.value=w/h
     this.renderer.setSize(w,h,false)
+    // Three allocates this texture once, at the size of its first frame.
+    // Release it so the next frame isn't squeezed into the old canvas.
+    this.scene.dispose()
   }
   warm(){
     this.renderer.compile(this.surface,this.identity)
