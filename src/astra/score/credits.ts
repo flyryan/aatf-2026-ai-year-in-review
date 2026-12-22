@@ -1,4 +1,4 @@
-import {resource} from '../../overture/stream.ts'
+import {resource,soundtrack} from '../../overture/stream.ts'
 import points from '../../../art/astra/solos.json' with {type:'json'}
 import credits from '../../../art/astra/credit.txt?raw'
 import markup from './panel.html?raw'
@@ -41,7 +41,7 @@ export function listeningRoom(){
     close.focus({preventScroll:true})
     const controller=new AbortController()
     const stop=openScore(root,points as [number,number,number][],async key=>{
-      const file='astra/'+(key==='band'?'Music':'Places')+'.flac'
+      const file='astra/'+(key==='band'?'Music':'Places')+(soundtrack?'.m4a':'.flac')
       const response=await fetch(resource(file),{signal:controller.signal})
       if(!response.ok)throw Error('Could not load '+file)
       return response.arrayBuffer()

@@ -16,13 +16,21 @@ const source=readFileSync(site+'/index.html','utf8')
 const duration=Number(source.match(/id="position"[^>]+max="(\d+)"/)?.[1])
 const starts=[...source.matchAll(/data-jump="(\d+)" aria-label="Play from (\w+)"/g)].map(m=>[Number(m[1]),m[2]])
 assert.ok(duration>=705&&starts[0][0]===lead+52)
+const december=starts.find(([,name])=>name==='December')?.[0]
+if(site==='working/december/site')assert.ok(december,'Missing December chapter')
 const november=starts.find(([,name])=>name==='November')?.[0]
 if(site==='working/november/site')assert.ok(november,'Missing November chapter')
 if(november){
-  assert.equal(starts.length,11)
+  assert.equal(starts.length,december?12:11)
   const manifest=JSON.parse(source.match(/<meta name="film-cels" content='([^']+)'/)?.[1])
   for(const file of await novemberMedia(true))assert.ok(manifest[file]?.[1]>0,'Missing '+file)
-  assert.ok(readFileSync(site+'/licenses.txt','utf8').includes(credit()))
+  assert.ok(readFileSync(site+'/licenses.txt','utf8').includes(credit(!!december)))
+  if(december){
+    const {paintings,strips,spares,listens}=await import('../src/december/media.ts')
+    const required=[...paintings.flatMap(k=>['webp','avif'].map(ext=>'december/'+k+'.'+ext)),
+      ...[...strips,...spares].map(k=>'astra/'+k+'.webp'),...listens.map(f=>'astra/'+f.replace('.flac','.m4a'))]
+    for(const file of required)assert.ok(manifest[file]?.[1]>0,'Missing '+file)
+  }
 }
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-unsafe-swiftshader','--autoplay-policy=user-gesture-required']})
 try{
@@ -66,13 +74,16 @@ try{
   assert.ok(Math.abs(initial[3]-duration)<.04)
   if(!offline){
     const early=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname))
-    assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann)\//.test(p)),false)
+    assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann|astra|december)\//.test(p)),false)
   }
   const sizes=[[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]
   if(november)sizes.push([568,320],[640,360],[740,360],[812,375])
+  if(december)sizes.push([544,328],[650,370],[695,375],[765,410],[880,430],[1024,576],[1024,1024],[641,359],[696,390],[697,391],[766,678],[876,775],[1140,1231],[1600,1416])
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height})
     const bad=await page.evaluate(()=>{
+      const nav=document.querySelector('#chapters')
+      if(nav.childElementCount===12&&nav.scrollWidth-nav.clientWidth>1)return ['Month row overflow']
       const elements=[...document.querySelectorAll('#poster button,#modes button,#poster h1,.brand,.credit')]
       return elements.flatMap((el,i)=>{
         const a=el.getBoundingClientRect()
@@ -118,7 +129,7 @@ try{
     await page.locator('#notes').waitFor({state:'visible'})
     assert.equal(await page.locator('#month').inputValue(),String(t),name)
     assert.ok(await page.locator('[data-sources="'+t+'"]').isVisible())
-    await page.locator('#close').click()
+    await page.locator('#notes #close').click()
   }
   // The interview now plays only in the Riemann sequence. A jump to
   // the end of the October 6 shot should continue straight into October 7.
@@ -140,7 +151,7 @@ try{
   if(november){
     const {start,end,at,presentation,cityInsert}=await import('../src/november/timing.ts')
     assert.equal(november,lead+start)
-    assert.equal(duration,november+end)
+    assert.equal(december??duration,november+end)
     assert.equal(at.unforced-at.riemann,edition.duration+cityInsert.seconds)
     const feature=november+at.riemann
     const insert=feature+edition.cuts.numberphile
@@ -197,10 +208,38 @@ try{
     assert.match(await seek(november+at.link+1),/Neuralink’s brain implant/)
     assert.match(await seek(november+at.link+5),/FDA authorized Neuralink’s pivotal trial/)
     assert.match(await seek(november+at.putt+2),/two head switches.*minigolf/i)
-    assert.match(await seek(duration-1),/31 days/)
+    assert.match(await seek(november+end-1),/31 days/)
     assert.ok(await page.evaluate(()=>interview.paused))
   }
+  if(december){
+    const {start,end,at}=await import('../src/december/timing.ts')
+    assert.equal(december,lead+start)
+    assert.equal(duration,december+end)
+    for(const [scene,phrase] of [
+      ['memory',/drawer/],['orbit',/satellites/],['qwen',/Opus 4.6/],['astra',/given 6 hours/],
+      ['scanner',/microfilm/],['lyria',/Lyria 4/],['agents',/43,000/],['claude',/3D/],
+      ['pretraining',/pretraining/],['wait',/14-day head start/],['voyager',/early access/],['cosmos',/universe/]
+    ])assert.match(await seek(december+at[scene]+.74),phrase)
+    assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource')
+      .some(r=>/astra\/(Music|Places)\./.test(r.name))),false,'The split tracks should wait for the listener')
+    await page.keyboard.press('s')
+    await page.locator('#notes [data-listen]').click()
+    const room=page.locator('#making')
+    await room.waitFor({state:'visible'})
+    const playButton=room.locator('#play')
+    await playButton.click({timeout:60000})
+    await page.waitForFunction(()=>document.querySelector('[data-room]').shadowRoot.querySelector('#position').valueAsNumber>.12)
+    assert.ok(await page.evaluate(()=>track.paused))
+    await room.locator('#back').click()
+    await room.waitFor({state:'hidden'})
+    await page.locator('#notes #close').click()
+  }
   await seek(duration)
+  if(december){
+    assert.ok(await page.locator('#bar [data-listen]').isVisible())
+    await page.locator('#bar [data-listen]').click()
+    await page.locator('#making #back').click()
+  }
   await page.locator('#challenge').click()
   await page.locator('#playroom').waitFor({state:'visible'})
   await page.locator('#wheels [data-place="9"]').click()
@@ -208,5 +247,5 @@ try{
   await play('#replay')
   assert.ok(await page.evaluate(()=>track.currentTime<3))
   assert.deepEqual(errors,[])
-  console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),'game and replay.')
+  console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),(december?'December, listening room, ': '')+'game and replay.')
 }finally{await browser.close()}
