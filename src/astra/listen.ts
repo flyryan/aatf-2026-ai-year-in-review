@@ -5,29 +5,21 @@ import {chest,writingArm} from '../overture/arms.ts'
 import {drawTumbler} from '../overture/tumbler.ts'
 import {rand,sat} from '../stage/math.ts'
 import {rim} from './hand.ts'
-import {aperture,glassWindow,studio,lens} from './home.ts'
+import {span,rise,height,lights,reflect} from './catch.ts'
+import {aperture,glassWindow,studio} from './home.ts'
 import {tapArm} from './baton.ts'
 import {gliss,bead,scattering} from './shine.ts'
 import {hits,decay,bounce} from './cues.ts'
 
 const lip=rim.y
-const span=[-36,-17,1,19,36]
-const high=[88,109,121,136]
 // The rear edge of the tumbler stays behind the drops, the near edge
 // keeps its full thickness as they pass through it in projection.
 const throughLip=new Path2D('M-1100 -900H1100V1300H-1100Z M-64 0 C-64 16 64 16 64 0 L59 0 C59 11 -59 11 -59 0Z')
-function highlights(c:C,t:number,returning:boolean){
-  const seq=returning?hits.return:hits.reply
+function highlights(c:C,lit:ReturnType<typeof lights>){
   c.save()
   c.globalCompositeOperation='screen'
-  for(const [i,at] of seq.entries()){
-    const d=t-at
-    if(d<=0||d>.72)continue
-    const u=d/(.46+i*.052)
-    if(i<4&&u>1)continue
-    const last=i===4?(returning?skip(t):lens(t)):null
-    const x=last?last.x-rim.x:span[i]
-    const y=last?last.y-lip:58-high[i]*Math.sin(Math.PI*u)
+  for(const pos of lit){
+    const x=pos.x-rim.x,y=pos.y-lip
     const a=10-.0012*x*x
     if(x>58||Math.abs(y-a)>47)continue
     c.globalAlpha=Math.exp(-(((y-a)/21)**2))
@@ -39,9 +31,10 @@ function highlights(c:C,t:number,returning:boolean){
 const inside=new Path2D('M-54 60 C-55 69 54 69 54 60 L47 137 C47 150 -46 150 -47 137Z')
 const skin=new Path2D('M-56 58 C-55 72 55 72 56 58 C57 44 -53 44 -56 58Z')
 
-function jet(c:C,d:number,x:number,top:number,r:number){
+function jet(c:C,i:number,age:number){
+  const d=rise(i,age),x=span[i],r=5.3+i*.37
   if(d<0||d>1)return
-  const peak=Math.sin(Math.PI*d),h=peak*top
+  const peak=Math.sin(Math.PI*d),h=height(i,d)
   c.save()
   c.translate(x,58)
   if(d<.24||d>.76){
@@ -80,7 +73,7 @@ function ripples(c:C,t:number){
     const x=span[i]
     scattering(c,x,58,d,i===4?22:15,8,10+i*7)
     if(i===4)continue
-    jet(c,d/(.46+.052*i),x,high[i],5.3+i*.37)
+    jet(c,i,d)
   }
   const sound=decay(t,line,.28)+decay(t,hits.glass,.23)
   if(sound>.002){
@@ -204,6 +197,8 @@ export class Listening{
     const still=poster?-.01:rt
     const body=acting(still,low)
     const {dx,dy,hx,hy,angle,gaze,tail}=body
+    const lit=lights(still,body.nose)
+    if(lit.length)gaze.catchlight=(ctx,near)=>reflect(ctx,near,body,lit)
     const {extent,cx,cy,fresh}=studio(rt,aspect,low)
     const q=w/extent
     const visible=!out||extent>93||extent/aspect>71
@@ -256,7 +251,7 @@ export class Listening{
     c.translate(-rim.x,-lip)
     if(out)foreground(c,rt,body.nose)
     if(!out&&rt>=hits.reply[4])enter(c,rt,city)
-    if(playing){c.restore();highlights(c,rt,out)}
+    if(playing){c.restore();highlights(c,lit)}
     c.restore()
   }
 }

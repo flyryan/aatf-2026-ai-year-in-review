@@ -39,6 +39,28 @@ test('The whale answers the rhythm on the glass in double time values',()=>{
 
 import {baton,rim} from '../src/astra/hand.ts'
 import {acting,skip} from '../src/astra/performance.ts'
+import {lights,catches} from '../src/astra/catch.ts'
+
+test('Each eye follows the pencil, the rising light and the drop that changes colour',()=>{
+  const highlights=(at,side)=>{
+    const p=acting(at,false)
+    return catches(p,side,lights(at,p.nose))
+  }
+  for(const near of [true,false]){
+    assert.equal(highlights(2.398,near).length,0)
+    assert.equal(highlights(2.4,near)[0].glow,1)
+    assert.equal(highlights(6.25,near).length,2)
+    assert.ok(highlights(6.25,near)[0].y<highlights(6.25,near)[1].y)
+    assert.equal(highlights(7.65,near)[0].blue,0)
+    assert.equal(highlights(8.32,near)[0].blue,1)
+    assert.equal(highlights(54.71,near).length,0)
+    const before=highlights(53.6-1e-6,near)[0],after=highlights(53.6,near)[0]
+    assert.ok(Math.hypot(before.x-after.x,before.y-after.y)<.001)
+    const from=highlights(53.39,near)[0].x
+    assert.ok(near?from<0:from>0)
+    assert.ok(after.x<0)
+  }
+})
 
 test('The last drop clears the lip and eye, then lands on the moving nose on the beat',()=>{
   const start=hits.return.at(-1),end=hits.nose[0]
