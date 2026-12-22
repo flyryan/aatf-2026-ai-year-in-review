@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1923">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AATF’s 2026 AI Year in Review · The City That Answered</title>
+  <link rel="icon" href="./brand/favicon.png">
+  <link rel="stylesheet" href="./src/overture/opening.css">
+  <style>
+    @property --lift{syntax:"<number>";inherits:false;initial-value:1}
+    [data-astra-credit]{
+      position:absolute;left:4%;right:4%;opacity:0;pointer-events:none;text-align:center;
+      font:600 clamp(13px,min(1.88vw,3.1vh),40px)/1.23 Work,sans-serif;
+      text-shadow:0 .1em .3em #000,0 0 .25em #050e25;
+      --space:94px;
+      bottom:max(6.3%,calc(env(safe-area-inset-bottom) + var(--lift)*var(--space)));
+      text-wrap:balance;transition:--lift .17s ease-out
+    }
+    .away:not(:has(#bar :focus-visible)) [data-astra-credit]{--lift:0;transition-duration:.27s}
+    @media(min-aspect-ratio:28/25) and (max-height:689px){
+      [data-astra-credit]{--space:51px}
+    }
+    @media(max-aspect-ratio:6/5){
+      [data-astra-credit]{font-size:clamp(13px,min(3.9vw,2.9vh),33px)}
+    }
+    @media(max-width:529px) and (max-aspect-ratio:28/25){
+      [data-astra-credit]{--space:142px}
+    }
+    @media(max-width:529px) and (max-height:660px) and (orientation:portrait){
+      [data-astra-credit]{--space:125px}
+    }
+    @media(prefers-reduced-motion:reduce){[data-astra-credit]{transition:none}}
+    .chapter{margin:1.14em 0 0;font:600 clamp(14px,1.56vw,28px)/1.25 Jet,monospace;color:#ffda91}
+    @media(max-aspect-ratio:28/25){
+      .chapter{position:absolute;left:var(--pad);top:calc(max(13.3%,83px) + min(20.06vw,13.65vh));margin-top:.65em;font-size:clamp(14px,4.15vw,23px)}
+    }
+    @media(min-aspect-ratio:9/10) and (max-aspect-ratio:28/25){
+      h1{font-size:5.4vh}
+      .chapter{top:calc(max(13.3%,83px) + 11.34vh);font-size:min(3.2vw,3.3vh)}
+    }
+    @media(max-height:510px) and (orientation:landscape){.chapter{margin-top:.52em}}
+  </style>
+</head>
+<body data-state="poster" class="loading">
+  <main id="theater" aria-label="AATF’s 2026 AI Year in Review">
+    <canvas id="screen" aria-label="Skunky raises a red pencil beside a glass of water at his desk." role="img"></canvas>
+    <div data-astra-credit aria-hidden="true"></div>
+    <section id="poster" aria-label="The City That Answered, December 2026">
+      <a class="brand" href="https://news.aatf.ai/" target="_blank" rel="noopener noreferrer">
+        <img src="./brand/aatf.webp" width="64" height="64" alt="AATF">AI News Daily
+      </a>
+      <div class="cover">
+        <h1>AATF’s <span>2026</span><br>AI Year<br class="wrap"> in Review</h1>
+        <p class="chapter">The City That Answered</p>
+        <button id="start" disabled>
+          <span class="seal"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9Q6 1.8 8 3L21 10.7Q23 12 21 13.3L8 21Q6 22.2 6 20.1Z" fill="currentColor"/></svg></span>
+          <span class="invitation">Loading film</span>
+          <time datetime="PT57.6S">0:57</time>
+        </button>
+      </div>
+      <img class="credit" src="./brand/trendai.svg" alt="TrendAI">
+    </section>
+    <nav id="modes" aria-label="Film settings">
+      <button id="sound" aria-label="Mute" title="Mute (M)"></button>
+      <button id="reduce" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"></button>
+      <button id="expand" aria-label="Fullscreen" title="Fullscreen (F)"></button>
+    </nav>
+    <div id="bar" role="group" aria-label="Film controls" hidden>
+      <input id="position" type="range" min="0" max="57.6" step=".01" value="0" aria-label="The City That Answered playback position">
+      <div class="buttons">
+        <button id="play" aria-label="Pause" title="Pause (Space)"></button>
+        <button id="again" aria-label="Restart" title="Restart (R)"></button>
+        <button id="replay" title="Play again (R)" hidden>Play again</button>
+        <time id="elapsed">0:00 / 0:57</time>
+        <button id="info" aria-haspopup="dialog">Sources</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <p id="caption" class="sr" aria-live="polite"></p>
+    <noscript>Turn on JavaScript to watch the film.</noscript>
+  </main>
+  <dialog id="notes" aria-labelledby="heading">
+    <button autofocus id="close" aria-label="Close sources"></button>
+    <h2 id="heading">The City That Answered</h2>
+    <h3>December 11, 2026</h3>
+    <p><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Introducing GPT-6.3 Astra</a> describes how the model follows sound and motion together in video.</p>
+    <h3>How the film was made</h3>
+    <p>Ryan gave GPT-6.3 Astra six hours to make up to a minute of the year in review. The five notes Skunky taps on the glass set the rhythm. The bells, train and bridge play variations. The whale sings the original tune at half speed.</p>
+    <p>The same list of cues drives the score and the animation. The city runs in 3D, with a humpback model built in Blender. Skunky and the studio return from the opening.</p>
+    <h3>Musicians</h3>
+    <p>The orchestra uses the <a href="https://versilian-studios.com/vsco-community/" target="_blank" rel="noopener noreferrer">Versilian Studios Community Edition</a> and <a href="https://shop.karoryfer.com/pages/free-big-rusty-drums" target="_blank" rel="noopener noreferrer">Big Rusty Drums</a>. The choir sings with the recorded voices of <a href="https://doi.org/10.5281/zenodo.1442513" target="_blank" rel="noopener noreferrer">VocalSet</a> by Wilkins, Seetharaman, Wahl and Pardo (2018), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via thepok’s <a href="https://github.com/thepok/epic-choir" target="_blank" rel="noopener noreferrer">Epic Choir</a>. The voices were retuned, layered and sequenced for the film.</p>
+    <h3>Whale recordings and engraving</h3>
+    <p>The whale’s voice combines recordings from <a href="https://www.pmel.noaa.gov/acoustics/multimedia.html" target="_blank" rel="noopener noreferrer">NOAA’s Pacific Marine Environmental Laboratory</a> in American Samoa and <a href="https://www.nps.gov/media/video/view.htm?id=BE11D958-C96F-40FF-9C46-F01030748CA1" target="_blank" rel="noopener noreferrer">the National Park Service</a> in Glacier Bay, Alaska. The playback speed changes to follow the tune.</p>
+    <p>The filmstrip leads to Charles Melville Scammon’s <a href="https://commons.wikimedia.org/wiki/File%3AThe_marine_mammals_of_the_north-western_coast_of_North_America_%28Plate_VII%29_BHL16226136.jpg" target="_blank" rel="noopener noreferrer">plate of a humpback and a minke whale</a> from 1874. Scan courtesy of the Biodiversity Heritage Library.</p>
+  </dialog>
+  <script type="module" src="./src/astra/film.ts"></script>
+</body>
+</html>

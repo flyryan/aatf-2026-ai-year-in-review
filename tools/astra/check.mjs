@@ -1,0 +1,96 @@
+// Exercise the published form of the standalone short with the network off.
+// This also covers in-place scrubbing between the 2D desk and both 3D worlds.
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import {pathToFileURL} from 'node:url'
+import {cues,duration,credit} from '../../src/astra/cues.ts'
+
+const args=['--enable-gpu','--enable-unsafe-swiftshader','--mute-audio']
+if(process.platform==='darwin')args.push('--enable-features=Metal')
+const browser=await chromium.launch({channel:process.env.ASTRA_BROWSER||'chrome',args})
+try{
+  const page=await browser.newPage({viewport:{width:1280,height:720},offline:true,reducedMotion:'no-preference'})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,300))})
+  page.on('request',r=>{if(/^https?:/i.test(r.url()))errors.push(r.url().slice(0,96))})
+  page.setDefaultTimeout(15000)
+  const seek=t=>page.evaluate(t=>{
+    const p=document.getElementById('position')
+    p.value=String(t);p.dispatchEvent(new Event('input',{bubbles:true}))
+  },t)
+  const resize=async(width,height)=>{
+    await page.setViewportSize({width,height})
+    await page.waitForFunction(([w,h])=>{
+      const frame=document.getElementById('screen')
+      return frame.width===w&&frame.height===h
+    },[width,height])
+  }
+  const state=()=>page.getAttribute('body','data-state')
+  const frame=()=>page.evaluate(()=>{
+    const thumb=document.createElement('canvas')
+    thumb.width=64;thumb.height=48
+    const c=thumb.getContext('2d')
+    c.drawImage(document.getElementById('screen'),0,0,64,48)
+    return thumb.toDataURL()
+  })
+  const progress=()=>page.waitForFunction(()=>{
+    const t=+document.getElementById('position').value
+    return document.body.dataset.state==='playing'&&t>.22&&t<2
+  })
+  const started=Date.now()
+  await page.goto(pathToFileURL('AATF-2026-Astra.html').href,{waitUntil:'domcontentloaded'})
+  await page.waitForSelector('#start:not([disabled])')
+  console.log('Offline start ready in',Date.now()-started,'ms')
+  assert.equal(await state(),'poster')
+  assert.equal(Number(await page.getAttribute('#position','max')),duration)
+  await page.click('#start')
+  await progress()
+  await page.keyboard.press('k')
+  assert.equal(await state(),'paused')
+  await seek(2.7)
+  assert.equal(await page.textContent('[data-astra-credit]'),credit)
+  await page.waitForFunction(()=>document.querySelector('[data-astra-credit]').getAnimations().length===0)
+  for(const size of [[320,568],[393,852],[844,390],[568,320],[820,1180],[1280,720]]){
+    await resize(...size)
+    const byline=await page.locator('[data-astra-credit]').boundingBox()
+    const buttons=await page.locator('#position').boundingBox()
+    assert.ok(byline.y+byline.height<=buttons.y,'Subtitle crosses the player in '+size.join('×'))
+    assert.ok(byline.y>size[1]*.59,'Subtitle drifted into the scene')
+  }
+  for(const [t,label] of cues){
+    await seek(t)
+    assert.equal(await page.getAttribute('#screen','aria-label'),label)
+  }
+  await page.keyboard.press('s')
+  const notes=page.locator('#notes[open]')
+  await notes.waitFor()
+  assert.ok(await notes.locator('a[href^="https:"]').count()>=7)
+  await page.keyboard.press('Escape')
+  await notes.waitFor({state:'detached'})
+  await resize(393,852)
+  await seek(36.26)
+  const whale=await frame()
+  await seek(57.34)
+  assert.notEqual(await frame(),whale)
+  await seek(36.26)
+  assert.equal(await frame(),whale,'Image depends on playback order')
+  await page.click('#reduce')
+  assert.equal(await page.getAttribute('#reduce','aria-pressed'),'true')
+  await seek(19)
+  const held=await frame()
+  await seek(19.17)
+  assert.equal(await frame(),held)
+  await seek(20.8)
+  assert.notEqual(await frame(),held)
+  await page.click('#reduce')
+  await page.keyboard.press('End')
+  await page.waitForSelector('#replay:visible')
+  await page.click('#replay')
+  await progress()
+  await page.keyboard.press('k')
+  assert.deepEqual(errors,[])
+  console.log('Offline playback, credits at six sizes, captions, sources, scrubbing, reduced motion and replay passed')
+}finally{
+  await browser.close()
+}
