@@ -3,10 +3,11 @@
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
 """Original 52-second AATF opening cue. Run 'uv run --offline tools/overture-score.py'
-with FFmpeg on PATH and the two Python wheels cached. No samples or MIDI files.
+with FFmpeg on PATH and the two Python wheels cached. The pencil uses a close recording.
 The same struck D5 returns at the start of the pullback and on the title.
 """
 
+from functools import cache
 from pathlib import Path
 import math
 import re
@@ -117,23 +118,37 @@ def paper(start, length, db, pan0, pan1, bend):
                     db - uniform(16, 25) + 10*bend, pan0+(pan1-pan0)*a)
 
 
+@cache
+def lead():
+    # No tip knocks in this passage. Keep only the fine grain of the
+    # long draw, then contour each stroke independently in pencil_stroke.
+    wav = ROOT / "art/overture/foley/leads.flac"
+    x = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-"])
+    return band(np.frombuffer(x, "<f4").astype(float), 651, 5370)
+
+
 def pencil_stroke(start, length, speed, level, *, travel=None):
     """Graphite moving across paper, independent of the tip touching down."""
     t = time(length)
     u = t / length
-    graphite = .67*noise(t, 1050, 4600) + .3 * noise(t, 4600, 9000)
-    fibers = .87*noise(t, 420, 835) + .49*noise(t, 1950*speed, 2250*speed)
-    pressure = (1 + .69*drift(t, 99) + .43*drift(t, 311)) * np.sin(np.pi * u)**1.17
-    pressure *= (.83 + .28*drift(t,37) + .19*np.sin(u*TAU*2.05))
-    # Each stroke changes pitch with direction and speed.
-    s = np.cumsum(speed * (1770 + 378*drift(t, 25) + 190*np.sin(TAU*u))) / SR
+    # Use the original sequence for the fibres of the paper so the
+    # room impulse and every subsequent instrument keep their take.
+    graphite = .67*noise(t, 1050, 4380) + .3*noise(t, 4370, 7130)
+    fibre = .87*noise(t, 420, 835) + .49*noise(t, 1450*speed, 2140*speed)
+    friction = (1 + .32*drift(t,99) + .24*drift(t,311)) * (1 + .19*drift(t,37))
+    motion = speed * (1.12+.08*drift(t,25)+.21*np.sin(TAU*u))
+    path = np.cumsum(motion)
+    source = lead()
+    at = (start*SR*2.719) % (len(source)-path[-1]-1)
+    take = np.interp(at+path, np.arange(len(source)), source)
+    touch = np.sin(np.pi * u)**.64
     if travel is None:
         pan = .31 + .05*np.sin(TAU*u)
     else:
-        # Build pressure gradually on a single, uninterrupted line.
-        pressure *= smooth(2*u)
+        touch *= .73+.27*smooth(3*u)
         pan = travel[0] + (travel[1]-travel[0])*smooth(u)
-    print_sound(start, pressure*(graphite + fibers + .43*np.sin(TAU*s)), level-1, pan, .12)
+    dry = take/np.std(take) + .36*(graphite + fibre)*friction
+    print_sound(start, touch*dry, level-4.85, pan, .12)
 
 
 def pencil(start, durations):
