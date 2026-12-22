@@ -33,6 +33,7 @@ uniform sampler2D nearGlow;
 uniform sampler2D midGlow;
 uniform sampler2D air;
 uniform float open;
+uniform float emulsion;
 uniform float focus;
 uniform vec2 reciprocal;
 varying vec2 texel;
@@ -78,7 +79,7 @@ void main(){
   vec3 hot=max(c-.812,0.);
   c=min(c,.812)+.188*(1.-exp(-hot*5.32));
   float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
-  gl_FragColor=vec4(c+.0121*(grain-.5),1.);
+  gl_FragColor=vec4(mix(fig.rgb,c+.0121*(grain-.5),emulsion),1.);
 }`
 
 // Isolate hot pinpoints before scaling down. Averaging a fine bright
@@ -106,7 +107,7 @@ export class Lens{
     this.grade=new ShaderMaterial({vertexShader,fragmentShader:grade,depthTest:false,depthWrite:false,
       uniforms:{camera:{value:this.exposure.texture},nearGlow:{value:this.small[0].texture},
         midGlow:{value:this.small[1].texture},air:{value:this.small[2].texture},
-        reciprocal:{value:new Vector2()},open:{value:0},focus:{value:0}}})
+        reciprocal:{value:new Vector2()},open:{value:0},emulsion:{value:1},focus:{value:0}}})
     this.pass=new Mesh(new PlaneGeometry(),this.select)
     this.pass.frustumCulled=false
     this.scene.add(this.pass)
@@ -115,7 +116,7 @@ export class Lens{
     for(const [i,den] of [2,1,3,8,20].entries())this.targets[i].setSize(Math.ceil(w/den),Math.ceil(h/den))
     this.grade.uniforms.reciprocal.value.set(1/w,1/h)
   }
-  finish(renderer:WebGLRenderer,open:number,focus:number){
+  finish(renderer:WebGLRenderer,open:number,focus:number,emulsion=1){
     this.pass.material=this.select
     let source=this.exposure
     for(const dest of this.small){
@@ -127,6 +128,7 @@ export class Lens{
       source=dest
     }
     this.pass.material=this.grade
+    this.grade.uniforms.emulsion.value=emulsion
     this.grade.uniforms.open.value=open
     this.grade.uniforms.focus.value=focus
     renderer.setRenderTarget(null)

@@ -64,7 +64,7 @@ export class Night implements Stage{
   private plates:Texture[]
   private paint:ShaderMaterial
   private basin:Mesh
-  private lens:Lens
+  readonly lens:Lens
   private mallet:Mallet
   private carillon:Carillon
   private express:Express
@@ -115,11 +115,15 @@ export class Night implements Stage{
     parent.add(m)
     return m
   }
-  prepare(t:number,w:number,h:number,low=false){
+  resize(w:number,h:number){
     const u=this.uniforms
     if(u.screen.value.x!==w||u.screen.value.y!==h){
       this.renderer.setSize(w,h,false);this.lens.resize(w,h);u.screen.value.set(w,h)
     }
+  }
+  prepare(t:number,w:number,h:number,low=false){
+    const u=this.uniforms
+    this.resize(w,h)
     place(this.camera,t,w/h)
     u.low.value=Number(low)
     u.time.value=t
