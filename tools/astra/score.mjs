@@ -6,7 +6,7 @@ import {extname} from 'node:path'
 import {assets} from '../../src/overture/paint.ts'
 
 const {output}=await build({logLevel:'warn',build:{
-  copyPublicDir:false,write:false,rollupOptions:{input:'src/astra/score/view.ts'}
+  copyPublicDir:false,write:false,rollupOptions:{input:'src/astra/score/standalone.ts'}
 }})
 if(output.length!==1||output[0].type!=='chunk')throw new Error('Expected one listening room bundle')
 const js=output[0].code.replace(/<\/script/gi,'<\\/script')
@@ -22,6 +22,7 @@ const style=words('tools/astra/score.css').replace(/url\('\/(fonts\/[\w.-]+)'\)/
 const credits=words('art/astra/credit.txt').trim().replace(/https:\/\/[^ ,.]+(?:\.[^ ,.]+)*/g,url=>'<a href="'+url+'" target="_blank" rel="noreferrer">'+url+'</a>')
 const license=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt']
 const body=words('tools/astra/score.html')
+  .replace('<!-- panel -->',()=>words('src/astra/score/panel.html'))
   .replace('./brand/aatf.webp',art['brand/aatf.webp'])
   .replace('/* score.css */',()=>style)
   .replace('<!-- recording -->',()=>credits)

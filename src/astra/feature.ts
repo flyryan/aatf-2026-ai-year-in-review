@@ -1,5 +1,5 @@
 import {type C,type Paints,assets,sheet} from '../overture/paint.ts'
-import {loadCels} from '../overture/stream.ts'
+import {loadCels,streaming,decode} from '../overture/stream.ts'
 import {exposures} from './exposures.ts'
 import {PrintCut} from './prints.ts'
 import {Night} from './night.ts'
@@ -32,6 +32,9 @@ export class Astra{
 
   static async load(frame:HTMLCanvasElement){
     const [desk,atlas]=await Promise.all([loadCels('overture',assets),loadCels('astra',plates),document.fonts.ready])
+    // The listening room can be opened from any month, before the film
+    // scheduler has visited these plates.
+    if(streaming)await Promise.all([...Object.values(desk),...Object.values(atlas)].map(decode))
     const film=new Astra(frame,desk,atlas)
     if(film.fallback)await film.prints.prepare()
     return film
