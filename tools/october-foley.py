@@ -806,12 +806,43 @@ def column(f, at, span, db, side, size):
     seat(f, at+span, db+2.5, side, 186-72*size, .069+.023*size, .77)
 
 
+def feed(f, start, end, db, side):
+    # A pawl drags the paper on tooth by tooth, as fast as the picture
+    # moves it. The stock rustles more quietly behind it.
+    span = end-start
+    rustle = take("fibre", 1.12, 310, 5200, .22, .22+1.12*(span+.1))
+    f.add(start-.02, rustle, db-2.5, side, .03, .08, .06)
+    teeth = max(4, round(span/.055))
+    for i in range(1, teeth):
+        # Invert smoothstep: even spacing on the paper, uneven in time.
+        u = .5-np.sin(np.arcsin(1-2*i/teeth)/3)
+        f.add(start+span*u-.004, sample("switch", 1.42+.05*(i % 3), .01, .153, (900, 7600)),
+              db-4.5, side, .001, .02, .04)
+
+
 def filing(f):
-    f.add(146.76, take("card", 1.04), -24.3, (-.38, .34), .093, .13)
-    f.add(146.85, sample("sheet", .82, band=(161, 5710)), -27, (.42, -.34))
+    marks = cues()
+    # The shot opens on the filing, so let its pages settle first.
+    f.add(145.62, take("card", 1.04), -28.6, (-.2, -.08), .093, .13)
+    # A separate stroke for every digit. The second figure is keyed in
+    # faster. Each key bottoms out exactly when its cap does on screen.
+    down = (.064, .318, .982, 1.686, 1.924, 2.372, 2.574, 2.670, 3.094)
+    for i, ((at, pan), hit) in enumerate(zip(marks.keystrokes, down, strict=True)):
+        rate = .87+f.rng.uniform(-.04, .05)
+        cap = sample("typing", rate, hit-.015, hit+.09, (118, 5200))
+        f.add(at-.015/rate, cap, -22.4 if i < 4 else -24.2, .04+pan, .003, .03, .11)
+        f.thump(at, 148*rate, -32.5, .04+pan, .03)
     column(f, 148, 1, -27.5, -.29, 0)
     column(f, 149.5, 2.3, -26.4, .31, 1)
     f.thump(151.8, 68, -23.8, .27, .16)
+    for start, end, _ in marks.feeds:
+        feed(f, start, end, -31.5, .02)
+        # The type bar strikes the line as the paper stops.
+        small_switch(f, end, -30.5, .02, 1.15)
+    # One stroke on a small desk bell for the answer.
+    bell = marks.feeds[-1][1]
+    f.resonate(bell, 88, -23.2, .05, 1.7, sample("spark", 1.31, .121, .241, (700, 7200)),
+               [(1, 1, .52), (2.003, .34, .3), (2.76, .19, .2), (5.41, .08, .1)], .002)
     bloom(f, 150.67, 2.8, -31, (.21, -.21), [52, 59, 64, 69], .54)
 
 

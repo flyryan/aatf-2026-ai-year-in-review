@@ -772,7 +772,7 @@ Open a folder of simulated cases. Compare questions and tests per case, then tur
 
 > Anthropic’s first-half revenue grew fourteenfold in a year.
 
-Use the revenue numbers in Anthropic’s IPO filing to raise two brass columns to scale. *Unroll paper, then drive the two columns up from their brass mountings.* [Oct 26 · SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)
+Open on Anthropic’s S-1 leaning against an adding machine. Key in the revenue for each year, then turn the crank to raise its brass column to scale. The paper tape prints both figures and ends on “×14.” The light on the taller column becomes the first star of the next scene. *Press a key for every digit, then crank each column up from its brass mounting. Feed the tape and ring a small desk bell on “×14.”* [Oct 26 · SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)
 
 **18:17–18:27** · 10 seconds
 

@@ -18,7 +18,7 @@ import {firefly,jar,throughPage} from './firefly.ts'
 import {library} from './library.ts'
 import {strip,axis} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
-import {filing,till} from './filing.ts'
+import {filing,cover,crown} from './filing.ts'
 import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
 import {eth} from './folio.ts'
 import {auroralSilk} from './polar.ts'
@@ -79,8 +79,8 @@ function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
     case 'patient':afternoon(c,layer,w,h,u);break
-    case 'filing':through(subject,till(w,h,t),.085);break
-    case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
+    case 'filing':through(subject,cover(w,h,t),.085);break
+    case 'pandoc':through(crown(w,h,stageTime(next-1,time)),astrolabe(w,h,t),.31);break
     case 'eth':throughGlass(c,layer,w,h,t);break
     case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break

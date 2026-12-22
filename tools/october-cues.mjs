@@ -25,6 +25,7 @@ import {departure,edgeOn,delay} from '../src/october/leaf.ts'
 import {ignite,linked} from '../src/october/resonance.ts'
 import {answer,timeFor,pennant} from '../src/october/ribbons.ts'
 import {coverTurn,recall,returnCue,strike,revise} from '../src/october/recall.ts'
+import {keystrokes,feeds} from '../src/october/filing.ts'
 
 const returns=[0,1,2].map(i=>{
   const {ink,seal,fall,arrive}=returnCue(i)
@@ -75,6 +76,7 @@ const crest=times(papers.filter(p=>!p.hero).map(p=>{
   return [at,x,near]
 }))
 process.stdout.write(JSON.stringify({
+  keystrokes:keystrokes.map(({at,x})=>[at,(x-500)/500]),feeds,
   returns,coverTurn,scan,charges,wings,gleams,lights,closing,remaining,prompt,replies,transit,pen,settle,strike,revise,
   flip,dial:follow(187.57,189.48,agreement),
   landings,receipts:costs.map(p=>p.time),ticks:Array.from({length:50},(_,i)=>markTime(i)),
