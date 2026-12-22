@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import {feedback,merge,pin,position} from '../tools/scene-guide/notes.mjs'
+import {clock,feedback,merge,pin,position} from '../tools/scene-guide/notes.mjs'
 import {project,receiver} from '../tools/scene-guide/receiver.mjs'
 import {printFields} from '../tools/scene-guide/sections.mjs'
 
@@ -12,6 +12,16 @@ const guide={title:'October 2026',format:'Landscape',cut:'abc',duration:18000,sc
   {id:'orbit',number:2,title:'Orbit',start:13000,end:18000}
 ]}
 const note={...pin(guide,13.572),id:'one',updated:10,text:'Hold this frame.'}
+
+test('Scene times print exact downbeats and keep millisecond precision on notes',()=>{
+  assert.equal(clock(62000),'1:02')
+  assert.equal(clock(62400),'1:02.4')
+  assert.equal(clock(10010),'0:10.01')
+  assert.equal(clock(187200,true),'3:07.200')
+  const part={...guide,scenes:[{...guide.scenes[0],end:6400},{...guide.scenes[1],start:6400}]}
+  assert.equal(pin(part,6.399).scene,'launch')
+  assert.deepEqual([pin(part,6.4).scene,pin(part,6.4).offset],['orbit',0])
+})
 
 test('The October scene guide covers each shot and the poster comes from that shot',()=>{
   const read=file=>JSON.parse(readFileSync(new URL('../art/october/'+file+'.json',import.meta.url)))

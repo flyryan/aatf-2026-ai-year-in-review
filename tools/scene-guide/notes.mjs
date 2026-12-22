@@ -2,8 +2,9 @@
 // Milliseconds are relative to the cut being watched, never to the player UI.
 export function clock(ms, precise=false){
   const sec=Math.floor(ms/1000)
+  const fraction='.'+String(ms%1000).padStart(3,'0')
   return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+
-    (precise?'.'+String(ms%1000).padStart(3,'0'):'')
+    (precise?fraction:fraction.replace(/\.?0+$/,''))
 }
 export const number=n=>String(n).padStart(2,'0')
 export function sceneAt(scenes,ms){

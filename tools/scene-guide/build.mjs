@@ -43,7 +43,10 @@ for(const [i,shot] of shots.entries()){
   const link=desc.source?sources.find(s=>s.label===desc.source):sources[0]
   if(!link)throw Error('Check the source for '+id)
   const ref=link.url
-  if(!desc||story.film.order!==i+1||story.film.seconds!==end-start||!(desc.at>=0&&desc.at<end-start)||
+  // The outline measures whole seconds between rounded downbeats. Keep
+  // the fractional downbeats for thumbnails, chapter validation and notes.
+  const span=Math.round(end)-Math.round(start)
+  if(!desc||story.film.order!==i+1||story.film.seconds!==span||!(desc.at>=0&&desc.at<end-start)||
     !/^https?:/.test(ref)||probe.chapters.length&&Number(probe.chapters[i]?.start_time)!==start)
     throw Error('Check timing and source for '+id)
   const {merged}=desc

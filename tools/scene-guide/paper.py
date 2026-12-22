@@ -42,7 +42,8 @@ def register(name, face, weight=None):
 
 def clock(ms):
     mins, sec = divmod(ms // 1000, 60)
-    return f'{mins}:{sec:02}'
+    fraction = f'.{ms % 1000:03}'.rstrip('0').rstrip('.')
+    return f'{mins}:{sec:02}{fraction}'
 
 
 def image(data):
