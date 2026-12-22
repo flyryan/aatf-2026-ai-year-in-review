@@ -7,7 +7,7 @@ import {rim} from './hand.ts'
 import {framing,glassWindow} from './home.ts'
 import {tapArm} from './baton.ts'
 import {gliss,bead,scattering} from './shine.ts'
-import {hits,decay} from './cues.ts'
+import {hits,decay,bounce} from './cues.ts'
 
 const lip=rim.y,pool=lip+58
 const span=[-36,-17,1,19,36]
@@ -264,7 +264,7 @@ export class Listening{
       writingArm(c,p,dx,dy,18,true,false)
       spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
       head(c,p,1,hx,hy,angle,low,phone,undefined,gaze)
-      const shine=decay(rt,hits.reply,.57)*.27+decay(rt,hits.glass,.24)*.13+decay(rt,hits.return,.4)*.29
+      const shine=bounce(rt,hits.reply,.57)*.27+bounce(rt,hits.glass,.24)*.13+bounce(rt,hits.return,.4)*.29
       if(shine>.001){
         c.save();c.globalAlpha*=shine;c.globalCompositeOperation='screen'
         spot(c,394,290,423,364,'#ffdb82','#ffac4a84','#ff940600')

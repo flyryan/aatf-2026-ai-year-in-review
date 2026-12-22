@@ -1,3 +1,4 @@
+import {smooth} from '../stage/math.ts'
 import arrangement from '../../art/astra/pulse.json' with {type:'json'}
 
 // One sixteenth is 4,800 samples, or six frames of the 60 fps master.
@@ -24,6 +25,19 @@ export const cues:[number,string][]=[
   [51.2,'Back at the desk, the last drop lands on Skunky’s nose.'],
   [55.4,'The image travels along a strip of film.'],
 ]
+
+// The tiny contact spark is immediate. The much larger pool of light on
+// the desk and Skunky's face blooms over several frames. Let the previous
+// note decay while the next one starts, including the paired eighths.
+export function bounce(t:number,arrivals:readonly number[],tau:number){
+  let intensity=0
+  for(const at of arrivals){
+    const dt=t-at
+    if(dt<=0)break
+    intensity=Math.max(intensity,smooth(0,.082,dt)*Math.exp(-dt/tau))
+  }
+  return intensity
+}
 
 // Return no energy before an impact. In particular the windows must not
 // light up while the leading edge of the mallet is still in the air.

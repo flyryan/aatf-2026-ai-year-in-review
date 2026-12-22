@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {hits,pitches,duration,decay,cues,credit} from '../src/astra/cues.ts'
+import {hits,pitches,duration,decay,bounce,cues,credit} from '../src/astra/cues.ts'
 
 test('Astra stays inside a minute with sample- and frame-aligned impacts',()=>{
   assert.equal(duration,57.6)
@@ -15,6 +15,18 @@ test('Astra stays inside a minute with sample- and frame-aligned impacts',()=>{
   for(const [name,line] of Object.entries(pitches))assert.equal(hits[name].length,line.length)
   assert.equal(decay(0,hits.glass,1),0)
   assert.equal(decay(hits.glass[2],hits.glass,1),1)
+})
+
+test('The light on the desk rises after the contact and fades continuously',()=>{
+  for(const [notes,tau] of [[hits.return,.4],[hits.reply,.57],[hits.glass,.24]]){
+    for(const t of notes){
+      assert(bounce(t+.065,notes,tau)>.64)
+      assert(Math.abs(bounce(t+.0001,notes,tau)-bounce(t-.0001,notes,tau))<.001)
+    }
+    const start=notes[0]
+    assert.equal(bounce(start,notes,tau),0)
+    assert(bounce(start+1/60,notes,tau)<.11)
+  }
 })
 
 test('The whale answers the rhythm on the glass in double time values',()=>{
