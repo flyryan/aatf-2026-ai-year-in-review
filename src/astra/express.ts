@@ -5,6 +5,7 @@ import {headlamp,trackZ,rail,speed,type Pt} from './route.ts'
 import {locomotive,wheel,wheelBase,wheelRadius,runningLight} from './streamliner.ts'
 import {Sparks,aura,star,streak,dew,candle} from './sparks.ts'
 import type {Stage} from './night.ts'
+import {Plume} from './steam.ts'
 import {cone} from './beam.ts'
 
 const sep=13.677,frame=metal(0x27313c)
@@ -112,12 +113,14 @@ export function coupling(t:number,side:number){
 }
 
 export class Express{
+  private steam:Plume
   private train=new Group()
   private rods:Mesh[]=[]
   private links:Mesh[][]=[]
   private wheels:Mesh[][]=[]
   private sparks:Sparks
   constructor(stage:Stage){
+    this.steam=new Plume(stage)
     this.sparks=new Sparks(stage,1200,true,27)
     stage.scene.add(this.train)
     stage.part(locomotive(),this.train)
@@ -137,6 +140,7 @@ export class Express{
   }
   draw(t:number,low=false){
     const z=trackZ(t)
+    this.steam.draw(t,low)
     this.train.visible=t<43.3
     if(this.train.visible){
       this.train.position.set(0,rail,z)

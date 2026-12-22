@@ -60,7 +60,7 @@ def whistle(track):
         move(track, 15.8 + offset, signal, volume, .45)
     # A little steam rushes backwards in the wake of the rising keys.
     puff = cut(125211, 46.506, 47.215, .839, (.045, .24), (755, 11900))
-    move(track, 15.87, puff, .079)
+    move(track, positions()["valve"], puff, .079)
 
 
 def performance():

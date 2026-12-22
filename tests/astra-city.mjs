@@ -7,6 +7,7 @@ import {terminal,through,clearance,lanterns} from '../src/astra/station.ts'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
 import {bells,strings,headlamp,trackZ,rail,speed,place} from '../src/astra/route.ts'
+import {turn,valve,steam} from '../src/astra/steam.ts'
 import {angle,coupling,rodPosition} from '../src/astra/express.ts'
 import {locomotive,front,wheel,wheelBase,wheelRadius} from '../src/astra/streamliner.ts'
 import {wire} from '../src/astra/harp.ts'
@@ -168,6 +169,28 @@ test('The lamp follows the nose, the wheels do not slip, and the rod meets its p
       }
     }
   }
+})
+
+test('Steam releases at the grating, responds to each turn and drifts behind the engine',()=>{
+  assert(Math.abs(turn*speed-2*Math.PI*wheelRadius(2))<1e-9)
+  const grate=locomotive().xyz.filter((_,j)=>j%3===1)
+  const y=Math.max(...grate)
+  for(let k=0;k<100;k++){
+    const at=valve+k*.174,p=steam(at,0,k)
+    assert.equal(p.density,0)
+    assert(Math.abs(p.x)<.39&&Math.abs(p.y-rail-y)<.058)
+    assert(Math.abs(p.z-trackZ(at)-5.205)<.31)
+    let trail=0
+    for(let j=1;j<=115;j++){
+      const a=j/60,r=steam(at,a,k)
+      assert(r.y>rail+y&&r.y>p.y)
+      assert(r.z>trackZ(at+a)+4.9+trail)
+      trail=r.z-trackZ(at+a)-4.9
+      if(j===115)assert.equal(r.density,0)
+    }
+  }
+  const power=t=>steam(t,.08,10).density
+  assert(power(16)>power(16+turn)&&power(18*turn+16)>power(18.5*turn+16))
 })
 
 test('Every bridge string is fretted at the impact height and stays pinned to both anchors',()=>{
