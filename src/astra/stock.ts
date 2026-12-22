@@ -23,6 +23,9 @@ uniform sampler2D live;
 uniform sampler2D indexPrint;
 uniform sampler2D edges;
 uniform sampler2D intaglio;
+uniform sampler2D broadsheet;
+uniform float lensFocus;
+uniform float scan;
 uniform sampler2D grain;
 uniform float travel;
 uniform float shutter;
@@ -107,6 +110,19 @@ vec3 exposure(float number,vec2 st){
   if(looping<.5&&number>=6.){
     float matte=1.-smoothstep(.498,.501,max(abs(page.x),abs(page.y)));
     c=mix(vec3(.137,.113,.109),paper*vec3(1.14,1.09,1.015),matte);
+  }
+  if(lensFocus>=0.&&number>=8.){
+    vec2 p=vec2(clamp(uv,vec2(.0),vec2(1.)));
+    vec2 cell=vec2(mod(number-8.,2.),floor(mod(number-8.,4.)*.5));
+    vec2 offset=(cell+.008+.984*p)*.5;
+    // The optical gate hunts briefly for focus, then reads downward
+    // through the fixed frame. Bilinear mip sampling blurs only the ink.
+    float footprint=max(length(dFdx(offset)),length(dFdy(offset)));
+    float lod=log2(max(1.,footprint*1820.+lensFocus*17.));
+    vec3 printColor=textureLod(broadsheet,offset,lod).rgb;
+    float beam=exp(-sq(22.*(uv.y-scan)));
+    c=printColor*(.86+.157*smoothstep(-.01,.03,scan-uv.y))
+        +beam*(.18*cold+.04);
   }
   return c;
 }

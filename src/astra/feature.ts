@@ -4,7 +4,7 @@ import {exposures} from './exposures.ts'
 import {PrintCut} from './prints.ts'
 import {Night} from './night.ts'
 import {Listening} from './listen.ts'
-import {Reel} from './reel.ts'
+import {Reel,type ArchivePass} from './reel.ts'
 import {loopLength,rack,pull} from './roller.ts'
 import {duration,credit} from './cues.ts'
 import {titles,bylineOpacity} from './titles.ts'
@@ -177,6 +177,15 @@ export class Astra{
     }
     if(t<8.5)titles(c,t,!this.byline)
     this.last=t
+  }
+  // Keep the actual shafts and film live for the adjoining archive.
+  // The standalone take always stops at duration, regardless of this extension.
+  advance(t:number,extra:ArchivePass){
+    if(!this.reel||this.fallback)return false
+    this.last=this.still=-2
+    const {width:w,height:h}=this.c.canvas
+    this.c.drawImage(this.reel.render(duration+t,w,h,false,false,extra),0,0)
+    return true
   }
   dispose(){
     if(this.byline)this.byline.style.opacity='0'

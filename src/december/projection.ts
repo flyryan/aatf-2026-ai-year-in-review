@@ -26,7 +26,7 @@ export function project(s:Set,reel:Shot[],layer:()=>C,carry=false){
     dissolve(c,mix,()=>c.drawImage(q.canvas,0,0))
   }else shoot(s,reel[i])
   c.save()
-  falloff(c,w,h)
+  dissolve(c,low?1:ease(at.scanner,at.scanner+.46,t)+(t<at.scanner?1:0),()=>falloff(c,w,h))
   headline(c,w,h,t,low,carry)
   c.restore()
 }

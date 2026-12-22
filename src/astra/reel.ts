@@ -36,7 +36,14 @@ function picture(img:HTMLImageElement){
   return tex
 }
 
+// An adjoining scene can continue the physical strip beyond frame seven.
+// The original master and its loop do not supply an archive.
+export type ArchivePass={
+  image:HTMLCanvasElement,travel:number,speed:number,blur:number,scan:number,
+  aim:(camera:PerspectiveCamera,ratio:number)=>void
+}
 export class Reel{
+  private paper?:CanvasTexture
   private scene=new Scene()
   private camera=new PerspectiveCamera(30,1,.08,64)
   private material:ShaderMaterial
@@ -60,6 +67,7 @@ export class Reel{
     this.archive=picture(archive)
     this.material=new ShaderMaterial({vertexShader,fragmentShader,side:DoubleSide,uniforms:{
       grain:city.uniforms.paper,live:{value:this.plate},indexPrint:{value:this.wide},looping:{value:0},
+      broadsheet:{value:this.archive},lensFocus:{value:-1},scan:{value:-1},
       intaglio:{value:this.archive},edges:{value:this.label},pull:{value:0},tall:{value:0},shutter:{value:0},travel:{value:0},extent:{value:1},row:{value:1}
     }})
   }
@@ -97,17 +105,28 @@ export class Reel{
     }
     this.scene.add(new Mesh(threading(edge),this.material))
   }
-  render(t:number,w:number,h:number,low:boolean,loop=false){
+  render(t:number,w:number,h:number,low:boolean,loop=false,extra?:ArchivePass){
     const {city,scene,camera}=this
     const {renderer,lens}=city
     if(this.aspect!==w/h)this.fit(w/h)
     city.resize(w,h)
     const loader=aim(camera,t,w/h,low,loop)
-    const {pull,travel,shutter,looping}=this.material.uniforms
+    const {pull,travel,shutter,looping,broadsheet,lensFocus,scan}=this.material.uniforms
+    lensFocus.value=extra?.blur??-1
+    scan.value=extra?.scan??-1
+    if(extra){
+      if(this.paper?.image!==extra.image){
+        this.paper?.dispose()
+        const p=this.paper=new CanvasTexture(extra.image)
+        p.flipY=false;p.anisotropy=4
+        broadsheet.value=p
+      }
+      extra.aim(camera,w/h)
+    }
     looping.value=Number(loop)
     pull.value=loader
-    travel.value=feed(t,low,loop)
-    shutter.value=speed(t,low,loop)/96
+    travel.value=extra?.travel??feed(t,low,loop)
+    shutter.value=(extra?.speed??speed(t,low,loop))/96
     for(const drum of this.drums)drum.rotation.y=(pitch/2-travel.value)/radius
     renderer.info.reset()
     renderer.setRenderTarget(lens.exposure)
@@ -119,6 +138,6 @@ export class Reel{
   dispose(){
     this.clear()
     this.plate.dispose();this.wide.dispose();this.tall.dispose();this.archive.dispose()
-    this.label.dispose();this.material.dispose()
+    this.label.dispose();this.paper?.dispose();this.material.dispose()
   }
 }
