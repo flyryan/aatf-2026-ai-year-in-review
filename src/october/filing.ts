@@ -75,10 +75,8 @@ function rod(c:C,i:number,t:number){
     spot(c,x,458-h*.5,102,Math.max(38,h),'#ffb2404b','#d8872300')
   })
   c.restore()
-  const side= i?1:-1
   alpha(c,ease(.04,.88,rise),()=>{
-    const X=x+side*52,Y=y-16
-    edge(c,[x,y-1],[x+side*22,y-8],1.67,'#ffd381')
+    const X=x,Y=y-23
     star(c,x,y,5+9*glow)
     const anchor=Y-54
     label(c,String(2025+i),X,anchor,33,'#ffd48a','600 Jet','center')
