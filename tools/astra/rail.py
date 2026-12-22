@@ -45,10 +45,15 @@ def run(track):
     # In the source one exhaust beat lasts nearly twice as long as the
     # entire turn of the model's driving wheel. Keep the broader breath.
     period = positions()["wheel"]
-    exhaust = [cut(125211, s-.082, s+.31, 1.38, (.046, .117), (103, 4051))
+    exhaust = [cut(125211, s-.082, s+.31, 1.38, (.046, .117), (103, 6051))
                for s in [50.615, 51.20, 51.835, 52.415, 53.005]]
     for i in range(-10, 54):
-        move(track, hits["train"][0] + period*i - .058, exhaust[i % len(exhaust)], .056)
+        at = hits["train"][0] + period*i
+        # Rise out of the whistle for two bars. Make space as the keys
+        # double up, then let the harp take the lead on the bridge.
+        pressure = np.interp(at, [12,15,16,17,18.8,20.4,22.25,23.73,26.5,27.4,28.6,30,32],
+                             [.4,.82,.83,1,1,.9,.87,.47,.32,.39,.44,.22,0])
+        move(track, at - .058, exhaust[i % len(exhaust)], .056 + .061*pressure)
 
 
 def whistle(track):
@@ -60,7 +65,7 @@ def whistle(track):
         move(track, 15.8 + offset, signal, volume, .45)
     # A little steam rushes backwards in the wake of the rising keys.
     puff = cut(125211, 46.506, 47.215, .839, (.045, .24), (755, 11900))
-    move(track, positions()["valve"], puff, .079)
+    move(track, positions()["valve"], puff, .134)
 
 
 def performance():

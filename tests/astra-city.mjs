@@ -7,6 +7,7 @@ import {terminal,through,clearance,lanterns} from '../src/astra/station.ts'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
 import {bells,strings,headlamp,trackZ,rail,speed,place} from '../src/astra/route.ts'
+import {step} from '../src/astra/cues.ts'
 import {turn,valve,steam} from '../src/astra/steam.ts'
 import {angle,coupling,rodPosition} from '../src/astra/express.ts'
 import {locomotive,front,wheel,wheelBase,wheelRadius} from '../src/astra/streamliner.ts'
@@ -173,6 +174,12 @@ test('The lamp follows the nose, the wheels do not slip, and the rod meets its p
 
 test('Steam releases at the grating, responds to each turn and drifts behind the engine',()=>{
   assert(Math.abs(turn*speed-2*Math.PI*wheelRadius(2))<1e-9)
+  assert(Math.abs(turn-3*step)<1e-10)
+  for(let i=2;i<=4;i++){
+    const diameter=wheelRadius(i)*2
+    assert(diameter*1.034<wheelBase[3]-wheelBase[2])
+    assert(diameter*1.017<1.58)
+  }
   const grate=locomotive().xyz.filter((_,j)=>j%3===1)
   const y=Math.max(...grate)
   for(let k=0;k<100;k++){

@@ -4,7 +4,7 @@
 # ///
 """The locomotive enters from the left and falls back on the bridge."""
 import numpy as np
-from pulse import frames
+from pulse import frames, beat
 from positions import positions
 from rail import performance
 
@@ -12,7 +12,8 @@ train = performance()
 assert np.max(np.abs(train[:frames(12)])) < 1e-7
 assert np.max(np.abs(train[frames(34.8):])) < 1e-7
 assert len(positions()["axles"]) == 7
-assert .29 < positions()["wheel"] < .3
+assert abs(4*positions()["wheel"] - 3*beat) < 1e-10
+assert positions()["valve"] == 15.87
 
 
 def meter(t):

@@ -1,6 +1,7 @@
 import {mix,smooth,TAU} from '../stage/math.ts'
 import {Build,metal,champagne,light,copper,gold,black,iron,type Surface} from './build.ts'
-import type {Pt} from './route.ts'
+import {speed,type Pt} from './route.ts'
+import {step} from './cues.ts'
 
 // The June express in three dimensions. The local origin sits 2.25 m
 // ahead of the lamp on the rail head. All the brass striping runs across
@@ -282,7 +283,10 @@ export function locomotive(){
 }
 
 export const wheelBase=[3.982,4.861,6.866,8.487,10.108,11.693,12.758]
-export const wheelRadius=(i:number)=>i>=2&&i<=4?.746:i<2?.392:.42
+// Four exhaust strokes to three quarter notes. Pick the wheel diameter
+// from the speed, so it plays that rhythm without slipping on the rail.
+const driver=3*step*speed/TAU
+export const wheelRadius=(i:number)=>i>=2&&i<=4?driver:i<2?.392:.42
 
 export function wheel(r:number,dir:number){
   const b=new Build()

@@ -4,6 +4,8 @@
 
 The three taps in the first bar move from the pencil to the kettledrums. The five notes of the film's theme, D E F♯ A D, move from wood and glass into the city. They come back in a whale call three octaves below the glass. It takes twice as long to sing them. The violins play the notes in reverse above the whale. When the last drop gets back to Skunky the original rhythm fits in the glass again.
 
+The express plays a second rhythm. Its drivers have a circumference of 4.8 metres. At 16 metres per second, each wheel turns once in 0.3 seconds. Four puffs of steam fit into three beats. Every wheelset hits the rail joints every 6.4 metres, exactly once per beat. The same dimensions drive the animation and the recordings.
+
 ## Recording
 
 Start from the repository root, with the npm dependencies installed and FFmpeg, Python, Node and uv available. Reuse the instrument recordings from the previous chapters. The first four scripts verify cached recordings and fetch any missing files. The rest of the recording process writes into `working/december/astra/audio/`. The last mix also writes the AAC soundtrack to `public/astra/score.m4a`.
