@@ -203,6 +203,15 @@ export const office:Shot=(c,w,h,t,a)=>{
     spot(c,440,571,353,309,'#ffcb742f','#e78b0000')
   })
   telephone(c,returning?t-calledAt:-2,a)
+  // On a wide screen the phone sits under the headline. Leave that end
+  // of the desk unlit once the camera reaches the nameplate.
+  const across=returning?ease(4.8,6.7,t-calledAt):1
+  if(w/h>=1.12&&across>0){
+    c.save();c.globalAlpha*=across
+    c.fillStyle=tint(c,f.left,0,592,0,'#081929','#081929fc','#081929f4','#08192900')
+    c.fillRect(f.left,f.top,592-f.left,f.width*h/w)
+    c.restore()
+  }
   c.save()
   c.translate(...foot);c.scale(unit,unit);c.transform(1,slope,0,1,0,0)
   shadow(c,lift)

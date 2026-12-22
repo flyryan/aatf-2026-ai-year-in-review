@@ -177,7 +177,9 @@ export function dispatch(c:C,w:number,h:number,age:number,low:boolean,a:Art,pan=
   const cross=ease(9.54,12.94,t)
   if(cross){
     c.save();c.globalAlpha*=cross
-    c.fillStyle=tint(c,428,0,744,0,'#081826c5','#0917238c','#08152400')
+    // Take the lamp's light off the printed page. Its headline is over,
+    // and the paper now sits behind the next one.
+    c.fillStyle=tint(c,428,0,744,0,'#081826f7','#081725f2','#091723c4','#08152400')
     c.fillRect(f.left,f.top,746-f.left,f.width*f.h/f.w)
     c.restore()
   }

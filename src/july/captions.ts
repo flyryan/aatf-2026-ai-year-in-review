@@ -74,13 +74,17 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const x=.058*w,y=h*(small?.057:.1)
   c.save()
   if(!low)c.globalAlpha*=ease(.15,.78,t)
+  // The bright letter fills the frame on the way to its last signature.
+  // Double the backing so the names on it don't show between the lines.
+  const letter=low?0:windowed(t,61.5,62.25,63.6,64.2)
   // Keep the backing continuous through headline changes.
   if(small){
     // Hold the dark sky behind the last line as the bright city rises
     // into frame. Keep the same profile across all eleven headlines.
-    const end=y+size*10.54
+    const end=y+size*(10.54+1.1*letter)
     c.fillStyle=tint(c,0,y,0,end,sky,sky+'ff',sky+'f9',sky+'ed',sky+'cd',sky+'6a',sky+'00')
     c.fillRect(0,0,w,end)
+    if(letter){c.save();c.globalAlpha*=letter;c.fillRect(0,0,w,end);c.restore()}
   }else{
     // Keep the shading off the log and the leftmost glass panel.
     const screen=low?Number(at===july.trace||at===july.local):windowed(t,34.18,36.45,50.72,51.34)
@@ -88,7 +92,9 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     c.save();c.scale((.657-Math.max(.096*screen,.13*hall))*w,Math.max(.98*h,size*18.7))
     const g=c.createRadialGradient(.155,.24,.146,.131,.248,.723)
     for(const [s,a] of [[0,'ff'],[.27,'fa'],[.55,'d4'],[.79,'64'],[1,'00']] as const)g.addColorStop(s,sky+a)
-    c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()
+    c.fillStyle=g;c.fillRect(0,0,1,1.35)
+    if(letter){c.globalAlpha*=letter;c.fillRect(0,0,1,1.35)}
+    c.restore()
   }
   c.translate(x,y)
   c.globalAlpha*=opacity
