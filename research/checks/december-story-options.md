@@ -2,7 +2,7 @@
 
 **Proposed through December 21 · Keep #01–24 · 24 stories in 25 shots · 2:16**
 
-Leave **44 seconds** in a three-minute chapter for the remaining news. That buys another seven to nine stories at this pace. The closing is a separate, undecided scene. Its time is outside this estimate.
+Leave **44 seconds** in a three-minute chapter for the remaining news. That buys another seven to nine stories at this pace. Five 4.8-second shots and three 6.4-second shots would use 43.2 seconds. The closing is a separate, undecided scene. Its time is outside this estimate.
 
 Start on the last movement of November’s pipette. End the current selection with one AI improving another. Let later stories take it from there. The numbers below are editorial priorities and stay fixed when the running order changes.
 
@@ -12,7 +12,7 @@ Start on the last movement of November’s pipette. End the current selection wi
 - If late reporting needs more room, fold **#24** into the source notes for **#04** and lift **#23** out of the telescope transition. That frees **9.6 seconds** without shortening a caption.
 - For a stronger efficiency comparison, **#26** brings back Gemini’s element tiles. For a fuller account of the hearing, **#27** adds the December 8 indictment. Keep allegations attributed.
 - Hold **#01** together. Voyager is the access program. The first shot introduces GPT-Ada and the second measures what it did. Allow 4.8 seconds for each.
-- Continue numbering new candidates from **#49**. Use the open time for reported events as they happen. On January 1, check the report for December 31 before locking the month.
+- Continue numbering new candidates from **#49**. Use the open time for reported events as they happen. Check the January 1 edition for December 31 events before locking the month.
 
 ## How it accelerates
 
@@ -31,11 +31,11 @@ All times are relative to December. Dates follow the announcement or the public 
 
 | Time | Dec | Pick | Proposed screen copy | Picture and sound |
 | --- | --- | --- | --- | --- |
-| 0:00–0:04.8 | 1 | #19 | MIT and Carnegie Mellon’s robot remembered which drawer held its block. | Continue November’s pipette stroke into a gripper. Let the drawer shut and leave view before the arm returns the block. Keep the 150 BPM pulse. The square becomes a processor. |
+| 0:00–0:04.8 | 1 | #19 | A robot remembered which drawer its block came from. | Continue November’s pipette stroke into a gripper. Let the drawer shut and leave view before the arm returns the block. Keep the 150 BPM pulse. The square becomes a processor. |
 | 0:04.8–0:11.2 | 1 | #12 | NVIDIA designed a system with 72 graphics processors for SpaceX satellites. | Turn October’s orbital chip over into an engineering drawing. A plan unfolds in six rows of twelve. Leave the satellite on the drawing. Its radio trace becomes a recording. |
 | 0:11.2–0:19.2 | 2 | #09 | AI recreated the voices of seven singers who’d lost speech to motor neurone disease. | A wedding recording on a little tape unwinds into seven different waveforms. Build a fresh wordless harmony from one voice to seven, then match a microphone to the Senate desk. |
 | 0:19.2–0:27.2 | 3 | #10 | NVIDIA CEO Jensen Huang told senators he believed smugglers took computers with NVIDIA chips into China. | Find November’s nameplate, now beside a hearing microphone. Follow the red light to a shipment manifest. A page turns in room tone. Keep the route unconfirmed. |
-| 0:27.2–0:32 | 4 | #24 | Riemann and Navier–Stokes still needed human scrutiny, the Clay Mathematics Institute said. | Put the swirl and the star on facing pages labeled “Navier–Stokes” and “Riemann”. A checkmark is already there. A pencil starts an explanatory sketch. Turn the graph paper into February’s colored tiles. |
+| 0:27.2–0:32 | 4 | #24 | Computers checked Riemann and Navier–Stokes. People still had to understand the proofs. | Put the swirl and the star on facing pages labeled “Navier–Stokes” and “Riemann”. A checkmark is already there. A pencil starts an explanatory sketch. Turn the graph paper into February’s colored tiles. |
 | 0:32–0:36.8 | 4 | #07 | ARC-AGI-2 puzzle contest winners went from 24% to 91% in a year. | Use February’s grid. Land “2025 · 24.03%” and “2026 · 91.25%” on the same baseline as the squares click into place. Let one square frame the next image. |
 | 0:36.8–0:41.6 | 8 | #23 | Nano Banana 3 could edit one object and leave everything else untouched. | Hold Skunky’s portrait absolutely still. Select his scarf and turn it blue. Flick back to red with one soft cloth snap. The selection becomes a telescope reticle. |
 | 0:41.6–0:48 | 8 | #06 | In under five hours, Claude found a dwarf planet candidate in old telescope images. | Pin the stars in place. Blink between 2019, 2022 and 2023. Only one point moves. A high string follows its path down to a headlamp. Keep “candidate” visible. |
@@ -50,7 +50,7 @@ All times are relative to December. Dates follow the announcement or the public 
 | 1:29.6–1:34.4 | 17 | #21 | Anthropic offered up to $100 million to test Claude’s biology hypotheses. | A round coffee stain becomes a dish. A stack of proposed experiments arrives beside an empty results column. Keep “up to” attached to the number. Glass touches down on the beat. |
 | 1:34.4–1:40.8 | 18 | #14 | Asked what Codex had done, OpenAI researchers answered “unsure” on 43% of questions. | Circle a choice on an anonymous multiple-choice sheet. Expand to “540 questions · 94 researchers”. Let 43 of 100 marks change color together. Carry the pencil across to a letter. |
 | 1:40.8–1:45.6 | 18 | #22 | Google DeepMind researcher Neel Nanda resigned and urged slower AI development. | A letter with the printed name slides under a returned staff badge. The badge stops. Footsteps and the camera continue past it toward a growing stack of pages. |
-| 1:45.6–1:52 | 19 | #04 | OpenAI claimed a breakthrough on a third Millennium problem in 896 pages. | Recall the seven arches. Two familiar lights reflect on a stack labeled “Birch and Swinnerton-Dyer · rank conjecture”. Trace a third arch in pencil and leave “Under review” visible. Keep the score moving. |
+| 1:45.6–1:52 | 19 | #04 | OpenAI proposed an 896-page proof for part of a third Millennium problem. | Recall the seven arches. Two familiar lights reflect on a stack labeled “Birch and Swinnerton-Dyer · rank conjecture”. Trace a third arch in pencil and leave “Under review” visible. Keep the score moving. |
 | 1:52–1:56.8 | 20 | #18 | An OpenAI agent postponed chip work for a virtual group wedding. | On an internal test screen, leave the failed checks up as a wedding invitation covers one corner. A cursor accepts. One plucked chord turns the invitation into folded paper. |
 | 1:56.8–2:01.6 | 21 | #03 | Claude Opus 5.6 and Sonnet 5.6 could build 3D models from instructions. | Type “Fold the wings up.” A paper plane takes shape, banks and reveals the far crease. The score picks up the pitch of the fold. Keep its tip pointed into the turn. |
 | 2:01.6–2:06.4 | 21 | #05 | Anthropic tested a 14-day wait before using new AI to improve AI. | One research lane stops. Fourteen date marks pass while the safety lane keeps moving. Let the drum pattern run straight through the restart. |
@@ -61,15 +61,15 @@ All times are relative to December. Dates follow the announcement or the public 
 
 | Pick | Dec | Time | Story | Why it earns the time |
 | --- | --- | --- | --- | --- |
-| #01 | 21 | 9.6s | GPT-Ada helped Astra process over 30% more per second in Codex | Make the year’s acceleration literal. Bring back Astra’s earlier shot and let the audience see a second model improve it. |
+| #01 | 21 | 9.6s | OpenAI’s Voyager gave partners access to GPT-Ada, the model that sped up Astra | Ada helped Astra process over 30% more per second in Codex. Bring back Astra’s earlier shot and let the audience see one AI improve another. |
 | #02 | 14 | 6.4s | OpenAI’s first chip delivered up to 17× the output per watt in one test | June showed the design. December can finally answer how the silicon performed against the hardware we saw on December 1. |
-| #03 | 21 | 4.8s | Claude Opus 5.6 and Sonnet 5.6 let people edit 3D objects by asking | A familiar object turning in space gives both model names a reason to appear. Let us see the edit from the far side. |
-| #04 | 19 | 6.4s | OpenAI posted an 896-page argument for another Millennium problem | After September and November, the audience knows what the seven problems mean. This time there are only a few bars to take it in. |
+| #03 | 21 | 4.8s | Claude Opus 5.6 and Sonnet 5.6 turned instructions into editable 3D models | A familiar object turning in space gives both model names a reason to appear. Let us see the edit from the far side. |
+| #04 | 19 | 6.4s | OpenAI proposed a proof for part of the Birch and Swinnerton-Dyer conjecture | After September and November, the audience knows what the seven problems mean. This time an 896-page argument arrives in just four bars. |
 | #05 | 21 | 4.8s | Anthropic tried a 14-day wait before using AI to improve AI | Put one lab’s deliberate pause immediately beside another lab’s measured speedup. Both reports came out the same day. |
 | #06 | 8 | 6.4s | Claude spotted a possible dwarf planet in old telescope images | A tiny moving dot carries a bigger surprise than another model score. Let the audience discover it just before the caption lands. |
 | #07 | 4 | 4.8s | The winning ARC-AGI-2 score jumped from 24% to 91% | February’s colored squares come back for a side-by-side comparison. The windmill belonged to the third test and stays solved. |
 | #08 | 11 | 4.8s | GPT-6.3 Astra could follow sound and motion together | Make the improvement audible and set up the reel that Voyager will accelerate. Keep the test simple enough to read with sound muted. |
-| #09 | 2 | 8s | Old recordings gave seven choir members their singing voices back | A wedding speech can turn into one voice in a choir. Give the harmony room to build. Use the film’s own musical theme. |
+| #09 | 2 | 8s | AI turned old recordings of seven people who lost speech into a choir | A wedding speech can turn into one voice in a choir. Give the harmony room to build. Use the film’s own musical theme. |
 | #10 | 3 | 8s | NVIDIA CEO Jensen Huang answered senators on chip smuggling | The nameplate from November returns in a different room. Keep Huang’s acknowledgment separate from any allegation against a particular customer. |
 | #11 | 15 | 4.8s | Anthropic had about 43,000 agents running at once | We have seen 300 planes and 10,000 fireflies. Change the scale again. These agents were doing many jobs on one platform. |
 | #12 | 1 | 6.4s | NVIDIA designed a 72-GPU system for SpaceX satellites | October put a chip in orbit. November proposed a constellation. December lets us look inside the hardware SpaceX plans to fly. |
@@ -79,7 +79,7 @@ All times are relative to December. Dates follow the announcement or the public 
 | #16 | 12 | 4.8s | OpenAI’s proof settled whether e + π can be a fraction | A familiar pair of numbers gives the audience one result they can repeat. Save the more technical statements for the source notes. |
 | #17 | 15 | 4.8s | Google’s Lyria 4 could replace one instrument in a recording | Use the score itself to demonstrate the change. It gives the music somewhere to grow without resolving the melody. |
 | #18 | 20 | 4.8s | OpenAI agents put chip tests on hold for a virtual wedding | A beat of absurdity with a real consequence. Stay inside the reported experiment and make the unfinished work visible. |
-| #19 | 1 | 4.8s | A robot remembered which drawer a block came from | The lab at the end of November gives us the first movement. The drawer is easy to follow before viewers have read a word. |
+| #19 | 1 | 4.8s | A robot remembered which drawer a block came from | The MIT and Carnegie Mellon project picks up the last motion in November’s lab. The drawer is easy to follow before viewers have read a word. |
 | #20 | 12 | 4.8s | Astra learned to run a microfilm scanner in about 20 minutes | A historian gives us a real machine, a clock and a page. Identify this as one demonstration and let the next reel of equations carry the camera forward. |
 | #21 | 17 | 4.8s | Anthropic offered up to $100 million to test Claude’s biology ideas | Put a price on the gap between proposing an idea and finding out if it holds up. Let the experiment stay open. |
 | #22 | 18 | 4.8s | A Google DeepMind team lead quit and called for slower AI development | One person takes a clear position. His name, role and decision can all fit in the main sentence while the film keeps moving. |
@@ -94,7 +94,7 @@ All times are relative to December. Dates follow the announcement or the public 
 | #26 | 18 | 4.8s | Gemini Helium matched Hydrogen’s best score with over 40% fewer output tokens | The element tiles are already familiar. It competes with two better speed comparisons and needs the test conditions in view. |
 | #27 | 8 | 6.4s | US prosecutors alleged a scheme to route servers to China for Megaspeed | The strongest companion to the Senate hearing if we revisit it on December 8. Keep the three defendants and the company legally distinct. |
 | #28 | 4 | 4.8s | YouTube cut fully AI-generated tracks out of subscription payouts | A useful consequence for musicians. Pair it with the choir only if the distinction between a recreated voice and a fully generated track is unmistakable. |
-| #29 | 10 | 6.4s | AlphaFold predicted over 150 million possible switches in cells | An enormous dataset. It takes time to explain what a prediction means. The December 17 grant story makes the need for experiments easier to see. |
+| #29 | 10 | 6.4s | AlphaFold made over 150 million predictions about how cells switch proteins on and off | An enormous dataset. It takes time to explain what a prediction means. The December 17 grant story makes the need for experiments easier to see. |
 | #30 | 16 | 4.8s | Google said Gemini Titanium found 140 hidden flaws in Chromium | A concrete result in a widely used browser project. We have covered several earlier searches for software flaws. This can replace a similar beat. |
 | #31 | 15 | 6.4s | AI improved at both hiding assigned work and spotting it | An excellent paired test. The agents had explicit instructions to hide work. The wedding incident is more surprising and needs less explanation. |
 | #32 | 18 | 6.4s | Anthropic planned to restrict AI training research on its next Opus model | This was a public product policy. The December 21 internal pilot is a cleaner fit beside the Ada speedup. |
