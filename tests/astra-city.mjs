@@ -120,6 +120,28 @@ test('Bell lips coincide with the mallet, hang still until struck, and decay ind
   }
 })
 
+test('Each pane wraps toward the nose with an unbroken rim on each side of the express',()=>{
+  const b=locomotive()
+  const edges=[new Map(),new Map()]
+  let curved=0,flat=0
+  for(let i=0;i<b.xyz.length/3;i++){
+    if(b.pigment[4*i+3]!==16)continue
+    const [x,y]=b.xyz.slice(3*i,3*i+2)
+    const [u,v,width]=b.details.slice(3*i,3*i+3)
+    const [nx,,nz]=b.normals.slice(3*i,3*i+3)
+    assert(x*nx>0&&nz<=1e-6)
+    assert(u>=0&&u<=1&&v>=0&&v<=1)
+    if(width<0)flat++;else curved++
+    const set=edges[x<0?0:1]
+    if(!u&&!v)set.set(width,(set.get(width)||0)+1)
+    assert(Math.abs(y-(width<0?3.417-.914*v:3.804-.448*v))<1e-6)
+  }
+  assert.equal(curved,10*4*13)
+  assert.equal(flat,4*4)
+  assert.deepEqual(edges[0],edges[1])
+  assert.equal(Array.from(edges[0].values()).reduce((a,b)=>a+b),7)
+})
+
 test('The lamp follows the nose, the wheels do not slip, and the rod meets its pin through each revolution',()=>{
   const b=locomotive()
   check(b)

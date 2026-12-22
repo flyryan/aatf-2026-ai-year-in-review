@@ -103,25 +103,31 @@ function line(b:Build,y:number,lift:number,h:number,last:number,s:Surface,offset
 }
 
 function glass(b:Build,a:number,c:number,dir:number,curve=true){
-  // Inset glazing surrounded by the same rounded rectangle on a face
-  // twice curved. The small black contour is visible even on a phone.
-  function layer(s:Surface,margin:number,depth:number){
-    const point=(t:number,v:number):Pt=>{
-      const g=mix(a+margin,c-margin,t)
-      const y=mix(3.385+margin,3.785-margin,v)
-      return curve?nose(y,g*dir,depth):side(y,g,dir,depth)
-    }
-    let prev=point(0,0),last=point(0,1)
-    for(let i=1;i<=5;i++){
-      const p=point(i/5,0),q=point(i/5,1)
-      b.face(prev,last,q,p,s)
-      prev=p;last=q
+  // Follow the fairing exactly. The corners, brass, and rubber gasket
+  // belong to a single pane, so the far edge never slides over the glass.
+  const low=3.356,high=3.804
+  const patch=(u:number,y:number):Pt=>{
+    const v=mix(a,c,u)
+    return curve?nose(y,v*dir,.022):side(y,v,dir,.022)
+  }
+  const heights=[low,3.51,3.68,high],n=12
+  const pane:Surface=[0xffc565,16,(c-a)*(curve?1.398:1.)]
+  const start=b.xyz.length/3
+  for(const [j,y] of heights.entries()){
+    for(let i=0;i<=n;i++){
+      const u=i/n,here=patch(u,y),p=patch(u-.004,y),q=patch(u+.004,y)
+      const to=patch(u,y+.021),from=patch(u,y-.021)
+      const dx=q[0]-p[0],dz=q[2]-p[2],dy=(to[1]-from[1])
+      const normal:Pt=[dy*dz,(to[2]-from[2])*dx-(to[0]-from[0])*dz,-dy*dx]
+      const k=dir/Math.hypot(...normal)
+      b.vertex(here,normal.map(v=>v*k) as Pt,pane,u,1-(y-low)/(high-low))
+      if(i&&j){
+        const end=start+j*(n+1)+i,prev=end-n-1
+        if(dir>0)b.indices.push(prev-1,end-1,end,end,prev,prev-1)
+        else b.indices.push(prev-1,prev,end,end,end-1,prev-1)
+      }
     }
   }
-  layer(black,-.019,.029)
-  layer(gold,0,.05)
-  layer(inky,.03,.065)
-  layer(windowGold,.054,.084)
 }
 
 function lamps(b:Build){
@@ -150,11 +156,15 @@ function rearCab(b:Build){
     b.box(x,2.349,12.626,.041,2.261,1.107,inky)
     b.box(x+dir*.017,2.349,12.626,.053,2.171,.986,jade)
     for(const z of [12.63,11.637]){
-      b.box(x+dir*.041,2.96,z,.036,.929,.796,burnish)
-      b.box(x+dir*.053,2.96,z,.041,.892,.749,inky)
-      b.box(x+dir*.067,2.96,z,.041,.795,.681,windowGold)
+      const p=(side:number,top:number):Pt=>[x+dir*.066,2.96+top*.457,z+side*dir*.409]
+      b.face(p(1,-1),p(-1,-1),p(-1,1),p(1,1),[0xffc565,16,-.818])
     }
-    b.box(x+dir*.091,2.29,12.993,.069,.084,.192,gold)
+    for(const y of [2.03,2.521]){
+      b.bead(x+dir*.061,y,12.993,.074,.072,.071,burnish,8,6)
+      b.rod([x+dir*.063,y,12.993],[x+dir*.137,y,12.993],.033,gold)
+    }
+    b.rod([x+dir*.137,2.03,12.993],[x+dir*.137,2.521,12.993],.034,champagne)
+    b.box(x,1.142,12.63,.318,.123,1.162,inky,copper)
     for(const z of [11.3,13.336]){
       b.rod([x,1.359,z],[x,3.544,z],.033,gold)
       for(const y of [1.308,2.271,3.613])b.bead(x,y,z,.053,.067,.061,champagne,8,4)
@@ -227,8 +237,8 @@ export function locomotive(){
     glass(b,.064,.596,dir)
     glass(b,.703,1.143,dir)
     glass(b,1.245,1.527,dir)
-    glass(b,5.427,5.829,dir,false)
-    glass(b,5.929,6.37,dir,false)
+    glass(b,5.235,5.757,dir,false)
+    glass(b,5.855,6.37,dir,false)
     const x=dir*radius
     // Service rail, stanchions, fairing around the piston and vents.
     b.rod([x,3.072,5.754],[x,3.072,10.79],.044,gold)

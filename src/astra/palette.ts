@@ -170,6 +170,41 @@ vec3 bell(vec3 brass,vec3 N,vec3 V,float sun,float edge,float patina,float dt,bo
   coat+=vec3(1.,.77,.32)*pulseWave*(.36+ring*.47+stars*.5);
   return coat;
 }
+vec3 windscreen(vec2 uv,float width,vec3 N,vec3 V,float sun,float edge,float patina){
+  // UV distance is in metres. Keep the seals the same width around the
+  // narrow quarter windows and the wide forward panes.
+  bool coach=width<0.;
+  vec2 halfSize=vec2(.5*abs(width),coach?.457:.224);
+  vec2 location=(uv*2.-1.)*halfSize;
+  float corner=.086;
+  vec2 box=abs(location)-halfSize+corner;
+  float d=corner-length(max(box,0.))-min(max(box.x,box.y),0.);
+  float pixel=.55*max(fwidth(d),.003);
+  if(d<.0)discard;
+  vec3 seal=vec3(.043,.042,.069);
+  vec3 bright=vec3(1.,.807,.46);
+  vec3 trim=alloy(vec3(.984,.661,.339),N,V,sun,edge,patina);
+  float glint=pow(max(0.,1.-abs(d-.029)*49.),3.);
+  float band=smoothstep(.015-pixel,.015+pixel,d)*(1.-smoothstep(.043-pixel,.043+pixel,d));
+  vec3 surround=mix(seal,trim*.81+.49*bright*glint,band);
+  vec3 R=reflect(-V,N);
+  float u=dot(V,vec3(N.z,0.,-N.x));
+  float flare=location.x+.43*location.y+.44*u+.09*R.x;
+  float streak=1.-smoothstep(.035,.059,abs(flare+.025));
+  streak+=.76*(1.-smoothstep(.006,.012,abs(flare-.056)));
+  vec3 pane=mix(vec3(.279,.167,.166),vec3(1.106,.735,.259),.91*smoothstep(.079,.606,uv.y));
+  float spill=exp(-16.*abs(location.x-.147*u))*smoothstep(.36,.74,uv.y);
+  float brightSide=exp(-44.*abs(location.x+.249*u+.124));
+  pane+=vec3(1.,.716,.32)*(.151*spill+.112*brightSide);
+  pane*=.671+.358*smoothstep(.051,.093,d);
+  float buildings=pow(.5+.5*sin(2.3*world.z+19.*R.x),5.);
+  pane*=coach?.802:1.;
+  pane+=vec3(.192,.223,.268)*(.849*streak+.183*buildings+.31*edge);
+  pane+=vec3(.109,.141,.187)*smoothstep(.43,.82,R.y);
+  pane+=flash(time-15.8,.43)*vec3(.32,.238,.096);
+  pane*=1.-.064*smoothstep(.124,.193,location.y);
+  return mix(surround,pane,smoothstep(.055-pixel,.055+pixel,d));
+}
 void main(){
   if(reflected>.5&&world.y<-.035)discard;
   vec3 N=normalize(vN);
@@ -247,8 +282,10 @@ void main(){
     paint*=vec3(1.057,1.,.824)*(1.-join*.51);
   }else if(mode<13.5){
     float rolling=flash(time-15.8-(world.z-engine.z+1.99)/16.,.387);
-    float diagonal=.5+.5*sin(world.y*20.+(world.z-engine.z)*9.);
-    paint=c*(.78+rolling*.53+.052*diagonal+.03*patina)+vec3(.094,.123,.178)*edge;
+    vec3 R=reflect(-V,N);
+    float street=pow(.5+.5*cos(1.164*world.z+2.62*R.z+1.012*world.y),10.);
+    float shade=smoothstep(.02,.63,vDetail.y);
+    paint=c*(.55+.246*shade+rolling*.53+.022*patina)+vec3(.122,.161,.221)*(.77*edge+street);
   }else if(mode<14.5){
     float dt=time-tag;
     vec2 radial=vec2(world.x-3.57,world.z-(16.-tag)*16.);
@@ -278,6 +315,8 @@ void main(){
     vec3 copper=mix(vec3(1.,.571,.184),vec3(.471,.834,1.),step(.846,c.b));
     paint+=copper*(.467*switchOn+excite*(.597+pitch));
     paint+=vec3(1.,.94,.72)*flash(age,.044);
+  }else{
+    paint=windscreen(vDetail.xy,tag,N,V,sun,edge,patina);
   }
   // The leading note and headlamp carry their own pools of reflected
   // light. A surface facing away from them catches only a little bounce.
