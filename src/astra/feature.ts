@@ -4,7 +4,7 @@ import {exposures} from './exposures.ts'
 import {Night} from './night.ts'
 import {Listening} from './listen.ts'
 import {Reel} from './reel.ts'
-import {rack,pull} from './roller.ts'
+import {loopLength,rack,pull} from './roller.ts'
 import {duration,credit} from './cues.ts'
 import {titles,bylineOpacity} from './titles.ts'
 
@@ -18,12 +18,13 @@ export class Astra{
   private readonly reel:Reel
   private readonly desk=sheet(1,1)
   private readonly cache=[{c:sheet(1,1),at:-2},{c:sheet(1,1),at:-2}]
-  private contact=-1
+  private contact=NaN
   private last=-1
   private warm=false
   private live=false
   private still=-1
   private master:boolean
+  private readonly loop:boolean
   private readonly byline?:HTMLElement
 
   static async load(frame:HTMLCanvasElement){
@@ -33,6 +34,7 @@ export class Astra{
   constructor(frame:HTMLCanvasElement,paints:Paints,imgs:Plates,master=new URLSearchParams(location.search).has('capture')){
     this.c=frame.getContext('2d',{alpha:false})!
     this.master=master
+    this.loop=master&&new URLSearchParams(location.search).has('loop')
     // The standalone viewer can lift the credit above its controls without
     // repainting the film. Exports and the chapter always print it in-frame.
     const overlay=frame.parentElement?.querySelector<HTMLElement>('[data-astra-credit]')
@@ -44,7 +46,8 @@ export class Astra{
   resize(w:number,h:number){
     const frame=this.c.canvas
     frame.width=w;frame.height=h
-    this.contact=this.last=this.still=-2
+    this.contact=NaN
+    this.last=this.still=-2
     for(const ref of this.cache)ref.at=-2
   }
   prepare(){
@@ -67,17 +70,21 @@ export class Astra{
   private draw(c:C,t:number){
     const {width:w,height:h}=c.canvas
     if(t>=pull){
-      const at=Math.min(rack,t)
+      // Between frames zero and six both live exposures are behind
+      // the drums. Reuse the same texture to run into the first pose.
+      const back=this.loop&&t>=rack+1.4
+      const at=back?t-loopLength:Math.min(rack,t)
       const d=this.desk
       if(d.canvas.width!==w||d.canvas.height!==h){
-        d.canvas.width=w;d.canvas.height=h;this.contact=-2
+        d.canvas.width=w;d.canvas.height=h;this.contact=NaN
       }
       if(this.contact!==at){
         d.fillStyle='#071426';d.fillRect(0,0,w,h)
-        this.room.draw(d,at,false)
+        this.room.draw(d,at,false,undefined,back)
+        if(back)titles(d,0)
         this.contact=at
       }
-      c.drawImage(this.reel.render(t,w,h,false),0,0)
+      c.drawImage(this.reel.render(t,w,h,false,this.loop),0,0)
       return
     }
     const inner=t>7.6&&t<51.7?this.city.render(t,w,h,false):undefined
@@ -119,7 +126,7 @@ export class Astra{
       this.draw(c,t)
       return
     }
-    t=Math.min(duration,t)
+    t=Math.min(this.loop?loopLength:duration,t)
     if(reduced){
       this.hold(t)
       this.live=false

@@ -1,6 +1,6 @@
 import {PerspectiveCamera} from 'three'
-import {mix,smooth,TAU} from '../stage/math.ts'
-import {hits} from './cues.ts'
+import {mix,sat,smooth,TAU} from '../stage/math.ts'
+import {duration,hits,step} from './cues.ts'
 import type {Pt} from './route.ts'
 
 // Eight perforations per image. Distances are measured along the stock,
@@ -10,6 +10,8 @@ export const stride=perfs*pitch,windowLength=stride-.116
 export const axle=9*pitch,radius=teeth*pitch/TAU
 export const rack=hits.film[0]
 export const pull=rack-.38
+const beat=step*4
+export const loopLength=duration+4*beat
 
 export function format(ratio:number){
   const tall=ratio<1
@@ -23,15 +25,20 @@ export function format(ratio:number){
 // Accelerate out of the first click in one quarter note, then cross the
 // centre of the gate on every successive frame line. Keep running into
 // the scanner shot, even at the last frame of the insert.
-export function feed(t:number,low=false){
-  const beat=hits.film[1]-rack
+export function feed(t:number,low=false,loop=false){
+  if(loop&&t>=duration){
+    // The screening loop gets an extra bar. Coast exactly one photogram
+    // in its first two beats, then register the film in the gate.
+    const u=Math.min(1,(t-duration)/(2*beat))
+    return stride*(5+2*(u-u*u*u*(1-.5*u)))
+  }
   const u=Math.max(0,(t-rack)/beat)
   const frames=u>=1?u-.5:u*u*u*(1-u*.5)
   return stride*(low?4.625+.075*frames:frames)
 }
 
-export function speed(t:number,low=false){
-  const beat=hits.film[1]-rack
+export function speed(t:number,low=false,loop=false){
+  if(loop&&t>=duration)return stride/beat*(1-smooth(0,2*beat,t-duration))
   return stride/beat*smooth(0,beat,t-rack)*(low?.075:1)
 }
 
@@ -44,10 +51,15 @@ export function thread(x:number,y:number):Pt{
   return [sign*(axle+Math.sin(a)*radius),y,radius*(Math.cos(a)-1)-more]
 }
 
-export function aim(camera:PerspectiveCamera,t:number,ratio:number,low=false){
+export function aim(camera:PerspectiveCamera,t:number,ratio:number,low=false,loop=false){
   const {tall,picture}=format(ratio)
-  const p=low?.916:smooth(pull,56.83,t)
-  const late=low?0:smooth(55.9,58.39,t)
+  // At the end of the loop the camera is perpendicular to the stock
+  // again. The two other axes unwind as the desk fills the screen.
+  const left=sat((loopLength-t)/(loopLength-duration+.24))
+  const u=left**3*(10-15*left+6*left*left)
+  const back=loop?(3.24**u-1)/2.24:1
+  const p=low?.916:smooth(pull,56.83,t)*back
+  const late=low?0:smooth(55.9,58.39,t)*back
   const distance=mix(6.47,11.16,p)
   const v=(tall?.5*windowLength:picture)*(1+2.07*p+.182*late)
   camera.aspect=ratio

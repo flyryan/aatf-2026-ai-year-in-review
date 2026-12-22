@@ -193,7 +193,7 @@ function snowfall(c:C,t:number,phone:boolean){
   for(let i=1;i<=95;i++){
     const a=rand(i*3),alpha=rand(i*420)
     const x=(phone?312:405)+rand(i)*514-41*Math.sin(t*.55+a*55)
-    const y=((rand(i*58)+t*(.025+.036*a))%1)*557-169
+    const y=((rand(i*58)+t*(.025+.036*a)+1)%1)*557-169
     c.globalAlpha=.082+.22*alpha
     oval(c,x,y,.37+1.77*a,.38+1.77*a,'#caedff')
   }
@@ -203,9 +203,9 @@ function snowfall(c:C,t:number,phone:boolean){
 export class Listening{
   private reflected=sheet(390,468)
   constructor(private art:Paints){}
-  draw(c:C,t:number,low:boolean,city?:HTMLCanvasElement){
+  draw(c:C,t:number,low:boolean,city?:HTMLCanvasElement,preroll=false){
     const {width:w,height:h}=c.canvas
-    const aspect=w/h,phone=aspect<1.2,poster=t<0,out=t>40
+    const aspect=w/h,phone=aspect<1.2,poster=t<0&&!preroll,out=t>40
     const rt=poster?0:t,p=this.art
     const still=poster?-.01:rt
     const body=acting(still,low)
@@ -229,7 +229,7 @@ export class Listening{
       if(bottom>top+H){
         c.drawImage(room,0,room.height*.902,room.width,room.height*.098,left,top+H*.902,W,bottom-top-H*.902)
       }
-      if(!low)snowfall(c,Math.abs(t),phone)
+      if(!low)snowfall(c,poster?-t:t,phone)
       c.save();c.clip(new Path2D('M116 381 L1250 516 L1280 -197 L132 -197Z'))
       c.save();c.translate(814+dx*.2,488)
       c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()

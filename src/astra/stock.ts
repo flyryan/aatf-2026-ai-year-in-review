@@ -30,6 +30,7 @@ uniform float extent;
 uniform float row;
 uniform float tall;
 uniform float pull;
+uniform float looping;
 varying vec4 surface;
 varying vec2 along;
 varying vec3 vN;
@@ -92,17 +93,18 @@ vec3 exposure(float number,vec2 st){
   float stamp=number<0.?0.:min(number,5.);
   // The opening photogram shares an exact pixel grid with the desk,
   // including on the very first frame of the dolly.
+  if(looping>.5&&number>=6.)stamp=mod(number,6.);
   vec3 printed=textureGrad(indexPrint,(exposed+vec2(mod(stamp,3.),floor(stamp/3.)))/vec2(3.,2.),
               dFdx(uv)*dxy/vec2(3.,2.),dFdy(uv)*dxy/vec2(3.,2.)).rgb;
   vec3 desk=textureGrad(live,uv,dFdx(uv),dFdy(uv)).rgb;
-  vec3 c=number==0.?desk:printed;
+  vec3 c=number==0.||(looping>.5&&number==6.)?desk:printed;
   // The first page of the archive is an 1874 plate of a humpback
   // and a minke. The next photogram would be an enlarged detail.
   vec2 boxSize=min(vec2(1.),vec2(1.45/ratio,ratio/1.45));
   vec2 page=(uv-.5)/boxSize;
   if(number>=7.)page=page*.536+vec2(-.108,-.16);
   vec3 paper=texture2D(intaglio,clamp(page+.5,.0,1.)).rgb;
-  if(number>=6.){
+  if(looping<.5&&number>=6.){
     float matte=1.-smoothstep(.498,.501,max(abs(page.x),abs(page.y)));
     c=mix(vec3(.137,.113,.109),paper*vec3(1.14,1.09,1.015),matte);
   }
@@ -118,7 +120,8 @@ vec3 film(vec3 spec){
   vec2 perf=vec2(mod(u,.5)-.25,abs(v)-row);
   float d=box(perf,vec2(.151,.105),.034);
   float frame=box(gate,vec2(1.942,extent),.039*pull);
-  float exposed=1.-smoothstep(-.004,.004,frame);
+  float feather=mix(.00004,.004,smoothstep(0.,.08,pull));
+  float exposed=1.-smoothstep(-feather,feather,frame);
   vec3 c=exposure(f,st);
   // Print marks are physical on the moving stock, independent of the
   // camera. Only the sprocket holes expose the brass and lamps behind.

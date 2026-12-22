@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,PerspectiveCamera} from 'three'
-import {pitch,stride,teeth,axle,radius,format,aim,pull,rack,feed,speed,thread} from '../src/astra/roller.ts'
+import {pitch,stride,teeth,axle,radius,format,aim,pull,rack,feed,speed,thread,loopLength} from '../src/astra/roller.ts'
 import {drive,threading,flatbed} from '../src/astra/projector.ts'
 import {hits,duration} from '../src/astra/cues.ts'
 
@@ -29,6 +29,37 @@ test('Frame lines cross the light on all five beats, running on into the scanner
     const t=pull+f/60
     const actual=(feed(t+.00001,low)-feed(t-.00001,low))/.00002
     assert(Math.abs(speed(t,low)-actual)<1e-6)
+  }
+})
+
+test('The repeat print coasts to frame six and lands on the first pixel grid',()=>{
+  assert.equal(loopLength,59.2)
+  const pos=t=>feed(t,false,true)
+  const swap=pos(rack+1.4)
+  // Both desk frames lie beyond the eight-unit film mesh at the swap.
+  assert(swap>8+stride/2&&swap<6*stride-8-stride/2)
+  for(let f=0;f<=240;f++){
+    const t=loopLength-4+f/60
+    if(t<=duration)assert(Math.abs(pos(t)-feed(t))<1e-9)
+    const v=speed(t,false,true)
+    const actual=(pos(t+.00001)-pos(t-.00001))/.00002
+    assert(Math.abs(v-actual)<1e-6&&v>=0&&v<=10)
+    if(t>=loopLength-.8){
+      assert(Math.abs(pos(t)-6*stride)<1e-8)
+      assert(v<1e-8)
+    }
+  }
+  for(const ratio of [.414,9/16,1,4/3,16/9,2.4]){
+    const c=new PerspectiveCamera(),first=new PerspectiveCamera()
+    aim(first,pull,ratio)
+    let last=1
+    for(let f=0;f<=96;f++){
+      const glow=aim(c,duration+f/60,ratio,false,true)
+      assert(glow<=last&&glow>=0)
+      last=glow
+    }
+    assert(c.projectionMatrix.equals(first.projectionMatrix))
+    assert(c.matrixWorld.equals(first.matrixWorld))
   }
 })
 

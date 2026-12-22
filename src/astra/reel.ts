@@ -2,7 +2,7 @@ import {CanvasTexture,DoubleSide,Mesh,PerspectiveCamera,Scene,ShaderMaterial,Tex
 import {sheet,type as word} from '../overture/paint.ts'
 import {rand,smooth} from '../stage/math.ts'
 import type {Night} from './night.ts'
-import {aim,axle,feed,format,pitch,rack,radius,speed} from './roller.ts'
+import {aim,axle,feed,format,loopLength,pitch,rack,radius,speed} from './roller.ts'
 import {drive,flatbed,threading} from './projector.ts'
 import {vertexShader,fragmentShader} from './stock.ts'
 
@@ -57,7 +57,7 @@ export class Reel{
     this.tall=picture(tall)
     this.archive=picture(archive)
     this.material=new ShaderMaterial({vertexShader,fragmentShader,side:DoubleSide,uniforms:{
-      grain:city.uniforms.paper,live:{value:this.plate},indexPrint:{value:this.wide},
+      grain:city.uniforms.paper,live:{value:this.plate},indexPrint:{value:this.wide},looping:{value:0},
       intaglio:{value:this.archive},edges:{value:this.label},pull:{value:0},tall:{value:0},shutter:{value:0},travel:{value:0},extent:{value:1},row:{value:1}
     }})
   }
@@ -82,22 +82,24 @@ export class Reel{
     }
     this.scene.add(new Mesh(threading(edge),this.material))
   }
-  render(t:number,w:number,h:number,low:boolean){
+  render(t:number,w:number,h:number,low:boolean,loop=false){
     const {city,scene,camera}=this
     const {renderer,lens}=city
     if(this.aspect!==w/h)this.fit(w/h)
     city.resize(w,h)
-    const loader=aim(camera,t,w/h,low)
-    const {pull,travel,shutter}=this.material.uniforms
+    const loader=aim(camera,t,w/h,low,loop)
+    const {pull,travel,shutter,looping}=this.material.uniforms
+    looping.value=Number(loop)
     pull.value=loader
-    travel.value=feed(t,low)
-    shutter.value=speed(t,low)/96
+    travel.value=feed(t,low,loop)
+    shutter.value=speed(t,low,loop)/96
     this.plate.needsUpdate=true
     for(const drum of this.drums)drum.rotation.y=(pitch/2-travel.value)/radius
     renderer.info.reset()
     renderer.setRenderTarget(lens.exposure)
     renderer.render(scene,camera)
-    lens.finish(renderer,0,Math.min(w,h)*.0038*loader,smooth(rack-.15,rack+.55,t))
+    const emulsion=smooth(rack-.15,rack+.55,t)*(loop?1-smooth(loopLength-.81,loopLength,t):1)
+    lens.finish(renderer,0,Math.min(w,h)*.0038*loader,emulsion)
     return city.canvas
   }
   dispose(){
