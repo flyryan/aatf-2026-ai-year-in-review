@@ -71,20 +71,23 @@ try{
   assert.equal(await page.textContent('#message'),'')
   assert.equal(await page.locator('#passages button').count(),program.length)
   const note=()=>page.textContent('#note')
-  const frames=[[320,568],[375,667],[390,844],[568,320],[667,375],[844,390],[768,1024],[940,595],[1080,720],[1440,900],[1920,1080],[1280,720]]
+  const frames=[[320,568],[375,667],[390,844],[480,320],[568,320],[667,375],[844,390],[930,430],[1024,550],[1000,600],[1120,625],[768,1024],[940,595],[1080,720],[1440,900],[1920,1080],[1280,720]]
   for(const [width,height] of frames){
     await page.setViewportSize({width,height})
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
-    const {spill,overlap,below}=await page.evaluate(()=>{
+    const {spill,overlap,below,score}=await page.evaluate(()=>{
       const box=document.documentElement
       const play=document.getElementById('play')
       const elements=[...document.querySelectorAll('.controls button,fieldset label,#passages button,time,.length,#info')]
       const overlap=elements.filter(x=>x.clientWidth&&x.scrollWidth>x.clientWidth+1)
         .map(x=>x.id||x.textContent.trim().slice(-18))
-      return {spill:box.scrollWidth-innerWidth,overlap,below:play.getBoundingClientRect().bottom-innerHeight}
+      const score=document.getElementById('score').getBoundingClientRect()
+      return {spill:box.scrollWidth-innerWidth,overlap,below:play.getBoundingClientRect().bottom-innerHeight,
+        score:score.bottom-innerHeight}
     })
     assert.ok(spill<1.5,'Horizontal overflow at '+width)
     assert.ok(below<1.5,'Play below fold at '+width)
+    if(width>height)assert.ok(score<1.5,'Score below fold at '+width+' by '+score+' px')
     assert.deepEqual(overlap,[],'Check controls at '+width)
   }
   await page.click('#picture')
