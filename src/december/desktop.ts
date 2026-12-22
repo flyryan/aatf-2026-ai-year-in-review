@@ -1,7 +1,6 @@
 import {type C,type Set,edge,rect,brass,steel,enamel,bolt,cabinet,indicator,TAU,rand,spot,text,tint,halo,oval,
   line,paint,pen,dissolve,locate,cover,track,camera,bench,mix,ease,gold,pearl,cyan,sheet,windowed,pulse,specks,sparkle} from './stage.ts'
-import {chest,collar} from '../overture/arms.ts'
-import {head} from '../overture/face.ts'
+import {picture,spread,warm} from './layers.ts'
 import type {Paints} from '../overture/paint.ts'
 import {plane} from '../november/workshop/aircraft.ts'
 
@@ -53,63 +52,6 @@ function compare(c:C,t:number){
     if(v>0&&v<1)halo(c,-265+m*v*5.3,y+33,42,47,i?'cyan':'gold')
   }
 }
-let red:HTMLCanvasElement|undefined,blue:HTMLCanvasElement|undefined
-function portraitFrame(s:Set,change:boolean){
-  if(change&&blue)return blue
-  if(!change&&red)return red
-  const q=sheet(1450,1040)
-  const pic=s.a as Paints
-  q.scale(2,2);q.translate(-300,0)
-  q.drawImage(pic.studio,-109,-86,1243,712)
-  q.drawImage(pic.tail,719,84,425,425)
-  chest(q,0,0)
-  const material=sheet(760,500)
-  material.scale(2,2);material.translate(-490,-205)
-  collar(material,pic,0,0)
-  if(change){
-    // Re-shade only the silk. Keep ink lines, shadows and highlights
-    // stationary while the selection passes across the scarf.
-    const patch=material.getImageData(0,0,760,500)
-    for(let i=0;i<patch.data.length;i+=4){
-      const a=patch.data,r=a[i],g=a[i+1],b=a[i+2]
-      if(r-g<=18||r-b<=21)continue
-      const k=ease(18,64,r-g)
-      a[i]=mix(r,.48*b,k);a[i+1]=mix(g,.54*r+.43*g,k);a[i+2]=mix(b,r*.94+14,k)
-    }
-    material.putImageData(patch,0,0)
-  }
-  q.drawImage(material.canvas,490,205,380,250)
-  head(q,pic,-1,643,372,-.06,true,false)
-  if(change)blue=q.canvas
-  else red=q.canvas
-  return q.canvas
-}
-function photo(s:Set,t:number){
-  const {c}=s
-  rect(c,-324,-204,648,408,0,'#091a26')
-  c.save()
-  c.beginPath();c.rect(-323,-202,646,404);c.clip()
-  c.translate(-326,-217);c.scale(.904,.904)
-  c.drawImage(portraitFrame(s,false),0,0,725,520)
-  const u=ease(1.36,2.84,t)
-  if(u){
-    c.save();c.beginPath();c.rect(0,0,281+262*u,520);c.clip()
-    c.drawImage(portraitFrame(s,true),0,0,725,520);c.restore()
-  }
-  const path='M282 361Q339 400 455 322Q478 258 545 264Q533 285 514 299Q530 307 544 340Q489 352 468 325Q395 380 321 444Q297 411 282 361Z'
-  const alpha=windowed(t,.47,.9,2.78,3.14)
-  dissolve(c,alpha,()=>{
-    c.save()
-    c.setLineDash([9,6]);c.lineDashOffset=-t*44
-    paint(c,path,null,3,'#fffadc')
-    c.restore()
-  })
-  dissolve(c,windowed(t,.05,.32,2.76,3.23),()=>{
-    const x=292+234*u+74*(1-ease(.13,.83,t)),y=383-82*u+8*Math.sin(t*4.37)
-    halo(c,x,y,46,46,'cyan');sparkle(c,x,y,31,-.12)
-  })
-  c.restore()
-}
 function film(s:Set,t:number){
   const {c,a}=s
   c.save();c.beginPath();c.rect(-323,-202,646,404);c.clip()
@@ -127,11 +69,11 @@ function film(s:Set,t:number){
 // benchmark, then a moving picture followed by the scarf comparison.
 export function desktop(s:Set){
   const {c,t}=s
-  const v=ease(3.72,6.21,t),join=ease(9.51,11.83,t),edit=t-11.2
+  const v=ease(3.72,6.21,t),join=ease(9.51,11.83,t),edit=t-11.2,open=spread(edit)
   // Leave daylight between the last digit in Opus 4.6 and the bezel.
-  const z=.783+.406*(1-v)+.547*join+.24*ease(11.5,15.97,t)
-  const dx=(1-v+join)*168*z
-  c.save();camera(s,z/.783,dx,5-11*z)
+  const z=.783+.406*(1-v)+.547*join-.27*open+.9*ease(18.1,20.1,t)**2
+  const dx=(1-v+join)*168*z-46*open
+  c.save();camera(s,z/.783,dx,5-11*z+26*open)
   bench(s,'study',.724,134,.46,1.13)
   locate(s,.783)
   // Worktop, cable, and rubber feet stay together throughout the move.
@@ -148,11 +90,12 @@ export function desktop(s:Set){
   c.save()
   const screen=rect(c,-324,-203,648,406,8,'#030f1d',5,'#090f12')
   c.clip(screen)
+  if(t>8)warm(s.a as Paints)
   if(t<5.4)compare(c,t)
   dissolve(c,windowed(t,4.76,5.39,10.4,11.01),()=>film(s,t))
-  dissolve(c,ease(10.44,11,t),()=>photo(s,edit))
   pen(c,[[-315,-200],[-73,-200],[-309,124]],'#f1fcff0b')
   c.restore()
   indicator(c,309,218,6,1)
+  dissolve(c,ease(10.44,11,t),()=>picture(s,edit,screen))
   c.restore()
 }
