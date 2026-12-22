@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {PerspectiveCamera,Vector3} from 'three'
+import {Mesh,PerspectiveCamera,Vector3} from 'three'
 import {bells,keys,strings,drop,headlamp,point,place,landing,rail,trackZ} from '../src/astra/route.ts'
 import {hits} from '../src/astra/cues.ts'
 import {ball} from '../src/astra/mallet.ts'
 import {breach,shimmer} from '../src/astra/current.ts'
-import {deflection,keyCap} from '../src/astra/keys.ts'
+import {Build} from '../src/astra/build.ts'
+import {deflection,keyCap,flex,mode,nodeOffset,rack} from '../src/astra/keys.ts'
 
 test('Each carillon, train and bridge attack happens at contact in world space',()=>{
   for(const section of [bells,keys,strings]){
@@ -51,6 +52,51 @@ test('No key depresses early or misses the mallet, and lamp and drop stay distin
       const delta=point(ball(t)).project(c).sub(point(headlamp(t)).project(c))
       assert(Math.hypot(delta.x,delta.y/a)>.16)
     }
+  }
+})
+
+test('Sounding bars bend around fixed pins while the short rests stay below the arc',()=>{
+  const b=new Build()
+  rack(b,1.6,-126.4)
+  const pegs=new Set()
+  for(let i=0;i<b.xyz.length;i+=3){
+    const [x,y,z]=b.xyz.slice(i,i+3)
+    if(y>rail+.93)pegs.add(Math.round(z/3.2)+':'+Math.sign(x-3.57))
+  }
+  assert.equal(pegs.size,80)
+  for(let i=0;i<40;i++){
+    const z=-i*3.2,key=keys.find(k=>Math.abs(k.z-z)<1e-6)
+    for(const sign of [-1,1])assert(pegs.has(-i+':'+sign))
+    if(!key){
+      const impact=ball(16-z/16)
+      assert(impact[1]-.185>rail+.97+.5)
+      continue
+    }
+    const mesh=new Mesh(keyCap(key).geometry())
+    const p=mesh.geometry.getAttribute('position'),n=mesh.geometry.getAttribute('normal')
+    const rest=p.array.slice(),shading=n.array.slice()
+    const bend=flex(mesh,key.size)
+    const stroke=deflection(2/60)
+    bend(stroke)
+    const peak=p.array.slice()
+    const anchors=new Set()
+    for(let j=0;j<p.count;j++){
+      const x=p.getX(j),change=p.getY(j)-rest[3*j+1]
+      if(Math.abs(Math.abs(x)/key.size-nodeOffset)<1e-5){
+        assert(Math.abs(change)<1e-6)
+        anchors.add(Math.sign(x))
+      }
+      if(!x)assert(Math.abs(change-stroke)<1e-6)
+      assert(p.getY(j)+1.03>.704)
+      assert(Number.isFinite(n.getX(j)))
+    }
+    assert.equal(anchors.size,2)
+    assert(mode(0,key.size).y===1&&mode(.5*key.size,key.size).y<0)
+    bend(deflection(8/60));bend(stroke)
+    assert.deepEqual(p.array,peak)
+    bend(0)
+    assert.deepEqual(p.array,rest);assert.deepEqual(n.array,shading)
+    mesh.geometry.dispose();mesh.material.dispose()
   }
 })
 
