@@ -110,7 +110,7 @@ void main(){
   vec3 normal=normalize(nrm);
   vec3 view=normalize(cameraPosition-point);
   vec3 bounce=reflect(-view,normal);
-  float fresnel=pow(1.-abs(dot(view,normal)),1.55);
+  float fresnel=pow(max(0.,1.-abs(dot(view,normal))),1.55);
   float trace=pow(max(0.,dot(bounce,normalize(vec3(-.57,.73,.32)))),18.);
   float gleam=pow(max(0.,dot(bounce,normalize(vec3(.561,.372,-.73)))),14.);
   float crest=mix(.47,1.,.5+.5*sin(point.x*19.+point.z*19.+time*22.));
@@ -168,16 +168,17 @@ export class Splash{
       stage.scene.add(m)
       this.parts.push(m)
     }
-    this.dots=new Sparks(stage,1320,true)
+    this.dots=new Sparks(stage,1320,true,15)
   }
   draw(t:number,low:boolean){
     const d=t-hits.plunge[0]
     for(const m of this.parts)m.visible=d>=0&&d<1.79
     if(d>=0&&d<1.79){
       const p:Pt=[landing[0],.137,landing[2]]
-      const x=Math.exp(-d*5.28)
-      this.dots.dot(p,6.6,candle,.34*x,aura)
-      this.dots.dot(p,4.3,milk,1.01*x,star,.269)
+      // The little flare is gone by the time the jets have risen.
+      // Put it behind the leading rim of the water crown.
+      this.dots.dot(p,5.27,candle,.26*Math.exp(-d*9.72),aura)
+      this.dots.dot(p,3.72,milk,.806*Math.exp(-d*15.73),star,.269)
       // Flying pearls catch the same light as the crest.
       for(let j=1;j<(low?39:620);j++){
         const u=d-.119*rand(j*817)
@@ -187,7 +188,7 @@ export class Splash{
         const h=u*(.661+rand(j*174)*5.71-4.905*u)
         if(h<0)continue
         const pt:Pt=[p[0]+Math.cos(a)*v+.661*u,h,p[2]+Math.sin(a)*v-.281*u]
-        const intensity=(.383+.516*r)*smooth(0,.211,h)*(.41+.56*Math.sin(j+9*u)**2)
+        const intensity=(.338+.48*r)*smooth(0,.25,h)*(.325+.675*smooth(.06,.39,u))*(.41+.56*Math.sin(j+9*u)**2)
         const s=.03+.171*r**4
         this.dots.dot(pt,s,j%4===1?candle:dew,intensity,j%7===0?star:coreLight,a)
       }

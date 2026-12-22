@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import {withCamera} from './camera.mjs'
 import {PerspectiveCamera} from 'three'
-import {keys,place,point} from '../../src/astra/route.ts'
+import {keys,place,point,landing} from '../../src/astra/route.ts'
 import {ball} from '../../src/astra/mallet.ts'
 import {Swim} from '../../src/astra/swim.ts'
 import {waterIndex} from '../../src/astra/subsurface.ts'
@@ -59,6 +59,33 @@ await withCamera(async(page,check)=>{
     for(const {t,light,warm} of levels){
       assert(light>225&&warm>32,`${w}×${h} mallet lost at ${t}s (red ${light}, red minus blue ${warm})`)
     }
+    // How quickly do the highlights recover? A moment after the strike
+    // there should be transparent glassy water inside the crown.
+    const jets=[0,.1,.15,.2,.3].map(dt=>{
+      const t=hits.plunge[0]+dt
+      place(lens,t,w/h)
+      const p=point(landing).setY(.17+1.43*dt)
+      const q=p.clone().project(lens)
+      const r=.5*h*(.5+dt)*lens.projectionMatrix.elements[5]/-p.applyMatrix4(lens.matrixWorldInverse).z
+      return {t,x:Math.floor(w*(q.x+1)/2),y:Math.floor(h*(1-q.y)/2),r:Math.ceil(r)}
+    })
+    const whites=await page.evaluate(async({w,h,jets})=>{
+      const c=document.getElementById('screen').getContext('2d')
+      const levels=[]
+      for(const {t,x,y,r} of jets){
+        await window.capture(t,w,h)
+        const pixels=c.getImageData(x-r,y-r,2*r,2*r).data
+        let over=0
+        for(let j=0;j<pixels.length;j+=4){
+          if(Math.min(pixels[j],pixels[j+1],pixels[j+2])>246)over++
+        }
+        levels.push(over*4/pixels.length)
+      }
+      return levels
+    },{w,h,jets})
+    check()
+    assert(whites[0]>.4&&whites[1]<.24&&whites.slice(2).every(v=>v<.12),
+      `${w}×${h} check flare above the splash (${whites.join(', ')})`)
     const glows=await page.evaluate(async({w,h,images})=>{
       const film=document.getElementById('screen')
       const light=[]
@@ -93,5 +120,5 @@ await withCamera(async(page,check)=>{
     check()
     assert.deepEqual(bad,[],w+'×'+h+' black pixels around the station or trails')
   }
-  console.log('Gold on all '+keys.length+' keys. Trim, reflections and the submerged whale passed in both orientations.')
+  console.log('Gold on all '+keys.length+' keys. Trim, reflections, splash and the submerged whale passed in both orientations.')
 },process.argv[2])
