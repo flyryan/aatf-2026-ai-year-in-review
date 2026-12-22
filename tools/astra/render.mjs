@@ -6,21 +6,24 @@ import {existsSync,mkdirSync,readFileSync,renameSync,rmSync} from 'node:fs'
 import {parseArgs} from 'node:util'
 import {withCamera} from './camera.mjs'
 import {duration,cues} from '../../src/astra/cues.ts'
+import {loopLength} from '../../src/astra/roller.ts'
 
 const {values:v}=parseArgs({options:{
   proof:{type:'boolean'},portrait:{type:'boolean'},stills:{type:'boolean'},
-  offline:{type:'boolean'}
+  offline:{type:'boolean'},loop:{type:'boolean'}
 }})
 const out='working/december/astra/renders'
 mkdirSync(out,{recursive:true})
 const file='AATF-2026-Astra'
-const label=(v.portrait?'-Portrait':'')+(v.stills?'-Reduced':'')
+const label=(v.portrait?'-Portrait':'')+(v.stills?'-Reduced':'')+(v.loop?'-Loop':'')
 const destination=v.proof?out+'/Review'+label+'.mp4':file+label+'.mp4'
 const tmp=out+'/render'+label+'-'+process.pid+'.mp4'
-const rate=v.proof?30:60,n=duration*rate
+const span=v.loop?loopLength:duration
+const rate=v.proof?30:60,n=span*rate
 const [width,height]=v.proof?[1280,720]:[1920,1080]
 const [w,h]=v.portrait?[height,width]:[width,height]
-const track='working/december/astra/audio/City.wav'
+const track='working/december/astra/audio/'+(v.loop?'Loop':'City')+'.wav'
+if(v.loop&&!existsSync(track))throw new Error('Record the extra bar with tools/astra/loop.py first')
 if(!Number.isInteger(n))throw new Error('Duration must lie on a frame boundary')
 const mix=existsSync(track)?track:'public/astra/score.m4a'
 const video='scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,'+
@@ -31,8 +34,8 @@ const opts=['-nostdin','-loglevel','error','-y','-framerate',String(rate),'-f','
   '-vf',video,'-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709',
   '-c:v','libx264','-pix_fmt','yuv420p','-crf',v.proof?'18':'15','-preset',v.proof?'veryfast':'fast',
   '-force_key_frames',cues.slice(1).map(c=>c[0]).join(','),'-g',String(rate*2),
-  ...transcode?['-c:a','aac','-b:a','320k']:['-c:a','copy'],'-movflags','+faststart','-t',String(duration),
-  '-metadata','title=AATF’s 2026 AI Year in Review · The City That Answered',
+  ...transcode?['-c:a','aac','-b:a','320k']:['-c:a','copy'],'-movflags','+faststart','-t',String(span),
+  '-metadata','title=AATF’s 2026 AI Year in Review · The City That Answered'+(v.loop?' · Loop':''),
   '-metadata','comment='+readFileSync('art/astra/credit.txt','utf8').trim(),tmp]
 const began=Date.now()
 await withCamera(async(page,check)=>{
@@ -89,4 +92,4 @@ await withCamera(async(page,check)=>{
     if(child.exitCode===null)child.kill()
     rmSync(tmp,{force:true})
   }
-},v.offline?file+'.html':undefined)
+},v.offline?file+'.html':undefined,v.loop)

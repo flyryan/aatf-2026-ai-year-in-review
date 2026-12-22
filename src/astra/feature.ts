@@ -96,7 +96,7 @@ export class Astra{
   private hold(t:number){
     const {c,cache}=this
     const {width:w,height:h}=c.canvas
-    const {a,b,blend}=exposures(t)
+    const {a,b,blend}=exposures(t,this.loop)
     if(a===b&&this.still===a)return
     function resize(ctx:C){
       if(ctx.canvas.width===w&&ctx.canvas.height===h)return

@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url'
 
 // Render the same browser scene that receives the music in the player.
 // Local Vite is bound only to loopback. Pass an offline proof for QA.
-export async function withCamera(draw,offline){
+export async function withCamera(draw,offline,loop=false){
   let browser,server
   const errors=[]
   try{
@@ -22,7 +22,7 @@ export async function withCamera(draw,offline){
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,820))})
     page.on('response',r=>{if(!r.ok()&&r.status()!==304)errors.push(r.status()+' '+r.url().slice(0,78))})
-    await page.goto(url+'?capture',{waitUntil:'domcontentloaded'})
+    await page.goto(url+'?capture'+(loop?'&loop':''),{waitUntil:'domcontentloaded'})
     await page.waitForFunction(()=>window.capture!==undefined||document.body.innerText.includes('Reload film'))
     await page.evaluate(()=>document.fonts.ready)
     const check=()=>{if(errors.length)throw new Error(errors.splice(0,4).join('\n'))}

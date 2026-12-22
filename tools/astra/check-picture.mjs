@@ -2,11 +2,14 @@
 // blank handoff, freeze or accidental whole-frame flash after encoding.
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {duration,hits} from '../../src/astra/cues.ts'
+import {duration as chapter,hits} from '../../src/astra/cues.ts'
+import {loopLength} from '../../src/astra/roller.ts'
 
 const files=process.argv.slice(2)
 if(!files.length)files.push('AATF-2026-Astra.mp4')
 for(const path of files){
+  const loop=path.endsWith('-Loop.mp4')
+  const duration=loop?loopLength:chapter
   const {streams,format}=JSON.parse(execFileSync('ffprobe',['-v','error','-show_format','-show_streams','-of','json',path]))
   const [v,a]=streams
   const rate=Number(v.nb_frames)/duration
@@ -41,6 +44,13 @@ for(const path of files){
     prev=light
   }
   assert.ok(peak<16,'Large brightness jump between frames')
+  if(loop){
+    let d=0
+    const size=w*h
+    for(let j=0;j<size;j++)d+=Math.abs(bytes[j]-bytes[bytes.length-size+j])
+    assert.ok(d/size<1,'Jump at loop point')
+    console.log('Loop boundary mean luma difference',(d/size).toFixed(3),'/ 255')
+  }
   if(!path.includes('-Reduced'))assert.ok(least>.006,'Frozen frame')
   console.log(path,v.nb_frames,'frames verified. Peak change in mean luma',peak.toFixed(2),'/ 255')
 }

@@ -1,6 +1,6 @@
 import {smooth} from '../stage/math.ts'
 import {hits} from './cues.ts'
-import {rack} from './roller.ts'
+import {rack,loopLength} from './roller.ts'
 
 // The six positive prints on the outgoing filmstrip.
 export const prints=[8.31,10.87,20.19,26.63,36.70,46.29]
@@ -14,7 +14,11 @@ const stills=[
   [41,42.06], [43.59,43.946], [45.62,46.33], [48.54,49.99], [50.72,52.124],
   [53.37,53.642], [54.5,54.86], [rack,56.01], [56.57,57.598]
 ]
-export function exposures(t:number){
+export function exposures(t:number,loop=false){
+  if(loop&&t>=loopLength-.8){
+    const blend=smooth(loopLength-.8,loopLength-.16,t)
+    return {a:blend===1?loopLength:stills[stills.length-1][1],b:loopLength,blend}
+  }
   let j=stills.length-1
   while(j>0&&stills[j][0]>t)j--
   const [cut,next]=stills[j],prev=stills[Math.max(0,j-1)][1]
