@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync,createReadStream,statSync,writeFileSync,renameSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
-import {port,project} from './receiver.mjs'
+import {project} from './receiver.mjs'
 import {printFields} from './sections.mjs'
 import sharp from 'sharp'
 
@@ -83,7 +83,7 @@ for(const [tag,name] of Object.entries({bold:'Gotham-Bold.otf',black:'Gotham-Bla
 }
 const guide={id:month,title,format:'Landscape',cut,duration:Math.round(duration*1000),scenes,
   posterTime:scenes[0].start+Math.round(descriptions[scenes[0].id].at*1000),
-  target:'http://127.0.0.1:'+port+connection.url,key:connection.key}
+  target:'http://127.0.0.1:'+connection.port+connection.url,key:connection.key}
 const parts={fonts,title,poster,movie,chapter,brand:image('public/brand/aatf.webp'),credit:image('public/brand/trendai.svg'),
   pdf:current?'<a href="'+pdf+'">PDF outline</a>':'',
   style:local('guide.css'),data:JSON.stringify(guide).replaceAll('<','\\u003c'),

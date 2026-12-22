@@ -13,6 +13,18 @@ const guide={title:'October 2026',format:'Landscape',cut:'abc',duration:18000,sc
 ]}
 const note={...pin(guide,13.572),id:'one',updated:10,text:'Hold this frame.'}
 
+test('December and November can receive private notes at the same time',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'guide-pair-'))
+  try{
+    const before=project('november',dir),next=project('december',dir)
+    assert.equal(before.port,48326)
+    assert.notEqual(next.port,before.port)
+    assert.notEqual(next.key,before.key)
+    assert.notEqual(next.path,before.path)
+    assert.equal(project('december',dir).port,next.port)
+  }finally{rmSync(dir,{recursive:true,force:true})}
+})
+
 test('Scene times print exact downbeats and keep millisecond precision on notes',()=>{
   assert.equal(clock(62000),'1:02')
   assert.equal(clock(62400),'1:02.4')
