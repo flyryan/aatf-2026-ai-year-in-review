@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {PerspectiveCamera,Vector3} from 'three'
 import {bells,keys,strings,drop,headlamp,point,place,landing,rail,trackZ} from '../src/astra/route.ts'
 import {hits} from '../src/astra/cues.ts'
+import {ball} from '../src/astra/mallet.ts'
 
 test('Each carillon, train and bridge attack happens at contact in world space',()=>{
   for(const section of [bells,keys,strings]){
@@ -19,6 +20,16 @@ test('Each carillon, train and bridge attack happens at contact in world space',
   for(const {t,z} of keys)assert.equal(trackZ(t),z)
   for(const {contact:[,y],height} of strings)assert(y>rail&&y<rail+height)
   assert(point(drop(hits.plunge[0])).distanceTo(point(landing))<.00001)
+})
+
+test('The leading edge strikes the lip, then the top of each bar and the side of each cable',()=>{
+  for(const [parts,offset] of [[bells,[.196,0,0]],[keys,[0,.185,0]],[strings,[.216,0,0]]]){
+    for(const {t,contact} of parts){
+      const expected=point(contact).add(point(offset))
+      assert(point(ball(t)).distanceTo(expected)<.00001)
+    }
+  }
+  assert(point(ball(15.8)).distanceTo(point(headlamp(15.8)).add(point([0,0,-.184])))<1e-5)
 })
 
 test('The camera keeps a clear margin on all sides of the note over the entire flight',()=>{

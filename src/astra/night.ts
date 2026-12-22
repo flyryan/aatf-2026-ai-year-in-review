@@ -7,6 +7,7 @@ import {drop,headlamp,place} from './route.ts'
 import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
+import {Mallet} from './mallet.ts'
 import {Lens} from './lens.ts'
 import {snowdrift,lamplight} from './sparks.ts'
 import type {Build} from './build.ts'
@@ -55,6 +56,7 @@ export class Night implements Stage{
   private paint:ShaderMaterial
   private basin:Mesh
   private lens:Lens
+  private mallet:Mallet
   private opening=0
   constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
     this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
@@ -83,6 +85,7 @@ export class Night implements Stage{
     for(const district of town())this.part(district)
     for(const section of viaduct())this.part(section)
     lamplight(this);snowdrift(this)
+    this.mallet=new Mallet(this)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
@@ -107,6 +110,7 @@ export class Night implements Stage{
     u.current.value.set(33+7*q+3.1*Math.sin(q*6.28),-.9,-256-24*q)
     u.pulse.value=smooth(31.98,32.35,t)*(1-smooth(35.23,37.92,t))
     this.opening=smooth(32,38,t)
+    this.mallet.draw(t,this.camera.position,low)
   }
   render(t:number,w:number,h:number,low=false){
     this.prepare(t,w,h,low)

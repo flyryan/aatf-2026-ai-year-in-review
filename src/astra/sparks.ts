@@ -127,7 +127,7 @@ export function snowdrift(stage:Stage){
   const n=9600,b=new Sparks(stage,n,false,40)
   for(let i=1;i<=n;i++){
     const p:Pt=[48*rand(46*i),48*rand(57*i),48*rand(83*i)]
-    b.dot(p,.018+.057*rand(7*i)**1.75,0xc5e8ff,rand(33*i)*614+1,5)
+    b.dot(p,.022+.086*rand(7*i)**1.83,0xc5e8ff,rand(33*i)*614+1,5)
   }
   b.done()
 }
@@ -138,8 +138,8 @@ export function lamplight(stage:Stage){
     const bank=dir<0?-24:62,z0=dir<0?-437:-185
     for(let z=z0;z<132;z+=8){
       const p:Pt=[bank+.48*dir,6.11,z]
-      b.dot(p,4.63,candle,.55,aura)
-      b.dot(p,2.56,0xffc86b,.83)
+      b.dot(p,4.33,candle,.365,aura)
+      b.dot(p,2.56,0xffc86b,.674)
       b.dot(p,1.82,milk,.31,star,.07)
       b.dot([bank-.09*dir,1.93,z],.73,0xffce66,.4)
     }
