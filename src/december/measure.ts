@@ -123,6 +123,8 @@ function contact(c:C,t:number,y:number,row:number){
   })
   c.restore()
 }
+// Baselines of the two results, and the rule below their heading.
+export const rows=[-38,177],rule=-184
 export function jalapeno(s:Set){
   const {t,c,w,h,a}=s
   const z=track(t,[[-.5,2.75,-.23],[0,2.375,-.71],[1.22,.84,-.09],[3.15,.818,-.004],[5.1,.868,.055],[6.72,1.86,.77]])
@@ -139,12 +141,11 @@ export function jalapeno(s:Set){
   // One input supplies both paths. Model the conductive traces beneath
   // the chip, with identically timed pulses at the branch point.
   c.save();c.translate(33,0)
-  contact(c,t,-67,0)
-  contact(c,t,177,1)
+  rows.forEach((y,i)=>contact(c,t,y,i))
   c.restore()
   for(let i=-2;i<=2;i++){
     const x=-314+i*6
-    line(c,[x,-86],[x,196],2.4,'#f8d278')
+    line(c,[x,rows[0]-19],[x,rows[1]+19],2.4,'#f8d278')
   }
   const brightness=ease(.09,.67,t)
   c.drawImage(a.chip,-561,-66,268,268)
@@ -152,12 +153,12 @@ export function jalapeno(s:Set){
     halo(c,-426,69,112,119,'cyan')
     for(const side of [-1,1])for(let i=0;i<3;i++){
       const slot=(t*.82+.33*i)%1
-      const x=mix(-423,-314,ease(0,.5,slot)),y=66+side*133*ease(.5,1,slot)
+      const x=mix(-423,-314,ease(0,.5,slot)),y=69+side*108*ease(.5,1,slot)
       halo(c,x,y,29,25,'white');oval(c,x,y,5,5,'#fff7b9')
     }
   })
-  text(c,'Output per watt',26,-196,40,pearl,'900 Gotham','center')
-  line(c,[-213,-171],[274,-171],2,'#c19553')
+  text(c,'Output per watt',26,-207,42,pearl,'900 Gotham','center')
+  line(c,[-213,rule],[274,rule],2,'#c19553')
   text(c,'AgentX  ·  FP4',31,279,28,gold,'600 Jet','center')
   specks(c,t,24)
   c.restore()
