@@ -127,7 +127,7 @@ export class Night implements Stage{
     u.engine.value.set(...headlamp(t))
     u.spark.value=decay(t,strokes,.083)
     u.swell.value=smooth(34.05,37.4,t)*(.77+.23*decay(t,hits.song,.8))
-    u.whale.value.set(44+(t-35.2)*4.31,Math.min(34,(t-35.2)*3.42),-282-(t-35.2)*3.22)
+    u.whale.value.set(40,0,-280)
     u.current.value.set(...shimmer(t,2))
     u.pulse.value=smooth(31.98,32.35,t)*(1-smooth(35.23,37.92,t))
     this.opening=smooth(32,38,t)

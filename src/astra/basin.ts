@@ -38,7 +38,8 @@ void main(){
   vec2 soft=sin(p*vec2(.812,1.29)+p.yx*vec2(1.56,.76)+t*vec2(1.70,-1.17));
   vec2 disturb=ring(p,vec2(33.,-256.),t-32.,5.1)
     +.6*ring(p,vec2(33.,-256.),t-32.22,4.48)
-    +2.2*ring(p,vec2(40.,-280.),t-35.2,9.31);
+    +.93*ring(p,vec2(40.,-280.),t-35.2,8.32)
+    +.92*ring(p,vec2(39.2,-279.),t-35.36,7.7);
   float w=.5+grit(striation*vec2(.27,.588)-vec2(t*.03,t*.52));
   vec2 slow=vec2(.127*soft.x+.28*ripple+.069*soft.y,.217*soft.y+.13*ripple);
   vec2 shift=(slow+.25*layer+.165*fleck+disturb*.54)*vec2(.022,.073);

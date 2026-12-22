@@ -2,6 +2,8 @@ import {DoubleSide,Matrix4,Mesh,ShaderMaterial} from 'three'
 import {smooth} from '../stage/math.ts'
 import {singer} from './body.ts'
 import {skin,Swim} from './swim.ts'
+import {Spray} from './spray.ts'
+import {BowWave} from './surf.ts'
 import {answer,skyCoat} from './constellation.ts'
 import {common} from './palette.ts'
 import {decay,hits} from './cues.ts'
@@ -200,22 +202,28 @@ export class Singer{
   readonly swim=new Swim()
   readonly mesh:Mesh
   readonly uniforms
+  private bow:BowWave
+  private spray:Spray
   constructor(stage:Stage){
     const uniforms=this.uniforms={...stage.uniforms,joints:{value:this.swim.bones},
       shoulders:{value:new Matrix4()},lid:{value:0},voice:{value:0}}
     this.mesh=new Mesh(singer(),new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide}))
     this.mesh.frustumCulled=false
     stage.scene.add(this.mesh)
-    skyCoat(this)
+    this.spray=new Spray(stage,skyCoat(this))
+    this.bow=new BowWave(stage,this.mesh.geometry)
   }
   draw(t:number,low:boolean){
-    this.mesh.visible=t>=hits.breach[0]-.05
+    this.mesh.visible=t>=hits.breach[0]
+    if(this.mesh.visible)this.swim.pose(t)
+    this.spray.draw(t)
+    this.bow.draw(t,this.swim)
     if(!this.mesh.visible)return
-    this.swim.pose(t)
     const u=this.uniforms
     u.shoulders.value.copy(this.swim.bones[0]).invert()
     u.lid.value=smooth(36.849,36.996,t)*(1-smooth(37.055,37.278,t))
     u.voice.value=decay(t,hits.song,.62)*(low?.54:1)
     this.swim.send(u.whale.value,[.5,0,0])
+    u.whale.value.lerp(this.swim.position,1-smooth(35.2,37.2,t))
   }
 }

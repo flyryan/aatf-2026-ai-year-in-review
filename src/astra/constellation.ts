@@ -138,4 +138,5 @@ export function skyCoat(singer:Singer){
   }))
   effect.renderOrder=22;effect.frustumCulled=false
   singer.mesh.add(effect)
+  return effect.geometry
 }
