@@ -58,7 +58,7 @@ export interface Stage{
 const strokes=[...hits.bells,15.8,...hits.train,...hits.harp,...hits.plunge]
 const turn=new Matrix4().makeScale(1,-1,1)
 export class Night implements Stage{
-  readonly canvas=document.createElement('canvas')
+  readonly canvas:HTMLCanvasElement
   readonly scene=new Scene()
   // The only foreground snow disappears by 1.3 metres. Spending less
   // precision there separates the saloon windows 100 metres away.
@@ -82,8 +82,9 @@ export class Night implements Stage{
   private submerged:Submerged
   private seeThrough={value:0}
   private opening=0
-  constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
-    this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+  constructor(context:WebGL2RenderingContext,winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
+    this.canvas=context.canvas as HTMLCanvasElement
+    this.renderer=new WebGLRenderer({canvas:this.canvas,context,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     this.renderer.info.autoReset=false
     this.reflection.matrixWorldAutoUpdate=false
     this.reflection.matrixAutoUpdate=false

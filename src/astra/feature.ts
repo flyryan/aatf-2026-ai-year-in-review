@@ -1,6 +1,7 @@
 import {type C,type Paints,assets,sheet} from '../overture/paint.ts'
 import {loadCels} from '../overture/stream.ts'
 import {exposures} from './exposures.ts'
+import {PrintCut} from './prints.ts'
 import {Night} from './night.ts'
 import {Listening} from './listen.ts'
 import {Reel} from './reel.ts'
@@ -14,8 +15,10 @@ type Plates=Record<typeof plates[number],HTMLImageElement>
 export class Astra{
   private readonly c:C
   private readonly room:Listening
-  readonly city:Night
-  private readonly reel:Reel
+  readonly city?:Night
+  private readonly reel?:Reel
+  private readonly prints:PrintCut
+  private fallback=false
   private readonly desk=sheet(1,1)
   private readonly cache=[{c:sheet(1,1),at:-2},{c:sheet(1,1),at:-2}]
   private contact=NaN
@@ -29,7 +32,9 @@ export class Astra{
 
   static async load(frame:HTMLCanvasElement){
     const [desk,atlas]=await Promise.all([loadCels('overture',assets),loadCels('astra',plates),document.fonts.ready])
-    return new Astra(frame,desk,atlas)
+    const film=new Astra(frame,desk,atlas)
+    if(film.fallback)await film.prints.prepare()
+    return film
   }
   constructor(frame:HTMLCanvasElement,paints:Paints,imgs:Plates,master=new URLSearchParams(location.search).has('capture')){
     this.c=frame.getContext('2d',{alpha:false})!
@@ -40,9 +45,31 @@ export class Astra{
     const overlay=frame.parentElement?.querySelector<HTMLElement>('[data-astra-credit]')
     if(!master&&overlay){this.byline=overlay;overlay.textContent=credit}
     this.room=new Listening(paints)
-    this.city=new Night(imgs.winter,imgs.facades,imgs.ornament,master)
-    this.reel=new Reel(this.city,this.desk.canvas,imgs.frames,imgs['frames-phone'],imgs.plate)
+    this.prints=new PrintCut(imgs)
+    const target=document.createElement('canvas')
+    const gl=target.getContext('webgl2',{preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    if(gl){
+      this.city=new Night(gl,imgs.winter,imgs.facades,imgs.ornament,master)
+      this.reel=new Reel(this.city,this.desk.canvas,imgs.frames,imgs['frames-phone'],imgs.plate)
+      target.addEventListener('webglcontextlost',this.lost)
+      target.addEventListener('webglcontextrestored',this.restored)
+    }else this.select(true)
   }
+  private select(stills:boolean){
+    // A render job must fail loudly if it cannot produce a full take.
+    if(this.master&&stills)throw Error('The Astra master requires WebGL 2')
+    this.fallback=stills
+    this.c.canvas.toggleAttribute('data-astra-stills',stills)
+    this.still=this.last=-2
+    for(const ref of this.cache)ref.at=-2
+  }
+  private lost=()=>{
+    this.select(true)
+    void this.prints.prepare().then(()=>{
+      if(this.fallback)this.select(true)
+    },()=>{/* The six original photographs are still available. */})
+  }
+  private restored=()=>this.select(false)
   resize(w:number,h:number){
     const frame=this.c.canvas
     frame.width=w;frame.height=h
@@ -54,7 +81,7 @@ export class Astra{
     this.prepareNext(0)
   }
   prepareNext(t:number){
-    if(this.master||this.warm||t>7.61)return
+    if(this.master||this.warm||t>7.61||!this.city||!this.reel||this.fallback)return
     this.warm=true
     // compileAsync covers the visible materials but misses the reflection,
     // optical passes, skinning, live texture and projector. Exercise them
@@ -69,7 +96,11 @@ export class Astra{
   }
   private draw(c:C,t:number){
     const {width:w,height:h}=c.canvas
-    if(t>=pull){
+    if(this.fallback&&((t>7.6&&t<51.7)||t>=pull)){
+      this.prints.draw(c,t)
+      return
+    }
+    if(t>=pull&&this.reel){
       // Between frames zero and six both live exposures are behind
       // the drums. Reuse the same texture to run into the first pose.
       const back=this.loop&&t>=rack+1.4
@@ -87,7 +118,7 @@ export class Astra{
       c.drawImage(this.reel.render(t,w,h,false,this.loop),0,0)
       return
     }
-    const inner=t>7.6&&t<51.7?this.city.render(t,w,h,false):undefined
+    const inner=t>7.6&&t<51.7?this.city?.render(t,w,h,false):undefined
     if(t<9.6||t>48.84){
       c.fillStyle='#071426';c.fillRect(0,0,w,h)
       this.room.draw(c,t,false,inner)
@@ -127,7 +158,7 @@ export class Astra{
       return
     }
     t=Math.min(this.loop?loopLength:duration,t)
-    if(reduced){
+    if(reduced||this.fallback){
       this.hold(t)
       this.live=false
     }else{
@@ -141,8 +172,11 @@ export class Astra{
   }
   dispose(){
     if(this.byline)this.byline.style.opacity='0'
-    this.reel.dispose()
-    this.city.dispose()
+    this.city?.canvas.removeEventListener('webglcontextlost',this.lost)
+    this.city?.canvas.removeEventListener('webglcontextrestored',this.restored)
+    this.reel?.dispose()
+    this.city?.dispose()
+    this.c.canvas.removeAttribute('data-astra-stills')
     for(const {c} of this.cache)c.canvas.width=c.canvas.height=1
     this.desk.canvas.width=this.desk.canvas.height=1
   }
