@@ -30,8 +30,13 @@ const trace=(start,end,point)=>{
   })
 }
 const fixed=items=>items.map(({t,contact})=>trace(t,t+3,()=>contact))
+const perforations=loop=>Array.from({length:801},(_,i)=>{
+  const t=rack+i/200
+  return [round(t),feed(t,false,loop)/pitch]
+})
 console.log(JSON.stringify({
-  stock:Array.from({length:801},(_,i)=>[round(rack+i/200),feed(rack+i/200)/pitch]),
+  stock:perforations(false),
+  loop:perforations(true),
   train:trace(11,33,headlamp),
   wheel:turn,valve,
   axles:wheelBase.map(z=>z/speed),

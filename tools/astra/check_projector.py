@@ -21,3 +21,10 @@ spectrum = abs(np.fft.rfft(pressure*np.hanning(len(pressure)), n=10000))
 rate = 10 + np.argmax(spectrum[100:900])/10
 assert abs(rate-20) <= .2
 print(f"{rate:.1f} perforations/sec, eight per frame through the cut.")
+
+loop = performance(True)
+assert np.allclose(sprockets([57.6,58,58.4,59.2],True),[40,46.5,48,48])
+assert np.allclose(track[:frames(57.56)],loop[:frames(57.56)],atol=1e-7)
+assert np.max(np.abs(loop[frames(58.39):frames(58.42)])) > .12
+assert np.max(np.abs(loop[frames(59.16):])) < .0006
+print("Second print comes to rest on the eighth perforation. The latch closes at 58.4s.")
