@@ -12,7 +12,10 @@ export class Insert{
   private frame=sheet(1,1).canvas
   constructor(private art:Art){}
   private prepare(w:number,h:number){
-    if(!this.film)this.film=new Astra(this.frame,this.art as Paints,this.art as Stills)
+    if(!this.film){
+      this.film=new Astra(this.frame,this.art as Paints,this.art as Stills)
+      this.film.preparePrints()
+    }
     if(w!==this.frame.width||h!==this.frame.height){
       this.film.resize(w,h)
       this.page=undefined

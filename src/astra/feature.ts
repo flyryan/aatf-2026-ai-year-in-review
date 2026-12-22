@@ -9,7 +9,8 @@ import {loopLength,rack,pull} from './roller.ts'
 import {duration,credit} from './cues.ts'
 import {titles,bylineOpacity} from './titles.ts'
 
-export const plates=['winter','facades','ornament','frames','frames-phone','plate'] as const
+import {plates} from './plates.ts'
+export {plates}
 type Plates=Record<typeof plates[number],HTMLImageElement>
 
 export class Astra{
@@ -66,11 +67,14 @@ export class Astra{
     this.still=this.last=-2
     for(const ref of this.cache)ref.at=-2
   }
-  private lost=()=>{
-    this.select(true)
-    void this.prints.prepare().then(()=>{
+  preparePrints(){
+    if(this.fallback)void this.prints.prepare().then(()=>{
       if(this.fallback)this.select(true)
     },()=>{/* The six original photographs are still available. */})
+  }
+  private lost=()=>{
+    this.select(true)
+    this.preparePrints()
   }
   private restored=()=>this.select(false)
   resize(w:number,h:number){
