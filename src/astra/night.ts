@@ -8,6 +8,7 @@ import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
 import {shimmer,Current} from './current.ts'
+import {Singer} from './singer.ts'
 import {Splash} from './splash.ts'
 import {Harp} from './harp.ts'
 import {Keyboard} from './keys.ts'
@@ -69,6 +70,7 @@ export class Night implements Stage{
   private harp:Harp
   private splash:Splash
   private current:Current
+  private singer:Singer
   private opening=0
   constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
     this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
@@ -104,6 +106,7 @@ export class Night implements Stage{
     this.harp=new Harp(this)
     this.splash=new Splash(this)
     this.current=new Current(this)
+    this.singer=new Singer(this)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
@@ -135,6 +138,7 @@ export class Night implements Stage{
     this.harp.draw(t,low)
     this.splash.draw(t,low)
     this.current.draw(t,low)
+    this.singer.draw(t,low)
   }
   render(t:number,w:number,h:number,low=false){
     this.prepare(t,w,h,low)

@@ -1,7 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Vector3} from 'three'
-import {singer,eye,jointCount} from '../src/astra/body.ts'
+import {Vector3,PerspectiveCamera} from 'three'
+import {Swim,size,leading} from '../src/astra/swim.ts'
+import {singer,eye,jointCount,axle,finBase,finLength,finRest} from '../src/astra/body.ts'
+import {breach} from '../src/astra/current.ts'
+import {point,place} from '../src/astra/route.ts'
+import {hits} from '../src/astra/cues.ts'
 
 test('The compact whale has closed outward shells, even at the tips after quantizing',()=>{
   const mesh=singer()
@@ -35,4 +39,66 @@ test('The compact whale has closed outward shells, even at the tips after quanti
   assert(Math.abs(volumes.get(1)-volumes.get(2))<1e-6)
   assert(eye.z>1&&eye.x>3.2)
   mesh.dispose()
+})
+
+test('The first part of the whale to touch the water meets all five lights',()=>{
+  const swim=new Swim(),mesh=singer()
+  const {position:p,guide:g}=mesh.attributes
+  const t=hits.breach[0]
+  swim.pose(t)
+  assert(point(swim.at(leading)).distanceTo(point(breach))<.000001)
+  for(let i=0;i<p.count;i++){
+    const at=swim.at([p.getX(i),p.getY(i),p.getZ(i)],g.getW(i))
+    assert(at[1]<.00001)
+  }
+  assert(swim.pose(t-1/60).at(leading)[1]<-.1)
+  assert(swim.pose(t+1/60).at(leading)[1]>.1)
+  mesh.dispose()
+})
+
+test('The swimming spine keeps its length and both shoulders and eyes stay attached',()=>{
+  const swim=new Swim(),m=new Vector3()
+  for(let i=35*60;i<51.7*60;i++){
+    swim.pose(i/60)
+    let length=0
+    const previous=point(swim.at([axle,0,0]))
+    for(let j=1;j<=60;j++){
+      swim.send(m,[axle-j*9.8/60,0,0])
+      length+=m.distanceTo(previous)
+      previous.copy(m)
+    }
+    assert(Math.abs(length-9.8*size)<.01)
+    assert(Math.abs(point(swim.at(eye.toArray())).distanceTo(point(swim.at(leading)))-size*eye.distanceTo(point(leading)))<.0001)
+    for(const side of [-1,1]){
+      for(let j=0;j<finLength;j++){
+        const pos=finRest(side,Math.max(0,(j-.5)/(finLength-1)))
+        const current=finBase(side)+j
+        const root=j===0?0:current-1
+        assert(point(swim.at(pos,root)).distanceTo(point(swim.at(pos,current)))<1e-5)
+      }
+    }
+  }
+})
+
+test('The camera passes below the fin then reveals the whole animal in both formats',()=>{
+  const swim=new Swim(),camera=new PerspectiveCamera(65,1,.08,900)
+  const m=singer(),{position:p,guide:g}=m.attributes,pt=new Vector3()
+  let distance=Infinity
+  for(const a of [16/9,9/16]){
+    for(let i=35*60;i<=50.5*60;i+=3){
+      const t=i/60
+      swim.pose(t)
+      place(camera,t,a)
+      for(let j=0;j<p.count;j+=31){
+        swim.send(pt,[p.getX(j),p.getY(j),p.getZ(j)],g.getW(j))
+        distance=Math.min(distance,pt.distanceTo(camera.position))
+        if(t>=42.8){
+          pt.project(camera)
+          assert(Math.abs(pt.x)<.931&&Math.abs(pt.y)<.931,`clipped the singer at ${t}`)
+        }
+      }
+    }
+  }
+  assert(distance>3.32&&distance<3.64)
+  m.dispose()
 })
