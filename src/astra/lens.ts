@@ -128,7 +128,9 @@ export class Lens{
     this.mirror=new WebGLRenderTarget(1,1,{type})
     const samples=Math.min(renderer.capabilities.maxSamples,master?4:2)
     this.exposure=new WebGLRenderTarget(1,1,{type,samples})
-    this.small=[3,8,20].map(()=>new WebGLRenderTarget(1,1,{type,depthBuffer:false}))
+    // Before grading, the largest temporary surface doubles as the
+    // underwater camera. Only that surface needs a depth attachment.
+    this.small=[3,8,20].map((_,i)=>new WebGLRenderTarget(1,1,{type,depthBuffer:i===0}))
     this.targets=[this.mirror,this.exposure,...this.small]
     this.select=new ShaderMaterial({vertexShader,fragmentShader:down,depthTest:false,depthWrite:false,
       uniforms:{inputMap:{value:null},pitch:{value:new Vector2()},selectGlow:{value:1}}})

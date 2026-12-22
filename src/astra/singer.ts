@@ -9,6 +9,7 @@ import {Crown} from './crown.ts'
 import {Spray} from './spray.ts'
 import {BowWave} from './surf.ts'
 import {answer,skyCoat} from './constellation.ts'
+import {under} from './subsurface.ts'
 import {common} from './palette.ts'
 import {decay,hits} from './cues.ts'
 import type {Stage} from './night.ts'
@@ -227,7 +228,7 @@ export class Singer{
   }
   draw(t:number,low:boolean){
     this.mesh.visible=t>=hits.breach[0]
-    if(this.mesh.visible)this.swim.pose(t)
+    if(this.mesh.visible||under(t)>0)this.swim.pose(t)
     this.spray.draw(t)
     this.crown.draw(t,low)
     this.falls.draw(t,low)

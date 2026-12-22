@@ -5,6 +5,26 @@ import {withCamera} from './camera.mjs'
 import {PerspectiveCamera} from 'three'
 import {keys,place,point} from '../../src/astra/route.ts'
 import {ball} from '../../src/astra/mallet.ts'
+import {Swim} from '../../src/astra/swim.ts'
+import {waterIndex} from '../../src/astra/subsurface.ts'
+import {hits} from '../../src/astra/cues.ts'
+
+// Solve the ray independently by bisection. At this angle the submerged
+// throat appears much closer to the surface than straight projection.
+function throat(lens,t,w,h){
+  place(lens,t,w/h)
+  const v=point(new Swim().pose(t).at([5.7725,-.63806,.84167]))
+  const eye=lens.position
+  const distance=Math.hypot(v.x-eye.x,v.z-eye.z)
+  let a=0,b=distance
+  for(let i=0;i<28;i++){
+    const air=(a+b)*.5,water=distance-air
+    if(air/Math.hypot(air,eye.y)<waterIndex*water/Math.hypot(water,v.y))a=air
+    else b=air
+  }
+  const q=eye.clone().lerp(v,a/distance).setY(0).project(lens)
+  return {t,x:Math.round((q.x+1)*w/2),y:Math.round((1-q.y)*h/2)}
+}
 
 await withCamera(async(page,check)=>{
   for(const [w,h] of [[1220,686],[640,1138]]){
@@ -39,6 +59,21 @@ await withCamera(async(page,check)=>{
     for(const {t,light,warm} of levels){
       assert(light>225&&warm>32,`${w}×${h} mallet lost at ${t}s (red ${light}, red minus blue ${warm})`)
     }
+    const glows=await page.evaluate(async({w,h,images})=>{
+      const film=document.getElementById('screen')
+      const light=[]
+      for(const {t,x,y} of images){
+        await window.capture(t,w,h)
+        const d=film.getContext('2d').getImageData(x-9,y-6,19,13).data
+        let teal=0
+        for(let i=0;i<d.length;i+=4)teal+=d[i+1]-d[i]
+        light.push(teal*4/d.length)
+      }
+      return light
+    },{w,h,images:[-.354,-.223,-.111,0].map(dt=>throat(lens,hits.breach[0]+dt,w,h))})
+    check()
+    assert(glows.every(v=>v>34)&&Math.max(...glows)>70,
+      `${w}×${h} no light near refracted throat (${glows.join(', ')})`)
     const bad=await page.evaluate(async([w,h])=>{
       const film=document.getElementById('screen')
       const violations=[]
@@ -58,5 +93,5 @@ await withCamera(async(page,check)=>{
     check()
     assert.deepEqual(bad,[],w+'×'+h+' black pixels around the station or trails')
   }
-  console.log('Gold on all '+keys.length+' keys. Window trim and water held colour through the dive in both orientations.')
+  console.log('Gold on all '+keys.length+' keys. Trim, reflections and the submerged whale passed in both orientations.')
 },process.argv[2])

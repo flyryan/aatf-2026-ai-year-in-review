@@ -18,6 +18,8 @@ varying vec3 world;
 varying float depth;
 uniform vec2 screen;
 uniform sampler2D mirror;
+uniform sampler2D refracted;
+uniform float seeThrough;
 uniform vec3 current;
 uniform float pulse;
 vec2 ring(vec2 p,vec2 origin,float dt,float speed){
@@ -53,6 +55,14 @@ void main(){
   float away=smoothstep(22.,235.,depth);
   vec3 lake=vec3(.024,.078,.166)+.014*soft.y+w*vec3(.042,.066,.086);
   vec3 c=mix(lake,copy*vec3(.87,1.,1.1),.4+.48*fresnel);
+  if(seeThrough>0.){
+    vec2 q=uv-.58*shift;
+    vec2 f=vec2(.0023,.0041);
+    vec3 beyond=texture2D(refracted,q).rgb*.42;
+    beyond+=.145*(texture2D(refracted,q+f).rgb+texture2D(refracted,q-f).rgb
+      +texture2D(refracted,q+vec2(f.x,-f.y)).rgb+texture2D(refracted,q+vec2(-f.x,f.y)).rgb);
+    c+=beyond*seeThrough*(1.-.54*fresnel);
+  }
   c+=vec3(.196,.29,.473)*pow(max(0.,.46*layer+.39*fleck+.47*w+.09),6.)*(1.-away);
   c+=vec3(.19,.248,.312)*dot(disturb,disturb);
   float caustic=.73+.49*ripple+.35*layer+.54*fleck;

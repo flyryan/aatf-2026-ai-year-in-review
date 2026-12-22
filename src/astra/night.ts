@@ -2,6 +2,7 @@ import {WebGLRenderer,PerspectiveCamera,Scene,Mesh,Object3D,ShaderMaterial,Doubl
   DataTexture,RedFormat,RepeatWrapping,LinearFilter,LinearMipmapLinearFilter,PlaneGeometry,SphereGeometry,Matrix4,
   type BufferGeometry,type Material} from 'three'
 import {rand,smooth} from '../stage/math.ts'
+import {Submerged,under} from './subsurface.ts'
 import {decay,hits} from './cues.ts'
 import {drop,headlamp,place} from './route.ts'
 import {harbour} from './launch.ts'
@@ -78,6 +79,8 @@ export class Night implements Stage{
   private splash:Splash
   private current:Current
   private singer:Singer
+  private submerged:Submerged
+  private seeThrough={value:0}
   private opening=0
   constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
     this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
@@ -98,7 +101,8 @@ export class Night implements Stage{
     this.scene.add(starfield)
     this.basin=new Mesh(new PlaneGeometry(),new ShaderMaterial({
       vertexShader:basinVertex,fragmentShader:basinFragment,side:DoubleSide,
-      uniforms:{...u,mirror:{value:this.lens.mirror.texture}}
+      uniforms:{...u,mirror:{value:this.lens.mirror.texture},
+        refracted:{value:this.lens.small[0].texture},seeThrough:this.seeThrough}
     }))
     this.basin.frustumCulled=false
     this.basin.renderOrder=-20
@@ -115,6 +119,7 @@ export class Night implements Stage{
     this.splash=new Splash(this)
     this.current=new Current(this)
     this.singer=new Singer(this)
+    this.submerged=new Submerged(this.singer)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
@@ -166,6 +171,11 @@ export class Night implements Stage{
     renderer.setRenderTarget(lens.mirror)
     renderer.render(scene,r)
     u.reflected.value=0;this.basin.visible=true
+    this.seeThrough.value=under(t)
+    if(this.seeThrough.value>0){
+      renderer.setRenderTarget(lens.small[0])
+      renderer.render(this.submerged.scene,c)
+    }
     renderer.setRenderTarget(lens.exposure)
     renderer.render(scene,c)
     lens.finish(renderer,this.opening,Math.min(w,h)*.0047*(1-smooth(28,32,t)),1,optics(t,w/h))
@@ -181,6 +191,6 @@ export class Night implements Stage{
     for(const m of materials)m.dispose()
     for(const g of geometry)g.dispose()
     for(const p of this.plates)p.dispose()
-    this.lens.dispose();this.renderer.dispose()
+    this.submerged.dispose();this.lens.dispose();this.renderer.dispose()
   }
 }
