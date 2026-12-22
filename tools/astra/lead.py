@@ -51,6 +51,14 @@ def phrase(first, last):
 
 
 def verify():
+    # The sounding humpback is two octaves below the glass. Its spacing
+    # is double, so the five notes occupy twice as much screen time.
+    original = phrase(1, 3)
+    reply = phrase(28, 32)
+    assert len(original) == len(reply) == 5
+    for a,b in zip(original,reply):
+        assert a.midi - b.midi == 24
+        assert (b.q - reply[0].q) == 2*(a.q - original[0].q)
     for name, start, end in (("glass",1,3), ("reply",3,5), ("bells",6,10), ("crown",26,28),
                              ("song",28,32), ("return",32,34)):
         voice = phrase(start, end)

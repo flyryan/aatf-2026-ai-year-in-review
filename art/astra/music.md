@@ -2,7 +2,7 @@
 
 [The lead sheet](City.abc) is in concert pitch. One bar of four at 150 beats per minute takes 1.6 seconds. The 36 bars in the film take **57.6 seconds**. Two more carry the melody through the cut to the scanner. The music never changes speed.
 
-The three taps in the first bar move from the pencil to the kettledrums. The five notes of the film's theme, D E F♯ A D, move from wood and glass into the city. They come back in a whale call three octaves below the glass. It takes twice as long to sing them. The violins play the notes in reverse above the whale. When the last drop gets back to Skunky the original rhythm fits in the glass again.
+The three taps in the first bar move from the pencil to the kettledrums. The five notes of the film's theme, D E F♯ A D, move from wood and glass into the city. They come back in a whale call two octaves below the glass. It takes twice as long to sing them. The violins play the notes in reverse above the whale. When the last drop gets back to Skunky the original rhythm fits in the glass again.
 
 The express plays a second rhythm. Its drivers have a circumference of 4.8 metres. At 16 metres per second, each wheel turns once in 0.3 seconds. Four puffs of steam fit into three beats. Every wheelset hits the rail joints every 6.4 metres, exactly once per beat. The same dimensions drive the animation and the recordings.
 
