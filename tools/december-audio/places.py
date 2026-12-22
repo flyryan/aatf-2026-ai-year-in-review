@@ -20,7 +20,7 @@ cues = json.loads(subprocess.check_output([
     'node','--experimental-strip-types','tools/december-audio/cues.mjs'
 ],cwd=root))
 at = cues['at']
-assert cues['beat']==beat and at['astra']==62.4 and at['scanner']==120
+assert cues['beat']==beat and at['astra']==65.6 and at['scanner']==123.2
 
 
 @lru_cache(maxsize=30)
@@ -197,10 +197,26 @@ def technology(s):
     s.put(3.49,unit((body+.37*hiss)*fade(t,1.98,1.57)),-21,.47,.245)
     s.put(4.75,part('needle',.015,.35,1.3,eq=(583,8061)),-25,.3)
     s.cue('edit')
-    s.put(.51,part('switch',.034,.13,1.37,eq=(243,7095)),-19,.31)
-    s.hit(.556,71,-18,.29,.36,'harp')
-    s.put(1.37,part('twill',.4,2.128,1.17,(.14,.15)),-14,.28)
-    s.breath(1.38,1.73,731,7415,-21,.37,.54)
+    m = cues['layers']
+    s.put(m['select']-.03,part('switch',.034,.13,1.37,eq=(243,7095)),-18,.24)
+    s.hit(m['select'],71,-18,.24,.36,'harp')
+    # Four sheets leave the screen, each a little nearer than the last.
+    for i,key in enumerate((59,66,71,74)):
+        u = m['lift']+.1+.17*i
+        s.put(u,part('leaf',.191,.75,.86+.11*i,(.07,.13),(230,8800)),-15,.36-.13*i)
+        s.hit(u+.1,key,-19,.36-.13*i,.7,'harp',.9)
+    s.breath(m['lift'],1.15,240,3900,-22,.2,.6)
+    # A drop of blue lands on the scarf and the color runs through the silk.
+    s.put(m['paint']+.4,part('drops',.02,.3,1.21,(.002,.12),(300,7000)),-17,.16)
+    s.hit(m['paint']+.42,78,-18,.16,.9,'harp',1.1)
+    s.put(m['paint']+.45,part('twill',.4,1.42,1.3,(.1,.15)),-17,.2)
+    for i in range(6):
+        k = m['type']+.62*(i+.3)/6
+        s.put(k,part('tiles',.36,.44,1.32+.09*(i%3),(.001,.03),(380,8200)),-19,-.02+.035*i)
+    s.breath(m['clear']-.05,.95,900,7600,-20,.3,.4,.9)
+    s.hit(m['clear']+.24,83,-20,.3,.9,'harp',1.2)
+    s.put(m['join']+.5,part('stack',.766,1.054,.93),-14,.2)
+    s.hit(m['join']+.68,62,-18,.2,.55,'cello-pizz',.7)
     s.cue('planet')
     for i,x in enumerate(cues['survey']):
         pan = -.18+i*.31
@@ -264,9 +280,13 @@ def library(s):
     # confined to the start, the lever throw and the pull away.
     s.cue('lyria')
     s.put(.02,part('days',.155,.73,1.35,eq=(283,3647)),-23,.34)
-    s.put(2.988,part('dial',.26,.66,.915,eq=(177,4510)),-20,.2)
-    s.put(3.14,part('spring',.103,.287,1.27,eq=(90,1638)),-25,.04)
-    s.breath(5.63,.95,75,1045,-21,.29,.7)
+    # The lever goes over twice. Each throw answers in the next room.
+    for i,u in enumerate(cues['flips']):
+        s.put(u-.212,part('dial',.26,.66,.915+.12*i,eq=(177,4510)),-20,.2)
+        s.put(u-.06,part('spring',.103,.287,1.27+.1*i,eq=(90,1638)),-25,.04)
+    s.put(cues['flips'][1]-.02,part('switch',.02,.14,.74,eq=(110,6400)),-14,.12,.7)
+    s.breath(cues['flips'][1]-.62,.66,420,9400,-23,.1,.93,.8)
+    s.breath(8.95,.9,75,1045,-22,.29,.7)
 
     s.cue('agents')
     for i,(start,x,main) in enumerate(sorted(cues['windows'])):
@@ -280,6 +300,12 @@ def library(s):
         for k in range(3):
             s.put(start+.56+.39*k,resonance(key+12,.59,.041,hardness=.131),
                   -42-k,pan,.95)
+
+    # Each light sets a bell going on the roof where it comes down.
+    for i,(u,x) in enumerate(cues['landings']):
+        if u > 6.3:
+            continue
+        s.hit(u,[81,78,86,83,90,85][i%6],-23+.25*i,np.clip(x/900+.1,-.6,.7),.5,'harp',1.2)
 
 def cup_and_letter(s):
     from room import rim,pencil
@@ -295,29 +321,73 @@ def cup_and_letter(s):
                     (.045,.096),(385,10750))
         s.put(a+.021,drop,-15,.144,.31)
         s.put(b-.12,part('pipette',.855+i*.51,1.29+i*.51,.93+i*.102),-22,.166)
-    s.put(.84,part('reach',rate=1.06,eq=(229,5408)),-19,.34)
-    s.put(1.65,pencil(4,1.1),-18,.27)
-    s.put(1.62,part('dial',.63,1.378,.89,(.01,.066)), -16,.31)
-    s.put(1.765,part('espresso',.32,.798,.94,(.066,.082),(195,3870)),-19,.27)
-    s.put(2.44,rim(0,74),-17,.21)
-    s.put(2.5,part('wrist',rate=.846,eq=(220,5800)),-23,.36)
+    # The timer calls the first shot short and the second one good.
+    first,second = [b for _,b in cues['pulls']]
+    for j,key in enumerate((62,58)):
+        s.hit(first+.05+.13*j,key,-17,.2,.3,'felt',.5)
+    s.put(2.1,part('reach',rate=1.02,eq=(229,5408)),-18,.42)
+    s.put(2.86,part('wrist',.02,.35,1.1,eq=(255,4591)),-20,.36)
+    s.put(3.02,part('dial',.63,1.378,1.18,(.01,.066)),-14,.36)
+    s.put(3.2,part('espresso',.32,.798,.94,(.066,.082),(195,3870)),-18,.36)
+    s.put(3.72,part('switch',.02,.14,.93,eq=(130,6300)),-15,.36)
+    s.put(3.9,rim(0,74),-18,.14)
+    s.put(3.94,part('wrist',rate=.846,eq=(220,5800)),-23,.4)
+    for j,key in enumerate((69,74,78)):
+        s.hit(second+.05+.1*j,key,-17,.2,.8,'harp',.9)
+    s.breath(6.95,1.3,96,1240,-21,.12,.75,.8)
     s.cue('grants')
-    s.put(.415,rim(3,79),-18,.04,.77)
+    s.put(.1,rim(3,79),-20,.04,.9)
+    s.breath(-.05,1.5,180,3100,-20,.1,.28,1.)
+    # Each search runs up the line it draws and rings when it has the shape.
+    scales = [(62,64,66,69,71,74,76,78),(59,62,64,66,69,71,74,81),(55,59,62,66,69,74,78,83)]
+    for i,(a,b) in enumerate(cues['drawn']):
+        for j,key in enumerate(scales[i]):
+            u = a+(b-a)*(j+.4)/8
+            s.hit(u,key,-24+.45*j,-.16+.07*j,.3,'harp',.9)
+        s.put(b,resonance(scales[i][-1],1.3,.012,hardness=.3),-19,.1+.05*i,1.2)
+        s.hit(b,scales[i][0],-18,.1,.8,'violin-pizz',.9)
     for i,u in enumerate(cues['questions']):
-        pos = -.1+i*.12
+        pos = -.16+i*.22
         paper = part('card',.042+.114*i,.593+.114*i,1.+.05*i,(.13,.061),(334,8320))
-        s.put(u-.462,paper,-22,pos)
-        s.put(u,pencil(i,.8+.066*i,5340),-16,pos)
-    s.breath(3.55,1.33,226,2153,-21,.27,.58)
+        s.put(u-.5,paper,-19,pos)
+        s.put(u,part('stack',.766,1.02,1.02+.09*i),-14,pos)
+        s.hit(u,[50,57,62][i],-19,pos,.35,'cello-pizz')
+    # Hundreds more fall in behind them.
+    for i in range(22):
+        s.put(5.56+i*.068,part('sheet',.2,.36,1.3+.05*(i%5),(.01,.05),(600,9500)),
+              -28+s.rng.random()*3,-.25+.6*((i*7)%22)/22,.4)
+    u = cues['drop']
+    s.put(u-.95,part('pipette',.855,1.29,1.05),-22,.4)
+    s.put(u,part('drops',.02,.4,.92,(.002,.15),(240,8000)),-15,.38,.8)
+    s.hit(u+.02,81,-17,.38,1.2,'harp',1.2)
+    s.put(u+.04,rim(2,86),-23,.38,1.2)
+    s.breath(8.2,1.33,226,2153,-22,.27,.58)
     s.cue('oversight')
+    job = cues['job']
+    # A clean electronic sweep. The pictures land on wood, off the clock.
+    a,b = job['scan']
+    s.breath(a-.04,b-a+.14,900,5200,-25,.2,.5,.4)
+    for j,u in enumerate(cues['dropped']):
+        s.put(u,part('tiles',.36,.44,1.5,(.001,.03),(700,9000)),-23,-.05+.07*j)
+        s.put(u+.72,part('card',.796,1.02,.92+.06*(j%3),(.004,.08),(140,5200)),-17-.4*j,-.12+.09*j,.6)
+    for j,key in enumerate((74,81)):
+        s.hit(job['done']+.09*j,key,-17,.3,.5,'felt',.6)
+    s.put(job['form']+.05,part('leaf',.04,1.0,1.12),-14,.22)
+    # The pencil taps beside three answers before it checks the last box.
+    for j,u in enumerate((3.,3.32,3.62)):
+        s.put(u,part('press',.618,.74,1.5+.1*j,(.002,.05)),-20,.1)
+    s.put(job['mark'],pencil(4,1.2),-13,.1)
+    s.hit(job['mark']+.3,58,-18,.1,.4,'cello-pizz')
+    s.put(4.24,part('fibre',rate=1.32,edges=(.054,.16)),-19,.1)
     for i,u in enumerate(cues['answers']):
         if i%3:
             continue
         key = [54,59,62,66,69][i//20]
-        s.put(u,resonance(key,.36,.013,hardness=.51),-32-s.rng.random()*4,
+        s.put(u,resonance(key,.36,.013,hardness=.51),-31-s.rng.random()*4,
               (i%10)*.06-.1,.38)
-    s.hit(2.74,74,-18,.31,.32,'felt')
-    s.put(5.78,part('fibre',rate=.932,edges=(.054,.16)),-18,.1)
+    s.hit(5.6,55,-17,.31,.5,'felt')
+    s.hit(6.45,62,-17,.31,.4,'felt')
+    s.put(8.86,part('fibre',rate=.932,edges=(.054,.16)),-18,.1)
     s.cue('resignation')
     s.put(.321,part('ribbon',1.203,2.681,1.446,(.22,.093),(250,5500)),-19,.22)
     s.put(1.15,part('press',.618,.871,.795),-14,.22)
@@ -330,13 +400,31 @@ def cup_and_letter(s):
 def passage(s):
     from room import rim
     s.cue('bsd')
+    # The rational points ring as they light. Odd and even multiples sit on
+    # opposite rings, so they answer from opposite sides.
+    scale = [62,64,66,69,71,74,76,78,81,83,86,88,90,93]
+    for n,u in enumerate(cues['points']):
+        side = -.05+(.3 if n%2 else -.3)
+        if n < 6:
+            s.hit(u,[62,69,66,74,71,78][n],-15.5,side,1.1,'harp',1.2)
+            s.put(u,resonance([74,81,78,86,83,90][n],1.2,.01,hardness=.3),-24,side,1.3)
+        else:
+            s.put(u,resonance(scale[(n*5)%14],.7,.006,hardness=.33),-27+.07*(n-6),side,1.1)
+    for j in range(9):
+        s.put(.7+j*.47,part('sheet',.184,.81,1.03+.05*(j%4),(.047,.087)),-25+.6*j,.27)
+    s.put(4.95,part('book',2.084,2.562,.796),-12,.173,.68)
+    # The arcade rises through the desk on a stone-heavy low bow.
+    a,b = cues['rise']
+    s.breath(a-.1,b-a+.35,46,420,-13,.16,.72,.8)
+    s.put(a,part('drawer',.113,1.017,.62,edges=(.1,.2),eq=(60,2200)),-17,.16,.7)
+    s.put(b,part('shut',.9,1.3,.7,(.004,.2),(50,1800)),-13,.16,.8)
     for i,(u,k) in enumerate(zip(cues['arches'],[62,69,76])):
-        s.hit(u,k,-18,.05+.118*i,.76,'piano',1.14)
-        s.put(u,rim(i,k+12),-24,.07+.122*i,1.23)
-    for j in range(5):
-        s.put(1.518+j*.529,part('sheet',.184,.81,1.03+.115*j,(.047,.087)),
-              -26+1.71*j,.27)
-    s.put(4.418,part('book',2.084,2.562,.796),-13,.173,.68)
+        s.hit(u,k,-15+1.2*i,.02+.09*i,1.3,'piano',1.14)
+        s.hit(u,k-12,-17+i,.02+.09*i,1.1,'harp',1.14)
+        s.put(u,rim(i,k+12),-22+1.5*i,.02+.09*i,1.23)
+    s.breath(cues['arches'][2]-.75,.8,900,8800,-20,.2,.92,1.)
+    s.put(8.8,part('press',.297,.512,.86),-14,.2)
+    s.breath(11.7,1.4,160,2600,-23,.2,.6)
     s.cue('wedding')
     # Eight small pairs of hands at work, then the test comes back failed.
     for j,u in enumerate((.09,.21,.31,.44,.83,.97,1.08)):
