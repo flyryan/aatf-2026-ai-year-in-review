@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1d30">
+<link rel="icon" href="data:,">
+<title>December 2026 · Story review | AATF</title>
+<style>
+@font-face{font-family:Work;src:url(data:font/woff2;base64,%%WORK%%) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Jet;src:url(data:font/woff2;base64,%%MONO%%) format("woff2");font-weight:100 900;font-display:swap}
+:root{--navy:#091e30;--ink:#132c43;--secondary:#415862;--teal:#08665f;--rule:#d6d8d1;--gold:#ffcf76;--paper:#fcfbf6;--mono:Jet,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 Work,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;font-weight:650;min-height:42px;padding:8px 14px;border-radius:8px}
+button:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid #ca7008;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+a{color:var(--teal);font-weight:650;text-underline-offset:.19em}
+[hidden]{display:none!important}
+.wrap{width:min(1096px,92%);margin:auto}
+header{color:#fffae9;background:var(--navy);overflow:hidden}
+.hero{position:relative;isolation:isolate;padding:36px 0 40px}
+.hero img{position:absolute;right:-16%;height:100%;width:71%;top:0;object-fit:cover;object-position:32% 50%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 24%,#000 86%,transparent)}
+.eyebrow,.badge,.meta,.rank,.date,.total,.stop small,.sequence,.number{font:700 13px/1.4 var(--mono);letter-spacing:.015em}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+h1{font-size:clamp(48px,6.2vw,78px);line-height:1.03;letter-spacing:-.036em;font-weight:740;margin:12px 0}
+.intro{max-width:48%;font-size:18px;line-height:1.45}
+.intro strong{color:var(--gold);font-weight:700}
+.bar{position:sticky;top:0;z-index:3;background:#0d293b;color:white;box-shadow:0 2px 5px #031a231f}
+.stats{display:flex;gap:28px;align-items:center;padding:12px 0}
+.total{font-size:15px;color:#f5f3eb}
+.total strong{color:var(--gold)}
+.track{flex:1;min-width:110px;display:grid;gap:6px}
+.meter{height:6px;background:#456071;border-radius:4px;overflow:hidden}
+#duration{height:100%;background:var(--gold)}
+#balance{font-size:13px;color:#e6f3ef;font-weight:550}
+#balance.over{color:#ffc0b3}
+.primary{background:var(--gold);color:var(--navy)}
+.secondary{color:var(--ink);background:#eef0e9}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:20px 0 15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs button:not([aria-pressed=true]):hover,.linkbtn:hover{background:#e8ece6}
+#search{margin-left:auto;padding:9px 12px;border:1px solid #b5c5c8;background:#fffefb;border-radius:8px;width:240px;font-size:16px}
+.caption{font-size:15px;color:var(--secondary);margin:0 0 17px}
+.group{padding:12px 0;border-block:1px solid #b8c7c5;color:var(--teal);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.group h2{font-size:21px;letter-spacing:-.03em;line-height:1.15}
+.group .meta{color:var(--secondary);font-size:12px}
+.group:not(:first-child){margin-top:34px}
+article{display:grid;grid-template-columns:55px 1fr 128px;gap:18px;padding:23px 0;border-bottom:1px solid var(--rule);scroll-margin-block:95px}
+.rank{font-size:20px;color:var(--teal);font-weight:700;line-height:1.25}
+article:not(.kept) .rank{color:#727770}
+.date{margin-bottom:5px;text-transform:uppercase;color:#52626a;display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:12px}
+.date .time{color:var(--teal)}
+h3{font-size:clamp(21px,2.1vw,25px);font-weight:690;letter-spacing:-.027em;line-height:1.16;text-wrap:pretty}
+.body{min-width:0;max-width:765px}
+.body>p{margin-top:7px;font-size:16px;color:var(--secondary);text-wrap:pretty}
+.controls{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.pick{border:1px solid #98b2aa;background:white;color:var(--teal);font-size:16px}
+.kept .pick{background:#e0f1ea;border-color:#9acabb;color:#0a5b51}
+.linkbtn{font-size:15px;color:#244357}
+.hasnote{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+summary{font-size:15px;color:var(--teal);font-weight:650;padding:9px 0 2px;width:fit-content}
+details p{font-size:16px}
+.facts{border-left:3px solid #b6d7cb;padding:0 0 0 16px;margin:14px 0 6px}
+.shot{margin:12px 0}
+.shot h3{margin-bottom:7px}
+.shot.live{margin:3px 0}
+.shot.live + .shot.live{margin-top:12px}
+.shot p{line-height:1.27;font-weight:670;font-size:18px;margin-bottom:5px}
+.shot div{font-size:15px;color:var(--secondary)}
+.sources{display:flex;flex-wrap:wrap;gap:7px 18px;margin:10px 0 2px;font-size:15px}
+textarea{display:block;width:100%;padding:10px 12px;resize:vertical;font-size:16px;line-height:1.4;border-radius:7px;border:1px solid #93a9ac;background:white}
+textarea:focus{border-color:var(--teal);outline:2px solid #99c6be;outline-offset:1px}
+.note{display:block;color:var(--teal);font-size:14px;font-weight:650;margin:12px 0 0}
+.note textarea{margin-top:6px;font-weight:450;color:var(--ink)}
+#storage{margin-top:12px;font-size:14px;font-weight:500;color:var(--secondary)}
+#empty{padding:56px 6px;text-align:center}
+footer{margin-top:34px;padding:24px 0 48px;background:#eff2eb}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+footer p{font-size:15px;color:var(--secondary)}
+dialog{color:var(--ink);background:var(--paper);padding:22px 26px;border:0;border-radius:15px;box-shadow:0 12px 80px #05182a55;width:min(620px,95vw);max-height:94dvh}
+dialog::backdrop{background:#041527bd}
+.dialog-head{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.dialog-head h2{font-size:26px;letter-spacing:-.036em}
+dialog label{display:block;font-weight:680;font-size:15px;margin:14px 0 6px}
+dialog p{margin-top:8px;color:var(--secondary);font-size:15px}
+#feedback{font:14px/1.55 var(--mono);height:clamp(128px,30vh,310px);background:#f1f4ee}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.actions a{font-size:15px;padding:9px}
+#message{min-height:1.3em;font-size:14px;color:var(--teal)}
+@media(max-width:910px){
+ .hero img{right:-9%;width:63%;mask-image:linear-gradient(to right,transparent,#000 22%)}
+ .stats{gap:15px}
+ .intro{font-size:17px;max-width:49%}
+ .tabs button{font-size:15px;padding:7px 10px}
+ #search{width:210px}
+ article{grid-template-columns:44px 1fr 105px;gap:11px}
+}
+@media(max-width:720px){
+ .wrap{width:min(91%,590px)}
+ .hero{padding:23px 0 20px}
+ .hero img{right:-6%;width:56%;height:118px;object-position:31% 41%;mask-image:linear-gradient(to right,transparent,#000 23%),linear-gradient(to top,transparent,#000 28%);mask-composite:intersect}
+ .eyebrow{font-size:11px;letter-spacing:.06em}
+ h1{font-size:clamp(34px,8vw,54px);margin:10px 0 39px}
+ .intro{font-size:16px;max-width:none;line-height:1.4}
+ .stats{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:10px 0}
+ .stats .primary{grid-column:2;grid-row:1/3;font-size:15px;padding:8px 11px}
+ .total{font-size:14px}
+ .track{gap:4px}
+ #balance{font-size:12px;line-height:1.25}
+ .meter{height:4px}
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0 12px;gap:4px}
+ .tabs button{font-size:14px;white-space:nowrap;padding:6px 3px}
+ #search{margin:6px 0 0;width:100%;grid-column:1/-1}
+ .caption{font-size:14px;line-height:1.4}
+ .group{display:flex;gap:5px 12px;padding:12px 0;justify-content:space-between}
+ .group h2{font-size:19px}
+ article{grid-template-columns:auto 1fr;gap:8px 12px;padding:17px 0 19px;align-items:baseline}
+ .rank{font-size:17px;grid-column:1;grid-row:1}
+ .body{display:contents}
+ .date{grid-column:2;grid-row:1;font-size:11px;gap:9px;margin:0}
+ .body>*:not(.date),.controls{grid-column:1/-1;min-width:0}
+ .body>p{margin:0;font-size:16px}
+ .controls{flex-direction:row;gap:10px;align-items:center;margin-top:2px}
+ .pick{min-width:114px}
+ summary{padding:4px 0 5px}
+ .shot{margin:5px 0}
+ .facts{padding-left:11px}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+ dialog{padding:14px 16px}
+ .note{margin-top:0}
+}
+@media(max-width:370px){h1{font-size:29px}.tabs button{font-size:13px}.total{font-size:12px}.stats .primary{font-size:14px}.date{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero wrap">
+    <img src="data:image/webp;base64,%%ART%%" alt="">
+    <p class="eyebrow">AATF &nbsp; / &nbsp; 2026</p>
+    <h1>December</h1>
+    <p class="intro"><strong>24 picks through December 21.</strong> Reserve 44 seconds for late news. We’ll decide the closing separately.</p>
+  </div>
+</header>
+<section class="bar" aria-label="Your cut">
+  <div class="stats wrap">
+    <div class="total" id="total" aria-live="polite"></div>
+    <div class="track"><div class="meter"><div id="duration"></div></div><span id="balance"></span></div>
+    <button class="primary" id="review" aria-haspopup="dialog">Review notes</button>
+  </div>
+</section>
+<main class="wrap">
+  <nav class="tabs" aria-label="Stories">
+    <button type="button" data-tab="all" aria-pressed="true">Ranked list</button>
+    <button type="button" data-tab="order" aria-pressed="false">Play order</button>
+    <button type="button" data-tab="spares" aria-pressed="false">Alternates</button>
+    <input type="search" id="search" aria-label="Find a story" placeholder="Find a story or #">
+  </nav>
+  <p id="caption" class="caption"></p>
+  <noscript>Open this file in a browser with JavaScript enabled to choose stories and add notes.</noscript>
+  <div id="list"></div>
+  <p id="empty" hidden></p>
+  <p id="storage"></p>
+</main>
+<footer><div class="wrap">
+  <p>AI News Daily through the December 21 edition · Direct reports for December 21 events</p>
+  <button class="secondary" id="top">Back to top ↑</button>
+</div></footer>
+<dialog id="dialog" aria-labelledby="dialogtitle">
+  <div class="dialog-head"><h2 id="dialogtitle">December notes</h2><button class="secondary" id="close">Close</button></div>
+  <p>Copy your picks and notes back into chat. Story numbers stay the same across views.</p>
+  <label for="general">Notes for the whole month</label>
+  <textarea id="general" rows="2" placeholder="Pacing, transitions, stories to add…"></textarea>
+  <label for="feedback">Your message</label>
+  <textarea id="feedback" readonly></textarea>
+  <div class="actions"><button class="primary" id="copy">Copy for chat</button>
+    <a id="download" download="December-2026-notes.txt">Save text file</a>
+  </div>
+  <p id="message" role="status"></p>
+</dialog>
+<script id="plan" type="application/json">%%DATA%%</script>
+<script>
+const byId = id => document.getElementById(id);
+const {stories, budget} = JSON.parse(byId('plan').textContent);
+const key = 'aatf:2026:december:choices:v1';
+const list = byId('list');
+const modal = byId('dialog');
+let saved = {}, tab = 'all', cut, total;
+let persistent = false;
+try {
+  localStorage.setItem(key + ':probe', '1');
+  localStorage.removeItem(key + ':probe');
+  saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+  persistent = true;
+} catch {}
+function storageStatus() {
+  byId('storage').textContent = persistent
+    ? 'Your selections and notes stay in this browser. Use Review notes to copy or save them.'
+    : 'This browser can’t save local edits. Copy or save your notes before closing the page.';
+}
+function save() {
+  if (persistent) {
+    try { localStorage.setItem(key, JSON.stringify(saved)); }
+    catch { persistent = false; storageStatus(); }
+  }
+}
+function picked(s) { return saved[s.key]?.picked ?? s.chosen; }
+function note(s) { return saved[s.key]?.note || ''; }
+function edit(s, fields) {
+  saved[s.key] = {...saved[s.key], ...fields};
+  save();
+}
+function seconds(t) { return (t / 10).toString() + 's'; }
+function stamp(t) {
+  return Math.floor(t / 600) + ':' + String(Math.floor(t % 600 / 10)).padStart(2, '0')
+    + (t % 10 ? '.' + t % 10 : '');
+}
+function create(tag, parent, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function updateClock() {
+  cut = stories.filter(picked).sort((a,b) => a.date.localeCompare(b.date) ||
+        (a.start ?? budget) - (b.start ?? budget));
+  total = 0;
+  for (const s of cut) { s.at = total; total += s.duration; }
+  const left = budget - total;
+  byId('total').replaceChildren();
+  create('strong', byId('total'), '', stamp(total));
+  byId('total').append('  ·  ' + cut.length + (cut.length === 1 ? ' story' : ' stories'));
+  byId('duration').style.width = Math.min(total / budget * 100, 100) + '%';
+  byId('balance').classList.toggle('over', left < 0);
+  byId('balance').textContent = left < 0 ? stamp(-left) + ' over 3:00' :
+    (left ? stamp(left) + ' open for late news' : '3:00 filled');
+}
+function group(label, meta) {
+  const h = create('div', list, 'group');
+  create('h2', h, '', label);
+  create('span', h, 'meta', meta);
+}
+function storyRow(s) {
+  const row = create('article', list);
+  row.id = 'story-' + s.key;
+  row.setAttribute('aria-labelledby', 'title-' + s.key);
+  create('span', row, 'rank', s.id);
+  const body = create('div', row, 'body');
+  const meta = create('div', body, 'date');
+  if (tab === 'order') create('span', meta, 'time', stamp(s.at) + '–' + stamp(s.at + s.duration));
+  create('span', meta, '', 'Dec ' + Number(s.date.slice(-2)) + '  ·  ' + seconds(s.duration));
+  if (!s.chosen) create('span', meta, '', 'Alternate');
+  const showShots = tab === 'order' && s.shots.length > 0;
+  if (!showShots) {
+    create('h3', body, '', s.title).id = 'title-' + s.key;
+    create('p', body, '', s.why);
+  }
+  const more = create('details', body);
+  create('summary', more, '', !showShots && s.shots.length ? 'Shot & sources' : 'Context & sources');
+  for (const [index, shot] of s.shots.entries()) {
+    const shotBody = create('div', showShots ? body : more, showShots ? 'shot live' : 'shot');
+    const line = create(showShots ? 'h3' : 'p', shotBody, '', shot.line);
+    if (showShots && !index) line.id = 'title-' + s.key;
+    create('div', shotBody, '', shot.move);
+  }
+  if (showShots) {
+    body.append(more);
+    create('p', more, 'facts', s.why);
+  }
+  create('p', more, 'facts', s.finding);
+  const sources = create('div', more, 'sources');
+  function link(label, url) {
+    const a = create('a', sources, '', label + ' ↗');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+  for (const [name,url] of Object.entries(s.sources)) link(name,url);
+  s.archive.forEach((url,i) => link('AI News Daily' + (i ? ' ' + (i+1) : ''), url));
+  const label = create('label', body, 'note', 'Note for ' + s.id);
+  label.hidden = !note(s);
+  const text = create('textarea', label);
+  text.rows = 2;
+  text.id = 'note-' + s.key;
+  text.value = note(s);
+  text.placeholder = 'What would you change?';
+  const controls = create('div', row, 'controls');
+  const select = create('button', controls, 'pick');
+  const toggle = create('button', controls, 'linkbtn');
+  toggle.setAttribute('aria-controls', text.id);
+  function sync() {
+    const yes = picked(s);
+    row.classList.toggle('kept', yes);
+    select.textContent = yes ? '✓  In cut' : '+  Add';
+    select.setAttribute('aria-label', (yes ? 'Remove ' : 'Add ') + s.id);
+    select.setAttribute('aria-pressed', String(yes));
+    toggle.textContent = !label.hidden ? 'Hide note' : note(s).trim() ? 'View note' : 'Add note';
+    toggle.classList.toggle('hasnote', Boolean(note(s).trim()));
+    toggle.setAttribute('aria-expanded', String(!label.hidden));
+    toggle.setAttribute('aria-label', toggle.textContent + ' ' + s.id);
+  }
+  select.onclick = () => {
+    const at = cut.indexOf(s);
+    edit(s, {picked:!picked(s)});
+    updateClock();
+    if (tab === 'order') {
+      render();
+      const next = cut[at] || cut[cut.length-1];
+      if (next) byId('story-' + next.key).querySelector('.pick').focus({preventScroll:true});
+      else document.querySelector('[data-tab="all"]').focus();
+    } else sync();
+  };
+  toggle.onclick = () => {
+    label.hidden = !label.hidden;
+    sync();
+    if (!label.hidden) text.focus();
+  };
+  text.oninput = () => { edit(s, {note:text.value}); sync(); };
+  sync();
+}
+function render() {
+  list.replaceChildren();
+  const q = byId('search').value.trim().toLowerCase();
+  const number = /^#?\d{1,2}$/.test(q) ? Number(q.replace('#','')) : null;
+  const rows = (tab === 'order' ? cut : stories).filter(s =>
+    !(tab === 'spares' && s.chosen) && (!q || (number !== null ?
+      Number(s.id.slice(1)) === number :
+      [s.title,s.why,s.finding,note(s),...s.shots.map(shot=>shot.line),...Object.keys(s.sources)].join(' ').toLowerCase().includes(q))));
+  byId('caption').textContent = {
+    all:'I’d keep #01–24. Tap “In cut” to remove a story, or add one from #25–48. Add notes as you go.',
+    spares:'These begin below the cutoff. Adding a story places it on its date in Play order.',
+    order:'Your selection in date order. Times include transitions. New picks use estimated lengths.'
+  }[tab];
+  byId('empty').hidden = rows.length > 0;
+  byId('empty').textContent = q ? 'No matches here. Try another title or number.' : 'Pick stories from the ranked list to see them here.';
+  if (q) group('Search results', String(rows.length));
+  let last;
+  for (const s of rows) {
+    const name = tab === 'order' ? 'Your December cut' : s.chosen ? 'Recommended' : 'Below the cutoff';
+    if (!q && last !== name) group(name, tab === 'order' ? 'DEC 1–21' : s.chosen ? '#01–24' : '#25–48');
+    last = name;
+    storyRow(s);
+  }
+}
+function refreshFeedback() {
+  const lines = ['December 2026 • ' + cut.length + (cut.length === 1 ? ' story' : ' stories') + ' · ' + stamp(total)];
+  for (const [label,flag] of [['Add',true],['Drop',false]]) {
+    const changes = stories.filter(s => s.chosen !== flag && picked(s) === flag);
+    if (changes.length) lines.push(label + ' ' + changes.map(s=>s.id).join(', ') + '.');
+  }
+  if (lines.length === 1) lines.push('Keep the recommended selection of #01–24.');
+  if (saved.overall?.trim()) lines.push('',saved.overall.trim());
+  for (const s of stories) {
+    if (note(s).trim()) lines.push('',s.id + ' • ' + s.title,note(s).trim());
+  }
+  const response = lines.join('\n');
+  byId('feedback').value = response;
+  byId('download').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(response);
+  byId('message').textContent = '';
+}
+document.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => {
+  tab = button.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed',String(b===button)));
+  byId('search').value = '';
+  render();
+});
+byId('search').oninput = render;
+byId('general').value = saved.overall || '';
+byId('general').oninput = e => {
+  saved.overall = e.target.value;
+  save();
+  refreshFeedback();
+};
+byId('review').onclick = () => { refreshFeedback(); modal.showModal(); };
+byId('close').onclick = () => modal.close();
+byId('top').onclick = () => window.scrollTo(0,0);
+byId('copy').onclick = async () => {
+  const field = byId('feedback');
+  let copied = false;
+  try { await navigator.clipboard.writeText(field.value); copied = true; }
+  catch {
+    field.focus();
+    field.select();
+    try { copied = document.execCommand('copy'); } catch {}
+  }
+  byId('message').textContent = copied ? 'Copied. Paste your notes into chat.' : 'Text selected. Use Copy or save the text file.';
+};
+storageStatus();
+updateClock();
+render();
+</script>
+</body>
+</html>
