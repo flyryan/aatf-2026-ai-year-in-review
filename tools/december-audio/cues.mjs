@@ -2,6 +2,7 @@
 // contact and changing speed if the editorial holds change in the future.
 import {at,end,beat,bar} from '../../src/december/timing.ts'
 import {pose} from '../../src/december/robot.ts'
+import {guests,hops,placed,flash} from '../../src/december/ceremony.ts'
 import {silicon} from '../../src/december/flight.ts'
 import {vane} from '../../src/december/board.ts'
 import {plates} from '../../src/december/night.ts'
@@ -29,9 +30,16 @@ function when(fn,end=15){
   return end
 }
 const travel=list(6*hz+1,i=>pose(i/hz))
+// Each short hop of the wedding party ends in a footfall.
+const feet=guests.flatMap((_,i)=>list(hops(i),k=>{
+  const t=when(t=>placed(i,t).u>=(k+1)/hops(i)-1e-6)
+  return [t,placed(i,t).x]
+})).sort((a,b)=>a[0]-b[0])
 const scan=list(7*hz+1,i=>advance(i/hz).speed/stride)
 const film=[false,true].map(fast=>list(10*hz+1,i=>distance(i/hz,fast)/pitch))
-const cue={at,end,beat,bar,hz,travel,scan,film,pickup,
+const cue={at,end,beat,bar,hz,travel,feet,flash,
+  dressed:guests.map((_,i)=>placed(i,0).change).sort((a,b)=>a-b),
+  scan,film,pickup,
   satellite:[.17,...list(6,i=>i).filter(i=>i!==2).map(i=>when(t=>silicon(t,i)>.998)).sort((a,b)=>a-b)],
   vanes:list(91,i=>vane(i,0).when+.27),
   survey:plates.map(p=>p.at),

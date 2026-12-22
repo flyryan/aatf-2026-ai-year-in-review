@@ -1,79 +1,40 @@
-import {type C,type Set,type Point,TAU,edge,brass,pearl,cyan,gold,pen,paint,line,text,tint,oval,rect,dissolve,rand,
-  halo,sparkle,specks,steel,enamel,spot,bench,camera,locate,pulse,windowed,ease,mix,track,cover,sat,sheet,indicator} from './stage.ts'
+import {type C,type Set,type Art,type Point,edge,line,text,tint,rect,dissolve,paint,
+  specks,spot,locate,pulse,ease,mix,cover,sheet} from './stage.ts'
+import {ceremony,flash} from './ceremony.ts'
 import {type V,transform,cameraDistance} from './space.ts'
 import {point,parts,foldProgress} from './fold.ts'
 
-function ring(c:C,x:number,y:number,angle:number,half=false){
-  c.save();c.translate(x,y);c.rotate(angle)
-  const curve=new Path2D()
-  curve.ellipse(0,0,64,50,0,half?4.21:0,half?6.23:TAU)
-  paint(c,curve,null,19,'#643318')
-  paint(c,curve,null,15,tint(c,-68,0,67,0,'#823e15','#ffcf58','#fded9a','#b76c26','#ffe785','#f4b93e','#9b4f1c'))
-  paint(c,curve,null,3.4,'#fff0a4cd')
-  c.restore()
-}
 const foil='#bf7931'
-function card(c:C,t:number){
-  c.fillStyle=tint(c,-289,-195,231,198,'#fbc889','#fff7d5','#ffeed3','#f8c384')
-  c.fillRect(-300,-192,600,384)
-  rect(c,-286,-178,572,356,0,null,4,'#9b5121')
-  rect(c,-277,-169,554,338,5,null,1.8,foil)
-  for(const side of [-1,1])for(const sign of [-1,1]){
-    c.save();c.translate(side*269,sign*158);c.scale(-side,-sign)
-    const leaf='M0 0 C25 3 14 14 39 17 C9 25 4 13 0 0'
-    paint(c,leaf,foil)
-    c.scale(1,-1);c.rotate(-Math.PI/2);paint(c,leaf,foil)
-    c.restore()
-  }
-  const show=1-ease(4.61,5.51,t)
-  c.save();c.globalAlpha*=show
-  text(c,'You’re invited',0,-82,57,'#5a2926','italic Georgia','center',428)
-  text(c,'Virtual wedding',0,132,44,'#5a2926','bold Georgia','center',437)
-  for(let i=0;i<28;i++){
-    const a=(i/28)*TAU
-    const r=1+3*rand(i)
-    oval(c,167*Math.cos(a),4+79*Math.sin(a),r,r,'#c49650')
-  }
-  const link=ease(2.19,3.23,t)
-  const x=130-88*link,y=5
-  ring(c,-x,y,.55-.24*link)
-  ring(c,x,y,-.55+.24*link)
-  if(link>.74)ring(c,-x,y,.55-.24*link,true)
-  c.restore()
+type Edges=[left:number,top:number,right:number,bottom:number]
+const trim:Edges=[-300,-192,300,192]
+// The camera flash holds the ceremony still. The same moment becomes the
+// photograph as its paper border comes into frame.
+const crop=.52
+function border(c:C,[l,top,r,b]:Edges){
+  const paper=new Path2D()
+  paper.rect(l,top,r-l,b-top);paper.rect(l+20,top+18,r-l-40,b-top-88)
+  c.fillStyle=tint(c,l,top,r,b,'#fbd9a4','#fff8e0','#fff1d6','#f3c88f')
+  c.fill(paper,'evenodd')
+  rect(c,l+20,top+18,r-l-40,b-top-88,3,null,2.4,foil)
+  text(c,'The group wedding',0,b-23,38,'#5a2926','italic Georgia','center',430)
 }
-function fail(s:Set,t:number){
-  const {c,a}=s
-  rect(c,-356,-221,712,449,20,brass(c,-235,226),5,edge)
-  rect(c,-343,-208,686,420,14,'#082533',4,edge)
-  c.drawImage(a.chip,-319,-141,275,275)
-  for(let i=0;i<6;i++){
-    const y=-49+18*i
-    line(c,[-48,y],[47,y],3,i%2?'#4e7d81':'#9b8746')
-    const x=mix(-48,47,modulo(t*1.93-i*.14))
-    halo(c,x,y,17,12,'cyan')
-  }
-  rect(c,38,-146,266,296,16,'#111a29',3,'#54817c')
-  text(c,'Chip test',171,-81,37,pearl,'700 Gotham','center')
-  const red='#ff7853'
-  const u=ease(.14,.55,t)
-  for(let i=0;i<3;i++){
-    const x=86+i*83
-    indicator(c,x,-25,16,ease(.13*i,.24+.13*i,t),i===2?red:cyan)
-  }
-  dissolve(c,ease(.55,.85,t),()=>{
-    rect(c,64,31,214,84,9,'#812f28',2,red)
-    text(c,'Failed',171,91,48,pearl,'900 Gotham','center')
-    halo(c,171,68,196,139,'rose')
-  })
-  c.fillStyle='#121724'
-  c.fillRect(62,8,217,6)
-  c.fillStyle=red;c.fillRect(62,8,217*u,6)
+function photo(c:C,a:Art){
+  const [l,top,r,b]=trim
+  c.save();c.beginPath();c.rect(l+20,top+18,r-l-40,b-top-88);c.clip()
+  c.translate(0,-26);c.scale(crop,crop);ceremony(c,a,flash);c.restore()
+  border(c,trim)
 }
-function modulo(n:number){return n-Math.floor(n)}
 
 const portrait=(p:V):Point=>[p[0]*cameraDistance/(cameraDistance-p[2]),p[1]*cameraDistance/(cameraDistance-p[2])]
 function projectCard(c:C,im:HTMLCanvasElement,src:Point[],dst:Point[]){
-  const [[x,y],[a,b],[m,n]]=src,[[u,v],[j,k],[l,h]]=dst
+  // A panel can start with three corners in one line. Map from the widest
+  // triangle it has, or that part of the sheet would be left open.
+  let pick=[0,1,2],most=0
+  for(let i=1;i<src.length;i++)for(let j=i+1;j<src.length;j++){
+    const size=Math.abs((src[i][0]-src[0][0])*(src[j][1]-src[0][1])-(src[j][0]-src[0][0])*(src[i][1]-src[0][1]))
+    if(size>most){most=size;pick=[0,i,j]}
+  }
+  const [[x,y],[a,b],[m,n]]=pick.map(i=>src[i]),[[u,v],[j,k],[l,h]]=pick.map(i=>dst[i])
   const den=(a-x)*(n-y)-(m-x)*(b-y)
   if(Math.abs(den)<.001)return
   const A=((j-u)*(n-y)-(l-u)*(b-y))/den,B=((k-v)*(n-y)-(h-v)*(b-y))/den
@@ -148,10 +109,17 @@ function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
     for(const [x,y] of dest)p.lineTo(x,y)
     p.closePath()
     const outside=back||active[2]&&folds[2]>.1
-    const paper=back?tint(c,-193,-183,135,185,'#a73922','#f06a33','#e44323','#7d1e1b'):'#fff0c6'
-    paint(c,p,paper,2.2,paper)
+    if(!back){
+      // Neighbouring triangles overlap by a hair, so no crease shows in
+      // the photograph before that corner of it has started to lift.
+      const u=dest.reduce((n,q)=>n+q[0],0)/dest.length,v=dest.reduce((n,q)=>n+q[1],0)/dest.length
+      const snug=new Path2D()
+      for(const [x,y] of dest){const d=Math.hypot(x-u,y-v)||1;snug.lineTo(x+(x-u)/d*1.6,y+(y-v)/d*1.6)}
+      snug.closePath();c.save();c.clip(snug);projectCard(c,im,uv,dest);c.restore()
+    }
+    const paper=tint(c,-193,-183,135,185,'#a73922','#f06a33','#e44323','#7d1e1b')
+    if(back)paint(c,p,paper,2.2,paper)
     c.save();c.clip(p)
-    if(!back)projectCard(c,im,uv,dest)
     const bright=side<0?1:0
     if(crease>.1){
       if(outside)paint(c,p,bright?'#ffe9ba20':'#3e141439')
@@ -169,55 +137,71 @@ function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
   }
 }
 let letter:C|undefined
+let letterReady=false
 export function wedding(s:Set){
-  const {t,c,w,h,a}=s
+  const {t,c,w,h,a,k,x:cx,y:cy}=s
   const f=t-4.8
-  const entered=ease(1.11,2.07,t)
   const float=ease(.07,2.33,f)
   const lift=ease(2.32,3.91,f)
   const depart=ease(3.76,4.99,f)
+  const print=ease(flash+.1,4.62,t)
+  // The whole party has to fit between the edges of a phone.
+  const fit=.93*(s.tall?1-.1*ease(1.3,2.8,t):1)
   c.save()
-  cover(c,a['diode-mat'],w,h)
-  dissolve(c,float,()=>cover(c,a.sidereal,w,h,.41,.45))
-  c.save();locate(s)
-  dissolve(c,float,()=>specks(c,t,111));c.restore()
-  c.save();locate(s,1.18-.185*ease(.08,1.24,t),0,8,.038)
-  dissolve(c,1-ease(2.23,4.14,t),()=>fail(s,t))
-  c.restore()
-  const u=1-entered
-  const x=52*u+580*u*u-80*float+66*lift+994*depart
-  const y=766*u-16*entered+50*lift-286*depart
-  const angle=-.23*u-.074+.096*float-.30*lift+.044*Math.sin(5*f)*lift
-  if(t>1.11){
+  const zoom=mix(fit/crop,1.12,print)
+  if(f<=.024){
+    // Draw the party once. Its paper border closes in while the desk
+    // appears around it, so neither picture shows through the other.
+    const place=()=>{locate(s,zoom,0,-16*print,-.074*print)}
+    c.save();place();c.translate(0,-26*print);c.scale(crop,crop);ceremony(c,a,Math.min(t,flash));c.restore()
+    if(print>0){
+      // Start the paper at the edge of the reading shade. It never
+      // crosses the headline on the way in.
+      const unit=k*zoom,far=1.3*Math.max(w,h)/unit
+      const from:Edges=[s.tall?-far:-(cx-.44*w)/unit,s.tall?-(cy-.34*h)/unit:-far,far,far]
+      const edges=trim.map((n,i)=>Math.sign(n)*Math.exp(mix(Math.log(Math.abs(from[i])),Math.log(Math.abs(n)),print))) as Edges
+      const [l,top,r,b]=edges,camera=c.getTransform()
+      c.save();place()
+      const outside=new Path2D()
+      outside.rect(-9000,-9000,18000,18000);outside.rect(l,top,r-l,b-top);c.clip(outside,'evenodd')
+      c.setTransform(camera)
+      dissolve(c,ease(.12,.4,print),()=>cover(c,a['diode-mat'],w,h))
+      place()
+      dissolve(c,ease(.3,.9,print),()=>{
+        for(let i=0;i<7;i++)rect(c,l-10-i*3,top+12-i*3,r-l+4+i*6,b-top+4+i*6,6+i*3,'#0a0d141f')
+      })
+      c.restore()
+      c.save();place()
+      dissolve(c,ease(0,.16,print),()=>{border(c,edges);rect(c,l-1,top,r-l+2,b-top+1,2,null,3,edge)})
+      c.restore()
+    }
+  }else{
+    cover(c,a['diode-mat'],w,h)
+    dissolve(c,float,()=>cover(c,a.sidereal,w,h,.41,.45))
+    c.save();locate(s)
+    dissolve(c,float,()=>specks(c,t,111));c.restore()
+    const x=-80*float+66*lift+994*depart
+    const y=-16+50*lift-286*depart
+    const angle=-.074+.096*float-.30*lift+.044*Math.sin(5*f)*lift
     c.save();locate(s,1.12+.065*float+.14*depart,x,y)
-    dissolve(c,1-float,()=>{
-      c.save();c.translate(-8,18);c.rotate(angle)
-      spot(c,0,29,491,328,'#0d1014e6','#070e1400')
-      if(f<=.024)rect(c,-301,-190,600,390,1,'#141424aa')
+    dissolve(c,1-ease(0,.21,f),()=>{
+      c.save();c.rotate(angle)
+      for(let i=0;i<7;i++)rect(c,-310-i*3,-180-i*3,604+i*6,388+i*6,6+i*3,'#0a0d141f')
       c.restore()
     })
-    if(f<=.024){
-      c.save();c.rotate(angle)
-      rect(c,-301,-192,602,385,2,pearl,3,edge)
-      card(c,t)
-      const p=pulse(t,3.29,.18)
-      if(p>.01){
-        halo(c,74,-29,145*p,144*p)
-        sparkle(c,74,-29,63*p,.36)
-      }
-      c.restore()
-    }else{
-      const surface=letter??=sheet(1200,768)
-      if(f<.72||!letterReady){
-        surface.save();surface.scale(2,2);surface.translate(300,192)
-        card(surface,t);surface.restore()
-        letterReady=f>=.72
-      }
-      beam(c,f,1)
-      origami(c,surface.canvas,f,angle)
+    const surface=letter??=sheet(1200,768)
+    if(f<.72||!letterReady){
+      surface.save();surface.scale(2,2);surface.translate(300,192)
+      photo(surface,a)
+      dissolve(surface,ease(4.95,5.5,t),()=>{surface.fillStyle='#fff0c6';surface.fillRect(-300,-192,600,384)})
+      surface.restore()
+      letterReady=f>=.72
     }
+    beam(c,f,1)
+    origami(c,surface.canvas,f,angle)
     c.restore()
   }
   c.restore()
+  const light=pulse(t,flash+.045,.13)
+  if(light>.01)dissolve(c,.6*light,()=>spot(c,cx,cy,1.1*w,1.1*h,'#fffaf0','#ffeec8d9','#ffdf9f70'))
 }
-let letterReady=false

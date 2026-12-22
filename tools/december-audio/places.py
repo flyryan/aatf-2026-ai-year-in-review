@@ -338,12 +338,33 @@ def passage(s):
               -26+1.71*j,.27)
     s.put(4.418,part('book',2.084,2.562,.796),-13,.173,.68)
     s.cue('wedding')
-    s.put(.36,part('needle',.043,.41,1.14,eq=(403,5739)),-20,.12)
-    s.put(1.291,part('leaf',.191,.903,.854,(.11,.117),(250,8210)),-13,.23)
-    s.put(1.991,part('stack',.018,.41,.78),-17,.17)
-    s.put(3.22,part('coin',.005,.203,.92),-20,.23)
-    for j,k in enumerate((55,62,67,71)):
-        s.hit(3.27+.021*j,k,-22+.62*j,.142+.113*j,1.23,'harp',1.18)
+    # Eight small pairs of hands at work, then the test comes back failed.
+    for j,u in enumerate((.09,.21,.31,.44,.83,.97,1.08)):
+        s.put(u,part('tiles',.36,.44,1.35+.13*(j%3),(.001,.03),(420,8200)),
+              -27-j%2,-.02+.05*(j%4),.3)
+    s.put(.57,part('switch',.02,.14,.68,eq=(110,5200)),-13,.06)
+    for u,key in ((.6,58),(.77,54)):
+        s.hit(u,key,-14,.06,.3,'cello-pizz',.8)
+    # They set their tools down and go. Each footfall is a landing in the
+    # picture, panned with whoever makes it.
+    for u,rate in ((1.2,1.61),(1.35,1.88)):
+        s.put(u,part('metal',.1,.55,rate,(.002,.2),(500,9000)),-25,.02)
+    for j,(u,x) in enumerate(cues['feet']):
+        pos = (.49,1.71,3.05,3.57,4.66)[j%5]
+        s.put(u-.031,part('steps',pos-.05,pos+.12,1.52+.09*(j%4),(.012,.05),
+                          (170,6800)),-24+s.rng.random()*3,.25+x*.0009,.5)
+    for u,key in zip(cues['dressed'],(79,83,86,88,91,95,98,103)):
+        s.put(u-.02,resonance(key,.5,.012,hardness=.33),-27,.1+.06*(key%5),1.1)
+    s.breath(2.98,.76,2100,9800,-27,.35,.4,.8)
+    s.put(3.22,part('coin',.005,.203,.92),-18,.3)
+    for j,k in enumerate((55,62,67,71,79)):
+        s.hit(3.27+.021*j,k,-19+.62*j,.142+.093*j,1.23,'harp',1.18)
+    # Shutter, flash, then the print slides down onto the desk.
+    u = cues['flash']
+    s.put(u-.025,part('catch',.01,.2,1.52,eq=(240,9800)),-13,.18,.3)
+    s.put(u+.07,part('switch',.02,.14,1.31,eq=(260,9000)),-17,.18,.3)
+    s.put(u+.13,part('leaf',.191,.903,.92,(.11,.117),(250,8210)),-15,.23)
+    s.put(4.52,part('stack',.018,.41,.78),-17,.2)
     s.cue('claude')
     starts = [.209,3.284,4.817,6.672]
     for j,(u,x) in enumerate(zip(cues['creases'],starts)):
