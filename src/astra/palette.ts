@@ -108,7 +108,9 @@ vec3 rooms(float id,vec3 n,float across){
   vec3 shade=wall*vec3(.52,.65,.88)*(.69+.3*across);
   vec3 glass=wall*mix(cold,vec3(1.28,1.14,.99),min(1.,lightness));
   glass*=.38+.62*lightness;
-  float shadeLine=1.-.35*exp(-5.*uv.y);
+  // Narrow upper trim can be thinner than a sample. At grazing angles
+  // a covered corner can put the pixel centre outside the wall.
+  float shadeLine=1.-.35*exp(-5.*max(0.,uv.y));
   return (mix(shade,glass*vec3(1.14,1.04,.98),bright)+.4*on*lamp*vec3(1.,.6,.2))*shadeLine;
 }
 vec3 enamel(float id,vec2 uv,float sun){
