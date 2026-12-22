@@ -4,6 +4,7 @@ import {WebGLRenderer,PerspectiveCamera,Scene,Mesh,Object3D,ShaderMaterial,Doubl
 import {rand,smooth} from '../stage/math.ts'
 import {decay,hits} from './cues.ts'
 import {drop,headlamp,place} from './route.ts'
+import {harbour} from './launch.ts'
 import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
@@ -65,6 +66,7 @@ export class Night implements Stage{
   private paint:ShaderMaterial
   private basin:Mesh
   readonly lens:Lens
+  private launches:(t:number)=>void
   private mallet:Mallet
   private carillon:Carillon
   private express:Express
@@ -101,6 +103,7 @@ export class Night implements Stage{
     for(const district of town())this.part(district)
     for(const section of viaduct())this.part(section)
     lamplight(this);snowdrift(this)
+    this.launches=harbour(this)
     this.mallet=new Mallet(this)
     this.carillon=new Carillon(this)
     this.express=new Express(this)
@@ -137,6 +140,7 @@ export class Night implements Stage{
     u.current.value.set(...shimmer(t,2))
     u.pulse.value=smooth(31.98,32.35,t)*(1-smooth(35.23,37.92,t))
     this.opening=smooth(32,38,t)
+    this.launches(t)
     this.mallet.draw(t,this.camera.position,low)
     this.carillon.draw(t,low)
     this.express.draw(t,low)

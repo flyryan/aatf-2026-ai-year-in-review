@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {PerspectiveCamera,Vector3} from 'three'
+import {Group,PerspectiveCamera,Vector3} from 'three'
 import {piers,embankment,lanterns as harbourLights,moorings,terrace} from '../src/astra/quayside.ts'
+import {floatAt,launch} from '../src/astra/launch.ts'
 import {terminal,through,clearance,lanterns} from '../src/astra/station.ts'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
@@ -75,6 +76,27 @@ test('Harbour lamps sit on their posts and the two landings are clear',()=>{
       assert(moorings.every(v=>Math.abs(x-v)>6))
       for(const dir of [-1,1])assert(lamps.has(x+dir*.697/2))
     }
+  }
+})
+
+test('Each moored boat rides the water without drifting into its pontoon',()=>{
+  const g=new Group(),p=new Vector3()
+  for(const x of moorings){
+    const boat=launch(x===moorings[0])
+    check(boat)
+    let low=Infinity,high=-Infinity
+    for(let f=29*60;f<39*60;f+=2){
+      floatAt(g,x,f/60)
+      low=Math.min(low,g.position.y);high=Math.max(high,g.position.y)
+      let y0=Infinity,y1=-Infinity,z0=Infinity
+      for(let i=0;i<boat.xyz.length;i+=3){
+        p.fromArray(boat.xyz,i).applyMatrix4(g.matrix)
+        y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);z0=Math.min(z0,p.z)
+      }
+      assert(y0<-.4&&y1>2.9)
+      assert(z0>terrace(8)+5.43)
+    }
+    assert(high-low>.121&&high-low<.216)
   }
 })
 

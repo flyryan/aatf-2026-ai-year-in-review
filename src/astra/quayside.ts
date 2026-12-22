@@ -7,7 +7,8 @@ const wood=0x573742,trim=metal(0x567488)
 const gold=light(0xfeb461)
 export const terrace=(x:number,row=0)=>-363-row*33+11*Math.sin(x/74)
 export const piers=[-112,8,128,248]
-export const moorings=[24,80]
+export const moorings=[24,64]
+export const quay={span:8,pitch:4.314,y:1.28,z:4.926}
 
 function lamp(b:Build,[x,y,z]:Pt){
   b.box(x,(y+1.51)*.5,z,.134,y-1.51,.134,iron)
@@ -77,9 +78,9 @@ export function embankment(b:Build,span:number){
       b.beam([x+4.024*dir,2.537,v+2.57],[x+4.024*dir,2.05,v+4.131],.151,.129,copper)
     }
     for(let k=-2;k<=2;k++){
-      const a=x+4.314*k
-      b.box(a,.35,v+4.926,.335,2.032,.333,wood)
-      b.box(a,1.28,v+4.926,.382,.218,.385,copper,snow)
+      const a=x+quay.pitch*k
+      b.box(a,.35,v+quay.z,.335,2.032,.333,wood)
+      b.box(a,quay.y,v+quay.z,.382,.218,.385,copper,snow)
     }
   }
 }
