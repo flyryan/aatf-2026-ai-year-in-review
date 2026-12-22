@@ -26,6 +26,89 @@ sample = fx.sample
 light = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("august-light.py"))))
 
 
+def pause(f):
+    # Three of the 25 machines continue to run. Each other fan
+    # coasts along the same decay curve as its lit blades in board.ts.
+    start = 51.32
+    t = fx.seconds(7)
+    rotors = np.zeros((2, len(t)))
+    for i in range(25):
+        row, col = divmod(i, 5)
+        offset = ((row+col)*beat*.36+.055*(row%2))*.35
+        spin = t + start - cues["pause"] - offset
+        stopped = (row != 4 or col > 1) and i != 9
+        speed = np.exp(-4.2*np.maximum(0,spin)) if stopped else np.ones_like(t)
+        ph = np.cumsum((117+.84*i)*speed)*fx.tau/sr
+        # Separate the whir from the air pressure. As the motor loses
+        # power, a trace of turbulence lingers against the grille.
+        blade = np.cos(2*ph+1.5*i) + .51*np.cos(4*ph+.41*i)
+        rotors[0 if col < 2 else 1] += speed**.54 * blade
+    age = t+start-cues["pause"]
+    slow = fx.ease((age+.06)/1.34)
+    fan = f.air(t, 55, 840) + .18*f.air(t, 1900, 3500)
+    f.add(start, fan*(1-.72*slow), -30.6, .18, .84, .67)
+    for side, layer in zip((-.12,.41),rotors,strict=True):
+        f.add(start, fx.filter_band(layer,94,1540), -38.1, side, .93, .87)
+    # Short, filtered eddies as the faster blades wind down.
+    air = fx.filter_band(fan,175,698)
+    for offset, side, hz in ((.03, -.06, 861), (.34, .46, 723)):
+        w = fx.seconds(1.67)
+        speed = np.exp(-2.7*np.maximum(0,w-.58))
+        phase = fx.tau*np.cumsum(hz*speed)/sr
+        coast = air[:len(w)]*(.43 + np.sin(phase))
+        f.add(cues["pause"]+offset-.58, coast*speed**.48, -34, side, .43, .31, .152)
+    # A miniature contactor inside the panel, followed by the audible
+    # wind-down. Leave the line on the remaining three motors.
+    t = fx.seconds(.111)
+    closure = fx.filter_band(fan[:len(t)], 271, 2853)*np.exp(-t/.009)
+    f.add(cues["pause"], closure, -29.7, .16, .003, .032, .09)
+
+
+def race(f):
+    # The toe stays grounded for 40.2 percent of a step (stride.ts).
+    # Alternate near and far feet and drift right with the tracking camera.
+    interval = beat/2
+    stance = .402*interval
+    tread = str(s.ROOT/"art/august/foley/tread")
+    # Onsets picked from the different left and right landings in the
+    # location take. The cloth and toe brush after each have another arc.
+    strikes = (.334, .732, 1.07, 1.459, 1.804, 2.161, 2.506, 2.871)
+    g = fx.Track(f.bus, 82617)
+    for i in range(28):
+        at = cues["foot"] + i*interval
+        close = min(1, i/4, (28-i)/5)
+        side = .066 + .246*fx.ease((at-64.05)/6.38)
+        level = -32.3 + 7.16*close + .85*(i%2) + g.rng.uniform(-.91,.69)
+        strike = strikes[(i+2*(i//8))%8]
+        rate = f.rng.uniform(1.12,1.34)
+        foot = sample(tread, rate, strike-.034, strike+.122, (95, 3680))
+        g.add(at-.034/rate, foot, level-.95, side, .004, .049, .12)
+        t = fx.seconds(.163)
+        # Lower resonance from the running surface, short enough to
+        # leave room for grit coming free just behind the toe.
+        rubber = g.air(t, 81, 630)
+        rubber += .19*np.sin(fx.tau*t*(126+i%2*11))
+        g.add(at, rubber*np.exp(-t/.039), level-4.7, side, .005, .061, .119)
+        t = fx.seconds(.117)
+        brush = g.air(t, 694, 4370)*np.sin(t*23)**2
+        g.add(at+stance-.068, brush, level-16.7, (side,side-.095), .031, .061, .043)
+        # The unloaded joint only spins once the tread lifts clear.
+        lift = fx.seconds(.14)
+        rotor = f.air(lift, 650, 2600)
+        servo = rotor + .1*np.sin(2*np.pi*(570*lift+1220*lift**2))
+        g.add(at+stance, servo, -42+6*close, side, .041, .078, .065)
+
+
+def translated(f, at, key, db, side, span, instrument):
+    # One close recorded note, played in the same room as the strings.
+    bank = band.orch.banks[instrument]
+    pitch = min(bank, key=lambda n: abs(key-n))
+    x, lead = band.orch.source(bank[pitch][0])
+    rate = 2**((key-pitch)/12)
+    samples = np.interp(fx.seconds(span)*sr*rate, np.arange(len(x)), x.mean(axis=1), right=0)
+    f.add(at-lead/(rate*sr), samples, db, side, .003, span*.38, .25)
+
+
 def effects():
     f = fx.Track(np.zeros((sr * (duration + 2), 2)), 8013)
     # Pick up the same wheel recording as July. Follow the engine from
@@ -48,18 +131,27 @@ def effects():
     # Wind beyond the carriage. A distinct glint at each day's marker.
     f.gust(0.82, -24, (0.67, -0.32), 0.51, (75, 4600))
     f.gleam(1.22, 3.62, -34.7, (0.02, 0.28), 62, 7)
+    # The final pair closes the two triangles on opposite sides of
+    # the new star. Preserve all ten note starts and the existing pitches.
     for i, t in enumerate(cues["results"]):
+        side = (-.18+.074*i) if i < 8 else (-.385,.39)[i-8]
+        accent = 5.8 if i >= 8 else 0
         f.ring(
             t,
             (74, 76, 78, 81, 83, 81, 79, 78, 76, 81)[i],
-            -36.3 + (0.7 if i % 2 else 0),
-            -0.18 + 0.074 * i,
+            -36.3 + (0.7 if i % 2 else 0) + accent,
+            side,
             0.56,
         )
     f.gust(5.88, -26, (-0.29, 0.22), 0.86)
     f.gleam(6.3, 3.49, -34, 0.24, 62, 7)
+    # Small wind puffs feed the three forecast markers. The pitch
+    # comes from the wind resonating at each note of the figure.
+    wind = sample("air", .78, .18, .52, (520,4150))
     for i, t in enumerate(cues["days"]):
-        f.ring(t, (81, 86, 93)[i], -27 + i, 0.26 + 0.09 * i, 0.87)
+        reed = wind[i*3800:i*3800+12500]*np.exp(-fx.seconds(12500/sr)*16)
+        f.resonate(t, (81,86,93)[i], -28.7-.42*i, .26+.09*i, .94, reed,
+                   [(1,1,.19),(1.006,.57,.13),(2,.21,.091),(3.01,.085,.071)], .084)
     f.gust(11.96, -25, (0.37, 0.02), 0.64)
     for i, t in enumerate(cues["workers"]):
         f.add(t - 0.022, sample("switch", 0.86 + 0.068 * i), -29.8, 0.1 + i * 0.098)
@@ -77,8 +169,12 @@ def effects():
     f.add(cues["stop"] + 0.12, sample("catch", 0.83), -26.4, 0.33)
     f.gust(20.03, -26, (0.52, -0.27), 0.76)
     f.gleam(20.3, 3.54, -30.7, (0.07, 0.45), 66, 8)
-    for t, key in zip(cues["starlight"], (81, 86)):
-        f.ring(t, key, -26, 0.39, 1.29)
+    # The beam climbs between two points on the glass. Let the high
+    # spatial reflection linger a little longer than the direct sound.
+    for i, (t, key) in enumerate(zip(cues["starlight"], (81,86), strict=True)):
+        rub = sample("graphite", .74+i*.14, .228+1.14*i, .322+1.14*i, (680,6000))
+        f.resonate(t, key, -27.5, (.24,.46), 1.48, rub,
+                   [(.998,.73,.33),(1.002,.8,.39),(3.018,.23,.17),(5.02,.084,.12)], .015)
     # The projector has its own quiet motor, out of the violins' range.
     f.add(cues["edit"], sample("switch", 0.78), -27.5, 0.34)
     roll = fx.seconds(5.02)
@@ -95,28 +191,14 @@ def effects():
         for stroke in greeting["strokes"]
     ]
     for i, t in enumerate(recognitions):
-        f.ring(t, (79, 83, 86)[i], -32.7 + i * 1.12, 0.08, 0.53 + i * 0.27)
+        # A small harp note answers each gesture, always in G major.
+        translated(f, t, (79,83,86)[i], -31.4+i*.87, .08, .59+i*.22, "harp")
     f.gust(recognitions[-1] + 1.04, -37.1, (0.49, 0.37), 1.63, (385, 3650))
     f.gust(38.05, -28.4, (0.42, -0.14), 0.81, (150, 2200))
     f.add(45.94, sample("sheet", 0.74), -27.8, (-0.28, 0.44))
     light.payroll(f, fx, cues)
     f.gleam(cues["lens"], 2.77, -34, (0.14, 0.53), 59, 5)
-    # The ventilation slows as the selected machines go dark.
-    t = fx.seconds(7)
-    q = fx.ease((t - 2) / 3.6)
-    fan = f.air(t, 55, 840) + 0.18 * f.air(t, 1900, 3500)
-    phase = 2 * np.pi * np.cumsum(123.47 - 49 * q) / sr
-    f.add(
-        51.32,
-        (fan * (1 + 0.11 * np.sin(0.31 * phase)) + 0.09 * np.sin(phase) + 0.047 * np.cos(3 * phase))
-        * (1 - 0.93 * q),
-        -29.7,
-        0.18,
-        0.82,
-        0.63,
-    )
-    f.add(cues["pause"] - 0.03, sample("bolts", 0.75, 0.15, 1.23, band=(61, 2600)), -25.5, 0.46)
-    f.thump(53.91, 77, -24, 0.35, 0.24)
+    pause(f)
     f.gust(cues["return"], -27, (-0.2, 0.34), 0.65)
     f.add(58.18, sample("switch", 0.92), -26.5, 0.23)
     for i in range(9):
@@ -132,31 +214,20 @@ def effects():
     fx.wheels(f, "august")
     f.gust(65.05, -24.6, (0.11, 0.42), 0.79)
     f.add(64.62, sample("stands", 1.016, band=(139, 6000)), -25.7, (-0.4, 0.29), 0.87, 1.55)
-    for i in range(28):
-        t = cues["foot"] + i * beat / 2
-        v = min(1, min(i / 3, (28 - i) / 4))
-        side = 0.2 + 0.013 * i
-        f.add(
-            t - 0.018,
-            sample("kick" + str(1 + i % 5), f.rng.uniform(1.02, 1.24), 0, 0.18, band=(86, 1840)),
-            -32.6 + 8 * v + 0.7 * (i % 2),
-            side,
-            0.005,
-            0.068,
-            0.12,
-        )
-        f.thump(t, 112 + 13 * (i % 2), -38 + 11 * v, side, 0.041)
-        # The unloaded ankle motor only spins on the upward swing.
-        lift = fx.seconds(0.14)
-        servo = f.air(lift, 650, 2600) + 0.1 * np.sin(2 * np.pi * (570 * lift + 1220 * lift**2))
-        f.add(t + 0.069, servo, -41 + 6 * v, side, 0.045, 0.087, 0.065)
+    race(f)
     f.gust(cues["finish"], -22.4, (-0.41, 0.67), 1.65)
     chip = cues["chip"]
     for i, t in enumerate((chip["start"], chip["again"])):
         sec = (chip["first"] if not i else chip["next"]) / chip["rate"]
         f.add(t - 0.023, sample("switch", 0.8 + 0.32 * i), -27.2, 0.28)
         f.gleam(t, sec, -28.7, (0.48, -0.12), 62, 12)
-        f.ring(t + sec, (81, 88)[i], -26.6, 0.37, 0.77)
+        # Current drains through the chip when the clock stops. Let a
+        # little of the pitched trace survive in a soft relay release.
+        hit = t+sec
+        edge = sample("spark",1.05+i*.29,.186+.279*i,.30+.279*i,(520,6740))
+        f.add(hit-.009,edge,-33.9,(.13,.36),.008,.065,.085)
+        f.resonate(hit,(81,88)[i],-26.7,.37,.79,edge,
+                   [(1,1,.19),(.501,.43,.157),(2.003,.22,.071),(3.94,.11,.046)],.011)
     f.add(74.15, sample("dial", -1.8, 0, 1.18), -26.1, (0.2, 0.46), 0.054, 0.072)
     f.gust(77, -25.2, (0.4, -0.18), 0.54, (60, 2060))
     light.network(f, fx, cues)
@@ -165,7 +236,9 @@ def effects():
     f.gleam(86.31, 2.48, -32.4, 0.51, 62, 7)
     f.gleam(88.19, 2.01, -34.4, 0.2, 69, 5)
     f.gust(90.24, -30, (0.56, -0.06), 0.52, (195, 4400))
-    f.ring(cues["focus"] + 0.2, 86, -30, 0.27, 1.49)
+    # Hold the pitch as a soft piano reflection, away from the glints of
+    # the network, with only the front of the note audible at the cut.
+    translated(f, cues["focus"]+.2, 86, -31.1, (.27,.09), 1.47, "piano-soft")
     return f.bus
 
 

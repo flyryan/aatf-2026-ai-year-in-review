@@ -32,6 +32,34 @@ def level(at, span=.08):
 
 
 assert sound.shape == (93*sr, 2)
+# The final two stars close different triangles under the passing train.
+# Isolate their written pitches from the moving wheels and carriage.
+assert len(cues["results"]) == 10
+for at, note, side in zip(cues["results"][-2:], (76, 81), (0, 1), strict=True):
+    frame = cut(at, .15)
+    phase = 2j*np.pi * 440*2**((note-69)/12) * np.arange(len(frame)) / sr
+    stereo = abs(np.mean(frame*np.exp(phase[:, None]), axis=0))
+    assert stereo[side] > 10**(-51/20), at
+    assert stereo[side] > 1.3*stereo[1-side], at
+
+# Four actions share D6, but use wind, glass, harp and piano.
+# Reject a repeated chime even if its gain or stereo position changes.
+greeting = cues["greeting"]
+last = greeting["start"] + greeting["strokes"][-1]/greeting["speed"] + greeting["recognition"]
+notes = [cues["days"][1], cues["starlight"][1], last, cues["focus"]+.2]
+attacks = [np.diff(cut(at,.19).mean(axis=1)) for at in notes]
+assert np.max(abs(np.corrcoef(attacks)-np.eye(len(notes)))) < .8
+
+# Twenty-two fans slow down. Leave three audible until the next scene.
+steady = [level(t,.2) for t in np.arange(cues["pause"]+1.6,57.6,.2)]
+assert min(steady) > -47 and max(steady) < level(cues["pause"]-.5,.2)-5
+
+# The toe stays on the ground for the first 40% of each half beat.
+for i in range(28):
+    at = cues["foot"] + i*30/cues["tempo"]
+    step = cut(at-.073,.146).mean(axis=1)
+    assert abs(np.argmax(abs(step))/sr-.073) < .034, at
+
 for at, direction in zip(cues["compare"], (1, -1)):
     start, stop = (at+d for d in cues["lineRise"])
     peaks = []
