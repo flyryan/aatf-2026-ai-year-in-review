@@ -5,6 +5,9 @@ import {PerspectiveCamera,Vector3} from 'three'
 import {place,headlamp,drop,keys,bells,strings,speed} from '../../src/astra/route.ts'
 import {wheelRadius,wheelBase} from '../../src/astra/streamliner.ts'
 import {Swim} from '../../src/astra/swim.ts'
+import {departures} from '../../src/astra/arcs.ts'
+import {shimmer} from '../../src/astra/current.ts'
+import {towers} from '../../src/astra/turrets.ts'
 
 const c=new PerspectiveCamera(),p=new Vector3(),local=new Vector3()
 const whale=new Swim()
@@ -34,5 +37,9 @@ console.log(JSON.stringify({
     whale.pose(t)
     return whale.position.toArray()
   }),
+  fins:[-1,1].map(side=>trace(36.4,49,t=>whale.pose(t).tip(side))),
+  currents:Array.from({length:5},(_,j)=>trace(32.15,35.2,t=>shimmer(t,j))),
+  towers:towers.map(({x,top,z,appear})=>trace(appear,appear+3,t=>whale.pose(t).at([x,top,z]))),
+  stars:departures().map(({flash,span,comet})=>trace(flash,flash+span,t=>comet((t-flash)/span))),
   bronze:fixed(bells),keys:fixed(keys),cables:fixed(strings)
 }))
