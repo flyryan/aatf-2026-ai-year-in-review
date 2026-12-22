@@ -1,6 +1,6 @@
-# December · The next ten days
+# December · Through the 21st
 
-The cut through December 21 runs **3:36**. [Each shot](cues.json) starts on a bar at 150 BPM in 4/4. The archive and player link to these downbeats. The scene guide rounds the labels for reading. The six backgrounds in [paintings.json](paintings.json) came from Nano Banana 3 via Higgsfield. Run `node tools/december-art.mjs` with the approved WebP masters in `working/december/art` to repack them.
+The cut through December 21 runs **3:36**. [Each shot](cues.json) starts on a bar at 150 BPM in 4/4. The archive and player link to these downbeats. The editorial outline rounds each boundary to a second. The film and scene guide keep the exact time. The six backgrounds in [paintings.json](paintings.json) came from Nano Banana 3 via Higgsfield. Run `node tools/december-art.mjs` with the approved WebP masters in `working/december/art` to repack them.
 
 ## Claude’s film
 
@@ -11,3 +11,21 @@ Keep the guest independent of the chapter clock. Start at local zero. Supply a d
 ## After December 21
 
 Follow GPT-Ada’s expanding universe into the remaining dates. Check each new story against AI News Daily. Leave the closing sequence on its own clock.
+
+## Screening and listening
+
+Use `node tools/review.mjs --check-preview` to build and exercise the full film at `working/december/film/AATF-2026-Film.html`. Use the December button to skip the earlier chapters. From Sources or the end of the film, choose **How it’s made** and select a passage in **The City That Answered**. Switch between the music, effects and full mix at the same point. The hosted edition requests the two lossless solo tracks when the listener opens the room.
+
+The chapter alone starts at 26:12 on the full film’s clock, including the 32-second rewind. The landscape and portrait [review copies](../../tools/scene-guide/README.md#december) both start at zero. The chapter list and sound captions follow those copies.
+
+## Rebuilding the sound
+
+First print [Astra’s stereo master](../astra/README.md) and the November mix. The December mixer reads `working/december/astra/audio/Concert.wav`, `working/november/review.wav` and `working/november/audio/December-Pickup.wav`. It shares the players and hall from Astra. The [recording list](foley/README.md) covers the additional effects.
+
+```sh
+uv run --python 3.10 tools/december-audio/score.py
+uv run --python 3.10 tools/december-audio/places.py
+uv run --python 3.10 tools/december-audio/mix.py
+```
+
+[Wake](Wake.abc) runs at 150 BPM. The mixer preserves all 2,764,800 stereo samples of the Astra insert in `working/december/audio/December.wav`. The web player uses the AAC mix in `public/december/review.m4a`. Keep the four spare bars in `working/december/audio/Next.wav` for the next dates.

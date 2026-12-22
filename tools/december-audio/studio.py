@@ -1,4 +1,4 @@
-"""Use the same players, clock and room as The City Keeps Time."""
+"""Use the same players, clock and room as The City That Answered."""
 import sys
 from pathlib import Path
 import numpy as np
