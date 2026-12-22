@@ -4,6 +4,7 @@ import {chest,writingArm} from '../overture/arms.ts'
 import {drawTumbler} from '../overture/tumbler.ts'
 import {rand,sat} from '../stage/math.ts'
 import {rim} from './hand.ts'
+import {framing,glassWindow} from './home.ts'
 import {tapArm} from './baton.ts'
 import {gliss,bead,scattering} from './shine.ts'
 import {hits,decay} from './cues.ts'
@@ -109,21 +110,22 @@ function ripples(c:C,t:number){
 
 function glassCity(c:C,city:HTMLCanvasElement,k:number,extent:number){
   c.save();c.clip(inside)
-  const w=city.width,h=city.height
-  // Keep a pixel-for-pixel view at the seam. As the two edges of
-  // the glass enter frame, the city acquires the scale of their lens.
-  const {a,e,f}=c.getTransform(),aperture=Math.max(111,91*w/h)
-  const fit=ease(1,1.72,extent/aperture)
-  const q=mix(extent,aperture,fit)/w
-  const cx=mix((c.canvas.width*.5-e)/a,0,fit),cy=mix((c.canvas.height*.5-f)/a,104,fit)
+  const {x,y,width:w,height:h,glint}=glassWindow(extent,c.canvas.width/c.canvas.height)
   c.globalAlpha*=k
-  c.drawImage(city,cx-w*q/2,cy-h*q/2,w*q,h*q)
-  if(fit>0){
-    c.globalAlpha*=fit
+  c.drawImage(city,x-w/2,y-h/2,w,h)
+  if(glint>0){
+    c.globalAlpha*=glint
     c.globalCompositeOperation='screen'
     spot(c,-50,108,19,115,'#bbf9fcb3','#e2fde920','#b2f0fc00')
     spot(c,52,96,15,102,'#b8f8e87e','#e2fde920','#b2f0fe00')
     spot(c,-4,154,63,21,'#ffe0a3af','#ffc53600')
+    spot(c,-4,61,61,17,'#ffe0a36e','#8fdeff20','#8fdeff00')
+    // Continue the reflections in the dry upper half of the tumbler
+    // down the front of the water, over the miniature world.
+    paint(c,'M-46 58L-37 58L-34 119Q-33 136 -40 144L-43 128Z','#fff1bb2e')
+    paint(c,'M-42 59Q-41 97 -37 121L-37 134Q-41 120 -44 59Z','#fff4dc59')
+    paint(c,'M51 59Q51 126 42 151L39 147Q46 134 48 60Z','#a4f4ff58')
+    paint(c,'M-56 61Q-1 74 56 61Q41 70 -7 69Q-48 68 -56 61Z','#fcf1df79')
   }
   c.restore()
 }
@@ -219,13 +221,10 @@ export class Listening{
     let cy=phone?Math.max(176,301-fresh/aspect*.151):289
     cy=mix(cy,phone?232:281,focus)
     if(out){
-      const moveAway=low?1:ease(48.84,51.42,t)
-      const end=low?0:ease(51.66,55.36,t)
-      const narrow=phone?Math.min(496,aspect*878):826
-      const eye=Math.min(70,56*aspect)
-      extent=eye*(narrow/eye)**moveAway*(1-end*.12)
-      cx=mix(rim.x,504+29*end,moveAway*extent/narrow)
-      cy=mix(lip+104,phone?246:287,moveAway*extent/narrow)
+      const dolly=framing(t,aspect,low)
+      extent=dolly.extent
+      cx=dolly.cx
+      cy=dolly.cy
     }else if(!low&&rt>7.42){
       const approach=ease(7.42,9.60,rt)
       const a=lens(rt)
@@ -235,9 +234,10 @@ export class Listening{
       cy=mix(cy,a.y,steer)
     }
     const q=w/extent
+    const visible=!out||extent>93||extent/aspect>71
     c.save()
     c.translate(w*.5-cx*q,h*.5-cy*q);c.scale(q,q)
-    if(extent>52||!out){
+    if(visible){
       const W=phone?Math.max(616,fresh+14):Math.max(1215,fresh+148)
       const H=phone?Math.max(1050,fresh/aspect+105):Math.max(689,fresh/aspect+30)
       const left=(phone?504:451)-W*.5
@@ -272,11 +272,11 @@ export class Listening{
     }
     c.translate(rim.x,lip)
     const r=this.reflected,mat=c.getTransform()
-    if(extent>52||!out){
+    if(visible){
       r.clearRect(0,0,r.canvas.width,r.canvas.height)
       r.drawImage(c.canvas,mat.e-100*q,mat.f-30*q,200*q,240*q,0,0,390,468)
     }
-    drawTumbler(c,rt,extent>52||!out?r.canvas:null,low,undefined,false)
+    drawTumbler(c,rt,visible?r.canvas:null,low,undefined,false)
     if(city&&out)glassCity(c,city,1-ease(50.41,51.7,rt),extent)
     ripples(c,rt)
     c.translate(-rim.x,-lip)

@@ -1,5 +1,6 @@
 import {Vector3,PerspectiveCamera} from 'three'
 import {smooth as ease,sat,mix} from '../stage/math.ts'
+import {opticalPull} from './home.ts'
 import {hits,pitches} from './cues.ts'
 
 export type Pt=[number,number,number]
@@ -130,7 +131,10 @@ export function place(camera:PerspectiveCamera,t:number,aspect:number){
   const pos=ride(flight,t,radius),target=ride(gaze,t,radius)
   const [field,roll,minimum]=ride(lens,t,radius)
   const width=Math.max(minimum,aspect*9/16)
-  const focus=Math.tan(field*Math.PI/360)*width/aspect
+  // Ease the field of view open as the vessel comes into view. The
+  // turning flukes and the nose both clear its narrowing bottom edge.
+  const pull=opticalPull(t,aspect)
+  const focus=Math.tan(field*Math.PI/360)*width/aspect*pull
   camera.aspect=aspect;camera.fov=360/Math.PI*Math.atan(focus)
   camera.position.set(...pos)
   camera.up.set(0,1,0);camera.lookAt(...target);camera.rotateZ(roll*Math.PI/180)
