@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {pose,rest,pull} from '../src/december/robot.ts'
+import {pose,rest,pull,reach} from '../src/december/robot.ts'
 import {silicon} from '../src/december/flight.ts'
 import {vane} from '../src/december/board.ts'
 import {plates,light} from '../src/december/night.ts'
@@ -12,7 +12,7 @@ test('one arm shuts the block away before the second arm arrives to look for it'
   // The block reaches the open drawer in the first pair of jaws.
   for(const t of [1.1,1.25]){
     const {out,store}=pose(t)
-    assert.equal(out,235)
+    assert.equal(out,reach)
     near(store.x,0);near(store.y,rest);near(store.z,out-86);assert.equal(store.grip,1)
   }
   assert.ok(pose(1.6).store.grip<.7)
@@ -31,7 +31,7 @@ test('the second arm holds the middle handle all the way open',()=>{
     assert.equal(seek.x,0);assert.equal(seek.grip,1)
     assert.ok(Math.abs(seek.z-out-33)<1e-9)
   }
-  assert.equal(pose(4.7).out,235)
+  assert.equal(pose(4.7).out,reach)
   assert.ok(pose(4.95).seek.grip<.3)
   assert.equal(pose(6.4).seek.y<-1000,true)
 })
