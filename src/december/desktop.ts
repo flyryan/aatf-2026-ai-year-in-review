@@ -128,7 +128,8 @@ function film(s:Set,t:number){
 export function desktop(s:Set){
   const {c,t}=s
   const v=ease(3.72,6.21,t),join=ease(9.51,11.83,t),edit=t-11.2
-  const z=1.43-.647*v+.558*join+.278*ease(11.5,15.97,t)
+  // Leave daylight between the last digit in Opus 4.6 and the bezel.
+  const z=.783+.406*(1-v)+.547*join+.24*ease(11.5,15.97,t)
   const dx=(1-v+join)*168*z
   c.save();camera(s,z/.783,dx,5-11*z)
   bench(s,'study',.724,134,.46,1.13)
