@@ -11,11 +11,39 @@ from acoustics import tape
 from pulse import sr, root, frames, fade, unit, hz
 
 july = root / "working/july/orchestra/samples"
+concert = root / "working/riemann/samples"
+extra = root / "working/december/astra/players"
 seating = {
     # The KS harp has middle C labelled C4, the percussion uses C3.
     "harp": (july / "Strings/Harp", "", 1),
     "glock": (july / "Percussion/Glock", "", 2),
     "bars": (july / "Percussion/Marimba", "", 2),
+    "piano": (july / "Keys/Upright Nr1", "mf", 1),
+    "felt": (july / "Keys/Upright Nr1", "pp", 1),
+    "cello": (july / "Strings/Cello Section/susvib", "v3", 2),
+    "cello-p": (july / "Strings/Cello Section/susvib", "v1", 2),
+    "cello-sp": (july / "Strings/Cello Section/spic", "", 2),
+    "cello-pizz": (extra / "Strings/Cello Section/pizzT", "", 2),
+    "violin": (july / "Strings/Violin Section/susVib", "v2", 2),
+    "violin-p": (july / "Strings/Violin Section/susVib", "v1", 2),
+    "violin-sp": (july / "Strings/Violin Section/Spic", "", 2),
+    "violin-pizz": (july / "Strings/Violin Section/Pizz", "", 2),
+    "tremolo": (extra / "Strings/Violin Section/Trem", "", 2),
+    "viola": (july / "Strings/Viola Section/susvib", "v2", 2),
+    "viola-p": (july / "Strings/Viola Section/susvib", "v1", 2),
+    "viola-sp": (july / "Strings/Viola Section/spic", "", 2),
+    "bass": (july / "Strings/Solo Contrabass/SusNV", "v3", 2),
+    "bass-p": (july / "Strings/Solo Contrabass/SusNV", "v1", 2),
+    "flute": (july / "Woodwinds/Flute/susvib", "", 2),
+    "clarinet": (concert / "Woodwinds/Clarinet/susLong", "", 2),
+    "oboe": (concert / "Woodwinds/Oboe/Vib", "", 2),
+    "bassoon": (extra / "Woodwinds/Bassoon/sus", "", 2),
+    "horn-p": (july / "Brass/F Horn/sus", "v1", 2),
+    "horn": (july / "Brass/F Horn/sus", "v2", 2),
+    "horn-f": (july / "Brass/F Horn/sus", "v3", 2),
+    "trumpet": (july / "Brass/Trumpet/susvib", "", 2),
+    "trombone": (concert / "Brass/Tenor Trombone/sus", "", 2),
+    "tuba": (concert / "Brass/Tuba/sus", "", 2),
 }
 
 
