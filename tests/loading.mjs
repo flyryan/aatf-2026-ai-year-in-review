@@ -95,6 +95,34 @@ test('Playback to EOF advances in contiguous spans without shortening exact seek
   }
 })
 
+test('the streamed player yields between layers only while preparing in the background',async t=>{
+  globalThis.document={querySelector:key=>key.includes('film-audio')?{content:'./score.m4a'}:null}
+  globalThis.location={search:''}
+  t.after(()=>{delete globalThis.document;delete globalThis.location})
+  const {scene,need,prefetch}=await import('../src/overture/stream.ts?layers')
+  const events=[],timers=[]
+  t.mock.method(globalThis,'setTimeout',resume=>{timers.push(resume)})
+  scene(0,[],pause=>{assert.equal(pause,undefined);events.push('direct')})
+  scene(8,[],async pause=>{
+    events.push('field')
+    await pause()
+    events.push('exposure')
+    await pause()
+    events.push('sketch')
+  })
+  await need(0,()=>{})
+  prefetch(1)
+  await new Promise(resolve=>setImmediate(resolve))
+  assert.deepEqual(events,['direct','field'])
+  assert.equal(timers.length,1)
+  const sought=need(8,()=>{})
+  timers.shift()()
+  await sought
+  assert.deepEqual(events,['direct','field','exposure','sketch'])
+  assert.equal(timers.length,0)
+  assert.equal(need(8,()=>{}),undefined)
+})
+
 test('Hosted player downloads only the desired shot and prepares upcoming transitions once',async t=>{
   const loaded=[]
   globalThis.window={}

@@ -60,8 +60,8 @@ export class May{
       scene(start+roomEnters,[...wire,...terminal],wings)
       scene(start+may.boot,[...terminal,wingPlate],wings)
       scene(start+51,terminal)
-      scene(start+may.boot+firstPixel,monitor,()=>prepareWinter(a),start+may.boot-14,start+may.boot)
-      scene(start+may.compass-cuts[7],[...monitor,...drawing],()=>prepareWinter(a))
+      scene(start+may.boot+firstPixel,monitor,pause=>prepareWinter(a,pause),start+may.boot-14,start+may.boot)
+      scene(start+may.compass-cuts[7],[...monitor,...drawing],pause=>prepareWinter(a,pause))
       scene(start+may.compass+cuts[7],drawing)
       scene(start+may.compass+5.62,[walnut,a.board])
       scene(start+may.compass+15.17,[]) // The lattice is entirely procedural.

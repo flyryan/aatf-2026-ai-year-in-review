@@ -7,7 +7,7 @@ const posts=Array.from({length:15},(_,i)=>26.8-1.65*i)
 function fence(z:number,side:number){
   return lane(z)+side*(1.33+.03*Math.sin(z*42+side))
 }
-function atlas(grass:HTMLImageElement,trail:HTMLImageElement){
+export function* meadow(grass:HTMLImageElement,trail:HTMLImageElement){
   const q=sheet(44*floorScale,depth*floorScale)
   q.save()
   // The atlas is a true plan view. Map one end of every fence shadow
@@ -26,8 +26,10 @@ function atlas(grass:HTMLImageElement,trail:HTMLImageElement){
   bank.lineTo(28,depth);bank.lineTo(28,0);bank.closePath()
   q.clip(bank)
   q.fillStyle=repeat(grass,9);q.fillRect(fieldLeft,0,44,depth)
+  yield
   q.fillStyle=tint(q,-7,6,11,31,'#ffba495c','#ffce5535','#fcc1641f','#ffe9a449')
   q.fillRect(fieldLeft,0,44,depth)
+  yield
   for(let i=0;i<148;i++){
     const x=rand(i+.17)*25-12,z=rand(i*1.83)*depth
     oval(q,x,z,.4+rand(i+.4)*2,.23+rand(i+.84)*1.21,i%2?'#fcb94233':'#66432f1f',rand(i)*Math.PI)
@@ -40,6 +42,7 @@ function atlas(grass:HTMLImageElement,trail:HTMLImageElement){
   path.closePath()
   paint(q,path,'#dfb663',.195,'#e3b76096')
   paint(q,path,repeat(trail,4.7),.04,'#87653d76')
+  yield
   for(let i=0;i<1200;i++){
     const z=rand(i)*29,s=i%2?1:-1
     const x=lane(z)+s*widthAt(z)*(.51+.81*rand(i*3.746))
@@ -56,7 +59,7 @@ function atlas(grass:HTMLImageElement,trail:HTMLImageElement){
   q.fillStyle=tint(q,0,depth-9,0,depth,'#eab95c00','#eca34527','#e2ad526b')
   q.fillRect(fieldLeft,depth-9,44,9)
   q.restore()
-  return q.canvas
+  return new Meadow(q.canvas)
 }
 
 // Reproject the ground by horizontal scanline, sampling a continuous range
@@ -203,12 +206,9 @@ function field(){
   return plants.sort((a,b)=>b.z-a.z)
 }
 export class Meadow{
-  private atlas:HTMLCanvasElement
   private tufts=Array.from({length:10},(_,i)=>tuft(i))
   private blades=field()
-  constructor(meadow:HTMLImageElement,trail:HTMLImageElement){
-    this.atlas=atlas(meadow,trail)
-  }
+  constructor(private atlas:HTMLCanvasElement){}
   floor(c:C,v:Lens,angle:number){
     headland(c,v)
     terrain(c,v,this.atlas)

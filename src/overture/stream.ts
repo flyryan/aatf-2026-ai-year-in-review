@@ -69,7 +69,8 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
   return result
 }
 
-type Prepare=()=>void|Promise<void>
+export type PaintBreak=()=>Promise<void>
+type Prepare=(pause?:PaintBreak)=>void|Promise<void>
 type Progress=(loaded:number,total:number)=>void
 type Scene={
   start:number,stillAt:number,warmAt:number,images:HTMLImageElement[],prepare?:Prepare,pending?:Promise<void>,
@@ -118,7 +119,10 @@ function load(shot:Scene,progress?:Progress){
       shot.loaded++
       shot.progress?.(shot.loaded,total)
     }))
-    shot.pending=Promise.all([...tasks,fonts]).then(()=>shot.prepare?.()).then(()=>{
+    // Only speculative work can wait. Once the playhead requests this
+    // shot, finish the remaining layers without adding time to the seek.
+    const pause=()=>shot.progress?Promise.resolve():new Promise<void>(resume=>setTimeout(resume,16))
+    shot.pending=Promise.all([...tasks,fonts]).then(()=>shot.prepare?.(shot.progress?undefined:pause)).then(()=>{
       shot.ready=true
       shot.progress?.(total,total)
       shot.progress=undefined
