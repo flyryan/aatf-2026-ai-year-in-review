@@ -6,14 +6,43 @@
 import json
 import numpy as np
 
-from lead import tune, verify
+import cantabile
+from lead import verify
 from mix import balance, length, read, trim
-from pulse import duration, out, sr, wavfile
+from pulse import beat, duration, hits, out, pitches, sr, wavfile
 
 
 def scaled(x):
     assert np.max(np.abs(x))<.96
     return x*32768
+
+
+class Soloists:
+    """Trace the actual cues the conductor gives the featured players."""
+    def __init__(self):
+        self.entries = {}
+
+    def note(self, chair, q, pitch, level, beats, **_):
+        if q * beat >= duration:
+            return
+        # Where two chairs double one another, keep the leading part.
+        if q not in self.entries or self.entries[q][0] < level:
+            self.entries[q] = (level, pitch, beats)
+
+
+def score():
+    verify()
+    lead = Soloists()
+    for passage in (cantabile.opening, cantabile.train, cantabile.lift, cantabile.release):
+        passage(lead)
+    line = [(q, pitch, length) for q, (_, pitch, length) in sorted(lead.entries.items())]
+    # In the last answer the violin starts on high D and finishes on
+    # the lower D. The blue line below it shows the animal going up.
+    a = hits["song"][0]
+    b = hits["song"][-1]
+    descant = [pitch for q, pitch, _ in line if a <= round(q * beat, 6) <= b]
+    assert descant == pitches["reply"][::-1], descant
+    return line
 
 
 def record():
@@ -28,8 +57,7 @@ def record():
     assert np.max(np.abs(city)) < 32767
     wavfile.write(out/"Music.wav",sr,band.astype(np.int16))
     wavfile.write(out/"Places.wav",sr,city.astype(np.int16))
-    verify()
-    (out/"Melody.json").write_text(json.dumps(tune,separators=(",",":")))
+    (out/"Solos.json").write_text(json.dumps(score(),separators=(",",":")))
 
 
 def check():
