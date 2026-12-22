@@ -1,48 +1,43 @@
-import {type C,type Paints,type Point,keys,ease,mix,sheet,TAU,spot,paint,oval,pulse} from '../overture/paint.ts'
-import {head,type Gaze} from '../overture/face.ts'
+import {type C,type Paints,type Point,ease,sheet,TAU,spot,paint,oval} from '../overture/paint.ts'
+import {head} from '../overture/face.ts'
+import {acting,skip} from './performance.ts'
 import {chest,writingArm} from '../overture/arms.ts'
 import {drawTumbler} from '../overture/tumbler.ts'
 import {rand,sat} from '../stage/math.ts'
 import {rim} from './hand.ts'
-import {aperture,glassWindow,studio} from './home.ts'
+import {aperture,glassWindow,studio,lens} from './home.ts'
 import {tapArm} from './baton.ts'
 import {gliss,bead,scattering} from './shine.ts'
 import {hits,decay,bounce} from './cues.ts'
 
-const lip=rim.y,pool=lip+58
+const lip=rim.y
 const span=[-36,-17,1,19,36]
+const high=[88,109,121,136]
+// The rear edge of the tumbler stays behind the drops, the near edge
+// keeps its full thickness as they pass through it in projection.
+const throughLip=new Path2D('M-1100 -900H1100V1300H-1100Z M-64 0 C-64 16 64 16 64 0 L59 0 C59 11 -59 11 -59 0Z')
+function highlights(c:C,t:number,returning:boolean){
+  const seq=returning?hits.return:hits.reply
+  c.save()
+  c.globalCompositeOperation='screen'
+  for(const [i,at] of seq.entries()){
+    const d=t-at
+    if(d<=0||d>.72)continue
+    const u=d/(.46+i*.052)
+    if(i<4&&u>1)continue
+    const last=i===4?(returning?skip(t):lens(t)):null
+    const x=last?last.x-rim.x:span[i]
+    const y=last?last.y-lip:58-high[i]*Math.sin(Math.PI*u)
+    const a=10-.0012*x*x
+    if(x>58||Math.abs(y-a)>47)continue
+    c.globalAlpha=Math.exp(-(((y-a)/21)**2))
+    spot(c,x,a,17,3.5,'#fffff7','#ffce86ab','#fdbc3b00')
+    spot(c,x,a,14,15,'#ffffeebc','#fdae2c64','#ffb53000')
+  }
+  c.restore()
+}
 const inside=new Path2D('M-54 60 C-55 69 54 69 54 60 L47 137 C47 150 -46 150 -47 137Z')
 const skin=new Path2D('M-56 58 C-55 72 55 72 56 58 C57 44 -53 44 -56 58Z')
-
-function acting(t:number,low:boolean){
-  const out=t>40
-  const jump=hits.nose[0]
-  const bob=decay(t,out?hits.return:hits.glass,.13)
-  const lift=out?1-ease(53.7,54.56,t):ease(4.5,5.81,t)
-  const lean=ease(1.51,2.42,t)*(1-ease(4.4,5.46,t))+ease(6.41,7.45,t)*(1-ease(50.88,51.36,t))
-  const tilt=out?ease(53.54,54.27,t):ease(1.27,2.17,t)
-  const wonder=out?ease(51.23,52.6,t):ease(5.53,6.45,t)
-  const surprise=pulse(t,5.86,.27),tickle=pulse(t,jump+.104,.19)
-  const breath=low?0:1.7*Math.sin(t*3+.23)
-  const dx=breath*.52-lean*3+lift*2+tickle*9
-  const dy=breath-6*lift+lean*2.4
-  const hx=644+dx-3*lean-4*tilt+9*surprise+5*tickle
-  const hy=351+dy-7*surprise-9*wonder+3.2*bob+tickle*12
-  const angle=out?-.061+.142*tilt+.061*tickle-.151*ease(54.21,54.94,t):
-    -.094+.135*tilt-.078*surprise-.129*lift-.019*lean+.014*bob
-  const blink=Math.max(...[1.73,4.98,7.09,51.75,53.67,54.53].map(t0=>pulse(t,t0,t0===53.67?.092:.062)))
-  const sneaking=ease(jump-.34,jump,t)*(1-ease(jump+.62,jump+1.16,t))
-  const hello=ease(54.42,54.69,t)
-  const look=out?-.69+.55*sneaking+1.16*hello:keys(t,[[0,-.18],[1.57,-.25],[1.78,-.93],[5.48,-.88],[5.61,-1],[6.9,-.74],[7.62,-.66],[8.18,-.87]])
-  const down=out?.48+.2*wonder-.32*sneaking-.771*hello:keys(t,[[0,.86],[1.43,.78],[1.69,.43],[4.58,.46],[4.98,.8],[5.59,.74],[5.78,.43],[7.52,.52],[7.97,-.01],[8.39,-.36]])
-  const smile=out?.94-.31*ease(52.66,53.4,t)+.36*ease(53.67,54.22,t):keys(t,[[0,.12],[1.38,.31],[2.09,.19],[4.58,.45],[5.35,.22],[5.78,.06],[6.53,.73],[7.16,.84],[8.86,1]])
-  const gaze:Gaze={look,down,blink:low?0:blink,wide:.25+.73*lift,smile,glint:.48+.48*lift+.494*hello,
-    snap:pulse(t,5.68,.104)+tickle,quirk:surprise+.67*lift+.67*hello}
-  const tail=(low?0:.043*Math.sin(t*3.2-.27))-.124*lift+.125*tickle
-  const u=(229-410)*.409,v=(568-768)*.409
-  const nose=[hx+u*Math.cos(angle)-v*Math.sin(angle),hy+u*Math.sin(angle)+v*Math.cos(angle)] as Point
-  return {dx,dy,hx,hy,angle,gaze,tail,nose}
-}
 
 function jet(c:C,d:number,x:number,top:number,r:number){
   if(d<0||d>1)return
@@ -85,7 +80,7 @@ function ripples(c:C,t:number){
     const x=span[i]
     scattering(c,x,58,d,i===4?22:15,8,10+i*7)
     if(i===4)continue
-    jet(c,d/(.46+.052*i),x,[88,109,121,136][i],5.3+i*.37)
+    jet(c,d/(.46+.052*i),x,high[i],5.3+i*.37)
   }
   const sound=decay(t,line,.28)+decay(t,hits.glass,.23)
   if(sound>.002){
@@ -125,18 +120,17 @@ function glassCity(c:C,city:HTMLCanvasElement,k:number,extent:number){
 function foreground(c:C,t:number,nose:Point){
   const [x,y]=nose,d=t-hits.return[4]
   if(d>=0&&t<hits.nose[0]){
-    const u=d/.4
-    const ox=mix(rim.x+36,x,u),oy=mix(pool,y,u)-389*u*(1-u)
+    const s=skip(t)
     c.save()
-    c.translate(ox,oy)
-    c.rotate(Math.atan2(ox-rim.x-36,pool-oy+.001)*.52)
-    bead(c,0,0,6.7,1,1.25)
+    c.translate(s.x,s.y)
+    c.rotate(s.angle)
+    const scale=ease(0,.028,d)
+    bead(c,0,0,(6.3+.57*s.u)*scale,1,1.08+.17*Math.abs(Math.cos(s.angle)))
     c.restore()
-    for(let i=1;i<=9;i++){
-      const u1=u-i*.009
-      if(u1<=0)break
-      const a=mix(rim.x+36,x,u1),b=mix(pool,y,u1)-389*u1*(1-u1)
-      oval(c,a,b,2.7-i*.265,2.5-i*.239,'#ffea96b2')
+    for(let i=1;i<=11;i++){
+      const point=skip(t-i*.0036)
+      if(point.u<=0)break
+      oval(c,point.x,point.y,2.9-i*.249,2.65-i*.222,'#ffea96bc')
     }
   }else if(t>=hits.nose[0]&&d<1.7){
     const since=t-hits.nose[0]
@@ -256,10 +250,13 @@ export class Listening{
     }
     drawTumbler(c,rt,visible?r.canvas:null,low,undefined,false)
     if(city&&out)glassCity(c,city,1-ease(50.41,51.7,rt),extent)
+    const playing=out?rt>=hits.return[0]&&rt<hits.nose[0]:rt>=hits.reply[0]&&rt<hits.reply[4]+.4
+    if(playing){c.save();c.clip(throughLip,'evenodd')}
     ripples(c,rt)
     c.translate(-rim.x,-lip)
     if(out)foreground(c,rt,body.nose)
     if(!out&&rt>=hits.reply[4])enter(c,rt,city)
+    if(playing){c.restore();highlights(c,rt,out)}
     c.restore()
   }
 }

@@ -38,6 +38,29 @@ test('The whale answers the rhythm on the glass in double time values',()=>{
 })
 
 import {baton,rim} from '../src/astra/hand.ts'
+import {acting,skip} from '../src/astra/performance.ts'
+
+test('The last drop clears the lip and eye, then lands on the moving nose on the beat',()=>{
+  const start=hits.return.at(-1),end=hits.nose[0]
+  const s=skip(start),e=skip(end)
+  assert.deepEqual([s.x,s.y],[rim.x+36,rim.y+58])
+  assert.deepEqual([e.x,e.y],acting(end,false).nose)
+  let heading=-Infinity
+  for(let i=0;i<=400;i++){
+    const t=start+i*(end-start)/400
+    const {x,y,angle:direction}=skip(t)
+    assert.ok(direction>=heading)
+    heading=direction
+    const edge=rim.x+59-.065*Math.max(0,y-rim.y)
+    assert.ok(Math.hypot(x-edge,Math.max(0,rim.y-y))>10)
+    const {hx,hy,angle}=acting(t,false)
+    // Far eye centre on the 820 px drawing grid.
+    const a=(191-410)*.409,b=(468-768)*.409
+    const px=hx+a*Math.cos(angle)-b*Math.sin(angle)
+    const py=hy+a*Math.sin(angle)+b*Math.cos(angle)
+    assert.ok(Math.hypot(x-px,y-py)>32)
+  }
+})
 
 test('The pencil touches the glass on each attack and leaves between notes',()=>{
   assert.equal(hits.glass[0],2.4)
