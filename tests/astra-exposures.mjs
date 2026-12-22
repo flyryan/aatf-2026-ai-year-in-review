@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {exposures,prints} from '../src/astra/exposures.ts'
+import {exposures,prints,reserve} from '../src/astra/exposures.ts'
 import {hits,duration} from '../src/astra/cues.ts'
 import {pull,loopLength} from '../src/astra/roller.ts'
 
@@ -38,5 +38,9 @@ test('Reduced motion never advances a camera during a dissolve or skips a transi
     before={a,b,blend}
   }
   assert.equal(shots.size,24)
+  assert.equal(reserve.length,12)
+  // Reuse six projector frames, draw six desk scenes from their cels.
+  const city=new Set([...shots].filter(t=>t>7.6&&t<51.7||t>=pull))
+  assert.deepEqual(city,new Set([...prints,...reserve]))
   assert(before.a>pull&&before.blend===1)
 })
