@@ -85,8 +85,8 @@ with sync_playwright() as pw:
         check_scarf(p)
     for t,phrase in [(374.8,'one debug flag'),(381.47,'2 hours'),(384,'Fable 5'),(389.54,'fewer safeguards'),
                      (393.8,'Sony reported'),(399.43,'Miu Hirano'),(403.25,'silver medalist'),
-                     (404.5,'suspended Fable'),(414.56,'ProofCouncil'),(421.77,'heat flow'),
-                     (424.34,'under eight hours'),(429.7,'10,080 reactions'),(433.8,'25.2%'),
+                     (404.5,'suspended Fable'),(414.56,'ProofCouncil'),(421.77,'Heat flow'),
+                     (424.34,'essentially flawless'),(429.7,'10,080 reactions'),(433.8,'25.2%'),
                      (438.4,'chromosome 22'),(441.73,'genome sequencing'),(448.9,'trained one robot'),
                      (452.35,'about 40'),(453.38,'cyberattacks'),(459,'fuzzing lab'),
                      (466.5,'garment workers'),(472.55,'no extra pay'),(476.6,'garment workers'),
