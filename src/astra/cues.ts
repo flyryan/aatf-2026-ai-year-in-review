@@ -7,7 +7,7 @@ export const duration=arrangement.bars*arrangement.beatsPerBar*60/arrangement.bp
 export const {pitches}=arrangement
 type Part=keyof typeof arrangement.beats
 export const hits=Object.fromEntries(Object.entries(arrangement.beats)
-  .map(([name,seq])=>[name,seq.map(i=>i*step)])) as Record<Part,number[]>
+  .map(([name,seq])=>[name,seq.map(i=>i*60/(arrangement.division*arrangement.bpm))])) as Record<Part,number[]>
 
 export const caption='GPT-6.3 Astra could follow sound and motion together in a video.'
 export const credit='GPT-6.3 Astra was given 6 hours to make this sequence on its own.'

@@ -24,3 +24,24 @@ test('The whale answers the rhythm on the glass in double time values',()=>{
   assert.deepEqual(pitches.reply,pitches.song.map(n=>n+12))
   assert.deepEqual(pitches.reply,pitches.return)
 })
+
+import {baton,rim} from '../src/astra/hand.ts'
+
+test('The pencil touches the glass on each attack and leaves between notes',()=>{
+  assert.equal(hits.glass[0],2.4)
+  for(const t of hits.glass){
+    const pose=baton(t)
+    assert.equal(pose.x,rim.x+63)
+    assert.equal(pose.y,rim.y+17)
+    assert(baton(t-.06).x>pose.x+6&&baton(t+.06).x>pose.x+6)
+  }
+  for(const t of hits.desk){
+    assert.equal(baton(t).y,485)
+    assert(baton(t-.06).y<470&&baton(t+.06).y<470)
+  }
+  for(let i=0;i<6*60;i++){
+    const b=baton(i/60)
+    assert(Math.abs(Math.hypot(b.x-b.wx,b.y-b.wy)-109)<.00001)
+    assert(b.x>=rim.x+63)
+  }
+})
