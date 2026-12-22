@@ -4,16 +4,17 @@
 # ///
 """AATF score through June. Add 374 s to a June cue for its film time.
 
-Run uv run --offline tools/june-score.py with working/may/score.wav in
-place. Only the two June masters are written. The opening phrase starts
-under May's final flute. The railway, room and window use their original
-cue sheets, with the transport and mix offsets defined below.
+Run uv run --offline tools/june-score.py with Node, the cached July harp
+samples and working/may/score.wav. Only the two June masters are written.
+The opening phrase starts under May's final flute. The railway, room and
+window use their original cue sheets with the offsets defined below.
 """
 from bisect import bisect_right
 from functools import wraps
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import math
+import runpy
 import subprocess
 import sys
 
@@ -842,7 +843,7 @@ def advisory():
             piano(at,key+12,-28.8,-.14,2.07,.43)
     ribbon(81.38,64,-34.4,2.77,-.34)
     # At the first offer of help the quiet E becomes the top note
-    # of an opening G sixth. Each latch moves a little farther right.
+    # of an opening G sixth. The shield winds inwards over this line.
     section(83.72,2.61,(43,50,59,64),-32.8,.73,.87)
     section(85.44,1.63,(45,52,59,62),-32.8,.48,.6)
     section(86.55,1.87,(42,50,57,64),-32.7,.52,.73)
@@ -861,23 +862,6 @@ def advisory():
     section(87.45,2.86,(38,50,57,64),-33.2,.59,1.38)
     piano(87.84,62,-28,-.12,2.25,.33)
     wind(87.92,57,-33.2,1.69,False)
-
-
-def latches():
-    # A small, dry spring and the muted panel behind it. The 37th
-    # spring meets a heavier stop as the automation ends.
-    for i,at in enumerate(PATCHES):
-        t = time(.116)
-        pan = .57*math.sin(i*TAU/12-.5)
-        rate = uniform(.93,1.1)
-        catch = resonance(t*rate,[(279,.65,.019),(621,.63,.014),(1198,.44,.009),
-                                  (1973,.21,.008)])
-        catch += .12*noise(t,671,1950)*np.exp(-t/.005)
-        level = -38.7+uniform(-.69,.61)+(1.82 if i%4==0 else 0)
-        if i==36:
-            catch += resonance(t,[(144,.72,.038),(327,.68,.027)])
-            level = -28.3
-        place(at,catch*fade(t,.005,.041),level,pan,.14,.076)
 
 
 def cloth(at,span,level,side):
@@ -1118,7 +1102,7 @@ def expanded():
              (514,induction),(521,current))
     parts = tuple((seed,reprise(track)) for seed,track in older)
     parts += ((519,switchboard),(520,switches),(522,fleet),(523,jig),
-              (524,advisory),(525,latches))
+              (524,advisory))
     times = (-2,2,5,8,13,19,23,27,29,31,38,43,49,54,58,63,68,71,75,77,79,83,87,90,92)
     width = (.97,.9,.89,1.15,.91,1.13,.87,1.09,1.21,.91,.83,1.17,1.14,1.04,1.17,.84,
              .98,.89,1.18,1.14,.87,.86,1.02,.93,.93)
@@ -1212,6 +1196,10 @@ def chapter():
     stop = (90-START)*SR
     x[:stop] = expanded()[:stop]
     x[stop-2*SR:stop] *= smooth((2-time(2))/1.53)[:,None]
+    # Keep the globe out of the music reverberation and automation.
+    # Its direct path and glass reflections are already at playback level.
+    globe = runpy.run_path(str(HERE/"june-globe.py"))["globe"]()
+    x[(78-START)*SR:stop] += globe*amp(-4.8)
     room = a.perform(65,83,((512,workroom),(513,machine)),(65,68,74,79,83),
                      (.92,.93,.91,.94,.93))
     at = (65+ROOM_SHIFT-START)*SR
