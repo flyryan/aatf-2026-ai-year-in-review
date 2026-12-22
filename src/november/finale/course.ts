@@ -1,7 +1,7 @@
 // The little game on the television is the actual course the camera
 // enters. Use one world space for the ball, putter, rails, rim and flag.
-import {type C,type Point,type Art,line,tint,oval,pen,brass,spot,dissolve,
-  mix,track,TAU,rand,halo,sparkle,foley,ease,pulse,sat,paint} from './stage.ts'
+import {type C,type Point,type Art,line,tint,oval,pen,brass,spot,dissolve,sheet,
+  mix,track,TAU,rand,mod,halo,sparkle,foley,ease,pulse,sat,paint} from './stage.ts'
 
 const startX=-.27,bankZ=4.16,cupZ=8.88,r=.112,edge=1.5
 const slope=(edge-r-startX)/bankZ
@@ -58,6 +58,334 @@ function circle(v:View,x:number,h:number,z:number,r:number){
   return points
 }
 
+// The sea lies this far under the green. The far coast is painted. All of
+// the water and land in front of it is laid out in the ball's own world, so
+// one camera moves the lot.
+export const sea=-2.69,millZ=11.114,millX=1.54
+// The headland was painted 1600 units wide. The mill's sill is at 965,393.
+const grain=4.46*2.59/1600,sillX=965,sillY=393
+export const shoreX=(x:number)=>millX+(x-sillX)*grain
+export const shoreY=(y:number)=>(sillY-y)*grain
+// Where its rocks stop, left to right.
+export const foot:Point[]=[[64,678],[132,686],[176,681],[192,700],[264,700],[292,707],[316,700],[328,731],
+  [396,739],[452,738],[500,728],[504,750],[552,758],[596,754],[612,763],[648,765],[692,756],[728,760],
+  [756,753],[768,740],[812,736],[856,746],[888,744],[908,753],[968,763],[1008,753],[1092,760],[1112,751],
+  [1144,742],[1204,738],[1212,714],[1276,714],[1316,708],[1328,690],[1404,696],[1460,689],[1468,674],[1536,667]]
+function footAt(x:number){
+  for(let i=1;i<foot.length;i++)if(x<=foot[i][0]){
+    const [a,b]=foot[i-1],[u,v]=foot[i]
+    return mix(b,v,sat((x-a)/(u-a)))
+  }
+  return foot[foot.length-1][1]
+}
+const trace=(c:C,points:Point[],k:number,dy=0)=>{
+  c.beginPath()
+  points.forEach(([x,y],i)=>i?c.lineTo(x*k,(y+dy)*k):c.moveTo(x*k,(y+dy)*k))
+}
+type Shore={key:unknown,wet:HTMLCanvasElement,mirror:HTMLCanvasElement,vista:HTMLCanvasElement,turf:HTMLCanvasElement}
+let shore:Shore|undefined
+const px=.72,vp=1.28
+// Prints made once from the two paintings.
+function prints(a:Art):Shore{
+  if(shore&&shore.key===a.headland)return shore
+  // The rock is dark and slick as high as the swell climbs it.
+  const wet=sheet(1600*px,900*px)
+  wet.drawImage(a.headland,0,0,1600*px,900*px)
+  wet.globalCompositeOperation='source-atop'
+  wet.lineJoin='round'
+  for(const [w,ink] of [[92,'#12323c24'],[64,'#12323c30'],[42,'#0c2a3548'],[22,'#08222c5c']] as const){
+    trace(wet,foot,px);wet.lineWidth=w*px;wet.strokeStyle=ink;wet.stroke()
+  }
+  // Its reflection hangs from the same edge, column by column.
+  const mirror=sheet(1600*px,1010*px)
+  mirror.lineJoin='round'
+  for(let x=60;x<1540;x+=2){
+    const y=footAt(x),h=176
+    mirror.save()
+    mirror.translate(0,2*y*px);mirror.scale(1,-1)
+    mirror.drawImage(wet.canvas,x*px,(y-h)*px,2*px+.5,h*px,x*px,(y-h)*px,2*px+.5,h*px)
+    mirror.restore()
+    mirror.globalCompositeOperation='destination-out'
+    mirror.fillStyle=tint(mirror,0,y*px,0,(y+h)*px,'#00000000','#0000001c','#00000070','#000000ff')
+    mirror.fillRect(x*px,y*px,2*px+.5,h*px+1)
+    mirror.globalCompositeOperation='source-over'
+  }
+  mirror.globalCompositeOperation='source-atop'
+  mirror.fillStyle='#17485640';mirror.fillRect(0,0,1600*px,1010*px)
+  mirror.globalCompositeOperation='destination-over'
+  for(const [w,ink] of [[118,'#0a313d1a'],[84,'#0a313d26'],[54,'#0a313d3a'],[28,'#06283468']] as const){
+    trace(mirror,foot,px,6);mirror.lineWidth=w*px;mirror.strokeStyle=ink;mirror.stroke()
+  }
+  // Everything beyond the course: the sky, islands, and both arms of the
+  // bay. Below the far shoreline the painting stops and the water begins.
+  const vista=sheet(1600*vp,560*vp)
+  vista.scale(vp,vp)
+  vista.drawImage(a.links,0,0,1600,900)
+  // Carry the bay's own cliffs along the foot of the right-hand hill.
+  const cliff=sheet(290*vp,90*vp)
+  cliff.scale(vp,vp)
+  cliff.translate(290,0);cliff.scale(-1,1);cliff.drawImage(a.links,-132,-452,1600,900)
+  cliff.setTransform(1,0,0,1,0,0);cliff.globalCompositeOperation='destination-in'
+  cliff.fillStyle=tint(cliff,0,0,0,26*vp,'#0000','#000');cliff.fillRect(0,0,290*vp,90*vp)
+  cliff.fillStyle=tint(cliff,9*vp,0,58*vp,0,'#0000','#000');cliff.fillRect(0,0,290*vp,90*vp)
+  vista.drawImage(cliff.canvas,1168,450,290,90)
+  vista.globalCompositeOperation='destination-out'
+  vista.lineJoin='round'
+  const coast:Point[]=[[-9,552],[130,538],[200,536],[300,512],[420,503],[600,493],[1094,491],[1158,494],[1192,502],[1290,510],[1390,533],[1460,537],[1610,545]]
+  vista.beginPath();coast.forEach(p=>vista.lineTo(...p));vista.lineTo(1610,570);vista.lineTo(-9,570);vista.fill()
+  // The open water has no edge. It passes into the painting by degrees.
+  vista.fillStyle=tint(vista,0,453,0,491,'#0000','#000000b8','#000')
+  vista.beginPath();for(const p of [[430,453],[1121,453],[1094,492],[430,506]])vista.lineTo(p[0],p[1])
+  vista.fill()
+  vista.globalCompositeOperation='source-over'
+  const strand=coast.filter(([x])=>x>1090)
+  for(let i=1;i<=9;i++){
+    trace(vista,strand,1,i*.62);vista.lineWidth=i*1.5;vista.strokeStyle='#1d4e5c12';vista.stroke()
+  }
+  for(let i=0;i<120;i++){
+    const x=1092+rand(i*7)*500,n=strand.findIndex(p=>p[0]>x),[a,b]=[strand[Math.max(0,n-1)],strand[Math.max(1,n)]]
+    const y=mix(a[1],b[1],sat((x-a[0])/(b[0]-a[0])))+.6+rand(i*3)**4*8
+    oval(vista,x,y,3+13*rand(i*5)**2,.3+.45*rand(i*11),i%3?'#fbf7e88c':'#fffdf3d8',.06)
+  }
+  // Four mirrored panes of the painted meadow repeat without a seam.
+  const [tw,th]=[700*vp,124*vp],turf=sheet(2*tw,2*th)
+  for(const i of [0,1])for(const j of [0,1]){
+    turf.save();turf.translate(i*2*tw,j*2*th);turf.scale(i?-1:1,j?-1:1)
+    turf.beginPath();turf.rect(0,0,tw,th);turf.clip()
+    turf.drawImage(a.links,-484*vp,-744*vp,1600*vp,900*vp)
+    turf.restore()
+  }
+  turf.globalCompositeOperation='soft-light'
+  turf.fillStyle='#f4e08cb0';turf.fillRect(0,0,2*tw,2*th)
+  return shore={key:a.headland,wet:wet.canvas,mirror:mirror.canvas,vista:vista.canvas,turf:turf.canvas}
+}
+
+type Frame={l:number,top:number,r:number,base:number}
+export const horizonOf=(v:View)=>-v.f*Math.tan(Math.min(1.4,v.pitch))
+function distance(c:C,v:View,b:Frame,t:number,p:Shore){
+  const y=horizonOf(v)
+  // Water darkens as you look more steeply into it. The stops are angles
+  // below the horizon, so the color stays put on the water in any view.
+  const depth=c.createLinearGradient(0,y,0,y+v.f*3.2)
+  for(const [down,ink] of [[0,'#c9b99d'],[.024,'#a9b0a6'],[.06,'#8fa9a9'],[.12,'#75a0a8'],[.21,'#5b909a'],
+    [.36,'#478089'],[.6,'#376f7a'],[1.1,'#2b5c69'],[2.4,'#234d5b'],[9,'#1f4552']] as const){
+    const row=v.f*Math.tan(Math.min(1.5,Math.atan(down))-v.pitch)
+    depth.addColorStop(sat((row-y)/(v.f*3.2)),ink)
+  }
+  c.fillStyle=depth;c.fillRect(b.l-2,Math.max(b.top-2,y-2),b.r-b.l+4,b.base-Math.max(b.top-2,y-2)+4)
+  water(c,v,b,t)
+  if(y<b.top-40)return
+  // The painting is too far away to answer to a step. It only turns and
+  // zooms with the lens. Extreme windows get a wider print of it.
+  const wide=Math.max(1,-b.l/(2.03*v.f),b.r/(1.33*v.f))
+  const span=3.4*v.f*wide,x=-.35*v.f*wide-v.x*v.f/66
+  const h=span*9/16,upper=y-h/2
+  if(upper>b.top){c.fillStyle='#4d86ad';c.fillRect(b.l-2,b.top-2,b.r-b.l+4,upper-b.top+4)}
+  c.drawImage(p.vista,x-span/2,upper,span,span*560/1600)
+}
+// Brush marks lie flat on the water at fixed places. A mark is as deep as
+// it is wide, and perspective does the rest.
+const marks=Array.from({length:1500},(_,i)=>{
+  const z=-3.4+3.6*(Math.exp(rand(i*3+1)*4.3)-1),far=z+7.4
+  const sun=i%4===0
+  const x=sun?-.075*far+(rand(i*7+2)-.5)*(.17*far+.6):(rand(i*7+2)-.5)*2*(2+1.95*far)
+  return {x,z,w:Math.min((.026+.125*rand(i*5)**2.4)*far,.62+.02*far)*(sun?.36:1),kind:sun?3:rand(i*11)>.62?0:rand(i*13)>.5?1:2,beat:rand(i*17)*TAU}
+})
+function water(c:C,v:View,b:Frame,t:number){
+  const inks=['#dcf0e6','#0f4757','#7dbdba','#fff0c6'],weight=[.52,.34,.42,.8]
+  c.save()
+  const base=c.globalAlpha
+  for(const m of marks){
+    const near=m.z-v.z
+    if(near<.7)continue
+    const x=m.x+.05*Math.sin(t*.7+m.beat)*Math.min(3,m.w*4),q=v.project(x,sea,m.z)
+    const [u,y]=q.p,half=m.w*q.s*.5
+    if(u+half<b.l||u-half>b.r||y>b.base+9)continue
+    const lens=Math.min(half*.2,Math.abs(v.pt(x,sea,m.z-m.w*.16)[1]-y)+.25)
+    c.globalAlpha=base*weight[m.kind]*(.62+.38*Math.sin(t*1.15+m.beat*3))
+    c.fillStyle=inks[m.kind]
+    c.beginPath();c.moveTo(u-half,y)
+    c.quadraticCurveTo(u-half*.2,y-lens,u+half,y);c.quadraticCurveTo(u+half*.1,y+lens*.7,u-half,y)
+    c.fill()
+  }
+  c.restore()
+}
+// The painted headland is a cliff standing in the sea. From the sill down
+// each course of rock is placed by the camera, so its foot meets the water
+// at sea level from every height.
+function onRock(v:View,x:number,y:number):Point{
+  if(y<=sillY){
+    const {p:[u,h],s}=v.project(millX,0,millZ)
+    return [u+(x-sillX)*grain*s,h+(y-sillY)*grain*s]
+  }
+  return v.pt(shoreX(x),shoreY(y),millZ)
+}
+function rockface(c:C,v:View,art:HTMLCanvasElement,from:number,to:number,sway=(_y:number)=>0){
+  const rows=6
+  for(let y=from*px;y<to*px;y+=rows){
+    const [x0,y0]=onRock(v,0,y/px),[x1]=onRock(v,1600,y/px)
+    const [,y1]=onRock(v,0,Math.min(to,(y+rows)/px))
+    if(y1-y0>.02)c.drawImage(art,0,y,art.width,rows,x0+sway(y/px)*(x1-x0)/1600,y0,x1-x0,(y1-y0)*(to<800?1.12:1)+.05)
+  }
+}
+function lapping(c:C,v:View,t:number){
+  const near=v.project(shoreX(sillX),sea,millZ).s*grain
+  // One wash climbs and drains around the whole foot of the cliff. It is
+  // never the same thickness twice along the rock.
+  const swell=(x:number)=>.5+.5*Math.sin(t*1.36-x*.0061)
+  const taper=(x:number)=>ease(62,150,x)*(1-ease(1400,1538,x))
+  const crest=(x:number,off:number)=>footAt(x)+off*(.4+.9*swell(x))+2.4*Math.sin(x*.094)
+  for(const [off,w,a] of [[15,30,.11],[7,15,.26]] as const){
+    const q=new Path2D(),half=(x:number)=>w*.5*taper(x)*(.8+.35*Math.sin(x*.043+t*.4))
+    for(let x=62;x<=1540;x+=9)q.lineTo(...onRock(v,x,crest(x,off*taper(x))-half(x)))
+    for(let x=1538;x>=62;x-=9)q.lineTo(...onRock(v,x,crest(x,off*taper(x))+half(x)))
+    q.closePath();c.fillStyle='rgba(239,250,241,'+a+')';c.fill(q)
+  }
+  c.save();c.lineCap='round';c.strokeStyle='rgba(239,250,241,.9)'
+  let prior:Point|undefined
+  for(let x=62;x<=1540;x+=6){
+    const p=onRock(v,x,crest(x,1)+1.8*Math.sin(x*.23+t*.8)-1),body=.5+.5*Math.sin(x*.051+1.7*Math.sin(x*.017)+t*.55)
+    if(prior){
+      c.beginPath();c.moveTo(...prior);c.lineTo(...p)
+      c.lineWidth=near*6.4*(.12+.88*taper(x))*(.22+1.15*body*(.55+.45*swell(x)))
+      c.stroke()
+    }
+    prior=p
+  }
+  c.restore()
+  // Broken lines of foam leave the rocks and thin out.
+  for(let i=0;i<190;i++){
+    const life=mod(t*.19+rand(i*3.7),1),x=52+rand(i*9.1)*1500,y=footAt(Math.max(64,Math.min(1536,x)))
+    const long=(13+44*rand(i*5.3))*(.7+.5*life),off=9+74*life*(.4+rand(i*2.9))
+    const [u,h]=onRock(v,x,y+off),bow=2.6*Math.sin(i*2.3)
+    dissolve(c,Math.sin(Math.PI*life)*(.78-.4*life),()=>{
+      c.fillStyle='#f1fbf3';c.beginPath()
+      c.moveTo(u-long*near*.5,h+bow*near)
+      c.quadraticCurveTo(u,h-3.1*near,u+long*near*.5,h-bow*near)
+      c.quadraticCurveTo(u,h+1.2*near,u-long*near*.5,h+bow*near)
+      c.fill()
+    })
+  }
+}
+function islet(c:C,v:View,t:number,p:Shore){
+  // A torn reflection first, then the rock, then foam over the join.
+  rockface(c,v,p.mirror,664,1000,y=>(y-660)*.034*Math.sin(y*.41+t*2.1)+2.4*Math.sin(y*.97-t*1.3))
+  const {p:[u,h],s}=v.project(millX,0,millZ),k=grain*s
+  c.drawImage(p.wet,0,0,1600*px,sillY*px+1,u-sillX*k,h-sillY*k,1600*k,(sillY+1/px)*k)
+  rockface(c,v,p.wet,sillY,775)
+  lapping(c,v,t)
+}
+// The course runs out to the mill along a neck of the same headland.
+export function neck(z:number,side:number){
+  const rough=.15*Math.sin(z*1.9+side*1.7)+.08*Math.sin(z*4.7+side*2.9)+.045*Math.sin(z*10.3-side)
+  return side*(2.27+3.3*(1-ease(-1.4,2.7,z))+rough)
+}
+function blades(c:C,v:View,x:number,z:number,h:number,seed:number,t:number,lean=0){
+  const {p:[u,y],s}=v.project(x,0,z)
+  if(h*s<1.2)return
+  const top=v.pt(x,h,z)[1]-y,n=5
+  for(let j=0;j<n;j++){
+    const a=(j-(n-1)/2)*.4+(rand(seed+j)-.5)*.5+lean+.09*Math.sin(t*1.7+x*2+z+j)
+    const g=(.62+.5*rand(seed*3+j)),r=h*s,low=y+r*(.02+.12*rand(seed*5+j))
+    c.beginPath();c.moveTo(u+(j-2)*r*.1-r*.045,low)
+    c.quadraticCurveTo(u+(j-2)*r*.12+a*r*.2,y+top*g*.6,u+(j-2)*r*.12+a*r*.72,y+top*g)
+    c.quadraticCurveTo(u+(j-2)*r*.12+a*r*.3+r*.06,y+top*g*.5,u+(j-2)*r*.1+r*.05,low)
+    c.fillStyle=['#2f4a24','#56712f','#7f9438','#a9ad4c','#4a6429'][(j+Math.floor(rand(seed)*5))%5]
+    c.fill()
+  }
+}
+function outline(v:View,near:number,last:number,left=0,right=0,y=0,ahead=0){
+  const side=(d:number,out:number)=>{
+    const p:Point[]=[]
+    // Keep every bend on the same ground as the near end moves up.
+    for(let z=near-ahead,i=Math.floor(z/.09)+1;z<last;z=.09*i++)p.push(v.pt(neck(z,d)+d*out*(1+.17*Math.sin(z*3.7+d)),y*(1+.25*Math.sin(z*7.9)),z+ahead))
+    return p
+  }
+  return [...side(-1,left),...side(1,right).reverse()]
+}
+const ends=(v:View)=>{
+  const near=Math.max(-3.2,v.z-(v.height*Math.sin(v.pitch)-.13)/Math.max(.002,Math.cos(v.pitch)))
+  // The line where the neck climbs on to the painted top.
+  const rim=v.z+(millZ-v.z)*v.height/(v.height+.86)
+  return {near,rim,last:11}
+}
+function shade(c:C,v:View){
+  // The land darkens the water beside it, furthest away from the sun.
+  const {near}=ends(v)
+  for(let i=1;i<=44;i++){
+    const k=i/44,wide=k**1.35
+    dissolve(c,.0145,()=>pen(c,outline(v,near,9.6,.3+wide*.7,.3+wide*1.6,-.34,wide*1.5),'#05232f'))
+  }
+}
+function land(c:C,v:View,b:Frame,t:number,p:Shore){
+  const {near,rim,last}=ends(v)
+  // One meadow becomes the other beyond the rim.
+  const fade=(z:number)=>1-ease(Math.min(rim+.05,last-.5),last,z)
+  const top=outline(v,near,last)
+  // Broken ledges of the same stone show under the turf.
+  const step=.11,first=Math.floor(near/step)-2,stop=Math.min(rim,last)
+  const ledge=(i:number,d:number,j:number):Point=>{
+    const n=Math.floor(i/3)*7+j*5+d,u=(i%3+3)%3/3
+    const jut=mix(rand(n),rand(n+7),u*u),drop=mix(rand(n+2),rand(n+9),u)
+    return v.pt(neck(i*step,d)+d*j*(.09+.09*jut),-j*(.08+.07*drop),i*step)
+  }
+  for(const d of [-1,1])for(const j of [1,0]){
+    const inner:Point[]=[],outer:Point[]=[]
+    for(let i=first;i*step<stop;i++){inner.push(ledge(i,d,j));outer.push(ledge(i,d,j+1))}
+    const q=[...inner,...outer.slice().reverse()],ys=q.map(p=>p[1])
+    pen(c,q,tint(c,0,Math.min(...ys),0,Math.min(b.base,Math.max(...ys)),
+      ...d<0?['#9c866c','#b39a78','#8f7b66']:['#746a66',['#8b7b6b','#6f625a'][j],'#5d5250']),1.8,'#2b2321')
+    for(let k=0;k<inner.length;k++){
+      const n=(first+k)*5+j*3+d,s=v.project(0,0,(first+k)*step).s
+      if(rand(n)>.52)line(c,inner[k],outer[Math.min(k+1,outer.length-1)],Math.min(1.8,s*.006),'#2b232199')
+      if(rand(n+2)>.4&&k)line(c,outer[k-1],outer[k],Math.min(2.4,s*.008),d<0?'#ecd6aab0':'#cdbba590')
+    }
+  }
+  const shape=new Path2D()
+  top.forEach(q=>shape.lineTo(...q));shape.closePath()
+  c.save();c.clip(shape)
+  // Each row of the picture is one line across the ground.
+  const co=Math.cos(v.pitch),si=Math.sin(v.pitch)
+  const zAt=(y:number)=>v.z+v.height*(v.f*co-y*si)/(y*co+v.f*si)
+  const high=v.pt(0,0,last)[1],low=Math.min(b.base,v.pt(0,0,near)[1]),row=2
+  const tw=p.turf.width,th=p.turf.height,wide=7,long=2.8
+  for(let y=high;y<low;y+=row){
+    const z=zAt(y+row/2)
+    if(z>last||z<near-.4)continue
+    const s=v.f/((z-v.z)*co+v.height*si),deep=Math.abs(zAt(y)-zAt(y+row))
+    const h=Math.max(1.4,Math.min(th*.45,deep/long*th)),sy=Math.min(th-h,mod(z/long,1)*(th-h))
+    const left=(b.l/s+v.x),first=Math.floor(Math.max(left,-6.6)/wide)
+    dissolve(c,fade(z),()=>{
+      for(let n=first;n*wide<Math.min(6.6,b.r/s+v.x);n++)
+        c.drawImage(p.turf,0,sy,tw,h,(n*wide-v.x)*s,y,wide*s+.6,row+.7)
+    })
+  }
+  // The rails keep the light off a strip of grass at either side.
+  for(const d of [-1,1])for(let w=.12;w<.62;w+=.04)
+    dissolve(c,.055,()=>pen(c,[v.pt(d*1.6,0,10.4),v.pt(d*(1.647+w),0,10.4),v.pt(d*(1.647+w),0,near),v.pt(d*1.6,0,near)],'#12301f'))
+  c.restore()
+  // Turf overhangs the edge, and creeps up to the foot of the boards.
+  const order:[number,number,number,number,number][]=[]
+  for(const d of [-1,1]){
+    for(let i=Math.ceil(near/.085);i*.085<last-.3;i++){
+      const z=i*.085,seed=i*7+d*3
+      order.push([z,neck(z,d)-d*(.02+.1*rand(seed)),.11+.12*rand(seed+1),seed,d*.45])
+      if(i%2===0){
+        const w=Math.abs(neck(z,d))
+        order.push([z,d*mix(1.75,w,rand(seed+4)**1.3),.085+.09*rand(seed+2),seed+5,0])
+      }
+    }
+  }
+  order.sort((a,b)=>b[0]-a[0])
+  for(const [z,x,h,seed,lean] of order)dissolve(c,fade(z),()=>{
+    blades(c,v,x,z,h,seed,t,lean)
+    if(seed%9===0&&Math.abs(x)>1.85){
+      const {p:[u,y],s}=v.project(x,h*.95,z),r=Math.min(9,.026*s)
+      if(r>.6)for(let j=0;j<5;j++)oval(c,u+Math.cos(j*1.257)*r*.8,y+Math.sin(j*1.257)*r*.62,r*.55,r*.48,seed%2?'#fff4e2':'#f6b48f',0,.5,'#6a4a3e')
+    }
+  })
+}
+
 function flags(c:C,v:View,t:number){
   const foot=v.project(cupX-.267,0,cupZ+.18)
   const tip=v.project(cupX-.267,1.114,cupZ+.18)
@@ -93,20 +421,8 @@ function sail(c:C){
   line(c,[.009,0],[.009,-1.099],.036,'#f28c49')
 }
 function tower(c:C,v:View,t:number,a:Art){
-  const base=v.project(1.54,0,11.114)
-  // Broad strokes of grass occlude the sill of the mill.
+  const base=v.project(millX,0,millZ)
   const [x,y]=base.p,s=base.s*4.46
-  const cw=s*2.59,ch=cw*9/16
-  const bx=x-cw*.603,by=y-ch*.437
-  // The cliff, hub and base follow a single 3D point on the far bank.
-  // This keeps the windmill planted even as the camera overtakes it.
-  c.drawImage(a.headland,bx,by,cw,ch)
-  for(let i=1;i<116;i++){
-    const u=rand(i*8.33),q=rand(i*15.09)
-    const x0=bx+cw*(.108+u*.744)
-    const y0=by+ch*(.782+.077*Math.sin(u*3.2)+q*.064)
-    line(c,[x0,y0],[x0+s*(.006+.091*q)*(.68+.31*Math.sin(i+t*3)),y0],.0035*s,'#ffeacaae')
-  }
   spot(c,x,y,s*.427,s*.063,'#0e3019df','#301b1c00')
   c.drawImage(a['mill-house'],x-.5*s,y-.918*s,s,s)
   c.save();c.translate(x,y-(.918-.29)*s)
@@ -310,12 +626,11 @@ function sink(c:C,v:View,t:number){
 
 export function course(c:C,t:number,a:Art,l:number,top:number,width:number,height:number){
   const v=viewOfCourse(t)
-  // Shift the background under the camera without moving the hole. Its
-  // coastline stays level as the near ground gains speed and perspective.
-  const horizon=-v.f*Math.tan(Math.min(1,v.pitch)),dx=-v.x*36-1.66*(t-314)
-  const span=Math.max(width+145,2*(dx-l),2*(width+l-dx),Math.abs(horizon-top)*16/4.51+86,
-    (top+height-horizon)*16/4.47+56)
-  c.drawImage(a.links,dx-span/2,horizon-span*9/32,span,span*9/16)
+  const b={l,top,r:l+width,base:top+height},p=prints(a)
+  distance(c,v,b,t,p)
+  shade(c,v)
+  islet(c,v,t,p)
+  land(c,v,b,t,p)
   if(t<323.74)tower(c,v,t,a)
   green(c,v)
   if(t<322.67)flags(c,v,t)
