@@ -3,7 +3,7 @@
     "section": "A launch and a flood of papers",
     "at": 6.75,
     "title": "Google’s AI chips in orbit",
-    "detail": "A rocket rises past the hospital window. Google and Planet Labs sent data center chips into orbit to test how they handle radiation and extreme temperatures. A cutaway shows one of Google’s TPUs."
+    "detail": "The camera tilts up from the hospital to a rocket in the night sky. Google and Planet Labs sent data center chips into orbit to test how they handle radiation and extreme temperatures. A cutaway shows one of Google’s TPUs."
   },
   "firefly": {
     "at": 5.5,
@@ -53,7 +53,7 @@
   "withdrawal": {
     "at": 4.05,
     "title": "One wrong sign, three withdrawals",
-    "detail": "A separate geometry proof used +1 instead of −1. OpenAI withdrew that paper and two others that relied on it. Red stamps land on three papers from folder 032. Folder 003 stays open."
+    "detail": "A geometry proof used +1 instead of −1. OpenAI withdrew that paper and two others that relied on it. Red stamps land on three papers from folder 032. Folder 003 stays open."
   },
   "storm": {
     "source": "NHC preliminary verification, pp. 2–4",
@@ -70,7 +70,7 @@
   "books": {
     "at": 7.1,
     "title": "32 books in about four minutes",
-    "detail": "GPT‑6 Astra found that Asana’s AI kept resending web pages. Reusing earlier work and switching models cut the estimated cost of cataloging 32 books from over $36 to 47 cents. The job took four minutes instead of 22."
+    "detail": "GPT‑6 Astra found that Asana’s browser agent paid full price to resend its history with each request. Reusing that history and switching models cut the estimated cost of cataloging 32 books from over $36 to 47 cents. The job took about four minutes instead of 22."
   },
   "physics": {
     "at": 7.14,
