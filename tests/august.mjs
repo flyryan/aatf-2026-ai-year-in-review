@@ -11,6 +11,7 @@ import {agents,joined} from '../src/august/inquiry.ts'
 import {names} from '../src/august/art.ts'
 import {hand,response} from '../src/august/gesture.ts'
 import {watchFlight} from '../src/august/traveller.ts'
+import {sketch,stars} from '../src/august/triangles.ts'
 import {signs,signTime,words} from '../src/august/timing.ts'
 import {rail,sails} from '../src/august/causeway.ts'
 import {leafAt} from '../src/august/almanac.ts'
@@ -58,9 +59,59 @@ test('August keeps fourteen timed stories in order, with the patient speaking la
   assert.match(lines[codex],/Four years into rewriting tests.*expected five more.*Codex.*two weeks/)
   assert.match(lines[marks.indexOf(august.arc)],/183 public ARC-AGI-3 levels/)
   assert.match(narration[marks.indexOf(august.network)][1],/METR report.*August 26.*Investigators.*July’s.*Hugging Face/)
-  for(const [at,phrase] of [[0,/ten advances/],[26,/LTX-2\.5/],[46,/watermark/]]){
+  for(const [at,phrase] of [[0,/Astra.*triangle puzzle.*Paul Erdős/],[26,/LTX-2\.5/],[46,/watermark/]]){
     assert.match(lines[marks.indexOf(at)],phrase)
   }
+})
+
+test('The five-star example works, then the last two notes light only the two single-color triangles',()=>{
+  const {results}=cues
+  const five=sketch(results[4]),six=sketch(5)
+  assert.equal(five.enter,0)
+  assert.equal(five.spark,1)
+  assert.equal(six.enter,1)
+  assert.equal(stars.length,6)
+  const id=(a,b)=>Math.min(a,b)*6+Math.max(a,b)
+  const completed=({strokes})=>new Map(strokes.filter(s=>s.length===1).map(s=>[id(s.from,s.to),s]))
+  const first=completed(five),last=completed(six)
+  assert.equal(first.size,10)
+  assert.equal(last.size,15)
+  for(const [k,line] of first)assert.deepEqual(last.get(k),line)
+  const triangles=[]
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++){
+    const edges=[id(i,j),id(j,k),id(k,i)].map(e=>last.get(e))
+    if(edges.every(e=>e.gold===edges[0].gold)){
+      assert.equal(k,5)
+      triangles.push({corners:[i,j,k],gold:edges[0].gold,at:Math.max(...edges.map(e=>e.at))})
+    }
+  }
+  assert.deepEqual(triangles.map(t=>t.at),results.slice(-2))
+  assert.deepEqual(six.fills.map(({corners,gold,at})=>({corners:[...corners].sort(),gold,at})),triangles)
+  for(const [i,{at}] of six.fills.entries()){
+    assert.equal(sketch(at-.02).fills[i].light,0)
+    assert.equal(sketch(at+.15).fills[i].light,1)
+  }
+  assert.deepEqual(sketch(0,true).fills,six.fills)
+  assert.match(news[0].day,/10 math results/)
+  assert.match(narration[0][1],/faster than exponentially/)
+  assert.match(text('november.html'),/problem 183.*?five stars.*?six.*?16 stars/i)
+})
+
+test('Every two-color drawing on six stars has at least two single-color triangles',()=>{
+  // Assign one bit to each of the 15 lines, then test the 20 triples.
+  const pairs=sketch(5).strokes.map(({from,to})=>[from,to])
+  const masks=[]
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++){
+    const inTriangle=v=>v===i||v===j||v===k
+    masks.push(pairs.reduce((m,[a,b],n)=>inTriangle(a)&&inTriangle(b)?m|(1<<n):m,0))
+  }
+  let minimum=20
+  for(let bits=0;bits<(1<<15);bits++){
+    let n=0
+    for(const mask of masks)if((bits&mask)===mask||!(bits&mask))n++
+    minimum=Math.min(n,minimum)
+  }
+  assert.equal(minimum,2)
 })
 
 test('The August lead sheet, waveform and screen actions use one clock',()=>{
@@ -141,7 +192,7 @@ test('Robot joints stay connected and the planted toe moves exactly with the tra
   }
 })
 
-test('Skunky carries July’s pose over the cut and tracks the arch, the plane and the storm',()=>{
+test('Skunky carries July’s pose over the cut and tracks both triangles, the plane and the storm',()=>{
   const first=watchFlight(0)
   close(first.nod,.015+.008*Math.sin(80*3.12))
   close(first.rise,1.81-1.3*Math.sin(80*3.52))
@@ -149,6 +200,7 @@ test('Skunky carries July’s pose over the cut and tracks the arch, the plane a
   close(first.dx,-2)
   close(first.dy,-8)
   assert.ok(watchFlight(.65).dy>5&&watchFlight(3.1).dy< -12)
+  assert.ok(watchFlight(cues.results[8]).dx<watchFlight(cues.results[9]).dx)
   assert.ok(watchFlight(6.52).dx>0&&watchFlight(8.83).dx< -8)
   assert.ok(watchFlight(9.93).dy>0)
   let previous=first

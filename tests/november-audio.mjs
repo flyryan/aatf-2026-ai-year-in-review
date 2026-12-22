@@ -4,46 +4,13 @@ import {readFileSync,statSync} from 'node:fs'
 import test from 'node:test'
 import {picture} from '../tools/november-audio/cues.mjs'
 import {presentation,deskInserts,cityInsert,linkInsert} from '../src/november/timing.ts'
+import {rate,channels,frame,slice,decode,level,correlation,strongestEdge,edges,balance,note} from './lib/audio.mjs'
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
 const player='public/november/review.m4a'
 const {start,duration,shots}=json('art/november/cues.json')
 const times=Object.fromEntries(shots.map(s=>[s.id,s.start]))
 const rh=json('art/riemann/edit.json')
-const rate=24000, channels=2
-const frame=t=>Math.round(t*rate)*channels
-const slice=(track,a,b)=>track.subarray(frame(a),frame(b))
-
-// Seek to an earlier packet, then decode through the requested sample.
-// In particular, never seek to packet zero and discard the priming edit.
-function decode(file,a,seconds) {
-  const offset=Math.max(0,a-2),bytes=frame(seconds)*4
-  const seek=offset?['-ss',String(offset)]:[]
-  const data=execFileSync('ffmpeg',['-nostdin','-v','error',...seek,'-i',file,
-    '-ss',String(a-offset),'-t',String(seconds),'-ar',String(rate),'-ac','2','-f','f32le','-'],
-    {maxBuffer:bytes+4096})
-  assert.equal(data.length,bytes,file)
-  return new Float32Array(data.buffer,data.byteOffset,bytes/4)
-}
-
-function level(x,mono=false) {
-  let sum=0
-  for(let i=0;i<x.length;i+=2) {
-    const l=x[i],r=x[i+1]
-    sum+=mono ? .5*(l+r)**2 : l*l+r*r
-  }
-  return 10*Math.log10(sum/x.length+1e-16)
-}
-
-function correlation(x,y) {
-  assert.equal(x.length,y.length)
-  let xx=0,yy=0,xy=0
-  for(let i=0;i<x.length;i++) {
-    xx+=x[i]*x[i];yy+=y[i]*y[i];xy+=x[i]*y[i]
-  }
-  return xy/Math.sqrt(xx*yy)
-}
-
 test('November ships one fast-start stereo track with the Riemann credit and room for Previously',()=>{
   const info=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',player]))
   const [audio]=info.streams
@@ -143,25 +110,6 @@ test('Tao, the room decay, the chirp and the rest of Tomorrow retain their appro
   assert.ok(level(slice(scene,post+.56,post+2))<-90)
 })
 
-function strongestEdge(track) {
-  let hit=0,best=0
-  for(let i=2;i<track.length;i++) {
-    const edge=Math.abs(track[i]-track[i-2])
-    if(edge>best) {hit=i;best=edge}
-  }
-  return {offset:Math.floor(hit/channels)/rate,peak:best}
-}
-
-// Use fast attacks to hear the moving sounds over the sustained strings.
-function balance(track) {
-  let left=0,right=0
-  for(let i=2;i<track.length;i+=2) {
-    left+=(track[i]-track[i-2])**2
-    right+=(track[i+1]-track[i-1])**2
-  }
-  return Math.log(right/left)
-}
-
 test('Physical contacts land on their frames in the shipped AAC',()=>{
   const events=[work.flip[1],...work.boot,...work.chase,work.grasp,...work.examples,work.match,
     ...work.plans,work.fold,work.accept,
@@ -180,6 +128,20 @@ test('Physical contacts land on their frames in the shipped AAC',()=>{
     const first=strongestEdge(slice(month,t-.016,t+.016)).peak
     const both=strongestEdge(slice(month,t-.069,t+.069)).peak
     assert.ok(first>.06 && first>.43*both,'Missing first contact at '+t)
+  }
+})
+
+test('The pocket watch follows every hour with a fresh tick',()=>{
+  for(const [times,count] of [[work.hands.september,11],[work.hands.november,30]]) {
+    assert.equal(times.length,count)
+    const heard=[]
+    for(const t of times.map(presentation)) {
+      const hit=strongestEdge(slice(month,t-.03,t+.03))
+      assert.ok(Math.abs(hit.offset-.03)<.010,'Watch at '+t)
+      const tick=edges(slice(month,t-.009,t+.025))
+      for(const prior of heard) assert.ok(correlation(tick,prior)<.48,'Repeated tick at '+t)
+      heard.push(tick)
+    }
   }
 })
 
@@ -205,24 +167,6 @@ test('Eight cartons land on alternate stacks after the open pizza box',()=>{
   assert.deepEqual(positions.map(Math.sign),[-1,1,-1,1,-1,1,-1,1])
   assert.ok(correlation(positions,stereo)>.72)
 })
-
-// Look for the note independent of the level of the continuing strings.
-// Allow slight differences in tuning and flutter from the pickup.
-function note(track,key) {
-  const omega=2*Math.PI*(440*2**((key-69)/12))/rate
-  let loudest=0
-  for(const tuning of [.992,.996,1,1.004,1.008]) {
-    let real=0,imag=0
-    for(let i=0;i<track.length;i+=2) {
-      const x=(track[i]+track[i+1])/2
-      const phase=i/2*omega*tuning
-      real+=Math.cos(phase)*x
-      imag+=Math.sin(phase)*x
-    }
-    loudest=Math.max(loudest,4*Math.hypot(real,imag)/track.length)
-  }
-  return 20*Math.log10(loudest)
-}
 
 function hears(t,key) {
   const before=note(slice(month,t-.17,t-.02),key)
@@ -302,8 +246,7 @@ test('The clamps and rail move once, after the evidence on each desk',()=>{
   // Listen for repeated motor noise across the two sides of the edit.
   // The bow continues through both. Differences isolate the faster sounds.
   const movement=at=>{
-    const x=slice(month,at-.13,at+.1)
-    return x.subarray(channels).map((sample,i)=>sample-x[i])
+    return edges(slice(month,at-.13,at+.1))
   }
   for(const {start,seconds} of [first,second]) {
     assert.ok(correlation(movement(start),movement(start+seconds))<.78,'Repeated plate at '+start)

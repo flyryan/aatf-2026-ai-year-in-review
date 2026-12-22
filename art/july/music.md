@@ -15,7 +15,7 @@ The [lead sheet](July.abc) gives the melody and chords for the original 44 bars.
 | 0:36 | Keystrokes follow the investigator’s question. A low, descending sound marks each refusal. A switch clicks as the team starts GLM-5.2 locally. |
 | 0:43 | Eight chimes trace the events in the log. The opening melody returns an octave higher, with a French horn underneath. |
 | 0:50 | As Moonshot releases Kimi K3, the globe picks up the chimes at twice the pace. Eight lights travel around its brass rim. After the last panel lights up, the sound of rushing air follows each beam out. |
-| 0:56 | Paper rustles. Six rows of signatures fill the page. A long pencil stroke follows the underline. |
+| 0:56 | Paper rustles. A pen moves across six rows of signatures, then draws the underline in one pass. |
 | 1:04 | The chip hums along the original route, then the shortcut. A wave of chimes follows the lights across the rooftops. |
 | 1:11 | The marble starts where March left it. Four turns and three rolls carry it to the top row at 78.38 seconds. The train appears in the glass. The camera follows it onto the viaduct. |
 
@@ -28,7 +28,7 @@ python3 -B tools/july-samples.py
 uv run tools/july-mix.py --master
 ```
 
-The recording uses the [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) instruments, [June’s railway recordings](../june/music.md#railway-recordings) and [20 short sound excerpts](foley/README.md). The [effects mix](../../tools/july-foley.py) follows the picture independently of the orchestra. The browser plays one finished soundtrack.
+The recording uses the [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) instruments, [June’s railway recordings](../june/music.md#railway-recordings) and [23 short sound excerpts](foley/README.md). The [effects mix](../../tools/july-foley.py) follows the picture independently of the orchestra. The browser plays one finished soundtrack.
 
 The separate music and effects files in `working/july/mix` start at the first frame of July. `bridge.wav` holds the two seconds that overlap June. The mix leaves the earlier film unchanged through 8:16.70.
 

@@ -1,4 +1,9 @@
 # July sound recordings
+| `typing` | [Mechanical keyboard typing by mccreery](https://freesound.org/people/mccreery/sounds/509171/) | 0.000 | 5.260 |
+| `timetable` | [Mechanical timetable flapping by dominik.sigrist](https://freesound.org/people/dominik.sigrist/sounds/541396/) | 0.800 | 3.640 |
+| `sign` | [Signing_Pen.wav by Jaime1989](https://freesound.org/people/Jaime1989/sounds/439265/) | 0.000 | 2.070 |
+
+The scoreboard uses the timetable flaps. The investigator’s keys come from separate keystrokes, and the six rows of signatures use pen strokes followed by a single underline.
 
 The [effects track](../../../tools/july-foley.py) uses these [CC0](https://creativecommons.org/publicdomain/zero/1.0/) recordings. Each FLAC holds a short, unprocessed excerpt converted to 48 kHz, 16-bit mono. The offsets refer to the WAV downloads from BigSoundBank and the high-quality MP3 previews from Freesound. The five kicks come from separate hits in the same take.
 

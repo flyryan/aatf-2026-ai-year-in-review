@@ -1,4 +1,5 @@
 import {source} from '../overture/plates.ts'
+import type {PaintBreak} from '../overture/stream.ts'
 import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
 import {watch} from './typingFace.ts'
 import {boot,bootFrame,firstPixel,status} from './boot.ts'
@@ -86,11 +87,17 @@ function display(c:C,clip:HTMLCanvasElement|undefined,t:number){
   oval(c,467.5,351,2.7+signal,2.9+signal,'#c5ff81')
 }
 
-export function prepareWinter(a:WinterArt){
+export function prepareWinter(a:WinterArt,pause?:PaintBreak){
   if(cache.has(a['typing-room']))return
-  const c=sheet(480,270)
-  c.translate(-1320,-362)
-  winter(c,2200,1238,0,false,a)
+  // Rasterize the two landscapes separately from the room and its
+  // masked keyboard and sleeve. The first frame uses the same postcard.
+  postcard(a)
+  const roomFrame=()=>{
+    const c=sheet(480,270)
+    c.translate(-1320,-362)
+    winter(c,2200,1238,0,false,a)
+  }
+  return pause?pause().then(roomFrame):roomFrame()
 }
 
 export function winter(c:C,w:number,h:number,age:number,low:boolean,a:WinterArt){

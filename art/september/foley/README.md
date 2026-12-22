@@ -21,6 +21,12 @@
 | `reach` | [Servomotor 1, 180° #2](https://bigsoundbank.com/servomotor-1-180-2-s2912.html) by Joseph Sardin | 0.000 | 0.642 |
 | `wrist` | [Servomotor 2, 90° #1](https://bigsoundbank.com/servomotor-2-90-1-s2919.html) by Joseph Sardin | 0.000 | 0.400 |
 
+## Follow the camera and the arm
+
+The [portal motion](../../../tools/navier-portal.mjs) samples the camera and waterline at 120 Hz in both layouts. The [sound](../../../tools/navier-portal.py) follows the turning crest with `river` and `spray`. The low pressure stays near the centre so it survives on one speaker. Listen from 0:24.18 of the standalone film. The mouth opens at 0:29.42. At 0:29.95 the lens goes under, leaving `current` and the hydrophone bubbles. The surface crosses the centre of the lens at 0:30.68. Water falls away to the left while air follows the turn out to the rail at 0:33.31.
+
+The [kitchen cues](../../../tools/september-reach.mjs) follow the two joints and the lid on the September clock. The lid opens at 2:51.05 and reaches its stop at 2:51.54. The carton brushes the rim at 2:52.36 and lands inside at 2:52.519. The lid starts down at 2:52.94 and shuts at 2:53.404.
+
 ## Audition a change
 
 Run these from the repository root after rendering the September feature and orchestra. Omit `--cache-music` to perform the score with the local instrument library.

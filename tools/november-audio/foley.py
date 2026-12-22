@@ -186,17 +186,27 @@ def fermat(f, w):
         wind = sample("board", .68, 0, 2.59, (97,1806))
         gear = np.interp((.22+turns*3.42)*sr, np.arange(len(wind)), wind)
         f.add(a, gear, -32.8, pan, .105,.09)
-        # A hand advances on a single clock. One ratchet per day on
-        # the long run and a finer wheel following each of the 30 hours.
+        # The escape wheel alternates tick and tock in both takes.
+        # Locate each tooth in the recordings, then place it exactly
+        # on its mark in the picture. Even at the faster hourly rate
+        # no second tooth can ring inside the same frame.
+        name,first,period = ("days",.085,.200) if not i else ("hours",.205,.223)
+        watch = local(name,limits=(356,8690))
         for j,at in enumerate(marks):
             side = .211+.32*np.sin(tau*turns[min(len(t)-1,round((at-a)*sr))])
-            speed = (.86 if not i else 1.19)*f.rng.uniform(.97,1.03)
-            click = sample("dial", speed, .606,.685,(795,5470))
-            f.add(at-.019/speed, click, -31.8 if not i else -36.1, side, .005,.03,.084)
-            if not i or (j+1)%6==0:
-                seat(f, at, -30.1 if not i else -31.2, side, 220-18*(j%2), .025, .66)
-        seat(f, b, -23.8, pan[-1], 143, .071,.4)
-        f.add(b-.118, sample("catch",1,0,.267,(165,2908)), -26.8, pan[-1], .046, .067)
+            center = round((first+j*period)*sr)
+            window = watch[center-1920:center+1920]
+            hit = (center-1920+np.argmax(abs(window)))/sr
+            speed = (.68 if not i else .89)*f.rng.uniform(.965,1.035)
+            click = local(name,speed,hit-.016,hit+(.085 if not i else .051),(314,6280))
+            db = -32.9 if not i else -37.2
+            f.add(at-.016/speed,click,db+(j%2)*1.41,side,.007,.031,.065)
+            if j+1<len(marks) and (not i or (j+1)%6==0):
+                seat(f,at,-33.1 if not i else -32.9,side,259-24*(j%2),.025,.25)
+        # One stop on the last tick, damped by the clock case.
+        seat(f,b,-25.5,pan[-1],157+13*i,.057,.33)
+        tick = local(name,.49,hit-.016,hit+.077,(176,3510))
+        f.add(b-.016/.49,tick,-28.5,pan[-1],.013,.091,.145)
     bloom(f, w.november[-1]-.12, 1.92, -31.2, (.32,.08), [43,50,59,62,67], .38)
 
 
@@ -683,12 +693,17 @@ def record(f,q):
 def putt(f,q):
     # Move and select are two physical switches on opposite sides of
     # the player's head. Let their pins and springs sound different.
-    for at in q.aim:
-        key(f,at,-25.6,.074,.88)
-        seat(f,at,-29.1,.074,179,.039,.34)
-    for at in (q.select,q.strength):
-        key(f,at,-25.7,.32,1.15)
-        seat(f,at,-29.4,.32,233,.035,.41)
+    for i,at in enumerate(q.aim):
+        # The near switch bottoms out with the weight of the head.
+        speed = (.89,.84,.92,.86)[i]
+        x = sample("switch",speed,.009,.158,(125,4490))
+        f.add(at-.0504/speed,x,-26.2+.27*(i%2),.074,.046,.057,.08)
+        seat(f,at,-30.2,.074,181-4*i,.039,.27)
+    for i,at in enumerate((q.select,q.strength)):
+        # A shorter travel on the far side. The leading spring is
+        # audible before this switch reaches the base.
+        key(f,at,-25.7-.4*i,.32,1.14-.06*i)
+        seat(f,at,-29.9,.32,233-5*i,.035,.35)
     f.add(q.strike-.0577,local("putter"),-22.2,.16,.012,.181,.11)
     # A decelerating roll with a single bank and no sound of contact
     # outside the four seconds on the green. Follow the same ball

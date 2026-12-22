@@ -125,6 +125,30 @@ class Track:
         else:
             self.add(at - 0.016 / rate, x, db, pan, 0.004, 0.115, 0.26)
 
+    def resonate(self, at, key, db, pan, stretch, excitation, modes, rise=.014):
+        """Play a short recording through a bank of resonant, decaying modes.
+
+        Each triple gives an overtone, relative level and proportion of
+        the note it lasts. Different gestures drive different resonances.
+        This is deterministic and leaves the room's random stream alone.
+        """
+        t = seconds(stretch)
+        fundamental = 440*2**((key-69)/12)
+        impulse = np.zeros_like(t)
+        impulse[:len(excitation)] = excitation
+        impulse *= ease(t/min(rise,.003))*ease((len(excitation)/sr-t)/.021)
+        voice = np.zeros_like(t)
+        for ratio, strength, decay in modes:
+            freq = ratio*fundamental
+            angle = tau*freq/sr
+            damping = np.exp(-1/(decay*stretch*sr))
+            ring = signal.lfilter([1.,0.,-1.],
+                [1.,-2*damping*np.cos(angle),damping*damping],impulse)
+            voice += strength*ring/level(ring)
+        # Leave the original scrape or breath just audible under the note.
+        voice += .056*impulse/level(impulse)
+        self.add(at-rise*.52, voice, db, pan, rise, min(.37*stretch,.49), .24)
+
     def gleam(self, at, duration, db, pan, key, shift=0):
         # Bowed-glass sound made of airy partials. Detune individual bands
         # slightly as the light moves, without retriggering a note.
@@ -148,13 +172,22 @@ class Track:
 def match(s):
     # The signal changes, then six split flaps seat in each scoreboard row.
     s.add(3 * beat - 0.023, sample("switch", 0.82), -24, 0.27)
+    # Each pass opens another row on the station display. Six blades
+    # strike their stops at the ends of the staggered turns in flaps().
     for i in range(3):
         at = (18 + 4 * i) * beat
         for j in range(6):
-            rate = 0.76 + s.rng.uniform(-0.1, 0.23)
-            x = sample("switch", rate, end=0.117)
-            s.add(at + 0.113 + 0.011 * j - 0.025 / rate, x, -33 + 0.55 * j, 0.12 + j * 0.063, room=0.085)
-        s.add(at + 0.187, sample("catch", 1.38, 0, 0.185), -26.1, 0.35, room=0.12)
+            rate = .84+s.rng.uniform(-.07,.08)
+            hit = ((.342,.540,.684,.888,1.122,1.380),
+                   (1.476,1.674,1.908,2.172,2.364,2.556),
+                   (2.706,2.802,2.970,3.162,3.348,3.510))[i][j]
+            flap = sample("timetable",rate,hit-.037,hit+.046,(208,4880))
+            side = .09+j*.066
+            s.add(at+.217+.011*j-.037/rate,flap,-35.3+.35*j,side,.016,.032,.11)
+        # The frame shudders briefly as the last panel comes to rest.
+        t = seconds(.17)
+        weight = np.sin(tau*t*(194+13*i))*np.exp(-t/.039)
+        s.add(at+.247, weight, -29.4, .34, .006, .078, .13)
     s.gust(13.99, -24, (0.58, -0.25), 0.53)
     # The cheer builds while the ball is still in play. Its crest is at
     # 4.10 s in the full stadium take, 780 ms after the fifth contact.
@@ -269,12 +302,17 @@ def investigation(s):
     s.thump(at, 109, -24.4, 0.36, 0.16)
     s.gleam(at - 0.08, 0.96, -29.3, 0.34, 59, -0.51)
     s.gust(terminal["keys"][0] - 0.22, -29.8, (0.47, 0.18), 1.24, (310, 3490))
-    for i, at in enumerate(terminal["keys"]):
-        space = i in (5, 9)
-        rate = (0.92 if space else 1.39) + s.rng.uniform(-0.13, 0.17)
-        cap = sample("switch", rate, end=0.12, band=(215, 5100))
-        s.add(at - 0.025 / rate, cap, -30.8 + s.rng.uniform(-1, 1.2), 0.21 + i * 0.013, 0.001, 0.032, 0.084)
-        s.thump(at, (132 if space else 177) * rate, -36.4, 0.29, 0.025)
+    # The mechanical board has a different stroke for each of the
+    # sixteen keystrokes. The space bar has a longer, lower keybed.
+    down = (.064,.318,.982,1.686,1.924,2.244,2.372,2.574,2.670,3.094,
+            3.676,3.818,4.034,4.372,4.666,5.010)
+    for i, (at,hit) in enumerate(zip(terminal["keys"],down,strict=True)):
+        long = i in (5,9)
+        rate = (.84 if long else 1) + s.rng.uniform(-.045,.057)
+        cap = sample("typing",rate,hit-.015,hit+.074,(123,4930))
+        s.add(at-.015/rate,cap,-30.7+s.rng.uniform(-1,1.2),
+              .21+i*.013,.003,.027,.081)
+        s.thump(at, (132 if long else 177) * rate, -36.4, .29, .025)
 
     # Two answers to the same prompt. Dampen the same short descending
     # sound twice, then flip a single switch as the team changes models.
@@ -291,7 +329,11 @@ def investigation(s):
     for at, key in zip(trace, terminal["traceNotes"], strict=True):
         s.ring(at, key, -27.8, 0.16, 0.92)
     s.gleam(trace[0] - 0.13, trace[-1] - trace[0] + 0.76, -33.2, (0.15, 0.37), 74, 0.16)
-    s.ring(48.71, 86, -29, 0.28, 1.19)
+    # The last trace hangs above the prompt. The log's thin spark
+    # feeds a short, hollow resonance inside the screen.
+    edge = sample("spark", .96, .21, .32, (377,4600))
+    s.resonate(48.71, 86, -29, .28, 1.19, edge,
+               [(1,1,.242),(2.001,.26,.079),(3.04,.18,.05)], .021)
     s.gust(49.74, -26.9, (0.43, 0.31), 1.22, (120, 4200))
     s.add(49.96, sample("spark", 1.64, 0.08, 0.5, (730, 5650)), -28.6, 0.35, 0.025, 0.14)
     s.ring(50.01, 81, -26.6, 0.31, 1.02)
@@ -335,15 +377,27 @@ def petition(s):
             0.38,
             0.08,
         )
-    pencil = sample("graphite", band=(850, 7600))
-    for i in range(6):
-        start = round(i * 0.54 * sr)
-        x = pencil[start : start + round(0.519 * sr)]
-        s.add(57.81 + i * 0.527, np.tanh(14 * x), -28.2 + 0.18 * i, (-0.02, 0.39), 0.019, 0.041, 0.066)
+    # All eighteen names share a stroke order, in six rows of three.
+    # Play different portions of the ink nib as each hand crosses the
+    # page. The pressure lifts at the end of the animated initials.
+    tip = sample("sign",band=(360,5860))
+    t = seconds(.245)
+    for i in range(18):
+        row,col = divmod(i,3)
+        start = 57.81+row*.527+col*.152
+        rate = .92 + .052*((i*5)%7)
+        offset = (.148+(i*1.113)%1.605)*sr
+        x = np.interp(offset+t*rate*sr,np.arange(len(tip)),tip)
+        bends = np.sin(tau*(3+i%4)*t/.245+.43*i)
+        motion = .69+.31*bends
+        side = -.02+.17*col
+        s.add(start,x*motion,-32+.23*row,(side,side+.093),.014,.027,.041)
+    # Keep the underline continuous, with a little body in the page.
     t = seconds(1.42)
-    stroke = s.air(t, 981, 4978)
-    stroke += 0.63 * s.air(t, 360, 740)
-    s.add(61.37, stroke * (0.92 + 0.08 * np.sin(t * 77)), -30.1, (-0.1, 0.34), 0.29, 0.26, 0.09)
+    grain = sample("sign",.81,.16,1.397,(726,4180))[:len(t)]
+    slide = .33*s.air(t, 981, 4978) + .21*s.air(t, 360, 740)
+    line = grain/level(grain)+slide
+    s.add(61.37,line,-31.2,(-.1,.34),.21,.24,.074)
     s.add(62.21, sample("sheet", -0.71, band=(160, 5400)), -28.7, (0.37, -0.44), 0.21, 0.42)
     s.ring(63.34, 88, -28.7, 0.28, 1.24, True)
     s.ring(63.35, 88, -26.7, 0.28, 0.93)
@@ -388,7 +442,11 @@ def processor(s):
     s.gleam(68.51, 2.5, -25, (0.51, -0.19), 78, 0.4)
     s.gust(70.66, -22.9, (-0.36, 0.46), 0.52)
     s.ring(71.015, 86, -25.8, 0.18, 1.12, True)
-    s.ring(71.03, 86, -24.4, 0.18, 1.73)
+    # Let the current sustain as the last light travels into the
+    # windmill, without hitting the same bell as the later marble.
+    shade = sample("board", .91, .37, .49, (247,3810))
+    s.resonate(71.03, 86, -25.2, .18, 1.73, shade,
+               [(1,1,.33),(.998,.65,.24),(2.003,.13,.2)], .025)
 
 
 def wheels(s, chapter):

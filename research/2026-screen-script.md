@@ -296,7 +296,7 @@ One pin catches the rim of a hole. Pull back to show all eight stations working 
 
 > The US, UK, Canada, Australia and NZ warned that AI accelerates cyberattacks. Codex helped build a fuzzing lab in hours instead of weeks.
 
-Turn a brass globe under five amber warning lights. Fit a curved shell of 37 glass tiles around it, one accepted patch at a time. *A low bass line accompanies the joint warning. Harp and piano return as the shield closes. Let the music fade before the sewing room.* [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
+Turn a brass globe under five amber warning lights. Fit a curved shell of 37 glass tiles around it, one accepted patch at a time. *Sound a harp note as each capital lights up. Follow the glass panels around the globe, with a soft tap for each of the 37 patches and a firmer catch as the shield closes. Let the music fade before the sewing room.* [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
 
 **07:44–07:58** · 14 seconds
 
@@ -384,9 +384,9 @@ Pick up the marble on the first wheel. Show seven taps. When it reaches the uppe
 
 **09:40–09:46** · 6 seconds
 
-> OpenAI’s internal model made ten advances in math and computer science.
+> OpenAI’s Astra solved a triangle puzzle Paul Erdős posed decades ago.
 
-Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search. *Introduce the theme on piano with a single string line. The ten medallions join the melody in pairs.* [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
+Connect every pair of five stars above the train with gold or blue lines. Each triangle uses both colors. A sixth star forces single-color triangles. One shines gold and another blue. *The fifth note lights the five stars together. The sixth adds a star. The last two notes pick out the gold and blue triangles.* [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 
 **09:46–09:52** · 6 seconds
 
@@ -542,7 +542,7 @@ Lines of Lean code light up above a book. The 11 days measure the time to formal
 
 > OpenAI published the 166-page paper and the code so anyone could check the proof.
 
-Follow the light through the glass from the opening. Each lamp represents an agent. The lights spiral inward, then stream out at both ends. The proof concerns a mathematical model with an applied force. The final lights trace connections between files in the Lean project. *Let the music subside at the surface of the water. Keep the vortex free of words for the turn at 38 seconds. Resolve the final chord on the paper.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
+Follow the light through the glass from the opening. Each lamp represents an agent. The lights spiral inward, then stream out at both ends. The proof concerns a mathematical model with an applied force. The final lights trace connections between files in the Lean project. *Follow a crest around the portal as the camera dives. Muffle the spray underwater, then bring it back as the lens clears. Let the water recede to the left as the camera sweeps around the rail. Keep the vortex free of words for the turn at 38 seconds. Resolve the final chord on the paper.* [Sep 8 · OpenAI](https://openai.com/index/navier-stokes-solution/)
 
 **12:50–12:56** · 6 seconds
 
@@ -608,7 +608,7 @@ The folder dates the incident to June 18. Australia made it public on September 
 
 > GPT-6 Astra guided a humanoid robot as it tidied an unfamiliar kitchen.
 
-Skunky watches the robot take a carton to the bin. Stanford and Caltech gave the robot a set of movements to choose from. *Let the lid close in time with the next downbeat.* [Sep 27 · Stanford](https://tml.stanford.edu/homebody/)
+Skunky watches the robot take a carton to the bin. Stanford and Caltech gave the robot a set of movements to choose from. *Let the motors follow the robot’s elbow and wrist. The lid swings up, the carton lands inside, then the lid settles against the rim.* [Sep 27 · Stanford](https://tml.stanford.edu/homebody/)
 
 **14:08–14:15** · 7 seconds
 
@@ -742,7 +742,7 @@ Daily code merges grow more than twelvefold at Anthropic. Follow one through rev
 
 > Gemini watched a human play cornhole. A robot then sank seven straight shots.
 
-Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. *Follow the bag through the air and into the hole.* [Oct 13 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
+Follow a human throw through simulation to Apollo’s seventh beanbag dropping through the hole. *The bag thumps against the wooden board. Hear the cloth slide and the filling shift as the bag folds through the hole. Bring in the applause as it clears the rim.* [Oct 13 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)
 
 **17:30–17:40** · 10 seconds
 
@@ -760,7 +760,7 @@ At Anthropic, highlight junior recruits in two groups of 100 technical hires. *K
 
 > AI helped researchers find a flaw in PHP, which powers websites. Amazon saw an attack attempt four days before public disclosure.
 
-Keep the October 21 public fix in view as a second calendar rewinds four days to the attempted attack. *Four measured clicks run backward. A brass latch catches below the dates.* [Oct 21 · OpenAI](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/)
+Keep the October 21 public fix in view as a second calendar rewinds four days to the attempted attack. *Give each of the four dates its own flap and catch on the left. Keep the right calendar quiet as the plaque below them turns.* [Oct 21 · OpenAI](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/)
 
 **17:57–18:09** · 12 seconds
 

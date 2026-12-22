@@ -19,7 +19,7 @@ export class February {
     scene(92,[...actor,images.workshop,images.machine])
     scene(105,[images.stamp,p.desk,p.stock],()=>prepareDrawer(p))
     await scene(113,[...actor,p.stock,images.stage,images.case,images.postcard],
-      ()=>prepareMusic(images.stage,images.case,images.postcard))
+      pause=>prepareMusic(images.stage,images.case,images.postcard,pause))
     return new February(canvas,new January(canvas,p,extra),p,images)
   }
   constructor(private canvas:HTMLCanvasElement,private previous:January,private art:Paints,private images:Images){

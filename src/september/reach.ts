@@ -7,12 +7,28 @@ export const scale=.315,upper=52,lower=55.5
 export const axis:Point=[301,423]
 export const bin:Point=[364,219],stand:Point=[314,207]
 
-// Project the depth of the circular lid onto its rotating normal.
-// When the normal crosses the line of sight the rim is seen edge on.
+// The viewer sees 9 units of depth on a 24-unit radius. The hinge is
+// tangent to the circle a little behind its rightmost point. Coordinates
+// in the kitchen are right, towards the camera, and up.
+export const radius=24
+const elevation=9/radius,level=Math.sqrt(1-elevation**2)
+const back=.43,right=Math.sqrt(1-back**2)
+export const skirt=8/level
 export function lidView(open:number){
-  const angle=1.76*open
-  const depth=9*Math.cos(angle)-5.7*Math.sin(angle)
-  return {angle,depth,cap:depth>=0?-8:0}
+  const swing=1.91*open,cs=Math.cos(swing),sn=Math.sin(swing)
+  // Radial distance from the centre towards the hinge, distance along
+  // the pin, and height above the bottom of the metal skirt.
+  function point(radial:number,across:number,height:number):Point{
+    const along=radius+(radial-radius)*cs+height*sn
+    const z=(radius-radial)*sn+height*cs
+    return [along*right+across*back,(across*right-along*back)*elevation-z*level]
+  }
+  const nx=right*sn,ny=-back*sn*elevation-level*cs
+  // The projected cylinder has a full-width major axis. Only its minor
+  // axis vanishes at grazing incidence. Its wall is then at full height.
+  const depth=radius*(elevation*cs-level*back*sn)
+  const angle=Math.atan2(nx,-ny),wall=skirt*Math.hypot(nx,ny)
+  return {point,angle,wall,depth,cap:depth>=0?-wall:0}
 }
 
 export function retrieve(t:number){
@@ -43,7 +59,7 @@ export function retrieve(t:number){
   const fall=Math.min(1,Math.max(0,(t-release)/(impact-release)))
   const inHand=t>=contact&&t<release
   const carton:Point=t<contact?[stand[0],stand[1]-19]:inHand?[x,y]:[bin[0]+.73*fall,158+121*fall*fall]
-  const angle=inHand?roll:fall*.61
+  const angle=inHand?roll:fall*.39
   const lid=ease(171.05,171.54,t)-ease(172.94,173.404,t)
   return {shoulder,elbow,wrist,lean,pitch,roll,hold,lid,carton,angle,fall}
 }

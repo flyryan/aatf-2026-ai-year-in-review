@@ -1,7 +1,7 @@
 import {C,Paints,stops} from '../overture/paint.ts'
 import {notebook} from '../previously/timeline.ts'
 import {Film,loadArt} from '../overture/film.ts'
-import {loadCels,scene,streaming} from '../overture/stream.ts'
+import {type PaintBreak,loadCels,scene,streaming} from '../overture/stream.ts'
 import {Paper} from '../overture/paper.ts'
 import {Proof} from './proof.ts'
 import {flight} from './flight.ts'
@@ -35,7 +35,7 @@ export class January {
     if(streaming){
       scene(52,[art.desk,art.stock,art.crest],()=>this.proof.prepare(canvas.width/canvas.height<1.01))
       scene(63,[images.newsroom,images.coast,images.plaster,images.meadow,images.trail,art.head,art.tail,art.torso],
-        ()=>this.prepareCoast())
+        pause=>this.prepareCoast(pause))
       scene(82,[images.terrain])
     }
   }
@@ -50,12 +50,13 @@ export class January {
     this.proof.prepare(this.canvas.width/this.canvas.height<1.01)
     this.prepareCoast()
   }
-  private prepareCoast(){
+  private prepareCoast(pause?:PaintBreak){
     const {width:w,height:h}=this.canvas
     this.coast??=new Coast(this.images)
-    this.coast.postcard(w,h)
     const width=Math.min(1000,Math.max(492,w/h*562.5))
     this.planes.prepare(width,width*h/w,w/h<1.12)
+    if(!pause){this.coast.postcard(w,h);return}
+    return this.coast.prepaint(w,h,pause)
   }
   frameAt(t:number,reduced=false){
     if(t<52){this.opening.frameAt(t,reduced);return}

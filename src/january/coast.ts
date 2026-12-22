@@ -1,7 +1,8 @@
 import {C,ease,paint,sheet} from '../overture/paint.ts'
+import type {PaintBreak} from '../overture/stream.ts'
 import {rand} from '../stage/math.ts'
 import {Lens,camera} from './lens.ts'
-import {Meadow} from './meadow.ts'
+import {type Meadow,meadow} from './meadow.ts'
 import {mill} from './mill.ts'
 import type {Plates} from './reel.ts'
 
@@ -56,13 +57,11 @@ function drawing(source:C){
   return c.canvas
 }
 export class Coast {
-  private ground:Meadow
+  private ground!:Meadow
   private sketch?:HTMLCanvasElement
   private wash=sheet(1,1)
   private dimensions=''
-  constructor(private plates:Plates){
-    this.ground=new Meadow(plates.meadow,plates.trail)
-  }
+  constructor(private plates:Plates){}
   private scene(c:C,w:number,h:number,t:number){
     const lens=camera(w,h,t)
     // The wash reaches the sails before they turn. Hold the far side of
@@ -80,16 +79,34 @@ export class Coast {
     mill(c,lens,this.plates.plaster,theta)
     this.ground.plants(c,lens,wind)
   }
-  postcard(w:number,h:number){
+  // The six-megapixel field, camera exposure and pencil conversion can
+  // each take a frame. Publish the sketch only after all three finish.
+  private *layers(w:number,h:number){
+    if(!this.ground){
+      this.ground=yield* meadow(this.plates.meadow,this.plates.trail)
+      yield
+    }
     const key=w+'x'+h
     if(!this.sketch||this.dimensions!==key){
       const factor=Math.min(1,1600/Math.max(w,h))
       const c=sheet(Math.round(w*factor),Math.round(h*factor))
       this.scene(c,c.canvas.width,c.canvas.height,0)
+      yield
       this.sketch=drawing(c)
       this.wash=c;this.dimensions=key
     }
     return this.sketch
+  }
+  async prepaint(w:number,h:number,pause:PaintBreak){
+    const layers=this.layers(w,h)
+    while(!layers.next().done)await pause()
+  }
+  postcard(w:number,h:number){
+    if(this.sketch&&this.dimensions===w+'x'+h)return this.sketch
+    const layers=this.layers(w,h)
+    let layer=layers.next()
+    while(!layer.done)layer=layers.next()
+    return layer.value
   }
   draw(c:C,w:number,h:number,t:number,reduced:boolean){
     const card=this.postcard(w,h)

@@ -1,7 +1,7 @@
-import {type C,type Point,ease,oval,tint,paint,spot,pulse} from '../overture/paint.ts'
+import {type C,type Point,ease,oval,paint,spot,pulse,type,windowed} from '../overture/paint.ts'
 import {railway} from './causeway.ts'
-import {cues} from './timing.ts'
-import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,plate,view,zoom} from './stage.ts'
+import {sketch,stars} from './triangles.ts'
+import {type Shot,alpha,amber,at,cream,edge,flare,lens,plate,portrait,view,xy,zoom} from './stage.ts'
 
 function viaduct(w:number,h:number,t:number){
   const rise=ease(-.35,5.97,t),up=ease(4.41,7.32,t)
@@ -10,30 +10,63 @@ function viaduct(w:number,h:number,t:number){
 }
 export const vanishing=(w:number,h:number,t:number)=>at(viaduct(w,h,t),527,168)
 
-// Each engraving is drawn on the same turned rim. The marks identify
-// different subjects without requiring anyone to read a formula.
-const engravings=[
-  'M0 -11L10 -5V5L0 11L-10 5V-5ZM0 11V0L-10 -5M0 0L10 -5M0 -11V0',
-  'M-8 -8L9 -5L0 9ZM-8 -8L-11 3L0 9L7 -10L9 -5',
-  'M-10 -10H10V10H-10ZM-4 -10V10M4 -10V10M-10 -4H10M-10 4H10M-11 11L10 -11',
-  'M0 -11L6 9L-10 -4H10L-6 9ZM-7 8L0 -10L8 8',
-  'M-11 1C-11 -15 11 -15 11 1C11 15 -8 15 -8 1C-8 -9 7 -9 7 1C7 9 -4 9 -4 1C-4 -4 3 -4 3 1',
-  'M-11 7Q0 -13 11 7M-11 -7Q0 13 11 -7M-8 -9L-8 10M8 -9V10',
-  'M0 0L0 -11L9 4L-9 4ZM0 0L10 -5L0 11L-10 -5Z',
-  'M-11 7Q-6 -13 0 0T11 -7M-11 0H11M0 -10V10',
-  'M-9 -9L0 10L9 -9ZM-10 6L0 -12L10 6ZM-8 1H8',
-  'M-10 0H10M0 -11V11M-8 -8L8 8M8 -8L-8 8'
-].map(p=>new Path2D(p))
-const arc=(u:number):Point=>[355+463*u,179-98*Math.sin(u*Math.PI)-19*u]
-const stations:Point[]=cues.results.map((_,i)=>arc(i/9))
-function seal(c:C,i:number){
-  const line='#533119'
-  oval(c,0,0,19.9,19.9,tint(c,-9,-21,13,21,'#a46836','#fff1b9','#93532a','#f8bf68'),0,1.22,'#573520')
-  oval(c,0,0,16.53,16.53,tint(c,-12,-12,12,13,'#bb783c','#ffefa1','#f5bd6d'),0,1.1,'#84502a')
-  oval(c,0,0,14.8,14.8,'transparent',0,.76,'#fffbc9')
-  paint(c,engravings[i],null,1.43,line)
-  if(i===1||i===9)oval(c,0,0,i===1?2:6,i===1?2:6,'transparent',0,1.37,line)
-  if(i===5)oval(c,0,0,11,11,'transparent',0,1.24,line)
+const gold='#ffbc4a',ice='#69f1ff'
+function thread(c:C,a:Point,b:Point,blue:boolean){
+  // The blue lines have a fine broken core. They can be followed
+  // independently of color, including at a crossing between stars.
+  const color=blue?ice:gold
+  edge(c,a,b,6.6,'#051b2cd1')
+  edge(c,a,b,11,color+'20')
+  edge(c,a,b,6,color+'57')
+  edge(c,a,b,3.55,color)
+  if(blue)c.setLineDash([4.7,5.3])
+  edge(c,a,b,1.55,blue?'#104369':'#fff3b7')
+  if(blue)c.setLineDash([])
+}
+
+function puzzle(c:C,w:number,h:number,t:number,low:boolean){
+  const phone=portrait(w,h),rise=ease(.8,5.66,t)
+  const size=phone?Math.min(w*.353,h*.185):Math.min(w*.14,h*.23)
+  const x=w*(phone?.5:.626),y=h*((phone?.449:.28)+.023*(rise-.5))
+  const em=phone?Math.min(.042*w,.025*h):Math.min(w*.021,h*.035)
+  const {enter,spark,strokes,fills,change}=sketch(t,low)
+  const power=low?1:windowed(t,.71,1.12,5.31,5.86)
+  alpha(c,power,()=>{
+    spot(c,x,y,size*1.62,size*.87,'#041935ef','#082445ba','#08254000')
+    const baseline=h*(phone?.313:.105)
+    alpha(c,low?1:windowed(t,.93,1.35,5.13,5.54),()=>{
+      type(c,'Two-color example  ·  '+(change<.5?5:6)+' stars',x,baseline-em*1.19,em*.79,amber,'600 Jet','center')
+      const result=(s:string)=>type(c,s+' single-color triangles',x,baseline,em*.95,cream,'700 Gotham','center',w*(phone?.89:.38))
+      alpha(c,1-ease(0,.5,change),()=>result('No'))
+      alpha(c,ease(.5,1,change),()=>result('At least two'))
+    })
+    c.translate(x,y)
+    const scale=size/150*(.976+.055*rise)
+    c.scale(scale,scale)
+    c.lineCap='round'
+    const hits=stars.map(()=>0)
+    for(const {from,to,at,length,gold} of strokes){
+      if(!length)break
+      const a=stars[from],b=stars[to],tip=xy(a,b,length)
+      alpha(c,1-.74*fills[0].light,()=>thread(c,a,tip,!gold))
+      hits[to]=low?0:Math.max(hits[to],pulse(t,at+.018,.126))
+      if(length<1)flare(c,...tip,21,cream,.96)
+    }
+    for(const {corners,gold,light} of fills){
+      alpha(c,light,()=>{
+        const p=new Path2D()
+        for(const v of corners)p.lineTo(...stars[v])
+        paint(c,p,gold?'#ffad29aa':'#0abacc8c')
+        corners.forEach((v,i)=>thread(c,stars[v],stars[corners[(i+1)%3]],!gold))
+      })
+    }
+    stars.forEach(([x,y],i)=>alpha(c,i===5?enter:1,()=>{
+      const beat=hits[i]+(i<5?spark*.68:0)
+      spot(c,x,y,23,23,'#fff5dcbe','#ffdd885c','#ffc98000')
+      oval(c,x,y,5.4,5.4,'#fff4dc',0,1.6,'#8b5328')
+      flare(c,x,y,19+beat*23,cream,.91)
+    }))
+  })
 }
 
 export const astra:Shot=(c,w,h,t,a,low)=>{
@@ -45,32 +78,6 @@ export const astra:Shot=(c,w,h,t,a,low)=>{
     spot(c,589,219,282,5,'#fff0bde2','#ffca8500')
   })
   railway(c,t)
-  const out=low?0:ease(4.7,6.5,t)
-  c.lineCap='round'
-  for(let i=0;i<stations.length;i++){
-    const time=cues.results[i],appear=low?1:ease(time-.23,time+.09,t)
-    if(!appear)break
-    const [x,y]=stations[i]
-    const k=appear*(1-ease(.35,.998,out+.17*(1-i/10)))
-    if(k<.002)continue
-    const u=i/9
-    if(i)alpha(c,k,()=>filament(c,arc,(i-1)/9,(i-1+appear)/9,amber,1.24,8))
-    const burst=low?0:pulse(t,time+.078,.15)
-    const bob=low?0:1.7*Math.sin(i*.9+t*1.3)
-    c.save();c.translate(x,y+bob+26*(1-appear))
-    const twist=low?0:.33*Math.cos(3*t+6*u)+1.45*(1-appear)
-    c.scale(k,k)
-    spot(c,0,0,48,48,'#ffe19cd1','#f2a54c4e','#ee9a3700')
-    c.scale(Math.cos(twist),1)
-    seal(c,i)
-    flare(c,-8,-13,18+39*burst,cream,.38+.47*burst)
-    c.restore()
-    const link=low?1:ease(time+.026,time+.714,t)
-    const root:Point=i%2?[532,177]:[621,177]
-    alpha(c,k*link*.43,()=>{
-      edge(c,[x,y+20],root,.91,'#ffe092')
-      flare(c,...root,11,amber,.67)
-    })
-  }
   c.restore()
+  puzzle(c,w,h,t,low)
 }

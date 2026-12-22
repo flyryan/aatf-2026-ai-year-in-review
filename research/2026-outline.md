@@ -19,7 +19,7 @@ The film follows 151 stories across twelve months. The reading edition has 207 s
 | [May](#may) | An OpenAI model disproved Paul Erdős’s 80-year-old unit distance conjecture | An OpenAI model overturned an 80-year-old conjecture. Project Glasswing reported over 10,000 serious security flaws. Claude Code agents helped rewrite Bun in 11 days. |
 | [June](#june) | Claude traced tens of thousands of failed training jobs to one debug flag | Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity. |
 | [July](#july) | Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions | All 48 World Cup teams used AI to analyze play. During the final, Levent Alpöge and Claude Fable found a counterexample to a conjecture from 1939. Two days later, OpenAI detailed a breach at Hugging Face. |
-| [August](#august) | OpenAI published ten advances in math and computer science from Astra | With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
+| [August](#august) | Astra answered three questions Paul Erdős left open | With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight. |
 | [September](#september) | OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem | OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision. |
 | [October](#october) | OpenAI released 722 math papers by one AI model | OpenAI released 722 math papers by one model. Three took up problems a mathematician had spent years on. Later that month another result sent computer scientists back to hundreds of papers. A satellite launched on October 1 sent a haiku home on October 30. |
 | [November](#november) | Levent Alpöge and Claude proved the Riemann hypothesis | At a pub on November 19, Jack Thorne guessed that a proof might take ten years. The announcement came the next day. Two groups certified the proof on November 21. |
@@ -548,9 +548,13 @@ Thinking Machines trained Inkling on text, images, audio and video from the star
 
 ## August
 
-### OpenAI published ten advances in math and computer science from Astra
+### Astra answered three questions Paul Erdős left open
 
-An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
+OpenAI published ten results from an early version of Astra. Some settled open questions and others made partial progress. Among them were answers to three problems on mathematician Paul Erdős’s list, numbered 146, 180 and 183.
+
+Here’s a small example of problem 183. Join every pair of stars with a gold or blue line. With five stars, every triangle can use both colors. With six, at least two triangles must have all three sides the same color. Mathematicians already knew that adding a third color lets you reach 16 stars.
+
+Erdős asked how fast that limit grows as you add colors. Astra proved it grows faster than any fixed exponential rate. Even if you multiplied your prediction by a million for each extra color, eventually you’d be guessing too low. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics) · [Erdős’s triangle problem](https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/MulticolorR3.html) · [Why six stars force two triangles (PDF)](https://ms.ntub.edu.tw/~spade/teaching/DM2007/9-1-10.pdf) · [AATF · Aug 2](https://news.aatf.ai/?date=2026-08-02&category=news#item-41f90cb7a0b9)
 
 ### Alibaba released a 2.4-trillion-parameter text model in the Qwen3.8 family
 

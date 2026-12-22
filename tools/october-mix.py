@@ -34,7 +34,8 @@ def record(cache_music):
     effects = fx.perform()
     assert music.shape == effects.shape == ((duration+2)*sr, 2)
     fx.under_fox(music, -2.28)
-    audio = band.july.master(music, effects)
+    # Keep the approved fader position across the spoken cues and joins.
+    audio = band.july.limited(music+effects, .4)
     assert np.isfinite(audio).all() and np.max(abs(audio)) < .83
     assert np.max(abs(audio[-sr//50:])) < 1.e-6
     save(out/"October-Foley.wav", effects[2*sr:])

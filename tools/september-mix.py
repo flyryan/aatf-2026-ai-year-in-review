@@ -57,9 +57,13 @@ def london(f):
     f.gleam(30.54,5.48,-31.58,(.34,-.19),69,12)
     for i,k in enumerate((71,74,78,81,86)):
         f.ring(31.63+i*.81,k,-31.9+1.13*i,.44-.1*i,1.32)
-    for t,pan in [(first,(.54,-.5)),(last,(-.52,.52))]:
-        f.gust(t,-26.1,pan,.82)
-        f.add(t-.397,sample("sheet",1.03,.006,.93),-24.58,pan,.091,.159)
+    # A fast face of the sheet on the way in. The back of that
+    # page brushes past in the other direction as the tape spins up.
+    f.gust(first,-26.1,(.54,-.5),.82)
+    f.add(first-.397,sample("sheet",1.03,.006,.93),-24.58,(.54,-.5),.091,.159)
+    sound.pass_by(f,last,.94,-26.7,(-.55,.58),3280,163)
+    edge=sound.take("fibre",.91,151,5460,.174,.962)
+    f.add(last-.445,edge,-26.1,(-.54,.51),.123,.209,.13)
 
 
 def puzzle(f):

@@ -1,16 +1,20 @@
 {
   "month": 8,
-  "title": "OpenAI published ten advances in math and computer science from Astra",
-  "copy": "An internal version of Astra solved some open problems and made progress on others. Researchers worked with the model to write up the ten results. Astra then supplied a proof of each in Lean, a language that lets software check the reasoning.",
+  "title": "Astra answered three questions Paul Erdős left open",
+  "copy": "OpenAI published ten results from an early version of Astra. Some settled open questions and others made partial progress. Among them were answers to three problems on mathematician Paul Erdős’s list, numbered 146, 180 and 183.",
+  "notes": [
+    "Here’s a small example of problem 183. Join every pair of stars with a gold or blue line. With five stars, every triangle can use both colors. With six, at least two triangles must have all three sides the same color. Mathematicians already knew that adding a third color lets you reach 16 stars.",
+    "Erdős asked how fast that limit grows as you add colors. Astra proved it grows faster than any fixed exponential rate. Even if you multiplied your prediction by a million for each extra color, eventually you’d be guessing too low."
+  ],
   "refs": [
     "s39"
   ],
   "film": {
     "order": 1,
     "seconds": 6,
-    "line": "OpenAI’s internal model made ten advances in math and computer science.",
-    "move": "Ten points of light appear over the viaduct. Some results solved open problems. Others narrowed the search.",
-    "sound": "Introduce the theme on piano with a single string line. The ten medallions join the melody in pairs."
+    "line": "OpenAI’s Astra solved a triangle puzzle Paul Erdős posed decades ago.",
+    "move": "Connect every pair of five stars above the train with gold or blue lines. Each triangle uses both colors. A sixth star forces single-color triangles. One shines gold and another blue.",
+    "sound": "The fifth note lights the five stars together. The sixth adds a star. The last two notes pick out the gold and blue triangles."
   },
   "beats": [
     {
@@ -253,10 +257,10 @@
     "w59",
     "w58"
   ],
-  "shot": "Over the viaduct, Skunky watches ten research results form a constellation. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.",
-  "indexTitle": "OpenAI published ten advances in math and computer science from Astra",
+  "shot": "Skunky watches gold and blue lines connect the stars above the viaduct. A sixth star reveals two single-color triangles. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.",
+  "indexTitle": "Astra answered three questions Paul Erdős left open",
   "summary": "With Codex, Asana rewrote the rest of its web app’s tests in two weeks. Its engineers had expected five more years. An autonomous robot cut over four minutes off the winning time in Beijing. In London, surgeons used AI to help protect a man’s sight.",
-  "caption": "OpenAI’s Astra made ten advances in math and computer science.",
+  "caption": "OpenAI’s Astra solved a triangle puzzle Paul Erdős posed decades ago.",
   "spot": "s39",
   "seconds": 93,
   "direction": "Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Follow the 183-level count into one board and ring the first bell. Let the last chord open out as the London skyline comes into focus.",

@@ -151,11 +151,11 @@ Keep the camera moving from the station to the field. Let the breach and the cal
 
 [Read the July outline](2026-outline.md#july)
 
-### 09:40–11:13 · August · OpenAI published ten advances in math and computer science from Astra
+### 09:40–11:13 · August · Astra answered three questions Paul Erdős left open
 
-> OpenAI’s Astra made ten advances in math and computer science.
+> OpenAI’s Astra solved a triangle puzzle Paul Erdős posed decades ago.
 
-Over the viaduct, Skunky watches ten research results form a constellation. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.
+Skunky watches gold and blue lines connect the stars above the viaduct. A sixth star reveals two single-color triangles. A cyclone turns into a page of the calendar. The light on the meridian dial becomes an editor’s film reel. In London, a surgeon can see the outline of a nerve.
 
 Carry one motion across each change of scale. Hold the pulse under the employment and security reports. Follow the 183-level count into one board and ring the first bell. Let the last chord open out as the London skyline comes into focus. [Aug 1 · OpenAI](https://openai.com/index/ten-advances-in-mathematics)
 

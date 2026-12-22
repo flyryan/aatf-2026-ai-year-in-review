@@ -224,13 +224,13 @@ def effects():
     # reseed the water, tunnel or the rest of the approved performance.
     flight = runpy.run_path(str(Path(__file__).with_name("navier-sound.py")))["flight"]
     flight(fx.Track(f.bus, 9260), fx)
-    # Jump to the original PCG64 state at the first ripple in the pool.
+    portal = runpy.run_path(str(Path(__file__).with_name("navier-portal.py")))
+    portal["crossing"](fx.Track(f.bus, 93068), fx)
+    # Preserve the original random sequence for the pool and river.
+    # The old transition used one 5.91 s wave and three 2.84 s layers
+    # of Gaussian noise after the library flight.
     f.rng.bit_generator.advance(1_768_704)
-    water(f, 25.91, 5.91, -33.94, (-.49, .34), 852)
-    f.gust(28.95, -23.28, (.45, -.48), .36, (59, 2240))
-    f.thump(29.04, 77, -25.47, .12, .29)
-    f.gust(31.07, -28.21, (.13, -.28), .71, (220, 4620))
-    f.gleam(30.85, 2.84, -35.27, .12, 62, 0)
+    f.rng.normal(size=round((5.91+3*2.84)*sr))
     # A quiet eddy at the surface. The whorl grows from two opposed
     # swells, then widens to stereo as the camera moves into the center.
     f.ring(33.675, 83, -26.5, .225, 1.79)
@@ -301,7 +301,8 @@ def master():
         np.save(cache, track)
     foley = effects()
     orch.parts.save(stem / "Foley.wav", foley)
-    x = july.master(track, foley)
+    # Hold the approved chamber and riverside cues at their original level.
+    x = july.limited(track + foley, .6)
     verify(x, foley)
     public = s.ROOT / "public/september"
     wav, aac = stem / "score.wav", stem / "score.m4a"

@@ -1,4 +1,5 @@
 import {type C, type Paints, spot, tint, paint} from '../overture/paint.ts'
+import type {PaintBreak} from '../overture/stream.ts'
 import {mechanism} from './boxMechanism.ts'
 import {listen,restingPaw} from './boxListener.ts'
 import {popUp,prepareMeadow} from './boxMill.ts'
@@ -10,19 +11,22 @@ const prepared=new WeakMap<HTMLImageElement,ImageBitmap>()
 
 // Decode the three largest surfaces at playback resolution before the cut.
 // Keeping the texture uploads out of the first frame avoids a visible hitch.
-export async function prepareMusic(stage:HTMLImageElement,box:HTMLImageElement,card:HTMLImageElement){
+export async function prepareMusic(stage:HTMLImageElement,box:HTMLImageElement,card:HTMLImageElement,pause?:PaintBreak){
   prepareMeadow()
   prepareCard(card,c=>{c.drawImage(box,0,0,820,820);lid(c,card)})
   if(typeof createImageBitmap!=='function')return
   const surfaces:[HTMLImageElement,number][]=[[stage,1920],[box,1440],[card,880]]
-  await Promise.all(surfaces.map(async ([image,resizeWidth])=>{
-    if(prepared.has(image)||image.width<=resizeWidth)return
+  // Some browsers do the resize on the caller's thread even though
+  // createImageBitmap returns a promise. Leave a frame between surfaces.
+  for(const [image,resizeWidth] of surfaces){
+    if(prepared.has(image)||image.width<=resizeWidth)continue
+    if(pause)await pause()
     const resizeHeight=Math.round(image.height*resizeWidth/image.width)
     try{
       const bitmap=await createImageBitmap(image,{resizeWidth,resizeHeight,resizeQuality:'high'})
       prepared.set(image,bitmap)
     }catch{ /* The decoded image is already available on older browsers. */ }
-  }))
+  }
 }
 
 // Keep the wall rail, table seam and the near edge of the case registered.

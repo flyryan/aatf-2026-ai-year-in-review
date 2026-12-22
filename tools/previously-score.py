@@ -114,9 +114,16 @@ turn = times['notebook']
 duration = turn['settle'] - turn['lift']
 s.FRAMES = round((duration + .13)*sr)
 s.mix, s.room, s.hall = (np.zeros((s.FRAMES, 2)) for _ in range(3))
-s.paper(0, .32*duration, -34, .46, .33, .31)
-s.paper(.18*duration, .66*duration, -28, .36, -.52, .92)
-s.paper(.63*duration, .34*duration, -31, -.38, -.61, .62)
+s.paper(0, .32*duration, -39, .46, .33, .31)
+s.paper(.18*duration, .66*duration, -39, .36, -.52, .92)
+s.paper(.63*duration, .34*duration, -38, -.38, -.61, .62)
+# Keep a little of the original quiet buckling under the actual leaf.
+# Its weight shifts towards the spine just before the page settles.
+recording = root/"art/overture/foley/leaf.flac"
+sample = decode(recording).mean(axis=1)
+t = np.arange(s.FRAMES)/sr
+leaf = s.band(np.interp(.035*sr+1.206*t*sr, np.arange(len(sample)), sample), 122, 5260)
+s.print_sound(0,leaf*s.fade(t,.044,.131),-28.7,.49-1.02*s.smooth(t/duration),.16)
 s.reverb(s.room, .27, .008, .45)
 foley = s.band(s.mix, 85, 13500)
 foley *= s.fade(np.arange(s.FRAMES)/sr, .013, .078)[:,None]
@@ -157,6 +164,14 @@ aac=work/'score.m4a'
 subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(sr),'-ac','2','-i','-',
                 '-c:a','pcm_s24le',str(wav)],input=out.astype('<f4').tobytes(),check=True)
 subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(wav),'-c:a','aac','-b:a','224k','-movflags','+faststart',str(aac)],check=True)
+# The release resumes the through-score at 16 s, exactly on an AAC
+# packet boundary. Keep the negative priming packet and the same edit list.
+duration = times["lead"] + 16
+assert duration*sr % 1024 == 0
+intro = work / "intro.m4a"
+subprocess.run(["ffmpeg","-v","error","-y","-copyts","-i",str(aac),"-t",str(duration),
+                "-c:a","copy","-avoid_negative_ts","disabled","-movflags","+faststart",str(intro)],check=True)
+assert np.array_equal(decode(intro),decode(aac)[:duration*sr])
 # Outside the reading gesture and page rustle the original master must survive
 # exactly. Decoded AAC needs one 24-bit rounding step.
 render = decode(wav)[end:]

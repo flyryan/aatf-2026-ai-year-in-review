@@ -2,9 +2,12 @@ import type {Shot} from '../art.ts'
 import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
 import {alpha,box,edge} from '../../august/stage.ts'
 import {sat} from '../../stage/math.ts'
-import {room,rectClip,sprite,screw,milk,ebony,windowView} from './stage.ts'
+import {room,rectClip,sprite,milk,ebony,windowView} from './stage.ts'
+import {behindLip,center,deck,hole,ramp,target} from './board.ts'
 
-const scale=.358,origin:Point=[278,237],contact:Point=[793,463],hole:Point=[824,466]
+const scale=.358,origin:Point=[278,237]
+const land=target-12,contact=deck(land,center),loft=2.7
+const slide=(dt:number)=>target-(target-land)*(1-sat((dt-1.2)/.35))**2
 
 // Two rigid arm segments and a palmar offset in each actor's local coordinates.
 function reach(p:Point,radians:number,length:number,across=0):Point{
@@ -32,12 +35,12 @@ export function flight(dt:number,robot:boolean):Point{
   const [x,y]=pose(0,robot).bag
   if(dt<=1.2){
     const u=dt/1.2
-    return [mix(x,contact[0],u),mix(y,contact[1],u)-4*158*u*(1-u)]
+    return [mix(x,contact[0],u),mix(y,contact[1]-loft,u)-4*158*u*(1-u)]
   }
   // Decelerate along the board before gravity takes over again.
-  const slide=1-(1-sat((dt-1.2)/.35))**2
+  const [u,v]=deck(slide(dt),center)
   const drop=sat((dt-1.55)/.25)
-  return [mix(contact[0],hole[0],slide),mix(contact[1],hole[1]-10,slide)+50*drop*drop]
+  return [u,v-loft+50*drop*drop]
 }
 
 function limb(c:C,robot:boolean,lower:boolean){
@@ -101,42 +104,25 @@ function thrower(c:C,actor:HTMLImageElement,dt:number,robot:boolean){
   c.restore()
 }
 
-function ramp(c:C,practice:boolean){
-  spot(c,802,511,134,14,'#381712bc','#8e490900')
-  paint(c,'M847 458H861V502L848 505Z','#a36232',2,ebony)
-  paint(c,'M865 462L878 458V508L866 510Z','#b86936',2,ebony)
-  paint(c,'M693 495L847 451L881 472V481L724 521L693 503Z','#944b2b',1.7,ebony)
-  paint(c,'M693 495L847 451L881 472L724 514Z',tint(c,720,514,860,448,'#f8bc66','#ffdf91','#ffe8ac'),1.6,ebony)
-  for(let i=0;i<6;i++){
-    edge(c,[701+i*4,498+i*2.2],[847+i*4,455+i*2.2],.8,'#93542060')
-  }
-  for(const x of [733,773]){
-    const y=495-(x-693)*.28
-    paint(c,'M'+x+' '+y+'l34 20l7 -2l-34 -20Z',practice?'#348296':'#aa3b32')
-  }
-  oval(c,...hole,16,7.5,ebony,-.15,2,'#ffeac0')
-  oval(c,hole[0]+.6,hole[1]+2,13,5,'#301f22',-.15)
-  for(const x of [733,871])screw(c,x,x===733?515:478,1.4)
-}
-
 function sack(c:C,dt:number,robot:boolean){
   if(dt>1.81)return
   const [x,y]=flight(dt,robot)
   const u=sat(dt/1.2)
-  const shade=508-34*ease(735,800,x),stretch=pulse(dt,1.24,.06)
-  alpha(c,.68*(1-ease(1.49,1.61,dt)),()=>{
-    spot(c,x,shade,17+8*Math.sin(u*Math.PI),4.5,'#4b231cc7','#71331b00')
+  const stretch=pulse(dt,1.216,.045),settle=ease(1.12,1.21,dt)
+  // The filling gathers in the middle as the bag loses support. Fit it
+  // through the mouth before the near rim starts hiding the leading edge.
+  const fold=ease(1.4,1.55,dt),tip=ease(1.51,1.69,dt)
+  const shade=mix(508,contact[1]+(x-contact[0])*(hole[1]-contact[1])/(hole[0]-contact[0]),ease(705,741,x))
+  alpha(c,.74*(1-ease(1.45,1.57,dt)),()=>{
+    c.translate(x,shade)
+    c.rotate(-.336*ease(705,741,x))
+    spot(c,0,0,16+8*Math.sin(u*Math.PI),4.3+2*settle,'#4b231ceb','#71331b00')
   })
   c.save()
-  if(dt>1.43){
-    const mouth=new Path2D()
-    mouth.ellipse(...hole,15.9,7.6,-.15,0,Math.PI*2)
-    mouth.rect(793,428,65,38)
-    c.clip(mouth)
-  }
+  if(dt>=1.55)behindLip(c)
   c.translate(x,y)
-  c.rotate((dt<=0?-.7:-.7*(1-u)+u*2*Math.PI)+.33*ease(1.18,1.39,dt)+.5*ease(1.48,1.73,dt))
-  c.scale(1+.21*stretch-.21*ease(1.44,1.61,dt),1-.53*stretch-.21*ease(1.44,1.61,dt))
+  c.rotate(-.7*(1-u)+u*2*Math.PI-.336*settle+1.48*tip)
+  c.scale(1+.1*stretch-.31*fold,1-.38*settle-.2*stretch-.17*fold+.18*tip)
   paint(c,'M-11 -8Q-6 -12 6 -9L11 -10L10 -5Q13 1 10 7L11 9L6 8Q-2 11 -10 8L-12 10L-11 3Q-13 0 -11 -6Z',
     tint(c,-4,-10,6,9,'#ffa05c','#db4130','#b22e24','#6c211e'),1.25,'#571a20')
   c.setLineDash([1.3,1.4])
@@ -158,9 +144,11 @@ function simulate(c:C,t:number){
     c.restore()
   }
   const trace=new Path2D()
-  for(let i=0;i<=u*60;i++)trace.lineTo(...flight(i/50,true))
+  const dt=u*1.55
+  for(let i=0;i<=dt*50;i++)trace.lineTo(...flight(i/50,true))
+  const [x,y]=flight(dt,true)
+  trace.lineTo(x,y)
   paint(c,trace,null,2.6,'#8cfff2')
-  const [x,y]=flight(u*1.2,true)
   spot(c,x,y,21,21,'#a8fff994','#79fff200')
   c.save()
   c.translate(x,y)
@@ -173,11 +161,12 @@ function simulate(c:C,t:number){
 function streak(c:C,t:number){
   const lower=ease(95.65,95.98,t)
   alpha(c,lower,()=>{
-    for(const x of [754,852]){
-      edge(c,[x,410],[x,454+(852-x)*.255],4,ebony)
-      edge(c,[x,410],[x,454+(852-x)*.255],1.5,'#ae7956')
+    const posts=[deck(19,1),deck(46,1)]
+    for(const foot of posts){
+      edge(c,[foot[0],410],foot,4,ebony)
+      edge(c,[foot[0],410],foot,1.5,'#ae7956')
     }
-    c.translate(803,399+17*(1-lower))
+    c.translate((posts[0][0]+posts[1][0])/2,399+17*(1-lower))
     box(c,-64,-27,128,54,4,'#14232e',2,'#593728')
     box(c,-60,-23,120,46,1,null,1,'#edc479')
     label(c,'7 in a row',0,2,18,'#ffdb76','900 Gotham','center')

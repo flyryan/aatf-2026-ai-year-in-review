@@ -647,26 +647,84 @@ def scion(f):
         grains(f, 85, 4.4, 61, -26.7, (.69*sign, .04*sign),
                take("tiles", 1, 172, 4980), (.055, .16), (.78, 1.45), .71)
         points(f, 85.06, 4.29, 27, -29.6, (.32*sign, 0), [69, 74, 78, 81, 86])
-    f.ring(89.4, 81, -26.3, .07, .84)
+    # The two belts become one. A last parcel lands at the centre,
+    # its weight briefly exciting the A in the hollow metal deck.
+    parcel = take("stack",.96,116,2900,.807,.989)
+    f.add(89.371,parcel,-30.3,.07,.012,.081,.087)
+    seat(f,89.4,-29.3,.07,168,.046,.26)
+    f.resonate(89.4,81,-27.2,.07,.89,parcel,
+               [(1,1,.24),(.5,.72,.156),(.25,.59,.203),(2.022,.103,.075)],.009)
+
+
+def sack(f, at, span, db, side, start, rate, cutoff=219):
+    """Cotton moving under the hand or against the plywood."""
+    t = sec(span)
+    grain = sample(str(library/"twill"), band=(cutoff, 4510))
+    # Slow the weave along the same quadratic path as the slide.
+    v = 1-t/span
+    u = start*sr+np.cumsum(rate*(.44+.76*v))
+    fabric = np.interp(u, np.arange(len(grain)), grain)
+    f.add(at, fabric*ease(v/.67), db, side, .026, .043, .12)
+
+
+def filling(f, at, span, db, side, count, speed):
+    """Many close, independently damped shifts of grain inside the bag."""
+    t = sec(span)
+    dust = np.zeros_like(t)
+    for _ in range(count):
+        j = round((len(t)-1) * f.rng.random()**1.75)
+        r = t[:min(round(.023*sr), len(t)-j)]
+        touch = f.rng.normal(size=len(r))
+        tone = np.sin(tau * f.rng.uniform(980,4020) * speed * r)
+        d = f.rng.uniform(.0018,.0049)
+        dust[j:j+len(r)] += (tone+.38*touch)*ease(r/.0009)*np.exp(-r/d)
+    layer = band(dust, 537, 4680*speed)
+    f.add(at, layer, db, side, .009, .053, .094)
 
 
 def cornhole(f):
-    # Cloth leaves the hand, followed by the silent simulation's trace.
-    f.add(90.47, take("card", 1.32, 170, 3340, .53, 1.08), -25.5, -.34)
-    f.gust(90.6, -25.1, (-.62, .26), 1.19, (156, 3990))
+    # Cloth leaves the player's hand. In the prediction, the trace
+    # travels from the release to the rim in just 1.25 s.
+    sack(f, 90.39, .418, -28.2, (-.22,.09), .51, 1.16, 526)
+    filling(f, 90.57, .205, -32.4, (-.08,.16), 215, 1.08)
     f.add(90.18, sample("stands", .93, end=6.1, band=(180, 3270)), -33.7,
           (-.14, .28), 1.18, 1.06)
-    sweep(f, 91.7, .58, -29.8, (-.54, -.04), 71, 81)
-    sweep(f, 92.21, .74, -29.6, (-.04, .49), 81, 74)
-    f.add(93.69, take("reach", 1.26, 207, 4110), -26.9, (-.53, -.24))
-    f.gust(94.1, -23.6, (-.52, .47), .89, (101, 5410))
-    pass_by(f, 94.76, 1.17, -27.1, (-.34, .58), 2510)
-    seat(f, 95.3, -21.5, .35, 138, .069, .26)
-    f.add(95.266, sample("kick1", .8, band=(91, 2770)), -23.3, .36)
-    f.add(95.33, sample("roll", .85, .84, 1.15, (165, 3120)), -28, (.33, .48))
-    f.thump(95.65, 79, -22, .46)
-    f.add(95.62, take("tiles", .59, 127, 2680, end=.39), -25.3, .45)
-    f.add(95.61, sample("stands", 1.03, 1.24, 2.96, (178, 3890)), -27.4, .15, .16, .78)
+    # A brush of high, airy harmonics follows the projected arc.
+    t = sec(1.52)
+    u = np.minimum(1,t/1.25)
+    bright = np.sin(np.pi*np.minimum(1,u*1.55/1.2))
+    trace = f.air(t, 614, 3560) * (.08+.14*bright)
+    for i,key in enumerate((76,81,83)):
+        motion = np.sin(tau*hz(key)*t+.17*np.sin(t*(12+i*3)))
+        trace += motion * (.21-.014*i) * np.exp(-((t-.17-.335*i)/.317)**2)
+    f.add(91.7, trace, -31.2, -.24+.75*np.clip(u*1.24,0,1), .09, .47, .28)
+    # Servo under load, release rustle, then air travelling with the bag.
+    t = sec(.71)
+    motor = take("reach", .59, 125, 2370)
+    f.add(93.66, motor[:len(t)]*np.sin(np.pi*t/.71)**2, -31.1, (-.28, -.14), .09, .12, .14)
+    sack(f, 93.94, .427, -28.2, (-.28,.12), 1.154, 1.29, 302)
+    filling(f, 94.086, .212, -31.4, (-.16,.04), 173, .93)
+    t = sec(1.18)
+    air = f.air(t, 109, 740) + .28*f.air(t, 1020, 2970)
+    f.add(94.12, air*(.17+.83*(1-t/1.18)**2), -29.7, (-.16,.37), .069, .19, .13)
+
+    # The bag lands twelve inches down the board, slides to the rim
+    # and collapses through the hole. Let the deck ring very briefly.
+    at = 95.30
+    wood = sample(str(library/"desk"), 1.23, .043, .46, (68, 879))
+    f.add(at-(.107-.043)/1.23, wood, -21.7, .29, .01, .18, .21)
+    filling(f, at, .24, -28.8, (.29,.36), 338, .84)
+    sack(f, at+.004, .35, -27.7, (.29,.43), .004, 1.39)
+    f.add(at+.046, sample(str(library/"ribbon"), .72, 1.88, 2.12, (551, 3710)),
+          -33.6, (.3,.41), .041, .085, .15)
+    sack(f, 95.572, .211, -29.4, (.43,.405), 1.773, 1.431)
+    filling(f, 95.637, .223, -30.4, .425, 139, .67)
+    t = sec(.283)
+    drop = f.air(t, 68, 381)*np.exp(-t/.06)
+    drop += .11*np.sin(tau*119*t)*np.exp(-t/.054)
+    f.add(95.65, drop, -23.6, .406, .015, .11, .073)
+    # The applause follows the bag clearing the lip.
+    f.add(95.67, sample("stands", 1.03, 1.24, 2.96, (178, 3890)), -27.4, .15, .16, .78)
 
 
 def patient(f):
@@ -697,16 +755,25 @@ def php(f):
     f.add(129.19, take("drawer", .83, 132, 1980), -30.1, (.24, -.23), .19, .23)
     f.add(130.76, sample("bolts", -.81, .73, 3.06, (93, 1570)),
           -34.9, (.32, -.31), .24, .17)
+    # Only the left calendar moves. Each tick catches a different face
+    # on this hinge, midway through a .494 s turn. Its much quieter
+    # second contact is the panel settling against the lower half.
     for i, at in enumerate((131.3, 131.95, 132.6, 133.25)):
-        side = .27-.17*i
-        rate = .94-.046*i
-        f.add(at-.075/rate, sample("dial", rate, .63, .84, (229, 5110)),
-              -28, side, .006, .067)
-        seat(f, at, -27, side, 255-18*i, .045, .61)
-        f.add(at-.19, sample("sheet", -1.44, .38, .89, (174, 4220)),
-              -32.5, (side+.18, side), .083, .062)
-    f.add(134.115, sample("catch", .82, 0, .31, (129, 2680)), -31.5, .22)
-    seat(f, 134.2, -29.9, .22, 161, .052, .45)
+        side = -.174-.016*i
+        rate = (.62,.65,.63,.68)[i]
+        hit = (.133,.325,.421,.614)[i]
+        flap = sample(str(library/"flap"),rate,hit-.019,hit+.071,(184,3510))
+        f.add(at-.019/rate,flap,-30.4,side,.008,.051,.088)
+        seat(f,at,-28.9,side,253-9*i,.037,.33)
+        # Dry stock displaces a little air as it passes edge on.
+        start = (.115,.572,.988,1.759)[i]
+        turn = take("fibre",.97,231,3420,start,start+.361)
+        f.add(at-.181,turn,-35.8,side,.103,.131,.064)
+        seat(f,at+.237,-36.2,side,176+7*i,.026,.19)
+    # The broad plaque rotates into view below both calendars.
+    f.add(133.54,take("fibre",.96,126,2230,.215,.889),
+          -33.1,(.042,-.021),.134,.161,.083)
+    seat(f,134.2,-28.8,.02,153,.062,.26)
     current(f, 133.68, 4.14, -36.7, (-.19, .16), 102, 713, .32)
 
 
@@ -755,10 +822,16 @@ def pandoc(f):
         side = (.09*sign, .68*sign)
         points(f, 154, 3.47, 512, -27, side, [66, 69, 74, 78, 81, 86, 90])
         current(f, 153.82, 4.1, -28.7, side, 110, 1670, .49)
-    # One clear point overtakes the field before the team joins in.
-    sweep(f, 157.61, .59, -29.1, (-.54, .08), 71, 86, .044)
-    f.ring(158.2, 86, -21.8, .08, 1.31)
-    f.gleam(158.13, 1.91, -26.3, (.09, .18), 86)
+    # A narrow point of light passes the others, then expands into an
+    # open octave. Keep the D on the frame where it reaches the front.
+    # The star follows a curve across the chart. Let the air carry
+    # the upward slide, with a little of the chord coming into focus.
+    current(f,157.52,.69,-29.6,(-.54,.11),157,2866,.59)
+    f.gleam(157.61,.59,-36.2,(-.54,.08),71,15)
+    point = sample("spark",1.31,.121,.241,(403,5750))
+    f.resonate(158.2,86,-23.3,.08,1.31,point,
+               [(1,1,.29),(2.002,.31,.171),(.501,.24,.284),(3.007,.14,.097)],.013)
+    f.gleam(158.13, 1.91, -29.7, (.09, .18), 86)
     for sign in (-1, 1):
         points(f, 160, 1.8, 16, -26.2, (.11*sign, .71*sign), [71, 74, 78, 79, 86, 90])
     bloom(f, 160.02, 3.51, -26.5, (.22, -.29), [50, 55, 59, 62, 67], .65)
@@ -908,7 +981,13 @@ def carbon(f):
         side = (.11*sign, .51*sign)
         bloom(f, at-.12, span+.42, -27.6+i, side, [key-24, key-12, key-7, key], .71)
         points(f, at, span, 24+i*11, -28.3+i, side, [key-7, key-5, key, key+5, key+12])
-        f.ring(at+span, key, -24.4, side[1], 1.31)
+        # A brass marker on the left, a smaller glass face on the
+        # right. Each retains the pitch of its last moving star.
+        edge = (take("metal",1.18,250,5740,.114,.222),
+                take("crystal",.88,194,6400,.343,.435))[i]
+        modes = ([(1,1,.23),(.498,.56,.215),(2.068,.166,.11),(3.124,.134,.07)],
+                 [(1,1,.31),(1.004,.61,.21),(2.488,.092,.104),(3.027,.19,.148)])
+        f.resonate(at+span,key,-24.8,side[1],1.31,edge,modes[i],.023)
         f.gleam(at+span-.12, 1.67, -28.7, (side[1], .07*sign), key)
     pass_by(f, 194.48, 1.66, -27.8, (.61, -.31), 1800, 74)
 
@@ -980,12 +1059,19 @@ def aurora(f):
     # it audible on a phone without making the replies into alerts.
     send, receive = marks.prompt
     f.gleam(send, receive-send, -28.4, (.47, -.1), 74)
-    f.ring(receive, 81, -26.9, .09, .91)
+    # A warm reflection in the green light, then three replies on the
+    # same notes as the waiting November haiku. Shape each one with a
+    # different short breath. Leave room for the texture of the type.
+    prompt = sample("air",.8,.279,.356,(297,3980))
+    f.resonate(receive,81,-26.6,.09,.91,prompt,
+               [(1,1,.27),(1.998,.27,.18),(3.011,.093,.08)],.009)
     bloom(f, receive-.05, 2.41, -30.7, (-.11, .27), [50, 57, 62, 66, 69], .39)
-    for at, key in zip(marks.replies, [79, 81, 86]):
+    for at, key, head in zip(marks.replies, [79, 81, 86], [.203,.348,.459]):
         start = at-marks.transit
         f.gleam(start, marks.transit, -33.2, (.08, .44), key-24)
-        f.ring(at, key, -26.1, .36, 1.08)
+        glow = sample("air",.84,head,head+.081,(320,4910))
+        f.resonate(at,key,-24.9,(.36,.22),1.14,glow,
+                   [(1,1,.3),(1.0028,.46,.34),(2.004,.29,.12),(3.006,.14,.09)],.014)
         # Let the glow travel along the type, starting only at contact.
         letters = [(at+.039+1.06*i/30, 0) for i in range(31)]
         flecks(f, letters, -31.6, (-.46, -.04), [key-12, key-5, key, key+7], .26)

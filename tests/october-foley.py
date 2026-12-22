@@ -175,6 +175,24 @@ assert db(250.6, 252.41, 2100, 6500) < flutter-16
 assert db(247.8, 249.7) > db(250.6, 252.41) + 10
 assert db(250.6, 252.41) < -37
 
+# Retain the pitches of the data points, while rejecting the same exact
+# attack on a belt, a sheet of paper, a marker and a flash of light.
+for notes in ((shift["scion"]+89.4, shift["carbon"]+190.4),
+              (shift["pandoc"]+158.2, shift["carbon"]+192.8, shift["aurora"]+marks.replies[-1])):
+    edges = [np.diff(mono[round(t*sr):round((t+.19)*sr)]) for t in notes]
+    assert np.max(abs(np.corrcoef(edges)-np.eye(len(notes)))) < .8, notes
+
+# The filled bag lands on wood. Its cloth drags to the right until
+# the bag slips below the lip and the impact loses its bright edge.
+wood, drop = (shift["cornhole"]+t for t in (95.30,95.65))
+for at in (wood, drop):
+    hit = mono[round((at-.058)*sr):round((at+.067)*sr)]
+    assert abs(np.argmax(abs(hit))/sr-.058) < .020, at
+    assert db(at, at+.08, 65, 275) > -32
+assert db(wood+.12,wood+.20,2900,6800) > -43
+assert db(drop,drop+.08,2900,6800) < db(wood,wood+.08,2900,6800)-4
+assert balance(wood+.12,drop) < -2
+
 # The flip goes left to right and is quietest at the top. The tap on
 # the table can be heard above the air and the soft secondary contact.
 assert balance(264.82, 265) > 1 and balance(266.18, 266.4) < -1

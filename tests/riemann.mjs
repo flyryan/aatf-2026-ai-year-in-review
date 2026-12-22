@@ -358,7 +358,20 @@ import {PerspectiveCamera,Vector3} from 'three'
 import {align} from '../src/riemann/city.ts'
 import {avenues,branch,flyby,road,lightsAt,pitch,tiles,primelights,travel,level,
   crossingAt,forks,station,mainHalf,sideHalf,parapet} from '../src/riemann/causeway.ts'
-import {ignition,answer as bridgeAnswer,bridgeGeometry,overpass,highCrossings,rate,slide,along,terraceEdge,climb,lanternDelay} from '../src/riemann/viaduct.ts'
+import {ignition,answer as bridgeAnswer,bridgeGeometry,bridgeSections,overpass,highCrossings,rate,slide,along,terraceEdge,climb,lanternDelay} from '../src/riemann/viaduct.ts'
+
+test('seeking during streamed construction keeps every bridge vertex, face and light cue',()=>{
+  const staged=bridgeSections()
+  for(let n=0;n<36;n++)assert.equal(staged.next().done,false)
+  const sought=bridgeGeometry(staged),direct=bridgeGeometry()
+  const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
+  assert.ok(bytes(sought.index.array).equals(bytes(direct.index.array)))
+  for(const [name,attribute] of Object.entries(direct.attributes)){
+    assert.ok(bytes(sought.getAttribute(name).array).equals(bytes(attribute.array)),name)
+  }
+  sought.dispose()
+  direct.dispose()
+})
 
 test('all six forks join the deck at grade and neither parapet runs through the turn',()=>{
   assert.equal(forks.length,6)

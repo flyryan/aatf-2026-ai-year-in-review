@@ -10,19 +10,20 @@ export const descriptions:[number,string][]=[...before,...narration]
 export function shade(c:C,w:number,h:number,t:number,low:boolean){
   const small=w/h<1.12,y=h*(small?.057:.1)
   const size=small?Math.min(.0565*w,.032*h):Math.min(.0288*w,.052*h)
+  // Let the leftmost star and the example's title shine through,
+  // then restore the usual falloff as the cyclone covers the sky.
+  const inSky=1-ease(4.94,5.56,t)
   c.save()
   if(!low){
     const leave=display(august.editor,august.sign)
     c.globalAlpha*=1-ease(leave.until,leave.hidden,t)+ease(31.87,32.48,t)
   }
   if(small){
-    // Hold the dark sky behind the last line as the landscape rises
-    // into frame. Keep the same profile across all fourteen headlines.
-    const end=y+size*10.54
+    const end=y+size*(10.54-inSky*3.97)
     c.fillStyle=tint(c,0,y,0,end,sky,sky+'ff',sky+'f9',sky+'ed',sky+'cd',sky+'6a',sky+'00')
     c.fillRect(0,0,w,end)
   }else{
-    c.save();c.scale(.634*w,Math.max(.98*h,size*18.7))
+    c.save();c.scale((.634-.104*inSky)*w,Math.max(.98*h,size*18.7))
     const g=c.createRadialGradient(.155,.24,.146,.131,.248,.723)
     for(const [s,a] of [[0,'ff'],[.27,'fa'],[.55,'d4'],[.79,'64'],[1,'00']] as const)g.addColorStop(s,sky+a)
     c.fillStyle=g;c.fillRect(0,0,1,1.35);c.restore()
