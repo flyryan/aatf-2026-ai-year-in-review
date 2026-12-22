@@ -1,3 +1,5 @@
+import {lantern,piers} from './arcade.ts'
+
 // The colour functions here take and return display-referred RGB to match
 // the gouache painting. Light in the water uses the same reflected palette.
 export const common=/* glsl */`
@@ -315,8 +317,13 @@ void main(){
     vec3 copper=mix(vec3(1.,.571,.184),vec3(.471,.834,1.),step(.846,c.b));
     paint+=copper*(.467*switchOn+excite*(.597+pitch));
     paint+=vec3(1.,.94,.72)*flash(age,.044);
-  }else{
+  }else if(mode<16.5){
     paint=windscreen(vDetail.xy,tag,N,V,sun,edge,patina);
+  }else{
+    // The brass follows the leading note continuously down each arch.
+    float passed=world.z-(engine.z-2.25);
+    float glow=smoothstep(0.,1.8,passed)*(.62+.92*exp(-.16*max(0.,passed-1.8)));
+    paint=c*(.116+glow);
   }
   // The leading note and headlamp carry their own pools of reflected
   // light. A surface facing away from them catches only a little bounce.
@@ -335,6 +342,17 @@ void main(){
   float axis=world.z-engine.z+1.93;
   float cover=smoothstep(.52,2.38,axis)*(1.-smoothstep(88.,90.,axis));
   if(world.y<8.509){
+    // Project each lantern back onto its stone pier as it wakes up.
+    // World space keeps the reflection and the direct view registered.
+    if(abs(world.x)<5.6&&world.z<${(piers[1].z+4).toFixed(2)}&&world.z>${(piers[8].z-4).toFixed(2)}){
+      const float origin=${piers[1].z.toFixed(2)},bay=${lantern.pitch.toFixed(2)};
+      float z=origin+bay*floor((world.z-origin)/bay+.5);
+      vec3 offset=vec3(abs(world.x)-${lantern.x},world.y-${lantern.y},world.z-z);
+      float passed=z-(engine.z-2.25);
+      float warm=smoothstep(-.42,.74,passed)*(.59+.54*exp(-.18*max(0.,passed)));
+      float falloff=exp(-.592*dot(offset,offset));
+      paint+=vec3(.789,.404,.123)*warm*falloff;
+    }
     float axle=1.-smoothstep(1.12,2.31,abs(world.x));
     paint*=1.-.762*cover*axle*smoothstep(6.44,7.98,world.y);
   }

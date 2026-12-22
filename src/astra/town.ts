@@ -2,7 +2,8 @@ import {rand,mix} from '../stage/math.ts'
 import {Build,blue,metal,snow,masonry,light,slate,windowBay,inlay,pathSnow,fir,copper,gold,lamp,iron,type Surface} from './build.ts'
 import {rail,type Pt} from './route.ts'
 import {embankment,piers,roofs,terrace} from './quayside.ts'
-import {station} from './station.ts'
+import {station,terminal} from './station.ts'
+import {arcade} from './arcade.ts'
 
 const brick=masonry(0x66566a)
 const chalk=0x938998, roof=metal(0x365573)
@@ -213,26 +214,29 @@ function arch(b:Build,z:number,length:number){
     }
     b.face(make(t,0,-w),make(u,0,-w),make(u,0,w),make(t,0,w),shade)
   }
-  for(const dir of [-1,1]){
-    b.box(0,3.1,z+dir*(length/2-.36),2*w+.07,8,length/2-r+.74,brick)
-    b.box(0,.49,z+dir*length/2,8.5,1.4,2.59,slate,snow)
-    b.box(0,rail-1.66,z+dir*(length*.5-.33),7.31,1.34,1.67,chalk)
-    for(const edge of [-1,1]){
-      b.box(3.53*edge,rail-2.04,z+dir*length*.5,.18,.23,1.12,lamp)
-    }
+  // Give adjacent spans one shared pier, including one continuous snow
+  // cap. Stacking the cap faces produced flicker at glancing angles.
+  const pier=(p:number)=>{
+    b.box(0,3.1,p,2*w+.07,8,2*(length/2-r)+.714,brick)
+    b.box(0,.49,p,8.5,1.4,2.59,slate,snow)
+    b.box(0,rail-1.66,p,7.31,1.34,2.33,chalk)
+    for(const side of [-1,1])b.box(3.53*side,rail-2.04,p,.18,.23,1.12,lamp)
   }
+  if(z+length/2===128||z+length/2===terminal)pier(z+length/2)
+  pier(z-length/2)
 }
 
-export const spanning=(z:number)=>z<=-128&&z>=-230.4
+export const spanning=(z:number)=>z<=-128&&z>terminal
 
 export function* viaduct(){
+  yield arcade()
   for(let group=-2;group<8;group++){
     const b=new Build()
     const start=-64*group
-    // Remove only the arcades under the suspension span.
+    // The suspension span and the illuminated arcade have their own supports.
     for(let k=0;k<4;k++){
       const p=start-16*k
-      if(!spanning(p-8))arch(b,p-8,16)
+      if(!spanning(p))arch(b,p-8,16)
     }
     b.box(0,rail-.74,start-32,6.23,.69,64,slate)
     b.box(0,rail-.41,start-32,6.52,.23,64,hill,masonry(0x475776))

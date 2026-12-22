@@ -7,7 +7,8 @@ import {terminal,through,clearance,lanterns} from '../src/astra/station.ts'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
 import {bells,strings,headlamp,trackZ,rail,speed,place} from '../src/astra/route.ts'
-import {step} from '../src/astra/cues.ts'
+import {arcade,piers as uprights,lantern} from '../src/astra/arcade.ts'
+import {hits,step} from '../src/astra/cues.ts'
 import {turn,valve,steam} from '../src/astra/steam.ts'
 import {angle,coupling,rodPosition} from '../src/astra/express.ts'
 import {locomotive,front,wheel,wheelBase,wheelRadius} from '../src/astra/streamliner.ts'
@@ -63,6 +64,37 @@ test('The express enters the vaulted hall during the breach and has a clear line
     const {x,y,z}=new Vector3(...lanterns()[0]).project(camera)
     assert(Math.abs(x)<.96&&Math.abs(y)<.96&&Math.abs(z)<1)
   }
+})
+
+test('Eight illuminated arches carry the train from the last string to the station',()=>{
+  assert.equal(uprights[2].at,hits.plunge[0])
+  assert.equal(uprights[6].at,hits.breach[0])
+  assert(!spanning(terminal))
+  assert(uprights.every(({z,at})=>spanning(z)&&Math.abs(z-trackZ(at))<1e-7))
+  assert(Math.abs(uprights[0].at-hits.harp.at(-1)-step)<1e-6)
+  const b=arcade(),lamps=new Map(),trace=[Infinity,-Infinity]
+  let end=Infinity
+  for(let i=0;i<b.xyz.length;i+=3){
+    const [x,y,z]=b.xyz.slice(i,i+3)
+    const material=b.pigment[i*4/3+3]
+    end=Math.min(end,z)
+    assert(y<rail)
+    if(material===17){
+      trace[0]=Math.min(trace[0],z);trace[1]=Math.max(trace[1],z)
+    }else if(material===4){
+      const at=b.details[i+2]
+      const side=Math.sign(x)
+      assert(Math.abs(Math.abs(x)-lantern.x)<.49)
+      assert(Math.abs(Math.abs(y-lantern.y)-.51)<1e-6)
+      assert(Math.abs(z-trackZ(at))<.49)
+      lamps.set(at,(lamps.get(at)||0)|(side>0?1:2))
+    }
+  }
+  assert.equal(end,terminal)
+  assert.deepEqual([...lamps.keys()],uprights.slice(1).map(p=>p.at))
+  assert([...lamps.values()].every(pair=>pair===3))
+  for(const [i,{z}] of uprights.entries())assert(Math.abs(z-uprights[0].z+i*lantern.pitch)<1e-6)
+  assert(trace[0]-uprights.at(-1).z<1&&uprights[0].z-trace[1]<1)
 })
 
 test('Harbour lamps sit on their posts and the two landings are clear',()=>{
