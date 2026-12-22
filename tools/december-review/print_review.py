@@ -40,7 +40,9 @@ SHORT = {
 
 def load_fonts():
     for name, weight in (("Body", 460), ("Bold", 680), ("Display", 770), ("Mono", 0)):
-        font = TTFont(ROOT / ("public/fonts/work.woff2" if weight else "public/fonts/jetbrains.woff2"))
+        source = "work.woff2" if weight else "jetbrains.woff2"
+        # Preserve the source timestamp so the same cut produces the same PDF.
+        font = TTFont(ROOT / "public/fonts" / source, recalcTimestamp=False)
         if weight:
             instantiateVariableFont(font, {"wght": weight}, inplace=True)
             # ReportLab deduplicates faces by PostScript name, even for different weights.
