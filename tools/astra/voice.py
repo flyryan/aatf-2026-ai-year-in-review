@@ -4,6 +4,7 @@
 # ///
 """A soloist over the roofs. Keep the form of an animal's call in the phrasing."""
 
+import json
 from functools import lru_cache
 
 import numpy as np
@@ -12,7 +13,7 @@ from scipy.interpolate import CubicSpline
 from scipy.ndimage import median_filter, gaussian_filter1d
 
 import hydrophone
-from pulse import band, bus, curve, fade, frames, hits, hz, pitches, put, read, save, sr, time, unit
+from pulse import band, bus, curve, fade, frames, hits, hz, pitches, put, read, root, save, sr, time, unit
 
 
 @lru_cache(maxsize=2)
@@ -112,5 +113,38 @@ def performance():
     return track
 
 
+def soundprint(track):
+    """Light the throat and pectorals from the two recorded phrases."""
+    rate = 20
+    hop = sr // rate
+    half = frames(.12)
+    freqs = np.fft.rfftfreq(2 * half, 1 / sr)
+    blocks = []
+    for cue, half_bars in (("breach", 7), ("song", 9)):
+        start = frames(hits[cue][0])
+        end = start + frames(.8 * half_bars)
+        # Keep both channels for the level. The wider, overlapping
+        # analysis windows keep the colour stable as two calls cross.
+        stereo = track[start:end].reshape(-1, hop, 2)
+        energy = np.mean(stereo**2, axis=(1, 2))
+        level = np.sqrt(gaussian_filter1d(energy, 1.72, mode="constant"))
+        mono = track[start-half:end+half].mean(axis=1)
+        windows = np.lib.stride_tricks.sliding_window_view(mono, 2 * half)[::hop]
+        power = np.abs(np.fft.rfft(windows * np.hanning(2 * half)))**2
+        centre = (power @ freqs) / np.maximum(1e-8, power.sum(axis=1))
+        tone = gaussian_filter1d(centre, 1.02)
+        # Label the first sample at the attack itself. Keep silence on
+        # the outside of each block, even at variable rendering rates.
+        level = np.interp(np.arange(len(level)+1), np.arange(len(level))+.5, level)
+        first, last = np.flatnonzero(energy)[[0, -1]]
+        level[:first+1] = 0
+        level[last+1:] = 0
+        blocks.append(dict(cue=cue, rms=np.rint(level*1000).astype(int).tolist(),
+                           centroid=np.rint(tone).astype(int).tolist()))
+    return dict(rate=rate, blocks=blocks)
+
+
 if __name__ == "__main__":
-    save("Singer", performance())
+    recording = performance()
+    save("Singer", recording)
+    (root / "art/astra/voice.json").write_text(json.dumps(soundprint(recording)) + "\n")

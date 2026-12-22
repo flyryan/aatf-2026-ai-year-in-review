@@ -3,12 +3,31 @@
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
 """Measure the soloist's actual recorded pitches at all five cue points."""
+import json
+
 import numpy as np
 
-from pulse import duration, frames, hits, hz, pitches, sr
-from voice import performance
+from pulse import duration, frames, hits, hz, pitches, root, sr
+from voice import performance, soundprint
 
 track = performance()
+lights = soundprint(track)
+assert lights == json.loads((root / "art/astra/voice.json").read_text())
+for block in lights["blocks"]:
+    # Independent 300 ms measurements avoid chasing individual cycles.
+    # Check the envelope and colour, including the glide into the octave.
+    rate = lights["rate"]
+    start = hits[block["cue"]][0]
+    for i in range(3, len(block["rms"])-3):
+        at = start + i / rate
+        audio = track[frames(at-.15):frames(at+.15)]
+        level = np.sqrt(np.mean(audio**2))
+        assert abs(level - block["rms"][i]/1000) < .032, (at, level, block["rms"][i])
+        if level > .045:
+            power = np.abs(np.fft.rfft(audio.mean(axis=1) * np.hanning(len(audio))))**2
+            centroid = np.dot(np.fft.rfftfreq(len(audio), 1/sr), power) / power.sum()
+            assert abs(centroid - block["centroid"][i]) < 64, (at, centroid, block["centroid"][i])
+print("The throat light follows the two calls and falls silent between them.")
 assert track.shape == (frames(duration), 2)
 assert np.max(np.abs(track)) < 1
 assert not np.any(track[:frames(hits["breach"][0])])

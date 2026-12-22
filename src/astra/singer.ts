@@ -1,6 +1,7 @@
-import {DoubleSide,Matrix4,Mesh,ShaderMaterial} from 'three'
+import {DoubleSide,Matrix4,Mesh,ShaderMaterial,Vector2} from 'three'
 import {smooth} from '../stage/math.ts'
 import {singer} from './body.ts'
+import {colourAt} from './timbre.ts'
 import {skin,Swim} from './swim.ts'
 import {Arcs} from './arcs.ts'
 import {Wake} from './wake.ts'
@@ -58,6 +59,7 @@ varying vec3 world;
 varying vec3 nrm;
 varying vec3 station;
 uniform float voice;
+uniform vec2 timbre;
 uniform float lid;
 float sq(float x){return x*x;}
 float glowMask(float v,float u,float w){return smoothstep(.36,.98,v*.7+u*.38+.96*w);}
@@ -176,6 +178,23 @@ void main(){
   c+=cream*pow(edge,14.)*.478*edgeFactor;
   c+=mix(rim,cyan,.72)*exp(-world.y*.885)*.526;
   c+=voice*(flute*.29+fringe*.48)*rim;
+  if(id<4&&timbre.x>0.){
+    // The sound swells in the throat and catches the underside of the
+    // moving flippers. Reflected light breaks across the ridges, while
+    // the colour follows the recorded voice from its low cry to the lift.
+    vec2 r=vec2(x*.867,a*2.13+origin.z*.58)+world.xz*vec2(.068,.047);
+    vec2 sway=r+vec2(.43,-.71)*time;
+    vec2 fold=.49*sin(sway.yx*1.69+sway*.571)+.29*sin(r*2.02-time*.69);
+    vec2 caustic=(sway+fold)*vec2(2.52,2.06);
+    float film=sin(caustic.x)+.72*sin(caustic.y)+.41*sin(caustic.x+caustic.y+time);
+    float web=.24+.67*exp(-4.1*abs(film))+.095*sin(sway.x+sway.y*1.64);
+    float pearly=pow(max(0.,cos(32.*a-.741)),4.);
+    float bodyLight=fin>.5?.54+.34*white:flute*(.643+.778*pearly);
+    if(id==1||id==2)bodyLight*=smoothstep(.207,.404,u);
+    float volume=timbre.x*(1.-.59*smoothstep(40.1,41.6,time));
+    vec3 reflection=mix(vec3(.086,.672,1.),vec3(1.,.643,.289),timbre.y);
+    c+=reflection*(web+.21*fleck)*bodyLight*volume*.647;
+  }
   c=mix(c,vec3(.028,.032,.074),lip*.981);
   if(id<5){
     // A warm seam of light travels beneath the skin on the way out.
@@ -215,7 +234,7 @@ export class Singer{
   private spray:Spray
   constructor(stage:Stage){
     const uniforms=this.uniforms={...stage.uniforms,joints:{value:this.swim.bones},
-      shoulders:{value:new Matrix4()},lid:{value:0},voice:{value:0}}
+      shoulders:{value:new Matrix4()},lid:{value:0},voice:{value:0},timbre:{value:new Vector2()}}
     this.mesh=new Mesh(singer(),new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide}))
     this.mesh.frustumCulled=false
     stage.scene.add(this.mesh)
@@ -238,6 +257,8 @@ export class Singer{
     if(!this.mesh.visible)return
     const u=this.uniforms
     u.shoulders.value.copy(this.swim.bones[0]).invert()
+    colourAt(t,u.timbre.value)
+    if(low)u.timbre.value.x*=.31
     u.lid.value=smooth(36.849,36.996,t)*(1-smooth(37.055,37.278,t))
     u.voice.value=decay(t,hits.song,.62)*(low?.54:1)
     this.swim.send(u.whale.value,[.5,0,0])

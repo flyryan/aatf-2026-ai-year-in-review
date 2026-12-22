@@ -1,12 +1,26 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Vector3,PerspectiveCamera} from 'three'
+import {Vector2,Vector3,PerspectiveCamera} from 'three'
 import {Swim,size,leading} from '../src/astra/swim.ts'
 import {singer,eye,jointCount,axle,finBase,finLength,finRest} from '../src/astra/body.ts'
 import {constellations} from '../src/astra/constellation.ts'
 import {breach} from '../src/astra/current.ts'
 import {point,place} from '../src/astra/route.ts'
+import {colourAt} from '../src/astra/timbre.ts'
 import {hits} from '../src/astra/cues.ts'
+
+test('The visible voice belongs to the calls and goes quiet before the five notes',()=>{
+  const p=new Vector2()
+  for(let i=0;i<=57.6*60;i++){
+    const t=i/60
+    const {x,y}=colourAt(t,p)
+    assert(x>=0&&x<=1&&y>=0&&y<=1)
+    if(t<=hits.breach[0]||t>=40.8&&t<=hits.song[0]||t>=51.6)assert.equal(x,0)
+  }
+  const a=colourAt(36.4,p).clone(),b=colourAt(39.4,p).clone()
+  assert(a.x>b.x&&a.y<.2&&b.y>.8)
+  assert.deepEqual(colourAt(36.4,p),a)
+})
 
 test('The compact whale has closed outward shells, even at the tips after quantizing',()=>{
   const mesh=singer()
