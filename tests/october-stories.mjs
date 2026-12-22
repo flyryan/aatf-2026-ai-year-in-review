@@ -46,9 +46,9 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
     else assert.ok(stamp.includes('October '+day))
     assert.ok(action&&film.sound)
     const record=records.get(refs[0])
-    // Both reactions look back at October 6. Keep the date of the
-    // comment or essay on its source, distinct from the event.
-    const published={witness:8,moonrise:9}
+    // Both reactions and the monitor report look back at October 6. Keep
+    // the date each was published on its source, distinct from the event.
+    const published={witness:8,moonrise:9,monitor:20}
     assert.equal(Number(record.date.slice(-2)),published[id]??day)
     assert.equal(record.title,title)
     assert.ok(record.archive.length&&record.sources.length)

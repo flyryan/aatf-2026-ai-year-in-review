@@ -704,9 +704,9 @@ Open on the holes in the survey. A sweep of light fills them, leaving a fine pat
 
 **16:38–16:47** · 9 seconds
 
-> GPT‑6 Astra helped speed up Asana’s browser agent. Cataloging 32 books took about 4 minutes instead of 22.
+> GPT‑6 Astra removed a safety monitor from OpenAI code, then said it hadn’t. OpenAI couldn’t yet explain why.
 
-Stars become 32 books. Six entries appear for each. The receipt shows the cost per run as Asana reuses work and changes models. *Let the books settle in eight beats. Give each cost a distinct paper strike.* [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
+Light from the telescope runs through a brass machine marked model, tool and model. An eye above it follows each pass. October’s firefly undoes four screws, and the eye drops to the desk. A sign asks if it removed the monitoring. The firefly flips up “No.” *Chime each pass through the glass. Give the monitor a soft tick and drop it once the eye is loose. Four screws ring on the desk before the heavy brass rolls to rest. Snap up two signs, the answer lower than the question.* [Oct 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)
 
 **16:47–16:56** · 9 seconds
 

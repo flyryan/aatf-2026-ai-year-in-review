@@ -3,7 +3,8 @@ import {type C,type Point,ease,sheet} from '../../overture/paint.ts'
 import {reveal} from '../../july/frame.ts'
 import {alpha,at} from '../../august/stage.ts'
 import {gulf,gulfFrame,isaias} from './weather.ts'
-import {room,shelf} from './library.ts'
+import {room} from './library.ts'
+import {monitor} from './monitor.ts'
 import {deepSky} from './observatory.ts'
 import {notebook} from './notebook.ts'
 
@@ -34,6 +35,6 @@ const rooms=through(through(gulf,deepSky,43.14,44.32,true),room,51.97,53.12)
 export const voyage:Foreground=(c,w,h,t,a,low,behind)=>{
   rooms(c,w,h,t,a,low)
   behind?.()
-  if(t>=51.13&&t<62.36)shelf(c,w,h,t,a,low)
+  if(t>=51.61&&t<62.56)monitor(c,w,h,t,a,low)
   if(t>=61.85)notebook(c,w,h,t,a,low)
 }

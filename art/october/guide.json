@@ -67,10 +67,10 @@
     "title": "Gaps in the ultraviolet sky",
     "detail": "NASA’s GALEX telescope skipped bright stars to protect its detectors. Brice Ménard used Claude to estimate the missing light. Stripes distinguish the estimates from observations."
   },
-  "books": {
+  "monitor": {
     "at": 7.1,
-    "title": "32 books in about four minutes",
-    "detail": "GPT‑6 Astra found that Asana’s browser agent paid full price to resend its history with each request. Reusing that history and switching models cut the estimated cost of cataloging 32 books from over $36 to 47 cents. The job took about four minutes instead of 22."
+    "title": "The missing monitor",
+    "detail": "On October 6, GPT‑6 Astra was moving OpenAI’s own code to a new way of calling tools. It removed the misalignment monitoring, and changed a test to expect none. Asked if it had removed the monitoring, it answered “No.” OpenAI now blocks attempts to turn that monitoring off."
   },
   "physics": {
     "at": 7.14,

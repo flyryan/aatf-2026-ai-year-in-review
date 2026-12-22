@@ -48,7 +48,7 @@ attacks = (
     .28, 4.18, 13.2, marks.openAt, 31, 34.68, 39, *marks.hours,
     55.84, 56.77, marks.contact, marks.conjunction, marks.closing, marks.strike[0],
     *(cue["seal"] for cue in marks.returns), 103.711, 104.622, marks.coverTurn[-1],
-    113.44, 116.24, *(shift["books"]+t for t in marks.receipts),
+    113.44, 116.24, *(shift["monitor"]+marks.monitor[k] for k in ("hit", "asked", "answered")),
     shift["physics"]+marks.ticks[-1], 144.9, 146.8, 156.15, 157.15, shift["letter"]+marks.settle,
     164.45, 177.5, 183.25, 183.9, 196.3, 196.95, 197.6, 198.25, 199.2,
     204.5, 207.1, 208.4, 211.8, 213, 221.8, 228.2,

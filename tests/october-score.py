@@ -29,7 +29,7 @@ for bar, shot, offset in [
     (16, "library", 6), (19, "deluge", 2), (24, "deluge", 10), (28, "hours", .4),
     (36, "colors", 4.2), (40, "witness", -.4), (48, "moonrise", 3.4),
     (51, "strip", 0), (56, "strip", 8), (61, "withdrawal", 0), (67, "storm", 0),
-    (72.5, "ultraviolet", 0), (78, "books", 0), (83.5, "physics", 0),
+    (72.5, "ultraviolet", 0), (78, "monitor", 0), (83.5, "physics", 0),
     (89, "tip", 0), (93.5, "printer", 0), (98, "letter", 0), (102, "scion", 0),
     (106.375, "cornhole", 0), (110.75, "patient", 0), (117, "hiring", 0),
     (121.375, "php", 0), (127.625, "diagnosis", 0), (135.125, "filing", 0),

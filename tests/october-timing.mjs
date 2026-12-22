@@ -5,14 +5,20 @@ import cues from '../art/october/cues.json' with {type:'json'}
 
 test('October keeps the IPO between diagnosis and Pandoc and moves the scam detector to Sources',()=>{
   assert.deepEqual(Array.from(new Set(cues.shots.map(x=>x.option))).sort((a,b)=>a-b),
-    [...Array.from({length:23},(_,i)=>i+1).filter(n=>n!==20),27])
+    [...Array.from({length:22},(_,i)=>i+1).filter(n=>n!==20),27,29])
   assert.equal(cues.shots.length,30)
   assert.equal(at.filing,216)
   assert.equal(at.pandoc,at.filing+8)
   assert.equal(start,cues.start)
   assert.equal(length,1172)
   assert.equal(new Set(ids).size,cuts.length)
-  const days=cues.shots.map(s=>s.day)
+  // The monitor replaced an October 8 story in place. It happened two days
+  // earlier. It is the only scene out of date order, between the telescope
+  // that lights it and the notebook it leaves on the desk.
+  const i=ids.indexOf('monitor')
+  assert.deepEqual(ids.slice(i-1,i+2),['ultraviolet','monitor','physics'])
+  assert.deepEqual(cues.shots.slice(i-1,i+2).map(s=>s.day),[8,6,9])
+  const days=cues.shots.filter(s=>s.id!=='monitor').map(s=>s.day)
   assert.deepEqual(days,days.toSorted((a,b)=>a-b))
 })
 

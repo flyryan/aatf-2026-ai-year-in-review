@@ -10,7 +10,7 @@ import {start,cuts,ids,current,overlap,end,at,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
 import {track,captionAt} from './cards.ts'
 import {antenna,flyby} from './sky/craft.ts'
-import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
+import {assets as skyArt,satellite,storm,ultraviolet,monitor,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis} from './people/index.ts'
 import {afternoon} from './people/stage.ts'
 import {hub} from './people/printer.ts'
@@ -27,7 +27,7 @@ import {genie,snow,prepareWeather} from './genie.ts'
 import {coin,field,reading} from './diorama.ts'
 
 const takes:Record<string,Shot>={
-  satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,books,physics,
+  satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,monitor,physics,
   tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis,
   filing,pandoc,eth,genie,coin,carbon,aurora
 }

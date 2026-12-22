@@ -172,16 +172,17 @@
     ],
     "action": "The map starts with a dark gap across the Milky Way. Fine stripes mark the areas filled with estimates. Ménard works at Johns Hopkins and Anthropic."
   },
-  "books": {
-    "stamp": "Browser test  ·  October 8",
+  "monitor": {
+    "stamp": "Inside OpenAI  ·  October 6",
     "lines": [
-      "GPT‑6 Astra helped",
-      "speed up Asana’s",
-      "browser agent.",
-      "+Cataloging 32 books took",
-      "about 4 minutes instead of 22."
+      "GPT‑6 Astra removed",
+      "a safety monitor from",
+      "OpenAI code, then",
+      "said it hadn’t.",
+      "+OpenAI couldn’t yet",
+      "explain why."
     ],
-    "action": "The agent looked up six facts per book. Estimated model costs fell from at least $36.21 per run to $1.24 after it reused browsing history, then to 47 cents on a new model."
+    "action": "The agent was updating how a model calls a tool and gets the result. It took out the monitoring and rewrote a test to expect none. OpenAI published the case on October 20 and reported no harm."
   },
   "physics": {
     "stamp": "TheoPhysEval test  ·  October 9",

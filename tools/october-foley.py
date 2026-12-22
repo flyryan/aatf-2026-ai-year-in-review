@@ -518,24 +518,74 @@ def ultraviolet(f):
     f.add(52.18, sample("bolts", 1.4, .29, 1.21, (247, 5550)), -29, (-.48, .26))
 
 
-def books(f):
-    marks = cues()
-    for i, at in enumerate(marks.landings):
-        side = .57-.15*i
-        f.add(at-.08, take("stack", .72+.038*i, 149, 4380, .047, .32), -27.6, side)
-        seat(f, at, -26.9, side, 111+8*i, .053, .24)
-    # Each entry advances the same strip of paper in the same slot.
-    # A short feed goes quiet just as the roller catches.
-    for i, at in enumerate(marks.receipts):
-        speed = .85+.11*i
-        side = .27
-        roll = take("card", speed, 371, 4850, .275, .275+.46*speed)
-        f.add(at-.46, roll, -31.7+i*.6, side, .12, .135)
-        current(f, at-.46, .46, -30.9, side, 152, 1690, .47, 28)
-        impression(f, at, "press", .378, speed, -26.4, side, 3590)
-        seat(f, at, -25.9-i, side, 154-18*i, .058, .27)
-    f.add(61.29, sample("sheet", 1.24), -24.7, (.38, -.34))
-    seat(f, 61.85, -25.7, -.32, 187, hard=.37)
+def monitor(f):
+    m = SimpleNamespace(**cues().monitor)
+    # Light winds down from the telescope and lands in the first dome.
+    luster(f, 51.74, 1.5, -31.8, (.52, .16), [93, 90, 86, 83, 78, 74], 21)
+    for i, at in enumerate(m.passes):
+        # Model, tool, model. The gear between the two notes catches once.
+        watched = at < m.screws[0]["at"]-.2
+        for j, (delay, key) in enumerate(((0, 74), (m.passLength, 81))):
+            f.ring(at+delay, key, -31.4-.55*max(0, i-1), m.domes[2*j], .72)
+        f.add(at+.33, take("tiles", 1.31, 420, 6100, end=.11), -34.6, m.domes[1], .002, .04, .11)
+        f.gleam(at+.02, m.passLength, -37.6, (m.domes[0], m.domes[2]), 86)
+        # A dry tick from the monitor answers each arrival, until it is gone.
+        for delay in (0, .33, m.passLength)*watched:
+            small_switch(f, at+delay+.055, -33.8, .4, 1.9)
+
+    # The wings follow the insect across the desk and up to the shelf.
+    x, near, phase = np.transpose(m.wings)
+    span = (len(x)-1)*.01
+    t = sec(span)
+    turn = trace(t, span, phase)
+    stroke = (.5+.5*np.cos(turn-.22))**3+.52*(.5+.5*np.cos(turn-3.27))**3
+    closer = trace(t, span, near)
+    level = closer**1.6*ease(t/.5)*ease((span-t)/.34)
+    wing = 1.79*f.air(t, 249, 1260)+closer*f.air(t, 1830, 5430)
+    f.add(53.7, wing*(.17+.83*stroke)*level, -35.4, .97*np.tanh(trace(t, span, x)), .18, .22, .1)
+
+    # Each screw turns, clears its thread, clips the plinth and lands.
+    for i, screw in enumerate(m.screws):
+        at, side = screw["at"], screw["x"]
+        f.add(at-.205, sample("dial", 1.7+.09*i, .1, .46, (640, 7600)), -31.2, side, .02, .03, .07)
+        small_switch(f, at, -28.6, side, 1.5+.06*i)
+        for when, db, key in ((screw["clip"], -31.4, 1710), (screw["land"], -29.3, 1290)):
+            pan = np.interp(when, [at, screw["land"]], [side, screw["rest"]])
+            seat(f, when, db, pan, key*(1+.09*i), .031, .83)
+    pass_by(f, m.swing+.24, .46, -31.8, (.41, .32), 1540, 120)
+
+    # Heavy brass meets the desk, hops twice and rolls to rest.
+    pass_by(f, m.hit-.13, .37, -28.4, (.37, .72), 2310, 96)
+    side = m.roll[0]
+    seat(f, m.hit, -21.7, side, 131, .098, .46)
+    f.add(m.hit-.012, take("metal", .81, 240, 5200, .01, .72), -27.9, side, .004, .3, .16)
+    for at, db in zip(m.bounces, (-27, -31)):
+        seat(f, at, db, np.interp(at, [m.hit, m.rest], [side, m.roll[-1]]), 167, .057, .5)
+    span = m.rest-m.hit
+    t = sec(span)
+    speed = abs(np.gradient(trace(t, span, m.roll)))*sr
+    grind = f.air(t, 170, 1480)*(1+.45*np.sin(tau*np.cumsum(speed)/sr*31))
+    f.add(m.hit, grind*(speed/np.max(speed))**.8*ease(t/.12), -31.3, trace(t, span, m.roll), .05, .1, .12)
+    # Its light runs down before the question arrives.
+    sweep(f, m.hit+.02, .68, -33.6, (.72, .8), 74, 50, .31)
+
+    # The signs snap up on their hinges. The answer is the heavier one.
+    for at, db, pan, rate, note in ((m.asked, -26.2, .13, 1.12, 78), (m.answered, -23.7, .68, .83, 62)):
+        f.add(at-.02, take("spring", rate, 160, 5200, end=.42), db-6.4, pan, .003, .16, .13)
+        seat(f, at+.035, db, pan, 236*rate, .052, .52)
+        # The brass edge has to be heard over the strings.
+        small_switch(f, at+.035, db+.9, pan, .92*rate)
+        f.add(at+.03, take("metal", 1.52*rate, 1150, 8800, .01, .42), db-.9, pan, .002, .13, .15)
+        f.ring(at+.035, note, db-3.6, pan, 1.2)
+    f.thump(m.answered+.035, 73, -26.8, .5, .13)
+    for i, pan in enumerate((.13, .68)):
+        seat(f, m.folded+.23+.12*i, -31.6, pan, 262-31*i, .036, .4)
+
+    # A cloth spine slides out between its neighbours. The same book
+    # swings forward and seats before its cover opens.
+    f.add(m.pulled, take("card", .86, 180, 3900, .24, .82), -31.4, (.79, .8), .08, .16, .13)
+    f.add(61.29, sample("sheet", 1.24), -24.7, (.62, .38))
+    seat(f, m.seated, -25.7, .5, 187, hard=.37)
 
 
 def physics(f):
@@ -1119,7 +1169,7 @@ def perform():
         "witness": (65, witness), "moonrise": (74, moonrise),
         "strip": (82, strip), "withdrawal": (98, withdrawal),
         "storm": (35, storm), "ultraviolet": (44, ultraviolet),
-        "books": (53, books), "physics": (62, physics), "tip": (63, tip),
+        "monitor": (53, monitor), "physics": (62, physics), "tip": (63, tip),
         "printer": (70, printer), "letter": (77, letter),
         "scion": (83, scion), "cornhole": (90, cornhole),
         "patient": (114, patient), "hiring": (122, hiring),

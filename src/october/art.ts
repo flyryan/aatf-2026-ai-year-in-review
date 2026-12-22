@@ -14,8 +14,8 @@ export const cels=[
   'people-clinic','people-exchange','people-gym','people-head',
   'people-maker','people-midnight','people-player','people-reader','people-reception',
   'people-station','reader','shelf','sky-bindings','sky-booster',
-  'sky-catcher','sky-dome','sky-fjord','sky-gulf','sky-starlight',
-  'sky-study','stacks','vault'
+  'sky-catcher','sky-dome','sky-fjord','sky-gulf','sky-relay',
+  'sky-sentry','sky-starlight','sky-study','stacks','vault'
 ] as const
 
 // The same moon and concentric brass rings appear again in November.
