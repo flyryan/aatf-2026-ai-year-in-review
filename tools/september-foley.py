@@ -260,18 +260,63 @@ def rebuild(f):
     pass_by(f, 144.91, 1.53, -24.9, (.39, -.33), 2700)
 
 
+def picture(name="september-cues.mjs"):
+    """Times and stereo positions straight from the drawing."""
+    script = Path(__file__).with_name(name)
+    return json.loads(subprocess.check_output(["node", str(script)], text=True))
+
+
+# A struck wine glass: overtone, level and how much of the note it lasts.
+goblet = ((1, 1, .52), (2.32, .38, .31), (4.25, .17, .16), (6.63, .09, .09))
+
+
+def glass(f, at, key, db, side, length, bright=1):
+    tap = take("crystal", 1.12, 420, 9800, 0, .06)
+    modes = [(ratio, level * bright ** i, last) for i, (ratio, level, last) in enumerate(goblet)]
+    f.resonate(at, key, db, side, length, tap, modes, .004)
+
+
 def enzyme(f):
-    # The moving liquid recedes into the room as four spokes reach the
-    # core. The fourth bubble in the hydrophone recording meets that pulse.
-    f.add(144.88, take("current", .87, 58, 810), -29.7, (.04, .28), .91, 1.76)
-    f.add(145.28, take("drops", .94, 207, 4150), -24.1, (.34, .08), .42, .89, .21)
-    for i in range(1, 5):
-        start = 146.19 + .19*i
-        stop = 148.24
-        side = .22 + .46*np.cos(i*tau/4 + stop*.197)
-        pass_by(f, (start+stop)/2, stop-start, -33, (.19, side), 3120, 201)
-    f.add(147.6, take("spray", .84, 470, 2720, .57, 1.77), -31, .19, .43, .61)
-    bloom(f, 147.79, 3.51, -27.9, (.33, .11), [62, 69, 74, 81], .29)
+    q = picture()
+    found = q["found"]
+    # The camera sinks into the liquid around the strand. Hundreds of lights
+    # rush along it, then thin out as one of them stops.
+    f.add(143.97, take("current", .81, 52, 640), -33.6, (.02, .3), 1.1, 1.9)
+    t = sec(found - 144.05)
+    u = t / t[-1]
+    rush = f.air(t, 880, 5200) + .8 * f.air(t, 210, 1300)
+    flutter = .74 + .26 * np.sin(tau * (3.1 * t + .6 * np.sin(1.9 * t)))
+    f.add(144.05, rush * flutter * (1 - .82 * ease((u - .66) / .34)), -31.6, (-.34, .57), .62, .34)
+    luster(f, 144.2, 3.45, -31.2, (-.3, .55), [86, 88, 90, 93, 95, 98], 34)
+    # Each base passes the middle of the picture with a small glass tick.
+    # The four kinds have four notes, so the search is irregular as well as
+    # quick. The ticks spread out as the strand comes to rest.
+    for i, base in enumerate(q["bases"]):
+        near = ease((base["at"] - 144) / 1.3)
+        glass(f, base["at"], (81, 83, 86, 88)[base["kind"]], -39.5 + 4.6 * near,
+              .3 + .16 * np.cos(i * 2.4), .24, .8)
+    # The gold light has one sustained voice. It overshoots, comes back and
+    # settles over the repeats.
+    way = q["light"]
+    for a, b, key, shift in zip(way, way[1:], (74, 76, 78), (2, 2, 3)):
+        f.gleam(a["at"] - .06, b["at"] - a["at"] + .3, -30.4, (a["side"], b["side"]), key, shift)
+    f.ring(found, 81, -29.5, (way[-1]["side"], q["repeats"][0]["side"]), .85, reverse=True)
+    # The find. Every repeat then answers with the same three notes, evenly
+    # spaced and further away each time.
+    here = q["repeats"][0]["side"]
+    f.ring(found, 86, -25.2, here, 1.5)
+    glass(f, found, 62, -28.6, .7 * here, 2.3)
+    for r in q["repeats"]:
+        for i, key in enumerate((74, 81, 78)):
+            glass(f, r["at"] + .038 * i, key, -31.2 - 1.9 * r["step"] - .8 * i, r["side"], 1.05)
+    # The small amber protein comes forward first, then the large one with a
+    # lower, wider body of glass. Its warm pocket keeps the chord sounding.
+    glass(f, found + .47, 76, -31.4, .08, 1.7)
+    glass(f, found + .56, 81, -33.6, .1, 1.5)
+    for i, key in enumerate((50, 57, 66)):
+        glass(f, found + .83 + .07 * i, key, -29.6 - 1.5 * i, q["enzyme"] * .8, 2.6, .7)
+    bloom(f, found + .28, 3.1, -28.6, (.26, q["enzyme"] * .7), [62, 66, 69, 74, 78], .34)
+    # The lens closes on that pocket and passes through it into the hall.
     pass_by(f, 151.52, 1.81, -28.3, (.53, -.47), 1510)
 
 
@@ -463,3 +508,49 @@ def argon(f):
         finding = np.sin(phase)+.76*np.sin(2*phase)+.49*np.sin(4*phase)
         finding += .88*edge*ease(t/.034)*np.exp(-t/.113)
         f.add(at, attack*finding, level, .36, .019, .14, .18)
+
+
+def handoffs():
+    """New moves in chapters whose own masters are finished.
+
+    Yield a window of the film in whole seconds and its effects. The long
+    cut adds each one over the earlier master and leaves the rest alone.
+    """
+    q = picture("handoff-cues.mjs")
+
+    def window(left, right, seed, play):
+        bus = np.zeros(((right - left) * sr, 2))
+        play(july["Track"](bus, seed), left + 2)
+        return left, right, bus
+
+    def shadow(k):
+        # A paper plane between the lamp and the page. Air, and no contact.
+        def play(f, zero):
+            p = q["shadows"][k]
+            pass_by(f, p["at"] + p["run"] / 2 - zero, 1.05 * p["run"], -36.5, tuple(p["sides"]), 3400, 150)
+        return play
+
+    def pin(f, zero):
+        # Air rushes in as the red pin fills the lens. The cut lands on the
+        # knob of the press, and the room opens out behind it.
+        at, close = np.transpose(q["push"])
+        t = sec(at[-1] - at[0])
+        level = np.interp(t, at - at[0], close)
+        body = f.air(t, 120, 900) * level ** .7 + .62 * f.air(t, 900, 4300) * level ** 1.5
+        f.add(at[0] - zero, body, -29.5, (.34, .16), .05, .2, .12)
+        seat(f, q["knob"] - zero, -28.5, .05, 247, .06, .62)
+        f.thump(q["knob"] - zero, 74, -28, .04, .15)
+
+    def whip(f, zero):
+        # The rooms stream past from right to left, fastest at the door.
+        at, speed = np.transpose(q["whip"])
+        t = sec(at[-1] - at[0])
+        v = np.interp(t, at - at[0], speed / speed.max())
+        air = f.air(t, 95, 620) * v + .81 * f.air(t, 620, 2700) * v ** 1.7 + .5 * f.air(t, 2700, 7400) * v ** 3
+        f.add(at[0] - zero, air, -26.5, (.55, -.55), .03, .08, .16)
+        f.thump(q["post"] - zero, 88, -27.5, 0, .11)
+
+    yield window(48, 52, 50931, shadow(0))
+    yield window(60, 63, 50932, shadow(1))
+    yield window(90, 94, 50933, pin)
+    yield window(226, 229, 50934, whip)

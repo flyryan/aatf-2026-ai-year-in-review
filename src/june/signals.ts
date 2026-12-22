@@ -185,7 +185,12 @@ export function signals(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   // The original May room includes a keyboard just below his chin.
   c.save()
   c.clip(new Path2D('M538 15H919V389H697L637 339V321L538 278Z'))
-  watch(c,5.68+(t-113)*.62,a.listening,a['empty-keys'],ease(events.snow,121.76,t),layer=>rear(layer,a.sensor))
+  // His face runs on the May clock. He blinks at the first flakes, then leans
+  // in and nods along with the windmill.
+  const face=(t:number)=>5.68+(t-113)*.62
+  const perk=low?0:windowed(t,events.snow+.2,events.snow+.95,123.3,124.4)*(.72+.28*Math.sin(3.1*(t-events.snow)))
+  watch(c,face(t),a.listening,a['empty-keys'],ease(events.snow,121.76,t),layer=>rear(layer,a.sensor),0,
+    perk,[face(events.snow+.12),face(events.snow+2.5)])
   c.restore()
   sensor(c,t,a)
   signalsAcross(c,t)

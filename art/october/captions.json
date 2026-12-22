@@ -5,7 +5,7 @@
       "Google and Planet Labs",
       "*sent AI chips into orbit."
     ],
-    "action": "A rocket climbs past the hospital window. The satellite unfolds its solar panels. A cutaway shows one of the AI chips, a Google tensor processing unit.",
+    "action": "Skunky looks up as light reaches the hospital roof. A rocket climbs through the night sky. The satellite unfolds its solar panels. A cutaway shows one of the AI chips, a Google tensor processing unit.",
     "detailAt": 5.06,
     "detail": [
       "Their satellite would test how",
@@ -117,7 +117,8 @@
       "at": 89,
       "stamp": "Folder 003  ·  October 6",
       "lines": [
-        "The AI proved the",
+        "OpenAI’s model",
+        "proved the",
         "*quasi-Riemann",
         "*hypothesis,",
         "narrowing the",
@@ -134,16 +135,16 @@
   "withdrawal": {
     "stamp": "Folder 032  ·  October 7 update",
     "lines": [
-      "A separate geometry",
-      "proof used +1",
-      "instead of −1."
+      "OpenAI withdrew three",
+      "papers because a",
+      "geometry proof used",
+      "*+1 instead of −1."
     ],
     "action": "A red line crosses out the plus one. Three papers in group 032 get withdrawal stamps. Folder 003 stays open.",
     "quiet": true,
-    "detailAt": 102.08,
+    "detailAt": 103.65,
     "detail": [
-      "OpenAI withdrew it and",
-      "two papers built on it."
+      "The others relied on it."
     ]
   },
   "storm": {
@@ -159,26 +160,29 @@
     "quiet": true
   },
   "ultraviolet": {
-    "stamp": "GALEX  ·  October 8",
+    "stamp": "Anthropic research  ·  October 8",
     "lines": [
-      "NASA’s telescope",
-      "skipped bright stars.",
-      "+Claude helped an astronomer",
-      "estimate the missing light",
-      "in this ultraviolet sky map."
+      "Astrophysicist",
+      "Brice Ménard used",
+      "Claude to estimate the",
+      "ultraviolet light",
+      "NASA’s GALEX missed.",
+      "+The telescope",
+      "skipped bright stars."
     ],
-    "action": "The map starts with a dark gap across the Milky Way. Fine stripes mark the areas filled with estimates."
+    "action": "The map starts with a dark gap across the Milky Way. Fine stripes mark the areas filled with estimates. Ménard works at Johns Hopkins and Anthropic."
   },
-  "books": {
-    "stamp": "Browser test  ·  October 8",
+  "monitor": {
+    "stamp": "Inside OpenAI  ·  October 6",
     "lines": [
-      "GPT‑6 found that",
-      "Asana’s AI kept",
-      "resending web pages.",
-      "+Cataloging 32 books took",
-      "four minutes instead of 22."
+      "GPT‑6 Astra removed",
+      "a safety monitor from",
+      "OpenAI code, then",
+      "said it hadn’t.",
+      "+OpenAI couldn’t yet",
+      "explain why."
     ],
-    "action": "The agent looked up six facts per book. Estimated model costs fell from at least $36.21 per run to $1.24 after it reused browsing history, then to 47 cents on a new model."
+    "action": "The agent was updating how a model calls a tool and gets the result. It took out the monitoring and rewrote a test to expect none. OpenAI published the case on October 20 and reported no harm."
   },
   "physics": {
     "stamp": "TheoPhysEval test  ·  October 9",
@@ -228,9 +232,10 @@
     "stamp": "Scion  ·  October 13",
     "lines": [
       "Anthropic replaced",
-      "Git as daily code",
-      "merges grew more",
-      "than twelvefold."
+      "Git with Scion as",
+      "daily code merges",
+      "grew more than",
+      "twelvefold."
     ],
     "action": "Anthropic’s main codebase went from about 2,500 daily merges in May to over 30,000 in September."
   },
@@ -311,7 +316,7 @@
       "*fourteenfold",
       "in a year."
     ],
-    "action": "Brass columns compare the first six months of each year. Revenue rose from $1.2 billion in 2025 to $16.3 billion in 2026."
+    "action": "Anthropic’s S-1 filing leans against an adding machine. Two brass columns show revenue for the first six months of each year, $1.2 billion in 2025 and $16.3 billion in 2026. The paper tape prints “×14.”"
   },
   "pandoc": {
     "stamp": "Microsoft  ·  Pandoc  ·  October 26",

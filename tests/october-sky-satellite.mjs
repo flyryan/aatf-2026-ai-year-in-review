@@ -6,6 +6,7 @@ import captions from '../art/october/captions.json' with {type:'json'}
 import {antenna,onCraft,panels,flyby} from '../src/october/sky/craft.ts'
 import {arcticFrame,prompt as uplink,replies,transit} from '../src/october/sky/aurora.ts'
 import {blendSky} from '../src/october/sky/voyage.ts'
+import {liftoff} from '../src/october/sky/ascent.ts'
 
 test('liftoff dissolves the stars and the Earth painting as one exposure',()=>{
   const layers=[],backing=[]
@@ -27,6 +28,25 @@ test('liftoff dissolves the stars and the Earth painting as one exposure',()=>{
   }finally{
     if(original)globalThis.document=original
     else delete globalThis.document
+  }
+})
+
+test('The rocket comes into view above the hospital roof and never crosses it',()=>{
+  for(const [w,h] of [[390,844],[1080,1920],[1024,768],[1920,1080],[2560,1080]]){
+    let lead=0
+    for(let i=0;i<=200;i++){
+      const t=i/100,{x,y,k,ward,homeY,rocketY,tilt}=liftoff(w,h,t)
+      // The roof is 124 units above the center of the ward painting.
+      const roof=y+k/ward*(homeY-ward*47-ward/1.068*124+1.1*h*tilt-homeY)
+      const nozzle=rocketY+48*k
+      const flame=rocketY+150*k
+      if(flame<0||nozzle>h||roof>h)continue
+      lead++
+      assert.ok(nozzle<roof,`${w}x${h} at ${t}`)
+    }
+    assert.ok(lead>0)
+    const {up,rocketY,y}=liftoff(w,h,1.62)
+    assert.equal(up,1);assert.equal(rocketY,y)
   }
 })
 

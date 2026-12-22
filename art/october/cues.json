@@ -14,7 +14,7 @@
     {"id": "withdrawal", "start": 98, "option": 1, "day": 7},
     {"id": "storm", "start": 107, "option": 11, "day": 7, "stage": 35},
     {"id": "ultraviolet", "start": 116, "option": 22, "day": 8, "stage": 44},
-    {"id": "books", "start": 125, "option": 23, "day": 8, "stage": 53},
+    {"id": "monitor", "start": 125, "option": 29, "day": 6, "stage": 53},
     {"id": "physics", "start": 134, "option": 12, "day": 9, "stage": 62},
     {"id": "tip", "start": 143, "option": 8, "day": 9, "stage": 63},
     {"id": "printer", "start": 150, "option": 7, "day": 10, "stage": 70},

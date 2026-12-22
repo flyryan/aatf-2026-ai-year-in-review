@@ -1,4 +1,4 @@
-import {type C,type Point,ease,spot,oval,TAU,mix,tint,type} from '../overture/paint.ts'
+import {type C,type Point,ease,pulse,spot,oval,TAU,mix,tint,type} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {drawFlare} from '../april/specimen.ts'
 import type {Art} from './art.ts'
@@ -12,6 +12,16 @@ for(let y=-8;y<=8;y++)for(let x=-8;x<=8;x++){
   if(x*x+y*y===65)ring.push([x,y])
 }
 ring.sort(([x,y],[u,v])=>Math.atan2(y,x)-Math.atan2(v,u))
+
+// The drawing never quite stops. The ruler turns with it.
+const heading=(t:number)=>.07*ease(4.4,7,t)+.011*Math.max(0,t-5.7)*ease(5.7,8,t)
+// Once the four neighbouring circles are drawn, light runs the length of each
+// spoke from the centre: one inch, sixteen times over. A star flares as it lands.
+const beat=2.1,crossing=.62
+const runner=(t:number,j:number)=>{
+  const u=t-5.1-.9*j/ring.length
+  return u<0?-1:u%beat
+}
 
 export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
   const tall=w/h<1.12,x=w*(tall?.5:.685),y=h*(tall?.603:.51)
@@ -27,7 +37,7 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
   c.translate(x,y)
   const {dot}=a.specimen
   const draw=ease(0,1,t)
-  c.rotate(-.18*(1-flight)+.07*ease(4.4,7,t))
+  c.rotate(-.18*(1-flight)+heading(t))
   c.globalCompositeOperation='screen'
   c.save()
   c.lineWidth=Math.max(.66,k*.028)
@@ -57,14 +67,22 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
     c.save()
     c.strokeStyle='#ffd675';c.lineWidth=k*.062
     c.beginPath();c.arc(0,0,span,-Math.PI,-Math.PI+TAU*f);c.stroke()
-    for(const [i,j] of ring){
+    for(const [n,[i,j]] of ring.entries()){
       const lit=ease(0,.112,f-(Math.atan2(j,i)/TAU+.5)*.91)
       if(lit<=0)continue
       c.globalAlpha=alpha*lit
       c.beginPath();c.moveTo(0,0);c.lineTo(i*size,j*size)
       c.strokeStyle='#ffcc879c';c.lineWidth=k*.068;c.stroke()
-      const g=k*(.951+.236*Math.cos(3*t+Math.atan2(j,i)))
+      const run=runner(t,n)
+      const g=k*(.951+.236*Math.cos(3*t+Math.atan2(j,i))+.85*pulse(run,crossing,.3))
       drawFlare(c,i*size,j*size,g)
+      if(run<0||run>crossing+.16)continue
+      const tip=Math.min(1,run/crossing),tail=Math.max(0,run/crossing-.26)
+      const streak=c.createLinearGradient(i*size*tail,j*size*tail,i*size*tip,j*size*tip)
+      streak.addColorStop(0,'#ffe9b000');streak.addColorStop(1,'#fffbe6')
+      c.beginPath();c.moveTo(i*size*tail,j*size*tail);c.lineTo(i*size*tip,j*size*tip)
+      c.strokeStyle=streak;c.lineWidth=k*.15;c.lineCap='round';c.stroke()
+      if(tip<1)c.drawImage(dot,i*size*tip-.6*k,j*size*tip-.6*k,1.2*k,1.2*k)
     }
     c.restore()
     // Expand from one socket to a second centre on the same lattice.
@@ -90,15 +108,15 @@ export function field(c:C,w:number,h:number,t:number,alpha:number,a:Art){
   c.save()
   const focus=alpha*ease(.58,1.41,t)*(1-ease(8.65,10.27,t))
   const fs=tall?Math.min(.041*w,.024*h):Math.min(.0203*w,.036*h)
-  const heading=y-r-fs*1.73
+  const top=y-r-fs*1.73
   c.globalAlpha=focus
-  spot(c,x,heading-.3*fs,fs*10,fs*1.9,'#081928ff','#081928ea','#07162500')
-  type(c,'Erdős’s square grid',x,heading,fs,'#fff5d4','700 Gotham','center')
+  spot(c,x,top-.3*fs,fs*10,fs*1.9,'#081928ff','#081928ea','#07162500')
+  type(c,'Erdős’s square grid',x,top,fs,'#fff5d4','700 Gotham','center')
   // The pin board and this drawing use the same unit. Keep the ruler
   // attached to one actual radius throughout the camera move.
   if(t>4.45&&focus>.001){
     c.globalAlpha*=ease(4.45,5.15,t)
-    const angle=Math.atan2(-1,8)+.07*ease(4.4,7,t)
+    const angle=Math.atan2(-1,8)+heading(t)
     c.translate(x,y);c.rotate(angle)
     c.beginPath();c.moveTo(0,0);c.lineTo(r,0);c.lineWidth=k*.076;c.strokeStyle='#ffe49a';c.stroke()
     c.translate(.612*r,0)

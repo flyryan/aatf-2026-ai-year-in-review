@@ -47,11 +47,15 @@ function enamel(){
     const major=i%5===0
     edge(c,polar(a,major?276:289),polar(a,301),major?4.25:1.98,major?'#ffc46d':'#e9b76d')
     if(major){
-      const [x,y]=polar(a,244)
+      // Stand each numeral on the inner ring, as on a watch. Upright, the
+      // width of VIII reaches across both rings.
       const numeral=roman[i/5]
+      c.save()
+      c.translate(...polar(a,243.5));c.rotate(a)
       c.font='bold 44px Georgia,serif';c.textAlign='center'
-      c.fillStyle='#3c211b';c.fillText(numeral,x+1,y+17,92)
-      c.fillStyle='#ffe5a2';c.fillText(numeral,x,y+15,92)
+      c.fillStyle='#3c211b';c.fillText(numeral,1,17,92)
+      c.fillStyle='#ffe5a2';c.fillText(numeral,0,15,92)
+      c.restore()
       star(c,...polar(a,201),9,a)
     }else if(i%5===3){
       const [x,y]=polar(a-TAU/120,242)

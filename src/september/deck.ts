@@ -103,7 +103,7 @@ export function onWatch(c:C,w:number,h:number,t:number,image:HTMLImageElement,ta
   rail(c,art,h,x,y,k,0)
   draw(leaning)
   paint(c,'M385 209L390 228Q439 214 484 222L483 198Z','#211d24',1.48,'#18131c')
-  const nod=keys(t,[[192.2,.105],[195.59,-.053],[195.88,-.054],[196.45,.022],[197.16,-.024],[200,-.012]])
+  const nod=keys(t,[[192.2,.105],[195.59,-.053],[195.88,-.054],[196.45,.022],[197.16,-.024],[200,-.012],[200.55,.094]])
   c.save();c.translate(432,215+1.86*Math.sin(3.15*t));c.rotate(nod);c.translate(-432,-215)
   draw(nape);c.restore()
   c.save();c.translate(482,225);c.rotate(.079*Math.sin(4.98*t)+.037*Math.sin(9.85*t))

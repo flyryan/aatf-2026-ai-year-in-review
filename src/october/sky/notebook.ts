@@ -2,8 +2,8 @@ import type {Shot} from '../art.ts'
 import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as text} from '../../overture/paint.ts'
 import {alpha,box,cubic,edge,xy} from '../../august/stage.ts'
 import {rand} from '../../september/stage.ts'
-import {composition,count} from './catalog.ts'
-import {cover} from './library.ts'
+import {composition} from './catalog.ts'
+import {cover,maple} from './library.ts'
 import {marks,pencilPass,markTime,square} from './pencil.ts'
 
 const ink='#313a43',red='#9c3020'
@@ -125,7 +125,7 @@ export const notebook:Shot=(c,w,h,t,a)=>{
       })
     }else{
       c.transform(axis*1.04,-.095*rise,0,1.04,0,0)
-      cover(c,a['sky-bindings'],count-1)
+      cover(c,a['sky-bindings'],maple)
     }
     c.restore()
   }

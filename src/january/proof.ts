@@ -1,6 +1,6 @@
-import {C,Paints,type,paint,tint,keys,ease,pulse,mix,sheet,windowed} from '../overture/paint.ts'
+import {type C,type Paints,type,paint,tint,keys,ease,pulse,mix,sheet,windowed} from '../overture/paint.ts'
 import {fold,turn,Paper,shadeLeaf} from '../overture/paper.ts'
-import {grasp,pinchCorner,brace} from '../overture/hands.ts'
+import {leftGrasp,pinchCorner,brace} from '../overture/hands.ts'
 import {rand,sat} from '../stage/math.ts'
 
 const red='#b52924',black='#1d2226',jet='600 Jet'
@@ -57,10 +57,11 @@ function print(c:C,stock:HTMLImageElement,w:number,h:number,first:boolean){
   }
   type(c,first?'January 6, 2026':'January 12, 2026',x,m?63:82,m?21:20,red,'700 Gotham')
   if(first){
-    const news=['GPT-5.2 Pro','and Aristotle','solved Erdős','problem 728.']
-    news.forEach((s,i)=>type(c,s,x,(m?111:143)+i*(m?41:45),m?37:40,black,'900 Gotham','left',m?340:331))
-    type(c,'The question about factorials',x,m?266:329,m?19:20,'#4c4337','600 Work','left',m?330:321)
-    type(c,'had been open since 1975.',x,m?289:352,m?19:20,'#4c4337','600 Work')
+    const news=m?['GPT-5.2 Pro and','Harmonic’s Aristotle','solved Erdős','problem 728.']:
+      ['GPT-5.2 Pro','and Harmonic’s','Aristotle solved','Erdős','problem 728.']
+    news.forEach((s,i)=>type(c,s,x,(m?110:134)+i*(m?41:40),m?34.5:37,black,'900 Gotham','left',m?340:300))
+    type(c,'The question about factorials',x,m?266:331,m?19:20,'#4c4337','600 Work','left',m?330:321)
+    type(c,'had been open since 1975.',x,m?289:354,m?19:20,'#4c4337','600 Work')
   }else{
     const news=m?['Nat Sothanaphan','published the Lean','proof in standard','math notation.']:['Nat Sothanaphan published','the Lean proof in standard','mathematical notation.']
     news.forEach((s,i)=>type(c,s,x,(m?122:142)+i*(m?42:41),m?34:36,black,'900 Gotham','left',m?344:618))
@@ -134,7 +135,8 @@ export class Proof {
         if(!reduced&&t>7.26&&t<10.24){
           const inAir=1-ease(7.26,8.18,t),out=ease(9.01,10.24,t),z=inAir+out
           const lift=keys(t,[[7.26,1],[7.99,.48],[8.18,0],[9.01,0],[9.41,.56],[10.24,1]])
-          grasp(c,[u+W*(inAir*.91+out*.66),v-23*lift+z*H*.54],-.23-.11*ink+.14*z,
+          // Up from below and straight back down, so the note stays readable.
+          leftGrasp(c,[u-W*(inAir*.36+out*.24),v-23*lift+(inAir*.86+out*1.05)*H],.02+.11*ink+.14*z,
             m?.285:.37,lift,(1-lift)*.71,true)
         }
       }

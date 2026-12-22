@@ -27,8 +27,9 @@ through=SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("through-s
 def london(f):
     # Paper crosses the railing while August's final line is still in view.
     # The first pass starts inside the two-second pickup of this movement.
-    f.gust(-1.49,-25.5,(.71,-.07),1.02,(178,5250))
-    f.add(-1.82,sample("sheet",1.46,.12,.86,(510,5900)),-32.1,(.7,.01),.082,.136,.07)
+    # It dives from above, just left of the middle.
+    f.gust(-1.49,-25.5,(.04,-.29),1.02,(178,5250))
+    f.add(-1.82,sample("sheet",1.46,.12,.86,(510,5900)),-32.1,(.05,-.22),.082,.136,.07)
     f.gust(.42,-28.5,(.49,-.42),.63)
     f.gleam(.43,2.24,-31,(.45,.16),74,7)
     f.ring(2.36,81,-28,.31,.95)
@@ -149,15 +150,22 @@ def assemble(x):
     full[left:right]+=(april[left:right]-previous[left:right])*blend[:,None]
     p=(start-2)*sr
     through.join(full, sr)
+    # Moves drawn after the earlier masters were finished.
+    moves = []
+    for l, r, effects in sound.handoffs():
+        full[l*sr:r*sr] += effects
+        moves.append((l*sr, r*sr))
     full[p:]+=x
-    windows = [(left,right)]+[((t-4)*sr,(t+6)*sr) for t in through.phrases]
+    windows = [(left,right)]+moves+[((t-4)*sr,(t+6)*sr) for t in through.phrases]
     a = 0
     for b, after in sorted(windows + [(665*sr, p)]):
         assert np.array_equal(full[a:b],previous[a:b])
-        a = after
+        a = max(a, after)
     for t in through.phrases:
         idx = slice((t-4)*sr,(t+6)*sr)
         full[idx]=nav.july.limited(full[idx],0)
+    for a, b in moves:
+        assert abs(full[a:b]).max() < .89
     full[p:p+sr*3]=nav.july.limited(full[p:p+sr*3],0)
     del previous, april
     public=s.ROOT/"public/september"

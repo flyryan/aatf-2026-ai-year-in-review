@@ -2,15 +2,19 @@
 // Milliseconds are relative to the cut being watched, never to the player UI.
 export function clock(ms, precise=false){
   const sec=Math.floor(ms/1000)
+  const fraction='.'+String(ms%1000).padStart(3,'0')
   return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+
-    (precise?'.'+String(ms%1000).padStart(3,'0'):'')
+    (precise?fraction:fraction.replace(/\.?0+$/,''))
 }
 export const number=n=>String(n).padStart(2,'0')
 export function sceneAt(scenes,ms){
   return scenes.findLast(s=>s.start<=ms)??scenes[0]
 }
+// Chrome's media clock can round a fractional seek a few microseconds
+// down. Keep the inspector and saved note on the same side of the cut.
+export const milliseconds=seconds=>Math.floor(seconds*1000+.005)
 export function pin(guide,seconds){
-  const time=Math.max(0,Math.min(guide.duration,Math.floor(seconds*1000+1e-6)))
+  const time=Math.max(0,Math.min(guide.duration,milliseconds(seconds)))
   const s=sceneAt(guide.scenes,time)
   return {cut:guide.cut,scene:s.id,number:s.number,title:s.title,time,offset:time-s.start}
 }

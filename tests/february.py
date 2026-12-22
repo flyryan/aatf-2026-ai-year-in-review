@@ -81,7 +81,7 @@ def exercise(browser,low=False):
     assert p.locator('#elapsed').inner_text().endswith('/ 2:11')
     p.keyboard.press('m');expect(p.locator('#sound')).to_have_attribute('aria-label','Enable sound')
     p.keyboard.press('m')
-    for time,phrase in [(93.6,'16 Claude'),(102.6,'x86'),(109.3,'AI agents wrote every line.'),(116.9,'Lyria 3'),(121.8,'more than doubled'),(123,'31.1%'),(130,'77.1%')]:
+    for time,phrase in [(93.6,'16 Claude'),(102.6,'x86'),(109.3,'Engineers reviewed them all.'),(116.9,'Lyria 3'),(121.8,'more than doubled'),(123,'31.1%'),(130,'77.1%')]:
         seek(p,time)
         assert phrase in p.locator('#screen').get_attribute('aria-label')
         expect(p.locator('#caption')).to_have_text(p.locator('#screen').get_attribute('aria-label'))

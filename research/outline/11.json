@@ -224,8 +224,8 @@
         "order": 14,
         "option": 2,
         "seconds": 10,
-        "line": "With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3.",
-        "move": "The marble crosses the bridge on move 24. The windmill sails turn for the first time.",
+        "line": "GPT‑6.2 Astra scored 100% on ARC-AGI-3 when it kept its reasoning between moves. In the standard test, its best was 70.3%.",
+        "move": "The marble crosses the bridge on move 24. The windmill sails turn for the first time. In March, the top AI score was 0.51%.",
         "sound": "Let the marble roll over the last joint. Follow it with the sound of the sails turning."
       }
     },
@@ -239,8 +239,8 @@
         "order": 15,
         "option": 38,
         "seconds": 4,
-        "line": "Google’s Neon undercut Carbon by 32% per task.",
-        "move": "Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis.",
+        "line": "Gemini 4 Neon cost 32% less than Carbon.",
+        "move": "Neon fills the space beside Hydrogen. Google measured the cost on the Artificial Analysis index.",
         "sound": "Resolve the rotating sound on the new tile."
       }
     },
@@ -254,7 +254,7 @@
         "order": 16,
         "option": 18,
         "seconds": 5,
-        "line": "AI cut one chip calculation from two cycles to one.",
+        "line": "AI cut a Jalapeño multiplier from two cycles to one.",
         "move": "Two pulses become one in the multiplier on June’s chip.",
         "sound": "Answer two clock pulses with one."
       }
@@ -485,7 +485,7 @@
         "order": 25,
         "option": 25,
         "seconds": 4,
-        "line": "Claude’s API rewrite cut CPU time by 70%.",
+        "line": "Claude’s Rust API rewrite cut CPU time 70%.",
         "move": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API.",
         "sound": "Give both requests a soft pulse. Follow the gauge as the needle drops."
       }

@@ -8,23 +8,24 @@ import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
 
-const cuts=['overture','january','february','march','april','may','june','july','august','september','october','november']
+const cuts=['overture','january','february','march','april','may','june','july','august','september','october','november','december']
 const latest=cuts.findLast(dir=>process.argv.includes('--'+dir))||'overture'
 const film=process.argv.includes('--film')
 const trial=process.argv.includes('--window-study')
 const navier=process.argv.includes('--navier')
 const riemann=process.argv.includes('--riemann')
-const standalone=[trial,navier,riemann].filter(Boolean).length
+const astra=process.argv.includes('--astra')
+const standalone=[trial,navier,riemann,astra].filter(Boolean).length
 if(standalone>1||(standalone&&latest!=='overture'))throw Error('Choose one cut')
-const chapter=riemann?'riemann':navier?'navier':latest==='overture'?'opening':latest
+const chapter=astra?'astra':riemann?'riemann':navier?'navier':latest==='overture'?'opening':latest
 const entry=chapter+'.html'
 if(film&&(standalone||cuts.indexOf(latest)<8))throw Error('Choose a full release')
-const outDir=film?join(featureDir,'release'):trial?'working/september/window-study':navier?'working/september/navier-release':riemann?'working/riemann/release':'working/'+latest+'/release'
+const outDir=film?join(featureDir,'release'):astra?'working/december/astra/release':trial?'working/september/window-study':navier?'working/september/navier-release':riemann?'working/riemann/release':'working/'+latest+'/release'
 const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>
   filmCover(releasePage(html),cuts.slice(1,cuts.indexOf(latest)+1))}}]:[]
 await build({plugins,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
 const read=name=>readFileSync(join(outDir,name),'utf8')
-const mime={'.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2'}
+const mime={'.flac':'audio/flac','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2'}
 const inline=name=>{
   if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
   const bytes=readFileSync(film&&name===audio?master:join('public',name))
@@ -34,12 +35,16 @@ const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).m
 // Only the latest master includes the entire score through this chapter.
 const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
 const full=cuts.indexOf(latest)>=cuts.indexOf('september')
-const audio=(riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
-const names=riemann?[...media('riemann'),'october/vault.webp',take.movie]:navier?
+const audio=(astra?'astra':riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
+const names=astra?[...media('overture').filter(path=>!path.endsWith('.m4a')),...media('astra')]:riemann?[...media('riemann'),'october/vault.webp',take.movie]:navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
 if(latest==='october')names.push(...observatory.map(name=>'riemann/'+name+'.webp'))
-if(latest==='november')names.push(...await novemberMedia())
+if(latest==='november'||latest==='december')names.push(...await novemberMedia())
+if(latest==='december'){
+  const {strips,spares,listens}=await import('../src/december/media.ts')
+  names.push(...[...strips,...spares].map(n=>'astra/'+n+'.webp'),...listens.map(n=>'astra/'+n))
+}
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
   if(i>=0)names.splice(i,1)
@@ -59,7 +64,7 @@ if(!js||!css)throw new Error('Film entry point missing')
 const style=read(css[1]).replace(/url\(["']?(?:\.\.\/|\/)(fonts\/[\w.-]+)["']?\)/g,(_,path)=>'url('+inline(path)+')')
 const main=read(js[1]).replace(/<\/script/gi,'<\\/script')
 const license=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(n=>readFileSync(n,'utf8'))
-if(latest==='november')license.push(credit())
+if(latest==='november'||latest==='december')license.push(credit(latest==='december'))
 const doc=html.replace(js[0],'').replace(css[0],()=>'<style>'+style+'</style>')
   .replace(/\.\/(brand\/[\w.-]+)/g,(_,path)=>inline(path))
   .replace('</body>',()=>'<script>window.overtureFiles='+JSON.stringify(files)+'</script>\n<script type="module">'+main+'</script>\n</body>')

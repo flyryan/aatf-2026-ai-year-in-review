@@ -30,7 +30,9 @@ test('August keeps fourteen timed stories in order, with the patient speaking la
   const lines=sections.flatMap(s=>s.film.line.split('\n'))
   assert.equal(august.start,previous)
   assert.equal(length,673)
-  assert.deepEqual(news.map(s=>sentence(s.lines)),lines)
+  // A supporting line counts toward the reading time of its headline.
+  const script=s=>[sentence(s.lines),...s.follow?.slice(1)??[]].join(' ')
+  assert.deepEqual(news.map(script),lines)
   assert.deepEqual([...news.map(s=>s.at),august.end],marks)
   assert.deepEqual(narration.map(n=>n[0]),news.map(n=>previous+n.at))
   const html=text('august.html')

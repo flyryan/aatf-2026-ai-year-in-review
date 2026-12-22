@@ -3,7 +3,8 @@
 import {prompt,replies,transit} from '../src/october/sky/aurora.ts'
 import {scan,charges} from '../src/october/sky/payload.ts'
 import {markTime} from '../src/october/sky/pencil.ts'
-import {landings,costs} from '../src/october/sky/catalog.ts'
+import {pulled,seated} from '../src/october/sky/catalog.ts'
+import {agent,asked,answered,bounces,domes,drops,folded,hit,loose,passes,passLength,rest,screw,screws,sentry} from '../src/october/sky/watch.ts'
 import {specimen} from '../src/october/orbit.ts'
 import {catchlight} from '../src/october/glass.ts'
 import {toss,agreement} from '../src/october/diorama.ts'
@@ -25,6 +26,7 @@ import {departure,edgeOn,delay} from '../src/october/leaf.ts'
 import {ignite,linked} from '../src/october/resonance.ts'
 import {answer,timeFor,pennant} from '../src/october/ribbons.ts'
 import {coverTurn,recall,returnCue,strike,revise} from '../src/october/recall.ts'
+import {keystrokes,feeds} from '../src/october/filing.ts'
 
 const returns=[0,1,2].map(i=>{
   const {ink,seal,fall,arrive}=returnCue(i)
@@ -50,6 +52,16 @@ const wings=follow(5,11.64,t=>{
   const {x,Z,phase}=specimen(t)
   return [x,Z,phase]
 })
+// The agent's wings, the falling hardware and the light passing below.
+const across=x=>.382+x/407
+const monitor={passes,passLength,domes:domes.map(([x])=>across(x)),swing:screws[2].at,loose,hit,rest,
+  asked,answered,folded,pulled,seated,bounces:bounces.map(([at,dt])=>at+dt),
+  screws:screws.map(({at,x},i)=>({at,x:across(x),clip:drops[i].clip,land:drops[i].land,rest:across(screw(i,60).x)})),
+  roll:follow(hit,rest,t=>across(sentry(t).x)),
+  wings:follow(53.7,62.5,t=>{
+    const {x,scale,fly}=agent(t)
+    return [across(x),scale,fly.phase]
+  })}
 const gleams=[5.26,7.91,9.76].map(t=>[t,catchlight(t)[0]])
 const flip=follow(180.8,182.45,t=>{
   const {x,cos,rise}=toss(t)
@@ -75,9 +87,10 @@ const crest=times(papers.filter(p=>!p.hero).map(p=>{
   return [at,x,near]
 }))
 process.stdout.write(JSON.stringify({
+  keystrokes:keystrokes.map(({at,x})=>[at,(x-500)/500]),feeds,
   returns,coverTurn,scan,charges,wings,gleams,lights,closing,remaining,prompt,replies,transit,pen,settle,strike,revise,
   flip,dial:follow(187.57,189.48,agreement),
-  landings,receipts:costs.map(p=>p.time),ticks:Array.from({length:50},(_,i)=>markTime(i)),
+  monitor,ticks:Array.from({length:50},(_,i)=>markTime(i)),
   primeLights:primes.map(n=>[reaches(n),lamp(reaches(n))[0]/301]),
   bound:follow(84,closing,t=>2*bound(shutterTime(t))/span),
   openAt,clearAt,hours,hoursPath,turnover,contact,compass,recognize,conjunction,crest,

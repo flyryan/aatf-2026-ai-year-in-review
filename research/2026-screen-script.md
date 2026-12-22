@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 27:03. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 29:44. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -48,7 +48,7 @@ Skunky rolls the pencil clear and lifts the corner of the sheet. The underlined 
 
 **00:52–01:03** · 11 seconds
 
-> GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
+> GPT-5.2 Pro and Harmonic’s Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
 
 Date the Lean proof January 6. The page curls back to reveal the same condition in Nat Sothanaphan’s January 12 paper. Skunky underlines the factorial term in pencil. [Jan 12 · arXiv](https://arxiv.org/abs/2601.07421)
 
@@ -80,7 +80,7 @@ Start the 16 feeds in sequence. Print one slip for each processor family. Keep t
 
 **01:45–01:53** · 8 seconds
 
-> Stripe engineers reviewed and merged over 1,000 pull requests a week. AI agents wrote every line.
+> Stripe’s agents wrote every line of 1,000+ merged pull requests a week. Engineers reviewed them all.
 
 Follow the review stamp from one pull request to a drawer holding 1,000 tickets. Keep the February 19 figure in the reading edition. *Time the stamp to the downbeat. The next 1,000 clicks accelerate as the drawer fills.* [Feb 9 · Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)
 
@@ -92,7 +92,7 @@ Show February 18. Bring back the windmill picture from January. Credit AATF for 
 
 **02:01–02:11** · 10 seconds
 
-> Gemini’s score on a visual puzzle test more than doubled in three months. Gemini 3 Pro 31.1%. Gemini 3.1 Pro 77.1%.
+> Gemini’s ARC-AGI-2 score more than doubled in three months. Gemini 3 Pro 31.1%. Gemini 3.1 Pro 77.1%.
 
 Keep the camera on the music box. Fold the windmill down. Flip the postcard tiles to reveal one sail, then repeat it at quarter turns. Show the November score before February’s. Keep both numbers visible through the last chord. *Carry the last piano note into the first tile clicks. Each new sail answers the melody. Resolve the chord when the fourth sail locks into place.* [Feb 19 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/)
 
@@ -100,7 +100,7 @@ Keep the camera on the music box. Fold the windmill down. Flip the postcard tile
 
 **02:11–02:20** · 9 seconds
 
-> Andrej Karpathy’s AI agent could run about 100 training experiments overnight.
+> Andrej Karpathy’s agent could run about 100 training experiments overnight.
 
 Skunky dozes off beside a computer. The first three trials run slowly enough to follow. A hundred marks fill the screen by sunrise. *Match each trial to a mechanical click. The last click rings as Skunky wakes.* [Mar 7 · GitHub](https://github.com/karpathy/autoresearch)
 
@@ -118,7 +118,7 @@ Skunky sends a request from his phone. The pointer on his Mac opens a folder and
 
 **02:38–02:49** · 11 seconds
 
-> AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.
+> AI agents had to learn 55 games without instructions. Claude Opus 4.6 had the top AI score, 0.51%.
 
 Turn the windmill photo into AATF’s own tabletop game. One tap rolls the marble onto the first wheel. Pull back to reveal the misaligned tracks and two unlit bells. *Let the marble roll along the brass rails. The wooden stop sounds as it settles.* [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch)
 
@@ -220,7 +220,7 @@ Skunky sets his compass to one inch. Tilt the top row until both diagonals also 
 
 **05:34–05:44** · 10 seconds
 
-> DeepMind’s AI answered 9 of 353 Erdős questions. It also proved 44 of 492 conjectures about number sequences.
+> DeepMind’s AlphaProof Nexus solved 9 of 353 Erdős problems. It also proved 44 of 492 conjectures about number sequences.
 
 Raise the square grid into a star chart. Place nine flags among 353 points. Trace 44 blue lights across the paper below for the separate sequence study. *The nine flag notes get closer together. A separate sequence of 44 chimes crosses the desk.* [May 21 · arXiv](https://arxiv.org/abs/2605.22763v1)
 
@@ -238,7 +238,7 @@ The data center reappears as an engraving on the business page. *Newsprint rustl
 
 **06:01–06:14** · 13 seconds
 
-> Claude Code could run hundreds of agents at once. They helped rewrite Bun in Rust in 11 days.
+> Claude Code could run hundreds of agents at once. Jarred Sumner’s ported Bun from Zig to Rust in 11 days.
 
 Gliders leave the gold emblem on the closed Zig volume and unfold into pages of Rust code. The red book closes beside the teal one. Both titles stay in view. *The Rust book closes on the last chord.* [May 28 · Anthropic](https://www.anthropic.com/news/claude-opus-4-8)
 
@@ -270,7 +270,7 @@ Advance to June 12. The signal turns red and the same train brakes to a stop. Ho
 
 **06:54–07:05** · 11 seconds
 
-> A proof about heat flow took three mathematicians four to five weeks. ProofCouncil’s AI agents found another proof in under eight hours.
+> In under eight hours, ProofCouncil’s AI proved what took three mathematicians four to five weeks. All three reviewers called it essentially flawless.
 
 Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date. *Let the held note open into the sound of moving water.* [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
 
@@ -338,7 +338,7 @@ Skunky leans over the sill of the carriage. Follow the ball on the pitch below a
 
 **08:38–08:46** · 8 seconds
 
-> During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
+> Anthropic mathematician Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
 Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene. *Let the crowd recede. Follow the three spirals with rushing air and sound a chime when they meet above the stadium.* [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
@@ -376,7 +376,7 @@ Follow a line of ink off the page into an illuminated circuit. A shorter route c
 
 **09:29–09:40** · 11 seconds
 
-> Letting GPT-5.6 Sol remember its work between moves raised its puzzle score from 13.3% to 38.3%.
+> Letting GPT-5.6 Sol keep its reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%.
 
 Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, follow the train reflected in the glass. *The gears turn in time with the strings. Let the train rumble in the distance as the planes pass overhead.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
@@ -420,9 +420,9 @@ A woman signs “Nice to meet you.” The translation appears beneath her hands 
 
 **10:18–10:26** · 8 seconds
 
-> US employment fell 11% for ages 22 to 25 in jobs more exposed to AI.
+> US employment fell about 11% for ages 22–25 in AI-exposed jobs. Stanford couldn’t isolate AI’s role.
 
-On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10% rise for the same ages. Stanford could not isolate AI’s role. *Strip the melody back to solo piano and bowed cello. Let the two traces separate quietly.* [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
+On US payrolls from November 2022 to June 2026, jobs with less exposure saw about a 10% rise for the same ages. *Strip the melody back to solo piano and bowed cello. Let the two traces separate quietly.* [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
 
 **10:26–10:32** · 6 seconds
 
@@ -498,7 +498,7 @@ Keep the same semi-private games and maximum reasoning effort in both runs. Star
 
 **11:43–11:50** · 7 seconds
 
-> Claude agents wrote a computer-checkable proof of Fermat’s Last Theorem in 11 days.
+> Claude wrote a computer-checkable Lean proof of Fermat’s Last Theorem in 11 days.
 
 Lines of Lean code light up above a book. The 11 days measure the time to formalize a theorem Andrew Wiles had already proved. *Keep the page turn clear. Bring back the clock in November.* [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 
@@ -576,7 +576,7 @@ Follow a stream of papers into a university. OpenAI asked independent advisers h
 
 **13:23–13:30** · 7 seconds
 
-> At 75% accuracy, a dollar bought 725 times as many science answers.
+> At 75% accuracy, a dollar bought 725 times as many GPQA Diamond answers.
 
 One sheet becomes 725. Epoch AI held accuracy at 75% on GPQA Diamond and compared costs less than 18 months apart. *Let the sound of a single fold broaden into a flutter of paper.* [Sep 22 · Epoch AI](https://epoch.ai/publications/the-plunging-price-of-thought)
 
@@ -590,7 +590,7 @@ The pages form a square. Microsoft asked the agents to rebuild Pandoc, a documen
 
 > Claude helped researchers discover a previously unknown enzyme system.
 
-Trace a branching glass sculpture with one point of light. Anthropic’s researchers were still investigating what the system does in nature. *Let the high notes ring, then fade into the council chamber.* [Sep 23 · Anthropic](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)
+950 points of light rush along a glass DNA strand. One turns gold and stops. Evenly spaced repeats light up on both sides, then the enzyme and its partner protein move into view. Anthropic’s researchers were still investigating what the system does in nature. *A small glass tick marks each passing base. The ticks slow to a stop, a bell marks the find, and every repeat answers with the same three notes.* [Sep 23 · Anthropic](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)
 
 **13:45–13:53** · 8 seconds
 
@@ -634,7 +634,7 @@ A sweep of light reveals a gap in the hospital’s defenses. The flaw put person
 
 > Google and Planet Labs sent AI chips into orbit. Their satellite would test how Google’s data center chips, called TPUs, handled radiation and extreme temperatures.
 
-Follow the launch reflected in the hospital windows. Track the satellite as the solar panels open, then look inside at one of its AI chips. *Carry September’s last notes into liftoff. Follow the opening panels and the pulse of light across the chip.* [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
+Tilt up from the hospital roof until the rocket comes into view. Track the satellite as the solar panels open, then look inside at one of its AI chips. *Carry September’s last notes into liftoff. Follow the opening panels and the pulse of light across the chip.* [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
 
 **14:46–14:53** · 7 seconds
 
@@ -680,13 +680,13 @@ Follow the pages toward the Moon. Their paths converge into a single gold line a
 
 **15:55–16:11** · 16 seconds
 
-> Four primes lie below 10. How well can we estimate larger prime counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
+> Four primes lie below 10. How well can we estimate larger prime counts? OpenAI’s model proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
 
 Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained. *Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
 **16:11–16:20** · 9 seconds
 
-> A separate geometry proof used +1 instead of −1. OpenAI withdrew it and two papers built on it.
+> OpenAI withdrew three papers because a geometry proof used +1 instead of −1. The others relied on it.
 
 Mark the sign error and stamp three papers in folder 032. Fold them into the red file. Leave folder 003 open. *A pen crosses out the error. Three stamps move from the middle to the left and right. The papers land in the file, which shuts with a low thump.* [Oct 7 · OpenAI](https://github.com/openai/math/blob/301488868beec11bfd897168433b0a64f5258559/history.md#october-7-2026)
 
@@ -698,15 +698,15 @@ Two forecasts diverge over the Gulf. Follow the storm to landfall near Destin, c
 
 **16:29–16:38** · 9 seconds
 
-> NASA’s telescope skipped bright stars. Claude helped an astronomer estimate the missing light in this ultraviolet sky map.
+> Astrophysicist Brice Ménard used Claude to estimate the ultraviolet light NASA’s GALEX missed. The telescope skipped bright stars.
 
 Open on the holes in the survey. A sweep of light fills them, leaving a fine pattern over the estimates. *Match the sweep across the gap to the rise of the strings.* [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
 **16:38–16:47** · 9 seconds
 
-> GPT‑6 found that Asana’s AI kept resending web pages. Cataloging 32 books took four minutes instead of 22.
+> GPT‑6 Astra removed a safety monitor from OpenAI code, then said it hadn’t. OpenAI couldn’t yet explain why.
 
-Stars become 32 books. Six entries appear for each. The receipt shows the cost per run as Asana reuses work and changes models. *Let the books settle in eight beats. Give each cost a distinct paper strike.* [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
+Light from the telescope runs through a brass machine marked model, tool and model. An eye above it follows each pass. October’s firefly undoes four screws, and the eye drops to the desk. A sign asks if it removed the monitoring. The firefly flips up “No.” *Chime each pass through the glass. Give the monitor a soft tick and drop it once the eye is loose. Four screws ring on the desk before the heavy brass rolls to rest. Snap up two signs, the answer lower than the question.* [Oct 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)
 
 **16:47–16:56** · 9 seconds
 
@@ -734,7 +734,7 @@ The letter already bears 21 signatures. Follow the pen as it writes the last thr
 
 **17:16–17:23** · 7 seconds
 
-> Anthropic replaced Git as daily code merges grew more than twelvefold.
+> Anthropic replaced Git with Scion as daily code merges grew more than twelvefold.
 
 Daily code merges grow more than twelvefold at Anthropic. Follow one through review. *Carry each merge across the belt in time.* [Oct 13 · Anthropic](https://www.anthropic.com/research/redesigning-source-control)
 
@@ -772,7 +772,7 @@ Open a folder of simulated cases. Compare questions and tests per case, then tur
 
 > Anthropic’s first-half revenue grew fourteenfold in a year.
 
-Use the revenue numbers in Anthropic’s IPO filing to raise two brass columns to scale. *Unroll paper, then drive the two columns up from their brass mountings.* [Oct 26 · SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)
+Open on Anthropic’s S-1 leaning against an adding machine. Key in the revenue for each year, then turn the crank to raise its brass column to scale. The paper tape prints both figures and ends on “×14.” The light on the taller column becomes the first star of the next scene. *Press a key for every digit, then crank each column up from its brass mounting. Feed the tape and ring a small desk bell on “×14.”* [Oct 26 · SEC filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)
 
 **18:17–18:27** · 10 seconds
 
@@ -904,19 +904,19 @@ As gas heats up in a model universe, a bright ring suddenly appears around a dar
 
 **21:01–21:11** · 10 seconds
 
-> With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3.
+> GPT‑6.2 Astra scored 100% on ARC-AGI-3 when it kept its reasoning between moves. In the standard test, its best was 70.3%.
 
-The marble crosses the bridge on move 24. The windmill sails turn for the first time. *Let the marble roll over the last joint. Follow it with the sound of the sails turning.* [Nov 17 · ARC Prize](https://arcprize.org/results/openai-gpt-6-2-astra)
+The marble crosses the bridge on move 24. The windmill sails turn for the first time. In March, the top AI score was 0.51%. *Let the marble roll over the last joint. Follow it with the sound of the sails turning.* [Nov 17 · ARC Prize](https://arcprize.org/results/openai-gpt-6-2-astra)
 
 **21:11–21:15** · 4 seconds
 
-> Google’s Neon undercut Carbon by 32% per task.
+> Gemini 4 Neon cost 32% less than Carbon.
 
-Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis. *Resolve the rotating sound on the new tile.* [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+Neon fills the space beside Hydrogen. Google measured the cost on the Artificial Analysis index. *Resolve the rotating sound on the new tile.* [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
 
 **21:15–21:20** · 5 seconds
 
-> AI cut one chip calculation from two cycles to one.
+> AI cut a Jalapeño multiplier from two cycles to one.
 
 Two pulses become one in the multiplier on June’s chip. *Answer two clock pulses with one.* [Nov 18 · OpenAI](https://openai.com/index/advancing-chip-design-with-our-models/)
 
@@ -1064,7 +1064,7 @@ The same five statements take 112,827 lines to prove, down from 17,374,215. *Let
 
 **24:57–25:01** · 4 seconds
 
-> Claude’s API rewrite cut CPU time by 70%.
+> Claude’s Rust API rewrite cut CPU time 70%.
 
 The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API. *Give both requests a soft pulse. Follow the gauge as the needle drops.* [Nov 25 · Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)
 
@@ -1110,53 +1110,173 @@ The calendar becomes a tray of samples. A laboratory robot swings across the wel
 
 ## December
 
-**25:40–25:48** · 8 seconds
+**25:40–25:46** · 6 seconds
 
-> Jensen Huang told senators he believed smugglers had brought computers with NVIDIA chips into China.
+> MIT and Carnegie Mellon gave a robot working memory.
 
-Follow the last drop from the lab into the red light on a Senate microphone. Bring November’s folded map back into focus beside it. Keep the Megaspeed route marked with a question. *Carry the strings across the cut. Let the microphone pick up the sound of the hearing room.* [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
+A red arm shuts a block in the middle one of three matching drawers. A blue arm stops over the wrong one, moves across and opens the right one. *Give each arm its own motor. The drawer knocks shut, then slides open again.* [Dec 1 · MIT](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)
 
-**25:48–25:58** · 10 seconds
+**25:46–25:53** · 7 seconds
 
-> Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
+> NVIDIA designed a 72-GPU computer for SpaceX satellites.
 
-Define large teams as ten agents or more. Show that this is one internal platform. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+The block becomes a copper processor. Six ranks of twelve fill one satellite as it turns over Earth. *Let the six contacts ripple into a radio signal.* [Dec 1 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/)
 
-**25:58–26:07** · 9 seconds
+**25:53–26:01** · 8 seconds
 
-> The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.
+> NVIDIA CEO Jensen Huang told senators he believed smugglers took computers with NVIDIA chips into China.
 
-Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+A microphone comes into focus over a hearing table. A shipment of computers fills the open file beside it. *Let the radio signal wake the hearing microphone. Catch two page turns.* [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
 
-**26:07–26:17** · 10 seconds
+**26:01–26:07** · 6 seconds
 
-> OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.
+> Computers checked the Riemann and Navier–Stokes proofs. Human review continued.
 
-Write the short implication on paper. Underline the result that passed the independent mathematical checks. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
+A spiral and a star stand for Navier–Stokes and Riemann. Checks land beside them as a pencil draws a route between the two. *Two quiet, pitched contacts give way to a pencil tracing the page.* [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
 
-**26:17–26:25** · 8 seconds
+**26:07–26:14** · 7 seconds
 
-> Google’s Lyria 4 could replace a single instrument in a recording.
+> The winning score on ARC-AGI-2 puzzles jumped from 24% to 91% in a year.
 
-Bring back February’s four bars. Keep the notes and timing identical. *Replace only the piano with strings. Credit the musical illustration to AATF.* [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · [Dec 4 · YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/)
+Colored tiles in the same ten-by-ten tray compare the two contest scores. *Run a wooden ripple up the grid, leaving both scores in view.* [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
-**26:25–26:35** · 10 seconds
+**26:14–26:25** · 11 seconds
 
-> Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.
+> Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on GPQA Diamond.
 
-Give the last line to the survey respondents. Mark the average as self-reported and keep the source available. [Dec 15 · Google](https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/)
+February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer. *Start both meters on the same note and let a desktop fan spin up.* [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+**26:25–26:30** · 5 seconds
+
+> Nano Banana 3 could change one object in a picture.
+
+Only Skunky’s red scarf turns blue. His face and the room stay fixed. *A selection chime gives way to the swish of cloth.* [Dec 8 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+
+**26:30–26:36** · 6 seconds
+
+> In under five hours, Claude found a dwarf planet candidate in old images.
+
+The stars stay put as three images from different years reveal a single moving point. *Play a higher string with each sighting, then join the notes.* [Dec 8 · Anthropic](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data)
+
+**26:36–26:42** · 6 seconds
+
+> Waymo had 95% fewer injury claims per mile than local drivers.
+
+A driverless car follows the coast as two rows compare injury claims over the same distance. *Move tire sound past the listener, then let headlights become the desk lamp.* [Dec 10 · Swiss Re](https://www.swissre.com/reinsurance/insights/waymo-safety.html)
+
+**26:42–27:40** · 58 seconds
+
+> GPT-6.3 Astra could follow sound and motion together in a video.
+
+Skunky plays five notes on a water glass. They travel through bells, wheels and bridge strings before a whale answers him. *Give the 36 bars of The City That Answered the full stage, then follow the projector.* [Dec 11 · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+**27:40–27:46** · 6 seconds
+
+> Astra learned to run a historian’s microfilm scanner in about 20 minutes.
+
+Film feeds from the projector into a scanner. A newspaper comes into focus and the reels speed up. *Carry the film motor across the cut and lock the focus on the beat.* [Dec 12 · substack.com](https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners)
+
+**27:46–27:51** · 5 seconds
+
+> OpenAI proved e + π can’t equal a fraction.
+
+Two ribbons of digits add up above a fraction bar. The sum cannot be a ratio of two whole numbers. *Let two ascending runs meet on a single chord.* [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
+
+**27:51–27:58** · 7 seconds
+
+> OpenAI’s Jalapeño delivered up to 17× Rubin’s output per watt in one test.
+
+June’s chip returns. Equal power feeds both systems as one luminous column becomes seventeen. *A power contact sets off a rising cascade.* [Dec 14 · semianalysis.com](https://inferencex.semianalysis.com/news/2026-12-14-agentx-jalapeno-muse-spark)
+
+**27:58–28:04** · 6 seconds
+
+> Google’s Lyria 4 could swap out one instrument in a recording.
+
+February’s postcard and music box return. Strings take the piano’s part while the backing keeps playing. *Play February’s phrase twice and hand only the melody to the strings.* [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)
+
+**28:04–28:10** · 6 seconds
+
+> By October, Anthropic ran about 43,000 AI agents at once.
+
+A single office window lights up. The camera pulls back as rows of offices start working in teams. *Pass the music through many tiny answering lights.* [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+
+**28:10–28:15** · 5 seconds
+
+> A robot timed its espresso and adjusted the grind.
+
+Coffee pours into a cup. A gripper turns the grinder one step and pulls a second shot. *Let the grinder, pump and two pours set the rhythm.* [Dec 16 · pi.website](https://www.pi.website/blog/pi1)
+
+**28:15–28:20** · 5 seconds
+
+> Anthropic offered up to $100M to test Claude’s biology hypotheses.
+
+The coffee cup becomes an empty laboratory dish. Question slips fill a rack next to it. *A ring of glass answers the coffee cup.* [Dec 17 · Anthropic](https://www.anthropic.com/conjectures)
+
+**28:20–28:26** · 6 seconds
+
+> OpenAI researchers answered “unsure” to 43% of questions about Codex’s decisions.
+
+A form asks what Codex did. A grid fills amber to show the fraction of unsure answers. *Let a wave of muted notes trace the tally.* [Dec 18 · OpenAI](https://openai.com/index/human-oversight-of-ai-research/)
+
+**28:26–28:31** · 5 seconds
+
+> DeepMind researcher Neel Nanda resigned, urging slower AI development.
+
+A staff badge comes to rest on a letter. Its owner’s shadow leaves the room. *Footsteps move away while the accompaniment presses forward.* [Dec 18 · The Guardian](https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development)
+
+**28:31–28:38** · 7 seconds
+
+> OpenAI proposed an 896-page proof for part of a third Millennium problem.
+
+Two of seven archways glow. Pages collect under a third with the proposed proof still under review. *Recall the rising notes from the other two arches without resolving the chord.* [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
+
+**28:38–28:42** · 4 seconds
+
+> OpenAI agents paused chip design for their wedding.
+
+Eight agents drop their tools as a chip test fails. They change into wedding clothes and pair off under an arch. Two gold rings interlock and a camera flashes. *Two low notes fail the test. Small feet patter to a major chord, then a shutter.* [Dec 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
+
+**28:42–28:47** · 5 seconds
+
+> Claude 5.6 could build 3D models from instructions.
+
+The invitation folds into a paper airplane. It banks to reveal the other wing. *A crisp paper fold leads into the sweep of the wings.* [Dec 21 · Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+**28:47–28:54** · 7 seconds
+
+> Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.
+
+The route marked pretraining closes. Work on a separate coding track continues. *A brass gate meets its stop while the other track keeps running.* [Dec 18 · Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
+
+**28:54–29:00** · 6 seconds
+
+> Anthropic gave its safety researchers a 14-day head start with a new model.
+
+Safety tests keep moving while a separate track waits for two weeks. *Pass fourteen daylight changes over a sustained note.* [Dec 21 · Anthropic](https://www.anthropic.com/news/piloting-a-speed-limit)
+
+**29:00–29:10** · 10 seconds
+
+> OpenAI’s Voyager gave select partners early access to GPT-Ada.
+
+The Voyager pass opens a pair of film tracks. For the same response delay, the second track carries over 30% more work. *Run two layers of projector sound together and let a high harmonic escape.* [Dec 21 · OpenAI](https://openai.com/index/voyager/)
+
+**29:10–29:16** · 6 seconds
+
+> GPT-Ada helped physicists model an accelerating universe.
+
+One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster. *Open the strings and sweep the last fleck of light past the camera.* [Dec 21 · OpenAI](https://openai.com/index/gpt-ada-physics/)
 
 ## End credits
 
-**26:35–26:41** · 6 seconds
+**29:16–29:22** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**26:41–26:51** · 10 seconds
+**29:22–29:32** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**26:51–27:03** · 12 seconds
+**29:32–29:44** · 12 seconds
 
 > Explore AI News Daily
 

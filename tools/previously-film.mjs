@@ -12,13 +12,14 @@ export const {lead}=timings
 export const pages=article.filter(r=>r.kind==='image').map(({txt})=>'previously/'+txt+'.jpg')
 // A local preview must leave the approved site, offline film and score
 // intact, including when running the two packaging scripts directly.
-const previewSite='working/november/site'
-export const site=process.env.REVIEW_OUTPUT||(process.argv.includes('--november')?previewSite:'working/overture/site')
-const preview=site===previewSite
-export const featureDir=preview?'working/november/film':'working/film'
+const chapter=['november','december'].find(name=>process.argv.includes('--'+name))
+export const site=process.env.REVIEW_OUTPUT||(chapter?'working/'+chapter+'/site':'working/overture/site')
+const preview=site.match(/^working\/(november|december)\/site$/)?.[1]
+export const featureDir=preview?'working/'+preview+'/film':'working/film'
 export const filmFile=join(preview?featureDir:'','AATF-2026-Film.html')
 export const master=join(featureDir,'score.m4a')
-export const credit=()=>readFileSync('art/riemann/credit.txt','utf8').trim()
+export const credit=(december=false)=>['riemann',...(december?['astra']:[])]
+  .map(name=>readFileSync('art/'+name+'/credit.txt','utf8').trim()).join('\n')
 
 // Use the same inventory for the offline proof and the hosted manifest.
 // All other November images are already present in earlier chapters.
@@ -83,7 +84,7 @@ export function joinScore(source,duration){
     throw Error('Check the cut before joining audio')
   const list=['file '+intro,'duration '+end,'file '+body,'inpoint '+resume].join('\n')+'\n'
   // The concat demuxer drops the second input's global attribution.
-  const comment=source==='november/review.m4a'?credit():null
+  const comment=source==='december/review.m4a'?credit(true):source==='november/review.m4a'?credit():null
   execFileSync('ffmpeg',['-v','error','-y','-copyts','-protocol_whitelist','file,pipe','-f','concat','-safe','0',
     '-i','pipe:0','-c:a','copy','-avoid_negative_ts','disabled','-movflags','+faststart',
     ...(comment?['-metadata','comment='+comment]:[]),master],

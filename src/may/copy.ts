@@ -43,9 +43,9 @@ export const news:Shot[]=[
    follow:[3,'Nine mathematicians','checked the proof.'],
    scene:'The circle marks dots one inch from the center of Erdős’s grid. The model found other ways to place the same number of dots in very large sets. The exact maximum remains open.'},
   {at:may.nexus,day:'One day later  ·  May 21, 2026',
-   lines:['DeepMind’s AI','answered',['9 of 353',1.34],'Erdős questions.'],
+   lines:['DeepMind’s','AlphaProof Nexus',['solved 9 of 353',1.16],'Erdős problems.'],
    follow:[4.18,'It also proved 44 of 492','conjectures about','number sequences.'],
-   scene:'The grid lifts off the desk. Each light stands for one mathematical statement. Nine results light up in gold, spanning seven problem numbers. The team used Lean to check the proofs from AlphaProof Nexus. The 44 other results came from a separate set of 492 conjectures.'},
+   scene:'The grid lifts off the desk. Each light stands for one mathematical statement. Nine results light up in gold, spanning seven problem numbers. The team used Lean to check the proofs. The 44 other results came from a separate set of 492 conjectures.'},
   {at:may.hall,day:'Project Glasswing  ·  May 22, 2026',
    lines:['With Mythos, security','teams found over',['10,000 flaws',1.32],'rated high or critical.'],
    follow:[4.42,'Several teams found flaws at','over ten times their usual rate.'],
@@ -56,8 +56,8 @@ export const news:Shot[]=[
   {at:may.book,day:'Research preview  ·  May 28, 2026',
    lines:['Claude Code could run',['hundreds of',1.19],['agents at once',1.19],'in a single session.'],
    scene:'A flock of paper planes flies into Skunky’s newsroom.'},
-  {at:may.book+5.28,day:'Early access  ·  Merged May 14',
-   lines:['Jarred Sumner and','his agents ported','Bun from Zig to Rust',['in 11 days.',1.36]],
+  {at:may.book+5.28,day:'JavaScript runtime  ·  Merged May 14',
+   lines:['Jarred Sumner’s','Claude agents ported','Bun from Zig to Rust',['in 11 days.',1.36]],
    scene:'Paper planes unfold into Rust code as Skunky watches. The new red volume closes beside the original teal Zig book. Jarred Sumner supervised the work. His team merged the rewrite on May 14, before the public preview.'}
 ]
 export const descriptions:[number,string][]=news.map(({at,day,lines,follow,scene})=>[

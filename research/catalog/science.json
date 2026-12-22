@@ -674,7 +674,7 @@
     "month": 12,
     "date": "2026-12-01",
     "title": "MIT and Carnegie Mellon give robots a working memory",
-    "detail": "Researchers taught a small model to remember key details identified by larger vision-language models. In demonstrations a robot could put a block back in a drawer by recalling what it had seen.",
+    "detail": "Researchers taught a small model to remember key details identified by larger vision-language models. In a simulated test, a robot had to recall which of three closed drawers held a block.",
     "why": "Remembering a hidden object’s location is useful when a task outlasts the camera’s view.",
     "source": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
     "archive": "https://news.aatf.ai/?date=2026-12-02&category=research#item-b0dafd7bcfa4",

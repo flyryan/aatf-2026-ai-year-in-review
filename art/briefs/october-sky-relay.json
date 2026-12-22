@@ -1,0 +1,11 @@
+{
+ "prompt": "Isolated object cel on a true transparent alpha background for the 2026 Year in Review animated film. ONE antique scientific signal instrument standing upright, seen straight from the front at table height with only a sliver of its top visible. Symmetrical and wide, roughly 4 units wide by 3 units tall, filling the frame with a small even margin.\n\nPARTS, from bottom to top:\n1. A long low polished dark WALNUT plinth with brass corner caps and four small brass feet. Its flat front face carries three blank engraved brass nameplates, one below each glass dome. Leave all the nameplates completely BLANK.\n2. Standing on the plinth, THREE identical tall clear glass domes in ornate brass collars, evenly spaced: left, center, right. The domes are EMPTY and see-through, with crisp highlights on the glass.\n3. TWO straight horizontal clear GLASS TUBES at the same height joining left dome to center dome and center dome to right dome. The tubes are EMPTY, dark and see-through, with brass couplings at each end.\n4. Behind the center dome one slender ornate brass column rises well above the domes and ends in a round flat brass MOUNTING PLATE facing the viewer. The plate is EMPTY: a plain recessed disc of darker, unpolished brass with exactly four small EMPTY screw holes near its rim. Nothing is attached to it. The mounting plate is the highest and most noticeable point of the machine.\n\nMatch the hand-inked, painterly 2D cel-animated world of the reference frames exactly: warm antique brass, dark walnut, fine sepia ink linework of varied weight, rich watercolor-gouache shading, warm lamplight from the left. Premium feature film animation cel.\n\nMust NOT appear: any eye, lens, camera, light bulb, glowing light, sparks, liquid, wires, letters, numbers, symbols, labels, characters, animals, table, floor, cast shadow, background or border.",
+ "refs": [
+  "masters/october-sky-study.png",
+  "masters/october-bell.png"
+ ],
+ "ratio": "4:3",
+ "resolution": "2K",
+ "transparent": true,
+ "width": 1280
+}

@@ -1,0 +1,11 @@
+{
+ "prompt": "Isolated object cel on a true transparent alpha background for the 2026 Year in Review animated film. ONE round antique brass WATCHING EYE instrument, like a ship's porthole crossed with a pocket telescope lens, seen EXACTLY straight from the front, perfectly circular and centered, filling the frame with a small even margin.\n\nPARTS: a thick polished brass outer ring with fine engraved graduation marks, a knurled inner focusing ring, and four small round slotted brass SCREWS set evenly at the top left, top right, bottom left and bottom right of the outer ring. At the very top a small round jewel lamp in a brass bezel, its glass dark green and UNLIT. Inside the rings the lens is a plain, smooth, very dark navy glass disc that fills about 58 percent of the total diameter, with one soft curved window highlight near its upper left edge. NO pupil, NO iris, NO pattern inside the glass.\n\nMatch the hand-inked, painterly 2D cel-animated world of the reference frames exactly: warm antique brass, dark walnut, fine sepia ink linework of varied weight, rich watercolor-gouache shading, warm lamplight from the left. Premium feature film animation cel.\n\nMust NOT appear: letters, numbers, a pupil, an iris, eyelids, a stand, a handle, a chain, glow, cast shadow, floor, background or border.",
+ "refs": [
+  "masters/october-sky-dome.png",
+  "masters/october-bell.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true,
+ "width": 512
+}

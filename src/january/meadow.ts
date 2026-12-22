@@ -1,4 +1,4 @@
-import {C,sheet,tint,ease,mix,spot,oval,paint,TAU} from '../overture/paint.ts'
+import {type C,sheet,tint,ease,mix,spot,oval,paint,TAU} from '../overture/paint.ts'
 import {Lens,lane,widthAt,cliff} from './lens.ts'
 import {rand} from '../stage/math.ts'
 

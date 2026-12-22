@@ -9,7 +9,8 @@ const comps=['allegro','andante','vivace']
 const {sets,cels}=JSON.parse(await readFile('art/september/layers.json','utf8'))
 const prior=JSON.parse(await readFile('art/september/usage.json','utf8'))
 const requested=process.argv.slice(2)
-const masters=prior.masters.filter(m=>['flight','reservoir','dome','witness','emissary','stack','look-in','portrait','vires','drawers'].includes(m.name.substring(10)))
+// Keep the receipt for the first glass study, which the DNA scene replaced.
+const masters=prior.masters.filter(m=>['blown','flight','reservoir','dome','witness','emissary','stack','look-in','portrait','vires','drawers'].includes(m.name.substring(10)))
 for(const path of ['art/september','public/september'])await mkdir(path,{recursive:true})
 for(const slug of [...studies,...comps,...sets,...cels]){
   const id='september-'+slug,source='working/masters/'+id

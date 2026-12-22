@@ -180,7 +180,10 @@ function chapter(month,start,end){
   const barTime=bar=>start+bar*score.beats*60/score.bpm
   if(score&&(score.start!==start||(score.duration?start+score.duration:barTime(score.bars))!==end||score.shots.length!==shots.length))
     throw Error(months[month]+' score and outline differ')
-  const reports=records.filter(r=>r.month===month).sort((a,b)=>a.date.localeCompare(b.date))
+  // A December candidate stays out of both the reel and the optional
+  // reading list until it has an actual AI News Daily item.
+  const reports=records.filter(r=>r.month===month&&(month!==12||
+    r.archive.some(url=>/^https:\/\/news\.aatf\.ai\/\?date=\d{4}-\d\d-\d\d&category=\w+#item-[a-f0-9]+$/.test(url)))).sort((a,b)=>a.date.localeCompare(b.date))
   const index=new Map(reports.map(r=>[r.id,r]))
   const used=new Set(['tabs'])
   let time=start
@@ -247,6 +250,15 @@ if(february){
     .replace(/    <div id="chapterNotes">[\s\S]*?(?=\n    <\/div>\n  <\/dialog>)/,()=>sections.join('\n'))
     .replace('./src/january/player.ts','./src/'+slug+'/player.ts')
   if(!result.includes(all[active]))throw Error('Missing '+months[active])
+  if(slug==='december'){
+    result=result.replace('    <div id="reader">',`    <button data-listen aria-haspopup="dialog">
+      <svg viewBox="0 0 48 32" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 14v4m7-8v12m7-17v22m7-16v10m7-18v26m7-19v12m7-8v4"/></svg>
+      <span><strong>How it’s made</strong>Inside Astra’s score</span>
+    </button>
+    <div id="reader">`)
+      .replace('<button id="info"','<button data-listen aria-haspopup="dialog">How it’s made</button>\n        <button id="info"')
+      .replace('<dialog id="notes"', '<dialog id="making" aria-label="The City That Answered listening room"><div data-room></div></dialog>\n  <dialog id="notes"')
+  }
   if(may){
     const tilt=readFileSync('src/may/tilt.html','utf8')
     result=result.replace('    <div id="bar"',()=>tilt+'    <div id="bar"')

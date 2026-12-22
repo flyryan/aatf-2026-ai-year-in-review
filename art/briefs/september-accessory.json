@@ -1,0 +1,8 @@
+{
+  "prompt": "One isolated animation cel for a hand-inked 2D animated feature, in the painterly style, dark ink contour, warm highlights and teal light of the reference frames. Truly transparent background.\n\nSUBJECT: a single SMALL folded PROTEIN imagined as a blown-glass sculpture and based on how scientists draw protein structures. It is made of three plump coiled ribbon helices, like short fat springs, bundled closely side by side and joined by two short rounded loops, with one small curved flat ribbon wrapped around their base. It forms one compact upright bean shape, simple and rounded.\n\nMATERIAL: translucent warm amber and rose glass with pale gold edges and clean curved highlights, thin dark brown ink outlines, a faint soft light inside.\n\nCOMPOSITION: seen three-quarter from the front, filling about 75 percent of a square frame, the whole form inside the frame with clear margin.\n\nMUST NOT APPEAR: spikes, spines, knobs on stalks, radial arms, tentacles, a ball covered in bumps, anything like a virus, microbe, flower, jellyfish or sea creature. No DNA, no text, no labels, no second object, no floor, no shadow on a background, no frame.",
+  "refs": ["masters/september-reservoir.png"],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1024
+}

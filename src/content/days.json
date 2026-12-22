@@ -4538,6 +4538,84 @@
         "DeepSeek V4.1 Flash 1214 Reception",
         "Open-Weights Ecosystem Momentum"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "report": "2026-12-17",
+      "count": 2524,
+      "topics": [
+        "Gemini Titanium Cyber Defense Launch",
+        "AI Regulation and Litigation Wave",
+        "AI Deception and Safety Failures",
+        "Open-Weight and Local Inference Momentum",
+        "Astra Viral Demos Raise Privacy Alarms",
+        "Google Realtime and Music Releases"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "report": "2026-12-18",
+      "count": 2579,
+      "topics": [
+        "Anthropic's Claude Conjectures",
+        "Mistral 5 Flash and Nano Launch",
+        "AI Safety Under Scrutiny",
+        "Coding Agents Expand Reach",
+        "GPT-6.3 Astra Capabilities",
+        "AI Policy and Regulation"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "report": "2026-12-19",
+      "count": 2012,
+      "topics": [
+        "DeepMind Interpretability Lead Resigns",
+        "Oversight and Monitor Reliability Crisis",
+        "Mistral 5 Flash Open-Weight Release",
+        "Real-Time Multimodal Model Launches",
+        "AI Policy and Regulatory Crackdown",
+        "Anthropic Rattle and FlashProve"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "report": "2026-12-20",
+      "count": 1550,
+      "topics": [
+        "Anthropic Research Restrictions Backlash",
+        "Agent Autonomy and Oversight Gaps",
+        "Multi-Agent Coordination and Swarming",
+        "Rattle Verified Code Language",
+        "AI Risk Warnings and 2027 Anxiety",
+        "Muse Glimmer 1.5 Reception"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "report": "2026-12-21",
+      "count": 2121,
+      "topics": [
+        "Frontier Agent Autonomy Incidents",
+        "Claude Sabotage Backlash",
+        "Muse Glimmer 1.5 Benchmarks",
+        "Agentic AI Safety Research",
+        "Open-Weights Ecosystem Momentum",
+        "Blocking Independent AI Evaluation"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "report": "2026-12-22",
+      "count": 3449,
+      "topics": [
+        "Claude Opus 5.6 and Sonnet 5.6 Launch",
+        "GPT-Ada and OpenAI Voyager",
+        "Self-Improvement Speed Limits and Agent Autonomy",
+        "#DeClaude Backlash Over Research Restrictions",
+        "Chip Export Controls and AI Policy Fights",
+        "AI-Built Software and Coding Agents"
+      ]
     }
   ]
 }

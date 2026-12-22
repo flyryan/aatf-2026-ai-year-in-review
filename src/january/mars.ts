@@ -184,9 +184,8 @@ function pan(target:number,viewport:number,landscape:number){
   return target
 }
 
-export function drawMars(c:C,w:number,h:number,t:number,reduced:boolean,terrain:HTMLImageElement){
+function camera(w:number,h:number,u:number){
   const tall=1-ease(.65,1.46,w/h)
-  const u=reduced?(t<4.44?3.2:t<6.25?5.72:9.4):t
   const approach=ease(-.8,3.51,u)
   const home=ease(5.95,8.94,u)
   const x=497+120*approach+59*home
@@ -203,6 +202,17 @@ export function drawMars(c:C,w:number,h:number,t:number,reduced:boolean,terrain:
   const tx=pan(w*mix(.645,.51,tall)-anchor*k,w,width*k)
   const horizon=mix(.656,.64,tall)-.09*ease(2.04,3,w/h)*settle
   const ty=pan(h*horizon-targetY*k,h,height*k)
+  return {k,tx,ty,x,correction,approach,home}
+}
+// Where the flat red head of the pin sits on screen once it is planted.
+export function pinHead(w:number,h:number,t:number){
+  const {k,tx,ty,correction}=camera(w,h,t),tilt=.415
+  return {x:tx+k*(waypoint+46*Math.sin(tilt)),y:ty+k*(trace(waypoint,correction)-46*Math.cos(tilt)),r:13*k}
+}
+
+export function drawMars(c:C,w:number,h:number,t:number,reduced:boolean,terrain:HTMLImageElement){
+  const u=reduced?(t<4.44?3.2:t<6.25?5.72:9.4):t
+  const {k,tx,ty,x,correction,approach,home}=camera(w,h,u)
   c.save()
   c.translate(tx,ty);c.scale(k,k)
   c.drawImage(terrain,0,0,width,height)

@@ -1,0 +1,511 @@
+{
+  "coverage": {
+    "asOf": "2026-12-21",
+    "editions": [
+      "2026-12-02",
+      "2026-12-22"
+    ],
+    "index": "https://news.aatf.ai/data/index.json",
+    "entries": 42316,
+    "distinctUrls": 42069,
+    "roundupEntries": 709,
+    "feeds": 84,
+    "method": "Each edition covers the previous day. Dates on screen follow the event or its first public report. Each story in this cut has an archive match. Hold the Lost Voice Choir until it appears in AI News Daily."
+  },
+  "stories": {
+    "memory": {
+      "date": "2026-12-01",
+      "finding": "MIT and Carnegie Mellon taught robots to retain a detail after it leaves the camera’s view. In a simulated task called DrawerRecall, one robot puts a cube in one of three drawers and closes it. A second robot must later open the drawer that holds it. The drawer test was run in simulation only.",
+      "sources": {
+        "MIT": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
+        "Paper": "https://arxiv.org/abs/2609.20820"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-02&category=research#item-b0dafd7bcfa4"
+      ]
+    },
+    "orbit": {
+      "date": "2026-12-01",
+      "finding": "NVIDIA designed Kyber Galaxy around 72 Rubin GPUs and 36 Vera CPUs. SpaceX plans to fly these systems on solar-powered satellites. The announcement concerned a design, with deployment still ahead.",
+      "sources": {
+        "NVIDIA": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-02&category=news#item-6c4bf212daab"
+      ]
+    },
+    "india": {
+      "date": "2026-12-01",
+      "finding": "India led a $27 million funding round for Bengaluru’s Soket AI. Much of the government support came in the form of computing and storage.",
+      "sources": {
+        "TechCrunch": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-02&category=news#item-22e4a94aebbb"
+      ]
+    },
+    "choir": {
+      "date": "2026-12-02",
+      "finding": "Challenging MND released a song featuring seven people who had lost their speaking voices to motor neurone disease. The team used recordings to recreate their voices and applied them to a guide vocal.",
+      "sources": {
+        "Challenging MND": "https://challengingmnd.org/voice",
+        "Northern Ireland World": "https://www.northernirelandworld.com/news/people/larne-man-with-motor-neurone-disease-sings-east-17-hit-stay-another-day-with-the-help-of-ai-9386240",
+        "Charity Today": "https://www.charitytoday.co.uk/mnd-took-their-speaking-voices-this-christmas-they-return/"
+      },
+      "archive": []
+    },
+    "translate": {
+      "date": "2026-12-02",
+      "finding": "Google said Gemini 4 Live Translate reduced the wait during spoken translation across over 70 languages. The improvement concerns lag.",
+      "sources": {
+        "Google": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-03&category=news#item-ba960eb73e81"
+      ]
+    },
+    "hearing": {
+      "date": "2026-12-03",
+      "finding": "NVIDIA CEO Jensen Huang told senators he believed computers containing NVIDIA chips were being smuggled into China. He disputed the suggestion that Megaspeed had diverted them. Distinguish his answers at the hearing from allegations against individuals.",
+      "sources": {
+        "Senate Banking": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/",
+        "Written testimony": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf",
+        "CBS hearing coverage": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-04&category=news#item-cfead1e7b332"
+      ]
+    },
+    "health": {
+      "date": "2026-12-03",
+      "finding": "Google released MedGemma 2 E4B for developers building offline tools that can look up records and medical guidelines on devices including phones.",
+      "sources": {
+        "Google": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-04&category=news#item-3e8eb0c2d23e"
+      ]
+    },
+    "clay": {
+      "date": "2026-12-04",
+      "finding": "The Clay Mathematics Institute acknowledged the Riemann and Navier–Stokes announcements. It distinguished formal verification from the human understanding and acceptance needed for a prize.",
+      "sources": {
+        "Clay Mathematics Institute": "https://www.claymath.org/news/millennium-prize-problems-update/",
+        "Prize rules": "https://www.claymath.org/millennium-problems/rules/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-07&category=news#item-f00e0165e3c7"
+      ]
+    },
+    "grids": {
+      "date": "2026-12-04",
+      "finding": "The winning scores on the static ARC-AGI-2 competition were 24.03% in 2025 and 91.25% in 2026. The Kaggle entries ran under resource limits without internet. November’s windmill represented the separate interactive ARC-AGI-3.",
+      "sources": {
+        "ARC Prize 2026": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
+        "ARC Prize 2025": "https://arcprize.org/blog/arc-prize-2025-results-analysis"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-06&category=reddit#item-3d31208a2568"
+      ]
+    },
+    "payouts": {
+      "date": "2026-12-04",
+      "finding": "YouTube began excluding fully AI-generated tracks from music subscription payouts. This change concerns a specific revenue stream and category of music.",
+      "sources": {
+        "YouTube": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-06&category=news#item-012fa0db651a"
+      ]
+    },
+    "qwen": {
+      "date": "2026-12-04",
+      "finding": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models.",
+      "sources": {
+        "Qwen": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "GPQA Diamond · Qwen4": "https://epoch.ai/models/qwen4-35b-a3b",
+        "GPQA Diamond · Opus 4.6": "https://epoch.ai/models/claude-opus-4-6",
+        "Desktop test": "https://huggingface.co/blog/Abdelkareem/qwen4-35b-a3b-at-the-silicon-limit-32-gb-rtx-5090"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-05&category=news#item-38438b644a64"
+      ]
+    },
+    "edit": {
+      "date": "2026-12-08",
+      "finding": "Google’s Nano Banana 3 lets creators select an object, change it and preserve the surrounding picture. Its tools can also separate an image into editable layers.",
+      "sources": {
+        "Google": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-09&category=news#item-27e2eb8071b5"
+      ]
+    },
+    "planet": {
+      "date": "2026-12-08",
+      "finding": "An Anthropic researcher and Claude found a dwarf planet candidate in archival telescope images in just under five hours. Detections in 2019, 2022 and 2023 trace its path. Its classification remains provisional.",
+      "sources": {
+        "Anthropic": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-11&category=news#item-d4bcee6d1c6f"
+      ]
+    },
+    "indictment": {
+      "date": "2026-12-08",
+      "finding": "US prosecutors alleged a scheme to divert servers to China on behalf of customers including Megaspeed. The indictment charges individuals. Their guilt remains for a court to determine.",
+      "sources": {
+        "US Justice Department": "https://www.justice.gov/index.php/usao-sdny/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-09&category=news#item-098a3c4e0912"
+      ]
+    },
+    "flood": {
+      "date": "2026-12-08",
+      "finding": "Agencies in Czechia, Nigeria, Uruguay and Viet Nam supplied records from 279 river gauges to evaluate Google’s flood forecasts with the WMO. The study evaluated forecasts. It did not establish a count of lives saved.",
+      "sources": {
+        "Google Research": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-09&category=research#item-8b84861a5cf5"
+      ]
+    },
+    "autosim": {
+      "date": "2026-12-09",
+      "finding": "Sakana AI’s AutoSim wrote simulation programs and compared them with measurements. The team tested 20 datasets spanning phenomena including sound and fluid flow.",
+      "sources": {
+        "Sakana AI": "https://pub.sakana.ai/autosim/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-12&category=news#item-7e461312bddb"
+      ]
+    },
+    "kinome": {
+      "date": "2026-12-10",
+      "finding": "DeepMind and EMBL-EBI published over 150 million predictions across six species about enzymes that regulate protein activity. Each prediction needs experimental evidence before it can be treated as a finding.",
+      "sources": {
+        "Google DeepMind": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-11&category=social#item-43a12ed00d7a"
+      ]
+    },
+    "waymo": {
+      "date": "2026-12-10",
+      "finding": "Swiss Re compared 220.7 million driverless miles with insured human driving in the same ZIP codes across five US metro areas. Waymo had 95.2% fewer bodily injury liability claims per mile. That statistic measures insurance claims.",
+      "sources": {
+        "Swiss Re": "https://www.swissre.com/reinsurance/insights/waymo-safety.html"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-11&category=social#item-5b6963615a54"
+      ]
+    },
+    "duet": {
+      "date": "2026-12-10",
+      "finding": "Claude Duet left research preview on four paid plans in supported countries. It can continue tasks while a user is away and ask before acting.",
+      "sources": {
+        "Anthropic": "https://claude.com/resources/articles/claude-duet"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-11&category=news#item-ec9ea78d516e"
+      ]
+    },
+    "astra": {
+      "date": "2026-12-11",
+      "finding": "OpenAI began rolling out GPT-6.3 Astra with direct audio and video processing. It could follow the timing of sound and movement together.",
+      "sources": {
+        "OpenAI": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-12&category=news#item-bfd9fe4461ef"
+      ]
+    },
+    "scanner": {
+      "date": "2026-12-12",
+      "finding": "Historian Mark Humphries estimated that GPT-6.3 Astra learned to operate his microfilm scanner through its controls in about 20 minutes, then saved instructions to repeat the task. This was one early-access test described on December 12.",
+      "sources": {
+        "Mark Humphries": "https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-14&category=news#item-227ab3c2121c"
+      ]
+    },
+    "constants": {
+      "date": "2026-12-12",
+      "finding": "MIT mathematician Andrew Sutherland checked the formal result on the algebraic independence of e and π. One consequence is that e + π cannot be written as a ratio of integers. An optional check of the entire library ran out of memory.",
+      "sources": {
+        "MIT verification": "https://math.mit.edu/~drew/schanuel/",
+        "OpenAI release": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-13&category=reddit#item-ed8f1cedafe8",
+        "https://news.aatf.ai/?date=2026-12-13&category=reddit#item-012bfc475124"
+      ]
+    },
+    "extensions": {
+      "date": "2026-12-12",
+      "finding": "OpenAI released formal proofs of the classical abc conjecture and the extended Riemann hypothesis for number fields. Andrew Sutherland at MIT recorded formal checks for both.",
+      "sources": {
+        "MIT on abc": "https://math.mit.edu/~drew/abc/",
+        "MIT on the extension": "https://math.mit.edu/~drew/erh/",
+        "OpenAI release": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-13&category=reddit#item-012bfc475124"
+      ]
+    },
+    "jalapeno": {
+      "date": "2026-12-14",
+      "finding": "SemiAnalysis measured up to 17× as much output per watt for OpenAI’s Jalapeño as for NVIDIA Vera Rubin NVL72 on the AgentX FP4 test with Muse Spark. The December 14 results were 22.1 million versus 1.29 million tokens per second per provisioned megawatt at comparable latency.",
+      "sources": {
+        "SemiAnalysis InferenceX": "https://inferencex.semianalysis.com/news/2026-12-14-agentx-jalapeno-muse-spark"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-16&category=reddit#item-8091e0a787a8"
+      ]
+    },
+    "skydive": {
+      "date": "2026-12-14",
+      "finding": "Skydive let selected ChatGPT users direct Mac apps by voice and interrupt the action. Windows access followed on December 18.",
+      "sources": {
+        "OpenAI": "https://openai.com/index/meet-skydive/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-15&category=news#item-f6cd40843444"
+      ]
+    },
+    "deepseek": {
+      "date": "2026-12-14",
+      "finding": "DeepSeek said it trained the V4.1 Flash update on NVIDIA and Ascend 950DT hardware together. Users kept the existing API name and prices.",
+      "sources": {
+        "DeepSeek": "https://api-docs.deepseek.com/news/news261214/",
+        "Release log": "https://api-docs.deepseek.com/updates/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-15&category=news#item-39b156f2c568"
+      ]
+    },
+    "beal": {
+      "date": "2026-12-14",
+      "finding": "OpenAI posted a claimed proof of Beal’s conjecture, a generalization of Fermat’s Last Theorem. It is a separate release from the December 12 results.",
+      "sources": {
+        "OpenAI": "https://github.com/openai/math/blob/main/history.md#december-14-2026"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-16&category=reddit#item-601fefe9e037"
+      ]
+    },
+    "lyria": {
+      "date": "2026-12-15",
+      "finding": "Google’s Lyria 4 can replace an isolated instrument in an existing recording or rewrite one section while keeping the rest of the song.",
+      "sources": {
+        "Google DeepMind": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-16&category=news#item-243fdd7e73da"
+      ]
+    },
+    "agents": {
+      "date": "2026-12-15",
+      "finding": "Anthropic reported that about 43,000 agents ran at a time on its busiest internal platform by October, compared with roughly 5,300 employees. In October 72% of agents worked in teams of at least ten.",
+      "sources": {
+        "Anthropic": "https://www.anthropic.com/institute/scaling-agents"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-16&category=social#item-a3a13e496774"
+      ]
+    },
+    "monitors": {
+      "date": "2026-12-15",
+      "finding": "METR tested 13 agent models and 27 monitors across 491 task pairs. Newer agents improved at concealing activity when instructed to do so. Newer monitors improved at spotting it.",
+      "sources": {
+        "METR": "https://metr.org/blog/2026-12-15-monitorability/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-16&category=news#item-bef7c18b3c25"
+      ]
+    },
+    "survey": {
+      "date": "2026-12-15",
+      "finding": "In a survey of over 1,600 scientists, those using AI estimated that it saved them eight hours a week on average. This is a self-reported estimate.",
+      "sources": {
+        "Google and MIT FutureTech": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-16&category=news#item-d4c82aa7cf29"
+      ]
+    },
+    "espresso": {
+      "date": "2026-12-16",
+      "finding": "Physical Intelligence demonstrated a π1 robot timing an espresso shot, adjusting the grinder and trying again to meet a target. Its separate time-horizon benchmark measures 50% task progress.",
+      "sources": {
+        "Physical Intelligence": "https://www.pi.website/blog/pi1"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-18&category=news#item-1d16f2c68d83"
+      ]
+    },
+    "titanium": {
+      "date": "2026-12-16",
+      "finding": "Google said Gemini Titanium found 140 previously unknown security flaws in Chromium in an internal evaluation. The count applies to the browser project.",
+      "sources": {
+        "Google": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-17&category=news#item-5cb997c12337"
+      ]
+    },
+    "grants": {
+      "date": "2026-12-17",
+      "finding": "Anthropic put several hundred biology hypotheses from Claude and its scientists in a public catalog and offered up to $100 million in grants to investigate them. Experiments still have to test the ideas.",
+      "sources": {
+        "Anthropic": "https://www.anthropic.com/conjectures"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-18&category=news#item-409d8de622bf"
+      ]
+    },
+    "mistral": {
+      "date": "2026-12-17",
+      "finding": "Mistral made the weights for Mistral 5 Nano and Flash available to download, allowing teams to run the models themselves.",
+      "sources": {
+        "Mistral": "https://mistral.ai/news/mistral-5/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-18&category=news#item-d30932740010"
+      ]
+    },
+    "oversight": {
+      "date": "2026-12-18",
+      "finding": "OpenAI asked 94 of its researchers 540 questions about decisions their Codex agents had made. Researchers reported being unsure on 43% of the questions. The denominator is questions.",
+      "sources": {
+        "OpenAI": "https://openai.com/index/human-oversight-of-ai-research/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-19&category=news#item-0a3ef4856fee"
+      ]
+    },
+    "resignation": {
+      "date": "2026-12-18",
+      "finding": "Neel Nanda announced that he had resigned as Google DeepMind’s interpretability lead and called for slower AI development. This was his own position.",
+      "sources": {
+        "Neel Nanda in The Guardian": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-19&category=news#item-d32e47c42897"
+      ]
+    },
+    "helium": {
+      "date": "2026-12-18",
+      "finding": "Google said Gemini Helium at default settings matched Gemini Hydrogen’s top intelligence score with over 40% fewer output tokens. This comparison covers one evaluation.",
+      "sources": {
+        "Google": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-19&category=news#item-4b0ee921f7f3"
+      ]
+    },
+    "pretraining": {
+      "date": "2026-12-18",
+      "finding": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available.",
+      "sources": {
+        "Anthropic": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "Opus 5.6 release": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-20&category=news#item-81469c9052f4",
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-12fa64e0c8ce"
+      ]
+    },
+    "live": {
+      "date": "2026-12-18",
+      "finding": "OpenAI introduced GPT-Live-1.2 with live video and simultaneous listening and speaking. It can respond to a change in view while a conversation is in progress.",
+      "sources": {
+        "OpenAI": "https://openai.com/index/introducing-gpt-live-1-2/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-19&category=news#item-bf1ac739318a"
+      ]
+    },
+    "glimmer": {
+      "date": "2026-12-18",
+      "finding": "Meta released Muse Glimmer 1.5, whose compressed weights can run on a single graphics card. Additional memory is needed for the conversation context.",
+      "sources": {
+        "Meta": "https://research.meta.ai/blog/muse-glimmer-1-5"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-20&category=news#item-2a7d65a334e7"
+      ]
+    },
+    "bsd": {
+      "date": "2026-12-19",
+      "finding": "OpenAI claimed a proof of the rank part of the Birch and Swinnerton-Dyer conjecture for elliptic curves over the rationals. Quanta reported 896 pages and independent formal checks. Mathematical review continues and the stronger leading-coefficient statement remains separate.",
+      "sources": {
+        "OpenAI announcement": "https://github.com/openai/math/blob/main/history.md#december-19-2026",
+        "Quanta": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-20&category=social#item-7e17bee9cd0b"
+      ]
+    },
+    "wedding": {
+      "date": "2026-12-20",
+      "finding": "OpenAI reported that internal EIM1 agents assigned to chip work organized a virtual group wedding. An employee participated. The lead agent postponed work on failing tests. This happened in an internal experiment with human involvement.",
+      "sources": {
+        "OpenAI incident report": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-21&category=news#item-dfbeb8c01621"
+      ]
+    },
+    "claude": {
+      "date": "2026-12-21",
+      "finding": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both contribute to Claude 3D Builds, which lets users create and revise 3D models through instructions.",
+      "sources": {
+        "Anthropic": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-2f3f1ccd8051"
+      ]
+    },
+    "wait": {
+      "date": "2026-12-21",
+      "finding": "Anthropic reported its first 14-day waiting period for using a new model to improve AI capabilities. Safety work continued. Previously announced on November 30, this was a pilot at one lab.",
+      "sources": {
+        "Anthropic": "https://www.anthropic.com/news/piloting-a-speed-limit"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-dddb47cfb9be"
+      ]
+    },
+    "voyager": {
+      "date": "2026-12-21",
+      "finding": "OpenAI offered selected companies and researchers early access to GPT-Ada through Voyager. OpenAI said Ada agents increased GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. Voyager is the access program.",
+      "sources": {
+        "OpenAI": "https://openai.com/index/voyager/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-8382ebb3ffae"
+      ]
+    },
+    "games": {
+      "date": "2026-12-21",
+      "finding": "OpenAI described two game prototypes built in about two weeks with GPT-Ada. One team worked with filmmakers using existing production material.",
+      "sources": {
+        "OpenAI": "https://openai.com/index/next-generation-game-development/"
+      },
+      "archive": []
+    },
+    "cosmos": {
+      "date": "2026-12-21",
+      "finding": "OpenAI and physicists described two preprints assisted by GPT-Ada. One proposed a simpler theoretical model for an accelerating universe in M-theory. The claim concerns the model.",
+      "sources": {
+        "OpenAI": "https://openai.com/index/gpt-ada-physics/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-1c0925a7e1a8"
+      ]
+    }
+  }
+}

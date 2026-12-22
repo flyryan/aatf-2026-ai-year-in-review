@@ -61,17 +61,20 @@ def frames(p):
           // Check the crest of the glow once all 181 lights are on.
           // Impact sparks deliberately switch on at contact. Check the
           // frames on either side here, then sample the contact below.
+          // At 227 the camera is at full speed between the two rooms. A
+          // finer step leaves out its own movement and shows only a jump.
           const seams=[169,...boardExit,173,173.78,...wingPasses,175.55,175.86,176,179,184,187.264,189,189.13,
                        193.87,194.35,197,198.12,205.61,207,209.4,
                        211.2,213,214.7,215.46,215.83,216,216.38,217,217.42,218,223.60,224.14,224.84,225.1,225.285,225.35,
-                       226.46,227,227.32,230.5799,230.5801,231.04,231.72,232.08,
-                       232.24,233.477,234.13,234.55,234.87,235.19].map(t=>delta(draw(t-.00001),draw(t)))
+                       226.46,226.64,227,227.32,227.34,230.5799,230.5801,231.04,231.72,232.08,
+                       232.24,233.477,234.13,234.55,234.87,235.19].map(t=>delta(draw(t-(t===227?1e-6:1e-5)),draw(t)))
           // At half opacity a minute time step can round the entire
           // overlay up one 8-bit value. Check the fade itself at film
           // speed, including its midpoint, for dark flashes or reversals.
-          const ink=draw(227)
+          // Reduced motion keeps the fade. The full cut pans instead.
+          const ink=draw(227,true)
           const ramp=(duration,n)=>{
-            const distance=i=>delta(ink,draw(227+duration*i/n))
+            const distance=i=>delta(ink,draw(227+duration*i/n,true))
             const full=distance(n)
             const values=Array.from({length:n+1},(_,i)=>distance(i)/full)
             return full>5&&Math.abs(values[n/2]-.5)<.05&&

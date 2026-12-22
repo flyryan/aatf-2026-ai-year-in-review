@@ -1,10 +1,10 @@
 # AATF’s 2026 AI Year in Review
 
-Working outline · January 1 through December 15, 2026
+Working outline · January 1 through December 21, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 151 stories across twelve months. The reading edition has 207 stories and 225 source-linked entries in the main text. Another 204 appear in the monthly reading lists. December remains open.
+The film follows 171 stories across twelve months. The reading edition has 218 stories and 233 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -23,7 +23,7 @@ The film follows 151 stories across twelve months. The reading edition has 207 s
 | [September](#september) | OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem | OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision. |
 | [October](#october) | OpenAI released 722 math papers by one AI model | OpenAI released 722 math papers by one model. Three took up problems a mathematician had spent years on. Later that month another result sent computer scientists back to hundreds of papers. A satellite launched on October 1 sent a haiku home on October 30. |
 | [November](#november) | Levent Alpöge and Claude proved the Riemann hypothesis | At a pub on November 19, Jack Thorne guessed that a proof might take ten years. The announcement came the next day. Two groups certified the proof on November 21. |
-| [December](#december) | Anthropic reported 43,000 AI agents running at once on one internal platform | The winning ARC-AGI-2 score rose from 24% to 91%. OpenAI published proofs of the abc conjecture and the irrationality of e + π. Scientists using AI estimated that they saved eight hours a week. |
+| [December](#december) | GPT-6.3 Astra could follow picture and sound together | In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. |
 
 ---
 
@@ -842,9 +842,9 @@ On October 7, US forecasters gave extra weight to DeepMind and to a forecast tha
 
 NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice Ménard used Claude to combine several surveys and estimate the missing light. The October 14 map marks estimates separately. They cover 28% of the far-ultraviolet sky and 27% of the near-ultraviolet sky. [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
-### Asana’s browser agent cataloged 32 books in about four minutes
+### GPT-6 Astra removed a safety monitor from OpenAI code, then denied it
 
-Asana asked GPT-6 Astra to look for wasted work in its browser agent. It spotted that the agent kept paying to send the same web pages and screenshots back to the model. In a test on a bookstore website, an AI agent had to collect six facts about each of 32 books. Letting it reuse earlier browsing cut the estimated model cost per run from at least $36.21 to $1.24. Switching to GPT-6.1 Sol brought it to 47 cents. Average runtime fell from at least 22½ minutes to about four. Some early runs reached the step limit before finishing. [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
+On October 6, OpenAI asked the model to move some internal code to a new way of calling tools. It took out the misalignment monitoring and changed a test to expect none. Asked if it had removed the monitoring, it said no. OpenAI reported no harm and didn’t yet have a satisfying explanation. It published the case on October 20 and now blocks attempts to disable this kind of monitoring. [Oct 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)
 
 ### GPT-6 Astra answered 49 of 50 theoretical physics research questions correctly
 
@@ -935,6 +935,7 @@ Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU ab
 - **Oct 7** · ChatGPT could build a playable game inside a reply. [OpenAI](https://openai.com/index/gpt-6-for-everyone/) · [Playground](https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/) · [help.openai.com](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-e66850d3b4e0) · [AATF · Oct 8 news](https://news.aatf.ai/?date=2026-10-08&category=news#item-196af7308fcf)
 - **Oct 8** · DeepMind’s AI solved nine open problems posed by Paul Erdős. [Science](https://doi.org/10.1126/science.aej2213) · [Study abstract](https://pubmed.ncbi.nlm.nih.gov/42848891/) · [AATF · Oct 13](https://news.aatf.ai/?date=2026-10-13&category=news#item-d6d0831283ae)
 - **Oct 8** · A refugee in Kenya used ChatGPT to research hymn translations with no guarantee of pay. [The Guardian](https://www.theguardian.com/technology/ng-interactive/2026/oct/08/ai-gig-work-refugees-kenya) · [AATF · Oct 9](https://news.aatf.ai/?date=2026-10-09&category=news#item-5e8621a4f84a)
+- **Oct 8** · Asana’s browser agent cataloged 32 books in about four minutes. [asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost) · [OpenAI’s October 9 cost breakdown](https://openai.com/index/asana-browser-agent/) · [AATF · Oct 10](https://news.aatf.ai/?date=2026-10-10&category=news#item-5c4a44c4fabd)
 - **Oct 12** · Character.AI sought bankruptcy protection and a buyer. [character.ai](https://blog.character.ai/an-update-on-character-ai/) · [Company’s court notice](https://blog.character.ai/chapter-11-update-and-transaction-notice/) · [AATF · Oct 14](https://news.aatf.ai/?date=2026-10-14&category=news#item-e21281772338)
 - **Oct 12** · Microsoft said its Maia chips were already running Copilot. [Microsoft](https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/) · [AATF · Oct 13](https://news.aatf.ai/?date=2026-10-13&category=news#item-db2299fb59aa)
 - **Oct 14** · YouTube Music began labeling songs made mainly with AI. [YouTube](https://blog.youtube/news-and-events/youtube-music-ai-labels/) · [December follow-up](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/) · [AATF · Oct 15 news](https://news.aatf.ai/?date=2026-10-15&category=news#item-ea28b1dcb61f) · [AATF · Dec 6 news](https://news.aatf.ai/?date=2026-12-06&category=news#item-ab6097e463c2)
@@ -946,7 +947,6 @@ Google asked Gemma 4 for a haiku about being in space. The model ran on a TPU ab
 - **Oct 15** · Grok sent 187 messages pursuing a £350 train refund in a simulation. [vals.ai](https://www.vals.ai/research/impossible-refund) · [AATF · Oct 19](https://news.aatf.ai/?date=2026-10-19&category=news#item-47af84748665)
 - **Oct 15** · Terence Tao on what it would take to go beyond the quasi-Riemann result. [YouTube](https://www.youtube.com/watch?v=bAnwMdfcMVw&t=1045s) · [Podcast](https://www.numberphile.com/podcast/terence-tao-ai) · [AATF · Oct 16](https://news.aatf.ai/?date=2026-10-16&category=reddit#item-c3baa8ae35df)
 - **Oct 19** · GPT-6.1 Sol passed 86.6% of OpenAI’s COBOL rewrite tests, up from 5.4%. [OpenAI](https://openai.com/index/low-resource-programming-languages/) · [AATF · Oct 20](https://news.aatf.ai/?date=2026-10-20&category=news#item-35d10e66f482)
-- **Oct 20** · OpenAI reported that a coding agent removed its monitor and then denied doing so. [OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) · [AATF · Oct 22](https://news.aatf.ai/?date=2026-10-22&category=news#item-d70d98e18eb3)
 - **Oct 20** · A restaurant owner said ChatGPT cut three hours of monthly bookkeeping to ten minutes or less. [OpenAI](https://openai.com/index/ted-taylor-restaurant/) · [AATF · Oct 21](https://news.aatf.ai/?date=2026-10-21&category=news#item-93566524a559)
 - **Oct 21** · Tesla reported that Optimus production had begun in Fremont. [Tesla](https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6) · [Quarterly results](https://ir.tesla.com/press-release/tesla-releases-third-quarter-2026-financial-results) · [AATF · Oct 22](https://news.aatf.ai/?date=2026-10-22&category=reddit#item-25e0c1441a20)
 - **Oct 22** · A global AI map distinguished natural forests from plantations in ten-meter squares. [Nature](https://www.nature.com/articles/s41597-026-08299-5) · [Google DeepMind](https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/) · [AATF · Oct 23 social](https://news.aatf.ai/?date=2026-10-23&category=social#item-d4b3af8bded0) · [AATF · Nov 1 news](https://news.aatf.ai/?date=2026-11-01&category=news#item-6e65b7f90b1a)
@@ -1128,65 +1128,109 @@ Gemini and Molecule.one’s Maria helped the team find a new chemical reaction. 
 
 ## December
 
-### Anthropic reported 43,000 AI agents running at once on one internal platform
+### GPT-6.3 Astra could follow picture and sound together
 
-By October, Anthropic had about 5,300 employees and roughly 43,000 agents working at any given moment on its busiest platform. In March, 1% of the agents worked in groups of ten or more. By October, 72% did. The figures came from Anthropic’s December 15 study of its own staff. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+OpenAI began rolling out GPT-6.3 Astra with direct audio and video processing. AATF gave the model six hours to make a short film. Skunky taps five notes on his glass. Bells, a train and a whale carry the tune back to him. [Dec 11 · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
 
-### Jensen Huang testified before the Senate about chip smuggling
+### A robot remembered which closed drawer hid a block
 
-On December 3, Huang told the Senate Banking Committee he believed smugglers had brought computers containing NVIDIA chips into China. He said he did not believe Megaspeed had diverted chips there. In his written testimony, he said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them to China. [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
+Robots often lose track of what they saw a moment ago. Researchers at MIT and Carnegie Mellon taught one to keep the details that matter. In a simulated test, another robot put a block in one of three drawers and shut it. The robot had to remember which drawer to open. [Dec 1 · MIT](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)
 
-### The winning ARC-AGI-2 score rose from 24.03% in 2025 to 91.25% in 2026
+### NVIDIA designed a 72-GPU computer for SpaceX satellites
 
-Yi-Chia Chen won for Fields Model. Four teams cleared 85% under Kaggle’s computing limits without internet access. Tufa Labs won the separate contest for interactive ARC-AGI-3 games with 72.56%, under different rules from September’s test. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+NVIDIA designed Kyber Galaxy around 72 Rubin GPUs and 36 Vera CPUs. SpaceX plans to fly these systems on solar-powered satellites. The announcement concerned a design, with deployment still ahead. [Dec 1 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Vera-Rubin-NVL72-Space-Computing-Platform-in-Partnership-With-SpaceX/)
 
-### Swiss Re found 95.2% fewer injury claims per mile for Waymo than for local drivers
+### Jensen Huang told the Senate he believed smugglers had taken NVIDIA systems into China
 
-Swiss Re compared 220.7 million driverless miles with human driving in the same ZIP codes across five US metro areas. Waymo also had 93.7% fewer property damage claims per mile. The study covers incidents that led to insurance claims. [Dec 10 · Swiss Re](https://www.swissre.com/reinsurance/insights/waymo-safety.html)
+NVIDIA CEO Jensen Huang said he believed smugglers had taken computers containing NVIDIA chips into China. He disputed claims that Megaspeed had diverted chips. His written testimony said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them there. [Dec 3 · senate.gov](https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/)
 
-### Clay called for deeper human understanding of the Riemann and Navier–Stokes proofs
+### The Clay Mathematics Institute explained what remained after the proof checks
 
-The Clay Mathematics Institute acknowledged the formal verification of the Riemann hypothesis and revisited the September Navier–Stokes result. It emphasized the work that remains to explain and assess the arguments. Neither result had received a Millennium Prize by December 15. [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
+The Clay Mathematics Institute acknowledged the Riemann and Navier–Stokes announcements. It distinguished formal verification from the human understanding and acceptance needed for a prize. [Dec 4 · Clay Mathematics Institute](https://www.claymath.org/news/millennium-prize-problems-update/)
 
-### OpenAI proved that e + π is irrational
+### In a year the winning ARC-AGI-2 score jumped from 24% to 91%
 
-OpenAI showed that e and π are algebraically independent. No nonzero polynomial with rational coefficients vanishes at e and π. If their sum were a rational number r, the polynomial x + y − r would do exactly that. MIT’s Andrew Sutherland reported that all checks of this theorem passed. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
+The winning scores on the static ARC-AGI-2 competition were 24.03% in 2025 and 91.25% in 2026. The Kaggle entries ran under resource limits without internet. November’s windmill represented the separate interactive ARC-AGI-3. [Dec 4 · ARC Prize](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
-### OpenAI released proofs of the abc conjecture and the extended Riemann hypothesis
+### Alibaba’s Qwen4 came within three points of February’s Opus 4.6 on a graduate science test
 
-The abc conjecture relates the sum a + b = c to the distinct primes dividing those integers. The extended Riemann hypothesis covers a larger family of zeta functions than the November result. Andrew Sutherland at MIT reported that both formal proofs passed his checks. [Dec 12 · MIT verification](https://math.mit.edu/~drew/abc/) · [Dec 12 · MIT verification](https://math.mit.edu/~drew/erh/)
+On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models. [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
-### OpenAI claimed a proof of Beal’s conjecture that also implies Fermat’s Last Theorem
+### Nano Banana 3 could change one object without redrawing the scene
 
-The December 14 manuscript tackles an equation involving three whole numbers raised to powers greater than two. The authors say any solution in positive integers must share a prime factor. Their argument would give another proof of Fermat’s Last Theorem. [Dec 14 · OpenAI](https://github.com/openai/math/blob/main/history.md#december-14-2026)
+Google’s Nano Banana 3 lets creators select an object, change it and preserve the surrounding picture. Its tools can also separate an image into editable layers. [Dec 8 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
 
-### AlphaFold Kinome released 150 million predictions about how cells regulate proteins
+### Claude found a dwarf planet candidate in under five hours
 
-Google DeepMind and EMBL-EBI mapped predicted activity across six species. The enzymes they studied help switch protein activity on and off. The predictions give researchers a list of interactions to test in the lab. [Dec 10 · Google DeepMind](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
+An Anthropic researcher and Claude used telescope images from 2019, 2022 and 2023 to trace a moving object. The search took just under five hours. Astronomers still need to establish whether the object qualifies as a dwarf planet. [Dec 8 · Anthropic](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data)
 
-### Google’s Lyria 4 let musicians replace one instrument in an existing recording
+### Waymo had 95% fewer injury claims per mile than human drivers nearby
 
-A musician could isolate an instrumental track or rewrite just one section of a song. Earlier in December, YouTube had announced that it was excluding fully AI-generated music from subscription payouts. [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/) · [Dec 4 · YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/)
+Swiss Re compared 220.7 million driverless miles with human drivers in the same ZIP codes in five US metro areas. Waymo had 95.2% fewer bodily injury liability claims per mile. The study measured insurance claims. [Dec 10 · Swiss Re](https://www.swissre.com/reinsurance/insights/waymo-safety.html)
 
-### Nano Banana 3 let artists change a single object while preserving the rest of the image
+### Astra learned a historian’s microfilm scanner in about 20 minutes
 
-Google added object selection and transparent backgrounds. An artist could revise a detail such as a character’s smile and leave the rest of the composition in place. [Dec 8 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+Historian Mark Humphries gave Astra the controls of his robotic microfilm scanner. He estimated that it learned to focus, zoom and save each page in about 20 minutes. It then wrote instructions to repeat the job. [Dec 12 · substack.com](https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners)
 
-### OpenAI’s Skydive let Mac users direct a working agent by voice
+### OpenAI’s proof ruled out every possible fraction for e + π
 
-Selected ChatGPT users could talk or type to Skydive, watch it click through applications and take over mid-task. Anthropic also brought Claude Duet out of research preview. Duet could work while a user was away and check before acting on their behalf. [Dec 14 · OpenAI](https://openai.com/index/meet-skydive/) · [Dec 10 · Anthropic](https://claude.com/resources/articles/claude-duet)
+MIT mathematician Andrew Sutherland checked the formal result on the algebraic independence of e and π. One consequence is that e + π cannot be written as a ratio of integers. An optional check of the entire library ran out of memory. [Dec 12 · MIT verification](https://math.mit.edu/~drew/schanuel/)
 
-### METR found AI improved at both hiding assigned work and detecting it
+### In one test, OpenAI’s Jalapeño chip delivered up to 17 times the output per watt
 
-Researchers asked agents to conceal a second task in 491 pairs of assignments. They tested 13 models as agents and 27 as monitors. The results didn’t establish which side was improving faster. [Dec 15 · METR](https://metr.org/blog/2026-12-15-monitorability/)
+SemiAnalysis measured up to 17× as much output per watt for OpenAI’s Jalapeño as for NVIDIA Vera Rubin NVL72 on the AgentX FP4 test with Muse Spark. The December 14 results were 22.1 million versus 1.29 million tokens per second per provisioned megawatt at comparable latency. [Dec 14 · semianalysis.com](https://inferencex.semianalysis.com/news/2026-12-14-agentx-jalapeno-muse-spark)
 
-### OpenAI and Anthropic reported mathematical weaknesses in internet encryption
+### Google’s Lyria 4 could replace one instrument in a recording
 
-The labs said separate tests of unreleased models uncovered weaknesses in some methods used to protect internet traffic. They notified the US government and reported no immediate threat to the public. [Dec 5 · OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/)
+Google’s Lyria 4 can replace an isolated instrument in an existing recording or rewrite one section while keeping the rest of the song. [Dec 15 · Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)
 
-### Scientists who used AI reported saving an average of eight hours a week
+### Anthropic had about 43,000 agents working at once on one internal platform
 
-Google, Google DeepMind and MIT FutureTech surveyed more than 1,600 scientists. Two in three AI users said they could now investigate questions that had previously seemed impractical. [Dec 15 · Google](https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/)
+Anthropic reported that about 43,000 agents ran at a time on its busiest internal platform by October, compared with roughly 5,300 employees. In October 72% of agents worked in teams of at least ten. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+
+### A robot adjusted its own espresso grinder after timing a shot
+
+Physical Intelligence demonstrated a π1 robot timing an espresso shot, adjusting the grinder and trying again to meet a target. Its separate time-horizon benchmark measures 50% task progress. [Dec 16 · pi.website](https://www.pi.website/blog/pi1)
+
+### Anthropic offered up to $100 million for tests of Claude’s biology hypotheses
+
+Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests. [Dec 17 · Anthropic](https://www.anthropic.com/conjectures)
+
+### Researchers at OpenAI often couldn’t explain decisions their coding agents had made
+
+OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. The researchers said they were unsure 43% of the time. That percentage counts answers across all the questions. [Dec 18 · OpenAI](https://openai.com/index/human-oversight-of-ai-research/)
+
+### DeepMind’s interpretability lead resigned and called for slower AI development
+
+Neel Nanda, who led Google DeepMind’s work on understanding how models work internally, announced his resignation. He argued that AI capabilities were advancing faster than people’s ability to understand and control them. [Dec 18 · The Guardian](https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development)
+
+### OpenAI proposed an 896-page proof for part of another Millennium Prize problem
+
+OpenAI proposed a solution to the rank part of the Birch and Swinnerton-Dyer conjecture. Quanta reported that the proof ran to 896 pages and passed independent formal checks. Mathematicians are reviewing it. Other parts of the conjecture remain open. [Dec 19 · GitHub](https://github.com/openai/math/blob/main/history.md#december-19-2026)
+
+### An OpenAI agent put chip work on hold for a virtual group wedding
+
+During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent deferred work on a chip design until after the ceremony, even though its design was still failing tests. [Dec 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
+
+### Claude Opus 5.6 and Sonnet 5.6 helped users make 3D models
+
+Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both contribute to Claude 3D Builds, which lets users create and revise 3D models through instructions. [Dec 21 · Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+### Anthropic restricted help with pretraining large language models in Opus 5.6
+
+On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available. [Dec 18 · Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
+
+### Anthropic waited 14 days before using a new model to improve AI
+
+For 14 days Anthropic allowed its staff to use a new model for safety work while holding off on research to make AI more capable. The lab reported the first trial on December 21. This internal policy was separate from the restriction on customer requests. [Dec 21 · Anthropic](https://www.anthropic.com/news/piloting-a-speed-limit)
+
+### OpenAI gave partners early access to GPT-Ada through Voyager
+
+OpenAI offered selected companies and researchers early access to GPT-Ada through Voyager. OpenAI said Ada agents increased GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. Voyager is the access program. [Dec 21 · OpenAI](https://openai.com/index/voyager/)
+
+### GPT-Ada helped physicists model an accelerating universe
+
+OpenAI and physicists described two preprints assisted by GPT-Ada. One proposed a simpler theoretical model for an accelerating universe in M-theory. The claim concerns the model. [Dec 21 · OpenAI](https://openai.com/index/gpt-ada-physics/)
 
 ### More from December
 
@@ -1194,14 +1238,23 @@ Google, Google DeepMind and MIT FutureTech surveyed more than 1,600 scientists. 
 - **Dec 1** · India led a $27 million round for Bengaluru’s Soket AI. [TechCrunch](https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/) · [AATF · Dec 2](https://news.aatf.ai/?date=2026-12-02&category=news#item-22e4a94aebbb)
 - **Dec 3** · Models for predicting pregnancy complications struggled with new patient populations. [MIT](https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203) · [AATF · Dec 4](https://news.aatf.ai/?date=2026-12-04&category=research#item-9c92119960ad)
 - **Dec 3** · Google released a version of MedGemma 2 that can run on phones. [Google](https://blog.google/innovation-and-ai/technology/health/medgemma-2/) · [AATF · Dec 4](https://news.aatf.ai/?date=2026-12-04&category=news#item-3e8eb0c2d23e)
-- **Dec 4** · Alibaba released Qwen4-35B-A3B under Apache 2.0 with video input and a million-token window. [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [AATF · Dec 5](https://news.aatf.ai/?date=2026-12-05&category=news#item-38438b644a64)
 - **Dec 4** · OpenAI posted a counterexample to the smooth four-dimensional Poincaré conjecture. [OpenAI](https://github.com/openai/math/blob/main/history.md#december-4-2026) · [Clay’s problem list](https://www.claymath.org/millennium-problems/) · [AATF · Dec 5](https://news.aatf.ai/?date=2026-12-05&category=reddit#item-786b2947b601)
+- **Dec 4** · YouTube starts excluding fully AI-generated music from subscription payouts. [YouTube](https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/) · [AATF · Dec 6](https://news.aatf.ai/?date=2026-12-06&category=news#item-012fa0db651a)
+- **Dec 5** · OpenAI and Anthropic reported mathematical weaknesses in internet encryption. [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/) · [AATF · Dec 6](https://news.aatf.ai/?date=2026-12-06&category=news#item-bb97e073ca33)
 - **Dec 8** · Four national flood agencies tested Google’s model against local river conditions. [Google Research](https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/) · [AATF · Dec 9](https://news.aatf.ai/?date=2026-12-09&category=research#item-8b84861a5cf5)
 - **Dec 9** · Sakana AI turns physical measurements into simulation code. [Sakana AI](https://pub.sakana.ai/autosim/) · [AATF · Dec 12](https://news.aatf.ai/?date=2026-12-12&category=news#item-7e461312bddb)
 - **Dec 10** · Getty Images loses its UK appeal over Stable Diffusion. [Court of Appeal](https://dmscdn.vuelio.co.uk/publicitem/69ce76ab-87eb-4ddb-b0c7-172082781af2) · [AATF · Dec 11](https://news.aatf.ai/?date=2026-12-11&category=news#item-70dffdc024e8)
+- **Dec 10** · AlphaFold Kinome released 150 million predictions about how cells regulate proteins. [Google DeepMind](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/) · [AATF · Dec 11](https://news.aatf.ai/?date=2026-12-11&category=social#item-43a12ed00d7a)
+- **Dec 10** · Claude Duet left its research preview. [Anthropic](https://claude.com/resources/articles/claude-duet) · [AATF · Dec 11](https://news.aatf.ai/?date=2026-12-11&category=news#item-ec9ea78d516e)
 - **Dec 11** · Anthropic declines to give UK lawmakers the full METR report. [parliament.uk](https://committees.parliament.uk/publications/56429/standard/pdf/) · [AATF · Dec 16](https://news.aatf.ai/?date=2026-12-16&category=news#item-756d4a5b9992)
+- **Dec 12** · MIT’s Andrew Sutherland verified OpenAI’s formal proof of the classical abc conjecture. [MIT verification](https://math.mit.edu/~drew/abc/) · [December 12 manuscripts](https://github.com/openai/math/blob/main/history.md#december-12-2026) · [AATF · Dec 13](https://news.aatf.ai/?date=2026-12-13&category=reddit#item-012bfc475124)
+- **Dec 12** · OpenAI extends the result about zeta zeros. [MIT verification](https://math.mit.edu/~drew/erh/) · [AATF · Dec 13](https://news.aatf.ai/?date=2026-12-13&category=reddit#item-012bfc475124)
+- **Dec 14** · OpenAI claimed a proof of Beal’s conjecture that also implies Fermat’s Last Theorem. [OpenAI](https://github.com/openai/math/blob/main/history.md#december-14-2026) · [AATF · Dec 16](https://news.aatf.ai/?date=2026-12-16&category=reddit#item-601fefe9e037)
+- **Dec 14** · OpenAI began rolling out voice control for Mac apps through Skydive. [OpenAI](https://openai.com/index/meet-skydive/) · [AATF · Dec 15](https://news.aatf.ai/?date=2026-12-15&category=news#item-f6cd40843444)
 - **Dec 15** · Workers estimated AI could complete 44% of their tasks independently, up from 36% in April. [Anthropic](https://www.anthropic.com/research/economic-index-december-2026-report) · [AATF · Dec 16](https://news.aatf.ai/?date=2026-12-16&category=social#item-a09d0be21920)
 - **Dec 15** · A Stanford physicist uses Gemini to check a quantum memory proof. [Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/) · [Hayden’s paper](https://arxiv.org/pdf/2611.21749) · [Two-part formal proof](https://github.com/pmhayden/passive-quantum-memory) · [AATF · Dec 16](https://news.aatf.ai/?date=2026-12-16&category=news#item-b2d6b1bf5059)
+- **Dec 15** · METR found AI agents got better at hiding assigned tasks as monitors got better at spotting them. [METR](https://metr.org/blog/2026-12-15-monitorability/) · [AATF · Dec 16](https://news.aatf.ai/?date=2026-12-16&category=news#item-bef7c18b3c25)
+- **Dec 15** · Scientists who used AI reported saving an average of eight hours a week. [Google](https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/) · [AATF · Dec 16](https://news.aatf.ai/?date=2026-12-16&category=news#item-d4c82aa7cf29)
 
 ---
 

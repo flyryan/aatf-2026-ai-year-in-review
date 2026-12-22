@@ -1,4 +1,4 @@
-import {C,Point,Paints,ease,mix,windowed,paint,spot,tint,oval,pulse} from './paint.ts'
+import {type C,type Point,type Paints,ease,mix,windowed,paint,spot,tint,oval,pulse} from './paint.ts'
 import {pencil} from './hands.ts'
 
 // All registration points below use the 1000-unit desk composition. The shoulder

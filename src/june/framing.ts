@@ -64,7 +64,10 @@ export function horizon(w:number,h:number,t:number){
 export const watchRadius=(w:number,h:number)=>w/h<1.12?Math.min(.362*w,.244*h):Math.min(.204*w,.325*h)
 
 export function bezel(w:number,h:number,t:number){
-  const small=w/h<1.12,x=w*(small?.5:.698),y=h*(small?.622:.519)
+  const small=w/h<1.12,x=w*(small?.5:.698)
+  // On a phone the crown swings up as the watch grows. Lower it clear of
+  // the reviewers' line before that line appears.
+  const y=h*(small?.622+.031*ease(37.6,41.2,t):.519)
   const main=watchRadius(w,h)*(1-.148*ease(35.25,37.52,t)+.092*ease(39.32,42.64,t))
   return {x,y,main,r:main/341}
 }

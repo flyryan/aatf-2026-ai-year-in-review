@@ -15,12 +15,12 @@ export function sunPoint(w:number,h:number,t:number):Point{
 
 // One view down the river for both stories. The distant city, the
 // hospital facade and the deck clear the lens at different depths.
-function dusk(c:C,w:number,h:number,t:number,image:HTMLImageElement){
+function dusk(c:C,w:number,h:number,t:number,image:HTMLImageElement,up:number){
   const tall=portrait(w,h),pan=tilt(t)
   const width=Math.min(1065,Math.max(tall?326:766,w/h*502))*(1-.057*ease(181,199,t))
   const height=width*h/w
   const center=mix(529,465,pan)-12*Math.sin(.24*(t-180))
-  const frame={w,h,width,left:center-width*.5,top:336-height*((tall?.78:.788)-.235*pan)}
+  const frame={w,h,width,left:center-width*.5,top:336-height*((tall?.78:.788)-.235*pan+.55*up)}
   set(c,frame,image,'#061528')
   c.save()
   c.globalCompositeOperation='screen'
@@ -87,9 +87,10 @@ function scan(c:C,t:number,a:Art,phone:boolean,space:number){
   c.restore()
 }
 
-export const city:Shot=(c,w,h,t,a)=>{
+// October looks back up from the hospital by the same tilt, in reverse.
+export function city(c:C,w:number,h:number,t:number,a:Art,_low=false,up=0){
   const tall=portrait(w,h)
-  dusk(c,w,h,t,a.city)
+  dusk(c,w,h,t,a.city,up)
   const [x,y]=sunPoint(w,h,t)
   const size=Math.min(w*(tall?.953:.549),h*(tall?.506:.841))/310
   if(y+size*194>0){
@@ -102,10 +103,10 @@ export const city:Shot=(c,w,h,t,a)=>{
   const cy=tall?mix(.562,.598,ease(.48,.99,w/h)):.371
   const k=h*((1.058-cy)/285)*(1+.068*close)
   const crossX=w*(tall?.43:.641)-close*k*10
-  const crossY=h*(cy+(1-tilt(t))*1.1)-close*k*9
+  const crossY=h*(cy+(1-tilt(t)+up)*1.1)-close*k*9
   c.save();c.translate(crossX,crossY);c.scale(k,k);c.translate(-300,-165)
   c.drawImage(source(a.ward),0,0,600,450)
   scan(c,t,a,tall,w/k)
   c.restore()
-  onWatch(c,w,h,t,a.nightwatch,tall)
+  c.save();c.translate(0,h*1.1*up);onWatch(c,w,h,t,a.nightwatch,tall);c.restore()
 }

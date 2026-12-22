@@ -24,11 +24,11 @@ For the phone movie, add `--portrait` to the renderer and the Python check. The 
 
 The optional `--pdf` flag uses uv and Python 3.12 to generate a printable outline under `working/october/output/pdf/`. A `section` heading starts a new page with up to five scenes. The PDF uses the same frames and links as the interactive outline. Select a scene title to open the source. Review notes stay private. If the movie, timings, copy or catalog change, the next HTML build hides the old PDF link until you regenerate it.
 
-Run `npm run review:notes` to start the optional local receiver. Only one instance is needed. Reload the outline to merge any notes saved in this browser while the receiver was stopped. To test the full workflow against a temporary receiver and a fresh Chrome profile, run `npm run review:guide:check`. The smaller tests run in `npm test` without a video.
+Run `npm run review:notes` to start the optional local receiver. Use one receiver per active review. Reload the outline to merge any notes saved in this browser while the receiver was stopped. To test the full workflow against a temporary receiver and a fresh Chrome profile, run `npm run review:guide:check`. The smaller tests run in `npm test` without a video.
 
 ## Reading review notes
 
-The receiver binds to `127.0.0.1:48326`. Only a local guide with the matching key can read and write `working/feedback/october.json`. Keep the generated HTML and `working/feedback/` private. They are ignored by Git and excluded from the public film. Only saved notes go to the receiver.
+October and November each use `127.0.0.1:48326`. December uses `127.0.0.1:48327` so it can run alongside an earlier review. Only a local guide with the matching key can read and write `working/feedback/october.json`. Keep the generated HTML and `working/feedback/` private. They are ignored by Git and excluded from the public film. Only saved notes go to the receiver.
 
 Read entries where `deleted` is false. `time` and `offset` are milliseconds within the reviewed film and the identified scene, respectively. `cut` identifies the MP4. The outline keeps the original time and uses the stable scene ID and offset to find the corresponding moment after a recut. An earlier note is still readable if its scene is gone. Avoid editing the JSON by hand because the browser merges updates by note ID and modification time.
 
@@ -52,3 +52,20 @@ npm run november:guide:check
 For the 1080 × 1920 phone movie, add `--portrait` to the renderer and both Python checks. Both orientations use 60 fps. The guide uses the landscape movie, `AATF-2026-November-Only.mp4`. Open `AATF-2026-November-Scenes.html` beside it. The printable outline lives in `working/november/output/pdf/`. To save notes locally, run `npm run review:notes -- november`. The private notes file is `working/feedback/november.json`.
 
 Each entry in `art/november/guide.json` needs `title`, `detail` and a thumbnail time `at` in seconds from the start of the scene. The Riemann sequence fills one 170-second entry with its own captions. Without `section` headings the printer groups up to four scenes per page by date. To choose page breaks, add a `section` title to the first scene of each page and use up to five scenes per page.
+
+## December
+
+Build the [December stereo master](../../art/december/README.md#rebuilding-the-sound) and both [Astra insert prints](../../art/astra/README.md) first. Keep the 57.6-second cuts beside the project files. The renderer uses the live scene code on each side and copies the approved shots in between.
+
+```sh
+npm run december:render
+python3 tests/december-prints.py
+npm run december:guide
+npm run december:guide:check
+npm run december:render -- --portrait
+python3 tests/december-prints.py --portrait
+```
+
+For a sound or chapter-only revision, run the render commands again with `--remux` and repeat the checks. For an interrupted render with unchanged picture code and art, `--reuse` keeps each finished stretch of the film. Omit that flag after changing the animation.
+
+Open `AATF-2026-December-Scenes.html` beside `AATF-2026-December-Only.mp4`. Use **N** to pause and write at any moment. To save notes directly to the project, run `npm run review:notes -- december` locally. The browser can also export the notes. The printable outline in `working/december/output/pdf/` includes the source of each story.

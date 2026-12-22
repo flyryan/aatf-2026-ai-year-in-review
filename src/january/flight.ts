@@ -1,4 +1,4 @@
-import {C,Paints,paint,tint,oval,spot,ease,mix,keys,windowed,type,pulse} from '../overture/paint.ts'
+import {type C,type Paints,paint,tint,oval,spot,ease,mix,keys,windowed,type,pulse} from '../overture/paint.ts'
 import {head,Gaze} from '../overture/face.ts'
 import {chest,writingArm,readingArm} from '../overture/arms.ts'
 import {Squadron} from './planes.ts'

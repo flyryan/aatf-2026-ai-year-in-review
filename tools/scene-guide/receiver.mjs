@@ -7,7 +7,6 @@ import {resolve,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {merge} from './notes.mjs'
 
-export const port=48326
 export function project(name,folder=resolve('working/feedback')){
   if(!/^[a-z0-9-]{1,48}$/.test(name))throw Error('Invalid guide name')
   mkdirSync(folder,{recursive:true,mode:0o700})
@@ -16,7 +15,10 @@ export function project(name,folder=resolve('working/feedback')){
   catch(e){if(e.code!=='EEXIST')throw e}
   const key=readFileSync(keyFile,'utf8')
   if(!/^[0-9a-f]{64}$/.test(key))throw Error('Invalid local key')
-  return {path,key,url:'/'+name}
+  // Keep the earlier guides on their original endpoint. The December
+  // reviewer can stay open beside November without sharing a listener.
+  const port=name==='december'?48327:48326
+  return {path,key,url:'/'+name,port}
 }
 
 export function receiver({path,key,url}){
@@ -65,5 +67,5 @@ export function receiver({path,key,url}){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const target=project(process.argv[2]??'october')
-  receiver(target).listen(port,'127.0.0.1',()=>console.log('Saving review notes to',target.path))
+  receiver(target).listen(target.port,'127.0.0.1',()=>console.log('Saving review notes to',target.path))
 }

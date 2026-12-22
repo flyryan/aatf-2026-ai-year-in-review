@@ -30,10 +30,10 @@ function chin(d:number){
   return line
 }
 
-function gaze(c:C,t:number,down:number,shine:number){
+function gaze(c:C,t:number,down:number,shine:number,blinks:number[]){
   // The eyelids lead the turn, and the pupil starts looking up at Enter
   // while the nose is still pointing at the keyboard.
-  const close=Math.max(...[.936,4.47,5.304,8.78].map(x=>windowed(t,x-.085,x-.019,x+.049,x+.153)))
+  const close=Math.max(...[.936,4.47,5.304,8.78,...blinks].map(x=>windowed(t,x-.085,x-.019,x+.049,x+.153)))
   const lid=1-close
   c.save()
   c.globalAlpha=Math.min(1,down*7+close*12)
@@ -98,18 +98,19 @@ function smile(c:C,down:number){
   paint(c,'M637 306 Q660 303 674 280 M665 279 Q677 277 687 285',null,2.9,'#291819')
 }
 
-export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,cold:number,behind?:(c:C)=>void,readLeft=0){
+export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,cold:number,behind?:(c:C)=>void,readLeft=0,
+  perk=0,blinks:number[]=[]){
   const down=windowed(t,.812,1.19,4.4,4.86)
   const look=windowed(t,.826,1.06,4.28,4.61)
   const lift=keys(t,[[0,0],[4.3,0],[4.55,-.013],[4.88,.037],[5.37,.01],[6.7,.017],[8.32,.034],[10.8,.017]])
   // On the wider reading shot the page is beyond the left edge of the
   // keyboard. Follow the blink with a deeper nod around the scarf.
-  const angle=-.103*down+lift+.006*Math.sin(2.94*t)-.145*readLeft
+  const angle=-.103*down+lift+.006*Math.sin(2.94*t)-.145*readLeft+.052*perk
   c.save();c.clip(aboveScarf)
   c.drawImage(source(empty),0,0,1000,562.5)
   behind?.(c)
   paint(c,'M710 356 L700 331 L842 285 L844 343Z','#28252b')
-  c.translate(769+lift*72-4.2*readLeft,336+1.34*Math.sin(t*2.6)+1.72*down+3.4*readLeft)
+  c.translate(769+lift*72-4.2*readLeft-5*perk,336+1.34*Math.sin(t*2.6)+1.72*down+3.4*readLeft-2.4*perk)
   c.rotate(angle);c.translate(-769,-336)
   c.clip(head)
   if(readLeft>0)c.clip(readingCollar)
@@ -117,7 +118,7 @@ export function watch(c:C,t:number,room:HTMLImageElement,empty:HTMLImageElement,
   jaw.lineTo(920,364);jaw.lineTo(920,39);jaw.lineTo(555,39);jaw.lineTo(555,311)
   jaw.lineTo(630,310);jaw.closePath();c.clip(jaw)
   drawRoom(c,room)
-  gaze(c,t,look,.83*cold+.47*pulse(t,5,.49))
+  gaze(c,t,look,.83*cold+.47*pulse(t,5,.49),blinks)
   smile(c,down)
   c.globalAlpha=.148*cold
   spot(c,602,260,134,191,'#99ceff','#c5e2ff00')

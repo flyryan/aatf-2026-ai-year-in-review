@@ -26,7 +26,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const mobile=w/h<1.12,stripe=t>=105&&t<113,music=t>=113&&t<121,puzzle=t>=121
   const index=Math.max(0,shots.findLastIndex(s=>t>=s.at))
   const shot=shots[index]
-  const start=shot.at+(index===0?.28:0)
+  const start=shot.at+(index===0?.46:0)
   const end=shots[index+1]?.at??140
   const visibility=low?1:ease(start,start+.31,t)*(1-ease(end-.27,end-.025,t))
   const mobileSize=Math.min(w*.0585,h*.0357)
@@ -40,7 +40,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   if(mobile){
     // At the fastest part of the pullback the tickets run under the
     // credit. Keep the dark field through that line, then taper it off.
-    const base=mobileSize*(stripe?10.52:music||puzzle?8.77:8.52)
+    const base=mobileSize*(stripe?11.66:music||puzzle?8.77:8.52)
     const bottom=y+base+(size*10.64-base)*reveal
     c.fillStyle=tint(c,0,0,0,bottom,tone+'fe',tone+'ee',tone+'d7',tone+(stripe?'cf':'bd'),tone+'00')
     c.fillRect(0,0,w,bottom)

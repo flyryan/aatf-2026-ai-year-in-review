@@ -115,6 +115,19 @@ export function reveal(c:C,layer:C,x:number,y:number,u:number,width=.08){
     layer.fillStyle=g;layer.fillRect(0,0,w,h);layer.restore()
   }
   c.drawImage(layer.canvas,0,0)
+  if(u<1)kindle(c,x,y,u,width)
+}
+// A small aperture shows only a dark scrap of the next picture. Open it as
+// a point of light and let the picture resolve as the light spreads.
+function kindle(c:C,x:number,y:number,u:number,width:number){
+  const {width:w,height:h}=c.canvas,m=Math.min(w,h)
+  const radius=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))*u*(1+width)
+  const light=1-ease(.04*m,.165*m,radius)
+  if(light<=0)return
+  const r=1.9*radius+.012*m
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha*=light
+  spot(c,x,y,r,r,'#fff8e4','#ffeec2f2','#ffdc93a6','#ffbd5a38','#ffab3c00')
+  c.restore()
 }
 
 export function cross(c:C,layer:C,x:number,y:number,u:number){

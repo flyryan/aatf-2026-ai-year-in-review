@@ -5,12 +5,13 @@ import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels,observatory} from '../src/october/art.ts'
 import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit} from './previously-film.mjs'
 import { chromium } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const editions=['opening','january','february','march','april','may','june','july','august','september','october','november']
+const editions=['opening','january','february','march','april','may','june','july','august','september','october','november','december']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
 const included=editions.slice(1,editions.indexOf(cut)+1)
 const review=cut!=='opening'
@@ -27,12 +28,15 @@ const bundle=film?join(featureDir,'release'):'working/'+media+'/release'
 if(site!=='working/overture/site'&&site!=='working/'+media+'/site')throw Error('Unexpected REVIEW_OUTPUT')
 const dest=name=>join(site,name)
 const cels={}
+const record=name=>{
+  const data=readFileSync(dest(name))
+  cels[name]=[createHash('sha256').update(data).digest('hex').slice(0,16),data.length]
+}
 const copy=(from,name)=>{
   mkdirSync(dirname(dest(name)),{recursive:true})
   copyFileSync(join(from,name),dest(name))
   if(/\.(webp|avif|jpg|mp4)$/.test(name)&&!name.startsWith('brand/')){
-    const data=readFileSync(dest(name))
-    cels[name]=[createHash('sha256').update(data).digest('hex').slice(0,16),data.length]
+    record(name)
   }
 }
 let html=readFileSync(join(bundle,cut+'.html'),'utf8')
@@ -71,18 +75,32 @@ if(review){
   const {feature,sets,cels:actors}=JSON.parse(readFileSync('art/september/layers.json','utf8'))
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
   if(included.includes('october'))chapters.october=octoberCels
+  if(included.includes('december')){
+    const {paintings,strips,spares,listens}=await import('../src/december/media.ts')
+    chapters.december=paintings
+    chapters.astra=[...strips,...spares]
+    // Keep the two isolated performances lossless. FLAC packets in
+    // an MP4 audio container fit the existing hosted audio path.
+    mkdirSync(dest('astra'),{recursive:true})
+    for(const stem of listens){
+      const name='astra/'+stem.replace('.flac','.m4a')
+      execFileSync('ffmpeg',['-v','error','-y','-i','public/astra/'+stem,
+        '-c:a','copy','-strict','-2','-f','mp4','-movflags','faststart',dest(name)])
+      record(name)
+    }
+  }
   if(included.includes('november')){
     for(const file of await novemberMedia(true))copy('public',file)
   }else if(included.includes('october'))chapters.riemann=observatory
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
       copy('public',chapter+'/'+name+'.webp')
-      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name))||chapter==='october')copy('public',chapter+'/'+name+'.avif')
+      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name))||chapter==='october'||chapter==='december')copy('public',chapter+'/'+name+'.avif')
     }
   }
 }
 const licenses=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(file=>readFileSync(file,'utf8'))
-if(included.includes('november'))licenses.push(credit())
+if(included.includes('november'))licenses.push(credit(included.includes('december')))
 writeFileSync(dest('licenses.txt'),licenses.join('\n'))
 
 // The host serves byte ranges from the same fast-start M4A as the local
@@ -180,7 +198,7 @@ writeFileSync(dest('_headers'),`/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-${['overture',...(film?['previously']:[]),...included,...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
+${['overture',...(film?['previously']:[]),...included,...(included.includes('december')?['astra']:[]),...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))

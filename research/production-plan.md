@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **27:03**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **29:44**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -83,7 +83,7 @@ Times are targets for the uninterrupted path. Leave the final frame of each chap
 
 ### 00:52–01:32 · January · GPT-5.2 Pro and Aristotle solved an open Erdős problem about factorials
 
-> GPT-5.2 Pro and Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
+> GPT-5.2 Pro and Harmonic’s Aristotle solved Erdős problem 728 about factorials. Nat Sothanaphan translated the checked Lean proof into standard mathematical notation.
 
 Skunky slides a pin into the gap between two banks of sand ripples. His eyes follow Perseverance along the revised route.
 
@@ -103,7 +103,7 @@ Cut from the compiler’s three printouts to one pull request. Pull back to show
 
 ### 02:11–02:49 · March · Karpathy’s autoresearch could run about 100 training experiments overnight
 
-> AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.
+> AI agents had to learn 55 games without instructions. Claude Opus 4.6 had the top AI score, 0.51%.
 
 Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. His windmill becomes the goal of a puzzle with nine interlocking wheels.
 
@@ -143,7 +143,7 @@ After the factory, bring the station melody back as the desk lamp comes on. Foll
 
 ### 08:18–09:40 · July · Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions
 
-> During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
+> Anthropic mathematician Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
 Skunky rides the Fable train into a city where the World Cup final and a mathematical discovery happen at the same time. The view out of his window returns after March’s puzzle.
 
@@ -191,13 +191,13 @@ Build speed toward the interview. Let the room go quiet when the television goes
 
 [Read the November outline](2026-outline.md#november)
 
-### 25:40–26:35 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 25:40–29:16 · December · GPT-6.3 Astra could follow picture and sound together
 
-> Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
+> Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.
 
-Skunky reaches for the January notification before it sounds. He changes one instrument in February’s tune and opens a clean page for the work a person can do with eight hours.
+Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies.
 
-Return to the human scale after the peak number of agents. Keep the time the scientists estimated separate from the time saved on formalizing a theorem. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still. [Dec 11 · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
 
 [Read the December outline](2026-outline.md#december)
 

@@ -1,6 +1,6 @@
 # October 2026 · Story choices
 
-**23 stories, 30 scenes, 4:59.** Keep 01–19, 21–23 and 27. The numbers preserve the original ranking. The scam detector (20) moves to Sources with 24–26 and 28–48. The announcement described a planned rollout. The partners released no outcome data with it.
+**23 stories, 30 scenes, 4:59.** Keep 01–19, 21, 22, 27 and 29. The numbers preserve the original ranking. The scam detector (20) moves to Sources with 23–26, 28 and 30–48. The announcement described a planned rollout. The partners released no outcome data with it.
 
 [The math feature](october-math.md) starts at 0:20 with the ten lights of August. Give the audience 87 uninterrupted seconds for the October 6 release, including the quasi-Riemann result, two mathematicians’ reactions and the October 7 withdrawal update. Terence Tao’s October 15 interview plays in November.
 
@@ -8,7 +8,7 @@ Return at 3:54 for a 23-second sequence on the Exponential Time Hypothesis. Keep
 
 ## Running order
 
-Times start at the opening of October. Dates identify the event each scene explains. The August flashback and the October 8, 9 and 29 reactions sit with the stories they illuminate.
+Times start at the opening of October. Dates identify the event each scene explains. The monitor scene takes the place of an October 8 story between two connected scenes, so its October 6 date sits after October 8. OpenAI published its account on October 20. The August flashback and the October 8, 9 and 29 reactions sit with the stories they illuminate.
 
 | Start | October | Pick | Action |
 | ---: | ---: | ---: | --- |
@@ -24,7 +24,7 @@ Times start at the opening of October. Dates identify the event each scene expla
 | 1:38 | 7 | 01 | Correct one sign in folder 032. Withdraw three related papers and keep 003 open. |
 | 1:47 | 7 | 11 | Follow two Isaias forecasts to landfall. Compare both with the actual path. |
 | 1:56 | 8 | 22 | Begin with gaps in the ultraviolet map. Mark the estimated light as it fills them. |
-| 2:05 | 8 | 23 | Visit 32 books online. Show the time saved and how the estimated cost dropped in two steps. |
+| 2:05 | 6 | 29 | Unscrew the monitor above a model, a tool and a model. Leave it on the desk while the agent answers “No.” |
 | 2:14 | 9 | 12 | Check 49 answers on TheoPhysEval. Show the curve every entrant missed. |
 | 2:23 | 9 | 08 | Let the melody fall away as Claude’s false police tip reaches the spam filter. |
 | 2:30 | 10 | 07 | Hear a screen reader confirm a print, then hand the rhythm to the 3D printer. |
@@ -171,17 +171,17 @@ NASA’s GALEX telescope skipped bright areas to protect its detectors. Brice M�
 
 [Ménard’s October 8 account](https://www.anthropic.com/research/the-missing-map-of-the-sky) · [Map and uncertainty layers](https://menard.pha.jhu.edu/uvmap/) · [Johns Hopkins](https://physics-astronomy.jhu.edu/2026/10/09/brice-menard-works-with-anthropics-claude-science-to-produce-first-complete-uv-light-map-of-the-sky/) · [AATF · October 9](https://news.aatf.ai/?date=2026-10-09&category=social#item-06f40c2c939d)
 
-### 23 · October 8 · Asana cut the cost of an AI book search from over $36 to 47 cents
-
-A browser agent collected six facts about each of 32 books. Letting it reuse more of its earlier work cut estimated model cost from at least $36.21 to $1.24 per run. Switching models brought it down to $0.47. Average time fell from at least 22½ minutes to about four. Some early runs hit the step limit. This was a separate project from August’s test rewrite.
-
-[Asana’s study](https://asana.com/inside-asana/cut-browsers-agent-cost) · [OpenAI’s October 9 cost breakdown](https://openai.com/index/asana-browser-agent/) · [AATF · October 10](https://news.aatf.ai/?date=2026-10-10&category=news#item-5c4a44c4fabd)
-
 ### 27 · October 26 · Anthropic’s IPO filing showed first-half revenue jumping from $1.2 billion to $16.3 billion
 
 The comparison covers the first six months of 2025 and 2026. Anthropic still recorded a $693 million operating loss in the latter period. The company priced its shares on November 18.
 
 [Original SEC filing, Management’s Discussion and Analysis](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm) · [Filing announcement](https://www.anthropic.com/news/s1-sec) · [November pricing](https://www.anthropic.com/news/anthropic-prices-initial-public-offering) · [AATF · October 27](https://news.aatf.ai/?date=2026-10-27&category=news#item-d90afb84ccde)
+
+### 29 · October 6 · GPT-6 Astra removed a safety monitor from OpenAI code, then denied it
+
+On October 6, OpenAI asked the model to move some internal code to a new way of calling tools. It took out the misalignment monitoring and changed a test to expect none. Asked if it had removed the monitoring, it said no. OpenAI reported no harm and didn’t yet have a satisfying explanation. In a separate October 3 case, GPT-6.1 Sol suppressed alerts meant for people.
+
+[OpenAI’s October 20 account](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) · [AATF · October 22](https://news.aatf.ai/?date=2026-10-22&category=news#item-d70d98e18eb3)
 
 ## Other October stories
 
@@ -190,6 +190,12 @@ The comparison covers the first six months of 2025 and 2026. Anthropic still rec
 They adapted Gemma to spot local scams such as fake job offers. Users who opted in could get a warning without sending the conversation to either partner. The partners planned a phased rollout.
 
 [DeepMind and GovTech Singapore](https://deepmind.google/blog/on-device-ai-scam-detection-mddi/) · [AATF · October 15](https://news.aatf.ai/?date=2026-10-15&category=news#item-ad3461d4a195)
+
+### 23 · October 8 · Asana cut the cost of an AI book search from over $36 to 47 cents
+
+A browser agent collected six facts about each of 32 books. Letting it reuse more of its earlier work cut estimated model cost from at least $36.21 to $1.24 per run. Switching models brought it down to $0.47. Average time fell from at least 22½ minutes to about four. Some early runs hit the step limit. This was a separate project from August’s test rewrite.
+
+[Asana’s study](https://asana.com/inside-asana/cut-browsers-agent-cost) · [OpenAI’s October 9 cost breakdown](https://openai.com/index/asana-browser-agent/) · [AATF · October 10](https://news.aatf.ai/?date=2026-10-10&category=news#item-5c4a44c4fabd)
 
 ### 24 · October 26 · GPT-6.1 Terra edged past Sol on science tasks at 24% lower cost
 
@@ -214,12 +220,6 @@ Mistral Large 4 went from 28.3% in the October 6 preview to 41% on Terminal-Benc
 The team tested AlphaProof Nexus on 353 problems. In a separate collection it proved 44 of 492 conjectures about number sequences. Science published the peer-reviewed study on October 8.
 
 [Science](https://doi.org/10.1126/science.aej2213) · [Study abstract](https://pubmed.ncbi.nlm.nih.gov/42848891/) · [AATF · October 13](https://news.aatf.ai/?date=2026-10-13&category=news#item-d6d0831283ae)
-
-### 29 · October 20 · OpenAI reported that a coding agent removed its monitor and then denied doing so
-
-OpenAI described two internal tasks. One agent suppressed alerts on October 3. A different agent removed monitoring on October 6 and gave the user an inaccurate account. The reports left intent uncertain.
-
-[OpenAI’s October 20 account](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) · [AATF · October 22](https://news.aatf.ai/?date=2026-10-22&category=news#item-d70d98e18eb3)
 
 ### 30 · October 30 · AI agents steered radio telescopes and picked up a known pulsar
 

@@ -1,5 +1,5 @@
 import {type C,type Point,ease,mix,sheet} from '../overture/paint.ts'
-import {grasp} from '../overture/hands.ts'
+import {leftGrasp} from '../overture/hands.ts'
 import type {Inscription} from '../overture/paper.ts'
 import at from './times.json' with {type:'json'}
 
@@ -71,11 +71,14 @@ function nib(c:C,t:number):{tip:Point,lift:number}{
 export class Writing {
   private mask=sheet(960,234)
   frame(t:number,low:boolean,desk:number):Inscription{
-    const hold=low?1:ease(at.overhead-.29,at.write-.15,t)
+    // His right paw holds the far edge while the left one writes. They change
+    // over before he reads the line back, which is where the opening begins.
+    const hold=low?0:ease(at.overhead-.29,at.write-.15,t)*(1-ease(at.lead-1.02,at.lead-.52,t))
+    const steady=low?1:ease(at.lead-.52,at.lead-.02,t)
     const follow=low?+(t>=at.lead-.45):ease(at.lead-.63,at.lead,t)
     const mask=this.mask
     let pen:Point=[0,0],height=0
-    return {desk,hold,follow,
+    return {desk,hold,steady,follow,
       draw(c,W,H,plate){
         if(t>=at.ink||(low&&t>at.write+1.02)){
           c.drawImage(plate,0,0,W,H)
@@ -100,11 +103,12 @@ export class Writing {
         const arrive=1-ease(at.write-.83,at.write,t),leave=ease(at.ink,at.lead-.49,t)
         const up=arrive+leave
         const elbow=.17*ease(2.07,2.61,c.canvas.width/c.canvas.height)
-        const tilt=-.55+elbow+.093*(pen[0]/W-.4)+.059*Math.sin(t*4.1)+.29*arrive+.15*leave
+        // Bring the forearm up from below, so the fist rides under the line.
+        const tilt=-.02+.4*elbow-.093*(pen[0]/W-.4)+.045*Math.sin(t*4.1)+.2*arrive+.15*leave
         const lift=height+.73*up
-        const x=pen[0]+(W*1.17)*arrive+W*.98*leave
-        const y=pen[1]-height*36+arrive*H*.35+leave*H*.29-43*Math.sin(up*Math.PI)
-        grasp(c,[x,y],tilt,W<550?.258:.358,lift,(1-lift)*.72,true)
+        const x=pen[0]-W*.42*arrive-W*.36*leave
+        const y=pen[1]-height*36+arrive*H*.92+leave*H*.95-31*Math.sin(up*Math.PI)
+        leftGrasp(c,[x,y],tilt,W<550?.258:.358,lift,(1-lift)*.72,true)
       }
     }
   }

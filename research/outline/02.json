@@ -30,7 +30,7 @@
       "film": {
         "order": 2,
         "seconds": 8,
-        "line": "Stripe engineers reviewed and merged over 1,000 pull requests a week. AI agents wrote every line.",
+        "line": "Stripe’s agents wrote every line of 1,000+ merged pull requests a week. Engineers reviewed them all.",
         "move": "Follow the review stamp from one pull request to a drawer holding 1,000 tickets. Keep the February 19 figure in the reading edition.",
         "sound": "Time the stamp to the downbeat. The next 1,000 clicks accelerate as the drawer fills."
       }
@@ -72,7 +72,7 @@
       "film": {
         "order": 4,
         "seconds": 10,
-        "line": "Gemini’s score on a visual puzzle test more than doubled in three months. Gemini 3 Pro 31.1%. Gemini 3.1 Pro 77.1%.",
+        "line": "Gemini’s ARC-AGI-2 score more than doubled in three months. Gemini 3 Pro 31.1%. Gemini 3.1 Pro 77.1%.",
         "move": "Keep the camera on the music box. Fold the windmill down. Flip the postcard tiles to reveal one sail, then repeat it at quarter turns. Show the November score before February’s. Keep both numbers visible through the last chord.",
         "sound": "Carry the last piano note into the first tile clicks. Each new sail answers the melody. Resolve the chord when the fourth sail locks into place."
       }

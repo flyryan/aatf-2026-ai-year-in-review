@@ -82,6 +82,33 @@ test('the climbing dart clears the top once and cannot project back through the 
   }
 })
 
+test('the dart dives in past the top of the frame without crossing Skunky’s head',()=>{
+  const cam=new PerspectiveCamera(),p=new Vector3()
+  for(const [w,h] of [[1920,1080],[2560,1080],[1080,1920],[390,844]]){
+    let seen=false
+    for(let i=-300;i<=-60;i++){
+      const t=i/120
+      cameraAt(cam,w,h,t)
+      const pose=paperInView(cam,t)
+      if(!pose)continue
+      const {position,rotation}=dart(t),b=balcony(w,h,t)
+      const points=[[.6,0,0],[-.536,.105,.438],[-.536,.105,-.438],[-.45,-.12,0]].map(q=>{
+        p.set(...q).multiplyScalar(wing).applyQuaternion(rotation).add(position).project(cam)
+        return [(p.x+1)*w/2,(1-p.y)*h/2]
+      })
+      const bottom=Math.max(...points.map(q=>q[1])),right=Math.max(...points.map(q=>q[0]))
+      if(bottom<0)continue
+      if(!seen)assert.ok(Math.min(...points.map(q=>q[1]))<0,'enters below the top edge at '+t)
+      seen=true
+      // The nose is at (366, 140) in the painting and the crown at y=40.
+      const nose=b.x+b.k*(366*Math.cos(b.roll)-140*Math.sin(b.roll))
+      const crown=b.y+b.k*(366*Math.sin(b.roll)+40*Math.cos(b.roll))
+      assert.ok(bottom<crown||right<nose+.05*w,`${w}x${h} at ${t}`)
+    }
+    assert.ok(seen)
+  }
+})
+
 test('both paws stay on the handrail as the camera passes above the airship',()=>{
   for(const [w,h] of [[390,844],[820,1180],[768,768],[1280,720],[2560,960]]){
     let last=0

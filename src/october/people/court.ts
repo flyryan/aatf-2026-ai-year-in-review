@@ -1,6 +1,6 @@
 import type {Shot} from '../art.ts'
 import {type C,type Point,ease,mix,oval,paint,pulse,spot,tint,type as label} from '../../overture/paint.ts'
-import {alpha,box,edge} from '../../august/stage.ts'
+import {alpha,box,edge,portrait} from '../../august/stage.ts'
 import {sat} from '../../stage/math.ts'
 import {room,rectClip,sprite,milk,ebony,windowView} from './stage.ts'
 import {behindLip,center,deck,hole,ramp,target} from './board.ts'
@@ -190,6 +190,13 @@ export const cornhole:Shot=(c,w,h,t,a,low)=>{
     const robot=t>=92.5,dt=t-(robot?94.10:90.60)
     thrower(c,a[robot?'people-apollo':'people-player'],dt,robot)
     ramp(c,false)
+    // The board slides under the headline's side of a wide picture as the
+    // camera moves in. Drop Apollo into shadow before the type reaches it.
+    const dim=portrait(w,h)?0:ease(95.1,95.36,t)
+    if(dim)alpha(c,dim,()=>{
+      c.fillStyle=tint(c,f.left,0,640,0,'#0e1a26','#0e1a26fa','#0e1a26e8','#0e1a2600')
+      c.fillRect(f.left,f.top,640-f.left,f.width*h/w)
+    })
     sack(c,dt,robot)
     streak(c,t)
   })

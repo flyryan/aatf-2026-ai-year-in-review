@@ -178,7 +178,7 @@ with sync_playwright() as pw:
     board(p)
     for t,phrase in [(239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(268,'zero-day'),(273,'Daybreak'),
         (280,'power plant'),(284,'3 of 10'),(293,'93 AI agents'),(303,'Make it snow.'),
-        (311,'Erdős'),(322,'nine pairs'),(326,'OpenAI’s model proved'),(329,'an inch apart'),(333,'Nine mathematicians'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),(356,'$65 billion'),(363,'hundreds'),(369,'11 days')]:
+        (311,'Erdős'),(322,'nine pairs'),(326,'OpenAI’s model proved'),(329,'an inch apart'),(333,'Nine mathematicians'),(337,'AlphaProof Nexus solved 9 of 353'),(341,'44 of 492'),(346,'10,000'),(356,'$65 billion'),(363,'hundreds'),(369,'11 days')]:
         seek(p,t)
         assert abs(read(p)-t)<.01
         label=p.locator('#screen').get_attribute('aria-label')

@@ -1,5 +1,5 @@
 import {source} from './plates.ts'
-import {C, Paints, ease, keys, mix, oval, paint, pulse, spot, tint, windowed} from './paint.ts'
+import {type C,type Paints,ease,keys,mix,oval,paint,pulse,spot,tint,windowed} from './paint.ts'
 
 // All pivots use the 820-unit drawing grid of the face cel.
 function ear(c:C,x:number,y:number,far:boolean,rotation:number){
@@ -15,7 +15,10 @@ function ear(c:C,x:number,y:number,far:boolean,rotation:number){
   c.restore()
 }
 
-export type Gaze={look:number,down:number,blink:number,wide:number,glint:number,smile:number,snap:number,quirk:number}
+export type Gaze={
+  look:number,down:number,blink:number,wide:number,glint:number,smile:number,snap:number,quirk:number
+  catchlight?:(c:C,near:boolean)=>void
+}
 // The lens and the animated pupil share a pivot. The first projected frame
 // registers one-for-one with the city, even on a tall or ultra-wide screen.
 const inkScale=.409
@@ -121,6 +124,9 @@ function eye(c:C,a:Gaze,near:boolean,reflection?:Reflection){
     }
     oval(c,near?11:-11,-22,9,11,'#fffdeb',.2)
     oval(c,near?18:-18,-7,3.5,4.3,'#ffcc79')
+    // A small moving source in front of the character shares the same
+    // iris and lid clips as the fixed studio reflections.
+    a.catchlight?.(c,near)
     if(glint>.001&&!reflection){
       c.globalAlpha*=glint
       c.globalCompositeOperation='screen'

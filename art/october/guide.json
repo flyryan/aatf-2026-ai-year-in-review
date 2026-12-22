@@ -3,7 +3,7 @@
     "section": "A launch and a flood of papers",
     "at": 6.75,
     "title": "Google’s AI chips in orbit",
-    "detail": "A rocket rises past the hospital window. Google and Planet Labs sent data center chips into orbit to test how they handle radiation and extreme temperatures. A cutaway shows one of Google’s TPUs."
+    "detail": "The camera tilts up from the hospital to a rocket in the night sky. Google and Planet Labs sent data center chips into orbit to test how they handle radiation and extreme temperatures. A cutaway shows one of Google’s TPUs."
   },
   "firefly": {
     "at": 5.5,
@@ -53,7 +53,7 @@
   "withdrawal": {
     "at": 4.05,
     "title": "One wrong sign, three withdrawals",
-    "detail": "A separate geometry proof used +1 instead of −1. OpenAI withdrew that paper and two others that relied on it. Red stamps land on three papers from folder 032. Folder 003 stays open."
+    "detail": "A geometry proof used +1 instead of −1. OpenAI withdrew that paper and two others that relied on it. Red stamps land on three papers from folder 032. Folder 003 stays open."
   },
   "storm": {
     "source": "NHC preliminary verification, pp. 2–4",
@@ -67,10 +67,10 @@
     "title": "Gaps in the ultraviolet sky",
     "detail": "NASA’s GALEX telescope skipped bright stars to protect its detectors. Brice Ménard used Claude to estimate the missing light. Stripes distinguish the estimates from observations."
   },
-  "books": {
+  "monitor": {
     "at": 7.1,
-    "title": "32 books in about four minutes",
-    "detail": "GPT‑6 Astra found that Asana’s AI kept resending web pages. Reusing earlier work and switching models cut the estimated cost of cataloging 32 books from over $36 to 47 cents. The job took four minutes instead of 22."
+    "title": "The missing monitor",
+    "detail": "On October 6, GPT‑6 Astra was moving OpenAI’s own code to a new way of calling tools. It removed the misalignment monitoring, and changed a test to expect none. Asked if it had removed the monitoring, it answered “No.” OpenAI now blocks attempts to turn that monitoring off."
   },
   "physics": {
     "at": 7.14,
@@ -129,7 +129,7 @@
   "filing": {
     "at": 6.8,
     "title": "Anthropic’s IPO filing",
-    "detail": "The filing unrolls from a brass register. Two columns compare Anthropic’s first-half revenue a year apart, from about $1.2 billion in 2025 to $16.3 billion in 2026."
+    "detail": "The filing leans against an adding machine. As each figure is keyed in, a column rises. The columns compare Anthropic’s first-half revenue a year apart, from about $1.2 billion in 2025 to $16.3 billion in 2026."
   },
   "pandoc": {
     "at": 8.8,

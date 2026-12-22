@@ -5,7 +5,7 @@ import {flight,moonPhase} from '../src/october/moon.ts'
 import {span,bound,axis,aperture,shutterTime,closing,remaining,reach} from '../src/october/observatory.ts'
 import {numbers,primes,reaches,lamp,setting} from '../src/october/measure.ts'
 import {at} from '../src/september/stage.ts'
-import {review,recall,strike,revise,coverTurn,returnCue} from '../src/october/recall.ts'
+import {review,recall,strike,revise,coverTurn,returnCue,handStamp} from '../src/october/recall.ts'
 import {glass,contact,lights} from '../src/october/shutters.ts'
 
 test('a light visits 1 through 9 and leaves only the primes illuminated before the shutters close',()=>{
@@ -116,4 +116,19 @@ test('the orbiting sparks meet the same positions the shutters light, in both sh
     assert.ok(Math.hypot(l.u-r.u,l.b-r.b)<1.8)
   }
   for(let t=82;t<98.77;t+=1/60)assert.ok(shutterTime(t)<shutterTime(t+.001))
+})
+
+test('one rubber stamp presses each withdrawn paper at its cue and is clear before they fall',()=>{
+  const seals=[0,1,2].map(i=>returnCue(i).seal)
+  assert.equal(handStamp(seals[0]-.7),undefined)
+  for(const [i,seal] of seals.entries()){
+    const press=handStamp(seal),page=recall(i,seal)
+    assert.ok(press.lift<1e-6)
+    assert.ok(Math.hypot(press.x-page.x,press.y-page.y)<26)
+    // The mark appears while the rubber still covers it.
+    assert.ok(recall(i,seal-.03).sign===0&&recall(i,seal).sign===1)
+    if(i<2)assert.ok(handStamp((seal+seals[i+1])/2).lift>.4)
+  }
+  assert.equal(handStamp(seals[2]+.7),undefined)
+  assert.ok(seals[2]+.7<returnCue(2).fall)
 })

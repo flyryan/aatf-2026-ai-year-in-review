@@ -1,0 +1,258 @@
+import {type C,type Paints,type Point,ease,sheet,TAU,spot,paint,oval} from '../overture/paint.ts'
+import {head} from '../overture/face.ts'
+import {acting,skip} from './performance.ts'
+import {chest,writingArm} from '../overture/arms.ts'
+import {drawTumbler} from '../overture/tumbler.ts'
+import {rand,sat} from '../stage/math.ts'
+import {rim} from './hand.ts'
+import {span,rise,height,lights,reflect} from './catch.ts'
+import {aperture,glassWindow,studio} from './home.ts'
+import {tapArm,tapPencil} from './baton.ts'
+import {gliss,bead,scattering} from './shine.ts'
+import {hits,decay,bounce} from './cues.ts'
+
+const lip=rim.y
+// The rear edge of the tumbler stays behind the drops, the near edge
+// keeps its full thickness as they pass through it in projection.
+const throughLip=new Path2D('M-1100 -900H1100V1300H-1100Z M-64 0 C-64 16 64 16 64 0 L59 0 C59 11 -59 11 -59 0Z')
+function highlights(c:C,lit:ReturnType<typeof lights>){
+  c.save()
+  c.globalCompositeOperation='screen'
+  for(const pos of lit){
+    const x=pos.x-rim.x,y=pos.y-lip
+    const a=10-.0012*x*x
+    if(x>58||Math.abs(y-a)>47)continue
+    c.globalAlpha=Math.exp(-(((y-a)/21)**2))
+    spot(c,x,a,17,3.5,'#fffff7','#ffce86ab','#fdbc3b00')
+    spot(c,x,a,14,15,'#ffffeebc','#fdae2c64','#ffb53000')
+  }
+  c.restore()
+}
+const inside=new Path2D('M-54 60 C-55 69 54 69 54 60 L47 137 C47 150 -46 150 -47 137Z')
+const skin=new Path2D('M-56 58 C-55 72 55 72 56 58 C57 44 -53 44 -56 58Z')
+
+function jet(c:C,i:number,age:number){
+  const d=rise(i,age),x=span[i],r=5.3+i*.37
+  if(d<0||d>1)return
+  const peak=Math.sin(Math.PI*d),h=height(i,d)
+  c.save()
+  c.translate(x,58)
+  if(d<.24||d>.76){
+    const u=Math.min(d,1-d)/.24
+    const k=(1-u*u)*h
+    paint(c,`M-13 0 Q-3 -.5 -1.9 ${-k} L1.9 ${-k} Q3 -.5 13 0 Q0 4 -13 0`,'#ffe195c2')
+  }
+  spot(c,0,.6,13,4,'#fffacf','#ffcb50b4','#ffb52f00')
+  const s=1-(1-peak)**5
+  bead(c,0,-h,r*s,.98,1.1-.18*Math.cos(d*TAU))
+  c.restore()
+}
+function ripples(c:C,t:number){
+  const ret=t>40,line=ret?hits.return:hits.reply
+  c.save()
+  c.clip(skin)
+  c.globalCompositeOperation='screen'
+  for(let layer=0;layer<(ret?1:2);layer++){
+    const seq=layer?hits.glass:line
+    for(let i=0;i<seq.length;i++){
+      const dt=t-seq[i]
+      if(dt<0||dt>1.42)continue
+      for(let k=0;k<3;k++){
+        const d=dt-.093*k
+        if(d<0)continue
+        const r=1+d*93,ox=layer?47:span[i]
+        c.globalAlpha=sat(1.2-d*.97)*(.95-k*.24)
+        oval(c,ox,58,r,r*.186,'transparent',0,1.46-k*.25,'#fffac4')
+      }
+    }
+  }
+  c.restore()
+  for(let i=0;i<line.length;i++){
+    const d=t-line[i]
+    if(d<0||d>.99)continue
+    const x=span[i]
+    scattering(c,x,58,d,i===4?22:15,8,10+i*7)
+    if(i===4)continue
+    jet(c,i,d)
+  }
+  const sound=decay(t,line,.28)+decay(t,hits.glass,.23)
+  if(sound>.002){
+    c.save()
+    c.globalCompositeOperation='screen'
+    c.globalAlpha*=.62*sound
+    spot(c,0,56,104,110,'#ffe284ba','#ffb22a62','#ec581400')
+    spot(c,1,168,101,29,'#fff7b7','#ffc345ad','#ffa53300')
+    c.restore()
+  }
+  const v=decay(t,hits.glass,.112)
+  gliss(c,63,17,14+28*(1-v),v,.24)
+}
+
+function glassCity(c:C,city:HTMLCanvasElement,k:number,extent:number){
+  c.save();c.clip(inside)
+  const {x,y,width:w,height:h,glint}=glassWindow(extent,c.canvas.width/c.canvas.height)
+  c.globalAlpha*=k
+  c.drawImage(city,x-w/2,y-h/2,w,h)
+  if(glint>0){
+    c.globalAlpha*=glint
+    c.globalCompositeOperation='screen'
+    spot(c,-50,108,19,115,'#bbf9fcb3','#e2fde920','#b2f0fc00')
+    spot(c,52,96,15,102,'#b8f8e87e','#e2fde920','#b2f0fe00')
+    spot(c,-4,154,63,21,'#ffe0a3af','#ffc53600')
+    spot(c,-4,61,61,17,'#ffe0a36e','#8fdeff20','#8fdeff00')
+    // Continue the reflections in the dry upper half of the tumbler
+    // down the front of the water, over the miniature world.
+    paint(c,'M-46 58L-37 58L-34 119Q-33 136 -40 144L-43 128Z','#fff1bb2e')
+    paint(c,'M-42 59Q-41 97 -37 121L-37 134Q-41 120 -44 59Z','#fff4dc59')
+    paint(c,'M51 59Q51 126 42 151L39 147Q46 134 48 60Z','#a4f4ff58')
+    paint(c,'M-56 61Q-1 74 56 61Q41 70 -7 69Q-48 68 -56 61Z','#fcf1df79')
+  }
+  c.restore()
+}
+
+function foreground(c:C,t:number,nose:Point){
+  const [x,y]=nose,d=t-hits.return[4]
+  if(d>=0&&t<hits.nose[0]){
+    const s=skip(t)
+    c.save()
+    c.translate(s.x,s.y)
+    c.rotate(s.angle)
+    const scale=ease(0,.028,d)
+    bead(c,0,0,(6.3+.57*s.u)*scale,1,1.08+.17*Math.abs(Math.cos(s.angle)))
+    c.restore()
+    for(let i=1;i<=11;i++){
+      const point=skip(t-i*.0036)
+      if(point.u<=0)break
+      oval(c,point.x,point.y,2.9-i*.249,2.65-i*.222,'#ffea96bc')
+    }
+  }else if(t>=hits.nose[0]&&d<1.7){
+    const since=t-hits.nose[0]
+    scattering(c,x,y,since,41,23,177)
+    gliss(c,x,y,29,Math.exp(-since*4.8),.28)
+    const melt=1-ease(.34,1.08,since)
+    bead(c,x,y+7*(1-melt),melt*6,melt,.72)
+  }
+}
+
+function enter(c:C,t:number,city:HTMLCanvasElement|undefined){
+  const {width:w,height:h}=c.canvas
+  const m=c.getTransform(),zoom=m.a
+  const a=aperture(t,w/h,w/zoom)
+  const x=m.e+a.x*zoom,y=m.f+a.y*zoom
+  const age=t-hits.reply[4]
+  const r=Math.max(.01,a.radius*w)
+  c.save();c.resetTransform()
+  const lit=1-ease(8.55,9.46,t)
+  if(lit>0){
+    bead(c,x,y,r,lit)
+    gliss(c,x-r*.43,y-r*.63,r*.58,lit*.85,.113+age*.49)
+  }
+  if(city){
+    c.save()
+    c.translate(x,y);c.scale(r,r)
+    c.beginPath();c.arc(0,0,1,0,TAU);c.clip()
+    c.globalAlpha*=ease(7.61,8.29,t)
+    // The aperture opens beyond all four corners before handoff, with
+    // a continuously matched field of view on either side of the crossing.
+    const q=a.scale
+    c.drawImage(city,-w*q/(2*r),-h*q/(2*r),w*q/r,h*q/r)
+    const g=c.createRadialGradient(0,0,.37,0,0,.998)
+    g.addColorStop(0,'#fff2c000');g.addColorStop(.66,'#65e9ff26')
+    g.addColorStop(.94,'#c8faffd1');g.addColorStop(1,'#ffeab3f8')
+    c.globalAlpha*=a.opacity
+    c.fillStyle=g;c.fillRect(-1,-1,2,2)
+    c.globalCompositeOperation='screen'
+    c.globalAlpha*=1-ease(8.54,9.11,t)
+    c.save();c.translate(-.42,-.67);c.rotate(-.59)
+    spot(c,0,0,.39,.127,'#fffdeaee','#ffe8aa97','#c8f9fc00')
+    oval(c,0,0,.29,.051,'#fffdeba3')
+    c.restore()
+    spot(c,-.718,-.39,.093,.107,'#fffef5','#fffbe4ba','#8eeffe00')
+    c.restore()
+  }
+  c.restore()
+}
+
+function snowfall(c:C,t:number,phone:boolean){
+  c.save()
+  const fields=phone?'M304 -190H791V320L304 405Z':'M423 0H903V332L423 392Z'
+  c.clip(new Path2D(fields))
+  for(let i=1;i<=95;i++){
+    const a=rand(i*3),alpha=rand(i*420)
+    const x=(phone?312:405)+rand(i)*514-41*Math.sin(t*.55+a*55)
+    const y=((rand(i*58)+t*(.025+.036*a)+1)%1)*557-169
+    c.globalAlpha=.082+.22*alpha
+    oval(c,x,y,.37+1.77*a,.38+1.77*a,'#caedff')
+  }
+  c.restore()
+}
+
+export class Listening{
+  private reflected=sheet(390,468)
+  constructor(private art:Paints){}
+  draw(c:C,t:number,low:boolean,city?:HTMLCanvasElement,preroll=false){
+    const {width:w,height:h}=c.canvas
+    const aspect=w/h,phone=aspect<1.2,poster=t<0&&!preroll,out=t>40
+    const rt=poster?0:t,p=this.art
+    const still=poster?-.01:rt
+    const body=acting(still,low)
+    const {dx,dy,hx,hy,angle,gaze,tail}=body
+    const lit=lights(still,body.nose)
+    if(lit.length)gaze.catchlight=(ctx,near)=>reflect(ctx,near,body,lit)
+    const {extent,cx,cy,fresh}=studio(rt,aspect,low)
+    const q=w/extent
+    const visible=!out||extent>93||extent/aspect>71
+    c.save()
+    c.translate(w*.5-cx*q,h*.5-cy*q);c.scale(q,q)
+    if(visible){
+      const W=phone?Math.max(616,fresh+14):Math.max(1215,fresh+148)
+      const H=phone?Math.max(1050,fresh/aspect+105):Math.max(689,fresh/aspect+30)
+      const left=(phone?504:451)-W*.5
+      // Both paintings meet the same shoulder line, even though their
+      // windows and lamps were framed separately. Everything on the desk
+      // is registered to the back edge at x=650, y=445.
+      const top=445-H*(phone?.702+.081*(650-left)/W:.647+.2348*(650-left)/W)
+      const room=phone?p['studio-phone']:p.studio
+      c.drawImage(room,left,top,W,H)
+      const bottom=Math.max(top+H,cy+extent/aspect*.5+2)
+      if(bottom>top+H){
+        c.drawImage(room,0,room.height*.902,room.width,room.height*.098,left,top+H*.902,W,bottom-top-H*.902)
+      }
+      if(!low)snowfall(c,poster?-t:t,phone)
+      c.save();c.clip(new Path2D('M116 381 L1250 516 L1280 -197 L132 -197Z'))
+      c.save();c.translate(814+dx*.2,488)
+      c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()
+      c.restore()
+      spot(c,693,468,215,53,'#331716b0','#170f1a00')
+      const hand=tapArm(c,still,dx,dy)
+      c.save();c.clip(new Path2D('M116 381 L1250 516 L1280 -197 L132 -197Z'))
+      chest(c,dx,dy);c.restore()
+      writingArm(c,p,dx,dy,18,true,false)
+      spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
+      tapPencil(c,hand)
+      head(c,p,1,hx,hy,angle,low,phone,undefined,gaze)
+      const shine=bounce(rt,hits.reply,.57)*.27+bounce(rt,hits.glass,.24)*.13+bounce(rt,hits.return,.4)*.29
+      if(shine>.001){
+        c.save();c.globalAlpha*=shine;c.globalCompositeOperation='screen'
+        spot(c,394,290,423,364,'#ffdb82','#ffac4a84','#ff940600')
+        c.restore()
+      }
+    }
+    c.translate(rim.x,lip)
+    const r=this.reflected,mat=c.getTransform()
+    if(visible){
+      r.clearRect(0,0,r.canvas.width,r.canvas.height)
+      r.drawImage(c.canvas,mat.e-100*q,mat.f-30*q,200*q,240*q,0,0,390,468)
+    }
+    drawTumbler(c,rt,visible?r.canvas:null,low,undefined,false)
+    if(city&&out)glassCity(c,city,1-ease(50.41,51.7,rt),extent)
+    const playing=out?rt>=hits.return[0]&&rt<hits.nose[0]:rt>=hits.reply[0]&&rt<hits.reply[4]+.4
+    if(playing){c.save();c.clip(throughLip,'evenodd')}
+    ripples(c,rt)
+    c.translate(-rim.x,-lip)
+    if(out)foreground(c,rt,body.nose)
+    if(!out&&rt>=hits.reply[4])enter(c,rt,city)
+    if(playing){c.restore();highlights(c,lit)}
+    c.restore()
+  }
+}

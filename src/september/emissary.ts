@@ -1,6 +1,8 @@
 import {type C,oval,paint,tint,spot,ease,windowed,mix} from '../overture/paint.ts'
 import {TAU,rand} from '../stage/math.ts'
-import {travel} from './camera.ts'
+import {PerspectiveCamera,Vector3} from 'three'
+import {ceiling,travel} from './camera.ts'
+import {align} from './library.ts'
 import {star} from './entrance.ts'
 
 // Two insect-sized mechanical couriers emerge against the unlit books.
@@ -81,21 +83,38 @@ export function couriers(c:C,w:number,h:number,t:number,asset:HTMLImageElement){
   }
 }
 
+// The round light at the top of the dome, in the same lens as the room.
+// It leaves the top of the frame as the camera comes down.
+let eye:PerspectiveCamera|undefined
+const top=new Vector3()
+export function skylight(w:number,h:number,t:number){
+  eye??=new PerspectiveCamera(61,16/9,.05,135)
+  align(eye,t,w,h)
+  eye.updateMatrixWorld()
+  top.set(0,ceiling+11.9,0).project(eye)
+  return {x:w*(.5+.5*top.x),y:h*(.5-.5*top.y),ahead:top.z<1}
+}
+
 export function daylight(c:C,w:number,h:number,t:number){
-  const beam=windowed(t,13.9,17.98,21.82,24.82)
-  const sunX=w*(.566+.047*Math.sin(1.6*t)),sunY=h*.035
+  const sky=skylight(w,h,t)
+  const beam=sky.ahead?windowed(t,14.7,17.98,20.9,23.1):0
+  const sunX=sky.x,sunY=Math.max(sky.y,-1.7*h)
   c.save();c.globalCompositeOperation='screen'
   if(beam){
     c.save()
     c.globalAlpha*=beam
     spot(c,sunX,sunY,h*.58,h*.78,'#ffe8ad67','#ead5bc24','#88b9cd00')
     c.translate(sunX,sunY)
-    const shafts=tint(c,0,0,0,h*1.08,'#fffddd1f','#ffd29c0b','#ffe3b600')
+    // The light is widest at the opening. Start each shaft inside the glare,
+    // clear at its own top edge, so no straight end can show.
+    const reach=h*1.2-sunY
+    const shafts=c.createLinearGradient(0,0,0,reach)
+    for(const [at,color] of [[0,'#fffddd00'],[.13,'#fffddd1c'],[.52,'#ffd29c0d'],[1,'#ffe3b600']] as const)shafts.addColorStop(at,color)
     for(let i=0;i<16;i++){
       const a=rand(2572+i)-.5
       const x=h*(1.31*a+.05*Math.sin(.28*t+i)),half=h*(.012+.09*rand(227+i))
       c.fillStyle=shafts
-      c.beginPath();c.moveTo(-.031*h,0);c.lineTo(x-half,h*1.2);c.lineTo(x+half,h*1.2);c.lineTo(h*.041,0);c.fill()
+      c.beginPath();c.moveTo(-.036*h,0);c.lineTo(x-half,reach);c.lineTo(x+half,reach);c.lineTo(h*.036,0);c.fill()
     }
     c.restore()
   }

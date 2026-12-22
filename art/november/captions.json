@@ -32,10 +32,9 @@
   "fermat": {
     "stamp": "Fermat  ·  November 9",
     "lines": [
-      "Claude agents translated",
-      "a proof of Fermat’s Last",
-      "Theorem into a form",
-      "computers could check.",
+      "Claude agents",
+      "formalized Fermat’s",
+      "Last Theorem.",
       "+September took 11 days.",
       "*November took 30 hours."
     ],
@@ -154,26 +153,29 @@
   "windmill": {
     "stamp": "ARC-AGI-3  ·  November 17",
     "lines": [
-      "With OpenAI’s adapter,",
-      "Astra scored",
-      "*100% on ARC-AGI-3."
+      "GPT‑6.2 Astra scored",
+      "*100% on ARC-AGI-3",
+      "when it kept its reasoning",
+      "between moves.",
+      "+In the standard test,",
+      "its best was 70.3%."
     ],
-    "action": "The marble crosses the bridge on move 24. The windmill sails turn for the first time."
+    "action": "The marble crosses the bridge on move 24. The windmill sails turn for the first time. In March, the top AI score was 0.51%."
   },
   "neon": {
-    "stamp": "Gemini 4  ·  November 18",
+    "stamp": "Cost per task  ·  November 18",
     "lines": [
-      "Google’s Neon",
-      "undercut Carbon by",
-      "*32% per task."
+      "Gemini 4 Neon cost",
+      "*32% less",
+      "than Carbon."
     ],
-    "action": "Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis."
+    "action": "Neon fills the space beside Hydrogen. Google measured the cost on the Artificial Analysis index."
   },
   "chip": {
     "stamp": "Jalapeño  ·  November 18",
     "lines": [
-      "AI cut one chip",
-      "calculation from",
+      "AI cut a Jalapeño",
+      "multiplier from",
       "*two cycles to one."
     ],
     "action": "Two pulses become one in the multiplier on June’s chip."
@@ -273,9 +275,9 @@
   "request": {
     "stamp": "Claude API  ·  November 25",
     "lines": [
-      "Claude’s API rewrite",
-      "cut CPU time",
-      "*by 70%."
+      "Claude’s Rust",
+      "API rewrite cut",
+      "*CPU time 70%."
     ],
     "action": "The gauge falls from 100 to 30. It measures CPU time per request to Anthropic’s Messages API."
   },

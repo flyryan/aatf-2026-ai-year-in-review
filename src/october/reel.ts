@@ -10,7 +10,7 @@ import {start,cuts,ids,current,overlap,end,at,stageTime} from './timing.ts'
 import {headline} from './captions.ts'
 import {track,captionAt} from './cards.ts'
 import {antenna,flyby} from './sky/craft.ts'
-import {assets as skyArt,satellite,storm,ultraviolet,books,physics,aurora} from './sky/index.ts'
+import {assets as skyArt,satellite,storm,ultraviolet,monitor,physics,aurora} from './sky/index.ts'
 import {assets as peopleArt,tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis} from './people/index.ts'
 import {afternoon} from './people/stage.ts'
 import {hub} from './people/printer.ts'
@@ -18,7 +18,7 @@ import {firefly,jar,throughPage} from './firefly.ts'
 import {library} from './library.ts'
 import {strip,axis} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
-import {filing,till} from './filing.ts'
+import {filing,cover,crown} from './filing.ts'
 import {pandoc,carbon,astrolabe,throughGlass} from './comparison.ts'
 import {eth} from './folio.ts'
 import {auroralSilk} from './polar.ts'
@@ -27,7 +27,7 @@ import {genie,snow,prepareWeather} from './genie.ts'
 import {coin,field,reading} from './diorama.ts'
 
 const takes:Record<string,Shot>={
-  satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,books,physics,
+  satellite,firefly,library,deluge:library,hours:library,colors:library,witness:library,moonrise:library,strip,withdrawal,storm,ultraviolet,monitor,physics,
   tip,printer,letter,scion,cornhole,patient,hiring,php,diagnosis,
   filing,pandoc,eth,genie,coin,carbon,aurora
 }
@@ -79,8 +79,8 @@ function bridge(c:C,layer:C,w:number,h:number,time:number,next:number,u:number){
     case 'scion':through([subject[0],subject[1]+h*.092],subject,.103);break
     case 'cornhole':through(subject,[subject[0]+w*.11,subject[1]+h*.156],.17);break
     case 'patient':afternoon(c,layer,w,h,u);break
-    case 'filing':through(subject,till(w,h,t),.085);break
-    case 'pandoc':through(till(w,h,t),astrolabe(w,h,t),.31);break
+    case 'filing':through(subject,cover(w,h,t),.085);break
+    case 'pandoc':through(crown(w,h,stageTime(next-1,time)),astrolabe(w,h,t),.31);break
     case 'eth':throughGlass(c,layer,w,h,t);break
     case 'genie':throughLeaf(c,layer,w,h,t);break
     case 'coin':through(snow(w,h,t),field(w,h,t),.031,.297);break

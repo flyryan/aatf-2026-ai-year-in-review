@@ -1,5 +1,5 @@
 {
-  "totalUSD": 0.6063495,
+  "totalUSD": 0.7447635,
   "masters": [
     {
       "name": "october-sky-atlas",
@@ -90,6 +90,26 @@
       "alpha": true,
       "sha256": "e0f024b22183295b072353e0f46eb303f0bff3df6e2f4683160ccfd70ca64bf3",
       "costUSD": 0.0631725
+    },
+    {
+      "name": "october-sky-relay",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2336,
+      "height": 1752,
+      "alpha": true,
+      "sha256": "747cbd744675e8438fb7a4c1ae188dd21dd4dd2f7647d20bc0c79c26e15f28a3",
+      "costUSD": 0.0716025
+    },
+    {
+      "name": "october-sky-sentry",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "8a1275b8614ca8db7055f0382323e188e85a5fb4c9a4e9e163e4b1563a5acc08",
+      "costUSD": 0.0668115
     }
   ]
 }

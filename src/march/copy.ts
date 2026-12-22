@@ -4,7 +4,7 @@ type Shot={at:number,date:string,headline:Line[],detail:string[],scene:string}
 const gameDate='ARC-AGI-3  ·  March 25, 2026'
 export const shots:Shot[]=[
   {at:131,date:'March 7, 2026',
-    headline:['Andrej Karpathy’s','AI agent could run',['about 100',1.51],'training experiments','overnight.'],
+    headline:['Andrej Karpathy’s','agent could run',['about 100',1.51],'training experiments','overnight.'],
     detail:['Five minutes of training','per run on one GPU.'],
     scene:'Skunky falls asleep while autoresearch tests changes to the training code. By sunrise the counter shows 100 trials.'},
   {at:140,date:'CrossSense  ·  March 18, 2026',
@@ -20,9 +20,9 @@ export const shots:Shot[]=[
     detail:[],
     scene:'In AATF’s game, a tap sends a red marble onto the first of nine wheels. The rails ahead don’t line up.'},
   {at:163.08,date:gameDate,
-    headline:['Claude Opus 4.6','ranked first with',['0.51%.',1.85]],
-    detail:['Human players set the 100%','baseline for moves per level.'],
-    scene:'The launch score reflects levels cleared and moves taken. Both bells are dark. The marble has made one move and the windmill is still.'}
+    headline:['Claude Opus 4.6 had','the top AI score,',['0.51%.',1.85]],
+    detail:['The second-best human','runs set the 100% mark.'],
+    scene:'The launch score compares moves per level. Both bells are dark. The marble has made one move and the windmill is still.'}
 ]
 export const descriptions:[number,string][]=shots.map(({at,date,headline,detail,scene})=>
   [at,[date.replace('  ·  ','. ')+'.',sentence(headline),sentence(detail),scene].filter(Boolean).join(' ')])

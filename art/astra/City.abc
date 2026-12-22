@@ -1,0 +1,27 @@
+X:1
+T:The City That Answered
+T:AATF 2026 - December
+C:GPT-6.3 Astra
+M:4/4
+L:1/8
+Q:1/4=150
+K:D
+% 0. The pencil interrupts the strings. Play the rim with the wood.
+"Dadd9"f2 e2 z4|"Gmaj7/D"z4 d2 e f-|"D/F#"f2 a4 d'2|
+% 3. Water answers the glass at the same pitch. Listen through the last drop.
+"Bm7"z4 d2 e f-|"Gmaj9"f2 a4 d'2|"A9sus"z4 A2 B2|
+% 6. The belfries catch the tune an octave lower.
+"Dadd9"z4 D2 E F-|"D/F#"F2 A4 d2-|"Gmaj7"d B A2 G2 F2|"A7sus"E2 D2 E4|
+% 10. The train plays under a new tune in the horns and strings.
+"Bm7"f4 e2 d2-|"Gmaj7"d2 B2 G2 A2|"D/F#"d3 e f2 a2-|"Aadd9"a2 g e c2 B c|"Bm7"d4 B2 A2|
+% 15. Spread the strings as the train recedes. Leave the bridge ringing.
+"Gmaj9"G2 B2 d4|"D/F#"f3 e d2 A2|"Em9"B2 e2 g2 b2|"Aadd9"a6 e2-|"A9sus"e4 z4|
+% 20. The canal takes the third out of the chord. The first cry rises through it.
+"A9sus"z8|"A9sus"z4 A4-|"D5"A4 d4-|"D5"d4 a4-|"Gmaj9"a2 g2 f2 d2|"D/F#"e4 d2 A2|
+% 26. The five spires. A humpback replies two octaves lower, in half time.
+"Em9"z4 d2 e f-|"G/A"f2 a4 d'2|
+"Dadd9"D,4 E,2 F,2-|"Bm7"F,4 A,4-|"Gmaj9"A,4 D4-|"D/A"D8|
+% 32. Water, once more at the original speed. The final tap sets the reel in motion.
+"Gmaj9"d2 e f3 a2-|"D/F#"a2 d'2 z4|"Em9"z B2 G2 z3|"A9sus"A2 B2 d2 e2-|
+% 36. Two bars of overlap for the microfilm scanner.
+"Bm7"e2 d2 f3 a|"Gmaj9"b4 a2 g2|

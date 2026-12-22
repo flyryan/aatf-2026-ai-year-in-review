@@ -19,7 +19,7 @@ export const titles:Title[]=[
     'GPT‑6 Astra’s score','jumped from','*62.7% to 98.6%','when it kept its','reasoning between','moves.','+ARC Prize used the same set','of semi-private games.'],
     action:'The marble rings the second bell and opens the bridge to the windmill.'},
   {id:'fermat',stamp:'September 4, 2026',lines:[
-    'Claude agents wrote a','computer-checkable','proof of Fermat’s','Last Theorem in','*11 days.'],
+    'Claude agents wrote a','computer-checkable','Lean proof of Fermat’s','Last Theorem in','*11 days.'],
     action:'Lines of code light up over the pages of the original proof.'},
   {id:'audio',stamp:'September 10, 2026',lines:[
     'Pocket FM said AI cut','production time for','100 hours of audio','*from a year to a day.'],
@@ -37,14 +37,14 @@ export const titles:Title[]=[
     'OpenAI said one','model solved over','*100 open','*math problems.'],
     action:'The firefly leads a stream of papers up to an illuminated university.'},
   {id:'cost',stamp:'Epoch AI  ·  September 22',lines:[
-    'In under 18 months,','a dollar bought','*725 times as many','AI answers on the','same science test.','+Accuracy stayed at 75%.'],
+    'In under 18 months,','a dollar bought','*725 times as many','AI answers on','GPQA Diamond.','+Accuracy stayed at 75%.'],
     action:'One folded paper becomes 725 as the camera pulls back.'},
   {id:'pandoc',stamp:'Microsoft  ·  September 22',lines:[
     'AI agents had six','hours to rebuild','Pandoc, a document','converter.','+A team of 1,024 passed more','tests than one agent alone.'],
     action:'One agent passed 33.9% of the tests. The team passed 55.1%. The pages form a square.'},
   {id:'enzyme',stamp:'September 23, 2026',lines:[
     'About 950 Claude','agents searched DNA','data for 21 hours.','+One discovered a new','enzyme system.'],
-    action:'One gold light branches out through a cluster of glass sculptures.'},
+    action:'Hundreds of lights race along a strand of DNA. One turns gold beside a pattern that repeats at even intervals. An enzyme and a second protein, drawn by AATF, float up beside it. Researchers don’t yet know what the system does.'},
   {id:'council',stamp:'UN Security Council  ·  September 23',lines:[
     'After July’s breach,','Hugging Face’s CEO','urged the UN to require','AI labs to share full','logs of agent activity.'],
     action:'A trace leads from the company’s July breach to a file in the council chamber.',quiet:true},

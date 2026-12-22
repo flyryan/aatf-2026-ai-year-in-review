@@ -1,4 +1,4 @@
-import {C,ease,paint,spot,tint,type} from './paint.ts'
+import {type C,ease,paint,spot,tint,type} from './paint.ts'
 import {rand} from '../stage/math.ts'
 
 // The same five tabs recur in the headline, the notebook and the glass.

@@ -42,7 +42,8 @@ def register(name, face, weight=None):
 
 def clock(ms):
     mins, sec = divmod(ms // 1000, 60)
-    return f'{mins}:{sec:02}'
+    fraction = f'.{ms % 1000:03}'.rstrip('0').rstrip('.')
+    return f'{mins}:{sec:02}{fraction}'
 
 
 def image(data):
@@ -128,6 +129,10 @@ def render(data, dest):
         register(name, 'work', weight)
     pages = []
     for row in data['rows']:
+        # The film renders π with its math face. The two bundled print
+        # faces are Latin subsets, so spell out the name in reading copy.
+        row = {**row, 'title': row['title'].replace('π', 'pi'),
+               'detail': row['detail'].replace('π', 'pi')}
         if row.get('section'):
             pages.append([])
         if not pages or len(pages[-1]) == 5:

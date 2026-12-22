@@ -115,7 +115,7 @@
       "film": {
         "order": 9,
         "seconds": 10,
-        "line": "DeepMind’s AI answered 9 of 353 Erdős questions. It also proved 44 of 492 conjectures about number sequences.",
+        "line": "DeepMind’s AlphaProof Nexus solved 9 of 353 Erdős problems. It also proved 44 of 492 conjectures about number sequences.",
         "move": "Raise the square grid into a star chart. Place nine flags among 353 points. Trace 44 blue lights across the paper below for the separate sequence study.",
         "sound": "The nine flag notes get closer together. A separate sequence of 44 chimes crosses the desk."
       }
@@ -157,7 +157,7 @@
       "film": {
         "order": 12,
         "seconds": 13,
-        "line": "Claude Code could run hundreds of agents at once. They helped rewrite Bun in Rust in 11 days.",
+        "line": "Claude Code could run hundreds of agents at once. Jarred Sumner’s ported Bun from Zig to Rust in 11 days.",
         "move": "Gliders leave the gold emblem on the closed Zig volume and unfold into pages of Rust code. The red book closes beside the teal one. Both titles stay in view.",
         "sound": "The Rust book closes on the last chord."
       }
