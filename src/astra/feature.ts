@@ -92,6 +92,10 @@ export class Astra{
     this.city.render(32.45,w,h)
     this.city.render(35.75,w,h)
     this.city.render(46.82,w,h)
+    this.desk.canvas.width=this.c.canvas.width
+    this.desk.canvas.height=this.c.canvas.height
+    this.contact=NaN
+    this.reel.expose()
     this.reel.render(56.42,w,h,false)
   }
   private draw(c:C,t:number){
@@ -113,6 +117,7 @@ export class Astra{
         d.fillStyle='#071426';d.fillRect(0,0,w,h)
         this.room.draw(d,at,false,undefined,back)
         if(back)titles(d,0)
+        this.reel.expose()
         this.contact=at
       }
       c.drawImage(this.reel.render(t,w,h,false,this.loop),0,0)

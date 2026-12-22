@@ -63,6 +63,19 @@ export class Reel{
       intaglio:{value:this.archive},edges:{value:this.label},pull:{value:0},tall:{value:0},shutter:{value:0},travel:{value:0},extent:{value:1},row:{value:1}
     }})
   }
+  // Advance the live texture only while the desk on the film changes.
+  // Once the stock moves, the same exposure runs through the machine.
+  expose(){
+    // Unlike a 2D canvas, a WebGL texture has immutable storage. A phone
+    // can rotate between the rehearsal and the first frame on the stock.
+    const live=this.plate.image as HTMLCanvasElement
+    if(live.width!==this.plateWidth||live.height!==this.plateHeight){
+      if(this.plateWidth)this.plate.dispose()
+      this.plateWidth=live.width
+      this.plateHeight=live.height
+    }
+    this.plate.needsUpdate=true
+  }
   private clear(){
     for(const m of this.scene.children)(m as Mesh).geometry.dispose()
     this.scene.clear()
@@ -95,15 +108,6 @@ export class Reel{
     pull.value=loader
     travel.value=feed(t,low,loop)
     shutter.value=speed(t,low,loop)/96
-    // Unlike a 2D canvas, a WebGL texture has immutable storage. The first
-    // rehearsal uses a 1 px plate, and a phone can rotate mid-exposure.
-    const live=this.plate.image as HTMLCanvasElement
-    if(live.width!==this.plateWidth||live.height!==this.plateHeight){
-      if(this.plateWidth)this.plate.dispose()
-      this.plateWidth=live.width
-      this.plateHeight=live.height
-    }
-    this.plate.needsUpdate=true
     for(const drum of this.drums)drum.rotation.y=(pitch/2-travel.value)/radius
     renderer.info.reset()
     renderer.setRenderTarget(lens.exposure)

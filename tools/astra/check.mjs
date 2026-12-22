@@ -17,6 +17,16 @@ try{
     const start=HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play=function(){this.volume=0;return start.call(this)}
   })
+  await page.addInitScript(()=>{
+    // Count canvas uploads, excluding the fixed atlas and the numbering.
+    const gl=WebGL2RenderingContext.prototype,upload=gl.texSubImage2D
+    window.deskUploads=0
+    gl.texSubImage2D=function(...args){
+      const source=args.at(-1),frame=document.getElementById('screen')
+      if(source instanceof HTMLCanvasElement&&source.width===frame?.width&&source.height===frame?.height)window.deskUploads++
+      return upload.apply(this,args)
+    }
+  })
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,300))})
@@ -119,6 +129,10 @@ try{
     const plate=await thumbnail()
     const delta=desk.reduce((s,x,i)=>s+Math.abs(x-plate[i]),0)/desk.length
     assert.ok(Math.max(...desk)>190&&delta<9,'Projector registration at '+size.join('×')+' drifted by '+delta)
+    await seek(55.24)
+    await page.evaluate(()=>{window.deskUploads=0})
+    for(const t of [55.4,55.6,56.4,57.35])await seek(t)
+    assert.equal(await page.evaluate(()=>window.deskUploads),1,'A held picture should travel on the same texture')
   }
   await page.keyboard.press('s')
   const notes=page.locator('#notes[open]')
