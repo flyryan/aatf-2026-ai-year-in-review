@@ -1,38 +1,7 @@
-import {type C,type Set,type Point,bench,camera,locate,ease,mix,dissolve,text,rect,oval,brass,spot,line,
-  steel,bolt,edge,halo,windowed,track,tint,paint,pen,specks,rand,sheet,pearl,TAU,sparkle,indicator,pulse,sat} from './stage.ts'
+import {type C,type Set,type Point,locate,ease,dissolve,text,rect,oval,brass,spot,line,
+  steel,edge,halo,windowed,track,tint,paint,pen,specks,rand,sheet,pearl,TAU,sparkle,sat} from './stage.ts'
+import {testify,strike,rings,landing} from './witness.ts'
 
-function microphone(c:C,t:number){
-  c.save()
-  spot(c,-16,5,200,48,'#0e1014da','#21141300')
-  paint(c,'M-96 -31 Q-262 -55 -245 45 Q-214 135 -1520 94',null,16,'#121623')
-  paint(c,'M-96 -33 Q-262 -58 -245 41 Q-214 132 -1520 91',null,3,'#9e7356')
-  paint(c,'M-119 -42 Q-122 -74 -92 -78H68Q92 -74 113 -40L124 -7Q121 5 113 5H-119Z',
-    tint(c,-117,-76,71,0,'#578897','#1c394d','#182639','#2f3d45'),4,edge)
-  rect(c,-121,-31,246,38,10,tint(c,0,-29,0,6,'#283b4c','#111a28','#273341'),3,edge)
-  rect(c,-120,-4,245,5,1,brass(c,-4,1),1,edge)
-  for(const x of [-106,108])bolt(c,x,-14,6,x*.6)
-  // Articulated gooseneck. Both the cable and the lamp terminate at
-  // the side of the same foot as the table comes into focus.
-  const neck='M0 -48V-165 C0 -255 -84 -229 -112 -354'
-  paint(c,neck,null,29,edge);paint(c,neck,null,20,tint(c,-76,-310,10,-227,'#18212b','#65747a','#24323e'))
-  c.save();c.setLineDash([2.4,4.6]);paint(c,neck,null,20,'#1018259e');c.restore()
-  oval(c,0,-51,56,18,'#151e2b',0,3,edge)
-  rect(c,-23,-103,46,55,9,tint(c,-23,0,23,0,'#203039','#758b8b','#27313e','#111927'),4,edge)
-  rect(c,-26,-67,52,12,5,brass(c,-67,-55),2,edge)
-  const light=ease(.09,.28,t)
-  indicator(c,70,-46,10,light,'#ff5c34')
-  c.translate(-112,-354);c.rotate(-.46)
-  rect(c,-24,-78,48,91,14,tint(c,-24,0,24,0,'#1a3037','#8aa0a0','#17252f','#091827'),2.9,edge)
-  rect(c,-27,-29,54,14,5,light>.75?'#ff6441':'#791e21',2.3,edge)
-  dissolve(c,light,()=>{halo(c,0,-22,74,39,'rose')})
-  rect(c,-50,-170,100,126,43,tint(c,-50,-117,50,-113,'#3c4448','#70919b','#384754','#141b2c','#0e1520'),4,edge)
-  const grill=rect(c,-46,-164,92,114,41,null)
-  c.clip(grill)
-  for(let i=-130;i<130;i+=6)for(const side of [-1,1])line(c,[i,-168],[i+side*67,-46],1.6,'#070f18b2')
-  rect(c,-53,-82,106,16,0,brass(c,-82,-66),3,edge)
-  rect(c,-42,-166,82,78,37,tint(c,-35,-164,28,-88,'#c8ffff35','#c8ffff00'))
-  c.restore()
-}
 const W=598,H=541
 const copper='#94422b',ink='#193543'
 function leaf(c:C){
@@ -57,15 +26,15 @@ function rack(c:C,x:number,y:number){
   for(let i=0;i<3;i++)line(c,[118+i*7,5-i*5],[118+i*7,92-i*5],2,ink)
   c.restore()
 }
+// A title page, set low enough to stay out of the first grazing view.
 function docket(c:C){
   leaf(c)
-  for(let i=0;i<5;i++)sparkle(c,W*.5+42*(i-2),58,i===2?17:11,0,copper)
-  text(c,'U.S. SENATE',W*.5,131,52,ink,'900 Gotham','center')
-  text(c,'Jensen Huang',W*.5,190,46,copper,'700 Gotham','center')
-  line(c,[77,217],[W-77,217],3,ink)
-  line(c,[77,224],[W-77,224],1.25,copper)
-  text(c,'NVIDIA',W*.5,286,42,ink,'700 Jet','center')
-  for(let i=0;i<10;i++)line(c,[84,331+i*13],[379+rand(i)*141,331+i*13],3,'#886344aa')
+  for(let i=0;i<5;i++)sparkle(c,W*.5+46*(i-2),112,i===2?21:13,0,copper)
+  text(c,'U.S. SENATE',W*.5,296,60,ink,'900 Gotham','center')
+  line(c,[77,325],[W-77,325],3,ink)
+  line(c,[77,332],[W-77,332],1.25,copper)
+  text(c,'Hearing',W*.5,393,48,copper,'700 Gotham','center')
+  text(c,'December 3',W*.5,439,28,ink,'600 Jet','center')
 }
 function evidence(c:C){
   leaf(c)
@@ -163,7 +132,7 @@ function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
     dusk(c,shaded)
     return
   }
-  const n=64
+  const n=216
   const curl=Math.sin(Math.PI*u)
   let x=0,z=0,v=0
   for(let i=0;i<n;i++){
@@ -180,24 +149,24 @@ function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
   }
   dusk(c,shaded*ease(.5,.95,u))
 }
+// The camera has landed square over the binder before its first page
+// turns. Everything up to then belongs to the witness table.
+const settle=(t:number)=>({zoom:track(t,[[0,1.1,-.065],[1.22,1.008,-.07],[3.88,1.047,.037],[7.3,1.135,0],[9.27,1.05,-.018],[12.92,1.01,.01],[14.9,1.43,1.3]]),
+  turn:.048-.006*(t-2),x:-303,y:-267})
 export function papers(s:Set){
   const {w,h,c,t}=s
-  const look=ease(1.17,3.47,t),page1=ease(2.8,3.84,t),page2=ease(7.24,8.58,t)
-  const zoom=track(t,[[0,1.1,-.065],[1.22,1.008,-.07],[3.88,1.047,.037],[7.3,1.135,0],[9.27,1.05,-.018],[12.92,1.01,.01],[14.9,1.43,1.3]])
-  const rim=mix(s.y+s.k*56,-h*.15,look)
-  const room=s.a.hearing,desk=s.a['drafting-table']
-  const Hroom=Math.max(h,w*.563)*1.17,Wroom=Hroom*1.778
-  if(rim>0)c.drawImage(room,(w-Wroom)*.48,rim-.748*Hroom,Wroom,Hroom)
-  const wide=Math.max(w,h*1.38),th=Math.max(h-rim+1,wide*.256)
-  c.drawImage(desk,.025*w-.05*wide,rim,wide*1.05,th)
-  rect(c,0,rim-1,w,6*s.k,0,'#552e20',1.3,'#ffa95d')
+  const page1=ease(2.8,3.84,t),page2=ease(7.24,8.58,t)
+  const {zoom,turn:angle,x,y}=settle(t)
+  if(t<landing){
+    testify(s,settle(landing),q=>q.drawImage(page(0),0,0,W,H))
+    c.save();locate(s,zoom);specks(c,t,17);c.restore()
+    return
+  }
+  strike()
+  const wide=Math.max(w,h*1.38),rim=-h*.15
+  c.drawImage(s.a['drafting-table'],.025*w-.05*wide,rim,wide*1.05,Math.max(h-rim+1,wide*.256))
   c.save();locate(s,zoom)
-  const dx=mix(-94,-303,look),dy=mix(163,-267,look)
-  // The table's far edge rises with the tilt. Nothing on the desk
-  // ghosts through the chamber walls during the camera move.
-  c.save();c.translate(-113-(s.tall?329:830)*look,160-271*look);c.scale(1-.195*look,1-.41*look)
-  microphone(c,t);c.restore()
-  c.save();c.translate(dx,dy);c.rotate(mix(-.039,.048,look)-.006*(t-2));c.scale(1,mix(.423,1,look))
+  c.save();c.translate(x,y);c.rotate(angle)
   spot(c,W*.53,H*.66,W*.86,H*.68,'#100e1dc2','#190d1700')
   rect(c,-36,-26,W+57,H+55,10,'#4c221b',4,'#281922')
   rect(c,-39,-39,W+57,H+57,10,tint(c,-20,-12,351,H,'#972e25','#61251f','#862d21'),4,edge)
@@ -219,11 +188,7 @@ export function papers(s:Set){
       halo(c,x,y,39,39,'rose')
     })
   }
-  for(let i=0;i<6;i++){
-    const y=42+i*92
-    oval(c,13,y,9,9,edge)
-    rect(c,-35,y-8,53,16,7,brass(c,y-8,y+8),2,edge)
-  }
+  rings(c)
   c.restore()
   specks(c,t,17)
   c.restore()
