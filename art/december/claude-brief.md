@@ -16,12 +16,12 @@ The companion kit includes **Context-Landscape.mp4** and **Context-Portrait.mp4*
 
 | Time in either clip | December time | What happens |
 | --- | --- | --- |
-| 0:00.0 | 2:57.6 | Agents’ wedding |
-| 0:04.8 | 3:02.4 | Claude introduction and paper plane |
-| 0:08.1–0:09.1 | 3:05.7–3:06.7 | Clean view of the plane flying up and right against stars |
-| **0:09.6** | **3:07.2** | **Nominal insertion point** at frame 576, counting from zero |
-| 0:16.0 | 3:13.6 | The station continues into the pilot story |
-| 0:22.4 | 3:20.0 | End of the clips, just before Voyager |
+| 0:00.0 | 3:21.6 | Agents’ wedding |
+| 0:04.8 | 3:26.4 | Claude introduction and paper plane |
+| 0:08.1–0:09.1 | 3:29.7–3:30.7 | Clean view of the plane flying up and right against stars |
+| **0:09.6** | **3:31.2** | **Nominal insertion point** at frame 576, counting from zero |
+| 0:16.0 | 3:37.6 | The station continues into the pilot story |
+| 0:22.4 | 3:44.0 | End of the clips, just before Voyager |
 
 The station starts to dissolve in 0.21 seconds before the insertion point. The integration editor will replace that overlap. If you want a reference frame for a match, use the plane near 0:09.0 and the station after 0:09.81. Avoid baking a frame of the existing dissolve into your opening. Tell us what you intend for each cut.
 
