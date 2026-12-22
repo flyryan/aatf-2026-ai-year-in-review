@@ -180,7 +180,10 @@ function chapter(month,start,end){
   const barTime=bar=>start+bar*score.beats*60/score.bpm
   if(score&&(score.start!==start||(score.duration?start+score.duration:barTime(score.bars))!==end||score.shots.length!==shots.length))
     throw Error(months[month]+' score and outline differ')
-  const reports=records.filter(r=>r.month===month).sort((a,b)=>a.date.localeCompare(b.date))
+  // A December candidate stays out of both the reel and the optional
+  // reading list until it has an actual AI News Daily item.
+  const reports=records.filter(r=>r.month===month&&(month!==12||
+    r.archive.some(url=>/^https:\/\/news\.aatf\.ai\/\?date=\d{4}-\d\d-\d\d&category=\w+#item-[a-f0-9]+$/.test(url)))).sort((a,b)=>a.date.localeCompare(b.date))
   const index=new Map(reports.map(r=>[r.id,r]))
   const used=new Set(['tabs'])
   let time=start

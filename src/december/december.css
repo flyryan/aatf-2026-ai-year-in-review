@@ -1,0 +1,19 @@
+@import "../november/november.css";
+@import "../astra/score/credits.css";
+
+/* Preserve the 44px targets for the year's final pair of columns. */
+@media(max-aspect-ratio:28/25){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(12)):has(.cover){
+    --margin:clamp(1px,50vw - 264px,var(--pad))
+  }
+}
+@media(max-width:549px){
+  body[data-state=poster] #theater #poster:has(#chapters>button:nth-child(12)):has(.cover){
+    --links:88px;--margin:var(--pad)
+  }
+  #theater #poster #chapters{display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:0}
+  @media(aspect-ratio>28/25){
+    body[data-state=poster]:has(#chapters>button:nth-child(12)){--mid:calc(50% - 22px)}
+    body:has(#chapters>button:nth-child(12)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
+  }
+}
