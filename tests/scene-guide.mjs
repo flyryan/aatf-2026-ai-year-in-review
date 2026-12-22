@@ -20,6 +20,8 @@ test('Scene times print exact downbeats and keep millisecond precision on notes'
   assert.equal(clock(187200,true),'3:07.200')
   const part={...guide,scenes:[{...guide.scenes[0],end:6400},{...guide.scenes[1],start:6400}]}
   assert.equal(pin(part,6.399).scene,'launch')
+  assert.equal(pin(part,6.399998).scene,'orbit')
+  assert.equal(pin(part,6.39999).scene,'launch')
   assert.deepEqual([pin(part,6.4).scene,pin(part,6.4).offset],['orbit',0])
 })
 

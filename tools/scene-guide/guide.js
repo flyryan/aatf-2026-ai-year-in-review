@@ -22,7 +22,7 @@ function button(text,action,css){
   return b
 }
 const stamp=s=>'Scene '+number(s.number)
-const current=()=>sceneAt(scenes,Math.floor(video.currentTime*1000+1e-6))
+const current=()=>sceneAt(scenes,milliseconds(video.currentTime))
 $('#total').textContent=' of '+scenes.length
 $('#save kbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ ↵':'Ctrl ↵'
 $('#runtime').textContent=guide.format+' · '+clock(guide.duration)
@@ -76,7 +76,9 @@ function play(){
 function go(ms,run=false){
   if(video.error)return
   video.pause()
-  video.currentTime=ms/1000
+  // Land just inside the requested frame, even when the browser rounds
+  // a fractional chapter time towards the end of the previous frame.
+  video.currentTime=ms?(ms+.1)/1000:0
   refresh(sceneAt(scenes,ms),true)
   if(video.getBoundingClientRect().top<0)$('figure').scrollIntoView()
   if(run)play()
