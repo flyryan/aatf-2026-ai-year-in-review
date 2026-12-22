@@ -217,6 +217,39 @@ def voices(p, b, chord):
              'TAS' if b-1 in lines else '')
 
 
+def bridge(p):
+    # Carry G and F sharp through the scan on a long bow. The upper
+    # line descends from the last G in the film to F sharp at the join.
+    for name,key,db in [('cello',50,-33),('viola',59,-32),('violin-p',67,-31)]:
+        p.note(name,305.78,key,db,2.16,slope=5.64,space=.78,release=.31)
+    p.note('horn-p',306,50,-32,4.87,slope=-1.21,space=.91)
+    for i,key in enumerate([50,55,59,62,66]):
+        p.note('harp',305.5+i*.50,key,-34+.97*i,1.77,seat=.33)
+    hand(p,307.55,'lower',-31.4,5,.037,3,.34)
+
+
+def quicken(p,b,keys):
+    # The sustained upper melody broadens as the drums move to twice the
+    # subdivision underneath. Toms answer the trumpet across the room.
+    drive = min(1.,(b-116)/14)
+    q = 4*b
+    for i,k in enumerate([.5,1.5,2,2.75,3.5]):
+        if drive < .44 and i in (1,3):
+            continue
+        v = drive*3.1+(-35 if i in (0,3) else -33)
+        hand(p,q+k,'upper' if i%2 else 'lower',v,5,.217-.077*i,
+             b+2*i,.286,.005,space=.58)
+    if b in (117,119,122,124,125,127,129,130,131,132,133,134):
+        for i in range(4):
+            hand(p,q+.5+i,'brush',-39+drive*2,6,-.19+.07*i,b+i,.216,-.003)
+    if b>=125:
+        for i in range(4):
+            p.note('cello-sp',q+.251+i,keys[1+i%2],-34.21+.56*i,.31,
+                   release=.082,lean=-.004,space=.52)
+    if b in (117,121,125,129,131,133):
+        timpani(p,q+2,keys[0],-25.9,b+1,True)
+
+
 def render(name):
     first,last = takes[name]
     p = Section(first,last)
@@ -224,9 +257,12 @@ def render(name):
         keys = harmony[names[b]]
         bowed(p,b,keys,weight[b])
         motion(p,b,keys,weight[b])
-        drums(p,b,keys,weight[b])
+        drums(p,b,keys,weight[b]+(3.75 if b>=117 else 1.42))
+        if b>=117:
+            quicken(p,b,keys)
         voices(p,b,keys)
     if name=='Relay':
+        bridge(p)
         cylinder(p)
     sound_line(p,first,last)
     load.cache_clear()
