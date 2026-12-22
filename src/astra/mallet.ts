@@ -15,6 +15,7 @@ void main(){
 }`
 const fragmentShader=/* glsl */`
 uniform float spark;
+uniform float time;
 uniform float reflected;
 varying vec3 n;
 varying vec3 p;
@@ -30,7 +31,8 @@ void main(){
   c=mix(c,vec3(1.31,1.11,.63),edge);
   c+=vec3(1.,.703,.41)*exp(-6.*length(R.xy-vec2(.68,-.62)));
   c+=vec3(1.2,1.44,1.72)*(f+.5*stria);
-  c+=vec3(.42,.341,.184)*spark;
+  float close=smoothstep(15.8,16.,time)*(1.-smoothstep(23.8,24.,time));
+  c+=mix(vec3(.42,.341,.184),vec3(.186,.076,0.),close)*spark;
   gl_FragColor=vec4(c,0.);
 }`
 
@@ -68,6 +70,10 @@ export class Mallet{
     const p=ball(t)
     const r=(.197+.047*smooth(27,31,t)+.212*(1-smooth(8.44,10.39,t)))*(1-smooth(31.939,32.066,t))
     const power=smooth(7.71,8.31,t)*(low?.63:1)
+    // The lens is closest to the note here, and the bar itself also
+    // flares. Keep the note gold through the close-up.
+    const close=smooth(15.8,16,t)*(1-smooth(23.8,24,t))
+    const flash=spark*(1-.887*close)
     const haze=smooth(14,34,u.focus.value)
     this.stone.visible=t<32.03
     if(this.stone.visible){
@@ -79,10 +85,10 @@ export class Mallet{
       this.stone.scale.set(r*(1-.38*oblong),r*(1+oblong),r*(1-.38*oblong))
       const towards=eye.clone().sub(this.stone.position).normalize()
       const front=this.stone.position.clone().addScaledVector(towards,r*1.3).toArray() as Pt
-      this.wax.dot(p,r*(19+haze*9),candle,power*(.333+.35*spark+.386*haze),aura)
+      this.wax.dot(p,r*(19+haze*9),candle,power*(.333+.35*flash+.386*haze),aura)
       this.wax.dot(front,r*10,0xffda74,power*(.078+.221*haze),aura)
-      this.wax.dot(front,r*11,milk,power*.82*spark,star,.294+t*.09)
-      this.wax.dot(front,r*(7+14*spark),milk,power*spark*.48,streak,.04)
+      this.wax.dot(front,r*11,milk,power*.82*flash,star,.294+t*.09)
+      this.wax.dot(front,r*(7+14*spark),milk,power*flash*.48,streak,.04)
     }
     if(t>=8&&t<=32.61){
       const dt=.45+.24*(1-smooth(13.45,17.56,t))+.27*smooth(29.9,30.65,t)
@@ -124,6 +130,7 @@ export class Mallet{
       const origin=ball(strike[0])
       const seed=3467*j
       const count=low?8:bridge?49:train?56:89
+      const ignition=train?smooth(.02,.133,dt):smooth(0,.057,dt)
       for(let i=0;i<count;i++){
         const k=seed+i*3.18
         const life=(.32+.802*rand(k+153))*v,f=dt/life
@@ -135,7 +142,7 @@ export class Mallet{
         const z=origin[2]+(train?Math.sin(a):Math.cos(a))*radius
         const size=.052+.213*rand(k+411)**3
         const tint=i%5===1?dew:i%3?milk:candle
-        this.wax.dot([x,y,z],i%9?size:size*3.6,tint,smooth(0,.057,dt)*(1-f)**1.59*(.54+.92*rand(k*81)),i%9?i%8?coreLight:goldDust:star,1.97*a+dt)
+        this.wax.dot([x,y,z],i%9?size:size*3.6,tint,ignition*(1-f)**1.59*(.54+.92*rand(k*81)),i%9?i%8?coreLight:goldDust:star,1.97*a+dt)
       }
     }
     this.tail.done()

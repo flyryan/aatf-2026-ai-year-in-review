@@ -1,3 +1,4 @@
+import {smooth} from '../stage/math.ts'
 import type {Mesh} from 'three'
 import {Build,blue,metal,champagne,copper,iron,gold,light,type Surface} from './build.ts'
 import {keys,rail,type Pt} from './route.ts'
@@ -165,12 +166,15 @@ export class Keyboard{
       m.visible=t<32.5
       if(age<0||age>1.4)continue
       const strength=Math.exp(-age*4.6)
+      // The drop supplies the initial flash. Bring up the two glints
+      // only as they separate and travel out to the ends of the bar.
+      const split=strength*smooth(.027,.112,age)
       this.accents.dot([striking+.2,rail+.117,contact[2]],3.278,0xff862e,strength*.451,aura)
       for(const dir of [-1,1]){
         const x=striking+dir*size*.484*Math.min(1,age*9.72)
         const p:Pt=[x,m.position.y+.018+dip*mode(x-striking,size).y,contact[2]]
-        this.accents.dot(p,1.67,i%4<2?candle:dew,strength*.683,star,dir*age*3.7)
-        this.accents.dot(p,2.97,dew,strength*.237,aura)
+        this.accents.dot(p,1.67,i%4<2?candle:dew,split*.574,star,dir*age*3.7)
+        this.accents.dot(p,2.48,dew,split*.181,aura)
       }
     }
     this.accents.done()
