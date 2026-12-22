@@ -1,28 +1,39 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {pose} from '../src/december/robot.ts'
+import {pose,rest,pull} from '../src/december/robot.ts'
 import {silicon} from '../src/december/flight.ts'
 import {vane} from '../src/december/board.ts'
 import {plates,light} from '../src/december/night.ts'
 import {focus} from '../src/december/stage.ts'
 import {transform,lens,plane,faces} from '../src/december/space.ts'
 
-test('the block stays in contact from lift through the return to the centre drawer',()=>{
-  for(const t of [1.4,4.86]){
-    const p=pose(t)
-    assert.equal(p.x,0)
-    assert.equal(p.y,p.wrist)
-    assert.equal(p.grip,1)
-    assert.equal(p.z,p.extension)
+test('one arm shuts the block away before the second arm arrives to look for it',()=>{
+  const near=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<e,a+' ≠ '+b)
+  // The block reaches the open drawer in the first pair of jaws.
+  for(const t of [1.1,1.25]){
+    const {out,store}=pose(t)
+    assert.equal(out,235)
+    near(store.x,0);near(store.y,rest);near(store.z,out-86);assert.equal(store.grip,1)
   }
-  for(let f=87;f<291;f++){
-    const p=pose(f/60)
-    assert.equal(p.grip,1)
-    if(p.y>65)assert.ok(Math.abs(p.x)<53)
+  assert.ok(pose(1.6).store.grip<.7)
+  // All three drawers are shut and nothing has reached them.
+  for(let f=134;f<240;f++){
+    const {out,seek}=pose(f/60)
+    near(out,0)
+    if(f<197)assert.ok(seek.y<pull-150)
   }
-  assert.equal(pose(3).extension,0)
-  assert.equal(pose(6.3).extension,0)
-  assert.equal(pose(6.3).grip,0)
+  assert.ok(pose(3.1).seek.x<-200)
+  assert.equal(pose(3).recall,0);assert.equal(pose(3.4).recall,1)
+})
+test('the second arm holds the middle handle all the way open',()=>{
+  for(let f=242;f<282;f++){
+    const {out,seek}=pose(f/60)
+    assert.equal(seek.x,0);assert.equal(seek.grip,1)
+    assert.ok(Math.abs(seek.z-out-33)<1e-9)
+  }
+  assert.equal(pose(4.7).out,235)
+  assert.ok(pose(4.95).seek.grip<.3)
+  assert.equal(pose(6.4).seek.y<-1000,true)
 })
 test('satellite rows and puzzle vanes carry the exact counts',()=>{
   const chips=t=>Array.from({length:6},(_,i)=>silicon(t,i)*12).reduce((a,b)=>a+b)

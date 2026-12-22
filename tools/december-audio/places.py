@@ -94,31 +94,44 @@ class Stage:
         print_take(name, x)
 
 
+def arm(s, name, start, length, pitch, db):
+    t = time(length)
+    poses = [row[name] for row in cues['travel']]
+    x,y = [sampled([p[k] for p in poses],start+t) for k in ('x','y')]
+    power = np.minimum(np.hypot(np.gradient(x),np.gradient(y))*sr/1080,1.35)
+    # A real reduction gear with a small amount of cabinet vibration.
+    # Alternate passes through its steady part without reversing a transient.
+    position = np.cumsum(pitch*(.38+.38*power))/sr
+    source = part('reach',.047,.572,eq=(325,7804))
+    gear = bend(source,.033+.425*(1-np.abs((position/.425)%2-1)))
+    wind = band(s.rng.normal(size=len(t)),112*pitch,665*pitch)
+    noise = band(s.rng.normal(size=len(t)),420*pitch,2438*pitch)
+    motor = .65*gear+wind+.53*noise
+    s.put(start,unit(motor*power**.7*fade(t,.05,.1)),db,.13+x*.00076)
+
+
 def bench(s):
     s.cue('memory')
     s.put(.07,part('drawer',0,.91,1.08),-13,.13)
-    s.put(.46,part('reach',rate=1.04,eq=(230,4806)),-20,.16)
-    s.put(1.064,part('wrist',.04,.38,1.14,eq=(212,5035)),-22,.22)
-    s.put(1.283,part('switch',.02,.14,.81,eq=(130,6300)),-13,.24)
-    # Distance travelled by the wrist controls the pitch of the two motors.
-    t = time(3.64)
-    poses = cues['travel']
-    x,y = [sampled([row[k] for row in poses],t+1.32) for k in ('x','y')]
-    power = np.hypot(np.gradient(x),np.gradient(y))*sr/1080
-    # A real reduction gear with a small amount of cabinet vibration.
-    # Alternate passes through its steady part without reversing a transient.
-    position = np.cumsum(.38+.38*power)/sr
-    source = part('reach',.047,.572,eq=(325,7804))
-    gear = bend(source,.033+.425*(1-np.abs((position/.425)%2-1)))
-    wind = band(s.rng.normal(size=len(t)),112,665)
-    noise = band(s.rng.normal(size=len(t)),420,2438)
-    motor = .65*gear+wind+.53*noise
-    s.put(1.32,unit(motor*power*fade(t,.08,.14)),-19,.13+x*.00076)
-    for t,key,loud in [(2.23,47,-19),(4.45,50,-19),(4.854,50,-13)]:
-        s.hit(t,key,loud,.127,.13,'cello-pizz')
-    s.put(4.9,part('wrist',.02,.35,.97,eq=(255,4591)),-22,.17)
-    s.put(5.149,part('shut',.16,1.26,.87),-15,.12)
-    s.breath(5.41,1.42,78,2080,-18,.4,.68)
+    # Speed drives both arms. The one that puts the block away is an older,
+    # lower machine. The one that comes to find it runs lighter.
+    arm(s,'store',.42,.68,.86,-22)
+    s.put(1.045,part('wrist',.04,.38,1.14,eq=(212,5035)),-21,.2)
+    s.put(1.283,part('switch',.02,.14,.81,eq=(130,6300)),-13,.22)
+    arm(s,'store',1.5,1.12,.86,-21)
+    s.put(1.38,part('shut',.16,1.26,.87),-13,.12)
+    s.hit(2.21,47,-17,.12,.2,'cello-pizz')
+    arm(s,'seek',2.4,.88,1.13,-21)
+    # Its wrist lights up on the answer before it moves across.
+    for j,key in enumerate((74,78)):
+        s.hit(3.09+.1*j,key,-20,.05,.42,'felt',.8)
+    arm(s,'seek',3.2,.7,1.13,-20)
+    s.put(3.9,part('switch',.02,.14,.93,eq=(130,6300)),-14,.12)
+    s.hit(4.02,50,-13,.12,.16,'cello-pizz')
+    s.put(4.02,part('drawer',0,.91,1.22),-12,.12)
+    s.put(4.71,part('wrist',.02,.35,.97,eq=(255,4591)),-22,.12)
+    arm(s,'seek',4.92,.66,1.13,-23)
+    s.breath(5.2,1.42,78,2080,-18,.4,.68)
 
     s.cue('orbit')
     # Six banks make a two-octave fan. Pan with the metal returning
