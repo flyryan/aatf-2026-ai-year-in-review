@@ -78,13 +78,18 @@ def stage():
     return music+direct
 
 
-def master(sound):
+def balance(sound):
     # No hard limiter. Leave headroom for AAC reconstruction and for
     # later effects added on either side of the two transitions.
     x = signal.sosfiltfilt(signal.butter(2,30,fs=sr,btype="highpass",output="sos"),sound,axis=0)
     x = ride(x,[(0,.62),(6,.62),(9,.42),(13,.02),(17,-.36),(24,0),(27,0),
                 (29.6,-.66),(32,-.04),(34.5,.01),(37,.17),(39,-.09),(44.8,-.29),
                 (47.58,-.57),(49.4,.0),(52,.7),(55,.59),(57.6,0.)],lead_in)
+    return x
+
+
+def master(sound):
+    x = balance(sound)
     save("Concert",x)
     start = frames(lead_in)
     chapter = x[start:start+frames(duration)].copy()

@@ -6,6 +6,8 @@ The three taps in the first bar move from the pencil to the kettledrums. The fiv
 
 The express plays a second rhythm. Its drivers have a circumference of 4.8 metres. At 16 metres per second, each wheel turns once in 0.3 seconds. Four puffs of steam fit into three beats. Every wheelset hits the rail joints every 6.4 metres, exactly once per beat. The same dimensions drive the animation and the recordings.
 
+There is also a 37-bar repeat print for playing on its own. Its projector stops on the first image of Skunky. The string players release the B minor seventh at the end of bar 37. The bow changes that lead into the opening D major and the previous bar's reverb both cross the edit. The ordinary 36-bar insert keeps the projector running.
+
 ## Recording
 
 Start from the repository root, with the npm dependencies installed and FFmpeg, Python, Node and uv available. Reuse the instrument recordings from the previous chapters. The first four scripts verify cached recordings and fetch any missing files. The rest of the recording process writes into `working/december/astra/audio/`. The last mix also writes the AAC soundtrack to `public/astra/score.m4a`.
@@ -19,6 +21,7 @@ for part in room carillon viaduct rail tide skylight voice projector concert mix
 do
   uv run --python 3.10 "tools/astra/$part.py" || exit 1
 done
+uv run --python 3.10 tools/astra/loop.py
 for test in tools/astra/check_*.py
 do
   uv run --python 3.10 "$test" || exit 1

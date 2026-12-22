@@ -103,8 +103,8 @@ def bronze(pit):
                  pitch=-.4-.316*i,damping=2.67,space=.81)
 
 
-def performance():
-    p=Pit(221206)
+def performance(**options):
+    p=Pit(221206, **options)
     step(p)
     roll(p)
     bronze(p)

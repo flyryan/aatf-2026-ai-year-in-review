@@ -164,8 +164,8 @@ def motion(pit):
                          lean=.012 if i%2 else 0,seat=-.41,space=.78)
 
 
-def performance():
-    pit=Pit(110121)
+def performance(**options):
+    pit=Pit(110121, **options)
     long_bows(pit)
     glints(pit)
     motion(pit)

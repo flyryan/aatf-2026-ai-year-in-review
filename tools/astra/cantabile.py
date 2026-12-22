@@ -99,8 +99,8 @@ def release(pit):
     play(pit,36,38,[("violin",0,-25),("clarinet",-12,-28),("horn-f",-12,-31)])
 
 
-def performance():
-    pit=Pit(221121)
+def performance(**options):
+    pit=Pit(221121, **options)
     opening(pit)
     train(pit)
     lift(pit)

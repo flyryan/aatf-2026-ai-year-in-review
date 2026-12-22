@@ -72,13 +72,16 @@ def player(name, pitch, length, release, slur, variant, cents, glide):
 
 
 class Pit:
-    def __init__(self, seed):
+    def __init__(self, seed, stop=np.inf):
+        self.stop = stop
         self.dry = bus(length)
         self.room = bus(length)
         self.rng = np.random.default_rng(seed)
         self.last = {}
 
     def play(self, q, sound, db, x=0., space=.63, start=0.):
+        if q >= self.stop:
+            return
         t = lead_in + beat*q - start
         level = gain(db)
         put(self.dry,t,sound,level,x)
@@ -91,6 +94,11 @@ class Pit:
         rng = self.rng
         variant = self.last.get(name, int(rng.integers(12))) + 1
         self.last[name] = variant
+        # Release any bow that would tie over the repeat. Rests beyond
+        # the repeat still count as takes so the players before it keep
+        # their original seats, articulation, breath and intonation.
+        if q < self.stop < q+beats:
+            beats = self.stop-q-.13
         delay, sound = player(name, pitch, beats*beat, release, slur, variant,
                               cents+rng.normal(0, 1.21 if long else .53), glide)
         if long:
