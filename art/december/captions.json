@@ -1,0 +1,286 @@
+{
+  "memory": {
+    "stamp": "December 1, 2026",
+    "lines": [
+      "A robot remembered",
+      "which drawer held",
+      "*the block."
+    ],
+    "action": "A gripper takes a block from one of three drawers. The drawers go out of view before it puts the block back."
+  },
+  "orbit": {
+    "stamp": "December 1, 2026",
+    "lines": [
+      "NVIDIA designed a",
+      "*72-GPU computer",
+      "for SpaceX satellites."
+    ],
+    "action": "The block becomes a copper processor. Six ranks of twelve fill one satellite as it turns over Earth."
+  },
+  "hearing": {
+    "stamp": "US Senate  ·  December 3",
+    "lines": [
+      "NVIDIA CEO",
+      "Jensen Huang told",
+      "senators he believed",
+      "smugglers took computers",
+      "with NVIDIA chips",
+      "*into China."
+    ],
+    "action": "A microphone comes into focus over a hearing table. A shipment of computers fills the open file beside it."
+  },
+  "clay": {
+    "stamp": "Clay Institute  ·  December 4",
+    "lines": [
+      "Computers checked",
+      "the Riemann and",
+      "Navier–Stokes proofs.",
+      "*Human review",
+      "*continued."
+    ],
+    "action": "A spiral and a star stand for Navier–Stokes and Riemann. Checks land beside them as a pencil draws a route between the two."
+  },
+  "grids": {
+    "stamp": "ARC Prize  ·  December 4",
+    "lines": [
+      "The winning score",
+      "on ARC-AGI-2 puzzles",
+      "jumped from",
+      "*24% to 91%",
+      "in a year."
+    ],
+    "action": "Colored tiles in the same ten-by-ten tray compare the two contest scores."
+  },
+  "qwen": {
+    "stamp": "Qwen4-35B-A3B  ·  December 4",
+    "lines": [
+      "Alibaba’s Qwen4 nearly",
+      "matched Claude Opus 4.6",
+      "on a graduate",
+      "*science test."
+    ],
+    "action": "February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer.",
+    "follow": {
+      "at": 5.12,
+      "stamp": "Qwen4-35B-A3B  ·  December 4",
+      "lines": [
+        "Qwen4 could run",
+        "*on a gaming PC."
+      ],
+      "detail": [
+        "It also took video and",
+        "up to a million tokens."
+      ],
+      "action": "A developer ran a compressed copy on a desktop with a GeForce RTX 5090."
+    }
+  },
+  "edit": {
+    "stamp": "Google  ·  December 8",
+    "lines": [
+      "Nano Banana 3 could",
+      "change one object",
+      "*in a picture."
+    ],
+    "action": "Only Skunky’s red scarf turns blue. His face and the room stay fixed."
+  },
+  "planet": {
+    "stamp": "Anthropic  ·  December 8",
+    "lines": [
+      "In under five hours,",
+      "Claude found a",
+      "*dwarf planet candidate",
+      "in old images."
+    ],
+    "action": "The stars stay put as three images from different years reveal a single moving point."
+  },
+  "waymo": {
+    "stamp": "Swiss Re  ·  December 10",
+    "lines": [
+      "Waymo had",
+      "*95% fewer injury",
+      "*claims per mile",
+      "than local drivers."
+    ],
+    "action": "A driverless car follows the coast as two rows compare injury claims over the same distance."
+  },
+  "astra": {
+    "stamp": "December 11, 2026",
+    "lines": [
+      "GPT-6.3 Astra",
+      "could follow",
+      "*sound and motion",
+      "together in a video."
+    ],
+    "action": "Skunky plays five notes on a water glass. They travel through bells, wheels and bridge strings before a whale answers him."
+  },
+  "scanner": {
+    "stamp": "December 12, 2026",
+    "lines": [
+      "Astra learned to run",
+      "a historian’s microfilm",
+      "scanner in about",
+      "*20 minutes."
+    ],
+    "action": "Film feeds from the projector into a scanner. A newspaper comes into focus and the reels speed up."
+  },
+  "constants": {
+    "stamp": "December 12, 2026",
+    "lines": [
+      "OpenAI proved",
+      "*e + π",
+      "can’t equal a fraction."
+    ],
+    "action": "Two ribbons of digits add up above a fraction bar. The sum cannot be a ratio of two whole numbers."
+  },
+  "jalapeno": {
+    "stamp": "AgentX  ·  December 14",
+    "lines": [
+      "OpenAI’s Jalapeño",
+      "delivered up to",
+      "*17× Rubin’s output",
+      "*per watt",
+      "in one test."
+    ],
+    "action": "June’s chip returns. Equal power feeds both systems as one luminous column becomes seventeen."
+  },
+  "lyria": {
+    "stamp": "Google  ·  December 15",
+    "lines": [
+      "Google’s Lyria 4",
+      "could swap out",
+      "*one instrument",
+      "in a recording."
+    ],
+    "action": "February’s postcard and music box return. Strings take the piano’s part while the backing keeps playing."
+  },
+  "agents": {
+    "stamp": "December 15 report",
+    "lines": [
+      "By October, Anthropic",
+      "ran about",
+      "*43,000 AI agents",
+      "at once."
+    ],
+    "action": "A single office window lights up. The camera pulls back as rows of offices start working in teams."
+  },
+  "espresso": {
+    "stamp": "π1  ·  December 16",
+    "lines": [
+      "A robot timed",
+      "its espresso and",
+      "*adjusted the grind."
+    ],
+    "action": "Coffee pours into a cup. A gripper turns the grinder one step and pulls a second shot."
+  },
+  "grants": {
+    "stamp": "December 17, 2026",
+    "lines": [
+      "Anthropic offered",
+      "*up to $100M",
+      "to test Claude’s",
+      "biology hypotheses."
+    ],
+    "action": "The coffee cup becomes an empty laboratory dish. Question slips fill a rack next to it."
+  },
+  "oversight": {
+    "stamp": "Codex  ·  December 18",
+    "lines": [
+      "OpenAI researchers",
+      "answered “unsure” to",
+      "*43% of questions",
+      "about Codex’s decisions."
+    ],
+    "action": "A form asks what Codex did. A grid fills amber to show the fraction of unsure answers."
+  },
+  "resignation": {
+    "stamp": "December 18, 2026",
+    "lines": [
+      "DeepMind researcher",
+      "Neel Nanda resigned,",
+      "urging slower",
+      "*AI development."
+    ],
+    "action": "A staff badge comes to rest on a letter. Its owner’s shadow leaves the room."
+  },
+  "bsd": {
+    "stamp": "December 19, 2026",
+    "lines": [
+      "OpenAI proposed an",
+      "*896-page proof",
+      "for part of a third",
+      "Millennium problem."
+    ],
+    "action": "Two of seven archways glow. Pages collect under a third with the proposed proof still under review."
+  },
+  "wedding": {
+    "stamp": "Virtual world  ·  December 20",
+    "lines": [
+      "OpenAI’s agent paused",
+      "chip design for",
+      "*a wedding."
+    ],
+    "action": "A virtual wedding invitation covers a failing chip test. Two gold rings interlock."
+  },
+  "claude": {
+    "stamp": "December 21, 2026",
+    "lines": [
+      "Claude 5.6 could",
+      "build 3D models",
+      "*from instructions."
+    ],
+    "action": "The invitation folds into a paper airplane. It banks to reveal the other wing."
+  },
+  "pretraining": {
+    "stamp": "Opus 5.6  ·  December 21",
+    "lines": [
+      "Anthropic blocked",
+      "Opus 5.6 from helping",
+      "with research on",
+      "*pretraining large",
+      "*language models."
+    ],
+    "action": "The route marked pretraining closes. Work on a separate coding track continues."
+  },
+  "wait": {
+    "stamp": "Anthropic pilot  ·  December 21",
+    "lines": [
+      "Anthropic waited",
+      "*14 days",
+      "before using new AI",
+      "to improve AI."
+    ],
+    "action": "Safety tests keep moving while a separate track waits for two weeks."
+  },
+  "voyager": {
+    "stamp": "December 21, 2026",
+    "lines": [
+      "OpenAI’s Voyager",
+      "gave select partners",
+      "early access to",
+      "*GPT-Ada."
+    ],
+    "action": "The Voyager pass opens a pair of film tracks. For the same response delay, the second track carries over 30% more work.",
+    "follow": {
+      "at": 4.2,
+      "stamp": "December 21, 2026",
+      "lines": [
+        "GPT-Ada helped",
+        "Astra produce",
+        "*over 30% more",
+        "*tokens per second",
+        "in Codex."
+      ],
+      "action": "OpenAI measured the increase at comparable latency."
+    }
+  },
+  "cosmos": {
+    "stamp": "December 21, 2026",
+    "lines": [
+      "GPT-Ada helped",
+      "physicists model",
+      "*an accelerating",
+      "*universe."
+    ],
+    "action": "One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster."
+  }
+}

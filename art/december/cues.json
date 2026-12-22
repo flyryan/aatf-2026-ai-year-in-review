@@ -1,0 +1,258 @@
+{
+  "start": 1540,
+  "bpm": 150,
+  "beats": 4,
+  "bars": 135,
+  "duration": 216,
+  "through": "2026-12-21",
+  "slots": [
+    {
+      "id": "opus",
+      "after": "claude",
+      "before": "pretraining",
+      "maxSeconds": 60
+    },
+    {
+      "id": "late",
+      "after": "cosmos",
+      "from": "2026-12-22",
+      "through": "2026-12-31"
+    }
+  ],
+  "shots": [
+    {
+      "id": "memory",
+      "start": 0,
+      "bar": 0,
+      "bars": 4,
+      "option": 19,
+      "day": "1",
+      "hold": 4.51
+    },
+    {
+      "id": "orbit",
+      "start": 6.4,
+      "bar": 4,
+      "bars": 4,
+      "option": 12,
+      "day": "1",
+      "hold": 4.51
+    },
+    {
+      "id": "hearing",
+      "start": 12.8,
+      "bar": 8,
+      "bars": 5,
+      "option": 10,
+      "day": "3",
+      "hold": 5.2
+    },
+    {
+      "id": "clay",
+      "start": 20.8,
+      "bar": 13,
+      "bars": 4,
+      "option": 24,
+      "day": "4",
+      "hold": 4.51
+    },
+    {
+      "id": "grids",
+      "start": 27.2,
+      "bar": 17,
+      "bars": 4,
+      "option": 7,
+      "day": "4",
+      "hold": 5.13
+    },
+    {
+      "id": "qwen",
+      "start": 33.6,
+      "bar": 21,
+      "bars": 7,
+      "option": 44,
+      "day": "4",
+      "hold": 8.52
+    },
+    {
+      "id": "edit",
+      "start": 44.8,
+      "bar": 28,
+      "bars": 3,
+      "option": 23,
+      "day": "8",
+      "hold": 2.96
+    },
+    {
+      "id": "planet",
+      "start": 49.6,
+      "bar": 31,
+      "bars": 4,
+      "option": 6,
+      "day": "8",
+      "hold": 5.24
+    },
+    {
+      "id": "waymo",
+      "start": 56,
+      "bar": 35,
+      "bars": 4,
+      "option": 13,
+      "day": "10",
+      "hold": 4.46
+    },
+    {
+      "id": "astra",
+      "start": 62.4,
+      "bar": 39,
+      "bars": 36,
+      "option": 8,
+      "day": "11",
+      "hold": 44.82
+    },
+    {
+      "id": "scanner",
+      "start": 120,
+      "bar": 75,
+      "bars": 4,
+      "option": 20,
+      "day": "12",
+      "hold": 4.4
+    },
+    {
+      "id": "constants",
+      "start": 126.4,
+      "bar": 79,
+      "bars": 3,
+      "option": 16,
+      "day": "12",
+      "hold": 3.38
+    },
+    {
+      "id": "jalapeno",
+      "start": 131.2,
+      "bar": 82,
+      "bars": 4,
+      "option": 2,
+      "day": "14",
+      "hold": 4.51
+    },
+    {
+      "id": "lyria",
+      "start": 137.6,
+      "bar": 86,
+      "bars": 4,
+      "option": 17,
+      "day": "15",
+      "hold": 4.92
+    },
+    {
+      "id": "agents",
+      "start": 144,
+      "bar": 90,
+      "bars": 4,
+      "option": 11,
+      "day": "15",
+      "hold": 4.51
+    },
+    {
+      "id": "espresso",
+      "start": 150.4,
+      "bar": 94,
+      "bars": 3,
+      "option": 15,
+      "day": "16",
+      "hold": 3.9
+    },
+    {
+      "id": "grants",
+      "start": 155.2,
+      "bar": 97,
+      "bars": 3,
+      "option": 21,
+      "day": "17",
+      "hold": 3.38
+    },
+    {
+      "id": "oversight",
+      "start": 160,
+      "bar": 100,
+      "bars": 4,
+      "option": 14,
+      "day": "18",
+      "hold": 4.51
+    },
+    {
+      "id": "resignation",
+      "start": 166.4,
+      "bar": 104,
+      "bars": 3,
+      "option": 22,
+      "day": "18",
+      "hold": 3.38
+    },
+    {
+      "id": "bsd",
+      "start": 171.2,
+      "bar": 107,
+      "bars": 4,
+      "option": 4,
+      "day": "19",
+      "hold": 4.66
+    },
+    {
+      "id": "wedding",
+      "start": 177.6,
+      "bar": 111,
+      "bars": 3,
+      "option": 18,
+      "day": "20",
+      "hold": 3.38
+    },
+    {
+      "id": "claude",
+      "start": 182.4,
+      "bar": 114,
+      "bars": 3,
+      "option": 3,
+      "day": "21",
+      "hold": 3.38
+    },
+    {
+      "id": "pretraining",
+      "start": 187.2,
+      "bar": 117,
+      "bars": 4,
+      "option": 32,
+      "day": "21",
+      "hold": 4.51
+    },
+    {
+      "id": "wait",
+      "start": 193.6,
+      "bar": 121,
+      "bars": 4,
+      "option": 5,
+      "day": "21",
+      "hold": 4.51
+    },
+    {
+      "id": "voyager",
+      "start": 200,
+      "bar": 125,
+      "bars": 6,
+      "option": 1,
+      "day": "21",
+      "hold": 8.2
+    },
+    {
+      "id": "cosmos",
+      "start": 209.6,
+      "bar": 131,
+      "bars": 4,
+      "option": 47,
+      "day": "21",
+      "hold": 4.51
+    }
+  ]
+}

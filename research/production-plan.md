@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **27:03**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **29:44**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -191,13 +191,13 @@ Build speed toward the interview. Let the room go quiet when the television goes
 
 [Read the November outline](2026-outline.md#november)
 
-### 25:40–26:35 · December · Anthropic reported 43,000 AI agents running at once on one internal platform
+### 25:40–29:16 · December · GPT-6.3 Astra could follow picture and sound together
 
-> Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.
+> Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.
 
-Skunky reaches for the January notification before it sounds. He changes one instrument in February’s tune and opens a clean page for the work a person can do with eight hours.
+Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies.
 
-Return to the human scale after the peak number of agents. Keep the time the scientists estimated separate from the time saved on formalizing a theorem. [Dec 15 · Anthropic](https://www.anthropic.com/institute/scaling-agents)
+Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still. [Dec 11 · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
 
 [Read the December outline](2026-outline.md#december)
 

@@ -16,7 +16,7 @@ HERE = ROOT / 'research'
 ARCHIVE = ROOT / 'working' / 'research' / '2026.sqlite'
 NAMES = list(calendar.month_name)
 LABELS = list(calendar.month_abbr)
-LAST = dt.date(2026, 12, 15)
+LAST = dt.date(2026, 12, 21)
 OPENING, CLOSING = 52, 28
 PREFIX = {'early-additions':'a', 'middle-additions':'b', 'late-additions':'c',
           'science':'s', 'world':'w', 'models':'m'}

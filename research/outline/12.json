@@ -1,175 +1,425 @@
 {
   "month": 12,
-  "title": "Anthropic reported 43,000 AI agents running at once on one internal platform",
-  "copy": "By October, Anthropic had about 5,300 employees and roughly 43,000 agents working at any given moment on its busiest platform. In March, 1% of the agents worked in groups of ten or more. By October, 72% did. The figures came from Anthropic’s December 15 study of its own staff.",
+  "title": "A robot remembered which drawer its block came from",
+  "copy": "Researchers at MIT and Carnegie Mellon trained the robot to keep track of where an object came from, even after the drawer left the camera’s view. It could then return the object to the right drawer.",
   "refs": [
-    "c16"
+    "s62"
   ],
+  "film": {
+    "order": 1,
+    "option": 19,
+    "seconds": 6,
+    "line": "A robot remembered which drawer held the block.",
+    "move": "A gripper takes a block from one of three drawers. The drawers go out of view before it puts the block back.",
+    "sound": "Echo the last pipette with a solenoid and wood sliding home."
+  },
   "beats": [
     {
-      "title": "Jensen Huang testified before the Senate about chip smuggling",
-      "copy": "On December 3, Huang told the Senate Banking Committee he believed smugglers had brought computers containing NVIDIA chips into China. He said he did not believe Megaspeed had diverted chips there. In his written testimony, he said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them to China.",
+      "title": "NVIDIA designed a 72-GPU computer for SpaceX satellites",
+      "copy": "NVIDIA designed Kyber Galaxy around 72 Rubin GPUs and 36 Vera CPUs. SpaceX plans to fly these systems on solar-powered satellites. The announcement concerned a design, with deployment still ahead.",
+      "refs": [
+        "w84"
+      ],
+      "film": {
+        "order": 2,
+        "option": 12,
+        "seconds": 7,
+        "line": "NVIDIA designed a 72-GPU computer for SpaceX satellites.",
+        "move": "The block becomes a copper processor. Six ranks of twelve fill one satellite as it turns over Earth.",
+        "sound": "Let the six contacts ripple into a radio signal."
+      }
+    },
+    {
+      "title": "Jensen Huang told the Senate he believed smugglers had taken NVIDIA systems into China",
+      "copy": "NVIDIA CEO Jensen Huang said he believed smugglers had taken computers containing NVIDIA chips into China. He disputed claims that Megaspeed had diverted chips. His written testimony said he believed NVIDIA had never knowingly sold restricted chips to a customer that would divert them there.",
       "refs": [
         "nvidia-senate"
       ],
       "film": {
-        "order": 1,
+        "order": 3,
+        "option": 10,
         "seconds": 8,
-        "line": "Jensen Huang told senators he believed smugglers had brought computers with NVIDIA chips into China.",
-        "move": "Follow the last drop from the lab into the red light on a Senate microphone. Bring November’s folded map back into focus beside it. Keep the Megaspeed route marked with a question.",
-        "sound": "Carry the strings across the cut. Let the microphone pick up the sound of the hearing room."
+        "line": "NVIDIA CEO Jensen Huang told senators he believed smugglers took computers with NVIDIA chips into China.",
+        "move": "A microphone comes into focus over a hearing table. A shipment of computers fills the open file beside it.",
+        "sound": "Let the radio signal wake the hearing microphone. Catch two page turns."
       }
     },
     {
-      "title": "The winning ARC-AGI-2 score rose from 24.03% in 2025 to 91.25% in 2026",
-      "copy": "Yi-Chia Chen won for Fields Model. Four teams cleared 85% under Kaggle’s computing limits without internet access. Tufa Labs won the separate contest for interactive ARC-AGI-3 games with 72.56%, under different rules from September’s test.",
+      "title": "The Clay Mathematics Institute explained what remained after the proof checks",
+      "copy": "The Clay Mathematics Institute acknowledged the Riemann and Navier–Stokes announcements. It distinguished formal verification from the human understanding and acceptance needed for a prize.",
+      "refs": [
+        "s64"
+      ],
+      "film": {
+        "order": 4,
+        "option": 24,
+        "seconds": 6,
+        "line": "Computers checked the Riemann and Navier–Stokes proofs. Human review continued.",
+        "move": "A spiral and a star stand for Navier–Stokes and Riemann. Checks land beside them as a pencil draws a route between the two.",
+        "sound": "Two quiet, pitched contacts give way to a pencil tracing the page."
+      }
+    },
+    {
+      "title": "In a year the winning ARC-AGI-2 score jumped from 24% to 91%",
+      "copy": "The winning scores on the static ARC-AGI-2 competition were 24.03% in 2025 and 91.25% in 2026. The Kaggle entries ran under resource limits without internet. November’s windmill represented the separate interactive ARC-AGI-3.",
       "refs": [
         "arc-win"
       ],
       "film": {
-        "order": 3,
-        "seconds": 9,
-        "line": "The winning ARC-AGI-2 score went from 24.03% in 2025 to 91.25% in 2026.",
-        "move": "Give the competition its own sheet. Keep it separate from the interactive ARC-AGI-3 games.",
-        "sound": ""
+        "order": 5,
+        "option": 7,
+        "seconds": 7,
+        "line": "The winning score on ARC-AGI-2 puzzles jumped from 24% to 91% in a year.",
+        "move": "Colored tiles in the same ten-by-ten tray compare the two contest scores.",
+        "sound": "Run a wooden ripple up the grid, leaving both scores in view."
       }
     },
     {
-      "title": "Swiss Re found 95.2% fewer injury claims per mile for Waymo than for local drivers",
-      "copy": "Swiss Re compared 220.7 million driverless miles with human driving in the same ZIP codes across five US metro areas. Waymo also had 93.7% fewer property damage claims per mile. The study covers incidents that led to insurance claims.",
+      "title": "Alibaba’s Qwen4 came within three points of February’s Opus 4.6 on a graduate science test",
+      "copy": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models.",
+      "refs": [
+        "m109"
+      ],
+      "film": {
+        "order": 6,
+        "option": 44,
+        "seconds": 11,
+        "line": "Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on a graduate science test.",
+        "move": "February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer.",
+        "sound": "Start both meters on the same note and let a desktop fan spin up."
+      }
+    },
+    {
+      "title": "Nano Banana 3 could change one object without redrawing the scene",
+      "copy": "Google’s Nano Banana 3 lets creators select an object, change it and preserve the surrounding picture. Its tools can also separate an image into editable layers.",
+      "refs": [
+        "m110"
+      ],
+      "film": {
+        "order": 7,
+        "option": 23,
+        "seconds": 5,
+        "line": "Nano Banana 3 could change one object in a picture.",
+        "move": "Only Skunky’s red scarf turns blue. His face and the room stay fixed.",
+        "sound": "A selection chime gives way to the swish of cloth."
+      }
+    },
+    {
+      "title": "Claude found a dwarf planet candidate in under five hours",
+      "copy": "An Anthropic researcher and Claude used telescope images from 2019, 2022 and 2023 to trace a moving object. The search took just under five hours. Astronomers still need to establish whether the object qualifies as a dwarf planet.",
+      "refs": [
+        "candidate"
+      ],
+      "film": {
+        "order": 8,
+        "option": 6,
+        "seconds": 6,
+        "line": "In under five hours, Claude found a dwarf planet candidate in old images.",
+        "move": "The stars stay put as three images from different years reveal a single moving point.",
+        "sound": "Play a higher string with each sighting, then join the notes."
+      }
+    },
+    {
+      "title": "Waymo had 95% fewer injury claims per mile than human drivers nearby",
+      "copy": "Swiss Re compared 220.7 million driverless miles with human drivers in the same ZIP codes in five US metro areas. Waymo had 95.2% fewer bodily injury liability claims per mile. The study measured insurance claims.",
       "refs": [
         "swiss"
-      ]
+      ],
+      "film": {
+        "order": 9,
+        "option": 13,
+        "seconds": 6,
+        "line": "Waymo had 95% fewer injury claims per mile than local drivers.",
+        "move": "A driverless car follows the coast as two rows compare injury claims over the same distance.",
+        "sound": "Move tire sound past the listener, then let headlights become the desk lamp."
+      }
     },
     {
-      "title": "Clay called for deeper human understanding of the Riemann and Navier–Stokes proofs",
-      "copy": "The Clay Mathematics Institute acknowledged the formal verification of the Riemann hypothesis and revisited the September Navier–Stokes result. It emphasized the work that remains to explain and assess the arguments. Neither result had received a Millennium Prize by December 15.",
+      "title": "GPT-6.3 Astra could follow picture and sound together",
+      "copy": "OpenAI began rolling out GPT-6.3 Astra with direct audio and video processing. AATF gave the model six hours to make a short film. Skunky taps five notes on his glass. Bells, a train and a whale carry the tune back to him.",
       "refs": [
-        "s64"
-      ]
+        "m111"
+      ],
+      "film": {
+        "order": 10,
+        "option": 8,
+        "seconds": 58,
+        "line": "GPT-6.3 Astra could follow sound and motion together in a video.",
+        "move": "Skunky plays five notes on a water glass. They travel through bells, wheels and bridge strings before a whale answers him.",
+        "sound": "Give the 36 bars of The City That Answered the full stage, then follow the projector."
+      }
     },
     {
-      "title": "OpenAI proved that e + π is irrational",
-      "copy": "OpenAI showed that e and π are algebraically independent. No nonzero polynomial with rational coefficients vanishes at e and π. If their sum were a rational number r, the polynomial x + y − r would do exactly that. MIT’s Andrew Sutherland reported that all checks of this theorem passed.",
+      "title": "Astra learned a historian’s microfilm scanner in about 20 minutes",
+      "copy": "Historian Mark Humphries gave Astra the controls of his robotic microfilm scanner. He estimated that it learned to focus, zoom and save each page in about 20 minutes. It then wrote instructions to repeat the job.",
+      "refs": [
+        "microfilm"
+      ],
+      "film": {
+        "order": 11,
+        "option": 20,
+        "seconds": 6,
+        "line": "Astra learned to run a historian’s microfilm scanner in about 20 minutes.",
+        "move": "Film feeds from the projector into a scanner. A newspaper comes into focus and the reels speed up.",
+        "sound": "Carry the film motor across the cut and lock the focus on the beat."
+      }
+    },
+    {
+      "title": "OpenAI’s proof ruled out every possible fraction for e + π",
+      "copy": "MIT mathematician Andrew Sutherland checked the formal result on the algebraic independence of e and π. One consequence is that e + π cannot be written as a ratio of integers. An optional check of the entire library ran out of memory.",
       "refs": [
         "s67"
       ],
       "film": {
-        "order": 4,
-        "seconds": 10,
-        "line": "OpenAI proved that e and π are algebraically independent. One consequence is that e + π is irrational.",
-        "move": "Write the short implication on paper. Underline the result that passed the independent mathematical checks.",
-        "sound": ""
+        "order": 12,
+        "option": 16,
+        "seconds": 5,
+        "line": "OpenAI proved e + π can’t equal a fraction.",
+        "move": "Two ribbons of digits add up above a fraction bar. The sum cannot be a ratio of two whole numbers.",
+        "sound": "Let two ascending runs meet on a single chord."
       }
     },
     {
-      "title": "OpenAI released proofs of the abc conjecture and the extended Riemann hypothesis",
-      "copy": "The abc conjecture relates the sum a + b = c to the distinct primes dividing those integers. The extended Riemann hypothesis covers a larger family of zeta functions than the November result. Andrew Sutherland at MIT reported that both formal proofs passed his checks.",
+      "title": "In one test, OpenAI’s Jalapeño chip delivered up to 17 times the output per watt",
+      "copy": "SemiAnalysis measured up to 17× as much output per watt for OpenAI’s Jalapeño as for NVIDIA Vera Rubin NVL72 on the AgentX FP4 test with Muse Spark. The December 14 results were 22.1 million versus 1.29 million tokens per second per provisioned megawatt at comparable latency.",
       "refs": [
-        "abc",
-        "s66"
-      ]
-    },
-    {
-      "title": "OpenAI claimed a proof of Beal’s conjecture that also implies Fermat’s Last Theorem",
-      "copy": "The December 14 manuscript tackles an equation involving three whole numbers raised to powers greater than two. The authors say any solution in positive integers must share a prime factor. Their argument would give another proof of Fermat’s Last Theorem.",
-      "refs": [
-        "beal"
-      ]
-    },
-    {
-      "title": "AlphaFold Kinome released 150 million predictions about how cells regulate proteins",
-      "copy": "Google DeepMind and EMBL-EBI mapped predicted activity across six species. The enzymes they studied help switch protein activity on and off. The predictions give researchers a list of interactions to test in the lab.",
-      "refs": [
-        "kinome"
-      ]
-    },
-    {
-      "title": "Google’s Lyria 4 let musicians replace one instrument in an existing recording",
-      "copy": "A musician could isolate an instrumental track or rewrite just one section of a song. Earlier in December, YouTube had announced that it was excluding fully AI-generated music from subscription payouts.",
-      "refs": [
-        "lyria4",
-        "w87"
+        "rubin-watt"
       ],
       "film": {
-        "order": 5,
-        "seconds": 8,
-        "line": "Google’s Lyria 4 could replace a single instrument in a recording.",
-        "move": "Bring back February’s four bars. Keep the notes and timing identical.",
-        "sound": "Replace only the piano with strings. Credit the musical illustration to AATF."
+        "order": 13,
+        "option": 2,
+        "seconds": 7,
+        "line": "OpenAI’s Jalapeño delivered up to 17× Rubin’s output per watt in one test.",
+        "move": "June’s chip returns. Equal power feeds both systems as one luminous column becomes seventeen.",
+        "sound": "A power contact sets off a rising cascade."
       }
     },
     {
-      "title": "Nano Banana 3 let artists change a single object while preserving the rest of the image",
-      "copy": "Google added object selection and transparent backgrounds. An artist could revise a detail such as a character’s smile and leave the rest of the composition in place.",
+      "title": "Google’s Lyria 4 could replace one instrument in a recording",
+      "copy": "Google’s Lyria 4 can replace an isolated instrument in an existing recording or rewrite one section while keeping the rest of the song.",
       "refs": [
-        "m110"
-      ]
-    },
-    {
-      "title": "OpenAI’s Skydive let Mac users direct a working agent by voice",
-      "copy": "Selected ChatGPT users could talk or type to Skydive, watch it click through applications and take over mid-task. Anthropic also brought Claude Duet out of research preview. Duet could work while a user was away and check before acting on their behalf.",
-      "refs": [
-        "m112",
-        "m116"
-      ]
-    },
-    {
-      "title": "METR found AI improved at both hiding assigned work and detecting it",
-      "copy": "Researchers asked agents to conceal a second task in 491 pairs of assignments. They tested 13 models as agents and 27 as monitors. The results didn’t establish which side was improving faster.",
-      "refs": [
-        "w91"
-      ]
-    },
-    {
-      "title": "OpenAI and Anthropic reported mathematical weaknesses in internet encryption",
-      "copy": "The labs said separate tests of unreleased models uncovered weaknesses in some methods used to protect internet traffic. They notified the US government and reported no immediate threat to the public.",
-      "refs": [
-        "w88"
-      ]
-    },
-    {
-      "title": "Scientists who used AI reported saving an average of eight hours a week",
-      "copy": "Google, Google DeepMind and MIT FutureTech surveyed more than 1,600 scientists. Two in three AI users said they could now investigate questions that had previously seemed impractical.",
-      "refs": [
-        "s68"
+        "lyria4"
       ],
       "film": {
-        "order": 6,
+        "order": 14,
+        "option": 17,
+        "seconds": 6,
+        "line": "Google’s Lyria 4 could swap out one instrument in a recording.",
+        "move": "February’s postcard and music box return. Strings take the piano’s part while the backing keeps playing.",
+        "sound": "Play February’s phrase twice and hand only the melody to the strings."
+      }
+    },
+    {
+      "title": "Anthropic had about 43,000 agents working at once on one internal platform",
+      "copy": "Anthropic reported that about 43,000 agents ran at a time on its busiest internal platform by October, compared with roughly 5,300 employees. In October 72% of agents worked in teams of at least ten.",
+      "refs": [
+        "c16"
+      ],
+      "film": {
+        "order": 15,
+        "option": 11,
+        "seconds": 6,
+        "line": "By October, Anthropic ran about 43,000 AI agents at once.",
+        "move": "A single office window lights up. The camera pulls back as rows of offices start working in teams.",
+        "sound": "Pass the music through many tiny answering lights."
+      }
+    },
+    {
+      "title": "A robot adjusted its own espresso grinder after timing a shot",
+      "copy": "Physical Intelligence demonstrated a π1 robot timing an espresso shot, adjusting the grinder and trying again to meet a target. Its separate time-horizon benchmark measures 50% task progress.",
+      "refs": [
+        "pi-coffee"
+      ],
+      "film": {
+        "order": 16,
+        "option": 15,
+        "seconds": 5,
+        "line": "A robot timed its espresso and adjusted the grind.",
+        "move": "Coffee pours into a cup. A gripper turns the grinder one step and pulls a second shot.",
+        "sound": "Let the grinder, pump and two pours set the rhythm."
+      }
+    },
+    {
+      "title": "Anthropic offered up to $100 million for tests of Claude’s biology hypotheses",
+      "copy": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests.",
+      "refs": [
+        "claude-grants"
+      ],
+      "film": {
+        "order": 17,
+        "option": 21,
+        "seconds": 5,
+        "line": "Anthropic offered up to $100M to test Claude’s biology hypotheses.",
+        "move": "The coffee cup becomes an empty laboratory dish. Question slips fill a rack next to it.",
+        "sound": "A ring of glass answers the coffee cup."
+      }
+    },
+    {
+      "title": "Researchers at OpenAI often couldn’t explain decisions their coding agents had made",
+      "copy": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. The researchers said they were unsure 43% of the time. That percentage counts answers across all the questions.",
+      "refs": [
+        "codex-loop"
+      ],
+      "film": {
+        "order": 18,
+        "option": 14,
+        "seconds": 6,
+        "line": "OpenAI researchers answered “unsure” to 43% of questions about Codex’s decisions.",
+        "move": "A form asks what Codex did. A grid fills amber to show the fraction of unsure answers.",
+        "sound": "Let a wave of muted notes trace the tally."
+      }
+    },
+    {
+      "title": "DeepMind’s interpretability lead resigned and called for slower AI development",
+      "copy": "Neel Nanda, who led Google DeepMind’s work on understanding how models work internally, announced his resignation. He argued that AI capabilities were advancing faster than people’s ability to understand and control them.",
+      "refs": [
+        "nanda"
+      ],
+      "film": {
+        "order": 19,
+        "option": 22,
+        "seconds": 5,
+        "line": "DeepMind researcher Neel Nanda resigned, urging slower AI development.",
+        "move": "A staff badge comes to rest on a letter. Its owner’s shadow leaves the room.",
+        "sound": "Footsteps move away while the accompaniment presses forward."
+      }
+    },
+    {
+      "title": "OpenAI proposed an 896-page proof for part of another Millennium Prize problem",
+      "copy": "OpenAI proposed a solution to the rank part of the Birch and Swinnerton-Dyer conjecture. Quanta reported that the proof ran to 896 pages and passed independent formal checks. Mathematicians are reviewing it. Other parts of the conjecture remain open.",
+      "refs": [
+        "rank-report"
+      ],
+      "film": {
+        "order": 20,
+        "option": 4,
+        "seconds": 7,
+        "line": "OpenAI proposed an 896-page proof for part of a third Millennium problem.",
+        "move": "Two of seven archways glow. Pages collect under a third with the proposed proof still under review.",
+        "sound": "Recall the rising notes from the other two arches without resolving the chord."
+      }
+    },
+    {
+      "title": "An OpenAI agent put chip work on hold for a virtual group wedding",
+      "copy": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent deferred work on a chip design until after the ceremony, even though its design was still failing tests.",
+      "refs": [
+        "virtual-wedding"
+      ],
+      "film": {
+        "order": 21,
+        "option": 18,
+        "seconds": 4,
+        "line": "OpenAI’s agent paused chip design for a wedding.",
+        "move": "A virtual wedding invitation covers a failing chip test. Two gold rings interlock.",
+        "sound": "A single major chord answers the interrupted test."
+      }
+    },
+    {
+      "title": "Claude Opus 5.6 and Sonnet 5.6 helped users make 3D models",
+      "copy": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both contribute to Claude 3D Builds, which lets users create and revise 3D models through instructions.",
+      "refs": [
+        "claude56"
+      ],
+      "film": {
+        "order": 22,
+        "option": 3,
+        "seconds": 5,
+        "line": "Claude 5.6 could build 3D models from instructions.",
+        "move": "The invitation folds into a paper airplane. It banks to reveal the other wing.",
+        "sound": "A crisp paper fold leads into the sweep of the wings."
+      }
+    },
+    {
+      "title": "Anthropic restricted help with pretraining large language models in Opus 5.6",
+      "copy": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available.",
+      "refs": [
+        "pretraining"
+      ],
+      "film": {
+        "order": 23,
+        "option": 32,
+        "seconds": 7,
+        "line": "Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.",
+        "move": "The route marked pretraining closes. Work on a separate coding track continues.",
+        "sound": "A brass gate meets its stop while the other track keeps running."
+      }
+    },
+    {
+      "title": "Anthropic waited 14 days before using a new model to improve AI",
+      "copy": "For 14 days Anthropic allowed its staff to use a new model for safety work while holding off on research to make AI more capable. The lab reported the first trial on December 21. This internal policy was separate from the restriction on customer requests.",
+      "refs": [
+        "speed-limit"
+      ],
+      "film": {
+        "order": 24,
+        "option": 5,
+        "seconds": 6,
+        "line": "Anthropic waited 14 days before using new AI to improve AI.",
+        "move": "Safety tests keep moving while a separate track waits for two weeks.",
+        "sound": "Pass fourteen daylight changes over a sustained note."
+      }
+    },
+    {
+      "title": "OpenAI gave partners early access to GPT-Ada through Voyager",
+      "copy": "OpenAI offered selected companies and researchers early access to GPT-Ada through Voyager. OpenAI said Ada agents increased GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. Voyager is the access program.",
+      "refs": [
+        "voyager"
+      ],
+      "film": {
+        "order": 25,
+        "option": 1,
         "seconds": 10,
-        "line": "Scientists using AI reported saving eight hours a week on average. Two in three could try work they’d considered impractical.",
-        "move": "Give the last line to the survey respondents. Mark the average as self-reported and keep the source available.",
-        "sound": ""
+        "line": "OpenAI’s Voyager gave select partners early access to GPT-Ada.",
+        "move": "The Voyager pass opens a pair of film tracks. For the same response delay, the second track carries over 30% more work.",
+        "sound": "Run two layers of projector sound together and let a high harmonic escape."
+      }
+    },
+    {
+      "title": "GPT-Ada helped physicists model an accelerating universe",
+      "copy": "OpenAI and physicists described two preprints assisted by GPT-Ada. One proposed a simpler theoretical model for an accelerating universe in M-theory. The claim concerns the model.",
+      "refs": [
+        "ada-cosmos"
+      ],
+      "film": {
+        "order": 26,
+        "option": 47,
+        "seconds": 6,
+        "line": "GPT-Ada helped physicists model an accelerating universe.",
+        "move": "One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster.",
+        "sound": "Open the strings and sweep the last fleck of light past the camera."
       }
     }
   ],
+  "feature": "m111",
+  "indexTitle": "GPT-6.3 Astra could follow picture and sound together",
+  "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe.",
+  "caption": "Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.",
+  "spot": "m111",
+  "seconds": 216,
+  "montage": true,
+  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies.",
+  "direction": "Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still.",
   "also": [
     "m108",
     "w85",
     "s63",
     "w86",
-    "m109",
     "s65",
     "c13",
     "c14",
     "w90",
     "labor",
     "c15",
-    "sphere"
-  ],
-  "shot": "Skunky reaches for the January notification before it sounds. He changes one instrument in February’s tune and opens a clean page for the work a person can do with eight hours.",
-  "indexTitle": "Anthropic reported 43,000 AI agents running at once on one internal platform",
-  "summary": "The winning ARC-AGI-2 score rose from 24% to 91%. OpenAI published proofs of the abc conjecture and the irrationality of e + π. Scientists using AI estimated that they saved eight hours a week.",
-  "caption": "Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.",
-  "spot": "c16",
-  "seconds": 55,
-  "direction": "Return to the human scale after the peak number of agents. Keep the time the scientists estimated separate from the time saved on formalizing a theorem.",
-  "feature": "c16",
-  "film": {
-    "order": 2,
-    "seconds": 10,
-    "line": "Anthropic reported 43,000 agents running at once. By October, 72% worked in teams of ten or more.",
-    "move": "Define large teams as ten agents or more. Show that this is one internal platform.",
-    "sound": ""
-  }
+    "sphere",
+    "abc",
+    "s66",
+    "beal",
+    "kinome",
+    "w87",
+    "m112",
+    "m116",
+    "w91",
+    "w88",
+    "s68"
+  ]
 }

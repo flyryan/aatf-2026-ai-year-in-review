@@ -753,7 +753,13 @@
     "title": "Models for predicting pregnancy complications struggled with new patient populations"
   },
   "m109": {
-    "title": "Alibaba released Qwen4-35B-A3B under Apache 2.0 with video input and a million-token window"
+    "title": "Alibaba released Qwen4-35B-A3B under Apache 2.0 with video input and a million-token window",
+    "detail": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models.",
+    "links": {
+      "GPQA Diamond · Qwen4": "https://epoch.ai/models/qwen4-35b-a3b",
+      "GPQA Diamond · Opus 4.6": "https://epoch.ai/models/claude-opus-4-6",
+      "Desktop test": "https://huggingface.co/blog/Abdelkareem/qwen4-35b-a3b-at-the-silicon-limit-32-gb-rtx-5090"
+    }
   },
   "s65": {
     "title": "Four national flood agencies tested Google’s model against local river conditions"
@@ -1552,5 +1558,9 @@
     "links": {
       "Lean library": "https://github.com/lsernau/grh-lean"
     }
+  },
+  "m111": {
+    "title": "GPT-6.3 Astra could follow sound and motion together in a video",
+    "detail": "OpenAI began rolling out GPT-6.3 Astra with direct audio and video processing. It could follow the timing of sound and movement together."
   }
 }

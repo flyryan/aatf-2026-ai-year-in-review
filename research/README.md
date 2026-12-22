@@ -16,4 +16,4 @@ After rebuilding the outline, run `node tools/january-reader.mjs --september` to
 
 ## Closing December
 
-The current edition covers events through December 15. AI News Daily reports the previous day, so December 31 belongs to the January 1 edition. Refresh the archive and illustrations, account for late corrections, and update the cutoff in `catalogue.py` and the coverage notes in `documents.py` and `reader/template.html`. When the local index at `working/research/2026.sqlite` is available, the outline build also checks each cited AATF item against its edition and feed.
+The current edition covers events through December 21. AI News Daily reports the previous day, so December 31 belongs to the January 1 edition. Refresh the archive and illustrations, account for late corrections, and update the cutoff in `catalogue.py` and the coverage notes in `documents.py` and `reader/template.html`. When the local index at `working/research/2026.sqlite` is available, the outline build also checks each cited AATF item against its edition and feed.

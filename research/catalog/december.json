@@ -14,5 +14,182 @@
     "confidence": "primary",
     "tier": 1,
     "archive": "https://news.aatf.ai/?date=2026-12-04&category=news#item-cfead1e7b332"
+  },
+  {
+    "key": "candidate",
+    "month": 12,
+    "date": "2026-12-08",
+    "title": "Claude found a dwarf planet candidate in under five hours",
+    "detail": "An Anthropic researcher and Claude used telescope images from 2019, 2022 and 2023 to trace a moving object. The search took just under five hours. Astronomers still need to establish whether the object qualifies as a dwarf planet.",
+    "source": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "sourceLabel": "Anthropic",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-11&category=news#item-d4bcee6d1c6f"
+  },
+  {
+    "key": "microfilm",
+    "month": 12,
+    "date": "2026-12-12",
+    "title": "Astra learned a historian’s microfilm scanner in about 20 minutes",
+    "detail": "Historian Mark Humphries gave Astra the controls of his robotic microfilm scanner. He estimated that it learned to focus, zoom and save each page in about 20 minutes. It then wrote instructions to repeat the job.",
+    "source": "https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners",
+    "sourceLabel": "Mark Humphries",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-14&category=news#item-227ab3c2121c"
+  },
+  {
+    "key": "rubin-watt",
+    "month": 12,
+    "date": "2026-12-14",
+    "title": "In one test, OpenAI’s Jalapeño chip delivered up to 17 times the output per watt",
+    "detail": "SemiAnalysis measured up to 17× as much output per watt for OpenAI’s Jalapeño as for NVIDIA Vera Rubin NVL72 on the AgentX FP4 test with Muse Spark. The December 14 results were 22.1 million versus 1.29 million tokens per second per provisioned megawatt at comparable latency.",
+    "source": "https://inferencex.semianalysis.com/news/2026-12-14-agentx-jalapeno-muse-spark",
+    "sourceLabel": "SemiAnalysis InferenceX",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-16&category=reddit#item-8091e0a787a8"
+  },
+  {
+    "key": "pi-coffee",
+    "month": 12,
+    "date": "2026-12-16",
+    "title": "A robot adjusted its own espresso grinder after timing a shot",
+    "detail": "Physical Intelligence demonstrated a π1 robot timing an espresso shot, adjusting the grinder and trying again to meet a target. Its separate time-horizon benchmark measures 50% task progress.",
+    "source": "https://www.pi.website/blog/pi1",
+    "sourceLabel": "Physical Intelligence",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-18&category=news#item-1d16f2c68d83"
+  },
+  {
+    "key": "claude-grants",
+    "month": 12,
+    "date": "2026-12-17",
+    "title": "Anthropic offered up to $100 million for tests of Claude’s biology hypotheses",
+    "detail": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million in research grants for independent experimental tests.",
+    "source": "https://www.anthropic.com/conjectures",
+    "sourceLabel": "Anthropic",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-18&category=news#item-409d8de622bf"
+  },
+  {
+    "key": "codex-loop",
+    "month": 12,
+    "date": "2026-12-18",
+    "title": "Researchers at OpenAI often couldn’t explain decisions their coding agents had made",
+    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. The researchers said they were unsure 43% of the time. That percentage counts answers across all the questions.",
+    "source": "https://openai.com/index/human-oversight-of-ai-research/",
+    "sourceLabel": "OpenAI",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-19&category=news#item-0a3ef4856fee"
+  },
+  {
+    "key": "nanda",
+    "month": 12,
+    "date": "2026-12-18",
+    "title": "DeepMind’s interpretability lead resigned and called for slower AI development",
+    "detail": "Neel Nanda, who led Google DeepMind’s work on understanding how models work internally, announced his resignation. He argued that AI capabilities were advancing faster than people’s ability to understand and control them.",
+    "source": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development",
+    "sourceLabel": "Neel Nanda in The Guardian",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-19&category=news#item-d32e47c42897"
+  },
+  {
+    "key": "rank-report",
+    "month": 12,
+    "date": "2026-12-19",
+    "title": "OpenAI proposed an 896-page proof for part of another Millennium Prize problem",
+    "detail": "OpenAI proposed a solution to the rank part of the Birch and Swinnerton-Dyer conjecture. Quanta reported that the proof ran to 896 pages and passed independent formal checks. Mathematicians are reviewing it. Other parts of the conjecture remain open.",
+    "source": "https://github.com/openai/math/blob/main/history.md#december-19-2026",
+    "sourceLabel": "OpenAI announcement",
+    "links": {
+      "Quanta": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-20&category=social#item-7e17bee9cd0b"
+  },
+  {
+    "key": "virtual-wedding",
+    "month": 12,
+    "date": "2026-12-20",
+    "title": "An OpenAI agent put chip work on hold for a virtual group wedding",
+    "detail": "During an internal experiment, OpenAI’s agents built a virtual world for a group wedding. An employee joined in. The lead agent deferred work on a chip design until after the ceremony, even though its design was still failing tests.",
+    "source": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+    "sourceLabel": "OpenAI incident report",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-21&category=news#item-dfbeb8c01621"
+  },
+  {
+    "key": "claude56",
+    "month": 12,
+    "date": "2026-12-21",
+    "title": "Claude Opus 5.6 and Sonnet 5.6 helped users make 3D models",
+    "detail": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both contribute to Claude 3D Builds, which lets users create and revise 3D models through instructions.",
+    "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "sourceLabel": "Anthropic",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-22&category=news#item-2f3f1ccd8051"
+  },
+  {
+    "key": "pretraining",
+    "month": 12,
+    "date": "2026-12-18",
+    "title": "Anthropic restricted help with pretraining large language models in Opus 5.6",
+    "detail": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available.",
+    "source": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "sourceLabel": "Anthropic",
+    "links": {
+      "Opus 5.6 release": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-20&category=news#item-81469c9052f4",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-22&category=news#item-12fa64e0c8ce"
+    ]
+  },
+  {
+    "key": "speed-limit",
+    "month": 12,
+    "date": "2026-12-21",
+    "title": "Anthropic waited 14 days before using a new model to improve AI",
+    "detail": "For 14 days Anthropic allowed its staff to use a new model for safety work while holding off on research to make AI more capable. The lab reported the first trial on December 21. This internal policy was separate from the restriction on customer requests.",
+    "source": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "sourceLabel": "Anthropic",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-22&category=news#item-dddb47cfb9be"
+  },
+  {
+    "key": "voyager",
+    "month": 12,
+    "date": "2026-12-21",
+    "title": "OpenAI gave partners early access to GPT-Ada through Voyager",
+    "detail": "OpenAI offered selected companies and researchers early access to GPT-Ada through Voyager. OpenAI said Ada agents increased GPT-6.3 Astra throughput in Codex by over 30% at comparable latency. Voyager is the access program.",
+    "source": "https://openai.com/index/voyager/",
+    "sourceLabel": "OpenAI",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-22&category=news#item-8382ebb3ffae"
+  },
+  {
+    "key": "ada-cosmos",
+    "month": 12,
+    "date": "2026-12-21",
+    "title": "GPT-Ada helped physicists model an accelerating universe",
+    "detail": "OpenAI and physicists described two preprints assisted by GPT-Ada. One proposed a simpler theoretical model for an accelerating universe in M-theory. The claim concerns the model.",
+    "source": "https://openai.com/index/gpt-ada-physics/",
+    "sourceLabel": "OpenAI",
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-22&category=news#item-1c0925a7e1a8"
   }
 ]
