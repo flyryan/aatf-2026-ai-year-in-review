@@ -1,4 +1,4 @@
-import {WebGLRenderer,PerspectiveCamera,Scene,Mesh,Object3D,ShaderMaterial,DoubleSide,Vector2,Vector3,Texture,
+import {WebGLRenderer,PerspectiveCamera,Scene,Mesh,Object3D,ShaderMaterial,DoubleSide,Vector2,Vector3,Vector4,Texture,
   DataTexture,RedFormat,RepeatWrapping,LinearFilter,LinearMipmapLinearFilter,PlaneGeometry,SphereGeometry,Matrix4,
   type BufferGeometry,type Material} from 'three'
 import {rand,smooth} from '../stage/math.ts'
@@ -8,6 +8,7 @@ import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
 import {shimmer,Current} from './current.ts'
+import {departures} from './arcs.ts'
 import {Singer} from './singer.ts'
 import {Splash} from './splash.ts'
 import {Harp} from './harp.ts'
@@ -38,6 +39,7 @@ function uniformSet(){
   return {
     time:{value:0},note:{value:new Vector3()},engine:{value:new Vector3()},spark:{value:0},
     whale:{value:new Vector3()},swell:{value:0},reflected:{value:0},
+    chimes:{value:departures().map(({flash,comet})=>new Vector4(...comet(0),flash))},
     paper:{value:grain()},screen:{value:new Vector2()},pulse:{value:0},
     current:{value:new Vector3()},low:{value:0},focus:{value:10}
   }

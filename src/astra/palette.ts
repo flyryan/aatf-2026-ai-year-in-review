@@ -66,6 +66,8 @@ void main(){
 
 export const cityFragment=/* glsl */`
 ${common}
+uniform vec4 chimes[5];
+uniform float low;
 uniform sampler2D tiles;
 uniform sampler2D ornament;
 varying vec4 vPigment;
@@ -86,9 +88,20 @@ vec3 rooms(float id,vec3 n,float across){
   float bright=smoothstep(.37,.79,wall.r)*smoothstep(.049,.23,wall.r-wall.b);
   float start=16.16-world.z/16.+roomSeed*.79;
   float dark=smoothstep(-.22,.2,time-start);
-  float sing=smoothstep(.04,.8,swell)*(.67+.33*sin(3.6*time+.39*world.x+.068*world.z));
-  float on=smoothstep(.48,.66,roomSeed-.12*row+.18*dark+.29*sing);
+  // A note reaches the windows below in expanding rings. Anchor the
+  // wave at the tower's position when its light departed.
+  float ring=0.;
+  if(time>chimes[0].w){
+    for(int j=0;j<5;j++){
+      float arrival=chimes[j].w+distance(world,chimes[j].xyz)*.0081+.047*roomSeed;
+      ring+=smoothstep(0.,.145,time-arrival)*(1.-smoothstep(.168,.75,time-arrival));
+    }
+  }
+  ring=min(1.,ring)*(1.-.71*low);
+  float sing=smoothstep(.04,.8,swell)*.427+.725*ring;
+  float on=smoothstep(.48,.66,roomSeed-.12*row+.18*dark+.41*sing);
   float lightness=mix(.123+roomSeed*.078, .81+.41*row+.32*sing,on);
+  lightness+=ring*1.42*on;
   lightness+=.58*flash(time-start,.55)*step(.2,roomSeed);
   float lamp=exp(-8.*length((room-.5)*vec2(1.,.72)));
   vec3 cold=vec3(.14,.24,.45);

@@ -46,3 +46,22 @@ test('Each spire remains rigid, rooted and inside the picture through the bank',
   }
   mesh.dispose()
 })
+
+import {departures} from '../src/astra/arcs.ts'
+
+test('Each shooting star leaves the moving spire, then follows its own arc over the far bank',()=>{
+  const notes=departures(),body=new Swim()
+  assert.deepEqual(notes.map(f=>f.flash),hits.song)
+  for(const [i,{flash,comet}] of notes.entries()){
+    const {x,top,z}=towers[i]
+    body.pose(flash)
+    assert.deepEqual(comet(0),body.at([x,top,z]))
+    const [ox,oy]=comet(0)
+    for(let j=1;j<=120;j++){
+      const [px,py,pz]=comet(j/120)
+      assert(py>oy&&pz<comet((j-1)/120)[2])
+      assert(i%2?px>ox:px<ox)
+    }
+    assert(comet(1)[2]<-363)
+  }
+})
