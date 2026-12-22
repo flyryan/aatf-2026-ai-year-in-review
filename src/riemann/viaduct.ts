@@ -110,7 +110,7 @@ function guard(B:Batch,P:Place,a:number,b:number,u:number,post:boolean){
     B.quad(P(a-.066,u-.052),P(a-.066,u+.052),P(a-.066,u+.052,.95),P(a-.066,u-.052,.95),metal,amber)
   }
 }
-function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at:Visit,hero=false,aqueduct=false,spur=false){
+function* spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at:Visit,hero=false,aqueduct=false,spur=false){
   const length=(to-from)/bays
   const trim=hero?.26:.17
   const thick=hero?2.18:1.62
@@ -258,6 +258,7 @@ function spans(B:Batch,P:Place,from:number,to:number,bays:number,width:number,at
         B.quad(P(a.s,o,a.y+trim+.23),P(b.s,o,b.y+trim+.23),P(b.s,o,b.y+trim+.05),P(a.s,o,a.y+trim+.05),light,0xffb533,a.s,0,b.s,1,at(a.s),at(b.s))
       }
     }
+    yield
   }
 }
 
@@ -303,7 +304,7 @@ function harbour(B:Batch){
   }
 }
 
-function turnout(B:Batch,{a,route,begin,end}:typeof forks[number]){
+function* turnout(B:Batch,{a,route,begin,end}:typeof forks[number]){
   // Tuck the short overlap below the main paving. Continue the brass
   // inlay from the centreline, on top of the joined surface.
   const paving:Place=(s,u,h=0)=>{
@@ -311,7 +312,7 @@ function turnout(B:Batch,{a,route,begin,end}:typeof forks[number]){
     if(s<=end.along+5)p[1]-=.089*(1-ease(mainHalf-.2,mainHalf+.23,Math.abs(station(p[0],p[2]).u)))
     return p
   }
-  spans(B,paving,6,a.len,Math.ceil(a.len/22),sideHalf,s=>answer(a,s),false,false,true)
+  yield* spans(B,paving,6,a.len,Math.ceil(a.len/22),sideHalf,s=>answer(a,s),false,false,true)
   for(const {u,along} of [begin,end]){
     const n=Math.ceil((a.touch-along)/2)
     for(let i=0;i<n;i++)guard(B,route,mix(along,a.touch+1,i/n),mix(along,a.touch+1,(i+1)/n),u,i%2===0)
@@ -328,19 +329,21 @@ function turnout(B:Batch,{a,route,begin,end}:typeof forks[number]){
   }
 }
 
-function causeway(B:Batch){
-  spans(B,road,-70,inlet,32,mainHalf,ignition,true)
-  spans(B,road,inlet,quay,bays,half,ignition)
-  spans(B,road,quay,1756,1,half,ignition)
+function* causeway(B:Batch){
+  yield* spans(B,road,-70,inlet,32,mainHalf,ignition,true)
+  yield* spans(B,road,inlet,quay,bays,half,ignition)
+  yield* spans(B,road,quay,1756,1,half,ignition)
   harbour(B)
+  yield
   for(const fork of forks){
-    turnout(B,fork)
+    yield* turnout(B,fork)
     const [x,y,z]=fork.route(fork.a.len)
     observatory(B,x,z,y+13,turret,fork.a.arrival)
+    yield
   }
   for(const s of highCrossings){
     const crossing=overpass(s)
-    spans(B,crossing,-225,225,9,3.11,u=>slide(s,u),false,true)
+    yield* spans(B,crossing,-225,225,9,3.11,u=>slide(s,u),false,true)
     for(const sign of [-1,1]){
       const [x,y,z]=crossing(225*sign)
       observatory(B,x,z,y+46,19.1,slide(s,terraceEdge),false)
@@ -562,7 +565,7 @@ export function shore(p:Island,u:number,v:number):Vec{
   const breadth=central?.158:.092
   return [x+w*d*Math.cos(a),y,z-w*d*Math.sin(a)-breadth*w*d*d*4]
 }
-function districts(B:Batch){
+function* districts(B:Batch){
   for(const p of islands){
     const [, , ,kind,,at]=p
     B.when=at
@@ -581,12 +584,22 @@ function districts(B:Batch){
     [98,-526,29,12,120.4],[-81,-494,43,19,121.24],[70,-617,49,16,122.1],[-88,-722,31,18,123.11],
     [-272,-674,54,25,122.89],[275,-818,37,21,123.44],
     [-144,-920,39,22,123.6],[187,-1007,72,28,124.7]
-  ])observatory(B,x,z,h,r,t)
+  ]){
+    observatory(B,x,z,h,r,t)
+    yield
+  }
   for(const {y,r,tilt,wire,on} of rings)saturn(B,0,y,-1740,r,wire,tilt,on)
 }
-export function bridgeGeometry(){
+// Pause only between complete arches and towers. A seek can finish the
+// same batch immediately without rebuilding or changing the draw order.
+export function* bridgeSections(){
   const batch=new Batch()
-  causeway(batch)
-  districts(batch)
+  yield* causeway(batch)
+  yield* districts(batch)
   return batch.build()
+}
+export function bridgeGeometry(sections=bridgeSections()){
+  let part=sections.next()
+  while(!part.done)part=sections.next()
+  return part.value
 }

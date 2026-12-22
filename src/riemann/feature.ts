@@ -54,6 +54,7 @@ export class Riemann{
     this.plates.retain(16,'snug','dial','pints')
     this.lights.prepare()
   }
+  prepareCity(){this.city.prepare(true)}
   // The blackout is two seconds on the audio clock. Use its otherwise
   // empty frames to prime the expensive backgrounds, one shot at a time.
   // All draws also work cold on a direct seek, resize or reduced playback.

@@ -36,13 +36,17 @@ export function bookFeature(canvas:HTMLCanvasElement,a:Art){
   register(filmTime(53.45),sky)
   register(filmTime(68.15),[...sky,...glass])
   register(filmTime(69.25),glass)
-  register(filmTime(104.1),[...glass,...city],undefined,19)
+  const crossing=filmTime(104.1),lead=19
+  let cityReady=false
+  register(crossing,[...glass,...city],()=>{cityReady=true},lead)
   register(filmTime(106.04),city)
   return {
     draw(t:number,low:boolean){film.frameAt(t-at.riemann,low)},
     resize(w:number,h:number){film.resize(w,h)},
     ahead(t:number){
-      if(!streaming)film.prepareNext(t-at.riemann)
+      const elapsed=t-at.riemann
+      if(!streaming)film.prepareNext(elapsed)
+      else if(cityReady&&elapsed>=crossing-lead&&elapsed<crossing)film.prepareCity()
     },
     dispose(){film.dispose()}
   }

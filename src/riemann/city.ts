@@ -3,7 +3,7 @@ import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts
 import {type View,view,line} from './light.ts'
 import {type Art} from './art.ts'
 import {type Flight,flyby,tiles} from './causeway.ts'
-import {bridgeGeometry} from './viaduct.ts'
+import {bridgeGeometry,bridgeSections} from './viaduct.ts'
 import {shadowVertex,shadowFragment,landscapeVertex,landscape,heavensVertex,heavens} from './dawnlight.ts'
 import {paperCity} from './paperCity.ts'
 
@@ -75,7 +75,7 @@ class Airborne{
   private returned={value:null as T.Texture|null}
   private bad=false
   private canvas:HTMLCanvasElement
-  constructor(a:Art,gl:WebGL2RenderingContext,canvas:HTMLCanvasElement,labels:HTMLCanvasElement){
+  constructor(a:Art,gl:WebGL2RenderingContext,canvas:HTMLCanvasElement,labels:HTMLCanvasElement,geometry:T.BufferGeometry){
     this.canvas=canvas
     const renderer=this.renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true})
     const textures=this.textures=[page(a.alba),page(a.sidereal),page(a.travertine,true),page(a.olympus),page(a.keys),page(labels),page(a.grove),page(a.parterre)]
@@ -85,7 +85,7 @@ class Airborne{
       vertexShader:shadowVertex,fragmentShader:shadowFragment,side:T.DoubleSide
     })
     canvas.addEventListener('webglcontextrestored',()=>{this.shadeReady=false})
-    this.solid=new T.Mesh(bridgeGeometry(),new T.ShaderMaterial({
+    this.solid=new T.Mesh(geometry,new T.ShaderMaterial({
       uniforms:{...common,slabs:{value:textures[2]},towers:{value:textures[3]},islands:{value:textures[4]},brass:{value:textures[5]},trees:{value:textures[6]},rock:{value:textures[7]}},
       vertexShader:landscapeVertex,fragmentShader:landscape,side:T.DoubleSide
     }))
@@ -102,7 +102,12 @@ class Airborne{
       console.error(gl.getProgramInfoLog(prog),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
     }
     renderer.compile(this.world,this.camera)
-    for(const mat of this.textures)renderer.initTexture(mat)
+  }
+  *upload(){
+    for(const mat of this.textures){
+      yield
+      this.renderer.initTexture(mat)
+    }
   }
   render(c:C,v:View,t:number,pose:Flight){
     const {q,w,h}=v
@@ -153,23 +158,40 @@ class Airborne{
 export class Crossing{
   private city?:Airborne
   private plates?:HTMLCanvasElement
+  private construction?:Generator<void>
   private warmed=false
   private art:Art
   constructor(art:Art){this.art=art}
-  private init(){
-    if(this.plates)return
+  private *build(inSteps:boolean){
     this.plates=numerals()
     const canvas=document.createElement('canvas')
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true})
     if(!gl)return
-    try{this.city=new Airborne(this.art,gl,canvas,this.plates)}
-    catch(e){console.warn('Using the canvas crossing',e)}
+    try{
+      const geometry=inSteps ? (yield* bridgeSections()) : bridgeGeometry()
+      this.city=new Airborne(this.art,gl,canvas,this.plates,geometry)
+      yield* this.city.upload()
+    }catch(e){
+      this.city?.dispose()
+      this.city=undefined
+      console.warn('Using the canvas crossing',e)
+    }
   }
-  // Use the unlit hold between scenes to make the mesh and submit a
-  // first small draw. Scrubbing straight to the city works independently.
-  prepare(){
+  // The offline cut has a blackout for setup. On the web the paintings
+  // arrive during the particle sequence. Give playback the frame back
+  // between spans or texture uploads. A seek drains the remaining work.
+  private init(inSteps=false){
+    if(!this.plates)this.construction=this.build(inSteps)
+    if(!this.construction)return
+    const until=inSteps?performance.now()+4:Infinity
+    while(!this.construction.next().done){
+      if(inSteps&&performance.now()>=until)return
+    }
+    this.construction=undefined
+  }
+  prepare(inSteps=false){
     if(this.warmed)return
-    if(!this.plates){this.init();return}
+    if(!this.plates||this.construction){this.init(inSteps);return}
     if(this.city){
       const c=sheet(288,162),v=view(288,162)
       this.city.render(c,v,108,flyby(108,v))
@@ -182,6 +204,7 @@ export class Crossing{
   }
   dispose(){
     this.city?.dispose()
+    this.construction=undefined
     this.plates=undefined;this.city=undefined;this.warmed=false
   }
 }
