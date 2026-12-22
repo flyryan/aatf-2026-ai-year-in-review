@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <title>The City That Answered · Listening room</title>
+  <link rel="icon" type="image/webp" href="./brand/aatf.webp">
+  <style>/* score.css */</style>
+</head>
+<body>
+  <svg hidden aria-hidden="true">
+    <symbol id="triangle" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" stroke-width="3" stroke-linejoin="round" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4V20M16 4V20" stroke-width="4.5"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M6 8V5h13M15 1l4 4-4 4M18 16v3H5M9 15l-4 4 4 4M3 13V9a4 4 0 0 1 4-4M21 11v4a4 4 0 0 1-4 4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.8 8.8 0 1 1 1.6 7.6M4 3v7h6.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <svg id="signature" aria-hidden="true" width="71" height="40" viewBox="0 0 71 40">
+        <path d="M2 33 Q25 29 37 23T64 6" fill="none" stroke-width="1.4"/>
+        <g fill="currentColor" stroke="none"><circle cx="4" cy="32.6" r="3.6"/><circle cx="16" cy="30" r="3.3"/><circle cx="22" cy="28.7" r="3"/><circle cx="40" cy="21.4" r="3.6"/><path d="M64 0Q64 6.5 71 7Q64 7.5 64 15Q63.5 7.6 56 7Q63.5 6.5 64 0Z"/></g>
+      </svg>
+      <h1>The City That Answered</h1>
+      <button id="info" aria-haspopup="dialog">Score notes</button>
+    </header>
+    <div class="room">
+      <div class="podium">
+        <button id="picture" title="Play or pause (Space)" aria-label="Play film" disabled>
+          <canvas id="screen" role="img" aria-label="Skunky holds his pencil next to a glass of water."></canvas>
+        </button>
+        <button id="expand" title="View picture fullscreen (F)" aria-label="View picture fullscreen" hidden>
+          <svg aria-hidden="true"><use href="#focus"></use></svg>
+        </button>
+        <div id="message" role="status">Tuning the orchestra…</div>
+      </div>
+      <nav aria-label="Listen from a passage" id="passages"></nav>
+      <div class="controls">
+        <button id="play" aria-label="Play" title="Play (Space)" disabled><svg aria-hidden="true"><use href="#triangle"></use></svg></button>
+        <button id="restart" aria-label="Restart" title="Restart (R)" disabled><svg aria-hidden="true"><use href="#again"></use></svg></button>
+        <time id="clock">0:00</time><span class="length">/ 0:57.6</span>
+        <fieldset disabled>
+          <legend>Listen to</legend>
+          <label><input type="radio" name="part" value="all" checked><span>Full mix</span></label>
+          <label><input type="radio" name="part" value="music"><span><i></i>Orchestra</span></label>
+          <label><input type="radio" name="part" value="city"><span><i></i>City sounds</span></label>
+        </fieldset>
+        <button id="loop" title="Repeat the current passage (L)" aria-label="Repeat passage" aria-pressed="false" disabled>
+          <svg aria-hidden="true"><use href="#repeat"></use></svg>
+          <span>Repeat passage</span>
+        </button>
+      </div>
+      <div id="score">
+        <div class="clefs" aria-hidden="true"><span>Soloists</span><span>City</span></div>
+        <div class="paper">
+          <canvas id="staves" aria-hidden="true"></canvas>
+          <input aria-label="Position in the score" id="position" type="range" min="0" max="57.6" step=".01" value="0" disabled>
+        </div>
+      </div>
+      <p id="note" aria-live="polite"></p>
+    </div>
+    <dialog aria-labelledby="subject">
+      <button id="close" aria-label="Close" autofocus>×</button>
+      <h2 id="subject">Inside the score</h2>
+      <p>Listen for five notes on the glass. The water answers Skunky first. The bells answer an octave lower. The whale sings the same five notes two octaves below the glass.</p>
+      <p>Choose <b>Orchestra</b> to hear the players and choir. Choose <b>City sounds</b> for the pencil, water, bells, train, bridge, whale and projector. Switch while the film plays to hear the two parts in time.</p>
+      <p>The gold notes follow the featured players in the orchestra. The blue notes mark 105 moments in the picture. Crosses mark unpitched sounds. Drag across the score to move through it or pick a passage and set it to repeat.</p>
+      <h3>Keyboard</h3>
+      <p>Space plays or pauses. Use 1, 2 and 3 to switch the mix, L to repeat a passage, R to restart and the arrow keys to seek.</p>
+      <h3>Recording credits</h3>
+      <p><!-- recording --></p>
+    </dialog>
+  </main>
+  <!-- bundle -->
+</body>
+</html>
