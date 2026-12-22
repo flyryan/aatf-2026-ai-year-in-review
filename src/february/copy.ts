@@ -28,9 +28,9 @@ export const shots:Shot[]=[
     description:'Three strips emerge from the front rollers, one for each processor family.'
   },{
     at:105,date:'February 9, 2026',
-    headline:['Stripe engineers','reviewed and merged',['over 1,000',1.94],'pull requests a week.'],
-    detail:['AI agents wrote every line.'],
-    description:'Skunky stamps a pull request. The camera pulls back to show a thousand tickets.'
+    headline:['Stripe’s agents','wrote every line of',['over 1,000',1.94],'pull requests a week.'],
+    detail:['People reviewed them all.'],
+    description:'Skunky stamps a pull request. The camera pulls back to show a thousand merged tickets.'
   },{
     at:113,date:'February 18, 2026',
     headline:['Google’s Lyria 3','turned a photo into',['30 seconds',1.34],['of music.',1.34]],

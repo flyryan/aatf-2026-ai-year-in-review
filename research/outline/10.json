@@ -10,7 +10,7 @@
     "option": 6,
     "seconds": 13,
     "line": "Google and Planet Labs sent AI chips into orbit. Their satellite would test how Google’s data center chips, called TPUs, handled radiation and extreme temperatures.",
-    "move": "Follow the launch reflected in the hospital windows. Track the satellite as the solar panels open, then look inside at one of its AI chips.",
+    "move": "Tilt up from the hospital roof until the rocket comes into view. Track the satellite as the solar panels open, then look inside at one of its AI chips.",
     "sound": "Carry September’s last notes into liftoff. Follow the opening panels and the pulse of light across the chip."
   },
   "beats": [
@@ -129,7 +129,7 @@
         "order": 9,
         "option": 2,
         "seconds": 16,
-        "line": "Four primes lie below 10. How well can we estimate larger prime counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
+        "line": "Four primes lie below 10. How well can we estimate larger prime counts? OpenAI’s model proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
         "move": "Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained.",
         "sound": "Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap."
       },
@@ -147,7 +147,7 @@
         "order": 10,
         "option": 1,
         "seconds": 9,
-        "line": "A separate geometry proof used +1 instead of −1. OpenAI withdrew it and two papers built on it.",
+        "line": "OpenAI withdrew three AI math papers over one wrong sign. Two relied on the flawed paper.",
         "move": "Mark the sign error and stamp three papers in folder 032. Fold them into the red file. Leave folder 003 open.",
         "sound": "A pen crosses out the error. Three stamps move from the middle to the left and right. The papers land in the file, which shuts with a low thump."
       }
@@ -177,7 +177,7 @@
         "order": 12,
         "option": 22,
         "seconds": 9,
-        "line": "NASA’s telescope skipped bright stars. Claude helped an astronomer estimate the missing light in this ultraviolet sky map.",
+        "line": "Astrophysicist Brice Ménard used Claude to estimate the gaps in ultraviolet sky maps. NASA’s telescope skipped bright stars.",
         "move": "Open on the holes in the survey. A sweep of light fills them, leaving a fine pattern over the estimates.",
         "sound": "Match the sweep across the gap to the rise of the strings."
       }
@@ -192,7 +192,7 @@
         "order": 13,
         "option": 23,
         "seconds": 9,
-        "line": "GPT‑6 found that Asana’s AI kept resending web pages. Cataloging 32 books took four minutes instead of 22.",
+        "line": "GPT‑6 Astra helped speed up Asana’s browser agent. Cataloging 32 books took about 4 minutes instead of 22.",
         "move": "Stars become 32 books. Six entries appear for each. The receipt shows the cost per run as Asana reuses work and changes models.",
         "sound": "Let the books settle in eight beats. Give each cost a distinct paper strike."
       }

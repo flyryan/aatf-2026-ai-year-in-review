@@ -80,7 +80,7 @@ Start the 16 feeds in sequence. Print one slip for each processor family. Keep t
 
 **01:45–01:53** · 8 seconds
 
-> Stripe engineers reviewed and merged over 1,000 pull requests a week. AI agents wrote every line.
+> Stripe’s agents wrote every line of over 1,000 pull requests a week. People reviewed them all.
 
 Follow the review stamp from one pull request to a drawer holding 1,000 tickets. Keep the February 19 figure in the reading edition. *Time the stamp to the downbeat. The next 1,000 clicks accelerate as the drawer fills.* [Feb 9 · Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)
 
@@ -100,7 +100,7 @@ Keep the camera on the music box. Fold the windmill down. Flip the postcard tile
 
 **02:11–02:20** · 9 seconds
 
-> Andrej Karpathy’s AI agent could run about 100 training experiments overnight.
+> AI researcher Andrej Karpathy’s agent could run about 100 experiments overnight.
 
 Skunky dozes off beside a computer. The first three trials run slowly enough to follow. A hundred marks fill the screen by sunrise. *Match each trial to a mechanical click. The last click rings as Skunky wakes.* [Mar 7 · GitHub](https://github.com/karpathy/autoresearch)
 
@@ -118,7 +118,7 @@ Skunky sends a request from his phone. The pointer on his Mac opens a folder and
 
 **02:38–02:49** · 11 seconds
 
-> AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.
+> AI agents had to learn 55 games without instructions. Claude Opus 4.6 had the top AI score, 0.51%.
 
 Turn the windmill photo into AATF’s own tabletop game. One tap rolls the marble onto the first wheel. Pull back to reveal the misaligned tracks and two unlit bells. *Let the marble roll along the brass rails. The wooden stop sounds as it settles.* [Mar 25 · ARC Prize](https://arcprize.org/blog/arc-agi-3-launch)
 
@@ -270,7 +270,7 @@ Advance to June 12. The signal turns red and the same train brakes to a stop. Ho
 
 **06:54–07:05** · 11 seconds
 
-> A proof about heat flow took three mathematicians four to five weeks. ProofCouncil’s AI agents found another proof in under eight hours.
+> In under eight hours, ProofCouncil’s AI proved what took three mathematicians four to five weeks. All three reviewers called it essentially flawless.
 
 Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date. *Let the held note open into the sound of moving water.* [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
 
@@ -338,7 +338,7 @@ Skunky leans over the sill of the carriage. Follow the ball on the pitch below a
 
 **08:38–08:46** · 8 seconds
 
-> During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
+> Anthropic mathematician Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
 Let three paths lift off the pitch and weave together over the city. Their meeting point carries us inside the next scene. *Let the crowd recede. Follow the three spirals with rushing air and sound a chime when they meet above the stadium.* [Jul 19 · Terence Tao](https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/)
 
@@ -420,9 +420,9 @@ A woman signs “Nice to meet you.” The translation appears beneath her hands 
 
 **10:18–10:26** · 8 seconds
 
-> US employment fell 11% for ages 22 to 25 in jobs more exposed to AI.
+> US employment fell about 11% for ages 22–25 in AI-exposed jobs. Stanford couldn’t isolate AI’s role.
 
-On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10% rise for the same ages. Stanford could not isolate AI’s role. *Strip the melody back to solo piano and bowed cello. Let the two traces separate quietly.* [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
+On US payrolls from November 2022 to June 2026, jobs with less exposure saw about a 10% rise for the same ages. *Strip the melody back to solo piano and bowed cello. Let the two traces separate quietly.* [Aug 12 · Stanford](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
 
 **10:26–10:32** · 6 seconds
 
@@ -634,7 +634,7 @@ A sweep of light reveals a gap in the hospital’s defenses. The flaw put person
 
 > Google and Planet Labs sent AI chips into orbit. Their satellite would test how Google’s data center chips, called TPUs, handled radiation and extreme temperatures.
 
-Follow the launch reflected in the hospital windows. Track the satellite as the solar panels open, then look inside at one of its AI chips. *Carry September’s last notes into liftoff. Follow the opening panels and the pulse of light across the chip.* [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
+Tilt up from the hospital roof until the rocket comes into view. Track the satellite as the solar panels open, then look inside at one of its AI chips. *Carry September’s last notes into liftoff. Follow the opening panels and the pulse of light across the chip.* [Oct 1 · Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/)
 
 **14:46–14:53** · 7 seconds
 
@@ -680,13 +680,13 @@ Follow the pages toward the Moon. Their paths converge into a single gold line a
 
 **15:55–16:11** · 16 seconds
 
-> Four primes lie below 10. How well can we estimate larger prime counts? The AI proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
+> Four primes lie below 10. How well can we estimate larger prime counts? OpenAI’s model proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
 
 Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained. *Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
 **16:11–16:20** · 9 seconds
 
-> A separate geometry proof used +1 instead of −1. OpenAI withdrew it and two papers built on it.
+> OpenAI withdrew three AI math papers over one wrong sign. Two relied on the flawed paper.
 
 Mark the sign error and stamp three papers in folder 032. Fold them into the red file. Leave folder 003 open. *A pen crosses out the error. Three stamps move from the middle to the left and right. The papers land in the file, which shuts with a low thump.* [Oct 7 · OpenAI](https://github.com/openai/math/blob/301488868beec11bfd897168433b0a64f5258559/history.md#october-7-2026)
 
@@ -698,13 +698,13 @@ Two forecasts diverge over the Gulf. Follow the storm to landfall near Destin, c
 
 **16:29–16:38** · 9 seconds
 
-> NASA’s telescope skipped bright stars. Claude helped an astronomer estimate the missing light in this ultraviolet sky map.
+> Astrophysicist Brice Ménard used Claude to estimate the gaps in ultraviolet sky maps. NASA’s telescope skipped bright stars.
 
 Open on the holes in the survey. A sweep of light fills them, leaving a fine pattern over the estimates. *Match the sweep across the gap to the rise of the strings.* [Oct 8 · Anthropic](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
 **16:38–16:47** · 9 seconds
 
-> GPT‑6 found that Asana’s AI kept resending web pages. Cataloging 32 books took four minutes instead of 22.
+> GPT‑6 Astra helped speed up Asana’s browser agent. Cataloging 32 books took about 4 minutes instead of 22.
 
 Stars become 32 books. Six entries appear for each. The receipt shows the cost per run as Asana reuses work and changes models. *Let the books settle in eight beats. Give each cost a distinct paper strike.* [Oct 8 · asana.com](https://asana.com/inside-asana/cut-browsers-agent-cost)
 
@@ -904,15 +904,15 @@ As gas heats up in a model universe, a bright ring suddenly appears around a dar
 
 **21:01–21:11** · 10 seconds
 
-> With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3.
+> GPT‑6.2 Astra scored 100% on ARC-AGI-3 when it kept its reasoning between moves. In the standard test, its best was 70.3%.
 
-The marble crosses the bridge on move 24. The windmill sails turn for the first time. *Let the marble roll over the last joint. Follow it with the sound of the sails turning.* [Nov 17 · ARC Prize](https://arcprize.org/results/openai-gpt-6-2-astra)
+The marble crosses the bridge on move 24. The windmill sails turn for the first time. In March, the top AI score was 0.51%. *Let the marble roll over the last joint. Follow it with the sound of the sails turning.* [Nov 17 · ARC Prize](https://arcprize.org/results/openai-gpt-6-2-astra)
 
 **21:11–21:15** · 4 seconds
 
-> Google’s Neon undercut Carbon by 32% per task.
+> Gemini 4 Neon cost 32% less than Carbon.
 
-Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis. *Resolve the rotating sound on the new tile.* [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+Neon fills the space beside Hydrogen. Google measured the cost on the Artificial Analysis index. *Resolve the rotating sound on the new tile.* [Nov 18 · Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
 
 **21:15–21:20** · 5 seconds
 

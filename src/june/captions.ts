@@ -23,9 +23,13 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   // The window has no caption. Let the whole skyline come into view.
   if(!low)c.globalAlpha*=ease(.53,1.19,t)*(1-ease(june.silicon-2.94,june.silicon-2.21,t)+ease(june.silicon-.12,june.silicon+.62,t))
   if(small){
-    const end=y+size*9.67
+    // The scanner's white housing rises behind this story's last lines.
+    // Carry the solid part of the backing past them.
+    const scanner=low?Number(at===june.signals):ease(june.signals-.3,june.signals+.4,t)
+    const end=y+size*(9.67+2.05*scanner)
     c.fillStyle=tint(c,0,0,0,end,ink,ink+'fc',ink+'f0',ink+'db',ink+'81',ink+'00')
     c.fillRect(0,0,w,end)
+    if(scanner){c.save();c.globalAlpha*=scanner;c.fillRect(0,0,w,end);c.restore()}
   }else{
     c.save();c.scale(.642*w,Math.max(.89*h,size*17))
     const g=c.createRadialGradient(.18,.221,.137,.205,.254,.737)
@@ -63,7 +67,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
     if(!low)c.globalAlpha*=ease(at+delay,at+delay+.43,t)
     top+=.39*size
     for(const line of extra){
-      const accent=line==='under eight hours.'||line==='from 16.6% to 25.2%.'||line.startsWith('61%')||line.startsWith('Design took')
+      const accent=line==='from 16.6% to 25.2%.'||line.startsWith('61%')||line.startsWith('Design took')
       const f=size*(accent?.818:small?.735:.728)
       top+=f*1.28
       type(c,line,0,top,f,accent?gold:paper,accent?'700 Gotham':'600 Work','left',area)

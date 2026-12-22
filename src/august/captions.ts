@@ -33,7 +33,7 @@ export function shade(c:C,w:number,h:number,t:number,low:boolean){
 
 export function caption(c:C,w:number,h:number,t:number,low:boolean,withShade=true){
   const i=news.findLastIndex(s=>s.at<=t)
-  const {at,day,subject,lines,quiet}=news[i]
+  const {at,day,subject,lines,follow,quiet}=news[i]
   const {from,full,until,hidden}=display(at,news[i+1]?.at??august.end)
   const opacity=low?1:ease(from,full,t)*(1-ease(until,hidden,t))
   const small=w/h<1.12,area=w*(small?.884:.36)
@@ -59,6 +59,12 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean,withShade=tru
   type(c,day,0,0,size*(small?.665:.615),quiet?'#ecd9c4':amber,'600 Jet','left',area)
   for(const {text,em,accent,baseline} of rows){
     type(c,text,0,baseline,em,accent?amber:'#fff7e3',accent?'900 Gotham':'700 Gotham','left',area)
+  }
+  if(follow){
+    const [delay,...extra]=follow
+    if(!low)c.globalAlpha*=ease(at+delay,at+delay+.43,t)
+    for(const [n,line] of extra.entries())
+      type(c,line,0,dy+size*(.39+.94*(n+1)),size*.735,'#fff7e3','600 Work','left',area)
   }
   c.restore()
 }

@@ -103,7 +103,7 @@ Cut from the compiler’s three printouts to one pull request. Pull back to show
 
 ### 02:11–02:49 · March · Karpathy’s autoresearch could run about 100 training experiments overnight
 
-> AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.
+> AI agents had to learn 55 games without instructions. Claude Opus 4.6 had the top AI score, 0.51%.
 
 Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. His windmill becomes the goal of a puzzle with nine interlocking wheels.
 
@@ -143,7 +143,7 @@ After the factory, bring the station melody back as the desk lamp comes on. Foll
 
 ### 08:18–09:40 · July · Levent Alpöge used Claude Fable to disprove the 87-year-old Jacobian conjecture in three dimensions
 
-> During the final, Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
+> Anthropic mathematician Levent Alpöge and Claude Fable disproved the 87-year-old Jacobian conjecture in three dimensions.
 
 Skunky rides the Fable train into a city where the World Cup final and a mathematical discovery happen at the same time. The view out of his window returns after March’s puzzle.
 

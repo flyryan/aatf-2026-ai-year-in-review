@@ -121,7 +121,7 @@ test('The implant demonstration precedes the trial and the arcade has its own co
 test('Quick headlines identify the subject even with the small date line hidden',()=>{
   for(const [id,subject] of Object.entries({
     voice:/OpenAI.*Codex/,grasp:/NVIDIA.s robot/,apollo:/Mercedes.*robot/,
-    hydrogen:/Google.*Gemini 4 Hydrogen/,neon:/Google.*Neon.*Carbon/,
+    hydrogen:/Google.*Gemini 4 Hydrogen/,neon:/Gemini 4 Neon.*Carbon/,
     unforced:/Alpöge and Tristan Buckmaster/,orbit:/FCC.*SpaceX/,
     request:/Claude.*CPU time/,record:/Tidal.*AI-generated/,
     pizza:/AI agent.*bank transfer/,lab:/AI.*chemists/

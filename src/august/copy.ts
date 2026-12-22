@@ -1,7 +1,7 @@
 import {type Line,sentence} from '../february/copy.ts'
 import {august} from './timing.ts'
 
-type Story={at:number,day:string,subject?:string,lines:Line[],description:string,quiet?:boolean}
+type Story={at:number,day:string,subject?:string,lines:Line[],follow?:[number,...string[]],description:string,quiet?:boolean}
 export const news:Story[]=[
   {at:august.astra,day:'August 1, 2026  ·  10 math results',
    lines:['OpenAI’s Astra','solved a',['triangle puzzle',1.12],'Paul Erdős posed','decades ago.'],
@@ -22,8 +22,9 @@ export const news:Story[]=[
    lines:['Pixel 11 translated','American Sign','Language into English','as people signed.'],
    description:'A woman signs “Nice to meet you.” The translation appears beneath her hands on the phone, and Skunky waves back.'},
   {at:august.work,day:'Stanford  ·  August 12, 2026',quiet:true,
-   lines:['US employment','fell 11% for ages','22 to 25 in jobs','more exposed to AI.'],
-   description:'On US payrolls from November 2022 to June 2026, jobs with less exposure saw a 10% rise for the same ages. Stanford could not isolate AI’s role.'},
+   lines:['US employment','fell about 11%','for ages 22–25 in','AI-exposed jobs.'],
+   follow:[4.1,'Stanford couldn’t','isolate AI’s role.'],
+   description:'On US payrolls from November 2022 to June 2026, jobs with less exposure saw about a 10% rise for the same ages.'},
   {at:august.watermark,day:'August 14, 2026',
    lines:['Anthropic planned','to watermark','Claude’s text through','word choice.'],
    description:'A magnifier shows a pattern across a sentence about a train. The watermark would be invisible to readers.'},
@@ -49,6 +50,6 @@ export const news:Story[]=[
    lines:['“I could see','everything in','the room clearly.”'],
    description:'The patient describes waking after the operation. Skunky watches a paper plane fly over London as the city comes into focus.'}
 ]
-export const narration:[number,string][]=news.map(({at,day,subject,lines,description})=>[
-  august.start+at,[day.replace('  ·  ','. ')+'.',subject&&subject+'.',sentence(lines),description].filter(Boolean).join(' ')
+export const narration:[number,string][]=news.map(({at,day,subject,lines,follow,description})=>[
+  august.start+at,[day.replace('  ·  ','. ')+'.',subject&&subject+'.',sentence(lines),follow?.slice(1).join(' '),description].filter(Boolean).join(' ')
 ])

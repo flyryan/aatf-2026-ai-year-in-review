@@ -93,7 +93,7 @@
       "film": {
         "order": 4,
         "seconds": 11,
-        "line": "AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.",
+        "line": "AI agents had to learn 55 games without instructions. Claude Opus 4.6 had the top AI score, 0.51%.",
         "move": "Turn the windmill photo into AATF’s own tabletop game. One tap rolls the marble onto the first wheel. Pull back to reveal the misaligned tracks and two unlit bells.",
         "sound": "Let the marble roll along the brass rails. The wooden stop sounds as it settles."
       }
@@ -122,7 +122,7 @@
   "shot": "Skunky wakes to a screen full of results. Over tea, he asks Claude to open a photo on his Mac. His windmill becomes the goal of a puzzle with nine interlocking wheels.",
   "indexTitle": "Karpathy’s autoresearch could run about 100 training experiments overnight",
   "summary": "Smart glasses could guide someone through making tea. Claude could operate a Mac from a request sent by phone. On a new test of unfamiliar games, the leading model scored 0.51%.",
-  "caption": "AI agents had to learn 55 games without instructions. Claude Opus 4.6 ranked first with 0.51%.",
+  "caption": "AI agents had to learn 55 games without instructions. Claude Opus 4.6 had the top AI score, 0.51%.",
   "spot": "arc",
   "seconds": 38,
   "direction": "Stop on the first wheel. The bells and sails stay still. Hold that position through April’s opening and pick it up again in July. Let readers try the game on their own time.",
@@ -130,7 +130,7 @@
   "film": {
     "order": 1,
     "seconds": 9,
-    "line": "Andrej Karpathy’s AI agent could run about 100 training experiments overnight.",
+    "line": "AI researcher Andrej Karpathy’s agent could run about 100 experiments overnight.",
     "move": "Skunky dozes off beside a computer. The first three trials run slowly enough to follow. A hundred marks fill the screen by sunrise.",
     "sound": "Match each trial to a mechanical click. The last click rings as Skunky wakes."
   }

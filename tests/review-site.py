@@ -34,7 +34,7 @@ september_checks=[
 ] if september else []
 august_checks=[
     (584,'Astra'),(590,'cyclone'),(597,'Codex'),(604,'Riemann'),(610,'1080p video'),
-    (615,'American Sign Language'),(623,'fell 11%'),(630,'word choice'),(635,'reinforcement'),
+    (615,'American Sign Language'),(623,'about 11%'),(630,'word choice'),(635,'reinforcement'),
     (642,'183 public ARC-AGI-3 levels'),(648,'1,500 meters'),(655,'Jalapeño'),(662,'700 OpenAI'),
     (668,'nerves'),(672,'the room clearly') ] if august else []
 months=['January','February','March','April','May','June']+(['July'] if july else [])+(['August'] if august else [])+(['September'] if september else [])

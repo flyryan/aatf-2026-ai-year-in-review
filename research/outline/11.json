@@ -224,8 +224,8 @@
         "order": 14,
         "option": 2,
         "seconds": 10,
-        "line": "With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3.",
-        "move": "The marble crosses the bridge on move 24. The windmill sails turn for the first time.",
+        "line": "GPT‑6.2 Astra scored 100% on ARC-AGI-3 when it kept its reasoning between moves. In the standard test, its best was 70.3%.",
+        "move": "The marble crosses the bridge on move 24. The windmill sails turn for the first time. In March, the top AI score was 0.51%.",
         "sound": "Let the marble roll over the last joint. Follow it with the sound of the sails turning."
       }
     },
@@ -239,8 +239,8 @@
         "order": 15,
         "option": 38,
         "seconds": 4,
-        "line": "Google’s Neon undercut Carbon by 32% per task.",
-        "move": "Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis.",
+        "line": "Gemini 4 Neon cost 32% less than Carbon.",
+        "move": "Neon fills the space beside Hydrogen. Google measured the cost on the Artificial Analysis index.",
         "sound": "Resolve the rotating sound on the new tile."
       }
     },

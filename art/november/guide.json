@@ -68,12 +68,12 @@
   "windmill": {
     "at": 8.61,
     "title": "The last windmill move",
-    "detail": "With OpenAI’s adapter, Astra scored 100% on ARC-AGI-3. The marble crosses the bridge on move 24. The windmill sails turn for the first time."
+    "detail": "GPT‑6.2 Astra scored 100% on ARC-AGI-3 when it kept its reasoning between moves. In the standard test, its best was 70.3%. The marble crosses the bridge on move 24. The windmill sails turn for the first time. In March, the top AI score was 0.51%."
   },
   "neon": {
     "at": 2.56,
     "title": "Gemini 4 Neon",
-    "detail": "Google’s Neon undercut Carbon by 32% per task. Neon fills the space beside Hydrogen. The comparison comes from Artificial Analysis."
+    "detail": "Gemini 4 Neon cost 32% less than Carbon. Neon fills the space beside Hydrogen. Google measured the cost on the Artificial Analysis index."
   },
   "chip": {
     "at": 3.76,

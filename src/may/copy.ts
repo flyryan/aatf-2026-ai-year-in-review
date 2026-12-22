@@ -56,8 +56,8 @@ export const news:Shot[]=[
   {at:may.book,day:'Research preview  ·  May 28, 2026',
    lines:['Claude Code could run',['hundreds of',1.19],['agents at once',1.19],'in a single session.'],
    scene:'A flock of paper planes flies into Skunky’s newsroom.'},
-  {at:may.book+5.28,day:'Early access  ·  Merged May 14',
-   lines:['Jarred Sumner and','his agents ported','Bun from Zig to Rust',['in 11 days.',1.36]],
+  {at:may.book+5.28,day:'JavaScript runtime  ·  Merged May 14',
+   lines:['Bun creator','Jarred Sumner used','Claude to port it','from Zig to Rust',['in 11 days.',1.36]],
    scene:'Paper planes unfold into Rust code as Skunky watches. The new red volume closes beside the original teal Zig book. Jarred Sumner supervised the work. His team merged the rewrite on May 14, before the public preview.'}
 ]
 export const descriptions:[number,string][]=news.map(({at,day,lines,follow,scene})=>[
