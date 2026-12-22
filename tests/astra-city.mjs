@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
-import {bells,strings} from '../src/astra/route.ts'
+import {bells,strings,headlamp,trackZ,rail,speed} from '../src/astra/route.ts'
+import {angle,coupling,rodPosition} from '../src/astra/express.ts'
+import {locomotive,front,wheel,wheelBase,wheelRadius} from '../src/astra/streamliner.ts'
 import {casting,swing} from '../src/astra/carillon.ts'
 
 function check(b){
@@ -50,6 +52,34 @@ test('Bell lips coincide with the mallet, hang still until struck, and decay ind
     const response=swing(bell,bell.t+.16)
     assert(response.housing<0&&response.clapper>0)
     assert(Math.abs(swing(bell,bell.t+7).housing)<.001)
+  }
+})
+
+test('The lamp follows the nose, the wheels do not slip, and the rod meets its pin through each revolution',()=>{
+  const b=locomotive()
+  check(b)
+  let lensZ=Infinity
+  for(let i=0;i<b.xyz.length;i+=3){
+    if(b.pigment[4*i/3+3]===4&&b.details[i+2]===15.8)lensZ=Math.min(lensZ,b.xyz[i+2])
+  }
+  assert.equal(lensZ,front)
+  for(const i of wheelBase.keys())check(wheel(wheelRadius(i),1))
+  for(let n=850;n<60*31;n++){
+    const t=n/60
+    assert.deepEqual(headlamp(t),[0,rail+2.72,trackZ(t)+lensZ])
+    for(const side of [-1,1]){
+      const a=coupling(t,side)
+      const y=.961-a.length*Math.sin(a.angle)
+      const z=a.z+a.length*Math.cos(a.angle)
+      const [,py,pz]=rodPosition(t,side)
+      assert(Math.abs(py-y)<1e-6)
+      assert(Math.abs(pz+wheelBase[3]-wheelBase[2]-z)<1e-6)
+      assert(a.z>6&&a.z<6.92)
+      for(let i=0;i<wheelBase.length;i++){
+        const d=angle(t,i,side)-angle(t+1/60,i,side)
+        assert(Math.abs(d*wheelRadius(i)-speed/60)<1e-6)
+      }
+    }
   }
 })
 

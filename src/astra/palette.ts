@@ -204,6 +204,24 @@ void main(){
     paint+=frost*vec3(.255,.309,.415)*(.4+.52*sun);
   }else if(mode<11.5){
     paint=bell(c,N,V,sun,edge,patina,time-tag,mode>10.5);
+  }else if(mode<12.5){
+    vec3 R=reflect(-V,N);
+    vec3 sky=vec3(.06,.19,.26)*smoothstep(-.38,.6,R.y);
+    float sliding=pow(.5+.5*cos(6.*world.z+3.*world.y+4.*R.x),11.);
+    float shine=sliding*pow(.5+.5*cos(12.*R.y+R.z),9.);
+    float cut=abs(fract((world.z-engine.z)*.537)-.5);
+    float join=(1.-smoothstep(.001,.009,cut))*smoothstep(3.12,4.89,world.z-engine.z);
+    vec3 loc=world-engine;
+    vec2 brush=vec2(loc.x+loc.z*.66,loc.y-.16*loc.z);
+    float rain=grit(brush*vec2(4.62,14.1))+.48*grit(brush*vec2(24.,93.));
+    float gold=pow(.5+.5*sin(6.28*(R.y+.061*R.z)),21.);
+    paint=alloy(c,N,V,sun,edge,rain)*.681+.527*paint+sky*.312;
+    paint+=vec3(.26,.149,.074)*shine+.027*rain+.079*gold*vec3(1.47,1.27,.914);
+    paint*=vec3(1.057,1.,.824)*(1.-join*.51);
+  }else if(mode<13.5){
+    float rolling=flash(time-15.8-(world.z-engine.z+1.99)/16.,.387);
+    float diagonal=.5+.5*sin(world.y*20.+(world.z-engine.z)*9.);
+    paint=c*(.78+rolling*.53+.052*diagonal+.03*patina)+vec3(.094,.123,.178)*edge;
   }
   // The leading note and headlamp carry their own pools of reflected
   // light. A surface facing away from them catches only a little bounce.
@@ -214,9 +232,17 @@ void main(){
   vec3 light=vec3(1.,.565,.166)*intensity;
   float lit=fall(world,engine,3.24);
   float cone=smoothstep(.76,.94,dot(normalize(world-engine+vec3(0.,0.,.0001)),vec3(0.,-.12,-.99)));
-  light+=lit*(.108+1.44*cone)*vec3(1.,.66,.29);
+  float awake=smoothstep(15.8,15.878,time);
+  light+=lit*(.108+1.44*cone)*(.25+.75*awake)*vec3(1.,.66,.29);
   light+=swell*fall(world,whale,45.)*(.22+.78*above)*vec3(.235,.313,.34);
   paint+=light*(.17+paint*.416);
+  // Contact under the train, including the changing roll of its pilot.
+  float axis=world.z-engine.z+1.93;
+  float cover=smoothstep(.52,2.38,axis)*(1.-smoothstep(88.,90.,axis));
+  if(world.y<8.509){
+    float axle=1.-smoothstep(1.12,2.31,abs(world.x));
+    paint*=1.-.762*cover*axle*smoothstep(6.44,7.98,world.y);
+  }
   float ink=mix(.62,1.,smoothstep(.009,.15,facing));
   paint*=mode>2.5&&mode<4.5?1.:ink;
   float bokeh=smoothstep(11.,41.,distance(cameraPosition,world));

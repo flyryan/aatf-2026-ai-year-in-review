@@ -7,6 +7,7 @@ import {drop,headlamp,place} from './route.ts'
 import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
+import {Express} from './express.ts'
 import {Carillon} from './carillon.ts'
 import {Mallet} from './mallet.ts'
 import {Lens} from './lens.ts'
@@ -59,6 +60,7 @@ export class Night implements Stage{
   private lens:Lens
   private mallet:Mallet
   private carillon:Carillon
+  private express:Express
   private opening=0
   constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
     this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
@@ -89,6 +91,7 @@ export class Night implements Stage{
     lamplight(this);snowdrift(this)
     this.mallet=new Mallet(this)
     this.carillon=new Carillon(this)
+    this.express=new Express(this)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
@@ -115,6 +118,7 @@ export class Night implements Stage{
     this.opening=smooth(32,38,t)
     this.mallet.draw(t,this.camera.position,low)
     this.carillon.draw(t,low)
+    this.express.draw(t,low)
   }
   render(t:number,w:number,h:number,low=false){
     this.prepare(t,w,h,low)
