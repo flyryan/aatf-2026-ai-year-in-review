@@ -6,7 +6,7 @@ Make one original sequence of **up to 60 seconds**, including any credit that pl
 
 ## Where you come in
 
-December is a whirlwind at the end of a year of acceleration. In the current edit a wedding invitation folds into a red paper plane. The text introduces Claude 5.6’s ability to build 3D models from instructions. **Your film goes here.** The next shot takes us to a railway station where one track is blocked and a train keeps moving. The chapter covers Anthropic’s restriction on pretraining research and a separate internal pilot. We have more December news to come and a separate closing later.
+December is a whirlwind at the end of a year of acceleration. In the current edit a photo of the agents’ wedding folds into a red paper plane. The text introduces Claude 5.6’s ability to build 3D models from instructions. **Your film goes here.** The next shot takes us to a railway station where one track is blocked and a train keeps moving. The chapter covers Anthropic’s restriction on pretraining research and a separate internal pilot. We have more December news to come and a separate closing later.
 
 The audience has seen Skunky, a black-and-white skunk in a red scarf, and that red plane all year. You can pick up the plane, use another connection, or surprise us. The earlier short, *The City That Answered*, turned five notes tapped on glass into a city responding in rhythm. Ryan loved the tight relationship between the picture and the sound. Follow your own idea.
 
@@ -16,7 +16,7 @@ The companion kit includes **Context-Landscape.mp4** and **Context-Portrait.mp4*
 
 | Time in either clip | December time | What happens |
 | --- | --- | --- |
-| 0:00.0 | 2:57.6 | Wedding invitation |
+| 0:00.0 | 2:57.6 | Agents’ wedding |
 | 0:04.8 | 3:02.4 | Claude introduction and paper plane |
 | 0:08.1–0:09.1 | 3:05.7–3:06.7 | Clean view of the plane flying up and right against stars |
 | **0:09.6** | **3:07.2** | **Nominal insertion point** at frame 576, counting from zero |

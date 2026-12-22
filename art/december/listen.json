@@ -1,7 +1,7 @@
 {
   "memory": [
-    [0.09,1.48,"[Drawer clicks open]"],
-    [1.52,5.46,"[A motor whirs up, then down]"]
+    [0.09,2.3,"[One robot arm shuts a drawer]"],
+    [2.42,4.92,"[Another arm hums and pulls it open]"]
   ],
   "orbit": [
     [0.17,2.53,"[Six rising harp notes]"],
@@ -69,8 +69,8 @@
     [2.41,5.44,"[Pages flutter, then the book shuts]"]
   ],
   "wedding": [
-    [1.27,2.97,"[Paper slides]"],
-    [3.28,4.79,"[Two rings chime]"]
+    [0.57,2.86,"[Two low notes. Small feet patter]"],
+    [2.95,4.79,"[Rings chime, camera clicks]"]
   ],
   "claude": [
     [0.28,3.82,"[Paper creases, then rushes past]"]

@@ -4,7 +4,7 @@
     "selected": 446,
     "stories": 499,
     "prior": 99,
-    "words": 12489,
+    "words": 12504,
     "scenes": 218,
     "daily": 489,
     "links": 518,
@@ -9576,7 +9576,7 @@
       "month": 12,
       "topic": "Robots & transport",
       "title": "MIT and Carnegie Mellon give robots a working memory",
-      "detail": "Researchers taught a small model to remember key details identified by larger vision-language models. In demonstrations a robot could put a block back in a drawer by recalling what it had seen.",
+      "detail": "Researchers taught a small model to remember key details identified by larger vision-language models. In a simulated test, a robot had to recall which of three closed drawers held a block.",
       "evidence": "Firsthand",
       "sources": [
         {

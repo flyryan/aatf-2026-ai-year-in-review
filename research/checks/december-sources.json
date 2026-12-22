@@ -15,9 +15,10 @@
   "stories": {
     "memory": {
       "date": "2026-12-01",
-      "finding": "MIT and Carnegie Mellon demonstrated a robot using working memory to return a block to the drawer it came from. The key was retaining a detail after it left the camera’s view.",
+      "finding": "MIT and Carnegie Mellon taught robots to retain a detail after it leaves the camera’s view. In a simulated task called DrawerRecall, one robot puts a cube in one of three drawers and closes it. A second robot must later open the drawer that holds it. The drawer test was run in simulation only.",
       "sources": {
-        "MIT": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201"
+        "MIT": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
+        "Paper": "https://arxiv.org/abs/2609.20820"
       },
       "archive": [
         "https://news.aatf.ai/?date=2026-12-02&category=research#item-b0dafd7bcfa4"

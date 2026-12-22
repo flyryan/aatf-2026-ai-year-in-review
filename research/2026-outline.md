@@ -1132,9 +1132,9 @@ Gemini and Molecule.one’s Maria helped the team find a new chemical reaction. 
 
 OpenAI began rolling out GPT-6.3 Astra with direct audio and video processing. AATF gave the model six hours to make a short film. Skunky taps five notes on his glass. Bells, a train and a whale carry the tune back to him. [Dec 11 · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
 
-### A robot remembered which drawer its block came from
+### A robot remembered which closed drawer hid a block
 
-Researchers at MIT and Carnegie Mellon trained the robot to keep track of where an object came from, even after the drawer left the camera’s view. It could then return the object to the right drawer. [Dec 1 · MIT](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)
+Robots often lose track of what they saw a moment ago. Researchers at MIT and Carnegie Mellon taught one to keep the details that matter. In a simulated test, another robot put a block in one of three drawers and shut it. The robot had to remember which drawer to open. [Dec 1 · MIT](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)
 
 ### NVIDIA designed a 72-GPU computer for SpaceX satellites
 

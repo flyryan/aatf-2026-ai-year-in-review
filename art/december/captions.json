@@ -1,12 +1,15 @@
 {
   "memory": {
-    "stamp": "December 1, 2026",
+    "stamp": "Robot simulation  ·  December 1",
     "lines": [
-      "A robot remembered",
-      "which drawer held",
-      "*the block."
+      "Robots struggle to",
+      "remember what they saw.",
+      "MIT and Carnegie Mellon",
+      "taught one to recall",
+      "*which closed drawer",
+      "*hid a block."
     ],
-    "action": "A gripper takes a block from one of three drawers. The drawers go out of view before it puts the block back."
+    "action": "One robot arm shuts a red block inside the middle of three matching drawers. A second arm goes straight to that drawer and pulls it open."
   },
   "orbit": {
     "stamp": "December 1, 2026",
@@ -15,7 +18,7 @@
       "*72-GPU computer",
       "for SpaceX satellites."
     ],
-    "action": "The block becomes a copper processor. Six ranks of twelve fill one satellite as it turns over Earth."
+    "action": "The top of the block becomes a copper processor. Six ranks of twelve fill one satellite as it turns over Earth."
   },
   "hearing": {
     "stamp": "US Senate  ·  December 3",
@@ -213,13 +216,14 @@
     "action": "Two of seven archways glow. Pages collect under a third with the proposed proof still under review."
   },
   "wedding": {
-    "stamp": "Virtual world  ·  December 20",
+    "stamp": "OpenAI experiment  ·  December 20",
     "lines": [
-      "OpenAI’s agent paused",
-      "chip design for",
-      "*a wedding."
+      "AI agents at OpenAI",
+      "put a failing chip",
+      "on hold for their own",
+      "*group wedding."
     ],
-    "action": "A virtual wedding invitation covers a failing chip test. Two gold rings interlock."
+    "action": "In a virtual world, small robots leave a chip marked Failed, change into wedding clothes and pair off under an arch of flowers. A camera flash turns the party into a photograph."
   },
   "claude": {
     "stamp": "December 21, 2026",
@@ -228,7 +232,7 @@
       "build 3D models",
       "*from instructions."
     ],
-    "action": "The invitation folds into a paper airplane. It banks to reveal the other wing."
+    "action": "The wedding photograph folds into a paper airplane. It banks to reveal the other wing."
   },
   "pretraining": {
     "stamp": "Opus 5.6  ·  December 21",

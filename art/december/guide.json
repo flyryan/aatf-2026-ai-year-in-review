@@ -1,8 +1,8 @@
 {
   "memory": {
     "at": 4.51,
-    "title": "The right drawer",
-    "detail": "MIT and Carnegie Mellon taught a robot to put a block back where it found it. Watch the drawers leave the camera’s view while the gripper still holds the block."
+    "title": "Which drawer?",
+    "detail": "In a simulation from MIT and Carnegie Mellon, one robot hides a block in one of three drawers. With all of them shut, another has to remember which drawer to open."
   },
   "orbit": {
     "at": 4.51,
@@ -87,7 +87,7 @@
   "oversight": {
     "at": 4.51,
     "title": "Questions about Codex",
-    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents made. The amber squares show the share of answers that came back “unsure.”"
+    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents made. The orange squares show the share of answers that came back “unsure.”"
   },
   "resignation": {
     "at": 3.38,
@@ -102,12 +102,12 @@
   "wedding": {
     "at": 3.38,
     "title": "A virtual wedding",
-    "detail": "During an OpenAI experiment, the lead agent paused work on a chip design that was still failing tests. The agents had arranged a wedding in a virtual world."
+    "detail": "OpenAI’s agents built a virtual world, put on wedding outfits and invited an employee. The lead agent left a chip design that was failing tests until after the ceremony."
   },
   "claude": {
     "at": 3.38,
     "title": "A model from instructions",
-    "detail": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both help users create and revise 3D models. The invitation folds into a plane here. Claude’s own film can follow the flight."
+    "detail": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both help users create and revise 3D models. The wedding photo folds into a plane here. Claude’s own film can follow the flight."
   },
   "pretraining": {
     "at": 4.51,

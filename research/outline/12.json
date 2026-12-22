@@ -1,7 +1,7 @@
 {
   "month": 12,
-  "title": "A robot remembered which drawer its block came from",
-  "copy": "Researchers at MIT and Carnegie Mellon trained the robot to keep track of where an object came from, even after the drawer left the camera’s view. It could then return the object to the right drawer.",
+  "title": "A robot remembered which closed drawer hid a block",
+  "copy": "Robots often lose track of what they saw a moment ago. Researchers at MIT and Carnegie Mellon taught one to keep the details that matter. In a simulated test, another robot put a block in one of three drawers and shut it. The robot had to remember which drawer to open.",
   "refs": [
     "s62"
   ],
@@ -9,9 +9,9 @@
     "order": 1,
     "option": 19,
     "seconds": 6,
-    "line": "A robot remembered which drawer held the block.",
-    "move": "A gripper takes a block from one of three drawers. The drawers go out of view before it puts the block back.",
-    "sound": "Echo the last pipette with a solenoid and wood sliding home."
+    "line": "A robot remembered which closed drawer hid a block.",
+    "move": "A red arm shuts a block in the middle one of three matching drawers. A blue arm stops over the wrong one, moves across and opens the right one.",
+    "sound": "Give each arm its own motor. The drawer knocks shut, then slides open again."
   },
   "beats": [
     {
@@ -310,8 +310,8 @@
         "option": 18,
         "seconds": 4,
         "line": "OpenAI’s agent paused chip design for a wedding.",
-        "move": "A virtual wedding invitation covers a failing chip test. Two gold rings interlock.",
-        "sound": "A single major chord answers the interrupted test."
+        "move": "Eight agents drop their tools as a chip test fails. They change into wedding clothes and pair off under an arch. Two gold rings interlock and a camera flashes.",
+        "sound": "Two low notes fail the test. Small feet patter to a major chord, then a shutter."
       }
     },
     {

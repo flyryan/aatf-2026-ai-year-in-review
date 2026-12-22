@@ -1112,9 +1112,9 @@ The calendar becomes a tray of samples. A laboratory robot swings across the wel
 
 **25:40–25:46** · 6 seconds
 
-> A robot remembered which drawer held the block.
+> A robot remembered which closed drawer hid a block.
 
-A gripper takes a block from one of three drawers. The drawers go out of view before it puts the block back. *Echo the last pipette with a solenoid and wood sliding home.* [Dec 1 · MIT](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)
+A red arm shuts a block in the middle one of three matching drawers. A blue arm stops over the wrong one, moves across and opens the right one. *Give each arm its own motor. The drawer knocks shut, then slides open again.* [Dec 1 · MIT](https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201)
 
 **25:46–25:53** · 7 seconds
 
@@ -1234,7 +1234,7 @@ Two of seven archways glow. Pages collect under a third with the proposed proof 
 
 > OpenAI’s agent paused chip design for a wedding.
 
-A virtual wedding invitation covers a failing chip test. Two gold rings interlock. *A single major chord answers the interrupted test.* [Dec 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
+Eight agents drop their tools as a chip test fails. They change into wedding clothes and pair off under an arch. Two gold rings interlock and a camera flashes. *Two low notes fail the test. Small feet patter to a major chord, then a shutter.* [Dec 20 · OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
 
 **28:42–28:47** · 5 seconds
 
