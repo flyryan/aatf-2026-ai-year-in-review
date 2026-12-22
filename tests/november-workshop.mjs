@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {readFile} from 'node:fs/promises'
 import sharp from 'sharp'
 
@@ -250,7 +251,7 @@ test('The tray and review board share a boundary and the fold has a fixed hinge'
 })
 
 import {launch} from '../src/november/workshop/brief.ts'
-import {cell,chartView,destination,flight,origin,previous,suggestion,touch} from '../src/november/workshop/routes.ts'
+import {cell,chartView,destination,flight,lights,origin,previous,suggestion,touch} from '../src/november/workshop/routes.ts'
 
 test('The printed plane lifts into the chart and takes the route only after the controller accepts',()=>{
   for(const [w,h] of formats){
@@ -282,6 +283,20 @@ test('The printed plane lifts into the chart and takes the route only after the 
     }
   }
 })
+test('The street lights on the Washington map stay on land',()=>{
+  // The guide for the painting shares the shot’s coordinates. Its first
+  // filled path is the Chesapeake Bay.
+  const guide=readFileSync('art/november/workshop/washington.svg','utf8')
+  const bay=guide.match(/fill="#1c4e70"[^>]*><path d="M([^Z]+)Z/)[1].split('L').map(p=>p.split(' ').map(Number))
+  const wet=([x,y])=>bay.reduce((inside,[a,b],i)=>{
+    const [p,q]=bay.at(i-1)
+    return (b>y)!==(q>y)&&x<(p-a)*(y-b)/(q-b)+a?!inside:inside
+  },false)
+  assert.ok(wet([950,300])&&!wet(destination))
+  assert.deepEqual(lights.filter(wet),[])
+  assert.ok(lights.every(([x])=>x>690))
+})
+
 test('Both drawn routes stay outside the moving storm contour',()=>{
   // Undo the skew, aspect and tilt used for the rain cell. The outer
   // envelope includes the maximum extent of all three contour harmonics.

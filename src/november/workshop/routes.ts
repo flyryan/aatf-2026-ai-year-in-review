@@ -54,9 +54,16 @@ export function chartView(w:number,h:number,t:number){
   return shot(w,h,x,y,f.width,p?.5:mix(.71,.685,next),p?mix(.64,.61,next):mix(.507,.48,next))
 }
 
+// Washington, Baltimore and Richmond on the painted map. Keep the
+// twinkling street lights on land, away from the bay.
+const cities=[[...destination,71],[899,127,34],[755,516,29]] as const
+export const lights=Array.from({length:85},(_,i):Point=>{
+  const [x,y,spread]=cities[i%7<4?0:i%7<6?1:2]
+  const a=TAU*rand(i+140),r=spread*Math.sqrt(rand(i+48))
+  return [x+r*Math.cos(a),y+r*Math.sin(a)]
+})
 function night(c:C,t:number){
-  for(let i=0;i<85;i++){
-    const x=655+321*rand(i+140),y=28+413*rand(i+48)
+  for(const [i,[x,y]] of lights.entries()){
     const k=.18+.76*(.5+.5*Math.cos(t*3.8+i*1.7))**6
     alpha(c,k,()=>{
       spot(c,x,y,4,3,'#ffd182ba','#ffce7e00')
