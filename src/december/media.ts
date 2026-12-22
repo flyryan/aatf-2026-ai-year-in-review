@@ -2,7 +2,8 @@ import {plates as strips,spares} from '../astra/plates.ts'
 import {assets} from '../overture/paint.ts'
 import {type Id,at} from './timing.ts'
 
-export const paintings=['archive','hearing','universe','coast','cafe','study'] as const
+export const paintings=['archive','hearing','universe','coast','cafe','study',
+  'robotaxi','robotaxi-nose','robotaxi-wheel'] as const
 export {strips,spares}
 export const listens=['Music.flac','Places.flac'] as const
 
@@ -27,7 +28,7 @@ const exposures:[Id,readonly string[],number?][]=[
   ['grids',['drafting-table']],
   ['qwen',['study','earth',...assets]],
   ['planet',['sidereal','universe']],
-  ['waymo',['coast']],
+  ['waymo',['coast','robotaxi','robotaxi-nose','robotaxi-wheel']],
   ['astra',insert,.5],
   ['scanner',[...insert,'archive']],
   ['constants',['diode-mat']],

@@ -1,0 +1,12 @@
+{
+ "prompt": "Isolated object cel for a hand-drawn animated feature film. ONE modern car wheel seen exactly straight on from the side, perfectly circular and perfectly centred. The first reference image is the exact scale drawing. Keep every contour, proportion and position of that drawing precisely: same framing, same circle sizes, same angles of all FIFTEEN spokes, one spoke pointing exactly straight up. Paint over it, do not redesign it.\n\nTHE WHEEL, as drawn:\n- A deep black road tyre with a softly rounded sidewall, fine concentric ribs, a narrow tread shoulder at its rim. No lettering on it.\n- A dark gunmetal alloy rim with a clean raised outer lip.\n- Fifteen slim straight evenly spaced tapered spokes, dark graphite metal with a fine lighter bevel along each edge.\n- A round centre with five wheel nuts and a plain small satin silver cap.\n- Every opening between two spokes shows one perfectly flat, uniform, pure bright green #00C853, with no shading, no shadow and no object in it. The openings are cut out later.\n\nPAINTING: match the hand-inked, painterly 2D cel world of the other references: fine dark umber ink contour lines of varied weight, textured gouache, precise dimensional shading. Even, soft, front-on light that is the same on every spoke and all around the tyre, no strong light side or dark side. Crisp fine detail, premium feature film quality.\n\nThe area outside the tyre is fully transparent alpha.\n\nMust NOT appear: any letters, words, numbers, logos or badges; brake parts; a car; ground or cast shadow; background; perspective or tilt; border.",
+ "refs": [
+  "reference/december-robotaxi-wheel-guide.png",
+  "masters/october-sky-relay.png",
+  "reference/december-coast.jpg"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true,
+ "width": 1024
+}
