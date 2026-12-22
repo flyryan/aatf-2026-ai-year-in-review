@@ -4,6 +4,7 @@ import {Group,PerspectiveCamera,Vector3} from 'three'
 import {piers,embankment,lanterns as harbourLights,moorings,terrace} from '../src/astra/quayside.ts'
 import {floatAt,launch} from '../src/astra/launch.ts'
 import {terminal,through,clearance,lanterns} from '../src/astra/station.ts'
+import {rooftops} from '../src/astra/roof.ts'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
 import {bells,strings,headlamp,trackZ,rail,speed,place} from '../src/astra/route.ts'
@@ -41,6 +42,29 @@ test('The city can be culled in complete, nonempty batches and has one landmark 
   assert.equal(dial,4)
   for(const b of viaduct())check(b)
   assert(strings.every(({z})=>spanning(z)))
+})
+
+test('Harbour ridges sit on their own house and each dormer lights only the front pane',()=>{
+  const types=new Set()
+  for(let i=0;i<80;i++){
+    const b=new Build(),width=12.3+.38*i/80,depth=9.2+i%5,base=23
+    rooftops(b,0,base,0,width,depth,3.48+(i%7),1107+i)
+    check(b)
+    let corners=0,top=base,bottom=base
+    for(let j=0;j<b.xyz.length;j+=3){
+      const [x,y,z]=b.xyz.slice(j,j+3)
+      // Neighbouring centres are 13.33 m apart, including overhangs.
+      assert.ok(Math.abs(x)<13.33/2&&Math.abs(z)<depth/2+.65)
+      top=Math.max(y,top);bottom=Math.min(bottom,y)
+      if(b.pigment[j*4/3+3]!==3)continue
+      assert.ok(b.normals[j+2]>1-1e-6)
+      assert.ok(y>base&&z>depth/2&&Math.abs(x)<width/2)
+      corners++
+    }
+    types.add(corners)
+    assert.ok(top>=base+3.17&&bottom<base)
+  }
+  assert.deepEqual([...types].sort(),[0,4,8])
 })
 
 test('The express enters the vaulted hall during the breach and has a clear line beyond it',()=>{

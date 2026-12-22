@@ -4,6 +4,7 @@ import {rail,type Pt} from './route.ts'
 import {embankment,piers,roofs,terrace} from './quayside.ts'
 import {station,terminal} from './station.ts'
 import {arcade} from './arcade.ts'
+import {rooftops} from './roof.ts'
 
 const brick=masonry(0x66566a)
 const chalk=0x938998, roof=metal(0x365573)
@@ -68,6 +69,10 @@ function house(b:Build,x:number,y:number,z:number,w:number,d:number,floors:numbe
       b.box(x+w*.498*sign,y+(top-y)*.5,z+d*.49,.24,top-y,.42,chalk)
       b.box(x+w*.498*sign,y+(top-y)*.5,z-d*.49,.24,top-y,.42,chalk)
     }
+  }
+  if(far&&y<1.6&&r(85)<=.82){
+    rooftops(b,x,top,z,w,d,attic,id)
+    return
   }
   const k=r(20)<.17?.83:.44
   const w1=k*w,d1=mix(.62,k,r(4))*d
@@ -180,7 +185,7 @@ export function* town(){
     for(let i=0;i<9;i++){
       const x=chunk+i*13.33+6.66
       const d=9.2+rand(9*i+21*chunk)*4.7
-      const w=12.3+rand(i+9)
+      const w=12.3+Math.min(j ? .38 : 1,rand(i+9))
       const floors=2+Math.floor(rand(x+j*17)*4.73)+j*3
       // Reserve a through line behind the station down to rail level.
       if(Math.abs(x)-w*.5>6.6)house(b,x,1.46,water-d*.5-rand(id)*6,w,d,floors,id,j!==0)

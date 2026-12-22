@@ -126,6 +126,13 @@ vec3 enamel(float id,vec2 uv,float sun){
   else if(id<1.5){
     c*=.32+.55*sun;
     c+=vec3(.02,.054,.068)*smoothstep(.48,1.,q.y);
+    // Snow accumulates along the upper edge of the slates. Disturb
+    // the drift in world space so it holds still as we pass the roofs.
+    vec2 slope=world.xz+vec2(-.4,.2)*world.y;
+    float drift=.168+.133*grit(.65*slope)+.087*grit(1.76*slope);
+    float frost=1.-smoothstep(.0,.12,q.y-drift);
+    float dawn=.32+.29*sun+.21*smoothstep(35.,44.,time);
+    c=mix(c,vec3(.471,.587,.787)*dawn,.461*frost);
   }else{
     float lit=smoothstep(.23,.66,c.r)*smoothstep(.02,.26,c.r-c.b);
     c*=mix(vec3(.45,.64,.73),vec3(1.29,1.06,.81),lit);
