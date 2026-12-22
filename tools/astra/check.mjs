@@ -1,16 +1,22 @@
 // Exercise the published form of the standalone short with the network off.
 // This also covers in-place scrubbing between the 2D desk and both 3D worlds.
 import assert from 'node:assert/strict'
-import {chromium} from 'playwright'
+import {chromium,webkit} from 'playwright'
 import {pathToFileURL} from 'node:url'
 import {cues,duration,credit} from '../../src/astra/cues.ts'
 import {sounds} from '../../src/astra/sounds.ts'
 
 const args=['--enable-gpu','--enable-unsafe-swiftshader','--mute-audio']
 if(process.platform==='darwin')args.push('--enable-features=Metal')
-const browser=await chromium.launch({channel:process.env.ASTRA_BROWSER||'chrome',args})
+const apple=process.argv.includes('--webkit')
+const browser=apple?await webkit.launch():await chromium.launch({channel:process.env.ASTRA_BROWSER||'chrome',args})
 try{
   const page=await browser.newPage({viewport:{width:1280,height:720},offline:true,reducedMotion:'no-preference'})
+  if(apple)await page.addInitScript(()=>{
+    // Silence only this test page, leaving the real media clock active.
+    const start=HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play=function(){this.volume=0;return start.call(this)}
+  })
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,300))})
@@ -34,6 +40,16 @@ try{
     const c=thumb.getContext('2d')
     c.drawImage(document.getElementById('screen'),0,0,64,48)
     return thumb.toDataURL()
+  })
+  // A warmed-up 1 px texture used to reject the live full-size plate. Test
+  // the actual image on both sides of the cut, including mid-shot resizes.
+  const thumbnail=()=>page.evaluate(()=>{
+    const d=document.createElement('canvas')
+    d.width=48;d.height=48
+    const ctx=d.getContext('2d')
+    ctx.imageSmoothingQuality='high'
+    ctx.drawImage(document.getElementById('screen'),0,0,d.width,d.height)
+    return [...ctx.getImageData(0,0,d.width,d.height).data].filter((_,i)=>i%4===1)
   })
   const progress=()=>page.waitForFunction(()=>{
     const t=+document.getElementById('position').value
@@ -94,6 +110,15 @@ try{
   for(const [t,label] of cues){
     await seek(t)
     assert.equal(await page.getAttribute('#screen','aria-label'),label)
+  }
+  for(const size of [[1280,720],[393,852],[800,450],[320,568]]){
+    await resize(...size)
+    await seek(55)
+    const desk=await thumbnail()
+    await seek(55.05)
+    const plate=await thumbnail()
+    const delta=desk.reduce((s,x,i)=>s+Math.abs(x-plate[i]),0)/desk.length
+    assert.ok(Math.max(...desk)>190&&delta<9,'Projector registration at '+size.join('×')+' drifted by '+delta)
   }
   await page.keyboard.press('s')
   const notes=page.locator('#notes[open]')

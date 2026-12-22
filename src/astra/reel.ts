@@ -43,6 +43,8 @@ export class Reel{
   private drums:Mesh[]=[]
   private aspect=0
   private plate:CanvasTexture
+  private plateWidth=0
+  private plateHeight=0
   private wide:Texture
   private tall:Texture
   private archive:Texture
@@ -93,6 +95,14 @@ export class Reel{
     pull.value=loader
     travel.value=feed(t,low,loop)
     shutter.value=speed(t,low,loop)/96
+    // Unlike a 2D canvas, a WebGL texture has immutable storage. The first
+    // rehearsal uses a 1 px plate, and a phone can rotate mid-exposure.
+    const live=this.plate.image as HTMLCanvasElement
+    if(live.width!==this.plateWidth||live.height!==this.plateHeight){
+      if(this.plateWidth)this.plate.dispose()
+      this.plateWidth=live.width
+      this.plateHeight=live.height
+    }
     this.plate.needsUpdate=true
     for(const drum of this.drums)drum.rotation.y=(pitch/2-travel.value)/radius
     renderer.info.reset()
