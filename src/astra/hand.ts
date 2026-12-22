@@ -32,6 +32,12 @@ export function baton(t:number){
   let y=mix(rest.y-hover*32,strike.y+up*9,lift)-turn*9+away*7
   const fall=ease(4.91,5.64,t)
   x+=8*fall;y+=1.6*fall;angle+=.107*fall
+  // He catches our eye over the rim, then starts the projector with
+  // one final tap. The film catches this pose at the point of contact.
+  const stop=hits.film[0]
+  const liftOff=ease(stop-1.01,stop-.25,t)
+  const cue=liftOff*(1-bounce(t,[stop]))
+  x+=cue*10;y-=29*cue;angle+=.167*cue
   const wx=x+Math.cos(angle)*lever,wy=y+Math.sin(angle)*lever
   return {x,y,angle,wx,wy,lift}
 }

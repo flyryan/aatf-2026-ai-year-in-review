@@ -45,3 +45,10 @@ test('The pencil touches the glass on each attack and leaves between notes',()=>
     assert(b.x>=rim.x+63)
   }
 })
+
+test('The paw lifts and lands on the first frame of the reel',()=>{
+  const t=hits.film[0]
+  assert(baton(t-.27).y<460)
+  assert(baton(t).y===baton(54).y)
+  assert(baton(t).x===baton(54).x)
+})
