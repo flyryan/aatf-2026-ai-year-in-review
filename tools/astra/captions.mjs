@@ -38,8 +38,13 @@ export function optionalTrack(path){
     }
     const moov=first([0,read],'moov')
     const tracks=[...atoms(...moov,'trak')].filter(trak=>{
-      const [handler,end]=first(first(trak,'mdia'),'hdlr')
-      return end-handler>=12&&['sbtl','text','subt'].includes(fourcc(handler+8))
+      const media=first(trak,'mdia')
+      const [handler,end]=first(media,'hdlr')
+      if(end-handler<12||!['sbtl','text','subt'].includes(fourcc(handler+8)))return false
+      // The QuickTime chapters are another text track. Only select the
+      // timed-text sample entry, leaving the chapter reference untouched.
+      const [desc,limit]=first(first(first(media,'minf'),'stbl'),'stsd')
+      return limit-desc>=16&&fourcc(desc+12)==='tx3g'
     })
     if(tracks.length!==1)throw new Error('Expected one subtitle track')
     const [i,end]=first(tracks[0],'tkhd')

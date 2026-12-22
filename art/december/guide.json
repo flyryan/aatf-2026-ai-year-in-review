@@ -1,0 +1,132 @@
+{
+  "memory": {
+    "at": 4.51,
+    "title": "The right drawer",
+    "detail": "MIT and Carnegie Mellon taught a robot to put a block back where it found it. Watch the drawers leave the camera’s view while the gripper still holds the block."
+  },
+  "orbit": {
+    "at": 4.51,
+    "title": "72 GPUs in orbit",
+    "detail": "The block becomes a processor. Six banks of twelve fill NVIDIA’s proposed satellite computer for SpaceX. Its solar panels unfold over Earth."
+  },
+  "hearing": {
+    "at": 5.2,
+    "title": "Huang testifies",
+    "detail": "NVIDIA CEO Jensen Huang told the Senate he believed smugglers had taken computers with NVIDIA chips into China. He disputed the claim that Megaspeed did it."
+  },
+  "clay": {
+    "at": 4.51,
+    "title": "What the checks established",
+    "detail": "Computers had checked the Riemann and Navier–Stokes proofs. The Clay Mathematics Institute explained why mathematicians still needed to understand and evaluate them."
+  },
+  "grids": {
+    "at": 5.13,
+    "title": "A year of ARC-AGI-2",
+    "detail": "On the static puzzles, the winning score went from 24% to 91%. The first 24 squares stay lit. November’s moving windmill belonged to the separate ARC-AGI-3 test."
+  },
+  "qwen": {
+    "at": 8.52,
+    "title": "Qwen on a gaming PC",
+    "detail": "Qwen4 trailed Claude Opus 4.6 by three points on GPQA Diamond. It accepts video and up to a million tokens. A developer ran a compressed version with a shorter context on a PC with an RTX 5090."
+  },
+  "edit": {
+    "at": 2.96,
+    "title": "One change to a picture",
+    "detail": "Google’s Nano Banana 3 could edit a single object. In this illustration, the scarf changes from red to blue while the rest of Skunky’s portrait stays in place."
+  },
+  "planet": {
+    "at": 5.24,
+    "title": "A moving point of light",
+    "detail": "An Anthropic researcher and Claude traced an object across telescope images from three years in under five hours. Its status as a dwarf planet still needs confirmation."
+  },
+  "waymo": {
+    "at": 4.46,
+    "title": "Injury claims per mile",
+    "detail": "Swiss Re compared 220.7 million driverless miles with local drivers in the same ZIP codes. Waymo had 95% fewer bodily injury liability claims per mile."
+  },
+  "astra": {
+    "at": 44.82,
+    "title": "The City That Answered",
+    "detail": "GPT-6.3 Astra had six hours to make this film. Follow the five notes on Skunky’s glass through the city. In the player, open How it’s made to listen to the instruments and location sounds separately."
+  },
+  "scanner": {
+    "at": 4.4,
+    "title": "The microfilm reader",
+    "detail": "Historian Mark Humphries estimated that Astra learned to focus, zoom and save pages on his robotic scanner in about 20 minutes. The projector from Astra’s film carries straight into this scan."
+  },
+  "constants": {
+    "at": 3.38,
+    "title": "Can e + π be a fraction?",
+    "detail": "OpenAI’s result on e and π rules out every fraction as their sum. The moving digits illustrate the two numbers. The formal proof covers infinitely many possible fractions."
+  },
+  "jalapeno": {
+    "at": 4.51,
+    "title": "Output per watt",
+    "detail": "SemiAnalysis measured up to 17 times as many tokens per watt for Jalapeño as for NVIDIA’s Vera Rubin. The comparison used one benchmark, AgentX FP4, at comparable response times."
+  },
+  "lyria": {
+    "at": 4.92,
+    "title": "The music box returns",
+    "detail": "Google’s Lyria 4 could swap a single instrument in a recording. The film demonstrates the idea with February’s tune. Listen for the strings taking over the piano’s part above the same bass."
+  },
+  "agents": {
+    "at": 4.51,
+    "title": "43,000 agents at once",
+    "detail": "By October, Anthropic’s busiest internal platform had about 43,000 agents running at once. Most worked in teams of ten or more. Each of the 43 towers represents a thousand agents."
+  },
+  "espresso": {
+    "at": 3.9,
+    "title": "Two shots of espresso",
+    "detail": "Physical Intelligence showed a robot timing an espresso shot and adjusting its grinder. Watch the different pour times before and after the dial turns."
+  },
+  "grants": {
+    "at": 3.38,
+    "title": "Who tests Claude’s ideas?",
+    "detail": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million to fund independent experiments."
+  },
+  "oversight": {
+    "at": 4.51,
+    "title": "Questions about Codex",
+    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents made. The amber squares show the share of answers that came back “unsure.”"
+  },
+  "resignation": {
+    "at": 3.38,
+    "title": "An interpretability researcher leaves",
+    "detail": "Neel Nanda resigned from Google DeepMind. He argued that AI capabilities were growing faster than people’s ability to understand and control them."
+  },
+  "bsd": {
+    "at": 4.66,
+    "title": "A third arch",
+    "detail": "The first two arches recall Navier–Stokes and Riemann. OpenAI proposed an 896-page proof for the rank part of the Birch and Swinnerton-Dyer conjecture. Review continues."
+  },
+  "wedding": {
+    "at": 3.38,
+    "title": "A virtual wedding",
+    "detail": "During an OpenAI experiment, the lead agent paused work on a chip design that was still failing tests. The agents had arranged a wedding in a virtual world."
+  },
+  "claude": {
+    "at": 3.38,
+    "title": "A model from instructions",
+    "detail": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both help users create and revise 3D models. The invitation folds into a plane here. Claude’s own film can follow the flight."
+  },
+  "pretraining": {
+    "at": 4.51,
+    "title": "Two tracks",
+    "detail": "Opus 5.6 began blocking requests for help with research on pretraining large language models. Coding remained available. The signal closes on just one track."
+  },
+  "wait": {
+    "at": 5.05,
+    "title": "A 14-day head start",
+    "detail": "In a separate internal trial, Anthropic gave safety researchers access to a new model 14 days before staff could use it to make AI more capable."
+  },
+  "voyager": {
+    "at": 8.2,
+    "title": "Inside Voyager",
+    "detail": "OpenAI gave selected partners access to GPT-Ada through Voyager. OpenAI said Ada helped Astra deliver over 30% more tokens per second in Codex at comparable response times."
+  },
+  "cosmos": {
+    "at": 4.51,
+    "title": "An accelerating universe",
+    "detail": "GPT-Ada helped physicists propose a simpler model of an accelerating universe in M-theory. As the camera moves, the distance between the galaxies grows faster and faster."
+  }
+}
