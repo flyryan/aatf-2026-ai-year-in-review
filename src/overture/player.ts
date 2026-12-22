@@ -390,7 +390,7 @@ export function player(options:Options){
   window.addEventListener('pointerup',()=>{if(dragging)requestAnimationFrame(finishSeek)})
   window.addEventListener('pointercancel',()=>{arming=false;if(dragging)finishSeek()})
   window.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||notes.open||e.altKey||e.metaKey||e.ctrlKey)return
+    if(e.defaultPrevented||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey)return
     if(e.target===rail&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
       seek(time+(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1))
       e.preventDefault();return
