@@ -1,0 +1,221 @@
+// The colour functions here take and return display-referred RGB to match
+// the gouache painting. Light in the water uses the same reflected palette.
+export const common=/* glsl */`
+uniform float time;
+uniform vec3 note;
+uniform vec3 engine;
+uniform vec3 whale;
+uniform float spark;
+uniform float swell;
+uniform float reflected;
+uniform sampler2D paper;
+float hash11(float x){
+  float n=fract(x*.1031);
+  n*=n+33.33;n*=n+n;
+  return fract(n);
+}
+float hash21(vec2 p){
+  vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));
+  p3+=dot(p3,p3.yzx+33.33);
+  return fract((p3.x+p3.y)*p3.z);
+}
+float grit(vec2 pt){
+  return texture2D(paper,pt/256.).r-.5;
+}
+float fall(vec3 p,vec3 pivot,float radius){
+  vec3 d=(p-pivot)/radius;
+  return 1./(1.+dot(d,d));
+}
+vec3 atmosphere(vec3 c,vec3 pos){
+  float d=length(pos-cameraPosition);
+  vec3 haze=mix(vec3(.045,.142,.25),vec3(.196,.306,.449),smoothstep(0.,64.,pos.y));
+  haze+=vec3(.31,.132,.034)*swell*fall(pos,whale,43.);
+  float mist=1.-exp(-d*(.0064+.005*exp(-max(0.,pos.y)*.082)));
+  return mix(c,haze,mist*.9);
+}
+float flash(float dt,float len){
+  return step(-.00005,dt)*exp(-max(dt,0.)/len);
+}`
+
+export const cityVertex=/* glsl */`
+attribute vec4 pigment;
+attribute vec3 detail;
+varying vec4 vPigment;
+varying vec3 vDetail;
+varying vec3 world;
+varying vec3 vN;
+void main(){
+  vPigment=pigment;
+  vDetail=detail;
+  world=(modelMatrix*vec4(position,1.)).xyz;
+  vN=mat3(modelMatrix)*normal;
+  gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+}`
+
+export const cityFragment=/* glsl */`
+${common}
+uniform sampler2D tiles;
+uniform sampler2D ornament;
+varying vec4 vPigment;
+varying vec3 vDetail;
+varying vec3 world;
+varying vec3 vN;
+vec3 rooms(float id,vec3 n,float across){
+  // Six by six bays in the painted atlas. Sample derivatives before the
+  // periodic fold so the mip level stays continuous between buildings.
+  vec2 uv=vDetail.xy;
+  float quadrant=mod(floor(id+.1),4.);
+  vec2 quarter=vec2(mod(quadrant,2.),floor(quadrant*.5));
+  vec2 texel=quarter*.5+vec2(.008,.002)+fract(uv/3.)*vec2(.485,.491);
+  vec3 wall=textureGrad(tiles,texel,dFdx(uv*.162),dFdy(uv*.164)).rgb;
+  vec2 room=fract(uv);
+  float roomSeed=hash21(floor(uv)+floor(id+.1)*9.);
+  float row=hash21(vec2(floor(uv.y)+floor(id+.1)*7.,17.87));
+  float bright=smoothstep(.37,.79,wall.r)*smoothstep(.049,.23,wall.r-wall.b);
+  float start=15.7-world.z/16.+roomSeed*.79;
+  float dark=smoothstep(-.22,.2,time-start);
+  float sing=smoothstep(.04,.8,swell)*(.67+.33*sin(3.6*time+.39*world.x+.068*world.z));
+  float on=smoothstep(.48,.66,roomSeed-.12*row+.18*dark+.29*sing);
+  float lightness=mix(.123+roomSeed*.078, .81+.41*row+.32*sing,on);
+  lightness+=.58*flash(time-start,.55)*step(.2,roomSeed);
+  float lamp=exp(-8.*length((room-.5)*vec2(1.,.72)));
+  vec3 cold=vec3(.14,.24,.45);
+  vec3 shade=wall*vec3(.52,.65,.88)*(.69+.3*across);
+  vec3 glass=wall*mix(cold,vec3(1.28,1.14,.99),min(1.,lightness));
+  glass*=.38+.62*lightness;
+  float shadeLine=1.-.35*exp(-5.*uv.y);
+  return (mix(shade,glass*vec3(1.14,1.04,.98),bright)+.4*on*lamp*vec3(1.,.6,.2))*shadeLine;
+}
+vec3 enamel(float id,vec2 uv,float sun){
+  vec2 q=fract(uv);
+  if(id>1.5)id=2.+mod(floor(id+.12)+floor(uv.x),2.);
+  vec4 crop=id<.5?vec4(.003,.002,.494,.438):id<1.5?
+    vec4(.506,.007,.486,.481):id<2.5?
+    vec4(.004,.449,.491,.541):vec4(.504,.511,.491,.484);
+  vec3 c=textureGrad(ornament,crop.xy+crop.zw*q,dFdx(uv)*crop.zw,dFdy(uv)*crop.zw).rgb;
+  if(id<.5)c*=vec3(1.29,1.23,1.07);
+  else if(id<1.5){
+    c*=.32+.55*sun;
+    c+=vec3(.02,.054,.068)*smoothstep(.48,1.,q.y);
+  }else{
+    float lit=smoothstep(.23,.66,c.r)*smoothstep(.02,.26,c.r-c.b);
+    c*=mix(vec3(.45,.64,.73),vec3(1.29,1.06,.81),lit);
+  }
+  return c;
+}
+vec3 alloy(vec3 c,vec3 N,vec3 V,float sun,float edge,float patina){
+  // Broad reflected cool sky, the old city's sodium lamps below, and a
+  // narrow strip of window light that travels across the moving surfaces.
+  vec3 R=reflect(-V,N);
+  float h=R.y+.16*R.z-.12*R.x;
+  float band=pow(.5+.5*cos(17.*h+3.*R.x),7.);
+  float lamp=pow(.5+.5*cos(6.*R.x+4.*R.z+1.2),8.);
+  float rim=pow(max(0.,dot(R,normalize(vec3(.45,.71,-.53)))),36.);
+  float polish=.15+.6*sun+.31*smoothstep(-.4,.32,h)+.21*band;
+  vec3 ref=vec3(.94,1.,1.21)*(.24*band*max(0.,h)+.19*edge+.53*rim);
+  ref+=vec3(1.,.64,.24)*lamp*(.39-.16*h);
+  vec3 brass=c*(vec3(.56,.7,.96)+vec3(.64,.45,.23)*sun)*polish;
+  return brass+ref*mix(.29,.96,c.r)+patina*.065;
+}
+void main(){
+  if(reflected>.5&&world.y<-.035)discard;
+  vec3 N=normalize(vN);
+  vec3 V=normalize(cameraPosition-world);
+  vec3 L=normalize(vec3(-.29,.74,.56));
+  float sun=smoothstep(-.45,.95,dot(N,L));
+  float facing=clamp(dot(N,V),0.,1.);
+  float edge=pow(1.-facing,3.);
+  float above=clamp(.48+.52*N.y,0.,1.);
+  float across=.5+.5*N.z;
+  float mode=vPigment.w;
+  float tag=vDetail.z;
+  vec3 c=vPigment.rgb;
+  vec2 xy=world.xy+world.zy*vec2(.78,.34)+world.xz*.336;
+  float patina=grit(xy*8.)+.58*grit(xy*42.);
+  float at=flash(time-tag,.37);
+  vec3 blue=vec3(.34,.45,.74)+sun*vec3(.45,.46,.32)+above*vec3(.19,.18,.25);
+  vec3 paint=c*blue+edge*vec3(.064,.11,.157);
+  if(mode<.5){
+    paint+=c*.095*patina;
+  }else if(mode<1.5){
+    paint=alloy(c,N,V,sun,edge,patina);
+  }else if(mode<2.5){
+    float gritLight=.083*(patina+grit(xy*2.));
+    paint=mix(vec3(.184,.251,.396),vec3(.454,.629,.741),.51*sun+.315*above);
+    paint+=gritLight+vec3(.043,.026,.04)*cos(.947*world.z+patina);
+  }else if(mode<3.5){
+    paint=rooms(tag,N,across);
+  }else if(mode<4.5){
+    float fixedLight=tag<-5.?1.:smoothstep(-.035,.047,time-tag);
+    paint=c*(.16+.84*fixedLight+at*.69)+vec3(.12,.08,.05)*fixedLight;
+  }else if(mode<5.5){
+    paint=alloy(c,N,V,sun,edge,patina)+vec3(1.5,1.13,.6)*at;
+  }else if(mode<6.5){
+    vec2 brick=vec2(world.x+world.z,world.y*2.41);
+    brick.x+=.5*mod(floor(brick.y),2.);
+    float mortar=1.-smoothstep(.007,.029,min(fract(brick.x),fract(brick.y)));
+    float grain=hash21(floor(brick));
+    paint=paint*(.97+.22*grain+.17*patina-.23*mortar);
+  }else if(mode<7.5){
+    paint=enamel(tag,vDetail.xy,sun);
+  }else if(mode<8.5){
+    // Pool of light from the nearest lantern. Both runs are set eight
+    // metres apart, with a different start on the two banks.
+    vec2 d=world.xz-vec2(world.x<0.?-25.:63.,world.x<0.?-437.:-185.);
+    d.y=mod(d.y+4.,8.)-4.;
+    float intensity=exp(-.138*dot(d,d));
+    vec2 path=vec2(world.x*1.61,world.z*.656);
+    float foot=grit(path*3.)+.6*grit(path*12.);
+    float edgeShade=exp(-.26*abs(abs(d.x)-5.2));
+    float shadow=exp(-dot(d,d)*2.);
+    paint=vec3(.312,.43,.559)*(.972+.16*foot-.38*edgeShade-.62*shadow);
+    paint+=intensity*vec3(.82,.435,.149);
+    paint+=edgeShade*vec3(.37,.127,.03)*(.5+.45*cos(.87*world.z));
+  }else if(mode<9.5){
+    float sap=grit(xy*6.)+.8*grit(xy*25.);
+    paint=mix(vec3(.024,.065,.091),vec3(.074,.207,.256),sun+.22*sap);
+    float frost=smoothstep(.083,.31,N.y-.11+sap*.26);
+    paint+=frost*vec3(.255,.309,.415)*(.4+.52*sun);
+  }
+  // The leading note and headlamp carry their own pools of reflected
+  // light. A surface facing away from them catches only a little bounce.
+  vec3 nearNote=note-world;
+  float soft=fall(world,note,1.6);
+  float beam=max(0.,dot(normalize(nearNote+vec3(0.,.0001,0.)),N));
+  float intensity=soft*(.15+beam*.9)*(1.+spark*1.5);
+  vec3 light=vec3(1.,.565,.166)*intensity;
+  float lit=fall(world,engine,3.24);
+  float cone=smoothstep(.76,.94,dot(normalize(world-engine+vec3(0.,0.,.0001)),vec3(0.,-.12,-.99)));
+  light+=lit*(.108+1.44*cone)*vec3(1.,.66,.29);
+  light+=swell*fall(world,whale,45.)*(.22+.78*above)*vec3(.235,.313,.34);
+  paint+=light*(.21+paint*.5);
+  float ink=mix(.62,1.,smoothstep(.009,.15,facing));
+  paint*=mode>2.5&&mode<4.5?1.:ink;
+  float bokeh=smoothstep(11.,41.,distance(cameraPosition,world));
+  gl_FragColor=vec4(atmosphere(paint,world),bokeh);
+}`
+
+export const skyVertex=/* glsl */`
+varying vec3 ray;
+void main(){
+  ray=position;
+  vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
+  gl_Position=p.xyww;
+}`
+export const skyFragment=/* glsl */`
+${common}
+varying vec3 ray;
+uniform sampler2D winter;
+void main(){
+  vec3 d=normalize(ray);
+  float a=atan(d.x,-d.z)/3.14159265;
+  float alt=asin(d.y);
+  vec2 uv=vec2(1.-abs(fract(a+.282)*2.-1.),.871-alt*.931);
+  vec3 c=texture2D(winter,uv).rgb;
+  c=mix(c,vec3(.022,.047,.115),1.-smoothstep(.0,.12,uv.y));
+  float fire=pow(max(0.,dot(d,normalize(vec3(-.49,.23,-.85)))),11.);
+  c+=fire*vec3(.09,.125,.195);
+  c+=swell*vec3(.12,.18,.22)*exp(-3.5*abs(alt-.11));
+  c=mix(c,vec3(.127,.233,.417),smoothstep(.715,1.,uv.y)*.88);
+  gl_FragColor=vec4(c,1.);
+}`

@@ -1,0 +1,141 @@
+import {WebGLRenderer,PerspectiveCamera,Scene,Mesh,Object3D,ShaderMaterial,DoubleSide,Vector2,Vector3,Texture,
+  DataTexture,RedFormat,RepeatWrapping,LinearFilter,LinearMipmapLinearFilter,PlaneGeometry,SphereGeometry,Matrix4,
+  type BufferGeometry,type Material} from 'three'
+import {rand,smooth} from '../stage/math.ts'
+import {decay,hits} from './cues.ts'
+import {drop,headlamp,place} from './route.ts'
+import {town,viaduct} from './town.ts'
+import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
+import {basinVertex,basinFragment} from './basin.ts'
+import {Lens} from './lens.ts'
+import {snowdrift,lamplight} from './sparks.ts'
+import type {Build} from './build.ts'
+
+function grain(){
+  const field=new Uint8Array(256*256)
+  for(let i=0;i<field.length;i++)field[i]=Math.floor(rand(i)*256)
+  const t=new DataTexture(field,256,256,RedFormat)
+  t.wrapS=t.wrapT=RepeatWrapping
+  t.generateMipmaps=true;t.magFilter=LinearFilter;t.minFilter=LinearMipmapLinearFilter
+  t.needsUpdate=true
+  return t
+}
+function map(img:HTMLImageElement,ratio=1){
+  const tex=new Texture(img)
+  tex.anisotropy=ratio;tex.flipY=false;tex.needsUpdate=true
+  return tex
+}
+
+function uniformSet(){
+  return {
+    time:{value:0},note:{value:new Vector3()},engine:{value:new Vector3()},spark:{value:0},
+    whale:{value:new Vector3()},swell:{value:0},reflected:{value:0},
+    paper:{value:grain()},screen:{value:new Vector2()},pulse:{value:0},
+    current:{value:new Vector3()},low:{value:0}
+  }
+}
+export type Light=ReturnType<typeof uniformSet>
+
+export interface Stage{
+  scene:Scene
+  uniforms:Light
+  part:(m:Build,parent?:Object3D)=>Mesh
+}
+
+const strokes=[...hits.bells,15.8,...hits.train,...hits.harp,...hits.plunge]
+const turn=new Matrix4().makeScale(1,-1,1)
+export class Night implements Stage{
+  readonly canvas=document.createElement('canvas')
+  readonly scene=new Scene()
+  readonly camera=new PerspectiveCamera(55,1,.08,900)
+  readonly uniforms=uniformSet()
+  readonly renderer:WebGLRenderer
+  private reflection=new PerspectiveCamera()
+  private plates:Texture[]
+  private paint:ShaderMaterial
+  private basin:Mesh
+  private lens:Lens
+  private opening=0
+  constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
+    this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    this.renderer.info.autoReset=false
+    this.reflection.matrixWorldAutoUpdate=false
+    this.reflection.matrixAutoUpdate=false
+    const u=this.uniforms
+    const sky=map(winter),tiles=map(facades,Math.min(this.renderer.capabilities.getMaxAnisotropy(),8))
+    const detail=map(ornament,Math.min(this.renderer.capabilities.getMaxAnisotropy(),6))
+    this.plates=[sky,tiles,detail,u.paper.value]
+    this.lens=new Lens(this.renderer,master)
+    this.paint=new ShaderMaterial({vertexShader:cityVertex,fragmentShader:cityFragment,side:DoubleSide,
+      uniforms:{...u,tiles:{value:tiles},ornament:{value:detail}}})
+    const starfield=new Mesh(new SphereGeometry(1,40,22),new ShaderMaterial({
+      vertexShader:skyVertex,fragmentShader:skyFragment,side:DoubleSide,depthWrite:false,
+      uniforms:{...u,winter:{value:sky}}}))
+    starfield.frustumCulled=false;starfield.renderOrder=-50
+    this.scene.add(starfield)
+    this.basin=new Mesh(new PlaneGeometry(),new ShaderMaterial({
+      vertexShader:basinVertex,fragmentShader:basinFragment,side:DoubleSide,
+      uniforms:{...u,mirror:{value:this.lens.mirror.texture}}
+    }))
+    this.basin.frustumCulled=false
+    this.basin.renderOrder=-20
+    this.scene.add(this.basin)
+    for(const district of town())this.part(district)
+    for(const section of viaduct())this.part(section)
+    lamplight(this);snowdrift(this)
+  }
+  part(b:Build,parent:Object3D=this.scene){
+    const m=new Mesh(b.geometry(),this.paint)
+    parent.add(m)
+    return m
+  }
+  prepare(t:number,w:number,h:number,low=false){
+    const u=this.uniforms
+    if(u.screen.value.x!==w||u.screen.value.y!==h){
+      this.renderer.setSize(w,h,false);this.lens.resize(w,h);u.screen.value.set(w,h)
+    }
+    place(this.camera,t,w/h)
+    u.low.value=Number(low)
+    u.time.value=t
+    u.note.value.set(...drop(t))
+    u.note.value.y-=Math.max(0,t-32)*12
+    u.engine.value.set(...headlamp(t))
+    u.spark.value=decay(t,strokes,.178)
+    u.swell.value=smooth(34.05,37.4,t)*(.77+.23*decay(t,hits.song,.8))
+    u.whale.value.set(44+(t-35.2)*4.31,Math.min(34,(t-35.2)*3.42),-282-(t-35.2)*3.22)
+    const q=smooth(32,35.4,t)
+    u.current.value.set(33+7*q+3.1*Math.sin(q*6.28),-.9,-256-24*q)
+    u.pulse.value=smooth(31.98,32.35,t)*(1-smooth(35.23,37.92,t))
+    this.opening=smooth(32,38,t)
+  }
+  render(t:number,w:number,h:number,low=false){
+    this.prepare(t,w,h,low)
+    const {reflection:r,camera:c,lens,scene,renderer,uniforms:u}=this
+    renderer.info.reset()
+    // Mirror the whole basis through y=0, preserving lens and camera
+    // roll. Do not render a second opaque copy of the water itself.
+    r.projectionMatrix.copy(c.projectionMatrix)
+    r.matrixWorld.multiplyMatrices(turn,c.matrixWorld)
+    r.matrixWorldInverse.copy(r.matrixWorld).invert()
+    u.reflected.value=1;this.basin.visible=false
+    renderer.setRenderTarget(lens.mirror)
+    renderer.render(scene,r)
+    u.reflected.value=0;this.basin.visible=true
+    renderer.setRenderTarget(lens.exposure)
+    renderer.render(scene,c)
+    lens.finish(renderer,this.opening,Math.min(w,h)*.0047*(1-smooth(28,32,t)))
+    return this.canvas
+  }
+  dispose(){
+    const geometry=new Set<BufferGeometry>(),materials=new Set<Material>()
+    this.scene.traverse(o=>{
+      const m=o as Mesh
+      if(m.geometry)geometry.add(m.geometry)
+      if(m.material)for(const mat of [m.material].flat())materials.add(mat)
+    })
+    for(const m of materials)m.dispose()
+    for(const g of geometry)g.dispose()
+    for(const p of this.plates)p.dispose()
+    this.lens.dispose();this.renderer.dispose()
+  }
+}
