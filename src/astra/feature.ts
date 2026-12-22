@@ -1,0 +1,136 @@
+import {type C,type Paints,assets,sheet} from '../overture/paint.ts'
+import {loadCels} from '../overture/stream.ts'
+import {exposures} from './exposures.ts'
+import {Night} from './night.ts'
+import {Listening} from './listen.ts'
+import {Reel} from './reel.ts'
+import {rack,pull} from './roller.ts'
+import {duration,credit} from './cues.ts'
+import {titles,bylineOpacity} from './titles.ts'
+
+export const plates=['winter','facades','ornament','frames','frames-phone','plate'] as const
+type Plates=Record<typeof plates[number],HTMLImageElement>
+
+export class Astra{
+  private readonly c:C
+  private readonly room:Listening
+  readonly city:Night
+  private readonly reel:Reel
+  private readonly desk=sheet(1,1)
+  private readonly cache=[{c:sheet(1,1),at:-2},{c:sheet(1,1),at:-2}]
+  private contact=-1
+  private last=-1
+  private warm=false
+  private live=false
+  private still=-1
+  private master:boolean
+  private readonly byline?:HTMLElement
+
+  static async load(frame:HTMLCanvasElement){
+    const [desk,atlas]=await Promise.all([loadCels('overture',assets),loadCels('astra',plates),document.fonts.ready])
+    return new Astra(frame,desk,atlas)
+  }
+  constructor(frame:HTMLCanvasElement,paints:Paints,imgs:Plates,master=new URLSearchParams(location.search).has('capture')){
+    this.c=frame.getContext('2d',{alpha:false})!
+    this.master=master
+    // The standalone viewer can lift the credit above its controls without
+    // repainting the film. Exports and the chapter always print it in-frame.
+    const overlay=frame.parentElement?.querySelector<HTMLElement>('[data-astra-credit]')
+    if(!master&&overlay){this.byline=overlay;overlay.textContent=credit}
+    this.room=new Listening(paints)
+    this.city=new Night(imgs.winter,imgs.facades,imgs.ornament,master)
+    this.reel=new Reel(this.city,this.desk.canvas,imgs.frames,imgs['frames-phone'],imgs.plate)
+  }
+  resize(w:number,h:number){
+    const frame=this.c.canvas
+    frame.width=w;frame.height=h
+    this.contact=this.last=this.still=-2
+    for(const ref of this.cache)ref.at=-2
+  }
+  prepare(){
+    this.prepareNext(0)
+  }
+  prepareNext(t:number){
+    if(this.master||this.warm||t>7.61)return
+    this.warm=true
+    this.city.prepare(10.41,32,18)
+    this.city.renderer.compileAsync(this.city.scene,this.city.camera).catch(()=>{
+      // Safari without parallel compilation can still compile on draw.
+    })
+  }
+  private draw(c:C,t:number){
+    const {width:w,height:h}=c.canvas
+    if(t>=pull){
+      const at=Math.min(rack,t)
+      const d=this.desk
+      if(d.canvas.width!==w||d.canvas.height!==h){
+        d.canvas.width=w;d.canvas.height=h;this.contact=-2
+      }
+      if(this.contact!==at){
+        d.fillStyle='#071426';d.fillRect(0,0,w,h)
+        this.room.draw(d,at,false)
+        this.contact=at
+      }
+      c.drawImage(this.reel.render(t,w,h,false),0,0)
+      return
+    }
+    const inner=t>7.6&&t<51.7?this.city.render(t,w,h,false):undefined
+    if(t<9.6||t>48.84){
+      c.fillStyle='#071426';c.fillRect(0,0,w,h)
+      this.room.draw(c,t,false,inner)
+    }else c.drawImage(inner!,0,0)
+  }
+  private hold(t:number){
+    const {c,cache}=this
+    const {width:w,height:h}=c.canvas
+    const {a,b,blend}=exposures(t)
+    if(a===b&&this.still===a)return
+    function resize(ctx:C){
+      if(ctx.canvas.width===w&&ctx.canvas.height===h)return
+      ctx.canvas.width=w;ctx.canvas.height=h
+    }
+    const view=(key:number,keep:number)=>{
+      const match=cache.find(s=>s.at===key)
+      if(match)return match.c.canvas
+      const ref=cache.find(s=>s.at!==keep)!
+      resize(ref.c)
+      this.draw(ref.c,key)
+      ref.at=key
+      return ref.c.canvas
+    }
+    c.drawImage(view(a,b),0,0)
+    if(b!==a){
+      const next=view(b,a)
+      c.save();c.globalAlpha=blend;c.drawImage(next,0,0);c.restore()
+    }
+    this.still=a===b&&t>8.55?a:-1
+  }
+  frameAt(t:number,reduced=false){
+    const c=this.c
+    if(this.byline)this.byline.style.opacity=String(bylineOpacity(t))
+    if(t<0){
+      this.still=-1;this.live=false
+      this.draw(c,t)
+      return
+    }
+    t=Math.min(duration,t)
+    if(reduced){
+      this.hold(t)
+      this.live=false
+    }else{
+      if(this.live&&this.last===t)return
+      this.still=-1
+      this.draw(c,t)
+      this.live=true
+    }
+    if(t<8.5)titles(c,t,!this.byline)
+    this.last=t
+  }
+  dispose(){
+    if(this.byline)this.byline.style.opacity='0'
+    this.reel.dispose()
+    this.city.dispose()
+    for(const {c} of this.cache)c.canvas.width=c.canvas.height=1
+    this.desk.canvas.width=this.desk.canvas.height=1
+  }
+}

@@ -1,7 +1,8 @@
 import {type C,ease,type as word} from '../overture/paint.ts'
 import {credit} from './cues.ts'
 
-export function titles(c:C,t:number){
+export const bylineOpacity=(t:number)=>ease(.54,1.18,t)*(1-ease(7.72,8.42,t))
+export function titles(c:C,t:number,print=true){
   const {width:w,height:h}=c.canvas
   const phone=w/h<1.2
   const alpha=1-ease(5.46,6.28,t)
@@ -28,12 +29,13 @@ export function titles(c:C,t:number){
   }
   // A single production credit at the foot of the frame. Keep it clear of
   // the glass and out of the city once the camera passes the drop.
-  const show=ease(.54,1.18,t)*(1-ease(7.72,8.42,t))
+  const show=bylineOpacity(t)
   if(show>0){
     c.save();c.globalAlpha*=show
     const g=c.createLinearGradient(0,h*.765,0,h)
     g.addColorStop(0,'#06131e00');g.addColorStop(.6,'#06131ec4');g.addColorStop(1,'#06131ef3')
     c.fillStyle=g;c.fillRect(0,h*.765,w,h*.235)
+    if(!print){c.restore();return}
     const size=Math.min(w*(phone?.039:.0188),h*(phone?.029:.031))
     const lines=phone?credit.replace(' to make','\nto make').split('\n'):[credit]
     c.shadowColor='#030e17'
