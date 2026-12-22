@@ -91,14 +91,13 @@ export function picture(s:Set,t:number,clip:Path2D){
         c.save();c.beginPath();c.rect(0,0,281+262*paintOn,H);c.clip()
         c.drawImage(scarf(p,true),0,0,W,H);c.restore()
       }
-      if(open<1)dissolve(c,1-open,()=>c.drawImage(chin(p),0,0,W,H))
     }},
     {label:'Text',color:'#ffb48a',depth:1.24,on:ease(marks.type-.1,marks.type+.1,t),draw:()=>{
       const word='Skunky',n=Math.ceil(word.length*typed)
       c.font='900 92px Gotham, sans-serif';c.lineJoin='round'
-      c.lineWidth=17;c.strokeStyle='#0a2232';c.strokeText(word.slice(0,n),34,H-36)
-      text(c,word.slice(0,n),34,H-36,92,'#ffd47a','900 Gotham')
-      if(typed<1&&typed>0)rect(c,40+c.measureText(word.slice(0,n)).width,H-112,6,88,2,cyan)
+      c.lineWidth=17;c.strokeStyle='#0a2232';c.strokeText(word.slice(0,n),34,H-52)
+      text(c,word.slice(0,n),34,H-52,92,'#ffd47a','900 Gotham')
+      if(typed<1&&typed>0)rect(c,40+c.measureText(word.slice(0,n)).width,H-128,6,88,2,cyan)
     }}
   ]
   c.save()
@@ -110,16 +109,18 @@ export function picture(s:Set,t:number,clip:Path2D){
     for(let y=-180;y<=180;y+=40)line(c,[-324,y],[324,y],1,'#5bb6bd22')
     c.restore()
   })
-  for(const l of layers){
-    const on=l.on??1
-    if(on<=0)continue
-    const z=l.depth*open*172
-    c.save()
-    // Each sheet moves along the axis it faces. Nearer sheets sit lower and left.
-    const dx=-Math.sin(.62+sway)*z,dy=.36*z
+  // Each sheet moves along the axis it faces. Nearer sheets sit lower and left.
+  const place=(l:Layer)=>{
+    const z=l.depth*open*172,dx=-Math.sin(.62+sway)*z,dy=.36*z
     c.translate(dx+58*open,dy-20*open+(l.label==='Background'?150*clear*open:0))
     c.transform(ax*k,ay*k,0,by*k,0,0)
     c.translate(-W/2,-H/2)
+  }
+  for(const l of layers){
+    const on=l.on??1
+    if(on<=0)continue
+    c.save()
+    place(l)
     c.globalAlpha*=on
     if(open>.02){
       if(l.checked||l.label==='Background')dissolve(c,open*.6,()=>c.drawImage(shadow(),-46,-34,W+120,H+120))
@@ -138,6 +139,11 @@ export function picture(s:Set,t:number,clip:Path2D){
       tab(c,l.label,l.color,ease(.5,.95,open))
     })
     c.restore()
+    // The chin rests over the knot. It belongs to Skunky's sheet, so it stays
+    // on the face while the scarf leaves and returns.
+    if(l.label==='Scarf')dissolve(c,1-ease(.04,.3,open),()=>{
+      c.save();place(layers[1]);c.drawImage(chin(p),0,0,W,H);c.restore()
+    })
   }
   c.restore()
   tools(c,t,open)
