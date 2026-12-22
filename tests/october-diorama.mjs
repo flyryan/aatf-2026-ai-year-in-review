@@ -16,19 +16,26 @@ test('the first fraction of a pixel over the dial cannot expose the entire next 
     }
   }
   for(const [width,height] of [[1080,1920],[1920,1080],[390,844]]){
-    const c={canvas:{width,height},drawImage(image){draw.push(image)}}
+    // The opening point of light is painted straight onto the picture.
+    const lights=[]
+    const c={canvas:{width,height},drawImage(image){draw.push(image)},save(){},restore(){},
+      translate(){},scale(){},fillRect(){},beginPath(){},arc(){},ellipse(){},fill(){},
+      createRadialGradient(){lights.push(1);return {addColorStop(){}}}}
     const show=time=>reveal(c,layer,...reading(width,height,stageTime(i-1,time)),ease(t,t+2*half,time)**1.42,.142)
     mask.length=draw.length=0
     show(Math.ceil(60*t)/60)
     assert.equal(mask.length,0)
     assert.equal(draw.length,0)
+    assert.equal(lights.length,0)
     show(t+.25)
     assert.equal(mask.length,1)
+    assert.equal(lights.length,1)
     assert.ok(mask[0][1]>1&&mask[0][1]<width/3)
     assert.deepEqual(draw,[layer.canvas])
     show(t+2*half)
     assert.deepEqual(draw,[layer.canvas,layer.canvas])
     assert.equal(mask.length,1)
+    assert.equal(lights.length,1)
   }
 })
 
