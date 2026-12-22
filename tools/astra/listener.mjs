@@ -3,7 +3,7 @@
 // constant listening angle, even when the phone lens is pulled wider.
 import {PerspectiveCamera,Vector3} from 'three'
 import {place,headlamp,drop,keys,bells,strings,speed} from '../../src/astra/route.ts'
-import {wheelRadius} from '../../src/astra/streamliner.ts'
+import {wheelRadius,wheelBase} from '../../src/astra/streamliner.ts'
 import {Swim} from '../../src/astra/swim.ts'
 
 const c=new PerspectiveCamera(),p=new Vector3(),local=new Vector3()
@@ -28,6 +28,7 @@ const fixed=items=>items.map(({t,contact})=>trace(t,t+3,()=>contact))
 console.log(JSON.stringify({
   train:trace(11,33,headlamp),
   wheel:2*Math.PI*wheelRadius(2)/speed,
+  axles:wheelBase.map(z=>z/speed),
   droplet:trace(7.6,32,drop),
   whale:trace(35.2,51.2,t=>{
     whale.pose(t)
