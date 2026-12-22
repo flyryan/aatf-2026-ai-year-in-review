@@ -91,8 +91,8 @@ const gaze:Track=[
   [21.18,2.52,10.48,-81.38],[22.4,2.21,10.45,-101.68],[23.52,2.05,10.95,-121.29],
   [24.32,3.52,14.38,-136.53],[25.68,3.22,15.49,-159.56],[26.58,3.33,13.45,-174],
   [28.08,3.8,11.6,-195.53],[29.04,3.95,13.43,-210.5],[30.01,4.33,18.65,-224.46],
-  [30.62,8.38,21.54,-231.73],[31.22,20.32,16.25,-242.28],[31.94,32.77,1.88,-256.47],
-  [32.32,33.23,1.01,-257.1],[33.45,36.31,1.48,-262.81],
+  [30.62,8.38,21.54,-231.73],[31.22,20.32,16.25,-242.28],[31.94,31.67,1.56,-256.47],
+  [32.32,33.26,.78,-257.1],[33.45,36.31,1.48,-262.81],
   [35.2,41.27,6.15,-278.32],[36.8,46.76,13.42,-286.32],[38.4,54.9,19.76,-293.5],
   [40.8,71.11,27.04,-299.28],[43.2,88.84,27.2,-314.32],
   [46.4,109.3,25.6,-334.33],[48.8,125.43,24.8,-344.25],[51.72,147.77,26.5,-357.51]
@@ -106,9 +106,26 @@ const lens:Track=[
   [30.68,83,11,.59],[32.12,76,-1.47,.6],[34.4,71,0,.62],[36.8,79,3,.7],
   [40.2,83,-8,.67],[43.2,66,-2.36,.8],[46,60,1.01,.87],[51.72,62,-1.2,.91]
 ]
+// Integrate a short section of the dolly on either side of the shutter.
+// The weight and its first derivative go to zero at both ends. This gives
+// a smooth change of acceleration around the dip and recovery above water
+// without introducing a delay or a dependency on the previous frame.
+const samples=Array.from({length:17},(_,j)=>{
+  const u=(j-8)/9
+  return {u,weight:(1+Math.cos(Math.PI*u))/18}
+})
+function ride(track:Track,t:number,radius:number):Pt{
+  const v:Pt=[0,0,0]
+  for(const {u,weight} of samples){
+    const p=path(track,t+u*radius)
+    for(let j=0;j<3;j++)v[j]+=weight*p[j]
+  }
+  return v
+}
 export function place(camera:PerspectiveCamera,t:number,aspect:number){
-  const pos=path(flight,t),target=path(gaze,t)
-  const [field,roll,minimum]=path(lens,t)
+  const radius=.458+.271*ease(28.52,30.36,t)*(1-ease(32.8,34.2,t))
+  const pos=ride(flight,t,radius),target=ride(gaze,t,radius)
+  const [field,roll,minimum]=ride(lens,t,radius)
   const width=Math.max(minimum,aspect*9/16)
   const focus=Math.tan(field*Math.PI/360)*width/aspect
   camera.aspect=aspect;camera.fov=360/Math.PI*Math.atan(focus)

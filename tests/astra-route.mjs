@@ -67,3 +67,21 @@ test('The camera keeps a clear margin on all sides of the note over the entire f
     }
   }
 })
+
+test('The camera rounds the dives and banks without snapping toward an impact',()=>{
+  const camera=new PerspectiveCamera(60,1,.08,900)
+  let previous,lastDelta
+  for(let i=470;i<35.2*60;i++){
+    place(camera,i/60,16/9)
+    const forward=camera.getWorldDirection(new Vector3())
+    if(previous){
+      const delta=forward.clone().sub(previous).multiplyScalar(60*180/Math.PI)
+      if(lastDelta){
+        const change=delta.distanceTo(lastDelta)*60
+        assert(change<84,`angular acceleration of ${change} deg/s² at ${i/60}`)
+      }
+      lastDelta=delta
+    }
+    previous=forward
+  }
+})
