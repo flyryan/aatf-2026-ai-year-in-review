@@ -88,15 +88,20 @@ def balance(sound):
     return x
 
 
-def master(sound):
-    x = balance(sound)
-    save("Concert",x)
+def trim(x):
     start = frames(lead_in)
     chapter = x[start:start+frames(duration)].copy()
     # Only the free-standing screening needs the tiny guards against
     # DAC pops. The editor's print carries both tails unmixed with silence.
     t = np.arange(len(chapter))/sr
     chapter *= (ramp(t,0,.032)*ramp(t,t[-1],t[-1]-.062))[:,None]
+    return chapter
+
+
+def master(sound):
+    x = balance(sound)
+    save("Concert",x)
+    chapter = trim(x)
     save("City",chapter)
     return chapter
 
