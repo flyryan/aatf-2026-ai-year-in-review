@@ -7,6 +7,7 @@ December 11, story [#08](../../research/checks/december-selection.md). Skunky pl
 | Local file | Runtime | Use |
 | --- | --- | --- |
 | `AATF-2026-Astra-Loop.mp4` | 0:59.2 | Standalone screening. The last bar carries the first image of Skunky back into the frame. |
+| `AATF-2026-Astra-4K-Loop.mp4` | 0:59.2 | Native 3840 × 2160 screening copy at 60 fps. |
 | `AATF-2026-Astra-Portrait-Loop.mp4` | 0:59.2 | The same performance with a second camera for a vertical screen. |
 | `AATF-2026-Astra.mp4` and `AATF-2026-Astra-Portrait.mp4` | 0:57.6 | December insert. The projector keeps moving. |
 | `AATF-2026-Astra.html` | 0:57.6 | Offline player. Press C for sound captions. Sources has the recording credits. |
@@ -60,6 +61,7 @@ node tools/astra/render.mjs --offline
 node tools/astra/render.mjs --offline --portrait
 node tools/astra/render.mjs --offline --loop
 node tools/astra/render.mjs --offline --portrait --loop
+node tools/astra/render.mjs --offline --uhd --loop
 node tools/astra/check-picture.mjs AATF-2026-Astra*.mp4
 uv run --python 3.10 tools/astra/check_mix.py AATF-2026-Astra*.mp4
 ```

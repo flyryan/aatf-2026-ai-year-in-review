@@ -29,6 +29,9 @@ for(const path of files){
   assert.equal(a.channels,2)
   assert.equal(a.sample_rate,'48000')
   assert.ok(v.width*9===v.height*16||v.width*16===v.height*9)
+  if(path.includes('-4K-')||path.endsWith('-4K.mp4')){
+    assert.deepEqual([Math.max(v.width,v.height),Math.min(v.width,v.height),rate],[3840,2160,60])
+  }
   assert.equal(v.color_space,'bt709')
   assert.match(format.tags.comment,/VocalSet/)
   for(const t of Object.values(hits).flat())assert.ok(Math.abs(t*rate-Math.round(t*rate))<1e-5)

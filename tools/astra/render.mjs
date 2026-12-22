@@ -11,18 +11,19 @@ import {loopLength} from '../../src/astra/roller.ts'
 
 const {values:v}=parseArgs({options:{
   proof:{type:'boolean'},portrait:{type:'boolean'},stills:{type:'boolean'},
-  offline:{type:'boolean'},loop:{type:'boolean'}
+  offline:{type:'boolean'},loop:{type:'boolean'},uhd:{type:'boolean'}
 }})
+if(v.uhd&&v.proof)throw new Error('Choose either a 720p proof or a 4K master')
 const out='working/december/astra/renders'
 mkdirSync(out,{recursive:true})
 const file='AATF-2026-Astra'
-const label=(v.portrait?'-Portrait':'')+(v.stills?'-Reduced':'')+(v.loop?'-Loop':'')
+const label=(v.uhd?'-4K':'')+(v.portrait?'-Portrait':'')+(v.stills?'-Reduced':'')+(v.loop?'-Loop':'')
 const destination=v.proof?out+'/Review'+label+'.mp4':file+label+'.mp4'
 const tmp=out+'/render'+label+'-'+process.pid+'.mp4'
 const cc=tmp+'.srt'
 const span=v.loop?loopLength:duration
 const rate=v.proof?30:60,n=span*rate
-const [width,height]=v.proof?[1280,720]:[1920,1080]
+const [width,height]=v.proof?[1280,720]:v.uhd?[3840,2160]:[1920,1080]
 const [w,h]=v.portrait?[height,width]:[width,height]
 const track='working/december/astra/audio/'+(v.loop?'Loop':'City')+'.wav'
 if(v.loop&&!existsSync(track))throw new Error('Record the extra bar with tools/astra/loop.py first')
