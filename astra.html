@@ -10,28 +10,59 @@
   <link rel="stylesheet" href="./src/overture/opening.css">
   <style>
     @property --lift{syntax:"<number>";inherits:false;initial-value:1}
-    [data-astra-credit]{
-      position:absolute;left:4%;right:4%;opacity:0;pointer-events:none;text-align:center;
+    #legends{
+      position:absolute;left:4%;right:4%;pointer-events:none;text-align:center;
       font:600 clamp(13px,min(1.88vw,3.1vh),40px)/1.23 Work,sans-serif;
       text-shadow:0 .1em .3em #000,0 0 .25em #050e25;
       --space:94px;
       bottom:max(6.3%,calc(env(safe-area-inset-bottom) + var(--lift)*var(--space)));
       text-wrap:balance;transition:--lift .17s ease-out
     }
-    .away:not(:has(#bar :focus-visible)) [data-astra-credit]{--lift:0;transition-duration:.27s}
+    .away:not(:has(#bar :focus-visible)) #legends{--lift:0;transition-duration:.27s}
     @media(min-aspect-ratio:28/25) and (max-height:689px){
-      [data-astra-credit]{--space:51px}
+      #legends{--space:51px}
     }
     @media(max-aspect-ratio:6/5){
-      [data-astra-credit]{font-size:clamp(13px,min(3.9vw,2.9vh),33px)}
+      #legends{font-size:clamp(13px,min(3.9vw,2.9vh),33px)}
     }
     @media(max-width:529px) and (max-aspect-ratio:28/25){
-      [data-astra-credit]{--space:142px}
+      #legends{--space:142px}
     }
     @media(max-width:529px) and (max-height:660px) and (orientation:portrait){
-      [data-astra-credit]{--space:125px}
+      #legends{--space:125px}
     }
-    @media(prefers-reduced-motion:reduce){[data-astra-credit]{transition:none}}
+    @media(prefers-reduced-motion:reduce){#legends{transition:none}}
+    [data-astra-credit]{opacity:0}
+    #cc{margin-left:auto}
+    #cc svg{width:24px;height:24px}
+    #bar #info{margin-left:0;min-width:max-content}
+    #sounds{
+      min-height:1.55em;font-size:clamp(14px,min(2.13vw,3.4vh),44px);
+      text-wrap:balance;line-height:1.55
+    }
+    #sounds span:not(:empty){
+      padding:.11em .5em .18em;border-radius:.2em;background:#020b18e6;color:white;
+      box-decoration-break:clone;-webkit-box-decoration-break:clone
+    }
+    @media(max-aspect-ratio:6/5){#sounds{font-size:clamp(14px,4.3vw,33px)}}
+    #sounds[data-intro]{
+      position:fixed;top:calc(6.1vh + min(31vw,24.2vh));left:3%;right:3%
+    }
+    @media(min-aspect-ratio:6/5){
+      #sounds[data-intro]{top:calc(11.6vh + min(16.35vw,29.8vh));left:5.7%;right:56%;text-align:left}
+    }
+    #bar #elapsed{white-space:nowrap}
+    @media(min-aspect-ratio:28/25) and (max-height:689px){#cc{order:2}}
+    @media(max-width:400px),(min-width:530px) and (max-width:569px) and (max-aspect-ratio:28/25){
+      #theater #bar .buttons{gap:1px}
+      #bar #elapsed{margin-left:0;font-size:12px}
+      #bar #info{font-size:14px;padding-inline:0}
+    }
+    @media(max-width:349px){
+      #theater #bar .buttons{gap:0}
+      #bar #elapsed{font-size:11px}
+      #bar #info{font-size:13px}
+    }
     [data-astra-stills]~#modes #reduce,.print-note{display:none}
     [data-astra-stills]~#poster .print-note{display:block;margin-top:.56em;font:600 .8em/1.2 Work,sans-serif;color:#fff7e4}
     .chapter{margin:1.14em 0 0;font:600 clamp(14px,1.56vw,28px)/1.25 Jet,monospace;color:#ffda91}
@@ -48,7 +79,10 @@
 <body data-state="poster" class="loading">
   <main id="theater" aria-label="AATF’s 2026 AI Year in Review">
     <canvas id="screen" aria-label="Skunky raises a red pencil beside a glass of water at his desk." role="img"></canvas>
-    <div data-astra-credit aria-hidden="true"></div>
+    <div id="legends" aria-hidden="true">
+      <div data-astra-credit></div>
+      <div id="sounds" hidden><span></span></div>
+    </div>
     <section id="poster" aria-label="The City That Answered, December 2026">
       <a class="brand" href="https://news.aatf.ai/" target="_blank" rel="noopener noreferrer">
         <img src="./brand/aatf.webp" width="64" height="64" alt="AATF">AI News Daily
@@ -76,6 +110,12 @@
         <button id="again" aria-label="Restart" title="Restart (R)"></button>
         <button id="replay" title="Play again (R)" hidden>Play again</button>
         <time id="elapsed">0:00 / 0:57</time>
+        <button id="cc" aria-label="Sound captions" aria-controls="sounds" aria-pressed="false" title="Sound captions (C)" aria-keyshortcuts="C">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="1.6" y="4.4" width="20.8" height="15.2" rx="2.8"/>
+            <path d="M10.2 10c-2.4-3-5.1-.7-5.1 2s2.7 5 5.1 2m8.6-4c-2.4-3-5.1-.7-5.1 2s2.7 5 5.1 2" stroke-linecap="round"/>
+          </svg>
+        </button>
         <button id="info" aria-haspopup="dialog">Sources</button>
       </div>
     </div>

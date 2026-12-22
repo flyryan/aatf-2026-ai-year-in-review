@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {pathToFileURL} from 'node:url'
 import {cues,duration,credit} from '../../src/astra/cues.ts'
+import {sounds} from '../../src/astra/sounds.ts'
 
 const args=['--enable-gpu','--enable-unsafe-swiftshader','--mute-audio']
 if(process.platform==='darwin')args.push('--enable-features=Metal')
@@ -50,7 +51,7 @@ try{
   assert.equal(await state(),'paused')
   await seek(2.7)
   assert.equal(await page.textContent('[data-astra-credit]'),credit)
-  await page.waitForFunction(()=>document.querySelector('[data-astra-credit]').getAnimations().length===0)
+  await page.waitForFunction(()=>document.querySelector('#legends').getAnimations().length===0)
   for(const size of [[320,568],[393,852],[844,390],[568,320],[820,1180],[1280,720]]){
     await resize(...size)
     const byline=await page.locator('[data-astra-credit]').boundingBox()
@@ -58,6 +59,38 @@ try{
     assert.ok(byline.y+byline.height<=buttons.y,'Subtitle crosses the player in '+size.join('×'))
     assert.ok(byline.y>size[1]*.59,'Subtitle drifted into the scene')
   }
+  assert.equal(await page.isVisible('#sounds'),false)
+  await page.click('#cc')
+  assert.equal(await page.getAttribute('#cc','aria-pressed'),'true')
+  for(const size of [[320,568],[375,667],[412,915],[530,900],[572,940],[640,640],[480,320],[736,414],[1280,720]]){
+    await resize(...size)
+    for(const t of [3.3,45.2,duration]){
+      await seek(t)
+      const bad=await page.evaluate(()=>{
+        const nodes=[...document.querySelectorAll('#modes button,#bar button,#bar time,#position,#sounds span,[data-astra-credit]')]
+          .filter(n=>n.offsetWidth&&getComputedStyle(n).opacity!=='0'&&(!n.matches('#sounds span')||n.textContent))
+        return nodes.filter((n,i)=>{
+          const a=n.getBoundingClientRect()
+          if(n.tagName==='BUTTON'&&n.scrollWidth>n.clientWidth+1)return true
+          if(a.right>innerWidth+.2||a.left<-.2||a.bottom>innerHeight+.2||a.top<-.2)return true
+          return nodes.slice(i+1).some(m=>{
+            const b=m.getBoundingClientRect()
+            return a.right>b.left+.2&&b.right>a.left+.2&&a.top<b.bottom-.2&&b.top<a.bottom-.2
+          })
+        }).map(n=>n.id||n.tagName)
+      })
+      assert.deepEqual(bad,[],size.join('×')+' controls or captions overlap at '+t+'s')
+    }
+  }
+  for(const [from,to,text] of sounds().reverse()){
+    await seek(to)
+    assert.equal(await page.textContent('#sounds span'),'')
+    await seek(from)
+    assert.equal(await page.textContent('#sounds span'),text)
+  }
+  await page.keyboard.press('c')
+  assert.equal(await page.getAttribute('#cc','aria-pressed'),'false')
+  assert.equal(await page.isVisible('#sounds'),false)
   for(const [t,label] of cues){
     await seek(t)
     assert.equal(await page.getAttribute('#screen','aria-label'),label)
