@@ -14,14 +14,21 @@ const white=[31,33,35,36,38,40,60,62,64,65,67,69,71,72,74,76]
 const black=[32,34,37,39,61,63,66,68,70,73,75]
 // Paint the ivory from right to left, then the shorter accidentals. The
 // left edge of each lever faces the viewer and sits behind its neighbour.
-const keys=[...white.slice().reverse(),...black.slice().reverse()].map((midi,i)=>{
-  const dark=i>=white.length
-  const u=pitch*(dark?white.indexOf(midi+1):white.indexOf(midi)+.5)
-  return {midi,u,dark,notes:score.filter(n=>n[1]===midi)}
-})
 const {sin,cos}=Math
 const rimAngle=Math.atan2(1,.62), touch=.314
-const pinRows=keys.flatMap(key=>key.notes.map(([on])=>({u:key.u,angle:touch-on*rate})))
+
+// Drill a second cylinder from a different arrangement. The teeth and
+// levers must follow the same notes even when the tune is repeated.
+export function cylinder(events:number[][]){
+  const keys=[...white.slice().reverse(),...black.slice().reverse()].map((midi,i)=>{
+    const dark=i>=white.length
+    const u=pitch*(dark?white.indexOf(midi+1):white.indexOf(midi)+.5)
+    return {midi,u,dark,notes:events.filter(n=>n[1]===midi)}
+  })
+  const pinRows=keys.flatMap(key=>key.notes.map(([on])=>({u:key.u,angle:touch-on*rate})))
+  return {keys,pinRows}
+}
+const original=cylinder(score)
 
 function polygon(c:C,points:Point[],color:Ink,width=.85,line=ink){
   const p=new Path2D()
@@ -61,7 +68,7 @@ function cog(c:C,u:number,r:number,n:number,spin:number){
   polygon(c,ring(u-3.5,5),'#8a5124')
 }
 
-function barrel(c:C,t:number){
+function barrel(c:C,t:number,{pinRows}:typeof original){
   const top=rimAngle-Math.PI, r=15.85
   // The far retaining collar sits behind the curved surface of the drum.
   polygon(c,ring(length+12,5),'#eebd5f',1.1)
@@ -124,7 +131,7 @@ function barrel(c:C,t:number){
   paint(c,'M204 4 Q204 -6 209 -4 C215 -3 209 8 217 13 L227 21 L215 22 L208 16 Q203 13 204 4Z',
     tint(c,204,0,218,0,'#93511b','#ffdf89','#956129'),.92,ink)
 }
-function keyBed(c:C,t:number){
+function keyBed(c:C,t:number,{keys}:typeof original){
   // Projection of the levers from the comb towards the front of the case.
   const pt=(u:number,v:number,z=0):Point=>[u+11+44*v,14+42*v-z]
   const slab=(lo:number,hi:number,v:number,s:number,z:number,dip:number,color:Ink,face:Ink)=>{
@@ -199,7 +206,7 @@ function keyBed(c:C,t:number){
   }
 }
 
-export function mechanism(c:C,t:number){
+export function mechanism(c:C,t:number,arrangement=original){
   c.save()
   c.transform(1,-.188,0,1,577,370)
   spot(c,109,32,148,31,'#1a0a08da','#24110b00')
@@ -210,7 +217,7 @@ export function mechanism(c:C,t:number){
   paint(c,'M-46 -17L173 -17L269 56L45 63L-36 8Z',
     tint(c,0,-15,0,61,'#241719','#554536','#49341f','#8f6942'),1.35,ink)
   paint(c,'M-43 -12L45 59 M51 61H253',null,2.53,'#cca974')
-  barrel(c,t)
-  keyBed(c,t)
+  barrel(c,t,arrangement)
+  keyBed(c,t,arrangement)
   c.restore()
 }

@@ -31,7 +31,7 @@ export async function prepareMusic(stage:HTMLImageElement,box:HTMLImageElement,c
 
 // Keep the wall rail, table seam and the near edge of the case registered.
 // Portrait frames extend the panelling above and the tabletop below them.
-function room(c:C,stage:Surface,left:number,top:number,bottom:number){
+export function room(c:C,stage:Surface,left:number,top:number,bottom:number){
   const W=1000,H=562.5,srcX=stage.width/W,srcY=stage.height/H
   const x=Math.min(left,0),y=Math.min(top,0),b=Math.max(bottom,H)
   const band=(a:number,h:number,to:number,span:number)=>{
@@ -72,7 +72,7 @@ function lid(c:C,card:Surface){
   c.restore()
 }
 
-function cast(c:C){
+export function cast(c:C){
   c.save();c.clip(new Path2D('M280 429 L940 328 V596 H280Z'))
   spot(c,621,463,282,92,'#291008ee','#2d110e81','#371a1200')
   const shadow='M372 399 L667 327 L875 461 L580 544 L494 533Z'
@@ -85,6 +85,17 @@ function cast(c:C){
   c.restore()
 }
 
+// Leaves the caller inside the lid frame for its own illuminated insert.
+export function casework(c:C,box:Surface,postcard:Surface){
+  c.save()
+  c.clip(new Path2D('M408 73L742 53L765 288L909 369L912 462L579 551L444 446L446 352L430 335Z'))
+  c.drawImage(box,358,2,.731*820,.725*820)
+  c.restore()
+  c.save()
+  c.translate(358,2);c.scale(.731,.725)
+  lid(c,postcard)
+}
+
 export function drawMusic(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,
                           stage:HTMLImageElement,box:HTMLImageElement,postcard:HTMLImageElement,carry=false){
   const {time,age,vw,vh,left,top}=boxFrame(w,h,t,reduced,carry)
@@ -94,13 +105,7 @@ export function drawMusic(c:C,w:number,h:number,t:number,reduced:boolean,p:Paint
   room(c,art(stage),left,top,top+vh)
   cast(c)
   listen(c,p,time,reduced)
-  c.save()
-  c.clip(new Path2D('M408 73L742 53L765 288L909 369L912 462L579 551L444 446L446 352L430 335Z'))
-  c.drawImage(art(box),358,2,.731*820,.725*820)
-  c.restore()
-  c.save()
-  c.translate(358,2);c.scale(.731,.725)
-  lid(c,art(postcard))
+  casework(c,art(box),art(postcard))
   mosaic(c,age,postcard)
   c.restore()
   c.save()
