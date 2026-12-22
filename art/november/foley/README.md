@@ -4,6 +4,7 @@ Each file below is a 48 kHz, 16-bit FLAC excerpt from a [CC0](https://creativeco
 
 | File | Recording | Source interval |
 | --- | --- | --- |
+| `days.flac`, `hours.flac` | [Antique Pocket Watch Ticking and Winding by apintofmild](https://freesound.org/people/apintofmild/sounds/847217/) | [HQ MP3](https://cdn.freesound.org/previews/847/847217_9813501-hq.mp3), 15.000–17.500 and 49.500–56.280 |
 | `overhead.flac` | [Jet Plane 6 by clif_creates](https://freesound.org/people/clif_creates/sounds/251962/) | [HQ MP3](https://cdn.freesound.org/previews/251/251962_3530854-hq.mp3), 6.400–12.300 |
 | `office.flac` | [Room Tone Office 13 by mzui](https://freesound.org/people/mzui/sounds/203306/) | [HQ MP3](https://cdn.freesound.org/previews/203/203306_658546-hq.mp3), 0.800–10.400 |
 | `pickup.flac` | [Telephone Pick Up And Hang Up by Mr.Epic777](https://freesound.org/people/Mr.Epic777/sounds/699159/) | [HQ MP3](https://cdn.freesound.org/previews/699/699159_15162102-hq.mp3), 0.063–0.325 |
@@ -29,7 +30,7 @@ The [cue reader](../../../tools/november-audio/cues.mjs) samples the animation a
 | Time | What to follow |
 | --- | --- |
 | 0:01–0:14 | The speaker answers G, A, D. Listen for the catch on the back of the case, the changing harmonics along the copper and the flurry of 948 submissions beneath 13 falling sheets. |
-| 0:14–0:30 | Each of the three devices has a different voice. The clock ticks once per day on the first run and once per hour on the second. The hand stops on the same scale both times. |
+| 0:14–0:30 | Each of the three devices has a different voice. A pocket watch gives the clock 11 ticks on the first run, one per day, and 30 on the second, one per hour. The hand stops on the same scale both times. |
 | 0:30–0:47 | The nib follows the signature. Rain continues as the hand hovers over the switch. Five lifts follow the practice grip. The last grip carries through to the factory. The bracket lands and bounces once. |
 | 0:47–1:04 | Three plans land, then the cover swings shut. A jet passes overhead after the route clears. Listen for the enamel of the first tile. |
 | 1:04–1:21 | A glint crosses the chip at 1:04.6. The page turns at 1:06.04. The pencil starts tracing at 1:06.97 and a picked string marks the question at 1:07.55. The clamps descend at 1:11.52 and click at 1:12.5. The glass and filing stamp belong to the following story. |

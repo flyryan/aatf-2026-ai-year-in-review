@@ -50,6 +50,12 @@ The 25:40 authoring cut is a 24-bit stereo WAV at `working/november/review.wav`.
 
 For the city revision, add `--city-reference DIR` to `--master` with the approved 25:36 `review.wav` and `review.m4a` in `DIR`. Before the city passage, this verifies the unchanged WAV samples and copies those AAC packets around the revised pen, factory arm and marble. A fresh build from the original scores uses the command above.
 
+## Revise effects at fixed times
+
+Use the 48 kHz lossless master as the source. Keep a copy of its matching AAC. For short changes, the [splice helper](../../../tools/november-audio/player.py) accepts a list of `(first, stop, 0)` sample offsets on the authoring clock. Give it the original AAC, an encode of the revised WAV and a new target path in the same directory. Pass the Riemann credit and leave `handoff` unset. It finds matching packets on both sides of each change and verifies the packet sequence after the join. The [scene checks](../../../tests/film-effects.mjs) and [November audio checks](../../../tests/november-audio.mjs) listen to the files the player loads.
+
+The [rewind](../../../tools/previously-score.py) writes an 84-second audition and a 48-second `working/previously/intro.m4a`. Render the [notebook](../../overture/foley/README.md) first, or set `AATF_OPENING_WAV` to the revised 52-second WAV. After review, the 48-second file goes in `public/previously/`. The [release join](../../../tools/previously-film.mjs) resumes the authoring cut at 0:16. The 26:12 soundtrack measures −18.0 LUFS and −1.7 dBTP.
+
 ## Continue into December
 
 Use `working/november/audio/December-Pickup.wav` from November 6:06, replacing the last two seconds of the authoring cut. The file includes the full swing of the arm and eight more seconds of music. December starts at 0:02 in this recording. Its first downbeat is at 0:02.20. Take the next phrase over the running eighth notes at 150 bpm.
