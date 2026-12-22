@@ -97,7 +97,8 @@ function face(c:C,t:number){
   type(c,elapsed.toFixed(2)+'s',0,19,32,cream,'600 Jet','center',122)
   if(second){
     edge(c,[-47,34],[47,34],.83,'#accfd661')
-    type(c,'GB300   5.99s',0,55,14.3,amber,'600 Jet','center',135)
+    // Clear both ends of the arc and its outermost ticks.
+    type(c,'GB300   5.99s',0,77,14.3,amber,'600 Jet','center',135)
   }else if(rewind>0){
     alpha(c,Math.sin(rewind*Math.PI),()=>paint(c,'M-3 32L-16 40L-3 48Z M10 32L-3 40L10 48Z',amber))
   }

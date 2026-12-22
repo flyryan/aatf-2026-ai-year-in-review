@@ -80,7 +80,7 @@ function paper(c:C,t:number){
   }
   paint(c,'M210 244L212 230L237 233Z','#fff4d9',.98,'#b7854e')
   edge(c,[13,16],[221,16],1.3,'#b47c42')
-  const title=windowed(t,30.81,31.069,34.311,34.563)
+  const title=ease(30.81,31.069,t)
   alpha(c,title,()=>{
     label(c,'Paris Call',118,41,29,'#392222','bold Georgia',199)
     label(c,'for AI Safety and Security',118,66,15.15,'#45312e','700 Gotham',201)
