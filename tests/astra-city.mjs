@@ -5,6 +5,7 @@ import {town,viaduct,spanning} from '../src/astra/town.ts'
 import {bells,strings,headlamp,trackZ,rail,speed} from '../src/astra/route.ts'
 import {angle,coupling,rodPosition} from '../src/astra/express.ts'
 import {locomotive,front,wheel,wheelBase,wheelRadius} from '../src/astra/streamliner.ts'
+import {wire} from '../src/astra/harp.ts'
 import {casting,swing} from '../src/astra/carillon.ts'
 
 function check(b){
@@ -80,6 +81,28 @@ test('The lamp follows the nose, the wheels do not slip, and the rod meets its p
         assert(Math.abs(d*wheelRadius(i)-speed/60)<1e-6)
       }
     }
+  }
+})
+
+test('Every bridge string is fretted at the impact height and stays pinned to both anchors',()=>{
+  for(const [i,s] of strings.entries()){
+    const b=new Build()
+    wire(b,s,i)
+    check(b)
+    const [x,h,z]=s.contact
+    const floor=rail+.754,top=rail+s.height-.275
+    assert(h>floor&&h<top)
+    assert(Math.abs(rail+s.height-(rail+7.5+18*((z+179.2)/51.2)**2))<1e-5)
+    const unique=new Set()
+    for(let j=0;j<b.xyz.length;j+=3){
+      const [u,y,v]=b.xyz.slice(j,j+3)
+      assert(Math.abs(Math.hypot(u-x,v-z)-(.056+.029*(1-i/strings.length)))<1e-6)
+      assert.equal(b.details[j],h)
+      assert.equal(b.details[j+2],s.t)
+      assert(Math.abs(b.details[j+1]-(y-floor)/(top-floor))<1e-6)
+      unique.add(b.details[j+1])
+    }
+    assert(unique.size>28&&unique.has(0)&&unique.has(1))
   }
 })
 

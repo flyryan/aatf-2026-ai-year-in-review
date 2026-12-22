@@ -68,6 +68,7 @@ export class Mallet{
     const p=ball(t)
     const r=(.197+.047*smooth(27,31,t)+.212*(1-smooth(8.44,10.39,t)))*(1-smooth(31.939,32.066,t))
     const power=smooth(7.71,8.31,t)*(low?.63:1)
+    const haze=smooth(14,34,u.focus.value)
     this.stone.visible=t<32.03
     if(this.stone.visible){
       const a=point(ball(t+.007)),b=point(ball(t-.007))
@@ -78,8 +79,8 @@ export class Mallet{
       this.stone.scale.set(r*(1-.38*oblong),r*(1+oblong),r*(1-.38*oblong))
       const towards=eye.clone().sub(this.stone.position).normalize()
       const front=this.stone.position.clone().addScaledVector(towards,r*1.3).toArray() as Pt
-      this.wax.dot(p,r*19,candle,power*(.333+.35*spark),aura)
-      this.wax.dot(front,r*10,0xffda74,power*.078,aura)
+      this.wax.dot(p,r*(19+haze*9),candle,power*(.333+.35*spark+.386*haze),aura)
+      this.wax.dot(front,r*10,0xffda74,power*(.078+.221*haze),aura)
       this.wax.dot(front,r*11,milk,power*.82*spark,star,.294+t*.09)
       this.wax.dot(front,r*(7+14*spark),milk,power*spark*.48,streak,.04)
     }
@@ -92,9 +93,9 @@ export class Mallet{
       const length=dt-age
       if(length>0){
         const trail=Array.from({length:111},(_,j)=>ball(end-j*length/110))
-        const k=(1-age/dt)**1.45*power
+        const k=(1-age/dt)**1.45*power*(1+.39*haze)
         this.tail.line(trail,0xff9631,q=>k*.407*(1-q)**1.72,q=>r*(1.38-q))
-        this.tail.line(trail,0xffed90,q=>k*1.24*(1-q),q=>.065*(1-q*.91))
+        this.tail.line(trail,0xffed90,q=>k*1.24*(1-q),q=>.065*(1-q*.91)*(1+.64*haze))
         for(const way of [0,Math.PI]){
           const spiral=trail.map(([x,y,z],i):Pt=>{
             const a=end*5-i*.093+way,s=(i/110)**.69

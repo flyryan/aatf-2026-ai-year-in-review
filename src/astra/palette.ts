@@ -7,6 +7,7 @@ uniform vec3 engine;
 uniform vec3 whale;
 uniform float spark;
 uniform float swell;
+uniform float focus;
 uniform float reflected;
 uniform sampler2D paper;
 float hash11(float x){
@@ -38,6 +39,8 @@ float flash(float dt,float len){
 }`
 
 export const cityVertex=/* glsl */`
+uniform float time;
+uniform float low;
 attribute vec4 pigment;
 attribute vec3 detail;
 varying vec4 vPigment;
@@ -49,6 +52,15 @@ void main(){
   vDetail=detail;
   world=(modelMatrix*vec4(position,1.)).xyz;
   vN=mat3(modelMatrix)*normal;
+  if(pigment.w>14.5&&pigment.w<15.5){
+    float d=max(0.,time-detail.z);
+    float u=detail.y;
+    float v=sin(3.14159265*u);
+    float pluck=sin(47.9*d)*.221*v+.097*sin(95.8*d)*sin(6.2831853*u);
+    pluck*=exp(-5.384*d)*(1.-.91*low);
+    world.x-=pluck;
+    world.z+=.81*pluck;
+  }
   gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
 }`
 
@@ -72,7 +84,7 @@ vec3 rooms(float id,vec3 n,float across){
   float roomSeed=hash21(floor(uv)+floor(id+.1)*9.);
   float row=hash21(vec2(floor(uv.y)+floor(id+.1)*7.,17.87));
   float bright=smoothstep(.37,.79,wall.r)*smoothstep(.049,.23,wall.r-wall.b);
-  float start=15.7-world.z/16.+roomSeed*.79;
+  float start=16.16-world.z/16.+roomSeed*.79;
   float dark=smoothstep(-.22,.2,time-start);
   float sing=smoothstep(.04,.8,swell)*(.67+.33*sin(3.6*time+.39*world.x+.068*world.z));
   float on=smoothstep(.48,.66,roomSeed-.12*row+.18*dark+.29*sing);
@@ -241,6 +253,16 @@ void main(){
     paint=base*.856+glass*(.07*hit+.35*bright)+mist*overtone;
     paint+=vec3(.54,.923,1.)*exp(-53.*abs(run-.019))*step(.0,run)*.39;
     paint+=vec3(.19,.34,.44)*string*overtone;
+  }else if(mode<15.5){
+    float dt=time-tag;
+    float age=dt-abs(world.y-vDetail.x)/39.;
+    float excite=flash(age,.662);
+    float pitch=sin(12.*world.y+age*45.)*.11;
+    paint=alloy(c,N,V,sun,edge,patina)*.593+vec3(.281,.241,.153);
+    float switchOn=smoothstep(0.,.28,age);
+    vec3 copper=mix(vec3(1.,.571,.184),vec3(.471,.834,1.),step(.846,c.b));
+    paint+=copper*(.467*switchOn+excite*(.597+pitch));
+    paint+=vec3(1.,.94,.72)*flash(age,.044);
   }
   // The leading note and headlamp carry their own pools of reflected
   // light. A surface facing away from them catches only a little bounce.
@@ -264,9 +286,9 @@ void main(){
   }
   float ink=mix(.62,1.,smoothstep(.009,.15,facing));
   paint*=mode>2.5&&mode<4.5?1.:ink;
-  float bokeh=smoothstep(11.,41.,distance(cameraPosition,world));
+  float bokeh=smoothstep(focus+2.,focus+33.,distance(cameraPosition,world));
   float lampFocus=smoothstep(14.6,16.7,time)*(1.-smoothstep(26.,30.,time));
-  paint*=1.-.284*bokeh*lampFocus;
+  paint*=1.-.312*bokeh*lampFocus;
   gl_FragColor=vec4(atmosphere(paint,world),bokeh);
 }`
 

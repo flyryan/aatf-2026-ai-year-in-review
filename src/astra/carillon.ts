@@ -149,7 +149,7 @@ export class Carillon{
     }
   }
   draw(t:number,low=false){
-    this.assembly.visible=t<21
+    this.assembly.visible=t<25
     if(this.assembly.visible)for(const {bell,yoke,tongue} of this.bells){
       const {housing,clapper}=swing(bell,t)
       const scale=low?.26:1

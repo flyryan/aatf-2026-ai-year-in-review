@@ -7,6 +7,7 @@ import {drop,headlamp,place} from './route.ts'
 import {town,viaduct} from './town.ts'
 import {cityVertex,cityFragment,skyVertex,skyFragment} from './palette.ts'
 import {basinVertex,basinFragment} from './basin.ts'
+import {Harp} from './harp.ts'
 import {Keyboard} from './keys.ts'
 import {Express} from './express.ts'
 import {Carillon} from './carillon.ts'
@@ -35,7 +36,7 @@ function uniformSet(){
     time:{value:0},note:{value:new Vector3()},engine:{value:new Vector3()},spark:{value:0},
     whale:{value:new Vector3()},swell:{value:0},reflected:{value:0},
     paper:{value:grain()},screen:{value:new Vector2()},pulse:{value:0},
-    current:{value:new Vector3()},low:{value:0}
+    current:{value:new Vector3()},low:{value:0},focus:{value:10}
   }
 }
 export type Light=ReturnType<typeof uniformSet>
@@ -63,6 +64,7 @@ export class Night implements Stage{
   private carillon:Carillon
   private express:Express
   private keys:Keyboard
+  private harp:Harp
   private opening=0
   constructor(winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
     this.renderer=new WebGLRenderer({canvas:this.canvas,alpha:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
@@ -95,6 +97,7 @@ export class Night implements Stage{
     this.carillon=new Carillon(this)
     this.express=new Express(this)
     this.keys=new Keyboard(this)
+    this.harp=new Harp(this)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
@@ -111,6 +114,7 @@ export class Night implements Stage{
     u.time.value=t
     u.note.value.set(...drop(t))
     u.note.value.y-=Math.max(0,t-32)*12
+    u.focus.value=Math.max(9,u.note.value.distanceTo(this.camera.position))
     u.engine.value.set(...headlamp(t))
     u.spark.value=decay(t,strokes,.083)
     u.swell.value=smooth(34.05,37.4,t)*(.77+.23*decay(t,hits.song,.8))
@@ -123,6 +127,7 @@ export class Night implements Stage{
     this.carillon.draw(t,low)
     this.express.draw(t,low)
     this.keys.draw(t,low)
+    this.harp.draw(t,low)
   }
   render(t:number,w:number,h:number,low=false){
     this.prepare(t,w,h,low)
