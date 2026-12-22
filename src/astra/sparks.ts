@@ -3,6 +3,7 @@ import {BufferAttribute,BufferGeometry,CustomBlending,DynamicDrawUsage,OneFactor
 import {rand} from '../stage/math.ts'
 import type {Pt} from './route.ts'
 import type {Stage} from './night.ts'
+import {piers,lanterns as waterside} from './quayside.ts'
 import {lanterns} from './station.ts'
 
 const core=/* glsl */`
@@ -137,6 +138,12 @@ export function snowdrift(stage:Stage){
 
 export function lamplight(stage:Stage){
   const b=new Sparks(stage,1200,false)
+  for(const span of piers)for(const [x,y,z] of waterside(span)){
+    const p:Pt=[x,y,z+.437]
+    b.dot(p,5.266,candle,.315,aura)
+    b.dot(p,2.148,0xffc16b,.53)
+    b.dot(p,1.266,0xffeda3,.29,star,.09)
+  }
   for(const [i,p] of lanterns().entries()){
     b.dot(p,i?4.31:8.62,candle,i?.314:.257,aura)
     b.dot(p,i?1.07:2.56,0xffd583,i?.66:.54)

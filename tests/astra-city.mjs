@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {PerspectiveCamera,Vector3} from 'three'
+import {piers,embankment,lanterns as harbourLights,moorings,terrace} from '../src/astra/quayside.ts'
 import {terminal,through,clearance,lanterns} from '../src/astra/station.ts'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
@@ -58,6 +59,22 @@ test('The express enters the vaulted hall during the breach and has a clear line
     place(camera,frame/60,16/9)
     const {x,y,z}=new Vector3(...lanterns()[0]).project(camera)
     assert(Math.abs(x)<.96&&Math.abs(y)<.96&&Math.abs(z)<1)
+  }
+})
+
+test('Harbour lamps sit on their posts and the two landings are clear',()=>{
+  for(const span of piers){
+    const b=new Build()
+    embankment(b,span)
+    const lamps=new Set()
+    for(let i=0;i<b.xyz.length;i+=3){
+      if(b.pigment[i*4/3+3]===4&&b.xyz[i+1]>5)lamps.add(b.xyz[i])
+    }
+    for(const [x,,z] of harbourLights(span)){
+      assert.equal(z,terrace(span)+1.583)
+      assert(moorings.every(v=>Math.abs(x-v)>6))
+      for(const dir of [-1,1])assert(lamps.has(x+dir*.697/2))
+    }
   }
 })
 

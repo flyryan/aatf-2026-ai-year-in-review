@@ -1,6 +1,7 @@
 import {rand,mix} from '../stage/math.ts'
 import {Build,blue,metal,snow,masonry,light,slate,windowBay,inlay,pathSnow,fir,copper,gold,lamp,iron,type Surface} from './build.ts'
 import {rail,type Pt} from './route.ts'
+import {embankment,piers,roofs,terrace} from './quayside.ts'
 import {station} from './station.ts'
 
 const brick=masonry(0x66566a)
@@ -85,7 +86,8 @@ function house(b:Build,x:number,y:number,z:number,w:number,d:number,floors:numbe
       b.box(a,(ht+top)*.5,bt,1.14,ht-top,1.43,chimney)
       b.box(a,ht,bt,1.35,.42,1.69,chalk,snow)
     }
-    if(r(27)<.84)for(let j=-.31;j<=.32;j+=.31){
+    if(z<-345&&y<1.9)roofs(b,x,top,z,w,d,attic,id)
+    else if(r(27)<.84)for(let j=-.31;j<=.32;j+=.31){
       const a=x+w*.433,bt=z+d*j,Y=top+.287*attic
       b.box(a,Y,bt,2.01,2.16,1.84,shade)
       b.box(a+1.04,Y,bt,.085,2.01,1.73,windowBay(color,id+Math.round(j*10)))
@@ -169,9 +171,10 @@ export function* town(){
       if(b.indices.length)yield b
     }
   }
-  for(let j=0;j<3;j++)for(let chunk=-112;chunk<364;chunk+=120){
+  for(let j=0;j<3;j++)for(const chunk of piers){
     const b=new Build()
-    const water=-363-j*33+11*Math.sin(chunk/74)
+    const water=terrace(chunk,j)
+    if(j===0)embankment(b,chunk)
     b.box(chunk+60,-1,water-16,120,5,32,slate,snow)
     for(let i=0;i<9;i++){
       const x=chunk+i*13.33+6.66
