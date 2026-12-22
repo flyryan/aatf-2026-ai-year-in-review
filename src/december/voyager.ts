@@ -1,6 +1,6 @@
 import {type Set,type C,text,paint,bolt,line,oval,rect,TAU,rand,spot,tint,brass,enamel,
   cyan,edge,gold,pearl,cover,locate,spin,cabinet,steel,ease,halo,sparkle,dissolve} from './stage.ts'
-import {distance,pitch,pickup,star} from './departure.ts'
+import {distance,pitch,pickup,star,produced,finish,span} from './departure.ts'
 
 function pass(c:C,t:number){
   const ink='#182a37'
@@ -41,7 +41,7 @@ function pass(c:C,t:number){
 }
 function strip(c:C,t:number,fast:boolean){
   const d=distance(t,fast),color=fast?gold:cyan
-  c.save();c.translate(0,fast?132:-45)
+  c.save();c.translate(0,fast?132:-62)
   text(c,fast?'Optimized by GPT-Ada':'Astra in Codex',-295,-65,32,color,'700 Gotham','left',530)
   rect(c,-303,-47,606,94,9,brass(c,-48,48),3,edge)
   rect(c,-296,-40,592,80,5,'#071421',2,edge)
@@ -64,6 +64,17 @@ function strip(c:C,t:number,fast:boolean){
   line(c,[-290,-28],[290,-28],1.3,'#a2bed6bf')
   c.restore()
   for(const x of [-322,322])spin(c,x,0,26,d/24,6)
+  // What the row has delivered since the doors opened.
+  const n=produced(t,fast),base=span/1.3
+  rect(c,-303,55,606,17,8,'#071421',2.4,'#b28449')
+  if(n>1){
+    c.save();c.clip(rect(c,-300,58,600,11,5,null))
+    c.fillStyle=color;c.fillRect(-300,58,Math.min(n,base),11)
+    if(n>base){c.fillStyle='#ff9b4a';c.fillRect(-300+base,58,n-base,11)}
+    c.restore()
+    dissolve(c,1-ease(finish-.05,finish+.2,t),()=>halo(c,-300+n,63,26,22,fast?'gold':'cyan'))
+  }
+  line(c,[-300+base,51],[-300+base,76],2.4,pearl)
   c.restore()
 }
 function gate(c:C,t:number){
@@ -122,9 +133,16 @@ export function voyager(s:Set){
   rect(c,-356,-266,712,530,14,'#0d1d2a',4,'#c19356')
   if(t>3.6){
     strip(c,t,false);strip(c,t,true)
-    text(c,'Similar response time',0,231,30,pearl,'700 Jet','center')
-    text(c,'Tokens per second',0,-208,42,pearl,'900 Gotham','center',601)
-    line(c,[-280,-177],[280,-177],2,'#e2bd72ba')
+    text(c,'Similar response time',0,244,27,pearl,'700 Jet','center')
+    // Carry the first row's total down to the second, where the extra
+    // tokens run on past it.
+    dissolve(c,ease(finish-.3,finish+.12,t),()=>{
+      const x=-300+span/1.3
+      for(let y=16;y<186;y+=10)if(y<26||y>66)line(c,[x,y],[x,y+5],2,'#fff0c2c4')
+      text(c,'30%+ more',303,58,33,'#ffa45c','900 Gotham','right')
+    })
+    text(c,'Tokens per second',0,-215,42,pearl,'900 Gotham','center',601)
+    line(c,[-280,-192],[280,-192],2,'#e2bd72ba')
   }
   if(t<5)gate(c,t)
   c.restore()
