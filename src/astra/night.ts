@@ -58,7 +58,9 @@ const turn=new Matrix4().makeScale(1,-1,1)
 export class Night implements Stage{
   readonly canvas=document.createElement('canvas')
   readonly scene=new Scene()
-  readonly camera=new PerspectiveCamera(55,1,.08,900)
+  // The only foreground snow disappears by 1.3 metres. Spending less
+  // precision there separates the saloon windows 100 metres away.
+  readonly camera=new PerspectiveCamera(55,1,.65,900)
   readonly uniforms=uniformSet()
   readonly renderer:WebGLRenderer
   private reflection=new PerspectiveCamera()
