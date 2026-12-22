@@ -2,6 +2,7 @@ import {DoubleSide,Matrix4,Mesh,ShaderMaterial} from 'three'
 import {smooth} from '../stage/math.ts'
 import {singer} from './body.ts'
 import {skin,Swim} from './swim.ts'
+import {answer,skyCoat} from './constellation.ts'
 import {common} from './palette.ts'
 import {decay,hits} from './cues.ts'
 import type {Stage} from './night.ts'
@@ -14,9 +15,16 @@ varying vec3 world;
 varying vec3 nrm;
 varying vec3 station;
 uniform mat4 shoulders;
+uniform float lid;
 void main(){
   origin=position;
   station=guide.xyz;
+  if(guide.x>=6.){
+    float blink=lid*(guide.x<6.5?.84:.932);
+    float y=.405+sin((position.x-3.85)*2.)*.034;
+    origin.y=mix(position.y,y,blink);
+    origin.z-=sign(position.z)*blink*(guide.x<6.5?.023:.056);
+  }
   mat4 pose=follow(guide.w);
   world=(pose*vec4(origin,1.)).xyz;
   nrm=normalize(mat3(pose)*normal);
@@ -37,6 +45,7 @@ void main(){
 
 const fragmentShader=/* glsl */`
 ${common}
+${answer}
 varying vec3 origin;
 varying vec3 world;
 varying vec3 nrm;
@@ -61,7 +70,7 @@ void main(){
   int id=int(station.x+.5);
   float u=station.y,a=station.z;
   float x=origin.x,h=origin.y,z=abs(origin.z);
-  float facing=abs(dot(n,v));
+  float facing=min(1.,abs(dot(n,v)));
   float edge=1.-facing;
   float outline=pow(edge,3.4);
   float tail=smoothstep(2.19,6.23,-x);
@@ -170,6 +179,11 @@ void main(){
       (lead*.49+.041)*(1.+wave)*(.42+edge*.43+fin*.126);
     c+=fin*.074*vec3(.521,.829,1.)*trilling;
     c+=tail*.03*cyan;
+    float wavefront=reply(time,x);
+    float stripe=pow(max(0.,cos(a*32.-.717)),6.);
+    c+=wavefront*(.072+.35*flute*stripe+.16*fin)*cream;
+    c+=wavefront*rim*(outline*.42+.087);
+    c+=flute*stripe*(.022+.059*sin(.92*x+time*3.45))*cyan;
   }
   if(id>=6){
     float eyelid=1.-lid;
@@ -192,6 +206,7 @@ export class Singer{
     this.mesh=new Mesh(singer(),new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide}))
     this.mesh.frustumCulled=false
     stage.scene.add(this.mesh)
+    skyCoat(this)
   }
   draw(t:number,low:boolean){
     this.mesh.visible=t>=hits.breach[0]-.05
@@ -199,7 +214,7 @@ export class Singer{
     this.swim.pose(t)
     const u=this.uniforms
     u.shoulders.value.copy(this.swim.bones[0]).invert()
-    u.lid.value=smooth(36.02,36.13,t)*(1-smooth(36.158,36.32,t))
+    u.lid.value=smooth(36.849,36.996,t)*(1-smooth(37.055,37.278,t))
     u.voice.value=decay(t,hits.song,.62)*(low?.54:1)
     this.swim.send(u.whale.value,[.5,0,0])
   }

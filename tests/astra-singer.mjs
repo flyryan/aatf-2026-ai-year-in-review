@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {Vector3,PerspectiveCamera} from 'three'
 import {Swim,size,leading} from '../src/astra/swim.ts'
 import {singer,eye,jointCount,axle,finBase,finLength,finRest} from '../src/astra/body.ts'
+import {constellations} from '../src/astra/constellation.ts'
 import {breach} from '../src/astra/current.ts'
 import {point,place} from '../src/astra/route.ts'
 import {hits} from '../src/astra/cues.ts'
@@ -39,6 +40,23 @@ test('The compact whale has closed outward shells, even at the tips after quanti
   assert(Math.abs(volumes.get(1)-volumes.get(2))<1e-6)
   assert(eye.z>1&&eye.x>3.2)
   mesh.dispose()
+})
+
+test('A seek rebuilds the same sky on both fins without crossing the eyes',()=>{
+  const whale=singer(),sky=constellations(whale),copy=constellations(whale)
+  const {position,guide,seed}=sky.attributes
+  assert(position.count>20000&&position.count<45000)
+  assert.deepEqual(seed.array,copy.attributes.seed.array)
+  assert.deepEqual(position.array,copy.attributes.position.array)
+  const seen=new Set()
+  for(let i=0;i<position.count;i++){
+    const part=guide.getX(i)
+    seen.add(part)
+    assert(guide.getW(i)>=0&&guide.getW(i)<=jointCount-1)
+    if(!part)assert(Math.hypot(position.getX(i)-eye.x,position.getY(i)-eye.y)>.355)
+  }
+  assert.deepEqual([...seen],[0,1,2,3,4])
+  whale.dispose();sky.dispose();copy.dispose()
 })
 
 test('The first part of the whale to touch the water meets all five lights',()=>{
