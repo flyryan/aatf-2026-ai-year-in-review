@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Production plan
 
-The timed script runs **29:44**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
+The timed script runs **30:08**. Give viewers time to read each headline and follow the action. Opening the sources or playing the puzzle pauses the clock. [Watch through September](../AATF-2026-September.html).
 
 Start with a single desk and keep returning to it. Each time, let the reader recognize a job, a question or an object from an earlier month. The changes will be easier to feel when the view stays familiar.
 
@@ -191,7 +191,7 @@ Build speed toward the interview. Let the room go quiet when the television goes
 
 [Read the November outline](2026-outline.md#november)
 
-### 25:40–29:16 · December · GPT-6.3 Astra could follow picture and sound together
+### 25:40–29:40 · December · GPT-6.3 Astra could follow picture and sound together
 
 > Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.
 

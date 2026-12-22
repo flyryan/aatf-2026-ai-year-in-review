@@ -2,8 +2,8 @@
   "start": 1540,
   "bpm": 150,
   "beats": 4,
-  "bars": 135,
-  "duration": 216,
+  "bars": 150,
+  "duration": 240,
   "through": "2026-12-21",
   "slots": [
     {
@@ -78,15 +78,15 @@
       "id": "edit",
       "start": 44.8,
       "bar": 28,
-      "bars": 3,
+      "bars": 5,
       "option": 23,
       "day": "8",
-      "hold": 2.96
+      "hold": 6.9
     },
     {
       "id": "planet",
-      "start": 49.6,
-      "bar": 31,
+      "start": 52.8,
+      "bar": 33,
       "bars": 4,
       "option": 6,
       "day": "8",
@@ -94,8 +94,8 @@
     },
     {
       "id": "waymo",
-      "start": 56,
-      "bar": 35,
+      "start": 59.2,
+      "bar": 37,
       "bars": 4,
       "option": 13,
       "day": "10",
@@ -103,8 +103,8 @@
     },
     {
       "id": "astra",
-      "start": 62.4,
-      "bar": 39,
+      "start": 65.6,
+      "bar": 41,
       "bars": 36,
       "option": 8,
       "day": "11",
@@ -112,8 +112,8 @@
     },
     {
       "id": "scanner",
-      "start": 120,
-      "bar": 75,
+      "start": 123.2,
+      "bar": 77,
       "bars": 4,
       "option": 20,
       "day": "12",
@@ -121,8 +121,8 @@
     },
     {
       "id": "constants",
-      "start": 126.4,
-      "bar": 79,
+      "start": 129.6,
+      "bar": 81,
       "bars": 3,
       "option": 16,
       "day": "12",
@@ -130,8 +130,8 @@
     },
     {
       "id": "jalapeno",
-      "start": 131.2,
-      "bar": 82,
+      "start": 134.4,
+      "bar": 84,
       "bars": 4,
       "option": 2,
       "day": "14",
@@ -139,17 +139,17 @@
     },
     {
       "id": "lyria",
-      "start": 137.6,
-      "bar": 86,
-      "bars": 4,
+      "start": 140.8,
+      "bar": 88,
+      "bars": 6,
       "option": 17,
       "day": "15",
-      "hold": 4.92
+      "hold": 8.9
     },
     {
       "id": "agents",
-      "start": 144,
-      "bar": 90,
+      "start": 150.4,
+      "bar": 94,
       "bars": 4,
       "option": 11,
       "day": "15",
@@ -157,35 +157,35 @@
     },
     {
       "id": "espresso",
-      "start": 150.4,
-      "bar": 94,
-      "bars": 3,
+      "start": 156.8,
+      "bar": 98,
+      "bars": 5,
       "option": 15,
       "day": "16",
-      "hold": 3.9
+      "hold": 6.9
     },
     {
       "id": "grants",
-      "start": 155.2,
-      "bar": 97,
-      "bars": 3,
+      "start": 164.8,
+      "bar": 103,
+      "bars": 6,
       "option": 21,
       "day": "17",
-      "hold": 3.38
+      "hold": 8.2
     },
     {
       "id": "oversight",
-      "start": 160,
-      "bar": 100,
-      "bars": 4,
+      "start": 174.4,
+      "bar": 109,
+      "bars": 6,
       "option": 14,
       "day": "18",
-      "hold": 4.51
+      "hold": 8.4
     },
     {
       "id": "resignation",
-      "start": 166.4,
-      "bar": 104,
+      "start": 184,
+      "bar": 115,
       "bars": 3,
       "option": 22,
       "day": "18",
@@ -193,17 +193,17 @@
     },
     {
       "id": "bsd",
-      "start": 171.2,
-      "bar": 107,
-      "bars": 4,
+      "start": 188.8,
+      "bar": 118,
+      "bars": 8,
       "option": 4,
       "day": "19",
-      "hold": 4.66
+      "hold": 11.6
     },
     {
       "id": "wedding",
-      "start": 177.6,
-      "bar": 111,
+      "start": 201.6,
+      "bar": 126,
       "bars": 3,
       "option": 18,
       "day": "20",
@@ -211,8 +211,8 @@
     },
     {
       "id": "claude",
-      "start": 182.4,
-      "bar": 114,
+      "start": 206.4,
+      "bar": 129,
       "bars": 3,
       "option": 3,
       "day": "21",
@@ -220,8 +220,8 @@
     },
     {
       "id": "pretraining",
-      "start": 187.2,
-      "bar": 117,
+      "start": 211.2,
+      "bar": 132,
       "bars": 4,
       "option": 32,
       "day": "21",
@@ -229,8 +229,8 @@
     },
     {
       "id": "wait",
-      "start": 193.6,
-      "bar": 121,
+      "start": 217.6,
+      "bar": 136,
       "bars": 4,
       "option": 5,
       "day": "21",
@@ -238,8 +238,8 @@
     },
     {
       "id": "voyager",
-      "start": 200,
-      "bar": 125,
+      "start": 224,
+      "bar": 140,
       "bars": 6,
       "option": 1,
       "day": "21",
@@ -247,8 +247,8 @@
     },
     {
       "id": "cosmos",
-      "start": 209.6,
-      "bar": 131,
+      "start": 233.6,
+      "bar": 146,
       "bars": 4,
       "option": 47,
       "day": "21",

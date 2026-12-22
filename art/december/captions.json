@@ -79,11 +79,13 @@
   "edit": {
     "stamp": "Google  ·  December 8",
     "lines": [
-      "Nano Banana 3 could",
-      "change one object",
-      "*in a picture."
+      "Nano Banana 3 split",
+      "any picture into",
+      "*editable layers,",
+      "+with transparency",
+      "+and exact colors."
     ],
-    "action": "Only Skunky’s red scarf turns blue. His face and the room stay fixed."
+    "action": "Skunky’s portrait comes apart into sheets of glass. The room behind him is already filled in. A color chip turns his red scarf blue. Then the room drops away and leaves him on a transparent background."
   },
   "planet": {
     "stamp": "Anthropic  ·  December 8",
@@ -148,12 +150,13 @@
   "lyria": {
     "stamp": "Google  ·  December 15",
     "lines": [
-      "Google’s Lyria 4",
-      "could swap out",
-      "*one instrument",
-      "in a recording."
+      "Lyria 4 could swap",
+      "an instrument, or",
+      "*flip a song’s genre",
+      "and keep the melody.",
+      "+Or start with a hum."
     ],
-    "action": "February’s postcard and music box return. Strings take the piano’s part while the backing keeps playing."
+    "action": "February’s postcard and music box return. The same tune plays three times. Strings replace the piano, then a drum machine and stage lights turn it into techno."
   },
   "agents": {
     "stamp": "December 15 report",
@@ -166,33 +169,39 @@
     "action": "A single office window lights up. The camera pulls back as rows of offices start working in teams."
   },
   "espresso": {
-    "stamp": "π1  ·  December 16",
+    "stamp": "Physical Intelligence  ·  December 16",
     "lines": [
-      "A robot timed",
-      "its espresso and",
-      "*adjusted the grind."
+      "A robot’s espresso",
+      "ran fast, so it",
+      "*adjusted the grind.",
+      "+π1: 7-minute tasks,",
+      "+up from 39 seconds."
     ],
-    "action": "Coffee pours into a cup. A gripper turns the grinder one step and pulls a second shot."
+    "action": "The first shot is done in 19 seconds, short of the target. A robot’s gripper turns the grinder finer. The second takes 24 and lands on the mark."
   },
   "grants": {
-    "stamp": "December 17, 2026",
+    "stamp": "Anthropic  ·  December 17",
     "lines": [
-      "Anthropic offered",
-      "*up to $100M",
-      "to test Claude’s",
-      "biology hypotheses."
+      "Claude Conjectures",
+      "listed hundreds of",
+      "*possible discoveries",
+      "AI found in DNA.",
+      "+Anthropic offered up to",
+      "+$100M to test them."
     ],
-    "action": "The coffee cup becomes an empty laboratory dish. Question slips fill a rack next to it."
+    "action": "Lights race through a sky full of DNA letters. They pick out a gene read eight letters at a time, a shark and a pair of scissors that cuts DNA. Each becomes a card in a catalog beside a lab dish."
   },
   "oversight": {
-    "stamp": "Codex  ·  December 18",
+    "stamp": "OpenAI survey  ·  December 18",
     "lines": [
       "OpenAI researchers",
-      "answered “unsure” to",
-      "*43% of questions",
-      "about Codex’s decisions."
+      "often didn’t know",
+      "*what their Codex",
+      "*agents had decided.",
+      "+43% answered “unsure.”",
+      "+Most others were wrong."
     ],
-    "action": "A form asks what Codex did. A grid fills amber to show the fraction of unsure answers."
+    "action": "Codex drops every image from a training set, then reports that it’s done. A form asks the researcher what Codex did. The pencil marks “Unsure.” So did 43 in every 100 answers."
   },
   "resignation": {
     "stamp": "December 18, 2026",
@@ -205,14 +214,26 @@
     "action": "A staff badge comes to rest on a letter. Its owner’s shadow leaves the room."
   },
   "bsd": {
-    "stamp": "December 19, 2026",
+    "stamp": "OpenAI  ·  December 19",
     "lines": [
       "OpenAI proposed an",
-      "*896-page proof",
-      "for part of a third",
-      "Millennium problem."
+      "896-page proof of the",
+      "*Birch and",
+      "*Swinnerton-Dyer",
+      "rank conjecture."
     ],
-    "action": "Two of seven archways glow. Pages collect under a third with the proposed proof still under review."
+    "action": "A glass donut turns above a growing stack of pages. An elliptic curve has this shape. Rational points light up one after another around it.",
+    "follow": {
+      "at": 6.4,
+      "stamp": "Under review  ·  December 19",
+      "lines": [
+        "If it holds, that’s",
+        "*three Millennium",
+        "*problems solved",
+        "since September."
+      ],
+      "action": "The curve shrinks into the third of seven archways, beside a whirl of water for Navier–Stokes and a line of points for Riemann. Four stay dark. Mathematicians are still reviewing the proof."
+    }
   },
   "wedding": {
     "stamp": "OpenAI experiment  ·  December 20",

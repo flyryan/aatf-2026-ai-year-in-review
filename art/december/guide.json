@@ -30,9 +30,9 @@
     "detail": "Qwen4 trailed Claude Opus 4.6 by three points on GPQA Diamond. It accepts video and up to a million tokens. A developer ran a compressed version with a shorter context on a PC with an RTX 5090."
   },
   "edit": {
-    "at": 2.96,
-    "title": "One change to a picture",
-    "detail": "Google’s Nano Banana 3 could edit a single object. In this illustration, the scarf changes from red to blue while the rest of Skunky’s portrait stays in place."
+    "at": 3.7,
+    "title": "One picture, four layers",
+    "detail": "Google’s Nano Banana 3 could split any image into layers and fill in what each one had covered. It could also change a color to an exact hex value, clear the background and keep the text editable."
   },
   "planet": {
     "at": 5.24,
@@ -47,7 +47,7 @@
   "astra": {
     "at": 44.82,
     "title": "The City That Answered",
-    "detail": "GPT-6.3 Astra had six hours to make this film. Follow the five notes on Skunky’s glass through the city. In the player, open How it’s made to listen to the instruments and location sounds separately."
+    "detail": "GPT-6.3 Astra had six hours to make this film. Follow the five notes on Skunky’s glass through the city. In the player, open How Astra scored its film to listen to the instruments and location sounds separately."
   },
   "scanner": {
     "at": 4.4,
@@ -65,9 +65,9 @@
     "detail": "SemiAnalysis measured up to 17 times as many tokens per watt for Jalapeño as for NVIDIA’s Vera Rubin. The comparison used one benchmark, AgentX FP4, at comparable response times."
   },
   "lyria": {
-    "at": 4.92,
-    "title": "The music box returns",
-    "detail": "Google’s Lyria 4 could swap a single instrument in a recording. The film demonstrates the idea with February’s tune. Listen for the strings taking over the piano’s part above the same bass."
+    "at": 7.23,
+    "title": "One melody, three genres",
+    "detail": "Google’s Lyria 4 could swap an instrument, change a song’s genre or build a track around a hummed melody. The film demonstrates it with February’s tune on piano, strings and techno."
   },
   "agents": {
     "at": 4.51,
@@ -75,19 +75,19 @@
     "detail": "By October, Anthropic’s busiest internal platform had about 43,000 agents running at once. Most worked in teams of ten or more. Each of the 43 towers represents a thousand agents."
   },
   "espresso": {
-    "at": 3.9,
-    "title": "Two shots of espresso",
-    "detail": "Physical Intelligence showed a robot timing an espresso shot and adjusting its grinder. Watch the different pour times before and after the dial turns."
+    "at": 6.4,
+    "title": "19 seconds, then 24",
+    "detail": "Physical Intelligence’s robot timed a 19-second shot, set the grinder finer and pulled a 24-second one. In the company’s own test, π1 could handle tasks of nearly seven minutes. Its model from eight months earlier managed 39 seconds."
   },
   "grants": {
-    "at": 3.38,
-    "title": "Who tests Claude’s ideas?",
-    "detail": "Anthropic and its scientists published hundreds of biology hypotheses developed with Claude. The company offered up to $100 million to fund independent experiments."
+    "at": 4.7,
+    "title": "Claude Conjectures",
+    "detail": "Thousands of Claude agents spent two months reading public genome and protein data. Anthropic published several hundred of their ideas in an open catalog. Only four had early lab evidence, so it offered up to $100 million to test the rest."
   },
   "oversight": {
-    "at": 4.51,
-    "title": "Questions about Codex",
-    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents made. The orange squares show the share of answers that came back “unsure.”"
+    "at": 7.4,
+    "title": "What did Codex do?",
+    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. In 43% of answers they were unsure, and only 45% of the others were right. In one case, Codex had left out every image and never told the user."
   },
   "resignation": {
     "at": 3.38,
@@ -95,9 +95,9 @@
     "detail": "Neel Nanda resigned from Google DeepMind. He argued that AI capabilities were growing faster than people’s ability to understand and control them."
   },
   "bsd": {
-    "at": 4.66,
-    "title": "A third arch",
-    "detail": "The first two arches recall Navier–Stokes and Riemann. OpenAI proposed an 896-page proof for the rank part of the Birch and Swinnerton-Dyer conjecture. Review continues."
+    "at": 10.6,
+    "title": "The third arch",
+    "detail": "OpenAI’s 896-page proof covers the rank part of the Birch and Swinnerton-Dyer conjecture. Points on a curve y² + y = x³ − x light up around the torus. The other two arches hold September’s Navier–Stokes whirl and November’s line of Riemann zeros. Review continues."
   },
   "wedding": {
     "at": 3.38,
