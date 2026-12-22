@@ -330,9 +330,9 @@
   "pizza": {
     "stamp": "UK trial  ·  November 27",
     "lines": [
-      "An AI agent",
-      "bought pizza by",
-      "*bank transfer."
+      "An agent bought",
+      "*nine pizzas",
+      "by bank transfer."
     ],
     "action": "One margherita fills an open carton. Eight more boxes land in two stacks behind it."
   },

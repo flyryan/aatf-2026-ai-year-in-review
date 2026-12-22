@@ -124,6 +124,6 @@ test('Quick headlines identify the subject even with the small date line hidden'
     hydrogen:/Google.*Gemini 4 Hydrogen/,neon:/Gemini 4 Neon.*Carbon/,
     unforced:/Alpöge and Tristan Buckmaster/,orbit:/FCC.*SpaceX/,
     request:/Claude.*CPU time/,record:/Tidal.*AI-generated/,
-    pizza:/AI agent.*bank transfer/,lab:/AI.*chemists/
+    pizza:/agent.*nine pizzas.*bank transfer/,lab:/AI.*chemists/
   }))assert.match(script(cards[id]),subject,id)
 })

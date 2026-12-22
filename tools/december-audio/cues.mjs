@@ -8,10 +8,14 @@ import {vane} from '../../src/december/board.ts'
 import {plates} from '../../src/december/night.ts'
 import {advance} from '../../src/december/archive.ts'
 import {sockets,turnOn} from '../../src/december/measure.ts'
-import {towers} from '../../src/december/windows.ts'
+import {towers,flights} from '../../src/december/windows.ts'
 import {pulls} from '../../src/december/brewer.ts'
-import {arrival,order,square} from '../../src/december/inquiry.ts'
-import {strikes} from '../../src/december/arches.ts'
+import {marks} from '../../src/december/layers.ts'
+import {flips} from '../../src/december/music.ts'
+import {arrival,landing,order,square,drop,job,dropped} from '../../src/december/inquiry.ts'
+import {drawn} from '../../src/december/genome.ts'
+import {strikes,rise} from '../../src/december/arches.ts'
+import {found,count} from '../../src/december/donut.ts'
 import {foldProgress} from '../../src/december/fold.ts'
 import {service} from '../../src/december/schedule.ts'
 import {pitch,pickup,distance} from '../../src/december/departure.ts'
@@ -45,9 +49,12 @@ const cue={at,end,beat,bar,hz,travel,feet,flash,
   survey:plates.map(p=>p.at),
   chips:list(sockets,i=>turnOn(i)+.062),
   windows:towers.map(({x,start,main})=>[start,x,main]),
-  pulls, questions:order.map((_,i)=>arrival(i)+.763),
+  landings:flights(1920,1080).map(f=>[f.end,f.to.x]),
+  layers:marks,flips,
+  pulls, questions:order.map((_,i)=>arrival(i)+landing), drawn, drop,
+  job,dropped,
   answers:list(100,i=>square(i).u+.145),
-  arches:strikes.map(s=>s+.19),
+  arches:strikes.map(s=>s+.19), rise, points:list(count,found),
   creases:list(4,i=>when(t=>foldProgress(t)[i]>.68)),
   down:when(t=>service(t,false).blade>.998),
   halted:when(t=>service(t,false).x>126.99),

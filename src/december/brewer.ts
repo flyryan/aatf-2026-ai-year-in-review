@@ -1,25 +1,31 @@
 import {type C,type Set,TAU,edge,brass,pearl,cyan,gold,pen,paint,line,text,tint,oval,rect,dissolve,
   halo,indicator,specks,steel,enamel,spot,bench,camera,locate,bolt,pulse,windowed,ease,mix,track,rand,mod} from './stage.ts'
 
-export const pulls=[[.32,1.23],[2.74,4.16]] as const
+// Both shots run on one clock, 12.4 film seconds to the second.
+export const seconds=[19,24] as const
+export const pulls=[[.42,.42+19/12.4],[4.28,4.28+24/12.4]] as const
+export const clock=(t:number)=>{
+  const i=t<3.75?0:1,[a,b]=pulls[i]
+  return {shot:i,value:Math.round(seconds[i]*Math.min(1,Math.max(0,(t-a)/(b-a)))),done:t>=b}
+}
 export function brew(t:number){
   return {
-    grip:windowed(t,1.39,1.72,2.31,2.52),
-    reach:windowed(t,.84,1.44,2.52,2.97),
-    dial:ease(1.78,2.27,t),
-    cups:ease(1.4,2.56,t),
+    grip:windowed(t,2.74,3.04,3.66,3.86),
+    reach:windowed(t,2.06,2.78,3.86,4.3),
+    dial:ease(3.1,3.6,t),
+    cups:ease(2.75,3.92,t),
     pressure:pulls.reduce((n,[a,b])=>n+windowed(t,a-.19,a+.02,b-.17,b+.05),0)
   }
 }
 function beans(c:C,t:number){
-  c.save();c.translate(158,-197);c.scale(.934,.934)
+  c.save();c.translate(261,-164);c.scale(.8,.8)
   paint(c,'M-102 -102 L-84 -12 Q-83 19 -52 39 H52 Q83 21 84 -12 L102 -102Z','#acc6ccbb',4,edge)
   for(let j=0;j<6;j++){
     const y=25-j*21
     const n=j===0?5:j+6
     for(let i=0;i<n;i++){
       const r=rand(i*23+j*11)
-      const shake=Math.sin(53*t+i)*1.7*pulse(t,2.43,.24)
+      const shake=Math.sin(53*t+i)*1.7*pulse(t,3.75,.26)
       const x=(i-(n-1)*.5)*(j>3?15:17)+r*7-3
       c.save();c.translate(x,y+shake+r*7);c.rotate(i*3.75+4.72*j)
       oval(c,0,0,16,9,tint(c,0,-9,0,9,'#b67a48','#643223','#331e19'),0,2,'#22141b')
@@ -35,30 +41,43 @@ function beans(c:C,t:number){
   rect(c,-24,-137,48,20,9,enamel(c,-137,-115),3,edge)
   c.restore()
 }
+// The needle counts each shot against the time the robot was asked to hit.
+const sweep=(n:number)=>2.43+4.3*n/32
 function gauge(c:C,t:number,p:number){
-  c.save();c.translate(-117,-170)
-  oval(c,0,0,95,95,brass(c,-74,94),0,4,edge)
-  oval(c,0,0,81,81,tint(c,0,-87,0,81,'#d0a76f','#fff6d5','#ffe5b5'),0,5,edge)
-  for(let i=0;i<36;i++){
-    const a=2.4+4.62*i/35
-    const r=i%5?63:55
-    line(c,[r*Math.cos(a),r*Math.sin(a)],[71*Math.cos(a),71*Math.sin(a)],i%5?2:4,i>26?'#ad472c':edge)
+  const {shot,value,done}=clock(t),[a,b]=pulls[shot]
+  const u=Math.min(1,Math.max(0,(t-a)/(b-a)))
+  const angle=sweep(seconds[shot]*u*(shot?1:1-ease(3.3,3.72,t)))+p*.018*Math.cos(t*52)
+  c.save();c.translate(-117,-186)
+  oval(c,0,0,113,113,brass(c,-92,112),0,4,edge)
+  oval(c,0,0,99,99,tint(c,0,-105,0,99,'#d0a76f','#fff6d5','#ffe5b5'),0,5,edge)
+  const band=new Path2D();band.arc(0,0,82,sweep(23),sweep(27))
+  paint(c,band,null,21,'#2b8d63')
+  for(let i=0;i<=32;i++){
+    const q=sweep(i),r=i%5?76:68
+    line(c,[r*Math.cos(q),r*Math.sin(q)],[90*Math.cos(q),90*Math.sin(q)],i%5?2:4,edge)
   }
-  text(c,'TIME',0,40,20,'#39221d','700 Jet','center')
-  const phase=pulls.reduce((n,[a,b])=>n+ease(a,b,t)*(1-ease(b+.2,b+.6,t)),0)
-  const angle=2.43+phase*mix(2.3,3.93,ease(1.5,2.6,t))+p*.024*Math.cos(t*52)
   c.save();c.rotate(angle)
-  pen(c,[[-16,-5],[67,0],[-16,6]],'#c83522',2,'#681b15')
-  c.restore();bolt(c,0,0,10,angle)
+  pen(c,[[-18,-6],[80,0],[-18,7]],'#c83522',2,'#681b15')
+  c.restore();bolt(c,0,0,11,angle)
+  text(c,'TARGET',0,58,20,'#1f6d4b','700 Jet','center')
+  c.restore()
+  // The readout keeps the first result up until the next cup is in place.
+  const good=shot===1&&done,bad=shot===0&&done
+  c.save();c.translate(76,-186)
+  rect(c,-68,-58,150,112,15,enamel(c,-58,54),3.4,edge)
+  rect(c,-59,-49,132,68,9,'#06151e',2.4,'#0b0e14')
+  text(c,value+'s',8,4,54,good?'#8ff5bd':bad?'#ff9270':pearl,'700 Jet','center')
+  text(c,good?'On target':bad?'Too fast':'Shot '+(shot+1),7,44,21,good?'#8ff5bd':bad?'#ffb08f':pearl,'700 Gotham','center',134)
+  if(good)dissolve(c,.6*pulse(t,b+.06,.3),()=>halo(c,8,-15,150,110,'cyan'))
   c.restore()
 }
 function grinder(c:C,t:number){
   const {reach,grip,dial}=brew(t)
-  c.save();c.translate(160,-68)
+  c.save();c.translate(262,-52);c.scale(.86,.86)
   rect(c,-111,-105,218,356,32,enamel(c,-155,258),4,edge)
   rect(c,-100,-95,199,332,24,null,2,'#ffd89199')
-  text(c,'GRIND',0,106,26,pearl,'600 Jet','center')
-  indicator(c,0,157,14,windowed(t,1.86,2.21,2.95,3.57))
+  text(c,dial>.5?'FINER':'GRIND',0,127,30,dial>.5?'#8ff5bd':pearl,'700 Jet','center')
+  indicator(c,0,178,15,windowed(t,3.16,3.5,4.4,5))
   oval(c,0,4,88,87,brass(c,-86,93),0,4,edge)
   for(let i=-5;i<=5;i++){
     const angle=i*.247
@@ -149,26 +168,26 @@ function cup(c:C,t:number,i:number,pos:number){
 export function espresso(s:Set){
   const {w,h,c,t}=s
   const {pressure,cups}=brew(t)
-  const end=ease(3.86,5,t)
-  const z=track(t,[[-.3,1.5],[.4,1,-.1],[1.53,.93,.01],[2.1,.97,.013],[2.73,.93,-.03],[3.8,1.15,.49],[5.05,4.67,3.12]])
+  const end=ease(7.02,8.2,t)
+  const z=track(t,[[-.3,1.44],[.5,.94,-.07],[2,.915,.01],[3.3,.96,.02],[4.4,.915,0],[6.4,.96,.05],[7,1.12,.5],[8.25,4.67,3.12]])
   const dx=119*end*z,dy=14-91*end*z
   c.save();camera(s,z/.87,dx,dy)
   bench(s,'cafe',.737,174,.55,1.2)
   locate(s,.87)
   spot(c,-5,239,512,72,'#261220f2','#27132300')
-  rect(c,-287,-283,556,208,47,tint(c,0,-274,0,-75,'#a92f24','#ec6443','#a42b23','#68251e'),4,edge)
+  rect(c,-300,-316,520,241,47,tint(c,0,-307,0,-75,'#a92f24','#ec6443','#a42b23','#68251e'),4,edge)
   rect(c,-261,-130,51,362,12,steel(c,-130,221),3,edge)
   rect(c,0,-130,51,362,12,steel(c,-130,221),3,edge)
   rect(c,-264,-107,300,298,48,'#121e29',4,edge)
-  rect(c,-293,-96,559,34,8,brass(c,-96,-62),3,edge)
+  rect(c,-306,-96,532,34,8,brass(c,-96,-62),3,edge)
   rect(c,-197,-66,166,37,10,steel(c,-66,-28),4,edge)
   rect(c,-152,-31,66,28,8,brass(c,-30,-4),3,edge)
   rect(c,-131,-4,24,25,4,steel(c,-5,22),2,edge)
   rect(c,-76,-49,126,18,8,enamel(c,-49,-31),3,edge)
   gauge(c,t,pressure)
-  rect(c,-462,188,748,70,17,enamel(c,187,258),4,edge)
-  rect(c,-449,204,714,10,4,brass(c,203,216),1,edge)
-  for(const x of [-423,-393,215,246])bolt(c,x,235,6,x*.3)
+  rect(c,-462,188,856,70,17,enamel(c,187,258),4,edge)
+  rect(c,-449,204,822,10,4,brass(c,203,216),1,edge)
+  for(const x of [-423,-393,322,353])bolt(c,x,235,6,x*.3)
   rect(c,-457,185,542,19,5,steel(c,185,204),2,edge)
   for(let j=0;j<12;j++)rect(c,-443+mod(j*46-cups*264,524),196,18,5,2,edge)
   cup(c,t,0,-119-264*cups)

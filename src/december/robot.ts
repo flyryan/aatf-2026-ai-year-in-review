@@ -1,15 +1,18 @@
 import {type C,type Set,type Point,bench,camera,locate,dissolve,line,pen,spot,rect,tint,bolt,brass,
-  enamel,steel,halo,sparkle,indicator,paint,mix,ease,track,specks,windowed,edge} from './stage.ts'
-import {type Project,box,plane,lens,transform,seamless} from './space.ts'
+  enamel,steel,halo,sparkle,indicator,paint,mix,ease,sat,track,specks,windowed,edge} from './stage.ts'
+import {type Project,box,plane,lens,transform,seamless,faces} from './space.ts'
 import {lab} from '../november/finale/lab.ts'
 
 // One arm shuts the block away. With all three drawers closed nothing in
 // view gives the answer. A second arm has to remember it, take hold of the
 // right handle and pull. Its jaws and that handle share a contact frame.
 export const rest=136,pull=150
+// The runners stop the drawer while its back is still behind the cabinet's
+// face. Front, sides, floor and back stay one box at every distance.
+export const reach=178,deep=214,mouth=3
 export function pose(t:number){
   const away=ease(1.5,2.62,t)
-  const out=235*(ease(.08,.8,t)-ease(1.72,2.21,t)+ease(4.03,4.63,t))
+  const out=reach*(ease(.08,.8,t)-ease(1.72,2.21,t)+ease(4.03,4.63,t))
   const leave=ease(4.92,5.55,t)
   const drop=1-ease(.42,1.06,t)
   const store={
@@ -82,40 +85,109 @@ function gripper(c:C,p:Project,{x,y,z,grip:shut}:{x:number,y:number,z:number,gri
   c.restore()
 }
 const wood=['#efb065','#ac6034','#603727']
-function drawer(c:C,p:Project,i:number,out:number,inside?:()=>void){
-  const x=i*235,z=out+10
-  for(const b of [-1,1]){
-    const m=x+b*103
-    box(c,p,m-5,102,z,10,99,Math.min(z+2,196),wood,'#fbd07f','#4a2c23')
+const opening=(p:Project,x:number)=>plane(p,x-112,93,mouth,224,117)
+// The outline of a box on screen. Its corners are already in order around
+// any face, so the hull needs only a turn test.
+export function outline(points:Point[]){
+  const sorted=[...points].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+  const half=(list:Point[])=>{
+    const h:Point[]=[]
+    for(const q of list){
+      while(h.length>1){
+        const [a,b]=h.slice(-2)
+        if((b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0])>0)break
+        h.pop()
+      }
+      h.push(q)
+    }
+    return h.slice(0,-1)
   }
-  if(z>180)box(c,p,x-110,94,z-173,220,105,17,wood,'#ffd38e','#553635')
-  pen(c,planeFloor(p,x-101,178,z-4,202,Math.min(173,z)),'#6e3421')
-  inside?.()
-  box(c,p,x-110,98,z+9,220,104,20,['#f1b869','#c47535','#8a482b'],'#ffc886','#452f2b',3)
-  pen(c,plane(p,x-100,107,z+10,200,85),null,2,'#f4b05b')
-  // All three faces match. A bar stands clear of each on two posts, with
-  // room for the jaws to close behind its ends.
-  const [h,j]=p(x,pull,z+10),r=(p(x+64,pull,z+10)[0]-h)/64
-  c.save();c.translate(h,j);c.scale(r,r)
-  for(const a of [-1,1])bolt(c,88*a,-1,5,.8)
-  spot(c,0,19,72,25,'#2b1418c4','#2b141800')
-  c.restore()
+  return [...half(sorted),...half(sorted.reverse())]
+}
+// The drawer is always drawn whole. What you see of it is whatever shows
+// through the opening, plus the length that has come out past the face.
+function past(p:Project,x:number,out:number){
+  const near=Math.max(mouth,out+10),q:Point[]=[]
+  for(const u of [x-111,x+111])for(const v of [92,203])for(const d of [mouth,near])q.push(p(u,v,d))
+  return [opening(p,x),outline(q)]
+}
+function through(c:C,shapes:Point[][],pass:()=>void){
+  const path=new Path2D()
+  for(const q of shapes){
+    const area=q.reduce((n,[x,y],i)=>{const [u,v]=q[(i+1)%q.length];return n+x*v-u*y},0)
+    ;(area<0?[...q].reverse():q).forEach(([x,y],i)=>i?path.lineTo(x,y):path.moveTo(x,y))
+    path.closePath()
+  }
+  c.save();c.clip(path);pass();c.restore()
+}
+// Five boards share their corners. Light falls off with distance back from
+// the opening, so the far end goes into the dark before it goes out of view.
+export function drawer(c:C,p:Project,i:number,out:number,inside?:()=>void){
+  const x=i*235,z=out+10,back=z-deep
+  through(c,past(p,x,out),()=>{
+    pen(c,opening(p,x),'#17131c')
+    box(c,p,x-100,102,back+14,200,99,14,wood,'#ffd38e','#553635')
+    const floor=[p(x-100,179,z),p(x+100,179,z),p(x+100,179,back+14),p(x-100,179,back+14)]
+    pen(c,floor,tint(c,...p(x,179,z),...p(x,179,back+14),'#8a4a2c','#6e3421','#54281f'))
+    for(const u of [-50,0,50])line(c,p(x+u,179,z),p(x+u,179,back+14),1.4,'#4a231b88')
+    for(const b of [-1,1]){
+      const m=x+b*105
+      box(c,p,m-5,102,z,10,99,deep,wood,'#fbd07f','#4a2c23')
+    }
+    // Where the boards meet, and under the lip of the cabinet.
+    const seam=[p(x-100,179,back+14),p(x-100,179,z),p(x+100,179,z),p(x+100,179,back+14)]
+    for(let j=0;j<4;j++)line(c,seam[j],seam[(j+1)%4],5,'#2a141466')
+    const far=p(x,100,back),lip=p(x,100,mouth+30)
+    if(Math.hypot(far[0]-lip[0],far[1]-lip[1])>1)
+      pen(c,outline([mouth+30,back].flatMap(d=>[p(x-112,94,d),p(x+112,94,d),p(x-112,203,d),p(x+112,203,d)])),
+        tint(c,...lip,...p(x,100,back+30),'#140d1500','#140d1594','#140d15e6'))
+    inside?.()
+  })
+}
+function front(c:C,p:Project,i:number,out:number){
+  const x=i*235,z=out+10
+  const face=box(c,p,x-110,98,z+9,220,104,20,['#f1b869','#c47535','#8a482b'],'#ffc886','#452f2b',3)
+  // Bead, screws and the shadow of the handle lie flat on the wood. They
+  // narrow with it as the camera climbs over.
+  if(faces(face)&&faces(plane(p,x-110,98,z+9,220,104))){
+    pen(c,plane(p,x-100,107,z+9,200,85),null,2,'#f4b05b')
+    const [a,b,,d]=plane(p,x-110,98,z+9,220,104)
+    c.save();seamless(c,a,b,d,220,104)
+    for(const u of [-88,88])bolt(c,110+u,pull-99,5,.8)
+    spot(c,110,pull-98+19,72,25,'#2b1418c4','#2b141800')
+    c.restore()
+  }
+  // All three handles match. A bar stands clear of each front on two posts,
+  // with room for the jaws to close behind its ends.
   for(const a of [-1,1])box(c,p,x+a*25-7,pull-8,z+26,14,16,17,['#8f5a2f','#5c3623'],'#c08a4b','#3c2520',2)
   box(c,p,x-41,pull-13,z+38,82,26,14,['#fff0b9','#e0a452','#9a5c2c'],'#fff4c4','#6d3d24',2.6)
 }
+// The block's own shadow lies on the boards. It tightens as the block
+// comes down and keeps to its footprint when the camera looks straight in.
+function footprint(c:C,p:Project,x:number,z:number,height:number){
+  const ink=1-sat(height/150)
+  const [a,b,,d]=[[-99,-140],[99,-140],[99,58],[-99,58]].map(([u,v])=>p(u,178.5,z+v)) as Point[]
+  dissolve(c,ink,()=>{
+    c.save();seamless(c,a,b,d,198,198)
+    const r=96+height*.2
+    c.beginPath();c.rect(0,0,198,198);c.clip()
+    spot(c,99+x+5,99,r,r,'#14080fe0','#14080fd0','#14080f8a','#14080f3d','#14080f12','#14080f00')
+    c.restore()
+    // A crack of dark under its edges holds it down on the wood.
+    for(const e of [3,2,1])pen(c,([[-1,1],[1,1],[1,-1],[-1,-1]] as const).map(([u,v])=>
+      p(x+u*(43+e),178.5,z-43+v*(43+e))),'#14080f55')
+  })
+}
 // Dark at the feet, then softer as it runs towards us from the windows.
-function grounded(c:C,p:Project,l:number,r:number,near:number,far:number,y:number,reach:number,ink:number){
-  for(let i=0;i<9;i++){
-    const u=i/8,d=reach*u*u
+function grounded(c:C,p:Project,l:number,r:number,near:number,far:number,y:number,spread:number,ink:number){
+  for(let i=0;i<24;i++){
+    const u=i/23,d=spread*u*u
     const quad=[p(l-d*.34-3,y,far),p(r+d*.2+3,y,far),p(r+d*.13+3,y,near+d),p(l-d*.4-3,y,near+d)]
-    dissolve(c,ink*(1-u*.8),()=>pen(c,quad,'#120d17'))
+    dissolve(c,ink*.4*(1-u*.8),()=>pen(c,quad,'#120d17'))
   }
 }
-function planeFloor(p:Project,x:number,y:number,z:number,w:number,d:number){
-  return [p(x,y,z),p(x+w,y,z),p(x+w,y,z-d),p(x,y,z-d)]
-}
-export function block(c:C,p:Project,x:number,y:number,z:number,glow:number,d=86){
-  const f=box(c,p,x-43,y-43,z,86,86,d,['#ffa053','#ea522c','#982828','#702024'],'#ff9a50','#862327',2.5)
+export function block(c:C,p:Project,x:number,y:number,z:number,glow:number){
+  const f=box(c,p,x-43,y-43,z,86,86,86,['#ffa053','#ea522c','#982828','#702024'],'#ff9a50','#862327',2.5)
   // Edge bevels converge to the same vanishing points as the cube.
   pen(c,plane(p,x-37,y-37,z,74,74),null,1.2,'#ffd69988')
   const star='M0 -25 Q2 -2 23 0 Q2 3 0 25 Q-3 2 -23 0 Q-3 -3 0 -25Z'
@@ -126,7 +198,6 @@ export function block(c:C,p:Project,x:number,y:number,z:number,glow:number,d=86)
     c.restore()
   }
   mark(f[0],f[1],f[3])
-  if(d<86)return
   const top=[p(x-43,y-43,z-86),p(x+43,y-43,z-86),p(x+43,y-43,z),p(x-43,y-43,z)]
   pen(c,[p(x-37,y-43,z-80),p(x+37,y-43,z-80),p(x+37,y-43,z-6),p(x-37,y-43,z-6)],null,1.2,'#ffe6b9a8')
   mark(top[0],top[1],top[3])
@@ -157,31 +228,30 @@ export function robot(s:Set){
   if(out>1)grounded(c,p,-112,112,out+30,10,240,38+out*.14,.14)
   box(c,p,-380,221,14,760,19,248,['#976339','#ffda92','#794225'],'#b88240','#8a5d36',3)
   box(c,p,-374,62,2,748,165,220,['#13283a','#3a6072','#13273b'],'#598899','#142639',4)
-  box(c,p,-382,53,13,764,40,253,['#213647','#40738a','#193646'],'#739797','#1a353c',3)
-  for(let i=0;i<6;i++)line(c,p(-335+i*6,53,-58),p(-335+i*6,53,-126),3,'#344957')
-  for(let i=0;i<6;i++)line(c,p(335-i*6,53,-58),p(335-i*6,53,-126),3,'#344957')
-  const front=out-43,held=t<1.35
+  const z=out-43,held=t<1.35
+  const y=held?Math.min(rest,store.y):rest,hanging=y<rest
   const glow=.62*(1-ease(1.2,1.9,t))+.85*ease(4.3,4.75,t)
-  for(const i of [-1,1,0]){
-    const opening=plane(p,i*235-112,93,3,224,117)
-    pen(c,opening,'#17131c')
-    drawer(c,p,i,i?0:out,i?undefined:()=>{
-      const y=held?Math.min(rest,store.y):rest
-      const [u,v]=p(0,177,front-43)
-      const contact=1-ease(0,140,rest-y)
-      spot(c,u,v,92*contact+.4,35*contact+.4,'#1a1319f1','#18131a00')
-      if(front<=88){
-        // The lip of the cabinet hides whatever has gone back past it.
-        c.save()
-        const slot=new Path2D()
-        opening.forEach(q=>slot.lineTo(...q));slot.closePath();c.clip(slot)
-        if(front>-120)block(c,p,0,y,Math.min(front,2),glow,Math.min(front,2)-front+86)
-        c.restore()
-        if(front>4)block(c,p,0,y,front,glow,front-2)
-      }else block(c,p,held?store.x:0,y,front,glow)
-      if(t<2.75)gripper(c,p,store)
-    })
+  const lid=()=>{
+    box(c,p,-382,53,13,764,40,253,['#213647','#40738a','#193646'],'#739797','#1a353c',3)
+    for(let i=0;i<6;i++)line(c,p(-335+i*6,53,-58),p(-335+i*6,53,-126),3,'#344957')
+    for(let i=0;i<6;i++)line(c,p(335-i*6,53,-58),p(335-i*6,53,-126),3,'#344957')
   }
+  for(const i of [-1,1]){
+    drawer(c,p,i,0)
+    front(c,p,i,0)
+  }
+  drawer(c,p,0,out,()=>{
+    footprint(c,p,held?store.x:0,z,rest-y)
+    if(!hanging)block(c,p,0,y,z,glow)
+  })
+  // The lid overhangs the drawers and covers everything below it. Whatever
+  // hangs from an arm is in front of the lid and behind the drawer's face.
+  const clear=out>60
+  if(!clear)front(c,p,0,out)
+  lid()
+  if(hanging)block(c,p,store.x,y,z,glow)
+  if(t<2.75)gripper(c,p,store)
+  if(clear)front(c,p,0,out)
   if(t>2.38&&t<5.56)gripper(c,p,seek,recall)
   c.restore()
   if(entry<1){

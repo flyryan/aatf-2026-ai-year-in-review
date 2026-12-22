@@ -1,5 +1,5 @@
-import {type C,type Set,TAU,cover,rect,line,oval,spot,sheet,pen,rand,locate,dissolve,mix,tint,ease,
-  sat,pulse,halo,track,sparkle,windowed,brass,edge} from './stage.ts'
+import {type C,type Set,type Point,cover,rect,line,oval,spot,sheet,pen,rand,dissolve,mix,tint,ease,
+  sat,pulse,halo,track,sparkle,windowed,brass,focus,edge} from './stage.ts'
 
 // Forty-three towers, twenty windows across and fifty floors. In the
 // close shot a room is individually furnished. Farther back we print
@@ -16,9 +16,14 @@ export const towers=tiers.flatMap((count,row)=>Array.from({length:count},(_,i)=>
   const start=main?.31:.89+Math.min(2.4,Math.hypot(x,y+195)/376)+rand(seed+22)*.44
   return {x,y,d,start,main,row,seed}
 }))
-type Tower=typeof towers[number]
+export type Tower=typeof towers[number]
 const F=10
 const R=10
+const sideOf=(r:Tower)=>r.x<0?-1:1
+// The lantern room above the cornice, and the lamp on top of it. A mast
+// carries the lamp where there is one. Otherwise it stands on the crown.
+const crown=(r:Tower)=>r.main?58:23+32*rand(r.seed+1)
+const lamp=(r:Tower)=>-crown(r)-(r.seed%2||r.main?28:r.seed%3===1?38:5)
 export function groups(t:number,r:Tower){
   if(t<r.start)return 0
   return Math.min(100,1+Math.floor(100*ease(r.start,r.start+(r.main?2.47:1.56),t)))
@@ -87,13 +92,119 @@ function signs(c:C,t:number){
   c.restore()
   halo(c,x,y-1,11*light,13*light)
 }
-function skyline(c:C,r:Tower,t:number,k:number){
+// The camera, the roofs and everything in the air share one projection.
+export function cityView(w:number,h:number,t:number){
+  const {x,y,k,tall}=focus(w,h)
+  const log=track(t,[[-.42,4.96],[.1,4.22,-1.92],[.93,2.36,-1.75],[1.85,.93,-1.17],
+    [3.49,-.1,-.38],[5.23,-.291,-.048],[6.95,-.351,-.02]])
+  const pan=ease(1.58,6.8,t),factor=k*Math.exp(log)
+  const u=mix(5.81,-104,pan),v=mix(-196,-103,pan)
+  const origin=(r:Tower):Point=>{
+    const near=1-(3-r.row)*pan*.17
+    return [x-u*factor*near,y-v*factor*near]
+  }
+  // Any point on a facade, in the same units as its windows.
+  const place=(r:Tower,a:number,b:number):Point=>{
+    const [dx,dy]=origin(r)
+    return [dx+(r.x+a*r.d)*factor,dy+(r.y+(b-.035*sideOf(r)*a)*r.d)*factor]
+  }
+  return {k,tall,factor,origin,place,roof:(r:Tower)=>place(r,0,lamp(r))}
+}
+type City=ReturnType<typeof cityView>
+// A nearer building hides a roof once its walls or crown cross the lamp.
+function hidden(v:City,r:Tower,[x,y]:Point){
+  return towers.slice(towers.indexOf(r)+1).some(q=>{
+    const [ox,oy]=v.place(q,0,0),s=q.d*v.factor
+    const a=(x-ox)/s,b=(y-oy)/s+.035*sideOf(q)*a
+    return b>-16&&a>(sideOf(q)<0?-136:-112)&&a<(sideOf(q)<0?112:136)||b>lamp(q)-6&&Math.abs(a)<74
+  })
+}
+// Roofs clear of the headline, the edges of the frame and each other.
+export function clear(w:number,h:number,r:Tower,t:number){
+  const v=cityView(w,h,t),p=v.roof(r),low=v.place(r,0,-10)
+  const [left,top]=v.tall?[.045,.33]:[.53,.12]
+  return p[0]>w*left&&p[0]<w*.963&&p[1]>h*top&&p[1]<h*.82&&!hidden(v,r,p)&&!hidden(v,r,low)
+}
+
+// Every light has an address at both ends before it takes off. Both roofs
+// stay in view for the whole trip. The last few are on their way when the
+// next story arrives.
+export type Flight={from:Tower,to:Tower,start:number,end:number,cool:boolean}
+let route:{key:string,list:Flight[]}|undefined
+export function flights(w:number,h:number):Flight[]{
+  const key=w+'x'+h
+  if(route?.key===key)return route.list
+  const list:Flight[]=[],busy=new Map<Tower,number>()
+  for(let i=0;i<23;i++){
+    const start=2.42+i*.187+.06*rand(i*7+3),end=start+1.43+.36*rand(i*5+1)
+    const free=towers.filter(r=>(busy.get(r)??0)<start&&
+      [start-.1,(start+end)/2,end,end+.4].every(t=>clear(w,h,r,t)))
+    const v=cityView(w,h,(start+end)/2)
+    let best:Flight|undefined,most=-1
+    for(const from of free)for(const to of free){
+      const a=v.roof(from),b=v.roof(to),d=Math.hypot(b[0]-a[0],b[1]-a[1])/v.k
+      if(from===to||d<190||d>640||groups(start-.1,from)<40||groups(end,to)<90)continue
+      // Alternate directions. Mix long crossings with shorter hops.
+      const score=rand(from.seed*3+to.seed*17+i*29)+(b[0]>a[0]===(i%2>0)?.55:0)+.45*sat(d/480)
+      if(score>most){most=score;best={from,to,start,end,cool:i%2>0}}
+    }
+    if(!best)continue
+    busy.set(best.from,start+.55);busy.set(best.to,end+.42)
+    list.push(best)
+  }
+  route={key,list}
+  return list
+}
+// A light leaves its lamp slowly, crosses, and brakes on to the next one.
+// Progress stops at the roof, so a trail can only run out where it lands.
+export function flightAt(v:City,f:Flight,t:number):Point{
+  const p=sat((t-f.start)/(f.end-f.start)),u=mix(p,p*p*(3-2*p),.55)
+  const a=v.roof(f.from),b=v.roof(f.to)
+  const lift=v.k*(38+.31*Math.hypot(b[0]-a[0],b[1]-a[1])/v.k)
+  return [mix(a[0],b[0],u),mix(a[1],b[1],u)-4*lift*u*(1-u)]
+}
+function carry(c:C,v:City,f:Flight,t:number){
+  // It swells in the lantern room before it goes, and is taken in after.
+  const live=ease(f.start-.26,f.start-.03,t)*(1-ease(f.end+.05,f.end+.42,t))
+  const n=20,step=.024
+  if(live<=0&&t>f.end+n*step)return
+  const p=sat((t-f.start)/(f.end-f.start))
+  const size=v.k*mix(.62+.42*f.from.d,.62+.42*f.to.d,p)
+  if(t>f.start)for(let i=n;i>0;i--){
+    const a=flightAt(v,f,t-i*step),b=flightAt(v,f,t-(i-1)*step)
+    if(Math.hypot(b[0]-a[0],b[1]-a[1])<.01)continue
+    dissolve(c,.94*(1-i/(n+1))**1.25,()=>line(c,a,b,size*(1.1+1.8*(1-i/n)),f.cool?'#88faef':'#ffcf73'))
+  }
+  if(live<=0)return
+  const [x,y]=flightAt(v,f,t)
+  dissolve(c,live,()=>{
+    halo(c,x,y,32*size,27*size,f.cool?'cyan':'gold')
+    oval(c,x,y,2.6*size,2.6*size,'#fffdf0')
+    sparkle(c,x,y,8.4*size,.3*Math.sin(t*2+f.start))
+  })
+}
+// What the building shows for it: the lantern room warms before a launch,
+// flares as a light touches down, then stays on.
+function lantern(r:Tower,t:number,list:Flight[]){
+  // Gold and cyan are kept apart, so a second visitor blends with the first.
+  const warm=[0,0],flare=[0,0]
+  for(const f of list){
+    const i=+f.cool
+    if(f.from===r)warm[i]=Math.max(warm[i],.75*windowed(t,f.start-.34,f.start-.04,f.start+.05,f.start+.62))
+    if(f.to===r){
+      flare[i]=Math.max(flare[i],windowed(t,f.end-.05,f.end+.06,f.end+.14,f.end+.95))
+      warm[i]=Math.max(warm[i],.52*ease(f.end-.05,f.end+.2,t))
+    }
+  }
+  return {warm,flare}
+}
+function skyline(c:C,r:Tower,t:number,k:number,list:Flight[]){
   const {d,y,x,row,main,seed}=r
   const cool=rand(seed*7)>.58&&!main
   const lit=groups(t,r),u=lit/100
   c.save()
   c.translate(x,y);c.scale(d,d)
-  const side=x<0?-1:1
+  const side=sideOf(r)
   c.transform(1,-.035*side,0,1,0,0)
   const dx=side*100
   pen(c,[[dx,0],[dx+29*side,13],[dx+29*side,944],[dx,946]],
@@ -104,9 +215,11 @@ function skyline(c:C,r:Tower,t:number,k:number){
   }
   rect(c,-100,0,201,965,1,'#0f1928')
   rect(c,-89,-22,178,30,1,'#213040',2.1,edge)
-  const high=main?58:23+32*rand(seed+1)
+  const high=crown(r),call=lantern(r,t,list)
   const cap=tint(c,-60,-high,0,0,'#223843','#324a59','#111f35')
   rect(c,-64,-high,131,high,1,cap,2,edge)
+  for(const i of [0,1])dissolve(c,call.warm[i]+call.flare[i]*.6,()=>
+    rect(c,-61,-high+3,125,high-4,1,tint(c,0,-high,0,0,...i?['#2f8f9d','#a9f8ee']:['#c06f2a','#ffdf97'])))
   for(let i=0;i<4;i++){
     const q=85-i*17
     line(c,[-q,-i*4.9-8],[q,-i*4.9-8],1.29,'#dbb77b')
@@ -125,6 +238,14 @@ function skyline(c:C,r:Tower,t:number,k:number){
     line(c,[0,-high-28],[0,-high+6],2.2,'#a99577')
     oval(c,0,-high-28,2.41,2.41,'#ffa474')
     halo(c,0,-high-28,15,15,'rose')
+  }
+  for(const i of [0,1]){
+    const flare=call.flare[i],glow=i?'cyan':'gold',at=lamp(r)
+    dissolve(c,flare,()=>{
+      halo(c,0,-high*.5,150,92,glow)
+      halo(c,0,at,54+34*flare,54+34*flare,glow)
+      sparkle(c,0,at,25*flare)
+    })
   }
   if(lit>0){
     const haze=windowed(t,r.start-.12,r.start+.43,r.start+1.2,r.start+2.52)
@@ -168,46 +289,20 @@ export function agents(s:Set){
   glaze()
   cover(c,a.sidereal,w,h,.5,.32)
   rect(c,0,0,w,h,0,tint(c,0,0,0,h,'#05122982','#b474586e','#051627'))
-  const log=track(t,[[-.42,4.96],[.1,4.22,-1.92],[.93,2.36,-1.75],[1.85,.93,-1.17],
-    [3.49,-.1,-.38],[5.23,-.291,-.048],[6.95,-.351,-.02]])
-  const z=Math.exp(log)
-  const pan=ease(1.58,6.8,t)
-  const u=mix(5.81,-104,pan),v=mix(-196,-103,pan)
-  const factor=k*z
-  const lights:number[][]=[]
+  const v=cityView(w,h,t),{factor}=v,list=flights(w,h)
   for(const r of towers){
-    const shift=(3-r.row)*pan*.17
-    const dx=x-u*factor*(1-shift)
-    const dy=y-v*factor*(1-shift)
+    const [dx,dy]=v.origin(r)
     const xMid=dx+r.x*factor,radius=232*r.d*factor
     if(xMid+radius<0||xMid-radius>w)continue
     c.save();c.translate(dx,dy);c.scale(factor,factor)
-    skyline(c,r,t,factor)
-    if(r.row>=1)lights.push([xMid,dy+(r.y-18*r.d)*factor])
+    skyline(c,r,t,factor,list)
     c.restore()
-  }
-  // Light carries between occupied towers. Use the same perspective
-  // anchors as the penthouses throughout the last camera movement.
-  for(let i=0;i<lights.length;i++){
-    const f=(t-2.4-i*.082)/1.42
-    if(f<0||f>=1)continue
-    const a=lights[i],b=lights[(i*13+6)%lights.length]
-    const arc=Math.min(354*k,Math.abs(b[0]-a[0])*.493)
-    const pos=(u:number):[number,number]=>[mix(a[0],b[0],u),mix(a[1],b[1],u)-4*arc*u*(1-u)]
-    c.save();c.lineCap='round'
-    for(let n=0;n<18;n++){
-      const u=f-n/34
-      if(u<0)break
-      c.globalAlpha=(1-n/18)*Math.min(1,(1-f)*5)*.95
-      line(c,pos(u),pos(Math.max(0,u-1/34)),k*2.1,i%2?'#88faef':'#ffcf73')
-    }
-    c.restore()
-    const [xx,yy]=pos(f)
-    halo(c,xx,yy,31*k,23*k,i%2?'cyan':'gold')
-    sparkle(c,xx,yy,k*(6+5*pulse(f,.91,.09)),t)
   }
   dissolve(c,ease(3.1,6.62,t),()=>{
     rect(c,0,0,w,h,0,tint(c,0,h*.5,0,h,'#05183000','#06172aa5'))
     spot(c,x,y+164*k,w*.58,h*.5,'#ffb95451','#ffb95400')
   })
+  // The lights are in front of the whole city, so nothing can cut a path
+  // short between the two roofs.
+  for(const f of list)if(t>f.start-.3&&t<f.end+.6)carry(c,v,f,t)
 }

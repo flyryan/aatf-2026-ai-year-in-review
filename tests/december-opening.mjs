@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {pose,rest,pull} from '../src/december/robot.ts'
+import {pose,rest,pull,reach} from '../src/december/robot.ts'
 import {silicon} from '../src/december/flight.ts'
 import {vane} from '../src/december/board.ts'
 import {plates,light} from '../src/december/night.ts'
+import {lamp,ground,radius,travel,turn,ride} from '../src/december/robotaxi.ts'
 import {focus} from '../src/december/stage.ts'
 import {transform,lens,plane,faces} from '../src/december/space.ts'
 
@@ -12,7 +13,7 @@ test('one arm shuts the block away before the second arm arrives to look for it'
   // The block reaches the open drawer in the first pair of jaws.
   for(const t of [1.1,1.25]){
     const {out,store}=pose(t)
-    assert.equal(out,235)
+    assert.equal(out,reach)
     near(store.x,0);near(store.y,rest);near(store.z,out-86);assert.equal(store.grip,1)
   }
   assert.ok(pose(1.6).store.grip<.7)
@@ -31,7 +32,7 @@ test('the second arm holds the middle handle all the way open',()=>{
     assert.equal(seek.x,0);assert.equal(seek.grip,1)
     assert.ok(Math.abs(seek.z-out-33)<1e-9)
   }
-  assert.equal(pose(4.7).out,235)
+  assert.equal(pose(4.7).out,reach)
   assert.ok(pose(4.95).seek.grip<.3)
   assert.equal(pose(6.4).seek.y<-1000,true)
 })
@@ -56,5 +57,36 @@ test('the headlamp converges on the desk lamp on either side of the portrait bre
     const {headX,headY}=light(s)
     assert.ok(Math.abs(headX/w-(s.tall?.159:.286))<.02)
     assert.ok(Math.abs(headY/h-(s.tall?.268:.172))<.03)
+  }
+})
+test('the robotaxi rolls without slipping and settles before the push into its lamp',()=>{
+  const s={...focus(1920,1080),w:1920,h:1080}
+  const way=t=>{const {shift,size}=light({...s,t});return travel(t,shift,size)}
+  for(let f=0;f<384;f++){
+    const [a,b]=[way(f/60),way((f+1)/60)]
+    assert.ok(b>a)
+    // The tread covers exactly the road that passes underneath it, and
+    // never far enough in one frame to look as if it turned backwards.
+    const roll=turn(a)-turn(b)
+    assert.ok(Math.abs(roll*radius-(b-a))<1e-9)
+    assert.ok(roll<Math.PI*2/15/2,'spokes at '+f)
+  }
+  for(let f=312;f<=384;f++){const {heave,pitch}=ride(f/60);assert.ok(Math.abs(heave)+Math.abs(pitch)<1e-9)}
+})
+test('the reported headlight is the painted one in every frame and either orientation',()=>{
+  const hub=ground-radius
+  for(const [w,h] of [[1920,1080],[1080,1920],[390,844]]){
+    const s={...focus(w,h),w,h}
+    let last
+    for(let f=0;f<=384;f++){
+      const t=f/60,{headX,headY,pivotX,pivotY,size}=light({...s,t})
+      // Walk the lens through the springs, then through the camera.
+      const {heave,pitch}=ride(t),k=size*s.k,x=lamp.x,y=lamp.y-hub
+      const u=x*Math.cos(pitch)-y*Math.sin(pitch),v=hub+heave+x*Math.sin(pitch)+y*Math.cos(pitch)
+      assert.ok(Math.hypot(pivotX+(u-lamp.x)*k-headX,pivotY+(v-lamp.y)*k-headY)<.05,w+' '+t)
+      assert.ok(headX>0&&headX<w&&headY>0&&headY<h)
+      if(last)assert.ok(Math.hypot(headX-last[0],headY-last[1])<.02*Math.hypot(w,h))
+      last=[headX,headY]
+    }
   }
 })
