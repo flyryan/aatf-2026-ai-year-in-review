@@ -3,6 +3,7 @@ import {BufferAttribute,BufferGeometry,CustomBlending,DynamicDrawUsage,OneFactor
 import {rand} from '../stage/math.ts'
 import type {Pt} from './route.ts'
 import type {Stage} from './night.ts'
+import {lanterns} from './station.ts'
 
 const core=/* glsl */`
 uniform vec2 screen;
@@ -136,6 +137,10 @@ export function snowdrift(stage:Stage){
 
 export function lamplight(stage:Stage){
   const b=new Sparks(stage,1200,false)
+  for(const [i,p] of lanterns().entries()){
+    b.dot(p,i?4.31:8.62,candle,i?.314:.257,aura)
+    b.dot(p,i?1.07:2.56,0xffd583,i?.66:.54)
+  }
   for(const dir of [-1,1]){
     const bank=dir<0?-24:62,z0=dir<0?-437:-185
     for(let z=z0;z<132;z+=8){

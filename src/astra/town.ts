@@ -1,6 +1,7 @@
 import {rand,mix} from '../stage/math.ts'
 import {Build,blue,metal,snow,masonry,light,slate,windowBay,inlay,pathSnow,fir,copper,gold,lamp,iron,type Surface} from './build.ts'
 import {rail,type Pt} from './route.ts'
+import {station} from './station.ts'
 
 const brick=masonry(0x66566a)
 const chalk=0x938998, roof=metal(0x365573)
@@ -145,6 +146,7 @@ function quay(b:Build,x:number,z:number,dir:number,span:number){
 }
 
 export function* town(){
+  yield station()
   let id=174
   // Separate runs of closely spaced houses let the frustum drop streets
   // as we turn from the station towards the open water.
@@ -176,7 +178,9 @@ export function* town(){
       const d=9.2+rand(9*i+21*chunk)*4.7
       const w=12.3+rand(i+9)
       const floors=2+Math.floor(rand(x+j*17)*4.73)+j*3
-      house(b,x,1.46,water-d*.5-rand(id)*6,w,d,floors,id++,j!==0)
+      // Reserve a through line behind the station down to rail level.
+      if(Math.abs(x)-w*.5>6.6)house(b,x,1.46,water-d*.5-rand(id)*6,w,d,floors,id,j!==0)
+      id++
     }
     if(j===1&&chunk!==8&&chunk!==128){
       const x=chunk+64

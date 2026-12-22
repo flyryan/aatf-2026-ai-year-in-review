@@ -1,8 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {PerspectiveCamera,Vector3} from 'three'
+import {terminal,through,clearance,lanterns} from '../src/astra/station.ts'
 import {Build,metal} from '../src/astra/build.ts'
 import {town,viaduct,spanning} from '../src/astra/town.ts'
-import {bells,strings,headlamp,trackZ,rail,speed} from '../src/astra/route.ts'
+import {bells,strings,headlamp,trackZ,rail,speed,place} from '../src/astra/route.ts'
 import {angle,coupling,rodPosition} from '../src/astra/express.ts'
 import {locomotive,front,wheel,wheelBase,wheelRadius} from '../src/astra/streamliner.ts'
 import {wire} from '../src/astra/harp.ts'
@@ -34,6 +36,29 @@ test('The city can be culled in complete, nonempty batches and has one landmark 
   assert.equal(dial,4)
   for(const b of viaduct())check(b)
   assert(strings.every(({z})=>spanning(z)))
+})
+
+test('The express enters the vaulted hall during the breach and has a clear line beyond it',()=>{
+  const shell=locomotive().xyz
+  const halfWidth=1.83,height=4.42
+  assert(halfWidth<clearance)
+  assert(shell.every((v,i)=>i%3===2||(i%3===1?v<height:Math.abs(v)<halfWidth)))
+  const last=headlamp(43.3)[2]
+  assert(last>through&&last<terminal)
+  for(const {xyz:p,indices} of town()){
+    for(let i=0;i<indices.length;i+=3){
+      const a=3*indices[i],b=3*indices[i+1],c=3*indices[i+2]
+      if(Math.min(p[a+2],p[b+2],p[c+2])>-285||Math.max(p[a+2],p[b+2],p[c+2])<last-1)continue
+      if(Math.max(p[a+1],p[b+1],p[c+1])<rail||Math.min(p[a+1],p[b+1],p[c+1])>rail+height)continue
+      assert(Math.max(p[a],p[b],p[c])<-halfWidth||Math.min(p[a],p[b],p[c])>halfWidth)
+    }
+  }
+  const camera=new PerspectiveCamera(55,1,.08,900)
+  for(let frame=30*60;frame<=37*60;frame++){
+    place(camera,frame/60,16/9)
+    const {x,y,z}=new Vector3(...lanterns()[0]).project(camera)
+    assert(Math.abs(x)<.96&&Math.abs(y)<.96&&Math.abs(z)<1)
+  }
 })
 
 test('Bell lips coincide with the mallet, hang still until struck, and decay independently of the clappers',()=>{
