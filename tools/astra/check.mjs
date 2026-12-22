@@ -86,9 +86,33 @@ try{
   await page.click('#reduce')
   await page.keyboard.press('End')
   await page.waitForSelector('#replay:visible')
-  await page.click('#replay')
+  const timed=process.argv.includes('--timing')
+  if(timed){
+    await resize(1920,1080)
+    await page.reload({waitUntil:'domcontentloaded'})
+    await page.waitForSelector('#start:not([disabled])')
+    await page.evaluate(()=>{
+      const rail=document.getElementById('position')
+      const marks=window.timing=[]
+      function record(){
+        const state=document.body.dataset.state
+        if(state==='playing')marks.push([+rail.value,performance.now()])
+        if(!marks.length||state==='playing')requestAnimationFrame(record)
+      }
+      requestAnimationFrame(record)
+    })
+  }
+  await page.click(timed?'#start':'#replay')
   await progress()
-  await page.keyboard.press('k')
+  if(timed){
+    await page.waitForFunction(()=>document.body.dataset.state==='end',null,{timeout:80000})
+    const marks=await page.evaluate(()=>window.timing)
+    const deltas=marks.slice(1).map(([time,at],i)=>[time,at-marks[i][1]]).sort((a,b)=>a[1]-b[1])
+    const ms=p=>deltas[Math.floor((deltas.length-1)*p)][1].toFixed(1)
+    console.log('1080p. Median',ms(.5),'ms. p99',ms(.99),'ms. Slowest',ms(1),'ms at',deltas.at(-1)[0],'s')
+    assert.ok(marks.at(-1)[0]>duration-.5)
+    assert.ok(marks.every(([at],i)=>!i||at>=marks[i-1][0]))
+  }else await page.keyboard.press('k')
   assert.deepEqual(errors,[])
   console.log('Offline playback, credits at six sizes, captions, sources, scrubbing, reduced motion and replay passed')
 }finally{

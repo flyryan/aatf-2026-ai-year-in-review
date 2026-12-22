@@ -53,10 +53,16 @@ export class Astra{
   prepareNext(t:number){
     if(this.master||this.warm||t>7.61)return
     this.warm=true
-    this.city.prepare(10.41,32,18)
-    this.city.renderer.compileAsync(this.city.scene,this.city.camera).catch(()=>{
-      // Safari without parallel compilation can still compile on draw.
-    })
+    // compileAsync covers the visible materials but misses the reflection,
+    // optical passes, skinning, live texture and projector. Exercise them
+    // on a thumbnail before the first tap, without touching the poster.
+    const tall=this.c.canvas.height>this.c.canvas.width
+    const [w,h]=tall?[27,48]:[48,27]
+    this.city.render(10.41,w,h)
+    this.city.render(32.45,w,h)
+    this.city.render(35.75,w,h)
+    this.city.render(46.82,w,h)
+    this.reel.render(56.42,w,h,false)
   }
   private draw(c:C,t:number){
     const {width:w,height:h}=c.canvas
