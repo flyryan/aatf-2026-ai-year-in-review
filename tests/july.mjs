@@ -10,7 +10,7 @@ import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
 import {breachTip,strike,trail,archiveView,vaultView,pan} from '../src/july/archive.ts'
 import {doorPose,wheel,hinge,locks} from '../src/july/vault.ts'
-import {question,responseAt,monitor} from '../src/july/investigation.ts'
+import {question,findings,responseAt,monitor} from '../src/july/investigation.ts'
 import {impact,debris} from '../src/july/fracture.ts'
 import {centre,facet,radial,rim,routes,sealed,entry,terminal,traceNotes,parameterLights} from '../src/july/signals.ts'
 import {hallView} from '../src/july/armillary.ts'
@@ -293,6 +293,10 @@ test('One incident log connects both refusals and the local investigation',()=>{
   // With the heading hidden, we still need to know which model did
   // the work Claude declined, whose logs it read and how long it took.
   assert.match(sentence(stat[0].lines),/Open-weight GLM-5\.2 analyzed Hugging Face’s 17,000\+ log entries in hours instead of days/)
+  // The screen lists what GLM-5.2 got done, in the order it finishes.
+  // Naming the attacker's steps here reads as three new problems.
+  assert.deepEqual([...findings],['Payloads decoded','Credentials mapped','Timeline rebuilt'])
+  assert.match(stat[0].description,/decodes the attacker’s payloads, maps the credentials involved and rebuilds the timeline/)
 })
 
 test('All four corners of the question, replies and findings clear the headline and player controls',()=>{

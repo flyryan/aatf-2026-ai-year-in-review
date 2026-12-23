@@ -27,7 +27,7 @@ export const news:Story[]=[
    description:'The security team asks each model to trace the attack. The commands in the logs trigger safety filters. Each model declines the request.'},
   {at:july.local,day:'Attack logs  ·  July 2026',
    lines:['Open-weight','GLM-5.2 analyzed','Hugging Face’s',['17,000+ log entries',1.05],'in hours instead','of days.'],
-   description:'The investigators switch to GLM-5.2 on their own servers. The timeline shows the malicious upload, stolen credentials and access to private data.'},
+   description:'The investigators switch to GLM-5.2 on their own servers. Three check marks appear as it decodes the attacker’s payloads, maps the credentials involved and rebuilds the timeline.'},
   {at:july.weights,day:'July 27, 2026',
    lines:['Moonshot released','Kimi K3’s weights.','The model has',[k3Trillions+' trillion',1.32],'parameters.'],
    description:`GPT-3 had ${gpt3Billions} billion parameters. Kimi K3 has ${parameters.ratio} times as many. Both start with one square. GPT-3 stays at one as Kimi K3 grows to a four-by-four grid from the upper left. Light spreads from the globe as developers gain access to the weights.`},
