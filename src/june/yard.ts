@@ -270,8 +270,10 @@ function vehicle(c:C,a:JuneArt,f:Frame,car:Car,nose:number){
     const y0=horizon+(m0-horizon)*k0,y1=horizon+(m1-horizon)*k1
     const skew=(y1-y0-ky*(m1-m0))/w
     c.save();c.transform(kx,skew,0,ky,p0-kx*u0,y0-ky*m0-skew*u0)
-    const sx=u0-car.left,over=Math.min(im.width-sx,w+1.6/Math.max(.2,kx))
-    c.drawImage(source(im),sx,0,over,im.height,u0,car.top,over,im.height)
+    // Cut on whole pixels: a sheared strip that starts or ends inside one
+    // costs Safari twenty times as much. Its neighbours hide the overlap.
+    const from=Math.floor(u0-car.left),to=Math.min(im.width,Math.ceil(u1-car.left+1.6/Math.max(.2,kx)))
+    c.drawImage(source(im),from,0,to-from,im.height,car.left+from,car.top,to-from,im.height)
     c.restore()
   }
 }
