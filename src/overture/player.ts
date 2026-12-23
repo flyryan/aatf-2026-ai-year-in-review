@@ -1,5 +1,7 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
 import type {Footage} from './footage.ts'
+import {screenKeeper} from './awake.ts'
+import {phoneScreen} from './phone-screen.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -98,6 +100,19 @@ export function player(options:Options){
     })
     for(const event of ['playing','pause','ended','error'])audio.addEventListener(event,clearAudio)
   }
+  // A call, unplugged headphones or a headset button can stop the sound, and
+  // start it again. The picture goes with it. Loading a scene is no such stop.
+  for(const event of ['pause','play'])audio.addEventListener(event,()=>{
+    if(poster||buffering||audio.ended||audio.error||audio.paused!==playing)return
+    if(playing||!document.querySelector('dialog[open]'))toggle()
+    if(!playing)audio.pause()
+  })
+  const keepAwake=screenKeeper()
+  const phone=phoneScreen(el,{
+    playing:()=>playing,muted:()=>muted,toggle,mute,resize,
+    closed(){resize();showControls()},
+    failed(){message('Fullscreen unavailable in this browser.')}
+  })
   function mute(){
     muted=!muted;audio.muted=muted
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
@@ -124,6 +139,8 @@ export function player(options:Options){
     if(ended&&(focused===button('play')||focused===button('again')))button('replay').focus()
     if(!ended&&focused===button('replay'))button('play').focus()
     if(!playing)showControls()
+    keepAwake(playing)
+    phone?.follow(playing,ended)
   }
   const label=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
   function position(at:number){
@@ -323,7 +340,8 @@ export function player(options:Options){
     else play()
   }
   function toggleFullscreen(){
-    if(document.fullscreenElement)document.exitFullscreen()
+    if(phone)phone.toggle()
+    else if(document.fullscreenElement)document.exitFullscreen()
     else document.documentElement.requestFullscreen?.().catch(()=>message('Fullscreen unavailable in this browser.'))
   }
   function showNotes(){
@@ -348,7 +366,7 @@ export function player(options:Options){
   icon('reduce','reduce','Reduce motion')
   icon('again','again','Play from the start','R')
   syncIcons()
-  button('expand').hidden=!document.fullscreenEnabled
+  button('expand').hidden=!document.fullscreenEnabled&&!phone
   button('expand').onclick=toggleFullscreen
   button('sound').onclick=mute
   button('start').onclick=()=>play(true,options.startAt)
