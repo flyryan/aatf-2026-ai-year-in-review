@@ -23,9 +23,10 @@ if(film&&(standalone||cuts.indexOf(latest)<8))throw Error('Choose a full release
 const outDir=film?join(featureDir,'release'):astra?'working/december/astra/release':trial?'working/september/window-study':navier?'working/september/navier-release':riemann?'working/riemann/release':'working/'+latest+'/release'
 const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>
   filmCover(releasePage(html),cuts.slice(1,cuts.indexOf(latest)+1))}}]:[]
-await build({plugins,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
+const bundle=define=>build({plugins,define,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
+await bundle()
 const read=name=>readFileSync(join(outDir,name),'utf8')
-const mime={'.flac':'audio/flac','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2'}
+const mime={'.flac':'audio/flac','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2','.json':'application/json'}
 const inline=name=>{
   if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
   const bytes=readFileSync(film&&name===audio?master:join('public',name))
@@ -43,8 +44,9 @@ if(latest==='october')names.push(...observatory.map(name=>'riemann/'+name+'.webp
 if(latest==='november'||latest==='december')names.push(...await novemberMedia())
 if(latest==='december'){
   const {strips,spares,listens,pages:sheets}=await import('../src/december/media.ts')
+  const {room}=await import('../src/breakdown/files.ts')
   names.push(...[...strips,...spares].map(n=>'astra/'+n+'.webp'),...listens.map(n=>'astra/'+n),
-    ...sheets.map(n=>'opus/'+n+'.webp'))
+    ...sheets.map(n=>'opus/'+n+'.webp'),...room.map(n=>'opus/room/'+n))
 }
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
@@ -75,3 +77,11 @@ const label=trial?'Opening-Lights':navier?'Navier-Stokes':chapter[0].toUpperCase
 const output=film?filmFile:'AATF-2026-'+label+'.html'
 writeFileSync(output,doc)
 console.log(output, (Buffer.byteLength(doc)/1048576).toFixed(2)+' MiB',createHash('sha256').update(doc).digest('hex').slice(0,16))
+// This file has to carry the companion to Claude's film. A visitor to the site
+// only downloads it by opening it, so leave the site a script without it and
+// a second one that stands alone. overture-site.mjs names that in the page.
+if(latest==='december'){
+  await bundle({'import.meta.env.VITE_TOWN_APART':'true'})
+  await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/breakdown/open.ts',
+    preserveEntrySignatures:'strict',output:{entryFileNames:'assets/town-[hash].js'}}}})
+}

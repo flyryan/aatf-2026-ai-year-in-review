@@ -9,6 +9,8 @@ import octoberCopy from '../art/october/captions.json' with {type:'json'}
 import edition from '../art/riemann/edit.json' with {type:'json'}
 import interview from '../art/riemann/numberphile.json' with {type:'json'}
 import {site,lead,filmFile,credit,novemberMedia} from './previously-film.mjs'
+import {tools} from '../src/breakdown/copy.ts'
+import {room as files} from '../src/breakdown/files.ts'
 
 const url=process.argv[2]||pathToFileURL(filmFile).href
 const offline=url.startsWith('file:')
@@ -28,16 +30,55 @@ if(november){
   if(december){
     const {paintings,strips,spares,listens,pages}=await import('../src/december/media.ts')
     const required=[...paintings.flatMap(k=>['webp','avif'].map(ext=>'december/'+k+'.'+ext)),
-      ...[...strips,...spares].map(k=>'astra/'+k+'.webp'),...pages.map(k=>'opus/'+k+'.webp'),...listens.map(f=>'astra/'+f.replace('.flac','.m4a'))]
+      ...[...strips,...spares].map(k=>'astra/'+k+'.webp'),...pages.map(k=>'opus/'+k+'.webp'),...files.map(f=>'opus/room/'+f),...listens.map(f=>'astra/'+f.replace('.flac','.m4a'))]
     for(const file of required)assert.ok(manifest[file]?.[1]>0,'Missing '+file)
+    assert.match(source,/<meta name="film-town" content="\.\/assets\/town-[\w-]+\.js">/)
   }
 }
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-unsafe-swiftshader','--autoplay-policy=user-gesture-required']})
 try{
   const page=await browser.newPage({viewport:{width:1060,height:636},offline})
+  // Open the paper town and say whether it is live. Without WebGL 2 it is a
+  // picture, the poem and the story. Any other browser must get the town.
+  let town=false
+  const visit=async button=>{
+    await page.locator(button).click()
+    const desk=page.locator('#town .desk:is(.live,.flat)')
+    await desk.waitFor({timeout:90000})
+    if(await desk.evaluate(d=>d.matches('.live')))return true
+    assert.equal(await page.evaluate(()=>!!document.createElement('canvas').getContext('webgl2')),false,'The town stayed flat in a browser that can draw it')
+    await page.waitForFunction(()=>document.querySelector('#town [data-room]').shadowRoot.querySelector('#picture').naturalWidth>0)
+    assert.equal(await desk.locator('#poem li').count(),14)
+    return false
+  }
+  // How much of the front of the desk is brown, and how much of the picture
+  // above it changes within three pixels, as handwriting does. The wood reads
+  // .97, and the writing .42 on a graphics card and .38 on SwiftShader. In a
+  // town that opened without its artwork they were .09 and .18.
+  const artwork=async()=>{
+    const clip=await page.evaluate(()=>{
+      const root=document.querySelector('#town [data-room]').shadowRoot,box=s=>root.querySelector(s).getBoundingClientRect()
+      const x=box('.sheet').right+8,y=box('#close').bottom+8
+      return {x,y,width:innerWidth-x-8,height:box('.bench').top-y-4}
+    })
+    const png=(await page.screenshot({clip})).toString('base64')
+    return page.evaluate(async png=>{
+      const image=await createImageBitmap(new Blob([Uint8Array.from(atob(png),c=>c.charCodeAt(0))]))
+      const {width:w,height:h}=image,c=new OffscreenCanvas(w,h).getContext('2d');c.drawImage(image,0,0)
+      const {data:d}=c.getImageData(0,0,w,h)
+      let front=0,brown=0,above=0,sharp=0
+      for(let y=0;y<h;y++)for(let x=3;x<w;x++){
+        const i=(y*w+x)*4,[r,g,b]=[d[i],d[i+1],d[i+2]]
+        if(y>h*.88){front++;if(r>g&&g>b&&r-b>12)brown++}
+        else if(y<h*.62){above++;if(Math.abs(r+g+b-d[i-12]-d[i-11]-d[i-10])>15)sharp++}
+      }
+      return {wood:+(brown/front).toFixed(3),writing:+(sharp/above).toFixed(3)}
+    },png)
+  }
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message.slice(0,160)))
-  page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
+  // Chrome only warns about a picture that never loaded and went to the card empty.
+  page.on('console',m=>{if(m.type()==='error'||/WebGL.*INVALID/.test(m.text()))errors.push(m.text().slice(0,160))})
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname)})
   await page.addInitScript(checkVideo=>{
     const create=document.createElement
@@ -260,6 +301,40 @@ try{
     assert.ok(await page.evaluate(()=>track.paused))
     await room.locator('#back').click()
     await room.waitFor({state:'hidden'})
+    // How Claude built its town. Nothing of it arrives before it is opened.
+    assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource')
+      .some(r=>/assets\/town-|opus\/room[/-]/.test(r.name))),false,'The paper town should wait to be opened')
+    town=await visit('#notes [data-town]')
+  }
+  if(town){
+    const desk=page.locator('#town .desk'),bridge=desk.locator('#poem').getByRole('button',{name:'bridge',exact:true})
+    for(const [pressed,heard] of [['false','The bridge folds away.'],['true','The bridge folds up.']]){
+      await bridge.click()
+      assert.equal(await bridge.getAttribute('aria-pressed'),pressed)
+      assert.equal(await desk.locator('#said').textContent(),heard)
+    }
+    // With the moon away it is day, and the desk is lit.
+    await desk.locator('#poem').getByRole('button',{name:'moon',exact:true}).click()
+    await desk.locator('#line').fill('A train and an owl')
+    assert.equal(await desk.locator('#reply').textContent(),'Folds up: train and owl.')
+    for(const {id,name,help} of tools){
+      await desk.locator('#tools').getByRole('button',{name}).click()
+      assert.equal(await desk.locator('#help').textContent(),help)
+      // Choosing Set starts the poem.
+      if(id==='set')await page.waitForFunction(()=>document.querySelector('#town [data-room]').shadowRoot.querySelector('#beat').valueAsNumber>1,null,{timeout:60000})
+    }
+    // The controls all work without the artwork, so look at the picture: wood
+    // along the front of the desk, and writing on the school laid flat.
+    await desk.locator('#which').selectOption('school')
+    let seen,tries=0
+    do{await page.waitForTimeout(1000);seen=await artwork()}while((seen.wood<.5||seen.writing<.27)&&++tries<45)
+    assert.ok(seen.wood>=.5&&seen.writing>=.27,'The town opened without its artwork: '+JSON.stringify(seen))
+    console.log('The town has its artwork:',JSON.stringify(seen))
+  }
+  if(december){
+    assert.ok(await page.evaluate(()=>track.paused))
+    await page.locator('#town #close').click()
+    await page.locator('#town').waitFor({state:'hidden'})
     await page.locator('#notes #close').click()
   }
   await seek(duration)
@@ -267,6 +342,9 @@ try{
     assert.ok(await page.locator('#bar [data-listen]').isVisible())
     await page.locator('#bar [data-listen]').click()
     await page.locator('#making #back').click()
+    assert.equal(await visit('#bar [data-town]'),town)
+    await page.locator('#town #close').click()
+    await page.locator('#town').waitFor({state:'hidden'})
   }
   await page.locator('#challenge').click()
   await page.locator('#playroom').waitFor({state:'visible'})
@@ -275,5 +353,5 @@ try{
   await play('#replay')
   assert.ok(await page.evaluate(()=>track.currentTime<3))
   assert.deepEqual(errors,[])
-  console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),(december?'December, listening room, ': '')+'game and replay.')
+  console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),(december?'December, listening room, paper town'+(town?'':' (a still picture: this browser has no WebGL 2)')+', ': '')+'game and replay.')
 }finally{await browser.close()}
