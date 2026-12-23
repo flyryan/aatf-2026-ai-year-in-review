@@ -229,13 +229,20 @@ try{
       check(await seek(december+cut),after)
       check(await seek(december+cut+.02),after)
     }
-    for(const [id,phrase] of [['opus',/given 6 hours/],['pretraining',/pretraining/]]){
+    // A story link lands on the first frame. Without a graphics card the film
+    // is seconds further on by the time it pauses, so find its description there.
+    assert.match(film[0][1],/given 6 hours/)
+    for(const id of ['opus','pretraining']){
       await page.keyboard.press('s')
+      await page.evaluate(()=>track.addEventListener('seeking',()=>{track.landed=track.currentTime},{once:true}))
       await page.locator('#story-'+id+' [data-jump]').click()
       await page.waitForFunction(t=>!track.paused&&!track.seeking&&track.currentTime>=t,december+at[id])
       await page.keyboard.press('k')
       await page.waitForFunction(()=>document.body.dataset.state==='paused')
-      assert.match(await page.locator('#caption').textContent(),phrase)
+      const {landed,now}=await page.evaluate(()=>({landed:track.landed,now:track.currentTime}))
+      assert.ok(Math.abs(landed-december-at[id])<.05,id+' landed at '+landed)
+      if(id==='opus')assert.equal(await seek(now),film.findLast(c=>c[0]<=now-december-at.opus)[1])
+      else assert.match(await page.locator('#caption').textContent(),/pretraining/)
     }
     assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource')
       .some(r=>/astra\/(Music|Places)\./.test(r.name))),false,'The split tracks should wait for the listener')
