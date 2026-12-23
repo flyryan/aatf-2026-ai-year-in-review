@@ -26,7 +26,7 @@ const notes:[from:number,until:number,description:string][]=[
   [124,129.4,'[The music box, on its own again]'],
   [129.5,133.9,'[The last note never comes]'],
   [134,135.9,'[Typing]'],
-  [136.2,140,'[A train whistles]']
+  [136.1,140,'[Whistle, wheels, paper]']
 ]
 export function sounds():Sound[]{
   return notes.map(([from,until,line])=>[at(from),Math.min(at(until),duration-.05),line])

@@ -21,6 +21,10 @@ from pulse import curve
 
 TARGET = -16.2      # LUFS, between The City That Answered (-18.0) and December's last minute (-14.8)
 CEILING = .74
+# The master fader in decibels. It was solved for TARGET once and stays there,
+# so work on one end of the film never moves the level of the other. Run with
+# --level to solve it again.
+LEVEL = 5.216266573136092
 
 # Beats and decibels. The arrangement carries the dynamics; these are only hands on faders.
 faders = {
@@ -143,9 +147,11 @@ def main():
     stems = {k: ride(signal.sosfilt(low, x, axis=0), faders[k]) for k, x in stems.items()}
     stems["Effects"] = soften(stems["Effects"])
     raw = sum(stems.values())
-    level = 0.
-    for _ in range(4):
-        level += TARGET-loudness(cutout(raw*gain(level)*limiter(raw*gain(level))))[0]
+    level = LEVEL
+    if "--level" in sys.argv:
+        for _ in range(4):
+            level += TARGET-loudness(cutout(raw*gain(level)*limiter(raw*gain(level))))[0]
+        print("LEVEL =", repr(float(level)))
     g = limiter(raw*gain(level))
     for k in stems:
         stems[k] = stems[k]*g*gain(level)

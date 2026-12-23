@@ -56,5 +56,10 @@
   {"name": "depot",     "beat": 135.9, "to": 138.4, "gain": -27, "pan": [-0.4, 0.6]},
   {"name": "key",       "beat": 136,   "gain": -31, "pan": -0.24},
   {"name": "whistle",   "beat": 136.5, "gain": -32, "pan": -0.25},
-  {"name": "train",     "beat": 136.7, "to": 146,   "gain": -21, "pan": [-0.45, 0.5]}
+  {"name": "train",     "beat": 136.7, "to": 146,   "gain": -28, "pan": [[136.7, 0.4], [138.3, 0.18], [139, 0.16], [140, 0.25], [141.5, 0.3]],
+    "steam": 138, "steady": 138.5, "wheels": -30, "level": 1, "bed": -17.3},
+  {"name": "concertina","beat": 137.55,"step": 0.11, "rise": 1.45, "snap": 1.2, "gain": -26, "pan": [-0.85, 0.85]},
+  {"name": "riffle",    "beat": 138.3, "step": 0.085, "snap": 0.38, "gain": -26.5, "pan": [-0.7, 0.7]},
+  {"name": "cover",     "beat": 138.75,"to": 141.2, "engine": 139.95, "gain": -21, "pan": [0.3, -0.75]},
+  {"name": "stand",     "beat": 138.4, "step": 0.09, "lock": 139.35, "gain": -25, "pan": 0}
 ]
