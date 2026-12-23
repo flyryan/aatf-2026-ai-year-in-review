@@ -5,7 +5,7 @@ import {stations,bench} from './pins.ts'
 import {globeFrame} from './globe.ts'
 import {signalView,traceAt} from './signals.ts'
 
-// At the front of the diagnostics bench the camera passes under a
+// At the front of the lab bench the camera passes under a
 // steel apron. Only draw a room on its own side of that moving edge.
 export function lowerShelf(c:C,w:number,h:number,u:number,old:()=>void,next:()=>void){
   const r=Math.min(w*.131,.094*h),y=mix(h+2.52*r,-2.52*r,u)

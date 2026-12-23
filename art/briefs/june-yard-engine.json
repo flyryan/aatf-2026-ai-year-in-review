@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a layer for an animated film. Edit of image 1, a finished painting of a steam locomotive on flat magenta, with one unfinished flat teal patch under its nose.\n\nChange only two things.\n1. The nose skirt: extend the lower front skirt, below the copper band, straight down over the whole flat teal patch, so the skirt becomes about twice as tall and its lower edge stops just above the rails. Same deep teal paint, same curve round the nose, the vertical slots made taller to match, a thin copper line along the lower edge. No flat teal patch remains.\n2. The three large driving wheels and the steel rods that join them: remove them. In their place, under the curved copper edge of the running board, paint only plain near-black shadow with no detail. Keep the small wheels, the cylinder and the running board.\n\nKeep everything else identical to image 1, pixel for pixel: position, size, angle, perspective, body, cab, windows, headlamp, chimney, blank nameplate and trim.\n\nBackground: flat pure magenta #ff00ff everywhere else, edge to edge.\n\nConstraints: no tracks, no ground, no cast shadow, no steam, no text, no white outline. No magenta on the locomotive.",
+  "refs": [
+    "reference/june-yard-guide-skirt.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": false
+}

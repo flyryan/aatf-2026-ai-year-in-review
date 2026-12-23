@@ -1,0 +1,11 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a background painting for an animated film: the same place years earlier. Edit of image 1. Image 2 is the exact layout guide for the old rails.\n\nChange only the railway tracks. In every track replace the two wide golden rails with two thin, dull, rusty dark-iron rails set much closer together, a narrow gauge, at the exact positions shown by the dark lines in image 2. Each pair stays centred on the same sleepers. The sleepers keep exactly the same positions but are older: cracked, silvery grey-brown, stained with rust, with empty bolt holes near their ends where wider rails will go. A little more rust and coal dust lies on the ballast.\n\nKeep everything else identical to image 1, pixel for pixel: camera, track centre lines, ballast, puddles, grass, water tower, sheds, skyline, light, and the flat pure green #00ff00 sky.\n\nConstraints: no gold or shiny rails anywhere, no train, no lamps, no posts, no people, no text, no borders, no watermark.",
+  "refs": [
+    "masters/june-yard.png",
+    "reference/june-yard-guide-iron.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": false
+}

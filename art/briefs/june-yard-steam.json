@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: one cut-out effect layer for an animated film, on a fully transparent background.\n\nSubject: a single large billowing cloud of locomotive steam, roughly round, centred, made of many soft rounded painted lobes. Pale warm grey-white with soft blue-grey shadow between the lobes and a faint honey rim light from the lower right. Opaque in the middle, breaking into soft wisps that fade to nothing well before the edges of the frame.\n\nConstraints: only the steam. No train, no ground, no hard outline, no text.",
+  "refs": [
+    "masters/june-yard-study-noon.png"
+  ],
+  "size": "1536x1024",
+  "quality": "high",
+  "transparent": true
+}

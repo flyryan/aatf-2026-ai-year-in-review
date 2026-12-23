@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a single cut-out prop for an animated film, on a fully transparent background.\n\nSubject: one trackside railway lamp, seen straight on, standing upright, centred and filling the height of the frame. A short square cast-iron post on a small stepped base, topped with a tall six-sided faceted glass lantern under a small domed iron cap with a round finial. The glass is pale grey-white frosted glass with fine dark leading in diamond shapes, softly lit from inside, with no colour. The iron is near-black indigo with thin cool rim light, matching the small lamps in the attached frame.\n\nConstraints: only the lamp. No ground, no shadow, no glow outside the glass, no colour in the glass, no text.",
+  "refs": [
+    "masters/june-yard-study-noon.png"
+  ],
+  "size": "768x1536",
+  "quality": "high",
+  "transparent": true
+}

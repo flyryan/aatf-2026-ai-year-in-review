@@ -1,14 +1,20 @@
 # What else happened in June 2026?
 
-AATF’s archive has 44,708 entries dated June 1–30, including 928 selections for the daily briefings. Several outlets often covered the same event. The [June chapter](../../art/june/README.md) covers 13 reports in 12 scenes. Its Sources panel has 27 more. The dates below refer to the announcement, paper or investigation. AATF often ran the story the next morning.
+AATF’s archive has 44,708 entries dated June 1–30, including 928 selections for the daily briefings. Several outlets often covered the same event. The [June chapter](../../art/june/README.md) covers 13 reports in 12 scenes. Its Sources panel has 28 more. The dates below refer to the announcement, paper or investigation. AATF often ran the story the next morning.
 
-## Five changes in this cut
+## Six changes in this cut
 
 ### June 4 · Claude found the debug flag that crashed tens of thousands of training jobs
 
 After a software upgrade, an engineer gave Claude access to the cluster. In about two hours Claude identified the setting, reproduced the crash and verified a fix. [Anthropic estimated two to three days for an engineer](https://www.anthropic.com/institute/recursive-self-improvement). That estimate came from one incident. [AATF coverage](https://news.aatf.ai/?date=2026-06-05&category=social#item-8c59b1bd5041)
 
 **6:14 · 9 seconds.** The camera leaves May’s books and follows a single switch on the desk. Its contacts close and 112 lamps come back on in sequence. Each lamp stands for a group of jobs.
+
+### June 9 · Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day
+
+Stripe tried the model on its own code before the release. Fable 5 carried out one migration across the whole codebase in a day. Stripe reported that a team would have needed over two months to do it by hand. [Anthropic published the figures with the launch](https://www.anthropic.com/news/claude-fable-5-mythos-5). [AATF coverage](https://news.aatf.ai/?date=2026-06-10&category=news#item-e8d934f9d30e)
+
+**6:31 · 11 seconds.** A pillar carries the camera from Skunky’s desk into a full-size railway yard at sunrise. Brass rails replace iron ones across every track as the Fable 5 train runs towards the footbridge. Each lamp turns green when the new rails reach it. The sun sets, steam covers the lens and clears inside the station. This replaces [OpenAI’s o3 finding a deletion on a child’s chromosome 22](https://openai.com/index/diagnose-rare-childhood-diseases/) in the film. That story stays in Sources.
 
 ### June 18 · AI agents cut robot training time from over 90 minutes to about 40
 
@@ -51,4 +57,4 @@ Each volunteer typed for ten hours while a scanner recorded tiny magnetic fields
 | June 30 | [Anthropic made Sonnet 5 the default on Free and Pro](https://www.anthropic.com/news/claude-sonnet-5). The company also announced that [export controls on Fable 5 and Mythos 5 had lifted](https://www.anthropic.com/news/redeploying-fable-5). | Save the green signal for July 1, when Fable 5 returned globally. Mythos 5 access remained limited. |
 | June 30 | [Ramp and Revelio Labs compared 21,559 US firms](https://ramp.com/data/ai-jobs-impact/paper). The firms spending the most per worker on AI had 10.2% more employees after two years than comparable later adopters. | Keep this in Sources. The comparison cannot show that AI caused the difference. |
 
-The [month outline](../outline/06.json) gives the screen order and the [source catalog](../2026-catalog.json) links each of the 40 June entries to the daily archive. The classroom trial, scam lawsuit and OpenAI usage report above are additional research leads.
+The [month outline](../outline/06.json) gives the screen order and the [source catalog](../2026-catalog.json) links each of the 41 June entries to the daily archive. The classroom trial, scam lawsuit and OpenAI usage report above are additional research leads.

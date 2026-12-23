@@ -4,8 +4,8 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
-const mockups=['switchyard','fleet','globe','jalapeno','signals','departure','platform','signal','hours','lab','gap','line','silicon']
-const retired=['stitch','sewing']
+const mockups=['switchyard','fleet','globe','jalapeno','signals','departure','platform','signal','hours','lab','line','silicon']
+const retired=['stitch','sewing','gap']
 const sets=['concourse','river','workroom','floor','bench','listening']
 const parts=['canopy','engine','coach','watch','cylinders','machine','chip','panel','sensor']
 const masters=[]

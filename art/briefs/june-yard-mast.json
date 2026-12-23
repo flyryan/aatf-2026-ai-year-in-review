@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a single cut-out prop for an animated film, on a fully transparent background.\n\nSubject: one very tall slender railway yard light mast, seen straight on, standing upright, centred and filling the height of the frame. A tapering riveted lattice tower of near-black indigo iron with X-shaped braces, on a small stone footing. At the top a short crossbar carries three small six-sided faceted lanterns under small domed caps, one in the middle and one on each side. The glass is warm honey-white and softly lit. Thin cool rim light on the iron.\n\nConstraints: only the mast. No ground, no shadow, no glow outside the glass, no cables, no text.",
+  "refs": [
+    "masters/june-yard-study-noon.png"
+  ],
+  "size": "512x1536",
+  "quality": "high",
+  "transparent": true
+}

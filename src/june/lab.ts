@@ -2,7 +2,7 @@ import {source} from '../overture/plates.ts'
 import {type C,ease,mix,oval,paint,spot,tint,type,pulse} from '../overture/paint.ts'
 import {lens} from '../march/camera.ts'
 import type {JuneArt} from './art.ts'
-import {surround,wide,at,dust} from './camera.ts'
+import {surround,wide,dust} from './camera.ts'
 import {bevel} from './train.ts'
 import {cues} from './timing.ts'
 
@@ -118,17 +118,12 @@ function gauge(c:C,i:number,t:number){
 }
 
 const center=684,base=275
-export function laboratoryView(w:number,h:number,t:number){
+function laboratoryView(w:number,h:number,t:number){
   const closer=ease(48.2,53.33,t),exit=ease(56.3,58.87,t)
   const d=1-.082*closer-.153*exit
   const f=wide(w,h,center+31*exit,base+5*closer+30*exit,1094*d,641*d,.688,.51)
   const size=565
   return {f,size}
-}
-
-export function lensCenter(w:number,h:number,t:number){
-  const {f,size}=laboratoryView(w,h,t)
-  return at(f,center+.154*size,base+(liquid(1,t).level-500)*size/1000)
 }
 
 export function laboratory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){

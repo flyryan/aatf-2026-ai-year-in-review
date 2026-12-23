@@ -923,6 +923,18 @@
     "tier": 2
   },
   {
+    "key": "stripe-ruby",
+    "month": 6,
+    "date": "2026-06-09",
+    "title": "Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day",
+    "detail": "Stripe tested Fable 5 before its release. The model carried out one migration across a 50-million-line Ruby codebase in a day. Stripe reported that a whole team would have needed over two months to do it by hand.",
+    "why": "The figures come from Stripe’s own early testing. Anthropic published them with the launch.",
+    "source": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "archive": "https://news.aatf.ai/?date=2026-06-10&category=news#item-e8d934f9d30e",
+    "confidence": "primary",
+    "tier": 1
+  },
+  {
     "key": "diffusiongemma",
     "month": 6,
     "date": "2026-06-10",

@@ -1,0 +1,11 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a background painting for an animated film. Edit of image 1. Image 2 is the exact layout guide for every track.\n\nChange only this: remove the dark iron footbridge at the left (the posts, beams, braces, handrail and walkway) completely. Paint the railway yard continuing behind it, all the way to the left and bottom edges, following the tracks in image 2: the same golden brass rails, brown timber sleepers, stone ballast and a few small puddles, in the same painted style. The hazy city skyline continues along the horizon to the left edge.\n\nKeep everything else identical to image 1: every rail and sleeper at the same pixel position, angle and width, the ballast, puddles, water tower, sheds, skyline and light.\n\nSky: one completely flat pure green #00ff00 with no gradient.\n\nConstraints: no bridge, no railings, no train, no lamps, no posts, no people, no text, no borders, no watermark.",
+  "refs": [
+    "masters/june-yard-first.png",
+    "reference/june-yard-guide-brass.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": false
+}

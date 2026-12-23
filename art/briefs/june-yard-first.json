@@ -1,0 +1,11 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a background painting for an animated film, painted exactly over a layout guide. Image 1 is the layout guide. Image 2 shows the finished look of the yard.\n\nTask: paint a vast railway yard seen from a high footbridge. Every rail and every sleeper in image 1 must stay at exactly the same pixel position, angle, spacing and width. Do not add, remove, move or bend any track. All tracks run dead straight to the single vanishing point in the guide.\n\nMaterials: rails are polished golden brass with a bright crisp highlight along the top and a dark side edge. Sleepers are squared warm brown timber with small iron rail chairs. Between the tracks is dark grey-brown stone ballast with a few shallow rain puddles that reflect soft sky light, a little steam-stained and worn. At the horizon line only, small and low: a hazy city skyline, a brick engine shed with arched windows at the right, a water tower at centre left. They stand on the horizon and rise a little into the sky.\n\nLight: soft even neutral daylight, no strong sun direction, no long shadows.\n\nSky: one completely flat pure green #00ff00, exactly as in the guide, with no clouds and no gradient, so it can be keyed out. Nothing green anywhere else.\n\nConstraints: an empty yard. No train, no lamps, no signals, no posts between the tracks, no people, no text, no borders, no watermark.",
+  "refs": [
+    "reference/june-yard-guide-brass.png",
+    "masters/june-yard-study-noon.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": false
+}

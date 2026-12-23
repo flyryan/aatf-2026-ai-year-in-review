@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a sky panorama background for an animated film, matching the sky in the attached frame. Only sky fills the whole frame, edge to edge.\n\nScene: just after sunset. Deep indigo with small first stars at the top, melting into a thin band of burnt orange and honey at the bottom edge. A few long dark indigo clouds with thin orange undersides. Cloud shapes are spread evenly from left to right.\n\nConstraints: no sun disc, no moon, no land, no buildings, no horizon line, no birds, no text, no borders.",
+  "refs": [
+    "masters/june-yard-study-dusk.png"
+  ],
+  "size": "2304x768",
+  "quality": "high",
+  "transparent": false
+}

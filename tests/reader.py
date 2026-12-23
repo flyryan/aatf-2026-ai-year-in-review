@@ -13,6 +13,8 @@ stats = research['summary']
 with (root/'research/2026-shot-list.csv').open(encoding='utf-8-sig') as stream:
     timeline=list(csv.DictReader(stream))
 november=next(row['In (hh:mm:ss)'][3:] for row in timeline if row['Chapter']=='November')
+# Fermat's two clocks follow November's opening stories.
+fermat=next(row['In (hh:mm:ss)'] for row in timeline if '264 hours' in row['On screen'])
 duration=timeline[-1]['Out (hh:mm:ss)'][3:]
 errors = []
 
@@ -90,9 +92,15 @@ def run(p):
         expect(p.locator('#plan-november summary')).to_be_in_viewport()
         if w!=320:shot(p,'script'+str(w))
         p.locator('#plan-november a[href^="#rehearsal?"]').click()
-        expect(p.locator('#watchLabel')).to_have_text('Sep · 0 h')
+        expect(p.locator('#scenePicker option:checked')).to_have_text('November')
         expect(p.locator('#position')).to_have_text(f'{november} / {duration}')
         expect(p.locator('#roll')).to_be_in_viewport()
+        expect(p.locator('#watchInline')).to_be_hidden()
+        hour,minute,second=map(int,fermat.split(':'))
+        p.locator('#playhead').fill(str(hour*3600+minute*60+second))
+        expect(p.locator('#watchInline')).to_be_visible()
+        expect(p.locator('#watchLabel')).to_have_text('Sep · 0 h')
+        expect(p.locator('#position')).to_have_text(f'{fermat[3:]} / {duration}')
     resize(1366)
     p.click('#showTimes')
     expect(p.locator('.runline[open]')).to_have_count(0)

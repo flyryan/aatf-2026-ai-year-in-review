@@ -9,7 +9,9 @@ export const monitor:Point=[759,213]
 export const question='Trace the attack'
 const rejected='#ff917b',cream='#fff2cb'
 const names=['Claude Opus','Claude Fable'] as const
-const findings=['Malicious upload','Stolen credentials','Private data access'] as const
+// What GLM-5.2 did with the logs, in Hugging Face's two accounts. The last
+// result answers the request at the top of the screen.
+export const findings=['Payloads decoded','Credentials mapped','Timeline rebuilt'] as const
 const face='M-146 -116Q-160 -112 -160 -79Q-170 8 -158 103Q-156 119 -140 119Q-5 136 140 119Q156 117 157 100Q171 7 158 -88Q156 -115 139 -117Q0 -137 -146 -116Z'
 
 // Derive each state from the audio clock, including when seeking backwards.
@@ -117,7 +119,7 @@ function answers(c:C,t:number,s:Response){
 }
 
 // Each note picks out a group of records. They resolve into three
-// findings in chronological order. No raw commands or customer data.
+// completed jobs, ticked off where the other models show a refusal.
 function timeline(c:C,t:number){
   if(t<traceNotes[0]-.23)return
   const left=-121
@@ -127,7 +129,7 @@ function timeline(c:C,t:number){
     const begin=i?rail[i-1]:traceNotes[0]-.23
     if(t<=begin)continue
     const u=ease(begin,at,t),v=ease(at-.13,at+.23,t)
-    if(i)paint(c,'M'+left+' '+(y-30)+'v'+(30*u),null,1.58,mint+'bd')
+    if(i)paint(c,'M'+left+' '+(y-22.4)+'v'+(14.8*u),null,1.58,mint+'bd')
     if(v<1){
       // A short run of data moves into focus only on the active row.
       c.save();c.globalAlpha*=ease(0,.17,u)*(1-v)
@@ -143,12 +145,12 @@ function timeline(c:C,t:number){
     }
     if(v){
       c.save();c.globalAlpha*=v
-      oval(c,left,y,5.2,5.2,'#143236',0,1.57,mint)
-      oval(c,left,y,2.28,2.28,mint)
+      oval(c,left,y,7.6,7.6,'#143236',0,1.57,mint)
+      paint(c,'M'+(left-3.5)+' '+(y+.3)+'l2.5 2.7l4.7 -5.6',null,1.9,mint)
       text(c,label,-104,y+6.2,17.35,cream)
       c.restore()
     }
-    flare(c,left,i?y-30+30*u:y,17,mint,pulse(t,at,.21))
+    flare(c,left,y,17,mint,pulse(t,at,.21))
   }
 }
 

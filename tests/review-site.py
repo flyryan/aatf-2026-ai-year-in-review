@@ -245,13 +245,13 @@ with sync_playwright() as pw:
         start=monotonic()
         for t in [2,9,24,38,49,52.1,66,77,86,92.1,106,118,129,131.25,135.5,144,150.3,151.4,157.83,158.37,161,166,
                   172,176,184,188,194,201,209,213.3,216.5,221,225.1,227.5,231,235,237.2,240,246.8,248.8,253,261,266.8,268,272,280,294,303,311,318,327,338,349,357,365,366,367.5,372.5,
-                  374.2,379,389,397,401,411,422,432,440,449,455,461,469,477,482,490,496]+(
+                  374.2,379,389,397,405,411,419,430,440,449,455,461,469,477,482,490,496]+(
                   [498.4,501,508,514,520,529,536,543,549,557,565,572,576] if july else [])+[time for time,_ in august_checks+september_checks]:
             wait_for(p,f"Number(document.getElementById('position').value)>={t}",28)
             dt=p.evaluate('Math.abs(track.currentTime-Number(document.querySelector("#position").value))')
             assert dt<.35,(t,dt)
             if t>=580 or t in (66,77,176,184,194,201,209,221,235,240,253,268,294,303,311,338,349,365,367.5,372.5,
-                     379,389,397,401,411,422,432,440,449,455,461,469,482,490,496):
+                     379,389,397,405,411,419,430,440,449,455,461,469,482,490,496):
                 check_headline(p,t)
             take(p,'run-'+str(t),True)
         wait_for(p,"document.body.dataset.state==='end'")
@@ -291,11 +291,11 @@ with sync_playwright() as pw:
         if offset==374:
             june=p.locator('[data-sources="374"]')
             expect(june.locator('section')).to_have_count(12)
-            expect(june.locator('details')).to_have_count(27)
+            expect(june.locator('details')).to_have_count(28)
             activate(p,'#story-ace button')
             state(p,'playing')
-            wait_for(p,"!track.seeking&&track.currentTime>393.1")
-            assert 393<=read(p)<396
+            wait_for(p,"!track.seeking&&track.currentTime>402.1")
+            assert 402<=read(p)<405
             p.keyboard.press('k')
             state(p,'paused')
             continue
@@ -309,8 +309,8 @@ with sync_playwright() as pw:
                         (280,'power plant'),(293,'93 AI agents'),(303,'Make it snow.'),(311,'Erdős'),
                         (322,'nine pairs'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),
                         (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'one debug flag'),(389,'Fable 5'),
-                        (397,'Sony'),(401,'Miu Hirano'),(411,'suspended Fable'),(422,'ProofCouncil'),
-                        (432,'10,080 reactions'),(440,'genome sequencing'),(449,'trained one robot'),(455,'Australia and NZ'),
+                        (397,'50-million-line'),(405,'Sony'),(411,'Miu Hirano'),(419,'suspended Fable'),(430,'ProofCouncil'),
+                        (440,'10,080 reactions'),(449,'trained one robot'),(455,'Australia and NZ'),
                         (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
                         [(501,'Fable'),(508,'AtCoder'),(514,'World Cup'),(520,'conjecture'),(529,'Hugging Face'),
                          (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Open-weight GLM-5.2 analyzed Hugging Face’s 17,000+ log entries in hours instead of days.'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else [])+august_checks+september_checks:

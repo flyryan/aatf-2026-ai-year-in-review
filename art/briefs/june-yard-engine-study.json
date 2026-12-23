@@ -1,0 +1,12 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a single cut-out character prop for an animated film, on a fully transparent background. Image 1 is the layout guide: a box showing the exact position, size and perspective. Image 2 is the exact locomotive design, seen from the side. Image 3 shows it in this three-quarter view.\n\nTask: paint only the steam locomotive, filling the box in image 1 exactly: same corners, same perspective, same vanishing direction, wheels where the circles are. It faces the lower right. We see its long side at the left and its rounded front at the right, from slightly above.\n\nDesign, from image 2: a streamlined deep teal locomotive with a bullet nose. The whole nose is the same deep teal as the body. Thin copper trim lines sweep along the side and wrap around the nose. One round headlamp in a copper ring, glowing warm honey. A small copper-edged chimney on top near the front. A cab with warm lit windows at the rear. Three large spoked copper driving wheels under a curved running board, with steel coupling rods. A dark nameplate on the side in the middle of the boiler, left completely blank.\n\nConstraints: only the locomotive. No tracks, no ground, no shadow on the ground, no steam, no smoke, no carriage behind it, no text or numbers, no cream or white panels. Clean crisp outer edge.",
+  "refs": [
+    "reference/june-yard-guide-engine.png",
+    "masters/june-engine.png",
+    "masters/june-yard-study-noon.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": true
+}

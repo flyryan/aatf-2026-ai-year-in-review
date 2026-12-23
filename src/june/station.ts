@@ -32,15 +32,15 @@ function platform(c:C,a:JuneArt,f:Frame,t:number){
   c.restore()
 }
 
-// After passing the jamb we still see the same locomotive at the same
-// point in the wheel cycle. The camera levels out and finds the platform.
+// Out of the yard's steam comes the same locomotive, side on. The camera
+// rides along with it and finds the platform.
 function concourse(c:C,w:number,h:number,t:number,a:JuneArt){
   const f=platformCamera(w,h,t)
   platform(c,a,f,t)
-  const {x,y,mag,shear}=engineView(f,t)
+  const {x,y,mag}=engineView(f,t)
   const l=-x/mag-84,r=(w-x)/mag+84
   const travel=departDistance(t)
-  c.save();c.transform(mag,mag*shear,0,mag,x,y)
+  c.save();c.transform(mag,0,0,mag,x,y)
   c.fillStyle=tint(c,0,57,0,402,'#191d29','#122334','#0c1924')
   c.fillRect(l,0,r-l,h/mag+64)
   rail(c,l,r,-travel-exit/scale,false)
@@ -128,15 +128,13 @@ function river(c:C,w:number,h:number,t:number,a:JuneArt){
   c.restore()
 }
 
+export function departure(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
+  railway(c,w,h,low?t<3.6?2.39:5.02:t,low,a)
+}
 export function station(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   if(low){
-    if(t<11)railway(c,w,h,t<3.6?2.39:5.02,true,a)
-    else if(t<24)concourse(c,w,h,t<17.65?14.62:19.16,a)
+    if(t<24)concourse(c,w,h,t<17.65?14.62:19.16,a)
     else river(c,w,h,t<25.54?25.34:30.05,a)
-    return
-  }
-  if(t<9){
-    passingPier(c,w,h,(t-6.75)/1.62,()=>railway(c,w,h,t,false,a),()=>concourse(c,w,h,t,a))
     return
   }
   passingPier(c,w,h,(t-22.42)/1.82,()=>concourse(c,w,h,t,a),()=>river(c,w,h,t,a))

@@ -2,23 +2,35 @@ import {may} from '../may/timing.ts'
 import {ease} from '../overture/paint.ts'
 
 export const june={
-  start:may.start+may.end,debug:0,launch:9,ace:19,stop:30,proof:40,lab:51,case:60,
+  start:may.start+may.end,debug:0,launch:9,stripe:17,ace:28,stop:39,proof:49,lab:60,
   fleet:69,security:79,seam:90,silicon:104,signals:113,end:124
 } as const
 export const length=june.start+june.end
-export const starts=[june.debug,june.launch,june.ace,june.stop,june.proof,june.lab,june.case,
+export const starts=[june.debug,june.launch,june.stripe,june.ace,june.stop,june.proof,june.lab,
   june.fleet,june.security,june.seam,june.silicon,june.signals]
 
 // The moving train, clock and lab share a single action clock. Retiming
 // the camera with the mechanics preserves contact and the lens matches.
-export const railCuts=[0,11,24,35,48,58,68] as const
-const musicCuts=[june.launch,june.ace,june.stop,june.proof,june.lab,june.case,june.fleet] as const
+// The yard interrupts it for nine seconds, between the desk and the station.
+export const railCuts=[0,11,24,35,48,58] as const
+const aside=9
+const musicCuts=[june.launch+aside,june.ace,june.stop,june.proof,june.lab,june.fleet] as const
 function retime(seconds:number,from:readonly number[],to:readonly number[]){
   const k=Math.min(from.length-2,Math.max(0,from.findLastIndex(time=>seconds>=time)))
   return to[k]+(seconds-from[k])*(to[k+1]-to[k])/(from[k+1]-from[k])
 }
 export const railAt=(t:number)=>retime(t,musicCuts,railCuts)
 export const onFilm=(action:number)=>retime(action,railCuts,musicCuts)
+export const deskAt=(t:number)=>railAt(t+aside)
+export const onDesk=(action:number)=>onFilm(action)-aside
+// The day in the yard, on June's own clock. Its music has five bars of
+// 1.8 s. The drivers turn once every two beats, so each half beat gets
+// one stroke of exhaust. The locomotive's nose is eleven metres from the
+// bridge at `last`, and the bridge's own lantern clears on the fifth bar.
+const bar=onDesk(8.98)
+export const driver=.965
+export const yardCues={from:onDesk(6.75),bar,stroke:.225,last:24.6,speed:2*Math.PI*driver/.9,
+  lamp:bar+7.2,steam:26,to:27.32,still:21.1} as const
 export const windowOffset=june.seam-68
 export const events={
   toggle:4.9,flow:5.05,ready:7.55,miss:71.12,pull:72.38,reveal:74.68,
@@ -29,7 +41,7 @@ export const events={
 export const cues={
   bell:2.1,green:3.6,leave:4.3,flips:[11.75,17.82],hits:[13.80,14.62],returns:[14.20,15.03],
   red:25.54,brake:25.7,halt:28.8,calendar:39.8,hands:43.24,checks:[45.03,45.34,45.65],
-  liquid:[[50.42,51.9],[53.49,55.4]],missing:60.44,confirmed:64.30,
+  liquid:[[50.42,51.9],[53.49,55.4]],
   pedal:69.8,period:.25,release:75.8,tally:73.06,thread:77.3,lamp:81.34,trace:84.25,spread:86.5,lit:89.5,resolve:90.25
 } as const
 

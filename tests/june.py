@@ -84,13 +84,20 @@ with sync_playwright() as pw:
         seek(p,t)
         check_scarf(p)
     for t,phrase in [(374.8,'one debug flag'),(381.47,'2 hours'),(384,'Fable 5'),(389.54,'fewer safeguards'),
-                     (393.8,'Sony reported'),(399.43,'Miu Hirano'),(403.25,'silver medalist'),
-                     (404.5,'suspended Fable'),(414.56,'ProofCouncil'),(421.77,'First Proof heat flow'),
-                     (424.34,'essentially flawless'),(429.7,'10,080 reactions'),(433.8,'25.2%'),
-                     (438.4,'chromosome 22'),(441.73,'genome sequencing'),(448.9,'trained one robot'),
+                     (391.8,'50-million-line'),(395.1,'red to green'),(398.36,'over two months'),(401.3,'Stripe’s'),
+                     (402.8,'Sony reported'),(408.43,'Miu Hirano'),(412.25,'silver medalist'),
+                     (413.5,'suspended Fable'),(423.56,'ProofCouncil'),(430.77,'First Proof heat flow'),
+                     (433.34,'essentially flawless'),(438.7,'10,080 reactions'),(442.8,'25.2%'),
+                     (448.9,'trained one robot'),
                      (452.35,'about 40'),(453.38,'cyberattacks'),(459,'fuzzing lab'),
                      (466.5,'garment workers'),(472.55,'no extra pay'),(476.6,'garment workers'),
                      (478.7,'Jalapeño'),(485.55,'9 months'),(487.8,'brain'),(497.94,'61%')]:
+        if 389<t<402:
+            # The yard draws one lamp and one coach at many sizes. Chrome keeps
+            # its own scaled copies, and settles on them after the first frame.
+            seek(p,t)
+            p.keyboard.press('ArrowLeft')
+            p.keyboard.press('ArrowRight')
         compare_seek(p,t)
         label=p.locator('#screen').get_attribute('aria-label')
         assert phrase in label,(t,label)
@@ -100,18 +107,19 @@ with sync_playwright() as pw:
     expect(p.locator('#month')).to_have_value('374')
     sec=p.locator('[data-sources="374"]')
     assert sec.locator('section').count()==12
-    assert sec.locator('details').count()==27
+    assert sec.locator('details').count()==28
+    expect(sec.locator('#story-stripe-ruby')).to_contain_text('over two months')
     expect(sec.locator('#story-ace')).to_contain_text('On April 21')
     expect(sec.locator('#story-enpire')).to_contain_text('each AI coding agent with a physical robot')
     audit(p,'sources')
     activated(p,'#story-ace button')
     state(p,'playing')
-    p.wait_for_function('track.currentTime>393.1&&!track.seeking')
-    assert 393<=read(p)<395
+    p.wait_for_function('track.currentTime>402.1&&!track.seeking')
+    assert 402<=read(p)<404
     p.keyboard.press('k')
     activated(p,'#reduce')
     expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
-    for t in (375,388,395,405,417,425,439,451,454,456,462,467,478,482,487,493,497):
+    for t in (375,388,396,405,410,415,426,438,451,454,456,462,467,478,482,487,493,497):
         compare_seek(p,t)
         if t==478:check_scarf(p)
     seek(p,498)

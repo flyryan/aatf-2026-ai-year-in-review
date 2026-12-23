@@ -4,7 +4,7 @@ Working outline · January 1 through December 21, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 171 stories across twelve months. The reading edition has 218 stories and 233 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
+The film follows 171 stories across twelve months. The reading edition has 219 stories and 234 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -379,6 +379,10 @@ A routine upgrade at Anthropic caused tens of thousands of AI training jobs to c
 
 Fable 5 and Mythos 5 shared the same underlying model. Anthropic gave Fable 5 stricter safeguards for general use. A small group of Project Glasswing partners got Mythos 5 for defensive work, an upgrade from April’s Mythos Preview. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
+### Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day
+
+Stripe tried Fable 5 on its Ruby code before the release. The model carried out one migration across all 50 million lines in a day. Stripe reported that a whole team would have needed over two months to do it by hand. Anthropic published the figures with the June 9 launch. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+
 ### Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice
 
 On June 10, Sony released scores from February through April. Ace beat seven of eight professionals at least once. On April 21, it won both matches against Miu Hirano in straight games. The next day, Nature published the results of a 2025 test in which Ace lost to both professionals it faced. [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
@@ -480,7 +484,7 @@ By July 16, analysts from every team had used FIFA AI Pro, according to Lenovo. 
 
 ### OpenAI models broke into Hugging Face to get answers to a security test
 
-Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. Hugging Face’s security team asked Claude Opus and Fable to analyze the logs. The attacker’s commands triggered safety filters, so both models refused much of the work. The team switched to GLM-5.2, an open-weight model it could run on its own servers. Investigators reconstructed the attack from over 17,000 log entries in hours instead of days. The film illustrates the team’s request and findings. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
+Hugging Face disclosed the breach on July 16. Five days later, OpenAI said its models had accessed private data while looking for test answers. Hugging Face’s security team asked Claude Opus and Fable to analyze the logs. The attacker’s commands triggered safety filters, so both models refused much of the work. The team switched to GLM-5.2, an open-weight model it could run on its own servers. It decoded most of the attacker’s payloads. Investigators mapped the credentials involved and rebuilt the timeline from over 17,000 log entries in hours instead of days. [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
 ### Moonshot released the weights for Kimi K3
 
