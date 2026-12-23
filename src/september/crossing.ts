@@ -65,6 +65,23 @@ export function dart(t:number){
   return {position,rotation}
 }
 
+// The camera looks almost level from six metres up, so the dart's true
+// mirror image stays below the frame for the whole flight. Lift it along
+// the same vertical into the water in view. It rises to meet the dive,
+// keeps pace along the river, and drops away as the dart climbs past the lens.
+const across=new Vector3(1,0,0)
+export function reflected(eye:Vector3,{position:p,rotation}:ReturnType<typeof dart>){
+  const run=Math.hypot(p.x-eye.x,p.z-eye.z)
+  const steep=Math.atan2(eye.y+p.y,run)
+  const dive=Math.max(0,steep-.88),skim=Math.max(0,.88-steep)
+  const climb=Math.max(0,1.8-eye.y+p.y)
+  const fall=Math.min(1.4,.372+1.1*dive*dive+.3*skim+.1*climb*climb)
+  // The true image is farther away and seen from much higher. Keep some of
+  // both, so the wings read as a folded sheet and stay clear of the keel.
+  const turn=new Quaternion().setFromAxisAngle(across,-.38*Math.max(0,steep-fall))
+  return {position:new Vector3(p.x,eye.y-run*Math.tan(fall),p.z),rotation:turn.multiply(rotation),span:wing*.78}
+}
+
 // The lens passes below the dart on the pull-up. Cull the whole sheet
 // before any fold can cross the focal plane and project back into view.
 export function paperInView(cam:PerspectiveCamera,t:number){
