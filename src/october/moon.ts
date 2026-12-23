@@ -20,7 +20,6 @@ function disk(c:C,a:Art,t:number){
   const {x,y,r,eclipse}=moonPhase(t)
   c.save()
   c.translate(x,y)
-  const contact=pulse(t,conjunction-.07,.273)
   const lit=1-ease(0,.242,eclipse)
   const sunlight=1.6*r*lit
   const shadowRadius=1.47*r
@@ -40,17 +39,10 @@ function disk(c:C,a:Art,t:number){
   c.clip(litSky,'evenodd')
   const d=r/.904
   c.drawImage(source(a.luna),-d,-d,2*d,2*d)
-  if(eclipse>0){
-    c.beginPath();c.arc(0,0,r+.5,0,TAU);c.clip()
-    const g=c.createRadialGradient(dx,dy,.946*shadowRadius,dx,dy,shadowRadius+42)
-    g.addColorStop(0,'#060e1c');g.addColorStop(.42,'#06192aeb');g.addColorStop(1,'#13478500')
-    c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r)
-  }
-  c.restore()
-  // Let a thread of light run along the limb rather than fading the
-  // image flat over the star field.
-  const cut=1-ease(81.06,81.62,t)
-  alpha(c,(.47+contact*.45)*cut,()=>{
+  c.beginPath();c.arc(0,0,r+.5,0,TAU);c.clip()
+  // Light the limb before the shadow is painted, so the highlight goes
+  // dark with the rock beneath it and never outlines the eclipsed side.
+  alpha(c,.47,()=>{
     c.globalCompositeOperation='screen'
     const path=new Path2D()
     const g=c.createLinearGradient(-r*.27,r*.25,r*.71,-r*.654)
@@ -58,6 +50,12 @@ function disk(c:C,a:Art,t:number){
     path.arc(0,0,r,0,TAU)
     paint(c,path,null,6,g);paint(c,path,null,1.8,'#dcfcff')
   })
+  if(eclipse>0){
+    const g=c.createRadialGradient(dx,dy,.946*shadowRadius,dx,dy,shadowRadius+42)
+    g.addColorStop(0,'#060e1c');g.addColorStop(.42,'#06192aeb');g.addColorStop(1,'#13478500')
+    c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r)
+  }
+  c.restore()
   c.restore()
 }
 

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {stageAt} from '../src/october/timing.ts'
-import {flight,moonPhase} from '../src/october/moon.ts'
+import {conjunction,flight,moon,moonPhase} from '../src/october/moon.ts'
 import {span,bound,axis,aperture,shutterTime,closing,remaining,reach} from '../src/october/observatory.ts'
 import {numbers,primes,reaches,lamp,setting} from '../src/october/measure.ts'
 import {at} from '../src/september/stage.ts'
@@ -131,4 +131,27 @@ test('one rubber stamp presses each withdrawn paper at its cue and is clear befo
   }
   assert.equal(handStamp(seals[2]+.7),undefined)
   assert.ok(seals[2]+.7<returnCue(2).fall)
+})
+
+test('the eclipse covers the bright rim of the Moon, so no ring is left round the dark side',t=>{
+  const before=globalThis.Path2D
+  t.after(()=>{if(before)globalThis.Path2D=before;else delete globalThis.Path2D})
+  globalThis.Path2D=class{
+    arcs=[]
+    arc(x,y,r){this.arcs.push([x,y,r])}
+    moveTo(){}lineTo(){}rect(){}ellipse(){}closePath(){}quadraticCurveTo(){}bezierCurveTo(){}
+  }
+  for(let at=78.9;at<=82.06;at+=1/30){
+    const {r,eclipse}=moonPhase(at)
+    const marks=[],gradient={addColorStop(){}}
+    const c=new Proxy({globalAlpha:1},{
+      get:(o,k)=>k in o?o[k]:(...a)=>{
+        if(k==='stroke'&&a[0]?.arcs.some(q=>q[2]===r))marks.push('rim')
+        if(k==='fillRect'&&a[2]===2*r)marks.push('shadow')
+        return gradient
+      },set:()=>true})
+    moon(c,{luna:{}},at)
+    if(!marks.length)assert.ok(at>conjunction)
+    else if(eclipse>0)assert.deepEqual(marks,['rim','rim','shadow'],'at '+at)
+  }
 })
