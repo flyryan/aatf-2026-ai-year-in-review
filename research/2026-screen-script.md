@@ -1046,9 +1046,9 @@ A brass cradle lifts the telephone receiver. The receiver settles back. The came
 
 **24:40–24:47** · 7 seconds
 
-> Two amateur astronomers using AI found the same star dimming every 13.8 days.
+> With Codex, two amateur astronomers found a possible planet in old NASA data.
 
-Two independent readings line up on the same dip in starlight. The cause is still unknown. *Play one harp figure for each dip in the starlight. Meet on the same note.* [Nov 24 · OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/)
+A dashed planet crosses the star twice. Each crossing dims it, and two independent readings dip together. The planet is still unconfirmed. *Play one harp figure for each dip in the starlight. Meet on the same note.* [Nov 24 · OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/)
 
 **24:47–24:53** · 6 seconds
 

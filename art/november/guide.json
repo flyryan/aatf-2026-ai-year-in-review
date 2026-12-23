@@ -108,8 +108,8 @@
   },
   "kepler": {
     "at": 5.39,
-    "title": "The Kepler signal",
-    "detail": "Two amateur astronomers using AI found the same star dimming every 13.8 days. Two independent readings line up on the same dip in starlight. The cause is still unknown."
+    "title": "A possible planet",
+    "detail": "With Codex, two amateur astronomers found a possible planet in old NASA data. A dashed planet crosses the star twice. Each crossing dims it, and two independent readings dip together. The planet is still unconfirmed."
   },
   "orbit": {
     "at": 4.72,

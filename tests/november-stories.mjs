@@ -118,6 +118,14 @@ test('The implant demonstration precedes the trial and the arcade has its own co
   assert.match(cards.putt.action,/minigolf/)
 })
 
+test('The Kepler signal is only ever a possible planet',()=>{
+  assert.match(script(cards.kepler),/^With Codex, two amateur astronomers found a possible planet in old NASA data\.$/)
+  assert.match(cards.kepler.action,/still unconfirmed/)
+  const {title,detail}=catalog.records.find(r=>r.id==='kepler')
+  assert.match(title,/possible planet/)
+  assert.match(detail,/SETI Institute.*separate searches.*If a planet.*2\.4 times.*Confirming it could take months or years/)
+})
+
 test('Quick headlines identify the subject even with the small date line hidden',()=>{
   for(const [id,subject] of Object.entries({
     voice:/OpenAI.*Codex/,grasp:/NVIDIA.s robot/,apollo:/Mercedes.*robot/,

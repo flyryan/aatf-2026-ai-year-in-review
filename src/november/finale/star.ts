@@ -1,6 +1,7 @@
 // A bright reflection on the brass nameplate becomes a faraway star.
-// The two traces are illustrations of the period, with no invented
-// photometric axis or transiting planet. The cause is still unknown.
+// The two traces illustrate the period, with no invented photometric
+// axis. Nobody has confirmed a planet, so it stays a dashed outline. Its
+// size beside the star is not to scale.
 import {type C,type Art,spot,sheet,rand,TAU,ease,pulse,mix,track,halo,sparkle,
   oval,line,text,focus,dissolve,foley,windowed,tint} from './stage.ts'
 import {glintPoint} from '../crossing/office.ts'
@@ -84,6 +85,50 @@ export function flux(t:number){
   const [a,b]=foley.dips
   return pulse(t,a,.134)+pulse(t,b,.134)
 }
+// One lap takes the time between the dips. The outline crosses the disk
+// at each minimum, passes behind it in between, then rests to the right.
+export const body=29,reach=262
+export function planet(t:number){
+  const [a,b]=foley.dips,rate=1/(b-a)
+  const lap=t<b+.15?(t-a)*rate:
+    track(t,[[b+.15,1+.15*rate,rate],[b+.81,1.235,.013],[295.1,1.271,.013]])
+  const angle=TAU*lap
+  return {x:reach*Math.sin(angle),y:19*Math.cos(angle),depth:Math.cos(angle)}
+}
+function orbitLine(c:C,t:number,front:boolean){
+  dissolve(c,windowed(t,288.72,289.3,293.72,294.2),()=>{
+    c.beginPath()
+    c.ellipse(0,0,reach,19,0,front?0:Math.PI,front?Math.PI:TAU)
+    c.setLineDash([3,13]);c.lineCap='round'
+    c.strokeStyle=front?'#ffe9b9b5':'#ffe9b963';c.lineWidth=2.6
+    c.stroke()
+  })
+}
+function outline(c:C,t:number){
+  const {x,y,depth}=planet(t),side=x/reach
+  // It first comes into view from behind the star.
+  dissolve(c,windowed(t,288.98,289.04,293.72,294.2),()=>{
+    c.save()
+    c.translate(x,y)
+    oval(c,0,0,body,body,depth>0?'#1d1838d9':'#1d2146b8')
+    dissolve(c,Math.abs(side)*.8,()=>oval(c,0,0,body,body,
+      tint(c,-body*Math.sign(side||1),0,body*Math.sign(side||1),0,'#ffbd72c9','#c4694a5c','#28284b00')))
+    c.rotate(.22*(t-288))
+    c.beginPath();c.arc(0,0,body,0,TAU)
+    c.setLineDash([TAU*body/18,TAU*body/18])
+    c.strokeStyle='#fff3d2';c.lineWidth=3.4
+    c.stroke()
+    c.restore()
+  })
+}
+function size(c:C,t:number){
+  dissolve(c,windowed(t,292.02,292.5,293.72,294.1),()=>{
+    const {x,y}=planet(t)
+    text(c,'2.4×',x,y+87,56,'#fff5d8','700 Gotham','center')
+    text(c,'Earth’s width',x,y+122,29,'#fff5d8','700 Gotham','center')
+    text(c,'if confirmed',x,y+154,25,'#ffd993','600 Jet','center')
+  })
+}
 function traces(c:C,t:number){
   // Two readings made in parallel. Merge them only after both dips.
   const [start,finish]=foley.dips,overlap=ease(finish+.32,foley.together,t)
@@ -151,7 +196,13 @@ export function kepler(c:C,w:number,h:number,t:number,a:Art){
   })
   const z=track(t,[[287.61,.002],[288.03,.09,.67],[288.81,.981,.154],[290.4,1.044,.018],[293.74,1.101,.027],[294.995,.193]])
   c.scale(z,z)
+  const ahead=planet(t).depth>0
+  orbitLine(c,t,false)
+  if(!ahead)outline(c,t)
   sun(c,t,flux(t))
+  orbitLine(c,t,true)
+  if(ahead)outline(c,t)
+  size(c,t)
   c.restore()
   c.save();c.translate(x,y);c.scale(k,k)
   dissolve(c,windowed(t,288.46,288.93,293.96,294.66),()=>traces(c,t))

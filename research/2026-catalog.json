@@ -4,7 +4,7 @@
     "selected": 447,
     "stories": 500,
     "prior": 99,
-    "words": 12542,
+    "words": 12580,
     "scenes": 219,
     "daily": 490,
     "links": 519,
@@ -9294,8 +9294,8 @@
       "date": "2026-11-24",
       "month": 11,
       "topic": "Science & climate",
-      "title": "Two amateur astronomers used AI to spot the same star dimming every 13.8 days",
-      "detail": "OpenAI engineer Kevin Bond and Kuber Mehta independently spotted the pattern in Kepler data with Codex. A planet crossing in front of the star could explain it. Astronomers still need to check.",
+      "title": "Two amateur astronomers used Codex to find a possible planet in old NASA data",
+      "detail": "OpenAI engineer Kevin Bond used Codex to build a program that searched about 100,000 stars in public data from NASA’s Kepler telescope. One star dimmed every 13.8 days. Kuber Mehta and an astronomer at the SETI Institute each found the same signal in separate searches. If a planet is crossing in front of the star, it’s about 2.4 times as wide as Earth. Confirming it could take months or years.",
       "evidence": "Firsthand",
       "sources": [
         {
