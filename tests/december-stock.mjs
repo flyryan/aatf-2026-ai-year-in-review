@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
-import {stock,groups,strips,spares,listens,folio} from '../src/december/media.ts'
+import {stock,groups,strips,spares,listens,folio,folds} from '../src/december/media.ts'
 import {at,track,end,captionAt,land,start} from '../src/december/timing.ts'
 
 test('direct jumps, adjacent dissolves and reduced motion share the December plates',()=>{
@@ -29,7 +29,9 @@ test('direct jumps, adjacent dissolves and reduced motion share the December pla
 })
 test('Claude’s art loads at its own cut, and neither neighbour waits for it',()=>{
   const byTime=t=>stock.findLast(s=>s.start<=t).names
-  for(const t of [at.opus,at.opus+1/60,at.pretraining-1/60])assert.equal(byTime(t),folio)
+  for(const t of [at.opus,at.opus+1/60,at.pretraining-folds-1/60])assert.equal(byTime(t),folio)
+  // Its last beats fold the station up, so they have the art of both.
+  for(const t of [at.pretraining-folds,at.pretraining-1/60])assert.deepEqual(byTime(t),[...folio,'engine','coach','concourse'])
   for(const t of [at.opus-1/60,at.pretraining,at.pretraining+1/60]){
     const names=byTime(t)
     assert.ok(names.includes(t<at.opus?'sidereal':'concourse'))

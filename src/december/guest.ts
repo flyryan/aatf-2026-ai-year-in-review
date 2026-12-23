@@ -4,7 +4,7 @@ import {type Set,type Art,dissolve} from './stage.ts'
 import {at,clearing} from './timing.ts'
 import {folio,faces} from './media.ts'
 
-type Film=Pick<Opus,'resize'|'prepareNext'|'frameAt'|'dispose'>
+type Film=Pick<Opus,'resize'|'prepareNext'|'frameAt'|'dispose'>&{readonly tail?:number}
 type Make=(frame:HTMLCanvasElement,art:Art)=>Film
 // Claude's film. It is built during the wedding, a few seconds before the
 // plane reaches it, and its context is gone soon after the station arrives.
@@ -39,14 +39,20 @@ export class Guest{
     c.drawImage(this.frame!,0,0)
   }
   // After a jump there is no last frame, and the station stands on its own.
-  // A resize during the dissolve draws it again at the new size.
-  handOver({w,h,c,t,low}:Set){
-    const mix=clearing(t),step=t-this.shown
-    this.carry&&=!low&&mix>0&&step>-.02&&step<.1
-    if(!this.carry)return
+  // A resize during the dissolve draws it again at the new size. True while
+  // the headline should wait for the film to finish.
+  handOver({w,h,c,t,low}:Set,show:()=>void){
+    const since=t-at.pretraining,step=t-this.shown
+    this.carry&&=!low&&since<linger&&step>-.02&&step<.1
+    if(!this.carry){show();return false}
     this.shown=t
-    this.prepare(w,h).frameAt(duration)
-    dissolve(c,mix,()=>c.drawImage(this.frame!,0,0))
+    const film=this.prepare(w,h),late=film.tail??0,mix=clearing(t,late)
+    if(mix<1)show()
+    if(mix>0){
+      film.frameAt(duration+Math.min(late,since))
+      dissolve(c,mix,()=>c.drawImage(this.frame!,0,0))
+    }
+    return late>0
   }
   settle(t:number){if(t<at.opus-lead||t>at.pretraining+linger)this.release()}
   release(){

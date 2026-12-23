@@ -106,6 +106,7 @@ uniform vec4 focus;
 uniform vec4 look;
 uniform vec3 tint;
 uniform float frame;
+uniform float plain;
 varying vec2 at;
 vec3 wide(sampler2D m,vec2 s){
   vec3 c=texture2D(m,at).rgb*.28;
@@ -135,12 +136,13 @@ void main(){
   c*=1.-look.z*smoothstep(.08,.62,dot(q,q)*(1.+.35*step(texel.x,texel.y)));
   c=mix(vec3(.012,.026,.052),c,look.w);
   float grain=noise(gl_FragCoord.xy+5.588*mod(frame,64.));
-  gl_FragColor=vec4(c+.017*(grain-.5),1.);
+  // Over a painting the lens lets go, until only the painting is left.
+  gl_FragColor=vec4(mix(c+.017*(grain-.5),s.rgb,plain),1.);
 }`
 
 export type Look={
   focus:number,aperture:number,widest:number,near:number,
-  bloom:number,colour:number,edge:number,open:number,tint:Vector3,reach:number
+  bloom:number,colour:number,edge:number,open:number,tint:Vector3,reach:number,plain?:number
 }
 export class Lens{
   readonly stage:WebGLRenderTarget
@@ -176,7 +178,7 @@ export class Lens{
       blur:make(blur,{focus,scene:{value:this.half.texture}}),
       grade:make(grade,{focus,folds,soft:{value:this.soft.texture},glow0:{value:this.glow[0].texture},
         glow1:{value:this.glow[1].texture},glow2:{value:this.glow[2].texture},
-        look:{value:new Vector4()},tint:{value:new Vector3(1,1,1)},frame:{value:0}})
+        look:{value:new Vector4()},tint:{value:new Vector3(1,1,1)},frame:{value:0},plain:{value:0}})
     }
     this.pass=new Mesh(new PlaneGeometry(),this.passes.shade)
     this.pass.frustumCulled=false
@@ -214,7 +216,7 @@ export class Lens{
     }
     grade.uniforms.look.value.set(look.bloom,look.colour,look.edge,look.open)
     grade.uniforms.tint.value.copy(look.tint)
-    grade.uniforms.frame.value=frame
+    grade.uniforms.frame.value=frame;grade.uniforms.plain.value=look.plain??0
     this.run(grade,null)
   }
   dispose(){

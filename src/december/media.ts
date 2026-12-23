@@ -27,6 +27,7 @@ export const groups={
   june:['chip','engine','coach','concourse']
 } as const
 const insert=[...assets,...strips]
+const station=['engine','coach','concourse'] as const
 // The incoming picture starts ahead of its caption. A seek into that
 // overlap needs BOTH sets, including the lamp coming out of Waymo.
 const exposures:[Id,readonly string[],number?][]=[
@@ -49,16 +50,18 @@ const exposures:[Id,readonly string[],number?][]=[
   ['bsd',['archive','torus']],
   ['wedding',['diode-mat','sidereal','chip']],
   ['opus',folio,0],
-  ['pretraining',['engine','coach','concourse'],0],
+  ['pretraining',station,0],
   ['voyager',['concourse','universe']],
   ['cosmos',['universe']]
 ]
+// The station folds up at the end of Claude's film, out of its own art.
+export const folds=1.6
 export const stock=exposures.flatMap(([id,names,margin=.275],i)=>{
   const t=at[id]
   if(!i)return [{start:0,names}]
   // Claude's film has a hard cut on either side. A jump to one shot
   // never waits for the other's plates.
-  if(!margin)return [{start:t-near,names}]
+  if(!margin)return [...id==='pretraining'?[{start:t-folds,names:[...folio,...station]}]:[],{start:t-near,names}]
   return [{start:t-margin,names:[...new Set([...exposures[i-1][1],...names])]},
     {start:t+margin,names}]
 })

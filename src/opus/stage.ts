@@ -15,6 +15,8 @@ import {Downpour,Line,Someone} from './written.ts'
 import {running,writing} from './gait.ts'
 import {Lens,type Look} from './lens.ts'
 import {away,bump,ramp,snap,track} from './clock.ts'
+import {depot,leaves,poem,railAt,ride} from './berth.ts'
+import {Arrival,type Next} from './arrival.ts'
 
 export type View={eye:Vector3,at:Vector3,fov:number,roll:number,look:Look,plate:number,wood?:boolean,pencil?:boolean,thread?:[number,number],beat?:number}
 const texture=(image:HTMLImageElement|HTMLCanvasElement,aniso:number)=>{
@@ -31,15 +33,10 @@ function scrawl(){
   return c
 }
 
-// Where the train stands when it has folded up, and when it leaves.
 // Where the moon's thread is tied: on its back, over the middle of its weight.
 const tie=[-.62,2.05,0] as const
-const depot=-5.6,leaves=136.7
-const ride=(b:number)=>depot+.98*Math.max(0,b-leaves)**2
 // Where the poem stands on the page: left edge, top, width, height.
-export const verseAt=new Vector4(-16.7,-10.25,12.5,21.2)
-// The empty line runs on across the page, and carries the train.
-export const railAt=verseAt.y+15*verseAt.w/rows-.0+.72*verseAt.w/rows
+export const verseAt=new Vector4(...poem)
 export const onPage=(row:number,x:number)=>new Vector3(verseAt.x+x*verseAt.z,.02,verseAt.y+(row+.72)*verseAt.w/rows)
 export class Stage{
   readonly renderer:WebGLRenderer
@@ -87,12 +84,13 @@ export class Stage{
   private steam:Mesh[]=[]
   private rule!:Paper
   private caret!:Mesh
+  readonly arrival?:Arrival
   desk!:Mesh<PlaneGeometry,ShaderMaterial>
   private painted={value:0}
   private beyond={value:60}
   private lensSize={value:new Vector2()}
   private building:Generator<void>
-  constructor(readonly canvas:HTMLCanvasElement,context:WebGL2RenderingContext,art:Art,plate:HTMLCanvasElement,verse:HTMLCanvasElement,master:boolean){
+  constructor(readonly canvas:HTMLCanvasElement,context:WebGL2RenderingContext,art:Art,plate:HTMLCanvasElement,verse:HTMLCanvasElement,master:boolean,next?:Next){
     this.renderer=new WebGLRenderer({canvas,context,alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     const aniso=Math.min(8,this.renderer.capabilities.getMaxAnisotropy())
     const u=this.u=world()
@@ -118,6 +116,7 @@ export class Stage{
       fragmentShader:'uniform sampler2D plate;uniform float far;uniform float dim;varying vec2 at;void main(){gl_FragColor=vec4(texture2D(plate,at).rgb*dim,far);}'
     }))
     this.backdrop.frustumCulled=false;this.backdrop.renderOrder=-100;this.scene.add(this.backdrop)
+    if(next){this.arrival=new Arrival(u,next);this.scene.add(this.arrival.root)}
     this.building=this.build({art,aniso,scan,ink,own})
   }
   // Folding the whole town takes a tenth of a second. It is done a piece at a
@@ -195,7 +194,9 @@ export class Stage{
     for(let i=0;i<9;i++){const p=new Mesh(puff(),steam);this.smoke.push(p);this.add(p,false)}
     const cloud=puff(true),bright=ink.plain();bright.uniforms.power.value=.42
     for(let i=0;i<20;i++){const p=new Mesh(cloud,bright);this.steam.push(p);this.add(p,false)}
-    this.train=new Train(ink);this.add(this.train.root)
+    this.train=new Train(paper(u,{writing:scan.home,scale:1/3.4,train:true}));this.add(this.train.root)
+    // The painted track goes down before it, and its painted cover after.
+    this.train.paint.transparent=true;this.train.root.traverse(o=>{o.renderOrder=11})
     const iron=ink.plain();iron.uniforms.snow={value:0};this.rails=new Mesh(railway(),iron);this.rails.position.set(depot-7,.03,railAt);this.add(this.rails,false)
     const line=new Sheets(),blue=stock(0x4f86b4,0x4f86b4)
     for(let i=0;i<70;i++)line.leaf([[i*.5,0,.045],[i*.5+.5,0,.045],[i*.5+.5,0,-.045],[i*.5,0,-.045]],blue,[0,1,2,3],[[i*.5,0],[i*.5+.5,0],[i*.5+.5,.1],[i*.5,.1]])
@@ -283,11 +284,15 @@ export class Stage{
     this.puffs(b,wind)
     this.train.root.visible=b>135.9;this.train.unfold(b-135.9)
     this.train.pose(ride(b),railAt,b,b>leaves?wind:0);this.train.paint.uniforms.power.value=.42
+    const next=this.arrival;next?.pose(b)
+    this.train.paint.uniforms.cover.value=next?.front??1e6
+    this.rails.material.uniforms.worn.value=(next?.track??-1e6)-this.rails.position.x
     this.rails.visible=b>135.9;this.rails.material.uniforms.reveal.value=1+37*ramp(135.9,138.4,b)
-    // Five puffs to a beat, left hanging where they were made.
+    // Five puffs to a beat, left hanging where they were made. The last of
+    // them has thinned out by the time the station is up.
     this.steam.forEach((m,i)=>{
-      const at=136.6+i*.18,age=b-at,k=age/2.8
-      m.visible=age>0&&k<1
+      const at=136.6+i*.18,age=b-at,k=age/(next?.possible?Math.min(2.8,139.5-at):2.8)
+      m.visible=age>0&&k<1&&k>0&&(at<138||!next?.possible)
       if(!m.visible)return
       m.position.set(ride(at)+1.92+.5*age,1.62+1.15*Math.sqrt(age)+.2*age,railAt+.16*Math.sin(i*2.1)-.1*age)
       m.scale.setScalar((.3+1.5*Math.sqrt(k)*(.8+.35*rand(i*3.7)))*Math.min(1,age*6)*(1-k**3));m.rotation.set(.3*age,i*2.4+.4*age,.25*Math.sin(i*1.7))
@@ -297,7 +302,7 @@ export class Stage{
     this.caret.visible=b>=128&&b<136.05&&(b>=134||b%2<1.25)
     this.water.uniforms.reveal.value=b<37.6?-1:river.length*ramp(37.6,41,b)+.01
     this.water.uniforms.scale.value.z=-b*.012*wind
-    this.weather.pose(low&&b>66?Math.floor(b/8)*8:b,b)
+    this.weather.pose(low&&b>66?Math.floor(b/8)*8:b,b,next?.root.visible?1-ramp(138,140,b):1)
     u.snow.value=.95*ramp(67,82,b)
     u.lantern.value=.5+.5*night
     const lamps=u.lamps.value
@@ -463,12 +468,14 @@ export class Stage{
     return this.canvas
   }
   // Everything the first frame would otherwise stop for.
+  private compiling=0
+  private closing=false;
   *warm():Generator<void>{
-    const {renderer:r}=this;let left=0
+    const {renderer:r}=this
     // The browser compiles these on threads of its own.
     const compile=(scene:Scene,camera:Camera,to:WebGLRenderTarget|null)=>{
-      left++;r.setRenderTarget(to)
-      r.compileAsync(scene,camera).catch(()=>{}).finally(()=>{left--})
+      this.compiling++;r.setRenderTarget(to)
+      r.compileAsync(scene,camera).catch(()=>{}).finally(()=>{if(!--this.compiling&&this.closing)this.dispose()})
       r.setRenderTarget(null)
     }
     compile(this.scene,this.camera,this.lens.stage)
@@ -486,7 +493,7 @@ export class Stage{
       r.initTexture(t);bitmap?.close();yield
     }
     r.initTexture(this.verse)
-    while(left)yield
+    while(this.compiling)yield
     // Asking each program for its inputs waits for the card, so ask now.
     for(const p of r.info.programs??[]){p.getUniforms();p.getAttributes();yield}
     this.plate.needsUpdate=true;r.initTexture(this.plate);yield
@@ -495,7 +502,12 @@ export class Stage{
     this.scene.overrideMaterial=this.cast;r.setRenderTarget(this.shadow);r.render(this.scene,this.sun)
     this.scene.overrideMaterial=null;this.backdrop.visible=this.desk.visible=true;r.setRenderTarget(null);yield
   }
+  // Shaders still being compiled are let through first, or three.js looks for
+  // them after they have gone.
   dispose(){
+    this.closing=true
+    if(this.compiling)return
+    this.arrival?.dispose()
     const geometry=new Set<BufferGeometry>(),materials=new Set<Material>()
     this.scene.traverse(o=>{const m=o as Mesh;if(m.geometry)geometry.add(m.geometry);if(m.material)for(const k of [m.material].flat())materials.add(k)})
     for(const g of geometry)g.dispose()

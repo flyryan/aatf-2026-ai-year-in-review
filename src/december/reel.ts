@@ -16,6 +16,7 @@ import {grants,oversight} from './inquiry.ts'
 import {bsd} from './arches.ts'
 import {wedding} from './invitation.ts'
 import {pretraining} from './railway.ts'
+import {platform} from './platform.ts'
 import {voyager} from './voyager.ts'
 import {cosmos,develop,clearDisks} from './universe.ts'
 
@@ -41,7 +42,7 @@ export class December{
   constructor(private canvas:HTMLCanvasElement,private previous:November,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.insert=new Insert(a)
-    this.guest=new Guest(a,(frame,art)=>new Opus(frame,art))
+    this.guest=new Guest(a,(frame,art)=>new Opus(frame,art,platform(art)))
     this.shots=[
       ['scanner',this.insert.scanner,0],['constants',constants,.19],['jalapeno',jalapeno,.2],
       ['lyria',lyria,.18],['agents',agents,.22],['espresso',espresso,.21],
@@ -86,8 +87,7 @@ export class December{
     else if(cut==='astra')this.insert.draw(s)
     else if(cut==='opus')this.guest.draw(s)
     else{
-      project(s,this.shots,()=>this.next(w,h))
-      if(t>=at.pretraining)this.guest.handOver(s)
+      project(s,this.shots,()=>this.next(w,h),false,t>=at.pretraining&&t<at.voyager-1?this.guest:undefined)
     }
     c.restore()
   }

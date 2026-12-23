@@ -119,6 +119,10 @@ uniform float hush;
 uniform float power;
 uniform float own;
 uniform float reveal;
+uniform float worn;
+#ifdef TRAIN
+uniform float cover;
+#endif
 uniform vec4 written;
 uniform float fold;
 uniform vec4 back;
@@ -139,7 +143,10 @@ void main(){
   vec3 n=normalize(vNormal);
   bool rear=!gl_FrontFacing;
   if(rear)n=-n;
-  if(reveal<vPlace.x)discard;
+  if(reveal<vPlace.x||vPlace.x<worn)discard;
+  #ifdef TRAIN
+  if(vWorld.x>cover)discard;
+  #endif
   vec2 st=vPlace*scale.xy+scale.zw;
   // The strokes stay sharp at any distance. Far away they average into
   // the colour of the surface, which is all the colour there is.
@@ -209,15 +216,16 @@ const blank=()=>{
   const t=new DataTexture(new Uint8Array([255]),1,1,RedFormat);t.needsUpdate=true;return t
 }
 const empty=blank()
-export type PaperOptions={writing?:Texture,scale?:number,page?:{verse:Texture,at:Vector4,lines:Vector4},fold?:number,back?:number}
+export type PaperOptions={writing?:Texture,scale?:number,page?:{verse:Texture,at:Vector4,lines:Vector4},fold?:number,back?:number,train?:boolean}
 export type Paper=ShaderMaterial & {uniforms:Record<string,{value:any}>}
-export function paper(u:World,{writing=empty,scale=.25,page,fold=0,back}:PaperOptions={}):Paper{
+export function paper(u:World,{writing=empty,scale=.25,page,fold=0,back,train}:PaperOptions={}):Paper{
   return new ShaderMaterial({
     vertexShader,fragmentShader,side:DoubleSide,blending:NoBlending,
-    defines:page?{PAGE:1}:{},
-    uniforms:{...u,writing:{value:writing},scale:{value:new Vector4(scale,scale,0,0)},power:{value:0},own:{value:0},reveal:{value:1e6},
+    defines:page?{PAGE:1}:train?{TRAIN:1}:{},
+    uniforms:{...u,writing:{value:writing},scale:{value:new Vector4(scale,scale,0,0)},power:{value:0},own:{value:0},reveal:{value:1e6},worn:{value:-1e6},
       written:{value:new Vector4(0,0,1e4,0)},fold:{value:fold},
       back:{value:back===undefined?new Vector4(0,0,0,0):new Vector4(...rgb(back),1)},
+      ...(train?{cover:{value:1e6}}:{}),
       ...(page?{verse:{value:page.verse},verseAt:{value:page.at},lines:{value:page.lines}}:{})}
   }) as Paper
 }
