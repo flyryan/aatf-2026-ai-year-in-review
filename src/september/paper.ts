@@ -122,14 +122,17 @@ export function lastLight(c:C,w:number,h:number,t:number){
     c.fillStyle=j%6===0?'#a6eed8':'#ffce75';c.fillRect(u,v,size,size)
   }
   c.restore()
-  c.save()
-  c.globalAlpha*=pulse(t,46.589,.369)
-  c.globalCompositeOperation='lighter'
-  const flash=ease(46.304,46.98,t)
-  const glow=h*(.16+flash*.61)
-  spot(c,q.X,q.flowY,glow,glow*.73,'#fffbdb','#eda04765','#f6903000')
-  spot(c,q.X,q.flowY,glow*1.57,glow*.102,'#fff7dd','#ffa53556','#ffbb4e00')
-  star(c,q.X,q.flowY,h*(.024+.171*flash),t*.34);c.restore()
+  const burst=pulse(t,46.589,.369)
+  if(burst>.001){
+    c.save()
+    c.globalAlpha*=burst
+    c.globalCompositeOperation='lighter'
+    const flash=ease(46.304,46.98,t)
+    const glow=h*(.16+flash*.61)
+    spot(c,q.X,q.flowY,glow,glow*.73,'#fffbdb','#eda04765','#f6903000')
+    spot(c,q.X,q.flowY,glow*1.57,glow*.102,'#fff7dd','#ffa53556','#ffbb4e00')
+    star(c,q.X,q.flowY,h*(.024+.171*flash),t*.34);c.restore()
+  }
   if(t<54){
     const R=mix(Math.min(h*.438,w*(.247+.17*phone)),k*148,arrival)
     verification(c,t,x,y,R,0,a*arrival)
