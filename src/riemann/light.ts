@@ -1,4 +1,4 @@
-import {type C,type Ink,type Point,sheet,spot,paint,TAU,mix} from '../overture/paint.ts'
+import {type C,type Ink,type Point,sheet,spot,paint,scaled,TAU,mix} from '../overture/paint.ts'
 import {sat} from '../stage/math.ts'
 
 export type View={w:number,h:number,q:number,portrait:boolean}
@@ -58,7 +58,7 @@ export function halo(c:C,x:number,y:number,rx:number,ry:number,kind='gold'){
     spot(target,128,128,128,128,...colors)
     lamp=target.canvas;lamps.set(kind,lamp)
   }
-  c.drawImage(lamp,x-rx,y-ry,2*rx,2*ry)
+  scaled(c,lamp,0,0,256,256,x-rx,y-ry,2*rx,2*ry)
 }
 let glint:Path2D
 function jewel(){return glint??=new Path2D('M0 -1 C.074 -.22 .11 -.071 .82 0 C.11 .071 .074 .22 0 1 C-.074 .22 -.11 .071 -.82 0 C-.11 -.071 -.074 -.22 0 -1Z')}

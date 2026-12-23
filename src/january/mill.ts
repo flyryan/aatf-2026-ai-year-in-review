@@ -1,4 +1,4 @@
-import {type C,type Point,type Ink,paint,oval,tint} from '../overture/paint.ts'
+import {type C,type Point,type Ink,paint,oval,tint,scaled} from '../overture/paint.ts'
 import type {Lens} from './lens.ts'
 
 const ink='#3b2822',roof='#962e21',wood='#9f6038'
@@ -60,7 +60,7 @@ function wallBody(c:C,v:Lens,tex:HTMLImageElement,face:typeof coast){
   for(let i=0;i<48;i++){
     const a=ring(i,0),b=ring(i+1,0),top=ring(i,high)
     const sx=(i/48+.009+turn*.28)*tex.width
-    c.drawImage(tex,Math.max(0,sx),0,tex.width/48+1,tex.height,a[0]-.8,top[1],Math.max(1,b[0]-a[0]+1.6),a[1]-top[1]+1.2)
+    scaled(c,tex,Math.max(0,sx),0,tex.width/48+1,tex.height,a[0]-.8,top[1],Math.max(1,b[0]-a[0]+1.6),a[1]-top[1]+1.2)
   }
   c.fillStyle=tint(c,x-w,y,x+w,y,'#b8723461','#ffe47f26','#fffbdd21','#8a67420c','#89684879','#35415193','#1a2b3ac7')
   c.fillRect(x-w*1.1,y-11*scale,w*2.2,12*scale)
