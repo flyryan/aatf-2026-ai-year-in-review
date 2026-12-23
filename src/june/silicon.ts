@@ -60,6 +60,9 @@ function current(c:C,a:JuneArt,t:number){
     }
   }
   spot(c,0,0,227,234,'rgba(99,245,252,'+(.21*turns+.36*cross+.38*pulse(t,cues.trace+.02,.34))+')','#1eb7ee00')
+  // Only the copper needs the finer filter. WebKit can reuse a flare it
+  // scaled for the previous frame, so a seek would change its rays.
+  c.imageSmoothingQuality='low'
   for(let side=0;side<4;side++){
     c.save();c.rotate(side*TAU/4)
     const on=cues.trace+side*.5625
