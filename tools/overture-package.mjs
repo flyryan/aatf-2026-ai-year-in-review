@@ -26,7 +26,7 @@ const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler
 const bundle=define=>build({plugins,define,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
 await bundle()
 const read=name=>readFileSync(join(outDir,name),'utf8')
-const mime={'.flac':'audio/flac','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2','.json':'application/json'}
+const mime={'.flac':'audio/flac','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2','.json':'application/json'}
 const inline=name=>{
   if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
   const bytes=readFileSync(film&&name===audio?master:join('public',name))
@@ -47,6 +47,8 @@ if(latest==='december'){
   const {room}=await import('../src/breakdown/files.ts')
   names.push(...[...strips,...spares].map(n=>'astra/'+n+'.webp'),...listens.map(n=>'astra/'+n),
     ...sheets.map(n=>'opus/'+n+'.webp'),...room.map(n=>'opus/room/'+n))
+  // The small pictures above the scrubber.
+  names.push(...(await import('../src/overture/peek.ts')).files)
 }
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')

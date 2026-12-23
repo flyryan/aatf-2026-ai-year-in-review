@@ -89,6 +89,8 @@ if(review){
       if(!cels['opus/room/'+file])record('opus/room/'+file)
     }
     for(const name of typefaces)copy('public','fonts/'+name+'.woff2')
+    // The small pictures above the scrubber.
+    for(const name of (await import('../src/overture/peek.ts')).files)copy('public',name)
     // Keep the two isolated performances lossless. FLAC packets in
     // an MP4 audio container fit the existing hosted audio path.
     mkdirSync(dest('astra'),{recursive:true})
@@ -210,7 +212,7 @@ writeFileSync(dest('_headers'),`/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-${['overture',...(film?['previously']:[]),...included,...(included.includes('december')?['astra','opus']:[]),...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
+${['overture',...(film?['previously']:[]),...included,...(included.includes('december')?['astra','opus','peek']:[]),...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))

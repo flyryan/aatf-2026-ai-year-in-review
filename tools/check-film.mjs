@@ -31,6 +31,7 @@ if(november){
     const {paintings,strips,spares,listens,pages}=await import('../src/december/media.ts')
     const required=[...paintings.flatMap(k=>['webp','avif'].map(ext=>'december/'+k+'.'+ext)),
       ...[...strips,...spares].map(k=>'astra/'+k+'.webp'),...pages.map(k=>'opus/'+k+'.webp'),...files.map(f=>'opus/room/'+f),...listens.map(f=>'astra/'+f.replace('.flac','.m4a'))]
+    required.push(...(await import('../src/overture/peek.ts')).files)
     for(const file of required)assert.ok(manifest[file]?.[1]>0,'Missing '+file)
     assert.match(source,/<meta name="film-town" content="\.\/assets\/town-[\w-]+\.js">/)
   }
@@ -115,7 +116,7 @@ try{
   assert.ok(Math.abs(initial[3]-duration)<.04)
   if(!offline){
     const early=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname))
-    assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann|astra|opus|december)\//.test(p)),false)
+    assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann|astra|opus|december|peek)\//.test(p)),false)
   }
   const sizes=[[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]
   if(november)sizes.push([568,320],[640,360],[740,360],[812,375])
@@ -350,6 +351,26 @@ try{
     await page.locator('#town #close').click()
     await page.locator('#town').waitFor({state:'hidden'})
     await page.locator('#notes #close').click()
+  }
+  if(december){
+    // The picture above the scrubber names the time a click there gives, also
+    // at both ends, where the thumb stops short of the edge.
+    const rail=await page.locator('#position').boundingBox(),y=rail.y+rail.height/2
+    for(const x of [rail.x+1,rail.x+rail.width*.37,rail.x+rail.width*.83,rail.x+rail.width-1].map(Math.round)){
+      await page.mouse.move(x,y)
+      await page.waitForFunction(()=>!document.querySelector('#peek canvas').style.visibility)
+      const card=await page.evaluate(()=>{
+        const {left,right,bottom}=document.getElementById('peek').getBoundingClientRect()
+        return {said:document.querySelector('#peek span').textContent,left,right,bottom}
+      })
+      assert.ok(card.left>=0&&card.right<=950&&card.bottom<=rail.y,'Scrubber picture at '+JSON.stringify(card))
+      await page.mouse.down()
+      await page.mouse.up()
+      await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'))
+      assert.equal((await page.locator('#elapsed').textContent()).split(' / ')[0],card.said)
+    }
+    await page.mouse.move(400,100)
+    assert.ok(await page.locator('#peek').isHidden())
   }
   await seek(duration)
   if(december){

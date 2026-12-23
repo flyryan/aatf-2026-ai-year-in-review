@@ -8,6 +8,9 @@ export function resource(path:string){
   return files?.[path]||manifest[path]?.[2]||'./'+path
 }
 
+// The same file on a staged site, where the path alone would stay in the cache.
+export const address=(path:string)=>resource(path)+(manifest[path]?'?v='+manifest[path][0]:'')
+
 // An edge release pins each image to its immutable URL. Local site builds
 // and existing standalone cuts continue to use the two-field entries.
 const manifest:Record<string,[string,number,string?]>=streaming?
@@ -136,6 +139,9 @@ function load(shot:Scene,progress?:Progress){
   progress?.(shot.loaded,total)
   return shot.pending
 }
+
+// True while any scene is on its way, including one the film fetches ahead.
+export const busy=()=>scenes.some(s=>!!s.pending&&!s.ready||s.images.some(image=>image.src&&!image.complete))
 
 // No promises or new work on ordinary video frames.
 function currentShot(time:number,reduced:boolean){
