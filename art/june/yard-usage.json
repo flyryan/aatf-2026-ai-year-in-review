@@ -1,0 +1,195 @@
+{
+  "totalUSD": 1.221545,
+  "masters": [
+    {
+      "name": "june-yard",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": false,
+      "sha256": "55dd3031c325770b953792462aefbb590af1457a685b6a335ab25fe9d73ef18e",
+      "costUSD": 0.080838
+    },
+    {
+      "name": "june-yard-iron",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": false,
+      "sha256": "4bff46eeae1fc1c2e6fb7a6cb1b883b2998bc8e19328284de3d456288a0c1222",
+      "costUSD": 0.080903
+    },
+    {
+      "name": "june-yard-engine",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": false,
+      "sha256": "2b5279d59adeed0f40d7f72201c5de878a8ae340e3e79d341ac14a36e4a77a31",
+      "costUSD": 0.068994
+    },
+    {
+      "name": "june-yard-coach",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": false,
+      "sha256": "39c7ac10a70efb0fa3e08552a489d379949109cf18c0b2ccae2a323cb16aa58b",
+      "costUSD": 0.089407
+    },
+    {
+      "name": "june-yard-bridge",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": true,
+      "sha256": "a32e6623bdb97b21119ea8376d455c15a70647f5aee380dff7d9792f73460e1c",
+      "costUSD": 0.068724
+    },
+    {
+      "name": "june-yard-lamp",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 768,
+      "height": 1536,
+      "alpha": true,
+      "sha256": "172f6788d40b3c8505d8c82a337c76b20f7bc7d608d184fab2974fbaed5408b9",
+      "costUSD": 0.040659
+    },
+    {
+      "name": "june-yard-mast",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 512,
+      "height": 1536,
+      "alpha": true,
+      "sha256": "68fff30d46079d60f2f98e70938e78d6b8106ce2523c9d2ae4b2fcbbac73b36d",
+      "costUSD": 0.029179
+    },
+    {
+      "name": "june-yard-dawn",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2304,
+      "height": 768,
+      "alpha": false,
+      "sha256": "0ab969b6f967f1e99bdaf8d440754bf452c633b4abb55fe781f2e8fad3d6528d",
+      "costUSD": 0.034664
+    },
+    {
+      "name": "june-yard-noon",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2304,
+      "height": 768,
+      "alpha": false,
+      "sha256": "c5dd949fb6e345a39113bf1c12c732b9cc1b4ce63463dc23d4f57909c64eed08",
+      "costUSD": 0.034664
+    },
+    {
+      "name": "june-yard-dusk",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2304,
+      "height": 768,
+      "alpha": false,
+      "sha256": "b3756dcb380060547c15b4cf62e25d79479f4b4aca2443383d67d7063567c939",
+      "costUSD": 0.034699
+    },
+    {
+      "name": "june-yard-steam",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true,
+      "sha256": "85de1856e70ebb21e6877308e14e4c62d5e410271aba2ebfa39b985469ed195a",
+      "costUSD": 0.054124
+    },
+    {
+      "name": "june-yard-first",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": false,
+      "sha256": "1710df901546f7f19dc1641eddc5a1db62a7567b93dcfad5f2ee9d2ae16ad6e6",
+      "costUSD": 0.081318
+    },
+    {
+      "name": "june-yard-engine-first",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": true,
+      "sha256": "52f2175774c4bee46a022f4d1448114b7a977cbaf51bb2016b1a3f73895455a9",
+      "costUSD": 0.089327
+    },
+    {
+      "name": "june-yard-engine-study",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": true,
+      "sha256": "46c2e8c82f7ffdd64a42a85864b0fc811dcbbd0993a28ebd85fb6ebbbcc095b2",
+      "costUSD": 0.089342
+    },
+    {
+      "name": "june-yard-coach-study",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2560,
+      "height": 1440,
+      "alpha": true,
+      "sha256": "a2c2199af1e1f2afa69928101d5c772c4890f6ab8a4e905fe240cb900ced13e7",
+      "costUSD": 0.089052
+    },
+    {
+      "name": "june-yard-study",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 1152,
+      "alpha": false,
+      "sha256": "a252070e79b39b53b2a9e33dab7dfff0bc694a15620a8aa2b2434a675404cb1a",
+      "costUSD": 0.062942
+    },
+    {
+      "name": "june-yard-study-dawn",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 1152,
+      "alpha": false,
+      "sha256": "e7af85a3a8b888a6df9a59a5067c8490ca2aaffea20b05740b76e8842d02eeb5",
+      "costUSD": 0.064168
+    },
+    {
+      "name": "june-yard-study-noon",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 1152,
+      "alpha": false,
+      "sha256": "06755d1fdea6356fb666e87c7732d7d95d579b20ee5ea9af25b3b2b1623edb3e",
+      "costUSD": 0.064348
+    },
+    {
+      "name": "june-yard-study-dusk",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 1152,
+      "alpha": false,
+      "sha256": "651f1c8f71e8665eabb919b6fde2c0016ef3be9f746c724403af0c174eab8bdd",
+      "costUSD": 0.064193
+    }
+  ]
+}

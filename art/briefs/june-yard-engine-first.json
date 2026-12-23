@@ -1,0 +1,12 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a layer for an animated film. Edit of image 1, which is a layout guide on a flat magenta background. Image 2 is the exact locomotive design from the side. Image 3 is the same locomotive painted from another angle: match its paint, trim and nose.\n\nTask: replace the teal guide box and circles in image 1 with a finished painting of the steam locomotive, in exactly the same place. Keep the box's size, its position in the frame and its strong perspective: the far rear end is small at the upper left, the near front end is large at the lower right, and all long lines converge toward the upper left as the box edges do. The front face of the box is the locomotive's rounded nose. The left face of the box is its long side. The camera looks slightly down on its roof. It must not be turned, enlarged, centred or shown at a different angle.\n\nDesign: streamlined deep teal locomotive with a bullet nose, all teal, no cream or white panel. Thin copper trim lines sweep along the side and wrap the nose. One round headlamp in a copper ring, warm honey. A low copper-edged chimney on top near the front. A cab with warm lit windows at the far rear. A dark blank nameplate halfway along the boiler. A curved copper-edged running board along the lower side.",
+  "refs": [
+    "reference/june-yard-guide-engine.png",
+    "masters/june-engine.png",
+    "masters/june-yard-engine-study.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": false
+}

@@ -1,0 +1,12 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a layer for an animated film. Edit of image 1, which is a layout guide on a flat magenta background. Image 2 is the exact carriage design from the side. Image 3 is the same carriage painted from another angle: match its paint and trim.\n\nTask: replace the teal guide box and circles in image 1 with a finished painting of the railway carriage, in exactly the same place. Keep the box's size, its position in the frame and its strong perspective: the far rear end is small at the upper left, the near front end is large at the lower right, and all long lines converge toward the upper left as the box edges do. The right face of the box is the flat front end with a dark gangway door. The left face of the box is its long side. The camera looks slightly down on its roof. It must not be turned, enlarged, centred or shown at a different angle.\n\nDesign: streamlined deep teal carriage with thin copper trim lines along the side, eight rectangular windows glowing warm honey that shrink with distance, a darker teal gently rounded roof with low ribs, small dark bogies with wheels where the circles are.\n\nBackground: flat pure magenta #ff00ff everywhere else, edge to edge, exactly as in image 1.\n\nConstraints: no locomotive, no tracks, no ground, no cast shadow, no text, no people, no white outline. No magenta on the carriage.",
+  "refs": [
+    "reference/june-yard-guide-coach.png",
+    "masters/june-coach.png",
+    "masters/june-yard-coach-study.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": false
+}

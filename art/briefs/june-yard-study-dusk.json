@@ -1,0 +1,11 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Use: edit of the attached keyframe for a hand-drawn animated feature film, 16:9. The first attached image is the frame to edit. The second shows the locomotive's exact design.\n\nKeep exactly: the camera position, the horizon line, the gantry post and railing at left with its large faceted glass lamp, the direction and spacing of the tracks, the drawing style (confident delicate dark contours, rich gouache light, painted cel shadows with rim light), and the deep ink-blue empty shadow filling the left 36 percent of the frame.\n\nLocomotive: teal streamlined steam engine with copper trim lines like the second image, \"Fable 5\" lettered in gold on its side, lit teal coaches behind.\n\nChange: this is dusk of the same day and the work is finished. EVERY lamp across the whole yard, including the large gantry lamp in the left foreground, glows bright emerald green #45ffd3, thousands of them in perfect converging lines to the horizon, reflected in long green streaks along the rails. EVERY track has wide, straight, polished brass rails and squared sleepers. No red lamps anywhere. The sun has just set at the far right of the horizon, leaving a thin honey band under an indigo sky with first stars, city windows lit. The train rolls calmly in the lower right foreground, soft plume of steam.\n\nConstraints: the only lettering is \"Fable 5\". No people, no animals, no other text, logos, borders or watermark.",
+  "refs": [
+    "masters/june-yard-study.png",
+    "masters/june-engine.png"
+  ],
+  "size": "2048x1152",
+  "quality": "high",
+  "transparent": false
+}

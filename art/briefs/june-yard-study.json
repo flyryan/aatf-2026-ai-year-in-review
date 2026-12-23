@@ -1,0 +1,11 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Use: a cinematic keyframe for a hand-drawn animated feature film, 16:9, matching the attached reference frames exactly in drawing style.\n\nStyle: traditional 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, deep physical perspective. Palette: midnight indigo #0b1a2b, dark turquoise #1f5b63, copper and brass #c9924f, honey light #ffcf7a, ruby red #d2183a.\n\nScene: a colossal railway yard on an open plain at first light, seen from a high signal gantry, looking down and across it. Well over a hundred parallel railway tracks run side by side from the foreground to a far horizon with a small skyline. Thin rose dawn at the horizon, mist lying between the rails.\n\nSubject: every track is old narrow gauge: dull iron rails set close together, slightly crooked, weathered sleepers. Beside every track stands a line of small faceted ruby glass lamps, all dark and unlit.\n\nSecondary subject: the teal streamlined steam locomotive from the reference, \"Fable 5\" lettered in gold on its side, just entering at the lower middle of the frame, headlamp throwing one long honey beam across the sleeping yard. Directly under and behind it, the first few tracks have just been relaid with wide polished brass rails, and the first ruby lamps beside them have just lit.\n\nComposition: the left 36 percent of the frame falls into soft deep ink-blue shadow, calm and nearly empty, for a headline added later. All the action sits in the right 64 percent. Strong depth, big near rails, tiny far rails.\n\nConstraints: the only lettering anywhere is \"Fable 5\" on the locomotive. No people, no animals, no other text, numbers, logos, borders or watermark. Not 3D rendered, not photoreal, not flat vector.",
+  "refs": [
+    "masters/june-signal.png",
+    "masters/june-engine.png"
+  ],
+  "size": "2048x1152",
+  "quality": "high",
+  "transparent": false
+}

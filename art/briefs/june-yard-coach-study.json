@@ -1,0 +1,12 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a single cut-out prop for an animated film, on a fully transparent background. Image 1 is the layout guide: a box showing the exact position, size and perspective. Image 2 is the exact carriage design seen from the side. Image 3 shows the train in this three-quarter view.\n\nTask: paint only one railway carriage, filling the box in image 1 exactly: same corners, same perspective, same vanishing direction, small wheels where the circles are. Its front end faces the lower right. We see its long side at the left, its flat front end with a dark gangway door at the right, and its rounded roof from slightly above.\n\nDesign, from image 2: a streamlined deep teal carriage with thin copper trim lines along the side, a row of eight evenly spaced rectangular windows glowing warm honey, a darker teal rounded roof with low ribs, small dark bogies with four small wheels a side.\n\nConstraints: only the carriage. No locomotive, no tracks, no ground, no ground shadow, no steam, no text or numbers, no people. Clean crisp outer edge.",
+  "refs": [
+    "reference/june-yard-guide-coach.png",
+    "masters/june-coach.png",
+    "masters/june-yard-study-noon.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": true
+}

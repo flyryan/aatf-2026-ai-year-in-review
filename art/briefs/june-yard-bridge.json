@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Drawing style, matching the attached film frames: hand-painted 2D feature animation. Confident delicate dark contours, rich gouache light, painted cel shadows with rim light, believable materials. Not 3D rendered, not photoreal, not flat vector art.\n\nUse: a cut-out foreground layer for an animated film, on a fully transparent background. Edit of image 1.\n\nTask: keep only the dark riveted iron footbridge structure at the left of image 1: the upright post, the diagonal braces and beam at the top, the pipe bracket, the large hanging faceted lantern, and the curved handrail and walkway running to the bottom. Keep them at the same position, size and angle as in image 1. Remove everything else: the yard, tracks, train, lamps, sky and horizon all become fully transparent, including the gaps between the braces and under the handrail.\n\nChange: the lantern glass is now unlit, clear pale grey-white frosted glass with fine dark leading. No red and no colour in it. The iron stays near-black indigo with thin cool rim light. The far left 28 percent of the frame is solid deep ink blue #081929.\n\nConstraints: no text, no people, no borders, no watermark.",
+  "refs": [
+    "masters/june-yard-study-noon.png"
+  ],
+  "size": "2560x1440",
+  "quality": "high",
+  "transparent": true
+}
