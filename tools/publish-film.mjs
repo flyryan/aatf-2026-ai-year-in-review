@@ -5,11 +5,11 @@ import {filmFiles} from './film-files.mjs'
 
 const origin='https://2026.aatf.ai'
 const env=process.env
-async function credentials(){
+export async function credentials(){
   const url=new URL(env.ACTIONS_ID_TOKEN_REQUEST_URL)
   url.searchParams.set('audience',origin+'/_publish')
-  const response=await fetch(url,{redirect:'error',headers:{Authorization:'Bearer '+env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}})
-  if(!response.ok)throw Error('GitHub identity request returned '+response.status)
+  // The connection from the first sign-in is long closed by the second.
+  const response=await request(url,{headers:{Authorization:'Bearer '+env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}})
   const {value}=await response.json()
   if(!value)throw Error('No GitHub identity')
   console.log('::add-mask::'+value)

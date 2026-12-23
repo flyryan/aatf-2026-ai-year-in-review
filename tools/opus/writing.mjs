@@ -22,6 +22,7 @@ const fontDir=join(root,'working/opus/lines/fonts'),out=join(root,'public/opus')
 const only=process.argv.includes('--only')?process.argv[process.argv.indexOf('--only')+1].split(','):null
 const specimen=process.argv.includes('--specimen')&&(process.argv[process.argv.indexOf('--specimen')+1]??'')
 const layout=process.argv.includes('--layout'),town=['hill','home','roof','tree','water','moon'],proof=join(root,'working/opus/room/writers')
+if(layout)mkdirSync(proof,{recursive:true})
 const lines=JSON.parse(readFileSync(join(art,'lines.json'),'utf8'))
 
 // package, version, family, licence, weights, scripts it may write
