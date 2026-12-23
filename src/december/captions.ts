@@ -20,7 +20,8 @@ export function headline(c:C,w:number,h:number,t:number,low:boolean,carry:boolea
   // same space for its own titles. The scanner comes back into focus first.
   const shade=low?1:(1-before)*(t>=at.scanner?ease(at.scanner+.12,at.scanner+.61,t):1)
   const depth=v.portrait?shadeDepth(h,t,from,next,page.bottom,d=>{
-    const other=track[i+d]?.card
+    // Claude's film carries no shade. Settle towards the headline past it.
+    const other=(track[i+d]?.id==='opus'?track[i+2*d]:track[i+d])?.card
     return other?layout(c,w,h,other,true).bottom:page.bottom
   },low):riverReach(v)*v.q
   c.save()

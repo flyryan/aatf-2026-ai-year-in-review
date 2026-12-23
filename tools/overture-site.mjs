@@ -4,11 +4,11 @@ import {cels as juneCels} from '../src/june/art.ts'
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels,observatory} from '../src/october/art.ts'
-import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit} from './previously-film.mjs'
+import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit,typefaces} from './previously-film.mjs'
 import { chromium } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -76,9 +76,11 @@ if(review){
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
   if(included.includes('october'))chapters.october=octoberCels
   if(included.includes('december')){
-    const {paintings,strips,spares,listens}=await import('../src/december/media.ts')
+    const {paintings,strips,spares,listens,pages:sheets}=await import('../src/december/media.ts')
     chapters.december=paintings
     chapters.astra=[...strips,...spares]
+    chapters.opus=sheets
+    for(const name of typefaces)copy('public','fonts/'+name+'.woff2')
     // Keep the two isolated performances lossless. FLAC packets in
     // an MP4 audio container fit the existing hosted audio path.
     mkdirSync(dest('astra'),{recursive:true})
@@ -95,11 +97,12 @@ if(review){
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
       copy('public',chapter+'/'+name+'.webp')
-      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name))||chapter==='october'||chapter==='december')copy('public',chapter+'/'+name+'.avif')
+      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name))||chapter==='october'||chapter==='december'||
+        (chapter==='opus'&&existsSync('public/opus/'+name+'.avif')))copy('public',chapter+'/'+name+'.avif')
     }
   }
 }
-const licenses=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(file=>readFileSync(file,'utf8'))
+const licenses=['node_modules/three/LICENSE',...['work','jetbrains',...(included.includes('december')?typefaces:[])].map(name=>'public/fonts/'+name+'.txt')].map(file=>readFileSync(file,'utf8'))
 if(included.includes('november'))licenses.push(credit(included.includes('december')))
 writeFileSync(dest('licenses.txt'),licenses.join('\n'))
 
@@ -198,7 +201,7 @@ writeFileSync(dest('_headers'),`/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-${['overture',...(film?['previously']:[]),...included,...(included.includes('december')?['astra']:[]),...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
+${['overture',...(film?['previously']:[]),...included,...(included.includes('december')?['astra','opus']:[]),...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))

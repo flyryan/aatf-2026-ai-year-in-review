@@ -26,9 +26,9 @@ if(november){
   for(const file of await novemberMedia(true))assert.ok(manifest[file]?.[1]>0,'Missing '+file)
   assert.ok(readFileSync(site+'/licenses.txt','utf8').includes(credit(!!december)))
   if(december){
-    const {paintings,strips,spares,listens}=await import('../src/december/media.ts')
+    const {paintings,strips,spares,listens,pages}=await import('../src/december/media.ts')
     const required=[...paintings.flatMap(k=>['webp','avif'].map(ext=>'december/'+k+'.'+ext)),
-      ...[...strips,...spares].map(k=>'astra/'+k+'.webp'),...listens.map(f=>'astra/'+f.replace('.flac','.m4a'))]
+      ...[...strips,...spares].map(k=>'astra/'+k+'.webp'),...pages.map(k=>'opus/'+k+'.webp'),...listens.map(f=>'astra/'+f.replace('.flac','.m4a'))]
     for(const file of required)assert.ok(manifest[file]?.[1]>0,'Missing '+file)
   }
 }
@@ -74,7 +74,7 @@ try{
   assert.ok(Math.abs(initial[3]-duration)<.04)
   if(!offline){
     const early=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname))
-    assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann|astra|december)\//.test(p)),false)
+    assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann|astra|opus|december)\//.test(p)),false)
   }
   const sizes=[[320,568],[390,844],[418,900],[768,1024],[844,390],[1280,720],[1440,900]]
   if(november)sizes.push([568,320],[640,360],[740,360],[812,375])
@@ -220,6 +220,23 @@ try{
       ['scanner',/microfilm/],['lyria',/Lyria 4/],['agents',/43,000/],['claude',/3D/],
       ['pretraining',/pretraining/],['wait',/14-day head start/],['voyager',/early access/],['cosmos',/universe/]
     ])assert.match(await seek(december+at[scene]+.74),phrase)
+    // Claude's film has a hard cut at each end. The description, the art and
+    // the entry in Sources change on the same frame as the picture.
+    const {cues:film}=await import('../src/opus/cues.ts')
+    for(const [cut,before,after] of [[at.opus,/3D/,film[0][1]],[at.pretraining,film.at(-1)[1],/pretraining/]]){
+      const check=(text,want)=>want instanceof RegExp?assert.match(text,want):assert.equal(text,want)
+      check(await seek(december+cut-.02),before)
+      check(await seek(december+cut),after)
+      check(await seek(december+cut+.02),after)
+    }
+    for(const [id,phrase] of [['opus',/given 6 hours/],['pretraining',/pretraining/]]){
+      await page.keyboard.press('s')
+      await page.locator('#story-'+id+' [data-jump]').click()
+      await page.waitForFunction(t=>!track.paused&&!track.seeking&&track.currentTime>=t,december+at[id])
+      await page.keyboard.press('k')
+      await page.waitForFunction(()=>document.body.dataset.state==='paused')
+      assert.match(await page.locator('#caption').textContent(),phrase)
+    }
     assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource')
       .some(r=>/astra\/(Music|Places)\./.test(r.name))),false,'The split tracks should wait for the listener')
     await page.keyboard.press('s')

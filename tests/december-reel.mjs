@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {shots,end} from '../src/december/timing.ts'
 import {sounds} from '../src/astra/sounds.ts'
+import {sounds as sonnet} from '../src/opus/sounds.ts'
 import guide from '../art/december/guide.json' with {type:'json'}
 import listen from '../art/december/listen.json' with {type:'json'}
 import {printFields} from '../tools/scene-guide/sections.mjs'
@@ -21,10 +22,11 @@ test('The review guide and the MP4 use exactly the same scenes',()=>{
 })
 
 test('December caption times stay inside the shot and leave time to read',()=>{
-  assert.deepEqual(Object.keys(listen),shots.filter(s=>s.id!=='astra').map(s=>s.id))
+  const films={astra:sounds(),opus:sonnet()}
+  assert.deepEqual(Object.keys(listen),shots.filter(s=>!films[s.id]).map(s=>s.id))
   for(const [i,{id,start}] of shots.entries()){
-    const lines=id==='astra'?sounds():listen[id]
-    assert.ok(lines.length,id)
+    const lines=films[id]??listen[id]
+    assert.ok(lines.length||id==='opus',id)
     let previous=0
     for(const [from,to,line] of lines){
       assert.ok(previous<=from&&to>from,id)

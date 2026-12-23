@@ -1,4 +1,4 @@
-"""Check the actual December MP4, including the two edits around Astra."""
+"""Check the actual December MP4, including the edits around Astra and Claude’s film."""
 from argparse import ArgumentParser
 from array import array
 from json import loads
@@ -43,6 +43,12 @@ def captions(path):
     return result
 
 
+def sonnet():
+    # Claude's sound captions live with its film, not in the chapter's list.
+    return loads(check_output(['node', '--experimental-strip-types', '-e',
+        "import('./src/opus/sounds.ts').then(m=>console.log(JSON.stringify(m.sounds())))"]))
+
+
 def check(portrait):
     label = '-Portrait' if portrait else ''
     film = 'AATF-2026-December-Only' + label + '.mp4'
@@ -64,7 +70,9 @@ def check(portrait):
     assert v['disposition']['default'] == a['disposition']['default'] == 1
     assert sub['codec_name'] == 'mov_text' and sub['tags']['language'] == 'eng'
     assert sub['disposition']['default'] == 0
-    assert Path('art/astra/credit.txt').read_text().strip() == info['format']['tags']['comment']
+    credits = [Path(f'art/{name}/credit.txt') for name in ('astra', 'opus')]
+    credits = '\n'.join(p.read_text().strip() for p in credits if p.exists())
+    assert credits == info['format']['tags']['comment']
     assert float(info['format']['duration']) == marks['duration']
     for track in (v, a):
         assert float(track['start_time']) == 0 and float(track['duration']) == marks['duration']
@@ -82,6 +90,8 @@ def check(portrait):
         origin = round(1000*t)
         if key == 'astra':
             lines = captions(source)
+        elif key == 'opus':
+            lines = [(round(1000*x), round(1000*y), s) for x, y, s in sonnet()]
         else:
             lines = [(round(1000*x), round(1000*y), s) for x, y, s in script[key]]
         expected.extend((origin+x, origin+y, s) for x, y, s in lines)
@@ -90,7 +100,8 @@ def check(portrait):
     # Compare decoded audio to the PCM master on both sides of each edit.
     # A delay of even one video frame would be visible at the glass or projector.
     for t in [1.2, start['astra']-0.5, start['astra']+0.2, start['astra']+24,
-              start['scanner']-0.5, start['scanner']+0.2, marks['duration']-1.2]:
+              start['scanner']-0.5, start['scanner']+0.2, start['opus']-0.5, start['opus']+0.2,
+              start['pretraining']-0.5, start['pretraining']+0.2, marks['duration']-1.2]:
         ref, out = sound(mix, t), sound(film, t)
         assert len(ref) == len(out) == 19200
         error = sum((x-y)**2 for x, y in zip(ref, out))

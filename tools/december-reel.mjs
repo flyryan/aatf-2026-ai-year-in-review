@@ -10,6 +10,7 @@ import {chromium} from 'playwright'
 import {shots,start,end,at} from '../src/december/timing.ts'
 import {optionalTrack} from './astra/captions.mjs'
 import {sounds} from '../src/astra/sounds.ts'
+import {sounds as sonnet} from '../src/opus/sounds.ts'
 import {duration} from '../src/astra/cues.ts'
 import guide from '../art/december/guide.json' with {type:'json'}
 
@@ -102,9 +103,11 @@ async function draw(segments){
         reel.prepareNext(start+t)
         // Short centred exposures for the fastest moves. The projected
         // film frames already integrate the shutter in the feed direction.
+        // Claude's film draws every one of its own frames. No exposure
+        // may reach across the cuts on either side of it.
         const swept=(t>=at.orbit-.81&&t<at.hearing+.3)||
           (t>=at.planet+4.88&&t<at.waymo+.65)||(t>at.astra-1.41&&t<at.astra-.01)||
-          (t>=at.claude-.5&&t<at.pretraining+.34)||(t>=at.wait-.79&&t<at.wait+.55)||
+          (t>=at.claude-.5&&t<at.opus-.01)||(t>at.pretraining+.01&&t<at.pretraining+.34)||(t>=at.wait-.79&&t<at.wait+.55)||
           (t>=at.voyager-1.02&&t<at.voyager+.45)||(t>=at.cosmos-1.28)
         if(swept){
           let total=0
@@ -133,8 +136,9 @@ function stamp(t){
 }
 function titles(){
   const p=JSON.parse(readFileSync('art/december/listen.json','utf8'))
+  const films={astra:sounds(),opus:sonnet()}
   const entries=shots.flatMap(({id,start})=>{
-    const cues=id==='astra'?sounds():p[id]
+    const cues=films[id]??p[id]
     if(!cues)throw Error('Missing audio captions for '+id)
     return cues.map(([a,b,line])=>[start+a,start+b,line])
   })
@@ -144,6 +148,10 @@ function titles(){
     return (i+1)+'\n'+stamp(a)+' --> '+stamp(b)+'\n'+line+'\n'
   }).join('\n')+'\n'
 }
+
+// Claude's film only needs a line if it borrows a recording.
+const credits=['astra','opus'].map(name=>'art/'+name+'/credit.txt')
+  .filter((file,i)=>!i||existsSync(file)).map(file=>readFileSync(file,'utf8').trim()).join('\n')
 
 function assemble(paths){
   const meta=base+'.ffmeta',cc=base+'.srt',join=base+'.txt'
@@ -167,7 +175,7 @@ function assemble(paths){
     '-c:a','aac','-b:a','320k','-c:s','mov_text','-disposition:s:0','0',
     '-metadata:s:s:0','language=eng','-metadata:s:s:0','handler_name=English · Sounds and music',
     '-metadata','title=AATF’s 2026 AI Year in Review · December',
-    '-metadata','comment='+readFileSync('art/astra/credit.txt','utf8').trim(),
+    '-metadata','comment='+credits,
     // The default LCM of the video, audio and caption clocks can reach
     // 48 MHz. Astra's 57.6-second chapter would overflow the QT duration.
     '-movie_timescale','48000','-movflags','+faststart+write_colr','-t',String(end),tmp],{stdio:'inherit'})

@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 30:08. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 31:04. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -1242,25 +1242,31 @@ Eight agents drop their tools as a chip test fails. They change into wedding clo
 
 The invitation folds into a paper airplane. It banks to reveal the other wing. *A crisp paper fold leads into the sweep of the wings.* [Dec 21 · Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
 
-**29:11–29:18** · 7 seconds
+**29:11–30:07** · 56 seconds
+
+> Claude Opus 5.6 was given 6 hours to make this sequence on its own.
+
+A pencil writes instructions and a paper town builds itself, one word at a time. Then the camera finds that every surface is handwriting. *One note for each syllable of a sonnet. The last note is missing.* [Dec 21 · Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+**30:07–30:14** · 7 seconds
 
 > Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.
 
 The route marked pretraining closes. Work on a separate coding track continues. *A brass gate meets its stop while the other track keeps running.* [Dec 18 · Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
 
-**29:18–29:24** · 6 seconds
+**30:14–30:20** · 6 seconds
 
 > Anthropic gave its safety researchers a 14-day head start with a new model.
 
 Safety tests keep moving while a separate track waits for two weeks. *Pass fourteen daylight changes over a sustained note.* [Dec 21 · Anthropic](https://www.anthropic.com/news/piloting-a-speed-limit)
 
-**29:24–29:34** · 10 seconds
+**30:20–30:30** · 10 seconds
 
 > OpenAI’s Voyager gave select partners early access to GPT-Ada.
 
 The Voyager pass opens a pair of film tracks. For the same response delay, the second track carries over 30% more work. *Run two layers of projector sound together and let a high harmonic escape.* [Dec 21 · OpenAI](https://openai.com/index/voyager/)
 
-**29:34–29:40** · 6 seconds
+**30:30–30:36** · 6 seconds
 
 > GPT-Ada helped physicists model an accelerating universe.
 
@@ -1268,15 +1274,15 @@ One light on the film becomes a galaxy. The spaces between galaxies grow faster 
 
 ## End credits
 
-**29:40–29:46** · 6 seconds
+**30:36–30:42** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**29:46–29:56** · 10 seconds
+**30:42–30:52** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**29:56–30:08** · 12 seconds
+**30:52–31:04** · 12 seconds
 
 > Explore AI News Daily
 

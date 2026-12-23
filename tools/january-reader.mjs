@@ -171,6 +171,35 @@ function links(r,related=[]){
   return '<p class="references">'+[...sources,...archive].join(' · ')+'</p>'
 }
 
+// How a guest film was made, folded under its entry in Sources. The note
+// is art/<film>/making.txt, with a blank line between paragraphs. The
+// writers come from lines.json, less any line that writing-sources.txt says
+// never made it into the picture, and the recordings from credit.txt.
+function making(film){
+  const folder='art/'+film+'/'
+  const text=name=>existsSync(folder+name)?readFileSync(folder+name,'utf8').trim():''
+  const notes=text('making.txt').split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+html(p)+'</p>')
+  // An old archive without https is named but not linked.
+  const cite=(url,name)=>url.startsWith('https:')?link(url,name):html(name)
+  const [quoted,hands='']=text('writing-sources.txt').split(/\nHANDS .*\n/)
+  const shown=quoted&&new Set(quoted.split('\n').slice(2).flatMap(row=>row.split(' | ').at(-1).split(' / ')))
+  const lines=JSON.parse(text('lines.json')||'[]').filter(line=>!shown||shown.has(line.text)).map(({text:line,lang,dir,author,work,year,source,english})=>
+    '<li><q lang="'+html(lang)+'"'+(dir==='rtl'?' dir="rtl"':'')+'>'+html(line)+'</q> '+
+    (english?html(english)+' ':'')+cite(source,[author,work,year].filter(Boolean).join(', '))+'</li>')
+  const credit=text('credit.txt').split('\n').filter(Boolean).map(p=>'<p>'+
+    html(p).replace(/https:\/\/[^\s,]*[^\s,.]/g,url=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+url.replace(/^https:\/\/|\/$/g,'')+'</a>')+'</p>')
+  const parts=[...notes]
+  if(lines.length)parts.push('<h4>The writers it quotes</h4><ul class="writers">'+lines.join('')+'</ul>')
+  const fonts=hands.split('\n').slice(1).filter(Boolean).map(row=>row.split(' | '))
+  const other=fonts.filter(([,,licence])=>!licence.startsWith('SIL'))
+  if(fonts.length)parts.push('<h4>The handwriting</h4><p>'+fonts.map(([name,,,url])=>link(url,name)).join(', ')+'. SIL Open Font License 1.1'+
+    other.map(([name,,licence])=>', except '+html(name)+' under the '+html(licence)).join('')+'.</p>')
+  if(credit.length)parts.push('<h4>Recording credits</h4>'+credit.join(''))
+  // Keep the place marked until the note is written.
+  const mark=notes.length?'':'<!-- How it’s made goes here, from '+folder+'making.txt -->'
+  return mark+(parts.length?'<details class="making"><summary>How it’s made</summary>'+parts.join('')+'</details>':'')
+}
+
 function chapter(month,start,end){
   const outline=JSON.parse(readFileSync('research/outline/'+String(month).padStart(2,'0')+'.json','utf8'))
   const shots=[outline,...outline.beats].filter(b=>b.film).sort((a,b)=>a.film.order-b.film.order)
@@ -191,7 +220,9 @@ function chapter(month,start,end){
     const id=refs[0],record=index.get(id)
     const cue=score?.shots[i],jump=cue?(cue.start===undefined?barTime(cue.bar):start+cue.start):time
     if(cue&&(cue.option!==film.option||Math.round(jump)!==time))throw Error('Check '+months[month]+' cue '+cue.id)
-    if(!record||used.has(id)||(month<6&&!extras[id]))throw Error('Check story ID '+id)
+    // Claude's film comes right after the story of its own release.
+    const again=used.has(id)&&shots[i-1].refs[0]===id&&shots[i-1].film.option===film.option
+    if(!record||(used.has(id)&&!again)||(month<6&&!extras[id]))throw Error('Check story ID '+id)
     used.add(id)
     const related=month>=5?refs.slice(1).map(ref=>{
       if(!index.has(ref))throw Error('Missing related story '+ref)
@@ -203,8 +234,8 @@ function chapter(month,start,end){
       copy='Paul Erdős, Ronald Graham, Imre Ruzsa and Ernst Straus posed the question in 1975. '+copy
       record.sources.push({label:'1975 paper, p. 91',url:'https://static.renyi.hu/~p_erdos/1975-27.pdf#page=9'})
     }
-    const ui='<section id="story-'+id+'"><button data-jump="'+jump+'" aria-label="Play '+clock(time)+' · '+html(title)+'"><span aria-hidden="true">▶</span> '+clock(time)+' · '+date+'</button>'+
-      '<h3>'+html(title)+'</h3>'+[copy,...notes,extras[id]].filter(Boolean).map(p=>'<p>'+html(p)+'</p>').join('')+links(record,related)+'</section>'
+    const ui='<section id="story-'+(again?cue.id:id)+'"><button data-jump="'+jump+'" aria-label="Play '+clock(time)+' · '+html(title)+'"><span aria-hidden="true">▶</span> '+clock(time)+' · '+date+'</button>'+
+      '<h3>'+html(title)+'</h3>'+[copy,...notes,extras[id]].filter(Boolean).map(p=>'<p>'+html(p)+'</p>').join('')+(again?making(cue.id):'')+links(record,related)+'</section>'
     time+=film.seconds
     return ui
   })

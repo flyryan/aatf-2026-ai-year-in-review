@@ -1,6 +1,7 @@
 import clock from '../../art/december/cues.json' with {type:'json'}
 import words from '../../art/december/captions.json' with {type:'json'}
 import {length as start} from '../november/timing.ts'
+import {smooth} from '../stage/math.ts'
 import type {Card} from '../october/cards.ts'
 
 export {start}
@@ -21,12 +22,17 @@ export const track=shots.flatMap(({id,start,hold})=>{
 })
 export const captionAt=(t:number)=>Math.max(0,track.findLastIndex(s=>t+1e-9>=s.start))
 
-// The guest film owns this splice. With no print supplied, both edges
-// meet on the same sample. Its duration cannot delay the December 21 opener.
-export const guestAt=at.pretraining
-export function splice(t:number,seconds=0){
-  if(!Number.isFinite(seconds)||seconds<0||seconds>slots[0].maxSeconds!)throw Error('Guest film may run up to one minute')
-  if(t<guestAt)return {cut:'december',time:t} as const
-  if(t<guestAt+seconds)return {cut:'opus',time:t-guestAt} as const
-  return {cut:'december',time:t-seconds} as const
+// Astra and Claude each made a film that fills the frame. The chapter
+// draws no headline or shade over either of them.
+export function cutAt(t:number){
+  if(t<at.astra)return 'opening'
+  if(t<at.scanner)return 'astra'
+  return t<at.opus||t>=at.pretraining?'chapter':'opus'
 }
+// Both edges of Claude's film are hard cuts. The media clock can come back
+// a few microseconds short of one after a seek. Land on the new picture,
+// and ask for its art from the same instant.
+export const near=.0005
+export const land=(t:number)=>[at.opus,at.pretraining].find(cut=>Math.abs(t-cut)<near)??t
+// The station is already coming through the last frame on the cut itself.
+export const clearing=(t:number)=>t<at.pretraining?0:1-smooth(-.04,.2,t-at.pretraining)
