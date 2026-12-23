@@ -93,6 +93,10 @@ function wheels(c:C,distance:number){
 }
 
 export function engine(c:C,a:Pick<JuneArt,'engine'>,travel:number,red=0,badge='Fable 5'){
+  locomotive(c,a,travel,badge)
+  lamps(c,red)
+}
+export function locomotive(c:C,a:Pick<JuneArt,'engine'>,travel:number,badge:string){
   c.save()
   c.translate(-527.5,-208)
   c.drawImage(source(a.engine),0,0,555,555*3/7)
@@ -102,8 +106,11 @@ export function engine(c:C,a:Pick<JuneArt,'engine'>,travel:number,red=0,badge='F
   type(c,badge,243,108.9,24.8,'#382b22','bold Georgia','center')
   type(c,badge,243,107.45,24.8,'#ffe4a1','bold Georgia','center')
   for(const x of [175,311])oval(c,x,100,2.05,2.05,'#ffdf9d')
+  c.restore()
+}
+export function lamps(c:C,red=0){
   const beam=(1-.53*red)
-  c.save();c.globalCompositeOperation='screen'
+  c.save();c.translate(-527.5,-208);c.globalCompositeOperation='screen'
   spot(c,494,95,54,62,'#ffdc7ab7','#ff910f37','#d6520200')
   c.save();c.globalAlpha*=beam
   c.beginPath();c.moveTo(494,87);c.lineTo(812,8);c.lineTo(820,208);c.lineTo(494,102);c.closePath()
@@ -116,7 +123,7 @@ export function engine(c:C,a:Pick<JuneArt,'engine'>,travel:number,red=0,badge='F
     paint(c,'M456 48Q494 61 507 112L497 104Q488 78 456 48','#ff714a94')
     spot(c,433,192,72,42,'#ff551854','#ff440000')
   }
-  c.restore();c.restore()
+  c.restore()
 }
 
 export const coupling=519

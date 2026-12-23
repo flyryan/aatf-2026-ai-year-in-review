@@ -1,7 +1,7 @@
 import {type Set,type C,cover,locate,oval,rect,text,dissolve,tint,spot,edge,pearl,gold,cyan} from './stage.ts'
 import {enamel,brass,bolt,line,indicator,steel,paint,ease} from './stage.ts'
 import {engine,carriage,rail,signal,signalMount,coupling} from '../june/train.ts'
-import {descent,service,upper} from './schedule.ts'
+import {descent,service,upper,coding,crossing,zoom as breathe} from './schedule.ts'
 
 function arm(c:C,blade:number){
   c.save();c.translate(266,6)
@@ -37,19 +37,19 @@ function sleepers(c:C,l:number,r:number,scale:number,height:number){
     for(const b of [x-50,x+66])bolt(c,b,39,5,-1.13)
   }
 }
-function route(s:Set,y:number,l:number,r:number,label:string,free:boolean,pilot:boolean){
+function route(s:Set,y:number,l:number,r:number,label:string,free:boolean,pilot:boolean,trains:boolean){
   const {a,c,t}=s
   const {x,signal:stop,blade}=service(t,pilot)
-  const nose=free?(.88+(pilot?t-6.4:t))*418-356:x,scale=.677
+  const nose=free?crossing(pilot?t-6.4:t):x,scale=coding.scale
   c.save();c.translate(0,y)
   sleepers(c,l,r,scale,free?(pilot?1240:575):205)
   signal(c,signalMount(280,0,scale,.57),free?0:stop)
   c.save();c.translate(nose,0);c.scale(scale,scale)
   const length=(nose-l)/scale
-  for(let i=Math.max(1,Math.floor((nose-r)/scale/coupling));i<=Math.ceil(length/coupling);i++){
+  if(trains)for(let i=Math.max(1,Math.floor((nose-r)/scale/coupling));i<=Math.ceil(length/coupling);i++){
     carriage(c,{coach:a.coach},-i*coupling)
   }
-  if(length> -80&&nose<r+390){
+  if(trains&&length> -80&&nose<r+390){
     spot(c,-219,-5,347,38,'#150e0bd5','#20130900')
     engine(c,{engine:a.engine},nose/scale,free?0:stop,'Opus')
   }
@@ -74,10 +74,10 @@ function register(c:C,day:number){
     })
   }
 }
-export function pretraining(s:Set){
+export function pretraining(s:Set,trains=true){
   const {c,w,h,k,t,a,x,y}=s
   const p=descent(t),lift=p*818
-  const zoom=1.119+.033*Math.sin(t*.49)
+  const zoom=breathe(t)
   c.save();c.translate(w*.55,h*.5)
   c.scale(1.16,1.16);c.translate(-w*.55,-h*(.45+.097*p))
   cover(c,a.concourse,w,h,.62,.41);c.restore()
@@ -93,8 +93,8 @@ export function pretraining(s:Set){
     dissolve(c,i?1:upper(t),()=>{
       c.save();c.translate(0,centre)
       if(i===1)register(c,service(t,true).day)
-      route(s,-58,l,r,i?'Improving AI':'Pretraining',false,!!i)
-      route(s,183,l,r,i?'Safety tests':'Coding',true,!!i)
+      route(s,-58,l,r,i?'Improving AI':'Pretraining',false,!!i,trains)
+      route(s,coding.y,l,r,i?'Safety tests':'Coding',true,!!i,trains)
       c.restore()
     })
   }
