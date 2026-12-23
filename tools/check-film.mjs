@@ -228,6 +228,10 @@ try{
       check(await seek(december+cut-.02),before)
       check(await seek(december+cut),after)
       check(await seek(december+cut+.02),after)
+      // A link can ask for a hair less. The words still follow the picture.
+      await page.evaluate(()=>{document.querySelector('#position').step='any'})
+      check(await seek(december+cut-2e-4),after)
+      await page.evaluate(()=>{document.querySelector('#position').step='.01'})
     }
     // A story link lands on the first frame. Without a graphics card the film
     // is seconds further on by the time it pauses, so find its description there.
