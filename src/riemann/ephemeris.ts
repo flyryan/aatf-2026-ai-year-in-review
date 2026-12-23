@@ -13,6 +13,9 @@ export const years=2026-1859
 const sweep=(t:number,n:number)=>n===years?ease(35.97,40.04,t):ease(stageTime(release),stageTime(filled),t)
 export const illuminated=(t:number,n:number)=>Math.floor(n*sweep(t,n)+1e-9)
 const faceRadius=271
+// Inside the smallest rim the dial is open. The one sky behind it shows
+// through and holds still while the ring, its ticks and its type turn.
+export const opening=207
 const point=(a:number,r:number):Point=>[Math.sin(a)*r,-Math.cos(a)*r]
 function rim(c:C,r:number,depth:number,color:string[]){
   const ring=tint(c,-.6*r,-r,.6*r,r,...color)
@@ -50,9 +53,8 @@ function dial(art:Art,n:number){
   for(const [i,col] of ['#265269','#1c3754','#0b1e39','#061a30','#2c4055','#050d19'].entries())g.addColorStop(i/5,col)
   oval(c,0,0,343,343,g,0,8,'#1e0f13')
   c.save()
-  c.beginPath();c.arc(0,0,222,0,TAU);c.clip()
-  c.globalAlpha=.58
-  c.drawImage(art.sidereal,-392,-222,784,444)
+  c.globalCompositeOperation='destination-out'
+  oval(c,0,0,opening,opening,'#000')
   c.restore()
   for(let j=0;j<n;j++){
     c.save()
@@ -84,11 +86,6 @@ function dial(art:Art,n:number){
     const path=new Path2D()
     path.arc(0,0,180,i*Math.PI/2-.46,i*Math.PI/2+.46)
     paint(c,path,null,1.53,'#e3b362b0')
-  }
-  for(let i=0;i<470;i++){
-    const [x,y]=point(rand(i*2)*TAU,180*Math.sqrt(rand(i*5)))
-    const m=.2+1.38*rand(i*9)**5
-    oval(c,x,y,m,m,'#fff9d798')
   }
   dials.set(n,c.canvas)
   return c.canvas
@@ -230,10 +227,12 @@ function face(c:C,art:Art,t:number,n:number,s:number){
     weave(c,s)
     strike(c,s)
   }
-  // The turned glass catches a single moving reflection.
+  // The turned metal catches a single moving reflection.
   const pos=260*Math.sin(t*1.456)
   const light=tint(c,pos-85,-355,pos+318,355,'#e0faff00','#fcf4dd00','#ffdf9919','#fff1d604','#fff6bf00')
-  oval(c,0,0,319,319,light)
+  const band=new Path2D()
+  band.ellipse(0,0,319,319,0,0,TAU);band.ellipse(0,0,opening,opening,0,0,TAU)
+  c.fillStyle=light;c.fill(band,'evenodd')
 }
 
 export function dialCamera(v:View,t:number){
@@ -258,7 +257,18 @@ export function clock(c:C,v:View,t:number,art:Art){
   const faceOn=Math.abs(Math.cos(twist)),side=Math.sin(twist)
   const cross=ease(35.26,37.83,t)
   const phase=t
-  burst(c,s)
+  const facing=Math.cos(twist)<0?-1:1,front=side*21*facing
+  const hole=(x:number,path=new Path2D())=>{
+    path.ellipse(x,0,Math.max(.01,opening*faceOn),opening,0,0,TAU)
+    return path
+  }
+  // The case is solid around the opening, so nothing in it covers the sky.
+  const solid=(draw:()=>void)=>{
+    const around=new Path2D()
+    around.rect(-4000,-4000,8000,8000)
+    c.save();c.clip(hole(front,around),'evenodd');draw();c.restore()
+  }
+  solid(()=>burst(c,s))
   const spin=ease(43.6,49.3,t)*Math.PI
   const rings=(front:boolean)=>{
     armillary(c,435,(.355+Math.sin(phase)*.169),.55+.169*phase+spin,front,6.2,-.137*phase,cross)
@@ -267,14 +277,28 @@ export function clock(c:C,v:View,t:number,art:Art){
   rings(false)
   const dark=tint(c,0,-386,0,386,'#412a22','#b37839','#563118','#ffe98d','#41251d','#945f2e','#191722')
   if(k<3||faceOn<.93){
+    solid(()=>{
+      for(let i=0;i<7;i++){
+        const left=(i*7-21)*side
+        oval(c,left,0,Math.max(.9,373*faceOn),373,i===0?'#150f19':dark,0,1.21,'#351d16')
+      }
+    })
+    // Look through at an angle and the far inside wall of the case shows.
+    c.save();c.clip(hole(front))
+    // A little shade, the same at every angle, lifts the type off the sky.
+    c.fillStyle='#06142a24';c.fillRect(-400,-400,800,800)
     for(let i=0;i<7;i++){
-      const left=(i*7-21)*side
-      oval(c,left,0,Math.max(.9,373*faceOn),373,i===0?'#150f19':dark,0,1.21,'#351d16')
+      const wall=new Path2D()
+      wall.rect(-400,-400,800,800)
+      hole((i*7-21)*side*facing,wall)
+      c.fillStyle=i===0?'#150f19':dark;c.fill(wall,'evenodd')
+      paint(c,hole((i*7-21)*side*facing),null,1.21,'#351d16')
     }
+    c.restore()
   }
   if(faceOn>.008){
     c.save()
-    c.translate(side*21*(Math.cos(twist)<0?-1:1),0)
+    c.translate(front,0)
     c.scale(faceOn,1)
     if(k<4)ring(c,art,1,410,.104*phase+spin)
     face(c,art,t,Math.cos(twist)>0?years:ports,s)

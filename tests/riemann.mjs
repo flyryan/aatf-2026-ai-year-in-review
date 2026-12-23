@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {view} from '../src/riemann/light.ts'
 import {bound,lights,glass} from '../src/october/shutters.ts'
-import {years,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear} from '../src/riemann/ephemeris.ts'
+import {years,dialCamera,illuminated,needleY,lineY,beacons,readEnd,revealYear,clock,clearDials,opening} from '../src/riemann/ephemeris.ts'
 import edit from '../art/riemann/edit.json' with {type:'json'}
 import {stageTime,filmTime,imageLevel,excerpt,lastFrame,aperture} from '../src/riemann/interview.ts'
 import {progress,begin,answer,release,filled,launch,tip,ports,sparks,trajectory,burstEnd} from '../src/riemann/partners.ts'
@@ -978,4 +978,43 @@ test('the light clears the shutter shoes and meets both open paws before the rai
       }
     }
   }
+})
+
+test('the dial is open in the middle, so the only stars in it are the still ones behind',t=>{
+  const prev={Path2D:globalThis.Path2D,document:globalThis.document}
+  clearDials()
+  t.after(()=>{
+    for(const [key,value] of Object.entries(prev)){
+      if(value===undefined)delete globalThis[key]
+      else globalThis[key]=value
+    }
+  })
+  globalThis.Path2D=class{
+    ellipses=[]
+    ellipse(x,y,rx,ry){this.ellipses.push([x,y,rx,ry])}
+    moveTo(){}lineTo(){}closePath(){}rect(){}arc(){}
+  }
+  const gradient=()=>({addColorStop(){}}),images=[]
+  const surface=()=>{
+    const cuts=[],state={globalAlpha:1,globalCompositeOperation:'source-over'},stack=[]
+    const canvas={width:0,height:0,cuts}
+    return new Proxy(state,{
+      get:(o,k)=>k==='canvas'?canvas:k in o?o[k]:{
+        save:()=>stack.push({...state}),restore:()=>Object.assign(state,stack.pop()),
+        fill:q=>{if(state.globalCompositeOperation==='destination-out')cuts.push(...q.ellipses)},
+        drawImage:im=>images.push(im),createLinearGradient:gradient,createRadialGradient:gradient,
+        measureText:()=>({width:10}),
+      }[k]??(()=>{}),
+      set:(o,k,v)=>{o[k]=v;return true}
+    })
+  }
+  globalThis.document={createElement:()=>{const c=surface();return {...c.canvas,cuts:c.canvas.cuts,getContext:()=>c}}}
+  const art={sidereal:'sky',orbits:'brass'}
+  for(const [w,h] of [[1600,900],[390,844]])for(let at=34.1;at<52.8;at+=.1)clock(surface(),view(w,h),at,art)
+  assert.ok(images.includes('brass')&&!images.includes('sky'))
+  const faces=new Set(images.filter(im=>im?.cuts?.length))
+  assert.equal(faces.size,2)
+  for(const {cuts} of faces)assert.deepEqual(cuts,[[0,0,opening,opening]])
+  // The type and the meridian map fit in the opening with room round them.
+  assert.ok(opening>180&&opening<208)
 })
