@@ -17,10 +17,10 @@ assert bar == lead_in == 1.6
 splice = 2.0  # pre-roll borrowed from the November reel
 
 
-def print_take(name, sound):
+def print_take(name, sound, folder=studio):
     print(name, 'duration', round(len(sound)/sr,3), 'peak', round(np.abs(sound).max(),4),
           'rms', round(np.mean(sound**2)**.5,5), flush=True)
-    wavfile.write(studio/(name+'.wav'), sr, sound.astype('f4'))
+    wavfile.write(folder/(name+'.wav'), sr, sound.astype('f4'))
 
 
 def take(name):

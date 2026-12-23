@@ -1,7 +1,7 @@
 // The release has a 32-second lead. Editorial source times, cues and past
 // studies stay on the original clock, including fractional musical downbeats.
 import {execFileSync} from 'node:child_process'
-import {mkdirSync,readFileSync} from 'node:fs'
+import {existsSync,mkdirSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import timings from '../src/previously/times.json' with {type:'json'}
 import article from '../src/previously/article.json' with {type:'json'}
@@ -18,8 +18,12 @@ const preview=site.match(/^working\/(november|december)\/site$/)?.[1]
 export const featureDir=preview?'working/'+preview+'/film':'working/film'
 export const filmFile=join(preview?featureDir:'','AATF-2026-Film.html')
 export const master=join(featureDir,'score.m4a')
-export const credit=(december=false)=>['riemann',...(december?['astra']:[])]
+// Claude's film only needs a line here if it borrows a recording.
+export const credit=(december=false)=>['riemann',
+  ...(december?['astra',...(existsSync('art/opus/credit.txt')?['opus']:[])]:[])]
   .map(name=>readFileSync('art/'+name+'/credit.txt','utf8').trim()).join('\n')
+// Its two typefaces ship only with the chapter that uses them.
+export const typefaces=['caveat','newsreader']
 
 // Use the same inventory for the offline proof and the hosted manifest.
 // All other November images are already present in earlier chapters.

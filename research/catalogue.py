@@ -131,12 +131,17 @@ def compile_outline():
             point['end'] = cursor
         assert cursor-first_second==m['seconds'], month
         m['sequence'] = sequence
+        ballot = {}
         for b in scenes:
             assert b['refs'] and len(set(b['refs'])) == len(b['refs'])
+            option = (b.get('film') or {}).get('option')
             for ref in b['refs']:
                 assert data[ref]['month']==month, (month,ref)
-                assert ref not in assigned, (month, ref)
+                # A film can return to its own story. Both visits carry the
+                # same ballot number, and the catalog counts the story once.
+                assert ref not in assigned or option and ballot.get(ref)==option, (month, ref)
                 assigned[ref] = STAGES[0]
+                ballot[ref] = option
         for ref in m['also']:
             assert ref not in assigned and data[ref]['month']==month, (month, ref)
             assigned[ref] = STAGES[1]

@@ -32,6 +32,7 @@
     "november:guide:check": "npm run review:guide:check -- AATF-2026-November-Scenes.html",
     "december": "node tools/january-reader.mjs --december && npm run check && node tools/overture-package.mjs --december",
     "december:site": "npm run december && REVIEW_OUTPUT=working/december/site node tools/overture-site.mjs --december",
+    "december:sound": "uv run --offline --python 3.10 tools/december-audio/mix.py --guest",
     "december:render": "node --experimental-strip-types tools/december-reel.mjs",
     "december:guide": "npm run review:guide -- december --pdf",
     "december:guide:check": "npm run review:guide:check -- AATF-2026-December-Scenes.html",

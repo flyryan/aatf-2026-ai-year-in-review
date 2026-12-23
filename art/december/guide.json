@@ -107,7 +107,12 @@
   "claude": {
     "at": 3.38,
     "title": "A model from instructions",
-    "detail": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both help users create and revise 3D models. The wedding photo folds into a plane here. Claude’s own film can follow the flight."
+    "detail": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both help users create and revise 3D models. The wedding photo folds into a plane here. Claude’s own film picks it up as it lands."
+  },
+  "opus": {
+    "at": 52,
+    "title": "Fourteen Lines",
+    "detail": "Claude Opus 5.6 had six hours to make this film. In the first eight lines of a sonnet a person gives instructions, and a paper town follows them one word at a time. In the last six Claude answers, from inside the handwriting."
   },
   "pretraining": {
     "at": 4.51,

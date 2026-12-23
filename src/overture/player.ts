@@ -151,8 +151,9 @@ export function player(options:Options){
       else excerpt.clip.sync(time-excerpt.at,playing,render)
     }
     film.frameAt(time,reduced)
+    // A link can ask for a hair less than a cut. The picture rounds up too.
     let idx=cues.length-1
-    while(idx>0&&cues[idx][0]>time)idx--
+    while(idx>0&&cues[idx][0]>time+5e-4)idx--
     if(idx!==cue) {
       cue=idx
       el.setAttribute('aria-label',cues[idx][1])

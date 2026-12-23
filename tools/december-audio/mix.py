@@ -2,8 +2,14 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""Print just December and a through edit. No resampling or fades inside Astra."""
+"""Print just December and a through edit. No resampling or fades inside Astra.
+
+The band's run is kept in Run.wav. To change only Claude's film, print a new
+Sonnet.wav and use --guest. It joins the film to that run and encodes it.
+"""
+from argparse import ArgumentParser
 from pathlib import Path
+import os
 import json
 import sys
 import subprocess
@@ -13,23 +19,31 @@ from shutil import copyfile
 import numpy as np
 from scipy import ndimage
 
-from studio import assets, root, sr, beat, bar, frames, read, splice, studio, take, print_take
+from studio import root, sr, beat, bar, frames, read, splice, studio, take, print_take
+import guest
 from pulse import time, ramp, curve
 from pit import gain
 
 sys.path.append(str(Path(__file__).resolve().parents[1]/'november-audio'))
 from player import splice as packets
 
-sheet = json.loads((assets/'cues.json').read_text())
-start, duration = sheet['start'],sheet['duration']
-at = {e['id']:e['start'] for e in sheet['shots']}
+# The levels below follow the band's clock, which has no pause for the film.
+sheet, at, duration = guest.sheet, guest.played, guest.through
+start = sheet['start']
 assert frames(at['scanner'])-frames(at['astra']) == 36*frames(bar)
 assert frames(at['pretraining']) == 132*frames(bar)
 pre = root/'working/november/review.wav'
 pickup = root/'working/november/audio/December-Pickup.wav'
 concert = root/'working/december/astra/audio/Concert.wav'
-credit = '\n'.join((root/'art'/n/'credit.txt').read_text().strip() for n in ('riemann','astra'))
+# Claude's film only needs a line here if it borrows a recording.
+credits = [root/'art'/n/'credit.txt' for n in ('riemann','astra','opus')]
+credit = '\n'.join(p.read_text().strip() for p in credits if p.parent.name!='opus' or p.exists())
 cmd = ['ffmpeg','-nostdin','-v','error']
+# The web join only finds November's packets with the FFmpeg that made them.
+# uv puts Homebrew's newer one first, so choose the saved copy here.
+saved = root/'working/ffmpeg-9.0.2'
+os.environ['PATH'] = f"{saved/'bin'}{os.pathsep}{os.environ['PATH']}"
+os.environ['DYLD_FALLBACK_LIBRARY_PATH'] = str(saved/'lib')
 
 
 def limiter(x):
@@ -43,7 +57,7 @@ def limiter(x):
     assert np.max(abs(x)) <= .732
 
 
-def assembly():
+def assembly(folder):
     # Keep the full extra four bars as the head of the next edit. Work
     # in chunks to limit memory on machines also rendering the film.
     render = np.zeros((frames(splice+duration+6*bar),2),dtype='f4')
@@ -100,39 +114,64 @@ def assembly():
     limiter(render[b:])
     assert np.array_equal(render[a:b],city[frames(bar):frames(bar)+n])
     print(f'Astra preserved exactly across {n} stereo samples')
-    end = frames(splice+duration)
-    print_take('Next',render[end-2*sr:])
+    print_take('Run',render,folder)
+    return render
+
+
+def prints(run, film, handles, folder, dry):
+    render = guest.insert(run,*guest.load(film,handles),dry=dry)
+    end = frames(splice+sheet['duration'])
+    print_take('Next',render[end-2*sr:],folder)
     chapter = render[:end]
     chapter[-2560:-896] *= ramp(np.linspace(0,1,1664),1,0)[:,None]
     chapter[-896:] = 0
-    print_take('Through',chapter)
+    print_take('Through',chapter,folder)
     solo = chapter[frames(splice):].copy()
     solo[:frames(.031)] *= ramp(time(.031),0,.03)[:,None]
-    print_take('December',solo)
+    print_take('December',solo,folder)
 
 
-def web():
-    target = root/'public/december/review.m4a'
+def web(folder, target):
+    version = subprocess.check_output(['ffmpeg','-version'],text=True).split()[2]
+    assert version.startswith('9.0'), f'FFmpeg {version} can’t match November’s sound. Restore {saved}'
+    length = frames(start+sheet['duration'])
     with TemporaryDirectory(dir=studio) as tmp:
         tmp = Path(tmp)
         original, extension, shared = [tmp/p for p in ('original.m4a','extended.m4a','chapter.m4a')]
         copyfile(root/'public/november/review.m4a',original)
-        subprocess.run([*cmd,'-t',str(start-splice),'-i',str(pre),'-i',str(studio/'Through.wav'),
+        subprocess.run([*cmd,'-t',str(start-splice),'-i',str(pre),'-i',str(folder/'Through.wav'),
             '-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1',
             '-c:a','aac','-profile:a','aac_low','-b:a','128k',str(extension)],check=True)
-        packets(original,extension,shared,[],sr,frames(start+duration),credit,frames(start-.071))
+        packets(original,extension,shared,[],sr,length,credit,frames(start-.071))
         probe = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries',
             'stream=duration_ts,sample_rate,channels:format_tags=comment','-of','json',shared]))
         fmt = probe['streams'][0]
         assert int(fmt['sample_rate'])==sr and fmt['channels']==2
-        assert fmt['duration_ts']==frames(start+duration),fmt
+        assert fmt['duration_ts']==length,fmt
         assert probe['format']['tags']['comment']==credit
         print(f'{shared.stat().st_size} bytes. Verified AAC handoff and credits.')
+        print(target, round(length/sr,3), 'seconds')
         shared.replace(target)
 
 
 if __name__=='__main__':
-    if '--web-only' not in sys.argv:
-        assembly()
-    if '--mix-only' not in sys.argv:
-        web()
+    film,around = guest.default_film()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--guest',action='store_true',help='keep the band’s run and join the film again')
+    parser.add_argument('--mix-only',action='store_true',help='print the WAVs without the web soundtrack')
+    parser.add_argument('--web-only',action='store_true',help='encode the last print')
+    parser.add_argument('--film',type=Path,default=film)
+    parser.add_argument('--handles',type=Path,help='defaults to Handles.wav beside the film, if there is one')
+    parser.add_argument('--dry',action='store_true',help='leave the hall out after the band’s last note')
+    parser.add_argument('--proof',type=Path,help='print everything in this folder and leave the film alone')
+    args = parser.parse_args()
+    folder = args.proof or studio
+    folder.mkdir(parents=True,exist_ok=True)
+    if not args.web_only:
+        handles = args.handles or args.film.with_name(around.name)
+        if not args.film.exists():
+            raise SystemExit(f'Print Claude’s film first. {args.film} is missing')
+        run = read(studio/'Run.wav',2) if args.guest else assembly(folder)
+        prints(run,args.film,handles if handles.exists() else None,folder,args.dry)
+    if not args.mix_only:
+        web(folder,folder/'review.m4a' if args.proof else root/'public/december/review.m4a')

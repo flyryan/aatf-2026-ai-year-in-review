@@ -1,0 +1,11 @@
+{
+  "prompt": "Use: one finished 2D hand-inked cel for an animated feature film. Repose the EXACT character from reference 1 and reference 2. This is the same drawing of the same skunk by the same animator on the next page of the scene. He must be indistinguishable from the references.\n\nIdentity, copy precisely: black and white skunk; three-part swept white quiff with crisp points; two small round dark ears with brown inner fur; white almond patches around both eyes; large glossy dark brown eyes with one round white highlight and an amber glint; short dark eyebrows; three small lashes; big shiny black nose; full cream cheeks with pointed fur tufts; charcoal arms and small rounded black paws with three short fingers and a thumb; silver circuit-board traces with little ring ends on the forearms, sleeve, back and the huge curled white-striped tail; cream belly; red bandana with a pointed front and a knot with two tails at his left shoulder. Same head-to-body proportions, same confident dark ink outline, same soft gouache shading, warm lamp light from the upper left, cool blue rim light from the right.\n\nPose: he looks far UP in wonder at something enormous towering over him at the upper left. Head tipped back, seen a little from below, so the muzzle and nose point to the upper left and the white throat fur shows above the red bandana. Pupils high in the eyes, eyelids wide open, eyebrows raised, mouth in a small soft round \"oh\" with only a dark interior, no teeth. The quiff falls back a little. Both forearms rest folded in front of him at the bottom edge, one paw lifted slightly off the other.\n\nBackground: true transparent alpha everywhere around him. No desk, no room, no cast shadow on the ground, no glow, no text, no border, no sparkles, no motion lines. Whole figure including the entire tail and both ears inside the frame with a margin. The bottom of his torso may end in a clean straight horizontal edge, as if a desk hides the rest. Do not change his design, do not simplify, do not add clothing, no 3D render look, no photorealism.",
+  "refs": [
+    "reference/opus-skunky-0.png",
+    "reference/opus-skunky-1.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1600
+}

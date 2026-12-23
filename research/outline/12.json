@@ -330,13 +330,28 @@
       }
     },
     {
+      "title": "Claude Opus 5.6 made a film from a sonnet",
+      "copy": "AATF gave the model six hours to make a short film. It wrote a sonnet. In the first eight lines a person gives instructions, and a paper town does what each word says. In the last six Claude answers. Up close, the whole town is made of lines people have written about hills, homes and rain.",
+      "refs": [
+        "claude56"
+      ],
+      "film": {
+        "order": 23,
+        "option": 3,
+        "seconds": 56,
+        "line": "Claude Opus 5.6 was given 6 hours to make this sequence on its own.",
+        "move": "A pencil writes instructions and a paper town builds itself, one word at a time. Then the camera finds that every surface is handwriting.",
+        "sound": "One note for each syllable of a sonnet. The last note is missing."
+      }
+    },
+    {
       "title": "Anthropic restricted help with pretraining large language models in Opus 5.6",
       "copy": "On December 18 Anthropic announced a new restriction. With Opus 5.6 it began blocking assistance with research on pretraining large language models. This applies to one stage of model development. General coding, fine-tuning and most other machine learning work remain available.",
       "refs": [
         "pretraining"
       ],
       "film": {
-        "order": 23,
+        "order": 24,
         "option": 32,
         "seconds": 7,
         "line": "Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.",
@@ -351,7 +366,7 @@
         "speed-limit"
       ],
       "film": {
-        "order": 24,
+        "order": 25,
         "option": 5,
         "seconds": 6,
         "line": "Anthropic gave its safety researchers a 14-day head start with a new model.",
@@ -366,7 +381,7 @@
         "voyager"
       ],
       "film": {
-        "order": 25,
+        "order": 26,
         "option": 1,
         "seconds": 10,
         "line": "OpenAI’s Voyager gave select partners early access to GPT-Ada.",
@@ -381,7 +396,7 @@
         "ada-cosmos"
       ],
       "film": {
-        "order": 26,
+        "order": 27,
         "option": 47,
         "seconds": 6,
         "line": "GPT-Ada helped physicists model an accelerating universe.",
@@ -395,7 +410,7 @@
   "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe.",
   "caption": "Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.",
   "spot": "m111",
-  "seconds": 240,
+  "seconds": 296,
   "montage": true,
   "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies.",
   "direction": "Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still.",

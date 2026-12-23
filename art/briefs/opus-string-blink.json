@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: the in-between cel of a blink in a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing at the same size, in the same place, line for line, with ONE change: both of his eyes are closed in a soft, natural blink.\n\nThe closed eyes: each upper lid has come down over the eye and is painted in the same white fur as the patch around it, with the same soft gouache shading. The lid meets the cheek in one relaxed downward-curving dark ink line, slightly thicker at the outer corner, with the same three small lashes there. No iris, no pupil, no highlight visible. The eyebrows stay where they are, a touch lower at most.\n\nEverything else is untouched: mouth, nose, cheeks, quiff, ears, bandana, arms, paws, prop, tail, circuit traces, outline weight, colours and light. Same framing, same scale, same margins, same true transparent alpha around him. No shadow, no glow, no text, no border, no new detail.",
+  "refs": [
+    "masters/opus-string-a.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1600
+}

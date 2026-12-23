@@ -1,11 +1,13 @@
 import {type C,type Art,stage} from './stage.ts'
-import {loadCels,scene} from '../overture/stream.ts'
+import {loadCels,scene,streaming} from '../overture/stream.ts'
 import {November} from '../november/reel.ts'
-import {start,at} from './timing.ts'
-import {groups,stock} from './media.ts'
+import {start,at,cutAt,land} from './timing.ts'
+import {groups,stock,folio,faces} from './media.ts'
 import {type Shot,project,layer} from './projection.ts'
 import {opening} from './opening.ts'
 import {Insert} from './feature.ts'
+import {Guest} from './guest.ts'
+import {Opus} from '../opus/film.ts'
 import {constants,jalapeno} from './measure.ts'
 import {lyria} from './music.ts'
 import {agents,glaze,forget} from './windows.ts'
@@ -17,14 +19,17 @@ import {pretraining} from './railway.ts'
 import {voyager} from './voyager.ts'
 import {cosmos,develop,clearDisks} from './universe.ts'
 
+const lettering=async()=>{await Promise.all(faces.map(f=>document.fonts.load(f)))}
 export async function plates():Promise<Art>{
   const images=await Promise.all(Object.entries(groups).map(([path,keys])=>loadCels(path,keys)))
+  if(!streaming)await lettering()
   return Object.assign({},...images)
 }
 
 export class December{
   private c:C
   private insert:Insert
+  private guest:Guest
   private joining=false
   private next=layer()
   private shots:Shot[]
@@ -36,16 +41,17 @@ export class December{
   constructor(private canvas:HTMLCanvasElement,private previous:November,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.insert=new Insert(a)
+    this.guest=new Guest(a,(frame,art)=>new Opus(frame,art))
     this.shots=[
       ['scanner',this.insert.scanner,0],['constants',constants,.19],['jalapeno',jalapeno,.2],
       ['lyria',lyria,.18],['agents',agents,.22],['espresso',espresso,.21],
       ['grants',grants,.184],['oversight',oversight,.205],['bsd',bsd,.19],
-      ['wedding',wedding,.22],['pretraining',pretraining,.21],['voyager',voyager,.205],['cosmos',cosmos,.24]
+      ['wedding',wedding,.22],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24]
     ]
     for(const item of stock){
       const pictures=item.names.map(n=>a[n])
       if(pictures.some(el=>!el))throw Error('Missing December art at '+item.start)
-      scene(start+item.start,pictures)
+      scene(start+item.start,pictures,item.names===folio?lettering:undefined)
     }
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
@@ -54,27 +60,35 @@ export class December{
     this.previous.prepareNext(time)
     const t=time-start
     this.insert.ahead(t,this.canvas.width,this.canvas.height)
+    this.guest.ahead(t,this.canvas.width,this.canvas.height)
     if(t>=at.agents-2.1&&t<=at.espresso+.4)glaze()
     else forget()
     if(t>=at.cosmos-3)develop()
     else clearDisks()
   }
   frameAt(time:number,low=false){
-    const t=time-start
+    const t=land(time-start)
     if(t<0){
       this.joining=t>=-1
       this.insert.release()
+      this.guest.release()
       this.previous.frameAt(time,low)
       return
     }
     if(t>1.2)this.joining=false
     if(t<at.astra-4||t>at.constants+.6)this.insert.release()
+    this.guest.settle(t)
     const {width:w,height:h}=this.canvas,c=this.c
     const s=stage(c,w,h,t,this.a,low)
     c.save()
-    if(t<at.astra)opening(s,this.joining,this.insert.draw)
-    else if(t<at.scanner)this.insert.draw(s)
-    else project(s,this.shots,()=>this.next(w,h))
+    const cut=cutAt(t)
+    if(cut==='opening')opening(s,this.joining,this.insert.draw)
+    else if(cut==='astra')this.insert.draw(s)
+    else if(cut==='opus')this.guest.draw(s)
+    else{
+      project(s,this.shots,()=>this.next(w,h))
+      if(t>=at.pretraining)this.guest.handOver(s)
+    }
     c.restore()
   }
 }

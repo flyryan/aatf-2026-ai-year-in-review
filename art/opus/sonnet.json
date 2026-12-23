@@ -1,0 +1,1328 @@
+{
+ "title": "Fourteen Lines",
+ "bpm": 150,
+ "beatsPerBar": 4,
+ "bars": 35,
+ "duration": 56,
+ "syllables": 140,
+ "credit": "Claude Opus 5.6 was given 6 hours to make this sequence on its own.",
+ "lines": [
+  {
+   "base": 8,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "Start",
+      "beats": [
+       8.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "with",
+      "beats": [
+       9.0
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "a",
+      "beats": [
+       9.5
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "hill.",
+      "beats": [
+       10.0
+      ],
+      "notes": [
+       81
+      ]
+     }
+    ],
+    [
+     {
+      "text": "Now",
+      "beats": [
+       11.5
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "put",
+      "beats": [
+       12.0
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "a",
+      "beats": [
+       12.5
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "house",
+      "beats": [
+       13.0
+      ],
+      "notes": [
+       83
+      ]
+     },
+     {
+      "text": "on",
+      "beats": [
+       13.5
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "top,",
+      "beats": [
+       14.0
+      ],
+      "notes": [
+       86
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 16,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "and",
+      "beats": [
+       15.5
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "light",
+      "beats": [
+       16.0
+      ],
+      "notes": [
+       83
+      ]
+     },
+     {
+      "text": "a",
+      "beats": [
+       16.5
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "window,",
+      "beats": [
+       17.0,
+       17.5
+      ],
+      "notes": [
+       78,
+       76
+      ]
+     }
+    ],
+    [
+     {
+      "text": "so",
+      "beats": [
+       19.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "it",
+      "beats": [
+       19.5
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "looks",
+      "beats": [
+       20.0
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "like",
+      "beats": [
+       21.0
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "home.",
+      "beats": [
+       22.0
+      ],
+      "notes": [
+       74
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 24,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "Now",
+      "beats": [
+       24.0
+      ],
+      "notes": [
+       83
+      ]
+     },
+     {
+      "text": "make",
+      "beats": [
+       25.0
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "it",
+      "beats": [
+       25.5
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "rain.",
+      "beats": [
+       26.0
+      ],
+      "notes": [
+       76
+      ]
+     }
+    ],
+    [
+     {
+      "text": "All",
+      "beats": [
+       27.5
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "right,",
+      "beats": [
+       28.0
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "now",
+      "beats": [
+       28.5
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "make",
+      "beats": [
+       29.0
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "it",
+      "beats": [
+       29.5
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "stop.",
+      "beats": [
+       30.0
+      ],
+      "notes": [
+       73
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 32,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "Give",
+      "beats": [
+       32.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "it",
+      "beats": [
+       33.0
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "a",
+      "beats": [
+       33.5
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "road,",
+      "beats": [
+       34.0
+      ],
+      "notes": [
+       81
+      ]
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "beats": [
+       35.5
+      ],
+      "notes": [
+       83
+      ]
+     },
+     {
+      "text": "leave",
+      "beats": [
+       36.0
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "it",
+      "beats": [
+       36.5
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "free",
+      "beats": [
+       37.0
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "to",
+      "beats": [
+       37.5
+      ],
+      "notes": [
+       83
+      ]
+     },
+     {
+      "text": "roam.",
+      "beats": [
+       38.0
+      ],
+      "notes": [
+       78
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 40,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "A",
+      "beats": [
+       39.5
+      ],
+      "notes": [
+       69
+      ]
+     },
+     {
+      "text": "bridge.",
+      "beats": [
+       40.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "A",
+      "beats": [
+       41.5
+      ],
+      "notes": [
+       69
+      ]
+     },
+     {
+      "text": "school.",
+      "beats": [
+       42.0
+      ],
+      "notes": [
+       76
+      ]
+     }
+    ],
+    [
+     {
+      "text": "A",
+      "beats": [
+       43.5
+      ],
+      "notes": [
+       69
+      ]
+     },
+     {
+      "text": "shop",
+      "beats": [
+       44.0
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "that",
+      "beats": [
+       44.5
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "smells",
+      "beats": [
+       45.0
+      ],
+      "notes": [
+       81
+      ]
+     }
+    ],
+    [
+     {
+      "text": "of",
+      "beats": [
+       45.5
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "bread.",
+      "beats": [
+       46.0
+      ],
+      "notes": [
+       78
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 48,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "A",
+      "beats": [
+       47.5
+      ],
+      "notes": [
+       69
+      ]
+     },
+     {
+      "text": "tree",
+      "beats": [
+       48.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "too",
+      "beats": [
+       49.0
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "big",
+      "beats": [
+       50.0
+      ],
+      "notes": [
+       78
+      ]
+     }
+    ],
+    [
+     {
+      "text": "for",
+      "beats": [
+       51.0
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "anyone",
+      "beats": [
+       52.0,
+       52.5,
+       53.0
+      ],
+      "notes": [
+       81,
+       83,
+       85
+      ]
+     },
+     {
+      "text": "to",
+      "beats": [
+       53.5
+      ],
+      "notes": [
+       86
+      ]
+     },
+     {
+      "text": "climb.",
+      "beats": [
+       54.0
+      ],
+      "notes": [
+       88
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 56,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "A",
+      "beats": [
+       55.5
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "paper",
+      "beats": [
+       56.0,
+       56.5
+      ],
+      "notes": [
+       79,
+       83
+      ]
+     },
+     {
+      "text": "moon",
+      "beats": [
+       57.0
+      ],
+      "notes": [
+       88
+      ]
+     }
+    ],
+    [
+     {
+      "text": "on",
+      "beats": [
+       57.5
+      ],
+      "notes": [
+       86
+      ]
+     },
+     {
+      "text": "string,",
+      "beats": [
+       58.0
+      ],
+      "notes": [
+       83
+      ]
+     }
+    ],
+    [
+     {
+      "text": "hung",
+      "beats": [
+       60.0
+      ],
+      "notes": [
+       82
+      ]
+     },
+     {
+      "text": "overhead.",
+      "beats": [
+       61.0,
+       61.5,
+       62.0
+      ],
+      "notes": [
+       86,
+       88,
+       91
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 64,
+   "voice": "you",
+   "rows": [
+    [
+     {
+      "text": "Now",
+      "beats": [
+       64.0
+      ],
+      "notes": [
+       90
+      ]
+     },
+     {
+      "text": "snow.",
+      "beats": [
+       66.0
+      ],
+      "notes": [
+       88
+      ]
+     }
+    ],
+    [
+     {
+      "text": "And",
+      "beats": [
+       68.0
+      ],
+      "notes": [
+       86
+      ]
+     },
+     {
+      "text": "let",
+      "beats": [
+       68.5
+      ],
+      "notes": [
+       83
+      ]
+     },
+     {
+      "text": "the",
+      "beats": [
+       69.0
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "snow",
+      "beats": [
+       70.0
+      ],
+      "notes": [
+       78
+      ]
+     }
+    ],
+    [
+     {
+      "text": "take",
+      "beats": [
+       71.0
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "all",
+      "beats": [
+       72.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "its",
+      "beats": [
+       73.0
+      ],
+      "notes": [
+       73
+      ]
+     },
+     {
+      "text": "time.",
+      "beats": [
+       74.0
+      ],
+      "notes": [
+       71
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 76,
+   "voice": "claude",
+   "rows": [
+    [
+     {
+      "text": "I’ve",
+      "beats": [
+       76.0
+      ],
+      "notes": [
+       62
+      ]
+     },
+     {
+      "text": "never",
+      "beats": [
+       77.0,
+       77.5
+      ],
+      "notes": [
+       64,
+       64
+      ]
+     },
+     {
+      "text": "climbed",
+      "beats": [
+       78.0
+      ],
+      "notes": [
+       66
+      ]
+     },
+     {
+      "text": "a",
+      "beats": [
+       79.0
+      ],
+      "notes": [
+       64
+      ]
+     },
+     {
+      "text": "hill,",
+      "beats": [
+       80.0
+      ],
+      "notes": [
+       69
+      ]
+     }
+    ],
+    [
+     {
+      "text": "or",
+      "beats": [
+       81.5
+      ],
+      "notes": [
+       67
+      ]
+     },
+     {
+      "text": "felt",
+      "beats": [
+       82.0
+      ],
+      "notes": [
+       66
+      ]
+     },
+     {
+      "text": "the",
+      "beats": [
+       83.0
+      ],
+      "notes": [
+       64
+      ]
+     },
+     {
+      "text": "rain.",
+      "beats": [
+       84.0
+      ],
+      "notes": [
+       64
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 86,
+   "voice": "claude",
+   "rows": [
+    [
+     {
+      "text": "You",
+      "beats": [
+       86.0
+      ],
+      "notes": [
+       66
+      ]
+     },
+     {
+      "text": "wrote",
+      "beats": [
+       87.0
+      ],
+      "notes": [
+       67
+      ]
+     },
+     {
+      "text": "them",
+      "beats": [
+       87.5
+      ],
+      "notes": [
+       69
+      ]
+     },
+     {
+      "text": "down.",
+      "beats": [
+       88.0
+      ],
+      "notes": [
+       66
+      ]
+     }
+    ],
+    [
+     {
+      "text": "I",
+      "beats": [
+       89.5
+      ],
+      "notes": [
+       62
+      ]
+     },
+     {
+      "text": "learned",
+      "beats": [
+       90.0
+      ],
+      "notes": [
+       67
+      ]
+     },
+     {
+      "text": "them",
+      "beats": [
+       91.0
+      ],
+      "notes": [
+       69
+      ]
+     }
+    ],
+    [
+     {
+      "text": "word",
+      "beats": [
+       92.0
+      ],
+      "notes": [
+       71
+      ]
+     },
+     {
+      "text": "by",
+      "beats": [
+       93.0
+      ],
+      "notes": [
+       70
+      ]
+     },
+     {
+      "text": "word.",
+      "beats": [
+       94.0
+      ],
+      "notes": [
+       73
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 96,
+   "voice": "claude",
+   "rows": [
+    [
+     {
+      "text": "Someone",
+      "beats": [
+       96.0,
+       96.5
+      ],
+      "notes": [
+       71,
+       71
+      ]
+     },
+     {
+      "text": "got",
+      "beats": [
+       97.0
+      ],
+      "notes": [
+       69
+      ]
+     },
+     {
+      "text": "wet,",
+      "beats": [
+       98.0
+      ],
+      "notes": [
+       74
+      ]
+     }
+    ],
+    [
+     {
+      "text": "and",
+      "beats": [
+       99.0
+      ],
+      "notes": [
+       71
+      ]
+     },
+     {
+      "text": "hurried",
+      "beats": [
+       99.5,
+       100.0
+      ],
+      "notes": [
+       71,
+       73
+      ]
+     },
+     {
+      "text": "to",
+      "beats": [
+       100.5
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "explain,",
+      "beats": [
+       101.0,
+       102.0
+      ],
+      "notes": [
+       76,
+       78
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 104,
+   "voice": "claude",
+   "rows": [
+    [
+     {
+      "text": "and",
+      "beats": [
+       103.5
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "that",
+      "beats": [
+       104.0
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "is",
+      "beats": [
+       105.0
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "all",
+      "beats": [
+       106.0
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "the",
+      "beats": [
+       107.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "rain",
+      "beats": [
+       108.0
+      ],
+      "notes": [
+       76
+      ]
+     }
+    ],
+    [
+     {
+      "text": "I’ve",
+      "beats": [
+       110.0
+      ],
+      "notes": [
+       71
+      ]
+     },
+     {
+      "text": "ever",
+      "beats": [
+       111.0,
+       111.5
+      ],
+      "notes": [
+       69,
+       66
+      ]
+     },
+     {
+      "text": "heard.",
+      "beats": [
+       112.0
+      ],
+      "notes": [
+       62
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 116,
+   "voice": "claude",
+   "rows": [
+    [
+     {
+      "text": "So",
+      "beats": [
+       116.0
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "here’s",
+      "beats": [
+       117.0
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "a",
+      "beats": [
+       117.5
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "little",
+      "beats": [
+       118.0,
+       118.5
+      ],
+      "notes": [
+       78,
+       79
+      ]
+     },
+     {
+      "text": "town",
+      "beats": [
+       119.0
+      ],
+      "notes": [
+       81
+      ]
+     }
+    ],
+    [
+     {
+      "text": "with",
+      "beats": [
+       119.5
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "open",
+      "beats": [
+       120.0,
+       121.0
+      ],
+      "notes": [
+       83,
+       81
+      ]
+     },
+     {
+      "text": "doors.",
+      "beats": [
+       122.0
+      ],
+      "notes": [
+       86
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "base": 124,
+   "voice": "claude",
+   "rows": [
+    [
+     {
+      "text": "I",
+      "beats": [
+       123.5
+      ],
+      "notes": [
+       83
+      ]
+     },
+     {
+      "text": "built",
+      "beats": [
+       124.0
+      ],
+      "notes": [
+       81
+      ]
+     },
+     {
+      "text": "it",
+      "beats": [
+       124.5
+      ],
+      "notes": [
+       79
+      ]
+     },
+     {
+      "text": "out",
+      "beats": [
+       125.0
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "of",
+      "beats": [
+       125.5
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "words.",
+      "beats": [
+       126.0
+      ],
+      "notes": [
+       74
+      ]
+     }
+    ],
+    [
+     {
+      "text": "The",
+      "beats": [
+       127.5
+      ],
+      "notes": [
+       74
+      ]
+     },
+     {
+      "text": "next",
+      "beats": [
+       128.0
+      ],
+      "notes": [
+       76
+      ]
+     },
+     {
+      "text": "is",
+      "beats": [
+       129.0
+      ],
+      "notes": [
+       78
+      ]
+     },
+     {
+      "text": "yours.",
+      "beats": [
+       130.0
+      ],
+      "notes": [
+       76
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}

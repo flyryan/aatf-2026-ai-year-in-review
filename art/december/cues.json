@@ -2,16 +2,10 @@
   "start": 1540,
   "bpm": 150,
   "beats": 4,
-  "bars": 150,
-  "duration": 240,
+  "bars": 185,
+  "duration": 296,
   "through": "2026-12-21",
   "slots": [
-    {
-      "id": "opus",
-      "after": "claude",
-      "before": "pretraining",
-      "maxSeconds": 60
-    },
     {
       "id": "late",
       "after": "cosmos",
@@ -219,9 +213,18 @@
       "hold": 3.38
     },
     {
-      "id": "pretraining",
+      "id": "opus",
       "start": 211.2,
       "bar": 132,
+      "bars": 35,
+      "option": 3,
+      "day": "21",
+      "hold": 52
+    },
+    {
+      "id": "pretraining",
+      "start": 267.2,
+      "bar": 167,
       "bars": 4,
       "option": 32,
       "day": "21",
@@ -229,8 +232,8 @@
     },
     {
       "id": "wait",
-      "start": 217.6,
-      "bar": 136,
+      "start": 273.6,
+      "bar": 171,
       "bars": 4,
       "option": 5,
       "day": "21",
@@ -238,8 +241,8 @@
     },
     {
       "id": "voyager",
-      "start": 224,
-      "bar": 140,
+      "start": 280,
+      "bar": 175,
       "bars": 6,
       "option": 1,
       "day": "21",
@@ -247,8 +250,8 @@
     },
     {
       "id": "cosmos",
-      "start": 233.6,
-      "bar": 146,
+      "start": 289.6,
+      "bar": 181,
       "bars": 4,
       "option": 47,
       "day": "21",

@@ -3,7 +3,7 @@ import {observatory} from '../src/october/art.ts'
 import take from '../art/riemann/numberphile.json' with {type:'json'}
 import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
-import {releasePage,featureDir,filmFile,joinScore,master,pages,filmCover,novemberMedia,credit} from './previously-film.mjs'
+import {releasePage,featureDir,filmFile,joinScore,master,pages,filmCover,novemberMedia,credit,typefaces} from './previously-film.mjs'
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
@@ -42,8 +42,9 @@ const names=astra?[...media('overture').filter(path=>!path.endsWith('.m4a')),...
 if(latest==='october')names.push(...observatory.map(name=>'riemann/'+name+'.webp'))
 if(latest==='november'||latest==='december')names.push(...await novemberMedia())
 if(latest==='december'){
-  const {strips,spares,listens}=await import('../src/december/media.ts')
-  names.push(...[...strips,...spares].map(n=>'astra/'+n+'.webp'),...listens.map(n=>'astra/'+n))
+  const {strips,spares,listens,pages:sheets}=await import('../src/december/media.ts')
+  names.push(...[...strips,...spares].map(n=>'astra/'+n+'.webp'),...listens.map(n=>'astra/'+n),
+    ...sheets.map(n=>'opus/'+n+'.webp'))
 }
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
@@ -63,7 +64,7 @@ const css=html.match(/<link rel="stylesheet" crossorigin href="([^"]+)">/)
 if(!js||!css)throw new Error('Film entry point missing')
 const style=read(css[1]).replace(/url\(["']?(?:\.\.\/|\/)(fonts\/[\w.-]+)["']?\)/g,(_,path)=>'url('+inline(path)+')')
 const main=read(js[1]).replace(/<\/script/gi,'<\\/script')
-const license=['node_modules/three/LICENSE','public/fonts/work.txt','public/fonts/jetbrains.txt'].map(n=>readFileSync(n,'utf8'))
+const license=['node_modules/three/LICENSE',...['work','jetbrains',...(latest==='december'?typefaces:[])].map(n=>'public/fonts/'+n+'.txt')].map(n=>readFileSync(n,'utf8'))
 if(latest==='november'||latest==='december')license.push(credit(latest==='december'))
 const doc=html.replace(js[0],'').replace(css[0],()=>'<style>'+style+'</style>')
   .replace(/\.\/(brand\/[\w.-]+)/g,(_,path)=>inline(path))

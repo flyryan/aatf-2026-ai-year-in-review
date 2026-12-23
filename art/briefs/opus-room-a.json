@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: one finished painted background plate for a 2D animated feature film. No characters.\n\nReference 1 is the approved plate of an animator's studio at night: green banker's lamp on a jointed arm at the left, a wooden pot of pencils, loose paper, a warm wooden desk, tall window frames with a blurred rainy blue city and round bokeh lights behind. Paint the SAME room, by the same painter, from the same direction, with the camera pulled back and raised a little so that much more of the empty desk top in front of us is seen.\n\nKeep exactly: the lamp design and its green enamel shade, its warm pool of light, the pot of pencils, the window frames, the colours, the dark ink outlines on the props, the soft gouache texture, the blurred city.\n\nLayout, 16:9: the window and the city fill the upper half. The back edge of the desk runs across the picture just below the middle and slopes gently down to the right. Below it the bare wooden desk top fills the WHOLE lower half, edge to edge, all the way to the bottom of the picture, with long quiet wood grain, brighter and warmer at the left under the lamp and falling into soft blue shadow at the right. The lamp stands at the far left with its base on the desk near the back edge, its shade reaching in at the top left. The pot of pencils stands beside it at the left edge.\n\nThe middle and the right of the desk are completely empty: no paper, no pencils, no books, nothing.\n\nNo character, no animal, no people, no text, no signs, no border, no watermark, no photorealism, no 3D render look.",
+  "refs": [
+    "reference/opus-room.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "2K",
+  "transparent": false,
+  "width": 2400
+}
