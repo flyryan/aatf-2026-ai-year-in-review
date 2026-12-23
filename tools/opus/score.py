@@ -40,6 +40,7 @@ faders = {
 corners = [(-4, -20), (6, -20), (10, -17), (26, -16), (56, -18), (76, -20), (95, -18), (104, -18), (112, -17),
            (120, -17), (126, -20), (136, -17), (140, -14)]
 hall = {"First": .42, "Town": .46, "Answer": .40, "Doors": .52}
+tune = {"before": 5601, "choke": 5602, "after": 5603}       # the dice for each part of the lead
 
 
 def job(name):
@@ -49,21 +50,22 @@ def job(name):
     import orchestra
     if name == "effects":
         return foley.perform()
-    if name in ("before", "choke", "after"):
-        p = lead.Lead({"before": 5601, "choke": 5602, "after": 5603}[name])
+    if name in tune:
+        p = lead.Lead(tune[name])
         getattr(lead, name)(p)
         return (p.dry if name == "choke" else p.hall(level=.40)), p.hammers
     return orchestra.perform(name).hall(level=hall[name])
 
 
 def soften(x):
-    """Round off the paper and pencil transients, which poke further out than their loudness says."""
+    """Round off the paper and pencil transients, which poke further out than their
+    loudness says. A gain curve, so room.py can use it on one sound at a time."""
     peak = ndimage.maximum_filter1d(np.abs(x).max(axis=1), frames(.004))
     t = (np.arange(0, len(x)/sr+.01, .005)-pre)/beat
     most = np.interp(np.arange(len(x))/sr, (t*beat)+pre, gain(curve(t, corners)))
     # Three to one above the corner, so the big ones are still the big ones.
     g = np.minimum(1., (np.maximum(peak, 1e-9)/most)**(-2/3))
-    return x*ndimage.uniform_filter1d(g, frames(.003))[:, None]
+    return ndimage.uniform_filter1d(g, frames(.003))[:, None]
 
 
 def silence():
@@ -80,6 +82,13 @@ def ride(x, knots):
     t = np.arange(0, len(x)/sr+.01, .005)
     level = gain(curve((t-pre)/beat, knots))
     return x*np.interp(np.arange(len(x))/sr, t, level)[:, None]
+
+
+def channel(name, x):
+    """One stem through its strip. Rumble goes out causally, so nothing rings
+    backwards into the silence."""
+    low = signal.butter(2, 30, fs=sr, btype="highpass", output="sos")
+    return ride(signal.sosfilt(low, x, axis=0), faders[name])
 
 
 def loudness(x):
@@ -134,18 +143,16 @@ def main():
     with ProcessPoolExecutor(4) as pool:
         take = dict(zip(names, pool.map(job, names)))
     print(f"Performed in {clock.time()-start:.0f} s", flush=True)
-    save(parts/"Hammers.wav", sum(take[k][1] for k in ("before", "choke", "after")))
-    take.update({k: take[k][0] for k in ("before", "choke", "after")})
+    save(parts/"Hammers.wav", sum(take[k][1] for k in tune))
+    take.update({k: take[k][0] for k in tune})
     shut = silence()
     stems = {
         "Lead": take["before"]*shut+take["choke"]+take["after"],
         "Band": take["First"]*shut+take["Town"]+take["Answer"]+take["Doors"],
         "Effects": take["effects"][0]*shut+take["effects"][1],
     }
-    # Rumble goes out causally, so nothing rings backwards into the silence.
-    low = signal.butter(2, 30, fs=sr, btype="highpass", output="sos")
-    stems = {k: ride(signal.sosfilt(low, x, axis=0), faders[k]) for k, x in stems.items()}
-    stems["Effects"] = soften(stems["Effects"])
+    stems = {k: channel(k, x) for k, x in stems.items()}
+    stems["Effects"] = stems["Effects"]*soften(stems["Effects"])
     raw = sum(stems.values())
     level = LEVEL
     if "--level" in sys.argv:

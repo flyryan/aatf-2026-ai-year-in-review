@@ -340,6 +340,15 @@ def puff(s, e):
         s.put(e["beat"]+late, steam, e["gain"]+level, e["pan"]+.06*j, .5, .3, anchor=.06)
 
 
+def splash(rng):
+    """One drop of the shower landing."""
+    k = frames(rng.uniform(.006, .022))
+    f = rng.uniform(900, 3800)
+    w = rng.normal(size=k)*np.exp(-np.arange(k)/(k*.25))
+    r = np.arange(k)/sr
+    return .5*np.sin(2*np.pi*f*r)*np.exp(-r/.003)+.35*np.diff(w, prepend=0)+.4*np.sin(2*np.pi*f*.22*r)*np.exp(-r/.006)
+
+
 def rain(s, e):
     """An ordinary shower on an ordinary sheet of paper. Cut, not faded."""
     length = (e["to"]-e["beat"])*beat
@@ -351,11 +360,7 @@ def rain(s, e):
     while q < length:
         u = q/length
         q += s.rng.exponential(1/(60+190*u))
-        k = frames(s.rng.uniform(.006, .022))
-        f = s.rng.uniform(900, 3800)
-        w = s.rng.normal(size=k)*np.exp(-np.arange(k)/(k*.25))
-        r = np.arange(k)/sr
-        x = .5*np.sin(2*np.pi*f*r)*np.exp(-r/.003)+.35*np.diff(w, prepend=0)+.4*np.sin(2*np.pi*f*.22*r)*np.exp(-r/.006)
+        x = splash(s.rng)
         put(taps, q, x, .3*np.exp(s.rng.normal(0, .7)), float(s.rng.uniform(-.95, .95)))
     grow = curve(t/length, [(0, .5), (.25, .72), (.6, .9), (1, 1.15)])[:, None]
     x = (sky/np.sqrt((sky**2).mean())+1.15*taps/np.sqrt((taps**2).mean()))*grow
@@ -815,10 +820,11 @@ PLAY = {f.__name__: f for f in (plane, touch, handle, unfold, words, hill, drop,
 PLAY["open"] = open_door
 
 
-def perform(only=None):
-    s = Sheet()
+def perform(only=None, cues=None, sheet=None):
+    """Play the film's effects sheet, some of it by name, or another sheet of cues."""
+    s = sheet or Sheet()
     s.count = s.count_page = s.count_open = s.count_key = 0
-    for i, e in enumerate(events()):
+    for e in cues or events():
         # Each event has its own dice, so one edit never changes another sound.
         s.rng = np.random.default_rng([5600, sum(map(ord, e["name"])), round(e["beat"]*100)+400])
         if only and e["name"] not in only:
