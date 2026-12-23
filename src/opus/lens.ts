@@ -199,7 +199,7 @@ export class Lens{
   compile(go:(scene:Scene,camera:OrthographicCamera,to:WebGLRenderTarget|null)=>void){
     for(const m of Object.values(this.passes)){this.pass.material=m;go(this.scene,this.camera,m===this.passes.grade?null:this.soft)}
   }
-  finish(look:Look,frame:number){
+  finish(look:Look,frame:number,to:WebGLRenderTarget|null=null){
     const {shade,down,halve,blur,grade}=this.passes,{width:w,height:h}=this.stage
     for(const m of [shade,halve,blur,grade])m.uniforms.texel.value.set(1/w,1/h)
     shade.uniforms.reach.value=look.reach
@@ -217,7 +217,7 @@ export class Lens{
     grade.uniforms.look.value.set(look.bloom,look.colour,look.edge,look.open)
     grade.uniforms.tint.value.copy(look.tint)
     grade.uniforms.frame.value=frame;grade.uniforms.plain.value=look.plain??0
-    this.run(grade,null)
+    this.run(grade,to)
   }
   dispose(){
     this.stage.depthTexture?.dispose()

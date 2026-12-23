@@ -23,10 +23,33 @@ const limit=master?1e9:1920*1200
 // asks for, drawn once it is there and all the words are down.
 const cards=[[0,3.3],[4.2,7.4],[8,15.2],[16,22.9],[24,28],[30,31.2],[32,39.2],[40,41.4],[42,43.4],[44,47],[48,55.2],[56,63],
   [64,75.4],[76,85.2],[86,95],[96,101],[103.2,111.4],[116,123.2],[123.6,130.9],[133.6,136.9]]
-const card=(b:number)=>cards.findLast(([from])=>b>=from)![1]
+export const card=(b:number)=>cards.findLast(([from])=>b>=from)![1]
 
 // His parts from the opening, and the drawings made for this film.
 const cels=['head','tail','torso','awe','string','offer','blink']
+
+// The studio, with Skunky in it, for one camera. It goes behind the paper, and
+// it fades while only the writing is left. Says how far that has gone.
+export function studio(g:C,art:Art,b:number,{view:v,frame,shot}:ReturnType<typeof view>,low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width){
+  const {width:w,height:h}=g.canvas,dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
+  v.plate=mix(v.plate,v.look.focus*1.7,dark)
+  if(dark<1&&!full){
+    const pose=acting(b,low)
+    if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low))
+    if(frame.desk){pose.x+=70;pose.y+=(frame.duck??0)-11}
+    if(shot.who==='string'){
+      const [x,y]=posed(pose)
+      v.beat=b;v.thread=[(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]
+    }
+    room(g,art,frame,t,pose,0,low)
+  }
+  if(dark>0){
+    const fill=g.createLinearGradient(0,0,0,h)
+    fill.addColorStop(0,'#050c1c');fill.addColorStop(.62,'#0a1832');fill.addColorStop(1,'#060d1c')
+    g.save();g.globalAlpha=dark;g.fillStyle=fill;g.fillRect(0,0,w,h);g.restore()
+  }
+  return dark
+}
 
 export class Opus{
   private readonly c:C
@@ -97,24 +120,7 @@ export class Opus{
       const k=1-next.plain,l=v.look
       l.plain=next.plain;l.aperture*=k;l.widest*=k;l.bloom*=k;l.edge*=k;l.reach*=next.soft
     }
-    // While only the writing is left, the studio is gone too.
-    const dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
-    v.plate=mix(v.plate,v.look.focus*1.7,dark)
-    if(dark<1&&!next?.full){
-      const pose=acting(b,low)
-      if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low))
-      if(frame.desk){pose.x+=70;pose.y+=(frame.duck??0)-11}
-      if(shot.who==='string'){
-        const [x,y]=posed(pose)
-        v.beat=b;v.thread=[(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*h/w)*2]
-      }
-      room(this.behind,this.art,frame,t,pose,0,low)
-    }
-    if(dark>0){
-      const g=this.behind,{width:W,height:H}=this.plate,fill=g.createLinearGradient(0,0,0,H)
-      fill.addColorStop(0,'#050c1c');fill.addColorStop(.62,'#0a1832');fill.addColorStop(1,'#060d1c')
-      g.save();g.globalAlpha=dark;g.fillStyle=fill;g.fillRect(0,0,W,H);g.restore()
-    }
+    const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w)
     c.imageSmoothingQuality='high'
     if(paper){
       if(!next?.full&&(dark<1||!this.empty))stage.plate.needsUpdate=true
