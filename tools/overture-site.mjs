@@ -8,7 +8,7 @@ import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,c
 import { chromium } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -46,13 +46,16 @@ if(bundled.length!==2 || !bundled.every(f=>f.startsWith('assets/'+cut+'-')) ||
    !html.includes('noindex,nofollow') || !html.includes(duration)) {
   throw new Error('Expected the unlisted '+cut+' build')
 }
+// The companion to Claude's film waits in a script of its own.
+const town=included.includes('december')?readdirSync(join(bundle,'assets')).filter(f=>/^town-[\w-]+\.js$/.test(f)):[]
+if(included.includes('december')&&town.length!==1)throw Error('Expected one script for the companion')
 if(review&&!film)html=filmCover(html,included)
 if(film){
   const names=[...html.matchAll(/aria-label="Play from (\w+)"/g)].map(m=>m[1].toLowerCase())
   if(!html.includes('name="film-rewind"')||names.join()!==included.join())throw Error('Check full release controls')
 }
 rmSync(site,{recursive:true,force:true})
-for(const file of bundled)copy(bundle,file)
+for(const file of [...bundled,...town.map(f=>'assets/'+f)])copy(bundle,file)
 if(film)for(const file of pages)copy('public',file)
 for(const file of [
   'brand/aatf.webp','brand/favicon.png','brand/trendai.svg',
@@ -80,6 +83,11 @@ if(review){
     chapters.december=paintings
     chapters.astra=[...strips,...spares]
     chapters.opus=sheets
+    const {room}=await import('../src/breakdown/files.ts')
+    for(const file of room){
+      copy('public','opus/room/'+file)
+      if(!cels['opus/room/'+file])record('opus/room/'+file)
+    }
     for(const name of typefaces)copy('public','fonts/'+name+'.woff2')
     // Keep the two isolated performances lossless. FLAC packets in
     // an MP4 audio container fit the existing hosted audio path.
@@ -178,7 +186,8 @@ const metadata=`  <meta name="description" content="${description}">
 const manifest=JSON.stringify(cels)
 if(!/^[a-z0-9_./,"{}[\]:-]+$/i.test(manifest))throw Error('Unexpected film asset path')
 const page=html.replace('<script type="module"', `<meta name="film-cels" content='${manifest}'>
-  <meta name="film-audio" content="./${scoreFile}">
+  <meta name="film-audio" content="./${scoreFile}">${town.map(f=>`
+  <meta name="film-town" content="./assets/${f}">`).join('')}
   <script type="module"`)
 if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENROUTER_API_KEY|\.env\b/i.test(page))throw Error('Private reference in public page')
 writeFileSync(dest('index.html'),page.replace('</head>',metadata+'\n</head>'))

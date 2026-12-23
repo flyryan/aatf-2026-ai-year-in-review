@@ -1,0 +1,63 @@
+/* The two companions sit side by side wherever the player offers them. */
+#town{width:100%;height:100dvh;max-width:100%;max-height:100dvh;background:#071d26;overflow:hidden;overscroll-behavior:contain;border:0;padding:0;margin:0}
+#town::backdrop{background:#071d26}
+#town>button{position:absolute;z-index:1;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;background:#12384a;color:#fff3da;font:400 28px/1 Work}
+#town>p{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:2em;text-align:center;color:#fff3da;font:600 1.1rem/1.4 Work,sans-serif}
+#town>p:empty{display:none}
+#town :focus-visible{outline:3px solid #fff3da;outline-offset:2px}
+
+#notes [data-town]{
+  display:flex;flex:none;align-items:center;gap:.9em;text-align:left;padding:10px var(--gutter);
+  color:#fff3da;background:#0d4656;font:600 1rem/1.3 Work,sans-serif
+}
+#notes [data-town] svg{width:2.5em;flex:none;color:#fff3da}
+#notes [data-town] strong{font:700 .85rem/1.45 Jet,monospace;display:block}
+#notes [data-town]::after{content:'›';margin-left:auto;font:500 1.65rem Work}
+#notes [data-town]:hover{background:#17606f}
+#notes [data-town]:focus-visible{outline:3px solid #f4b548;outline-offset:-4px}
+
+#bar [data-town]{display:none}
+[data-state=end] #bar :is([data-listen],[data-town]){
+  display:inline-block;color:var(--honey);
+  font:700 15px/44px Gotham,sans-serif;padding:0 .5em;white-space:nowrap;text-decoration:underline;text-underline-offset:.2em
+}
+[data-state=end] #bar [data-listen]{margin-left:.4em}
+#bar :is([data-listen],[data-town]):hover{color:var(--ivory)}
+
+/* Each name breaks in two before anything has to move to another row. */
+@media(max-width:1120px){
+  [data-state=end] #bar :is([data-listen],[data-town]){
+    display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:14px;line-height:1.25;padding-inline:4px
+  }
+}
+@media(max-width:900px){
+  [data-state=end] #elapsed{display:none}
+}
+/* Then two rows: play it again or see how it was made, then the rest. */
+@media(max-width:760px) and (max-aspect-ratio:28/25),(max-width:600px){
+  [data-state=end] #bar{display:block;padding-top:10px}
+  [data-state=end] #bar .buttons{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 8px}
+  [data-state=end] #bar #replay{grid-area:1/1;justify-self:start}
+  [data-state=end] #bar [data-listen]{grid-area:1/2;justify-self:center;margin:0}
+  [data-state=end] #bar [data-town]{grid-area:1/3;justify-self:end}
+  [data-state=end] #bar #challenge{grid-area:2/1/3/3;justify-self:start;font-size:14px;padding-inline:3px}
+  [data-state=end] #bar #info{grid-area:2/3;justify-self:end;order:0;margin:0;font-size:14px;padding-inline:3px}
+}
+@media(max-width:360px){
+  [data-state=end] #bar .buttons{column-gap:4px}
+  [data-state=end] #bar :is([data-listen],[data-town]){font-size:13.5px;padding-inline:2px}
+}
+/* The settings stand above both rows. */
+@media(max-width:529px) and (max-aspect-ratio:28/25){
+  body[data-state=end]:not([data-state=poster]) #modes{bottom:calc(138px + env(safe-area-inset-bottom))}
+}
+@media(max-width:529px) and (max-height:660px) and (orientation:portrait){
+  body[data-state=end]:not([data-state=poster]) #modes{bottom:calc(126px + env(safe-area-inset-bottom))}
+}
+@media(max-width:374px){
+  #notes :is([data-listen],[data-town]) svg{display:none}
+}
+@media(max-height:460px){
+  #notes [data-town]{padding-block:5px;min-height:44px}
+  #notes [data-town] strong{display:inline;margin-right:.5em}
+}

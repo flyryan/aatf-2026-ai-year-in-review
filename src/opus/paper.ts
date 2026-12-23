@@ -139,6 +139,14 @@ uniform sampler2D verse;
 uniform vec4 verseAt;
 uniform vec4 lines;
 #endif
+#ifdef ROOM
+// The line someone asked about: its middle and half its size on the scan,
+// v running down, then which way it leans and which scan it is on.
+uniform vec4 chosen;
+uniform vec3 leaning;
+uniform vec3 chosenAt;
+uniform float tile;
+#endif
 void main(){
   vec3 n=normalize(vNormal);
   bool rear=!gl_FrontFacing;
@@ -174,6 +182,15 @@ void main(){
   }
   #endif
   vec3 c=mix(page,vInk.rgb,ink*.92);
+  #ifdef ROOM
+  float marked=0.;
+  if(abs(tile-leaning.z)<.5){
+    vec2 d=vec2(st.x,1.-st.y)-chosen.xy;d-=floor(d+.5);
+    vec2 e=abs(vec2(dot(d,leaning.xy),dot(d,vec2(-leaning.y,leaning.x))))-chosen.zw;
+    // The scans repeat all over the town. Only the one under the glass glows.
+    marked=smoothstep(.012,.0,max(e.x,e.y))*smoothstep(3.,2.2,length(vWorld-chosenAt));
+  }
+  #endif
   // Settled snow, thicker on flatter paper. It stays off the poem.
   float drift=smoothstep(.34,.78,n.y+(.5-texture2D(fibre,vPlace*.17).r)*.5)*snow;
   #ifdef PAGE
@@ -209,6 +226,9 @@ void main(){
     float front=exp(-pow((reach-.6)/.7,2.));
     lit+=vec3(1.,.72,.36)*front*(.10+strokes*1.5);
   }
+  #ifdef ROOM
+  lit+=marked*mix(vec3(.16,.11,.03)+strokes*vec3(1.05,.62,.14),strokes*vec3(2.4,1.7,.8),gone);
+  #endif
   gl_FragColor=vec4(air(lit,vFar),vFar);
 }`
 
@@ -221,11 +241,11 @@ export type Paper=ShaderMaterial & {uniforms:Record<string,{value:any}>}
 export function paper(u:World,{writing=empty,scale=.25,page,fold=0,back,train}:PaperOptions={}):Paper{
   return new ShaderMaterial({
     vertexShader,fragmentShader,side:DoubleSide,blending:NoBlending,
-    defines:page?{PAGE:1}:train?{TRAIN:1}:{},
+    defines:{...(page?{PAGE:1}:train?{TRAIN:1}:{}),...('chosen' in u?{ROOM:1}:{})},
     uniforms:{...u,writing:{value:writing},scale:{value:new Vector4(scale,scale,0,0)},power:{value:0},own:{value:0},reveal:{value:1e6},worn:{value:-1e6},
       written:{value:new Vector4(0,0,1e4,0)},fold:{value:fold},
       back:{value:back===undefined?new Vector4(0,0,0,0):new Vector4(...rgb(back),1)},
-      ...(train?{cover:{value:1e6}}:{}),
+      ...(train?{cover:{value:1e6}}:{}),...('chosen' in u?{tile:{value:writing.userData.tile??-1}}:{}),
       ...(page?{verse:{value:page.verse},verseAt:{value:page.at},lines:{value:page.lines}}:{})}
   }) as Paper
 }

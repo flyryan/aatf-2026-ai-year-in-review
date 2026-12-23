@@ -9,16 +9,18 @@ export function filmFiles(root='working/overture/site'){
   const files=new Map(),paths=new Map()
   function add(name,contents){
     if(paths.has(name))return paths.get(name)
-    if(!filmType(name))throw Error('Invalid film path '+name)
+    // Keep the original cel key for the player. The existing production
+    // Worker accepts one directory between the content hash and filename, and
+    // serves no JSON. The companion reads its list of lines as text.
+    const hosted=name.replace(/^november\/(workshop|finale)\//,'november/$1-')
+      .replace(/^opus\/room\/who\.json$/,'opus/room/who.txt').replace(/^opus\/room\//,'opus/room-')
+    if(!filmType(hosted))throw Error('Invalid film path '+name)
     let bytes=contents??readFileSync(join(root,name))
     if(name.endsWith('.css')){
       bytes=Buffer.from(bytes.toString().replace(/url\(\.\.\/(fonts\/[\w.-]+)\)/g,(_,font)=>'url('+add(font)+')'))
       if(bytes.includes('../'))throw Error('Unresolved stylesheet URL')
     }
     const hash=createHash('sha256').update(bytes).digest('hex')
-    // Keep the original cel key for the player. The existing production
-    // Worker accepts one directory between the content hash and filename.
-    const hosted=name.replace(/^november\/(workshop|finale)\//,'november/$1-')
     const path='/film/'+hash+'/'+hosted
     if(!asset(path)||!bytes.length)throw Error('Unsupported film file '+name)
     files.set(path,bytes)

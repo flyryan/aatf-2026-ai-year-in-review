@@ -131,7 +131,7 @@ export class Pine{
     }
   }
   // One tier after another, each pushed up by the one below it.
-  grow(b:number,from:number,to:number,wind=0){
+  grow(b:number,from:number,to:number,wind=0,now=b){
     const n=this.tiers.length
     this.root.visible=b>from-.1
     const up=ramp(from-.1,to,b)
@@ -142,8 +142,8 @@ export class Pine{
       g.scale.set(k,Math.max(.01,.35+.65*k),k)
       const home=(this.height*.62/(n+.6))+i*(this.height-this.height*.62/(n+.6))/(n+.35)
       g.position.y=home*Math.min(1,.3+.7*away(at-.6,at+.7,b))
-      g.rotation.y=(1-k)*2.4+.02*Math.sin(b*.5+i)*wind
-      g.position.x=wind*.02*i*Math.sin(b*.38+i*.35)
+      g.rotation.y=(1-k)*2.4+.02*Math.sin(now*.5+i)*wind
+      g.position.x=wind*.02*i*Math.sin(now*.38+i*.35)
     })
   }
 }
@@ -195,9 +195,9 @@ export class School{
     this.tower.add(new Mesh(s.geometry(),this.house.paint),new Mesh(t.geometry(),this.house.tiles),this.bell,this.flag)
     this.house.body.add(this.tower)
   }
-  pose(b:number){
+  pose(b:number,now=b){
     this.bell.rotation.z=Math.sin((b-42)*3.6)*.62*bump(42.4,1.2,b)*(b>41.8?1:0)
-    this.flag.rotation.y=.35*Math.sin(b*.9)+.3
+    this.flag.rotation.y=.35*Math.sin(now*.9)+.3
   }
 }
 
@@ -228,7 +228,7 @@ export class Bakery{
     s.box(-1.62,2.02,.6,.05,.05,.8,dark)
     this.house.body.add(new Mesh(s.geometry(),this.house.paint),this.sign)
   }
-  pose(b:number){this.sign.rotation.z=.16*Math.sin(b*1.15)*(.35+bump(44.6,1.6,b))}
+  pose(b:number,now=b){this.sign.rotation.z=.16*Math.sin(now*1.15)*(.35+bump(44.6,1.6,b))}
 }
 const loaf=(k:number):V3[]=>k>0?[[-.36,-.16,0],[.36,-.16,0],[.44,.04,0],[-.44,.04,0]]:[[-.44,.04,0],[.44,.04,0],[.26,.2,0],[-.26,.2,0]]
 

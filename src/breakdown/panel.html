@@ -1,0 +1,90 @@
+<svg hidden aria-hidden="true">
+  <symbol id="i-build" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.6V20h12V9.6M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-read" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.6 15.6 5 5M7.6 9.2h5.8M7.6 12.2h3.8"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M3 8.5h11.5v9H3zM14.5 11.6l6-3v9l-6-3M6 8.5 7.8 5h4L10 8.5"/></symbol>
+  <symbol id="i-fold" viewBox="0 0 24 24"><path d="M4 4h10l6 6v10H4zM14 4v6h6"/><path d="m4 15 5-5M4 20 14 10" stroke-dasharray="1.6 2.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5 19 12 8 19Z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7Z" fill="currentColor"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 4v5.5H10M4.8 9.4A8 8 0 1 1 4 13"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 9.5h3.7L11.5 6v12l-4.3-3.5H3.5zM15 9.2q2.6 2.8 0 5.6M17.8 6.6q5 5.4 0 10.8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9.5h3.7L11.5 6v12l-4.3-3.5H3.5zM15.5 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-story" viewBox="0 0 24 24"><path d="M12 6.5Q8.5 4 3.5 4.8v13.4q5-.8 8.5 1.7 3.5-2.5 8.5-1.7V4.8Q15.5 4 12 6.5zM12 6.5v13.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<div class="desk" data-tool="build">
+  <div class="view">
+    <img id="picture" alt="" draggable="false">
+    <canvas id="stage" tabindex="0" role="application" aria-label="The paper town" aria-describedby="keys"></canvas>
+    <p id="keys" class="sr">Arrow keys walk round the town. Plus and minus move closer and further away. Enter picks what is in the middle.</p>
+  </div>
+  <header>
+    <h1>How Claude built its town</h1>
+    <button id="story" aria-expanded="false" aria-controls="stages"><svg aria-hidden="true"><use href="#i-story"/></svg><span>Story</span></button>
+    <button id="sound"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+    <button id="close" aria-label="Close" title="Back to the film (Esc)"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+
+  <section class="sheet" aria-labelledby="title">
+    <button id="grip" aria-expanded="true" aria-controls="poem"><span></span></button>
+    <div class="scroll">
+      <h2 id="title">Fourteen Lines</h2>
+      <ol id="poem"></ol>
+      <div class="next">
+        <label for="line" class="sr">Line fifteen</label>
+        <input id="line" type="text" maxlength="80" placeholder="The next is yours" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <button id="clear" aria-label="Clear the line" title="Clear the line" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p id="reply"></p>
+      <p class="fine">Nothing you type is sent or saved.</p>
+    </div>
+    <div class="perform">
+      <button id="play"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+      <input id="beat" type="range" min="0" max="140" step="1" value="0" aria-label="Beat">
+      <output id="count" for="beat">Beat 0 of 140</output>
+      <button id="reset" title="Put everything back"><svg aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span></button>
+    </div>
+  </section>
+
+  <div class="bench">
+    <p id="help"></p>
+    <div id="tools" role="group" aria-label="Tools"></div>
+  </div>
+
+  <figure id="corner" hidden>
+    <canvas id="film" width="640" height="360" role="img" aria-label="The film, from its own camera"></canvas>
+    <figcaption>The film</figcaption>
+  </figure>
+
+  <section id="card" class="slip" aria-labelledby="quote" tabindex="-1" hidden>
+    <button class="shut" aria-label="Close the card"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <blockquote id="quote"></blockquote>
+    <p id="english"></p>
+    <p id="author"></p>
+    <p id="work"></p>
+    <a id="source" target="_blank" rel="noopener noreferrer"></a>
+  </section>
+
+  <section id="folding" class="slip" aria-labelledby="folded" hidden>
+    <h2 id="folded">Building</h2>
+    <select id="which" aria-labelledby="folded"></select>
+    <div id="work-bench" hidden>
+      <label class="slide"><span>Folded</span><input id="amount" type="range" min="0" max="100" step="1" value="0" aria-label="Unfold"><span>Flat</span></label>
+      <div class="print">
+        <fieldset><legend class="sr">Paper size</legend>
+          <label><input type="radio" name="paper" value="letter"><span>Letter</span></label>
+          <label><input type="radio" name="paper" value="a4"><span>A4</span></label>
+        </fieldset>
+        <button id="print">Print the sheet</button>
+      </div>
+      <button id="return">Put it back</button>
+    </div>
+  </section>
+
+  <section id="stages" aria-labelledby="stages-title" tabindex="-1" hidden>
+    <button class="shut" aria-label="Close the story"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="stages-title">Given six hours</h2>
+    <p>Times count from the start.</p>
+    <ol></ol>
+  </section>
+  <p id="said" class="sr" role="status"></p>
+</div>

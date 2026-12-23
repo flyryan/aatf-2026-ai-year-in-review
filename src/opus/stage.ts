@@ -5,7 +5,7 @@ import {mix,sat,rand} from '../stage/math.ts'
 import {type Art,bitmap as picture} from './art.ts'
 import {world,paper,caster,lighting,type Paper,type World} from './paper.ts'
 import {Sheets,stock} from './kit.ts'
-import {Land,creases,road,river,ribbon,ground,page,hill} from './land.ts'
+import {Land,creases,drape,road,river,ribbon,ground,page,hill} from './land.ts'
 import {House,School,Bakery,Bridge,Pine,Ball,crescent,Train,railway,puff,rise,lots,cottages,shrubs,place,greens,spring,teal,type Inks} from './town.ts'
 import {Weather} from './weather.ts'
 import {Glider} from './glider.ts'
@@ -18,7 +18,20 @@ import {away,bump,ramp,snap,track} from './clock.ts'
 import {depot,leaves,poem,railAt,ride} from './berth.ts'
 import {Arrival,type Next} from './arrival.ts'
 
-export type View={eye:Vector3,at:Vector3,fov:number,roll:number,look:Look,plate:number,wood?:boolean,pencil?:boolean,thread?:[number,number],beat?:number}
+export type View={eye:Vector3,at:Vector3,fov:number,roll:number,look:Look,plate:number,wood?:boolean,pencil?:boolean,thread?:[number,number],beat?:number,
+  // For the room. A piece of a larger picture: its size, then where the piece
+  // is. Nothing but the paper. A second look at a moment already drawn.
+  piece?:[number,number,number,number,number,number],bare?:boolean,again?:boolean,dim?:number}
+// Every word of the poem can have a clock of its own, in the poem's beats, so
+// that it folds away and back up by itself. The film leaves them all out.
+export type Parts={
+  hill?:number,house?:number,light?:number,road?:number,bridge?:number,school?:number,shop?:number,tree?:number,moon?:number,
+  rain?:number,stop?:number,snow?:number,river?:number,train?:number,line?:number,
+  // How far the house is folded down, how much of the snow is left, and where
+  // the train is when it isn't leaving.
+  tuck?:number,melt?:number,run?:(b:number)=>number
+}
+const tiles=['hill','home','roof','tree','water','moon'] as const
 const texture=(image:HTMLImageElement|HTMLCanvasElement,aniso:number)=>{
   const t=image instanceof HTMLCanvasElement?new CanvasTexture(image):new Texture(image)
   t.wrapS=t.wrapT=RepeatWrapping;t.generateMipmaps=true
@@ -50,10 +63,14 @@ export class Stage{
   private sun=new OrthographicCamera(-23,23,17,-17,1,90)
   private shadow:WebGLRenderTarget
   private cast=caster()
-  private backdrop:Mesh<PlaneGeometry,ShaderMaterial>
+  readonly backdrop:Mesh<PlaneGeometry,ShaderMaterial>
   private textures:Texture[]=[]
+  readonly inks:Inks
+  readonly scans:Texture[]=[]
   private land!:Land
-  private sheets:Mesh[]=[]
+  private loose=false
+  private standing:[Object3D,number][]=[]
+  readonly sheets:Mesh[]=[]
   private sheet!:Paper
   home!:House
   school!:School
@@ -67,6 +84,7 @@ export class Stage{
   private moonFace!:Paper
   private roadway!:Paper
   private water!:Paper
+  strips!:Mesh[]
   private weather!:Weather
   private glider!:Glider
   private pencil!:Group
@@ -83,17 +101,20 @@ export class Stage{
   private rails!:Mesh<BufferGeometry,Paper>
   private steam:Mesh[]=[]
   private rule!:Paper
-  private caret!:Mesh
+  caret!:Mesh
   readonly arrival?:Arrival
   desk!:Mesh<PlaneGeometry,ShaderMaterial>
   private painted={value:0}
   private beyond={value:60}
   private lensSize={value:new Vector2()}
+  // The film's camera, how much of its painted desk to show, and how dark the room is.
+  readonly thrown={film:{value:new Matrix4()},shown:{value:0},dim:{value:1}}
   private building:Generator<void>
-  constructor(readonly canvas:HTMLCanvasElement,context:WebGL2RenderingContext,art:Art,plate:HTMLCanvasElement,verse:HTMLCanvasElement,master:boolean,next?:Next){
+  constructor(readonly canvas:HTMLCanvasElement,context:WebGL2RenderingContext,art:Art,plate:HTMLCanvasElement,verse:HTMLCanvasElement,master:boolean,next?:Next,room=false){
     this.renderer=new WebGLRenderer({canvas,context,alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     const aniso=Math.min(8,this.renderer.capabilities.getMaxAnisotropy())
     const u=this.u=world()
+    if(room)Object.assign(u,{chosen:{value:new Vector4()},leaning:{value:new Vector3(1,0,-9)},chosenAt:{value:new Vector3()}})
     this.lens=new Lens(this.renderer,master)
     const depth=new DepthTexture(2048,2048,UnsignedIntType);depth.minFilter=depth.magFilter=NearestFilter
     this.shadow=new WebGLRenderTarget(2048,2048,{depthTexture:depth})
@@ -103,16 +124,17 @@ export class Stage{
     const own=(name:string)=>{const t=texture(art[name]??scrawl(),aniso);t.format=RedFormat;this.textures.push(t);return t}
     const scan={hill:own('writing-hill'),home:own('writing-home'),roof:own('writing-roof'),tree:own('writing-tree'),
       water:own('writing-water'),moon:own('writing-moon')}
-    const ink:Inks={
+    tiles.forEach((k,i)=>{scan[k].userData.tile=i;this.scans.push(scan[k])})
+    const ink=this.inks={
       home:()=>paper(u,{writing:scan.home,scale:1/3.4}),roof:()=>paper(u,{writing:scan.roof,scale:1/3.4}),
       tree:()=>paper(u,{writing:scan.tree,scale:1/3.2}),moon:()=>paper(u,{writing:scan.moon,scale:1}),plain:()=>paper(u)
-    }
+    } satisfies Inks
     this.verse=new CanvasTexture(verse);this.verse.anisotropy=aniso;this.verse.minFilter=LinearMipmapLinearFilter;this.verse.generateMipmaps=true
     this.plate=new CanvasTexture(plate);this.plate.generateMipmaps=false;this.plate.minFilter=LinearFilter
     // Whatever is behind the paper: the studio, with Skunky in it.
     this.backdrop=new Mesh(new PlaneGeometry(),new ShaderMaterial({
-      depthTest:false,depthWrite:false,blending:NoBlending,uniforms:{plate:{value:this.plate},far:{value:40},dim:{value:1}},
-      vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy*2.,.9999,1.);}',
+      depthTest:false,depthWrite:false,blending:NoBlending,uniforms:{plate:{value:this.plate},far:{value:40},dim:{value:1},part:{value:new Vector4(1,1,0,0)}},
+      vertexShader:'uniform vec4 part;varying vec2 at;void main(){at=uv*part.xy+part.zw;gl_Position=vec4(position.xy*2.,.9999,1.);}',
       fragmentShader:'uniform sampler2D plate;uniform float far;uniform float dim;varying vec2 at;void main(){gl_FragColor=vec4(texture2D(plate,at).rgb*dim,far);}'
     }))
     this.backdrop.frustumCulled=false;this.backdrop.renderOrder=-100;this.scene.add(this.backdrop)
@@ -134,10 +156,13 @@ export class Stage{
 
     yield
     const table=texture(art.desk,aniso);this.textures.push(table)
-    this.desk=new Mesh(new PlaneGeometry(150,84.4),new ShaderMaterial({uniforms:{...u,wood:{value:table},plate:{value:this.plate},painted:this.painted,screen:this.lensSize,beyond:this.beyond},vertexShader:`
+    this.desk=new Mesh(new PlaneGeometry(150,84.4),new ShaderMaterial({uniforms:{...u,wood:{value:table},plate:{value:this.plate},painted:this.painted,screen:this.lensSize,beyond:this.beyond,...('chosen' in u?this.thrown:{})},defines:'chosen' in u?{ROOM:1}:{},vertexShader:`
       varying vec2 at;varying vec3 w;varying float far;void main(){at=uv;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;vec4 v=viewMatrix*p;far=length(v.xyz);gl_Position=projectionMatrix*v;}`,
       fragmentShader:`uniform sampler2D wood;uniform sampler2D plate;uniform float beyond;uniform float painted;uniform vec2 screen;
       varying vec2 at;varying vec3 w;varying float far;${lighting}
+      #ifdef ROOM
+      uniform mat4 film;uniform float shown;uniform float dim;uniform float lantern;
+      #endif
       void main(){
         vec3 n=vec3(0.,1.,0.),l=lightAt(w,n);
         if(painted>.5){
@@ -148,36 +173,56 @@ export class Stage{
           vec3 c=texture2D(plate,gl_FragCoord.xy/screen).rgb*mix(vec3(1.),clamp(l/open,.34,2.6),here);
           gl_FragColor=vec4(c,min(far,beyond));return;
         }
-        vec3 c=texture2D(wood,at).rgb;gl_FragColor=vec4(air(c*l*.92,far),far);}`}))
+        #ifdef ROOM
+        // Only the bare wood in the middle of the painting: its lamp and its
+        // pencils lie flat. It is laid end to end as far as the dark goes.
+        vec2 grain=(w.xz-vec2(4.,4.))/vec2(104.,-56.)+.5,bare1=vec2(.66,.64);
+        vec3 c=textureGrad(wood,vec2(.14,.03)+bare1*(1.-abs(mod(grain,2.)-1.)),dFdx(grain)*bare1,dFdy(grain)*bare1).rgb*mix(vec3(.86,.92,.98),vec3(1.35,1.08,.82),clamp(lantern*2.-1.,0.,1.));
+        // A pool of light on a desk in a dark room. When the set is on show,
+        // the film's painted desk is thrown on it from where the camera is.
+        float pool=smoothstep(58.,16.,length((w.xz-vec2(2.,0.))*vec2(.86,1.)));
+        c*=l*.92;
+        vec4 q=film*vec4(w,1.);vec2 p=q.xy/max(q.w,.001)*.5+.5;
+        vec2 e=min(p,1.-p)*vec2(1.778,1.);float in1=q.w>0.?smoothstep(0.,.012,min(e.x,e.y)):0.;
+        vec3 open=mix(bounce,sky,1.)+sunlight*smoothstep(-.02,1.,sun.y)*1.08;
+        float here=smoothstep(34.,17.,length(w.xz-vec2(2.,0.)));
+        c=mix(c*pool*dim,texture2D(plate,p).rgb*mix(vec3(1.),clamp(l/open,.34,2.6),here),in1*shown);
+        c=mix(vec3(.010,.022,.042),air(c,far),max(smoothstep(0.,.3,pool),in1*shown));
+        gl_FragColor=vec4(c,min(far,140.));
+        #else
+        vec3 c=texture2D(wood,at).rgb;gl_FragColor=vec4(air(c*l*.92,far),far);
+        #endif
+      }`}))
     this.desk.rotation.x=-Math.PI/2;this.desk.position.set(4,-.1,4);this.scene.add(this.desk)
 
     yield
     this.roadway=paper(u,{writing:scan.hill,scale:1/7})
-    this.add(new Mesh(ribbon(road,.95,.045,stock(0xefcd8c,0x96642c)).geometry(),this.roadway),false)
+    this.strips=[new Mesh(ribbon(road,.95,.045,stock(0xefcd8c,0x96642c)).geometry(),this.roadway)]
     this.water=paper(u,{writing:scan.water,scale:1/4.4})
-    this.add(new Mesh(ribbon(river,s=>1.7+.35*Math.sin(s*.5),.03,stock(0x4fa9bd,0xe4fbff)).geometry(),this.water),false)
+    this.strips.push(new Mesh(ribbon(river,s=>1.7+.35*Math.sin(s*.5),.03,stock(0x4fa9bd,0xe4fbff)).geometry(),this.water))
+    for(const m of this.strips)this.add(m,false)
 
     yield
     this.home=new House(ink,{w:2.3,d:1.8,h:1.35,peak:1.25,roof:stock(0xdc4a30,0x74160f),door:teal,
       windows:[[.18,.52,.52,.56]],doorAt:-.74,doorSize:[.56,.98],chimney:[.55,-.3]})
     place(this.home.root,lots.home,.1);this.add(this.home.root)
     yield
-    this.school=new School(ink);place(this.school.house.root,lots.school);this.add(this.school.house.root)
+    this.school=new School(ink);this.stand(this.school.house.root,lots.school)
     yield
-    this.bakery=new Bakery(ink);place(this.bakery.house.root,lots.bakery);this.add(this.bakery.house.root)
+    this.bakery=new Bakery(ink);this.stand(this.bakery.house.root,lots.bakery)
     yield
-    this.cottages=cottages.map((c,i)=>{const h=new House(ink,c);place(h.root,lots.row[i]);this.add(h.root);return h})
+    this.cottages=cottages.map((c,i)=>{const h=new House(ink,c);this.stand(h.root,lots.row[i]);return h})
     yield
     this.bridge=new Bridge(ink)
     this.bridge.root.position.set(2.32,.02,1.8);this.bridge.root.rotation.y=-.29;this.add(this.bridge.root)
     yield
     const leaves=ink.tree()
     this.tree=new Pine(leaves,18.5,10,3.4,.4,greens,17)
-    place(this.tree.root,lots.tree);this.add(this.tree.root)
+    this.stand(this.tree.root,lots.tree)
     yield
     for(const [x,z,s,i] of shrubs){
-      if(i%3===1){const o=new Ball(leaves,.5*s,.62*s,spring[i%2],i);place(o.root,[x,z,0]);this.balls.push(o);this.add(o.root)}
-      else{const o=new Pine(leaves,2.1*s,3,.72*s,i*1.3,greens,9);place(o.root,[x,z,0]);this.pines.push(o);this.add(o.root)}
+      if(i%3===1){const o=new Ball(leaves,.5*s,.62*s,spring[i%2],i);this.balls.push(o);this.stand(o.root,[x,z,0])}
+      else{const o=new Pine(leaves,2.1*s,3,.72*s,i*1.3,greens,9);this.pines.push(o);this.stand(o.root,[x,z,0])}
     }
     yield
     this.moonFace=ink.moon()
@@ -219,91 +264,103 @@ export class Stage{
     this.writer=new Someone(scan.home,true);this.home.root.add(this.writer.mesh)
     this.sun.layers.set(1)
   }
+  private stand(o:Object3D,lot:[number,number,number]){place(o,lot);this.standing.push([o,.04]);this.add(o)}
+  // The land under a point, folded up or not.
+  height(x:number,z:number){return ground(x,z,this.loose?this.land.field:undefined)}
   private add(o:Object3D,casts=true){
     if(casts)o.traverse(p=>p.layers.enable(1))
     this.scene.add(o)
   }
   private tall=false
-  resize(w:number,h:number){this.tall=w/h<1.2;this.renderer.setPixelRatio(1);this.renderer.setSize(w,h,false);this.lens.resize(w,h)}
+  resize(w:number,h:number,tall=w/h<1.2){this.tall=tall;this.renderer.setPixelRatio(1);this.renderer.setSize(w,h,false);this.lens.resize(w,h)}
 
   // The whole town for one moment. b is in beats and nothing is remembered.
-  pose(b:number,low:boolean){
-    const {u}=this
-    this.land.pose(b)
+  // What only sways goes by now, which runs on while the poem stands still.
+  pose(b:number,low:boolean,parts:Parts={},now=b){
+    const {u}=this,{hill:H=b,house=b,light:L=b,road:R=b,bridge=b,school=b,shop=b,tree=b,moon:M=b,rain=b,stop,snow=b,river:W=b,train:T=b,line=b,tuck=0,melt=1,run=ride}=parts
+    const moved=this.land.pose(H),field=parts.hill===undefined?undefined:this.land.field
+    if(field?moved||!this.loose:this.loose){
+      for(const m of this.strips)drape(m.geometry,field)
+      for(const [o,sink] of this.standing)o.position.y=ground(o.position.x,o.position.z,field)-sink
+      this.loose=!!field
+    }
     this.glider.pose(b)
     const flat=b>=7.05
     this.sheets.forEach(m=>{m.visible=flat})
     this.write(b,low)
     // The sheet is blank until the word is down. Then the green runs out from
     // under the pencil, and the old creases ride up with the hill.
-    this.sheet.uniforms.written.value.set(hill.x,hill.z,b>=15?1e4:15*ramp(9.55,12.4,b)-2,0)
-    this.sheets[2].scale.y=b>=16?1:Math.max(.004,ramp(9.7,11.4,b))
+    this.sheet.uniforms.written.value.set(hill.x,hill.z,H>=15?1e4:15*ramp(9.55,12.4,H)-2,0)
+    this.sheets[2].scale.y=H>=16?1:Math.max(.004,ramp(9.7,11.4,H))
     const wind=low?0:1
     // Dropped in from above. It lands on "top" and the roof takes the knock.
-    const h=this.home,fall=sat((b-12.6)/1.4),hit=b-14
-    h.root.visible=b>12.6
-    h.root.position.y=ground(hill.x,hill.z)-.1+(1-fall*fall)*9
+    const h=this.home,fall=sat((house-12.6)/1.4),hit=house-14
+    h.root.visible=house>12.6&&tuck<.996
+    h.root.position.y=this.height(hill.x,hill.z)-.1+(1-fall*fall)*9
+    // Put away, it lies down on the page like the others.
+    h.root.rotation.x=-1.5*tuck;h.root.scale.set(1-.4*tuck,Math.max(.02,1-tuck),Math.max(.04,1-tuck))
     const squash=hit>0?Math.exp(-hit*2.6)*Math.cos(hit*7.5)*.2:-.06*fall
     h.body.scale.set(1+squash*.55,1-squash,1+squash*.55)
     h.body.rotation.z=hit>0?.05*Math.exp(-hit*2)*Math.sin(hit*8):.13*(1-fall)
-    const lit=away(17,17.5,b)*(1+.35*bump(17.35,.25,b))
-    const night=b>=123.6?mix(.92,.5,ramp(123.6,127.6,b)):track(b,[[56,0],[60,1]])
+    const on=away(17,17.5,L),lit=on*(1+.35*bump(17.35,.25,L))
+    const night=track(M,[[56,0],[60,1]])*(b>=123.6?mix(.92,.5,ramp(123.6,127.6,b)):1)
     // In the dark only one lamp comes on, when somebody gets home.
     const out=(on:number)=>1-ramp(76,78.2,b)*(1-ramp(on,on+.9,b))
     h.light(lit*(1+.35*night)*out(102.5))
-    rise(this.school.house.root,b,42);this.school.pose(b)
-    rise(this.bakery.house.root,b,44);this.bakery.pose(b)
-    this.school.house.light(.9*away(42.6,43.4,b)*(1+.3*night)*out(117.6));this.bakery.house.light(1.1*away(45.6,46.4,b)*(1+.3*night)*out(118))
+    rise(this.school.house.root,school,42);this.school.pose(school,now)
+    rise(this.bakery.house.root,shop,44);this.bakery.pose(shop,now)
+    this.school.house.light(.9*away(42.6,43.4,school)*(1+.3*night)*out(117.6)*on);this.bakery.house.light(1.1*away(45.6,46.4,shop)*(1+.3*night)*out(118)*on)
     // An upright bakery shot stands where one of the cottages goes.
-    this.cottages.forEach((c,i)=>{rise(c.root,b,this.tall?47.6+i*.3:45.2+i*.42,1.4);c.light(.95*away(57+i*.5,57.6+i*.5,b)*(1+.2*night)*out(118.4+i*.3))})
-    this.bridge.pose(b)
-    this.tree.grow(b,47.9,54.2,wind)
+    this.cottages.forEach((c,i)=>{rise(c.root,b,this.tall?47.6+i*.3:45.2+i*.42,1.4);c.light(.95*away(57+i*.5,57.6+i*.5,b)*(1+.2*night)*out(118.4+i*.3)*on)})
+    this.bridge.pose(bridge)
+    this.tree.grow(tree,47.9,54.2,wind,now)
     // On a phone the last shot is so far back that the tree would hide him.
     this.tree.root.scale.setScalar(this.tall&&b>=123.6?.62:1)
-    this.pines.forEach((p,i)=>p.grow(b,41+i*.45,42.2+i*.45,wind))
+    this.pines.forEach((p,i)=>p.grow(b,41+i*.45,42.2+i*.45,wind,now))
     this.balls.forEach((p,i)=>{const at=43+i*.55,k=snap(at,at+1.3,b,.22);p.root.visible=k>.004;p.root.scale.set(k,Math.max(.01,k),k)})
     const doors=[this.home,this.school.house,this.bakery.house,...this.cottages]
     doors.forEach((d,i)=>d.swing(snap(120+i*.5-.2,121.2+i*.5,b,.12)+(i?0:ramp(99.3,100.3,b)*(1-ramp(101.25,101.6,b)))))
     // Lowered on a thread, then a swing that dies away.
-    const drop=ramp(56.6,60.2,b),sway=(b>58?Math.exp(-(b-58)*.055):1)*wind
-    this.moon.visible=b>56.3
-    const swing=.13*Math.sin((b-57)*.72)*sway*ramp(57,60,b)
+    const drop=ramp(56.6,60.2,M),sway=(M>58?Math.exp(-(M-58)*.055):1)*wind
+    this.moon.visible=M>56.3
+    const swing=.13*Math.sin((now-57)*.72)*sway*ramp(57,60,M)
     this.moon.position.set((b>=123.6?this.tall?-11.2:2.9:b>112&&!this.tall?5:b>63.6?3.7:2.9)+6*swing,(b>=123.6&&!this.tall?15:9.7)+(1-drop)*11,-4.4+3*swing)
     this.moon.rotation.z=swing
     // Above the page on a phone, its shadow would look like a slip of the pen.
     this.moon.children[0].layers[this.tall&&b>=123.6?'disable':'enable'](1)
     // Unfolded like a fan, on its own word.
-    this.moon.children[0].scale.x=1.35*Math.max(.03,snap(56.3,57.3,b,.2))
-    this.idle=.3*Math.sin(b*.31+.6)*wind
+    this.moon.children[0].scale.x=1.35*Math.max(.03,snap(56.3,57.3,M,.2))
+    this.idle=.3*Math.sin(now*.31+.6)*wind
     this.moonFace.uniforms.power.value=.38
-    this.roadway.uniforms.reveal.value=b<32.6?-1:road.length*ramp(32.6,40.4,b)+.01
-    const run=ramp(32.6,40.4,b),head=road.at(road.length*run),r=.1+.42*Math.sqrt(1-run)
-    this.roll.visible=b>32.5&&run<.999
-    this.roll.position.set(head.x+head.dx*r*.4,ground(head.x,head.z)+r+.03,head.z+head.dz*r*.4)
-    this.roll.rotation.set(0,Math.atan2(head.dx,head.dz),0,'YXZ');this.roll.rotateX(road.length*run/r);this.roll.scale.set(.95,r,r)
-    this.puffs(b,wind)
-    this.train.root.visible=b>135.9;this.train.unfold(b-135.9)
-    this.train.pose(ride(b),railAt,b,b>leaves?wind:0);this.train.paint.uniforms.power.value=.42
+    this.roadway.uniforms.reveal.value=R<32.6?-1:road.length*ramp(32.6,40.4,R)+.01
+    const rolled=ramp(32.6,40.4,R),head=road.at(road.length*rolled),r=.1+.42*Math.sqrt(1-rolled)
+    this.roll.visible=R>32.5&&rolled<.999
+    this.roll.position.set(head.x+head.dx*r*.4,this.height(head.x,head.z)+r+.03,head.z+head.dz*r*.4)
+    this.roll.rotation.set(0,Math.atan2(head.dx,head.dz),0,'YXZ');this.roll.rotateX(road.length*rolled/r);this.roll.scale.set(.95,r,r)
+    this.puffs(b,wind,now,shop,h.root.visible)
+    this.train.root.visible=T>135.9;this.train.unfold(T-135.9)
+    this.train.pose(run(T),railAt,T,T>leaves?wind:0);this.train.paint.uniforms.power.value=.42
     const next=this.arrival;next?.pose(b)
     this.train.paint.uniforms.cover.value=next?.front??1e6
-    this.rails.material.uniforms.worn.value=(next?.track??-1e6)-this.rails.position.x
-    this.rails.visible=b>135.9;this.rails.material.uniforms.reveal.value=1+37*ramp(135.9,138.4,b)
+    this.rails.material.uniforms.worn.value=(next?.track??(parts.run?-3.6:-1e6))-this.rails.position.x
+    this.rails.visible=T>135.9;this.rails.material.uniforms.reveal.value=Math.min(parts.run?30.5:99,1+37*ramp(135.9,138.4,T))
     // Five puffs to a beat, left hanging where they were made. The last of
     // them has thinned out by the time the station is up.
     this.steam.forEach((m,i)=>{
-      const at=136.6+i*.18,age=b-at,k=age/(next?.possible?Math.min(2.8,139.5-at):2.8)
+      // A train that stays keeps puffing, with the same twenty clouds.
+      const first=136.6+i*.18,at=first+(parts.run?3.6*Math.max(0,Math.floor((T-first)/3.6)):0),age=T-at,k=age/(next?.possible?Math.min(2.8,139.5-at):2.8)
       m.visible=age>0&&k<1&&k>0&&(at<138||!next?.possible)
       if(!m.visible)return
-      m.position.set(ride(at)+1.92+.5*age,1.62+1.15*Math.sqrt(age)+.2*age,railAt+.16*Math.sin(i*2.1)-.1*age)
+      m.position.set(run(at)+1.92+.5*age,1.62+1.15*Math.sqrt(age)+.2*age,railAt+.16*Math.sin(i*2.1)-.1*age)
       m.scale.setScalar((.3+1.5*Math.sqrt(k)*(.8+.35*rand(i*3.7)))*Math.min(1,age*6)*(1-k**3));m.rotation.set(.3*age,i*2.4+.4*age,.25*Math.sin(i*1.7))
     })
-    this.rule.uniforms.reveal.value=b<125?-1:36*ramp(125.4,131,b)
+    this.rule.uniforms.reveal.value=line<125?-1:(parts.line?35:36)*ramp(125.4,131,line)
     const type=nib(b);this.caret.position.x=b<134?-16.4:onPage(0,type.x).x+.16
     this.caret.visible=b>=128&&b<136.05&&(b>=134||b%2<1.25)
-    this.water.uniforms.reveal.value=b<37.6?-1:river.length*ramp(37.6,41,b)+.01
-    this.water.uniforms.scale.value.z=-b*.012*wind
-    this.weather.pose(low&&b>66?Math.floor(b/8)*8:b,b,next?.root.visible?1-ramp(138,140,b):1)
-    u.snow.value=.95*ramp(67,82,b)
+    this.water.uniforms.reveal.value=W<37.6?-1:river.length*ramp(37.6,41,W)+.01
+    this.water.uniforms.scale.value.z=-now*.012*wind
+    this.weather.pose(low&&snow>66?Math.floor(snow/8)*8:snow,b,next?.root.visible?1-ramp(138,140,b):1,rain,stop,melt)
+    u.snow.value=.95*ramp(67,82,snow)*melt
     u.lantern.value=.5+.5*night
     const lamps=u.lamps.value
     lamps.forEach(l=>l.set(0,-50,0,0))
@@ -333,12 +390,12 @@ export class Stage{
   }
   // From the chimney on "home", from the bakery on "bread", and later from
   // every hearth that has someone to come home to.
-  private puffs(b:number,wind:number){
-    const from=[[7.55,ground(hill.x,hill.z)+3.2,-3.25,21.8],[12.5,3.4,1.2,45.8],[7.55,ground(hill.x,hill.z)+3.2,-3.25,64]]
+  private puffs(b:number,wind:number,now:number,shop:number,home:boolean){
+    const top=this.height(hill.x,hill.z)+3.2,from=[[7.55,top,-3.25,21.8],[12.5,3.4,1.2,45.8],[7.55,top,-3.25,64]]
     this.smoke.forEach((m,i)=>{
-      const [x,y,z,at]=from[Math.floor(i/3)],age=b-at-(i%3)*.95,long=at>60?7:4.4
+      const [x,y,z,at]=from[Math.floor(i/3)],age=(at>60?now:at>40?shop:b)-at-(i%3)*.95,long=at>60?7:4.4
       const turn=at>60?((age%long)+long)%long:age
-      m.visible=age>0&&(at>60?b<76||b>117:age<long)
+      m.visible=age>0&&(at>60?home&&(b<76||b>117):age<long)
       if(!m.visible)return
       const k=turn/long,s=(.3+1.0*k)*Math.min(1,turn*3)*(1-k**3)
       m.position.set(x+(.4*k+.9*k*k)*(wind?1:.4),y+3.1*k,z+.2*Math.sin(turn+i));m.scale.setScalar(Math.max(.001,s));m.rotation.set(turn*.3+i,turn*.42,i)
@@ -398,8 +455,8 @@ export class Stage{
     // Home, as fast as a paper road allows. A footfall on every half beat.
     const s=this.someone,go=sat((b-95.6)/5.75),far=mix(7.9,.25,go),p=road.at(far),inside=ramp(100,101.2,b)
     s.mesh.visible=b>95.4&&b<101.75
-    this.runner.set(p.x,ground(p.x,p.z),p.z).lerp(new Vector3(-.46,.03,.85).applyMatrix4(this.home.root.matrixWorld),inside)
-    this.runner.y=Math.max(this.runner.y,ground(this.runner.x,this.runner.z)+.03)
+    this.runner.set(p.x,this.height(p.x,p.z),p.z).lerp(new Vector3(-.46,.03,.85).applyMatrix4(this.home.root.matrixWorld),inside)
+    this.runner.y=Math.max(this.runner.y,this.height(this.runner.x,this.runner.z)+.03)
     this.stature=mix(1.3,.84,ramp(98.4,100.9,b))
     if(s.mesh.visible){
       s.pose(running((b-96)*Math.PI*2+Math.PI*.62))
@@ -441,15 +498,33 @@ export class Stage{
     const d=to.clone().sub(from),long=d.length()
     t.position.copy(from);t.scale.set(1,long,1);t.quaternion.setFromUnitVectors(new Vector3(0,1,0),d.divideScalar(long))
   }
-  render(v:View,frame:number){
-    const {camera:c,renderer:r,lens,scene}=this
-    c.aspect=lens.stage.width/lens.stage.height;c.fov=v.fov
+  // The room looks at the same moment more than once: through the film's own
+  // camera, from where the reader stands, and through the reading glass.
+  render(v:View,frame:number,lens=this.lens,to:WebGLRenderTarget|null=null){
+    const {camera:c,renderer:r,scene}=this
+    if(v.piece)c.setViewOffset(...v.piece)
+    else{if(c.view)c.clearViewOffset();c.aspect=lens.stage.width/lens.stage.height}
+    c.fov=v.fov
     c.position.copy(v.eye);c.up.set(Math.sin(v.roll),Math.cos(v.roll),0);c.lookAt(v.at)
-    c.updateProjectionMatrix();c.updateMatrixWorld();this.hang(v)
+    c.updateProjectionMatrix();c.updateMatrixWorld();if(!v.again)this.hang(v)
     // They run to the left and then away from us, always seen from the side.
-    if(this.someone.mesh.visible)this.someone.stand([this.runner.x,this.runner.y,this.runner.z],this.stature,v.eye,-1)
+    if(this.someone.mesh.visible&&!v.again)this.someone.stand([this.runner.x,this.runner.y,this.runner.z],this.stature,v.eye,-1)
     // Out of the shot, it takes its shadow along.
     this.pencil.visible&&=v.pencil!==false
+    if(!v.again)this.shade()
+    this.backdrop.visible=true;this.desk.visible=!v.bare;this.backdrop.material.uniforms.dim.value=v.bare?0:v.dim??1
+    this.painted.value=v.wood?0:1;this.lensSize.value.set(lens.stage.width,lens.stage.height)
+    this.backdrop.material.uniforms.far.value=this.beyond.value=Math.abs(v.plate)
+    // Snow would only hide the writing.
+    const {drops,flakes}=this.weather,wet=drops.visible,cold=flakes.visible
+    if(v.bare)drops.visible=flakes.visible=false
+    r.setRenderTarget(lens.stage);r.render(scene,c)
+    drops.visible=wet;flakes.visible=cold
+    lens.finish(v.look,frame,to)
+    return this.canvas
+  }
+  private shade(){
+    const {renderer:r,scene}=this
     this.backdrop.visible=false;this.desk.visible=false
     scene.overrideMaterial=this.cast
     r.setRenderTarget(this.shadow);r.render(scene,this.sun)
@@ -460,12 +535,6 @@ export class Stage{
     }
     r.autoClear=true;this.sun.layers.set(1);this.cast.uniforms.density.value=1
     scene.overrideMaterial=null
-    this.backdrop.visible=true;this.desk.visible=true
-    this.painted.value=v.wood?0:1;this.lensSize.value.set(lens.stage.width,lens.stage.height)
-    this.backdrop.material.uniforms.far.value=this.beyond.value=Math.abs(v.plate)
-    r.setRenderTarget(lens.stage);r.render(scene,c)
-    lens.finish(v.look,frame)
-    return this.canvas
   }
   // Everything the first frame would otherwise stop for.
   private compiling=0

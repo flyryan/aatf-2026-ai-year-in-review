@@ -45,32 +45,35 @@ export class Weather{
   }
   // Height of one scrap before it turns to snow. They all start above the
   // frame, so the first line of rain comes down as a front.
-  private wet(d:Bit,b:number){
-    const y=span+d.phase*span-(Math.min(b,cue.stop)-cue.rain+.9)*d.speed*7.6
+  private wet(d:Bit,b:number,stop:number){
+    const y=span+d.phase*span-(Math.min(b,stop)-cue.rain+.9)*d.speed*7.6
     return y>span?-99:mod(y,span)
   }
   // Paper weather leaves with the colours and comes back with them.
-  pose(b:number,clock=b,thin=1){
-    const there=thin*(1-ramp(76.4,78.2,clock)*(1-ramp(116.6,118.4,clock))),on=b>cue.rain-1&&there>0
-    this.drops.visible=on&&b<cue.drop+1.4
-    this.flakes.visible=on&&b>cue.snow-.5
-    if(!on)return
+  // Rain and snow each have a clock, and stop is when the rain is told to.
+  pose(b:number,clock=b,thin=1,rain=b,stop=cue.stop,melt=1){
+    const there=thin*(1-ramp(76.4,78.2,clock)*(1-ramp(116.6,118.4,clock))),drop=stop+(cue.drop-cue.stop)
+    this.drops.visible=there>0&&rain>cue.rain-1&&rain<drop+1.4
+    this.flakes.visible=there*melt>0&&b>cue.snow-.5
+    if(!this.drops.visible&&!this.flakes.visible)return
     const {m,p,q,e,s}=this
     for(let i=0;i<count;i++){
       const d=bits[i]
-      const y=this.wet(d,b)
-      const hung=b>cue.stop?.05*Math.sin((b-cue.stop)*.55+d.phase*20)*sat((b-cue.stop)/3):0
-      const turned=cue.snow+d.phase*2.2-.35
-      // Let go again, all of them, and down before the picture changes.
-      const loose=Math.max(0,b-cue.drop-d.phase*.2),down=17*loose*loose
-      const shown=y<-10?0:sat((y+hung-down-ground(d.x,d.z))/.2)
       if(this.drops.visible){
-        const splash=b<cue.stop?sat((y-ground(d.x,d.z))/.35):1
-        p.set(d.x,y+hung-down,d.z);e.set(.12*d.lean,d.turn+(b>cue.stop?.1*Math.sin(b*.4+i):0),.1*d.lean);q.setFromEuler(e)
-        s.set(1,b<cue.stop?1.75:1+.75*Math.exp(-(b-cue.stop)*4)*Math.cos((b-cue.stop)*9)+Math.min(.75,loose*1.6),1).multiplyScalar(d.size*shown*splash)
+        const y=this.wet(d,rain,stop),held=rain>stop
+        const hung=held?.05*Math.sin((rain-stop)*.55+d.phase*20)*sat((rain-stop)/3):0
+        // Let go again, all of them, and down before the picture changes.
+        const loose=Math.max(0,rain-drop-d.phase*.2),down=17*loose*loose
+        const shown=y<-10?0:sat((y+hung-down-ground(d.x,d.z))/.2)
+        const splash=rain<stop?sat((y-ground(d.x,d.z))/.35):1
+        p.set(d.x,y+hung-down,d.z);e.set(.12*d.lean,d.turn+(held?.1*Math.sin(rain*.4+i):0),.1*d.lean);q.setFromEuler(e)
+        s.set(1,rain<stop?1.75:1+.75*Math.exp(-(rain-stop)*4)*Math.cos((rain-stop)*9)+Math.min(.75,loose*1.6),1).multiplyScalar(d.size*shown*splash)
         this.drops.setMatrixAt(i,m.compose(p,q,s))
       }
       if(this.flakes.visible){
+        // Every flake opens where a drop was left hanging.
+        const y=this.wet(d,cue.stop,cue.stop),hung=.05*Math.sin((b-cue.stop)*.55+d.phase*20)
+        const turned=cue.snow+d.phase*2.2-.35
         const fall=Math.max(0,b-turned),drift=.62*d.speed*fall
         const top=span+1.5,yy=mod(y+hung-drift,top)
         const sway=Math.min(1,fall*.4)
@@ -78,7 +81,7 @@ export class Weather{
         e.set(fall*.5*d.lean+d.turn*.2,d.turn+fall*.34*(d.lean>0?1:-1),fall*.22);q.setFromEuler(e)
         const g=ground(p.x,p.z)
         const pop=snap(turned,turned+1,b,.3)
-        s.setScalar(d.size*pop*there*sat((yy-g-.9)/.8)*sat((top-yy)/1.2)*1.05)
+        s.setScalar(d.size*pop*there*melt*sat((yy-g-.9)/.8)*sat((top-yy)/1.2)*1.05)
         this.flakes.setMatrixAt(i,m.compose(p,q,s))
       }
     }

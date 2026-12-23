@@ -1,0 +1,234 @@
+:host{
+  color-scheme:light;
+  --night:#071d26;--dusk:#0c2a35;--slate:#12384a;--paper:#fff3da;--ink:#0b2a35;--red:#c93a22;--teal:#0d4656;--sea:#3f9dab;--soft:#665a45;
+  --rule:#4f86b447;--gap:clamp(8px,1.7vmin,22px);--wide:clamp(400px,34vw,472px);--lift:0 1px 0 #fff8 inset,0 18px 40px -14px #000c,0 3px 9px #0007;
+  font:500 16px/1.42 Work,sans-serif;color:var(--ink)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+h1,h2,p,ol,figure,blockquote,fieldset{margin:0;padding:0;border:0}
+ol{list-style:none}
+button,input,select{font:inherit;color:inherit;margin:0}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+svg{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.desk{position:absolute;inset:0;overflow:hidden;background:var(--night)}
+
+/* The town fills the window. Everything else is lying on top of it. */
+.view,#picture,#stage{position:absolute;inset:0;width:100%;height:100%}
+#picture{object-fit:cover;object-position:78% 50%;user-select:none;transition:opacity .5s}
+#stage{touch-action:none;cursor:grab;opacity:0;transition:opacity .5s}
+.live #stage{opacity:1}
+.live #picture{opacity:0}
+#stage:active{cursor:grabbing}
+[data-tool=read] #stage,[data-tool=fold] #stage{cursor:pointer}
+#stage:focus-visible{outline:3px solid var(--paper);outline-offset:-5px}
+
+header{
+  position:absolute;z-index:1;top:0;right:0;left:calc(max(var(--gap),env(safe-area-inset-left)) + var(--wide));display:flex;align-items:center;gap:6px;color:var(--paper);
+  padding:max(var(--gap),env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) 0 calc(var(--gap) + 4px);pointer-events:none
+}
+h1{margin-right:auto;font:650 17px/1.2 Work,sans-serif;text-wrap:balance;text-shadow:0 1px 6px #071d26,0 0 18px #071d26}
+header button{
+  pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;
+  border-radius:22px;background:#071d26d1;font-weight:600
+}
+header button:hover{background:var(--slate)}
+header :focus-visible,.bench :focus-visible{outline-color:var(--paper)}
+#story{padding:0 16px 0 12px}
+#story[aria-expanded=true]{background:var(--paper);color:var(--ink)}
+
+/* A sheet of the same paper, with the lines ruled on it. */
+.sheet{
+  position:absolute;display:flex;flex-direction:column;container-type:inline-size;box-shadow:var(--lift);
+  /* It was folded in three to get here. */
+  background:linear-gradient(#0000 calc(33% - 9px),#b99f6a24 33%,#fffaf0b0 calc(33% + 1px),#0000 calc(33% + 12px)),
+    linear-gradient(#0000 calc(67% - 9px),#b99f6a24 67%,#fffaf0b0 calc(67% + 1px),#0000 calc(67% + 12px)),var(--paper);border-radius:2px;
+  top:var(--gap);bottom:var(--gap);left:max(var(--gap),env(safe-area-inset-left));width:var(--wide)
+}
+#grip{display:none}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(10px,2.2vh,22px) var(--side) 10px;--side:clamp(16px,1.7vw,24px);scrollbar-width:thin;scrollbar-color:#b9a988 transparent}
+h2{font:600 16px/1.3 Work,sans-serif}
+#title{color:var(--soft);margin-bottom:4px}
+#poem li{border-bottom:1px solid var(--rule)}
+.you{font:700 var(--hand)/34px Caveat,cursive;--hand:clamp(20px,1.62vw,24px);padding:5px 0}
+.claude{font:500 clamp(16px,1.18vw,17px)/1.35 Newsreader,Georgia,serif;padding:6px 0 5px}
+#poem .now{box-shadow:0 -2px 0 var(--red) inset}
+.you .now{box-shadow:0 -9px 0 -6px var(--red) inset}
+
+/* Kept words stand up on a flap of coloured paper. A word that is folded away
+   lies flat: a dashed outline is left, and it is crossed out. */
+#poem button{position:relative;display:inline-block;min-width:44px;height:44px;font:inherit;line-height:44px;vertical-align:top;padding:0 .26em;margin:-5px 0;color:var(--ink);isolation:isolate}
+#poem button::before{content:'';position:absolute;z-index:-1;inset:6px 0 5px;border:1.5px solid var(--teal);border-bottom-width:4px;background:#cfe3dc;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+#poem button::after{content:'';position:absolute;top:6px;right:0;border:4.5px solid;border-color:transparent transparent var(--teal) var(--teal)}
+#poem button:hover::before{background:#bbd9d2}
+#poem [aria-pressed=false]{color:var(--soft);text-decoration:line-through 2px}
+#poem [aria-pressed=false]::before{background:none;border:1.5px dashed #857657;clip-path:none}
+#poem [aria-pressed=false]::after{display:none}
+#poem [aria-pressed=false]:hover::before{background:#f5e4c0}
+#poem button:focus-visible{outline-offset:-2px;z-index:1}
+
+.next{display:flex;align-items:center;border-bottom:2px solid #4f86b4;margin-top:6px}
+#line{
+  flex:1;min-width:0;height:50px;border:0;border-radius:0;background:none;padding:0 2px;outline-offset:0;
+  font:700 clamp(25px,1.95vw,29px)/1 Caveat,cursive;caret-color:var(--red)
+}
+#line::placeholder{color:#7a6b4f;opacity:1}
+#clear{width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}
+#clear:hover{color:var(--ink)}
+#reply{min-height:1.5em;margin-top:6px;font-weight:600;color:var(--teal);overflow-wrap:anywhere}
+.fine{font-size:14px;color:var(--soft)}
+
+.perform{display:flex;align-items:center;gap:10px;padding:9px clamp(12px,1.6vw,22px);border-top:1px solid #d9c69c;background:#fdeccb}
+#play{display:flex;align-items:center;justify-content:center;gap:6px;min-width:96px;height:44px;padding:0 16px 0 10px;border-radius:22px;background:var(--red);color:#fff;font-weight:650}
+#play:hover{background:#b02f19}
+#play[aria-busy=true]{cursor:progress}
+#reset{display:flex;align-items:center;gap:6px;min-width:44px;height:44px;justify-content:center;font-weight:600}
+#reset:hover{color:var(--red)}
+#reset svg{width:21px;height:21px}
+@container (max-width:430px){
+  #reset span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+}
+#beat{flex:1;min-width:40px}
+#count{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:7.1em;text-align:right}
+input[type=range]{appearance:none;height:44px;background:none;cursor:pointer;--amount:0%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--teal) var(--amount),#c7b48b var(--amount))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--teal) var(--amount),#c7b48b var(--amount))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--teal)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--teal)}
+
+/* Four cards on the front edge of the desk. The one in use is folded up. */
+.bench{
+  position:absolute;right:calc(max(var(--gap),env(safe-area-inset-right)) + var(--taken,0px));bottom:max(var(--gap),env(safe-area-inset-bottom));
+  left:calc(max(var(--gap),env(safe-area-inset-left)) + var(--wide) + var(--gap));
+  display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none
+}
+#help{color:var(--paper);background:#071d26d9;padding:5px 14px 6px;border-radius:3px;text-align:center;text-wrap:balance}
+#tools{display:flex;pointer-events:auto;background:var(--dusk);box-shadow:var(--lift);border-radius:3px}
+#tools button{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-width:104px;height:56px;padding:0 18px;
+  color:var(--paper);font-weight:600;transition:transform .16s,background .16s;border-radius:3px
+}
+#tools button+button:not([aria-pressed=true]){box-shadow:-1px 0 #fff3da26}
+#tools button:not([aria-pressed=true]):hover{background:var(--slate)}
+#tools [aria-pressed=true]{background:var(--paper);color:var(--ink);transform:translateY(-7px);box-shadow:0 5px 0 -0px #d9c69c,0 12px 14px #0008}
+
+#corner{position:absolute;right:max(var(--gap),env(safe-area-inset-right));top:calc(var(--gap) + 56px);width:clamp(150px,24vw,340px);background:var(--paper);padding:7px 7px 0;box-shadow:var(--lift)}
+#film{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--night)}
+#corner figcaption{font-size:14px;line-height:26px;font-weight:600}
+
+/* Slips of paper: who wrote a line, and one building's sheet. They lie on the
+   poem, so opening one never moves the town from under the glass. */
+.slip{
+  position:absolute;left:max(var(--gap),env(safe-area-inset-left));bottom:calc(var(--gap) + 63px);width:var(--wide);
+  max-height:calc(100% - 2*var(--gap) - 63px);overflow-y:auto;background:var(--paper);box-shadow:0 -1px #d9c69c,0 -14px 26px -12px #0008;padding:18px 22px 16px;border-radius:2px
+}
+.slip:focus,#stages:focus{outline:none}
+.shut{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}
+.shut:hover{color:var(--red)}
+#quote{font:700 31px/1.18 Caveat,var(--script,cursive);padding-right:34px;overflow-wrap:anywhere;text-wrap:balance}
+#quote:lang(ja){--script:"Klee One",Klee,YuKyokasho,"Yu Mincho","Hiragino Mincho ProN",serif}
+#quote:lang(zh),#quote:lang(lzh){--script:"Kaiti TC","Kaiti SC",STKaiti,KaiTi,BiauKai,serif}
+#quote:lang(ko){--script:"Nanum Pen Script",GungSeo,Batang,serif}
+#quote:lang(ar),#quote:lang(fa){--script:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif}
+#quote:lang(he){--script:"Corsiva Hebrew","Noto Serif Hebrew",David,serif}
+#quote:lang(ta),#quote:lang(bn),#quote:lang(sa),#quote:lang(grc){--script:"Noto Serif",Georgia,serif}
+#quote:is(:lang(ja),:lang(zh),:lang(lzh),:lang(ko),:lang(ar),:lang(fa),:lang(he),:lang(ta),:lang(bn),:lang(sa),:lang(grc)){font-weight:500;font-size:27px;line-height:1.4}
+#english{margin-top:8px;font:500 18px/1.35 Newsreader,Georgia,serif}
+#english:empty{display:none}
+#author{margin-top:12px;font-weight:650}
+#work{color:var(--soft)}
+a{color:#a32a15;text-underline-offset:.2em}
+#source{display:inline-flex;align-items:center;min-height:44px}
+#which{width:100%;height:44px;margin:9px 0 4px;padding:0 12px;border:1.5px solid var(--teal);border-radius:3px;background:#fffaf0;font-weight:600;font-size:16px}
+.slide{display:flex;align-items:center;gap:12px;font-weight:600}
+.slide input{flex:1;min-width:0}
+.print{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:6px}
+fieldset{display:flex;border:1.5px solid var(--teal);border-radius:3px}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+fieldset span{display:grid;place-items:center;height:41px;min-width:56px;padding:0 12px;font-weight:600}
+fieldset :checked+span{background:var(--teal);color:var(--paper)}
+fieldset :focus-visible+span{outline:3px solid var(--red);outline-offset:3px}
+#print{flex:1;height:44px;padding:0 16px;background:var(--teal);color:var(--paper);font-weight:650;border-radius:3px;white-space:nowrap}
+#print:hover{background:var(--slate)}
+#return{height:44px;text-decoration:underline;text-underline-offset:.25em;font-weight:600}
+
+/* The story is a longer strip of the same paper. */
+#stages{
+  position:absolute;z-index:2;top:var(--gap);bottom:var(--gap);right:max(var(--gap),env(safe-area-inset-right));width:min(440px,calc(100vw - 2*var(--gap)));
+  overflow-y:auto;overscroll-behavior:contain;background:var(--paper);box-shadow:var(--lift);padding:20px 26px 26px;border-radius:2px
+}
+#stages .shut{position:sticky;float:right;top:0;margin:-10px -14px 0 0;background:var(--paper);border-radius:50%;z-index:1}
+#stages h2{font:700 34px/1.1 Caveat,cursive;}
+#stages h2+p{margin:4px 0 20px;color:var(--soft)}
+#stages li+li{margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)}
+#stages img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#e8d7b2}
+#stages time{display:block;margin-top:11px;color:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}
+#stages h3{margin:0;font:650 18px/1.3 Work,sans-serif}
+#stages li p{margin-top:5px}
+
+/* Without room for a third column the story covers the town. */
+@media(max-width:1180px) and (min-aspect-ratio:1/1){
+  #stages{left:calc(max(var(--gap),env(safe-area-inset-left)) + var(--wide) + var(--gap));width:auto;padding-inline:max(24px,(100vw - var(--wide) - 560px)/2)}
+}
+
+/* Upright: the sheet slides under the town, and the tools sit on its edge. */
+@media(max-aspect-ratio:1/1){
+  .desk{--sheet:46dvh}
+  #picture{height:calc(100% - var(--sheet) + 20px);object-position:71% 100%}
+  header{left:0;padding-left:max(14px,env(safe-area-inset-left))}
+  .sheet{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--sheet);border-radius:0;background:var(--paper);box-shadow:0 -12px 30px -10px #000a}
+  .sheet::after{content:'';height:env(safe-area-inset-bottom);flex:none;background:#fdeccb}
+  #grip{display:grid;place-items:center;width:100%;height:28px;flex:none;touch-action:none;cursor:grab;position:relative}
+  #grip::after{content:'';position:absolute;inset:-6px 25% -10px}
+  #grip span{width:46px;height:5px;border-radius:3px;background:#b7a47a}
+  .scroll{padding-top:7px;--side:18px}
+  #grip{order:-2}
+  .perform{order:-1;border-top:0;border-bottom:1px solid #d9c69c;padding:0 14px 6px;background:none}
+  .bench{left:0;right:0;bottom:var(--sheet);gap:8px}
+  #tools{width:100%;border-radius:0;box-shadow:none}
+  #tools button{flex:1;min-width:0;padding:0 4px;border-radius:0}
+  #tools [aria-pressed=true]{transform:none;box-shadow:none}
+  .slip{left:0;right:0;bottom:0;width:auto;max-height:none;height:var(--sheet);box-shadow:none;padding:18px 18px calc(14px + env(safe-area-inset-bottom))}
+  /* The film shares a row with the help line, to leave the set in view. */
+  #corner{top:auto;bottom:calc(var(--sheet) + 66px);right:10px;width:min(38vw,300px);padding:5px 5px 0}
+  [data-tool=set] #help{align-self:flex-start;margin:0 calc(min(38vw,300px) + 22px) 0 10px}
+  #stages{top:0;bottom:0;right:0;left:0;width:auto;padding:max(18px,env(safe-area-inset-top)) max(20px,50vw - 260px) 30px;border-radius:0}
+  .you{--hand:clamp(20px,5.1vw,27px)}
+  .claude{font-size:clamp(16px,4.3vw,19px)}
+}
+@media(max-aspect-ratio:1/1) and (max-width:560px){
+  #tools button{flex-direction:column;gap:1px;font-size:14px;height:58px}
+  #help{font-size:15px}
+  :not([data-tool=set])>.bench #help{margin-inline:12px}
+  #sound,#close,#story{width:44px;padding:0}
+  #story span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  #play{min-width:88px;padding:0 13px 0 7px}
+}
+/* A phone on its side. */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  .desk{--gap:8px;--wide:clamp(270px,45.5vw,384px)}
+  .bench{gap:5px}
+  #title{display:none}
+  .sheet{background:var(--paper)}
+  .scroll{padding-top:4px;--side:10px}
+  .perform{padding:3px 10px;gap:6px}
+  #play{min-width:44px;padding:0 9px}
+  #play span,#story span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  #story{padding:0;width:44px}
+  #count{min-width:0}
+  h1{font-size:15px}
+  #tools button{height:44px;min-width:0;padding:0 11px;gap:6px;font-size:15px}
+  #help{font-size:14px;padding:2px 10px 3px}
+  .slip{bottom:59px;max-height:calc(100% - 67px);padding:12px 16px}
+  #corner{top:58px;width:156px;padding:4px 4px 0}
+  #corner figcaption{line-height:20px}
+  .you{--hand:20px}
+  /* Line 10 is a hair wider in Safari. */
+  .claude{letter-spacing:-.006em}
+}
+.flat #tools,.flat #corner,.flat .next,.flat #reply,.flat .fine,.flat #reset{display:none}
+.flat #stage{pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

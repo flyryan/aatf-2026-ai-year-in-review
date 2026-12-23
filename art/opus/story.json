@@ -1,0 +1,58 @@
+[
+ {
+  "time": "7 min",
+  "title": "A sonnet, for Sonnet",
+  "text": "The release was Claude Opus and Sonnet 5.6, so the film became a sonnet: 14 lines of ten syllables. At 150 BPM, averaging one syllable to a beat, that runs exactly 56 seconds.",
+  "image": "opus/room/story-1.webp",
+  "alt": "The first score sheet, drawn for this page from its data. The poem’s 14 lines are laid out on a grid of beats with a dot for each syllable. The first eight lines are in handwriting and the last six in a book serif. Line 9 reads “I’ve never seen a hill, or felt the rain.”"
+ },
+ {
+  "time": "21 min",
+  "title": "One word changed",
+  "text": "Line 9 began as “I’ve never seen a hill.” Claude can look at photographs, so “seen” became “climbed.” Every other word, note and beat on that first score sheet stayed.",
+  "image": "opus/room/story-2.webp",
+  "alt": "A test sheet from a few minutes later. “Start with a hill” is set in three handwriting typefaces, and “I’ve never climbed a hill, or felt the rain” in six serif ones."
+ },
+ {
+  "time": "32 min",
+  "title": "The first frames",
+  "text": "The first render already had the whole town. The raindrops were dark grey with heavy outlines, and trees blocked the view. The drops became light blue, and the trees in front got smaller.",
+  "image": "opus/room/story-3.webp",
+  "alt": "An early render of the paper town on a white page. Dark grey raindrops hang all over it, and large trees stand in front of the houses."
+ },
+ {
+  "time": "50 min",
+  "title": "A world made of handwriting",
+  "text": "The poem says Claude learned rain from what people wrote, so at line 9 every surface becomes handwriting. A helper, also Claude, checked each of the 152 quotations, in 28 languages, against a source.",
+  "image": "opus/room/story-4.webp",
+  "alt": "The first render of the written world. A dark hill, its road and the house on top are made only of glowing lines of handwriting, under the words “You wrote them down.”"
+ },
+ {
+  "time": "58 min",
+  "title": "A score checked by measurement",
+  "text": "The tune has one note for each of the 140 syllables. The rain in line 12 is the sound of pencils writing. Claude couldn’t listen to the mix, so it measured it instead.",
+  "image": "opus/room/story-5.webp",
+  "alt": "A spectrogram of the mix with the poem’s words along the top. It fills with colour at “rain” and goes completely black at “stop.”"
+ },
+ {
+  "time": "1 h 37 min",
+  "title": "The first viewer saw a bird",
+  "text": "A second Claude watched without seeing the plan. It understood the idea, but “the person reads as a bird,” and a caption gave away the rain joke. Claude fixed both.",
+  "image": "opus/room/story-6.webp",
+  "alt": "The same moment twice: a figure made of writing runs with an open book held overhead. On the left, hair streams out level like a long beak. On the right, in the finished film, the head is clearly a person’s."
+ },
+ {
+  "time": "1 h 54 min",
+  "title": "A new ending",
+  "text": "After “The next is yours,” a train laid its track over the empty line. Another Claude said that contradicted the words. Now the cursor types “A train.” and the train folds up beside it.",
+  "image": "opus/room/story-7.webp",
+  "alt": "Two endings. Above, the old one: railway track covers the empty line under the poem. Below, the new one: “A train” is typed on that line and the first paper carriage stands next to it."
+ },
+ {
+  "time": "2 h 15 min",
+  "title": "Finished",
+  "text": "A third viewer, also Claude, took the ending as “your turn, and it still works.” After a last round of fixes the film was finished, with more than half of the six hours left.",
+  "image": "opus/room/story-8.webp",
+  "alt": "The finished film. Skunky sits at his desk behind the snowy paper town, holding out a pencil, under the words “I built it out of words. The next is yours.”"
+ }
+]

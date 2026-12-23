@@ -60,7 +60,7 @@ export class Land{
   // The hill arrives on its word. The swell runs outward through the sheet.
   pose(b:number){
     const at=Math.min(b,16)
-    if(at===this.last)return
+    if(at===this.last)return false
     this.last=at
     const f=this.field
     for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
@@ -84,7 +84,23 @@ export class Land{
       for(let k=0;k<3;k++){n[o+k*3]=p;n[o+k*3+1]=q;n[o+k*3+2]=r}
     }
     pos.needsUpdate=norm.needsUpdate=true
+    return true
   }
+}
+// Lay a strip of paper over the land as it is at the moment. Without a field
+// it goes back to where it was cut, to the last digit.
+export function drape(g:BufferGeometry,field?:ArrayLike<number>){
+  const pos=g.getAttribute('position') as BufferAttribute,norm=g.getAttribute('normal') as BufferAttribute
+  const p=pos.array as Float32Array,n=norm.array as Float32Array
+  const rest:{p:Float32Array,n:Float32Array}=g.userData.rest??={p:p.slice(),n:n.slice()}
+  p.set(rest.p);n.set(rest.n)
+  if(field)for(let o=0;o<p.length;o+=9){
+    for(let k=o;k<o+9;k+=3)p[k+1]+=ground(p[k],p[k+2],field)-ground(p[k],p[k+2])
+    const ax=p[o+3]-p[o],ay=p[o+4]-p[o+1],az=p[o+5]-p[o+2],bx=p[o+6]-p[o],by=p[o+7]-p[o+1],bz=p[o+8]-p[o+2]
+    const x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx,l=(Math.hypot(x,y,z)||1)*(y<0?-1:1)
+    for(let k=o;k<o+9;k+=3){n[k]=x/l;n[k+1]=y/l;n[k+2]=z/l}
+  }
+  pos.needsUpdate=norm.needsUpdate=true
 }
 
 export type Path={points:V2[],s:number[],length:number,at:(s:number)=>{x:number,z:number,dx:number,dz:number}}
