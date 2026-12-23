@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,PerspectiveCamera} from 'three'
 import {bascule} from '../src/september/bascule.ts'
-import {balcony,dart,chase,wing,deckHalfWidth,clearSpan,cameraAt,paperInView} from '../src/september/crossing.ts'
+import {balcony,dart,chase,wing,deckHalfWidth,clearSpan,cameraAt,paperInView,reflected} from '../src/september/crossing.ts'
 
 test('the same paper dart and camera pass under the central span in that order',()=>{
   let fore=false,behind=false
@@ -148,6 +148,35 @@ test('the camera rises over the rail faster than the water moves below it',()=>{
     const early=clearance(-2),pass=clearance(-1),over=clearance(-.65)
     assert.ok(pass-early>(w/h<.6?.04:.075),w+'x'+h)
     assert.ok(over>pass+.04)
+  }
+})
+
+test('the water carries the dart’s reflection under it all along the river, then loses it on the climb',()=>{
+  const cam=new PerspectiveCamera()
+  for(const [w,h] of [[1920,1080],[2560,960],[820,1180],[390,844]]){
+    let last
+    for(let i=0;i<=960;i++){
+      const t=i/120
+      cameraAt(cam,w,h,t)
+      const flight=dart(t),image=reflected(cam.position,flight)
+      const screen=(pose,span,flip,v)=>{
+        const p=new Vector3(...v).multiplyScalar(span).applyQuaternion(pose.rotation)
+        if(flip)p.y*=-1
+        p.add(pose.position).project(cam)
+        return [(p.x+1)/2,(1-p.y)/2]
+      }
+      const center=screen(image,image.span,true,[0,0,0])
+      if(last&&t<7)assert.ok(Math.abs(center[1]-last)<.035,`jumps at ${t}s in ${w}x${h}`)
+      last=center[1]
+      // Clear of the water before the whale comes up through it.
+      if(t>=7.15&&t<7.6)assert.ok(screen(image,image.span,true,[.664,0,0])[1]>1,`still in view at ${t}s in ${w}x${h}`)
+      if(t<2.6||t>6.6)continue
+      const paper=screen(flight,wing,false,[0,0,0])
+      const nose=screen(image,image.span,true,[.664,0,0]),keel=screen(flight,wing,false,[-.454,-.196,0])
+      assert.ok(center[1]<1&&nose[1]<.95,`out of view at ${t}s in ${w}x${h}`)
+      assert.ok(nose[1]>keel[1],`touches the paper at ${t}s in ${w}x${h}`)
+      assert.ok(Math.abs(center[0]-paper[0])<.06,`drifts sideways at ${t}s in ${w}x${h}`)
+    }
   }
 })
 

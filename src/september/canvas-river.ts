@@ -4,7 +4,7 @@ import {PerspectiveCamera,Vector3} from 'three'
 import {ease,mix,sheet,spot,tint,type C,type Point} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {bascule,type Panel} from './bascule.ts'
-import {cameraAt,dart,wing} from './crossing.ts'
+import {cameraAt,dart,reflected} from './crossing.ts'
 import type {Vec} from './camera.ts'
 import type {Art} from './art.ts'
 
@@ -143,11 +143,11 @@ export class CanvasRiver{
     sky.save();sky.scale(mw/w,mh/h)
     distance(sky,-1)
     city(sky,-1)
-    const {position,rotation}=dart(t)
+    const {position,rotation,span}=reflected(cam.position,dart(t))
     const points:Vec[]=[[.664,0,0],[-.536,.105,-.438],[-.454,-.196,0],[-.536,.105,.438]]
     const paper=points.map(v=>{
-      const p=new Vector3(...v).multiplyScalar(wing).applyQuaternion(rotation).add(position)
-      return project(p.x,-p.y,p.z)
+      const p=new Vector3(...v).multiplyScalar(span).applyQuaternion(rotation)
+      return project(position.x+p.x,position.y-p.y,position.z+p.z)
     })
     polygon(sky,visible(paper))
     sky.fillStyle='#e55726';sky.fill()

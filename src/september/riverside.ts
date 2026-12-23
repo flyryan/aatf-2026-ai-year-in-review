@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {bascule,type Panel} from './bascule.ts'
-import {wing,dart,cameraAt} from './crossing.ts'
+import {dart,cameraAt,reflected} from './crossing.ts'
 import type {Art} from './art.ts'
 
 function page(im:HTMLImageElement){
@@ -202,12 +202,16 @@ export class Riverside{
     for(const [i,skin] of (['paint','belfry','wharf'] as const).entries())
       this.bridge.add(mesh(pieces.filter(p=>p.skin===skin),i?this.images[i]:null))
     // A simple reflection mesh follows the detailed paper, including roll.
+    // Two wings and the keel keep the fold readable through the ripples.
     const dart=new T.BufferGeometry()
-    dart.setAttribute('position',new T.Float32BufferAttribute(
-      [.664,0,0,-.454,-.196,0,-.536,.105,-.438,-.536,.105,.438],3))
-    dart.setIndex([0,1,2,0,3,1])
-    this.paper=new T.Mesh(dart,new T.MeshBasicMaterial({color:0xf54b1e,side:T.DoubleSide}))
-    this.paper.scale.setScalar(wing)
+    const nose=[.664,0,0],tail=[-.454,-.196,0],root=[-.478,-.012]
+    const folds:[number[],number[],number[]][]=[
+      [[...root,-.038],[-.536,.105,-.438],[.98,.37,.16]],
+      [[-.536,.105,.438],[...root,.038],[.85,.24,.1]],
+      [tail,[...root,-.038],[.45,.09,.08]],[[...root,.038],tail,[.38,.07,.07]]]
+    dart.setAttribute('position',new T.Float32BufferAttribute(folds.flatMap(([a,b])=>[...nose,...a,...b]),3))
+    dart.setAttribute('color',new T.Float32BufferAttribute(folds.flatMap(([,,ink])=>[...ink,...ink,...ink]),3))
+    this.paper=new T.Mesh(dart,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
     this.bridge.add(this.paper)
     this.glass=screen(this.values)
     this.scene.add(this.bridge,this.glass)
@@ -223,10 +227,11 @@ export class Riverside{
       this.mirror.setSize(Math.ceil(w*.56),Math.ceil(h*.56))
     }
     cameraAt(this.camera,w,h,t)
-    const {position,rotation}=dart(t)
-    this.paper.position.copy(position);this.paper.quaternion.copy(rotation)
+    const flight=dart(t),{position:{x,y,z},rotation,span}=reflected(this.camera.position,flight)
+    // The parent is turned upside down for the mirror pass.
+    this.paper.position.set(x,-y,z);this.paper.quaternion.copy(rotation);this.paper.scale.setScalar(span)
     this.values.elapsed.value=t
-    this.values.paper.value.copy(position)
+    this.values.paper.value.copy(flight.position)
     this.values.reflection.value=1;this.values.reversed.value=null
     this.paper.visible=true
     this.bridge.scale.y=-1
