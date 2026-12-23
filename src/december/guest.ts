@@ -12,8 +12,9 @@ export const lead=6,linger=1
 export class Guest{
   private film?:Film
   private frame?:HTMLCanvasElement
-  // The station only clears a last frame that was really on the screen.
+  // The station only clears a last frame that was on the screen a moment ago.
   private carry=false
+  private shown=0
   private art:Art
   private make:Make
   constructor(art:Art,make:Make){this.art=art;this.make=make}
@@ -34,14 +35,16 @@ export class Guest{
   }
   draw=({w,h,c,t,low}:Set)=>{
     this.prepare(w,h).frameAt(Math.min(duration,Math.max(0,t-at.opus)),low)
-    this.carry=!low&&t>at.pretraining-.5
+    this.carry=!low;this.shown=t
     c.drawImage(this.frame!,0,0)
   }
   // After a jump there is no last frame, and the station stands on its own.
   // A resize during the dissolve draws it again at the new size.
   handOver({w,h,c,t,low}:Set){
-    const mix=clearing(t)
-    if(low||!this.carry||mix<=0)return
+    const mix=clearing(t),step=t-this.shown
+    this.carry&&=!low&&mix>0&&step>-.02&&step<.1
+    if(!this.carry)return
+    this.shown=t
     this.prepare(w,h).frameAt(duration)
     dissolve(c,mix,()=>c.drawImage(this.frame!,0,0))
   }

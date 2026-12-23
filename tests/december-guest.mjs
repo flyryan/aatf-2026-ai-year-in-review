@@ -77,6 +77,27 @@ test('A jump to the station builds nothing and shows no ghost',()=>{
     assert.equal(count('make'),visit?1:0)
   }
 })
+test('A jump out of the last half second, or back to the cut, leaves no ghost either',()=>{
+  for(const from of [.45,.2,.12]){
+    const {guest,drawn,set}=screening()
+    guest.draw(set(at.pretraining-from));drawn.length=0
+    for(let i=0;i<3;i++)guest.handOver(set(at.pretraining))
+    assert.equal(drawn.length,0,from+' s before the cut')
+  }
+  const {guest,drawn,set}=screening()
+  guest.draw(set(at.pretraining-frame));drawn.length=0
+  for(let f=0;f<30;f++)guest.handOver(set(at.pretraining+f*frame))
+  assert.equal(drawn.length,12)
+  guest.handOver(set(at.pretraining));guest.handOver(set(at.pretraining+frame))
+  assert.equal(drawn.length,12)
+})
+test('A resize in the middle of the dissolve draws it again',()=>{
+  const {guest,drawn,set,log}=screening()
+  guest.draw(set(at.pretraining-frame));guest.handOver(set(at.pretraining+.05));drawn.length=0
+  guest.handOver(set(at.pretraining+.05,false,1080,1920))
+  assert.equal(drawn.length,1)
+  assert.ok(log.includes('resize 1080x1920'))
+})
 test('Every exit frees the context, and each visit starts on a new canvas',()=>{
   const {guest,set,count,live}=screening()
   for(const away of [0,at.astra+3,at.opus-lead-frame,at.pretraining+linger+frame,at.cosmos+2]){
