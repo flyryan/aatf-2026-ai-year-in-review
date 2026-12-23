@@ -23,13 +23,17 @@ const enough=64
 // Snow opens where the last drops hung, and lies as deep as it gets by 82.
 const cold=65.4,deep=84,melting=3
 
+// A clock for the rain. With a pace below nothing, it falls back up.
+type Rain={since:number,from:number,stop:number,pace?:number}
+const run=(r:Rain,now:number)=>r.from+(now-r.since)*(r.pace??1)
+
 export class Clocks{
   // Reduced motion: every fold is done at once.
   still=false
   private on:Record<WordId,boolean>
   // Since when, and from which beat. None means it goes along with the poem.
   private own:Partial<Record<Piece,{since:number,from:number}>>={}
-  private rain?:{since:number,from:number,stop:number}
+  private rain?:Rain
   private snow?:{since:number,from:number}
   private thaw=-Infinity
   private playing=false
@@ -70,14 +74,17 @@ export class Clocks{
   private shower(word:'rain'|'stop',on:boolean,now:number){
     // The poem decides, until somebody else does.
     const early=this.playing&&this.plot<wet
-    const r=this.rain??{since:now,from:this.on.rain?this.plot:0,stop:this.on.stop?30:Infinity}
-    const clock=r.from+now-r.since,falling=clock>wet&&clock<r.stop,hanging=clock>=r.stop&&clock<r.stop+hang
+    const r:Rain=this.rain??{since:now,from:this.on.rain?this.plot:0,stop:this.on.stop?30:Infinity}
+    const clock=run(r,now),falling=clock>wet&&clock<r.stop,hanging=clock>=r.stop&&clock<r.stop+hang
     this.on[word]=on
     if(early){this.rain=undefined;return}
-    const never={since:now,from:-1e6,stop:30},{rain,stop}=this.on
+    const never:Rain={since:now,from:-1e6,stop:30},{rain,stop}=this.on
+    // It has long come down. Taken away now, it lifts off the page, hangs, and
+    // falls up into the dark.
+    const back:Rain={since:now,from:wet+1.5+gone,stop:wet+1.5,pace:-2}
     if(word==='rain')this.rain=on?{since:now,from:wet,stop:stop?30:Infinity}:
       // Whatever is in the air comes down.
-      falling||hanging?{since:now,from:clock+(falling?hang:0),stop:falling?clock:r.stop}:never
+      falling||hanging?{since:now,from:clock+(falling?hang:0),stop:falling?clock:r.stop}:stop?back:never
     else if(!rain)this.rain=never
     else if(on)this.rain=falling?{since:now,from:clock,stop:clock}:never
     else this.rain=falling||hanging?{since:now,from:Math.min(clock,r.stop),stop:Infinity}:{since:now,from:wet,stop:Infinity}
@@ -107,12 +114,12 @@ export class Clocks{
       }else out[w]=Math.min(plot,Math.min(all,b))
     }
     const r=this.rain
-    if(r&&this.playing&&plot>=enough&&r.stop===Infinity)r.stop=r.from+now-r.since
-    if(r)Object.assign(out,{rain:r.from+now-r.since,stop:r.stop})
+    if(r&&this.playing&&plot>=enough&&r.stop===Infinity)r.stop=run(r,now)
+    if(r)Object.assign(out,{rain:run(r,now),stop:r.stop})
     else if(!this.on.rain)Object.assign(out,{rain:-1e6,stop:30})
     else if(!this.on.stop)Object.assign(out,{rain:plot,stop:enough})
     // The first fall is over. Later ones start again from the top.
-    if(r&&r.stop!==Infinity&&r.from>0&&r.from+now-r.since>r.stop+gone)this.rain={since:now,from:-1e6,stop:30}
+    if(r&&r.stop!==Infinity&&r.from>0&&(r.pace?run(r,now)<wet:run(r,now)>r.stop+gone))this.rain={since:now,from:-1e6,stop:30}
     if(this.snow){
       const b=this.snow.from+now-this.snow.since
       if(this.playing&&b>=plot)this.snow=undefined

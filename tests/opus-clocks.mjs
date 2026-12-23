@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {Clocks,home} from '../src/breakdown/clocks.ts'
 
 const words=['hill','house','light','road','bridge','school','shop','tree','moon','rain','stop','snow']
+// Any clock before the first drop is a dry sky.
+const dry=25.2
 const folds=['hill','light','road','bridge','school','shop','tree','moon']
 
 test('an untouched town is the finished film: nothing has a clock of its own',()=>{
@@ -50,7 +52,16 @@ test('rain falls until it is told to stop',()=>{
   c.toggle('stop',false,10);assert.equal(c.parts(home,20).stop,Infinity);assert.equal(c.parts(home,500).stop,Infinity)
   c.toggle('stop',true,500);const told=c.parts(home,500);assert.ok(Number.isFinite(told.stop)&&told.rain>=told.stop)
   c.parts(home,520);assert.ok(c.parts(home,521).rain<0,'the last drops are down')
-  c.toggle('rain',false,530);assert.ok(c.parts(home,540).rain<0)
+  c.toggle('rain',false,530);assert.ok(c.parts(home,540).rain<dry)
+})
+test('rain that is already down falls back up when it is taken away',()=>{
+  const c=new Clocks();c.parts(home,0);c.toggle('rain',false,10)
+  const {stop,rain:from}=c.parts(home,10);assert.ok(from>stop,'it starts on the page')
+  let last=Infinity,up=0
+  for(let now=10;now<14;now+=.1){const {rain}=c.parts(home,now);assert.ok(rain<dry||rain<=last);if(rain>dry&&rain<stop)up++;last=rain}
+  assert.ok(up>3,'nobody saw it go');assert.ok(c.parts(home,14).rain<dry)
+  c.toggle('rain',true,14);const again=c.parts(home,14.5);assert.ok(again.rain>25&&again.rain<again.stop,'and it can rain again')
+  const still=new Clocks();still.still=true;still.parts(home,0);still.toggle('rain',false,1);assert.ok(still.parts(home,1).rain<0)
 })
 test('played without "stop", the rain ends before the snow begins',()=>{
   const c=new Clocks();c.toggle('stop',false,0);c.play(0)
