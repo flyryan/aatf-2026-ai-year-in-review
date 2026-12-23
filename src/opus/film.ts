@@ -1,0 +1,122 @@
+import {type C,ease} from '../overture/paint.ts'
+import {duration,at} from './cues.ts'
+import {type Art,bitmap} from './art.ts'
+import {Stage} from './stage.ts'
+import {view} from './shots.ts'
+import {acting,posing} from './acting.ts'
+import {ramp} from './clock.ts'
+import {mix} from '../stage/math.ts'
+import {ahead} from '../overture/plates.ts'
+import {room,posed} from './room.ts'
+import {sheet,caption,byline} from './words.ts'
+
+export {plates} from './plates.ts'
+const master=new URLSearchParams(location.search).has('capture')
+// The stage draws no more pixels than a full HD frame needs on a laptop.
+const limit=master?1e9:1920*1200
+
+// Reduced motion turns the film into picture cards: one for each thing a line
+// asks for, drawn once it is there and all the words are down.
+const cards=[[0,3.3],[4.2,7.4],[8,15.2],[16,22.9],[24,28],[30,31.2],[32,39.2],[40,41.4],[42,43.4],[44,47],[48,55.2],[56,63],
+  [64,75.4],[76,85.2],[86,95],[96,101],[103.2,111.4],[116,123.2],[123.6,130.9],[133.6,136.9]]
+const card=(b:number)=>cards.findLast(([from])=>b>=from)![1]
+
+// His parts from the opening, and the drawings made for this film.
+const cels=['head','tail','torso','awe','string','offer','blink']
+
+export class Opus{
+  private readonly c:C
+  // No WebGL 2, or the graphics card has dropped us: see flat() below.
+  readonly stage?:Stage
+  private lost=false
+  private readonly plate=document.createElement('canvas')
+  private readonly behind:C
+  private readonly warming:Generator<void>
+  private empty=false
+  private decoded?:(t:number)=>void
+  private scale=1
+  view?:Partial<ReturnType<typeof view>['view']>
+  constructor(private canvas:HTMLCanvasElement,private art:Art){
+    this.c=canvas.getContext('2d',{alpha:false})!
+    this.plate.width=960;this.plate.height=540
+    this.behind=this.plate.getContext('2d',{alpha:false})!
+    const g=document.createElement('canvas')
+    const gl=g.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    if(gl){
+      this.stage=new Stage(g,gl,art,this.plate,sheet(),master)
+      g.addEventListener('webglcontextlost',()=>{this.lost=true})
+    }
+    this.warming=this.warm()
+  }
+  resize(w:number,h:number){
+    this.canvas.width=w;this.canvas.height=h
+    const k=Math.min(1,Math.sqrt(limit/(w*h)))*this.scale,W=Math.round(w*k),H=Math.round(h*k)
+    this.plate.width=W;this.plate.height=H;this.empty=false
+    this.stage?.resize(W,H);this.stage?.plate.dispose()
+  }
+  // One small piece of work per tick, during the scene before.
+  prepareNext(_t:number){this.warming.next()}
+  private *warm():Generator<void>{
+    const {stage}=this
+    if(!stage)return
+    while(stage.grow())yield
+    const tall=this.canvas.width/this.canvas.height<1.2
+    this.decoded=ahead([[9,1e9,...[tall?'studio-phone':'studio',...cels,...tall?[]:['room']].map(k=>this.art[k])]],bitmap)
+    for(let i=0;i<60;i++){this.decoded(6+i*.05);yield}
+    yield* stage.warm()
+    for(const b of [2,10,13,20,28,37,43,50,58,70,86,99,107,122,132,138]){
+      for(let i=0;i<7;i++)yield
+      this.draw(at(b),false)
+    }
+  }
+  // A laptop that can't keep up gets a softer picture instead of a slower one.
+  private last={now:0,t:0,slow:0}
+  private pace(t:number){
+    if(master||this.scale<1)return
+    const {last}=this,now=performance.now(),gap=now-last.now,step=t-last.t
+    last.slow=step>0&&step<.25&&gap>26&&gap<250?last.slow+1:step>0&&step<.25?Math.max(0,last.slow-2):0
+    last.now=now;last.t=t
+    if(last.slow>40){this.scale=.72;this.resize(this.canvas.width,this.canvas.height)}
+  }
+  frameAt(t:number,low=false){
+    t=Math.min(duration,Math.max(0,t))
+    if(!low)this.pace(t)
+    this.draw(t,low)
+  }
+  private draw(t:number,low:boolean){
+    const {c,stage}=this,{width:w,height:h}=this.canvas,b=low?card(t/at(1)):t/at(1)
+    const {view:v,frame:framing,shot}=view(b,w/h),paper=stage&&!this.lost
+    // Without the town there is nothing to come closer to.
+    const frame=paper||shot.who?framing:view(0,w/h).frame
+    Object.assign(v,this.view)
+    if(paper){stage.ready();stage.pose(b,low)}
+    v.thread=undefined;v.beat=undefined
+    // While only the writing is left, the studio is gone too.
+    const dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
+    v.plate=mix(v.plate,v.look.focus*1.7,dark)
+    if(dark<1){
+      const pose=acting(b,low)
+      if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low))
+      if(frame.desk){pose.x+=70;pose.y+=(frame.duck??0)-11}
+      if(shot.who==='string'){
+        const [x,y]=posed(pose)
+        v.beat=b;v.thread=[(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*h/w)*2]
+      }
+      room(this.behind,this.art,frame,t,pose,0,low)
+    }
+    if(dark>0){
+      const g=this.behind,{width:W,height:H}=this.plate,fill=g.createLinearGradient(0,0,0,H)
+      fill.addColorStop(0,'#050c1c');fill.addColorStop(.62,'#0a1832');fill.addColorStop(1,'#060d1c')
+      g.save();g.globalAlpha=dark;g.fillStyle=fill;g.fillRect(0,0,W,H);g.restore()
+    }
+    c.imageSmoothingQuality='high'
+    if(paper){
+      if(dark<1||!this.empty)stage.plate.needsUpdate=true
+      this.empty=dark>=1
+      c.drawImage(stage.render(v,Math.round(t*60)),0,0,w,h)
+    }else c.drawImage(this.plate,0,0,w,h)
+    caption(c,b,i=>i===0&&paper?ease(10.2,10.9,b):1,low)
+    byline(c,t,shot.id==='hill'&&!!paper&&!low)
+  }
+  dispose(){this.decoded?.(-1);this.stage?.dispose();this.plate.width=this.plate.height=1}
+}
