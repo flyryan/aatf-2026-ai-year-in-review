@@ -33,6 +33,6 @@ try{
   }))
   const sound='working/opus/audio/Sonnet.wav',score=existsSync(sound)?['-ss',String(from),'-t',String(to-from),'-i',sound,'-c:a','aac','-b:a','192k']:[]
   const r=spawnSync('ffmpeg',['-y','-v','error','-framerate',String(fps),'-i',join(dir,'%05d.jpg'),...score.slice(0,6),'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',...score.slice(6),'-shortest','-movflags','+faststart',out],{encoding:'utf8'})
-  if(r.status)throw Error(r.stderr)
+  if(r.status!==0)throw r.error??Error(r.stderr||'FFmpeg stopped on '+r.signal)
   console.log(out,total,'frames')
 }finally{await browser.close();await server.close();rmSync(dir,{recursive:true,force:true})}
