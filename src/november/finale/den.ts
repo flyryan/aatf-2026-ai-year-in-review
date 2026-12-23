@@ -1,6 +1,6 @@
 import {type C,type Art,spot,oval,paint,brass,dissolve,focus,tint,rect,line,
   foley,track,text,halo,pen,mix,ease,pulse,sparkle,rand,TAU} from './stage.ts'
-import {course,controls} from './course.ts'
+import {course,controls,layer,sheets} from './course.ts'
 
 // The TV sits on the painted console. One camera advances from behind
 // the chair through its bezel. The same projected putt runs on both sides.
@@ -171,6 +171,12 @@ function score(c:C,t:number){
   c.restore()
 }
 
+// Under a rounded clip every picture costs Safari twenty times as much. Cut
+// the finished course out once, and not at all when its corners are past the frame.
+export function uncut(w:number,h:number,x0:number,y0:number,x1:number,y1:number,r:number){
+  return [[-x0,-y0],[x1-w,-y0],[-x0,y1-h],[x1-w,y1-h]].every(([x,y])=>
+    x>=1&&y>=1&&(x>=r||y>=r||Math.hypot(r-x,r-y)<=r-1))
+}
 export function den(c:C,w:number,h:number,t:number,a:Art){
   const p=theatre(w,h,t)
   const {centerX,centerY,zoom,aimX,aimY,ratio,x0,y0}=p
@@ -182,12 +188,20 @@ export function den(c:C,w:number,h:number,t:number,a:Art){
     screen(c,p,t,a)
     c.restore()
   }
+  const picture=(c:C)=>{
+    c.translate(aimX,aimY)
+    c.scale(ratio,ratio)
+    course(c,t,a,(edgeX-aimX)/ratio,(edgeY-aimY)/ratio,(endX-edgeX)/ratio,(endY-edgeY)/ratio)
+  }
   c.save()
-  c.beginPath()
-  c.roundRect(x0,y0,box*zoom,-2*top*zoom,8*zoom);c.clip()
-  c.translate(aimX,aimY)
-  c.scale(ratio,ratio)
-  course(c,t,a,(edgeX-aimX)/ratio,(edgeY-aimY)/ratio,(endX-edgeX)/ratio,(endY-edgeY)/ratio)
+  if(uncut(w,h,x0,y0,x0+box*zoom,y0-2*top*zoom,8*zoom)){sheets.tube=undefined;picture(c)}
+  else{
+    const s=sheets.tube=layer(sheets.tube,c)
+    picture(s);s.restore()
+    c.beginPath()
+    c.roundRect(x0,y0,box*zoom,-2*top*zoom,8*zoom);c.clip()
+    c.setTransform(1,0,0,1,0,0);c.drawImage(s.canvas,0,0)
+  }
   c.restore()
   if(p.zoomIn<1){
     c.save();c.translate(centerX,centerY);c.scale(zoom,zoom)

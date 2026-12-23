@@ -317,6 +317,16 @@ function shade(c:C,v:View){
     dissolve(c,.0145,()=>pen(c,outline(v,near,9.6,.3+wide*.7,.3+wide*1.6,-.34,wide*1.5),'#05232f'))
   }
 }
+// An empty sheet as large as the picture, with the same view of the world.
+export function layer(old:C|undefined,c:C){
+  const {width,height}=c.canvas
+  const s=old&&old.canvas.width===width&&old.canvas.height===height?old:sheet(width,height)
+  s.clearRect(0,0,width,height)
+  s.save();s.setTransform(c.getTransform())
+  return s
+}
+// Kept from frame to frame, and only while the course is on the screen.
+export const sheets:{meadow?:C,tube?:C}={}
 function land(c:C,v:View,b:Frame,t:number,p:Shore){
   const {near,rim,last}=ends(v)
   // One meadow becomes the other beyond the rim.
@@ -343,8 +353,9 @@ function land(c:C,v:View,b:Frame,t:number,p:Shore){
   }
   const shape=new Path2D()
   top.forEach(q=>shape.lineTo(...q));shape.closePath()
-  c.save();c.clip(shape)
-  // Each row of the picture is one line across the ground.
+  // Each row of the picture is one line across the ground. Lay them out on a
+  // sheet of their own: cut to the outline one by one they are dear in Safari.
+  const g=sheets.meadow=layer(sheets.meadow,c)
   const co=Math.cos(v.pitch),si=Math.sin(v.pitch)
   const zAt=(y:number)=>v.z+v.height*(v.f*co-y*si)/(y*co+v.f*si)
   const high=v.pt(0,0,last)[1],low=Math.min(b.base,v.pt(0,0,near)[1]),row=2
@@ -355,11 +366,14 @@ function land(c:C,v:View,b:Frame,t:number,p:Shore){
     const s=v.f/((z-v.z)*co+v.height*si),deep=Math.abs(zAt(y)-zAt(y+row))
     const h=Math.max(1.4,Math.min(th*.45,deep/long*th)),sy=Math.min(th-h,mod(z/long,1)*(th-h))
     const left=(b.l/s+v.x),first=Math.floor(Math.max(left,-6.6)/wide)
-    dissolve(c,fade(z),()=>{
+    dissolve(g,fade(z),()=>{
       for(let n=first;n*wide<Math.min(6.6,b.r/s+v.x);n++)
-        c.drawImage(p.turf,0,sy,tw,h,(n*wide-v.x)*s,y,wide*s+.6,row+.7)
+        g.drawImage(p.turf,0,sy,tw,h,(n*wide-v.x)*s,y,wide*s+.6,row+.7)
     })
   }
+  g.restore()
+  c.save();c.clip(shape)
+  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(g.canvas,0,0);c.restore()
   // The rails keep the light off a strip of grass at either side.
   for(const d of [-1,1])for(let w=.12;w<.62;w+=.04)
     dissolve(c,.055,()=>pen(c,[v.pt(d*1.6,0,10.4),v.pt(d*(1.647+w),0,10.4),v.pt(d*(1.647+w),0,near),v.pt(d*1.6,0,near)],'#12301f'))
