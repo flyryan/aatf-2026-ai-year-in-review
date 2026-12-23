@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {foley,focus} from '../src/november/finale/stage.ts'
 import {span} from '../src/november/finale/horizon.ts'
-import {flux} from '../src/november/finale/star.ts'
+import {flux,planet,body,reach,kepler} from '../src/november/finale/star.ts'
 import {satellite,orbitPoint} from '../src/november/finale/orbit.ts'
+import {at,still,stageTime} from '../src/november/timing.ts'
 import {compact,original,concise,proof} from '../src/november/finale/proof.ts'
 import {consumption,rpm,armPose} from '../src/november/finale/instrument.ts'
 import {den,theatre} from '../src/november/finale/den.ts'
@@ -39,6 +40,40 @@ test('The Kepler light curve has two distinct dips before the traces merge',()=>
   near(flux(foley.together),0)
 })
 
+test('The possible planet crosses the star at each dip and never again',()=>{
+  const [a,b]=foley.dips
+  for(const t of [a,b]){
+    near(planet(t).x,0)
+    assert.ok(planet(t).depth>0)
+    assert.ok(planet(t-.05).x<0&&planet(t+.05).x>0)
+  }
+  const behind=planet((a+b)/2)
+  near(behind.x,0)
+  assert.ok(behind.depth<0)
+  // It slows without a jump, leaves the disk and stays clear of it.
+  let last=planet(b+.14)
+  for(let t=b+.141;t<295;t+=.001){
+    const p=planet(t)
+    assert.ok(Math.abs(p.x-last.x)<1.2)
+    if(t>b+.18)assert.ok(p.x-body>121)
+    last=p
+  }
+  assert.ok(planet(stageTime(still(at.kepler))).x>reach*.98)
+})
+
+test('The planet’s size is marked unconfirmed whenever it is on screen',t=>{
+  const {c,labels}=observe(t)
+  const read=time=>{
+    kepler(c,390,844,time,{sidereal:{width:1600,height:900}})
+    return labels.splice(0)
+  }
+  for(const time of [289.8,291.4,292])assert.ok(!read(time).includes('2.4×'))
+  for(const time of [292.3,293.39,293.9]){
+    const words=read(time)
+    assert.ok(words.includes('2.4×')&&words.includes('if confirmed'))
+  }
+})
+
 test('The prototype keeps its tangent as it recedes and all nine orbits settle into rows of type',()=>{
   const end=297.6,dt=.001
   for(const axis of ['x','y']){
@@ -64,7 +99,7 @@ function observe(t){
     }
   })
   globalThis.Path2D=class{
-    moveTo(){} lineTo(){} closePath(){} roundRect(){}
+    moveTo(){} lineTo(){} bezierCurveTo(){} arc(){} closePath(){} roundRect(){}
     ellipse(...args){this.oval=args}
   }
   const noop=()=>{},gradient=()=>({addColorStop:noop})

@@ -244,13 +244,13 @@
   "kepler": {
     "stamp": "Kepler  ·  November 24",
     "lines": [
-      "Two amateur",
-      "astronomers using AI",
-      "found the same star",
-      "dimming every",
-      "*13.8 days."
+      "With Codex,",
+      "two amateur",
+      "astronomers found a",
+      "*possible planet",
+      "in old NASA data."
     ],
-    "action": "Two independent readings line up on the same dip in starlight. The cause is still unknown."
+    "action": "A dashed planet crosses the star twice. Each crossing dims it, and two independent readings dip together. The planet is still unconfirmed."
   },
   "orbit": {
     "stamp": "November 25, 2026",

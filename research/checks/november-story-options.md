@@ -43,7 +43,7 @@ Times start with November. The left clock gives the proposed start and duration.
 | 4:32 + 0:06 | 4:47 | 20 | 33 | That same day, Alpöge and Tristan Buckmaster reported a Navier–Stokes breakdown without an outside force. | Anchor “that same day” to November 20, the Riemann announcement. Follow Alpöge’s gold light out of the spire and into September’s vortex. Show the new case with no outside push from the start. |
 | 4:38 + 0:07 | 4:56 | 20 | 22 | At 50% success, the length of tasks AI handled doubled roughly every 3.6 months. | Keep November 20 in place. Unwind the spiral into a ruler labeled “Hours of human work”. Double the span under a fixed 50% line. Label the METR tests of AI agents. |
 | 4:45 + 0:03 | 5:05 | 23 | 24 | NVIDIA brought Huang back as CEO. | The ruler becomes the empty nameplate holder. The same plate clicks back into place. Show “11 days later”. |
-| 4:48 + 0:07 | 5:10 | 24 | 05 | Two amateur astronomers using AI found the same star dimming every 13.8 days. | Catch the glint on the plate. Two independent traces of Kepler data line up on the same dip. Leave the cause open. |
+| 4:48 + 0:07 | 5:10 | 24 | 05 | With Codex, two amateur astronomers found a possible planet in old NASA data. | Catch the glint on the plate. A dashed planet crosses the star at each dip in the two Kepler traces. Mark its size “if confirmed”. |
 | 4:55 + 0:06 | 5:19 | 25 | 21 | The FCC gave SpaceX conditional approval for up to a million computing satellites. | Recall the three haiku notes over Google and Planet Labs’ single working satellite. Keep that point solid. Pull back to a separate SpaceX orbital plan drawn in dotted lines. |
 | 5:01 + 0:04 | 5:26 | 25 | 23 | Claude helped shorten the Riemann proof. | Dotted orbits straighten into rows of type. Hold “17,374,215 → 112,827 lines” as the stack contracts. Keep both numbers visible. |
 | 5:05 + 0:04 | 5:32 | 25 | 25 | Claude helped cut CPU use per request by 70%. | Label “Anthropic · Messages API rewrite”. Follow one request through the new software. A gauge falls from 100 to 30 as the same request passes. |
@@ -95,9 +95,9 @@ Ben loved Wii Golf. After he lost the use of his hands, his family built and tes
 
 [Family’s video](https://www.reddit.com/r/ClaudeAI/comments/1y61dgi/over_two_years_and_with_no_programming_background/) · [Meet the family](https://switchedgames.org/aboutus.html) · [Source code](https://github.com/NARBEHOUSE/Ben-s-Software-) · [Games](https://www.switchedgames.org/) · [AATF · November 27](https://news.aatf.ai/?date=2026-11-27&category=reddit#item-1734eebe1035)
 
-### 05 · November 24 · Two amateur astronomers used AI to spot the same star dimming every 13.8 days
+### 05 · November 24 · Two amateur astronomers used Codex to find a possible planet in old NASA data
 
-OpenAI engineer Kevin Bond and Kuber Mehta independently spotted the pattern in Kepler data with Codex. A planet crossing the star could explain it. Astronomers still need to check.
+OpenAI engineer Kevin Bond used Codex to build a program that searched about 100,000 stars in public data from NASA’s Kepler telescope. One star dimmed every 13.8 days. Kuber Mehta and an astronomer at the SETI Institute each found the same signal in separate searches. If a planet is crossing in front of the star, it’s about 2.4 times as wide as Earth. Confirming it could take months or years.
 
 [OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/) · [The Decoder](https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/) · [AATF · November 25](https://news.aatf.ai/?date=2026-11-25&category=social#item-8331c79ba55d)
 

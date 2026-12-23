@@ -1069,9 +1069,9 @@ President Trump urged Huang’s return. Senior White House staff assured NVIDIA 
 
 NVIDIA said the US government also had no evidence Huang had broken the law. The attorney general spoke separately on December 6 about the absence of evidence of criminal conduct by Huang or NVIDIA. [Nov 23 · NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/) · [Board account, pages 30–31](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf#page=32) · [Trump on the return](https://www.cbsnews.com/news/nvidia-jensen-huang-trump-comment-national-security-risk/) · [Attorney general’s statement](https://abcnews.com/politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442) · [AATF · Nov 24](https://news.aatf.ai/?date=2026-11-24&category=news#item-8739a8649ee8)
 
-### Two amateur astronomers used AI to spot the same star dimming every 13.8 days
+### Two amateur astronomers used Codex to find a possible planet in old NASA data
 
-OpenAI engineer Kevin Bond and Kuber Mehta independently spotted the pattern in Kepler data with Codex. A planet crossing in front of the star could explain it. Astronomers still need to check. [Nov 24 · OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/)
+OpenAI engineer Kevin Bond used Codex to build a program that searched about 100,000 stars in public data from NASA’s Kepler telescope. One star dimmed every 13.8 days. Kuber Mehta and an astronomer at the SETI Institute each found the same signal in separate searches. If a planet is crossing in front of the star, it’s about 2.4 times as wide as Earth. Confirming it could take months or years. [Nov 24 · OpenAI](https://openai.com/index/searching-for-distant-planets-with-astra/)
 
 ### SpaceX won conditional approval for up to a million computing satellites
 
