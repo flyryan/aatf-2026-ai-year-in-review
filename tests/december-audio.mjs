@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {execFileSync} from 'node:child_process'
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {at,end,length} from '../src/december/timing.ts'
 import {duration} from '../src/astra/cues.ts'
 
@@ -9,8 +9,12 @@ const guide=JSON.parse(execFileSync(process.execPath,['--experimental-strip-type
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.000001,a+' ≠ '+b)
 
 test('the recording desk takes its cues from physical contact and distance',()=>{
-  assert.deepEqual(guide.at,at)
-  assert.equal(guide.end,end)
+  // The band played straight through. Its clock leaves out Claude's film.
+  const pause=at.pretraining-at.opus
+  assert.deepEqual(Object.keys(guide.at),Object.keys(at).filter(id=>id!=='opus'))
+  for(const [id,t] of Object.entries(guide.at))near(t,at[id]-(at[id]>at.opus?pause:0))
+  near(guide.at.pretraining,at.opus)
+  near(guide.end,end-pause)
   near(at.scanner-at.astra,duration)
   assert.equal(guide.travel[guide.hz].store.grip,1)
   assert.equal(guide.travel[4.5*guide.hz].seek.grip,1)
@@ -50,7 +54,8 @@ test('December carries the November recording, both performance credits and an e
   assert.equal(track.codec_name,'aac')
   assert.equal(track.time_base,'1/48000')
   assert.equal(track.duration_ts,length*48000)
-  for(const name of ['astra','riemann']){
+  for(const name of ['astra','riemann','opus']){
+    if(name==='opus'&&!existsSync('art/opus/credit.txt'))continue
     const credit=readFileSync('art/'+name+'/credit.txt','utf8').trim()
     assert.ok(report.format.tags.comment.includes(credit))
   }

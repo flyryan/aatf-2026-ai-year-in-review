@@ -41,7 +41,12 @@ const feet=guests.flatMap((_,i)=>list(hops(i),k=>{
 })).sort((a,b)=>a[0]-b[0])
 const scan=list(7*hz+1,i=>advance(i/hz).speed/stride)
 const film=[false,true].map(fast=>list(10*hz+1,i=>distance(i/hz,fast)/pitch))
-const cue={at,end,beat,bar,hz,travel,feet,flash,
+// The band and the effects were recorded straight through. guest.py opens
+// that print at the plane to let Claude's film in, so their clock skips it.
+const gap=at.pretraining-at.opus
+const run=t=>Math.round((t<at.pretraining?t:t-gap)*1e6)/1e6
+const played=Object.fromEntries(Object.entries(at).filter(([id])=>id!=='opus').map(([id,t])=>[id,run(t)]))
+const cue={at:played,end:run(end),beat,bar,hz,travel,feet,flash,
   dressed:guests.map((_,i)=>placed(i,0).change).sort((a,b)=>a-b),
   scan,film,pickup,
   satellite:[.17,...list(6,i=>i).filter(i=>i!==2).map(i=>when(t=>silicon(t,i)>.998)).sort((a,b)=>a-b)],
