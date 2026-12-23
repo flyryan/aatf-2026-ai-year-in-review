@@ -6,6 +6,7 @@ import {type Frame,type Cel} from './room.ts'
 import {bump,ramp,track} from './clock.ts'
 import {road} from './land.ts'
 import {ground} from './land.ts'
+import {berth} from './berth.ts'
 
 // The cut. Every shot is a camera on the paper town, and where in the
 // painted studio that camera is pointing. Beats throughout.
@@ -100,9 +101,9 @@ export const shots:Shot[]=[
     tall:[[95.6,9.2,2.8,10.6,9.2,1.2,2.4,46],[98,8.5,3.2,9.4,7.9,1.8,.9,46],[102.4,7.8,4.9,6.7,6.95,4.55,-1.8,44.5],[106,7,5.2,5.4,6.85,4.9,-2.1,44.5],[112.4,6.8,5.1,4.9,6.8,4.85,-2.1,44],[115.4,7.2,5.2,5.4,6.9,4.8,-2.1,44],[119.6,8.6,6,18.5,6.7,3.9,-1.5,45],[123.6,9,8.4,29,6.2,4.8,-1.6,44]],
     plate:[[96,620,286,760],[103.2,700,320,560],[115.4,690,312,560],[119.6,570,296,700],[123.6,560,288,800]],tallPlate:[[96,712,262,450],[103.2,700,300,340],[119.6,680,290,400],[123.6,664,262,450]]},
   {id:'page',from:123.6,far:66,aperture:.012,widest:.005,who:'offer',pencil:false,desk:true,
-    cam:[[123.6,7,10.4,37,4,7.4,-1,34,-.02],[127.4,3.0,13.8,44.4,1.1,8.8,0,34.4,-.01],[131.35,2.4,13.6,43.4,.6,8.7,0,34.2,-.01],[133.65,-9.3,9.2,28,-9.1,3.3,7.6,31,0],[136.4,-8.7,7.9,27.6,-8.0,3.1,7.8,31.4,0],[140,3.4,3.7,24.6,3.9,1.75,9.4,33.8,0],[141.4,4.7,3.2,23.4,5.5,1.6,9.4,33.8,0]],
-    tall:[[123.6,3,24,46,1,17,-1,49],[127.4,-1.9,32,55,-3.6,21.4,0,50],[131.35,-2.1,31.7,54.6,-3.7,21.2,0,50],[133.65,-11.3,14,30,-11.5,6.4,9,48],[136,-10.9,12.6,29.4,-10.9,6.2,9.1,48.4],[140,7.2,5.4,25.4,7.5,4.3,10,49.4],[141.4,9.4,4.8,24.4,9.9,4,10,49.4]],
-    plate:[[123.6,490,338,1290],[127.4,456,340.5,1376],[131.35,454,340.5,1358],[133.65,850,470,1000,140],[136.4,836,466,1010,136],[140,520,347,1120],[141.4,510,348,1100]],tallPlate:[[123.6,742,150,500],[127.4,734,163,524],[131.35,734,163,522],[133.65,760,368,440,100],[136,756,362,432,98],[140,744,300,420],[141.4,752,304,405]]}
+    cam:[[123.6,7,10.4,37,4,7.4,-1,34,-.02],[127.4,3.0,13.8,44.4,1.1,8.8,0,34.4,-.01],[131.35,2.4,13.6,43.4,.6,8.7,0,34.2,-.01],[133.65,-9.3,9.2,28,-9.1,3.3,7.6,31,0],[136.4,-8.7,7.9,27.6,-8.0,3.1,7.8,31.4,0],[139.7,-2.2,2.1,25.1,-2.2,2.1,9.4,34.6,0]],
+    tall:[[123.6,3,24,46,1,17,-1,49],[127.4,-1.9,32,55,-3.6,21.4,0,50],[131.35,-2.1,31.7,54.6,-3.7,21.2,0,50],[133.65,-11.3,14,30,-11.5,6.4,9,48],[136,-10.9,12.6,29.4,-10.9,6.2,9.1,48.4],[139.7,1,4,25.1,1,4,10,53.6]],
+    plate:[[123.6,490,338,1290],[127.4,456,340.5,1376],[131.35,454,340.5,1358],[133.65,850,470,1000,140],[136.4,836,466,1010,136],[139.7,640,352,1120]],tallPlate:[[123.6,742,150,500],[127.4,734,163,524],[131.35,734,163,522],[133.65,760,368,440,100],[136,756,362,432,98],[139.7,744,300,420]]}
 ]
 export const shotAt=(b:number)=>{let s=shots[0];for(const n of shots)if(b>=n.from)s=n;return s}
 export function view(b:number,aspect:number):{view:View,frame:Frame,shot:Shot}{
@@ -110,6 +111,8 @@ export function view(b:number,aspect:number):{view:View,frame:Frame,shot:Shot}{
   const [,ex,ey,ez,ax,ay,az,fov,roll=0]=flow(b,(tall?s.tall:s.cam) as number[][])
   const [,x,y,width,duck]=flow(b,(tall?s.tallPlate:s.plate) as number[][])
   const eye=new Vector3(ex,ey,ez),at=new Vector3(ax,ay,az)
+  // It ends square to the track, where the next picture is painted from.
+  const settle=ramp(137.6,139.6,b),last=settle>0?berth(aspect):undefined
   // The house lands with a thump that reaches the camera.
   const knock=.09*Math.exp(-Math.max(0,b-14)*2.2)*Math.sin(Math.max(0,b-14)*17)*(b>14&&b<17?1:0)
   eye.y+=knock;at.y+=knock*1.3
@@ -121,6 +124,10 @@ export function view(b:number,aspect:number):{view:View,frame:Frame,shot:Shot}{
   // Wider frames than 16:9 keep the height, narrower ones keep the width.
   // An upright tablet sees more on every side of what a phone sees.
   const lens=tall?fov*(aspect<.5625?Math.min(1.25,.5625/aspect):Math.min(1.2,1+1.2*(aspect-.5625))):aspect<1.7?fov*Math.min(1.3,1.7778/aspect):fov
-  return {shot:s,frame:{x,y,width:width*Math.max(1,aspect/(tall?.5625:1.7778)),desk:s.desk,duck},view:{eye,at,fov:lens,roll,look,plate:of(s.far??50),wood:s.wood,pencil:s.pencil!==false}}
+  if(last){
+    const e=new Vector3(...last.eye)
+    at.lerp(new Vector3(e.x,e.y,e.z-15),settle);eye.lerp(e,settle)
+  }
+  return {shot:s,frame:{x,y,width:width*Math.max(1,aspect/(tall?.5625:1.7778)),desk:s.desk,duck},view:{eye,at,fov:last?mix(lens,last.fov,settle):lens,roll,look,plate:of(s.far??50),wood:s.wood,pencil:s.pencil!==false}}
 }
 export {bump,track}

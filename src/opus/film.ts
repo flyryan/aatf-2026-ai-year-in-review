@@ -10,6 +10,8 @@ import {ahead} from '../overture/plates.ts'
 import {room,posed} from './room.ts'
 import {sheet,caption,byline} from './words.ts'
 import {Pace} from './pace.ts'
+import {type Next} from './arrival.ts'
+import {tail} from './berth.ts'
 
 export {plates} from './plates.ts'
 
@@ -38,14 +40,14 @@ export class Opus{
   private decoded?:(t:number)=>void
   private pace=new Pace
   view?:Partial<ReturnType<typeof view>['view']>
-  constructor(private canvas:HTMLCanvasElement,private art:Art){
+  constructor(private canvas:HTMLCanvasElement,private art:Art,next?:Next){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.plate.width=960;this.plate.height=540
     this.behind=this.plate.getContext('2d',{alpha:false})!
     const g=document.createElement('canvas')
     const gl=g.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     if(gl){
-      this.stage=new Stage(g,gl,art,this.plate,sheet(),master)
+      this.stage=new Stage(g,gl,art,this.plate,sheet(),master,next)
       g.addEventListener('webglcontextlost',()=>{this.lost=true})
     }
     this.warming=this.warm()
@@ -55,9 +57,15 @@ export class Opus{
     const k=Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale,W=Math.round(w*k),H=Math.round(h*k)
     this.plate.width=W;this.plate.height=H;this.empty=false
     this.stage?.resize(W,H);this.stage?.plate.dispose()
+    // Its cards are painted once, whatever the pace.
+    this.stage?.arrival?.resize(w,h,Math.min(1,Math.sqrt(limit/(w*h))))
   }
   // One small piece of work per tick, during the scene before.
-  prepareNext(_t:number){this.warming.next()}
+  prepareNext(t:number){
+    if(this.warming.next().done&&this.stage&&!this.lost&&t>at(112))this.stage.arrival?.ahead(this.stage.renderer)
+  }
+  // How long it plays on past its last beat, while the next scene takes over.
+  get tail(){return this.stage?.arrival?.possible&&!this.lost?tail:0}
   private *warm():Generator<void>{
     const {stage}=this
     if(!stage)return
@@ -72,7 +80,7 @@ export class Opus{
     }
   }
   frameAt(t:number,low=false){
-    t=Math.min(duration,Math.max(0,t))
+    t=Math.min(duration+this.tail,Math.max(0,t))
     if(!low&&!master&&this.pace.late(performance.now(),t))this.resize(this.canvas.width,this.canvas.height)
     this.draw(t,low)
   }
@@ -84,10 +92,15 @@ export class Opus{
     Object.assign(v,this.view)
     if(paper){stage.ready();stage.pose(b,low)}
     v.thread=undefined;v.beat=undefined
+    const next=paper?stage.arrival:undefined
+    if(next){
+      const k=1-next.plain,l=v.look
+      l.plain=next.plain;l.aperture*=k;l.widest*=k;l.bloom*=k;l.edge*=k;l.reach*=next.soft
+    }
     // While only the writing is left, the studio is gone too.
     const dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
     v.plate=mix(v.plate,v.look.focus*1.7,dark)
-    if(dark<1){
+    if(dark<1&&!next?.full){
       const pose=acting(b,low)
       if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low))
       if(frame.desk){pose.x+=70;pose.y+=(frame.duck??0)-11}
@@ -104,7 +117,7 @@ export class Opus{
     }
     c.imageSmoothingQuality='high'
     if(paper){
-      if(dark<1||!this.empty)stage.plate.needsUpdate=true
+      if(!next?.full&&(dark<1||!this.empty))stage.plate.needsUpdate=true
       this.empty=dark>=1
       c.drawImage(stage.render(v,Math.round(t*60)),0,0,w,h)
     }else c.drawImage(this.plate,0,0,w,h)

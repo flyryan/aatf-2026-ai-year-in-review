@@ -32,5 +32,6 @@ export const cues:[number,string][]=[
   [0,'A red paper plane lands on a dark desk and unfolds into a blank page. '+credit],
   ...lines.map(({base},i):[number,string]=>[Math.max(3.2,at(base-.5)),
     (i===0?'Instructions appear on the page. ':i===8?'Claude answers. ':'')+verse[i]+(actions[i]?' '+actions[i]:'')]),
-  [52.4,'The next line is empty and a cursor blinks on it. Someone types “A train.” A teal paper train folds up from the page, and rails run out ahead of it.']
+  [52.4,'The next line is empty and a cursor blinks on it. Someone types “A train.” A teal paper train folds up from the page, and rails run out ahead of it.'],
+  [at(137.5),'As the train pulls away, a railway station folds up around it like the next page of a pop-up book.']
 ]

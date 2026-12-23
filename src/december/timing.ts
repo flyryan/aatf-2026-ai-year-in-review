@@ -34,5 +34,10 @@ export function cutAt(t:number){
 // and ask for its art from the same instant.
 export const near=.0005
 export const land=(t:number)=>[at.opus,at.pretraining].find(cut=>Math.abs(t-cut)<near)??t
-// The station is already coming through the last frame on the cut itself.
-export const clearing=(t:number)=>t<at.pretraining?0:1-smooth(-.04,.2,t-at.pretraining)
+// Claude's film folds the station up around its train and plays on over the cut
+// until the two pictures match. Where it can't, the station comes through its
+// last frame on the cut itself.
+export const clearing=(t:number,late=0)=>t<at.pretraining?0:1-smooth(late?late-.2:-.04,late||.2,t-at.pretraining)
+// The headline and the shade behind it wait for that.
+export const settling=(t:number)=>smooth(.06,.56,t-at.pretraining)
+export const unveiled=.44

@@ -821,7 +821,7 @@
   "work": "Campos de Soria, in Campos de Castilla",
   "year": "1912",
   "source": "https://es.wikisource.org/wiki/Campos_de_Soria_(Machado)",
-  "english": "Silver hills"
+  "english": "Silver hills, grey knolls"
  },
  {
   "id": "hill-lamartine",
@@ -879,7 +879,7 @@
   "work": "시조 (sijo)",
   "year": "16th century",
   "source": "https://ko.wikisource.org/wiki/%ED%83%9C%EC%82%B0%EC%9D%B4_%EB%86%92%EB%8B%A4_%ED%95%98%EB%90%98",
-  "english": "They say Mount Tai is high"
+  "english": "Though they say Mount Tai is high"
  },
  {
   "id": "hill-burns",
@@ -1104,7 +1104,7 @@
   "work": "Ghazal 255",
   "year": "14th century",
   "source": "https://fa.wikisource.org/wiki/%D8%AF%DB%8C%D9%88%D8%A7%D9%86_%D8%AD%D8%A7%D9%81%D8%B8/%DB%8C%D9%88%D8%B3%D9%81_%DA%AF%D9%85%E2%80%8C%DA%AF%D8%B4%D8%AA%D9%87_%D8%A8%D8%A7%D8%B2_%D8%A2%DB%8C%D8%AF_%D8%A8%D9%87_%DA%A9%D9%86%D8%B9%D8%A7%D9%86_%D8%BA%D9%85_%D9%85%D8%AE%D9%88%D8%B1",
-  "english": "The cottage of sorrows will one day be a rose garden"
+  "english": "The cottage of sorrows will one day be a rose garden; do not grieve"
  },
  {
   "id": "home-rilke",
@@ -1574,7 +1574,7 @@
   "work": "Der Lindenbaum",
   "year": "1822",
   "source": "https://de.wikisource.org/wiki/Die_Winterreise_(M%C3%BCller)",
-  "english": "By the well outside the town"
+  "english": "By the well outside the gate"
  },
  {
   "id": "tree-muller2",
@@ -2417,7 +2417,7 @@
   "work": "小倉百人一首 (One Hundred Poets), poem 2",
   "year": "c. 700",
   "source": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
-  "english": "White robes, they say, are hung to dry on heavenly Mount Kagu"
+  "english": "Robes, they say, are hung to dry on heavenly Mount Kagu"
  },
  {
   "id": "hill-imru",

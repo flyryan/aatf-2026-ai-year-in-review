@@ -325,12 +325,10 @@ export const shrubs=([[9.9,-10.2,.95],[12.3,-9.8,1.15],[14.7,-8.8,.9],[16.7,-9.6
 // They run along the empty line, out of this story and into the next one.
 export class Train{
   readonly root=new Group()
-  readonly paint:Paper
   private wheels:[Mesh,number][]=[]
   private pieces:Group[]=[]
   private rod:Mesh
-  constructor(ink:Inks){
-    this.paint=ink.home()
+  constructor(readonly paint:Paper){
     const s=new Sheets(),body=stock(0x3f9dab,0x0d4656),dim=stock(0x2f7d8b,0x0b3d4c),brass=stock(0xf0b548,0x9a5a16),black=stock(0x2a3a44,0x16222a),lit=stock(0xffd07a,0,0,1)
     // Three sheets, so that they can fold up one after another.
     const parts=[s,new Sheets(),new Sheets()]

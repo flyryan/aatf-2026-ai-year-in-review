@@ -639,48 +639,179 @@ def whistle(s, e):
         s.put(e["beat"], x, e["gain"]+level, e["pan"], .1, 1.4, anchor=.05)
 
 
-def train(s, e):
-    """A teal paper engine. Two puffs to the beat, wheels over every joint."""
-    a, b = e["beat"], e["to"]
-    pass_by = 139.75
-    chuffs = [50.615, 51.20, 51.835, 52.415, 53.005]
+def pull(a, steady):
+    """How far the train has gone, counted in beats of its steady speed: `ride`
+    in src/opus/berth.ts. It gathers speed gently and from then on holds it."""
+    long = steady-a
 
-    def near(q):
-        x = (q-pass_by)*1.05
-        return 1/(1+x*x)**.62, float(np.clip(e["pan"][1]*np.tanh(.55*x), -.95, .95))
-    for i in range(int((b-a)*2)):
-        q = a+.5*i
-        g, pan = near(q)
-        rate = 1.62-.10*np.tanh(q-pass_by)
-        x = cut(125211, chuffs[i % 5]-.082, chuffs[i % 5]+.31, rate, (.03, .12), (150, 7600))
-        db = 20*np.log10(g*ramp(q, a-.6, a+1.6)*ramp(q, b, b-3)+1e-6)
-        if db > -50:
-            s.put(q, x, e["gain"]+db-(0 if i % 2 == 0 else 2.5), pan, .15, .35, anchor=.05)
+    def gone(q):
+        x = np.maximum((np.asarray(q, float)-a)/long, 0)
+        return long*np.where(x < 1, x**3*(1-.5*x), x-.5)
+    q = np.linspace(a, steady+12, 20000)
+    return gone, lambda d: float(np.interp(d, gone(q), q)), lambda q: ramp(np.asarray(q, float), a, steady)
+
+
+CUT = 140.      # The station scene begins here and the train doesn't notice.
+
+
+def station(t):
+    """The train recording in the station scene, t seconds after the cut:
+    where it is in the take, how loud, and which side. See places.py."""
+    path = time(13.194)
+    power = curve(path, [(0, .74), (1.07, 1), (3.0035, .18), (4.73, .41), (6.95, .18), (10.129, .14),
+                         (11.76, .37), (12.85, 1), (13.194, 1)])
+    rate = .31+.685*power
+    spot = 2+np.cumsum(rate)/sr
+    late = t+.116
+    take = cut(517390, 3.48, 24.87, filters=(62, 6800), stereo=True)
+    whole = np.abs(bend(take, spot)).max()
+    return (take/whole, np.where(late < 0, 2+rate[0]*late, np.interp(late, path, spot)), rate[0],
+            np.interp(late, path, power), np.where(t < 0, 0, ramp(late, 0, .36)), -.26+.52*ramp(late, 0, 2.73))
+
+
+def seats(p):
+    """The left and right gains that put() gives a pan."""
+    a = (np.clip(p, -1, 1)+1)*np.pi/4
+    return np.stack([np.cos(a), np.sin(a)], axis=-1)
+
+
+def train(s, e):
+    """A teal paper engine that becomes the one in the next scene. Puffs and
+    wheels are counted out by distance. Once it is up to speed the steam is
+    shut off, and the wheels stay level over the cut and on into the station."""
+    a, b = e["beat"], e["to"]
+    gone, when, speed = pull(a, e["steady"])
+    pan = lambda q: np.interp(q, *zip(*e["pan"]))
+    chuffs = [50.615, 51.20, 51.835, 52.415, 53.005]
+    for i in range(int(gone(e["steam"])/.1)+1):
+        q = when(.1*i)
+        x = cut(125211, chuffs[i % 5]-.082, chuffs[i % 5]+.25, 1.42+.2*float(speed(q)), (.03, .12), (150, 7600))
+        s.put(q, x, e["gain"]-(1, 0, 0, 2, 5)[i], float(pan(q)), .15, .35, anchor=.05)
     joints = [9.110, 9.260, 9.410, 9.600, 9.710, 9.845, 10.295]
-    for i in range(int(b-a)):
-        for k, late in enumerate((0, .17, .5, .67)):
-            q = a+i+late+.25
-            g, pan = near(q)
+    # At full speed a pair of wheels meets a joint on every quarter and three
+    # quarters of a beat, where the bars it is running into keep their time.
+    first = float(gone(e["steady"])+.25) % .5
+    for i, d in enumerate(np.arange(first, gone(b), .5)):
+        for k, late in enumerate((0, .17)):
+            q = when(d+late)
             t0 = joints[(3*i+k) % 7]
-            x = cut(69005, t0-.012, t0+.075, 1.5+.05*k, (.004, .04), (240, 6800))
-            db = 20*np.log10(g**1.5*ramp(q, a, a+2)*ramp(q, b, b-3)+1e-6)
-            if db > -50:
-                s.put(q, x, e["gain"]-7+db-(1.5 if k % 2 else 0), pan, .15, .2, anchor=.01)
-    # Air and iron pass close by the page.
-    length = (b-a)*beat
-    t = time(length)
-    q = a+t/beat
-    x = (q-pass_by)*1.05
-    g = 1/(1+x*x)**1.1*ramp(q, a, a+2)*ramp(q, b, b-2.5)
-    wash = cut(517390, 4., 4+length*1.35, 1.35, (.2, .3), (260, 7200))
-    n = min(len(wash), len(t))
-    s.put(a, loud(wash)[:n]*g[:n], e["gain"]-7, np.clip(e["pan"][1]*np.tanh(.55*x), -.95, .95)[:n], .1, .1, level=False)
+            x = cut(69005, t0-.012, t0+.075, 1.5+.05*(k+2*(i % 2)), (.004, .04), (240, 6800))
+            db = e["wheels"]+30*np.log10(.3+.7*float(speed(q)))+20*np.log10(float(ramp(q, b, CUT+1))+1e-6)
+            if db > -60:
+                s.put(q, x, db-(1.5 if k else 0), float(pan(q)), .15, .2, anchor=.01)
+    # Air and iron. This is the station's own recording from the same place in
+    # the take, so both scenes lie on each other as one unbroken sound. What
+    # the station has not brought up by itself yet is added here. A paper
+    # engine has no weight until the painted cover is over it.
+    q = a+time((CUT+3-a)*beat)/beat
+    t = (q-CUT)*beat
+    take, spot, slow, power, theirs, side = station(t)
+    steady = spot[frames((e["steady"]-a)*beat)]
+    v = speed(q)
+    wash = bend(take, np.where(q < e["steady"], steady-(gone(e["steady"])-gone(q))*beat*slow, spot))
+    light = band(wash, 260, 6800, 2)
+    # On the tape it is still coming closer. Hold it where it is at the cut.
+    near = np.sqrt(ndimage.uniform_filter1d((light**2).mean(axis=1), frames(.4)))
+    there = near[frames((CUT-a)*beat)]
+    wash, light = (x*np.where(t < 0, np.clip(there/near, .4, 2.5), 1)[:, None] for x in (wash, light))
+    wash = light+(wash-light)*ramp(q, e["steady"]-.8, CUT)[:, None]
+    hand = ramp(q, CUT, CUT+2)[:, None]
+    want = (1-hand)*e["level"]*v[:, None]**1.5*seats(pan(q))+hand*power[:, None]*seats(side)
+    wash *= want-(theirs*power)[:, None]*seats(side)
+    s.dry[AFTER][frames(pre+a*beat):][:len(wash)] += gain(e["bed"])*wash
+
+
+# ------------------------------------------------- the station folds up
+def pleat(j, rate, length=.04, eq=(700, 13000)):
+    """One fold of a paper concertina letting go."""
+    peak = FOLDS[j % 4][2]
+    x = tape(band(recording("crease")[frames(peak-.012):frames(peak+.08)], *eq, 2), rate)[:frames(length)]
+    return loud(x*fade(time(len(x)/sr), .004, length*.7))
+
+
+def concertina(s, e):
+    """The back wall of the station: nine columns of pleats, left to right.
+    Each is thrown open, rattles, and stops with a soft snap when it is flat."""
+    n, step, rise = 9, e["step"], e["rise"]
+    low, high = e["pan"]
+    starts = e["beat"]+step*np.arange(n)
+    t = time((step*(n-1)+rise)*beat+.1)
+    q = e["beat"]+t/beat
+    # How fast the paper moves, all columns together, and where most of it is.
+    moving = np.stack([np.where(q > a, (1-np.clip((q-a)/rise, 0, 1))**2*ramp(q, a, a+.16), 0) for a in starts])
+    much = moving.sum(axis=0)
+    where = (moving*np.linspace(low, high, n)[:, None]).sum(axis=0)/np.maximum(much, 1e-3)
+    much /= much.max()
+    rustle = part("ribbon", 1.5, 2.9, 1.08, (.03, .1), (400, 5200))
+    rustle = np.pad(rustle, (0, max(0, len(t)-len(rustle))))[:len(t)]
+    sail = noise(s.rng, len(t)/sr, 110, 620)
+    s.put(e["beat"], (loud(rustle)+.8*loud(sail))*much**.8, e["gain"]-6, where, .35, .08, level=False)
+    for c, a in enumerate(starts):
+        pan = float(low+(high-low)*c/(n-1))
+        for p in range(6):
+            # Ease out: most of the pleats let go in the first third.
+            at = a+rise*(1-(1-(p+.5)/6.6)**(1/3))
+            s.put(at, pleat(c+p, 1.05+.09*p+.03*(c % 3)), e["gain"]-10+float(s.rng.uniform(-3, 1)), pan, .3, .05, anchor=.008)
+        crack = pleat(c, .86+.03*c, .09, (260, 6500))
+        body = part("stack", *((.445, .56), (.815, .9), (1.17, 1.28))[c % 3], .9+.035*c, (.002, .07), (130, 3600))
+        x = mix(.2, (0, crack, .8), (.003, loud(body), .75))
+        s.put(a+e["snap"], x, e["gain"]+(-1, -2.5, -1, -3, -.5, -2.5, -1.5, -3, 0)[c], pan, .4, .12, anchor=.012)
+
+
+def riffle(s, e):
+    """Eighteen tiles of track stood up one after another under the train: a
+    thumb run along a pack of cards."""
+    n = 18
+    low, high = e["pan"]
+    hits = (.2525, .3755, .558, .7795, .9, 1.1235)
+    for j in range(n):
+        u = j/(n-1)
+        a = hits[(5*j) % 6]
+        card = part("tiles", a-.004, a+.05, 1.12+.22*u+.05*(j % 3), (.002, .03), (800, 7000))
+        edge = part("flap", .108*(j % 7)+.012, .108*(j % 7)+.06, 1.25+.2*u, (.006, .03), (1500, 7500))
+        x = mix(.09, (0, loud(edge), .4), (.02, loud(card), 1))
+        s.put(e["beat"]+e["step"]*j+e["snap"], x, e["gain"]-1.5*(j % 2)-8*u**3+float(s.rng.uniform(-1.5, .5)),
+              low+(high-low)*u, .3, .06, anchor=.023)
+
+
+def cover(s, e):
+    """The painted cover pulled back over the train, nose first."""
+    t = time((e["to"]-e["beat"])*beat)
+    q = e["beat"]+t/beat
+    # The engine takes it quickly. The coaches take what is left.
+    go = curve(q, [(e["beat"], 0), (e["beat"]+.6, 1), (e["engine"], .6), (e["engine"]+.4, .55), (e["to"], 0)])
+    src = band(recording("sheet"), 500, 9000, 2)
+    src = np.concatenate([src[frames(.05):frames(.94)], src[frames(.94):frames(.05):-1]])
+    x = bend(np.tile(src, 2), .01+np.cumsum(.55+.6*go)/sr)
+    # A pleat catches every few millimetres.
+    catch = .55+.45*np.exp(-(np.cumsum(go)*31/sr % 1)*3.2)
+    low, high = e["pan"]
+    s.put(e["beat"], loud(x)*catch*go, e["gain"], low+(high-low)*np.cumsum(go)/go.sum(), .25, .05, level=False)
+
+
+def stand(s, e):
+    """The edge of the platform gets up off the desk, close to the camera. It
+    is one big card in five panels, and they lock one after another."""
+    rise = (e["lock"]-e["beat"])*beat
+    t = time(rise+.12)
+    u = np.clip(t/(rise+.08), 0, 1)
+    # Its page turn is thrown up quickly and slows as it stands.
+    swish = band(recording("book")[frames(.02):frames(.57)], 90, 5200, 2)
+    swish = bend(swish, .004+.54*(1-(1-u)**2))
+    swish = (loud(swish)+.45*loud(noise(s.rng, len(t)/sr, 140, 1500)))*ramp(u, 0, .22)*(1-u)**.8
+    s.put(e["beat"], swish, e["gain"]+3, .4*(u-.5), .2, level=False)
+    for j in range(5):
+        thunk = part("book", 2.14, 2.36, .94-.02*j, (.004, .12), (62, 1900))
+        slot = part("press", .686, .8, .72+.03*j, (.002, .07), (110, 3000))
+        x = mix(.4, (0, loud(thunk), 1), (.052, loud(slot), .35))
+        s.put(e["lock"]+e["step"]*j, x, e["gain"]-(8, 6.5, 5, 3.5, 1.5)[j], .2*(j-2), .35, .06, anchor=.064)
 
 
 PLAY = {f.__name__: f for f in (plane, touch, handle, unfold, words, hill, drop, house, lamp, puff, rain, road, planks,
                                 patter, flakes, offer,
                                 bell, shutters, oven, tree, leaves, pulley, swing, snow, page, hands, steps, door,
-                                scribble, settle, caret, key, depot, whistle, train)}
+                                scribble, settle, caret, key, depot, whistle, train,
+                                concertina, riffle, cover, stand)}
 PLAY["open"] = open_door
 
 

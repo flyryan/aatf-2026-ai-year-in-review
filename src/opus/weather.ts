@@ -50,8 +50,8 @@ export class Weather{
     return y>span?-99:mod(y,span)
   }
   // Paper weather leaves with the colours and comes back with them.
-  pose(b:number,clock=b){
-    const there=1-ramp(76.4,78.2,clock)*(1-ramp(116.6,118.4,clock)),on=b>cue.rain-1&&there>0
+  pose(b:number,clock=b,thin=1){
+    const there=thin*(1-ramp(76.4,78.2,clock)*(1-ramp(116.6,118.4,clock))),on=b>cue.rain-1&&there>0
     this.drops.visible=on&&b<cue.drop+1.4
     this.flakes.visible=on&&b>cue.snow-.5
     if(!on)return
