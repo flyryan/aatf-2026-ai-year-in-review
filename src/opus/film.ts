@@ -9,8 +9,10 @@ import {mix} from '../stage/math.ts'
 import {ahead} from '../overture/plates.ts'
 import {room,posed} from './room.ts'
 import {sheet,caption,byline} from './words.ts'
+import {Pace} from './pace.ts'
 
 export {plates} from './plates.ts'
+
 const master=new URLSearchParams(location.search).has('capture')
 // The stage draws no more pixels than a full HD frame needs on a laptop.
 const limit=master?1e9:1920*1200
@@ -34,7 +36,7 @@ export class Opus{
   private readonly warming:Generator<void>
   private empty=false
   private decoded?:(t:number)=>void
-  private scale=1
+  private pace=new Pace
   view?:Partial<ReturnType<typeof view>['view']>
   constructor(private canvas:HTMLCanvasElement,private art:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
@@ -50,7 +52,7 @@ export class Opus{
   }
   resize(w:number,h:number){
     this.canvas.width=w;this.canvas.height=h
-    const k=Math.min(1,Math.sqrt(limit/(w*h)))*this.scale,W=Math.round(w*k),H=Math.round(h*k)
+    const k=Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale,W=Math.round(w*k),H=Math.round(h*k)
     this.plate.width=W;this.plate.height=H;this.empty=false
     this.stage?.resize(W,H);this.stage?.plate.dispose()
   }
@@ -69,18 +71,9 @@ export class Opus{
       this.draw(at(b),false)
     }
   }
-  // A laptop that can't keep up gets a softer picture instead of a slower one.
-  private last={now:0,t:0,slow:0}
-  private pace(t:number){
-    if(master||this.scale<1)return
-    const {last}=this,now=performance.now(),gap=now-last.now,step=t-last.t
-    last.slow=step>0&&step<.25&&gap>26&&gap<250?last.slow+1:step>0&&step<.25?Math.max(0,last.slow-2):0
-    last.now=now;last.t=t
-    if(last.slow>40){this.scale=.72;this.resize(this.canvas.width,this.canvas.height)}
-  }
   frameAt(t:number,low=false){
     t=Math.min(duration,Math.max(0,t))
-    if(!low)this.pace(t)
+    if(!low&&!master&&this.pace.late(performance.now(),t))this.resize(this.canvas.width,this.canvas.height)
     this.draw(t,low)
   }
   private draw(t:number,low:boolean){
