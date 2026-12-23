@@ -308,20 +308,33 @@ try{
   }
   if(town){
     const desk=page.locator('#town .desk'),bridge=desk.locator('#poem').getByRole('button',{name:'bridge',exact:true})
+    // Without a graphics card one picture of the town takes seconds, and a
+    // click by Playwright waits for several. So the town stands still here,
+    // and the buttons are pressed as soon as nothing lies over them.
+    const still=on=>page.emulateMedia({reducedMotion:on?'reduce':'no-preference'})
+    const press=button=>button.evaluate(el=>{
+      el.scrollIntoView({block:'nearest',inline:'nearest'})
+      const r=el.getBoundingClientRect(),top=el.getRootNode().elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+      if(el.disabled||!el.contains(top))throw Error('Cannot press '+(el.ariaLabel||el.textContent)+', '+(el.disabled?'disabled':'under '+(top?.id||top?.className||top?.localName)))
+      el.click()
+    })
+    await still(true)
     for(const [pressed,heard] of [['false','The bridge folds away.'],['true','The bridge folds up.']]){
-      await bridge.click()
+      await press(bridge)
       assert.equal(await bridge.getAttribute('aria-pressed'),pressed)
       assert.equal(await desk.locator('#said').textContent(),heard)
     }
     // With the moon away it is day, and the desk is lit.
-    await desk.locator('#poem').getByRole('button',{name:'moon',exact:true}).click()
+    await press(desk.locator('#poem').getByRole('button',{name:'moon',exact:true}))
     await desk.locator('#line').fill('A train and an owl')
     assert.equal(await desk.locator('#reply').textContent(),'Folds up: train and owl.')
     for(const {id,name,help} of tools){
-      await desk.locator('#tools').getByRole('button',{name}).click()
+      if(id==='set')await still(false)
+      await press(desk.locator('#tools').getByRole('button',{name}))
       assert.equal(await desk.locator('#help').textContent(),help)
       // Choosing Set starts the poem.
       if(id==='set')await page.waitForFunction(()=>document.querySelector('#town [data-room]').shadowRoot.querySelector('#beat').valueAsNumber>1,null,{timeout:60000})
+      if(id==='set')await still(true)
     }
     // The controls all work without the artwork, so look at the picture: wood
     // along the front of the desk, and writing on the school laid flat.
@@ -330,6 +343,7 @@ try{
     do{await page.waitForTimeout(1000);seen=await artwork()}while((seen.wood<.5||seen.writing<.27)&&++tries<45)
     assert.ok(seen.wood>=.5&&seen.writing>=.27,'The town opened without its artwork: '+JSON.stringify(seen))
     console.log('The town has its artwork:',JSON.stringify(seen))
+    await still(false)
   }
   if(december){
     assert.ok(await page.evaluate(()=>track.paused))
