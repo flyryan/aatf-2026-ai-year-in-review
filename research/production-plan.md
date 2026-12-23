@@ -135,7 +135,7 @@ Keep Google’s threat report separate from the UK lab simulation. Skunky’s wi
 
 > Anthropic released Fable 5 and Mythos 5 on June 9. Three days later, US export controls prompted the company to suspend both worldwide.
 
-A single switch restores a bank of lights. Skunky watches the train depart. Three days later it stops. The camera pulls back from one robot to eight. Five capitals light up on a globe. In the factory, the music stops and the needle keeps working. Past a rainy window, a circuit on a chip becomes a brain recording. Each pulse spells out another word on Skunky’s monitor.
+A single switch restores a bank of lights. Skunky watches the train depart. It crosses a railway yard from sunrise to sunset as brass rails replace iron ones and red lamps turn green. Three days after the launch it stops. The camera pulls back from one robot to eight. Five capitals light up on a globe. In the factory, the music stops and the needle keeps working. Past a rainy window, a circuit on a chip becomes a brain recording. Each pulse spells out another word on Skunky’s monitor.
 
 After the factory, bring the station melody back as the desk lamp comes on. Follow the circuits into the brain recording. Show Skunky watching the playback with his paws in his lap. Let the last word bring snow back to May’s windmill. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 

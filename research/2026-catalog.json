@@ -1,14 +1,14 @@
 {
   "summary": {
-    "inCopy": 233,
-    "selected": 446,
-    "stories": 499,
+    "inCopy": 234,
+    "selected": 447,
+    "stories": 500,
     "prior": 99,
-    "words": 12481,
-    "scenes": 218,
-    "daily": 489,
-    "links": 518,
-    "firsthand": 481,
+    "words": 12542,
+    "scenes": 219,
+    "daily": 490,
+    "links": 519,
+    "firsthand": 482,
     "sources": 702,
     "guidedScenes": 171,
     "guidedSeconds": 1808,
@@ -3531,6 +3531,25 @@
       "topic": "Models",
       "title": "Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners",
       "detail": "The two versions shared an underlying model. Fable 5 had stricter safeguards. A small group of Project Glasswing partners got Mythos 5 for defensive work, replacing April’s Mythos Preview.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Source",
+          "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-06-10&category=news#item-e8d934f9d30e"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "stripe-ruby",
+      "date": "2026-06-09",
+      "month": 6,
+      "topic": "Agents & software",
+      "title": "Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day",
+      "detail": "Stripe tested Fable 5 before its release. The model carried out one migration across a 50-million-line Ruby codebase in a day. Stripe reported that a whole team would have needed over two months to do it by hand.",
       "evidence": "Firsthand",
       "sources": [
         {

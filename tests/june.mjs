@@ -7,19 +7,22 @@ import {bench,stations,joint,rigAt,dieHeight,pinLength,insert,sharedCode,socket}
 import {capitals,spin,project,radius} from '../src/june/earth.ts'
 import {patches,tileAt} from '../src/june/shell.ts'
 import {recording,decoded,sentenceLayout,windmillTime} from '../src/june/recording.ts'
-import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,events,windowOffset} from '../src/june/timing.ts'
+import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,deskAt,onDesk,yardCues,driver,
+        events,windowOffset} from '../src/june/timing.ts'
 import {news,narration,exposure,trainingTimes} from '../src/june/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {length as mayLength} from '../src/may/timing.ts'
-import {at} from '../src/june/camera.ts'
-import {deskCamera,nose,trackY,scale,slope,junction,engineView,platformCamera,platformY,
+import {at,bottom} from '../src/june/camera.ts'
+import {deskCamera,nose,trackY,engineView,platformCamera,platformY,platformScale,
         horizon,stopY,stopNose,lantern,postX,postY,postScale,bezel} from '../src/june/framing.ts'
 import {rallyAt} from '../src/june/board.ts'
 import {reading} from '../src/june/clock.ts'
-import {yields,drops,liquid,lensCenter} from '../src/june/lab.ts'
+import {yields,drops,liquid} from '../src/june/lab.ts'
 import {sewingAt} from '../src/june/seam.ts'
 import {windowAt} from '../src/june/window.ts'
 import {pins} from '../src/june/package.ts'
+import {cels} from '../src/june/art.ts'
+import {carry,coaches,depth,frontAt,lamps,noseAt,own,pitch,project as onGround,steam,sunAt,trackAt,turnAt,yardCamera} from '../src/june/yard.ts'
 
 const read=p=>readFileSync(p,'utf8')
 const close=(a,b,margin=1e-7)=>assert.ok(Math.abs(a-b)<=margin,a+' vs '+b)
@@ -28,7 +31,7 @@ const views=[[320,568],[390,844],[768,1024],[571,571],[1120,1000],[1366,768],[14
 test('June starts at 6:14 and its twelve scenes match the timed script and source jumps',()=>{
   const m=JSON.parse(read('research/outline/06.json'))
   const film=[m,...m.beats].filter(b=>b.film).sort((a,b)=>a.film.order-b.film.order)
-  const ids=['training-jobs','m49','ace','m50','s29','s30','rare-case','enpire','w42','b7','w43','brain2qwerty']
+  const ids=['training-jobs','m49','stripe-ruby','ace','m50','s29','s30','enpire','w42','b7','w43','brain2qwerty']
   assert.equal(mayLength,june.start)
   assert.equal(length,498)
   assert.deepEqual(film.map(s=>s.refs[0]),ids)
@@ -46,8 +49,8 @@ test('June starts at 6:14 and its twelve scenes match the timed script and sourc
   assert.deepEqual(Array.from(notes.matchAll(/<section id="story-([^"]+)"/g),m=>m[1]),ids)
   const jumps=Array.from(notes.matchAll(/data-jump="(\d+)"[^>]+>.*?Jun (\d+)<\/button>/g))
   assert.deepEqual(jumps.map(j=>Number(j[1])),starts.map(at=>june.start+at))
-  assert.deepEqual(jumps.map(j=>Number(j[2])),[4,9,10,12,16,17,18,18,22,24,24,29])
-  assert.equal((notes.match(/<details>/g)||[]).length,27)
+  assert.deepEqual(jumps.map(j=>Number(j[2])),[4,9,9,10,12,16,17,18,22,24,24,29])
+  assert.equal((notes.match(/<details>/g)||[]).length,28)
   assert.ok(!notes.includes('undefined'))
   for(const link of ['claude-fable-5-mythos-5','ai.sony/archive/','redeploying-fable-5','1stproof.org',
      'ai-chemist-improves-reaction','42529462','theguardian.com/global-development','newsroom.ibm.com',
@@ -78,10 +81,11 @@ test('Every June caption has a date, a matching description and time to read',()
   assert.match(sentence(sony[0].lines),/Sony reported/)
   assert.ok(sony.every(n=>!sentence(n.lines).includes('April')))
   assert.match(read('june.html'),/On April 21, it won both matches against Miu Hirano/)
-  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.case,june.security,june.seam])
+  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.security,june.seam])
   assert.match(narration.at(-3)[1],/robot training.*no extra pay/)
   assert.match(narration[0][1],/Claude.*debug flag.*2–3 days.*2 hours/)
-  assert.match(narration.at(-7)[1],/chromosome 22.*genome sequencing/)
+  assert.match(narration.at(2)[1],/Stripe’s 50-million-line Ruby codebase in a day.*over two months.*red to green/)
+  assert.match(narration.at(-7)[1],/10,080 reactions.*16\.6% to 25\.2%/)
   assert.match(narration.at(-5)[1],/US, UK, Canada, Australia and NZ.*accelerates cyberattacks/)
   assert.match(narration.at(-4)[1],/Codex.*fuzzing lab in hours instead of weeks/)
   assert.match(narration.at(-2)[1],/AI.*circuits.*chip.*9 months.*18–24/)
@@ -108,13 +112,24 @@ test('The engine starts at rest and brakes after the signal, stopping short of t
   }
 })
 
-test('A single locomotive crosses the pillar, both rails line up, and the signal becomes the watch',()=>{
+test('The desk engine stays in the picture until the pillar has crossed it',()=>{
+  for(const [w,h] of views)for(let t=yardCues.from;t<=onDesk(8.37);t+=1/60){
+    const action=deskAt(t),front=nose(action)
+    const [x,y]=at(deskCamera(w,h,action),front,trackY(front))
+    assert.ok(x>w/2&&x<w&&y>0&&y<h,w+'x'+h+' at '+t)
+    assert.ok(nose(deskAt(t+1/60))>front)
+  }
+})
+
+test('The steam clears on the same engine, both rails line up, and the signal becomes the watch',()=>{
   for(const [w,h] of views){
-    for(const t of [6.75,7.18,7.36,junction]){
-      const room=deskCamera(w,h,t)
-      const [x,y]=at(room,nose(t),trackY(nose(t)))
-      const e=engineView(platformCamera(w,h,t),t)
-      close(e.x,x);close(e.y,y);close(e.mag,scale*w/room.width);close(e.shear,slope)
+    let last=-Infinity
+    for(let t=yardCues.steam+.48*(yardCues.to-yardCues.steam);t<=yardCues.to;t+=1/60){
+      const action=railAt(t),f=platformCamera(w,h,action),e=engineView(f,action)
+      close(e.y,at(f,0,platformY)[1]);close(e.mag,platformScale*w/f.width)
+      assert.ok(e.x>last&&e.x>w/2,w+'x'+h+' at '+t)
+      if(last===-Infinity)assert.ok(e.x<w,w+'x'+h)
+      last=e.x
     }
     for(let t=22.42;t<=24.24;t+=.02){
       close(at(platformCamera(w,h,t),0,platformY)[1],at(horizon(w,h,t),0,stopY)[1])
@@ -123,6 +138,99 @@ test('A single locomotive crosses the pillar, both rails line up, and the signal
     const lens=at(f,postX,postY)
     close(lens[0],q.x);close(lens[1],q.y);close(postScale*34*w/f.width,q.main)
   }
+})
+
+// The part of a lamp that can show in the picture, from its foot to its cap.
+const inView=(l,f)=>{
+  const [x,y]=onGround(l.x,0,l.z),[,top]=onGround(l.x,1.95,l.z),r=.18*(y-top)
+  return x>f.left-r&&x<f.left+f.width+r&&y>f.top&&top<bottom(f)
+}
+test('Every lamp in the yard turns green as the new gauge reaches it',()=>{
+  for(const l of lamps){
+    close(l.d,depth(l.x,l.z));close(l.turn,turnAt(l.x,l.z))
+    close(frontAt(l.x,l.turn),l.z)
+    assert.ok(frontAt(l.x,l.turn-.01)>l.z&&frontAt(l.x,l.turn+.01)<l.z)
+  }
+  // The yard opens with red lamps in front of the train and none behind the steam.
+  const near=lamps.filter(l=>l.d<60)
+  assert.ok(near.length>60&&near.every(l=>l.turn>yardCues.from))
+  for(const [w,h] of [...views,[1920,1080],[1080,1920]]){
+    const first=lamps.filter(l=>inView(l,yardCamera(w,h,yardCues.from)))
+    const last=lamps.filter(l=>inView(l,yardCamera(w,h,yardCues.steam)))
+    assert.ok(first.some(l=>l.turn>yardCues.from)&&last.length>100)
+    assert.ok(last.every(l=>l.turn<yardCues.steam),w+'x'+h)
+  }
+})
+
+test('The lantern on the footbridge follows the lamps beside the train and clears before the steam',()=>{
+  close(yardCues.lamp,yardCues.bar+4*1.8)
+  const beside=lamps.filter(l=>Math.abs(l.x-own)<pitch)
+  assert.ok(beside.length>40)
+  assert.ok(yardCues.lamp>Math.max(...beside.map(l=>l.turn)))
+  assert.ok(noseAt(yardCues.lamp)>11&&yardCues.lamp<yardCues.last&&yardCues.last<yardCues.steam)
+})
+
+test('The train crosses the yard at one speed with the new gauge laid ahead of it',()=>{
+  close(noseAt(yardCues.last),11)
+  close(yardCues.speed*.9,2*Math.PI*driver)
+  close(yardCues.stroke*4,.9)
+  for(let t=yardCues.from;t<yardCues.steam;t+=1/60){
+    close(noseAt(t)-noseAt(t+1/60),yardCues.speed/60)
+    // Its own track and the two on either side are ready before it arrives.
+    for(let i=-2;i<=2;i++)assert.ok(frontAt(trackAt(i),t)<noseAt(t),i+' at '+t)
+    for(let i=0;i<8;i++)assert.ok(frontAt(own+(i+1)*pitch,t)>frontAt(own+i*pitch,t))
+  }
+  for(let i=1;i<coaches.length;i++)close(coaches[i]-coaches[i-1],coaches[1]-coaches[0])
+})
+
+test('The painted train keeps its own perspective as it moves along the track',()=>{
+  // The camera that painted the plates puts the near end of each car 12.6 m away.
+  const front=12.6
+  for(const car of [{art:'yard-engine',left:1277,top:505,side:8.75,length:18},{art:'yard-coach',left:1247,top:508,side:8.75,length:20}]){
+    for(let u=car.left;u<car.left+1080;u+=27)for(const v of [car.top,760,1180]){
+      const [x,y]=carry(car,u,v,0)
+      close(x,u,1e-6);close(y,v,1e-6)
+    }
+    for(const shift of [-9,-3,0,8,40,110])for(const height of [.2,2.4,4]){
+      for(let back=0;back<=car.length;back+=1.5){
+        const point=carry(car,...onGround(car.side,height,front+back),shift)
+        const [x,y]=onGround(car.side,height,front+back+shift)
+        close(point[0],x,1e-6);close(point[1],y,1e-6)
+      }
+      for(let across=0;across<=2.9;across+=.29){
+        const point=carry(car,...onGround(car.side+across,height,front),shift)
+        const [x,y]=onGround(car.side+across,height,front+shift)
+        close(point[0],x,1e-6);close(point[1],y,1e-6)
+      }
+    }
+  }
+})
+
+test('One day passes over the yard between its opening and the steam',()=>{
+  assert.ok(sunAt(yardCues.from).height<0&&sunAt(yardCues.steam).height<0)
+  const day=Array.from({length:651},(_,i)=>yardCues.from+i*(yardCues.steam-yardCues.from)/650).map(t=>({t,...sunAt(t)}))
+  const up=day.filter(s=>s.height>0),noon=day.reduce((a,b)=>a.height>b.height?a:b)
+  const rise=up[0].t,set=up.at(-1).t
+  assert.ok(rise>yardCues.from&&set<yardCues.steam&&set-rise>9)
+  assert.equal(up.length,day.filter(s=>s.t>=rise&&s.t<=set).length)
+  assert.ok(Math.abs(noon.t-(rise+set)/2)<.05)
+  // It rises on the left and sets on the right without turning back.
+  for(let i=1;i<day.length;i++){
+    assert.ok(day[i].x>day[i-1].x)
+    if(day[i-1].t>=rise&&day[i].t<=set)assert.ok((day[i].height-day[i-1].height)*(noon.t-day[i].t)>=-1e-9)
+  }
+})
+
+test('The yard gives way to the station behind solid steam',()=>{
+  let shown='yard',cuts=0
+  for(let i=0;i<=600;i++){
+    const covers=[],c={globalAlpha:1,save(){},restore(){},translate(){},rotate(){},drawImage(){},
+      createLinearGradient:()=>({addColorStop(){}}),fillRect(){covers.push(c.globalAlpha)}}
+    let set
+    steam(c,1440,900,i/600,{'yard-steam':{width:960,height:640}},()=>{set='yard'},()=>{set='station'})
+    if(set!==shown){close(covers[0],1);shown=set;cuts++}
+  }
+  assert.equal(shown,'station');assert.equal(cuts,1)
 })
 
 test('The miniature paddles meet the ball before the two rail rebounds',()=>{
@@ -166,10 +274,6 @@ test('The two cylinders share one zero, one scale and a distinct impact for each
     heights.push(bottom-liquid(i,57).level)
   }
   close(heights[0]/heights[1],16.6/25.2)
-  for(const [w,h] of views){
-    const [x,y]=lensCenter(w,h,57.12)
-    assert.ok(x>w/2&&x<w&&y>.33*h&&y<.85*h)
-  }
 })
 
 test('All 24 stitches advance the fabric with the needle clear of the cloth',()=>{
@@ -221,20 +325,27 @@ test('Each of the 98 traveling lights starts on a physical terminal of the chip'
   }
 })
 
-test('The faster score keeps every mechanical cue on the retimed camera track',()=>{
-  const cuts=starts.slice(1,8)
-  assert.equal(cuts.length,railCuts.length)
+test('The desk and the station share the railway clock on either side of the yard',()=>{
+  const cuts=[june.ace,june.stop,june.proof,june.lab,june.fleet]
+  assert.equal(cuts.length+1,railCuts.length)
+  close(deskAt(june.launch),railCuts[0])
   cuts.forEach((cut,i)=>{
-    close(railAt(cut),railCuts[i])
-    close(onFilm(railCuts[i]),cut)
+    close(railAt(cut),railCuts[i+1])
+    close(onFilm(railCuts[i+1]),cut)
   })
-  for(let frame=0;frame<68*60;frame++){
+  for(let frame=0;frame<58*60;frame++){
     const t=frame/60
     close(railAt(onFilm(t)),t)
     assert.ok(onFilm(t+1/60)>onFilm(t))
+    // The yard adds five bars of 1.8 s between the two.
+    close(deskAt(onDesk(t)),t)
+    close(onFilm(t)-onDesk(t),5*1.8)
   }
+  close(deskAt(yardCues.bar),railAt(yardCues.bar+5*1.8))
+  // The station takes over after the last action seen on the desk.
+  assert.ok(railAt(yardCues.steam)>8.37)
   assert.ok(onFilm(cues.halt)<june.proof)
-  assert.ok(onFilm(cues.confirmed)<june.fleet)
+  assert.ok(onFilm(cues.liquid[1][1])<june.fleet)
   close(june.seam-windowOffset,68)
   close(events.ready,june.launch-1.45)
 })
@@ -369,5 +480,24 @@ test('Both lines on the monitor stay separate as the example moves under the win
     const t=119+i/120,{x,y,x2,y2,em}=sentenceLayout(t)
     assert.ok(y2-y>=em || x2-x>=7*.6*em,'overlap at '+t)
     assert.ok(x>=12&&x2+11*.6*em<233&&y2<=186)
+  }
+})
+
+test('The yard’s paintings keep their briefs, and its layers fit the camera that draws them',async()=>{
+  const {masters,totalUSD}=JSON.parse(read('art/june/yard-usage.json'))
+  close(totalUSD,masters.reduce((sum,m)=>sum+m.costUSD,0))
+  assert.equal(new Set(masters.map(m=>m.name)).size,masters.length)
+  for(const m of masters){
+    const brief=JSON.parse(read('art/briefs/'+m.name+'.json'))
+    assert.equal(brief.model,m.model);assert.equal(brief.size,m.width+'x'+m.height)
+    assert.match(m.sha256,/^[0-9a-f]{64}$/)
+  }
+  // Both plates run down to the bottom of the painted frame, at 1440 pixels.
+  const plates={yard:1440-150,'yard-iron':1440-250}
+  for(const name of cels.filter(name=>name.startsWith('yard'))){
+    const {width,height,hasAlpha}=await sharp('public/june/'+name+'.webp').metadata()
+    if(plates[name])assert.deepEqual([width,height],[2560,plates[name]])
+    // Only the three skies fill their frame. The rest are cut out.
+    assert.equal(hasAlpha,!/dawn|noon|dusk/.test(name),name)
   }
 })

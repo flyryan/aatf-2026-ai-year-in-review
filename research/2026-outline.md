@@ -4,7 +4,7 @@ Working outline · January 1 through December 21, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 171 stories across twelve months. The reading edition has 218 stories and 233 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
+The film follows 171 stories across twelve months. The reading edition has 219 stories and 234 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -378,6 +378,10 @@ A routine upgrade at Anthropic caused tens of thousands of AI training jobs to c
 ### Anthropic opened Fable 5 to the public and reserved Mythos 5 for security partners
 
 Fable 5 and Mythos 5 shared the same underlying model. Anthropic gave Fable 5 stricter safeguards for general use. A small group of Project Glasswing partners got Mythos 5 for defensive work, an upgrade from April’s Mythos Preview. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+
+### Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day
+
+Stripe tried Fable 5 on its Ruby code before the release. The model carried out one migration across all 50 million lines in a day. Stripe reported that a whole team would have needed over two months to do it by hand. Anthropic published the figures with the June 9 launch. [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
 ### Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice
 

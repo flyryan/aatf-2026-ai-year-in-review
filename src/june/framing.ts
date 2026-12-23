@@ -19,9 +19,8 @@ export function deskCamera(w:number,h:number,t:number){
   return dolly(studio,macro,focus,trackY(focus)-35,follow)
 }
 
-export const junction=7.57
 export const platformY=542,platformScale=.55
-// The camera matches speed as the engine crosses the jamb, then
+// The camera matches the engine's speed as the steam clears, then
 // eases to a halt. The locomotive keeps moving throughout.
 const noseAtBoard=(t:number)=>899+platformScale*(departDistance(t)-departDistance(9.66))
 
@@ -73,19 +72,6 @@ export function bezel(w:number,h:number,t:number){
 }
 
 export function engineView(f:Frame,t:number){
-  const {w,h}=f
-  const k=ease(junction,9.93,t),s=w/f.width
-  const [tx,ty]=at(f,noseAtBoard(t),platformY)
-  let x=tx,y=ty,mag=platformScale*s
-  if(k<1){
-    const room=deskCamera(w,h,t)
-    const [rx,ry]=at(room,nose(t),trackY(nose(t)))
-    const original=scale*w/room.width
-    // During the pullback track the nameplate instead of the tip of
-    // the locomotive, so the train stays framed as its length changes.
-    const centre=mix(rx-265*original,x-265*mag,k)
-    mag=original**(1-k)*mag**k
-    x=centre+265*mag;y=mix(ry,y,k)
-  }
-  return {x,y,mag,shear:slope*(1-k)}
+  const [x,y]=at(f,noseAtBoard(t),platformY)
+  return {x,y,mag:platformScale*f.w/f.width}
 }

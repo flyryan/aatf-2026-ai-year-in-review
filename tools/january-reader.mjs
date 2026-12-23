@@ -48,7 +48,7 @@ const primary={
   'training-jobs':'Anthropic’s incident report',enpire:'ENPIRE’s pin test',brain2qwerty:'Meta’s decoding results',
   b5:'Amazon’s warehouse test','claude-lines':'Anthropic’s production data',m54:'NVIDIA’s model report',
   w38:'AirTrunk’s expansion plan','google-spacex':'SpaceX filing with the SEC',m48:'Apple’s Siri preview',w39:'OpenAI’s filing announcement',
-  m49:'Anthropic’s June 9 release',diffusiongemma:'Google’s DiffusionGemma release',ace:'Sony’s match results',maxproof:'MiniMax’s report',
+  m49:'Anthropic’s June 9 release','stripe-ruby':'Anthropic’s report of Stripe’s testing',diffusiongemma:'Google’s DiffusionGemma release',ace:'Sony’s match results',maxproof:'MiniMax’s report',
   m50:'Anthropic’s June 12 suspension notice',w41:'The Information’s reporting',b6:'SpaceX investor announcement',
   s29:'First Proof preprint',sessions:'Anthropic’s report',m55:'Z.ai’s GLM-5.2 announcement',s31:'Google’s study of follow-up visits',
   s30:'OpenAI and Molecule.one’s experiment','rare-case':'Boston Children’s and OpenAI’s account',s32:'MIT’s research report',

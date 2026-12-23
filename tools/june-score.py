@@ -13,6 +13,7 @@ from bisect import bisect_right
 from functools import wraps
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+import json
 import math
 import runpy
 import subprocess
@@ -54,15 +55,23 @@ REVIEW = (45.03,45.34,45.65)
 STITCHES = tuple(69.80+i*.25 for i in range(24))
 
 
-# The old scene boundaries and their new positions, in June seconds.
+# The railway's own clock and its positions in June, in seconds.
 # Keep every onset on the picture's piecewise linear clock, including
 # individual flap leaves and contacts inside a single rendered effect.
-SOURCE = (0,11,24,35,48,58,68)
-TARGET = (9,19,30,40,51,60,69)
+# The yard takes the nine seconds between two bars of the train music. The
+# string pickup before the second bar waits on the far side with it.
+SOURCE = (0,8.75,8.75,11,24,35,48,58)
+TARGET = (9,9+8.75/1.1,18+8.75/1.1,28,39,49,60,69)
 ROOM_SHIFT = 22
 PINS = tuple(75.12+.306*i for i in range(8))
 PATCHES = np.linspace(84.48,87.84,37)
 DECODED = (115.60,116.59,117.58,118.75)
+
+
+CUES = json.loads(subprocess.check_output([
+    "node","--experimental-strip-types",str(HERE/"june-yard-cues.mjs"),"--export"]))
+YARD = CUES["cues"]
+BARS = tuple(YARD["bar"]+1.8*i for i in range(6))
 
 
 def transport(at):
@@ -293,12 +302,6 @@ def current():
         (53.49,55.60,33,(61,64,69,76),-1.64),
     ):
         groove(at,end,root,chord,level)
-    # The suspension and the medical finding both need space.
-    for i,note in enumerate((57,62,66,69)):
-        at = 66.21+i*.45
-        electric(at,note,-30.4+i*.42,(-.17,.16)[i%2],.93,.34)
-        if i%2==0:
-            pizz(at+.22,note-12,-32.8,.14,.56)
 
 
 def route():
@@ -342,6 +345,120 @@ def route():
     # Let the rhythm carry into the station before the first flap falls.
     harp(10.63,78,-29.3,.24,1.83)
     harp(10.80,76,-30.2,.03,1.38)
+
+
+def yard():
+    """Five bars for one day. The bass climbs from E to the return of D."""
+    chords = ((28,(52,59,62,67)),(30,(50,57,66,69)),(31,(50,59,66,71)),
+              (33,(52,59,64,73)),(38,(50,57,66,74)))
+    tunes = ((71,67,69,71),(74,69,74,76),(78,74,76,79),(81,79,78,76),CALL)
+    lifts = (-.35,.55,1.3,2.0,2.75)
+    # Each bar adds players, so ease each one back as the group grows.
+    rest = (0,-.2,-2.5,-1.7,-3.3)
+    for i,((root,chord),tune,lift) in enumerate(zip(chords,tunes,lifts)):
+        at,end,beat,ease = BARS[i],BARS[i+1],.45,rest[i]
+        carriage(at,end,root,chord,lift+ease,turn=i in (1,3),drive=1.5)
+        if i:
+            keys = tuple(n+12 if n<57 else n for n in chord)
+            groove(at,end,root,keys,(0,-1.6,-.8,-.35,.1)[i]+ease)
+            offbeats(at,end,keys,-32.9+.55*i+ease,i)
+        steps = (0,.75,1.5,2.25,3) if i==4 else (0,1.46,2,3.04)
+        for k,(step,n) in enumerate(zip(steps,tune)):
+            on = at+beat*step
+            electric(on,n,-26.9+ease+.45*i-.35*k*(i<4),.19,1.04,.9)
+            piano(on+.019,n,-28.9+ease+.62*i-.35*k*(i<4),-.15,1.7)
+            if k<3 or i==4:
+                wind(on-.019,n-12,-31+ease+.5*i,beat*(1.38,.58,1.14,.8,2.1)[k],False)
+            if i>1:
+                strings(on-.12,beat*(1.6 if k<3 else 2.2),n,-32.6+ease+.7*i,-.23,.2,.24,.4,4)
+        for k in range(8):
+            harp(at+.026+.225*k,chord[(0,1,2,3,2,1,2,3)[k]]+12,-34.4+ease+.7*i,.49-.131*k,1.32)
+    # Sunrise opens a slow fan of strings. Horns answer once the sun is
+    # high, and hold the open fifth while the last lamps turn.
+    for i,key in enumerate((64,71,74,79,83,86)):
+        harp(BARS[0]-.21+.07*i,key,-29.8-.35*i,-.36+.13*i,2.2)
+    ribbon(BARS[0]-.33,79,-35.2,3.7,-.3)
+    ribbon(BARS[1]+1.2,81,-34.9,3.1,.28)
+    for at,key,level,span in ((BARS[1]-.06,57,-32.1,1.7),(BARS[2]-.06,59,-32.8,1.75),
+                              (BARS[3]-.06,64,-31.5,1.75),(BARS[4]-.06,62,-31.6,1.9),
+                              (BARS[4]-.05,69,-32.6,1.85)):
+        horn(at,key,level,span)
+    chime(BARS[4],-26.2,.16,hz(86),.5,1.3)
+    chime(BARS[4]+1.35,-27.4,-.1,hz(98),.52,1.1)
+    bass(BARS[4],38,-30.4,1.9)
+
+
+# What the lamps play, a bar at a time. The first set belongs to B minor.
+PANES = ((78,83,86,90),(79,83,86,88),(78,81,86,90),(79,83,86,90),(81,85,88,93),(81,86,90,93))
+
+
+def relays():
+    # Each lamp in the picture drops its relay, then lights a green pane.
+    # Distance sets the level and the brightness of the contact.
+    for i,cue in enumerate(CUES["relays"]):
+        far = cue["distance"]
+        level = -24.6-14*math.log10(far/17)
+        side = max(-.86,min(.86,cue["side"]*.8))
+        t = time(.16)
+        contact = resonance(t*uniform(.93,1.08),[(370,.74,.018),(810,.53,.021),(1485,.38,.011)])
+        contact += .52*noise(t,1160,max(2700,min(6400,82000/far)))*np.exp(-t/.004)
+        place(cue["at"],contact*fade(t,.0007,.034),level,side,.19,.16+.002*far)
+        t = time(.92)
+        bar = max(0,min(5,1+math.floor((cue["at"]-BARS[0])/1.8)))
+        f = hz(PANES[bar][i%4])
+        pane = resonance(t,[(f,.71,.21),(f*2.004,.2,.083),(f*3.01,.09,.034)])
+        place(cue["at"]+.07,pane*fade(t,.003,.2),level-4.6,side,.12,.46)
+    signal(YARD["lamp"],True)
+    # The lantern on the bridge is the size of a person. It gets a deeper
+    # latch, close to the lens.
+    t = time(.42)
+    latch = resonance(t,[(118,.8,.061),(246,.71,.048),(523,.44,.033),(1174,.21,.021)])
+    latch += .33*noise(t,420,3600)*np.exp(-t/.007)
+    place(YARD["lamp"]-.012,latch*fade(t,.001,.09),-25.9,-.34,.17,.13)
+
+
+def gauge():
+    """The new rails arrive. Their tips spit, and the steel sings ahead."""
+    path = CUES["path"]
+    clock = np.array([p["at"] for p in path])
+    begin,end = 15.2,23.7
+    t = time(end-begin)
+    for hand in (-1,1):
+        near = np.array([sum((9/q["distance"])**1.25*(.5+.5*hand*max(-1,min(1,q["side"])))
+                             for q in p["tips"]) for p in path])
+        level = np.interp(t+begin,clock,near)
+        grain = np.maximum(0,noise(t,70,900))**2.2
+        grit = noise(t,1700,8600)*(.16+grain/np.max(grain)*5.4)
+        place(begin,grit*level*fade(t,1.3,.7),-32.4,.72*hand,.12,.11)
+    # A and D belong to all five bars.
+    swell = smooth((t-.4)/6.6)*fade(t,.8,1.1)
+    for key,side in ((81,-.42),(86,.38),(93,.06)):
+        phase = TAU*hz(key)*np.cumsum(1+.0012*o.drift(t,2.2))/SR
+        steel = np.sin(phase)+.34*np.sin(phase*2.0013)+.42*np.sin(phase*.9983)
+        place(begin,steel*swell**1.4,-38.6-(key==93)*4,side,.07,.55)
+    # A hammer closes each joint on the train's own track, off the beat.
+    for i in range(12):
+        at = BARS[0]+.225+.45*i
+        far = float(np.interp(at,clock,[min([q["distance"] for q in p["tips"]] or [9]) for p in path]))
+        t = time(.31)
+        pitch = uniform(.97,1.03)
+        blow = resonance(t*pitch,[(1174,.52,.052),(1967,.43,.037),(3120,.24,.021),(486,.4,.018)])
+        blow += .3*noise(t,900,5200)*np.exp(-t/.004)
+        place(at,blow*fade(t,.0008,.1),-29.2-13*math.log10(far/9),(-.28,.21,.05)[i%3],.18,.34)
+
+
+def billow():
+    # The pier passes, then the engine goes under the boards and its steam
+    # comes up through them. The cloud thins out inside the station hall.
+    a.pass_by(15.87,1.4,-1,-35.2,.41)
+    begin,clear = YARD["steam"]-.09,YARD["to"]
+    o.air(begin-.95,2.3,-34.6,34,150,.12,.86,1.02,.12)
+    for i,side in enumerate((-.62,.58,-.05)):
+        on = begin+.07*i
+        o.air(on,clear-on+.55,-32.6-i,360,5200,side,.46,1.04,.27)
+        o.air(on+.05,clear-on+.3,-34,130,760,-side*.6,.52,.94,.2)
+    for i in range(7):  # Loose plates in the deck.
+        o.tap(begin-.36+.112*i,-33.4-abs(i-3)*.8,-.5+.17*i,.8)
 
 
 def signal(at,proceed):
@@ -391,29 +508,34 @@ def induction():
         (53.49,55.60,(61,64,69,76),-33.5),
     )
     for i,(at,end,chord,level) in enumerate(bars):
-        beat = (end-at)/4
-        order = (0,2,1,2,3,2) if i%2==0 else (1,2,3,1,2,1)
-        for k,step in enumerate((.50,.76,1.51,2.49,2.74,3.51)):
-            t = time(.37)
-            f = hz(chord[order[k]])
-            phi = TAU*f*(t+.00083*(1-np.exp(-t/.016)))
-            voice = np.zeros_like(t)
-            for h in range(1,1+min(int(6400/f),16)):
-                cutoff = 1100+3740*np.exp(-t/.039)
-                strength = (1+.67*math.sin(h*1.43))/(h**.98*(1+(h*f/cutoff)**2))
-                voice += strength*(np.sin(phi*h)+.63*np.sin(phi*h*1.0067+.14))
-            x = voice*np.exp(-t/.087)*fade(t,.004,.13)
-            side = (.33-.106*k)*(-1)**i
-            db = level-(0,2,1,.3,1.7,1.2)[k]
-            place(at+step*beat,x,db,side,.08,.17)
-            place(at+(step+.75)*beat,x,db-9.4,-side*1.4,.11,.36)
+        offbeats(at,end,chord,level,i)
+
+
+def offbeats(at,end,chord,level,i):
+    beat = (end-at)/4
+    order = (0,2,1,2,3,2) if i%2==0 else (1,2,3,1,2,1)
+    for k,step in enumerate((.50,.76,1.51,2.49,2.74,3.51)):
+        t = time(.37)
+        f = hz(chord[order[k]])
+        phi = TAU*f*(t+.00083*(1-np.exp(-t/.016)))
+        voice = np.zeros_like(t)
+        for h in range(1,1+min(int(6400/f),16)):
+            cutoff = 1100+3740*np.exp(-t/.039)
+            strength = (1+.67*math.sin(h*1.43))/(h**.98*(1+(h*f/cutoff)**2))
+            voice += strength*(np.sin(phi*h)+.63*np.sin(phi*h*1.0067+.14))
+        x = voice*np.exp(-t/.087)*fade(t,.004,.13)
+        side = (.33-.106*k)*(-1)**i
+        db = level-(0,2,1,.3,1.7,1.2)[k]
+        place(at+step*beat,x,db,side,.08,.17)
+        place(at+(step+.75)*beat,x,db-9.4,-side*1.4,.11,.36)
 
 
 def rails():
     signal(3.60,True)
     # A small flywheel under tension. The pitch climbs, then its motion
     # becomes the paired piston beat. Keep the centre free for the bass.
-    t = time(mapped_duration(4.3,7.63))
+    # It leaves with the desk, as the bridge comes between.
+    t = time(3.94)
     ramp = mapped_duration(4.3,3.47)
     u = smooth(t/ramp)
     f = (51.8+20.8*u)*(1+.013*o.drift(t,5))
@@ -422,7 +544,7 @@ def rails():
     air = noise(t,94,480)+.27*noise(t,563,2270)
     wobble = .74+.23*np.cos(TAU*np.cumsum(4*u)/(SR*mapped_duration(4.3,1)))
     steam = (.65*hum+.51*air)*wobble
-    place(4.30,steam*fade(t,.35,2.03),-30.3,-.09+.39*u,.17,.24)
+    place(4.30,steam*fade(t,.35,1.21),-30.3,-.09+.39*u,.17,.24)
     # These are physical wheel contacts, separate from the musical pulse.
     # Each pair of wheelsets travels the same distance through the
     # motion ramp, then crosses 4.4 joints per second at full speed.
@@ -438,8 +560,9 @@ def rails():
             flange += .31*noise(t,710,3320)*np.exp(-t/.009)
             side = -.27+.44*u+.06*wheel
             level = -32.3+1.7*u-wheel*3.72-4*max(0,dt-4.83)
+            if 8.2<4.30+dt<9.5:  # The bridge and its steam cover these.
+                continue
             place(4.30+dt,flange*fade(t,.0018,.049),level,side,.24,.1)
-    crossing(9.49,2.63,-1,-35.7,.41)
 
 
 def station():
@@ -716,37 +839,9 @@ def droplets():
             harp(at+.033,note-12,-32.1,side*.6,1.47)
 
 
-def chromosome():
-    # Leave the sustained F sharp in the air as the lab recedes. Two
-    # separate lines on either side of the frame approach a unison.
-    section(57.67,3.34,(47,54,62,66),-33.9,.96,.94)
-    section(60.07,3.21,(43,50,59,66),-34.5,1.03,.96)
-    section(62.21,2.88,(45,52,59,62),-34.2,.92,.92)
-    for i,(at,key) in enumerate(zip((58.04,58.85,59.65,60.44),(62,66,69,74))):
-        if i<3:
-            harp(at,key,-29.1-i*.41,-.31+.07*i,2.31)
-            electric(at+.39,(74,71,69)[i],-31.2-i*.58,.32-.06*i,1.84,.19)
-        else:
-            # A single soft, long piano note on the illuminated band.
-            piano(at,key,-25.7,.02,3.11,.69)
-            ribbon(at,key,-35.9,2.17,-.02)
-    wind(61.51,66,-33.1,.92,False)
-    harp(62.41,64,-28.1,-.08,2.07)
-    wind(62.73,64,-32.2,1.69)
-    ribbon(62.78,69,-34.4,2.31,.24)
-    # Clarinet and bowed strings return the note to the family of
-    # the earlier D chords. No electronic attacks under the confirmation.
-    section(63.97,3.63,(50,57,64,66),-33.4,1.05,1.11)
-    bass(64.30,38,-29.8,2.45)
-    piano(64.30,62,-28.1,-.11,2.77,.43)
-    wind(64.30,62,-32.4,1.71,False)
-    strings(64.08,2.79,74,-34.4,-.24,.21,.91,.89,4)
-    piano(65.73,66,-29.4,-.13,2.44)
-
-
 def fleet():
-    # The last A from the clinic becomes the first pulse of the
-    # workshop. Leave a beat for the pin scraping its guide.
+    # The lab's last D chord becomes the first pulse of the workshop.
+    # Leave a beat for the pin scraping its guide.
     section(68.34,3.09,(50,57,64,66),-32.6,.91,.71)
     harp(68.45,57,-29.8,-.11,1.78)
     clav(68.73,66,-29.6,.19,.63)
@@ -1098,14 +1193,13 @@ def expanded():
     # before the acoustic reflections. Only the tempo changes.
     older = ((501,route),(502,rails),(503,station),(504,scoreboard),
              (515,suspension),(506,brake),(507,preprint),(508,heat),
-             (509,laboratory),(510,droplets),(511,chromosome),
-             (514,induction),(521,current))
+             (509,laboratory),(510,droplets),(514,induction),(521,current))
     parts = tuple((seed,reprise(track)) for seed,track in older)
     parts += ((519,switchboard),(520,switches),(522,fleet),(523,jig),
-              (524,advisory))
-    times = (-2,2,5,8,13,19,23,27,29,31,38,43,49,54,58,63,68,71,75,77,79,83,87,90,92)
-    width = (.97,.9,.89,1.15,.91,1.13,.87,1.09,1.21,.91,.83,1.17,1.14,1.04,1.17,.84,
-             .98,.89,1.18,1.14,.87,.86,1.02,.93,.93)
+              (524,advisory),(528,yard),(529,relays),(530,gauge),(531,billow))
+    times = (-2,2,5,8,13,17,21,24.4,26,28,32,36,38,40,47,52,58,63,67,69,71,75,77,79,83,87,90,92)
+    width = (.97,.9,.89,1.15,.91,1.06,1.11,1.21,1.06,1.13,.87,1.09,1.21,.91,.83,1.17,1.14,1.04,1.17,
+             .96,.89,1.18,1.14,.87,.86,1.02,.93,.93)
     return a.perform(START,92,parts,times,width)
 
 
@@ -1128,7 +1222,7 @@ class Locomotive:
         self.span(at,len(t))[:] *= amp(-db*fade(t,attack,release))[:,None]
 
     def play(self,at,clip,offset,length,level,pan,attack,release,
-             rate=1.,band=(55,7500)):
+             rate=1.,band=(55,7500),level_at=None):
         if clip not in self.audio:
             path = ROOT / "art/june/rail" / (clip+".flac")
             pcm = subprocess.check_output(["ffmpeg","-v","error","-i",str(path),
@@ -1143,6 +1237,8 @@ class Locomotive:
         x = o.band(pcm[i]+(pcm[i+1]-pcm[i])*(idx-i),*band)
         rms = math.sqrt(np.mean(x*x))
         x *= fade(t,attack,release)*amp(level-self.trim)/rms
+        if level_at:
+            x *= amp(level_at(at+t))
         p = pan if np.isscalar(pan) else np.linspace(*pan,len(t))
         target = self.span(at,len(t))
         target[:,0] += x*np.sqrt(1-p)
@@ -1166,6 +1262,33 @@ class Locomotive:
                       -24.9+db-.94*(k%2)-tail,-.24+.53*speed,.025,.127,
                       rate,(78,3950))
 
+    def approach(self,cues):
+        """The full-size engine, from the far end of the yard to the station."""
+        clock = np.array([p["at"] for p in cues["path"]])
+        far = np.maximum(8,[p["distance"] for p in cues["path"]])
+        steam,clear,end = cues["cues"]["steam"],cues["cues"]["to"],27.9
+        distance = lambda at: np.interp(at,clock,far)
+        indoors = lambda at: 7.5*smooth((np.asarray(at)-steam-.1)/(clear-steam))
+        near = lambda at: -11.5*np.log10(distance(at)/12)-indoors(at)
+        bright = lambda at: -25*np.log10(distance(at)/12)-indoors(at)*1.2
+        self.duck(24.1,3.6,2.1,1.5,1.4)
+        # One take is shorter than the scene, so a second overlaps it.
+        for on,offset,length,rate in ((15.7,.12,6.7,.86),(21.6,.35,end-21.6,.97)):
+            into = .9 if on>20 else 1.3
+            self.play(on,"rolling",offset,length,-24.6,(-.12,.1),into,.8,rate,(42,820),near)
+            self.play(on,"rolling",offset,length,-28,(-.05,.3),into,.8,rate,(820,6800),bright)
+        # A stroke for every puff of smoke in the picture.
+        strokes = (.024,.49,.94,1.36,1.78)
+        first = cues["cues"]["bar"]-5*.225
+        for k in range(int((end-.3-first)/.225)):
+            at = first+.225*k
+            side = float(np.interp(at,clock,[max(-.1,min(.62,p["side"])) for p in cues["path"]]))
+            accent = (1.4,-1.2,.3,-1.5)[(k-5)%4]-2.6*(at<first+.7)
+            top = 1500+3300*smooth((60-distance(at))/48)
+            self.play(at,"exhaust",strokes[k%5],.262,-24.8+accent+float(near(at)),side*.7,
+                      .012,.12,1.16,(66,float(top)))
+        self.play(steam-.05,"valve",0,1.52,-27.4,(-.3,.24),.09,.86,.96,(150,6300))
+
     def arrival(self,red,brake,halt):
         # Let the approaching wheels lead the cut back to the train.
         self.duck(red-2.04,halt-red+3.87,3.3,.75,1.67)
@@ -1185,7 +1308,8 @@ class Locomotive:
 
 def dub_train(x,trim):
     train = Locomotive(x,START,trim)
-    train.departure(transport(4.3),mapped_duration(4.3,3.47),mapped_duration(4.3,6.7))
+    train.departure(transport(4.3),mapped_duration(4.3,3.47),16.75-transport(4.3))
+    train.approach(CUES)
     train.arrival(transport(25.54),transport(25.70),transport(28.80))
 
 
@@ -1233,7 +1357,7 @@ def verify(path,previous):
         print(f"{name}  {loudness} LUFS  {lra} LU LRA  {peak} dBTP")
         assert -19.2<loudness<-16.8 and peak < -1.0
     assert np.max(np.abs(audio[-SR//50:])) < amp(-80)
-    for start,end in ((-2,0),(0,9),(9,19),(19,30),(30,40),(40,51),(51,60),(60,69),
+    for start,end in ((-2,0),(0,9),(9,17),(17,28),(28,39),(39,49),(49,60),(60,69),
                       (69,79),(79,90),(90,102),(102,104),(104,113),(113,123)):
         x = audio[(JUNE+start)*SR:(JUNE+end)*SR]
         floor = np.mean(x.reshape(-1,SR//10,2)**2,axis=1).min()

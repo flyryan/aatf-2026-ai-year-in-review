@@ -250,41 +250,41 @@ Gliders leave the gold emblem on the closed Zig volume and unfold into pages of 
 
 Track the fault through the wiring to one brass switch. Flip it and let the lights come back on, row by row. Follow the last light to the train. *A relay snaps. Electronic keys and bass pick up where May left off.* [Jun 4 · Anthropic](https://www.anthropic.com/institute/recursive-self-improvement)
 
-**06:23–06:33** · 10 seconds
+**06:23–06:31** · 8 seconds
 
 > Anthropic released Claude Fable 5. Glasswing partners got Mythos 5, the same model with fewer safeguards.
 
-Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board. *A bell and a green signal cue the departure. The motor rises in pitch as the train gathers speed.* [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+Skunky watches a miniature train pull away from a green signal on his desk. Show both model names as it leaves. *A bell and a green signal cue the departure. The motor rises in pitch as the train gathers speed.* [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 
-**06:33–06:44** · 11 seconds
+**06:31–06:42** · 11 seconds
+
+> Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day. By hand, a team would have needed over two months.
+
+Cross from the desk into a full-size railway yard at sunrise. Run the train towards the footbridge as brass rails replace the old iron ones and every red lamp turns green. Let the sun cross the sky and set. Cover the lens with steam and clear it inside the station. *Keep the train’s rhythm going and lift it through five new bars. Relays click across the yard as the lamps change. Steam carries the last chord into the station.* [Jun 9 · Anthropic](https://www.anthropic.com/news/claude-fable-5-mythos-5)
+
+**06:42–06:53** · 11 seconds
 
 > Sony reported its table tennis robot beat 7 of 8 pros. Ace beat Olympic silver medalist Miu Hirano twice.
 
 Keep June 10 on screen throughout Sony’s report. Compare the 2025 and 2026 results on the board. Flip the second row to Ace’s 2–0 record against Hirano. Show the four games in order, 11–6, 11–3, then 11–3, 11–7. *Let the scoreboard flaps echo the two bounces from April.* [Jun 10 · Sony AI](https://ai.sony/archive/what-happened-after-the-nature-paper-ace-vs.-professional-players)
 
-**06:44–06:54** · 10 seconds
+**06:53–07:03** · 10 seconds
 
 > Anthropic suspended Fable 5 and Mythos 5 three days after launch. US export controls barred foreign nationals from using either model.
 
 Advance to June 12. The signal turns red and the same train brakes to a stop. Hold close on the red lens. *Slow the wheels to a stop. Let the last note hang.* [Jun 12 · Anthropic](https://www.anthropic.com/news/fable-mythos-access)
 
-**06:54–07:05** · 11 seconds
+**07:03–07:14** · 11 seconds
 
 > In under eight hours, ProofCouncil’s AI proved what took three mathematicians four to five weeks. All three reviewers called it essentially flawless.
 
 Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date. *Let the held note open into the sound of moving water.* [Jun 16 · arXiv](https://arxiv.org/abs/2606.18119)
 
-**07:05–07:14** · 9 seconds
+**07:14–07:23** · 9 seconds
 
 > Molecule.one ran 10,080 reactions to test additives GPT-5.4 suggested. Average yield rose from 16.6% to 25.2%.
 
-Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible. *Two rising notes settle at different pitches.* [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction/)
-
-**07:14–07:23** · 9 seconds
-
-> OpenAI’s o3 spotted signs of a deletion on a child’s chromosome 22. Doctors confirmed it with genome sequencing.
-
-Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives. *Hold a low piano note under the test result. Clarinet and strings join it quietly.* [Jun 18 · OpenAI](https://openai.com/index/diagnose-rare-childhood-diseases/)
+Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible. Lower the camera past the front of the bench to the robot training floor. *Two rising notes settle at different pitches.* [Jun 17 · OpenAI](https://openai.com/index/ai-chemist-improves-reaction/)
 
 **07:23–07:33** · 10 seconds
 

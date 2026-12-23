@@ -21,13 +21,27 @@
       }
     },
     {
+      "title": "Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day",
+      "copy": "Stripe tried Fable 5 on its Ruby code before the release. The model carried out one migration across all 50 million lines in a day. Stripe reported that a whole team would have needed over two months to do it by hand. Anthropic published the figures with the June 9 launch.",
+      "refs": [
+        "stripe-ruby"
+      ],
+      "film": {
+        "order": 3,
+        "seconds": 11,
+        "line": "Fable 5 migrated Stripe’s 50-million-line Ruby codebase in a day. By hand, a team would have needed over two months.",
+        "move": "Cross from the desk into a full-size railway yard at sunrise. Run the train towards the footbridge as brass rails replace the old iron ones and every red lamp turns green. Let the sun cross the sky and set. Cover the lens with steam and clear it inside the station.",
+        "sound": "Keep the train’s rhythm going and lift it through five new bars. Relays click across the yard as the lamps change. Steam carries the last chord into the station."
+      }
+    },
+    {
       "title": "Sony’s table-tennis robot beat Olympic medalist Miu Hirano twice",
       "copy": "On June 10, Sony released scores from February through April. Ace beat seven of eight professionals at least once. On April 21, it won both matches against Miu Hirano in straight games. The next day, Nature published the results of a 2025 test in which Ace lost to both professionals it faced.",
       "refs": [
         "ace"
       ],
       "film": {
-        "order": 3,
+        "order": 4,
         "seconds": 11,
         "line": "Sony reported its table tennis robot beat 7 of 8 pros. Ace beat Olympic silver medalist Miu Hirano twice.",
         "move": "Keep June 10 on screen throughout Sony’s report. Compare the 2025 and 2026 results on the board. Flip the second row to Ace’s 2–0 record against Hirano. Show the four games in order, 11–6, 11–3, then 11–3, 11–7.",
@@ -41,7 +55,7 @@
         "m50"
       ],
       "film": {
-        "order": 4,
+        "order": 5,
         "seconds": 10,
         "line": "Anthropic suspended Fable 5 and Mythos 5 three days after launch. US export controls barred foreign nationals from using either model.",
         "move": "Advance to June 12. The signal turns red and the same train brakes to a stop. Hold close on the red lens.",
@@ -55,7 +69,7 @@
         "s29"
       ],
       "film": {
-        "order": 5,
+        "order": 6,
         "seconds": 11,
         "line": "In under eight hours, ProofCouncil’s AI proved what took three mathematicians four to five weeks. All three reviewers called it essentially flawless.",
         "move": "Move through the signal lens into glowing waves. Turn the signal into a pocket watch. Tear off the weeks, rewind, then show the hours on that same watch. Label June 16 as the preprint date.",
@@ -69,10 +83,10 @@
         "s30"
       ],
       "film": {
-        "order": 6,
+        "order": 7,
         "seconds": 9,
         "line": "Molecule.one ran 10,080 reactions to test additives GPT-5.4 suggested. Average yield rose from 16.6% to 25.2%.",
-        "move": "Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible.",
+        "move": "Let the waves settle into two glowing columns. Use one scale and a common baseline. Show the earlier average first. Keep both numbers visible. Lower the camera past the front of the bench to the robot training floor.",
         "sound": "Two rising notes settle at different pitches."
       }
     },
@@ -81,14 +95,7 @@
       "copy": "Researchers at Boston Children’s Hospital, Harvard and OpenAI revisited 376 unsolved cases. A child’s symptoms and several unreliable DNA readings led o3 Deep Research to suggest a deletion at 22q11.2. The records the model received did not list that deletion. Doctors confirmed it with follow-up genome sequencing. Across the study, clinicians made 18 diagnoses after investigating the model’s suggestions.",
       "refs": [
         "rare-case"
-      ],
-      "film": {
-        "order": 7,
-        "seconds": 9,
-        "line": "OpenAI’s o3 spotted signs of a deletion on a child’s chromosome 22. Doctors confirmed it with genome sequencing.",
-        "move": "Use a diagram of chromosome 22. Show the gap first as a possibility. Mark it as confirmed only when the test result arrives.",
-        "sound": "Hold a low piano note under the test result. Clarinet and strings join it quietly."
-      }
+      ]
     },
     {
       "title": "AI agents cut robot training time from over 90 minutes to about 40",
@@ -209,7 +216,7 @@
     "m56",
     "m57"
   ],
-  "shot": "A single switch restores a bank of lights. Skunky watches the train depart. Three days later it stops. The camera pulls back from one robot to eight. Five capitals light up on a globe. In the factory, the music stops and the needle keeps working. Past a rainy window, a circuit on a chip becomes a brain recording. Each pulse spells out another word on Skunky’s monitor.",
+  "shot": "A single switch restores a bank of lights. Skunky watches the train depart. It crosses a railway yard from sunrise to sunset as brass rails replace iron ones and red lamps turn green. Three days after the launch it stops. The camera pulls back from one robot to eight. Five capitals light up on a globe. In the factory, the music stops and the needle keeps working. Past a rainy window, a circuit on a chip becomes a brain recording. Each pulse spells out another word on Skunky’s monitor.",
   "indexTitle": "Claude traced tens of thousands of failed training jobs to one debug flag",
   "summary": "Anthropic suspended Fable 5 and Mythos 5 three days after launch. Eight robots learned together in less than half the time. Meta decoded typed sentences from brain activity.",
   "caption": "Anthropic released Fable 5 and Mythos 5 on June 9. Three days later, US export controls prompted the company to suspend both worldwide.",
@@ -219,9 +226,9 @@
   "feature": "training-jobs",
   "film": {
     "order": 2,
-    "seconds": 10,
+    "seconds": 8,
     "line": "Anthropic released Claude Fable 5. Glasswing partners got Mythos 5, the same model with fewer safeguards.",
-    "move": "Skunky watches a miniature train pull out of a station under a green signal. Show both model names as it passes the board.",
+    "move": "Skunky watches a miniature train pull away from a green signal on his desk. Show both model names as it leaves.",
     "sound": "A bell and a green signal cue the departure. The motor rises in pitch as the train gathers speed."
   }
 }

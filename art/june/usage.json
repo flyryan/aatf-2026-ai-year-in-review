@@ -102,16 +102,6 @@
       "costUSD": 0.078657
     },
     {
-      "name": "june-gap",
-      "model": "google/gemini-nano-banana-3",
-      "provider": "OpenRouter",
-      "width": 2720,
-      "height": 1530,
-      "alpha": false,
-      "sha256": "bfaacab2cdd0972beeb12ddc8764e21105faf85cbecae3a6ef0cc4c9969b0230",
-      "costUSD": 0.0798795
-    },
-    {
       "name": "june-line",
       "model": "google/gemini-nano-banana-3",
       "provider": "OpenRouter",
@@ -300,6 +290,16 @@
       "alpha": false,
       "sha256": "3a21323efd9c1b8dbf6c96b8317888bce1f12851d014c117546437e6d99d220e",
       "costUSD": 0.059856
+    },
+    {
+      "name": "june-gap",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2720,
+      "height": 1530,
+      "alpha": false,
+      "sha256": "bfaacab2cdd0972beeb12ddc8764e21105faf85cbecae3a6ef0cc4c9969b0230",
+      "costUSD": 0.0798795
     }
   ]
 }
