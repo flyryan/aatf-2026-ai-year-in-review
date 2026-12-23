@@ -1,11 +1,17 @@
 // Bake the verified lines in art/opus/lines.json into handwriting ink masks.
 //   node tools/opus/writing.mjs [--only hill,rain] [--specimen [line id]]
+//   node tools/opus/writing.mjs --layout
+// --layout publishes no picture. It places and draws the town's six scans again,
+// stops unless they are the published ones, and writes down where each line is:
+// public/opus/room/who.json for the companion, and in working/ every number
+// with a map of which line owns each pixel.
 // White is no ink, black is ink. Every line is drawn in a hand that really has
 // its glyphs; a line no hand can write stops the build. Fonts are open licence
 // (OFL or Apache), fetched from npm at pinned versions into working/.
 import {chromium} from '@playwright/test'
 import sharp from 'sharp'
 import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
 import {existsSync,mkdirSync,readdirSync,readFileSync,statSync,writeFileSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {inflateSync} from 'node:zlib'
@@ -15,6 +21,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..')
 const fontDir=join(root,'working/opus/lines/fonts'),out=join(root,'public/opus'),art=join(root,'art/opus')
 const only=process.argv.includes('--only')?process.argv[process.argv.indexOf('--only')+1].split(','):null
 const specimen=process.argv.includes('--specimen')&&(process.argv[process.argv.indexOf('--specimen')+1]??'')
+const layout=process.argv.includes('--layout'),town=['hill','home','roof','tree','water','moon'],proof=join(root,'working/opus/room/writers')
 const lines=JSON.parse(readFileSync(join(art,'lines.json'),'utf8'))
 
 // package, version, family, licence, weights, scripts it may write
@@ -164,7 +171,7 @@ await page.evaluate(()=>{
   const put=(k,o,dx,dy,erase)=>{
     k.save();k.translate(o.x+dx,o.y+dy);k.rotate(o.rot||0);k.transform(o.sx||1,0,-(o.skew||0),1,0,0)
     k.font=`${o.weight} ${o.size}px "${o.family}"`;k.direction=o.dir;k.textAlign='left';k.textBaseline='alphabetic'
-    k.fillStyle=k.strokeStyle='#000';k.lineJoin=k.lineCap='round'
+    k.fillStyle=k.strokeStyle=o.tint||'#000';k.lineJoin=k.lineCap='round'
     if(erase){k.lineWidth=o.erase*2+o.pen;k.strokeStyle='#fff';k.strokeText(o.text,-o.left,0);k.restore();return}
     k.fillText(o.text,-o.left,0);if(o.pen>0){k.lineWidth=o.pen;k.strokeText(o.text,-o.left,0)}
     k.restore()
@@ -186,6 +193,14 @@ await page.evaluate(()=>{
     return s/255/(o.width*pitch)
   }
   T.pixels=()=>{const d=T.g.getImageData(0,0,T.w,T.h).data,n=T.w*T.h,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=d[i*4]
+    let s='';for(let i=0;i<n;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+  // The same drawing with each item in a colour of its own: which item owns each
+  // pixel, counted from 1. Soft edges and bare paper are 0.
+  T.owners=(items,wrap)=>{
+    const tint=i=>(i*2654435761>>>8)&0xffffff,which=new Map(items.map((_,i)=>[tint(i+1),i+1]))
+    T.make(T.w,T.h);T.draw(items.map((o,i)=>({...o,tint:'#'+tint(i+1).toString(16).padStart(6,'0')})),wrap)
+    const d=T.g.getImageData(0,0,T.w,T.h).data,n=T.w*T.h,u=new Uint8Array(n)
+    for(let i=0;i<n;i++)u[i]=which.get(d[i*4]<<16|d[i*4+1]<<8|d[i*4+2])??0
     let s='';for(let i=0;i<n;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 })
 
@@ -280,18 +295,85 @@ async function rows(pool,{w,h,n,target,seed,gap=.5,body,tall,rot=.006,skew,max=.
 }
 async function raster(w,h,items,wrap){
   await page.evaluate(([w,h])=>T.make(w,h),[w,h]);await page.evaluate(([i,w])=>T.draw(i,w),[items,wrap])
-  return Buffer.from(await page.evaluate(()=>T.pixels()),'base64')
+  const px=Buffer.from(await page.evaluate(()=>T.pixels()),'base64')
+  if(layout){
+    if(items.length>255)throw Error('Too many items to number in a byte')
+    drawn={w,items,owner:Buffer.from(await page.evaluate(([i,w])=>T.owners(i,w),[items,wrap]),'base64')}
+  }
+  return px
 }
+let drawn
+const laid=[]
 const report=[],used=new Map()
 // Note which lines and hands ended up in which picture.
 const note=(tile,items)=>{used.set(tile,items.map(o=>[o.id,o.family??o.hand]))}
 const inked=b=>{let s=0;for(const v of b)s+=255-v;return s/255/b.length}
-async function save(name,px,w,h,quality=46,area=1){
-  const file=join(out,`writing-${name}.webp`)
-  await sharp(px,{raw:{width:w,height:h,channels:1}}).webp({quality,effort:6,smartSubsample:false,preset:'drawing'}).toFile(file)
+async function save(name,px,w,h,quality=46,area=1,from=(x,y)=>[x,y]){
+  const file=join(out,`writing-${name}.webp`),picture=sharp(px,{raw:{width:w,height:h,channels:1}}).webp({quality,effort:6,smartSubsample:false,preset:'drawing'})
+  if(layout)return compare(name,px,w,await picture.toBuffer(),readFileSync(file),from)
+  await picture.toFile(file)
   report.push({name,size:`${w}x${h}`,kb:Math.round(statSync(file).size/1024),ink:+(inked(px)/area*100).toFixed(1)})
 }
-const want=n=>!only||only.includes(n)
+// Is this drawing the published scan? Then its items are where the scan's lines are.
+async function compare(name,px,w,again,published,from){
+  const ink=await sharp(published).greyscale().raw().toBuffer(),n=w*w
+  if(ink.length!==n)throw Error(`writing-${name}.webp is not ${w} pixels square`)
+  let both=0,either=0,off=0
+  for(let i=0;i<n;i++){const a=px[i]<128,b=ink[i]<128;both+=a&&b;either+=a||b;off+=Math.abs(px[i]-ink[i])}
+  const row={name,bytes:again.equals(published)?'same file':'differs',overlap:+(both/either*100).toFixed(2),'mean difference':+(off/n).toFixed(2),lines:drawn.items.length}
+  report.push(row)
+  if(both/either<.9)throw Error(`The layout is not the one in writing-${name}.webp: ${JSON.stringify(row)}`)
+  // Bend the map of owners the way the picture was bent.
+  const own=Buffer.alloc(n),s=drawn.w
+  for(let y=0;y<w;y++)for(let x=0;x<w;x++){const p=from(x,y);if(p)own[y*w+x]=drawn.owner[((Math.round(p[1])%s+s)%s)*s+(Math.round(p[0])%s+s)%s]}
+  await sharp(own,{raw:{width:w,height:w,channels:1}}).png().toFile(join(proof,`owner-${name}.png`))
+  laid.push({name,w,own,from:s,scan:createHash('sha256').update(published).digest('hex').slice(0,16),items:drawn.items})
+}
+// Readings of whole lines, where the one in lines.json leaves words out or adds one.
+const READ={
+  'hill-machado':'Silver hills, grey knolls','hill-yang':'Though they say Mount Tai is high',
+  'hill-jito2':'Robes, they say, are hung to dry on heavenly Mount Kagu',
+  'home-hafez':'The cottage of sorrows will one day be a rose garden; do not grieve','tree-muller':'By the well outside the gate'
+}
+// Everything is measured against the published image, 0 to 1, x right and y down,
+// as it was before water and moon were bent. src/breakdown/who.ts bends it back.
+async function writeLayout(){
+  const ids=new Set(laid.flatMap(t=>t.items.map(o=>o.id))),shown=lines.filter(l=>ids.has(l.id)),at=new Map(shown.map((l,i)=>[l.id,i]))
+  const whole=v=>Math.round(v*1e4),full={},tiles={}
+  for(const{name,w,from,scan,items}of laid){
+    const edge=(w-from)/2
+    full[name]=items.map(o=>({id:o.id,family:o.family,weight:o.weight,row:o.row,x:(o.x+edge)/w,y:(o.y+edge)/w,size:o.size/w,width:(o.m.right-o.m.left)*o.size/100*o.sx/w,
+      stretch:o.sx,rot:o.rot,skew:o.skew,pen:o.pen/w}))
+    const boxes=items.map(o=>{
+      const k=o.size/100,m=o.m,pen=o.pen/2,lean=[o.skew*m.top*k,-o.skew*m.bottom*k,0]
+      // The box holds all the ink. The body is the band most of the ink is in: rows
+      // run into each other, so it says which one a point belongs to.
+      const left=Math.min(...lean)-pen,right=(m.right-m.left)*k*o.sx+Math.max(...lean)+pen,top=-m.top*k-pen,bottom=m.bottom*k+pen
+      const x=(left+right)/2,y=(top+bottom)/2,c=Math.cos(o.rot),s=Math.sin(o.rot)
+      return[at.get(o.id),whole((o.x+x*c-y*s+edge)/w),whole((o.y+x*s+y*c+edge)/w),whole((right-left)/w),whole((bottom-top)/w),whole(o.rot),
+        whole(((m.bodyBottom-m.bodyTop)/2*k-y)/w),whole(((m.bodyTop+m.bodyBottom)/2*k+pen)/w)]
+    })
+    // Rows from one middle to the next
+    const rows=new Set(items.map(o=>o.row)).size,middle=r=>items.find(o=>o.row===r).y-items.find(o=>o.row===r).mid
+    tiles[name]={scan,row:whole((middle(rows-1)-middle(0))/(rows-1)/w),boxes}
+  }
+  writeFileSync(join(proof,'layout.json'),JSON.stringify(full,null,1)+'\n')
+  const list=a=>'[\n'+a.map(v=>JSON.stringify(v)).join(',\n')+'\n]'
+  mkdirSync(join(out,'room'),{recursive:true})
+  writeFileSync(join(out,'room/who.json'),'{"note":"Made by tools/opus/writing.mjs --layout. The English readings are our own. Boxes: line, x, y, w, h, rot, body middle, body half height, in ten-thousandths.",\n"lines":'+
+    list(shown.map(({id,text,lang,dir,author,work,year,source,english:given,english=READ[id]??given})=>({id,text,lang,...(dir==='rtl'?{dir}:{}),author,title:work,year,source,...(english?{english}:{})})))+
+    ',\n"tiles":{\n'+Object.entries(tiles).map(([n,{boxes,...t}])=>`"${n}":${JSON.stringify(t).slice(0,-1)},"boxes":${list(boxes)}}`).join(',\n')+'}}\n')
+  // Ask the companion's own lookup about every pixel of ink. It bends water and
+  // moon with its own copy of the numbers above, so this is where a slip shows.
+  const who=JSON.parse(readFileSync(join(out,'room/who.json'),'utf8')),{at:find}=(await import('../../src/breakdown/who.ts')).writers(who)
+  for(const{name,w,own,items}of laid){
+    let right=0,all=0
+    for(let y=0;y<w;y++)for(let x=0;x<w;x++){const o=items[own[y*w+x]-1];if(o){all++;right+=find(name,(x+.5)/w,(y+.5)/w)?.id===o.id}}
+    report.find(r=>r.name===name)['ink found %']=+(right/all*100).toFixed(1)
+    if(right/all<.9)throw Error(`who.ts finds the right line for only ${(right/all*100).toFixed(1)}% of the ink in ${name}`)
+  }
+}
+const want=n=>layout?town.includes(n):!only||only.includes(n)
 // Sample a grey image with wrap-around, bilinear.
 const sampler=(px,w,h,wrap=true)=>(x,y)=>{
   let x0=Math.floor(x),y0=Math.floor(y);const fx=x-x0,fy=y-y0
@@ -309,9 +391,9 @@ if(want('roof')){
 }
 if(want('water')){
   const w=1024,px=await raster(w,w,await rows(by('river'),{w,h:w,n:18,target:.27,seed:'water',body:.5,tall:1.45,gap:.4}),true),at=sampler(px,w,w),o=Buffer.alloc(w*w),t=2*Math.PI/w
-  for(let y=0;y<w;y++)for(let x=0;x<w;x++)
-    o[y*w+x]=at(x+3*Math.sin(t*(3*y+x)),y+11*Math.sin(t*(2*x)+Math.sin(t*y)*1.3)+4.5*Math.sin(t*(5*x+2*y)))
-  await save('water',o,w,w)
+  const from=(x,y)=>[x+3*Math.sin(t*(3*y+x)),y+11*Math.sin(t*(2*x)+Math.sin(t*y)*1.3)+4.5*Math.sin(t*(5*x+2*y))]
+  for(let y=0;y<w;y++)for(let x=0;x<w;x++)o[y*w+x]=at(...from(x,y))
+  await save('water',o,w,w,46,1,from)
 }
 if(want('moon')){
   // Rows of writing that bow like latitudes, so the disc reads as a ball.
@@ -336,11 +418,12 @@ if(want('moon')){
   }
   note('moon',flat)
   const px=await raster(src,src,flat,false),at=sampler(px,src,src,false),o=Buffer.alloc(w*w,255)
+  const from=(x,y)=>{const dx=x+.5-w/2,dy=y+.5-w/2;if(Math.hypot(dx,dy)<=R)return[c+dx,c+dy/bow(dx/R)]}
   for(let y=0;y<w;y++)for(let x=0;x<w;x++){
-    const dx=x+.5-w/2,dy=y+.5-w/2,d=Math.hypot(dx,dy);if(d>R)continue
-    const a=at(c+dx,c+dy/bow(dx/R));o[y*w+x]=255-(255-a)*Math.min(1,R-d)
+    const p=from(x,y);if(!p)continue
+    o[y*w+x]=255-(255-at(...p))*Math.min(1,R-Math.hypot(x+.5-w/2,y+.5-w/2))
   }
-  await save('moon',o,w,w,46,Math.PI*R*R/(w*w))
+  await save('moon',o,w,w,46,Math.PI*R*R/(w*w),from)
 }
 // One line to a strip, as large as the strip allows.
 async function strips(list,{w,h,pad,target:even,max:most}){
@@ -405,6 +488,7 @@ if(specimen!==false){
     await sharp(px,{raw:{width:1400,height:48*Math.min(40,all.length-p*40),channels:1}}).png().toFile(join(root,`working/opus/lines/specimen-${p}.png`))
   }
 }
+if(layout){await browser.close();await writeLayout();console.table(report);process.exit()}
 writeFileSync(join(art,'fonts.json'),JSON.stringify(FONTS.map(f=>({family:f.family,licence:f.licence,package:'@fontsource/'+f.pkg,version:f.version,
   source:`https://registry.npmjs.org/@fontsource/${f.pkg}/-/${f.pkg}-${f.version}.tgz`,page:`https://fontsource.org/fonts/${f.pkg}`})),null,1)+'\n')
 await browser.close()
