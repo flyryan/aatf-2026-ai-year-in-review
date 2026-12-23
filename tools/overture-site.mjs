@@ -1,5 +1,6 @@
 // Only stage the selected player and its media. The default Vite build,
 // public directory and research archive also contain other projects.
+import {cels as juneCels} from '../src/june/art.ts'
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels,observatory} from '../src/october/art.ts'
@@ -68,8 +69,7 @@ if(review){
   if(included.includes('april'))chapters.april=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat']
   if(included.includes('may'))chapters.may=['workbench','portrait-bench','board','cheek','grasp','hall','memphis',
     'empty-keys','typing-room','print','study','nightdesk','teleprinter','bell','astronomy']
-  if(included.includes('june'))chapters.june=['engine','canopy','coach','river','concourse','watch','cylinders',
-    'workroom','machine','floor','chip','bench','panel','sensor','listening']
+  if(included.includes('june'))chapters.june=juneCels
   if(included.includes('july'))chapters.july=julyCels
   if(included.includes('august'))chapters.august=included.includes('september')?throughAugust:augustCels
   const {feature,sets,cels:actors}=JSON.parse(readFileSync('art/september/layers.json','utf8'))
