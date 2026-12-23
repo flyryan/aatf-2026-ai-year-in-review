@@ -1,0 +1,410 @@
+[
+ {
+  "family": "Homemade Apple",
+  "licence": "Apache-2.0",
+  "package": "@fontsource/homemade-apple",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/homemade-apple/-/homemade-apple-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/homemade-apple"
+ },
+ {
+  "family": "La Belle Aurore",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/la-belle-aurore",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/la-belle-aurore/-/la-belle-aurore-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/la-belle-aurore"
+ },
+ {
+  "family": "Reenie Beanie",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/reenie-beanie",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/reenie-beanie/-/reenie-beanie-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/reenie-beanie"
+ },
+ {
+  "family": "Nothing You Could Do",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/nothing-you-could-do",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/nothing-you-could-do/-/nothing-you-could-do-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/nothing-you-could-do"
+ },
+ {
+  "family": "Caveat",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/caveat",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/caveat/-/caveat-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/caveat"
+ },
+ {
+  "family": "Kalam",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/kalam",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/kalam/-/kalam-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/kalam"
+ },
+ {
+  "family": "Shadows Into Light",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/shadows-into-light",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/shadows-into-light/-/shadows-into-light-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/shadows-into-light"
+ },
+ {
+  "family": "Dawning of a New Day",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/dawning-of-a-new-day",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/dawning-of-a-new-day/-/dawning-of-a-new-day-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/dawning-of-a-new-day"
+ },
+ {
+  "family": "League Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/league-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/league-script/-/league-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/league-script"
+ },
+ {
+  "family": "Mrs Saint Delafield",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/mrs-saint-delafield",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/mrs-saint-delafield/-/mrs-saint-delafield-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/mrs-saint-delafield"
+ },
+ {
+  "family": "Herr Von Muellerhoff",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/herr-von-muellerhoff",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/herr-von-muellerhoff/-/herr-von-muellerhoff-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/herr-von-muellerhoff"
+ },
+ {
+  "family": "Pinyon Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/pinyon-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/pinyon-script/-/pinyon-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/pinyon-script"
+ },
+ {
+  "family": "UnifrakturCook",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/unifrakturcook",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/unifrakturcook/-/unifrakturcook-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/unifrakturcook"
+ },
+ {
+  "family": "Cedarville Cursive",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/cedarville-cursive",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/cedarville-cursive/-/cedarville-cursive-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/cedarville-cursive"
+ },
+ {
+  "family": "Over the Rainbow",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/over-the-rainbow",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/over-the-rainbow/-/over-the-rainbow-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/over-the-rainbow"
+ },
+ {
+  "family": "Zeyada",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/zeyada",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/zeyada/-/zeyada-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/zeyada"
+ },
+ {
+  "family": "Covered By Your Grace",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/covered-by-your-grace",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/covered-by-your-grace/-/covered-by-your-grace-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/covered-by-your-grace"
+ },
+ {
+  "family": "Just Me Again Down Here",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/just-me-again-down-here",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/just-me-again-down-here/-/just-me-again-down-here-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/just-me-again-down-here"
+ },
+ {
+  "family": "Waiting for the Sunrise",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/waiting-for-the-sunrise",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/waiting-for-the-sunrise/-/waiting-for-the-sunrise-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/waiting-for-the-sunrise"
+ },
+ {
+  "family": "Meddon",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/meddon",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/meddon/-/meddon-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/meddon"
+ },
+ {
+  "family": "Mr De Haviland",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/mr-de-haviland",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/mr-de-haviland/-/mr-de-haviland-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/mr-de-haviland"
+ },
+ {
+  "family": "Rouge Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/rouge-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/rouge-script/-/rouge-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/rouge-script"
+ },
+ {
+  "family": "Jim Nightshade",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/jim-nightshade",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/jim-nightshade/-/jim-nightshade-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/jim-nightshade"
+ },
+ {
+  "family": "Fondamento",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/fondamento",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/fondamento/-/fondamento-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/fondamento"
+ },
+ {
+  "family": "Italianno",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/italianno",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/italianno/-/italianno-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/italianno"
+ },
+ {
+  "family": "Kristi",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/kristi",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/kristi/-/kristi-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/kristi"
+ },
+ {
+  "family": "Ruthie",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/ruthie",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/ruthie/-/ruthie-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/ruthie"
+ },
+ {
+  "family": "Petit Formal Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/petit-formal-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/petit-formal-script/-/petit-formal-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/petit-formal-script"
+ },
+ {
+  "family": "Mansalva",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/mansalva",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/mansalva/-/mansalva-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/mansalva"
+ },
+ {
+  "family": "Marck Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/marck-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/marck-script/-/marck-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/marck-script"
+ },
+ {
+  "family": "Bad Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/bad-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/bad-script/-/bad-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/bad-script"
+ },
+ {
+  "family": "Klee One",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/klee-one",
+  "version": "5.3.2",
+  "source": "https://registry.npmjs.org/@fontsource/klee-one/-/klee-one-5.3.2.tgz",
+  "page": "https://fontsource.org/fonts/klee-one"
+ },
+ {
+  "family": "Yomogi",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/yomogi",
+  "version": "5.3.2",
+  "source": "https://registry.npmjs.org/@fontsource/yomogi/-/yomogi-5.3.2.tgz",
+  "page": "https://fontsource.org/fonts/yomogi"
+ },
+ {
+  "family": "Zen Kurenaido",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/zen-kurenaido",
+  "version": "5.3.2",
+  "source": "https://registry.npmjs.org/@fontsource/zen-kurenaido/-/zen-kurenaido-5.3.2.tgz",
+  "page": "https://fontsource.org/fonts/zen-kurenaido"
+ },
+ {
+  "family": "Yuji Syuku",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/yuji-syuku",
+  "version": "5.3.2",
+  "source": "https://registry.npmjs.org/@fontsource/yuji-syuku/-/yuji-syuku-5.3.2.tgz",
+  "page": "https://fontsource.org/fonts/yuji-syuku"
+ },
+ {
+  "family": "Ma Shan Zheng",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/ma-shan-zheng",
+  "version": "5.3.2",
+  "source": "https://registry.npmjs.org/@fontsource/ma-shan-zheng/-/ma-shan-zheng-5.3.2.tgz",
+  "page": "https://fontsource.org/fonts/ma-shan-zheng"
+ },
+ {
+  "family": "Long Cang",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/long-cang",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/long-cang/-/long-cang-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/long-cang"
+ },
+ {
+  "family": "Zhi Mang Xing",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/zhi-mang-xing",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/zhi-mang-xing/-/zhi-mang-xing-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/zhi-mang-xing"
+ },
+ {
+  "family": "Liu Jian Mao Cao",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/liu-jian-mao-cao",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/liu-jian-mao-cao/-/liu-jian-mao-cao-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/liu-jian-mao-cao"
+ },
+ {
+  "family": "LXGW WenKai TC",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/lxgw-wenkai-tc",
+  "version": "5.3.2",
+  "source": "https://registry.npmjs.org/@fontsource/lxgw-wenkai-tc/-/lxgw-wenkai-tc-5.3.2.tgz",
+  "page": "https://fontsource.org/fonts/lxgw-wenkai-tc"
+ },
+ {
+  "family": "Nanum Pen Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/nanum-pen-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/nanum-pen-script/-/nanum-pen-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/nanum-pen-script"
+ },
+ {
+  "family": "Nanum Brush Script",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/nanum-brush-script",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/nanum-brush-script/-/nanum-brush-script-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/nanum-brush-script"
+ },
+ {
+  "family": "Gulzar",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/gulzar",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/gulzar/-/gulzar-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/gulzar"
+ },
+ {
+  "family": "Noto Nastaliq Urdu",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/noto-nastaliq-urdu",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/noto-nastaliq-urdu/-/noto-nastaliq-urdu-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/noto-nastaliq-urdu"
+ },
+ {
+  "family": "Aref Ruqaa",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/aref-ruqaa",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/aref-ruqaa/-/aref-ruqaa-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/aref-ruqaa"
+ },
+ {
+  "family": "Playpen Sans Arabic",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/playpen-sans-arabic",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/playpen-sans-arabic/-/playpen-sans-arabic-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/playpen-sans-arabic"
+ },
+ {
+  "family": "Tillana",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/tillana",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/tillana/-/tillana-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/tillana"
+ },
+ {
+  "family": "Amita",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/amita",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/amita/-/amita-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/amita"
+ },
+ {
+  "family": "Solitreo",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/solitreo",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/solitreo/-/solitreo-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/solitreo"
+ },
+ {
+  "family": "Kavivanar",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/kavivanar",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/kavivanar/-/kavivanar-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/kavivanar"
+ },
+ {
+  "family": "Galada",
+  "licence": "OFL-1.1",
+  "package": "@fontsource/galada",
+  "version": "5.3.1",
+  "source": "https://registry.npmjs.org/@fontsource/galada/-/galada-5.3.1.tgz",
+  "page": "https://fontsource.org/fonts/galada"
+ }
+]

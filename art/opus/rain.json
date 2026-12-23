@@ -1,0 +1,296 @@
+{
+ "image": "opus/writing-rain.webp",
+ "width": 2048,
+ "height": 2048,
+ "strip": 64,
+ "strips": [
+  {
+   "strip": 0,
+   "id": "rain-dorothy",
+   "hand": "Homemade Apple",
+   "y": 0,
+   "height": 64,
+   "width": 638,
+   "fill": 0.89
+  },
+  {
+   "strip": 1,
+   "id": "rain-dufu",
+   "hand": "Klee One",
+   "y": 64,
+   "height": 64,
+   "width": 309,
+   "fill": 0.91
+  },
+  {
+   "strip": 2,
+   "id": "rain-shakespeare-twelfth",
+   "hand": "Kalam",
+   "y": 128,
+   "height": 64,
+   "width": 719,
+   "fill": 0.89
+  },
+  {
+   "strip": 3,
+   "id": "rain-verlaine",
+   "hand": "Fondamento",
+   "y": 192,
+   "height": 64,
+   "width": 513,
+   "fill": 0.91
+  },
+  {
+   "strip": 4,
+   "id": "rain-clark",
+   "hand": "Petit Formal Script",
+   "y": 256,
+   "height": 64,
+   "width": 801,
+   "fill": 0.89
+  },
+  {
+   "strip": 5,
+   "id": "rain-basho2",
+   "hand": "Yomogi",
+   "y": 320,
+   "height": 64,
+   "width": 800,
+   "fill": 0.89
+  },
+  {
+   "strip": 6,
+   "id": "rain-kalidasa",
+   "hand": "Amita",
+   "y": 384,
+   "height": 64,
+   "width": 435,
+   "fill": 0.92
+  },
+  {
+   "strip": 7,
+   "id": "rain-machado",
+   "hand": "Pinyon Script",
+   "y": 448,
+   "height": 64,
+   "width": 881,
+   "fill": 0.89
+  },
+  {
+   "strip": 8,
+   "id": "rain-saadi",
+   "hand": "Noto Nastaliq Urdu",
+   "y": 512,
+   "height": 64,
+   "width": 411,
+   "fill": 0.88
+  },
+  {
+   "strip": 9,
+   "id": "rain-westron",
+   "hand": "Italianno",
+   "y": 576,
+   "height": 64,
+   "width": 790,
+   "fill": 0.89
+  },
+  {
+   "strip": 10,
+   "id": "rain-pepys",
+   "hand": "Over the Rainbow",
+   "y": 640,
+   "height": 64,
+   "width": 991,
+   "fill": 0.89
+  },
+  {
+   "strip": 11,
+   "id": "rain-tyutchev",
+   "hand": "Marck Script",
+   "y": 704,
+   "height": 64,
+   "width": 604,
+   "fill": 0.89
+  },
+  {
+   "strip": 12,
+   "id": "rain-liqingzhao",
+   "hand": "LXGW WenKai TC",
+   "y": 768,
+   "height": 64,
+   "width": 367,
+   "fill": 0.91
+  },
+  {
+   "strip": 13,
+   "id": "rain-chaucer",
+   "hand": "UnifrakturCook",
+   "y": 832,
+   "height": 64,
+   "width": 887,
+   "fill": 0.91
+  },
+  {
+   "strip": 14,
+   "id": "rain-sowol",
+   "hand": "Nanum Pen Script",
+   "y": 896,
+   "height": 64,
+   "width": 466,
+   "fill": 0.89
+  },
+  {
+   "strip": 15,
+   "id": "rain-song-he",
+   "hand": "Solitreo",
+   "y": 960,
+   "height": 64,
+   "width": 299,
+   "fill": 0.89
+  },
+  {
+   "strip": 16,
+   "id": "rain-dickinson",
+   "hand": "Reenie Beanie",
+   "y": 1024,
+   "height": 64,
+   "width": 563,
+   "fill": 0.89
+  },
+  {
+   "strip": 17,
+   "id": "rain-rilke",
+   "hand": "Mr De Haviland",
+   "y": 1088,
+   "height": 64,
+   "width": 420,
+   "fill": 0.89
+  },
+  {
+   "strip": 18,
+   "id": "rain-komachi",
+   "hand": "Zen Kurenaido",
+   "y": 1152,
+   "height": 64,
+   "width": 805,
+   "fill": 0.89
+  },
+  {
+   "strip": 19,
+   "id": "rain-ibnkhatib",
+   "hand": "Playpen Sans Arabic",
+   "y": 1216,
+   "height": 64,
+   "width": 569,
+   "fill": 0.89
+  },
+  {
+   "strip": 20,
+   "id": "rain-rosalia",
+   "hand": "Mansalva",
+   "y": 1280,
+   "height": 64,
+   "width": 729,
+   "fill": 0.91
+  },
+  {
+   "strip": 21,
+   "id": "rain-longfellow-summer",
+   "hand": "Caveat",
+   "y": 1344,
+   "height": 64,
+   "width": 587,
+   "fill": 0.89
+  },
+  {
+   "strip": 22,
+   "id": "rain-valluvar",
+   "hand": "Kavivanar",
+   "y": 1408,
+   "height": 64,
+   "width": 879,
+   "fill": 0.92
+  },
+  {
+   "strip": 23,
+   "id": "rain-mothergoose",
+   "hand": "Covered By Your Grace",
+   "y": 1472,
+   "height": 64,
+   "width": 334,
+   "fill": 0.89
+  },
+  {
+   "strip": 24,
+   "id": "rain-aurelius",
+   "hand": "LXGW WenKai TC",
+   "y": 1536,
+   "height": 64,
+   "width": 553,
+   "fill": 0.89
+  },
+  {
+   "strip": 25,
+   "id": "rain-dannunzio",
+   "hand": "Mrs Saint Delafield",
+   "y": 1600,
+   "height": 64,
+   "width": 344,
+   "fill": 0.88
+  },
+  {
+   "strip": 26,
+   "id": "rain-bengali",
+   "hand": "Galada",
+   "y": 1664,
+   "height": 64,
+   "width": 304,
+   "fill": 0.91
+  },
+  {
+   "strip": 27,
+   "id": "rain-welsh",
+   "hand": "Rouge Script",
+   "y": 1728,
+   "height": 64,
+   "width": 410,
+   "fill": 0.89
+  },
+  {
+   "strip": 28,
+   "id": "rain-fikret",
+   "hand": "Kristi",
+   "y": 1792,
+   "height": 64,
+   "width": 576,
+   "fill": 0.91
+  },
+  {
+   "strip": 29,
+   "id": "rain-staff",
+   "hand": "League Script",
+   "y": 1856,
+   "height": 64,
+   "width": 1035,
+   "fill": 0.91
+  },
+  {
+   "strip": 30,
+   "id": "rain-petofi",
+   "hand": "Jim Nightshade",
+   "y": 1920,
+   "height": 64,
+   "width": 295,
+   "fill": 0.89
+  },
+  {
+   "strip": 31,
+   "id": "rain-uk",
+   "hand": "Bad Script",
+   "y": 1984,
+   "height": 64,
+   "width": 253,
+   "fill": 0.91
+  }
+ ]
+}

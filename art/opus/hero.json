@@ -1,0 +1,80 @@
+{
+ "image": "opus/writing-hero.webp",
+ "width": 4096,
+ "height": 1024,
+ "strip": 128,
+ "strips": [
+  {
+   "strip": 0,
+   "id": "hill-psalm",
+   "hand": "Fondamento",
+   "y": 0,
+   "height": 128,
+   "width": 1513,
+   "fill": 0.89
+  },
+  {
+   "strip": 1,
+   "id": "hill-leopardi",
+   "hand": "Petit Formal Script",
+   "y": 128,
+   "height": 128,
+   "width": 1839,
+   "fill": 0.89
+  },
+  {
+   "strip": 2,
+   "id": "hill-dickinson",
+   "hand": "Dawning of a New Day",
+   "y": 256,
+   "height": 128,
+   "width": 1312,
+   "fill": 0.89
+  },
+  {
+   "strip": 3,
+   "id": "home-payne",
+   "hand": "Cedarville Cursive",
+   "y": 384,
+   "height": 128,
+   "width": 1254,
+   "fill": 0.89
+  },
+  {
+   "strip": 4,
+   "id": "rain-dorothy",
+   "hand": "Homemade Apple",
+   "y": 512,
+   "height": 128,
+   "width": 1315,
+   "fill": 0.91
+  },
+  {
+   "strip": 5,
+   "id": "rain-clark",
+   "hand": "Meddon",
+   "y": 640,
+   "height": 128,
+   "width": 1994,
+   "fill": 0.9
+  },
+  {
+   "strip": 6,
+   "id": "rain-pepys",
+   "hand": "Jim Nightshade",
+   "y": 768,
+   "height": 128,
+   "width": 1126,
+   "fill": 0.9
+  },
+  {
+   "strip": 7,
+   "id": "rain-dufu",
+   "hand": "Yuji Syuku",
+   "y": 896,
+   "height": 128,
+   "width": 625,
+   "fill": 0.91
+  }
+ ]
+}
