@@ -49,6 +49,18 @@ test('It waits for its art and typefaces before it is built ahead',()=>{
     assert.equal(live(),0)
   }
 })
+test('The typefaces, then the film: one thing a step, and a jump waits for neither',()=>{
+  const {guest,count,set}=screening()
+  let looks=0
+  const {check}=document.fonts;document.fonts.check=f=>{looks++;return check(f)}
+  guest.ahead(at.opus-lead,1920,1080)
+  assert.ok(looks>0);assert.equal(count('make'),0)
+  const first=looks
+  for(let i=1;i<9;i++)guest.ahead(at.opus-lead+i*frame,1920,1080)
+  assert.equal(count('make'),1);assert.equal(count('warm'),8);assert.equal(looks,first)
+  guest.release();guest.draw(set(at.opus+3))
+  assert.equal(count('make'),2);assert.equal(count('draw'),1)
+})
 test('A run through both cuts shows the last frame under the station and then lets go',()=>{
   const {guest,log,drawn,set,count,live,over}=screening()
   for(let f=Math.round((at.pretraining-1)*60);f<Math.round(at.pretraining*60);f++){

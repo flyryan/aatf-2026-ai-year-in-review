@@ -54,7 +54,8 @@ export function studio(g:C,art:Art,b:number,{view:v,frame,shot}:ReturnType<typeo
 export class Opus{
   private readonly c:C
   // No WebGL 2, or the graphics card has dropped us: see flat() below.
-  readonly stage?:Stage
+  private readonly gl:WebGL2RenderingContext|null
+  private made?:Stage
   private lost=false
   private readonly plate=document.createElement('canvas')
   private readonly behind:C
@@ -63,40 +64,58 @@ export class Opus{
   private decoded?:(t:number)=>void
   private pace=new Pace
   view?:Partial<ReturnType<typeof view>['view']>
-  constructor(private canvas:HTMLCanvasElement,private art:Art,next?:Next){
+  constructor(private canvas:HTMLCanvasElement,private art:Art,private next?:Next){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.plate.width=960;this.plate.height=540
     this.behind=this.plate.getContext('2d',{alpha:false})!
     const g=document.createElement('canvas')
-    const gl=g.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
-    if(gl){
-      this.stage=new Stage(g,gl,art,this.plate,sheet(),master,next)
-      g.addEventListener('webglcontextlost',()=>{this.lost=true})
-    }
+    this.gl=g.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    g.addEventListener('webglcontextlost',()=>{this.lost=true})
     this.warming=this.warm()
+  }
+  // Starting WebGL and setting the stage are two steps, unless a frame is
+  // asked for in between.
+  get stage(){
+    const {gl}=this
+    if(!this.made&&gl&&!this.lost){
+      this.made=new Stage(gl.canvas as HTMLCanvasElement,gl,this.art,this.plate,sheet(),master,this.next)
+      this.fit(this.made)
+    }
+    return this.made
   }
   resize(w:number,h:number){
     this.canvas.width=w;this.canvas.height=h
-    const k=Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale,W=Math.round(w*k),H=Math.round(h*k)
-    this.plate.width=W;this.plate.height=H;this.empty=false
-    this.stage?.resize(W,H);this.stage?.plate.dispose()
+    const k=Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale
+    this.plate.width=Math.round(w*k);this.plate.height=Math.round(h*k);this.empty=false
+    if(this.made)this.fit(this.made)
+  }
+  private fit(stage:Stage){
+    const {width:w,height:h}=this.canvas
+    stage.resize(this.plate.width,this.plate.height);stage.plate.dispose()
     // Its cards are painted once, whatever the pace.
-    this.stage?.arrival?.resize(w,h,Math.min(1,Math.sqrt(limit/(w*h))))
+    stage.arrival?.resize(w,h,Math.min(1,Math.sqrt(limit/(w*h))))
   }
   // One small piece of work per tick, during the scene before.
   prepareNext(t:number){
-    if(this.warming.next().done&&this.stage&&!this.lost&&t>at(112))this.stage.arrival?.ahead(this.stage.renderer)
+    if(this.warming.next().done&&this.made&&!this.lost&&t>at(112))this.made.arrival?.ahead(this.made.renderer)
   }
   // How long it plays on past its last beat, while the next scene takes over.
-  get tail(){return this.stage?.arrival?.possible&&!this.lost?tail:0}
+  get tail(){return this.made?.arrival?.possible&&!this.lost?tail:0}
   private *warm():Generator<void>{
+    yield
     const {stage}=this
     if(!stage)return
+    yield
     while(stage.grow())yield
     const tall=this.canvas.width/this.canvas.height<1.2
     this.decoded=ahead([[9,1e9,...[tall?'studio-phone':'studio',...cels,...tall?[]:['room']].map(k=>this.art[k])]],bitmap)
-    for(let i=0;i<60;i++){this.decoded(6+i*.05);yield}
-    yield* stage.warm()
+    // The studio's pictures come in one after the other meanwhile.
+    const warm=stage.warm()
+    for(let i=0,done=false;!done||i<60;i++){
+      done=!!warm.next().done
+      if(i<60)this.decoded(6+i*.05)
+      yield
+    }
     for(const b of [2,10,13,20,28,37,43,50,58,70,86,99,107,122,132,138]){
       for(let i=0;i<7;i++)yield
       this.draw(at(b),false)
@@ -130,5 +149,10 @@ export class Opus{
     caption(c,b,i=>i===0&&paper?ease(10.2,10.9,b):1,low)
     byline(c,t,shot.id==='hill'&&!!paper&&!low)
   }
-  dispose(){this.decoded?.(-1);this.stage?.dispose();this.plate.width=this.plate.height=1}
+  dispose(){
+    this.decoded?.(-1)
+    if(this.made)this.made.dispose()
+    else this.gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    this.plate.width=this.plate.height=1
+  }
 }
