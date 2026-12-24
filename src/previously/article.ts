@@ -188,9 +188,10 @@ export class Article {
     const regular=Math.min(w,h*1.3688,small?h*1.23:w)
     // At 200% zoom in a short landscape window, leave space for the
     // month links. Return to the film aperture before the digit turns.
-    // Eleven months and more need that up to 640px, see november.css.
+    // Eleven months need that up to 640px, twelve up to 696px, see
+    // november.css and december.css.
     const months=document.getElementById('chapters')?.childElementCount??0
-    const compact=innerWidth<=(months>10?640:550)&&w/h>1.12&&t<.45
+    const compact=innerWidth<=(months>11?696:months>10?640:550)&&w/h>1.12&&t<.45
     const extra=innerWidth<=(months>8?400:355)?44:0
     const scale=w/innerWidth
     const settle=compact?(low?+(t<0):1-ease(0,.45,t)):0
