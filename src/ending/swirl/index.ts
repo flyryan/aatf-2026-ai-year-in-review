@@ -76,7 +76,7 @@ const sat=(x:number)=>Math.max(0,Math.min(1,x))
 export const make:Make=kit=>{
   const group=new T.Group()
   const said=words(kit,group,view,8.6,[
-    {wide:'First version: a model from Blender',tall:['First version:','a model from Blender'],at:[.06,-.80,.036],atTall:[-.62,-.50,.052],from:3.4,until:8.9,seen:6,soft:.5},
+    {wide:'First version, rebuilt: a model from Blender',tall:['First version, rebuilt:','a model from Blender'],at:[-.16,-.80,.036],atTall:[-.72,-.535,.052],from:3.4,until:8.9,seen:6,soft:.5},
     {wide:'Only the city’s own lights',tall:'Only the city’s own lights',at:[-.88,-.84,.036],atTall:[-.86,-.80,.052],from:14.4,until:19.5,soft:.25},
     {wide:'In the film, 13 minutes later',tall:'In the film, 13 minutes later',at:[-.88,-.84,.036],atTall:[-.86,-.84,.050],from:19.5,until:22.7,soft:.25}
   ],{text:'You did a 3D model and had the lights go into it, instead of making the swirl with the lights.',
@@ -88,7 +88,7 @@ export const make:Make=kit=>{
     {at:[.88,-.84,.036],atTall:[.86,.885,.048],align:'right',text:t=>'12:'+minutes(t)+' AM',show:t=>sat((t-cues.one)/.3)*sat((22.7-t)/.3)}
   ],[
     // The rows would stand on lit windows.
-    {at:[.48,-.79],half:[.66,.26],atTall:[0,-.55],halfTall:[1.05,.17],deep:.62,show:t=>ease(3.3,4.2,t)*(1-ease(8.3,8.9,t))},
+    {at:[.38,-.79],half:[.80,.26],atTall:[0,-.585],halfTall:[1.15,.17],deep:.62,show:t=>ease(3.3,4.2,t)*(1-ease(8.3,8.9,t))},
     {at:[-.52,-.79],half:[.86,.44],atTall:[-.08,-.75],halfTall:[1.35,.24],deep:.84,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(19.3,19.9,t))},
     {at:[.79,-.82],half:[.40,.26],atTall:[.66,.90],halfTall:[.6,.12],deep:.62,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(19.3,19.9,t))}
   ])
@@ -164,7 +164,7 @@ export const make:Make=kit=>{
       return {enter:[-5,2.8,-7.5] as const,until:cues.note}
     },
     stills:[[0,6.35],[cues.stroke,8.0],[cues.dark,11.3],[13.1,13.5],[cues.one,14.4],[cues.ten,15.96],[cues.hundred,16.79],[cues.thousands,17.75],[19.2,20.9],[cues.flat,25.55]],
-    says:[[.5,'The swirl of lights in the opening.'],[2.4,'Ryan’s note, 12:43 AM: You did a 3D model and had the lights go into it, instead of making the swirl with the lights.'],
+    says:[[.5,'The swirl of lights in the opening.'],[2.4,'Ryan’s note, 12:43 AM: You did a 3D model and had the lights go into it, instead of making the swirl with the lights.'],[3.4,'First version, rebuilt: a model from Blender.'],
       [13.8,'1 window. Only the city’s own lights.'],[17.6,'10,000 windows.'],[19.5,'In the film, 13 minutes later.']],
     dispose(){
       said.dispose();strike?.dispose()
