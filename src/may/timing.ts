@@ -3,7 +3,7 @@
 const compass=71
 export const may={
   start:238,paper:0,fold:9,colossus:19,wire:27,range:38,boot:49,winter:60,compass,
-  overhead:compass+5,tilt:compass+9.2,lock:compass+11.45,field:compass+14,
+  overhead:compass+5,tilt:compass+9.2,lock:compass+11.45,field:compass+14,pattern:compass+18.3,
   nexus:96,hall:106,funding:116,book:123,end:136
 } as const
 export const starts=[may.paper,may.fold,may.colossus,may.wire,may.range,may.boot,may.winter,
