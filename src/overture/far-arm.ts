@@ -1,5 +1,5 @@
 import {source} from './plates.ts'
-import {type C,type Point,ease,mix,pulse,scaled,sheet,spot,tint} from './paint.ts'
+import {type C,type Point,ease,mix,piece,pulse,scaled,sheet,spot,tint} from './paint.ts'
 import {sat} from '../stage/math.ts'
 import {startTimes} from './terminals.ts'
 
@@ -84,7 +84,7 @@ export function drawArm(c:C,image:HTMLImageElement,{shoulder,elbow,wrist,turn,pa
     const over=Math.min(strip.end-sx-sw,gap*sw/d)
     c.save()
     c.transform(x/d,y/d,-y/d,x/d,...a)
-    scaled(c,im,sx,0,sw+over,2*strip.half,0,-strip.half*unit,d*(1+over/sw),2*strip.half*unit)
+    piece(c,im,sx,0,sw+over,2*strip.half,0,-strip.half*unit,d*(1+over/sw),2*strip.half*unit)
     c.restore()
   }
   c.translate(...wrist);c.rotate(turn)
