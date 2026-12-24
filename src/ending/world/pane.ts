@@ -177,12 +177,14 @@ function turned(parts:[geometry:BufferGeometry,at:Matrix4][]){
 }
 export function brass(kit:Kit){
   return new ShaderMaterial({uniforms:lighting(kit.lights,kit.air),
-    vertexShader:'varying vec3 w;varying vec3 n;varying vec3 o;void main(){o=position;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
-    fragmentShader:`uniform float now;varying vec3 w;varying vec3 n;varying vec3 o;${noise}${lit}
+    // `centroid`: where a rod or a foot is seen on edge, its colour must not be asked for
+    // a point beside it. How fast something changes only the other ones say rightly.
+    vertexShader:'centroid varying vec3 w;centroid varying vec3 n;centroid varying vec3 o;varying vec3 n1;varying vec3 o1;void main(){o=o1=position;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=n1=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
+    fragmentShader:`uniform float now;centroid varying vec3 w;centroid varying vec3 n;centroid varying vec3 o;varying vec3 n1;varying vec3 o1;${noise}${lit}
       void main(){
         // Seen from afar one pixel holds half a rod: its glints melt together.
-        vec3 ray=normalize(w-cameraPosition),m=normalize(n);float turn=length(fwidth(m));
-        float fine=1.-smoothstep(.2,1.2,max(fwidth(o.x),fwidth(o.y))*90.);
+        vec3 ray=normalize(w-cameraPosition),m=normalize(n);float turn=length(fwidth(normalize(n1)));
+        float fine=1.-smoothstep(.2,1.2,max(fwidth(o1.x),fwidth(o1.y))*90.);
         m=normalize(m+.05*fine*(vec3(value(o.yz*90.),value(o.zx*90.),value(o.xy*90.))-.5));
         float graze=pow(1.-clamp(-dot(ray,m),0.,1.),5.),worn=min(.9,.12+.16*fbm(o.xy*7.+o.z*5.)+.9*turn);
         vec3 metal=mix(vec3(.93,.60,.22),vec3(1.,.86,.62),graze);
