@@ -1,7 +1,7 @@
 import {type C,ease,pulse,sheet,spot,TAU} from '../overture/paint.ts'
 import {falloff} from '../february/desk.ts'
 import {scene} from '../overture/stream.ts'
-import {ahead} from '../overture/plates.ts'
+import {ahead,unpack} from '../overture/plates.ts'
 import {May} from '../may/reel.ts'
 import {june,onFilm,onDesk,railAt,deskAt,windowOffset,yardCues} from './timing.ts'
 import {passingPier} from './camera.ts'
@@ -98,7 +98,7 @@ export class June{
     let prepared:Promise<void>|undefined
     async function freeze(){
       if(typeof createImageBitmap==='function'){
-        try{a.chip=await createImageBitmap(chip)}
+        try{a.chip=await unpack(chip)}
         catch{/* Older WebKit can draw the original WebP. */}
       }
       prepareChip(a.chip)

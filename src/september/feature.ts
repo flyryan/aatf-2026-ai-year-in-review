@@ -1,5 +1,5 @@
 import {loadArt} from '../overture/film.ts'
-import {ahead} from '../overture/plates.ts'
+import {ahead,unpack} from '../overture/plates.ts'
 import {loadCels} from '../overture/stream.ts'
 import {Studio} from '../overture/studio.ts'
 import {Paper} from '../overture/paper.ts'
@@ -30,7 +30,7 @@ async function turnBitmap(image:HTMLImageElement){
     return createImageBitmap(bytes)
   }
   await image.decode()
-  return createImageBitmap(image)
+  return unpack(image)
 }
 
 export class Feature {

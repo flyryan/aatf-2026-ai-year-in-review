@@ -1,4 +1,5 @@
 import {type C, type Paints, spot, tint, paint} from '../overture/paint.ts'
+import {unpack} from '../overture/plates.ts'
 import type {PaintBreak} from '../overture/stream.ts'
 import {mechanism} from './boxMechanism.ts'
 import {listen,restingPaw} from './boxListener.ts'
@@ -23,7 +24,7 @@ export async function prepareMusic(stage:HTMLImageElement,box:HTMLImageElement,c
     if(pause)await pause()
     const resizeHeight=Math.round(image.height*resizeWidth/image.width)
     try{
-      const bitmap=await createImageBitmap(image,{resizeWidth,resizeHeight,resizeQuality:'high'})
+      const bitmap=await unpack(image,{resizeWidth,resizeHeight,resizeQuality:'high'})
       prepared.set(image,bitmap)
     }catch{ /* The decoded image is already available on older browsers. */ }
   }

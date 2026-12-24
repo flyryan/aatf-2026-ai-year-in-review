@@ -137,3 +137,25 @@ test('One canvas listens for all reels, however many there are',()=>{
   assert.equal(ears.webglcontextlost.length,before)
   assert.equal(ears.webglcontextrestored.length,1)
 })
+
+test('Chrome unpacks from the file and falls back to the picture, everybody else keeps the picture',async()=>{
+  const own={vendor:Object.getOwnPropertyDescriptor(Navigator.prototype,'vendor'),fetch:globalThis.fetch,make:globalThis.createImageBitmap}
+  const image={src:'desk.webp',currentSrc:'desk.webp'},options={resizeWidth:9},made=[],asked=[]
+  globalThis.createImageBitmap=async(from,how)=>(made.push([from,how]),{from})
+  let reply=async()=>({ok:true,blob:async()=>'bytes'})
+  globalThis.fetch=async url=>(asked.push(url),reply())
+  const by=vendor=>{Object.defineProperty(Navigator.prototype,'vendor',{value:vendor,configurable:true});return import('../src/overture/plates.ts?'+encodeURIComponent(vendor))}
+  try{
+    for(const vendor of ['Apple Computer, Inc.','']){
+      const {unpack}=await by(vendor)
+      assert.equal((await unpack(image,options)).from,image);assert.deepEqual(asked,[])
+    }
+    const {unpack}=await by('Google Inc.')
+    assert.equal((await unpack(image,options)).from,'bytes');assert.deepEqual(asked,['desk.webp']);assert.equal(made.at(-1)[1],options)
+    reply=async()=>({ok:false});assert.equal((await unpack(image)).from,image)
+    reply=async()=>{throw Error('offline')};assert.equal((await unpack(image)).from,image)
+  }finally{
+    globalThis.fetch=own.fetch;globalThis.createImageBitmap=own.make
+    if(own.vendor)Object.defineProperty(Navigator.prototype,'vendor',own.vendor);else delete Navigator.prototype.vendor
+  }
+})
