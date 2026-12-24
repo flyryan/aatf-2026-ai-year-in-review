@@ -95,7 +95,8 @@ export function center(t:number,w:number,h:number){
 
 // A single reflection falls back into the glass. Only the part under the
 // meniscus opens up. At full frame we can draw directly in camera pixels.
-export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,tunnel:()=>void){
+export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
+  tunnel:(right:boolean,bottom:boolean)=>void){
   const u=travel(t,[[0,16.43],[1.93,17.78],[3.07,18.71],[4.38,20.34],[5.4,21.18]])
   const approach=reduced?0:ease(3.62,5.08,t)
   room.draw(c,w,h,u,reduced,undefined,{approach,surface:g=>{
@@ -133,13 +134,14 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
       const [cx,cy]=center(t,w,h)
       const k=.34+.66*approach
       const left=mix(z.x,cx,approach),top=mix(z.y,cy,approach)
-      // Boundaries always stay inside the drawn portion of the tunnel.
       const sx=Math.max(k,Math.min(1,1.22*55.4*m.a/Math.min(cx,w-cx)))
       const sy=Math.max(k*.42,Math.min(1,1.16*9.29*m.a/Math.min(cy,h-cy)))
       g.translate(left,top)
       g.scale(sx,sy)
       g.translate(-cx,-cy)
-      tunnel()
+      // The water reaches full size before its middle is in place, so near the
+      // end the opening looks past its right and bottom edges.
+      tunnel(left+sx*(w-cx)<Math.min(w,z.x+55.4*m.a),top+sy*(h-cy)<Math.min(h,z.y+9.29*m.a))
       g.restore()
       g.translate(0,58);g.scale(1,.168)
       g.globalAlpha*=entry*(1-ease(4.31,4.93,t))
@@ -163,11 +165,20 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
   }})
 }
 
-export function current(c:C,w:number,h:number,t:number,water?:HTMLCanvasElement){
+export function current(c:C,w:number,h:number,t:number,water?:HTMLCanvasElement,right=false,bottom=false){
   const [cx,cy]=center(t,w,h),m=Math.min(w,h)
-  if(water)c.drawImage(water,0,0,w,h)
-  else{
-    c.fillStyle='#061d2b';c.fillRect(0,0,w,h)
+  if(water){
+    // Past an edge the water goes on as its own mirror image. The picture
+    // itself lies on top, two pixels over the joint.
+    for(const [x,y] of [[right&&bottom,right&&bottom],[right,false],[false,bottom]])if(x||y){
+      c.save()
+      c.translate(x?2*w-2:0,y?2*h-2:0);c.scale(x?-1:1,y?-1:1)
+      c.drawImage(water,0,0,w,h)
+      c.restore()
+    }
+    c.drawImage(water,0,0,w,h)
+  }else{
+    c.fillStyle='#061d2b';c.fillRect(0,0,right?1.2*w:w,bottom?1.2*h:h)
     for(let j=0;j<54;j++){
       c.beginPath()
       for(let i=0;i<80;i++){

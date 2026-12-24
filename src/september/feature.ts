@@ -91,7 +91,7 @@ export class Feature {
     const t=poster?37.05:reduced?stillTime(clock):clock
     if((reduced||poster)&&this.lastStill===t)return
     this.lastStill=reduced||poster?t:undefined
-    const tunnel=()=>current(c,w,h,t,world.tunnel(t))
+    const tunnel=(right=false,bottom=false)=>current(c,w,h,t,world.tunnel(t),right,bottom)
     const hall=()=>{
       c.drawImage(world.hall(t),0,0)
       daylight(c,w,h,t)
