@@ -32,6 +32,10 @@ interface Place{
   ready:boolean
   // The size its art was last known to fit.
   fits?:string
+  // How long it is seen before and after its own time. It says so when it is
+  // built, and that still holds when it has been cleared away.
+  early?:number
+  late?:number
 }
 export interface Host{
   // The finished film at any second of the live player's clock.
@@ -159,7 +163,7 @@ export class Credits{
       if(!one)continue
       let s:Station|undefined
       try{
-        s=one(this.kit);yield 'work'
+        s=one(this.kit);p.early=s.early;p.late=s.late;yield 'work'
         yield* s.prepare()
         s.group.matrixAutoUpdate=false;s.group.matrix.copy(p.matrix)
         lift(s.group)
@@ -176,7 +180,7 @@ export class Credits{
     }
   }
   // The last one stays for as long as somebody looks at it.
-  private span({id,station:s}:Place){return [at[id]-(s?.early??over),id===ids[ids.length-1]?Infinity:at[id]+lasts[id]+(s?.late??over)] as const}
+  private span({id,early=over,late=over}:Place){return [at[id]-early,id===ids[ids.length-1]?Infinity:at[id]+lasts[id]+late] as const}
   private wanted(time:number){
     if(this.only)return this.places.filter(p=>p.id===this.only)
     // What is seen now comes first: somebody may have jumped here.
@@ -195,7 +199,8 @@ export class Credits{
     if(this.lost||this.guest)return
     if(!this.set)return (this.opening.next().value as Step|undefined)??'work'
     const wanted=this.wanted(time)
-    if(!this.master)for(const p of this.places)if((p.station||p.steps)&&!wanted.includes(p))this.drop(p)
+    // One that turns out to be seen a little later than expected is kept.
+    if(!this.master)for(const p of this.places)if((p.station||p.steps)&&!wanted.includes(p)&&!(time<at[p.id]&&time>at[p.id]-over-lead))this.drop(p)
     for(const p of wanted)if(!p.ready){
       const next=(p.steps??=this.build(p)).next()
       if(!next.done)return next.value
@@ -213,6 +218,8 @@ export class Credits{
     if(this.lost||this.guest)return true
     return this.set&&this.wanted(time).every(p=>{const [a,b]=this.span(p);return p.ready&&this.fits(p)||!this.only&&(time<a||time>=b)})
   }
+  // Seconds until something is seen that isn't ready yet.
+  left(time:number){return Math.min(this.set?Infinity:-time,...this.wanted(time).filter(p=>!p.ready).map(p=>this.span(p)[0]-time))}
   // Everything that this moment needs, for a jump and for a render job.
   async ready(time:number){
     while(!this.lost&&!this.guest){

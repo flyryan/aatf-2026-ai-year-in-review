@@ -117,8 +117,11 @@ const steps={
   offline:()=>does('check-film, the offline film',node('tools/check-film.mjs'),{say:wrong}),
   hosted:()=>does('check-film, the served page',node('tools/ending/join/check.mjs'),{say:wrong}),
   upright:()=>does('check-film, the served page upright',node('tools/ending/join/check.mjs'),{env:{FILM_SIZE:'550x950'},say:wrong}),
-  play:()=>Promise.all(['1280x720','390x844'].map(s=>does('plays from the first second to the last '+s,node('tools/ending/join/play.mjs',out+'/whole-'+s,s,'0','3000'),{say:wrong}))),
-  still:()=>Promise.all(['1280x720','390x844'].map(s=>does('plays over the join with less motion '+s,node('tools/ending/join/play.mjs',out+'/still-'+s,s,String(joins-12),'90'),{env:{STILL:'1'},say:wrong}))),
+  // The second pair is a phone that saves power: 30 pictures a second.
+  play:()=>Promise.all(['1280x720','390x844'].flatMap(s=>[
+    does('plays from the first second to the last '+s,node('tools/ending/join/play.mjs',out+'/whole-'+s,s,'0','3000'),{say:wrong}),
+    does('at 30 pictures a second from December to the end '+s,node('tools/ending/join/play.mjs',out+'/thirty-'+s,s,String(joins-60),'500'),{env:{RATE:'30'},say:wrong})])),
+  still:()=>Promise.all(['1280x720','390x844'].map(s=>does('plays over the join with less motion '+s,node('tools/ending/join/play.mjs',out+'/still-'+s,s,String(joins-60),'140'),{env:{STILL:'1'},say:wrong}))),
   async use(){for(const s of ['1280x720','390x844','820x1180'])await does('pause, drag, Sources, Look around, replay '+s,node('tools/ending/join/use.mjs',out+'/use-'+s,s),{say:wrong})},
   async jumps(){
     const at=[joins-80,joins-.5,joins,joins+.4,joins+30,joins+landing-.5,joins+landing,joins+landing+60,joins+landing+130,joins+landing+220,length-6,length-.5].map(t=>t.toFixed(1))

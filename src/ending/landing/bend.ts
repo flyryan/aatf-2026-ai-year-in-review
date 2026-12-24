@@ -53,6 +53,12 @@ export function plan(t:number,w:number,h:number,held?:Shown,drawn?:Shown){
 
 // Pixels for one unit of the room, at the least, in src/previously/tube.ts.
 export const fine=3.25
+let off:C|undefined
+// Larger than the glass on every side, so that only the tube's own edge shows.
+function dark(color:string){
+  const c=off??=sheet(8,8);c.fillStyle=color;c.fillRect(0,0,8,8)
+  return {image:c.canvas,W:8,H:8,left:256,top:92,scale:8/288}
+}
 export class Bend{
   private film?:Texture
   private held?:Shown
@@ -69,12 +75,13 @@ export class Bend{
   private photo?:Texture
   private painted=''
   private flat?:C
+  private night?:string
   constructor(private glass:Glass){}
   compile(){this.glass.compile('bent',bent)}
   // The only step of the film's tube that is replaced.
   into(tube:Tube){
     const own=tube as unknown as {project:Project},before=own.project
-    own.project=(doc,bounds,zoom,bow,focus,w,h)=>this.showing?this.project(bounds,zoom,bow,w,h):before.call(tube,doc,bounds,zoom,bow,focus,w,h)
+    own.project=(doc,bounds,zoom,bow,focus,w,h)=>this.showing?this.project(bounds,zoom,bow,w,h):this.night?dark(this.night):before.call(tube,doc,bounds,zoom,bow,focus,w,h)
   }
   show(film:Draw,t:number,w:number,h:number,at:Rect,x:number,y:number){
     const on=this.film??=this.texture()
@@ -110,7 +117,10 @@ export class Bend{
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,from)
   }
-  hide(){this.showing=undefined}
+  hide(){this.showing=this.night=undefined}
+  // A tube that is off shows one colour. Bent, it is the same colour: the film's own
+  // passes took 25 ms for that in Safari while the camera is close.
+  sleep(color:string){this.hide();this.night=color}
   private project(bounds:Bounds,zoom:number,bow:number,w:number,h:number){
     const {at,x,y,w:fw,h:fh,on,near=0}=this.showing!,{gl}=this.glass
     // The whole tube has to fit, on a phone too.
