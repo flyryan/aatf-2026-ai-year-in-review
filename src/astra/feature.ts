@@ -17,7 +17,7 @@ export class Astra{
   private readonly c:C
   private readonly room:Listening
   readonly city?:Night
-  private readonly reel?:Reel
+  readonly reel?:Reel
   private readonly prints:PrintCut
   private fallback=false
   private readonly desk=sheet(1,1)
@@ -89,16 +89,18 @@ export class Astra{
   }
   prepareNext(t:number){
     if(this.master||this.warm||t>7.61||!this.city||!this.reel||this.fallback)return
+    for(const _ of this.rehearse());
+  }
+  // One moment at a time, for a player with a scene to spare.
+  *rehearse():Generator<void>{
+    if(!this.city||!this.reel||this.fallback)return
     this.warm=true
     // compileAsync covers the visible materials but misses the reflection,
     // optical passes, skinning, live texture and projector. Exercise them
     // on a thumbnail before the first tap, without touching the poster.
     const tall=this.c.canvas.height>this.c.canvas.width
     const [w,h]=tall?[27,48]:[48,27]
-    this.city.render(10.41,w,h)
-    this.city.render(32.45,w,h)
-    this.city.render(35.75,w,h)
-    this.city.render(46.82,w,h)
+    for(const t of [10.41,32.45,35.75,46.82]){this.city.render(t,w,h);yield}
     this.desk.canvas.width=this.c.canvas.width
     this.desk.canvas.height=this.c.canvas.height
     this.contact=NaN

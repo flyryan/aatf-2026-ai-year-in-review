@@ -105,6 +105,12 @@ export class Reel{
     }
     this.scene.add(new Mesh(threading(edge),this.material))
   }
+  // The same for the film stock, once it has the shape of the frame.
+  view(w:number,h:number){
+    if(this.aspect!==w/h)this.fit(w/h)
+    return [this.scene,this.camera,this.city.lens.exposure] as const
+  }
+  get prints(){return [this.label,this.material.uniforms.indexPrint.value as Texture,this.archive]}
   render(t:number,w:number,h:number,low:boolean,loop=false,extra?:ArchivePass){
     const {city,scene,camera}=this
     const {renderer,lens}=city

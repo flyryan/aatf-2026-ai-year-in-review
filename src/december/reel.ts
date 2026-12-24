@@ -6,7 +6,7 @@ import {start,at,cutAt,land} from './timing.ts'
 import {groups,stock,folio,faces} from './media.ts'
 import {type Shot,project,layer} from './projection.ts'
 import {opening} from './opening.ts'
-import {Insert} from './feature.ts'
+import {Insert,early} from './feature.ts'
 import {Guest} from './guest.ts'
 import {Opus} from '../opus/film.ts'
 import {Astra} from '../astra/feature.ts'
@@ -83,7 +83,7 @@ export class December{
       return
     }
     if(t>1.2)this.joining=false
-    if(t<at.astra-4||t>at.constants+.6)this.insert.release()
+    if(t<early||t>at.constants+.6)this.insert.release()
     this.guest.settle(t)
     const {width:w,height:h}=this.canvas,c=this.c
     const s=stage(c,w,h,t,this.a,low)

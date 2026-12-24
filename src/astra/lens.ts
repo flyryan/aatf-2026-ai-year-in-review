@@ -147,6 +147,10 @@ export class Lens{
     for(const [i,den] of [2,1,3,8,20].entries())this.targets[i].setSize(Math.ceil(w/den),Math.ceil(h/den))
     this.grade.uniforms.reciprocal.value.set(1/w,1/h)
   }
+  get views(){
+    const pass=(m:ShaderMaterial,to?:WebGLRenderTarget)=>[new Scene().add(new Mesh(this.pass.geometry,m)),this.camera,to] as const
+    return [...this.small.slice(0,2).map(to=>pass(this.select,to)),pass(this.grade)]
+  }
   finish(renderer:WebGLRenderer,open:number,focus:number,emulsion=1,glass?:Optics){
     this.pass.material=this.select
     let source=this.exposure
