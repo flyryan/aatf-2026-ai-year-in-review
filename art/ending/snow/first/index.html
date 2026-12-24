@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>The first paws</title>
+<style>body{margin:0;background:#0b1826}canvas{display:block}</style><canvas id="f" width="1920" height="1080"></canvas>
+<script type="module">
+import {winter,bake} from './winter.ts'
+import '/src/overture/opening.css'
+const f=document.querySelector('canvas'),c=f.getContext('2d',{alpha:false}),a={}
+await Promise.all(['study','viewer','monitor','meadow','plaster','coast'].map(async n=>{const im=new Image();im.src=(['study','viewer','monitor'].includes(n)?'./':'/january/')+n+'.webp';await im.decode();a[n]=im}))
+for(const s of ['700 20px Gotham','600 20px Jet'])await document.fonts.load(s)
+window.paint=(t,w=1920,h=1080)=>{f.width=w;f.height=h;winter(c,w,h,t,false,a)}
+window.baked=(part,t,x,y,W,H,k=1.25)=>{bake.part=part;const o=document.createElement('canvas');o.width=W*k;o.height=H*k;const d=o.getContext('2d');d.scale(k,k);d.translate(-x,-y);winter(d,1920,1080,t,false,a);bake.part='';return o.toDataURL('image/png').split(',')[1]}
+window.ready=true
+</script>

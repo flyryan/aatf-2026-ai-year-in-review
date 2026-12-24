@@ -1,0 +1,107 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {at,tap,command,deep,drawn,fur,hands,minutes} from '../src/ending/snow/times.ts'
+import {strikes,enter} from '../src/may/timing.ts'
+import {position} from '../src/may/keyboard.ts'
+import {Space,wide,tall,limb,pose} from '../src/ending/snow/space.ts'
+import {hallFlake,ground,reach,few,touch} from '../src/ending/snow/fall.ts'
+import {landings} from '../src/ending/snow/landings.ts'
+import {count,passes,place,track} from '../src/ending/snow/prints.ts'
+import {shot} from '../src/ending/snow/layers.ts'
+import study from '../src/ending/snow/study.json' with {type:'json'}
+
+const near=(a,b,most,what)=>assert.ok(Math.abs(a-b)<=most,`${what}: ${a} is not ${b}`)
+
+// The score of the ending puts a note under every key, a fifth of a second apart.
+test('the hands of light and the finished hands both type on the beat',()=>{
+  assert.equal(strikes.length,command.length)
+  strikes.forEach((strike,i)=>{
+    near(drawn(at.type+i*tap),strike,1e-6,'light, key '+i)
+    near(hands(at.play+i*tap),strike,1e-6,'fur, key '+i)
+  })
+  near(hands(at.enter),enter,1e-6,'Enter')
+})
+test('hands move forward through each pass and rest while the fur grows',()=>{
+  for(const [from,to] of [[at.bones,19.2],[19.3,40]])for(let t=from;t<to;t+=1/120)assert.ok(hands(t+1/120)>=hands(t)-1e-9,'back at '+t)
+  for(let t=19.25;t<21.5;t+=.1)assert.equal(hands(t),hands(19.25))
+  // The film's clock starts again there. Nobody should see it in the paws.
+  for(const hand of ['left','right']){
+    const a=position(hands(19.219),hand),b=position(hands(19.225),hand)
+    for(const k in a.fingers)near(Math.hypot(a.fingers[k].x-b.fingers[k].x,a.fingers[k].y-b.fingers[k].y),0,.8,hand+' '+k)
+  }
+})
+test('the clock runs from the note to the finished shot',()=>{
+  assert.equal(Math.floor(minutes(0)),29);assert.equal(Math.floor(minutes(at.circled)),29)
+  assert.equal(Math.floor(minutes(at.enter)),119);assert.equal(Math.floor(minutes(at.end)),119)
+  for(let t=0;t<at.end;t+=.05)assert.ok(minutes(t+.05)>=minutes(t))
+})
+// Bones and painting share one rig. Seen from the painter's place, each joint
+// lies where the drawn paw has it.
+test('every bone falls on the painted paw',()=>{
+  for(const window of [wide,tall]){
+    const s=new Space(window)
+    for(const hand of ['left','right'])for(let t=.3;t<8;t+=.13){
+      const l=pose(s,t,hand,limb()),p=position(t,hand)
+      const [x,y]=s.look(l.wrist);near(x,p.joints.wrist[0],.01,hand+' wrist');near(y,p.joints.wrist[1],.01,hand+' wrist')
+      ;['outside','middle','index','thumb'].forEach((name,i)=>{
+        const [u,v]=s.look(l.digits[i].tip);near(u,p.fingers[name].x,.01,name);near(v,p.fingers[name].y-1,.01,name)
+      })
+    }
+  }
+})
+// He is whole at every moment: first as a drawing, then in fur. No arm ends in
+// the air, and nothing of the room is there before him.
+test('the drawing stands before the fur, and the fur comes before the desk',()=>{
+  assert.ok(at.type<at.draw&&at.drawn<at.paint&&at.furred<at.painted&&at.painted<at.play)
+  for(const window of [wide,tall]){
+    const s=new Space(window),l=pose(s,hands(at.paint+.1),'left',limb()),way=[l.digits[0].tip,l.digits[0].knuckle,l.wrist,l.elbow,l.shoulder].map(v=>s.look(v))
+    let from=0;for(let i=1;i<way.length;i++)from+=Math.hypot(way[i][0]-way[i-1][0],way[i][1]-way[i-1][1])
+    assert.equal(fur(at.paint-.01,from),0)
+    for(let t=at.paint;t<at.furred;t+=.02)assert.ok(fur(t+.02,from)>fur(t,from),'back at '+t)
+    assert.ok(fur(at.furred-.01,from)>from+deep+60,'he is covered before the wave ends')
+    const skin={of:[0,0,1,1]},list=shot({live:{skins:{near:skin,far:skin,head:skin,caps:skin,screen:skin}}},window===tall)
+    for(const o of list)if(!o.as)assert.ok(fur(o.comes,from)>from,'a sheet of the room comes before him')
+    // Seen from the side, his parts may not drift apart.
+    const him=list.filter(o=>o.as==='fur'||o.as==='gold').map(o=>o.far);assert.ok(Math.max(...him)-Math.min(...him)<.01)
+  }
+})
+// Between prints the way is drawn wider. At a print it goes through the marks.
+test('the gold strands pass through every point marked on every print',()=>{
+  const [l,t,w,h]=study.crop
+  for(let i=0;i<count;i++)study.marks[(study.prints[i]-study.first)/study.step].forEach(([x,y],j)=>{
+    const k=track(j,study.prints[i]);near(k.x,(x-l)/w-.5,1e-4,'x');near(k.y,.5-(y-t)/h,1e-4,'y')
+    const u=i/(count-1),a=place(j,u,0),b=place(j,u+1e-9,0);assert.ok(a.distanceTo(b)<1e-5)
+  })
+  assert.ok(passes(count-1)<=at.last+1e-9)
+})
+test('the snow that reaches the pool is snow that fell in this hall',()=>{
+  assert.ok(landings.length>100)
+  const all=Array.from({length:few},(_,i)=>hallFlake(i)),found=new Set(all.map(f=>(touch(f).t-32).toFixed(6)))
+  for(const l of landings){
+    assert.ok(Math.abs(l.x)<5&&l.z<3&&l.z>-5.5&&l.t>-1.6&&l.t<4.5)
+    assert.ok(found.has(l.t.toFixed(6)))
+  }
+  for(const f of all.slice(0,900)){const e=reach(f.air);near(f.p[1]+f.v[1]*e-f.fall*(f.air-e),ground,1e-4,'floor')}
+})
+
+// The head is drawn once for each look and turned by the graphics card. Its turn
+// has to be the one of the film's own drawing.
+class Path{constructor(){}}
+for(const n of ['moveTo','lineTo','bezierCurveTo','quadraticCurveTo','closePath','ellipse','addPath','arc','rect'])Path.prototype[n]=()=>{}
+test('his head turns as in the film',async()=>{
+  globalThis.Path2D??=Path
+  const [{nod},{watch}]=await Promise.all([import('../src/ending/snow/live.ts'),import('../src/may/typingFace.ts')])
+  const on=([a,b,c,d,e,f],[x,y])=>[a*x+c*y+e,b*x+d*y+f]
+  for(let t=0;t<11;t+=.07){
+    // The first turn after the scarf's clip is the head's.
+    const seen=[];let m=[1,0,0,1,0,0]
+    const pen=new Proxy({globalAlpha:1,canvas:{},
+      save(){},restore(){},
+      translate(x,y){if(seen.length<3){m=[m[0],m[1],m[2],m[3],...on(m,[x,y])];seen.push(m)}},
+      rotate(r){if(seen.length<3){const [a,b,c,d,e,f]=m,p=Math.cos(r),q=Math.sin(r);m=[a*p+c*q,b*p+d*q,c*p-a*q,d*p-b*q,e,f];seen.push(m)}}
+    },{get:(o,k)=>k in o?o[k]:()=>String(k).startsWith('create')?{addColorStop(){}}:undefined})
+    watch(pen,t,{width:2048,height:2600},{width:2048,height:1152},0)
+    assert.equal(seen.length,3)
+    for(const p of [[620,250],[769,336],[850,100]]){const back=on(nod(t).at,on(m,p));near(back[0],p[0],1e-6,'x at '+t);near(back[1],p[1],1e-6,'y at '+t)}
+  }
+})

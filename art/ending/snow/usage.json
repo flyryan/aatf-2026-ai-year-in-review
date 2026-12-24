@@ -1,0 +1,19 @@
+{
+  "totalUSD": 0.138892,
+  "masters": [
+    {
+      "name": "desk",
+      "purpose": "The desk of the winter shot without monitor and keyboard, for the plate behind the sheets",
+      "model": "google/gemini-3-pro-image",
+      "provider": "OpenRouter",
+      "request": "gen-1798091748-liQY6hVjc3hQy5o1LtJW",
+      "reference": "public/may/empty-keys.webp",
+      "prompt": "Edit this painting with one change: take away the computer monitor, its cable, and the keyboard. Nothing else changes.\nWhere they stood, continue the bare teal-grey wall and the same warm wooden desk top with its grain, with the soft lamp light falling on the empty desk. No shadows of the removed objects.\nThe brass desk lamp, its cable, the wall, the desk edges and every line stay exactly where they are, pixel registered with the original, same crop, same scale, same colours, same hand-inked 2D animation style.\nNo new objects, no text, no people.",
+      "width": 2752,
+      "height": 1536,
+      "alpha": false,
+      "sha256": "14d98a5b37a3b785bc3cffc72f615a9fc550574f59032b812d6e1b5629633c46",
+      "costUSD": 0.138892
+    }
+  ]
+}
