@@ -58,12 +58,13 @@ const between=(a:Eye,b:Eye,u:number):Eye=>{
 // What stands on the tube: a picture in room units, drawn before the glass
 // bends it. The film's own Tube does the bending.
 type Show=(c:C,put:(r:Rect)=>void)=>void
+const blank='#02060c'
 class Doc{
   show:Show=()=>{}
   tube(){return {x:0,y:0,z:1,k:1}}
   page(c:C,X:number,Y:number,z:number,w:number,h:number){
     c.save()
-    c.fillStyle='#02060c';c.fillRect(0,0,w,h)
+    c.fillStyle=blank;c.fillRect(0,0,w,h)
     this.show(c,r=>{c.translate(X+r.x*z,Y+r.y*z);c.scale(r.w*z,r.h*z)})
     c.restore()
   }
@@ -150,7 +151,7 @@ export class Room{
     // By the light of the window alone the tube is the painted dark one.
     if(lamp(t)>.5){
       const u=back?1:ease(.1,2.9,t),asleep=t>17&&t<cues.keys
-      if(asleep){this.bend?.hide();this.doc.show=()=>{}}
+      if(asleep){this.bend?.sleep(blank);this.doc.show=()=>{}}
       else if(back)this.newYear(w,h,1.7-1.25*Math.max(0,Math.min(1,(t-cues.digit.start)/(cues.digit.lands-cues.digit.start))),low,c.getTransform(),low?1:Math.min(1,(t-cues.keys)/.45))
       else if(film){
         const r=this.news(w,h,t,{left,top,right,bottom},u),share=r.w*zoom/w,s=share>.52?1:.5
