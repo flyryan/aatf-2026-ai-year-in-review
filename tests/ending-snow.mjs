@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {at,tap,command,deep,drawn,fur,hands,minutes} from '../src/ending/snow/times.ts'
+import {at,tap,command,deep,drawn,fur,hands,minutes,wrote} from '../src/ending/snow/times.ts'
 import {strikes,enter} from '../src/may/timing.ts'
 import {position} from '../src/may/keyboard.ts'
 import {Space,wide,tall,limb,pose} from '../src/ending/snow/space.ts'
@@ -12,6 +12,12 @@ import study from '../src/ending/snow/study.json' with {type:'json'}
 
 const near=(a,b,most,what)=>assert.ok(Math.abs(a-b)<=most,`${what}: ${a} is not ${b}`)
 
+test('the first note can be read before the line goes on',()=>{
+  assert.equal(wrote(at.note),0);assert.equal(wrote(at.noted),1)
+  let last=0,pace=0
+  for(let t=at.note+.02;t<at.noted;t+=.02){const w=wrote(t);assert(w-last>=pace-1e-9,'slower at '+t);pace=w-last;last=w}
+  assert(at.line-at.noted>=1,'it stands for a second, alone')
+})
 // The score of the ending puts a note under every key, a fifth of a second apart.
 test('the hands of light and the finished hands both type on the beat',()=>{
   assert.equal(strikes.length,command.length)

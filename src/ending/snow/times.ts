@@ -3,7 +3,9 @@ import {strikes,enter} from '../../may/timing.ts'
 // Seconds of this station. The score counts bars of 3.2 s from its first
 // moment, and a beat is .4 s.
 export const at={
-  note:.25,noted:3.35,
+  note:.25,noted:2.3,
+  // The note stands, whole and alone, until the line leaves its last word.
+  line:3.4,
   circle:4.4,circled:5.75,
   prints:6.4,apart:.64,last:12.16,
   bones:12.8,type:16,
@@ -12,6 +14,9 @@ export const at={
   play:22.4,enter:25.6,
   out:26.7,floor:28.8,end:32
 } as const
+// How much of the note is written. The first words come at a pace one can read
+// along with, the last ones twice as fast.
+export const wrote=(t:number)=>{const x=Math.min(1,Math.max(0,(t-at.note)/(at.noted-at.note)));return x*(.66+.34*x)}
 export const command='Make it snow.'
 // One key every fifth of a second, on the grid of the music.
 export const tap=.2

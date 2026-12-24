@@ -16,7 +16,7 @@ import {Sheets,shot} from './layers.ts'
 import {Live} from './live.ts'
 import {Flakes} from './flakes.ts'
 import {Space,pose,tall,wide} from './space.ts'
-import {at,command,fur,hands,minutes,tap} from './times.ts'
+import {at,command,fur,hands,minutes,tap,wrote} from './times.ts'
 
 // A movement to learn. The note, the first paws, ten pictures of a study, the
 // bones, and then the shot itself, until it snows.
@@ -187,13 +187,13 @@ class Shape{
     const {t,low}=f,{kit,space,red,labels}=this
     this.place(t)
     // The note, the circle and the line.
-    const wrote=sat((t-at.note)/(at.noted-at.note)),dim=smooth(5.6,6.4,t)
+    const dim=smooth(5.6,6.4,t)
     // It is gone before the camera goes in past it, and the line follows.
     const away=this.phone?[4.35,4.85]:[4.6,5.2]
-    this.note.root.visible=t<away[1]+.1;if(t<away[1]+.1)this.note.set(wrote,smooth(away[0],away[1],t))
+    this.note.root.visible=t<away[1]+.1;if(t<away[1]+.1)this.note.set(wrote(t),smooth(away[0],away[1],t))
     const [c0,c1,c2]=this.circle
     // A still shows both circles, with the note.
-    const drawn=low&&t<5?c1:t<at.noted+.05?0:t<4.0?c0*smooth(at.noted+.05,4.0,t):t<at.circled?mix(c0,c1,sat((t-4.0)/1.45)):mix(c1,c2,smooth(at.circled,6.25,t))
+    const drawn=low&&t<5?c1:t<at.line?0:t<4.0?c0*smooth(at.line,4.0,t):t<at.circled?mix(c0,c1,sat((t-4.0)/1.45)):mix(c1,c2,smooth(at.circled,6.25,t))
     red[0].set(drawn,c0*.93*smooth(away[1]-.25,away[1]+.45,t),0,1);red[0].root.visible=drawn>0&&t<9.5
     const u=sat((t-hung(0)+.12)/(hung(count-1)-hung(0)));red[1].set(red[1].length*u,0,0,.9);red[1].root.visible=u>0&&t<17
     // It waits beside him, and runs on to the water when the picture stands.
@@ -201,7 +201,8 @@ class Shape{
     // It warms up like a screen while the last station still ends: a light to walk to.
     const warm=.16*smooth(-1.15,-.55,t)+.84*smooth(-.6,.35,t)
     this.first.set({lit:.92*warm*(1-.9*dim),edge:.25+.35*warm*(1-dim),show:1});this.first.root.visible=t<9
-    labels[0].set(sat((t-1.5)/.8)*(1-(this.phone?smooth(4.4,4.75,t):smooth(5.1,5.5,t))))
+    // One thing after the other: first the note is read, then what it is about.
+    labels[0].set(sat((t-at.noted-.15)/.6)*(1-(this.phone?smooth(4.4,4.75,t):smooth(5.1,5.5,t))))
     // The strands go on to the joints and end in them.
     this.flight.set(t,mix(at.last-1.2,at.type+.2,smooth(at.bones-.1,at.type-.3,t)),t>at.last-lead?1-smooth(at.type-.9,at.type,t):0,.45)
     // Fur: one wave from the fingertips to the shoulders, and on over all of him.
