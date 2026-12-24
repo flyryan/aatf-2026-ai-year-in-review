@@ -48,8 +48,9 @@ test('the word stands still for two seconds, below the print and above the dots'
   assert.equal(lamp(cues.word.clear)<1e-6,true)
   for(const [phone,foot] of [[false,234],[true,313]]){
     const {y,size}=pressed(phone)
-    assert(y-.71*size>foot,'clear of the print')
-    for(const d of dots(phone))assert(d[1]-dotSize(phone)>y,'clear of the dots')
+    // Air on both sides, or the page looks cramped where it matters most.
+    assert(y-.71*size>foot+.12*size,'clear of the print')
+    for(const d of dots(phone))assert(d[1]-dotSize(phone)>y+.15*size,'clear of the dots')
   }
 })
 

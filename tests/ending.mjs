@@ -26,7 +26,7 @@ const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights
 const {make}=await load('/src/ending/open/index.ts')
 const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
 const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts')
-const {fibres}=await load('/src/ending/open/fibres.ts'),{last}=await load('/src/ending/landing/macro.ts')
+const {fibres}=await load('/src/ending/open/fibres.ts'),{last}=await load('/src/ending/landing/macro.ts'),{dots,size:paper}=await load('/src/ending/landing/page.ts')
 const pause=(ms=0)=>new Promise(go=>setTimeout(go,ms))
 const sent=[]
 // A renderer that keeps count and draws nothing.
@@ -124,6 +124,7 @@ test('open begins on the very scale and place of the landing’s last picture',a
     const shape=JSON.parse(read('src/ending/open/shape.json'))[w<h?'tall':'wide'],{x,y,scale}=last(w,h)
     let page;s.group.traverse(o=>{if(o.isMesh&&o.renderOrder===3&&!o.matrixAutoUpdate)page=o});assert.ok(page)
     const seen=(px,py)=>{const p=new T.Vector3(px,py,0).applyMatrix4(page.matrixWorld).project(c);return [(p.x+1)*w/2,(1-p.y)*h/2]}
+    assert.deepEqual([shape.dots,shape.size],[dots(w<h),paper(w<h)],'the landing’s page has changed: run bake.mjs and cut.py of art/ending/open again')
     const [dx,dy]=shape.dots[2],a=seen(dx,dy),b=seen(dx+10,dy),d=seen(dx,dy+10)
     assert.ok(Math.hypot(a[0]-x,a[1]-y)<.02,`${w}x${h}: dot at ${a}, landing at ${[x,y]}`)
     assert.ok(Math.abs(b[0]-a[0]-10*scale)<.02&&Math.abs(b[1]-a[1])<.02&&Math.abs(d[1]-a[1]-10*scale)<.02&&Math.abs(d[0]-a[0])<.02,`${w}x${h} is turned or of another size`)

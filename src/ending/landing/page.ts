@@ -9,11 +9,11 @@ const rubber=(at:number)=>cues.eraser.includes(at)
 export const size=(phone:boolean):Point=>phone?[410,560]:[710,431]
 // The line under the print where "faster." stood a year ago.
 export const line=(phone:boolean)=>phone?{x:38,y:406,size:93}:{x:81,y:350,size:127}
-// The word that went through to this page. It stands a little higher than the
-// place where he points now: his three dots come to lie under its letters.
-export const pressed=(phone:boolean)=>phone?{x:39,y:382,size:86}:{x:87,y:321,size:109}
+// The word that went through to this page, clear of the print above it. His three
+// dots come to lie well under its letters.
+export const pressed=(phone:boolean)=>phone?{x:39,y:391,size:86}:{x:87,y:329,size:109}
 export const dots=(phone:boolean):Point[]=>{
-  const {x,y,size}=line(phone),k=size/127
+  const {x,y:base,size}=line(phone),k=size/127,y=base+26
   return [[x+27*k,y-12*k],[x+82*k,y-11.2*k],[x+138.5*k,y-12.4*k]]
 }
 export const dotSize=(phone:boolean)=>phone?10.4:12.4
