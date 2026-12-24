@@ -22,7 +22,7 @@ for(const side of [-1,1])for(let i=0;i<=165;i++){
 }
 walk.closePath()
 
-function landscape(grass:HTMLImageElement,snow:boolean){
+function* landscape(grass:HTMLImageElement,snow:boolean){
   const c=sheet(w,h-456)
   c.translate(0,-456)
   const rock=snow?tint(c,237,548,282,673,'#677b8e','#475674','#243d54'):tint(c,237,548,282,673,'#b99163','#816042','#496073')
@@ -44,6 +44,7 @@ function landscape(grass:HTMLImageElement,snow:boolean){
   // depth of each surface strip. The winter surface keeps the same relief.
   if(!snow){
     for(let y=497;y<704;y+=2){
+      if(y%16===1)yield
       const z=f*height/(y-hy)
       const k=size(z)*10
       const sy=mod(z,10)*.097*grass.height
@@ -59,11 +60,13 @@ function landscape(grass:HTMLImageElement,snow:boolean){
     snow?'#ecfaffae':'#dec45b9b')
   if(snow)paint(c,coastline,null,9,'#e8f7ff')
   for(let j=0;j<1200;j++){
+    if(j%300===0)yield
     const x=rand(j+.21)*810+245,y=rand(j+99.2)*215+490
     const k=(y-435)*.018
     const col=snow?(j%3?'#48688929':'#ffffff6b'):(j%3?'#7b5a1b47':'#ffef9a8d')
     oval(c,x,y,(1+rand(j+53)*5)*k,k*(.065+rand(j+.17)*.346),col,-.16)
   }
+  yield
   if(snow){
     for(let j=0;j<18;j++){
       const x=rand(j+46)*720+261,y=510+rand(j+.47)*210,d=(y-454)*.12
@@ -76,6 +79,7 @@ function landscape(grass:HTMLImageElement,snow:boolean){
   paint(c,walk,snow?tint(c,0,558,0,700,'#95adbe','#c1d5db','#93aebf','#b0c8d5'):
     tint(c,0,558,0,700,'#c48c59','#ffedc3','#eec791','#eaccab'),snow?4:2,snow?'#eff8ff':'#9e763f')
   for(let j=0;j<650;j++){
+    if(j%325===0)yield
     const z=10+17*rand(j+10.2),s=j%2?-1:1
     const [x,y]=ground(pathX(z)+s*widthAt(z)*rand(j+1.32),z)
     oval(c,x,y,(.01+.068*rand(j+.53))*size(z),.01*size(z),
@@ -120,10 +124,11 @@ function barrier(c:C,frost:number){
   }
 }
 
-function poppies(){
+function* poppies(){
   const c=sheet(w,202)
   c.translate(0,-498)
   for(let i=0;i<1840;i++){
+    if(i%184===0)yield
     const z=40-i/55+4*rand(i+.31),x=cliff(z)+rand(i+.381)*21
     if(Math.abs(x-pathX(z))<widthAt(z)*.993||z>26.4&&Math.abs(x)<3.5)continue
     const [u,v]=ground(x,z)
@@ -300,32 +305,45 @@ function settled(c:C,depth:number,night:number,theta:number){
 }
 
 export type Scenery={coast:HTMLImageElement,plaster:HTMLImageElement,meadow:HTMLImageElement}
+// The parts that stand still. They take longer than a frame, so the film
+// draws them ahead a piece at a time.
+export function* still(art:Scenery){
+  const flowers=yield* poppies()
+  const day=yield* landscape(art.meadow,false)
+  const drifts=yield* landscape(art.meadow,true)
+  yield
+  const disc=moon()
+  yield
+  return {flowers,day,drifts,moon:disc,blanket:accumulation()}
+}
+type Still=ReturnType<typeof still> extends Generator<void,infer T>?T:never
+function whole<T>(work:Generator<void,T>){
+  let step=work.next()
+  while(!step.done)step=work.next()
+  return step.value
+}
 export class Postcard{
   private c=sheet(w,h)
   private tower=sheet(528,582)
   private roof=sheet(256,402)
-  private flowers=poppies()
-  private day:HTMLCanvasElement
-  private drifts:HTMLCanvasElement
-  private moon=moon()
-  private blanket=accumulation()
-  constructor(private art:Scenery){
-    this.day=landscape(art.meadow,false)
-    this.drifts=landscape(art.meadow,true)
+  private art:Scenery
+  private set:Still
+  constructor(art:Scenery,set=whole(still(art))){
+    this.art=art;this.set=set
     this.tower.translate(264-centre,0)
     this.roof.translate(-508,-175)
   }
   frame(t:number){
-    const {c,tower,roof,art}=this
+    const {c,tower,roof,art,set}=this
     const night=ease(4.5,6.95,t)
     const depth=ease(5.34,7.99,t)
     const angle=-.81-t*.763-.23*ease(4.66,6.64,t)
-    sky(c,art.coast,this.moon,t,night)
+    sky(c,art.coast,set.moon,t,night)
     if(depth<1){
-      c.drawImage(this.day,0,456)
-      c.save();c.globalAlpha=1-ease(.29,.83,depth);c.drawImage(this.flowers,0,498);c.restore()
+      c.drawImage(set.day,0,456)
+      c.save();c.globalAlpha=1-ease(.29,.83,depth);c.drawImage(set.flowers,0,498);c.restore()
     }
-    this.blanket(c,this.drifts,depth)
+    set.blanket(c,set.drifts,depth)
     barrier(c,depth)
     flurry(c,t,false)
     tower.clearRect(centre-264,0,528,582)
