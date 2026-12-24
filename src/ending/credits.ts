@@ -199,6 +199,8 @@ export class Credits{
     for(const p of wanted)if(!p.ready){
       const next=(p.steps??=this.build(p)).next()
       if(!next.done)return next.value
+      // Built, but does its art fit this shape? That is the next step.
+      if((p as Place).ready)return 'work'
     }else if(!this.fits(p)){
       const {width:w,height:h}=this.canvas,left=p.station!.turn!(w,h)
       if(left)return left

@@ -252,6 +252,16 @@ test('a jump builds what is seen first, by itself, and says when it is there',as
   // One that can't be built holds nobody up.
   const lost=player();lost.build=function*(){yield 'work'};film.credits=lost;film.last=start+landing+20;await film.hurry();assert.ok(!film.there())
 })
+test('a tablet turned while the film stands still gets the other art, and the page is told',async()=>{
+  const c=player(),log={},said=[],build=c.build;let shape='',work=0
+  const turn=(w,h)=>{const now=w<h?'tall':'wide';if(shape===now)return;work++;if(work%3===0)shape=now;return work%2?'wait':'work'}
+  c.build=function(p){return build.call(this,p,fake(log,{turn}))}
+  // The last station of all: after it nothing else is left to do.
+  const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,last:start+landing+at.dawn+8,screen:{dispatchEvent:e=>said.push(e.type)},page:{},stage:{}})
+  await film.hurry();assert.deepEqual(said,['backdropready']);assert.ok(film.there());assert.equal(shape,'wide')
+  c.canvas={dataset:{},width:720,height:1280};assert.ok(!film.there());await film.hurry()
+  assert.equal(said.length,2);assert.ok(film.there());assert.equal(shape,'tall')
+})
 test('a visit has the hall to itself until the film goes on',async()=>{
   const c=player(),log={},old={};c.places[8].steps=c.build(c.places[8],fake(old));await run(c.places[8].steps)
   let steps=0;const v=await c.visit(fake(log),()=>steps++);assert.ok(steps>5);assert.equal(old.gone,1)

@@ -104,6 +104,15 @@ export const make:Make=(kit:Kit):Station=>{
       const c=kit.renderer.domElement,kind=kindOf(c.width===300&&c.height===150?innerWidth/innerHeight:c.width/c.height)
       yield* load(kind);show(kind)
     },
+    // Somebody turned the tablet: the same morning, painted for the other shape.
+    turn(w,h){
+      const kind=kindOf(w/h)
+      if(sets.has(kind)||!page||gone)return
+      if(wanted!==kind){wanted=kind;more=load(kind)}
+      const next=more!.next()
+      if(!next.done)return next.value
+      more=undefined;wanted=undefined;return 'work'
+    },
     view({t,w,h}:Frame):View{
       const phone=w/h<1,position:[number,number,number]=[0,phone?3.9:3.3,5.6],fov=phone?58:42,g=Math.tan(fov*Math.PI/360)
       const [x,y]=third(Math.min(t,2.4),w,h),X=(x*2-1)*g*w/h,Y=(1-2*y)*g
