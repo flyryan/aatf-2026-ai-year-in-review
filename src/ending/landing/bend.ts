@@ -18,18 +18,48 @@ vec2 flat_(vec2 p){
 void main(){
   vec2 p=(flat_(from+vec2(uv.x,1.-uv.y)*span)-at.xy)/at.zw,a=vec2(.38,.92)*texel*spread,b=vec2(-a.y*texel.x/texel.y,a.x*texel.y/texel.x);
   vec3 c=(texture(film,p+a).rgb+texture(film,p-a).rgb+texture(film,p+b).rgb+texture(film,p-b).rgb)*.25;
-  vec2 e=min(p,1.-p)/max(fwidth(p),vec2(1e-6))+.5;
-  color=vec4(mix(vec3(.0078,.0235,.0471),c,clamp(min(e.x,e.y),0.,1.)),1.);
+  // Dark above and below it. At the sides its last column goes on under the frame.
+  color=vec4(mix(vec3(.0078,.0235,.0471),c,clamp(min(p.y,1.-p.y)/max(fwidth(p.y),1e-6)+.5,0.,1.)),1.);
 }`
 type Bounds={left:number,right:number,top:number,bottom:number}
 type Rect={x:number,y:number,w:number,h:number}
+type Draw=(seconds:number,w:number,h:number)=>HTMLCanvasElement
+type Shown={slot:number,w:number,h:number}
 type Project=(doc:unknown,bounds:Bounds,zoom:number,bow:number,focus:number,w:number,h:number)=>{image:HTMLCanvasElement,W:number,H:number,left:number,top:number,scale:number}
+
+// The film's last picture lies on the tube, whatever it is. Its scene runs on for
+// so many seconds of its own, ever slower, and stands still before it would begin
+// to leave for the next story.
+const runs=.75,stops=3*runs
+export const second=(t:number)=>t>=stops?runs:runs*(1-(1-t/stops)**3)
+// So many pictures a second the tube shows while the film plays live, and the
+// last one of them.
+export const rate=30,resting=Math.ceil(stops*rate)
+// What to do for one frame at second t, if the card holds `held` and the film's
+// canvas `drawn`: draw the film, or send what is drawn. Both only at the start.
+export function plan(t:number,w:number,h:number,held?:Shown,drawn?:Shown){
+  const is=(k:Shown|undefined,n:number)=>!!k&&k.slot===n&&k.w===w&&k.h===h,due=Math.min(resting,Math.round(t*rate))
+  // The clock is never quite even. The next picture is drawn before its turn
+  // comes, as long as the one on the tube isn't older than a picture lasts.
+  const slot=held&&held.slot===due-1&&!is(drawn,due)&&t*rate-held.slot<.9?due-1:due
+  if(held?.slot!==slot)return {slot,draw:is(drawn,slot)?undefined:slot,send:true}
+  // The same picture in another size has time until the next frame.
+  if(!is(held,slot))return is(drawn,slot)?{slot,draw:undefined,send:true}:{slot,draw:slot,send:false}
+  return {slot,draw:slot===resting||is(drawn,slot+1)?undefined:slot+1,send:false}
+}
 
 export class Bend{
   private film?:Texture
+  private held?:Shown
+  private drawn?:Shown
+  private frame?:HTMLCanvasElement
+  // While the film plays, one frame draws the next picture of the tube and the
+  // following one sends it to the card. A jump, a pause and a render do both at
+  // once, for exactly their own second. Camera, room and light know nothing of it.
+  live=false
   // What stands on the tube, and where: the film's frame in room units. Without
   // it the film's own passes do the work.
-  showing?:{frame:HTMLCanvasElement,at:Rect,x:number,y:number}
+  private showing?:{at:Rect,x:number,y:number,w:number,h:number}
   constructor(private glass:Glass){}
   compile(){this.glass.compile('bent',bent)}
   // The only step of the film's tube that is replaced.
@@ -37,25 +67,37 @@ export class Bend{
     const own=tube as unknown as {project:Project},before=own.project
     own.project=(doc,bounds,zoom,bow,focus,w,h)=>this.showing?this.project(bounds,zoom,bow,w,h):before.call(tube,doc,bounds,zoom,bow,focus,w,h)
   }
+  show(film:Draw,t:number,w:number,h:number,at:Rect,x:number,y:number){
+    const {gl}=this.glass
+    if(!this.film){
+      this.film={texture:gl.createTexture()!}
+      gl.bindTexture(gl.TEXTURE_2D,this.film.texture)
+      for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)
+    }
+    // Somebody else may have used the film's canvas in between.
+    if(this.frame?.width!==this.drawn?.w||this.frame?.height!==this.drawn?.h)this.drawn=undefined
+    const now=Math.min(resting,Math.round(t*rate)),{slot,draw,send}=this.live?plan(t,w,h,this.held,this.drawn):{slot:now,draw:now,send:true}
+    if(draw!==undefined){this.frame=film(second(this.live?draw/rate:t),w,h);this.drawn={slot:draw,w,h}}
+    if(send){
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.film.texture)
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,this.frame!)
+      this.held={slot,w,h}
+    }
+    this.showing={at,x,y,w:this.held!.w,h:this.held!.h}
+  }
+  hide(){this.showing=undefined}
   private project(bounds:Bounds,zoom:number,bow:number,w:number,h:number){
-    const {frame,at,x,y}=this.showing!,{gl}=this.glass
+    const {at,x,y,w:fw,h:fh}=this.showing!,{gl}=this.glass
     // Whole pixels of the screen, so nothing is sampled twice.
     const L=Math.floor(Math.max(256,bounds.left)*zoom+x),T=Math.floor(Math.max(92,bounds.top)*zoom+y)
     const W=Math.min(w+96,Math.ceil(Math.min(544,bounds.right)*zoom+x)-L),H=Math.min(h+96,Math.ceil(Math.min(348,bounds.bottom)*zoom+y)-T)
     const left=(L-x)/zoom,top=(T-y)/zoom
     this.glass.size(w+96,h+96)
     gl.viewport(0,h+96-H,W,H)
-    if(!this.film){
-      this.film={texture:gl.createTexture()!}
-      gl.bindTexture(gl.TEXTURE_2D,this.film.texture)
-      for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)
-    }
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.film.texture)
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,frame)
     // How many pixels of the film fall on one of the screen.
-    const less=frame.width/(at.w*zoom)
-    this.glass.use('bent',{film:this.film,from:[left,top],span:[W/zoom,H/zoom],at:[at.x,at.y,at.w,at.h],texel:[1/frame.width,1/frame.height],bow,spread:.42*Math.sqrt(Math.max(0,less*less-1))})
+    const less=fw/(at.w*zoom)
+    this.glass.use('bent',{film:this.film!,from:[left,top],span:[W/zoom,H/zoom],at:[at.x,at.y,at.w,at.h],texel:[1/fw,1/fh],bow,spread:.42*Math.sqrt(Math.max(0,less*less-1))})
     this.glass.fill()
     return {image:this.glass.canvas,W,H,left,top,scale:zoom}
   }

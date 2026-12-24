@@ -60,6 +60,11 @@ function bloom(c:C,x:number,y:number,rx:number,ry:number,...colors:string[]){
   c.fillStyle=stops(c.createRadialGradient(0,0,0,0,0,1),colors);c.fillRect(-60,-60,120,120)
   c.restore()
 }
+// The larger of two, without a corner where they change over.
+function most(a:number,b:number,soft:number){
+  const near=Math.max(0,1-Math.abs(a-b)/soft)
+  return Math.max(a,b)+near*near*soft/4
+}
 export class Room{
   private face?:C
   private tube=new Tube()
@@ -88,14 +93,22 @@ export class Room{
     const s=(t-cues.lampOn)/(cues.page.leave+.4-cues.lampOn),u=Math.max(0,Math.min(1,s))
     return between(from,rest,1-(1-u)**2.6)
   }
-  // The news fills the frame, then the frame turns out to be a tube.
+  // The film's last picture fills the frame, then the frame turns out to be a tube.
+  // As long as nothing is bent it lies on the screen pixel for pixel.
   private news(w:number,h:number,t:number,view:{left:number,top:number,right:number,bottom:number},bow:number){
-    const left=Math.max(261,view.left-14*bow),right=Math.min(537,view.right+14*bow)
-    const top=Math.max(100,view.top-23*bow),bottom=Math.min(340,view.bottom+23*bow)
-    const W=right-left,H=bottom-top,k=Math.max(W/w,H/h),width=w*k,height=h*k
-    // What is cut off falls away where nobody looks.
-    const fx=ease(.3,2.6,t)*(w<h?0:.16)+.5,fy=mix(.5,.62,ease(.3,2.6,t))
-    return {x:left-(width-W)*fx,y:top-(height-H)*fy,w:width,h:height}
+    if(w/h<1.01){
+      // Upright, the glass takes a piece from the middle, below the headline.
+      const top=Math.max(100,view.top+3-26*bow),bottom=Math.min(340,view.bottom-3+26*bow)
+      const left=most(261,view.left+3,16),width=-most(-276,view.left-view.right+6,40),height=width*h/w
+      return {x:left,y:top-(height-bottom+top)*mix(.5,.62,ease(.3,2.6,t)),w:width,h:height}
+    }
+    // Wide, it stays on the screen until the edge of the glass comes in, and from
+    // there on it stays on the glass. All of it is there, as an old monitor shows a
+    // wide film: with a dark strip above and below. The headline keeps its distance
+    // from the edge, and what little falls off is on the right.
+    const a=w/h,across=290+30*Math.max(0,Math.min(1,(a-1.8)/.55))
+    const width=-most(-across,view.left-view.right+6,40),height=width/a
+    return {x:most(294-.058*across,view.left+3,16),y:most(middle.y-across/a/2,view.top+3,16),w:width,h:height}
   }
   draw(c:C,w:number,h:number,t:number,camera:DOMMatrix,zoom:number,low:boolean,film?:(seconds:number,w:number,h:number)=>HTMLCanvasElement){
     const tall=w/h<1.01,at=world[tall?'tall':'wide'],back=t>=cues.window
@@ -118,13 +131,13 @@ export class Room{
     }
     else if(film){
       const r=this.news(w,h,t,{left,top,right,bottom},u),share=r.w*zoom/w,s=share>.52?1:.5
-      const frame=film(t,Math.round(w*s),Math.round(h*s))
-      this.doc.show=(g,put)=>{put(r);g.drawImage(frame,0,0,1,1)}
-      if(this.bend){const m=c.getTransform();this.bend.showing={frame,at:r,x:m.e,y:m.f}}
+      const W=Math.round(w*s),H=Math.round(h*s)
+      if(this.bend){const m=c.getTransform();this.bend.show(film,t,W,H,r,m.e,m.f)}
+      else{const frame=film(t,W,H);this.doc.show=(g,put)=>{put(r);g.drawImage(frame,0,0,1,1)}}
     }
     // A hair of focus keeps the tube from holding one frame for good.
     this.tube.draw(c,this.doc as unknown as Article,{left,right,top,bottom},zoom,w,h,u,1e-6,ease(.3,3.1,back?9:t))
-    if(this.bend)this.bend.showing=undefined
+    this.bend?.hide()
     this.glow(c,t,back)
     c.restore()
   }

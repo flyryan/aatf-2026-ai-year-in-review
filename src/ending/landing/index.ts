@@ -3,7 +3,8 @@ import {source} from '../../overture/plates.ts'
 import {guard} from '../../overture/kept.ts'
 import type {Step} from '../../overture/shaders.ts'
 import type {MakeLanding,LandingFilm,LandingKit} from '../station.ts'
-import {landing as lasts} from '../timing.ts'
+import times from '../../previously/times.json' with {type:'json'}
+import {landing as lasts,start} from '../timing.ts'
 import {cues,lamp} from './times.ts'
 import {Page,above,dot,dotSize,dots,forgetDots,prepareDots,size,specks} from './page.ts'
 import {drawHand,hand} from './hand.ts'
@@ -20,8 +21,9 @@ import {Bend} from './bend.ts'
 
 export const files={
   room:'ending/landing/room.webp',tall:'ending/landing/near.webp',near:'ending/landing/near.webp',empty:'may/empty-keys.webp',photo:'previously/happy-new-year.jpg',
-  // His head in the film's first picture, which is what the tube shows here.
-  face:'overture/head.webp',
+  // The large painting in the film's last scene, unpacked for the tube. It goes with
+  // that scene: another last scene names its own here.
+  news:'december/universe.webp',
   desk:'overture/desk.webp',stock:'overture/stock.webp',crest:'brand/aatf.webp',
   night:'ending/landing/window.webp',him:'ending/landing/him.webp',lit:'ending/landing/key.webp',eyes:'ending/landing/eyes.webp',lids:'ending/landing/lids.webp',
   eyeMap:'ending/landing/eye-map.webp',panes:'ending/landing/panes.webp',parts:'ending/landing/parts.webp',shadow:'ending/landing/shadow.webp',arm:'ending/landing/tap-arm.webp',behind:'ending/landing/tap-back.webp'
@@ -30,6 +32,8 @@ type Name=keyof typeof files
 
 // There is one landing at a time, and the page tells it when the graphics go.
 let here:Film|undefined,listening=false
+// Somebody takes the pictures one by one, and each has to be exact.
+const exact=typeof location!=='undefined'&&new URLSearchParams(location.search).has('capture')
 function listen(){
   if(listening)return
   listening=true;guard(()=>here?.lost(),()=>here?.back())
@@ -51,6 +55,8 @@ class Film implements LandingFilm{
   private watching?:ReturnType<typeof setTimeout>
   private gone=false
   private again?:Generator<Step>
+  private seen={t:-1,at:-1e9}
+  private resting?:ReturnType<typeof setTimeout>
   constructor(private kit:LandingKit){this.c=kit.canvas.getContext('2d',{alpha:false})!;here=this;listen()}
   // Safari stopped its graphics process: everything painted ahead is empty. The
   // frames themselves rebuild it, a few steps in each.
@@ -60,7 +66,10 @@ class Film implements LandingFilm{
     this.glass.dispose();forgetPaws();forgetHead();forgetWax();forgetDots();this.phone=undefined
     this.again=this.prepare()
   }
-  *prepare():Generator<Step>{
+  // Whoever stops in the middle gets everything back.
+  *prepare():Generator<Step>{yield* this.building=this.build()}
+  private building?:Generator<Step>
+  private *build():Generator<Step>{
     const glass=this.glass=new Glass()
     this.rake=new Rake(glass);this.macro=new Macro(glass);this.bend=new Bend(glass);this.window=new Window(glass)
     this.rake.compile();yield 'work'
@@ -85,11 +94,11 @@ class Film implements LandingFilm{
     yield* shadows();yield* turnHead(a.shadow)
     yield* this.window.prepare(a as unknown as WindowArt)
     for(const name of ['rake','paper','bent',...this.window.programs])while(!this.glass.ready(name))yield 'wait'
-    yield* this.unpacked.open(this.plates(this.phone!))
+    yield* this.unpacked.open(this.plates(this.phone!),[this.art.arm,this.art.behind])
     yield* this.proof()
     this.ready=true
   }
-  private plates(phone:boolean){const a=this.art;return [phone?a.tall:a.room,a.near,a.empty,a.desk,a.arm,a.behind,a.photo,a.face]}
+  private plates(phone:boolean){const a=this.art;return [phone?a.tall:a.room,a.near,a.empty,a.desk,a.arm,a.behind,a.photo,a.news]}
   // The credits need the memory. While the landing isn't on, its paintings are
   // packed up again, and come back one strip a frame when somebody returns.
   private watch(){
@@ -99,7 +108,7 @@ class Film implements LandingFilm{
       if(this.gone)return
       if(this.kit.canvas.hidden)this.unpacked.close();else this.watch()
     },6000)
-    if(this.unpacked.empty)this.filling=this.unpacked.open(this.plates(this.phone!))
+    if(this.unpacked.empty)this.filling=this.unpacked.open(this.plates(this.phone!),[this.art.arm,this.art.behind])
   }
   // Every shader draws once where nobody sees it. The first time takes longest.
   private *proof():Generator<Step>{
@@ -128,6 +137,7 @@ class Film implements LandingFilm{
       while(performance.now()-start<10){const step=this.again.next();if(step.done){this.again=undefined;break}if(step.value==='wait')break}
     }
     if(!this.ready)return
+    this.bend.live=!low&&this.playing(t)
     this.watch();if(this.filling?.next().done)this.filling=undefined
     t=Math.max(0,Math.min(lasts,t))
     if(low)t=still(t)
@@ -137,6 +147,23 @@ class Film implements LandingFilm{
     if(t>=cues.window&&t<cues.lampOn)this.window.draw(c,w,h,t,low)
     else this.desk(c,w,h,t,low)
     c.restore()
+  }
+  // The last news goes on where the film stopped, on the live player's clock.
+  private news=(t:number,w:number,h:number)=>this.kit.film(times.lead+start+t,w,h)
+  // Whether this is the next frame of a film that runs. While the film is on the
+  // tube, the last frame before a pause is drawn once more, for its own second.
+  private playing(t:number){
+    const at=performance.now(),{t:before,at:then}=this.seen,runs=!exact&&at-then<100&&t>before&&t-before<.1
+    this.seen={t,at}
+    if(runs&&t<cues.room.overhead&&!this.resting)this.rest()
+    return runs
+  }
+  private rest(){
+    this.resting=setTimeout(()=>{
+      this.resting=undefined
+      if(this.gone||this.kit.canvas.hidden)return
+      if(performance.now()-this.seen.at<90)this.rest();else if(this.bend.live)this.frameAt(this.seen.t,false)
+    },100)
   }
   // Room and page are one place and one camera, as at 0:23.
   private desk(c:C,w:number,h:number,t:number,low:boolean){
@@ -163,7 +190,7 @@ class Film implements LandingFilm{
       const px=mix(w/2+(target.x-eye.x)*eye.k,there.x,pan),py=mix(h/2+(target.y-eye.y)*eye.k,there.y,pan)
       camera=new DOMMatrix().translate(px,py).multiply(new DOMMatrix([mix(k,overhead.a,angle),overhead.b*angle,overhead.c*angle,mix(k,overhead.d,angle),0,0])).translate(-target.x,-target.y)
     }
-    if(pan<1)room.draw(c,w,h,t,camera,eye.k,low,this.kit.film)
+    if(pan<1)room.draw(c,w,h,t,camera,eye.k,low,this.news)
     if(back||t>cues.room.wide*.45){
       const at=pan<1?camera.multiply(book):paper
       c.save()
@@ -253,9 +280,10 @@ class Film implements LandingFilm{
     c.restore()
   }
   dispose(){
+    this.building?.return(undefined);this.filling?.return(undefined)
     this.glass?.dispose()
     this.gone=true;if(here===this)here=undefined
-    clearTimeout(this.watching);this.unpacked.close()
+    clearTimeout(this.watching);clearTimeout(this.resting);this.unpacked.close()
     for(const c of [this.kit.canvas])c.width=c.width
   }
 }

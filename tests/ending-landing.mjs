@@ -63,6 +63,37 @@ test('one shader takes the glass back to the flat picture that the film bends',a
   }
 })
 
+test('while the film plays, a frame draws the picture on the tube or sends it, and never both',async()=>{
+  const {plan,rate,resting}=await load('/src/ending/landing/bend.ts')
+  for(const [hz,uneven] of [[60,0],[60,.003],[120,.002],[24,0]]){
+    let held,drawn,both=0,n=0,late=0
+    for(let t=0,i=0;t<9;t=++i/hz+uneven*Math.sin(i*2.7)){
+      const w=t<3?1844:922,h=t<3?1383:692,p=plan(t,w,h,held,drawn)
+      if(p.draw!==undefined)drawn={slot:p.draw,w,h}
+      if(p.send){assert.deepEqual(drawn,{slot:p.slot,w,h});held=drawn}
+      // What stands on the tube is never as much as one picture off.
+      assert(Math.abs(held.slot/rate-Math.min(t,resting/rate))<.95/rate)
+      if(p.send&&p.draw!==undefined)both++;n++
+      if(t>3.2&&(p.draw!==undefined||p.send))late++
+    }
+    // Only the first frame. And a picture that stands still costs nothing more.
+    if(hz>=60)assert(both<=1,both+' of '+n+' at '+hz)
+    assert.equal(late,0)
+  }
+})
+
+test('the last scene goes on at its own pace, slows down and stands still on the tube',async()=>{
+  const {second,rate,resting}=await load('/src/ending/landing/bend.ts')
+  assert.equal(second(0),0)
+  assert(Math.abs(second(1/60)*60-1)<.02)
+  let pace=1
+  for(let t=0;t<9;t+=1/60){
+    const now=(second(t+1/60)-second(t))*60
+    assert(now>=0&&now<=pace+1e-9);pace=now
+  }
+  assert.equal(second(resting/rate),second(9))
+})
+
 test('the last picture has the dot and its line inside every frame',async()=>{
   const {last,reach}=await load('/src/ending/landing/macro.ts')
   assert(Math.abs(reach(cues.end)-2.3)<1e-9);assert.equal(reach(cues.line),0)

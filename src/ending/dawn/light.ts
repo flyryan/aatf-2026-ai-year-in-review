@@ -87,8 +87,9 @@ void main(){
   vec2 f=flat1(p);
   float r=length((p-vec2(399.,221.))/vec2(125.,104.));
   float on=smoothstep(0.,1.,wakes*2.-r*.95),full=smoothstep(0.,1.,wakes);
+  // Read outside of the branch, or its border shows as a grey line in Safari.
+  vec3 page=pic(tube,f,tubeBox).rgb;
   if(g>0.&&wakes>0.){
-    vec3 page=pic(tube,f,tubeBox).rgb;
     // Nothing stands in the picture yet. Only the morning falls into it.
     vec2 e=(f-empty.xy)/empty.zw;float in1=step(0.,e.x)*step(e.x,1.)*step(0.,e.y)*step(e.y,1.);
     float m=warm*1.35-.12,across=e.x+.42*e.y;

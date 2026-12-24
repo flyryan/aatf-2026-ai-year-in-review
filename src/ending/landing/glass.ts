@@ -1,4 +1,5 @@
 import type {Step} from '../../overture/shaders.ts'
+import {cut,whole} from './slice.ts'
 
 // A small WebGL canvas of its own for the light of the landing: the raking
 // light on the page, the window, the fireworks. One canvas, a few programs.
@@ -16,7 +17,6 @@ export class Glass{
   private corners:WebGLBuffer
   private square?:WebGLBuffer
   private filled=false
-  private gone=false
   constructor(){
     this.canvas.width=this.canvas.height=2
     const gl=this.canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true})
@@ -61,18 +61,17 @@ export class Glass{
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     yield 'work'
-    for(let y=0;y<h;y+=rows){
-      const n=Math.min(rows,h-y)
-      if(data){
-        bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,w,n,gl.RGBA,gl.UNSIGNED_BYTE,data.data.subarray(y*w*4,(y+n)*w*4))
-      }else{
-        const now:{strip?:ImageBitmap,failed?:unknown}={}
-        createImageBitmap(image as HTMLImageElement,0,y,w,n).then(b=>{if(this.gone)b.close();else now.strip=b},e=>{now.failed=e??Error('strip')})
-        while(!now.strip){if(now.failed)throw now.failed;yield 'wait'}
-        bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,now.strip);now.strip.close()
+    const all=data?undefined:yield* whole(image as HTMLImageElement)
+    try{
+      for(let y=0;y<h;y+=rows){
+        const n=Math.min(rows,h-y)
+        if(all){
+          const strip=yield* cut(all,y,w,n)
+          bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,strip);strip.close()
+        }else{bind();gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,w,n,gl.RGBA,gl.UNSIGNED_BYTE,data!.data.subarray(y*w*4,(y+n)*w*4))}
+        yield 'work'
       }
-      yield 'work'
-    }
+    }finally{all?.close()}
     bind();gl.generateMipmap(gl.TEXTURE_2D);yield 'work'
     return {texture}
   }
@@ -121,5 +120,5 @@ export class Glass{
     if(mode==='none'){gl.disable(gl.BLEND);return}
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,mode==='add'?gl.ONE:gl.ONE_MINUS_SRC_ALPHA)
   }
-  dispose(){this.gone=true;this.gl.getExtension('WEBGL_lose_context')?.loseContext();this.canvas.width=this.canvas.height=1}
+  dispose(){this.gl.getExtension('WEBGL_lose_context')?.loseContext();this.canvas.width=this.canvas.height=1}
 }

@@ -154,13 +154,14 @@ vec2 back(vec2 p){
 }
 vec4 skin(vec2 q){
   vec4 c=texture(him,q);c.rgb/=max(c.a,.004);
-  vec2 e=(q-cut.xy)/(cut.zw-cut.xy);
+  // Asked for here, outside of the branch: at its border the card can't tell how
+  // fast a place moves, takes the smallest copy and draws a grey line.
+  vec2 grow=1./(cut.zw-cut.xy),e=(q-cut.xy)*grow,qx=dFdx(q),qy=dFdy(q),ex=qx*grow,ey=qy*grow;
   if(all(greaterThan(e,vec2(0.)))&&all(lessThan(e,vec2(1.)))){
-    vec2 grow=vec2(1.)/(cut.zw-cut.xy);
-    vec4 m=texture(eyeMap,e);                       // opening, iris, lids
-    vec3 white=texture(eyes,e).rgb,o=c.rgb;
-    vec2 s=e-iris*grow;vec4 n=texture(eyeMap,s);
-    vec3 painted=texture(him,q-iris).rgb;
+    vec4 m=textureGrad(eyeMap,e,ex,ey);                       // opening, iris, lids
+    vec3 white=textureGrad(eyes,e,ex,ey).rgb,o=c.rgb;
+    vec2 s=e-iris*grow;vec4 n=textureGrad(eyeMap,s,ex,ey);
+    vec3 painted=textureGrad(him,q-iris,qx,qy).rgb;
     // At night his irises are nearly black, but for the fine line of gold.
     painted*=mix(.50,1.,smoothstep(.52,.80,max(painted.r,max(painted.g,painted.b))));
     // What the lid covered of the iris is dark.
@@ -176,7 +177,7 @@ vec4 skin(vec2 q){
     vec3 eye=mix(mix(o,white,smoothstep(.0,.5,m.g)*(1.-inside)),open,inside);
     // The lid comes down over it.
     vec2 l=(q-vec2(.321,.349))/vec2(.044,.0385);float line=mix(-1.25,1.02,min(1.,blink*1.08))+.30*l.x*l.x*(1.-blink*1.6);
-    vec3 shut=texture(lids,e).rgb,fold=mix(shut,texture(lids,e-vec2(0.,(blink<.9?.02:0.))).rgb,.5);
+    vec3 shut=textureGrad(lids,e,ex,ey).rgb,fold=mix(shut,textureGrad(lids,e-vec2(0.,(blink<.9?.02:0.)),ex,ey).rgb,.5);
     float covered=smoothstep(.07,-.07,l.y-line)*inside;
     vec3 falling=mix(eye,fold,covered);
     falling=mix(falling,vec3(.05,.035,.035),inside*smoothstep(.17,.05,abs(l.y-line))*step(.02,blink));
@@ -195,8 +196,8 @@ void main(){
     // Only a breath of him on the pane.
     vec4 c=texture(him,q,2.);float k=texture(key,q).r;
     // It blinks when he does.
-    vec2 e=(q-cut.xy)/(cut.zw-cut.xy);
-    if(all(greaterThan(e,vec2(0.)))&&all(lessThan(e,vec2(1.))))c.rgb=mix(c.rgb,texture(lids,e,1.).rgb,texture(eyeMap,e).b*smoothstep(.25,.85,blink));
+    vec2 grow=1./(cut.zw-cut.xy),e=(q-cut.xy)*grow,ex=dFdx(q)*grow,ey=dFdy(q)*grow;
+    if(all(greaterThan(e,vec2(0.)))&&all(lessThan(e,vec2(1.))))c.rgb=mix(c.rgb,textureGrad(lids,e,ex*2.,ey*2.).rgb,textureGrad(eyeMap,e,ex,ey).b*smoothstep(.25,.85,blink));
     vec2 r=(px-room.xy)/room.z;
     color=vec4(c.rgb*(vec3(.30,.38,.52)+light*k*1.5)*strength*texture(panes,r).g,0.);return;
   }
