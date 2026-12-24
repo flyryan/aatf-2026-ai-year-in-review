@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
 import {banks,onPanel,toggle} from '../src/june/relay.ts'
 import {bench,stations,joint,rigAt,dieHeight,pinLength,insert,sharedCode,socket} from '../src/june/pins.ts'
-import {capitals,spin,project,radius} from '../src/june/earth.ts'
+import {capitals,spin,project,radius,earth} from '../src/june/earth.ts'
 import {patches,tileAt} from '../src/june/shell.ts'
 import {recording,decoded,sentenceLayout,windmillTime} from '../src/june/recording.ts'
 import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,deskAt,onDesk,yardCues,driver,
@@ -523,5 +523,22 @@ test('The yard’s paintings keep their briefs, and its layers fit the camera th
     if(plates[name])assert.deepEqual([width,height],[2560,plates[name]])
     // Only the three skies fill their frame. The rest are cut out.
     assert.equal(hasAlpha,!/dawn|noon|dusk/.test(name),name)
+  }
+})
+
+// Nine hundred dots, one by one under the outline of the land, cost Safari
+// more than the rest of the scene together.
+test('The dots on the globe are laid down in one go for each colour',t=>{
+  const previous={document:globalThis.document,Path2D:globalThis.Path2D}
+  t.after(()=>{for(const [k,v] of Object.entries(previous))if(v===undefined)delete globalThis[k];else globalThis[k]=v})
+  globalThis.Path2D=class{dots=0;rect(){this.dots++}moveTo(){}lineTo(){}closePath(){}ellipse(){}bezierCurveTo(){}}
+  const pen=seen=>new Proxy({globalAlpha:1,canvas:{}},{get:(o,k)=>k in o?o[k]:(...a)=>{seen?.(k,a);return k.startsWith('create')?{addColorStop(){}}:undefined}})
+  globalThis.document={createElement:()=>({getContext:()=>pen()})}
+  for(const time of [80,82,90]){
+    let single=0;const together=[]
+    earth(pen((k,[path])=>{if(k==='fillRect')single++;if(k==='fill'&&path?.dots)together.push(path.dots)}),time)
+    assert.ok(single<60,single+' rectangles')
+    assert.equal(together.length,2)
+    assert.ok(together[0]+together[1]>800)
   }
 })
