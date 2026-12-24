@@ -1,0 +1,128 @@
+import './after.css'
+import {listeningRoom} from '../../astra/score/credits.ts'
+import {paperTown} from '../../breakdown/enter.ts'
+import {at,lasts} from '../timing.ts'
+import {addressAt,type Box} from '../year/address.ts'
+import {free} from '../dawn/index.ts'
+import {credits as names,news,writers} from './sources.ts'
+import {lookAround} from './look.ts'
+import type {Make} from '../station.ts'
+import type {Visit} from '../credits.ts'
+
+// What the page itself lays over the credits: the address as a real link, the
+// way into both companions while their films stand, and the end of the film.
+export interface Film{linger?(seconds:number):boolean|void,visit?(make:Make,onStep?:(done:number)=>void):Promise<Visit>}
+const waves='<svg viewBox="0 0 48 32" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 14v4m7-8v12m7-17v22m7-16v10m7-18v26m7-19v12m7-8v4"/></svg>'
+const house='<svg viewBox="0 0 48 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 29q21-9 42 0M13 24V13.5l11-9.5 11 9.5V24M20 22v-7h8v7"/></svg>'
+const away='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M9 6h9v9"/></svg>'
+const scored='How Astra scored its film',built='How Claude built its town'
+// When each film stands in its own light, on the clock of the credits.
+const stands=[['listen',scored,waves,at.films+5,at.films+14.2],['town',built,house,at.films+16.6,at.films+lasts.films-.6]] as const
+
+export function after(film:Film,{length,credits}:{length:number,credits:number}){
+  const page=document.body,theater=document.getElementById('theater')!,screen=document.getElementById('screen')!
+  const by=(id:string)=>document.getElementById(id) as HTMLButtonElement
+  const rail=document.getElementById('position') as HTMLInputElement,notes=document.getElementById('notes') as HTMLDialogElement
+  const make=<T extends HTMLElement>(html:string)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild as T}
+
+  const quiet=()=>by('reduce').getAttribute('aria-pressed')==='true'
+
+  const address=make<HTMLAnchorElement>(`<a id="address" href="${news}" target="_blank" rel="noopener noreferrer" aria-label="news.aatf.ai, AI News Daily (opens in a new tab)" hidden></a>`)
+  const beside=stands.map(([kind,text,icon])=>make<HTMLButtonElement>(`<button class="beside" data-${kind} aria-haspopup="dialog" hidden>${icon}<span>${text}</span></button>`))
+  const end=make<HTMLElement>(`<nav id="after" aria-label="After the film" hidden>
+    <a class="today" href="${news}" target="_blank" rel="noopener noreferrer">Read today’s AI News Daily${away}<span class="sr"> (opens in a new tab)</span></a>
+    <ul><li><button class="large" data-look hidden>Look around</button></li><li><button class="large" data-again>Play again</button></li></ul>
+    <ul><li><button data-listen aria-haspopup="dialog">${scored}</button></li><li><button data-town aria-haspopup="dialog">${built}</button></li><li><button data-sources aria-haspopup="dialog">Sources</button></li></ul>
+  </nav>`)
+  screen.after(address,...beside,end)
+  // Sources: everything by name, always one click away.
+  let reader=document.getElementById('reader')
+  if(!reader){
+    // The workbench has an empty panel. It gets the parts of the film's own.
+    const head=make('<header class="sourceHeader"></header>'),title=notes.querySelector('h2')!
+    title.textContent='Sources';head.append(by('close'),title);reader=make('<div id="reader" tabindex="0" role="region" aria-label="Sources"></div>');notes.append(head,reader)
+  }
+  reader.append(make(names))
+  writers(notes)
+  if(!document.getElementById('making'))page.append(make('<dialog id="making" aria-label="The City That Answered listening room"><div data-room></div></dialog>'))
+  if(!document.getElementById('town'))page.append(make('<dialog id="town" aria-label="How Claude built its town"><button aria-label="Close">×</button><p role="status"></p><div data-room></div></dialog>'))
+  listeningRoom();paperTown()
+
+  // The town pauses the film by itself and lets it go on. The listening room was
+  // only ever opened from a film that had stopped.
+  const making=document.getElementById('making') as HTMLDialogElement
+  let goes=false
+  beside[0].addEventListener('click',()=>{goes=page.dataset.state==='playing';if(goes)by('play').click()},{capture:true})
+  making.addEventListener('close',()=>{if(goes&&!document.hidden)by('play').click();goes=false})
+  end.querySelector<HTMLElement>('[data-again]')!.onclick=()=>by('replay').click()
+  end.querySelector<HTMLElement>('[data-sources]')!.onclick=()=>{by('info').click();document.getElementById('credits')!.scrollIntoView()}
+
+  // The workbench for a single station has no hall to walk through.
+  if(film.visit){
+    const look=end.querySelector<HTMLElement>('[data-look]')!,open=lookAround(film,quiet)
+    look.hidden=false;look.onclick=()=>void open()
+  }
+
+  // A box is given by its middle.
+  const lay=(o:HTMLElement,{x,y,width,height}:Box)=>Object.assign(o.style,{left:(x-width/2)*100+'%',top:(y-height/2)*100+'%',width:width*100+'%',height:height*100+'%'})
+  const show=(o:HTMLElement,on:boolean)=>{if(o.hidden===on)o.hidden=!on}
+  let seen='',over=0,last=0
+  function place(t:number,state:string){
+    const {clientWidth:w,clientHeight:h}=screen,key=[t,w,h,state].join()
+    if(key===seen||!w||!h)return
+    seen=key
+    const since=t-credits,on=state!=='poster'&&since>=0,ended=state==='end'
+    const box=on&&!ended?addressAt(since-at.year,w,h):undefined
+    show(address,!!box);if(box)lay(address,box)
+    beside.forEach((b,i)=>{
+      const [,,,from,to]=stands[i],near=on&&since>from-1&&since<to+1
+      show(b,near);b.classList.toggle('here',near&&since>=from&&since<=to);b.tabIndex=since>=from&&since<=to?0:-1
+    })
+    if(ended!==end.hidden)return void(ended&&stand(w,h))
+    // The film's own button had the focus when it ended. Its place is here now.
+    const held=document.activeElement===by('replay')
+    show(end,ended)
+    if(ended){stand(w,h);if(held)end.querySelector('a')!.focus({preventScroll:true})}
+  }
+  // The painting itself says where there is room, and the icons keep theirs.
+  // First every row whole, then with broken rows or as a column. A phone on its
+  // side has no such place: there the first line stands beside the icons, and the
+  // others run along the foot of the picture.
+  function stand(w:number,h:number){
+    const icons=document.getElementById('modes')?.getBoundingClientRect(),from=screen.getBoundingClientRect(),places=free(w,h)
+    const [today,...rows]=[...end.children] as HTMLElement[]
+    const fits=(size:number,broken:boolean,column:boolean)=>places.some(({x,y,width,height})=>{
+      let top=y*h,foot=(y+height)*h
+      if(icons?.height&&icons.right-from.left>x*w&&icons.left-from.left<(x+width)*w){
+        const a=icons.top-from.top,b=icons.bottom-from.top
+        if(b<h/2)top=Math.max(top,b+6);else foot=Math.min(foot,a-6)
+      }
+      end.className=column?'column':'';end.style.setProperty('--size',String(size))
+      Object.assign(end.style,{left:x*w+'px',top:top+'px',maxWidth:width*w+'px'})
+      const whole=rows.every(r=>r.offsetHeight<(r.firstElementChild as HTMLElement).offsetHeight*1.5)
+      return end.offsetHeight<=foot-top+1&&end.scrollWidth<=width*w+1&&(broken||whole)
+    })
+    for(const size of [1,.92,.85])if(fits(size,false,false))return
+    for(const size of [1,.92,.85])if(fits(size,true,false)||fits(size,true,true))return
+    end.className='foot';end.style.setProperty('--size',w<1000?'.85':'1');end.style.setProperty('--edge',rail.getBoundingClientRect().left-from.left+'px')
+    Object.assign(end.style,{left:'0',top:'0',maxWidth:'none'})
+    const right=icons?.height&&icons.bottom-from.top<h/2?icons.left-from.left-14:w-24,middle=icons?.height?(icons.top+icons.bottom)/2-from.top:h*.1
+    Object.assign(today.style,{left:right-today.offsetWidth+'px',top:middle-today.offsetHeight/2+'px'})
+  }
+  function tick(now:number){
+    const state=page.dataset.state??'poster'
+    place(state==='end'?length:Number(rail.value),state)
+    // The last picture goes on by itself, as long as somebody looks at it.
+    if(state==='end'&&film.linger&&!quiet()&&!document.hidden&&!document.querySelector('dialog[open]')){
+      if(last)over+=Math.min(.1,(now-last)/1000)
+      last=now
+      // After a jump the morning may still be on its way. Its place is dark until then.
+      const there=film.linger(over)!==false
+      if(!there)over=0
+      end.classList.toggle('early',!there)
+    }else{last=0;if(state!=='end')over=0}
+    if(state==='playing'||state==='end')requestAnimationFrame(tick)
+    else setTimeout(()=>requestAnimationFrame(tick),90)
+  }
+  requestAnimationFrame(tick)
+}

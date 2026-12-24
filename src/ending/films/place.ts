@@ -1,0 +1,41 @@
+import {CatmullRomCurve3,Euler,Matrix4,Quaternion,Vector3} from 'three'
+
+// Where the two films stand, in the station's own metres.
+export type V3=[number,number,number]
+export const pane={at:[-3.4,1.55,-6.2] as V3,turn:.42,w:3.2,h:1.8}
+export const facing=new Vector3(Math.sin(pane.turn),0,Math.cos(pane.turn))
+// Skunky's glass, on the picture, and the spot of floor below it.
+const rimAt=(351/1280-.5)*pane.w
+export const glass=new Vector3(pane.at[0]+Math.cos(pane.turn)*rimAt,0,pane.at[2]-Math.sin(pane.turn)*rimAt)
+
+// One unit of the paper town, in metres.
+export const unit=.2
+export const sheet={at:[4.7,.017,-7.6] as V3,turn:-.12}
+export const desk=new Matrix4().compose(new Vector3(...sheet.at),new Quaternion().setFromEuler(new Euler(0,sheet.turn,0)),new Vector3(unit,unit,unit))
+export const inTown=(p:V3)=>new Vector3(...p).applyMatrix4(desk)
+
+// The score's way out of the picture. On a wide screen it leaves over the right
+// edge, as high as the picture itself, and passes beside us, above and below.
+// Upright it comes off the picture's foot and runs under us like a road. Either
+// way it ends as one line at the near edge of the sheet.
+const side=Math.cos(pane.turn),back=Math.sin(pane.turn)
+const beside:V3[]=[[pane.at[0]+side*1.635,1.55,pane.at[2]-back*1.635+.03],[-1.30,1.55,-6.86],[-.62,1.52,-6.05],[-.25,1.45,-4.6],[-.12,1.36,-3.1],[.55,1.25,-1.75],[1.85,1.0,-1.55],[3.15,.55,-2.6],[4.05,.18,-4.1],[4.45,.03,-5.25]]
+const below:V3[]=[[pane.at[0]+facing.x*.20,.07,pane.at[2]+facing.z*.20],[-2.72,.07,-4.68],[-1.9,.07,-2.84],[-1.1,.07,-1.05],[-.1,.07,.25],[1.35,.07,-.05],[2.9,.06,-1.9],[4.0,.05,-4.0],[4.45,.03,-5.25]]
+export const steps=48
+function lay(marks:V3[],flat:boolean){
+  const curve=new CatmullRomCurve3(marks.map(p=>new Vector3(...p)),false,'centripetal');curve.arcLengthDivisions=600
+  const way=Array.from({length:steps},(_,i)=>curve.getPointAt(i/(steps-1)))
+  // Which way pitch goes up, at each step, and how far for a semitone.
+  const lift=way.map((_,i)=>{
+    const d=curve.getTangentAt(i/(steps-1))
+    return flat?new Vector3(d.z,0,-d.x).normalize().multiplyScalar(.070):new Vector3(0,.0335,0)
+  })
+  return {way,lift,whole:curve.getLength()}
+}
+export const ways={wide:lay(beside,false),tall:lay(below,true)}
+
+// The whale's nose: seconds, then the place.
+export const course:[number,...V3][]=[
+  [10.9,-3.42,1.45,-6.25],[11.8,-2.72,1.62,-4.95],[12.6,-1.45,1.92,-4.25],[13.3,.15,2.15,-3.85],[13.9,1.30,2.12,-3.05],[14.5,2.10,1.55,-2.75],[15.2,2.85,0,-3.25],[16.2,3.6,-2.2,-4.0],[17.4,4.2,-4.4,-4.9]
+]
+export const dive:V3=[2.85,0,-3.25]

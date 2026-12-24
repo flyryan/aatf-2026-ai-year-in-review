@@ -32,9 +32,10 @@ test('Nothing of the room is fetched until somebody asks for it',()=>{
   const eager=[...entry.matchAll(/^import (?!type\b).*'(.+)'$/gm)].map(m=>m[1])
   assert.deepEqual(eager,['./enter.css'])
   const files=readdirSync('src',{recursive:true}).filter(f=>/\.ts$/.test(f)&&!f.startsWith('breakdown'))
-  const users=files.filter(f=>/from '[^']*breakdown\//.test(read(join('src',f))))
-  assert.deepEqual(users,['december/player.ts'])
-  assert.match(read('src/december/player.ts'),/from '\.\.\/breakdown\/enter\.ts'/)
+  // The film's own page and the end of its credits have a door to it. The door
+  // loads nothing by itself, and it is all that they may import.
+  const doors=Object.fromEntries(files.map(f=>[f,[...read(join('src',f)).matchAll(/['"][^'"]*breakdown\/([^'"]*)['"]/g)].map(m=>m[1])]).filter(([,all])=>all.length))
+  assert.deepEqual(doors,{'december/player.ts':['enter.ts'],'ending/after/index.ts':['enter.ts']})
 })
 
 test('The builds carry every file in the folder and no others',()=>{
