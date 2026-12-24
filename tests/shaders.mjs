@@ -1,19 +1,34 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {compile,slowly} from '../src/overture/shaders.ts'
+import {Group,Mesh,Scene,ShaderMaterial,PlaneGeometry} from 'three'
+import {compile,proof,slowly} from '../src/overture/shaders.ts'
 import {Optics} from '../src/september/optics.ts'
 import {Riverside} from '../src/september/riverside.ts'
+import {Film as City} from '../src/overture/vortex.ts'
 
 // A renderer that only writes down what would hold up the page.
-function card(count=2){
-  const log=[],card={ready:false,lost:false}
+function card(){
+  const log=[],card={ready:false,lost:false},programs=[],known=new Set()
   let target=null
   const renderer={
-    info:{programs:Array.from({length:count},(_,i)=>({isReady:()=>card.ready,getUniforms(){log.push('program '+i)},getAttributes(){}}))},
-    getContext:()=>({isContextLost:()=>card.lost}),setRenderTarget(to){target=to},
-    compile(scene){assert.equal(target?.for??scene,scene);log.push('compile '+scene)},initTexture(t){log.push('picture '+t)}
+    info:{programs},getContext:()=>({isContextLost:()=>card.lost}),setRenderTarget(to){target=to},
+    compile(part,eye,scene){
+      assert.equal(target?.for??scene.name,scene.name)
+      part.traverse(({material:m})=>{
+        if(!m||known.has(m))return
+        known.add(m);log.push('compile '+m.name)
+        const i=programs.push({isReady:()=>card.ready,getUniforms(){log.push('program '+i)},getAttributes(){}})-1
+      })
+    },
+    initTexture(t){log.push('picture '+t)},render(what){log.push((target?target.for+' ':'')+'render '+(what.material?.name||what.name))}
   }
   return {log,renderer,card}
+}
+const paint=name=>Object.assign(new ShaderMaterial(),{name})
+const set=(name,...paints)=>{
+  const s=Object.assign(new Scene(),{name})
+  for(const p of paints.length?paints:[paint(name)])s.add(new Mesh(new PlaneGeometry(),p))
+  return s
 }
 // One list per step, waiting at most a hundred times.
 function steps(work,log,after=()=>{}){
@@ -23,7 +38,7 @@ function steps(work,log,after=()=>{}){
 }
 
 test('A shader is only used once the browser has finished it',()=>{
-  const {log,renderer,card:c}=card(),work=compile(renderer,[['sky','eye'],['sea','eye',{for:'sea'}]])
+  const {log,renderer,card:c}=card(),work=compile(renderer,[[set('sky'),'eye'],[set('sea'),'eye',{for:'sea'}]])
   steps({next:()=>log.length<2?work.next():{done:true}},log)
   assert.deepEqual(log,['compile sky','compile sea'])
   for(let i=0;i<20;i++)assert.equal(work.next().value,'wait')
@@ -35,31 +50,60 @@ test('A shader is only used once the browser has finished it',()=>{
 
 test('A graphics card that drops out does not keep the film waiting',()=>{
   const {log,renderer,card:c}=card();c.lost=true
-  assert.ok(steps(compile(renderer,[['sky','eye']]),log).length<9)
+  assert.ok(steps(compile(renderer,[[set('sky'),'eye']]),log).length<9)
 })
 
 test('A jump takes no pauses, but still leaves the browser time to compile',async()=>{
   const {log,renderer,card:c}=card()
   setTimeout(()=>{c.ready=true},20)
-  await slowly(compile(renderer,[['sky','eye']]))
-  assert.equal(log.length,3)
+  await slowly(compile(renderer,[[set('sky'),'eye']]))
+  assert.equal(log.length,2)
 })
 
 test('Work for a stage that has gone stops at the next step',async()=>{
-  const {log,renderer,card:c}=card(9);c.ready=true
-  await slowly(compile(renderer,[['sky','eye']]),undefined,()=>log.length<4)
+  const {log,renderer,card:c}=card();c.ready=true
+  await slowly(compile(renderer,[[set('sky',...'abcdefghi'.split('').map(paint)),'eye']]),undefined,()=>log.length<4)
   assert.equal(log.length,4)
 })
 
 test('The Thames and the glass stage do one thing at a time',()=>{
   const river=card();river.card.ready=true
-  let all=steps(Riverside.prototype.warm.call({renderer:river.renderer,scene:'river',camera:'eye',mirror:{for:'river'},images:['shore','belfry','wharf']}),river.log)
+  let all=steps(Riverside.prototype.warm.call({renderer:river.renderer,scene:set('river'),camera:'eye',mirror:{for:'river'},images:['shore','belfry','wharf']}),river.log)
   assert.ok(all.every(s=>s.length<2))
   assert.deepEqual(river.log.filter(s=>s.startsWith('picture')),['picture shore','picture belfry','picture wharf'])
-  const glass=card(8);glass.card.ready=true
-  all=steps(Optics.prototype.warm.call({renderer:glass.renderer,surface:'surface',room:'room',dive:'dive',wave:'wave',vortex:'vortex',
-    library:{views:[['hall','eye'],['pool','eye']]},dome:{glass:{value:'dome'}},hall(t){glass.log.push('draw '+t)}}),glass.log)
+  const glass=card();glass.card.ready=true
+  all=steps(Optics.prototype.warm.call({renderer:glass.renderer,surface:set('surface'),room:set('room'),dive:set('dive'),wave:set('wave'),vortex:set('vortex'),
+    library:{views:[[set('hall'),'eye'],[set('pool'),'eye']]},dome:{glass:{value:'dome'}},hall(t){glass.log.push('draw '+t)}}),glass.log)
   assert.ok(all.every(s=>s.length<2))
   assert.equal(glass.log.at(-1),'draw 11.7')
-  assert.equal(glass.log.length,7+8+1+1)
+  assert.equal(glass.log.length,7+7+1+1)
+})
+
+test('One shader a step goes to the browser, however the set is built',()=>{
+  const {log,renderer,card:c}=card(),world=set('world',paint('wall'),paint('roof')),crane=new Group();c.ready=true
+  // The hook hangs on the arm, and the arm on a group without a shader.
+  const arm=new Mesh(new PlaneGeometry(),paint('arm')),hook=new Mesh(new PlaneGeometry(),paint('hook'))
+  arm.add(hook);crane.add(arm);world.add(crane,new Mesh(new PlaneGeometry(),arm.material))
+  const all=steps(compile(renderer,[[world,'eye']]),log)
+  assert.ok(all.every(s=>s.length<2),JSON.stringify(all))
+  assert.deepEqual(log.slice(0,4),['compile wall','compile roof','compile arm','compile hook'])
+  assert.equal(all.filter(s=>s.length).length,8)
+  assert.equal(hook.parent,arm)
+})
+
+test('Each shader is drawn once where the film draws it, also a part that is still hidden',()=>{
+  const {log,renderer}=card(),world=set('world',paint('wall'),paint('roof')),again=new Mesh(new PlaneGeometry(),world.children[0].material)
+  world.children[1].visible=false;world.children[0].add(again)
+  const all=steps(proof(renderer,[[world,'eye'],[world,'eye',{for:'mirror'}]]),log)
+  assert.deepEqual(log,['render wall','render roof','mirror render wall','mirror render roof'])
+  assert.ok(all.every(s=>s.length<2))
+  assert.equal(world.children[1].visible,false)
+})
+
+test('The opening’s city is prepared one thing at a time',()=>{
+  const {log,renderer,card:c}=card();c.ready=true
+  const all=steps(City.prototype.warm.call({renderer,scene:set('city',...['sky','walls','trails','panes'].map(paint)),projection:'eye',skyline:'skyline'}),log)
+  assert.ok(all.every(s=>s.length<2))
+  assert.deepEqual(log.slice(-5),['picture skyline','render sky','render walls','render trails','render panes'])
+  assert.equal(log.length,13)
 })

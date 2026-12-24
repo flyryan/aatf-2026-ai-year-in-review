@@ -19,10 +19,10 @@ function screening({city=true}={}){
     preparePrints(){},resize(w,h){canvas.width=w;canvas.height=h},frameAt(t){log.push(['draw',t])},advance(){},
     prepareNext(t){log.push(['rehearse',t])},dispose(){log.push('dispose')},
     city:city?{scene,camera:{},lens:{exposure:'exposure'},render(t,w,h){log.push('render '+w+'x'+h)},renderer:{
-      info:{programs:[program(0),program(1)]},
+      info:{programs:[]},
       setRenderTarget(to){target=to},
       getContext:()=>({isContextLost:()=>false}),
-      compile(){assert.equal(target,'exposure');log.push('compile')},
+      compile(part,eye,whole){assert.equal(target,'exposure');assert.equal(whole,scene);assert.equal(part.children.length,0);log.push('compile '+this.info.programs.push(program(this.info.programs.length)))},
       initTexture(t){log.push('plate '+plates.indexOf(t))}
     }}:undefined
   }
@@ -42,10 +42,10 @@ test('Astra’s city is prepared one step at a time, before its first frame',asy
   const {log,run,ready}=screening()
   assert.deepEqual((await run(at.astra-5,at.astra-4)).flat(),[])
   const steps=await run(at.astra-4,at.astra-3)
-  assert.deepEqual(log,['make','compile'])
+  assert.deepEqual(log,['make','compile 1','compile 2','compile 3'])
   ready()
   steps.push(...await run(at.astra-3,at.astra))
-  assert.deepEqual(log.slice(2),['program 0','program 1','plate 0','plate 1','plate 2',...Array(4).fill('render 48x27'),['rehearse',0]])
+  assert.deepEqual(log.slice(4),['program 0','program 1','program 2','plate 0','plate 1','plate 2',...Array(4).fill('render 48x27'),['rehearse',0]])
   assert.ok(steps.every(s=>s.length<2))
 })
 

@@ -1,9 +1,10 @@
 import {type C,type Paints,assets,ease,stops} from './paint.ts'
-import {loadCels,scene,lettering,streaming} from './stream.ts'
+import {loadCels,scene,lettering,streaming,type PaintBreak} from './stream.ts'
 import {Paper,type NotebookTurn} from './paper.ts'
 import {Studio} from './studio.ts'
 import {Vortex} from './vortex.ts'
 import {captions} from './captions.ts'
+import {slowly,type Step} from './shaders.ts'
 
 export const length=52
 export async function loadArt(){
@@ -33,7 +34,8 @@ export class Film {
       scene(6.78,[...desk,...room])
       // Compile the city shaders during the pause on the last word,
       // before the camera moves back to Skunky.
-      scene(21,[...desk,...room,art.skyline],()=>this.prepare(),3.2)
+      const town=(pause?:PaintBreak)=>slowly(this.steps(),pause)
+      scene(21,[...desk,...room,art.skyline],town,3.2)
       scene(45,desk)
     }
   }
@@ -43,11 +45,25 @@ export class Film {
     this.city?.resize(w,h)
     this.shade=stops(this.c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
   }
+  private town(){
+    const city=this.city??=new Vortex(this.bg,this.art.skyline)
+    city.resize(this.frame.width,this.frame.height)
+    return city
+  }
   prepare(){
-    this.city??=new Vortex(this.bg,this.art.skyline)
-    this.city.resize(this.frame.width,this.frame.height)
-    this.city.draw(21,false)
-    this.city.draw(29,false)
+    const city=this.town()
+    city.draw(21,false)
+    city.draw(29,false)
+    this.print()
+  }
+  private *steps():Generator<Step>{
+    const city=this.town()
+    yield 'work'
+    yield* city.warm()
+    for(const t of [21,29]){
+      city.draw(t,false)
+      yield 'work'
+    }
     this.print()
   }
   private print(){
