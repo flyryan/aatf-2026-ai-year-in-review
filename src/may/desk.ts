@@ -10,10 +10,20 @@ import {demonstration} from './grippers.ts'
 export const ink='#192a39',brown='#60381b'
 export function worktop(c:C,wood:HTMLImageElement,f:Frame){
   const bottom=f.top+f.h*f.width/f.w,right=f.left+f.width
+  // The pieces overlap by a hair. In a fade that hair would be painted twice
+  // and show as a line. Cut the pieces at whole pixels until the desk is solid.
+  const m=c.globalAlpha<1&&c.getTransform()
   // Continue the walnut grain past all four edges as the camera tracks.
   for(let i=Math.floor(f.left/1000);i*1000<right;i++){
     for(let j=Math.floor(f.top/562.5);j*562.5<bottom;j++){
       c.save()
+      if(m){
+        const [l,r]=[i,i+1].map(n=>Math.round(m.a*n*1000+m.e))
+        const [t,b]=[j,j+1].map(n=>Math.round(m.d*n*562.5+m.f))
+        c.setTransform(1,0,0,1,0,0)
+        c.beginPath();c.rect(l,t,r-l,b-t);c.clip()
+        c.setTransform(m)
+      }
       c.translate((i+(i&1))*1000,(j+(j&1))*562.5)
       c.scale(i&1?-1:1,j&1?-1:1)
       c.drawImage(source(wood),-.45,-.45,1000.9,563.4)
