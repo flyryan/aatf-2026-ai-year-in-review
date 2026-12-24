@@ -88,7 +88,8 @@ export class June{
       [joins[7][0],june.silicon,a.floor,a.machine],
       [joins[8][0],joins[8][2],p.skyline],
       [102.73,joins[9][2],a.study,p.head,p.tail],
-      [joins[9][0],june.end,a.listening,a['empty-keys'],a.sensor,a.meadow,a.coast,a.plaster]
+      // July opens on them, 1.11 s long.
+      [joins[9][0],june.end+1.2,a.listening,a['empty-keys'],a.sensor,a.meadow,a.coast,a.plaster]
     ])
   }
   private async chipScenes(chip:HTMLImageElement){

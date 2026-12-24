@@ -78,7 +78,8 @@ export class December{
     // The run of the hundred lights takes most of a second to work out. It is
     // kept, and a slow device has twelve seconds for it.
     if(t>=at.metr-12)rehearse()
-    if(t>=at.metr-2.1&&t<at.thousands+.3)build(this.a)
+    // From when the bitmaps of both stones are there (media.ts).
+    if(t>=at.metr-1.9&&t<at.thousands+.3)build(this.a)
     else strike()
     if(t>=at.cosmos-3&&t<at.metr+2)develop()
     else clearDisks()
