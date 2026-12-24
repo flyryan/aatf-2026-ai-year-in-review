@@ -24,7 +24,7 @@ function drawBoard(c:C,image:HTMLImageElement){
   c.drawImage(insert,328,334,405,230)
 }
 
-function keys(c:C,t:number,image:HTMLImageElement,contacts:Key[]){
+export function keys(c:C,t:number,image:HTMLImageElement,contacts:Key[]){
   c.save()
   drawBoard(c,image)
   for(const key of contacts){
@@ -81,7 +81,7 @@ function pads(c:C,p:Pose){
   }
 }
 
-function rear(c:C,p:Pose){
+export function rear(c:C,p:Pose){
   pads(c,p)
   const {x,y,elbow:[u,v],fingers:{thumb:t,index:f}}=p
   const arm=new Path2D()
@@ -119,7 +119,7 @@ function rear(c:C,p:Pose){
   c.restore()
 }
 
-function fore(c:C,p:Pose){
+export function fore(c:C,p:Pose){
   pads(c,p)
   const {x,y,elbow:[u,v],fingers:{outside:f}}=p
   const point=(a:number,b:number,f:number):Point=>[a+mix(x,u,f),b+mix(y,v,f)]
@@ -183,7 +183,7 @@ function fore(c:C,p:Pose){
   c.restore()
 }
 
-function shadow(c:C,p:Pose){
+export function shadow(c:C,p:Pose){
   const [x,y]=p.joints.wrist
   c.save()
   c.translate(x-31,y+22-p.press*4);c.rotate(.16)
@@ -195,7 +195,7 @@ function shadow(c:C,p:Pose){
 }
 
 const shoulders=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
-function sleeve(room:HTMLImageElement){
+export function sleeve(room:HTMLImageElement){
   let layer=shoulders.get(room)
   if(!layer){
     const c=sheet(390,380)
