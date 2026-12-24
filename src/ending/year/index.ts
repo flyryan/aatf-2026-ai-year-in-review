@@ -30,7 +30,7 @@ export const make:Make=(kit:Kit):Station=>{
     group,early:1.6,late:0,
     red:{enter:[-.62,.05,6],until:cue.enter},
     says:[[cue.sentence,'Every story in this film comes from AI News Daily, news.aatf.ai. '+editions+' daily editions.'],
-      [cue.factA,'The first '+film.first+' were live after '+film.live+'.'],[cue.factB,film.long+' '+film.when+'.']],
+      [cue.factA,'The film’s first '+film.first+' were live after '+film.live+'.'],[cue.factB,film.long+' '+film.when+'.']],
     stills:[[0,2.4],[cue.light,8.6],[cue.first,15.2],[cue.open,20],[cue.lift,25.4]],
     *prepare():Generator<Step>{
       yield* world.prepare()

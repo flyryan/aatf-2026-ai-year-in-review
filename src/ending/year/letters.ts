@@ -77,16 +77,22 @@ export function* letters(kit:Kit,sign:Sign,width:number,sparks:number,from:reado
       vertexShader:`uniform float flipY;varying vec2 at;varying float up;${typedVertex}
 void main(){at=uv;vec4 p=modelMatrix*vec4(position,1.);up=p.y;p.y*=flipY;vec4 v=viewMatrix*p;soften(v);gl_Position=projectionMatrix*v;}`,
       fragmentShader:`uniform sampler2D map;uniform float come;uniform float go;uniform float bright;uniform float flipY;uniform float ratio;varying vec2 at;varying float up;uniform float now;${noise}${typed}
+        // In the lake: dimmer and softer the farther it stands above the water.
+        vec4 mirrored(vec2 q){
+          float r=.005+.026*at.y,lod=log2(max(1.,r*.55*float(textureSize(map,0).x)));vec4 sum=vec4(0.);
+          for(int i=0;i<8;i++){float a=float(i)*2.39996,d=r*sqrt((float(i)+.5)/8.);sum+=textureLod(map,q+vec2(cos(a),sin(a)*1.7/ratio)*d,lod);}
+          return sum*.125;
+        }
         void main(){
           // The lake is still, but it is water.
           vec2 q=at;if(flipY<0.)q.x+=.0010*sin(at.y*118.+now*1.1)+.0009*sin(at.y*61.-now*.7);
-          vec4 s=flipY<0.?texture2D(map,q,.8):ink(map,q);
+          vec4 s=flipY<0.?mirrored(q):ink(map,q);
           float grain=value(at*vec2(130.,130.*ratio)),order=at.x*.55+(1.-at.y)*.2+grain*.25;
           float on=smoothstep(0.,.12,come*1.55-order-.03),fresh=on*(1.-smoothstep(.12,.5,come*1.55-order-.03));
           float off=1.-smoothstep(0.,.2,go*1.25-order);
           float a=s.a*on*off;
           vec3 c=s.rgb*(1.02+1.2*fresh)*bright;
-          if(flipY<0.){if(up<0.)discard;a*=.58;c*=vec3(.80,.90,1.);}
+          if(flipY<0.){if(up<0.)discard;a*=mix(.20,.075,at.y)*smoothstep(0.,.03,min(at.x,1.-at.x));c*=vec3(.80,.90,1.);}
           gl_FragColor=vec4(c,a);
         }`})
     const board=new Mesh(plate,words);board.renderOrder=flip<0?-40:60;board.layers.set(flip<0?1:3)
@@ -105,7 +111,7 @@ void main(){at=uv;vec4 p=modelMatrix*vec4(position,1.);up=p.y;p.y*=flipY;vec4 v=
           vec4 v=viewMatrix*q;gl_Position=projectionMatrix*v;
           float show=smoothstep(0.,.12,k)*(1.-smoothstep(.86,1.,k))+smoothstep(0.,.05,leave)*(1.-leave)*1.1;
           float d=mix(2.6,1.5,k)*(.6+.8*seed.w)*size.y/1080.;gl_PointSize=max(1.2,d);
-          c=ink*ink*show*(1.1+1.6*seed.x)*(flipY<0.?.3:1.);
+          c=ink*ink*show*(1.1+1.6*seed.x)*(flipY<0.?.16:1.);
           if(show<.003)gl_Position=vec4(-3.,0.,0.,1.);
         }`,
       fragmentShader:`varying vec3 c;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;gl_FragColor=vec4(c*(1.-r)*1.6,0.);}`})

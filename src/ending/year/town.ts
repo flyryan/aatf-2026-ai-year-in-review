@@ -11,30 +11,40 @@ export const nightSky=/* glsl */`
 vec3 nightAt(vec3 r){
   vec3 c=mix(vec3(.0024,.0058,.0125),vec3(.0009,.0021,.0054),smoothstep(0.,.5,r.y));
   return c+vec3(.0052,.0118,.0225)*exp(-abs(r.y)*7.);
-}`
+}
+// What stands behind everything, above the horizon and in the water below it.
+vec3 behind1(vec3 r){return nightAt(vec3(r.x,r.y<0.?-r.y*1.6:r.y,r.z));}`
 const vertexShader=/* glsl */`
 uniform float now;uniform float flipY;
 attribute vec4 site;attribute vec4 shape;attribute vec2 calm;
-varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;varying vec3 eyeAt;varying float warm;
+varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;varying float melt;varying vec3 eyeAt;varying float warm;
 void main(){
   float month=calm.x,grow=month<0.?0.:smoothstep(0.,1.5,now-(${f(cue.open)}+month*${cue.openStep}));
   float high=mix(shape.x,shape.y,grow);
   // Without its windows a house goes back into the black water.
   sink=smoothstep(${f(cue.lift+.05)},${f(cue.lift+1.1)},now-calm.y*.25);warm=grow;
+  // From above, haze over black water shows every dark house as a grey block. So
+  // the far city goes back into the night as one while the camera rises, and the
+  // others as soon as their windows have left them.
+  melt=month<0.?smoothstep(${f(cue.lift-.15)},${f(cue.lift+.45)},now):smoothstep(${f(cue.lift+.15)},${f(cue.lift+.65)},now-calm.y*.2);
+  if(month<0.)sink=0.;
   size=vec3(shape.z,high,shape.w);
   vec3 p=vec3(position.x*size.x,(position.y+.5)*high,position.z*size.z);
-  o=p;float a=cos(site.w),b=sin(site.w);mat3 m=mat3(a,0.,-b,0.,1.,0.,b,0.,a);
+  o=p;
+  // Nearly gone, it narrows to nothing, and stops hiding the lights behind it.
+  if(month>=0.)p.xz*=1.-smoothstep(.45,1.,melt);
+  float a=cos(site.w),b=sin(site.w);mat3 m=mat3(a,0.,-b,0.,1.,0.,b,0.,a);
   n=m*normal;p=m*p+site.xyz;p.y-=sink*(high+.5);
   on=month<0.?0.:month>10.5?smoothstep(${f(cue.near)},${f(cue.near+2.6)},now):smoothstep(0.,.35,now-(${f(cue.light)}+month*${f(cue.lightStep)}));
   on*=1.-sink;id=fract(site.x*.317+site.z*.713);
   w=p;p.y*=flipY;eyeAt=cameraPosition-modelMatrix[3].xyz;
   gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(p,1.);
-  // One that has gone under is not drawn any more.
-  if(sink>.999)gl_Position=vec4(-3.,0.,0.,1.);
+  // One that has gone is not drawn any more.
+  if(sink>.999||melt>(month<0.?.999:.95))gl_Position=vec4(-3.,0.,0.,1.);
 }`
 const fragmentShader=/* glsl */`
 uniform vec4 fogs;uniform vec3 hush;uniform float flipY;uniform float glow;varying vec3 eyeAt;varying float warm;
-varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;
+varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;varying float melt;
 ${noise}${nightSky}
 void main(){
   if(w.y<0.)discard;
@@ -65,6 +75,7 @@ void main(){
   c*=1.-smoothstep(.35,.9,sink);
   c*=mix(1.,hush.x,.6);
   c=mix(nightAt(vec3(ray.x,abs(ray.y)*.0,ray.z)),c,exp(-pow(d*fogs.x,1.6)));
+  if(melt>0.)c=mix(c,behind1(ray),melt);
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }`
 export class Town{
@@ -85,7 +96,7 @@ export class Town{
     }
     const sky=new ShaderMaterial({uniforms:{},depthWrite:false,depthTest:false,
       vertexShader:`varying vec3 ray;void main(){vec4 q=inverse(projectionMatrix*viewMatrix)*vec4(position.xy*2.,1.,1.);ray=q.xyz/q.w-cameraPosition;gl_Position=vec4(position.xy*2.,.9999,1.);}`,
-      fragmentShader:`varying vec3 ray;${nightSky}void main(){vec3 r=normalize(ray);r.y=r.y<0.?-r.y*1.6:r.y;gl_FragColor=vec4(nightAt(r),1.);}`})
+      fragmentShader:`varying vec3 ray;${nightSky}void main(){gl_FragColor=vec4(behind1(normalize(ray)),1.);}`})
     const back=new Mesh(new PlaneGeometry(),sky);back.frustumCulled=false;back.layers.set(1);back.renderOrder=-80
     this.meshes.push(back);this.materials.push(sky)
   }
