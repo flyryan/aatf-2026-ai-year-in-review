@@ -7,7 +7,9 @@
 // --size          1280x720 for wide, 590x1280 for an upright phone
 // --out FOLDER    numbered JPEGs and sheet.jpg, a contact sheet
 // --columns N     of the contact sheet, --cell N how wide its pictures are
+// --light         the coarser floor and air of a machine that can't keep up
 // --low           the version for reduced motion   --sheet  only the contact sheet
+// Fails if the page warns or complains about anything.
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
@@ -27,10 +29,31 @@ const browser=await chromium.launch({channel:'chrome',args:flags})
 try{
   const page=await browser.newPage({viewport:{width:Math.min(w,1600),height:Math.min(h,1400)}}),errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('['+m.type()+']',m.text().slice(0,1800))})
-  const query=(only?'only='+only+'&':'')+'capture'
+  // Any warning or error of the page fails the run, after the pictures are
+  // written. Only Chrome's own remark that reading a picture back is slow is ours.
+  const heard=new Map()
+  page.on('console',m=>{
+    if(m.type()!=='error'&&m.type()!=='warning'||/GPU stall due to ReadPixels/.test(m.text()))return
+    const text='['+m.type()+'] '+m.text().replace(/0x[0-9a-f]{8,}/g,'').slice(0,1800);heard.set(text,(heard.get(text)??0)+1)
+    if(heard.get(text)===1)console.log(text)
+  })
+  // Chrome does not say who sent an empty picture to the card. This does.
+  await page.addInitScript(()=>{
+    Error.stackTraceLimit=60
+    const p=WebGL2RenderingContext.prototype,where=()=>Error().stack.split('\n').slice(3).filter(x=>!x.includes('/.vite')).slice(0,8).map(x=>x.trim().replace(/https?:\/\/[^/]+/,'').replace(/\?[^:)]*/,'')).join('\n    ')
+    for(const name of ['texImage2D','texSubImage2D','texStorage2D','renderbufferStorage','renderbufferStorageMultisample']){
+      const old=p[name]
+      p[name]=function(...a){
+        const s=a.at(-1),two=name==='texStorage2D'||name.startsWith('render')?a.slice(-2):name==='texImage2D'&&a.length>=9?a.slice(3,5):s&&typeof s==='object'&&'width' in s?[s.width,s.height]:[1,1]
+        if(!(two[0]>0&&two[1]>0))console.error('Empty picture: '+name+' '+two.join('x')+', station '+(this.canvas.dataset?.station??'none yet')+', '+(s?.constructor?.name)+'\n    '+where())
+        return old.apply(this,a)
+      }
+    }
+  })
+  const query=(only?'only='+only+'&':'')+'capture&size='+w+'x'+h
   await page.goto(server.resolvedUrls.local[0]+'ending.html?'+query)
   await page.waitForFunction(()=>window.capture,null,{timeout:300000})
+  if(has('light'))await page.evaluate(()=>{const c=window.film.reel??window.film.credits;c.lighter()})
   const add=!only&&has('credits')?await page.evaluate(()=>window.credits):0
   rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true})
   const tiles=[],began=Date.now()
@@ -53,4 +76,5 @@ try{
     left:i%n*(cell+gap),top:Math.floor(i/n)*(tall+gap)})))
   await sharp({create:{width:n*(cell+gap)-gap,height:Math.ceil(cells.length/n)*(tall+gap)-gap,channels:3,background:'#222'}}).composite(cells).jpeg({quality:86}).toFile(out+'/sheet.jpg')
   console.log(tiles.length+' pictures in '+out+', '+((Date.now()-began)/tiles.length).toFixed(0)+' ms each')
+  if(heard.size){console.log('FAILED: '+[...heard.values()].reduce((a,b)=>a+b)+' warnings or errors of the page, '+heard.size+' kinds, see above');process.exitCode=1}
 }finally{await browser.close();await server.close()}

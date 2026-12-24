@@ -3,6 +3,7 @@ import type {Step} from '../overture/shaders.ts'
 import type {StationId} from './timing.ts'
 import type {Lights} from './world/light.ts'
 import type {Air} from './world/air.ts'
+import type {SendOptions} from './world/send.ts'
 
 export type {Step}
 export type Point=readonly [x:number,y:number,z:number]
@@ -52,8 +53,9 @@ export interface Station{
   readonly stills?:readonly (readonly [from:number,shows:number])[]
   // Where the red line comes in, and where it leaves for the next station. The
   // hall draws it in between: it is at `enter` at `until`, and sets out from
-  // `leave` at `from`. Local space and time.
-  readonly red?:{enter?:Point,until?:number,leave?:Point,from?:number}
+  // `leave` at `from`. Local space and time. `enters` and `leaves` are how wide it
+  // is there, in metres, if a station draws it wider than the hall does (.017).
+  readonly red?:{enter?:Point,until?:number,enters?:number,leave?:Point,from?:number,leaves?:number}
   dispose():void
 }
 export interface Kit{
@@ -62,7 +64,10 @@ export interface Kit{
   // A picture under public/ending/<lane>/, decoded and ready.
   picture(path:string):Promise<HTMLImageElement>
   // The same as a texture on the graphics card: const map=yield* kit.texture(path)
-  texture(path:string):Generator<Step,Texture>
+  // It is sent in strips, one for each step, as the film before is still running.
+  texture(path:string,o?:SendOptions):Generator<Step,Texture>
+  // The same for a picture that is here already or a canvas painted once.
+  send(image:HTMLImageElement|HTMLCanvasElement,o?:SendOptions):Generator<Step,Texture>
   // The finished film at any second of the live player's clock, drawn now.
   // One call for each frame at most. It holds display values: raw:true.
   film(seconds:number,w:number,h:number):Texture

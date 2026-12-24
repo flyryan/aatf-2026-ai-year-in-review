@@ -22,7 +22,7 @@ uniform vec3 eye;
 uniform float now;
 uniform float thick;
 varying vec2 at;
-const int STEPS=14;
+uniform int most;
 // Light in the air stays close to what gives it, and leaves mostly forward.
 vec3 glowAt(vec3 p){
   vec3 sum=vec3(0.);
@@ -51,8 +51,8 @@ void main(){
   ivec2 g=ivec2(mod(gl_FragCoord.xy,4.));
   float jitter=(float(((g.x^g.y)&1)*8+(g.y&1)*4+(((g.x>>1)^(g.y>>1))&1)*2+(g.y>>1))+.5)/16.;
   vec3 sum=vec3(0.);float before=0.,towards=.35+1.9*pow(.5+.5*dot(ray,moonward),4.);
-  for(int i=0;i<STEPS;i++){
-    float k=(float(i)+jitter)/float(STEPS),d=end*k*k,step1=d-before;before=d;
+  for(int i=0;i<most;i++){
+    float k=(float(i)+jitter)/float(most),d=end*k*k,step1=d-before;before=d;
     vec3 p=eye+ray*d;
     float smoke=.12+1.7*cloud(p*vec3(.55,.8,.55)+vec3(now*.05,-now*.022,now*.035))*cloud(p*1.9+vec3(-now*.07,now*.03,0.));
     smoke*=exp(-max(p.y,0.)*.16);
@@ -230,7 +230,7 @@ export class Lens{
     const depth={value:this.stage.depthTexture},near={value:new Vector2(.05,260)},focus={value:new Vector4()},texel={value:new Vector2()}
     const make=(fragmentShader:string,uniforms:Record<string,IUniform>)=>new ShaderMaterial({vertexShader,fragmentShader,uniforms,depthTest:false,depthWrite:false,blending:NoBlending})
     this.passes={
-      haze:make(haze,{...lighting(lights,air),depth,near,back:{value:new Matrix4()},thick:{value:1}}),
+      haze:make(haze,{...lighting(lights,air),depth,near,back:{value:new Matrix4()},thick:{value:1},most:{value:14}}),
       clear:make(clear,{texel:{value:new Vector2()},scene:{value:this.fog.texture}}),
       halve:make(halve,{depth,near,focus,texel:{value:new Vector2()},scene:{value:this.stage.texture}}),
       blur:make(blur,{focus,texel,scene:{value:this.half.texture}}),
@@ -249,6 +249,8 @@ export class Lens{
     size(this.half,2);size(this.soft,2);size(this.calm,2);size(this.fog,4);size(this.still,4)
     this.falls.forEach((t,i)=>size(t,4*2**i));this.rises.forEach((t,i)=>size(t,4*2**i))
   }
+  // For a machine that can't keep up: fewer looks along the way through the air.
+  light(){this.passes.haze.uniforms.most.value=10}
   private run(m:ShaderMaterial,to:WebGLRenderTarget|null){
     this.pass.material=m
     this.renderer.setRenderTarget(to);this.renderer.render(this.scene,this.camera)
@@ -265,6 +267,10 @@ export class Lens{
     const {haze,clear,halve,blur,settle,down,rise,grade}=this.passes,{width:w,height:h}=this.stage,r=this.renderer
     r.autoClear=false
     grade.uniforms.texel.value.set(1/w,1/h)
+    grade.uniforms.look.value.set(look.bloom,look.grain,look.edge,look.split)
+    grade.uniforms.frame.value=frame;grade.uniforms.plain.value=look.plain
+    // Nothing of the lens is seen: then nothing of it is drawn either.
+    if(look.plain>=1){this.run(grade,null);r.autoClear=true;return}
     halve.uniforms.texel.value.set(1/w,1/h)
     halve.uniforms.near.value.set(camera.near,camera.far)
     halve.uniforms.focus.value.set(look.focus,look.aperture,look.widest,1)
@@ -287,8 +293,6 @@ export class Lens{
       rise.uniforms.texel.value.set(1/from.width,1/from.height)
       this.run(rise,this.rises[i]);from=this.rises[i]
     }
-    grade.uniforms.look.value.set(look.bloom,look.grain,look.edge,look.split)
-    grade.uniforms.frame.value=frame;grade.uniforms.plain.value=look.plain
     this.run(grade,null)
     r.autoClear=true
   }

@@ -1,3 +1,4 @@
+import type {Step} from '../../overture/shaders.ts'
 import hand from './hand.json' with {type:'json'}
 
 // Handwriting with a hand in it. The letters are Caveat's. `hand.json` knows in
@@ -14,7 +15,13 @@ export interface Script{
   at(u:number):{x:number,y:number,down:boolean}
 }
 const face=(px:number)=>`700 ${px}px Caveat, cursive`
-export function script(text:string,{width,rows,align='left',px=150}:{width:number,rows?:readonly string[],align?:'left'|'center',px?:number}):Script{
+interface How{width:number,rows?:readonly string[],align?:'left'|'center',px?:number}
+export function script(text:string,o:How):Script{
+  const all=scripting(text,o)
+  for(;;){const next=all.next();if(next.done)return next.value}
+}
+// The same in small steps, for a preparation while something else is playing.
+export function* scripting(text:string,{width,rows,align='left',px=150}:How):Generator<Step,Script>{
   const canvas=document.createElement('canvas'),c=canvas.getContext('2d',{willReadFrequently:true})!
   c.font=face(px)
   const list=[...rows??[]]
@@ -33,7 +40,8 @@ export function script(text:string,{width,rows,align='left',px=150}:{width:numbe
     if(last)time+=Math.hypot(x-last[0],y-last[1])/px*(down?1:.42)+(down?0:.05)
     dots.push([x,y,time,down])
   }
-  list.forEach((row,i)=>{
+  yield 'work'
+  for(const [i,row] of list.entries()){
     const left=pad+(align==='center'?(wide-widths[i])/2:0),y=base+i*lead
     c.fillText(row,left,y)
     let done=''
@@ -46,13 +54,16 @@ export function script(text:string,{width,rows,align='left',px=150}:{width:numbe
       const strokes=glyphs[g]?.s??[[w*.1,-420,w*.35,-40,w*.6,-420,w*.9,-20]]
       for(const s of strokes)for(let j=0;j<s.length;j+=2)go(x+s[j]*px/1000,y+s[j+1]*px/1000,j>0)
     }
-  })
+    yield 'work'
+  }
   const all=time||1
   for(const d of dots)d[2]/=all
+  yield 'work'
   // Each spot belongs to the stroke that passes nearest.
   const W=Math.ceil(canvas.width/2),H=Math.ceil(canvas.height/2),when=new Float32Array(W*H).fill(-1),near=new Float32Array(W*H).fill(1e9)
   const r=Math.ceil(px*.085)
   for(let i=0;i<dots.length;i++){
+    if(i%60===59)yield 'work'
     const [bx,by,bt,down]=dots[i],[ax,ay,at]=down?dots[i-1]:dots[i],n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/4))
     for(let j=1;j<=n;j++){
       const k=j/n,x=(ax+(bx-ax)*k)/2,y=(ay+(by-ay)*k)/2,t=at+(bt-at)*k

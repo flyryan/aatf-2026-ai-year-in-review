@@ -59,7 +59,10 @@ export class Hall{
           vec2 at=q.xy/q.w*.5+.5;
           at+=wave*vec2(.0018,.0060)*(1.-exp(-d*.4));
           // The further a thing stands above the floor, the softer its image.
-          float gap=max(0.,away(at)-q.w);
+          // Depth has no soft edges of its own: four points around it, each on a row
+          // and a column of its own, keep the coarser grid of the picture out of sight.
+          vec2 t1=1./vec2(textureSize(deep,0)),t2=t1*vec2(1.2,.4),t3=t1*vec2(-.4,1.2);
+          float gap=.25*(max(0.,away(at+t2)-q.w)+max(0.,away(at-t2)-q.w)+max(0.,away(at+t3)-q.w)+max(0.,away(at-t3)-q.w));
           float worn=.72+.56*fbm(p*.9)+.25*fbm(p*7.);
           float rough=clamp(gap/(gap+d)*.95,0.,1.)*worn+.004;
           float size=float(textureSize(mirror,0).y),lod=log2(1.+rough*size*.017);

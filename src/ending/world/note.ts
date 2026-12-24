@@ -1,9 +1,11 @@
-import {CanvasTexture,DataTexture,RedFormat,FloatType,Group,Mesh,PlaneGeometry,ShaderMaterial,LinearFilter,LinearMipmapLinearFilter,NearestFilter,Vector3} from 'three'
+import {CanvasTexture,DataTexture,RedFormat,FloatType,Group,Mesh,PlaneGeometry,ShaderMaterial,LinearFilter,LinearMipmapLinearFilter,NearestFilter,NoColorSpace,Vector3} from 'three'
+import type {Texture} from 'three'
 import type {Kit} from '../station.ts'
+import type {Step} from '../../overture/shaders.ts'
 import {noise} from './glsl.ts'
 import {over,typed,typedVertex,typing} from './type.ts'
 import {red} from './line.ts'
-import {script} from './hand.ts'
+import {script,scripting,type Script} from './hand.ts'
 
 export interface NoteOptions{
   text:string
@@ -27,8 +29,18 @@ export interface Note{
 // The person's note, in red pencil, in the air. Its place is the start of the
 // first row, on the line.
 export function note(kit:Kit,{text,width,size=.2,rows,align='left'}:NoteOptions):Note{
-  const s=script(text,{width:width/size,rows,align}),k=size/s.px
-  const map=new CanvasTexture(s.canvas);map.generateMipmaps=true;map.minFilter=LinearMipmapLinearFilter;map.magFilter=LinearFilter;map.anisotropy=8
+  const s=script(text,{width:width/size,rows,align}),map=new CanvasTexture(s.canvas)
+  map.generateMipmaps=true;map.minFilter=LinearMipmapLinearFilter;map.magFilter=LinearFilter;map.anisotropy=8
+  return written(kit,s,map,size)
+}
+// The same in small steps, for prepare(): const n=yield* writing(kit,{...})
+export function* writing(kit:Kit,{text,width,size=.2,rows,align='left'}:NoteOptions):Generator<Step,Note>{
+  const s=yield* scripting(text,{width:width/size,rows,align})
+  yield 'work'
+  return written(kit,s,yield* kit.send(s.canvas,{color:NoColorSpace}),size)
+}
+function written(kit:Kit,s:Script,map:Texture,size:number):Note{
+  const k=size/s.px
   // Two pictures: the ink, and when the point comes past each spot. The second
   // is never blended with its neighbours.
   const when=new DataTexture(s.when,s.whenW,s.whenH,RedFormat,FloatType);when.minFilter=when.magFilter=NearestFilter;when.needsUpdate=true
@@ -60,7 +72,7 @@ void main(){
   mesh.position.set((s.canvas.width/2-s.left)*k,(s.base-s.canvas.height/2)*k,0);mesh.renderOrder=7
   const root=new Group();root.add(over(mesh))
   return {root,width:s.wide*k,height:s.tall*k,
-    set(v,gone=0,gold=0){u.upto.value=v<=0?-1:v;u.gone.value=gone;u.gold.value=gold;root.visible=v>0&&gone<1},
+    set(v,gone=0,gold=0){u.upto.value=v<=0?-1:v>=1?1.02:v;u.gone.value=gone;u.gold.value=gold;root.visible=v>0&&gone<1},
     tip(v){const {x,y,down}=s.at(v);return {at:new Vector3((x-s.left)*k,(s.base-y)*k,0),down}},
     dispose(){map.dispose();when.dispose();mesh.geometry.dispose();mesh.material.dispose()}}
 }

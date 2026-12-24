@@ -176,10 +176,11 @@ export function brass(kit:Kit){
     vertexShader:'varying vec3 w;varying vec3 n;varying vec3 o;void main(){o=position;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
     fragmentShader:`uniform float now;varying vec3 w;varying vec3 n;varying vec3 o;${noise}${lit}
       void main(){
-        vec3 ray=normalize(w-cameraPosition),m=normalize(n);
+        // Seen from afar one pixel holds half a rod: its glints melt together.
+        vec3 ray=normalize(w-cameraPosition),m=normalize(n);float turn=length(fwidth(m));
         float fine=1.-smoothstep(.2,1.2,max(fwidth(o.x),fwidth(o.y))*90.);
         m=normalize(m+.05*fine*(vec3(value(o.yz*90.),value(o.zx*90.),value(o.xy*90.))-.5));
-        float graze=pow(1.-clamp(-dot(ray,m),0.,1.),5.),worn=.12+.16*fbm(o.xy*7.+o.z*5.);
+        float graze=pow(1.-clamp(-dot(ray,m),0.,1.),5.),worn=min(.9,.12+.16*fbm(o.xy*7.+o.z*5.)+.9*turn);
         vec3 metal=mix(vec3(.93,.60,.22),vec3(1.,.86,.62),graze);
         vec3 c=seen(w,reflect(ray,m),worn,-1)*metal*3.+lightAt(w,m,.25)*metal*.8+moonInk*metal*.35*max(0.,dot(m,moonward))*moonAt(w,.08);
         c+=metal*vec3(.010,.011,.012);
@@ -187,9 +188,10 @@ export function brass(kit:Kit){
       }`})
 }
 const move=(x:number,y:number,z:number,sx=1,sy=1,sz=1,turn=0)=>new Matrix4().compose(new Vector3(x,y,z),new Quaternion().setFromEuler(new Euler(turn,0,0)),new Vector3(sx,sy,sz))
-export function rods(w:number,h:number,d:number,height:number){
+// `out` is how far from the middle they stand, as a part of the width.
+export function rods(w:number,h:number,d:number,height:number,out=.36){
   const list:[BufferGeometry,Matrix4][]=[],z=-d/2-.034,top=h/2+.075
-  for(const x of [-w*.36,w*.36]){
+  for(const x of [-w*out,w*out]){
     const long=height+top-.03
     list.push([new CylinderGeometry(.0125,.0125,long,18,1,true),move(x,top-long/2,z)])
     list.push([new CylinderGeometry(.024,.018,.03,20),move(x,top+.012,z)],[new CylinderGeometry(.006,.02,.022,20),move(x,top+.037,z)])

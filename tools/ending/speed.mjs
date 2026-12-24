@@ -1,9 +1,16 @@
-// How long one picture takes on this machine's own graphics card:
+// How long one picture takes on this machine's own graphics card, and where:
 //   python3 working/opus/turn.py node tools/ending/speed.mjs snow 4,10,20 [2752x2064] [webkit|chromium]
-// Draws twenty pictures around each moment and waits for the card after each.
+// Draws pictures around each moment and waits for the card after each. The
+// parts: `film` is the finished film drawing itself on its canvas, `update` the
+// station's own code without that, `upload` canvases going to the card.
+//   … speed.mjs table [seconds between two moments, 3]
+// The whole credits with their handovers, three times over: the middle and the
+// worst picture of every moment, and per station.
+//   … speed.mjs snow steps
+// Every step of the preparation instead: its script, and until the card is done.
 import {createServer} from 'vite'
 import * as browsers from 'playwright'
-const [only,at='1',size='2752x2064',which='webkit']=process.argv.slice(2),[w,h]=size.split('x').map(Number)
+const light=process.argv.includes('light'),[first,at='1',size='2752x2064',which='webkit']=process.argv.slice(2).filter(a=>a!=='light'),table=first==='table',only=table?'all':first,[w,h]=size.split('x').map(Number)
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await browsers[which].launch(which==='chromium'?{channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-features=Metal']}:{})
@@ -11,25 +18,93 @@ try{
   const page=await browser.newPage({viewport:{width:Math.round(w/2),height:Math.round(h/2)},deviceScaleFactor:2})
   page.on('pageerror',e=>console.log('[error]',e.message))
   page.on('console',m=>{if(m.type()==='error')console.log('[error]',m.text().slice(0,600))})
-  await page.goto(server.resolvedUrls.local[0]+'ending.html'+(only==='all'?'':'?only='+only))
+  // Uploads, by what is sent and how large it is.
+  await page.addInitScript(()=>{
+    const sent=window.sent={},p=WebGL2RenderingContext.prototype
+    for(const name of ['texImage2D','texSubImage2D','linkProgram','getProgramParameter','generateMipmap','readPixels']){
+      const old=p[name]
+      p[name]=function(...a){
+        const t=performance.now(),r=old.apply(this,a),d=performance.now()-t,s=a.at(-1)
+        const key=name.startsWith('tex')?s instanceof HTMLCanvasElement?'canvas '+s.width+'x'+s.height:s&&s.width?s.constructor.name+' '+s.width+'x'+s.height:'data':name
+        const o=sent[key]??={ms:0,n:0};o.ms+=d;o.n++
+        return r
+      }
+    }
+  })
+  const steps=at==='steps'
+  await page.goto(server.resolvedUrls.local[0]+'ending.html?size='+size+(only==='all'?'':'&only='+only)+(steps?'&steps':''))
   await page.waitForFunction(()=>window.film,null,{timeout:300000})
-  const out=await page.evaluate(async({at,w,h,all})=>{
-    const f=window.film,rows=[]
+  // The paused player goes on drawing its own second. Between two of our
+  // pictures that would empty whatever a station keeps from one to the next.
+  if(!steps)await page.evaluate(()=>{window.requestAnimationFrame=()=>0;return new Promise(go=>setTimeout(go,150))})
+  // With `light` anywhere behind it: the coarser floor and air of a slow machine.
+  if(light)await page.evaluate(()=>(window.film.reel??window.film.credits).lighter())
+  if(table){
+    const gap=Number(at)>0?Number(at):3
+    const {rows,errors}=await page.evaluate(async({w,h,gap})=>{
+      const f=window.film,all={},px=new Uint8Array(4),errors=[];f.resize(w,h)
+      for(let round=0;round<3;round++)for(let t=.5;t<243;t+=gap){
+        try{
+          await f.reel.ready(t)
+          const g=f.reel.renderer.getContext()
+          for(let i=0;i<20;i++){
+            const a=performance.now();f.frameAt(1836+window.credits+t+i/60);const b=performance.now()
+            g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);const e=performance.now()
+            if(i>4)(all[t]??=[]).push([e-a,b-a,round])
+            await new Promise(go=>setTimeout(go,1))
+          }
+        }catch(e){errors.push(t+': '+e.message)}
+      }
+      return {rows:all,errors}
+    },{w,h,gap})
+    const middle=a=>{const s=[...a].sort((x,y)=>x-y);return (s[(s.length-1)>>1]+s[s.length>>1])/2}
+    const at0={open:0,snow:16,pool:48,swirl:80,music:105.6,films:134.4,year:163.2,names:192,dawn:230.4},ids=Object.keys(at0)
+    const list=Object.entries(rows).map(([t,x])=>({t:Number(t),id:ids.findLast(id=>at0[id]<=Number(t)),all:x.map(y=>y[0]),script:x.map(y=>y[1]),rounds:[0,1,2].map(r=>middle(x.filter(y=>y[2]===r).map(y=>y[0])))})).sort((a,b)=>a.t-b.t)
+    console.log('station   middle  worst  script   slowest moments (seconds of the station: middle / worst)')
+    for(const id of ids){
+      const l=list.filter(x=>x.id===id),slow=[...l].sort((a,b)=>middle(b.all)-middle(a.all)).slice(0,4)
+      // A picture that took long only once: something was made at the moment it was first seen.
+      const once=l.flatMap(x=>{const s=[...x.all].sort((a,b)=>b-a);return s[0]>3*middle(x.all)&&s[0]>25&&s[1]<s[0]/2?[(x.t-at0[id]).toFixed(1)+': '+s[0].toFixed(0)]:[]})
+      console.log(id.padEnd(9),middle(l.flatMap(x=>x.all)).toFixed(1).padStart(6),Math.max(...l.flatMap(x=>x.all)).toFixed(0).padStart(6),middle(l.flatMap(x=>x.script)).toFixed(1).padStart(7),'  '+slow.map(x=>(x.t-at0[id]).toFixed(1)+': '+middle(x.all).toFixed(1)+' / '+Math.max(...x.all).toFixed(0)).join(',  ')+(once.length?'   once only '+once.join(', '):''))
+    }
+    const over=list.flatMap(x=>x.all).filter(x=>x>16).length,n=list.flatMap(x=>x.all).length
+    console.log(n+' pictures, '+over+' above 16 ms, '+list.flatMap(x=>x.all).filter(x=>x>11).length+' above 11 ms. The three rounds, middle of all: '+[0,1,2].map(r=>middle(list.map(x=>x.rounds[r])).toFixed(1)).join(', '))
+    for(const e of errors.slice(0,5))console.log('[error] '+e)
+  }
+  const out=table?[]:steps?await page.evaluate(()=>{
+    const all=window.steps,sum=k=>all.reduce((s,x)=>s+x[k],0).toFixed(0)
+    return [all.length+' steps, script '+sum('script')+' ms, with the card '+sum('card')+' ms',
+      ...all.map((x,i)=>({...x,i})).filter(x=>x.script>4||x.card>8).map(x=>'step '+x.i+' ('+x.id+'): script '+x.script.toFixed(0)+', card '+x.card.toFixed(0)+' ms   '+x.where)]
+  }):await page.evaluate(async({at,w,h,all})=>{
+    const f=window.film,rows=[],reel=all?f.reel:f.credits
     f.resize(w,h)
+    let film=0,update=0
+    const host=reel.host,old=host.film
+    host.film=(...a)=>{const t=performance.now(),r=old(...a);film+=performance.now()-t;return r}
     for(const t of at){
       const t0=all?1836+window.credits+t:t
-      if(all){await f.reel.ready(t)}
-      const c=f.shown,g=c.getContext('webgl2'),px=new Uint8Array(4),times=[]
-      for(let i=0;i<24;i++){
-        const a=performance.now();f.frameAt(t0+i/60);const b=performance.now()
+      if(all)await reel.ready(t)
+      for(const p of reel.places)if(p.station&&!p.timed){
+        const s=p.station,u=s.update.bind(s);p.timed=true
+        s.update=x=>{const a=performance.now();u(x);update+=performance.now()-a}
+      }
+      const c=f.shown,g=c.getContext('webgl2'),px=new Uint8Array(4),times=[],sums={}
+      for(let i=0;i<34;i++){
+        film=update=0;for(const k in window.sent)delete window.sent[k]
+        const a=performance.now();f.frameAt(t0+i/60);const b=performance.now(),sent=structuredClone(window.sent)
         g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);const e=performance.now()
-        if(i>3)times.push([b-a,e-a])
+        if(i>5){
+          times.push([b-a,e-a,film,update-film])
+          for(const [k,o] of Object.entries(sent)){const s=sums[k]??={ms:0,n:0};s.ms+=o.ms/28;s.n+=o.n/28}
+        }
         await new Promise(go=>setTimeout(go,1))
       }
-      const mid=k=>times.map(x=>x[k]).sort((a,b)=>a-b)[10].toFixed(1)
-      rows.push(t+' s: '+mid(1)+' ms, of it script '+mid(0)+'  at '+c.width+'x'+c.height+'  '+(g.getParameter(g.RENDERER)))
+      // WebKit's clock counts whole milliseconds: means tell more than medians.
+      const mean=k=>(times.reduce((s,x)=>s+x[k],0)/times.length).toFixed(1),worst=Math.max(...times.map(x=>x[1])).toFixed(0)
+      const sent=Object.entries(sums).filter(([,o])=>o.ms>.15).sort((a,b)=>b[1].ms-a[1].ms).map(([k,o])=>k+' '+o.ms.toFixed(1)+' ms'+(o.n>1.2?' ×'+o.n.toFixed(0):'')).join(', ')
+      rows.push(t+' s: '+mean(1)+' ms (worst '+worst+'), script '+mean(0)+' = film '+mean(2)+', update '+mean(3)+', the rest from: '+(sent||'nothing large')+'   at '+c.width+'x'+c.height)
     }
     return rows
   },{at:at.split(',').map(Number),w,h,all:only==='all'})
-  console.log(only+' in '+which+'\n'+out.join('\n'))
+  if(!table)console.log(only+' in '+which+'\n'+out.join('\n'))
 }finally{await browser.close();await server.close()}

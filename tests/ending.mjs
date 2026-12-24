@@ -1,0 +1,265 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,readdirSync} from 'node:fs'
+import {createServer} from 'vite'
+import {start,landing,duration,length,credits,stations,at,lasts,bar} from '../src/ending/timing.ts'
+import {length as december} from '../src/december/timing.ts'
+
+// The hall, the player and the opening of the credits, without a graphics card.
+const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8')
+const cuts=[]
+const canvas=()=>{
+  const c={width:300,height:150},pen=new Proxy({canvas:c,measureText:s=>({width:s.length*50}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})},
+    {get:(o,k)=>k in o?o[k]:()=>({addColorStop(){}}),set:(o,k,v)=>{o[k]=v;return true}})
+  c.getContext=()=>pen
+  return c
+}
+Object.assign(globalThis,{innerWidth:1280,innerHeight:720,location:{search:''},Path2D:class{ellipse(){} moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} closePath(){} arc(){} arcTo(){} rect(){} roundRect(){} addPath(){}},HTMLCanvasElement:class{},
+  document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,querySelectorAll:()=>[],fonts:{load:async()=>[]}},
+  Image:class{naturalWidth=64;naturalHeight=32;decode(){return Promise.resolve()}},
+  createImageBitmap:async(image,x,y,w,h)=>{const b={y,h,open:true,close(){this.open=false}};cuts.push(b);return b}})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+test.after(()=>server.close())
+const load=p=>server.ssrLoadModule(p)
+const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights}=await load('/src/ending/world/light.ts')
+// All of them before the first test: the server closes after the last one that is known.
+const {make}=await load('/src/ending/open/index.ts')
+const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
+const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts')
+const {fibres}=await load('/src/ending/open/fibres.ts'),{last}=await load('/src/ending/landing/macro.ts')
+const pause=(ms=0)=>new Promise(go=>setTimeout(go,ms))
+const sent=[]
+// A renderer that keeps count and draws nothing.
+const renderer=()=>({domElement:{width:1,height:1},state:{bindTexture(){}},properties:{get:()=>({})},info:{programs:[]},capabilities:{getMaxAnisotropy:()=>8},
+  initTexture(){},setRenderTarget(){},compile(){},render(){},getContext:()=>new Proxy({isContextLost:()=>false},{get:(o,k)=>o[k]??(()=>0)})})
+const kit=([w,h]=[1280,720])=>{
+  function* send(){
+    let there=false;setTimeout(()=>{there=true})
+    while(!there)yield 'wait'
+    const t=new T.DataTexture(new Uint8Array(4),1,1);sent.push(t);return t
+  }
+  const a=air();a.size.value.set(w,h)
+  return {renderer:renderer(),camera:new T.PerspectiveCamera(),air:a,lights:new Lights(),mirror:{picture:null,depth:null,from:new T.Matrix4(),wanted:false},send,texture:send}
+}
+const run=async(steps,most=1e9)=>{let n=0;while(n<most){const next=steps.next();if(next.done)return {n,done:true,value:next.value};if(next.value==='wait')await pause();else n++}return {n,done:false}}
+// Everything that is held on the graphics card, until it is given back.
+const watch=held=>x=>{if(x&&!x.held){x.held=true;held.add(x);x.addEventListener('dispose',()=>held.delete(x))}}
+const keep=(held,group)=>{const add=watch(held);sent.forEach(add);group.traverse(o=>{if(!o.isMesh)return;add(o.geometry);add(o.material);for(const u of Object.values(o.material.uniforms??{}))for(const v of [u.value].flat())if(v?.isTexture&&!v.isRenderTargetTexture)add(v)})}
+
+test('the stations of the credits stand one behind the other on the bars of the score',()=>{
+  assert.equal(start,december)
+  let end=0
+  for(const [id,bars] of stations){
+    assert.ok(Math.abs(at[id]-end)<1e-6,id);assert.ok(Math.abs(lasts[id]-bars*bar)<1e-9,id);end=at[id]+lasts[id]
+  }
+  assert.ok(Math.abs(end-credits)<1e-6&&Math.abs(landing+credits-duration)<1e-9&&Math.abs(start+duration-length)<1e-9)
+})
+test('the released pages take nothing from the ending yet',()=>{
+  const files=(dir,out=[])=>{
+    for(const e of readdirSync(new URL(dir,root),{withFileTypes:true}))e.isDirectory()?dir+e.name!=='src/ending'&&files(dir+e.name+'/',out):/\.(ts|css)$/.test(e.name)&&out.push(dir+e.name)
+    return out
+  }
+  const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='ending.html'),code=files('src/')
+  assert.ok(pages.length&&code.length>100)
+  for(const f of pages)assert.doesNotMatch(read(f),/src\/ending|public\/ending/,f)
+  for(const f of code)assert.doesNotMatch(read(f),/(from|import\(|import)\s*['"][^'"]*\/ending\//,f)
+})
+test('the first paper of the credits is the last paper of the landing',()=>{
+  const macro=read('src/ending/landing/macro.ts')
+  const same=s=>s.replace(/\/\/.*$/gm,'').replace(/\b(hash|noise)1\b/g,'$1').replace(/\s+/g,'')
+  const mine=same(fibres),there=same(macro)
+  for(const [from,to] of [['floathash','vec3fibre'],['floate=max','returnc*']]){
+    const a=mine.indexOf(from),part=mine.slice(a,mine.indexOf(to,a));assert.ok(part.length>200)
+    assert.ok(there.includes(part),'the two have changed apart: '+from)
+  }
+})
+
+// ——— The opening ———
+const shapes=[[1753,1315],[1920,1080],[603,1311],[1032,1376]]
+const build=async size=>{
+  const k=kit(size),s=make(k),update=s.update;await run(s.prepare())
+  // As the player does it: last frame's small lights go out first.
+  return Object.assign(s,{lamps:()=>k.lights.uniforms.lampInk.value.flatMap((c,i)=>c.lengthSq()?[c.toArray(),k.lights.uniforms.lampAt.value[i].toArray()]:[]),update(f){k.lights.clear();update.call(s,f)}})
+}
+const frame=(t,[w,h],low=false)=>({t,lasts:lasts.open,time:t,w,h,phone:w<h,low})
+const plain=v=>v?.isTexture||v===null?null:v?.toArray?v.toArray():Array.isArray(v)||ArrayBuffer.isView(v)?[...v].map(plain):typeof v==='object'?null:v
+function state(s,t,size){
+  s.group.updateMatrixWorld(true);const all=[s.view(frame(t,size)),s.lamps()]
+  const walk=o=>{if(!o.visible)return;if(o.material)all.push([o.matrixWorld.toArray(),Object.entries(o.material.uniforms??{}).filter(([k])=>!/^(now|size|lamp.*|panel.*)$/.test(k)).map(([k,u])=>[k,plain(u.value)])]);o.children.forEach(walk)}
+  walk(s.group)
+  return JSON.stringify(all,(_,v)=>typeof v==='number'?Math.round(v*1e5)/1e5+0:v)
+}
+test('open says who did what, in these words, and shows them in the pictures without motion',async()=>{
+  const s=await build(shapes[0])
+  assert.deepEqual(s.says.slice(1).map(([,text])=>text),['How this film was made.','The stories came from AI News Daily. A person gave the notes. AI painted, coded and composed.',
+    'No scene is generated video. Code draws each one while you watch.'])
+  s.says.forEach(([t],i)=>assert.ok(t>=0&&t<lasts.open&&(!i||t>s.says[i-1][0])))
+  s.stills.forEach(([from,shows],i)=>assert.ok(shows>=from&&shows<(s.stills[i+1]?.[0]??lasts.open)+.5))
+  // Every still has its whole statement lit, and only that one.
+  for(const size of [shapes[0],shapes[2]]){
+    const one=await build(size)
+    for(const [n,[,t]] of s.stills.entries()){
+      one.update(frame(t,size));const lit=[]
+      one.group.traverseVisible(o=>{const u=o.material?.uniforms;if(u?.ink1&&u.show.value*u.bright.value>.98)lit.push(o)})
+      assert.equal(lit.length,(size[0]>size[1]?[1,5,3]:[3,5,4])[n],`${size} at ${t}`)
+    }
+    one.dispose()
+  }
+  s.dispose()
+})
+test('open: a jump shows the same picture as playing there, also after a turn',async()=>{
+  for(const size of [shapes[1],shapes[2]]){
+    const other=size===shapes[2]?shapes[1]:shapes[2],s=await build(size),played=new Map(),stops=[0,.6,1.9,2.4,4.8,7.2,8.3,9.4,10.9,12.15,13.3,14.6,15.9,17.2]
+    for(let i=0,k=0;i<stops.length;k++)if(k/30>=stops[i]){s.update(frame(stops[i],size));played.set(stops[i],state(s,stops[i],size));i++}else s.update(frame(k/30,size))
+    // The first turn has to fetch the other pictures. The film goes on meanwhile.
+    for(let i=0;i<400;i++){s.update(frame(3,other));if(i%4===0)await pause()}
+    for(const t of [...stops].reverse()){s.update(frame(16-t,other));s.update(frame(t,size));assert.equal(state(s,t,size),played.get(t),`${size} at ${t}`)}
+    s.dispose()
+  }
+})
+test('open begins on the very scale and place of the landing’s last picture',async()=>{
+  for(const [w,h] of shapes){
+    const s=await build([w,h]),f=frame(0,[w,h]);s.update(f);s.group.updateMatrixWorld(true)
+    const v=s.view(f),c=new T.PerspectiveCamera(v.fov,w/h,.001,100);c.position.set(...v.position);c.lookAt(...v.target);c.updateMatrixWorld()
+    const shape=JSON.parse(read('src/ending/open/shape.json'))[w<h?'tall':'wide'],{x,y,scale}=last(w,h)
+    let page;s.group.traverse(o=>{if(o.isMesh&&o.renderOrder===3&&!o.matrixAutoUpdate)page=o});assert.ok(page)
+    const seen=(px,py)=>{const p=new T.Vector3(px,py,0).applyMatrix4(page.matrixWorld).project(c);return [(p.x+1)*w/2,(1-p.y)*h/2]}
+    const [dx,dy]=shape.dots[2],a=seen(dx,dy),b=seen(dx+10,dy),d=seen(dx,dy+10)
+    assert.ok(Math.hypot(a[0]-x,a[1]-y)<.02,`${w}x${h}: dot at ${a}, landing at ${[x,y]}`)
+    assert.ok(Math.abs(b[0]-a[0]-10*scale)<.02&&Math.abs(b[1]-a[1])<.02&&Math.abs(d[1]-a[1]-10*scale)<.02&&Math.abs(d[0]-a[0])<.02,`${w}x${h} is turned or of another size`)
+    s.dispose()
+  }
+})
+test('open gives everything back, also when somebody jumps on while it is being built',async()=>{
+  const {n}=await run(make(kit()).prepare())
+  for(let stop=1;stop<=n+1;stop+=stop>n-30?1:7){
+    sent.length=0;const s=make(kit()),steps=s.prepare(),held=new Set()
+    for(let i=0;i<stop;i++){const r=await run(steps,1);keep(held,s.group);if(r.done)break}
+    if(stop>n)for(const size of [shapes[0],shapes[2]])for(let i=0;i<200;i++){s.update(frame(i/12,size));keep(held,s.group);if(i%4===0)await pause()}
+    assert.ok(held.size);steps.return();s.dispose()
+    assert.equal(held.size,0,`stopped after ${stop} of ${n} steps`)
+  }
+})
+
+test('open leaves time to read: each statement stands whole for more than three seconds',async()=>{
+  for(const size of [shapes[0],shapes[2]]){
+    const s=await build(size),whole=[]
+    for(let t=0;t<17.5;t+=.05){
+      s.update(frame(t,size));const lit=[]
+      s.group.traverseVisible(o=>{const u=o.material?.uniforms;if(u?.ink1&&u.show.value*u.bright.value>.9)lit.push(o)})
+      whole.push(lit.length)
+    }
+    const of=n=>whole.filter(x=>x===n).length*.05,[title,told,live]=size[0]>size[1]?[1,5,3]:[3,5,4]
+    assert.ok(of(told)>3.4,`first ${of(told)}`);assert.ok(of(live)>3.1||title===live,`second ${of(live)}`)
+    s.dispose()
+  }
+})
+
+// ——— What every station uses ———
+test('the line keeps an even ribbon, so that its light has no teeth',()=>{
+  const l=line(kit(),{seed:5,unrest:.6,press:m=>1+m/10,points:[[0,0,0],[1,.2,-2],[-1,0,-5],[2,.4,-9],[0,0,-14]]})
+  const {info,position}=l.root.children[0].geometry.attributes
+  assert.equal(info.itemSize,4)
+  for(let i=2;i<info.count;i+=2){
+    const step=info.getX(i)-info.getX(i-2);assert.ok(step>0)
+    assert.ok(Math.abs(info.getW(i)-info.getW(i-2))<.11*step+1e-5,'width jumps at '+info.getX(i))
+    assert.ok(Math.abs(info.getZ(i)-info.getZ(i-2))<2.5*step+.12,'pressure jumps at '+info.getX(i))
+  }
+  for(const m of [0,.3,l.length/2,l.length])assert.ok(Number.isFinite(l.at(m).x))
+  assert.ok(l.at(0).distanceTo(new T.Vector3(position.getX(0),position.getY(0),position.getZ(0)))<1e-6)
+  l.dispose()
+})
+test('handwriting comes out the same in small steps as at once',async()=>{
+  const o={width:9},all=script('Make the paws softer, please',o),r=await run(scripting('Make the paws softer, please',o))
+  assert.ok(r.n>4);assert.deepEqual([r.value.whenW,r.value.whenH,r.value.wide,r.value.tall],[all.whenW,all.whenH,all.wide,all.tall]);assert.deepEqual(r.value.when,all.when)
+  for(let u=0;u<=1;u+=.05)assert.deepEqual(r.value.at(u),all.at(u))
+})
+test('a picture goes to the graphics card row by row, once, and a stopped one comes back',async()=>{
+  const put=[],r={...renderer(),getContext:()=>new Proxy({texSubImage2D:(...a)=>put.push([a[3],a[5]])},{get:(o,k)=>o[k]??(()=>0)})},image={width:1000,height:1111}
+  cuts.length=0
+  assert.ok((await run(send(r,image))).value.isTexture)
+  const rows=new Uint8Array(1111);for(const [y,h] of put)for(let i=y;i<y+h;i++)rows[i]++
+  assert.ok(rows.every(n=>n===1));assert.ok(put.every(([,h])=>h*1000<=210_000));assert.ok(cuts.every(c=>!c.open))
+  for(let stop=1;stop<5;stop++){
+    cuts.length=0;const steps=send(r,image);let gone=false,made;const init=r.initTexture;r.initTexture=t=>{made=t;t.addEventListener('dispose',()=>{gone=true})}
+    await run(steps,stop);steps.next();steps.return();await pause(2);r.initTexture=init
+    assert.ok(made&&gone&&cuts.every(c=>!c.open),'stopped after '+stop)
+  }
+})
+test('no light in the hall jumps when a seventh pane comes nearer',()=>{
+  const lights=new Lights(),scene=new T.Scene(),picture=new T.Texture(),panes=[...Array(9)].map((_,i)=>{
+    const object=new T.Object3D();object.position.set(i%2?2:-2,1.5,-i*3);scene.add(object);const p={object,w:3.2,h:1.8,power:1,picture};lights.add(p);return p})
+  const power=lights.material.uniforms.power,r=renderer()
+  let before
+  for(let z=4;z>-24;z-=.02){
+    const drawn=[];r.render=()=>drawn.push(power.value)
+    scene.updateMatrixWorld();lights.expose(r,new T.Vector3(0,1.5,z))
+    const given=panes.map(p=>lights.places.has(p)?drawn[lights.places.get(p)*2]:0)
+    if(before)given.forEach((v,i)=>assert.ok(Math.abs(v-before[i])<.06,`pane ${i} jumps from ${before[i]} to ${v} at ${z}`))
+    before=given
+  }
+})
+
+// ——— The player ———
+const player=o=>Object.assign(Object.create(Credits.prototype),{canvas:{dataset:{},width:1280,height:720},renderer:renderer(),host:{arrived(){}},scene:new T.Scene(),probe:new T.PerspectiveCamera(),
+  lens:{stage:null,light(){this.lit=true}},links:new Map(),kit:kit(),lost:false,master:false,set:true,light:false,pace:{scale:1,late:()=>true},
+  places:stations.map(([id])=>({id,matrix:new T.Matrix4(),ready:false})),drawn:[],resize(){this.sized=(this.sized??0)+1},draw(...a){this.drawn.push(a)}},o)
+const fake=(log,o={})=>()=>({group:new T.Group().add(new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial())),*prepare(){for(let i=0;i<5;i++){log.held=(log.held??0)+1;yield i%2?'wait':'work'}},
+  view:()=>({position:[0,1,2],target:[0,1,0],fov:40}),update(){},dispose(){log.held=0;log.gone=(log.gone??0)+1},...o})
+const quietly=async f=>{const said=console.error,all=[];console.error=(...a)=>all.push(a.join(' '));try{await f()}finally{console.error=said}return all}
+test('a station that somebody jumps away from is given back at every step',async()=>{
+  for(let stop=1;stop<12;stop++){
+    const c=player(),p=c.places[2],log={};p.steps=c.build(p,fake(log));const {done}=await run(p.steps,stop)
+    c.drop(p);assert.equal(log.held,0,'after '+stop);assert.equal(log.gone,1);assert.ok(!p.ready&&!p.steps&&!p.station&&!c.scene.children.length)
+    if(done)return
+  }
+  assert.fail('it was never ready')
+})
+test('a broken station leaves a stand-in in its place and the film goes on',async()=>{
+  const c=player(),p=c.places[2],log={},said=await quietly(async()=>{p.steps=c.build(p,fake(log,{*prepare(){yield 'work';throw Error('broken')}}));await run(p.steps)})
+  assert.ok(p.ready&&p.station);assert.equal(log.gone,1);assert.equal(said.length,1);assert.match(said[0],/pool could not be built/)
+})
+test('each station is prepared before it is seen, goes afterwards, and the last one stays',()=>{
+  const c=player(),wanted=t=>c.wanted(t).map(p=>p.id)
+  for(const [id] of stations)for(let t=Math.max(0,at[id]-8);t<at[id]+lasts[id];t+=.5)assert.ok(wanted(t).includes(id),id+' at '+t)
+  for(let t=0;t<credits;t+=.5)assert.ok(wanted(t).length<=3,'too many at '+t)
+  assert.deepEqual(wanted(credits+600),['dawn'])
+})
+test('waiting for a picture ends when the graphics card is lost',async()=>{
+  await player({lost:true}).ready(20)
+  const c=player({guest:{}});assert.equal(c.step(20),undefined);await c.ready(20)
+})
+test('a jump builds what is seen first, by itself, and says when it is there',async()=>{
+  const c=player({set:false}),log={},build=c.build;c.opening=(function*(){yield 'wait';yield 'work';c.set=true})()
+  c.build=function(p){return build.call(this,p,fake(log))}
+  assert.equal(c.wanted(at.names+5)[0].id,'names');assert.ok(!c.whole(at.names+5))
+  const said=[],film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,last:start+landing+at.names+5,screen:{dispatchEvent:e=>said.push(e.type)},page:{},stage:{}})
+  await film.hurry();assert.deepEqual(said,['backdropready']);assert.ok(film.there()&&c.places.find(p=>p.id==='names').ready)
+  // Past the end the last picture is asked for again and again.
+  c.frameAt=()=>{};film.last=start+duration+5;assert.equal(film.linger(1),false);await film.hurry()
+  for(let i=0;i<200&&film.hurrying;i++)await pause(1)
+  assert.equal(film.linger(2),true)
+  // One that can't be built holds nobody up.
+  const lost=player();lost.build=function*(){yield 'work'};film.credits=lost;film.last=start+landing+20;await film.hurry();assert.ok(!film.there())
+})
+test('a visit has the hall to itself until the film goes on',async()=>{
+  const c=player(),log={},old={};c.places[8].steps=c.build(c.places[8],fake(old));await run(c.places[8].steps)
+  let steps=0;const v=await c.visit(fake(log),()=>steps++);assert.ok(steps>5);assert.equal(old.gone,1)
+  v.draw(3);assert.deepEqual(c.drawn.pop(),[3,false]);assert.equal(c.frame(c.guest,3,false).lasts,Infinity)
+  c.frameAt(100);assert.equal(log.gone,1);assert.equal(c.guest,undefined);c.drawn.length=0;v.draw(4);v.leave();assert.equal(c.drawn.length,0)
+  // The film may also go on while the visit is still being built.
+  const again=c.visit(fake(log),()=>{if(c.guest)c.frameAt(101)});await assert.rejects(again,{name:'AbortError'})
+  assert.equal(log.held,0)
+  const said=await quietly(()=>assert.rejects(c.visit(()=>{throw Error('no')})));assert.equal(said.length,1);assert.equal(c.guest,undefined)
+})
+test('a slow machine first loses the finest of floor and air, and only then sharpness',()=>{
+  const c=player();c.keepUp(1);assert.ok(c.light&&c.lens.lit&&c.sized===1&&c.pace.scale===1)
+  c.pace.scale=.72;c.keepUp(2);assert.ok(c.sized===2&&c.pace.scale===.72)
+  const made=player({master:true});made.keepUp(1);assert.ok(!made.light&&!made.sized)
+})
+test('without motion each station stands still on its own pictures',()=>{
+  const c=player();c.places[0].station={stills:[[0,7.4],[8.4,11.4],[12.3,13.9]]}
+  for(const [t,shows] of [[0,7.4],[8.3,7.4],[8.4,11.4],[12.2,11.4],[15,13.9]])assert.equal(c.still(t),shows)
+  // One that names none shows two moments of its own.
+  for(const t of [at.pool,at.pool+31])assert.ok(c.still(t)>at.pool&&c.still(t)<at.pool+lasts.pool)
+})

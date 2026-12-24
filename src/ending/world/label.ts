@@ -1,5 +1,5 @@
-import {CanvasTexture,Group,Mesh,PlaneGeometry,ShaderMaterial,LinearFilter,LinearMipmapLinearFilter,InstancedBufferGeometry,InstancedBufferAttribute,DynamicDrawUsage} from 'three'
-import type {Kit} from '../station.ts'
+import {CanvasTexture,Group,Mesh,PlaneGeometry,ShaderMaterial,LinearFilter,LinearMipmapLinearFilter,NoColorSpace,InstancedBufferGeometry,InstancedBufferAttribute,DynamicDrawUsage,type Texture} from 'three'
+import type {Kit,Step} from '../station.ts'
 import {noise} from './glsl.ts'
 import {over,typed,typedVertex,typing} from './type.ts'
 
@@ -28,8 +28,20 @@ const split=(s:string)=>s.split(/([{}])/).reduce<{on:boolean,runs:[string,boolea
   if(x==='{')r.on=true;else if(x==='}')r.on=false;else if(x)r.runs.push([x,r.on])
   return r},{on:false,runs:[]}).runs
 // Type in the hall is light itself: no plate, no box behind it.
-export function label(kit:Kit,{text,size,font='600 Jet',color=cream,second=gold,align='left',leading=1.24}:LabelOptions):Label{
-  const lines=(typeof text==='string'?[text]:text).map(split),px=96,pad=26
+export function label(kit:Kit,o:LabelOptions):Label{
+  const t=set(o),map=new CanvasTexture(t.canvas)
+  map.generateMipmaps=true;map.minFilter=LinearMipmapLinearFilter;map.magFilter=LinearFilter;map.anisotropy=8
+  return lit(kit,o,t,map)
+}
+// The same in small steps, for prepare(): const l=yield* lettering(kit,{...})
+export function* lettering(kit:Kit,o:LabelOptions):Generator<Step,Label>{
+  const t=set(o)
+  yield 'work'
+  return lit(kit,o,t,yield* kit.send(t.canvas,{color:NoColorSpace}))
+}
+const px=96,pad=26
+function set({text,font='600 Jet',align='left',leading=1.24}:LabelOptions){
+  const lines=(typeof text==='string'?[text]:text).map(split)
   const c=document.createElement('canvas').getContext('2d')!,face=font.replace(' ',' '+px+'px ')+', Jet, sans-serif'
   c.font=face
   const widths=lines.map(l=>l.reduce((s,[t])=>s+c.measureText(t).width,0)),wide=Math.max(...widths)
@@ -40,8 +52,10 @@ export function label(kit:Kit,{text,size,font='600 Jet',color=cream,second=gold,
     // Red is the first ink, green the second.
     for(const [t,on] of l){c.fillStyle=on?'#0f0':'#f00';c.fillText(t,x,pad+px*.94+i*px*leading);x+=c.measureText(t).width}
   })
-  const map=new CanvasTexture(c.canvas);map.generateMipmaps=true;map.minFilter=LinearMipmapLinearFilter;map.magFilter=LinearFilter;map.anisotropy=8
-  const k=size/px,W=c.canvas.width*k,H=c.canvas.height*k
+  return {canvas:c.canvas,wide,rows:lines.length}
+}
+function lit(kit:Kit,{size,color=cream,second=gold,align='left',leading=1.24}:LabelOptions,{canvas,wide,rows}:ReturnType<typeof set>,map:Texture):Label{
+  const k=size/px,W=canvas.width*k,H=canvas.height*k
   const u={map:{value:map},ink1:{value:[...color]},second:{value:[...second]},show:{value:1},bright:{value:1},now:kit.air.now,...typing(kit)}
   const mesh=new Mesh(new PlaneGeometry(W,H),new ShaderMaterial({uniforms:u,transparent:true,
     vertexShader:`varying vec2 at;${typedVertex}
@@ -52,14 +66,15 @@ void main(){at=uv;vec4 v=modelViewMatrix*vec4(position,1.);soften(v);gl_Position
         float come=smoothstep(0.,.16,show*1.18-at.x-.02*value(at*vec2(60.,6.))),new1=come*(1.-smoothstep(.16,.42,show*1.18-at.x))*step(show,.999);
         vec2 a=s.rg*come;float all=min(1.,a.x+a.y);
         if(all<.004)discard;
-        vec3 c=(ink1*a.x+second*a.y)/max(all,.001)*bright*(1.+1.6*new1);
-        gl_FragColor=vec4(c,all*open1());
+        vec3 c=(ink1*a.x+second*a.y)/max(all,.001)*max(1.,bright)*(1.+1.6*new1);
+        // Below 1 it goes away. It never turns dark in front of something lighter.
+        gl_FragColor=vec4(c,all*min(1.,bright)*open1());
       }`}))
   // Its place is the left end (or middle, or right end) of the first baseline.
   mesh.position.set(align==='left'?W/2-pad*k:align==='center'?0:-W/2+pad*k,-H/2+(pad+px*.94)*k,0)
   mesh.renderOrder=8
   const root=new Group();root.add(over(mesh))
-  return {root,width:wide*k,height:lines.length*size*leading,
+  return {root,width:wide*k,height:rows*size*leading,
     set(show,bright=1){u.show.value=show;u.bright.value=bright;root.visible=show>.001&&bright>.001},
     dispose(){map.dispose();mesh.geometry.dispose();mesh.material.dispose()}}
 }
@@ -68,7 +83,7 @@ const glyphs='0123456789:, APMDecmbr+.×Janury'
 export interface Clock{readonly root:Group,set(text:string,show?:number):void,dispose():void}
 // A running time: change its text in every frame, nothing is painted for it.
 export function clock(kit:Kit,{size,font='600 Jet',color=gold,align='left'}:{size:number,font?:string,color?:Ink,align?:'left'|'center'|'right'}):Clock{
-  const px=96,cell=72,c=document.createElement('canvas').getContext('2d')!
+  const cell=72,c=document.createElement('canvas').getContext('2d')!
   c.canvas.width=cell*glyphs.length;c.canvas.height=128
   c.font=font.replace(' ',' '+px+'px ')+', Jet, monospace';c.textAlign='center';c.fillStyle='#f00'
   ;[...glyphs].forEach((g,i)=>c.fillText(g,(i+.5)*cell,98))

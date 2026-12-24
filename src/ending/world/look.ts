@@ -3,7 +3,7 @@ import type {Make} from '../station.ts'
 import {mix,smooth} from '../../stage/math.ts'
 import {pane} from './pane.ts'
 import {line} from './line.ts'
-import {note} from './note.ts'
+import {writing} from './note.ts'
 import {label} from './label.ts'
 
 // A place to look at the materials of the hall: ending.html?only=look
@@ -18,9 +18,9 @@ export const make:Make=kit=>{
       Q.root.position.set(2.7,1.55,-8.6);Q.root.rotation.y=-.38
       R.root.position.set(-1.9,1.55,-14);R.root.rotation.y=.2
       yield 'work'
-      const n=note(kit,{text:'His hands look weird, and it’s like two awkward sticks typing.',width:1.75,size:.2})
+      const n=yield* writing(kit,{text:'His hands look weird, and it’s like two awkward sticks typing.',width:1.75,size:.2})
       n.root.position.set(.32,2.1,-3.9);n.root.rotation.y=-.12
-      const l=label(kit,{text:['December 17, 7:29 PM'],size:.06});l.root.position.set(.33,1.36,-3.9);l.root.rotation.y=-.12
+      const l=label(kit,{text:['7:29 PM'],size:.06});l.root.position.set(.33,1.36,-3.9);l.root.rotation.y=-.12
       const s=label(kit,{text:['First paws'],size:.075});s.root.position.set(-2.98,.5,-4.3);s.root.rotation.y=.34
       const r=line(kit,{points:[[-3.6,.03,.2],[-2.3,.02,-1.6],[-.3,.05,-2.6],[1.7,.35,-3.1],[2.35,.95,-3.7],[1.5,1.22,-3.9],[.34,1.27,-3.9]]})
       group.add(P.root,Q.root,R.root,n.root,l.root,s.root,r.root)

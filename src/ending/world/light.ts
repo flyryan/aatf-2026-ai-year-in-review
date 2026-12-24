@@ -71,12 +71,14 @@ export class Lights{
       while(o){on&&=o.visible;if(!o.parent&&!(o as Scene).isScene)on=false;o=o.parent}
       if(on)seen.push([p,p.power*p.w*p.h/(4+at.setFromMatrixPosition(p.object.matrixWorld).distanceToSquared(eye))])
     }
-    seen.sort((a,b)=>b[1]-a[1]);seen.length=Math.min(seen.length,panels)
+    seen.sort((a,b)=>b[1]-a[1])
+    // The sixth fades before a seventh takes its place, so that no light jumps.
+    const next=seen[panels]?.[1]??0;seen.length=Math.min(seen.length,panels)
     u.panelCount.value=seen.length;this.places.clear()
     const size=new Vector3()
     r.setRenderTarget(this.ink);r.autoClear=false
-    seen.forEach(([p],i)=>{
-      this.places.set(p,i)
+    seen.forEach(([p,much],i)=>{
+      this.places.set(p,i);const share=Math.min(1,(much-next)/(much*.35))
       const m=p.object.matrixWorld.elements
       u.panelAt.value[i].set(m[12],m[13],m[14],1)
       size.set(m[0],m[1],m[2]);const sx=size.length()
@@ -84,7 +86,7 @@ export class Lights{
       size.set(m[4],m[5],m[6]);const sy=size.length()
       u.panelV.value[i].set(m[4]/sy,m[5]/sy,m[6]/sy,p.h*sy/2)
       const {map,raw,power,lod,cells}=this.material.uniforms
-      map.value=p.picture;raw.value=p.raw?1:0;power.value=p.power
+      map.value=p.picture;raw.value=p.raw?1:0;power.value=p.power*share
       const width=(p.picture!.image as {width?:number}|undefined)?.width??1
       for(const [t,x,y] of [[this.ink,across,down],[this.cast,fineX,fineY]] as const){
         cells.value.set(x,y);lod.value=p.picture!.generateMipmaps?Math.max(0,Math.log2(width/(x*4))):0
