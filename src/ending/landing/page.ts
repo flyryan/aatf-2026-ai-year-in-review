@@ -1,5 +1,6 @@
 import {type C,type Paints,type Point,ease,mix,oval,paint,sheet,spot,tint,type} from '../../overture/paint.ts'
 import {Paper} from '../../overture/paper.ts'
+import {source} from '../../overture/plates.ts'
 import {rand} from '../../stage/math.ts'
 import {taps} from './times.ts'
 import {shadow} from './shadow.ts'
@@ -27,7 +28,7 @@ function print(p:Paints,phone:boolean){
   c.fillStyle=tint(c,0,0,w*.35,h,'#fac6753d','#ffedb516','#e9b66e46')
   c.fillRect(0,0,w,h)
   const logo=phone?52:54
-  c.drawImage(p.crest,left,37,logo,logo)
+  c.drawImage(source(p.crest),left,37,logo,logo)
   if(phone){
     type(c,'AATF’s 2026',left+65,58,19,black,'700 Gotham')
     type(c,'AI Year in Review',left+65,82,19,black,'700 Gotham')

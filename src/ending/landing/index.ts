@@ -92,7 +92,11 @@ class Film implements LandingFilm{
     this.inside=new Room(a as unknown as RoomArt,this.long,this.bend)
     this.resize(this.kit.canvas.width,this.kit.canvas.height)
     yield 'work'
-    yield* this.fit()
+    // The page is printed from two pictures. It needs them only now. The paper stays
+    // an <img>: Chrome scales an unpacked one a hair differently.
+    const print=new Unpacked();let paper=false
+    a.stock.decode().catch(()=>{}).then(()=>{paper=true})
+    try{yield* print.open([a.crest]);while(!paper)yield 'wait';yield* this.fit()}finally{print.close()}
     yield* shadows();prepareBrace();yield 'work';yield* turnHead(a.shadow)
     yield* this.window.prepare({...a,night:a.city,lit:a.key,panes:a.cityPanes} as unknown as WindowArt)
     yield* this.long.prepare(a)
@@ -113,15 +117,17 @@ class Film implements LandingFilm{
     },6000)
     if(this.unpacked.empty)this.filling=this.unpacked.open(this.plates(),[this.art.arm,this.art.behind])
   }
-  // Every shader draws once where nobody sees it. The first time takes longest.
+  // Every shader draws once where nobody sees it. The first time takes longest, and
+  // whoever asks the card for anything meanwhile waits: so a picture lies between two.
   private *proof():Generator<Step>{
     const {width:w,height:h}=this.kit.canvas,g=sheet(8,8),phone=w/h<1.01,m=new DOMMatrix()
-    this.rake.draw(g,w,h,30.4,m,phone,Math.min(1,1700/Math.max(w,h)));yield 'work'
-    this.macro.draw(g,w,h,m,40);yield 'work'
-    this.window.draw(g,w,h,38,false);yield 'work'
-    this.inside.newYear(w,h,1.7,false,m);this.bend.hide();yield 'work'
-    this.long.room(g,w,h,30.4,new DOMMatrix([w/1700,0,0,w/1700,w*.45,0]));yield 'work'
-    this.long.him(g,w,h,30.4,m,false);yield 'work'
+    this.rake.draw(g,w,h,30.4,m,phone,Math.min(1,1700/Math.max(w,h)));yield 'wait'
+    this.macro.draw(g,w,h,m,40);yield 'wait'
+    this.window.draw(g,w,h,38,false);yield 'wait'
+    this.inside.newYear(w,h,1.7,false,m);this.bend.hide();yield 'wait'
+    this.bend.proof(w,h);yield 'wait'
+    this.long.room(g,w,h,30.4,new DOMMatrix([w/1700,0,0,w/1700,w*.45,0]));yield 'wait'
+    this.long.him(g,w,h,30.4,m,false);yield 'wait'
   }
   private *fit():Generator<Step>{
     const phone=this.kit.canvas.width/this.kit.canvas.height<1.01
@@ -144,7 +150,7 @@ class Film implements LandingFilm{
       while(performance.now()-start<10){const step=this.again.next();if(step.done){this.again=undefined;break}if(step.value==='wait')break}
     }
     if(!this.ready)return
-    this.bend.live=!low&&this.playing(t)
+    this.bend.live=!low&&this.playing(t);this.bend.direct=!exact&&!low
     this.watch();if(this.filling?.next().done)this.filling=undefined
     t=Math.max(0,this.kit.alone?t:Math.min(lasts,t))
     if(low)t=this.kit.alone&&t>=cues.page.leave?alone:still(t)
