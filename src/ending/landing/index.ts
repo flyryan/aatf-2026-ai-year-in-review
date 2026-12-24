@@ -5,7 +5,7 @@ import type {Step} from '../../overture/shaders.ts'
 import type {MakeLanding,LandingFilm,LandingKit} from '../station.ts'
 import times from '../../previously/times.json' with {type:'json'}
 import {landing as lasts,start} from '../timing.ts'
-import {cues,lamp} from './times.ts'
+import {cues,lamp,says} from './times.ts'
 import {Page,above,dot,dotSize,dots,forgetDots,prepareDots,size,specks} from './page.ts'
 import {drawHand,hand} from './hand.ts'
 import {brace,forgetPaws,shadows} from './grasp.ts'
@@ -21,9 +21,6 @@ import {Bend} from './bend.ts'
 
 export const files={
   room:'ending/landing/room.webp',tall:'ending/landing/near.webp',near:'ending/landing/near.webp',empty:'may/empty-keys.webp',photo:'previously/happy-new-year.jpg',
-  // The large painting in the film's last scene, unpacked for the tube. It goes with
-  // that scene: another last scene names its own here.
-  news:'december/universe.webp',
   desk:'overture/desk.webp',stock:'overture/stock.webp',crest:'brand/aatf.webp',
   night:'ending/landing/window.webp',him:'ending/landing/him.webp',lit:'ending/landing/key.webp',eyes:'ending/landing/eyes.webp',lids:'ending/landing/lids.webp',
   eyeMap:'ending/landing/eye-map.webp',panes:'ending/landing/panes.webp',parts:'ending/landing/parts.webp',shadow:'ending/landing/shadow.webp',arm:'ending/landing/tap-arm.webp',behind:'ending/landing/tap-back.webp'
@@ -39,6 +36,7 @@ function listen(){
   listening=true;guard(()=>here?.lost(),()=>here?.back())
 }
 class Film implements LandingFilm{
+  readonly says=says
   private c:C
   private art={} as Record<Name,HTMLImageElement>
   private page!:Page
@@ -98,7 +96,7 @@ class Film implements LandingFilm{
     yield* this.proof()
     this.ready=true
   }
-  private plates(phone:boolean){const a=this.art;return [phone?a.tall:a.room,a.near,a.empty,a.desk,a.arm,a.behind,a.photo,a.news]}
+  private plates(phone:boolean){const a=this.art;return [phone?a.tall:a.room,a.near,a.empty,a.desk,a.arm,a.behind,a.photo]}
   // The credits need the memory. While the landing isn't on, its paintings are
   // packed up again, and come back one strip a frame when somebody returns.
   private watch(){
@@ -116,6 +114,7 @@ class Film implements LandingFilm{
     this.rake.draw(g,w,h,30.4,m,phone,Math.min(1,1700/Math.max(w,h)));yield 'work'
     this.macro.draw(g,w,h,m,40);yield 'work'
     this.window.draw(g,w,h,38,false);yield 'work'
+    this.rooms![phone?'tall':'wide'].newYear(w,h,1.7,false,m);this.bend.hide();yield 'work'
   }
   private *fit():Generator<Step>{
     const phone=this.kit.canvas.width/this.kit.canvas.height<1.01

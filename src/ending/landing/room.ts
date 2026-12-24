@@ -6,7 +6,7 @@ import {Calendar} from '../../previously/calendar.ts'
 import type {Article} from '../../previously/article.ts'
 import {cues,lamp} from './times.ts'
 import {tapping} from './hand.ts'
-import type {Bend} from './bend.ts'
+import {type Bend,fine} from './bend.ts'
 
 // The room of film 0:23, in the same thousand units as May's painting. This
 // one has been painted on to both sides, so the camera can stand further back.
@@ -122,13 +122,7 @@ export class Room{
     if(!back&&right>445)this.arm(c,t,low)
     if(right>550)this.head(c,g=>watch(g,gaze,this.art.near,this.art.empty,back?.2:.3+.4*ease(1.5,4,t),undefined,nod,perk,[]))
     const u=back?1:ease(.1,2.9,t)
-    if(back)this.doc.show=(g,put)=>{
-      const im=this.art.photo,W=214*im.naturalWidth/im.naturalHeight
-      put({x:middle.x-W*.516,y:middle.y-107,w:W,h:214})
-      g.scale(1/im.naturalWidth,1/im.naturalHeight)
-      g.drawImage(source(im),0,0)
-      this.calendar.draw(g,1.7-1.25*Math.max(0,Math.min(1,(t-cues.digit.start)/(cues.digit.lands-cues.digit.start))),low)
-    }
+    if(back)this.newYear(w,h,1.7-1.25*Math.max(0,Math.min(1,(t-cues.digit.start)/(cues.digit.lands-cues.digit.start))),low,c.getTransform())
     else if(film){
       const r=this.news(w,h,t,{left,top,right,bottom},u),share=r.w*zoom/w,s=share>.52?1:.5
       const W=Math.round(w*s),H=Math.round(h*s)
@@ -185,6 +179,16 @@ export class Room{
     const g=c.createLinearGradient(0,y-210,0,y+30)
     g.addColorStop(0,'#070b1400');g.addColorStop(.5,'#070b1496');g.addColorStop(1,'#070b14')
     c.fillStyle=g;c.fillRect(left,y-210,right-left,bottom-y+212)
+  }
+  // The New Year's painting of a year ago and its calendar, on the tube. `year` runs as
+  // in src/previously/calendar.ts. Called once ahead, it lies on the card in time.
+  newYear(w:number,h:number,year:number,low:boolean,m:DOMMatrix){
+    const im=this.art.photo,W=214*im.naturalWidth/im.naturalHeight,r={x:middle.x-W*.516,y:middle.y-107,w:W,h:214}
+    const paint=(g:C)=>{g.drawImage(source(im),0,0);this.calendar.draw(g,year,low)}
+    if(!this.bend){this.doc.show=(g,put)=>{put(r);g.scale(1/im.naturalWidth,1/im.naturalHeight);paint(g)};return}
+    // As fine as it gets bent, so nothing is scaled down twice.
+    const z=Math.min(1,W*Math.max(fine,resting(w,h).k*1.5)/im.naturalWidth),pw=Math.round(im.naturalWidth*z),ph=Math.round(im.naturalHeight*z)
+    this.bend.paint([year,low,pw].join(),pw,ph,g=>{g.scale(pw/im.naturalWidth,ph/im.naturalHeight);paint(g)},r,m.e,m.f,Math.hypot(m.a,m.b))
   }
   private glow(c:C,t:number,back:boolean){
     c.save();c.globalCompositeOperation='screen'

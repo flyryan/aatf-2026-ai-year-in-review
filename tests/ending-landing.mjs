@@ -103,6 +103,16 @@ test('the last picture has the dot and its line inside every frame',async()=>{
   }
 })
 
+test('a screen reader hears the landing in order, each line while its picture is on',async()=>{
+  const {says}=await load('/src/ending/landing/times.ts'),lasts=cues.end
+  says.forEach(([t,line],i)=>{
+    assert.ok(t>=0&&t<lasts-3&&(!i||t>says[i-1][0]+3),line)
+    assert.ok(!/[!]| — /.test(line),line)
+  })
+  // The dots are named once they are there, the lamp once it has changed.
+  const at=word=>says.find(([,line])=>line.includes(word))[0]
+  assert.ok(at('three red dots')>=cues.dots[0]);assert.ok(Math.abs(at('lamp goes out')-cues.lampOff)<1);assert.ok(Math.abs(at('on again')-cues.lampOn)<1)
+})
 test('without motion the landing keeps every part of its story',async()=>{
   const {stills}=await load('/src/ending/landing/index.ts')
   assert.equal(stills[0][0],0);assert.equal(stills.at(-1)[1],cues.end)

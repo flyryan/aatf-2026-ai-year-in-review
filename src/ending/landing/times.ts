@@ -32,3 +32,14 @@ export function lamp(t:number){
   const u=sat((t-cues.lampOn)/.42)
   return u*u*(3-2*u)
 }
+// What a screen reader hears.
+export const says=[
+  [.6,'The last news shrinks into an old monitor on Skunky’s desk. He watches it, a red pencil in his paw.'],
+  [8.8,'Beside him lies a page of AATF’s 2026 AI Year in Review. On it stands “2027 will be”, and below that there is empty paper.'],
+  [13.6,'He sets the pencil on the paper, lifts it again, and writes nothing.'],
+  [21.6,'Three taps on the paper leave three red dots.'],
+  [26,'The lamp goes out. Midnight. The light of fireworks falls through the window onto the page. For a moment last year’s word shows in it, pressed into the paper: “faster.”'],
+  [35.2,'Skunky leans at the window and looks up at the fireworks over the city. Snow falls.'],
+  [42.4,'The lamp is on again. On the old monitor the year turns from 2026 to 2027.'],
+  [47.8,'He looks down at the page: “2027 will be”, and his three red dots. The last one glows, and a red line runs on from it.']
+] as const

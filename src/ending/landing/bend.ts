@@ -1,5 +1,6 @@
 import type {Tube} from '../../previously/tube.ts'
 import type {Glass,Texture} from './glass.ts'
+import {type C,sheet} from '../../overture/paint.ts'
 
 // The film bends what is on the tube in three passes over canvases larger than
 // the screen. In the first seconds the picture on it is the running film, and
@@ -48,6 +49,8 @@ export function plan(t:number,w:number,h:number,held?:Shown,drawn?:Shown){
   return {slot,draw:slot===resting||is(drawn,slot+1)?undefined:slot+1,send:false}
 }
 
+// Pixels for one unit of the room, at the least, in src/previously/tube.ts.
+export const fine=3.25
 export class Bend{
   private film?:Texture
   private held?:Shown
@@ -59,7 +62,11 @@ export class Bend{
   live=false
   // What stands on the tube, and where: the film's frame in room units. Without
   // it the film's own passes do the work.
-  private showing?:{at:Rect,x:number,y:number,w:number,h:number}
+  private showing?:{at:Rect,x:number,y:number,w:number,h:number,on:Texture,near?:number}
+  // A painted picture, and what it shows. It goes to the card when that changes.
+  private photo?:Texture
+  private painted=''
+  private flat?:C
   constructor(private glass:Glass){}
   compile(){this.glass.compile('bent',bent)}
   // The only step of the film's tube that is replaced.
@@ -68,36 +75,54 @@ export class Bend{
     own.project=(doc,bounds,zoom,bow,focus,w,h)=>this.showing?this.project(bounds,zoom,bow,w,h):before.call(tube,doc,bounds,zoom,bow,focus,w,h)
   }
   show(film:Draw,t:number,w:number,h:number,at:Rect,x:number,y:number){
-    const {gl}=this.glass
-    if(!this.film){
-      this.film={texture:gl.createTexture()!}
-      gl.bindTexture(gl.TEXTURE_2D,this.film.texture)
-      for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)
-    }
+    const on=this.film??=this.texture()
     // Somebody else may have used the film's canvas in between.
     if(this.frame?.width!==this.drawn?.w||this.frame?.height!==this.drawn?.h)this.drawn=undefined
     const now=Math.min(resting,Math.round(t*rate)),{slot,draw,send}=this.live?plan(t,w,h,this.held,this.drawn):{slot:now,draw:now,send:true}
     if(draw!==undefined){this.frame=film(second(this.live?draw/rate:t),w,h);this.drawn={slot:draw,w,h}}
-    if(send){
-      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.film.texture)
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,this.frame!)
-      this.held={slot,w,h}
+    if(send){this.send(on,this.frame!);this.held={slot,w,h}}
+    this.showing={at,x,y,w:this.held!.w,h:this.held!.h,on}
+  }
+  // The same for a picture of our own: `what` names everything it depends on. It is
+  // bent as finely as the film's own tube does it, and only then made as small as it
+  // is seen: on a phone it would be soft otherwise. `near` is how large a unit is.
+  paint(what:string,w:number,h:number,draw:(c:C)=>void,at:Rect,x:number,y:number,near:number){
+    const on=this.photo??=this.texture()
+    if(this.painted!==what){
+      const c=this.flat??=sheet(w,h)
+      if(c.canvas.width!==w||c.canvas.height!==h){c.canvas.width=w;c.canvas.height=h}
+      c.resetTransform();c.imageSmoothingQuality='high';draw(c)
+      this.send(on,c.canvas);this.painted=what
     }
-    this.showing={at,x,y,w:this.held!.w,h:this.held!.h}
+    this.showing={at,x,y,w,h,on,near}
+  }
+  private texture():Texture{
+    const {gl}=this.glass,texture=gl.createTexture()!
+    gl.bindTexture(gl.TEXTURE_2D,texture)
+    for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)
+    return {texture}
+  }
+  private send(to:Texture,from:HTMLCanvasElement){
+    const {gl}=this.glass
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,to.texture)
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,from)
   }
   hide(){this.showing=undefined}
   private project(bounds:Bounds,zoom:number,bow:number,w:number,h:number){
-    const {at,x,y,w:fw,h:fh}=this.showing!,{gl}=this.glass
+    const {at,x,y,w:fw,h:fh,on,near=0}=this.showing!,{gl}=this.glass
+    // The whole tube has to fit, on a phone too.
+    const GW=near?Math.max(w+96,Math.ceil(288*fine)+6):w+96,GH=near?Math.max(h+96,Math.ceil(256*fine)+6):h+96
+    if(near)zoom=Math.min(Math.max(fine,near*1.15),(GW-6)/(Math.min(544,bounds.right)-Math.max(256,bounds.left)),(GH-6)/(Math.min(348,bounds.bottom)-Math.max(92,bounds.top)))
     // Whole pixels of the screen, so nothing is sampled twice.
     const L=Math.floor(Math.max(256,bounds.left)*zoom+x),T=Math.floor(Math.max(92,bounds.top)*zoom+y)
-    const W=Math.min(w+96,Math.ceil(Math.min(544,bounds.right)*zoom+x)-L),H=Math.min(h+96,Math.ceil(Math.min(348,bounds.bottom)*zoom+y)-T)
+    const W=Math.min(GW,Math.ceil(Math.min(544,bounds.right)*zoom+x)-L),H=Math.min(GH,Math.ceil(Math.min(348,bounds.bottom)*zoom+y)-T)
     const left=(L-x)/zoom,top=(T-y)/zoom
-    this.glass.size(w+96,h+96)
-    gl.viewport(0,h+96-H,W,H)
+    this.glass.size(GW,GH)
+    gl.viewport(0,GH-H,W,H)
     // How many pixels of the film fall on one of the screen.
     const less=fw/(at.w*zoom)
-    this.glass.use('bent',{film:this.film!,from:[left,top],span:[W/zoom,H/zoom],at:[at.x,at.y,at.w,at.h],texel:[1/fw,1/fh],bow,spread:.42*Math.sqrt(Math.max(0,less*less-1))})
+    this.glass.use('bent',{film:on,from:[left,top],span:[W/zoom,H/zoom],at:[at.x,at.y,at.w,at.h],texel:[1/fw,1/fh],bow,spread:.42*Math.sqrt(Math.max(0,less*less-1))})
     this.glass.fill()
     return {image:this.glass.canvas,W,H,left,top,scale:zoom}
   }
