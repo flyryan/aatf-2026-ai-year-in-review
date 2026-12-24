@@ -8,6 +8,7 @@ import {type Ascent,surfaceTime} from './ascent.ts'
 import {observatoryFragment} from './observatory.ts'
 import {meniscus} from './breach.ts'
 import {smooth} from '../stage/math.ts'
+import {compile,type Step} from '../overture/shaders.ts'
 
 type Uniforms=Record<string,T.IUniform>
 type Layer=T.Mesh<T.BufferGeometry,T.ShaderMaterial>
@@ -88,10 +89,10 @@ export class Optics{
   }
   private width=1
   private height=1
-  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,books:HTMLImageElement,dome:HTMLImageElement){
+  constructor(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,books:HTMLImageElement,dome:HTMLImageElement,library=new Library(books)){
     this.renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
     this.renderer.setClearColor(0x000000,0)
-    this.library=new Library(books)
+    this.library=library
     this.dome.glass.value.image=dome
     this.dome.glass.value.needsUpdate=true
     const u=this.u
@@ -113,13 +114,11 @@ export class Optics{
     // Release it so the next frame isn't squeezed into the old canvas.
     this.scene.dispose()
   }
-  warm(){
-    this.renderer.compile(this.surface,this.identity)
-    this.renderer.compile(this.room,this.identity)
-    this.renderer.compile(this.dive,this.identity)
-    this.renderer.compile(this.wave,this.identity)
-    this.renderer.compile(this.vortex,this.identity)
-    this.library.portal.warm(this.renderer)
+  *warm():Generator<Step>{
+    const flat=[this.surface,this.room,this.dive,this.wave,this.vortex].map(s=>[s,this.identity] as const)
+    yield* compile(this.renderer,[...flat,...this.library.views])
+    this.renderer.initTexture(this.dome.glass.value)
+    yield 'work'
     this.hall(11.7)
   }
   tunnel(t:number){

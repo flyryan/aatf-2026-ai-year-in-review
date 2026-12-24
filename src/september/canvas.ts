@@ -7,6 +7,7 @@ import {inverseClock} from './optics.ts'
 import {CanvasHall,Pool} from './canvas-hall.ts'
 import {CanvasAtrium} from './canvas-atrium.ts'
 import type {Ascent} from './ascent.ts'
+import type {Step} from '../overture/shaders.ts'
 
 // The software path keeps the same world coordinates, birth times and
 // shutter as the WebGL particles. Use cached light stamps for the halos.
@@ -36,7 +37,7 @@ export class CanvasOptics{
     this.frame.canvas.width=w
     this.frame.canvas.height=h
   }
-  warm(){}
+  *warm():Generator<Step>{}
   dispose(){}
   tunnel(){return undefined}
   hall(t:number){return this.scene.draw(this.frame,t,this.water)}
