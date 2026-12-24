@@ -91,6 +91,11 @@ export class Town{
       // The film's lens read distances from the picture itself. This one has depth.
       const m=(o as Mesh).material as ShaderMaterial|undefined
       if(m?.defines&&'STAMP' in m.defines)o.layers.disableAll()
+      // Our way out leads through the snow. Right before the lens one flake would
+      // cover the whole picture for a frame, so each is smaller the nearer it is.
+      if(m?.vertexShader)m.vertexShader=m.vertexShader.replace('stand=modelMatrix*instanceMatrix;',`mat4 own=modelMatrix*instanceMatrix;
+        float room=smoothstep(1.4,3.8,distance(own[3].xyz,cameraPosition));
+        stand=mat4(own[0]*room,own[1]*room,own[2]*room,own[3]);`)
       // A line of the poem that has no place here.
       if(m===this.inner.rule)o.visible=false
       // The first draw goes through a stand-in for each part. Three.js notes on the
