@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {calmer} from '../../september/calm.ts'
 
 // Teach the shaders of the film's library its three states. \`clayAt\` and
 // \`filmAt\` are heights: whatever is above them has got that far. \`keep\` is how
@@ -16,7 +17,9 @@ export function teach(world:T.Scene,u:ReturnType<typeof stateUniforms>){
     if(!m||seen.has(m))return
     seen.add(m)
     Object.assign(m.uniforms,u)
-    const f=m.fragmentShader,v=m.vertexShader
+    let f=m.fragmentShader,v=m.vertexShader
+    // The film's own whirlpool turns from dark to bright too often for a whole company to watch.
+    if(v.includes('varying vec2 polar')&&!v.includes('shaftward'))({vertex:v,fragment:f}=calmer(v,f))
     if(v.includes('attribute vec4 socket')||v.includes('attribute vec3 sender')){
       // Lamps and messages belong to the finished film.
       const y=v.includes('attribute vec4 socket')?'socket.y':'route(clamp((seconds-stamp.x)/stamp.y,0.,1.)).y'
@@ -32,11 +35,11 @@ export function teach(world:T.Scene,u:ReturnType<typeof stateUniforms>){
       m.fragmentShader='varying float high;\n'+front+f.replace('void main(){','void painted(){')+(points?`
       void main(){if(high<filmAt-1.)discard;painted();gl_FragColor.a*=keep;}`:`
       void main(){
-        float d=high-filmAt;
+        // The pool is flat. The light runs across it from the rim, or all of it would flash at once.
+        float r=length(chart),d=high-filmAt-12.*(1.-min(r,1.));
         painted();
         vec4 done=gl_FragColor;
         if(high<clayAt)discard;
-        float r=length(chart);
         // Water in the plain version: grooves turned into a smooth block.
         float groove=.5+.5*cos(r*44.);
         vec3 clay=vec3(.050,.215,.245)*(.34+.72*groove)*(.62+.5*abs(facing))+vec3(.20,.34,.33)*pow(groove,9.)*.35;

@@ -209,6 +209,7 @@ export class Flight{
     }
     // The picture hangs where that camera saw it, so its edges meet the world.
     framed(shotAt(1280,720,version,this.helper),6.4,this.card.matrix,[440/640-1,1-680/360,1,1-40/360])
+    this.card.matrixWorldNeedsUpdate=true
   }
   // The whole plan from outside, before we fly it. Position and target in the
   // library's metres, head down like everything here.
@@ -307,10 +308,22 @@ export class Flight{
     this.room.visible=t<18
     this.card.visible=t>17.05&&t<19.85
     this.card.material.uniforms.show.value=smooth(17.05,17.45,t)*(1-smooth(19.55,19.82,t))
+    if(this.shape<1)this.hang(c,t)
     this.water(c,t)
     this.seconds.seconds.value=tf;this.seconds.viewport.value.set(w,h)
     this.into(this.main,world,c)
     this.output.scene.value=this.main.texture
+  }
+  // An upright screen is too narrow for a picture that hangs where its camera stood.
+  // There it swings in before the lens and fits, until we fly into its whirl.
+  private hang(c:T.PerspectiveCamera,t:number){
+    const wide=travel(t,[[17.05,.5],[17.6,.74],[19.38,.86],[19.6,1.15],[19.85,2.6]]),high=wide*this.shape/1.3125,tilt=travel(t,[[17.05,-.42],[17.6,-.15],[19.2,0]])
+    const x=.47*smooth(19.4,19.68,t)*wide,y=travel(t,[[17.05,-.62],[17.6,-.40],[19.3,-.10],[19.8,0]]),m=framed(c,2.2,this.card.matrix,[x-wide,y-high,x+wide,y+high])
+    const R=new T.Vector3(),U=new T.Vector3(),M=new T.Vector3(),p=new T.Vector3().setFromMatrixPosition(m)
+    m.extractBasis(R,U,M)
+    const a=R.length(),b=U.length(),cos=Math.cos(tilt),sin=Math.sin(tilt),right=R.clone().divideScalar(a),up=U.clone().divideScalar(b)
+    m.makeBasis(R.copy(right).multiplyScalar(a*cos).addScaledVector(up,-a*sin),U.copy(right).multiplyScalar(b*sin).addScaledVector(up,b*cos),M).setPosition(p)
+    this.card.matrixWorldNeedsUpdate=true
   }
   // Where a corner of the first version's picture stands on the screen, -1 to 1.
   corner(x:number,y:number){return new T.Vector3(x,y,1).applyMatrix4(this.card.matrix).project(this.eye)}

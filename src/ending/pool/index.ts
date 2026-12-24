@@ -58,8 +58,9 @@ const arrow:Point[]=[[820,548],[806,470],[748,404],[662,384],[572,412],[500,484]
 // How the night of December 19 went, on Astra's own clock: the clip, a look at it, the note, the plan, the first version.
 // It changes once for each of them: a running clock would flicker beside words that have to be read.
 const night=[[-9,131],[beats.note-.1,137],[13,152],[17.3,169]]
-function clockAt(t:number){
-  const m=night.findLast(([from])=>t>=from)?.[1]??131
+function clockAt(t:number,phone:boolean){
+  // Upright the first time comes later, so it stays a little longer.
+  const m=night.findLast(([from,m])=>t>=from+(phone&&m===137?.3:0))?.[1]??131
   return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' AM'
 }
 
@@ -244,7 +245,7 @@ class Pool implements Station{
     if(k<=0){flight.draw(t,c);return}
     const m=this.mix;m.copy(c)
     const real=flight.inside(filmTime(t,w/h)),v=real.view!
-    const p=m.position.clone().lerp(real.position,k),q=m.quaternion.clone().slerp(real.quaternion,k),fov=mix(m.fov,real.fov,k)
+    const p=m.position.clone().lerp(real.position,k),q=m.quaternion.clone().slerp(real.quaternion,phone?smooth(17.06,17.5,t):k),fov=mix(m.fov,real.fov,k)
     real.setViewOffset(w,h,mix(m.view!.offsetX,v.offsetX,k),mix(m.view!.offsetY,v.offsetY,k),w,h)
     real.position.copy(p);real.quaternion.copy(q);real.fov=fov
     real.updateProjectionMatrix();real.updateMatrixWorld()
@@ -268,7 +269,7 @@ class Pool implements Station{
       p.root.scale.setScalar(small)
       p.set({lit:show?(.3+.75*smooth(.1,1.1,e))*dim:0,edge:.5*smooth(0,.8,e),show:show?1:0})
       // Only where the eye has time for it: at the first and at the last.
-      const seen=i===last?smooth(5,5.2,t):i?0:smooth(.2,.5,t)*(1-smooth(2.6,2.85,t))
+      const seen=i===last?smooth(phone?5.25:5,phone?5.45:5.2,t):i?0:smooth(.2,.5,t)*(1-smooth(2.6,2.85,t))
       name.set(show&&seen>0?1:0,seen*dim);name.root.visible=seen>0
       d.visible=show;d.material.uniforms.t.value=Math.max(0,e-.25)
     })
@@ -278,7 +279,7 @@ class Pool implements Station{
     u.show.value=smooth(-1.6,-.4,t)
   }
   private speak(f:Frame){
-    const {t,w,h,phone}=f,L=this.labels!,c=this.clock!,at=clockAt(t)
+    const {t,w,h,phone}=f,L=this.labels!,c=this.clock!,at=clockAt(t,phone)
     const on=(from:number,to:number)=>smooth(from,from+.6,t)*(t<to?1:0),bright=(to:number)=>1-smooth(to-.4,to,t)
     const above=t<12.9,k=sat((t-beats.note)/(beats.noted-beats.note)),dim=1-.6*smooth(12,12.9,t)
     this.notes.forEach((n,i)=>{n.set(above&&!!i===phone?k:0);n.root.visible=above&&!!i===phone&&k>0})
@@ -287,8 +288,9 @@ class Pool implements Station{
     night.position.set(phone?.1:2.5,phone?3.7:1.95,-15.6);night.scale.set(phone?6:7.2,phone?4.6:4.6,1)
     if(t<4)night.position.set(phone?0:3.6,phone?3.6:2.1,-12),night.scale.set(phone?7:9,5,1)
     night.material.uniforms.on.value=.86*Math.max(smooth(-.6,.4,t)*(1-smooth(3.4,3.9,t)),smooth(beats.note-.6,beats.note+.8,t)*(1-smooth(11.5,12,t)));night.visible=night.material.uniforms.on.value>0
-    const a=this.arrow!,s=this.thread!,p=this.pull!
-    a.set(a.length*smooth(beats.arrow-.2,beats.arrow+.7,t));a.root.visible=above&&t>beats.arrow-.2
+    // Upright the sheet in front has to be gone first.
+    const drawn=beats.arrow+(phone?.2:-.2),a=this.arrow!,s=this.thread!,p=this.pull!
+    a.set(a.length*smooth(drawn,drawn+.9,t));a.root.visible=above&&t>drawn
     // On the phone the note stands higher, so the line only runs up to the picture.
     s.set(s.length*Math.min(phone?.86:1,travel(t,[[.1,0],[3,.16],[beats.note,1],[7,1]])),s.length*.97*smooth(beats.note,beats.note+1.6,t));s.root.visible=above&&t>.1&&t<beats.note+1.6
     p.set(p.length*smooth(beats.bow,12.4,t));p.root.visible=above&&t>beats.bow
@@ -298,7 +300,7 @@ class Pool implements Station{
       const s=1.05
       c.root.scale.setScalar(s)
       if(phone)c.root.position.set(-1.5,5.0,-14.4);else c.root.position.set(.94,2.92,-14.4)
-      c.set(at,on(beats.arrow-.2,12.8)*dim)
+      c.set(at,(phone?smooth(5.15,5.4,t)*(t<12.8?1:0):on(beats.arrow-.2,12.8))*dim)
       return
     }
     const v=this.view(f),d=3,H=Math.tan(v.fov*Math.PI/360)*d,W=H*w/h
@@ -313,7 +315,7 @@ class Pool implements Station{
     const lines=2
     c.root.position.set(X,Y+(.165+(lines-1)*.124)*q,Z);c.root.scale.setScalar(q)
     c.set(at,on(beats.plan-.1,named)*bright(named))
-    this.u.ground.value=.95*smooth(13.1,13.4,t)*(1-smooth(15.1,15.6,t))+(phone?.9*smooth(16.5,16.9,t)*(1-smooth(17.1,17.4,t)):0)
+    this.u.ground.value=.95*smooth(13.1,13.4,t)*(1-smooth(15.1,15.6,t))+(phone?.8*smooth(16.55,16.8,t)*(1-smooth(16.85,17.05,t)):0)
     this.u.hush.value.set(phone?-.2:-.55,phone?-.66:-.76,phone?1.3:.78,phone?.25:.27)
     this.u.quiet.value=.88*smooth(17.2,17.5,t)*(1-smooth(19.4,19.58,t))+.5*smooth(26.3,26.8,t)*(1-smooth(29,29.5,t))
     if(t>17.25&&t<19.6){

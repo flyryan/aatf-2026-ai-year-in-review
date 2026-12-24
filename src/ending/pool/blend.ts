@@ -10,7 +10,7 @@ export interface Lens{at:P3,ahead:P3,up:P3,f:number,x:number,y:number}
 interface Head{
   unit:number,colors:number[][],world:number[],exposure:number,fps:number,lens:number[][]
   tubes:{name:string,kind:number,radius:number,lines:number[]}[]
-  figure:{at:P3,verts:number,parts:[number,number][]}
+  figure:{at:P3,verts:number,tail:number,parts:[number,number][]}
 }
 export interface Blend{head:Head,lines:{kind:number,radius:number,points:P3[]}[],verts:Int16Array,faces:Uint16Array,lens:Lens[]}
 export async function readBlend():Promise<Blend>{
@@ -66,8 +66,8 @@ export function outline(b:Blend){
   }
   return s
 }
-// Its last twenty round pieces are his tail. It can swing about his back.
-const tailFrom=37*288
+// Skunky's place is held by a plain figure of clay (plain.py). Its last round pieces
+// are the tail, which can swing about its back.
 export function* standin(b:Blend){
   const {verts,faces,head}=b,k=1/head.unit,p=new Float32Array(verts.length)
   verts.forEach((v,i)=>{p[i]=v*k})
@@ -78,7 +78,7 @@ export function* standin(b:Blend){
   for(const [which,count] of head.figure.parts)for(let j=0;j<count*3;j++)kind[faces[f++]]=which
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('kind',new T.BufferAttribute(kind,1))
-  g.setAttribute('tail',new T.BufferAttribute(Float32Array.from({length:kind.length},(_,i)=>+(i>=tailFrom)),1))
+  g.setAttribute('tail',new T.BufferAttribute(Float32Array.from({length:kind.length},(_,i)=>+(i>=head.figure.tail)),1))
   g.setIndex(new T.BufferAttribute(faces,1));yield
   g.computeVertexNormals()
   return g
@@ -96,7 +96,7 @@ export function blendMaterial(b:Blend){
   const flat=b.head.colors.map(c=>new T.Vector3(...c))
   return new T.ShaderMaterial({side:T.DoubleSide,
     uniforms:{color:{value:flat},reach:{value:9},drain:{value:0},rise:{value:1},swing:{value:0},lift:{value:1},haze:{value:.05},far:{value:new T.Vector3(.010,.034,.052)}},
-    vertexShader:`attribute float kind,tail;uniform vec3 color[7];uniform float swing,rise;
+    vertexShader:`attribute float kind,tail;uniform vec3 color[${flat.length}];uniform float swing,rise;
       varying vec3 n,e,ink;varying float gloss,r,water;
       void main(){
         water=step(1.5,kind)*step(kind,3.5);
@@ -108,7 +108,7 @@ export function blendMaterial(b:Blend){
         vec4 view=modelViewMatrix*vec4(p,1.);
         vec4 room=modelMatrix*vec4(p,1.);
         n=normalMatrix*m;e=view.xyz;ink=color[int(kind+.5)];
-        gloss=kind>3.5&&kind<4.5?1.:.45;
+        gloss=kind>3.5?.12:.45;
         r=length(room.xz)/1.659+.35*abs(room.y+27.852)/1.659;
         gl_Position=projectionMatrix*view;
       }`,
