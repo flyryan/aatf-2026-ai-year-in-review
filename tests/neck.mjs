@@ -19,7 +19,7 @@ function pen(seen){
     save(){kept.push(m)},restore(){m=kept.pop()},
     translate(x,y){turn([1,0,0,1,x,y])},scale(x,y){turn([x,0,0,y,0,0])},transform(...n){turn(n)},
     rotate(r){turn([Math.cos(r),Math.sin(r),-Math.sin(r),Math.cos(r),0,0])},
-    setTransform(...n){m=n},
+    setTransform(...n){m=n},getTransform(){const [a,b,c,d,e,f]=m;return {a,b,c,d,e,f}},
     drawImage(image){seen?.(image,m)}
   },{get:(o,k)=>k in o?o[k]:()=>k.startsWith('create')?{addColorStop(){}}:undefined})
 }
