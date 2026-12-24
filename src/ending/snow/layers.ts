@@ -136,12 +136,13 @@ export class Sheets{
       mesh.frustumCulled=false;mesh.renderOrder=o.order
       let rim
       if(o.rim){
+        // Seen on edge, the card asks for points outside its triangles: `k` can lie far out.
         rim=new Mesh(edge(),new ShaderMaterial({transparent:true,side:DoubleSide,uniforms:{...this.shared,far:{value:o.far},lie:{value:lies(o)},show:{value:0}},
           vertexShader:`attribute vec3 corner;uniform vec4 window;uniform vec3 eye;uniform float scale;uniform float far;uniform float lie;uniform float closed;varying vec3 k;varying vec2 along;
             void main(){float r=mix(far,lie,closed)+corner.z*.0042;vec2 q=window.xy+window.zw*.5+position.xy*(window.zw*.5+corner.xy*3.+closed*closed*.026/scale);vec2 p=(q-window.xy-window.zw*.5)*vec2(scale,-scale);
               k=corner;along=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(eye.xy+(p-eye.xy)*r,eye.z*(1.-r),1.);}`,
           fragmentShader:`uniform float show;varying vec3 k;varying vec2 along;${noise}void main(){if(show<.01)discard;float v=.6+.6*value(along*vec2(5.,4.)+3.);
-            gl_FragColor=vec4((vec3(.36,.95,.76)*v*(.20+.55*k.z)+vec3(1.,.8,.5)*.05)*max(1.,show),min(1.,show));}`}))
+            gl_FragColor=vec4((vec3(.36,.95,.76)*v*(.20+.55*clamp(k.z,0.,1.))+vec3(1.,.8,.5)*.05)*max(1.,show),min(1.,show));}`}))
         rim.frustumCulled=false;rim.renderOrder=o.order+.4;this.group.add(rim)
       }
       this.own.push({mesh,rim,comes:o.comes??0,far:o.far,as:o.as});this.group.add(mesh)
