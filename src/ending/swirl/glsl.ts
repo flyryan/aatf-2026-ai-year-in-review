@@ -120,8 +120,9 @@ vec3 where(float t,out float r,out float u){
   float s=flat_(t);
   if(s>0.){
     vec3 q=staffSlot();
-    float wave=(1.-ease(${f(cues.flat+.6)},${f(cues.end+1.2)},t));
-    q.y+=wave*(.9*sin(q.x*.33+t*1.9)+.35*sin(q.x*.81-t*2.7));
+    // On the bar the lines are as calm as \`music\` takes them over.
+    float wave=1.-ease(${f(cues.flat+.6)},${f(cues.end)},t);
+    q.y+=mix(${f(staff.calm)},1.,wave)*(.9*sin(q.x*.33+t*1.9)+.35*sin(q.x*.81-t*2.7));
     q.z+=wave*1.4*sin(q.x*.27+t*1.3+1.);
     p=mix(p,q,s)+vec3(0.,1.,0.)*(1.-s)*s*2.*(variety.z-.3);
   }

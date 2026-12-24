@@ -28,7 +28,7 @@ void main(){
   float line=floor(k*5./rows),sub=(mod(k,rows/5.)+.5)/(rows/5.);
   vec3 a=vec3(mix(${f(staff.left)},${f(staff.right)},(cx+sub)/cols),${f(staff.low)}+${f(staff.gap)}*line,${f(staff.z)});
   float calm=1.-ease(0.,1.2,time);
-  a.y+=calm*.10*(.9*sin(a.x*.33+(time+25.6)*1.9)+.35*sin(a.x*.81-(time+25.6)*2.7));
+  a.y+=calm*${f(staff.calm)}*(.9*sin(a.x*.33+(time+25.6)*1.9)+.35*sin(a.x*.81-(time+25.6)*2.7));
   // The screen: column by column, in the steps of an old machine
   vec3 b=vec3((cx+.5-cols*.5)*${f(pitch)}*zoom,${f(rail+1)}+(middle-${f(rail+1)}+(k+.5-rows*.5)*${f(pitch)})*zoom,${f(track+.02)});
   float open=clamp((time-${f(cues.unfold)}-.40*cx/cols)/.38,0.,1.);
@@ -87,7 +87,7 @@ void main(){
   float drawn=time<${f(cues.second)}?0.:smoothstep(.15,.8,go);
   float half_=${f(pitch)}*.46*zoom;
   float thin=max(.0088*(kd>3.5&&kd<4.5?5.2:1.),d*.00062);
-  vec2 size=time<${f(cues.second)}?mix(vec2(${f((staff.right-staff.left)/4000)}*1.6,.0135),vec2(half_),open):mix(vec2(half_*mix(1.,.8,go)),vec2(max(len*scale*.5,thin),thin),drawn);
+  vec2 size=time<${f(cues.second)}?mix(vec2(${f((staff.right-staff.left)/4000)}*1.6,mix(.0135,.0175,calm)),vec2(half_),open):mix(vec2(half_*mix(1.,.8,go)),vec2(max(len*scale*.5,thin),thin),drawn);
   // Two of the drawing's strokes make one line: turn into its direction.
   float angle=-ang*drawn;
   if(fly>0.){size=vec2(.02+.03*hash(number*2.3));angle=0.;}
@@ -100,7 +100,8 @@ void main(){
   // They start on the very sheet of the train, which must not cut them in half.
   if(fly>0.&&!rising){vec4 n=projectionMatrix*vec4(q.xy,min(q.z+.12,-.06),1.);gl_Position.z=n.z/n.w*gl_Position.w;}
   box=position.xy*e;
-  vec3 staffInk=vec3(1.,.80,.42)*1.25;
+  // As warm and as strong as the lights that formed it
+  vec3 staffInk=vec3(1.25,.935,.475);
   vec3 lineInk=mix(vec3(1.,.80,.46),vec3(1.,.94,.80),kind.y)*(kd>3.5&&kd<4.5?.42:.95);
   if(kd>4.5&&kd<8.5)lineInk*=1.+1.5*drumA;
   if(kd>9.5&&kd<10.5)lineInk*=.6+1.2*drumB;

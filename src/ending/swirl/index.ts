@@ -50,8 +50,12 @@ export function view(f:Frame):View{
     const l=Math.hypot(tilt,yaw,1)
     const a=[yaw/l*d,-12.5+tilt/l*d+mix(0,.35,u),-27+d/l]
     const v=wide(12.8),z=ease(16.6,18.4,t),g=through(18.4),n=mix(0,1,z)
+    // Upright it takes over the lens and the place it is given, and hands on the
+    // lens of the flight.
+    v[0]*=1-.35*p
+    const lens=mix(mix(41,66,p),mix(41,54,p*.8),k)
     const pos=[0,1,2].map(i=>mix(mix(v[i],a[i],k),g[i],n)),to=[0,-12.5,-27].map((c,i)=>mix(mix(v[3+i],c,k),g[3+i],n))
-    return {position:pos as [number,number,number],target:to as [number,number,number],fov:mix(mix(41,g[6],n),54,p*.8),focus:Math.max(.5,d),blur:0}
+    return {position:pos as [number,number,number],target:to as [number,number,number],fov:mix(lens,mix(g[6],Math.max(62,g[6]+12),p),n),focus:Math.max(.5,d),blur:0}
   }
   const v=t<12.8?wide(t):through(t)
   const position:[number,number,number]=[v[0],v[1],v[2]],target:[number,number,number]=[v[3],v[4],v[5]]
@@ -64,7 +68,12 @@ export function view(f:Frame):View{
     target[0]=mix(target[0],near?target[0]*.0:target[0]*.7,p)
     if(near){position[0]*=1-.35*p;target[1]+=p*.9*ease(1,3,t)*(1-ease(8,10,t))}
     fov=mix(fov,near?66:Math.max(62,fov+12),p)
-    if(t>24)fov=mix(fov,arrival({...f,t:0}).fov,ease(24,25.6,t))
+    if(t>24){
+      // The staff stands lower and further off in an upright picture.
+      const to=arrival({...f,t:0}),end=through(cues.end),u=ease(24,cues.end,t)
+      fov=mix(fov,to.fov,u)
+      for(let i=0;i<3;i++){const on=i===2?onward:0;position[i]+=(to.position[i]+on-end[i])*u;target[i]+=(to.target[i]+on-end[3+i])*u}
+    }
   }
   const roll=t>19.4?.10*ease(20.9,22.3,t)*(1-ease(22.6,24.4,t)):0
   return {position,target,fov,roll,focus:t>18?mix(16,4.5,ease(20.9,22.2,t)):t>8?13:9.4,blur:t>18?.10*ease(21,22,t)*(1-ease(24,25.2,t)):.06}

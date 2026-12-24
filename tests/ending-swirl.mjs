@@ -187,6 +187,16 @@ test('the swirl made of lights follows the very paths of the opening',()=>{
   assert.equal(a.height,b.count);assert.equal(a.data.length,b.data.length)
   for(let i=0;i<a.data.length;i++)assert.ok(Math.abs(a.data[i]-b.data[i])<1e-6,'value '+i)
 })
+test('the camera of the swirl never steps, whatever the shape of the picture, up to and into the music',async()=>{
+  const {view}=await load('/src/ending/swirl/index.ts')
+  for(const [w,h] of [[1280,720],[1024,768],[820,1180],[768,1024],[540,960],[590,1278]]){
+    const at=t=>{const v=view({t,w,h,low:false});return [...v.position,...v.target,v.fov]}
+    for(let i=1;i<27*20;i++){
+      const t=i/20,a=at(t-1e-4),b=at(t+1e-4)
+      a.forEach((x,k)=>assert.ok(Math.abs(b[k]-x)<.02,`${w}x${h} at ${t}: ${k<3?'place':k<6?'aim':'lens'} goes from ${x.toFixed(2)} to ${b[k].toFixed(2)}`))
+    }
+  }
+})
 test('what is read aloud and the pictures without motion follow the same times',async()=>{
   for(const id of ['swirl','music']){
     const s=await build(id)

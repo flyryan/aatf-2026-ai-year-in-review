@@ -14,7 +14,7 @@ export const whirl={at:[0,3.1,-15.5] as const,size:1.42}
 export const onward=-40
 // The staff: five lines, in the space of `music`. They stay to the end as
 // the wires beside the track.
-export const staff={z:-11,low:2.95,gap:.5,left:-15,right:15}
+export const staff={z:-11,low:2.95,gap:.5,left:-15,right:15,calm:.10}
 
 // When things happen in `swirl`, in its own seconds.
 export const cues={settle:2.4,note:2.4,stroke:7.2,dark:9.6,black:12.8,one:13.8,ten:15.2,hundred:16,thousands:16.8,
