@@ -1,0 +1,9 @@
+{
+  "prompt": "Use: a technical layer for a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing with ONE change: the eyeball is EMPTY. The iris, the pupil and the highlight are gone, only the plain white of the eye with its soft grey-blue shading at the top fills the whole eye opening. The dark outline of the eye, the lid line and the eyebrow stay exactly where they are. Colours and light stay the same.\n\nEverything else is untouched, line for line, at the same size and in the same place: pose, head, nose, mouth, cheeks, quiff, ears, bandana, arms, paws, tail with its broad white stripe, circuit traces, outline weight. Same framing, same scale, same margins, same true transparent alpha around him. No shadow on the ground, no glow around him, no text, no border, no new detail.",
+  "refs": [
+    "working/ending/build/landing/masters/sill-profile-4.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true
+}

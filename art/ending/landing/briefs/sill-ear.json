@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: a finished 2D hand-inked cel for an animated feature film. Reference 1 is the approved drawing. Give back the SAME drawing at the same size, in the same place, line for line, with ONE small addition: the tip of his FAR EAR.\n\nReference 2 is the same skunk from the same side. There the far ear peeks out behind the white hair at the top of his head, to the right of the last tuft of the quiff: a small, dark, rounded shape with a clean ink outline, seen from outside, no pink inside, mostly hidden by the hair and by the near ear. Add exactly this ear tip in reference 1, behind the hair, just to the right of the last pointed tuft and above the near ear. It is dark charcoal like the back of his head.\n\nEverything else is untouched: pose, muzzle, nose, eye, mouth, cheeks, quiff, near ear, bandana, arms, paws, tail with its broad white stripe, circuit traces, outline weight, colours, light. Same framing, same scale, same margins, same true transparent alpha around him. No shadow on the ground, no glow, no text, no border.",
+  "refs": [
+    "working/ending/build/landing/masters/sill-profile-4.png",
+    "working/ending/build/landing/refs/side-head.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true
+}

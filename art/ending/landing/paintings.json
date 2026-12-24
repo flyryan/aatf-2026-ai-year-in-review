@@ -1,0 +1,203 @@
+{
+ "note": "The paintings behind public/ending/landing. The masters are kept outside the repository. paint.mjs makes one from its brief; passes.py, arm.py, room.py and dawn.py cut the pictures of the film from them.",
+ "paintings": [
+  {
+   "name": "sill-ear-4",
+   "brief": "briefs/sill-ear.json",
+   "makes": "him.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "4ce9528e0cc7dd8d7038460daf1550c9317ae3615f530385dedcab620bd1b8f8"
+  },
+  {
+   "name": "sill-eyes-1",
+   "brief": "briefs/sill-eyes.json",
+   "makes": "eyes.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "f3bf9d6a7b0452213989caf5982b839351e9c73357017d5639caf6cd587ce407"
+  },
+  {
+   "name": "sill-blink-1",
+   "brief": "briefs/sill-blink.json",
+   "makes": "lids.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "dbf05bbc54927ce0181419082fc752d4bd1ef5acb17a7d0970579b13f169b3b3"
+  },
+  {
+   "name": "sill-lit-4",
+   "brief": "briefs/sill-lit.json",
+   "makes": "key.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "261e600048aec4a74247427fa0f19bd96ae0abf8abb907b3bacaa15bd8022390"
+  },
+  {
+   "name": "sill-rim-2",
+   "brief": "briefs/sill-rim.json",
+   "makes": "key.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "54a874a86eccac85171cf80792948e1963e0d2be180434d409f02ba51788c595"
+  },
+  {
+   "name": "window-night-2",
+   "brief": "briefs/window-night.json",
+   "makes": "window.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    4096,
+    4096
+   ],
+   "sha256": "50260a3d844c13395cb1e8d3ea9ba2a0c6ce4dad956a824e87d33bebce48f31b"
+  },
+  {
+   "name": "tapping-1",
+   "brief": "briefs/tapping.json",
+   "makes": "tap-arm.webp, tap-back.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "248afd7c320b5964d6bf8a4a0bc58ca0f42e029fa4458c653ad0e4f30769c049"
+  },
+  {
+   "name": "plate-room-1",
+   "brief": "briefs/plate-room.json",
+   "makes": "tap-back.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3504,
+    4672
+   ],
+   "sha256": "cb148aaf6dce41d01f270290f985a0f3384e0b783066370ff453184f1b8c016c"
+  },
+  {
+   "name": "room-wide-1",
+   "brief": "briefs/room-wide.json",
+   "makes": "room.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "92deac0f779035a55836fd401689ed3ab949b5674f806f6586d4452f4f89cb30"
+  },
+  {
+   "name": "dawn-wide-shade-1",
+   "brief": "briefs/dawn-wide-shade.json",
+   "makes": "dawn-wide-blue.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "b43f2ebff441c8c2e88b804ea5e5f978f75cc89c359b40cd65b466ab9b3f0fcb"
+  },
+  {
+   "name": "dawn-wide-sun-2",
+   "brief": "briefs/dawn-wide-sun.json",
+   "makes": "dawn-wide.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "933718d60de9e07a54702aad33f76881fb1440321483037940f22324e06d626a"
+  },
+  {
+   "name": "dawn-tall-shade-1",
+   "brief": "briefs/dawn-tall-shade.json",
+   "makes": "dawn-tall-blue.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3504,
+    4672
+   ],
+   "sha256": "ec1819cbb8922b3025b71639f7388b9a57316d4b0ab2640f1217ae086fbe4f99"
+  },
+  {
+   "name": "dawn-tall-sun-2",
+   "brief": "briefs/dawn-tall-sun.json",
+   "makes": "dawn-tall.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3504,
+    4672
+   ],
+   "sha256": "0290315c60b8347be5fd991876a12cd91009ed0ccd97c47de1ce708e142b282b"
+  },
+  {
+   "name": "dawn-phone-shade-1",
+   "brief": "briefs/dawn-phone-shade.json",
+   "makes": "dawn-phone-blue.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3060,
+    5440
+   ],
+   "sha256": "1ca2451cb9665342fa9d08e30b5878d5cc1d1e98e93f3e9dde46d46acbf9a053"
+  },
+  {
+   "name": "dawn-phone-sun-2",
+   "brief": "briefs/dawn-phone-sun.json",
+   "makes": "dawn-phone.webp",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3060,
+    5440
+   ],
+   "sha256": "8f64e35af1dfdcb14d4b02c4ae1650dbd073f809e950f303c9dd850c8e55ae56"
+  },
+  {
+   "name": "sill-profile-4",
+   "brief": "briefs/sill-profile.json",
+   "makes": "reference for sill-ear, sill-eyes and sill-blink",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    2048,
+    2048
+   ],
+   "sha256": "401d52a14051bec370121da61cae112eb323c26a9298a37b8cc2471d75a38cd6"
+  },
+  {
+   "name": "dawn-wide-3",
+   "brief": "briefs/dawn-wide.json",
+   "makes": "reference for the two lights of dawn-wide",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    5440,
+    3060
+   ],
+   "sha256": "60495d78c4884fa8392635452a8d1ed2cda68bda890e217f8e0110d88728a119"
+  },
+  {
+   "name": "dawn-tall-1",
+   "brief": "briefs/dawn-tall.json",
+   "makes": "reference for the two lights of dawn-tall",
+   "model": "google/gemini-nano-banana-3",
+   "size": [
+    3504,
+    4672
+   ],
+   "sha256": "836c0dd0e67ba5a804266852f5cff7dbfdac3d9bb6f2afdb8b0a3cd4c0e17163"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Use: the in-between cel of a blink in a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing with ONE change: his eye is closed in a soft, natural blink. The upper lid has come down over the eye. It is painted in the same clean cream-white fur as the patch around it, even and smooth, without any grey spots or stains. It meets the cheek in one relaxed, downward-curving dark ink line. No iris, no pupil, no highlight visible. The eyebrow stays where it is. Colours and light stay the same.\n\nEverything else is untouched, line for line, at the same size and in the same place: pose, head, nose, mouth, cheeks, quiff, ears, bandana, arms, paws, tail with its broad white stripe, circuit traces, outline weight. Same framing, same scale, same margins, same true transparent alpha around him. No shadow on the ground, no glow around him, no text, no border, no new detail.",
+  "refs": [
+    "working/ending/build/landing/masters/sill-profile-4.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: a taller background painting for a hand-inked 2D animated film. Reference 1 shows the finished painting as a horizontal band with a flat empty grey-blue area above it and below it. Paint both areas so that the picture becomes ONE uninterrupted upright painting that reaches all edges.\n\nAbove: the top of the brass lamp and its arm are completed as in reference 2, then the same quiet dusty blue wall with the soft slanting patch of pale rose and gold morning sun.\nBelow: the bare wooden desk top comes further towards us, EMPTY, with its front edge and thickness running from the lower left up to the right as in reference 2, the desk leg at the left, soft lavender blue shadow under the desk, the floor. The sleeping skunk sits on the round wooden stool of reference 2, his leg hangs down, the base of his striped tail comes up behind him.\n\nThe painted part stays exactly as it is, line for line and at the same place and scale: sleeping skunk, monitor, lamp, keyboard, desk. Same camera, same soft first winter sunlight, same brushwork, same confident ink outlines. No new objects, no text, no border, no seam, no other animal.",
+  "refs": [
+    "working/ending/build/landing/masters/../qa/guide-dawn-tall.png",
+    "working/masters/may-typing-seat.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "4K",
+  "transparent": false
+}

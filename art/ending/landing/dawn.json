@@ -1,0 +1,8 @@
+{
+  "note": "Seconds of the station dawn. Picture and sound read this file. wakes: the old monitor comes on by itself. dots: the edge of the first sun reaches the three dots on the page, one after the other.",
+  "sun": [1.2, 10.4],
+  "wakes": 4.2,
+  "dots": [6.4, 8.0, 9.6],
+  "still": 11.2,
+  "round": 19.2
+}

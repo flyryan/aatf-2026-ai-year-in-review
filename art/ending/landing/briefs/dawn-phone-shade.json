@@ -1,0 +1,9 @@
+{
+  "prompt": "Use: upright background painting for a hand-inked 2D animated film, for a phone screen.\n\nReference 1 is a finished painting with two flat grey areas that are still missing: a strip at the very top and a strip at the very bottom. Paint only what is missing, so that the picture goes on without any seam:\n- top strip: the same plain painted wall in the same cool lavender blue morning shade, a little darker towards the top. Nothing on it, no shelf, no picture, no lamp.\n- bottom strip: the same floor, the legs of the desk and of the wooden stool standing on it, soft cool shade.\n\nEverything that is already painted stays exactly as it is, line for line, same place, same size, same colours: sleeping skunk, his face, paws, tail, red bandana, stool, monitor, lamp, keyboard, desk. The lamp is OFF, the monitor is OFF. No text, no border, no new objects.",
+  "refs": [
+    "working/ending/build/landing/masters/guide-phone-shade.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "4K",
+  "transparent": false
+}

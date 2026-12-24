@@ -1,0 +1,9 @@
+{
+  "prompt": "Use: one of two lighting passes of the same background painting for a hand-inked 2D animated film. Reference 1 is the finished painting. Give back the SAME painting at the same size and from exactly the same camera, line for line: sleeping skunk, his face, paws, tail and bandana, stool, monitor, lamp, keyboard, desk, wall. ONLY the light and the colours of the light change.\n\nThis pass: the whole room stands in direct, low, golden rose sunlight of a winter morning. The light comes from the left, almost level, and reaches everything: the wall glows warm peach and pale gold, the wood glows honey, the monitor housing is warm grey blue, his white fur is warm cream and gold with a soft bright edge on the left side, the shadows are short of black, clear lavender, each falling to the right. Fresh, bright, hopeful.\n\nThe brass lamp is OFF: a dark grey glass bulb, no glow, no warm pool of light under it. The monitor is OFF: plain dark glass. Same ink outlines, same gouache brushwork. No text, no border, no new objects, nothing moved.",
+  "refs": [
+    "working/ending/build/landing/masters/dawn-wide-3.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "4K",
+  "transparent": false
+}

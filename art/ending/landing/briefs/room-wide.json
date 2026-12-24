@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: a wider background painting for a hand-inked 2D animated film. Reference 1 shows the finished painting in the middle and two flat dark empty strips at the far left and at the far right. Paint those two strips so that the picture becomes ONE uninterrupted wide painting.\n\nLeft strip: the same wooden desk top simply continues to the left with the same grain and the same front edge, the same dark blue wall continues behind it, the black lamp cable runs on to the left and down behind the desk. Nothing else stands there.\nRight strip: his big black and white striped tail is completed: it curls up and over in the same way as in reference 2, with its rounded tip, white stripe and silver circuit traces. Behind it the same dark blue wall, the desk's far edge continues.\n\nThe middle of the picture stays exactly as it is, line for line: skunk, monitor, lamp, keyboard, desk. Same camera, same scale, same light, same brushwork. No new objects, no text added, no border, no seam.",
+  "refs": [
+    "working/ending/build/landing/masters/../qa/guide-wide.png",
+    "working/masters/overture-tail.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "4K",
+  "transparent": false
+}

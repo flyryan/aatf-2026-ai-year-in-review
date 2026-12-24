@@ -1,0 +1,11 @@
+{
+  "prompt": "Use: a wider background painting for a hand-inked 2D animated film. Reference 1 shows the finished painting in the middle, surrounded on all four sides by a flat empty grey-blue margin. Paint that margin so that the picture becomes ONE uninterrupted wide painting that reaches all four edges.\n\nAbove: the top of the brass lamp and its arm are completed as in reference 2, and the same dusty blue wall goes on.\nLeft: the same wooden desk top continues to the left, EMPTY, with the same grain, and the same wall with the soft slanting patch of pale rose and gold morning sun, crossed by the soft shadow of a window bar.\nBelow: the bare wooden desk top comes further towards us with its front edge and thickness running from the lower left up to the right as in reference 2, and soft lavender blue shadow under it. His leg and the round wooden stool he sits on continue below, as in reference 2.\nRight: his big striped tail is completed, it curls up and over with its rounded tip, white stripe and silver circuit traces, as in reference 3.\n\nThe painted part stays exactly as it is, line for line and at the same place and scale: sleeping skunk, monitor, lamp, keyboard, desk. Same camera, same soft first winter sunlight, same brushwork, same confident ink outlines. No new objects, no text, no border, no seam, no other animal.",
+  "refs": [
+    "working/ending/build/landing/masters/../qa/guide-dawn-wide.png",
+    "working/masters/may-typing-seat.png",
+    "working/masters/overture-tail.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "4K",
+  "transparent": false
+}
