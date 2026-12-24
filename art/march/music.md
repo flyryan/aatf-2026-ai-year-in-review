@@ -16,8 +16,8 @@ Times are seconds from the first frame of the opening. The combined master retai
 | 153.25 | The mouse clicks on the folder. |
 | 154.97, 155.11 | The mouse double-clicks the photograph. |
 | 155.27, 155.92, 156.32 | The harp quotes the first three notes of January’s windmill melody. |
-| 156.65–158.00 | A sustained A and a rush of air carry the camera through the picture. Small waves spread out across the board. |
-| 158.00–161.73 | The rails come into view over three notes from January’s windmill theme. |
+| 156.44–158.90 | A sustained high A and a rush of air carry the camera through the picture. The D chord stands on its third, F♯, and the bass climbs through G and A to the B of the next bar, so the phrase carries across the cut without closing. Small waves spread out across the board. |
+| 158.00–161.73 | Four plucked notes, A, F♯, G and E, have led in from 156.78 under the held A, which steps down to F♯ at 159.02. The rails come into view over three notes from January’s windmill theme. |
 | 161.73–162.62 | A tap releases the marble from the cup. A wooden knock marks its stop at the first wheel. |
 | 163.00–165.65 | The camera pulls back over the board as the five notes from the opening rise to a high D. |
 | 165.65–169.00 | Piano and flute answer with B, A, F♯, E and D. The last D rings over the surf. The bridge and sails stay still. |

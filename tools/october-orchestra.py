@@ -110,6 +110,13 @@ arcs = [
 positions, levels = map(np.array, zip(*arcs))
 
 
+# The two boards of the hiring scene land on these seconds, and one badge
+# after another lights up from there: 27 on the first, nine on the second.
+# src/october/people/ledger.ts has the same times.
+hiring = range(117, 121)
+boards, badge = ((187.6, 27), (189.9, 9)), .024
+
+
 def energy(measure):
     return float(np.interp(measure, positions, levels))
 
@@ -201,6 +208,8 @@ def flight(q, n, d, db):
 def melody():
     for q, n, d in tune:
         bar = int(q//4)
+        if bar in hiring:
+            continue
         e = energy(q/4)
         db = -25.4 + 3.68*e + (.72 if q % 4 == 0 else -.29)
         if 12 <= bar < 61:
@@ -293,7 +302,7 @@ def sustained():
     play("cellos", 60, 45, -31, 4, attack=.37, tail=.24, shape=5.35)
     play("violas", 60, 62, -31.6, 4, attack=.29, tail=.46, shape=5.78)
     for bar, chord in enumerate(bars):
-        if 12 <= bar < 16 or 155 <= bar < 159:
+        if 12 <= bar < 16 or 155 <= bar < 159 or bar in hiring:
             continue
         q, e = 4*bar, energy(bar)
         bass, low, fifth, home, second, third, high = notes[chord]
@@ -334,7 +343,7 @@ def bows():
     # Between sections the pulse changes hands. Each row of strings can
     # breathe while the off-beats from the next row keep the air moving.
     for bar, name in enumerate(bars):
-        if 12 <= bar < 15 or 155 <= bar < 159:
+        if 12 <= bar < 15 or 155 <= bar < 159 or bar in hiring:
             continue
         _, low, fifth, home, a, b, top = notes[name]
         piano = 61 <= bar < 67 or 89 <= bar < 94 or bar == 159
@@ -403,7 +412,7 @@ def percussion():
         pl.play(cymbal, clock(4*bar)-lead, level, .24, lead, 1.84, 12*np.log2(rate), lead*.56, .87)
     arrivals = (0, 3, 19, 24, 38, 44, 56, 73, 83, 102, 108, 135, 140, 149, 161, 173, 177, 184, 186)
     for i, name in enumerate(bars):
-        if 12 <= i < 17 or 61 <= i < 67 or 89 <= i < 95 or 155 <= i < 160:
+        if 12 <= i < 17 or 61 <= i < 67 or 89 <= i < 95 or 155 <= i < 160 or i in hiring:
             continue
         bass, low, fifth, *_ = notes[name]
         q, e = 4*i, energy(i)
@@ -453,6 +462,43 @@ def book():
         play("cellos-soft", 4*(155+i), pitch, -29.5-.36*i, 4, attack=.35, tail=.61, room=.81)
 
 
+def juniors():
+    """Fewer juniors: a figure that breaks off, a breath, and a low answer."""
+    # Its own takes. A change here leaves every other bar as it was.
+    orch.rng.bit_generator.state = np.random.default_rng(271609).bit_generator.state
+    pl.rng.bit_generator.state = np.random.default_rng(1609).bit_generator.state
+    beats = np.arange(4*hiring.start-8, 4*hiring.stop+8)
+    at = lambda second: float(np.interp(second, [clock(int(q)) for q in beats], beats))
+    first = 4*hiring.start
+    # The running bows and the drums stop with the cut. A thin B minor is
+    # left, and the second board takes that away as well.
+    away = at(boards[1][0]+.06)
+    for name, n, db in (("contrabass-soft", 35, -32.6), ("cellos-soft", 54, -34.4),
+                        ("violas-soft", 62, -35.2)):
+        play(name, first-.05, n, db, away-first, attack=.3, tail=.2, room=.6, shape=-1.6)
+    # One note for every three badges. The first board runs up two octaves
+    # and rings. The second begins the same run and has only three notes.
+    run = (59, 62, 66, 69, 71, 74, 78, 81, 83)
+    for land, count in boards:
+        for i in range(count//3):
+            q = at(land+.08+3*badge*i)
+            last = i == len(run)-1
+            play("plucked-violins", q, run[i], -30.6+.42*i, .5, room=.5)
+            play("harp", q+.01, run[i], -30.2+.42*i, 2.6 if last else .8, tail=.5 if last else .2, room=.6)
+            if last:
+                play("piano-soft", q, run[i], -29.5, 2.4, tail=.6, room=.7)
+    # The hall rings out. Then the low strings take up the slow, falling line
+    # of the next scene: D and C sharp here, B on its first bar.
+    enter, turn, end = at(191.3), at(192.6), 4*hiring.stop
+    for name, before, after, db in (("contrabass-soft", 31, 30, -27.4), ("cellos-soft", 43, 42, -29.6),
+                                    ("cellos-soft", 50, 49, -28.2), ("violas-soft", 62, 61, -30.6),
+                                    ("violas-soft", 55, 57, -34)):
+        play(name, enter, before, db, turn-enter, attack=.46, tail=.4, room=.8, shape=4.2)
+        play(name, turn-.06, after, db+1.2, end-turn+.1, attack=.2, tail=.45, room=.8, shape=-1.2)
+    pl.drum("BDrumNewhit_v4_rr1_Sum", 191.8, -30.5, .03, .5, .7, -2.6, .6)
+    pl.kettles(191.8, 43, -35)
+
+
 raw = ["-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-"]
 
 
@@ -464,13 +510,11 @@ def stage():
     o.hall *= .317
 
 
-def perform():
-    assert np.isclose(clock(4*len(bars)), duration)
+def played(schedule):
+    """The parts in one room, before their level is set."""
     seats()
     orch.rng.bit_generator.state = np.random.default_rng(1226061).bit_generator.state
     pl.rng.bit_generator.state = np.random.default_rng(71108).bit_generator.state
-    schedule = [(1020, pickup), (1021, melody), (1022, sustained), (1023, bows),
-                (1024, counterpoint), (1025, percussion), (1026, book), (1027, stage)]
     music = s.a.perform(-2, duration, schedule, [clock(4*i) for i in positions],
                         np.interp(levels, [.18, 1.18], [.77, 1.26]))
     # Reunite the low strings in the centre without closing up the hall.
@@ -480,6 +524,14 @@ def perform():
     bass = signal.sosfiltfilt(signal.butter(2, 179, fs=sr, output="sos"), side)
     side = .956*(side-.86*bass)
     music[:, 0], music[:, 1] = mid+side, mid-side
+    return music
+
+
+def perform():
+    assert np.isclose(clock(4*len(bars)), duration)
+    schedule = [(1020, pickup), (1021, melody), (1022, sustained), (1023, bows),
+                (1024, counterpoint), (1025, percussion), (1026, book), (1028, juniors), (1027, stage)]
+    music = played(schedule)
     loudness, _, _ = o.meter(raw, music.astype("<f4").tobytes())
     # A linked ceiling for the few outlying attacks. The extra three
     # decibels after July's limiter leave six for the effects dub.

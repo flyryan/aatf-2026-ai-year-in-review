@@ -242,10 +242,15 @@ def dispatch():
     for at,key in ((155.27,62),(155.92,64),(156.32,66)):
         harp(at,key,-24,-.15)
         strings(at-.04,.87,key+12,-33.3,-.26,.17,.34,.39,3)
-    # A sustained high A takes us through the photo.
-    section(156.44,2.16,(50,57,64,66),-29.3,.61,.79)
-    bass(156.62,38,-25,1.83)
-    strings(156.57,1.73,81,-28.5,-.13,.23,.71,.53,4)
+    # A sustained high A takes us through the photo and on to the board. The
+    # D chord stands on its third, and the bass climbs from there to the B of
+    # the next bar, so nothing closes between the two scenes.
+    section(156.44,1.12,(54,57,64,66),-29.6,.61,.44)
+    section(157.24,.96,(55,59,62,64),-30.6,.32,.42)
+    for at,key,length in ((156.62,42,.98),(157.39,43,.52),(157.725,45,.52)):
+        bass(at,key,-25,length)
+        bass(at,key-12,-31,length)
+    strings(156.57,2.66,81,-28.5,-.13,.23,.71,.66,4)
     piano(156.72,69,-25,-.17,2.21)
     for i,note in enumerate((62,66,69,74,78,81)):
         harp(156.71+(.212*i-.006*i*i),note,-34+.68*i,.29-i*.13,1.38)
@@ -386,12 +391,26 @@ def crossing():
         wind(at-.018,key+12,level-7,span+.084)
 
 
+def lead_in():
+    # The plucked figure of the board enters four notes early, in its own
+    # tempo, while the camera is still inside the photograph.
+    for i,key in enumerate((69,66,67,64)):
+        at = 158.12+.335*(i-4)
+        pizz(at,key,-31.6+1.05*i,.24-.08*i,.54)
+        if not i%2:
+            wind(at-.016,key-12,-33.5+.8*i,.58,flute=False)
+        else:
+            piano(at+.013,key,-31.5+.6*i,.18,1.1)
+    # The long A steps down by thirds and meets the E of the first roll.
+    strings(159.02,1.71,78,-31.5,-.18,.22,.5,.6,4)
+
+
 def perform():
     o.FRAMES = (END-START)*SR
     o.mix = np.zeros((o.FRAMES,2))
     o.room = np.zeros_like(o.mix)
     o.hall = np.zeros_like(o.mix)
-    for i,play in enumerate((night,daylight,dispatch,crossing,dial,teacup,devices,shore,mechanism)):
+    for i,play in enumerate((night,daylight,dispatch,crossing,dial,teacup,devices,shore,mechanism,lead_in)):
         j.seed(201+i)
         play()
     j.seed(20)

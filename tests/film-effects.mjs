@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import test from 'node:test'
 import {ticks} from '../src/october/people/ledger.ts'
-import {signals,glass} from '../tools/june-globe.mjs'
+import {signals,attacks} from '../tools/june-globe.mjs'
 import {marks,listen,hz} from '../tools/navier-portal.mjs'
 import {decode,slice,level,correlation,strongestEdge,edges,balance,note} from './lib/audio.mjs'
 
@@ -10,10 +10,10 @@ const player='public/november/review.m4a'
 const sheet=month=>JSON.parse(readFileSync('art/'+month+'/cues.json','utf8'))
 const balanceDb=x=>10*Math.LOG10E*balance(x)
 
-test('Five Eyes plays all five warnings and the light travels around the glass spiral',()=>{
+test('Five Eyes plays all five warnings, then the attacks tighten until the cut',()=>{
   const keys=[59,66,64,67,71]
   assert.equal(signals.length,keys.length)
-  assert.equal(glass.length,37)
+  assert.equal(attacks.length,29)
   for(const file of ['public/june/score.m4a',player]) {
     const globe=decode(file,374+78,14)
     for(const [i,{at}] of signals.entries()) {
@@ -22,13 +22,15 @@ test('Five Eyes plays all five warnings and the light travels around the glass s
       const strike=note(slice(globe,t,t+.186),keys[i])
       assert.ok(strike>-31 && strike>before+1.5,file+' warning at '+at)
     }
-    const panels=glass.map(({at})=>slice(globe,at-78,at-78+.089))
-    assert.ok(correlation(glass.map(p=>p.x),panels.map(balance))>.76,file+' spiral')
-    // The seal in the middle should be the sole prominent click.
-    const end=glass.at(-1).at-78
-    const seal=strongestEdge(slice(globe,end-.04,end+.04))
-    assert.ok(Math.abs(seal.offset-.04)<.01 && seal.peak>.16,file+' seal')
-    for(const panel of panels.slice(0,-1)) assert.ok(strongestEdge(panel).peak<.88*seal.peak)
+    // Each landing is audible on its own while the gaps are still long.
+    for(const {at} of attacks.filter(p=>p.at>83.7&&p.at<88)) {
+      const t=at-78
+      assert.ok(level(edges(slice(globe,t-.003,t+.037)))>level(edges(slice(globe,t-.083,t-.043)))+1.5,file+' landing at '+at)
+    }
+    // No bright chord under the second half: louder every 1.5 s, then a stop.
+    const swell=[84,85.5,87,88.5].map(t=>level(slice(globe,t-78,t-76.5)))
+    for(const [i,x] of swell.slice(1).entries()) assert.ok(x>swell[i]+.5,file+' '+swell)
+    assert.ok(level(slice(globe,12.5,12.9))<level(slice(globe,11.7,12.1))-11,file+' cut')
   }
 })
 

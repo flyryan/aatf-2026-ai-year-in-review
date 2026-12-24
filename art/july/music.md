@@ -14,10 +14,10 @@ The [lead sheet](July.abc) gives the melody and chords for the original 44 bars.
 | 0:28 | The melody falls to piano and low strings. The pane breaks at 30.5 seconds. Shards scatter across the marble. The wheel spins at 32.46, the bolts withdraw at 32.95 and the heavy door comes to rest at 34.23. The sound follows the camera to the investigator’s desk. |
 | 0:36 | Keystrokes follow the investigator’s question. A low, descending sound marks each refusal. A switch clicks as the team starts GLM-5.2 locally. |
 | 0:43 | Eight chimes trace the events in the log. The opening melody returns an octave higher, with a French horn underneath. |
-| 0:50 | As Moonshot releases Kimi K3, the globe picks up the chimes at twice the pace. Eight lights travel around its brass rim. After the last panel lights up, the sound of rushing air follows each beam out. |
-| 0:56 | Paper rustles. A pen moves across six rows of signatures, then draws the underline in one pass. |
+| 0:50 | As Moonshot releases Kimi K3, the globe picks up the chimes at twice the pace. Eight lights travel around its brass rim. After the last panel lights up at 53.18, the sound of rushing air follows each beam out. The finished grid stands in this light until the window opens at 55.64. |
+| 0:57.5 | Paper rustles from 56.0. A pen moves across six rows of signatures from 58.92, then draws the underline in one pass at 61.5. |
 | 1:04 | The chip hums along the original route, then the shortcut. A wave of chimes follows the lights across the rooftops. |
-| 1:11 | The marble starts where March left it. Four turns and three rolls carry it to the top row at 78.38 seconds. The train appears in the glass. The camera follows it onto the viaduct. |
+| 1:11 | The marble starts where March left it. Four turns and three rolls carry it to the top row at 78.38 seconds. The camera goes through the glass to the viaduct. On its near end, on the left, the train lets off steam at 79.45 and pulls away. August picks up the same recording as it crosses. |
 
 ## Rebuild the recording
 
@@ -34,7 +34,7 @@ The separate music and effects files in `working/july/mix` start at the first fr
 
 The browser and mixer share [the terminal timings and the globe’s musical cues](armillary.json). The notes begin on beat 98, one per beat. Starting on beat 113½, the panels light up every half beat. Starting on beat 117½, the beams leave every quarter beat.
 
-The mix checks 59 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −18.0 LUFS and −2.0 dBTP across the full 9:40. July measures −17.8 LUFS and −2.8 dBTP.
+The mix checks 59 cues against the orchestra in mono between 220 Hz and 7 kHz. The export also checks duration, silence, mono playback and true peaks in both the lossless master and the AAC. The 48 kHz stereo AAC measures −17.8 LUFS and −1.9 dBTP across the full 9:40. July measures −17.8 LUFS and −2.8 dBTP.
 
 ## Carry the theme forward
 
