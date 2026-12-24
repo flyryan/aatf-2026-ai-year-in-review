@@ -1,4 +1,5 @@
-import {type C,type Point,type Paints,ease,mix,windowed,paint,spot,tint,oval,pulse} from './paint.ts'
+import {source} from './plates.ts'
+import {type C,type Point,type Paints,ease,mix,windowed,paint,sheet,spot,tint,oval,pulse} from './paint.ts'
 import {pencil} from './hands.ts'
 
 // All registration points below use the 1000-unit desk composition. The shoulder
@@ -26,6 +27,45 @@ export function collar(c:C,p:{torso:CanvasImageSource},x:number,y:number) {
   c.scale(.442,.471)
   c.clip(new Path2D('M261 215 L270 21 H959 V270 H777 L711 213 L699 191 L665 175 Q624 197 592 237 Q552 284 459 344 Q415 369 373 425 Q299 343 278 235Z'))
   c.drawImage(p.torso,0,0,1024,1024)
+  c.restore()
+}
+
+// The forearm that props up his cheek is a cel of its own, and it ends above
+// the elbow. The torso drawing's shoulder carries on from there: both have the
+// same forked trace on the upper arm. Lay one fork over the other, hang the
+// shoulder from the knot of the scarf, and draw it between chest and collar.
+const knot=[680,185],fork=[761,454]
+export const knotAt:Point=[459+.442*knot[0],234+.471*knot[1]]
+export function forkAt(x:number,y:number,angle:number):Point{
+  const u=-111+602*177/810,v=-215+710*236/1080
+  return [x+u*Math.cos(angle)-v*Math.sin(angle),y+u*Math.sin(angle)+v*Math.cos(angle)]
+}
+export function proppedShoulder(c:C,p:Paints,[x,y]:Point,[ex,ey]:Point){
+  const u=.442*(fork[0]-knot[0]),v=.471*(fork[1]-knot[1])
+  const k=Math.hypot(ex-x,ey-y)/Math.hypot(u,v)
+  c.save()
+  c.translate(x,y);c.rotate(Math.atan2(ey-y,ex-x)-Math.atan2(v,u))
+  c.scale(.442*k,.471*k);c.translate(-knot[0],-knot[1])
+  c.clip(new Path2D('M576 330L600 200L660 150L720 168L800 300L802 455L796 485L778 525H610Z'))
+  c.drawImage(p.torso,0,0,1024,1024)
+  c.restore()
+}
+// Both paws use the same filtered plate. Chromium can otherwise switch
+// the WebP decode size between the two scales on the first frame.
+let paws:HTMLCanvasElement|undefined
+export function proppingPaw(c:C,image:HTMLImageElement,x:number,y:number,angle:number,size=1){
+  if(!paws){
+    const q=sheet(540,720)
+    q.imageSmoothingQuality='high'
+    q.drawImage(source(image),0,0,540,720)
+    // Past the crease of the elbow the fur of the upper arm takes over.
+    q.scale(540/810,720/1080)
+    q.globalCompositeOperation='destination-out'
+    paint(q,'M497 634L508 641L519 652L532 666L543 678L558 706L566 733L581 745L584 770L598 790V830H700V600H490Z',tint(q,591,772,605,810,'#000','#0000'))
+    paws=q.canvas
+  }
+  c.save();c.translate(x,y);c.scale(size,Math.abs(size));c.rotate(angle)
+  c.drawImage(paws,-111,-215,177,236)
   c.restore()
 }
 

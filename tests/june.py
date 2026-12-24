@@ -80,7 +80,8 @@ with sync_playwright() as pw:
     state(p,'paused')
     seek(p,319)
     expect(p.locator('#tilt')).to_be_visible()
-    for t in (479.05,480.52,481.62,482.32):
+    # May's compass, the model train, then the magnifier.
+    for t in (311,312.5,384.2,385,386.5,387.3,479.05,480.52,481.62,482.32):
         seek(p,t)
         check_scarf(p)
     for t,phrase in [(374.8,'one debug flag'),(381.47,'2 hours'),(384,'Fable 5'),(389.54,'fewer safeguards'),
@@ -121,7 +122,7 @@ with sync_playwright() as pw:
     expect(p.locator('#reduce')).to_have_attribute('aria-pressed','true')
     for t in (375,388,396,405,410,415,426,438,451,454,456,462,467,478,482,487,493,497):
         compare_seek(p,t)
-        if t==478:check_scarf(p)
+        if t in (388,478):check_scarf(p)
     seek(p,498)
     state(p,'end')
     expect(p.locator('#elapsed')).to_have_text('8:18 / 8:18')

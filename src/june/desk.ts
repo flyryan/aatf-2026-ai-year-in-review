@@ -1,7 +1,7 @@
 import {source} from '../overture/plates.ts'
-import {type C,ease,oval,paint,pulse,sheet,spot,tint} from '../overture/paint.ts'
+import {type C,ease,oval,paint,pulse,spot,tint} from '../overture/paint.ts'
 import {head} from '../overture/face.ts'
-import {chest,collar} from '../overture/arms.ts'
+import {chest,collar,forkAt,knotAt,proppedShoulder,proppingPaw} from '../overture/arms.ts'
 import {blink} from '../february/desk.ts'
 import {studyRoom} from '../may/study.ts'
 import {lens} from '../march/camera.ts'
@@ -13,24 +13,11 @@ import {cues,departDistance} from './timing.ts'
 
 const edge='M341 357L1340 522V-265H341Z'
 
-// Both paws use the same filtered plate. Chromium can otherwise switch
-// the WebP decode size between the two scales on the first frame.
-let paws:HTMLCanvasElement|undefined
-function cheek(image:HTMLImageElement){
-  if(!paws){
-    const ctx=sheet(540,720)
-    ctx.imageSmoothingQuality='high'
-    ctx.drawImage(source(image),0,0,540,720)
-    paws=ctx.canvas
-  }
-  return paws
-}
-
-// On the train shot the paws support his cheeks. At the magnifier the
-// pivot is the neck inside the scarf, on the opening's torso drawing.
-// Keep the head and its contact shadow in those same coordinates.
-const torsoX=641,torsoY=315,bodyScale=.8
-function chipNeck(watch:number,tilt:number,breath:number){
+// His head pivots at the neck inside the scarf, on the opening's torso
+// drawing. Keep the head and its contact shadow in those same coordinates.
+const torsoX=641,torsoY=315
+function neckAt(night:boolean,watch:number,tilt:number,breath:number){
+  if(!night)return {x:643,y:366+1.8*breath}
   return {
     x:643-4*watch-2*tilt,
     y:363+2*watch+2.4*tilt+1.9*breath
@@ -43,23 +30,34 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   const tilt=low?0:pulse(t,night?2.52:2.27,.39)
   const breath=low?0:Math.sin(2.28*t+.3)
   const x=night?789-6*watch:764+13*watch
-  const y=night?303+6*watch:320-7*tilt-5*watch
-  const scale=night?.788:.838
+  const y=night?303+6*watch:288-7*tilt-5*watch
+  const scale=night?.788:.838,bodyScale=night?.8:.838
   const beat=low?0:blink(t,night?[1.18,4.32,7.76]:[1.73,3.99,6.64])
   c.save();c.clip(new Path2D(edge))
   c.save();c.translate(900,429);c.rotate(.033+.068*breath+.09*tilt)
   c.drawImage(source(p.tail),-105,-346,412,412);c.restore()
-  const neck=night?chipNeck(watch,tilt,breath):undefined
+  if(!night){
+    // The far shoulder goes in behind the chest and the bandana.
+    spot(c,661,416,63,12,'#201011b3','#10080700')
+    paint(c,'M744 302Q664 309 624 372Q606 419 660 413Q698 398 728 364Z',
+      tint(c,638,311,664,405,'#51433a','#322f32','#1d1c24'),1.86)
+  }
+  const neck=neckAt(night,watch,tilt,breath)
   c.save();c.translate(x-bodyScale*torsoX,y-bodyScale*torsoY)
   c.scale(bodyScale,bodyScale)
   // The seated pose exposes more of his back. Carry the fur past the
   // sloping desktop and let the desk mask determine the bottom edge.
   c.save()
-  if(night){c.translate(0,torsoY);c.scale(1,1.125);c.translate(0,-torsoY)}
+  c.translate(0,torsoY);c.scale(1,night?1.125:1.2);c.translate(0,-torsoY)
   chest(c,0,0)
   c.restore()
+  c.restore()
+  const wrist=.027-.056*watch+.012*breath
+  if(!night)proppedShoulder(c,p,[x+bodyScale*(knotAt[0]-torsoX),y+bodyScale*(knotAt[1]-torsoY)],forkAt(869,446,wrist))
+  c.save();c.translate(x-bodyScale*torsoX,y-bodyScale*torsoY)
+  c.scale(bodyScale,bodyScale)
   collar(c,p,0,0)
-  if(neck)spot(c,neck.x+27,neck.y-11,104,38,'#2c0c0d80','#241a1700')
+  spot(c,neck.x+27,neck.y-11,104,38,'#2c0c0d80','#241a1700')
   c.restore()
   if(night){
     // The near shoulder follows the chest, with the elbow and both
@@ -78,20 +76,9 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
       oval(c,j-14,b,2.74,2.74,'#352f2b',0,1.67,'#c1b8a4')
     }
     c.restore()
-  }else{
-    c.save();c.translate(805,318)
-    paint(c,'M-11 31C4 -19 63 -19 75 28L92 109Q72 140 50 119Z',tint(c,25,15,61,93,'#685541','#373038','#151925'),1.8)
-    c.restore()
   }
   c.restore()
-  if(!night){
-    spot(c,661,416,63,12,'#201011b3','#10080700')
-    paint(c,'M744 302Q664 309 624 372Q606 419 660 413Q698 398 728 364Z',
-      tint(c,638,311,664,405,'#51433a','#322f32','#1d1c24'),1.86)
-  }
-  c.save()
-  if(neck)c.translate(x+bodyScale*(neck.x-torsoX),y+bodyScale*(neck.y-torsoY))
-  else c.translate(x,y+1.52*breath)
+  c.save();c.translate(x+bodyScale*(neck.x-torsoX),y+bodyScale*(neck.y-torsoY))
   c.scale(scale,scale)
   const look=night?-.77+.3*watch:-.63+1.27*watch+.26*tilt
   const gaze={look,down:night?.87:.84-.12*tilt-.17*watch,blink:beat,wide:.38+.42*tilt+.18*watch,
@@ -101,13 +88,9 @@ export function spectator(c:C,a:JuneArt,t:number,low:boolean,night=false){
   if(!night){
     // The far elbow connects behind the cheek. Its fingers cup the
     // lower edge of the muzzle while the chin stays free to turn.
-    c.save();c.translate(651,418);c.scale(-.767,.767);c.rotate(.065+.012*breath)
-    c.drawImage(cheek(a.cheek),-111,-215,177,236)
-    c.restore()
+    proppingPaw(c,a.cheek,651,418,.065+.012*breath,-.767)
     spot(c,872,449,72,16,'#261208b8','#1c0e0800')
-    c.save();c.translate(869,446);c.rotate(.027-.056*watch+.012*breath)
-    c.drawImage(cheek(a.cheek),-111,-215,177,236)
-    c.restore()
+    proppingPaw(c,a.cheek,869,446,wrist)
   }
 }
 
