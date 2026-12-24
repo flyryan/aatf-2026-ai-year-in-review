@@ -71,7 +71,7 @@ const body=('the morning. The first ship cleared the breakwater as the wind chan
   'The men at the rail caught sight of a whale. For a moment its broad back rose above the water like an island, then went down in a circle of foam. '+
   'Out in the bay a small boat put to sea. We saw the sails disappear under the western sky as the last light faded, and the wick in the lamp burned low until').split(' ')
 
-function page(c:C,w:number,h:number,a:Art,i:number){
+function* page(c:C,w:number,h:number,a:Art,i:number):Generator<void>{
   // A deliberately undated photostat, with the historical engraving
   // already entering on the final frames of Astra.
   c.save()
@@ -84,6 +84,7 @@ function page(c:C,w:number,h:number,a:Art,i:number){
   text(c,i===0?'The Gazette':['','The Coast','Navigation','Beacon Lights'][i],W*.5,head,head*1.01,ink,'900 Georgia','center',W*.88)
   line(c,[16,head*1.22],[W-16,head*1.22],6,ink)
   line(c,[16,head*1.22+9],[W-16,head*1.22+9],2,ink)
+  yield
   const n=w>h?5:3,gutter=14,width=(W-gutter*(n+1))/n
   for(let j=0;j<n;j++){
     const x=gutter+j*(width+gutter)
@@ -105,6 +106,7 @@ function page(c:C,w:number,h:number,a:Art,i:number){
         c.restore()
         rect(c,x-width-gutter,y,2*width+gutter,h0,0,null,2,ink)
         line(c,[x-width-gutter,y+h0+10],[x+width,y+h0+10],3,ink)
+        yield
       }
       y+=h0+21
     }
@@ -124,15 +126,18 @@ function page(c:C,w:number,h:number,a:Art,i:number){
         text(c,str,x,y+8,10,ink,'500 Georgia','left',width)
       }
       row++;y+=heading?23:11
+      if(row%6===0)yield
     }
   }
   c.restore()
 }
-export function negatives(a:Art,tall:boolean){
+// Four pages of small type. In one go they stopped the picture on the cut from
+// Astra's film, so the player has them set six lines at a time before it.
+export function* printing(a:Art,tall:boolean):Generator<void,HTMLCanvasElement>{
   const w=tall?612:978,h=tall?996:595,c=sheet(2*w,2*h)
   for(let i=0;i<4;i++){
     c.save();c.translate(w*(i%2),h*Math.floor(i/2))
-    page(c,w,h,a,i);c.restore()
+    yield* page(c,w,h,a,i);c.restore()
   }
   return c.canvas
 }

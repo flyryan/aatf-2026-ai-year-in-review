@@ -44,6 +44,37 @@ test('the recording desk takes its cues from physical contact and distance',()=>
   near(high/low,1.3)
 })
 
+test('the last three scenes give the sound their own times',()=>{
+  const {metr,thousands,slowdown}=guide,shot={metr:11.2,thousands:11.2,slowdown:9.6}
+  // Whoever moves one of these has to print Late and the mix again.
+  assert.deepEqual([metr.run,metr.lamp,metr.bar,metr.halt,metr.rise],[1.6,2.4,2.8,8,10])
+  assert.equal(new Set(metr.white.map(([t])=>t)).size,100)
+  assert.ok(metr.white[0][0]>metr.halt+.35&&metr.white.at(-1)[0]<=metr.rise)
+  assert.ok(metr.stopped.length>=15&&metr.stopped.every(([t])=>t>metr.bar&&t<5))
+  assert.deepEqual(metr.desk.map(d=>+d.in.toFixed(2)),[6.21,6.81])
+  for(const {speed} of metr.desk)assert.ok(speed.at(-1)<.05)
+  for(const list of [metr.stopped,metr.leaps,metr.clicks,metr.stairs])for(const [t,x] of list)
+    assert.ok(t>=metr.run&&t<=metr.halt&&Math.abs(x)<2)
+  assert.deepEqual(thousands.touches.slice(0,5).map(([t])=>t),[.4,1.2,1.8,2.4,2.8])
+  assert.deepEqual(thousands.stops,[1.35,2.1,2.65,3.15,3.6])
+  assert.ok([...thousands.answers,...thousands.white,...thousands.waves].every(t=>t<shot.thousands))
+  // Bar lines first, then every beat, on through the cut into the ending.
+  for(const t of [0,1.6,3.2,...Array.from({length:19},(_,i)=>4.8+.4*i)])
+    assert.ok(slowdown.clacks.some(c=>Math.abs(c-t)<.002),'clack '+t)
+  assert.ok(slowdown.lamps.length>=6&&slowdown.lamps.every(t=>slowdown.clacks.includes(t)))
+})
+
+test('the sound in the film was printed for the pictures as they are now',()=>{
+  // It says which event moved. Print late.py and the mix again, don't edit the file.
+  const heard=JSON.parse(readFileSync('art/december/heard.json','utf8'))
+  const flat=v=>[v].flat().map(e=>Array.isArray(e)?e[0]:e?.in??e)
+  for(const [scene,events] of Object.entries(heard))for(const [name,then] of Object.entries(events)){
+    const now=flat(guide[scene][name]),was=flat(then)
+    assert.equal(now.length,was.length,scene+' '+name)
+    now.forEach((t,i)=>assert.ok(Math.abs(t-was[i])<.005,scene+' '+name+' '+was[i]+' → '+t))
+  }
+})
+
 test('December carries the November recording, both performance credits and an exact 48 kHz clock',()=>{
   const report=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries',
     'stream=codec_name,duration_ts,sample_rate,channels,time_base:format_tags=comment','-of','json',

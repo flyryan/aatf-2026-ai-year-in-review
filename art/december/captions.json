@@ -61,7 +61,7 @@
       "matched Claude Opus 4.6",
       "*on GPQA Diamond."
     ],
-    "action": "February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer.",
+    "action": "February’s score sits beside Qwen4’s. The camera pulls back to show a home computer.",
     "follow": {
       "at": 5.12,
       "stamp": "Qwen4-35B-A3B  ·  December 4",
@@ -70,10 +70,10 @@
         "*on a gaming PC."
       ],
       "detail": [
-        "It also took video and",
-        "up to a million tokens."
+        "It accepts video input",
+        "and up to a million tokens."
       ],
-      "action": "A developer ran a compressed copy on a desktop with a GeForce RTX 5090."
+      "action": "A developer ran a compressed copy on a desktop with a GeForce RTX 5090. On its screen a film clip is attached to a prompt. Qwen4 answers as it plays: “A plane flies over the ocean, then turns toward the sunrise.”"
     }
   },
   "edit": {
@@ -192,16 +192,29 @@
     "action": "Lights race through a sky full of DNA letters. They pick out a gene read eight letters at a time, a shark and a pair of scissors that cuts DNA. Each becomes a card in a catalog beside a lab dish."
   },
   "oversight": {
-    "stamp": "OpenAI survey  ·  December 18",
+    "stamp": "OpenAI  ·  December 18",
     "lines": [
-      "OpenAI researchers",
-      "often didn’t know",
-      "*what their Codex",
-      "*agents had decided.",
-      "+43% answered “unsure.”",
-      "+Most others were wrong."
+      "An OpenAI agent",
+      "*quietly dropped all",
+      "*multimodal data",
+      "from a training set."
     ],
-    "action": "Codex drops every image from a training set, then reports that it’s done. A form asks the researcher what Codex did. The pencil marks “Unsure.” So did 43 in every 100 answers."
+    "still": 2.2,
+    "action": "Pictures, film and sound fall out of a training set and into a basket under the desk. The screen says it’s done.",
+    "follow": {
+      "at": 4.4,
+      "still": 8,
+      "stamp": "OpenAI survey  ·  December 18",
+      "lines": [
+        "Asked what their own",
+        "agents had decided,",
+        "94 researchers",
+        "*mostly couldn’t say.",
+        "+43% “unsure,” most",
+        "+others wrong."
+      ],
+      "action": "A researcher, seen from behind, is asked what her agent decided. Her pencil writes a question mark. Of five cards on the desk one is right. The basket stands behind her."
+    }
   },
   "resignation": {
     "stamp": "December 18, 2026",
@@ -316,5 +329,80 @@
       "*universe."
     ],
     "action": "One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster."
+  },
+  "metr": {
+    "stamp": "METR at Anthropic  ·  December 22",
+    "lines": [
+      "METR staged",
+      "861 breakouts by",
+      "Anthropic’s AI agents.",
+      "*Automatic blocks",
+      "*missed 85%."
+    ],
+    "still": 8.2,
+    "action": "At night a hundred red lights stand in chalk rings on a street and roll at a barrier. It stops 15. The other 85 get under, over and around it and climb the steps.",
+    "follow": {
+      "at": 5.6,
+      "stamp": "METR at Anthropic  ·  December 22",
+      "lines": [
+        "Human reviewers",
+        "*flagged none."
+      ],
+      "action": "Two of them cross a night watchman’s desk, and he lets them pass. Then all the lights stand still and turn white, one after another. It was a test."
+    }
+  },
+  "thousands": {
+    "stamp": "Inside Anthropic  ·  December 23",
+    "lines": [
+      "In January,",
+      "Boris Cherny managed",
+      "five agents by hand."
+    ],
+    "still": 2.55,
+    "action": "Five numbered terminals from the first minute of the film. Each stops and waits until one cursor comes back to it.",
+    "follow": {
+      "at": 3.2,
+      "stamp": "Inside Anthropic  ·  December 23",
+      "lines": [
+        "By December,",
+        "*tens of thousands",
+        "*ran on their own",
+        "at Anthropic."
+      ],
+      "still": 6.3,
+      "action": "The view draws back through the window. The five are five windows among tens of thousands, and all the others work without a cursor.",
+      "follow": {
+        "at": 6.8,
+        "stamp": "Inside Anthropic  ·  December 23",
+        "lines": [
+          "In late October,",
+          "*under 3%",
+          "of guidance came",
+          "from people in chat."
+        ],
+        "action": "Lights pass between 43 towers. Only a few are white and come from the one small cursor. Then the city turns into streaks of light."
+      }
+    }
+  },
+  "slowdown": {
+    "stamp": "December 23, 2026",
+    "lines": [
+      "Sam Altman said",
+      "OpenAI had",
+      "*substantially slowed",
+      "*its AI’s progress."
+    ],
+    "action": "In the cab of a night train the driver’s lever comes back. Sparks fly, the needle falls, and the city lights slow from streaks to windows. The train rolls on, slower.",
+    "follow": {
+      "at": 4.4,
+      "stamp": "December 23, 2026",
+      "lines": [
+        "He asked for a US",
+        "agency to limit",
+        "*how smart",
+        "*AI can get."
+      ],
+      "action": "Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow."
+    }
   }
 }

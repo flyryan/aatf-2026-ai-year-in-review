@@ -1,0 +1,506 @@
+import {type C,type Set,type Point,ease,mix,mod,rand,sat,sheet,spot,oval,rect,line,halo,tint,focus,paint,TAU} from './stage.ts'
+import {glow} from '../overture/paint.ts'
+import {source} from '../overture/plates.ts'
+import {gauge} from '../september/carriage.ts'
+import {lever} from '../september/throttle.ts'
+import {rush,travelled,speed as pace} from './thousands.ts'
+
+// September's cab at night. Everything outside the glass stands still in one
+// world, and only the train moves through it, by way(t) meters. So lamps, rail
+// joints, houses and snow can't disagree about how fast it goes, or which way.
+export const cues={
+  lever:[1.6,2.85],
+  // The train slows from the first of these to the second, then rolls on.
+  brake:[1.8,4.8],
+  sparks:[1.85,2.85,4.5],
+  // The third of top speed that it keeps, and where the needle rests for it.
+  rest:1/3,needle:.4,
+  plan:4.4
+}
+const [from,to]=cues.brake,joint=8,often=7.5,sag=1.75
+const left=(t:number)=>1-sat((t-from)/(to-from))
+// 1 is top speed.
+export const speed=(t:number)=>{const q=left(t);return cues.rest+(1-cues.rest)*q**sag*(1+sag*(1-q))}
+// Rail joints passed since the cut. Whole numbers fall on the bar lines at 0,
+// 1.6, 3.2 and 4.8, and on every beat from there on.
+function joints(t:number){
+  if(t<=from)return often*t
+  const q=left(t),span=to-from
+  const eased=2/(sag+2)-q**(sag+1)+sag/(sag+2)*q**(sag+2)
+  return often*(from+cues.rest*(t-from)+(1-cues.rest)*span*eased)
+}
+export const way=(t:number)=>joint*joints(t)
+function when(n:number){
+  let a=0,b=13
+  for(let i=0;i<44;i++){const m=(a+b)/2;if(joints(m)<n)a=m;else b=m}
+  return +((a+b)/2).toFixed(4)
+}
+export const clacks=Array.from({length:Math.floor(joints(12.4))+1},(_,n)=>when(n))
+// A lamp stands at every fourth joint.
+export const lamps=clacks.filter((_,n)=>n%4===1)
+
+// What hangs or stands loosely in the cab answers the brake by itself: the
+// driver's view leans forward and swings back, the cord goes on swinging.
+const step=1/240,early=-.6,late=13.6
+const [leans,swings,blown]=(()=>{
+  const n=Math.ceil((late-early)/step)+1
+  const lean=new Float32Array(n),swing=new Float32Array(n),blow=new Float32Array(n)
+  let a=0,u=0,b=0,v=0,g=0
+  for(let i=0;i<n;i++){
+    lean[i]=a;swing[i]=b;blow[i]=g
+    const t=early+i*step,push=(speed(t)-speed(t+step))/step/(1.456*(1-cues.rest)/(to-from))
+    u+=(49*(push-a)-2*.42*7*u)*step;a+=u*step
+    v+=(27*(push-b)-2*.1*5.2*v)*step;b+=v*step
+    g+=speed(t)**3*step
+  }
+  return [lean,swing,blow]
+})()
+function read(list:Float32Array,t:number){
+  const x=Math.max(0,Math.min(list.length-1.001,(t-early)/step)),i=Math.floor(x)
+  return mix(list[i],list[i+1],x-i)
+}
+
+// The painting is 600 units wide here. This is the point everything outside
+// comes from, in the big window.
+const ahead:Point=[500,118]
+function view(w:number,h:number,t:number){
+  const f=focus(w,h),{tall}=f
+  // Upright, the window stands over the controls. Wide, its right frame closes the
+  // picture, and the dark wall at the left is for the words.
+  const ratio=w/h,wider=sat((ratio-4/3)/(4/9)),units=tall?345:Math.max(mix(510,579,wider),326*ratio)
+  const k=w/units,x=tall?w*.5+100*k:w-(mix(563,592,wider)-ahead[0])*k,y=tall?h*.612-50*k:(ahead[1]-3.5)*k
+  // We start with our face at the glass and step back into the cab. That makes
+  // the window smaller, never the world behind it.
+  const back=ease(.12,1.5,t),near=11.5*Math.min(w/1920,h/1080)*(tall?1.75:1)
+  const close=1+(tall?.025:.02)*ease(4.2,12,t)
+  const lean=read(leans,t),shake=speed(t)*k*.3
+  const s=Math.exp(mix(Math.log(near),Math.log(k*close),back))*(1+.07*lean)
+  return {x:mix(f.x,x,back)+shake*Math.sin(t*47)*.6,y:mix(f.y,y,back)+shake*Math.sin(t*61+1)+k*4.2*lean,
+    s,f:1000*f.k,tall,lean,back}
+}
+type View=ReturnType<typeof view>
+
+// ------------------------------------------------------------- out of the window
+const eye=3.4,night='#071021'
+type House={x:number,z:number,long:number,wide:number,high:number,seed:number}
+const houses:House[]=[]
+for(let row=0;row<3;row++){
+  const side=row===2?1:-1
+  for(let z=-30,i=0;z<[405,520,430][row];i++){
+    const seed=row*211+i*7+5,long=[24,40,30][row]*(.8+.6*rand(seed))
+    houses.push({x:side*([15,44,17][row]+9*rand(seed+1)),z,long,wide:[16,34,20][row],
+      high:[13,34,20][row]*(.65+.95*rand(seed+2)),seed})
+    z+=long+[5,12,14][row]*(.4+1.6*rand(seed+3))
+  }
+}
+houses.sort((a,b)=>b.z-a.z||Math.abs(b.x)-Math.abs(a.x))
+const far=Array.from({length:70},(_,i):[number,number,number]=>[(rand(i*3+2)-.62)*900,2+7*rand(i*5+1)**3,i%5])
+const nearest=1.4
+
+function street(c:C,v:View,s:number,blur:number,edge:number){
+  const {f}=v,floor=3.6,room=4.3
+  for(const b of houses){
+    const z0=b.z-s,z1=z0+b.long
+    if(z1<nearest+.4||z0>430)continue
+    const a=Math.max(nearest,z0),q=f/a,r=f/z1,X=b.x*q,Y=(eye-b.high)*q
+    if(b.x<0?b.x*r< -v.x-20:b.x*r>edge)continue
+    const haze=sat(z0/430),top=eye-b.high
+    // The front looks at us, the side runs along the track.
+    if(z0>nearest){
+      const wide=Math.sign(b.x)*b.wide*q
+      c.fillStyle=haze>.5?'#17233d':'#111c33'
+      c.fillRect(Math.min(X,X+wide),Y,Math.abs(wide),b.high*q)
+      c.fillStyle='#8fb0d1';c.globalAlpha=.55*(1-haze);c.fillRect(Math.min(X,X+wide),Y-.35*q,Math.abs(wide),.45*q);c.globalAlpha=1
+    }
+    c.beginPath();c.moveTo(X,Y);c.lineTo(b.x*r,top*r);c.lineTo(b.x*r,eye*r);c.lineTo(X,eye*q);c.closePath()
+    c.fillStyle=haze>.5?'#14203a':haze>.2?'#101a31':'#0b1427';c.fill()
+    c.beginPath();c.moveTo(X,Y);c.lineTo(b.x*r,top*r);c.lineTo(b.x*r,(top-.45)*r);c.lineTo(X,(top-.45)*q);c.closePath()
+    c.fillStyle='#a9c4de';c.globalAlpha=.6*(1-haze);c.fill()
+    // Lit rooms. At speed each one is drawn out along the track.
+    const gold=new Path2D(),warm=new Path2D(),cool=new Path2D(),dark=new Path2D(),bars=new Path2D()
+    const columns=Math.floor(b.long/room),floors=Math.floor((b.high-1)/floor)
+    const skip=haze>.55?2:1
+    for(let i=0;i<columns;i+=skip){
+      const w0=z0+1+i*room,w1=w0+2.1+blur
+      if(w1<nearest)continue
+      const p=f/Math.max(nearest,w0),g=f/w1,x0=b.x*p,x1=b.x*g
+      if(Math.abs(x0-x1)<.12)continue
+      for(let j=0;j<floors;j++){
+        const chance=rand(b.seed*31+i*17+j*5)
+        if(chance>.52)continue
+        const up=eye-1.5-j*floor,down=up-1.9
+        const path=chance<.07?cool:chance<.26?warm:gold
+        const quad=(to:Path2D,l:number,r:number,o:number,u:number)=>{
+          if(r<=nearest)return
+          const s0=f/Math.max(nearest,l),s1=f/r
+          to.moveTo(b.x*s0,u*s0);to.lineTo(b.x*s0,o*s0);to.lineTo(b.x*s1,o*s1);to.lineTo(b.x*s1,u*s1);to.closePath()
+        }
+        quad(path,w0,w1,down,up)
+        // Up close a room has furniture, a blind and bars in its window.
+        if(Math.abs(x0-x1)<.007*f)continue
+        const more=rand(b.seed+i*5+j*29)
+        quad(dark,w0,w1,up-.35-.5*more,up)
+        if(more>.55)quad(dark,w0,w1,down,down+1.1*more-.3)
+        if(blur<2.6){quad(bars,w0+1,w0+1.09,down,up);quad(bars,w0,w1,down+.62,down+.7)}
+      }
+    }
+    c.globalAlpha=(1-.72*haze)*(2.1/(2.1+blur))**.4*sat((z1-nearest)/3)
+    c.fillStyle='#ffcf73';c.fill(gold);c.fillStyle='#d98a3d';c.fill(warm);c.fillStyle='#7fe6dc';c.fill(cool)
+    if(haze<.3){c.fillStyle='#40243066';c.fill(dark);c.fillStyle='#0d1629';c.fill(bars)}
+    c.globalAlpha=1
+  }
+}
+const lanes=[0,-5.4,-10.8,5.4]
+function rails(c:C,v:View,s:number,fast:number,blur:number){
+  const {f}=v,low=(z:number)=>eye*f/z,end=420
+  const strip=(x:number,wide:number,a:number,b:number,lift=0)=>{
+    c.moveTo((x-wide)*f/a,(eye-lift)*f/a);c.lineTo((x+wide)*f/a,(eye-lift)*f/a)
+    c.lineTo((x+wide)*f/b,(eye-lift)*f/b);c.lineTo((x-wide)*f/b,(eye-lift)*f/b);c.closePath()
+  }
+  c.fillStyle='#202a40';c.beginPath()
+  for(const x of lanes)strip(x,1.8,3,end)
+  c.fill()
+  c.fillStyle='#312f3c';c.beginPath()
+  for(const x of lanes)strip(x,1.35,3,end)
+  c.fill()
+  // Sleepers can only be told apart once they pass slowly enough. Faster than
+  // that they melt into one tone, as they do for the eye.
+  const seen=1-ease(.36,.52,fast)
+  if(seen>0){
+    c.fillStyle='#5a4742';c.globalAlpha=.95*seen;c.beginPath()
+    for(const x of lanes)for(let i=Math.ceil((s+5)/2);i*2-s<(x?44:66);i++){
+      const z=i*2-s
+      strip(x,1.35,z,z+.62)
+    }
+    c.fill()
+    c.fillStyle='#c4d6ea';c.globalAlpha=.4*seen;c.beginPath()
+    for(const x of lanes)for(let i=Math.ceil((s+5)/2);i*2-s<(x?44:66);i++){
+      const z=i*2-s+.62
+      strip(x,1.35,z,z+.2)
+    }
+    c.fill();c.globalAlpha=1
+  }
+  c.fillStyle='#171420';c.beginPath()
+  for(const x of lanes)for(const side of [-.75,.75])strip(x+side,.15,3,end)
+  c.fill()
+  c.fillStyle='#8495ad';c.beginPath()
+  for(const x of lanes)if(x)for(const side of [-.75,.75])strip(x+side,.05,3,end,.17)
+  c.fill()
+  // Our own two shine in the headlamp, and one edge of each is brass from the lamps.
+  c.fillStyle='#8a6440';c.beginPath()
+  for(const side of [-.75,.75])strip(side-.03,.075,3,end,.17)
+  c.fill()
+  c.fillStyle=tint(c,0,0,0,low(7),'#fff3cf90','#fff4d8','#c9d8ea','#8fa6c2');c.beginPath()
+  for(const side of [-.75,.75])strip(side+.01,.048,3,260,.18)
+  c.fill()
+  // The gap at a joint, with its plate.
+  c.fillStyle='#241d24';c.globalAlpha=.9*seen;c.beginPath()
+  for(let n=Math.ceil((s+4)/joint);n*joint-s<40;n++)for(const side of [-.75,.75])strip(side,.13,n*joint-s,n*joint-s+.3+.2*blur,.17)
+  c.fill();c.globalAlpha=1
+}
+const spacing=4*joint,phase=joint+7,post=-2.7,height=6.3
+function posts(c:C,v:View,s:number){
+  const {f}=v,first=Math.ceil((s+nearest-phase)/spacing)
+  for(let i=first+10;i>=first;i--){
+    const z=i*spacing+phase-s
+    if(z>300)continue
+    const q=f/z,x=post*q,top=(eye-height)*q,fade=1-sat((z-120)/180)
+    c.globalAlpha=fade
+    spot(c,x+.5*q,eye*q,5*q,1.15*q,'#ffd38a9a','#ffb95430','#ffae4000')
+    rect(c,x-.09*q,top,.18*q,(height)*q,0,'#070c18')
+    rect(c,x-.09*q,top,.06*q,(height)*q,0,'#8a6a45')
+    rect(c,x-.2*q,eye*q-.5*q,.4*q,.5*q,0,'#141a28')
+    line(c,[x,top+.1*q],[x+1.05*q,top-.12*q],.11*q,'#0b111f')
+    rect(c,x+.7*q,top-.2*q,.62*q,.2*q,.06*q,'#1c2536')
+    const near=sat((z-4)/5)
+    c.globalAlpha=fade*(.35+.65*near)
+    halo(c,x+1*q,top+.1*q,1.9*q,1.7*q)
+    oval(c,x+1*q,top+.05*q,.24*q,.13*q,'#fffbe6')
+    c.globalAlpha=1
+  }
+}
+
+// ------------------------------------------------- asked for, and only a drawing
+const gate=way(12)+80,legs=[-21,11] as const
+const chalk='#c9fbf2'
+function plan(c:C,v:View,s:number,t:number){
+  if(t<cues.plan-.6)return
+  // First the legs, then the beam from one to the other, then what hangs from it.
+  const drawn=(from:number,to:number)=>ease(cues.plan+from,cues.plan+to,t)
+  const z=gate-s,q=v.f/z
+  c.save();c.scale(q,q);c.translate(0,eye)
+  // What really is there: pegs with ribbons in the snow, a cord between them.
+  const peg=(x:number,i:number)=>{
+    const wave=.35*Math.sin(t*5.2+i*1.9)+.15*Math.sin(t*11+i)
+    spot(c,x,.1,2.6,.62,'#eef7ffb0','#dcecff00')
+    rect(c,x-.2,-3.1,.4,3.1,.05,'#e6bf83',.1,'#2a1d1a');rect(c,x+.05,-3.1,.15,3.1,.03,'#8f6238')
+    oval(c,x,-3.12,.3,.16,'#f6fbff')
+    paint(c,`M${x+.1} -2.8Q${x+1.1} ${-3.2+wave} ${x+2.3} ${-2.7-wave}L${x+2.2} ${-2.05-wave}Q${x+1.1} ${-2.55+wave} ${x+.1} -2.15Z`,'#ff7b2b',.07,'#6b2412')
+  }
+  const feet=[legs[0]-1.7,legs[0]+1.7,legs[1]-1.7,legs[1]+1.7]
+  c.globalAlpha=ease(cues.plan-.6,cues.plan+.5,t)
+  c.beginPath();c.moveTo(feet[0],-1.5);for(let i=1;i<4;i++)c.quadraticCurveTo((feet[i-1]+feet[i])/2,-1.5+(i===2?.8:.15),feet[i],-1.5)
+  c.strokeStyle='#ff9a55';c.lineWidth=.1;c.stroke()
+  feet.forEach(peg)
+  // The rest of it hangs in the air as lines, drawn from the ground up.
+  const [a,b]=legs,beam=-18,crown=-22,wide=Math.max(.3,1.15*v.s/q)
+  const part=(x:number,y:number,w:number,h:number,draw:()=>void)=>{
+    if(w<=0||h<=0)return
+    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();draw();c.restore()
+  }
+  const legsUp=drawn(-.3,.55),across=drawn(.35,.95),down=drawn(.85,1.4)
+  const solid=new Path2D(),truss=new Path2D()
+  for(const x of [a,b]){
+    solid.moveTo(x-1.3,0);solid.lineTo(x-1.3,beam);solid.moveTo(x+1.3,0);solid.lineTo(x+1.3,beam)
+    for(let y=0;y>beam+2;y-=4.5){solid.moveTo(x-1.3,y);solid.lineTo(x+1.3,y-4.5)}
+  }
+  truss.rect(a-1.3,crown,b-a+2.6,beam-crown)
+  const bays=8,bay=(b-a)/bays
+  for(let i=0;i<bays;i++){truss.moveTo(a+i*bay,beam);truss.lineTo(a+(i+.5)*bay,crown);truss.lineTo(a+(i+1)*bay,beam)}
+  c.lineCap='butt';c.lineJoin='round'
+  const strokes=(p:Path2D,color:string,k=1)=>{
+    c.setLineDash([]);c.strokeStyle='#5fe3e022';c.lineWidth=wide*3.4*k;c.stroke(p)
+    c.setLineDash([1.25,.7]);c.strokeStyle=color;c.lineWidth=wide*k;c.stroke(p)
+  }
+  const film='#4fb9c426'
+  part(a-6,(beam-.2)*legsUp,b-a+12,(.2-beam)*legsUp+1,()=>{
+    c.fillStyle=film;c.fillRect(a-1.3,beam,2.6,-beam);c.fillRect(b-1.3,beam,2.6,-beam);strokes(solid,chalk)
+  })
+  part(a-3,crown-2,(b-a+6)*across,beam-crown+3,()=>{
+    c.fillStyle=film;c.fillRect(a-1.3,crown,b-a+2.6,beam-crown);strokes(truss,chalk)
+  })
+  // One signal over our track, one over the third.
+  for(const [x,r] of [[0,3],[-10.8,2.1]] as const)part(x-r*2,beam-.1,r*4,r*3.6*down,()=>{
+    const y=beam+r*1.5
+    const head=new Path2D()
+    head.moveTo(x,beam);head.lineTo(x,y-r*1.3)
+    head.roundRect(x-r*1.18,y-r*1.3,r*2.36,r*2.6,r*.5)
+    c.fillStyle='#0a1a30b8';c.fill(head)
+    oval(c,x,y,r*.82,r*.82,'#ff5a3a55')
+    strokes(head,chalk,1.1)
+    const lens=new Path2D();lens.arc(x,y,r*.82,0,TAU)
+    strokes(lens,'#ff8d72',1.35)
+    const cross=new Path2D();cross.moveTo(x-r*1.7,y);cross.lineTo(x+r*1.7,y);cross.moveTo(x,y-r*1.1);cross.lineTo(x,y+r*1.75)
+    c.setLineDash([.9,.3,.2,.3]);c.lineWidth=wide*.55;c.strokeStyle='#c9fbf2aa';c.stroke(cross)
+  })
+  // Its measure, as on a plan.
+  c.setLineDash([]);c.lineWidth=wide*.6;c.strokeStyle='#c9fbf2b0';c.globalAlpha=down
+  c.beginPath();c.moveTo(a-4.2,0);c.lineTo(a-4.2,crown)
+  for(const [y,d] of [[0,-1],[crown,1]] as const){c.moveTo(a-4.8,y+d*1.2);c.lineTo(a-4.2,y);c.lineTo(a-3.6,y+d*1.2);c.moveTo(a-5.2,y);c.lineTo(a-1.9,y)}
+  c.stroke()
+  c.restore()
+}
+
+const flakes=Array.from({length:460},(_,i):[number,number,number]=>[(rand(i*3)-.66)*26,rand(i*7+2)*11,rand(i*5+1)**1.25*46])
+function snow(c:C,v:View,t:number,s:number,blur:number){
+  const {f}=v,sizes=[1,1.7,2.7,4.2].map(n=>n*v.f/1255)
+  const bright=sizes.map(()=>new Path2D()),dim=sizes.map(()=>new Path2D())
+  const trail=.36*blur+.05
+  for(const [x0,y0,z0] of flakes){
+    const z=mod(z0-s,46)+.9
+    // Closer than this a flake would be one long stroke for one frame.
+    if(z<4.2)continue
+    const x=x0+.5*Math.sin(t*.9+z0),y=mod(y0-1.5*t,11)-.6
+    const q=f/z,r=f/(z+trail),X=x*q,Y=(eye-y)*q
+    if(X< -v.x-60||Y< -v.y-60)continue
+    const wide=q*.03/v.f*1255,i=wide<1.3?0:wide<2.2?1:wide<3.6?2:3
+    const lit=Math.abs(x)<1.5+z*.17&&y<5.4
+    const path=(lit?bright:dim)[i]
+    path.moveTo(X,Y);path.lineTo(x*r,(eye-y-.035)*r)
+  }
+  c.lineCap='round'
+  sizes.forEach((w,i)=>{
+    c.lineWidth=w
+    c.strokeStyle='#cfe0f4';c.globalAlpha=.42;c.stroke(dim[i])
+    c.strokeStyle='#fdfcf2';c.globalAlpha=.9;c.stroke(bright[i])
+  })
+  c.globalAlpha=1
+}
+
+const [lit,most,gone]=cues.sparks
+const fire=(t:number)=>ease(lit,most,t)*(1-ease(most+.2,gone,t))
+const embers=Array.from({length:1150},(_,i)=>lit+(gone-lit)*(i+rand(i))/1150).filter((b,i)=>rand(i*13+3)<.08+.92*fire(b))
+function sparks(c:C,v:View,t:number){
+  if(t<lit||t>gone+.7)return
+  const {f}=v,hot=new Path2D(),red=new Path2D()
+  embers.forEach((b,i)=>{
+    const life=.34+.4*rand(i*3+1)
+    if(t<b||t>b+life)return
+    const place=(n:number):Point|undefined=>{
+      const age=Math.max(0,n-b),z=8+3*rand(i*7)-(.22+.2*rand(i*5))*(way(n)-way(b))
+      if(z<1)return
+      return [(-1.3-(2+9*rand(i*11))*age)*f/z,(eye-.2-(6+9*rand(i*17))*age+7*age*age)*f/z]
+    }
+    const p=place(t),q=place(t-.028)
+    if(!p||!q)return
+    const path=t-b<life*.5?hot:red
+    path.moveTo(...p);path.lineTo(...q)
+  })
+  const k=f/1255,burn=fire(t)
+  c.save();c.globalCompositeOperation='lighter';c.lineCap='round'
+  // Their light on the snow below, where the wheel grips.
+  c.globalAlpha=burn;glow(c,-.17*f,.37*f,.42*f,.2*f,'#ffb04ac0','#ff6a1c58','#ff500000');c.globalAlpha=1
+  c.strokeStyle='#ff6a1c40';c.lineWidth=9*k;c.stroke(hot);c.stroke(red)
+  c.strokeStyle='#ff8a2e';c.lineWidth=1.7*k;c.stroke(red)
+  c.strokeStyle='#ffe3a0';c.lineWidth=2.1*k;c.stroke(hot)
+  c.restore()
+}
+
+function outside(c:C,v:View,s:Set,box:number[]){
+  const {t}=s,{f}=v,fast=speed(t),gonebyway=way(t),[l,o,r,b]=box
+  // How far a thing runs past while the eye holds it.
+  const blur=60*fast*(.034+.07*(1-ease(-.2,1.5,t)))
+  const city=1-sat((gonebyway-120)/230)
+  c.fillStyle=tint(c,0,-.34*f,0,0,'#060c1b','#0c1931','#1b2746',city>.5?'#4b3b50':'#33365a')
+  c.fillRect(l,o,r-l,-o+1)
+  glow(c,0,2,.62*f,.2*f,'#ffb0686e','#c9775a2e','#7a4c6a00')
+  // Low hills with a few lights, too far away to move.
+  c.fillStyle='#121c33';c.beginPath();c.moveTo(l,2)
+  for(let i=0;i<=24;i++){const x=(i/24-.7)*f*1.25;c.lineTo(x,-.011*f*(1+.8*Math.sin(i*1.7)+.5*Math.sin(i*.63+2)))}
+  c.lineTo(r,2);c.closePath();c.fill()
+  for(const [x,y,kind] of far){c.fillStyle=kind?'#ffcf73':'#88faef';c.globalAlpha=.7;c.fillRect(x*f/900,-y*f/900,.0016*f,.0014*f)}
+  c.globalAlpha=1
+  c.fillStyle=tint(c,0,0,0,.24*f,'#24324f','#1c2a47','#2f4569','#3d577f');c.fillRect(l,0,r-l,b)
+  // The snow has a grain, and it runs past like everything else.
+  const grain=new Path2D()
+  for(let i=0;i<130;i++){
+    const z=mod(rand(i*9)*90-gonebyway,90)+3,x=(rand(i*5+3)-.72)*60,q=f/z,p=f/(z+.7+blur)
+    if(lanes.some(n=>Math.abs(n-x)<2))continue
+    grain.moveTo(x*q,eye*q);grain.lineTo(x*p,eye*p)
+  }
+  c.strokeStyle='#a9c3e2';c.globalAlpha=.3;c.lineWidth=.0022*f;c.stroke(grain);c.globalAlpha=1
+  street(c,v,gonebyway,blur,r)
+  rails(c,v,gonebyway,fast,blur)
+  // The headlamp lies on the snow ahead of us.
+  c.globalCompositeOperation='screen'
+  glow(c,0,.115*f,.23*f,.135*f,'#fff2cfb8','#ffe4ae52','#ffdc9a00')
+  glow(c,0,.018*f,.2*f,.05*f,'#fff6df80','#ffe9bd2e','#ffe2a800')
+  c.globalCompositeOperation='source-over'
+  posts(c,v,gonebyway)
+  plan(c,v,gonebyway,t)
+}
+
+// --------------------------------------------------------------------- the glass
+const drops=Array.from({length:64},(_,i)=>[rand(i*3+7),rand(i*5+4),.4+.9*rand(i*11)])
+const drifts:[string,number,number][]=[
+  ['M296 143C303 154 312 157 326 160.5C340 164 352 166 366 168.5V178H296Z',300,150],
+  ['M414 150C422 163 432 167 450 170C470 173.5 486 176.5 504 178.5V190H414Z',424,160],
+  ['M568 163C561 175 552 178.5 540 180C530 181.2 522 180.8 514 180.4V192H568Z',556,170],
+  ['M190 158C196 169 205 172 218 173.5C230 174.6 240 174.4 250 174.4V184H190Z',198,166]
+]
+function pane(c:C,t:number,inside:number){
+  // Wet snow on the glass. The wind drives it aside, and when the wind drops
+  // it runs down.
+  const g=read(blown,t),fast=speed(t)**3,path=new Path2D(),fine=new Path2D()
+  drops.forEach(([a,b,r],i)=>{
+    const across=-34*fast-.6,down=8-5*fast
+    const x=192+mod(a*376-(34*g+.6*t)*r,376),y=mod(b*190+(8*t-5*g)*r,190)-4
+    const p=i%3?fine:path
+    p.moveTo(x,y);p.lineTo(x-across*.36*r+.01,y-down*.36*r)
+  })
+  c.lineCap='round';c.strokeStyle='#e8f3ff'
+  // With our face at the glass the flakes on it are out of focus. They come with the frame.
+  const sharp=ease(.55,1,inside)
+  c.globalAlpha=.46*sharp;c.lineWidth=.8;c.stroke(path);c.globalAlpha=.4*sharp;c.lineWidth=.5;c.stroke(fine)
+  c.globalAlpha=.055*inside;c.fillStyle='#dcebff'
+  for(const [x,wide] of [[430,26],[470,9],[330,16],[238,12]]){
+    c.beginPath();c.moveTo(x+40,-2);c.lineTo(x+40+wide,-2);c.lineTo(x-34+wide,190);c.lineTo(x-34,190);c.closePath();c.fill()
+  }
+  c.globalAlpha=1
+  // Snow that has caught in the corners of the frames.
+  for(const [d,x,y] of drifts){c.fillStyle=tint(c,x,y,x,y+22,'#f1f7ff','#b9cde6','#8fa9cb');c.fill(new Path2D(d))}
+}
+// The light of a lamp comes in through one window after the other.
+const through=(t:number,at:number,wide:number)=>{
+  const s=way(t),i=Math.round((s+at-phase)/spacing)
+  let sum=0
+  for(let n=i-1;n<=i+1;n++)sum+=Math.exp(-(((n*spacing+phase-s-at)/wide)**2))
+  return sum
+}
+export const lights=(t:number)=>[through(t,14,6.5),through(t,8,5),through(t,3.5,4.5)] as const
+
+let works:C|undefined
+function controls(c:C,v:View,t:number,light:number,burn:number){
+  // The dial goes past close before our eyes, still dark, and lights up as we sit back.
+  const dusk=1-ease(.8,1,v.back)
+  // Gauge and lever come from a sunset. Here they get the light of the night.
+  const [x,y,w,h]=[222,128,262,196]
+  // Steps, or the camera's smallest move would make a new canvas every frame.
+  const k=Math.min(6,Math.ceil(v.s*4)/4)
+  const q=works??=sheet(2,2),W=Math.ceil(w*k),H=Math.ceil(h*k)
+  if(q.canvas.width!==W||q.canvas.height!==H){q.canvas.width=W;q.canvas.height=H}
+  q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,W,H);q.setTransform(k,0,0,k,-x*k,-y*k)
+  // The dial's sweep is 4.5, and September's needle turns 2.516 for one.
+  const v0=.955,turn=(v0-cues.needle)/(1-cues.rest),shown=v0-turn*(1-speed(t-.07))
+  gauge(q,t,(1.575+2.25-4.5*shown)/2.516)
+  lever(q,105.16+Math.max(0,t-cues.lever[0]))
+  q.globalCompositeOperation='source-atop'
+  q.fillStyle=tint(q,250,0,470,0,`rgba(7,14,34,${mix(.34-.2*light-.08*burn,.8,dusk)})`,`rgba(9,14,30,${mix(.42-.22*light,.86,dusk)})`);q.fillRect(x,y,w,h)
+  if(burn>0)spot(q,236,190,90,90,`rgba(255,120,40,${.34*burn})`,'rgba(255,110,30,0)')
+  q.globalCompositeOperation='source-over'
+  c.drawImage(q.canvas,x,y,W/k,H/k)
+  c.globalCompositeOperation='screen'
+  c.globalAlpha=1-dusk;glow(c,404,252,66,56,'#ffcf8478','#ffa64a30','#ff942600');c.globalAlpha=1
+  c.globalCompositeOperation='source-over'
+}
+function cord(c:C,t:number){
+  // The whistle cord hangs from the frame, and hangs on when the train doesn't.
+  const a=-.42*read(swings,t)-.02*speed(t)*Math.sin(t*9.1)-.012*Math.sin(t*2.3),long=47
+  c.save();c.translate(322,47);c.rotate(a)
+  rect(c,-3.4,-3,6.8,5,1.4,'#8b6237',.8,'#1a1319')
+  c.beginPath();c.moveTo(0,1);c.quadraticCurveTo(a*7,long*.55,0,long);c.strokeStyle='#120e17';c.lineWidth=1.9;c.stroke();c.strokeStyle='#a98656';c.lineWidth=.8;c.stroke()
+  c.translate(0,long)
+  rect(c,-2.6,-1,5.2,4,1.2,'#c08a45',.7,'#1a1319')
+  paint(c,'M-3 3Q-5.4 9 -3.8 15Q0 18.4 3.8 15Q5.4 9 3 3Z',tint(c,-5,0,5,0,'#3a141a','#b53f26','#e07a44','#7a1c1d','#2c1018'),.9,'#160e14')
+  rect(c,-2.4,15.4,4.8,2.6,1,'#a87437',.6,'#1a1319')
+  c.restore()
+}
+
+export function slowdown(s:Set){
+  const {c,w,h,t,a}=s,v=view(w,h,t)
+  c.fillStyle=night;c.fillRect(0,0,w,h)
+  const X=(x:number)=>v.x+(x-ahead[0])*v.s,Y=(y:number)=>v.y+(y-ahead[1])*v.s
+  c.translate(v.x,v.y);c.rotate(-.02*v.lean);c.translate(-v.x,-v.y)
+  // Only what the glass can show.
+  const L=Math.max(-9,X(191)),R=Math.min(w+9,X(568)),T=Math.max(-9,Y(0)),B=Math.min(h+9,Y(187))
+  c.save()
+  c.beginPath();c.rect(L,T,R-L,B-T);c.clip()
+  // The nose dips when the brakes bite: the horizon climbs in the window.
+  const dip={...v,y:v.y-4.4*v.s*Math.min(1,v.back)*v.lean}
+  c.save();c.translate(dip.x,dip.y)
+  outside(c,dip,s,[L-dip.x-9,T-dip.y-9,R-dip.x+9,B-dip.y+9])
+  c.restore()
+  // The lights of the city we just flew through, at the speed of the train.
+  const field=1-ease(.7,2.7,t)
+  if(field>0){
+    const cut=11.2,on=.2,d=t<on?travelled(cut+t):travelled(cut+on)+pace(cut+on)/often*(joints(t)-joints(on))
+    const o=focus(w,h)
+    c.save();c.translate(dip.x-o.x,dip.y-o.y)
+    rush(s,d,pace(cut+Math.min(on,t))/50*speed(t),field);c.restore()
+  }
+  c.save();c.translate(dip.x,dip.y)
+  const fast=speed(t)
+  snow(c,dip,t,way(t),60*fast*.034)
+  sparks(c,dip,t)
+  c.restore()
+  c.translate(v.x,v.y);c.scale(v.s,v.s);c.translate(-ahead[0],-ahead[1])
+  if(v.back>0)pane(c,t,v.back)
+  c.restore()
+
+  c.translate(v.x,v.y);c.scale(v.s,v.s);c.translate(-ahead[0],-ahead[1])
+  const [r,m,l]=lights(t),burn=fire(t)*(.86+.14*Math.sin(t*39)*Math.sin(t*23+1)),tall=600*1159/2060
+  c.drawImage(source(a['cab-night']),0,0,600,tall)
+  c.globalCompositeOperation='lighter'
+  // At top speed the lamps come too fast to light and leave the cab one by one:
+  // they nearly melt into one glow. Slower, each of them counts.
+  const each=mix(.92,.34,ease(.4,.9,fast)),glowing=.17*ease(.4,.9,fast)
+  for(const [name,k] of [['right',.12+glowing+each*r],['middle',.1+glowing+each*m],['left',.08+glowing+each*l],['ember',burn]] as const)if(k>.01){
+    c.globalAlpha=Math.min(1,k);c.drawImage(source(a['cab-'+name]),0,0,600,tall)
+  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(X(230)<w&&Y(130)<h)controls(c,v,t,.6*m+.4*l,burn)
+  cord(c,t)
+  // The painting ends softly where the frame is taller.
+  if(Y(0)>0){c.fillStyle=tint(c,0,-1,0,30,night,night+'b0',night+'00');c.fillRect(-60,-1.5,720,32)}
+  if(Y(tall)<h){c.fillStyle=tint(c,0,tall-44,0,tall,night+'00',night+'90',night);c.fillRect(-60,tall-44,720,46)}
+}

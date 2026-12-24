@@ -516,8 +516,9 @@ function dim(image:HTMLImageElement){
 }
 
 // The hosted film fetches a picture when its scene comes up. The town has no
-// scenes, so it asks for its own: all but the phone's studio and the street.
-const spare=['studio-phone','stock','skyline','crest']
+// scenes, so it asks for its own: all but the phone's studio, the street and
+// the loose arm and heads that only the films draw.
+const spare=['studio-phone','stock','skyline','crest','trendai','arm','tree-body','tree-heads']
 async function pictures(){
   const art=await load()
   await Promise.all(Object.keys(art).filter(k=>!spare.includes(k)).map(k=>decode(art[k])))

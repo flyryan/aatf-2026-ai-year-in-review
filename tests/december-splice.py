@@ -19,13 +19,14 @@ from studio import sr, frames, splice
 
 b = frames(splice)+guest.cut
 e = b+guest.length
-assert (guest.cut,guest.length) == (10_137_600,2_688_000)
-assert guest.through == 240 and guest.played['pretraining'] == guest.starts['opus']
+assert (guest.cut,guest.prelude,guest.poem) == (10_137_600,76_800,2_688_000)
+assert guest.length == guest.prelude+guest.poem
+assert guest.through == 272 and guest.played['pretraining'] == guest.starts['opus']
 assert 'opus' not in guest.played
 
 rng = np.random.default_rng(56)
 noise = lambda n,level: (level*rng.uniform(-1,1,(n,2))).astype('f4')
-run = noise(frames(251.6),.7)
+run = noise(frames(283.6),.7)
 around = noise(guest.lead+guest.length+guest.tail,.2)
 around[0] = around[-1] = 0
 film = around[guest.lead:guest.lead+guest.length]
@@ -72,13 +73,22 @@ def refused(*files):
 
 # A film of another length, or handles from an older mix, never reach the print.
 with TemporaryDirectory() as tmp:
-    good,short,handles,old = (Path(tmp)/n for n in ('Sonnet.wav','short.wav','Handles.wav','old.wav'))
-    for path,wave in ((good,alone),(short,alone[:-1]),(handles,around),(old,around[::-1].copy())):
+    good,short,handles,old,early = (Path(tmp)/n for n in ('Sonnet.wav','short.wav','Handles.wav','old.wav','Arrival.wav'))
+    n = guest.prelude
+    poem,ring = alone[n:].copy(),around[n:].copy()
+    poem[:144] = film[n:n+144]*np.linspace(0,1,144)[:,None]
+    layer = noise(frames(6),.1)
+    for path,wave in ((good,poem),(short,poem[:-1]),(handles,ring),(old,ring[::-1].copy()),(early,layer)):
         wavfile.write(path,sr,wave)
+    # The poem starts a bar after the cut. That bar holds only its overlap.
     one,two = guest.load(good,handles)
-    assert np.array_equal(one,film) and np.array_equal(two,around)
+    assert not two[:n].any() and np.array_equal(two[n:],ring)
+    assert np.array_equal(one,two[guest.lead:guest.lead+guest.length])
     lone,none = guest.load(good)
-    assert np.array_equal(lone,alone) and none is None
+    assert not lone[:n].any() and np.array_equal(lone[n:],poem) and none is None
+    # The arrival lies over both and ends inside the poem's first bars.
+    one,three = guest.load(good,handles,early)
+    assert np.allclose(three[:len(layer)]-two[:len(layer)],layer,atol=1e-7) and np.array_equal(three[len(layer):],two[len(layer):])
     assert refused(short) and refused(good,good) and refused(good,old)
 
 print('Every sample outside the overlaps is unchanged.')

@@ -30,6 +30,12 @@ from player import splice as packets
 # The levels below follow the band's clock, which has no pause for the film.
 sheet, at, duration = guest.sheet, guest.played, guest.through
 start = sheet['start']
+# The last three stories. The desk is quiet to leave room for the whole
+# orchestra, which stays under December's loudest place.
+onward = [(240,6.4),(241.6,7.4),(244,6.4),(245.6,5.8),(246.4,5.4),(248,4.6),(249.6,5),
+          (251.2,7),(254.4,6.4),(256,4.8),(258.4,2.2),(259.2,.8),(261.5,-1.1),(262.4,-2.1),(263.2,-1.5),(264,1.2),
+          (265.6,5),(267.2,7),(269,8.9),(270.4,10),(272,10.4)]
+late = [(240,4),(243.2,4),(251.2,3),(254.4,3.2),(258,4),(262.4,4.4),(264,4.6),(268,5.4),(270.4,6.2),(272,6.2)]
 assert frames(at['scanner'])-frames(at['astra']) == 36*frames(bar)
 assert frames(at['pretraining']) == 132*frames(bar)
 pre = root/'working/november/review.wav'
@@ -95,11 +101,16 @@ def assembly(folder):
         (141.4,5.88),(145.3,5.86),(146.52,4.69),(149.73,4.61),(150.7,4.2),
         (156.8,4.3),(169.6,4.98),(184,5.11),(188.8,4.23)
     ])
-    join(117*bar,take('Flight'),[
+    # Lyria's tune comes home on the D at 153.6. The towers' bells follow it.
+    join(92*bar,take('Answer'),[(147.2,4.6),(160,4.6)])
+    # Carry is Flight up to the end of the galaxies, sample for sample. Its
+    # players stop there, and Onward takes over under their hall.
+    join(117*bar,take('Carry'),[
         (187.2,3.77),(192,3.44),(201.2,4.51),(206.4,4.35),
         (211.2,4.06),(216,4.25),(222.4,4.69),(224.9,4.06),
         (233.6,3.4),(237.8,3.62),(240,4.47)
     ])
+    join(149*bar,take('Onward'),onward)
     join(at['scanner'],take('Office'),[
         (123.2,3.27),(126.8,2.53),(130.6,3.94),(136.48,3.65),(140.6,2.35),
         (150.4,2.23),(156.4,3.16),(165.1,3.43),(174.4,3.78),(183.4,4.44),(188.8,3.81)
@@ -108,6 +119,7 @@ def assembly(folder):
         (188.8,3.12),(201.6,3.51),(206.4,4.05),(211.2,2.93),(216,3.52),
         (222.4,4.01),(224.7,3.55),(228.6,2.23),(234,3.68),(240,4.28)
     ])
+    join(at['metr'],take('Late'),late)
 
     a,b = [frames(at[k]+splice) for k in ['astra','scanner']]
     limiter(render[frames(splice):a])
@@ -118,8 +130,8 @@ def assembly(folder):
     return render
 
 
-def prints(run, film, handles, folder, dry):
-    render = guest.insert(run,*guest.load(film,handles),dry=dry)
+def prints(run, film, handles, folder, dry, arrival=None):
+    render = guest.insert(run,*guest.load(film,handles,arrival),dry=dry)
     end = frames(splice+sheet['duration'])
     print_take('Next',render[end-2*sr:],folder)
     chapter = render[:end]
@@ -152,10 +164,12 @@ def web(folder, target):
         print(f'{shared.stat().st_size} bytes. Verified AAC handoff and credits.')
         print(target, round(length/sr,3), 'seconds')
         shared.replace(target)
+    if target.is_relative_to(root/'public'):
+        copyfile(folder/'Late.json',root/'art/december/heard.json')
 
 
 if __name__=='__main__':
-    film,around = guest.default_film()
+    film,around,early = guest.default_film()
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--guest',action='store_true',help='keep the band’s run and join the film again')
     parser.add_argument('--mix-only',action='store_true',help='print the WAVs without the web soundtrack')
@@ -169,9 +183,12 @@ if __name__=='__main__':
     folder.mkdir(parents=True,exist_ok=True)
     if not args.web_only:
         handles = args.handles or args.film.with_name(around.name)
+        arrival = args.film.with_name(early.name)
         if not args.film.exists():
             raise SystemExit(f'Print Claude’s film first. {args.film} is missing')
+        if not arrival.exists():
+            raise SystemExit(f'Print the bar before the poem first, with tools/opus/arrival.py. {arrival} is missing')
         run = read(studio/'Run.wav',2) if args.guest else assembly(folder)
-        prints(run,args.film,handles if handles.exists() else None,folder,args.dry)
+        prints(run,args.film,handles if handles.exists() else None,folder,args.dry,arrival)
     if not args.mix_only:
         web(folder,folder/'review.m4a' if args.proof else root/'public/december/review.m4a')

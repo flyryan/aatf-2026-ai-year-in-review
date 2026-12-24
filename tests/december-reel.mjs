@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {shots,end} from '../src/december/timing.ts'
+import {shots,end,poem} from '../src/december/timing.ts'
 import {sounds} from '../src/astra/sounds.ts'
 import {sounds as sonnet} from '../src/opus/sounds.ts'
 import guide from '../art/december/guide.json' with {type:'json'}
@@ -24,12 +24,13 @@ test('The review guide and the MP4 use exactly the same scenes',()=>{
 test('December caption times stay inside the shot and leave time to read',()=>{
   const films={astra:sounds(),opus:sonnet()}
   assert.deepEqual(Object.keys(listen),shots.filter(s=>!films[s.id]).map(s=>s.id))
-  for(const [i,{id,start}] of shots.entries()){
-    const lines=films[id]??listen[id]
+  for(const [i,{id,start:cut}] of shots.entries()){
+    const start=id==='opus'?poem:cut,lines=films[id]??listen[id]
     assert.ok(lines.length||id==='opus',id)
-    let previous=0
+    // Claude's film has a bar before its first beat.
+    let previous=cut-start
     for(const [from,to,line] of lines){
-      assert.ok(previous<=from&&to>from,id)
+      assert.ok(previous<=from+1e-6&&to>from,id)
       assert.ok(to+start<=(shots[i+1]?.start??end)+1e-6,id)
       assert.match(line,/^\[.+\]$/)
       assert.ok(line.length<=40&&line.length/(to-from)<=16,line)

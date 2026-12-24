@@ -54,7 +54,7 @@ test('December only includes stories with a matching AI News Daily item',()=>{
     const record=dec.find(r=>r.id===(id[1]==='opus'?'claude56':id[1]))
     assert.ok(record.archive.some(url=>url.startsWith('https://news.aatf.ai/?date=')&&url.includes('#item-')),id[1])
   }
-  assert.equal(html.match(/id="story-/g)?.length,27)
+  assert.equal(html.match(/id="story-/g)?.length,30)
   assert.doesNotMatch(html,/Lost Voice Choir/i)
 })
 test('Sources can jump to both cuts around Claude’s film',()=>{
@@ -64,8 +64,8 @@ test('Sources can jump to both cuts around Claude’s film',()=>{
   assert.equal(jump('opus'),start+at.opus)
   assert.equal(jump('pretraining'),start+at.pretraining)
   assert.ok(html.indexOf('story-claude56')<html.indexOf('story-opus')&&html.indexOf('story-opus')<html.indexOf('story-pretraining'))
-  assert.match(html,/max="1836"/)
-  assert.match(html,/0:00 \/ 30:36/)
+  assert.match(html,/max="1869\.6"/)
+  assert.match(html,/0:00 \/ 31:09/)
   // The player looks up the shot for the same number it was given.
   for(const id of ['opus','pretraining'])for(const lead of [0,32]){
     assert.equal(land(jump(id)+lead-lead-start),at[id])

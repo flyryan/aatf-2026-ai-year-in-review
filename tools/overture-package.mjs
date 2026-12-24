@@ -2,6 +2,7 @@
 import {observatory} from '../src/october/art.ts'
 import take from '../art/riemann/numberphile.json' with {type:'json'}
 import {closing as standaloneLondon} from '../src/august/art.ts'
+import {next as afterJuly} from '../src/july/art.ts'
 import {build} from 'vite'
 import {releasePage,featureDir,filmFile,joinScore,master,pages,filmCover,novemberMedia,credit,typefaces,last,sound} from './previously-film.mjs'
 import {apart} from './ending/apart.mjs'
@@ -45,13 +46,14 @@ const audio=runsOn?sound():(astra?'astra':riemann?'riemann':navier?'september':l
 const names=astra?[...media('overture').filter(path=>!path.endsWith('.m4a')),...media('astra')]:riemann?[...media('riemann'),'october/vault.webp',take.movie]:navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
+if(latest==='july')names.push(...afterJuly.map(name=>'august/'+name+'.webp'))
 if(latest==='october')names.push(...observatory.map(name=>'riemann/'+name+'.webp'))
 if(latest==='november'||latest==='december')names.push(...await novemberMedia())
 if(latest==='december'){
-  const {strips,spares,listens,pages:sheets}=await import('../src/december/media.ts')
+  const {strips,spares,listens,latest:late,pages:sheets}=await import('../src/december/media.ts')
   const {room}=await import('../src/breakdown/files.ts')
   names.push(...[...strips,...spares].map(n=>'astra/'+n+'.webp'),...listens.map(n=>'astra/'+n),
-    ...sheets.map(n=>'opus/'+n+'.webp'),...room.map(n=>'opus/room/'+n))
+    ...late.map(n=>n+'.webp'),...sheets.map(n=>'opus/'+n+'.webp'),...room.map(n=>'opus/room/'+n))
   // The small pictures above the scrubber.
   names.push(...(await import('../src/overture/peek.ts')).files)
 }
@@ -65,7 +67,7 @@ if(!names.includes(audio))throw Error('Missing score for '+chapter)
 names.push('brand/aatf.webp')
 if(film){
   names.push(...pages)
-  const duration=Number(read(entry).match(/id="position"[^>]+max="(\d+)"/)?.[1])
+  const duration=Number(read(entry).match(/id="position"[^>]+max="([\d.]+)"/)?.[1])
   joinScore(audio,duration)
 }
 const files=Object.fromEntries(names.map(n=>[n,inline(n)]))
@@ -75,7 +77,7 @@ const css=html.match(/<link rel="stylesheet" crossorigin href="([^"]+)">/)
 if(!js||!css)throw new Error('Film entry point missing')
 const style=read(css[1]).replace(/url\(["']?(?:\.\.\/|\/)(fonts\/[\w.-]+)["']?\)/g,(_,path)=>'url('+inline(path)+')')
 const main=read(js[1]).replace(/<\/script/gi,'<\\/script')
-const license=['node_modules/three/LICENSE',...['work','jetbrains',...(latest==='december'?typefaces:[])].map(n=>'public/fonts/'+n+'.txt')].map(n=>readFileSync(n,'utf8'))
+const license=['node_modules/three/LICENSE',...['work','jetbrains',...(['october','november','december'].includes(latest)?typefaces:[])].map(n=>'public/fonts/'+n+'.txt')].map(n=>readFileSync(n,'utf8'))
 if(latest==='november'||latest==='december')license.push(credit(latest==='december'))
 const doc=html.replace(js[0],'').replace(css[0],()=>'<style>'+style+'</style>')
   .replace(/\.\/(brand\/[\w.-]+)/g,(_,path)=>inline(path))

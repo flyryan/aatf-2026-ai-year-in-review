@@ -67,7 +67,7 @@
   ],
   "oversight": [
     [0.6,2.2,"[An electronic sweep]"],
-    [2.3,4.4,"[Paper slides. A pencil checks]"],
+    [2.3,4.4,"[Paper slides. A pencil writes]"],
     [4.86,7,"[Muted notes ripple]"]
   ],
   "resignation": [
@@ -101,5 +101,22 @@
   ],
   "cosmos": [
     [0.1,5.98,"[A choir rises above the strings]"]
+  ],
+  "metr": [
+    [0.3,1.55,"[A low clock ticks]"],
+    [1.6,2.75,"[Marbles roll]"],
+    [2.8,4.6,"[An iron barrier drops]"],
+    [6.2,7.9,"[Two of them cross a desk]"],
+    [8,10.4,"[A silent beat, then a bright chord]"]
+  ],
+  "thousands": [
+    [0.4,3.1,"[The film’s first five notes]"],
+    [3.2,6.4,"[One instrument after another answers]"],
+    [8,11.1,"[The whole orchestra plays them]"]
+  ],
+  "slowdown": [
+    [0.1,1.7,"[A train at full speed]"],
+    [1.9,3.6,"[The brakes bite]"],
+    [4.8,9.5,"[The rails clack more slowly]"]
   ]
 }

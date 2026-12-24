@@ -114,6 +114,24 @@ export function pleats(s:Sheets,y:number,r:number,h:number,count:number,ink:Stoc
 }
 const shadeOf=(n:number,k:number)=>[16,8,0].reduce((v,s)=>v|Math.round(((n>>s)&255)*k)<<s,0)
 
+// The one that is too big to climb: how tall, in how many tiers, and when.
+export const fir={height:18.5,count:10,from:47.9,to:54.2}
+const foot=(height:number,count:number)=>height*.62/(count+.6)
+function tier(height:number,count:number,i:number,from:number,to:number,b:number){
+  const at=from+(to-from)*(i/count)**1.05,home=foot(height,count)+i*(height-foot(height,count))/(count+.35)
+  return {k:snap(at,at+1.1,b,.2),y:home*Math.min(1,.3+.7*away(at-.6,at+.7,b))}
+}
+// How high its tip is at a beat.
+export function top(b:number,{height,count,from,to}=fir){
+  let high=height*.93*ramp(from-.1,to,b)
+  const step=(height-foot(height,count))/(count+.35)
+  for(let i=0;i<count;i++){
+    const {k,y}=tier(height,count,i,from,to,b)
+    if(k>.004)high=Math.max(high,y+step*(1.75-.3*i/count)*Math.max(.01,.35+.65*k))
+  }
+  return high
+}
+
 export class Pine{
   readonly root=new Group()
   readonly tiers:Group[]=[]
@@ -137,11 +155,10 @@ export class Pine{
     const up=ramp(from-.1,to,b)
     this.trunk.scale.y=Math.max(.001,up)
     this.tiers.forEach((g,i)=>{
-      const at=from+(to-from)*(i/n)**1.05,k=snap(at,at+1.1,b,.2)
+      const {k,y}=tier(this.height,n,i,from,to,b)
       g.visible=k>.004
       g.scale.set(k,Math.max(.01,.35+.65*k),k)
-      const home=(this.height*.62/(n+.6))+i*(this.height-this.height*.62/(n+.6))/(n+.35)
-      g.position.y=home*Math.min(1,.3+.7*away(at-.6,at+.7,b))
+      g.position.y=y
       g.rotation.y=(1-k)*2.4+.02*Math.sin(now*.5+i)*wind
       g.position.x=wind*.02*i*Math.sin(now*.38+i*.35)
     })

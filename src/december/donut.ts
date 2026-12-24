@@ -3,6 +3,7 @@
 // a turn further on, and lands on the opposite ring. All are rational.
 import {type C,type Point,TAU,pearl,cyan,gold,line,text,oval,rect,dissolve,halo,sparkle,spot,ease,pulse,mix,edge} from './stage.ts'
 import type {Art} from './stage.ts'
+import {source} from '../overture/plates.ts'
 
 export const step=.3105407,count=34
 export const labels=['(0, 0)','(1, 0)','(−1, −1)','(2, −3)','(¼, −⅝)','(6, 14)']
@@ -42,7 +43,7 @@ export function donut(c:C,a:Art,t:number,r:number,names=1){
   c.save();c.scale(r,r)
   // In the arch it is a small emblem. Keep the rings and drop the crowd.
   const small=1-ease(40,150,r),px=mix(1,.42,small)/r
-  c.drawImage(a.torus,-1.5,-1.06,3,2.12)
+  c.drawImage(source(a.torus),-1.5,-1.06,3,2.12)
   const u0=turn(t),v0=roll(t)
   for(let i=0;i<20;i++)thread(c,q=>place(TAU*i/20+u0,TAU*q),46,'#b9fff3',1.3*px,.42,.12)
   for(let i=0;i<8;i++)thread(c,q=>place(TAU*q,TAU*i/8+v0+.62+TAU/16),72,'#b9fff3',1.3*px,.42,.12)

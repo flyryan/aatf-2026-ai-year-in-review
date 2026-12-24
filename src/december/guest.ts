@@ -1,7 +1,7 @@
 import type {Opus} from '../opus/film.ts'
-import {duration} from '../opus/cues.ts'
+import {duration,prelude} from '../opus/cues.ts'
 import {type Set,type Art,dissolve} from './stage.ts'
-import {at,clearing} from './timing.ts'
+import {at,poem,clearing} from './timing.ts'
 import {folio,faces} from './media.ts'
 
 type Film=Pick<Opus,'resize'|'prepareNext'|'frameAt'|'dispose'>&{readonly tail?:number}
@@ -33,10 +33,10 @@ export class Guest{
     if(t<at.opus-lead||t>=at.pretraining||!folio.every(k=>this.art[k]?.naturalWidth))return
     // The first look at its typefaces takes long enough for a step of its own.
     if(!this.typeset){this.typeset=faces.every(f=>document.fonts.check(f));return}
-    this.prepare(w,h).prepareNext(Math.max(0,t-at.opus))
+    this.prepare(w,h).prepareNext(Math.max(-prelude,t-poem))
   }
   draw=({w,h,c,t,low}:Set)=>{
-    this.prepare(w,h).frameAt(Math.min(duration,Math.max(0,t-at.opus)),low)
+    this.prepare(w,h).frameAt(Math.min(duration,Math.max(-prelude,t-poem)),low)
     this.carry=!low;this.shown=t
     c.drawImage(this.frame!,0,0)
   }

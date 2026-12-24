@@ -1,0 +1,37 @@
+{
+  "provider": "OpenRouter",
+  "model": "google/gemini-nano-banana-3",
+  "use_case": "film_story",
+  "masters": [
+    {
+      "id": "night-desk",
+      "sha256": "d70bae24a80c3d25a89be2d924b850746465476e8fde1fb0a29adcd843274234",
+      "cost": 0.0787185,
+      "prompt": "One full-bleed BACKGROUND painting for animation. A quiet study in the last golden light of the evening. HIGH CAMERA: we look down at about 45 degrees at a very long walnut desk that stands against the far wall, the way a tall person standing some steps behind the desk chair would look down on it. The desk runs horizontally across the ENTIRE width of the picture and out of it on both sides. Its far edge, where it meets the wall, is one perfectly horizontal straight line at 54% of the image height. Its near front edge is another perfectly horizontal straight line at 69% of the image height, parallel to the first. The desk top between these two lines is a broad band of the same warm walnut wood as in the first reference picture and COMPLETELY EMPTY: nothing lies or stands on it. Below the near edge: a narrow front board of the desk, under it the deep dark blue-brown shadow of the open space under the desk, then bare dark floorboards that run away from us toward the wall, down to the bottom of the picture, lit by a soft patch of warm light in the right half. The floor is COMPLETELY EMPTY: no chair, no basket, no rug, no cables. Above the desk: a plain deep blue-green papered wall in cool shadow, calm and dark in the upper third. In the right half of the wall, directly above the desk, the lower part of a window with wooden muntins, warm evening sky and the first small lights of a city behind it. No lamp, no shelf, no pictures, no people."
+    },
+    {
+      "id": "wastebasket",
+      "sha256": "c92dfb4137919184cbcd8bef4f4be2e40ef54fc6e1de9a39d4cae615431fb38f",
+      "cost": 0.0442755,
+      "prompt": "One isolated object on a fully transparent background, a cut-out for animation. An EMPTY round office wastebasket of dark blue-green enamelled sheet metal with a rolled brass rim, slightly narrower at the bottom, with a few vertical ribs. HIGH CAMERA that looks down at it at about 45 degrees: the round opening is a wide horizontal ellipse, about 70% as high as it is wide, and we look well into the dark empty inside; below it the front of the basket down to its foot. Exactly upright and symmetrical, the ellipse perfectly level. The opening is the widest part and takes the upper half of the object. Light: warm golden light from the upper right along the rim and the right side, cool blue shadow on the left. Nothing in the basket, no floor, no shadow. The whole object is inside the picture with a small margin."
+    },
+    {
+      "id": "researcher-2",
+      "sha256": "7750c0c68376ebb53bdf9368d0807d7aedc0a77fad403774dd5a8c8ead117c07",
+      "cost": 0.070032,
+      "prompt": "One isolated figure on a fully transparent background, a cut-out for animation, drawn like the figures in the reference pictures. A young woman, a researcher, sits on a wooden swivel chair and works at a desk that is NOT drawn. She is seen EXACTLY FROM BEHIND and from a HIGH CAMERA that looks down at her at about 45 degrees, as if we stood behind her on a step. So we see the top and the back of her head, dark brown hair in a loose low bun, the nape of her neck, her shoulders and back in a mustard-yellow knitted cardigan with a cream collar, and below it the curved wooden back rest and seat of the chair, foreshortened from above, and its short brass foot. Her face is NOT visible, no profile, no cheek. Her LEFT forearm rests in front of her body and is hidden by it. Her RIGHT arm reaches out to the right side, away from her body: the elbow is well clear of her body, the forearm lies flat pointing to the upper right, and the hand holds a red pencil whose point touches the paper, ready to write. The whole right forearm, hand and pencil are clearly visible against the transparent background and overlap nothing. Calm, concentrated, dignified, no comedy. Light: soft cool blue light from a screen in front of her along the top edge of her hair, and a warm golden rim from the right along her right shoulder and sleeve. Do not draw a desk, screen, paper, floor or shadow. The whole figure with the chair is inside the picture with a small margin."
+    },
+    {
+      "id": "researcher-writes-2",
+      "sha256": "0b092026f835ec489072e73277e9adfffdf2f87f82e1167b16a8cb4dda7f6e15",
+      "cost": 0.1101285,
+      "prompt": "Edit the FIRST picture. Keep the woman exactly as she is there: seen EXACTLY FROM BEHIND from a high camera, the same head, bun, collar, mustard cardigan, back, left arm, chair, the same place, size, line and light, fully transparent background. No face, no profile, no cheek. Change ONLY two things. (1) Her right arm, on the right side of the picture: the elbow now rests on the edge of an invisible table to the right of her body, at the height of the lower edge of her shoulder blade, and the forearm lies almost flat on that table, stretched out to the right and slightly up, like the arm in the second picture. The hand is seen from behind and above, holds the red pencil in a natural writing grip, and the POINT of the pencil touches the table at the lower right in front of the fingers, with the blunt end leaning back toward her. The forearm and hand do not overlap her body. (2) The chair stands complete on a short brass column with a four-legged wooden swivel foot. Nothing else. Do not draw a table, paper, floor or shadow. The whole figure is inside the picture with a small margin."
+    },
+    {
+      "id": "researcher-whole",
+      "sha256": "264da67688133d42994aac2e06aa008a6308e8af5f5b09cc6cd10492cf941ab2",
+      "cost": 0.0617235,
+      "prompt": "Edit this picture. It is a cut-out of a woman seen exactly from behind on a wooden swivel chair, on a fully transparent background. The four-legged swivel foot of the chair is cut off by a straight line at the bottom. Finish ONLY the foot: continue the front wooden legs downward by a short piece, each with a small brass castor, so that the whole foot stands complete with free space below it. Keep EVERYTHING else exactly as it is, same place, same size, same line, same colors: head, bun, collar, cardigan, both arms, hand, red pencil, back rest, seat. Her face stays invisible. No floor, no shadow, no table."
+    }
+  ]
+}

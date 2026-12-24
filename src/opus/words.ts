@@ -121,7 +121,8 @@ export function caption(c:C,b:number,skip:(line:number)=>number=()=>1,whole=fals
 
 // The same small print as the other guest's film, at the same place. Over the
 // desk it is light. Once the page fills the frame it is ink on paper.
-export const bylineOpacity=(t:number)=>ease(.54,1.18,t)*(1-ease(5.55,6.05,t))
+// It is there half a second after the cut, on the poem's clock.
+export const bylineOpacity=(t:number)=>ease(-1.3,-.9,t)*(1-ease(5.55,6.05,t))
 export function byline(c:C,t:number,paper:boolean){
   const show=bylineOpacity(t)
   if(show<=0)return

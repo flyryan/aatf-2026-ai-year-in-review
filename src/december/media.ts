@@ -5,11 +5,15 @@ import {ahead} from '../overture/plates.ts'
 import {guard} from '../overture/kept.ts'
 import {discard} from './layers.ts'
 import type {Art} from './stage.ts'
-import {type Id,at,near,fade,slicing} from './timing.ts'
+import {type Id,at,near,fade,slicing,end} from './timing.ts'
 
 export const paintings=['archive','hearing','universe','coast','cafe','study','torus',
   'robotaxi','robotaxi-nose','robotaxi-wheel'] as const
 export {strips,spares,pages}
+// These stories came later and keep their art in a folder of their own. A name
+// added here is loaded, waited for and shipped like every other plate.
+export const late={oversight:['night-desk','wastebasket','researcher'],metr:['watchman','guard-desk','archway','paving','riser'],thousands:[],slowdown:['cab-night','cab-right','cab-middle','cab-left','cab-ember']} as const satisfies Record<string,readonly string[]>
+export const latest=Object.entries<readonly string[]>(late).flatMap(([id,names])=>names.map(n=>'december/'+id+'/'+n))
 export const listens=['Music.flac','Places.flac'] as const
 // Claude's film borrows Skunky from the opening and his resting paw from
 // May. Its two typefaces appear nowhere else, so they load with its art.
@@ -22,6 +26,10 @@ export const groups={
   'november/workshop':['drafting-table','diode-mat'],
   august:['earth'],
   december:paintings,
+  'december/oversight':late.oversight,
+  'december/metr':late.metr,
+  'december/thousands':late.thousands,
+  'december/slowdown':late.slowdown,
   riemann:['sidereal'],
   overture:assets,
   astra:strips,
@@ -50,13 +58,17 @@ const exposures:[Id,readonly string[],number?][]=[
   ['agents',['sidereal']],
   ['espresso',['cafe']],
   ['grants',['lab','sidereal']],
-  ['oversight',['drafting-table']],
+  // One move of the camera goes from the laboratory into the study.
+  ['oversight',['drafting-table',...late.oversight],.5],
   ['bsd',['archive','torus']],
   ['wedding',['diode-mat','sidereal','chip']],
   ['opus',folio,0],
   ['pretraining',station,0],
   ['voyager',['concourse','universe']],
-  ['cosmos',['universe']]
+  ['cosmos',['universe']],
+  ['metr',['universe','sidereal',...late.metr]],
+  ['thousands',['sidereal',...late.thousands]],
+  ['slowdown',[...late.slowdown]]
 ]
 // The station folds up at the end of Claude's film, out of its own art.
 export const folds=1.6
@@ -71,7 +83,8 @@ export const stock=exposures.flatMap(([id,names,margin=.275],i)=>{
 })
 
 // An iPad needs the time of several frames to unpack a large picture. These
-// are unpacked before the frame that needs them, never two scenes at a time.
+// are unpacked before the frame that needs them: at most those of the scene on
+// screen and the next. The browser would hold the same ones, only later.
 export function unpack(a:Art){
   // The layers are not files: after a loss Skunky is cut again.
   guard(()=>{},discard)
@@ -79,7 +92,14 @@ export function unpack(a:Art){
     [at.qwen+slicing,at.qwen+slicing+.4,a.studio,a.tail,a.torso,a.head],
     [at.planet-fade.planet,at.waymo+fade.waymo,a.sidereal,a.universe],
     [at.lyria-fade.lyria,at.agents+fade.agents,a.stage,a.case,a.postcard],
-    [at.wedding-fade.wedding,at.opus,a.sidereal,a.chip]
+    [at.oversight-.3,at.resignation+.8,...late.oversight.map(n=>a[n])],
+    [at.oversight-.3,at.bsd+.19,a['drafting-table']],
+    // The third arch keeps the glass to the end of its scene.
+    [at.bsd-.19,at.wedding+fade.wedding,a.archive,a.torus],
+    [at.wedding-fade.wedding,at.opus,a.sidereal,a.chip],
+    [at.metr-.24,at.thousands+.2,...late.metr.map(n=>a[n])],
+    [at.metr-.24,at.slowdown+.2,a.sidereal],
+    [at.slowdown-.2,end+12,...late.slowdown.map(n=>a[n])]
   ])
   return (t:number)=>{
     if(t<at.qwen||t>=at.planet+fade.planet)discard()

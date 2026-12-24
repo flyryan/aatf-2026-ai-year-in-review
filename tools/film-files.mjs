@@ -4,19 +4,21 @@ import {createHash} from 'node:crypto'
 import {asset,filmType} from '../worker/paths.mjs'
 import {lent} from './ending/apart.mjs'
 
+// Keep the original cel key for the player. The existing production
+// Worker accepts one directory between the content hash and filename, and
+// serves no JSON and no bare bytes. The companion reads its list of lines as
+// text, and the ending its two tables.
+export const served=name=>name.replace(/^november\/(workshop|finale)\//,'november/$1-').replace(/^december\/([a-z]+)\//,'december/$1-')
+  .replace(/^opus\/room\/who\.json$/,'opus/room/who.txt').replace(/^opus\/room\//,'opus/room-')
+  .replace(/^ending\/([a-z]+)\//,'ending/$1-').replace(/^(ending\/[\w-]+)\.bin$/,'$1.txt')
+
 // Start from the page, never from a recursive directory upload. A stray
 // .env, private storyboard or unapproved chapter cannot enter the release.
 export function filmFiles(root='working/overture/site'){
   const files=new Map(),paths=new Map()
   function add(name,contents){
     if(paths.has(name))return paths.get(name)
-    // Keep the original cel key for the player. The existing production
-    // Worker accepts one directory between the content hash and filename, and
-    // serves no JSON and no bare bytes. The companion reads its list of lines as
-    // text, and the ending its two tables.
-    const hosted=name.replace(/^november\/(workshop|finale)\//,'november/$1-')
-      .replace(/^opus\/room\/who\.json$/,'opus/room/who.txt').replace(/^opus\/room\//,'opus/room-')
-      .replace(/^ending\/([a-z]+)\//,'ending/$1-').replace(/^(ending\/[\w-]+)\.bin$/,'$1.txt')
+    const hosted=served(name)
     if(!filmType(hosted))throw Error('Invalid film path '+name)
     let bytes=contents??readFileSync(join(root,name))
     if(name.endsWith('.css')){

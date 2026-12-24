@@ -21,6 +21,9 @@ import {pretraining} from './railway.ts'
 import {platform} from './platform.ts'
 import {voyager} from './voyager.ts'
 import {cosmos,develop,clearDisks} from './universe.ts'
+import {metr,rehearse,build,strike} from './metr.ts'
+import {thousands,furnish,clearOut} from './thousands.ts'
+import {slowdown} from './slowdown.ts'
 
 type Stills=ConstructorParameters<typeof Astra>[2]
 const lettering=async()=>{await Promise.all(faces.map(f=>document.fonts.load(f)))}
@@ -50,8 +53,9 @@ export class December{
     this.shots=[
       ['scanner',this.insert.scanner,0],['constants',constants,.19],['jalapeno',jalapeno,.2],
       ['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['espresso',espresso,.21],
-      ['grants',grants,.184],['oversight',oversight,.205],['bsd',bsd,.19],
-      ['wedding',wedding,fade.wedding],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24]
+      ['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],
+      ['wedding',wedding,fade.wedding],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24],
+      ['metr',metr,.24],['thousands',thousands,.2],['slowdown',slowdown,.2]
     ]
     this.warm=unpack(a)
     for(const item of stock){
@@ -68,10 +72,18 @@ export class December{
     this.insert.ahead(t,this.canvas.width,this.canvas.height)
     this.guest.ahead(t,this.canvas.width,this.canvas.height)
     this.warm(t)
-    if(t>=at.agents-2.1&&t<=at.espresso+.4)glaze()
+    // The towers of December 15 come back for the last stories.
+    if(t>=at.agents-2.1&&t<=at.espresso+.4||t>=at.metr-2.1&&t<=at.slowdown+.4)glaze(1)
     else forget()
-    if(t>=at.cosmos-3)develop()
+    // The run of the hundred lights takes most of a second to work out. It is
+    // kept, and a slow device has twelve seconds for it.
+    if(t>=at.metr-12)rehearse()
+    if(t>=at.metr-2.1&&t<at.thousands+.3)build(this.a)
+    else strike()
+    if(t>=at.cosmos-3&&t<at.metr+2)develop()
     else clearDisks()
+    if(t>=at.thousands-2.5&&t<at.slowdown+.6)furnish()
+    else clearOut()
   }
   frameAt(time:number,low=false){
     const t=land(time-start)

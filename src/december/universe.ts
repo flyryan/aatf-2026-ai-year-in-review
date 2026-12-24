@@ -50,7 +50,7 @@ export function develop(){
   if(disks.length<3)disks.push(galaxy(disks.length))
 }
 export function clearDisks(){disks.length=0}
-function disk(c:C,t:number,x:number,y:number,i:number,size:number,angle:number,tilt:number){
+export function disk(c:C,t:number,x:number,y:number,i:number,size:number,angle:number,tilt:number){
   c.save();c.translate(x,y);c.rotate(angle)
   c.scale(1,tilt);c.rotate(t*.134*(i%3===2?-1:1)+rand(i*31)*TAU)
   c.globalCompositeOperation='screen'
@@ -59,12 +59,26 @@ function disk(c:C,t:number,x:number,y:number,i:number,size:number,angle:number,t
   halo(c,x,y,.173*size,.173*size,i%3===2?'cyan':'gold')
   halo(c,x,y,.078*size,.078*size,'white')
 }
-const neighbourhood=[
+export const neighbourhood=[
   [-187,-82,84,.63,.53],[113,-142,70,-.61,.37],[172,71,77,-.27,.65],
   [-97,139,73,-.81,.42],[-211,35,43,-.21,.4],[181,-43,35,.74,.3],
   [68,197,36,.79,.7],[-18,-220,52,.09,.26],[-360,-189,111,.48,.63],
   [372,-244,109,.93,.52],[378,239,138,-.73,.52],[-343,287,135,-.24,.55]
 ]
+// A moving light for the next dispatch to pick up. It leaves the big galaxy, and
+// the towers of December 22 see it out of the picture.
+export function courier(c:C,t:number){
+  const fly=Math.max(0,t-5.17)
+  if(!fly)return
+  const a=fly*fly*235,b=65*Math.sin(fly*3.14)-104*fly
+  const angle=Math.atan2(204*Math.cos(fly*3.14)-104,470*fly)
+  dissolve(c,ease(0,.21,fly),()=>{
+    c.save();c.translate(a,b);c.scale(.2+fly*.84,.2+fly*.84)
+    sparkTrail(c,0,0,angle,16+fly**4*14)
+    sparkle(c,0,0,29+fly**4*17,t*1.67)
+    c.restore()
+  })
+}
 export function cosmos(s:Set){
   const {c,w,h,k,x,y,a,t}=s
   while(disks.length<3)develop()
@@ -107,17 +121,6 @@ export function cosmos(s:Set){
     halo(c,0,0,glow*7,glow*.23,'white')
     sparkle(c,0,0,glow,-(.71*(1.28+t)))
   }
-  // Keep a moving light to pick up in the next dispatch.
-  const fly=Math.max(0,t-5.17)
-  if(fly>0){
-    const a=fly*fly*235,b=65*Math.sin(fly*3.14)-104*fly
-    const angle=Math.atan2(204*Math.cos(fly*3.14)-104,470*fly)
-    dissolve(c,ease(0,.21,fly),()=>{
-      c.save();c.translate(a,b);c.scale(.2+fly*.84,.2+fly*.84)
-      sparkTrail(c,0,0,angle,16+fly**4*14)
-      sparkle(c,0,0,29+fly**4*17,t*1.67)
-      c.restore()
-    })
-  }
+  courier(c,t)
   c.restore()
 }

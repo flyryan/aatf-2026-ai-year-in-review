@@ -4,10 +4,12 @@ import {head,type Gaze} from '../overture/face.ts'
 import {chest,collar} from '../overture/arms.ts'
 import {rand} from '../stage/math.ts'
 import {type Art} from './art.ts'
+import {life} from './opening.ts'
+import {bust,type Head} from './bust.ts'
 
 // Skunky at his desk, on the opening's drawing grid, with the pose from
 // June: elbows down, cheeks in both paws, watching something small.
-export type Pose={x:number,y:number,turn:number,breath:number,tail:number,gaze:Gaze,warm:number,cool:number,cel?:Cel,lids?:number}
+export type Pose={x:number,y:number,turn:number,breath:number,tail:number,gaze:Gaze,warm:number,cool:number,cel?:Cel,lids?:number,lean?:number,head?:Head}
 export type Cel='awe'|'string'|'offer'
 export type Frame={x:number,y:number,width:number,desk?:boolean,duck?:number}
 const shoulder='M116 381 L1250 516 L1280 -197 L132 -197Z'
@@ -82,6 +84,10 @@ function cel(c:C,a:Art,p:Pose){
     c.clip(over)
   }else c.clip(new Path2D(`M-400 -900H1700V${ledge(1700)}L${r} ${ledge(r)}V${reach}H${l}V${ledge(l)}L-400 ${ledge(-400)}Z`))
   c.translate(k.pivot[0]+p.x,k.pivot[1]+p.y);c.rotate(p.turn);c.scale(1-.0025*p.breath,1+.005*p.breath)
+  if(p.head){
+    c.save();c.translate(k.x-k.pivot[0],k.y-k.pivot[1]);c.scale(k.size/1500,k.size/1500);bust(c,a,p.head);c.restore();c.restore()
+    return
+  }
   c.drawImage(source(a[p.cel!]),k.x-k.pivot[0],k.y-k.pivot[1],k.size,k.size)
   if(p.lids){
     // The lids come down over the open eyes like a blind.
@@ -90,7 +96,7 @@ function cel(c:C,a:Art,p:Pose){
   }
   c.restore()
 }
-export function room(c:C,a:Art,f:Frame,t:number,p:Pose|undefined,dim:number,low=false){
+export function room(c:C,a:Art,f:Frame,t:number,p:Pose|undefined,dim:number,low=false,early?:number){
   const {width:w,height:h}=c.canvas,k=w/f.width,tall=w/h<1.2
   c.save();c.setTransform(k,0,0,k,w/2-f.x*k,h/2-f.y*k)
   // The last shot needs more of the desk than the studio plate shows.
@@ -121,7 +127,16 @@ export function room(c:C,a:Art,f:Frame,t:number,p:Pose|undefined,dim:number,low=
       c.globalAlpha=.1+.2*rand(i*7);oval(c,x,y,size,size,'#caedff');c.restore()
     }
   }
-  if(p){if(p.cel)cel(c,a,p);else skunky(c,a,t,p,low)}
+  if(early!==undefined&&!low)life(c,early,tall)
+  if(p){
+    if(p.cel)cel(c,a,p)
+    else{
+      // He leans in over his elbows, along the edge of the desk.
+      const near=1+.07*(p.lean??0)
+      c.save();if(near>1){c.translate(776,ledge(776));c.scale(near,near);c.translate(-776,-ledge(776))}
+      skunky(c,a,t,p,low);c.restore()
+    }
+  }
   c.restore()
   if(dim>0){c.save();c.globalAlpha=dim;c.globalCompositeOperation='multiply';c.fillStyle='#33456f';c.fillRect(0,0,w,h);c.restore()}
 }

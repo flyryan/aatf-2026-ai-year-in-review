@@ -1,0 +1,57 @@
+{
+  "style": "Style, exactly as in the reference picture: hand-drawn animated feature film set in a fantastical 1930s storybook world. 2D ink with delicately textured watercolor and gouache on paper. Exceptionally refined calligraphic contour lines in deep umber and deep Prussian blue, convincing cool ink-blue shadows, precise warm light. Not photographic and not a 3D render. No typography, letters, numbers, logos, badges with writing, watermarks or frame border.",
+  "briefs": {
+    "watchman": {
+      "ratio": "3:4",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "public/june/concourse.webp"
+      ],
+      "prompt": "One isolated figure on a fully transparent background, a cut-out for animation. An elderly night watchman sits on a tall round wooden stool, seen EXACTLY FROM BEHIND, camera level with his shoulder blades, perfectly centered and symmetrical. We see only his back: a dark navy peaked cap from behind, a little grey hair at the nape, ears, a thick folded coat collar, broad slightly rounded shoulders in a heavy navy wool greatcoat with a half belt and two plain brass buttons in the small of the back, the coat tails falling over the stool, his heels in worn leather boots on the rung. His upper arms hang down and his forearms reach forward, away from us, as if resting on a desk in front of him, so that the hands are hidden by his body. Calm, dignified, attentive, no comedy. His face is not visible at all. Light: cool blue night light from above, and a thin warm golden rim from a lamp in front of him to the right, along his right shoulder, right sleeve and the right edge of the cap. Do not draw a desk, lamp, floor or shadow. The whole figure from the top of the cap to the feet of the stool is inside the picture with a small margin."
+    },
+    "desk": {
+      "ratio": "16:9",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "public/june/concourse.webp"
+      ],
+      "prompt": "One isolated piece of furniture on a fully transparent background, a cut-out for animation. An old oak watchman's desk, seen straight on from the side where one sits, camera a little above the desk top, so the top is a narrow band and its front edge is one perfectly horizontal straight line across. Two pedestals with brass drawer pulls, an open knee space in the middle. The desk is more than twice as wide as it is high. ON THE DESK: at the right, about four fifths of the way across, stands a brass banker's lamp with a dark green enamel shade, switched on, warm golden light falling down onto the desk top under it. At the far right end, close to the lamp, a small turned brass stand holds one little furled amber-yellow signal flag on a short stick, standing upright and unused. In the middle lies a low open log book with blank pages. The entire left half of the desk top is empty and clear. Night: cool dark blue wood on the left, warm gold near the lamp. No people, no chair, no floor, no shadow on the floor."
+    },
+    "archway": {
+      "ratio": "16:9",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "public/june/concourse.webp"
+      ],
+      "prompt": "One isolated piece of architecture on a fully transparent background, a cut-out for animation, seen exactly straight on, symmetrical, without perspective. In the middle a wide open gateway: two square granite pillars with moulded caps, on each a round frosted glass lantern in a brass and wrought iron holder, softly lit in warm gold. Between them, high above the opening, a slender wrought iron arch with fine 1930s sunburst ornament. The two tall wrought iron gates stand wide open, folded back flat against the walls. From the pillars low granite walls with a wrought iron railing run out horizontally to the left and right edges of the picture. The opening between the pillars is completely empty and transparent, and so is everything between the bars of the railing and above the walls. Night: cool blue granite, wet, with small gold highlights near the lanterns. The bottom edge of walls and pillars is one straight horizontal line. No people, plants, sky, ground or shadow."
+    },
+    "paving": {
+      "ratio": "1:1",
+      "resolution": "1K",
+      "refs": [
+        "public/june/concourse.webp"
+      ],
+      "prompt": "A flat texture filling the whole picture edge to edge: old granite paving slabs of a city street seen EXACTLY FROM ABOVE, straight down, no perspective, rows of rectangular slabs in running bond, joints horizontal and vertical and perfectly straight, about seven rows. Just rained on: the slabs are wet, with darker damp patches, thin films of water along the joints, fine speckle and worn chisel marks. Even, soft, neutral daylight without any light source, reflection or shadow, medium blue-grey, so that it can be lit later. Seamless and even, no focal point, no objects, no vignette."
+    },
+    "riser": {
+      "ratio": "21:9",
+      "resolution": "1K",
+      "refs": [
+        "public/june/concourse.webp"
+      ],
+      "prompt": "A flat texture filling the whole picture edge to edge: the front faces of four long granite stair steps stacked directly above each other, seen exactly straight on, no perspective and no treads visible. Four equal horizontal courses. Each course is one row of long hewn granite blocks with a rounded, slightly worn upper edge, vertical joints at irregular distances, chisel marks, a few chips, and damp darker streaks running down from the upper edge. Even, soft, neutral daylight without any light source or cast shadow, medium blue-grey, so that it can be lit later. No objects, no plants, no vignette."
+    },
+    "watchman-turn": {
+      "ratio": "3:4",
+      "resolution": "2K",
+      "transparent": true,
+      "refs": [
+        "working/december-last/metr/masters/watchman.png"
+      ],
+      "prompt": "Repeat this exact cut-out figure on a fully transparent background, same size, same place, same coat, same stool, same drawing, line for line. Change ONE thing only: the old watchman has turned his HEAD to the right, by about sixty degrees, looking at something that passes on the desk to the right of him. We are still behind him: we see the back and right side of the cap, a short dark peak of the cap pointing to the right, the right ear, grey hair, a sliver of the cheek and jaw line and just the tip of the nose beyond the cheek, lit by warm golden lamp light from the right. No eye and no mouth are visible. The shoulders, back, arms, coat and stool do not move at all. Calm and attentive, no comedy."
+    }
+  }
+}

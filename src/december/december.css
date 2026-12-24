@@ -2,10 +2,6 @@
 @import "../astra/score/credits.css";
 @import "../overture/peek.css";
 
-/* The pencil and the book type in Claude’s film. */
-@font-face{font-family:Caveat;src:url('/fonts/caveat.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Newsreader;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:500;font-display:swap}
-
 #notes .making h4{margin:1.1rem 0 .3rem 1.25em;font:700 .95rem/1.42 Work,sans-serif}
 #notes .writers{margin:0;padding:0 .4em .5rem 2.3em;font-size:.95em}
 #notes .writers li{margin:0 0 .5em}

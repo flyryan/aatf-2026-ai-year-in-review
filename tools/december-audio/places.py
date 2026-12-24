@@ -289,13 +289,16 @@ def library(s):
     s.breath(8.95,.9,75,1045,-22,.29,.7)
 
     s.cue('agents')
+    # The towers ring in the harmony of the tune, which comes home at 3.2.
+    chords = ((1.6,(57,61,64,69,73,76,79,81,85,88)),(2.4,(59,62,64,67,71,74,79,83,86,88)),
+              (3.2,(57,64,69,69,76,76,81,81,88,88)),(np.inf,(62,66,69,71,74,78,81,83,86,90)))
     for i,(start,x,main) in enumerate(sorted(cues['windows'])):
         pan = np.clip(x/1390+.1,-.78,.83)
-        key = [62,66,69,71,74,78,81,83,86,90][(i*3+1)%10]
+        key = next(keys for until,keys in chords if start < until-.06)[(i*3+1)%10]
         # Lower positions appear first. Each tower answers as its lamps
         # switch on. The grain of a full window bank is a bowed overtone.
         if main:
-            s.hit(start,62,-17,.22,.42,'harp')
+            s.hit(start,57,-17,.22,.42,'harp')
         s.put(start,resonance(key,.87,.034,hardness=.27),-29 if not main else -20,pan,1.21)
         for k in range(3):
             s.put(start+.56+.39*k,resonance(key+12,.59,.041,hardness=.131),
@@ -529,7 +532,7 @@ def render(name):
         library(scene)
         cup_and_letter(scene)
     elif name=='Journey':
-        scene=Stage(at['bsd'],cues['end']+2.2,'square',.337)
+        scene=Stage(at['bsd'],at['metr']+2.2,'square',.337)
         passage(scene)
         flight(scene)
     else:

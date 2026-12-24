@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync,readdirSync} from 'node:fs'
+import {basename} from 'node:path'
 
 class Shape{moveTo(){}lineTo(){}bezierCurveTo(){}quadraticCurveTo(){}arc(){}ellipse(){}rect(){}roundRect(){}addPath(){}closePath(){}}
 globalThis.Path2D??=Shape
@@ -17,14 +19,17 @@ const paper=(width,height)=>{
   canvas.addEventListener=(k,f)=>ears[k].push(f)
   return canvas
 }
-const {at,fade,slicing}=await import('../src/december/timing.ts')
-const {unpack}=await import('../src/december/media.ts')
+const {at,fade,slicing,end}=await import('../src/december/timing.ts')
+const {unpack,late}=await import('../src/december/media.ts')
 const {opening}=await import('../src/december/opening.ts')
 const {project,layer}=await import('../src/december/projection.ts')
 const {lyria}=await import('../src/december/music.ts')
 const {agents}=await import('../src/december/windows.ts')
+const {grants,oversight}=await import('../src/december/inquiry.ts')
 const {bsd}=await import('../src/december/arches.ts')
 const {wedding}=await import('../src/december/invitation.ts')
+const {thousands}=await import('../src/december/thousands.ts')
+const {slowdown}=await import('../src/december/slowdown.ts')
 const {stage}=await import('../src/december/stage.ts')
 const {source}=await import('../src/overture/plates.ts')
 globalThis.document={createElement:()=>paper(1,1),fonts:{status:'loaded'}}
@@ -33,18 +38,36 @@ class Bitmap{constructor(of){this.of=of;this.card=away?-1:card;this.width=of.wid
 const open=new Set()
 globalThis.createImageBitmap=async im=>new Bitmap(im)
 const painting=()=>new Proxy({},{get:(o,k)=>o[k]??={key:k,src:k,width:2200,height:1238,naturalWidth:2200,naturalHeight:1238,decode:async()=>{}}})
-const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['bsd',bsd,.19],['wedding',wedding,fade.wedding]]
+// An unpacked picture takes four bytes for each of its pixels.
+const files=readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.webp')),sizes={}
+const pixels=key=>sizes[key]??=(()=>{
+  const all=files.filter(f=>basename(f)===key+'.webp'),b=readFileSync('public/'+(all.find(f=>f.startsWith('december'))??all[0])),kind=b.toString('latin1',12,16)
+  if(kind==='VP8 ')return (b.readUInt16LE(26)&16383)*(b.readUInt16LE(28)&16383)
+  if(kind==='VP8L'){const n=b.readUInt32LE(21);return ((n&16383)+1)*((n>>>14&16383)+1)}
+  return (b.readUIntLE(24,3)+1)*(b.readUIntLE(27,3)+1)
+})()
+const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],['wedding',wedding,fade.wedding],['thousands',thousands,.2],['slowdown',slowdown,.2]]
+// The landing keeps the last scene running on Skunky's monitor.
 const scenes=[
   ['desktop',at.qwen+slicing,at.qwen+slicing+.1,['studio','tail','torso','head'],opening],
   ['planet',at.planet-fade.planet,at.waymo+fade.waymo,['sidereal','universe'],opening],
   ['lyria',at.lyria-fade.lyria,at.agents+fade.agents,['stage','case','postcard'],s=>project(s,reel,()=>next(s.w,s.h))],
-  ['wedding',at.wedding-fade.wedding,at.opus,['sidereal','chip'],s=>project(s,reel,()=>next(s.w,s.h))]
+  // The study is under the laboratory: it comes into sight before the cut.
+  ['oversight',at.oversight-.3,at.bsd+.19,[...late.oversight,'drafting-table'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['bsd',at.bsd-.19,at.wedding+fade.wedding,['archive','torus'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['wedding',at.wedding-fade.wedding,at.opus,['sidereal','chip'],s=>project(s,reel,()=>next(s.w,s.h))],
+  ['slowdown',at.slowdown-.2,end+12,[...late.slowdown],s=>project(s,reel,()=>next(s.w,s.h))]
 ]
+// Where one follows straight after the other, the next is unpacked while this one is on screen.
+const pairs=[['oversight','bsd'],['bsd','wedding']],of=name=>scenes.find(s=>s[0]===name)[3]
+const beside=name=>pairs.filter(p=>p[1]===name).flatMap(p=>of(p[0]))
+const after=name=>pairs.filter(p=>p[0]===name).flatMap(p=>of(p[1]))
 for(const [name,from,to,keys,draw] of scenes)test('no frame of '+name+' waits for a picture to be unpacked',async()=>{
   open.clear();const art=painting(),c=paper(1920,1080).getContext('2d'),update=unpack(art)
   const reach=async t=>{update(t);await new Promise(setImmediate)}
   for(let t=from-4;t<from-.5;t+=1/60)await reach(t)
-  assert.deepEqual([...open].map(b=>b.of.key).sort(),[...keys].sort())
+  // The scene on screen may still hold its own.
+  assert.deepEqual([...open].map(b=>b.of.key).filter(k=>!beside(name).includes(k)).sort(),[...keys].sort())
   const used=new Set()
   // From the first faint frame until the next scene has covered it.
   for(let t=from+.001;t<to;t+=1/30){
@@ -56,14 +79,18 @@ for(const [name,from,to,keys,draw] of scenes)test('no frame of '+name+' waits fo
   }
   assert.deepEqual([...used].sort(),[...keys].sort())
   await reach(to+.5)
-  assert.equal(open.size,0)
+  assert.deepEqual([...open].map(b=>b.of.key).filter(k=>!after(name).includes(k)),[])
 })
-test('December never holds the pictures of two scenes',async()=>{
+test('December holds the pictures of one scene, or of two that follow each other',async()=>{
   const update=unpack(painting()),sets=scenes.map(s=>s[3])
+  // What stays on screen of the one, with all of the other.
+  sets.push(['drafting-table','archive','torus'],['archive','torus','sidereal','chip'])
   for(let t=at.memory;t<at.pretraining;t+=1/20){
     update(t);await new Promise(setImmediate)
     const held=[...open].map(b=>b.of.key)
     assert.ok(sets.some(keys=>held.every(k=>keys.includes(k))),t+': '+held)
+    const size=held.reduce((n,k)=>n+pixels(k),0)
+    assert.ok(size<8.3e6,t+': '+size+' pixels in '+held)
   }
   assert.equal(open.size,0)
 })

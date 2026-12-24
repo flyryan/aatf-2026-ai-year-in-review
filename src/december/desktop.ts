@@ -5,22 +5,28 @@ import type {Paints} from '../overture/paint.ts'
 import {slicing} from './timing.ts'
 import {plane} from '../november/workshop/aircraft.ts'
 
+// The computer has its own work with the clip. Its fans speed up as it goes in,
+// and slow down again when the answer is there.
+const load=(t:number)=>windowed(t,6.1,6.8,9.5,10.4)
+const since=(t:number)=>t<=0?0:t<.7?t*t/1.4:t-.35
+export const turned=(t:number)=>t*5.12+8*(since(t-6.1)-since(t-9.6))
 function fan(c:C,x:number,y:number,t:number,r:number){
   c.save();c.translate(x,y);c.scale(r/60,r/60)
   oval(c,0,0,61,61,'#071725',0,3,'#736c5d')
-  c.rotate(t*5.12)
+  c.rotate(turned(t))
   for(let i=0;i<9;i++){
     c.rotate(TAU/9)
     paint(c,'M13 0C20 -17 36 -23 46 -23 Q57 -11 52 2 Q27 -3 14 8Z',tint(c,22,-24,51,4,'#233548','#4d858e','#152539'),1,'#63959e')
   }
   oval(c,0,0,52,52,'#386b7f17',0,3,'#72e1cf')
+  dissolve(c,load(t),()=>{halo(c,0,0,76,76,'cyan');oval(c,0,0,55,55,'transparent',0,5,'#b9fff0')})
   oval(c,0,0,18,18,brass(c,-19,19),0,2,edge)
   oval(c,0,0,12,12,'#283948')
   line(c,[4,-4],[9,-4],2,pearl)
   c.restore()
 }
 function tower(c:C,t:number){
-  c.save();c.translate(355,49)
+  c.save();c.translate(338,49)
   spot(c,4,252,190,51,'#160e14da','#271b1500')
   pen(c,[[88,-193],[126,-227],[126,188],[88,242]],'#102536',4,edge)
   pen(c,[[-128,-193],[-85,-227],[126,-227],[88,-193]],'#47717a',4,edge)
@@ -28,6 +34,7 @@ function tower(c:C,t:number){
   cabinet(c,-132,-196,224,427,12)
   rect(c,-111,-171,182,361,10,'#0d2434',3,'#945c32')
   rect(c,-103,-160,165,338,5,'#08121d')
+  dissolve(c,load(t)*.5,()=>rect(c,-103,-160,165,338,5,tint(c,0,-160,0,178,'#2f9a94','#0d3440','#2f9a94')))
   for(const y of [-87,97])fan(c,-20,y,t,72)
   rect(c,-110,-20,180,53,4,'#162936',2.4,'#c49e64')
   text(c,'RTX 5090',-20,17,27,pearl,'700 Jet','center',158)
@@ -53,12 +60,25 @@ function compare(c:C,t:number){
     if(v>0&&v<1)halo(c,-265+m*v*5.3,y+33,42,47,i?'cyan':'gold')
   }
 }
+// The clip that goes to the model. A plane flies over the ocean, then turns
+// toward the sunrise, on one curve from the left edge to the sun.
+const route=[[-372,128],[170,122],[338,-8],[-41,-68]] as const
+export function flight(t:number){
+  const u=Math.max(0,Math.min(1,(t-4.5)/5.7)),v=1-u
+  const [x,y]=[0,1].map(i=>v**3*route[0][i]+3*v*v*u*route[1][i]+3*v*u*u*route[2][i]+u**3*route[3][i])
+  const [dx,dy]=[0,1].map(i=>v*v*(route[1][i]-route[0][i])+2*v*u*(route[2][i]-route[1][i])+u*u*(route[3][i]-route[2][i]))
+  return {u,at:[x,y] as [number,number],angle:Math.atan2(dy,dx),size:mix(98,36,ease(.2,1,u))}
+}
+// What the model says about it, each word as the plane does it.
+export const answer=[
+  ['A','plane','flies','over','the','ocean,'].map((word,i)=>[6.5+i*.17,word] as const),
+  ['then','turns','toward','the','sunrise.'].map((word,i)=>[7.84+i*.25,word] as const)
+]
 function film(s:Set,t:number){
-  const {c,a}=s
+  const {c,a}=s,{u,at,angle,size}=flight(t)
   c.save();c.beginPath();c.rect(-323,-202,646,404);c.clip()
   c.drawImage(a.earth,-382,-201,754,423)
-  const u=ease(4.67,10.73,t)
-  plane(c,[-264+600*u,85-184*u+46*Math.sin(u*6.28)],-.31+.36*Math.cos(u*6.28),68,t,.5*Math.cos(u*6.28))
+  dissolve(c,1-ease(.96,1,u),()=>plane(c,at,angle,size,t,.75*windowed(u,.4,.62,.7,.95)))
   rect(c,-323,128,646,74,0,'#081826d6')
   pen(c,[[-289,146],[-289,182],[-259,164]],pearl)
   line(c,[-223,164],[287,164],7,'#6d8991')
@@ -66,14 +86,35 @@ function film(s:Set,t:number){
   oval(c,-223+510*u,164,12,12,pearl)
   c.restore()
 }
+// The film shrinks from the whole screen into a prompt, held by a paper clip.
+function prompt(s:Set,t:number){
+  const {c}=s,sent=ease(5.62,6.42,t),k=mix(1,.63,sent)
+  if(sent>0)rect(c,-323,-202,646,404,0,tint(c,0,-202,0,202,'#0b2333','#061521'))
+  c.save();c.translate(96*sent,-60*sent);c.scale(k,k)
+  dissolve(c,sent,()=>rect(c,-333,-212,666,424,20,'#17384a',4,'#8fc4d6'))
+  film(s,t)
+  dissolve(c,ease(6.05,6.4,t),()=>{
+    c.translate(-318,-196);c.rotate(-.2);c.lineCap=c.lineJoin='round'
+    for(const [width,color] of [[17,edge],[9,'#f2d48e']] as const)
+      paint(c,'M-15 -34V46A17 17 0 0 0 19 46V-40A27 27 0 0 0 -35 -40V52A37 37 0 0 0 39 52V-18',null,width,color)
+  })
+  c.restore()
+  dissolve(c,ease(6.2,6.45,t),()=>{oval(c,-252,88,8,8,cyan);text(c,'Qwen4',-234,98,28,cyan,'700 Gotham')})
+  answer.forEach((words,i)=>{
+    const said=words.filter(([from])=>t>=from).map(([,word])=>word).join(' ')
+    if(said)text(c,said,-260,140+i*43,39,pearl,'700 Gotham','left',562)
+  })
+}
 // A single physical monitor survives the pull-back. It shows the actual
-// benchmark, then a moving picture followed by the scarf comparison.
+// benchmark, then a film that goes to the model, then the scarf comparison.
 export function desktop(s:Set){
   const {c,t}=s
   const v=ease(3.72,6.21,t),join=ease(9.51,11.83,t),edit=t-11.2,open=spread(edit)
   // Leave daylight between the last digit in Opus 4.6 and the bezel.
-  const z=.783+.406*(1-v)+.547*join-.27*open+.9*ease(18.1,20.1,t)**2
-  const dx=(1-v+join)*168*z-46*open
+  // Pulled back, the prompt stays clear of the headline's shade, and inside an
+  // upright frame.
+  const far=s.tall?.79:.875,z=far+(1.189-far)*(1-v)+(1.33-far)*join-.27*open+.9*ease(18.1,20.1,t)**2
+  const dx=(1-v+join)*168*z-46*open+(s.tall?0:20)*v*(1-join)
   c.save();camera(s,z/.783,dx,5-11*z+26*open)
   bench(s,'study',.724,134,.46,1.13)
   locate(s,.783)
@@ -93,7 +134,7 @@ export function desktop(s:Set){
   c.clip(screen)
   if(t>slicing)warm(s.a as Paints)
   if(t<5.4)compare(c,t)
-  dissolve(c,windowed(t,4.76,5.39,10.4,11.01),()=>film(s,t))
+  dissolve(c,windowed(t,4.76,5.39,10.4,11.01),()=>prompt(s,t))
   pen(c,[[-315,-200],[-73,-200],[-309,124]],'#f1fcff0b')
   c.restore()
   indicator(c,309,218,6,1)

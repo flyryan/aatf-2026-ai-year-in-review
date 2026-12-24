@@ -1,7 +1,7 @@
 // Only stage the selected player and its media. The default Vite build,
 // public directory and research archive also contain other projects.
 import {cels as juneCels} from '../src/june/art.ts'
-import {names as julyCels} from '../src/july/art.ts'
+import {names as julyCels,next as afterJuly} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels,observatory} from '../src/october/art.ts'
 import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit,typefaces,extra,last} from './previously-film.mjs'
@@ -13,6 +13,9 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { assets } from '../src/overture/paint.ts'
+import { served } from './film-files.mjs'
+import { filmType } from '../worker/paths.mjs'
 
 const editions=['opening','january','february','march','april','may','june','july','august','september','october','november','december']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
@@ -34,6 +37,8 @@ if(site!=='working/overture/site'&&site!=='working/'+media+'/site')throw Error('
 const dest=name=>join(site,name)
 const cels={}
 const record=name=>{
+  // A path that the server would turn down stops the build here, not the release.
+  if(!filmType(served(name)))throw Error('The server has no place for '+name)
   const data=readFileSync(dest(name))
   cels[name]=[createHash('sha256').update(data).digest('hex').slice(0,16),data.length]
 }
@@ -67,8 +72,8 @@ if(film)for(const file of pages)copy('public',file)
 for(const file of [
   'brand/aatf.webp','brand/favicon.png','brand/icon.png','brand/trendai.svg',
   'fonts/Gotham-Black.otf','fonts/Gotham-Bold.otf','fonts/work.woff2','fonts/jetbrains.woff2',
-  'overture/desk.webp','overture/head.webp','overture/skyline.webp',
-  'overture/stock.webp','overture/studio.webp','overture/studio-phone.webp','overture/tail.webp','overture/torso.webp',
+  // The crest is the brand's own file, above.
+  ...assets.filter(name=>name!=='crest').map(name=>'overture/'+name+'.webp'),
 ])copy('public',file)
 if(review){
   const chapters={
@@ -82,12 +87,14 @@ if(review){
   if(included.includes('june'))chapters.june=juneCels
   if(included.includes('july'))chapters.july=julyCels
   if(included.includes('august'))chapters.august=included.includes('september')?throughAugust:augustCels
+  else if(included.includes('july'))chapters.august=afterJuly
   const {feature,sets,cels:actors}=JSON.parse(readFileSync('art/september/layers.json','utf8'))
   if(included.includes('september'))chapters.september=[...feature,...sets,...actors]
   if(included.includes('october'))chapters.october=octoberCels
   if(included.includes('december')){
-    const {paintings,strips,spares,listens,pages:sheets}=await import('../src/december/media.ts')
+    const {paintings,late,strips,spares,listens,pages:sheets}=await import('../src/december/media.ts')
     chapters.december=paintings
+    for(const [id,names] of Object.entries(late))chapters['december/'+id]=names
     chapters.astra=[...strips,...spares]
     chapters.opus=sheets
     const {room}=await import('../src/breakdown/files.ts')
@@ -95,7 +102,6 @@ if(review){
       copy('public','opus/room/'+file)
       if(!cels['opus/room/'+file])record('opus/room/'+file)
     }
-    for(const name of typefaces)copy('public','fonts/'+name+'.woff2')
     // The small pictures above the scrubber.
     for(const name of (await import('../src/overture/peek.ts')).files)copy('public',name)
     // Keep the two isolated performances lossless. FLAC packets in
@@ -114,7 +120,7 @@ if(review){
   for(const [chapter,art] of Object.entries(chapters)){
     for(const name of art){
       copy('public',chapter+'/'+name+'.webp')
-      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name))||chapter==='october'||chapter==='december'||
+      if((chapter==='august'&&name!=='handset')||(chapter==='september'&&!feature.includes(name))||chapter==='october'||/^december\b/.test(chapter)||
         (chapter==='opus'&&existsSync('public/opus/'+name+'.avif')))copy('public',chapter+'/'+name+'.avif')
     }
   }
@@ -123,7 +129,8 @@ if(runsOn)for(const file of carried(last)){
   copy('public',file)
   if(!cels[file])record(file)
 }
-const licenses=['node_modules/three/LICENSE',...['work','jetbrains',...(included.includes('december')?typefaces:[])].map(name=>'public/fonts/'+name+'.txt')].map(file=>readFileSync(file,'utf8'))
+if(included.includes('october'))for(const name of typefaces)copy('public','fonts/'+name+'.woff2')
+const licenses=['node_modules/three/LICENSE',...['work','jetbrains',...(included.includes('october')?typefaces:[])].map(name=>'public/fonts/'+name+'.txt')].map(file=>readFileSync(file,'utf8'))
 if(included.includes('november'))licenses.push(credit(included.includes('december')))
 writeFileSync(dest('licenses.txt'),licenses.join('\n'))
 

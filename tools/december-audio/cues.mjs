@@ -20,6 +20,7 @@ import {foldProgress} from '../../src/december/fold.ts'
 import {service} from '../../src/december/schedule.ts'
 import {pitch,pickup,distance} from '../../src/december/departure.ts'
 import {stride} from '../../src/astra/roller.ts'
+import {last} from './last.mjs'
 
 const list=(count,fn)=>Array.from({length:count},(_,i)=>fn(i))
 const hz=120
@@ -65,5 +66,6 @@ const cue={at:played,end:run(end),beat,bar,hz,travel,feet,flash,
   halted:when(t=>service(t,false).x>126.99),
   days:list(14,i=>when(t=>service(t,true).day>=i+1)),
   up:when(t=>service(t,true).blade<.002),
+  ...last(),
 }
 process.stdout.write(JSON.stringify(cue))
