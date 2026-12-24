@@ -1,6 +1,7 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
+import {wholePage} from './whole-page.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -69,10 +70,10 @@ export function player(options:Options){
     if(game)game.disabled=false
     buffering=false
   }
-  function message(s:string){
+  function message(s:string,ms=2200){
     clearTimeout(toast)
     grab('status').textContent=s
-    toast=window.setTimeout(()=>{grab('status').textContent=''},2200)
+    toast=window.setTimeout(()=>{grab('status').textContent=''},ms)
   }
 
   const audio=new Audio()
@@ -107,6 +108,16 @@ export function player(options:Options){
     if(!playing)audio.pause()
   })
   const keepAwake=screenKeeper()
+  const swipeUp='Swipe up to fill the screen'
+  let fillPage:(()=>void)|undefined
+  wholePage(el,{resize,able(fill){
+    fillPage=fill
+    button('expand').hidden=false
+  },changed(whole,swipe){
+    fullscreenIcon(whole)
+    if(swipe)message(swipeUp,6000)
+    else if(grab('status').textContent===swipeUp)grab('status').textContent=''
+  }})
   function mute(){
     muted=!muted;audio.muted=muted
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
@@ -336,8 +347,12 @@ export function player(options:Options){
     else play()
   }
   function toggleFullscreen(){
-    if(document.fullscreenElement)document.exitFullscreen()
+    if(fillPage)fillPage()
+    else if(document.fullscreenElement)document.exitFullscreen()
     else document.documentElement.requestFullscreen?.().catch(()=>message('Fullscreen unavailable in this browser.'))
+  }
+  function fullscreenIcon(active:boolean){
+    icon('expand',active?'shrink':'expand',active?'Exit fullscreen':'Fullscreen','F')
   }
   function showNotes(){
     if(poster||notes.open)return
@@ -357,11 +372,11 @@ export function player(options:Options){
   }
 
   icon('close','close','Close sources','Esc')
-  icon('expand','expand','Fullscreen','F')
+  fullscreenIcon(false)
   icon('reduce','reduce','Reduce motion')
   icon('again','again','Play from the start','R')
   syncIcons()
-  button('expand').hidden=!document.fullscreenEnabled
+  button('expand').hidden=!document.fullscreenEnabled&&!fillPage
   button('expand').onclick=toggleFullscreen
   button('sound').onclick=mute
   button('start').onclick=()=>play(true,options.startAt)
@@ -388,8 +403,7 @@ export function player(options:Options){
     link.addEventListener('load',resize,{once:true})
   })
   document.addEventListener('fullscreenchange',()=>{
-    const active=!!document.fullscreenElement
-    icon('expand',active?'shrink':'expand',active?'Exit fullscreen':'Fullscreen','F')
+    fullscreenIcon(!!document.fullscreenElement)
     resize()
   })
   document.addEventListener('visibilitychange',()=>{
