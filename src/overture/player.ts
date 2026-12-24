@@ -235,6 +235,8 @@ export function player(options:Options){
     // art and the end of the film all cancel it.
     frame=requestAnimationFrame(tick)
     if(poster){
+      // The first scenes come while the cover stands, or Play would run into them.
+      if(streaming&&coverReady)prefetch(0)
       if(!reduced&&!document.hidden&&now-last>1000/30){render();last=now}
     }else{
       // The music is the clock. Seeking to a wall clock on every late frame
