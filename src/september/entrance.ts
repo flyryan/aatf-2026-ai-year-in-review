@@ -1,4 +1,4 @@
-import {type C,TAU,ease,windowed,oval,spot,tint,paint,mix,pulse} from '../overture/paint.ts'
+import {type C,TAU,ease,windowed,oval,sheet,spot,tint,paint,mix,pulse,safari} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {travel} from './camera.ts'
 import {water} from './light.ts'
@@ -42,12 +42,26 @@ void main(){
   gl_FragColor=vec4(col,1.);
 }`
 
-export function star(c:C,x:number,y:number,r:number,rotation=0){
+// Where light is added, Safari takes up to forty times as long over a
+// gradient as over a picture of it. Paint each glow once there.
+const glows=new Map<string,HTMLCanvasElement>()
+function glow(c:C,x:number,y:number,rx:number,ry:number,...colors:string[]){
+  if(!safari){spot(c,x,y,rx,ry,...colors);return}
+  const kind=colors.join()
+  let picture=glows.get(kind)
+  if(!picture){
+    const s=sheet(512,512)
+    spot(s,256,256,256,256,...colors)
+    glows.set(kind,picture=s.canvas)
+  }
+  c.drawImage(picture,x-rx,y-ry,2*rx,2*ry)
+}
+export function star(c:C,x:number,y:number,r:number,rotation=0,shine=spot){
   if(r<.02)return
   c.save();c.translate(x,y);c.rotate(rotation)
   c.scale(r,r)
   c.globalCompositeOperation='lighter'
-  spot(c,0,0,2.4,2.4,'#ffca8adc','#fd922532','#f6790700')
+  shine(c,0,0,2.4,2.4,'#ffca8adc','#fd922532','#f6790700')
   paint(c,'M0-1.62Q.08-.1 1.14 0Q.08.07 0 1.62Q-.08.1-1.14 0Q-.06-.1 0-1.62Z','#fff5c9')
   oval(c,0,0,.223,.21,'#fffbea')
   c.restore()
@@ -94,7 +108,7 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
     g.globalAlpha*=k
     g.globalCompositeOperation='screen'
     spot(g,x,y,24+touch*29,21+touch*28,'#fff9bf','#feb13142','#ffa63700')
-    star(g,x,y,5.2+5.7*touch+t*.956,t*.52)
+    star(g,x,y,5.2+5.7*touch+t*.956,t*.52,glow)
     spot(g,x,58,11,1.1+fall*2.1,'#ffd868a5','#ea913e00')
     g.restore()
     for(let n=0;n<4;n++){
@@ -180,7 +194,7 @@ export function current(c:C,w:number,h:number,t:number,water?:HTMLCanvasElement)
     c.save();c.globalAlpha*=alpha*(.26+.54*rand(133+i));c.translate(x,y);c.rotate(a-.65*(1-life))
     c.globalCompositeOperation='lighter'
     const hot=rand(i*25.9)>.29
-    spot(c,0,0,size*4,size*3.1,hot?'#ff992778':'#7ae8ee5b','#ff7b1600')
+    glow(c,0,0,size*4,size*3.1,hot?'#ff992778':'#7ae8ee5b','#ff7b1600')
     oval(c,0,0,size*(.61+.39*life),size*.29,hot?'#ffedac':'#bbf7ff')
     c.restore()
   }

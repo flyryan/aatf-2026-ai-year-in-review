@@ -63,7 +63,7 @@ export function type(c:C,txt:string,x:number,y:number,size:number,color:string,f
 // a fifth of a millisecond each. Halve a picture that is drawn many times a
 // frame once, and draw plainly from the copy nearest to the size shown.
 type Picture=HTMLImageElement|HTMLCanvasElement
-const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
+export const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
 const copies=new WeakMap<Picture,Picture[]>()
 function halved(im:Picture,times:number){
   const list=copies.get(im)??[im]
