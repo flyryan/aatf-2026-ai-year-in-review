@@ -1,12 +1,12 @@
-import {type C,TAU,ease,oval,paint,spot,tint,windowed} from '../overture/paint.ts'
+import {type C,TAU,ease,glow,oval,paint,spot,tint} from '../overture/paint.ts'
 import {studyRoom} from '../may/study.ts'
 import {lens,shot} from '../march/camera.ts'
 import {bevel} from './train.ts'
 import {events} from './timing.ts'
 import type {JuneArt} from './art.ts'
 import {dust,bottom} from './camera.ts'
-import {earth} from './earth.ts'
-import {shield} from './shell.ts'
+import {earth,lift,spin} from './earth.ts'
+import {landed,warning} from './warning.ts'
 
 const brown='#291a17'
 function pedestal(c:C){
@@ -45,8 +45,8 @@ function pedestal(c:C){
 
 function guide(c:C,front:boolean,t:number){
   // The front half of the armillary ring lifts clear of the glass.
-  // Rotate around its two side pivots as the case starts to close.
-  const pitch=.212+1.27*ease(83.26,84.68,t)
+  // It swings up around its two side pivots to meet the machine's wheel.
+  const pitch=.212+1.27*ease(86.9,89.1,t)
   c.save();c.rotate(-.079)
   function half(r:number,y:number){
     const p=new Path2D();p.ellipse(0,y,r,r*Math.sin(pitch),0,front?0:Math.PI,front?Math.PI:TAU)
@@ -68,17 +68,18 @@ function guide(c:C,front:boolean,t:number){
   c.restore()
 }
 
+const ease2=(a:number,b:number,t:number)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*(1.6-.6*u*u)}
 export function globeFrame(w:number,h:number,t:number){
   const small=w/h<1.12
-  const turn=ease(78.32,81.1,t),shell=ease(82.78,85.38,t)
-  const k=1.072-.111*turn+.093*shell-.066*ease(86.28,89.22,t)
+  // One slow push that never rests until the ring becomes the wheel.
+  const k=1.072-.084*ease2(78.32,89.22,t)
   const width=(small?Math.max(527,691*w/h):Math.max(896,565*w/h))*k
   return shot(w,h,694,282,width,small?.5:.694,small?.619:.486)
 }
 export function globe(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
-  if(low)t=t<events.patch?83.39:88.51
+  if(low)t=t<events.call?83.9:88.9
   const f=globeFrame(w,h,t)
-  const stance=windowed(t,78.4,79.27,83.75,85.42)
+  const stance=ease(78.4,79.27,t),heat=landed(t)
   c.save();lens(c,f)
   studyRoom(c,a.study,f)
   c.fillStyle='rgba(5,20,36,'+(.17+.53*stance)+')'
@@ -90,15 +91,16 @@ export function globe(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   spot(c,664,490,379,159,'#ffbd624f','#f2ac4600')
   c.restore()
   c.translate(694,274)
+  // The hits light the desk below the globe, more with every one.
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha=heat
+  glow(c,0,262,330,74,'#ff3a1c4a','#d8200c1e','#a0100000');c.restore()
   // Turn the brass ring towards the same oblique view as the flywheel.
   const arc=1-.262*ease(89.19,89.92,t)
   pedestal(c)
   c.save();c.scale(arc,1);guide(c,false,t);c.restore()
   c.save();c.rotate(.243)
-  earth(c,t);c.restore()
+  earth(c,t,spin(t),lift(t));warning(c,t);c.restore()
   c.save();c.scale(arc,1);guide(c,true,t);c.restore()
-  c.globalAlpha=1-ease(89.14,89.81,t)
-  shield(c,t,a.specimen.flare)
   c.restore()
   c.save();lens(c,f);dust(c,f,t,23);c.restore()
 }

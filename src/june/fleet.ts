@@ -1,10 +1,10 @@
-import {type C,type Ink,type Point,paint,ease,oval,spot,tint,mix,pulse} from '../overture/paint.ts'
+import {type C,type Ink,type Point,paint,ease,oval,spot,tint,mix,pulse,type} from '../overture/paint.ts'
 import {dolly,lens,shot} from '../march/camera.ts'
 import {base,hub,link} from '../may/grippers.ts'
 import type {Vec} from '../may/folding.ts'
 import {bottom,dust,surround} from './camera.ts'
 import type {JuneArt} from './art.ts'
-import {type InsertArm,type Station,bench,stations,dieHeight,rigAt,pinLength,sharedCode,socket} from './pins.ts'
+import {type InsertArm,type Station,bench,stations,dieHeight,rigAt,pinLength,sharedCode,socket,tries} from './pins.ts'
 import {events} from './timing.ts'
 
 const edge='#151b23',chrome=['#302b2d','#8f8d88','#f3f4dd','#ada79c','#575455','#c1c2af']
@@ -40,6 +40,21 @@ function disc(c:C,center:Vec,r:number,color:Ink,rule=0,stroke:Ink=edge){
   oval(c,0,0,1,1,color,0,rule/(r*p.k),stroke)
   c.restore()
 }
+// Engrave a word in the plane of the table, or of a plate lying on it.
+function engrave(c:C,text:string,[x,y,z]:Vec,size:number,color:string){
+  const p=bench([x,y,z]),a=bench([x+1,y,z]),b=bench([x,y-1,z])
+  c.save();c.transform(a.x-p.x,a.y-p.y,b.x-p.x,b.y-p.y,p.x,p.y)
+  type(c,text,0,0,size,color,'700 Jet','center');c.restore()
+}
+// Agent 1 works with the robot nearest to us. The count runs up the bench.
+export const agent=(s:Station)=>8-s.i
+// All eight share their code through one Git repository. Its name is set into
+// the bench where the rail between them ends.
+function repository(c:C){
+  const y=64
+  block(c,0,y,6,45,24,6,'#33434d')
+  engrave(c,'Git',[0,y-11,6],35,'#ffe0a0')
+}
 function stand(c:C,s:Station){
   const {center:x,at:y,hole,side}=s
   const p=bench([x,y,0])
@@ -64,6 +79,7 @@ function stand(c:C,s:Station){
   const lamp:Vec=[x+17*side,y-88,8]
   disc(c,lamp,15,'#867358',.9)
   disc(c,lamp,11,'#102531',1.23)
+  engrave(c,'AGENT '+agent(s),[x-73*side,y-111,8],25,'#e9dcb4')
   return lamp
 }
 
@@ -128,6 +144,13 @@ function station(c:C,t:number,s:Station){
     spot(c,target.x,target.y,146*k,93*k,alarm?'#ff7209c9':'#7bffdbb1',color+'00')
     c.restore()
   }
+  if(s.i===7)for(const [k,at] of [events.miss,events.again].entries()){
+    // Each failed try leaves its mark, the second one closer to the hole.
+    const seen=ease(at,at+.05,t)*(1-ease(74.4,75.4,t))
+    if(seen<=0)continue
+    c.save();c.globalAlpha=seen*.9
+    disc(c,[s.hole[0]+s.side*tries[k],s.hole[1],dieHeight],8.6,'#00000000',2,'#e8651f');c.restore()
+  }
   pin(c,p);head(c,p)
   hub(c,p.wrist,18,p.side,true,bench)
 }
@@ -156,6 +179,19 @@ function relayPaths(c:C,t:number){
     paint(c,branch,null,4.36*k,'#a9ffed')
     spot(c,p.x,p.y,49*k,34*k,'#9bffec','#3cfde51f','#3cfff400')
     oval(c,p.x,p.y,6*k,5*k,'#e6ffdb')
+  }
+  // Working code turns the rail gold as it passes from bench to bench.
+  const [first,last]=[stations[0],stations[7]]
+  if(t>first.seat){
+    const front=mix(first.at,last.at,Math.min(1,(t-first.seat)/(last.seat-first.seat)))
+    c.save();c.globalCompositeOperation='source-over';c.globalAlpha=.95
+    const gold=path([[0,first.at,2],[0,front,2]])
+    paint(c,gold,null,10,'#ff9d2f42');paint(c,gold,null,3.2,'#ffbe4a')
+    for(const s of stations)if(t>s.seat){
+      c.globalAlpha=.95*ease(s.seat,s.seat+.1,t)
+      paint(c,path([[0,s.at,2],[s.side*socket,s.at,2]]),null,4.6*bench([0,s.at,2]).k,'#ffbe4a')
+    }
+    c.restore()
   }
   const p=bench([0,signal,2])
   c.globalAlpha=ease(start,start+.21,t)*(1-ease(events.reveal,events.seat(0),t))
@@ -193,6 +229,7 @@ export function fleet(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   c.save();lens(c,f)
   surround(c,a.bench,f,0,0,1000,562.5,'#0a1825','#151822')
   c.fillStyle='#0718292e';c.fillRect(f.left,f.top,f.width,bottom(f)-f.top)
+  repository(c)
   relayPaths(c,t)
   for(const s of stations){
     const p=bench(s.foot)

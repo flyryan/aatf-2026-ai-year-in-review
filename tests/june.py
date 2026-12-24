@@ -84,13 +84,13 @@ with sync_playwright() as pw:
     for t in (311,312.5,384.2,385,386.5,387.3,479.05,480.52,481.62,482.32):
         seek(p,t)
         check_scarf(p)
-    for t,phrase in [(374.8,'one debug flag'),(381.47,'2 hours'),(384,'Fable 5'),(389.54,'fewer safeguards'),
+    for t,phrase in [(374.8,'One debug flag'),(381.47,'2 hours'),(384,'Fable 5'),(389.54,'fewer safeguards'),
                      (391.8,'50-million-line'),(395.1,'red to green'),(398.36,'over two months'),(401.3,'Stripe’s'),
                      (402.8,'Sony reported'),(408.43,'Miu Hirano'),(412.25,'silver medalist'),
                      (413.5,'suspended Fable'),(423.56,'ProofCouncil'),(430.77,'First Proof heat flow'),
                      (433.34,'essentially flawless'),(438.7,'10,080 reactions'),(442.8,'25.2%'),
-                     (448.9,'trained one robot'),
-                     (452.35,'about 40'),(453.38,'cyberattacks'),(459,'fuzzing lab'),
+                     (448.9,'without human intervention'),
+                     (452.35,'~40 min'),(453.38,'within months'),(459,'Breaches will occur'),
                      (466.5,'garment workers'),(472.55,'no extra pay'),(476.6,'garment workers'),
                      (478.7,'Jalapeño'),(485.55,'9 months'),(487.8,'brain'),(497.94,'61%')]:
         if 389<t<402:

@@ -2,12 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
-import {banks,onPanel,toggle} from '../src/june/relay.ts'
-import {bench,stations,joint,rigAt,dieHeight,pinLength,insert,sharedCode,socket} from '../src/june/pins.ts'
-import {capitals,spin,project,radius,earth} from '../src/june/earth.ts'
-import {patches,tileAt} from '../src/june/shell.ts'
+import {columns,hours,lever,onPanel,search,settings,tries} from '../src/june/relay.ts'
+import {bench,stations,joint,rigAt,dieHeight,pinLength,insert,sharedCode,socket,tries as misses} from '../src/june/pins.ts'
+import {capitals,lift,nameplate,spin,project,radius,earth} from '../src/june/earth.ts'
+import {attacks,flight} from '../src/june/warning.ts'
+import {apart,country,fromName,onLand,openSea,place,vector} from '../tools/june-attacks.mjs'
 import {recording,decoded,sentenceLayout,windmillTime} from '../src/june/recording.ts'
-import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,deskAt,onDesk,yardCues,driver,
+import {june,landings,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,deskAt,onDesk,yardCues,driver,
         events,windowOffset} from '../src/june/timing.ts'
 import {news,narration,exposure,trainingTimes} from '../src/june/copy.ts'
 import {sentence} from '../src/february/copy.ts'
@@ -81,13 +82,13 @@ test('Every June caption has a date, a matching description and time to read',()
   assert.match(sentence(sony[0].lines),/Sony reported/)
   assert.ok(sony.every(n=>!sentence(n.lines).includes('April')))
   assert.match(read('june.html'),/On April 21, it won both matches against Miu Hirano/)
-  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.security,june.seam])
+  assert.deepEqual(news.filter(n=>n.quiet).map(n=>n.at),[june.stop,june.security,events.call,june.seam])
   assert.match(narration.at(-3)[1],/robot training.*no extra pay/)
-  assert.match(narration[0][1],/Claude.*debug flag.*2–3 days.*2 hours/)
+  assert.match(narration[0][1],/One debug flag crashed tens of thousands.*2–3 days.*Claude ~2 hours/)
   assert.match(narration.at(2)[1],/Stripe’s 50-million-line Ruby codebase in a day.*over two months.*red to green/)
   assert.match(narration.at(-7)[1],/10,080 reactions.*16\.6% to 25\.2%/)
-  assert.match(narration.at(-5)[1],/US, UK, Canada, Australia and NZ.*accelerates cyberattacks/)
-  assert.match(narration.at(-4)[1],/Codex.*fuzzing lab in hours instead of weeks/)
+  assert.match(narration.at(-5)[1],/five countries warned.*cyberattacks within months.*US, UK, Canada, Australia and New Zealand/)
+  assert.match(narration.at(-4)[1],/“Breaches will occur.”.*patch faster, prepare now/)
   assert.match(narration.at(-2)[1],/AI.*circuits.*chip.*9 months.*18–24/)
   assert.match(narration.at(-1)[1],/used only brain signals to decode what people typed.*61%.*recording play back/)
 })
@@ -374,35 +375,38 @@ test('The desk and the station share the railway clock on either side of the yar
   close(events.ready,june.launch-1.45)
 })
 
-test('The switch sends light from contact to socket, outwards along every row',()=>{
-  assert.deepEqual(onPanel(-260,-200),[228,151])
-  assert.deepEqual(onPanel(260,200),[877,447])
-  const before=toggle(events.toggle-.15),after=toggle(events.toggle+.15)
-  assert.equal(before.active,0)
-  assert.equal(after.active,1)
-  assert.ok(before.y>0&&after.y<0)
-  const lamps=banks.flatMap(b=>b.lamps)
-  assert.equal(new Set(lamps.map(({a,b})=>[a,b].join())).size,112)
-  for(const {end,lamps,side} of banks){
-    assert.ok(end>events.toggle)
-    for(const [i,lamp] of lamps.entries()){
-      assert.ok(lamp.fail<events.toggle)
-      close(lamp.restore,end+i*.125)
-      if(i)assert.ok(side*(lamp.a-lamps[i-1].a)>0)
-    }
+test('Five settings change nothing, then the debug flag brings the lamps back column by column',()=>{
+  // The panel's painted corners fix the camera that draws everything on it.
+  for(const [x,y,to] of [[-260,-185.65,[228,151]],[260,-185.65,[719,114]],[260,185.65,[877,447]],[-260,185.65,[369,556]]]){
+    const p=onPanel(x,y,0)
+    assert.ok(Math.hypot(p[0]-to[0],p[1]-to[1])<4,p+' vs '+to)
   }
-  close(Math.min(...lamps.map(l=>l.restore)),events.flow)
-  close(Math.max(...lamps.map(l=>l.restore)),events.ready)
+  const lamps=columns.flatMap(c=>c.lamps)
+  assert.equal(tries.length,5)
+  assert.equal(settings.length,8)
+  for(const [i,at] of tries.entries()){
+    // One toggle at a time goes over and comes back, and no lamp answers it.
+    for(const j of settings.keys())close(lever(at+.05,j),i===j?-1:1,1e-3)
+    close(lever(at+.4,i),1,1e-3)
+    assert.ok(lamps.every(l=>l.restore>at+.5))
+  }
+  close(lever(events.toggle-.2,5),1);close(lever(events.toggle+.05,5),-1,1e-3);close(lever(8,5),-1)
+  assert.ok(lamps.every(l=>l.fail<tries[0]&&l.restore>events.toggle))
+  for(const [i,{lamps}] of columns.entries())for(const l of lamps)close(l.restore,events.flow+.125*i+.021*l.j)
+  close(events.flow+.125*(columns.length-1),events.ready)
+  // The clock on the panel runs through the two hours that Claude needed.
+  close(hours(events.toggle)-hours(tries[0]-.3),2)
+  for(let t=0;t<9;t+=1/60)assert.ok(hours(t+1/60)>=hours(t))
 })
 
 const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))
-test('ENPIRE times one agent per robot, then shows eight pairs exchanging code',()=>{
+test('ENPIRE times one agent, then eight that share their code, on one scale of minutes',()=>{
   const story=news.find(n=>n.at===june.fleet)
-  assert.match(sentence(story.lines),/Each AI agent trained one robot to insert pins/)
-  assert.match(story.scene,/same time.*shared code.*near-perfect accuracy/)
+  assert.match(sentence(story.lines),/AI agents taught robots to insert pins without human intervention/)
+  assert.match(story.scene,/same time.*share working code through Git.*near-perfect accuracy.*People helped to set up/)
   const [first,group]=trainingTimes
-  assert.deepEqual(first.slice(1),['1 pair training alone','90+ min'])
-  assert.deepEqual(group.slice(1),[stations.length+' pairs sharing code','~40 min'])
+  assert.deepEqual(first.slice(1),['1 agent','90+ min',90])
+  assert.deepEqual(group.slice(1),[stations.length+' agents sharing code','~40 min',40])
   close(june.fleet+group[0]+.44,events.reveal)
   assert.ok(june.fleet+first[0]+.44<=events.miss)
   const {visible,until}=exposure(june.fleet,june.security)
@@ -423,10 +427,14 @@ test('ENPIRE times one agent per robot, then shows eight pairs exchanging code',
   }
 })
 
-test('One pin catches the rim, then all eight fit without stretching a link or moving a base',()=>{
-  const solo=stations[7],miss=rigAt(events.miss,solo)
-  close(miss.tip[0]-solo.hole[0],28)
-  close(miss.tip[2],dieHeight)
+test('The first pin misses, misses by less, then all eight fit without stretching a link or moving a base',()=>{
+  const solo=stations[7]
+  for(const [i,at] of [events.miss,events.again].entries()){
+    const {tip}=rigAt(at,solo)
+    close(tip[0]-solo.hole[0],misses[i])
+    close(tip[2],dieHeight)
+  }
+  assert.ok(misses[1]<misses[0]/2&&events.again<events.pull)
   assert.equal(stations.length,8)
   const feet=new Set()
   for(const s of stations){
@@ -454,27 +462,82 @@ test('One pin catches the rim, then all eight fit without stretching a link or m
   assert.equal(feet.size,8)
 })
 
-test('Five visible signals precede 37 distinct glass patches, with the last tile in the centre',()=>{
-  assert.equal(capitals.length,5)
+test('Five countries stay lit while attacks keep coming faster, from no country and also into theirs',()=>{
+  assert.deepEqual(capitals.map(c=>c[3]),['NEW ZEALAND','AUSTRALIA','UK','CANADA','US'])
   for(const [lon,lat,at] of capitals){
-    const {x,y,z}=project(lon,lat,spin(at))
-    assert.ok(z>0&&at>=june.security&&at<events.patch)
+    const {x,y,z}=project(lon,lat,spin(at),lift(at))
+    assert.ok(z>0&&at>=june.security&&at<events.call)
     close(Math.hypot(x,y,radius*z),radius)
   }
-  assert.equal(patches.length,37)
-  assert.equal(new Set(patches.map(p=>[p.cx,p.cy].join())).size,37)
-  for(const [i,p] of patches.entries()){
-    close(p.at,events.latch(i))
-    const {center:{x,y,z},r,u}=tileAt(p,p.at)
-    assert.equal(u,1)
-    assert.ok(tileAt(p,p.at-1/60).u<1)
-    assert.equal(tileAt(p,p.at-.58).u,0)
-    close(r,195);close(Math.hypot(x,y,z),r)
-    if(i)assert.ok(p.at>patches[i-1].at)
+  const five=capitals.map(([lon,lat])=>vector(lon,lat)),quarters=[0,0,0,0]
+  for(const [i,p] of attacks.entries()){
+    const to=place(p.to),turn=spin(p.at),pitch=lift(p.at)
+    assert.ok(openSea(...place(p.from),i<9?7.8:3),'attack '+i+' starts near land')
+    assert.ok(onLand(...to),'attack '+i+' lands at sea')
+    for(const v of five){
+      assert.ok(apart(v,p.from)>13.9,'attack '+i+' seems to start in one of the five')
+      assert.ok(apart(v,p.to)>4.5,'attack '+i+' covers one of the five lights')
+    }
+    // The first ones are seen one by one. None passes another country's light on its way.
+    if(i<9)for(let u=.06;u<.85;u+=.06){
+      const {x,y,z}=flight(p,u,0),d=Math.hypot(x,y,z),v=[x/d,-y/d,z/d]
+      for(const c of five)assert.ok(apart(c,v)>=Math.min(16.9,apart(c,p.to)-.1),'attack '+i+' passes a light at '+u)
+    }
+    // Every hit can be seen: in front, and not behind a name.
+    const hit=flight(p,1,turn,pitch),before=flight(p,.6,turn,pitch)
+    close(Math.hypot(hit.x,hit.y,hit.z),radius)
+    assert.ok(hit.z>.29*radius,'attack '+i)
+    for(const t of [p.at,85,86.5,88.5])if(t>=p.at)assert.ok(fromName(...to,t)>6.8,'attack '+i+' lies behind a name at '+t)
+    quarters[(hit.x>before.x)*2+(hit.y>before.y)]++
+    if(i)assert.ok(p.at>attacks[i-1].at&&p.span<=attacks[i-1].span)
   }
-  const last=patches.at(-1)
-  close(last.cx,0);close(last.cy,0)
-  assert.ok(last.at<june.seam)
+  assert.deepEqual(attacks.filter(p=>p.beat).map(p=>p.at),landings)
+  for(let i=2;i<landings.length;i++)assert.ok(landings[i]-landings[i-1]<landings[i-1]-landings[i-2])
+  // They fly in every direction, and the last one lands as the wheel appears.
+  assert.ok(Math.min(...quarters)>=attacks.length*.12,quarters.join())
+  assert.ok(attacks[0].at-attacks[0].span>capitals[1][2])
+  assert.ok(attacks.at(-1).at>june.seam&&attacks.at(-1).at<90.28)
+
+  // The leaders who are warned are hit too: one of the first three, all three
+  // countries in view before the climb, and again and again during it.
+  const struck=attacks.map(p=>country(...place(p.to)))
+  assert.ok(struck.slice(0,3).some(Boolean))
+  assert.deepEqual(new Set(struck.filter((c,i)=>c&&attacks[i].at<86.6)),new Set(['US','UK','CANADA']))
+  for(const name of ['US','UK','CANADA'])assert.ok(struck.filter((c,i)=>c===name&&attacks[i].at>=86.6&&attacks[i].at<90).length>=2,name)
+  // Before the picture dissolves, red lies on both sides of the Atlantic, north and south.
+  const seen=[[0,0],[0,0]]
+  for(const p of attacks)if(p.at<89.4){
+    const {x,y,z}=flight(p,1,spin(89),lift(89))
+    if(z>.24*radius)seen[+(y>0)][+(x>0)]++
+  }
+  assert.ok(Math.min(...seen.flat())>=4&&Math.max(...seen.flat())<=11,JSON.stringify(seen))
+})
+
+test('The globe tips north for the warning and only for it',()=>{
+  assert.equal(lift(82),0);assert.equal(lift(84.5),30)
+  for(const [lon,lat,,name] of capitals.slice(2)){
+    const {x,y,z}=project(lon,lat,spin(84.5),lift(84.5))
+    assert.ok(z>.55&&y<-.15*radius&&Math.hypot(x,y)<.83*radius,name+' '+[x/radius,y/radius,z])
+  }
+  // The tilt is a turn of the same ball: distances on it stay the same.
+  for(const [a,b] of [[[-77,39],[0,51]],[[20,-30],[140,-80]]]){
+    const angle=pitch=>{
+      const [p,q]=[a,b].map(c=>project(...c,33,pitch));return p.x*q.x/radius**2+p.y*q.y/radius**2+p.z*q.z
+    }
+    close(angle(0),angle(30))
+  }
+})
+
+test('A country’s name is gone before the edge of the globe could cut it',()=>{
+  for(const [lon,lat,at,name] of capitals){
+    let seen=0
+    for(let t=at;t<90.3;t+=1/60){
+      const {x,y,z}=project(lon,lat,spin(t),lift(t)),p=nameplate(name,x,y,z*radius)
+      if(p.alpha>.02)assert.ok(p.reach<radius-9,name+' at '+t)
+      seen+=p.alpha/60
+    }
+    assert.ok(seen>.7,name+' '+seen)
+  }
 })
 
 test('Each pulse arrives with its word, then the windmill changes on the complete sentence',()=>{

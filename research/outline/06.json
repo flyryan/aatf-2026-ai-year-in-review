@@ -15,8 +15,8 @@
       "film": {
         "order": 1,
         "seconds": 9,
-        "line": "Claude traced tens of thousands of training failures to one debug flag. Typically 2–3 days. Claude ~2 hours.",
-        "move": "Track the fault through the wiring to one brass switch. Flip it and let the lights come back on, row by row. Follow the last light to the train.",
+        "line": "One debug flag crashed tens of thousands of training jobs. Debugging time: normally 2–3 days, Claude ~2 hours.",
+        "move": "Push in on a switchboard as every lamp turns red. Five switches go over and back while a small clock runs, and nothing changes. The sixth is the debug flag. The lamps come back column by column. Follow the last light to the train.",
         "sound": "A relay snaps. Electronic keys and bass pick up where May left off."
       }
     },
@@ -106,14 +106,14 @@
       "film": {
         "order": 8,
         "seconds": 10,
-        "line": "Each AI agent trained one robot to insert pins. One pair took over 90 minutes. Eight pairs took about 40.",
-        "move": "One pin catches the rim of a hole. Pull back to show all eight stations working in parallel. Light travels between the arms as the agents share code. Each pin slides into place.",
+        "line": "AI agents taught robots to insert pins without human intervention. 1 agent: 90+ min. 8 agents sharing code: ~40 min.",
+        "move": "One pin misses its hole, then misses by less. Pull back to show eight stations, each with its own agent. Light travels along the rail as they share working code through Git, and the rail turns gold. Each pin slides into place.",
         "sound": "The pin taps the rim. Eight short notes follow the eight successful insertions."
       }
     },
     {
       "title": "Five Eyes agencies warned that AI was speeding up cyberattacks",
-      "copy": "Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. AI was shortening the time between the discovery of a software flaw and the first attacks exploiting it. That left defenders less time to get patches to users. In a separate announcement that day, Trail of Bits described how its engineers used Codex to build a fuzzing lab in under a day. They estimated that doing it by hand would take several weeks.",
+      "copy": "Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. They expected frontier AI to transform cyberattacks and defense within months. It was already shortening the time between the discovery of a software flaw and the first attacks exploiting it. They told leaders to patch faster and prepare for breaches now. In a separate announcement that day, Trail of Bits described how its engineers used Codex to build a fuzzing lab in under a day. They estimated that doing it by hand would take several weeks.",
       "refs": [
         "w42",
         "patch-planet"
@@ -121,9 +121,9 @@
       "film": {
         "order": 9,
         "seconds": 11,
-        "line": "The US, UK, Canada, Australia and NZ warned that AI accelerates cyberattacks. Codex helped build a fuzzing lab in hours instead of weeks.",
-        "move": "Turn a brass globe under five amber warning lights. Fit a curved shell of 37 glass tiles around it, one accepted patch at a time.",
-        "sound": "Sound a harp note as each capital lights up. Follow the glass panels around the globe, with a soft tap for each of the 37 patches and a firmer catch as the shield closes. Let the music fade before the sewing room."
+        "line": "Cyber agencies in five countries warned: AI will transform cyberattacks within months. “Breaches will occur.” Their call to leaders: patch faster, prepare now.",
+        "move": "Turn a brass globe in a dark room. Five countries light up in steady white, each with its name. One red arc crosses the sea and leaves a red point. More follow, faster and faster, until the globe’s ring becomes the wheel of the sewing machine.",
+        "sound": "Sound a harp note as each capital lights up. Every attack lands with a dry knock. The knocks close up and the music climbs with them, then stops without resolving as the sewing room appears."
       }
     },
     {

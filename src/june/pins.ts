@@ -14,6 +14,8 @@ export function bench([x,y,z]:Vec){
     y:(458+(597*(1+u)-458)*s+(144*(1+v)-458)*t-z*.546)*k,k:k*.546}
 }
 export const joint=[155,140] as const
+// How far beside the hole the first robot's two failed tries come down.
+export const tries=[28,12.5] as const
 export const dieHeight=42,pinLength=64,insert=30
 export const stations=Array.from({length:8},(_,i)=>{
   const side:Side=i%2===0?-1:1,number=3-Math.floor(i/2)
@@ -41,10 +43,13 @@ export function sharedCode(t:number,s:Station):Vec|undefined{
 export function rigAt(t:number,station:Station){
   const {seat,side,foot,shoulder,hole,i}=station
   const primary=i===7
-  const attempt=primary?windowed(t,69.56,events.miss,events.miss+.126,72.23):0
-  const recoil=primary?2.2*ease(events.miss,events.miss+.021,t)*pulse(t,events.miss+.057,.021):0
-  const lost=1-ease(primary?71.69:seat-1.32,primary?73.86:seat-.76,t)
-  const offset=side*(primary?28:13+i)*lost
+  // The first robot misses, corrects itself and misses by less. The third
+  // time it has the code of the others.
+  const touch=[events.miss,events.again]
+  const attempt=primary?windowed(t,69.56,touch[0],touch[0]+.126,71.72)+windowed(t,71.78,touch[1],touch[1]+.1,72.86):0
+  const recoil=primary?touch.reduce((sum,at,k)=>sum+(2.2-k)*ease(at,at+.021,t)*pulse(t,at+.057,.021),0):0
+  const lost=1-ease(primary?72.6:seat-1.32,primary?74.3:seat-.76,t)
+  const offset=side*(primary?mix(tries[0],tries[1],ease(71.36,71.92,t)):13+i)*lost
   const align=ease(seat-.91,seat-.355,t)
   const sink=ease(seat-.355,seat,t)
   // The other stations are already testing independently when the
@@ -67,6 +72,6 @@ export function rigAt(t:number,station:Station){
   const rise=Math.sqrt(joint[0]**2-along**2)
   const elbow:Vec=[shoulder[0]+(along*dx+side*rise*dz)/d,hole[1],shoulder[2]+(along*dz-side*rise*dx)/d]
   return {side,shoulder,foot,elbow,wrist,contact,jaw,tip,inserted:insert*sink,
-    ready:ease(seat,seat+.146,t),light:pulse(t,seat+.126,.155),miss:primary?pulse(t,events.miss,.165):0}
+    ready:ease(seat,seat+.146,t),light:pulse(t,seat+.126,.155),miss:primary?pulse(t,touch[0],.165)+.62*pulse(t,touch[1],.15):0}
 }
 export type InsertArm=ReturnType<typeof rigAt>
