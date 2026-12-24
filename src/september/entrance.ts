@@ -1,4 +1,4 @@
-import {type C,TAU,ease,windowed,oval,sheet,spot,tint,paint,mix,pulse,safari} from '../overture/paint.ts'
+import {type C,TAU,ease,windowed,oval,spot,glow,tint,paint,mix,pulse} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {travel} from './camera.ts'
 import {water} from './light.ts'
@@ -42,20 +42,6 @@ void main(){
   gl_FragColor=vec4(col,1.);
 }`
 
-// Where light is added, Safari takes up to forty times as long over a
-// gradient as over a picture of it. Paint each glow once there.
-const glows=new Map<string,HTMLCanvasElement>()
-function glow(c:C,x:number,y:number,rx:number,ry:number,...colors:string[]){
-  if(!safari){spot(c,x,y,rx,ry,...colors);return}
-  const kind=colors.join()
-  let picture=glows.get(kind)
-  if(!picture){
-    const s=sheet(512,512)
-    spot(s,256,256,256,256,...colors)
-    glows.set(kind,picture=s.canvas)
-  }
-  c.drawImage(picture,x-rx,y-ry,2*rx,2*ry)
-}
 export function star(c:C,x:number,y:number,r:number,rotation=0,shine=spot){
   if(r<.02)return
   c.save();c.translate(x,y);c.rotate(rotation)
