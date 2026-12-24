@@ -6,7 +6,7 @@ export {start}
 export const beat=.4,bar=3.2
 export const landing=52.8
 export const stations=[
-  ['open',5],['snow',10],['pool',10],['swirl',8],['music',9],['films',9],['year',7],['names',12],['dawn',4]
+  ['open',5],['snow',10],['pool',10],['swirl',8],['music',9],['films',9],['year',9],['names',12],['dawn',4]
 ] as const
 export type StationId=typeof stations[number][0]
 export const at={} as Record<StationId,number>
