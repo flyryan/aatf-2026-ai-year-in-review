@@ -122,7 +122,7 @@ export function balcony(c:C,art:Art,t:number,u:number,lit:number,shoe:Point){
     const a=i*TAU/36,x=589*Math.sin(a),k=72*Math.cos(a)
     oval(c,x,k,4.5,2.4,'#f1cc8a')
   }
-  spot(c,0,0,1138,185,'#e79f4166','#735f4233','#07071940')
+  spot(c,0,0,1138,185,'#e79f4166','#735f4233','#07071900')
   c.save();c.globalCompositeOperation='screen'
   dissolve(c,.42+lit*.48,()=>halo(c,0,-73,521,142))
   c.restore()

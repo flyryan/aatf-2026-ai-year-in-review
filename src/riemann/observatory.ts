@@ -79,13 +79,16 @@ function lens(c:C,art:Art,t:number){
     armillary(c,436,.38+.077*Math.sin(t*3),-.63+.16*(t-31),near,5,-.66*t,lit)
     armillary(c,480,.595+.153*Math.sin(2*t-5),.8-.083*(t-32),near,6.6,.37*t,lit)
   }
+  // The light from the wire, first on the glass and then on the brass before it.
+  const glow=()=>dissolve(c,.53+force*.43,()=>{
+    halo(c,0,0,120+164*lit,455)
+    halo(c,0,0,24+25*lit,462)
+  })
   band(false)
   c.save()
   c.beginPath();c.ellipse(0,0,383,371.4,0,0,large);c.clip()
   c.drawImage(art.vault,-glass.x,-glass.y,1000,750)
   c.restore()
-  ring(c,art,1,423.1,.25-.137*t,.9677)
-  ring(c,art,2,380.3,.1*t,.968)
   c.save()
   c.beginPath();c.ellipse(0,0,glass.rx,glass.ry,0,0,TAU);c.clip()
   c.fillStyle=tint(c,-b,0,b+.01,0,'#21988840','#0079b225','#0a8e903b')
@@ -96,10 +99,7 @@ function lens(c:C,art:Art,t:number){
     c.restore()
   }
   c.globalCompositeOperation='screen'
-  dissolve(c,.53+force*.43,()=>{
-    halo(c,0,0,120+164*lit,455)
-    halo(c,0,0,24+25*lit,462)
-  })
+  glow()
   line(c,[0,-336],[0,336],1.86+3*lit,gold)
   for(const [i,l] of lights.entries()){
     const y=l.y-glass.y
@@ -112,6 +112,16 @@ function lens(c:C,art:Art,t:number){
   halo(c,0,rise,71+lit*77,73+lit*56)
   halo(c,0,rise,289,6+lit*12)
   sparkle(c,0,rise,9+9*Math.cos(t*2.28)**2+lit*42)
+  c.restore()
+  // The pierced ring and the gear turn in front of the glass. The tracks, their
+  // shoes and the wire end behind them, as they do under October's brass rim.
+  ring(c,art,1,423.1,.25-.137*t,.9677)
+  ring(c,art,2,380.3,.1*t,.968)
+  c.save()
+  c.beginPath();c.ellipse(0,0,glass.rx,glass.ry,0,0,TAU);c.clip()
+  c.globalCompositeOperation='screen'
+  c.globalAlpha*=mix(.3,1,lit)
+  glow()
   c.restore()
   band(true)
 }

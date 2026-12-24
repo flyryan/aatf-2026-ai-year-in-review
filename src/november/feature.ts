@@ -29,7 +29,7 @@ export function bookFeature(canvas:HTMLCanvasElement,a:Art){
   register(11.95,[...pub,...observatory],()=>source.clip.prepare(),10)
   register(15.66,observatory,()=>source.clip.prepare(),9)
   register(cuts.black,[])
-  register(filmTime(29.45),['gallery','vault','lookout'],undefined,14,filmTime(28))
+  register(filmTime(29.45),['gallery','vault','lookout','orbits'],undefined,14,filmTime(28))
   register(filmTime(33.5),['gallery','vault','lookout','orbits','sidereal'])
   register(filmTime(34.94),['orbits','sidereal'],undefined,14,filmTime(34))
   register(filmTime(50.28),[...sky,'orbits'])
