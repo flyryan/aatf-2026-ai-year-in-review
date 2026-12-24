@@ -5,7 +5,7 @@
 // picture, the shape, the gold at the end and the speed of the dive stay as they are.
 const turning=.5,spiral=1.6,placed=2,swing=2.6,bright=.08,drift=.25
 // How wide a line gets at most, in heights of the picture.
-const widest=.02
+const widest=.02,least=.2
 const f=(x:number)=>x.toFixed(4)
 export function calmer(vertex:string,fragment:string){
   let v=vertex,p=fragment
@@ -33,7 +33,12 @@ export function calmer(vertex:string,fragment:string){
   const pool='vec3 base=whorl(chart,now,.71+.19*spark,.09+spark*.947-.97*quiet);'
   p=once(p,pool,pool.replace('vec3 base=','vec3 base=vec3(0.);if(dive*smoothstep(.085,.493,s)<1.)base='))
   // Seen from close by a line grows as wide as an arm. Here it stays a line.
-  after('float glint=abs(fine-.49+.107*crest);',`glint+=calm*glint/max(fwidth(glint),1.e-6)/(18.*pixels*${f(widest)});`)
+  // How wide follows from how fast the pattern changes from pixel to pixel. On its crests
+  // and in its troughs that is nothing at all, and the line would go out in dark dots.
+  // So it counts at least a part of how fast we move across the pattern.
+  after('float glint=abs(fine-.49+.107*crest);',`
+    vec2 pace=fwidth(curls+vec2(1.527*s+fall*6.4,.17*seconds)+.24*foamField);
+    glint+=calm*glint/max(max(fwidth(fine+.107*crest),${f(least)}*length(pace)),1.e-6)/(18.*pixels*${f(widest)});`)
   after('float edge=smoothstep(.36,.83,crest*.51+.29*fold+.34*foamField);',`
     float slowFoam=foamField;
     if(calm>0.){
