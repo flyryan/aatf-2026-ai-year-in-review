@@ -70,16 +70,17 @@ export class Night implements Stage{
   private paint:ShaderMaterial
   private basin:Mesh
   readonly lens:Lens
-  private launches:(t:number)=>void
-  private mallet:Mallet
-  private carillon:Carillon
-  private express:Express
-  private keys:Keyboard
-  private harp:Harp
-  private splash:Splash
-  private current:Current
-  private singer:Singer
-  private submerged:Submerged
+  private launches!:(t:number)=>void
+  private mallet!:Mallet
+  private carillon!:Carillon
+  private express!:Express
+  private keys!:Keyboard
+  private harp!:Harp
+  private splash!:Splash
+  private current!:Current
+  private singer!:Singer
+  private submerged?:Submerged
+  private parts=this.assemble()
   private seeThrough={value:0}
   private opening=0
   constructor(context:WebGL2RenderingContext,winter:HTMLImageElement,facades:HTMLImageElement,ornament:HTMLImageElement,master=false){
@@ -108,24 +109,43 @@ export class Night implements Stage{
     this.basin.frustumCulled=false
     this.basin.renderOrder=-20
     this.scene.add(this.basin)
-    for(const district of town())this.part(district)
-    for(const section of viaduct())this.part(section)
+  }
+  // A player with a scene to spare builds one part a frame. Whoever asks for
+  // a picture first gets the rest at once.
+  build(){return !this.parts.next().done}
+  private *assemble():Generator<void>{
+    for(const district of town()){this.part(district);yield}
+    for(const section of viaduct()){this.part(section);yield}
     lamplight(this);snowdrift(this)
     this.launches=harbour(this)
+    yield
     this.mallet=new Mallet(this)
+    yield
     this.carillon=new Carillon(this)
+    yield
     this.express=new Express(this)
+    yield
     this.keys=new Keyboard(this)
+    yield
     this.harp=new Harp(this)
+    yield
     this.splash=new Splash(this)
     this.current=new Current(this)
+    yield
     this.singer=new Singer(this)
+    yield
+    yield* this.singer.dress(this)
     this.submerged=new Submerged(this.singer)
   }
   part(b:Build,parent:Object3D=this.scene){
     const m=new Mesh(b.geometry(),this.paint)
     parent.add(m)
     return m
+  }
+  // Every pass with shaders of its own, for a player that prepares them ahead.
+  get views(){
+    const {scene,camera,lens}=this
+    return [[scene,camera,lens.exposure],[scene,camera,lens.mirror,this.basin],[this.submerged!.scene,camera,lens.small[0]],...lens.views] as const
   }
   resize(w:number,h:number){
     const u=this.uniforms
@@ -134,6 +154,7 @@ export class Night implements Stage{
     }
   }
   prepare(t:number,w:number,h:number,low=false){
+    while(this.build());
     const u=this.uniforms
     this.resize(w,h)
     place(this.camera,t,w/h)
@@ -175,7 +196,7 @@ export class Night implements Stage{
     this.seeThrough.value=under(t)
     if(this.seeThrough.value>0){
       renderer.setRenderTarget(lens.small[0])
-      renderer.render(this.submerged.scene,c)
+      renderer.render(this.submerged!.scene,c)
     }
     renderer.setRenderTarget(lens.exposure)
     renderer.render(scene,c)
@@ -192,6 +213,6 @@ export class Night implements Stage{
     for(const m of materials)m.dispose()
     for(const g of geometry)g.dispose()
     for(const p of this.plates)p.dispose()
-    this.submerged.dispose();this.lens.dispose();this.renderer.dispose()
+    this.submerged?.dispose();this.lens.dispose();this.renderer.dispose()
   }
 }

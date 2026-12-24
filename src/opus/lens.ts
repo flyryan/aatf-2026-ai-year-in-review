@@ -196,8 +196,10 @@ export class Lens{
     this.renderer.setRenderTarget(to)
     this.renderer.render(this.scene,this.camera)
   }
-  compile(go:(scene:Scene,camera:OrthographicCamera,to:WebGLRenderTarget|null)=>void){
-    for(const m of Object.values(this.passes)){this.pass.material=m;go(this.scene,this.camera,m===this.passes.grade?null:this.soft)}
+  get views(){
+    const {shade,down,halve,blur,grade}=this.passes
+    const pass=(m:ShaderMaterial,to?:WebGLRenderTarget)=>[new Scene().add(new Mesh(this.pass.geometry,m)),this.camera,to] as const
+    return [pass(shade,this.folds),pass(halve,this.half),pass(blur,this.soft),pass(down,this.glow[0]),pass(grade)]
   }
   finish(look:Look,frame:number,to:WebGLRenderTarget|null=null){
     const {shade,down,halve,blur,grade}=this.passes,{width:w,height:h}=this.stage

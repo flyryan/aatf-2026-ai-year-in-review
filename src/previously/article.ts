@@ -15,6 +15,7 @@ const curve=(a:number,b:number,p:number)=>a*Math.pow(b/a,p)
 // The page is a list of positioned lines and illustrations. Only visible objects
 // reach the canvas, so a long scroll never requires a document-sized bitmap.
 export class Article {
+  readonly art:Library
   private calendar=new Calendar()
   private cap=0
   private foot=0
@@ -30,7 +31,7 @@ export class Article {
   private words=''
   private last=0
   private iw=0
-  constructor(readonly art:Library){}
+  constructor(art:Library){this.art=art}
   layout(c:C,w:number,h:number){
     if(this.view===w+'x'+h)return
     this.view=w+'x'+h
@@ -187,8 +188,10 @@ export class Article {
     const regular=Math.min(w,h*1.3688,small?h*1.23:w)
     // At 200% zoom in a short landscape window, leave space for the
     // month links. Return to the film aperture before the digit turns.
-    const compact=innerWidth<=550&&w/h>1.12&&t<.45
+    // Eleven months need that up to 640px, twelve up to 696px, see
+    // november.css and december.css.
     const months=document.getElementById('chapters')?.childElementCount??0
+    const compact=innerWidth<=(months>11?696:months>10?640:550)&&w/h>1.12&&t<.45
     const extra=innerWidth<=(months>8?400:355)?44:0
     const scale=w/innerWidth
     const settle=compact?(low?+(t<0):1-ease(0,.45,t)):0

@@ -8,7 +8,7 @@ import {type Ascent,surfaceTime} from './ascent.ts'
 import {observatoryFragment} from './observatory.ts'
 import {meniscus} from './breach.ts'
 import {smooth} from '../stage/math.ts'
-import {compile,type Step} from '../overture/shaders.ts'
+import {compile,proof,type Step} from '../overture/shaders.ts'
 
 type Uniforms=Record<string,T.IUniform>
 type Layer=T.Mesh<T.BufferGeometry,T.ShaderMaterial>
@@ -140,9 +140,11 @@ export class Optics{
   }
   *warm():Generator<Step>{
     const flat=[this.surface,this.room,this.dive,this.wave,this.vortex].map(s=>[s,this.identity] as const)
-    yield* compile(this.renderer,[...flat,...this.library.views])
+    const views=[...flat,...this.library.views]
+    yield* compile(this.renderer,views)
     this.renderer.initTexture(this.dome.glass.value)
     yield 'work'
+    yield* proof(this.renderer,views)
     this.hall(11.7)
   }
   tunnel(t:number){

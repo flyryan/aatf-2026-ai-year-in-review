@@ -1,15 +1,19 @@
-import type {Camera,Object3D,Scene,WebGLRenderer,WebGLRenderTarget} from 'three'
+import {Sphere,type BufferGeometry,type Camera,type Material,type Object3D,type Scene,type WebGLRenderer,type WebGLRenderTarget} from 'three'
 
 // WebGL work done during the scene before, a piece at a time. A step says
 // whether it did something or is waiting for the browser.
 export type Step='work'|'wait'
-type View=readonly [scene:Scene,camera:Camera,target?:WebGLRenderTarget]
-type Part=Object3D&{material:object}
+// A water surface can't be drawn into its own reflection: leave that part out.
+export type View=readonly [scene:Scene,camera:Camera,target?:WebGLRenderTarget,without?:Object3D]
+type Part=Object3D&{material:Material,geometry:BufferGeometry}
+const still=new Sphere()
 
 // Everything a scene can draw, each by itself, without what hangs on it.
-function parts(scene:Scene){
+// Three.js sorts see-through parts by the middle of their points, which it works
+// out once, at the first draw. That is left to the film's own first frame.
+function parts([scene,,,without]:View){
   const all:Part[]=[]
-  scene.traverse(o=>{if('material' in o)all.push(Object.create(o,{children:{value:[]},visible:{value:true},frustumCulled:{value:false}}))})
+  scene.traverse(o=>{if('material' in o&&o!==without)all.push(Object.create(o,{children:{value:[]},visible:{value:true},frustumCulled:{value:false},boundingSphere:{value:still}}))})
   return all
 }
 
@@ -18,8 +22,12 @@ function parts(scene:Scene){
 // Hand them over one a step, all before the first question: together they are
 // done in half the time.
 export function* compile(r:WebGLRenderer,views:readonly View[]):Generator<Step>{
-  for(const [scene,camera,target] of views){
-    for(const part of parts(scene)){
+  // Three.js asks the card one question of its own at the first picture. The
+  // answer takes as long as the work already waiting there, so ask it now.
+  r.capabilities.getMaxAnisotropy()
+  for(const view of views){
+    const [scene,camera,target]=view
+    for(const part of parts(view)){
       const known=r.info.programs?.length
       r.setRenderTarget(target??null)
       r.compile(part,camera,scene)
@@ -36,12 +44,13 @@ export function* compile(r:WebGLRenderer,views:readonly View[]):Generator<Step>{
 
 // A finished shader can still hold up the page at its first draw. Draw each
 // one once by itself, where the film draws it, before a frame needs them all.
-export function* proof(r:WebGLRenderer,views:readonly View[]):Generator<Step>{
-  for(const [scene,camera,target] of views){
-    const drawn=new Set<object>()
-    for(const part of parts(scene)){
-      if(drawn.has(part.material))continue
-      drawn.add(part.material)
+export function* proof(r:WebGLRenderer,views:readonly View[],kind:(part:Part)=>unknown=part=>part.material):Generator<Step>{
+  for(const view of views){
+    const [,camera,target]=view,drawn=new Set<unknown>()
+    for(const part of parts(view)){
+      const one=kind(part)
+      if(drawn.has(one))continue
+      drawn.add(one)
       r.setRenderTarget(target??null)
       r.render(part,camera)
       r.setRenderTarget(null)

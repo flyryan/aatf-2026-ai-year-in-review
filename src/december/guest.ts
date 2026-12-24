@@ -15,6 +15,7 @@ export class Guest{
   // The station only clears a last frame that was on the screen a moment ago.
   private carry=false
   private shown=0
+  private typeset=false
   private art:Art
   private make:Make
   constructor(art:Art,make:Make){this.art=art;this.make=make}
@@ -29,8 +30,9 @@ export class Guest{
   }
   ahead(t:number,w:number,h:number){
     this.settle(t)
-    if(t<at.opus-lead||t>=at.pretraining||!folio.every(k=>this.art[k]?.naturalWidth)||
-      !faces.every(f=>document.fonts.check(f)))return
+    if(t<at.opus-lead||t>=at.pretraining||!folio.every(k=>this.art[k]?.naturalWidth))return
+    // The first look at its typefaces takes long enough for a step of its own.
+    if(!this.typeset){this.typeset=faces.every(f=>document.fonts.check(f));return}
     this.prepare(w,h).prepareNext(Math.max(0,t-at.opus))
   }
   draw=({w,h,c,t,low}:Set)=>{

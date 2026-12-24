@@ -11,7 +11,7 @@ function card(){
   const log=[],card={ready:false,lost:false},programs=[],known=new Set()
   let target=null
   const renderer={
-    info:{programs},getContext:()=>({isContextLost:()=>card.lost}),setRenderTarget(to){target=to},
+    capabilities:{getMaxAnisotropy(){card.asked??=log.length}},info:{programs},getContext:()=>({isContextLost:()=>card.lost}),setRenderTarget(to){target=to},
     compile(part,eye,scene){
       assert.equal(target?.for??scene.name,scene.name)
       part.traverse(({material:m})=>{
@@ -20,7 +20,8 @@ function card(){
         const i=programs.push({isReady:()=>card.ready,getUniforms(){log.push('program '+i)},getAttributes(){}})-1
       })
     },
-    initTexture(t){log.push('picture '+t)},render(what){log.push((target?target.for+' ':'')+'render '+(what.material?.name||what.name))}
+    // Three.js sorts by a point it works out at the first draw, unless the thing has its own.
+    initTexture(t){log.push('picture '+t)},render(what){if(what.geometry&&!what.boundingSphere)what.geometry.computeBoundingSphere();log.push((target?target.for+' ':'')+'render '+(what.material?.name||what.name))}
   }
   return {log,renderer,card}
 }
@@ -41,6 +42,7 @@ test('A shader is only used once the browser has finished it',()=>{
   const {log,renderer,card:c}=card(),work=compile(renderer,[[set('sky'),'eye'],[set('sea'),'eye',{for:'sea'}]])
   steps({next:()=>log.length<2?work.next():{done:true}},log)
   assert.deepEqual(log,['compile sky','compile sea'])
+  assert.equal(c.asked,0)
   for(let i=0;i<20;i++)assert.equal(work.next().value,'wait')
   assert.equal(log.length,2)
   c.ready=true
@@ -71,12 +73,13 @@ test('The Thames and the glass stage do one thing at a time',()=>{
   let all=steps(Riverside.prototype.warm.call({renderer:river.renderer,scene:set('river'),camera:'eye',mirror:{for:'river'},images:['shore','belfry','wharf']}),river.log)
   assert.ok(all.every(s=>s.length<2))
   assert.deepEqual(river.log.filter(s=>s.startsWith('picture')),['picture shore','picture belfry','picture wharf'])
+  assert.deepEqual(river.log.slice(-2),['render river','river render river'])
   const glass=card();glass.card.ready=true
   all=steps(Optics.prototype.warm.call({renderer:glass.renderer,surface:set('surface'),room:set('room'),dive:set('dive'),wave:set('wave'),vortex:set('vortex'),
     library:{views:[[set('hall'),'eye'],[set('pool'),'eye']]},dome:{glass:{value:'dome'}},hall(t){glass.log.push('draw '+t)}}),glass.log)
   assert.ok(all.every(s=>s.length<2))
-  assert.equal(glass.log.at(-1),'draw 11.7')
-  assert.equal(glass.log.length,7+7+1+1)
+  assert.deepEqual(glass.log.slice(-8),[...['surface','room','dive','wave','vortex','hall','pool'].map(s=>'render '+s),'draw 11.7'])
+  assert.equal(glass.log.length,7+7+1+7+1)
 })
 
 test('One shader a step goes to the browser, however the set is built',()=>{
@@ -94,10 +97,11 @@ test('One shader a step goes to the browser, however the set is built',()=>{
 test('Each shader is drawn once where the film draws it, also a part that is still hidden',()=>{
   const {log,renderer}=card(),world=set('world',paint('wall'),paint('roof')),again=new Mesh(new PlaneGeometry(),world.children[0].material)
   world.children[1].visible=false;world.children[0].add(again)
-  const all=steps(proof(renderer,[[world,'eye'],[world,'eye',{for:'mirror'}]]),log)
-  assert.deepEqual(log,['render wall','render roof','mirror render wall','mirror render roof'])
+  const all=steps(proof(renderer,[[world,'eye'],[world,'eye',{for:'mirror'},world.children[1]]]),log)
+  assert.deepEqual(log,['render wall','render roof','mirror render wall'])
   assert.ok(all.every(s=>s.length<2))
   assert.equal(world.children[1].visible,false)
+  assert.ok(world.children.every(o=>o.geometry.boundingSphere===null&&o.boundingSphere===undefined))
 })
 
 test('The opening’s city is prepared one thing at a time',()=>{

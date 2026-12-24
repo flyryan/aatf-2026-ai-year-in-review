@@ -3,6 +3,7 @@ import {type Camera,InstancedMesh,Source,RedFormat,WebGLRenderer,PerspectiveCame
   Matrix4,Vector2,Vector3,Vector4,Color,NoBlending,type BufferGeometry,type Material,type Object3D} from 'three'
 import {mix,sat,rand} from '../stage/math.ts'
 import {type Art,bitmap as picture} from './art.ts'
+import {compile,proof,type Step,type View as Part} from '../overture/shaders.ts'
 import {world,paper,caster,lighting,type Paper,type World} from './paper.ts'
 import {Sheets,stock} from './kit.ts'
 import {Land,creases,drape,road,river,ribbon,ground,page,hill} from './land.ts'
@@ -150,6 +151,7 @@ export class Stage{
     this.land=new Land(stock(0x8fbb7c,0x2f6244))
     this.sheet=paper(u,{writing:scan.hill,scale:1/8.6,fold:.55,page:{verse:this.verse,at:verseAt,lines:this.verseRows}})
     this.sheets.push(new Mesh(this.land.geometry,this.sheet));this.add(this.sheets[0])
+    yield
     const under=new Sheets();under.board([[-page.w/2,-.05,page.d/2],[page.w/2,-.05,page.d/2],[page.w/2,-.05,-page.d/2],[-page.w/2,-.05,-page.d/2]],.03,stock(0xfbf0d4,0xfbf0d4))
     this.sheets.push(new Mesh(under.geometry(),ink.plain()),new Mesh(creases().geometry(),ink.plain()))
     this.add(this.sheets[1]);this.add(this.sheets[2],false)
@@ -198,6 +200,7 @@ export class Stage{
     yield
     this.roadway=paper(u,{writing:scan.hill,scale:1/7})
     this.strips=[new Mesh(ribbon(road,.95,.045,stock(0xefcd8c,0x96642c)).geometry(),this.roadway)]
+    yield
     this.water=paper(u,{writing:scan.water,scale:1/4.4})
     this.strips.push(new Mesh(ribbon(river,s=>1.7+.35*Math.sin(s*.5),.03,stock(0x4fa9bd,0xe4fbff)).geometry(),this.water))
     for(const m of this.strips)this.add(m,false)
@@ -537,45 +540,39 @@ export class Stage{
     scene.overrideMaterial=null
   }
   // Everything the first frame would otherwise stop for.
-  private compiling=0
-  private closing=false;
-  *warm():Generator<void>{
+  *warm():Generator<Step>{
+    const {renderer:r,cast}=this,scans=this.decode(),room='chosen' in this.u
+    const shade=(o:Mesh):Part=>{o.layers.enableAll();return [new Scene().add(o),this.sun,this.shadow]}
+    const views:Part[]=[[this.scene,this.camera,this.lens.stage],shade(new Mesh(this.sheets[1].geometry,cast)),
+      shade(new InstancedMesh(this.weather.drops.geometry,cast,1)),...this.lens.views]
+    // The scans come in while the browser compiles.
+    for(const step of compile(r,views)){if(step==='wait')scans.next();yield step}
+    yield* scans
+    this.plate.needsUpdate=true;r.initTexture(this.plate);yield 'work'
+    // The town is two hundred pieces of the same few papers: draw one of each.
+    const paper=(m:Material)=>(r.properties.get(m) as {currentProgram:{id:number}}).currentProgram.id
+    // The room's canvas is on the page already, so nothing is drawn on that.
+    yield* proof(r,views.filter(([,,to])=>to||!room),o=>[paper(o.material),...Object.keys(o.geometry.attributes)].join())
+    // Draw the light's view alone first, then the picture.
+    this.pose(20,false);this.backdrop.visible=this.desk.visible=false
+    this.scene.overrideMaterial=cast;r.setRenderTarget(this.shadow);r.render(this.scene,this.sun)
+    this.scene.overrideMaterial=null;this.backdrop.visible=this.desk.visible=true;r.setRenderTarget(null);yield 'work'
+  }
+  // Large scans are decoded off the page's own thread, right way up for GL.
+  private *decode():Generator<Step>{
     const {renderer:r}=this
-    // The browser compiles these on threads of its own.
-    const compile=(scene:Scene,camera:Camera,to:WebGLRenderTarget|null)=>{
-      this.compiling++;r.setRenderTarget(to)
-      r.compileAsync(scene,camera).catch(()=>{}).finally(()=>{if(!--this.compiling&&this.closing)this.dispose()})
-      r.setRenderTarget(null)
-    }
-    compile(this.scene,this.camera,this.lens.stage)
-    const shade=new Scene();shade.add(new Mesh(this.sheets[1].geometry,this.cast),new InstancedMesh(this.weather.drops.geometry,this.cast,1))
-    compile(shade,this.sun,this.shadow)
-    this.lens.compile(compile)
-    // Large scans are decoded off the page's own thread, right way up for GL.
     for(const t of this.textures){
       const scan=t.image
       if(!(scan instanceof HTMLImageElement))continue
       let bitmap:ImageBitmap|undefined|null
       picture(scan,{imageOrientation:'flipY'}).then(b=>{bitmap=b},()=>{bitmap=null})
-      while(bitmap===undefined)yield
+      while(bitmap===undefined)yield 'wait'
       if(bitmap){t.source=new Source(bitmap);t.flipY=false;t.needsUpdate=true}
-      r.initTexture(t);bitmap?.close();yield
+      r.initTexture(t);bitmap?.close();yield 'work'
     }
-    r.initTexture(this.verse)
-    while(this.compiling)yield
-    // Asking each program for its inputs waits for the card, so ask now.
-    for(const p of r.info.programs??[]){p.getUniforms();p.getAttributes();yield}
-    this.plate.needsUpdate=true;r.initTexture(this.plate);yield
-    // Draw the light's view alone first, then the picture.
-    this.pose(20,false);this.backdrop.visible=this.desk.visible=false
-    this.scene.overrideMaterial=this.cast;r.setRenderTarget(this.shadow);r.render(this.scene,this.sun)
-    this.scene.overrideMaterial=null;this.backdrop.visible=this.desk.visible=true;r.setRenderTarget(null);yield
+    r.initTexture(this.verse);yield 'work'
   }
-  // Shaders still being compiled are let through first, or three.js looks for
-  // them after they have gone.
   dispose(){
-    this.closing=true
-    if(this.compiling)return
     this.arrival?.dispose()
     const geometry=new Set<BufferGeometry>(),materials=new Set<Material>()
     this.scene.traverse(o=>{const m=o as Mesh;if(m.geometry)geometry.add(m.geometry);if(m.material)for(const k of [m.material].flat())materials.add(k)})

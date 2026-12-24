@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts'
+import {compile,proof,type Step} from '../overture/shaders.ts'
 import {type View,view,line} from './light.ts'
 import {type Art} from './art.ts'
 import {type Flight,flyby,tiles} from './causeway.ts'
@@ -58,7 +59,7 @@ export function align(c:T.PerspectiveCamera,v:View,g:Flight){
   c.updateMatrixWorld()
 }
 
-class Airborne{
+export class Airborne{
   private renderer:T.WebGLRenderer
   private mirror=new T.WebGLRenderTarget(1,1,{samples:0})
   private sundial=new T.WebGLRenderTarget(2048,2048,{depthTexture:new T.DepthTexture(2048,2048)})
@@ -101,13 +102,21 @@ class Airborne{
       this.bad=true
       console.error(gl.getProgramInfoLog(prog),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
     }
-    renderer.compile(this.world,this.camera)
   }
-  *upload(){
+  compile(){this.renderer.compile(this.world,this.camera)}
+  *upload():Generator<Step>{
     for(const mat of this.textures){
-      yield
+      yield 'work'
       this.renderer.initTexture(mat)
     }
+  }
+  // The city, its reflection and its shadow each have shaders of their own.
+  *warm():Generator<Step>{
+    const shadow=new T.Scene()
+    shadow.add(new T.Mesh(this.solid.geometry,this.shade))
+    const views=[[this.world,this.camera],[this.world,this.camera,this.mirror],[shadow,this.camera,this.sundial]] as const
+    yield* compile(this.renderer,views)
+    yield* proof(this.renderer,views)
   }
   render(c:C,v:View,t:number,pose:Flight){
     const {q,w,h}=v
@@ -158,7 +167,7 @@ class Airborne{
 export class Crossing{
   private city?:Airborne
   private plates?:HTMLCanvasElement
-  private construction?:Generator<void>
+  private construction?:Generator<Step|void>
   private warmed=false
   private art:Art
   constructor(art:Art){this.art=art}
@@ -170,7 +179,9 @@ export class Crossing{
     try{
       const geometry=inSteps ? (yield* bridgeSections()) : bridgeGeometry()
       this.city=new Airborne(this.art,gl,canvas,this.plates,geometry)
+      if(!inSteps)this.city.compile()
       yield* this.city.upload()
+      if(inSteps){yield 'work';yield* this.city.warm()}
     }catch(e){
       this.city?.dispose()
       this.city=undefined
@@ -184,8 +195,12 @@ export class Crossing{
     if(!this.plates)this.construction=this.build(inSteps)
     if(!this.construction)return
     const until=inSteps?performance.now()+4:Infinity
-    while(!this.construction.next().done){
-      if(inSteps&&performance.now()>=until)return
+    for(let step=this.construction.next();!step.done;step=this.construction.next()){
+      // What the card is given costs nothing here and holds up the page later:
+      // one piece a frame, whatever the clock says.
+      if(inSteps&&(step.value||performance.now()>=until))return
+      // Only the shaders are left. A frame that is due now waits for them itself.
+      if(step.value==='wait')break
     }
     this.construction=undefined
   }

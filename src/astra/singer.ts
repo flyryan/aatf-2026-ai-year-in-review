@@ -226,21 +226,27 @@ export class Singer{
   readonly swim=new Swim()
   readonly mesh:Mesh
   readonly uniforms
-  private bow:BowWave
-  private crown:Crown
-  private falls:Falls
-  private wake:Wake
-  private arcs:Arcs
-  private spray:Spray
+  private bow!:BowWave
+  private crown!:Crown
+  private falls!:Falls
+  private wake!:Wake
+  private arcs!:Arcs
+  private spray!:Spray
   constructor(stage:Stage){
     const uniforms=this.uniforms={...stage.uniforms,joints:{value:this.swim.bones},
       shoulders:{value:new Matrix4()},lid:{value:0},voice:{value:0},timbre:{value:new Vector2()}}
     this.mesh=new Mesh(singer(),new ShaderMaterial({uniforms,vertexShader,fragmentShader,side:DoubleSide}))
     this.mesh.frustumCulled=false
     stage.scene.add(this.mesh)
-    this.spray=new Spray(stage,skyCoat(this))
+  }
+  *dress(stage:Stage):Generator<void>{
+    const coat=skyCoat(this)
+    yield
+    this.spray=new Spray(stage,coat)
+    yield
     this.bow=new BowWave(stage,this.mesh.geometry)
     this.crown=new Crown(stage,this)
+    yield
     this.falls=new Falls(stage)
     this.arcs=new Arcs(stage)
     this.wake=new Wake(stage,this.falls.paths)

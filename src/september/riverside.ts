@@ -2,7 +2,7 @@ import * as T from 'three'
 import {bascule,type Panel} from './bascule.ts'
 import {dart,cameraAt,reflected} from './crossing.ts'
 import type {Art} from './art.ts'
-import {compile,type Step} from '../overture/shaders.ts'
+import {compile,proof,type Step} from '../overture/shaders.ts'
 
 function page(im:HTMLImageElement){
   const tex=new T.Texture(im)
@@ -218,8 +218,10 @@ export class Riverside{
     this.scene.add(this.bridge,this.glass)
   }
   *warm():Generator<Step>{
-    yield* compile(this.renderer,[[this.scene,this.camera],[this.scene,this.camera,this.mirror]])
+    const views=[[this.scene,this.camera],[this.scene,this.camera,this.mirror]] as const
+    yield* compile(this.renderer,views)
     for(const image of this.images){this.renderer.initTexture(image);yield 'work'}
+    yield* proof(this.renderer,views)
   }
   render(w:number,h:number,t:number){
     const r=this.renderer,canvas=r.domElement
