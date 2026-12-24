@@ -188,7 +188,8 @@ export function player(options:Options){
     if(idx!==cue) {
       cue=idx
       el.setAttribute('aria-label',cues[idx][1])
-      grab('caption').textContent=cues[idx][1]
+      // Work and Jet have no non-breaking hyphen, and nobody sees this line.
+      grab('caption').textContent=cues[idx][1].replaceAll('‑','-')
     }
   }
   function resize(){

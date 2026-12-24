@@ -57,9 +57,9 @@ export function throughGlass(c:C,layer:C,w:number,h:number,t:number){
 export const astrolabe=(w:number,h:number,t:number)=>at(dome(w,h,t),500,282)
 
 export const runs=[
-  {agent:'GPT‑5.6 Sol',count:1024,team:'1,024 agents',score:55.1,tone:cream},
-  {agent:'GPT‑6.1 Sol',count:1,team:'1 agent',score:56.2,tone:amber},
-  {agent:'GPT‑6.1 Sol',count:32,team:'32 agents',score:79.6,tone:mint},
+  {agent:'GPT-5.6 Sol',count:1024,team:'1,024 agents',score:55.1,tone:cream},
+  {agent:'GPT-6.1 Sol',count:1,team:'1 agent',score:56.2,tone:amber},
+  {agent:'GPT-6.1 Sol',count:32,team:'32 agents',score:79.6,tone:mint},
 ]
 // The first run fills by 157.47. At the chime the gold point crosses
 // the 55.1% reference. Subsequent chord tones introduce the 32-agent run.

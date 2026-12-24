@@ -60,6 +60,7 @@ button svg{display:block}
 #notes :focus-visible{outline-color:#bf321e}
 #close{position:absolute;top:14px;right:14px}
 .sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#caption{font-family:Work,Jet,sans-serif}
 @media(hover:hover){
   #start:hover .seal{transform:scale(1.1);background:#fff0c5}
   #bar button:hover,#modes button:hover{color:var(--honey)}

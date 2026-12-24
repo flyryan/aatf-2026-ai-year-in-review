@@ -53,7 +53,8 @@ export function type(c:C,txt:string,x:number,y:number,size:number,color:string,f
   if(c.globalAlpha<.001)return
   c.save()
   c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic'
-  c.font=font.replace(' ', ' '+size+'px ')+', sans-serif'
+  // Jet carries the few signs that Gotham and Work lack.
+  c.font=font.replace(' ', ' '+size+'px ')+', Jet, sans-serif'
   if(limit && c.measureText(txt).width>limit)c.fillText(txt,x,y,limit)
   else c.fillText(txt,x,y)
   c.restore()

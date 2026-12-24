@@ -12,7 +12,7 @@ function measure(c:C,text:string,font:string){
   const key=font+text
   let size=metric.get(key)
   if(!size){
-    c.font=font.replace(' ',' 100px ')+',sans-serif'
+    c.font=font.replace(' ',' 100px ')+',Jet,sans-serif'
     size=c.measureText(text).width/100
     if(document.fonts.status==='loaded')metric.set(key,size)
   }
@@ -28,7 +28,8 @@ function layout(c:C,w:number,h:number,title:Title){
   const rows=[title.stamp,...title.lines].map((s,i)=>{
     const stamp=!i,gold=s.startsWith('*'),p=s.startsWith('+')
     if(p)small=true
-    const text=s.replace(/^[+*]/,'')
+    // Gotham has no non-breaking hyphen, and a canvas never breaks a line.
+    const text=s.replace(/^[+*]/,'').replaceAll('‑','-')
     const k=stamp?(tall?.68:.607):gold?(small?1.016:1.122):small?.76:1
     const font=stamp?'600 Jet':gold?'900 Gotham':'700 Gotham'
     em=Math.min(em,limit/(k*measure(c,text,font)))
