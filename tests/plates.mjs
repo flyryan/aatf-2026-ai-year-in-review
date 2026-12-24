@@ -69,3 +69,21 @@ test('A direct seek or unsupported decoder falls back to the original image with
   assert.equal(source(watch),jobs[1].bitmap)
   update(16)
 })
+
+test('Two shots that overlap on one plate leave no copy behind',async()=>{
+  const {load,jobs}=decoder(),river={},folio={}
+  const update=ahead([[10,20,river],[19,30,folio,river]],load)
+  for(let t=6;t<19.5;t+=.1){update(t);for(const job of jobs)await job.ready()}
+  const copies=jobs.filter(j=>j.image===river).map(j=>j.bitmap)
+  assert.deepEqual(copies.map(b=>!!b.closed),[true,false])
+  assert.equal(source(river),copies[1])
+  // The end of the first shot takes the second one's copy too. It then draws
+  // from the loaded picture, which is how these shots have always looked.
+  update(20)
+  assert.ok(copies[1].closed)
+  assert.equal(source(river),river)
+  update(25)
+  assert.equal(source(river),river)
+  update(30)
+  assert.ok(jobs.every(j=>j.bitmap.closed))
+})

@@ -1,5 +1,6 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
 import type {Footage} from './footage.ts'
+import {screenKeeper} from './awake.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -98,6 +99,14 @@ export function player(options:Options){
     })
     for(const event of ['playing','pause','ended','error'])audio.addEventListener(event,clearAudio)
   }
+  // A call, unplugged headphones or a headset button can stop the sound, and
+  // start it again. The picture goes with it. Loading a scene is no such stop.
+  for(const event of ['pause','play'])audio.addEventListener(event,()=>{
+    if(poster||buffering||audio.ended||audio.error||audio.paused!==playing)return
+    if(playing||!document.querySelector('dialog[open]'))toggle()
+    if(!playing)audio.pause()
+  })
+  const keepAwake=screenKeeper()
   function mute(){
     muted=!muted;audio.muted=muted
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
@@ -124,6 +133,7 @@ export function player(options:Options){
     if(ended&&(focused===button('play')||focused===button('again')))button('replay').focus()
     if(!ended&&focused===button('replay'))button('play').focus()
     if(!playing)showControls()
+    keepAwake(playing)
   }
   const label=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
   function position(at:number){
@@ -135,29 +145,44 @@ export function player(options:Options){
       last=sec
     }
   }
+  // A picture that can't be drawn only costs its own frame. Close whatever
+  // it left open, or its clip and camera would stay on every frame after it.
+  const faults=new Set<string>()
+  function attempt(draw:()=>void){
+    try{draw()}catch(error){
+      const c=el.getContext('2d')
+      for(let i=0;c&&i<64;i++)c.restore()
+      if(faults.has(String(error)))return
+      faults.add(String(error))
+      console.error('Skipped a frame at '+label(time),error)
+    }
+  }
   function render(){
     if(!film||starting||preview!==undefined)return
     if(poster){
       if(!coverReady)return
       still?.classList.remove('waiting')
-      film.frameAt(reduced?-1:-1-performance.now()/1000,reduced)
+      attempt(()=>film!.frameAt(reduced?-1:-1-performance.now()/1000,reduced))
       return
     }
     position(time)
     if(buffering)return
     still?.classList.remove('waiting')
-    if(excerpt){
-      if(reduced)excerpt.clip.pause()
-      else excerpt.clip.sync(time-excerpt.at,playing,render)
-    }
-    film.frameAt(time,reduced)
+    attempt(()=>{
+      if(excerpt){
+        if(reduced)excerpt.clip.pause()
+        else excerpt.clip.sync(time-excerpt.at,playing,render)
+      }
+      film!.frameAt(time,reduced)
+    })
     // A link can ask for a hair less than a cut. The picture rounds up too.
     let idx=cues.length-1
     while(idx>0&&cues[idx][0]>time+5e-4)idx--
     if(idx!==cue) {
       cue=idx
       el.setAttribute('aria-label',cues[idx][1])
-      grab('caption').textContent=cues[idx][1]
+      // Work and Jet have no non-breaking hyphen, and nobody sees this line.
+      grab('caption').textContent=cues[idx][1].replaceAll('‑','-')
     }
   }
   function resize(){
@@ -198,10 +223,15 @@ export function player(options:Options){
     },160)
   }
   function tick(now:number){
+    if(!poster&&!playing)return
+    // Ask for the next frame before drawing this one. A pause, a wait for
+    // art and the end of the film all cancel it.
+    frame=requestAnimationFrame(tick)
     if(poster){
+      // The first scenes come while the cover stands, or Play would run into them.
+      if(streaming&&coverReady)prefetch(0)
       if(!reduced&&!document.hidden&&now-last>1000/30){render();last=now}
-      frame=requestAnimationFrame(tick)
-    }else if(playing){
+    }else{
       // The music is the clock. Seeking to a wall clock on every late frame
       // can continually restart WebKit's decoder before it produces any audio.
       if(audio.ended){
@@ -218,10 +248,9 @@ export function player(options:Options){
         prefetch(time,lookAhead)
       }
       render()
-      film?.prepareNext?.(time)
+      attempt(()=>film?.prepareNext?.(time))
       if(time>=length){pause();return}
       if(now>hiddenAt)document.body.classList.add('away')
-      frame=requestAnimationFrame(tick)
     }
   }
   // On a cold seek, hold the last complete frame and the music at the
@@ -280,6 +309,7 @@ export function player(options:Options){
       message('Sound unavailable. Playback will continue silently.')
     })
     epoch=performance.now()-time*1000
+    cancelAnimationFrame(frame)
     frame=requestAnimationFrame(tick)
   }
   let replayAt=options.startAt??0

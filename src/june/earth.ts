@@ -81,14 +81,16 @@ function grid(c:C,turn:number){
 function ports(c:C,turn:number,alarm:number){
   // Distribute the etched points over land with an equal-area sequence.
   // Their longitudes rotate with the coastline, including at the limb.
+  const dots=[new Path2D(),new Path2D()]
   for(let i=1;i<1840;i++){
     const a=mod(i*137.507764-turn+180,360)-180
     if(a< -90||a>90)continue
     const y=radius*(i/920-1),x=Math.sqrt(radius**2-y*y)*Math.sin(rad*a)
     const size=.45+1.04*rand(i*11.232)
-    c.fillStyle=i%5===0?'#efffc6c6':'#b2f8d379'
-    c.fillRect(x-.5*size,y-.5*size,size,size)
+    dots[+(i%5===0)].rect(x-.5*size,y-.5*size,size,size)
   }
+  c.fillStyle='#b2f8d379';c.fill(dots[0])
+  c.fillStyle='#efffc6c6';c.fill(dots[1])
   c.save();c.globalCompositeOperation='screen'
   const cities:Point[]=[[12.48,41.89],[2.3,48.87],[38.7,9.03],[10.51,59.9],[28.97,41],[31.23,30],[100.5,13.8],
     [-122.4,37.7],[-99.1,19.4],[-43,-22.9],[-3.71,40.42],[121.51,25.04],[139.7,35.68],[116.4,39.91],

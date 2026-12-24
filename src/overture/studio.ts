@@ -64,7 +64,9 @@ function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,ph
 export class Studio {
   private reflection=sheet(320,384)
   private requested?:HTMLImageElement
-  constructor(private p:Paints,private page:Paper){}
+  private p:Paints
+  private page:Paper
+  constructor(p:Paints,page:Paper){this.p=p;this.page=page}
   backdrop(aspect:number){
     return aspect<1.12?this.p['studio-phone']:this.p.studio
   }

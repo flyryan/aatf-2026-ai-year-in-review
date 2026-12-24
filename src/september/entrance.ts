@@ -1,4 +1,4 @@
-import {type C,TAU,ease,windowed,oval,spot,tint,paint,mix,pulse} from '../overture/paint.ts'
+import {type C,TAU,ease,windowed,oval,sheet,spot,tint,paint,mix,pulse,safari} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {travel} from './camera.ts'
 import {water} from './light.ts'
@@ -42,12 +42,26 @@ void main(){
   gl_FragColor=vec4(col,1.);
 }`
 
-export function star(c:C,x:number,y:number,r:number,rotation=0){
+// Where light is added, Safari takes up to forty times as long over a
+// gradient as over a picture of it. Paint each glow once there.
+const glows=new Map<string,HTMLCanvasElement>()
+function glow(c:C,x:number,y:number,rx:number,ry:number,...colors:string[]){
+  if(!safari){spot(c,x,y,rx,ry,...colors);return}
+  const kind=colors.join()
+  let picture=glows.get(kind)
+  if(!picture){
+    const s=sheet(512,512)
+    spot(s,256,256,256,256,...colors)
+    glows.set(kind,picture=s.canvas)
+  }
+  c.drawImage(picture,x-rx,y-ry,2*rx,2*ry)
+}
+export function star(c:C,x:number,y:number,r:number,rotation=0,shine=spot){
   if(r<.02)return
   c.save();c.translate(x,y);c.rotate(rotation)
   c.scale(r,r)
   c.globalCompositeOperation='lighter'
-  spot(c,0,0,2.4,2.4,'#ffca8adc','#fd922532','#f6790700')
+  shine(c,0,0,2.4,2.4,'#ffca8adc','#fd922532','#f6790700')
   paint(c,'M0-1.62Q.08-.1 1.14 0Q.08.07 0 1.62Q-.08.1-1.14 0Q-.06-.1 0-1.62Z','#fff5c9')
   oval(c,0,0,.223,.21,'#fffbea')
   c.restore()
@@ -81,7 +95,8 @@ export function center(t:number,w:number,h:number){
 
 // A single reflection falls back into the glass. Only the part under the
 // meniscus opens up. At full frame we can draw directly in camera pixels.
-export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,tunnel:()=>void){
+export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
+  tunnel:(right:boolean,bottom:boolean)=>void){
   const u=travel(t,[[0,16.43],[1.93,17.78],[3.07,18.71],[4.38,20.34],[5.4,21.18]])
   const approach=reduced?0:ease(3.62,5.08,t)
   room.draw(c,w,h,u,reduced,undefined,{approach,surface:g=>{
@@ -94,7 +109,7 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
     g.globalAlpha*=k
     g.globalCompositeOperation='screen'
     spot(g,x,y,24+touch*29,21+touch*28,'#fff9bf','#feb13142','#ffa63700')
-    star(g,x,y,5.2+5.7*touch+t*.956,t*.52)
+    star(g,x,y,5.2+5.7*touch+t*.956,t*.52,glow)
     spot(g,x,58,11,1.1+fall*2.1,'#ffd868a5','#ea913e00')
     g.restore()
     for(let n=0;n<4;n++){
@@ -119,13 +134,14 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
       const [cx,cy]=center(t,w,h)
       const k=.34+.66*approach
       const left=mix(z.x,cx,approach),top=mix(z.y,cy,approach)
-      // Boundaries always stay inside the drawn portion of the tunnel.
       const sx=Math.max(k,Math.min(1,1.22*55.4*m.a/Math.min(cx,w-cx)))
       const sy=Math.max(k*.42,Math.min(1,1.16*9.29*m.a/Math.min(cy,h-cy)))
       g.translate(left,top)
       g.scale(sx,sy)
       g.translate(-cx,-cy)
-      tunnel()
+      // The water reaches full size before its middle is in place, so near the
+      // end the opening looks past its right and bottom edges.
+      tunnel(left+sx*(w-cx)<Math.min(w,z.x+55.4*m.a),top+sy*(h-cy)<Math.min(h,z.y+9.29*m.a))
       g.restore()
       g.translate(0,58);g.scale(1,.168)
       g.globalAlpha*=entry*(1-ease(4.31,4.93,t))
@@ -149,11 +165,20 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
   }})
 }
 
-export function current(c:C,w:number,h:number,t:number,water?:HTMLCanvasElement){
+export function current(c:C,w:number,h:number,t:number,water?:HTMLCanvasElement,right=false,bottom=false){
   const [cx,cy]=center(t,w,h),m=Math.min(w,h)
-  if(water)c.drawImage(water,0,0,w,h)
-  else{
-    c.fillStyle='#061d2b';c.fillRect(0,0,w,h)
+  if(water){
+    // Past an edge the water goes on as its own mirror image. The picture
+    // itself lies on top, two pixels over the joint.
+    for(const [x,y] of [[right&&bottom,right&&bottom],[right,false],[false,bottom]])if(x||y){
+      c.save()
+      c.translate(x?2*w-2:0,y?2*h-2:0);c.scale(x?-1:1,y?-1:1)
+      c.drawImage(water,0,0,w,h)
+      c.restore()
+    }
+    c.drawImage(water,0,0,w,h)
+  }else{
+    c.fillStyle='#061d2b';c.fillRect(0,0,right?1.2*w:w,bottom?1.2*h:h)
     for(let j=0;j<54;j++){
       c.beginPath()
       for(let i=0;i<80;i++){
@@ -180,7 +205,7 @@ export function current(c:C,w:number,h:number,t:number,water?:HTMLCanvasElement)
     c.save();c.globalAlpha*=alpha*(.26+.54*rand(133+i));c.translate(x,y);c.rotate(a-.65*(1-life))
     c.globalCompositeOperation='lighter'
     const hot=rand(i*25.9)>.29
-    spot(c,0,0,size*4,size*3.1,hot?'#ff992778':'#7ae8ee5b','#ff7b1600')
+    glow(c,0,0,size*4,size*3.1,hot?'#ff992778':'#7ae8ee5b','#ff7b1600')
     oval(c,0,0,size*(.61+.39*life),size*.29,hot?'#ffedac':'#bbf7ff')
     c.restore()
   }

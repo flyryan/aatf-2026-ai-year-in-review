@@ -7,6 +7,8 @@ import type {Art} from './art.ts'
 import {cameraAt,dart,paperInView,wing} from './crossing.ts'
 import {CanvasRiver} from './canvas-river.ts'
 import {Riverside} from './riverside.ts'
+import type {PaintBreak} from '../overture/stream.ts'
+import {slowly} from '../overture/shaders.ts'
 
 const camera=new PerspectiveCamera()
 const tip=new Vector3()
@@ -52,18 +54,17 @@ function courier(c:C,w:number,h:number,t:number){
 
 let world:Riverside|undefined
 let software:CanvasRiver|undefined
+let ready:Promise<void>|undefined
 export function releaseThames(){
-  world?.dispose();world=undefined
+  world?.dispose();world=ready=undefined
   software=undefined
 }
-export function prepareThames(a:Art){
+function open(a:Art){
   if(world||software)return
   const canvas=document.createElement('canvas')
   const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true})
   if(gl)try{
-    world=new Riverside(canvas,gl,a)
-    world.warm()
-    const here=world
+    const here=world=new Riverside(canvas,gl,a)
     canvas.addEventListener('webglcontextlost',()=>{
       if(world===here){releaseThames();software=new CanvasRiver()}
     },{once:true})
@@ -71,8 +72,14 @@ export function prepareThames(a:Art){
   }catch{world?.dispose();world=undefined}
   software=new CanvasRiver()
 }
+// Three scenes ask for this. The first one does the work.
+export function prepareThames(a:Art,pause?:PaintBreak){
+  open(a)
+  const here=world
+  return ready??=here&&slowly(here.warm(),pause,()=>world===here)
+}
 export function londonView(c:C,w:number,h:number,t:number,a:Art,low:boolean){
-  prepareThames(a)
+  open(a)
   if(world)c.drawImage(world.render(w,h,t),0,0)
   else software!.render(c,w,h,t,a)
   courier(c,w,h,t)

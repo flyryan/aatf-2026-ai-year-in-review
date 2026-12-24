@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import sharp from 'sharp'
 import {banks,onPanel,toggle} from '../src/june/relay.ts'
 import {bench,stations,joint,rigAt,dieHeight,pinLength,insert,sharedCode,socket} from '../src/june/pins.ts'
-import {capitals,spin,project,radius} from '../src/june/earth.ts'
+import {capitals,spin,project,radius,earth} from '../src/june/earth.ts'
 import {patches,tileAt} from '../src/june/shell.ts'
 import {recording,decoded,sentenceLayout,windmillTime} from '../src/june/recording.ts'
 import {june,length,starts,cues,stationDistance,departDistance,railCuts,railAt,onFilm,deskAt,onDesk,yardCues,driver,
@@ -22,7 +22,7 @@ import {sewingAt} from '../src/june/seam.ts'
 import {windowAt} from '../src/june/window.ts'
 import {pins} from '../src/june/package.ts'
 import {cels} from '../src/june/art.ts'
-import {carry,coaches,depth,frontAt,lamps,noseAt,own,pitch,project as onGround,steam,sunAt,trackAt,turnAt,yardCamera} from '../src/june/yard.ts'
+import {carry,coaches,depth,frontAt,lamps,noseAt,own,pitch,project as onGround,steam,sunAt,trackAt,turnAt,yard,yardCamera} from '../src/june/yard.ts'
 
 const read=p=>readFileSync(p,'utf8')
 const close=(a,b,margin=1e-7)=>assert.ok(Math.abs(a-b)<=margin,a+' vs '+b)
@@ -168,6 +168,30 @@ test('The lantern on the footbridge follows the lamps beside the train and clear
   assert.ok(beside.length>40)
   assert.ok(yardCues.lamp>Math.max(...beside.map(l=>l.turn)))
   assert.ok(noseAt(yardCues.lamp)>11&&yardCues.lamp<yardCues.last&&yardCues.last<yardCues.steam)
+})
+
+// Safari draws a sheared strip twenty times slower when it starts or ends inside a pixel.
+test('The train is cut from its paintings on whole pixels, without a gap',()=>{
+  const strips=[],before=[globalThis.document,globalThis.Path2D]
+  const context=canvas=>new Proxy({canvas,globalAlpha:1,drawImage(...a){if(a.length===9&&/engine|coach/.test(a[0].name))strips.push(a)}},
+    {get:(o,k)=>k in o?o[k]:()=>({addColorStop(){}})})
+  globalThis.document={createElement(){const el={};const c=context(el);el.getContext=()=>c;return el}}
+  globalThis.Path2D=class{constructor(){return new Proxy(this,{get:()=>()=>{}})}}
+  try{
+    const art=Object.fromEntries(cels.map(name=>[name,{name,width:1062,height:887}]))
+    for(const [w,h] of [[390,844],[1920,1080]])for(let t=yardCues.from;t<yardCues.steam;t+=.31){
+      strips.length=0
+      yard(context({width:w,height:h}),w,h,t,false,art)
+      let last
+      for(const [im,x,,width,,to,,shown] of strips){
+        assert.ok(Number.isInteger(x)&&Number.isInteger(width)&&width>0&&x+width<=im.width,t+': '+x+' '+width)
+        assert.equal(shown,width)
+        if(last?.im===im&&x>last.x)assert.ok(x<last.x+last.width&&to-last.to===x-last.x,t+': gap before '+x)
+        last={im,x,width,to}
+      }
+      if(t>yardCues.bar&&t<yardCues.last)assert.ok(strips.length>9,w+' '+t)
+    }
+  }finally{[globalThis.document,globalThis.Path2D]=before}
 })
 
 test('The train crosses the yard at one speed with the new gauge laid ahead of it',()=>{
@@ -499,5 +523,22 @@ test('The yard’s paintings keep their briefs, and its layers fit the camera th
     if(plates[name])assert.deepEqual([width,height],[2560,plates[name]])
     // Only the three skies fill their frame. The rest are cut out.
     assert.equal(hasAlpha,!/dawn|noon|dusk/.test(name),name)
+  }
+})
+
+// Nine hundred dots, one by one under the outline of the land, cost Safari
+// more than the rest of the scene together.
+test('The dots on the globe are laid down in one go for each colour',t=>{
+  const previous={document:globalThis.document,Path2D:globalThis.Path2D}
+  t.after(()=>{for(const [k,v] of Object.entries(previous))if(v===undefined)delete globalThis[k];else globalThis[k]=v})
+  globalThis.Path2D=class{dots=0;rect(){this.dots++}moveTo(){}lineTo(){}closePath(){}ellipse(){}bezierCurveTo(){}}
+  const pen=seen=>new Proxy({globalAlpha:1,canvas:{}},{get:(o,k)=>k in o?o[k]:(...a)=>{seen?.(k,a);return k.startsWith('create')?{addColorStop(){}}:undefined}})
+  globalThis.document={createElement:()=>({getContext:()=>pen()})}
+  for(const time of [80,82,90]){
+    let single=0;const together=[]
+    earth(pen((k,[path])=>{if(k==='fillRect')single++;if(k==='fill'&&path?.dots)together.push(path.dots)}),time)
+    assert.ok(single<60,single+' rectangles')
+    assert.equal(together.length,2)
+    assert.ok(together[0]+together[1]>800)
   }
 })

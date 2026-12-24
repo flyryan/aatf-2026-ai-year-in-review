@@ -53,10 +53,35 @@ export function type(c:C,txt:string,x:number,y:number,size:number,color:string,f
   if(c.globalAlpha<.001)return
   c.save()
   c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic'
-  c.font=font.replace(' ', ' '+size+'px ')+', sans-serif'
+  // Jet carries the few signs that Gotham and Work lack.
+  c.font=font.replace(' ', ' '+size+'px ')+', Jet, sans-serif'
   if(limit && c.measureText(txt).width>limit)c.fillText(txt,x,y,limit)
   else c.fillText(txt,x,y)
   c.restore()
+}
+// Asked for the finer scaling, Safari makes a new smaller copy for every call,
+// a fifth of a millisecond each. Halve a picture that is drawn many times a
+// frame once, and draw plainly from the copy nearest to the size shown.
+type Picture=HTMLImageElement|HTMLCanvasElement
+export const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
+const copies=new WeakMap<Picture,Picture[]>()
+function halved(im:Picture,times:number){
+  const list=copies.get(im)??[im]
+  while(list.length<=times){
+    const last=list[list.length-1],c=sheet(Math.max(1,last.width>>1),Math.max(1,last.height>>1))
+    c.drawImage(last,0,0,c.canvas.width,c.canvas.height)
+    list.push(c.canvas)
+  }
+  copies.set(im,list)
+  return list[times]
+}
+export function scaled(c:C,im:Picture,sx:number,sy:number,sw:number,sh:number,x:number,y:number,w:number,h:number){
+  if(!safari||c.imageSmoothingQuality!=='medium'){c.drawImage(im,sx,sy,sw,sh,x,y,w,h);return}
+  const m=c.getTransform(),shrinks=sw*sh/Math.abs(w*h*(m.a*m.d-m.b*m.c))
+  const small=halved(im,Math.max(0,Math.min(8,Math.round(Math.log2(shrinks)/2)))),k=small.width/im.width
+  c.imageSmoothingQuality='low'
+  c.drawImage(small,sx*k,sy*k,sw*k,sh*k,x,y,w,h)
+  c.imageSmoothingQuality='medium'
 }
 export function cover(c:C,im:HTMLImageElement|HTMLCanvasElement,w:number,h:number,x=.5,y=.5){
   const k=Math.max(w/im.width,h/im.height)

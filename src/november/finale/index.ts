@@ -2,6 +2,7 @@ import {lab} from './lab.ts'
 import {dates} from './calendar.ts'
 import {order} from './delivery.ts'
 import {den} from './den.ts'
+import {sheets} from './course.ts'
 import {proof} from './proof.ts'
 import {orbit} from './orbit.ts'
 import {type Shot,foley,ease,dissolve} from './stage.ts'
@@ -61,6 +62,7 @@ export const drawFinale:Shot=(c,w,h,time,a,low)=>{
   layer=undefined
   if(t>301.1&&t<=insert.at)proof(c,w,h,t,a)
   if(t>insert.at&&t<324.47)den(c,w,h,t,a)
+  else sheets.meadow=sheets.tube=undefined
   if(t>323.71&&t<328.46)order(c,w,h,t,a)
   if(t>327.81&&t<334.64)dissolve(c,ease(327.81,328.45,t),()=>dates(c,w,h,t,a))
   if(t>333.68)lab(c,w,h,t,a)

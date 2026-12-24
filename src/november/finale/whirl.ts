@@ -101,6 +101,9 @@ export function whirl(c:C,w:number,h:number,t:number){
   if(coverage===0){c.restore();return}
   c.globalAlpha=gain*(.118+.073*core)
   halo(c,x,y,diam*.53,diam*.45)
+  // Light adds up in any order. Safari is quicker with all the lamps first
+  // and all the trails after them than with the two by turns.
+  const trails:(()=>void)[]=[]
   for(const s of seeds){
     const life=(s.start+pose.clock/s.speed)%1
     const pos=travel(s.n,life)
@@ -123,24 +126,27 @@ export function whirl(c:C,w:number,h:number,t:number){
     c.drawImage(hot?gold:amber,X-width,Y-width,2*width,2*width)
     if(s.fire>.942&&flash>.6)sparkle(c,X,Y,r*flash*.76,.21*t+s.shift)
     if(!s.exposure||spread>.87||diam<18)continue
-    const pen=diam*(.00085+.00188*s.shine)
-    c.strokeStyle=hot?'#ffd382':'#ff9a42'
-    c.lineWidth=Math.max(.64,pen)
-    c.globalAlpha=sat(pow*(1-spread)*Math.min(1,pen)*(.306+.439*s.shine))
-    c.beginPath();c.moveTo(X,Y)
-    for(let j=1;j<=12;j++){
-      const shift=s.exposure*j/(10*s.speed)
-      if(shift>=life)break
-      const u=travel(s.n,life-shift)
-      const q=project(s.n,u,s.shift)
-      const X2=x+mix(radius*q.x,px*k,spread),Y2=y+mix(-radius*q.y,py*k,spread)
-      c.lineTo(X2,Y2)
-      if(j%4===0){
-        c.stroke();c.beginPath();c.moveTo(X2,Y2)
-        c.globalAlpha*=.53
+    trails.push(()=>{
+      const pen=diam*(.00085+.00188*s.shine)
+      c.strokeStyle=hot?'#ffd382':'#ff9a42'
+      c.lineWidth=Math.max(.64,pen)
+      c.globalAlpha=sat(pow*(1-spread)*Math.min(1,pen)*(.306+.439*s.shine))
+      c.beginPath();c.moveTo(X,Y)
+      for(let j=1;j<=12;j++){
+        const shift=s.exposure*j/(10*s.speed)
+        if(shift>=life)break
+        const u=travel(s.n,life-shift)
+        const q=project(s.n,u,s.shift)
+        const X2=x+mix(radius*q.x,px*k,spread),Y2=y+mix(-radius*q.y,py*k,spread)
+        c.lineTo(X2,Y2)
+        if(j%4===0){
+          c.stroke();c.beginPath();c.moveTo(X2,Y2)
+          c.globalAlpha*=.53
+        }
       }
-    }
-    c.stroke()
+      c.stroke()
+    })
   }
+  for(const draw of trails)draw()
   c.restore()
 }

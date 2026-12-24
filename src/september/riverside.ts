@@ -2,6 +2,7 @@ import * as T from 'three'
 import {bascule,type Panel} from './bascule.ts'
 import {dart,cameraAt,reflected} from './crossing.ts'
 import type {Art} from './art.ts'
+import {compile,type Step} from '../overture/shaders.ts'
 
 function page(im:HTMLImageElement){
   const tex=new T.Texture(im)
@@ -216,9 +217,9 @@ export class Riverside{
     this.glass=screen(this.values)
     this.scene.add(this.bridge,this.glass)
   }
-  warm(){
-    this.renderer.compile(this.scene,this.camera)
-    for(const image of this.images)this.renderer.initTexture(image)
+  *warm():Generator<Step>{
+    yield* compile(this.renderer,[[this.scene,this.camera],[this.scene,this.camera,this.mirror]])
+    for(const image of this.images){this.renderer.initTexture(image);yield 'work'}
   }
   render(w:number,h:number,t:number){
     const r=this.renderer,canvas=r.domElement

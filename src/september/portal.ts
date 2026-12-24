@@ -203,9 +203,7 @@ export class Portal{
     this.u.pixels.value=h
     for(const part of this.floor)part.visible=t>start
   }
-  warm(renderer:T.WebGLRenderer){
-    renderer.compile(this.pool,this.eye)
-  }
+  get view(){return [this.pool,this.eye] as const}
   draw(renderer:T.WebGLRenderer,t:number,w:number,h:number){
     this.prepare(t,h)
     passageCamera(this.eye,t,w,h)

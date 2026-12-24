@@ -92,3 +92,62 @@ test('a phone refusing muted play keeps the last picture between manual decodes'
   v.readyState=1
   assert.equal(clip.frame('poster',false),'poster')
 })
+
+test('a capture waits for the picture of its seek, and for a browser that reports none only briefly',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']})
+  let looks=[]
+  const v=Object.assign(new EventTarget(),{
+    readyState:2,currentTime:0,paused:true,pause(){},currentSrc:'film/clip.mp4',
+    requestVideoFrameCallback(look){looks.push(look)}
+  })
+  // A browser calls each request once, for the picture it has just put up.
+  const show=frame=>{const now=looks;looks=[];for(const look of now)look(0,{mediaTime:frame/25})}
+  const pass=async()=>{for(let i=0;i<5;i++)await Promise.resolve()}
+  const begin=async time=>{
+    const it={state:'waiting'}
+    it.done=clip.capture(time).then(()=>{it.state='done'},e=>{it.state=e.message})
+    await pass()
+    return it
+  }
+  globalThis.document={createElement:()=>v}
+  globalThis.window={setTimeout:(...a)=>setTimeout(...a)}
+  t.after(()=>{delete globalThis.window;delete globalThis.document})
+  const clip=new Footage('film/clip.mp4',25,218),ready=clip.prepare()
+  v.dispatchEvent(new Event('loadeddata'))
+  await ready
+
+  const late=await begin(3.28)
+  assert.equal(v.currentTime,82.5/25)
+  v.dispatchEvent(new Event('seeked'));await pass()
+  assert.equal(late.state,'waiting','the seek alone is not enough')
+  show(57);await pass()
+  assert.equal(late.state,'waiting','nor is the picture of the seek before')
+  show(82);await pass()
+  assert.equal(late.state,'done','the right picture ends the wait at once')
+  assert.equal(looks.length,0,'and nothing goes on looking')
+
+  const early=await begin(4)
+  show(100);await pass()
+  assert.equal(early.state,'waiting','a picture does not stand in for the seek')
+  v.dispatchEvent(new Event('seeked'));await pass()
+  assert.equal(early.state,'done')
+
+  const never=await begin(5)
+  t.mock.timers.tick(4900)
+  v.dispatchEvent(new Event('seeked'));await pass()
+  assert.equal(never.state,'waiting')
+  t.mock.timers.tick(999);await pass()
+  assert.equal(never.state,'waiting','the five seconds were for the seek')
+  t.mock.timers.tick(1);await pass()
+  assert.equal(never.state,'done','no report is no failure')
+  show(125)
+  assert.equal(looks.length,0)
+
+  const stuck=await begin(6)
+  t.mock.timers.tick(4999);await pass()
+  assert.equal(stuck.state,'waiting')
+  t.mock.timers.tick(1);await pass()
+  assert.match(stuck.state,/Cannot seek/)
+  show(10)
+  assert.equal(looks.length,0)
+})

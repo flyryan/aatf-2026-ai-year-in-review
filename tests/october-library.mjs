@@ -10,6 +10,7 @@ import {pose} from '../src/october/manuscripts.ts'
 import {ignition} from '../src/october/light.ts'
 import {at} from '../src/september/stage.ts'
 import {seals,spark} from '../src/october/august.ts'
+import {panel} from '../src/october/stacks.ts'
 
 const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
 
@@ -152,5 +153,42 @@ test('the lamp and August pages stay on the same desk and clear the controls on 
       const shot=deskCamera(w,h,19+i/30)
       assert.ok(shot.left+shot.width<1000)
     }
+  }
+})
+
+// Hundreds of these panels stand in one frame, and under a slanted clip each
+// one costs Safari twenty times as much.
+test('the small painted panels are cut once along the diagonal, without a gap, and drawn without a clip',t=>{
+  const previous=globalThis.document
+  t.after(()=>{if(previous===undefined)delete globalThis.document;else globalThis.document=previous})
+  const cuts=[]
+  const canvas=()=>{
+    const points=[],c=new Proxy({canvas:{}},{get:(o,k)=>k in o?o[k]:k==='moveTo'||k==='lineTo'?(x,y)=>points.push([x,y]):()=>{}})
+    cuts.push(points)
+    return {getContext:()=>Object.assign(c,{canvas:{points}})}
+  }
+  globalThis.document={createElement:canvas}
+  const calls=[]
+  const screen=new Proxy({},{get:(o,k)=>(...a)=>calls.push([k,...a])})
+  const im={width:216,height:388},corner=(x,y)=>({x,y,depth:1})
+  for(let i=0;i<3;i++)panel(screen,im,corner(10,10),corner(90,14),corner(91,200),corner(9,210))
+  assert.equal(calls.filter(([k])=>k==='clip').length,0)
+  const drawn=calls.filter(([k])=>k==='drawImage').map(([,half])=>half.points)
+  assert.equal(drawn.length,6)
+  assert.equal(cuts.length,2)
+  // The large cover is there once, so its copies would only take up room.
+  const cover={width:798,height:1056}
+  panel(screen,cover,corner(10,10),corner(90,14),corner(91,200),corner(9,210))
+  assert.equal(calls.filter(([k,im])=>k==='drawImage'&&im===cover).length,2)
+  assert.equal(cuts.length,2)
+  const [first,second]=drawn
+  const inside=(shape,x,y)=>{
+    const s=shape.map(([a,b],i)=>{const [d,e]=shape[(i+1)%3];return (d-a)*(y-b)-(e-b)*(x-a)})
+    return s.every(v=>v>=0)||s.every(v=>v<=0)
+  }
+  for(let y=.5;y<388;y+=3)for(let x=.5;x<216;x+=2){
+    const past=(x/216+y/388-1)*216*388/Math.hypot(216,388)
+    assert.equal(inside(first,x,y),past<4,'first half at '+x+', '+y)
+    assert.equal(inside(second,x,y),past>=0,'second half at '+x+', '+y)
   }
 })

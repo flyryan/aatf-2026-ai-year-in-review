@@ -4,9 +4,22 @@
 
 ## Before merging
 
-1. Check the month in [tools/review.mjs](../tools/review.mjs). Run `npm ci`, `npm test`, `npm run review:site` and `node tools/check-film.mjs` with Node 24, Chrome and FFmpeg installed.
-2. Open `AATF-2026-Film.html`. Check the handoff into the new chapter, then seek to a late scene and open Sources. When the running time changes, update the watch link and timestamps in the README.
-3. Push to `dev` and open a pull request into `main`. Wait for **Check the film** to pass. The check also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
+1. If any picture in the film changed, redraw the small pictures above the scrubber (below) and commit them.
+2. Check the month in [tools/review.mjs](../tools/review.mjs). Run `npm ci`, `npm test`, `npm run review:site` and `node tools/check-film.mjs` with Node 24, Chrome and FFmpeg installed.
+3. Open `AATF-2026-Film.html`. Check the handoff into the new chapter, then seek to a late scene and open Sources. When the running time changes, update the watch link and timestamps in the README.
+4. Push to `dev` and open a pull request into `main`. Wait for **Check the film** to pass. The check also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
+
+### The pictures above the scrubber
+
+They are drawn from the film itself and kept in `public/peek`, two minutes to a sheet, with their times in `art/peek/pictures.json`. Times on the command line are the ones the scrubber on the site shows, in seconds.
+
+```sh
+npm run peek -- 1572 1760   # a scene was edited: the sheets that cover it
+npm run peek -- 1572        # the film got longer or shorter: from the change to the end
+npm run peek                # every sheet, a few minutes
+```
+
+Look at each sheet that changed. `npm test` fails when the film’s length, or the place of a cut, no longer matches the pictures. It can’t tell when a scene looks different at the same length, so run the tool after every change to the picture.
 
 ## After merging
 

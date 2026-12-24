@@ -1,5 +1,6 @@
 import {type C,type Point,ease,mix,sheet} from '../overture/paint.ts'
-import {loadCels,scene,streaming} from '../overture/stream.ts'
+import {loadCels,scene,streaming,type PaintBreak} from '../overture/stream.ts'
+import {slowly,breath,type Step} from '../overture/shaders.ts'
 import {ahead} from '../overture/plates.ts'
 import {falloff} from '../february/desk.ts'
 import {reveal} from '../july/frame.ts'
@@ -7,6 +8,8 @@ import {August} from '../august/reel.ts'
 import {flare,wipe} from '../august/stage.ts'
 import {type Shot,type Art,rooms} from './art.ts'
 import {Feature,cels} from './feature.ts'
+import {Library} from './library.ts'
+import {openingFlow} from './flow-map.ts'
 import {start,at,cuts,current,overlap,revealAt,still,end} from './timing.ts'
 import {headline} from './captions.ts'
 import {londonView,prepareThames,releaseThames} from './flyover.ts'
@@ -29,6 +32,7 @@ export class September{
   private c:C
   private second?:C
   private proof?:Feature
+  private built?:Promise<void>
   private warm:(t:number)=>void
   private joining=false
   static async load(canvas:HTMLCanvasElement){
@@ -49,7 +53,7 @@ export class September{
       [a.transcriptase,a.accessory],[a.council],[a.registry],[a.kitchen,a.android,a.grocer],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch]]
     // Replace August's window view while the patient's last line is still
     // visible. One camera draws the entire flight, including direct seeks.
-    const ready=streaming?()=>prepareThames(a):undefined
+    const ready=streaming?(pause?:PaintBreak)=>prepareThames(a,pause):undefined
     scene(start-3.26,[a.clinic,...entries[0]],ready)
     scene(start,entries[0],ready)
     scene(start+5.75,flight,ready)
@@ -61,7 +65,7 @@ export class September{
       if(i===5){
         // The desk and the library can run before the four character
         // sheets on the far side of the water have been requested.
-        const prepare=streaming?()=>{this.feature()}:undefined
+        const prepare=streaming?this.build:undefined
         scene(t,images,prepare,t-10)
         scene(t+28.45,[...images,...actor],prepare)
       }else if(overlap[i]){
@@ -73,13 +77,24 @@ export class September{
       cuts[i]-overlap[i],(cuts[i+1]??end)+(overlap[i+1]??0),...pictures]),
       [-3.26,6.6,...water,a.balustrade],[11.71,14.2,...clouds]])
   }
-  private feature(){
+  private feature(library?:Library){
     if(!this.proof){
-      this.proof=new Feature(this.canvas,this.previous.character,this.a)
+      this.proof=new Feature(this.canvas,this.previous.character,this.a,library)
       this.proof.resize(this.canvas.width,this.canvas.height)
-      this.proof.prepare()
     }
     return this.proof
+  }
+  // Two scenes ask for this. The first one does the work. A jump can also
+  // ask for a frame before it is finished.
+  private build=(pause?:PaintBreak)=>this.built??=slowly(this.steps(),pause)
+  private *steps():Generator<Step>{
+    openingFlow()
+    yield 'work'
+    const shelves=this.proof?undefined:new Library(this.a.stack)
+    yield 'work'
+    const proof=this.feature(shelves)
+    yield 'work'
+    yield* proof.steps()
   }
   resize(w:number,h:number){this.previous.resize(w,h);this.proof?.resize(w,h)}
   prepare(){this.previous.prepare()}
@@ -88,8 +103,8 @@ export class September{
     const t=time-start
     this.warm(t)
     if(t>14||t< -21)releaseThames()
-    if(!streaming&&t>=-6&&t<0)prepareThames(this.a)
-    if(!streaming&&t>at.navier-8&&t<at.audio&&!this.proof)this.feature()
+    if(!streaming&&t>=-6&&t<0)void prepareThames(this.a,breath)
+    if(!streaming&&t>at.navier-8&&t<at.audio)void this.build(breath)
     this.proof?.prepareNext(t-at.navier)
   }
   private layer(w:number,h:number){

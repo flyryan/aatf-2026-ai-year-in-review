@@ -1,0 +1,24 @@
+/* The picture above the scrubber. It hangs in the bar, so it fades with it. */
+#peek{
+  position:absolute;left:0;bottom:calc(var(--rail) + 3px);transform:translateX(var(--x));pointer-events:none;
+  display:grid;justify-items:start;gap:5px;font:500 14px/1 Jet,monospace;font-variant-numeric:tabular-nums
+}
+/* Until a picture arrives its place stays clear, and the time where it is. */
+#peek canvas{display:block;width:clamp(176px,17vw,256px);height:auto;aspect-ratio:16/9}
+#peek span{padding:4px 7px 5px;background:var(--dusk);transform:translateX(var(--time))}
+/* The film behind can be as dark as either of them, or as bright. */
+#peek :is(canvas,span){border-radius:4px;outline:1px solid #fff7e34d;outline-offset:-1px;box-shadow:0 2px 14px #05131d99}
+/* Clear of a fingertip on the rail. */
+#peek.raised{bottom:calc(var(--rail) + 30px)}
+/* The settings sit just above the rail here. */
+@media(max-width:529px) and (max-aspect-ratio:28/25){
+  #peek,#peek.raised{bottom:calc(var(--rail) + 54px)}
+}
+/* A scene can start loading during a drag. Its name goes above the picture. */
+body:has(#peek:not([hidden])) #status{
+  --clear:158px;
+  bottom:max(21%,calc(var(--clear) + clamp(99px,9.6vw,144px) + env(safe-area-inset-bottom)))
+}
+@media(max-width:529px) and (max-aspect-ratio:28/25){
+  body:has(#peek:not([hidden])) #status{--clear:184px}
+}

@@ -132,6 +132,7 @@ export class Library{
     }
     this.world.add(pillar,rails,bead,capstone,stations(this.uniforms),routes(this.uniforms))
   }
+  get views(){return [[this.world,this.eye],this.portal.view] as const}
   draw(renderer:T.WebGLRenderer,t:number,w:number,h:number){
     const c=this.eye
     align(c,t,w,h)

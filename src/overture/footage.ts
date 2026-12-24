@@ -100,15 +100,32 @@ export class Footage {
     if(Math.abs(v.currentTime-target)<.0001&&!v.seeking&&v.readyState>=2)return
     await new Promise<void>((resolve,reject)=>{
       const timer=window.setTimeout(fail,5000)
+      let sought=false,shown=false,over=false
       function clear(){
         clearTimeout(timer)
         v.removeEventListener('seeked',done)
         v.removeEventListener('error',fail)
       }
-      function done(){clear();resolve()}
-      function fail(){clear();reject(Error('Cannot seek '+v.currentSrc.slice(0,60)))}
+      function finish(){over=true;resolve()}
+      // A busy browser can report the seek before its picture can be drawn,
+      // up to 0.43 s before in our tests. One that never reports the picture
+      // holds a capture up for a second and no longer.
+      function done(){
+        clear();sought=true
+        if(shown||!v.requestVideoFrameCallback)finish()
+        else window.setTimeout(finish,1000)
+      }
+      function fail(){clear();over=true;reject(Error('Cannot seek '+v.currentSrc.slice(0,60)))}
       v.addEventListener('seeked',done)
       v.addEventListener('error',fail)
+      const look:VideoFrameRequestCallback=(_,{mediaTime})=>{
+        if(over)return
+        // A frame is reported by its start. The target is its middle.
+        shown=Math.abs(mediaTime+.5/this.fps-target)<.5/this.fps
+        if(!shown)v.requestVideoFrameCallback(look)
+        else if(sought)finish()
+      }
+      v.requestVideoFrameCallback?.(look)
       v.currentTime=target
     })
   }

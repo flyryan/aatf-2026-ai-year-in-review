@@ -8,6 +8,8 @@ import {current,desk,lens} from './entrance.ts'
 import {couriers,daylight} from './emissary.ts'
 import {CanvasOptics} from './canvas.ts'
 import {Optics} from './optics.ts'
+import type {Library} from './library.ts'
+import {slowly,type Step} from '../overture/shaders.ts'
 import {open,clear} from './passage.ts'
 import {ascent,settled} from './ascent.ts'
 import {poolside} from './poolside.ts'
@@ -43,7 +45,7 @@ export class Feature {
     const [art,plates]=await Promise.all([loadArt(),loadCels('september',cels)])
     return new Feature(frame,art,plates)
   }
-  constructor(private frame:HTMLCanvasElement,art:Paints,private plates:Plates){
+  constructor(private frame:HTMLCanvasElement,art:Paints,private plates:Plates,library?:Library){
     // Decode the two turntables on separate frames during the dive. The
     // first draw on the far side also needs the brasswork and the water pass.
     this.warm=ahead([[30.12,47.57,plates.portrait,plates.coat,plates.paw,plates.witness]],turnBitmap)
@@ -53,7 +55,7 @@ export class Feature {
     const gl=target.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true})
     if(gl){
       try{
-        this.world=new Optics(target,gl,plates.stack,plates.dome)
+        this.world=new Optics(target,gl,plates.stack,plates.dome,library)
         target.addEventListener('webglcontextlost',()=>{
           this.world.dispose()
           this.world=new CanvasOptics(plates.stack,plates.dome)
@@ -71,7 +73,14 @@ export class Feature {
     this.world.resize(w,h)
     this.lastStill=undefined
   }
-  prepare(){this.world.warm()}
+  prepare(){return slowly(this.steps())}
+  *steps():Generator<Step>{
+    const {world}=this
+    for(const step of world.warm()){
+      yield step
+      if(this.world!==world)return
+    }
+  }
   invalidate(){this.lastStill=undefined}
   prepareNext(t:number){this.warm(t)}
   dispose(){this.warm(-1);this.world.dispose()}
@@ -82,7 +91,7 @@ export class Feature {
     const t=poster?37.05:reduced?stillTime(clock):clock
     if((reduced||poster)&&this.lastStill===t)return
     this.lastStill=reduced||poster?t:undefined
-    const tunnel=()=>current(c,w,h,t,world.tunnel(t))
+    const tunnel=(right=false,bottom=false)=>current(c,w,h,t,world.tunnel(t),right,bottom)
     const hall=()=>{
       c.drawImage(world.hall(t),0,0)
       daylight(c,w,h,t)

@@ -4,6 +4,7 @@ import { buildingFragment, buildingVertex, skyFragment, skyVertex } from './vort
 import { paneFragment } from './vortex-current.ts'
 import { windowsOnly } from './vortex-lights.ts'
 import { drawFlat } from './vortex-flat.ts'
+import { compile, proof, type Step } from './shaders.ts'
 
 function buildings(city:Block) {
   const g=new T.BufferGeometry()
@@ -26,7 +27,7 @@ function windows(city:Block){
   return g
 }
 
-class Film {
+export class Film {
   private renderer:T.WebGLRenderer
   private scene=new T.Scene()
   private projection=new T.Camera()
@@ -71,6 +72,12 @@ class Film {
     this.w=w;this.h=h
     this.renderer.setSize(w,h,false)
   }
+  *warm():Generator<Step>{
+    yield* compile(this.renderer,[[this.scene,this.projection]])
+    this.renderer.initTexture(this.skyline)
+    yield 'work'
+    yield* proof(this.renderer,[[this.scene,this.projection]])
+  }
   draw(t:number){
     const a=this.w/this.h, cam=camera(t,a),u=this.u
     const f=framing(t,a)
@@ -99,7 +106,10 @@ export class Vortex {
   private geometry=district()
   private film?:Film
   private context?:CanvasRenderingContext2D
-  constructor(private canvas:HTMLCanvasElement,private skyline:HTMLImageElement){
+  private canvas:HTMLCanvasElement
+  private skyline:HTMLImageElement
+  constructor(canvas:HTMLCanvasElement,skyline:HTMLImageElement){
+    this.canvas=canvas;this.skyline=skyline
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true})
     if(gl)this.film=new Film(canvas,gl,skyline,this.geometry)
     else this.context=canvas.getContext('2d',{alpha:false})!
@@ -116,5 +126,6 @@ export class Vortex {
     if(this.film)this.film.draw(t)
     else if(this.context)drawFlat(this.context,this.geometry,this.skyline,t)
   }
+  *warm():Generator<Step>{if(this.film)yield* this.film.warm()}
   dispose(){this.film?.dispose()}
 }

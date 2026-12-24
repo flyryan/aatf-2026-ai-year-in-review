@@ -36,8 +36,8 @@ export const beats:Beat[]=[
     wide:[['The equations'],['break down.',-1.11],['In finite time, the',.81],['fluid’s speed grows',.81],['without limit.',.81]],
     short:[['The equations break down.',-1],['In finite time, the fluid’s speed',.846],['grows without limit.',.846]]},
   {from:46.97,until:52.76,still:50.87,stamp:'September 6, 2026',
-    wide:[['GPT‑6 Astra took'],['17 more hours',-1.13],['to write and check'],['the proof in Lean.']],
-    short:[['GPT‑6 Astra took'],['17 more hours',-1.24],['to write and check the'],['proof in Lean.']]},
+    wide:[['GPT-6 Astra took'],['17 more hours',-1.13],['to write and check'],['the proof in Lean.']],
+    short:[['GPT-6 Astra took'],['17 more hours',-1.24],['to write and check the'],['proof in Lean.']]},
   {from:53.03,until:61,still:58.41,stamp:'September 8, 2026',
     wide:[['OpenAI published'],['the 166-page paper',-1.004],['and the code so'],['anyone could check'],['the proof.']],
     short:[['OpenAI published the'],['166-page paper',-1.18],['and the code so anyone'],['could check the proof.']]}

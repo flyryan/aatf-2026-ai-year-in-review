@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {trials,track,sweep} from '../src/september/orbit.ts'
 
 test('one week of Sol scores uses the same scale and pairs each result with its own cost',()=>{
-  assert.deepEqual(trials.map(t=>[t.name,t.score,t.cost]),[['GPT‑6 Sol',.276,12.18],['GPT‑6.1 Sol',.57,5.47]])
+  assert.deepEqual(trials.map(t=>[t.name,t.score,t.cost]),[['GPT-6 Sol',.276,12.18],['GPT-6.1 Sol',.57,5.47]])
   for(const [i,trial] of trials.entries()){
     assert.equal(sweep(i,trial.begin),0)
     assert.ok(Math.abs(sweep(i,(trial.begin+trial.stop)/2)-trial.score/2)<1e-12)

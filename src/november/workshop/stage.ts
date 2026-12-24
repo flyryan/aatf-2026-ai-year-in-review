@@ -59,7 +59,7 @@ export function hoop(c:C,r:number,width:number,fill:Ink){
 export function label(c:C,s:string,x:number,y:number,em:number,color:Ink,font='700 Gotham',limit=Infinity,align:CanvasTextAlign='center'){
   if(c.globalAlpha<.001)return
   c.save()
-  c.font=font.replace(' ',' '+em+'px ')+',sans-serif'
+  c.font=font.replace(' ',' '+em+'px ')+',Jet,sans-serif'
   c.textAlign=align
   c.textBaseline='middle'
   c.fillStyle=color

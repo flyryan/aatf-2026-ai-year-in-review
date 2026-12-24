@@ -25,8 +25,10 @@ export function ahead(spans:readonly Span[],load=decode){
       }else if(!pending&&image.src!==''&&t<start-.45){
         const job=pending=load(image)
         job.then(bitmap=>{
-          if(pending===job)prepared.set(image,bitmap)
-          else bitmap.close()
+          if(pending!==job){bitmap.close();return}
+          // The shot before may still be showing a copy of its own.
+          prepared.get(image)?.close()
+          prepared.set(image,bitmap)
         },()=>{/* Fall back to the loaded image until the next visit. */})
       }
     }

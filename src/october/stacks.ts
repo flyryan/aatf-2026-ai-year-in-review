@@ -82,23 +82,50 @@ function outside(cam:Camera,a:Mark,b:Mark,d:Mark,e:Mark){
     a.x>w&&b.x>w&&d.x>w&&e.x>w||a.y>h&&b.y>h&&d.y>h&&e.y>h
 }
 
+// Under a slanted clip a picture costs Safari twenty times as much. Cut the
+// small paintings, which come by the hundred, along their diagonal once. The
+// first half runs four pixels past it, so the second covers the joint.
+const cuts=new WeakMap<HTMLCanvasElement,HTMLCanvasElement[]>()
+function halves(im:HTMLCanvasElement){
+  let pair=cuts.get(im)
+  if(!pair){
+    const {width:w,height:h}=im,past=4*Math.hypot(w,h)
+    pair=[past,0].map((spare,second)=>{
+      const c=sheet(w,h)
+      c.drawImage(im,0,0)
+      c.globalCompositeOperation='destination-in'
+      c.beginPath()
+      if(second){c.moveTo(w,0);c.lineTo(w,h);c.lineTo(0,h)}
+      else{c.moveTo(0,0);c.lineTo(w+spare/h,0);c.lineTo(0,h+spare/w)}
+      c.fill()
+      return c.canvas
+    })
+    cuts.set(im,pair)
+  }
+  return pair
+}
+
 // Texture one panel. Its left and right sides are projected separately,
 // including the inner gallery, so the rail moves past the books in depth.
 export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark,
   crop?:[number,number,number,number]){
+  const cut=!crop&&im.width*im.height<1e5?halves(im):undefined
   function half(p:Mark,q:Mark,r:Mark,flipped=false){
     const ux=q.x-p.x,uy=q.y-p.y,vx=r.x-p.x,vy=r.y-p.y
     const area=ux*vy-vx*uy
     if(area<.8)return
     c.save()
     c.transform(ux,uy,vx,vy,p.x,p.y)
-    const dz=.57*Math.hypot(ux-vx,uy-vy)/area,px=.38/Math.hypot(ux,uy),py=.38/Math.hypot(vx,vy)
-    c.beginPath();c.moveTo(-px,-py);c.lineTo(1+dz,-py);c.lineTo(-px,1+dz);c.closePath();c.clip()
+    const px=.38/Math.hypot(ux,uy),py=.38/Math.hypot(vx,vy)
+    if(!cut){
+      const dz=.57*Math.hypot(ux-vx,uy-vy)/area
+      c.beginPath();c.moveTo(-px,-py);c.lineTo(1+dz,-py);c.lineTo(-px,1+dz);c.closePath();c.clip()
+    }
     if(flipped)c.transform(-1,0,0,-1,1,1)
     if(crop){
       const [x,y,w,h]=crop
       c.drawImage(im,x-px*w,y-py*h,w*(1+2*px),h*(1+2*py),-px,-py,1+2*px,1+2*py)
-    }else c.drawImage(im,-px,-py,1+2*px,1+2*py)
+    }else c.drawImage(cut?.[+flipped]??im,-px,-py,1+2*px,1+2*py)
     c.restore()
   }
   half(a,b,e)
