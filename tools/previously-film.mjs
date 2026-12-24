@@ -2,7 +2,7 @@
 // studies stay on the original clock, including fractional musical downbeats.
 import {execFileSync} from 'node:child_process'
 import {existsSync,mkdirSync,readFileSync} from 'node:fs'
-import {join} from 'node:path'
+import {dirname,join} from 'node:path'
 import timings from '../src/previously/times.json' with {type:'json'}
 import article from '../src/previously/article.json' with {type:'json'}
 import layers from '../art/riemann/layers.json' with {type:'json'}
@@ -69,9 +69,9 @@ export function releasePage(html){
 
 // Use stream copy on an AAC packet boundary. Both tracks share the same
 // 48 kHz stereo master here. copyts preserves the encoder's priming packet.
-export function joinScore(source,duration){
+export function joinScore(source,duration,out=master){
   if(!/^([a-z]+)\/(review|score)\.m4a$/.test(source))throw Error('Unexpected chapter score')
-  mkdirSync(featureDir,{recursive:true})
+  mkdirSync(dirname(out),{recursive:true})
   const probe=file=>{
     const info=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','a:0',
       '-show_entries','stream=codec_name,channels,sample_rate,start_time,duration,nb_frames:format_tags=comment','-of','json',file]))
@@ -88,12 +88,13 @@ export function joinScore(source,duration){
     throw Error('Check the cut before joining audio')
   const list=['file '+intro,'duration '+end,'file '+body,'inpoint '+resume].join('\n')+'\n'
   // The concat demuxer drops the second input's global attribution.
-  const comment=source==='december/review.m4a'?credit(true):source==='november/review.m4a'?credit():null
+  // The ending carries December's sound and with it all of its credits.
+  const comment=source==='december/review.m4a'||source==='ending/review.m4a'?credit(true):source==='november/review.m4a'?credit():null
   execFileSync('ffmpeg',['-v','error','-y','-copyts','-protocol_whitelist','file,pipe','-f','concat','-safe','0',
     '-i','pipe:0','-c:a','copy','-avoid_negative_ts','disabled','-movflags','+faststart',
-    ...(comment?['-metadata','comment='+comment]:[]),master],
+    ...(comment?['-metadata','comment='+comment]:[]),out],
     {input:list.replaceAll('file public/','file file:public/')})
-  const result=probe(master)
+  const result=probe(out)
   if(comment!==null&&result.comment!==comment)throw Error('Missing Riemann score and interview credit')
   if(Math.abs(+result.duration-duration)>.001||+result.nb_frames!==+second.nb_frames+lead*48000/1024||+result.start_time!==0)
     throw Error('The joined score must retain every original frame after the handoff')
