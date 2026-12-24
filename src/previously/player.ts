@@ -32,6 +32,7 @@ export function player(options:Parameters<typeof play>[0]){
         prepareNext(t){if(t>=lead)film.prepareNext?.(t-lead)},
         frameAt(t,low=false){
           if(t>=lead){film.frameAt(t-lead,low);return}
+          film.leave?.()
           ctx.save()
           reading.draw(ctx,canvas.width,canvas.height,t,low)
           ctx.restore()

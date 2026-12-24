@@ -54,7 +54,7 @@ test('the stations of the credits stand one behind the other on the bars of the 
   }
   assert.ok(Math.abs(end-credits)<1e-6&&Math.abs(landing+credits-duration)<1e-9&&Math.abs(start+duration-length)<1e-9)
 })
-test('the released pages take nothing from the ending yet',()=>{
+test('the released film takes one small file of the ending, which fetches the rest late',()=>{
   const files=(dir,out=[])=>{
     for(const e of readdirSync(new URL(dir,root),{withFileTypes:true}))e.isDirectory()?dir+e.name!=='src/ending'&&files(dir+e.name+'/',out):/\.(ts|css)$/.test(e.name)&&out.push(dir+e.name)
     return out
@@ -62,7 +62,10 @@ test('the released pages take nothing from the ending yet',()=>{
   const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='ending.html'),code=files('src/')
   assert.ok(pages.length&&code.length>100)
   for(const f of pages)assert.doesNotMatch(read(f),/src\/ending|public\/ending/,f)
-  for(const f of code)assert.doesNotMatch(read(f),/(from|import\(|import)\s*['"][^'"]*\/ending\//,f)
+  const taken=(f,where)=>[...read(f).matchAll(/^(?:import|export)(?! type)[^'"]*['"]([^'"]+)['"]/gm)].map(m=>m[1]).filter(p=>where.test(p))
+  for(const f of code)assert.deepEqual(taken(f,/\/ending\//),f==='src/december/player.ts'?['../ending/join.ts']:[],f)
+  for(const f of code)assert.doesNotMatch(read(f),/import\(\s*['"][^'"]*\/ending\//,f)
+  assert.deepEqual(taken('src/ending/join.ts',/^\.\//),['./timing.ts'])
 })
 test('the first paper of the credits is the last paper of the landing',()=>{
   const macro=read('src/ending/landing/macro.ts')
@@ -253,21 +256,21 @@ test('a jump builds what is seen first, by itself, and says when it is there',as
   const c=player({set:false}),log={},build=c.build;c.opening=(function*(){yield 'wait';yield 'work';c.set=true})()
   c.build=function(p){return build.call(this,p,fake(log))}
   assert.equal(c.wanted(at.names+5)[0].id,'names');assert.ok(!c.whole(at.names+5))
-  const said=[],film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,last:start+landing+at.names+5,screen:{dispatchEvent:e=>said.push(e.type)},page:{},stage:{}})
+  const said=[],film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:start+landing+at.names+5,screen:{dispatchEvent:e=>said.push(e.type)},page:{},stage:{}})
   await film.hurry();assert.deepEqual(said,['backdropready']);assert.ok(film.there()&&c.places.find(p=>p.id==='names').ready)
   // Past the end the last picture is asked for again and again.
   c.frameAt=()=>{};film.last=start+duration+5;assert.equal(film.linger(1),false);await film.hurry()
   for(let i=0;i<200&&film.hurrying;i++)await pause(1)
   assert.equal(film.linger(2),true)
-  // One that can't be built holds nobody up.
-  const lost=player();lost.build=function*(){yield 'work'};film.credits=lost;film.last=start+landing+20;await film.hurry();assert.ok(!film.there())
+  // One that can't be built holds nobody up, and the next one is built all the same.
+  const lost=player();lost.build=function*(){yield 'work'};film.credits=lost;film.last=start+landing+20;assert.ok(!film.there());await film.hurry();assert.ok(film.there()&&!film.stands(start+landing+at.names+5))
 })
 test('a tablet turned while the film stands still gets the other art, and the page is told',async()=>{
   const c=player(),log={},said=[],build=c.build;let shape='',work=0
   const turn=(w,h)=>{const now=w<h?'tall':'wide';if(shape===now)return;work++;if(work%3===0)shape=now;return work%2?'wait':'work'}
   c.build=function(p){return build.call(this,p,fake(log,{turn}))}
   // The last station of all: after it nothing else is left to do.
-  const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,last:start+landing+at.dawn+8,screen:{dispatchEvent:e=>said.push(e.type)},page:{},stage:{}})
+  const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:start+landing+at.dawn+8,screen:{dispatchEvent:e=>said.push(e.type)},page:{},stage:{}})
   await film.hurry();assert.deepEqual(said,['backdropready']);assert.ok(film.there());assert.equal(shape,'wide')
   c.canvas={dataset:{},width:720,height:1280};assert.ok(!film.there());await film.hurry()
   assert.equal(said.length,2);assert.ok(film.there());assert.equal(shape,'tall')

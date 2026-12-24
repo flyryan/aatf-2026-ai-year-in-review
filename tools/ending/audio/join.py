@@ -28,8 +28,9 @@ from stage import duration, load, read, root, sr, work
 december = root/"public/december/review.m4a"
 out = root/"public/ending"
 PACKET = 1024
-START = 1836                                                # the landing on December's clock
-JOINT = START*sr//PACKET-46                                 # in packets
+START = float(subprocess.check_output(["node", "--experimental-strip-types", "--no-warnings", "-e", "import('./src/ending/timing.ts').then(m=>console.log(m.start))"],
+                                      cwd=root, text=True))  # the landing on December's clock
+JOINT = round(START*sr)//PACKET-46                          # in packets
 RUN = 32                                                    # packets of run-up for the encoder
 
 
@@ -59,15 +60,15 @@ def apple(path):
         return read(Path(d)/"a.wav", 2)
 
 
-def main():
+def main(source="Handles", length=duration, name="review.m4a"):
     out.mkdir(parents=True, exist_ok=True)
-    new = work/"review.m4a"                                 # it takes its place in the film when it is proved
+    new = work/name                                         # it takes its place in the film when it is proved
     before = info(december)
     assert (before["codec_name"], before["profile"], before["channels"], before["sample_rate"]) == ("aac", "LC", 2, "48000")
-    handles = load("Handles")                               # two seconds before the landing are December's own
-    first = START*sr-(JOINT-RUN)*PACKET                     # samples before the landing
+    handles = load(source)                                  # two seconds before the landing are December's own
+    first = round(START*sr)-(JOINT-RUN)*PACKET              # samples before the landing
     assert 0 < first <= 2*sr
-    x = handles[2*sr-first:2*sr+round(duration*sr)]
+    x = handles[2*sr-first:2*sr+round(length*sr)]
     tool = root/"working/ffmpeg-9.0.2"
     env = dict(os.environ, DYLD_FALLBACK_LIBRARY_PATH=str(tool/"lib"))
     with tempfile.TemporaryDirectory() as d:
@@ -87,11 +88,11 @@ def main():
     assert joined[len(a):] == b, "the ending's packets are not where they belong"
     after = info(new)
     assert after["comment"] == before["comment"]
-    assert float(after["start_time"]) == 0 and abs(float(after["duration"])-START-duration) < .022, after
+    assert float(after["start_time"]) == 0 and abs(float(after["duration"])-START-length) < .022, after
     print(f"packets: {len(a)} of December, untouched, then {len(b)} of the ending. {after['duration']} s")
     # What comes out at the joint, against December before it and the print after it.
     ref = decode(december)
-    for name, y in (("FFmpeg", decode(new)), ("Apple", apple(new))):
+    for by, y in (("FFmpeg", decode(new)), ("Apple", apple(new))):
         i = JOINT*PACKET
         want = np.concatenate((ref[i-sr:i], x[RUN*PACKET:RUN*PACKET+sr])).astype(float)
         off = min(range(-2200, 2201, 1), key=lambda k: np.abs(y[i-600+k:i+600+k].astype(float)-want[sr-600:sr+600]).sum())
@@ -99,11 +100,12 @@ def main():
         e = 20*np.log10(e+1e-9)
         level = 20*np.log10(want.std())
         near = e[96:104].max()
-        print(f"{name}: offset {off} samples, music {level:.1f} dB, coding noise within 40 ms of the joint {near:.1f} dB, elsewhere at most {max(e[:90].max(), e[110:].max()):.1f} dB, length {len(y)/sr:.3f} s")
+        print(f"{by}: offset {off} samples, music {level:.1f} dB, coding noise within 40 ms of the joint {near:.1f} dB, elsewhere at most {max(e[:90].max(), e[110:].max()):.1f} dB, length {len(y)/sr:.3f} s")
         assert near < max(e[110:].max(), -30)+3, "the joint can be heard"
-    shutil.copyfile(work/"Ending.m4a", work/"score.m4a")
-    for name in ("score.m4a", "review.m4a"):                # nobody ever finds half a file
-        os.replace(work/name, out/name)
+    os.replace(new, out/name)                               # nobody ever finds half a file
+    if name == "review.m4a":
+        shutil.copyfile(work/"Ending.m4a", work/"score.m4a")
+        os.replace(work/"score.m4a", out/"score.m4a")
     print({p.name: f"{p.stat().st_size/1e6:.1f} MB "+hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in sorted(out.glob("*.m4a"))})
 
 

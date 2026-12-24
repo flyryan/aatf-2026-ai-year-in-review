@@ -12,9 +12,9 @@ const canvas=()=>{
   c.getContext=()=>pen
   return c
 }
-Object.assign(globalThis,{innerWidth:1280,innerHeight:720,
+Object.assign(globalThis,{window:globalThis,innerWidth:1280,innerHeight:720,
   Path2D:class{ellipse(){} moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} closePath(){} arc(){} rect(){} addPath(){}},
-  createImageBitmap:async()=>({close(){}}),document:{baseURI:'http://film/',createElement:canvas,fonts:{load:async()=>[]}},
+  createImageBitmap:async()=>({close(){}}),document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;decode(){return Promise.resolve()}},
   fetch:async()=>({arrayBuffer:async()=>lines.buffer.slice(lines.byteOffset,lines.byteOffset+lines.byteLength)})})
 const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})

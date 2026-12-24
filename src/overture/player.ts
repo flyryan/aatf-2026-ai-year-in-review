@@ -7,6 +7,8 @@ interface Film {
   resize(w:number,h:number):void
   prepare():void
   prepareNext?(time:number):void
+  // The picture belongs to somebody else now: the opening, which has its own.
+  leave?():void
   frameAt(time:number,reduced:boolean):void
 }
 interface Options {
@@ -17,7 +19,10 @@ interface Options {
   startAt?:number
   score:string
   excerpt?:{at:number,clip:Footage}
-  ready?(jump:(offset:number)=>void):void
+  // `describe` adds lines to the cues that nobody had when the film began.
+  ready?(jump:(offset:number)=>void,describe:(cues:readonly (readonly [number,string])[])=>void):void
+  // What to call the place that is loading, where no month does.
+  part?(time:number):string|undefined
   notes?(panel:HTMLDialogElement,time:number):void
 }
 
@@ -288,7 +293,7 @@ export function player(options:Options){
     render()
     notice=window.setTimeout(()=>{
       clearTimeout(toast)
-      const what=[...document.querySelectorAll<HTMLButtonElement>('#chapters button')]
+      const what=options.part?.(time)||[...document.querySelectorAll<HTMLButtonElement>('#chapters button')]
         .findLast(b=>Number(b.dataset.jump)<=time)?.textContent||'film'
       grab('status').textContent='Loading '+what
       grab('status').append(progress)
@@ -508,7 +513,10 @@ export function player(options:Options){
     document.body.classList.remove('loading')
     button('start').disabled=false
     invitation.textContent=options.playLabel
-    options.ready?.(jump)
+    options.ready?.(jump,more=>{
+      cues.push(...more.map(([t,text]):[number,string]=>[t,text]));cues.sort(([a],[b])=>a-b)
+      cue=-1
+    })
     if(direct){
       poster=false;seek(Number(at));state()
     }else frame=requestAnimationFrame(tick)

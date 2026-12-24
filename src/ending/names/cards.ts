@@ -7,7 +7,7 @@ import {sat,smooth} from '../../stage/math.ts'
 
 // Ryan's own title and company. Change them here.
 export const title='Director of AI Strategy and Innovation, Service Ops'
-export const company={name:'TrendAI',logo:'brand/trendai.svg'}
+export const company={name:'TrendAI',logo:'ending/names/trendai.svg'}
 
 // The names, set like the titles of a film: one thing at a time, much air,
 // nothing that moves for its own sake.

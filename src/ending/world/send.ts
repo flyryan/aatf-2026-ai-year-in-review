@@ -1,3 +1,4 @@
+import {unpack} from '../../overture/plates.ts'
 import {DataTexture,LinearFilter,LinearMipmapLinearFilter,SRGBColorSpace,type ColorSpace,type Texture,type WebGLRenderer} from 'three'
 import type {Step} from '../../overture/shaders.ts'
 
@@ -33,7 +34,7 @@ export function* send(r:WebGLRenderer,image:HTMLImageElement|HTMLCanvasElement,{
     let from:ImageBitmapSource=image
     if('naturalWidth' in image){
       let failed=false
-      image.decode().catch(()=>{}).then(()=>createImageBitmap(image,{premultiplyAlpha:'none'})).then(b=>{if(gone)b.close();else now.whole=b},()=>{failed=true})
+      image.decode().catch(()=>{}).then(()=>unpack(image,{premultiplyAlpha:'none'})).then(b=>{if(gone)b.close();else now.whole=b},()=>{failed=true})
       while(!now.whole&&!failed)yield 'wait'
       from=now.whole??image
     }

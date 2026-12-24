@@ -78,6 +78,9 @@ type Progress=(loaded:number,total:number)=>void
 type Scene={
   start:number,stillAt:number,warmAt:number,images:HTMLImageElement[],prepare?:Prepare,pending?:Promise<void>,
   ready?:boolean,prefetched?:boolean,progress?:Progress,loaded:number
+  // A scene that is built while the film plays, and cleared away after it, says
+  // for itself whether it is there.
+  stands?:(time:number)=>boolean
 }
 const scenes:Scene[]=[]
 let fonts:Promise<unknown>
@@ -85,10 +88,10 @@ export function lettering(loading:Promise<unknown>){fonts=loading}
 
 // Start at the first frame of an overlap, listing both shots' art. A scene
 // can share its preparation step with other scenes (e.g. April's butterfly).
-export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap)[],prepare?:Prepare,warmAt=start-14,stillAt=start){
+export function scene(start:number,images:readonly (HTMLImageElement|ImageBitmap)[],prepare?:Prepare,warmAt=start-14,stillAt=start,stands?:Scene['stands']){
   if(!streaming)return prepare?.()
   const plates=images.filter((im):im is HTMLImageElement=>im instanceof HTMLImageElement&&sources.has(im))
-  scenes.push({start,stillAt,warmAt,images:[...new Set(plates)],prepare,loaded:0})
+  scenes.push({start,stillAt,warmAt,images:[...new Set(plates)],prepare,loaded:0,stands})
   scenes.sort((a,b)=>a.start-b.start)
 }
 
@@ -140,6 +143,12 @@ function load(shot:Scene,progress?:Progress){
   return shot.pending
 }
 
+// Everything a moment needs, for whoever draws it without playing it.
+export const settle=(time:number)=>{
+  const shot=currentShot(time,false)
+  return shot&&!shot.ready?load(shot):undefined
+}
+
 // True while any scene is on its way, including one the film fetches ahead.
 export const busy=()=>scenes.some(s=>!!s.pending&&!s.ready||s.images.some(image=>image.src&&!image.complete))
 
@@ -149,9 +158,15 @@ function currentShot(time:number,reduced:boolean){
   // corresponding animated reveal has exposed its first pixel.
   return scenes.findLast(s=>(reduced?s.stillAt:s.start)<=time)
 }
+const present=(shot:Scene,time:number)=>shot.stands!(time)&&shot.images.every(image=>image.complete&&image.naturalWidth>0)
 export function need(time:number,progress:Progress,reduced=false){
   const shot=currentShot(time,reduced)
-  return shot&&!shot.ready?load(shot,progress):undefined
+  if(!shot)return
+  if(shot.stands){
+    if(present(shot,time))return
+    if(shot.ready)shot.ready=shot.pending=undefined
+  }
+  return shot.ready?undefined:load(shot,progress)
 }
 
 // A cold deep link may land a second before a major change of set.
@@ -211,7 +226,8 @@ export function reserve(time:number,rate:number,reduced=false){
   return {buffer,grace}
 }
 export function openAt(time:number,progress:Progress,reduced=false){
-  if(currentShot(time,reduced)?.ready)return need(time,progress,reduced)
+  const shot=currentShot(time,reduced)
+  if(shot&&(shot.stands?present(shot,time):shot.ready))return need(time,progress,reduced)
   const {buffer,grace}=reserve(time,transferRate(performance.getEntriesByType('resource') as PerformanceResourceTiming[]),reduced)
   if(!buffer.length)return need(time,progress,reduced)
   return buffered(time,progress,buffer,grace,reduced)

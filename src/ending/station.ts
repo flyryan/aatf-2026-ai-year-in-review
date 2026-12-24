@@ -92,6 +92,8 @@ export interface LandingKit{
   readonly canvas:HTMLCanvasElement
   picture(path:string):Promise<HTMLImageElement>
   film(seconds:number,w:number,h:number):HTMLCanvasElement
+  // Nothing follows: the film ends on this page.
+  readonly alone?:boolean
 }
 export interface LandingFilm{
   prepare():Generator<Step>

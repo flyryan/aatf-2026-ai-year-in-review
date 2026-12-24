@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {asset,filmType} from '../worker/paths.mjs'
+import {lent} from './ending/apart.mjs'
 
 // Start from the page, never from a recursive directory upload. A stray
 // .env, private storyboard or unapproved chapter cannot enter the release.
@@ -11,15 +12,20 @@ export function filmFiles(root='working/overture/site'){
     if(paths.has(name))return paths.get(name)
     // Keep the original cel key for the player. The existing production
     // Worker accepts one directory between the content hash and filename, and
-    // serves no JSON. The companion reads its list of lines as text.
+    // serves no JSON and no bare bytes. The companion reads its list of lines as
+    // text, and the ending its two tables.
     const hosted=name.replace(/^november\/(workshop|finale)\//,'november/$1-')
       .replace(/^opus\/room\/who\.json$/,'opus/room/who.txt').replace(/^opus\/room\//,'opus/room-')
+      .replace(/^ending\/([a-z]+)\//,'ending/$1-').replace(/^(ending\/[\w-]+)\.bin$/,'$1.txt')
     if(!filmType(hosted))throw Error('Invalid film path '+name)
     let bytes=contents??readFileSync(join(root,name))
     if(name.endsWith('.css')){
       bytes=Buffer.from(bytes.toString().replace(/url\(\.\.\/(fonts\/[\w.-]+)\)/g,(_,font)=>'url('+add(font)+')'))
       if(bytes.includes('../'))throw Error('Unresolved stylesheet URL')
     }
+    // Every file lies in a folder of its own there. The ending's script finds the
+    // film's own at its full address, so the page has each module only once.
+    if(/^assets\/ending-[\w-]+\.js$/.test(name))bytes=Buffer.from(bytes.toString().replace(lent,(_,script)=>'from"'+add('assets/'+script)+'"'))
     const hash=createHash('sha256').update(bytes).digest('hex')
     const path='/film/'+hash+'/'+hosted
     if(!asset(path)||!bytes.length)throw Error('Unsupported film file '+name)

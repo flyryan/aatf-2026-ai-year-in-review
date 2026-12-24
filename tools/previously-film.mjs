@@ -7,8 +7,18 @@ import timings from '../src/previously/times.json' with {type:'json'}
 import article from '../src/previously/article.json' with {type:'json'}
 import layers from '../art/riemann/layers.json' with {type:'json'}
 import take from '../art/riemann/numberphile.json' with {type:'json'}
+import release from '../src/ending/release.json' with {type:'json'}
+import {ends,start as over} from '../src/ending/timing.ts'
 
 export const {lead}=timings
+// Where this release ends: with December, with the landing behind it, or with
+// the landing and the credits. One word in src/ending/release.json decides it.
+// FILM_ENDS tries another one without touching that file.
+export const last=process.env.FILM_ENDS||release.ends
+if(!Object.hasOwn(ends,last))throw Error('Choose where the film ends: '+Object.keys(ends).join(', '))
+export const extra=last==='december'?0:ends[last]
+// The whole sound of December with what follows it.
+export const sound=()=>last==='december'?'december/review.m4a':last==='landing'?'ending/landing.m4a':'ending/review.m4a'
 export const pages=article.filter(r=>r.kind==='image').map(({txt})=>'previously/'+txt+'.jpg')
 // A local preview must leave the approved site, offline film and score
 // intact, including when running the two packaging scripts directly.
@@ -50,10 +60,11 @@ const later=t=>Number(t)===0?'0':String(Number(t)+lead)
 
 export function releasePage(html){
   const old=Number(html.match(/id="position"[^>]+max="(\d+)"/)?.[1])
-  const seconds=old+lead
+  // Only December runs on. The earlier cuts end where they always did.
+  const more=old===over?extra:0,seconds=old+lead+more
   if(!old||!html.includes(iso(old)))throw Error('Missing cut duration')
   const page=html
-    .replace('</head>','  <meta name="film-rewind" content="'+lead+'">\n  <link rel="stylesheet" href="./src/previously/poster.css">\n</head>')
+    .replace('</head>','  <meta name="film-rewind" content="'+lead+'">\n'+(more?'  <meta name="film-ends" content="'+last+'">\n':'')+'  <link rel="stylesheet" href="./src/previously/poster.css">\n</head>')
     .replace('2026</span><br>AI Year','2026</span><br> AI Year')
     .replace('Skunky at his desk in the AI News Daily newsroom.','Skunky celebrates under fireworks spelling 2027. Play rewinds to 2026.')
     .replace('Skunky starts with the last line of AATF’s 2025 review. “2026 will be faster.”','AATF’s 2025 review ended with “2026 will be faster.” The opening revisits the illustrations and excerpts from that page.')
@@ -70,7 +81,7 @@ export function releasePage(html){
 // Use stream copy on an AAC packet boundary. Both tracks share the same
 // 48 kHz stereo master here. copyts preserves the encoder's priming packet.
 export function joinScore(source,duration,out=master){
-  if(!/^([a-z]+)\/(review|score)\.m4a$/.test(source))throw Error('Unexpected chapter score')
+  if(!/^([a-z]+)\/(review|score|landing)\.m4a$/.test(source))throw Error('Unexpected chapter score')
   mkdirSync(dirname(out),{recursive:true})
   const probe=file=>{
     const info=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','a:0',
@@ -89,7 +100,7 @@ export function joinScore(source,duration,out=master){
   const list=['file '+intro,'duration '+end,'file '+body,'inpoint '+resume].join('\n')+'\n'
   // The concat demuxer drops the second input's global attribution.
   // The ending carries December's sound and with it all of its credits.
-  const comment=source==='december/review.m4a'||source==='ending/review.m4a'?credit(true):source==='november/review.m4a'?credit():null
+  const comment=source==='december/review.m4a'||source.startsWith('ending/')?credit(true):source==='november/review.m4a'?credit():null
   execFileSync('ffmpeg',['-v','error','-y','-copyts','-protocol_whitelist','file,pipe','-f','concat','-safe','0',
     '-i','pipe:0','-c:a','copy','-avoid_negative_ts','disabled','-movflags','+faststart',
     ...(comment?['-metadata','comment='+comment]:[]),out],

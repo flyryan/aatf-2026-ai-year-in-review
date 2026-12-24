@@ -3,6 +3,7 @@ import {tone} from '../world/glsl.ts'
 import {base,f} from '../swirl/glsl.ts'
 import {glowing} from '../swirl/lights.ts'
 import {rand} from '../../stage/math.ts'
+import {address} from '../../overture/stream.ts'
 import {type Layout,S,cues,drift,far,leaves,summit,pitch,rail,staff,track,water} from './place.ts'
 
 // The 10,000 windows again: a staff, then the pixels of a game, then the
@@ -133,7 +134,7 @@ void main(){
 
 export const kinds={stride:4}
 export async function strokes(){
-  const raw=new Int16Array(await (await fetch(new URL(import.meta.env.BASE_URL+'ending/music/lines.bin',document.baseURI))).arrayBuffer())
+  const raw=new Int16Array(await (await fetch(address('ending/music/lines.bin'))).arrayBuffer())
   const list:number[][]=[]
   for(let i=0;i<raw.length;i+=6){
     const k=raw[i]/1000,row=[raw[i+1]/16,raw[i+2]/16,raw[i+3]/8000,raw[i+4]/256,raw[i+5]/255]

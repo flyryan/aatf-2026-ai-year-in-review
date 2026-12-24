@@ -4,7 +4,7 @@ import {guard} from '../../overture/kept.ts'
 import type {Step} from '../../overture/shaders.ts'
 import type {MakeLanding,LandingFilm,LandingKit} from '../station.ts'
 import times from '../../previously/times.json' with {type:'json'}
-import {landing as lasts,start} from '../timing.ts'
+import {alone,landing as lasts,start} from '../timing.ts'
 import {cues,lamp,says} from './times.ts'
 import {Page,above,dot,dotSize,dots,forgetDots,prepareDots,size,specks} from './page.ts'
 import {drawHand,hand} from './hand.ts'
@@ -18,6 +18,7 @@ import {dust,forgetHead,hum,leaning,turnHead,warmth} from './mood.ts'
 import {Window,type WindowArt} from './window.ts'
 import {Unpacked} from './unpack.ts'
 import {Bend} from './bend.ts'
+import {glow,open} from './alone.ts'
 
 export const files={
   room:'ending/landing/room.webp',tall:'ending/landing/near.webp',near:'ending/landing/near.webp',empty:'may/empty-keys.webp',photo:'previously/happy-new-year.jpg',
@@ -138,8 +139,8 @@ class Film implements LandingFilm{
     if(!this.ready)return
     this.bend.live=!low&&this.playing(t)
     this.watch();if(this.filling?.next().done)this.filling=undefined
-    t=Math.max(0,Math.min(lasts,t))
-    if(low)t=still(t)
+    t=Math.max(0,this.kit.alone?t:Math.min(lasts,t))
+    if(low)t=this.kit.alone&&t>=cues.page.leave?alone:still(t)
     const {width:w,height:h}=this.kit.canvas,c=this.c
     c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over'
     c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high'
@@ -173,7 +174,7 @@ class Film implements LandingFilm{
     let paper:DOMMatrix,close:number
     if(back){
       // His eyes go down to the page, and on to the last dot he made.
-      const v=beyond(t,w,h,phone,fit*zoom);close=v.k
+      const v=beyond(t,w,h,phone,fit*zoom,this.kit.alone);close=v.k
       paper=new DOMMatrix().translate(w/2,h/2).rotate(v.roll*degrees).scale(v.k).translate(-v.x,-v.y)
     }else{
       const look=over(t,phone,W,H),mid=base.transformPoint({x:look.x,y:look.y});close=fit*zoom*look.z
@@ -208,7 +209,7 @@ class Film implements LandingFilm{
   private closer(c:C,w:number,h:number,t:number,at:DOMMatrix,phone:boolean,scale:number){
     this.macro.draw(c,w,h,at.inverse(),scale)
     c.save();c.transform(at.a,at.b,at.c,at.d,at.e,at.f)
-    wax(c,phone,ease(2.6,4.6,scale*1080/Math.min(w,h)));ember(c,phone,t)
+    wax(c,phone,ease(2.6,4.6,scale*1080/Math.min(w,h)));ember(c,phone,t,this.kit.alone?glow(t):undefined)
     c.restore()
   }
   // For the credits. The last picture is: page, three dots, and what is red.
@@ -248,16 +249,23 @@ class Film implements LandingFilm{
   }
   // The opening's desk under the opening's camera, and the lamp's warmth over
   // all of it, which has no edge anywhere.
-  private wood(c:C,w:number,h:number,phone:boolean,level:number){
+  private wood(c:C,w:number,h:number,phone:boolean,level:number,on:boolean){
     const im=this.art.desk,k=Math.max(w/(im.naturalWidth*.68),h/(im.naturalHeight*.636)),W=im.naturalWidth*k,H=im.naturalHeight*k,x=w*.515,y=h*(phone?.467:.496),zoom=phone?1.071:1.159
     c.save();c.globalAlpha*=level
     c.translate(x,y);c.scale(zoom,zoom);c.rotate(-.064);c.translate(-x,-y)
     c.drawImage(source(im),w/2-W*.47,h/2-H*.645,W,H)
+    // Where the film ends with the page, it lies high on a phone and the desk's
+    // picture stops above the lower edge. Mirrored there, the grain runs on. The
+    // mirror stands just above a knot that the picture's own edge cuts in two.
+    if(on){
+      const part=.99,tall=H*part
+      c.translate(0,2*(h/2-H*.645+tall));c.scale(1,-1);c.drawImage(source(im),0,0,im.naturalWidth,im.naturalHeight*part,w/2-W*.47,h/2-H*.645,W,tall)
+    }
     c.restore()
   }
   private book(c:C,w:number,h:number,t:number,phone:boolean,back:boolean,wood:number){
     const r=dotSize(phone),hold=back?0:ease(cues.room.overhead-.4,cues.room.overhead+.7,t)*(1-ease(cues.lampOff-.75,cues.lampOff-.1,t))
-    if(wood>0)this.wood(c,w,h,phone,wood)
+    if(wood>0)this.wood(c,w,h,phone,wood,back&&phone&&!!this.kit.alone)
     const b=above(w,h),[W,H]=size(phone),place=dots(phone)
     c.save();c.transform(b.a,b.b,b.c,b.d,b.e,b.f)
     this.page.lie(c,phone,Math.atan2(b.b,b.a))
@@ -300,9 +308,10 @@ function over(t:number,phone:boolean,W:number,H:number){
   return {x,y,z,roll}
 }
 // The way down: the whole page, then one dot of it, straight from above.
-function beyond(t:number,w:number,h:number,phone:boolean,whole:number){
+function beyond(t:number,w:number,h:number,phone:boolean,whole:number,alone=false){
   const [W,H]=size(phone),end=last(w,h),d=dots(phone)[2],roll=phone?-.074:-.108
   const a={k:whole*(phone?.93:.90),x:W/2-(phone?4:12),y:H/2+(phone?34:10)},b={k:end.scale,x:d[0]-(end.x-w/2)/end.scale,y:d[1]-(end.y-h/2)/end.scale}
+  if(alone)return open(t,w,h,{...a,roll})
   const s=Math.max(0,Math.min(1,(t-cues.page.over+1.5)/(cues.page.dot+.7-cues.page.over+1.5))),u=s*s*s*(s*(s*6-15)+10)
   const k=a.k*(b.k/a.k)**u,far=(1/k-1/a.k)/(1/b.k-1/a.k)
   return {k,x:mix(a.x,b.x,far),y:mix(a.y,b.y,far),roll:mix(roll,end.roll,u)}

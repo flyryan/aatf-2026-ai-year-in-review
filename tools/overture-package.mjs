@@ -3,7 +3,9 @@ import {observatory} from '../src/october/art.ts'
 import take from '../art/riemann/numberphile.json' with {type:'json'}
 import {closing as standaloneLondon} from '../src/august/art.ts'
 import {build} from 'vite'
-import {releasePage,featureDir,filmFile,joinScore,master,pages,filmCover,novemberMedia,credit,typefaces} from './previously-film.mjs'
+import {releasePage,featureDir,filmFile,joinScore,master,pages,filmCover,novemberMedia,credit,typefaces,last,sound} from './previously-film.mjs'
+import {apart} from './ending/apart.mjs'
+import {carried} from '../src/ending/files.ts'
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {join, extname} from 'node:path'
@@ -23,10 +25,13 @@ if(film&&(standalone||cuts.indexOf(latest)<8))throw Error('Choose a full release
 const outDir=film?join(featureDir,'release'):astra?'working/december/astra/release':trial?'working/september/window-study':navier?'working/september/navier-release':riemann?'working/riemann/release':'working/'+latest+'/release'
 const plugins=film?[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>
   filmCover(releasePage(html),cuts.slice(1,cuts.indexOf(latest)+1))}}]:[]
-const bundle=define=>build({plugins,define,build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry}}})
+const runsOn=film&&latest==='december'&&last!=='december'
+// A film that ends with December has nothing of the ending in its script.
+const bundle=(define,own={plugins:[],define:runsOn?{}:{'import.meta.env.VITE_ENDING_LEFT_OUT':'true'}})=>build({plugins:[...plugins,...own.plugins],define:{...define,...own.define},
+  build:{outDir,emptyOutDir:true,copyPublicDir:false,rollupOptions:{input:entry,...own.output&&{output:own.output}}}})
 await bundle()
 const read=name=>readFileSync(join(outDir,name),'utf8')
-const mime={'.flac':'audio/flac','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2','.json':'application/json'}
+const mime={'.flac':'audio/flac','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.svg':'image/svg+xml','.m4a':'audio/mp4','.mp4':'video/mp4','.otf':'font/otf','.woff2':'font/woff2','.json':'application/json','.bin':'application/octet-stream'}
 const inline=name=>{
   if(!mime[extname(name)] || name.includes('..'))throw new Error('Unexpected asset '+name)
   const bytes=readFileSync(film&&name===audio?master:join('public',name))
@@ -36,7 +41,7 @@ const media=dir=>readdirSync('public/'+dir).filter(n=>/\.(webp|m4a)$/.test(n)).m
 // Only the latest master includes the entire score through this chapter.
 const feature=JSON.parse(readFileSync('art/september/layers.json','utf8')).feature
 const full=cuts.indexOf(latest)>=cuts.indexOf('september')
-const audio=(astra?'astra':riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
+const audio=runsOn?sound():(astra?'astra':riemann?'riemann':navier?'september':latest)+(full?'/review.m4a':'/score.m4a')
 const names=astra?[...media('overture').filter(path=>!path.endsWith('.m4a')),...media('astra')]:riemann?[...media('riemann'),'october/vault.webp',take.movie]:navier?
   [...media('overture').filter(path=>!path.endsWith('.m4a')),...feature.map(n=>'september/'+n+'.webp'),audio]:
   cuts.slice(0,cuts.indexOf(latest)+1).flatMap(dir=>media(dir).filter(file=>file===audio||!file.endsWith('.m4a')))
@@ -50,6 +55,8 @@ if(latest==='december'){
   // The small pictures above the scrubber.
   names.push(...(await import('../src/overture/peek.ts')).files)
 }
+// Nothing of the ending goes along before it is part of the release.
+if(runsOn)names.push(...carried(last),audio)
 if(full&&!navier)for(const image of standaloneLondon){
   const i=names.indexOf('august/'+image+'.webp')
   if(i>=0)names.splice(i,1)
@@ -83,7 +90,7 @@ console.log(output, (Buffer.byteLength(doc)/1048576).toFixed(2)+' MiB',createHas
 // only downloads it by opening it, so leave the site a script without it and
 // a second one that stands alone. overture-site.mjs names that in the page.
 if(latest==='december'){
-  await bundle({'import.meta.env.VITE_TOWN_APART':'true'})
+  await bundle({'import.meta.env.VITE_TOWN_APART':'true'},runsOn?apart(entry):undefined)
   await build({build:{outDir,emptyOutDir:false,copyPublicDir:false,rollupOptions:{input:'src/breakdown/open.ts',
     preserveEntrySignatures:'strict',output:{entryFileNames:'assets/town-[hash].js'}}}})
 }

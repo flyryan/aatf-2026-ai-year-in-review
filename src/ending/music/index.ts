@@ -11,8 +11,9 @@ import {paintings,poles,steam,world} from './world.ts'
 import {ease} from '../swirl/moves.ts'
 import {words} from '../swirl/words.ts'
 import {line} from '../world/line.ts'
+import {address} from '../../overture/stream.ts'
 
-const load=(path:string)=>{const im=new Image();im.src=new URL(import.meta.env.BASE_URL+path,document.baseURI).href;return im.decode().then(()=>im)}
+const load=(path:string)=>{const im=new Image();im.src=address(path);return im.decode().then(()=>im)}
 const sat=(x:number)=>Math.max(0,Math.min(1,x))
 export const make:Make=kit=>{
   const group=new T.Group()

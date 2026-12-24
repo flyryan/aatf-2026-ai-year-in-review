@@ -1,5 +1,7 @@
 import {RedFormat,type Texture,type WebGLRenderer} from 'three'
 import type {Step} from '../../overture/shaders.ts'
+import {unpack} from '../../overture/plates.ts'
+import {strip as cutFrom} from '../world/send.ts'
 
 const most=200000
 // Turned over while it is cut, a strip counts from the top in Chrome and from the
@@ -25,18 +27,28 @@ export function* fill(r:WebGLRenderer,t:Texture):Generator<Step>{
   t.source.dataReady=false;t.needsUpdate=true;r.initTexture(t);t.source.dataReady=true;yield 'work'
   const g=r.getContext() as WebGL2RenderingContext,rows=Math.max(8,Math.floor(most/w)),format=t.format===RedFormat?g.RED:g.RGBA
   const bind=()=>r.state.bindTexture(g.TEXTURE_2D,(r.properties.get(t) as {__webglTexture:WebGLTexture}).__webglTexture)
-  if(t.flipY)yield* fromBottom()
+  const file='naturalWidth' in image,premultiplyAlpha=t.premultiplyAlpha?'premultiply':'none'
+  if(t.flipY&&!file)yield* fromBottom()
   // Whatever is cut and not yet sent, should somebody jump on in the meantime.
-  const cut:{strip?:ImageBitmap}={};let over=false
-  try{for(let y=0;y<h;y+=rows){
+  const cut:{strip?:ImageBitmap,whole?:ImageBitmap}={};let over=false
+  try{
+  // A file is unpacked once, away from the page. Cut from the <img>, Chrome on a
+  // Mac unpacks all of it again for each strip, 20 to 60 milliseconds every time.
+  if(file){
+    let failed=false
+    image.decode().catch(()=>{}).then(()=>unpack(image,{premultiplyAlpha:'none'})).then(b=>{if(over)b.close();else cut.whole=b},()=>{failed=true})
+    while(!cut.whole&&!failed)yield 'wait'
+  }
+  for(let y=0;y<h;y+=rows){
     const n=Math.min(rows,h-y);let failed:unknown
-    createImageBitmap(image,0,t.flipY&&bottom?h-y-n:y,w,n,{imageOrientation:t.flipY?'flipY':'from-image',premultiplyAlpha:t.premultiplyAlpha?'premultiply':'none'}).then(b=>{if(over)b.close();else cut.strip=b},e=>{failed=e??Error('strip')})
+    const piece=file?cutFrom(cut.whole??image,y,w,n,t.flipY,premultiplyAlpha):createImageBitmap(image,0,t.flipY&&bottom?h-y-n:y,w,n,{imageOrientation:t.flipY?'flipY':'from-image',premultiplyAlpha})
+    piece.then(b=>{if(over)b.close();else cut.strip=b},e=>{failed=e??Error('strip')})
     while(!cut.strip){if(failed)throw failed;yield 'wait'}
     bind()
     g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
     g.pixelStorei(g.UNPACK_ALIGNMENT,4);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE)
     g.texSubImage2D(g.TEXTURE_2D,0,0,t.flipY?h-y-n:y,w,n,format,g.UNSIGNED_BYTE,cut.strip);cut.strip.close();cut.strip=undefined
     yield 'work'
-  }}finally{over=true;cut.strip?.close()}
+  }}finally{over=true;cut.strip?.close();cut.whole?.close()}
   if(t.generateMipmaps){bind();g.generateMipmap(g.TEXTURE_2D);yield 'work'}
 }

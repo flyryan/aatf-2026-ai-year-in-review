@@ -1,3 +1,4 @@
+import {unpack} from '../../overture/plates.ts'
 import {CatmullRomCurve3,Group,Matrix4,NoColorSpace,Vector3,type Texture} from 'three'
 import type {Frame,Kit,Make,Point,Station,Step,View} from '../station.ts'
 import {mix,sat,smooth} from '../../stage/math.ts'
@@ -282,7 +283,7 @@ export const make:Make=kit=>{
   const open:ImageBitmap[]=[]
   function* load(path:string):Generator<Step,HTMLImageElement>{
     let image:ImageBitmap|undefined,wrong:unknown
-    kit.picture(path).then(i=>createImageBitmap(i)).then(i=>{image=i},e=>{wrong=e??Error(path)})
+    kit.picture(path).then(i=>unpack(i)).then(i=>{image=i},e=>{wrong=e??Error(path)})
     while(!image){if(wrong)throw wrong;yield 'wait'}
     open.push(image);return image as unknown as HTMLImageElement
   }

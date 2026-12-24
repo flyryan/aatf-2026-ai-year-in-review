@@ -1,3 +1,4 @@
+import {unpack} from '../../overture/plates.ts'
 import {BufferGeometry,CanvasTexture,LinearFilter,Mesh,WebGLRenderTarget,type Camera,type ShaderMaterial,type Scene,type Texture,type WebGLRenderer} from 'three'
 import {Night} from '../../astra/night.ts'
 import type {Build} from '../../astra/build.ts'
@@ -48,7 +49,7 @@ export class Answer{
     const paints={...desk} as unknown as Record<string,HTMLImageElement|ImageBitmap>
     for(const name of ['head','tail','torso','studio'] as const){
       let done=false
-      createImageBitmap(desk[name]).then(b=>{if(this.gone)return b.close();this.unpacked.push(b);paints[name]=b;done=true},()=>{done=true})
+      unpack(desk[name]).then(b=>{if(this.gone)return b.close();this.unpacked.push(b);paints[name]=b;done=true},()=>{done=true})
       while(!done)yield 'wait'
     }
     this.room=new Listening(paints as unknown as Paints)

@@ -4,7 +4,9 @@ import {cels as juneCels} from '../src/june/art.ts'
 import {names as julyCels} from '../src/july/art.ts'
 import {names as augustCels,common as throughAugust} from '../src/august/art.ts'
 import {cels as octoberCels,observatory} from '../src/october/art.ts'
-import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit,typefaces} from './previously-film.mjs'
+import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit,typefaces,extra,last} from './previously-film.mjs'
+import {pieces} from './ending/apart.mjs'
+import {carried} from '../src/ending/files.ts'
 import { chromium } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -20,7 +22,9 @@ const name=cut[0].toUpperCase()+cut.slice(1)
 const film=process.argv.includes('--film')
 const cues=included.includes('october')?JSON.parse(readFileSync('art/'+cut+'/cues.json','utf8')):null
 const seconds=cues?cues.start+cues.duration:{august:673,september:873}[cut]
-const duration=seconds?iso(seconds+(film?lead:0)):
+// The film may run on into the landing and the credits.
+const runsOn=film&&cut==='december'&&last!=='december'
+const duration=seconds?iso(seconds+(film?lead:0)+(runsOn?extra:0)):
   {opening:'PT52S',march:'PT2M49S',april:'PT3M58S',may:'PT6M14S',june:'PT8M18S',july:'PT9M40S'}[cut]
 const media=review?cut:'overture'
 const bundle=film?join(featureDir,'release'):'working/'+media+'/release'
@@ -49,13 +53,16 @@ if(bundled.length!==2 || !bundled.every(f=>f.startsWith('assets/'+cut+'-')) ||
 // The companion to Claude's film waits in a script of its own.
 const town=included.includes('december')?readdirSync(join(bundle,'assets')).filter(f=>/^town-[\w-]+\.js$/.test(f)):[]
 if(included.includes('december')&&town.length!==1)throw Error('Expected one script for the companion')
+// So does the ending, with its own stylesheet.
+const rest=runsOn?pieces(join(bundle,'assets'),bundled.find(f=>f.endsWith('.js'))):undefined
+if(film&&bundled.some(f=>readFileSync(join(bundle,f),'utf8').includes('Look around')))throw Error('The film’s own script should have nothing of the ending in it')
 if(review&&!film)html=filmCover(html,included)
 if(film){
   const names=[...html.matchAll(/aria-label="Play from (\w+)"/g)].map(m=>m[1].toLowerCase())
   if(!html.includes('name="film-rewind"')||names.join()!==included.join())throw Error('Check full release controls')
 }
 rmSync(site,{recursive:true,force:true})
-for(const file of [...bundled,...town.map(f=>'assets/'+f)])copy(bundle,file)
+for(const file of [...bundled,...town.map(f=>'assets/'+f),...rest?Object.values(rest):[]])copy(bundle,file)
 if(film)for(const file of pages)copy('public',file)
 for(const file of [
   'brand/aatf.webp','brand/favicon.png','brand/icon.png','brand/trendai.svg',
@@ -111,6 +118,10 @@ if(review){
         (chapter==='opus'&&existsSync('public/opus/'+name+'.avif')))copy('public',chapter+'/'+name+'.avif')
     }
   }
+}
+if(runsOn)for(const file of carried(last)){
+  copy('public',file)
+  if(!cels[file])record(file)
 }
 const licenses=['node_modules/three/LICENSE',...['work','jetbrains',...(included.includes('december')?typefaces:[])].map(name=>'public/fonts/'+name+'.txt')].map(file=>readFileSync(file,'utf8'))
 if(included.includes('november'))licenses.push(credit(included.includes('december')))
@@ -192,7 +203,9 @@ const manifest=JSON.stringify(cels)
 if(!/^[a-z0-9_./,"{}[\]:-]+$/i.test(manifest))throw Error('Unexpected film asset path')
 const page=html.replace('<script type="module"', `<meta name="film-cels" content='${manifest}'>
   <meta name="film-audio" content="./${scoreFile}">${town.map(f=>`
-  <meta name="film-town" content="./assets/${f}">`).join('')}
+  <meta name="film-town" content="./assets/${f}">`).join('')}${rest?`
+  <meta name="film-ending" content="./${rest.script}">
+  <meta name="film-ending-style" content="./${rest.style}">`:''}
   <script type="module"`)
 if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENROUTER_API_KEY|\.env\b/i.test(page))throw Error('Private reference in public page')
 writeFileSync(dest('index.html'),page.replace('</head>',metadata+'\n</head>'))
@@ -215,7 +228,7 @@ writeFileSync(dest('_headers'),`/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-${['overture',...(film?['previously']:[]),...included,...(included.includes('december')?['astra','opus','peek']:[]),...(included.includes('november')?['riemann']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
+${['overture',...(film?['previously']:[]),...included,...(included.includes('december')?['astra','opus','peek']:[]),...(included.includes('november')?['riemann']:[]),...(runsOn?['ending']:[])].map(dir=>'/'+dir+'/*\n  Cache-Control: public, no-transform, max-age=31536000, immutable').join('\n\n')}
 `)
 if(site!=='working/overture/site'){
   const {compatibility_date,assets}=JSON.parse(readFileSync('wrangler.opening.jsonc','utf8'))

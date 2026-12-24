@@ -1,3 +1,4 @@
+import {unpack} from '../../overture/plates.ts'
 import type {Step} from '../../overture/shaders.ts'
 
 // While the landing gets ready, December is still playing. Long sums rest every
@@ -24,7 +25,7 @@ export function flat(w:number,h:number){
 // unpack the <img> again for each strip, 30 to 60 milliseconds every time.
 export function *whole(image:HTMLImageElement):Generator<Step,ImageBitmap>{
   const now:{all?:ImageBitmap,failed?:unknown,gone?:boolean}={}
-  image.decode().catch(()=>{}).then(()=>createImageBitmap(image)).then(b=>{if(now.gone)b.close();else now.all=b},e=>{now.failed=e??Error('picture')})
+  image.decode().catch(()=>{}).then(()=>unpack(image)).then(b=>{if(now.gone)b.close();else now.all=b},e=>{now.failed=e??Error('picture')})
   try{
     while(!now.all){if(now.failed)throw now.failed;yield 'wait'}
     return now.all

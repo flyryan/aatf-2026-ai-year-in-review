@@ -4,11 +4,12 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {chromium} from '@playwright/test'
+import sharp from 'sharp'
 import october from '../art/october/cues.json' with {type:'json'}
 import octoberCopy from '../art/october/captions.json' with {type:'json'}
 import edition from '../art/riemann/edit.json' with {type:'json'}
 import interview from '../art/riemann/numberphile.json' with {type:'json'}
-import {site,lead,filmFile,credit,novemberMedia} from './previously-film.mjs'
+import {site,lead,filmFile,credit,novemberMedia,last,extra} from './previously-film.mjs'
 import {tools} from '../src/breakdown/copy.ts'
 import {room as files} from '../src/breakdown/files.ts'
 
@@ -114,6 +115,8 @@ try{
   const initial=await page.evaluate(()=>[track.paused,track.muted,track.currentTime,track.duration])
   assert.deepEqual(initial.slice(0,3),[true,false,0])
   assert.ok(Math.abs(initial[3]-duration)<.04)
+  // The ending is large. Nothing of it comes before the film's last minutes.
+  const ending=()=>page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname).filter(p=>/\/ending[/-]/.test(p)))
   if(!offline){
     const early=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname))
     assert.equal(early.some(p=>/\/(january|may|august|september|october|november|riemann|astra|opus|december|peek)\//.test(p)),false)
@@ -151,7 +154,8 @@ try{
       const position=document.querySelector('#position')
       position.value=String(time);position.dispatchEvent(new Event('input'))
     },t)
-    await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'))
+    // Without a graphics card the credits take their time to unpack.
+    await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
     const [at,text]=await page.evaluate(()=>[track.currentTime,document.querySelector('#caption').textContent])
     assert.ok(Math.abs(at-t)<.05,t+' seek failed at '+at)
     assert.ok(text.length>0)
@@ -256,7 +260,8 @@ try{
   if(december){
     const {start,end,at}=await import('../src/december/timing.ts')
     assert.equal(december,lead+start)
-    assert.equal(duration,december+end)
+    assert.equal(duration,december+end+extra)
+    if(!offline)assert.deepEqual(await ending(),[],'The ending should wait for the last minutes')
     for(const [scene,phrase] of [
       ['memory',/drawer/],['orbit',/satellites/],['qwen',/Opus 4.6/],['astra',/given 6 hours/],
       ['scanner',/microfilm/],['lyria',/Lyria 4/],['agents',/43,000/],['claude',/3D/],
@@ -372,12 +377,26 @@ try{
     await page.mouse.move(400,100)
     assert.ok(await page.locator('#peek').isHidden())
   }
+  if(december&&extra){
+    const {start,landing,at:part}=await import('../src/ending/timing.ts'),{default:said}=await import('../src/ending/says.json',{with:{type:'json'}})
+    // Every part draws something, says what it shows, and keeps the player's clock.
+    for(const [from,lines] of [[0,said.landing],...last==='credits'?Object.entries(part).map(([id,t])=>[landing+t,said[id]]):[]]){
+      const [t,text]=lines[Math.min(1,lines.length-1)]
+      assert.equal(await seek(lead+start+from+t+.4),text)
+      const on=await page.evaluate(()=>[...document.querySelectorAll('#theater canvas')].filter(c=>c.offsetParent).at(-1).id)
+      const {channels}=await sharp(await page.locator('#theater').screenshot()).stats()
+      assert.ok(Math.max(...channels.map(c=>c.stdev))>4,'Nothing to see at '+(from+t))
+      assert.equal(on,from<landing?'landing':'hall')
+    }
+    if(!offline)assert.ok((await ending()).length>12)
+  }
   await seek(duration)
+  // The film's last picture carries the way on: at its end, or after December.
+  const way=extra?'#after':'#bar'
   if(december){
-    assert.ok(await page.locator('#bar [data-listen]').isVisible())
-    await page.locator('#bar [data-listen]').click()
+    await page.locator(way+' [data-listen]').click()
     await page.locator('#making #back').click()
-    assert.equal(await visit('#bar [data-town]'),town)
+    assert.equal(await visit(way+' [data-town]'),town)
     await page.locator('#town #close').click()
     await page.locator('#town').waitFor({state:'hidden'})
   }
@@ -385,8 +404,10 @@ try{
   await page.locator('#playroom').waitFor({state:'visible'})
   await page.locator('#wheels [data-place="9"]').click()
   await page.locator('#returnFilm').click()
-  await play('#replay')
+  await play(extra?'#after [data-again]':'#replay')
   assert.ok(await page.evaluate(()=>track.currentTime<3))
+  // The opening has the picture to itself again.
+  if(extra)assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#landing,#hall')].filter(c=>!c.hidden).length),0)
   assert.deepEqual(errors,[])
-  console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),(december?'December, listening room, paper town'+(town?'':' (a still picture: this browser has no WebGL 2)')+', ': '')+'game and replay.')
+  console.log('Passed',duration+'s',starts.length,'chapters, Sources,'+(november?' November, Riemann video, finale,':''),(december?'December, listening room, paper town'+(town?'':' (a still picture: this browser has no WebGL 2)')+', ': '')+(extra?'the '+(last==='landing'?'landing':'landing, credits')+' and end screen, ':'')+'game and replay.')
 }finally{await browser.close()}

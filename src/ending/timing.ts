@@ -16,3 +16,8 @@ for(const [id,bars] of stations){at[id]=end;lasts[id]=bars*bar;end=Math.round((e
 export const credits=end
 export const duration=landing+credits
 export const length=start+duration
+// Where a release may end: src/ending/release.json, docs/releases.md. The landing
+// alone keeps its page open instead of following the line, so it needs longer.
+export const alone=56
+export const ends={december:0,landing:alone,credits:duration} as const
+export type Ends=keyof typeof ends

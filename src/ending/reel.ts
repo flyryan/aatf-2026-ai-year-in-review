@@ -1,6 +1,6 @@
 import {December} from '../december/reel.ts'
 import times from '../previously/times.json' with {type:'json'}
-import {start,landing,duration,type StationId} from './timing.ts'
+import {start,landing,duration,ends,at,stations,type StationId} from './timing.ts'
 import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
 import {loadCels,decode} from '../overture/stream.ts'
 import {Credits,type Visit} from './credits.ts'
@@ -47,12 +47,18 @@ export class Ending{
   // `cues` is the player's own list for screen readers, on its own clock, `ahead` of
   // the film's. Each scene brings its lines along when it is built.
   static async load(screen:HTMLCanvasElement,cues:[number,string][]=[],ahead=0){
-    const film=new Ending(screen,await December.load(screen),cues,ahead)
+    const film=new Ending(screen,await December.load(screen),'credits',cues,ahead)
     if(master)await film.everything()
     return film
   }
-  constructor(private readonly screen:HTMLCanvasElement,private readonly december:December,private readonly cues:[number,string][]=[],private readonly ahead=0){
+  // Where the film ends. Without the credits the landing keeps its page.
+  private readonly lands:number
+  private readonly over:number
+  // Parts that can't be built. The film goes on without them.
+  private readonly broken=new Set<string>()
+  constructor(private readonly screen:HTMLCanvasElement,private readonly december:December,private readonly until:'landing'|'credits'='credits',private readonly cues:[number,string][]=[],private readonly ahead=0){
     this.page=sheet(screen,'landing')
+    this.over=ends[until];this.lands=until==='credits'?landing:Infinity
   }
   get playset(){return this.december.playset}
   // The film at any second of the live player's clock, drawn now on its own
@@ -87,16 +93,16 @@ export class Ending{
     const load=found['./landing/index.ts']
     if(load)return this.opening=load().then(({make})=>{
       this.page.width=this.w;this.page.height=this.h
-      const kit:LandingKit={canvas:this.page,picture,film:this.film}
+      const kit:LandingKit={canvas:this.page,picture,film:this.film,alone:this.until==='landing'}
       this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare()
       this.tell(0,this.first.says)
     },e=>console.error('Landing',e))
   }
-  private async everything(){
+  async everything(){
     await this.open()
     if(this.warming)for(const step of this.warming)if(step==='wait')await new Promise<void>(go=>setTimeout(go,4))
     this.warming=undefined
-    if(!new URLSearchParams(location.search).has('landing'))await this.reel.everything()
+    if(this.until==='credits'&&!new URLSearchParams(location.search).has('landing'))await this.reel.everything()
   }
   resize(w:number,h:number){
     this.w=w;this.h=h
@@ -108,28 +114,38 @@ export class Ending{
   prepareNext(time:number){
     const t=time-start
     if(t<0)this.december.prepareNext(time)
+    if(master)return
     if(t<-14){this.release();return}
     void this.open()
     if(this.warming){if(this.warming.next().done)this.warming=undefined;return}
     // The film's own last scenes come first. The landing has time to spare.
-    if(t>1)this.reel.step(t-landing)
+    if(t>1&&this.until==='credits')this.reel.step(t-landing)
   }
   frameAt(time:number,low=false){
     if(this.away===time)return
     this.away=undefined;this.last=time
     if(!this.there())void this.hurry()
     const t=time-start
-    this.page.hidden=!(t>=0&&t<landing)
-    if(this.stage)this.stage.hidden=t<landing
+    this.page.hidden=!(t>=0&&t<this.lands)
+    if(this.stage)this.stage.hidden=t<this.lands
     if(t<0){this.fit(this.w,this.h);this.december.frameAt(time,low);return}
-    if(t<landing){this.first?.frameAt(t,low);return}
+    if(t<this.lands){this.first?.frameAt(Math.min(t,this.over),low);return}
     this.reel.frameAt(Math.min(t,duration)-landing,low);this.stage!.hidden=false
   }
-  // Whether what this moment shows is ready to be shown.
-  private there(){
-    const t=this.last-start
-    if(t<0||master)return true
-    return t<landing?!!this.first&&!this.warming:!!this.credits?.whole(Math.min(t,duration)-landing)
+  private part(t:number){return t<this.lands?'landing':stations.findLast(([id])=>at[id]<=t-landing)?.[0]??'landing'}
+  // Whether what a moment shows is ready to be shown.
+  stands(time:number){
+    const t=time-start
+    if(t<0||master||this.broken.has(this.part(t)))return true
+    return t<this.lands?!!this.first&&!this.warming:!!this.credits?.whole(Math.min(t,duration)-landing)
+  }
+  private there(){return this.stands(this.last)}
+  // The player holds the film until a moment stands.
+  async arrive(when:()=>number){
+    while(!this.stands(when())){
+      this.last=when();await this.hurry()
+      await new Promise(go=>setTimeout(go,4))
+    }
   }
   // After a jump nobody waits a frame for each step, and a paused film asks for
   // no frame at all. So the work goes on by itself, a little at a time.
@@ -140,11 +156,11 @@ export class Ending{
       for(let since=performance.now();!this.there();){
         const t=this.last-start
         let step:Step|undefined
-        if(t>=landing)step=this.reel.step(Math.min(t,duration)-landing)
+        if(t>=this.lands)step=this.reel.step(Math.min(t,duration)-landing)
         else if(!this.first)await this.open(),step=this.first&&'work'
         else{const next=this.warming!.next();if(next.done)this.warming=undefined;step=next.done?'work':next.value}
         // It can't be built. Somebody has been told already.
-        if(!step&&!this.there())return
+        if(!step&&!this.there()){this.broken.add(this.part(t));return}
         if(step==='wait'||performance.now()-since>8){await new Promise(go=>setTimeout(go,step==='wait'?4:0));since=performance.now()}
       }
       this.screen.dispatchEvent(new Event('backdropready'))
@@ -153,6 +169,7 @@ export class Ending{
   // After the end the last picture stays alive: `seconds` past the end. Says
   // whether the morning is there. After a jump it may still be on its way.
   linger(seconds:number){
+    if(this.until==='landing'){this.first?.frameAt(this.over+Math.max(0,seconds),false);return this.there()}
     if(!this.credits)return false
     const there=this.there()
     if(!there)void this.hurry()
@@ -180,12 +197,16 @@ export class Ending{
   // shows once more, as after a jump. A visit ends with it.
   private renew(){
     this.close();this.away=undefined
-    if(this.last>=start+landing)this.frameAt(this.last)
+    if(this.last>=start+this.lands)this.frameAt(this.last)
   }
   private release(){
     this.close()
     this.first?.dispose();this.first=this.warming=this.opening=undefined;this.making=false
   }
+  // Played again from the very start: the opening needs neither the ending's
+  // canvases nor what they hold.
+  // Whoever takes single pictures keeps everything: his page stands at the opening.
+  leave(){if(master)return;this.last=0;this.away=undefined;this.page.hidden=true;if(this.first||this.making||this.credits)this.release()}
   dispose(){this.release();this.page.remove()}
 }
 

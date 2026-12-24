@@ -18,6 +18,16 @@
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
 #after ul{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;gap:0 clamp(14px,1.8vw,30px)}
 #after li{display:block}
+#after li:has(>[hidden]){display:none}
+/* Without the credits there is one button less, and the two that are left stand side by side. */
+#after[data-part=landing]{flex-flow:row wrap}
+#after[data-part=landing] ul:last-of-type{flex-basis:100%}
+/* The smallest screens keep three ways on. Sources opens the two companions as well. */
+#after.least li:has(>:is([data-listen],[data-town])){display:none}
+#after.least{flex-flow:row wrap}
+#after.least ul{gap:0 8px}
+#after.least ul:last-of-type{flex-basis:auto}
+#after.least:not(.foot) .large{padding:0 .8em}
 #after button,#after a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;color:inherit;background:none;border:0;font:inherit;white-space:nowrap;text-align:left;text-decoration:underline 1px;text-underline-offset:.34em}
 #after .today,#after .large{min-height:var(--tall);text-decoration:none}
 #after .today{padding:0 1.2em;border-radius:4px;color:var(--ivory);background:var(--dusk);font:700 calc(clamp(17px,min(1.55vw,2.7vh),26px)*var(--size,1))/1.15 Gotham,sans-serif}
@@ -30,17 +40,17 @@
 #after.foot>*{pointer-events:auto}
 #after.foot{--tall:44px}
 #after.foot .today{position:absolute;font-size:clamp(15px,1.1vw,20px)}
-#after.foot ul{position:absolute;bottom:calc(54px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:0 18px;color:var(--ivory);text-shadow:0 1px 6px #071722}
+#after.foot ul{position:absolute;bottom:max(var(--floor),calc(54px + env(safe-area-inset-bottom)));flex-wrap:nowrap;gap:0 18px;color:var(--ivory);text-shadow:0 1px 6px #071722}
 #after.foot ul:first-of-type{gap:10px;left:max(var(--edge),env(safe-area-inset-left))}
 #after.foot ul:last-of-type{right:max(var(--edge),env(safe-area-inset-right))}
 #after.foot .large{font:inherit}
-#after.foot::before{content:'';position:absolute;inset:auto 0 40px;height:112px;background:linear-gradient(transparent,#071722d9 60%,transparent)}
+#after.foot::before{content:'';position:absolute;inset:auto 0 calc(var(--floor) - 14px);height:112px;background:linear-gradient(transparent,#071722d9 60%,transparent)}
 /* The end has its own way back and its own Sources. */
-[data-state=end]:has(#after:not([hidden])) #replay,[data-state=end]:has(#after:not([hidden])) #info{display:none}
+[data-state=end]:has(#after:not([hidden])) #bar :is(#replay,#info,[data-listen],[data-town]){display:none}
 
 #notes .full{border:0}
-#after.early{color:var(--ivory)}
-#after.early .today{color:var(--dusk);background:var(--honey)}
+#after:is(.early,[data-on=desk]){color:var(--ivory)}
+#after:is(.early,[data-on=desk]) .today{color:var(--dusk);background:var(--honey)}
 #notes dl{margin:0}
 #notes dt{margin:1rem 0 .15rem;font:700 .95rem/1.42 Work,sans-serif}
 #notes dd{margin:0;overflow-wrap:anywhere}
@@ -52,7 +62,7 @@
   .beside:hover{background:#071722e0;color:var(--honey)}
   #after button:not(.large):hover{text-decoration-thickness:2px}
   #after .large:hover{color:var(--ivory);background:var(--dusk);border-color:var(--dusk)}
-  #after:is(.foot,.early) .large:hover{color:var(--dusk);background:var(--ivory);border-color:var(--ivory);text-shadow:none}
+  #after:is(.foot,.early,[data-on=desk]) .large:hover{color:var(--dusk);background:var(--ivory);border-color:var(--ivory);text-shadow:none}
   #after .today:hover{background:#14303d;color:#fff}
 }
 @media(max-aspect-ratio:1/1){

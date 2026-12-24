@@ -85,10 +85,11 @@ export function wax(c:C,phone:boolean,level:number,only=false){
   }
 }
 // It starts to glow, and the first bit of the line leaves.
-export function ember(c:C,phone:boolean,t:number){
-  const g=ease(cues.glow,lasts-.15,t)
+// `alone`: only the glow, and nothing follows it.
+export function ember(c:C,phone:boolean,t:number,alone?:number){
+  const g=alone??ease(cues.glow,lasts-.15,t)
   if(g<=0)return
-  const r=dotSize(phone),[x,y]=dots(phone)[2],d=reach(t)*r
+  const r=dotSize(phone),[x,y]=dots(phone)[2],d=alone===undefined?reach(t)*r:0
   c.save()
   c.globalAlpha=g
   spot(c,x,y,r*2.2,r*2.2,'#ff5a3c8c','#ff5a3c66','#ff5a3c30','#ff5a3c0e','#ff5a3c00')

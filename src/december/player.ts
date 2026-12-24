@@ -4,21 +4,25 @@ import {prepareGame} from '../march/play.ts'
 import {listeningRoom} from '../astra/score/credits.ts'
 import {peek} from '../overture/peek.ts'
 import {paperTown} from '../breakdown/enter.ts'
+import {extra,joined,listen,part,sound} from '../ending/join.ts'
 import {length,start} from './timing.ts'
 import {excerpt} from '../november/feature.ts'
 import {December} from './reel.ts'
 import {descriptions} from './copy.ts'
 
 const review=!!document.getElementById('chapters')
+const notes=chapterNotes()
 listeningRoom()
 peek()
 paperTown()
 player({
-  length,excerpt,cues:descriptions,score:'december/review.m4a',playLabel:review?'Play film':'Play December',startAt:review?0:start,
+  length:length+extra,excerpt,cues:descriptions,score:sound,playLabel:review?'Play film':'Play December',startAt:review?0:start,
   async load(canvas){
-    const film=await December.load(canvas)
+    const film=await December.load(canvas),whole=joined(canvas,film)
     prepareGame(film.playset)
-    return film
+    await whole.ready
+    return whole.film
   },
-  ...chapterNotes()
+  ...notes,part,
+  ready(jump,describe){listen(describe);notes.ready(jump)}
 })

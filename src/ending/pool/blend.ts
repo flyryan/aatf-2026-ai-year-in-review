@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {resource} from '../../overture/stream.ts'
+import {address} from '../../overture/stream.ts'
 import {grain} from '../../september/light.ts'
 import {TAU} from '../../stage/math.ts'
 import {Strokes,type P3} from './lines.ts'
@@ -14,7 +14,7 @@ interface Head{
 }
 export interface Blend{head:Head,lines:{kind:number,radius:number,points:P3[]}[],verts:Int16Array,faces:Uint16Array,lens:Lens[]}
 export async function readBlend():Promise<Blend>{
-  const b=await (await fetch(resource('ending/pool/plan.bin'))).arrayBuffer()
+  const b=await (await fetch(address('ending/pool/plan.bin'))).arrayBuffer()
   const n=new DataView(b).getUint32(0,true)
   const head=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))) as Head
   const count=head.tubes.reduce((s,o)=>s+o.lines.reduce((a,x)=>a+x,0),0)

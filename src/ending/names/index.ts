@@ -8,16 +8,6 @@ import {line,type Line} from '../world/line.ts'
 import {addressOnCard,board,cards,company,paintCard,promise,sourceAt,title,turn,type Board,type Marks} from './cards.ts'
 
 const distance=9
-// The company's mark is a drawing without a size of its own. Give it one before
-// it is painted, or some browsers paint nothing.
-async function mark(kit:Kit){
-  const image=await kit.picture(company.logo)
-  const text=await (await fetch(image.currentSrc||image.src)).text()
-  const url=URL.createObjectURL(new Blob([text.replace('<svg ','<svg width="1870" height="380" ')],{type:'image/svg+xml'})),own=new Image()
-  own.src=url
-  try{await own.decode()}catch{return image}finally{URL.revokeObjectURL(url)}
-  return own
-}
 // How the camera stands at `t`, with the width of its view.
 const pose=(t:number,ratio:number)=>{
   const v=look(before+t,ratio),eye=new Vector3(...v.position),g=Math.tan(v.fov*Math.PI/360)
@@ -65,7 +55,7 @@ export const make:Make=(kit:Kit):Station=>{
       yield* world.prepare()
       if(!world.group.parent)group.add(world.group)
       let failed:unknown
-      Promise.all([kit.picture('brand/aatf.webp'),mark(kit)]).then(([badge,logo])=>{marks={badge,logo}},e=>{failed=e})
+      Promise.all([kit.picture('brand/aatf.webp'),kit.picture(company.logo)]).then(([badge,logo])=>{marks={badge,logo}},e=>{failed=e})
       while(!marks){if(failed)throw failed;yield 'wait'}
       const c=kit.renderer.domElement;yield* hang(c.width,c.height,false)
     },
