@@ -71,11 +71,11 @@ export class Hall{
           for(int i=0;i<7;i++){
             float k=float(i)/6.,a=turn+float(i)*2.4;
             vec2 o=vec2(cos(a)*.55,sin(a)*1.5)*sqrt(k)*rough*.0105;
-            float g=1.-.5*k;image+=min(textureLod(mirror,at+o,lod).rgb,vec3(7.))*g;total+=g;
+            float g=1.-.5*k;image+=min(vec3(7.),max(vec3(0.),textureLod(mirror,at+o,lod).rgb))*g;total+=g;
           }
           image/=total;
           // The wide, soft part of the shine: what is above colours the floor.
-          vec3 wide=textureLod(mirror,at+vec2(0.,.03),log2(size)-3.6).rgb;
+          vec3 wide=max(vec3(0.),textureLod(mirror,at+vec2(0.,.03),log2(size)-3.6).rgb);
           // Where a thing touches the lacquer its image is nearly as bright.
           float shine=mix(.50,.97,pow(graze,2.5))*(.62+.38*exp(-gap*.55));
           // Large slabs, laid without a gap you could feel.
@@ -89,10 +89,12 @@ export class Hall{
           gl_FragColor=vec4(fade(c,ray,d),shown);
         }`}))
     this.floor.rotation.x=-Math.PI/2;this.floor.layers.set(1);this.floor.renderOrder=-90
-    // Pillars in two rows, further apart than any picture is wide.
+    // Pillars in two rows, further apart than any picture is wide. `centroid`: at the
+    // rim of a round thing the middle of a pixel can lie outside the triangle, far
+    // enough for its position to be no number any more.
     const stone=(k:number)=>new ShaderMaterial({uniforms:{...shared,shown:this.shown},defines:{RAIL:k},
-      vertexShader:'varying vec3 w;varying vec3 n;varying vec3 o;void main(){o=position;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
-      fragmentShader:`uniform float now;varying vec3 w;varying vec3 n;varying vec3 o;${noise}${lit}${fog}
+      vertexShader:'centroid varying vec3 w;centroid varying vec3 n;centroid varying vec3 o;void main(){o=position;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
+      fragmentShader:`uniform float now;centroid varying vec3 w;centroid varying vec3 n;centroid varying vec3 o;${noise}${lit}${fog}
         void main(){
           vec3 ray=w-cameraPosition;float d=length(ray);ray/=d;vec3 m=normalize(n);
           #if RAIL==0

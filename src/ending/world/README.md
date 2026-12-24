@@ -27,11 +27,13 @@ python3 working/opus/turn.py node tools/ending/speed.mjs snow steps
 python3 working/opus/turn.py node tools/ending/speed.mjs table
 # does the station give everything back to the graphics card, also when it is stopped half built?
 python3 working/opus/far.py . --as LANE --gpu -- node tools/ending/leak.mjs snow
+# a point whose light is no number: one of them can flash over the whole picture
+python3 working/opus/far.py . --as LANE --gpu -- node tools/ending/broken.mjs 16:48 --rate 60 --size 1920x1080 --who
 # does a picture jump, flash, stand still or go in jerks? On the clock of the whole ending: the credits begin at 52.8
 python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE/pops -- node tools/ending/pops.mjs 68.8:100.8 --rate 60 --out working/ending/build/LANE/pops
 ```
 
-`shoot.mjs` ends with an error if the page warns about anything. `--light` shows the coarser floor and air of a slow machine. `--low` shows the version for reduced motion, `--sheet` writes only the contact sheet, `--columns` and `--cell` shape it. More at the top of `tools/ending/shoot.mjs`. `--take PATH` in far.py for files that Git ignores.
+`shoot.mjs` ends with an error if the page warns about anything. `--light` shows the coarser floor and air of a slow machine. `--low` shows the version for reduced motion, `--sheet` writes only the contact sheet, `--columns` and `--cell` shape it. `--webkit` shows what Safari shows (on the Mac, through `turn.py`), `--against DIR` says how far each picture is from the same one in DIR. More at the top of `tools/ending/shoot.mjs`. `--take PATH` in far.py for files that Git ignores.
 
 ## Builders
 

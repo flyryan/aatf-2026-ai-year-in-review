@@ -83,7 +83,8 @@ float disc(vec2 q){float d=away(q);return clamp((d-focus.x)/d*focus.y,-focus.z,f
 void main(){
   // All four pixels count, so that an edge between soft and sharp has no steps.
   vec2 o=texel*.5;
-  gl_FragColor=vec4(min(texture2D(scene,at).rgb,vec3(12.)),(disc(at+o)+disc(at-o)+disc(at+vec2(o.x,-o.y))+disc(at+vec2(-o.x,o.y)))*.25);
+  // max with the 0 first: light that is no number becomes none, and does not spread.
+  gl_FragColor=vec4(min(vec3(12.),max(vec3(0.),texture2D(scene,at).rgb)),(disc(at+o)+disc(at-o)+disc(at+vec2(o.x,-o.y))+disc(at+vec2(-o.x,o.y)))*.25);
 }`
 const blur=/* glsl */`
 uniform sampler2D scene;
@@ -134,8 +135,8 @@ uniform float first;
 uniform sampler2D type1;
 varying vec2 at;
 vec3 take(vec2 o){
-  vec3 c=min(texture2D(scene,at+o*texel).rgb,vec3(16.));
-  if(first>.5){vec4 t=texture2D(type1,at+o*texel);c=c*(1.-t.a)+min(t.rgb,vec3(16.));}
+  vec3 c=min(vec3(16.),max(vec3(0.),texture2D(scene,at+o*texel).rgb));
+  if(first>.5){vec4 t=max(vec4(0.),texture2D(type1,at+o*texel));c=c*(1.-t.a)+min(t.rgb,vec3(16.));}
   float l=max(max(c.r,c.g),c.b);
   return c*mix(1.,smoothstep(.45,1.5,l)*.9+.1,first);
 }
@@ -171,7 +172,7 @@ varying vec2 at;
 float grain1(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec3 stage(vec2 q){
   vec4 b=texture2D(soft,q);
-  return mix(texture2D(scene,q).rgb,b.rgb,b.a);
+  return mix(max(vec3(0.),texture2D(scene,q).rgb),b.rgb,b.a);
 }
 void main(){
   vec2 q=at-.5;float edge=dot(q,q);
@@ -180,7 +181,7 @@ void main(){
   vec3 c=stage(at);
   if(look.w>0.){c.r=mix(c.r,stage(at+split).r,.85);c.b=mix(c.b,stage(at-split).b,.85);}
   // Type and the red line come after the lens, untouched by what is behind.
-  vec4 word=texture2D(type1,at);
+  vec4 word=max(vec4(0.),texture2D(type1,at));
   c=c*(1.-word.a)+word.rgb;
   c+=texture2D(air1,at).rgb+texture2D(glow,at).rgb*look.x;
   c*=1.-look.z*smoothstep(.06,.6,edge*(1.+.35*step(texel.x,texel.y)));

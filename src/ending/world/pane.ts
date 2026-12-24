@@ -89,8 +89,11 @@ varying vec2 at;varying vec3 w;varying vec3 n;varying vec3 o;varying float part;
 varying vec3 axisX;varying vec3 axisY;varying vec3 axisZ;
 ${tone}${noise}${lit}
 const vec3 green=vec3(.42,1.,.80);
+// How fast the picture changes from pixel to pixel, asked before any branch: at
+// the edge of one WebKit does not know it.
+vec2 gx,gy;
 vec4 paint(vec2 q,float lod){
-  vec4 c=lod<.5?texture2D(map,q):textureLod(map,q,lod);
+  vec4 c=lod<.5?textureGrad(map,q,gx,gy):textureLod(map,q,lod);
   if(raw>.5)c.rgb=light(c.rgb);
   // The picture is painted on from the left, with the edge of a wide brush.
   float brush=.03*(value(vec2(q.y*9.,1.))-.5)+.012*(value(vec2(q.y*70.,4.))-.5);
@@ -106,13 +109,15 @@ void main(){
   float lit1=state.x,edge1=state.y,gold=state.z,show=state.w;
   float wide=log2(float(textureSize(map,0).x));
   vec3 c=vec3(0.);float a=1.;
+  // The paint is on the far side of the glass: look through to it.
+  vec3 local=vec3(dot(ray,axisX),dot(ray,axisY),dot(ray,axisZ));
+  vec3 bent=normalize(vec3(local.xy/1.5,sign(local.z)*sqrt(max(.01,1.-dot(local.xy,local.xy)/2.25))));
+  float front=side1<.5?1.:0.;
+  // The picture lies inside the slab, smaller than the glass around it.
+  vec2 q=(at-.5)*size.xy/pic+front*bent.xy/abs(bent.z)*size.z*.8/pic+.5;
+  gx=dFdx(q);gy=dFdy(q);
+  float along=abs(m.x)>.6?o.y:o.x,quick=fwidth(along);
   if(side1<1.5){
-    // The paint is on the far side of the glass: look through to it.
-    vec3 local=vec3(dot(ray,axisX),dot(ray,axisY),dot(ray,axisZ));
-    vec3 bent=normalize(vec3(local.xy/1.5,sign(local.z)*sqrt(max(.01,1.-dot(local.xy,local.xy)/2.25))));
-    float front=side1<.5?1.:0.;
-    // The picture lies inside the slab, smaller than the glass around it.
-    vec2 q=(at-.5)*size.xy/pic+front*bent.xy/abs(bent.z)*size.z*.8/pic+.5;
     vec2 out1=max(abs(q-.5)-.5,0.)*pic;
     float over=max(out1.x,out1.y);
     if(over>0.){
@@ -144,8 +149,7 @@ void main(){
     // The cut edge gathers the light of the picture and glows green.
     vec2 rim=clamp(at,.012,.988);
     vec3 in1=paint(rim,wide-4.).rgb*.6+paint(mix(rim,vec2(.5),.12),wide-3.).rgb*.7;
-    float along=abs(m.x)>.6?o.y:o.x;
-    float fine=1.-smoothstep(.15,.9,fwidth(along)*17.);
+    float fine=1.-smoothstep(.15,.9,quick*17.);
     float vein=.72+.42*value(vec2(along*2.2,o.z*30.*fine))+.24*fine*(value(vec2(along*17.,3.))-.5);
     c=in1*mix(green,vec3(1.),.18)*(lit1*1.15+edge1*2.2)*vein+green*vec3(.16,.17,.13)*edge1*vein;
     if(side1>2.5)c=c*1.5+green*vec3(.03,.03,.026)*(lit1+edge1);

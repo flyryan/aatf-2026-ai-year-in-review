@@ -37,8 +37,10 @@ float open1(){
 }
 // A sheet of type as sharp as its distance allows.
 vec4 ink(sampler2D map,vec2 at){
-  if(coc<.7)return texture2D(map,at,-.5);
+  // Before any branch: at its edge WebKit does not know how fast the place changes, and
+  // takes the smallest copy. That was a dashed line across the sheet.
   vec2 dx=dFdx(at),dy=dFdy(at),full=vec2(textureSize(map,0));
+  if(coc<.7)return textureGrad(map,at,dx*.7071,dy*.7071);
   float rate=max(length(dx*full),length(dy*full)),lod=max(0.,log2(rate*max(1.,coc*.42)));
   vec4 sum=textureLod(map,at,lod);
   for(int i=0;i<12;i++){

@@ -69,9 +69,8 @@ try{
     console.log('station   middle  worst  script   slowest moments (seconds of the station: middle / worst)')
     for(const id of ids){
       const l=list.filter(x=>x.id===id),slow=[...l].sort((a,b)=>middle(b.all)-middle(a.all)).slice(0,4)
-      // A picture that took long only once: something was made at the moment it was first seen.
-      const once=l.flatMap(x=>{const s=[...x.all].sort((a,b)=>b-a);return s[0]>3*middle(x.all)&&s[0]>25&&s[1]<s[0]/2?[(x.t-at0[id]).toFixed(1)+': '+s[0].toFixed(0)]:[]})
-      console.log(id.padEnd(9),middle(l.flatMap(x=>x.all)).toFixed(1).padStart(6),Math.max(...l.flatMap(x=>x.all)).toFixed(0).padStart(6),middle(l.flatMap(x=>x.script)).toFixed(1).padStart(7),'  '+slow.map(x=>(x.t-at0[id]).toFixed(1)+': '+middle(x.all).toFixed(1)+' / '+Math.max(...x.all).toFixed(0)).join(',  ')+(once.length?'   once only '+once.join(', '):''))
+      const top=l.flatMap(x=>x.all.map(ms=>[ms,x.t-at0[id]])).sort((a,b)=>b[0]-a[0]).filter(([ms])=>ms>16).slice(0,3)
+      console.log(id.padEnd(9),middle(l.flatMap(x=>x.all)).toFixed(1).padStart(6),Math.max(...l.flatMap(x=>x.all)).toFixed(0).padStart(6),middle(l.flatMap(x=>x.script)).toFixed(1).padStart(7),'  '+slow.map(x=>(x.t-at0[id]).toFixed(1)+': '+middle(x.all).toFixed(1)+' / '+Math.max(...x.all).toFixed(0)).join(',  ')+(top.length?'   largest '+top.map(([ms,t])=>ms.toFixed(0)+' at '+t.toFixed(1)).join(', '):''))
     }
     const over=list.flatMap(x=>x.all).filter(x=>x>16).length,n=list.flatMap(x=>x.all).length
     console.log(n+' pictures, '+over+' above 16 ms, '+list.flatMap(x=>x.all).filter(x=>x>11).length+' above 11 ms. The three rounds, middle of all: '+[0,1,2].map(r=>middle(list.map(x=>x.rounds[r])).toFixed(1)).join(', '))

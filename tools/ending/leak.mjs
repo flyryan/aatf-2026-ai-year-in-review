@@ -11,11 +11,12 @@ const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--en
 try{
   const page=await browser.newPage({viewport:{width:960,height:540}})
   page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/ReadPixels/.test(m.text()))console.log(m.type(),m.text().slice(0,500))});page.on('pageerror',e=>console.log('pageerror',e.message))
+  // Only the credits' own canvas counts: the landing prepares its glass meanwhile.
   await page.addInitScript(()=>{
     const p=WebGL2RenderingContext.prototype;window.live={}
     for(const [kind,make,free] of [['texture','createTexture','deleteTexture'],['buffer','createBuffer','deleteBuffer'],['program','createProgram','deleteProgram'],['target','createFramebuffer','deleteFramebuffer'],['array','createVertexArray','deleteVertexArray']]){
       window.live[kind]=0;const a=p[make],b=p[free]
-      p[make]=function(){window.live[kind]++;return a.call(this)};p[free]=function(x){if(x)window.live[kind]--;return b.call(this,x)}
+      p[make]=function(){if(this.canvas.id==='hall')window.live[kind]++;return a.call(this)};p[free]=function(x){if(x&&this.canvas.id==='hall')window.live[kind]--;return b.call(this,x)}
     }
   })
   await page.goto(server.resolvedUrls.local[0]+'ending.html?size=960x540')
