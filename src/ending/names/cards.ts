@@ -65,7 +65,9 @@ function even(c:CanvasRenderingContext2D,s:string,font:string){
   const best=cuts.reduce((p,q)=>q.wide<p.wide?q:p);return [best.a,best.b]
 }
 // The last card, measured once for the picture and for the link over it.
-const unit=(w:number,h:number)=>w/h<1?w/390:Math.min(w/1280,h/640)
+// Upright, the longest card needs 740 units of height: less on a tablet, or on a
+// phone whose browser shows its bars.
+const unit=(w:number,h:number)=>w/h<1?Math.min(w/390,h/740):Math.min(w/1280,h/640)
 const above=(phone:boolean)=>phone?.045:.0
 export function sourceAt(w:number,h:number){
   const phone=w/h<1,u=unit(w,h),d=(phone?112:100)*u,big=(phone?50:92)*u,y=h*(phone?.18:.145)
@@ -76,8 +78,9 @@ export function sourceAt(w:number,h:number){
 export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:boolean):Generator<Step,Painted>{
   const phone=w/h<1,c=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!
   const u=unit(w,h),font=(f:string,px:number)=>f.replace(' ',' '+px+'px ')+', Jet, sans-serif'
-  c.canvas.width=w;c.canvas.height=Math.round(h*(phone?.61:.60))
-  const H=c.canvas.height,mid=w/2
+  const H=Math.round(h*(phone?.61:.60)),mid=w/2
+  // A little more than that, for the tail of a g in the last row.
+  c.canvas.width=w;c.canvas.height=H+Math.ceil(16*u)
   const put=(s:string,x:number,y:number,f:string,px:number,color:string,align:CanvasTextAlign='center',track=0)=>{
     c.font=font(f,px);c.fillStyle=color;c.textAlign=align;c.letterSpacing=track*px+'px'
     c.fillText(s,align==='center'?x+track*px/2:x,y);return c.measureText(s).width

@@ -6,7 +6,8 @@
 // jumps between two pictures. 5. Everything is given back to the card.
 // 6. Type sent in strips stands as it was painted. In WebKit
 // (last word `webkit`, only through turn.py on a Mac) 4 is left out: it is long.
-// A width among the words (1280, 590, 1680, 1024) tests that size alone.
+// A width among the words (1280, 590, 1680, 1024, 960, 390) tests that size alone.
+// 390x664 is a phone whose browser shows its bars, 960x1280 an upright tablet.
 import {createServer} from 'vite'
 import {chromium,webkit} from 'playwright'
 import {createHash} from 'node:crypto'
@@ -36,7 +37,7 @@ const say=(ok,text)=>{if(!ok)failed++;console.log((ok?'ok      ':'FAILED  ')+tex
   for(const [name,[a,b,c]] of Object.entries(times)){const n=c-(a+.742*(b-a));say(n>=need[name]-.005,'sign '+name+': whole for '+n.toFixed(2)+' s')}
 }
 try{
-  for(const id of ['year','names'])for(const [w,h] of [[1280,720],[590,1280],[1680,720],[1024,768]].filter(([w])=>!only.length||only.includes(w))){
+  for(const id of ['year','names'])for(const [w,h] of [[1280,720],[590,1280],[1680,720],[1024,768],[960,1280],[390,664]].filter(([w])=>!only.length||only.includes(w))){
     const page=await browser.newPage({viewport:{width:900,height:900}}),wrong=[],name=id+' '+w+'x'+h
     page.on('pageerror',e=>wrong.push(e.message));page.on('console',m=>{if(['error','warning'].includes(m.type()))wrong.push(m.text().slice(0,400)+' '+(m.location().url??''))})
     page.on('response',r=>{if(r.status()>=400)wrong.push(r.status()+' '+r.url())})
@@ -89,6 +90,15 @@ try{
       if(lit>w*h*2e-5)tight.push(t+' ('+lit+' points, '+Math.round(top/h*100)+' to '+Math.round(bottom/h*100)+' % down)')
     }
     say(!tight.length,name+': type clear of the edges'+(tight.length?', not at '+tight.join(', '):''))
+    // No sheet of type ends in the middle of a letter: around it all is clear.
+    const cut=await page.evaluate(async({id,w,h})=>{
+      const edge=c=>{const {width:W,height:H}=c,d=c.getContext('2d').getImageData(0,0,W,H).data;for(let y=0;y<H;y++)for(let x=0;x<W;x+=y&&y<H-1?W-1||1:1)if(d[(y*W+x)*4+3]>40)return true;return false}
+      const load=async n=>{const i=new Image();i.src='/'+n;await i.decode();return i},badge=await load('brand/aatf.webp')
+      if(id==='year'){const {signs}=await import('/src/ending/year/signs.ts'),{paintSign}=await import('/src/ending/year/letters.ts');return Object.entries(signs(w<h,badge)).filter(([,s])=>edge(paintSign(s,800).canvas)).map(([n])=>n)}
+      const {cards,paintCard}=await import('/src/ending/names/cards.ts'),out=[];for(const c of cards){const work=paintCard(c,w,h,{badge,logo:badge},true);let n=work.next();while(!n.done)n=work.next();if(edge(n.value.canvas))out.push(c.id)}
+      return out
+    },{id,w,h})
+    say(!cut.length,name+': nothing painted is cut off'+(cut.length?', but '+cut.join(', '):''))
     // 6. Type goes to the card in strips while a station is prepared, and whole
     // after a change of size. Both must come out the same.
     {

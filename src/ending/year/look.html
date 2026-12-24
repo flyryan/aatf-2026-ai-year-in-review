@@ -7,7 +7,7 @@
 import {Credits} from "/src/ending/credits.ts"
 import {at} from "/src/ending/timing.ts"
 const q=new URLSearchParams(location.search),id=q.get('id')??'year',c=document.getElementById('c')
-await Promise.all(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Jet'].map(f=>document.fonts.load(f)))
+await Promise.all(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Jet','500 40px Work'].map(f=>document.fonts.load(f)))
 const credits=new Credits(c,{film:()=>undefined,arrived(){}},true,q.has('all')?undefined:id)
 credits.resize(+(q.get('w')??1280),+(q.get('h')??720))
 window.credits=credits;window.at=at

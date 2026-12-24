@@ -25,13 +25,14 @@ export const signs=(phone:boolean,badge?:HTMLImageElement):Record<Name,Sign>=>ph
 }:{
   source:{badge,rows:[{runs:[{text:'',font:plain}],size:.125,gap:.008,badge:.142},{runs:[{text:'Every story in this film comes from AI News Daily.'}],size:.0405,gap:.016},
     {runs:[{text:address,font:statement,color:gold}],size:.152,gap:.022},{runs:count,size:.0405,gap:.026}]},
-  factA:{rows:[{runs:[{text:'The first '},{text:film.first,font:statement,color:gold}],size:.103},{runs:[{text:'were live after '+film.live+'.'}],size:.062,gap:.016}]},
+  factA:{rows:[{runs:[{text:'The first '},{text:film.first,font:statement,color:gold}],size:.099},{runs:[{text:'were live after '+film.live+'.'}],size:.062,gap:.016}]},
   factB:{rows:[{runs:[{text:film.long,font:statement,color:gold}],size:.15},{runs:[{text:film.when+'.'}],size:.062,gap:.016}]}
 }
 export const times:Record<Name,readonly [number,number,number,number]>={source:[cue.sentence,cue.address,cue.clear,cue.clear+.9],
   factA:[cue.factA,cue.factA+.9,cue.factAEnd-.5,cue.factAEnd+.3],factB:[cue.factB,cue.factB+1.1,cue.factBEnd,cue.factBEnd+.9]}
-// Beyond 16:9 a sign keeps its height: there is no more room above it.
-export const widthOf=(name:Name,ratio:number)=>places(ratio<1)[name].wide*Math.min(1,16/9/ratio)
+// Beyond 16:9, and upright on a tablet, a sign keeps its height: there is no
+// more room above it.
+export const widthOf=(name:Name,ratio:number)=>places(ratio<1)[name].wide*Math.min(1,(ratio<1?.5:16/9)/ratio)
 export const stand=(name:Name,ratio:number)=>{const p=places(ratio<1)[name];return spot(p.when,ratio,p.at,p.depth,widthOf(name,ratio))}
 
 export interface Box{x:number,y:number,width:number,height:number}
