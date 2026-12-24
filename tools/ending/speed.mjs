@@ -4,7 +4,7 @@
 // parts: `film` is the finished film drawing itself on its canvas, `update` the
 // station's own code without that, `upload` canvases going to the card.
 //   … speed.mjs table [seconds between two moments, 3]
-// The whole credits with their handovers, three times over: the middle and the
+// The landing and the credits with all handovers, three times over: the middle and the
 // worst picture of every moment, and per station.
 //   … speed.mjs snow steps
 // Every step of the preparation instead: its script, and until the card is done.
@@ -42,11 +42,17 @@ try{
   if(table){
     const gap=Number(at)>0?Number(at):3
     const {rows,errors}=await page.evaluate(async({w,h,gap})=>{
-      const f=window.film,all={},px=new Uint8Array(4),errors=[];f.resize(w,h)
-      for(let round=0;round<3;round++)for(let t=.5;t<243;t+=gap){
+      const f=window.film,all={},px=new Uint8Array(4),errors=[],land=window.credits;f.resize(w,h)
+      // One pixel of a painted canvas, asked for by a small one of our own.
+      const eye=document.createElement('canvas').getContext('2d',{willReadFrequently:true});eye.canvas.width=eye.canvas.height=1
+      const paint={RGBA:0,UNSIGNED_BYTE:0,readPixels(){eye.drawImage(f.shown,0,0,1,1,0,0,1,1);eye.getImageData(0,0,1,1)}}
+      for(let round=0;round<3;round++)for(let t=.5-land;t<243;t+=gap){
         try{
-          await f.reel.ready(t)
-          const g=f.reel.renderer.getContext()
+          f.last=1836+land+t
+          for(const since=performance.now();!f.there();await new Promise(go=>setTimeout(go,20))){
+            void f.hurry();if(performance.now()-since>40000)throw Error('not ready')
+          }
+          const g=t<0?paint:f.reel.renderer.getContext()
           for(let i=0;i<20;i++){
             const a=performance.now();f.frameAt(1836+window.credits+t+i/60);const b=performance.now()
             g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);const e=performance.now()
@@ -58,7 +64,7 @@ try{
       return {rows:all,errors}
     },{w,h,gap})
     const middle=a=>{const s=[...a].sort((x,y)=>x-y);return (s[(s.length-1)>>1]+s[s.length>>1])/2}
-    const at0={open:0,snow:16,pool:48,swirl:80,music:105.6,films:134.4,year:163.2,names:192,dawn:230.4},ids=Object.keys(at0)
+    const at0={landing:-52.8,open:0,snow:16,pool:48,swirl:80,music:105.6,films:134.4,year:163.2,names:192,dawn:230.4},ids=Object.keys(at0)
     const list=Object.entries(rows).map(([t,x])=>({t:Number(t),id:ids.findLast(id=>at0[id]<=Number(t)),all:x.map(y=>y[0]),script:x.map(y=>y[1]),rounds:[0,1,2].map(r=>middle(x.filter(y=>y[2]===r).map(y=>y[0])))})).sort((a,b)=>a.t-b.t)
     console.log('station   middle  worst  script   slowest moments (seconds of the station: middle / worst)')
     for(const id of ids){

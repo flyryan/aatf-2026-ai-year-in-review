@@ -44,6 +44,7 @@ class Room{
   private readonly fine:number
   // How long the line is where it goes past the painting on its way back.
   private rest=0
+  private all=0
   private rows:number[]=[]
   constructor(kit:Parameters<Make>[0],readonly phone:boolean,private readonly art:Art){
     const shape=this.shape=shapes[phone?'tall':'wide'] as unknown as Shape,[bx,by,bw,bh]=shape.box
@@ -104,9 +105,9 @@ class Room{
   // The camera on its way back, away from the paper. In logarithms, so that
   // the page and the hall move past at the same pace.
   private back(t:number){
-    let s=0,all=0
-    for(let i=0;i<90;i++){const x=(i+.5)*7.6/90,v=smooth(0,.8,x)*(1-smooth(4.0,7.6,x));all+=v;if(x<t)s+=v*Math.min(1,(t-i*7.6/90)*90/7.6)}
-    return s/all
+    // Always as many parts, however far it is: then nothing steps from one to the next.
+    const way=(to:number)=>{let s=0;for(let i=0;i<72;i++){const x=(i+.5)*to/72;s+=smooth(0,.8,x)*(1-smooth(4.0,7.6,x))}return s*to}
+    return way(Math.max(0,Math.min(7.6,t)))/(this.all||=way(7.6))
   }
   // The words in the depth keep ahead of us, so that they stay the same to read.
   private deep(t:number){

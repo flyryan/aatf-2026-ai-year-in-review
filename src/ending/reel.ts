@@ -4,6 +4,7 @@ import {start,landing,duration,type StationId} from './timing.ts'
 import type {LandingFilm,LandingKit,Make,MakeLanding,Step} from './station.ts'
 import {loadCels,decode} from '../overture/stream.ts'
 import {Credits,type Visit} from './credits.ts'
+import './sheet.css'
 
 const master=typeof location!=='undefined'&&new URLSearchParams(location.search).has('capture')
 const found=import.meta.glob<{make:MakeLanding}>('./landing/index.ts')
@@ -19,7 +20,6 @@ const picture=async(path:string)=>{
 function sheet(screen:HTMLCanvasElement,name:string){
   const c=document.createElement('canvas')
   c.id=name;c.setAttribute('aria-hidden','true');c.hidden=true
-  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
   screen.after(c)
   return c
 }
@@ -66,7 +66,7 @@ export class Ending{
   }
   private get reel(){
     if(!this.credits){
-      this.stage=sheet(this.screen,'credits');this.page.after(this.stage)
+      this.stage=sheet(this.screen,'hall');this.page.after(this.stage)
       this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready'))},master)
       this.credits.resize(this.w,this.h)
     }
@@ -180,7 +180,7 @@ export class Alone{
   private asked=false
   private readonly stage:HTMLCanvasElement
   constructor(private readonly screen:HTMLCanvasElement,private readonly id:StationId,private readonly from:number){
-    this.stage=sheet(screen,'credits');this.stage.hidden=false
+    this.stage=sheet(screen,'hall');this.stage.hidden=false
     this.credits=new Credits(this.stage,{film:(s,w,h)=>this.film(s,w,h),arrived:()=>screen.dispatchEvent(new Event('backdropready'))},master,id)
     this.credits.resize(size[0],size[1])
   }

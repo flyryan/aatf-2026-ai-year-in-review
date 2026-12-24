@@ -141,6 +141,16 @@ test('open gives everything back, also when somebody jumps on while it is being 
   }
 })
 
+test('open: the camera flows, no picture stands still between two that move',async()=>{
+  for(const size of [shapes[0],shapes[2]]){
+    const s=await build(size),way=[]
+    for(let i=0;i<17*60;i++){const {position:p,target:q}=s.view(frame(i/60,size));way.push([...p,...q])}
+    // How far it goes from one picture to the next, measured by how far away it looks.
+    const far=way.slice(1).map((p,i)=>Math.hypot(...p.map((x,k)=>x-way[i][k]))/Math.hypot(p[0]-p[3],p[1]-p[4],p[2]-p[5]))
+    for(let i=1;i<far.length-1;i++)assert.ok(Math.abs(far[i]-(far[i-1]+far[i+1])/2)<.0015,`${size.join('x')}: jerks at ${(i/60).toFixed(2)}`)
+    s.dispose()
+  }
+})
 test('open leaves time to read: each statement stands whole for more than three seconds',async()=>{
   for(const size of [shapes[0],shapes[2]]){
     const s=await build(size),whole=[]

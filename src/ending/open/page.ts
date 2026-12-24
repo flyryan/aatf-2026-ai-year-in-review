@@ -1,6 +1,7 @@
 import {Group,Matrix4,Mesh,PlaneGeometry,ShaderMaterial,CustomBlending,AddEquation,OneFactor,OneMinusSrcAlphaFactor,Vector2,Vector3,Vector4,type Texture} from 'three'
 import type {Kit} from '../station.ts'
 import {tone} from '../world/glsl.ts'
+import {finest} from '../landing/macro.ts'
 import {fibres} from './fibres.ts'
 
 // The page of the landing, from a hand's breadth to the whole desk. It starts
@@ -70,7 +71,7 @@ void main(){
   // `frame` is how many units of the page the short side of the picture covers.
   set(o:{frame:number,pixels:number,phone:boolean,run:number,dim:number,head:number,shown:number}){
     const u=this.u,ease=(a:number,b:number,x:number)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
-    u.amount.value=ease(2.6,7.5,1080/o.frame*(o.phone?1.35:1));u.scale.value=o.pixels/o.frame*Math.min(1,1700/Math.max(u.size.value.x,u.size.value.y))
+    u.amount.value=ease(2.6,7.5,1080/o.frame*(o.phone?1.35:1));u.scale.value=o.pixels/o.frame*Math.min(1,finest/Math.max(u.size.value.x,u.size.value.y))
     u.run.value=o.run;u.dim.value=o.dim;u.head.value=o.head;u.shown.value=o.shown
   }
   dispose(){this.mesh.geometry.dispose();this.mesh.material.dispose()}

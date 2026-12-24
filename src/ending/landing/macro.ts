@@ -47,6 +47,9 @@ export function last(w:number,h:number){
 // How far the line has come, in radii of the dot, counted from its middle.
 export const reach=(t:number)=>t<=cues.line?0:2.3*((t-cues.line)/(lasts-cues.line))**1.15
 
+// The fibres are drawn no finer than this many pixels along the long side. The
+// credits take over with the same number.
+export const finest=1920
 export class Macro{
   constructor(private glass:Glass){}
   compile(){this.glass.compile('paper',paper)}
@@ -54,7 +57,7 @@ export class Macro{
   draw(c:C,w:number,h:number,toPage:DOMMatrix,scale:number){
     const amount=ease(2.6,7.5,scale*1080/Math.min(w,h)*(w<h?1.35:1))
     if(amount<=0)return
-    const k=Math.min(1,1700/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k),m=toPage
+    const k=Math.min(1,finest/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k),m=toPage
     this.glass.size(W,H)
     this.glass.use('paper',{frame:[w,h],toPage:[m.a,m.b,0,m.c,m.d,0,m.e,m.f,1],amount,scale:scale*k})
     this.glass.fill()
