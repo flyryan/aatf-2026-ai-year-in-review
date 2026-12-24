@@ -32,9 +32,9 @@ export function lift(c:C,w:number,h:number,t:number){
     polygon(c,[a,b,d,e],g,1.16,g)
     if(!reverse){
       for(let n=0;n<19;n++){
-        const y=.117+n*.041,low=Math.max(.126,i/14)
-        const high=Math.min(n%5===4?.59:.82,(i+1)/14)
-        if(low<high)edge(c,point(at(low,y)),point(at(high,y)),scale*1.48*low,'#854321ab')
+        const y=.117+n*.041,from=Math.max(.126,i/14)
+        const to=Math.min(n%5===4?.59:.82,(i+1)/14)
+        if(from<to)edge(c,point(at(from,y)),point(at(to,y)),scale*1.48*low,'#854321ab')
       }
     }
   }
