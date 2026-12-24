@@ -6,7 +6,7 @@ import {boot,bootFrame,firstPixel,status} from './boot.ts'
 import {ceiling,drawRoom} from './typingFrame.ts'
 import {command,enter,typedAt,may} from './timing.ts'
 import {typeCommand} from './paws.ts'
-import {Postcard,type Scenery} from './weather.ts'
+import {Postcard,still,type Scenery} from './weather.ts'
 
 export type WinterArt=Scenery&{'typing-room':HTMLImageElement,'empty-keys':HTMLImageElement}
 export const glass=new Path2D('M277 145 Q277 132 291 129 C353 117 446 112 501 117 Q511 118 512 137 Q525 220 520 286 C519 296 518 299 504 303 Q410 327 299 330 Q288 330 287 315 Q276 245 277 145 Z')
@@ -87,27 +87,32 @@ function display(c:C,clip:HTMLCanvasElement|undefined,t:number){
   oval(c,467.5,351,2.7+signal,2.9+signal,'#c5ff81')
 }
 
+// Rasterize the two landscapes separately from the room and its masked
+// keyboard and sleeve. The first frame uses the same postcard.
+function* pieces(a:WinterArt){
+  const set=yield* still(a),image=a['typing-room']
+  if(!cache.has(image))cache.set(image,new Postcard(a,set))
+  const c=sheet(480,270)
+  c.translate(-1320,-362)
+  for(const layer of layers(c,2200,1238,0,a)){yield;layer()}
+}
 export function prepareWinter(a:WinterArt,pause?:PaintBreak){
   if(cache.has(a['typing-room']))return
-  // Rasterize the two landscapes separately from the room and its
-  // masked keyboard and sleeve. The first frame uses the same postcard.
-  postcard(a)
-  const roomFrame=()=>{
-    const c=sheet(480,270)
-    c.translate(-1320,-362)
-    winter(c,2200,1238,0,false,a)
-  }
-  return pause?pause().then(roomFrame):roomFrame()
+  const work=pieces(a)
+  if(!pause){while(!work.next().done);return}
+  return (async()=>{while(!work.next().done)await pause()})()
 }
 
+const layers=(c:C,w:number,h:number,t:number,a:WinterArt)=>[
+  ()=>room(c,w,h,a['typing-room'],t),
+  // The opaque boot screen hides the postcard until its first tile.
+  ()=>display(c,t+may.winter-may.boot>firstPixel?postcard(a).frame(t):undefined,t),
+  ()=>typeCommand(c,Math.max(t,0),a['empty-keys'],a['typing-room']),
+  ()=>watch(c,Math.max(t,0),a['typing-room'],a['empty-keys'],ease(4.5,7.76,t))
+]
 export function winter(c:C,w:number,h:number,age:number,low:boolean,a:WinterArt){
   const t=low?(age<0?-3.48:age<2?.075:age<4.5?4.08:10.05):age
   c.save()
-  room(c,w,h,a['typing-room'],t)
-  // The opaque boot screen hides the postcard until its first tile.
-  const clip=t+may.winter-may.boot>firstPixel?postcard(a).frame(t):undefined
-  display(c,clip,t)
-  typeCommand(c,Math.max(t,0),a['empty-keys'],a['typing-room'])
-  watch(c,Math.max(t,0),a['typing-room'],a['empty-keys'],ease(4.5,7.76,t))
+  for(const layer of layers(c,w,h,t,a))layer()
   c.restore()
 }
