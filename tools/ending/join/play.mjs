@@ -21,17 +21,20 @@ await page.addInitScript(rate=>{
     const turn=now=>{real(turn);if(++n%drop)return;const all=due;due=new Map;for(const f of all.values())f(now)}
     real(turn);window.requestAnimationFrame=f=>{due.set(++id,f);return id};window.cancelAnimationFrame=i=>{due.delete(i)}
   }
-  const Own=window.Audio;let track,was=0,since=0,stood=0
+  const Own=window.Audio;let track,was=0,since=0,stood=0,note
   window.Audio=class extends Own{constructor(...a){super(...a);track=this}}
   new PerformanceObserver(l=>{for(const e of l.getEntries())log.asked.push([+(document.getElementById('position')?.value??0),new URL(e.name).pathname.replace(/^\/film\/\w{64}\//,''),e.transferSize,Math.round(e.duration)])}).observe({type:'resource',buffered:true})
   let last=0
   const tick=now=>{
     const s=document.body?.dataset.state,at=+(document.getElementById('position')?.value??0)
-    if(s==='playing'&&last){log.gaps.push([at,Math.round(now-last)]);if(now-last>2100/rate)log.late.push([at,Math.round(now-last)])}
+    // Also the last picture before a pause or before the end.
+    if(last){log.gaps.push([at,Math.round(now-last)]);if(now-last>2100/rate)log.late.push([at,Math.round(now-last)])}
     last=s==='playing'?now:0
     // How long the sound has stood at one place. One long picture alone says nothing
-    // about it: another one has to see it still there.
-    if(s!=='playing'||!track||track.currentTime!==was||track.ended){if(stood&&now-since>150)log.mute.push([at,Math.round(now-since)]);was=track?.currentTime??0;stood=0;since=s==='playing'&&!track?.ended?now:0}else if(since)stood++
+    // about it: another one has to see it still there. Written down while it stands,
+    // because it may never come back.
+    if(s!=='playing'||!track||track.currentTime!==was||track.ended){was=track?.currentTime??0;stood=0;note=undefined;since=s==='playing'&&!track?.ended?now:0}
+    else if(since&&++stood&&now-since>150){if(!note)log.mute.push(note=[at,0]);note[1]=Math.round(now-since)}
     requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
@@ -57,10 +60,13 @@ const per={};for(const [t,n,b] of rest){const k=Math.floor(t/10)*10;per[k]=(per[
 console.log('MB by film time',JSON.stringify(Object.fromEntries(Object.entries(per).map(([k,v])=>[k,+v.toFixed(2)]))))
 console.log('waits',JSON.stringify(seen.waits))
 console.log('late pictures (over '+Math.round(2100/rate)+' ms)',seen.late.length,JSON.stringify([...seen.late].sort((a,b)=>b[1]-a[1]).slice(0,14)))
-// Before anything plays the page may wait, and the sound needs its first second.
-// From then on every wait is a halt.
-const begun=(seen.gaps[0]?.[0]??0)+1,halts=[...seen.waits.filter(([t,what])=>what==='waits'&&t>begun).map(([t])=>'the film waits at '+t),...seen.mute.filter(([t])=>t>begun).map(([t,ms])=>'the sound stands still for '+ms+' ms at '+t),
-  ...seen.gaps.filter(([t,ms])=>t>begun&&ms>250).map(([t,ms])=>'one picture stands for '+ms+' ms at '+t)]
+// Before anything plays the page may wait, and the sound has a second to start.
+// From then on every wait is a halt. One picture may take 180 ms, at 60 a second
+// and at 30: on a busy machine the longest of 155,000 took 167 without any halt.
+const begun=(seen.gaps[0]?.[0]??0)+1,halts=[
+  ...seen.waits.filter(([t,what])=>what==='waits'&&t>begun).map(([t])=>'the film waits at '+t),
+  ...seen.mute.filter(([t,ms])=>t>begun||ms>1000).map(([t,ms])=>'the sound stands still for '+ms+' ms at '+t),
+  ...seen.gaps.filter(([t,ms])=>t>begun&&ms>180).map(([t,ms])=>'one picture stands for '+ms+' ms at '+t)]
 wrong.push(...halts)
 writeFileSync(out+'/log.json',JSON.stringify({seen,heard,wrong}))
 console.log('heard',heard.length,JSON.stringify(heard.slice(0,14)))
