@@ -16,7 +16,7 @@ import {agents,glaze,forget} from './windows.ts'
 import {espresso} from './brewer.ts'
 import {grants,oversight} from './inquiry.ts'
 import {bsd} from './arches.ts'
-import {wedding} from './invitation.ts'
+import {wedding,merge,unpack} from './invitation.ts'
 import {pretraining} from './railway.ts'
 import {platform} from './platform.ts'
 import {voyager} from './voyager.ts'
@@ -36,6 +36,7 @@ export class December{
   private guest:Guest
   private joining=false
   private next=layer()
+  private warm:(t:number)=>void
   private shots:Shot[]
   static async load(canvas:HTMLCanvasElement){
     const [previous,art]=await Promise.all([November.load(canvas),plates()])
@@ -50,8 +51,9 @@ export class December{
       ['scanner',this.insert.scanner,0],['constants',constants,.19],['jalapeno',jalapeno,.2],
       ['lyria',lyria,.18],['agents',agents,.22],['espresso',espresso,.21],
       ['grants',grants,.184],['oversight',oversight,.205],['bsd',bsd,.19],
-      ['wedding',wedding,.22],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24]
+      ['wedding',wedding,merge],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24]
     ]
+    this.warm=unpack(a)
     for(const item of stock){
       const pictures=item.names.map(n=>a[n])
       if(pictures.some(el=>!el))throw Error('Missing December art at '+item.start)
@@ -65,6 +67,7 @@ export class December{
     const t=time-start
     this.insert.ahead(t,this.canvas.width,this.canvas.height)
     this.guest.ahead(t,this.canvas.width,this.canvas.height)
+    this.warm(t)
     if(t>=at.agents-2.1&&t<=at.espresso+.4)glaze()
     else forget()
     if(t>=at.cosmos-3)develop()

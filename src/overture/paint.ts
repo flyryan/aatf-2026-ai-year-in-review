@@ -97,7 +97,7 @@ export function glow(c:C,x:number,y:number,rx:number,ry:number,...colors:string[
   }
   c.drawImage(picture,x-rx,y-ry,2*rx,2*ry)
 }
-export function cover(c:C,im:HTMLImageElement|HTMLCanvasElement,w:number,h:number,x=.5,y=.5){
+export function cover(c:C,im:HTMLImageElement|HTMLCanvasElement|ImageBitmap,w:number,h:number,x=.5,y=.5){
   const k=Math.max(w/im.width,h/im.height)
   c.drawImage(im,(w-im.width*k)*x,(h-im.height*k)*y,im.width*k,im.height*k)
 }
