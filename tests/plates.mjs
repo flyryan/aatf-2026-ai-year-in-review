@@ -2,6 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {ahead,source} from '../src/overture/plates.ts'
 
+const ears={webglcontextlost:[],webglcontextrestored:[]},tell=k=>ears[k].forEach(f=>f({preventDefault(){}}))
+const lost=()=>tell('webglcontextlost'),back=()=>tell('webglcontextrestored')
+let canvases=0
+globalThis.document={createElement(){canvases++;return {getContext(){},addEventListener:(k,f)=>ears[k].push(f)}}}
+
 function decoder(){
   const jobs=[]
   function load(image){
@@ -86,4 +91,49 @@ test('Two shots that overlap on one plate leave no copy behind',async()=>{
   assert.equal(source(river),river)
   update(30)
   assert.ok(jobs.every(j=>j.bitmap.closed))
+})
+
+test('After a lost graphics process every scene draws from its files at once',async()=>{
+  const {load,jobs}=decoder(),room={},yard={},lamp={}
+  const june=ahead([[7,18,room,yard]],load),july=ahead([[7,18,lamp]],load)
+  june(4);july(4);june(4.4)
+  await jobs[0].ready();await jobs[1].ready()
+  assert.equal(source(room),jobs[0].bitmap);assert.equal(source(lamp),jobs[1].bitmap)
+  lost()
+  // Also while paused, when nobody asks for the next pictures.
+  assert.equal(source(room),room);assert.equal(source(lamp),lamp)
+  // The yard was still being unpacked, by the process that is gone.
+  await jobs[2].ready()
+  assert.equal(source(yard),yard)
+  june(5);july(5);await new Promise(setImmediate)
+  assert.equal(jobs.length,3)
+  assert.ok(jobs.every(j=>j.bitmap.closed))
+  back()
+  june(5.1);june(5.2);july(5.2)
+  assert.equal(jobs.length,6)
+  for(const job of jobs.slice(3))await job.ready()
+  assert.equal(source(room),jobs[3].bitmap);assert.equal(source(yard),jobs[4].bitmap);assert.equal(source(lamp),jobs[5].bitmap)
+  june(18);july(18)
+  assert.ok(jobs.every(j=>j.bitmap.closed))
+})
+
+test('A loss in the middle of a shot leaves the files in place until its end',async()=>{
+  const {load,jobs}=decoder(),moon={},next={}
+  const update=ahead([[7,18,moon],[17,30,next]],load)
+  update(4);await jobs[0].ready()
+  update(9);lost();back()
+  for(let t=9;t<13.9;t+=.1){update(t);assert.equal(source(moon),moon)}
+  assert.equal(jobs.length,1)
+  update(14.2);await jobs[1].ready()
+  assert.equal(source(next),jobs[1].bitmap)
+  update(30)
+  assert.ok(jobs.every(j=>j.bitmap.closed))
+})
+
+test('One canvas listens for all reels, however many there are',()=>{
+  const before=ears.webglcontextlost.length
+  for(let i=0;i<50;i++)ahead([[7,18,{}]],decoder().load)
+  assert.equal(canvases,1)
+  assert.equal(ears.webglcontextlost.length,before)
+  assert.equal(ears.webglcontextrestored.length,1)
 })

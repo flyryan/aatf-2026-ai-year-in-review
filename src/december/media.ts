@@ -73,17 +73,16 @@ export const stock=exposures.flatMap(([id,names,margin=.275],i)=>{
 // An iPad needs the time of several frames to unpack a large picture. These
 // are unpacked before the frame that needs them, never two scenes at a time.
 export function unpack(a:Art){
+  // The layers are not files: after a loss Skunky is cut again.
+  guard(()=>{},discard)
   const update=ahead([
     [at.qwen+slicing,at.qwen+slicing+.4,a.studio,a.tail,a.torso,a.head],
     [at.planet-fade.planet,at.waymo+fade.waymo,a.sidereal,a.universe],
     [at.lyria-fade.lyria,at.agents+fade.agents,a.stage,a.case,a.postcard],
     [at.wedding-fade.wedding,at.opus,a.sidereal,a.chip]
   ])
-  let away=false
-  // Without its copies the film draws from the files. Skunky is cut again.
-  guard(()=>{away=true;update(-1)},()=>{away=false;discard()})
   return (t:number)=>{
     if(t<at.qwen||t>=at.planet+fade.planet)discard()
-    if(!away)update(t)
+    update(t)
   }
 }

@@ -9,7 +9,7 @@ const paper=(width,height)=>{
   const canvas={width,height}
   const c=new Proxy({canvas,globalAlpha:1},{get:(o,k)=>k in o?o[k]:k==='drawImage'?im=>drawn.add(im):
     k==='getTransform'?()=>({a:1,b:0,c:0,d:1,e:0,f:0}):k==='measureText'?()=>({width:9}):/^create/.test(k)?()=>({addColorStop(){},setTransform(){}}):()=>{}})
-  canvas.getContext=()=>c
+  canvas.getContext=()=>c;canvas.addEventListener=()=>{}
   return canvas
 }
 globalThis.document={createElement:()=>paper(1,1)}
