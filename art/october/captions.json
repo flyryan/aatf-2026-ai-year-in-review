@@ -57,6 +57,7 @@
     "action": "The clock turns through three hours to show the average amount of computing power used per result."
   },
   "colors": {
+    "at": 53.45,
     "stamp": "Result 158  ·  October 6",
     "lines": [
       "On an endless",
@@ -66,30 +67,42 @@
       "one inch apart?"
     ],
     "action": "A compass finds two points of the same color exactly one inch apart.",
-    "detailAt": 59.82,
+    "detailAt": 59.08,
     "detail": [
       "The AI proved there’s always",
       "a matching pair."
     ]
   },
   "witness": {
+    "at": 63.45,
     "stamp": "On the October 6 papers",
     "lines": [
-      "The AI solved",
-      "*three problems",
-      "mathematician",
-      "Jörg Neunhäuserer",
-      "had worked on",
-      "for years."
+      "Mathematicians",
+      "woke to find",
+      "*problems they had",
+      "*worked on for years",
+      "solved."
     ],
-    "action": "Among hundreds of papers, manuscripts from groups 146, 148 and 153 come into focus. Neunhäuserer wrote about them on October 8.",
-    "detailAt": 70.68,
+    "action": "The camera dives past the dial to a lit desk in the gallery. A printed proof settles over the last, unfinished line of a notebook begun in 2021. More sheets come down on other desks and the lamps go out one after another. Duminil-Copin’s words in full are “I am paralysed. Tomorrow, we will find a way forward.” In the dark, the first lamp comes back on.",
+    "hold": 66.15,
+    "detailAt": 68.65,
     "detail": [
-      "“I’m rather relieved,”",
-      "he wrote."
-    ]
+      "“I am paralysed,” wrote",
+      "Fields medalist",
+      "Hugo Duminil-Copin."
+    ],
+    "follow": {
+      "at": 73,
+      "stamp": "On the October 6 papers",
+      "lines": [
+        "Jörg Neunhäuserer was",
+        "*“rather relieved.”"
+      ],
+      "action": "Among hundreds of papers, manuscripts from groups 146, 148 and 153 come into focus. All three problems were his. He wrote about them on October 8."
+    }
   },
   "moonrise": {
+    "at": 76.5,
     "stamp": "On the October 6 papers",
     "lines": [
       "Mathematician",

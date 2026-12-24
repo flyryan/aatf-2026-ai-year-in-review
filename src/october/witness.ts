@@ -1,24 +1,27 @@
 import {type C,type Point,TAU,paint,spot,oval,tint,ease,mix,pulse,type as text} from '../overture/paint.ts'
 import {edge,star,rand} from '../september/stage.ts'
-import {type Camera,midline} from './cupola.ts'
+import {type Camera} from './cupola.ts'
 import {type Paper,manuscript,problems} from './catalogue.ts'
 
-// The three results Neunhäuserer recognized in the launch index. Keep
-// their individual trajectories all the way from the October 6 rush.
+// Three printed proofs come down on three desks, each with its own sound.
 export const recognize=[65.74,66.57,67.44]
+// Then the three results Neunhäuserer recognized in the launch index. Keep
+// their individual trajectories all the way from the October 6 rush.
+export const three=[72.55,72.85,73.15]
 export function focus(cam:Camera,t:number,p:Paper,leaf:ReturnType<typeof manuscript>){
   const i=problems.indexOf(p.id)
-  if(i<0||t<63||t>75.3)return 0
-  const meet=recognize[i]
-  const arrive=ease(meet-1.42,meet,t)
-  const lift=ease(71.51+.201*i,74.31+.27*i,t)
+  if(i<0||t<70||t>75.7)return 0
+  const meet=three[i]
+  const arrive=ease(meet-1.15,meet,t)
+  const lift=ease(73.2+.3*i,75.2+.24*i,t)
   const u=arrive*(1-ease(.38,1,lift))
   if(u<=0)return 0
-  const center=cam.project(0,midline+2.65*lift,0)
+  // The camera already looks up here. The three stay with the view until
+  // each one leaves for the opening.
   const phase=t*1.48+i*3.93
   const ledge=pulse(t,meet-.44,.39)
-  const x=center.x+cam.k*([-.183,.183,.003][i]+.011*Math.sin(phase))
-  const y=center.y+cam.k*([-.183,-.177,.175][i]+.016*Math.cos(phase)+ledge*.047-1.11*lift)
+  const x=cam.cx+cam.k*([-.183,.183,.003][i]+.011*Math.sin(phase))
+  const y=cam.cy+cam.k*([-.183,-.177,.175][i]+.016*Math.cos(phase)+ledge*.04-.62*lift)
   const scale=[.332,.332,.362][i]+.043*ledge
   const depth=[3.73,3.74,3.18][i]+.079*Math.sin(phase)
   const target=cam.unproject(x,y,depth)
@@ -40,7 +43,7 @@ type Surface=(x:number,y:number)=>Point
 // Three different moving illustrations engraved on the sheets. These are
 // visual signatures of the subjects, not reproductions of the proofs.
 function torus(c:C,pos:Surface,r:number,t:number){
-  const a=(t-65.74)*.62,cp=Math.cos(a),sp=Math.sin(a)
+  const a=(t-three[0])*.62,cp=Math.cos(a),sp=Math.sin(a)
   const surface=(u:number,v:number)=>{
     const x=(.229+.091*Math.cos(u))*Math.cos(v)
     const y=(.229+.091*Math.cos(u))*Math.sin(v),z=.091*Math.sin(u)
@@ -98,7 +101,7 @@ export function illustration(c:C,f:Surface,p:Paper,r:number,t:number){
   const i=problems.indexOf(p.id)
   if(i<0)return
   const [x,y]=f(0,-.298),[a,b]=f(.35,-.298),[d,e]=f(0,-.152)
-  const illum=pulse(t,recognize[i],.374)
+  const illum=pulse(t,three[i],.374)
   c.save()
   c.transform((a-x)/35,(b-y)/35,(d-x)/18.25,(e-y)/18.25,x,y)
   text(c,p.id,0,0,16,'#7c3421','600 Jet','center')

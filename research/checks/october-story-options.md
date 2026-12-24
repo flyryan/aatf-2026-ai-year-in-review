@@ -18,7 +18,7 @@ Times start at the opening of October. Dates identify the event each scene expla
 | 0:29 | 6 | 01 | Follow a wave of manuscripts through the dome. The pages turn and spell 722. |
 | 0:45 | 6 | 01 | Let the clock measure the average computing resources behind one result. |
 | 0:54 | 6 | 01 | Turn the clock face into a five-color puzzle. The compass finds a match one inch apart. |
-| 1:05 | 6 | 01 | Show the three problems Jörg Neunhäuserer recognized and how it felt to see the answers. |
+| 1:05 | 6 | 01 | Cover an unfinished notebook with the printed proof and let the lamps go out around the library. Hugo Duminil-Copin was paralysed, Jörg Neunhäuserer relieved. |
 | 1:14 | 6 | 01 | Follow the paper into moonlight as Yiannis Sakellaridis describes the day. |
 | 1:22 | 6 | 02 | Return to August’s observatory for the quasi-Riemann proof. Narrow the band and measure the remaining gap. |
 | 1:38 | 7 | 01 | Correct one sign in folder 032. Withdraw three related papers and keep 003 open. |

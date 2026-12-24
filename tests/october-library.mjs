@@ -1,16 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {folders,papers,manuscript} from '../src/october/catalogue.ts'
-import {aperture,crane,deskCamera,opening,crown} from '../src/october/cupola.ts'
+import {aperture,crane,deskCamera,opening,crown,radius} from '../src/october/cupola.ts'
 import {irisSize} from '../src/october/iris.ts'
-import {recognize} from '../src/october/witness.ts'
+import {recognize,three} from '../src/october/witness.ts'
+import {again,burning,desks,home,morning} from '../src/october/desks.ts'
 import {hours,elapsed,pivot,turnover} from '../src/october/chronometer.ts'
 import {first,second,inch,gauge,contact} from '../src/october/tiling.ts'
-import {pose} from '../src/october/manuscripts.ts'
+import {pose,dusk} from '../src/october/manuscripts.ts'
 import {ignition} from '../src/october/light.ts'
 import {at} from '../src/september/stage.ts'
 import {seals,spark} from '../src/october/august.ts'
 import {panel} from '../src/october/stacks.ts'
+import {track} from '../src/october/cards.ts'
+import {ids} from '../src/october/timing.ts'
 
 const screens=[[320,780],[412,884],[740,822],[960,810],[1920,1080],[2060,768]]
 
@@ -87,7 +90,8 @@ test('the three illustrations rise from the corresponding manuscripts and stay c
   const list=papers.filter(p=>['146','148','153'].includes(p.id))
   assert.deepEqual(list.map(p=>p.id),['146','148','153'])
   for(const [w,h] of screens)for(const [i,p] of list.entries()){
-    for(let t=recognize[i];t<71.52;t+=.24){
+    // From the moment all three hang there until the first one leaves.
+    for(let t=three[i];t<73.3;t+=.05){
       const cam=crane(w,h,t)
       const {at,radius,detail,leaf}=pose(p,t,cam)
       assert.equal(detail,1)
@@ -95,6 +99,44 @@ test('the three illustrations rise from the corresponding manuscripts and stay c
       const narrow=w/h<1.12
       assert.ok(at.x-radius*.51>w*(narrow?.03:.46)&&at.x+radius*.51<w*.99)
       assert.ok(at.y-radius*.63>h*(narrow?.346:.077)&&at.y+radius*.63<h*.923)
+    }
+  }
+})
+
+test('three proofs land with their recorded sounds, then the lamps go out and one comes back on',()=>{
+  const own=desks.filter(d=>d.bay===home.bay&&d.story===home.story)
+  assert.equal(desks.length,128);assert.equal(own.length,1)
+  const [first]=own
+  assert.deepEqual(recognize,[65.74,66.57,67.44])
+  assert.equal(first.land,recognize[0])
+  assert.deepEqual(desks.map(d=>d.land).sort((a,b)=>a-b).slice(0,2),recognize.slice(0,2))
+  assert.ok(desks.some(d=>d.land===recognize[2]))
+  for(const d of desks){
+    assert.equal(burning(d,morning),0)
+    assert.equal(burning(d,first.land-.6),1)
+    // Nobody’s light goes out before the proof lies on the desk.
+    assert.equal(burning(d,d.land),1);assert.ok(d.out>d.land)
+    assert.equal(burning(d,again),0)
+    assert.equal(burning(d,again+.4),d===first?1:0)
+  }
+  // The lamp returns while Duminil-Copin’s line is up, after time to read it.
+  const [line,after]=track.filter(cue=>ids[cue.shot]==='witness')
+  assert.ok(again>line.card.detailAt+1.5&&again+.4<after.at-2)
+})
+
+test('the loose pages go dark with the lamps and catch the light again under the opening',()=>{
+  for(const t of [40,60,67.4,75.5])assert.equal(dusk(t),0)
+  // This is also what keeps the rush of pages below three flashes a second.
+  for(let t=69.3;t<74.3;t+=.1)assert.equal(dusk(t),12)
+})
+
+test('the camera stands close enough to read the notebook before the proof covers it',()=>{
+  for(const [w,h] of screens){
+    const own=desks.find(d=>d.bay===home.bay&&d.story===home.story)
+    for(let t=64.65;t<65.7;t+=.05){
+      const cam=crane(w,h,t),desk=cam.project(Math.sin(own.a)*(radius-.45),own.floor+1,Math.cos(own.a)*(radius-.45))
+      assert.ok(desk.depth>.5&&desk.depth<2.6)
+      assert.ok(desk.x>w*(w/h<1.12?.2:.5)&&desk.x<w*.9&&desk.y>h*.35&&desk.y<h*.85)
     }
   }
 })

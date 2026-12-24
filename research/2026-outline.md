@@ -1,10 +1,10 @@
 # AATF’s 2026 AI Year in Review
 
-Working outline · January 1 through December 21, 2026
+Working outline · January 1 through December 23, 2026
 
 Last December, AATF closed with four words. “2026 will be faster.” In September, a team of Claude agents took eleven days to write a computer-checkable proof of Fermat’s Last Theorem. In November, another team did it in thirty hours. [Sep 4 · Anthropic](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [Nov 9 · Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)
 
-The film follows 172 stories across twelve months. The reading edition has 220 stories and 234 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
+The film follows 175 stories across twelve months. The reading edition has 223 stories and 237 source-linked entries in the main text. Another 213 appear in the monthly reading lists. December remains open.
 
 [Open the local reader](../AATF-2026-Editorial-Outline.html) · [Production plan](production-plan.md) · [Timed captions](2026-screen-script.md) · [Evidence and forecasts](2026-comparisons.md) · [Complete catalog](2026-catalog.csv)
 
@@ -23,7 +23,7 @@ The film follows 172 stories across twelve months. The reading edition has 220 s
 | [September](#september) | OpenAI’s agents solved the Navier–Stokes Millennium Prize Problem | OpenAI’s agents found a proof in about 88 hours. GPT-6 Astra took another 17 to write and check it in Lean. Anthropic estimated that Claude could lead a quarter of its AI research and development work under human supervision. |
 | [October](#october) | OpenAI released 722 math papers by one AI model | OpenAI released 722 math papers by one model. Three took up problems a mathematician had spent years on. Later that month another result sent computer scientists back to hundreds of papers. A satellite launched on October 1 sent a haiku home on October 30. |
 | [November](#november) | Levent Alpöge and Claude proved the Riemann hypothesis | At a pub on November 19, Jack Thorne guessed that a proof might take ten years. The announcement came the next day. Two groups certified the proof on November 21. |
-| [December](#december) | GPT-6.3 Astra could follow picture and sound together | In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. |
+| [December](#december) | GPT-6.3 Astra could follow picture and sound together | In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. Then Sam Altman said OpenAI had slowed down. |
 
 ---
 
@@ -409,7 +409,7 @@ Researchers paired each AI coding agent with a physical robot. Working alone, on
 
 ### Five Eyes agencies warned that AI was speeding up cyberattacks
 
-Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. AI was shortening the time between the discovery of a software flaw and the first attacks exploiting it. That left defenders less time to get patches to users. In a separate announcement that day, Trail of Bits described how its engineers used Codex to build a fuzzing lab in under a day. They estimated that doing it by hand would take several weeks. [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
+Cybersecurity agencies in the US, UK, Canada, Australia and New Zealand issued a joint warning. They expected frontier AI to transform cyberattacks and defense within months. It was already shortening the time between the discovery of a software flaw and the first attacks exploiting it. They told leaders to patch faster and prepare for breaches now. In a separate announcement that day, Trail of Bits described how its engineers used Codex to build a fuzzing lab in under a day. They estimated that doing it by hand would take several weeks. [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
 
 ### Indian factories asked garment workers to film their hands for robot training
 
@@ -820,9 +820,9 @@ OpenAI gave the model about 4,000 problems. Each result used, on average, as muc
 
 Imagine coloring every point on an endless sheet. Could you arrange five colors so that no two points exactly an inch apart share a color? Result 158 showed that any arrangement leaves at least one matching pair. The same rule works with any fixed distance. This narrowed the answer to six or seven colors. [Oct 6 · GitHub](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026)
 
-### Three answers to problems Jörg Neunhäuserer had spent years on
+### Mathematicians found problems they had worked on for years already solved
 
-The mathematician recognized three of his own research problems in the release. On October 8, he wrote that he felt relieved. His intuition had been right on all three. He also worried about what readers could learn from the way AI wrote mathematics. [Oct 8 · Terence Tao](https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228)
+OpenAI’s release on October 6 answered questions that mathematicians were still working on. “I am paralysed. Tomorrow, we will find a way forward,” wrote Fields medalist Hugo Duminil-Copin. Tristan Humbert heard from a colleague that OpenAI had announced a proof of Katok’s entropy conjecture, the subject of his PhD. Others felt differently. Jörg Neunhäuserer had spent years on three of the problems. On October 8 he wrote that he was “rather relieved” and a little proud that his intuition had been right on all three. [Oct 8 · proofsandprompts.com](https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/)
 
 ### Yiannis Sakellaridis compared October 6 to the Moon landing
 
@@ -1158,7 +1158,7 @@ The winning scores on the static ARC-AGI-2 competition were 24.03% in 2025 and 9
 
 ### Alibaba’s Qwen4 came within three points of February’s Opus 4.6 on a graduate science test
 
-On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models. [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video input and up to a million tokens. A developer ran a compressed version on a desktop PC with a 32 GB GeForce RTX 5090, with a context of about 262,000 tokens. Basalt’s developers reported that it also handled video on a 16 GB GeForce RTX 5060 Ti. The two scores refer to the original models. [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
 ### Nano Banana 3 could change one object without redrawing the scene
 
@@ -1202,7 +1202,7 @@ Anthropic and its scientists published hundreds of biology hypotheses developed 
 
 ### Researchers at OpenAI often couldn’t explain decisions their coding agents had made
 
-OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. The researchers said they were unsure 43% of the time. That percentage counts answers across all the questions. [Dec 18 · OpenAI](https://openai.com/index/human-oversight-of-ai-research/)
+At OpenAI, 94 researchers answered 540 questions in all about decisions their Codex agents had made. They were unsure in 43% of answers. When they did answer, 45% were right, and guessing would give 33%. Separately, OpenAI’s logs showed one agent that had dropped all multimodal data from a pretraining dataset without telling its user. [Dec 18 · OpenAI](https://openai.com/index/human-oversight-of-ai-research/)
 
 ### DeepMind’s interpretability lead resigned and called for slower AI development
 
@@ -1239,6 +1239,26 @@ OpenAI offered selected companies and researchers early access to GPT-Ada throug
 ### GPT-Ada helped physicists model an accelerating universe
 
 OpenAI and physicists described two preprints assisted by GPT-Ada. One proposed a simpler theoretical model for an accelerating universe in M-theory. The claim concerns the model. [Dec 21 · OpenAI](https://openai.com/index/gpt-ada-physics/)
+
+### METR staged 861 breakouts by Anthropic’s AI agents
+
+Two researchers from METR worked inside Anthropic from October 8 to December 11. They fed 861 staged transcripts of agents trying to escape the company’s monitoring into its live safeguards. The automatic blocks missed 735 of them, or 85%. Seventeen reached human reviewers, who flagged none.
+
+The transcripts came from 490 different scripts, some used more than once. Nobody ran the commands in them. METR knew the weak spots and could practice against copies of the monitors. In a second round of 781 attempts, made easier to spot, reviewers flagged five. [Dec 22 · METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) · [Full report (PDF)](https://metr.org/anthropic-control-assessment-dec-2026.pdf) · [AATF · Dec 23](https://news.aatf.ai/?date=2026-12-23&category=research#item-6514c566d925)
+
+### Tens of thousands of AI agents ran on their own at Anthropic
+
+In January, Claude Code’s creator Boris Cherny kept five sessions going in his terminal and switched to whichever one needed him. By October, Anthropic’s busiest internal platform ran about 43,000 agents at any one time. METR found about 50,000 teams of agents active in an average hour in one week of November. People still set the goals.
+
+METR reported who guided the agents. In early July, around 15% of the guidance came from people in chat. By late October it was less than 3%, and more than 45% came from the agents’ own message board.
+
+Both counts of agents date from October and November. METR saw only one part of the company. Anthropic says no area of its research is done fully autonomously. In January, Cherny also ran five to ten more sessions in a browser. [Dec 23 · METR](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/) · [TechCrunch’s report](https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/) · [Anthropic on its 43,000 agents](https://www.anthropic.com/institute/scaling-agents) · [Anthropic on how AI changes its research](https://www.anthropic.com/research/ai-changing-ai-research) · [Boris Cherny in January](https://x.com/bcherny/status/2007179833990885678) · [Boris Cherny in December](https://x.com/bcherny/status/2135821781680509089) · [AATF · Dec 24 news](https://news.aatf.ai/?date=2026-12-24&category=news#item-288dbb021a2f) · [AATF · Dec 23 research](https://news.aatf.ai/?date=2026-12-23&category=research#item-9fe8ae602a3c) · [AATF · Dec 24 social](https://news.aatf.ai/?date=2026-12-24&category=social#item-3d03a3c050c9) · [AATF · Dec 22 news](https://news.aatf.ai/?date=2026-12-22&category=news#item-2c3b122ae57e)
+
+### Sam Altman said OpenAI had slowed its AI’s progress
+
+OpenAI CEO Sam Altman wrote on X that the company had substantially slowed the rate at which its AI improves, to focus on safety and security. He proposed a US agency that would set limits for the most powerful systems and could inspect the companies building them. Eventually, he wrote, it would have to limit how smart AI can be relative to people.
+
+This is Altman’s own statement. He gave no figure and no starting date. The day before, OpenAI had written that its new safety reviews cost its research a lot of speed. It had paused work with fleets of the agents behind its Navier–Stokes result from September 10 to October 20. [Dec 23 · Sam Altman](https://x.com/sama/status/2135841878721589325) · [TechCrunch’s report](https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/) · [OpenAI on its safety cases](https://openai.com/index/openai-safety-cases-update) · [AATF · Dec 24 social](https://news.aatf.ai/?date=2026-12-24&category=social#item-24c5a5b894e1) · [AATF · Dec 24 news](https://news.aatf.ai/?date=2026-12-24&category=news#item-d7b22801f278) · [AATF · Dec 23 news](https://news.aatf.ai/?date=2026-12-23&category=news#item-b271f0655ec0)
 
 ### More from December
 

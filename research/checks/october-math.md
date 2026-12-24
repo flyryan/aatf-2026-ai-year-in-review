@@ -26,7 +26,9 @@ The clock face turns into a sheet of colored tiles. Suppose you can color an end
 
 ## 1:05–1:22 · What it felt like to read the list
 
-Draw three papers out of the flow. Their numbers, 146, 148 and 153, identify problems [Jörg Neunhäuserer recognized from his own research](https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228). His October 8 comment describes years of work and the relief of seeing his intuition borne out. Leave his response on screen as the sheets rise.
+Go down to one desk in the library. A notebook has filled up since 2021, and its last line is unfinished when the printed proof comes down on it. Sheets reach the other desks and the lamps go out one after another. [Mathematicians described waking up to exactly this](https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/). Hugo Duminil-Copin wrote that he was paralysed and that a way forward would be found tomorrow, so one lamp comes back on. The notebook belongs to nobody in particular. We found no count of the people affected, so the caption gives none.
+
+Then draw three papers out of the flow. Their numbers, 146, 148 and 153, identify problems [Jörg Neunhäuserer recognized from his own research](https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228). His October 8 comment describes years of work and the relief of seeing his intuition borne out. Leave his response on screen as the sheets rise.
 
 Look up through the same opening at the moon. [Yiannis Sakellaridis compared the October release to a moon landing](https://sakellar.wordpress.com/2026/10/09/october-6th/) on October 9. He also warned about what it would mean for researchers to depend on technology they did not control. His concern stays alongside the quote in Sources. Give the last orbit of light time to straighten into August’s gold line.
 

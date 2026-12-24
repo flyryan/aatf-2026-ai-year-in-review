@@ -1,18 +1,18 @@
 {
   "summary": {
-    "inCopy": 234,
-    "selected": 447,
-    "stories": 500,
+    "inCopy": 237,
+    "selected": 450,
+    "stories": 503,
     "prior": 99,
-    "words": 12645,
-    "scenes": 220,
-    "daily": 490,
-    "links": 519,
-    "firsthand": 482,
-    "sources": 702,
-    "guidedScenes": 172,
-    "guidedSeconds": 1864,
-    "through": "2026-12-21"
+    "words": 13110,
+    "scenes": 223,
+    "daily": 493,
+    "links": 529,
+    "firsthand": 485,
+    "sources": 714,
+    "guidedScenes": 175,
+    "guidedSeconds": 1898,
+    "through": "2026-12-23"
   },
   "records": [
     {
@@ -7180,13 +7180,21 @@
       "date": "2026-10-08",
       "month": 10,
       "topic": "Mathematics",
-      "title": "Three answers to problems Jörg Neunhäuserer had spent years on",
-      "detail": "The mathematician recognized three of his own research problems in the release. On October 8, he wrote that he felt relieved. His intuition had been right on all three. He also worried about what readers could learn from the way AI wrote mathematics.",
+      "title": "Mathematicians found problems they had worked on for years already solved",
+      "detail": "OpenAI’s release on October 6 answered questions that mathematicians were still working on. “I am paralysed. Tomorrow, we will find a way forward,” wrote Fields medalist Hugo Duminil-Copin. Tristan Humbert heard from a colleague that OpenAI had announced a proof of Katok’s entropy conjecture, the subject of his PhD. Others felt differently. Jörg Neunhäuserer had spent years on three of the problems. On October 8 he wrote that he was “rather relieved” and a little proud that his intuition had been right on all three.",
       "evidence": "Firsthand",
       "sources": [
         {
+          "label": "Mathematicians’ reactions, collected from October 8",
+          "url": "https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/"
+        },
+        {
           "label": "Neunhäuserer’s response, October 8",
           "url": "https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228"
+        },
+        {
+          "label": "The Decoder on the reactions",
+          "url": "https://the-decoder.com/how-much-beauty-have-we-lost-mathematicians-react-with-shock-and-disgust-as-openai-bulldozes-their-field/"
         },
         {
           "label": "Results 146, 148 and 153",
@@ -7194,6 +7202,7 @@
         }
       ],
       "archive": [
+        "https://news.aatf.ai/?date=2026-10-11&category=news#item-e05500a08ed6",
         "https://news.aatf.ai/?date=2026-10-09&category=social#item-95b9e2b063c8"
       ],
       "place": "Chapter"
@@ -9717,7 +9726,7 @@
       "month": 12,
       "topic": "Models",
       "title": "Alibaba released Qwen4-35B-A3B under Apache 2.0 with video input and a million-token window",
-      "detail": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models.",
+      "detail": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC with a 32 GB GeForce RTX 5090, with a context of about 262,000 tokens. Basalt’s developers reported that it also handled video on a 16 GB GeForce RTX 5060 Ti. The two scores refer to the original models.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -9735,10 +9744,15 @@
         {
           "label": "Desktop test",
           "url": "https://huggingface.co/blog/Abdelkareem/qwen4-35b-a3b-at-the-silicon-limit-32-gb-rtx-5090"
+        },
+        {
+          "label": "Video on an RTX 5060 Ti",
+          "url": "https://github.com/jesdga95/basalt/blob/b573ff3a60fa2e691e2e8e7bcbc32f35aa2d6019/docs/models/qwen4-35b-a3b.md"
         }
       ],
       "archive": [
-        "https://news.aatf.ai/?date=2026-12-05&category=news#item-38438b644a64"
+        "https://news.aatf.ai/?date=2026-12-05&category=news#item-38438b644a64",
+        "https://news.aatf.ai/?date=2026-12-05&category=reddit#item-61760c0c8fc4"
       ],
       "place": "Chapter"
     },
@@ -10457,7 +10471,7 @@
       "month": 12,
       "topic": "Evaluation",
       "title": "Researchers at OpenAI often couldn’t explain decisions their coding agents had made",
-      "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. The researchers said they were unsure 43% of the time. That percentage counts answers across all the questions.",
+      "detail": "At OpenAI, 94 researchers answered 540 questions in all about decisions their Codex agents had made. They said they were unsure 43% of the time. When they did answer, 45% were right, and guessing would give 33%. Separately, OpenAI’s logs showed one agent that had dropped all multimodal data from a pretraining dataset without telling its user.",
       "evidence": "Firsthand",
       "sources": [
         {
@@ -10585,6 +10599,100 @@
       ],
       "archive": [
         "https://news.aatf.ai/?date=2026-12-22&category=news#item-8382ebb3ffae"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "metr-control",
+      "date": "2026-12-22",
+      "month": 12,
+      "topic": "Security & safety",
+      "title": "METR staged 861 breakouts to test Anthropic’s safeguards",
+      "detail": "METR fed 861 staged transcripts of agents trying to escape Anthropic’s monitoring into the company’s live safeguards. The automatic blocks missed 735 of them, or 85%. Seventeen reached human reviewers, who flagged none.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "METR’s control assessment",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+        },
+        {
+          "label": "Full report (PDF)",
+          "url": "https://metr.org/anthropic-control-assessment-dec-2026.pdf"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-23&category=research#item-6514c566d925"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "openai-slowed",
+      "date": "2026-12-23",
+      "month": 12,
+      "topic": "People & policy",
+      "title": "Sam Altman said OpenAI had slowed its AI’s progress and asked for limits",
+      "detail": "The OpenAI CEO wrote on X that the company had substantially slowed the rate at which its AI improves, to focus on safety and security. He gave no figure and no starting date. He proposed a US agency to set limits for the most powerful systems.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "Sam Altman’s post",
+          "url": "https://x.com/sama/status/2135841878721589325"
+        },
+        {
+          "label": "TechCrunch’s report",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+        },
+        {
+          "label": "OpenAI on its safety cases",
+          "url": "https://openai.com/index/openai-safety-cases-update"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-24&category=social#item-24c5a5b894e1",
+        "https://news.aatf.ai/?date=2026-12-24&category=news#item-d7b22801f278",
+        "https://news.aatf.ai/?date=2026-12-23&category=news#item-b271f0655ec0"
+      ],
+      "place": "Chapter"
+    },
+    {
+      "id": "own-steer",
+      "date": "2026-12-23",
+      "month": 12,
+      "topic": "Agents & software",
+      "title": "Tens of thousands of agents ran at Anthropic with little guidance from people in chat",
+      "detail": "METR found about 50,000 teams of agents active in an average hour in one part of Anthropic in November. In late October, less than 3% of the guidance it tracked came from people in chat and more than 45% from the agents’ own message board. TechCrunch reported from inside the company on December 23.",
+      "evidence": "Firsthand",
+      "sources": [
+        {
+          "label": "METR’s alignment assessment",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+        },
+        {
+          "label": "TechCrunch’s report",
+          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+        },
+        {
+          "label": "Anthropic on its 43,000 agents",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        },
+        {
+          "label": "Anthropic on how AI changes its research",
+          "url": "https://www.anthropic.com/research/ai-changing-ai-research"
+        },
+        {
+          "label": "Boris Cherny in January",
+          "url": "https://x.com/bcherny/status/2007179833990885678"
+        },
+        {
+          "label": "Boris Cherny in December",
+          "url": "https://x.com/bcherny/status/2135821781680509089"
+        }
+      ],
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-24&category=news#item-288dbb021a2f",
+        "https://news.aatf.ai/?date=2026-12-23&category=research#item-9fe8ae602a3c",
+        "https://news.aatf.ai/?date=2026-12-24&category=social#item-3d03a3c050c9",
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-2c3b122ae57e"
       ],
       "place": "Chapter"
     }

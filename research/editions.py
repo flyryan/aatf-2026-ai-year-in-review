@@ -103,22 +103,22 @@ def screen_script():
            '[Editorial outline](2026-outline.md) · [Production plan](production-plan.md) · [Editing list](2026-shot-list.csv)',
            '## Opening']
     rows = [['Chapter','In (hh:mm:ss)','Out (hh:mm:ss)','Seconds','On screen','Staging','Sound','Catalog IDs','Source links']]
-    def shot(name,start,end,line,staging,sound,ids,cues=None,settling=1.5):
+    def shot(name,start,end,line,staging,sound,ids,cues=None,settling=1.5,until=None):
         time_in,time_out=stamp_clock(start),stamp_clock(end)
         clock='s56' in ids
         if clock:
             ids=['s46','s56']
         captions=line.split('\n')
         if cues:
-            assert not clock and cues[0]['at']>=0 and not cues[0].get('append')
-            cuts=[start+cue['at'] for cue in cues]+[end]
+            assert not clock and not cues[0].get('append')
+            cuts=[start+cue['at'] for cue in cues]+[until or end]
         else:
-            cuts=[start,start+8,end] if clock else [start,end]
+            cuts=[start,start+8,until or end] if clock else [start,until or end]
         assert len(captions)==len(cuts)-1
         for caption,a,b in zip(captions,cuts,cuts[1:]):
             # A continuous shot needs one settling interval. A new
             # caption on the same picture can use its whole interval.
-            settle=max(0,settling-(a-start))
+            settle=max(0,settling-max(0,a-start))
             # Subtracting fractional cue times late in the reel can turn
             # 3.6 seconds into 3.599999999999909. Compare at microsecond precision.
             available=round(b-a-settle,6)
@@ -151,7 +151,7 @@ def screen_script():
         for s in m['sequence']:
             r=s['film']
             shot(m['name'],r['start'],r['end'],r['line'],r['move'],r.get('sound',''),s['refs'],
-                 r.get('cues'),.8 if m.get('montage') else 1.5)
+                 r.get('cues'),.8 if m.get('montage') else 1.5,r['shown'][-1][1])
     doc.append('## End credits')
     for t,title,body in book['finale']:
         a,b=span(t)

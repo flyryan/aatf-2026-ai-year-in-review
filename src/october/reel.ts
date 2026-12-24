@@ -1,5 +1,5 @@
 import {type C,type Point,ease,mix,sheet} from '../overture/paint.ts'
-import {loadCels,scene,streaming} from '../overture/stream.ts'
+import {loadCels,scene,streaming,type PaintBreak} from '../overture/stream.ts'
 import {ahead} from '../overture/plates.ts'
 import {falloff} from '../february/desk.ts'
 import {reveal} from '../july/frame.ts'
@@ -16,6 +16,8 @@ import {afternoon} from './people/stage.ts'
 import {hub} from './people/printer.ts'
 import {firefly,jar,throughPage} from './firefly.ts'
 import {library} from './library.ts'
+import {prepareDesks,typefaces} from './desks.ts'
+import {prepareGallery} from './stacks.ts'
 import {strip,axis} from './observatory.ts'
 import {withdrawal,ledger} from './recall.ts'
 import {filing,cover,crown} from './filing.ts'
@@ -39,7 +41,7 @@ const rotunda=['shelf','vault']
 const instruments=[...rotunda,'orbits']
 export const artwork:Record<string,string[]>={
   ...skyArt,...peopleArt,firefly:['bell'],library:[...rotunda,'desk','reader','listener'],deluge:instruments,hours:instruments,
-  colors:instruments,witness:instruments,moonrise:[...instruments,'luna'],
+  colors:[...instruments,'worktop'],witness:[...instruments,'worktop'],moonrise:[...instruments,'worktop','luna'],
   strip:['vault','luna'],withdrawal:['desk'],filing:['exchange'],
   pandoc:['vault'],eth:['shelf','desk','reader','listener'],genie:['fox',...borrowed.january],coin:['farm'],
   carbon:['vault']
@@ -108,7 +110,9 @@ export class October{
     const entries=ids.map(id=>artwork[id].map(k=>a[k]))
     entries.forEach((images,i)=>{
       const cut=start+cuts[i],v=overlap[i]
-      const prepare=streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:undefined
+      const prepare=streaming&&ids[i]==='genie'?()=>{prepareWeather(a)}:['colors','witness','moonrise'].includes(ids[i])?async(pause?:PaintBreak)=>{
+        prepareGallery(a.shelf);await pause?.();await typefaces();prepareDesks(a)
+      }:undefined
       if(v){
         scene(cut-v-.05,[...entries[i-1],...images],prepare)
         scene(cut+v+.05,images,prepare)

@@ -50,6 +50,22 @@ function plate(c:C,f:Face,r:number){
   }
 }
 
+// With the lamps out, the loose pages are dark as well. They catch the light
+// again under the opening. In steps, so that every colour is mixed only once.
+export const dusk=(t:number)=>Math.round(12*ease(67.5,69.3,t)*(1-ease(74.3,75.45,t)))
+const dimmed=new Map<string,string>()
+function dim(colour:string,k:number){
+  if(!k)return colour
+  const key=colour+k
+  let value=dimmed.get(key)
+  if(!value){
+    const part=(s:string)=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16))
+    const from=part(colour),to=part('#0c1a2b'),amount=k/12*.66
+    dimmed.set(key,value='#'+from.map((v,i)=>Math.round(mix(v,to[i],amount)).toString(16).padStart(2,'0')).join(''))
+  }
+  return value
+}
+
 // Roll, pitch and yaw are independent. The paper bends along its moving
 // centreline. Edges and ink share the same surface and lighting normal.
 function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
@@ -69,7 +85,8 @@ function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
   const front=pos(-.5,-.5),top=pos(.5,-.5),right=pos(.5,.5),base=pos(-.5,.5)
   const beam=pulse(t,ignition(p),.128)
   const shade=light*.31+.481+.172*Math.sin(p.spin+2.4*t)+beam
-  const gilded=shade>.932?'#fffddc':shade>.79?'#ffe7a7':shade>.65?'#ffd474':shade>.393?'#d9994f':'#aa653d'
+  const night=detail>0?0:dusk(t)
+  const gilded=dim(shade>.932?'#fffddc':shade>.79?'#ffe7a7':shade>.65?'#ffd474':shade>.393?'#d9994f':'#aa653d',night)
   const size=r/cam.k
   if(size<.033){
     c.fillStyle=gilded
@@ -92,9 +109,9 @@ function page(c:C,cam:Camera,{p,leaf,radius:r,detail}:Pose,t:number){
   shape.push(base)
   for(let i=1;i<6;i++)shape.push(pos(-.5,.5-i/6))
   const fill=p.hero||detail>.1?tint(c,...front,...right,'#efc281','#fff9de','#feefc5','#f4d5a4','#cb8847'):
-    tint(c,...front,...right,light<0?'#927773':'#c78e4c',shade<.49?'#b9b0a4':'#fcebb8',gilded,shade<.38?'#a19d99':'#fbdda2','#ba7c43')
-  polygon(c,shape,fill,r*.011,p.hero?'#64311d':'#9e683a')
-  edge(c,front,top,r*.019,'#fff4c5')
+    tint(c,...front,...right,dim(light<0?'#927773':'#c78e4c',night),dim(shade<.49?'#b9b0a4':'#fcebb8',night),gilded,dim(shade<.38?'#a19d99':'#fbdda2',night),dim('#ba7c43',night))
+  polygon(c,shape,fill,r*.011,p.hero?'#64311d':dim('#9e683a',night))
+  edge(c,front,top,r*.019,dim('#fff4c5',night))
   if(detail>.001)alpha(c,detail,()=>illustration(c,pos,p,r,t))
   if(detail===1)return
   const seal=p.hero&&p.k===0?ease(26,28,t)*(1-ease(34.2,36.9,t)):0

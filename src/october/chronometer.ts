@@ -126,21 +126,23 @@ function face(c:C,t:number){
 // the dial tips over, giving the coloured glass a physical reverse side.
 export const turnover=[52.3,54.66] as const
 export function pivot(cam:Camera,t:number){
-  const a=cam.project(0,midline,0)
+  // At the end the dial swings open like a door, and the camera goes through.
+  const open=ease(63.05,63.77,t),a=cam.project(1.5*open,midline+.5*open,0)
   const tilt=travel(t,[[44.76,-1.578],[45.4,-1.01],[46.65,-.183],[49.6,.128],[51.94,.047],
     [turnover[0],.011],[turnover[1],Math.PI+.136],[57,Math.PI-.084],[62.32,Math.PI+.073],
-    [63.66,Math.PI+.103],[65.88,1.5*Math.PI]])
+    [63.1,Math.PI+.1],[63.95,1.46*Math.PI]])
   const zoom=travel(t,[[44.76,.54],[46.33,1.019],[47.01,.997],[50.15,1],[51.99,1.023],[53.7,.966],
-    [55.7,1.083],[59.1,1.047],[62.96,1.075],[64.8,.82],[66.14,.334]])
-  return {x:a.x,y:a.y,k:cam.k*zoom/829,angle:tilt,turn:Math.cos(tilt),rim:Math.sin(tilt)}
+    [55.7,1.083],[59.1,1.047],[62.96,1.075],[63.95,1]])
+  return {x:a.x,y:a.y,k:cam.k*zoom/829*(open?mix(1,5.3/Math.max(.5,a.depth),open):1),depth:a.depth,angle:tilt,turn:Math.cos(tilt),rim:Math.sin(tilt)}
 }
 export function chronometer(c:C,cam:Camera,t:number,a:Art){
-  if(t<44.76||t>66.14)return
+  if(t<44.76||t>64.2)return
   const p=pivot(cam,t)
+  if(p.depth<.5)return
   const k=Math.abs(p.turn),h=Math.abs(p.rim)
   c.save()
   c.translate(p.x,p.y);c.rotate(cam.bank*.71);c.scale(p.k,p.k)
-  c.globalAlpha*=ease(44.76,45.38,t)*(1-ease(64.38,65.98,t))
+  c.globalAlpha*=ease(44.76,45.38,t)*(1-ease(.5,1.6,2.1-p.depth))
   spot(c,0,6,592,586,'#0f1728','#0c182ae8','#0c152500')
   spot(c,0,0,537,537,'#ffc164dd','#cb67136a','#f8910400')
   c.save()
