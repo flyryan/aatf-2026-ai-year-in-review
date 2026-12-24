@@ -4,6 +4,7 @@ import {point} from './cupola.ts'
 import {type Sheet,leaf,arrival,departure} from './leaf.ts'
 import {polygon} from './studio.ts'
 import {panel} from './stacks.ts'
+import {height} from './bindings.ts'
 
 function crease(c:C,xy:Sheet,left:number,right:number,y:number,width:number,tone:string){
   const p=new Path2D()
@@ -16,6 +17,8 @@ function crease(c:C,xy:Sheet,left:number,right:number,y:number,width:number,tone
 export function lift(c:C,w:number,h:number,t:number){
   if(t>=arrival)return
   const {at,scale}=leaf(w,h,t)
+  // Lying in the folder the page is seen at a low angle, and its lines are thin.
+  const top=at(.5,0),foot=at(.5,1),low=Math.min(1,Math.hypot(foot.x-top.x,foot.y-top.y)/(height*.937*scale))
   const dim=.39*ease(departure,171.81,t)
   alpha(c,dim,()=>{
     c.fillStyle='#080d1c';c.fillRect(0,0,w,h)
@@ -31,11 +34,11 @@ export function lift(c:C,w:number,h:number,t:number){
       for(let n=0;n<19;n++){
         const y=.117+n*.041,low=Math.max(.126,i/14)
         const high=Math.min(n%5===4?.59:.82,(i+1)/14)
-        if(low<high)edge(c,point(at(low,y)),point(at(high,y)),scale*1.48,'#854321ab')
+        if(low<high)edge(c,point(at(low,y)),point(at(high,y)),scale*1.48*low,'#854321ab')
       }
     }
   }
-  for(const v of [.026,.974])crease(c,at,.029,.971,v,1.41*scale,'#b66e2d')
+  for(const v of [.026,.974])crease(c,at,.029,.971,v,1.41*scale*low,'#b66e2d')
   for(const u of [.029,.971])edge(c,point(at(u,.026)),point(at(u,.974)),1.41*scale,'#b66e2d')
   const glint=Math.sin(ease(171.83,172.58,t)*Math.PI)
   alpha(c,glint,()=>{

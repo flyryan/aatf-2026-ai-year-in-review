@@ -6,6 +6,7 @@ import {pennant,origins,timeFor,center} from '../src/october/ribbons.ts'
 import {fabric,hem} from '../src/october/polar.ts'
 import {doorway,instruments} from '../src/october/comparison.ts'
 import {change,folioPose} from '../src/october/folio.ts'
+import {cover} from '../src/october/folder.ts'
 
 test('one volume leads the other 49, each ribbon anchored to its own spine',()=>{
   assert.equal(origins.length,50)
@@ -25,10 +26,15 @@ test('one volume leads the other 49, each ribbon anchored to its own spine',()=>
 })
 test('the cover hides the switch to Skunky’s desk even on a wide or tall display',()=>{
   for(const [w,h] of [[320,768],[393,873],[1024,822],[1024,576],[2160,820]]){
-    for(const t of [change-.02,change,change+.02]){
-      const {x,y,unit,ratio}=folioPose(w,h,t)
-      assert.ok(x-82*unit*ratio<0&&x+82*unit*ratio>w)
-      assert.ok(y-104*unit<0&&y+104*unit>h)
+    const {x,y,unit,ratio}=folioPose(w,h,change-.02)
+    assert.ok(x-82*unit*ratio<0&&x+82*unit*ratio>w)
+    assert.ok(y-104*unit<0&&y+104*unit>h)
+    // From here on the cover lies in the space of the desk.
+    const before=folioPose(w,h,change-1e-6)
+    for(const t of [change,change+.02]){
+      const {f,big}=folioPose(w,h,t),[a,b,d,e]=cover(f,big,t)
+      assert.ok(Math.max(a[0],e[0])<0&&Math.min(b[0],d[0])>w&&Math.max(a[1],b[1])<0&&Math.min(d[1],e[1])>h)
+      if(t===change)assert.ok(Math.hypot(a[0]-(before.x-90*before.unit),a[1]-(before.y-120*before.unit))<1)
     }
     for(const t of [203.91,204.1,204.44]){
       const {frame}=doorway(w,h,t-10)
