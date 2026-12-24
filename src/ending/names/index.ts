@@ -1,4 +1,4 @@
-import {Group,Vector3} from 'three'
+import {Group,Matrix4,Vector3,type Mesh,type ShaderMaterial} from 'three'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
 import {World,parting} from '../year/world.ts'
 import {cue,lasts as before,smooth,sat} from '../year/time.ts'
@@ -18,9 +18,14 @@ async function mark(kit:Kit){
   try{await own.decode()}catch{return image}finally{URL.revokeObjectURL(url)}
   return own
 }
+// How the camera stands at `t`, with the width of its view.
+const pose=(t:number,ratio:number)=>{
+  const v=look(before+t,ratio),eye=new Vector3(...v.position),g=Math.tan(v.fov*Math.PI/360)
+  return new Matrix4().lookAt(eye,new Vector3(...v.target),new Vector3(0,1,0)).setPosition(eye).scale(new Vector3(g,g,1))
+}
 export const make:Make=(kit:Kit):Station=>{
   const group=new Group(),world=World.of(kit)
-  let boards:Board[]=[],made='',marks:Marks|undefined,stroke:Line|undefined
+  let boards:Board[]=[],made='',marks:Marks|undefined,stroke:Line|undefined,settled:Matrix4|undefined
   const clear=()=>{for(const b of boards){group.remove(...b.meshes);b.dispose()}boards=[];if(stroke){group.remove(stroke.root);stroke.dispose();stroke=undefined}}
   function *hang(w:number,h:number,now:boolean):Generator<Step>{
     const key=w+'x'+h
@@ -39,10 +44,12 @@ export const make:Make=(kit:Kit):Station=>{
       boards.push(b);group.add(...b.meshes)
       if(p.under){
         // The person's line, once, under the person's name.
-        const [a,c,y]=p.under,s=c-a,lift=w/h<1?.045:0,curve=[[-.02,.10],[.12,-.03],[.3,.02],[.52,-.05],[.74,0],[.9,-.06],[1.03,-.14]]
-        stroke=line(kit,{points:curve.map(([x,q])=>{const v3=at((a+s*x)/w,lift+(y+s*q*.16)/h);return [v3.x,v3.y,v3.z] as const}),width:.052,unrest:.6,seed:5})
+        const [a,c,y,width]=p.under,s=c-a,lift=w/h<1?.045:0,curve=[[-.02,.10],[.12,-.03],[.3,.02],[.52,-.05],[.74,0],[.9,-.06],[1.03,-.14]]
+        stroke=line(kit,{points:curve.map(([x,q])=>{const v3=at((a+s*x)/w,lift+(y+s*q*.16)/h);return [v3.x,v3.y,v3.z] as const}),width,unrest:.6,seed:5})
         stroke.root.renderOrder=71
-        stroke.root.traverse(o=>{if(o.userData.over)o.layers.set(3)})
+        // It belongs to the type, so the lens leaves it alone too: a thin line would be all blur.
+        stroke.root.traverse(o=>{if(o.userData.over){o.layers.set(3);((o as Mesh).material as ShaderMaterial).uniforms.widest={value:0}}})
+        stroke.root.matrixAutoUpdate=false;settled=pose(4,w/h).invert()
         group.add(stroke.root)
       }
       yield 'work'
@@ -73,7 +80,11 @@ export const make:Make=(kit:Kit):Station=>{
       for(let i=0;i<december;i++){const e=before+t-cue.last-i*cue.lastStep-cue.lastWay;if(e>0)glow+=Math.exp(-e*3.4)*.16}
       cards.forEach((c,i)=>boards[i]?.set(turn(c,t).show,turn(c,t).gone,.012*(t-c.from)/(c.to-c.from)-.006,c.badge?1+Math.min(.5,glow):1))
       const first=cards[0]
-      if(stroke)stroke.set(stroke.length*smooth(first.from+.5,first.from+1.5,t),stroke.length*smooth(first.to-.5,first.to-.1,t),0,.9)
+      if(stroke&&settled){
+        // The camera still comes to rest while it is drawn: it stays under the name.
+        stroke.root.matrix.copy(pose(t,w/h).multiply(settled));stroke.root.matrixWorldNeedsUpdate=true
+        stroke.set(stroke.length*smooth(first.from+.5,first.from+1.5,t),stroke.length*smooth(first.to-.5,first.to-.1,t),0,.9)
+      }
     },
     dispose(){clear();group.remove(world.group);world.release()}
   }

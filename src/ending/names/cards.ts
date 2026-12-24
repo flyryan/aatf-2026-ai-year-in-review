@@ -51,10 +51,17 @@ export const turn=(card:Card,t:number)=>({show:sat((t-card.from+.08)/.30),gone:s
   cards.forEach((c,i)=>{if(cards[i+1])c.to=cards[i+1].from})
   if(Math.abs(t-lasts.names)>.01)console.error('The cards do not fill the station')
 }
+// Sizes of type on the first three cards, in units of the picture, and the red
+// line's thickness in metres. The person's own card stays quiet: the name is a
+// little smaller than those of the two models.
+export const sizes={
+  ryan:{wide:{name:68,role:17,title:20,red:.032},phone:{name:36,role:14.5,title:16.5,red:.023}},
+  model:{wide:{name:80,by:21,line:25},phone:{name:42,by:16,line:18}}
+}
 const site='news.aatf.ai'
 export const promise='2027, one day at a time.'
 const cream='#fff8e4',gold='#ffd176',quiet='#c9c7bd'
-export interface Painted{canvas:HTMLCanvasElement,left:number,top:number,under?:[number,number,number],logo?:Painted}
+export interface Painted{canvas:HTMLCanvasElement,left:number,top:number,under?:[number,number,number,number],logo?:Painted}
 export interface Marks{badge:HTMLImageElement,logo:HTMLImageElement}
 // Two lines as even as they come, never one that ends in a small word.
 function even(c:CanvasRenderingContext2D,s:string,font:string){
@@ -88,16 +95,16 @@ export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:bo
   c.textBaseline='alphabetic';c.imageSmoothingQuality='high'
   let under:Painted['under'],mark:Painted|undefined
   if(card.id==='ryan'){
-    const big=phone?60*u:104*u,y=phone?h*.255:h*.285
+    const size=sizes.ryan[phone?'phone':'wide'],big=size.name*u,small=size.title*u,y=h*(phone?.255:.292)
     const wide=put('Ryan Duff',mid,y,'900 Gotham',big,cream,'center',-.018)
     const words=phone?['Idea, choice of stories,','direction, final word']:[card.head!.role]
-    words.forEach((s,i)=>put(s,mid,y-big*1.12-(words.length-1-i)*20*u*1.35,'500 Jet',(phone?15:17)*u,gold))
-    under=[mid-wide*.5,mid+wide*.5,y+big*.30]
-    const small=(phone?17.5:22)*u,rows=phone?even(c,title,font('500 Work',small)):[title]
-    let v=y+big*.30+(phone?44:50)*u
+    words.forEach((s,i)=>put(s,mid,y-big*1.18-(words.length-1-i)*size.role*u*1.5,'500 Jet',size.role*u,gold))
+    under=[mid-wide*.5,mid+wide*.5,y+big*.30,size.red]
+    const rows=phone?even(c,title,font('500 Work',small)):[title]
+    let v=y+big*.30+(phone?35:39)*u
     for(const r of rows){put(r,mid,v,'500 Work',small,cream);v+=small*1.42}
     // The company's own mark, as it is, with air around it.
-    const across=wide*(phone?.40:.34),tall=across*190/935,m=document.createElement('canvas'),pad=2
+    const across=wide*(phone?.50:.38),tall=across*190/935,m=document.createElement('canvas'),pad=2
     m.width=Math.ceil(across)+2*pad;m.height=Math.ceil(tall)+2*pad
     const left=Math.round(mid-across/2)-pad,top=Math.round(v-small*1.42+tall*1.05+(phone?8:10)*u)
     m.getContext('2d')!.drawImage(logo,pad,pad,across,tall)
@@ -109,12 +116,12 @@ export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:bo
     put(site,mid,q.base,'900 Gotham',q.big,gold,'center',-.012)
     put(promise,mid,q.next,'700 Gotham',(phone?20.5:28)*u,cream)
   }else if(card.head){
-    const lines=card.lines!,big=(phone?42:80)*u,small=(phone?18:25)*u,step=small*1.36,gap=small*(phone?.95:.85)
+    const lines=card.lines!,size=sizes.model[phone?'phone':'wide'],big=size.name*u,small=size.line*u,step=small*1.36,gap=small*(phone?.95:.85)
     const rows=lines.map(l=>phone?wrap(c,l.replace('|',' '),font('500 Work',small),w*.88):l.split('|'))
     // Both cards of this kind begin at the same height.
     let y=H*(phone?.235:.16)+big*.8
     put(card.head.name,mid,y,'900 Gotham',big,cream,'center',-.015)
-    y+=big*.52;put(card.head.by!,mid,y,'600 Jet',(phone?16:21)*u,gold)
+    y+=big*.52;put(card.head.by!,mid,y,'600 Jet',size.by*u,gold)
     y+=big*(phone?.62:.6)
     for(const r of rows){for(const s of r){y+=step;put(s,mid,y-step*.3,'500 Work',small,cream)}y+=gap}
   }else{

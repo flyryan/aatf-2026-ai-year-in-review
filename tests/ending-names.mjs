@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cards,plan,turn,title,company} from '../src/ending/names/cards.ts'
+import {cards,plan,sizes,turn,title,company} from '../src/ending/names/cards.ts'
 import {editions,film} from '../src/ending/year/numbers.ts'
 import {lasts} from '../src/ending/timing.ts'
 
@@ -24,4 +24,13 @@ test('The credits name the maker and both AIs, and count the editions',()=>{
   assert.ok(title&&company.name==='TrendAI')
   assert.ok(editions>=355)
   assert.equal(film.when,'on the eighth day')
+})
+
+test('Ryan’s own card is no louder than those of the two models, and still readable',()=>{
+  for(const shape of ['wide','phone']){
+    const own=sizes.ryan[shape],model=sizes.model[shape]
+    assert.ok(own.name<=model.name,`${shape}: his name ${own.name}, theirs ${model.name}`)
+    assert.ok(own.name>=own.title*2,shape+': the name leads its own card')
+    assert.ok(Math.min(own.role,own.title)>=(shape==='phone'?14:17),shape+': type too small')
+  }
 })
