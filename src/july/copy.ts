@@ -32,14 +32,14 @@ export const news:Story[]=[
    lines:['Moonshot released','Kimi K3’s weights.','The model has',[k3Trillions+' trillion',1.32],'parameters.'],
    description:`GPT-3 had ${gpt3Billions} billion parameters. Kimi K3 has ${parameters.ratio} times as many. Both start with one square. GPT-3 stays at one as Kimi K3 grows to a four-by-four grid from the upper left. Light spreads from the globe as developers gain access to the weights.`},
   {at:july.letter,day:'July 28, 2026',quiet:true,
-   lines:['Over 1,100 tech','workers urged the','US to help slow','AI development if','safeguards fell behind.'],
+   lines:['1,100+ tech workers','urged the US to help','slow AI if needed.'],
    description:'An open letter fills with signatures above the train tracks. The signers asked for international cooperation if automated research outpaced safeguards.'},
   {at:july.sol,day:'July 29, 2026',
    lines:['GPT-5.6 Sol improved','its GPU code, helping','OpenAI cut serving',['costs by 20%.',1.22]],
    description:'A shorter path lights up on a processor. OpenAI reported that Sol helped reduce its cost to serve requests. Customers paid the same price.'},
   {at:july.replay,day:'Interactive puzzles  ·  July 29, 2026',
    lines:['Letting GPT-5.6 Sol','keep its reasoning','between moves raised','its ARC-AGI-3 score',['from 13.3% to 38.3%.',1]],
-   description:'In AATF’s game, the marble picks up where it stopped in March. Seven moves bring it to the upper track. A train crosses a viaduct in the glass reflection. OpenAI kept Sol’s reasoning and summarized older moves. The same model played the same public games in both tests.'}
+   description:'In AATF’s game, the marble picks up where it stopped in March. Seven moves bring it to the upper track. Inside the glass, a train pulls away over a viaduct. OpenAI kept Sol’s reasoning and summarized older moves. The same model played the same public games in both tests.'}
 ]
 export const narration:[number,string][]=news.map(({at,day,lines,description})=>[
   july.start+at,[day.replace('  ·  ','. ')+'.',sentence(lines),description].join(' ')

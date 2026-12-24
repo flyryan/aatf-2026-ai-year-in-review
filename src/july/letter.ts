@@ -3,6 +3,7 @@ import {type C,type Point,ease,mix,paint,sheet,tint,TAU,windowed} from '../overt
 import {mod,rand,sat} from '../stage/math.ts'
 import {dolly} from '../march/camera.ts'
 import {at,amber,cubic,flare,lamp,lens,panorama,shot,stage} from './frame.ts'
+import {leaving} from './timing.ts'
 import type {JulyArt} from './art.ts'
 
 const ballpark:Point=[619,264],ink='#1a3340'
@@ -12,11 +13,11 @@ export function cityView(w:number,h:number,t:number){
   const start=shot(w,h,...ballpark,small?190:250,small?.5:.67,small?.613:.52)
   const middle=stage(w,h,580,206,833,376,.66,.51,.595)
   const end=stage(w,h,575,168,655,319,.666,.502,.605)
-  const wide=dolly(start,middle,...ballpark,ease(54.34,58.23,t))
-  const float=dolly(wide,end,577,174,ease(57.53,61.39,t))
+  const wide=dolly(start,middle,...ballpark,ease(leaving[0],59.4,t))
+  const float=dolly(wide,end,577,174,ease(58.7,61.6,t))
   const mark=inkPoint(t)
   const next=shot(w,h,...mark,small?69:94,small?.5:.661,small?.594:.508)
-  return dolly(float,next,...mark,ease(61.37,64.32,t))
+  return dolly(float,next,...mark,ease(61.45,64.32,t))
 }
 export const ballparkAt=(w:number,h:number,t:number)=>at(cityView(w,h,t),...ballpark)
 
@@ -103,7 +104,7 @@ function page(t:number){
   }
   paint(pen,'M35 108H123M76 108L79 105L82 108L79 111Z','#996d3a',.71,'#996d3a')
   for(let i=0;i<18;i++){
-    const u=sat((t-57.81-Math.floor(i/3)*.527-(i%3)*.152)/.245)
+    const u=sat((t-58.92-Math.floor(i/3)*.42-(i%3)*.122)/.23)
     if(!u)break
     pen.save();pen.translate(15+(i%3)*44,126+Math.floor(i/3)*14)
     pen.rotate(-.088+rand(32*i)*.112)
@@ -118,10 +119,10 @@ function page(t:number){
   return pen.canvas
 }
 function sheetPose(t:number){
-  const approach=ease(55.27,58.15,t),rest=ease(60.39,63.22,t)
+  const approach=ease(56.42,59.3,t),rest=ease(60.39,63.22,t)
   const wind=Math.sin(2.11*t)*(1-rest)
   const x=mix(783,570,approach)+9*wind+4*rest
-  const y=mix(31,187,approach)-23*ease(57.49,61.68,t)-7*Math.cos(t*1.66)*(1-rest)
+  const y=mix(31,187,approach)-23*ease(58.64,61.68,t)-7*Math.cos(t*1.66)*(1-rest)
   const angle=mix(.61,-.193,approach)+.068*wind+.136*rest
   const s=.18+.79*approach
   const bend=(v:number)=>13*Math.sin(v*3.12+t*2.47)*(1.14-.81*rest)
@@ -159,9 +160,9 @@ function petition(c:C,t:number){
   const shadow=Math.cos(1.53*t)*43
   c.fillStyle=tint(c,0,-176+shadow,-47,173+shadow,'#5b2e1745','#fffdf006','#64360d29','#fffbe800','#e7ac6f27')
   c.fillRect(-113,-113,226,226)
-  if(t>61.37){
+  if(t>61.5){
     c.save();c.translate(bend(penY),baseline)
-    const draw=ease(61.37,62.79,t)
+    const draw=ease(61.5,62.79,t)
     c.beginPath();c.rect(-62,-4,(62+inkEnd)*draw,10);c.clip()
     paint(c,'M-62 2 Q-14 -2 48 0',null,.93,ink)
     c.restore()
@@ -176,7 +177,7 @@ export function city(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   c.save();lens(c,f)
   panorama(c,a.rooftops,f,'#102136','#141624')
   for(let i=0;i<24;i++)lamp(c,rand(46*i)*787+109,250+342*rand(i+3)*.265,q,i,4)
-  flare(c,...ballpark,32,amber,1-ease(55.06,56.52,q))
+  flare(c,...ballpark,32,amber,1-ease(56.36,57.82,q))
   for(let i=0;i<68;i++)scrap(c,q,i)
   petition(c,q)
   c.restore()

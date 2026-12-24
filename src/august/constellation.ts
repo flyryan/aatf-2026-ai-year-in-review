@@ -1,12 +1,17 @@
 import {type C,type Point,ease,oval,paint,spot,pulse,type,windowed} from '../overture/paint.ts'
 import {railway} from './causeway.ts'
 import {sketch,stars} from './triangles.ts'
-import {type Shot,alpha,amber,at,cream,edge,flare,lens,plate,portrait,view,xy,zoom} from './stage.ts'
+import {model,atRest} from '../march/windmill.ts'
+import {flight} from '../july/flock.ts'
+import type {AugustArt} from './art.ts'
+import {type Frame,type Shot,alpha,amber,at,cream,edge,flare,lens,plate,portrait,view,xy,zoom} from './stage.ts'
 
-function viaduct(w:number,h:number,t:number){
+export function viaduct(w:number,h:number,t:number){
   const rise=ease(-.35,5.97,t),up=ease(4.41,7.32,t)
-  const f=view(w,h,560,221,1073,604,.596,.384,.542)
-  return zoom(f,527,168,.938+.135*rise+.783*up,0,h*(rise*.094+up*.217))
+  // Start further left, where the train comes onto the bridge, and go with it.
+  const follow=75*(1-ease(-1.6,.64,t))
+  const f=view(w,h,560-follow,221,1073,604,.596,.384,.542)
+  return zoom(f,527-follow,168,.938+.135*rise+.783*up,0,h*(rise*.094+up*.217))
 }
 export const vanishing=(w:number,h:number,t:number)=>at(viaduct(w,h,t),527,168)
 
@@ -69,15 +74,22 @@ function puzzle(c:C,w:number,h:number,t:number,low:boolean){
   })
 }
 
-export const astra:Shot=(c,w,h,t,a,low)=>{
-  const f=viaduct(w,h,t)
-  c.save();lens(c,f);plate(c,f,a.causeway)
+// July ends inside this landscape. Its marble holds the same bridge, train
+// and flight of paper, on the same clock.
+export function coast(c:C,f:Frame,t:number,a:Pick<AugustArt,'causeway'|'plaster'>){
+  plate(c,f,a.causeway)
+  model(c,a.plaster,372,302,.34,atRest-1.47*(t+3.65))
   alpha(c,.43,()=>{
     c.globalCompositeOperation='screen'
     spot(c,589,219,135,111,'#ffeaab','#fddb7281','#ffab6300')
     spot(c,589,219,282,5,'#fff0bde2','#ffca8500')
   })
   railway(c,t)
-  c.restore()
+  flight(c,80+t)
+}
+
+export const astra:Shot=(c,w,h,t,a,low)=>{
+  const f=viaduct(w,h,t)
+  c.save();lens(c,f);coast(c,f,t,a);c.restore()
   puzzle(c,w,h,t,low)
 }

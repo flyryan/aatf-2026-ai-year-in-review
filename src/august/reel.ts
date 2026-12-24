@@ -10,7 +10,7 @@ import {augustArt,type AugustArt} from './art.ts'
 import {august,cues,marks} from './timing.ts'
 import {caption} from './captions.ts'
 import {type Shot,alpha,flare,wipe} from './stage.ts'
-import {eye,orbit,prepareOrbit,mist,rider} from './orbit.ts'
+import {eye,orbit,prepareOrbit,rider} from './orbit.ts'
 import {almanac,meridian,pin,preparePaper,releasePaper} from './almanac.ts'
 import {phone,toChart,work} from './window.ts'
 import {through as throughScreen} from './passage.ts'
@@ -32,7 +32,6 @@ const shots:Shot[]=[astra,orbit,almanac,meridian,editor,phone,work,watermark,boa
 export class August{
   private c:C
   private second?:C
-  private fromJuly=false
   private warm:(t:number)=>void
   static async load(canvas:HTMLCanvasElement,beyond?:WindowView){
     const [previous,plates]=await Promise.all([July.load(canvas),augustArt(beyond)])
@@ -41,7 +40,7 @@ export class August{
   constructor(private canvas:HTMLCanvasElement,private previous:July,private a:AugustArt){
     this.c=canvas.getContext('2d',{alpha:false})!
     const flight=[a.cyclone,a.earth,a.passenger]
-    const entries=[[a.causeway,a.passenger],flight,[a.calendar],[a.ring],[a.editor,a.skylight],
+    const entries=[[a.causeway,a.passenger,a.plaster],flight,[a.calendar],[a.ring],[a.editor,a.skylight],
       [a.cloudport,a.skylight,a.handset,a.interpreter,a.wave],[],[a.tray],[a.arcade,a.board,a.plaster],[a.track],[a.chronograph],
       [a.isolation],[a.clinic,...(typeof a.london==='function'?[]:Object.values(a.london))]]
     // A direct visit starts above the viaduct. The preceding landscape
@@ -55,7 +54,8 @@ export class August{
       scene(t-ranges[i]-.04,[...entries[i-1],...images],prep)
       scene(t+ranges[i]+.04,images,prep)
     })
-    this.warm=ahead(entries.map((images,i)=>[cuts[i]-ranges[i],(cuts[i+1]??august.end)+(ranges[i+1]??0),...images]))
+    // July has its first landscape ready already.
+    this.warm=ahead(entries.map((images,i)=>[cuts[i]-ranges[i],(cuts[i+1]??august.end)+(ranges[i+1]??0),...(i?images:[a.passenger])]))
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
   prepare(){this.previous.prepare()}
@@ -78,13 +78,7 @@ export class August{
       active(c,w,h,t,a,low)
       return
     }
-    if(this.fromJuly&&!low&&t<1.8){
-      this.previous.landscape(t,false)
-      const layer=this.layer(w,h)
-      astra(layer,w,h,t,a,false)
-      alpha(c,ease(.11,1.56,t),()=>c.drawImage(layer.canvas,0,0))
-      mist(c,w,h,t)
-    }else if(next<0)sight(c,w,h,t,a,low)
+    if(next<0)sight(c,w,h,t,a,low)
     else shots[next-1](c,w,h,t,a,low)
     // Hold the passenger and the sill together as the storm fills the
     // window. The same circular reveal takes both into the station.
@@ -117,19 +111,16 @@ export class August{
     const t=time-august.start
     if(t< -3||t>21.2)releasePaper()
     if(t<0){
-      this.fromJuly=t>=-1.8
       this.previous.frameAt(time,low)
       return
     }
-    if(t>=1.8)this.fromJuly=false
-    if(this.fromJuly&&!low&&t===0){this.previous.frameAt(time,false);return}
     const {width:w,height:h}=this.canvas,c=this.c
     c.save()
     const moment=low?stills[marks.slice(0,-1).findLastIndex(v=>t>=v)]:t
     this.paint(c,w,h,moment,low)
     if(moment<cuts[1]+(low?0:ranges[1]))rider(c,w,h,moment,this.a.passenger,low)
     falloff(c,w,h)
-    if(this.fromJuly&&!low&&t<.52)alpha(c,1-ease(0,.49,t),()=>julyCaption(c,w,h,july.end,false))
+    if(!low&&t<.52)alpha(c,1-ease(0,.49,t),()=>julyCaption(c,w,h,july.end,false))
     caption(c,w,h,t,low)
     if(t>=august.race&&t<august.chip)record(c,w,h,moment,low)
     c.restore()

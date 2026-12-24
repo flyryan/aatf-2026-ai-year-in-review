@@ -90,7 +90,7 @@
       ],
       "film": {
         "order": 6,
-        "seconds": 6,
+        "seconds": 7.5,
         "line": "Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.",
         "move": "Both models start with one square. GPT-3 keeps its single square. With each chime, Kimi K3’s grid grows right and down from the upper left. It reaches four squares across and four down as the globe sends light out around the world.",
         "sound": "Each glass panel rings as it lights up. A rush of air follows the outgoing rays over the harp and violins."
@@ -104,8 +104,8 @@
       ],
       "film": {
         "order": 7,
-        "seconds": 8,
-        "line": "Over 1,100 tech workers urged the US to help slow AI development if safeguards fell behind.",
+        "seconds": 6.5,
+        "line": "1,100+ tech workers urged the US to help slow AI if needed.",
         "move": "A single letter rises above the city. Lines of signatures fill the page while the city keeps moving.",
         "sound": "Keep piano and cellos under the rustle of paper. Match the six rows of signatures and the underline to pencil strokes."
       }
@@ -134,8 +134,8 @@
         "order": 9,
         "seconds": 11,
         "line": "Letting GPT-5.6 Sol keep its reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%.",
-        "move": "Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, follow the train reflected in the glass.",
-        "sound": "The gears turn in time with the strings. Let the train rumble in the distance as the planes pass overhead."
+        "move": "Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, go straight through its glass to the viaduct, where the train is pulling away.",
+        "sound": "The gears turn in time with the strings. Behind the glass the train lets off steam and pulls away as the planes pass overhead."
       }
     },
     {

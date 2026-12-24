@@ -22,7 +22,7 @@ base=args.url.rstrip('/')+'/'
 host=urlsplit(base).netloc
 site=Path(environ.get('REVIEW_OUTPUT','working/overture/site'))
 july=(site/'july').is_dir()
-august=(site/'august').is_dir()
+august=(site/'august/earth.webp').is_file()
 september=(site/'september').is_dir()
 september_checks=[
     (676,'Atlas'),(683,'Worlds 2'),(689,'$12.93 billion'),(697,'98.6%'),(706,'11 days'),
@@ -308,10 +308,10 @@ with sync_playwright() as pw:
                         (239,'two more'),(250,'MolmoAct 2'),(261,'220,000'),(268,'zero-day'),(273,'Daybreak'),
                         (280,'power plant'),(293,'93 AI agents'),(303,'Make it snow.'),(311,'Erdős'),
                         (322,'nine pairs'),(337,'9 of 353'),(341,'44 of 492'),(346,'10,000'),
-                        (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'one debug flag'),(389,'Fable 5'),
+                        (356,'$65 billion'),(363,'hundreds'),(369,'11 days'),(379,'One debug flag'),(389,'Fable 5'),
                         (397,'50-million-line'),(405,'Sony'),(411,'Miu Hirano'),(419,'suspended Fable'),(430,'ProofCouncil'),
-                        (440,'10,080 reactions'),(449,'trained one robot'),(455,'Australia and NZ'),
-                        (461,'a fuzzing lab'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
+                        (440,'10,080 reactions'),(449,'without human intervention'),(455,'Australia and New Zealand'),
+                        (461,'Breaches will occur'),(469,'garment workers'),(482,'9 months'),(496,'61% word accuracy')]+(
                         [(501,'Fable'),(508,'AtCoder'),(514,'World Cup'),(520,'conjecture'),(529,'Hugging Face'),
                          (536,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(543,'Open-weight GLM-5.2 analyzed Hugging Face’s 17,000+ log entries in hours instead of days.'),(549,'Kimi'),(557,'workers'),(565,'20%'),(572,'38.3%')] if july else [])+august_checks+september_checks:
         seek(p,time)

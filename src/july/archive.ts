@@ -11,7 +11,7 @@ import {source} from '../overture/plates.ts'
 import {monitor,investigation} from './investigation.ts'
 import type {JulyArt} from './art.ts'
 
-const cell:Point=[370,250],alarm='#ff5942'
+const cell:Point=[370,250],safe:Point=[775,234],alarm='#ff5942'
 // The same camera tracks right past the breached archive to the
 // investigator's desk. The closer terminal crosses the frame faster.
 export const pan=(t:number)=>ease(entry.pan,entry.desk,t)
@@ -23,9 +23,9 @@ export function vaultView(w:number,h:number,t:number){
   const chase=dolly(first,room,...cell,ease(29.28,32.11,t))
   const door=shot(w,h,731,232,small?Math.max(474,481*a):Math.max(588,338*a),
     small?.555:.665,small?.61:.497)
-  const look=dolly(chase,door,...wheel,ease(31.7,33.98,t))
+  const look=dolly(chase,door,...safe,ease(31.7,33.98,t))
   const back=shot(w,h,783,241,small?664:Math.max(810,493*a),small?.08:.171,small?.48:.457)
-  const settle=dolly(look,back,...wheel,pan(t))
+  const settle=dolly(look,back,...safe,pan(t))
   return dolly(from,settle,...cell,ease(27.21,29.49,t))
 }
 export function archiveView(w:number,h:number,t:number){
@@ -102,9 +102,9 @@ function enclosure(c:C,t:number){
 const track:Point[][]=[
   [[370,250],[398,271],[390,320],[412,347]],
   [[412,347],[435,374],[539,339],[559,350]],
-  [[559,350],[590,365],[675,363],[740,350]],
-  [[740,350],[768,340],[786,312],[775,291]],
-  [[775,291],[768,275],[775,248],wheel]
+  [[559,350],[590,365],[662,366],[722,353]],
+  [[722,353],[748,344],[757,316],[745,292]],
+  [[745,292],[738,276],[wheel[0]+1,wheel[1]+15],wheel]
 ]
 const spans=[0,.222,.518,.765,.91,1]
 export function trail(u:number):Point{

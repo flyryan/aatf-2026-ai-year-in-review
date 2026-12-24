@@ -10,7 +10,7 @@ scenes=[
     (521.89,'in three dimensions'),(529.63,'escaped a sandbox'),
     (537.14,'Hugging Face asked Claude Opus and Fable to analyze its logs. Both refused.'),(545.35,'Open-weight GLM-5.2 analyzed Hugging Face’s 17,000+ log entries in hours instead of days.'),
     (551.4,'Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters. GPT-3 had 175 billion parameters. Kimi K3 has 16 times as many.'),
-    (559.3,'1,100 tech'),(566.1,'costs by 20%'),(572.62,'13.3% to 38.3%'),
+    (559.3,'1,100+ tech workers'),(566.1,'costs by 20%'),(572.62,'13.3% to 38.3%'),
     (577.27,'13.3% to 38.3%')]
 
 def press(target):
