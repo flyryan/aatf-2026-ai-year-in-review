@@ -26,15 +26,15 @@ const kit=()=>{
   const nothing=new Proxy({},{get:()=>()=>0})
   // The browser cuts the strips in its own time. Code that asks on and on
   // without letting it work would hang the page.
-  function* send(){
-    const t=new T.DataTexture(new Uint8Array(4),1,1);made.push(t)
+  function* send(from){
+    const t=new T.DataTexture(new Uint8Array(4),1,1);t.userData.from=from;made.push(t)
     let cut=false,asked=0,sent=false;setTimeout(()=>{cut=true})
     try{
       while(!cut){assert.ok(asked++<9,'waits for a picture without a pause');yield 'wait'}
       sent=true;return t
     }finally{if(!sent)t.dispose()}
   }
-  return {renderer:{domElement:{width:1753,height:1315},state:{bindTexture(){}},properties:{get:()=>({})},getContext:()=>nothing,capabilities:{getMaxAnisotropy:()=>8}},camera:new T.PerspectiveCamera(),
+  return {renderer:{initTexture(){},domElement:{width:1753,height:1315},state:{bindTexture(){}},properties:{get:()=>({})},getContext:()=>nothing,capabilities:{getMaxAnisotropy:()=>8}},camera:new T.PerspectiveCamera(),
     air:air(),lights:{uniforms:{},spark(){},add(){},pane(){}},mirror:{picture:null,depth:null,from:new T.Matrix4(),wanted:false},
     send,texture:send}
 }
@@ -79,7 +79,7 @@ function read(s){
     if(!u?.map?.value||!u.show||u.show.value*(u.bright?.value??1)<.5)return
     const which=o.geometry.getAttribute('which')
     if(which)all.push([...Array(o.geometry.instanceCount)].map((_,i)=>glyphs[which.getX(i)]).join(''))
-    else if(u.map.value.image?.texts?.length)all.push(u.map.value.image.texts.join(' '))
+    else{const c=u.map.value.userData.from??u.map.value.image;if(c?.texts?.length)all.push(c.texts.join(' '))}
   })
   return all
 }

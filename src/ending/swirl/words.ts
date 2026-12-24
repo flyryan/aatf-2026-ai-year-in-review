@@ -1,6 +1,6 @@
-import {Group,Matrix4,Vector3,type Object3D} from 'three'
+import {Group,Matrix4,Vector3,type Mesh,type Object3D,type ShaderMaterial} from 'three'
 import type {Frame,Kit,Step,View} from '../station.ts'
-import {clock,label} from '../world/label.ts'
+import {clock,label,lettering} from '../world/label.ts'
 import {type Note,note,writing} from '../world/note.ts'
 
 // Everything there is to read is placed in the picture as it is seen at one
@@ -45,16 +45,19 @@ export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:r
   let tall:boolean|undefined,shape=0,labels:ReturnType<typeof label>[]=[],clocks:ReturnType<typeof clock>[]=[],hand:Note|undefined
   const clear=()=>{for(const x of [...labels,...clocks,...(hand?[hand]:[])])x.dispose();labels=[];clocks=[];hand=undefined;root.clear()}
   const front=(o:Object3D)=>{o.traverse(x=>x.layers.set(1));root.add(o)}
+  const ahead=(o:Object3D)=>o.traverse(x=>{const u=((x as Mesh).material as ShaderMaterial|undefined)?.uniforms;if(u?.map)kit.renderer.initTexture(u.map.value)})
   const all={
     root,
     // One piece of type for each step. The note is there last. Whoever turns a
-    // tablet needs all of it now: `writing` waits for the browser, `note` does not.
+    // tablet needs all of it now: `writing` and `lettering` wait for the browser,
+    // `note` and `label` do not. Type that is only drawn goes to the card at the
+    // first picture, all of it at once. So each piece is sent here.
     *making(f:Pick<Frame,'w'|'h'>,now=false):Generator<Step>{
       const high=isTall(f)
       if(high===tall)return
       clear();tall=undefined;shape=0
-      for(const s of said){const x=label(kit,{text:high?s.tall:s.wide,size:.2});labels.push(x);front(x.root);yield 'work'}
-      for(const c of counts){const x=clock(kit,{size:.2,align:c.align,color:c.color});clocks.push(x);front(x.root);yield 'work'}
+      for(const s of said){const o={text:high?s.tall:s.wide,size:.2},x=now?label(kit,o):yield* lettering(kit,o);labels.push(x);front(x.root);yield 'work'}
+      for(const c of counts){const x=clock(kit,{size:.2,align:c.align,color:c.color});clocks.push(x);front(x.root);if(!now)ahead(x.root);yield 'work'}
       const o={text:wrote.text,width:40,size:.3,rows:high?wrote.rowsTall:wrote.rows}
       hand=now?note(kit,o):yield* writing(kit,o);front(hand.root)
       tall=high;yield 'work'
