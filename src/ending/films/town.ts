@@ -62,6 +62,7 @@ export class Town{
   private loan?:Loan
   private inner!:Inner
   private shades=new Scene()
+  private near=1
   private sun=new OrthographicCamera()
   // Road and river, and when each of them begins.
   private strips:{strip:Strip,from:number}[]=[];
@@ -142,6 +143,8 @@ export class Town{
     // The pencil has done its part once the first line is down.
     const up=ramp(17.1,17.9,t);inner.pencil.position.y+=up*9;inner.pencil.position.z+=up*6
     if(t>17.9||t<15.6)inner.pencil.visible=false
+    // Its shadow firms up as it comes down, and goes as it leaves the page.
+    this.near=1-ramp(17.1,17.5,t)
     this.hands(t,tall);this.plane(t,tall);this.lamp(t,tall)
     const at=eye.clone().applyMatrix4(desk.clone().invert())
     inner.hang({eye:at} as View)
@@ -216,7 +219,7 @@ export class Town{
     inner.pencil.visible=pencil
     sun.layers.set(casts);inner.cast.uniforms.density.value=1
     r.autoClear=true;r.setRenderTarget(inner.shadow);r.render(shades,sun)
-    if(pencil){r.autoClear=false;sun.layers.set(pencils);inner.cast.uniforms.density.value=inner.lands;r.render(shades,sun)}
+    if(pencil&&this.near>0){r.autoClear=false;sun.layers.set(pencils);inner.cast.uniforms.density.value=inner.lands*this.near;r.render(shades,sun)}
     r.autoClear=clear;r.setRenderTarget(to)
   }
   dispose(){
