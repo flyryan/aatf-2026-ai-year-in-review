@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {at,tap,command,deep,drawn,fur,hands,minutes,wrote} from '../src/ending/snow/times.ts'
+import {at,tap,command,deep,drawn,fur,hands,minutes,swung,wrote} from '../src/ending/snow/times.ts'
 import {strikes,enter} from '../src/may/timing.ts'
 import {position} from '../src/may/keyboard.ts'
 import {Space,wide,tall,limb,pose} from '../src/ending/snow/space.ts'
@@ -17,6 +17,13 @@ test('the first note can be read before the line goes on',()=>{
   let last=0,pace=0
   for(let t=at.note+.02;t<at.noted;t+=.02){const w=wrote(t);assert(w-last>=pace-1e-9,'slower at '+t);pace=w-last;last=w}
   assert(at.line-at.noted>=1,'it stands for a second, alone')
+})
+// More would be seen as a dip in the light, less turns a part of the picture light and
+// dark more than six times a second (measured on the video).
+test('paper and gold are calm only while the camera swings past them',()=>{
+  for(let t=0;t<=11.3;t+=.1)assert.equal(swung(t),0,'walk, '+t)
+  for(let t=11.8;t<=12.4;t+=.05)near(swung(t),1,1e-9,'swing, '+t)
+  for(let t=13.1;t<=32;t+=.1)assert.equal(swung(t),0,'bones, '+t)
 })
 // The score of the ending puts a note under every key, a fifth of a second apart.
 test('the hands of light and the finished hands both type on the beat',()=>{

@@ -7,7 +7,7 @@ import {lighting} from '../world/air.ts'
 import {lit,noise,tone} from '../world/glsl.ts'
 import type {Panel} from '../world/light.ts'
 import type {Strand} from './gold.ts'
-import {at} from './times.ts'
+import {at,swung} from './times.ts'
 import study from './study.json' with {type:'json'}
 
 // Ten single pictures of the study clip on the red line, a third of a second
@@ -83,7 +83,7 @@ export class Prints{
     const W=wide+white*2,H=tall+white*2+.05
     for(let i=0;i<count;i++){
       const paper=new Mesh(new PlaneGeometry(W,H,18,12),new ShaderMaterial({side:DoubleSide,
-        uniforms:{...lighting(kit.lights,kit.air),map:{value:map},cell:{value:[i%3,Math.floor(i/3)]},swing:{value:0},seed:{value:i},gain:{value:0},warm:{value:0},marks:{value:Array.from({length:6},(_,j)=>track(j,study.prints[i]).clone())}},
+        uniforms:{...lighting(kit.lights,kit.air),map:{value:map},cell:{value:[i%3,Math.floor(i/3)]},swing:{value:0},seed:{value:i},gain:{value:0},warm:{value:0},calm:{value:1},marks:{value:Array.from({length:6},(_,j)=>track(j,study.prints[i]).clone())}},
         vertexShader:/* glsl */`uniform float swing;uniform float seed;varying vec2 at;varying vec3 w;varying vec3 n;
 void main(){at=uv;vec3 p=position;float hang=1.-uv.y;
   // Paper keeps a memory of having been rolled, and it moves in the draught.
@@ -91,7 +91,7 @@ void main(){at=uv;vec3 p=position;float hang=1.-uv.y;
   float z=swing*hang*1.1+curl+.006*hang*sin(uv.x*5.+seed+swing*30.);
   vec3 m=normalize(vec3(-(-.030*abs(sin(seed*2.1+1.))*8.*(uv.x-.5)+.03*hang*cos(uv.x*5.+seed+swing*30.)),swing*1.1/${H.toFixed(3)},1.));
   p.z+=z;vec4 q=modelMatrix*vec4(p,1.);w=q.xyz;n=normalize(mat3(modelMatrix)*m);gl_Position=projectionMatrix*viewMatrix*q;}`,
-        fragmentShader:/* glsl */`uniform sampler2D map;uniform vec2 cell;uniform float gain;uniform float warm;uniform float seed;uniform vec3 marks[6];varying vec2 at;varying vec3 w;varying vec3 n;${tone}${noise}${lit}
+        fragmentShader:/* glsl */`uniform sampler2D map;uniform vec2 cell;uniform float gain;uniform float warm;uniform float calm;uniform float seed;uniform vec3 marks[6];varying vec2 at;varying vec3 w;varying vec3 n;${tone}${noise}${lit}
 float to(vec2 p,int a,int b){vec2 s=marks[a].xy*vec2(${wide.toFixed(4)},${tall.toFixed(4)}),d=marks[b].xy*vec2(${wide.toFixed(4)},${tall.toFixed(4)})-s;return length(p-s-d*clamp(dot(p-s,d)/dot(d,d),0.,1.));}
 void main(){
   vec3 ray=normalize(w-cameraPosition),m=normalize(n);bool front=dot(ray,m)<0.;if(!front)m=-m;
@@ -114,7 +114,7 @@ void main(){
   }else if(!front)c*=.5;
   // The surface is satin: the lights of the hall run over it.
   c+=seen(w,reflect(ray,m),.30,-1)*(.035+.40*pow(1.-clamp(-dot(ray,m),0.,1.),4.));
-  gl_FragColor=vec4(c,1.);}`}))
+  gl_FragColor=vec4(c*calm,1.);}`}))
       const u=i/(count-1);onArc(u,0,height+.0,paper.position);paper.position.y+=-.025
       paper.rotation.y=turn(u)
       const panel:Panel={object:paper,w:wide,h:tall,power:0,picture:map}
@@ -138,7 +138,7 @@ void main(){
     this.papers.forEach((p,i)=>{
       const u=p.material.uniforms,on=smooth(passes(i)-3.6,passes(i)-1.4,t),since=Math.max(0,t-hung(i)),gone=smooth(at.last+1.2,at.last+3.6,t)
       u.swing.value=swing(i,now)*.55+.34*Math.exp(-1.9*since)*Math.cos(5.2*since);p.visible=t>hung(i)
-      u.gain.value=on*(1-.78*gone)*.92;u.warm.value=smooth(passes(i)-.36,passes(i)-.1,t)
+      u.gain.value=on*(1-.78*gone)*.92;u.warm.value=smooth(passes(i)-.36,passes(i)-.1,t);u.calm.value=1-.45*swung(t)
       this.panels[i].power=p.visible?u.gain.value*.8:0
     })
   }

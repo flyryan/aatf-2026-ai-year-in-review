@@ -24,7 +24,7 @@ export class Strands{
     g.setAttribute('position',new Float32BufferAttribute(p,3));g.setAttribute('along',new Float32BufferAttribute(along,3))
     g.setAttribute('info',new Float32BufferAttribute(info,3));g.setAttribute('power',new Float32BufferAttribute(more,1))
     g.setIndex(new Uint32BufferAttribute(index,1))
-    const u=this.u={head:{value:-1},tail:{value:-99},show:{value:1},rest:{value:.5},reach:kit.air.reach,size:kit.air.size}
+    const u=this.u={head:{value:-1},tail:{value:-99},show:{value:1},rest:{value:.5},calm:{value:1},reach:kit.air.reach,size:kit.air.size}
     const vertex=(k:number)=>/* glsl */`
 attribute vec3 along;attribute vec3 info;attribute float power;uniform float reach;uniform vec2 size;
 varying vec2 k;varying float strength;
@@ -35,18 +35,18 @@ void main(){
   strength=want/shown*power;p.xyz+=side*info.y*shown*${k.toFixed(1)};
   k=vec2(info.x,info.y);gl_Position=projectionMatrix*viewMatrix*p;
 }`
-    const say=`uniform float head;uniform float tail;uniform float show;uniform float rest;varying vec2 k;varying float strength;
+    const say=`uniform float head;uniform float tail;uniform float show;uniform float rest;uniform float calm;varying vec2 k;varying float strength;
       float lit1(){float a=head-k.x;if(a<0.||k.x<tail)discard;return (rest+(1.-rest)*exp(-a*1.6)+2.4*exp(-a*9.))*smoothstep(0.,.25,k.x-tail)*show;}`
     this.mesh=new Mesh(g,new ShaderMaterial({uniforms:u,transparent:true,side:DoubleSide,vertexShader:vertex(1.3),
       fragmentShader:`${say}void main(){float v=abs(k.y)*1.3,a=smoothstep(1.25,.7,v)*min(1.,strength),l=lit1();a*=min(1.,l*1.6);if(a<.03)discard;
-        gl_FragColor=vec4(mix(vec3(${gold.join()}),vec3(1.,.86,.55),.45*smoothstep(.7,.0,v))*(.55+1.5*l),a);}`}))
+        gl_FragColor=vec4(mix(vec3(${gold.join()}),vec3(1.,.86,.55),.45*smoothstep(.7,.0,v))*(.55+1.5*l)*calm,a);}`}))
     this.halo=new Mesh(g,new ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:AdditiveBlending,side:DoubleSide,vertexShader:vertex(8),
-      fragmentShader:`${say}void main(){float v=k.y*8.;gl_FragColor=vec4(vec3(1.,.52,.13)*exp(-v*v*.16)*lit1()*.13*min(1.,strength*1.5),1.);}`}))
+      fragmentShader:`${say}void main(){float v=k.y*8.;gl_FragColor=vec4(vec3(1.,.52,.13)*exp(-v*v*.16)*lit1()*.13*min(1.,strength*1.5)*calm,1.);}`}))
     this.mesh.frustumCulled=this.halo.frustumCulled=false
     this.mesh.renderOrder=11;this.halo.renderOrder=12;this.mesh.add(this.halo)
   }
-  set(head:number,tail=-99,show=1,rest=.5){
-    const {u}=this;u.head.value=head;u.tail.value=tail;u.show.value=show;u.rest.value=rest;this.mesh.visible=show>.002&&head>tail
+  set(head:number,tail=-99,show=1,rest=.5,calm=1){
+    const {u}=this;u.head.value=head;u.tail.value=tail;u.show.value=show;u.rest.value=rest;u.calm.value=calm;this.mesh.visible=show>.002&&head>tail
   }
   dispose(){this.mesh.geometry.dispose();this.mesh.material.dispose();this.halo.material.dispose()}
 }

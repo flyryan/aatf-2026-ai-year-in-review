@@ -16,7 +16,7 @@ import {Sheets,shot} from './layers.ts'
 import {Live} from './live.ts'
 import {Flakes} from './flakes.ts'
 import {Space,pose,tall,wide} from './space.ts'
-import {at,command,fur,hands,minutes,tap,wrote} from './times.ts'
+import {at,command,fur,hands,minutes,swung,tap,wrote} from './times.ts'
 
 // A movement to learn. The note, the first paws, ten pictures of a study, the
 // bones, and then the shot itself, until it snows.
@@ -204,7 +204,7 @@ class Shape{
     // One thing after the other: first the note is read, then what it is about.
     labels[0].set(sat((t-at.noted-.15)/.6)*(1-(this.phone?smooth(4.4,4.75,t):smooth(5.1,5.5,t))))
     // The strands go on to the joints and end in them.
-    this.flight.set(t,mix(at.last-1.2,at.type+.2,smooth(at.bones-.1,at.type-.3,t)),t>at.last-lead?1-smooth(at.type-.9,at.type,t):0,.45)
+    this.flight.set(t,mix(at.last-1.2,at.type+.2,smooth(at.bones-.1,at.type-.3,t)),t>at.last-lead?1-smooth(at.type-.9,at.type,t):0,.45,1-.4*swung(t))
     // Fur: one wave from the fingertips to the shoulders, and on over all of him.
     const film=hands(t),bare=1-smooth(20.75,21,t)
     this.bones.group.visible=t<21
@@ -330,7 +330,7 @@ export const make:Make=kit=>{
       const {t}=f
       if(t<9)art.first.frame(Math.max(0,Math.min(t,6.4)))
       prints!.update(t,kit.air.now.value,t>1.5&&t<21)
-      gold!.set(t,-99,t>at.prints-1&&t<20?1-.85*smooth(at.bones+.4,at.bones+3,t):0,.42)
+      gold!.set(t,-99,t>at.prints-1&&t<20?1-.85*smooth(at.bones+.4,at.bones+3,t):0,.42,1-.4*swung(t))
       shape.update(f)
     },
     dispose(){
