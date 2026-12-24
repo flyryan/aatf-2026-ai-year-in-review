@@ -211,6 +211,13 @@ export const make:Make=kit=>{
       }
       group.add(months);yield* build(phone,true)
     },
+    turn(w,h){
+      const phone=w<h
+      if(room!.phone===phone||art[phone?'tall':'wide'])return
+      const next=(turning??=load(phone)).next()
+      if(!next.done)return next.value
+      turning=undefined;return 'work'
+    },
     view(f){return room!.view(f)},
     update(f){
       if(room!.phone!==f.phone){

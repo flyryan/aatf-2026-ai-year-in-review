@@ -30,12 +30,18 @@ interface Place{
   station?:Station
   steps?:Generator<Step>
   ready:boolean
+  // The size its art was last known to fit.
+  fits?:string
 }
 export interface Host{
   // The finished film at any second of the live player's clock.
   film(seconds:number,w:number,h:number):HTMLCanvasElement|undefined
   // A picture has arrived that a waiting frame could use.
   arrived():void
+  // What a screen reader hears from this second of the credits on.
+  says?(from:number,lines:Station['says']):void
+  // The graphics card came back empty after it was lost. These credits are over.
+  emptied?():void
 }
 
 // A station that is not on the way, for whoever stays after the film.
@@ -70,7 +76,9 @@ export class Credits{
   constructor(readonly canvas:HTMLCanvasElement,private readonly host:Host,private readonly master=false,private readonly only?:StationId){
     const context=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     if(!context)throw Error('The credits need WebGL 2')
+    // Safari can stop its graphics process when memory is short.
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true})
+    canvas.addEventListener('webglcontextrestored',()=>this.host.emptied?.())
     const r=this.renderer=new WebGLRenderer({canvas,context,alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     r.setClearColor(new Color(0,0,0),1);r.info.autoReset=false
     this.lens=new Lens(r,this.lights,this.air,master)
@@ -159,7 +167,7 @@ export class Credits{
         this.canvas.dataset.station=p.id
         yield* compile(this.renderer,[view]);yield* proof(this.renderer,[view])
         s.group.visible=false;this.scene.add(s.group);p.station=s;p.ready=true
-        if(p!==this.guest)this.host.arrived()
+        if(p!==this.guest)this.host.says?.(at[p.id],s.says),this.host.arrived()
         return
       }catch(e){console.error('Station '+p.id+' could not be built',e)}
       // It failed, or somebody jumped on in the middle of it (see `drop`). It may
@@ -176,7 +184,7 @@ export class Credits{
     return this.places.filter(p=>{const [a,b]=this.span(p);return time>a-lead&&time<b+2}).sort((a,b)=>now(a)-now(b))
   }
   private drop(p:Place){
-    p.steps?.return(undefined as never);p.steps=undefined;p.ready=false
+    p.steps?.return(undefined as never);p.steps=p.fits=undefined;p.ready=false
     if(!p.station)return
     this.scene.remove(p.station.group);p.station.dispose();p.station=undefined
     for(const [id,l] of this.links)if(id===p.id||ids[ids.indexOf(id)+1]===p.id){this.scene.remove(l.root);l.dispose();this.links.delete(id)}
@@ -191,12 +199,17 @@ export class Credits{
     for(const p of wanted)if(!p.ready){
       const next=(p.steps??=this.build(p)).next()
       if(!next.done)return next.value
+    }else if(!this.fits(p)){
+      const {width:w,height:h}=this.canvas,left=p.station!.turn!(w,h)
+      if(left)return left
+      p.fits=w+'x'+h
     }
   }
+  private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
   // Whether everything stands that this moment shows. Nothing helps a lost card.
   whole(time:number){
     if(this.lost||this.guest)return true
-    return this.set&&this.wanted(time).every(p=>{const [a,b]=this.span(p);return p.ready||!this.only&&(time<a||time>=b)})
+    return this.set&&this.wanted(time).every(p=>{const [a,b]=this.span(p);return p.ready&&this.fits(p)||!this.only&&(time<a||time>=b)})
   }
   // Everything that this moment needs, for a jump and for a render job.
   async ready(time:number){
@@ -330,12 +343,16 @@ export class Credits{
     this.lens.finish(lens,c,Math.round(time*24)%997)
   }
   dispose(){
+    // After a loss nothing of ours is on the card any more. Let go of it first, or
+    // it complains about each thing we give back.
+    if(this.lost)this.renderer.forceContextLoss()
     this.leave()
     for(const p of this.places)this.drop(p)
     for(const l of this.links.values())l.dispose()
     this.scene.traverse((o:Object3D)=>{const m=o as Mesh;(m.geometry as BufferGeometry|undefined)?.dispose();for(const k of [m.material].flat() as (Material|undefined)[])k?.dispose()})
     this.filmed?.dispose();this.hall.dispose();this.dust.dispose();this.lens.dispose();this.lights.dispose()
-    this.renderer.forceContextLoss();this.renderer.dispose()
+    if(!this.lost)this.renderer.forceContextLoss()
+    this.renderer.dispose()
   }
 }
 export {end}

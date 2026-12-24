@@ -45,7 +45,7 @@ player({
       Object.assign(window,{shown:()=>film.shown,film})
       return film
     }
-    const film=ending=await Ending.load(canvas)
+    const film=ending=await Ending.load(canvas,cues,-first)
     Object.assign(window,{shown:()=>film.shown,credits:landing,film})
     return {
       resize:(w,h)=>film.resize(w,h),prepare:()=>film.prepare(),prepareNext:t=>film.prepareNext(t+first),

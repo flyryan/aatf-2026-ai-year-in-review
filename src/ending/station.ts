@@ -37,6 +37,9 @@ export interface Station{
   readonly group:Group
   // Build a little at a time. One small thing for each step.
   prepare():Generator<Step>
+  // Somebody turned the tablet, and this shape needs other art: one small piece of
+  // work for each call, and undefined once it is there. Goes on while paused, too.
+  turn?(w:number,h:number):Step|undefined
   // The camera in this station's own space, for any t.
   view(f:Frame):View
   update(f:Frame):void
@@ -94,6 +97,8 @@ export interface LandingFilm{
   prepare():Generator<Step>
   resize(w:number,h:number):void
   frameAt(t:number,low:boolean):void
+  // What a screen reader hears, on the landing's own clock.
+  readonly says?:Station['says']
   dispose():void
 }
 export type MakeLanding=(kit:LandingKit)=>LandingFilm

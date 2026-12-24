@@ -1,7 +1,7 @@
 import {December} from '../december/reel.ts'
 import times from '../previously/times.json' with {type:'json'}
 import {start,landing,duration,type StationId} from './timing.ts'
-import type {LandingFilm,LandingKit,Make,MakeLanding,Step} from './station.ts'
+import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
 import {loadCels,decode} from '../overture/stream.ts'
 import {Credits,type Visit} from './credits.ts'
 import './sheet.css'
@@ -44,12 +44,14 @@ export class Ending{
   private hurrying=false
   // The size the film below was last set to.
   private small=''
-  static async load(screen:HTMLCanvasElement){
-    const film=new Ending(screen,await December.load(screen))
+  // `cues` is the player's own list for screen readers, on its own clock, `ahead` of
+  // the film's. Each scene brings its lines along when it is built.
+  static async load(screen:HTMLCanvasElement,cues:[number,string][]=[],ahead=0){
+    const film=new Ending(screen,await December.load(screen),cues,ahead)
     if(master)await film.everything()
     return film
   }
-  constructor(private readonly screen:HTMLCanvasElement,private readonly december:December){
+  constructor(private readonly screen:HTMLCanvasElement,private readonly december:December,private readonly cues:[number,string][]=[],private readonly ahead=0){
     this.page=sheet(screen,'landing')
   }
   get playset(){return this.december.playset}
@@ -67,10 +69,17 @@ export class Ending{
   private get reel(){
     if(!this.credits){
       this.stage=sheet(this.screen,'hall');this.page.after(this.stage)
-      this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready'))},master)
+      this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>this.renew()},master)
       this.credits.resize(this.w,this.h)
     }
     return this.credits
+  }
+  private tell(from:number,lines:Station['says']=[]){
+    for(const [t,text] of lines){
+      const at=start+from+t+this.ahead
+      if(!this.cues.some(c=>c[0]===at))this.cues.push([at,text])
+    }
+    this.cues.sort((a,b)=>a[0]-b[0])
   }
   private open(){
     if(this.first||this.making)return this.opening
@@ -80,6 +89,7 @@ export class Ending{
       this.page.width=this.w;this.page.height=this.h
       const kit:LandingKit={canvas:this.page,picture,film:this.film}
       this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare()
+      this.tell(0,this.first.says)
     },e=>console.error('Landing',e))
   }
   private async everything(){
@@ -165,8 +175,15 @@ export class Ending{
   }
   // Which canvas holds the picture now.
   get shown(){return this.stage&&!this.stage.hidden?this.stage:this.page.hidden?this.screen:this.page}
+  private close(){this.credits?.dispose();this.stage?.remove();this.credits=this.stage=undefined}
+  // The graphics card lost everything and is there again: build what this moment
+  // shows once more, as after a jump. A visit ends with it.
+  private renew(){
+    this.close();this.away=undefined
+    if(this.last>=start+landing)this.frameAt(this.last)
+  }
   private release(){
-    this.credits?.dispose();this.stage?.remove();this.credits=this.stage=undefined
+    this.close()
     this.first?.dispose();this.first=this.warming=this.opening=undefined;this.making=false
   }
   dispose(){this.release();this.page.remove()}
