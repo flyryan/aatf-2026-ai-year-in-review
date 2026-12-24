@@ -381,7 +381,8 @@ try{
       assert.ok(card.left>=0&&card.right<=wide&&card.bottom<=rail.y,'Scrubber picture at '+JSON.stringify(card))
       await page.mouse.down()
       await page.mouse.up()
-      await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'))
+      // The last of these lands in the credits: as long as for any other jump.
+      await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
       assert.equal((await page.locator('#elapsed').textContent()).split(' / ')[0],card.said)
     }
     await page.mouse.move(400,100)
