@@ -1,5 +1,6 @@
 import {type Set,type C,pearl,edge,gold,cyan,paint,tint,oval,line,rect,bolt,brass,spot,text,ease,
   halo,sparkle,pulse,TAU,dissolve,track,rand,specks,mix,pen,windowed} from './stage.ts'
+import {source} from '../overture/plates.ts'
 import {room,casework,cast} from '../february/music.ts'
 import {mechanism} from '../february/boxMechanism.ts'
 
@@ -168,9 +169,9 @@ export function lyria(s:Set){
   const left=cx-x/scale,top=cy-y/scale
   c.save()
   c.translate(x,y);c.scale(scale,scale);c.translate(-cx,-cy)
-  room(c,a.stage,left,top,top+h/scale)
+  room(c,source(a.stage),left,top,top+h/scale)
   cast(c)
-  casework(c,a.case,a.postcard)
+  casework(c,source(a.case),source(a.postcard))
   let fire=0
   for(const [on,n] of music)if(n>50)fire+=pulse(age,on+.03,.123)
   player(c,t,fire)

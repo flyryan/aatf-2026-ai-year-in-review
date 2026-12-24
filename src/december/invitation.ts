@@ -1,7 +1,6 @@
 import {type C,type Set,type Art,type Point,edge,line,text,tint,rect,dissolve,paint,
   specks,spot,locate,pulse,ease,mix,cover,sheet} from './stage.ts'
-import {source,ahead} from '../overture/plates.ts'
-import {at} from './timing.ts'
+import {source} from '../overture/plates.ts'
 import {ceremony,flash} from './ceremony.ts'
 import {type V,transform,cameraDistance} from './space.ts'
 import {point,parts,foldProgress} from './fold.ts'
@@ -138,10 +137,6 @@ function origami(c:C,im:HTMLCanvasElement,t:number,angle:number){
     }
   }
 }
-// The party fades in this long before its cut. An iPad needs the time of four
-// frames to unpack the night sky and the chip, so that happens earlier.
-export const merge=.22
-export const unpack=(a:Art)=>ahead([[at.wedding-merge,at.opus,a.sidereal,a.chip]])
 let letter:C|undefined
 let letterReady=false
 export function wedding(s:Set){
