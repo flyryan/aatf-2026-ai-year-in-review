@@ -1,10 +1,12 @@
 import * as T from 'three'
 import {ascent,type Ascent} from '../../september/ascent.ts'
-import {rig,type Rig} from '../../september/pose.ts'
+import {coatSheet,pawSheet,portraitSheet,rig,type Rig} from '../../september/pose.ts'
+import {source} from '../../overture/plates.ts'
 import {witness,type WitnessArt} from '../../september/witness.ts'
 import {grips} from '../../september/turn.ts'
-import {smooth} from '../../stage/math.ts'
-import {filmTime} from './clock.ts'
+import {mix,smooth} from '../../stage/math.ts'
+import {beats,filmTime} from './clock.ts'
+import {Rows} from './rows.ts'
 
 // Skunky is painted anew for every frame, as in the film. A painted picture
 // costs the way to the card by its size, so his sheet is just as large as he is.
@@ -26,12 +28,17 @@ const sheet=():Sheet=>{
   map.minFilter=map.magFilter=T.LinearFilter;map.generateMipmaps=false;map.premultiplyAlpha=true
   return {map,c:el.getContext('2d')!,row:0}
 }
+// Chrome collects what is drawn on a canvas until somebody looks at it. One point of
+// its corner, drawn onto itself, is enough of a look.
+const send=(c:CanvasRenderingContext2D)=>c.drawImage(c.canvas,0,0,1,1,0,0,1,1)
 export class Figure{
   // One for when he stands behind the rail, with the row for his paws, one for after.
   private sheets=[sheet(),sheet()]
   private map={value:this.sheets[0].map as T.Texture};private size={value:new T.Vector4(1,1,1,1)}
   private body=this.quad();private hands=this.quad()
   readonly meshes=[this.body,this.hands]
+  private rows=new Rows()
+  constructor(){for(const {c} of this.sheets)this.rows.serve(c)}
   private quad(){
     const m=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:{figure:this.map,size:this.size,to:{value:new T.Vector4()},row:{value:0}},
       vertexShader:`varying vec2 at;uniform vec4 size,to;uniform float row;void main(){vec2 k=vec2(uv.x,1.-uv.y)*to.zw;
@@ -43,10 +50,32 @@ export class Figure{
   }
   get maps(){return this.sheets.map(s=>s.map)}
   get sheet(){return this.map.value}
-  touch(picture:CanvasImageSource){const {c}=this.sheets[0];c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(picture,0,0,1,1)}
+  // Everything he is painted with is used once before he is seen, a little in every
+  // picture: otherwise his first one would take ten times as long.
+  *rehearse(r:T.WebGLRenderer,w:number,h:number,art:WitnessArt,seen:()=>boolean):Generator<void>{
+    const {c}=this.sheets[0],moments=[22.6,26.2].map(t=>filmTime(t,w/h)),{size,orbit}=rig(ascent(w,h,moments[0]))
+    // As large as he will be, because Chrome keeps the size a painting was first sent in.
+    const use=(picture:CanvasImageSource,scale:number)=>{
+      const wide=54*scale*size
+      c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(picture,0,0,54,54,0,0,wide,wide);send(c)
+    }
+    use(source(art.witness),820/1024);yield
+    use(source(art.paw),pawSheet.span/pawSheet.tile);yield
+    yield* this.rows.cut(art.coat,coatSheet.tile,row=>use(row,coatSheet.span/coatSheet.tile))
+    yield* this.rows.cut(art.portrait,portraitSheet.tile,row=>use(row,portraitSheet.span/portraitSheet.tile*mix(.674,.57,smooth(.055,.698,orbit))))
+    for(const film of moments){
+      if(seen())return
+      this.paint(ascent(w,h,film),1,film,film,art);send((this.sheet.image as HTMLCanvasElement).getContext('2d')!)
+      // The card is still painting. Whoever wants the sheet now has to wait for it.
+      for(let i=0;i<4;i++)yield
+      if(seen())return
+      r.initTexture(this.sheet);yield
+    }
+  }
+  leave(){this.rows.drop()}
   measure(w:number,h:number){
     const most=[[1,1,0],[1,1,0]]
-    for(let t=22.4;t<=31.7;t+=.05){
+    for(let t=beats.line-.1;t<=beats.still;t+=.05){
       const eye=ascent(w,h,filmTime(t,w/h)),r=rig(eye),back=behind(eye),a=box(eye,r,him),m=most[back?0:1]
       m[0]=Math.max(m[0],a[2]);m[1]=Math.max(m[1],a[3]);if(back)m[2]=Math.max(m[2],box(eye,r,paws)[3])
     }
@@ -71,5 +100,5 @@ export class Figure{
     this.size.value.set(eye.w,eye.h,width,height)
     s.map.needsUpdate=true;this.map.value=s.map
   }
-  dispose(){for(const s of this.sheets)s.map.dispose();for(const m of this.meshes){m.geometry.dispose();m.material.dispose()}}
+  dispose(){this.leave();for(const s of this.sheets)s.map.dispose();for(const m of this.meshes){m.geometry.dispose();m.material.dispose()}}
 }
