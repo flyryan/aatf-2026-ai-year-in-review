@@ -1,5 +1,6 @@
 import {type C,type Art,stage} from './stage.ts'
 import {loadCels,scene,streaming} from '../overture/stream.ts'
+import type {Paints} from '../overture/paint.ts'
 import {November} from '../november/reel.ts'
 import {start,at,cutAt,land} from './timing.ts'
 import {groups,stock,folio,faces} from './media.ts'
@@ -8,6 +9,7 @@ import {opening} from './opening.ts'
 import {Insert} from './feature.ts'
 import {Guest} from './guest.ts'
 import {Opus} from '../opus/film.ts'
+import {Astra} from '../astra/feature.ts'
 import {constants,jalapeno} from './measure.ts'
 import {lyria} from './music.ts'
 import {agents,glaze,forget} from './windows.ts'
@@ -20,6 +22,7 @@ import {platform} from './platform.ts'
 import {voyager} from './voyager.ts'
 import {cosmos,develop,clearDisks} from './universe.ts'
 
+type Stills=ConstructorParameters<typeof Astra>[2]
 const lettering=async()=>{await Promise.all(faces.map(f=>document.fonts.load(f)))}
 export async function plates():Promise<Art>{
   const images=await Promise.all(Object.entries(groups).map(([path,keys])=>loadCels(path,keys)))
@@ -41,7 +44,7 @@ export class December{
   get playset(){return this.previous.playset}
   constructor(private canvas:HTMLCanvasElement,private previous:November,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
-    this.insert=new Insert(a)
+    this.insert=new Insert(a,(frame,art)=>new Astra(frame,art as Paints,art as Stills))
     this.guest=new Guest(a,(frame,art)=>new Opus(frame,art,platform(art)))
     this.shots=[
       ['scanner',this.insert.scanner,0],['constants',constants,.19],['jalapeno',jalapeno,.2],
