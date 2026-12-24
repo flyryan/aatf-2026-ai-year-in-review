@@ -1,0 +1,11 @@
+{
+  "prompt": "Edit the FIRST picture, an isolated animation cel of one arm on a transparent background, to make the next keyframe of the same drawing. Keep the forearm, elbow, upper arm, circuit traces, fur, ink outline, light, colours, transparency and the exact position and size in the frame unchanged. Redraw ONLY the paw from the wrist outward. It stays the same paw seen from the same side, the back of the paw towards us and the thumb at the near lower side, with exactly four digits, three plump rounded fingers and one thumb, same thickness, same dark charcoal fur with a few tiny tufts, warm light along the upper edges, no claws, no nails, no wrinkles, no pads, not a human hand. POSE: between resting and pointing. The wrist lifts, the back of the paw rises a little towards the upper left. The first finger, the uppermost, is opening: gently curved, two thirds stretched out to the left and a little up. The other two fingers are half curled down and inwards below it, one behind the other, the thumb close below them.",
+  "refs": [
+    "masters/overture-arm-rest.png",
+    "masters/overture-arm-paw.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

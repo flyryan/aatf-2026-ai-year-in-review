@@ -1,6 +1,46 @@
 {
-  "totalUSD": 0.8602815,
+  "totalUSD": 1.0968345,
   "masters": [
+    {
+      "name": "overture-arm-half",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1248,
+      "height": 832,
+      "alpha": true,
+      "sha256": "336792091e73d0abc91680b925b17ee13817396ef66ed53ec62868b08bfc8bbb",
+      "costUSD": 0.065214
+    },
+    {
+      "name": "overture-arm-paw",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1248,
+      "height": 832,
+      "alpha": true,
+      "sha256": "a7aeb4affec2def85d928529a712f3adf93e431e1c827a99ee688fa6f5beab6e",
+      "costUSD": 0.0588195
+    },
+    {
+      "name": "overture-arm-point",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1248,
+      "height": 832,
+      "alpha": true,
+      "sha256": "a6ad471ade067f224eac2782903875cb9c743d21def94494987d55aac03dbb84",
+      "costUSD": 0.0573285
+    },
+    {
+      "name": "overture-arm-rest",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1248,
+      "height": 832,
+      "alpha": true,
+      "sha256": "dc940bc2aeef85a0abe1296e3f6454027011dc9d56f35f926127de74ed3daa71",
+      "costUSD": 0.055191
+    },
     {
       "name": "overture-desk",
       "model": "google/gemini-nano-banana-3",

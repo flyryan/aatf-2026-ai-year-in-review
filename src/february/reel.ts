@@ -16,7 +16,7 @@ export class February {
   private c:C
   static async load(canvas:HTMLCanvasElement){
     const [{paints:p,extra},images]=await Promise.all([January.loadPlates(),loadCels('february',names)])
-    const actor=[p.tail,p.head,p.torso]
+    const actor=[p.tail,p.head,p.torso,p.arm]
     scene(92,[...actor,images.workshop,images.machine])
     scene(105,[images.stamp,p.desk,p.stock],()=>prepareDrawer(p))
     await scene(113,[...actor,p.stock,images.stage,images.case,images.postcard],

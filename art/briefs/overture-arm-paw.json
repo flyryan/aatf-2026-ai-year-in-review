@@ -1,0 +1,12 @@
+{
+  "prompt": "Edit the FIRST picture, an isolated animation cel of one arm on a transparent background. Keep its exact pose, outline of the arm, elbow, size, position in the frame, transparency and circuit traces. Change only the PAW and the fur so that it is clearly the paw of the skunk in the other reference pictures, not a human hand or a glove: the paw is shorter, rounder and thicker, about one fifth smaller, with soft plump rounded digits like the paw with the stretched finger in the third picture. The index finger stays stretched out straight and points along exactly the same line, but it is plumper, shorter by a quarter, evenly thick, with a softly rounded furry tip. The two curled fingers and the thumb are simple rounded forms with no knuckle creases, no wrinkles, no palm lines and no heel of the hand. Exactly four digits: index, two curled fingers, one thumb. Fur everywhere: near-black charcoal, the same dark value as the forearm in the second picture, with fine short painted fur strokes, a few tiny tufts breaking the ink outline at the wrist, the back of the paw and the knuckles. Only a thin warm lamp light along the upper left edges, a cool blue rim along the lower edge. Much darker and less brown than now. The wrist flows into the forearm without a step. No claws, no nails, no pads, no skin.",
+  "refs": [
+    "masters/overture-arm-point.png",
+    "masters/overture-wide.png",
+    "masters/overture-page-paws.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

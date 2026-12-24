@@ -1,6 +1,7 @@
-import {type C,type Paints,paint,tint,oval,spot,ease,mix,keys,windowed,type,pulse} from '../overture/paint.ts'
+import {type C,type Paints,type Point,paint,tint,oval,spot,ease,mix,keys,windowed,type,pulse} from '../overture/paint.ts'
 import {head,Gaze} from '../overture/face.ts'
-import {chest,writingArm,readingArm} from '../overture/arms.ts'
+import {chest,writingArm} from '../overture/arms.ts'
+import {deskShadow,drawArm,pointing,resting,type Arm} from '../overture/far-arm.ts'
 import {Squadron} from './planes.ts'
 import {rand} from '../stage/math.ts'
 
@@ -29,7 +30,16 @@ function notebook(c:C){
   }
   c.restore()
 }
-function follow(c:C,p:Paints,t:number,small:boolean,reduced:boolean){
+// He sends the red plane off, points after it while it climbs, and lets it go
+// before it is above his head.
+function sending(rest:Arm,t:number,plane:(t:number)=>Point|undefined,small:boolean){
+  const off=small?2.1:2.45,down=ease(off,off+.85,t),raised=ease(.8,1.42,t)*(1-down)
+  const target=raised>0&&plane(Math.min(t,off+.12)-.04)
+  if(!target)return {arm:rest,raised:0}
+  return {arm:pointing(rest,target,188,raised,down>0),raised}
+}
+
+function follow(c:C,p:Paints,t:number,small:boolean,reduced:boolean,planes:Squadron){
   const launch=windowed(t,.39,2.28,5.11,6.24)
   const returning=windowed(t,5.26,5.75,6.48,7.23)
   const dx=-7*launch+4*returning,dy=2*Math.sin(3*t)-10*launch+4*returning
@@ -52,7 +62,12 @@ function follow(c:C,p:Paints,t:number,small:boolean,reduced:boolean){
   c.restore()
   notebook(c)
   c.save();c.translate(x,y);c.scale(scale,scale)
-  readingArm(c,dx,dy,354,7.21+Math.min(5,t*.99),false)
+  const {arm,raised}=sending(resting(dx,dy),t,at=>{
+    const plane=planes.lead(at)
+    return plane&&[(plane.x-x)/scale,(plane.y-y)/scale]
+  },small)
+  deskShadow(c,arm,raised)
+  drawArm(c,p.arm,arm)
   writingArm(c,p,dx,dy,18,false,false)
   spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
   const turn=keys(t,[[0,-.11],[.7,-.14],[2.41,.068],[3.37,.113],[4.58,.22],[5.41,.056],[6.07,-.121],[6.29,.019],[6.77,-.126],[7.5,-.077]])
@@ -82,8 +97,8 @@ export function flight(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,n
     c.save();c.globalAlpha=.44+.31*Math.sin(scene*2+rand(i+.582)*9)
     oval(c,x,y,.46+rand(i+7),.46+rand(i+7),'#fff9da');c.restore()
   }
-  follow(c,p,scene,small,reduced)
   planes.prepare(vw*z,vh*z,small)
+  follow(c,p,scene,small,reduced,planes)
   planes.draw(c,t,sketch,cx,cy,vw,vh,reduced)
   c.restore()
 }

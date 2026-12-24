@@ -25,7 +25,7 @@ export function player(options:Parameters<typeof play>[0]){
       scene(0,[photo])
       scene(at.reveal,[photo,pages['looking-ahead']])
       scene(at.rewind,Object.values(pages))
-      scene(at.exit,[photo,pages['looking-ahead'],...Object.values(room),art.desk,art.stock,art.crest])
+      scene(at.exit,[photo,pages['looking-ahead'],...Object.values(room),art.desk,art.stock,art.crest,art.trendai])
       return {
         resize(w,h){film.resize(w,h);reading.resize(ctx,w,h)},
         prepare(){film.prepare()},

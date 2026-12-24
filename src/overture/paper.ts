@@ -78,6 +78,9 @@ function letterpress(p:Paints,w:number,h:number,edition:'quote'|'title'|'notes'|
     // Repeat the five terminal windows alongside the January dateline.
     c.drawImage(p.crest,left,33,61,61)
     type(c,'AI News Daily',left+74,72,m?19:22,black,'700 Gotham')
+    // The company's own mark, in its colors for light paper, ends where the rule does.
+    const mark=m?112:156,tall=mark*p.trendai.height/p.trendai.width
+    c.drawImage(p.trendai,w-left-mark,63.5-tall/2,mark,tall)
     paint(c,'M'+left+' 111 H'+(w-left),null,2,black)
     if(m) {
       type(c,'AATF’s',left,181,54,black)

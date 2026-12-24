@@ -27,8 +27,8 @@ export class Film {
     this.page=new Paper(art,notebook)
     this.room=new Studio(art,this.page)
     if(streaming){
-      const desk=[art.desk,art.stock,art.crest]
-      const room=[art.head,art.tail,art.torso,this.room.backdrop(innerWidth/innerHeight)]
+      const desk=[art.desk,art.stock,art.crest,art.trendai]
+      const room=[art.head,art.tail,art.torso,art.arm,this.room.backdrop(innerWidth/innerHeight)]
       scene(-1,room)
       scene(0,desk,()=>this.print())
       scene(6.78,[...desk,...room])

@@ -34,8 +34,8 @@ export class January {
     this.c=canvas.getContext('2d',{alpha:false})!
     this.proof=new Proof(new Paper(art),art)
     if(streaming){
-      scene(52,[art.desk,art.stock,art.crest],()=>this.proof.prepare(canvas.width/canvas.height<1.01))
-      scene(63,[images.newsroom,images.coast,images.plaster,images.meadow,images.trail,art.head,art.tail,art.torso],
+      scene(52,[art.desk,art.stock,art.crest,art.trendai],()=>this.proof.prepare(canvas.width/canvas.height<1.01))
+      scene(63,[images.newsroom,images.coast,images.plaster,images.meadow,images.trail,art.head,art.tail,art.torso,art.arm],
         pause=>this.prepareCoast(pause))
       scene(82,[images.terrain])
     }
