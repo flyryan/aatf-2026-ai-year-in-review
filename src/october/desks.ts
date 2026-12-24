@@ -48,17 +48,23 @@ export function lay(c:C,im:CanvasImageSource&{width:number,height:number},at:Sur
   const depth=Math.abs(Math.log(Math.max(.2,a.depth)/Math.max(.2,e.depth)))
   const tall=Math.max(Math.hypot(e.x-a.x,e.y-a.y),Math.hypot(d.x-b.x,d.y-b.y))
   rows=Math.max(rows,Math.min(Math.ceil(tall/2.5),most,Math.ceil(across/cols*depth/2.2)+1))
-  const w=im.width,h=im.height*(1-from)
+  // Every piece starts and ends on whole pixels of the picture. Cut anywhere
+  // else, WebKit leaves out a piece that leans right and drops further than it
+  // is tall, and the falling sheet is only an outline.
+  const w=im.width,h=im.height,first=Math.round(h*from)
+  rows=Math.min(rows,h-first)
+  const row=(j:number)=>first+Math.round((h-first)*j/rows),col=(i:number)=>Math.round(w*i/cols)
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-    const u=i/cols,U=(i+1)/cols,v=from+(1-from)*j/rows,V=from+(1-from)*(j+1)/rows
+    const x=col(i),y=row(j),sw=col(i+1)-x,sh=row(j+1)-y
+    const u=x/w,U=(x+sw)/w,v=y/h,V=(y+sh)/h
     const m=at((u+U)/2,(v+V)/2),l=at(u,(v+V)/2),r=at(U,(v+V)/2),n=at((u+U)/2,v),s=at((u+U)/2,V)
     if(m.depth<.3)continue
     const ux=r.x-l.x,uy=r.y-l.y,vx=s.x-n.x,vy=s.y-n.y
-    const px=i<cols-1?.6/Math.max(1,Math.hypot(ux,uy)):0,py=j<rows-1?.7/Math.max(1,Math.hypot(vx,vy)):0
+    // The pieces overlap by at least half a pixel on the screen.
+    const px=Math.min(w-x-sw,Math.ceil(.6*sw/Math.max(1,Math.hypot(ux,uy)))),py=Math.min(h-y-sh,Math.ceil(.7*sh/Math.max(1,Math.hypot(vx,vy))))
     c.save()
     c.transform(ux,uy,vx,vy,m.x-(ux+vx)/2,m.y-(uy+vy)/2)
-    const sh=h/rows,sw=w/cols
-    c.drawImage(im,i*sw,im.height*from+j*sh,sw*Math.min(1+px,(w-i*sw)/sw),sh*Math.min(1+py,(h-j*sh)/sh),0,0,1+px,1+py)
+    c.drawImage(im,x,y,sw+px,sh+py,0,0,1+px/sw,1+py/sh)
     c.restore()
   }
 }
@@ -126,7 +132,7 @@ function scribble(c:C,seed:number){
 
 // The proof as it came off the printer.
 const print={w:496,h:640},body='#3a302c'
-function proof(){
+function proof(border:boolean){
   const c=sheet(print.w,print.h)
   c.fillStyle=tint(c,0,0,496,640,'#fffdf4','#fdf5e2');c.fillRect(0,0,496,640)
   const text=(s:string,x:number,y:number,size:number,color=body,align:CanvasTextAlign='left')=>{
@@ -145,11 +151,12 @@ function proof(){
   text('case 1, 2, 3, 4, 5',248,356,27,body,'center')
   c.strokeStyle='#2b2430';c.lineWidth=3.4;c.strokeRect(430,520,17,17)
   text('1',248,610,19,'#8d7a6a','center')
-  c.strokeStyle='#5d4632';c.lineWidth=3;c.strokeRect(1.5,1.5,493,637)
+  // From close by, the sheet gets its outline where it is drawn.
+  if(border){c.strokeStyle='#5d4632';c.lineWidth=3;c.strokeRect(1.5,1.5,493,637)}
   return c.canvas
 }
 
-type Papers={own:HTMLCanvasElement[],others:HTMLCanvasElement[][],proof:HTMLCanvasElement[],final:boolean}
+type Papers={own:HTMLCanvasElement[],others:HTMLCanvasElement[][],proof:HTMLCanvasElement[],bare:HTMLCanvasElement[],final:boolean}
 const made=new WeakMap<HTMLImageElement,Papers>()
 // Half as large each time, so a far desk doesn't sparkle.
 function sizes(im:HTMLCanvasElement,n:number){
@@ -180,7 +187,7 @@ export function prepareDesks(a:Art){
   }
   entry={own:sizes(painting(picture.w,false,c=>{notes(c);pencil(c)}),5),
     others:[0,1,2].map(i=>sizes(painting(picture.w/2,i===1,c=>{scribble(c,i*97+5);if(i!==1)pencil(c)}),4)),
-    proof:sizes(proof(),4),final:ready()}
+    proof:sizes(proof(true),4),bare:sizes(proof(false),4),final:ready()}
   made.set(im,entry)
   return entry
 }
@@ -281,8 +288,9 @@ function paper(c:C,d:Desk,t:number,p:Place,pages:HTMLCanvasElement[],on:number,s
   const rim=near?[...Array.from({length:9},(_,i)=>at(0,1-i/8)),...Array.from({length:9},(_,i)=>at(1,i/8))].map(point):corners(at)
   if(s*leaf.w>26){
     c.save()
-    // One clip around the whole sheet keeps its curled edges clean.
-    if(near){c.beginPath();for(const q of rim)c.lineTo(...q);c.clip()}
+    // One clip around the whole sheet keeps its curled edges clean. While it
+    // twists, the strips don't quite meet: plain paper lies underneath.
+    if(near){c.beginPath();for(const q of rim)c.lineTo(...q);c.clip();c.fillStyle='#fef9eb';c.fill()}
     lay(c,fitting(pages,s*leaf.w),near?(u,v)=>at(-.02+1.04*u,-.01+1.02*v):at,f.k<1&&near?26:1)
     c.restore()
     if(near)polygon(c,rim,null,line*.8,'#4a3526')
@@ -298,7 +306,7 @@ export function desk(c:C,cam:Camera,d:Desk,t:number,a:Art){
   if(!visible(cam,m,s))return
   const here=ease(morning,morning+.8,t)
   if(here<=0)return
-  const {own,others,proof:pages}=prepareDesks(a),top=board(p)
+  const {own,others,proof:pages,bare}=prepareDesks(a),top=board(p)
   const on=burning(d,t),line=Math.max(.55,Math.min(3.2,s*.0085)),h=wide/2
   const front4=(x:number,X:number,y:number,Y:number,q:number)=>[p(x,Y,q),p(X,Y,q),p(X,y,q),p(x,y,q)].map(point)
   c.save();c.globalAlpha*=here
@@ -322,7 +330,7 @@ export function desk(c:C,cam:Camera,d:Desk,t:number,a:Art){
   }
   lamp(c,p,on,s,line,cam.altitude<d.floor+shade.y)
   // The lamp stands at the back, so a falling sheet passes in front of it.
-  if(cam.altitude>d.floor-.5)paper(c,d,t,p,pages,on,s,line)
+  if(cam.altitude>d.floor-.5)paper(c,d,t,p,s>130?bare:pages,on,s,line)
   c.restore()
 }
 // The light in the air around each lamp and on the books behind it.

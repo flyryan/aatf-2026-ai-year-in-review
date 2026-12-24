@@ -4,7 +4,7 @@ import {folders,papers,manuscript} from '../src/october/catalogue.ts'
 import {aperture,crane,deskCamera,opening,crown,radius} from '../src/october/cupola.ts'
 import {irisSize} from '../src/october/iris.ts'
 import {recognize,three} from '../src/october/witness.ts'
-import {again,burning,desks,home,morning} from '../src/october/desks.ts'
+import {again,burning,desks,home,lay,morning} from '../src/october/desks.ts'
 import {hours,elapsed,pivot,turnover} from '../src/october/chronometer.ts'
 import {first,second,inch,gauge,contact} from '../src/october/tiling.ts'
 import {pose,dusk} from '../src/october/manuscripts.ts'
@@ -122,6 +122,23 @@ test('three proofs land with their recorded sounds, then the lamps go out and on
   // The lamp returns while Duminil-Copin’s line is up, after time to read it.
   const [line,after]=track.filter(cue=>ids[cue.shot]==='witness')
   assert.ok(again>line.card.detailAt+1.5&&again+.4<after.at-2)
+})
+
+test('a picture laid in perspective is cut on whole pixels, without a gap',()=>{
+  // Cut anywhere else, WebKit leaves out a strip that leans right and drops
+  // further than it is tall. The falling sheet was only an outline there.
+  for(const [width,height] of [[496,640],[248,320],[2048,1056],[62,33]])for(const [rows,cols,from] of [[26,1,0],[35,1,0],[1,3,0],[7,3,.37]]){
+    const cuts=[],c={save(){},restore(){},transform(){},drawImage(im,...a){cuts.push(a)}}
+    lay(c,{width,height},(u,v)=>({x:400*u+40*v,y:60*u+420*v,depth:2+v}),rows,cols,from)
+    assert.ok(cuts.length>=Math.min(rows,Math.floor(height*(1-from)))*cols)
+    for(const [x,y,w,h] of cuts){
+      for(const n of [x,y,w,h])assert.ok(Number.isInteger(n),width+'x'+height+' '+[x,y,w,h])
+      assert.ok(w>0&&h>0&&x+w<=width&&y+h<=height)
+    }
+    const top=Math.round(height*from),seen=new Set
+    for(const [x,y,w,h] of cuts)for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)seen.add(j*width+i)
+    assert.equal(seen.size,width*(height-top))
+  }
 })
 
 test('the loose pages go dark with the lamps and catch the light again under the opening',()=>{
