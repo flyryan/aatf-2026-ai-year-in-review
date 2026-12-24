@@ -19,7 +19,7 @@ const names=['wall','table','lamp','tube','board','him'] as const
 const apart={wall:[3.5,-3.1],table:[2.4,-2.1],lamp:[.95,-.75],tube:[1.0,.35],board:[.95,1.2],him:[.9,2.1]}
 // Upright the words stand above the glass, so it need not go far aside.
 const upright={wall:1.9,table:1.25,lamp:.2,tube:.2,board:.18,him:.15}
-const when={edge:2.3,title:5.75,titled:7.8,open:7.9,opened:10.4,text:7.85,told:12.4,live:12.3,over:16.2}
+const when={edge:2.3,title:5.75,titled:7.8,open:7.9,opened:10.4,text:7.85,told:12.1,live:12.4,over:16.2}
 interface Art{maps:Record<typeof names[number]|'page'|'wax'|'through'|'light',Texture>}
 
 class Room{
@@ -95,8 +95,8 @@ class Room{
     for(const [i,s] of title.entries())yield* say(this.labels.title,s,T1,0,(phone?9.6:6.5)-i*T1*1.12,1,0,'center')
     // The first stands to the left of all glass, or above it. The second waits in
     // the open hall behind the painting, on the way that we take.
-    const told:[string,number,number][]=phone?[['The stories came from',.146,0],['AI News Daily.',.245,.235],['A person gave the notes.',.134,.48],['AI painted, coded',.146,.70],['and composed.',.146,.87]]
-      :[['The stories came from',.150,0],['AI News Daily.',.246,.24],['A person gave the notes.',.136,.48],['AI painted, coded',.150,.725],['and composed.',.150,.90]]
+    const told:[string,number,number][]=phone?[['The stories came from',.146,0],['AI News Daily.',.245,.235],['One person directed.',.146,.485],['AI painted, coded',.146,.70],['and composed.',.146,.87]]
+      :[['The stories came from',.150,0],['AI News Daily.',.246,.24],['One person directed.',.150,.485],['AI painted, coded',.150,.725],['and composed.',.150,.90]]
     for(const [s,size,y] of told)yield* say(this.labels.told,s,size,phone?-1.95:-4.80,(phone?4.2:2.34)-y,phone?4:3.9,phone?0:-.27,'left',s.startsWith('AI News')?gold:undefined)
     const live=phone?['No scene is','generated video.','Code draws each','one while you watch.']:['No scene is generated video.','Code draws each one','while you watch.'],size=phone?.80:.84
     this.rows=live.map((_,i)=>i*size*1.14+(i>=live.length-2?size*.42:0))
@@ -198,7 +198,7 @@ export const make:Make=kit=>{
   }
   return {group,early:0,late:1.6,
     says:[[.2,'A red line leaves the page. The view draws back from the paper to a vast dark hall with twelve lit panes of glass.'],[when.title,'How this film was made.'],
-      [when.text,'The stories came from AI News Daily. A person gave the notes. AI painted, coded and composed.'],[when.live,'No scene is generated video. Code draws each one while you watch.']],
+      [when.text,'The stories came from AI News Daily. One person directed. AI painted, coded and composed.'],[when.live,'No scene is generated video. Code draws each one while you watch.']],
     stills:[[0,7.3],[7.8,11.4],[12.4,14.4]],
     red:{leave:[kinds()?-.31:-.5,.03,-16.6],from:14.0,leaves:.021},
     hall:({t})=>smooth(1.4,2.4,t),

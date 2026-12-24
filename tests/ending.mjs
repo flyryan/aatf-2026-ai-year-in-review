@@ -91,7 +91,7 @@ function state(s,t,size){
 }
 test('open says who did what, in these words, and shows them in the pictures without motion',async()=>{
   const s=await build(shapes[0])
-  assert.deepEqual(s.says.slice(1).map(([,text])=>text),['How this film was made.','The stories came from AI News Daily. A person gave the notes. AI painted, coded and composed.',
+  assert.deepEqual(s.says.slice(1).map(([,text])=>text),['How this film was made.','The stories came from AI News Daily. One person directed. AI painted, coded and composed.',
     'No scene is generated video. Code draws each one while you watch.'])
   s.says.forEach(([t],i)=>assert.ok(t>=0&&t<lasts.open&&(!i||t>s.says[i-1][0])))
   s.stills.forEach(([from,shows],i)=>assert.ok(shows>=from&&shows<(s.stills[i+1]?.[0]??lasts.open)+.5))
@@ -160,6 +160,15 @@ test('open leaves time to read: each statement stands whole for more than three 
       whole.push(lit.length)
     }
     const of=n=>whole.filter(x=>x===n).length*.05,[title,told,live]=size[0]>size[1]?[1,5,3]:[3,5,4]
+    // Each one is gone before the first letter of the next.
+    const groups=new Map()
+    for(let t=5.5;t<17.5;t+=.02){
+      s.update(frame(t,size));const on=[];s.group.traverseVisible(o=>{const u=o.material?.uniforms;if(u?.ink1&&u.show.value>.001&&u.bright.value>.001)on.push(o)})
+      for(const o of on){const g=groups.get(o)??{from:t};g.to=t;groups.set(o,g)}
+    }
+    const spans=[...groups.values()],starts=x=>spans.filter(g=>g.from>=x[0]&&g.from<x[1]),end=g=>Math.max(...g.map(o=>o.to)),begin=g=>Math.min(...g.map(o=>o.from))
+    const [first,second]=[starts([7.8,11]),starts([11,16])];assert.equal(first.length,told);assert.equal(second.length,live)
+    assert.ok(end(first)<begin(second),`${size}: the first statement goes at ${end(first)}, the second comes at ${begin(second)}`)
     assert.ok(of(told)>3.4,`first ${of(told)}`);assert.ok(of(live)>3.1||title===live,`second ${of(live)}`)
     s.dispose()
   }
