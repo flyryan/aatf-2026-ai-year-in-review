@@ -1,7 +1,6 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
-import {phoneScreen} from './phone-screen.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -108,11 +107,6 @@ export function player(options:Options){
     if(!playing)audio.pause()
   })
   const keepAwake=screenKeeper()
-  const phone=phoneScreen(el,{
-    playing:()=>playing,muted:()=>muted,toggle,mute,resize,
-    closed(){resize();showControls()},
-    failed(){message('Fullscreen unavailable in this browser.')}
-  })
   function mute(){
     muted=!muted;audio.muted=muted
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
@@ -140,7 +134,6 @@ export function player(options:Options){
     if(!ended&&focused===button('replay'))button('play').focus()
     if(!playing)showControls()
     keepAwake(playing)
-    phone?.follow(playing,ended)
   }
   const label=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
   function position(at:number){
@@ -343,8 +336,7 @@ export function player(options:Options){
     else play()
   }
   function toggleFullscreen(){
-    if(phone)phone.toggle()
-    else if(document.fullscreenElement)document.exitFullscreen()
+    if(document.fullscreenElement)document.exitFullscreen()
     else document.documentElement.requestFullscreen?.().catch(()=>message('Fullscreen unavailable in this browser.'))
   }
   function showNotes(){
@@ -369,7 +361,7 @@ export function player(options:Options){
   icon('reduce','reduce','Reduce motion')
   icon('again','again','Play from the start','R')
   syncIcons()
-  button('expand').hidden=!document.fullscreenEnabled&&!phone
+  button('expand').hidden=!document.fullscreenEnabled
   button('expand').onclick=toggleFullscreen
   button('sound').onclick=mute
   button('start').onclick=()=>play(true,options.startAt)
