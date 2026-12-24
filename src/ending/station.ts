@@ -1,4 +1,4 @@
-import type {Group,Texture,WebGLRenderer,PerspectiveCamera} from 'three'
+import type {Group,Texture,WebGLRenderer,PerspectiveCamera,Matrix4} from 'three'
 import type {Step} from '../overture/shaders.ts'
 import type {StationId} from './timing.ts'
 import type {Lights} from './world/light.ts'
@@ -70,6 +70,11 @@ export interface Kit{
   readonly lights:Lights
   // What the shaders of the hall share: time, camera, lights.
   readonly air:Air
+  // The hall from under the floor, drawn before the picture itself. A point p on
+  // the floor finds its image at q.xy/q.w*.5+.5 with q=from*p. Linear light, with
+  // mipmaps; `depth` is a plain depth buffer. It is drawn while the floor shows,
+  // and in every frame whose update sets `wanted`.
+  readonly mirror:{readonly picture:Texture,readonly depth:Texture,readonly from:Matrix4,wanted:boolean}
 }
 export type Make=(kit:Kit)=>Station
 export type Makers=Record<StationId,Make>

@@ -1,6 +1,7 @@
 import {CanvasTexture,Group,Mesh,PlaneGeometry,ShaderMaterial,LinearFilter,LinearMipmapLinearFilter,InstancedBufferGeometry,InstancedBufferAttribute,DynamicDrawUsage} from 'three'
 import type {Kit} from '../station.ts'
 import {noise} from './glsl.ts'
+import {over,typed,typedVertex,typing} from './type.ts'
 
 export const cream=[1,.94,.80] as const,gold=[1,.64,.18] as const
 export type Ink=readonly [number,number,number]
@@ -41,22 +42,23 @@ export function label(kit:Kit,{text,size,font='600 Jet',color=cream,second=gold,
   })
   const map=new CanvasTexture(c.canvas);map.generateMipmaps=true;map.minFilter=LinearMipmapLinearFilter;map.magFilter=LinearFilter;map.anisotropy=8
   const k=size/px,W=c.canvas.width*k,H=c.canvas.height*k
-  const u={map:{value:map},ink:{value:[...color]},second:{value:[...second]},show:{value:1},bright:{value:1},now:kit.air.now}
-  const mesh=new Mesh(new PlaneGeometry(W,H),new ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,
-    vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform sampler2D map;uniform vec3 ink;uniform vec3 second;uniform float show;uniform float bright;varying vec2 at;${noise}
+  const u={map:{value:map},ink1:{value:[...color]},second:{value:[...second]},show:{value:1},bright:{value:1},now:kit.air.now,...typing(kit)}
+  const mesh=new Mesh(new PlaneGeometry(W,H),new ShaderMaterial({uniforms:u,transparent:true,
+    vertexShader:`varying vec2 at;${typedVertex}
+void main(){at=uv;vec4 v=modelViewMatrix*vec4(position,1.);soften(v);gl_Position=projectionMatrix*v;}`,
+    fragmentShader:`uniform sampler2D map;uniform vec3 ink1;uniform vec3 second;uniform float show;uniform float bright;varying vec2 at;${noise}${typed}
       void main(){
-        vec4 s=texture2D(map,at,-.4);
+        vec4 s=ink(map,at);
         float come=smoothstep(0.,.16,show*1.18-at.x-.02*value(at*vec2(60.,6.))),new1=come*(1.-smoothstep(.16,.42,show*1.18-at.x))*step(show,.999);
         vec2 a=s.rg*come;float all=min(1.,a.x+a.y);
         if(all<.004)discard;
-        vec3 c=(ink*a.x+second*a.y)/max(all,.001)*bright*(1.+1.6*new1);
-        gl_FragColor=vec4(c,all);
+        vec3 c=(ink1*a.x+second*a.y)/max(all,.001)*bright*(1.+1.6*new1);
+        gl_FragColor=vec4(c,all*open1());
       }`}))
   // Its place is the left end (or middle, or right end) of the first baseline.
   mesh.position.set(align==='left'?W/2-pad*k:align==='center'?0:-W/2+pad*k,-H/2+(pad+px*.94)*k,0)
   mesh.renderOrder=8
-  const root=new Group();root.add(mesh)
+  const root=new Group();root.add(over(mesh))
   return {root,width:wide*k,height:lines.length*size*leading,
     set(show,bright=1){u.show.value=show;u.bright.value=bright;root.visible=show>.001&&bright>.001},
     dispose(){map.dispose();mesh.geometry.dispose();mesh.material.dispose()}}
@@ -75,12 +77,14 @@ export function clock(kit:Kit,{size,font='600 Jet',color=gold,align='left'}:{siz
   const most=24,g=new InstancedBufferGeometry(),plane=new PlaneGeometry(cell/px*size,128/px*size)
   g.index=plane.index;g.setAttribute('position',plane.getAttribute('position'));g.setAttribute('uv',plane.getAttribute('uv'))
   const which=new InstancedBufferAttribute(new Float32Array(most*2),2);which.setUsage(DynamicDrawUsage);g.setAttribute('which',which);g.instanceCount=0
-  const u={map:{value:map},ink:{value:[...color]},show:{value:1},now:kit.air.now}
-  const mesh=new Mesh(g,new ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,
-    vertexShader:`attribute vec2 which;varying vec2 at;void main(){at=vec2((which.x+uv.x)/${glyphs.length}.,uv.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position+vec3(which.y,${((98/128-.5)*128/px*size).toFixed(5)},0.),1.);}`,
-    fragmentShader:'uniform sampler2D map;uniform vec3 ink;uniform float show;varying vec2 at;void main(){float a=texture2D(map,at,-.4).r*show;if(a<.004)discard;gl_FragColor=vec4(ink*1.25,a);}'}))
+  const u={map:{value:map},ink1:{value:[...color]},show:{value:1},now:kit.air.now,...typing(kit)}
+  const mesh=new Mesh(g,new ShaderMaterial({uniforms:u,transparent:true,
+    vertexShader:`attribute vec2 which;varying vec2 at;${typedVertex}
+void main(){at=vec2((which.x+uv.x)/${glyphs.length}.,uv.y);vec4 v=modelViewMatrix*vec4(position+vec3(which.y,${((98/128-.5)*128/px*size).toFixed(5)},0.),1.);soften(v);gl_Position=projectionMatrix*v;}`,
+    fragmentShader:`uniform sampler2D map;uniform vec3 ink1;uniform float show;varying vec2 at;${typed}
+void main(){float a=ink(map,at).r*show;if(a<.004)discard;gl_FragColor=vec4(ink1*1.25,a*open1());}`}))
   mesh.frustumCulled=false;mesh.renderOrder=8
-  const root=new Group();root.add(mesh)
+  const root=new Group();root.add(over(mesh))
   let last=''
   return {root,set(text,show=1){
     u.show.value=show;root.visible=show>.001

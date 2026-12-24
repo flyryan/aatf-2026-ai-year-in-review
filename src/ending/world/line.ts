@@ -1,12 +1,13 @@
-import {BufferGeometry,Float32BufferAttribute,Uint32BufferAttribute,Group,Mesh,ShaderMaterial,DoubleSide,AdditiveBlending,CatmullRomCurve3,Vector3} from 'three'
+import {BufferGeometry,Float32BufferAttribute,Uint32BufferAttribute,Group,Mesh,ShaderMaterial,DoubleSide,CustomBlending,AddEquation,OneFactor,ZeroFactor,CatmullRomCurve3,Vector3} from 'three'
 import type {Kit,Point} from '../station.ts'
 import {noise} from './glsl.ts'
+import {over,typed,typedVertex,typing} from './type.ts'
 import {rand} from '../../stage/math.ts'
 
 // The red pencil's line. It is a real stroke: it has grain, it gets thicker
 // where the hand leans on it, and it is never perfectly smooth. Behind the
 // tip, gold light runs after it.
-export const red=[.80,.075,.045] as const
+export const red=[.80,.036,.024] as const
 export interface LineOptions{
   points:readonly Point[]
   // Metres across, at a normal pressure.
@@ -21,7 +22,9 @@ export interface Line{
   readonly root:Group
   // How long the whole stroke is, in metres.
   readonly length:number
-  // Drawn from `from` to `to` metres. Gold (0 to 1) follows the tip.
+  // Drawn from `from` to `to` metres. Gold is the answer: an ember that starts
+  // at the tip (0) and runs back to where the line began (1). Where it has
+  // been, a gold thread stays. at(to-gold*(to-from)) is its place.
   set(to:number,from?:number,gold?:number,glow?:number):void
   // Where the stroke is after so many metres, in the line's own space.
   at(metres:number):Vector3
@@ -65,52 +68,67 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1}:Lin
     return g
   }
   const geometry=build()
-  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},half1:{value:width/2},reach:kit.air.reach,size:kit.air.size,now:kit.air.now}
+  const u={drawn:{value:[0,0]},gold:{value:0},glow:{value:1},half1:{value:width/2},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
   // The ribbon turns to whoever looks at it, and never gets thinner than the
   // picture can show.
   const vertex=(wide:number)=>/* glsl */`
-attribute vec3 along;attribute vec3 info;uniform float half1;uniform float reach;uniform vec2 size;
-varying vec3 k;varying float thin;varying float px;
+attribute vec3 along;attribute vec3 info;uniform float half1;uniform float reach;
+varying vec3 k;varying float px;varying float wide1;${typedVertex}
 void main(){
   vec4 p=modelMatrix*vec4(position,1.);vec3 t=normalize(mat3(modelMatrix)*along);
+  soften(viewMatrix*p);if(veil<.5)coc=0.;
   vec3 eye1=cameraPosition-p.xyz;float d=length(eye1);
   vec3 across=cross(t,eye1/d);float l=length(across);across=l>.001?across/l:vec3(0.,1.,0.);
-  float pixel=2.*d*reach/size.y,half2=half1*info.z,shown=max(half2,pixel*.75);
-  thin=half2/shown;px=half2/pixel;
-  p.xyz+=across*info.y*shown*${wide.toFixed(1)};
+  // In pixels: half the stroke, and how far this ribbon reaches.
+  float pixel=2.*d*reach/size.y;px=half1*info.z/pixel;
+  wide1=${wide.toFixed(1)}*max(px,.8)+coc+1.;
+  p.xyz+=across*info.y*wide1*pixel;
   k=info;gl_Position=projectionMatrix*viewMatrix*p;
 }`
-  const stroke=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,side:DoubleSide,vertexShader:vertex(1.15),
-    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float half1;varying vec3 k;varying float thin;varying float px;${noise}
+  const stroke=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,side:DoubleSide,vertexShader:vertex(1.25),
+    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float half1;varying vec3 k;varying float px;varying float wide1;${noise}${typed}
 void main(){
   if(k.x>drawn.x||k.x<drawn.y)discard;
-  float v=k.y*1.15,s=k.x;
-  // Wax on a tooth: it catches on the high spots and tears along the rim.
-  float tooth=value(vec2(s*420.,v*7.))*.6+value(vec2(s*130.+9.,v*3.))*.4;
-  float rim=1.-smoothstep(.62,1.08,abs(v)+(tooth-.5)*.5);
-  float body=rim*mix(1.,smoothstep(.16,.46,tooth+.34*(1.-abs(v))),smoothstep(1.2,4.,px));
-  float a=body*thin;
-  float fresh=exp(-(drawn.x-s)*2.2);
-  vec3 c=vec3(${red.join()})*(.62+.5*tooth);
-  c+=vec3(.85,.10,.03)*(.22*glow+1.5*fresh*glow);
-  if(a<.03)discard;
+  float x=k.y*wide1,s=k.x,half0=max(px,.5);
+  // Round at both ends.
+  float left=min(drawn.x-s,s-drawn.y)*px/(half1*k.z);
+  if(left<half0)x=length(vec2(x,half0-left));
+  float v=x/half0;
+  // Wax on a tooth: it catches on the high spots, tears along the rim, and lies
+  // thicker where the hand leaned on it.
+  float close=smoothstep(1.6,5.,px)*smoothstep(3.,.4,coc);
+  float tooth=value(vec2(s*300.,v*4.5+3.))*.55+value(vec2(s*97.+9.,v*2.2))*.45,press=clamp(k.z-.62,0.,1.);
+  float half2=px*(1.+(tooth-.55)*.44*close),b=max(coc,.62);
+  float cover=clamp((half2+b-abs(x))/(2.*min(half2,b)),0.,1.)*min(1.,half2/b);
+  cover*=mix(1.,smoothstep(.66,.22,tooth+.42*v*v-press*.62),close);
+  float a=cover*open1();
+  if(a<.004)discard;
+  float fresh=exp(-(drawn.x-s)*2.6);
+  vec3 c=vec3(${red.join()})*(.66+.42*press+.36*(tooth-.4)*close);
+  c+=vec3(1.,.09,.03)*(.06*glow+1.9*fresh*glow);
   gl_FragColor=vec4(c,a);
 }`}))
-  const light=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,side:DoubleSide,blending:AdditiveBlending,vertexShader:vertex(7),
-    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;varying vec3 k;varying float thin;varying float px;${noise}
+  // Light only adds: it leaves the hall behind it as it is.
+  const light=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,side:DoubleSide,vertexShader:vertex(9),
+    blending:CustomBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneFactor,blendSrcAlpha:ZeroFactor,blendDstAlpha:OneFactor,
+    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;varying vec3 k;varying float px;varying float wide1;${noise}${typed}
 void main(){
   if(k.x>drawn.x||k.x<drawn.y)discard;
-  float v=k.y*7.,behind=drawn.x-k.x;
-  // Gold starts a hand behind the tip and runs on in small pulses.
-  float on=gold*smoothstep(.18,1.1,behind);
-  float run=.55+.45*sin(k.x*5.2-now*3.1)*sin(k.x*1.7-now*1.3+2.);
-  float halo=exp(-v*v*.30),core=exp(-pow(v-1.15-.35*sin(k.x*3.1+now*.7),2.)*9.);
-  vec3 c=vec3(1.,.60,.18)*on*(halo*.10+core*.85*run);
-  c+=vec3(1.,.12,.05)*halo*glow*(.055+.75*exp(-behind*5.));
-  gl_FragColor=vec4(c*mix(.35,1.,thin),1.);
+  float x=k.y*wide1,w=max(px,.8),v=x/w,behind=drawn.x-k.x,b=max(coc,.7);
+  float edge=1.-smoothstep(.55,1.,abs(k.y));
+  // The ember runs back from the tip. A thread of gold stays where it was.
+  float head=mix(drawn.x,drawn.y,gold),past=k.x-head,been=smoothstep(-.02,.05,past)*step(.0005,gold);
+  float sway=(1.25+.45*sin(k.x*2.7+now*.5))*w,thin=max(.30*w,.55);
+  float thread=min(1.,thin/b)*exp(-pow((x-sway)/(thin+b*.7),2.));
+  float run=.42+.58*pow(.5+.5*sin(k.x*3.3-now*2.3),6.),ember=exp(-abs(past)*(past>0.?2.4:16.))*step(.0005,gold)*step(gold,.9995);
+  vec3 c=vec3(1.,.58,.17)*(thread*(been*run*1.35+ember*5.)+exp(-v*v*.09)*ember*.32+exp(-v*v*.2)*been*.035);
+  c+=vec3(1.,.09,.035)*exp(-v*v*.16)*glow*(.030+.62*exp(-behind*5.));
+  float left=min(drawn.x-k.x,k.x-drawn.y)*px/(half1*k.z);
+  c*=edge*open1()*smoothstep(0.,w*2.2+b,left);
+  gl_FragColor=vec4(c,0.);
 }`}))
   stroke.frustumCulled=light.frustumCulled=false;light.renderOrder=6;stroke.renderOrder=5
-  const root=new Group();root.add(stroke,light)
+  const root=new Group();root.add(over(stroke),over(light))
   return {root,length,
     set(to,from=0,gold=0,glow=1){
       u.drawn.value[0]=to;u.drawn.value[1]=from;u.gold.value=gold;u.glow.value=glow

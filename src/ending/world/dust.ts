@@ -24,11 +24,11 @@ export class Dust{
           p=low+mod(p-low,box);
           vec4 v=viewMatrix*vec4(p,1.);float d=-v.z;
           float far=smoothstep(box.x*.5,box.x*.32,length(p.xz-eye.xz))*smoothstep(.12,.5,d)*smoothstep(box.y+.04,box.y*.7,p.y);
-          float pixel=size.y/(2.*reach*max(d,.05)),own=(.0011+.0022*kind.x*kind.x)*pixel;
+          float pixel=size.y/(2.*reach*max(d,.05)),own=(.0013+.0030*kind.x*kind.x)*pixel;
           float blur=abs((d-sharp.x)/max(d,.05)*sharp.y)*size.y;
-          disc=min(max(1.4,own+blur*2.),size.y*.045);
+          disc=min(max(1.4,own+blur*2.),size.y*.026);
           float turn=.35+.65*pow(.5+.5*sin(now*(.5+kind.y)+kind.x*90.),6.);
-          c=(lightAt(p,normalize(eye-p),1.6)+vec3(.0008,.0016,.003))*turn*far*shown*2.6*min(1.,own*own/(disc*disc)*5.+.012);
+          c=(lightAt(p,normalize(eye-p),1.6)+vec3(.0008,.0016,.003)+moonInk*.14*moonAt(p,.2))*turn*far*shown*9.*min(1.,own*own/(disc*disc)*6.+.006);
           gl_PointSize=disc*2.;gl_Position=projectionMatrix*v;
         }`,
       fragmentShader:'varying vec3 c;varying float disc;void main(){vec2 q=gl_PointCoord*2.-1.;float r=length(q);float a=mix(exp(-r*r*3.),smoothstep(1.,.86,r)*(.7+.3*r),smoothstep(4.,9.,disc));gl_FragColor=vec4(c*a,1.);}'}))

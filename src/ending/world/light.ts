@@ -1,4 +1,4 @@
-import {type Object3D,type Texture,type WebGLRenderer,Vector3,Vector4,WebGLRenderTarget,HalfFloatType,LinearFilter,
+import {type Object3D,type Texture,type WebGLRenderer,Vector2,Vector3,Vector4,WebGLRenderTarget,HalfFloatType,LinearFilter,
   OrthographicCamera,Mesh,PlaneGeometry,Scene,ShaderMaterial,NoBlending} from 'three'
 import {panels,lamps,tone} from './glsl.ts'
 
@@ -14,28 +14,31 @@ export interface Panel{
   picture?:Texture
   raw?:boolean
 }
-const across=8,down=4
+const across=8,down=4,fineX=96,fineY=54
 export class Lights{
   private readonly list=new Set<Panel>()
   private readonly ink=new WebGLRenderTarget(across,down*panels,{type:HalfFloatType,depthBuffer:false,minFilter:LinearFilter,magFilter:LinearFilter})
+  private readonly cast=new WebGLRenderTarget(fineX,fineY*panels,{type:HalfFloatType,depthBuffer:false,minFilter:LinearFilter,magFilter:LinearFilter})
   readonly uniforms={
     panelCount:{value:0},
     panelAt:{value:Array.from({length:panels},()=>new Vector4())},
     panelU:{value:Array.from({length:panels},()=>new Vector4(1,0,0,1))},
     panelV:{value:Array.from({length:panels},()=>new Vector4(0,1,0,1))},
     panelInk:{value:this.ink.texture},
+    // The same pictures, fine enough to be recognised on the floor.
+    panelCast:{value:this.cast.texture},
     lampAt:{value:Array.from({length:lamps},()=>new Vector4(0,-99,0,1))},
     lampInk:{value:Array.from({length:lamps},()=>new Vector3())}
   }
   private readonly scene=new Scene()
   private readonly camera=new OrthographicCamera(-1,1,1,-1,0,1)
   private readonly material=new ShaderMaterial({depthTest:false,depthWrite:false,blending:NoBlending,
-    uniforms:{map:{value:null},raw:{value:0},power:{value:1},lod:{value:0}},
+    uniforms:{map:{value:null},raw:{value:0},power:{value:1},lod:{value:0},cells:{value:new Vector2()}},
     vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy*2.,0.,1.);}',
-    fragmentShader:`uniform sampler2D map;uniform float raw;uniform float power;uniform float lod;varying vec2 at;${tone}
+    fragmentShader:`uniform sampler2D map;uniform float raw;uniform float power;uniform float lod;uniform vec2 cells;varying vec2 at;${tone}
       void main(){vec3 c=vec3(0.);
         for(int i=0;i<4;i++)for(int j=0;j<4;j++){
-          vec4 s=textureLod(map,at+((vec2(float(i),float(j))+.5)/4.-.5)/vec2(${across}.,${down}.),lod);
+          vec4 s=textureLod(map,at+((vec2(float(i),float(j))+.5)/4.-.5)/cells,lod);
           c+=(raw>.5?light(s.rgb):s.rgb)*s.a;}
         gl_FragColor=vec4(c/16.*power,1.);}`})
   private lamp=0
@@ -80,15 +83,17 @@ export class Lights{
       u.panelU.value[i].set(m[0]/sx,m[1]/sx,m[2]/sx,p.w*sx/2)
       size.set(m[4],m[5],m[6]);const sy=size.length()
       u.panelV.value[i].set(m[4]/sy,m[5]/sy,m[6]/sy,p.h*sy/2)
-      const {map,raw,power,lod}=this.material.uniforms
+      const {map,raw,power,lod,cells}=this.material.uniforms
       map.value=p.picture;raw.value=p.raw?1:0;power.value=p.power
       const width=(p.picture!.image as {width?:number}|undefined)?.width??1
-      lod.value=p.picture!.generateMipmaps?Math.max(0,Math.log2(width/(across*4))):0
-      this.ink.viewport.set(0,i*down,across,down);this.ink.scissor.set(0,i*down,across,down);this.ink.scissorTest=true
-      r.setRenderTarget(this.ink);r.render(this.scene,this.camera)
+      for(const [t,x,y] of [[this.ink,across,down],[this.cast,fineX,fineY]] as const){
+        cells.value.set(x,y);lod.value=p.picture!.generateMipmaps?Math.max(0,Math.log2(width/(x*4))):0
+        t.viewport.set(0,i*y,x,y);t.scissor.set(0,i*y,x,y);t.scissorTest=true
+        r.setRenderTarget(t);r.render(this.scene,this.camera)
+      }
     })
     r.autoClear=true;r.setRenderTarget(null)
   }
   get view(){return [this.scene,this.camera,this.ink] as const}
-  dispose(){this.ink.dispose();this.material.dispose();(this.scene.children[0] as Mesh).geometry.dispose()}
+  dispose(){this.ink.dispose();this.cast.dispose();this.material.dispose();(this.scene.children[0] as Mesh).geometry.dispose()}
 }

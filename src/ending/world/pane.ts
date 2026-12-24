@@ -16,6 +16,8 @@ export interface PaneOptions{
   raw?:boolean
   // 'rods' stand on the floor behind the glass, 'none' lets it hang.
   stand?:'rods'|'none'
+  // Clear glass around the picture, in metres. The picture itself is w by h.
+  inset?:number
   // Height of the middle above the floor, for the rods.
   height?:number
 }
@@ -46,7 +48,7 @@ export function textured(p:Picture,aniso=8):Texture{
 
 // A slab with its edges taken off. `side` tells the shader what it is looking
 // at: 0 the front, 1 the back, 2 the cut edge, 3 the bevel.
-function slab(w:number,h:number,d:number,b=.007){
+function slab(w:number,h:number,d:number,b=.010){
   const p:number[]=[],n:number[]=[],uv:number[]=[],side:number[]=[]
   const quad=(q:number[][],m:number[],k:number)=>{
     for(const i of [0,1,2,0,2,3]){p.push(...q[i]);n.push(...m);uv.push(q[i][0]/w+.5,q[i][1]/h+.5);side.push(k)}
@@ -81,7 +83,7 @@ void main(){
   vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;
 }`
 const glassFragment=/* glsl */`
-uniform sampler2D map;uniform vec3 size;uniform float raw;uniform float clear1;
+uniform sampler2D map;uniform vec3 size;uniform vec2 pic;uniform float raw;uniform float clear1;
 uniform vec4 state;uniform float painted;uniform float now;uniform int self;
 varying vec2 at;varying vec3 w;varying vec3 n;varying vec3 o;varying float part;
 varying vec3 axisX;varying vec3 axisY;varying vec3 axisZ;
@@ -109,30 +111,33 @@ void main(){
     vec3 local=vec3(dot(ray,axisX),dot(ray,axisY),dot(ray,axisZ));
     vec3 bent=normalize(vec3(local.xy/1.5,sign(local.z)*sqrt(max(.01,1.-dot(local.xy,local.xy)/2.25))));
     float front=side1<.5?1.:0.;
-    vec2 q=at+front*bent.xy/abs(bent.z)*size.z/size.xy;
-    vec2 out1=max(abs(q-.5)-.5,0.)*size.xy;
+    // The picture lies inside the slab, smaller than the glass around it.
+    vec2 q=(at-.5)*size.xy/pic+front*bent.xy/abs(bent.z)*size.z*.8/pic+.5;
+    vec2 out1=max(abs(q-.5)-.5,0.)*pic;
     float over=max(out1.x,out1.y);
     if(over>0.){
       // Not the picture any more but the inside of the cut edge.
       vec2 rim=clamp(q,.01,.99);
-      c=paint(rim,wide-3.).rgb*green*(.75*lit1+1.1*edge1)+green*vec3(.10,.10,.08)*edge1;
-      c*=.55+.45*exp(-over/size.z*1.5);
+      c=paint(rim,wide-3.).rgb*green*(.30*lit1+.75*edge1)+green*vec3(.030,.034,.028)*edge1;
+      c*=.30+1.5*exp(-over*150.);
+      c+=green*vec3(.0025,.005,.0045);
+      if(clear1>.5)a=.42;
     }else{
       vec4 s=paint(q,0.);
       float back=front>.5?1.:.34;
-      c=s.rgb*lit1*back;
+      c=s.rgb*lit1*1.15*back;
       a=clear1>.5?s.a:1.;
       // Glass that carries no light is not black: it holds a little night.
       c+=vec3(.0012,.0030,.0044)*(1.-lit1*.6);
       // Close to the rim the light that runs in the glass shows.
-      vec2 e=min(q,1.-q)*size.xy;
+      vec2 e=min(q,1.-q)*pic;
       c+=paint(q,wide-3.5).rgb*green*(exp(-min(e.x,e.y)*16.)*(.10*lit1+.30*edge1))*back;
       c+=vec3(1.,.62,.22)*gold*(.35+.65*fbm(q*vec2(5.,3.)+now*.12))*exp(-min(e.x,e.y)*3.)*.5;
     }
     // The hall on the polished front, and dust that only shows at an angle.
     vec3 r=reflect(ray,m);
     float haze1=value(w.xy*2.7+w.z)*.5+value(w.xy*41.)*.5;
-    c+=seen(w,r,.03,self)*mirror1*1.6;
+    c+=seen(w,r,.02,self)*mirror1*2.2;
     c+=seen(w,r,.5,self)*(.012+.05*pow(1.-facing,3.))*haze1;
     if(clear1>.5)a=max(a,mirror1*.5);
   }else{
@@ -140,7 +145,8 @@ void main(){
     vec2 rim=clamp(at,.012,.988);
     vec3 in1=paint(rim,wide-4.).rgb*.6+paint(mix(rim,vec2(.5),.12),wide-3.).rgb*.7;
     float along=abs(m.x)>.6?o.y:o.x;
-    float vein=.72+.42*value(vec2(along*2.2,o.z*30.))+.24*(value(vec2(along*17.,3.))-.5);
+    float fine=1.-smoothstep(.15,.9,fwidth(along)*17.);
+    float vein=.72+.42*value(vec2(along*2.2,o.z*30.*fine))+.24*fine*(value(vec2(along*17.,3.))-.5);
     c=in1*mix(green,vec3(1.),.18)*(lit1*1.15+edge1*2.2)*vein+green*vec3(.16,.17,.13)*edge1*vein;
     if(side1>2.5)c=c*1.5+green*vec3(.03,.03,.026)*(lit1+edge1);
     c+=vec3(1.,.66,.26)*gold*1.2*vein;
@@ -171,11 +177,12 @@ export function brass(kit:Kit){
     fragmentShader:`uniform float now;varying vec3 w;varying vec3 n;varying vec3 o;${noise}${lit}
       void main(){
         vec3 ray=normalize(w-cameraPosition),m=normalize(n);
-        m=normalize(m+.05*(vec3(value(o.yz*90.),value(o.zx*90.),value(o.xy*90.))-.5));
+        float fine=1.-smoothstep(.2,1.2,max(fwidth(o.x),fwidth(o.y))*90.);
+        m=normalize(m+.05*fine*(vec3(value(o.yz*90.),value(o.zx*90.),value(o.xy*90.))-.5));
         float graze=pow(1.-clamp(-dot(ray,m),0.,1.),5.),worn=.12+.16*fbm(o.xy*7.+o.z*5.);
         vec3 metal=mix(vec3(.93,.60,.22),vec3(1.,.86,.62),graze);
-        vec3 c=seen(w,reflect(ray,m),worn,-1)*metal*1.7+lightAt(w,m,.1)*metal*.34;
-        c+=metal*vec3(.0035,.0042,.0050);
+        vec3 c=seen(w,reflect(ray,m),worn,-1)*metal*3.+lightAt(w,m,.25)*metal*.8+moonInk*metal*.35*max(0.,dot(m,moonward))*moonAt(w,.08);
+        c+=metal*vec3(.010,.011,.012);
         gl_FragColor=vec4(c,1.);
       }`})
 }
@@ -204,16 +211,16 @@ export function pane(kit:Kit,o:PaneOptions):Pane{
   const own=!(o.picture instanceof Texture)
   let map=textured(o.picture)
   const image=map.image as {width:number,height:number}|undefined
-  const w=o.w??3.2,h=o.h??(image?.width?w*image.height/image.width:1.8),d=o.depth??.05
+  const w=o.w??3.2,h=o.h??(image?.width?w*image.height/image.width:1.8),d=o.depth??.05,rim=(o.inset??.026)*2,W=w+rim,H=h+rim
   const root=new Group(),state={value:[1,0,0,1]},painted={value:2},self={value:-1}
-  const glass=new Mesh(slab(w,h,d),new ShaderMaterial({
-    uniforms:{...lighting(kit.lights,kit.air),map:{value:map},size:{value:new Vector3(w,h,d)},raw:{value:o.raw?1:0},clear1:{value:o.clear?1:0},state,painted,self},
+  const glass=new Mesh(slab(W,H,d),new ShaderMaterial({
+    uniforms:{...lighting(kit.lights,kit.air),map:{value:map},size:{value:new Vector3(W,H,d)},pic:{value:[w,h]},raw:{value:o.raw?1:0},clear1:{value:o.clear?1:0},state,painted,self},
     vertexShader:glassVertex,fragmentShader:glassFragment,transparent:!!o.clear,
     ...(o.clear?{blending:CustomBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneMinusSrcAlphaFactor}:{blending:NoBlending})
   }))
   root.add(glass)
   let stand:Mesh|undefined
-  if((o.stand??'rods')==='rods'){stand=new Mesh(rods(w,h,d,o.height??1.55),brass(kit));root.add(stand)}
+  if((o.stand??'rods')==='rods'){stand=new Mesh(rods(W,H,d,o.height??1.55),brass(kit));root.add(stand)}
   const panel:Panel={object:glass,w,h,power:1,picture:map,raw:o.raw}
   const forget=kit.lights.add(panel)
   glass.onBeforeRender=()=>{self.value=kit.lights.places.get(panel)??-1}

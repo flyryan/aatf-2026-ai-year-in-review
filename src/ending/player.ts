@@ -8,6 +8,8 @@ import {Ending,Alone} from './reel.ts'
 //   ending.html?film          the whole film with the ending behind it
 //   …&capture                 window.capture(t,w,h,low) and window.shown()
 const asked=new URLSearchParams(location.search),only=asked.get('only') as StationId|null,whole=asked.has('film')
+// The hall by itself, to look at the materials.
+if((only as string)==='look')Object.assign(at,{look:0}),Object.assign(lasts,{look:24})
 if(only&&!(only in at))throw Error('No such station: '+only)
 const length=only?lasts[only]:whole?start+duration:duration,first=whole?0:start
 const rail=document.getElementById('position') as HTMLInputElement
@@ -19,11 +21,11 @@ player({
     if(only){
       const film=new Alone(canvas,only,at[only])
       await film.load(lasts[only])
-      Object.assign(window,{shown:()=>film.shown})
+      Object.assign(window,{shown:()=>film.shown,film})
       return film
     }
     const film=await Ending.load(canvas)
-    Object.assign(window,{shown:()=>film.shown,credits:landing})
+    Object.assign(window,{shown:()=>film.shown,credits:landing,film})
     return {
       resize:(w,h)=>film.resize(w,h),prepare:()=>film.prepare(),prepareNext:t=>film.prepareNext(t+first),
       frameAt:(t,low=false)=>film.frameAt(Math.max(0,t)+first,low)

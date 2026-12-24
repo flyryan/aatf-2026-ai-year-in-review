@@ -15,6 +15,7 @@ import {Lens,type Look} from './world/lens.ts'
 import {Hall} from './world/hall.ts'
 import {Dust} from './world/dust.ts'
 import {line,type Line} from './world/line.ts'
+import {lift} from './world/type.ts'
 
 const ids=stations.map(([id])=>id)
 const soft=(x:number)=>{const t=sat(x);return t*t*t*(t*(t*6-15)+10)}
@@ -39,6 +40,8 @@ export interface Host{
 export class Credits{
   readonly renderer:WebGLRenderer
   readonly camera=new PerspectiveCamera(40,1,.05,260)
+  // Sees every layer, for compiling and first draws.
+  private readonly probe=new PerspectiveCamera(40,1,.05,260)
   readonly scene=new Scene()
   readonly lights=new Lights()
   readonly air=air()
@@ -64,12 +67,13 @@ export class Credits{
     this.lens=new Lens(r,this.lights,this.air,master)
     this.hall=new Hall(this.lights,this.air);this.dust=new Dust(this.lights,this.air)
     this.scene.add(this.hall.group,this.dust.points)
-    this.camera.layers.enable(1)
+    this.camera.layers.enable(1);this.probe.layers.enableAll()
     this.kit={renderer:r,camera:this.camera,lights:this.lights,air:this.air,
-      picture:path=>this.picture(path),texture:path=>this.texture(path),film:(s,w,h)=>this.film(s,w,h)}
+      picture:path=>this.picture(path),texture:path=>this.texture(path),
+      mirror:{picture:this.hall.target.texture,depth:this.hall.target.depthTexture!,from:this.hall.from,wanted:false},film:(s,w,h)=>this.film(s,w,h)}
     const m=new Matrix4()
-    this.places=ids.map(id=>{
-      const place:Place={id,matrix:only?new Matrix4():m.clone(),ready:false},[x,z,turn]=leads[id]
+    this.places=[...ids,...only&&!ids.includes(only)?[only]:[]].map(id=>{
+      const place:Place={id,matrix:only?new Matrix4():m.clone(),ready:false},[x,z,turn]=leads[id]??[0,0,0]
       m.multiply(new Matrix4().makeRotationY(turn).setPosition(x,0,z))
       return place
     })
@@ -113,7 +117,11 @@ export class Credits{
   }
   // The hall itself, once.
   private *hang():Generator<Step>{
-    const r=this.renderer,views=[[this.scene,this.camera,this.lens.stage],this.lights.view,...this.lens.views] as const
+    // Type on a canvas is painted once: its typefaces have to be here before.
+    let typed=false
+    Promise.all(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Work','700 40px Caveat','500 40px Newsreader'].map(f=>document.fonts.load(f))).finally(()=>{typed=true})
+    while(!typed)yield 'wait'
+    const r=this.renderer,views=[[this.scene,this.probe,this.lens.stage],this.lights.view,...this.lens.views] as const
     yield* compile(r,views);yield* proof(r,views)
     this.set=true
   }
@@ -132,7 +140,8 @@ export class Credits{
         s=one(this.kit);yield 'work'
         yield* s.prepare()
         s.group.matrixAutoUpdate=false;s.group.matrix.copy(p.matrix)
-        const view=[s.group as unknown as Scene,this.camera,this.lens.stage] as const
+        lift(s.group)
+        const view=[s.group as unknown as Scene,this.probe,this.lens.stage] as const
         yield* compile(this.renderer,[view]);yield* proof(this.renderer,[view])
         s.group.visible=false;this.scene.add(s.group);p.station=s;p.ready=true
         this.host.arrived()
@@ -143,7 +152,7 @@ export class Credits{
   private span({id,station:s}:Place){return [at[id]-(s?.early??over),at[id]+lasts[id]+(s?.late??over)] as const}
   private wanted(time:number){
     if(this.only)return this.places.filter(p=>p.id===this.only)
-    return this.places.filter(p=>{const [a,b]=this.span(p);return time>a-lead&&time<b+.5})
+    return this.places.filter(p=>{const [a,b]=this.span(p);return time>a-lead&&time<b+2})
   }
   private drop(p:Place){
     p.steps=undefined;p.ready=false
@@ -193,10 +202,12 @@ export class Credits{
       const mid=(k:number,x:number,y:number)=>{const m=p.clone().lerp(q,k);return [m.x+x,Math.max(.03,mix(p.y,q.y,k)*.2+y),m.z] as const}
       const sway=Math.min(1.1,far*.09)
       l=line(this.kit,{points:[p.toArray(),mid(.18,sway*.5,.10),mid(.4,-sway,.05),mid(.62,sway*.8,.07),mid(.84,-sway*.3,.05),q.toArray()],seed:ids.indexOf(a.id)+3})
-      this.links.set(a.id,l);this.scene.add(l.root)
+      lift(l.root);this.links.set(a.id,l);this.scene.add(l.root)
     }
     const t0=at[a.id]+(from.from??lasts[a.id]-2),t1=at[b.id]+(to.until??0),k=sat((time-t0)/Math.max(.1,t1-t0)),run=k*k*(3-2*k)*.6+k*.4
-    l.set(l.length*run,0,1)
+    // Into a place without a floor it does not stay behind: its tail comes along.
+    const tail=(b.station!.hall?.(this.frame(b.id,t1,false))??1)<.02?soft((time-t1+1.1)/1.5):0
+    l.set(l.length*run,l.length*tail,0,1)
     if(k>0&&k<1)this.lights.spark(l.at(l.length*run),[1.4,.16,.06],.55)
   }
   frameAt(time:number,low=false){
@@ -213,7 +224,7 @@ export class Credits{
   }
   private draw(time:number,low:boolean){
     const {camera:c,renderer:r,lights,air:a,hall,scene}=this
-    a.now.value=time+100;lights.clear();r.info.reset()
+    a.now.value=time+100;lights.clear();this.kit.mirror.wanted=false;r.info.reset()
     const on=this.places.filter(p=>{
       const [from,to]=this.span(p),here=p.ready&&(this.only?p.id===this.only:time>=from&&time<to)
       if(p.station)p.station.group.visible=here
@@ -221,10 +232,13 @@ export class Credits{
     })
     for(const p of on)p.station!.update(this.frame(p.id,time,low))
     for(const l of this.links.values())l.root.visible=false
-    on.forEach((p,i)=>{const next=on[i+1];if(next&&ids.indexOf(next.id)===ids.indexOf(p.id)+1)this.lead(p,next,time)})
+    if(!this.only)this.places.forEach((p,i)=>{
+      const next=this.places[i+1]
+      if(p.ready&&next?.ready&&time>at[next.id]-lasts[p.id]&&time<at[next.id]+Math.max(p.station!.late??over,(next.station!.red?.until??0)+.5))this.lead(p,next,time)
+    })
     // Whose camera it is. Around a boundary it goes from one to the other.
     let index=Math.max(0,ids.findLastIndex(id=>time>=at[id]))
-    if(this.only)index=ids.indexOf(this.only)
+    if(this.only)index=this.places.findIndex(p=>p.id===this.only)
     const here=this.places[index],before=this.places[index-1],after=this.places[index+1]
     let look:ReturnType<Credits['seen']>|undefined
     const take=(p:Place|undefined)=>p?.ready?this.seen(p,this.frame(p.id,time,low)):undefined
@@ -244,13 +258,17 @@ export class Credits{
     c.updateProjectionMatrix();c.updateMatrixWorld()
     a.eye.value.copy(c.position);a.reach.value=Math.tan(c.fov*Math.PI/360)
     const shown=sat(look.hall)
-    const lens:Look={focus:look.focus,aperture:.034*look.blur,widest:.024,bloom:.42,grain:1,edge:.62,split:1,haze:.05*shown,plain:look.plain}
-    a.sharp.value.set(lens.focus,lens.aperture)
+    const lens:Look={focus:look.focus,aperture:.034*look.blur**2.2,widest:.024,bloom:.42,grain:1,edge:.62,split:1,haze:.052*shown,plain:look.plain}
+    a.sharp.value.set(lens.focus,lens.aperture);a.widest.value=lens.widest;a.span.value.set(c.near,c.far)
     hall.follow(c.position,shown);this.dust.set(shown*(1-look.plain))
     scene.updateMatrixWorld()
     lights.expose(r,c.position)
-    hall.reflect(r,scene,c)
+    hall.reflect(r,scene,c,this.kit.mirror.wanted)
     r.setRenderTarget(this.lens.stage);r.render(scene,c)
+    // Once more, only what belongs after the lens.
+    a.veil.value=1;a.behind.value=this.lens.stage.depthTexture;c.layers.set(3)
+    r.setRenderTarget(this.lens.type);r.setClearColor(0,0);r.clear();r.autoClear=false;r.render(scene,c);r.autoClear=true;r.setClearColor(0,1)
+    a.veil.value=0;a.behind.value=null;c.layers.set(0);c.layers.enable(1)
     this.lens.finish(lens,c,Math.round(time*24)%997)
   }
   dispose(){
