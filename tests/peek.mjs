@@ -52,9 +52,10 @@ test('the picture follows the pointer and stops at the margins',()=>{
 })
 
 test('the pictures were drawn for a film of this length',()=>{
-  assert.equal(length,chapters+extra+lead,again)
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,again)
+  near(length,chapters+extra+lead)
   const page=readFileSync('december.html','utf8')
-  assert.equal(length,Number(page.match(/id="position"[^>]+max="(\d+)"/)[1])+extra+lead,again)
+  near(length,Number(page.match(/id="position"[^>]+max="([\d.]+)"/)[1])+extra+lead)
 })
 
 test('every sheet is there, holds all of its pictures and can be served',async()=>{
