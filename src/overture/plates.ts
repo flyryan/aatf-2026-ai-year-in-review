@@ -1,7 +1,8 @@
+import {guard} from './kept.ts'
 // Browsers are free to discard a WebP decode long before its scene.
 // Decode only the next set, one plate at a time, outside the draw call.
 // Unprepared frames, seeks and offline exports always have the original.
-const prepared=new WeakMap<HTMLImageElement,ImageBitmap>()
+let prepared=new WeakMap<HTMLImageElement,ImageBitmap>()
 export const source=(image:HTMLImageElement)=>prepared.get(image)??image
 
 type Span=readonly [start:number,end:number,...images:HTMLImageElement[]]
@@ -11,21 +12,34 @@ async function decode(image:HTMLImageElement){
   return createImageBitmap(image)
 }
 
+// A lost graphics process empties every bitmap at once. The scenes go on from
+// their files, and nothing new is prepared before the next process is there.
+let heard=false,away=false,losses=0
+function listen(){
+  if(heard)return
+  heard=true
+  guard(()=>{prepared=new WeakMap();away=true;losses++},()=>{away=false})
+}
+
 export function ahead(spans:readonly Span[],load=decode){
+  listen()
   const jobs=spans.flatMap(([start,end,...images])=>images.map((image,i)=>{
     const begin=start-3+i*.31
-    let pending:Promise<ImageBitmap>|undefined
+    let pending:Promise<ImageBitmap>|undefined,seen=losses
     return (t:number)=>{
-      if(t<begin||t>=end){
+      if(t<begin||t>=end||seen!==losses){
+        seen=losses
         if(pending){
+          // After a loss its bitmap is no longer on the list.
+          pending.then(b=>b.close(),()=>{})
           pending=undefined
           prepared.get(image)?.close()
           prepared.delete(image)
         }
-      }else if(!pending&&image.src!==''&&t<start-.45){
+      }else if(!pending&&!away&&image.src!==''&&t<start-.45){
         const job=pending=load(image)
         job.then(bitmap=>{
-          if(pending!==job){bitmap.close();return}
+          if(pending!==job||seen!==losses){bitmap.close();return}
           // The shot before may still be showing a copy of its own.
           prepared.get(image)?.close()
           prepared.set(image,bitmap)
