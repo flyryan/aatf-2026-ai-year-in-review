@@ -9,7 +9,7 @@ const plan=readFileSync(new URL('../public/ending/pool/plan.bin',import.meta.url
 let ink=0
 const stroke=(name,args)=>{for(const x of [name,...args])for(const c of typeof x==='number'?x.toFixed(3):typeof x==='string'?x:'')ink=Math.imul(ink^c.charCodeAt(0),16777619)}
 const canvas=()=>{
-  const c={width:300,height:150,texts:[]},pen=new Proxy({canvas:c,fillText(text){c.texts.push(text)},measureText:s=>({width:s.length*50}),
+  const c={width:300,height:150,texts:[],addEventListener(){}},pen=new Proxy({canvas:c,fillText(text){c.texts.push(text)},measureText:s=>({width:s.length*50}),
     getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})},
   {get:(o,k)=>k in o?o[k]:(...a)=>{stroke(k,a);return{addColorStop(...a){stroke('stop',a)}}},set:(o,k,v)=>{stroke(k,[v]);o[k]=v;return true}})
   c.getContext=()=>pen
@@ -48,7 +48,7 @@ function kit(){
   let target=null
   const clear=new T.Color(0x081929)
   const renderer={autoClear:true,domElement:{width:1753,height:1315},state:{bindTexture(){}},properties:{get:()=>({})},getContext:()=>nothing,capabilities:{getMaxAnisotropy:()=>8},
-    info:{programs:[]},initRenderTarget(){},compile(){},clearDepth(){seen.push(['depth'])},
+    info:{programs:[]},initRenderTarget(){},initTexture(){},compile(){},clearDepth(){seen.push(['depth'])},
     getClearColor:c=>c.copy(clear),getClearAlpha:()=>1,setClearColor(c){clear.set(c)},
     getRenderTarget:()=>target,setRenderTarget(t){target=t},
     render(scene,camera){scene.updateMatrixWorld(true);seen.push([target?name(target.texture)+' '+target.scissorTest+' '+target.scissor.toArray():'screen',camera.projectionMatrix.toArray(),camera.matrixWorld.toArray(),renderer.autoClear,...drawn(scene)])}}
@@ -174,6 +174,17 @@ test('nothing stays on the graphics card',async()=>{
   assert.ok(held.size>40)
   s.dispose()
   assert.deepEqual([...held.values()],[]);assert.equal(s.group.children.length,0)
+})
+test('his paintings are unpacked before he appears, one use a picture, and given back',async()=>{
+  const s=await build(),before=globalThis.createImageBitmap,open=new Set(),size=shapes[0],{flight}=s
+  globalThis.createImageBitmap=async()=>{const b={width:64,height:32,close(){open.delete(b)}};open.add(b);return b}
+  try{
+    const play=async(from,to)=>{for(let t=from;t<to;t+=.05){const was=flight.warmed;s.update(frame(t,size));assert.ok(flight.warmed-was<=1,'one a picture');await new Promise(go=>setTimeout(go,0))}}
+    await play(13,17.4);assert.equal(open.size,4);assert.equal(flight.warmed,6)
+    await play(31,31.8);assert.equal(open.size,0)
+    await play(16,17);assert.equal(open.size,4);s.update(frame(5,size));assert.equal(open.size,0)
+    await play(16,17);s.dispose();assert.equal(open.size,0)
+  }finally{globalThis.createImageBitmap=before}
 })
 test('whoever jumps on while it is being built gets everything back',async()=>{
   const whole=make(kit());let all=0

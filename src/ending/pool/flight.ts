@@ -16,6 +16,7 @@ import {blendMaterial,outline,standin,tubes,type Blend} from './blend.ts'
 import {strokeUniforms} from './lines.ts'
 import {crossing,deep,motes} from './sea.ts'
 import {lamps} from './lamps.ts'
+import {ahead,source} from '../../overture/plates.ts'
 import {Figure} from './figure.ts'
 import {railing} from './rail.ts'
 import {spray} from './spray.ts'
@@ -80,6 +81,8 @@ export class Flight{
   private main=new T.WebGLRenderTarget(4,4,{samples:4,type:T.UnsignedByteType})
   private back=new T.WebGLRenderTarget(4,4,{depthBuffer:false})
   private figure=new Figure()
+  private unpack:(t:number)=>void
+  private warmed=0
   private rail=railing()
   private spray=spray()
   private dome
@@ -107,6 +110,21 @@ export class Flight{
     this.look={scene:{value:null as T.Texture|null},dry:{value:null as T.Texture|null},seconds:{value:0},flow:{value:0},ratio:{value:1}}
     this.filmScene=scene(quad(this.dome,dome),...this.rail.meshes,...this.figure.meshes,this.spray.mesh)
     this.crossScene=scene(quad(this.look,crossing))
+    this.unpack=ahead([[3,4,plates.witness,plates.paw,plates.coat,plates.portrait]])
+  }
+  // Browsers throw away unpacked paintings. Skunky's four are unpacked again well
+  // before he appears, and each of them and both his sheets are used once, all in
+  // pictures of their own: otherwise his first one would take ten times as long.
+  warm(t:number){
+    const near=t>14.2&&t<beats.dark,{plates:{witness,paw,coat,portrait},w,h}=this,all=[witness,paw,coat,portrait]
+    this.unpack(near?2*sat((t-14.2)/2.4):9)
+    if(!near)this.warmed=0
+    else if(t<22.3&&this.warmed<6&&all.every(x=>source(x)!==x)){
+      const k=this.warmed++
+      if(k<4){this.figure.touch(source(all[k]));return}
+      const film=filmTime(k<5?22.6:26.2,w/h)
+      this.figure.paint(ascent(w,h,film),1,film,film,this.plates);this.r.initTexture(this.figure.sheet)
+    }
   }
   // Everything the flight needs, one small thing for each step.
   *prepare(first:HTMLImageElement,full:T.WebGLRenderTarget):Generator<Step>{
@@ -371,6 +389,7 @@ export class Flight{
     u.film.value.copy(eye.matrixWorldInverse).premultiply(new T.Matrix4().makeScale(unit,unit,unit))
   }
   dispose(){
+    this.unpack(9)
     const own:T.Object3D[]=[this.plan,this.room,this.sea,this.motes,this.card,...this.lamps?[this.lamps.mesh]:[]]
     for(const o of own)o.removeFromParent()
     this.world.traverse(o=>{if(o instanceof T.InstancedMesh)o.dispose()})

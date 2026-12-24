@@ -214,6 +214,7 @@ class Pool implements Station{
     this.u.ratio.value=w/h
     this.pane.visible=this.sink.visible=false
     if(t>11.6&&gone>0){flight.resize(w,h);this.dive(f)}
+    if(!f.low)flight.warm(t)
     if(above)this.shore(f)
     flight.lights.visible=t>beats.loose-.3
     if(flight.lights.visible)flight.light(t,w,h)

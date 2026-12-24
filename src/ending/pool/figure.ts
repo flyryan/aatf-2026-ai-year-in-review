@@ -42,6 +42,8 @@ export class Figure{
     return m
   }
   get maps(){return this.sheets.map(s=>s.map)}
+  get sheet(){return this.map.value}
+  touch(picture:CanvasImageSource){const {c}=this.sheets[0];c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(picture,0,0,1,1)}
   measure(w:number,h:number){
     const most=[[1,1,0],[1,1,0]]
     for(let t=22.4;t<=31.7;t+=.05){
