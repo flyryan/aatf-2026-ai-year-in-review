@@ -31,7 +31,8 @@ export class Place{
   move(o:Object3D,edit?:(fragment:string)=>string){
     o.traverse(p=>{
       const m=(p as Mesh).material as ShaderMaterial|undefined
-      if(!m?.isShaderMaterial||this.known.has(m))return
+      // What only draws a shadow already thinks in the hall's metres.
+      if(!m?.isShaderMaterial||!m.allowOverride||this.known.has(m))return
       this.known.add(m)
       const eye='(outOf*vec4(cameraPosition,1.)).xyz'
       const swap=(s:string)=>s.replace(/\bmodelMatrix\b/g,'(outOf*modelMatrix)').replace(/\bviewMatrix\b/g,'(viewMatrix*into)')

@@ -1,6 +1,6 @@
 // The finished shot of this station beside the film's own frame, and the monitor
 // close up. Film, station, difference four times enlarged:
-//   python3 working/opus/far.py . --as SNOW --gpu --bring working/ending/build/snow -- node art/ending/snow/compare.mjs
+//   node art/ending/snow/compare.mjs
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
 import sharp from 'sharp'

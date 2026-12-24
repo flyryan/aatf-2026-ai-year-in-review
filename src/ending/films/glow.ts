@@ -32,7 +32,7 @@ float run(float age){age=max(age,0.);return age*(1.05+.17*age);}
 // us, and closes to a single line at the end.
 float open(float s){return (1.+.55*smoothstep(.6,3.8,s))*(1.-smoothstep(whole-6.,whole-.2,s));}
 // The last of it goes out before the second title stands across its way.
-float over(float t){return 1.-smoothstep(14.9,15.9,t);}
+float over(float t){return 1.-smoothstep(16.5,17.5,t);}
 vec3 stand(float s,float pitch,float side){
   vec3 p=along(s),l=liftAt(s),r=normalize(cross(l,along(s+.05)-along(s-.05))+vec3(0.,1e-6,0.));
   float o=open(s);
@@ -119,7 +119,7 @@ function staves(clock:Clock){
       vec3 p=stand(s,row.x,row.y),q=stand(min(s+.05,whole),row.x,row.y)-stand(s-.05,row.x,row.y),v=eyeAt()-p;
       float wide=max(.0032,length(v)*.0011);
       p+=normalize(cross(v,q))*position.y*wide;y=position.y;
-      dim=came*.0045/wide*(1.-smoothstep(13.6,15.4,t)*(1.-smoothstep(whole-3.,whole,s)))*over(t);
+      dim=came*.0045/wide*(1.-smoothstep(15.2,17.,t)*(1.-smoothstep(whole-3.,whole,s)))*over(t);
       gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
     }`,
     fragmentShader:`uniform float show;uniform float whole;varying float y;varying float s;varying float dim;void main(){
@@ -294,7 +294,7 @@ export class Leaving{
       fragmentShader:'varying float life;varying float y;void main(){float a=exp(-y*y*5.)*(1.-y*y);gl_FragColor=vec4(vec3(1.,.60,.20)*a*life*1.15,1.);}'}))
     this.root.add(spark,trail);for(const o of this.root.children){o.frustumCulled=false;o.renderOrder=7}
   }
-  update(t:number,h:number){this.root.visible=t>26.8;this.u.t.value=t;this.u.high.value=h}
+  update(t:number,h:number){this.root.visible=t>36.4;this.u.t.value=t;this.u.high.value=h}
   dispose(){for(const o of this.root.children as Mesh<BufferGeometry,ShaderMaterial>[]){o.geometry.dispose();o.material.dispose()}}
 }
 

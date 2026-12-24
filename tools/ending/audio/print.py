@@ -26,18 +26,22 @@ import time as wall
 import numpy as np
 from scipy import ndimage, signal
 
-from stage import (art, at, keep, fetch, beat, duration, frames, gain, lasts, load, loudness, scene, parts, post, pre, put, ramp, root, save, sr, total, work, read, curve)
+from stage import (art, at, keep, fetch, duration, frames, gain, halt, lasts, load, loudness, scene, parts, post, pre, put, ramp, root, save, sr, total, work, read, curve)
 
 SECTIONS = list(at)
 # How loud each section is, in LUFS over its own length. The film sits between
 # -18 and -14.8. The landing is measured without December's bars.
-TARGET = {"landing": -28.5, "open": -25.5, "snow": -21, "pool": -19, "swirl": -18.5, "music": -19, "films": -21.5, "year": -15.5, "names": -17.2, "dawn": -30}
-DIVE = scene("pool")["under"]
+TARGET = {"landing": -28.5, "open": -25.5, "snow": -21, "pool": -19, "swirl": -18.5, "music": -19, "films": -21.5, "year": -15.8, "names": -17.2, "dawn": -30}
+POOL, YEAR = scene("pool"), scene("year")
+DIVE = POOL["under"]
 # Hands on the faders, seconds of the station and decibels.
 RIDE = {
     "open": [(0, 0), (16, 1)],
     "snow": [(0, 0), (19, -1), (22.4, 0), (25.6, 1), (32, 0)],
-    "pool": [(0, 1), (10, 1.5), (DIVE-.1, 1), (DIVE+.6, -5), (DIVE+2.9, -2.5), (17.4, 0), (19.3, 2.5), (22, 1), (24.8, .5), (25.15, -.5), (32, 1)],
+    "pool": [(0, 1), (DIVE-2.5, 1.5), (DIVE-.1, 1), (DIVE+.6, -5), (DIVE+2.9, -2.5), (POOL["fly"], 0), (POOL["film"]-.2, 2.5), (POOL["line"]-.4, 1),
+             (POOL["out"]-.4, .5), (POOL["out"]-.05, -.5), (lasts["pool"], 1)],
+    # A little more every day, and the summit no louder than December ever was.
+    "year": [(0, 0), (YEAR["clear"], 0), (YEAR["days"][0], -2), (YEAR["days"][3], 0), (YEAR["days"][5], .8), (YEAR["made"]-.5, 0), (YEAR["made"], -1.1), (YEAR["pull"], -1.1), (YEAR["lift"], 0), (lasts["year"], 0)],
 }
 CEILING = .76
 
@@ -104,8 +108,9 @@ def speaker(x):
     y = mid+(y-mid)*(1-u)
     pressed = np.tanh(3.2*y)/3.2*1.25
     y = y*(1-.6*u)+pressed*.6*u
-    level = np.interp(t, (-2, .2, 2.4, 5.2, 7.2, 9.4, 10.8), (0, 0, -3, -8, -12, -24, -70))
-    level[t > 10.8] = -120
+    # He moves away from it, and we go with him.
+    level = np.interp(t, (-2, .2, 2.4, 5.2, 7.6, 9.6, 11.), (0, 0, -3, -8, -12, -24, -70))
+    level[t > 11.] = -120
     y = y*gain(level)[:, None]
     from acoustics import air
     box = np.zeros((frames(16), 2))
@@ -172,7 +177,7 @@ def july():
 def astra_cut():
     """Astra's own recording, cut on its bars where the pane cuts its film."""
     o = at["films"]
-    cuts = [(0, 5.6, 0), (5.6, 8., 10.4), (8., 9.6, 16.), (9.6, 11.2, 28.8), (11.2, 16., 44.8)]
+    cuts = [(c["from"], c["until"], c["from"]+c["shift"]) for c in scene("films")["cuts"]]
     stems = {}
     for name in ("Music", "Places"):
         x = read(root/f"public/astra/{name}.flac", 2)
@@ -188,6 +193,19 @@ def astra_cut():
             lay(out, o+a-(source-i0/sr), piece)
         stems[name] = out
     return stems
+
+
+def hold(x):
+    """Somebody presses pause. The music stops there and then, its hall too, and
+    after the next click it goes on with exactly the sample that was missing."""
+    stop, go = halt()
+    i, j, edge = frames(pre+stop), frames(pre+go), frames(.004)
+    out = x.copy()
+    out[i:j] = 0
+    out[j:] = x[i:i+len(x)-j]
+    out[i-edge:i] *= np.linspace(1, 0, edge)[:, None]**2
+    out[j:j+edge] *= np.linspace(0, 1, edge)[:, None]**.5
+    return out
 
 
 def limiter(x):
@@ -217,7 +235,8 @@ def mix():
         if name == "year":
             # The players stop together, and the hall needs a moment longer. The
             # line alone is still there when nobody breathes.
-            a, b = at[name]+22., at[name]+22.8
+            b = at[name]+YEAR["lift"]
+            a = b-.8
             hush = np.interp(seconds(), (a, a+.1, a+.45, b-.01, b+.01), (0, -3, -9, -15, 0))
             hush[seconds() > b+.01] = 0
             hush = gain(hush)[:, None].astype("f4")
@@ -232,16 +251,19 @@ def mix():
         elif name == "films":
             # Astra's cut keeps its level. The players sit under it, then lead.
             t = seconds()-at[name]
-            x = x*gain(TARGET[name]+1-loudness(window(x, name)[frames(16):])[0])*gain(np.interp(t, (-4, 15, 16.2), (-5, -5, 0)))[:, None]+extra["films"]
+            town = scene(name)["write"][0]
+            x = x*gain(TARGET[name]+1-loudness(window(x, name)[frames(town):])[0])*gain(np.interp(t, (-4, town-1, town+.2), (-5, -5, 0)))[:, None]+extra["films"]
             trims[name] = 0.
         else:
             trims[name] = TARGET[name]-loudness(window(x, name))[0]
             x = x*gain(trims[name])
         if name in RIDE:
             x = x*ride(RIDE[name], at[name])
+        if name == "swirl":
+            x = hold(x)
         under[name] = x
     # At the summit the hall is wider than the film has been before.
-    a = at["year"]+15.9
+    a = at["year"]+YEAR["made"]-.1
     open_ = ramp(seconds(), a, a+.1)*(1-ramp(seconds(), a+6., a+6.3))
     mid = under["year"].mean(axis=1, keepdims=True)
     under["year"] = (mid+(under["year"]-mid)*(1+.3*open_[:, None])).astype("f4")
@@ -254,7 +276,7 @@ def mix():
         music += x
     fx = fetch("effects")+astra["Places"]
     p = at["pool"]
-    music = underwater(music, p+DIVE, p+22.4, p+24.1, p+25.2)
+    music = underwater(music, p+DIVE, p+POOL["line"], p+POOL["eyes"], p+POOL["out"])
     # The dive and the splash are at the lens. Only the world behind it is muffled.
     print({k: round(float(v), 1) for k, v in trims.items()})
     whole = music+fx
@@ -341,13 +363,26 @@ def cues():
     return instruments, log
 
 
+def small(name="Handles"):
+    """The print for the journey to the machine that joins it to December. A
+    sixteenth bit and its dither lie far below what the encoder leaves."""
+    x = load(name).astype(float)
+    a, b = np.random.default_rng(16).random((2, *x.shape))
+    x += (a-b)/32768
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(sr), "-ac", "2", "-i", "-", "-c:a", "flac", "-compression_level", "8", str(work/f"{name}.flac")],
+                   input=np.clip(np.round(x*32767), -32768, 32767).astype("<i2").tobytes(), check=True)
+
+
 def encode(name="Ending"):
     credit = (root/"art/opus/credit.txt").read_text().strip()
     # The film's sound is made with this copy. The web join only finds its packets again with the same one.
     tool = root/"working/ffmpeg-9.0.2"
+    if not tool.exists():
+        return small()
+    x = cut(load("Handles")).astype("<f4").tobytes()
     env = dict(os.environ, DYLD_FALLBACK_LIBRARY_PATH=str(tool/"lib"))
-    subprocess.run([str(tool/"bin/ffmpeg"), "-y", "-nostdin", "-v", "error", "-i", str(work/f"{name}.wav"), "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "128k",
-                    "-movflags", "+faststart", "-metadata", "comment="+credit, str(work/f"{name}.m4a")], check=True, env=env)
+    subprocess.run([str(tool/"bin/ffmpeg"), "-y", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "-", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "128k",
+                    "-movflags", "+faststart", "-metadata", "comment="+credit, str(work/f"{name}.m4a")], input=x, check=True, env=env)
 
 
 def main():
@@ -356,7 +391,7 @@ def main():
     names = [a for a in sys.argv[1:] if not a.startswith("-")]
     if "--mix-only" not in sys.argv:
         todo = names or ([] if "--effects" in sys.argv else SECTIONS)
-        with ProcessPoolExecutor(5) as pool:
+        with ProcessPoolExecutor(max(5, min(11, os.cpu_count()//3))) as pool:
             jobs = [pool.submit(play, n) for n in sorted(todo, key=lambda n: -lasts[n])]
             if "--effects" in sys.argv or not names:
                 jobs.append(pool.submit(effects))

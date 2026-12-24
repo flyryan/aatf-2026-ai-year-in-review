@@ -19,8 +19,9 @@ const waves='<svg viewBox="0 0 48 32" aria-hidden="true" stroke="currentColor" s
 const house='<svg viewBox="0 0 48 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 29q21-9 42 0M13 24V13.5l11-9.5 11 9.5V24M20 22v-7h8v7"/></svg>'
 const away='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M9 6h9v9"/></svg>'
 const scored='How Astra scored its film',built='How Claude built its town'
-// When each film stands in its own light, on the clock of the credits.
-const stands=[['listen',scored,waves,at.films+5,at.films+14.2],['town',built,house,at.films+16.6,at.films+lasts.films-.6]] as const
+// While each film's page is open beside it, and Claude's until its town is left.
+// On the clock of the credits.
+const stands=[['listen',scored,waves,at.films+5,at.films+14.6],['town',built,house,at.films+17.8,at.films+lasts.films-.6]] as const
 
 export function after(film:Film,{length,credits,part='credits'}:{length:number,credits:number,part?:'landing'|'credits'}){
   const page=document.body,theater=document.getElementById('theater')!,screen=document.getElementById('screen')!

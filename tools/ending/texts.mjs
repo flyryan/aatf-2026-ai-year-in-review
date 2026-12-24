@@ -1,10 +1,12 @@
 // Is one text ever written through another? Every piece of type and handwriting of the
 // credits is drawn by itself, small, and laid over all the others of that moment.
-//   node --experimental-strip-types tools/ending/texts.mjs 0:243.2 --size 1920x1080 [--rate 20]
+//   node tools/ending/texts.mjs [41:53|snow] --size 1920x1080 [--rate 20]
+// Seconds of the credits, all of them if none are given.
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
+import {part,landing,place} from './place.mjs'
 const args=process.argv.slice(2),get=(n,d)=>args.includes('--'+n)?args[args.indexOf('--'+n)+1]:d
-const [w,h]=get('size','1920x1080').split('x').map(Number),rate=Number(get('rate',20)),[from,to]=args[0].split(':').map(Number)
+const [w,h]=get('size','1920x1080').split('x').map(Number),rate=Number(get('rate',20)),[from,to]=part(args[0],landing)
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu']})
@@ -45,5 +47,5 @@ try{
   },{w,h,rate,from,to})
   console.log(pieces+' pieces of type')
   console.log(rows.length?'Laid over one another, seconds of the credits:':'No text lies over another')
-  for(const [k,x] of rows)console.log(k+'  '+x.from.toFixed(2)+' to '+x.to.toFixed(2)+', most at '+x.when.toFixed(2)+': '+x.most)
+  for(const [k,x] of rows)console.log(k+'  '+x.from.toFixed(2)+' to '+x.to.toFixed(2)+', most at '+x.when.toFixed(2)+' ('+place(landing+x.when)+'): '+x.most)
 }finally{await browser.close();await server.close()}

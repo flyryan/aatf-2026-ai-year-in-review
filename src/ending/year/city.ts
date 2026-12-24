@@ -1,15 +1,16 @@
 import {cue} from './time.ts'
+import {all as whole,each,ending,made,seconds} from './numbers.ts'
 import book from '../../../art/ending/year/windows.json' with {type:'json'}
 
 // The year as a city at night. Twelve streets run into one round square, a
 // street for each month, December towards us. Every lit window is one daily
-// cover. Each cover later opens into the seconds of film of its own month, so
-// a house has two shapes: stacked covers first, small film windows after.
-export const {days,seconds}=book
+// cover. Later each cover breaks up into the seconds of film of its own month, and
+// they leave for the towers of the eight days.
+export const {days}=book
+export {seconds}
 // Film seconds where a new month begins, on the released film's clock. The
 // opening belongs to January.
 const begins=[0,124,163,201,270,406,530,612,705,905,1204,1572]
-export const opening=[32,84] as const
 export const centre=-54,square=28
 export const coverW=3.2,coverH=1.4
 // How far a sheet on a roof is tipped back.
@@ -21,17 +22,17 @@ export const near=['12-16','12-07','12-10','12-12','12-08','12-14']
 // Seen from above, clockwise. December's street points at the visitor.
 export const heading=(month:number)=>tau*(.25+(month+1)/12)
 
-export interface House{x:number,z:number,turn:number,h1:number,h2:number,month:number,w:number,d:number,order:number}
+export interface House{x:number,z:number,turn:number,h:number,month:number,w:number,d:number,order:number,empty:number}
 export interface City{
   count:number
-  // For each window: its cover (or its film second), the part of the cover it
-  // carries, and both places it has in the city.
-  ids:Float32Array      // second, cover, month, order in the year 0..1
+  // For each window: its cover, the part of the cover it carries, its place in
+  // the city, and its place in the tower of the day when this second was done.
+  ids:Float32Array      // second, cover, month, order in the film 0..1
   part:Float32Array     // u, v, width, height on the cover
   home:Float32Array     // x y z turn, as a piece of its cover
-  next:Float32Array     // x y z width, as a small film window
+  slot:Float32Array     // day, window of the tower, 1 if its picture stays there, 1 if it is of the ending
   seed:Float32Array
-  // When it lights up, when it opens, its place among the six large covers or
+  // When it lights up, when it leaves its house, its place among the six large covers or
   // -1, its place among December's covers or -1.
   when:Float32Array
   // The cover it turns over to while the address is read, and when.
@@ -45,7 +46,12 @@ export function random(seed:number){
 }
 export function build():City{
   const rand=random(2026)
-  const ids:number[]=[],part:number[]=[],home:number[]=[],next:number[]=[],seed:number[]=[],when:number[]=[],swap:number[]=[],houses:House[]=[]
+  const ids:number[]=[],part:number[]=[],home:number[]=[],places:number[]=[],seed:number[]=[],when:number[]=[],swap:number[]=[],houses:House[]=[]
+  // What a day added to the film arrives while the red line passes that day.
+  const flight=(second:number,p:number)=>{
+    const day=made.lengths.findIndex(l=>second<l),from=day?made.lengths[day-1]:0
+    return {day,leaves:cue.days[day]+cue.lands+cue.landing*(second-from)/(made.lengths[day]-from)+p*.1-cue.flies}
+  }
   // How far along the red line each street lies, 0 to 1.
   const way=route(),far=[0];for(let i=1;i<way.points.length;i++)far.push(far[i-1]+Math.hypot(way.points[i][0]-way.points[i-1][0],way.points[i][1]-way.points[i-1][1]))
   for(let m=0;m<12;m++){
@@ -84,18 +90,18 @@ export function build():City{
         ...door?front.filter((_,i)=>i%2===(side>0?0:1)).reverse().map(cover=>({cover,f:1})):[]]
         .map(({cover,f})=>{
           const c=covers.indexOf(cover),t0=from+Math.floor(c*(to-from)/covers.length),t1=from+Math.floor((c+1)*(to-from)/covers.length),k=t1-t0
-          const cols=k<2?1:k<7?2:3,rows=Math.ceil(k/cols),wide=cols===1?2.4:3.2/cols-.07,high=wide*9/16+.07
-          return {cover,c,f,t0,k,rows,wide,high}
+          const cols=k<2?1:k<7?2:3
+          return {cover,c,f,t0,k,rows:Math.ceil(k/cols)}
         })
-      const sum=(f:number,get:(q:typeof all[number])=>number)=>all.filter(q=>q.f===f).reduce((h,q)=>h+get(q),0)
-      const h1=Math.max(...[0,1].map(f=>sum(f,()=>coverH+.22))),h2=Math.max(...[0,1].map(f=>sum(f,q=>q.rows*q.high+.12)))
+      const h=Math.max(...[0,1].map(f=>all.filter(q=>q.f===f).length*(coverH+.22)))
       // Pictures hang from the roof down, what is dark is down in the street.
-      const base=m===11?.42:.45+.8*rand()**2,down1=[0,0,0],down2=[0,0,0],top1=h1+base,top2=Math.max(h1*.8,h2)+base
-      for(const {cover,c,f,t0,k,rows,wide,high} of all){
+      const base=m===11?.42:.45+.8*rand()**2,down=[0,0,0],top=h+base
+      let empty=0
+      for(const {cover,c,f,t0,k,rows} of all){
         const {fx,fz}=faces[f],up=f===2,out=up?0:deep/2+.09,cx=x+fx*out,cz=z+fz*out,turn=Math.atan2(fx,fz),ux=Math.cos(turn),uz=-Math.sin(turn)
         // Which way is up on this sheet, and the middle of its first row.
         const [vx,vy,vz]=up?[Math.sin(tip)*Math.sin(turn),Math.cos(tip),Math.sin(tip)*Math.cos(turn)]:[0,1,0]
-        const y1=up?top1+.14+vy*coverH/2:top1-.16-down1[f]-coverH/2,mid=(rows-1)/2,large=near.indexOf(days[cover]),own=c*.61803398875%1
+        const y1=up?top+.14+vy*coverH/2:top-.16-down[f]-coverH/2,large=near.indexOf(days[cover]),own=c*.61803398875%1
         // Within a street the covers trade places in a ring: each one stays on view
         // once. The six large ones stay where they are.
         const other=large>=0?cover:rest[(rest.indexOf(cover)+Math.floor(rest.length*.38))%rest.length]
@@ -105,22 +111,32 @@ export function build():City{
           const here=Math.floor((row+1)*k/rows)-Math.floor(row*k/rows)
           for(let col=0;col<here;col++,j++){
             const u=(col+.5)/here-.5,v=(row+.5)/rows,film=t0+j,p=[rand(),rand(),rand(),rand()]
-            ids.push(film,cover,m,film/seconds)
+            ids.push(film,cover,m,film/whole)
             part.push(col/here,row/rows,1/here,1/rows)
-            const lift=(.5-v)*coverH,lift2=(mid-row)*high
+            const lift=(.5-v)*coverH
             home.push(cx+ux*u*coverW+vx*lift,y1+vy*lift,cz+uz*u*coverW+vz*lift,turn+(up?20:0))
-            const o=(col-(here-1)/2)*(wide+.07)
-            next.push(cx+ux*o+vx*lift2,up?top2+.14+vy*(rows*high/2+lift2):top2-.10-down2[f]-(row+.5)*high,cz+uz*o+vz*lift2,wide)
             seed.push(...p)
-            const opens=film>=opening[0]&&film<opening[1]?cue.first+(film-opening[0])*.05:cue.open+m*cue.openStep+p[0]*.34+p[1]*p[1]*.3
-            when.push(lit,opens,large,m===11?c:-1)
+            const {day,leaves}=flight(film,p[0])
+            places.push(day,Math.floor(film/each),film%each?0:1,0)
+            empty=Math.max(empty,leaves)
+            when.push(lit,leaves,large,m===11?c:-1)
             swap.push(other,large>=0?1e4:pass+own*.46+v*.10+(col/here)*.10,0,0)
           }
         }
-        down1[f]+=coverH+.22;down2[f]+=rows*high+.12
+        down[f]+=coverH+.22
       }
-      houses.push({x,z,turn:Math.atan2(rx,rz),h1:top1,h2:top2,month:m,w:deep,d:deep,order:(m+s/8)/12})
+      houses.push({x,z,turn:Math.atan2(rx,rz),h:top,month:m,w:deep,d:deep,order:(m+s/8)/12,empty})
     })
+  }
+  // The ending has no news of its own and no house. Its pictures come past the
+  // visitor's shoulder, out of the hall where he has just seen it.
+  const other=random(1224)
+  for(let j=0;j<ending;j++){
+    const film=seconds+j,p=[other(),other(),other(),other()],{day,leaves}=flight(film,p[0])
+    ids.push(film,0,11,film/whole);part.push(0,0,1,1)
+    home.push(5+9*p[1],2+6*p[2],-14+10*p[3],0)
+    seed.push(...p);places.push(day,Math.floor(film/each),film%each?0:1,1)
+    when.push(1e4,leaves,-1,-1);swap.push(0,1e4,0,0)
   }
   // The rest of the city sleeps. It only catches the light of the others.
   const dark:House[]=[]
@@ -135,11 +151,11 @@ export function build():City{
       const edge=Math.min(1,Math.max(0,(r-square)/60))
       // Between the lit streets they stay low, or they would stand there as black blocks.
       const h=Math.min((1.6+rand()**2*(3+5*edge))*(z>centre+20?.75:1),r<square+slots*pitch+4?1.9:99)
-      dark.push({x,z,turn:Math.atan2(Math.cos(a),Math.sin(a)),h1:h,h2:h,month:-1,w,d,order:0})
+      dark.push({x,z,turn:Math.atan2(Math.cos(a),Math.sin(a)),h,month:-1,w,d,order:0,empty:0})
     }
   }
   const f=(a:number[])=>new Float32Array(a)
-  return {count:ids.length/4,ids:f(ids),part:f(part),home:f(home),next:f(next),seed:f(seed),when:f(when),swap:f(swap),houses,dark}
+  return {count:ids.length/4,ids:f(ids),part:f(part),home:f(home),slot:f(places),seed:f(seed),when:f(when),swap:f(swap),houses,dark}
 }
 // The small lights of the two films light the six covers at the entrance:
 // [x, y, z, second of `year`].

@@ -1,0 +1,9 @@
+{
+  "prompt": "Use: the next drawing of the same shot of a hand-inked 2D animated film. Reference 1 is the finished cel. Give back the SAME drawing at the same size and at the same place, line for line, with ONE change: his eye is CLOSED in a blink. The upper lid has come all the way down over the eyeball: a smooth lid in the cream colour of the patch around the eye, closed by one soft dark ink line that curves gently downwards, with the three small lashes on it. Eyebrow, patch, cheek, smile and everything else are untouched. Background: true transparent alpha. No text, no border.",
+  "refs": [
+    "working/ending/build/landing/masters/press-cut-1.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "4K",
+  "transparent": true
+}

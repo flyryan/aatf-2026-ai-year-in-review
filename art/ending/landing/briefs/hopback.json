@@ -1,0 +1,9 @@
+{
+  "prompt": "Use: a cel of a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing at the same size, line for line, with ONE change: the red pencil is gone. Both paws grip the front edge of the stool's seat as before, and where the pencil was one sees what was behind it: the dark sleeve, the thigh, the edge of the seat. Everything else is untouched: head, eye, closed smile, quiff, ears, bandana, arms, circuit traces, legs, feet, tail with its broad white stripe, stool. Background: true transparent alpha everywhere around him and between the stool's legs. No shadow, no text, no border, no whiskers, no teeth.",
+  "refs": [
+    "working/ending/build/landing/masters/hop-2.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "4K",
+  "transparent": true
+}

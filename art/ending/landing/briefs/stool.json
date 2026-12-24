@@ -1,0 +1,9 @@
+{
+  "prompt": "Use: a cel of a hand-inked 2D animated film. Reference 1 is the drawing: a skunk on a round wooden stool. Give back ONLY the STOOL: the same stool at the same size and at exactly the same place in the frame, line for line, seen from the same side, with everything the skunk covered drawn complete: the whole round seat with its wood grain, all four straight legs, the ring of rungs, all four feet. The skunk is gone completely: no paw, no foot, no tail, no fur, no pencil. Same wood, same dark ink outline, same soft gouache shading and light. Background: true transparent alpha everywhere, also between the legs. No floor, no shadow, no text, no border.",
+  "refs": [
+    "working/ending/build/landing/masters/hopback-1.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "4K",
+  "transparent": true
+}

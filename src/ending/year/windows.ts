@@ -5,16 +5,17 @@ import {cells,near} from './pages.ts'
 import {whirl} from './swirl.ts'
 import {centre,seconds,tip,type City} from './city.ts'
 import {cue,smooth} from './time.ts'
-import {december} from './numbers.ts'
+import {all,december,picture,pictures,replaced} from './numbers.ts'
+import {tower} from './days.ts'
 
 const f=(x:number)=>Number.isInteger(x)?x+'.':String(x)
 // The river's bed. It is the same for the pictures, the red line and the lens.
 export const bend=(a:number)=>2.3*Math.sin(a*.115)*smooth(0,10,a)*(1-smooth(18,52,a))+.12*Math.max(a-34,0)**2/(Math.max(a-34,0)+14)
 export const river=/* glsl */`
 float bendAt(float a){float b=max(a-34.,0.);return 2.3*sin(a*.115)*smoothstep(0.,10.,a)*(1.-smoothstep(18.,52.,a))+.12*b*b/(b+14.);}`
-// Where each window is at any moment: on its house as part of a cover, on its
-// house as a second of film, in the swirl, in the river of the year, and at the
-// very end in one of December's covers again.
+// Where each window is at any moment: on its house as part of a cover, in the
+// tower of its day as a second of film, in the swirl, in the river of the year,
+// and at the very end in one of December's covers again.
 export const motion=/* glsl */`
 uniform float now;
 uniform float flipY;
@@ -24,7 +25,7 @@ uniform vec3 goalB;
 attribute vec4 ids;
 attribute vec4 part;
 attribute vec4 home;
-attribute vec4 next;
+attribute vec4 slot;attribute float shows;
 attribute vec4 seed;
 attribute vec4 when;
 attribute vec4 swap;
@@ -32,8 +33,8 @@ attribute vec3 meanSwap;
 attribute vec3 meanFilm;
 attribute vec3 meanCover;
 const float TAU=6.2831853;
-${whirl}${river}
-struct Pane{vec3 at;vec3 right;vec3 up;vec2 size;float turned;float lit;float flash;float away;float stream;float round;float other;};
+${whirl}${river}${tower}
+struct Pane{vec3 at;vec3 right;vec3 up;vec2 size;float home;float set;float turned;float lit;float flash;float away;float stream;float round;float other;};
 mat3 spin(float yaw,float pitch,float roll){
   float a=cos(yaw),b=sin(yaw),c=cos(pitch),d=sin(pitch),e=cos(roll),g=sin(roll);
   vec3 r=vec3(a,0.,-b),n=vec3(b*c,-d,a*c),u=cross(n,r);
@@ -43,28 +44,41 @@ float nearTurn(float from,float to){float d=mod(to-from+TAU*.25,TAU*.5)-TAU*.25;
 float sparkOf(vec4 s){return step(.83,fract(s.x*7.13+s.z*3.71));}
 Pane pane(float t){
   Pane p;
-  float open=t-when.y,fold=clamp(open/.62,0.,1.);fold=fold*fold*(3.-2.*fold);
+  float open=t-when.y,way=clamp(open/${f(cue.flies)},0.,1.),fold=clamp(open/.5,0.,1.);fold=slot.w>.5?1.:fold*fold*(3.-2.*fold);
+  way=way*way*(3.-2.*way);p.home=1.-smoothstep(0.,.35,open);
   float on=t-when.x;
   p.lit=smoothstep(0.,.16,on);p.flash=on>0.?exp(-on*3.2):0.;
-  p.flash+=open>.3?1.1*exp(-(open-.3)*2.6):0.;
+  p.flash+=open>.2?.9*exp(-(open-.2)*2.2):0.;p.flash+=open>${f(cue.flies)}?1.1*exp(-(open-${f(cue.flies)})*3.4):0.;
   // Those on the roofs lie tipped back.
   float roof=step(10.,home.w),yaw=home.w-20.*roof,tilt=${tip}*roof;
   vec3 n=vec3(sin(yaw)*cos(tilt),-sin(tilt),cos(yaw)*cos(tilt));
-  vec3 at=mix(home.xyz,next.xyz,fold)+n*sin(fold*3.14159)*.75;
-  vec2 size=mix(vec2(3.2*part.z,1.4*part.w),vec2(next.w,next.w*.5625),fold);
-  float pitch=tilt+fold*3.14159,roll=0.;
+  // Off the wall, up, and over in a wide bow to the tower. What came past the
+  // visitor's shoulder has been film all the time.
+  vec3 to=slotAt(slot.xy);vec2 cell=slotSize()*.93;
+  float bow=sin(way*3.14159);
+  vec3 at=mix(home.xyz,to,way)+n*sin(fold*3.14159)*.75;
+  at.y+=bow*(2.6+4.6*seed.y)*(1.-.6*slot.w);at.x+=bow*(seed.z-.5)*5.*(1.-.6*slot.w);
+  vec2 size=mix(vec2(3.2*part.z,1.4*part.w),vec2(1.15,.647),fold);
+  size=mix(size,cell,smoothstep(.45,1.,way));
+  // Eight seconds share one window. One of them stays to be seen.
+  p.set=smoothstep(.98,1.,way);size*=mix(1.-smoothstep(.82,1.,way),1.,slot.z);
+  // What starts right in front of the camera leaves it the view.
+  size*=mix(1.,smoothstep(4.,34.,distance(at,cameraPosition-modelMatrix[3].xyz)),smoothstep(0.,.4,open)*(1.-smoothstep(.8,1.,way)));
+  if(slot.w>.5){p.lit=1.;p.home=0.;size*=smoothstep(0.,.1,open);}
+  tilt*=1.-way;yaw=mix(yaw,nearTurn(yaw,0.),way);
+  float pitch=tilt+fold*3.14159,roll=bow*(seed.x-.5)*.9;
   p.turned=step(.5,fold);
   if(p.turned>.5)pitch-=3.14159;
   // While the address is read, the piece turns over once and shows another cover.
   float flip=clamp((t-swap.y)/.55,0.,1.);flip=flip*flip*(3.-2.*flip);p.other=0.;
-  if(flip>0.&&open<.62){
+  if(flip>0.&&open<.5){
     p.other=step(.5,flip);
     pitch+=(flip-p.other)*3.14159;at+=n*sin(flip*3.14159)*.74*part.w;
     p.flash+=.8*exp(-max(t-swap.y-.27,0.)*3.4)*p.other;
   }
   // The swirl: straight up out of the street, round into the current, and then
   // into the arm that this path belongs to.
-  vec2 out0=vec2(home.x,${f(centre)}-home.z);
+  vec2 out0=vec2(to.x,${f(centre)}-to.z);
   float far=length(out0),leave=${f(cue.lift)}+seed.z*.35+.28*smoothstep(30.,50.,far);
   float age=t-leave;
   p.away=smoothstep(0.,1.3,age);p.stream=0.;p.round=0.;
@@ -86,6 +100,7 @@ Pane pane(float t){
     float thin=mix(.22+.34*abs(cos(seed.z*TAU+age*1.9)),.5625,sparkOf(seed));
     float end=1.-.85*smoothstep(.72,1.,u0+age*(.028+.03*seed.z));
     size=mix(size,vec2(wide,wide*thin)*(.45+.6*min(arm,1.1))*end,p.away);
+    p.set*=1.-smoothstep(0.,.3,age);
     p.lit*=mix(1.,.10+1.1*arm,p.away*(1.-smoothstep(${f(cue.release)},${f(cue.release+1.4)},t)));
   }
   // The river: the year in its order, January first.
@@ -95,7 +110,7 @@ Pane pane(float t){
     // Row after row, as the film runs. The pictures float on black water, no
     // two of them quite the same way, and lean with the swell.
     float lanes=riverAt.z,place=ids.x,row=floor(place/lanes),lane=place-row*lanes-(lanes-1.)*.5;
-    float ahead=(${f(cue.river)}+row*lanes/${seconds}.*${f(cue.flows)}-t)*riverAt.w+(seed.y-.5)*1.4;
+    float ahead=(${f(cue.river)}+row*lanes/${all}.*${f(cue.flows)}-t)*riverAt.w+(seed.y-.5)*1.4;
     float x=lane*1.65+(seed.x-.5)*1.3;x+=sign(x+.001)*.45*exp(-x*x*.5);
     float swell=.27*sin(ahead*.42+t*.9)+.17*sin(x*.5-t*.7+ahead*.2);
     // One picture now and then stands up into the light.
@@ -140,9 +155,9 @@ Pane pane(float t){
 }`
 const vertexShader=motion+/* glsl */`
 varying vec2 q;varying vec2 span;varying vec4 which;varying vec4 cut;varying vec3 meanA;varying vec3 meanB;
-varying vec4 state;varying vec4 gold;varying vec3 world;varying vec3 slide;varying vec3 eyeAt;varying float large;
+varying vec4 state;varying vec4 gold;varying vec3 world;varying vec3 slide;varying vec3 eyeAt;varying float large;varying vec2 calm;
 void main(){
-  Pane p=pane(now);
+  Pane p=pane(now);calm=vec2(p.set,p.home);
   gold=vec4(goldAt(p.round),sparkOf(seed));
   // The hall says where this place stands; the eye is wanted in its own metres.
   vec3 eye=cameraPosition-modelMatrix[3].xyz;
@@ -151,7 +166,7 @@ void main(){
   float back=dot(n,eye-p.at)<0.?-1.:1.;
   vec3 at=p.at+p.right*position.x*p.size.x+p.up*position.y*p.size.y;
   q=vec2(position.x*back+.5,.5-position.y);
-  span=max(p.size,vec2(.001));which=vec4(ids.x,mix(ids.y,swap.x,p.other),seed.x,seed.y);cut=part;
+  span=max(p.size,vec2(.001));which=vec4(shows,mix(ids.y,swap.x,p.other),seed.x,seed.y);cut=part;
   // The picture lies a little behind its glass.
   vec3 v=normalize(eye-at);
   slide=vec3(dot(v,p.right)*back,dot(v,p.up),abs(dot(v,n)));
@@ -165,15 +180,15 @@ const fragmentShader=/* glsl */`
 precision highp float;precision highp int;
 uniform float now;uniform float flipY;uniform float gain;uniform vec4 fogs;uniform vec3 hush;
 varying vec2 q;varying vec2 span;varying vec4 which;varying vec4 cut;varying vec3 meanA;varying vec3 meanB;
-varying vec4 state;varying vec4 gold;varying vec3 world;varying vec3 slide;varying vec3 eyeAt;varying float large;
-${tone}${cells}
+varying vec4 state;varying vec4 gold;varying vec3 world;varying vec3 slide;varying vec3 eyeAt;varying float large;varying vec2 calm;
+${tone}${cells}${replaced}
 void main(){
   if(world.y<0.)discard;
   // Numbers of cells, not something in between.
   float film=floor(which.x+.5),cover=floor(which.y+.5),near1=floor(large+.5);
   vec2 fw=fwidth(q),edge=(.5-abs(q-.5))*span;
   float d=length(world-eyeAt);
-  vec2 s=q-vec2(slide.x,-slide.y)/max(slide.z,.35)*.045/span;
+  vec2 s=q-vec2(slide.x,-slide.y)/max(slide.z,.35)*.045*min(span.x,1.)/span;
   vec3 ink;float lod,gone;
   if(state.x<.5){
     vec2 c=cut.xy+s*cut.zw;
@@ -188,11 +203,11 @@ void main(){
   }else{
     lod=log2(max(max(fw.x*128.,fw.y*72.),.0001))+(flipY<0.?1.:0.);
     // Seen close, a window goes on playing its film.
-    float run=now*1.6+which.z*7.,step1=floor(run),k=smoothstep(.55,1.,fract(run));
-    float i=min(film+mod(step1,6.),${seconds-1}.),j=min(film+mod(step1+1.,6.),${seconds-1}.);
-    ink=filmInk(i,s,max(lod,0.));
-    if(k>0.&&lod<2.6)ink=mix(ink,filmInk(j,s,max(lod,0.)),k);
-    ink=mix(ink,meanB,smoothstep(2.8,4.6,lod));
+    float run=now*1.6+which.z*7.,step1=floor(run),k=smoothstep(.55,1.,fract(run));if(calm.x>.5){step1=0.;k=0.;}
+    float i=min(film+mod(step1,6.),${seconds+pictures-1}.),j=min(film+mod(step1+1.,6.),${seconds+pictures-1}.);
+    ink=filmInk(current(i),s,max(lod,0.));
+    if(k>0.&&lod<2.6)ink=mix(ink,filmInk(current(j),s,max(lod,0.)),k);
+    ink=mix(ink,meanB,smoothstep(2.8,4.6,lod)*(1.-.7*calm.x));
     // From afar each second keeps its own colour.
     float grey=dot(ink,vec3(.299,.587,.114));
     ink=clamp(mix(vec3(grey),ink,1.18+.22*smoothstep(.6,3.,lod)),0.,1.);
@@ -213,13 +228,15 @@ void main(){
   c+=own*.012*(1.-state.y);
   c+=vec3(.035,.09,.075)*glass*state.y*step(.5,state.x)*smoothstep(.02,.002,px);
   if(flipY<0.)c*=mix(.46*exp(-world.y*.045),.8,state.w)*vec3(.84,.93,1.);
-  c*=hush.x;
+  // Only what still hangs on its house steps back while the days are counted.
+  c*=hush.x*mix(1.,hush.y,calm.y);
   float fog=exp(-pow(d*fogs.x,1.6)*(1.-.75*state.w));
   c=mix(fogs.yzw,c,fog);
   gl_FragColor=vec4(clamp(c,0.,8.),1.);
 }`
 // What a lit window throws into the air around it, in its own colour.
 const haloVertex=motion+/* glsl */`
+uniform vec3 hush;
 varying vec2 q;varying vec3 ink;
 void main(){
   Pane p=pane(now);
@@ -234,6 +251,10 @@ void main(){
   ink=mix(ink,mix(goldAt(p.round)*.5,ink*1.5,sparkOf(seed)),swirl);
   ink*=mix(1.,min(1.,p.size.x*p.size.x*2.4),swirl);
   ink*=mix(.05+.26*p.flash,.16,swirl)*mix(1.,.10+.9*p.flash,p.stream)*(1.-.75*late);
+  // On their way they fly so close together that a little of it is enough.
+  ink*=mix(1.,.22*smoothstep(14.,40.,-v.z),smoothstep(0.,.25,now-when.y)*(1.-p.away)*(1.-p.set));
+  // In a tower they stand so close that all of them glow together.
+  ink*=mix(1.,.34,p.set)*smoothstep(0.,.3,p.size.x+.3*p.away)*mix(1.,hush.y,p.home);
   ink*=p.lit*share*(flipY<0.?.45:1.)*smoothstep(2.,9.,-v.z);
   if(p.size.x<.01)ink=vec3(0.);
 }`
@@ -249,12 +270,13 @@ export class Windows{
   constructor(city:City,shared:Record<string,IUniform>){
     const g=this.geometry
     g.setAttribute('position',new Float32BufferAttribute([-.5,-.5,0,.5,-.5,0,-.5,.5,0,.5,.5,0],3));g.setIndex([0,1,2,2,1,3])
-    for(const [name,data] of [['ids',city.ids],['part',city.part],['home',city.home],['next',city.next],['seed',city.seed],['when',city.when],['swap',city.swap]] as const)
+    for(const [name,data] of [['ids',city.ids],['part',city.part],['home',city.home],['slot',city.slot],['seed',city.seed],['when',city.when],['swap',city.swap]] as const)
       g.setAttribute(name,new InstancedBufferAttribute(data,4))
     const raw=Uint8Array.from(atob(book.means),c=>c.charCodeAt(0)),film=new Uint8Array(city.count*3),cover=new Uint8Array(city.count*3),swap=new Uint8Array(city.count*3)
     for(let i=0;i<city.count;i++)for(let k=0;k<3;k++){
-      film[3*i+k]=raw[3*city.ids[4*i]+k];cover[3*i+k]=raw[3*(seconds+city.ids[4*i+1])+k];swap[3*i+k]=raw[3*(seconds+city.swap[4*i])+k]
+      film[3*i+k]=raw[3*picture(city.ids[4*i])+k];cover[3*i+k]=raw[3*(seconds+pictures+city.ids[4*i+1])+k];swap[3*i+k]=raw[3*(seconds+pictures+city.swap[4*i])+k]
     }
+    g.setAttribute('shows',new InstancedBufferAttribute(Float32Array.from({length:city.count},(_,i)=>picture(city.ids[4*i])),1))
     g.setAttribute('meanFilm',new InstancedBufferAttribute(film,3,true));g.setAttribute('meanCover',new InstancedBufferAttribute(cover,3,true));g.setAttribute('meanSwap',new InstancedBufferAttribute(swap,3,true))
     g.instanceCount=city.count
     this.uniforms={...shared,gain:{value:1.12}}

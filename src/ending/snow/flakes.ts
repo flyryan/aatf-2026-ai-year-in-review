@@ -5,7 +5,6 @@ import {lighting} from '../world/air.ts'
 import {lit} from '../world/glsl.ts'
 import type {Space} from './space.ts'
 import {all,drag,few,ground,hallFlake,lands,touch,type Flake} from './fall.ts'
-import {landings} from './landings.ts'
 import {at} from './times.ts'
 
 // The snow he asked for. It starts on his monitor, comes through the glass and
@@ -18,16 +17,12 @@ export class Flakes{
   private readonly u={t:{value:0}}
   // Thousands of ways to work out: some at a time.
   static *make(kit:Kit,space:Space,set:Matrix4,phone:boolean):Generator<Step,Flakes>{
-    const from:number[]=[],go:number[]=[],kind:number[]=[],stay:number[]=[],p=new Vector3(),down:number[]=[],when:number[]=[]
-    // The eight that pool/index.ts lets touch its water, chosen as there.
-    const water=new Set(landings.filter(({x,z})=>Math.abs(x)<2.6&&z>-5&&z<2.2).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x)).slice(0,8).map(l=>l.t))
+    const from:number[]=[],go:number[]=[],kind:number[]=[],p=new Vector3(),down:number[]=[],when:number[]=[]
     const push=(f:Flake)=>{
       from.push(...f.p);go.push(...f.v,f.fall);kind.push(f.born,f.air,f.a,f.b)
-      // Each one melts on the floor in a ring. The pool draws its own.
+      // Each one melts on the floor in a ring.
       const l=touch(f)
-      // It thins out before the pool's first pane. Whoever falls on its water stays.
-      stay.push(water.has(l.t-at.end)?0:rand(f.a*91.7+f.b*37.3))
-      if(l.t<at.end+4&&l.z>-22.6&&Math.abs(l.x)<7){down.push(l.x,.006,l.z);when.push(l.t,f.a)}
+      if(l.t<at.end+2.6&&l.z>-38&&Math.abs(l.x)<7){down.push(l.x,.006,l.z);when.push(l.t,f.a)}
     }
     for(let i=0;i<(phone?few:all);i++){push(hallFlake(i));if(i%2500===2499)yield 'work'}
     yield 'work'
@@ -39,14 +34,14 @@ export class Flakes{
       push({p:[p.x,p.y,p.z],v,fall,born:at.out+7*Math.pow(rand(i*9.1+.5),.85),air:lands(p.y,v[1],fall),a:rand(i*3.1+.7),b:rand(i*5.3+.2)})
     }
     yield 'work'
-    return new Flakes(kit,from,go,kind,stay,down,when)
+    return new Flakes(kit,from,go,kind,down,when)
   }
-  private constructor(kit:Kit,from:number[],go:number[],kind:number[],stay:number[],down:number[],when:number[]){
+  private constructor(kit:Kit,from:number[],go:number[],kind:number[],down:number[],when:number[]){
     const g=new BufferGeometry()
-    g.setAttribute('position',new Float32BufferAttribute(from,3));g.setAttribute('go',new Float32BufferAttribute(go,4));g.setAttribute('kind',new Float32BufferAttribute(kind,4));g.setAttribute('stay',new Float32BufferAttribute(stay,1))
+    g.setAttribute('position',new Float32BufferAttribute(from,3));g.setAttribute('go',new Float32BufferAttribute(go,4));g.setAttribute('kind',new Float32BufferAttribute(kind,4))
     this.points=new Points(g,new ShaderMaterial({transparent:true,depthWrite:false,
       uniforms:{...lighting(kit.lights,kit.air),...this.u,reach:kit.air.reach,size:kit.air.size,sharp:kit.air.sharp},
-      vertexShader:/* glsl */`attribute vec4 go;attribute vec4 kind;attribute float stay;uniform float t;uniform float reach;uniform vec2 size;uniform vec2 sharp;
+      vertexShader:/* glsl */`attribute vec4 go;attribute vec4 kind;uniform float t;uniform float reach;uniform vec2 size;uniform vec2 sharp;
 varying vec3 c;varying float disc;varying float a;varying float turn;varying float own1;${lit}
 void main(){
   float age=t-kind.x,on=step(0.,age);age=max(0.,age);
@@ -62,8 +57,8 @@ void main(){
   disc=min(max(1.25,own1+blur),size.y*.05);
   a=on*melt*smoothstep(0.,.3,age)*smoothstep(.22,.7,d)*min(1.,pow((own1+.5)/disc,mix(1.1,1.5,lens))+.02);
   a*=mix(1.,.45,smoothstep(12.,24.,d));
-  // From 31.8 to 32.5 two of three go, one after the other.
-  a*=1.-step(.34,stay)*smoothstep(0.,.3,t-31.8-(stay-.34)*.6);
+  // Behind the strings the next station snows by itself. These end one after the other.
+  a*=1.-smoothstep(0.,.5,t-34.1-.7*kind.z);
   vec3 w=(modelMatrix*vec4(p,1.)).xyz;
   // The lit picture, the blue of the windows, and now and then a facet that
   // turns to the light.

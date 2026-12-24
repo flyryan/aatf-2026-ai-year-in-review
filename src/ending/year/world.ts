@@ -7,8 +7,10 @@ import {Runner} from './runner.ts'
 import {Threads} from './threads.ts'
 import {Pages} from './pages.ts'
 import {Windows,bend} from './windows.ts'
+import {Towers,chartOf,pass,setChart} from './days.ts'
 import {Town} from './town.ts'
 import {cue,sat,smooth} from './time.ts'
+import {days} from './numbers.ts'
 import {flowTable} from './swirl.ts'
 
 // The river's red line follows the bed, and bends to the left at its far end.
@@ -24,8 +26,13 @@ export class World{
   private readonly shared:Record<string,IUniform>
   private table?:DataTexture
   private threads?:Threads
-  // Three strokes that take over from each other: through the streets, through
-  // the swirl, and down the middle of the river.
+  // Four strokes that take over from each other: through the streets, past the
+  // eight days, through the swirl, and down the middle of the river.
+  private past?:Line
+  private pastFrom=0
+  private pastTo=0
+  private shape=0
+  private towers?:Towers
   private second?:Line
   private third?:Line
   private straight=0
@@ -41,7 +48,7 @@ export class World{
   constructor(private readonly kit:Kit){
     this.city=build()
     this.shared={now:{value:0},fogs:{value:new Vector4(1/126,.0052,.0118,.0225)},hush:{value:new Vector3(1,1,1)},
-      flow:{value:null},pageA:{value:this.pages.sheets[0]},pageB:{value:this.pages.sheets[1]},pageC:{value:this.pages.sheets[2]},close1:{value:this.pages.close},riverAt:{value:new Vector4()},goalA:{value:new Vector3()},goalB:{value:new Vector3()},
+      flow:{value:null},pageA:{value:this.pages.sheets[0]},pageB:{value:this.pages.sheets[1]},pageC:{value:this.pages.sheets[2]},close1:{value:this.pages.close},chart:{value:new Vector4()},chart2:{value:new Vector4()},riverAt:{value:new Vector4()},goalA:{value:new Vector3()},goalB:{value:new Vector3()},
       reach:kit.air.reach,size:kit.air.size}
   }
   // Where December's covers end: a row under the address.
@@ -52,6 +59,19 @@ export class World{
     const {ids,home,count}=this.city,out:[number,number,number][]=[]
     for(let i=0;i<count;i+=2)if(ids[4*i+2]<11)out.push([home[4*i],home[4*i+1],home[4*i+2]])
     return out
+  }
+  // The towers and the line at their feet, for this shape of the picture.
+  arrange(ratio:number){
+    if(this.shape===ratio||!this.red)return
+    this.shape=ratio
+    const chart=chartOf(ratio),{points,from,to}=pass(chart,ratio);setChart(chart,this.shared)
+    if(this.past){this.group.remove(this.past.root);this.past.dispose()}
+    const past=this.past=line(this.kit,{points:points.map(([x,z])=>[x,.05,z] as const),width:.19,unrest:0})
+    this.group.add(past.root)
+    // How far along it the first day begins and the last one ends.
+    // Counted back from its end, and no farther than its bend.
+    const reach=(x:number,k:number)=>{let m=past.length;while(m>k&&past.at(m).x>x&&past.at(m-k).x<past.at(m).x)m-=k;return m}
+    this.pastFrom=reach(from,.1);this.pastTo=reach(to,.1)
   }
   static of(kit:Kit){
     const world=kept.get(kit)??new World(kit)
@@ -75,8 +95,8 @@ export class World{
     const w=this.windows=new Windows(this.city,this.shared)
     yield 'work'
     const small=this.kit.renderer.domElement.width<this.kit.renderer.domElement.height
-    this.town=new Town(this.city,this.shared);this.threads=new Threads(this.shared,small?3200:6000,small?10:14)
-    this.group.add(...this.town.meshes,...w.meshes,...this.threads.meshes)
+    this.town=new Town(this.city,this.shared);this.towers=new Towers(this.shared);this.threads=new Threads(this.shared,small?3200:6000,small?10:14)
+    this.group.add(...this.town.meshes,...this.towers.meshes,...w.meshes,...this.threads.meshes)
     yield 'work'
     const way=route(),points=way.points.map(([x,z])=>[x,.05,z] as const)
     yield 'work'
@@ -97,18 +117,27 @@ export class World{
     third.root.scale.setScalar(10)
     this.group.add(red.root,second.root,third.root)
     yield 'work'
+    const c=this.kit.renderer.domElement;this.arrange(c.width/c.height)
+    yield 'work'
   }
   update(t:number,phone:boolean,hush=1){
     const {shared}=this
     shared.now.value=t;shared.hush.value.x=hush
+    // What still hangs on its house steps back while the days are counted.
+    shared.hush.value.y=1-.62*smooth(cue.clear,cue.days[0],t)
+    this.arrange(this.kit.renderer.domElement.width/this.kit.renderer.domElement.height)
     shared.riverAt.value.set(this.half,-20,phone?13:19,phone?3.8:2.7)
-    this.threads!.set(t);this.town!.set(t);this.runner!.set(t)
-    // Out through all the streets, and home again, its end first.
+    this.threads!.set(t);this.town!.set(t);this.towers!.set(t);this.runner!.set(t)
+    // Out through all the streets, and back to the square, its end first.
     const m=this.marks,i=Math.max(1,m.findIndex(([at])=>at>t)),[a,b]=t>=m[m.length-1][0]?[m[m.length-1],m[m.length-1]]:[m[i-1],m[i]]
     let to=t<=m[0][0]?0:a===b?a[1]:a[1]+(b[1]-a[1])*sat((t-a[0])/(b[0]-a[0]))
-    const home=smooth(cue.pull,cue.pulled,t);to+=(this.straight-to)*home*(t>cue.pull?1:0)
+    to+=(this.straight-to)*smooth(cue.streets,cue.streetsEnd,t)
     const over=t>=cue.pulled+.05
     this.red!.set(over?0:to,0,0,.9)
+    // Past the eight days, one every three beats. Then home, its end first.
+    const past=this.past!,gone=(t-cue.days[0])/(cue.day*days)
+    const at=t<cue.days[0]?this.pastFrom*smooth(cue.streetsEnd-.1,cue.days[0]+.12,t):this.pastFrom+(this.pastTo-this.pastFrom)*sat(gone)+(past.length-this.pastTo)*smooth(1,1.06,gone)
+    past.set(at*(1-smooth(cue.pull,cue.pulled,t)),0,0,.9)
     // Into the swirl with the windows, and up.
     const second=this.second!,run=sat((t-cue.pulled-.3)/4.4),begin=this.straight/second.length
     second.set(over?second.length*(begin+(1-begin)*(run*run*(3-2*run)*.6+run*.4)):0,second.length*smooth(cue.full+.4,cue.release+1.4,t),0,1)
@@ -119,7 +148,7 @@ export class World{
     if(--this.users>0)return
     kept.delete(this.kit);this.steps?.return(undefined)
     this.windows?.dispose();this.town?.dispose();this.threads?.dispose();this.table?.dispose()
-    this.runner?.dispose();this.red?.dispose();this.second?.dispose();this.third?.dispose();this.pages.dispose()
+    this.runner?.dispose();this.towers?.dispose();this.past?.dispose();this.red?.dispose();this.second?.dispose();this.third?.dispose();this.pages.dispose()
   }
 }
 const kept=new Map<Kit,World>()

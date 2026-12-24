@@ -1,5 +1,5 @@
 // Is a moment the same picture after a jump as after playing up to it?
-//   python3 working/opus/far.py . --as SNOW --gpu -- node art/ending/snow/jump.mjs [1.5,8,29.87] [1280x720] [--credits]
+//   node art/ending/snow/jump.mjs [1.5,8,29.87] [1280x720] [--credits]
 // Plays a second and a half up to each moment, then jumps there from two other places.
 // With --credits the times count from the first moment of the credits, and all of them are there.
 import {createServer} from 'vite'

@@ -32,7 +32,7 @@ export const master=join(featureDir,'score.m4a')
 export const credit=(december=false)=>['riemann',
   ...(december?['astra',...(existsSync('art/opus/credit.txt')?['opus']:[])]:[])]
   .map(name=>readFileSync('art/'+name+'/credit.txt','utf8').trim()).join('\n')
-// Its two typefaces ship only with the chapter that uses them.
+// Its two typefaces ship from October on, where a notebook is written in them.
 export const typefaces=['caveat','newsreader']
 
 // Use the same inventory for the offline proof and the hosted manifest.
@@ -54,14 +54,15 @@ export async function novemberMedia(hosted=false){
   }
   return files
 }
-const clock=t=>Math.floor(t/60)+':'+String(Math.round(t)%60).padStart(2,'0')
-export const iso=t=>'PT'+Math.floor(t/60)+'M'+(t%60)+'S'
+// As the player's own clock: a second counts once it is over.
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60+1e-6)).padStart(2,'0')
+export const iso=t=>'PT'+Math.floor(t/60)+'M'+ +(t%60).toFixed(3)+'S'
 const later=t=>Number(t)===0?'0':String(Number(t)+lead)
 
 export function releasePage(html){
-  const old=Number(html.match(/id="position"[^>]+max="(\d+)"/)?.[1])
+  const old=Number(html.match(/id="position"[^>]+max="([\d.]+)"/)?.[1])
   // Only December runs on. The earlier cuts end where they always did.
-  const more=old===over?extra:0,seconds=old+lead+more
+  const more=old===over?extra:0,seconds=+(old+lead+more).toFixed(3)
   if(!old||!html.includes(iso(old)))throw Error('Missing cut duration')
   const page=html
     .replace('</head>','  <meta name="film-rewind" content="'+lead+'">\n'+(more?'  <meta name="film-ends" content="'+last+'">\n':'')+'  <link rel="stylesheet" href="./src/previously/poster.css">\n</head>')

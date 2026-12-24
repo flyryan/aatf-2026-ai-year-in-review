@@ -18,6 +18,11 @@ export interface LineOptions{
   seed?:number
   // The hand leans on it: times the width, after so many metres.
   press?:(metres:number,length:number)=>number
+  // How much of a light it is after so many metres. 0 is ink that lies there, 1 (always,
+  // if not said otherwise) shines at its tip and lights what is around it.
+  wakes?:(metres:number,length:number)=>number
+  // Points for each metre. A short line that is seen from close by needs more.
+  grain?:number
 }
 export interface Line{
   readonly root:Group
@@ -31,11 +36,11 @@ export interface Line{
   at(metres:number):Vector3
   dispose():void
 }
-export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,press:lean}:LineOptions):Line{
+export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,press:lean,wakes,grain=46}:LineOptions):Line{
   const given=points.map(p=>new Vector3(...p))
   const curve=new CatmullRomCurve3(given,false,'centripetal')
   const rough=sharp?given.slice(1).reduce((s,p,i)=>s+p.distanceTo(given[i]),0):curve.getLength()
-  const count=Math.max(8,Math.min(2600,Math.ceil(rough*46)))
+  const count=Math.max(8,Math.min(2600,Math.ceil(rough*grain)))
   curve.arcLengthDivisions=count*2
   const path:Vector3[]=[]
   if(sharp){
@@ -55,19 +60,19 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,pres
   const sums=[0];for(let i=1;i<path.length;i++)sums.push(sums[i-1]+path[i].distanceTo(path[i-1]))
   const length=sums[sums.length-1]
   const build=()=>{
-    const p:number[]=[],along:number[]=[],info:number[]=[],index:number[]=[]
+    const p:number[]=[],along:number[]=[],info:number[]=[],lit:number[]=[],index:number[]=[]
     path.forEach((v,i)=>{
       const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],t=b.clone().sub(a).normalize()
       const bend=i&&i<path.length-1?path[i+1].clone().sub(v).normalize().dot(v.clone().sub(a).normalize()):1
       // How hard the hand leans. The ribbon itself follows only the slow part of
       // it: from point to point its width may not change, or its light has teeth.
       const slow=lean?.(sums[i],length)??1,press=(.86+.2*Math.sin(sums[i]*1.7+seed)+.14*Math.sin(sums[i]*6.3+seed*4)+.5*Math.min(1,(1-bend)*18))*slow
-      for(const s of [-1,1]){p.push(v.x,v.y,v.z);along.push(t.x,t.y,t.z);info.push(sums[i],s,press,slow)}
+      for(const s of [-1,1]){p.push(v.x,v.y,v.z);along.push(t.x,t.y,t.z);info.push(sums[i],s,press,slow);lit.push(wakes?.(sums[i],length)??1)}
       if(i)index.push(i*2-2,i*2-1,i*2,i*2,i*2-1,i*2+1)
     })
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(p,3));g.setAttribute('along',new Float32BufferAttribute(along,3))
-    g.setAttribute('info',new Float32BufferAttribute(info,4));g.setIndex(new Uint32BufferAttribute(index,1))
+    g.setAttribute('info',new Float32BufferAttribute(info,4));g.setAttribute('lit',new Float32BufferAttribute(lit,1));g.setIndex(new Uint32BufferAttribute(index,1))
     return g
   }
   const geometry=build()
@@ -75,8 +80,8 @@ export function line(kit:Kit,{points,width=.017,unrest=1,sharp=false,seed=1,pres
   // The ribbon turns to whoever looks at it, and never gets thinner than the
   // picture can show.
   const vertex=(wide:number)=>/* glsl */`
-attribute vec3 along;attribute vec4 info;uniform float half1;uniform float reach;
-varying vec3 k;varying float px;varying float wide1;${typedVertex}
+attribute vec3 along;attribute vec4 info;attribute float lit;uniform float half1;uniform float reach;
+varying vec3 k;varying float px;varying float wide1;varying float shines;${typedVertex}
 void main(){
   vec4 p=modelMatrix*vec4(position,1.);vec3 t=normalize(mat3(modelMatrix)*along);
   // The floor's picture has half the pixels.
@@ -87,10 +92,10 @@ void main(){
   float pixel=2.*d*reach/size.y;px=half1*info.z/pixel;
   wide1=${wide.toFixed(1)}*max(half1*info.w/pixel,.8)+coc+1.;
   p.xyz+=across*info.y*wide1*pixel;
-  k=info.xyz;gl_Position=projectionMatrix*viewMatrix*p;
+  k=info.xyz;shines=lit;gl_Position=projectionMatrix*viewMatrix*p;
 }`
   const stroke=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,side:DoubleSide,vertexShader:vertex(2.1),
-    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;varying vec3 k;varying float px;varying float wide1;${noise}${typed}
+    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
 void main(){
   if(k.x>drawn.x||k.x<drawn.y)discard;
   float x=k.y*wide1,s=k.x,half0=max(px,.5);
@@ -115,13 +120,13 @@ void main(){
   vec3 c=vec3(${red.join()})*(.66+.42*press+.36*(tooth-.4)*close);
   float run=.42+.58*pow(.5+.5*sin(s*3.3-now*2.3),6.);
   c=mix(c,vec3(1.,.47,.12)*(.62+.75*run),gilt*gilt*.72*(1.-min(1.,fresh)));
-  c+=vec3(1.,.09,.03)*(.06*glow+1.9*fresh*glow);
+  c+=vec3(1.,.09,.03)*(.06*glow+1.9*fresh*glow)*shines;
   gl_FragColor=vec4(c,a);
 }`}))
   // Light only adds: it leaves the hall behind it as it is.
   const light=new Mesh(geometry,new ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,side:DoubleSide,vertexShader:vertex(9),
     blending:CustomBlending,blendEquation:AddEquation,blendSrc:OneFactor,blendDst:OneFactor,blendSrcAlpha:ZeroFactor,blendDstAlpha:OneFactor,
-    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;varying vec3 k;varying float px;varying float wide1;${noise}${typed}
+    fragmentShader:/* glsl */`uniform vec2 drawn;uniform float glow;uniform float gold;uniform float now;uniform float half1;varying vec3 k;varying float px;varying float wide1;varying float shines;${noise}${typed}
 void main(){
   if(k.x>drawn.x||k.x<drawn.y)discard;
   float x=k.y*wide1,w=max(px,.8),v=x/w,behind=drawn.x-k.x,b=max(coc,.7);
@@ -135,7 +140,7 @@ void main(){
   c+=vec3(1.,.09,.035)*exp(-v*v*.16)*glow*(.030+.62*exp(-behind*5.));
   float left=min(drawn.x-k.x,k.x-drawn.y)*px/(half1*k.z);
   if(veil<.5)c+=vec3(1.,.085,.03)*exp(-v*v*.7)*.8;
-  c*=edge*open1()*smoothstep(0.,w*2.2+b,left);
+  c*=edge*open1()*smoothstep(0.,w*2.2+b,left)*shines;
   gl_FragColor=vec4(c,0.);
 }`}))
   stroke.frustumCulled=light.frustumCulled=false;light.renderOrder=6;stroke.renderOrder=5

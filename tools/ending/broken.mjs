@@ -2,23 +2,26 @@
 // over the picture as a flash of one frame. And is there a spot that is far brighter
 // than round about it one or two pictures before and after? Both come from triangles
 // seen on edge, where a shader is asked for a point outside the triangle.
-//   python3 working/opus/far.py . --as LANE --gpu -- node tools/ending/broken.mjs 0:243.2 --rate 60 --size 1920x1080 [--who]
+//   node tools/ending/broken.mjs [41:53|snow] --rate 60 --size 1920x1080 [--who]
 //   … broken.mjs 0:32 --only snow       one station on its own clock
-// On the clock of the credits, drawn the way the video is. The graphics card searches
+// On the clock of the credits, all of them if no seconds are given, drawn the way the
+// video is. The graphics card searches
 // the picture before the lens, the type and the picture in the floor, and says how many
 // such points each field of 16 by 16 holds, and how bright its brightest one is. Without
 // --who that costs next to nothing. Flashes need the times one after the other, 60 a second.
 // --who hides one part after the other where it finds one. --test puts one in, and every
 // second a bright one, to see that they are found. --times 3 is how much brighter a flash
 // is, --over 11 how bright at least: sparks, turning edges and lit windows going past stay
-// below, what such a triangle gives is mostly far above. Meant are the letters that light
-// up at 158.4 s and, upright, the lamp after the cut at 124.65 s.
+// below, what such a triangle gives is mostly far above. Some of what is found is meant:
+// letters that light up, a lamp right after a cut.
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
+import {part,landing,place} from './place.mjs'
 const args=process.argv.slice(2),get=(n,d)=>args.includes('--'+n)?args[args.indexOf('--'+n)+1]:d,has=n=>args.includes('--'+n)
 const [w,h]=get('size','1920x1080').split('x').map(Number),only=get('only'),rate=Number(get('rate',30))
 // Counted in whole pictures, so that these are the very moments of the video.
-const times=args[0].split(',').flatMap(s=>{const [a,b]=s.split(':').map(Number);return b===undefined?[a]:Array.from({length:Math.ceil((b-a)*rate-1e-6)},(_,i)=>(Math.round(a*rate)+i)/rate)}).filter(t=>only||t>0) // at 0 the landing still shows
+const asked=only||args[0]&&/^[\d.]/.test(args[0])?args[0]:part(args[0],landing).join(':'),named=t=>only?'':' ('+place(landing+t)+')'
+const times=asked.split(',').flatMap(s=>{const [a,b]=s.split(':').map(Number);return b===undefined?[a]:Array.from({length:Math.ceil((b-a)*rate-1e-6)},(_,i)=>(Math.round(a*rate)+i)/rate)}).filter(t=>only||t>0) // at 0 the landing still shows
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
@@ -123,13 +126,13 @@ try{
   const began=Date.now(),flashes=new Map();let bad=0
   for(let i=0;i<times.length;i+=120){
     const rows=await page.evaluate(([times,who])=>window.scan(times,who),[times.slice(i,i+120),has('who')])
-    for(const r of rows){bad++;console.log(+r.t.toFixed(4)+' s: '+r.f.map(x=>x.n+' in the '+x.name+', '+x.at).join('; ')+(r.who.length?'\n   '+r.who.join('\n   '):''))}
+    for(const r of rows){bad++;console.log(+r.t.toFixed(4)+' s'+named(r.t)+': '+r.f.map(x=>x.n+' in the '+x.name+', '+x.at).join('; ')+(r.who.length?'\n   '+r.who.join('\n   '):''))}
     for(const f of await page.evaluate(()=>window.flashes.splice(0))){const k=f.t.toFixed(4)+f.name,o=flashes.get(k);if(!o)flashes.set(k,{...f,n:1});else{o.n++;if(f.bright/f.usual>o.bright/o.usual)Object.assign(o,f)}}
     if(i%1200===0&&i)console.error('… '+times[i].toFixed(1)+' s, '+((Date.now()-began)/i).toFixed(0)+' ms each')
   }
   console.log('searched: '+Object.entries(await page.evaluate(()=>window.seen)).map(([k,n])=>n+' x '+k).join(', '))
   for(const f of [...flashes.values()].sort((a,b)=>a.t-b.t)){
-    console.log('flash '+f.t.toFixed(4)+' s in the '+f.name+', '+f.n+' fields, the worst '+f.at+': '+f.bright.toPrecision(3)+', before and after '+f.usual.toPrecision(2))
+    console.log('flash '+f.t.toFixed(4)+' s'+named(f.t)+' in the '+f.name+', '+f.n+' fields, the worst '+f.at+': '+f.bright.toPrecision(3)+', before and after '+f.usual.toPrecision(2))
     if(has('who'))for(const x of await page.evaluate(f=>window.whose(f),f))console.log('   '+x)
   }
   if(rate>=48)console.log(flashes.size?flashes.size+' pictures with a flash':'no flash')

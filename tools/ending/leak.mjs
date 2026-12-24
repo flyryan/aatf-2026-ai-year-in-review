@@ -1,7 +1,7 @@
 // Somebody jumps on in the middle of a preparation. Does every station give back
 // what it took from the graphics card? Each one is stopped at eight places, then
 // built and dropped whole, and what is left on the card is counted.
-//   python3 working/opus/far.py . --as LANE --gpu -- node tools/ending/leak.mjs [station ...]
+//   node tools/ending/leak.mjs [station ...]
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
 const only=process.argv.slice(2)

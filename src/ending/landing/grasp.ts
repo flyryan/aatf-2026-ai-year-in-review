@@ -1,11 +1,11 @@
-import {type C,type Point,mix,paint,spot,tint,oval} from '../../overture/paint.ts'
+import {type C,type Point,paint,sheet,spot,tint,oval} from '../../overture/paint.ts'
 import {pencil} from '../../overture/hands.ts'
 import type {Step} from '../../overture/shaders.ts'
 import {shadow} from './shadow.ts'
 import {flat,now} from './slice.ts'
 
 // The writing paw of src/overture/hands.ts, line for line, with one thing it
-// cannot do there: the pencil turns round between the fingers.
+// cannot do there: it lets the pencil go.
 const edge='#181519',deep='#14131b'
 const rim='#ffda9978',hint='#efd2a44a'
 
@@ -32,7 +32,7 @@ const flatPaw=(lift:number)=>new Path2D(
 // them lies every height. Offsets go by the frame, not by the turn of the paw.
 type Cast={x:number,y:number,w:number,h:number,near:HTMLCanvasElement,far:HTMLCanvasElement}
 const casts=new Map<string,Cast>()
-export const forgetPaws=()=>casts.clear()
+export const forgetPaws=()=>{casts.clear();flatOne=undefined}
 function *throwOne(name:'grasp'|'brace'):Generator<Step,Cast>{
   const box=name==='grasp'?{x:240,y:120,w:2300,h:1150}:{x:-720,y:150,w:1140,h:1900},q=.28
   const draw=()=>{const g=flat(box.w*q,box.h*q);g.scale(q,q);g.translate(-box.x,-box.y);g.fillStyle='#fff';g.fill(name==='grasp'?body:flatPaw(0));return g}
@@ -59,7 +59,7 @@ function tracks(c:C,lines:string,nodes:Point[],width=4) {
   c.restore()
 }
 
-function grasp(c:C,tip:Point,angle:number,size:number,height:number,pressure:number,turn:number){
+export function grasp(c:C,tip:Point,angle:number,size:number,height:number,pressure:number,held:boolean){
   c.save()
   c.translate(...tip)
   c.rotate(angle+.634)
@@ -70,7 +70,7 @@ function grasp(c:C,tip:Point,angle:number,size:number,height:number,pressure:num
   c.save()
   c.translate(0,68*height)
   spot(c,537,585,256+height*52,58+height*33,'#42201161','#44201500')
-  c.globalAlpha*=.69*(1-height*.965)**2*Math.cos(turn/2)**2
+  c.globalAlpha*=held?.69*(1-height*.965)**2:0
   paint(c,'M287 550 Q458 532 644 568 L709 621 Q483 596 287 550Z',
     tint(c,285,544,649,596,'#351d19a1','#33181154','#33181100'))
   c.restore()
@@ -102,13 +102,11 @@ function grasp(c:C,tip:Point,angle:number,size:number,height:number,pressure:num
   c.save();c.clip(body);c.translate(287,550);c.rotate(-.634)
   paint(c,'M88 10 H555 V64 H88Z',tint(c,0,12,0,61,'#1b0e0fb8','#0c0b1200'))
   c.restore()
-  // Held at one place, a third of the way up. Turned round, the rubber end
-  // comes to where the point was.
-  const angle1=-.634-turn,out=mix(230,470,turn/Math.PI)
-  pencil(c,472.3-out*Math.cos(angle1),413.8-out*Math.sin(angle1),angle1,700,true)
+  // Held at one place, a third of the way up.
+  if(held)pencil(c,472.3-230*Math.cos(-.634),413.8-230*Math.sin(-.634),-.634,700,true)
   c.save()
   c.translate(472,383)
-  c.rotate(-.029*pressure-.16*Math.sin(turn))
+  c.rotate(held?-.029*pressure:-.10)
   c.translate(-472,-383)
   const index='M369 417 Q365 394 399 352 Q403 339 415 328 C440 299 440 276 467 251 '+
     'Q515 227 524 286 Q516 343 480 370 Q476 399 425 420 Q389 444 372 413Z'
@@ -121,7 +119,7 @@ function grasp(c:C,tip:Point,angle:number,size:number,height:number,pressure:num
   c.restore()
   // The inside of the thumb yields slightly under writing pressure.
   c.save()
-  c.translate(639,431);c.rotate(.10*Math.sin(turn));c.scale(1+.013*pressure,1-.042*pressure);c.translate(-639,-431)
+  c.translate(639,431);c.rotate(held?0:.07);c.scale(1+.013*pressure,1-.042*pressure);c.translate(-639,-431)
   const thumb='M648 390 C618 405 588 404 546 392 Q475 372 437 402 C414 424 425 457 455 474 '+
     'C495 505 548 486 588 511 Q618 534 700 536 L737 440 Z'
   paint(c,thumb,tint(c,536,383,520,515,'#7f6954','#584c43','#49423e','#393538','#25252d'))
@@ -138,21 +136,28 @@ function grasp(c:C,tip:Point,angle:number,size:number,height:number,pressure:num
   c.restore()
 }
 
-export function leftGrasp(c:C,[x,y]:Point,angle:number,size:number,height:number,pressure:number,turn:number){
-  c.save();c.translate(x,y);c.scale(-1,1)
-  grasp(c,[0,0],angle,size,height,pressure,turn)
-  c.restore()
+// It lies flat while the camera moves: then it is one picture. So many strokes
+// over a moving room, and Chrome leaves a thin line across it in some frames.
+let flatOne:HTMLCanvasElement|undefined
+const arm={x:-720,y:225,w:1030,h:1300,q:1.15}
+export function prepareBrace(){
+  if(flatOne)return flatOne
+  const c=sheet(arm.w*arm.q,arm.h*arm.q)
+  c.scale(arm.q,arm.q);c.translate(-arm.x,-arm.y);drawn(c,flatPaw(0),0)
+  return flatOne=c.canvas
 }
 // The paw that keeps the page flat, from the same file.
-export function brace(c:C,x:number,y:number,scale:number,roll:number,release:number){
+export function brace(c:C,x:number,y:number,scale:number,roll:number,release:number,moving=false){
   c.save()
   c.translate(x,y)
   c.rotate(roll)
   c.scale(scale,scale)
   c.translate(-207,-241)
-  const lift=release*22
-  const paw=flatPaw(lift)
   cast(c,'brace',release*.26)
+  if(moving)c.drawImage(prepareBrace(),arm.x,arm.y,arm.w,arm.h);else drawn(c,flatPaw(release*22),release)
+  c.restore()
+}
+function drawn(c:C,paw:Path2D,release:number){
   paint(c,paw,tint(c,91,265,201,510,'#95785a','#5b5045','#47413e','#393638','#2c2a30','#26252e'))
   c.save();c.clip(paw)
   spot(c,119,328,172,186,'#ffdb9c20','#d8994e00')
@@ -176,5 +181,4 @@ export function brace(c:C,x:number,y:number,scale:number,roll:number,release:num
     [[83,503],[122,525],[143,559]],3.85)
   c.restore()
   paint(c,paw,null,4.4,edge)
-  c.restore()
 }

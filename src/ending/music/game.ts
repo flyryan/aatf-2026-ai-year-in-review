@@ -1,6 +1,6 @@
 import sprites from './sprites.json' with {type:'json'}
 import {rand} from '../../stage/math.ts'
-import {type Layout,S,bar,beat,bell,cues,height,pitch,rail,staff} from './place.ts'
+import {type Layout,S,bar,beat,bell,cues,height,noseAt,pitch,rail,staff} from './place.ts'
 import {isDrum,isLead,isLow,notes} from './notes.ts'
 
 // July as a game from the eighties: 10,000 pixels, thirteen colours. Everything sits on whole pixels, and there is one
@@ -9,13 +9,16 @@ const ink:Record<string,readonly [number,number,number]>={
   k:[5,6,15],n:[13,20,62],b:[30,48,140],t:[12,74,82],T:[24,128,120],m:[92,208,176],w:[252,240,192],y:[248,184,48],
   o:[224,112,24],r:[208,44,30],B:[74,36,16],g:[128,136,160],p:[80,38,120],q:[208,80,138],d:[8,12,38]}
 export const rate=4/beat
+// Pixels that the ground goes by with every picture. What repeats on it repeats
+// after eight, so that each picture shows which way it goes.
+const step1=3
 export class Game{
   readonly data:Uint8Array
   // The tune, in steps of the game: when, how high, how long.
   private readonly tune:{s:number,y:number,wide:number}[]
   constructor(readonly l:Layout){
     this.data=new Uint8Array(l.cols*l.rows*4)
-    this.tune=notes.filter(o=>o.version===1&&o.part==='lead').map(o=>({s:Math.round((o.t-cues.first)*rate),y:this.row(height(o.midi)),wide:Math.max(4,Math.round(o.hold*2*rate)-1)}))
+    this.tune=notes.filter(o=>o.version===1&&o.part==='lead').map(o=>({s:Math.round((o.t-cues.first)*rate),y:this.row(height(o.midi)),wide:Math.max(4,Math.round(o.hold*step1*rate)-2)}))
   }
   // The engine jumps for every note of the tune and knocks on its block. The
   // coaches do the same a little later and not as high.
@@ -38,6 +41,9 @@ export class Game{
   private box(x:number,y:number,w:number,h:number,k:string){for(let j=0;j<h;j++)for(let i=0;i<w;i++)this.put(x+i,y+j,k)}
   private stamp(s:readonly string[],x:number,y:number){s.forEach((row,j)=>{for(let i=0;i<row.length;i++)this.put(x+i,y+j,row[i])})}
   col(x:number){return Math.floor(x/pitch+this.l.cols/2)}
+  // The column of its nose and of its bell, at a picture
+  private nose(step:number){return this.col(noseAt(this.l,cues.first+step/rate))}
+  private stack(step:number){return this.nose(step)+Math.round(bell/pitch)}
   row(y:number){return Math.floor((this.l.middle-y)/pitch+this.l.rows/2)}
   // Picture number `step`, counted from the first beat of the music.
   draw(step:number){
@@ -56,7 +62,7 @@ export class Game{
     const mx=this.l.up?14:10,my=this.l.up?34:9
     for(let y=-5;y<=5;y++)for(let x=-5;x<=5;x++)if(x*x+y*y<28)this.put(mx+x,my+y,(x+2)**2+(y+1)**2<20?'w':'y')
     // The town goes by, one pixel every third picture
-    const slow=Math.floor(n/3)
+    const slow=Math.floor(n/3),river=n
     for(let i=0;i<34;i++){
       const w=5+Math.floor(rand(i+31)*7),h=5+Math.floor(rand(i+57)**1.6*19),x=((i*9-slow)%306+306)%306-20
       const dark=i%3?'k':'n'
@@ -66,10 +72,11 @@ export class Game{
     }
     // River: dashes of light
     this.box(0,bank+2,cols,rows-bank,'n')
-    for(let i=0;i<cols;i++){const y=bank+3+Math.floor(rand(i*5+3)*6),x=((i*3-slow)%cols+cols)%cols;if((n+i)%4)this.box(x,y,2,1,i%3?'b':'o')}
+    for(let i=0;i<cols;i++){const y=bank+3+Math.floor(rand(i*5+3)*6),x=((i*3-river)%cols+cols)%cols;if((Math.floor(n/2)+i)%4)this.box(x,y,2,1,i%3?'b':'o')}
     // Five lines, a bar line at every bar
-    const scroll=(at:number)=>this.col(this.l.nose+bell)+Math.round((at-t)*2*rate)
-    for(let i=0;i<5;i++){const y=this.row(staff.low+i*staff.gap);for(let x=0;x<cols;x++)if((x+n*2)%4)this.put(x,y,'b')}
+    // What stands on the ground was under the bell when its note sounded.
+    const scroll=(at:number)=>{const s=(at-cues.first)*rate;return this.stack(s)+Math.round((s-step)*step1)}
+    for(let i=0;i<5;i++){const y=this.row(staff.low+i*staff.gap);for(let x=0;x<cols;x++)if((x+n*step1)%8<6)this.put(x,y,'b')}
     for(let k=0;k<12;k++){const x=scroll(cues.first+k*bar);this.box(x,this.row(staff.low+4*staff.gap),1,this.row(staff.low)-this.row(staff.low+4*staff.gap)+1,'b')}
     // The band: small stones that light up as they pass
     for(const o of notes){
@@ -79,12 +86,12 @@ export class Game{
     }
     // The bridge
     this.box(0,ground+4,cols,rows-ground,'n')
-    const move=n*2
+    const move=n*step1
     for(let x=0;x<cols;x++){
       const a=((x+move)%40+40)%40,b=a-20
       for(let y=ground+3;y<rows;y++){
         const d=y-ground-3,arch=b*b/(17*17)+((d-19)*(d-19))/(14*14)<1&&d<19||Math.abs(b)<17&&d>=19
-        if(d<4||!arch)this.put(x,y,d===0?'B':d===3?'k':(x+move+(y%4<2?0:3))%6===0||y%4===0?'k':d<4?'B':'p')
+        if(d<4||!arch)this.put(x,y,d===0?'B':d===3?'k':(x+move+(y%8<4?0:4))%8===0||y%4===0?'k':d<4?'B':'p')
       }
     }
     // Drums are lamps in the arches.
@@ -97,8 +104,8 @@ export class Game{
     }
     // Rails and sleepers
     this.box(0,ground+1,cols,1,'g');this.box(0,ground+2,cols,1,'k')
-    for(let x=0;x<cols;x++)if(((x+move)%4+4)%4<2)this.put(x,ground+2,'B')
-    const nose=this.col(this.l.nose),apart=519*S/pitch,stack=this.col(this.l.nose+bell),beatOn=((step%4)+4)%4===0
+    for(let x=0;x<cols;x++)if(((x+move)%8+8)%8<4)this.put(x,ground+2,'B')
+    const nose=this.nose(step),apart=519*S/pitch,stack=this.stack(step),beatOn=((step%4)+4)%4===0
     // Its shadow stays on the track.
     const top=ground-22,jump=this.hop(step,top+5),squash=jump===0&&beatOn?1:0
     for(let j=1;j<4;j++){
@@ -107,7 +114,7 @@ export class Game{
     }
     // The tune: blocks to knock on. A block that was hit is only stone.
     for(const o of this.tune){
-      const since=step-o.s,x=stack-1-since*2,y=o.y-(since===0?2:since===1?1:0)
+      const since=step-o.s,x=this.stack(o.s)-1-since*step1,y=o.y-(since===0?2:since===1?1:0)
       if(x>cols||x+o.wide<-12)continue
       const hit=since>=0
       this.box(x-1,y-3,o.wide+2,6,'k');this.box(x,y-2,o.wide,4,hit?since<2?'w':'B':'y')
@@ -146,7 +153,7 @@ export class Game{
       this.box(ex+30+d*(24+i*3+q*3),ground-1-q%2-i,2,2,i<3?'w':'g')
     // Steam, one puff on every beat
     for(let i=0;i<8;i++){
-      const age=((step%4)+4)%4+i*4,r=age<3?1:age<9?2:3,x=stack-2-age*2,y=this.hop(step-age,top+5)
+      const age=((step%4)+4)%4+i*4,r=age<3?1:age<9?2:3,x=this.stack(step-age)-2-age*step1,y=this.hop(step-age,top+5)
       const cy=top-1-y-Math.floor(age/3),k=age>20?'b':age>9?'g':'w'
       if(age<28)for(let v=-r;v<=r;v++)for(let w=-r;w<=r;w++)if(Math.abs(v)+Math.abs(w)<r*2&&(age<14||(v+w+x+cy)%2===0)&&(age<21||(v+x)%2===0))this.put(x+w,cy+v,k)
     }

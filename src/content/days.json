@@ -4616,6 +4616,32 @@
         "Chip Export Controls and AI Policy Fights",
         "AI-Built Software and Coding Agents"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "report": "2026-12-23",
+      "count": 2487,
+      "topics": [
+        "METR's Independent Audits of Anthropic",
+        "Agent Misalignment Research Surge",
+        "Agentic Coding Demos and Job Displacement",
+        "AI Safety Governance and Oversight Infrastructure",
+        "Mistral Discovery Open Science Push",
+        "Frontier Claims and Benchmark Skepticism"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "report": "2026-12-24",
+      "count": 2434,
+      "topics": [
+        "METR Audit of Anthropic Agent Safety",
+        "Altman's Federal AI Safety Agency",
+        "Coding Agents Rewrite Their Own Harnesses",
+        "Claude Opus 5.6 Reception and Rankings",
+        "US-China AI Chip Escalation",
+        "AI-Powered Cybersecurity Threats"
+      ]
     }
   ]
 }

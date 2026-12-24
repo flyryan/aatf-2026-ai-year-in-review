@@ -1,19 +1,22 @@
+import {pictures as dawn} from './dawn/edition.ts'
+
 // Every picture and list that only the ending has, in the order it needs them.
 // The site and the offline film take exactly these along (tools/overture-*.mjs).
 const numbered=(name:string,n:number)=>Array.from({length:n},(_,i)=>name+(i+1))
 const many=(folder:string,names:readonly string[],type='webp')=>names.map(n=>'ending/'+folder+'/'+n+'.'+type)
-const looks=['blue'].flatMap(b=>['wide','tall','phone'].flatMap(k=>['dawn-'+k,'dawn-'+k+'-'+b]))
 export const files={
-  landing:many('landing',['near','room','him','window','key','tap-back','tap-arm','panes','eyes','lids','eye-map','parts','shadow']),
+  landing:many('landing',['long','sweep','night','shade','glass','near','tail',...['write','press'].map(n=>'cast-'+n),
+    ...['lid','crouch','hop','write','press','press-night','back','back-night'].map(n=>'sit-'+n),'him','window','key','tap-back','tap-arm','panes','eyes','lids','eye-map','parts','shadow']),
   open:many('open',[...Array.from({length:12},(_,i)=>'m'+String(i+1).padStart(2,'0')),
-    ...['wide','tall'].flatMap(k=>['board','him','lamp','light','page','table','through','tube','wall','wax'].map(n=>k+'-'+n))]),
+    ...['wide','tall'].flatMap(k=>['board','him','lamp','light','page','table','through','tube','wall','wax','ink'].map(n=>k+'-'+n))]),
   snow:many('snow',['study','sit','first-room','keys','monitor','plate','gold','first-keys','first-skunky']),
-  pool:[...many('pool',['plan'],'bin'),...many('pool',['first',...numbered('study-',4)])],
-  music:many('music',['lines'],'bin'),
+  pool:[...many('pool',['plan'],'bin'),...many('pool',['first','study-2','study-3','study-4'])],
+  music:[...many('music',['lines'],'bin'),...many('music',['skyline'])],
+  films:many('films',['score','town'].flatMap(n=>['wide','phone'].map(k=>n+'-'+k))),
   year:many('year',[...[0,1,2].flatMap(p=>[0,1,2,3].map(s=>'w'+p+s)),...[0,1,2,3,4,5].map(n=>'near'+n)],'avif'),
   // The company's mark with a size of its own. Some browsers paint a drawing without one as nothing.
   names:many('names',['trendai'],'svg'),
-  dawn:many('landing',looks)
+  dawn
 } as const
 // Only whoever stays after the film and looks around needs these.
 export const later=many('films',([['butterfly',5],['dial',3],['firstcut',2],['pencil',3],['pool',5],['proved',4],['swirl',3],['typing',4],['windmill',3]] as const)
@@ -22,7 +25,8 @@ export const later=many('films',([['butterfly',5],['dial',3],['firstcut',2],['pe
 export const carried=(ends:'december'|'landing'|'credits')=>ends==='december'?[]:ends==='landing'?[...files.landing]:[...Object.values(files).flat(),...later]
 // A picture for another shape of screen can wait until somebody turns the phone.
 export function fits(name:string,aspect:number){
-  const kind=/\/(?:open\/(wide|tall)|landing\/dawn-(wide|tall|phone))-?/.exec(name),dawn=kind?.[2]
+  const kind=/\/(?:open\/(wide|tall)|dawn\/(wide|tall)|films\/(?:score|town)-(wide|phone))-?/.exec(name)
   if(!kind)return true
-  return dawn?dawn===(aspect>=1.01?'wide':aspect>.6?'tall':'phone'):kind[1]===(aspect<1?'tall':'wide')
+  if(kind[3])return kind[3]===(aspect<1?'phone':'wide')
+  return kind[2]?kind[2]===(aspect<1.01?'tall':'wide'):kind[1]===(aspect<1?'tall':'wide')
 }

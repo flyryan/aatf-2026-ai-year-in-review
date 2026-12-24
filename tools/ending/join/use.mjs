@@ -5,6 +5,7 @@ import {chromium} from 'playwright'
 import {mkdirSync} from 'node:fs'
 import {hosted} from '../hosted.mjs'
 import {last} from '../../previously-film.mjs'
+import {joins,landing} from '../place.mjs'
 const [out,size]=process.argv.slice(2),[width,height]=size.split('x').map(Number),touch=Math.min(width,height)<500
 mkdirSync(out,{recursive:true})
 const site=await hosted(),browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
@@ -22,16 +23,38 @@ const must=(ok,what,seen)=>{if(!ok)wrong.push(doing+': '+what+' '+JSON.stringify
 const step=async(name,does)=>{doing=name;try{await does()}catch(e){wrong.push(name+': '+e.message.split('\n')[0])}await shot(name.replace(/\W+/g,'-')).catch(()=>{});console.log(name,JSON.stringify(await now().catch(()=>null)))}
 const x=async t=>page.evaluate(t=>{const r=document.querySelector('#position'),b=r.getBoundingClientRect();return [b.left+7+(b.width-14)*t/r.max,b.top+b.height/2]},t)
 const drag=async(a,b)=>{const [x0,y]=await x(a),[x1]=await x(b);await page.mouse.move(x0,y);await page.mouse.down();for(let i=1;i<=8;i++){await page.mouse.move(x0+(x1-x0)*i/8,y);await page.waitForTimeout(40)}}
-await page.goto(site.url+'#t=1880');await page.waitForFunction(()=>document.body.dataset.state==='paused',null,{timeout:60000});await stands()
-await step('a link into the landing',async()=>{const s=await now();must(Math.abs(s.time-1880)<.1&&s.on==='landing','not there',s)})
-await step('plays',async()=>{await page.click('#play');await page.waitForTimeout(3000);const s=await now();must(s.state==='playing'&&s.time>1881.5&&Math.abs(s.time-s.sound)<.12,'clock and sound',s)})
+await page.goto(site.url+'#t='+(joins+12));await page.waitForFunction(()=>document.body.dataset.state==='paused',null,{timeout:60000});await stands()
+await step('a link into the landing',async()=>{const s=await now();must(Math.abs(s.time-joins-12)<.1&&s.on==='landing','not there',s)})
+await step('plays',async()=>{await page.click('#play');await page.waitForTimeout(3000);const s=await now();must(s.state==='playing'&&s.time>joins+13.5&&Math.abs(s.time-s.sound)<.12,'clock and sound',s)})
 await step('pauses',async()=>{await page.keyboard.press('k');const a=await now();await page.waitForTimeout(700);const b=await now();must(b.state==='paused'&&b.quiet&&a.time===b.time,'goes on',b)})
-await step('back into December',async()=>{await page.evaluate(()=>{const p=document.querySelector('#position');p.value=1866.5;p.dispatchEvent(new Event('input'))});await stands();const s=await now();must(s.on==='screen','which canvas',s)})
-await step('plays over the join',async()=>{await page.keyboard.press('k');await page.waitForTimeout(3200);const s=await now();must(s.on==='landing'&&s.time>1868.5&&Math.abs(s.time-s.sound)<.12,'over the join',s)})
-const far=last==='credits'?2052:1896
+await step('back into December',async()=>{await page.evaluate(t=>{const p=document.querySelector('#position');p.value=t;p.dispatchEvent(new Event('input'))},joins-1.5);await stands();const s=await now();must(s.on==='screen','which canvas',s)})
+await step('plays over the join',async()=>{await page.keyboard.press('k');await page.waitForTimeout(3200);const s=await now();must(s.on==='landing'&&s.time>joins+.5&&Math.abs(s.time-s.sound)<.12,'over the join',s)})
+const far=last==='credits'?joins+landing+128:joins+28
 await step('drags',async()=>{
   await drag((await now()).time,far);await page.waitForTimeout(500);await shot('while dragging');await page.mouse.up();await page.waitForTimeout(400);await stands();await page.waitForTimeout(1500)
   const s=await now();must(s.state==='playing'&&Math.abs(s.time-far)<9,'after the drag',s)})
+await step('sources over the credits',async()=>{
+  const a=await now();await page.keyboard.press('s');await page.locator('#notes').waitFor();await page.waitForTimeout(900);await shot('sources');const b=await now()
+  must(b.quiet&&b.state==='paused','the film goes on behind them',b);must(Math.abs(b.time-a.time)<3,'the place is lost',b)
+  must(await page.locator('#month').inputValue(),'no month',b)
+  await page.locator('#notes #close').click();await page.waitForTimeout(300);if((await now()).state!=='playing')await page.keyboard.press('k');await page.waitForTimeout(1500)
+  const c=await now();must(c.state==='playing'&&c.time>b.time+.5&&c.on===a.on,'does not go on',c)})
+await step('a story from there',async()=>{
+  await page.keyboard.press('s');await page.locator('#story-openai-slowed [data-jump]').click();await page.waitForTimeout(600);await stands();await page.waitForTimeout(1500)
+  const s=await now();must(s.on==='screen'&&s.state==='playing'&&s.time<joins&&s.time>joins-12,'not in December',s)
+  await page.evaluate(t=>{const p=document.querySelector('#position');p.value=t;p.dispatchEvent(new Event('input'))},far);await stands()
+  const back=await now();must(back.on===(last==='credits'?'hall':'landing'),'not back',back)})
+if(!touch)await step('the small pictures',async()=>{
+  for(const t of [joins-4,joins+20,far,(await page.evaluate(()=>+document.querySelector('#position').max))-3]){
+    const [px,py]=await x(t);
+    // A hand is never quite still. The first move only brings the bar back.
+    let there=false
+    for(let i=0;i<40&&!there;i++){await page.mouse.move(px+i%2,py);await page.waitForTimeout(100);there=await page.evaluate(()=>!document.querySelector('#peek').hidden&&!document.querySelector('#peek canvas').style.visibility)}
+    must(there,'no picture over '+t,there)
+    
+    const said=await page.locator('#peek span').textContent(),[m,s]=said.split(':').map(Number);must(Math.abs(m*60+s-t)<4,'names another time than '+t,said);await shot('peek '+said)
+  }
+  await page.mouse.move(width/2,height/3)})
 await step('full screen',async()=>{await page.keyboard.press('f');await page.waitForTimeout(900);const s=await page.evaluate(()=>document.fullscreenElement?.tagName);must(s,'no full screen',s)})
 await step('and back',async()=>{await page.keyboard.press('f');await page.waitForTimeout(900);must(!await page.evaluate(()=>document.fullscreenElement),'still full','')})
 await step('bar goes away',async()=>{await page.mouse.move(width/2,height/3);await page.waitForTimeout(4500)})

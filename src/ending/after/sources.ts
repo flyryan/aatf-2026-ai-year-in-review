@@ -8,7 +8,7 @@ const out=(href:string,text:string)=>`<a target="_blank" rel="noopener noreferre
 export const news='https://news.aatf.ai/'
 const zero=out('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0'),open=out('https://openfontlicense.org/','SIL Open Font License 1.1')
 const people=new Set((recordings as string[][]).map(r=>r[1])).size
-const rows:readonly (readonly [string,string])[]=[
+export const rows:readonly (readonly [string,string])[]=[
   ['Every story',out(news,'AI News Daily, news.aatf.ai')],
   ['Idea, choice of stories, direction, final word','Ryan Duff'],
   ['Film, code, animation and score','GPT-6.3 Astra by OpenAI, from the opening through December’s first full cut. Claude Opus 5.6 by Anthropic from December 22 on, including June’s railway yard, six longer December stories, the landing and the credits.'],

@@ -49,29 +49,64 @@ def clock():
 
 
 at, lasts, duration = clock()
+total = pre+duration+post
 
 
-@lru_cache(maxsize=None)
-def picture():
-    """`cue` of the city (seconds of `year`) and where each card of `names`
-    begins (seconds of `names`), from the files that draw them."""
-    ask = ("Promise.all([import('./src/ending/year/time.ts'),import('./src/ending/names/cards.ts')])"
-           ".then(([a,b])=>console.log(JSON.stringify([a.cue,Object.fromEntries(b.cards.map(c=>[c.id,c.from]))])))")
-    cue, cards = json.loads(subprocess.check_output(["node", "--experimental-strip-types", "--no-warnings", "-e", ask], cwd=root, text=True))
-    return cue, cards
+def ask(*tables):
+    """Exported tables of the pictures' own files, through node."""
+    names = ",".join(f"import('./src/ending/{p}')" for p, _ in tables)
+    row = ",".join(f"m[{k}].{t}" for k, (_, t) in enumerate(tables))
+    code = f"Promise.all([{names}]).then(m=>console.log(JSON.stringify([{row}])))"
+    return json.loads(subprocess.check_output(["node", "--experimental-strip-types", "--no-warnings", "-e", code], cwd=root, text=True))
 
 
 @lru_cache(maxsize=None)
 def scene(name):
-    """The times of `open`, `snow` and `pool`, seconds of the station, from the
-    files that draw them."""
-    if name == "open":
+    """The times of a station, in its own seconds, from the files that draw it."""
+    if name == "landing":
+        return json.loads((root/"art/ending/landing/cues.json").read_text())
+    if name == "dawn":
+        own = json.loads((root/"art/ending/dawn/dawn.json").read_text())
+    elif name == "open":
         table = re.search(r"const when=\{([^}]*)\}", (root/"src/ending/open/index.ts").read_text())[1]
-        return {k: float(v) for k, v in re.findall(r"(\w+):([\d.]+)", table)}
-    path, table = {"snow": ("snow/times.ts", "at"), "pool": ("pool/clock.ts", "beats")}[name]
-    ask = f"import('./src/ending/{path}').then(m=>console.log(JSON.stringify(m.{table})))"
-    return json.loads(subprocess.check_output(["node", "--experimental-strip-types", "--no-warnings", "-e", ask], cwd=root, text=True))
-total = pre+duration+post
+        own = {k: float(v) for k, v in re.findall(r"(\w+):(-?[\d.]+)", table)}
+    elif name == "names":
+        cards, = ask(("names/cards.ts", "cards"))
+        own = {c["id"]: c["from"] for c in cards}
+    elif name == "films":
+        tables = "cuts", "whale", "windows", "fold", "scene", "town"
+        *rest, town = ask(*(("films/clock.ts", t) for t in tables))
+        own = dict(zip(tables, rest), **town)
+        # When the spark of the pool reaches the glass of the first picture.
+        own["arrives"] = float(re.search(r"arrives=\{wide:(-?[\d.]+)", (root/"src/ending/films/place.ts").read_text())[1])
+    else:
+        own, = ask({"snow": ("snow/times.ts", "at"), "pool": ("pool/clock.ts", "beats"), "swirl": ("swirl/place.ts", "cues"), "year": ("year/time.ts", "cue")}[name])
+    return {k: v for k, v in own.items() if v is not None}
+
+
+def flakes():
+    """Snow that comes to rest on five strings: (seconds of `snow`, note)."""
+    return [(f["t"], f["midi"]) for f in json.loads((art/"flakes.json").read_text())]
+
+
+def covers():
+    """Every day the film has a cover for, as "MM-DD"."""
+    return json.loads((root/"art/ending/year/windows.json").read_text())["days"]
+
+
+def flights():
+    """Beats of `pool` on which four golden frames go past the lens. They keep
+    time. The film's picture comes when the camera is there."""
+    last = round(scene("pool")["film"]/beat-1.6)
+    return [last-3, last-2, last-1, last]
+
+
+def halt():
+    """When somebody presses pause in `swirl`, and when play: seconds of the ending."""
+    s = scene("swirl")
+    gap = (s["play"]-s["pause"])/beat
+    assert abs(gap-round(gap)) < 1e-6, "the music can only go on in time after whole beats"
+    return at["swirl"]+s["pause"], at["swirl"]+s["play"]
 
 
 class Stage(Pit):
@@ -185,6 +220,8 @@ def save(name, x, folder=work):
 
 
 def load(name, folder=work):
+    if not (folder/(name+".wav")).exists():                 # printed on another machine, brought here small
+        return read(folder/(name+".flac"), 2)
     rate, x = wavfile.read(folder/(name+".wav"))
     assert rate == sr
     return x

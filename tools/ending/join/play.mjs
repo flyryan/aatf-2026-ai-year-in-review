@@ -1,13 +1,14 @@
 // Plays the hosted page from a time to the end, as a visitor would, and writes
 // down when each file was asked for, every wait and every late picture.
-//   node tools/ending/join/play.mjs OUT 1280x720 1783 [seconds]
+//   node tools/ending/join/play.mjs OUT 1280x720 1783 [seconds]     from 0: the whole film
+//   STILL=1 is a visitor whose device asks for less motion.
 import {chromium} from 'playwright'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {hosted} from '../hosted.mjs'
 const [out,size,from,long='400']=process.argv.slice(2),[w,h]=size.split('x').map(Number)
 mkdirSync(out,{recursive:true})
 const site=await hosted(),browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
-const page=await browser.newPage({viewport:{width:w,height:h},...(w<600?{hasTouch:true,isMobile:true,deviceScaleFactor:2}:{})}),wrong=[]
+const page=await browser.newPage({viewport:{width:w,height:h},...(w<600?{hasTouch:true,isMobile:true,deviceScaleFactor:2}:{}),...process.env.STILL?{reducedMotion:'reduce'}:{}}),wrong=[]
 page.on('pageerror',e=>wrong.push(e.message));page.on('console',m=>{if(m.type()==='error'||m.type()==='warning'&&!/GPU stall/.test(m.text()))wrong.push(m.text().slice(0,300))})
 page.on('response',r=>{if(r.status()>=400)wrong.push(r.status()+' '+r.url())})
 await page.addInitScript(()=>{
@@ -18,9 +19,9 @@ await page.addInitScript(()=>{
   requestAnimationFrame(tick)
   document.addEventListener('DOMContentLoaded',()=>new MutationObserver(()=>{const o=document.getElementById('screen');log.waits.push([+document.getElementById('position').value,o.hasAttribute('aria-busy')?'waits':'goes on',Math.round(performance.now())])}).observe(document.getElementById('screen'),{attributes:true,attributeFilter:['aria-busy']}))
 })
-await page.goto(site.url+'#t='+from)
-await page.waitForFunction(()=>document.body.dataset.state==='paused'&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
-await page.click('#play')
+await page.goto(site.url+(+from?'#t='+from:''))
+await page.waitForFunction(first=>(first?!document.querySelector('#start').disabled:document.body.dataset.state==='paused')&&!document.querySelector('#screen').hasAttribute('aria-busy'),!+from,{timeout:120000})
+await page.click(+from?'#play':'#start')
 const end=Date.now()+Number(long)*1000,heard=[];let said=''
 while(Date.now()<end){
   await page.waitForTimeout(1000)
@@ -39,6 +40,8 @@ console.log('MB by film time',JSON.stringify(Object.fromEntries(Object.entries(p
 console.log('waits',JSON.stringify(seen.waits))
 console.log('late pictures (over 34 ms)',seen.late.length,JSON.stringify(seen.late.sort((a,b)=>b[1]-a[1]).slice(0,14)))
 console.log('heard',heard.length,JSON.stringify(heard.slice(0,14)))
+const [state,at,length]=await page.evaluate(()=>[document.body.dataset.state,...['value','max'].map(k=>+document.getElementById('position')[k])])
+if(+from+Number(long)>length+20&&!(state==='end'&&length-at<.05))wrong.push('stopped at '+at+' of '+length+', '+state)
 console.log(wrong.length?'WRONG '+JSON.stringify([...new Set(wrong)].slice(0,8)):'nothing wrong')
 await browser.close();await site.close()
 process.exitCode=wrong.length?1:0

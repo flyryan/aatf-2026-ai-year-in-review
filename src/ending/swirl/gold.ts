@@ -1,45 +1,30 @@
 import * as T from 'three'
 import {tone} from '../world/glsl.ts'
-import {cues,model} from './place.ts'
-import {base,f,stream,v} from './glsl.ts'
+import {film,whirl} from './place.ts'
+import {base,f,stream,wires} from './glsl.ts'
 import {glowing} from './lights.ts'
 
 // The model that was turned down: thick gold wire along the paper's flow.
-// One tube, drawn once for each line of the flow, shaped on the card.
-export const stroke={from:[-4.6,-.75,-9.6] as const,to:[5.4,6.1,-9.6] as const,time:.34}
-// How it is shown: leaning far towards the visitor, clear of its words
-const over=1.22,lift=.36,size=model.size*.94
+// One tube, drawn once for each line of the flow, shaped on the card. The lights
+// run on the very same wires.
 const shape=base+stream()+`
-uniform float time,power,turned;
-const vec3 middle=${v([model.at[0],model.at[1]+lift,model.at[2]])};
-float still(float t){float a=min(t,${f(cues.stroke)}),b=clamp(t-${f(cues.stroke)},0.,.7);return .21*(a+b-b*b/1.4);}
-vec3 wire(float row,float s,float turn){
-  vec4 p=flowAt(row,s);
-  float a=p.w+p.y+turn+still(time);
-  // Leaning far over, it opens: we look down through its hollow middle.
-  vec3 q=vec3(p.x*1.12*cos(a),p.z*.86,p.x*1.12*sin(a));
-  return middle+${f(size)}*vec3(q.x*.985+q.y*.17,(q.y*.985-q.x*.17)*${f(+Math.cos(over).toFixed(4))}+q.z*${f(+Math.sin(over).toFixed(4))},(q.y*.985-q.x*.17)*${f(+Math.sin(over).toFixed(4))}-q.z*${f(+Math.cos(over).toFixed(4))});
-}
+uniform float time,power;
+`+wires+`
+const vec3 middle=whirlAt;
+vec3 wire(float row,float s){return wireAt(row,s,time);}
 // Seconds since the red line reached this place.
-float hit(vec3 p){
-  vec2 a=${v(stroke.from)}.xy,b=${v(stroke.to)}.xy;
-  // Seen from the visitor's place, the stroke lies in front of the model.
-  vec2 q=(p.xy-vec2(0.,1.7))*(11.4/(1.8-p.z))+vec2(0.,1.7);
-  vec2 d=b-a;float l=length(d);d/=l;
-  float u=clamp(dot(q-a,d)/l,0.,1.),far=abs(dot(q-a,vec2(-d.y,d.x)));
-  if(turned>.5)u=1.-u;
-  return time-${f(cues.stroke)}-${f(stroke.time)}*u-.115*far;
-}`
+float hit(vec3 p){return time-${f(film.stroke)}-reached(p);}
+`
 const vertex=shape+`
 attribute vec4 strand;
 varying vec3 at,normal_,ink;
-varying float age,along,depth,tip_,grown_;
+varying float age,along,depth,tip_,grown_,fed;
 void main(){
   // Each wire is drawn from its outer end inwards, some sooner, some later.
-  float grown=ease(0.,1.,(time-.55-1.25*fract(strand.w*5.))/1.35);
-  float s=position.x*grown,row=strand.x,turn=strand.y;
+  float grown=ease(0.,1.,(time-${f(film.model)}-.85*fract(strand.w*5.))/1.25);
+  float s=position.x*grown,row=strand.x;
   if(grown<.004){gl_Position=vec4(0.,0.,-3.,1.);return;}
-  vec3 p=wire(row,s,turn),a=wire(row,max(0.,s-.004),turn),b=wire(row,min(1.,s+.004),turn);
+  vec3 p=wire(row,s),a=wire(row,max(0.,s-.004)),b=wire(row,min(1.,s+.004));
   vec3 dir=normalize(b-a+vec3(1.e-6)),out_=normalize(p-middle+vec3(0.,.001,0.));
   vec3 side=normalize(cross(dir,out_)),up=cross(side,dir);
   float g=position.y*6.2831853;
@@ -48,21 +33,23 @@ void main(){
   float thick=strand.z*smoothstep(0.,.10,s)*(1.-smoothstep(.80,1.,position.x))*(.55+.45*sin(3.1416*s));
   // The weight goes first: a tube becomes a line. Then the line sinks.
   float thin=smoothstep(0.,.42,age);
-  thick=mix(thick,.0035,thin);
+  thick=mix(thick,.005,thin);
   float sink=max(0.,age-.28);
   p.y-=sink*sink*(1.0+1.5*strand.w)*(.75+.5*sin(s*9.+row));
   p.xz+=(p.xz-middle.xz)*.05*sink;
   p+=n*thick;
   at=(modelMatrix*vec4(p,1.)).xyz;normal_=n;along=s*60.+row;
-  depth=length(p.xz-middle.xz)/4.4;
+  depth=length(p.xz-middle.xz)/6.4;
   ink=mix(vec3(1.,.76,.30),mix(vec3(1.,.62,.20),vec3(1.,.88,.55),fract(strand.w*7.)),.5);
   tip_=position.x;grown_=grown;
+  // What the lights bring in runs on inside the wire.
+  fed=strand.y*ease(0.,1.,((time-${f(film.into+2.2)})*.085-s)/.12);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`
 const fragment=base+tone+`
 uniform float time,power;
 varying vec3 at,normal_,ink;
-varying float age,along,depth,tip_,grown_;
+varying float age,along,depth,tip_,grown_,fed;
 // A dark studio with the city below, a tall warm window on the left and a
 // cold one on the right, as goldsmiths light their work.
 vec3 room(vec3 r){
@@ -86,6 +73,7 @@ void main(){
   c*=mix(.46,1.,smoothstep(.06,.60,depth))*mix(.62,1.,smoothstep(-20.,-11.,at.z));
   // The end that is still being drawn glows.
   c+=vec3(1.,.62,.22)*1.8*smoothstep(.93,1.,tip_)*step(grown_,.999);
+  c+=vec3(1.,.58,.16)*fed*.42*(.6+.4*noise2(vec2(along*.35-time*5.,2.)));
   // Where the line passed, the metal cools to a thin drawn line.
   float line=smoothstep(.02,.40,age);
   float flash=exp(-22.*max(0.,age))*step(0.,age);
@@ -98,7 +86,7 @@ const dustVertex=shape+`
 attribute vec4 strand,seed;
 varying vec3 ink;
 void main(){
-  vec3 p=wire(strand.x,position.x,strand.y);
+  vec3 p=wire(strand.x,position.x);
   float t=hit(p)-.55-.75*seed.x;
   float span=1.1+1.5*seed.y;
   if(t<0.||t>span){gl_Position=vec4(0.,0.,-3.,1.);return;}
@@ -118,7 +106,7 @@ const dustFragment=tone+`
 varying vec3 ink;varying vec2 disc;
 void main(){float r=dot(disc,disc);if(r>1.)discard;gl_FragColor=vec4(light(ink*exp(-3.2*r)*(1.-r)),1.);}`
 
-export function gold(uniforms:Record<string,T.IUniform>,rows:number,light:boolean){
+export function gold(uniforms:Record<string,T.IUniform>,rows:number,light:boolean,open:readonly number[]){
   const along=light?72:112,round=light?6:8,xy:number[]=[],index:number[]=[]
   for(let i=0;i<=along;i++)for(let j=0;j<=round;j++){
     xy.push(i/along,j/round,0)
@@ -127,10 +115,11 @@ export function gold(uniforms:Record<string,T.IUniform>,rows:number,light:boolea
   const g=new T.InstancedBufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute(xy,3));g.setIndex(index)
   const rand=(n:number)=>{const s=Math.sin(n*31.753+19.413)*45627.455;return s-Math.floor(s)}
-  const strands:number[]=[],copies=1
-  for(let c=0;c<copies;c++)for(let i=0;i<rows;i++){
-    const inner=i>=89,wide=i<53
-    strands.push(i,c*Math.PI+(c?.35:0)*rand(i)+.2*rand(i+300),(wide?.092:inner?.040:.064)*(.6+.8*rand(i+71*c+900)**1.5),rand(i+500*c+7))
+  const strands:number[]=[]
+  for(let i=0;i<rows;i++){
+    // The wires that stand open for the lights are the strongest.
+    const inner=i>=89,wide=i<53,way=open.includes(i)
+    strands.push(i,+way,way?.120:(wide?.090:inner?.048:.070)*(.6+.8*rand(i+900)**1.5),rand(i+7))
   }
   g.setAttribute('strand',new T.InstancedBufferAttribute(new Float32Array(strands),4))
   g.instanceCount=strands.length/4

@@ -1,11 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {at,tap,command,deep,drawn,fur,hands,minutes,swung,wrote} from '../src/ending/snow/times.ts'
+import {at,tap,command,deep,drawn,fur,hands,minutes,quiet,swung,wrote} from '../src/ending/snow/times.ts'
 import {strikes,enter} from '../src/may/timing.ts'
 import {position} from '../src/may/keyboard.ts'
 import {Space,wide,tall,limb,pose} from '../src/ending/snow/space.ts'
 import {hallFlake,ground,reach,few,touch} from '../src/ending/snow/fall.ts'
-import {landings} from '../src/ending/snow/landings.ts'
+import {readFileSync} from 'node:fs'
+import {hits} from '../src/ending/music/arrive.ts'
+import {cues,layout,noseAt,passed} from '../src/ending/music/place.ts'
+import {lasts} from '../src/ending/timing.ts'
+import {moment} from '../src/ending/world/moment.ts'
 import {count,passes,place,track} from '../src/ending/snow/prints.ts'
 import {shot} from '../src/ending/snow/layers.ts'
 import study from '../src/ending/snow/study.json' with {type:'json'}
@@ -19,11 +23,18 @@ test('the first note can be read before the line goes on',()=>{
   assert(at.line-at.noted>=1,'it stands for a second, alone')
 })
 // More would be seen as a dip in the light, less turns a part of the picture light and
-// dark more than six times a second (measured on the video).
+// dark more than five times a second (measured on the video).
 test('paper and gold are calm only while the camera swings past them',()=>{
-  for(let t=0;t<=11.3;t+=.1)assert.equal(swung(t),0,'walk, '+t)
-  for(let t=11.8;t<=12.4;t+=.05)near(swung(t),1,1e-9,'swing, '+t)
+  for(const [from,to] of [[0,5.2],[7.1,10.9]])for(let t=from;t<=to;t+=.1)near(swung(t),0,1e-9,'walk, '+t)
+  for(const [from,to] of [[5.6,6.4],[11.4,12.4]])for(let t=from;t<=to;t+=.05)near(swung(t),1,1e-9,'swing, '+t)
   for(let t=13.1;t<=32;t+=.1)assert.equal(swung(t),0,'bones, '+t)
+})
+test('the light calms and returns without a jump, and never goes out',()=>{
+  for(const phone of [false,true])for(let t=0;t<32;t+=1/60){
+    const now=quiet(t,phone),next=quiet(t+1/60,phone)
+    assert.ok(Math.abs(next-now)<.08,'jump at '+t.toFixed(2));assert.ok(1-.62*now>.25,'dark at '+t.toFixed(2))
+    if(!phone&&(t<5.2||t>13.1))assert.equal(now,0,'wide, '+t.toFixed(2))
+  }
 })
 // The score of the ending puts a note under every key, a fifth of a second apart.
 test('the hands of light and the finished hands both type on the beat',()=>{
@@ -87,14 +98,30 @@ test('the gold strands pass through every point marked on every print',()=>{
   })
   assert.ok(passes(count-1)<=at.last+1e-9)
 })
-test('the snow that reaches the pool is snow that fell in this hall',()=>{
-  assert.ok(landings.length>100)
-  const all=Array.from({length:few},(_,i)=>hallFlake(i)),found=new Set(all.map(f=>(touch(f).t-32).toFixed(6)))
-  for(const l of landings){
-    assert.ok(Math.abs(l.x)<5&&l.z<3&&l.z>-5.5&&l.t>-1.6&&l.t<4.5)
-    assert.ok(found.has(l.t.toFixed(6)))
-  }
+test('the snow falls all the way to the strings, and no flake sinks through the floor',()=>{
+  const all=Array.from({length:few},(_,i)=>hallFlake(i)),late=all.filter(f=>touch(f).t>at.end-1&&touch(f).t<at.end+2.6)
+  assert.ok(late.length>100);assert.ok(late.some(f=>touch(f).z<-28),'it snows down there too')
   for(const f of all.slice(0,900)){const e=reach(f.air);near(f.p[1]+f.v[1]*e-f.fall*(f.air-e),ground,1e-4,'floor')}
+})
+// In `music` the large flakes come down on five strings and are notes there.
+test('ten flakes become the ten notes that the score plays',()=>{
+  const score=JSON.parse(readFileSync(new URL('../art/ending/score/flakes.json',import.meta.url)))
+  assert.equal(hits.length,score.length)
+  hits.forEach((h,i)=>{
+    near(h.t+lasts.snow,score[i].t,1e-9,'time');if(i)assert.ok(h.u>hits[i-1].u&&h.t>hits[i-1].t,'from left to right')
+    // Lines and spaces of a treble staff: E4 on the lowest line, F5 on the highest.
+    const letter=[0,0,1,1,2,3,3,4,4,5,5,6][score[i].midi%12],octave=Math.floor(score[i].midi/12)-1
+    assert.equal(h.place,(octave-4)*7+letter-2);assert.ok(Math.abs(h.string*2-h.place)<=1,'it touches its string')
+  })
+  assert.ok(hits.at(-1).t+.55<cues.unfold,'the last one is a note before the game begins')
+})
+// Ryan's wish of December 24: the date stands beside every time.
+test('every clock has its date, and it is the right evening',()=>{
+  for(let t=0;t<at.end;t+=.25)assert.match(moment(17,19*60+Math.floor(minutes(t))),/^December 17, [78]:\d\d PM$/)
+  for(const id of ['snow','music']){
+    const code=readFileSync(new URL('../src/ending/'+id+'/index.ts',import.meta.url),'utf8')
+    for(const m of code.matchAll(/\d{1,2}:\d\d [AP]M/g))assert.match(code.slice(Math.max(0,m.index-13),m.index),/December 1[78], $/,id+': '+m[0])
+  }
 })
 
 // The head is drawn once for each look and turned by the graphics card. Its turn
@@ -116,5 +143,18 @@ test('his head turns as in the film',async()=>{
     watch(pen,t,{width:2048,height:2600},{width:2048,height:1152},0)
     assert.equal(seen.length,3)
     for(const p of [[620,250],[769,336],[850,100]]){const back=on(nod(t).at,on(m,p));near(back[0],p[0],1e-6,'x at '+t);near(back[1],p[1],1e-6,'y at '+t)}
+  }
+})
+// It once stood still in the picture while the ground ran backwards under it.
+test('the train goes forward in the picture as long as it is seen, and the camera never back',()=>{
+  for(const [w,h] of [[1920,1080],[1080,1920],[1440,1080]]){
+    const l=layout({w,h}),dt=1/60
+    for(let t=cues.unfold+dt;t<cues.end;t+=dt){
+      // The cut to the painting begins a new picture.
+      if(t<cues.third&&t+dt>=cues.third)continue
+      const at=w+'x'+h+' at '+t.toFixed(2)
+      assert.ok(noseAt(l,t+dt)-noseAt(l,t)>=.1*dt,'it stands or falls back, '+at)
+      assert.ok(passed(l,t+dt)-passed(l,t)>=-1e-6,'the camera goes back, '+at)
+    }
   }
 })

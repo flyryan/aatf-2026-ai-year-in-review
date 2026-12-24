@@ -25,9 +25,15 @@ export interface Card{
   columns?:number
   badge?:boolean
 }
-// Seconds for each card, on the beat. The sources get short names here and stand
-// in full in the page's Sources panel.
-export const plan:readonly (readonly [string,number])[]=[['ryan',6.4],['astra',5.6],['claude',5.6],['tools',6.4],['sound',5.6],['rest',4.4],['source',4.4]]
+// Seconds for each card, on the beat. The tools stand for a moment, then they
+// are the first lines of the roll (roll.ts), and that has all the others.
+export const plan:readonly (readonly [string,number])[]=[['ryan',6.4],['astra',5.6],['claude',5.6],['tools',lasts.names-22.4],['source',4.8]]
+export const roll={from:19.2,to:lasts.names-4.8}
+// Above it the heading of a list waits until its last name has passed.
+export const heading=.050
+// Where type fades out above and comes up out of the light below, in parts of
+// the picture's height.
+export const edges=(phone:boolean)=>phone?[.066,.115,.845,.905] as const:[.066,.118,.82,.89] as const
 const what:Record<string,Omit<Card,'id'|'from'|'to'>>={
   ryan:{head:{role:'Idea, choice of stories, direction, final word',name:'Ryan Duff'}},
   astra:{head:{role:'',name:'GPT-6.3 Astra',by:'OpenAI'},lines:['Film, code, animation and score,|from the opening through December’s first full cut','“The City That Answered”,|given six hours to make it on its own']},
@@ -35,10 +41,6 @@ const what:Record<string,Omit<Card,'id'|'from'|'to'>>={
   tools:{columns:2,entries:[{role:'Paintings',name:'Nano Banana 3',by:'Google'},{role:'June’s railway yard',name:'GPT Image 2.5',by:'OpenAI'},
     {role:'Motion studies',name:'Seedance 2.5 and 2.6',by:'ByteDance'},{role:'Camera plans, windmill mechanism, whale',name:'Blender'}],
     foot:{role:'Optimization',name:'GPT-6.3 Astra|and Claude Opus 5.6'}},
-  sound:{columns:2,entries:[{role:'Voices',name:'VocalSet~CC BY 4.0|Epic Choir'},{role:'Instruments',name:'VSCO 2 Community Edition,|Karoryfer'},
-    {role:'Field recordings',name:'Freesound, BigSoundBank'},{role:'Humpbacks',name:'American Samoa|and Glacier Bay'}]},
-  rest:{columns:2,entries:[{role:'Terence Tao interview',name:'Numberphile'},{role:'Notification',name:'Sound Wala'},
-    {role:'Type',name:'Gotham by Hoefler&Co.|and six open typefaces'},{role:'Full credits',name:'under Sources'}]},
   source:{badge:true}
 }
 export const cards:Card[]=[]
@@ -74,8 +76,8 @@ function even(c:CanvasRenderingContext2D,s:string,font:string){
 // The last card, measured once for the picture and for the link over it.
 // Upright, the longest card needs 740 units of height: less on a tablet, or on a
 // phone whose browser shows its bars.
-const unit=(w:number,h:number)=>w/h<1?Math.min(w/390,h/740):Math.min(w/1280,h/640)
-const above=(phone:boolean)=>phone?.045:.0
+export const unit=(w:number,h:number)=>w/h<1?Math.min(w/390,h/740):Math.min(w/1280,h/640)
+export const above=(phone:boolean)=>phone?.045:.0
 export function sourceAt(w:number,h:number){
   const phone=w/h<1,u=unit(w,h),d=(phone?112:100)*u,big=(phone?50:92)*u,y=h*(phone?.18:.145)
   const line=y+d/2+(phone?44:46)*u,base=line+big*1.10,next=base+(phone?40:50)*u
@@ -195,7 +197,8 @@ export function addressOnCard(t:number,w:number,h:number){
 export interface Board{
   readonly painted:Painted
   readonly meshes:Mesh<PlaneGeometry,ShaderMaterial>[]
-  set(show:number,gone:number,push:number,bright?:number):void
+  // `lift` pixels higher, for the card that goes along with the roll.
+  set(show:number,gone:number,push:number,bright?:number,lift?:number):void
   dispose():void
 }
 // Type stands on the picture itself, at the distance where the lens is sharp,
@@ -205,18 +208,18 @@ export function* board(kit:Kit,painted:Painted,w:number,h:number,distance:number
   const top=above(w/h<1)*h
   const one=({canvas,left,top:up}:Painted,map:Texture,mark:boolean)=>{
     const over=up+top,box=[(left+canvas.width/2)/w*2-1,1-(over+canvas.height/2)/h*2,canvas.width/w*2,canvas.height/h*2]
-    const u:Record<string,IUniform>={map:{value:map},show:{value:0},gone:{value:0},push:{value:0},bright:{value:1},far:{value:distance},reach:kit.air.reach,size:kit.air.size,box:{value:box}}
+    const u:Record<string,IUniform>={map:{value:map},show:{value:0},gone:{value:0},push:{value:0},bright:{value:1},far:{value:distance},reach:kit.air.reach,size:kit.air.size,box:{value:box},lift:{value:0},fade:{value:edges(w<h).slice(0,2)}}
     const material=new ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,
-      vertexShader:`uniform float far;uniform float reach;uniform float push;uniform vec2 size;uniform vec4 box;varying vec2 at;varying float wide;
-        void main(){at=uv;vec2 p=(box.xy+position.xy*box.zw)*(1.+push);wide=p.x*.5;
+      vertexShader:`uniform float far;uniform float reach;uniform float push;uniform vec2 size;uniform vec4 box;uniform float lift;varying vec2 at;varying float wide;varying float top;
+        void main(){at=uv;vec2 p=(box.xy+position.xy*box.zw)*(1.+push);wide=p.x*.5;p.y+=lift*2.;top=.5-p.y*.5;
           gl_Position=projectionMatrix*vec4(p.x*far*reach*size.x/size.y,p.y*far*reach,-far,1.);}`,
       fragmentShader:mark?`uniform sampler2D map;uniform float show;uniform float gone;varying vec2 at;
         void main(){vec4 s=texture2D(map,at);gl_FragColor=vec4(s.rgb*.9,s.a*smoothstep(.45,.95,show)*(1.-gone));}`
-      :`uniform sampler2D map;uniform float show;uniform float gone;uniform float bright;varying vec2 at;varying float wide;${noise}
+      :`uniform sampler2D map;uniform float show;uniform float gone;uniform float bright;uniform float lift;uniform vec2 fade;varying vec2 at;varying float wide;varying float top;${noise}
         void main(){
           vec4 s=texture2D(map,at);
           float k=smoothstep(0.,.5,show*1.5-abs(wide)*.9-.1*value(at*vec2(40.,9.)));
-          float a=s.a*k*(1.-gone);
+          float a=s.a*k*(1.-gone)*(lift>0.?smoothstep(fade.x,fade.y,top):1.);
           gl_FragColor=vec4(s.rgb*(.86+.9*(1.-smoothstep(.0,.6,show*1.5-abs(wide)*.9-.35)))*bright,a);
         }`})
     const mesh=new Mesh(new PlaneGeometry(),material);mesh.frustumCulled=false;mesh.renderOrder=70;mesh.layers.set(3)
@@ -228,6 +231,6 @@ export function* board(kit:Kit,painted:Painted,w:number,h:number,distance:number
   finally{if(maps.length<whole.length)for(const m of maps)m.dispose()}
   const all=whole.map((p,i)=>one(p,maps[i],i>0))
   return {painted,meshes:all.map(a=>a.mesh),
-    set(show,gone,push,bright=1){for(const {mesh,u} of all){mesh.visible=show>.001&&gone<.999;u.show.value=show;u.gone.value=gone;u.push.value=push;u.bright.value=bright}},
+    set(show,gone,push,bright=1,lift=0){for(const {mesh,u} of all){mesh.visible=show>.001&&gone<.999&&lift<h;u.lift.value=lift/h;u.show.value=show;u.gone.value=gone;u.push.value=push;u.bright.value=bright}},
     dispose(){for(const {mesh,u} of all){mesh.geometry.dispose();mesh.material.dispose();u.map.value.dispose()}}}
 }

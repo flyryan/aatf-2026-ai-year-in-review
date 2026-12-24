@@ -2,9 +2,10 @@
    python art/ending/open/cut.py [preview.jpg]     (needs numpy, opencv, pillow)
    python art/ending/open/cut.py page              only the page and its wax, when nothing else changed
    python art/ending/open/cut.py him               and he himself, on his old outline below the seat
+   python art/ending/open/cut.py room              the landing painted its room anew: the sheets as they are take it over
 Reads the landing's plates and the pictures of bake.mjs, writes public/ending/open/. Five of those plates
 (wide-room-2, wide-desk-2, wide-wall-1, plate-desk-1, plate-wall-1) are no longer there: what was cut
-from them is in public/ending/open/, and only the two short ways still run. Everything lies in the
+from them is in public/ending/open/, and only the three short ways still run. Everything lies in the
 room's own units (src/ending/landing/room.ts: world)."""
 import cv2,sys,json,numpy as np
 from PIL import Image
@@ -12,9 +13,9 @@ L='working/ending/build/landing/masters/';P='public/ending/open/';B='working/end
 k=2
 def page(name,g):
     Image.open(B+name+'-page.png').save(P+name+'-page.webp',quality=86,alpha_quality=90,exact=True,method=6)
-    for key in('wax','through'):Image.open(B+name+'-'+key+'.png').convert('RGB').resize((1200,round(1200*g['area'][3]/g['area'][2])),Image.LANCZOS).save(P+name+'-'+key+'.webp',quality=82,method=6)
+    for key in('wax','through'):Image.open(B+name+'-'+key+'.png').convert('RGB').save(P+name+'-'+key+'.webp',quality=82,method=6)
 def keep(shape):json.dump(shape,open('src/ending/open/shape.json','w'),separators=(',',':'))
-only=sys.argv[1] if sys.argv[1:] in(['page'],['him']) else None
+only=sys.argv[1] if sys.argv[1:] in(['page'],['him'],['room']) else None
 was=json.load(open('src/ending/open/shape.json')) if only else {}
 # Traced on wide-room-2 at 1500 by 844.
 U=lambda pts:np.array([(-303.8+x*1684/1500,-116.1+y*902.7/844) for x,y in pts],float)
@@ -34,6 +35,70 @@ body=U([(905,175),(925,176),(945,184),(960,196),(967,203),(966,190),(969,175),(9
  (857,781),(855,796),(847,807),(835,811),(824,809),(800,798),(775,781),(762,778),(749,771),(743,761),(743,752),(742,743),(749,733),(762,726),(776,724),(789,729),(801,737),(812,745),(819,750),(819,725),(823,705),(832,688),(828,684),(837,675),(849,664),(843,662),(860,651),(880,643),(892,640),(904,627),(916,622),(915,618),(917,605),(916,592),(900,606),(889,619),(880,617),(873,623),(865,617),(858,621),(852,618),(829,614),(799,601),(779,589),(754,574),(737,571),(721,561),(711,551),(700,552),(691,552),(686,546),(686,540),(690,533),(689,525),(696,514),(712,510),(722,504),(733,503),(744,509),(750,512),(758,511),(769,521),(777,535),(800,541),(840,546),(852,545),(867,528),(850,527),(835,527),(805,527),(796,524),(793,515),(797,508),(807,506),(812,504),(806,501),(795,503),(785,504),(774,503),(771,497),(777,489),(787,479),(800,471),(820,470),(838,477),(852,485),(868,486),(881,485),(883,484),(887,466),(882,453),(883,445),(892,436),(894,434),(875,435),(854,431),(843,420),(842,412),(840,397),(832,398),(818,394),(805,383),(802,374),(794,365),(790,354),(792,344),(799,337),(812,336),(823,332),(831,320),(837,295),(845,272),(856,254),(867,242),(860,245),(845,255),(831,261),(834,250),(841,235),(854,220),(869,210),(844,212),(847,206),(860,196),(880,188),(900,186),(916,190)])
 T=lambda pts:np.array([(-.1+x*1000.8/1050,-259.1+y*1271.1/1400*1.0) for x,y in pts],float)
 desktall=[T([(-9,714),(680,605),(1060,670),(1060,756),(216,1046),(221,1400),(107,1400),(107,1164),(-9,1206)])]
+# The cord as it comes over the edge of the desk since there is a window, in the room's units, and
+# the foot of the right leg, below which the painting fades.
+cord2=np.array([(-68,403),(-62,398.2),(-52,395.4),(-43,397),(-34,401.6),(-25,409),(-16,417.4),(-8,423.6),(0,427.8),(8,430.2),(18,431.2),(28,432.8),(36,433),(44,432.6)],float)
+leg=np.array([(1002.5,728),(1028.5,738),(1057,727)],float)
+# What nobody knows between what is known, without an edge: from coarse to fine.
+def between(im,known):
+    if min(im.shape[:2])<4:return np.repeat(np.repeat((im*known[...,None]).sum((0,1),keepdims=True)/max(1e-6,known.sum()),im.shape[0],0),im.shape[1],1).astype(np.float32)
+    z=((im.shape[1]+1)//2,(im.shape[0]+1)//2);a=cv2.resize(known,z,interpolation=cv2.INTER_AREA);b=cv2.resize(im*known[...,None],z,interpolation=cv2.INTER_AREA)/np.maximum(a,1e-6)[...,None]
+    c=cv2.GaussianBlur(cv2.resize(between(b,np.minimum(1,a*4)),(im.shape[1],im.shape[0]),interpolation=cv2.INTER_LINEAR),(0,0),1.5)
+    return im*known[...,None]+c*(1-known[...,None])
+# Every sheet keeps its outline. Its colours come from the new room wherever nothing stood before
+# it, and what was hidden gets the new light.
+def anew(name,lit,fill,px,x0,y0,W,H):
+    order=['wall','table','lamp','tube','board','him'];rects=was[name]['sheets'];old={};full={}
+    yy,xx=np.mgrid[0:H,0:W];X=x0+xx/k;Y=y0+yy/k
+    for o in order:
+        old[o]=np.asarray(Image.open(P+name+'-'+o+'.webp').convert('RGBA')).astype(np.float32)
+        x,y,a,b=rects[o];l,t=round((x-x0)*k),round((y-y0)*k);z=(min(W-l,round(a*k)),min(H-t,round(b*k)))
+        full[o]=np.zeros((H,W,4),np.float32);full[o][t:t+z[1],l:l+z[0]]=np.clip(cv2.resize(old[o],z,interpolation=cv2.INTER_CUBIC),0,255)
+    alpha={o:full[o][...,3].copy() for o in order};cord=np.zeros((H,W),np.uint8)
+    if name=='wide':
+        cv2.polylines(cord,[px(cord2)],False,255,round(7.4*k),cv2.LINE_AA,4)
+        near=(X<48)&(Y>376);alpha['lamp'][near]=np.maximum(cord,fill(foot))[near]
+        below=(X>994)&(Y>np.interp(X,leg[:,0],leg[:,1]));alpha['table'][below]=0
+    small=(W//4,H//4);soft=lambda v:cv2.GaussianBlur(cv2.resize(v,small,interpolation=cv2.INTER_AREA),(0,0),16)
+    made={}
+    for i,o in enumerate(order):
+        over=np.maximum.reduce([alpha[q] for q in order[i+1:]]) if i<5 else np.zeros((H,W),np.float32)
+        hidden=cv2.dilate((over>5).astype(np.uint8),np.ones((9,9))).astype(np.float32)
+        own=(alpha[o]>250).astype(np.float32)*(1-hidden)
+        # The light of the wall is taken from the wall, not from the window in it.
+        if o=='wall' and name=='wide':own[(X<-40)&(Y<np.interp(X,[-304,-40],[415,392]))]=0
+        n=np.repeat(own[...,None],3,2);g=(soft(lit*n)+1.2*soft(n)+.01)/(soft(full[o][...,2::-1]*n)+1.2*soft(n)+.01)
+        back=np.clip(full[o][...,2::-1]*cv2.resize(np.clip(g,.3,1.9),(W,H),interpolation=cv2.INTER_LINEAR),0,255)
+        m=np.clip(cv2.GaussianBlur(hidden,(0,0),2)*1.6,0,1)[...,None];c=lit*(1-m)+back*m
+        # Along the outlines of the things, and behind what is as thin as the lamp's arm, the wall runs
+        # on from what is next to it. Upright, a floor begins below.
+        if o=='wall':
+            disc=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n));thing=(over>5).astype(np.uint8)
+            rim=(cv2.dilate(thing,disc(17))-cv2.erode(thing,disc(41))).astype(np.float32)
+            rim=np.maximum(rim,cv2.dilate((alpha['lamp']>5).astype(np.uint8),disc(17)).astype(np.float32))
+            if name=='wide':rim[(X<-40)&(Y<np.interp(X,[-304,-40],[437,392]))]=0
+            m=np.clip(cv2.GaussianBlur(rim,(0,0),2)*1.5,0,1)[...,None]
+            if name=='tall':m=m*np.clip((735-Y)/40,0,1)[...,None]
+            c=c*(1-m)+between(c,1-rim)*m
+        # Where the cord lay with its shadow, wood from just below.
+        if o=='table' and name=='wide':
+            d=round(30*k);w=np.zeros((H,W),np.uint8);cv2.polylines(w,[px(cord2+[-1,6])],False,255,round(24*k),cv2.LINE_AA,4);w[(X>46)]=0
+            w=cv2.GaussianBlur(w,(0,0),5).astype(np.float32)[...,None]/255*(alpha['table']>250)[...,None];c=c*(1-w)+np.roll(lit,-d,0)*w
+        made[o]=c
+    sheets={}
+    for o in order[1:]:
+        x,y,a,b=rects[o];l,t=round((x-x0)*k),round((y-y0)*k);h,w=old[o].shape[:2];r,e=min(W,l+round(a*k)),min(H,t+round(b*k))
+        cut=lambda v:cv2.resize(v[t:e,l:r],(w,h),interpolation=cv2.INTER_AREA)
+        q=old[o][...,3]
+        if name=='wide' and o in('lamp','table'):q=np.where(cut((np.abs(alpha[o]-full[o][...,3])>0).astype(np.float32))>0,cut(alpha[o]),q)
+        c=cut(made[o]);fat=(q>250).astype(np.float32)[...,None];n=cv2.GaussianBlur(c*fat,(0,0),6);d=cv2.GaussianBlur(np.repeat(fat,3,2),(0,0),6);c=np.where(fat>.5,c,n/np.maximum(d,1e-3))
+        # What has become empty at the left goes.
+        first=max(0,np.where(q.max(0)>5)[0][0]-round(10*w/a));q,c=q[:,first:],c[:,first:];x,a=x+first*a/w,a-first*a/w
+        Image.fromarray(np.clip(np.dstack([c[...,::-1],q])+.5,0,255).astype(np.uint8),'RGBA').save(P+name+'-'+o+'.webp',quality=84 if o=='table' else 88,alpha_quality=92,exact=True,method=6)
+        sheets[o]=[round(x,2),y,round(a,2),b]
+    f=1.35 if name=='wide' else .75;pic=lambda im,kk:Image.fromarray(cv2.resize(np.clip(im+.5,0,255).astype(np.uint8),(round(W/k*kk),round(H/k*kk)),interpolation=cv2.INTER_AREA)[...,::-1])
+    pic(made['wall'],f).save(P+name+'-wall.webp',quality=84,method=6);pic(lit,.2).save(P+name+'-light.webp',quality=80,method=6)
+    sheets['wall']=rects['wall'];return sheets
 sets={'wide':dict(box=(-303.8,-116.1,1684,902.7),room=('room-wide-1.png',(-303.8,-116.1,1684,902.7)),bare=('wide-room-2.png',(-303.8,-116.1,1684,902.7)),desk=('wide-desk-2.png',(-303.8,-116.1,1684,902.7)),wall=('wide-wall-1.png',(-303.8,-116.1,1684,902.7)),table=deskwide),
  'tall':dict(box=(0,-257.8,1000,1269.5),room=('../../../../../public/may/typing-room.webp',(0,-257.8,1000,1269.5)),bare=('plate-room-1.png',(-.1,-259.1,1000.8,1271.1)),desk=('plate-desk-1.png',(-.1,-259.1,1000.8,1271.1)),wall=('plate-wall-1.png',(-.1,-259.1,1000.8,1271.1)),table=desktall)}
 shown=[];shape={}
@@ -61,6 +126,7 @@ for name,s in sets.items():
         g=np.array([60,170,90],np.float32);u=rgba[...,3:]/255;v=(rgba[...,:3]*u+g*(1-u))[...,::-1].astype(np.uint8);shown.append(cv2.resize(v,(max(1,round(v.shape[1]*400/v.shape[0])),400),interpolation=cv2.INTER_AREA))
     if only:
         g=json.load(open(B+'shape.json'))[name];g['sheets']=sheets=was[name]['sheets'];shape[name]=g;page(name,g)
+        if only=='room':g['sheets']=anew(name,lit,fill,px,x0,y0,W,H)
         if only=='him':
             l,t,ww,hh=[round(v*k) for v in(sheets['him'][0]-x0,sheets['him'][1]-y0,*sheets['him'][2:])];him=np.zeros((H,W),np.uint8)
             him[t:t+hh,l:l+ww]=cv2.resize(np.asarray(Image.open(P+name+'-him.webp').convert('RGBA'))[...,3],(ww,hh),interpolation=cv2.INTER_LINEAR)

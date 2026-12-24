@@ -1,7 +1,7 @@
 // Pictures and painted canvases sent in strips by world/send.ts, against the
 // same source sent whole and turned by the graphics card, row by row:
-//   python3 working/opus/far.py . --as NAME --gpu -- node art/ending/swirl/strips.mjs
-//   node art/ending/swirl/strips.mjs webkit      on a Mac, through turn.py
+//   node art/ending/swirl/strips.mjs
+//   node art/ending/swirl/strips.mjs webkit      on a Mac
 import {createServer} from 'vite'
 import * as browsers from 'playwright'
 const which=process.argv[2]??'chromium'

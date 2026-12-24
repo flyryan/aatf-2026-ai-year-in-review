@@ -1,6 +1,6 @@
 import {type C,ease,mix} from '../../overture/paint.ts'
 import {rand,sat} from '../../stage/math.ts'
-import {Glass,type Texture} from './glass.ts'
+import {Glass,type Texture} from '../../glass/glass.ts'
 import {brightness,cues,flashes,tones,type Flash} from './times.ts'
 
 // Skunky at the window. The room is dark, the city is far away, and what
@@ -35,6 +35,8 @@ void main(){
     vec2 s=(d-vec2(.012*age,-.004*age))/(R*(.34+.30*age));
     float puff=cloud(s*1.9+from[i].xy*.013+vec2(0.,age*.12)),wall=smoothstep(1.,.1,length(s)+1.1*(puff-.5));
     sky+=glow[i].rgb*(.085*exp(-r*4.6));
+    // The shell breaks: in its first picture it is all light.
+    float hot=r/R;sky+=mix(glow[i].rgb,vec3(glow[i].a),.55)*exp(-age*11.)*(3.2*exp(-hot*hot*70.)+.9*exp(-hot*hot*9.));
     // It outlives the light by seconds: the city shines on it from below.
     float body=wall*(.15+1.05*puff)*exp(-dot(s,s)*1.7)*smoothstep(.05,.5,age);
     sky+=body*(.62*glow[i].rgb+haze[i].rgb*haze[i].a);
@@ -60,13 +62,13 @@ void main(){
 
 // One quad for every star, placed by the graphics card. All of it follows from
 // the age of the burst, so a seek shows what playing would have shown.
-const parts=9
+export const parts=9
 // Burning salts are purer than the light that they leave in a room.
-const sparks={green:[.20,1,.50],gold:[1,.60,.16],rose:[1,.22,.38]} as const
-const starVertex=/* glsl */`#version 300 es
+export const sparks={green:[.20,1,.50],gold:[1,.60,.16],rose:[1,.22,.38]} as const
+export const starVertex=/* glsl */`#version 300 es
 precision highp float;
 in vec2 corner;out vec2 at;out vec4 tint;out vec2 px;out float tip;
-uniform vec2 frame,centre;uniform float age,size,kind,seed,count,rising;uniform vec3 hue;
+uniform vec2 frame,centre;uniform float age,size,kind,seed,count,rising,thin;uniform vec3 hue;
 const float parts=${parts}.;
 float h(float n){return fract(sin(n*12.9898+seed*4.137)*43758.5453);}
 // Air slows every star, then it only falls.
@@ -108,7 +110,7 @@ void main(){
     c=mix(c,vec3(1.,.56,.24),ember*smoothstep(.9,1.9,age)*.75);
     width=.00185*(1.-.4*smoothstep(.3,1.8,age))*(.55+.45*q)*(kind>.5&&kind<1.5?.82:1.);
   }
-  width*=frame.x<frame.y?.58:1.;
+  width*=thin;
   vec2 along=b-a;float l=length(along);vec2 d=l>1e-5?along/l:vec2(1.,0.),n=vec2(-d.y,d.x);
   tip=step(parts-1.5,k)*(rising>0.?.4:1.);
   // Only the last part has a round head, or every joint would show as a bead.
@@ -256,7 +258,7 @@ export class Window{
     const glass=this.glass,scale=Math.min(1,2200/Math.max(w,h)),W=Math.round(w*scale),H=Math.round(h*scale)
     glass.size(W,H)
     const {phone,him,room}=this.shot(w,h,t),T=this.at,frame=[w,h]
-    const now=flashes.map(f=>({f,v:brightness(f,t),age:t-f.at})).filter(s=>s.age>0&&s.age<6).sort((a,b)=>a.age-b.age).slice(0,4)
+    const now=flashes.map(f=>({f,v:brightness(f,t),age:t-f.at})).filter(s=>s.age>=0&&s.age<6).sort((a,b)=>a.age-b.age).slice(0,4)
     const glow=new Array<number>(16).fill(0),from=new Array<number>(16).fill(0),haze=new Array<number>(16).fill(0)
     now.forEach(({f,v,age},i)=>{
       const [x,y]=this.sky(f,w,h,room,phone),[r,g,b]=tones[f.color]
@@ -271,7 +273,7 @@ export class Window{
       if(age<-.95||age>4.8)continue
       const [x,y]=this.sky(f,w,h,room,phone),size=this.reach(f,phone)
       const kind=f.color==='gold'?1:f.color==='rose'?2:0,count=age<0?1:kind===1?Math.round(58+34*f.size):Math.round(70+22*f.size)
-      glass.use('star',{frame,room:shared.room,panes:T.panes,centre:[x,y],size,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:age,rising:age<0?1:0})
+      glass.use('star',{frame,room:shared.room,panes:T.panes,centre:[x,y],size,kind,seed:i*3.71+1,count,hue:sparks[f.color],age:age<0?age+.95:age+.05,rising:age<0?1:0,thin:w<h?.58:1})
       glass.many(count*parts)
     }
     const a=this.acting(t,low)

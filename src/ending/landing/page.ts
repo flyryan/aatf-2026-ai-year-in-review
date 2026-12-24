@@ -1,10 +1,10 @@
 import {type C,type Paints,type Point,ease,mix,oval,paint,sheet,spot,tint,type} from '../../overture/paint.ts'
 import {Paper} from '../../overture/paper.ts'
 import {rand} from '../../stage/math.ts'
-import {cues,taps} from './times.ts'
+import {taps} from './times.ts'
 import {shadow} from './shadow.ts'
 import {flat,now} from './slice.ts'
-const rubber=(at:number)=>cues.eraser.includes(at)
+import {broad,circle,crayon as wax,turns} from './wax.ts'
 
 export const size=(phone:boolean):Point=>phone?[410,560]:[710,431]
 // The line under the print where "faster." stood a year ago.
@@ -105,77 +105,34 @@ export class Page{
   }
 }
 
-// One dot of red pencil. The tip lands, gives, turns a little and leaves.
-// Wax lies on the tops of the paper's grain, so the edge is never a circle.
-// q: pixels for one unit of the page. Close up there is more to see in it.
-export function crayon(r:number,seed:number,q=4){
-  const n=Math.ceil(r*(q>8?1.3:2.9)),c=sheet(n*2*q,n*2*q),fine=q>8
-  c.scale(q,q);c.translate(n,n)
-  const edge=(a:number,k:number)=>r*k*(1+.055*Math.sin(3*a+seed)+.04*Math.sin(5*a+seed*2.3)+.02*Math.sin(11*a+seed*5))
-  const blob=(k:number)=>{
-    const p=new Path2D()
-    for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,d=edge(a,k);p.lineTo(d*Math.cos(a)*1.03,d*Math.sin(a)*.97)}
-    return p
-  }
-  c.fillStyle='#c12829';c.fill(blob(.93))
-  c.save();c.clip(blob(1.02))
-  // Turns of the tip.
-  for(let i=0;i<34;i++){
-    const q=rand(i*3.1+seed),a=rand(i*7.7+seed)*6.28
-    c.strokeStyle=i%3?'#a51d22':'#d8403a';c.globalAlpha=.16+.3*rand(i+seed*9);c.lineWidth=.35+.8*rand(i*2.2+seed)
-    c.beginPath();c.ellipse(.12*r*Math.cos(a),.12*r*Math.sin(a),r*(.16+.84*q),r*(.14+.8*q),seed,a,a+1.4+2.6*rand(i*5+seed));c.stroke()
-  }
-  if(fine)for(let i=0;i<420;i++){
-    // Ridges of wax: each has a lit side and a dark one.
-    const q=Math.sqrt(rand(i*2.3+seed*3)),a=rand(i*9.1+seed)*6.28,turn=.25+1.5*rand(i*4.7+seed),ox=.10*r*Math.cos(a*3),oy=.10*r*Math.sin(a*3)
-    for(const [d,color,alpha] of [[.11,'#7d1016',.42],[-.05,'#f0776a',.34]] as const){
-      c.strokeStyle=color;c.globalAlpha=alpha*(.3+.7*rand(i+seed*7));c.lineWidth=.10+.20*rand(i*6.1)
-      c.beginPath();c.ellipse(ox+d,oy+d,r*q,r*q*.95,seed,a,a+turn);c.stroke()
-    }
-  }
-  c.globalAlpha=1
-  c.restore()
-  if(fine)for(let i=0;i<90;i++){
-    // Crumbs beside it.
-    const a=rand(i*3.3+seed)*6.28,d=r*(.96+.16*rand(i*5.9+seed)**2),k=.08+.28*rand(i*7.7)**2
-    c.globalAlpha=.5+.5*rand(i);oval(c,d*Math.cos(a)*1.03,d*Math.sin(a)*.97,k,k*.7,rand(i+3)>.4?'#c12829':'#8f1b20',a)
-  }
-  c.globalAlpha=1
-  // The paper's grain stays bare here and there, most of all at the edge.
-  c.globalCompositeOperation='destination-out'
-  for(let i=0;i<260;i++){
-    const a=rand(i*1.9+seed)*6.28,d=r*Math.sqrt(rand(i*4.3+seed))*1.05
-    c.globalAlpha=(.1+.6*rand(i+seed))*ease(.35,1,d/r)
-    c.beginPath();c.ellipse(d*Math.cos(a),d*Math.sin(a),.3+.7*rand(i*8+seed),.18+.3*rand(i*6+seed),rand(i)*3,0,7);c.fill()
-  }
-  if(fine)for(let i=0;i<2600;i++){
-    const a=rand(i*1.3+seed*2)*6.28,d=r*Math.sqrt(rand(i*3.9+seed*2))*1.05
-    c.globalAlpha=(.10+.75*rand(i*2+seed))*(.16+.84*ease(.55,1,d/r))
-    c.beginPath();c.ellipse(d*Math.cos(a),d*Math.sin(a),.07+.26*rand(i*8+seed*2),.05+.12*rand(i*6+seed*2),rand(i*4)*3,0,7);c.fill()
-  }
-  c.globalCompositeOperation='source-over';c.globalAlpha=1
-  return {canvas:c.canvas,n}
-}
-const wax=new Map<string,ReturnType<typeof crayon>>()
-export const forgetDots=()=>wax.clear()
+// One dot of red pencil, as wax.ts draws it. q: pixels for one unit of the page.
+export const crayon=(r:number,i:number,q:number,phone:boolean)=>wax(r,i,q,...dots(phone)[i])
+const made=new Map<string,{canvas:HTMLCanvasElement,n:number}>()
+const at=(i:number,phone:boolean)=>i+(phone?'tall':'wide'),fine=6
+export const forgetDots=()=>made.clear()
 export function *prepareDots(phone:boolean){
-  const r=dotSize(phone)
-  for(const i of [0,1,2])if(!wax.has(i+':'+r)){wax.set(i+':'+r,crayon(r,i*2.7+1.3));yield 'work' as const}
+  for(const i of [0,1,2])if(!made.has(at(i,phone))){made.set(at(i,phone),yield* crayon(dotSize(phone),i,fine,phone));yield 'work' as const}
 }
-export function dot(c:C,x:number,y:number,r:number,i:number,grown:number){
-  if(grown<=0)return
-  const key=i+':'+r
-  let w=wax.get(key)
-  if(!w)wax.set(key,w=crayon(r,i*2.7+1.3))
-  c.save();c.translate(x,y)
-  c.globalAlpha*=Math.min(1,grown*1.6);const k=.5+.5*grown
-  c.scale(k,k)
-  c.drawImage(w.canvas,-w.n,-w.n,2*w.n,2*w.n)
-  c.restore()
+// Under the point the wax comes as far as its circles have gone.
+let under:C|undefined
+export function dot(c:C,x:number,y:number,r:number,i:number,drawn:number){
+  if(drawn<=0)return
+  const phone=r===dotSize(true),w=made.get(at(i,phone))??now(crayon(r,i,fine,phone))
+  made.set(at(i,phone),w)
+  if(drawn>=1){c.drawImage(w.canvas,x-w.n,y-w.n,2*w.n,2*w.n);return}
+  const W=w.canvas.width,g=under??=sheet(W,W)
+  if(g.canvas.width!==W)g.canvas.width=g.canvas.height=W
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,W)
+  g.setTransform(r*fine,0,0,r*fine,W/2,W/2);g.lineCap=g.lineJoin='round';g.lineWidth=broad*2;g.beginPath()
+  const steps=Math.ceil(drawn*turns(i)*30)
+  for(let s=0;s<=steps;s++)g.lineTo(...circle(i,drawn*s/Math.max(1,steps)))
+  g.stroke()
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';g.drawImage(w.canvas,0,0)
+  c.drawImage(g.canvas,x-w.n,y-w.n,2*w.n,2*w.n)
 }
 
 // Where the pencil taps the wood beside the page.
-export const spotOnWood=(phone:boolean):Point=>phone?[74,640]:[-50,270]
+export const spotOnWood=(phone:boolean):Point=>phone?[470,330]:[737,303]
 // Each tap lands a little beside the last one.
 export function landing(i:number,phone:boolean):Point{
   const [x,y]=spotOnWood(phone)
@@ -187,7 +144,7 @@ export function specks(c:C,t:number,phone:boolean,heard:number){
   for(let i=0;i<taps.length;i++){
     const at=taps[i]
     // None from the part of the desk he comes from.
-    if(at<heard-1e-6||at<10.7||rubber(at))continue
+    if(at<heard-1e-6)continue
     if(at>t)break
     const [x,y]=landing(i,phone),n=2+Math.floor(3*rand(i*9.1))
     // A small dull mark where the point struck.

@@ -24,11 +24,13 @@ own=own*(1-hole)+(form@fit+grain)*hole
 line=np.zeros(own.shape[:2],np.float32);cv2.polylines(line,[at([(200,452)]+[(x-5,y+5) for x,y in hair[1:]])],False,1.,4,cv2.LINE_AA,4)
 line=cv2.GaussianBlur(line,(0,0),.5)[...,None]
 own=own*(1-line)+np.float32([22,16,15])*line
-cv2.imwrite('public/ending/landing/near.webp',own.clip(0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90])
+# Towards its edges it goes over into the long room around it (long.py).
+n,m=own.shape[:2];e=np.minimum(np.minimum(np.arange(m)-2,m-3-np.arange(m))[None]/(34*m/1000),np.minimum(np.maximum((n-3-np.arange(n))/(90*n/1269.5),0),np.maximum(np.arange(n)-2,0)/(60*n/1269.5))[:,None]).clip(0,1);e=e*e*(3-2*e)
+cv2.imwrite('public/ending/landing/near.webp',np.dstack([own.clip(0,255),e*255]).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90])
 # Units of the room: the wide one covers -303.8..1380.2, the film's 0..1000.
 k,l=W/1684,H/902.7
 move=np.float32([[1000*k/own.shape[1],0,303.8*k],[0,1269.5*l/own.shape[0],(-257.8+116.1)*l]])
 own=cv2.warpAffine(own,move,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 x=np.arange(W)/k-303.8
 m=np.clip(np.minimum(x-2,998-x)/34,0,1);m=(m*m*(3-2*m))[None,:,None]
-cv2.imwrite('public/ending/landing/room.webp',(wide*(1-m)+own*m).clip(0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,88])
+cv2.imwrite('working/ending/build/landing/masters/room-around.webp',(wide*(1-m)+own*m).clip(0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,88])

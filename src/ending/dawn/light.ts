@@ -1,58 +1,51 @@
 import {tone,noise} from '../world/glsl.ts'
+import {round,band,badge} from './screen.ts'
 
-// The morning. One drawing that was painted in the first sun, a small map that
-// turns it back into the blue hour, and between the two the light itself: the
-// window on the wall and on the desk, with its bars, and falling snow in it.
+// New Year's morning. One drawing, painted twice: in full sun, and, as a small
+// map of ratios, in the blue hour. Between the two lies the light, and there is
+// only one: a sun low over the roofs, seen from every place in the room through
+// the same windows. Blender worked it out with solids that stand where the paint
+// stands (art/ending/dawn), for nine places of the sun, and the film goes softly
+// from one to the next. So wall, desk, keys and fur are lit together, and every
+// shadow belongs to the thing that throws it.
 export const vertexShader=/* glsl */`
 varying vec2 at;
 void main(){at=vec2(uv.x,1.-uv.y);gl_Position=vec4(position.xy*2.,0.,1.);}`
+export const motes=22
 export const fragmentShader=/* glsl */`
 ${tone}${noise}
 varying vec2 at;
-uniform sampler2D sun,blue,desk,tube,glass;
-uniform vec4 view,art,deskBox,tubeBox,empty;
-uniform mat3 toPage;
-uniform vec3 dots[3];uniform vec3 gleam;uniform float home,radius;
-uniform float pixel,come,shown,rise,warm,edge,wall,wakes,breath,nod,tail,ear,turn;
-uniform vec2 centre;
+uniform sampler2D sun,blue,fill,lightA,lightB,desk,tube,glass;
+uniform vec4 view,art,lightBox,deskBox,tubeBox,pencil;
+uniform vec4 mote[${motes}];
+uniform vec3 ofA,ofB,dots[3],gleam;
+uniform mat3 toPage,toDesk;
+uniform vec2 centre,ray,sheetSize,thrown,pencilThrown;
+uniform float upright,home,radius,pixel,shown,rise,day,gold,wakes,breath,nod,tail,ear,turn,card;
 const float TAU=6.2831853;
 vec4 pic(sampler2D m,vec2 p,vec4 box){vec2 q=(p-box.xy)/box.zw;return texture2D(m,vec2(q.x,1.-q.y));}
+float within(vec2 p,vec4 box){vec2 a=step(box.xy,p)*step(p,box.xy+box.zw);return a.x*a.y;}
 float ring(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return smoothstep(1.,.25,length(d));}
 vec2 round1(vec2 p,vec2 c,float a){vec2 d=p-c;float s=sin(a),k=cos(a);return c+vec2(k*d.x-s*d.y,s*d.x+k*d.y);}
 // He sleeps. His back rises, his head rides on his arms, the tail dreams.
 vec2 asleep(vec2 p){
   float body=ring(p,vec2(800.,400.),vec2(190.,205.))*smoothstep(560.,480.,p.y),head=ring(p,vec2(690.,240.),vec2(165.,150.))*smoothstep(548.,590.,p.x+.25*(p.y-240.));
   p.y+=5.2*breath*body+2.6*nod*head;p.x-=(p.x-770.)*.013*breath*body;
-  float far=smoothstep(880.,960.,p.x)*smoothstep(560.,330.,p.y);
+  // Not the wall above the tail: the sun lies on it, and that stands still.
+  float far=smoothstep(880.,960.,p.x)*smoothstep(560.,330.,p.y)*smoothstep(236.,247.,p.y);
   p=round1(p,vec2(930.,560.),-tail*far);
   p=round1(p,vec2(742.,238.),-ear*ring(p,vec2(752.,196.),vec2(44.,46.)));
   return p;
 }
-// Shadows of snow: soft, small, and back where they were after one round.
-float flakes(vec2 p,float size,float seed){
+// Falling snow, and back where it was after one round.
+float flakes(vec2 p,float size,float seed,float r0,float edge){
   float rows=floor(9.+seed*2.);vec2 q=p/size;
   q.x+=.35*sin(turn*TAU*2.+q.y*.7+seed*5.);q.y-=turn*rows;
   vec2 id=floor(q);id.y=mod(id.y,rows);
-  vec2 o=vec2(hash(id+seed*31.),hash(id+seed*57.+9.))-.5;float r=.13+.10*hash(id+seed*71.);
-  return step(.5,hash(id+seed*13.))*smoothstep(r,0.,length((fract(q)-.5-o*.45)*vec2(1.,.86)));
+  vec2 o=vec2(hash(id+seed*31.),hash(id+seed*57.+9.))-.5;float r=r0*(.7+.6*hash(id+seed*71.));
+  return step(.42,hash(id+seed*13.))*smoothstep(r,r*edge,length(fract(q)-.5-o*.6));
 }
 float bar(float x,float w,float soft){return smoothstep(w+soft,w-soft,abs(x));}
-// A tall window lies on the desk: how much sun is at this place of the page's
-// plane. Its front edge comes over the three dots.
-float onDesk(vec2 u){
-  float x=u.x+.34*(u.y-338.),y=u.y+.10*u.x,d=edge-x,soft=9.+max(0.,-u.y)*.03;
-  float lit=smoothstep(-soft,soft,d)*smoothstep(-soft,soft,760.-d);
-  lit*=1.-.94*bar(d-236.,8.,soft)-.94*bar(d-478.,8.,soft);
-  lit*=1.-.90*bar(y-452.,9.,soft)*step(0.,d)-.90*bar(y-120.,9.,soft)*step(0.,d);
-  return lit*(1.-.24*flakes(vec2(x,y),210.,1.)-.19*flakes(vec2(x,y)+31.,150.,2.));
-}
-float onWall(vec2 p){
-  float x=p.x+.42*p.y,y=p.y-.30*p.x,d=wall-x,soft=7.+.012*max(0.,d);
-  float lit=smoothstep(-soft,soft,d)*smoothstep(-soft,soft,470.-d)*smoothstep(-soft,soft,y+330.);
-  lit*=1.-.92*bar(d-150.,6.,soft)-.92*bar(d-306.,6.,soft);
-  lit*=1.-.88*bar(y-52.,6.,soft)-.88*bar(y+130.,6.,soft);
-  return lit*(1.-.21*flakes(vec2(x,y),104.,3.)-.16*flakes(vec2(x,y)+17.,72.,4.));
-}
 // From a place on the glass back to the flat page: the film's tube, undone.
 vec2 flat1(vec2 g){
   float v=(g.y-220.)/102.,x=399.+(g.x-399.-5.6*v)/(1.-.034*v*v),u=(x-399.)/121.;
@@ -60,68 +53,91 @@ vec2 flat1(vec2 g){
 }
 void main(){
   vec2 p=view.xy+at*view.zw,q=asleep(p);
-  vec3 s=pic(sun,q,art).rgb,k=pic(blue,q,art).rgb*2.,b=max((s+.02)*k-.02,0.);
+  vec3 s=pic(sun,q,art).rgb,k=pic(blue,q,art).rgb*2.,b=max((s+.02)*k-.02,0.),f=pic(fill,q,art).rgb;
   // The page and the pencil, painted for lamplight. The morning colours them.
-  vec4 thing=pic(desk,p,deskBox);
-  vec2 inside=step(deskBox.xy,p)*step(p,deskBox.xy+deskBox.zw);thing*=inside.x*inside.y;
+  vec4 thing=pic(desk,p,deskBox);thing.a*=within(p,deskBox);
   vec2 u=(toPage*vec3(p,1.)).xy;
   // The third dot is away until its line comes home.
   float near3=length(u-dots[2].xy)/radius;
-  if(home<1.){vec4 bare=pic(desk,p+(vec2(6.,11.)),deskBox);thing=mix(thing,bare,smoothstep(1.5,1.3,near3)*(1.-home));}
-  if(thing.a>0.)thing.rgb/=max(thing.a,.001);
-  s=mix(s,min(thing.rgb*vec3(1.05,.99,.88),1.),thing.a);
-  b=mix(b,thing.rgb*vec3(.63,.70,.86),thing.a);
-  // Where the desk ends and the wall begins.
-  float table=smoothstep(-6.,6.,p.y-(430.-(p.x+260.)*.0885)),front=smoothstep(0.,14.,(677.-(p.x-172.)*.298)-p.y);
-  float beam=mix(table<1.?onWall(p):0.,table>0.?onDesk(u)*front:0.,table);
-  // Things stand in front of the wall and take the light as it comes.
-  float him=smoothstep(560.,640.,p.x);beam*=1.-.75*him*table;
-  vec3 night=b*mix(vec3(.30,.37,.60),vec3(.80,.86,1.02),rise);
-  vec3 c=mix(night,s*vec3(.97,.95,.96),warm*(.62+.16*smoothstep(900.,0.,p.x)));
-  // The first of it is rose, then it turns to gold.
-  float day=smoothstep(.05,.75,warm);
-  vec3 lit=1.-(1.-min(s*mix(vec3(1.02,.74,.58),vec3(1.05,1.,.90),day),1.))*(1.-mix(vec3(.12,.05,.02),vec3(.15,.11,.035),day));
-  c=mix(c,lit,beam*mix(.80,.92,table)*mix(.55,1.,day)*come);
+  if(home<1.){vec4 bare=pic(desk,p+vec2(18.,-5.6),deskBox);thing=mix(thing,bare,smoothstep(1.5,1.3,near3)*(1.-home));}
+  s=mix(s,min(thing.rgb*vec3(1.04,1.,.92),1.),thing.a);
+  b=mix(b,thing.rgb*vec3(.66,.73,.89),thing.a);
+  // How much sun is here. Each picture has three places of the sun in it.
+  vec3 la=pic(lightA,q,lightBox).rgb,lb=pic(lightB,q,lightBox).rgb;
+  float beam=(dot(la*la,ofA)+dot(lb*lb,ofB))*within(q,lightBox);
+  // The page is a few millimetres thick, and the sun is low: it has a shadow too, and so
+  // has the pencil. That lies higher, so the page's shadow does not reach over it.
+  vec2 h0=smoothstep(-2.,2.,u+7.)*smoothstep(-2.,2.,sheetSize+vec2(10.,14.)-u),v=u-thrown,h1=smoothstep(-5.,5.,v+7.)*smoothstep(-5.,5.,sheetSize+vec2(10.,14.)-v);
+  float ofPage=h0.x*h0.y,ofPencil=(1.-ofPage)*smoothstep(.55,.9,thing.a);
+  vec2 along=pencil.zw-pencil.xy,off=u-pencil.xy;
+  float turned=along.x*pencilThrown.y-along.y*pencilThrown.x,up=(off.x*pencilThrown.y-off.y*pencilThrown.x)/turned,out0=(along.x*off.y-along.y*off.x)/turned,most=min(1.,.25+up/.17);
+  float under=smoothstep(-.02,.03,up)*smoothstep(1.02,.98,up)*step(0.,out0)*smoothstep(most+.12,most-.10,out0);
+  beam*=1.-.85*max(h1.x*h1.y*(1.-ofPage),under)*(1.-ofPencil);
+  // Snow falls outside, between the sun and the room.
+  vec3 w=toDesk*vec3(p,1.);vec2 g=w.xy/w.z,out1=vec2(g.x+g.y*ray.x,g.y*ray.y);
+  float table=smoothstep(4.,10.,p.y-(434.-(p.x+260.)*.1655))*smoothstep(640.,520.,p.x),side=smoothstep(960.,990.,p.x)*(1.-table);
+  float snow=0.;
+  if(beam>0.&&table>0.)snow+=table*(.30*flakes(out1*vec2(1.,-1.),.105,1.,.30,0.)+.22*flakes(out1*vec2(1.,-1.)+.031,.071,2.,.30,0.));
+  if(beam>0.&&side>0.)snow+=side*(.30*flakes(p,64.,3.,.26,0.)+.22*flakes(p+31.,43.,4.,.28,0.));
+  beam*=1.-snow;beam=mix(1.-exp(-beam*9.),sqrt(beam),.45);
+  // First the blue of the windows, then what the sun gives, then what comes back from the wood.
+  float sky=f.g*f.g,warm=f.r*f.r;
+  vec3 A=b*b,S=s*s;
+  vec3 c=A*mix(vec3(.40,.48,.76),vec3(.80,.82,.95),rise)*(.70+.62*sky);
+  // Upright there is no window in the picture, so the desk has to say that there is one.
+  c*=1.-.30*upright*table*day*(1.-beam);
+  c+=S*vec3(1.25,.92,.62)*warm*mix(1.05,2.05,gold)*day;
+  c+=S*mix(vec3(1.58,.66,.50),vec3(1.42,1.20,.90),gold)*beam*day*(1.+.10*upright);
+  // Outside. The sky wakes first, and its snow never stops.
+  float pane=f.b;
+  if(pane>0.){
+    vec3 o=mix(A*vec3(.60,.66,.94),mix(A,S,.55)*vec3(1.02,.97,.98),smoothstep(0.,1.,rise*.75+day*.25));
+    float n=.55*flakes(p,31.,1.,.085,.35)+.75*flakes(p+13.,52.,2.,.075,.4)+.95*flakes(p+29.,86.,3.,.062,.45);
+    o=mix(o,mix(vec3(.62,.68,.90),vec3(1.08,1.05,1.03),rise),clamp(n,0.,1.)*.9);
+    c=mix(c,o,pane);
+  }
+  // Dust in the air shows the way of the light. All of it runs to one point far right.
+  float slope=(p.y-919.)/(4073.-p.x),thin=smoothstep(-.300,-.272,slope)*smoothstep(-.120,-.160,slope)*(1.-.55*bar(slope+.2516,.0022,.003));
+  c+=vec3(1.,.74,.44)*thin*exp(-max(0.,p.x+110.)*.0021)*(.062+.055*upright)*day*smoothstep(-108.,-60.,p.x);
+  c=c/(1.+max(c-.54,0.)*.74);
+  c=sqrt(max(c,0.));
   // The old monitor. It comes on from its middle, like somebody opening an eye.
-  float g=pic(glass,p,tubeBox).r;
-  vec2 f=flat1(p);
+  float gl=pic(glass,p,tubeBox).r*within(p,tubeBox);
+  vec2 e=flat1(p);
   float r=length((p-vec2(399.,221.))/vec2(125.,104.));
   float on=smoothstep(0.,1.,wakes*2.-r*.95),full=smoothstep(0.,1.,wakes);
   // Read outside of the branch, or its border shows as a grey line in Safari.
-  vec3 page=pic(tube,f,tubeBox).rgb;
-  if(g>0.&&wakes>0.){
-    // Nothing stands in the picture yet. Only the morning falls into it.
-    vec2 e=(f-empty.xy)/empty.zw;float in1=step(0.,e.x)*step(e.x,1.)*step(0.,e.y)*step(e.y,1.);
-    float m=warm*1.35-.12,across=e.x+.42*e.y;
-    float shaft=smoothstep(m+.10,m-.10,across)*(1.-.75*bar(across-m+.46,.020,.03))*(1.-.75*bar(e.y+.16*e.x-.62,.022,.03));
-    page=mix(page,mix(vec3(.80,.83,.89),vec3(1.,.90,.70),shaft)*(1.-.06*e.y),in1);
+  vec3 page=pic(tube,e,tubeBox).rgb;
+  if(gl>0.&&wakes>0.){
+    // On the test card it snows as well, inside its circle.
+    float hole=smoothstep(${round[2].toFixed(1)},${(round[2]-1.5).toFixed(1)},length(e-vec2(${round[0]}.,${round[1]}.)))*smoothstep(${badge[2]}.,${badge[2]+1}.5,length(e-vec2(${badge[0]}.,${badge[1]}.)))*(step(e.y,${band[0]}.)+step(${band[1]}.,e.y));
+    float n=.60*flakes(e,17.,1.,.10,.35)+.80*flakes(e+7.,27.,2.,.085,.4)+flakes(e+17.,41.,3.,.075,.45);
+    page=mix(page,vec3(1.,.985,.96),clamp(n,0.,1.)*hole*.92*card);
     // Never finer than the screen can show.
-    float lines=1.-mix(.085,.035,smoothstep(.55,1.1,pixel))*(.5+.5*cos(f.y*TAU/max(1.9,3.7*pixel)));
-    page*=lines*(1.-.20*r*r);
+    float lines=1.-mix(.075,.03,smoothstep(.55,1.1,pixel))*(.5+.5*cos(e.y*TAU/max(1.9,3.7*pixel)));
+    page*=lines*(1.-.17*r*r)*(1.+.012*sin(turn*TAU*23.));
     page=mix(page*vec3(.80,.93,1.10),page,smoothstep(.2,1.,wakes));
-    c=mix(c,c*.35+page*.90*mix(.55,1.,full),g*on);
+    c=mix(c,c*.30+page*.92*mix(.55,1.,full),gl*on);
   }
   // Its light on the keys, on his cheek, on the page.
   vec2 d=p-vec2(404.,318.);
-  float spill=exp(-dot(d*vec2(.0046,.0062),d*vec2(.0046,.0062)))*(1.-g)*(.30+.70*smoothstep(330.,400.,p.y)+.55*smoothstep(545.,575.,p.x)*smoothstep(120.,190.,p.y));
-  c+=c*vec3(.66,.80,1.02)*spill*full*.62*(1.-.35*warm);
+  float spill=exp(-dot(d*vec2(.0046,.0062),d*vec2(.0046,.0062)))*(1.-gl)*(.30+.70*smoothstep(330.,400.,p.y)+.55*smoothstep(545.,575.,p.x)*smoothstep(120.,190.,p.y));
+  c+=c*vec3(.66,.80,1.02)*spill*full*.42*(1.-.55*day);
   float led=length(p-vec2(467.,351.3));
   c=mix(c,vec3(.62,1.,.70),smoothstep(2.6,1.7,led)*smoothstep(0.,.05,wakes)*.9);
   c+=vec3(.12,.42,.18)*exp(-led*led*.018)*smoothstep(0.,.05,wakes)*.6;
-  // Three dots: each lights up as the sun reaches it.
+  // Three dots: each lights up as the shadow leaves it.
   for(int i=0;i<3;i++){
-    vec2 w=(u-dots[i].xy)/radius;float l=length(w),h=gleam[i];
+    vec2 w1=(u-dots[i].xy)/radius;float l=length(w1),h=gleam[i];
     c+=vec3(1.,.25,.12)*h*(.75*exp(-l*l*1.1)+.24*exp(-l*l*.12))*step(.001,h);
   }
-  // Dust, only where there is sun.
-  for(int i=0;i<22;i++){
-    float n=float(i),z=hash(vec2(n,3.));
-    vec2 o=vec2(hash(vec2(n,1.)),hash(vec2(n,2.)))*vec2(720.,560.)+vec2(-230.,40.);
-    o+=vec2(38.*sin(turn*TAU+n*2.1)+13.*sin(turn*TAU*3.+n),30.*cos(turn*TAU+n*1.3)+11.*sin(turn*TAU*2.+n*4.));
-    float l=length(p-o)/(.8+1.5*z),sparkle=.35+.65*pow(.5+.5*sin(turn*TAU*(2.+floor(z*4.))+n*3.),3.);
-    c+=vec3(1.,.86,.62)*exp(-l*l)*sparkle*.72*warm*(.25+.75*beam)*(1.-g);
+  // Motes, only where there is sun. index.ts lets them drift.
+  if(day>0.){
+    float dust=0.;
+    for(int i=0;i<${motes};i++){vec2 d1=(p-mote[i].xy)*mote[i].z;float l=dot(d1,d1);if(l<9.)dust+=exp(-l)*mote[i].w;}
+    c+=vec3(1.,.86,.62)*dust*.62*day*(.35+.65*beam)*(1.-gl);
   }
-  c*=1.-.20*smoothstep(.35,1.05,length((at-.5)*vec2(1.,.9)))*(1.-.4*warm);
+  c*=1.-.17*smoothstep(.40,1.05,length((at-.5)*vec2(1.,.9)))*(1.-.4*day);
   c+=(hash(gl_FragCoord.xy)-.5)/255.;
   // It opens from the page, where the line is going.
   float open1=smoothstep(0.,1.,shown*1.9-.9*length((at-centre)*vec2(1.,view.w/view.z))/1.15);

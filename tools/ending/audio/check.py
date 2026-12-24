@@ -12,10 +12,11 @@ import numpy as np
 from scipy import ndimage, signal
 
 from july import BARS, CUTS, TAKES, bar
-from stage import art, at, duration, frames, lasts, load, loudness, read, root, sr
+from stage import art, at, duration, frames, halt, lasts, load, loudness, read, root, scene, sr
 from score import truepeak
 
 bad = []
+DECEMBER = -11.4                                             # its loudest three seconds, LUFS. Nothing here is louder
 
 
 def say(ok, text):
@@ -46,17 +47,35 @@ say(np.abs(whole-music-effects).max() < 1e-6, "music and effects add up to the w
 peak = truepeak(whole)
 say(peak < -1.5, f"true peak {peak:.2f} dBTP")
 print(f"      whole {loudness(whole)[0]:.2f} LUFS")
-o = at["swirl"]
-quiet = 20*np.log10(whole[frames(o+13.2):frames(o+13.78)].std()+1e-9)
-say(-46 < quiet < -28, f"swirl: in the black from 13.1 to 13.8 the hall rings on at {quiet:.0f} dB")
-b = whole[frames(at["year"]+22.5):frames(at["year"]+22.78)]
+db = lambda x: 20*np.log10(np.sqrt((x**2).mean())+1e-9)      # noqa: E731
+stop, go = halt()
+gap = music[frames(stop):frames(go)]
+say(np.abs(gap).max() == 0, "swirl: while the film is paused there is no music at all")
+b = [db(whole[frames(stop+.6+.4*k):frames(stop+1.+.4*k)]) for k in range(int((go-stop-1)/.4))]
+say(-52 < min(b) and max(b) < -30, f"swirl: in the pause the room is there, {min(b):.0f} to {max(b):.0f} dB, the music before it {db(whole[frames(stop-1):frames(stop)]):.0f} dB")
+n = frames(.3)
+say(db(music[frames(stop)-n:frames(stop)-frames(.01)]) > -30 and db(music[frames(go)+frames(.01):frames(go)+n]) > -30, "swirl: it stops in full sound, and goes on in full sound")
+land, year = scene("landing"), scene("year")
+rows = []
+for f in land["flashes"]:
+    p = (whole[frames(f["at"]-.02):frames(f["at"]+.7)]**2).mean(axis=1)
+    heard = 10*np.log10(np.convolve(p, np.ones(frames(.4))/frames(.4), "valid").max())
+    # The room is what lies between the whistles and the last sparks.
+    room = np.percentile([db(whole[frames(f["at"]-2.4+.1*k):frames(f["at"]-2.3+.1*k)]) for k in range(23)], 20)
+    rows.append((f["at"], heard-room, onset(effects, f["at"])))
+say(min(v for _, v, _ in rows) > 9, "bangs over the room, dB in .4 s: "+"  ".join(f"{t:g}:{v:+.0f}" for t, v, _ in rows))
+say(max(abs(v) for *_, v in rows) < 21, "bangs against their light, ms: "+"  ".join(f"{t:g}:{v:+.0f}" for t, _, v in rows))
+three = lambda x: max(loudness(x[a:a+3*sr])[0] for a in range(0, len(x)-3*sr+1, sr//4))      # noqa: E731
+top = three(whole[frames(at["year"]+year["made"]-1):frames(at["year"]+year["lift"])])
+say(top <= DECEMBER, f"summit: loudest 3 s {top:.1f} LUFS, December's loudest {DECEMBER}")
+print("      loudest 3 s anywhere:", "  ".join(f"{n} {three(whole[frames(at[n]):frames(at[n]+lasts[n])]):.1f}" for n in at))
+b = whole[frames(at["year"]+year["lift"]-.3):frames(at["year"]+year["lift"]-.02)]
 quiet = 20*np.log10(b.std()+1e-9)
 say(-40 < quiet < -20, f"year: held breath, the line and the hall at {quiet:.0f} dB")
-row = [20*np.log10(whole[frames(a):frames(a+8)].std()+1e-9) for a in (8, 16, 24, 32, 40)]
-say(min(row) > -31, "landing, dB RMS per 8 s from 8 to 48: "+" ".join(f"{v:.1f}" for v in row))
-before = read(root/"working/december/audio/December.wav", 2).astype(float)[-frames(3):]
+row = [20*np.log10(whole[frames(a):frames(a+8)].std()+1e-9) for a in (8, 16, 24, 32, 40, 48)]
+say(min(row) > -31, "landing, dB RMS per 8 s from 8 to 56: "+" ".join(f"{v:.1f}" for v in row))
 handles = load("Handles").astype(float)
-print(f"      join: December's last 3 s {loudness(before)[0]:.1f}, my first 1.5 s {loudness(whole[:frames(1.5)])[0]:.1f} LUFS")
+print(f"      join: December's last 2 s {loudness(handles[:frames(2)])[0]:.1f}, my first 1.5 s {loudness(whole[:frames(1.5)])[0]:.1f} LUFS")
 nxt = read(root/"working/december/audio/Next.wav", 2).astype(float)
 c = np.corrcoef(handles[:frames(2), 0], nxt[:frames(2), 0])[0, 1]
 say(c > .999, f"the two seconds before 0 are December's own (correlation {c:.5f})")
@@ -70,7 +89,10 @@ for k, (path, first) in TAKES.items():
 d = np.abs(np.diff(music, 2, axis=0)).max(axis=1)
 floor = ndimage.maximum_filter1d(ndimage.uniform_filter1d(d, 2400), 4800)
 hot = np.flatnonzero((d > 14*floor) & (d > .004))
-spots = sorted({round(i/sr, 1) for i in hot})
+# A pin of the music box is just as sudden after silence, but it goes on moving.
+# The first two seconds are December's train, which clacks.
+short = [i for i in hot if (d[max(0, i-48):i+48] > d[max(0, i-48):i+48].max()/3).sum() < 7]
+spots = sorted({round(float(i)/sr, 2) for i in short if i > 2.2*sr and min(abs(i/sr-stop), abs(i/sr-go)) > .02})
 say(len(spots) < 1, f"clicks in the music: {spots[:12]}")
 steps = np.abs(np.diff(loudness(whole)[1]))
 print("\n      onsets against the clock, in milliseconds")
@@ -79,7 +101,7 @@ wide = []
 for name, station in data["stations"].items():
     row = []
     for h in station["hits"]:
-        if h["strength"] >= .55 and h["what"] not in ("shaft",):
+        if h["strength"] >= .55 and "PAUSE" not in h["what"]:
             ms = onset(whole, station["start"]+h["t"])
             wide.append(ms)
             row.append(f"{h['t']:g}:{ms:+.0f}")

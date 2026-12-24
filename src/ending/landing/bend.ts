@@ -1,5 +1,5 @@
 import type {Tube} from '../../previously/tube.ts'
-import type {Glass,Texture} from './glass.ts'
+import type {Glass,Texture} from '../../glass/glass.ts'
 import {type C,sheet} from '../../overture/paint.ts'
 
 // The film bends what is on the tube in three passes over canvases larger than
@@ -28,11 +28,11 @@ type Draw=(seconds:number,w:number,h:number)=>HTMLCanvasElement
 type Shown={slot:number,w:number,h:number}
 type Project=(doc:unknown,bounds:Bounds,zoom:number,bow:number,focus:number,w:number,h:number)=>{image:HTMLCanvasElement,W:number,H:number,left:number,top:number,scale:number}
 
-// The film's last picture lies on the tube, whatever it is. Its scene runs on for
-// so many seconds of its own, ever slower, and stands still before it would begin
-// to leave for the next story.
-const runs=.75,stops=3*runs
-export const second=(t:number)=>t>=stops?runs:runs*(1-(1-t/stops)**3)
+// The film's last picture lies on the tube, whatever it is. The train runs on at
+// its own pace for `even` seconds, then it slows down evenly and stands at `stops`.
+// The scene has pictures for `runs` seconds after the film's end (slowdown.ts).
+const even=1.6,stops=3.2,runs=(even+stops)/2
+export const second=(t:number)=>t<=even?t:t>=stops?runs:t-(t-even)**2/(2*(stops-even))
 // So many pictures a second the tube shows while the film plays live, and the
 // last one of them.
 export const rate=30,resting=Math.ceil(stops*rate)
@@ -43,9 +43,11 @@ export function plan(t:number,w:number,h:number,held?:Shown,drawn?:Shown){
   // The clock is never quite even. The next picture is drawn before its turn
   // comes, as long as the one on the tube isn't older than a picture lasts.
   const slot=held&&held.slot===due-1&&!is(drawn,due)&&t*rate-held.slot<.9?due-1:due
-  if(held?.slot!==slot)return {slot,draw:is(drawn,slot)?undefined:slot,send:true}
-  // The same picture in another size has time until the next frame.
-  if(!is(held,slot))return is(drawn,slot)?{slot,draw:undefined,send:true}:{slot,draw:slot,send:false}
+  // One that was drawn in the old size goes out as it is: its own size follows.
+  if(held?.slot!==slot)return {slot,draw:is(drawn,slot)||held&&drawn?.slot===slot?undefined:slot,send:true}
+  // In the new size comes the next one, or the last one once more.
+  if(!is(held,slot)&&is(drawn,slot))return {slot,draw:undefined,send:true}
+  if(!is(held,slot)&&slot===resting)return {slot,draw:slot,send:false}
   return {slot,draw:slot===resting||is(drawn,slot+1)?undefined:slot+1,send:false}
 }
 
@@ -78,9 +80,9 @@ export class Bend{
     const on=this.film??=this.texture()
     // Somebody else may have used the film's canvas in between.
     if(this.frame?.width!==this.drawn?.w||this.frame?.height!==this.drawn?.h)this.drawn=undefined
-    const now=Math.min(resting,Math.round(t*rate)),{slot,draw,send}=this.live?plan(t,w,h,this.held,this.drawn):{slot:now,draw:now,send:true}
+    const now=Math.min(resting,Math.round(t*rate)),{draw,send}=this.live?plan(t,w,h,this.held,this.drawn):{draw:now,send:true}
     if(draw!==undefined){this.frame=film(second(this.live?draw/rate:t),w,h);this.drawn={slot:draw,w,h}}
-    if(send){this.send(on,this.frame!);this.held={slot,w,h}}
+    if(send){this.send(on,this.frame!);this.held={...this.drawn!}}
     this.showing={at,x,y,w:this.held!.w,h:this.held!.h,on}
   }
   // The same for a picture of our own: `what` names everything it depends on. It is

@@ -3,30 +3,23 @@ import {noise} from '../world/glsl.ts'
 import type {City,House} from './city.ts'
 import {centre} from './city.ts'
 import {cue} from './time.ts'
+import {nightSky} from './sky.ts'
 
 // The houses behind the windows: dark glass and iron. They show themselves
 // only by the light that others throw on them.
 const f=(x:number)=>Number.isInteger(x)?x+'.':String(x)
-export const nightSky=/* glsl */`
-vec3 nightAt(vec3 r){
-  vec3 c=mix(vec3(.0024,.0058,.0125),vec3(.0009,.0021,.0054),smoothstep(0.,.5,r.y));
-  return c+vec3(.0052,.0118,.0225)*exp(-abs(r.y)*7.);
-}
-// What stands behind everything, above the horizon and in the water below it.
-vec3 behind1(vec3 r){return nightAt(vec3(r.x,r.y<0.?-r.y*1.6:r.y,r.z));}`
 const vertexShader=/* glsl */`
 uniform float now;uniform float flipY;
 attribute vec4 site;attribute vec4 shape;attribute vec2 calm;
-varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;varying float melt;varying vec3 eyeAt;varying float warm;
+varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;varying float melt;varying vec3 eyeAt;
 void main(){
-  float month=calm.x,grow=month<0.?0.:smoothstep(0.,1.5,now-(${f(cue.open)}+month*${cue.openStep}));
-  float high=mix(shape.x,shape.y,grow);
+  float month=calm.x,high=shape.x;
   // Without its windows a house goes back into the black water.
-  sink=smoothstep(${f(cue.lift+.05)},${f(cue.lift+1.1)},now-calm.y*.25);warm=grow;
+  sink=smoothstep(${f(cue.pull+.25)},${f(cue.pull+1.3)},now-calm.y*.25);
   // From above, haze over black water shows every dark house as a grey block. So
-  // the far city goes back into the night as one while the camera rises, and the
-  // others as soon as their windows have left them.
-  melt=month<0.?smoothstep(${f(cue.lift-.15)},${f(cue.lift+.45)},now):smoothstep(${f(cue.lift+.15)},${f(cue.lift+.65)},now-calm.y*.2);
+  // the empty city goes back into the night before the camera rises, and the eight
+  // towers stand alone in the lake.
+  melt=smoothstep(${f(cue.pull+.15)},${f(cue.pull+.85)},now-calm.y*.2);
   if(month<0.)sink=0.;
   size=vec3(shape.z,high,shape.w);
   vec3 p=vec3(position.x*size.x,(position.y+.5)*high,position.z*size.z);
@@ -36,6 +29,8 @@ void main(){
   float a=cos(site.w),b=sin(site.w);mat3 m=mat3(a,0.,-b,0.,1.,0.,b,0.,a);
   n=m*normal;p=m*p+site.xyz;p.y-=sink*(high+.5);
   on=month<0.?0.:month>10.5?smoothstep(${f(cue.near)},${f(cue.near+2.6)},now):smoothstep(0.,.35,now-(${f(cue.light)}+month*${f(cue.lightStep)}));
+  // When its last window has flown off, a house is dark.
+  on*=1.-smoothstep(-1.6,.2,now-shape.y);
   on*=1.-sink;id=fract(site.x*.317+site.z*.713);
   w=p;p.y*=flipY;eyeAt=cameraPosition-modelMatrix[3].xyz;
   gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(p,1.);
@@ -43,7 +38,7 @@ void main(){
   if(sink>.999||melt>(month<0.?.999:.95))gl_Position=vec4(-3.,0.,0.,1.);
 }`
 const fragmentShader=/* glsl */`
-uniform vec4 fogs;uniform vec3 hush;uniform float flipY;uniform float glow;varying vec3 eyeAt;varying float warm;
+uniform vec4 fogs;uniform vec3 hush;uniform float flipY;uniform float glow;varying vec3 eyeAt;
 varying vec3 o;varying vec3 size;varying vec3 n;varying vec3 w;varying float on;varying float id;varying float sink;varying float melt;
 ${noise}${nightSky}
 void main(){
@@ -68,7 +63,7 @@ void main(){
   }else{
     // The roofs catch what the windows below their edge throw up.
     float near1=min(edge.x,edge.y);
-    c+=vec3(.0012,.0022,.0036)+on*mix(vec3(.026,.046,.074),vec3(.060,.044,.028),warm)*exp(-near1*1.25);
+    c+=vec3(.0012,.0022,.0036)+on*vec3(.026,.046,.074)*exp(-near1*1.25);
   }
   c+=vec3(.010,.0155,.021)*rim*(.35+on)*exp(-px*1.6);
   if(flipY<0.)c*=.45;
@@ -86,7 +81,7 @@ export class Town{
     const box=new BoxGeometry(),g=this.geometry,all:House[]=[...city.houses,...city.dark]
     g.setAttribute('position',box.getAttribute('position'));g.setAttribute('normal',box.getAttribute('normal'));g.setIndex(box.index)
     const put=(name:string,k:number,get:(h:House)=>number[])=>g.setAttribute(name,new InstancedBufferAttribute(new Float32Array(all.flatMap(get)),k))
-    put('site',4,h=>[h.x,0,h.z,h.turn]);put('shape',4,h=>[h.h1,h.h2,h.w,h.d]);put('calm',2,h=>[h.month,h.month<0?(Math.sin(h.x*7.1+h.z*3.3)+1)*.5:h.order])
+    put('site',4,h=>[h.x,0,h.z,h.turn]);put('shape',4,h=>[h.h,h.empty,h.w,h.d]);put('calm',2,h=>[h.month,h.month<0?(Math.sin(h.x*7.1+h.z*3.3)+1)*.5:h.order])
     g.instanceCount=all.length
     for(const flip of [-1,1]){
       const m=new ShaderMaterial({uniforms:{...shared,flipY:{value:flip},glow:{value:1}},vertexShader,fragmentShader,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:12})
@@ -100,6 +95,6 @@ export class Town{
     const back=new Mesh(new PlaneGeometry(),sky);back.frustumCulled=false;back.layers.set(1);back.renderOrder=-80
     this.meshes.push(back);this.materials.push(sky)
   }
-  set(t:number){for(const m of this.meshes.slice(0,2))m.visible=t<cue.lift+1.6}
+  set(t:number){for(const m of this.meshes.slice(0,2))m.visible=t<cue.pull+1.8}
   dispose(){this.geometry.dispose();(this.meshes[2].geometry).dispose();for(const m of this.materials)m.dispose()}
 }

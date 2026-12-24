@@ -1,9 +1,9 @@
-import {rand,mix} from '../../stage/math.ts'
+import {rand,mix,smooth} from '../../stage/math.ts'
 import {at} from './times.ts'
 
 // The snow in the hall, without anything that draws: where each flake sets out,
 // how it drifts and when it touches the floor. The shader in flakes.ts goes the
-// same way, and so do the rings on the floor and on the pool behind it.
+// same way, and so do the rings on the floor.
 export const drag=1.15,ground=.004
 // A phone shows the first of them, a wide picture all.
 export const few=7000,all=11500
@@ -23,9 +23,9 @@ export function hallFlake(i:number):Flake{
   // Every fifth one falls where the camera stands, close enough to be seen.
   const close=i%5===0,x=close?(rand(i*1.3+.2)-.5)*5+.6:(rand(i*1.3+.2)-.5)*15,z=close?mix(-11,-16.5,rand(i*2.9+.6)):mix(-7.5,-31,rand(i*2.9+.6)),y=3.3+1.9*rand(i*4.7)
   const v:[number,number,number]=[(rand(i*3.3)-.5)*.3,0,(rand(i*5.9)-.5)*.3],fall=.44+.40*rand(i*6.7+.3)
-  // It begins near his picture and spreads through the hall.
-  const near=Math.hypot(x+1.9,z+18.4)
-  return {p:[x,y,z],v,fall,born:at.out-3.7+(close?.4:near*.16)+11.5*rand(i*8.3+.4),air:lands(y,0,fall),a:rand(i*3.1+.7),b:rand(i*5.3+.2)}
+  // It begins near his picture and spreads through the hall, down to the strings.
+  const near=Math.hypot(x+1.9,z+18.4),born=at.out-3.7+(close?.4:near*.16)+11.5*rand(i*8.3+.4)
+  return {p:[x,y,close?z:z-9*smooth(27.5,31,born)],v,fall,born,air:lands(y,0,fall),a:rand(i*3.1+.7),b:rand(i*5.3+.2)}
 }
 export function sway(f:Flake,age:number){
   const g=1-Math.exp(-age*1.2)

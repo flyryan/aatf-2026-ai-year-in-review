@@ -13,8 +13,8 @@
 .beside svg,#after svg{width:26px;height:auto;flex:none}
 .beside:not(.here){pointer-events:none}
 
-/* The end. The wall behind it is light, so the type is dark. */
-#after{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--dusk);width:max-content;font:700 calc(16px*var(--size,1))/1.25 Work,sans-serif;--tall:max(44px,calc(clamp(48px,7vh,64px)*var(--size,1)));animation:arrive .9s both cubic-bezier(.2,.7,.2,1)}
+/* The end. The wall behind it is neither light nor dark: ivory type on a ground of its own. */
+#after{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--ivory);width:max-content;font:700 calc(16px*var(--size,1))/1.25 Work,sans-serif;--tall:max(44px,calc(clamp(48px,7vh,64px)*var(--size,1)));animation:arrive .9s both cubic-bezier(.2,.7,.2,1)}
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
 #after ul{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;gap:0 clamp(14px,1.8vw,30px)}
 #after li{display:block}
@@ -33,9 +33,12 @@
 #after .today{padding:0 1.2em;border-radius:4px;color:var(--ivory);background:var(--dusk);font:700 calc(clamp(17px,min(1.55vw,2.7vh),26px)*var(--size,1))/1.15 Gotham,sans-serif}
 #after .today svg{width:.85em}
 #after ul:first-of-type{gap:10px}
-#after .large{padding:0 1.05em;border:2px solid currentColor;border-radius:4px;font:700 calc(clamp(17px,min(1.45vw,2.5vh),24px)*var(--size,1))/1.2 Gotham,sans-serif}
-#after :focus-visible{outline:3px solid var(--dusk);outline-offset:4px}
-#after.column ul:last-of-type{flex-direction:column;gap:0}
+#after .large{padding:0 1.05em;border:2px solid currentColor;border-radius:4px;background:#071722a6;font:700 calc(clamp(17px,min(1.45vw,2.5vh),24px)*var(--size,1))/1.2 Gotham,sans-serif}
+#after :focus-visible{outline:3px solid var(--honey);outline-offset:4px}
+#after:not(.foot) ul:last-of-type{gap:8px}
+#after:not(.foot) ul:last-of-type :is(a,button){padding:0 .8em;border-radius:4px;background:#071722a6}
+#after.least:not(.foot){align-items:center}
+#after.column ul:last-of-type{flex-direction:column}
 #after.foot{width:100%;height:100%;pointer-events:none}
 #after.foot>*{pointer-events:auto}
 #after.foot{--tall:44px}
@@ -49,7 +52,6 @@
 [data-state=end]:has(#after:not([hidden])) #bar :is(#replay,#info,[data-listen],[data-town]){display:none}
 
 #notes .full{border:0}
-#after:is(.early,[data-on=desk]){color:var(--ivory)}
 #after:is(.early,[data-on=desk]) .today{color:var(--dusk);background:var(--honey)}
 #notes dl{margin:0}
 #notes dt{margin:1rem 0 .15rem;font:700 .95rem/1.42 Work,sans-serif}
@@ -61,18 +63,22 @@
 @media(hover:hover){
   .beside:hover{background:#071722e0;color:var(--honey)}
   #after button:not(.large):hover{text-decoration-thickness:2px}
-  #after .large:hover{color:var(--ivory);background:var(--dusk);border-color:var(--dusk)}
-  #after:is(.foot,.early,[data-on=desk]) .large:hover{color:var(--dusk);background:var(--ivory);border-color:var(--ivory);text-shadow:none}
+  #after .large:hover{color:var(--dusk);background:var(--ivory);border-color:var(--ivory);text-shadow:none}
   #after .today:hover{background:#14303d;color:#fff}
 }
 @media(max-aspect-ratio:1/1){
-  .beside{right:auto;left:max(var(--pad),env(safe-area-inset-left));bottom:calc(142px + env(safe-area-inset-bottom));font-size:14px;padding:0 13px 0 10px;gap:8px}
+  .beside{right:auto;left:max(var(--pad),env(safe-area-inset-left));bottom:calc(142px + env(safe-area-inset-bottom));font-size:14px;padding:0 13px 0 10px;gap:8px;transition:opacity .5s,background-color .2s,transform .3s .4s}
+  /* The page in the picture works, and it lies lower where nothing else does. It waits before
+     it moves, so that the finger that called the controls still finds it. */
+  .away:not(:has(#bar :focus-visible)) .beside{transform:translateY(118px)}
 }
+/* On a tablet held upright the film's icons share the row that the end leaves empty. */
+@media(min-width:530px) and (max-aspect-ratio:28/25){[data-state=end]:has(#after:not([hidden])) #bar .buttons{min-height:44px}}
 @media(max-height:480px){
   .beside{bottom:calc(64px + env(safe-area-inset-bottom))}
   #after{gap:4px;--tall:44px}
 }
-@media(prefers-reduced-motion:reduce){#after{animation:none}.beside{transition:none}}
+@media(prefers-reduced-motion:reduce){#after{animation:none}.beside{transition:transform 0s .4s}}
 
 /* Look around. The hall is the picture, and this lies over it. */
 #walk{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ivory);background:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}

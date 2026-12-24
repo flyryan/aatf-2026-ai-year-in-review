@@ -17,11 +17,14 @@ export const at={
 // How much of the note is written. The first words come at a pace one can read
 // along with, the last ones twice as fast.
 export const wrote=(t:number)=>{const x=Math.min(1,Math.max(0,(t-at.note)/(at.noted-at.note)));return x*(.66+.34*x)}
-// After the last print the camera swings off, close to paper and gold. Both give
-// less light then, or a part of the picture turns light and dark more than six
-// times a second. It begins when the walk ends and is over before the bones stand.
+// Twice the camera swings, from his pane to the prints and off after the last one,
+// close to paper and gold. Both give less light then, or a part of the picture turns
+// light and dark more than five times a second. All is back before the bones stand.
 const ramp=(a:number,b:number,t:number)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
-export const swung=(t:number)=>ramp(11.3,11.8,t)*(1-ramp(12.4,13.1,t))
+export const swung=(t:number)=>Math.max(ramp(5.2,5.6,t)*(1-ramp(6.4,7.1,t)),ramp(10.9,11.4,t)*(1-ramp(12.4,13.1,t)))
+// Upright, one print fills the picture: the walk itself is a little calmer there.
+// The second swing takes two prints past one spot, so it is calmer than the first.
+export const quiet=(t:number,phone:boolean)=>Math.max(swung(t)*(t>9?1.2:1),phone?.4:0)
 export const command='Make it snow.'
 // One key every fifth of a second, on the grid of the music.
 export const tap=.2

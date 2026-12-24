@@ -7,7 +7,7 @@ import {lighting} from '../world/air.ts'
 import {lit,noise,tone} from '../world/glsl.ts'
 import type {Panel} from '../world/light.ts'
 import type {Strand} from './gold.ts'
-import {at,swung} from './times.ts'
+import {at,quiet} from './times.ts'
 import study from './study.json' with {type:'json'}
 
 // Ten single pictures of the study clip on the red line, a third of a second
@@ -131,14 +131,14 @@ void main(){
     this.clips=new Mesh(mergeGeometries(pegs),brass(kit));pegs.forEach(g=>g.dispose());this.group.add(this.clips)
     this.each=this.clips.geometry.index!.count/count
   }
-  update(t:number,now:number,visible:boolean){
+  update(t:number,now:number,visible:boolean,phone:boolean){
     this.group.visible=visible
     let hanging=0;while(hanging<count&&t>hung(hanging))hanging++
     this.clips.geometry.setDrawRange(0,this.each*hanging)
     this.papers.forEach((p,i)=>{
       const u=p.material.uniforms,on=smooth(passes(i)-3.6,passes(i)-1.4,t),since=Math.max(0,t-hung(i)),gone=smooth(at.last+1.2,at.last+3.6,t)
       u.swing.value=swing(i,now)*.55+.34*Math.exp(-1.9*since)*Math.cos(5.2*since);p.visible=t>hung(i)
-      u.gain.value=on*(1-.78*gone)*.92;u.warm.value=smooth(passes(i)-.36,passes(i)-.1,t);u.calm.value=1-.45*swung(t)
+      u.gain.value=on*(1-.78*gone)*.92;u.warm.value=smooth(passes(i)-.36,passes(i)-.1,t);u.calm.value=1-.62*quiet(t,phone)
       this.panels[i].power=p.visible?u.gain.value*.8:0
     })
   }

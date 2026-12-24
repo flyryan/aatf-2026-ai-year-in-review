@@ -1,4 +1,4 @@
-import {Group,Matrix4,Object3D,Vector3,type Texture} from 'three'
+import {Group,Matrix4,NoColorSpace,Object3D,Vector3,type Texture} from 'three'
 import type {Frame,Make,Point,Step,View} from '../station.ts'
 import {mix,sat,smooth} from '../../stage/math.ts'
 import {last} from '../landing/macro.ts'
@@ -9,6 +9,7 @@ import type {Panel} from '../world/light.ts'
 import {Page,type Shape} from './page.ts'
 import {sheet,type Sheet} from './sheets.ts'
 import shapes from './shape.json' with {type:'json'}
+import tips from './tip.json' with {type:'json'}
 
 // From the grain of the paper to a hall that has no end, in one move. Then the
 // painting opens: every part of it is a sheet of glass of its own.
@@ -19,8 +20,23 @@ const names=['wall','table','lamp','tube','board','him'] as const
 const apart={wall:[3.5,-3.1],table:[2.4,-2.1],lamp:[.95,-.75],tube:[1.0,.35],board:[.95,1.2],him:[.9,2.1]}
 // Upright the words stand above the glass, so it need not go far aside.
 const upright={wall:1.9,table:1.25,lamp:.2,tube:.2,board:.18,him:.15}
-const when={edge:2.3,title:5.75,titled:7.8,open:7.9,opened:10.4,text:7.85,told:12.1,live:12.4,over:16.2}
-interface Art{maps:Record<typeof names[number]|'page'|'wax'|'through'|'light',Texture>}
+// The dot glows, its wax melts and bleeds, veins run out of it, and one of them finds its way.
+export const when={glows:0,melts:.55,bleeds:1.05,veins:1.35,finds:1.95,edge:3.6,panes:4.7,title:5.95,titled:7.85,open:7.9,opened:10.4,text:7.85,told:12.1,live:12.4,pass:12.5,over:16.2}
+// We stay with the ink for a moment. All that comes after it runs on a clock of its
+// own, which makes up for that by the time the hall is open before us.
+const stay=1.75
+const after=(t:number)=>Math.max(0,t-stay*(1-smooth(stay,7.4,t)))
+// How far the line has come over the page, in radii of the dot from its middle.
+// art/ending/open/ink.py lets the paper beside it drink from the same moments on.
+export function tip(t:number,phone:boolean){
+  const k=tips[phone?'tall':'wide'],n=k.length-1
+  if(t<=k[0][0])return 0
+  if(t>=k[n][0])return k[n][1]
+  let i=0;while(k[i+1][0]<t)i++
+  const h=k[i+1][0]-k[i][0],x=(t-k[i][0])/h,slope=(j:number)=>j<=0?0:j>=n?(k[n][1]-k[n-1][1])/(k[n][0]-k[n-1][0]):(k[j+1][1]-k[j-1][1])/(k[j+1][0]-k[j-1][0])
+  return k[i][1]*(1+2*x)*(1-x)**2+k[i+1][1]*x*x*(3-2*x)+h*x*(1-x)*(slope(i)*(1-x)-slope(i+1)*x)
+}
+interface Art{maps:Record<typeof names[number]|'page'|'wax'|'through'|'ink'|'light',Texture>}
 
 class Room{
   readonly root=new Group()
@@ -28,6 +44,8 @@ class Room{
   // There once `fill` is through.
   page!:Page
   line!:Line
+  // Its first bit, while it is still ink.
+  ink!:Line
   readonly labels={title:[] as Label[],told:[] as Label[],live:[] as Label[]}
   private readonly set=new Group()
   private readonly proxy=new Object3D()
@@ -71,19 +89,27 @@ class Room{
       s.root.position.y=cy;this.sheets[n]=s;this.set.add(s.root)
       yield 'work'
     }
-    this.page=new Page(kit,shape,art.maps);this.page.mesh.matrix.copy(this.M);this.page.mesh.renderOrder=3
+    this.page=new Page(kit,shape,art.maps,phone);this.page.mesh.matrix.copy(this.M);this.page.mesh.renderOrder=3
     this.set.add(this.page.root)
     yield 'work'
     // The line leaves the paper, comes out of the painting towards us, sweeps
     // round before our feet and goes ahead between the panes.
     const E=on(shape.size[0]-3,shape.dots[2][1],.003),T=on(shape.size[0]+60,shape.dots[2][1]).sub(on(shape.size[0],shape.dots[2][1])).normalize(),k=phone?.62:1
     const at=(s:number,y:number,z:number)=>[E.x+T.x*s,E.y+T.y*s+y,z] as Point
-    this.line=line(kit,{seed:5,unrest:.6,
-      press:m=>mix(.1,2.5,smooth(0,3.4,m))*mix(1,.5,smooth(34,46,m)),
-      points:[E.toArray(),at(.05,0,.012),at(.17,-.04,.12),at(.30,-.36,.62),at(.36,-.76,1.5),[-.25*k,.028,3.2],[1.5*k,.028,6.4],[2.7*k,.028,10.4],[1.9*k,.028,14.2],[-.7*k,.028,15.5],[-2.7*k,.028,12.8],
+    // First as ink: over the edge of the paper, across the wood by a way of its own,
+    // over the edge of the desk. Only there does it begin to shine.
+    const wood:[number,number][]=phone?[[.0198,.0020],[.0424,.0002],[.0666,-.0125],[.0889,-.0339],[.1067,-.0597],[.1165,-.0898],[.1311,-.1168],[.1494,-.1420],[.1572,-.1725],[.1630,-.2094],[.1708,-.2572]]
+      :[[.0182,.0020],[.0396,.0010],[.0635,-.0095],[.0847,-.0287],[.1000,-.0558],[.1072,-.0865],[.1231,-.1174],[.1436,-.1470],[.1551,-.1848],[.1651,-.2305],[.1766,-.2794],[.1913,-.3367]]
+    const press=(m:number)=>mix(.2,2.5,smooth(.2,3.7,m))*mix(1,.5,smooth(34,46,m)),[s1,y1]=wood[wood.length-1],fall=at(s1+.022,y1-.09,.05)
+    this.ink=line(kit,{seed:5,unrest:0,grain:420,
+      // It gathers where it turns on the wood, and where the desk ends.
+      press:(m,l)=>mix(.27*mix(.45,1,smooth(0,.07,m))*(1+.22*Math.sin(m*31)+.16*Math.sin(m*67+1))+.20*Math.exp(-(((m/l-.34)/.045)**2))+.22*Math.exp(-(((m/l-.74)/.05)**2)),press(m),smooth(.74,1,m/l)),wakes:(m,l)=>smooth(.52,1,m/l),
+      points:[E.toArray(),...wood.map(([s,y],i)=>at(s,y,.006+.012*smooth(wood.length-3,wood.length-1,i))),fall]})
+    this.line=line(kit,{seed:5,unrest:.6,press:m=>press(m+this.ink!.length),
+      points:[fall,at(s1+.055,y1-.23,.30),at(s1+.10,y1-.38,.80),at(.36,-.78,1.6),[-.25*k,.028,3.2],[1.5*k,.028,6.4],[2.7*k,.028,10.4],[1.9*k,.028,14.2],[-.7*k,.028,15.5],[-2.7*k,.028,12.8],
         [-3.3*k,.028,8.4],[-3.0*k,.028,3.6],[-3.1*k,.028,-1.6],[-2.2*k,.028,-7],[-.7*k,.028,-12],[-.5*k,.03,-16.6]]})
     let rest=this.line.length;while(rest>0&&this.line.at(rest).z<-3)rest-=.1;this.rest=rest
-    this.root.add(this.line.root)
+    this.root.add(this.ink.root,this.line.root)
     yield 'work'
     // Words.
     const say=function*(this:Room,to:Label[],text:string,size:number,x:number,y:number,z:number,turn=0,align:'left'|'center'='left',color?:typeof gold):Generator<Step>{
@@ -115,12 +141,17 @@ class Room{
     return phone?new Vector3(mix(-2.9,-1.1,k),mix(8.3,11.4,k),mix(-24,-36,k)):new Vector3(mix(-2.5,-1.6,k),mix(6.5,7.6,k),mix(-22,-32,k))
   }
   view(f:Frame):View{
-    const {t,phone}=f,{x,y,scale}=last(f.w,f.h),fov0=30,tall=f.h/scale*this.fine,far=phone?25.5:24
-    const near=tall/(2*Math.tan(fov0*Math.PI/360)),d=near*(far/near)**this.back(t)
-    const u=(1-(near+1.5)/(d+1.5))/(1-(near+1.5)/(far+1.5)),{pin}=this
-    const x0=pin.x+(.5-x/f.w)*tall*f.w/f.h,y0=pin.y+(y/f.h-.5)*tall
-    const eye=new Vector3(mix(x0,0,u),mix(y0,phone?5.4:4.9,u**1.5+.0*u),d),to=new Vector3(mix(x0,0,u),mix(y0,phone?4.2:2.5,smooth(.35,1,u)*u),0)
+    const {t,phone}=f,early=after(t),{x,y,scale}=last(f.w,f.h),fov0=30,tall=f.h/scale*this.fine,far=phone?25.5:24
+    // Leaning in a little, as somebody does who wants to see what happens there.
+    const near=tall/(2*Math.tan(fov0*Math.PI/360)),d=near*(far/near)**this.back(early)*(1-.15*smooth(.1,1.9,t)*(1-smooth(1.7,3.4,t)))
+    const u=Math.max(0,(1-(near+1.5)/(d+1.5))/(1-(near+1.5)/(far+1.5))),{pin}=this
+    const y0=pin.y+(y/f.h-.5)*tall
+    // Across, we go by where the dot lies in the picture: to the left while its line
+    // runs away from it, so that the end of the line is always in view, then to its place.
     let fov=mix(fov0,phone?52:40,smooth(.3,.95,u))
+    const wide=(d:number,fov:number)=>2*d*Math.tan(fov*Math.PI/360)*f.w/f.h,rests=.5+pin.x/wide(far,phone?52:40)
+    const lies=mix(mix(x/f.w,phone?.11:.19,smooth(1.5,3.0,t)),rests,smooth(3.45,5.7,t)),X=pin.x+(.5-lies)*wide(d,fov)
+    const eye=new Vector3(X,mix(y0,phone?5.4:4.9,u**1.5+.0*u),d),to=new Vector3(X,mix(y0,phone?4.2:2.5,smooth(.35,1,u)*u),0)
     const [p,q,o]=this.ahead(t),k=smooth(6.0,7.8,t)
     // The words stand at the left end of a wide picture. A narrower one shows
     // more above and below instead of cutting them.
@@ -131,7 +162,7 @@ class Room{
     const ahead=to.clone().sub(eye).normalize(),deep=(p:Vector3)=>Math.max(.3,p.sub(eye).dot(ahead)),side=deep(phone?new Vector3(-.7,3.7,4):new Vector3(-3.9,1.9,3.8))
     const focus=mix(mix(Math.max(.05,eye.distanceTo(to)),side,smooth(7.75,8.5,t)),deep(this.deep(t)),smooth(12.4,12.9,t))
     return {position:eye.toArray() as [number,number,number],target:to.toArray() as [number,number,number],fov,
-      focus,blur:mix(mix(.12,.2,smooth(7.7,8.8,t)),.3,smooth(12.4,13.1,t)),plain:1-smooth(.25,2.1,t)}
+      focus,blur:mix(mix(.12,.2,smooth(7.7,8.8,t)),.3,smooth(12.4,13.1,t)),plain:1-smooth(.25,2.1,early)}
   }
   private ahead(t:number):[Vector3,Vector3,number]{
     type Key=[number,Point,Point,number]
@@ -146,31 +177,31 @@ class Room{
     return [curve(1),curve(2),mix(keys[i][3],keys[i+1][3],x2*(3-2*x))]
   }
   update(kit:Parameters<Make>[0],f:Frame){
-    const {t,phone}=f,{page,shape,sheets,pin,labels}=this,l=this.line
+    const {t,phone}=f,early=after(t),{page,shape,sheets,pin,labels}=this,l=this.line
     // The page turns into its place on the desk while it still fills the frame.
-    const lies=smooth(.45,2.15,t),m=new Matrix4()
+    const lies=smooth(.45,2.15,early),m=new Matrix4()
     m.elements=this.S.elements.map((v,i)=>mix(v,i%5?0:1,lies)) as typeof m.elements
     this.set.matrix.makeTranslation(pin.x,pin.y,0).multiply(m).multiply(new Matrix4().makeTranslation(-pin.x,-pin.y,0));this.set.matrixWorldNeedsUpdate=true
     // How much of the page the short side of the picture covers now.
     const v=this.view(f),frame=2*v.position[2]*Math.tan(v.fov*Math.PI/360)/this.fine*Math.min(1,f.w/f.h)
-    const way=(shape.size[0]-3-shape.dots[2][0])/shape.r,s=Math.min(1,t/when.edge),run=Math.min(way,2.3+3.31*Math.max(0,t)+(way-2.3-3.31*when.edge)*s**2.1)
-    page.set({frame,pixels:Math.min(f.w,f.h),phone,run,dim:1-smooth(.1,1.0,t),head:1-smooth(when.edge-.05,when.edge+.2,t),shown:1})
+    page.set({frame,pixels:Math.min(f.w,f.h),phone,time:t,tip:tip(t,phone),dim:1-smooth(.1,1.0,early),head:smooth(1.6,2.2,t)*(1-smooth(when.edge-.05,when.edge+.2,t))})
     // Out of the page and through the hall.
-    const o=Math.max(0,t-when.edge),pace=9.3,gone=pace*(o-.85*(1-Math.exp(-o/.85)))
+    const o=Math.max(0,t-when.edge),falls=Math.max(0,o-.24),pace=9.3,wet=this.ink!.length,gone=1.15*o+pace*(falls-.85*(1-Math.exp(-falls/.85)))-wet
     // Behind the painting it waits for us, then it runs on ahead.
-    const slow=this.rest-6,ran=gone+.35*o,held=ran>slow?slow+6*(1-Math.exp(-(ran-slow)/6)):ran,tip=mix(held,l.length,sat((t-12)/2.4)**1.5)
-    l.set(tip,0,smooth(7.2,14.5,t)*.96,1);l.root.visible=o>0
-    if(o>0&&tip<l.length-.05)kit.lights.spark(l.at(tip).add(new Vector3(0,.05,0)),[1.6*smooth(.2,1.2,o),.18*smooth(.2,1.2,o),.07*smooth(.2,1.2,o)],mix(.3,1.1,smooth(.5,2,o)))
+    const slow=this.rest-6,ran=gone+.35*o,held=ran>slow?slow+6*(1-Math.exp(-(ran-slow)/6)):ran,end=mix(held,l.length,sat((t-12)/2.4)**1.5)
+    const gold=smooth(7.2,14.5,t)*.96
+    l.set(end,-wet,gold,1);l.root.visible=end>0;this.ink!.set(end+wet,0,gold,1);this.ink!.root.visible=o>0
+    if(end>0&&end<l.length-.05)kit.lights.spark(l.at(end).add(new Vector3(0,.05,0)),[1.6*smooth(.4,1.3,o),.18*smooth(.4,1.3,o),.07*smooth(.4,1.3,o)],mix(.3,1.1,smooth(.5,2,o)))
     // Glass.
-    const open=smooth(when.open,when.opened,t),thick=mix(.004,.027,smooth(3.6,5.6,t)),edge=mix(.0,.55,smooth(2.6,5,t))+.35*open
-    names.forEach((n,i)=>{const z=(i-(i<2?2:1))*thick,r=sheets[n]!.root.position,[ax,az]=apart[n];r.x=(phone?upright[n]:ax)*open;r.z=mix(z,az*(phone?.8:1),open);sheets[n]!.set(1,edge,smooth(2.4,5,t))})
-    this.panel.power=smooth(1.2,4,t)*1.1
+    const open=smooth(when.open,when.opened,t),thick=mix(.004,.027,smooth(3.6,5.6,early)),edge=mix(.0,.55,smooth(2.6,5,early))+.35*open
+    names.forEach((n,i)=>{const z=(i-(i<2?2:1))*thick,r=sheets[n]!.root.position,[ax,az]=apart[n];r.x=(phone?upright[n]:ax)*open;r.z=mix(z,az*(phone?.8:1),open);sheets[n]!.set(1,edge,smooth(2.4,5,early))})
+    this.panel.power=smooth(1.2,4,early)*1.1
     const words=(set:Label[],a:number,b:number,gap:number,bright=1)=>set.forEach((x,i)=>x.set(smooth(a+i*gap,a+i*gap+.6,t),bright*(1-smooth(b,b+.28,t))))
     const deep=this.deep(t);labels.live.forEach((l,i)=>l.root.position.copy(deep).setY(deep.y-this.rows[i]))
     words(labels.title,when.title,when.titled,.18);words(labels.told,when.text,when.told,.11);words(labels.live,when.live,when.over,.05)
   }
   dispose(){
-    this.forget();for(const s of Object.values(this.sheets))s.dispose();this.page?.dispose();this.line?.dispose()
+    this.forget();for(const s of Object.values(this.sheets))s.dispose();this.page?.dispose();this.ink?.dispose();this.line?.dispose()
     for(const l of Object.values(this.labels).flat())l.dispose()
   }
 }
@@ -184,7 +215,7 @@ export const make:Make=kit=>{
     const name=phone?'tall':'wide'
     if(art[name])return
     const maps={} as Art['maps']
-    for(const n of [...names,'page','wax','through','light'] as const){maps[n]=yield* kit.texture('ending/open/'+name+'-'+n+'.webp');loaded.push(maps[n])}
+    for(const n of [...names,'page','wax','through','ink','light'] as const){maps[n]=yield* kit.texture('ending/open/'+name+'-'+n+'.webp',n==='ink'?{color:NoColorSpace}:undefined);loaded.push(maps[n])}
     art[name]={maps}
   }
   let turning:Generator<Step>|undefined
@@ -201,7 +232,7 @@ export const make:Make=kit=>{
       [when.text,'The stories came from AI News Daily. One person directed. AI painted, coded and composed.'],[when.live,'No scene is generated video. Code draws each one while you watch.']],
     stills:[[0,7.3],[7.8,11.4],[12.4,14.4]],
     red:{leave:[kinds()?-.31:-.5,.03,-16.6],from:14.0,leaves:.021},
-    hall:({t})=>smooth(1.4,2.4,t),
+    hall:({t})=>smooth(1.4,2.4,after(t)),
     *prepare(){
       const phone=kinds()
       yield* load(phone)
@@ -227,10 +258,10 @@ export const make:Make=kit=>{
       room!.update(kit,f)
       const {t}=f
       panes.forEach((p,i)=>{
-        const on=smooth(4.4+i*.17,5.0+i*.17,t),flash=Math.exp(-Math.max(0,t-4.75-i*.17)*2.2)*on
+        const first=when.panes+i*.155,on=smooth(first,first+.6,t),flash=Math.exp(-Math.max(0,t-first-.35)*2.2)*on
         // Behind words the pictures step back.
         const calm=i%2?1:1-.72*smooth(7.6,8.4,t)*(1-smooth(12.5,13.3,t))*(i>4?1:0)
-        p.set({lit:(on*.86+.5*flash)*calm,edge:.05+on*.34+.9*flash,show:1});p.root.visible=t>1.6
+        p.set({lit:(on*.86+.5*flash)*calm,edge:.05+on*.34+.9*flash,show:1});p.root.visible=t>2.9
       })
     },
     dispose(){room?.dispose();for(const p of panes)p.dispose();for(const t of loaded)t.dispose()}

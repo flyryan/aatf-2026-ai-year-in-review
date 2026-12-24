@@ -26,14 +26,6 @@
   ],
   "files": [
     {
-      "file": "public/ending/pool/study-1.webp",
-      "source": "clip",
-      "frame": 3,
-      "made": "art/ending/pool/pictures.sh",
-      "bytes": 65510,
-      "sha256": "495e348ac5030bf9230af2932efa6afe447d2f13338bd9a442348841fb2e8d64"
-    },
-    {
       "file": "public/ending/pool/study-2.webp",
       "source": "clip",
       "frame": 28,
@@ -69,10 +61,10 @@
     {
       "file": "public/ending/pool/plan.bin",
       "source": "blend",
-      "made": "art/ending/pool/plan.py",
+      "made": "art/ending/pool/plan.py, then art/ending/pool/plain.py",
       "holds": "lines and radii of the room, the stand-in for Skunky, the camera's keys",
-      "bytes": 397682,
-      "sha256": "0a407f4bed52ffb431e8036f3d533018f2cb08be9a92bb9a67f9d88f7d857173"
+      "bytes": 278958,
+      "sha256": "ee9218f5990db6141d69a2c02e96e0b54e2e5faa5984ca4f537209996f6818cd"
     }
   ]
 }

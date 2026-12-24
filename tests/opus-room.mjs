@@ -35,7 +35,11 @@ test('Nothing of the room is fetched until somebody asks for it',()=>{
   // The film's own page and the end of its credits have a door to it. The door
   // loads nothing by itself, and it is all that they may import.
   const doors=Object.fromEntries(files.map(f=>[f,[...read(join('src',f)).matchAll(/['"][^'"]*breakdown\/([^'"]*)['"]/g)].map(m=>m[1])]).filter(([,all])=>all.length))
-  assert.deepEqual(doors,{'december/player.ts':['enter.ts'],'ending/after/index.ts':['enter.ts']})
+  // The credits show the room at work, so they borrow its paper camera and its folding. Both
+  // are plain geometry: no panel, no picture and no text of the room comes along with them.
+  assert.deepEqual(doors,{'december/player.ts':['enter.ts'],'ending/after/index.ts':['enter.ts'],'ending/films/gear.ts':['set.ts'],'ending/films/town.ts':['sheets/fold.ts']})
+  for(const f of ['set.ts','sheets/fold.ts','sheets/net.ts','sheets/skin.ts','sheets/page.ts'])
+    assert.doesNotMatch(read('src/breakdown/'+f),/opus\/room|panel\.|open\.ts|import\(|fetch\(/,f)
 })
 
 test('The builds carry every file in the folder and no others',()=>{

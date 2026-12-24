@@ -6,9 +6,9 @@ set -e
 out=${1:?where to}; tmp=$(mktemp -d)
 clip=working/qa/september/seedance-pool.mp4          # study clip, December 19, saved 2:10 AM
 first=working/qa/september/surface/From-the-pool.mp4 # first version in code, December 19, saved 2:49 AM
-i=1
-# The whirl; the gold in its middle while it can still be read; breaking the surface; and the wrong side.
-for frame in 3 28 67 73; do
+i=2
+# The gold in the middle of the whirl while it can still be read; breaking the surface; and the wrong side.
+for frame in 28 67 73; do
   ffmpeg -v error -y -i "$clip" -vf "select=eq(n\,$frame)" -frames:v 1 "$tmp/$i.png"
   cwebp -quiet -q 84 -m 6 "$tmp/$i.png" -o "$out/study-$i.webp"
   i=$((i+1))

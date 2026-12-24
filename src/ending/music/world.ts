@@ -6,7 +6,7 @@ import {rail as rails} from '../../june/train.ts'
 import {tone} from '../world/glsl.ts'
 import {base,f} from '../swirl/glsl.ts'
 import {glowing} from '../swirl/lights.ts'
-import {S,cues,drift,far,haste,leaves,rail,staff,track,water,onto} from './place.ts'
+import {S,coachesBehind,cues,drift,pace,rail,speed,staff,track,water} from './place.ts'
 import {pano} from './grains.ts'
 
 // July, painted: every plane of it stands at its own distance. The paintings
@@ -14,10 +14,10 @@ import {pano} from './grains.ts'
 // drawn here.
 type U=Record<string,T.IUniform>
 const sheet=(w:number,h:number)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')!}
-export interface Art{engine:T.Texture,coach:T.Texture,town:T.Texture,wheel:T.Texture,rod:T.Texture,bay:T.Texture,ties:T.Texture}
+export interface Art{engine:T.Texture,coach:T.Texture,town:T.Texture,sky:T.Texture,wheel:T.Texture,rod:T.Texture,bay:T.Texture,ties:T.Texture}
 // Everything painted, on the graphics card strip by strip. `sent` holds what is
 // there so far: whoever stops in the middle can give it back.
-export function* paintings(kit:Kit,sent:T.Texture[],engine:HTMLImageElement,coach:HTMLImageElement,town:HTMLImageElement):Generator<Step,Art>{
+export function* paintings(kit:Kit,sent:T.Texture[],engine:HTMLImageElement,coach:HTMLImageElement,town:HTMLImageElement,sky:HTMLImageElement):Generator<Step,Art>{
   const o={color:T.NoColorSpace},r=kit.renderer,g=r.getContext() as WebGL2RenderingContext
   let typed=false;document.fonts.load('bold 25px Newsreader').finally(()=>{typed=true})
   while(!typed)yield 'wait'
@@ -41,9 +41,9 @@ export function* paintings(kit:Kit,sent:T.Texture[],engine:HTMLImageElement,coac
     g.texSubImage2D(g.TEXTURE_2D,0,x,H-y-h,w,h,g.RGBA,g.UNSIGNED_BYTE,piece);piece.close();yield 'work'
   }
   bind(e);g.generateMipmap(g.TEXTURE_2D);yield 'work'
-  const c=yield* send(coach),t=yield* send(town)
+  const c=yield* send(coach),t=yield* send(town),m=yield* send(sky)
   const wheel=wheelArt();yield 'work';const rod=rodArt();yield 'work';const bay=bayArt();yield 'work';const ties=trackArt();yield 'work'
-  return {engine:e,coach:c,town:t,wheel:yield* send(wheel),rod:yield* send(rod),bay:endless(yield* send(bay)),ties:endless(yield* send(ties))}
+  return {engine:e,coach:c,town:t,sky:m,wheel:yield* send(wheel),rod:yield* send(rod),bay:endless(yield* send(bay)),ties:endless(yield* send(ties))}
 }
 // ---- drawn once
 function wheelArt(){
@@ -71,8 +71,30 @@ function engineArt(c:CanvasRenderingContext2D,wide:number){
   type(c,'Fable 5',243,108.9,24.8,'#382b22',plate,'center');type(c,'Fable 5',243,107.45,24.8,'#ffe4a1',plate,'center')
   for(const x of [175,311])oval(c,x,100,2.05,2.05,'#ffdf9d')
 }
-// 423 units of track: nine sleepers, then it repeats.
-function trackArt(){const k=3,c=sheet(423*k,100*k);c.scale(k,k);c.translate(0,43);rails(c as C,0,423,0,false);return c.canvas}
+// 423 units of track. The film lays nine sleepers on them, 47 apart. In a
+// thirtieth of a second the train does 18, and that is so near to half a gap that
+// the eye may take the next sleeper for the last one and see the track run after
+// the train. So six of the film's sleepers lie here, half a gap further apart:
+// row by row, each with the bare track beside it drawn out.
+const apart=47,wider=70.5
+function trackArt(){
+  const k=3,film=sheet(423*k,100*k),c=sheet(423*k,100*k)
+  film.scale(k,k);film.translate(0,43);rails(film as C,0,423,0,false)
+  const put=(from:number,wide:number,y:number,to:number,out:number)=>{for(const n of [-423,0,423])if(to+n<423&&to+n+out>0){
+    // Nothing is drawn across the seam: both ends of the sheet are the same place.
+    const cut=Math.max(0,-(to+n)),over=Math.max(0,to+n+out-423),part=wide/out
+    c.drawImage(film.canvas,(from+cut*part)*k,y,Math.max(.01,(out-cut-over)*part*k),1,(to+n+cut)*k,y,(out-cut-over)*k,1)
+  }}
+  for(let y=0;y<100*k;y++){
+    const lean=.94*(y/k-43)
+    for(let i=0;i<423/wider;i++){
+      // A sleeper from the middle of the sheet, never one that is cut off
+      const from=apart*(3+i%4)-lean,to=wider*i-lean
+      put(from-14,38,y,to-14,38);put(from+26,2,y,to+23.9,wider-37.8)
+    }
+  }
+  return c.canvas
+}
 // One bay of the viaduct, 372 by 190 units, open under its arch.
 function bayArt(){
   const k=3,c=sheet(372*k,190*k);c.scale(k,k)
@@ -93,22 +115,22 @@ function bayArt(){
   for(let i=1;i<14;i++){const a=Math.PI*i/14,x=186-105*Math.cos(a),y=108-70*Math.sin(a);paint(c,`M${x} ${y}L${186-116*Math.cos(a)} ${108-79*Math.sin(a)}`,null,1.4,'#2a2337')}
   paint(c,'M174 30H198L193 45H179Z','#7b5a4c',1.6,'#191728')
   c.fillStyle=tint(c,0,0,0,13,'#c29a78','#8a6656','#4a3640','#231d30');c.fillRect(0,0,372,12)
-  for(let i=0;i<8;i++)oval(c,23+46.5*i,20,2.6,2.6,'#a3866e',0,1.2,'#1d1a2c')
+  for(let i=0;i<5;i++)oval(c,37.2+74.4*i,20,2.6,2.6,'#a3866e',0,1.2,'#1d1a2c')
   // Lamp under the keystone
   spot(c,186,60,30,26,'#ffcf7a90','#ff9a2e30','#ff7a0000')
   oval(c,186,50,2.6,3.4,'#fff0bd')
   return c.canvas
 }
 // ---- planes
-// How far the train has run ahead, in metres
-const running=`float runAt(float t){return ${f(haste)}*pow(max(0.,t-${f(leaves.from)}),2.4);}
-`
-const plane=running+`
+// `nose` is where the engine is in the picture, `travel` how far it has run, in
+// units of the drawing, and `gone` how far the ground has gone by, in metres.
+// What stands on the ground at u.x is what the train reaches after u.x more.
+const plane=`
 uniform float time,nose,travel,flip;
 varying vec2 at;
 varying vec3 seen;
 vec3 stand(vec2 u,float z){
-  vec3 p=vec3(nose+${f(S)}*u.x,${f(rail)}-${f(S)}*u.y+${f(onto.by)}*smoothstep(${f(onto.from)},${f(onto.to)},time),z);
+  vec3 p=vec3(nose+${f(S)}*u.x,${f(rail)}-${f(S)}*u.y,z);
   if(flip>.5)p.y=${f(2*water)}-p.y;
   return p;
 }
@@ -138,6 +160,14 @@ vec3 lit(vec3 c,float up){
   vec3 cool=c*vec3(.74,.82,1.02),warm=c*vec3(1.16,1.02,.86);
   return mix(cool,warm,sun)*(1.+.10*sun*up);
 }`
+// What the ground does while the shutter is open: it runs a little to the left,
+// as far as it does in a fortieth of a second.
+const shutter=`
+uniform float haste;
+vec4 passing(sampler2D map,vec2 uv,float wide){
+  vec4 s=vec4(0.);for(int i=0;i<6;i++)s+=texture2D(map,uv+vec2((float(i)-2.5)*haste*${f(speed/40/6)}/wide,0.));
+  return s/6.;
+}`
 // The painting goes on as its own mirror image.
 const mirrored='float across(float x){float k=mod(x/1000.,2.);return clamp(k>1.?2.-k:k,.002,.998);}'
 export function world(uniforms:U,art:Art){
@@ -151,14 +181,19 @@ export function world(uniforms:U,art:Art){
     return mesh
   }
   // Sky and far bank
-  const evening=[make(quad,`varying vec3 seen;void main(){seen=vec3(position.x*170.+9.,position.y*62.+${f(water)}+62.,${f(far)});gl_Position=projectionMatrix*modelViewMatrix*vec4(seen,1.);}`,
+  const evening=[make(quad,`uniform float away;varying vec3 seen;void main(){seen=vec3(position.x*170.+9.,position.y*62.+${f(water)}+62.,away);gl_Position=projectionMatrix*modelViewMatrix*vec4(seen,1.);}`,
   base+tone+`
-uniform sampler2D town;uniform float time,power,sun,dusk;varying vec3 seen;
+uniform sampler2D town,sky;uniform float time,power,rise,down,gone,leave;varying vec3 seen;
 ${mirrored}
 void main(){
   vec2 p=vec2((seen.x-9.)/${f(pano.unit)}+500.,${f(pano.bank)}-(seen.y-${f(water)})/${f(pano.unit)});
-  p.x+=(time-${f(cues.third)})*${f(drift)};
-  vec3 c=texture2D(town,vec2(across(p.x),1.-max(p.y,3.)/428.57)).rgb;
+  p.x+=gone*${f(drift/pace)};
+  vec2 uv=vec2(across(p.x),1.-max(p.y,3.)/428.57);
+  vec3 c=texture2D(town,uv).rgb;
+  // 1 in the sky, 0 on houses and bridges
+  float open=p.y<3.?1.:texture2D(sky,uv).r;
+  // A lit window is brighter than the wall around it.
+  float lit=smoothstep(.15,.33,c.r-min(textureLod(town,uv,4.6).r,textureLod(town,uv,5.8).r))*smoothstep(.10,.30,c.r-c.b)*smoothstep(.45,.70,c.r)*(1.-open)*step(3.,p.y);
   // Above the painting the same evening goes on.
   float above=smoothstep(30.,-30.,p.y);
   vec3 high=mix(vec3(.105,.135,.285),vec3(.035,.060,.150),smoothstep(0.,-330.,p.y));
@@ -170,30 +205,42 @@ void main(){
   // Night first, then the light comes up from the west.
   vec3 night=c*vec3(.42,.52,.82);
   // The top of the sky stays deep, so that the lights of the notes can shine.
-  c=mix(night,c*mix(vec3(1.05,.98,.95),vec3(.66,.66,.80),smoothstep(200.,20.,p.y)),sun);
+  c=mix(night,c*mix(vec3(1.05,.98,.95),vec3(.66,.66,.80),smoothstep(200.,20.,p.y)),rise);
   vec2 w=vec2((p.x-600.)/420.,(p.y-215.)/120.);
-  c+=vec3(1.,.52,.22)*exp(-dot(w,w)*1.6)*.42*sun;
+  c+=vec3(1.,.52,.22)*exp(-dot(w,w)*1.6)*.42*rise*(1.-.55*down);
+  // The sun goes down behind the far bridge. The sky keeps its light at the
+  // horizon longest, and the houses stand dark before it.
+  float high_=clamp((${f(pano.bank)}-p.y)/${f(pano.bank)},0.,1.5);
+  vec3 late=c*mix(vec3(.84,.64,.62),vec3(.22,.29,.46),smoothstep(.02,.66,high_));
+  c=mix(c,late,down*open);
+  vec2 s=vec2(p.x-603.,p.y-mix(196.,262.,ease(0.,.62,down)));
+  float r=length(s),disc=1.-smoothstep(11.,12.6,r);
+  c+=open*rise*(vec3(1.,.80,.50)*disc*.85+vec3(1.,.46,.16)*(.34*exp(-r*.045)+.20*exp(-abs(s.y)*.07-abs(s.x)*.012)))*(1.-smoothstep(.55,.95,down));
+  // Where the painter lit a window it stays lit as its house grows dark, until the
+  // new city puts on its own.
+  c=mix(c,c*vec3(.055,.055,.075)+vec3(.010,.014,.030),down*(1.-open));
+  c+=vec3(1.,.62,.26)*lit*down*.55;
   // Searchlights over the stadium
   for(int i=0;i<4;i++){
     float k=float(i),a=-1.57+.50*sin(time*(.5+.13*k)+k*1.9)+(k-1.5)*.20;
     vec2 q=p-vec2(700.+30.*k,206.);
     float l=dot(q,vec2(cos(a),sin(a))),s=abs(dot(q,vec2(-sin(a),cos(a))));
-    c+=vec3(1.,.86,.62)*step(0.,l)*exp(-pow(s/(2.5+l*.055),2.))*exp(-l*.0062)*.26*(.35+.65*sun)*smoothstep(0.,14.,l);
+    c+=vec3(1.,.86,.62)*step(0.,l)*exp(-pow(s/(2.5+l*.055),2.))*exp(-l*.0062)*.26*(.35+.65*rise)*smoothstep(0.,14.,l)*(1.-down);
   }
   // Town lights breathe.
   float hot=smoothstep(.70,.95,c.r)*smoothstep(203.,212.,p.y)*step(p.y,246.);
-  c+=c*hot*.5*(noise2(vec2(p.x*.7+time*1.3,p.y*.8-time))-.35);
-  gl_FragColor=vec4(light(c)*power*dusk*dusk,smoothstep(0.,.25,dusk));
-}`,1,{town:{value:art.town}}),
+  c+=c*hot*(1.-down)*.5*(noise2(vec2(p.x*.7+time*1.3,p.y*.8-time))-.35);
+  gl_FragColor=vec4(light(c)*power,leave);
+}`,2.5,{town:{value:art.town},sky:{value:art.sky}}),
   // Water: the evening in it, broken by waves, and the light of the train
-  make(keep(new T.PlaneGeometry(1,1,1,1)),`varying vec3 seen,eye_;void main(){seen=vec3(position.x*360.,${f(water)},mix(${f(far)},40.,uv.y));vec4 q=modelViewMatrix*vec4(seen,1.);eye_=(inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz;gl_Position=projectionMatrix*q;}`,
+  make(keep(new T.PlaneGeometry(1,1,1,1)),`uniform float away;varying vec3 seen,eye_;void main(){seen=vec3(position.x*360.,${f(water)},mix(away,40.,uv.y));vec4 q=modelViewMatrix*vec4(seen,1.);eye_=(inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz;gl_Position=projectionMatrix*q;}`,
   base+tone+`
-uniform sampler2D town;uniform float time,power,sun,nose,dusk,travel;varying vec3 seen,eye_;
+uniform sampler2D town,sky;uniform float time,power,sun,rise,down,nose,leave,gone,away;varying vec3 seen,eye_;
 ${mirrored}
 void main(){
   vec3 ray=normalize(seen-eye_);float d=length(seen-eye_);
   // The river goes by as fast as the bridge does.
-  vec2 w=vec2(seen.x+travel*${f(S)},seen.z);
+  vec2 w=vec2(seen.x+gone,seen.z);
   // Waves as a painter sets them: long flat strokes, each one tipped to
   // another height of the sky.
   float a=noise2(vec2(w.x*.20+time*.2,w.y*1.3-time*.35)),b=noise2(vec2(w.x*.5-time*.25,w.y*3.4+time*.5)),e=noise2(vec2(w.x*1.3+time*.5,w.y*8.5-time*.8));
@@ -202,22 +249,24 @@ void main(){
   float near=1./(1.+d*.022);
   float tip=(a-.5)*.75+(b-.5)*.75*near+(e-.5)*.45*near*near;
   vec3 r=normalize(vec3(ray.x+(b-.5)*.06,abs(ray.y)*.27+.02+tip*.13*calm,ray.z));
-  float k=(${f(far)}-seen.z)/min(r.z,-.05);
+  float k=(away-seen.z)/min(r.z,-.05);
   vec3 hit=seen+r*k;
-  vec2 p=vec2((hit.x-9.)/${f(pano.unit)}+500.+(time-${f(cues.third)})*${f(drift)},${f(pano.bank)}-max(0.,hit.y-${f(water)})/${f(pano.unit)});
+  vec2 p=vec2((hit.x-9.)/${f(pano.unit)}+500.+gone*${f(drift/pace)},${f(pano.bank)}-max(0.,hit.y-${f(water)})/${f(pano.unit)});
   vec3 c=texture2D(town,vec2(across(p.x),1.-clamp(p.y,3.,${f(pano.bank)})/428.57)).rgb;
   c=mix(c,vec3(.105,.135,.285)*.8,smoothstep(20.,-160.,p.y));
-  c=mix(c*vec3(.42,.52,.82),c*vec3(1.05,.98,.95),sun);
+  c=mix(c*vec3(.42,.52,.82),c*vec3(1.05,.98,.95),rise);
   float graze=pow(1.-max(0.,-ray.y),3.);
   c=mix(vec3(.045,.070,.150),c,.42+.55*graze);
   c*=.80+.42*smoothstep(-.35,.5,tip);
   // As far as the bridge it is the river of the painting, and it moves.
-  vec3 on=eye_+ray*((${f(far)}-eye_.z)/min(-.05,ray.z));
+  vec3 on=eye_+ray*((away-eye_.z)/min(-.05,ray.z));
   float row=max(0.,(${f(water)}-on.y)/${f(pano.unit)});
-  vec2 u=vec2((on.x-9.)/${f(pano.unit)}+500.+(time-${f(cues.third)})*${f(drift)}+(b-.5)*row*.16,${f(pano.bank)}+row+((a-.5)*.9+(b-.5)*.6)*min(9.,row*.35));
+  vec2 u=vec2((on.x-9.)/${f(pano.unit)}+500.+gone*${f(drift/pace)}+(b-.5)*row*.16,${f(pano.bank)}+row+((a-.5)*.9+(b-.5)*.6)*min(9.,row*.35));
   vec3 painted=texture2D(town,vec2(across(u.x),1.-clamp(u.y,${f(pano.bank)},424.)/428.57)).rgb;
-  painted*=mix(vec3(.42,.52,.82),vec3(1.08,.98,.93),sun)*(.86+.34*smoothstep(-.3,.4,tip));
+  painted*=mix(vec3(.42,.52,.82),vec3(1.08,.98,.93),rise)*(.86+.34*smoothstep(-.3,.4,tip));
   c=mix(c,painted,1.-smoothstep(66.,128.,row));
+  // After the sun it lies dark, with a last shine far out.
+  c=mix(c,c*mix(vec3(.30,.20,.22),vec3(.055,.065,.11),smoothstep(0.,.16,-ray.y)),down);
   // Sun on the crests, under the stadium and towards us
   float way=exp(-pow((seen.x-16.+.16*(seen.z+11.))/(9.+.25*max(0.,-seen.z)),2.));
   float crest=smoothstep(.66,.86,e*.55+b*.55);
@@ -225,26 +274,30 @@ void main(){
   // Under the bridge it is dark, and along the train it is gold.
   float by=exp(-pow((seen.z-${f(track+2.2)})/2.6,2.));
   c=mix(c,c*.40+vec3(.52,.30,.10)*(.35+.9*smoothstep(.45,.75,b)),by*.66*smoothstep(nose+3.,nose-3.,seen.x));
-  gl_FragColor=vec4(light(c)*power*dusk*dusk,smoothstep(0.,.25,dusk));
-}`,2,{town:{value:art.town}})]
+  gl_FragColor=vec4(light(c)*power,leave);
+}`,2.6,{town:{value:art.town},sky:{value:art.sky}})]
+  // Behind everything of its own, and at the end in front of the next station's city,
+  // over which this picture goes out as a whole.
+  for(const m of evening)m.material.depthTest=false
   for(const flip of [1,0]){
     const o=flip?3:6
     // Viaduct
-    make(quad,plane+`void main(){vec2 u=vec2(position.x*4600.,mix(190.,0.,uv.y)-8.);at=vec2((u.x-travel)/372.,uv.y);put(stand(u+vec2(0.,8.+${f(Math.round((rail-water)/S-190+0))}*0.+0.)+vec2(0.,0.),${f(track+.35)}));}`,
-    base+tone+wet+day+`uniform sampler2D map;uniform float drumA,drumB;void main(){
-      vec2 uv=rippled(at,.006);vec4 s=texture2D(map,uv);if(s.a<.02)discard;
+    make(quad,plane+`void main(){vec2 u=vec2(position.x*4600.,mix(190.,0.,uv.y)-8.);at=vec2((u.x+travel)/372.,uv.y);put(stand(u+vec2(0.,8.+${f(Math.round((rail-water)/S-190+0))}*0.+0.)+vec2(0.,0.),${f(track+.35)}));}`,
+    base+tone+wet+day+shutter+`uniform sampler2D map;uniform float drumA,drumB;void main(){
+      vec2 uv=rippled(at,.006);vec4 s=passing(map,uv,372.);if(s.a<.02)discard;
       vec3 c=lit(s.rgb,at.y)*.92;
       float lamp=exp(-dot((vec2(fract(at.x),at.y)-vec2(.5,.70))*vec2(4.6,3.2),(vec2(fract(at.x),at.y)-vec2(.5,.70))*vec2(4.6,3.2)));
-      c+=vec3(1.,.62,.24)*lamp*(.10+1.7*max(drumA,.8*drumB));
+      // The hard cut is a flash already: the drums reach the lamps a little later.
+      c+=vec3(1.,.62,.24)*lamp*(.10+mix(.45,1.15,ease(${f(cues.third+.9)},${f(cues.third+2.2)},time))*max(drumA,.8*drumB));
       gl_FragColor=finish(c*dusk,s.a*smoothstep(0.,.15,dusk));}`,o,{map:{value:bay}},flip)
-    make(quad,plane+`void main(){vec2 u=vec2(position.x*4600.,mix(57.,-43.,uv.y));at=vec2((u.x-travel)/423.,uv.y);put(stand(u,${f(track-.05)}));}`,
-    base+tone+wet+day+`uniform sampler2D map;void main(){vec4 s=texture2D(map,rippled(at,.006));gl_FragColor=finish(lit(s.rgb,1.)*dusk,smoothstep(0.,.15,dusk));}`,o+.1,{map:{value:ties}},flip)
-    // Coaches: nine, and their windows answer to the music
+    make(quad,plane+`void main(){vec2 u=vec2(position.x*4600.,mix(57.,-43.,uv.y));at=vec2((u.x+travel)/423.,uv.y);put(stand(u,${f(track-.05)}));}`,
+    base+tone+wet+day+shutter+`uniform sampler2D map;void main(){vec4 s=passing(map,rippled(at,.006),423.);gl_FragColor=finish(lit(s.rgb,1.)*dusk,smoothstep(0.,.15,dusk));}`,o+.1,{map:{value:ties}},flip)
+    // Coaches, and their windows answer to the music
     const coach=new T.InstancedBufferGeometry();coach.index=quad.index;coach.setAttribute('position',quad.getAttribute('position'));coach.setAttribute('uv',quad.getAttribute('uv'))
-    coach.setAttribute('number',new T.InstancedBufferAttribute(Float32Array.from({length:leaves.coaches},(_,i)=>i+1),1));coach.instanceCount=leaves.coaches;keep(coach)
+    coach.setAttribute('number',new T.InstancedBufferAttribute(Float32Array.from({length:coachesBehind},(_,i)=>i+1),1));coach.instanceCount=coachesBehind;keep(coach)
     make(coach,plane+`attribute float number;varying float which;void main(){at=uv;which=number-1.;
       float rock=1.1*sin(time*9.+number*2.1)*.5;
-      put(stand(vec2(runAt(time)*${f(1/S)}-519.*number+12.-527.+uv.x*555.,-180.5+(1.-uv.y)*237.86+rock),${f(track)}));}`,
+      put(stand(vec2(-519.*number+12.-527.+uv.x*555.,-180.5+(1.-uv.y)*237.86+rock),${f(track)}));}`,
     base+tone+wet+day+`uniform sampler2D map;uniform float row[50];varying float which;
       // Ten windows in a coach: low notes behind, high notes in front.
       void main(){
@@ -260,25 +313,29 @@ void main(){
         c=mix(c,s.rgb*vec3(1.,.90,.70)*(.20+1.55*on)+vec3(1.,.72,.34)*.42*on*on,pane);
         c+=vec3(1.,.58,.20)*.17*on*exp(-max(0.,max(q.x,q.y))*.035)*(1.-pane)*s.a*step(-1.,n)*step(n,10.);
         gl_FragColor=finish(c,s.a);}`,o+.2,{map:{value:art.coach}},flip)
-    make(quad,plane+`void main(){at=uv;put(stand(vec2(runAt(time)*${f(1/S)}-527.5+uv.x*555.,-208.+(1.-uv.y)*237.86+.6*sin(time*9.)),${f(track+.01)}));}`,
+    make(quad,plane+`void main(){at=uv;put(stand(vec2(-527.5+uv.x*555.,-208.+(1.-uv.y)*237.86+.6*sin(time*9.)),${f(track+.01)}));}`,
     base+tone+wet+day+`uniform sampler2D map;void main(){vec4 s=texture2D(map,rippled(at,.008));if(s.a<.02)discard;gl_FragColor=finish(lit(s.rgb,at.y)*1.06,s.a);}`,o+.3,{map:{value:art.engine}},flip)
     const wheels=new T.InstancedBufferGeometry();wheels.index=quad.index;wheels.setAttribute('position',quad.getAttribute('position'));wheels.setAttribute('uv',quad.getAttribute('uv'))
     wheels.setAttribute('number',new T.InstancedBufferAttribute(new Float32Array([189.9,250.9,312.1]),1));wheels.instanceCount=3;keep(wheels)
-    make(wheels,plane+`attribute float number;void main(){at=uv;float a=travel/30.45+runAt(time)*${f(1/S/30.45)};vec2 v=position.xy*vec2(1.,-1.)*26.1;v=vec2(v.x*cos(a)-v.y*sin(a),v.x*sin(a)+v.y*cos(a));put(stand(vec2(runAt(time)*${f(1/S)}+number-527.5,177.45-208.)+v,${f(track+.02)}));}`,
-    base+tone+wet+day+`uniform sampler2D map;uniform float drumA;void main(){vec4 s=texture2D(map,at);if(s.a<.02)discard;gl_FragColor=finish(lit(s.rgb,1.)*(1.+.8*drumA),s.a);}`,o+.4,{map:{value:wheel}},flip)
-    make(quad,plane+`void main(){at=uv;float a=travel/30.45+runAt(time)*${f(1/S/30.45)};put(stand(vec2(runAt(time)*${f(1/S)}+189.9-527.5-4.07+uv.x*130.3,177.45-208.+(uv.y-.5)*-16.3)+15.1*vec2(cos(a),sin(a)),${f(track+.03)}));}`,
+    make(wheels,plane+`attribute float number;void main(){at=uv;float a=travel/30.45;vec2 v=position.xy*vec2(1.,-1.)*26.1;v=vec2(v.x*cos(a)-v.y*sin(a),v.x*sin(a)+v.y*cos(a));put(stand(vec2(number-527.5,177.45-208.)+v,${f(track+.02)}));}`,
+    base+tone+wet+day+`uniform sampler2D map;uniform float drumA;void main(){
+      // Ten spokes, and nearly one gap further with every picture of a film: sharp
+      // ones would seem to turn backwards. While the shutter is open they become a
+      // haze, as they do for the eye, and the counterweight shows the way round.
+      vec4 s=vec4(0.);for(int i=0;i<12;i++){float a=(float(i)-5.5)*${f(speed/30.45/28/12)};vec2 v=at-.5;s+=texture2D(map,.5+vec2(v.x*cos(a)-v.y*sin(a),v.x*sin(a)+v.y*cos(a)))/12.;}if(s.a<.02)discard;gl_FragColor=finish(lit(s.rgb,1.)*(1.+.8*drumA),s.a);}`,o+.4,{map:{value:wheel}},flip)
+    make(quad,plane+`void main(){at=uv;float a=travel/30.45;put(stand(vec2(189.9-527.5-4.07+uv.x*130.3,177.45-208.+(uv.y-.5)*-16.3)+15.1*vec2(cos(a),sin(a)),${f(track+.03)}));}`,
     base+tone+wet+day+`uniform sampler2D map;void main(){vec4 s=texture2D(map,at);if(s.a<.02)discard;gl_FragColor=finish(lit(s.rgb,1.),s.a);}`,o+.5,{map:{value:rod}},flip)
   }
   // Head lamp and its beam
-  make(quad,plane+`void main(){at=position.xy;put(stand(vec2(runAt(time)*${f(1/S)}-33.+at.x*230.,-113.-at.y*230.),${f(track+.06)}));}`,
+  make(quad,plane+`void main(){at=position.xy;put(stand(vec2(-33.+at.x*230.,-113.-at.y*230.),${f(track+.06)}));}`,
   tone+`uniform float power,time,drumA;varying vec2 at;void main(){float r=length(at);float c=exp(-r*7.5)*1.5+exp(-r*2.6)*.20*(1.-smoothstep(.6,1.,r));
     c+=.5*exp(-abs(at.y)*46.)*exp(-abs(at.x)*3.2)*(1.-smoothstep(.6,1.,abs(at.x)));
     gl_FragColor=vec4(light(min(vec3(1.),vec3(1.,.80,.46)*c*(1.+.35*drumA)))*power*1.3,1.);}`,30,{},0,T.AdditiveBlending)
-  make(quad,plane+`void main(){at=vec2(uv.x,position.y);put(stand(vec2(runAt(time)*${f(1/S)}-33.+uv.x*1500.,-113.+uv.x*74.-position.y*(9.+uv.x*250.)),${f(track+.05)}));}`,
+  make(quad,plane+`void main(){at=vec2(uv.x,position.y);put(stand(vec2(-33.+uv.x*1500.,-113.+uv.x*74.-position.y*(9.+uv.x*250.)),${f(track+.05)}));}`,
   base+tone+`uniform float power,time;varying vec2 at;void main(){float s=1.-smoothstep(0.,1.,abs(at.y));float c=s*s*exp(-at.x*2.7)*(1.-smoothstep(.7,1.,at.x))*smoothstep(0.,.02,at.x)*(.75+.5*noise2(vec2(at.x*9.-time*2.4,at.y*3.)));
     gl_FragColor=vec4(light(vec3(1.,.78,.46)*c*.72)*power,1.);}`,29,{},0,T.AdditiveBlending)
   // The last coach carries a red lamp.
-  make(quad,plane+`void main(){at=position.xy;put(stand(vec2(runAt(time)*${f(1/S)}-527.5-${f(519*leaves.coaches)}+4.+at.x*70.,-62.-at.y*70.),${f(track+.07)}));}`,
+  make(quad,plane+`void main(){at=position.xy;put(stand(vec2(-527.5-${f(519*coachesBehind)}+4.+at.x*70.,-62.-at.y*70.),${f(track+.07)}));}`,
   tone+`uniform float power;varying vec2 at;void main(){float r=length(at);gl_FragColor=vec4(light(vec3(1.,.13,.06)*(exp(-r*9.)*1.6+exp(-r*3.)*.35*(1.-smoothstep(.6,1.,r))))*power*1.5,1.);}`,31,{},0,T.AdditiveBlending)
   return {group,evening,dispose(){for(const x of made)x.dispose();group.clear()}}
 }
@@ -288,12 +345,12 @@ export function steam(uniforms:U){
   const g=new T.InstancedBufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,-1,1,0,1,1,0],3));g.setIndex([0,1,2,2,1,3])
   const n=90;g.setAttribute('number',new T.InstancedBufferAttribute(Float32Array.from({length:n},(_,i)=>i),1));g.instanceCount=n
-  const m=new T.Mesh(g,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,vertexShader:base+running+`
+  const m=new T.Mesh(g,new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,vertexShader:base+`
 uniform float time,nose;attribute float number;varying vec2 at;varying float a,seed;
 void main(){
   float life=3.6,k=number/${n}.,phase=time/life+k,age=fract(phase)*life;seed=hash(number+floor(phase)*7.);
   float p=age/life;
-  vec3 c=vec3(nose+runAt(time-age)-1.55-age*5.2+.3*sin(seed*30.+age),${f(rail)}+2.62+.95*sqrt(age)*(.55+.6*seed)+.12*sin(age*4.+seed*20.),${f(track-.12)}+(seed-.5)*.5);
+  vec3 c=vec3(nose-1.55-age*5.2+.3*sin(seed*30.+age),${f(rail)}+2.62+.95*sqrt(age)*(.55+.6*seed)+.12*sin(age*4.+seed*20.),${f(track-.12)}+(seed-.5)*.5);
   float r=.16+1.15*p;
   vec4 q=modelViewMatrix*vec4(c,1.);q.xy+=position.xy*r*vec2(1.35,1.);
   at=position.xy;a=smoothstep(0.,.05,p)*pow(1.-p,1.6);gl_Position=projectionMatrix*q;}`,

@@ -9,7 +9,8 @@ import {random} from './city.ts'
 // a letter, and the letter begins to burn where they arrive.
 export interface Run{text:string,font?:string,color?:string}
 export interface Row{runs:Run[],size:number,gap?:number,track?:number,badge?:number}
-export interface Sign{rows:Row[],badge?:HTMLImageElement,align?:'left'|'center'}
+// `mirror` is how bright it lies in the water, 1 as usual.
+export interface Sign{rows:Row[],badge?:HTMLImageElement,align?:'left'|'center',mirror?:number}
 export const cream='#fff8e4',gold='#ffd176'
 const face=(font:string,px:number)=>font.replace(' ',' '+px+'px ')+', Jet, sans-serif'
 
@@ -68,7 +69,7 @@ export function* letters(kit:Kit,sign:Sign,width:number,sparks:number,from:reado
   }
   if(!now)yield 'work'
   const map=yield* carry(kit,c.canvas,true,now)
-  const u:Record<string,IUniform>={map:{value:map},come:{value:0},go:{value:0},bright:{value:1},ratio:{value:ratio},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
+  const u:Record<string,IUniform>={map:{value:map},come:{value:0},go:{value:0},bright:{value:1},ratio:{value:ratio},mirror:{value:sign.mirror??1},reach:kit.air.reach,now:kit.air.now,...typing(kit)}
   const plate=new PlaneGeometry(1,ratio),dots=new BufferGeometry()
   dots.setAttribute('position',new Float32BufferAttribute(p,3));dots.setAttribute('start',new Float32BufferAttribute(start,3));dots.setAttribute('ink',new Float32BufferAttribute(ink,3));dots.setAttribute('seed',new Float32BufferAttribute(seed,4))
   const root=new Group(),made:ShaderMaterial[]=[]
@@ -76,7 +77,7 @@ export function* letters(kit:Kit,sign:Sign,width:number,sparks:number,from:reado
     const words=new ShaderMaterial({uniforms:{...u,flipY:{value:flip}},transparent:true,depthWrite:false,depthTest:flip<0,side:DoubleSide,
       vertexShader:`uniform float flipY;varying vec2 at;varying float up;${typedVertex}
 void main(){at=uv;vec4 p=modelMatrix*vec4(position,1.);up=p.y;p.y*=flipY;vec4 v=viewMatrix*p;soften(v);gl_Position=projectionMatrix*v;}`,
-      fragmentShader:`uniform sampler2D map;uniform float come;uniform float go;uniform float bright;uniform float flipY;uniform float ratio;varying vec2 at;varying float up;uniform float now;${noise}${typed}
+      fragmentShader:`uniform sampler2D map;uniform float come;uniform float go;uniform float bright;uniform float flipY;uniform float ratio;uniform float mirror;varying vec2 at;varying float up;uniform float now;${noise}${typed}
         // In the lake: dimmer and softer the farther it stands above the water.
         vec4 mirrored(vec2 q){
           float r=.005+.026*at.y,lod=log2(max(1.,r*.55*float(textureSize(map,0).x)));vec4 sum=vec4(0.);
@@ -92,7 +93,7 @@ void main(){at=uv;vec4 p=modelMatrix*vec4(position,1.);up=p.y;p.y*=flipY;vec4 v=
           float off=1.-smoothstep(0.,.2,go*1.25-order);
           float a=s.a*on*off;
           vec3 c=s.rgb*(1.02+1.2*fresh)*bright;
-          if(flipY<0.){if(up<0.)discard;a*=mix(.20,.075,at.y)*smoothstep(0.,.03,min(at.x,1.-at.x));c*=vec3(.80,.90,1.);}
+          if(flipY<0.){if(up<0.)discard;a*=mirror*mix(.20,.075,at.y)*smoothstep(0.,.03,min(at.x,1.-at.x));c*=vec3(.80,.90,1.);}
           gl_FragColor=vec4(c,a);
         }`})
     const board=new Mesh(plate,words);board.renderOrder=flip<0?-40:60;board.layers.set(flip<0?1:3)

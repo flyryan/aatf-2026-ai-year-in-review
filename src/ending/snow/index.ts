@@ -17,7 +17,8 @@ import {Sheets,shot} from './layers.ts'
 import {Live} from './live.ts'
 import {Flakes} from './flakes.ts'
 import {Space,pose,tall,wide} from './space.ts'
-import {at,command,fur,hands,minutes,swung,tap,wrote} from './times.ts'
+import {at,command,fur,hands,minutes,quiet,tap,wrote} from './times.ts'
+import {moment} from '../world/moment.ts'
 
 // A movement to learn. The note, the first paws, ten pictures of a study, the
 // bones, and then the shot itself, until it snows.
@@ -153,9 +154,9 @@ class Shape{
     keys.push([24.5,[e.x,e.y,e.z*back],[0,low,0],f,true],[27.0,[e.x-.05,e.y+.02,e.z*back-.10],[-.02,low,0],f,true])
     const m=this.middle
     // Back into the hall, until he is small on his glass and it snows around him.
-    // Then past him, with the snow, to the water.
-    if(phone)keys.push([28.3,[m.x+.35,1.62,m.z+5.0],[m.x+.12,1.42,m.z],60],[29.9,[.45,1.72,-11.9],[-.62,1.52,-19.3],56],[30.8,[1.15,1.6,-12.7],[-.1,1.35,-20],56],[32,[3.0,1.4,-17.0],[.6,.6,-23.5],56],[33.6,[2.6,1.4,-21],[.2,.55,-26],54])
-    else keys.push([28.3,[m.x+.55,1.60,m.z+5.1],[m.x+.30,1.45,m.z],36],[29.9,[.35,1.72,-11.7],[-.95,1.50,-19.3],40],[30.8,[1.15,1.6,-12.6],[-.4,1.35,-20],41],[32,[3.2,1.4,-17.0],[.6,.6,-23.5],42],[33.6,[2.8,1.4,-21],[.2,.55,-26],42])
+    // Then past him, with the snow, to the strings on which it comes to rest.
+    if(phone)keys.push([28.3,[m.x+.35,1.62,m.z+5.0],[m.x+.12,1.42,m.z],60],[29.6,[.30,1.70,-12.0],[-.62,1.62,-19.3],56],[30.7,[.95,1.66,-13.2],[-.15,2.5,-26],56],[32,[1.15,1.62,-16.4],[0,3.2,-36.6],56],[33.6,[.7,1.62,-20],[0,3.2,-36.6],56])
+    else keys.push([28.3,[m.x+.55,1.60,m.z+5.1],[m.x+.30,1.45,m.z],36],[29.6,[.25,1.70,-11.9],[-.95,1.55,-19.3],40],[30.7,[1.0,1.66,-13.2],[-.25,2.15,-26],40],[32,[1.35,1.62,-17.4],[0,2.5,-36.6],40],[33.6,[.8,1.62,-21.4],[0,2.5,-36.6],40])
     return keys
   }
   place(t:number){
@@ -197,15 +198,17 @@ class Shape{
     const drawn=low&&t<5?c1:t<at.line?0:t<4.0?c0*smooth(at.line,4.0,t):t<at.circled?mix(c0,c1,sat((t-4.0)/1.45)):mix(c1,c2,smooth(at.circled,6.25,t))
     red[0].set(drawn,c0*.93*smooth(away[1]-.25,away[1]+.45,t),0,1);red[0].root.visible=drawn>0&&t<9.5
     const u=sat((t-hung(0)+.12)/(hung(count-1)-hung(0)));red[1].set(red[1].length*u,0,0,.9);red[1].root.visible=u>0&&t<17
-    // It waits beside him, and runs on to the water when the picture stands.
-    const w=.60*smooth(12.0,15.2,t)+.40*smooth(24.6,28.6,t);red[2].set(red[2].length*w,red[2].length*.36*smooth(15.4,17.0,t),0,1);red[2].root.visible=w>0
+    // It waits beside him, and runs on over the floor when the picture stands.
+    const w=.60*smooth(12.0,15.2,t)+.40*smooth(24.6,28.6,t);red[2].set(red[2].length*w,red[2].length*(.36*smooth(15.4,17.0,t)+.64*smooth(32.1,33.3,t)),0,1);red[2].root.visible=w>0&&t<33.3
     // It warms up like a screen while the last station still ends: a light to walk to.
     const warm=.16*smooth(-1.15,-.55,t)+.84*smooth(-.6,.35,t)
-    this.first.set({lit:.92*warm*(1-.9*dim),edge:.25+.35*warm*(1-dim),show:1});this.first.root.visible=t<9
+    // It goes down again as we leave it, close to its bright keys.
+    const left=1-.55*smooth(5.3,5.7,t)
+    this.first.set({lit:.92*warm*(1-.9*dim)*left,edge:.25+.35*warm*(1-dim)*left,show:1});this.first.root.visible=t<9
     // One thing after the other: first the note is read, then what it is about.
     labels[0].set(sat((t-at.noted-.15)/.6)*(1-(this.phone?smooth(4.4,4.75,t):smooth(5.1,5.5,t))))
     // The strands go on to the joints and end in them.
-    this.flight.set(t,mix(at.last-1.2,at.type+.2,smooth(at.bones-.1,at.type-.3,t)),t>at.last-lead?1-smooth(at.type-.9,at.type,t):0,.45,1-.4*swung(t))
+    this.flight.set(t,mix(at.last-1.2,at.type+.2,smooth(at.bones-.1,at.type-.3,t)),t>at.last-lead?1-smooth(at.type-.9,at.type,t):0,.45,1-.62*quiet(t,this.phone))
     // Fur: one wave from the fingertips to the shoulders, and on over all of him.
     const film=hands(t),bare=1-smooth(20.75,21,t)
     this.bones.group.visible=t<21
@@ -255,10 +258,10 @@ class Shape{
     caption(labels[2],cx,phone?.62:.74);labels[2].set(sat((t-13.6)/.7)*(1-smooth(18.8,19.4,t)))
     const {w:pw,h:ph,scale}=space.window,foot=-ph*scale/2-(phone?.10:.115)
     labels[3].root.position.copy(this.middle).add(new Vector3(-pw*scale/2,foot,.05));labels[3].set(sat((t-23.6)/.8)*(1-smooth(28.0,28.9,t)))
-    const m=Math.floor(minutes(t)),text=(7+Math.floor(m/60))+':'+String(m%60).padStart(2,'0')+' PM',c=this.clock.root
+    const m=Math.floor(minutes(t)),text=moment(17,19*60+m),c=this.clock.root
     if(t<at.prints-.2){c.position.copy(this.note.root.position).add(new Vector3(0,phone?.30:.30,0));c.scale.setScalar(1);c.rotation.set(0,this.note.root.rotation.y,0);this.clock.set(text,sat((t-.7)/.6)*(1-(this.phone?smooth(4.2,4.6,t):smooth(4.4,4.9,t))))}
     else if(t<at.paint+.6){const late=t>12.9;caption(this.clock,cx,late?(phone?.685:.85):phone?-.525:-.62);this.clock.set(text,late?sat((t-13.3)/.5)*(1-smooth(18.8,19.4,t)):sat((t-6.5)/.5)*(1-smooth(12.2,12.7,t)))}
-    else{c.scale.setScalar(1);c.quaternion.identity();c.position.copy(labels[3].root.position).add(new Vector3(phone?0:pw*scale-.36,phone?-.11:0,0));c.rotation.y=0;this.clock.set(text,sat((t-23.4)/.5)*(1-smooth(28.0,28.9,t)))}
+    else{c.scale.setScalar(1);c.quaternion.identity();c.position.copy(labels[3].root.position).add(new Vector3(phone?0:pw*scale-.09-.0388*text.length,phone?-.11:0,0));c.rotation.y=0;this.clock.set(text,sat((t-23.4)/.5)*(1-smooth(28.0,28.9,t)))}
     for(const l of this.letters){
       const a=t-l.when,o=l.label.root;l.label.set(a>0&&a<1.5?1:0,smooth(0,.05,a)*(1-smooth(.55,1.45,a))*1.6)
       if(a<=0||a>=1.5)continue
@@ -296,13 +299,13 @@ export const make:Make=kit=>{
   const own:{dispose():void}[]=[],mine=<T extends {dispose():void}>(o:T)=>{own.push(o);return o}
   const station:Station={
     group,
-    says:[[.4,'7:29 PM. A note: “'+said+'” Beside it the first paws type, stiff as sticks.'],
+    says:[[.4,'December 17, 7:29 PM. A note: “'+said+'” Beside it the first paws type, stiff as sticks.'],
       [6.4,'Study clip, Seedance 2.5. Watched to learn the movement. Ten single pictures hang on a line, and a gold curve follows his wrists and fingertips.'],
       [14,'Bones and joints. Hands of light type “Make it snow.” on a keyboard of lines. Around them Skunky is drawn in gold, then the fur grows over him from his paws to his tail.'],
-      [23.6,'In the film, 90 minutes later. Skunky presses Enter, and it snows on his monitor and into the hall.']],
+      [23.6,'In the film, 90 minutes later. December 17, 8:59 PM. Skunky presses Enter, and it snows on his monitor and into the hall.']],
     stills:[[-1.6,4.2],[at.prints,9.55],[at.bones,18.75],[at.paint,25.5],[at.out,30]],
-    red:{enter:[-2.42,2.1,-3.65],until:.2,leave:[0,.012,-24.2],from:30.4},
-    late:4,
+    red:{enter:[-2.42,2.1,-3.65],until:.2},
+    late:3.4,
     *prepare(){
       const room=yield* load('may/typing-room.webp'),empty=yield* load('may/empty-keys.webp')
       const coast=yield* load('january/coast.webp'),plaster=yield* load('january/plaster.webp'),meadow=yield* load('january/meadow.webp')
@@ -330,8 +333,8 @@ export const make:Make=kit=>{
       if(shape.phone!==f.phone)turned(f.phone)
       const {t}=f
       if(t<9)art.first.frame(Math.max(0,Math.min(t,6.4)))
-      prints!.update(t,kit.air.now.value,t>1.5&&t<21)
-      gold!.set(t,-99,t>at.prints-1&&t<20?1-.85*smooth(at.bones+.4,at.bones+3,t):0,.42,1-.4*swung(t))
+      prints!.update(t,kit.air.now.value,t>1.5&&t<21,f.phone)
+      gold!.set(t,-99,t>at.prints-1&&t<20?1-.85*smooth(at.bones+.4,at.bones+3,t):0,.42,1-.62*quiet(t,f.phone))
       shape.update(f)
     },
     dispose(){

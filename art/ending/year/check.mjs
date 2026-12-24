@@ -1,11 +1,11 @@
 // Tests the two stations by themselves, on a machine with a graphics card:
 //   node --experimental-strip-types art/ending/year/check.mjs
-//   python3 working/opus/far.py . --as NAME --gpu -- node --experimental-strip-types art/ending/year/check.mjs
+//   node --experimental-strip-types art/ending/year/check.mjs
 // 0. Every text can be read long enough. 1. A jump shows the same picture as playing there. 2. The stills for reduced
 // motion are complete. 3. The address stands where addressAt says. 4. Nothing
 // jumps between two pictures. 5. Everything is given back to the card.
 // 6. Type sent in strips stands as it was painted. In WebKit
-// (last word `webkit`, only through turn.py on a Mac) 4 is left out: it is long.
+// (last word `webkit`) 4 is left out: it is long.
 // A width among the words (1280, 590, 1680, 1024, 960, 390) tests that size alone.
 // 390x664 is a phone whose browser shows its bars, 960x1280 an upright tablet.
 import {createServer} from 'vite'
@@ -15,6 +15,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 const which=process.argv.includes('webkit')?webkit:chromium,out='working/ending/build/names/check/'
 mkdirSync(out,{recursive:true})
+const {lasts}=await import('../../../src/ending/timing.ts'),last=lasts.names
 const only=process.argv.slice(2).map(Number).filter(Boolean)
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html','src/ending/year/look.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
@@ -31,9 +32,9 @@ const say=(ok,text)=>{if(!ok)failed++;console.log((ok?'ok      ':'FAILED  ')+tex
     let n=0;for(let t=from(i)-.5;t<to(i);t+=.01){const {show,gone}=turn(c,t);if(show>=.67&&gone<.15)n+=.01}
     say(n/(to(i)-from(i))>=.85,'card '+c.id+': readable for '+n.toFixed(2)+' s of '+(to(i)-from(i)).toFixed(1)+', '+(n/(to(i)-from(i))*100).toFixed(0)+' %')
   })
-  let both=0;for(let t=0;t<38.4;t+=.004)if(cards.filter(c=>{const {show,gone}=turn(c,t);return show>0&&gone<1}).length>1)both++
+  let both=0;for(let t=0;t<last;t+=.004)if(cards.filter(c=>{const {show,gone}=turn(c,t);return show>0&&gone<1}).length>1)both++
   say(!both,'never two cards at once')
-  const need={source:5.8,factA:3,factB:3}
+  const need={source:5.5,made:4.8}
   for(const [name,[a,b,c]] of Object.entries(times)){const n=c-(a+.742*(b-a));say(n>=need[name]-.005,'sign '+name+': whole for '+n.toFixed(2)+' s')}
 }
 try{
@@ -59,7 +60,7 @@ try{
     },{t,id,low}),'base64')
     const hash=b=>createHash('sha1').update(b).digest('hex')
     // 1.
-    const long=id==='year'?28.8:38.4,times=Array.from({length:17},(_,i)=>+(long*(i+.37)/17).toFixed(3)),played=[]
+    const long=lasts[id],times=Array.from({length:17},(_,i)=>+(long*(i+.37)/17).toFixed(3)),played=[]
     for(const t of times)played.push(hash(await shot(t)))
     const mixed=times.map((_,i)=>(i*7)%17);let other=[]
     for(const i of mixed)if(hash(await shot(times[i]))!==played[i])other.push(times[i])
@@ -70,8 +71,8 @@ try{
     const cw=w>h?480:200,ch=Math.round(cw*h/w)
     await sharp({create:{width:cw*cells.length,height:ch,channels:3,background:'#000'}}).composite(cells.map((input,i)=>({input,left:i*cw,top:0}))).jpeg().toFile(out+'low-'+id+'-'+w+'.jpg')
     // 3. The gold of the address, seen in the picture.
-    for(const t of id==='year'?[7,9.4,12]:[34.6,36,37.4]){
-      const box=await page.evaluate(async({t,w,h,id})=>(await import('/src/ending/year/address.ts')).addressAt(t+(id==='names'?28.8:0),w,h),{t,w,h,id})
+    for(const t of id==='year'?[7,9.4,11]:[last-3.8,last-2.4,last-1]){
+      const box=await page.evaluate(async({t,w,h,before})=>(await import('/src/ending/year/address.ts')).addressAt(t+before,w,h),{t,w,h,before:id==='names'?lasts.year:0})
       if(!box){say(false,name+' at '+t+': no place for the address');continue}
       const {data,info}=await sharp(await shot(t)).removeAlpha().raw().toBuffer({resolveWithObject:true})
       let x0=w,x1=0,y0=h,y1=0
@@ -81,9 +82,10 @@ try{
       const off=[(x0+x1)/2/w-box.x,(y0+y1)/2/h-box.y,(x1-x0)/w-box.width]
       say(Math.abs(off[0])<.012&&Math.abs(off[1])<.02&&Math.abs(off[2])<.04,name+' at '+t+': address off by '+off.map(v=>(v*100).toFixed(1)+' %').join(', ')+' (middle x, middle y, width)')
     }
+    const shown=id==='year'?[8,11,23.4,25,27.6]:[3,9,15,18.4,...[.2,.4,.6,.8].map(k=>+(19.2+k*(last-24)).toFixed(2)),last-3]
     // The type keeps clear of the edges of the picture. Below it are lit windows.
     const tight=[]
-    for(const t of id==='year'?[8,12,14.4,18.4]:[3,9,15,21,27,31.6,35.4]){
+    for(const t of shown){
       const {data}=await sharp(await shot(t)).removeAlpha().raw().toBuffer({resolveWithObject:true}),mx=Math.round(w*.025),my=Math.round(h*.02)
       let lit=0,top=h,bottom=0
       for(let y=0;y<h*(id==='year'?.36:.62);y++)for(let x=0;x<w;x++)if(y<my||x<mx||x>=w-mx){const i=3*(y*w+x);if(Math.max(data[i],data[i+1],data[i+2])>150){lit++;top=Math.min(top,y);bottom=Math.max(bottom,y)}}
@@ -102,7 +104,7 @@ try{
     // 6. Type goes to the card in strips while a station is prepared, and whole
     // after a change of size. Both must come out the same.
     {
-      const texts=id==='year'?[8,14.4,18.4]:[3,9,15,21,27,31.6,35.4],strips=[],differs=[]
+      const texts=shown,strips=[],differs=[]
       for(const t of texts)strips.push(await sharp(await shot(t)).removeAlpha().raw().toBuffer())
       await page.evaluate(([w,h])=>{window.credits.resize(w+8,h);window.credits.frameAt(window.at.names+1);window.credits.frameAt(window.at.year+1);window.credits.resize(w,h)},[w,h])
       for(const [i,t] of texts.entries()){const b=await sharp(await shot(t)).removeAlpha().raw().toBuffer();let sum=0;for(let k=0;k<b.length;k++)sum+=Math.abs(b[k]-strips[i][k]);if(sum/b.length>.4)differs.push(t+' ('+(sum/b.length).toFixed(1)+')')}

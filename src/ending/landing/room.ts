@@ -7,11 +7,13 @@ import type {Article} from '../../previously/article.ts'
 import {cues,lamp} from './times.ts'
 import {tapping} from './hand.ts'
 import {type Bend,fine} from './bend.ts'
+import type {Long} from './long.ts'
+import {seat} from './seat.ts'
 
-// The room of film 0:23, in the same thousand units as May's painting. This
-// one has been painted on to both sides, so the camera can stand further back.
+// The room of film 0:23, in the same thousand units as May's painting. The long
+// room around it, with the window, and he on his stool come from long.ts.
 export const world={wide:{x:-303.8,y:-116.1,w:1684,h:902.7},tall:{x:0,y:-257.8,w:1000,h:1269.5}}
-export type RoomArt={room:HTMLImageElement,near:HTMLImageElement,empty:HTMLImageElement,photo:HTMLImageElement,arm:HTMLImageElement,behind:HTMLImageElement}
+export type RoomArt=Record<'near'|'tail'|'empty'|'photo'|'arm'|'behind',HTMLImageElement>
 export type Eye={k:number,x:number,y:number}
 type Rect={x:number,y:number,w:number,h:number}
 
@@ -32,6 +34,19 @@ export function resting(w:number,h:number):Eye{
   if(w/h<1.01)return {k:w/840,x:438,y:372}
   const k=Math.min(w/1106,h/622)
   return {k,x:474,y:334}
+}
+// All of it: window, lamp, page, monitor, and he with his stool.
+export function whole(w:number,h:number):Eye{
+  if(w/h<1.01)return {k:w/960,x:548,y:372}
+  const k=Math.max(h/945,w/2110)
+  return {k,x:w/h<1.6?545:515,y:475}
+}
+// Closer, on what matters when the lamp goes out: window, lamp, page, he.
+export function middling(w:number,h:number):Eye{
+  const a=w/h
+  if(a<1.01)return {k:w/985,x:158,y:262}
+  const k=Math.max(h/760,w/2000)
+  return {k,x:a<1.6?70:35+(a-1.78)*170,y:357}
 }
 const between=(a:Eye,b:Eye,u:number):Eye=>{
   if(u<=0)return a
@@ -71,7 +86,7 @@ export class Room{
   private doc=new Doc()
   private calendar=new Calendar()
   private shade?:CanvasGradient
-  constructor(private art:RoomArt,private bend?:Bend){bend?.into(this.tube)}
+  constructor(private art:RoomArt,private long:Long,private bend?:Bend){bend?.into(this.tube)}
   resize(c:C,w:number,h:number){
     this.tube.reset()
     this.shade=stops(c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
@@ -79,19 +94,25 @@ export class Room{
   vignette(c:C,w:number,h:number,level:number){
     c.save();c.globalAlpha=level;c.fillStyle=this.shade!;c.fillRect(0,0,w,h);c.restore()
   }
-  // The camera of the first eleven seconds, before it turns to the page.
-  leaving(w:number,h:number,t:number){
-    const u=ease(.35,cues.room.wide,t),far=wide(w,h)
-    const eye=between(inside(w,h),far,u*(1.7-.7*u))
-    // It never quite stands still.
-    const drift=1+.016*ease(cues.room.wide-1.4,cues.room.leave+1,t)
-    return {...eye,k:eye.k*drift}
-  }
-  returning(w:number,h:number,t:number){
-    const rest=resting(w,h),phone=w/h<1.01
-    const from:Eye={k:rest.k*(phone?1.13:1.2),x:rest.x+(phone?-14:-26),y:rest.y+(phone?16:30)}
-    const s=(t-cues.lampOn)/(cues.page.leave+.4-cues.lampOn),u=Math.max(0,Math.min(1,s))
-    return between(from,rest,1-(1-u)**2.6)
+  // One camera, one place. It backs out of the tube to the whole room, follows
+  // him along the desk, and stands closer when the lamp goes out.
+  eye(w:number,h:number,t:number):Eye{
+    const all=whole(w,h),first=cues.scoot[0].start,settled=cues.room.leave
+    if(t<17){
+      const u=ease(.35,cues.room.wide,t),far=between(inside(w,h),wide(w,h),u*(1.7-.7*u))
+      const out=between(far,all,ease(cues.room.wide-1.1,first,t))
+      const go=ease(first-.1,settled+.5,t)
+      return {k:out.k*(1+.10*go),x:out.x-(w/h<1.01?70:95)*go,y:out.y-14*go}
+    }
+    if(t<cues.window){
+      const m=middling(w,h)
+      return {...m,k:m.k*(1+.04*ease(cues.lampOff-1,cues.word.first,t))}
+    }
+    // Back along the desk with him, and in on the year.
+    const rest=resting(w,h),phone=w/h<1.01,near:Eye={k:rest.k*(phone?1.10:1.12),x:rest.x+(phone?-10:-14),y:rest.y+(phone?10:18)}
+    const start={...all,x:all.x-(phone?170:60)*(1-ease(cues.back+.2,cues.scoot[7].start,t))}
+    const s=Math.max(0,Math.min(1,(t-cues.keys)/(cues.page.leave+.4-cues.keys)))
+    return between(between(start,near,ease(cues.scoot[6].start,cues.keys+1.1,t)),rest,1-(1-s)**2.2)
   }
   // The film's last picture fills the frame, then the frame turns out to be a tube.
   // As long as nothing is bent it lies on the screen pixel for pixel.
@@ -110,30 +131,49 @@ export class Room{
     const width=-most(-across,view.left-view.right+6,40),height=width/a
     return {x:most(294-.058*across,view.left+3,16),y:most(middle.y-across/a/2,view.top+3,16),w:width,h:height}
   }
-  draw(c:C,w:number,h:number,t:number,camera:DOMMatrix,zoom:number,low:boolean,film?:(seconds:number,w:number,h:number)=>HTMLCanvasElement){
-    const tall=w/h<1.01,at=world[tall?'tall':'wide'],back=t>=cues.window
+  draw(c:C,w:number,h:number,t:number,camera:DOMMatrix,zoom:number,low:boolean,film?:(seconds:number,w:number,h:number)=>HTMLCanvasElement,level=1,sheet?:DOMMatrix){
+    const back=t>=cues.window,here=seat(t,low).pose==='here'
+    this.long.room(c,w,h,t,camera,level,sheet)
     c.save()
+    c.globalAlpha=level
     c.transform(camera.a,camera.b,camera.c,camera.d,camera.e,camera.f)
     const inv=camera.inverse(),quad=[[0,0],[w,0],[w,h],[0,h]].map(([x,y])=>inv.transformPoint({x,y}))
     const left=Math.min(...quad.map(p=>p.x))-3,top=Math.min(...quad.map(p=>p.y))-3
     const right=Math.max(...quad.map(p=>p.x))+3,bottom=Math.max(...quad.map(p=>p.y))+3
-    this.walls(c,at,left,top,right,bottom)
-    const {gaze,nod,perk}=this.acting(t,low)
-    if(!back&&right>445)this.arm(c,t,low)
-    if(right>550)this.head(c,g=>watch(g,gaze,this.art.near,this.art.empty,back?.2:.3+.4*ease(1.5,4,t),undefined,nod,perk,[]))
-    const u=back?1:ease(.1,2.9,t)
-    if(back)this.newYear(w,h,1.7-1.25*Math.max(0,Math.min(1,(t-cues.digit.start)/(cues.digit.lands-cues.digit.start))),low,c.getTransform())
-    else if(film){
-      const r=this.news(w,h,t,{left,top,right,bottom},u),share=r.w*zoom/w,s=share>.52?1:.5
-      const W=Math.round(w*s),H=Math.round(h*s)
-      if(this.bend){const m=c.getTransform();this.bend.show(film,t,W,H,r,m.e,m.f)}
-      else{const frame=film(t,W,H);this.doc.show=(g,put)=>{put(r);g.drawImage(frame,0,0,1,1)}}
+    if(here){
+      this.painted(c,left,top,right,bottom)
+      const {gaze,nod,perk}=this.acting(t,low)
+      if(!back&&right>445)this.arm(c,t,low)
+      if(right>550)this.head(c,g=>watch(g,gaze,this.art.near,this.art.empty,back?.2:.3+.4*ease(1.5,4,t),undefined,nod,perk,[]))
+      this.cut(c,this.art.tail,{x:940,y:200,w:240,h:560},left,top,right,bottom)
     }
-    // A hair of focus keeps the tube from holding one frame for good.
-    this.tube.draw(c,this.doc as unknown as Article,{left,right,top,bottom},zoom,w,h,u,1e-6,ease(.3,3.1,back?9:t))
-    this.bend?.hide()
+    // By the light of the window alone the tube is the painted dark one.
+    if(lamp(t)>.5){
+      const u=back?1:ease(.1,2.9,t),asleep=t>17&&t<cues.keys
+      if(asleep){this.bend?.hide();this.doc.show=()=>{}}
+      else if(back)this.newYear(w,h,1.7-1.25*Math.max(0,Math.min(1,(t-cues.digit.start)/(cues.digit.lands-cues.digit.start))),low,c.getTransform(),low?1:Math.min(1,(t-cues.keys)/.45))
+      else if(film){
+        const r=this.news(w,h,t,{left,top,right,bottom},u),share=r.w*zoom/w,s=share>.52?1:.5
+        const W=Math.round(w*s),H=Math.round(h*s)
+        if(this.bend){const m=c.getTransform();this.bend.show(film,t,W,H,r,m.e,m.f)}
+        else{const frame=film(t,W,H);this.doc.show=(g,put)=>{put(r);g.drawImage(frame,0,0,1,1)}}
+      }
+      // A hair of focus keeps the tube from holding one frame for good.
+      this.tube.draw(c,this.doc as unknown as Article,{left,right,top,bottom},zoom,w,h,u,1e-6,ease(.3,3.1,back?9:t))
+      this.bend?.hide()
+    }
     this.glow(c,t,back)
+    if(here)this.floor(c,left,right,bottom)
     c.restore()
+  }
+  // He, in front of everything that lies on the desk, and what his arms throw on it.
+  him(c:C,w:number,h:number,t:number,camera:DOMMatrix,low:boolean,level=1){
+    const {pose}=seat(t,low)
+    if(pose==='here'||level<=0)return
+    this.long.him(c,w,h,t,camera,low,level)
+    c.save();c.globalAlpha=level;c.transform(camera.a,camera.b,camera.c,camera.d,camera.e,camera.f)
+    const inv=camera.inverse(),a=inv.transformPoint({x:0,y:h}),b=inv.transformPoint({x:w,y:h})
+    this.floor(c,Math.min(a.x,b.x)-300,Math.max(a.x,b.x)+300,Math.max(a.y,b.y)+3);c.restore()
   }
   // The film cuts the turning head out with a mask, and some graphics cards let
   // the outermost pixel of a mask through: a line across the dark wall that comes
@@ -159,62 +199,64 @@ export class Room{
     c.drawImage(source(this.art.arm),440,350,300,220)
     c.restore()
   }
-  private walls(c:C,at:Rect,left:number,top:number,right:number,bottom:number){
-    c.fillStyle='#0a1420';c.fillRect(left,top,right-left,bottom-top)
-    const im=source(this.art.room),k=im.width/at.w,l=im.height/at.h
-    // Above and below the painting the dark goes on.
-    if(top<at.y)c.drawImage(im,0,0,im.width,40,at.x,top,at.w,at.y-top+1)
-    if(bottom>at.y+at.h)this.floor(c,im,at,bottom)
-    const x=Math.max(left,at.x),y=Math.max(top,at.y),r=Math.min(right,at.x+at.w),b=Math.min(bottom,at.y+at.h)
-    c.drawImage(im,(x-at.x)*k,(y-at.y)*l,(r-x)*k,(b-y)*l,x,y,r-x,b-y)
-    if(at===world.tall)this.night(c,at,left,right,bottom)
+  // May's own painting of him at the keyboard, as sharp as the first pictures
+  // need it. Around it the long room goes on in the same light.
+  private painted(c:C,left:number,top:number,right:number,bottom:number){
+    this.cut(c,this.art.near,world.tall,left,top,right,bottom)
   }
-  private floor(c:C,im:HTMLImageElement|ImageBitmap,at:Rect,bottom:number){
-    c.drawImage(im,0,im.height-24,im.width,24,at.x,at.y+at.h-1,at.w,bottom-at.y-at.h+1)
+  private cut(c:C,image:HTMLImageElement,at:Rect,left:number,top:number,right:number,bottom:number){
+    const im=source(image),k=im.width/at.w,l=im.height/at.h
+    const x=Math.max(left,at.x),y=Math.max(top,at.y),r=Math.min(right,at.x+at.w),b=Math.min(bottom,at.y+at.h)
+    if(r-x<1||b-y<1)return
+    c.drawImage(im,(x-at.x)*k,(y-at.y)*l,(r-x)*k,(b-y)*l,x,y,r-x,b-y)
   }
   // Where the painting ends the light ends too.
-  private night(c:C,at:Rect,left:number,right:number,bottom:number){
-    const y=at.y+at.h
-    if(bottom<=y)return
-    const g=c.createLinearGradient(0,y-210,0,y+30)
-    g.addColorStop(0,'#070b1400');g.addColorStop(.5,'#070b1496');g.addColorStop(1,'#070b14')
-    c.fillStyle=g;c.fillRect(left,y-210,right-left,bottom-y+212)
+  private floor(c:C,left:number,right:number,bottom:number){
+    if(bottom<=790)return
+    const g=c.createLinearGradient(0,790,0,1008)
+    g.addColorStop(0,'#070b1400');g.addColorStop(.5,'#070b1482');g.addColorStop(1,'#070b14')
+    c.fillStyle=g;c.fillRect(left,790,right-left,bottom-788)
   }
   // The New Year's painting of a year ago and its calendar, on the tube. `year` runs as
   // in src/previously/calendar.ts. Called once ahead, it lies on the card in time.
-  newYear(w:number,h:number,year:number,low:boolean,m:DOMMatrix){
+  newYear(w:number,h:number,year:number,low:boolean,m:DOMMatrix,awake=1){
     const im=this.art.photo,W=214*im.naturalWidth/im.naturalHeight,r={x:middle.x-W*.516,y:middle.y-107,w:W,h:214}
-    const paint=(g:C)=>{g.drawImage(source(im),0,0);this.calendar.draw(g,year,low)}
+    // An old tube takes a moment to light up.
+    const on=awake>=1?1:Math.round(ease(0,1,awake)*20)/20
+    const paint=(g:C)=>{
+      g.drawImage(source(im),0,0);this.calendar.draw(g,year,low)
+      if(on<1){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1-on;g.fillStyle='#02060c';g.fillRect(0,0,g.canvas.width,g.canvas.height);g.restore()}
+    }
     if(!this.bend){this.doc.show=(g,put)=>{put(r);g.scale(1/im.naturalWidth,1/im.naturalHeight);paint(g)};return}
     // As fine as it gets bent, so nothing is scaled down twice.
     const z=Math.min(1,W*Math.max(fine,resting(w,h).k*1.5)/im.naturalWidth),pw=Math.round(im.naturalWidth*z),ph=Math.round(im.naturalHeight*z)
-    this.bend.paint([year,low,pw].join(),pw,ph,g=>{g.scale(pw/im.naturalWidth,ph/im.naturalHeight);paint(g)},r,m.e,m.f,Math.hypot(m.a,m.b))
+    this.bend.paint([year,low,pw,on].join(),pw,ph,g=>{g.scale(pw/im.naturalWidth,ph/im.naturalHeight);paint(g)},r,m.e,m.f,Math.hypot(m.a,m.b))
   }
   private glow(c:C,t:number,back:boolean){
     c.save();c.globalCompositeOperation='screen'
-    if(back){
+    if(lamp(t)<.99&&!back)c.globalAlpha=0
+    else if(back){
       const land=Math.exp(-Math.max(0,t-cues.digit.lands)/.9)*ease(cues.digit.lands-.05,cues.digit.lands+.05,t)
-      c.globalAlpha=.16+.35*land+.02*Math.sin(t*2.1)
+      c.globalAlpha=(.16+.35*land+.02*Math.sin(t*2.1))*ease(cues.keys,cues.keys+.6,t)
       bloom(c,399,215,330,250,'#ffd58a66','#ff9f5a20','#ff8a4a00')
     }else{
-      c.globalAlpha=ease(1.6,3.4,t)*(.55+.08*Math.sin(t*1.7)+.05*Math.sin(t*4.1))
+      c.globalAlpha=ease(1.6,3.4,t)*(t>17?0:1)*(.55+.08*Math.sin(t*1.7)+.05*Math.sin(t*4.1))
       bloom(c,470,270,420,300,'#7e8dff3a','#5566d81c','#33409000')
       // The lamp's own circle lies on the open book, so one sees it early.
       c.globalAlpha=.62*ease(2.2,4,t)
       bloom(c,150,556,215,104,'#ffd89a78','#ffc06a42','#ff9a3a16','#ff8a2a00')
     }
     c.restore()
-    const dark=1-lamp(t)
-    if(dark>0){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=dark;c.fillStyle='#31456e';c.fillRect(-900,-900,3000,3000);c.restore()}
   }
   private acting(t:number,low:boolean){
     if(low)return {gaze:.41,nod:0,perk:0}
-    if(t<cues.window)return {gaze:.29+.04*t+.75*ease(cues.room.leave-.75,cues.room.leave+.1,t),nod:.9*ease(cues.room.leave-.5,cues.room.leave+.5,t),perk:0}
-    // From the page up to the year on the tube.
-    const s=t-cues.lampOn,rise=ease(2.35,3.05,s),down=cues.looksDown
+    // He watches the news. Then he looks over to the page.
+    if(t<cues.window){const over=ease(cues.looksOver,cues.looksOver+.5,t);return {gaze:.29+.04*Math.min(t,7)+.75*over,nod:.9*ease(cues.looksOver+.1,cues.looksOver+.6,t),perk:0}}
+    // His paws are on the keys, his eyes on the tube, and the year turns.
+    const s=t-cues.keys,down=cues.looksDown,rise=ease(-.55,-.05,s)
     // Down again: first the eyes, then the head. The camera follows him.
-    const up=rise*(1-ease(down+.14,down+.72,t)),eyes=rise*(1-ease(down,down+.4,t))
-    return {gaze:.41+.02*s+.8*(1-eyes),nod:.92*(1-up)-.05*ease(3,3.2,s)*(1-ease(3.2,3.7,s)),perk:.7*ease(3.7,4.1,s)*(1-ease(5.2,7,s))}
+    const up=rise*(1-ease(down+.14,down+.72,t)),eyes=rise*(1-ease(down,down+.4,t)),land=t-cues.digit.lands
+    return {gaze:.41+.02*s+.8*(1-eyes),nod:.92*(1-up)-.05*ease(-.1,.1,s)*(1-ease(.1,.6,s)),perk:.7*ease(0,.4,land)*(1-ease(.9,2,land))}
   }
 }
 export {onGlass}

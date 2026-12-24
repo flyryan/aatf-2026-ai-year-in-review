@@ -1,17 +1,18 @@
 // Every thirtieth of a second of the ending, each compared with the one before:
-//   python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE/pops -- \
-//     node tools/ending/pops.mjs 0:296 --size 960x540 --out working/ending/build/LANE/pops
+//   node tools/ending/pops.mjs [41:53|snow] --size 960x540 --out working/ending/build/LANE/pops
 // Finds what the eye takes for a fault: a picture that jumps, one that flashes
 // and is gone, one that stands still in the middle of a movement, and a movement
 // in jerks. Much of it is meant: cuts, bursts, pixels, drawings on twos. Seconds on
-// the clock of the whole ending. The found places come as a sheet of threes.
+// the clock of the whole ending, and all of it if none are given. The name of a station
+// stands for its seconds with both handovers. The found places come as a sheet of threes.
 // --at 35.2,37.47 instead shows those places and nothing else.
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 import {mkdirSync,writeFileSync,rmSync} from 'node:fs'
+import {part,place} from './place.mjs'
 const args=process.argv.slice(2),get=(n,d)=>args.includes('--'+n)?args[args.indexOf('--'+n)+1]:d
-const [from,to]=args[0].split(':').map(Number),[w,h]=get('size','960x540').split('x').map(Number),out=get('out','working/ending/build/pops'),rate=Number(get('rate',30))
+const [from,to]=part(args[0]),[w,h]=get('size','960x540').split('x').map(Number),out=get('out','working/ending/build/pops'),rate=Number(get('rate',30))
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const flags=['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader'];if(process.platform==='darwin')flags.push('--enable-features=Metal')
@@ -58,11 +59,11 @@ try{
   // A movement that goes in jerks: from one picture to the next now much, now
   // little. Half a second at a time.
   for(let i=1;i+rate/2<rows.length-1&&!asked;i+=rate/2){
-    const part=rows.slice(i,i+rate/2),d=middle(part.map(r=>r[2])),shake=middle(part.map((r,k)=>Math.abs(r[2]-(rows[i+k-1][2]+rows[i+k+1][2])/2)))
-    if(d>.8&&shake>.3*d)console.log('jerks '+part[0][0].toFixed(2).padStart(7),'(credits '+(part[0][0]-52.8).toFixed(2)+')','from picture to picture',d.toFixed(2),'shaking by',shake.toFixed(2))
+    const some=rows.slice(i,i+rate/2),d=middle(some.map(r=>r[2])),shake=middle(some.map((r,k)=>Math.abs(r[2]-(rows[i+k-1][2]+rows[i+k+1][2])/2)))
+    if(d>.8&&shake>.3*d)console.log('jerks '+some[0][0].toFixed(2).padStart(7),'('+place(some[0][0])+')','from picture to picture',d.toFixed(2),'shaking by',shake.toFixed(2))
   }
   if(asked)found.push(...asked.split(',').map(t=>({t:Number(t),kind:''})))
-  else for(const f of found)console.log(f.kind.padEnd(6),f.t.toFixed(2).padStart(7),'(credits '+(f.t-52.8).toFixed(2)+')','field',f.top.toFixed(1),'usual',f.a.toFixed(1),' whole',f.all.toFixed(2),'usual',f.b.toFixed(2))
+  else for(const f of found)console.log(f.kind.padEnd(6),f.t.toFixed(2).padStart(7),'('+place(f.t)+')','field',f.top.toFixed(1),'usual',f.a.toFixed(1),' whole',f.all.toFixed(2),'usual',f.b.toFixed(2))
   const tiles=[],cw=wide?420:200,ch=Math.round(cw*h/w)
   for(const f of found.slice(0,24))for(const d of [-1,0,1]){
     const data=await page.evaluate(async({t,w,h})=>{await window.capture(t,w,h,false);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(window.shown(),0,0,w,h);return c.toDataURL('image/jpeg',.9)},{t:f.t+d/rate,w,h})

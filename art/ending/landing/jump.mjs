@@ -1,4 +1,4 @@
-// node art/ending/landing/jump.mjs — the same moment after a jump and after playing up to it
+// node art/ending/landing/jump.mjs [22.6,24.1,…] — the same moment after a jump and after playing up to it
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
@@ -16,7 +16,7 @@ try{
     return page
   }
   for(const [w,h] of [[1920,1080],[590,1280]]){
-    const moments=[1.1,3.21,5,6.43,8.87,10.4,14.63,16.43,19.37,25.71,30.57,33.3,36.71,41.2,43.3,45,46.07,48.91,50.3,52.1]
+    const moments=process.argv[2]?process.argv[2].split(',').map(Number):[1.1,2.71,5,7.45,7.83,8.87,10.4,14.63,18.13,21.37,22.61,24.41,25.71,28.07,29.3,31.3,33.3,34.93,36.71,41.2,42.63,43.77,45.41,46.47,48.91,50.3,53.1,55.4]
     // Fresh page for every jump would take minutes: a page that saw nothing else but another moment will do.
     for(const [i,t] of moments.entries()){
       const page=await open('landing');

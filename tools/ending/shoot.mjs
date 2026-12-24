@@ -1,8 +1,9 @@
-// Pictures of the ending, on the Linux machine's graphics card:
-//   python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE -- \
-//     node tools/ending/shoot.mjs --only snow --at 0:32:4 --size 1280x720 --out working/ending/build/LANE/wide
+// Pictures of the ending, on a graphics card:
+//   node tools/ending/shoot.mjs --only snow --at 0:32:4 --size 1280x720 --out working/ending/build/LANE/wide
 // --only STATION  one station with its own clock. Without it: the whole ending.
 // --credits       times on the clock of the credits (only without --only)
+// --in STATION    times on this station's clock, but in the whole ending: --in swirl --at -2:2:.2
+//                 shows how it takes over from the one before
 // --at            a list 1,2.5,8 or from:to:step, and both together 1,4:6:.2
 // --size          1280x720 for wide, 590x1280 for an upright phone
 // --out FOLDER    numbered JPEGs and sheet.jpg, a contact sheet
@@ -10,13 +11,14 @@
 // --light         the coarser floor and air of a machine that can't keep up
 // --low           the version for reduced motion   --sheet  only the contact sheet
 // --webkit        what Safari shows, played like in the page. On the Mac only, short:
-//   python3 working/opus/turn.py node tools/ending/shoot.mjs --webkit --credits --at 10,30 --out …
+//   node tools/ending/shoot.mjs --webkit --credits --at 10,30 --out …
 // --against DIR   the same pictures were taken in DIR before: how far off is each?
 // Fails if the page warns or complains about anything.
 import {createServer} from 'vite'
 import {chromium,webkit} from 'playwright'
 import sharp from 'sharp'
 import {mkdirSync,writeFileSync,rmSync,readdirSync,existsSync} from 'node:fs'
+import {start,begins} from './place.mjs'
 const args=process.argv.slice(2),has=n=>args.includes('--'+n),get=(n,d)=>has(n)?args[args.indexOf('--'+n)+1]:d
 const only=get('only'),out=get('out','working/ending/build/shots'),[w,h]=get('size','1280x720').split('x').map(Number)
 const times=get('at','0').split(',').flatMap(s=>{
@@ -58,9 +60,9 @@ try{
   await page.waitForFunction(()=>window.film??window.capture,null,{timeout:300000})
   // Safari has too little room here for everything at once. So each moment is
   // built when it is asked for, as after a jump.
-  if(safari)await page.evaluate(({w,h,only})=>{
+  if(safari)await page.evaluate(({w,h,only,start})=>{
     window.requestAnimationFrame=()=>0
-    const f=window.film,from=only?0:1836
+    const f=window.film,from=only?0:start
     window.capture=async(t,w,h,low)=>{
       f.resize(w,h)
       if(only)await f.credits.ready(0);else{
@@ -69,10 +71,10 @@ try{
       }
       f.frameAt(from+t,low)
     }
-  },{w,h,only})
+  },{w,h,only,start})
   else await page.waitForFunction(()=>window.capture)
   if(has('light'))await page.evaluate(()=>{const c=window.film.reel??window.film.credits;c.lighter()})
-  const add=!only&&has('credits')?await page.evaluate(()=>window.credits):0
+  const add=only?0:get('in')?begins(get('in')):has('credits')?await page.evaluate(()=>window.credits):0
   rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true})
   const tiles=[],began=Date.now(),before=get('against'),far=[]
   for(const [i,t] of times.entries()){

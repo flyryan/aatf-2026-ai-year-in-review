@@ -1,7 +1,7 @@
 import {ahead} from '../../overture/plates.ts'
 import type {Step} from '../../overture/shaders.ts'
 import {sheet} from '../../overture/paint.ts'
-import {cut,whole} from './slice.ts'
+import {cut,whole} from '../../glass/cut.ts'
 
 // Large paintings, unpacked away from the page before a frame needs them, and
 // kept as long as somebody watches. Without this the first frame of a scene waits

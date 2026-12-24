@@ -4,31 +4,40 @@ import json
 import numpy as np
 
 from july import CUTS, END, TAKES, bar, beat as pulse
-from stage import art, at, picture, scene, duration, lasts, parts, root, work
+from stage import art, at, beat, duration, flakes, flights, lasts, parts, scene, work
 
-CUE, CARDS = picture()
-SNOW, POOL = scene("snow"), scene("pool")
-LAND = json.loads((root/"art/ending/landing/cues.json").read_text())
+LAND, OPEN, SNOW, SWIRL, POOL, FILMS, YEAR, CARDS, DAWN = (scene(n) for n in ("landing", "open", "snow", "swirl", "pool", "films", "year", "names", "dawn"))
+LATER = lasts["names"]-51.2                                 # the breath in the middle of the song, seconds
+FIVE = ("D", "E", "F sharp", "A", "high D")
+r = lambda t: round(float(t), 3)                            # noqa: E731
 # What the picture can hang on. Seconds of the station, what it is, how strong (0 to 1).
 HITS = {
-    "landing": [*zip(LAND["dots"], ("dot D", "dot E", "dot F sharp"), (.3, .3, .3)), (LAND["looksUp"], "A", .4), (LAND["digit"]["lands"], "high D", .6), (LAND["glow"], "the line's voice comes in", .2)],
-    "open": [(0., "first long note of the credits", .3), (2.4, "line climbs", .3), (3.2, "line reaches F sharp", .4), (4.4, "twelve panes light up, .17 s apart", .3), (6.4, "line reaches A", .5), (scene("open")["open"], "the sheets come apart, harp", .3), (12.8, "harp opens upwards to the end", .5)],
+    "landing": [*zip(LAND["dots"], ("dot D", "dot E", "dot F sharp"), (.3, .3, .3)), (LAND["looksUp"], "A", .4), (LAND["digit"]["lands"], "high D", .6),
+                *[(f["at"], "a burst: light and bang", .9) for f in LAND["flashes"]], (LAND["keys"], "paws on the keys, the monitor wakes", .3), (r(LAND["end"]-1.6), "the line's voice comes in", .2)],
+    "open": [(0., "first long note of the credits", .3), (OPEN["finds"], "the ink finds the way out", .3), (OPEN["edge"], "the line leaves the page, F sharp", .4), (OPEN["panes"], "twelve panes light up, .155 s apart", .3),
+             (6.4, "line reaches A", .5), (OPEN["open"], "the sheets come apart, harp", .3), (12.8, "harp opens upwards to the end", .5)],
     "snow": [(0., "two stiff sticks", .3), (4.4, "circle", .4), (6.4, "ten prints, one every .64 s", .4), (12.8, "joints, one every .2 s", .4), (16., "typed once", .5),
-             (SNOW["paint"], "the fur grows, harp upwards", .3), (SNOW["furred"], "he is whole", .3), (SNOW["play"], "typed in the film", .6), (SNOW["enter"], "ENTER: strings, choir and harp open", 1.), (28.8, "second chord", .5), (30.4, "leaning towards the pool", .4)],
-    "pool": [(0., "black water, B minor", .3), (4.8, "the line's voice", .3), (round(POOL["under"]-1.6, 2), "harp falls towards the water", .5), (POOL["under"], "UNDER: the whole mix goes under", .9), (POOL["plan"], "the plan, six notes", .3),
-             (round(POOL["whole"]-.6, 2), "far back, the line looks at it", .4), (round(POOL["fly"]-.6, 2), "it falls", .5), *[(round(17.6+.4*j, 1), "frame "+n, .7) for j, n in enumerate(("D", "E", "F sharp", "A"))], (POOL["film"], "THE WORLD IS THERE, high D", .85),
-             (20.4, "shaft", .6), (22.4, "held breath, the surface slides down", .2), (24.1, "over his eyes: high D on glass", .4), (25.2, "AIR", 1.), (26.8, "high D, the top of the sweep", .8), (28.8, "lamps rise", .4)],
-    "swirl": [(0., "windows glitter", .2), (7.2, "STROKE through the model", .9), *[(round(9.6+.4*j, 1), "a street goes dark", .4) for j in range(7)], (12.95, "the last street goes dark", .4), (13.1, "black, the hall rings on", 0.),
-              (13.8, "one window, high D", .5), *[(round(15.2+.08*k, 2), f"window {k+1} of ten", .4) for k in range(10)], (16., "a hundred", .5), (17.6, "lift-off", .8), (19.2, "WHIRL", 1.),
-              (20.8, "turn, B minor", .8), (22.4, "turn, G", .8), (23.6, "one line is left", .3)],
-    "music": [(0., "the line alone; somebody counts in the other tempo", .2), (CUTS[1], "VERSION 1, first score, synthesized", .6), (CUTS[2], "VERSION 2, recorded instruments", .7),
-              (CUTS[3], "VERSION 3, in the film: the curtain. D E F sharp A", 1.), (CUTS[3]+6*pulse, "high D", 1.), (CUTS[3]+12*pulse, "G E, the phrase stays open", .7), (END, "the hall keeps the last chord", .3)],
-    "films": [(2.4, "glass D", .4), (2.8, "glass E", .4), (3., "glass F sharp", .4), (3.6, "glass A", .5), (4.4, "glass high D", .5), (5.6, "bells", .6), (8., "train", .6), (9.6, "harp, 16 strings .1 s apart", .7), (11.2, "whale", .6),
-              (15.2, "the whale's fifth note goes into the floor", .5), (16., "music box: So here's a little town", .5), (18.4, "open doors", .5), (22., "inside the hill, muffled", .2), (24.8, "both tunes together", .5), (26.4, "last note but one, held", .4)],
-    "year": [*[(round(.4*k, 1), f"cover {k+1} of six", .3) for k in range(6)], *[(round(3.2+.2*m, 1), f"month {m+1}, the line runs", .3+.03*m) for m in range(12)], (6.4, "THE CITY STANDS: theme, choir", .85), (8., "theme F sharp", .6), (9.2, "theme A", .7), (11.2, "theme high D", .8),
-             (CUE["first"], "52 small windows, .05 s apart", .6), (16., "SUMMIT", 1.), (17.6, "second chord", .9), (19.2, "surprise harmony, B flat", 1.), (20.8, "C, high D on top", 1.), (22., "HELD BREATH: only the violin", .1), (22.8, "windows leave", .5), (24., "SWIRL", .9), (25.4, "it draws itself up", .7), (27.4, "it lets go", .5)],
-    "names": [(0., "the violin sings alone", .4), (8.6, "five notes on glass, for Astra", .4), (12.8, "all violins join it", .7), (14.8, "music box, for Claude", .4), (19.2, "top of the second wave", .8), (25.6, "choir", .8), (28.8, "highest note", .85), (CARDS["source"], "one violin and a piano", .3), (34.8, "21 covers arrive, .13 s apart", .2), (36.4, "the open E, into dawn", .2)],
-    "dawn": [(0., "chord", .2), (1.6, "the line is home, its E ends", .2), (3.2, "chord", .2), (4.2, "the monitor wakes", .2), (6.4, "dot D", .3), (8., "dot E", .3), (9.6, "dot F sharp: the last sound", .3)],
+             (SNOW["paint"], "the fur grows, harp upwards", .3), (SNOW["furred"], "he is whole", .3), (SNOW["play"], "typed in the film", .6), (SNOW["enter"], "ENTER: strings, choir and harp open", 1.), (28.8, "second chord", .5),
+             *[(t, "a flake lands on a string", .3) for t, _ in flakes() if t < lasts["snow"]]],
+    "music": [*[(r(t-lasts["snow"]), "a flake lands on a string", .3) for t, _ in flakes() if t >= lasts["snow"]], (CUTS[1], "VERSION 1, first score, synthesized", .6), (CUTS[2], "VERSION 2, recorded instruments", .7),
+              (CUTS[3], "VERSION 3, in the film: the curtain. D E F sharp A", 1.), (CUTS[3]+6*pulse, "high D", 1.), (CUTS[3]+12*pulse, "G E, the phrase stays open", .7), (END, "the hall keeps the last chord, evening", .3)],
+    "swirl": [(max(0., SWIRL["lamps"]), "windows come on", .2), (3.2, "the clockwork starts", .3), (SWIRL["pause"], "PAUSE: the music stands still", .9), (SWIRL["play"], "PLAY: it goes on from the same note", .8), (SWIRL["stroke"], "STROKE through the model", .9),
+              (SWIRL["one"], "one window, high D", .5), *[(r(SWIRL["ten"]+.08*k), f"window {k+1} of ten", .4) for k in range(10)], (SWIRL["hundred"], "a hundred", .4), (SWIRL["thousands"], "thousands", .5), (SWIRL["whirl"], "WHIRL, G", 1.),
+              *[(r(SWIRL["whirl"]+1.6*k), "turn, "+n, .8 if k < 3 else .5) for k, n in ((1, "A"), (2, "B minor"), (3, "G"))], (SWIRL["green"], "it is water, E minor", .4)],
+    "pool": [(0., "the whirl turns on, B minor", .3), (POOL["calm"], "the water is calm", .2), (r(POOL["under"]-1.6), "harp falls towards the water", .5), (POOL["under"], "UNDER: the whole mix goes under", .9), (POOL["plan"], "the plan, six notes", .3),
+             (r(POOL["whole"]-.6), "far back, the line looks at it", .4), (r(POOL["fly"]-.6), "it falls", .5), *[(r(beat*q), "frame "+n, .7) for q, n in zip(flights(), FIVE)], (POOL["film"], "THE WORLD IS THERE, high D", .85),
+             (r(POOL["line"]-2), "shaft", .5), (POOL["line"], "held breath, the surface slides down", .2), (POOL["eyes"], "over his eyes: high D on glass", .4), (POOL["out"], "AIR", 1.), (r(POOL["out"]+1.6), "high D, the top of the sweep", .8), (r(POOL["out"]+3.6), "still water, a long A", .3), (r(lasts["pool"]+FILMS["arrives"]), "the spark reaches the glass", .3)],
+    "films": [(2.4, "glass D", .4), (2.8, "glass E", .4), (3., "glass F sharp", .4), (3.6, "glass A", .5), (4.4, "glass high D", .5), *[(c["from"], n, .6) for c, n in zip(FILMS["cuts"][1:], ("bells", "train", "harp, 16 strings .1 s apart", "whale"))],
+              (FILMS["whale"]["dive"], "the whale's fifth note goes into the floor", .5), (FILMS["write"][0], "music box: So here's a little town", .5), (r(FILMS["write"][0]+2.4), "open doors", .5), (FILMS["fold"]["lift"], "the tune comes apart", .3), (FILMS["fold"]["flat"], "flat, silence", .1),
+              *[(r(FILMS["fold"]["back"]+(FILMS["fold"]["stands"]-FILMS["fold"]["back"])*k/4), f"wall {k+1}", .3) for k in range(5)], (FILMS["fold"]["down"], "the house stands", .3), *[(t, f"camera move {k+1}, three beats", .4) for k, t in enumerate(FILMS["scene"]["moves"])],
+              (FILMS["scene"]["become"][0], "into its lens, harp", .4), (FILMS["street"], "inside the hill, muffled", .2), (r(FILMS["street"]+2.8), "both tunes together", .5), (r(FILMS["street"]+4.4), "last note but one, held", .4)],
+    "year": [*[(r(.4*k), f"cover {k+1} of six", .3) for k in range(6)], *[(r(3.2+.2*m), f"month {m+1}, the line runs", .3+.03*m) for m in range(12)], (6.4, "THE CITY STANDS: theme, choir", .85), (8., "theme F sharp", .6), (9.2, "theme A", .7),
+             *[(t, f"day {k+1}: {n}", .4+.05*k) for k, (t, n) in enumerate(zip(YEAR["days"], ("D", "E", "F sharp", "G", "A", "B", "C sharp", "high D")))], (YEAR["made"], "MADE IN EIGHT DAYS, the summit", 1.), (r(YEAR["made"]+1.6), "second chord, F sharp on top", .9),
+             (r(YEAR["made"]+3.2), "surprise harmony, B flat", 1.), (r(YEAR["made"]+4.8), "C, high D on top", 1.), (r(YEAR["lift"]-.8), "HELD BREATH: only the violin", .1), (YEAR["lift"], "windows leave", .5), (YEAR["full"], "SWIRL", .9), (r(YEAR["full"]+1.4), "it draws itself up", .7), (YEAR["release"], "it lets go", .5)],
+    "names": [(0., "the violin sings alone", .4), (8.6, "five notes on glass, for Astra", .4), (12.8, "all violins join it", .7), (14.8, "music box, for Claude", .4), (19.2, "top of the second wave", .8), (25.6, "the cellos have it, in G", .5), (28.8, "the line answers", .4), (32., "C", .4),
+              *([(38.4, "a breath: violin and piano", .4)] if LATER else []), (r(38.4+LATER), "everybody", .8), (r(41.6+LATER), "highest note", .85), (CARDS["source"], "one violin and a piano", .3),
+              (r(YEAR["last"]+YEAR["lastWay"]-lasts["year"]), "December's covers arrive", .2), (r(49.2+LATER), "the open E, into dawn", .2)],
+    "dawn": [(0., "chord", .2), (1.6, "the line is home, its E ends", .2), (4., "chord", .2), (DAWN["wakes"], "the monitor wakes", .2), *zip(DAWN["dots"], ("dot D", "dot E", "dot F sharp: the last sound"), (.3, .3, .3))],
 }
 
 
@@ -42,7 +51,7 @@ def write(version="sketch"):
         voices = {}
         for n in info["notes"]:
             voices.setdefault(f"{n['group'].rstrip('2')}/{n['name']}", []).append([n["t"], n["note"], n["hold"], n["db"]])
-        stations[name] = dict(start=at[name], lasts=lasts[name], hits=[dict(t=t, what=w, strength=s) for t, w, s in HITS[name]],
+        stations[name] = dict(start=at[name], lasts=lasts[name], hits=[dict(t=t, what=w, strength=s) for t, w, s in sorted(HITS[name])],
                               entries={k: v[0][0] for k, v in voices.items()}, notes=voices)
     log = json.loads((parts/"effects.json").read_text())
     data = dict(version=version, clock="seconds; `start` counts from the ending's first frame, every other t from its station",

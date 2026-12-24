@@ -20,8 +20,10 @@ test('Every frame of the ending belongs to exactly one piece',()=>{
 })
 
 test('The whole ending has its full number of frames',()=>{
-  assert.deepEqual(range(0,duration,60),[0,17760])
-  assert.deepEqual(range(0,duration,30),[0,8880])
+  for(const fps of [30,60]){
+    assert.ok(Math.abs(duration*fps-Math.round(duration*fps))<1e-6,'it ends between two frames')
+    assert.deepEqual(range(0,duration,fps),[0,Math.round(duration*fps)])
+  }
 })
 
 test('Another picture counts as a jump, softer edges do not',()=>{

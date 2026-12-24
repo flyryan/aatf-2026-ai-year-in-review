@@ -25,7 +25,7 @@ test('one word decides where the released film ends, and its clock follows',()=>
   for(const [end,more] of Object.entries({december:0,landing:alone,credits:duration})){
     const [html,sound,extra]=page(end),length=december+lead+more
     assert.equal(extra,more)
-    assert.equal(Number(html.match(/id="position"[^>]+max="(\d+)"/)[1]),length)
+    assert.ok(Math.abs(Number(html.match(/id="position"[^>]+max="([\d.]+)"/)[1])-length)<1e-6)
     assert.ok(html.includes(' / '+clock(length)),clock(length))
     assert.equal(html.match(/name="film-ends" content="(\w+)"/)?.[1],more?end:undefined)
     assert.equal(sound,{december:'december/review.m4a',landing:'ending/landing.m4a',credits:'ending/review.m4a'}[end])
@@ -49,10 +49,11 @@ test('the release carries every file of the ending, and none that nobody asks fo
   assert.deepEqual(carried('landing'),files.landing)
   assert.deepEqual(carried('december'),[])
   // On every shape of screen each picture comes once, and the other shapes wait.
-  for(const [aspect,open,dawn] of [[16/9,'wide','wide'],[.75,'tall','tall'],[.46,'tall','phone']]){
+  for(const [aspect,kind] of [[16/9,'wide'],[.75,'tall'],[.46,'tall']]){
     const come=[...files.open,...files.dawn].filter(f=>fits(f,aspect))
-    assert.ok(come.every(f=>!/open\/(wide|tall)-/.test(f)||f.includes('open/'+open+'-')))
-    assert.deepEqual(come.filter(f=>f.includes('dawn')).map(f=>f.split('/').at(-1)).sort(),['dawn-'+dawn+'-blue.webp','dawn-'+dawn+'.webp'])
+    assert.ok(come.every(f=>!/open\/(wide|tall)-/.test(f)||f.includes('open/'+kind+'-')))
+    assert.deepEqual(come.filter(f=>files.dawn.includes(f)),files.dawn.filter(f=>!/dawn\/(wide|tall)/.test(f)||f.includes('dawn/'+kind)))
+    assert.equal(come.filter(f=>f.includes('dawn/'+kind)).length,6)
   }
   assert.ok(later.every(f=>f.startsWith('ending/films/')))
 })

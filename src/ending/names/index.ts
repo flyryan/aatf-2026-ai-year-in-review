@@ -1,13 +1,14 @@
 import {Group,Matrix4,Vector3,type Mesh,type ShaderMaterial} from 'three'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
 import {World,parting} from '../year/world.ts'
-import {cue,lasts as before,smooth,sat} from '../year/time.ts'
+import {cue,end,lasts as before,smooth,sat} from '../year/time.ts'
 import {december} from '../year/numbers.ts'
 import {look} from '../year/moves.ts'
 import {line,type Line} from '../world/line.ts'
-import {addressOnCard,board,cards,company,paintCard,promise,sourceAt,title,turn,type Board,type Marks} from './cards.ts'
+import {above,addressOnCard,board,cards,company,paintCard,promise,roll,sourceAt,title,turn,unit,type Board,type Marks} from './cards.ts'
+import {parts,rolling,spoken,type Rolling} from './roll.ts'
 
-const distance=9
+const distance=9,last=end-before,pages=6
 // How the camera stands at `t`, with the width of its view.
 const pose=(t:number,ratio:number)=>{
   const v=look(before+t,ratio),eye=new Vector3(...v.position),g=Math.tan(v.fov*Math.PI/360)
@@ -15,8 +16,8 @@ const pose=(t:number,ratio:number)=>{
 }
 export const make:Make=(kit:Kit):Station=>{
   const group=new Group(),world=World.of(kit)
-  let boards:Board[]=[],made='',marks:Marks|undefined,stroke:Line|undefined,settled:Matrix4|undefined
-  const clear=()=>{for(const b of boards){group.remove(...b.meshes);b.dispose()}boards=[];if(stroke){group.remove(stroke.root);stroke.dispose();stroke=undefined}}
+  let boards:Board[]=[],made='',marks:Marks|undefined,stroke:Line|undefined,running:Rolling|undefined,settled:Matrix4|undefined
+  const clear=()=>{for(const b of boards){group.remove(...b.meshes);b.dispose()}boards=[];if(running){group.remove(...running.meshes);running.dispose();running=undefined}if(stroke){group.remove(stroke.root);stroke.dispose();stroke=undefined}}
   function *hang(w:number,h:number,now:boolean):Generator<Step>{
     const key=w+'x'+h
     if(made===key||!marks)return
@@ -42,15 +43,23 @@ export const make:Make=(kit:Kit):Station=>{
         stroke.root.matrixAutoUpdate=false;settled=pose(4,w/h).invert()
         group.add(stroke.root)
       }
+      if(card.id==='tools'){
+        // The roll begins right under it.
+        const under=above(w<h)*h+p.top+p.canvas.height+(w<h?26:44)*unit(w,h)
+        running=yield* rolling(kit,w,h,unit(w,h),under,roll.from,roll.to,now);group.add(...running.meshes)
+      }
       yield 'work'
     }
   }
   return {
     group,early:0,late:1.6,
-    red:{leave:parting,leaves:.10,from:35.4},
+    red:{leave:parting,leaves:.10,from:last-3},
     says:cards.map(c=>[c.from,c.badge?'AI News Daily, news.aatf.ai. '+promise:
-      [c.head?[c.head.role,c.head.name,c.head.by].filter(Boolean).join(', '):'',...(c.id==='ryan'?[title,company.name]:[]),...(c.lines??[]),...[...c.entries??[],...c.foot?[c.foot]:[]].map(e=>e.role+': '+e.name+(e.by?', '+e.by:''))].filter(Boolean).join('. ').replaceAll('|',' ').replaceAll('~',', ')] as const),
-    stills:cards.map(c=>[Math.max(0,c.from-.4),c.badge?c.to-2.7:(c.from+c.to)/2] as const),
+      [c.head?[c.head.role,c.head.name,c.head.by].filter(Boolean).join(', '):'',...(c.id==='ryan'?[title,company.name]:[]),...(c.lines??[]),...[...c.entries??[],...c.foot?[c.foot]:[]].map(e=>e.role+': '+e.name+(e.by?', '+e.by:''))].filter(Boolean).join('. ').replaceAll('|',' ').replaceAll('~',', ')] as const).toSpliced(-1,0,...parts.map((p,i)=>[+(roll.from+i*(roll.to-roll.from-2)/parts.length).toFixed(2),spoken(p)] as const)),
+    // Without motion the roll stands still, page by page. From one to the next it is
+    // a little less than a full picture, so that every line is whole on one of them.
+    stills:[...cards.map(c=>[Math.max(0,c.from-.4),c.badge?c.to-2.7:c.id==='tools'?roll.from-.95:(c.from+c.to)/2] as const),
+      ...Array.from({length:pages},(_,i)=>[roll.from+i/pages*(roll.to-roll.from),roll.from-.95+(i+1)*.1467*(roll.to-roll.from)] as const)].sort((a,b)=>a[0]-b[0]),
     *prepare():Generator<Step>{
       yield* world.prepare()
       if(!world.group.parent)group.add(world.group)
@@ -59,16 +68,20 @@ export const make:Make=(kit:Kit):Station=>{
       while(!marks){if(failed)throw failed;yield 'wait'}
       const c=kit.renderer.domElement;yield* hang(c.width,c.height,false)
     },
-    view:({t,w,h}:Frame):View=>({...look(before+t,w/h),blur:.48+.14*smooth(0,2.4,t)-.3*smooth(32.6,34.6,t),focus:look(before+t,w/h).focus!*(1-smooth(0,2.4,t))+13*smooth(0,2.4,t)}),
+    view:({t,w,h}:Frame):View=>({...look(before+t,w/h),blur:.48+.14*smooth(0,2.4,t)-.3*smooth(last-5.8,last-3.8,t),focus:look(before+t,w/h).focus!*(1-smooth(0,2.4,t))+13*smooth(0,2.4,t)}),
     hall:()=>0,
     update({t,w,h,phone}:Frame){
       for(const _ of hang(w,h,true));
       if(world.group.parent!==group&&t>=0)group.add(world.group)
-      if(t>=0)world.update(before+t,phone,1-smooth(37.2,39.4,t))
+      if(t>=0)world.update(before+t,phone,1-smooth(last-1.2,last+1,t))
       // Each cover that goes out at the address leaves its light there.
       let glow=0
       for(let i=0;i<december;i++){const e=before+t-cue.last-i*cue.lastStep-cue.lastWay;if(e>0)glow+=Math.exp(-e*3.4)*.16}
-      cards.forEach((c,i)=>boards[i]?.set(turn(c,t).show,turn(c,t).gone,.012*(t-c.from)/(c.to-c.from)-.006,c.badge?1+Math.min(.5,glow):1))
+      cards.forEach((c,i)=>{
+        const {show,gone}=turn(c,t),goes=c.id==='tools',slow=.012*(t-c.from)/((goes?roll.from:c.to)-c.from)
+        boards[i]?.set(show,gone,goes?Math.min(0,.6*slow-.0072):slow-.006,c.badge?1+Math.min(.5,glow):1,goes?running?.up(t)??0:0)
+      })
+      running?.set(t)
       const first=cards[0]
       if(stroke&&settled){
         // The camera still comes to rest while it is drawn: it stays under the name.

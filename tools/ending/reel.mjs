@@ -1,7 +1,6 @@
-// The ending as one video file with sound, on the Linux machine's graphics card:
-//   python3 working/opus/far.py . --as render --gpu --bring working/ending/build/render -- \
-//     node tools/ending/reel.mjs --size 960x540 --fps 30 --jobs 4 --sheet 2 --out working/ending/build/render/quick.mp4
-// --from, --to     seconds of the ending, 0 to 296 (landing, then the credits)
+// The ending as one video file with sound, on a graphics card:
+//   node tools/ending/reel.mjs --size 960x540 --fps 30 --jobs 4 --sheet 2 --out working/ending/build/render/quick.mp4
+// --from, --to     seconds of the ending (landing, then the credits), all of it if left out
 // --size WxH       1920x1080 if left out   --portrait  turns it upright
 // --fps N          60 if left out
 // --jobs N         so many browsers draw at once, fewer if there is not 4 GB of memory for each
@@ -78,7 +77,7 @@ async function main(){
   const {values:o}=parseArgs({options:{from:{type:'string'},to:{type:'string'},size:{type:'string',default:'1920x1080'},portrait:{type:'boolean'},
     fps:{type:'string',default:'60'},jobs:{type:'string',default:'1'},pieces:{type:'string'},quality:{type:'string',default:'21'},rate:{type:'string',default:'20'},
     sheet:{type:'string'},run:{type:'string',default:'.5'},anyway:{type:'boolean'},out:{type:'string',default:'working/ending/build/render/ending.mp4'}}})
-  const {createServer}=await import('vite'),{chromium}=await import('playwright'),{start,duration,landing,stations,at}=await import('../../src/ending/timing.ts')
+  const {createServer}=await import('vite'),{chromium}=await import('playwright'),{start,duration,place:named}=await import('./place.mjs')
   const began=Date.now(),took=since=>((Date.now()-since)/1000).toFixed(0)+' s'
   let [w,h]=o.size.split('x').map(Number)
   if(o.portrait&&w>h)[w,h]=[h,w]
@@ -88,11 +87,7 @@ async function main(){
   const [first,last]=range(from,to,fps),total=last-first,room=process.platform==='linux'?Math.max(1,Math.floor(freemem()/4e9)):99,jobs=Math.min(Number(o.jobs),total,room),pieces=split(first,last,Number(o.pieces??(jobs>1?3*jobs:1)))
   if(jobs===room&&room<Number(o.jobs))console.log('Only '+jobs+' browsers instead of '+o.jobs+': '+(freemem()/1e9).toFixed(0)+' GB of memory are free')
   const encoder={w,h,fps,crf:Number(o.quality),rate:Number(o.rate),threads:Math.max(2,Math.floor(availableParallelism()/jobs))}
-  const place=t=>{
-    if(t<landing)return 'landing '+t.toFixed(1)
-    const id=stations.findLast(([id])=>at[id]<=t-landing+1e-6)[0]
-    return id+' '+(t-landing-at[id]).toFixed(1)
-  }
+  const place=t=>named(t,1)
   mkdirSync(dirname(out),{recursive:true});rmSync(parts,{recursive:true,force:true});mkdirSync(parts)
 
   // One complaint of the page stops everything, unless --anyway collects them.

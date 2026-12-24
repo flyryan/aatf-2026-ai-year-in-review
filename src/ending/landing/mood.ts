@@ -2,6 +2,7 @@ import {type C,ease,mix,sheet} from '../../overture/paint.ts'
 import {rand} from '../../stage/math.ts'
 import {cues,flicker,lamp} from './times.ts'
 import {size} from './page.ts'
+import {places,seat} from './seat.ts'
 import {soften} from './relief.ts'
 import {flat,now} from './slice.ts'
 import type {Step} from '../../overture/shaders.ts'
@@ -13,7 +14,7 @@ import type {Step} from '../../overture/shaders.ts'
 export function bend(t:number){
   const {start,there,breathIn,breathOut}=cues.lean
   const set=.16*ease(13.7,14.5,t)*(1-ease(15.3,16,t))
-  const over=ease(start,there,t)*(1-.62*ease(cues.turn[1][1]-.1,cues.hover[0]+.5,t))
+  const over=ease(start,there,t)*(1-.62*ease(cues.hover[0]-.45,cues.hover[0]+.5,t))
   const breath=.075*ease(breathIn-.25,breathIn+.45,t)*(1-ease(breathIn+.55,breathOut+.1,t))
   const calm=.012*Math.sin(t*1.75)*over
   const nod=.05*ease(cues.dots[0]-.5,cues.dots[0],t)*(1-ease(cues.dots[2]+.3,cues.dots[2]+1,t))
@@ -46,17 +47,27 @@ export function *turnHead(him:HTMLImageElement):Generator<Step,HTMLCanvasElement
   const out=sheet(n,n);out.putImageData(data,0,0)
   return head=out.canvas
 }
-// In the page's own units, over the page, the wood and the hand.
+// In the page's own units, over the page, the wood and the hand. He leans in
+// from the lower right, where he sits.
 export function leaning(c:C,him:HTMLImageElement,t:number,phone:boolean){
   const a=bend(t),light=lamp(t)
   if(a<=.004||light<.02)return
-  const [W,H]=size(phone),s=phone?400:470,x=(phone?W*.60:W*.63)+7*Math.sin(t*.7)+(phone?14:26)*(1-a),y=H+(phone?60:44)-(phone?285:292)*a
+  const [W,H]=size(phone),s=phone?400:470,x=(phone?W*.80:W*.83)+7*Math.sin(t*.7)+(phone?44:70)*(1-a),y=H+(phone?60:44)-(phone?285:292)*a
   c.save();c.globalCompositeOperation='multiply'
   c.globalAlpha=.60*light*Math.min(1,.45+a)
-  c.translate(x,y);c.rotate((phone?-.03:-.045)+.014*Math.sin(t*.9)-.03*(1-a))
+  c.translate(x,y);c.rotate((phone?-.16:-.24)+.014*Math.sin(t*.9)-.03*(1-a))
   c.drawImage(silhouette(him),-s/2,0,s,s)
   // It goes on below: his shoulders and the rest of him.
   c.restore()
+}
+
+// He leaves for the window: along the lower edge, from right to left, the tip of
+// his tail goes by, close to the eye and out of focus. It follows his two hops.
+export function passing(c:C,tail:HTMLImageElement,t:number,phone:boolean){
+  const {X,tail:sways}=seat(t-.05),gone=(places.page-X)/(places.page-places.window)
+  const [W,H]=size(phone),s=phone?1.25:1.08,x=mix(W+(phone?235:290),phone?-190:-270,gone),y=phone?455:H*.555
+  c.save();c.translate(x,y+430*s);c.rotate(1.7*sways-.04);c.scale(s,s)
+  c.drawImage(tail,-165,-470,330,500);c.restore()
 }
 
 let grain:HTMLCanvasElement|undefined

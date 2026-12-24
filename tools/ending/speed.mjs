@@ -1,16 +1,18 @@
 // How long one picture takes on this machine's own graphics card, and where:
-//   python3 working/opus/turn.py node tools/ending/speed.mjs snow 4,10,20 [1844x1383] [webkit|chromium]
+//   node tools/ending/speed.mjs snow 4,10,20 [1844x1383] [webkit|chromium]
 // Draws pictures around each moment and waits for the card after each. The
 // parts: `film` is the finished film drawing itself on its canvas, `update` the
 // station's own code without that, `upload` canvases going to the card.
 //   … speed.mjs table [seconds between two moments, 3]
-//   … speed.mjs table 42:52.8:.5      only this part of the ending, from its start on
+//   … speed.mjs table 42:52:.5        only this part of the ending, from its start on
+//   … speed.mjs table snow            one station with both handovers, every second
 // The landing and the credits with all handovers, three times over: the middle and the
 // worst picture of every moment, and per station.
 //   … speed.mjs snow steps
 // Every step of the preparation instead: its script, and until the card is done.
 import {createServer} from 'vite'
 import * as browsers from 'playwright'
+import {part,start,landing,duration,stations,at as begins} from './place.mjs'
 const light=process.argv.includes('light'),[first,at='1',size='1844x1383',which='webkit']=process.argv.slice(2).filter(a=>a!=='light'),table=first==='table',only=table?'all':first,[w,h]=size.split('x').map(Number)
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
@@ -42,21 +44,21 @@ try{
   if(light)await page.evaluate(()=>(window.film.reel??window.film.credits).lighter())
   if(table){
     // Without a number behind it, `at` is still its default of one second.
-    const [from,to,gap]=at.includes(':')?at.split(':').map(Number):[.5,295.8,process.argv[3]>0?Number(at):3]
-    const {rows,errors}=await page.evaluate(async({w,h,from,to,gap})=>{
+    const [from,to,gap]=at.includes(':')?at.split(':').map(Number):at==='landing'||at in begins?part(at):[.5,duration-.2,process.argv[3]>0?Number(at):3]
+    const {rows,errors}=await page.evaluate(async({w,h,from,to,gap,start})=>{
       const f=window.film,all={},px=new Uint8Array(4),errors=[],land=window.credits;f.resize(w,h)
       // One pixel of a painted canvas, asked for by a small one of our own.
       const eye=document.createElement('canvas').getContext('2d',{willReadFrequently:true});eye.canvas.width=eye.canvas.height=1
       const paint={RGBA:0,UNSIGNED_BYTE:0,readPixels(){eye.drawImage(f.shown,0,0,1,1,0,0,1,1);eye.getImageData(0,0,1,1)}}
       for(let round=0;round<3;round++)for(let t=from-land;t<to-land;t+=gap){
         try{
-          f.last=1836+land+t
+          f.last=start+land+t
           for(const since=performance.now();!f.there();await new Promise(go=>setTimeout(go,20))){
             void f.hurry();if(performance.now()-since>40000)throw Error('not ready')
           }
           const g=t<0?paint:f.reel.renderer.getContext()
           for(let i=0;i<20;i++){
-            const a=performance.now();f.frameAt(1836+window.credits+t+i/60);const b=performance.now()
+            const a=performance.now();f.frameAt(start+land+t+i/60);const b=performance.now()
             g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);const e=performance.now()
             if(i>4)(all[t]??=[]).push([e-a,b-a,round])
             await new Promise(go=>setTimeout(go,1))
@@ -64,9 +66,9 @@ try{
         }catch(e){errors.push(t+': '+e.message)}
       }
       return {rows:all,errors}
-    },{w,h,from,to,gap:gap||1})
+    },{w,h,from,to,gap:gap||1,start})
     const middle=a=>{const s=[...a].sort((x,y)=>x-y);return (s[(s.length-1)>>1]+s[s.length>>1])/2}
-    const at0={landing:-52.8,open:0,snow:16,pool:48,swirl:80,music:105.6,films:134.4,year:163.2,names:192,dawn:230.4},ids=Object.keys(at0)
+    const at0={landing:-landing,...begins},ids=['landing',...stations.map(([id])=>id)]
     const list=Object.entries(rows).map(([t,x])=>({t:Number(t),id:ids.findLast(id=>at0[id]<=Number(t)),all:x.map(y=>y[0]),script:x.map(y=>y[1]),rounds:[0,1,2].map(r=>middle(x.filter(y=>y[2]===r).map(y=>y[0])))})).sort((a,b)=>a.t-b.t)
     console.log('station   middle  worst  script   slowest moments (seconds of the station: middle / worst)')
     for(const id of ids){
@@ -83,14 +85,14 @@ try{
     const all=window.steps,sum=k=>all.reduce((s,x)=>s+x[k],0).toFixed(0)
     return [all.length+' steps, script '+sum('script')+' ms, with the card '+sum('card')+' ms',
       ...all.map((x,i)=>({...x,i})).filter(x=>x.script>4||x.card>8).map(x=>'step '+x.i+' ('+x.id+'): script '+x.script.toFixed(0)+', card '+x.card.toFixed(0)+' ms   '+x.where)]
-  }):await page.evaluate(async({at,w,h,all})=>{
+  }):await page.evaluate(async({at,w,h,all,start})=>{
     const f=window.film,rows=[],reel=all?f.reel:f.credits
     f.resize(w,h)
     let film=0,update=0
     const host=reel.host,old=host.film
     host.film=(...a)=>{const t=performance.now(),r=old(...a);film+=performance.now()-t;return r}
     for(const t of at){
-      const t0=all?1836+window.credits+t:t
+      const t0=all?start+window.credits+t:t
       if(all)await reel.ready(t)
       for(const p of reel.places)if(p.station&&!p.timed){
         const s=p.station,u=s.update.bind(s);p.timed=true
@@ -113,6 +115,6 @@ try{
       rows.push(t+' s: '+mean(1)+' ms (worst '+worst+'), script '+mean(0)+' = film '+mean(2)+', update '+mean(3)+', the rest from: '+(sent||'nothing large')+'   at '+c.width+'x'+c.height)
     }
     return rows
-  },{at:at.split(',').map(Number),w,h,all:only==='all'})
+  },{at:at.split(',').map(Number),w,h,all:only==='all',start})
   if(!table)console.log(only+' in '+which+'\n'+out.join('\n'))
 }finally{await browser.close();await server.close()}

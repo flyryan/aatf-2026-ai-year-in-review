@@ -2,12 +2,16 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
 # ///
-"""The two files the page plays.
+"""The files the page plays.
 
     uv run --python 3.10 --offline tools/ending/audio/join.py
 
-    public/ending/score.m4a    the ending alone, from the landing
-    public/ending/review.m4a   December's sound and the ending behind it
+    public/ending/score.m4a     the ending alone, from the landing
+    public/ending/review.m4a    December's sound and the ending behind it
+    public/ending/landing.m4a   December's sound and the landing, for a film that ends there
+
+print.py and alone.py may run on another machine. Then only Handles.flac and
+Alone.flac come here, and nothing here writes a large file.
 
 December's packets are copied, not encoded again. The joint lies on a packet a
 second before the landing, where both recordings are the same music. December's
@@ -28,8 +32,8 @@ from stage import duration, load, read, root, sr, work
 december = root/"public/december/review.m4a"
 out = root/"public/ending"
 PACKET = 1024
-START = float(subprocess.check_output(["node", "--experimental-strip-types", "--no-warnings", "-e", "import('./src/ending/timing.ts').then(m=>console.log(m.start))"],
-                                      cwd=root, text=True))  # the landing on December's clock
+START, alone = map(float, subprocess.check_output(["node", "--experimental-strip-types", "--no-warnings", "-e", "import('./src/ending/timing.ts').then(m=>console.log(m.start,m.alone))"],
+                                                  cwd=root, text=True).split())  # the landing on December's clock, and its length when nothing follows
 JOINT = round(START*sr)//PACKET-46                          # in packets
 RUN = 32                                                    # packets of run-up for the encoder
 
@@ -53,11 +57,14 @@ def decode(path, start=0., length=None):
     return x[round(start*sr):None if length is None else round((start+length)*sr)]
 
 
-def apple(path):
-    """The decoder of macOS and iOS, which Safari uses too."""
+def apple(path, around, reach=400):
+    """The decoder of macOS and iOS, which Safari uses too, `reach` packets before
+    and behind a packet. Gives the sound and the sample it begins at."""
+    first = around-reach
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16", str(path), d+"/a.wav"], check=True)
-        return read(Path(d)/"a.wav", 2)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{(first+.5)*PACKET/sr:.9f}", "-i", str(path), "-frames:a", str(2*reach), "-c:a", "copy", "-f", "adts", d+"/a.aac"], check=True)
+        subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16", d+"/a.aac", d+"/a.wav"], check=True)
+        return read(Path(d)/"a.wav", 2), first*PACKET
 
 
 def main(source="Handles", length=duration, name="review.m4a"):
@@ -92,9 +99,9 @@ def main(source="Handles", length=duration, name="review.m4a"):
     print(f"packets: {len(a)} of December, untouched, then {len(b)} of the ending. {after['duration']} s")
     # What comes out at the joint, against December before it and the print after it.
     ref = decode(december)
-    for by, y in (("FFmpeg", decode(new)), ("Apple", apple(new))):
-        i = JOINT*PACKET
-        want = np.concatenate((ref[i-sr:i], x[RUN*PACKET:RUN*PACKET+sr])).astype(float)
+    for by, (y, start) in (("FFmpeg", (decode(new), 0)), ("Apple", apple(new, JOINT))):
+        want, i = ref[JOINT*PACKET-sr:JOINT*PACKET], JOINT*PACKET-start
+        want = np.concatenate((want, x[RUN*PACKET:RUN*PACKET+sr])).astype(float)
         off = min(range(-2200, 2201, 1), key=lambda k: np.abs(y[i-600+k:i+600+k].astype(float)-want[sr-600:sr+600]).sum())
         e = (y[i-sr+off:i+sr+off]-want).reshape(-1, 480, 2).std(axis=(1, 2))
         e = 20*np.log10(e+1e-9)
@@ -104,6 +111,8 @@ def main(source="Handles", length=duration, name="review.m4a"):
         assert near < max(e[110:].max(), -30)+3, "the joint can be heard"
     os.replace(new, out/name)                               # nobody ever finds half a file
     if name == "review.m4a":
+        import print as desk_
+        desk_.encode()
         shutil.copyfile(work/"Ending.m4a", work/"score.m4a")
         os.replace(work/"score.m4a", out/"score.m4a")
     print({p.name: f"{p.stat().st_size/1e6:.1f} MB "+hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in sorted(out.glob("*.m4a"))})
@@ -111,3 +120,4 @@ def main(source="Handles", length=duration, name="review.m4a"):
 
 if __name__ == "__main__":
     main()
+    main("Alone", alone, "landing.m4a")

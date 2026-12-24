@@ -16,24 +16,24 @@ export const make:Make=kit=>{ … return {group,says,prepare,view,update,dispose
 # play it (local only): http://127.0.0.1:5173/ending.html?only=snow
 npx vite --host 127.0.0.1
 # pictures, on a graphics card. Station clock; negative times are the approach
-python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE -- node tools/ending/shoot.mjs --only snow --at 0:32:2 --size 1280x720 --out working/ending/build/LANE/wide
-python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE -- node tools/ending/shoot.mjs --only snow --at 0:32:2 --size 590x1280 --out working/ending/build/LANE/phone
-# with the neighbours, on the clock of the credits
-python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE -- node tools/ending/shoot.mjs --credits --at 44:52:.4 --size 1280x720 --out working/ending/build/LANE/over
+node tools/ending/shoot.mjs --only snow --at 0:32:2 --size 1280x720 --out working/ending/build/LANE/wide
+node tools/ending/shoot.mjs --only snow --at 0:32:2 --size 590x1280 --out working/ending/build/LANE/phone
+# in the whole ending, on the station's own clock: how it takes over from the one before
+node tools/ending/shoot.mjs --in snow --at -2:2:.2 --size 1280x720 --out working/ending/build/LANE/over
 
-# time of each picture in WebKit at tablet size (on the Mac, short, through turn.py), the slow steps of the preparation, and a table of the landing and all credits
-python3 working/opus/turn.py node tools/ending/speed.mjs snow 4,12,20
-python3 working/opus/turn.py node tools/ending/speed.mjs snow steps
-python3 working/opus/turn.py node tools/ending/speed.mjs table
+# time of each picture in WebKit at tablet size (on a Mac), the slow steps of the preparation, and a table of the landing and all credits
+node tools/ending/speed.mjs snow 4,12,20
+node tools/ending/speed.mjs snow steps
+node tools/ending/speed.mjs table snow
 # does the station give everything back to the graphics card, also when it is stopped half built?
-python3 working/opus/far.py . --as LANE --gpu -- node tools/ending/leak.mjs snow
+node tools/ending/leak.mjs snow
 # a point whose light is no number: one of them can flash over the whole picture
-python3 working/opus/far.py . --as LANE --gpu -- node tools/ending/broken.mjs 16:48 --rate 60 --size 1920x1080 --who
-# does a picture jump, flash, stand still or go in jerks? On the clock of the whole ending: the credits begin at 52.8
-python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE/pops -- node tools/ending/pops.mjs 68.8:100.8 --rate 60 --out working/ending/build/LANE/pops
+node tools/ending/broken.mjs snow --rate 60 --size 1920x1080 --who
+# does a picture jump, flash, stand still or go in jerks? The name stands for its seconds with both handovers
+node tools/ending/pops.mjs snow --rate 60 --out working/ending/build/LANE/pops
 ```
 
-`shoot.mjs` ends with an error if the page warns about anything. `--light` shows the coarser floor and air of a slow machine. `--low` shows the version for reduced motion, `--sheet` writes only the contact sheet, `--columns` and `--cell` shape it. `--webkit` shows what Safari shows (on the Mac, through `turn.py`), `--against DIR` says how far each picture is from the same one in DIR. More at the top of `tools/ending/shoot.mjs`. `--take PATH` in far.py for files that Git ignores.
+`shoot.mjs` ends with an error if the page warns about anything. `--light` shows the coarser floor and air of a slow machine. `--low` shows the version for reduced motion, `--sheet` writes only the contact sheet, `--columns` and `--cell` shape it. `--webkit` shows what Safari shows (on a Mac), `--against DIR` says how far each picture is from the same one in DIR. More at the top of `tools/ending/shoot.mjs`.
 
 ## Builders
 
@@ -45,7 +45,8 @@ All are called in `make` or in a step of `prepare()`; they return an object with
 | Red line | `line(kit,{points:[x,y,z][],width=.017,unrest=1,sharp?,seed?})` | `set(to,from=0,gold=0,glow=1)` in metres, `length`, `at(metres)` |
 | Note | `note(kit,{text,width,size=.2,rows?,align?})` | `set(u,gone=0,gold=0)` u 0..1 stroke by stroke, `tip(u)` gives `{at,down}` |
 | Label | `label(kit,{text,size,font='600 Jet',color,second,align,leading})` | `set(show,bright=1)`, below 1 it becomes see-through. `{…}` in the text uses the second colour (gold) |
-| Clock, counter | `clock(kit,{size,font,color,align})` | `set('12:43 AM',show)`; digits, `: , . + ×`, AM, PM |
+| Clock, counter | `clock(kit,{size,font,color,align})` | `set(moment(19,43),show)`; 24 letters at most: digits, `: , . + ×`, AM, PM, December, January |
+| Date and time | `moment(day,minutes,short?)` from `world/moment.ts` | every time on screen goes through it: `moment(19,43)` is "December 19, 12:43 AM", with `short` "Dec 19, 12:43 AM", for a phone without room. It turns the date over by itself |
 
 - In `prepare()` take the versions in small steps: `const n=yield* writing(kit,{…})` for a note, `const l=yield* lettering(kit,{…})` for a label, `const map=yield* kit.send(canvas)` for a canvas of your own. They wait for the browser, so never run them through at once in `update()`: that hangs the page. There use `note()` and `label()`.
 - `line`: `press:(metre,all)=>1` leans on the pencil, for a line that starts thin and comes near. `red.leaves` and `red.enters` give the width at both ends of the way between two stations.

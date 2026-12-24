@@ -31,7 +31,7 @@ void main(){
     this.mesh.frustumCulled=false;this.mesh.renderOrder=29;this.mesh.layers.set(1)
   }
   set(t:number){
-    const show=smooth(cue.run-.3,cue.run+.5,t)*(1-smooth(cue.pull-.8,cue.pull,t))
+    const show=smooth(cue.run-.3,cue.run+.5,t)*(1-smooth(cue.streets-.8,cue.streets,t))
     this.mesh.visible=show>0
     this.own.show.value=show;this.own.at.value=this.mesh.material.uniforms.part.value*(t-cue.run)/cue.runs
   }

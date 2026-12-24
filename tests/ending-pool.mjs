@@ -25,6 +25,7 @@ test.after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
 const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{make}=await load('/src/ending/pool/index.ts')
 const {beats,filmTime}=await load('/src/ending/pool/clock.ts'),{surfaceTime,ascent,project}=await load('/src/september/ascent.ts'),{box,him}=await load('/src/ending/pool/figure.ts'),{rig}=await load('/src/september/pose.ts')
+const {lasts:all}=await load('/src/ending/timing.ts'),{departure}=await load('/src/ending/swirl/view.ts'),whirl=await load('/src/ending/pool/whirl.ts')
 
 const names=new Map(),name=t=>{if(!names.has(t))names.set(t,names.size);return 'texture '+names.get(t)}
 const value=v=>v?.isTexture?name(v):v?.isColor?v.toArray():v?.toArray?v.toArray():ArrayBuffer.isView(v)?[...v]:Array.isArray(v)?v.map(value):v&&typeof v==='object'?null:v
@@ -64,13 +65,13 @@ function kit(){
   return {renderer,camera:new T.PerspectiveCamera(),air:world,lights:{uniforms:{},spark(){},add:()=>()=>{},pane(){}},mirror:{picture:null,depth:null,from:new T.Matrix4(),wanted:false},
     send,texture:send,picture:async()=>new Image}
 }
-const made=[],lasts=32,shapes=[[1753,1315],[1920,1080],[603,1311],[1032,1376]]
+const made=[],lasts=all.pool,shapes=[[1753,1315],[1920,1080],[603,1311],[1032,1376]]
 async function build(){
   const s=make(kit())
   for(const step of s.prepare())if(step==='wait')await new Promise(go=>setTimeout(go,1))
   return s
 }
-const frame=(t,[w,h],low=false)=>({t,lasts,time:48+t,w,h,phone:w<h,low})
+const frame=(t,[w,h],low=false)=>({t,lasts,time:168+t,w,h,phone:w<h,low})
 // Everything that decides how a picture looks: what goes to the card, in which
 // order, and what the brush did.
 function picture(s,t,size){
@@ -83,21 +84,21 @@ function same(a,b,when){
   let i=0;while(a[i]===b[i])i++
   assert.fail(`${when}: jumped …${a.slice(Math.max(0,i-160),i+60)}… played …${b.slice(Math.max(0,i-10),i+60)}…`)
 }
-const stops=[-1,.3,2.4,4.2,5.6,8.8,10.4,11.9,12.5,13.1,14.2,15.3,16.2,16.95,17.45,18.3,19.2,20.4,21.2,21.8,22.6,23.5,24.1,25.1,25.9,27.2,28.4,29.3,30.4,31.7]
+const stops=[-1.5,-.6,.1,.8,1.4,1.9,2.4,3.1,5.6,7.2,8.7,9.3,9.9,11,12.1,13,13.75,14.25,15.1,16,17.2,18,18.6,19.4,20.3,20.9,21.9,22.7,24,25.2,25.9,26.4,27.2,28.5]
 
 test('a jump draws the same picture as playing there',async()=>{
   for(const size of [shapes[0],shapes[2]]){
     const s=await build(),played=new Map()
-    for(let k=-10,i=0;i<stops.length;k++){const t=k/8;if(t>=stops[i])played.set(stops[i],picture(s,stops[i++],size));else s.update(frame(t,size))}
+    for(let k=-13,i=0;i<stops.length;k++){const t=k/8;if(t>=stops[i])played.set(stops[i],picture(s,stops[i++],size));else s.update(frame(t,size))}
     // There and back, in another order.
     for(const t of [...stops].sort((a,b)=>Math.sin(a*91)-Math.sin(b*91)))same(picture(s,t,size),played.get(t),`${size} at ${t}`)
     // Turned round in between.
-    for(const t of [2.4,8.8,16.2,21.2,24.1,30.4]){s.update(frame(t-.4,shapes[1]));same(picture(s,t,size),played.get(t),`${size} at ${t} after another shape`)}
+    for(const t of [.8,5.6,13,18,20.9,26.4]){s.update(frame(t-.4,shapes[1]));same(picture(s,t,size),played.get(t),`${size} at ${t} after another shape`)}
     s.dispose()
   }
 })
 test('whoever jumps right after the start sees the finished walls',async()=>{
-  for(const t of [20.6,21.2,21.9]){
+  for(const t of [17.4,18,18.7]){
     const s=await build();picture(s,t,shapes[1])
     const heights=JSON.stringify(seen).match(/"(clayAt|filmAt)":-?[\d.e+]+/g)
     assert.ok(heights?.length>=2&&heights.every(x=>+x.split(':')[1]<=-30),t+': '+heights)
@@ -112,40 +113,40 @@ test('one short text or one long one at a time, and long enough to be read',asyn
       assert.ok(first!==null&&last-first>=most,`${size}: read for ${(last-first).toFixed(2)} s`);return [first,last]}
     // How much of it can be seen now: 1 is whole and bright.
     const shown=l=>{let a=0;l.root.traverseVisible(o=>{const u=o.material?.uniforms;if(u?.show)a=Math.max(a,u.show.value*Math.min(1,u.bright.value));if(u?.upto)a=Math.max(a,u.upto.value*(1-u.gone.value))});return a}
-    const [,gone]=reading(()=>shown(s.shots[phone])>.95,-1,5,2.9)
-    const [whole,left]=reading(()=>shown(s.notes[phone])>=.999,5,13,2.6)
-    assert.ok(gone<beats.note-1.5&&whole<9,'the note is whole at '+whole)
+    const [,gone]=reading(()=>shown(s.shot)>.95,-1.5,2.8,2.9)
+    const [whole,left]=reading(()=>shown(s.notes[phone])>=.999,2,9.8,2.6)
+    assert.ok(gone<beats.note&&whole<5.8,'the note is whole at '+whole)
     assert.ok(left>whole+2.6)
-    reading(()=>shown(s.labels.blender)>.95,13,18,phone?2.9:3.1)
+    reading(()=>shown(s.labels.blender)>.95,9.8,14.8,phone?2.9:3.1)
     // The other shape's version of the same words is never there as well.
-    for(let t=-1;t<13;t+=.2){s.update(frame(t,size));assert.ok(!s.notes[1-phone].root.visible);assert.ok(!s.shots[1-phone].root.visible)}
+    for(let t=-1.5;t<9.8;t+=.2){s.update(frame(t,size));assert.ok(!s.notes[1-phone].root.visible);assert.ok(!s.threads[1-phone].root.visible)}
   }
   s.dispose()
 })
-test('the clock tells only the time, and changes once for each moment',async()=>{
+test('the clock tells date and time, and changes once for each moment',async()=>{
   const s=await build(),glyphs='0123456789:, APMDecmbr+.×Janury'
   for(const size of shapes){
     const at=[];let last=''
-    for(let t=-1;t<lasts;t+=1/30){
+    for(let t=-1.5;t<lasts;t+=1/30){
       s.update(frame(t,size))
       const c=s.clock.root;let text=''
       c.traverseVisible(o=>{const a=o.geometry?.getAttribute?.('which');if(a&&o.material.uniforms.show.value>.02)text=[...Array(o.geometry.instanceCount)].map((_,i)=>glyphs[a.getX(i)]).join('')})
       if(text&&text!==last){at.push(text);last=text}
     }
-    assert.deepEqual(at,['2:11 AM','2:17 AM','2:32 AM','2:49 AM'])
+    assert.deepEqual(at,['December 19, 2:17 AM','December 19, 2:32 AM','December 19, 2:49 AM'])
   }
   s.dispose()
 })
 test('the line of the water passes his hair, his eyes and his feet in every shape',()=>{
   for(const [w,h] of shapes){
-    const line=t=>.5+3.6*(filmTime(t,w/h)-surfaceTime),eye=ascent(w,h,filmTime(24.1,w/h)),{x,y,z}=eye.paw,high=k=>project(eye,x,y*k,z).y/h
-    assert.ok(line(23.5)<high(2.2),`${w}x${h} hair`);assert.ok(Math.abs(line(24.15)-high(1.7))<.04,`${w}x${h} eyes`);assert.ok(line(24.8)>high(0),`${w}x${h} feet`)
-    for(let t=22.4;t<25.3;t+=.05)assert.ok(filmTime(t+.05,w/h)>filmTime(t,w/h),`${w}x${h}: back at ${t}`)
+    const line=t=>.5+3.6*(filmTime(t,w/h)-surfaceTime),eye=ascent(w,h,filmTime(20.9,w/h)),{x,y,z}=eye.paw,high=k=>project(eye,x,y*k,z).y/h
+    assert.ok(line(20.3)<high(2.2),`${w}x${h} hair`);assert.ok(Math.abs(line(20.95)-high(1.7))<.04,`${w}x${h} eyes`);assert.ok(line(21.6)>high(0),`${w}x${h} feet`)
+    for(let t=19.2;t<22.1;t+=.05)assert.ok(filmTime(t+.05,w/h)>filmTime(t,w/h),`${w}x${h}: back at ${t}`)
   }
 })
 test('his sheet has room for him at every moment, and the railing stays whole',async()=>{
   const s=await build(),{figure,rail,film}=s.flight,of=m=>m.geometry.attributes
-  for(const size of shapes)for(let t=22.63;t<31.6;t+=.037){
+  for(const size of shapes)for(let t=19.43;t<beats.still;t+=.037){
     s.update(frame(t,size))
     const [w,h]=size,eye=ascent(w,h,filmTime(t,w/h)),b=box(eye,rig(eye),him),body=figure.meshes[0]
     if(body.visible){
@@ -161,7 +162,7 @@ test('nothing stays on the graphics card',async()=>{
   const s=await build(),held=new Map(),gone=new Set(),{flight}=s
   const add=(x,what)=>{if(x?.addEventListener&&!held.has(x)&&!gone.has(x)){held.set(x,what);x.addEventListener('dispose',()=>{held.delete(x);gone.add(x)})}}
   const hold=()=>{
-    for(const root of [s.group,flight.world,flight.filmScene,flight.crossScene,flight.library.views[1][0]])root.traverse(o=>{
+    for(const root of [s.group,s.ember.root,flight.world,flight.filmScene,flight.crossScene,flight.library.views[1][0]])root.traverse(o=>{
       if(!o.material)return
       add(o.geometry,'geometry');add(o.material,'material')
       for(const [k,u] of Object.entries(o.material.uniforms??{}))for(const v of [u.value].flat())if(v?.isTexture&&!v.isRenderTargetTexture)add(v,'texture '+k)
@@ -170,7 +171,7 @@ test('nothing stays on the graphics card',async()=>{
     for(const t of [flight.main,flight.back,s.full])add(t,'target')
     for(const m of flight.figure.maps)add(m,'sheet')
   }
-  for(const size of [...shapes,shapes[0]])for(let t=-1;t<lasts;t+=1.7){s.update(frame(t,size));hold()}
+  for(const size of [...shapes,shapes[0]])for(let t=-1.5;t<lasts;t+=1.7){s.update(frame(t,size));hold()}
   assert.ok(held.size>40)
   s.dispose()
   assert.deepEqual([...held.values()],[]);assert.equal(s.group.children.length,0)
@@ -180,10 +181,10 @@ test('his paintings are unpacked before he appears, one use a picture, and given
   globalThis.createImageBitmap=async()=>{const b={width:64,height:32,close(){open.delete(b)}};open.add(b);return b}
   try{
     const play=async(from,to)=>{for(let t=from;t<to;t+=.05){const was=flight.warmed;s.update(frame(t,size));assert.ok(flight.warmed-was<=1,'one a picture');await new Promise(go=>setTimeout(go,0))}}
-    await play(13,17.4);assert.equal(open.size,4);assert.equal(flight.warmed,6)
-    await play(31,31.8);assert.equal(open.size,0)
-    await play(16,17);assert.equal(open.size,4);s.update(frame(5,size));assert.equal(open.size,0)
-    await play(16,17);s.dispose();assert.equal(open.size,0)
+    await play(9.8,14.2);assert.equal(open.size,4);assert.equal(flight.warmed,6)
+    await play(27.8,28.6);assert.equal(open.size,0)
+    await play(12.8,13.8);assert.equal(open.size,4);s.update(frame(1.8,size));assert.equal(open.size,0)
+    await play(12.8,13.8);s.dispose();assert.equal(open.size,0)
   }finally{globalThis.createImageBitmap=before}
 })
 test('whoever jumps on while it is being built gets everything back',async()=>{
@@ -203,11 +204,42 @@ test('whoever jumps on while it is being built gets everything back',async()=>{
     assert.equal(held.size,0,`stopped after ${stop} steps, ${held.size} are left`)
   }
 })
+test('it takes the whirl over from `swirl` as it is, and leaves still water for `films`',async()=>{
+  const s=await build(),near=(a,b,what)=>a.forEach((x,i)=>assert.ok(Math.abs(x-b[i])<1e-6,what))
+  for(const size of shapes){
+    const [w,h]=size
+    for(const t of [-1.4,-.5,0]){
+      const mine=s.view(frame(t,size)),theirs=departure({t:all.swirl+t,w,h})
+      near([...mine.position,...mine.target,mine.fov],[...theirs.position,...theirs.target,theirs.fov],`${size} at ${t}`)
+    }
+    // No jump and no jolt on the way down to the note.
+    const at=t=>{const v=s.view(frame(t,size));return [...v.position,...v.target,v.fov/20]},gap=1/60
+    for(let t=-.5;t<3.4;t+=gap){const [a,b,c]=[at(t-gap),at(t),at(t+gap)];b.forEach((x,i)=>assert.ok(Math.abs(a[i]-2*x+c[i])<.012,`${size} at ${t.toFixed(2)}: ${i}`))}
+    for(const t of [beats.still,28.4]){
+      s.update(frame(t,size));s.ember.root.visible=false
+      assert.equal(drawn(s.group).length,0,`${size}: something is left at ${t}`);assert.equal(s.hall(frame(t,size)),1)
+      assert.deepEqual(s.view(frame(t,size)),s.view(frame(beats.still,size)))
+    }
+  }
+  // One spark is left, on the water first, and at the glass of the next picture in its second.
+  const {water,arrives}=await load('/src/ending/films/place.ts'),{leads}=await load('/src/ending/path.ts'),{place,flight,rests}=await load('/src/ending/pool/ember.ts')
+  for(const phone of [false,true]){
+    const there=all.pool+arrives[phone?'tall':'wide'],size=phone?shapes[2]:shapes[1]
+    assert.equal(place(26,phone).y,0);near(place(there,phone).toArray(),[water[0]+leads.pool[0],water[1],water[2]+leads.pool[1]],'at the glass')
+    for(let t=26;t<there;t+=.05)assert.ok(place(t+.05,phone).distanceTo(place(t,phone))<.35,`${phone} jumps at ${t.toFixed(2)}`)
+    const seen=t=>{s.update(frame(t,size));return s.ember.root.visible}
+    assert.ok(!seen(24.9)&&seen(26.2)&&seen(there+.1)&&!seen(there+rests)&&there+rests<=all.pool+s.late+1e-9)
+  }
+  // The eye is where the lights' own axis meets the water, and the water is as deep as they are told.
+  near(whirl.middle(-2),[0,3.1,-15.5],'before');near(whirl.middle(1),whirl.eye,'after')
+  assert.ok(Math.abs((whirl.turned(.01)-whirl.turned(-.01))/.02-whirl.speed)<1e-9);assert.equal(whirl.turned(3),whirl.turned(9))
+  s.dispose()
+})
 test('what is read aloud and the pictures without motion follow the same times',async()=>{
   const s=await build()
   for(const list of [s.says.map(x=>x[0]),s.stills.map(x=>x[0])])list.forEach((t,i)=>assert.ok(t<lasts&&(i===0||t>list[i-1]),'at '+t))
   s.stills.forEach(([from,shows],i)=>{const to=s.stills[i+1]?.[0]??lasts;assert.ok(shows>=from-1e-6&&shows<=to+.51,'still '+from+' shows '+shows)})
-  assert.ok(!s.says.some(([,x])=>/December/.test(x)),'only the time')
+  const said=s.says.map(([,x])=>x).join(' ');assert.equal(said.match(/\d:\d\d [AP]M/g).length,3);assert.equal(said.match(/December 19, \d:\d\d AM/g).length,3)
   s.dispose()
 })
 test('the calmer light finds its places in the water of the film, and stays off there',async()=>{

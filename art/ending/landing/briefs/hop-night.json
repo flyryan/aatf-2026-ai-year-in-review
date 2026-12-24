@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: a cel of a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing at the same size, line for line, every line at exactly the same place. Only the LIGHT changes: the lamp is off, it is night. The only light is clear, cool, blue-white light from a window at the far left, a little behind the desk. It falls on the side of him that faces left: forehead, eye patch, nose, cheek, bandana front, the front edges of arms and paws, the knee, the left edges of quiff and tail get a soft blue-white light and a fine bright rim. The side away from the window sinks into deep blue shadow, still easy to read. White fur becomes pale blue, red becomes a deep dark red, black fur blue-black. No warm light anywhere. Same dark ink outline, same soft gouache shading. Reference 2 shows a room in this light. Background: true transparent alpha everywhere around him and between the stool's legs. No room, no shadow, no text, no border, no whiskers, no teeth.",
+  "refs": [
+    "working/ending/build/landing/masters/hopback-1.png",
+    "working/ending/build/landing/masters/night-2.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "4K",
+  "transparent": true
+}

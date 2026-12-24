@@ -4,8 +4,9 @@ import {readFileSync} from 'node:fs'
 import {createServer} from 'vite'
 import sheet from '../art/ending/score/music-notes.json' with {type:'json'}
 
-// The stations `swirl` and `music`, built and played without a graphics card.
-const root=new URL('../',import.meta.url),lines=readFileSync(new URL('public/ending/music/lines.bin',root))
+// The station `swirl`, built and played without a graphics card. Also `music`, which
+// shares one space with it.
+const lines=readFileSync(new URL('../public/ending/music/lines.bin',import.meta.url))
 const canvas=()=>{
   const c={width:300,height:150,texts:[]},pen=new Proxy({canvas:c,fillText(text){c.texts.push(text)},measureText:s=>({width:s.length*50}),
     getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(o,k)=>k in o?o[k]:()=>({addColorStop(){}}),set:(o,k,v)=>{o[k]=v;return true}})
@@ -38,13 +39,13 @@ const kit=()=>{
     air:air(),lights:{uniforms:{},spark(){},add(){},pane(){}},mirror:{picture:null,depth:null,from:new T.Matrix4(),wanted:false},
     send,texture:send}
 }
-const lasts={swirl:25.6,music:28.8},shapes=[[1753,1315],[2560,1080],[603,1311],[1032,1376]]
-async function build(id,k=kit()){
+const {lasts}=await load('/src/ending/timing.ts'),shapes=[[1753,1315],[2560,1080],[603,1311],[1032,1376]]
+async function build(id='swirl',k=kit()){
   const s=(await load(`/src/ending/${id}/index.ts`)).make(k)
   for(const step of s.prepare())if(step==='wait')await new Promise(go=>setTimeout(go,1))
   return s
 }
-const frame=(id,t,[w,h],low=false)=>({t,lasts:lasts[id],time:100+t,w,h,phone:w<h,low})
+const frame=(t,[w,h],id='swirl')=>({t,lasts:lasts[id],time:100+t,w,h,phone:w<h,low:false})
 const value=v=>v?.isTexture?null:v?.toArray?v.toArray():ArrayBuffer.isView(v)?[...v]:Array.isArray(v)?v.map(value):v&&typeof v==='object'?null:v
 // Everything that decides how a picture looks. The game's pixels count while
 // they are seen: from the first one that lights up until the last is a line.
@@ -54,7 +55,7 @@ function state(s,t){
   const walk=o=>{
     if(!o.visible)return
     if(o.material)all.push([o.matrixWorld.toArray(),Object.fromEntries(Object.entries(o.material.uniforms??{}).map(([k,u])=>[k,k==='pixels'&&t>=sheet.cues.first-.8&&t<=sheet.cues.second+1.1?[...u.value.image.data]:value(u.value)])),o.geometry.drawRange,o.geometry.instanceCount,
-      Object.entries(o.geometry.attributes).filter(([k])=>k==='which').map(([,a])=>[...a.array].slice(0,2*o.geometry.instanceCount))])
+      Object.entries(o.geometry.attributes).filter(([k])=>['which','place','part','turn'].includes(k)).map(([,a])=>[...a.array].slice(0,a.itemSize*o.geometry.instanceCount))])
     o.children.forEach(walk)
   }
   walk(s.group)
@@ -84,64 +85,114 @@ function read(s){
   return all
 }
 
+const place=await load('/src/ending/swirl/place.ts'),{cues,film,reel,held,lit,wakes,shown}=place
+const cameras=await load('/src/ending/swirl/view.ts')
+const looking=(t,[w,h])=>{
+  const v=cameras.view(frame(t,[w,h])),c=new T.PerspectiveCamera(v.fov,w/h);c.position.set(...v.position);c.lookAt(...v.target);c.updateMatrixWorld();return c
+}
+test('the film stands still from the click on pause to the click on play, and goes on where it stopped',async()=>{
+  // The music goes on exactly where it stopped, so the pause is whole beats long.
+  assert.ok(Math.abs(held/.4-Math.round(held/.4))<1e-9);assert.equal(reel(cues.pause),reel(cues.play));assert.ok(Math.abs(film.end-(cues.end-held))<1e-9)
+  const s=await build()
+  for(const size of shapes){
+    const world=t=>{
+      s.update(frame(t,size));const all=[]
+      s.group.traverseVisible(o=>{const u=o.material?.uniforms;if(u?.struck||u?.dusk)all.push(Object.entries(u).map(([k,x])=>[k,value(x.value)]))})
+      assert.ok(all.length>=5,'the world is there');return JSON.stringify([all,cameras.view(frame(t,size))])
+    }
+    const before=world(cues.pause);for(let t=cues.pause+.2;t<cues.play;t+=.4)assert.equal(world(t),before,'the picture moves at '+t)
+    assert.notEqual(world(cues.pause-.1),before);assert.notEqual(world(cues.play+.1),before)
+    // Its time and its red bar stand, too. They say where in the film this is.
+    const clock=t=>{s.update(frame(t,size));return read(s).filter(x=>/^\d+:\d\d$/.test(x))}
+    assert.deepEqual(clock(cues.pause-1.05),['1:02']);for(const t of [cues.pause,12,cues.play-.01])assert.deepEqual(clock(t),['1:03'],'at '+t)
+    assert.deepEqual(clock(5),[]);assert.deepEqual(clock(cues.stroke),[])
+  }
+  assert.equal(shown(cues.into),58);assert.equal(shown(cues.pause),shown(cues.play))
+  s.dispose()
+})
+test('the red circle lies in the picture of the player, around the place where the lights go in',async()=>{
+  const s=await build()
+  for(const size of [...shapes,[540,960],[1024,768]]){
+    s.update(frame(12,size));const c=looking(12,size),edge=cameras.scale(frame(12,size)),p=new T.Vector3(),seen=[]
+    s.group.traverseVisible(o=>{const a=o.geometry?.getAttribute('info')&&o.geometry.getAttribute('position');if(a&&!seen.length)for(let i=0;i<a.count;i+=2)seen.push(p.fromBufferAttribute(a,i).project(c).toArray())})
+    assert.ok(seen.length>50,size+': no circle');const xs=seen.map(q=>q[0]),ys=seen.map(q=>q[1]),low=Math.min(...xs),high=Math.max(...xs)
+    assert.ok(low>-edge&&high<edge&&Math.min(...ys)>-edge&&Math.max(...ys)<edge,size+': the circle leaves the picture '+[low,high,...[Math.min(...ys),Math.max(...ys)]].map(x=>x.toFixed(2)))
+    // As round as a hand draws it
+    const wide=(high-low)*size[0],tall=(Math.max(...ys)-Math.min(...ys))*size[1];assert.ok(wide/tall>.85&&wide/tall<1.35,size+': '+(wide/tall).toFixed(2))
+  }
+  s.dispose()
+})
+test('every time on screen has its date, and the note can be read',async()=>{
+  const s=await build()
+  for(const size of shapes){
+    const at=t=>{s.update(frame(t,size));return read(s)}
+    for(let t=0;t<cues.end;t+=.15)for(const x of at(t))if(/[AP]M/.test(x))assert.match(x,/^December 19, 12:\d\d AM$/)
+    for(let t=4;t<8.4;t+=.4){const all=at(t);assert.ok(all.includes('December 19, 12:30 AM')&&all.some(x=>x.startsWith('First version, rebuilt:')),t+': '+all)}
+    for(let t=cues.note[0]+.2;t<18.9;t+=.4)assert.ok(at(t).includes('December 19, 12:43 AM'),'at '+t)
+    let whole=0;for(let t=0;t<cues.end;t+=.1){s.update(frame(t,size));s.group.traverseVisible(o=>{const u=o.material?.uniforms;if(u?.upto&&u.upto.value>1&&u.gone.value<=0)whole+=.1})}
+    assert.ok(whole>3.3,`the note stands ${whole.toFixed(1)} s`)
+    // `pool` writes there afterwards.
+    for(let t=33.7;t<cues.end+1.6;t+=.2)assert.deepEqual(at(t),[],'words at '+t)
+  }
+  s.dispose()
+})
+test('the windows are counted and the thirteen minutes pass while the swirl is built',async()=>{
+  const s=await build()
+  assert.equal(lit(film.one-.01),0);assert.equal(lit(film.one),1);assert.equal(lit(film.ten-.01),1);assert.equal(lit(film.whirl),10_000)
+  // The number says how many there are to see.
+  for(let t=film.one;t<film.whirl;t+=.013){let n=0;while(n<10_000&&wakes(n)<=t+1e-4)n++;assert.ok(Math.abs(n-lit(t))<=1+.012*n,`${n} windows, the number says ${lit(t)} at ${t.toFixed(2)}`)}
+  for(const size of shapes){
+    const at=t=>{s.update(frame(t,size));return read(s)}
+    for(const [t,n,clock] of [[cues.one+.4,'1','12:43 AM'],[cues.hundred-.01,'10',null],[cues.thousands-.01,'100',null],[cues.whirl+.1,'10,000',null]]){
+      const all=at(t);assert.ok(all.includes(n),n+' at '+t+': '+all);if(clock)assert.ok(all.includes('December 19, '+clock),clock+' at '+t+': '+all)
+      // It says what it counts, one or many.
+      assert.ok(all.includes(n==='1'?'window':'windows')&&!all.includes(n==='1'?'windows':'window'),n+' of what: '+all)
+    }
+    // Type is drawn after the lens, also where a turned tablet had it made anew.
+    s.group.traverse(o=>{if(o.userData.over)assert.ok(o.layers.isEnabled(3)&&!o.layers.isEnabled(1),size+': type before the lens')})
+    for(let t=27.8;t<31.2;t+=.2){const all=at(t);assert.ok(all.includes('In the film, 13 minutes later')&&all.includes('December 19, 12:56 AM'),t+': '+all)}
+  }
+  s.dispose()
+})
 const {first,second,third}=sheet.cues
 test('clock and captions change with the music that is really playing',async()=>{
-  const s=await build('music'),heard=v=>sheet.notes.filter(n=>n.version===v).map(n=>n.t)
+  const s=await build('music'),heard=v=>sheet.notes.filter(n=>n.version===v).map(n=>n.t),day=x=>'December 18, '+x
   // The score itself: each version plays between its own two switches.
   for(const [v,from,to] of [[1,first,second],[2,second,third],[3,third,lasts.music]])for(const t of heard(v))assert.ok(t>=from-.02&&t<to+.02,`version ${v} at ${t}`)
   const captions={1:'July’s first score, synthesized',2:'Recorded instruments, eight minutes later',3:'In the film'}
   for(const size of shapes){
-    const at=t=>{s.update(frame('music',t,size));return read(s)}
+    const at=t=>{s.update(frame(t,size,'music'));return read(s)}
     for(const [v,from,to] of [[1,first+.7,second-.3],[2,second+1.1,third-.35],[3,third+1.5,third+4.4]])for(let t=from;t<to;t+=.2){
       const all=at(t)
       for(const [n,text] of Object.entries(captions))assert.equal(all.includes(text),n==v,`${text} at ${t}`)
     }
     // And never a caption of a version that is not playing.
     for(let t=0;t<lasts.music;t+=.05){const all=at(t),now=t<first?0:t<second?1:t<third?2:3;for(const [n,text] of Object.entries(captions))if(n!=now)assert.ok(!all.includes(text),`${text} at ${t}`)}
-    for(let t=first+.5;t<second-.01;t+=.1){const all=at(t);assert.ok(all.includes('12:51 PM')&&!all.includes('12:59 PM'),'12:51 PM at '+t)}
-    for(let t=second+.001;t<third-.001;t+=.1){const all=at(t);assert.ok(all.includes('12:59 PM')&&!all.includes('12:51 PM'),'12:59 PM at '+t)}
+    for(let t=first+.5;t<second-.01;t+=.1){const all=at(t);assert.ok(all.includes(day('12:51 PM'))&&!all.includes(day('12:59 PM')),'12:51 PM at '+t)}
+    for(let t=second+.001;t<third-.001;t+=.1){const all=at(t);assert.ok(all.includes(day('12:59 PM'))&&!all.includes(day('12:51 PM')),'12:59 PM at '+t)}
     // Not one frame of the wrong time around a switch.
-    assert.ok(at(second-1/240).includes('12:51 PM'));assert.ok(!at(third).some(x=>x.startsWith('12:')))
-    for(let t=third;t<lasts.music;t+=.2)assert.ok(!at(t).some(x=>x.startsWith('12:')),'no clock at '+t)
-  }
-  s.dispose()
-})
-test('the windows are counted and the thirteen minutes pass while the swirl is built',async()=>{
-  const s=await build('swirl'),{cues,lit}=await load('/src/ending/swirl/place.ts')
-  // Between the last street and the one window, no black that looks like a fault.
-  assert.ok(cues.one-13.1<=.75&&cues.one-13.1>.5)
-  for(let t=13.1;t<cues.one-1e-6;t+=.05)assert.equal(lit(t),0)
-  assert.equal(lit(cues.one+.01),1);assert.equal(lit(cues.ten-.01),1);assert.equal(lit(cues.lift),10_000)
-  for(const size of shapes){
-    const at=t=>{s.update(frame('swirl',t,size));return read(s)}
-    for(const [t,n,clock] of [[cues.one+.4,'1','12:43 AM'],[cues.hundred-.01,'10',null],[cues.thousands-.01,'100',null],[cues.lift+.1,'10,000',null]]){
-      const all=at(t);assert.ok(all.includes(n),n+' at '+t+': '+all);if(clock)assert.ok(all.includes(clock),clock+' at '+t+': '+all)
-      // The number says what it counts, one or many.
-      assert.ok(all.includes(n==='1'?'window':'windows')&&!all.includes(n==='1'?'windows':'window'),n+' of what: '+all)
-    }
-    // Type is drawn after the lens, also where a turned tablet had it made anew.
-    s.group.traverse(o=>{if(o.userData.over)assert.ok(o.layers.isEnabled(3)&&!o.layers.isEnabled(1),size+': type before the lens')})
-    for(let t=19.8;t<22.4;t+=.2){const all=at(t);assert.ok(all.includes('In the film, 13 minutes later')&&all.includes('12:56 AM'),t+': '+all)}
+    assert.ok(at(second-1/240).includes(day('12:51 PM')))
+    for(let t=third;t<lasts.music;t+=.2)assert.ok(!at(t).some(x=>x.includes('12:')),'no clock at '+t)
   }
   s.dispose()
 })
 for(const id of ['swirl','music'])test(id+': a jump shows the same picture as playing there',async()=>{
-  const s=await build(id),stops=[0,.8,3.1,6.6,8.4,10.3,12.2,13.9,15.6,17.3,18.9,19.4,20.7,22.3,23.6,25.1,26.95,28.1].filter(t=>t<lasts[id])
+  const s=await build(id),stops=[0,.8,3.1,6.6,8.4,9.45,10.1,11.2,13.9,16.3,17.6,18.5,19.4,20.7,22.3,23.6,25.1,26.95,28.1,31.9,34.6].filter(t=>t<lasts[id])
   for(const size of shapes){
     const played=new Map();let i=0
     for(let k=0;i<stops.length;k++){
       const t=k/60
-      if(t>=stops[i]){s.update(frame(id,t,size));played.set(t,state(s,t));i++}else if(k%2===0)s.update(frame(id,t,size))
+      if(t>=stops[i]){s.update(frame(t,size,id));played.set(t,state(s,t));i++}else if(k%2===0)s.update(frame(t,size,id))
     }
     // There and back, in another order, and in another shape in between.
     const order=[...played.keys()].sort((a,b)=>Math.sin(a*91)-Math.sin(b*91))
     for(const t of order){
-      s.update(frame(id,lasts[id]-t,shapes[(shapes.indexOf(size)+1)%4]));s.update(frame(id,t,size))
+      s.update(frame(lasts[id]-t,shapes[(shapes.indexOf(size)+1)%4],id));s.update(frame(t,size,id))
       same(state(s,t),played.get(t),`${size} at ${t.toFixed(2)}`)
     }
     // And in a station that has never shown anything else.
     if(size===shapes[0]||size===shapes[2]){
-      const t=order[3],one=await build(id);one.update(frame(id,t,size));same(state(one,t),played.get(t),'fresh at '+t.toFixed(2));one.dispose()
+      const t=order[3],one=await build(id);one.update(frame(t,size,id));same(state(one,t),played.get(t),'fresh at '+t.toFixed(2));one.dispose()
     }
   }
   s.dispose()
@@ -159,7 +210,7 @@ for(const id of ['swirl','music'])test(id+': nothing stays on the graphics card'
     for(const t of made)add(t,'texture sent')
   }
   // Turned round while it plays, it paints its words again.
-  for(const size of [...shapes,shapes[0]])for(let t=0;t<lasts[id];t+=1.3){s.update(frame(id,t,size));hold()}
+  for(const size of [...shapes,shapes[0]])for(let t=0;t<lasts[id];t+=1.3){s.update(frame(t,size,id));hold()}
   assert.ok(held.size>20)
   s.dispose()
   assert.deepEqual([...held.values()],[]);assert.equal(s.group.children.length,0)
@@ -187,25 +238,25 @@ test('the swirl made of lights follows the very paths of the opening',()=>{
   assert.equal(a.height,b.count);assert.equal(a.data.length,b.data.length)
   for(let i=0;i<a.data.length;i++)assert.ok(Math.abs(a.data[i]-b.data[i])<1e-6,'value '+i)
 })
-test('the camera of the swirl never steps, whatever the shape of the picture, up to and into the music',async()=>{
-  const {view}=await load('/src/ending/swirl/index.ts')
+test('the camera never steps, whatever the shape of the picture, from the evening before to the water after',()=>{
+  const {view,arrival,departure}=cameras
   for(const [w,h] of [[1280,720],[1024,768],[820,1180],[768,1024],[540,960],[590,1278]]){
     const at=t=>{const v=view({t,w,h,low:false});return [...v.position,...v.target,v.fov]}
-    for(let i=1;i<27*20;i++){
+    for(let i=-60;i<37*20;i++){
       const t=i/20,a=at(t-1e-4),b=at(t+1e-4)
       a.forEach((x,k)=>assert.ok(Math.abs(b[k]-x)<.02,`${w}x${h} at ${t}: ${k<3?'place':k<6?'aim':'lens'} goes from ${x.toFixed(2)} to ${b[k].toFixed(2)}`))
     }
+    // What the neighbours build on
+    for(const [t,own] of [[-1,arrival],[0,arrival],[cues.end,departure],[cues.end+1.5,departure]]){const a=own({t,w,h}),b=view({t,w,h,low:false});for(const k of ['position','target','fov'])[a[k]].flat().forEach((x,i)=>assert.ok(Math.abs(x-[b[k]].flat()[i])<1e-6,k+' at '+t))}
   }
 })
 test('what is read aloud and the pictures without motion follow the same times',async()=>{
-  for(const id of ['swirl','music']){
-    const s=await build(id)
-    for(const list of [s.says.map(x=>x[0]),s.stills.map(x=>x[0])])list.forEach((t,i)=>assert.ok(t>=0&&t<lasts[id]&&(i===0||t>list[i-1]),id+' '+t))
-    // A still never shows what has already gone, nor a version that is not playing.
-    s.stills.forEach(([from,shows],i)=>{const to=s.stills[i+1]?.[0]??lasts[id];assert.ok(shows>=from-1e-6&&shows<=to+.51,id+' still '+from+' shows '+shows)})
-    if(id==='music')for(const cue of [first,second,third]){assert.ok(s.says.some(([t])=>Math.abs(t-cue)<.01));assert.ok(s.stills.some(([t])=>Math.abs(t-cue)<.01))}
-    s.dispose()
-  }
+  const s=await build()
+  for(const list of [s.says.map(x=>x[0]),s.stills.map(x=>x[0])])list.forEach((t,i)=>assert.ok(t>=0&&t<lasts.swirl&&(i===0||t>list[i-1]),'at '+t))
+  for(const [,text] of s.says)for(const x of text.match(/.{13}12:\d\d AM/g)??[])assert.match(x,/December 19, /)
+  // A still never shows what has already gone.
+  s.stills.forEach(([from,shows],i)=>{const to=s.stills[i+1]?.[0]??lasts.swirl;assert.ok(shows>=from-1e-6&&shows<=to+.51,'still '+from+' shows '+shows)})
+  s.dispose()
 })
 test('strips stand in their place whether a browser counts them from the top or from the bottom, and a loaded picture is unpacked once',async()=>{
   const {send,strip}=await load('/src/ending/world/send.ts'),before=globalThis.createImageBitmap,rest=n=>new Promise(go=>setTimeout(go,n)),range=h=>Array.from({length:h},(_,y)=>y)

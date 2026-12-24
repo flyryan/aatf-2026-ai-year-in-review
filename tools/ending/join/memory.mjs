@@ -7,6 +7,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {dirname} from 'node:path'
 import {hosted} from '../hosted.mjs'
+import {joins,landing} from '../place.mjs'
 const [out,size,from='0']=process.argv.slice(2),[w,h]=size.split('x').map(Number)
 mkdirSync(dirname(out),{recursive:true})
 const site=await hosted(),browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader','--enable-precise-memory-info']})
@@ -40,6 +41,6 @@ const {processInfo}=await root.send('SystemInfo.getProcessInfo')
 const rest=Math.round(Math.max(...processInfo.filter(p=>p.type==='renderer').map(p=>pss(p.id))))
 writeFileSync(out,JSON.stringify({size,length,rows,rest,wrong}))
 const top=(a,b)=>rows.filter(r=>r[0]>=a&&r[0]<b).reduce((m,r)=>r[1]+r[2]>m[1]+m[2]?r:m,[0,0,0,0,0])
-for(const [name,a,b] of [['the film',0,1793],['last 75 s of December',1793,1868],['landing',1868,1920.8],['credits',1920.8,9e9]])console.log(name,JSON.stringify(top(a,b)))
+for(const [name,a,b] of [['the film',0,joins-75],['last 75 s of December',joins-75,joins],['landing',joins,joins+landing],['credits',joins+landing,9e9]])console.log(name,JSON.stringify(top(a,b)))
 console.log('after the end, tidied',rest,'MB in the page.',wrong.length?JSON.stringify(wrong):'nothing wrong')
 await browser.close();await site.close()

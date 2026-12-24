@@ -61,7 +61,8 @@ export class Whale{
     this.mesh.frustumCulled=false
   }
   // `t` on the station's clock, `at` on Astra's, `world` the station's own place.
-  pose(t:number,at:number,world:Matrix4){
+  // `up` is how far the picture has been lifted since: it leaves it up there.
+  pose(t:number,at:number,world:Matrix4,up1=0){
     const on=this.mesh.visible=t>when.from&&t<when.gone+1
     if(!on)return
     const s=this.singer,swim=s.swim
@@ -72,15 +73,15 @@ export class Whale{
     s.uniforms.time.value=at
     // Take the film's own heading away and give it this one.
     const own=new Quaternion().setFromRotationMatrix(new Matrix4().extractRotation(swim.bones[0])).invert()
-    const p=new Vector3(...path(course,t)),q=new Vector3(...path(course,t+.12)),b=new Vector3(...path(course,t-.12))
+    const where=(t:number)=>{const v=new Vector3(...path(course,t));v.y+=up1*(1-smooth(13.5,15.6,t));return v},p=where(t),q=where(t+.12),b=where(t-.12)
     const d=q.sub(b).normalize(),side=d.clone().cross(up).normalize(),top=side.clone().cross(d)
     const turn=new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(d,top,side))
-    const bank=.34*smooth(11.6,12.8,t)*(1-smooth(13.6,14.8,t))+.1*Math.sin(t*1.7)
+    const bank=.34*smooth(13.2,14.4,t)*(1-smooth(15.2,16.4,t))+.1*Math.sin(t*1.7)
     turn.multiply(new Quaternion().setFromAxisAngle(ahead,-bank)).multiply(own)
     this.nose.copy(p);this.heading.copy(d)
     const m=new Matrix4().compose(p,turn,new Vector3(size,size,size)).multiply(new Matrix4().makeTranslation(-swim.position.x,-swim.position.y,-swim.position.z))
     this.place.set(m.premultiply(world))
-    const n=facing.clone().transformDirection(world),g=new Vector3(...pane.at).addScaledVector(facing,.055).applyMatrix4(world)
+    const n=facing.clone().transformDirection(world),g=new Vector3(pane.at[0],pane.at[1]+up1,pane.at[2]).addScaledVector(facing,.055).applyMatrix4(world)
     this.sill.value.set(n.x,n.y,n.z,n.dot(g))
     this.level.value=new Vector3().applyMatrix4(world).y+.004
   }

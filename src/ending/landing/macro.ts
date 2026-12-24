@@ -1,7 +1,5 @@
 import {type C,ease,spot} from '../../overture/paint.ts'
-import {landing as lasts} from '../timing.ts'
-import type {Glass} from './glass.ts'
-import {cues} from './times.ts'
+import type {Glass} from '../../glass/glass.ts'
 import {crayon,dotSize,dots} from './page.ts'
 import {now} from './slice.ts'
 
@@ -44,8 +42,6 @@ export function last(w:number,h:number){
   const phone=w/h<1.01,m=Math.min(w,h),r=m*(phone?.17:.135)
   return {x:w*(phone?.40:.44),y:h*(phone?.50:.53),r,to:w*(phone?.40:.44)+2.3*r,thick:.16*r,roll:0,scale:r/dotSize(phone)}
 }
-// How far the line has come, in radii of the dot, counted from its middle.
-export const reach=(t:number)=>t<=cues.line?0:2.3*((t-cues.line)/(lasts-cues.line))**1.15
 
 // The fibres are drawn no finer than this many pixels along the long side. The
 // credits take over with the same number.
@@ -64,11 +60,11 @@ export class Macro{
     c.save();c.globalCompositeOperation='multiply';c.drawImage(this.glass.canvas,0,0,W,H,0,0,w,h);c.restore()
   }
 }
-const close=new Map<string,ReturnType<typeof crayon>>()
+const close=new Map<string,{canvas:HTMLCanvasElement,n:number}>()
 export const forgetWax=()=>close.clear()
 export function *prepareWax(phone:boolean){
   const r=dotSize(phone)
-  for(const i of [0,1,2])if(!close.has(i+':'+r)){close.set(i+':'+r,crayon(r,i*2.7+1.3,20));yield 'work' as const}
+  for(const i of [0,1,2])if(!close.has(i+':'+r)){close.set(i+':'+r,yield* crayon(r,i,20,phone));yield 'work' as const}
 }
 // The dots again, with everything one sees from here. In the page's own units.
 export function wax(c:C,phone:boolean,level:number,only=false){
@@ -84,22 +80,12 @@ export function wax(c:C,phone:boolean,level:number,only=false){
     c.restore()
   }
 }
-// It starts to glow, and the first bit of the line leaves.
-// `alone`: only the glow, and nothing follows it.
-export function ember(c:C,phone:boolean,t:number,alone?:number){
-  const g=alone??ease(cues.glow,lasts-.15,t)
+// Only for the release that ends here, see alone.ts: the last dot glows.
+export function ember(c:C,phone:boolean,g:number){
   if(g<=0)return
-  const r=dotSize(phone),[x,y]=dots(phone)[2],d=alone===undefined?reach(t)*r:0
-  c.save()
-  c.globalAlpha=g
+  const r=dotSize(phone),[x,y]=dots(phone)[2]
+  c.save();c.globalAlpha=g
   spot(c,x,y,r*2.2,r*2.2,'#ff5a3c8c','#ff5a3c66','#ff5a3c30','#ff5a3c0e','#ff5a3c00')
   spot(c,x,y,r*1.0,r*.96,'#ff8a62f2','#ff6a48e6','#ff5a3cc4','#ff5a3c66','#ff5a3c00')
-  if(d>r*.2){
-    c.globalAlpha=1;c.lineCap='round'
-    const go=(width:number,color:string)=>{c.strokeStyle=color;c.lineWidth=width*r;c.beginPath();c.moveTo(x,y);c.lineTo(x+d,y);c.stroke()}
-    go(.62,'#ff5a3c12');go(.44,'#ff5a3c1e');go(.29,'#ff5a3c3c');go(.16,'#ff6a48')
-    spot(c,x+d,y,r*.42,r*.42,'#ffb89ad0','#ff7a5458','#ff5a3c00')
-    spot(c,x+d,y,r*.10,r*.10,'#fff1e6','#fff1e6e0','#ffd2bc00')
-  }
   c.restore()
 }

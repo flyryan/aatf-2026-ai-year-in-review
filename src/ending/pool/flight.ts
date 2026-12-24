@@ -10,12 +10,11 @@ import type {WitnessArt} from '../../september/witness.ts'
 import {mix,sat,smooth} from '../../stage/math.ts'
 import {compile,proof,type View} from '../../overture/shaders.ts'
 import type {Kit,Step} from '../station.ts'
-import {frame,framed,lensFrame,libraryPlan,pathPlan,roomCamera,shot as shotAt,under,unit} from './plan.ts'
+import {frame,framed,lensFrame,libraryPlan,pathPlan,roomCamera,shot as shotAt,under} from './plan.ts'
 import {stateUniforms,teach} from './clay.ts'
 import {blendMaterial,outline,standin,tubes,type Blend} from './blend.ts'
 import {strokeUniforms} from './lines.ts'
 import {crossing,deep,motes} from './sea.ts'
-import {lamps} from './lamps.ts'
 import {ahead,source} from '../../overture/plates.ts'
 import {Figure} from './figure.ts'
 import {railing} from './rail.ts'
@@ -46,7 +45,7 @@ export const dome=observatoryFragment.replace(clouds,'float n=.5;if(wet>0.||seco
 
 // Frames of the planned camera hang on its way, one for each beat. The picture
 // of the first version hangs where its own camera stood.
-const marks=[17.6,18,18.4,18.8]
+const marks=[14.4,14.8,15.2,15.6]
 const version=27.6
 // Where the paws hold the rail.
 const paw=new T.Vector3(.2594,.16317,1.0364)
@@ -89,7 +88,6 @@ export class Flight{
   private look
   private filmScene:T.Scene
   private crossScene:T.Scene
-  private lamps?:ReturnType<typeof lamps>
   private sent:T.Texture[]=[]
   readonly output={scene:{value:null as T.Texture|null}}
   private w=0;private h=0;private shape=0
@@ -116,10 +114,10 @@ export class Flight{
   // before he appears, and each of them and both his sheets are used once, all in
   // pictures of their own: otherwise his first one would take ten times as long.
   warm(t:number){
-    const near=t>14.2&&t<beats.dark,{plates:{witness,paw,coat,portrait},w,h}=this,all=[witness,paw,coat,portrait]
-    this.unpack(near?2*sat((t-14.2)/2.4):9)
+    const near=t>11&&t<beats.still,{plates:{witness,paw,coat,portrait},w,h}=this,all=[witness,paw,coat,portrait]
+    this.unpack(near?2*sat((t-11)/2.4):9)
     if(!near)this.warmed=0
-    else if(t<22.3&&this.warmed<6&&all.every(x=>source(x)!==x)){
+    else if(t<19.1&&this.warmed<6&&all.every(x=>source(x)!==x)){
       const k=this.warmed++
       if(k<4){this.figure.touch(source(all[k]));return}
       const film=filmTime(k<5?22.6:26.2,w/h)
@@ -152,8 +150,6 @@ export class Flight{
     yield 'work'
     this.plan.add(lines.build(this.walls))
     yield 'work'
-    this.lamps=lamps()
-    yield 'work'
     const {x,y}=kit.air.size.value
     this.measure(x,y)
     yield* steps(this.shaped(x,y))
@@ -180,7 +176,6 @@ export class Flight{
     r.state.bindTexture(g.TEXTURE_2D,(r.properties.get(t) as {__webglTexture:WebGLTexture}).__webglTexture)
     for(const side of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,side,g.REPEAT)
   }
-  get lights(){return this.lamps!.mesh}
   resize(w:number,h:number){
     if(w===this.w&&h===this.h)return
     this.measure(w,h)
@@ -244,8 +239,8 @@ export class Flight{
     this.only(this.main);this.only(this.back);this.state.keep.value=1
     // Two rings of light run ahead of us and finish the walls. They are set for
     // every picture, because a viewer can jump to any of them.
-    this.state.clayAt.value=t<beats.clay-.2?1e6:travel(t,[[17.2,40],[17.4,26],[18.3,0],[18.9,-30]])
-    this.state.filmAt.value=t<18.1?1e6:travel(t,[[18.1,40],[18.3,26],[19.45,0],[19.95,-30]])-60*smooth(19.95,20.3,t)
+    this.state.clayAt.value=t<beats.clay-.2?1e6:travel(t,[[14,40],[14.2,26],[15.1,0],[15.7,-30]])
+    this.state.filmAt.value=t<14.9?1e6:travel(t,[[14.9,40],[15.1,26],[16.25,0],[16.75,-30]])-60*smooth(16.75,17.1,t)
     if(tf<29)this.travel(t,tf,given)
     else if(tf<open){
       r.setRenderTarget(this.main);library.portal.draw(r,tf,w,h);r.setRenderTarget(null)
@@ -257,7 +252,7 @@ export class Flight{
       if(!over&&this.only(this.main,line-.12)){
         this.planRoom(eye,t)
         // The gold of the depths stays behind as we slow down.
-        this.state.keep.value=1-smooth(21.9,22.9,t)
+        this.state.keep.value=1-smooth(18.7,19.7,t)
         if(tf<clear&&this.state.keep.value>0){
           r.setRenderTarget(this.main);r.autoClear=false;r.clearDepth()
           library.portal.draw(r,tf,w,h)
@@ -276,26 +271,26 @@ export class Flight{
   private travel(t:number,tf:number,given?:T.PerspectiveCamera){
     const {w,h,clay,world}=this,library=this.library!,outside=!!given,c=given??this.inside(tf)
     // 1 while we stand far off and see all three rooms at once.
-    const far=smooth(15,15.8,t)*(1-smooth(16.6,17.5,t))
+    const far=smooth(11.8,12.6,t)*(1-smooth(13.4,14.3,t))
     this.walls.gone.value=this.state.clayAt.value
-    this.walls.drawn.value=t<15?-1:1.25*travel(t,[[15,0],[15.9,1]])
+    this.walls.drawn.value=t<11.8?-1:1.25*travel(t,[[11.8,0],[12.7,1]])
     this.walls.strength.value=.85
-    this.goldRoom.drawn.value=t<15.15?this.along(t):2
-    this.gold.drawn.value=t<15.1?-1:2
-    this.gold.strength.value=(1-smooth(27.8,28.9,tf))*mix(1.15,.8,smooth(16.8,17.4,t))*smooth(15.1,15.7,t)
+    this.goldRoom.drawn.value=t<11.95?this.along(t):2
+    this.gold.drawn.value=t<11.9?-1:2
+    this.gold.strength.value=(1-smooth(27.8,28.9,tf))*mix(1.15,.8,smooth(13.6,14.2,t))*smooth(11.9,12.5,t)
     this.goldRoom.strength.value=1.15
     for(const u of [this.walls,this.gold,this.goldRoom]){
       u.front.value=far*Math.max(0,c.position.length()-34)
-      u.haze.value=mix(outside&&t<16?60:46,62,far);u.scale.value=mix(outside&&t<16?1.2:3,9,far)
+      u.haze.value=mix(outside&&t<12.8?60:46,62,far);u.scale.value=mix(outside&&t<12.8?1.2:3,9,far)
     }
     this.outline.visible=far>.01
     this.roomInk.strength.value=.5*far;this.roomInk.haze.value=1e5;this.roomInk.scale.value=1
     const u=clay.uniforms
-    u.lift.value=mix(1,2.4,far);u.drain.value=0;u.rise.value=1;u.swing.value=0;u.haze.value=.05*(1-smooth(15,15.5,t))+.0005
-    u.reach.value=mix(.9,10,smooth(11.5,13.3,t))
+    u.lift.value=mix(1,2.4,far);u.drain.value=0;u.rise.value=1;u.swing.value=0;u.haze.value=.05*(1-smooth(11.8,12.3,t))+.0005
+    u.reach.value=mix(.9,10,smooth(8.3,10.1,t))
     this.turn(0)
-    this.markInk.haze.value=30;this.markInk.scale.value=1.6;this.markInk.strength.value=.95*smooth(17,17.5,t)
-    this.marks.children.forEach((m,i)=>{m.visible=t>17&&t<marks[i]-.02})
+    this.markInk.haze.value=30;this.markInk.scale.value=1.6;this.markInk.strength.value=.95*smooth(13.8,14.3,t)
+    this.marks.children.forEach((m,i)=>{m.visible=t>13.8&&t<marks[i]-.02})
     this.carry(t,far)
     library.portal.prepare(t<beats.clay-.2?20:tf,h)
     // The library's own pool and spray are switched by `prepare`.
@@ -305,9 +300,9 @@ export class Flight{
       else if(!(p as Painted).material?.uniforms?.dive)p.visible=true
     }
     this.plan.visible=this.sea.visible=this.motes.visible=true
-    this.room.visible=t<18
-    this.card.visible=t>17.05&&t<19.85
-    this.card.material.uniforms.show.value=smooth(17.05,17.45,t)*(1-smooth(19.55,19.82,t))
+    this.room.visible=t<14.8
+    this.card.visible=t>13.85&&t<16.65
+    this.card.material.uniforms.show.value=smooth(13.85,14.25,t)*(1-smooth(16.35,16.62,t))
     if(this.shape<1)this.hang(c,t)
     this.water(c,t)
     this.seconds.seconds.value=tf;this.seconds.viewport.value.set(w,h)
@@ -317,8 +312,8 @@ export class Flight{
   // An upright screen is too narrow for a picture that hangs where its camera stood.
   // There it swings in before the lens and fits, until we fly into its whirl.
   private hang(c:T.PerspectiveCamera,t:number){
-    const wide=travel(t,[[17.05,.5],[17.6,.74],[19.38,.86],[19.6,1.15],[19.85,2.6]]),high=wide*this.shape/1.3125,tilt=travel(t,[[17.05,-.42],[17.6,-.15],[19.2,0]])
-    const x=.47*smooth(19.4,19.68,t)*wide,y=travel(t,[[17.05,-.62],[17.6,-.40],[19.3,-.10],[19.8,0]]),m=framed(c,2.2,this.card.matrix,[x-wide,y-high,x+wide,y+high])
+    const wide=travel(t,[[13.85,.5],[14.4,.74],[16.18,.86],[16.4,1.15],[16.65,2.6]]),high=wide*this.shape/1.3125,tilt=travel(t,[[13.85,-.42],[14.4,-.15],[16,0]])
+    const x=.47*smooth(16.2,16.48,t)*wide,y=travel(t,[[13.85,-.62],[14.4,-.40],[16.1,-.10],[16.6,0]]),m=framed(c,2.2,this.card.matrix,[x-wide,y-high,x+wide,y+high])
     const R=new T.Vector3(),U=new T.Vector3(),M=new T.Vector3(),p=new T.Vector3().setFromMatrixPosition(m)
     m.extractBasis(R,U,M)
     const a=R.length(),b=U.length(),cos=Math.cos(tilt),sin=Math.sin(tilt),right=R.clone().divideScalar(a),up=U.clone().divideScalar(b)
@@ -337,28 +332,28 @@ export class Flight{
   // the water with the first one we can see and stops where the film stops.
   private key(t:number){
     const l=this.blend.lens,from=l.findIndex(x=>x.at[1]>-1.9)
-    return {from,i:from+smooth(13.4,15,t)*(100-from)}
+    return {from,i:from+smooth(10.2,11.8,t)*(100-from)}
   }
   private along(t:number){
-    if(t<13.4)return -1
+    if(t<10.2)return -1
     const {from,i}=this.key(t)
     return (i-from)/(this.blend.lens.length-1-from)
   }
   // The small camera: first the plan's own keys, then all the way of the film.
   private carry(t:number,far:number){
     const m=this.lens.matrix,l=this.blend.lens
-    this.lens.visible=t>13.3&&t<17.05
+    this.lens.visible=t>10.1&&t<13.85
     this.lensInk.haze.value=1e5;this.lensInk.scale.value=mix(.8,40,far)
-    if(t<15.38){
+    if(t<12.18){
       const {i}=this.key(t),n=Math.min(l.length-2,Math.floor(i))
       lensFrame(l[n],.62,m)
       const b=lensFrame(l[n+1],.62)
       m.elements.forEach((v,j)=>{m.elements[j]=mix(v,b.elements[j],i-n)})
-      this.lensInk.strength.value=smooth(13.3,13.6,t)*(1-smooth(15.05,15.35,t))
+      this.lensInk.strength.value=smooth(10.1,10.4,t)*(1-smooth(11.85,12.15,t))
     }else{
-      const tf=travel(t,[[15.4,23.9],[16,27.2],[16.45,29.6],[16.9,32.6]])
+      const tf=travel(t,[[12.2,23.9],[12.8,27.2],[13.25,29.6],[13.7,32.6]])
       framed(shotAt(this.w,this.h,tf,this.helper),mix(9,6,smooth(28.6,30.6,tf)),m)
-      this.lensInk.strength.value=1.3*smooth(15.4,15.6,t)*(1-smooth(16.75,17,t))
+      this.lensInk.strength.value=1.3*smooth(12.2,12.4,t)*(1-smooth(13.55,13.8,t))
     }
   }
   // His stand-in, turned about his paws on the rail. In the plan of 2:32 AM he
@@ -390,20 +385,13 @@ export class Flight{
     d.angles.value.set(p.cy,p.sy,p.cp,p.sp);d.film.value.set(p.u,p.v,p.f);d.screen.value.set(p.w,p.h)
     // He breathes on while the camera hardly moves.
     this.rail.set(p,tf)
-    this.figure.paint(p,last,tf,tf+.5*smooth(22.4,25.2,t)*(1-smooth(25.2,28,t)),this.plates)
+    this.figure.paint(p,last,tf,tf+.5*smooth(19.2,22,t)*(1-smooth(22,24.8,t)),this.plates)
     this.spray.set(p,tf)
     this.into(this.back,this.filmScene,identity)
   }
-  // The lamps rise out of the pool in the space of this shot.
-  light(t:number,w:number,h:number){
-    const u=this.lamps!.uniforms,eye=roomCamera(this.roomEye,ascent(w,h,filmTime(t,w/h)))
-    u.t.value=t;u.size.value.set(w,h)
-    u.lens.value.copy(eye.projectionMatrix)
-    u.film.value.copy(eye.matrixWorldInverse).premultiply(new T.Matrix4().makeScale(unit,unit,unit))
-  }
   dispose(){
     this.unpack(9)
-    const own:T.Object3D[]=[this.plan,this.room,this.sea,this.motes,this.card,...this.lamps?[this.lamps.mesh]:[]]
+    const own:T.Object3D[]=[this.plan,this.room,this.sea,this.motes,this.card]
     for(const o of own)o.removeFromParent()
     this.world.traverse(o=>{if(o instanceof T.InstancedMesh)o.dispose()})
     this.library?.dispose()

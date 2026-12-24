@@ -26,6 +26,7 @@ const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights
 const {make}=await load('/src/ending/open/index.ts')
 const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
 const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts')
+const {moment}=await load('/src/ending/world/moment.ts')
 const {fibres}=await load('/src/ending/open/fibres.ts'),{last}=await load('/src/ending/landing/macro.ts'),{dots,size:paper}=await load('/src/ending/landing/page.ts')
 const pause=(ms=0)=>new Promise(go=>setTimeout(go,ms))
 const sent=[]
@@ -192,6 +193,14 @@ test('the line keeps an even ribbon, so that its light has no teeth',()=>{
   assert.ok(l.at(0).distanceTo(new T.Vector3(position.getX(0),position.getY(0),position.getZ(0)))<1e-6)
   l.dispose()
 })
+test('a time stands with its date, and the date turns over at midnight',()=>{
+  assert.equal(moment(17,19*60+29),'December 17, 7:29 PM');assert.equal(moment(19,43,true),'Dec 19, 12:43 AM');assert.equal(moment(18,12*60+51),'December 18, 12:51 PM')
+  assert.equal(moment(18,1439.99),'December 18, 11:59 PM');assert.equal(moment(18,1440),'December 19, 12:00 AM');assert.equal(moment(31,1440),'January 1, 12:00 AM')
+  // The clock of the hall can write every one of them.
+  const glyphs=/glyphs='([^']+)'/.exec(read('src/ending/world/label.ts'))[1],most=Number(/most=(\d+)/.exec(read('src/ending/world/label.ts'))[1])
+  for(let m=0;m<17*1440;m+=61)for(const c of moment(16,m))assert.ok(glyphs.includes(c),c)
+  assert.ok(moment(18,22*60+22).length<=most)
+})
 test('handwriting comes out the same in small steps as at once',async()=>{
   const o={width:9},all=script('Make the paws softer, please',o),r=await run(scripting('Make the paws softer, please',o))
   assert.ok(r.n>4);assert.deepEqual([r.value.whenW,r.value.whenH,r.value.wide,r.value.tall],[all.whenW,all.whenH,all.wide,all.tall]);assert.deepEqual(r.value.when,all.when)
@@ -240,7 +249,7 @@ test('a station that somebody jumps away from is given back at every step',async
 })
 test('a broken station leaves a stand-in in its place and the film goes on',async()=>{
   const c=player(),p=c.places[2],log={},said=await quietly(async()=>{p.steps=c.build(p,fake(log,{*prepare(){yield 'work';throw Error('broken')}}));await run(p.steps)})
-  assert.ok(p.ready&&p.station);assert.equal(log.gone,1);assert.equal(said.length,1);assert.match(said[0],/pool could not be built/)
+  assert.ok(p.ready&&p.station);assert.equal(log.gone,1);assert.equal(said.length,1);assert.match(said[0],RegExp(p.id+' could not be built'))
 })
 test('each station is prepared before it is seen, goes afterwards, and the last one stays',()=>{
   const c=player(),wanted=t=>c.wanted(t).map(p=>p.id)
@@ -294,5 +303,5 @@ test('without motion each station stands still on its own pictures',()=>{
   const c=player();c.places[0].station={stills:[[0,7.4],[8.4,11.4],[12.3,13.9]]}
   for(const [t,shows] of [[0,7.4],[8.3,7.4],[8.4,11.4],[12.2,11.4],[15,13.9]])assert.equal(c.still(t),shows)
   // One that names none shows two moments of its own.
-  for(const t of [at.pool,at.pool+31])assert.ok(c.still(t)>at.pool&&c.still(t)<at.pool+lasts.pool)
+  for(const t of [at.pool,at.pool+lasts.pool-1])assert.ok(c.still(t)>at.pool&&c.still(t)<at.pool+lasts.pool)
 })

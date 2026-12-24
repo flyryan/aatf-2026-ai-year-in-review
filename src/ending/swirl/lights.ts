@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {tone} from '../world/glsl.ts'
-import {K,cues,lights,town} from './place.ts'
-import {base,f,path} from './glsl.ts'
+import {K,film,lights,town} from './place.ts'
+import {f,path} from './glsl.ts'
 
 type Uniforms=Record<string,T.IUniform>
 function attributes(g:T.InstancedBufferGeometry,keep?:(i:number)=>boolean){
@@ -23,7 +23,7 @@ function attributes(g:T.InstancedBufferGeometry,keep?:(i:number)=>boolean){
 
 // Where words stand, at the bottom of the picture and upright also at its
 // top, the lights step back.
-const quiet='varying float quiet;\n'
+const quiet='varying float quiet;\nuniform float fade;\n'
 const still=`
   quiet=1.;
   if(gl_Position.w>.05){float up=gl_Position.y/gl_Position.w;quiet=1.-.82*max(calm.x*smoothstep(-.58,-.76,up),calm.y*smoothstep(.70,.84,up));}`
@@ -33,13 +33,14 @@ vec3 warmth(float r,float s){
   vec3 brass=vec3(1.,.575,.215),lamp=vec3(1.,.76,.38),fire=vec3(1.,.91,.69);
   return mix(mix(fire,lamp,smoothstep(.06,.24,j)),brass,smoothstep(.34,.90,j));
 }`
-// While the visitor flies through the whirl, windows pass him in one or two
-// pictures. Then a large one gives no more light than a small one, or whole
-// parts of the picture would flash: not good for anybody, and bad for some.
-const dive='float dive(float t){return ease(21.4,22.8,t)*(1.-ease(24.6,25.4,t));}\n'
+// At the end they are foam on dark water, for the whirlpool that follows. The
+// eye of it stays gold the longest.
+const sea=`
+vec3 foam(float r,float s){return mix(vec3(.78,1.,.88),mix(vec3(.31,.80,.70),vec3(.12,.46,.44),smoothstep(.55,1.,r/4.7)),smoothstep(.10,.50,r/4.7+.12*(s-.5)));}
+`
 // One pane of glass with light behind it. On the wall it is a window with a
 // sash. In the air it turns along its way and catches the light.
-const paneVertex=path+colours+quiet+dive+`uniform vec2 calm;
+const paneVertex=path+colours+sea+quiet+`uniform vec2 calm;
 uniform float focus,blur;
 varying vec2 box;
 varying vec4 ink;
@@ -51,9 +52,11 @@ void main(){
   float r,u,rr,uu;
   vec3 c=where(time,r,u);
   vec3 next=where(time+.012,rr,uu);
+  // One that starts its way again has no speed at that moment.
+  if(length(next-c)>.35)next=c;
   vec4 q=modelViewMatrix*vec4(c,1.),n=modelViewMatrix*vec4(next,1.);
-  float loose=time<${f(cues.settle)}?1.-ease(.86,1.,settled(time)):flying(time);
-  float line=time>${f(cues.flat-.4)}?flat_(time):0.;
+  float loose=flying(time);
+  bool early=model1(time);
   // On the wall
   float side=home.w;
   vec3 ax=(modelViewMatrix*vec4(${f(K*.36667)}*(1.-abs(side)),0.,-${f(K*.36667)}*side,0.)).xyz;
@@ -64,12 +67,10 @@ void main(){
   float roll=.967*sin(flight.w*6.28+time*2.58+variety.z*2.25);
   float bank=.36+.64*abs(cos(roll));
   float grand=pow(variety.x,15.);
-  float size=(.020+.036*variety.x+.085*grand)*mix(1.,.42+.58*smoothstep(.2,2.6,r),loose);
-  // Close by they are windows again.
-  size*=mix(1.,1.75,loose*(1.-smoothstep(2.,8.,-q.z)));
-  if(time<${f(cues.settle)})size=.012+.022*variety.x;
-  size=mix(size,.020,line);
-  float tall=size*mix(bank*(.42+.18*variety.y),.55,line);
+  float size=(.022+.040*variety.x+.090*grand)*mix(1.,.42+.58*smoothstep(.2,2.6,r),loose);
+  // On their way into the model one has to see that they are windows.
+  if(early)size=(.036+.050*variety.x+.070*grand);
+  float tall=size*bank*(.42+.18*variety.y);
   vec3 bx=vec3(dir*size,0.),by=vec3(vec2(-dir.y,dir.x)*tall,0.);
   ax=mix(ax,bx,loose);ay=mix(ay,by,loose);
   // Never smaller than a pixel: dimmer instead.
@@ -82,7 +83,7 @@ void main(){
   // The shutter is open for a moment: what passes near leaves a streak.
   // Only at the edges of the picture: ahead everything stays sharp.
   vec2 off=(projectionMatrix*q).xy/max(.05,-q.z);
-  float run=length(n.xy/max(.05,-n.z)-q.xy/d)*d*.62*loose*step(${f(cues.lift)},time)*(1.-line)*(.10+.90*smoothstep(.55,1.15,length(off)));
+  float run=length(n.xy/max(.05,-n.z)-q.xy/d)*d*.62*loose*(.10+.90*smoothstep(.55,1.15,length(off)));
   float lx=length(ax)*grow+coc+run,ly=length(ay)*grow+coc;
   vec3 nx=normalize(ax),ny=normalize(ay);
   q.xyz+=nx*position.x*e*lx+ny*position.y*e*ly;
@@ -93,24 +94,21 @@ void main(){
   float area=(length(ax)*grow*length(ay)*grow+.00002)/(lx*ly);
   float lampy=.30+.70*variety.w;
   float wave=0.;
-  if(time>${f(cues.one)}&&wake.x<time)wave=exp(-(time-wake.x)*3.2);
+  if(!early&&wake.x<time)wave=exp(-(time-wake.x)*3.2);
   float energy=mix(lampy,.40+.62*variety.z+.9*grand,loose);
-  energy=mix(energy,1.25,line);
-  if(wake.y<10.&&time<${f(cues.lift)})energy=1.;
+  if(early)energy=mix(lampy,.75+.55*variety.z+.9*grand,loose);
+  if(wake.y<10.&&!early&&time<${f(film.whirl)})energy=1.;
   energy*=1.+1.3*wave;
+  // On the way down through them, one that comes near gives no more light than a small one.
+  if(early)energy*=min(1.,d*d*.033);
   vec3 wall=mix(vec3(.80,.36,.09),vec3(.96,.66,.27),variety.z);
   wall=mix(wall,vec3(.42,.74,.80),step(.952,variety.w)*(1.-step(wake.y,99.)));
-  if(wake.y<10.)wall=vec3(.98,.70,.31);
-  vec3 air=time<${f(cues.settle)}?mix(vec3(1.,.66,.26),vec3(1.,.80,.46),variety.z):warmth(r,variety.y);
+  if(wake.y<10.&&!early)wall=vec3(.98,.70,.31);
+  vec3 air=early?mix(vec3(1.,.74,.34),vec3(1.,.90,.66),variety.z):mix(warmth(r,variety.y),foam(r,variety.y),greening(r,time));
   vec3 col=mix(wall,air,loose);
-  col=mix(col,vec3(1.,.80,.42),line);
-  // How much of the picture it covers, and how much it may. One in twelve may
-  // cover more: enough to see that they are windows. Upright they come closer.
-  float fly=loose*dive(time),shown=length(ax)*length(ay)*grow*grow*projectionMatrix[0][0]*projectionMatrix[1][1]/(d*d);
-  float most=mix(.00015,.002*min(1.,.25+.75*aspect),step(.92,fract(number*.61803)));
-  float near=smoothstep(.10,.55,d)*mix(1.,pow(min(1.,most/max(shown,1.e-7)),.75),fly);
-  ink=vec4(col*energy*glow*thin*mix(1.,sqrt(area),.75+.25*fly)*near,1.);
-  form=vec4(max(soft,.35*run/max(.0001,length(ax)*grow+run)),1.-loose,.5*sin(roll),line);
+  float near=smoothstep(.10,.55,d);
+  ink=vec4(col*energy*glow*thin*sqrt(area)*near,1.);
+  form=vec4(max(soft,.35*run/max(.0001,length(ax)*grow+run)),1.-loose,.5*sin(roll),0.);
 }`
 const paneFragment=quiet+`
 varying vec2 box;
@@ -129,25 +127,25 @@ void main(){
   float rail=1.-smoothstep(.03,.03+aa,abs(p.y-.34));
   float sash=1.-smoothstep(.026,.026+aa,abs(p.x));
   float blind=step(.5,fract(p.y*9.+.3))*smoothstep(.42,.5,p.y);
-  float inside=1.+detail*(-.62*max(rail,sash)*(1.-form.w)-.24*blind*form.y+.30*(-p.y)*form.y-.16*abs(p.x));
+  float inside=1.+detail*(-.62*max(rail,sash)-.24*blind*form.y+.30*(-p.y)*form.y-.16*abs(p.x));
   // In the air: bright rim, light running across the glass
   float rim=1.-smoothstep(.05,.10+aa,abs(d+.09));
   float gleam=smoothstep(.35,0.,abs(p.x*.8+p.y*.5+form.z*2.));
   inside+=detail*(1.-form.y)*(.55*rim+.45*gleam-.42);
   float halo=exp(-2.6*max(0.,d))*.16*(1.-s)*smoothstep(2.3,1.3,max(abs(p.x),abs(p.y)));
   vec3 c=ink.rgb*(s*max(0.,inside)+halo*vec3(1.,.72,.45));
-  c*=quiet;gl_FragColor=vec4(light(min(c,vec3(1.)))+max(c-1.,0.)*1.6,1.);
+  c*=quiet;gl_FragColor=vec4((light(min(c,vec3(1.)))+max(c-1.,0.)*1.6)*fade,1.);
 }`
 
-const trailVertex=path+colours+quiet+dive+`uniform vec2 calm;
+const trailVertex=path+colours+sea+quiet+`uniform vec2 calm;
 varying vec4 ink;
 varying float edge;
 void main(){
   float along=position.x;
-  float since=time-liftOff();
-  if((time>${f(cues.settle)}&&since<.3)||time<-1.2){gl_Position=vec4(0.,0.,-3.,1.);return;}
-  bool falling=time<=${f(cues.settle)};
-  float span=falling?.10:(.22+.50*variety.w+.55*step(.966,variety.x));
+  bool early=model1(time);
+  float since=time-(early?leaves():liftOff());
+  if(since<.2||early&&time>${f(film.stroke+1.6)}){gl_Position=vec4(0.,0.,-3.,1.);return;}
+  float span=early?.20+.34*variety.w:.22+.50*variety.w+.55*step(.966,variety.x);
   float t=time-along*span;
   float r,u,rr,uu,h=span/16.;
   vec3 c=where(t,r,u),n=where(t+h,rr,uu),o=where(t-h,rr,uu);
@@ -160,24 +158,23 @@ void main(){
   q.xy+=vec2(-dir.y,dir.x)*position.y*max(wide,least)*2.;
   gl_Position=projectionMatrix*q;${still}
   edge=position.y*2.;
-  float show=falling?ease(.05,.5,settled(time))*(1.-ease(.9,1.,settled(time)))*.5:ease(.3,.9,since-along*span);
-  show*=1.-.8*(time>${f(cues.flat-.4)}?flat_(time):0.);
+  float show=early?ease(.2,.6,since-along*span)*shining(time)*1.7:ease(.3,.9,since-along*span);
   // A light that starts its way again leaves no line across the whirl.
-  if(!falling&&max(length(n-c),length(o-c))>${f(1.3)}*max(.35,h*16.))show=0.;
-  ink=vec4(warmth(r,variety.y),(.62+.6*hot)*show*thin*pow(1.-along,1.5)*mix(smoothstep(.15,.8,d),smoothstep(.7,5.,d),dive(time)));
+  if(!early&&max(length(n-c),length(o-c))>${f(1.3)}*max(.35,h*16.))show=0.;
+  ink=vec4(early?vec3(1.,.74,.34):mix(warmth(r,variety.y),foam(r,variety.y),greening(r,time)),(.62+.6*hot)*show*thin*pow(1.-along,1.5)*smoothstep(.15,.8,d));
 }`
 const trailFragment=quiet+`
 varying vec4 ink;
 varying float edge;
 ${tone}
-void main(){gl_FragColor=vec4(light(ink.rgb*ink.a*exp(-1.6*edge*edge))*quiet,1.);}`
+void main(){gl_FragColor=vec4(light(ink.rgb*ink.a*exp(-1.6*edge*edge))*quiet*fade,1.);}`
 
 export function panes(uniforms:Uniforms){
   const g=new T.InstancedBufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,-1,1,0,1,1,0],3))
   g.setIndex([0,1,2,2,1,3])
   attributes(g)
-  return glowing(g,paneVertex,paneFragment,uniforms,12)
+  return glowing(g,paneVertex,paneFragment,{...uniforms,fade:{value:1}},12)
 }
 export function trails(uniforms:Uniforms){
   const g=new T.InstancedBufferGeometry(),n=16,xy:number[]=[],index:number[]=[]
@@ -187,8 +184,8 @@ export function trails(uniforms:Uniforms){
   }
   g.setAttribute('position',new T.Float32BufferAttribute(xy,3));g.setIndex(index)
   const {variety,flight}=town().block
-  attributes(g,i=>variety[4*i]>.76||flight[4*i]<19)
-  return glowing(g,trailVertex,trailFragment,uniforms,11)
+  attributes(g,i=>variety[4*i]>.70||flight[4*i]<19)
+  return glowing(g,trailVertex,trailFragment,{...uniforms,fade:{value:1}},11)
 }
 export function glowing(g:T.BufferGeometry,vertexShader:string,fragmentShader:string,uniforms:Uniforms,order:number){
   const mesh=new T.Mesh(g,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,depthWrite:false,transparent:true,
@@ -197,4 +194,3 @@ export function glowing(g:T.BufferGeometry,vertexShader:string,fragmentShader:st
   mesh.frustumCulled=false;mesh.renderOrder=order
   return mesh
 }
-export {base}

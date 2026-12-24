@@ -1,5 +1,5 @@
 // Contact sheets of the two stations.
-// WEBKIT=1 in front takes them in WebKit (on a Mac only through turn.py).
+// WEBKIT=1 in front takes them in WebKit (on a Mac).
 //   node --experimental-strip-types art/ending/year/shots.mjs <station> <name> <WxH> <columns> <t> <t> ...   or  a:b:step
 import {createServer} from 'vite'
 import {chromium,webkit} from 'playwright'

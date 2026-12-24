@@ -37,22 +37,33 @@ export class Page{
   readonly texture:CanvasTexture
   readonly of:Box
   readonly k:number
+  private side?:C
   constructor(of:Box,k:number){
     this.of=of;this.k=k
     this.c=sheet(Math.round(of[2]*k),Math.round(of[3]*k))
     const t=this.texture=new CanvasTexture(this.c.canvas)
     t.colorSpace=NoColorSpace;t.premultiplyAlpha=true;t.generateMipmaps=false;t.minFilter=t.magFilter=LinearFilter
   }
-  // All of it, or one part that lies at `at`. Its place is emptied by whole
-  // pixels: nothing of an earlier moment stays at the edge.
+  // All of it, or one part that lies at `at`. It is drawn on a sheet beside and
+  // set in as a whole, by whole pixels. Drawn and clipped in place again and again,
+  // Chrome's graphics card left hairlines along the clips when the film played:
+  // one ran through his eye. After a jump there was none.
   draw(paint:(c:C)=>void,part:Box=this.of,at:readonly [number,number]=[part[0],part[1]]){
     const {c,of:[x,y,w,h]}=this,{width,height}=c.canvas,kx=width/w,ky=height/h
     const l=Math.floor((at[0]-x)*kx),o=Math.floor((at[1]-y)*ky),r=Math.ceil((at[0]-x+part[2])*kx),u=Math.ceil((at[1]-y+part[3])*ky)
-    c.save();c.setTransform(1,0,0,1,0,0);c.beginPath();c.rect(l,o,r-l,u-o);c.clip();c.clearRect(l,o,r-l,u-o)
-    c.setTransform(kx,0,0,ky,(at[0]-x-part[0])*kx,(at[1]-y-part[1])*ky);paint(c);c.restore()
+    const to=this.beside(r-l,u-o)
+    to.save();to.setTransform(1,0,0,1,0,0);to.clearRect(0,0,to.canvas.width,to.canvas.height)
+    to.setTransform(kx,0,0,ky,(at[0]-x-part[0])*kx-l,(at[1]-y-part[1])*ky-o);paint(to);to.restore()
+    c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(l,o,r-l,u-o)
+    c.drawImage(to.canvas,0,0,r-l,u-o,l,o,r-l,u-o);c.restore()
     this.texture.needsUpdate=true
   }
-  dispose(){this.texture.dispose();this.c.canvas.width=0}
+  private beside(w:number,h:number){
+    const side=this.side??=sheet(w,h),to=side.canvas
+    if(to.width<w||to.height<h){const {width,height}=to;to.width=Math.max(w,width);to.height=Math.max(h,height)}
+    return side
+  }
+  dispose(){this.texture.dispose();this.c.canvas.width=0;if(this.side)this.side.canvas.width=0}
 }
 // 0: from very near, while the fur grows. 1: the shot. 2: small in the hall.
 export type Sharp=0|1|2
@@ -102,12 +113,15 @@ export class Live{
         code:'uniform sampler2D ink;uniform sampler2D head;uniform sampler2D neck;uniform float cold;uniform mat3 turn;'+single+found('eye')+found('mouth')+`vec4 inkAt(vec2 q,vec2 st){
           vec2 p=(turn*vec3(q,1.)).xy;
           if(${inside('eye')})return eye(p);
-          if(${inside('mouth')})return mouth(p);
           vec2 s=(p-vec2(${boxes.head[0]}.,${boxes.head[1]}.))/vec2(${boxes.head[2]}.,${boxes.head[3]}.);
           if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return vec4(0.);
           vec2 n=(p-vec2(${boxes.neck[0]}.,${boxes.neck[1]}.))/vec2(${boxes.neck[2]}.,${boxes.neck[3]}.);
           vec4 c=${inside('neck')}?one(neck,vec2(n.x,1.-n.y)):one(head,vec2(s.x,1.-s.y));float r=min(1.,length((p-vec2(602.,260.))/vec2(134.,191.)));
-          return vec4(mix(c.rgb,mix(vec3(.6,.808,1.),vec3(.773,.886,1.),r),.148*cold*(1.-r)),c.a);}`},
+          c.rgb=mix(c.rgb,mix(vec3(.6,.808,1.),vec3(.773,.886,1.),r),.148*cold*(1.-r));
+          // Where the scarf cuts his chin the neck knows best: the mouth may have
+          // been painted before he last bent his head.
+          if(${inside('mouth')}){vec4 m=mouth(p);c.rgb=mix(c.rgb,m.rgb,m.a);}
+          return c;}`},
       // Keys that sink and the shadows of both paws: keys() and shadow() in paws.ts.
       caps:{of:boxes.caps,uniforms:{insert:on(plates.caps),under:on(plates.under),pressed:own.pressed,pools:own.pools},code:/* glsl */`
         uniform sampler2D insert;uniform sampler2D under;uniform vec4 pressed[3];uniform vec4 pools[11];
@@ -153,7 +167,8 @@ export class Live{
       sleeve(art['typing-room']);yield 'work'
       const live=new Live(art,monitor,{caps,under},k);own.splice(0,own.length,live)
       // Every canvas has been on the card once before the film needs it.
-      for(const p of [...live.pages,...live.necks]){p.draw(()=>{});kit.renderer.initTexture(p.texture);yield 'work'}
+      for(const p of live.pages){p.draw(()=>{},boxes.near,shared.near);kit.renderer.initTexture(p.texture);yield 'work'}
+      for(const p of live.necks){p.draw(()=>{});kit.renderer.initTexture(p.texture);yield 'work'}
       for(const p of live.heads){p.draw(live.drawn(.24,0));kit.renderer.initTexture(p.texture);yield 'work'}
       whole=true
       return live

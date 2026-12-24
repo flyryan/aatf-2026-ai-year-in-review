@@ -1,20 +1,22 @@
 import {Group} from 'three'
 import type {Frame,Kit,Make,Station,Step,View} from '../station.ts'
-import {editions,film} from './numbers.ts'
+import {long,made as film} from './numbers.ts'
+import {Count} from './count.ts'
 import {World} from './world.ts'
 import {cue,lasts,smooth,sat} from './time.ts'
 import {look} from './moves.ts'
 import {letters,type Letters} from './letters.ts'
-import {names,signs,stand,times,widthOf} from './signs.ts'
+import {days,every,how,names,signs,stand,times,widthOf} from './signs.ts'
 
 export const make:Make=(kit:Kit):Station=>{
-  const group=new Group(),world=World.of(kit)
+  const group=new Group(),world=World.of(kit),count=new Count();group.add(count.root)
   let signsOn:Record<string,Letters>={},made='',badge:HTMLImageElement|undefined
   const clear=()=>{for(const l of Object.values(signsOn)){group.remove(l.root);l.dispose()}signsOn={}}
   function *hang(w:number,h:number,now:boolean):Generator<Step>{
     const phone=w/h<1,key=w+'x'+h
     if(made===key||!badge)return
     clear();made=key
+    yield* count.make(kit,w,h,now)
     const all=signs(phone,badge),from=world.sparks()
     for(const name of names){
       const wide=widthOf(name,w/h),width=Math.min(1900,Math.max(500,w*wide*1.06)),s=stand(name,w/h),c=Math.cos(s.turn),n=Math.sin(s.turn)
@@ -29,9 +31,9 @@ export const make:Make=(kit:Kit):Station=>{
   return {
     group,early:1.6,late:0,
     red:{enter:[-.62,.05,6],until:cue.enter},
-    says:[[cue.sentence,'Every story in this film comes from AI News Daily, news.aatf.ai. '+editions+' daily editions.'],
-      [cue.factA,'The film’s first '+film.first+' were live after '+film.live+'.'],[cue.factB,film.long+' '+film.when+'.']],
-    stills:[[0,2.4],[cue.light,8.6],[cue.first,15.2],[cue.open,20],[cue.lift,25.4]],
+    says:[[cue.sentence,'Every story in this film comes from AI News Daily, news.aatf.ai. '+every],
+      [cue.days[0],'How long the film was after each day: '+film.lengths.map((l,i)=>'day '+(i+1)+', '+long(l)).join('; ')+'.'],[cue.made,days+', '+how+'.']],
+    stills:[[0,2.4],[cue.light,8.6],[cue.days[0]-.6,cue.days[3]+1.18],[cue.days[4],cue.days[6]+1.1],[cue.made,25],[cue.lift,31.8]],
     *prepare():Generator<Step>{
       yield* world.prepare()
       let failed:unknown
@@ -46,10 +48,11 @@ export const make:Make=(kit:Kit):Station=>{
       for(const _ of hang(w,h,true));
       if(t<lasts&&world.group.parent!==group)group.add(world.group)
       // The city steps back a little while a sentence stands above it.
-      const quiet=.26*smooth(cue.sentence,cue.address+.4,t)*(1-smooth(cue.clear,cue.first,t))
+      const quiet=.26*smooth(cue.sentence,cue.address+.4,t)*(1-smooth(cue.clear,cue.streetsEnd,t))
       world.update(t,phone,1-quiet)
+      count.set(t)
       for(const [name,[a,b,c,d]] of Object.entries(times))signsOn[name]?.set(sat((t-a)/(b-a)),sat((t-c)/(d-c)))
     },
-    dispose(){clear();group.remove(world.group);world.release()}
+    dispose(){clear();count.dispose();group.remove(world.group);world.release()}
   }
 }
