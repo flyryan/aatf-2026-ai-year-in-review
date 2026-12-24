@@ -5,7 +5,7 @@ export type Ink = string | CanvasGradient | CanvasPattern
 export type Point = [number, number]
 export const TAU = 2 * Math.PI
 export const ink = '#151319'
-export const assets = ['head','tail','torso','studio','studio-phone','desk','stock','skyline','crest'] as const
+export const assets = ['head','tail','torso','studio','studio-phone','desk','stock','skyline','crest','trendai','arm'] as const
 export type Paints = Record<typeof assets[number], HTMLImageElement>
 export const windowed = (t:number,a:number,b:number,c:number,d:number) => ease(a,b,t)*(1-ease(c,d,t))
 export const pulse = (t:number,at:number,dt:number) => Math.exp(-(((t-at)/dt)**2))

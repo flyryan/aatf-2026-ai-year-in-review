@@ -16,7 +16,7 @@ HERE = ROOT / 'research'
 ARCHIVE = ROOT / 'working' / 'research' / '2026.sqlite'
 NAMES = list(calendar.month_name)
 LABELS = list(calendar.month_abbr)
-LAST = dt.date(2026, 12, 21)
+LAST = dt.date(2026, 12, 23)
 OPENING, CLOSING = 52, 28
 PREFIX = {'early-additions':'a', 'middle-additions':'b', 'late-additions':'c',
           'science':'s', 'world':'w', 'models':'m'}
@@ -97,6 +97,17 @@ def make_record():
     return sorted(results, key=lambda x:(x['date'], x['title']))
 
 
+def readable(point, settling):
+    captions = point['line'].split('\n') if point.get('cues') else [point['line']]
+    assert len(captions)==len(point['shown']), point
+    # A continuous shot needs one settling interval. A new caption on the same
+    # picture can use its whole interval. Subtracting fractional times late in
+    # the reel can turn 3.6 seconds into 3.599999999999909.
+    return all(until > shown and len(caption.split())*60 <= 150*round(
+        until-shown-max(0,settling-max(0,shown-point['start'])),6)
+        for caption,(shown,until) in zip(captions,point['shown']))
+
+
 def compile_outline():
     records = make_record()
     data = {r['id']:r for r in records}
@@ -125,11 +136,23 @@ def compile_outline():
             # across the short visits. Each still has a separate reading budget.
             floor,settle = (3,.8) if m.get('montage') else (5 if repeats else 6,1.5)
             assert point['order']==i and point['seconds']>=floor and point['move']
-            assert len(point['line'].split())*60 <= 150*(point['seconds']-settle), point
             point['start'] = cursor
             cursor += point['seconds']
+            # Two scenes may share a half second. Behind them it is whole again.
+            cursor = int(cursor) if cursor%1==0 else cursor
             point['end'] = cursor
         assert cursor-first_second==m['seconds'], month
+        # A story with several captions gives the time of each in the shot. In
+        # one continuous shot that may be a little before or after its cut.
+        # Every caption is measured by how long it stands.
+        cues = [(point,cue['at']) for s in sequence for point in [s['film']]
+                for cue in point.get('cues') or [dict(at=0)]]
+        assert cues[0][1]>=0
+        times = [point['start']+at for point,at in cues]+[cursor]
+        for (point,at),shown,until in zip(cues,times,times[1:]):
+            point.setdefault('shown',[]).append((shown,until))
+        for scene in sequence:
+            assert readable(scene['film'], .8 if m.get('montage') else 1.5), scene['film']
         m['sequence'] = sequence
         ballot = {}
         for b in scenes:

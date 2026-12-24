@@ -8,7 +8,7 @@ import type {Art} from './art.ts'
 import {worktop} from './desk.ts'
 import {board,dividers} from './brass.ts'
 import {spacing,mx,my,slant,yaw,placement} from './pins.ts'
-import {field} from './field.ts'
+import {counts,field} from './field.ts'
 import {may} from './timing.ts'
 
 const desk='M406 368L1001 467V-250H390Z'
@@ -84,8 +84,10 @@ export function benchCamera(w:number,h:number,t:number){
   return {over,frame:dolly(studio,close,mx,my,over)}
 }
 
+// Reduced motion: one still for each caption.
+const still=(clock:number)=>clock<5.62?3.68:clock<10.05?8.69:clock<14.1?13:clock<may.pattern-may.compass?17.2:21.2
 export function compass(c:C,w:number,h:number,clock:number,low:boolean,a:Art,manual?:number){
-  const t=low&&manual===undefined?(clock<5.62?3.68:clock<10.05?8.69:clock<14.1?13:18):clock
+  const t=low&&manual===undefined?still(clock):clock
   const {over,frame}=benchCamera(w,h,t)
   const fade=low?Number(t>14):ease(14.05,15.16,t)
   if(fade<1){
@@ -121,4 +123,8 @@ export function compass(c:C,w:number,h:number,clock:number,low:boolean,a:Art,man
     c.restore();c.restore()
   }
   if(fade>0)field(c,w,h,t-14,fade,a)
+}
+export function compassCounts(c:C,w:number,h:number,clock:number,low:boolean){
+  const t=low?still(clock):clock
+  if(t>14)counts(c,w,h,t-14,low?1:ease(14.05,15.16,t))
 }

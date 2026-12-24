@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: a lighting pass of a background painting for a hand-inked 2D animated film. Reference 1 is the finished painting. Give back the SAME painting at the same size and from exactly the same camera, line for line: sleeping skunk, stool, desk with its legs, lamp, monitor, keyboard, cable, wall, room corner, skirting board, floor. Every ink outline stays exactly where it is. Reference 2 shows the same room in exactly the wanted light and palette: take the plain wall, the desk and the brushwork from there.\n\nThis pass: the quiet blue hour, just before the sun comes in. The room lies in soft, even, cool light. The wall is ONE smooth plain dusty lavender blue from top to bottom, only very slightly darker towards the right corner and towards the top: NO halo, NO ring, NO round patch, NO beam, NO brush edges of light on it. NO cast shadows on the wall: nothing behind or beside the lamp, nothing beside the monitor. The wood a muted cool brown, evenly lit, no bright patches or bands. The floor is a plain muted blue grey in even soft light, a little darker under the desk, WITHOUT any warm light patch on it; under the stool only a soft contact shadow. Everything clearly readable and gentle, not dark night.\n\nThe brass lamp is OFF: grey glass bulb. The monitor is OFF: plain dark empty glass. Same ink outlines, same gouache brushwork, same wood grain. No text, no border, no new objects, nothing moved.",
+  "refs": [
+    "working/ending/build/landing/masters/dawn-phone-shade-1.png",
+    "working/ending/build/dawn/masters/room-shade-2.png"
+  ],
+  "ratio": "9:16",
+  "resolution": "4K",
+  "transparent": false
+}

@@ -1,0 +1,94 @@
+import {start,landing,at,stations,ends,type Ends} from './timing.ts'
+import {scene,settle,streaming} from '../overture/stream.ts'
+import {rewind} from '../previously/timeline.ts'
+import times from '../previously/times.json' with {type:'json'}
+import {length as december} from '../december/timing.ts'
+import type {December} from '../december/reel.ts'
+import type {Ending} from './reel.ts'
+
+// The released film runs on into the ending. This is all of it that the film
+// carries from the start: a clock, and the place where the rest is waiting.
+const tag=(name:string)=>document.querySelector<HTMLMetaElement>('meta[name="'+name+'"]')?.content
+const rail=typeof document==='undefined'?{} as HTMLInputElement:document.getElementById('position') as HTMLInputElement
+const kind=typeof document==='undefined'?undefined:tag('film-ends') as Ends|undefined
+// The landing and the hall need WebGL 2. Without it the film ends with December,
+// as it did before, instead of running on in the dark.
+function able(){
+  const test=document.createElement('canvas').getContext('webgl2')
+  test?.getExtension('WEBGL_lose_context')?.loseContext()
+  if(!test)rail.max=String(december+(rewind?times.lead:0))
+  return !!test
+}
+export const extra=kind&&able()?ends[kind]:0
+// Two versions of the ending's sound: after the landing alone the last note rings out.
+export const sound=!extra?'december/review.m4a':kind==='landing'?'ending/landing.m4a':'ending/review.m4a'
+const capture=extra&&new URLSearchParams(location.search).has('capture')
+const lead=rewind?times.lead:0
+// The last minutes. From here on, and never before, the rest is on its way.
+const near=75
+
+type Attach=typeof import('./attach.ts')
+let attached:Promise<Attach>|undefined,tries=0
+const sheet=(href:string)=>new Promise<void>((done,failed)=>{
+  const link=document.createElement('link')
+  link.rel='stylesheet';link.onload=()=>done();link.onerror=()=>{link.remove();failed(Error('The ending’s styles'))}
+  link.href=href;document.head.append(link)
+})
+let dressed:Promise<void>|undefined
+function fetchRest(){
+  const style=tag('film-ending-style')
+  if(style)dressed??=sheet(style).catch(e=>{dressed=undefined;throw e})
+  // A module that failed stays failed at its address. A new visit asks anew.
+  const script=tries?'?retry='+tries:''
+  return attached??=Promise.all([import.meta.env.VITE_ENDING_LEFT_OUT?Promise.reject(Error('This film ends with December')):import.meta.env.VITE_ENDING_APART
+    ?import(/* @vite-ignore */ new URL(tag('film-ending')!,location.href).href+script) as Promise<Attach>
+    :import('./attach.ts'),dressed]).then(([rest])=>rest).catch(e=>{attached=undefined;tries++;throw e})
+}
+
+type Lines=readonly (readonly [number,string])[]
+let tell:((lines:Lines)=>void)|undefined,told:Lines=[]
+// December, and behind it the ending as soon as it is there.
+export function joined(screen:HTMLCanvasElement,first:December){
+  if(!extra)return {film:first,ready(){}}
+  let ending:Ending|undefined,making:Promise<Ending>|undefined,size:[number,number]|undefined,last=0,again=0
+  const open=()=>making??=fetchRest().then(async({attach})=>{
+    const film=await attach(screen,first,kind as 'landing'|'credits',{length:start+extra+lead,from:start+landing+lead,capture:!!capture,
+      describe:lines=>{told=lines.map(([t,text])=>[start+t+lead,text]);tell?.(told)}})
+    if(size)film.resize(...size)
+    return ending=film
+  }).catch(e=>{making=undefined;throw e})
+  // A scene of its own for the landing and for every station. Whoever plays the
+  // film gets there with everything ready: the frames build it. After a jump the
+  // player holds sound and picture until it stands, as for every scene before it.
+  const part=(from:number)=>scene(from,[],async()=>{
+    // The monitor shows December's last picture, also to somebody who jumps here.
+    const [film]=await Promise.all([open(),from===start&&settle(start+lead-.01)])
+    // The player's own clock knows best where somebody has jumped.
+    await film.arrive(()=>Math.max(from,Number(rail.value)-lead))
+  },Infinity,from,t=>!!ending?.stands(t-lead))
+  if(streaming){
+    part(start)
+    if(kind==='credits')for(const [id] of stations)part(start+landing+at[id])
+  }
+  const film={
+    resize(w:number,h:number){size=[w,h];(ending??first).resize(w,h)},
+    prepare(){first.prepare()},
+    prepareNext(t:number){
+      if(!making&&t>start-near&&performance.now()>again)open().catch(e=>{again=performance.now()+8000;console.error('The ending',e)})
+      ;(ending??first).prepareNext(t)
+    },
+    leave(){last=0;ending?.leave()},
+    frameAt(t:number,low=false){
+      last=t
+      if(ending){ending.frameAt(t,low);return}
+      if(t<start){first.frameAt(t,low);return}
+      // Not streamed, and somebody has jumped here: the last picture stays.
+      open().then(()=>{if(last>=start)screen.dispatchEvent(new Event('backdropready'))},e=>console.error('The ending',e))
+    }
+  }
+  return {film,ready:capture?open():undefined}
+}
+// What the player calls the place it is loading.
+export const part=(t:number)=>extra&&t>=start+landing+lead&&kind==='credits'?'the credits':extra&&t>=start+lead?'the ending':undefined
+// The page may be ready for the descriptions before they are there, or after.
+export const listen=(how:(lines:Lines)=>void)=>{tell=how;how(told)}

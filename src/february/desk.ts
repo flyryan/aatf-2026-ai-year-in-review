@@ -1,6 +1,7 @@
 import {type C,type Paints,spot,tint,ease,mix,pulse} from '../overture/paint.ts'
 import {head,type Gaze} from '../overture/face.ts'
-import {chest,readingArm,writingArm} from '../overture/arms.ts'
+import {chest,writingArm} from '../overture/arms.ts'
+import {deskShadow,drawArm,resting} from '../overture/far-arm.ts'
 
 // The room, desk and all contact points share one 1000 × 562.5 camera.
 // Keep the press tray in frame when changing between horizontal and portrait.
@@ -61,7 +62,9 @@ export function skunky(c:C,p:Paints,t:number,reduced:boolean,pose:Pose,edge:stri
   over?.()
   c.save()
   c.translate(dx,dy);c.scale(k,k)
-  readingArm(c,lean,raise,365,13.6,false)
+  const arm=resting(lean,raise)
+  deskShadow(c,arm,0)
+  drawArm(c,p.arm,arm)
   writingArm(c,p,lean,raise,18,false,false)
   spot(c,658+lean,354+raise,115,40,'#250e0b74','#2e160c00')
   head(c,p,t,643+lean+gaze.look*7,370+raise,pose.angle,reduced,false,undefined,gaze)

@@ -7,7 +7,7 @@ import {parseArgs} from 'node:util'
 import {resolve} from 'node:path'
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
-import {shots,start,end,at} from '../src/december/timing.ts'
+import {shots,start,end,at,poem} from '../src/december/timing.ts'
 import {optionalTrack} from './astra/captions.mjs'
 import {sounds} from '../src/astra/sounds.ts'
 import {sounds as sonnet} from '../src/opus/sounds.ts'
@@ -140,7 +140,9 @@ function titles(){
   const entries=shots.flatMap(({id,start})=>{
     const cues=films[id]??p[id]
     if(!cues)throw Error('Missing audio captions for '+id)
-    return cues.map(([a,b,line])=>[start+a,start+b,line])
+    // Claude's film counts from its first beat, one bar into the shot.
+    const from=id==='opus'?poem:start
+    return cues.map(([a,b,line])=>[from+a,from+b,line])
   })
   return entries.map(([a,b,line],i)=>{
     if(a<0||a>=b||b>end||b>(entries[i+1]?.[0]??end)+1e-6)throw Error('Wrong caption timing at '+a)

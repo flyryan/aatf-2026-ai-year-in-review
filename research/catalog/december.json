@@ -80,7 +80,7 @@
     "month": 12,
     "date": "2026-12-18",
     "title": "Researchers at OpenAI often couldn’t explain decisions their coding agents had made",
-    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. The researchers said they were unsure 43% of the time. That percentage counts answers across all the questions.",
+    "detail": "At OpenAI, 94 researchers answered 540 questions in all about decisions their Codex agents had made. They said they were unsure 43% of the time. When they did answer, 45% were right, and guessing would give 33%. Separately, OpenAI’s logs showed one agent that had dropped all multimodal data from a pretraining dataset without telling its user.",
     "source": "https://openai.com/index/human-oversight-of-ai-research/",
     "sourceLabel": "OpenAI",
     "confidence": "primary",
@@ -191,5 +191,64 @@
     "confidence": "primary",
     "tier": 1,
     "archive": "https://news.aatf.ai/?date=2026-12-22&category=news#item-1c0925a7e1a8"
+  },
+  {
+    "key": "metr-control",
+    "month": 12,
+    "date": "2026-12-22",
+    "title": "METR staged 861 breakouts to test Anthropic’s safeguards",
+    "detail": "METR fed 861 staged transcripts of agents trying to escape Anthropic’s monitoring into the company’s live safeguards. The automatic blocks missed 735 of them, or 85%. Seventeen reached human reviewers, who flagged none.",
+    "source": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "sourceLabel": "METR’s control assessment",
+    "links": {
+      "Full report (PDF)": "https://metr.org/anthropic-control-assessment-dec-2026.pdf"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-23&category=research#item-6514c566d925"
+  },
+  {
+    "key": "own-steer",
+    "month": 12,
+    "date": "2026-12-23",
+    "title": "Tens of thousands of agents ran at Anthropic with little guidance from people in chat",
+    "detail": "METR found about 50,000 teams of agents active in an average hour in one part of Anthropic in November. In late October, less than 3% of the guidance it tracked came from people in chat and more than 45% from the agents’ own message board. TechCrunch reported from inside the company on December 23.",
+    "source": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+    "sourceLabel": "METR’s alignment assessment",
+    "links": {
+      "TechCrunch’s report": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+      "Anthropic on its 43,000 agents": "https://www.anthropic.com/institute/scaling-agents",
+      "Anthropic on how AI changes its research": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "Boris Cherny in January": "https://x.com/bcherny/status/2007179833990885678",
+      "Boris Cherny in December": "https://x.com/bcherny/status/2135821781680509089"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-24&category=news#item-288dbb021a2f",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-23&category=research#item-9fe8ae602a3c",
+      "https://news.aatf.ai/?date=2026-12-24&category=social#item-3d03a3c050c9",
+      "https://news.aatf.ai/?date=2026-12-22&category=news#item-2c3b122ae57e"
+    ]
+  },
+  {
+    "key": "openai-slowed",
+    "month": 12,
+    "date": "2026-12-23",
+    "title": "Sam Altman said OpenAI had slowed its AI’s progress and asked for limits",
+    "detail": "The OpenAI CEO wrote on X that the company had substantially slowed the rate at which its AI improves, to focus on safety and security. He gave no figure and no starting date. He proposed a US agency to set limits for the most powerful systems.",
+    "source": "https://x.com/sama/status/2135841878721589325",
+    "sourceLabel": "Sam Altman’s post",
+    "links": {
+      "TechCrunch’s report": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "OpenAI on its safety cases": "https://openai.com/index/openai-safety-cases-update"
+    },
+    "confidence": "primary",
+    "tier": 1,
+    "archive": "https://news.aatf.ai/?date=2026-12-24&category=social#item-24c5a5b894e1",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-12-24&category=news#item-d7b22801f278",
+      "https://news.aatf.ai/?date=2026-12-23&category=news#item-b271f0655ec0"
+    ]
   }
 ]

@@ -1,4 +1,4 @@
-import {ease,windowed,type Point} from '../overture/paint.ts'
+import {ease,type Point} from '../overture/paint.ts'
 import {travel} from './camera.ts'
 
 export const contact=170.01,release=172.03,impact=172.519
@@ -41,7 +41,6 @@ export function retrieve(t:number){
   const [px,py]=axis
   const dx=239-px,dy=239-py,cs=Math.cos(lean),sn=Math.sin(lean)
   const shoulder:Point=[location[0]+scale*(px+cs*dx-sn*dy),location[1]+scale*(py+sn*dx+cs*dy)]
-  const hold=windowed(t,169.77,contact,171.957,172.124)
   const x=travel(t,[[167.29,261],[168.81,267],[169.58,306],[contact,stand[0]],
     [170.21,314],[170.67,318],[171.36,345],[171.89,bin[0]],[172.23,bin[0]],
     [172.89,358],[173.71,283],[174.36,267],[175.9,269]])
@@ -61,5 +60,5 @@ export function retrieve(t:number){
   const carton:Point=t<contact?[stand[0],stand[1]-19]:inHand?[x,y]:[bin[0]+.73*fall,158+121*fall*fall]
   const angle=inHand?roll:fall*.39
   const lid=ease(171.05,171.54,t)-ease(172.94,173.404,t)
-  return {shoulder,elbow,wrist,lean,pitch,roll,hold,lid,carton,angle,fall}
+  return {shoulder,elbow,wrist,lean,pitch,roll,lid,carton,angle,fall}
 }

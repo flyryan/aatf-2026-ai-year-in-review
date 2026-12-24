@@ -8,6 +8,8 @@ The flute answers the oboe as the compass turns. Over the three manuscripts, vio
 
 The melody drops out under the false tip. The printer brings it back one desk at a time. Harp triplets follow the threads leaving the red binding and the brass returns when the book opens at 3:58.2. The strings hold B through the quotation at 4:07.8. At 4:43 the cellos play the five opening notes under the northern lights. The tune leaves the first beats of bars 182–184 to the three signals carrying the haiku.
 
+At 3:06.7 the tune stops for the junior hires, and the running bows and drums stop with it. The harp and plucked violins take one note for every three badges. For 27% they run up two octaves and ring. For 9% they begin the same run and break off after three notes. A second of near silence follows. At 3:11.3 low strings answer with the falling line of the next scene.
+
 The [orchestration](../../tools/october-orchestra.py) uses [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) recordings. The [July library](../july/music.md#rebuild-the-recording) supplies the strings, piano, harp, flute, horns, trumpet, timpani, bass drum and cymbals. The oboe, clarinet, trombone, tuba and long suspended cymbal roll share the [Riemann sample folder](../../tools/october-samples.py).
 
 ## Render just the score
@@ -36,4 +38,4 @@ uv run tests/october-sound.py
 
 To audition October alone, omit `--master`. Use `--cache-music` to reuse a previous orchestral render while adjusting effects. The isolated effects and chapter mix are `October-Foley.wav` and `October-Preview.wav` in `working/october/mix/`.
 
-The full render preserves the first 14:31 of September’s master sample for sample. It writes a 24-bit stereo WAV to `working/october/review.wav` and a fast-start 48 kHz AAC-LC file to `public/october/review.m4a`. The AAC measures −17.9 LUFS and −2.1 dBTP across 19:32. October alone measures −17.9 LUFS and −3.0 dBTP. The 166 kbps encoding leaves room for the opening within [the host’s 25 MiB asset limit](https://developers.cloudflare.com/workers/platform/limits/#static-assets). With the 32-second opening, the soundtrack runs 20:04.
+The full render preserves the first 14:31 of September’s master sample for sample. It writes a 24-bit stereo WAV to `working/october/review.wav` and a fast-start 48 kHz AAC-LC file to `public/october/review.m4a`. The AAC measures −17.8 LUFS and −1.9 dBTP across 19:32. October alone measures −17.8 LUFS and −3.0 dBTP. The 166 kbps encoding leaves room for the opening within [the host’s 25 MiB asset limit](https://developers.cloudflare.com/workers/platform/limits/#static-assets). With the 32-second opening, the soundtrack runs 20:04.

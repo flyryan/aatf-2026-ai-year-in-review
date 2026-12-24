@@ -8,7 +8,7 @@ import {mod,rand} from '../stage/math.ts'
 const w=1000,h=700,f=922,hy=478,centre=636,height=2.61
 const size=(z:number)=>f/z
 const p=(x:number,y:number,z:number):Point=>[centre+x*size(z),hy+(height-y)*size(z)]
-const view={w,h,x:0,y:height,z:0,f,hy,front:centre,small:0,p,size,drift:0}
+export const view={w,h,x:0,y:height,z:0,f,hy,front:centre,small:0,p,size,drift:0}
 const ground=(x:number,z:number)=>p(x,0,z)
 const pathX=(z:number)=>lane(z)-.53*ease(21,26,z)
 const posts=Array.from({length:12},(_,i)=>26.64-1.65*i)
@@ -95,7 +95,7 @@ function* landscape(grass:HTMLImageElement,snow:boolean){
   return c.canvas
 }
 
-function barrier(c:C,frost:number){
+export function barrier(c:C,frost:number){
   for(const side of [-1,1]){
     let last:Point|undefined
     for(const z of posts){
@@ -194,7 +194,7 @@ function moon(){
   return c.canvas
 }
 
-function sky(c:C,coast:HTMLImageElement,luna:HTMLCanvasElement,t:number,night:number){
+export function sky(c:C,coast:HTMLImageElement,luna:HTMLCanvasElement,t:number,night:number){
   c.drawImage(coast,-264,hy-918*.68,1632,918)
   c.save();c.globalAlpha*=night
   c.fillStyle=tint(c,0,0,0,h,'#101e35fb','#172c46e5','#264261dd','#3c5a70bc','#1e3c59b5')
@@ -219,7 +219,7 @@ function sky(c:C,coast:HTMLImageElement,luna:HTMLCanvasElement,t:number,night:nu
 }
 
 type Flake={x:number,y:number,r:number,d:number,phase:number,drift:number}
-const flakes:Flake[]=Array.from({length:566},(_,i)=>{
+export const flakes:Flake[]=Array.from({length:566},(_,i)=>{
   const d=rand(5.36*i+.18)**1.52
   return {x:rand(13.76*i+.11)*1170,y:rand(i+23)*788,r:.93+rand(i+.81)*1.78+d*d*5.2,
     d,phase:rand(i+133.7)*TAU,drift:42+rand(i+.13)*120}
@@ -268,7 +268,7 @@ function sailMask(c:C,theta:number){
   c.restore()
 }
 
-function settled(c:C,depth:number,night:number,theta:number){
+export function settled(c:C,depth:number,night:number,theta:number){
   c.clearRect(508,175,256,402)
   c.save();c.globalAlpha=night
   for(const y of [3.16,5.68]){

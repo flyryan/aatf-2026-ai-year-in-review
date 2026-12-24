@@ -1,0 +1,82 @@
+{"landing":[
+[0.6,"The last news shrinks into an old monitor on Skunky’s desk. He sits at the keyboard, watches it and taps with a red pencil."],
+[6.8,"He looks at a page beside him, hops over to it on his stool, and settles."],
+[11.2,"The page is from AATF’s 2026 AI Year in Review. On it stands “2027 will be”, and below that there is empty paper. He taps on the wood beside it, sets the pencil on the paper, and writes nothing."],
+[17.6,"With small circles of the red pencil he draws three dots."],
+[22.4,"He lays the pencil beside the page. Fireworks begin outside."],
+[25.6,"He switches the lamp off. The room is dark and blue, and the window’s shadow lies on desk and page."],
+[28.8,"Fireworks burst in the window and light the room. In their light last year’s word shows for a moment, pressed into the paper: “faster.”"],
+[35.2,"Skunky sits at the window and looks up at the fireworks over the city. Snow falls."],
+[42.4,"He hops back to the page, switches the lamp on, and hops on to the keyboard."],
+[47.2,"His paws come down on the keys, the old monitor lights up, and the year turns from 2026 to 2027."],
+[50.6,"He looks down at the page: “2027 will be”, and his three red dots. We go closer to the last one."]
+],"open":[
+[0.2,"A red line leaves the page. The view draws back from the paper to a vast dark hall with twelve lit panes of glass."],
+[5.95,"How this film was made."],
+[7.85,"The stories came from AI News Daily. One person directed. AI painted, coded and composed."],
+[12.4,"No scene is generated video. Code draws each one while you watch."]
+],"snow":[
+[0.4,"December 17, 7:29 PM. A note: “His hands look weird, and it’s like two awkward sticks typing.” Beside it the first paws type, stiff as sticks."],
+[6.4,"Study clip, Seedance 2.5. Watched to learn the movement. Ten single pictures hang on a line, and a gold curve follows his wrists and fingertips."],
+[14,"Bones and joints. Hands of light type “Make it snow.” on a keyboard of lines. Around them Skunky is drawn in gold, then the fur grows over him from his paws to his tail."],
+[23.6,"In the film, 90 minutes later. December 17, 8:59 PM. Skunky presses Enter, and it snows on his monitor and into the hall."]
+],"music":[
+[0.4,"It snows in the hall, and the flakes become notes on five strings. December 18, 12:51 PM. A note about July’s first score: “The music is very MIDI-like. The drums sound like a video game.”"],
+[4.5,"July’s first score, synthesized."],
+[11.7727,"Recorded instruments, eight minutes later. December 18, 12:59 PM."],
+[19.0455,"In the film. Recorded instruments, from July to the end."]
+],"swirl":[
+[0.4,"Evening over the city of the opening. The windows come on."],
+[3.2,"December 19, 12:30 AM. First version, rebuilt: the lights fly into a model from Blender."],
+[9.4,"Ryan stops the film and circles the place where the lights go in."],
+[12,"Ryan’s note, December 19, 12:43 AM: You did a 3D model and had the lights go into it, instead of making the swirl with the lights."],
+[18.4,"The model is struck through and falls apart."],
+[20.8,"1 window. Only the city’s own lights."],
+[24.8,"10,000 windows."],
+[27,"In the film, 13 minutes later: December 19, 12:56 AM."]
+],"pool":[
+[-1.4,"The lights of the swirl sink onto black water and are a whirlpool. One shot: down the whirlpool, up through the pool."],
+[0.95,"Single frames of a study clip rise out of it. In the last one the camera comes up on the wrong side, behind Skunky."],
+[2.5,"Ryan’s note, December 19, 2:17 AM: You may need to 3D model that to see it, or generate a video. That sweep around is a major 3D shift."],
+[10,"December 19, 2:32 AM: the room in Blender, to plan the camera. A gold curve shows its way up through the pool and around the rail."],
+[14.3,"December 19, 2:49 AM: the first version in code."],
+[19.2,"The water runs down the picture. Below it is the plan, above it the film, in the same place."],
+[23.4,"In the film: the camera has come up in front of Skunky and swept around the rail."],
+[25,"The light goes out in his room. His pool lies still and black, and is the floor of the hall again. Only a spark is left, and drifts over it."]
+],"films":[
+[0,"Two AIs each got six hours to make a film of their own."],
+[2.4,"“The City That Answered” by GPT-6.3 Astra, December 22, 2:07 AM. Skunky taps five notes on a glass of water, and a city answers."],
+[4.8,"Around the film its own page unfolds: “How Astra scored its film”. A playhead runs over the notes, and a hand pulls it to the harp bridge."],
+[12.8,"The whale swims out of the picture, across the dark hall, and dives into the floor."],
+[16,"“Fourteen Lines” by Claude Opus 5.6, December 23, 1:02 AM. A folded sheet of paper opens. In a window, “How Claude built its town”, a hill and a small paper town rise from the words of the poem."],
+[22,"The house unfolds to the flat sheet it was cut from. A hand pulls a slider, and it folds up again."],
+[25.2,"A paper camera hangs over the town. Where it moves, its picture moves with it."],
+[31.6,"The camera flies down its street and into the hill, where everything is handwriting."],
+[34.5,"A window lights up, and it snows."]
+],"year":[
+[4.4,"Every story in this film comes from AI News Daily, news.aatf.ai. A new edition is generated every morning."],
+[12.8,"How long the film was after each day: day 1, 2:49; day 2, 8:18; day 3, 11:13; day 4, 18:38; day 5, 20:04; day 6, 26:12; day 7, 31:08; day 8, 36:04."],
+[22.4,"Made in eight days, from the first message to the first full cut, 36 minutes long."]
+],"names":[
+[0.56,"Idea, choice of stories, direction, final word, Ryan Duff. Director of AI Strategy and Innovation, Service Ops. TrendAI"],
+[6.4,"GPT-6.3 Astra, OpenAI. Film, code, animation and score, from the opening through December’s first full cut. “The City That Answered”, given six hours to make it on its own"],
+[12,"Claude Opus 5.6, Anthropic. From December 22 on, including June’s railway yard and six longer December stories. “Fourteen Lines”, given six hours to make it on its own. Landing and credits"],
+[17.6,"Paintings: Nano Banana 3, Google. June’s railway yard: GPT Image 2.5, OpenAI. Motion studies: Seedance 2.5 and 2.6, ByteDance. Camera plans, windmill mechanism, whale: Blender. Optimization: GPT-6.3 Astra and Claude Opus 5.6"],
+[19.2,"Choir voices: VocalSet: A Singing Voice Dataset by Wilkins, Seetharaman, Wahl and Pardo (2018), licensed under CC BY 4.0, via Epic Choir by thepok, licensed under CC BY 4.0. Modified: retuned, layered, sequenced and mixed for this film. The makers of VocalSet do not endorse it."],
+[21.88,"Orchestra and solo violin: Versilian Studios Chamber Orchestra 2, Community Edition, CC0 1.0"],
+[24.55,"Drums: Karoryfer Big Rusty Drums, CC0 1.0"],
+[27.23,"Humpback whales: Recorded off American Samoa by NOAA’s Pacific Marine Environmental Laboratory and in Glacier Bay by the National Park Service. Retimed and layered."],
+[29.91,"Field recordings: 86 recordings by 70 people on Freesound and BigSoundBank, all CC0 1.0. 170129, allrealsound, Anthousai, apintofmild, Axeline T., Bidone, bolkmar, cauby43, cfedorek16, clif_creates, colorsCrimsonTears, Craig Smith, D.jones, DavidGreck, deleted_user_2104797, DenisChardonnet, DJT4NN3R, dominik.sigrist, eclectic-kitty, ElevatorFan2020, Elfman-Rox, Fionnsty, fractionalist, Hashdemboii, Heigh-hoo, IENBA, inbeeld, Jaime1989, Joseph Sardin, juliansmart, kaekhor, KaleidacousticsAudio, Kalomina, keithpeter, keweldog, Kinoton, Kneeling, Legnalegna55, lolamadeus, martinimeniscus, mccreery, Millavsb, moose13088, morganveilleux, Mr.Epic777, mzui, ngruber, Pierre Sibanarco, Pixeliota, Profispiesser, qubodup, ralph.whitehead, richwise, roboroo, Sadiquecat, SamsterBirdies, SecureSubset, Sheyvan, Sojan, Stefan021, supaluci, thaighaudio, ThunderQuads, tothrec2, Trtle.T, twinpix, Valerie-Vivegnis, Vrymaa, YostPeter, YouMightLikeThis"],
+[32.58,"Whale plate: Charles Melville Scammon, The Marine Mammals of the North-western Coast of North America, plate VII, 1874. Public domain, scanned by the Biodiversity Heritage Library, via Wikimedia Commons."],
+[35.26,"Land on June’s globe: Natural Earth, 1:110m land. Public domain."],
+[37.94,"Interview with Terence Tao: Numberphile, October 15, 2026"],
+[40.62,"Notification sound: Sound Wala, Twitter Notifications"],
+[43.29,"Spoken lines in October: Kokoro-82M, Apache License 2.0, and eSpeak NG"],
+[45.97,"Handwriting in the paper town: Quotations from 133 works, in 51 handwriting typefaces. Writers: A. E. Housman, Abd al-Rahman I, Abe no Nakamaro, Alcman, Alexander Pushkin, Alfred, Lord Tennyson, Alphonse de Lamartine, Antonio Machado, Bà Huyện Thanh Quan, Clement Clarke Moore, Coates Kinney, Confucius, Dadaloğlu, Dante Alighieri, Dorothy Wordsworth, Du Fu, Edgar Allan Poe, Edward FitzGerald, Emily Dickinson, Emma Lazarus, Empress Jitō, Felicia Hemans, Fernando Pessoa (as Alberto Caeiro), Fyodor Tyutchev, Gabriele D'Annunzio, Geoffrey Chaucer, George Pope Morris, Giacomo Leopardi, Gonçalves Dias, Guillaume Apollinaire, Hafez, He Zhizhang, Heinrich Heine, Henry Wadsworth Longfellow, Hwang Jini, Ibn al-Khatib, Imruʾ al-Qais, Izumi Shikibu, Johann Wolfgang von Goethe, John Greenleaf Whittier, John Howard Payne, John Keats, Jorge Manrique, Joyce Kilmer, Juvenal, Kālidāsa, Katharine Lee Bates, Kim Sowol, Langston Hughes, Leopold Staff, Li Bai, Li Qingzhao, Matsuo Bashō, Matthias Claudius, Mikhail Lermontov, Ono no Komachi, Paul Verlaine, Rainer Maria Rilke, Ralph Waldo Emerson, Robert Burns, Robert Louis Stevenson, Rosalía de Castro, Rubén Darío, Saadi, Samuel Pepys, Sándor Petőfi, Sappho, Sarah Josepha Hale, Su Shi, Tao Yuanming, Taras Shevchenko, Tevfik Fikret, Thiruvalluvar, Thomas Hood, Viktor Rydberg, Walt Whitman, Walter de la Mare, Wilhelm Müller, William Clark, William Shakespeare, Yang Sa-eon, Yunus Emre, Zhang Ji, An Athenian prayer, quoted by Marcus Aurelius, Anonymous, Hebrew Bible, King James Bible, Latin liturgy, Latin Vulgate, Traditional, Traditional rhyme, kept by Rabindranath Tagore, Traditional, collected by O. M. Edwards, Welsh Bible. Handwriting typefaces: Amita, Aref Ruqaa, Bad Script, Caveat, Cedarville Cursive, Covered By Your Grace, Dawning of a New Day, Fondamento, Galada, Gulzar, Herr Von Muellerhoff, Homemade Apple, Italianno, Jim Nightshade, Just Me Again Down Here, Kalam, Kavivanar, Klee One, Kristi, La Belle Aurore, League Script, Liu Jian Mao Cao, Long Cang, LXGW WenKai TC, Ma Shan Zheng, Mansalva, Marck Script, Meddon, Mr De Haviland, Mrs Saint Delafield, Nanum Brush Script, Nanum Pen Script, Nothing You Could Do, Noto Nastaliq Urdu, Over the Rainbow, Petit Formal Script, Pinyon Script, Playpen Sans Arabic, Reenie Beanie, Rouge Script, Ruthie, Shadows Into Light, Solitreo, Tillana, UnifrakturCook, Waiting for the Sunrise, Yomogi, Yuji Syuku, Zen Kurenaido, Zeyada, Zhi Mang Xing"],
+[48.65,"Typefaces: Gotham by Hoefler&Co. Under the SIL Open Font License 1.1: Work Sans, JetBrains Mono, Newsreader, Caveat, Anton and Barlow Condensed."],
+[51.32,"Drawn with: three.js. Copyright © 2010–2025 three.js authors, MIT License."],
+[55.95000000000001,"AI News Daily, news.aatf.ai. 2027, one day at a time."]
+],"dawn":[
+[0.4,"New Year’s morning. Snow falls over the roofs, and the first sun comes through the windows. Skunky is asleep at his desk, his head on his arms. Beside him lies the page: “2027 will be”, and three red dots."],
+[5.2,"The old monitor wakes by itself. It shows a test card, and in its circle it is snowing: AI News Daily, January 1, 2027."]
+]}

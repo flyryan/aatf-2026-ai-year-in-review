@@ -33,8 +33,8 @@ export const yardCues={from:onDesk(6.75),bar,stroke:.225,last:24.6,speed:2*Math.
   lamp:bar+7.2,steam:26,to:27.32,still:21.1} as const
 export const windowOffset=june.seam-68
 export const events={
-  toggle:4.9,flow:5.05,ready:7.55,miss:71.12,pull:72.38,reveal:74.68,
-  seat:(i:number)=>75.12+.306*i,patch:84.56,latch:(i:number)=>84.48+i*3.36/36,
+  toggle:4.9,flow:5.05,ready:7.55,miss:71.12,again:72.22,pull:72.38,reveal:74.68,
+  seat:(i:number)=>75.12+.306*i,call:84.56,
   decoded:[115.60,116.59,117.58,118.75],travel:.72,snow:119.72
 } as const
 
@@ -65,3 +65,13 @@ export function stitchAt(t:number){
   return {i,phase,count,depth:Math.sin(Math.PI*phase)**2,
     run:i+ease(.73,1,phase),raised:ease(cues.release,cues.release+.42,t)}
 }
+
+// June 22. Each attack lands sooner after the last. The gaps shrink by a tenth,
+// from .94 s to .05 s, and the last one lands as the globe turns into the wheel.
+export const landings=[81.3]
+for(let gap=.94;gap>.05;gap*=.8994889)landings.push(landings.at(-1)!+gap)
+// From 86.6 on a second attack follows between every two, off the beat.
+export const waves=landings.flatMap((at,i)=>{
+  const wave={at,beat:true,span:.92-.42*i/(landings.length-1)}
+  return at<86.6?[wave]:[wave,{...wave,at:at+((landings[i+1]??at+.04)-at)/2,beat:false}]
+})

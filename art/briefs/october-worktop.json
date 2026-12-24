@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-image-2.5-sunburst",
+  "prompt": "Use: a flat texture for a hand-inked, softly painted 2D animated film. It will be mapped onto a sloping desk top in perspective, so the view must be exactly from above.\n\nView: strictly orthographic top-down view, camera pointing straight down, no perspective, no vanishing point, no visible front or side faces of the desk. The desk top fills the whole frame edge to edge.\n\nStyle: match the reference painting exactly: rich hand-painted wood with visible grain, crisp dark ink outlines of even weight, soft cel-painted shading, warm brown and brass colors. Even, neutral, soft light across the whole surface. No lamp, no pool of light, no strong cast shadows.\n\nSubject: the writing surface of an old oak library desk. A carved dark wood border (#4a2c1b) runs around all four edges, with small brass corner plates. The inside is honey-brown oak (#8a5a34).\n\nObjects lying on it, all seen exactly from above:\n- In the center: one large open bound notebook, lying straight and parallel to the frame. Its two cream pages (#f6e8c8) are COMPLETELY BLANK, no lines, no writing. The notebook spans from 27% to 73% of the frame width and from 20% to 84% of the frame height. A thin burgundy cover edge shows around the pages. The spine fold is exactly in the center of the frame.\n- At the far left: a white coffee cup on a saucer, half empty, seen from above, and three crumpled balls of cream paper below it.\n- At the lower right: a pair of round brass spectacles, folded, and a worn eraser.\n- At the upper left corner: two closed old books stacked slightly askew, plain covers without text.\n- The upper right corner stays empty, only bare wood.\n\nDo not include: any text, letters, numbers, symbols, logos, watermark, hands, people, lamp, candle, light glow, window, floor.",
+  "refs": [
+    "public/october/desk.webp"
+  ],
+  "size": "2048x1056",
+  "quality": "high",
+  "transparent": false
+}

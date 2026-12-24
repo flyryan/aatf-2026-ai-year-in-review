@@ -500,14 +500,19 @@
     "key": "math-relief",
     "month": 10,
     "date": "2026-10-08",
-    "title": "Three answers to problems Jörg Neunhäuserer had spent years on",
-    "detail": "The mathematician recognized three of his own research problems in the release. On October 8, he wrote that he felt relieved. His intuition had been right on all three. He also worried about what readers could learn from the way AI wrote mathematics.",
-    "source": "https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228",
-    "sourceLabel": "Neunhäuserer’s response, October 8",
+    "title": "Mathematicians found problems they had worked on for years already solved",
+    "detail": "OpenAI’s release on October 6 answered questions that mathematicians were still working on. “I am paralysed. Tomorrow, we will find a way forward,” wrote Fields medalist Hugo Duminil-Copin. Tristan Humbert heard from a colleague that OpenAI had announced a proof of Katok’s entropy conjecture, the subject of his PhD. Others felt differently. Jörg Neunhäuserer had spent years on three of the problems. On October 8 he wrote that he was “rather relieved” and a little proud that his intuition had been right on all three.",
+    "source": "https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/",
+    "sourceLabel": "Mathematicians’ reactions, collected from October 8",
     "confidence": "primary",
     "tier": 1,
-    "archive": "https://news.aatf.ai/?date=2026-10-09&category=social#item-95b9e2b063c8",
+    "archive": "https://news.aatf.ai/?date=2026-10-11&category=news#item-e05500a08ed6",
+    "archives": [
+      "https://news.aatf.ai/?date=2026-10-09&category=social#item-95b9e2b063c8"
+    ],
     "links": {
+      "Neunhäuserer’s response, October 8": "https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228",
+      "The Decoder on the reactions": "https://the-decoder.com/how-much-beauty-have-we-lost-mathematicians-react-with-shock-and-disgust-as-openai-bulldozes-their-field/",
       "Results 146, 148 and 153": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/CONTENTS.md"
     }
   },

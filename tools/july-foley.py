@@ -359,14 +359,15 @@ def globe(s):
         pan = -0.66 * np.cos(panel["octants"] * tau / 8)
         s.gust(at + 0.31, -30.8, (0, pan), 1.31 - 0.04 * i, (300, 5800))
         s.gleam(at - 0.09, 1.07, -35.6, (0, pan), (78, 81, 83, 86)[i % 4], 0.29)
-    s.gleam(52, 2.97, -30.4, (0.38, -0.1), 78, 0.14)
-    s.ring(55.35, 88, -26.6, 0.15, 1.17, True)
+    # The finished grid stands in this light until the window opens.
+    s.gleam(52, 4.27, -30.4, (0.38, -0.1), 78, 0.14)
+    s.ring(56.65, 88, -26.6, 0.15, 1.17, True)
 
 
 def petition(s):
     # The window light gives way to paper in the air. Keep the pen dry
     # and close, six rows of signatures followed by a single long stroke.
-    for i, at in enumerate((54.76, 55.58, 56.44)):
+    for i, at in enumerate((56.0, 56.82, 57.66)):
         right = (1, -1, 1)[i] * 0.5
         s.add(
             at,
@@ -381,23 +382,23 @@ def petition(s):
     # Play different portions of the ink nib as each hand crosses the
     # page. The pressure lifts at the end of the animated initials.
     tip = sample("sign",band=(360,5860))
-    t = seconds(.245)
+    t = seconds(.23)
     for i in range(18):
         row,col = divmod(i,3)
-        start = 57.81+row*.527+col*.152
+        start = 58.92+row*.42+col*.122
         rate = .92 + .052*((i*5)%7)
         offset = (.148+(i*1.113)%1.605)*sr
         x = np.interp(offset+t*rate*sr,np.arange(len(tip)),tip)
-        bends = np.sin(tau*(3+i%4)*t/.245+.43*i)
+        bends = np.sin(tau*(3+i%4)*t/.23+.43*i)
         motion = .69+.31*bends
         side = -.02+.17*col
         s.add(start,x*motion,-32+.23*row,(side,side+.093),.014,.027,.041)
     # Keep the underline continuous, with a little body in the page.
-    t = seconds(1.42)
+    t = seconds(1.29)
     grain = sample("sign",.81,.16,1.397,(726,4180))[:len(t)]
     slide = .33*s.air(t, 981, 4978) + .21*s.air(t, 360, 740)
     line = grain/level(grain)+slide
-    s.add(61.37,line,-31.2,(-.1,.34),.21,.24,.074)
+    s.add(61.5,line,-31.2,(-.1,.34),.21,.24,.074)
     s.add(62.21, sample("sheet", -0.71, band=(160, 5400)), -28.7, (0.37, -0.44), 0.21, 0.42)
     s.ring(63.34, 88, -28.7, 0.28, 1.24, True)
     s.ring(63.35, 88, -26.7, 0.28, 0.93)
@@ -494,7 +495,7 @@ def puzzle(s):
     # Wind moves across the glass as the landscape comes into focus.
     s.gleam(78.44, 1.55, -29.2, (0.28, 0.09), 81, 5)
     s.gust(79.44, -25, (0.33, -0.17), 0.61, (185, 3100))
-    # The train moves back into the hills. Keep the last rush of air
+    # The train pulls away over the viaduct. Keep the last rush of air
     # with the red plane, leaving the final piano decay free.
     for i, at in enumerate((79.81, 80.31, 80.87, 81.36)):
         sign = 1 if i % 2 else -1
@@ -507,7 +508,7 @@ def soundtrack(base):
     x = np.arange(len(base)) / sr - 2
     base *= np.interp(
         x,
-        [0, 6, 7, 13.5, 15, 20, 26, 29, 32, 32.91, 33.4, 54.69, 55, 64, 70, 76, 79, 82],
+        [0, 6, 7, 13.5, 15, 20, 26, 29, 32, 32.91, 33.4, 55.99, 56.3, 64, 70, 76, 79, 82],
         [
             1,
             1,
@@ -563,9 +564,9 @@ def verify(music, fx):
         ("screen", 49.98, 0.47),
         *(("glass", at, 0.26) for at in contacts),
         ("signals", armillary["firstDownloadBeat"] * beat, 1.75),
-        ("letter", 56.1, 1.57),
-        ("signatures", 57.8, 3.1),
-        ("underline", 61.4, 1.2),
+        ("letter", 57.3, 1.57),
+        ("signatures", 58.9, 2.5),
+        ("underline", 61.5, 1.1),
         ("original circuit", 64, 1.29),
         ("new circuit", 65.64, 1.06),
         ("pins", 66.79, 1.2),

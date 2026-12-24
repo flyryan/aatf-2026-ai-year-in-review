@@ -16,7 +16,7 @@ function carriage(w:number,h:number,t:number){
 }
 export const needle=(w:number,h:number,t:number)=>at(carriage(w,h,t),407*u,254*u)
 
-function gauge(c:C,t:number,position:number){
+export function gauge(c:C,t:number,position:number){
   c.save();c.translate(407,254)
   spot(c,-7,12,78,52,'#0a080fee','#040712cb','#09071000')
   c.transform(.95,.19,-.27,.83,0,0)

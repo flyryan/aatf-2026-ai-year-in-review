@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 
 const comps=['skyline','crowd','observatory','archive','investigation','terminal','partners','letter','turbine','passage']
-const sets=['waterfront','stadium','locker','strongroom','door-front','door-back','console','rotunda','rooftops','foundry','highlands']
+const sets=['waterfront','stadium','locker','strongroom','door-front','door-back','console','rotunda','rooftops','foundry']
 const cels=['passenger','armillary','marquee']
 const requested=process.argv.slice(2)
 const masters=[]

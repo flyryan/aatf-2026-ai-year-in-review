@@ -48,7 +48,7 @@ export class September{
     const water=[a.river,a.wharf,a.belfry],flight=[...water,a.whale,a.updraft],clouds=[a.updraft,a.sorting]
     const actor=[a.witness,a.portrait,a.coat,a.paw]
     const entries=[[...water,a.balustrade],flight,clouds,[a.board,a.plaster],[a.folio],
-      [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.studio,p['studio-phone'],p.desk,p.stock,p.crest],
+      [a.stack,a.dome,a.emissary,p.head,p.tail,p.torso,p.arm,p.studio,p['studio-phone'],p.desk,p.stock,p.crest,p.trendai],
       [a.monitor,a.saloon,a.magnetic],[a.cab],[a.tower],[a.cage,a.emissary],[a.school],[a.school],[a.school],
       [a.transcriptase,a.accessory],[a.council],[a.registry],[a.kitchen,a.android,a.grocer],[a.vellum],[a.city,a.ward],[a.city,a.ward,a.nightwatch]]
     // Replace August's window view while the patient's last line is still

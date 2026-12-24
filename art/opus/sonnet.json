@@ -4,6 +4,7 @@
  "beatsPerBar": 4,
  "bars": 35,
  "duration": 56,
+ "prelude": 1.6,
  "syllables": 140,
  "credit": "Claude Opus 5.6 was given 6 hours to make this sequence on its own.",
  "lines": [

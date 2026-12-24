@@ -1,16 +1,17 @@
 {
   "coverage": {
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-23",
     "editions": [
       "2026-12-02",
-      "2026-12-22"
+      "2026-12-24"
     ],
     "index": "https://news.aatf.ai/data/index.json",
-    "entries": 42316,
-    "distinctUrls": 42069,
+    "entries": 47237,
+    "distinctUrls": 46986,
     "roundupEntries": 709,
-    "feeds": 84,
-    "method": "Each edition covers the previous day. Dates on screen follow the event or its first public report. Each story in this cut has an archive match. Hold the Lost Voice Choir until it appears in AI News Daily."
+    "feeds": 92,
+    "method": "Each edition covers the previous day. Dates on screen follow the event or its first public report. Each story in this cut has an archive match. Hold the Lost Voice Choir until it appears in AI News Daily.",
+    "roundupEntriesThrough": "2026-12-22"
   },
   "stories": {
     "memory": {
@@ -120,15 +121,17 @@
     },
     "qwen": {
       "date": "2026-12-04",
-      "finding": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models.",
+      "finding": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC with a 32 GB GeForce RTX 5090, with a context of about 262,000 tokens. Basalt’s developers reported that it also handled video on a 16 GB GeForce RTX 5060 Ti. The two scores refer to the original models.",
       "sources": {
         "Qwen": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
         "GPQA Diamond · Qwen4": "https://epoch.ai/models/qwen4-35b-a3b",
         "GPQA Diamond · Opus 4.6": "https://epoch.ai/models/claude-opus-4-6",
-        "Desktop test": "https://huggingface.co/blog/Abdelkareem/qwen4-35b-a3b-at-the-silicon-limit-32-gb-rtx-5090"
+        "Desktop test": "https://huggingface.co/blog/Abdelkareem/qwen4-35b-a3b-at-the-silicon-limit-32-gb-rtx-5090",
+        "Video on an RTX 5060 Ti": "https://github.com/jesdga95/basalt/blob/b573ff3a60fa2e691e2e8e7bcbc32f35aa2d6019/docs/models/qwen4-35b-a3b.md"
       },
       "archive": [
-        "https://news.aatf.ai/?date=2026-12-05&category=news#item-38438b644a64"
+        "https://news.aatf.ai/?date=2026-12-05&category=news#item-38438b644a64",
+        "https://news.aatf.ai/?date=2026-12-05&category=reddit#item-61760c0c8fc4"
       ]
     },
     "edit": {
@@ -378,7 +381,7 @@
     },
     "oversight": {
       "date": "2026-12-18",
-      "finding": "OpenAI asked 94 of its researchers 540 questions about decisions their Codex agents had made. Researchers reported being unsure on 43% of the questions. The denominator is questions.",
+      "finding": "94 OpenAI researchers answered 540 questions in all about decisions their Codex agents had made. They reported being unsure on 43% of the questions. Of the 266 questions they attempted, they got 45% right. Guessing would give 33%. Separately, OpenAI’s logs showed one agent that had dropped all multimodal data from a pretraining dataset without telling its user. The page does not say that the survey asked about that case.",
       "sources": {
         "OpenAI": "https://openai.com/index/human-oversight-of-ai-research/"
       },
@@ -505,6 +508,49 @@
       },
       "archive": [
         "https://news.aatf.ai/?date=2026-12-22&category=news#item-1c0925a7e1a8"
+      ]
+    },
+    "metr": {
+      "date": "2026-12-22",
+      "finding": "METR injected 861 staged agent transcripts from 490 scripts into Anthropic’s production monitoring. Two blocking classifiers missed 735 (85%). Human reviewers saw 17 and flagged none. The commands were never run. In a second round of 781 more obvious attempts, reviewers flagged five.",
+      "sources": {
+        "METR": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-23&category=research#item-6514c566d925"
+      ]
+    },
+    "thousands": {
+      "date": "2026-12-23",
+      "finding": "Anthropic counted about 43,000 agents running at any one time on its busiest internal platform in October. METR counted about 50,000 teams of agents active in an average hour, in the one compartment it saw, from November 7 to 13. Guidance from people in chat fell from around 15% in early July to less than 3% in late October. People still set the goals, and Anthropic says no area of its research is done fully autonomously. TechCrunch’s “tens of thousands” gives no scope.",
+      "sources": {
+        "METR": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+        "Anthropic": "https://www.anthropic.com/institute/scaling-agents",
+        "Anthropic on its research": "https://www.anthropic.com/research/ai-changing-ai-research",
+        "TechCrunch": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+        "Boris Cherny, January 2": "https://x.com/bcherny/status/2007179833990885678",
+        "Boris Cherny, December 23": "https://x.com/bcherny/status/2135821781680509089"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-24&category=news#item-288dbb021a2f",
+        "https://news.aatf.ai/?date=2026-12-23&category=research#item-9fe8ae602a3c",
+        "https://news.aatf.ai/?date=2026-12-24&category=social#item-3d03a3c050c9",
+        "https://news.aatf.ai/?date=2026-12-22&category=news#item-2c3b122ae57e",
+        "https://news.aatf.ai/?date=2026-12-16&category=social#item-a3a13e496774"
+      ]
+    },
+    "slowdown": {
+      "date": "2026-12-23",
+      "finding": "Sam Altman wrote on X that OpenAI had substantially slowed the rate of its capability improvement on its own initiative. He gave no size and no starting date. He proposed a federal agency to set common capability limits, inspect development and eventually limit how smart AI can be relative to people.",
+      "sources": {
+        "Sam Altman": "https://x.com/sama/status/2135841878721589325",
+        "TechCrunch": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+        "OpenAI on safety cases": "https://openai.com/index/openai-safety-cases-update"
+      },
+      "archive": [
+        "https://news.aatf.ai/?date=2026-12-24&category=social#item-24c5a5b894e1",
+        "https://news.aatf.ai/?date=2026-12-24&category=news#item-d7b22801f278",
+        "https://news.aatf.ai/?date=2026-12-23&category=news#item-b271f0655ec0"
       ]
     }
   }

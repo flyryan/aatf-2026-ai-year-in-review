@@ -7,7 +7,7 @@ import {june} from '../june/timing.ts'
 import {signals,signalView} from '../june/signals.ts'
 import {caption as juneCaption} from '../june/captions.ts'
 import {julyArt,type JulyArt} from './art.ts'
-import {july} from './timing.ts'
+import {july,leaving} from './timing.ts'
 import {caption} from './captions.ts'
 import {broadcast,departure,express,trainPose} from './express.ts'
 import {highPoint,stadium} from './final.ts'
@@ -16,7 +16,8 @@ import {prepareVault,releaseVault} from './vault.ts'
 import {hall,outOfHall,prepareBrass,releaseBrass} from './armillary.ts'
 import {city,ballparkAt,inkAt} from './letter.ts'
 import {silicon,contactAt,waferAt} from './chip.ts'
-import {launch,pivot,returnTrip} from './return.ts'
+import {pivot,returnTrip} from './return.ts'
+import {launch} from './flock.ts'
 import {reveal} from './frame.ts'
 
 export class July{
@@ -47,17 +48,19 @@ export class July{
     mark(34,[...archive,a.console])
     scene(july.start+49,[...archive,a.console,...light],streaming?()=>{prepareBrass(a.armillary)}:undefined)
     mark(51.55,light)
-    mark(54,[...light,a.rooftops])
-    mark(57,[a.rooftops])
+    mark(55.3,[...light,a.rooftops])
+    mark(58.3,[a.rooftops])
     mark(62.4,[a.rooftops,a.foundry])
     mark(65,[a.foundry])
     mark(69.8,[a.foundry,...game])
     mark(72,game)
-    scene(july.start+77.5,[...game,a.highlands,a.passenger],launch)
+    scene(july.start+77.5,[...game,a.causeway,a.passenger],launch)
     this.warm=ahead([
       [0,15,...train],[6.4,15,a.marquee],[13,29,...pitch],
-      [27,51.55,...archive],[34,51.55,a.console],[49,57,a.rotunda],[54,65,a.rooftops],[62.4,72,a.foundry],
-      [69.8,july.end,...game],[77.5,july.end,a.highlands,a.passenger]
+      [27,51.55,...archive],[34,51.55,a.console],[49,58.3,a.rotunda],[55.3,65,a.rooftops],[62.4,72,a.foundry],
+      [69.8,july.end,...game],[77.5,july.end,a.passenger],
+      // August opens on the same painting, without a second copy of it.
+      [77.5,july.end+7.03,a.causeway]
     ])
   }
   resize(w:number,h:number){this.previous.resize(w,h)}
@@ -66,11 +69,6 @@ export class July{
   get character(){return this.a.character}
   get playset(){return this.previous.playset}
   get windowSeat(){return this.a.passenger}
-  // Continue the same camera, train and flight past the last July caption.
-  landscape(t:number,window=true){
-    const {width,height}=this.canvas
-    returnTrip(this.c,width,height,july.end+t,false,this.a,window)
-  }
   private layer(w:number,h:number){
     if(this.second?.canvas.width!==w||this.second.canvas.height!==h)this.second=sheet(w,h)
     this.second.clearRect(0,0,w,h)
@@ -123,12 +121,12 @@ export class July{
       }
       return
     }
-    if(t<(low?56:56.81)){
+    if(t<(low?july.letter:leaving[1])){
       hall(c,w,h,t,low,this.a)
-      if(!low&&t>=54.34){
+      if(!low&&t>=leaving[0]){
         const next=this.layer(w,h)
         city(next,w,h,t,false,this.a)
-        const u=ease(54.34,56.81,t)
+        const u=ease(...leaving,t)
         const [x,y]=outOfHall(w,h,t),[x1,y1]=ballparkAt(w,h,t)
         reveal(c,next,mix(x,x1,u),mix(y,y1,u),u**1.42,.27)
       }
@@ -161,7 +159,7 @@ export class July{
   frameAt(time:number,low=false){
     const t=time-july.start
     if(t<13||t>52)releaseVault()
-    if(t<27||t>57)releaseBrass()
+    if(t<27||t>58.3)releaseBrass()
     if(t<0||(!low&&t===0)){this.previous.frameAt(time,low);return}
     const {width:w,height:h}=this.canvas,c=this.c
     c.save()

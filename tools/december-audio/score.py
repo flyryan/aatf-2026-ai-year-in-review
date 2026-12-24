@@ -22,7 +22,14 @@ from chorale import line
 names, tune = score((assets/'Wake.abc').read_text(), 116)
 names[41:41] = [None]*38
 tune = [n if n.q < 41*4 else n._replace(q=n.q+38*4) for n in tune]
-takes = dict(Rise=(4,41), Relay=(79,118), Flight=(118,154))
+takes = dict(Rise=(4,41), Relay=(79,118), Answer=(93,98), Flight=(118,154), Carry=(118,154))
+# Relay's players count these four bars in silence. Answer plays them, because
+# Lyria's tune finds its way home there. Every other note stays as it was.
+rests = dict(Relay=(94,98))
+# Carry is Flight once more. The players stop at the end of the galaxies and
+# leave the hall ringing for onward.py. They count the four bars after that in
+# silence, so every note before them is the same as in Flight.
+last_bar = dict(Carry=150)
 # Six scenes were held longer after the parts were written. The players read
 # the desk part named here, so an added bar keeps the colour of its scene.
 part = [*range(28), 28,29,28,29,30, *range(31,86),
@@ -41,8 +48,13 @@ class Section(Pit):
         self.rng = np.random.default_rng(2612+first)
         self.last = {}
         self.shift = 0
+        self.until = np.inf
+        self.rests = (np.inf,np.inf)
 
     def play(self, q, *args, **kw):
+        at = q+self.shift
+        if at >= self.until or self.rests[0] <= at < self.rests[1]:
+            return
         super().play(q-self.first*4+self.shift, *args, **kw)
 
 
@@ -209,6 +221,92 @@ def techno(p, notes):
                 p.play(q+late, saw([n+12],length*.7,2600), level, (-.55,.55)[k], .8)
 
 
+def answer(p):
+    """94 to 97. The machine has played the first half of its tune three times.
+    Here is the half it left out, from the same February cylinder. It comes
+    home on the D at 96, when the last towers light up."""
+    notes = json.loads(subprocess.check_output([
+        'node','--experimental-strip-types','-e',
+        'import {score} from "./src/february/boxMechanism.ts"; console.log(JSON.stringify(score))'
+    ],cwd=root))
+    home = 4*96
+    # The tune starts a sixteenth before the bar, with the machine's own voice.
+    # The players join in and have it to themselves by the end.
+    tune = [(4*94+(t-4)*2,n,2*d) for t,n,d in notes if n>=50 and t>=3.875]
+    assert len(tune) == 10 and tune[0][0] == 4*94-.25
+    for i,(q,n,length) in enumerate(tune):
+        u = i/9
+        p.play(q, saw([n,n+12],length*beat*.94,5200-2100*u), -17-3*u, .04, .45)
+        for late,level,side in ((.75,-27,-.55),(1.5,-33,.55)):
+            if q+late < home-.5:
+                p.play(q+late, saw([n+12],length*beat*.7,2600), level-3*u, side, .8)
+        close = i and abs(n-tune[i-1][1]) <= 4
+        for name,offset,level in (('violin',0,-28),('oboe',0,-31.5),('viola',0,-32)):
+            p.note(name,q,n+offset,level+4.5*u**.8,length*.98,release=min(.22,length*.16),
+                   slur=bool(close),space=.8,glide=-4 if close else 0,slope=.8)
+        p.note('harp',q,n+12,-33+4*u,1.5,seat=.35,space=.7)
+
+    # Under it the February bass, one step below home, then two fifths.
+    for q,n,beats,chord in ((376,37,3.9,(57,61,64,67)),(380,40,1.95,(55,59,62,64)),(382,33,1.95,(55,59,62,67))):
+        u = (q-376)/8
+        p.note('bass',q,n,-31+3*u,beats,slope=2,space=.7)
+        p.note('cello',q,n+12,-31+3*u,beats,slope=2.5,space=.72)
+        p.note('felt',q,n+12,-29,beats,release=.3,space=.4)
+        for name,key,seat in zip(('horn-p','viola','violin-p','violin-p'),chord,(-.21,-.05,-.3,-.45)):
+            p.note(name,q,key,-40+5*u,beats,seat=seat,slope=2.5,space=.82,lean=.01)
+    # The suspended fourth lets go just before the bar.
+    p.note('viola',383,61,-34,.95,slope=2,seat=.02,space=.8)
+
+    # The drum machine walks along for two bars and gets quieter.
+    for i in range(8):
+        p.play(376+i, kick(), -13.5-.9*i, .02, .16)
+        p.play(376.5+i, hat(p.rng,.1), -30-.8*i, -.2, .3)
+    for i in range(16):
+        if i%4:
+            p.play(376+i/2 if i<8 else 378+i/4, saw([(37,37,40,33)[min(3,i//4)]+12],beat*.2,560,voices=2), -25-.4*i, 0., .15)
+    # The towers' own pulse begins under the last of it.
+    for k in range(16):
+        p.note('viola-sp',380+.25*k,((64,67,71,67) if k<8 else (62,64,69,64))[k%4],-43.5+.8*k,.26,release=.07,lean=.004*(k%2))
+    for k in range(3):
+        timpani(p,383+k/3,45,-37+2.5*k,k,True)
+    p.drum('susCymb1-cresc-Short_v1',home-1.21,-35,pitch=-.33,seat=.254,damping=3.1,space=.887)
+
+    # Home. The tune rests on its D and the whole city stands under it.
+    for name,key,level,beats in (('violin',74,-26.5,3.9),('violin-p',86,-33,3.9),('oboe',74,-32,3.4),
+                                 ('viola',62,-27.5,3.9),('viola-p',66,-31,3.9),('horn',57,-32,3.9),
+                                 ('trombone',50,-35,3.6),('cello',45,-29,3.9),('bass',38,-27,3.9),('tuba',38,-33,3)):
+        p.note(name,home,key,level,beats,slope=-1.5,space=.84)
+    for octave in (26,38,50):
+        p.note('piano',home,octave,-29,3.9,release=.4,space=.6)
+    p.play(home, saw([62,74],beat*2.4,2300), -24.5, .04, .7)
+    p.drum('BDrumNewhit_v7_rr1_Sum',home,-24.5,pitch=-2.2,seat=.04,space=.65,damping=.96)
+    hand(p,home,'foot',-27,10,.044,1,.32,.002)
+    timpani(p,home,38,-26.5,1)
+    p.drum('cymbal-crash1_mp_rr1',home,-39,pitch=-.6,seat=-.21,damping=2.45,space=.835)
+    for k,n in enumerate((50,57,62,66,69,74,78,81)):
+        p.note('harp',home+.25*k,n,-29-.35*abs(4-k),1.7,seat=.35,space=.69)
+    # Now the towers have a tune of their own. It is made of the same notes.
+    climb = ((0,62,1.5),(1.5,64,.5),(2,66,1),(3,69,.75),(3.75,74,1.75))
+    for i,(q,n,length) in enumerate(climb):
+        for name,offset,level in (('horn-f',-12,-31),('cello',-12,-28.5),('clarinet',0,-34)):
+            p.note(name,home+q,n+offset,level+.5*i,length*.98,release=.12,slur=i>0,space=.82,slope=1)
+    for q,n,length in ((4,78,2),(6,76,1),(7,74,1)):
+        for name,offset,level in (('violin',0,-27),('viola',-12,-30),('flute',0,-34)):
+            p.note(name,home+q,n+offset,level,length*.98,release=.16,slur=q>4,space=.82,slope=-.5)
+    for name,key,level in (('bass',42,-29.5),('cello',54,-31),('horn-p',57,-34),('viola-p',62,-33),('violin-p',69,-34)):
+        p.note(name,home+4,key,level,3.86,slope=.6,space=.8)
+    for b,pattern in ((0,(50,57,62,57,66,57,62,57)),(4,(42,54,57,54,62,54,57,54))):
+        for k,n in enumerate(pattern):
+            p.note('cello-sp',home+b+.5*k,n,-29.5+(1,-4,-3,.3,-2.7,-3.8,.65,-3)[k],.48,release=.117,lean=.004*(k%2))
+            if k%2:
+                p.note('viola-sp',home+b+.5*k,n+12,-34,.42,release=.1,lean=-.01)
+    for q,part_of,level in ((1.5,'foot',-27),(3,'foot',-28.5),(4,'foot',-26.5),(5.5,'foot',-28),(7,'foot',-28)):
+        hand(p,home+q,part_of,level,7,.026,int(2*q),.29,.005)
+    for q in (1,3,5,7):
+        hand(p,home+q,'upper' if q%4==1 else 'lower',-30.5,5,-.18 if q%4==1 else .12,q,.41,p.rng.normal(.006,.004),space=.57)
+    p.drum('BDrumNewhit_v3_rr2_Sum',home+4,-27,pitch=-2.1,seat=.04,space=.65,damping=.96)
+
+
 def drums(p,b,chord,db):
     if b in (31,32,86,87,88,89,94,104,111):
         return
@@ -294,6 +392,12 @@ def quicken(p,b,keys):
 def render(name):
     first,last = takes[name]
     p = Section(first,last)
+    p.until = 4*last_bar.get(name,np.inf)
+    p.rests = [4*b for b in rests.get(name,(np.inf,np.inf))]
+    if name=='Answer':
+        answer(p)
+        load.cache_clear()
+        return print_take(name,p.hall(level=.49))
     for n in range(first,last):
         b,keys,db = part[n],harmony[names[n]],weight[n]
         p.shift = 4*(n-b)

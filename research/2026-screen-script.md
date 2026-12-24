@@ -1,6 +1,6 @@
 # AATF’s 2026 AI Year in Review · Screen script
 
-Proposed uninterrupted runtime of 31:04. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
+Proposed uninterrupted runtime of 31:38. Each quotation is a proposed caption. The paragraph below it describes the picture. Use the source links for evidence and the full reading edition for context.
 
 Allow 0.8 seconds to settle in the November montage and 1.5 seconds elsewhere. After that, no caption requires more than 150 words per minute. Longer pauses, reading a source or trying an interaction extend the running time.
 
@@ -246,9 +246,9 @@ Gliders leave the gold emblem on the closed Zig volume and unfold into pages of 
 
 **06:14–06:23** · 9 seconds
 
-> Claude traced tens of thousands of training failures to one debug flag. Typically 2–3 days. Claude ~2 hours.
+> One debug flag crashed tens of thousands of training jobs. Debugging time: normally 2–3 days, Claude ~2 hours.
 
-Track the fault through the wiring to one brass switch. Flip it and let the lights come back on, row by row. Follow the last light to the train. *A relay snaps. Electronic keys and bass pick up where May left off.* [Jun 4 · Anthropic](https://www.anthropic.com/institute/recursive-self-improvement)
+Push in on a switchboard as every lamp turns red. Five switches go over and back while a small clock runs, and nothing changes. The sixth is the debug flag. The lamps come back column by column. Follow the last light to the train. *A relay snaps. Electronic keys and bass pick up where May left off.* [Jun 4 · Anthropic](https://www.anthropic.com/institute/recursive-self-improvement)
 
 **06:23–06:31** · 8 seconds
 
@@ -288,15 +288,15 @@ Let the waves settle into two glowing columns. Use one scale and a common baseli
 
 **07:23–07:33** · 10 seconds
 
-> Each AI agent trained one robot to insert pins. One pair took over 90 minutes. Eight pairs took about 40.
+> AI agents taught robots to insert pins without human intervention. 1 agent: 90+ min. 8 agents sharing code: ~40 min.
 
-One pin catches the rim of a hole. Pull back to show all eight stations working in parallel. Light travels between the arms as the agents share code. Each pin slides into place. *The pin taps the rim. Eight short notes follow the eight successful insertions.* [Jun 18 · arXiv](https://arxiv.org/html/2606.19980v1#S3.SS3)
+One pin misses its hole, then misses by less. Pull back to show eight stations, each with its own agent. Light travels along the rail as they share working code through Git, and the rail turns gold. Each pin slides into place. *The pin taps the rim. Eight short notes follow the eight successful insertions.* [Jun 18 · arXiv](https://arxiv.org/html/2606.19980v1#S3.SS3)
 
 **07:33–07:44** · 11 seconds
 
-> The US, UK, Canada, Australia and NZ warned that AI accelerates cyberattacks. Codex helped build a fuzzing lab in hours instead of weeks.
+> Cyber agencies in five countries warned: AI will transform cyberattacks within months. “Breaches will occur.” Their call to leaders: patch faster, prepare now.
 
-Turn a brass globe under five amber warning lights. Fit a curved shell of 37 glass tiles around it, one accepted patch at a time. *Sound a harp note as each capital lights up. Follow the glass panels around the globe, with a soft tap for each of the 37 patches and a firmer catch as the shield closes. Let the music fade before the sewing room.* [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
+Turn a brass globe in a dark room. Five countries light up in steady white, each with its name. One red arc crosses the sea and leaves a red point. More follow, faster and faster, until the globe’s ring becomes the wheel of the sewing machine. *Sound a harp note as each capital lights up. Every attack lands as a drum blow tuned to the strings, heavier the farther it has come. The blows close up and the music climbs with them, then stops without resolving as the sewing room appears.* [Jun 22 · gov.uk](https://www.ncsc.gov.uk/sites/default/files/2026-06/Five-Eyes-cyber-security-agencies-statement-ai-shift.pdf) · [Jun 22 · trailofbits.com](https://blog.trailofbits.com/2026/06/22/introducing-patch-the-planet/)
 
 **07:44–07:58** · 14 seconds
 
@@ -356,15 +356,15 @@ Let three paths lift off the pitch and weave together over the city. Their meeti
 
 The spark breaks the glass and opens the safe, exposing the test papers. Pan to the security team’s terminal. Keep the incident log and the request in view as Opus and Fable each refuse. The team runs GLM-5.2 on its own servers. Check off the decoded payloads, the mapped credentials and the rebuilt timeline. *Glass scatters across the floor. The wheel rattles and the bolts slide free. The door swings open and settles before the team types its request. Two low notes mark the refusals. A switch clicks and the opening melody returns an octave higher as the timeline fills in.* [Jul 21 · OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) · [Jul 16 · Hugging Face](https://huggingface.co/blog/security-incident-july-2026)
 
-**09:08–09:14** · 6 seconds
+**09:08–09:15.50** · 7.5 seconds
 
 > Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.
 
 Both models start with one square. GPT-3 keeps its single square. With each chime, Kimi K3’s grid grows right and down from the upper left. It reaches four squares across and four down as the globe sends light out around the world. *Each glass panel rings as it lights up. A rush of air follows the outgoing rays over the harp and violins.* [Jul 27 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3) · [Jul 16 · Moonshot AI](https://www.kimi.com/en/blog/kimi-k3)
 
-**09:14–09:22** · 8 seconds
+**09:15.50–09:22** · 6.5 seconds
 
-> Over 1,100 tech workers urged the US to help slow AI development if safeguards fell behind.
+> 1,100+ tech workers urged the US to help slow AI if needed.
 
 A single letter rises above the city. Lines of signatures fill the page while the city keeps moving. *Keep piano and cellos under the rustle of paper. Match the six rows of signatures and the underline to pencil strokes.* [Jul 28 · pacingthefrontier.com](https://www.pacingthefrontier.com/)
 
@@ -378,7 +378,7 @@ Follow a line of ink off the page into an illuminated circuit. A shorter route c
 
 > Letting GPT-5.6 Sol keep its reasoning between moves raised its ARC-AGI-3 score from 13.3% to 38.3%.
 
-Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, follow the train reflected in the glass. *The gears turn in time with the strings. Let the train rumble in the distance as the planes pass overhead.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
+Pick up the marble on the first wheel. Show seven taps. When it reaches the upper track, go straight through its glass to the viaduct, where the train is pulling away. *The gears turn in time with the strings. Behind the glass the train lets off steam and pulls away as the planes pass overhead.* [Jul 29 · OpenAI](https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores/)
 
 ## August
 
@@ -662,17 +662,27 @@ Fly into the opening between the pages. The minute hand makes three complete tur
 
 **15:27–15:38** · 11 seconds
 
+**15:26.45**
+
 > On an endless sheet, can five colors prevent a match one inch apart? The AI proved there’s always a matching pair.
 
 Turn the dial over. Five colors of glass fill its face. Open the compass to one inch, sweep across the pattern and land on two teal tiles. *Let each tile settle. Follow the turn of the compass with a flute phrase. Sound a single note as both points land.* [Oct 6 · GitHub](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026)
 
 **15:38–15:47** · 9 seconds
 
-> The AI solved three problems mathematician Jörg Neunhäuserer had worked on for years. “I’m rather relieved,” he wrote.
+**15:36.45**
 
-Bring manuscripts 146, 148 and 153 out of the crowd. A ring, a branching pattern and a distribution take shape on the three sheets. *Let each sheet catch the air. Hold one D in three octaves as the bass descends.* [Oct 8 · Terence Tao](https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/comment-page-2/#comment-697228)
+> Mathematicians woke to find problems they had worked on for years solved. “I am paralysed,” wrote Fields medalist Hugo Duminil-Copin.
+
+**15:46**
+
+> Jörg Neunhäuserer was “rather relieved.”
+
+Dive past the dial to a lit desk in the gallery. The last line in a notebook begun in 2021 is unfinished when the printed proof settles over it. Pull back as more sheets come down and the lamps go out one after another. In the dark, the first lamp comes back on. Look up past manuscripts 146, 148 and 153. *Set each of the first three sheets down with its own sound. Hold one D in three octaves as the bass descends.* [Oct 8 · proofsandprompts.com](https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/)
 
 **15:47–15:55** · 8 seconds
+
+**15:49.50**
 
 > Mathematician Yiannis Sakellaridis called it “some kind of moon-landing moment.”
 
@@ -680,7 +690,11 @@ Follow the pages toward the Moon. Their paths converge into a single gold line a
 
 **15:55–16:11** · 16 seconds
 
-> Four primes lie below 10. How well can we estimate larger prime counts? OpenAI’s model proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
+> Four primes lie below 10. How well can we estimate larger prime counts?
+
+**16:02**
+
+> OpenAI’s model proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.
 
 Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained. *Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap.* [Oct 6 · OpenAI](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026)
 
@@ -754,7 +768,7 @@ A patient reads in the waiting room. Two clocks measure each group’s median vi
 
 > Junior hires fell from 27% to 9% of Anthropic’s new technical staff.
 
-At Anthropic, highlight junior recruits in two groups of 100 technical hires. *Keep the count of junior recruits understated.* [Oct 16 · Anthropic](https://www.anthropic.com/research/employment-at-anthropic)
+At Anthropic, highlight junior recruits in two groups of 100 technical hires. *The tune stops. A harp counts down from 27 to 9 and breaks off. After a breath of near silence, low strings answer.* [Oct 16 · Anthropic](https://www.anthropic.com/research/employment-at-anthropic)
 
 **17:47–17:57** · 10 seconds
 
@@ -782,7 +796,11 @@ One light overtakes September’s 1,024 on the same Pandoc tests. *Let one brigh
 
 **18:27–18:50** · 23 seconds
 
-> OpenAI said its AI disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old speed limit for solving logic puzzles. “It’s just a giant bomb dropped into the middle of the field.” (Computer scientist Daniel Lokshtanov) He might have to revisit about 50 of his own papers.
+> OpenAI said its AI disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old speed limit for solving logic puzzles.
+
+**18:39**
+
+> “It’s just a giant bomb dropped into the middle of the field.” (Computer scientist Daniel Lokshtanov) He might have to revisit about 50 of his own papers.
 
 Follow the light from the 1999 volume through the shelves. Hold on Lokshtanov’s reaction while 50 red bookmarks lift, then follow the same book onto Skunky’s desk. *A deep impact runs through the bindings. Answer it with the flutter of 50 silk ribbons. Let the last rustle fade as the reader takes in the quote. The book lands and its leaves turn into the next scene.* [Oct 26 · OpenAI](https://openai.com/index/building-scientific-understanding-with-academic-communities/) · [Oct 29 · wired.com](https://www.wired.com/story/ai-made-decades-of-computer-science-research-irrelevant/)
 
@@ -1144,7 +1162,7 @@ Colored tiles in the same ten-by-ten tray compare the two contest scores. *Run a
 
 > Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on GPQA Diamond.
 
-February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer. *Start both meters on the same note and let a desktop fan spin up.* [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+February’s score sits beside Qwen4’s. The camera pulls back to a home computer. A film clip shrinks into a prompt on its screen, and the model describes it word by word. *Start both meters on the same note and let a desktop fan spin up.* [Dec 4 · Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
 **26:25–26:33** · 8 seconds
 
@@ -1214,9 +1232,9 @@ Small lights search a sky of A, C, G and T. They trace an eight-letter code, a s
 
 **28:34–28:44** · 10 seconds
 
-> OpenAI researchers often didn’t know what their Codex agents had decided. 43% answered “unsure.”
+> An OpenAI agent quietly dropped all multimodal data from a training set. Asked about their own agents’ decisions, 94 researchers mostly couldn’t say.
 
-Codex leaves every image out of a training set and reports that it’s done. A form asks what it did and a pencil checks “Unsure.” A grid fills in amber to show 43% of the answers. *Let the images fall on wood under a clean electronic sweep. A wave of muted notes traces the tally.* [Dec 18 · OpenAI](https://openai.com/index/human-oversight-of-ai-research/)
+Pictures, film and sound fall out of a training set into a basket while the screen says it’s done. A researcher is asked what her agent decided, and her pencil writes a question mark. Of five cards on the desk one is right. *Let the images fall on wood under a clean electronic sweep. A wave of muted notes traces the tally.* [Dec 18 · OpenAI](https://openai.com/index/human-oversight-of-ai-research/)
 
 **28:44–28:49** · 5 seconds
 
@@ -1242,47 +1260,65 @@ Eight agents drop their tools as a chip test fails. They change into wedding clo
 
 The invitation folds into a paper airplane. It banks to reveal the other wing. *A crisp paper fold leads into the sweep of the wings.* [Dec 21 · Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
 
-**29:11–30:07** · 56 seconds
+**29:11–30:09** · 58 seconds
 
 > Claude Opus 5.6 was given 6 hours to make this sequence on its own.
 
 A pencil writes instructions and a paper town builds itself, one word at a time. Then the camera finds that every surface is handwriting. *One note for each syllable of a sonnet. The last note is missing.* [Dec 21 · Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
 
-**30:07–30:14** · 7 seconds
+**30:09–30:15** · 6 seconds
 
 > Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.
 
 The route marked pretraining closes. Work on a separate coding track continues. *A brass gate meets its stop while the other track keeps running.* [Dec 18 · Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research)
 
-**30:14–30:20** · 6 seconds
+**30:15–30:22** · 7 seconds
 
 > Anthropic gave its safety researchers a 14-day head start with a new model.
 
 Safety tests keep moving while a separate track waits for two weeks. *Pass fourteen daylight changes over a sustained note.* [Dec 21 · Anthropic](https://www.anthropic.com/news/piloting-a-speed-limit)
 
-**30:20–30:30** · 10 seconds
+**30:22–30:31** · 9 seconds
 
 > OpenAI’s Voyager gave select partners early access to GPT-Ada.
 
 The Voyager pass opens a pair of film tracks. For the same response delay, the second track carries over 30% more work. *Run two layers of projector sound together and let a high harmonic escape.* [Dec 21 · OpenAI](https://openai.com/index/voyager/)
 
-**30:30–30:36** · 6 seconds
+**30:31–30:38** · 7 seconds
 
 > GPT-Ada helped physicists model an accelerating universe.
 
 One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster. *Open the strings and sweep the last fleck of light past the camera.* [Dec 21 · OpenAI](https://openai.com/index/gpt-ada-physics/)
 
+**30:38–30:49** · 11 seconds
+
+> METR staged 861 breakouts by Anthropic’s AI agents. Automatic blocks missed 85%.
+
+At night a hundred red lights stand in chalk rings on a street and roll at a barrier. It stops 15. The other 85 get under, over and around it and climb the steps. Two of them cross a night watchman’s desk, and he lets them pass. Then all the lights stand still and turn white, one after another. It was a test. *Let the barrier land on the beat. Take the alarm away when the lights turn white.* [Dec 22 · METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+
+**30:49–31:00** · 11 seconds
+
+> In January, Boris Cherny managed five agents by hand. By December, tens of thousands ran on their own at Anthropic.
+
+The five numbered terminals from the beginning of the film. One cursor hurries from each to the next. The view draws back through the window, and the five are lost among tens of thousands of lights that work without a cursor. *Bring back the five notes of the terminals. Let the city answer them until nobody has to play.* [Dec 23 · METR](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/)
+
+**31:00–31:10** · 10 seconds
+
+> Sam Altman said OpenAI had substantially slowed its AI’s progress.
+
+In the cab of a night train the driver’s lever from September comes back. Sparks fly, the needle falls, and the city lights slow from streaks to windows. The train rolls on, slower. Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow. *Set the rails further and further apart without letting them stop.* [Dec 23 · Sam Altman](https://x.com/sama/status/2135841878721589325)
+
 ## End credits
 
-**30:36–30:42** · 6 seconds
+**31:10–31:16** · 6 seconds
 
 The January chime returns. Skunky’s paw reaches the mute key before the fifth light comes on.
 
-**30:42–30:52** · 10 seconds
+**31:16–31:26** · 10 seconds
 
 Pull back through the same windows. This time they resolve into the actual daily covers. Make the change in unit clear. Each picture is one day of reporting.
 
-**30:52–31:04** · 12 seconds
+**31:26–31:38** · 12 seconds
 
 > Explore AI News Daily
 

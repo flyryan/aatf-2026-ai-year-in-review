@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: a background plate for a hand-inked 2D animated film. Reference 1 is the finished painting. Give back the SAME painting at the same size and from exactly the same camera, line for line, with these things REMOVED, and what was hidden behind them painted in as if they had never been there: the skunk, his tail and the wooden stool. The keyboard is complete, every key drawn. The desk top, its front edge and the dark wall and floor continue naturally. Everything else keeps its exact place, size, outline, colour, light and brushwork. No text, no border, nothing new.",
+  "refs": [
+    "working/masters/may-typing-seat.png",
+    "working/masters/may-empty-keys.png"
+  ],
+  "ratio": "3:4",
+  "resolution": "4K",
+  "transparent": false
+}

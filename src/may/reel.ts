@@ -9,7 +9,8 @@ import {documents,workshop} from './desk.ts'
 import {colossus,funding} from './colossus.ts'
 import {prepareWinter,winter} from './winter.ts'
 import {firstPixel} from './boot.ts'
-import {compass} from './compass.ts'
+import {compass,compassCounts} from './compass.ts'
+import {prepareRosette} from './rosette.ts'
 import {hall,lamps} from './hall.ts'
 import {workflows} from './workflows.ts'
 import {caption} from './captions.ts'
@@ -63,8 +64,8 @@ export class May{
       scene(start+may.boot+firstPixel,monitor,pause=>prepareWinter(a,pause),start+may.boot-14,start+may.boot)
       scene(start+may.compass-cuts[7],[...monitor,...drawing],pause=>prepareWinter(a,pause))
       scene(start+may.compass+cuts[7],drawing)
-      scene(start+may.compass+5.62,[walnut,a.board])
-      scene(start+may.compass+15.17,[]) // The lattice is entirely procedural.
+      scene(start+may.compass+5.62,[walnut,a.board],prepareRosette)
+      scene(start+may.compass+15.17,[],prepareRosette) // The lattice is entirely procedural.
       scene(start+may.nexus,[a.astronomy])
       scene(start+may.hall-cuts[9],[a.astronomy,wingPlate,a.hall],()=>{wings();lamps(a)})
       scene(start+may.hall+cuts[9],[wingPlate,a.hall],()=>{wings();lamps(a)})
@@ -119,6 +120,7 @@ export class May{
       previousCaption(c,w,h,start,false);c.restore()
     }
     caption(c,w,h,t,low,this.manual)
+    if(starts[i]===may.compass&&this.manual===undefined)compassCounts(c,w,h,t-may.compass,low)
     c.restore()
   }
 }

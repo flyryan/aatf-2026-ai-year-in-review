@@ -1,0 +1,245 @@
+import {December} from '../december/reel.ts'
+import times from '../previously/times.json' with {type:'json'}
+import {start,landing,duration,ends,at,stations,type StationId} from './timing.ts'
+import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
+import {loadCels,decode} from '../overture/stream.ts'
+import {Credits,type Visit} from './credits.ts'
+import './sheet.css'
+
+const master=typeof location!=='undefined'&&new URLSearchParams(location.search).has('capture')
+const found=import.meta.glob<{make:MakeLanding}>('./landing/index.ts')
+const picture=async(path:string)=>{
+  const cut=path.lastIndexOf('/'),dot=path.lastIndexOf('.'),name=path.slice(cut+1,dot)
+  const cel=await loadCels(path.slice(0,cut),[name],path.slice(dot+1) as 'webp')
+  await decode(cel[name])
+  return cel[name]
+}
+// A canvas of the ending lies exactly on the film's own, and lets every touch
+// through. So the film below is free to draw itself small for a tube, a pane or
+// a window, and the credits go to the screen without another copy.
+function sheet(screen:HTMLCanvasElement,name:string){
+  const c=document.createElement('canvas')
+  c.id=name;c.setAttribute('aria-hidden','true');c.hidden=true
+  screen.after(c)
+  return c
+}
+
+// Until the page says how large it is: some stations choose their picture and
+// paint their type for a size when they are built. A render job names it.
+const size=(/[?&]size=(\d+)x(\d+)/.exec(location.search)??[0,1280,720]).slice(1).map(Number)
+export class Ending{
+  private readonly page:HTMLCanvasElement
+  private stage?:HTMLCanvasElement
+  private first?:LandingFilm
+  private warming?:Generator<Step>
+  private making=false
+  private opening?:Promise<void>
+  private credits?:Credits
+  private w=size[0]
+  private h=size[1]
+  // Where the film stood when somebody went for a visit. The page may ask for
+  // that same frame again, after a change of size for example: the visit goes on.
+  private last=0
+  private away?:number
+  private hurrying=false
+  // The size the film below was last set to.
+  private small=''
+  // `cues` is the player's own list for screen readers, on its own clock, `ahead` of
+  // the film's. Each scene brings its lines along when it is built.
+  static async load(screen:HTMLCanvasElement,cues:[number,string][]=[],ahead=0){
+    const film=new Ending(screen,await December.load(screen),'credits',cues,ahead)
+    if(master)await film.everything()
+    return film
+  }
+  // Where the film ends. Without the credits the landing keeps its page.
+  private readonly lands:number
+  private readonly over:number
+  // Parts that can't be built. The film goes on without them.
+  private readonly broken=new Set<string>()
+  constructor(private readonly screen:HTMLCanvasElement,private readonly december:December,private readonly until:'landing'|'credits'='credits',private readonly cues:[number,string][]=[],private readonly ahead=0){
+    this.page=sheet(screen,'landing')
+    this.over=ends[until];this.lands=until==='credits'?landing:Infinity
+  }
+  get playset(){return this.december.playset}
+  // The film at any second of the live player's clock, drawn now on its own
+  // canvas, which nobody sees while the ending is on.
+  readonly film=(seconds:number,w:number,h:number)=>{
+    this.fit(w,h)
+    this.december.frameAt(seconds-times.lead)
+    return this.screen
+  }
+  private fit(w:number,h:number){
+    if(this.small===w+'x'+h)return
+    this.small=w+'x'+h;this.december.resize(w,h)
+  }
+  private get reel(){
+    if(!this.credits){
+      this.stage=sheet(this.screen,'hall');this.page.after(this.stage)
+      this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>this.renew()},master)
+      this.credits.resize(this.w,this.h)
+    }
+    return this.credits
+  }
+  private tell(from:number,lines:Station['says']=[]){
+    for(const [t,text] of lines){
+      const at=start+from+t+this.ahead
+      if(!this.cues.some(c=>c[0]===at))this.cues.push([at,text])
+    }
+    this.cues.sort((a,b)=>a[0]-b[0])
+  }
+  private open(){
+    if(this.first||this.making)return this.opening
+    this.making=true
+    const load=found['./landing/index.ts']
+    if(load)return this.opening=load().then(({make})=>{
+      this.page.width=this.w;this.page.height=this.h
+      const kit:LandingKit={canvas:this.page,picture,film:this.film,alone:this.until==='landing'}
+      this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare()
+      this.tell(0,this.first.says)
+    },e=>console.error('Landing',e))
+  }
+  async everything(){
+    await this.open()
+    if(this.warming)for(const step of this.warming)if(step==='wait')await new Promise<void>(go=>setTimeout(go,4))
+    this.warming=undefined
+    if(this.until==='credits'&&!new URLSearchParams(location.search).has('landing'))await this.reel.everything()
+  }
+  resize(w:number,h:number){
+    this.w=w;this.h=h
+    this.fit(w,h)
+    this.page.width=w;this.page.height=h
+    this.first?.resize(w,h);this.credits?.resize(w,h)
+  }
+  prepare(){this.december.prepare()}
+  prepareNext(time:number){
+    const t=time-start
+    if(t<0)this.december.prepareNext(time)
+    if(master)return
+    if(t<-14){this.release();return}
+    void this.open()
+    if(this.warming){if(this.warming.next().done)this.warming=undefined;return}
+    // The film's own last scenes come first. The landing has time to spare.
+    if(t>1&&this.until==='credits')this.reel.step(t-landing)
+  }
+  frameAt(time:number,low=false){
+    if(this.away===time)return
+    this.away=undefined;this.last=time
+    if(!this.there())void this.hurry()
+    const t=time-start
+    this.page.hidden=!(t>=0&&t<this.lands)
+    if(this.stage)this.stage.hidden=t<this.lands
+    if(t<0){this.fit(this.w,this.h);this.december.frameAt(time,low);return}
+    if(t<this.lands){this.first?.frameAt(Math.min(t,this.over),low);return}
+    this.reel.frameAt(Math.min(t,duration)-landing,low);this.stage!.hidden=false
+  }
+  private part(t:number){return t<this.lands?'landing':stations.findLast(([id])=>at[id]<=t-landing)?.[0]??'landing'}
+  // Whether what a moment shows is ready to be shown.
+  stands(time:number){
+    const t=time-start
+    if(t<0||master||this.broken.has(this.part(t)))return true
+    return t<this.lands?!!this.first&&!this.warming:!!this.credits?.whole(Math.min(t,duration)-landing)
+  }
+  private there(){return this.stands(this.last)}
+  // The player holds the film until a moment stands.
+  async arrive(when:()=>number){
+    while(!this.stands(when())){
+      this.last=when();await this.hurry()
+      await new Promise(go=>setTimeout(go,4))
+    }
+  }
+  // After a jump nobody waits a frame for each step, and a paused film asks for
+  // no frame at all. So the work goes on by itself, a little at a time.
+  private async hurry(){
+    if(this.hurrying)return
+    this.hurrying=true
+    try{
+      for(let since=performance.now();!this.there();){
+        const t=this.last-start
+        let step:Step|undefined
+        if(t>=this.lands)step=this.reel.step(Math.min(t,duration)-landing)
+        else if(!this.first)await this.open(),step=this.first&&'work'
+        else{const next=this.warming!.next();if(next.done)this.warming=undefined;step=next.done?'work':next.value}
+        // It can't be built. Somebody has been told already.
+        if(!step&&!this.there()){this.broken.add(this.part(t));return}
+        if(step==='wait'||performance.now()-since>8){await new Promise(go=>setTimeout(go,step==='wait'?4:0));since=performance.now()}
+      }
+      this.screen.dispatchEvent(new Event('backdropready'))
+    }finally{this.hurrying=false}
+  }
+  // After the end the last picture stays alive: `seconds` past the end. Says
+  // whether the morning is there. After a jump it may still be on its way.
+  linger(seconds:number){
+    if(this.until==='landing'){this.first?.frameAt(this.over+Math.max(0,seconds),false);return this.there()}
+    if(!this.credits)return false
+    const there=this.there()
+    if(!there)void this.hurry()
+    this.page.hidden=true;this.stage!.hidden=false
+    this.credits.frameAt(duration-landing+Math.max(0,seconds))
+    return there
+  }
+  // A station of its own in the hall that is already there. Afterwards the
+  // morning is prepared again: `leave()` is kept once it is there. Any frame of
+  // the film ends the visit by itself.
+  async visit(make:Make,onStep?:(done:number)=>void):Promise<Visit&{leave():Promise<void>}>{
+    this.page.hidden=true;this.reel;this.stage!.hidden=false
+    this.away=this.last
+    const v=await this.reel.visit(make,onStep)
+    return {draw:v.draw,leave:async()=>{
+      v.leave()
+      if(this.away===undefined)return
+      this.away=undefined;await this.credits?.ready(duration-landing)
+    }}
+  }
+  // Which canvas holds the picture now.
+  get shown(){return this.stage&&!this.stage.hidden?this.stage:this.page.hidden?this.screen:this.page}
+  private close(){this.credits?.dispose();this.stage?.remove();this.credits=this.stage=undefined}
+  // The graphics card lost everything and is there again: build what this moment
+  // shows once more, as after a jump. A visit ends with it.
+  private renew(){
+    this.close();this.away=undefined
+    if(this.last>=start+this.lands)this.frameAt(this.last)
+  }
+  private release(){
+    this.close()
+    this.first?.dispose();this.first=this.warming=this.opening=undefined;this.making=false
+  }
+  // Played again from the very start: the opening needs neither the ending's
+  // canvases nor what they hold.
+  // Whoever takes single pictures keeps everything: his page stands at the opening.
+  // A tool keeps all of it for its next picture. The rewind has the canvas to itself.
+  leave(){this.page.hidden=true;if(this.stage)this.stage.hidden=true;if(master)return;this.last=0;this.away=undefined;if(this.first||this.making||this.credits)this.release()}
+  dispose(){this.release();this.page.remove()}
+}
+
+// One station with its own clock, for whoever builds it. The film below is only
+// loaded if the station asks for it.
+export class Alone{
+  private readonly credits:Credits
+  private december?:December
+  private asked=false
+  private readonly stage:HTMLCanvasElement
+  constructor(private readonly screen:HTMLCanvasElement,private readonly id:StationId,private readonly from:number){
+    this.stage=sheet(screen,'hall');this.stage.hidden=false
+    this.credits=new Credits(this.stage,{film:(s,w,h)=>this.film(s,w,h),arrived:()=>screen.dispatchEvent(new Event('backdropready'))},master,id)
+    this.credits.resize(size[0],size[1])
+  }
+  private small=''
+  private film(seconds:number,w:number,h:number){
+    this.asked=true
+    if(!this.december)return
+    if(this.small!==w+'x'+h){this.small=w+'x'+h;this.december.resize(w,h)}
+    this.december.frameAt(seconds-times.lead)
+    return this.screen
+  }
+  async load(lasts:number){
+    await this.credits.ready(this.from+.01)
+    this.credits.resize(320,180)
+    for(let i=-1;i<=24&&!this.asked;i++)this.credits.frameAt(this.from+lasts*i/22)
+    if(this.asked)this.december=await December.load(this.screen)
+  }
+  resize(w:number,h:number){this.credits.resize(w,h)}
+  prepare(){}
+  prepareNext(){}
+  frameAt(t:number,low=false){this.credits.frameAt(this.from+t,low)}
+  get shown(){return this.stage}
+}

@@ -3,7 +3,8 @@ import {at,duration} from './cues.ts'
 
 // Closed captions follow what the ear hears, on the film's local clock.
 const notes:[from:number,until:number,description:string][]=[
-  [0,4,'[Paper wings glide in]'],
+  [-4,-.05,'[Paper wings glide in]'],
+  [0,3.3,'[A soft landing]'],
   [4,7.8,'[Paper unfolds]'],
   [8,13.8,'[A music box picks out a tune]'],
   [14,16.6,'[A small thud]'],

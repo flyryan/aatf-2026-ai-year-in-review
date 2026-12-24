@@ -7,7 +7,7 @@ import {compile,proof,type Step,type View as Part} from '../overture/shaders.ts'
 import {world,paper,caster,lighting,type Paper,type World} from './paper.ts'
 import {Sheets,stock} from './kit.ts'
 import {Land,creases,drape,road,river,ribbon,ground,page,hill} from './land.ts'
-import {House,School,Bakery,Bridge,Pine,Ball,crescent,Train,railway,puff,rise,lots,cottages,shrubs,place,greens,spring,teal,type Inks} from './town.ts'
+import {House,School,Bakery,Bridge,Pine,Ball,crescent,Train,railway,puff,rise,lots,cottages,shrubs,place,greens,fir,spring,teal,type Inks} from './town.ts'
 import {Weather} from './weather.ts'
 import {Glider} from './glider.ts'
 import {pencil,long} from './pencil.ts'
@@ -87,7 +87,7 @@ export class Stage{
   private water!:Paper
   strips!:Mesh[]
   private weather!:Weather
-  private glider!:Glider
+  glider!:Glider
   private pencil!:Group
   private wood!:Paper
   private smoke:Mesh[]=[]
@@ -220,7 +220,7 @@ export class Stage{
     this.bridge.root.position.set(2.32,.02,1.8);this.bridge.root.rotation.y=-.29;this.add(this.bridge.root)
     yield
     const leaves=ink.tree()
-    this.tree=new Pine(leaves,18.5,10,3.4,.4,greens,17)
+    this.tree=new Pine(leaves,fir.height,fir.count,3.4,.4,greens,17)
     this.stand(this.tree.root,lots.tree)
     yield
     for(const [x,z,s,i] of shrubs){
@@ -316,7 +316,7 @@ export class Stage{
     // An upright bakery shot stands where one of the cottages goes.
     this.cottages.forEach((c,i)=>{rise(c.root,b,this.tall?47.6+i*.3:45.2+i*.42,1.4);c.light(.95*away(57+i*.5,57.6+i*.5,b)*(1+.2*night)*out(118.4+i*.3)*on)})
     this.bridge.pose(bridge)
-    this.tree.grow(tree,47.9,54.2,wind,now)
+    this.tree.grow(tree,fir.from,fir.to,wind,now)
     // On a phone the last shot is so far back that the tree would hide him.
     this.tree.root.scale.setScalar(this.tall&&b>=123.6?.62:1)
     this.pines.forEach((p,i)=>p.grow(b,41+i*.45,42.2+i*.45,wind,now))

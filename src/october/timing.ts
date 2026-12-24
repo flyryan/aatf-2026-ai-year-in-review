@@ -18,7 +18,7 @@ export const stageTime=(i:number,t:number)=>t-shift[i]
 // A still is a complete, readable state, including the results of any experiment.
 // Pick offsets within the take so recutting earlier shots cannot move them.
 export const still=[
-  8.86,4.6,4.3,12.31,7.06,9.55,6.53,5.98,12.42,6.82,
+  8.86,4.6,4.3,12.31,7.06,8.7,5.6,5.98,12.42,6.82,
   6.74,6.8,7.1,7.14,5.45,5.85,4.95,5.7,5.14,8.4,
   5.8,7.10,10.20,6.8,8.8,18.7,5.6,9.85,5.08,12.8
 ].map((offset,i)=>cuts[i]+offset)

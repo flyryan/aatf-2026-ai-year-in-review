@@ -91,7 +91,9 @@ def check(portrait):
         if key == 'astra':
             lines = captions(source)
         elif key == 'opus':
-            lines = [(round(1000*x), round(1000*y), s) for x, y, s in sonnet()]
+            # Its own clock starts one bar into the shot.
+            wait = read('art/opus/sonnet.json')['prelude']
+            lines = [(round(1000*(x+wait)), round(1000*(y+wait)), s) for x, y, s in sonnet()]
         else:
             lines = [(round(1000*x), round(1000*y), s) for x, y, s in script[key]]
         expected.extend((origin+x, origin+y, s) for x, y, s in lines)

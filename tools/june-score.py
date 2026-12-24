@@ -64,10 +64,14 @@ SOURCE = (0,8.75,8.75,11,24,35,48,58)
 TARGET = (9,9+8.75/1.1,18+8.75/1.1,28,39,49,60,69)
 ROOM_SHIFT = 22
 PINS = tuple(75.12+.306*i for i in range(8))
-PATCHES = np.linspace(84.48,87.84,37)
 DECODED = (115.60,116.59,117.58,118.75)
 
 
+# The attacks that cross the globe land on these seconds, slowly at first and
+# then ever faster. The picture has the same list in tools/june-globe.mjs.
+ATTACKS = tuple(cue["at"] for cue in json.loads(subprocess.check_output([
+    "node","--experimental-strip-types",str(HERE/"june-globe.mjs"),"--export"]))["attacks"])
+CUT = 90.2  # The globe's ring has become the wheel of the sewing machine.
 CUES = json.loads(subprocess.check_output([
     "node","--experimental-strip-types",str(HERE/"june-yard-cues.mjs"),"--export"]))
 YARD = CUES["cues"]
@@ -937,26 +941,53 @@ def advisory():
         if i in (3,6):
             piano(at,key+12,-28.8,-.14,2.07,.43)
     ribbon(81.38,64,-34.4,2.77,-.34)
-    # At the first offer of help the quiet E becomes the top note
-    # of an opening G sixth. The shield winds inwards over this line.
-    section(83.72,2.61,(43,50,59,64),-32.8,.73,.87)
-    section(85.44,1.63,(45,52,59,62),-32.8,.48,.6)
-    section(86.55,1.87,(42,50,57,64),-32.7,.52,.73)
-    for i,key in enumerate((64,67,71,74)):
-        harp(83.72+.19*i,key,-27.9-.44*i,.16-.11*i,1.78)
-    piano(83.72,55,-27.8,-.16,2.12)
-    wind(83.77,59,-31.9,1.34,False)
-    for i,key in enumerate((67,71,74,78,76,73,71,69,66)):
-        at = PATCHES[4*i]
-        electric(at,key,-27.8-.18*i,-.16,.92,.51)
-        clav(at+.184,key-12,-32.4,.14,.61,.39)
-        if i%3==0:
-            axle(at,(31,33,30)[i//3],-27.9,.97)
-    # Take the pulse out first, followed by piano and strings. The
-    # room begins under the last, unaccented bow.
-    section(87.45,2.86,(38,50,57,64),-33.2,.59,1.38)
-    piano(87.84,62,-28,-.12,2.25,.33)
-    wind(87.92,57,-33.2,1.69,False)
+    # From here on the attacks beat time, and their gaps close from 0.9 to
+    # 0.05 s. The bass climbs E, F, F sharp and stays on the dominant. The
+    # keys carry on the figure from above and climb with every landing.
+    section(83.5,1.41,(40,52,55,59),-33.3,.42,.45)
+    section(84.45,1.62,(41,50,56,59),-31.9,.4,.5)
+    section(85.5,2.02,(42,52,58,61),-31.7,.36,.78)
+    section(86.58,2.33,(42,55,58,64),-30.1,.7,.8)
+    climb = (47,53,56,54,52,55,58,55,61,58,64,61,67,64,70,67,73,70,76,73,79,76,82,79,85,88)
+    landings = [at for at in ATTACKS if at>83.7]
+    assert len(landings)==len(climb)
+    for i,(at,key) in enumerate(zip(landings,climb)):
+        rise = i/(len(climb)-1)
+        electric(at,key,-29.4+2*rise,.24-.38*(i%2),1.3-.85*rise,.4+.5*rise)
+        clav(at+.006,key-12,-33.5+3*rise,-.2+.34*(i%2),.62-.3*rise,.3+.55*rise)
+        pulse(at,-29.4+.9*rise,.12-.24*(i%2))
+        if at<89.6 and i%2==0:
+            root = 40 if at<84.4 else 41 if at<85.6 else 42
+            axle(at,root-12,-27.6+1.3*rise,min(1.1,2.1*(landings[i+2]-at)))
+    # One long bow on the dominant. Each new voice enters higher, closer to
+    # the last, and all of them press on to the cut. Nothing resolves.
+    for at,key,level,pan in ((86.11,42,-27.7,.31),(86.6,61,-29.7,-.38),(87.38,67,-29.6,.29),
+                             (88.0,70,-29.5,-.2),(88.51,73,-29,.36),(88.92,76,-28.5,-.33),
+                             (89.25,79,-28,.22),(89.51,82,-27.8,-.12)):
+        strings(at,CUT+.45-at,key,level,pan,.2,.86*(CUT-at),.12,4)
+    bass(85.69,30,-26,2.6)
+    bass(87.41,30,-25.8,1.9)
+    bass(88.53,30,-25.5,1.5)
+    bass(89.263,30,-25.5,1.3)
+
+
+def second_try():
+    # The robot touches the rim again, more gently than at 71.12.
+    t = time(.42)
+    rim = resonance(t,[(327,.42,.058),(794,.57,.071),(1557,.42,.076),(2391,.14,.031)])
+    rim += .22*noise(t,1204,3900)*np.exp(-t/.008)
+    place(72.22,rim*fade(t,.0011,.16),-32.4,-.05,.19,.17)
+
+
+def in_vain():
+    # Five small toggles, each pressed and back 0.28 s later, before the
+    # big one at 4.90 holds.
+    for i in range(5):
+        for dt,level in ((0,-36.5),(.28,-39.5)):
+            t = time(.09)
+            click = resonance(t*uniform(.96,1.05),[(612,.62,.011),(1390,.51,.009),(2640,.2,.006)])
+            click += .5*noise(t,1300,5200)*np.exp(-t/.003)
+            place(2.55+i*.41675+dt,click*fade(t,.0006,.03),level,-.17,.15,.05)
 
 
 def cloth(at,span,level,side):
@@ -1196,7 +1227,8 @@ def expanded():
              (509,laboratory),(510,droplets),(514,induction),(521,current))
     parts = tuple((seed,reprise(track)) for seed,track in older)
     parts += ((519,switchboard),(520,switches),(522,fleet),(523,jig),
-              (524,advisory),(528,yard),(529,relays),(530,gauge),(531,billow))
+              (524,advisory),(528,yard),(529,relays),(530,gauge),(531,billow),
+              (532,second_try),(533,in_vain))
     times = (-2,2,5,8,13,17,21,24.4,26,28,32,36,38,40,47,52,58,63,67,69,71,75,77,79,83,87,90,92)
     width = (.97,.9,.89,1.15,.91,1.06,1.11,1.21,1.06,1.13,.87,1.09,1.21,.91,.83,1.17,1.14,1.04,1.17,
              .96,.89,1.18,1.14,.87,.86,1.02,.93,.93)
@@ -1317,13 +1349,15 @@ def chapter():
     # Close the entire musical bus, including its reverb, before the
     # worker appears. The same dry machine pattern runs in real time.
     x = np.zeros(((LENGTH-START)*SR,2))
-    stop = (90-START)*SR
+    # It breaks off at the wheel. Half a second of the hall is left.
+    stop = round((CUT+.5-START)*SR)
     x[:stop] = expanded()[:stop]
-    x[stop-2*SR:stop] *= smooth((2-time(2))/1.53)[:,None]
+    t = time(.5)
+    x[stop-len(t):stop] *= (amp(-14*smooth(t/.07))*smooth((.5-t)/.43))[:,None]
     # Keep the globe out of the music reverberation and automation.
-    # Its direct path and glass reflections are already at playback level.
+    # Its direct path and reflections are already at playback level.
     globe = runpy.run_path(str(HERE/"june-globe.py"))["globe"]()
-    x[(78-START)*SR:stop] += globe*amp(-4.8)
+    x[(78-START)*SR:][:len(globe)] += globe*amp(-4.8)
     room = a.perform(65,83,((512,workroom),(513,machine)),(65,68,74,79,83),
                      (.92,.93,.91,.94,.93))
     at = (65+ROOM_SHIFT-START)*SR

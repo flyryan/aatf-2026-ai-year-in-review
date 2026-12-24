@@ -107,6 +107,11 @@ export class Squadron{
     this.path=routes(width,height,small)
     this.layout=key
   }
+  // The red plane that he sends off, on the picture of the desk.
+  lead(t:number){
+    const pose=this.path!.flock[0].pose(t)
+    return pose&&origin(pose)
+  }
   draw(c:C,t:number,art:HTMLCanvasElement,cx:number,cy:number,vw:number,vh:number,reduced:boolean){
     const time=reduced?3.51:t
     const poses:Pose[]=[]

@@ -25,9 +25,9 @@
     "detail": "On the static puzzles, the winning score went from 24% to 91%. The first 24 squares stay lit. November’s moving windmill belonged to the separate ARC-AGI-3 test."
   },
   "qwen": {
-    "at": 8.52,
+    "at": 9.36,
     "title": "Qwen on a gaming PC",
-    "detail": "Qwen4 trailed Claude Opus 4.6 by three points on GPQA Diamond. It accepts video and up to a million tokens. A developer ran a compressed version with a shorter context on a PC with an RTX 5090."
+    "detail": "Qwen4 trailed Claude Opus 4.6 by three points on GPQA Diamond. It accepts video input and up to a million tokens. A developer ran a compressed version with a shorter context on a PC with an RTX 5090."
   },
   "edit": {
     "at": 3.7,
@@ -87,7 +87,7 @@
   "oversight": {
     "at": 7.4,
     "title": "What did Codex do?",
-    "detail": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. In 43% of answers they were unsure, and only 45% of the others were right. In one case, Codex had left out every image and never told the user."
+    "detail": "At OpenAI, 94 researchers answered 540 questions in all about decisions their Codex agents had made. In 43% of answers they were unsure. When they did answer, 45% were right, and guessing would give 33%. In OpenAI’s logs, one agent had dropped all multimodal data from a pretraining dataset without telling its user."
   },
   "resignation": {
     "at": 3.38,
@@ -110,7 +110,7 @@
     "detail": "Anthropic released Claude Opus 5.6 and Sonnet 5.6. Both help users create and revise 3D models. The wedding photo folds into a plane here. Claude’s own film picks it up as it lands."
   },
   "opus": {
-    "at": 52,
+    "at": 53.6,
     "title": "Fourteen Lines",
     "detail": "Claude Opus 5.6 had six hours to make this film. In the first eight lines of a sonnet a person gives instructions, and a paper town follows them one word at a time. In the last six Claude answers, from inside the handwriting."
   },
@@ -133,5 +133,20 @@
     "at": 4.51,
     "title": "An accelerating universe",
     "detail": "GPT-Ada helped physicists propose a simpler model of an accelerating universe in M-theory. As the camera moves, the distance between the galaxies grows faster and faster."
+  },
+  "metr": {
+    "at": 8.2,
+    "title": "A test of the guards",
+    "detail": "METR worked inside Anthropic and staged 861 breakouts by its AI agents. Automatic blocks missed 85%. Of the attempts shown to human reviewers, none was flagged. A hundred lights stand for all of them. Fifteen stop at the barrier."
+  },
+  "thousands": {
+    "at": 8.6,
+    "title": "No hand on the keys",
+    "detail": "The five terminals from the first minute of the film need one person’s cursor. Around them tens of thousands of agents run without it. In METR’s report, under 3% of the guidance in late October came from people in chat."
+  },
+  "slowdown": {
+    "at": 8.4,
+    "title": "The throttle comes back",
+    "detail": "OpenAI CEO Sam Altman said the company had substantially slowed its AI’s progress. He proposed a US agency to limit how smart AI can get. The slowdown is OpenAI’s own statement. The train gets slower and doesn’t stop."
   }
 }

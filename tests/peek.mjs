@@ -5,7 +5,9 @@ import sharp from 'sharp'
 import {createServer} from 'vite'
 import {across,width,height,gap,length,sheets,files,file,pictureAt,corner,timeAt,centre,onThumb,place,label,thumb} from '../src/overture/peek.ts'
 import {length as chapters,start,at} from '../src/december/timing.ts'
-import {lead} from '../tools/previously-film.mjs'
+import {lead,last,extra} from '../tools/previously-film.mjs'
+import {start as ending,landing,at as station} from '../src/ending/timing.ts'
+import says from '../src/ending/says.json' with {type:'json'}
 import {choose,step,longest,slack} from '../tools/peek/choose.mjs'
 import {filmType} from '../worker/paths.mjs'
 
@@ -50,9 +52,10 @@ test('the picture follows the pointer and stops at the margins',()=>{
 })
 
 test('the pictures were drawn for a film of this length',()=>{
-  assert.equal(length,chapters+lead,again)
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,again)
+  near(length,chapters+extra+lead)
   const page=readFileSync('december.html','utf8')
-  assert.equal(length,Number(page.match(/id="position"[^>]+max="(\d+)"/)[1])+lead,again)
+  near(length,Number(page.match(/id="position"[^>]+max="([\d.]+)"/)[1])+extra+lead)
 })
 
 test('every sheet is there, holds all of its pictures and can be served',async()=>{
@@ -94,6 +97,11 @@ test('no picture reaches across a cut into another scene',async()=>{
     cues=withRewind(descriptions).map(c=>c[0])
   }finally{await server.close()}
   assert.ok(cues.length>250)
+  // The ending says its own lines, where the film goes on into it.
+  if(extra)for(const [id,lines] of Object.entries(says)){
+    const from=id==='landing'?0:last==='credits'?landing+station[id]:undefined
+    if(from!==undefined)cues.push(...lines.map(([t])=>lead+ending+from+t))
+  }
   for(const cue of cues.filter(c=>c>0)){
     // Many scenes hand over in a move of up to a second around the cue.
     const turn=all.findLast(p=>p.from<=cue+slack+step)

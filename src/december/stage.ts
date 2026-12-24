@@ -1,5 +1,6 @@
 import {type C,type Art,type Ink,type Point,focus,paint,tint,spot} from '../november/finale/stage.ts'
 import {oval,rect,brass,bolt,rand,TAU,line,dissolve,halo} from '../november/finale/stage.ts'
+import {source} from '../overture/plates.ts'
 export * from '../november/finale/stage.ts'
 export const edge='#221c25',pearl='#ffefc5',cyan='#91f5e2',gold='#ffd480',scarlet='#e35531'
 export type Set=ReturnType<typeof focus>&{w:number,h:number,c:C,a:Art,t:number,low:boolean}
@@ -23,7 +24,7 @@ export function bench(s:Set,key:string,table=.733,level=135,centre=.54,pad=1.06)
   // Support the tabletop and all of its props with a single camera.
   const H=Math.max(horizon/table,(h-horizon)/(1-table),w*9/16,710*k)*pad,W=H*16/9
   const left=Math.min(-1,Math.max(w-W+1,x-W*centre))
-  c.drawImage(a[key],left,horizon-H*table,W,H)
+  c.drawImage(source(a[key]),left,horizon-H*table,W,H)
 }
 export function camera(s:Set,z:number,dx=0,dy=0){
   const {c,x,y,k}=s

@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: the second of two lighting passes of the same background painting for a hand-inked 2D animated film. Reference 1 is the finished painting in cool shade. Give back the SAME painting at the same size and from exactly the same camera, line for line: window, bars, sill, desk, lamp, monitor, keyboard, cable, desk legs, wall. Every ink outline stays exactly where it is, nothing moves, nothing changes its size. ONLY the colours of the light change. Reference 2 shows the same desk, lamp and monitor in the wanted warm palette.\n\nThis pass is a colour reference for compositing: an even flood of warm golden morning sun on every surface at once. The whole wall is ONE smooth warm peach gold tone from the window to the right edge, without any patch, beam, halo, vignette or window pattern. The whole desk top is ONE even honey gold from the left edge to the right edge, with the same thin wood grain lines, matte: no window reflection on the wood, no bright spot, no dark bands. The monitor housing is warm light grey blue, the brass shines, the keyboard is warm cream, window frame, bars and sill are warm cream gold. The city outside: the same buildings, the snow on the roofs glows warm gold and pink, the sky is brighter: pale gold above the roofs, warm peach, then clear light blue.\n\nAbsolutely NO cast shadows on the wall: nothing behind the lamp, nothing beside the monitor. On the desk only a thin soft contact shadow directly under the things.\n\nThe brass lamp is OFF: grey glass bulb. The monitor is OFF: plain dark empty glass. The room is EMPTY: no animal, no person, no stool, no paper. No diagonal reflections on the window glass. Same ink outlines, same gouache brushwork. No text, no border, no new objects.",
+  "refs": [
+    "working/ending/build/dawn/masters/room-shade-2.png",
+    "working/ending/build/landing/masters/dawn-wide-sun-2.png"
+  ],
+  "ratio": "16:9",
+  "resolution": "4K",
+  "transparent": false
+}

@@ -2,9 +2,10 @@ import {type C,ease,tint,type} from '../overture/paint.ts'
 import {cues as earlier,caption as mayCaption} from '../may/captions.ts'
 import {may} from '../may/timing.ts'
 import {news,narration,exposure,trainingTimes} from './copy.ts'
-import {june} from './timing.ts'
+import {events,june} from './timing.ts'
 
 export const descriptions:[number,string][]=[...earlier,...narration]
+const clamp=(x:number)=>Math.max(0,Math.min(1,x))
 const gold='#ffd17a',paper='#fff7e3',ink='#081929'
 
 export function caption(c:C,w:number,h:number,t:number,low:boolean){
@@ -21,7 +22,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   const opacity=low?1:ease(from,visible,t)*(1-ease(until,hidden,t))
   c.save()
   // The window has no caption. Let the whole skyline come into view.
-  if(!low)c.globalAlpha*=ease(.53,1.19,t)*(1-ease(june.silicon-2.94,june.silicon-2.21,t)+ease(june.silicon-.12,june.silicon+.62,t))
+  if(!low)c.globalAlpha*=ease(.42,1,t)*(1-ease(june.silicon-2.94,june.silicon-2.21,t)+ease(june.silicon-.12,june.silicon+.62,t))
   if(small){
     // The scanner's white housing rises behind this story's last lines.
     // Carry the solid part of the backing past them.
@@ -52,14 +53,31 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   if(at===june.fleet||at===june.debug){
     const paired=at===june.fleet
     const rows=paired?trainingTimes:
-      [[3.71,'Typically','2–3 days'],[4.90,'Claude','~2 hours']] as const
-    for(const [i,[delay,key,value]] of rows.entries()){
+      [[3.05,'normally','2–3 days',0],[4.90,'Claude','~2 hours',0]] as const
+    if(!paired){
+      c.save()
+      if(!low)c.globalAlpha*=ease(at+2.3,at+2.74,t)
+      top+=size*1.42
+      type(c,'Debugging time:',0,top,.68*size,'#e2cfa6','600 Work');c.restore()
+    }
+    for(const [i,[delay,key,value,minutes]] of rows.entries()){
       c.save()
       if(!low)c.globalAlpha*=ease(at+delay,at+delay+.44,t)
-      top+=size*(i===0?1.61:1.28)
-      const span=Math.min(area*.966,size*(paired?12.7:11.06))
-      type(c,key,0,top,(paired?.718:.765)*size,paper,'600 Work','left',paired?span*.625:undefined)
-      type(c,value,span,top,.817*size,i===0?paper:gold,'700 Gotham','right',span*(paired?.345:.62))
+      top+=size*(paired?(i===0?1.61:1.66):i===0?1.18:1.22)
+      const span=Math.min(area*.966,size*(paired?12.7:10.2))
+      type(c,key,0,top,(paired?.7:.765)*size,paper,'600 Work','left',span*.66)
+      type(c,value,span,top,.817*size,i===0?paper:gold,'700 Gotham','right',span*(paired?.33:.62))
+      if(paired){
+        // Both times on one scale. Each line fills while its robots train.
+        const [from,to]=i===0?[at+1.9,events.pull+.6]:[events.seat(0)-.3,events.seat(7)]
+        // The first one runs on past its 90 minutes and fades.
+        const y=top+.32*size,r=.085*size,full=span*.93/90,k=low?1:clamp((t-from)/(to-from))
+        const l=k*(i===0?span:full*minutes),color=i===0?'#cfd8da':gold
+        const g=c.createLinearGradient(0,0,span,0)
+        g.addColorStop(0,color);g.addColorStop(.92,color);g.addColorStop(1,color+'00')
+        c.fillStyle='#ffffff1c';c.beginPath();c.roundRect(0,y,span,2*r,r);c.fill()
+        c.fillStyle=g;c.beginPath();c.roundRect(0,y,Math.max(2*r,l),2*r,r);c.fill()
+      }
       c.restore()
     }
   }else if(follow){

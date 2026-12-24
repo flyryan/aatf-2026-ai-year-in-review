@@ -1,5 +1,5 @@
 import {type C,ease} from '../overture/paint.ts'
-import {duration,at} from './cues.ts'
+import {duration,prelude,at} from './cues.ts'
 import {type Art,bitmap} from './art.ts'
 import {Stage} from './stage.ts'
 import {view} from './shots.ts'
@@ -10,6 +10,8 @@ import {ahead} from '../overture/plates.ts'
 import {room,posed} from './room.ts'
 import {sheet,caption,byline} from './words.ts'
 import {Pace} from './pace.ts'
+import {approach,greet} from './opening.ts'
+import {follow,loose,watch} from './follow.ts'
 import {type Next} from './arrival.ts'
 import {tail} from './berth.ts'
 
@@ -21,27 +23,31 @@ const limit=master?1e9:1920*1200
 
 // Reduced motion turns the film into picture cards: one for each thing a line
 // asks for, drawn once it is there and all the words are down.
-const cards=[[0,3.3],[4.2,7.4],[8,15.2],[16,22.9],[24,28],[30,31.2],[32,39.2],[40,41.4],[42,43.4],[44,47],[48,55.2],[56,63],
+const cards=[[-4,3.3],[4.2,7.4],[8,15.2],[16,22.9],[24,28],[30,31.2],[32,39.2],[40,41.4],[42,43.4],[44,47],[48,55.2],[56,63],
   [64,75.4],[76,85.2],[86,95],[96,101],[103.2,111.4],[116,123.2],[123.6,130.9],[133.6,136.9]]
 export const card=(b:number)=>cards.findLast(([from])=>b>=from)![1]
 
 // His parts from the opening, and the drawings made for this film.
 const cels=['head','tail','torso','awe','string','offer','blink']
+// Only the film has these: his head, loose, for the tree.
+const turning=['tree-body','tree-heads']
 
 // The studio, with Skunky in it, for one camera. It goes behind the paper, and
 // it fades while only the writing is left. Says how far that has gone.
-export function studio(g:C,art:Art,b:number,{view:v,frame,shot}:ReturnType<typeof view>,low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width){
+export function studio(g:C,art:Art,b:number,{view:v,frame,shot}:ReturnType<typeof view>,low:boolean,paper:boolean,full=false,t=b*at(1),shape=g.canvas.height/g.canvas.width,early=false){
   const {width:w,height:h}=g.canvas,dark=ramp(75.7,78.5,b)*(1-ramp(115.9,118.4,b))
   v.plate=mix(v.plate,v.look.focus*1.7,dark)
   if(dark<1&&!full){
-    const pose=acting(b,low)
+    const pose=early?greet(b,acting(b,low),low):acting(b,low)
     if(shot.who&&shot.who!=='none'&&(paper||shot.who!=='string'))Object.assign(pose,{cel:shot.who},posing(shot.who,b,low))
     if(frame.desk){pose.x+=70;pose.y+=(frame.duck??0)-11}
+    if(early&&shot.id==='tree')watch(b,1/shape,pose)
+    if(early&&shot.id==='awe'&&loose(b))pose.head=follow(b,1/shape,pose,low)
     if(shot.who==='string'){
       const [x,y]=posed(pose)
       v.beat=b;v.thread=[(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]
     }
-    room(g,art,frame,t,pose,0,low)
+    room(g,art,frame,t,pose,0,low,early&&shot.id==='land'?b:undefined)
   }
   if(dark>0){
     const fill=g.createLinearGradient(0,0,0,h)
@@ -108,7 +114,8 @@ export class Opus{
     yield
     while(stage.grow())yield
     const tall=this.canvas.width/this.canvas.height<1.2
-    this.decoded=ahead([[9,1e9,...[tall?'studio-phone':'studio',...cels,...tall?[]:['room']].map(k=>this.art[k])]],bitmap)
+    // Two queues, because the clock below ends before a longer one would.
+    this.decoded=ahead([[tall?'studio-phone':'studio',...cels],[...turning,...tall?[]:['room']]].map(l=>[9,1e9,...l.map(k=>this.art[k])] as const),bitmap)
     // The studio's pictures come in one after the other meanwhile.
     const warm=stage.warm()
     for(let i=0,done=false;!done||i<60;i++){
@@ -122,24 +129,24 @@ export class Opus{
     }
   }
   frameAt(t:number,low=false){
-    t=Math.min(duration+this.tail,Math.max(0,t))
+    t=Math.min(duration+this.tail,Math.max(-prelude,t))
     if(!low&&!master&&this.pace.late(performance.now(),t))this.resize(this.canvas.width,this.canvas.height)
     this.draw(t,low)
   }
   private draw(t:number,low:boolean){
     const {c,stage}=this,{width:w,height:h}=this.canvas,b=low?card(t/at(1)):t/at(1)
-    const {view:v,frame:framing,shot}=view(b,w/h),paper=stage&&!this.lost
+    const {view:v,frame:framing,shot}=approach(b,w/h,view(b,w/h)),paper=stage&&!this.lost
     // Without the town there is nothing to come closer to.
     const frame=paper||shot.who?framing:view(0,w/h).frame
     Object.assign(v,this.view)
-    if(paper){stage.ready();stage.pose(b,low)}
+    if(paper){stage.ready();stage.glider.early=w/h<1.2?'upright':'wide';stage.pose(b,low)}
     v.thread=undefined;v.beat=undefined
     const next=paper?stage.arrival:undefined
     if(next){
       const k=1-next.plain,l=v.look
       l.plain=next.plain;l.aperture*=k;l.widest*=k;l.bloom*=k;l.edge*=k;l.reach*=next.soft
     }
-    const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w)
+    const dark=studio(this.behind,this.art,b,{view:v,frame,shot},low,!!paper,next?.full,t,h/w,true)
     c.imageSmoothingQuality='high'
     if(paper){
       if(!next?.full&&(dark<1||!this.empty))stage.plate.needsUpdate=true

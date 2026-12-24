@@ -1,7 +1,9 @@
-import {type C,type Paints,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet} from './paint.ts'
+import {type C,type Paints,type Point,ease,mix,windowed,keys,pulse,spot,paint,tint,oval,sheet} from './paint.ts'
 import type {Paper} from './paper.ts'
 import {head,eyeCamera,type Reflection} from './face.ts'
-import {chest,readingArm,writingArm} from './arms.ts'
+import {chest,writingArm} from './arms.ts'
+import {counting,deskShadow,drawArm,resting} from './far-arm.ts'
+import {terminalAt} from './terminals.ts'
 import {drawTumbler} from './tumbler.ts'
 import {rand} from '../stage/math.ts'
 import {decode} from './stream.ts'
@@ -43,7 +45,7 @@ function tabletop(c:C,notes:HTMLCanvasElement|undefined){
   paint(c,'M154 600 Q169 521 238 542 Q351 573 537 600 Q609 612 565 671 L158 606Z',tint(c,328,551,312,598,'#765436','#eed8ae','#b08b62'),1.8,'#372522')
 }
 
-function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,phone:boolean,page:Paper,at:ReturnType<typeof pose>,reflection?:Reflection,reach=0){
+function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,phone:boolean,page:Paper,at:ReturnType<typeof pose>,tile:(i:number)=>Point,reflection?:Reflection,reach=0){
   const {dx,dy,headX,headY,yaw,tail}=at
   // Tail and spine behind the back edge of the desk.
   c.save()
@@ -52,7 +54,12 @@ function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,ph
   c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()
   c.restore()
   tabletop(c,poster?undefined:page.deskSheet(c.canvas.width/c.canvas.height<1.01,t>=15))
-  readingArm(c,dx,dy,gx,t,phone,reach)
+  // When the pencil is clear, the other paw takes the corner of the leaf. On a
+  // phone the windows are above his head, and he follows them by eye alone.
+  const rest=resting(dx,dy,ease(366,450,gx),Math.max(reach,ease(43.76,44.95,t)))
+  const {arm,raised,light}=phone||reduced||t>13?{arm:rest,raised:0,light:0}:counting(rest,t,tile)
+  deskShadow(c,rest,raised)
+  drawArm(c,p.arm,arm,light)
   c.save();c.clip(new Path2D('M146 386 L1211 522 L1360 -181 L176 -190Z'))
   chest(c,dx,dy)
   c.restore()
@@ -148,7 +155,16 @@ export class Studio {
         (phone?74:160)+rand(i*2.3)*281+Math.cos(life)*17,radius,radius,
         'rgba(255,233,179,'+(.105+Math.sin(life)*.102)+')')
     }
-    actor(c,p,acting,gx,reduced,poster,phone,this.page,at,eye?.reflection,reach)
+    // Anchor the fifth terminal to the tip of the extended paw at 10.20s.
+    // Keep the type and windows fixed as the camera drifts behind them.
+    const factor=reduced?0:ease(6.8,11.99,10.20)
+    const k=w/vw*(1+.051*factor)
+    const tab:Point=[w*.5+(326-centerX-(25-31*tall)*factor)*k,h*.5+(245-centerY-15*factor)*k]
+    const tile=(i:number):Point=>{
+      const [x,y]=terminalAt(i,w*.059,tab)
+      return [(x-left)/scale,(y-top)/scale]
+    }
+    actor(c,p,acting,gx,reduced,poster,phone,this.page,at,tile,eye?.reflection,reach)
     const glow=poster?.12:.15*windowed(t,7.2,7.8,11.28,11.91)+.42*windowed(t,16.28,19.85,36.98,39.47)
     c.save();c.globalCompositeOperation='screen'
     c.globalAlpha*=glow
@@ -161,10 +177,6 @@ export class Studio {
     drawTumbler(c,t,r.canvas,reduced,city,!detail)
     detail?.surface(c)
     c.restore()
-    // Anchor the fifth terminal to the tip of the extended paw at 10.20s.
-    // Keep the type and windows fixed as the camera drifts behind them.
-    const factor=reduced?0:ease(6.8,11.99,10.20)
-    const k=w/vw*(1+.051*factor)
-    return [w*.5+(326-centerX-(25-31*tall)*factor)*k,h*.5+(245-centerY-15*factor)*k] as [number,number]
+    return tab
   }
 }

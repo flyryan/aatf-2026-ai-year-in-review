@@ -1,6 +1,6 @@
 import {type C,ease,tint,type,windowed} from '../overture/paint.ts'
 import {descriptions as earlier} from '../june/captions.ts'
-import {exposure,july} from './timing.ts'
+import {exposure,july,leaving} from './timing.ts'
 import {news,narration,parameters} from './copy.ts'
 import {amber,sky} from './frame.ts'
 import {parameterLights} from './signals.ts'
@@ -88,7 +88,7 @@ export function caption(c:C,w:number,h:number,t:number,low:boolean){
   }else{
     // Keep the shading off the log and the leftmost glass panel.
     const screen=low?Number(at===july.trace||at===july.local):windowed(t,34.18,36.45,50.72,51.34)
-    const hall=low?Number(at===july.weights):windowed(t,49.75,51,54.34,56.81)
+    const hall=low?Number(at===july.weights):windowed(t,49.75,51,...leaving)
     c.save();c.scale((.657-Math.max(.096*screen,.13*hall))*w,Math.max(.98*h,size*18.7))
     const g=c.createRadialGradient(.155,.24,.146,.131,.248,.723)
     for(const [s,a] of [[0,'ff'],[.27,'fa'],[.55,'d4'],[.79,'64'],[1,'00']] as const)g.addColorStop(s,sky+a)

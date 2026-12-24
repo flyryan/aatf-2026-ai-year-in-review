@@ -11,6 +11,7 @@ const frame=1/60
 // noted, and a frame may only do one of them.
 const stock=new Scene(),glow=new Scene()
 for(const s of [stock,glow])s.add(new Mesh(new PlaneGeometry(),new ShaderMaterial()))
+const sides=3
 function screening({city=true}={}){
   const log=[],plates=[0,1,2].map(()=>{const t=new Texture();t.image={width:4,height:4};return t})
   const mirror=new WebGLRenderTarget(1,1).texture,scene=new Scene()
@@ -18,9 +19,9 @@ function screening({city=true}={}){
   let compiled=false,target=null,parts=3,shape
   const program=n=>({isReady:()=>compiled,getUniforms(){log.push('program '+n)},getAttributes(){}})
   const film={
-    preparePrints(){},resize(w,h){canvas.width=w;canvas.height=h},frameAt(t){log.push(['draw',t])},advance(){},
+    preparePrints(){},resize(w,h){canvas.width=w;canvas.height=h},frameAt(t){log.push(['draw',t])},advance(){return true},
     *rehearse(){for(let i=0;i<2;i++){log.push('rehearse');yield}},dispose(){log.push('dispose')},
-    reel:city?{view(w,h){log.push('stock '+w+'x'+h);return [stock,{},'exposure']},prints:['frames']}:undefined,
+    reel:city?{view(w,h){log.push('stock '+w+'x'+h);return [stock,{},'exposure']},prints:['frames'],render(t,w,h,low,loop,extra){assert.equal(extra.image.pages,true);log.push('pages '+w+'x'+h)}}:undefined,
     city:city?{scene,build(){if(!parts)return false;log.push('part '+--parts);return true},resize(w,h){shape=w+'x'+h},
       get views(){assert.equal(parts,0);return [[scene,{},'exposure'],[scene,{},'mirror',scene.children[2]],[glow,{}]]},renderer:{
       capabilities:{getMaxAnisotropy(){}},info:{programs:[]},
@@ -35,7 +36,8 @@ function screening({city=true}={}){
     }}:undefined
   }
   let canvas
-  const insert=new Insert(Object.fromEntries(short.map(k=>[k,{naturalWidth:1}])),c=>{canvas=c;log.push('make');return film})
+  const insert=new Insert(Object.fromEntries(short.map(k=>[k,{naturalWidth:1}])),c=>{canvas=c;log.push('make');return film},
+    function*(){for(let i=0;i<sides;i++){log.push('type');yield}return {pages:true,width:16,height:9}})
   const run=async(from,to,w=1920,h=1080)=>{
     const steps=[]
     for(let t=from;t<to;t+=frame){
@@ -54,7 +56,7 @@ test('Astra’s city is prepared one step at a time, before its first frame',asy
   ready()
   steps.push(...await run(early+1,at.astra))
   assert.deepEqual(log.slice(10),[...[0,1,2,3,4].map(n=>'program '+n),'plate 0','plate 1','plate 2','plate frames',
-    ...Array(3).fill('draw exposure 48x27'),...Array(2).fill('draw mirror 48x27'),'draw null 48x27','rehearse','rehearse'])
+    ...Array(3).fill('draw exposure 48x27'),...Array(2).fill('draw mirror 48x27'),'draw null 48x27','rehearse','rehearse','type','type','type','pages 48x27'])
   assert.ok(steps.every(s=>s.length<2))
 })
 
@@ -65,7 +67,7 @@ test('It has seconds in hand, and leaves the cuts alone',async()=>{
   ready()
   assert.deepEqual((await run(at.waymo-.59,at.waymo+.59)).flat(),[])
   await run(at.waymo+.61,at.waymo+1.5)
-  assert.equal(log.at(-1),'rehearse')
+  assert.equal(log.at(-1),'pages 48x27')
 })
 
 test('After a jump the rest is prepared before the city is seen',async()=>{
@@ -104,12 +106,12 @@ test('A landing in the listening room does it all, unless there are seconds left
   const near=screening()
   see(near.insert,late-.3)
   assert.equal(near.log.filter(e=>/^part|^compile/.test(e)).length,8)
-  assert.deepEqual(near.log.slice(-3).map(String),['rehearse','rehearse','draw,'+(late-.3-at.astra)])
+  assert.deepEqual(near.log.slice(-7).map(String),['rehearse','rehearse','type','type','type','pages 48x27','draw,'+(late-.3-at.astra)])
   assert.deepEqual((await near.run(late-.3,late)).flat(),[])
   const soon=screening()
   soon.ready()
   see(soon.insert,at.astra+1)
-  assert.deepEqual(soon.log.map(String),['make','draw,1'])
+  assert.deepEqual(soon.log.map(String),['make','type','type','type','draw,1'])
   // Playing on is no landing.
   for(let t=at.astra+1;t<late;t+=frame){
     const n=soon.log.length
@@ -129,7 +131,7 @@ test('A phone held upright rehearses its own shape',async()=>{
 test('A browser without WebGL still rehearses the photographs',async()=>{
   const {log,run}=screening({city:false})
   await run(early,at.astra)
-  assert.deepEqual(log,['make','rehearse','rehearse'])
+  assert.deepEqual(log,['make','rehearse','rehearse','type','type','type'])
 })
 
 test('Leaving early lets go at once, and the next visit starts again',async()=>{
@@ -140,4 +142,36 @@ test('Leaving early lets go at once, and the next visit starts again',async()=>{
   await run(early,early+1)
   assert.equal(log.filter(e=>e==='make').length,2)
   insert.release()
+})
+
+// Four pages of small type, once set in one go, stopped the picture for a
+// moment on the cut from Astra's film into the scanner.
+test('The scanner’s pages are there before its first frame',async()=>{
+  const see=(insert,t,low=false)=>insert.scanner({w:1920,h:1080,c:{drawImage(){}},t,low})
+  const played=screening()
+  played.ready()
+  await played.run(early,at.astra)
+  assert.equal(played.log.filter(e=>e==='type').length,sides)
+  let n=played.log.length
+  await played.run(late,at.scanner)
+  see(played.insert,at.scanner)
+  assert.deepEqual(played.log.slice(n).filter(e=>e==='type'||/^pages/.test(e)),[])
+  // Someone who jumps into Astra's film gets them in the pause of the jump. No
+  // frame that plays there carries any of it.
+  for(const from of [at.astra+1,late+20]){
+    const jumped=screening()
+    jumped.ready()
+    jumped.insert.draw({w:1920,h:1080,c:{drawImage(){}},t:from,low:false})
+    assert.equal(jumped.log.filter(e=>e==='type').length,sides)
+    n=jumped.log.length
+    await jumped.run(from,at.scanner)
+    see(jumped.insert,at.scanner)
+    assert.ok(!jumped.log.slice(n).includes('type'))
+    assert.equal(jumped.log.filter(e=>/^pages/.test(e)).length,1)
+  }
+  // Turned round, they are set again at once, for the other shape.
+  await played.run(late+20,late+21)
+  n=played.log.length
+  played.insert.draw({w:1080,h:1920,c:{drawImage(){}},t:late+21,low:false})
+  assert.deepEqual(played.log.slice(n).map(String),['type','type','type','pages 27x48','draw,'+(late+21-at.astra)])
 })

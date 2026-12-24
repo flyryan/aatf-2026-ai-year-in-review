@@ -1,0 +1,25 @@
+X:1
+T:Onward
+M:4/4
+L:1/8
+Q:1/4=150
+K:D
+% The last three stories, from 4:56. The band plays on from bar 149 of Wake.
+% 150. METR. The phrase of the galaxies lands on F sharp and hands its pulse to plucked strings.
+"Bm7"f4 z4|
+% 151. The five notes of the first minute in B minor. The barrier comes down behind the last one.
+"Bm/A#"B c d f b2 z2|
+% 152. They run on up the steps, two up and one back.
+"Bm/A"B d c e d f e g|"E7/G#"e f d f b2 z2|
+% 154. The watchman's desk. Only his clock. One beat of silence, then the lights turn white.
+"F#7sus"z8|"Gmaj9"z8|"Aadd9"z8|
+% 157. Five terminals, one hand.
+"D5"z2 d4 e2-|"D5"e f3 a2 d'2|
+% 159. The same five notes without the hand. Every group of players has its own speed.
+"Bm7"d e f a d'2 z2|"Gmaj9"d e f a d'2 z2|"D/F#"d e f a d'2 z2|
+% 162. Everybody. The rhythm of the opening, stretched over two bars.
+"Gmaj9"d5 e3-|"A9sus"e f4 a3|
+% 164. The fifth note is the train. It comes down the same steps, each longer than the last.
+"D/F#"d'8|"Gmaj9"a8|"Em9"f8-|"D/A"f4 e4-|"A9sus"e8|"A9sus"E8-|
+% 170. Behind the last picture. The D is left to the landing.
+"A5"E8-|"A5"E8|"A5"z8|"A5"z8|"A5"z8|"A5"z8|

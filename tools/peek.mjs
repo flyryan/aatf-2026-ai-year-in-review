@@ -33,16 +33,20 @@ try{
   page.on('response',r=>{if(!r.ok()&&r.status()!==304)errors.push(r.status()+' '+r.url())})
   await page.goto(server.resolvedUrls.local[0]+'december.html?capture')
   await page.waitForFunction(()=>window.capture,null,{timeout:120000})
-  const {length,cues}=await page.evaluate(async()=>{
+  const {length,cues,joins}=await page.evaluate(async()=>{
     await document.fonts.ready
-    const [{descriptions},{withRewind}]=await Promise.all([import('/src/december/copy.ts'),import('/src/previously/timeline.ts')])
-    return {length:Number(document.getElementById('position').max),cues:withRewind(descriptions).map(c=>c[0])}
+    const [{descriptions},{withRewind},{listen,extra}]=await Promise.all([import('/src/december/copy.ts'),import('/src/previously/timeline.ts'),import('/src/ending/join.ts')])
+    let ending=[]
+    listen(lines=>{ending=lines})
+    const length=Number(document.getElementById('position').max)
+    return {length,joins:extra?length-extra:undefined,cues:[...withRewind(descriptions),...ending].map(c=>c[0])}
   })
   await page.evaluate(({width,height})=>{
     // Claude's film draws itself smaller on a machine that runs late. Hold the
     // clock still, so that a slow drawing never counts as that.
     performance.now=()=>0
-    const film=document.getElementById('screen')
+    // The ending has canvases of its own.
+    const film=()=>window.shown?.()??document.getElementById('screen')
     const canvas=(w,h)=>{
       const c=document.createElement('canvas').getContext('2d',{alpha:false,willReadFrequently:true})
       c.canvas.width=w;c.canvas.height=h;c.imageSmoothingQuality='high'
@@ -51,7 +55,7 @@ try{
     const tiny=canvas(64,36),small=canvas(width,height)
     const reduce=async(t,c)=>{
       await window.capture(t,4*width,4*height)
-      const image=await createImageBitmap(film,{resizeWidth:c.canvas.width,resizeHeight:c.canvas.height,resizeQuality:'high'})
+      const image=await createImageBitmap(film(),{resizeWidth:c.canvas.width,resizeHeight:c.canvas.height,resizeQuality:'high'})
       c.drawImage(image,0,0);image.close()
       return c
     }
@@ -75,6 +79,9 @@ try{
     return result.map(s=>Buffer.from(s,'base64'))
   }
 
+  // The ending draws on canvases of its own. If it isn't there, December's last
+  // picture would stand in every one of its places, and nobody would notice.
+  if(joins){const [a,b]=await sketch([joins-.1,joins+20]);if(a.equals(b))throw Error('The ending isn’t drawn')}
   const book=existsSync(list)?JSON.parse(readFileSync(list,'utf8')):{sheets:[]}
   const count=Math.ceil(length/stretch),first=Math.floor(from/stretch),last=Math.min(count,Math.ceil(to/stretch))
   mkdirSync(folder,{recursive:true})

@@ -1,0 +1,7 @@
+/* The two canvases of the ending lie exactly on the film's own and let every touch through. */
+#landing,#hall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* The film goes on below for a tube, a pane or a window. Nobody sees it there, but it still takes the taps. */
+#screen:has(~ :is(#landing,#hall):not([hidden])){opacity:0}
+/* On a phone that fills the screen: as in opening.css. */
+.whole body:not([data-state=poster]) :is(#landing,#hall){height:calc(100% + var(--more));-webkit-box-reflect:above 0 linear-gradient(#000,transparent 34px)}
+@media(min-aspect-ratio:1){.whole body:not([data-state=poster]) :is(#landing,#hall){-webkit-box-reflect:above 0 linear-gradient(#000,transparent 96px)}}

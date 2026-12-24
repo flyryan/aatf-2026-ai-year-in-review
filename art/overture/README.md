@@ -2,7 +2,9 @@
 
 The [desktop](wide.webp), [phone](phone.webp) and [city](field.webp) mockups set the composition for the first 52 seconds. The [image receipts](usage.json) record the cost and hash of each original generated through OpenRouter. Briefs live in `art/briefs/overture-*.json`. The player draws its own lettering and uses the supplied brand marks.
 
-[Skunky’s grip](grip-study.webp), [resting paws](page-paws.webp) and [pencil from above](pencil-pov.webp) are pose references. All three came from Nano Banana 3 through the AATF OpenRouter account. The player animates the outlines of the paws and arms directly. The unused reach study remains in the receipts.
+[Skunky’s grip](grip-study.webp), [resting paws](page-paws.webp) and [pencil from above](pencil-pov.webp) are pose references. All three came from Nano Banana 3 through the AATF OpenRouter account. The player animates the outlines of the near arm and its paw directly. The unused reach study remains in the receipts.
+
+His far arm is painted. [At rest](arm-rest.webp), [half open](arm-half.webp) and [pointing](arm-point.webp) share one forearm. `uv run tools/overture-arm.py` straightens that forearm and packs it with the three paws into `public/overture/arm.webp`, and `src/overture/far-arm.ts` bends it along the arm of every frame. He points at the terminals with it here, and at the red plane in January.
 
 Open [the offline player](../../AATF-2026-Opening.html), or run `npm run dev` from the project root and visit `/opening.html`. The earlier full review prototype remains at `/`. The player’s sources panel explains the two stories and distinguishes the illustrated details from the reports.
 
@@ -34,7 +36,7 @@ Keep `npm run opening:site` and `tests/opening-site.py` for the original 52-seco
 
 ## Working on the opening
 
-In `src/overture`, edit `film.ts` for the shot sequence, `captions.ts` for text, `face.ts`, `arms.ts` and `hands.ts` for Skunky, `tumbler.ts` for the glass, and `vortex*.ts` for the city and current. The five activation times in `terminals.ts` also drive the reflections on the glass. Keep the chimes in `tools/overture-score.py` in sync.
+In `src/overture`, edit `film.ts` for the shot sequence, `captions.ts` for text, `face.ts`, `arms.ts`, `far-arm.ts` and `hands.ts` for Skunky, `tumbler.ts` for the glass, and `vortex*.ts` for the city and current. The five activation times in `terminals.ts` also drive the reflections on the glass. Keep the chimes in `tools/overture-score.py` in sync.
 
 The first five lights in the city line up with the five reflections. Every lifted pane has a fixed address. The spiral illustrates inward motion and axial stretching. The light count represents the reported order of magnitude of the agent group. The underlying mathematics and the contribution of the researchers are described in [OpenAI’s report](https://openai.com/index/navier-stokes-solution/).
 

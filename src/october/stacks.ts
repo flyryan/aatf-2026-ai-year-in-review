@@ -5,13 +5,15 @@ import {type Art} from './art.ts'
 import {type Camera,type Mark,bays,eaves,level,radius,opening,crown,step,point,glass} from './cupola.ts'
 import {iris} from './iris.ts'
 import {moon} from './moon.ts'
+import {desk,desks,lamplight,lay,morning} from './desks.ts'
 
 // One family of brass spandrels and three sets of books, sampled from the
 // same painted bindings we'll meet close-up in the second half of October.
 const brass=['#1b1217','#805029','#dba86b','#885131','#392230','#27171a']
 const dark='#170f18'
-function shelves(pic:HTMLImageElement,variant:number){
-  const c=sheet(216,388)
+function shelves(pic:HTMLImageElement,variant:number,k=1){
+  const c=sheet(216*k,388*k)
+  c.scale(k,k)
   const im=source(pic),s=im.width/1000
   c.fillStyle=tint(c,0,0,20,388,'#1e191c','#462733','#784426','#2c1520')
   c.fillRect(0,0,216,388)
@@ -51,8 +53,9 @@ function shelves(pic:HTMLImageElement,variant:number){
   return c.canvas
 }
 
-function rail(){
-  const c=sheet(216,138)
+function rail(k=1,dim=false){
+  const c=sheet(216*k,138*k)
+  c.scale(k,k)
   const metal=(x:number)=>tint(c,x-8,0,x+8,0,...brass)
   for(let i=0;i<=6;i++){
     c.save();c.translate(36*i,0)
@@ -63,14 +66,26 @@ function rail(){
     c.fillStyle=tint(c,0,y,0,y+h,...brass)
     c.fillRect(0,y,216,h)
   }
+  if(dim){c.globalCompositeOperation='source-atop';c.fillStyle=blue;c.fillRect(0,0,216,138)}
   return c.canvas
 }
+const blue='#081528'
 const texture=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement}>()
 function bind(pic:HTMLImageElement){
   let entry=texture.get(pic)
   if(!entry){
     entry={volumes:[0,1,2].map(i=>shelves(pic,i)),rail:rail()}
     texture.set(pic,entry)
+  }
+  return entry
+}
+// The same brass and bindings for the moment the camera is right beside them.
+const close=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement,dim:HTMLCanvasElement[]}>()
+export function prepareGallery(pic:HTMLImageElement){
+  let entry=close.get(pic)
+  if(!entry){
+    entry={volumes:[0,1,2].map(i=>shelves(pic,i,4)),rail:rail(5),dim:[rail(1,true),rail(5,true)]}
+    close.set(pic,entry)
   }
   return entry
 }
@@ -132,6 +147,55 @@ export function panel(c:C,im:HTMLCanvasElement,a:Mark,b:Mark,d:Mark,e:Mark,
   half(d,e,b,true)
 }
 
+// With people at work in the galleries: every storey from the far one to the
+// near one, each with its floor, its desks and then the rail in front.
+const steps=desks.map(d=>({d,n:Math.min(d.bay,bays-d.bay)})).sort((a,b)=>b.n-a.n)
+function galleries(c:C,cam:Camera,art:Art,t:number){
+  const far=bind(art.shelf),fine=prepareGallery(art.shelf)
+  const shell=(i:number,r:number,y:number)=>cam.ring((i-.5)*step,r,y)
+  const face=(i:number,r:number,top:number,bottom:number,small:HTMLCanvasElement,large:HTMLCanvasElement)=>{
+    const A=shell(i,r,top),B=shell(i+1,r,top),D=shell(i+1,r,bottom),E=shell(i,r,bottom)
+    if(outside(cam,A,B,D,E))return
+    const ends=[Math.min(A.depth,B.depth),Math.min(D.depth,E.depth)],wide=Math.max(Math.abs(B.x-A.x),Math.abs(D.x-E.x))
+    if(Math.min(...ends)>1.1&&wide<420){panel(c,small,A,B,D,E);return}
+    // Leave out what stands behind the lens.
+    const from=ends[0]>.42?0:(.42-ends[0])/(ends[1]-ends[0])
+    if(ends[1]<.42)return
+    lay(c,large,(u,v)=>{
+      const y=top+(bottom-top)*v,p=shell(i,r,y),q=shell(i+1,r,y)
+      // Straight between the two posts, as the builders made it.
+      const k=u*p.depth/(q.depth+u*(p.depth-q.depth)||1)
+      return {x:p.x+(q.x-p.x)*k,y:p.y+(q.y-p.y)*k,depth:p.depth+(q.depth-p.depth)*k}
+    },1,Math.abs(Math.log(A.depth>.3&&B.depth>.3?A.depth/B.depth:D.depth/E.depth))>.02?3:1,from,300)
+  }
+  for(let i=0;i<bays;i++)for(let j=0;j<6;j++){
+    const y=eaves-level*j
+    face(i,radius,y,y-level,far.volumes[(i*5+j)%3],fine.volumes[(i*5+j)%3])
+  }
+  const inner=radius-1.17,floors=Array.from({length:6},(_,j)=>eaves-level*j-.05)
+  const order=[...floors.keys()].sort((a,b)=>Math.abs(floors[b]-cam.altitude)-Math.abs(floors[a]-cam.altitude))
+  const dim=shadow(t)
+  function storey(j:number,dim:number){
+    const y=floors[j],floor=y>cam.altitude?y-.27:y
+    for(let i=0;i<bays;i++){
+      const ends=[shell(i,radius,floor),shell(i+1,radius,floor),shell(i+1,inner,floor),shell(i,inner,floor)] as const
+      if(outside(cam,...ends)||Math.min(...ends.map(p=>p.depth))<.3)continue
+      const shape=ends.map(point)
+      polygon(c,shape,floor<cam.altitude?'#775137':'#29191d',1.3,dark)
+      if(dim)alpha(c,dim,()=>polygon(c,shape,blue))
+    }
+    for(const {d} of steps)if(d.story===j)desk(c,cam,d,t,art)
+    for(let i=0;i<bays;i++){
+      face(i,inner,y+1.03,y-.38,far.rail,fine.rail)
+      if(dim)alpha(c,dim,()=>face(i,inner,y+1.03,y-.38,...fine.dim as [HTMLCanvasElement,HTMLCanvasElement]))
+    }
+  }
+  storey(0,0)
+  roof(c,cam,t)
+  // Dim the books and the roof first. The lamps shine into the dark.
+  alpha(c,dim,()=>{c.fillStyle=blue;c.fillRect(0,0,cam.w,cam.h)})
+  for(const j of order)if(j)storey(j,dim)
+}
 function walls(c:C,cam:Camera,art:Art,t:number){
   const {volumes,rail}=bind(art.shelf)
   const shell=(i:number,r:number,y:number)=>cam.ring((i-.5)*step,r,y)
@@ -216,12 +280,19 @@ export function stacks(c:C,cam:Camera,t:number,a:Art){
   c.fillStyle=sky;c.fillRect(0,0,w,h)
   skylight(c,cam,a,t)
   iris(c,cam,t)
+  const working=t>=morning
   alpha(c,1-ease(76.14,77.94,t),()=>{
-    walls(c,cam,a,t)
-    roof(c,cam,t)
+    if(working)galleries(c,cam,a,t)
+    else{
+      walls(c,cam,a,t)
+      roof(c,cam,t)
+    }
   })
-  const shade=.093+.413*ease(26,31,t)+.134*ease(35.49,38.99,t)-.107*ease(46,55,t)
-  alpha(c,shade*(1-ease(71.41,76.74,t)),()=>{
-    c.fillStyle='#081528';c.fillRect(0,0,w,h)
+  if(!working)alpha(c,shadow(t),()=>{
+    c.fillStyle=blue;c.fillRect(0,0,w,h)
   })
+  if(working)alpha(c,1-ease(76.14,77.94,t),()=>lamplight(c,cam,t))
 }
+// Without the lamps the whole room sinks back into the night.
+const shadow=(t:number)=>(.093+.413*ease(26,31,t)+.134*ease(35.49,38.99,t)-.107*ease(46,55,t))*(1-ease(71.41,76.74,t))+
+  .17*ease(67.4,69.4,t)*(1-ease(71.2,73.2,t))

@@ -68,9 +68,14 @@ def effects(cache=False):
         )
     )[:, None]
     fx = foley.soundtrack(fx)
-    # The same train reappears in the distance, running right to left.
+    # The same train waits on the near end of the bridge in the marble, on
+    # the left. It lets off steam, pulls away and rolls on into August, whose
+    # mix picks up this recording where it stops here.
     train = s.u.Locomotive(fx[2 * sr :], 0, 0)
-    train.play(78.95, "rolling", 1.41, 2.83, -28.1, (0.38, -0.42), 0.5, 0.86, 0.95, (92, 2350))
+    train.play(79.45, "valve", 0, 1.1, -36.5, (-0.58, -0.5), 0.3, 0.6, 0.9, (240, 4200))
+    train.play(79.6, "rolling", 1.82, 2.39, -28.8, (-0.6, -0.42), 1.7, 0.32, 0.95, (83, 2170))
+    for at, offset, level in ((80, 0.024, -34.6), (81.6, 0.49, -35)):
+        train.play(at, "exhaust", offset, min(0.34, 81.99-at), level, -0.52, 0.036, 0.16, 0.98, (128, 2500))
     return fx
 
 

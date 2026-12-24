@@ -2,14 +2,14 @@
   "start": 1540,
   "bpm": 150,
   "beats": 4,
-  "bars": 185,
-  "duration": 296,
-  "through": "2026-12-21",
+  "bars": 206,
+  "duration": 329.6,
+  "through": "2026-12-23",
   "slots": [
     {
       "id": "late",
-      "after": "cosmos",
-      "from": "2026-12-22",
+      "after": "slowdown",
+      "from": "2026-12-24",
       "through": "2026-12-31"
     }
   ],
@@ -66,7 +66,7 @@
       "bars": 7,
       "option": 44,
       "day": "4",
-      "hold": 8.52
+      "hold": 9.36
     },
     {
       "id": "edit",
@@ -216,15 +216,15 @@
       "id": "opus",
       "start": 211.2,
       "bar": 132,
-      "bars": 35,
+      "bars": 36,
       "option": 3,
       "day": "21",
-      "hold": 52
+      "hold": 53.6
     },
     {
       "id": "pretraining",
-      "start": 267.2,
-      "bar": 167,
+      "start": 268.8,
+      "bar": 168,
       "bars": 4,
       "option": 32,
       "day": "21",
@@ -232,8 +232,8 @@
     },
     {
       "id": "wait",
-      "start": 273.6,
-      "bar": 171,
+      "start": 275.2,
+      "bar": 172,
       "bars": 4,
       "option": 5,
       "day": "21",
@@ -241,8 +241,8 @@
     },
     {
       "id": "voyager",
-      "start": 280,
-      "bar": 175,
+      "start": 281.6,
+      "bar": 176,
       "bars": 6,
       "option": 1,
       "day": "21",
@@ -250,12 +250,39 @@
     },
     {
       "id": "cosmos",
-      "start": 289.6,
-      "bar": 181,
+      "start": 291.2,
+      "bar": 182,
       "bars": 4,
       "option": 47,
       "day": "21",
       "hold": 4.51
+    },
+    {
+      "id": "metr",
+      "start": 297.6,
+      "bar": 186,
+      "bars": 7,
+      "option": 51,
+      "day": "22",
+      "hold": 8.2
+    },
+    {
+      "id": "thousands",
+      "start": 308.8,
+      "bar": 193,
+      "bars": 7,
+      "option": 55,
+      "day": "23",
+      "hold": 8.6
+    },
+    {
+      "id": "slowdown",
+      "start": 320,
+      "bar": 200,
+      "bars": 6,
+      "option": 54,
+      "day": "23",
+      "hold": 8.4
     }
   ]
 }

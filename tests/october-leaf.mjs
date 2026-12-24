@@ -1,27 +1,23 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {width,height} from '../src/october/bindings.ts'
-import {leaf,departure,arrival,postcardFrame,desk,plane,skew,delay} from '../src/october/leaf.ts'
+import {leaf,departure,arrival,postcardFrame,desk,delay,folder,lying,onStack,page,plus,table,unit} from '../src/october/leaf.ts'
 import {at} from '../src/september/stage.ts'
 import {ids,overlap,cuts,stageTime} from '../src/october/timing.ts'
 
 const screens=[[320,780],[390,844],[750,845],[1024,768],[1280,720],[2060,768]]
 const same=(a,b)=>assert.ok(Math.abs(a-b)<.00001,a+' vs '+b)
-function world(card,{x,y,depth}){
-  const {cam,perspective,origin}=card
-  const d=origin.depth+(depth-origin.depth)*perspective
-  return [(x-cam.cx)*d/cam.focal,(y-cam.cy)*d/cam.focal,depth]
+function world({cam},{x,y,depth}){
+  return [(x-cam.cx)*depth/cam.focal,(y-cam.cy)*depth/cam.focal,depth]
 }
 
-test('the right-hand leaf lifts from its page with an unchanging physical width',()=>{
+test('the golden page lies exactly on the papers in the folder and lifts off with an unchanging size',()=>{
   for(const [w,h] of screens){
-    const card=leaf(w,h,departure),f=desk(w,h,departure+delay)
-    const projected=221*(width*.918)/(height*.937)/skew
+    const card=leaf(w,h,departure),cam=table(desk(w,h,departure+delay)),[across,down]=lying(folder.turn)
     for(const u of [0,1])for(const v of [0,1]){
-      const x=projected*(u-.5),y=221*(v-.5)
-      const [X,Y]=at(f,625+plane.xx*x+plane.yx*y,627+plane.xy*x+plane.yy*y)
+      const [x,y,z]=plus(onStack(1),[across,(u-.5)*page.width*unit],[down,(v-.5)*page.height*unit])
       const p=card.at(u,v)
-      same(p.x,X);same(p.y,Y)
+      same(p.x,cam.cx+cam.focal*x/z);same(p.y,cam.cy+cam.focal*y/z)
     }
     for(let t=departure;t<=arrival;t+=.031){
       const c=leaf(w,h,t),q=c.at
@@ -34,6 +30,12 @@ test('the right-hand leaf lifts from its page with an unchanging physical width'
       }
       assert.ok(Math.abs(width*.918-length)<.001)
     }
+  }
+})
+test('the page tips up towards us and never shows its back before it turns',()=>{
+  for(const [w,h] of screens)for(let t=departure;t<171.9;t+=.02){
+    const {at}=leaf(w,h,t),top=at(.5,0),foot=at(.5,1)
+    assert.ok(foot.y>top.y&&foot.depth<top.depth+1,w+' '+t)
   }
 })
 

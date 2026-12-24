@@ -1,0 +1,12 @@
+{
+  "prompt": "Production animation cel for the character in the FIRST reference frame. Draw ONLY his FAR ARM, the one on the LEFT of that picture, as one isolated cut-out on a fully transparent background: upper arm, elbow, forearm and paw in one continuous piece. Nothing else: no body, no head, no scarf, no chest, no desk, no glass, no shadow on the ground. The arm belongs to this exact skunk: charcoal-black furry skin with a warm brown sheen from the lamp on its upper left side and a cool blue rim on its lower right side, thick soft cartoon limb, slim silver-grey circuit traces with small open ring nodes running along the forearm and the upper arm, the traces ending before the wrist, the same crisp dark ink outline with a few short tufts of fur at the elbow and wrist. His paw has exactly FOUR digits: three rounded cartoon fingers and one thumb, all covered in the same dark charcoal fur with soft rounded tips. No claws, no nails, no pink pads, no human skin, no fifth finger. POSE: he points at something up and to the left of him. The arm comes from the lower right corner of the picture, where the cut end of the upper arm is at the right edge. The upper arm runs left and a little down to a softly bent elbow, then the forearm rises to the upper left to the wrist. The hand continues the line of the forearm. The INDEX finger is stretched out straight, long and clear, pointing to the upper left, about 30 degrees above the horizontal, its rounded tip the leftmost and highest point of the whole drawing. The other two fingers are curled back tightly into the palm with their knuckles showing one behind the other under the index finger, and the thumb lies folded across them. We look at the hand from the front and slightly below, thumb side towards us. A confident, readable, elegant pointing hand as in a classic hand-drawn animated feature. Keep a margin around the finger tip. The whole arm fills the width of the picture. Matching cel illustration with the same line weight, soft painted volume and texture as the reference.",
+  "refs": [
+    "masters/overture-wide.png",
+    "masters/overture-reach-study.png",
+    "masters/overture-page-paws.png"
+  ],
+  "ratio": "3:2",
+  "resolution": "1K",
+  "transparent": true,
+  "width": 1400
+}

@@ -4,14 +4,14 @@ import {readFileSync} from 'node:fs'
 import edit from '../art/october/cues.json' with {type:'json'}
 import captions from '../art/october/captions.json' with {type:'json'}
 import outline from '../research/outline/10.json' with {type:'json'}
+import {track} from '../src/october/cards.ts'
 import catalog from '../research/2026-catalog.json' with {type:'json'}
 
 function script(card){
-  const {lines,creditLine,detail=[],follow}=card
+  const {lines,creditLine,detail=[]}=card
   const parts=lines.map(s=>s.replace(/^[*+]/,''))
   if(creditLine)parts.push('('+creditLine+')')
   parts.push(...detail)
-  if(follow)parts.push(script(follow))
   return parts.join(' ')
 }
 
@@ -35,9 +35,14 @@ test('October’s dated headlines, timecodes, source buttons and accessible note
     assert.equal(film.option,option)
     assert.equal(film.seconds+start,edit.shots[i+1]?.start??edit.duration)
     const {stamp,action,poem=[]}=captions[id]
-    assert.equal(film.line,script(captions[id]))
-    const words=[film.line,...poem].join(' ').split(/\s+/).filter(word=>word!=='✨')
-    assert.ok(words.length*60 <= (film.seconds-1.5)*150,id)
+    const cards=[captions[id],captions[id].follow].filter(Boolean)
+    assert.equal(film.line,cards.map(script).join('\n'))
+    const own=cards.some(card=>card.at!==undefined)
+    assert.deepEqual(film.cues,own?cards.map(({at=start})=>({at:Number((at-start).toFixed(3))})):undefined,id)
+    if(poem.length){
+      const words=[film.line,...poem].join(' ').split(/\s+/).filter(word=>word!=='✨')
+      assert.ok(words.length*60 <= (film.seconds-1.5)*150,id)
+    }
     if(poem.length){
       assert.ok(film.move.includes(poem.join(' / ')))
       for(const line of poem)assert.ok(reader.includes(line),line)
@@ -80,16 +85,32 @@ test('the October source remains dated, with no duplicate video or jump to a rem
   assert.doesNotMatch(JSON.stringify(captions),/Terence Tao|Numberphile|2050|Who knows\?/i)
 })
 
+test('every caption stands long enough for 150 words a minute',()=>{
+  // One interval to settle in each continuous shot, as in the outline.
+  for(const [i,{shot,at,card}] of track.entries()){
+    const until=track[i+1]?.at??edit.duration
+    const settle=Math.max(0,1.5-Math.max(0,at-edit.shots[shot].start))
+    assert.ok(script(card).split(/\s+/).length*.4<=until-at-settle+1e-6,card.lines.join(' '))
+  }
+  // The three about October 6 each have time to settle as well.
+  const own=track.filter(({shot})=>['witness','moonrise'].includes(edit.shots[shot].id))
+  assert.equal(own.length,3)
+  for(const cue of own){
+    const until=track[track.indexOf(cue)+1].at
+    assert.ok(script(cue.card).split(/\s+/).length*.4+1.5<=until-cue.at+1e-6,cue.card.lines.join(' '))
+  }
+})
+
 test('leave time to read each detail after its headline',()=>{
   const words=parts=>parts.join(' ').split(/\s+/).length
   for(const [i,{id,start}] of edit.shots.entries()){
-    const card=captions[id],end=edit.shots[i+1]?.start??edit.duration
+    const card=captions[id],next=edit.shots[i+1],end=captions[next?.id]?.at??next?.start??edit.duration
     for(const {lines,detail,detailAt,follow,at=start} of [card,card.follow].filter(Boolean)){
       if(!detail)continue
       const stop=follow?.at??end
-      assert.ok(words([...lines,...detail])*.4<=stop-at-1.5,id)
-      assert.ok(detailAt-at>=words(lines)*.4+.4,id)
-      assert.ok(stop-detailAt>=words(detail)*.4+1.15,id)
+      assert.ok(words([...lines,...detail])*.4<=stop-at-1.5+1e-6,id)
+      assert.ok(detailAt-at>=words(lines)*.4+.4-1e-6,id)
+      assert.ok(stop-detailAt>=words(detail)*.4+1.15-1e-6,id)
     }
   }
 })

@@ -28,7 +28,7 @@ export function groups(t:number,r:Tower){
   if(t<r.start)return 0
   return Math.min(100,1+Math.floor(100*ease(r.start,r.start+(r.main?2.47:1.56),t)))
 }
-function facade(on:boolean,cool:boolean){
+function* facade(on:boolean,cool:boolean):Generator<void,HTMLCanvasElement>{
   const c=sheet(800,2000)
   c.scale(4,4)
   const bright=cool?['#cdf7ef','#66d6e3','#77aeb8']:['#fffcde','#ffd38b','#c38839']
@@ -54,14 +54,23 @@ function facade(on:boolean,cool:boolean){
       rect(c,x+2,y+9.3,7.3,.36,0,'#cb9c5f')
       if(j%5===0)rect(c,x,y,10,.72,0,'#bc996a')
     }
+    if(i%2)yield
   }
   return c.canvas
 }
-let glass:HTMLCanvasElement[]=[]
-export function glaze(){
-  if(!glass.length)glass=[facade(false,false),facade(true,false),facade(true,true)]
+let glass:HTMLCanvasElement[]=[],glazing:Generator<void,void>|undefined
+function* fronts(){
+  const done:HTMLCanvasElement[]=[]
+  for(const [on,cool] of [[false,false],[true,false],[true,true]] as const)done.push(yield* facade(on,cool))
+  glass=done
 }
-export function forget(){glass=[]}
+// Two columns of windows at a time while there is time, or all that is missing.
+export function glaze(steps=Infinity){
+  if(glass.length)return
+  glazing??=fronts()
+  while(steps-->0&&!glazing.next().done);
+}
+export function forget(){glass=[];glazing=undefined}
 
 function signs(c:C,t:number){
   // A team assembles at a row of lit terminals before the pull-back.
@@ -198,7 +207,8 @@ function lantern(r:Tower,t:number,list:Flight[]){
   }
   return {warm,flare}
 }
-function skyline(c:C,r:Tower,t:number,k:number,list:Flight[]){
+// Where walls hide the arcade, `street` leaves it out.
+export function skyline(c:C,r:Tower,t:number,k:number,list:Flight[],street=true){
   const {d,y,x,row,main,seed}=r
   const cool=rand(seed*7)>.58&&!main
   const lit=groups(t,r),u=lit/100
@@ -254,14 +264,14 @@ function skyline(c:C,r:Tower,t:number,k:number,list:Flight[]){
   // The lit offices sit above a plinth and covered arcade. Carry the
   // structure to street level, even at the far end of the pull-back.
   rect(c,-102,485,204,420,0,tint(c,-100,480,100,500,'#0e1b2b','#24374e','#132239'))
-  for(let i=0;i<6;i++){
+  if(street)for(let i=0;i<6;i++){
     const x=-93+32*i
     rect(c,x,505,21,226,10,tint(c,x,510,x,777,'#cea468','#437679','#101a28'),3,'#1d2532')
     line(c,[x+10,505],[x+10,875],3,'#1d2030')
     line(c,[x+29,500],[x+29,812],3,'#937454')
     for(let y=540;y<800;y+=31)line(c,[x,y],[x+23,y],3,'#1b2134')
   }
-  for(let b=0;b<4;b++){
+  if(street)for(let b=0;b<4;b++){
     rect(c,-117-b*7,618+b*18,234+b*14,20,2,cap,2,'#775844')
   }
   c.imageSmoothingQuality=k<1.2?'high':'low'

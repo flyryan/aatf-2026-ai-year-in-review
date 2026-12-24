@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1923">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AATF’s 2026 AI Year in Review · The ending</title>
+  <link rel="icon" href="./brand/favicon.png">
+  <link rel="stylesheet" href="./src/december/december.css">
+</head>
+<body data-state="poster" class="loading">
+  <main id="theater" aria-label="The ending of AATF’s 2026 AI Year in Review">
+    <canvas id="screen" aria-label="The ending" role="img"></canvas>
+    <section id="poster" aria-label="The ending">
+      <div class="cover">
+        <h1>The<br>ending</h1>
+        <button id="start" disabled>
+          <span class="seal"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9Q6 1.8 8 3L21 10.7Q23 12 21 13.3L8 21Q6 22.2 6 20.1Z" fill="currentColor"/></svg></span>
+          <span class="invitation">Loading film</span>
+        </button>
+      </div>
+    </section>
+    <nav id="modes" aria-label="Film settings">
+      <button id="sound" aria-label="Mute" title="Mute (M)"></button>
+      <button id="reduce" aria-label="Reduce motion" aria-pressed="false" title="Reduce motion"></button>
+      <button id="expand" aria-label="Fullscreen" title="Fullscreen (F)"></button>
+    </nav>
+    <div id="bar" role="group" aria-label="Film controls" hidden>
+      <input id="position" type="range" min="0" max="347.2" step=".01" value="0" aria-label="Position in the ending">
+      <div class="buttons">
+        <button id="play" aria-label="Pause" title="Pause (Space)"></button>
+        <button id="again" aria-label="Restart" title="Restart (R)"></button>
+        <button id="replay" title="Play again (R)" hidden>Play again</button>
+        <time id="elapsed">0:00 / 4:56</time>
+        <button id="info" aria-haspopup="dialog">Sources</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <p id="caption" class="sr" aria-live="polite"></p>
+    <noscript>Turn on JavaScript to watch the film.</noscript>
+  </main>
+  <dialog id="notes" aria-labelledby="heading">
+    <button autofocus id="close" aria-label="Close sources"></button>
+    <h2 id="heading">The ending</h2>
+  </dialog>
+  <script type="module" src="./src/ending/player.ts"></script>
+</body>
+</html>

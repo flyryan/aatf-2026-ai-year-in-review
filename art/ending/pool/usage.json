@@ -1,0 +1,70 @@
+{
+  "totalUSD": 0,
+  "note": "Nothing was generated for this station. Every picture comes from a file of the night of December 19, 2026. The sources are kept locally under working/, which is not in the repository. Times are US Eastern.",
+  "sources": [
+    {
+      "name": "clip",
+      "file": "working/qa/september/seedance-pool.mp4",
+      "what": "Study clip for the camera move, Seedance 2.5",
+      "saved": "2026-12-19 02:10:58",
+      "sha256": "eb77b5405e4cee5b58a6640ddfe848c871ae8b1c6c1da3f304e6ebeaf3508f52"
+    },
+    {
+      "name": "blend",
+      "file": "working/september/blender/Ascent.blend",
+      "what": "The room in Blender with the planned camera, scene ThroughThePool",
+      "saved": "2026-12-19 02:31:45",
+      "sha256": "e4dee17881717e5cb6cd66cb978c2f02154ae54469f0b6fa798982fde822d974"
+    },
+    {
+      "name": "first",
+      "file": "working/qa/september/surface/From-the-pool.mp4",
+      "what": "Recording of the first version in code",
+      "saved": "2026-12-19 02:49:42",
+      "sha256": "5312aa9aa4e644215cbc67a0a725cd48162e5eba39b9bac36a4823fb0a75ee00"
+    }
+  ],
+  "files": [
+    {
+      "file": "public/ending/pool/study-2.webp",
+      "source": "clip",
+      "frame": 28,
+      "made": "art/ending/pool/pictures.sh",
+      "bytes": 67294,
+      "sha256": "9a1d2d5bf4be01a1ad681e3518200bdd7bfa69931847ee911b6ef7c5046a8b0a"
+    },
+    {
+      "file": "public/ending/pool/study-3.webp",
+      "source": "clip",
+      "frame": 67,
+      "made": "art/ending/pool/pictures.sh",
+      "bytes": 40048,
+      "sha256": "3129f194736f0f572561d8b05db3a3e01190f391736d13e769ddcde6e0ba2d26"
+    },
+    {
+      "file": "public/ending/pool/study-4.webp",
+      "source": "clip",
+      "frame": 73,
+      "made": "art/ending/pool/pictures.sh",
+      "bytes": 59598,
+      "sha256": "7b252f8a1491e249596369dc7b547d200e8e31d3d958aa2c84fd012fcec975be"
+    },
+    {
+      "file": "public/ending/pool/first.webp",
+      "source": "first",
+      "seconds": 3.5,
+      "crop": "without the film's words at the left",
+      "made": "art/ending/pool/pictures.sh",
+      "bytes": 92812,
+      "sha256": "d763fec584189fa729ae3b73f195cab063d329282daa281631b187e45281c6df"
+    },
+    {
+      "file": "public/ending/pool/plan.bin",
+      "source": "blend",
+      "made": "art/ending/pool/plan.py, then art/ending/pool/plain.py",
+      "holds": "lines and radii of the room, the stand-in for Skunky, the camera's keys",
+      "bytes": 278958,
+      "sha256": "ee9218f5990db6141d69a2c02e96e0b54e2e5faa5984ca4f537209996f6818cd"
+    }
+  ]
+}

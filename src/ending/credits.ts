@@ -1,0 +1,360 @@
+import {WebGLRenderer,PerspectiveCamera,Scene,type Texture,CanvasTexture,Vector3,Matrix4,LinearFilter,Color,
+  type Object3D,type Mesh,type Material,type BufferGeometry} from 'three'
+import {compile,proof,type Step} from '../overture/shaders.ts'
+import {loadCels,decode} from '../overture/stream.ts'
+import {mix,sat} from '../stage/math.ts'
+import {Pace} from '../opus/pace.ts'
+import {stations,at,lasts,credits as end,type StationId} from './timing.ts'
+import type {Kit,Station,Frame,Make} from './station.ts'
+import {finder} from './places.ts'
+import {standin} from './standin.ts'
+import {leads,joined,over} from './path.ts'
+import {Lights} from './world/light.ts'
+import {air} from './world/air.ts'
+import {Lens,type Look} from './world/lens.ts'
+import {Hall} from './world/hall.ts'
+import {Dust} from './world/dust.ts'
+import {line,type Line} from './world/line.ts'
+import {send,type SendOptions} from './world/send.ts'
+import {lift} from './world/type.ts'
+
+const ids=stations.map(([id])=>id)
+const soft=(x:number)=>{const t=sat(x);return t*t*t*(t*(t*6-15)+10)}
+// More pixels than a full HD picture has are not worth their time on a laptop.
+const limit=1920*1200
+// This long before a station is seen, its work begins.
+const lead=17
+interface Place{
+  id:StationId
+  matrix:Matrix4
+  station?:Station
+  steps?:Generator<Step>
+  ready:boolean
+  // The size its art was last known to fit.
+  fits?:string
+}
+export interface Host{
+  // The finished film at any second of the live player's clock.
+  film(seconds:number,w:number,h:number):HTMLCanvasElement|undefined
+  // A picture has arrived that a waiting frame could use.
+  arrived():void
+  // What a screen reader hears from this second of the credits on.
+  says?(from:number,lines:Station['says']):void
+  // The graphics card came back empty after it was lost. These credits are over.
+  emptied?():void
+}
+
+// A station that is not on the way, for whoever stays after the film.
+export interface Visit{
+  draw(seconds:number,low?:boolean):void
+  leave():void
+}
+
+export class Credits{
+  readonly renderer:WebGLRenderer
+  readonly camera=new PerspectiveCamera(40,1,.05,260)
+  // Sees every layer, for compiling and first draws.
+  private readonly probe=new PerspectiveCamera(40,1,.05,260)
+  readonly scene=new Scene()
+  readonly lights=new Lights()
+  readonly air=air()
+  readonly lens:Lens
+  readonly hall:Hall
+  readonly dust:Dust
+  readonly kit:Kit
+  private readonly places:Place[]
+  private readonly links=new Map<StationId,Line>()
+  private guest?:Place
+  private readonly opening:Generator<Step>
+  private set=false
+  private readonly pace=new Pace
+  private light=false
+  private filmed?:CanvasTexture
+  private lost=false
+  private wide=1
+  private tall=1
+  constructor(readonly canvas:HTMLCanvasElement,private readonly host:Host,private readonly master=false,private readonly only?:StationId){
+    const context=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    if(!context)throw Error('The credits need WebGL 2')
+    // Safari can stop its graphics process when memory is short.
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true})
+    canvas.addEventListener('webglcontextrestored',()=>this.host.emptied?.())
+    const r=this.renderer=new WebGLRenderer({canvas,context,alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    r.setClearColor(new Color(0,0,0),1);r.info.autoReset=false
+    this.lens=new Lens(r,this.lights,this.air,master)
+    this.hall=new Hall(this.lights,this.air);this.dust=new Dust(this.lights,this.air)
+    this.scene.add(this.hall.group,this.dust.points)
+    this.camera.layers.enable(1);this.probe.layers.enableAll()
+    this.kit={renderer:r,camera:this.camera,lights:this.lights,air:this.air,
+      picture:path=>this.picture(path),texture:(path,o)=>this.texture(path,o),send:(image,o)=>send(r,image,o),
+      mirror:{picture:this.hall.target.texture,depth:this.hall.target.depthTexture!,from:this.hall.from,wanted:false},film:(s,w,h)=>this.film(s,w,h)}
+    const m=new Matrix4()
+    this.places=[...ids,...only&&!ids.includes(only)?[only]:[]].map(id=>{
+      const place:Place={id,matrix:only?new Matrix4():m.clone(),ready:false},[x,z,turn]=leads[id]??[0,0,0]
+      m.multiply(new Matrix4().makeRotationY(turn).setPosition(x,0,z))
+      return place
+    })
+    this.opening=this.hang()
+  }
+  private async picture(path:string){
+    const cut=path.lastIndexOf('/'),dot=path.lastIndexOf('.'),name=path.slice(cut+1,dot)
+    const found=await loadCels(path.slice(0,cut),[name],path.slice(dot+1) as 'webp')
+    await decode(found[name])
+    return found[name]
+  }
+  private *texture(path:string,o?:SendOptions):Generator<Step,Texture>{
+    let image:HTMLImageElement|undefined,failed:unknown
+    this.picture(path).then(i=>{image=i},e=>{failed=e??Error(path)})
+    while(!image){if(failed)throw failed;yield 'wait'}
+    return yield* send(this.renderer,image,o)
+  }
+  private film(seconds:number,w:number,h:number){
+    const c=this.host.film(seconds,Math.round(w),Math.round(h))
+    if(c&&(!this.filmed||this.filmed.image!==c||this.filmed.userData.size!==c.width+'x'+c.height)){
+      this.filmed?.dispose()
+      this.filmed=new CanvasTexture(c);this.filmed.generateMipmaps=false;this.filmed.minFilter=LinearFilter
+      // Nothing of it is see-through, so this changes no value. WebKit sends it in two thirds of the time.
+      this.filmed.premultiplyAlpha=true;this.filmed.userData.size=c.width+'x'+c.height
+    }
+    if(!this.filmed){const e=document.createElement('canvas');e.width=e.height=2;this.filmed=new CanvasTexture(e);this.filmed.generateMipmaps=false}
+    this.filmed.needsUpdate=true
+    return this.filmed
+  }
+  resize(w:number,h:number){
+    this.wide=w;this.tall=h
+    const k=this.master?1:Math.min(1,Math.sqrt(limit/(w*h)))*this.pace.scale
+    const W=Math.round(w*k),H=Math.round(h*k)
+    this.canvas.width=W;this.canvas.height=H
+    this.renderer.setViewport(0,0,W,H)
+    this.lens.resize(W,H);this.hall.resize(W,H,this.light?.4:.5)
+    this.air.size.value.set(W,H)
+  }
+  // Too slow, by the clock and not by name. First the floor's picture and the air
+  // are drawn a little more coarsely, which nobody sees. Only then the whole
+  // picture gets softer.
+  private keepUp(time:number){
+    if(this.master||!this.pace.late(performance.now(),time))return
+    if(this.light)this.resize(this.wide,this.tall)
+    else{this.pace.scale=1;this.lighter()}
+  }
+  lighter(){this.light=true;this.lens.light();this.resize(this.wide,this.tall)}
+  // The hall itself, once.
+  private *hang():Generator<Step>{
+    // Type on a canvas is painted once: its typefaces have to be here before.
+    let typed=false
+    Promise.all(['900 40px Gotham','700 40px Gotham','600 40px Jet','500 40px Work','700 40px Caveat','500 40px Newsreader'].map(f=>document.fonts.load(f))).finally(()=>{typed=true})
+    while(!typed)yield 'wait'
+    const r=this.renderer,views=[[this.scene,this.probe,this.lens.stage],this.lights.view,...this.lens.views] as const
+    yield* compile(r,views);yield* proof(r,views)
+    this.set=true
+  }
+  private *build(p:Place,make?:Make):Generator<Step>{
+    const load=make?undefined:finder(p.id)
+    if(load){
+      let over=false
+      load().then(m=>{make=m.make;over=true},e=>{console.error('Station '+p.id,e);over=true})
+      while(!over)yield 'wait'
+    }
+    for(const one of p===this.guest?[make]:[make,standin(p.id)]){
+      if(!one)continue
+      let s:Station|undefined
+      try{
+        s=one(this.kit);yield 'work'
+        yield* s.prepare()
+        s.group.matrixAutoUpdate=false;s.group.matrix.copy(p.matrix)
+        lift(s.group)
+        const view=[s.group as unknown as Scene,this.probe,this.lens.stage] as const
+        this.canvas.dataset.station=p.id
+        yield* compile(this.renderer,[view]);yield* proof(this.renderer,[view])
+        s.group.visible=false;this.scene.add(s.group);p.station=s;p.ready=true
+        if(p!==this.guest)this.host.says?.(at[p.id],s.says),this.host.arrived()
+        return
+      }catch(e){console.error('Station '+p.id+' could not be built',e)}
+      // It failed, or somebody jumped on in the middle of it (see `drop`). It may
+      // not have got far enough to clear up after itself.
+      finally{if(s&&p.station!==s)try{s.dispose()}catch(e){console.error('Station '+p.id+' did not clear up',e)}}
+    }
+  }
+  // The last one stays for as long as somebody looks at it.
+  private span({id,station:s}:Place){return [at[id]-(s?.early??over),id===ids[ids.length-1]?Infinity:at[id]+lasts[id]+(s?.late??over)] as const}
+  private wanted(time:number){
+    if(this.only)return this.places.filter(p=>p.id===this.only)
+    // What is seen now comes first: somebody may have jumped here.
+    const now=(p:Place)=>{const [a,b]=this.span(p);return time>=a&&time<b?0:1}
+    return this.places.filter(p=>{const [a,b]=this.span(p);return time>a-lead&&time<b+2}).sort((a,b)=>now(a)-now(b))
+  }
+  private drop(p:Place){
+    p.steps?.return(undefined as never);p.steps=p.fits=undefined;p.ready=false
+    if(!p.station)return
+    this.scene.remove(p.station.group);p.station.dispose();p.station=undefined
+    for(const [id,l] of this.links)if(id===p.id||ids[ids.indexOf(id)+1]===p.id){this.scene.remove(l.root);l.dispose();this.links.delete(id)}
+  }
+  // One small piece of work. Says whether anything is left to do.
+  step(time:number):Step|undefined{
+    // While somebody is away on a visit, nothing else is built.
+    if(this.lost||this.guest)return
+    if(!this.set)return (this.opening.next().value as Step|undefined)??'work'
+    const wanted=this.wanted(time)
+    if(!this.master)for(const p of this.places)if((p.station||p.steps)&&!wanted.includes(p))this.drop(p)
+    for(const p of wanted)if(!p.ready){
+      const next=(p.steps??=this.build(p)).next()
+      if(!next.done)return next.value
+      // Built, but does its art fit this shape? That is the next step.
+      if((p as Place).ready)return 'work'
+    }else if(!this.fits(p)){
+      const {width:w,height:h}=this.canvas,left=p.station!.turn!(w,h)
+      if(left)return left
+      p.fits=w+'x'+h
+    }
+  }
+  private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
+  // Whether everything stands that this moment shows. Nothing helps a lost card.
+  whole(time:number){
+    if(this.lost||this.guest)return true
+    return this.set&&this.wanted(time).every(p=>{const [a,b]=this.span(p);return p.ready&&this.fits(p)||!this.only&&(time<a||time>=b)})
+  }
+  // Everything that this moment needs, for a jump and for a render job.
+  async ready(time:number){
+    while(!this.lost&&!this.guest){
+      const s=this.step(time)
+      if(!s&&this.set&&this.wanted(time).every(p=>p.ready||p.steps?.next().done))return
+      if(s==='wait')await new Promise<void>(go=>setTimeout(go,4))
+    }
+  }
+  async everything(){for(const id of this.only?[this.only]:ids)await this.ready(at[id]+.01)}
+  private frame(p:Place,time:number,low:boolean):Frame{
+    const w=this.canvas.width,h=this.canvas.height,{id}=p
+    return {...p===this.guest?{t:time,lasts:Infinity}:{t:time-at[id],lasts:lasts[id]},time,w,h,phone:w/h<1,low}
+  }
+  // The camera of one station, in the world.
+  private seen(p:Place,f:Frame){
+    const v=p.station!.view(f),position=new Vector3(...v.position),target=new Vector3(...v.target)
+    const focus=v.focus??position.distanceTo(target)
+    position.applyMatrix4(p.matrix);target.applyMatrix4(p.matrix)
+    return {position,ahead:target.sub(position).normalize(),fov:v.fov,roll:v.roll??0,focus,blur:v.blur??.35,hall:p.station!.hall?.(f)??1,plain:v.plain??0}
+  }
+  // From the end of one station to the start of the next the line runs on by
+  // itself, low over the floor.
+  private lead(a:Place,b:Place,time:number){
+    const from=a.station?.red,to=b.station?.red
+    if(!from?.leave||!to?.enter)return
+    let l=this.links.get(a.id)
+    if(!l){
+      const p=new Vector3(...from.leave).applyMatrix4(a.matrix),q=new Vector3(...to.enter).applyMatrix4(b.matrix),far=p.distanceTo(q)
+      // It sways across its own way.
+      const d=q.clone().sub(p).setY(0).normalize()
+      const mid=(k:number,x:number,y:number)=>{const m=p.clone().lerp(q,k);return [m.x-x*d.z,Math.max(.03,mix(p.y,q.y,k)*.2+y),m.z+x*d.x] as const}
+      const sway=Math.min(1.1,far*.09)*sat((far-4)/11)
+      l=line(this.kit,{points:[p.toArray(),mid(.18,sway*.5,.10),mid(.4,-sway,.05),mid(.62,sway*.8,.07),mid(.84,-sway*.3,.05),q.toArray()],seed:ids.indexOf(a.id)+3,
+        press:(m,all)=>mix(from.leaves??.017,to.enters??.017,m/all)/.017})
+      lift(l.root);this.links.set(a.id,l);this.scene.add(l.root)
+    }
+    const t0=at[a.id]+(from.from??lasts[a.id]-2),t1=at[b.id]+(to.until??0),k=sat((time-t0)/Math.max(.1,t1-t0)),run=k*k*(3-2*k)*.6+k*.4
+    // Into a place without a floor it does not stay behind: its tail comes along.
+    const tail=(b.station!.hall?.(this.frame(b,t1,false))??1)<.02?soft((time-t1+1.1)/1.5):0
+    l.set(l.length*run,l.length*tail,0,1)
+    if(k>0&&k<1)this.lights.spark(l.at(l.length*run),[1.4,.16,.06],.55)
+  }
+  // One more station in this same hall, with a clock of its own. The others go,
+  // so that a tablet has room for it. A frame of the film ends the visit.
+  async visit(make:Make,onStep?:(done:number)=>void):Promise<Visit>{
+    this.leave()
+    const p:Place={id:'visit' as StationId,matrix:new Matrix4(),ready:false},pause=(ms:number)=>new Promise<void>(go=>setTimeout(go,ms))
+    this.guest=p
+    while(!this.set){if(this.opening.next().value==='wait')await pause(4)}
+    for(const one of this.places)this.drop(one)
+    p.steps=this.build(p,make)
+    for(let done=0,since=performance.now();;){
+      if(this.guest!==p)throw new DOMException('The visit is over','AbortError')
+      const next=p.steps.next()
+      if(next.done)break
+      onStep?.(++done)
+      if(next.value==='wait'||performance.now()-since>8){await pause(next.value==='wait'?4:0);since=performance.now()}
+    }
+    if(!p.station){this.leave();throw Error('This place could not be built')}
+    return {
+      draw:(seconds,low=false)=>{
+        if(this.guest!==p||this.lost)return
+        if(!low)this.keepUp(seconds)
+        this.draw(seconds,low)
+      },
+      leave:()=>{if(this.guest===p)this.leave()}
+    }
+  }
+  private leave(){const p=this.guest;this.guest=undefined;if(p)this.drop(p)}
+  frameAt(time:number,low=false){
+    if(this.lost)return
+    this.leave()
+    if(!low&&this.set)this.keepUp(time)
+    if(low)time=this.still(time)
+    this.draw(time,low)
+  }
+  // Without motion: each station shows a few finished pictures.
+  private still(time:number){
+    const p=this.places.findLast(p=>time>=at[p.id]&&(!this.only||p.id===this.only))??this.places[0],t=time-at[p.id],long=lasts[p.id]
+    const list=p.station?.stills??[[0,long*.42],[long*.5,long*.9]]
+    return at[p.id]+(list.findLast(([from])=>t>=from)??list[0])[1]
+  }
+  private draw(time:number,low:boolean){
+    const {camera:c,renderer:r,lights,air:a,hall,scene}=this
+    a.now.value=time+100;lights.clear();this.kit.mirror.wanted=false;r.info.reset()
+    const alone=this.guest??(this.only?this.places.find(p=>p.id===this.only):undefined)
+    const on=(this.guest?[this.guest]:this.places).filter(p=>{
+      const [from,to]=this.span(p),here=p.ready&&(alone?p===alone:time>=from&&time<to)
+      if(p.station)p.station.group.visible=here
+      return here
+    })
+    for(const p of on)p.station!.update(this.frame(p,time,low))
+    for(const l of this.links.values())l.root.visible=false
+    if(!alone)this.places.forEach((p,i)=>{
+      const next=this.places[i+1]
+      if(p.ready&&next?.ready&&time>at[next.id]-lasts[p.id]&&time<at[next.id]+Math.max(p.station!.late??over,(next.station!.red?.until??0)+.5))this.lead(p,next,time)
+    })
+    // Whose camera it is. Around a boundary it goes from one to the other.
+    const index=Math.max(0,ids.findLastIndex(id=>time>=at[id]))
+    const here=this.places[index],before=this.places[index-1],after=this.places[index+1]
+    let look:ReturnType<Credits['seen']>|undefined
+    const take=(p:Place|undefined)=>p?.ready?this.seen(p,this.frame(p,time,low)):undefined
+    if(alone)look=take(alone)
+    else{
+      const since=time-at[here.id],left=at[here.id]+lasts[here.id]-time
+      const back=before&&!joined.includes(here.id)&&since<over?before:undefined,on1=after&&!joined.includes(after.id)&&left<over?after:undefined
+      const A=take(back??here),B=take(back?here:on1)
+      const k=back?soft((since+over)/(2*over)):on1?soft((over-left)/(2*over)):0
+      if(A&&B&&(back||on1))look={position:A.position.lerp(B.position,k),ahead:A.ahead.lerp(B.ahead,k).normalize(),fov:mix(A.fov,B.fov,k),roll:mix(A.roll,B.roll,k),
+        focus:mix(A.focus,B.focus,k),blur:mix(A.blur,B.blur,k),hall:mix(A.hall,B.hall,k),plain:mix(A.plain,B.plain,k)}
+      else look=A??B
+    }
+    look??={position:new Vector3(0,1.5,3),ahead:new Vector3(0,0,-1),fov:40,roll:0,focus:5,blur:.3,hall:1,plain:0}
+    c.fov=look.fov;c.aspect=this.canvas.width/this.canvas.height
+    c.position.copy(look.position);c.up.set(Math.sin(look.roll),Math.cos(look.roll),0);c.lookAt(look.position.clone().add(look.ahead))
+    c.updateProjectionMatrix();c.updateMatrixWorld()
+    a.eye.value.copy(c.position);a.reach.value=Math.tan(c.fov*Math.PI/360)
+    const shown=sat(look.hall)
+    const lens:Look={focus:look.focus,aperture:.034*look.blur**2.2,widest:.024,bloom:.42,grain:1,edge:.62,split:1,haze:.052*shown,plain:look.plain}
+    a.sharp.value.set(lens.focus,lens.aperture);a.widest.value=lens.widest;a.span.value.set(c.near,c.far)
+    hall.follow(c.position,shown);this.dust.set(shown*(1-look.plain))
+    scene.updateMatrixWorld()
+    lights.expose(r,c.position)
+    hall.reflect(r,scene,c,this.kit.mirror.wanted)
+    r.setRenderTarget(this.lens.stage);r.render(scene,c)
+    // Once more, only what belongs after the lens.
+    a.veil.value=1;a.behind.value=this.lens.stage.depthTexture;c.layers.set(3)
+    r.setRenderTarget(this.lens.type);r.setClearColor(0,0);r.clear();r.autoClear=false;r.render(scene,c);r.autoClear=true;r.setClearColor(0,1)
+    a.veil.value=0;a.behind.value=null;c.layers.set(0);c.layers.enable(1)
+    this.lens.finish(lens,c,Math.round(time*24)%997)
+  }
+  dispose(){
+    // After a loss nothing of ours is on the card any more. Let go of it first, or
+    // it complains about each thing we give back.
+    if(this.lost)this.renderer.forceContextLoss()
+    this.leave()
+    for(const p of this.places)this.drop(p)
+    for(const l of this.links.values())l.dispose()
+    this.scene.traverse((o:Object3D)=>{const m=o as Mesh;(m.geometry as BufferGeometry|undefined)?.dispose();for(const k of [m.material].flat() as (Material|undefined)[])k?.dispose()})
+    this.filmed?.dispose();this.hall.dispose();this.dust.dispose();this.lens.dispose();this.lights.dispose()
+    if(!this.lost)this.renderer.forceContextLoss()
+    this.renderer.dispose()
+  }
+}
+export {end}

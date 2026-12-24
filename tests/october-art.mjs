@@ -30,3 +30,15 @@ test('October keeps the reference paintings separate from the film’s transpare
     }
   }
 })
+
+test('the desk top seen from above is on record with its brief and its size',async()=>{
+  const {masters:[m,...rest],totalUSD}=await json('art/october/desk-usage.json')
+  const {model,transparent,size}=await json('art/briefs/october-worktop.json')
+  assert.equal(rest.length,0);assert.equal(totalUSD,m.costUSD)
+  assert.equal(m.name,'october-worktop');assert.equal(m.model,model);assert.equal(m.alpha,transparent)
+  assert.equal(size,m.width+'x'+m.height);assert.match(m.sha256,/^[0-9a-f]{64}$/)
+  for(const ext of ['webp','avif']){
+    const {width,height,hasAlpha}=await sharp('public/october/worktop.'+ext).metadata()
+    assert.deepEqual([width,height,hasAlpha],[m.width,m.height,false])
+  }
+})

@@ -86,12 +86,17 @@
         "seconds": 11,
         "line": "On an endless sheet, can five colors prevent a match one inch apart? The AI proved there’s always a matching pair.",
         "move": "Turn the dial over. Five colors of glass fill its face. Open the compass to one inch, sweep across the pattern and land on two teal tiles.",
-        "sound": "Let each tile settle. Follow the turn of the compass with a flute phrase. Sound a single note as both points land."
+        "sound": "Let each tile settle. Follow the turn of the compass with a flute phrase. Sound a single note as both points land.",
+        "cues": [
+          {
+            "at": -0.55
+          }
+        ]
       }
     },
     {
-      "title": "Three answers to problems Jörg Neunhäuserer had spent years on",
-      "copy": "The mathematician recognized three of his own research problems in the release. On October 8, he wrote that he felt relieved. His intuition had been right on all three. He also worried about what readers could learn from the way AI wrote mathematics.",
+      "title": "Mathematicians found problems they had worked on for years already solved",
+      "copy": "OpenAI’s release on October 6 answered questions that mathematicians were still working on. “I am paralysed. Tomorrow, we will find a way forward,” wrote Fields medalist Hugo Duminil-Copin. Tristan Humbert heard from a colleague that OpenAI had announced a proof of Katok’s entropy conjecture, the subject of his PhD. Others felt differently. Jörg Neunhäuserer had spent years on three of the problems. On October 8 he wrote that he was “rather relieved” and a little proud that his intuition had been right on all three.",
       "refs": [
         "math-relief"
       ],
@@ -99,9 +104,17 @@
         "order": 7,
         "option": 1,
         "seconds": 9,
-        "line": "The AI solved three problems mathematician Jörg Neunhäuserer had worked on for years. “I’m rather relieved,” he wrote.",
-        "move": "Bring manuscripts 146, 148 and 153 out of the crowd. A ring, a branching pattern and a distribution take shape on the three sheets.",
-        "sound": "Let each sheet catch the air. Hold one D in three octaves as the bass descends."
+        "line": "Mathematicians woke to find problems they had worked on for years solved. “I am paralysed,” wrote Fields medalist Hugo Duminil-Copin.\nJörg Neunhäuserer was “rather relieved.”",
+        "move": "Dive past the dial to a lit desk in the gallery. The last line in a notebook begun in 2021 is unfinished when the printed proof settles over it. Pull back as more sheets come down and the lamps go out one after another. In the dark, the first lamp comes back on. Look up past manuscripts 146, 148 and 153.",
+        "sound": "Set each of the first three sheets down with its own sound. Hold one D in three octaves as the bass descends.",
+        "cues": [
+          {
+            "at": -1.55
+          },
+          {
+            "at": 8
+          }
+        ]
       }
     },
     {
@@ -116,7 +129,12 @@
         "seconds": 8,
         "line": "Mathematician Yiannis Sakellaridis called it “some kind of moon-landing moment.”",
         "move": "Follow the pages toward the Moon. Their paths converge into a single gold line as the Moon slips into shadow.",
-        "sound": "Let the woodwinds carry the melody over the page turns. Catch the moment of alignment on a low note."
+        "sound": "Let the woodwinds carry the melody over the page turns. Catch the moment of alignment on a low note.",
+        "cues": [
+          {
+            "at": 2.5
+          }
+        ]
       }
     },
     {
@@ -129,9 +147,17 @@
         "order": 9,
         "option": 2,
         "seconds": 16,
-        "line": "Four primes lie below 10. How well can we estimate larger prime counts? OpenAI’s model proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
+        "line": "Four primes lie below 10. How well can we estimate larger prime counts?\nOpenAI’s model proved the quasi-Riemann hypothesis, narrowing the margin of error. The full Riemann hypothesis was still open.",
         "move": "Trace the numbers 1 to 9 around the rim. Leave 2, 3, 5 and 7 glowing. Keep the gold line fixed while the blue edges slide toward it. A ruler reaches from the line to each edge, showing the gap that remained.",
-        "sound": "Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap."
+        "sound": "Let each prime catch the light with a soft note. Move the two glass tones inward with the shutters. Stop them together and let the last note ring across the remaining gap.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 7
+          }
+        ]
       },
       "notes": [
         "The two blue edges in the film represent a limit on where the relevant zeros of the zeta function could lie. The full Riemann hypothesis would put them all on the gold line. In October the edges still stopped short."
@@ -317,7 +343,7 @@
         "seconds": 7,
         "line": "Junior hires fell from 27% to 9% of Anthropic’s new technical staff.",
         "move": "At Anthropic, highlight junior recruits in two groups of 100 technical hires.",
-        "sound": "Keep the count of junior recruits understated."
+        "sound": "The tune stops. A harp counts down from 27 to 9 and breaks off. After a breath of near silence, low strings answer."
       }
     },
     {
@@ -400,9 +426,17 @@
         "order": 26,
         "option": 3,
         "seconds": 23,
-        "line": "OpenAI said its AI disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old speed limit for solving logic puzzles. “It’s just a giant bomb dropped into the middle of the field.” (Computer scientist Daniel Lokshtanov) He might have to revisit about 50 of his own papers.",
+        "line": "OpenAI said its AI disproved the Exponential Time Hypothesis. Hundreds of papers relied on that 27-year-old speed limit for solving logic puzzles.\n“It’s just a giant bomb dropped into the middle of the field.” (Computer scientist Daniel Lokshtanov) He might have to revisit about 50 of his own papers.",
         "move": "Follow the light from the 1999 volume through the shelves. Hold on Lokshtanov’s reaction while 50 red bookmarks lift, then follow the same book onto Skunky’s desk.",
-        "sound": "A deep impact runs through the bindings. Answer it with the flutter of 50 silk ribbons. Let the last rustle fade as the reader takes in the quote. The book lands and its leaves turn into the next scene."
+        "sound": "A deep impact runs through the bindings. Answer it with the flutter of 50 silk ribbons. Let the last rustle fade as the reader takes in the quote. The book lands and its leaves turn into the next scene.",
+        "cues": [
+          {
+            "at": 0
+          },
+          {
+            "at": 12
+          }
+        ]
       },
       "notes": [
         "“It’s just a giant bomb dropped into the middle of the field,” computer scientist Daniel Lokshtanov told WIRED on October 29. If the disproof held up, he thought about 50 of his own papers might need another look.",

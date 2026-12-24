@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {Guest,lead,linger} from '../src/december/guest.ts'
 import {at,clearing,settling,unveiled} from '../src/december/timing.ts'
 import {folio} from '../src/december/media.ts'
-import {duration} from '../src/opus/cues.ts'
+import {duration,prelude} from '../src/opus/cues.ts'
 import {tail} from '../src/opus/berth.ts'
 
 const frame=1/60
@@ -39,7 +39,7 @@ test('Claude’s film is built once, a few seconds early, and warmed on its firs
   for(let t=at.opus-lead;t<at.opus;t+=frame)guest.ahead(t,1920,1080)
   assert.equal(count('make'),1)
   assert.equal(log[1],'resize 1920x1080')
-  assert.ok(log.filter(e=>e[0]==='warm').every(([,t])=>t===0))
+  assert.ok(log.filter(e=>e[0]==='warm').every(([,t])=>t===-prelude))
   assert.equal(count('draw'),0)
 })
 test('It waits for its art and typefaces before it is built ahead',()=>{

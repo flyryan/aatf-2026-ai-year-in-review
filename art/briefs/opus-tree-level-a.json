@@ -1,0 +1,11 @@
+{
+  "prompt": "Use: the next key drawing of a head turn in a hand-inked 2D animated film. Reference 1 is the finished drawing at the END of the move, where he looks far up. Reference 2 is the same character with his head low. Give back the drawing of reference 1 with ONE change: the head. This is the MIDDLE of the move.\n\nThe head: still turned to the left in the same three-quarter view, on the same neck, but LEVEL, exactly halfway between reference 1 and reference 2. He watches something at the height of his own eyes, straight out to the left. The nose points straight to the left, the chin is just clear of the bandana and only a little throat shows. The irises are complete circles, in the middle of the height of the white and towards the left, not cut off by the lids. Eyes open wide, eyebrows a little raised. The mouth is closed, just about to open, in quiet surprise.\n\nEverything else is untouched, line for line and in the same place: the red bandana with its knot, the chest, both arms and paws, every silver circuit trace, the whole tail, the ink outline, the soft gouache shading, warm lamp light from the upper left, cool rim light from the right. Same size, same framing, same margins, same true transparent alpha around him. No shadow, no glow, no text, no border, no new detail, no motion lines.\n\nIdentity, exactly as in the references: three-part swept white quiff with crisp points; two small round dark ears with brown inner fur; white almond patches around both eyes; large glossy dark brown eyes with one round white highlight and an amber glint; short dark eyebrows; three small lashes; big shiny black nose; full cream cheeks with pointed fur tufts. Same head size as in reference 1. Bare muzzle, no teeth, no fangs.",
+  "refs": [
+    "masters/opus-awe-a.png",
+    "reference/opus-skunky-0.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1600
+}

@@ -1,0 +1,106 @@
+import type {Group,Texture,WebGLRenderer,PerspectiveCamera,Matrix4} from 'three'
+import type {Step} from '../overture/shaders.ts'
+import type {StationId} from './timing.ts'
+import type {Lights} from './world/light.ts'
+import type {Air} from './world/air.ts'
+import type {SendOptions} from './world/send.ts'
+
+export type {Step}
+export type Point=readonly [x:number,y:number,z:number]
+// The contract between the hall and its stations. Metres, floor at y=0,
+// x right, y up. A visitor arrives at the origin and looks along -z.
+export interface Frame{
+  // Seconds since this station began. Negative while the camera approaches,
+  // beyond `lasts` while it leaves.
+  t:number
+  lasts:number
+  // The clock of the whole credits.
+  time:number
+  w:number
+  h:number
+  phone:boolean
+  low:boolean
+}
+export interface View{
+  position:[number,number,number]
+  target:[number,number,number]
+  fov:number
+  roll?:number
+  // Distance that is sharp, and how soft the rest may get (0 to 1).
+  focus?:number
+  blur?:number
+  // 1 shows the colours as painted, with nothing of the lens. For a hand-over
+  // from a painted picture.
+  plain?:number
+}
+export interface Station{
+  readonly group:Group
+  // Build a little at a time. One small thing for each step.
+  prepare():Generator<Step>
+  // Somebody turned the tablet, and this shape needs other art: one small piece of
+  // work for each call, and undefined once it is there. Goes on while paused, too.
+  turn?(w:number,h:number):Step|undefined
+  // The camera in this station's own space, for any t.
+  view(f:Frame):View
+  update(f:Frame):void
+  // What a screen reader hears while this station is on.
+  readonly says:readonly (readonly [t:number,text:string])[]
+  // Water, the climb of the year and the dawn can change the hall itself:
+  // 1 is the plain hall, 0 hides its floor and haze.
+  hall?(f:Frame):number
+  // Seen from this many seconds before it begins (1.6 if left out), and until
+  // this many after it ends. The camera only comes over at the boundary.
+  readonly early?:number
+  readonly late?:number
+  // Without motion: from this second on, the picture of that second stands.
+  readonly stills?:readonly (readonly [from:number,shows:number])[]
+  // Where the red line comes in, and where it leaves for the next station. The
+  // hall draws it in between: it is at `enter` at `until`, and sets out from
+  // `leave` at `from`. Local space and time. `enters` and `leaves` are how wide it
+  // is there, in metres, if a station draws it wider than the hall does (.017).
+  readonly red?:{enter?:Point,until?:number,enters?:number,leave?:Point,from?:number,leaves?:number}
+  dispose():void
+}
+export interface Kit{
+  readonly renderer:WebGLRenderer
+  readonly camera:PerspectiveCamera
+  // A picture under public/ending/<lane>/, decoded and ready.
+  picture(path:string):Promise<HTMLImageElement>
+  // The same as a texture on the graphics card: const map=yield* kit.texture(path)
+  // It is sent in strips, one for each step, as the film before is still running.
+  texture(path:string,o?:SendOptions):Generator<Step,Texture>
+  // The same for a picture that is here already or a canvas painted once.
+  send(image:HTMLImageElement|HTMLCanvasElement,o?:SendOptions):Generator<Step,Texture>
+  // The finished film at any second of the live player's clock, drawn now.
+  // One call for each frame at most. It holds display values: raw:true.
+  film(seconds:number,w:number,h:number):Texture
+  // Every lit pane lights the floor, the haze and the brass around it.
+  readonly lights:Lights
+  // What the shaders of the hall share: time, camera, lights.
+  readonly air:Air
+  // The hall from under the floor, drawn before the picture itself. A point p on
+  // the floor finds its image at q.xy/q.w*.5+.5 with q=from*p. Linear light, with
+  // mipmaps; `depth` is a plain depth buffer. It is drawn while the floor shows,
+  // and in every frame whose update sets `wanted`.
+  readonly mirror:{readonly picture:Texture,readonly depth:Texture,readonly from:Matrix4,wanted:boolean}
+}
+export type Make=(kit:Kit)=>Station
+export type Makers=Record<StationId,Make>
+
+// The landing plays on a canvas of its own, above the film's.
+export interface LandingKit{
+  readonly canvas:HTMLCanvasElement
+  picture(path:string):Promise<HTMLImageElement>
+  film(seconds:number,w:number,h:number):HTMLCanvasElement
+  // Nothing follows: the film ends on this page.
+  readonly alone?:boolean
+}
+export interface LandingFilm{
+  prepare():Generator<Step>
+  resize(w:number,h:number):void
+  frameAt(t:number,low:boolean):void
+  // What a screen reader hears, on the landing's own clock.
+  readonly says?:Station['says']
+  dispose():void
+}
+export type MakeLanding=(kit:LandingKit)=>LandingFilm

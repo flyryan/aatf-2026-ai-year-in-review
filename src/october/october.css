@@ -1,5 +1,9 @@
 @import "../september/september.css";
 
+/* The hand in the mathematician’s notebook and the type of the printed proof. */
+@font-face{font-family:Caveat;src:url('/fonts/caveat.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Newsreader;src:url('/fonts/newsreader.woff2') format('woff2');font-weight:500;font-display:swap}
+
 /* A 440px minimum tap row for this ten-month cut. The full film shares
    its controls with the rewind. Keep names accessible at both widths. */
 @container months (max-width:908px){

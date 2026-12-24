@@ -21,6 +21,44 @@ npm run peek                # every sheet, a few minutes
 
 Look at each sheet that changed. `npm test` fails when the film’s length, or the place of a cut, no longer matches the pictures. It can’t tell when a scene looks different at the same length, so run the tool after every change to the picture.
 
+### Where the film ends
+
+The complete film goes live in one piece as soon as it is ready: the last three stories of December, the landing and the credits. That is `credits` below. Nothing waits for December 31. That day is only the announcement.
+
+One word in [src/ending/release.json](../src/ending/release.json) decides it. The clock, the sound, the slider, the page and the offline copy follow.
+
+| `ends` | The film runs to | Its sound |
+| --- | --- | --- |
+| `december` | 31:41 | `public/december/review.m4a` |
+| `landing` | 32:40, the page with the three dots | `public/ending/landing.m4a` |
+| `credits` | 37:28, the morning after the credits | `public/ending/review.m4a` |
+
+Change the word and run `npm run peek -- 1800`. When the landing’s or December’s music changed, make the sound again: `print.py`, `join.py` and `alone.py` in [tools/ending/audio](../tools/ending/audio), in this order. When a station’s description changed, run `node tools/ending/says.mjs`. To try another end without changing the file, put `FILM_ENDS=credits` in front of any of these commands.
+
+The ending waits in a script, a stylesheet and files of its own. The page fetches the first of them 75 seconds before December is over, or when somebody jumps past that point. `tools/check-film.mjs` fails if anything of it comes earlier. `node tools/ending/hosted.mjs 4173` serves the built site on this computer by the Worker’s own rules.
+
+### January 1: the day’s news on the monitor
+
+The last picture of the film shows an old monitor on Skunky’s desk. Until the first edition of the new year is out, it shows a test card. After that it shows the cover, the date and the headline of January 1, 2027. One small file decides it, [src/ending/dawn/edition.json](../src/ending/dawn/edition.json). The film’s length and its sound stay the same.
+
+When the edition is on [AI News Daily](https://news.aatf.ai/?date=2027-01-01), run this on `dev`:
+
+```sh
+node art/ending/dawn/edition.mjs        # fetches cover, date and headline
+rm public/ending/dawn/town.webp         # only the test card needs it
+node tools/ending/says.mjs              # the headline for screen readers
+node tools/ending/shoot.mjs --only dawn --at 14 --size 1920x1080 --out working/dawn/wide
+node tools/ending/shoot.mjs --only dawn --at 14 --size 590x1280 --out working/dawn/phone
+npm run peek -- 2220                    # the last sheet above the scrubber
+npm test
+```
+
+The headline is the edition’s first topic. Look at both pictures in `working/dawn`: it should stand well on the glass, with no letter missing. For other words, run the first command again with `--headline "…"`, then `says.mjs`, the pictures and `peek`.
+
+The first command writes nothing if the edition isn’t there yet. These files change: `edition.json`, `edition.webp` and `town.webp` for the monitor, `src/ending/says.json`, `public/peek/18.avif` and `art/peek/pictures.json`. Commit them and open a pull request into `main` as above. Merging it publishes the new picture.
+
+To go back to the test card, run `node art/ending/dawn/edition.mjs --waiting` and `git checkout <commit> -- public/ending/dawn/town.webp` with a commit that still has it, then `says.mjs` and `peek`.
+
 ## After merging
 
 Follow the [Film workflow](https://github.com/flyryan/2026-ai-year-in-review/actions/workflows/film.yml). **Publish to 2026.aatf.ai** uses the tested build from the same run. It uploads only files that Cloudflare doesn’t have, checks a seek near the end of the score and opens the staged film in Chrome. The last step replaces one entry page. Existing viewers keep their own copies of the artwork, code and score at stable URLs.

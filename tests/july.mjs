@@ -2,14 +2,15 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {length as previous} from '../src/june/timing.ts'
-import {length,july,beat,leave,signalAt,results,kicks,travel,marks,exposure} from '../src/july/timing.ts'
+import {length,july,beat,leave,signalAt,results,kicks,travel,marks,exposure,leaving} from '../src/july/timing.ts'
 import {bridgeScale,deskPost,riverPost,scale,stopX,stopY,trackY} from '../src/june/framing.ts'
 import {departure,trainPose} from '../src/july/express.ts'
 import {news,narration,parameters} from '../src/july/copy.ts'
 import {sentence} from '../src/february/copy.ts'
 import {game,pass,field,runner,XI} from '../src/july/pitch.ts'
 import {breachTip,strike,trail,archiveView,vaultView,pan} from '../src/july/archive.ts'
-import {doorPose,wheel,hinge,locks} from '../src/july/vault.ts'
+import {doorPose,wheel,hinge,locks,middle,thick,on} from '../src/july/vault.ts'
+import {project,upright,mirrored,floor,scaleAt} from '../src/july/strongwall.ts'
 import {question,findings,responseAt,monitor} from '../src/july/investigation.ts'
 import {impact,debris} from '../src/july/fracture.ts'
 import {centre,facet,radial,rim,routes,sealed,entry,terminal,traceNotes,parameterLights} from '../src/july/signals.ts'
@@ -202,17 +203,17 @@ test('The spark opens the safe before the camera reaches the incident response d
   assert.equal(doorPose(swing).released,1)
   assert.equal(doorPose(swing).opening,0)
   assert.equal(doorPose(open).opening,1)
-  assert.ok(doorPose(swing).across>0&&doorPose(open).across<0)
-  let last=1
-  for(let i=0;i<=120;i++){
+  // First the front is seen, then only the edge, then the back.
+  assert.ok(doorPose(swing).ahead>0&&doorPose(open).ahead< -thick)
+  let last=doorPose(swing).ahead,edgeOn=0
+  for(let i=1;i<=120;i++){
     const o=doorPose(swing+(open-swing)*i/120)
-    close(o.x-(wheel[0]-hinge[0])*o.across,hinge[0])
-    assert.ok(o.dx>=0&&o.across<=last)
+    assert.ok(o.ahead<last+.01)
     assert.ok(o.end<locks.edge)
-    if(i===0)assert.equal(o.dx,0)
-    if(Math.abs(o.across)<.05)assert.ok(o.dx>30)
-    last=o.across
+    if(o.ahead<0&&o.ahead> -thick)edgeOn++
+    last=o.ahead
   }
+  assert.ok(edgeOn>0&&edgeOn<20)
   assert.equal(pan(open),0)
   assert.equal(pan(desk),1)
   assert.ok(entry.pan<terminal.alert&&terminal.alert<desk&&desk<terminal.keys[0])
@@ -220,9 +221,9 @@ test('The spark opens the safe before the camera reaches the incident response d
     const view=vaultView(w,h,open)
     for(const t of [contact,(contact+unbolt)/2,unbolt,swing]){
       const moving=vaultView(w,h,t)
-      assert.ok(at(moving,wheel[0]+locks.locked,wheel[1])[0]<.98*w)
+      assert.ok(at(moving,...project(upright,locks.locked/locks.edge,0,hinge.out))[0]<.98*w)
     }
-    assert.ok(at(view,502,230)[0]>.02*w&&at(view,900,230)[0]<.98*w)
+    assert.ok(at(view,...on(upright,doorPose(open),middle+1,0,thick))[0]>.02*w&&at(view,900,230)[0]<.98*w)
     assert.ok(at(archiveView(w,h,open),516,230)[0]>w)
     for(let i=0;i<128;i++){
       const t=impact+(contact-impact)*i/127
@@ -242,9 +243,8 @@ test('Flat bars travel under six wall loops before the July door leaves its jamb
   for(let j=0;j<=240;j++){
     const t=entry.contact+(entry.swing-entry.contact)*j/240
     const pose=doorPose(t)
-    close(pose.x,wheel[0])
     assert.equal(pose.angle,0)
-    assert.equal(pose.dx,0)
+    same(on(upright,pose,middle,0),project(upright,0,0,hinge.out))
     assert.ok(pose.end<=radius)
     radius=pose.end
     if(pose.end<locks.keeper-locks.half)clear++
@@ -252,8 +252,43 @@ test('Flat bars travel under six wall loops before the July door leaves its jamb
   assert.ok(clear>50&&clear<195)
   close(radius,locks.free)
   // Seek back through the contact frame from the open shelf.
-  assert.ok(doorPose(entry.open).across<0)
+  assert.ok(doorPose(entry.open).ahead<0)
   assert.equal(doorPose(entry.contact).end,locks.locked)
+})
+
+test('The July vault lies in the wall of the painting and turns around one upright pin',()=>{
+  // Points on the inner edge of the painted ring, in units of the painting.
+  const painted=[[773,126.5],[801.5,127.8],[846,149],[871.5,187.8],[879,225],[873.5,260.5],[857.8,293.3],
+    [832.8,319],[800.3,336],[765,341],[701.8,318.3],[681.8,297.5],[667.8,271.8]]
+  const {contact,swing,open}=entry
+  for(const [x,y] of painted){
+    let best=Infinity
+    for(let i=0;i<720;i++){
+      const [u,v]=project(upright,Math.cos(Math.PI*i/360),Math.sin(Math.PI*i/360),0)
+      best=Math.min(best,Math.hypot(u-x,v-y))
+    }
+    assert.ok(best<2.6,'the ring misses '+[x,y]+' by '+best.toFixed(2))
+  }
+  // Lines along the wall meet at one level, uprights stay upright.
+  for(const up of [-.9,.3,.9]){
+    const [[x,y],[u,v]]=[project(upright,-1,up,0),project(upright,1,up,0)]
+    close(y+(325-x)*(v-y)/(u-x),261.374)
+    close(x,project(upright,-1,0,0)[0])
+  }
+  // The pin holds still. The far edge comes towards us before it goes back.
+  const pin=project(upright,hinge.along,0,hinge.out)
+  let nearest=0
+  for(let i=0;i<=120;i++){
+    const o=doorPose(swing+(open-swing)*i/120),[x,top]=on(upright,o,middle,1),[u,foot]=on(upright,o,middle,-1)
+    same(on(upright,o,0,0),pin);close(x,u);assert.ok(foot-top>90)
+    nearest=Math.max(nearest,scaleAt(hinge.along+2*middle*o.cs,hinge.out+2*middle*o.sn))
+  }
+  assert.ok(nearest>1.08*scaleAt(1,0))
+  assert.ok(scaleAt(hinge.along+2*middle*doorPose(open).cs,hinge.out+2*middle*doorPose(open).sn)<scaleAt(hinge.along,0))
+  // What stands on the floor touches its own reflection there.
+  const [x,y]=project(upright,.2,floor,.1),[u,v]=project(mirrored,.2,floor,.1)
+  close(x,u);close(y,-v)
+  assert.equal(doorPose(contact).angle,0)
 })
 
 test('One incident log connects both refusals and the local investigation',()=>{
@@ -321,7 +356,9 @@ test('The July 27 comparison counts total parameters in units of one GPT-3',()=>
   assert.equal(sentence(story.lines),'Moonshot released Kimi K3’s weights. The model has 2.8 trillion parameters.')
   assert.match(story.description,/GPT-3 had 175 billion parameters\. Kimi K3 has 16 times as many\./)
   const {until}=exposure(july.weights,july.letter)
-  assert.ok(until-(routes.at(-1).hit+.2)>2)
+  // The finished grid can be read in peace before the camera leaves.
+  assert.ok(until-(routes.at(-1).hit+.2)>3.5)
+  assert.ok(leaving[0]-routes.at(-1).hit>2.4&&leaving[0]<until&&leaving[1]<july.letter+1)
 })
 
 test('Kimi grows from one fixed top-left square to a symmetric four-by-four grid on the glass notes',()=>{

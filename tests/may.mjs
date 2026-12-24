@@ -10,6 +10,8 @@ import {workbenchFrame} from '../src/may/desk.ts'
 import {arms,keyboard,keysInUse,position,weight} from '../src/may/keyboard.ts'
 import {framing} from '../src/may/typingFrame.ts'
 import {ring} from '../src/may/field.ts'
+import {squareGrid,projected,count} from '../src/may/pairs.ts'
+import {beats,plan,tally} from '../src/may/pairing.ts'
 import {trialCount,deskFrame} from '../src/may/dispatch.ts'
 import {agentCount,jobs,bootFrame} from '../src/may/boot.ts'
 import {proofCount,results,sequences,sequenceCount,stars,starPath} from '../src/may/nexus.ts'
@@ -152,12 +154,31 @@ test('The folded plane and its shadow clear the arriving newspaper',()=>{
   }
 })
 
-test('The final explanation stays legible for seven seconds after the last line appears',()=>{
-  const last=news.find(s=>s.at===may.field+.1)
-  const complete=last.at+last.follow[0]+.42
-  assert.ok(may.nexus-.42-complete>=7)
+test('Both sentences about the unit distances and the last line leave time to read',()=>{
+  const [first,last]=[may.field+.1,may.pattern].map(at=>news.find(s=>s.at===at))
+  assert.ok(last.at-.42-(first.at+.46)>=3.2)
+  assert.ok(may.nexus-.42-(last.at+.46)>=5.7)
+  assert.ok(may.nexus-.42-(last.at+last.follow[0]+.42)>=2.7)
   assert.equal(may.start+may.nexus,334)
   assert.equal(may.start+may.hall,344)
+})
+
+test('385 dots make 1,688 pairs in the square grid and 2,112 in the projected one',()=>{
+  // Count from the drawn places alone, without the list the picture uses.
+  const pairs=at=>at.reduce((n,[x,y],i)=>n+at.slice(0,i).filter(([u,v])=>Math.abs(Math.hypot(x-u,y-v)-1)<1e-9).length,0)
+  for(const [pattern,expected] of [[squareGrid(),1688],[projected(),2112]]){
+    assert.equal(pattern.at.length,385)
+    const places=pattern.at.map(([x,y])=>x.toFixed(6)+' '+y.toFixed(6))
+    assert.equal(new Set(places).size,385,'no two dots in one place')
+    assert.equal(pairs(pattern.at),expected)
+    assert.equal(count(pattern),expected)
+    for(const [i,j] of pattern.pairs.flat())near(Math.hypot(pattern.at[i][0]-pattern.at[j][0],pattern.at[i][1]-pattern.at[j][1]),1)
+  }
+  // One place in the turning pattern for every dot, and the counter ends on the sum.
+  assert.equal(new Set(plan().places).size,385)
+  assert.equal(tally(beats.release),1688)
+  assert.equal(tally(beats.inward),2112)
+  assert.ok(plan().complete[1]<beats.inward-1,'the last number stands for a second')
 })
 
 test('Each strike types exactly one letter or space, followed by a separate Enter',()=>{

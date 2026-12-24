@@ -110,8 +110,8 @@ const extras={
   global7:'The animated pass illustrates how a team could follow the ball. It depicts an invented play.',
   m62:'The windmill game comes from our March chapter. OpenAI measured both scores on the public games from ARC Prize.',
   brain2qwerty:'Skunky watches a replay. We wrote “Make it snow again” to bring back May’s windmill. The volunteers typed during the recordings. The study did not test whether the model could read silent thoughts.',
-  enpire:'The agents used Git to copy and combine each other’s code. Researchers timed how long it took to find a reliable method. The faster run used eight times as many robots.',
-  w42:'A fuzzing lab tests how software handles unexpected input. The 37 glass tiles represent patches maintainers accepted in the first week of Patch the Planet. Some added tests.',
+  enpire:'People gave feedback while the agents built the automatic checks and resets. After that, the training ran without human intervention. The agents used Git to copy and combine each other’s code. Researchers timed how long it took to find a reliable method. The faster run used eight times as many robots.',
+  w42:'The white lights mark the five countries whose agencies gave the warning. The red arcs illustrate it. They show no real attacks, and they start over open sea so that no country looks like the source. Trail of Bits’ fuzzing lab tests how software handles unexpected input.',
   w43:'The first performance results came on August 25. Across three models at peak throughput, OpenAI reported 1.5 to 1.9 times as much work per watt as the systems it tested against.',
   'gtig-may':'A zero-day exploit takes advantage of a flaw before a software fix is available. Both reports on the printer appeared on May 11.',
   'cooling-tower':'Each switch stands for a trial. The lights going out illustrate the risk. The UK lab tested whether the model could disrupt a simulated industrial process. No real plant lost power.',
@@ -121,7 +121,7 @@ const extras={
   molmoact2:'For the fold, each gripper has to hang on to its corner as the cloth sags between them. AATF illustrated the motion with a towel in Skunky’s colors.',
   w32:'The deal covered all the computing capacity at Colossus 1. The aerial view is an illustration of the scale of the site.',
   m44:'Skunky’s windmill first appeared in January. AATF animated the snowfall to illustrate the edit. The scene skips the wait for the new video.',
-  s24:'In the film, we use one inch as the unit. Each brass rod is that length. Tilting the top row creates two new pairs at that distance. The six pins illustrate the question. The proof concerns arbitrarily large sets. Will Sawin showed that for arbitrarily large values of n, some sets of n points have more than n^1.014 such pairs.',
+  s24:'In the film, we use one inch as the unit. Each brass rod is that length. Tilting the top row creates two new pairs at that distance. The six pins illustrate the question. Then the same 385 dots make two patterns. In the square grid, 1,688 pairs are one inch apart. In a four-dimensional grid projected flat, 2,112 are. Both counts are our own. The proof uses grids of ever higher dimension and concerns arbitrarily large sets. Will Sawin showed that for arbitrarily large values of n, some sets of n points have more than n^1.014 such pairs.',
   'glasswing-update':'The count covers discoveries. Teams still had to test patches and get them to users. April’s lights on the butterfly counted successful attempts in a Firefox lab test, so the two figures measure different things.',
   w36:'Altimeter Capital, Dragoneer, Greenoaks and Sequoia Capital led the round. The illustration on the page shows Colossus 1, the data center Anthropic booked earlier in May.',
   m45:'Hundreds of agents worked on files in parallel. Sumner read their output and adjusted the instructions as they went. Eleven days passed between the first commit and the May 14 merge. The team still had work to do before it could ship the rewrite.',
@@ -149,7 +149,7 @@ const link=(url,label)=>{
   if(new URL(url).protocol!=='https:')throw Error('Unexpected source '+url)
   return '<a target="_blank" rel="noopener noreferrer" href="'+html(url)+'">'+html(label)+'</a>'
 }
-const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60+1e-6)).padStart(2,'0')
 const day=date=>months[Number(date.slice(5,7))].slice(0,3)+' '+Number(date.slice(-2))
 function links(r,related=[]){
   const seen=new Set(),sources=[],archive=[]
@@ -207,7 +207,7 @@ function chapter(month,start,end){
   // downbeat itself so a jump never cuts into the next shot's first beat.
   const score=month>=9?JSON.parse(readFileSync('art/'+months[month].toLowerCase()+'/cues.json','utf8')):null
   const barTime=bar=>start+bar*score.beats*60/score.bpm
-  if(score&&(score.start!==start||(score.duration?start+score.duration:barTime(score.bars))!==end||score.shots.length!==shots.length))
+  if(score&&(score.start!==start||Math.round(score.duration?start+score.duration:barTime(score.bars))!==end||score.shots.length!==shots.length))
     throw Error(months[month]+' score and outline differ')
   // A December candidate stays out of both the reel and the optional
   // reading list until it has an actual AI News Daily item.
@@ -267,6 +267,9 @@ if(february){
     time=end
   }
   const active=all.length-1,slug=months[active].toLowerCase()
+  // December ends on a bar line between two seconds. The player needs it exactly.
+  if(last===12)time=starts[active]+JSON.parse(readFileSync('art/december/cues.json','utf8')).duration
+  const spent=s=>+s.toFixed(3)
   const menu='<label for="month" class="sr">Browse sources by chapter</label><select id="month">'+
      all.map((_,i)=>'<option value="'+starts[i]+'">'+(months[i]||'Opening')+'</option>').join('')+'</select>'
   const sections=all.map((notes,i)=>'<div data-sources="'+starts[i]+'" hidden>\n'+notes+'\n</div>')
@@ -274,8 +277,8 @@ if(february){
     .replace('Opening and January',['Opening',...months.slice(1,active)].join(', ')+' and '+months[active])
     .replace('From the beginning <time','Play from the beginning <time')
     .replace('./src/january/january.css','./src/'+slug+'/'+slug+'.css')
-    .replace('PT40S">0:40','PT'+(time-starts[active])+'S">'+clock(time-starts[active]))
-    .replace('PT1M32S">1:32','PT'+Math.floor(time/60)+'M'+(time%60)+'S">'+clock(time))
+    .replace('PT40S">0:40','PT'+spent(time-starts[active])+'S">'+clock(time-starts[active]))
+    .replace('PT1M32S">1:32','PT'+Math.floor(time/60)+'M'+spent(time%60)+'S">'+clock(time))
     .replace('max="92"','max="'+time+'"').replace('0:00 / 1:32','0:00 / '+clock(time))
     .replace('Film sources</h2>','Sources</h2>'+menu)
     .replace(/    <div id="chapterNotes">[\s\S]*?(?=\n    <\/div>\n  <\/dialog>)/,()=>sections.join('\n'))

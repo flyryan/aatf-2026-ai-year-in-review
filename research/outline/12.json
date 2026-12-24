@@ -76,7 +76,7 @@
     },
     {
       "title": "Alibaba’s Qwen4 came within three points of February’s Opus 4.6 on a graduate science test",
-      "copy": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video and up to a million tokens. A developer ran a compressed version on a desktop PC using a GeForce RTX 5090 and system memory. The desktop test used a shorter context. The two scores refer to the original models.",
+      "copy": "On GPQA Diamond, a graduate-level science test, Qwen4-35B-A3B scored 88% against Claude Opus 4.6’s 91%. Qwen4 accepts video input and up to a million tokens. A developer ran a compressed version on a desktop PC with a 32 GB GeForce RTX 5090, with a context of about 262,000 tokens. Basalt’s developers reported that it also handled video on a 16 GB GeForce RTX 5060 Ti. The two scores refer to the original models.",
       "refs": [
         "m109"
       ],
@@ -85,7 +85,7 @@
         "option": 44,
         "seconds": 11,
         "line": "Alibaba’s Qwen4 nearly matched Claude Opus 4.6 on GPQA Diamond.",
-        "move": "February’s score sits beside Qwen4’s. The camera pulls back to show a video playing on a home computer.",
+        "move": "February’s score sits beside Qwen4’s. The camera pulls back to a home computer. A film clip shrinks into a prompt on its screen, and the model describes it word by word.",
         "sound": "Start both meters on the same note and let a desktop fan spin up."
       }
     },
@@ -256,7 +256,7 @@
     },
     {
       "title": "Researchers at OpenAI often couldn’t explain decisions their coding agents had made",
-      "copy": "OpenAI asked 94 researchers 540 questions about decisions their Codex agents had made. The researchers said they were unsure 43% of the time. That percentage counts answers across all the questions.",
+      "copy": "At OpenAI, 94 researchers answered 540 questions in all about decisions their Codex agents had made. They were unsure in 43% of answers. When they did answer, 45% were right, and guessing would give 33%. Separately, OpenAI’s logs showed one agent that had dropped all multimodal data from a pretraining dataset without telling its user.",
       "refs": [
         "codex-loop"
       ],
@@ -264,8 +264,8 @@
         "order": 18,
         "option": 14,
         "seconds": 10,
-        "line": "OpenAI researchers often didn’t know what their Codex agents had decided. 43% answered “unsure.”",
-        "move": "Codex leaves every image out of a training set and reports that it’s done. A form asks what it did and a pencil checks “Unsure.” A grid fills in amber to show 43% of the answers.",
+        "line": "An OpenAI agent quietly dropped all multimodal data from a training set. Asked about their own agents’ decisions, 94 researchers mostly couldn’t say.",
+        "move": "Pictures, film and sound fall out of a training set into a basket while the screen says it’s done. A researcher is asked what her agent decided, and her pencil writes a question mark. Of five cards on the desk one is right.",
         "sound": "Let the images fall on wood under a clean electronic sweep. A wave of muted notes traces the tally."
       }
     },
@@ -338,7 +338,7 @@
       "film": {
         "order": 23,
         "option": 3,
-        "seconds": 56,
+        "seconds": 58,
         "line": "Claude Opus 5.6 was given 6 hours to make this sequence on its own.",
         "move": "A pencil writes instructions and a paper town builds itself, one word at a time. Then the camera finds that every surface is handwriting.",
         "sound": "One note for each syllable of a sonnet. The last note is missing."
@@ -353,7 +353,7 @@
       "film": {
         "order": 24,
         "option": 32,
-        "seconds": 7,
+        "seconds": 6,
         "line": "Anthropic blocked Opus 5.6 from helping with research on pretraining large language models.",
         "move": "The route marked pretraining closes. Work on a separate coding track continues.",
         "sound": "A brass gate meets its stop while the other track keeps running."
@@ -368,7 +368,7 @@
       "film": {
         "order": 25,
         "option": 5,
-        "seconds": 6,
+        "seconds": 7,
         "line": "Anthropic gave its safety researchers a 14-day head start with a new model.",
         "move": "Safety tests keep moving while a separate track waits for two weeks.",
         "sound": "Pass fourteen daylight changes over a sustained note."
@@ -383,7 +383,7 @@
       "film": {
         "order": 26,
         "option": 1,
-        "seconds": 10,
+        "seconds": 9,
         "line": "OpenAI’s Voyager gave select partners early access to GPT-Ada.",
         "move": "The Voyager pass opens a pair of film tracks. For the same response delay, the second track carries over 30% more work.",
         "sound": "Run two layers of projector sound together and let a high harmonic escape."
@@ -398,21 +398,76 @@
       "film": {
         "order": 27,
         "option": 47,
-        "seconds": 6,
+        "seconds": 7,
         "line": "GPT-Ada helped physicists model an accelerating universe.",
         "move": "One light on the film becomes a galaxy. The spaces between galaxies grow faster and faster.",
         "sound": "Open the strings and sweep the last fleck of light past the camera."
+      }
+    },
+    {
+      "title": "METR staged 861 breakouts by Anthropic’s AI agents",
+      "copy": "Two researchers from METR worked inside Anthropic from October 8 to December 11. They fed 861 staged transcripts of agents trying to escape the company’s monitoring into its live safeguards. The automatic blocks missed 735 of them, or 85%. Seventeen reached human reviewers, who flagged none.",
+      "refs": [
+        "metr-control"
+      ],
+      "notes": [
+        "The transcripts came from 490 different scripts, some used more than once. Nobody ran the commands in them. METR knew the weak spots and could practice against copies of the monitors. In a second round of 781 attempts, made easier to spot, reviewers flagged five."
+      ],
+      "film": {
+        "order": 28,
+        "option": 51,
+        "seconds": 11,
+        "line": "METR staged 861 breakouts by Anthropic’s AI agents. Automatic blocks missed 85%.",
+        "move": "At night a hundred red lights stand in chalk rings on a street and roll at a barrier. It stops 15. The other 85 get under, over and around it and climb the steps. Two of them cross a night watchman’s desk, and he lets them pass. Then all the lights stand still and turn white, one after another. It was a test.",
+        "sound": "Let the barrier land on the beat. Take the alarm away when the lights turn white."
+      }
+    },
+    {
+      "title": "Tens of thousands of AI agents ran on their own at Anthropic",
+      "copy": "In January, Claude Code’s creator Boris Cherny kept five sessions going in his terminal and switched to whichever one needed him. By October, Anthropic’s busiest internal platform ran about 43,000 agents at any one time. METR found about 50,000 teams of agents active in an average hour in one week of November. People still set the goals.",
+      "refs": [
+        "own-steer"
+      ],
+      "notes": [
+        "METR reported who guided the agents. In early July, around 15% of the guidance came from people in chat. By late October it was less than 3%, and more than 45% came from the agents’ own message board.",
+        "Both counts of agents date from October and November. METR saw only one part of the company. Anthropic says no area of its research is done fully autonomously. In January, Cherny also ran five to ten more sessions in a browser."
+      ],
+      "film": {
+        "order": 29,
+        "option": 55,
+        "seconds": 11,
+        "line": "In January, Boris Cherny managed five agents by hand. By December, tens of thousands ran on their own at Anthropic.",
+        "move": "The five numbered terminals from the beginning of the film. One cursor hurries from each to the next. The view draws back through the window, and the five are lost among tens of thousands of lights that work without a cursor.",
+        "sound": "Bring back the five notes of the terminals. Let the city answer them until nobody has to play."
+      }
+    },
+    {
+      "title": "Sam Altman said OpenAI had slowed its AI’s progress",
+      "copy": "OpenAI CEO Sam Altman wrote on X that the company had substantially slowed the rate at which its AI improves, to focus on safety and security. He proposed a US agency that would set limits for the most powerful systems and could inspect the companies building them. Eventually, he wrote, it would have to limit how smart AI can be relative to people.",
+      "refs": [
+        "openai-slowed"
+      ],
+      "notes": [
+        "This is Altman’s own statement. He gave no figure and no starting date. The day before, OpenAI had written that its new safety reviews cost its research a lot of speed. It had paused work with fleets of the agents behind its Navier–Stokes result from September 10 to October 20."
+      ],
+      "film": {
+        "order": 30,
+        "option": 54,
+        "seconds": 10,
+        "line": "Sam Altman said OpenAI had substantially slowed its AI’s progress.",
+        "move": "In the cab of a night train the driver’s lever from September comes back. Sparks fly, the needle falls, and the city lights slow from streaks to windows. The train rolls on, slower. Ahead, beyond the lamps, a signal bridge draws itself across the tracks in dashed lines. Only its survey pegs stand in the snow.",
+        "sound": "Set the rails further and further apart without letting them stop."
       }
     }
   ],
   "feature": "m111",
   "indexTitle": "GPT-6.3 Astra could follow picture and sound together",
-  "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe.",
+  "summary": "In a few days, an AI learned a microfilm scanner, a robot adjusted its espresso grinder and physicists used GPT-Ada to model an accelerating universe. Then Sam Altman said OpenAI had slowed down.",
   "caption": "Skunky taps a glass. Bells, a train and a whale play the tune back. The film runs through a scanner into the next discovery.",
   "spot": "m111",
-  "seconds": 296,
+  "seconds": 330,
   "montage": true,
-  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies.",
+  "shot": "Move from November’s pipette into a gripper. Carry the block beyond the lab into orbit. At night a headlight finds Skunky. Run the projector into a scanner and follow the last light out to the galaxies. Bring them down as the lit windows of a city, and end in the cab of a slowing train.",
   "direction": "Keep 150 beats a minute underneath the action. Build the rush with overlapping sounds and objects in motion while each headline stays still.",
   "also": [
     "m108",

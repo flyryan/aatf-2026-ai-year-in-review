@@ -93,18 +93,6 @@ export const orbit:Shot=(c,w,h,t,a,low)=>{
 
 // Rising through the clouds masks the change of altitude while the
 // passenger and the window remain continuous on the near plane.
-export function mist(c:C,w:number,h:number,t:number){
-  if(t<.04||t>1.79)return
-  c.save()
-  const amount=windowed(t,.02,.77,1.02,1.79)
-  c.globalAlpha*=amount
-  for(let i=0;i<12;i++){
-    const x=(i%6+.25)*w/5.45
-    const y=h*((i<6?-.45:.015)+.89*t+rand(i*21)*.26)
-    spot(c,x,y,.24*w,.39*h,'#ffeed9c1','#f6e7d582','#ccdfee00')
-  }
-  c.restore()
-}
 export function rider(c:C,w:number,h:number,t:number,a:HTMLImageElement,low:boolean){
   c.save()
   const s=portrait(w,h)?1-.26*ease(.02,2.52,t):1

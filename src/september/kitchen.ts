@@ -3,6 +3,7 @@ import {box} from '../august/stage.ts'
 import {grocer} from './grocer.ts'
 import type {Art,Shot} from './art.ts'
 import {room,unit} from './watch.ts'
+import {drawHand} from './hand.ts'
 import {alpha,edge,set,at,flecks,source} from './stage.ts'
 import {cover} from './lid.ts'
 import {axis,bin,lidView,location,radius,scale,stand,retrieve,impact} from './reach.ts'
@@ -76,31 +77,6 @@ function shell(c:C,a:Point,b:Point,thick:number,fore=false){
   c.restore()
 }
 
-function grip(c:C,p:Move,front:boolean){
-  c.save();c.translate(...p.wrist);c.rotate(p.roll)
-  const d=1-p.hold
-  if(!front){
-    // Thumb stays behind the carton.
-    paint(c,'M4 2Q4-9 10-12L22-12',null,5.92,ink)
-    paint(c,'M4 2Q4-9 10-12L22-12',null,4.4,'#99959d')
-  }else{
-    joint(c,0,0,5.56)
-    paint(c,'M0-4Q4-10 13-8L14 7Q4 9 0 5Z',tint(c,0,-8,0,8,'#fff8df','#d0c3b2','#666574'),.89,ink)
-    for(let i=0;i<3;i++){
-      const drop=i*5.27-5,dy=d*(i-1)*2.8
-      const end=mix(22.67-i*1.61,12+d*(1.06-i),d)
-      const mid=16+2*p.hold-i*.78
-      const finger=new Path2D()
-      finger.moveTo(10,drop)
-      finger.lineTo(mid,drop-.41+dy)
-      finger.lineTo(end,drop+.54*d+dy+(1-d)*.79)
-      paint(c,finger,null,4.85,ink)
-      paint(c,finger,null,3.26,tint(c,0,drop-1,0,drop+3,'#fff4d9','#b6b4c1','#727181'))
-      oval(c,mid,drop-.41+dy,1.28,1.52,'#787782',0,.53,ink)
-    }
-  }
-  c.restore()
-}
 function milk(c:C,p:Move){
   if(p.fall===1)return
   c.save();c.translate(...p.carton);c.rotate(p.angle)
@@ -114,14 +90,16 @@ function milk(c:C,p:Move){
   paint(c,'M4-.2Q9 7 4 7Q-.5 7 4-.2','#fff6d2')
   c.restore()
 }
-function reach(c:C,p:Move){
+function reach(c:C,p:Move,t:number){
   shell(c,p.shoulder,p.elbow,10.06)
   joint(c,...p.shoulder,11.1,true)
   shell(c,p.elbow,p.wrist,8.99,true)
   joint(c,...p.elbow,8.81)
-  grip(c,p,false)
+  // The thumb is behind the carton and the fingers are in front of it.
+  drawHand(c,p.wrist,p.roll,t,'thumb')
   milk(c,p)
-  grip(c,p,true)
+  drawHand(c,p.wrist,p.roll,t,'rest')
+  joint(c,...p.wrist,4.7)
 }
 
 function sideTable(c:C,t:number){
@@ -190,7 +168,7 @@ export const tidy:Shot=(c,w,h,t,a)=>{
   sideTable(c,t)
   grocer(c,t,a.grocer)
   binBase(c,t,p)
-  reach(c,p)
+  reach(c,p,t)
   binFront(c,t,p)
   c.restore()
 }

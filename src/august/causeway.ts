@@ -112,8 +112,18 @@ function mill(c:C,t:number,near:boolean){
   c.restore()
 }
 
-export function railway(c:C,t:number){
-  mill(c,t,false)
+// The train is already on the bridge when the camera comes through the
+// marble. It pulls away gently and has its full speed when the title is up.
+const gentle=.2,gather=-.9,full=.64
+function running(t:number){
+  if(t>=full)return t
+  const u=Math.max(0,(t-gather)/(full-gather))
+  return t+(1-gentle)*((full-gather)*(.5-u+u**3-.5*u**4)+Math.max(0,gather-t))
+}
+
+export function railway(c:C,time:number){
+  const t=running(time)
+  mill(c,time,false)
   for(let j=0;j<8;j++){
     const at=t-j*.389
     alpha(c,1-.94*ease(4.34,6.33,at),()=>carriage(c,at,j))
@@ -121,11 +131,11 @@ export function railway(c:C,t:number){
   // The near end of the bridge falls into the same shadow as its piers.
   c.fillStyle=tint(c,0,479,0,563,'#07162500','#07162588','#071625')
   c.fillRect(-250,479,1500,420)
-  mill(c,t,true)
+  mill(c,time,true)
   for(let i=0;i<38;i++){
-    const age=fract(.83*t+i/38)
+    const age=fract(.83*time+i/38)
     const v=rand(i*135+1)
-    const {x,y,g}=rail(t-.052-age*.87)
+    const {x,y,g}=rail(running(time-.052-age*.87))
     const r=g*(.3+age*(1.12+v*.9))
     const u=x+g*age*((v-.5)*2-1.64)
     const h=y-g*(2.08+age*(3.7+v))

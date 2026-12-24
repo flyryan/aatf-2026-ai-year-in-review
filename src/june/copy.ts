@@ -2,17 +2,17 @@ import {type Line,sentence} from '../february/copy.ts'
 import {events,june} from './timing.ts'
 
 type Story={at:number,day:string,lines:Line[],scene:string,follow?:[number,...string[]],quiet?:boolean}
-// Both counts refer to the same unit throughout the comparison.
+// The last number of each row is its length in minutes, for the bars.
 // Bring in the second result as the shared code reaches the far bench.
 export const trainingTimes=[
-  [1.66,'1 pair training alone','90+ min'],
-  [5.24,'8 pairs sharing code','~40 min']
+  [1.66,'1 agent','90+ min',90],
+  [5.24,'8 agents sharing code','~40 min',40]
 ] as const
 export const news:Story[]=[
   {at:june.debug,day:'Anthropic  ·  June 4, 2026',
-   lines:['Claude traced',['tens of thousands',1.06],'of training failures','to one debug flag.'],
-   follow:[3.71,'Typically 2–3 days.','Claude ~2 hours.'],
-   scene:'One switch restores a bank of lights. An engineer gave Claude access to the cluster. It reproduced the crash and verified a fix. Anthropic estimated the work usually took two to three days.'},
+   lines:['One debug flag crashed',['tens of thousands',1.06],'of training jobs.'],
+   follow:[2.3,'Debugging time:','normally 2–3 days,','Claude ~2 hours.'],
+   scene:'Every lamp stands for many training jobs, and all of them turn red. Claude switches off one setting after another, and five times nothing changes. The sixth is the debug flag. The lamps turn green again. The hands of a small clock have moved two hours. Anthropic estimated that this work normally takes two to three days.'},
   {at:june.launch,day:'June 9, 2026',
    lines:['Anthropic released',['Claude Fable 5.',1.16]],
    follow:[2.9,'Glasswing partners got','Mythos 5, the same model','with fewer safeguards.'],
@@ -40,15 +40,15 @@ export const news:Story[]=[
    follow:[3.92,'Average yield rose','from 16.6% to 25.2%.'],
    scene:'Two cylinders compare average yields on the same scale. The chemists got more of the product they were trying to make.'},
   {at:june.fleet,day:'ENPIRE  ·  June 18, 2026',
-   lines:['Each AI agent trained',['one robot',1.13],'to insert pins.'],
-   follow:[trainingTimes[0][0],'One pair took over 90 minutes.','Eight pairs took about 40.'],
-   scene:'A pin catches the rim of a 4 mm hole. The camera pulls back to show eight robots. Their agents tested different approaches at the same time and shared code that worked. The times show how long training took to reach near-perfect accuracy.'},
+   lines:['AI agents taught','robots to insert pins',['without human',1.08],['intervention.',1.08]],
+   follow:[trainingTimes[0][0],'1 agent: 90+ min.','8 agents sharing code: ~40 min.'],
+   scene:'A pin catches the rim of a 4 mm hole. The second try lands closer. The camera pulls back to show eight robots, each with its own agent. They test different approaches at the same time and share working code through Git. The times show how long training took to reach near-perfect accuracy. People helped to set up the task beforehand.'},
   {at:june.security,day:'Five Eyes joint warning  ·  June 22, 2026',quiet:true,
-   lines:['The US, UK, Canada,','Australia and NZ','warned that AI','accelerates cyberattacks.'],
-   scene:'The five capitals light up on a globe. Their cybersecurity agencies said defenders had less time to patch newly discovered flaws before attackers exploited them.'},
-  {at:events.patch,day:'Patch the Planet  ·  June 22, 2026',
-   lines:['Codex helped build','a fuzzing lab',['in hours',1.13],'instead of weeks.'],
-   scene:'Trail of Bits engineers used Codex to build a lab that tests software with unexpected inputs. They estimated it would have taken several weeks by hand. Each glass panel represents one of the 37 patches that open-source maintainers accepted during the project’s first week.'},
+   lines:['Cyber agencies in five','countries warned: AI will','transform cyberattacks',['within months.',1.13]],
+   scene:'The US, UK, Canada, Australia and New Zealand light up on a globe in a dark room. One red arc crosses it and leaves a red point, then another. The agencies said frontier AI would change attack and defense, and that defenders already had less time to patch new flaws.'},
+  {at:events.call,day:'Five Eyes joint warning  ·  June 22, 2026',quiet:true,
+   lines:['“Breaches will occur.”','Their call to leaders:','patch faster,',['prepare now.',1.13]],
+   scene:'The arcs come from every direction, faster and faster, and the red points stay. The agencies told leaders to assume breaches will occur, to test their response plans and to patch sooner.'},
   {at:june.seam,day:'The Guardian  ·  June 24, 2026',quiet:true,
    lines:['Indian factories asked','garment workers to','film their hands for','robot training.'],
    follow:[4.95,'Workers at six factories got','no extra pay for the footage.'],
@@ -62,12 +62,12 @@ export const news:Story[]=[
    follow:[5.59,'It averaged','61% word accuracy','across nine volunteers.'],
    scene:'Skunky watches a recording play back with his paws in his lap. Four pulses travel from the scanner to the monitor. The words “Make it snow again.” appear, then snow falls over the windmill. This example recalls May. The volunteers typed during the original recordings.'}
 ]
-// The two June 22 reports share a camera move. Trade headlines as the
+// The two cards of the June 22 warning share a camera move. Trade them as the
 // globe turns, without taking a second establishing beat between them.
 export function exposure(at:number,next:number){
-  const delay=at===0?.53:at===june.silicon?.47:.04
-  const fadeIn=at===0?.35:at===events.patch?.28:at===june.security?.36:.44
-  const lead=next===june.silicon?3.06:next===events.patch?.31:.49
+  const delay=at===0?.4:at===june.silicon?.47:.04
+  const fadeIn=at===0?.35:at===events.call?.28:at===june.security?.36:at===june.fleet?.26:.44
+  const lead=next===june.silicon?3.06:next===events.call?.31:next===june.launch?.24:.49
   return {from:at+delay,visible:at+delay+fadeIn,until:next-lead,hidden:next-lead+Math.min(.41,lead-.08)}
 }
 

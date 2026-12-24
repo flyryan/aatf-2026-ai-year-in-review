@@ -16,9 +16,9 @@ export function hallView(w:number,h:number,t:number){
   const room=stage(w,h,607,198,866,445,.67,.516,.636)
   const ready=dolly(start,room,...centre,ease(49.94,51.85,t))
   const globe=stage(w,h,...centre,716,383,.679,.51,.613)
-  const close=dolly(ready,globe,...centre,ease(52.23,54.36,t))
+  const close=dolly(ready,globe,...centre,ease(52.23,55.1,t))
   const street=shot(w,h,...windowLight,small?197:264,small?.5:.648,small?.602:.528)
-  return dolly(close,street,...windowLight,ease(54.02,56.82,t))
+  return dolly(close,street,...windowLight,ease(55.32,58.12,t))
 }
 export const outOfHall=(w:number,h:number,t:number)=>at(hallView(w,h,t),...windowLight)
 
@@ -129,9 +129,9 @@ function prism(c:C,t:number,r:Route){
 // The public release is a separate cue. Rays begin at the centre of
 // each charged pane, with a little refraction as they leave the glass.
 function distribute(c:C,t:number,r:Route,i:number){
-  if(t<=r.send||t>=55.66)return
+  if(t<=r.send||t>=56.96)return
   const head=sat((t-r.send)/1.04)
-  c.save();c.globalAlpha*=1-ease(54.75,55.66,t)
+  c.save();c.globalAlpha*=1-ease(56.05,56.96,t)
   filament(c,r.output,0,head,mint,1.14)
   filament(c,r.output,Math.max(0,head-.14),head,'#ffffe5',1.78,12)
   flare(c,...r.output(head),16,mint)
@@ -226,7 +226,7 @@ export function hall(c:C,w:number,h:number,t:number,low:boolean,a:JulyArt){
   instrument(c,q,a.armillary)
   dust(c,f,q,92)
   c.save();c.globalCompositeOperation='screen'
-  const sun=windowed(q,53.32,55.38,55.97,56.88)
+  const sun=windowed(q,54.62,56.68,57.27,58.18)
   spot(c,...windowLight,153,257,'#fff1ac79','#ffe0a627','#ffe19f00')
   flare(c,...windowLight,57+45*sun,amber,sun)
   c.restore()

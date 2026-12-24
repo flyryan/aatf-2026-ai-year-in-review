@@ -2,7 +2,8 @@
 
 The orchestra and the effects played December straight through, so the print
 is cut on one sample. Everything before it stays where it was. Everything
-after it moves later by the exact length of the film.
+after it moves later by the exact length of the film and the bar before it.
+In that bar the band rings out, a plane glides in and a music box plays three notes.
 """
 import json
 
@@ -17,33 +18,43 @@ starts = {e['id']:e['start'] for e in sheet['shots']}
 cut = frames(starts['opus'])
 seconds = starts['pretraining']-starts['opus']
 length = frames(seconds)
-assert (cut, length) == (132*frames(bar), 35*frames(bar))
+prelude = frames(json.loads((root/'art/opus/sonnet.json').read_text())['prelude'])
+poem = length-prelude
+assert (cut, prelude, poem) == (132*frames(bar), frames(bar), 35*frames(bar))
 
 # The band's own clock, with no pause for the film.
 played = {k:round(t-seconds,6) if t >= starts['pretraining'] else t
           for k,t in starts.items() if k != 'opus'}
 through = round(sheet['duration']-seconds,6)
 
-lead, tail = frames(bar), frames(2*bar)     # the overlaps in Handles.wav
+lead, tail = frames(bar), frames(2*bar)     # the overlaps in Handles.wav, around the poem
 edge = frames(.008)
 ceiling = .731
 
 
-def load(path, handles=None):
+def load(path, handles=None, arrival=None):
+    """The film from its cut on, and the same with a bar before and two behind."""
     film = read(path,2)
-    assert film.shape == (length,2), f'{path} has {len(film)} samples. It needs {length}'
+    assert film.shape == (poem,2), f'{path} has {len(film)} samples. It needs {poem}'
     assert np.isfinite(film).all() and np.max(np.abs(film)) <= 1, path
+    whole = np.zeros((lead+length+tail,2))
     if handles is None:
-        return film,None
-    around = read(handles,2)
-    assert around.shape == (lead+length+tail,2), f'{handles} has {len(around)} samples. It needs {lead+length+tail}'
-    assert np.isfinite(around).all() and np.max(np.abs(around)) <= 1, handles
-    # Sonnet.wav fades for a few milliseconds at each end so it can play alone.
-    # The handles run straight through, so the overlaps continue from them.
-    middle = around[lead:lead+length]
-    n = frames(.01)
-    assert np.max(np.abs(film[n:-n]-middle[n:-n])) < .004, 'Handles.wav is from another mix than Sonnet.wav'
-    return middle,around
+        whole[lead+prelude:lead+length] = film
+    else:
+        around = read(handles,2)
+        assert around.shape == (lead+poem+tail,2), f'{handles} has {len(around)} samples. It needs {lead+poem+tail}'
+        assert np.isfinite(around).all() and np.max(np.abs(around)) <= 1, handles
+        # Sonnet.wav fades for a few milliseconds at each end so it can play alone.
+        # The handles run straight through, so the overlaps continue from them.
+        n = frames(.01)
+        assert np.max(np.abs(film[n:-n]-around[lead+n:lead+poem-n])) < .004, 'Handles.wav is from another mix than Sonnet.wav'
+        whole[prelude:] = around
+    if arrival is not None:
+        # The bar before the poem, one bar more in front, and the plane's new landing.
+        early = read(arrival,2)
+        assert np.isfinite(early).all() and lead+prelude < len(early) <= frames(8*bar), arrival
+        whole[:len(early)] += early
+    return whole[lead:lead+length],None if handles is None and arrival is None else whole
 
 
 def ring(sound):
@@ -106,4 +117,4 @@ def insert(run, film, handles=None, dry=False):
 
 def default_film():
     folder = root/'working/opus/audio'
-    return folder/'Sonnet.wav',folder/'Handles.wav'
+    return folder/'Sonnet.wav',folder/'Handles.wav',folder/'Arrival.wav'

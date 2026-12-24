@@ -34,3 +34,10 @@ export function terminals(c:C,x:number,y:number,width:number,t:number,reduced:bo
   })
   c.restore()
 }
+
+// Where a terminal is when the row runs from `x` to `tab`: its middle, and for
+// the last one the edge that the finger touches.
+export function terminalAt(i:number,x:number,tab:[number,number]):[number,number]{
+  const k=(tab[0]-x)/340
+  return [x+(i<4?30+69*i:337.5)*k,tab[1]]
+}

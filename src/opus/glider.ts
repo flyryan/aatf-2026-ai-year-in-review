@@ -4,6 +4,7 @@ import {type Paper} from './paper.ts'
 import {rgb,type V3} from './kit.ts'
 import {unit} from './land.ts'
 import {ramp,sat} from './clock.ts'
+import {flex,fly} from './opening.ts'
 
 // The plane's creases, with a little air between the layers of paper so
 // that no two of them ever share a plane.
@@ -21,6 +22,8 @@ function point(f:Leaf,uv:readonly number[],progress:number[]):V3{
 // The red plane from the shot before, on the same creases, unfolding.
 export class Glider{
   readonly root=new Group()
+  // In the film it has a whole bar more to come in.
+  early:false|'wide'|'upright'=false
   private geometry=new BufferGeometry()
   private xyz:Float32Array;private norm:Float32Array
   private index:[number,number][]=[]
@@ -45,6 +48,7 @@ export class Glider{
     this.root.visible=b<7.4
     if(!this.root.visible)return
     const f=this.fold(b),p=this.xyz,n=this.norm
+    if(this.early)f[2]-=flex(b)
     let floor=0
     const pts=this.index.map(([i,k]):V3=>{
       const q=point(parts[i],parts[i].uv[k],f)
@@ -59,6 +63,7 @@ export class Glider{
       for(let k=0;k<3;k++){n[(v+k)*3]=c.x;n[(v+k)*3+1]=c.y;n[(v+k)*3+2]=c.z}
     }
     this.geometry.getAttribute('position').needsUpdate=true;this.geometry.getAttribute('normal').needsUpdate=true
+    if(this.early){fly(this.root,b,this.early==='upright');return}
     // In over the reader's shoulder, one lazy bank, down onto the desk.
     const u=sat((b+.6)/3.6),e=1-(1-u)**2.1,r=this.root
     const x=-34+34*e+7*Math.sin(Math.PI*u)*0,z=30*(1-e)**1.25-9*Math.sin(Math.PI*u)*(1-u)

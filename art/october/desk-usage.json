@@ -1,0 +1,15 @@
+{
+  "totalUSD": 0.051276,
+  "masters": [
+    {
+      "name": "october-worktop",
+      "model": "openai/gpt-image-2.5-sunburst",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 1056,
+      "alpha": false,
+      "sha256": "ee89d72737ddbd2712e8d1bd1cd57e60aece9361cde15177d927ed2bcab628b1",
+      "costUSD": 0.051276
+    }
+  ]
+}
