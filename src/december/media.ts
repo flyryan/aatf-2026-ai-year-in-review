@@ -1,7 +1,11 @@
 import {plates as strips,spares} from '../astra/plates.ts'
 import {plates as pages} from '../opus/plates.ts'
 import {assets} from '../overture/paint.ts'
-import {type Id,at,near} from './timing.ts'
+import {ahead} from '../overture/plates.ts'
+import {guard} from '../overture/kept.ts'
+import {discard} from './layers.ts'
+import type {Art} from './stage.ts'
+import {type Id,at,near,fade,slicing} from './timing.ts'
 
 export const paintings=['archive','hearing','universe','coast','cafe','study','torus',
   'robotaxi','robotaxi-nose','robotaxi-wheel'] as const
@@ -65,3 +69,20 @@ export const stock=exposures.flatMap(([id,names,margin=.275],i)=>{
   return [{start:t-margin,names:[...new Set([...exposures[i-1][1],...names])]},
     {start:t+margin,names}]
 })
+
+// An iPad needs the time of several frames to unpack a large picture. These
+// are unpacked before the frame that needs them, never two scenes at a time.
+export function unpack(a:Art){
+  // The layers are not files: after a loss Skunky is cut again.
+  guard(()=>{},discard)
+  const update=ahead([
+    [at.qwen+slicing,at.qwen+slicing+.4,a.studio,a.tail,a.torso,a.head],
+    [at.planet-fade.planet,at.waymo+fade.waymo,a.sidereal,a.universe],
+    [at.lyria-fade.lyria,at.agents+fade.agents,a.stage,a.case,a.postcard],
+    [at.wedding-fade.wedding,at.opus,a.sidereal,a.chip]
+  ])
+  return (t:number)=>{
+    if(t<at.qwen||t>=at.planet+fade.planet)discard()
+    update(t)
+  }
+}

@@ -1,6 +1,6 @@
 import {type C,type Point,ease,paint,oval,mix,tint,pulse,spot,type} from '../overture/paint.ts'
 import type {Art} from './art.ts'
-import {edges,pins,unitPairs,tiltAt,spacing} from './pins.ts'
+import {edges,pins,unitPairs,tiltAt,spacing,slant,yaw} from './pins.ts'
 import {linkAt} from './timing.ts'
 
 const outline='#432317'
@@ -38,14 +38,44 @@ function rod(c:C,a:Point,b:Point,lit:number,reveal:number,bonus:boolean){
 }
 
 // Top and side views share every point and pivot. Only the projection changes.
+// Blurring the board's shadow anew in every frame now and then left stripes on
+// the desk in Chrome. Blur it once, outside the graphics card, and only place it.
+// Its softness and offset are in pixels of the picture, however the camera sees
+// the board. So each shape gets a sheet of its own, in steps too fine to notice.
+const casts=new Map<string,{canvas:HTMLCanvasElement,u:number,v:number,angle:number}>()
+function castOf(image:HTMLImageElement,size:number,tilt:number){
+  const key=size+' '+tilt,kept=casts.get(key)
+  if(kept)return kept
+  // Half the pixels are plenty for something this soft.
+  const tall=1.1**-tilt,u=1.05**size/2,v=u*tall,angle=yaw*(1-tall)/(1-slant)
+  const reach=210*(Math.cos(angle)+Math.sin(angle)),canvas=document.createElement('canvas')
+  canvas.width=2*Math.ceil(reach*u+14);canvas.height=2*Math.ceil(reach*v+14)
+  const q=canvas.getContext('2d',{willReadFrequently:true})!
+  // The board itself stays off the sheet.
+  q.shadowColor='#170e09be';q.shadowBlur=7.5;q.shadowOffsetX=2*canvas.width
+  q.translate(-1.5*canvas.width,canvas.height/2);q.scale(u,v);q.rotate(angle)
+  q.drawImage(image,-225,-225,450,450)
+  const cast={canvas,u,v,angle}
+  casts.set(key,cast)
+  if(casts.size>3)casts.delete(casts.keys().next().value!)
+  return cast
+}
+function shadow(c:C,image:HTMLImageElement,over:number){
+  const m=c.getTransform()
+  const {canvas,u,v,angle}=castOf(image,Math.round(Math.log(Math.hypot(m.a,m.c))/Math.log(1.05)),Math.round(-Math.log(mix(slant,1,over))/Math.log(1.1)))
+  c.save()
+  c.setTransform(m.a,m.b,m.c,m.d,m.e-5,m.f+9)
+  c.rotate(-angle);c.scale(1/u,1/v)
+  c.drawImage(canvas,-canvas.width/2,-canvas.height/2)
+  c.restore()
+}
+
 export function board(c:C,t:number,art:Art,over:number,manual?:number){
   const degrees=manual??tiltAt(t)
   const points=pins(degrees),count=unitPairs(points)
   const xy=points.map(([x,y]):Point=>[x*spacing,y*spacing])
-  c.save()
-  c.shadowColor='#170e09be';c.shadowOffsetX=-5;c.shadowOffsetY=9;c.shadowBlur=15
+  shadow(c,art.board,over)
   c.drawImage(art.board,-225,-225,450,450)
-  c.restore()
   c.save();c.globalAlpha*=over
   type(c,'6 pins',0,-124,25,'#fff6d7','italic Georgia','center')
   // Show the count of completed connections, never a rounded distance.

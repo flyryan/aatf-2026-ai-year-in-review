@@ -2,6 +2,7 @@ import {type C,type Set,edge,rect,brass,steel,enamel,bolt,cabinet,indicator,TAU,
   line,paint,pen,dissolve,locate,cover,track,camera,bench,mix,ease,gold,pearl,cyan,sheet,windowed,pulse,specks,sparkle} from './stage.ts'
 import {picture,spread,warm} from './layers.ts'
 import type {Paints} from '../overture/paint.ts'
+import {slicing} from './timing.ts'
 import {plane} from '../november/workshop/aircraft.ts'
 
 function fan(c:C,x:number,y:number,t:number,r:number){
@@ -90,7 +91,7 @@ export function desktop(s:Set){
   c.save()
   const screen=rect(c,-324,-203,648,406,8,'#030f1d',5,'#090f12')
   c.clip(screen)
-  if(t>8)warm(s.a as Paints)
+  if(t>slicing)warm(s.a as Paints)
   if(t<5.4)compare(c,t)
   dissolve(c,windowed(t,4.76,5.39,10.4,11.01),()=>film(s,t))
   pen(c,[[-315,-200],[-73,-200],[-309,124]],'#f1fcff0b')

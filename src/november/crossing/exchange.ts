@@ -3,11 +3,13 @@ import {room,enter} from '../../october/studio.ts'
 import {at} from '../../august/stage.ts'
 import {lens} from '../../march/camera.ts'
 import {outputPad} from './silicon.ts'
-import {River,dolly,rippleAt,riverTime,approach} from '../../riemann/river.ts'
+import {ahead} from '../../overture/plates.ts'
+import {River,dolly,rippleAt,riverTime,approach,through} from '../../riemann/river.ts'
 import {view,vignette} from '../../riemann/light.ts'
 import {dissolve,halo,line,metal,motes,outline,rand,rule,screw,shine,track} from './stage.ts'
 import {hit} from './timing.ts'
-import type {Shot} from '../art.ts'
+import {at as cuts} from '../timing.ts'
+import type {Art,Shot} from '../art.ts'
 
 const bass=['#4f2d1a','#c37b38','#ffcf70','#fff9cd','#ffda77','#c78032','#6f381a','#522719','#e99a46','#8c4721']
 const hub:Point=[400,366]
@@ -299,6 +301,11 @@ function ripple(c:C,w:number,h:number,t:number){
   c.restore()
 }
 
+// The river's first frame shows three large paintings. An iPad needs the time
+// of six frames to unpack them, so that happens while the bell still rings.
+// Only in Safari: Chrome draws a bitmap coarser, and the leaded panes sparkle.
+export const unpack=(a:Art)=>navigator.vendor.startsWith('Apple')?
+  ahead([[cuts.riemann-approach,cuts.riemann+through,a.quay,a.arch,a.pane]]):()=>{}
 export function onRiver(c:C,w:number,h:number,t:number,a:Parameters<Shot>[4]){
   const v=view(w,h)
   c.save();c.scale(v.q,v.q)

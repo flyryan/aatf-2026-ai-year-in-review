@@ -1,6 +1,6 @@
 import {type C,ease,mix,oval,paint,spot,tint,pulse,keys,windowed} from '../overture/paint.ts'
 import {head} from '../overture/face.ts'
-import {chest,collar} from '../overture/arms.ts'
+import {chest,collar,forkAt,knotAt,proppedShoulder,proppingPaw} from '../overture/arms.ts'
 import {blink} from '../february/desk.ts'
 import {studyRoom} from './study.ts'
 import {lens,shot,dolly} from '../march/camera.ts'
@@ -19,7 +19,9 @@ function skunky(c:C,a:Art,t:number,low:boolean){
   const impact=pulse(t,2.44,.143)+pulse(t,3.46,.14)
   const breath=Math.sin(2.69*t)
   const dx=-8*lean,dy=9*lean+1.32*impact+1.6*breath
-  const k=.78
+  // His head turns on the neck inside the scarf, at 643,366 on the torso
+  // drawing. Head and body share one scale there, as in the opening.
+  const k=.884,x0=753+dx-k*643,y0=332+dy-k*366,wrist=-.023-.048*lean
   c.save()
   c.clip(new Path2D(desk))
   c.save()
@@ -49,30 +51,28 @@ function skunky(c:C,a:Art,t:number,low:boolean){
   c.drawImage(a.grasp,-199,-157,550,412.5)
   c.restore()
   c.save();c.clip(new Path2D(desk))
-  c.translate(753+dx-k*641,333+dy-k*319);c.scale(k,k)
+  c.save();c.translate(x0,y0);c.scale(k,k)
+  // Carry the fur past the sloping desktop. The desk cuts it off.
+  c.save();c.translate(0,315);c.scale(1,1.12);c.translate(0,-315)
   chest(c,0,0)
+  c.restore();c.restore()
+  proppedShoulder(c,p,[x0+k*knotAt[0],y0+k*knotAt[1]],forkAt(878,448,wrist))
+  c.translate(x0,y0);c.scale(k,k)
   collar(c,p,0,0)
+  spot(c,670,355,104,38,'#2c0c0d80','#241a1700')
   c.restore()
 
-  // The upper arm lies under the supporting forearm, not across it.
-  c.save();c.translate(804+dx,312+dy)
-  paint(c,'M3 6C26 -28 69 -20 78 30L87 97Q85 140 53 117L1 57Z',tint(c,0,15,60,102,'#564744','#352e30','#23232b'),1.7)
-  c.restore()
   const gaze={
     look:keys(t,[[0,-.8],[2.3,-.93],[2.75,-.53],[3.34,-.36],[3.78,-.54],[5,-.64]]),
     down:.71+.27*lean,blink:low?0:blink(t,[0.57,2.71,4.36]),
     wide:.53-.38*lean+.24*ease(3.4,3.8,t),glint:.64,smile:.096+.45*ease(3.33,3.8,t),
     snap:impact*.76,quirk:.43+.22*lean
   }
-  c.save();c.translate(753+dx,332+dy);c.scale(.884,.884)
+  c.save();c.translate(753+dx,332+dy);c.scale(k,k)
   head(c,p,t+may.start+may.compass,0,0,-.05-.082*lean,low,false,undefined,gaze)
   c.restore()
   spot(c,872,451,67,14,'#1a0c04b3','#170c0500')
-  c.save();c.translate(878,448)
-  c.rotate(-.023-.048*lean)
-  c.drawImage(a.cheek,-111,-215,177,236)
-  c.restore()
-
+  proppingPaw(c,a.cheek,878,448,wrist)
 }
 
 export function benchCamera(w:number,h:number,t:number){
