@@ -162,7 +162,9 @@ class Shape{
     this.set.matrix.makeTranslation(m.x,m.y,m.z).multiply(this.space.tilt(k))
     this.set.updateMatrixWorld(true)
   }
-  view(t:number):View{
+  // `ratio` is the picture's width by its height. Between square and 16:9 more is seen
+  // above and below, so that nothing is lost at the sides: as in `open` and `pool`.
+  view(t:number,ratio:number):View{
     this.place(t)
     const {keys}=this,n=keys.length-1,p=(i:number,which:1|2)=>{const k=keys[Math.max(0,Math.min(n,i))],v=new Vector3(...k[which]);return k[4]?v.applyMatrix4(this.set.matrix):v}
     let i=0;while(i<n-1&&keys[i+1][0]<t)i++
@@ -175,7 +177,7 @@ class Shape{
     const s=x2*(3-2*x),eye=curve(1),to=curve(2),blur=this.blur(t)
     // The drawing of him stands nearer than the keys: the lens finds it, and goes back.
     const nearer=.42*smooth(16.6,17.6,t)*(1-smooth(20.8,22,t))
-    return {position:eye.toArray() as [number,number,number],target:to.toArray() as [number,number,number],fov:mix(keys[i][3],keys[i+1][3],s),focus:eye.distanceTo(to)-nearer,blur}
+    return {position:eye.toArray() as [number,number,number],target:to.toArray() as [number,number,number],fov:Math.atan(Math.tan(mix(keys[i][3],keys[i+1][3],s)*Math.PI/360)*(this.phone?1:Math.max(1,16/9/ratio)))*360/Math.PI,focus:eye.distanceTo(to)-nearer,blur}
   }
   private blur(t:number){
     const [i,a]=[[-2,.4],[5.4,.45],[6.6,.7],[12.4,.7],[14.5,.55],[16.4,.5],[17.4,.26],[20.9,.26],[22.4,.35],[25,.22],[28,.25],[31,.5],[34,.5]].reduce((p,q,j,all)=>q[0]<=t?[j,mix(q[1],all[Math.min(all.length-1,j+1)][1],sat((t-q[0])/((all[j+1]?.[0]??q[0]+1)-q[0])))]:p,[0,.4])
@@ -239,12 +241,12 @@ class Shape{
     slab.visible=whole;if(!whole)this.glass.panel.power=0
     stand.position.y=-2.75*(1-smooth(22.9,24.15,t))
     // Words and time.
-    const phone=this.phone,v=this.view(t),eye=new Vector3(...v.position),look1=new Matrix4().lookAt(eye,new Vector3(...v.target),new Vector3(0,1,0))
+    const phone=this.phone,ratio=f.w/f.h,v=this.view(t,ratio),eye=new Vector3(...v.position),look1=new Matrix4().lookAt(eye,new Vector3(...v.target),new Vector3(0,1,0))
     const far=Math.min(v.focus??2,2.2),half=far*Math.tan(v.fov*Math.PI/360)
     // Captions of the moving parts stay in front of the camera, at the lower left.
     const caption=(o:Label|Clock,x:number,y:number)=>{
       o.root.quaternion.setFromRotationMatrix(look1);o.root.scale.setScalar(far/2.2)
-      o.root.position.set(x*half*(phone?.46:16/9),y*half,-far).applyQuaternion(o.root.quaternion).add(eye)
+      o.root.position.set(x*half*Math.min(16/9,ratio),y*half,-far).applyQuaternion(o.root.quaternion).add(eye)
     }
     const cx=phone?-.84:-.88
     caption(labels[1],cx,phone?-.60:-.74);labels[1].set(sat((t-6.5)/.7)*(1-smooth(11.9,12.5,t)))
@@ -319,7 +321,7 @@ export const make:Make=kit=>{
     },
     view(f){
       if(!shape)return {position:[0,1.6,1],target:[0,1.6,-4],fov:38}
-      return shape.view(f.t)
+      return shape.view(f.t,f.w/f.h)
     },
     update(f){
       if(!shape||!art)return
