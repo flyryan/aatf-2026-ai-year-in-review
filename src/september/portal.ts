@@ -2,6 +2,10 @@ import * as T from 'three'
 import {TAU,rand,smooth} from '../stage/math.ts'
 import {start,open,through,mouth,flume,depth,passageCamera} from './passage.ts'
 import {water} from './light.ts'
+import {calmer} from './calm.ts'
+
+// The dive with at most three flashes a second, as in the credits. Off: as released.
+const calm=false
 
 // The surface itself spirals. Every sample in the shaft sees the same
 // moving center, including the spray that comes free of the water.
@@ -190,8 +194,9 @@ export class Portal{
   private floor:T.Object3D[]
   constructor(hall:T.Scene,shaft=whole(surface())){
     this.shaft=shaft
+    const wall=calm?calmer(vertex,fragment):{vertex,fragment}
     const walls=new T.Mesh(this.shaft,new T.ShaderMaterial({
-      uniforms:this.u,vertexShader:vertex,fragmentShader:fragment,side:T.DoubleSide
+      uniforms:this.u,vertexShader:wall.vertex,fragmentShader:wall.fragment,side:T.DoubleSide
     }))
     const drops=new T.Points(mist(),new T.ShaderMaterial({
       uniforms:this.u,vertexShader:sprayVertex,fragmentShader:sprayFragment,
