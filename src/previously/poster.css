@@ -1,21 +1,23 @@
 /* The original artwork has characters at both edges. Frame the exhibition
-   copy with the controls in the margins so nobody wears a title or a button. */
+   copy with the controls in the margins so nobody wears a title or a button.
+   dvh, because the picture is centered on the page as it is: on an iPhone vh
+   stays that of the largest page and pushed the title down onto the picture. */
 #poster{background:none}
-body[data-state=poster]{--picture:min(100vw,136.88vh);--gutter:clamp(3vw,calc((100vw - var(--picture)) / 2),16vw)}
-body[data-state=poster] #theater #poster .brand{left:var(--gutter);top:5.9vh;transform:translateY(-50%)}
-body[data-state=poster] #theater #poster .brand img{width:clamp(34px,6.6vh,65px)}
-body[data-state=poster] #modes{right:var(--gutter);top:5.9vh;transform:translateY(-50%)}
+body[data-state=poster]{--picture:min(100vw,136.88dvh);--gutter:clamp(3vw,calc((100vw - var(--picture)) / 2),16vw)}
+body[data-state=poster] #theater #poster .brand{left:var(--gutter);top:5.9dvh;transform:translateY(-50%)}
+body[data-state=poster] #theater #poster .brand img{width:clamp(34px,6.6dvh,65px)}
+body[data-state=poster] #modes{right:var(--gutter);top:5.9dvh;transform:translateY(-50%)}
 body[data-state=poster] #theater #poster .cover{position:absolute;inset:0;transform:none;pointer-events:none}
-body[data-state=poster] #theater #poster h1{position:absolute;top:5.9vh;left:50%;transform:translate(-50%,-50%);font-size:min(2.48vw,4.2vh);line-height:1.05;letter-spacing:-.025em;white-space:nowrap}
+body[data-state=poster] #theater #poster h1{position:absolute;top:5.9dvh;left:50%;transform:translate(-50%,-50%);font-size:min(2.48vw,4.2dvh);line-height:1.05;letter-spacing:-.025em;white-space:nowrap}
 body[data-state=poster] #theater #poster h1 br{display:none}
-body[data-state=poster] .seal{width:clamp(42px,7vh,74px)}
+body[data-state=poster] .seal{width:clamp(42px,7dvh,74px)}
 body[data-state=poster] #theater #poster .credit{left:auto;right:var(--gutter);transform:translateY(50%)}
 @media(max-aspect-ratio:28/25){
   body[data-state=poster]{--gutter:var(--pad)}
-  body[data-state=poster] #theater #poster h1{left:var(--gutter);top:calc(50vh - 28vw);transform:translate(0,-120%);font-size:min(9.55vw,5.8vh)}
+  body[data-state=poster] #theater #poster h1{left:var(--gutter);top:calc(50dvh - 28vw);transform:translate(0,-120%);font-size:min(9.55vw,5.8dvh)}
   body[data-state=poster] #theater #poster h1 br:first-of-type{display:inline}
-  body[data-state=poster] #theater #poster .brand,body[data-state=poster] #modes{top:max(7vh,35px)}
-  body[data-state=poster] #theater #poster .brand img{width:clamp(34px,5vh,52px)}
+  body[data-state=poster] #theater #poster .brand,body[data-state=poster] #modes{top:max(7dvh,35px)}
+  body[data-state=poster] #theater #poster .brand img{width:clamp(34px,5dvh,52px)}
 }
 @media(aspect-ratio>28/25) and (max-width:940px){
   body[data-state=poster]{--gutter:clamp(3vw,calc((100vw - var(--picture)) / 2),7vw)}
@@ -23,12 +25,12 @@ body[data-state=poster] #theater #poster .credit{left:auto;right:var(--gutter);t
   body[data-state=poster] #theater #poster h1{left:43%;font-size:3.12vw}
 }
 @media(aspect-ratio>28/25) and (max-width:680px){
-  body[data-state=poster] #theater #poster h1{left:39%;font-size:min(3.02vw,5.2vh)}
+  body[data-state=poster] #theater #poster h1{left:39%;font-size:min(3.02vw,5.2dvh)}
   body[data-state=poster] .seal{width:36px}
 }
 
 @media(aspect-ratio>28/25) and (max-height:440px){
-  body[data-state=poster] #modes,body[data-state=poster] #theater #poster .brand,body[data-state=poster] #theater #poster h1{top:7.84vh}
+  body[data-state=poster] #modes,body[data-state=poster] #theater #poster .brand,body[data-state=poster] #theater #poster h1{top:7.84dvh}
 }
 @media(aspect-ratio>28/25) and (max-width:510px){
   body[data-state=poster] #theater #poster h1{font-size:2.92vw;left:38%}
@@ -38,7 +40,7 @@ body[data-state=poster] #theater #poster .credit{left:auto;right:var(--gutter);t
 /* The chapter links share the lower margin with Play and the credit.
    Their available width depends on the logos and the picture, not just
    the viewport. Keep full month names for assistive technology. */
-body[data-state=poster] #theater #poster{background:none;--row:max(44px,11.8vh);--wordmark:clamp(77px,14vh,146px)}
+body[data-state=poster] #theater #poster{background:none;--row:max(44px,11.8dvh);--wordmark:clamp(77px,14dvh,146px)}
 body[data-state=poster] #theater #poster .cover{
   display:grid;grid-template:1fr var(--row) / max-content minmax(0,1fr);inset:0;
   padding-inline:var(--gutter) calc(var(--gutter) + var(--wordmark));
@@ -46,7 +48,7 @@ body[data-state=poster] #theater #poster .cover{
 }
 body[data-state=poster] #theater #poster #start{
   position:static;grid-row:2;transform:none;pointer-events:auto;gap:clamp(8px,1vw,16px);
-  margin:0;white-space:nowrap;font-size:clamp(14px,min(1.45vw,2.6vh),22px)
+  margin:0;white-space:nowrap;font-size:clamp(14px,min(1.45vw,2.6dvh),22px)
 }
 body[data-state=poster] #theater #poster #start time{display:inline-block}
 body[data-state=poster] #theater #poster .credit{bottom:calc(.5 * var(--row));width:var(--wordmark)}
@@ -64,7 +66,7 @@ body[data-state=poster] #theater #poster .credit{bottom:calc(.5 * var(--row));wi
   #poster #chapters button{font:600 clamp(13px,3cqw,15px)/1.22 Jet,monospace;padding:0}
 }
 @media(aspect-ratio>28/25) and (max-height:440px){
-  body[data-state=poster] #theater #poster{--row:max(44px,15.68vh)}
+  body[data-state=poster] #theater #poster{--row:max(44px,15.68dvh)}
 }
 @media(aspect-ratio>28/25) and (max-width:725px){
   body[data-state=poster]{--gutter:2vw}
@@ -75,13 +77,13 @@ body[data-state=poster] #theater #poster .credit{bottom:calc(.5 * var(--row));wi
   body[data-state=poster] #theater #poster #start .invitation{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
 @media(max-aspect-ratio:28/25){
-  body[data-state=poster] #theater #poster{--wordmark:clamp(71px,20vw,105px);--links:44px;--play-row:clamp(56px,9.5vh,96px);--margin:clamp(1px,50vw - 176px,var(--pad))}
+  body[data-state=poster] #theater #poster{--wordmark:clamp(71px,20vw,105px);--links:44px;--play-row:clamp(56px,9.5dvh,96px);--margin:clamp(1px,50vw - 176px,var(--pad))}
   body[data-state=poster] #theater #poster .cover{
     grid-template:1fr var(--play-row) var(--links)/1fr;margin:0;padding-inline:var(--margin);
-    padding-bottom:max(env(safe-area-inset-bottom),calc(25vh - 14vw - .5 * var(--links) - .5 * var(--play-row)))
+    padding-bottom:max(env(safe-area-inset-bottom),calc(25dvh - 14vw - .5 * var(--links) - .5 * var(--play-row)))
   }
   body[data-state=poster] #theater #poster #start{justify-self:start;margin-left:calc(var(--pad) - var(--margin));font-size:clamp(15px,3vw,21px)}
-  body[data-state=poster] #theater #poster .credit{bottom:calc(max(env(safe-area-inset-bottom),25vh - 14vw - .5 * var(--links) - .5 * var(--play-row)) + var(--links) + .5 * var(--play-row))}
+  body[data-state=poster] #theater #poster .credit{bottom:calc(max(env(safe-area-inset-bottom),25dvh - 14vw - .5 * var(--links) - .5 * var(--play-row)) + var(--links) + .5 * var(--play-row))}
   #poster #chapters{grid-row:3;justify-content:space-between;margin:0}
   @media(max-width:355px) and (min-height:490px){
     body[data-state=poster] #theater #poster{--links:88px;--margin:var(--pad)}
@@ -90,11 +92,11 @@ body[data-state=poster] #theater #poster .credit{bottom:calc(.5 * var(--row));wi
 }
 /* Use precisely the same aperture for the network poster and the canvas. */
 #still{position:absolute;inset:0;background:linear-gradient(#051331,#0e203a,#071627)}
-#still img{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(100vw,136.88vh);height:auto;object-fit:contain}
-@media(max-height:440px) and (orientation:landscape){#still img{width:min(100vw,123vh)}}
+#still img{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(100vw,136.88dvh);height:auto;object-fit:contain}
+@media(max-height:440px) and (orientation:landscape){#still img{width:min(100vw,123dvh)}}
 
 @media(min-aspect-ratio:9/10) and (max-aspect-ratio:28/25){
-  body[data-state=poster] #theater #poster h1{font-size:min(5.25vw,4.7vh);transform:translateY(-130%)}
+  body[data-state=poster] #theater #poster h1{font-size:min(5.25vw,4.7dvh);transform:translateY(-130%)}
   body[data-state=poster] #theater #poster h1 br:first-of-type{display:none}
 }
 @media(max-aspect-ratio:28/25) and (max-height:490px){
@@ -115,14 +117,14 @@ body[data-state=poster] #theater #poster .credit{bottom:calc(.5 * var(--row));wi
   body[data-state=poster] #theater #poster #start{position:absolute;top:var(--mid,50%);left:2vw;bottom:auto;transform:translateY(-50%);justify-content:center}
   body[data-state=poster] #theater #poster .credit{top:var(--mid,50%);right:1vw;bottom:auto;transform:translateY(-50%)}
   #poster #chapters{position:absolute;inset:auto 2px 0;margin:0}
-  #still img{width:min(100vw - 136px,(100vh - 88px)*1.79167);top:var(--mid,50%)}
+  #still img{width:min(100vw - 136px,(100dvh - 88px)*1.79167);top:var(--mid,50%)}
   @media(max-width:400px){
     body[data-state=poster] #theater #poster h1{left:35%;font-size:2.64vw}
   }
   @media(max-width:355px){
     body[data-state=poster]{--mid:calc(50% - 22px)}
     #poster #chapters{display:grid;grid-template-columns:repeat(4,44px)}
-    #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
+    #still img{width:min(100vw - 136px,(100dvh - 132px)*1.79167)}
   }
 }
 
@@ -143,6 +145,6 @@ body[data-state=poster] #theater #poster .credit{bottom:calc(.5 * var(--row));wi
   #poster #chapters:has(>button:nth-child(9)) button{flex:0 0 20%}
   @media(aspect-ratio>28/25){
     body[data-state=poster]:has(#chapters>button:nth-child(9)){--mid:calc(50% - 22px)}
-    body:has(#chapters>button:nth-child(9)) #still img{width:min(100vw - 136px,(100vh - 132px)*1.79167)}
+    body:has(#chapters>button:nth-child(9)) #still img{width:min(100vw - 136px,(100dvh - 132px)*1.79167)}
   }
 }

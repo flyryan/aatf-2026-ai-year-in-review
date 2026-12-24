@@ -12,7 +12,7 @@ import type {Library} from './library.ts'
 import {slowly,type Step} from '../overture/shaders.ts'
 import {open,clear} from './passage.ts'
 import {ascent,settled} from './ascent.ts'
-import {poolside} from './poolside.ts'
+import {ashore,poolside} from './poolside.ts'
 import {breach} from './breach.ts'
 import {reservoir,Reflections} from './reservoir.ts'
 import {lastLight} from './paper.ts'
@@ -92,6 +92,7 @@ export class Feature {
     if((reduced||poster)&&this.lastStill===t)return
     this.lastStill=reduced||poster?t:undefined
     const tunnel=(right=false,bottom=false)=>current(c,w,h,t,world.tunnel(t),right,bottom)
+    const wet=world instanceof Optics&&world.wet(t)
     const hall=()=>{
       c.drawImage(world.hall(t),0,0)
       daylight(c,w,h,t)
@@ -105,11 +106,13 @@ export class Feature {
     }else if(t<29)hall()
     else{
       if(t>=open&&t<settled){
-        const eye=ascent(w,h,t)
-        c.drawImage(world.ascent(t,eye),0,0)
-        poolside(c,t,eye,this.plates)
-        if(t<clear)c.drawImage(world.portal(t),0,0)
-        if(world instanceof Optics&&t>=29.67&&t<=30.96)c.drawImage(world.cross(c.canvas,t),0,0)
+        const eye=ascent(w,h,t),paint=(c:C)=>poolside(c,t,eye,this.plates)
+        if(wet)c.drawImage(world.cross(t,eye,t<clear,t<ashore?undefined:paint),0,0)
+        else{
+          c.drawImage(world.ascent(t,eye),0,0)
+          paint(c)
+          if(t<clear)c.drawImage(world.portal(t),0,0)
+        }
         breach(c,eye,t,world instanceof CanvasOptics)
       }else if(t<open)c.drawImage(world.portal(t),0,0)
       else if(t<47.57)reservoir(c,w,h,t,this.plates,world,this.glow)

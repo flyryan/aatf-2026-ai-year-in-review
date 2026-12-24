@@ -55,6 +55,27 @@ void main(){
   gl_FragColor=vec4(color+lights*(.24*glow),1.-smoothstep(.978,1.,length(p)));
 }`
 
+// The room and whoever is painted by hand in front of it, each pixel as it is.
+const behind=`
+varying vec2 xy;
+uniform sampler2D scene;
+uniform sampler2D figure;
+void main(){
+  vec4 near=texture2D(figure,xy*.5+.5);
+  gl_FragColor=near+texture2D(scene,xy*.5+.5)*(1.-near.a);
+}`
+
+function sheer<X extends T.Texture>(s:X){
+  s.minFilter=s.magFilter=T.LinearFilter;s.generateMipmaps=false;s.premultiplyAlpha=true
+  return s
+}
+// Three allocates a texture once, at its first size. Release it so the next
+// frame isn't squeezed into the old one.
+function fit(s:T.Texture,w:number,h:number){
+  const picture=s.image as {width:number,height:number}
+  if(picture.width===w&&picture.height===h)return
+  s.dispose();picture.width=w;picture.height=h;s.needsUpdate=true
+}
 function layer(g:T.BufferGeometry,uniforms:Uniforms,vertexShader:string,fragmentShader:string,
     order:number){
   const shine=order>1
@@ -76,7 +97,10 @@ export class Optics{
   private dive=new T.Scene()
   private room=new T.Scene()
   private surface=new T.Scene()
-  private scene=new T.Texture()
+  // What the water's surface bends stays on the graphics card. Only the figure
+  // is painted by hand and has to be copied there.
+  private under={scene:{value:sheer(new T.FramebufferTexture(1,1))},
+    figure:{value:sheer(new T.CanvasTexture(document.createElement('canvas')))}}
   private field=new LightField()
   private dome={
     glass:{value:new T.Texture()},origin:{value:new T.Vector4()},angles:{value:new T.Vector4()},
@@ -96,9 +120,11 @@ export class Optics{
     this.dome.glass.value.image=dome
     this.dome.glass.value.needsUpdate=true
     const u=this.u
-    this.scene.minFilter=this.scene.magFilter=T.LinearFilter
-    this.scene.generateMipmaps=false
-    this.surface.add(layer(new T.PlaneGeometry(2,2),{...u,scene:{value:this.scene}},screenVertex,meniscus,0))
+    this.dry()
+    const back=layer(new T.PlaneGeometry(2,2),this.under,screenVertex,behind,0)
+    back.material.blending=T.CustomBlending
+    back.material.blendSrc=T.OneMinusDstAlphaFactor;back.material.blendDst=T.OneFactor
+    this.surface.add(back,layer(new T.PlaneGeometry(2,2),{...u,scene:this.under.scene},screenVertex,meniscus,0))
     this.room.add(layer(new T.PlaneGeometry(2,2),{...u,...this.dome},screenVertex,observatoryFragment,0))
     u.moment.value.needsUpdate=true
     this.dive.add(layer(new T.PlaneGeometry(2,2),u,screenVertex,tunnelFragment,0))
@@ -110,9 +136,7 @@ export class Optics{
     this.width=w;this.height=h
     this.u.width.value=w;this.u.ratio.value=this.u.aspect.value=w/h
     this.renderer.setSize(w,h,false)
-    // Three allocates this texture once, at the size of its first frame.
-    // Release it so the next frame isn't squeezed into the old canvas.
-    this.scene.dispose()
+    this.dry()
   }
   *warm():Generator<Step>{
     const flat=[this.surface,this.room,this.dive,this.wave,this.vortex].map(s=>[s,this.identity] as const)
@@ -132,12 +156,32 @@ export class Optics{
     this.library.draw(this.renderer,t,this.width,this.height)
     return this.renderer.domElement
   }
-  cross(frame:HTMLCanvasElement,t:number){
+  // From the first haze until the lens is out of the water.
+  wet(t:number){
+    const on=t>=29.67&&t<=30.96
+    if(!on)this.dry()
+    return on
+  }
+  private dry(){for(const {value} of Object.values(this.under))fit(value,1,1)}
+  cross(t:number,p:Ascent,veiled:boolean,paint?:(c:CanvasRenderingContext2D)=>void){
+    const r=this.renderer,{scene,figure}=this.under,w=this.width,h=this.height
+    const [back,water]=this.surface.children
+    // Three copies into the last texture unit it used, which may hold another.
+    const keep=()=>{r.state.activeTexture(r.getContext().TEXTURE0);r.copyFramebufferToTexture(scene.value)}
+    if(paint){
+      const c=(figure.value.image as HTMLCanvasElement).getContext('2d')!
+      fit(figure.value,w,h);c.clearRect(0,0,w,h);paint(c)
+      figure.value.needsUpdate=true
+    }else fit(figure.value,1,1)
+    fit(scene.value,w,h)
+    this.ascent(t,p);keep()
+    // The flume is in front, so the room goes in behind it.
+    if(veiled)this.portal(t);else r.clear()
+    r.autoClear=false;r.render(back,this.identity);r.autoClear=true
+    keep()
     this.u.seconds.value=t
-    this.scene.image=frame
-    this.scene.needsUpdate=true
-    this.renderer.render(this.surface,this.identity)
-    return this.renderer.domElement
+    r.render(water,this.identity)
+    return r.domElement
   }
   ascent(t:number,p:Ascent){
     this.u.seconds.value=t
@@ -172,7 +216,7 @@ export class Optics{
     this.field.dispose()
     this.u.moment.value.dispose()
     this.dome.glass.value.dispose()
-    this.scene.dispose()
+    for(const {value} of Object.values(this.under))value.dispose()
     for(const s of [this.dive,this.wave,this.vortex,this.room,this.surface]){
       for(const item of s.children){
         const mesh=item as Layer

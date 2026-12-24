@@ -63,7 +63,7 @@ export function type(c:C,txt:string,x:number,y:number,size:number,color:string,f
 // a fifth of a millisecond each. Halve a picture that is drawn many times a
 // frame once, and draw plainly from the copy nearest to the size shown.
 type Picture=HTMLImageElement|HTMLCanvasElement
-export const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
+const safari=typeof navigator!=='undefined'&&/^Apple/.test(navigator.vendor)
 const copies=new WeakMap<Picture,Picture[]>()
 function halved(im:Picture,times:number){
   const list=copies.get(im)??[im]
@@ -83,7 +83,21 @@ export function scaled(c:C,im:Picture,sx:number,sy:number,sw:number,sh:number,x:
   c.drawImage(small,sx*k,sy*k,sw*k,sh*k,x,y,w,h)
   c.imageSmoothingQuality='medium'
 }
-export function cover(c:C,im:HTMLImageElement|HTMLCanvasElement,w:number,h:number,x=.5,y=.5){
+// Where light is added, multiplied or laid on softly, Safari takes up to forty
+// times as long over a gradient as over a picture of it. Paint each glow once.
+const glows=new Map<string,HTMLCanvasElement>()
+export function glow(c:C,x:number,y:number,rx:number,ry:number,...colors:string[]){
+  if(!safari){spot(c,x,y,rx,ry,...colors);return}
+  const kind=colors.join()
+  let picture=glows.get(kind)
+  if(!picture){
+    const s=sheet(512,512)
+    spot(s,256,256,256,256,...colors)
+    glows.set(kind,picture=s.canvas)
+  }
+  c.drawImage(picture,x-rx,y-ry,2*rx,2*ry)
+}
+export function cover(c:C,im:HTMLImageElement|HTMLCanvasElement|ImageBitmap,w:number,h:number,x=.5,y=.5){
   const k=Math.max(w/im.width,h/im.height)
   c.drawImage(im,(w-im.width*k)*x,(h-im.height*k)*y,im.width*k,im.height*k)
 }

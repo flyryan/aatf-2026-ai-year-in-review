@@ -20,6 +20,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 body{margin:0;overflow:hidden}
 #theater,#screen,#poster{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 #screen{touch-action:manipulation}
+/* Filling an iPhone's page, see whole-page.ts. The browser itself holds the film
+   still under the finger that folds its bars; a script would come too late. */
+.whole{height:300lvh;overflow-y:scroll;scrollbar-width:none}
+/* A finger pulling down would bring the bars back, so the page takes none. */
+.whole.folded{overflow:hidden}
+.folded body{touch-action:pinch-zoom}
+.whole body{--more:calc((100dvh - 100svh)*var(--below));position:sticky;top:0;height:100dvh;overflow:visible}
+/* The picture runs on behind the small bars, the controls stay clear of them.
+   It grows there as the bars shrink, so nothing jumps once they are small.
+   Above, only its edge does, mirrored: Safari blurs and dims that strip, and
+   the film's own dates begin 34px below the edge. */
+.whole body:not([data-state=poster]) #theater{overflow:visible}
+.whole body:not([data-state=poster]) #screen{height:calc(100% + var(--more));-webkit-box-reflect:above 0 linear-gradient(#000,transparent 34px)}
+/* An open iPhone Duo hangs its clock into the page, 54px wide with its margin.
+   There, and only there, the browser reports an inset at the top. */
+.whole #modes,.whole body[data-state=poster] #modes{right:calc(max(env(safe-area-inset-right),var(--gutter,3.6vw)) + min(54px,2*env(safe-area-inset-top)))}
+.whole #bar{box-shadow:0 var(--more) #05131de8}
+/* There too, Safari's strip ends in a hard step: a third of the picture's light
+   over a dark tone. The picture begins with the same mix and clears in 40px. */
+.whole body:not([data-state=poster]) #theater::after{content:"";position:absolute;inset:0 0 auto;height:min(40px,2*env(safe-area-inset-top));background:linear-gradient(#15252fab,#15252f90 25%,#15252f56 50%,#15252f1b 75%,#15252f00);pointer-events:none}
+/* On the cover the line about the swipe leaves Skunky, Play and the months free:
+   upright it stands right below the picture, on its side below the buttons. */
+.whole body[data-state=poster] #status{bottom:auto;padding:.1rem .6rem;font-size:14px;line-height:1.3}
+@media(max-aspect-ratio:28/25){.whole body[data-state=poster] #status{top:calc(50% + 27.9vw + 1px)}}
+@media(aspect-ratio>28/25){.whole body[data-state=poster] #status{top:calc(max(22px,7.84dvh) + 26px);left:auto;right:var(--gutter);transform:none}}
+@media(min-aspect-ratio:1){.whole body:not([data-state=poster]) #screen{-webkit-box-reflect:above 0 linear-gradient(#000,transparent 96px)}}
 #poster{background:linear-gradient(90deg,#071821f9 0,#0a1925ed 20%,#0a1a26a1 34%,#12222a00 57%)}
 .brand,.credit,.cover{position:absolute;left:var(--pad)}
 .brand{display:flex;align-items:center;gap:13px;top:max(env(safe-area-inset-top),var(--edge));font:700 clamp(14px,1.26vw,22px) Gotham,sans-serif;text-decoration:none}

@@ -1,5 +1,6 @@
 import {type C,type Art,type Point,TAU,edge,pearl,cyan,gold,brass,enamel,pen,paint,line,text,tint,oval,rect,dissolve,
   rand,halo,sparkle,spot,sheet,bolt,indicator,pulse,windowed,ease,mix,track,sat} from './stage.ts'
+import {source} from '../overture/plates.ts'
 import {type Project,lens,transform,plane,box,seamless} from './space.ts'
 
 // The agents built a virtual world for their group wedding. Its floor, the
@@ -184,7 +185,7 @@ function table(c:C,p:Project,a:Art,t:number){
   for(const x of [-366,-148])for(const z of [2,84])box(c,p,x,-64,z,14,64,14,['#6b4630','#a87243','#4d3122'])
   box(c,p,-374,-78,92,248,17,102,['#d39a56','#a86a37'],'#7f553c','#5d3823',3)
   const [l,r,,b]=[p(-296,-79,-2),p(-204,-79,-2),p(-204,-79,86),p(-296,-79,86)]
-  c.save();seamless(c,l,r,b,92,92);c.drawImage(a.chip,0,0,92,92);c.restore()
+  c.save();seamless(c,l,r,b,92,92);c.drawImage(source(a.chip),0,0,92,92);c.restore()
   const idle=1-ease(1.2,1.5,t),[x,y]=p(-250,-84,42)
   halo(c,x,y,70*(.35+.65*idle),42*(.35+.65*idle),'cyan')
   for(let i=0;i<4;i++){
@@ -244,7 +245,7 @@ export function ceremony(c:C,a:Art,time:number){
   const [fx,fy]=[track(t,[[0,-236],[1.02,-222,36],[2.7,2,6],[flash,8]]),track(t,[[0,8],[1.02,8],[2.7,-14],[flash,-20]])]
   c.save();c.scale(z,z)
   c.save();const far=z**-.72;c.scale(far,far)
-  c.drawImage(a.sidereal,-1760-fx*.32,-1010-fy*.3,3400,1912);c.restore()
+  c.drawImage(source(a.sidereal),-1760-fx*.32,-1010-fy*.3,3400,1912);c.restore()
   c.translate(-fx,-fy)
   island(c,p,t)
   const show=ease(1.25,2.2,t)

@@ -73,8 +73,9 @@ function banister(c:C,eye:Ascent,front:boolean){
   flush()
 }
 
+export const ashore=30.12
 export function poolside(c:C,t:number,eye:Ascent,art:WitnessArt){
-  if(t<30.12)return
+  if(t<ashore)return
   c.save()
   c.globalAlpha*=smooth(30.15,30.65,t)
   banister(c,eye,false)

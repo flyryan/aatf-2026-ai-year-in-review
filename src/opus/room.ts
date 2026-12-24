@@ -1,4 +1,4 @@
-import {type C,type Paints,oval,paint,spot,tint} from '../overture/paint.ts'
+import {type C,type Paints,glow,oval,paint,spot,tint} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {head,type Gaze} from '../overture/face.ts'
 import {chest,collar} from '../overture/arms.ts'
@@ -38,7 +38,7 @@ export function skunky(c:C,a:Art,t:number,p:Pose,low=false){
   // Light from whatever is on the desk reaches the underside of his face.
   const lit=(color:string,k:number)=>{if(k<.004)return
     c.save();c.globalCompositeOperation='soft-light';c.globalAlpha*=k
-    spot(c,X-96,Y-34,190,170,color,color.slice(0,7)+'50',color.slice(0,7)+'00');c.restore()}
+    glow(c,X-96,Y-34,190,170,color,color.slice(0,7)+'50',color.slice(0,7)+'00');c.restore()}
   c.save();c.translate(651+x*.5,448+y*.12);c.scale(-.767,.767);c.rotate(.065+.012*breath);c.drawImage(paw(a.cheek),-111,-215,177,236);c.restore()
   spot(c,872,479,72,16,'#261208b8','#1c0e0800')
   c.save();c.translate(869+x*.5,476+y*.12);c.rotate(-.01+.012*breath);c.drawImage(paw(a.cheek),-111,-215,177,236);c.restore()
@@ -109,12 +109,17 @@ export function room(c:C,a:Art,f:Frame,t:number,p:Pose|undefined,dim:number,low=
     c.drawImage(image,left,top,W,H);c.restore()
   }
   if(!low){
-    c.save();c.clip(new Path2D(tall?'M344 -520H860V330L344 390Z':desk?'M-36 -60H880V400L-36 470Z':'M175 -90H770V250L175 285Z'))
+    // The lights outside. Safari takes twenty times as long under this clip,
+    // so only the few that touch the window's frame are drawn with it.
+    const [l,u,r,near,far]=tall?[344,-520,860,330,390]:desk?[-36,-60,880,400,470]:[175,-90,770,250,285]
+    const pane=new Path2D(`M${l} ${u}H${r}V${near}L${l} ${far}Z`)
     for(let i=1;i<80;i++){
       const s=rand(i*3),x=mod(rand(i)*640+9*Math.sin(t*.5+s*44),640)+180,y=mod(rand(i*58)+t*(.02+.03*s),1)*820-430
-      c.globalAlpha=.1+.2*rand(i*7);oval(c,x,y,.5+1.5*s,.5+1.5*s,'#caedff')
+      const size=.5+1.5*s,within=Math.min(x-l,r-x,y-u,far-(far-near)*(x-l)/(r-l)-y),edge=size+3/k
+      if(within<-edge)continue
+      c.save();if(within<edge)c.clip(pane)
+      c.globalAlpha=.1+.2*rand(i*7);oval(c,x,y,size,size,'#caedff');c.restore()
     }
-    c.restore()
   }
   if(p){if(p.cel)cel(c,a,p);else skunky(c,a,t,p,low)}
   c.restore()
