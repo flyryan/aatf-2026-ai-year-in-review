@@ -146,14 +146,23 @@ void main(){
   gl_FragColor=vec4(tint,light*(.28*exp(-3.9*r)+.87*exp(-24.*r)));
 }`
 
+// Large shapes are built a piece at a time, for a scene that prepares them while
+// another one plays. Asked for at once, the same pieces run through.
+export function whole<T>(work:Generator<void,T>){
+  let step=work.next()
+  while(!step.done)step=work.next()
+  return step.value
+}
+
 const sides=176,throat=200
-function surface(){
+export function* surface(){
   const n=sides,m=throat+68
   const grid=new T.PlaneGeometry(1,1,n,m)
   const {position,uv}=grid.attributes
   const slope=new T.BufferAttribute(new Float32Array(2*position.count),2)
   grid.setAttribute('slope',slope)
   for(let j=0;j<=m;j++){
+    if(j%60===0)yield
     const s=j/throat,{y,r}=flume(s),next=flume(s+.001)
     for(let i=0;i<=n;i++){
       const a=TAU*i/n,k=i+j*(n+1)
@@ -175,11 +184,12 @@ function mist(){
 // library owns those resources and disposes them with the other props.
 export class Portal{
   private pool=new T.Scene()
-  private shaft=surface()
+  private shaft:T.PlaneGeometry
   private eye=new T.PerspectiveCamera()
   private u={seconds:{value:0},dive:{value:0},enter:{value:0},pixels:{value:1}}
   private floor:T.Object3D[]
-  constructor(hall:T.Scene){
+  constructor(hall:T.Scene,shaft=whole(surface())){
+    this.shaft=shaft
     const walls=new T.Mesh(this.shaft,new T.ShaderMaterial({
       uniforms:this.u,vertexShader:vertex,fragmentShader:fragment,side:T.DoubleSide
     }))
