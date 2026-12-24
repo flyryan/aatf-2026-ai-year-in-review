@@ -61,6 +61,10 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
     }
     const image=result[name]=new Image()
     shared.set(original,image)
+    // Every chapter names its art here when the page opens. A file that the site
+    // was built without shows up at once, not when its scene comes. The film
+    // check (tools/check-film.mjs) stops at any such line.
+    if(streaming&&!manifest[original]&&!original.startsWith('brand/'))console.error('Not in this release: '+original)
     const alternate=chapter+'/'+name+'.avif'
     const path=manifest[alternate]?alternate:original
     const entry=manifest[path]

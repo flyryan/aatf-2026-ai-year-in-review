@@ -303,3 +303,18 @@ test('The opening accounts for the first audio range and the selected room size'
   assert.deepEqual(reserve(0,200000).buffer,[head])
   assert.deepEqual(reserve(0,1250000).buffer,[])
 })
+
+test('a picture the site was built without is reported when the page opens, not when its scene comes',async t=>{
+  const said=t.mock.method(console,'error',()=>{})
+  const built={'july/first.webp':['0123456789abcdef',9],'july/first.avif':['0123456789abcdef',9]}
+  globalThis.window={}
+  globalThis.document={querySelector:key=>({content:key.includes('film-audio')?'./audio/score.m4a':JSON.stringify(built)})}
+  globalThis.location={search:''}
+  globalThis.Image=globalThis.HTMLImageElement=class {}
+  t.after(()=>{for(const key of ['window','document','location','Image','HTMLImageElement'])delete globalThis[key]})
+  const {loadCels}=await import('../src/overture/stream.ts?gaps')
+  await loadCels('july',['first'])
+  assert.equal(said.mock.callCount(),0)
+  await loadCels('july',['first','forgotten'])
+  assert.deepEqual(said.mock.calls.map(c=>c.arguments),[['Not in this release: july/forgotten.webp']])
+})

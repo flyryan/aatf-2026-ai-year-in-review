@@ -80,6 +80,15 @@ export function player(options:Options){
     grab('status').textContent=s
     toast=window.setTimeout(()=>{grab('status').textContent=''},ms)
   }
+  const swipeUp='Swipe up to fill the screen'
+  // A picture that stands still says why. Of what else is written there, only
+  // the hint about the swipe makes room.
+  function buffers(){
+    const status=grab('status')
+    if(status.textContent&&status.textContent!==swipeUp)return
+    clearTimeout(toast)
+    status.textContent='Buffering audio'
+  }
 
   const audio=new Audio()
   audio.preload=soundtrack?'metadata':'auto'
@@ -87,23 +96,20 @@ export function player(options:Options){
   audio.addEventListener('loadedmetadata',()=>{
     if(time>0)audio.currentTime=time
   })
+  function clearAudio(){
+    clearTimeout(waitingAudio)
+    if(grab('status').textContent==='Buffering audio')grab('status').textContent=''
+  }
   if(streaming){
     // The native media clock can also wait for a new byte range after
     // seeking. Only indicate a wait the viewer can actually notice.
-    const status=grab('status')
-    const clearAudio=()=>{
-      clearTimeout(waitingAudio)
-      if(status.textContent==='Buffering audio')status.textContent=''
-    }
     audio.addEventListener('waiting',()=>{
       clearAudio()
       waitingAudio=window.setTimeout(()=>{
-        if(!buffering&&playing&&!audio.paused&&audio.readyState<3&&!status.textContent){
-          status.textContent='Buffering audio'
-        }
+        if(!buffering&&!silent&&playing&&!audio.paused&&audio.readyState<3)buffers()
       },500)
     })
-    for(const event of ['playing','pause','ended','error'])audio.addEventListener(event,clearAudio)
+    for(const event of ['playing','pause','ended'])audio.addEventListener(event,clearAudio)
   }
   // A call, unplugged headphones or a headset button can stop the sound, and
   // start it again. The picture goes with it. Loading a scene is no such stop.
@@ -113,7 +119,6 @@ export function player(options:Options){
     if(!playing)audio.pause()
   })
   const keepAwake=screenKeeper()
-  const swipeUp='Swipe up to fill the screen'
   let fillPage:(()=>void)|undefined
   wholePage(el,{resize,able(fill){
     fillPage=fill
@@ -123,8 +128,96 @@ export function player(options:Options){
     if(swipe)message(swipeUp,6000)
     else if(grab('status').textContent===swipeUp)grab('status').textContent=''
   }})
+  // The picture follows the sound and never runs ahead of it. A sound can
+  // break off with an error, stop without a word, or say that it plays and
+  // never move again, as WebKit's does after a lost connection. Then the
+  // picture holds and the sound is fetched afresh. If the server answers and
+  // it still won't play, the film goes on in silence, says so and keeps
+  // asking. A sound that comes back joins in at the picture's place.
+  const waits=streaming?[1000,2000,0]:[0],unknown=soundtrack?0:Infinity
+  let speed=unknown,gone=false,line:AbortController|undefined
+  let silent=false,hushed=false,tries=0,broke=0,since=0,retry=0,asked=0,alive=0,was=0,ticked=0
+  for(const event of ['progress','loadedmetadata','seeked','playing'])audio.addEventListener(event,()=>{alive=performance.now();gone=false})
+  // Data that still trickles in counts as life.
+  const stuck=(now:number)=>now-alive>5000*2**(tries%waits.length)
+  const lost=(now:number)=>audio.paused||!!audio.error||stuck(now)
+  function refused(e:DOMException){
+    // Anything else shows as an error on the sound, and the clock sees to it.
+    if(e.name!=='NotAllowedError'||!playing||silent)return
+    pause()
+    message('Press Play to continue with sound.')
+  }
+  function sing(afresh=false){
+    alive=performance.now();gone=false
+    // A broken sound refuses to play until it has been loaded again.
+    if(afresh||audio.error)audio.load()
+    audio.play().catch(refused)
+  }
+  // Is there a connection? Without one there is no point in giving up: the
+  // pictures need it too. The first time this also finds out how many bytes
+  // come in a millisecond, from no more than a second of them.
+  async function reachable(){
+    if(!soundtrack)return true
+    line?.abort()
+    const {signal}=line=new AbortController()
+    try{
+      if(speed){await fetch(soundtrack,{method:'HEAD',cache:'no-store',signal});return true}
+      const reply=await fetch(soundtrack,{headers:{Range:'bytes=0-299999'},cache:'no-store',signal})
+      const reader=reply.body!.getReader(),from=performance.now()
+      let got=0,took=0
+      while(took<1000){
+        const {done,value}=await reader.read()
+        took=performance.now()-from
+        if(done){got=Infinity;break}
+        got+=value.length
+      }
+      reader.cancel().catch(()=>{})
+      speed=got/took
+      return true
+    }catch{return false}
+  }
+  // WebKit gives no sign while a slow line fills its buffer: 45 seconds at 200
+  // kbit a second. A lost connection looks just the same. So a sound that only
+  // stands still gets the time that two megabytes take, two minutes at most.
+  // Fetched afresh too early, it would start from nothing again and again.
+  const slow=(now:number)=>!audio.paused&&!audio.error&&!gone&&now-alive<Math.min(120000,2e6/speed)
+  function recover(now:number){
+    if(!since){since=now;broke=time}
+    const halted=audio.paused&&!audio.error
+    // A stop from outside has its own listener, which gets the first word.
+    if(halted&&now-since<250)return
+    if(now<retry)return
+    if(!silent&&streaming)buffers()
+    // Until the answer is here.
+    retry=now+10000
+    const id=++asked
+    reachable().then(there=>{
+      const now=performance.now()
+      if(id!==asked||!playing||buffering||!lost(now))return
+      if(!there){gone=true;retry=now+2000;return}
+      if(slow(now)){retry=now+2000;return}
+      if(!silent&&tries===waits.length){
+        silent=true
+        hushed=!muted;muted=true;audio.muted=true;syncIcons()
+        message('Sound unavailable. Playback will continue silently.')
+        return
+      }
+      if(!silent)retry=now+waits[tries++]
+      sing(!halted)
+    })
+  }
+  function heard(){
+    if(silent){
+      silent=false
+      if(hushed){muted=false;audio.muted=false}
+      hushed=false;syncIcons()
+    }
+    // It has to get past the place where it broke, or this could go on forever.
+    if(since&&Math.abs(audio.currentTime-broke)>1){since=tries=retry=0;speed=unknown}
+  }
+  window.addEventListener('online',()=>{retry=0;gone=true})
   function mute(){
-    muted=!muted;audio.muted=muted
+    muted=!muted;audio.muted=muted;hushed=false
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
   }
   function syncIcons(){
@@ -210,7 +303,8 @@ export function player(options:Options){
     render()
   }
   function pause(){
-    playing=false;audio.pause()
+    playing=false;audio.pause();clearAudio()
+    since=tries=retry=0;speed=unknown;asked++
     excerpt?.clip.pause()
     cancelAnimationFrame(frame)
     state()
@@ -218,7 +312,8 @@ export function player(options:Options){
   function seek(t:number){
     const atEnd=time===length
     time=Math.max(0,Math.min(t,length))
-    epoch=performance.now()-time*1000
+    epoch=alive=performance.now();epoch-=time*1000
+    retry=0
     if(audio.readyState>0&&Math.abs(audio.currentTime-time)>.001)audio.currentTime=time
     if(time===length)pause()
     else if(atEnd)state()
@@ -250,10 +345,22 @@ export function player(options:Options){
     }else{
       // The music is the clock. Seeking to a wall clock on every late frame
       // can continually restart WebKit's decoder before it produces any audio.
+      const step=audio.currentTime-was,ready=!audio.paused&&!audio.error&&!audio.seeking&&audio.readyState>=2
+      // After a sleep or a frozen page the sound has not been silent, only unwatched.
+      if(step||now-ticked>1000){was=audio.currentTime;alive=now}
+      ticked=now
+      if(!audio.ended&&lost(now))recover(now)
       if(audio.ended){
         time=length
-      }else if(!audio.paused&&!audio.error){
-        if(!audio.seeking&&audio.readyState>=2)time=Math.min(length,Math.max(time,audio.currentTime))
+      }else if(!silent||ready&&step>0&&step<1){
+        if(ready){
+          heard()
+          // It can come back by itself, without telling anybody.
+          if(step>0&&step<1&&since)clearAudio()
+          // Loaded afresh, it may start behind the picture.
+          if(time-audio.currentTime>1)audio.currentTime=time
+          else time=Math.min(length,Math.max(time,audio.currentTime))
+        }
         epoch=now-time*1000
       }else{
         // Continue from the last displayed frame if sound is unavailable.
@@ -285,6 +392,7 @@ export function player(options:Options){
     if(gesture&&audio.paused){
       // Authorize this same media element inside the tap on iOS. Pause
       // in the same event before it can advance or emit any audio.
+      if(audio.error)audio.load()
       audio.play().catch(()=>{})
     }
     audio.pause()
@@ -314,16 +422,7 @@ export function player(options:Options){
     return true
   }
   function run(){
-    audio.play().catch(e=>{
-      if(e.name==='AbortError'||!playing)return
-      if(e.name==='NotAllowedError'){
-        pause()
-        message('Press Play to continue with sound.')
-        return
-      }
-      muted=true;audio.muted=true;syncIcons()
-      message('Sound unavailable. Playback will continue silently.')
-    })
+    sing()
     epoch=performance.now()-time*1000
     cancelAnimationFrame(frame)
     frame=requestAnimationFrame(tick)
