@@ -119,8 +119,9 @@ export class Ending{
     if(t<-begin){this.release();return}
     void this.open()
     if(this.warming)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
-    // The film's own last scenes come first. The landing has time to spare.
-    else if(t>1&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
+    // The credits begin once the film has shrunk into the monitor and no longer needs
+    // the graphics card for itself. The landing has time to spare.
+    else if(t>3.4&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
   }
   frameAt(time:number,low=false){
     if(this.away===time)return
