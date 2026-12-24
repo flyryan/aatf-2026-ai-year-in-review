@@ -12,6 +12,7 @@ import {filmFiles} from '../tools/film-files.mjs'
 import {lead} from '../tools/previously-film.mjs'
 import film from '../worker/film.mjs'
 import says from '../src/ending/says.json' with {type:'json'}
+import {says as landingSays} from '../src/ending/landing/times.ts'
 import release from '../src/ending/release.json' with {type:'json'}
 
 const page=ends=>{
@@ -60,6 +61,7 @@ test('the release carries every file of the ending, and none that nobody asks fo
 
 test('the words for a screen reader are there for every part, in order',()=>{
   assert.deepEqual(Object.keys(says),['landing',...stations.map(([id])=>id)])
+  assert.deepEqual(says.landing,landingSays,'The landing has new words: node tools/ending/says.mjs')
   for(const [id,lines] of Object.entries(says)){
     assert.ok(lines.length,id+' says nothing: node tools/ending/says.mjs')
     lines.forEach(([t,text],i)=>assert.ok(t>=(i?lines[i-1][0]:-2)&&t<(id==='landing'?landing:lasts[id])&&text.length>8,id+' '+t))

@@ -1,11 +1,12 @@
-// What a screen reader hears during the credits. Every station says it for
-// itself, in its own seconds. The film needs the words before the stations are
-// built, so this writes them down. The landing's own lines are kept.
+// What a screen reader hears during the landing and the credits. Every part says
+// it for itself, in its own seconds. The film needs the words before the parts
+// are built, so this writes them down.
 //   node tools/ending/says.mjs
 import {createServer} from 'vite'
 import {chromium} from 'playwright'
-import {readFileSync,writeFileSync} from 'node:fs'
-const file='src/ending/says.json',{landing}=JSON.parse(readFileSync(file,'utf8'))
+import {writeFileSync} from 'node:fs'
+import {says as landing} from '../../src/ending/landing/times.ts'
+const file='src/ending/says.json'
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
