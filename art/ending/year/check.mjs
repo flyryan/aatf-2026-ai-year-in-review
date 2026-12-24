@@ -3,7 +3,8 @@
 //   python3 working/opus/far.py . --as NAME --gpu -- node --experimental-strip-types art/ending/year/check.mjs
 // 0. Every text can be read long enough. 1. A jump shows the same picture as playing there. 2. The stills for reduced
 // motion are complete. 3. The address stands where addressAt says. 4. Nothing
-// jumps between two pictures. 5. Everything is given back to the card. In WebKit
+// jumps between two pictures. 5. Everything is given back to the card.
+// 6. Type sent in strips stands as it was painted. In WebKit
 // (last word `webkit`, only through turn.py on a Mac) 4 is left out: it is long.
 // A width among the words (1280, 590, 1680, 1024) tests that size alone.
 import {createServer} from 'vite'
@@ -88,6 +89,15 @@ try{
       if(lit>w*h*2e-5)tight.push(t+' ('+lit+' points, '+Math.round(top/h*100)+' to '+Math.round(bottom/h*100)+' % down)')
     }
     say(!tight.length,name+': type clear of the edges'+(tight.length?', not at '+tight.join(', '):''))
+    // 6. Type goes to the card in strips while a station is prepared, and whole
+    // after a change of size. Both must come out the same.
+    {
+      const texts=id==='year'?[8,14.4,18.4]:[3,9,15,21,27,31.6,35.4],strips=[],differs=[]
+      for(const t of texts)strips.push(await sharp(await shot(t)).removeAlpha().raw().toBuffer())
+      await page.evaluate(([w,h])=>{window.credits.resize(w+8,h);window.credits.frameAt(window.at.names+1);window.credits.frameAt(window.at.year+1);window.credits.resize(w,h)},[w,h])
+      for(const [i,t] of texts.entries()){const b=await sharp(await shot(t)).removeAlpha().raw().toBuffer();let sum=0;for(let k=0;k<b.length;k++)sum+=Math.abs(b[k]-strips[i][k]);if(sum/b.length>.4)differs.push(t+' ('+(sum/b.length).toFixed(1)+')')}
+      say(!differs.length,name+': type sent in strips is the type as painted'+(differs.length?', not at '+differs.join(', '):''))
+    }
     // 4. How much changes from one thirtieth to the next. A jump stands out
     // from the pictures around it.
     if(w===1280&&which===chromium){

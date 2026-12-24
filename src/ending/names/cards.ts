@@ -82,7 +82,7 @@ export function* paintCard(card:Card,w:number,h:number,{badge,logo}:Marks,now:bo
     c.font=font(f,px);c.fillStyle=color;c.textAlign=align;c.letterSpacing=track*px+'px'
     c.fillText(s,align==='center'?x+track*px/2:x,y);return c.measureText(s).width
   }
-  c.textBaseline='alphabetic'
+  c.textBaseline='alphabetic';c.imageSmoothingQuality='high'
   let under:Painted['under'],mark:Painted|undefined
   if(card.id==='ryan'){
     const big=phone?60*u:104*u,y=phone?h*.255:h*.285

@@ -17,13 +17,13 @@ export const places=(phone:boolean):Record<Name,{at:readonly [number,number],wid
   source:{at:[.5,.215],wide:.47,depth:128,when:9.4},factA:{at:[.5,.165],wide:.46,depth:120,when:15},factB:{at:[.5,.165],wide:.46,depth:120,when:18.4}
 }
 export const signs=(phone:boolean,badge?:HTMLImageElement):Record<Name,Sign>=>phone?{
-  source:{badge,rows:[{runs:[{text:'',font:plain}],size:.2,badge:.25},
+  source:{badge,rows:[{runs:[{text:'',font:plain}],size:.2,gap:.03,badge:.25},
     {runs:[{text:'Every story in this film'}],size:.0755,gap:.035},{runs:[{text:'comes from AI News Daily.'}],size:.0755,gap:.012},
     {runs:[{text:address,font:statement,color:gold}],size:.151,gap:.035},{runs:count,size:.0755,gap:.04}]},
   factA:{rows:[{runs:[{text:'The first'}],size:.075},{runs:[{text:film.first,font:statement,color:gold}],size:.158,gap:.01},{runs:[{text:'were live after '+film.live+'.'}],size:.068,gap:.02}]},
   factB:{rows:[{runs:[{text:film.long,font:statement,color:gold}],size:.158},{runs:[{text:film.when+'.'}],size:.075,gap:.02}]}
 }:{
-  source:{badge,rows:[{runs:[{text:'',font:plain}],size:.125,badge:.142},{runs:[{text:'Every story in this film comes from AI News Daily.'}],size:.0405,gap:.016},
+  source:{badge,rows:[{runs:[{text:'',font:plain}],size:.125,gap:.008,badge:.142},{runs:[{text:'Every story in this film comes from AI News Daily.'}],size:.0405,gap:.016},
     {runs:[{text:address,font:statement,color:gold}],size:.152,gap:.022},{runs:count,size:.0405,gap:.026}]},
   factA:{rows:[{runs:[{text:'The first '},{text:film.first,font:statement,color:gold}],size:.103},{runs:[{text:'were live after '+film.live+'.'}],size:.062,gap:.016}]},
   factB:{rows:[{runs:[{text:film.long,font:statement,color:gold}],size:.15},{runs:[{text:film.when+'.'}],size:.062,gap:.016}]}

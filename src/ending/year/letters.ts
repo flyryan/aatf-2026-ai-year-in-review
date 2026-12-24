@@ -20,7 +20,7 @@ export function paintSign({rows,badge,align='center'}:Sign,width:number){
   let high=pad
   const spots=rows.map(r=>{high+=(r.gap??0)*px+r.size*px*.78;const y=high;high+=r.size*px*.24;return y})
   c.canvas.width=px+2*pad;c.canvas.height=Math.ceil(high+pad)
-  c.textBaseline='alphabetic'
+  c.textBaseline='alphabetic';c.imageSmoothingQuality='high'
   const at:Record<string,[x:number,y:number,wide:number,size:number]>={}
   rows.forEach((r,i)=>{
     const size=r.size*px,mark=badge&&r.badge?r.badge*px:0,space=mark*.2
