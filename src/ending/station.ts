@@ -1,7 +1,11 @@
 import type {Group,Texture,WebGLRenderer,PerspectiveCamera} from 'three'
 import type {Step} from '../overture/shaders.ts'
 import type {StationId} from './timing.ts'
+import type {Lights} from './world/light.ts'
+import type {Air} from './world/air.ts'
 
+export type {Step}
+export type Point=readonly [x:number,y:number,z:number]
 // The contract between the hall and its stations. Metres, floor at y=0,
 // x right, y up. A visitor arrives at the origin and looks along -z.
 export interface Frame{
@@ -24,6 +28,9 @@ export interface View{
   // Distance that is sharp, and how soft the rest may get (0 to 1).
   focus?:number
   blur?:number
+  // 1 shows the colours as painted, with nothing of the lens. For a hand-over
+  // from a painted picture.
+  plain?:number
 }
 export interface Station{
   readonly group:Group
@@ -37,6 +44,16 @@ export interface Station{
   // Water, the climb of the year and the dawn can change the hall itself:
   // 1 is the plain hall, 0 hides its floor and haze.
   hall?(f:Frame):number
+  // Seen from this many seconds before it begins (1.6 if left out), and until
+  // this many after it ends. The camera only comes over at the boundary.
+  readonly early?:number
+  readonly late?:number
+  // Without motion: from this second on, the picture of that second stands.
+  readonly stills?:readonly (readonly [from:number,shows:number])[]
+  // Where the red line comes in, and where it leaves for the next station. The
+  // hall draws it in between: it is at `enter` at `until`, and sets out from
+  // `leave` at `from`. Local space and time.
+  readonly red?:{enter?:Point,until?:number,leave?:Point,from?:number}
   dispose():void
 }
 export interface Kit{
@@ -44,10 +61,29 @@ export interface Kit{
   readonly camera:PerspectiveCamera
   // A picture under public/ending/<lane>/, decoded and ready.
   picture(path:string):Promise<HTMLImageElement>
+  // The same as a texture on the graphics card: const map=yield* kit.texture(path)
+  texture(path:string):Generator<Step,Texture>
   // The finished film at any second of the live player's clock, drawn now.
-  // One call for each frame at most.
+  // One call for each frame at most. It holds display values: raw:true.
   film(seconds:number,w:number,h:number):Texture
-  // Panes, the red line, handwriting and labels: see src/ending/world/.
+  // Every lit pane lights the floor, the haze and the brass around it.
+  readonly lights:Lights
+  // What the shaders of the hall share: time, camera, lights.
+  readonly air:Air
 }
 export type Make=(kit:Kit)=>Station
 export type Makers=Record<StationId,Make>
+
+// The landing plays on a canvas of its own, above the film's.
+export interface LandingKit{
+  readonly canvas:HTMLCanvasElement
+  picture(path:string):Promise<HTMLImageElement>
+  film(seconds:number,w:number,h:number):HTMLCanvasElement
+}
+export interface LandingFilm{
+  prepare():Generator<Step>
+  resize(w:number,h:number):void
+  frameAt(t:number,low:boolean):void
+  dispose():void
+}
+export type MakeLanding=(kit:LandingKit)=>LandingFilm

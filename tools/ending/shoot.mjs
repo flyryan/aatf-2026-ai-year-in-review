@@ -1,0 +1,56 @@
+// Pictures of the ending, on the Linux machine's graphics card:
+//   python3 working/opus/far.py . --as LANE --gpu --bring working/ending/build/LANE -- \
+//     node tools/ending/shoot.mjs --only snow --at 0:32:4 --size 1280x720 --out working/ending/build/LANE/wide
+// --only STATION  one station with its own clock. Without it: the whole ending.
+// --credits       times on the clock of the credits (only without --only)
+// --at            a list 1,2.5,8 or from:to:step, and both together 1,4:6:.2
+// --size          1280x720 for wide, 590x1280 for an upright phone
+// --out FOLDER    numbered JPEGs and sheet.jpg, a contact sheet
+// --columns N     of the contact sheet, --cell N how wide its pictures are
+// --low           the version for reduced motion   --sheet  only the contact sheet
+import {createServer} from 'vite'
+import {chromium} from 'playwright'
+import sharp from 'sharp'
+import {mkdirSync,writeFileSync,rmSync,readdirSync,existsSync} from 'node:fs'
+const args=process.argv.slice(2),has=n=>args.includes('--'+n),get=(n,d)=>has(n)?args[args.indexOf('--'+n)+1]:d
+const only=get('only'),out=get('out','working/ending/build/shots'),[w,h]=get('size','1280x720').split('x').map(Number)
+const times=get('at','0').split(',').flatMap(s=>{
+  const [a,b,step=1]=s.split(':').map(Number)
+  if(b===undefined)return [a]
+  return Array.from({length:Math.floor((b-a)/step+1.0001)},(_,i)=>+(a+i*step).toFixed(3))
+})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+await server.listen()
+const flags=['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']
+if(process.platform==='darwin')flags.push('--enable-features=Metal')
+const browser=await chromium.launch({channel:'chrome',args:flags})
+try{
+  const page=await browser.newPage({viewport:{width:Math.min(w,1600),height:Math.min(h,1400)}}),errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('['+m.type()+']',m.text().slice(0,1800))})
+  const query=(only?'only='+only+'&':'')+'capture'
+  await page.goto(server.resolvedUrls.local[0]+'ending.html?'+query)
+  await page.waitForFunction(()=>window.capture,null,{timeout:300000})
+  const add=!only&&has('credits')?await page.evaluate(()=>window.credits):0
+  rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true})
+  const tiles=[],began=Date.now()
+  for(const [i,t] of times.entries()){
+    const data=await page.evaluate(async({t,w,h,low})=>{
+      await window.capture(t,w,h,low)
+      const blob=await new Promise(go=>window.shown().toBlob(go,'image/png'))
+      const a=new Uint8Array(await blob.arrayBuffer());let s=''
+      for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768))
+      return btoa(s)
+    },{t:t+add,w,h,low:has('low')})
+    if(errors.length)throw Error(errors[0])
+    const image=Buffer.from(data,'base64'),name=String(i).padStart(3,'0')+'-'+t+'.jpg'
+    if(!has('sheet'))writeFileSync(out+'/'+name,await sharp(image).jpeg({quality:92}).toBuffer())
+    tiles.push({t,image})
+  }
+  const wide=w>h,cell=Number(get('cell',wide?640:300)),n=Math.min(tiles.length,Number(get('columns',wide?4:8))),tall=Math.round(cell*h/w),gap=6
+  const cells=await Promise.all(tiles.map(async({t,image},i)=>({
+    input:await sharp(await sharp(image).resize(cell,tall).toBuffer()).composite([{input:Buffer.from(`<svg width="${cell}" height="${tall}"><text x="8" y="22" font-family="monospace" font-size="17" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${t}</text></svg>`)}]).toBuffer(),
+    left:i%n*(cell+gap),top:Math.floor(i/n)*(tall+gap)})))
+  await sharp({create:{width:n*(cell+gap)-gap,height:Math.ceil(cells.length/n)*(tall+gap)-gap,channels:3,background:'#222'}}).composite(cells).jpeg({quality:86}).toFile(out+'/sheet.jpg')
+  console.log(tiles.length+' pictures in '+out+', '+((Date.now()-began)/tiles.length).toFixed(0)+' ms each')
+}finally{await browser.close();await server.close()}
