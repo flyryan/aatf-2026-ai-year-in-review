@@ -3,12 +3,10 @@ import {rand} from '../stage/math.ts'
 import {chamber} from './chamber.ts'
 import {verification} from './verification.ts'
 import {star} from './entrance.ts'
-import {georgia} from './georgia.ts'
 
 const pages=166
 const half=221,top=-348,bottom=222
 const face='M-221-348H221V222H-221Z'
-let title:Path2D[]|undefined
 
 function cover(c:C){
   const vellum=tint(c,-225,-328,209,242,'#ffe1a0','#ffefcb','#fff8e6','#f9e7bf','#e6c691')
@@ -25,8 +23,10 @@ function cover(c:C){
   c.strokeRect(-202,top+19,404,bottom-top-38)
   c.strokeStyle='#af884b9a';c.lineWidth=.66
   c.strokeRect(-198,top+23,396,bottom-top-46)
-  title??=[georgia('Finite Time Blowup',36,0,-276),georgia('for Navier–Stokes',36,0,-235)]
-  for(const line of title)paint(c,line,'#162735')
+  c.fillStyle='#162735';c.textAlign='center';c.textBaseline='alphabetic'
+  c.font='bold 36px Georgia,serif'
+  c.fillText('Finite Time Blowup',0,-276,373)
+  c.fillText('for Navier–Stokes',0,-235,373)
   text(c,'OpenAI',0,-189,20,'#444032','700 Gotham','center')
   paint(c,'M-95 -196H-55M55 -196H95M-70 172H-8M8 172H70',null,1.2,'#a28248')
   paint(c,'M0 166L5 172L0 178L-5 172Z','#866028')
