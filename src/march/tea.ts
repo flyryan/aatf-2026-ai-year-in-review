@@ -1,5 +1,6 @@
 import {type C, type Paints, TAU, ease, mix, pulse, windowed, tint, paint, oval, spot, type as lettering} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
+import {unpack} from '../overture/plates.ts'
 import {brew,prepareBrew} from './teaBrew.ts'
 
 type Surface=HTMLImageElement|ImageBitmap|HTMLCanvasElement
@@ -35,7 +36,7 @@ export async function prepareTea(kitchen:HTMLImageElement,specs:HTMLImageElement
   if(typeof createImageBitmap==='function')await Promise.all([kitchen,specs,cup].map(async image=>{
     if(textures.has(image))return
     try{
-      const bitmap=await createImageBitmap(image)
+      const bitmap=await unpack(image)
       textures.set(image,bitmap)
     }catch{ /* Fall back to drawing the decoded WebP. */ }
   }))

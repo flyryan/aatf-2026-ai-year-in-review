@@ -6,10 +6,24 @@ let prepared=new WeakMap<HTMLImageElement,ImageBitmap>()
 export const source=(image:HTMLImageElement)=>prepared.get(image)??image
 
 type Span=readonly [start:number,end:number,...images:HTMLImageElement[]]
+// Chrome 159 can lose what is in a bitmap made from an <img>, mostly after some
+// jumping about in the film. It then draws nothing, or the whole page crashes.
+// One made from the file is safe. The file comes out of the browser's own store,
+// it is not downloaded again. Only Chrome and its relatives go this way.
+const google=typeof navigator!=='undefined'&&!!navigator.vendor?.startsWith('Google')
+async function fromFile(image:HTMLImageElement,options?:ImageBitmapOptions){
+  try{
+    const reply=await fetch(image.currentSrc||image.src)
+    if(reply.ok)return await createImageBitmap(await reply.blob(),options)
+  }catch{/* No file to be had: from the element, as everywhere else. */}
+  return createImageBitmap(image,options)
+}
+export const unpack=(...from:[image:HTMLImageElement,options?:ImageBitmapOptions])=>google?fromFile(...from):createImageBitmap(...from)
+
 async function decode(image:HTMLImageElement){
   // Reuse the browser's image request, including its decoded pixels.
   await image.decode()
-  return createImageBitmap(image)
+  return unpack(image)
 }
 
 // A lost graphics process empties every bitmap at once. The scenes go on from
