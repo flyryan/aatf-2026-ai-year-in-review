@@ -20,7 +20,7 @@ export function chest(c:C,x:number,y:number){
   paint(c,'M674 440 Q702 425 704 409 L704 416 L710 404 Q713 429 693 439 L699 432Z','#cdba9b8c')
   c.restore()
 }
-export function collar(c:C,p:Paints,x:number,y:number) {
+export function collar(c:C,p:{torso:CanvasImageSource},x:number,y:number) {
   c.save()
   c.translate(x+459,y+234)
   c.scale(.442,.471)

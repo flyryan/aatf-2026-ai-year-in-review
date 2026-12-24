@@ -4,6 +4,7 @@ import {type C,type Set,edge,rect,text,oval,line,paint,pen,dissolve,halo,sparkle
   ease,mix,pearl,cyan,gold} from './stage.ts'
 import {chest,collar} from '../overture/arms.ts'
 import {head} from '../overture/face.ts'
+import {source} from '../overture/plates.ts'
 import type {Paints} from '../overture/paint.ts'
 
 export const W=725,H=520
@@ -19,14 +20,14 @@ function cut(name:string,draw:(q:Q)=>void){
   return el
 }
 const inset=(q:Q)=>q.translate(-300,0)
-const room=(p:Paints)=>cut('room',q=>{inset(q);q.drawImage(p.studio,-109,-86,1243,712)})
+const room=(p:Paints)=>cut('room',q=>{inset(q);q.drawImage(source(p.studio),-109,-86,1243,712)})
 const skunky=(p:Paints)=>cut('skunky',q=>{
-  inset(q);q.drawImage(p.tail,719,84,425,425);chest(q,0,0);head(q,p,-1,643,372,-.06,true,false)
+  inset(q);q.drawImage(source(p.tail),719,84,425,425);chest(q,0,0);head(q,p,-1,643,372,-.06,true,false)
 })
 function scarf(p:Paints,change:boolean){
   return cut(change?'blue':'red',q=>{
     const m=sheet(760,500)
-    m.scale(2,2);m.translate(-490,-205);collar(m,p,0,0)
+    m.scale(2,2);m.translate(-490,-205);collar(m,{torso:source(p.torso)},0,0)
     if(change){
       // Re-shade only the silk. Ink lines, folds and highlights stay put.
       const patch=m.getImageData(0,0,760,500),a=patch.data
@@ -46,6 +47,7 @@ const chin=(p:Paints)=>cut('chin',q=>{
   inset(q);head(q,p,-1,643,372,-.06,true,false)
 })
 export const marks={select:.52,lift:1.06,paint:2.92,type:4.06,clear:5.02,join:6.22}
+export const discard=()=>cuts.clear()
 export function warm(p:Paints){room(p);skunky(p);scarf(p,false);scarf(p,true);chin(p)}
 
 export const spread=(t:number)=>windowed(t,marks.lift,marks.lift+1.02,marks.join,marks.join+.72)

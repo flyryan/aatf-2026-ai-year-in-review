@@ -2,8 +2,8 @@ import {type C,type Art,stage} from './stage.ts'
 import {loadCels,scene,streaming} from '../overture/stream.ts'
 import type {Paints} from '../overture/paint.ts'
 import {November} from '../november/reel.ts'
-import {start,at,cutAt,land} from './timing.ts'
-import {groups,stock,folio,faces} from './media.ts'
+import {start,at,cutAt,land,fade} from './timing.ts'
+import {groups,stock,folio,faces,unpack} from './media.ts'
 import {type Shot,project,layer} from './projection.ts'
 import {opening} from './opening.ts'
 import {Insert,early} from './feature.ts'
@@ -16,7 +16,7 @@ import {agents,glaze,forget} from './windows.ts'
 import {espresso} from './brewer.ts'
 import {grants,oversight} from './inquiry.ts'
 import {bsd} from './arches.ts'
-import {wedding,merge,unpack} from './invitation.ts'
+import {wedding} from './invitation.ts'
 import {pretraining} from './railway.ts'
 import {platform} from './platform.ts'
 import {voyager} from './voyager.ts'
@@ -49,9 +49,9 @@ export class December{
     this.guest=new Guest(a,(frame,art)=>new Opus(frame,art,platform(art)))
     this.shots=[
       ['scanner',this.insert.scanner,0],['constants',constants,.19],['jalapeno',jalapeno,.2],
-      ['lyria',lyria,.18],['agents',agents,.22],['espresso',espresso,.21],
+      ['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['espresso',espresso,.21],
       ['grants',grants,.184],['oversight',oversight,.205],['bsd',bsd,.19],
-      ['wedding',wedding,merge],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24]
+      ['wedding',wedding,fade.wedding],['pretraining',pretraining,0],['voyager',voyager,.205],['cosmos',cosmos,.24]
     ]
     this.warm=unpack(a)
     for(const item of stock){

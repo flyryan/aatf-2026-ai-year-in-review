@@ -1,5 +1,6 @@
 import {type C,type Set,type Point,TAU,rect,oval,line,pen,text,brass,edge,steel,paint,tint,
   gold,cyan,pearl,dissolve,ease,halo,locate,rand,sparkle,cover,mix,track,pulse,sat,windowed,bolt,mod} from './stage.ts'
+import {source} from '../overture/plates.ts'
 import {robotaxi,under,beam,headlamp,ride,travel,lamp,ground} from './robotaxi.ts'
 
 export const plates=[
@@ -35,7 +36,7 @@ function scopeStars(c:C,t:number){
 export function planet(s:Set){
   const {w,h,c,t,a}=s
   c.save()
-  cover(c,a.sidereal,w,h)
+  cover(c,source(a.sidereal),w,h)
   rect(c,0,0,w,h,0,'#0a16287b')
   const close=ease(4.69,6.66,t)
   const z=1-.07*ease(0,1.18,t)+3.2*close**3
@@ -49,7 +50,7 @@ export function planet(s:Set){
   const ar=plates[phase]
   const glint=plates.reduce((v,p)=>v+pulse(t,p.at,.089),0)
   c.save();c.clip(oval(c,0,0,303,303,'#071225'))
-  dissolve(c,.6,()=>c.drawImage(a.universe,-596,-411,1340,754))
+  dissolve(c,.6,()=>c.drawImage(source(a.universe),-596,-411,1340,754))
   scopeStars(c,t)
   const expand=ease(4.48,6.72,t)
   for(let i=0;i<=phase;i++){
