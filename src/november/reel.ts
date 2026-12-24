@@ -13,6 +13,7 @@ import {freeze} from './cards.ts'
 import {assets as bench,shots as opening,drawWorkshop} from './workshop/index.ts'
 import {assets as crossing,shots as middle,drawCrossing} from './crossing/index.ts'
 import {assets as sprint,shots as ending,drawFinale,leaveCity} from './finale/index.ts'
+import {unpack} from './crossing/exchange.ts'
 import {prepareWhirl,releaseWhirl} from './finale/whirl.ts'
 import {warmStar,clearStar} from './finale/star.ts'
 import flight from '../../art/november/flight.json' with {type:'json'}
@@ -36,6 +37,7 @@ export class November{
   private feature:ReturnType<typeof bookFeature>
   private joining=false
   private inFeature=false
+  private warm:(t:number)=>void
   static async load(canvas:HTMLCanvasElement){
     const [previous,art]=await Promise.all([October.load(canvas),plates()])
     return new November(canvas,previous,art)
@@ -48,6 +50,7 @@ export class November{
       if(frames.some(el=>!el))throw Error('Missing November art at '+t)
       scene(start+presentation(t),frames)
     }
+    this.warm=unpack(a)
     // The return to the desk is part of the flight out of Riemann.
     for(const [s,names] of Object.entries({...opening,...middle}))if(presentation(+s)<at.riemann)register(+s,names)
     this.feature=bookFeature(canvas,a)
@@ -66,6 +69,7 @@ export class November{
   prepareNext(time:number){
     this.previous.prepareNext(time)
     const t=time-start
+    this.warm(t)
     if(t>=at.riemann&&t<at.unforced)this.feature.ahead(t)
     if(t>=at.unforced-3&&t<at.horizon+.6)prepareWhirl()
     else releaseWhirl()

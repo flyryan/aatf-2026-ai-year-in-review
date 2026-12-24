@@ -1,4 +1,5 @@
 import {type C,type Point,ease,mix,oval,spot,sheet,tint,pulse} from '../overture/paint.ts'
+import {source} from '../overture/plates.ts'
 import {fract,rand,sat} from '../stage/math.ts'
 import {type View,halo,line,track} from './light.ts'
 import type {Art} from './art.ts'
@@ -17,6 +18,7 @@ export function dolly(t:number,{w,h,portrait}:View){
 }
 type Camera=ReturnType<typeof dolly>
 const surface=323
+const plate=(cel:Art[string])=>source(cel as HTMLImageElement)
 const pane=[329.6,234.9] as Point
 const lead=[339,234] as Point
 
@@ -30,7 +32,7 @@ function panes(c:C,g:Camera,t:number,art:Art,interior:()=>void){
   if(g.z>6.35){
     window()
     c.clip(new Path2D('M125 98L190 60H481L551 97V308L489 331H185L125 306Z'))
-    c.drawImage(art.pane,0,0,680,382.5)
+    c.drawImage(plate(art.pane),0,0,680,382.5)
     c.globalCompositeOperation='screen'
     c.globalAlpha*=.69;halo(c,338,231,254,148)
   }
@@ -92,8 +94,7 @@ function facade(c:C,t:number,art:Art,g:Camera,reflection=false){
   c.translate(g.u,g.v)
   c.scale(k,reflection?-k:k)
   c.translate(-g.x,reflection?g.y-2*surface:-g.y)
-  const {quay}=art
-  c.drawImage(quay,0,0,680,382.5)
+  c.drawImage(plate(art.quay),0,0,680,382.5)
   windows(c,t,reflection)
   c.restore()
 }
@@ -107,7 +108,7 @@ function viaduct(c:C,t:number,art:Art,g:Camera,z:number,width:number,reflection=
   c.translate(x,y)
   c.scale(k,reflection?-k:k)
   c.translate(-340,-348)
-  c.drawImage(art.arch,0,0,680,382.5)
+  c.drawImage(plate(art.arch),0,0,680,382.5)
   c.globalCompositeOperation='screen'
   for(const a of [72,607]){
     const r=31+1.42*Math.sin(t*8+a)
@@ -148,7 +149,7 @@ function rain(c:C,v:View,t:number,g:Camera,camera:number){
 // in the standalone feature. Extend the dolly over that whole distance
 // without slowing the weather or changing when we pass the window.
 export const approach=2.075
-const through=5.24
+export const through=5.24
 export function riverTime(t:number){
   if(t>=through)return t
   const p=sat((t+approach)/(through+approach))
