@@ -154,9 +154,9 @@ export async function strokes(){
   for(let i=0;i<ties;i++){const s=Math.floor(i/3),n=ties/3;list.push([9,1504*(s/n),[-34,-20,14][i%3],i%3===2?0:2.35,i%3===2?26:19,.1])}
   for(let i=0;i<arch;i++){
     const bay=i%4,u=Math.floor(i/4)/Math.floor(arch/4)
-    // One arch: up the pier, round, and down again
-    const x=u<.18?-84:u>.82?84:-84*Math.cos((u-.18)/.64*Math.PI),y=u<.18?180-80*u/.18:u>.82?100+80*(u-.82)/.18:100-54*Math.sin((u-.18)/.64*Math.PI)
-    const du=.004,x1=u<.18?x:u>.82?x:-84*Math.cos((u+du-.18)/.64*Math.PI),y1=u<.18?y-1:u>.82?y+1:100-54*Math.sin((u+du-.18)/.64*Math.PI)
+    // One arch: up the pier, round, and down again. It begins below the words.
+    const x=u<.14?-104:u>.86?104:-104*Math.cos((u-.14)/.72*Math.PI),y=u<.14?160-42*u/.14:u>.86?118+42*(u-.86)/.14:118-58*Math.sin((u-.14)/.72*Math.PI)
+    const du=.004,x1=u<.14||u>.86?x:-104*Math.cos((u+du-.14)/.72*Math.PI),y1=u<.14?y-1:u>.86?y+1:118-58*Math.sin((u+du-.14)/.72*Math.PI)
     list.push([10,186+372*bay+x,y,Math.atan2(y1-y,x1-x),340/(arch/4)*1.25,.5])
   }
   return list.slice(0,10_000)

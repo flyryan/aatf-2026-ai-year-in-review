@@ -7,16 +7,18 @@ import {glowing} from './lights.ts'
 // The model that was turned down: thick gold wire along the paper's flow.
 // One tube, drawn once for each line of the flow, shaped on the card.
 export const stroke={from:[-4.6,-.75,-9.6] as const,to:[5.4,6.1,-9.6] as const,time:.34}
+// How it is shown: leaning far towards the visitor, clear of its words
+const over=1.22,lift=.36,size=model.size*.94
 const shape=base+stream()+`
 uniform float time,power,turned;
-const vec3 middle=${v(model.at)};
+const vec3 middle=${v([model.at[0],model.at[1]+lift,model.at[2]])};
 float still(float t){float a=min(t,${f(cues.stroke)}),b=clamp(t-${f(cues.stroke)},0.,.7);return .21*(a+b-b*b/1.4);}
 vec3 wire(float row,float s,float turn){
   vec4 p=flowAt(row,s);
   float a=p.w+p.y+turn+still(time);
-  // Its own axis leans less than the whirl's later on: both bells show.
+  // Leaning far over, it opens: we look down through its hollow middle.
   vec3 q=vec3(p.x*1.12*cos(a),p.z*.86,p.x*1.12*sin(a));
-  return middle+${f(model.size)}*vec3(q.x*.985+q.y*.17,(q.y*.985-q.x*.17)*.955+q.z*.296,(q.y*.985-q.x*.17)*.296-q.z*.955);
+  return middle+${f(size)}*vec3(q.x*.985+q.y*.17,(q.y*.985-q.x*.17)*${f(+Math.cos(over).toFixed(4))}+q.z*${f(+Math.sin(over).toFixed(4))},(q.y*.985-q.x*.17)*${f(+Math.sin(over).toFixed(4))}-q.z*${f(+Math.cos(over).toFixed(4))});
 }
 // Seconds since the red line reached this place.
 float hit(vec3 p){

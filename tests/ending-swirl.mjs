@@ -116,7 +116,11 @@ test('the windows are counted and the thirteen minutes pass while the swirl is b
     const at=t=>{s.update(frame('swirl',t,size));return read(s)}
     for(const [t,n,clock] of [[cues.one+.4,'1','12:43 AM'],[cues.hundred-.01,'10',null],[cues.thousands-.01,'100',null],[cues.lift+.1,'10,000',null]]){
       const all=at(t);assert.ok(all.includes(n),n+' at '+t+': '+all);if(clock)assert.ok(all.includes(clock),clock+' at '+t+': '+all)
+      // The number says what it counts, one or many.
+      assert.ok(all.includes(n==='1'?'window':'windows')&&!all.includes(n==='1'?'windows':'window'),n+' of what: '+all)
     }
+    // Type is drawn after the lens, also where a turned tablet had it made anew.
+    s.group.traverse(o=>{if(o.userData.over)assert.ok(o.layers.isEnabled(3)&&!o.layers.isEnabled(1),size+': type before the lens')})
     for(let t=19.8;t<22.4;t+=.2){const all=at(t);assert.ok(all.includes('In the film, 13 minutes later')&&all.includes('12:56 AM'),t+': '+all)}
   }
   s.dispose()

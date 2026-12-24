@@ -1,4 +1,4 @@
-import {Group,Matrix4,Vector3,type Mesh,type Object3D,type ShaderMaterial} from 'three'
+import {Group,Matrix4,Mesh,PlaneGeometry,ShaderMaterial,Vector2,Vector3,type Object3D} from 'three'
 import type {Frame,Kit,Step,View} from '../station.ts'
 import {clock,label,lettering} from '../world/label.ts'
 import {type Note,note,writing} from '../world/note.ts'
@@ -39,12 +39,30 @@ export interface Wrote{
   from:number,done:number,gone:number,over:number
   seen:number,seenTall?:number
 }
-export interface Counts{at:Spot,atTall:Spot,align?:'left'|'right',color?:readonly [number,number,number],seen?:number,seenTall?:number,text(t:number):string,show(t:number):number}
-export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:readonly Said[],wrote:Wrote,counts:readonly Counts[]){
+export interface Counts{at:Spot,atTall:Spot,align?:'left'|'right',color?:readonly [number,number,number],seen?:number,seenTall?:number,
+  // What it counts, one and many, smaller and on the same line
+  unit?:readonly [string,string],text(t:number):string,show(t:number):number}
+// A soft dark place in the picture, behind words that would stand on lights:
+// its middle and how far it reaches, both as in a Spot.
+export interface Shade{at:readonly [number,number],half:readonly [number,number],atTall:readonly [number,number],halfTall:readonly [number,number],deep:number,show(t:number):number}
+function shadow(){
+  const u={at:{value:new Vector2()},half1:{value:new Vector2()},deep:{value:0}}
+  const mesh=new Mesh(new PlaneGeometry(2,2),new ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,
+    vertexShader:'uniform vec2 at,half1;varying vec2 p;void main(){p=position.xy;gl_Position=vec4(at+p*half1,0.,1.);}',
+    fragmentShader:'uniform float deep;varying vec2 p;void main(){float r=length(p);gl_FragColor=vec4(0.,0.,0.,deep*(1.-smoothstep(.30,1.,r)));}'}))
+  // After the lights of the city, before all type
+  mesh.frustumCulled=false;mesh.renderOrder=13;mesh.layers.set(1)
+  return {mesh,u}
+}
+const share=.46
+export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:readonly Said[],wrote:Wrote,counts:readonly Counts[],shades:readonly Shade[]=[]){
   const root=new Group();group.add(root)
-  let tall:boolean|undefined,shape=0,labels:ReturnType<typeof label>[]=[],clocks:ReturnType<typeof clock>[]=[],hand:Note|undefined
-  const clear=()=>{for(const x of [...labels,...clocks,...(hand?[hand]:[])])x.dispose();labels=[];clocks=[];hand=undefined;root.clear()}
-  const front=(o:Object3D)=>{o.traverse(x=>x.layers.set(1));root.add(o)}
+  let tall:boolean|undefined,shape=0,labels:ReturnType<typeof label>[]=[],clocks:ReturnType<typeof clock>[]=[],units:(ReturnType<typeof label>[]|undefined)[]=[],hand:Note|undefined
+  const dark=shades.map(()=>shadow())
+  for(const d of dark)group.add(d.mesh)
+  const clear=()=>{for(const x of [...labels,...clocks,...units.flatMap(x=>x??[]),...(hand?[hand]:[])])x.dispose();labels=[];clocks=[];units=[];hand=undefined;root.clear()}
+  // Type belongs after the lens, also when it is made anew for a turned tablet.
+  const front=(o:Object3D)=>{o.traverse(x=>x.layers.set(x.userData.over?3:1));root.add(o)}
   const ahead=(o:Object3D)=>o.traverse(x=>{const u=((x as Mesh).material as ShaderMaterial|undefined)?.uniforms;if(u?.map)kit.renderer.initTexture(u.map.value)})
   const all={
     root,
@@ -57,7 +75,9 @@ export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:r
       if(high===tall)return
       clear();tall=undefined;shape=0
       for(const s of said){const o={text:high?s.tall:s.wide,size:.2},x=now?label(kit,o):yield* lettering(kit,o);labels.push(x);front(x.root);yield 'work'}
-      for(const c of counts){const x=clock(kit,{size:.2,align:c.align,color:c.color});clocks.push(x);front(x.root);if(!now)ahead(x.root);yield 'work'}
+      for(const c of counts){const x=clock(kit,{size:.2,align:c.align,color:c.color});clocks.push(x);front(x.root);if(!now)ahead(x.root);yield 'work'
+        const pair:ReturnType<typeof label>[]=[];units.push(c.unit&&pair)
+        for(const text of c.unit??[]){const o={text,size:.2*share,color:c.color},x=now?label(kit,o):yield* lettering(kit,o);pair.push(x);front(x.root);yield 'work'}}
       const o={text:wrote.text,width:40,size:.3,rows:high?wrote.rowsTall:wrote.rows}
       hand=now?note(kit,o):yield* writing(kit,o);front(hand.root)
       tall=high;yield 'work'
@@ -79,12 +99,26 @@ export function words(kit:Kit,group:Group,view:(f:Frame)=>View,far:number,said:r
     update(f:Frame){
       const {t}=f,fresh=all.place(f)
       said.forEach((s,i)=>{const k=s.soft??.35;labels[i].set(f.low?+(t>=s.from):sat((t-s.from)/(k*1.6)),(s.bright??1)*sat((s.until-t)/k))})
-      counts.forEach((c,i)=>clocks[i].set(c.text(t),c.show(t)))
+      counts.forEach((c,i)=>{
+        const text=c.text(t),show=c.show(t),root=clocks[i].root;clocks[i].set(text,show)
+        units[i]?.forEach((x,k)=>{
+          const on=(text==='1')===(k===0);x.set(1,on?show:0)
+          if(!on||!show)return
+          // All letters of this type are equally wide: so far the number reaches.
+          const one=x.width/c.unit![k].length/share
+          x.root.quaternion.copy(root.quaternion);x.root.scale.copy(root.scale)
+          x.root.position.set((text.length+.30)*one*root.scale.x,0,0).applyQuaternion(root.quaternion).add(root.position)
+        })
+      })
+      shades.forEach((s,i)=>{
+        const {mesh,u}=dark[i],k=s.show(t);mesh.visible=k>.001;u.deep.value=s.deep*k
+        u.at.value.set(...tall?s.atTall:s.at);u.half1.value.set(...tall?s.halfTall:s.half)
+      })
       // A little beyond the end, so that the last full stop is there as well.
       hand!.set(f.low?1.02*+(t>=wrote.from):t>=wrote.done?1.02:sat((t-wrote.from)/(wrote.done-wrote.from)),f.low?+(t>wrote.over):sat((t-wrote.gone)/(wrote.over-wrote.gone)))
       return fresh
     },
-    dispose(){clear();root.removeFromParent()}
+    dispose(){clear();root.removeFromParent();for(const {mesh} of dark){mesh.geometry.dispose();mesh.material.dispose();mesh.removeFromParent()}}
   }
   return all
 }

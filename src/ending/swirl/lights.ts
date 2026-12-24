@@ -33,9 +33,13 @@ vec3 warmth(float r,float s){
   vec3 brass=vec3(1.,.575,.215),lamp=vec3(1.,.76,.38),fire=vec3(1.,.91,.69);
   return mix(mix(fire,lamp,smoothstep(.06,.24,j)),brass,smoothstep(.34,.90,j));
 }`
+// While the visitor flies through the whirl, windows pass him in one or two
+// pictures. Then a large one gives no more light than a small one, or whole
+// parts of the picture would flash: not good for anybody, and bad for some.
+const dive='float dive(float t){return ease(21.4,22.8,t)*(1.-ease(24.6,25.4,t));}\n'
 // One pane of glass with light behind it. On the wall it is a window with a
 // sash. In the air it turns along its way and catches the light.
-const paneVertex=path+colours+quiet+`uniform vec2 calm;
+const paneVertex=path+colours+quiet+dive+`uniform vec2 calm;
 uniform float focus,blur;
 varying vec2 box;
 varying vec4 ink;
@@ -100,8 +104,12 @@ void main(){
   vec3 air=time<${f(cues.settle)}?mix(vec3(1.,.66,.26),vec3(1.,.80,.46),variety.z):warmth(r,variety.y);
   vec3 col=mix(wall,air,loose);
   col=mix(col,vec3(1.,.80,.42),line);
-  float near=smoothstep(.10,.55,d);
-  ink=vec4(col*energy*glow*thin*mix(1.,sqrt(area),.75)*near,1.);
+  // How much of the picture it covers, and how much it may. One in twelve may
+  // cover more: enough to see that they are windows. Upright they come closer.
+  float fly=loose*dive(time),shown=length(ax)*length(ay)*grow*grow*projectionMatrix[0][0]*projectionMatrix[1][1]/(d*d);
+  float most=mix(.00015,.002*min(1.,.25+.75*aspect),step(.92,fract(number*.61803)));
+  float near=smoothstep(.10,.55,d)*mix(1.,pow(min(1.,most/max(shown,1.e-7)),.75),fly);
+  ink=vec4(col*energy*glow*thin*mix(1.,sqrt(area),.75+.25*fly)*near,1.);
   form=vec4(max(soft,.35*run/max(.0001,length(ax)*grow+run)),1.-loose,.5*sin(roll),line);
 }`
 const paneFragment=quiet+`
@@ -131,7 +139,7 @@ void main(){
   c*=quiet;gl_FragColor=vec4(light(min(c,vec3(1.)))+max(c-1.,0.)*1.6,1.);
 }`
 
-const trailVertex=path+colours+quiet+`uniform vec2 calm;
+const trailVertex=path+colours+quiet+dive+`uniform vec2 calm;
 varying vec4 ink;
 varying float edge;
 void main(){
@@ -156,7 +164,7 @@ void main(){
   show*=1.-.8*(time>${f(cues.flat-.4)}?flat_(time):0.);
   // A light that starts its way again leaves no line across the whirl.
   if(!falling&&max(length(n-c),length(o-c))>${f(1.3)}*max(.35,h*16.))show=0.;
-  ink=vec4(warmth(r,variety.y),(.62+.6*hot)*show*thin*pow(1.-along,1.5)*smoothstep(.15,.8,d));
+  ink=vec4(warmth(r,variety.y),(.62+.6*hot)*show*thin*pow(1.-along,1.5)*mix(smoothstep(.15,.8,d),smoothstep(.7,5.,d),dive(time)));
 }`
 const trailFragment=quiet+`
 varying vec4 ink;

@@ -56,6 +56,8 @@ export function view(f:Frame):View{
   const v=t<12.8?wide(t):through(t)
   const position:[number,number,number]=[v[0],v[1],v[2]],target:[number,number,number]=[v[3],v[4],v[5]]
   let fov=v[6]
+  // On a 4:3 tablet the model would touch the right edge.
+  if(t<9.8)target[0]+=.42*(1-p)*sat((1.62-f.w/f.h)/.29)*ease(2.4,5.2,t)*(1-ease(8.6,9.8,t))
   if(p>0){
     // Upright: the model fills the width, the note stands above it.
     const near=t<12.8
@@ -74,16 +76,21 @@ const sat=(x:number)=>Math.max(0,Math.min(1,x))
 export const make:Make=kit=>{
   const group=new T.Group()
   const said=words(kit,group,view,8.6,[
-    {wide:'A model from Blender',tall:'A model from Blender',at:[.20,-.80,.036],atTall:[-.52,-.47,.052],from:3.4,until:8.9,seen:6,soft:.5},
-    {wide:'Only the city’s windows',tall:'Only the city’s windows',at:[-.88,-.84,.036],atTall:[-.86,-.80,.052],from:16.5,until:19.5,soft:.25},
+    {wide:'First version: a model from Blender',tall:['First version:','a model from Blender'],at:[.06,-.80,.036],atTall:[-.62,-.50,.052],from:3.4,until:8.9,seen:6,soft:.5},
+    {wide:'Only the city’s own lights',tall:'Only the city’s own lights',at:[-.88,-.84,.036],atTall:[-.86,-.80,.052],from:14.4,until:19.5,soft:.25},
     {wide:'In the film, 13 minutes later',tall:'In the film, 13 minutes later',at:[-.88,-.84,.036],atTall:[-.86,-.84,.050],from:19.5,until:22.7,soft:.25}
   ],{text:'You did a 3D model and had the lights go into it, instead of making the swirl with the lights.',
     rows:['You did a 3D model','and had the lights','go into it, instead','of making the swirl','with the lights.'],rowsTall:['You did a 3D model and','had the lights go into it,','instead of making the','swirl with the lights.'],
     at:[-.90,.44,.090],atTall:[-.88,.80,.086],from:cues.note,done:6.0,gone:8.1,over:8.9,seen:6.8,seenTall:7.4},[
     {at:[-.88,.66,.036],atTall:[-.86,.885,.048],seen:6.8,seenTall:7.4,text:()=>'12:43 AM',show:t=>sat((t-2.2)/.5)*sat((8.7-t)/.4)},
     // One light, ten, a hundred, all of them
-    {at:[-.88,-.70,.115],atTall:[-.86,-.69,.150],color:[1,.94,.80],text:t=>Math.max(1,lit(t)).toLocaleString('en-US'),show:t=>sat((t-cues.one)/.1)*sat((19.5-t)/.25)},
+    {at:[-.88,-.70,.115],atTall:[-.86,-.69,.150],color:[1,.94,.80],text:t=>Math.max(1,lit(t)).toLocaleString('en-US'),unit:['window','windows'],show:t=>sat((t-cues.one)/.1)*sat((19.5-t)/.25)},
     {at:[.88,-.84,.036],atTall:[.86,.885,.048],align:'right',text:t=>'12:'+minutes(t)+' AM',show:t=>sat((t-cues.one)/.3)*sat((22.7-t)/.3)}
+  ],[
+    // The rows would stand on lit windows.
+    {at:[.48,-.79],half:[.66,.26],atTall:[0,-.55],halfTall:[1.05,.17],deep:.62,show:t=>ease(3.3,4.2,t)*(1-ease(8.3,8.9,t))},
+    {at:[-.52,-.79],half:[.86,.44],atTall:[-.08,-.75],halfTall:[1.35,.24],deep:.84,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(19.3,19.9,t))},
+    {at:[.79,-.82],half:[.40,.26],atTall:[.66,.90],halfTall:[.6,.12],deep:.62,show:t=>ease(cues.one-.1,cues.one+.5,t)*(1-ease(19.3,19.9,t))}
   ])
   let strike:Line|undefined,reach=[0,0]
   const u:Record<string,T.IUniform>={time:{value:0},aspect:{value:1.78},focus:{value:10},blur:{value:0},table:{value:null},lastRow:{value:1},
@@ -118,7 +125,7 @@ export const make:Make=kit=>{
     const k0=high?Math.max(.05,(e.x+1.15-a.x)/d.x):0
     const points=high?[e,e.clone().add(new T.Vector3(.35,-.10,0)),e.clone().lerp(on(k0),.62).add(new T.Vector3(.26,.12,0)),on(k0),on(k0+.05),on(.4),on(.6),on(.8),on(1)]:[e,e.clone().add(new T.Vector3(.16,-.22,0)),back,a.clone().addScaledVector(d,-.035).add(new T.Vector3(-.16,-.05,0)),on(0),on(.12),on(.35),on(.6),on(.85),on(1)]
     strike=line(kit,{points:points.map(p=>[p.x,p.y,p.z] as const),width:.034,unrest:.35,seed:19})
-    strike.root.traverse(o=>o.layers.set(1));group.add(strike.root)
+    strike.root.traverse(o=>o.layers.set(o.userData.over?3:1));group.add(strike.root)
     // How many metres it takes to the beginning of the stroke
     let best=1e9;reach=[0,strike.length]
     for(let m=0;m<strike.length;m+=.03){const q=strike.at(m).distanceTo(on(k0));if(q<best){best=q;reach[0]=m}}
@@ -158,7 +165,7 @@ export const make:Make=kit=>{
     },
     stills:[[0,6.35],[cues.stroke,8.0],[cues.dark,11.3],[13.1,13.5],[cues.one,14.4],[cues.ten,15.96],[cues.hundred,16.79],[cues.thousands,17.75],[19.2,20.9],[cues.flat,25.55]],
     says:[[.5,'The swirl of lights in the opening.'],[2.4,'Ryan’s note, 12:43 AM: You did a 3D model and had the lights go into it, instead of making the swirl with the lights.'],
-      [16.5,'Only the city’s windows.'],[19.5,'In the film, 13 minutes later.']],
+      [13.8,'1 window. Only the city’s own lights.'],[17.6,'10,000 windows.'],[19.5,'In the film, 13 minutes later.']],
     dispose(){
       said.dispose();strike?.dispose()
       for(const m of parts){m.geometry.dispose();(m.material as T.Material).dispose()}

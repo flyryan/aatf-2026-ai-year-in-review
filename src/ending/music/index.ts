@@ -19,7 +19,7 @@ export const make:Make=kit=>{
   const {first,second,third}=cues,soon=first<4
   const said=words(kit,group,arrival,8.4,[
     {wide:'July’s first score, synthesized',tall:['July’s first score,','synthesized'],at:[-.90,-.84,.036],atTall:[-.86,-.86,.052],from:first+.3,until:second-.05,soft:.2,bright:1.15},
-    {wide:'Recorded instruments, eight minutes later',tall:['Recorded instruments,','eight minutes later'],at:[-.90,-.84,.036],atTall:[-.86,-.80,.052],from:second+.5,until:third-.02,soft:.3},
+    {wide:'Recorded instruments, eight minutes later',tall:['Recorded instruments,','eight minutes later'],at:[-.90,-.84,.036],atTall:[-.86,-.86,.052],from:second+.5,until:third-.02,soft:.3},
     {wide:'In the film',tall:'In the film',at:[-.90,-.84,.036],atTall:[-.86,-.84,.052],from:third+.6,until:third+5,soft:.5,bright:1.15}
   ],{text:'The music is very MIDI-like. The drums sound like a video game.',
     rows:['The music is very MIDI-like.','The drums sound like a video game.'],rowsTall:['The music is very','MIDI-like.','The drums sound','like a video game.'],
