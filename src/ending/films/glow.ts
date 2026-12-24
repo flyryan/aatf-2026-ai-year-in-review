@@ -31,6 +31,8 @@ float run(float age){age=max(age,0.);return age*(1.05+.17*age);}
 // The staff is as high as the picture when it leaves it, wider when it passes
 // us, and closes to a single line at the end.
 float open(float s){return (1.+.55*smoothstep(.6,3.8,s))*(1.-smoothstep(whole-6.,whole-.2,s));}
+// The last of it goes out before the second title stands across its way.
+float over(float t){return 1.-smoothstep(14.9,15.9,t);}
 vec3 stand(float s,float pitch,float side){
   vec3 p=along(s),l=liftAt(s),r=normalize(cross(l,along(s+.05)-along(s-.05))+vec3(0.,1e-6,0.));
   float o=open(s);
@@ -80,7 +82,7 @@ function rods(clock:Clock){
       at=vec2(position.x*reach+(position.x<.001?-halo:position.x>.999?halo:0.),position.y*halo);
       // Brightest while it sounds.
       float on=step(0.,age),now=on*(1.-smoothstep(note.z,note.z+.5,age));
-      life=on*(.42+2.6*now+1.6*exp(-max(age,0.)*6.))*(1.-smoothstep(whole-1.6,whole-.1,head));
+      life=on*(.42+2.6*now+1.6*exp(-max(age,0.)*6.))*(1.-smoothstep(whole-1.6,whole-.1,head))*over(t);
       // The harp's steps go out before the whale comes past.
       if(note.w>3.5&&note.w<4.5)life*=1.-smoothstep(2.6,4.4,head);
       c=tint.rgb;
@@ -117,7 +119,7 @@ function staves(clock:Clock){
       vec3 p=stand(s,row.x,row.y),q=stand(min(s+.05,whole),row.x,row.y)-stand(s-.05,row.x,row.y),v=eyeAt()-p;
       float wide=max(.0032,length(v)*.0011);
       p+=normalize(cross(v,q))*position.y*wide;y=position.y;
-      dim=came*.0045/wide*(1.-smoothstep(13.6,15.4,t)*(1.-smoothstep(whole-3.,whole,s)))*(1.-smoothstep(16.,17.6,t));
+      dim=came*.0045/wide*(1.-smoothstep(13.6,15.4,t)*(1.-smoothstep(whole-3.,whole,s)))*over(t);
       gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
     }`,
     fragmentShader:`uniform float show;uniform float whole;varying float y;varying float s;varying float dim;void main(){

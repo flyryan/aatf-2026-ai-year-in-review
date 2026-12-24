@@ -39,7 +39,7 @@ export const notes=all.sort((a,b)=>a.at-b.at)
 export const taps=notes.filter(n=>n.voice==='glass')
 
 // The whale leaves its picture, crosses the hall and goes under on its fifth note.
-export const whale={from:10.9,out:12.2,dive:15.2,gone:16.3}
+export const whale={from:11.2,out:12.2,dive:15.2,gone:16.3}
 // The ring of that dive gets to the sheet of paper.
 export const reached=15.6
 

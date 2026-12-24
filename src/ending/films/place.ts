@@ -34,8 +34,11 @@ function lay(marks:V3[],flat:boolean){
 }
 export const ways={wide:lay(beside,false),tall:lay(below,true)}
 
-// The whale's nose: seconds, then the place.
+// A place by the pane: to its right, how high, and how far in front of the glass.
+const off=(right:number,y:number,out:number):V3=>[pane.at[0]+side*right+facing.x*out,y,pane.at[2]-back*right+facing.z*out]
+// The whale's nose: seconds, then the place. It comes through the glass where the
+// film's own whale holds its nose, and the way that one is swimming.
 export const course:[number,...V3][]=[
-  [10.9,-3.42,1.45,-6.25],[11.8,-2.72,1.62,-4.95],[12.6,-1.45,1.92,-4.25],[13.3,.15,2.15,-3.85],[13.9,1.30,2.12,-3.05],[14.5,2.10,1.55,-2.75],[15.2,2.85,0,-3.25],[16.2,3.6,-2.2,-4.0],[17.4,4.2,-4.4,-4.9]
+  [11.15,...off(1.0,1.42,-.06)],[11.8,...off(1.50,1.52,.42)],[12.6,...off(1.97,1.84,1.78)],[13.3,.15,2.15,-3.85],[13.9,1.30,2.12,-3.05],[14.5,2.10,1.55,-2.75],[15.2,2.85,0,-3.25],[16.2,3.6,-2.2,-4.0],[17.4,4.2,-4.4,-4.9]
 ]
 export const dive:V3=[2.85,0,-3.25]

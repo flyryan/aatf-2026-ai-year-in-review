@@ -9,6 +9,10 @@ vec3 toLight(vec3 c){c=max(c,0.);return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)
 // triangle, and what the shader works out there may be no number any more. The
 // glow would spread it over the picture for one frame, so it stays dark.
 const sound='if(any(equal(floatBitsToUint(gl_FragColor)&uvec4(0x7f800000u),uvec4(0x7f800000u))))gl_FragColor=vec4(0.,0.,0.,1.);'
+// Such a point can also be a number, and a huge one. `gl_FragCoord.w` is one over
+// the distance: it says when the point has slid out to the horizon or past it.
+// Nothing of either film stands further away than 80 m.
+const inside=(s:string)=>s.replace(/void main\(\)\s*{/,'void main(){\n  if(gl_FragCoord.w<1./80.)discard;')
 // A set from one of the films, standing in the hall at another size. Its
 // shaders go on thinking in the units they were written in: `into` leads from
 // there into the hall, `out` leads back.
@@ -34,7 +38,7 @@ export class Place{
         .replace(/\bcameraPosition\b/g,eye).replace(/length\(v\.xyz\)/g,'(length(v.xyz)*farther)')
       const head='uniform mat4 into;uniform mat4 outOf;uniform float farther;uniform float dim;\n'
       m.vertexShader=head+swap(m.vertexShader)
-      const f=swap(m.fragmentShader).replace(/}\s*$/,`gl_FragColor.rgb=toLight(gl_FragColor.rgb)*dim;
+      const f=inside(swap(m.fragmentShader)).replace(/}\s*$/,`gl_FragColor.rgb=toLight(gl_FragColor.rgb)*dim;
         ${sound}}`)
       m.fragmentShader=head+light+(edit?edit(f):f)
       m.uniforms.into=this.into;m.uniforms.outOf=this.out;m.uniforms.farther=this.far;m.uniforms.dim=this.dim
