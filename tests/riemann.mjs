@@ -195,6 +195,22 @@ test('one burst leaves the rim on contact and fades before the duet',()=>{
   assert.equal(sectors.size,ports)
 })
 
+// The sparks are drawn without the clip that keeps the case out of the opening.
+test('no spark, tail or halo of the burst reaches the opening of the dial',()=>{
+  const v=view(1920,1080);let nearest=Infinity
+  for(let s=release;s<burstEnd;s+=1/120){
+    const centre=21*Math.abs(Math.sin(dialCamera(v,stageTime(s)).twist))
+    for(const p of sparks){
+      const t=s-release-p.delay
+      if(t<=0||t>=p.life)continue
+      const a=trajectory(p,t),b=trajectory(p,Math.max(0,t-p.tail)),dx=b.x-a.x,dy=b.y-a.y
+      const f=Math.max(0,Math.min(1,-(a.x*dx+a.y*dy)/(dx*dx+dy*dy||1)))
+      nearest=Math.min(nearest,Math.hypot(a.x+f*dx,a.y+f*dy)-6*p.radius*a.z-centre-opening)
+    }
+  }
+  assert.ok(nearest>6,'room between them: '+nearest)
+})
+
 test('the orbit leaves room for the captions right up to the flight out of the dial',()=>{
   for(const [w,h] of [[1920,1080],[1512,715],[1366,1024],[1161,1000],[1159,1000],[768,1024],[1080,1920],[390,852]]){
     const v=view(w,h)

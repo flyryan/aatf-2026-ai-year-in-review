@@ -129,13 +129,13 @@ export function trajectory(p:Grain,t:number){
 }
 export const twinkle=(p:Grain,t:number)=>3.67+1.34*Math.sin(15*t+p.vx)
 
-export function burst(c:C,s:number){
+// The glare behind the sparks, brightest in the middle of the dial.
+export function glare(c:C,s:number){
   if(s<release||s>=burstEnd)return
-  const time=s-release
-  c.save()
-  c.globalCompositeOperation='screen'
-  const heat=Math.exp(-5.3*time)
+  const heat=Math.exp(-5.3*(s-release))
   if(heat>.002){
+    c.save()
+    c.globalCompositeOperation='screen'
     const light=c.createRadialGradient(0,0,349,0,0,732)
     light.addColorStop(0,'#fffae4')
     light.addColorStop(.14,'#ffde88fc')
@@ -145,7 +145,16 @@ export function burst(c:C,s:number){
     c.globalAlpha=heat
     c.fillStyle=light
     c.fillRect(-732,-732,1464,1464)
+    c.restore()
   }
+}
+// No spark comes nearer to the middle than 221, so none of them can show in the
+// opening of the dial. Safari takes many times as long over them inside a clip.
+export function burst(c:C,s:number){
+  if(s<release||s>=burstEnd)return
+  const time=s-release
+  c.save()
+  c.globalCompositeOperation='screen'
   c.lineCap='round'
   for(const p of sparks){
     const t=time-p.delay
