@@ -63,6 +63,10 @@ export class Credits{
   readonly lights=new Lights()
   readonly air=air()
   readonly lens:Lens
+  // Four points of the lens's picture, of the same kind. What a station draws for the
+  // first time goes here: each draw into the whole one settles all of its samples, and
+  // sixty of those at once hold up the film for four pictures.
+  private readonly trial:Lens['stage']
   readonly hall:Hall
   readonly dust:Dust
   readonly kit:Kit
@@ -86,6 +90,7 @@ export class Credits{
     const r=this.renderer=new WebGLRenderer({canvas,context,alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     r.setClearColor(new Color(0,0,0),1);r.info.autoReset=false
     this.lens=new Lens(r,this.lights,this.air,master)
+    this.trial=this.lens.stage.clone();this.trial.setSize(4,4)
     this.hall=new Hall(this.lights,this.air);this.dust=new Dust(this.lights,this.air)
     this.scene.add(this.hall.group,this.dust.points)
     this.camera.layers.enable(1);this.probe.layers.enableAll()
@@ -167,7 +172,7 @@ export class Credits{
         yield* s.prepare()
         s.group.matrixAutoUpdate=false;s.group.matrix.copy(p.matrix)
         lift(s.group)
-        const view=[s.group as unknown as Scene,this.probe,this.lens.stage] as const
+        const view=[s.group as unknown as Scene,this.probe,this.trial] as const
         this.canvas.dataset.station=p.id
         yield* compile(this.renderer,[view]);yield* proof(this.renderer,[view])
         s.group.visible=false;this.scene.add(s.group);p.station=s;p.ready=true
@@ -360,6 +365,7 @@ export class Credits{
     for(const l of this.links.values())l.dispose()
     this.scene.traverse((o:Object3D)=>{const m=o as Mesh;(m.geometry as BufferGeometry|undefined)?.dispose();for(const k of [m.material].flat() as (Material|undefined)[])k?.dispose()})
     this.filmed?.dispose();this.hall.dispose();this.dust.dispose();this.lens.dispose();this.lights.dispose()
+    this.trial.depthTexture?.dispose();this.trial.dispose()
     if(!this.lost)this.renderer.forceContextLoss()
     this.renderer.dispose()
   }

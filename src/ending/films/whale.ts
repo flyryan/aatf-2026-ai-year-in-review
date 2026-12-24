@@ -1,4 +1,4 @@
-import {CustomBlending,DataTexture,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,OneFactor,Quaternion,RedFormat,RepeatWrapping,Scene,Vector2,Vector3,Vector4,ZeroFactor,type ShaderMaterial} from 'three'
+import {CustomBlending,DataTexture,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,OneFactor,Quaternion,RedFormat,RepeatWrapping,Scene,Vector2,Vector3,Vector4,ZeroFactor,type BufferGeometry,type ShaderMaterial} from 'three'
 import {rand,smooth} from '../../stage/math.ts'
 import {Singer} from '../../astra/singer.ts'
 import {colourAt} from '../../astra/timbre.ts'
@@ -7,6 +7,7 @@ import {decay,hits} from '../../astra/cues.ts'
 import {departures} from '../../astra/arcs.ts'
 import type {Stage} from '../../astra/night.ts'
 import {Place} from './light.ts'
+import {only} from './body.ts'
 import {whale as when} from './clock.ts'
 import {course,facing,pane} from './place.ts'
 
@@ -34,7 +35,7 @@ export class Whale{
   private show={value:1}
   readonly nose=new Vector3()
   readonly heading=new Vector3(1,0,0)
-  constructor(){
+  constructor(body:BufferGeometry){
     const uniforms={
       time:{value:46},note:{value:new Vector3()},engine:{value:new Vector3()},spark:{value:0},
       whale:{value:new Vector3()},swell:{value:1},reflected:{value:0},
@@ -43,8 +44,9 @@ export class Whale{
       current:{value:new Vector3()},low:{value:0},focus:{value:10}
     }
     const stub={scene:new Scene(),uniforms,part:()=>new Mesh()} as unknown as Stage
-    this.singer=new Singer(stub)
-    this.mesh=this.singer.mesh
+    // The body is the one in the picture: no second one has to be made.
+    this.singer=only({},()=>new Singer(stub))
+    this.mesh=this.singer.mesh;this.mesh.geometry=body
     this.mesh.removeFromParent()
     const m=this.mesh.material as ShaderMaterial
     m.uniforms.sill=this.sill;m.uniforms.level=this.level;m.uniforms.shown=this.show

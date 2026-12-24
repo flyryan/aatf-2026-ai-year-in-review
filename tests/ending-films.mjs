@@ -56,15 +56,6 @@ test('the credits name what the licences ask for, and every logged recording',as
   assert.deepEqual(missing,[],'run python3 art/ending/films/recordings.py')
 })
 
-test('the one long piece of preparation waits for a calm moment of the pool, and for nothing that stands still',async()=>{
-  const {calm}=await load('/src/ending/films/clock.ts'),{at}=await load('/src/ending/timing.ts'),{beats}=await load('/src/ending/pool/clock.ts')
-  const run=(from,rate)=>{let ms=0;const now={value:100+at.pool+from},steps=calm(now,()=>ms);while(!steps.next().done){ms+=1000/rate;now.value+=1/rate}return now.value-100-at.pool}
-  assert.ok(beats.whole-.3>beats.plan+.4)
-  for(const rate of [30,60,120])for(const from of [beats.under-1.5,beats.under,beats.plan]){const t=run(from,rate);assert.ok(t>=beats.plan+.4-1e-6&&t<beats.plan+.5,from+' at '+rate)}
-  assert.equal(run(beats.whole,60),beats.whole)
-  let ms=0,n=0;const still=calm({value:100+at.pool+beats.under},()=>ms);while(!still.next().done){ms+=16;assert.ok(++n<20)}
-})
-
 test('both pages are laid out for a wide picture and an upright one, and what works on them stays on them',async()=>{
   const {layouts,measure,raised,townPage}=await load('/src/ending/films/layout.ts'),{head}=await load('/src/ending/films/scored.ts'),{heard,windows,fold,scene,town}=await load('/src/ending/films/clock.ts')
   const inside=([x,y,w,h],[W,H],top=0)=>x>=-1&&y>=-top-1&&x+w<=W+1&&y+h<=H+1
@@ -116,4 +107,55 @@ test('pieces that are drawn together stand where each of them stands',async()=>{
   house.visible=false;bundle.lay();assert.equal(at(colour,4).length(),0);assert.ok(at(colour,1).length()>1&&colour.visible)
   pieces[0].visible=false;bundle.lay();assert.ok(!colour.visible&&shade.visible);house.visible=true;bundle.lay();assert.ok(at(colour,4).length()>1)
   bundle.dispose()
+})
+
+// Two scenes, part by part: the same lists, to the last number.
+const alike=(a,b,what)=>{
+  const all=s=>{const l=[];s.traverse(o=>{if(o.geometry)l.push(o)});return l},x=all(a),y=all(b);assert.equal(x.length,y.length,what)
+  x.forEach((o,i)=>{
+    const g=o.geometry,h=y[i].geometry,name=what+' '+i;assert.deepEqual(Object.keys(g.attributes).sort(),Object.keys(h.attributes).sort(),name)
+    for(const k of [...Object.keys(g.attributes),'index']){
+      const p=k==='index'?g.index:g.attributes[k],q=k==='index'?h.index:h.attributes[k]
+      if(!p&&!q)continue
+      assert.equal(p.array.constructor,q.array.constructor,name+' '+k);assert.equal(p.itemSize,q.itemSize);assert.equal(p.array.length,q.array.length,name+' '+k)
+      assert(p.array.every((v,j)=>Object.is(v,q.array[j])),name+' '+k)
+    }
+    assert.deepEqual(g.boundingSphere,h.boundingSphere,name)
+  })
+}
+const three=()=>load('three')
+async function stage(part){
+  const {Scene,Mesh}=await three(),scene=new Scene()
+  return {scene,uniforms:{},part:(b,parent=scene)=>{const m=new Mesh();parent.add(m);part(b,m);return m}}
+}
+test('sets whose strokes are only noted at first come out as Astra’s own code draws them',async()=>{
+  const {noted,carry,whole}=await load('/src/ending/films/strokes.ts'),{Build}=await load('/src/astra/build.ts'),{town,viaduct}=await load('/src/astra/town.ts'),before=Object.getOwnPropertyDescriptors(Build.prototype)
+  const makers=[]
+  for(const [file,name] of [['mallet','Mallet'],['carillon','Carillon'],['express','Express'],['keys','Keyboard'],['harp','Harp']])makers.push([name,(await load('/src/astra/'+file+'.ts'))[name]])
+  const {harbour}=await load('/src/astra/launch.ts')
+  const run=async slowly=>{
+    const drawn=[],s=await stage((b,m)=>{
+      if(!slowly){m.geometry=b.geometry();return}
+      Object.defineProperty(m,'geometry',{configurable:true,get(){const value=whole(b).geometry();Object.defineProperty(m,'geometry',{value,writable:true});return value}});drawn.push([b,m])
+    })
+    const does=slowly?noted:f=>f();let most=0
+    const finish=()=>{for(const [b,m] of drawn.splice(0)){let had;for(const _ of carry(b)){const n=b.xyz.length/3;most=Math.max(most,n-(had??n));had=n}m.geometry}}
+    for(const it of [town(),viaduct()])for(;;){const d=does(()=>it.next());if(d.done)break;s.part(d.value);finish()}
+    for(const [,Set] of makers){does(()=>new Set(s));finish()}
+    does(()=>harbour(s));finish()
+    return [s.scene,most]
+  }
+  const [a]=await run(false),[b,most]=await run(true);alike(a,b,'set')
+  assert(most>6000&&most<12000,'a portion of '+most+' corners');assert.deepEqual(Object.getOwnPropertyDescriptors(Build.prototype),before)
+})
+test('the whale, its stars and its spray are the ones that Astra’s own code makes in one go',async()=>{
+  const {Singer}=await load('/src/astra/singer.ts'),{dress}=await load('/src/ending/films/body.ts'),{singer}=await load('/src/astra/body.ts')
+  const run=async slowly=>{
+    const s=await stage(()=>{}),night={},own=function*(){night.singer=new Singer(s);yield;yield* night.singer.dress(s)}();let body
+    if(slowly){const it=dress(()=>own.next(),()=>night.singer);for(;;){const n=it.next();if(n.done){body=n.value;break}}}
+    for(const _ of own);
+    return [s.scene,night.singer,body]
+  }
+  const [a]=await run(false),[b,whale,body]=await run(true);alike(a,b,'part of the whale')
+  assert.equal(whale.mesh.geometry,body);assert.equal(singer().attributes.position.count,body.attributes.position.count)
 })

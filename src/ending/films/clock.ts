@@ -1,9 +1,7 @@
 import {hits,pitches} from '../../astra/cues.ts'
 import {melody} from '../../astra/score/program.ts'
 import solos from '../../../art/astra/solos.json' with {type:'json'}
-import type {Step} from '../../overture/shaders.ts'
-import {beats as pool} from '../pool/clock.ts'
-import {at,lasts as long} from '../timing.ts'
+import {lasts as long} from '../timing.ts'
 
 // Everything here is in seconds since the station began, on the film's beat of
 // 0.4 s. Astra's film is cut on its own bar lines and always runs at its own
@@ -60,20 +58,3 @@ export const fold={lift:22,flat:22.9,back:23.3,stands:24.6,down:25.2} as const
 // The scene view: we go through the window, the lamp and the paper camera come
 // down, it goes to three more marks and rests on each, and then its picture is ours.
 export const scene={from:25.2,set:26.2,moves:[26.8,28,29.2],takes:.8,become:[30.4,31.6]} as const
-
-// One piece of the preparation takes the time of two frames. While the film is
-// running it waits for a calm moment of the station before: the note about the
-// pool is being read, or its plan. A clock that stands still belongs to a jump or
-// a render job. Nothing waits there. `now` is the clock of the hall, 100 s ahead
-// of the credits.
-const quiet=[[pool.plan+.4,pool.whole-.3]] as const
-export function *calm(now:{readonly value:number},real=()=>performance.now()):Generator<Step>{
-  let seen=NaN,since=0
-  for(;;){
-    const t=now.value-100-at.pool
-    if(t<pool.under-1.6||t>quiet[0][1]||quiet.some(([a,b])=>t>=a&&t<=b))return
-    if(t!==seen){seen=t;since=real()}
-    else if(real()-since>250)return
-    yield 'wait'
-  }
-}

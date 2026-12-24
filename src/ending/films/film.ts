@@ -4,11 +4,13 @@ import {Night} from '../../astra/night.ts'
 import type {Build} from '../../astra/build.ts'
 import {Listening} from '../../astra/listen.ts'
 import {titles} from '../../astra/titles.ts'
-import {assets,sheet,type Paints} from '../../overture/paint.ts'
+import {assets,safari,sheet,type Paints} from '../../overture/paint.ts'
 import {decode,loadCels} from '../../overture/stream.ts'
-import {compile,proof,type Step} from '../../overture/shaders.ts'
+import {compile,proof,type Step,type View} from '../../overture/shaders.ts'
 import {Loan} from './light.ts'
 import {fill} from './fill.ts'
+import {carry,noted,whole} from './strokes.ts'
+import {dress} from './body.ts'
 
 const none=new BufferGeometry()
 const plates=['winter','facades','ornament'] as const
@@ -40,53 +42,72 @@ export class Answer{
   private last=NaN
   private pace=0
   private gone=false
+  // The body of its whale, for the one that swims out of the picture.
+  body!:BufferGeometry
   private small='';
-  *prepare(r:WebGLRenderer,{desk,city}:Art,calm:()=>Generator<Step>):Generator<Step>{
+  *prepare(r:WebGLRenderer,{desk,city}:Art):Generator<Step>{
     // Nothing on it is see-through, so this changes no value and saves a pass.
     this.painted.generateMipmaps=false;this.painted.minFilter=LinearFilter;this.painted.premultiplyAlpha=true
     // Safari unpacks a picture when it is first drawn, which takes the time of
-    // several frames. These four are unpacked now, away from the page.
+    // several frames. These four are unpacked now, away from the page. It has dropped
+    // what it unpacked while they were loaded, so there each is asked for once more.
     const paints={...desk} as unknown as Record<string,HTMLImageElement|ImageBitmap>
     for(const name of ['head','tail','torso','studio'] as const){
       let done=false
-      unpack(desk[name]).then(b=>{if(this.gone)return b.close();this.unpacked.push(b);paints[name]=b;done=true},()=>{done=true})
+      ;(safari?desk[name].decode().catch(()=>{}):Promise.resolve()).then(()=>unpack(desk[name])).then(b=>{if(this.gone)return b.close();this.unpacked.push(b);paints[name]=b;done=true},()=>{done=true})
       while(!done)yield 'wait'
     }
     this.room=new Listening(paints as unknown as Paints)
     const loan=new Loan(r),night=this.night=loan.use(g=>new Night(g,city.winter,city.facades,city.ornament))
     loan.back(night.renderer)
-    const to=this.to
+    // At first it draws its passes one at a time, each in a step of its own.
+    const to=this.to;let pass=0,turn:number|undefined
     // It draws through the hall's renderer, and its last pass into our texture.
     ;(night as unknown as {renderer:unknown}).renderer={info:{reset(){}},setSize(){},capabilities:r.capabilities,
-      setRenderTarget:(t:WebGLRenderTarget|null)=>r.setRenderTarget(t??to),render:(s:Scene,c:Camera)=>r.render(s,c)}
+      setRenderTarget:(t:WebGLRenderTarget|null)=>r.setRenderTarget(t??to),render:(s:Scene,c:Camera)=>{if(turn===undefined||turn===pass)r.render(s,c);pass++}}
     yield 'work'
     for(const t of (night as unknown as {plates:Texture[]}).plates)if(t.image instanceof HTMLImageElement)yield* fill(r,t)
-    // Its sets are drawn up by its own code, one building at a time. What the
-    // card needs of each comes afterwards, in steps of its own, unless that code
-    // looks at it first.
-    const drawn:Mesh[]=[],open=night as unknown as {part:Night['part'],paint:ShaderMaterial}
+    // Its sets are drawn up by its own code, one building at a time. That code only
+    // notes the strokes. They are drawn afterwards, a portion a step, and what the card
+    // needs of each has a step of its own, unless that code looks at it first.
+    const drawn:[Mesh,Build][]=[],open=night as unknown as {part:Night['part'],paint:ShaderMaterial,current?:unknown,singer:unknown}
     open.part=(b:Build,parent=night.scene)=>{
       const m=new Mesh(none,open.paint),as={configurable:true,enumerable:true}
-      Object.defineProperty(m,'geometry',{...as,get(){const value=b.geometry();Object.defineProperty(m,'geometry',{...as,writable:true,value});return value}})
-      parent.add(m);drawn.push(m);return m
+      Object.defineProperty(m,'geometry',{...as,get(){const value=whole(b).geometry();Object.defineProperty(m,'geometry',{...as,writable:true,value});return value}})
+      parent.add(m);drawn.push([m,b]);return m
     }
+    const next=()=>night.build()
     try{
-      const has=night as unknown as {current?:unknown,singer?:unknown}
-      for(let more=true;more;){
-        // The whale comes next. It is one piece of about 30 ms and can't be divided.
-        if(has.current&&!has.singer)yield* calm()
-        more=night.build();yield 'work'
-        for(let next=drawn.shift();next;next=drawn.shift())if(next.geometry.index)yield 'work'
+      while(!open.current){
+        noted(next);yield 'work'
+        for(let one=drawn[0];one;drawn.shift(),one=drawn[0]){yield* carry(one[1]);if(one[0].geometry.index)yield 'work'}
       }
     // Somebody has jumped on: what is not drawn up yet never has to be.
-    }finally{for(const m of drawn)Object.defineProperty(m,'geometry',{writable:true,value:none})}
-    const views=night.views
+    }finally{for(const [m] of drawn)Object.defineProperty(m,'geometry',{writable:true,value:none})}
+    this.body=yield* dress(next,()=>open.singer)
+    while(next())yield 'work'
+    // Its last pass goes to the screen in the film and into our texture here, which
+    // takes another shader.
+    const views=night.views.map(([scene,camera,at,without]):View=>[scene,camera,at??to,without])
     night.resize(48,27);to.setSize(48,27)
     yield* compile(r,views);yield* proof(r,views)
     // Three.js settles the order of see-through parts at their first draw. This
     // is the order the film itself has.
-    for(const t of [10.41,32.45,35.75,46.82]){night.render(t,48,27);r.setRenderTarget(null);yield 'work'}
-    this.desk.canvas.width=480;this.desk.canvas.height=270
+    for(const t of [10.41,32.45,35.75,46.82]){
+      night.prepare(t,48,27);yield 'work'
+      for(turn=0;;turn++){pass=0;night.render(t,48,27);r.setRenderTarget(null);yield 'work';if(turn>=pass-1)break}
+    }
+    turn=undefined
+    // Chrome sends a painting to the card when a canvas that it was drawn on is read, and
+    // keeps the size it was drawn in first. So each is drawn once where the film has it.
+    // Safari would only have more to paint before it can send the first picture.
+    const c=this.desk,{canvas}=c,real=c.drawImage as (...a:unknown[])=>void;canvas.width=480;canvas.height=270
+    if(!safari)try{
+      for(let n=0,all=1;n<all;n++){
+        let i=0;c.drawImage=(...a:unknown[])=>{if(i++===n)real.apply(c,a)}
+        this.paint(0,480,270);all=i;real.call(c,canvas,0,0,1,1,0,0,1,1);yield 'work'
+      }
+    }finally{delete (c as Partial<typeof c>).drawImage}
     this.paint(0,480,270);this.ahead=0;yield 'work'
     for(const till=performance.now()+20;performance.now()<till;)yield 'wait'
   }

@@ -15,6 +15,7 @@ import type {Step} from '../../overture/shaders.ts'
 import {fold,town as when} from './clock.ts'
 import {through} from './layout.ts'
 import {Folding} from '../../breakdown/sheets/fold.ts'
+import {skins,stand} from '../../breakdown/sheets/skin.ts'
 import {desk,sheet,unit,type V3} from './place.ts'
 import {Gear,lampAt,lit} from './gear.ts'
 import {shot} from './marks.ts'
@@ -83,8 +84,9 @@ export class Town{
     const plate=document.createElement('canvas');plate.width=plate.height=2
     // Its parts are folded for a renderer on the same card. This hall draws them.
     const blank=document.createElement('canvas');blank.width=blank.height=4
+    const verse=written();yield 'work'
     const loan=this.loan=new Loan(renderer)
-    const stage=this.stage=loan.use(g=>new Stage(renderer.domElement,g,{desk:blank as unknown as HTMLImageElement,...art},plate,written(),false))
+    const stage=this.stage=loan.use(g=>new Stage(renderer.domElement,g,{desk:blank as unknown as HTMLImageElement,...art},plate,verse,false))
     renderer.resetState()
     this.inner=stage as unknown as Inner
     yield 'work'
@@ -96,7 +98,11 @@ export class Town{
     const {root}=this
     root.matrixAutoUpdate=false;root.matrix.copy(desk)
     for(const o of [...stage.scene.children])if(o!==stage.backdrop&&o!==stage.desk)root.add(o)
-    this.gear=new Gear(stage.inks);root.add(this.gear.root);yield 'work'
+    this.gear=new Gear();root.add(this.gear.root);yield* this.gear.build(stage.inks);yield 'work'
+    // Code that runs for the first time is slow. The folding house is mostly these two,
+    // so they run once by themselves before it, and then it takes half as long.
+    const once=stand(stage.inks,'home');yield 'work'
+    skins('home',once);yield 'work'
     this.house=new Folding(stage.inks,'home');this.house.root.visible=false;root.add(this.house.root);yield 'work'
     root.traverse(o=>{
       const shade=o.layers.isEnabled(1),wood=o.layers.isEnabled(2)
