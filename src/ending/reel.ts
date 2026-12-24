@@ -4,6 +4,7 @@ import {start,landing,duration,ends,at,stations,type StationId} from './timing.t
 import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
 import {loadCels,decode} from '../overture/stream.ts'
 import {Credits,type Visit} from './credits.ts'
+import {begin,some} from './steps.ts'
 import './sheet.css'
 
 const master=typeof location!=='undefined'&&new URLSearchParams(location.search).has('capture')
@@ -115,11 +116,11 @@ export class Ending{
     const t=time-start
     if(t<0)this.december.prepareNext(time)
     if(master)return
-    if(t<-14){this.release();return}
+    if(t<-begin){this.release();return}
     void this.open()
-    if(this.warming){if(this.warming.next().done)this.warming=undefined;return}
+    if(this.warming)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
     // The film's own last scenes come first. The landing has time to spare.
-    if(t>1&&this.until==='credits')this.reel.step(t-landing)
+    else if(t>1&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
   }
   frameAt(time:number,low=false){
     if(this.away===time)return
