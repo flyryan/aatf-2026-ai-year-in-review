@@ -100,7 +100,7 @@ test('whoever jumps right after the start sees the finished walls',async()=>{
   for(const t of [20.6,21.2,21.9]){
     const s=await build();picture(s,t,shapes[1])
     const heights=JSON.stringify(seen).match(/"(clayAt|filmAt)":-?[\d.e+]+/g)
-    assert.ok(heights?.length>=2&&heights.every(x=>x.endsWith(':-30')),t+': '+heights)
+    assert.ok(heights?.length>=2&&heights.every(x=>+x.split(':')[1]<=-30),t+': '+heights)
     s.dispose()
   }
 })

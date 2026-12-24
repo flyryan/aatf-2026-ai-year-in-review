@@ -245,7 +245,7 @@ export class Flight{
     // Two rings of light run ahead of us and finish the walls. They are set for
     // every picture, because a viewer can jump to any of them.
     this.state.clayAt.value=t<beats.clay-.2?1e6:travel(t,[[17.2,40],[17.4,26],[18.3,0],[18.9,-30]])
-    this.state.filmAt.value=t<18.1?1e6:travel(t,[[18.1,40],[18.3,26],[19.45,0],[19.95,-30]])
+    this.state.filmAt.value=t<18.1?1e6:travel(t,[[18.1,40],[18.3,26],[19.45,0],[19.95,-30]])-60*smooth(19.95,20.3,t)
     if(tf<29)this.travel(t,tf,given)
     else if(tf<open){
       r.setRenderTarget(this.main);library.portal.draw(r,tf,w,h);r.setRenderTarget(null)

@@ -267,7 +267,12 @@ class Pool implements Station{
       p.root.rotation.set(.13*(1-up),turn,.010*Math.sin(t*.8+i)*sat(e))
       const dim=shine[i]*(1-.7*smooth(11.6,12.8,t)),show=e>0&&back<1&&(i===last||t<5.8)
       p.root.scale.setScalar(small)
-      p.set({lit:show?(.3+.75*smooth(.1,1.1,e))*dim:0,edge:.5*smooth(0,.8,e),show:show?1:0})
+      // Its mirror image rises while it sinks. Upright that fills the floor, so its light goes out on the way.
+      const left=show?1-(phone?smooth(.2,.92,back):0):0
+      const glass=(p.root.children[0] as T.Mesh).material as T.ShaderMaterial
+      glass.transparent=left<1;glass.blending=left<1?T.CustomBlending:T.NoBlending
+      glass.blendSrc=T.OneFactor;glass.blendDst=T.OneMinusSrcAlphaFactor
+      p.set({lit:(.3+.75*smooth(.1,1.1,e))*dim*left,edge:.5*smooth(0,.8,e),show:left})
       // Only where the eye has time for it: at the first and at the last.
       const seen=i===last?smooth(phone?5.25:5,phone?5.45:5.2,t):i?0:smooth(.2,.5,t)*(1-smooth(2.6,2.85,t))
       name.set(show&&seen>0?1:0,seen*dim);name.root.visible=seen>0

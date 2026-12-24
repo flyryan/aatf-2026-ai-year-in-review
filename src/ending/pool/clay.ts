@@ -36,7 +36,18 @@ export function teach(world:T.Scene,u:ReturnType<typeof stateUniforms>){
       void main(){if(high<filmAt-1.)discard;painted();gl_FragColor.a*=keep;}`:`
       void main(){
         // The pool is flat. The light runs across it from the rim, or all of it would flash at once.
-        float r=length(chart),d=high-filmAt-12.*(1.-min(r,1.));
+        // The shaft gets narrower all the way down, so the same sweep reaches its bottom.
+        float r=length(chart),d=.1*high-filmAt-12.*(1.-min(r,1.));
+        // The glow at the bottom has no plain version. It is there, with the end of the shaft
+        // around it, before the card in front of it goes.
+        float lit=1.-smoothstep(-5.,0.,filmAt);
+        d=max(d,mix(d,3.,lit*smoothstep(.5,.75,polar.y)));
+        if(polar.y>1.){
+          if(lit<=0.)discard;
+          painted();
+          gl_FragColor=min(gl_FragColor,1.)*keep*lit;gl_FragColor.rgb*=mix(vec3(.80,.48,.24),vec3(1.),keep*keep*keep);
+          return;
+        }
         painted();
         vec4 done=gl_FragColor;
         if(high<clayAt)discard;
