@@ -7,7 +7,8 @@ import {acting,posing} from './acting.ts'
 import {ramp} from './clock.ts'
 import {mix} from '../stage/math.ts'
 import {ahead} from '../overture/plates.ts'
-import {room,posed} from './room.ts'
+import {room,posed,seated} from './room.ts'
+import {out} from './reach.ts'
 import {sheet,caption,byline} from './words.ts'
 import {Pace} from './pace.ts'
 import {approach,greet} from './opening.ts'
@@ -47,6 +48,12 @@ export function studio(g:C,art:Art,b:number,{view:v,frame,shot}:ReturnType<typeo
     if(shot.who==='string'){
       const [x,y]=posed(pose)
       v.beat=b;v.thread=[(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]
+    }
+    if(shot.who==='offer'){
+      // His left arm comes out over the town, which draws it.
+      pose.reach=out(b);if(!paper||!early)pose.flat=frame.duck??0
+      const at=seated(pose)
+      if(pose.flat===undefined)v.arm={b,seat:(p,q)=>{const [x,y]=at(p,q);return [(x-frame.x)/frame.width*2,-(y-frame.y)/(frame.width*shape)*2]}}
     }
     room(g,art,frame,t,pose,0,low,early&&shot.id==='land'?b:undefined)
   }
@@ -141,7 +148,7 @@ export class Opus{
     const frame=paper||shot.who?framing:view(0,w/h).frame
     Object.assign(v,this.view)
     if(paper){stage.ready();stage.glider.early=w/h<1.2?'upright':'wide';stage.pose(b,low)}
-    v.thread=undefined;v.beat=undefined
+    v.thread=undefined;v.beat=undefined;v.arm=undefined
     const next=paper?stage.arrival:undefined
     if(next){
       const k=1-next.plain,l=v.look

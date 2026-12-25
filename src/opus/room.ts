@@ -6,11 +6,15 @@ import {rand} from '../stage/math.ts'
 import {type Art} from './art.ts'
 import {life} from './opening.ts'
 import {bust,type Head} from './bust.ts'
+import {flat,type Seat} from './reach.ts'
 import {emptied} from '../overture/kept.ts'
 
 // Skunky at his desk, on the opening's drawing grid, with the pose from
 // June: elbows down, cheeks in both paws, watching something small.
-export type Pose={x:number,y:number,turn:number,breath:number,tail:number,gaze:Gaze,warm:number,cool:number,cel?:Cel,lids?:number,lean?:number,head?:Head}
+export type Pose={x:number,y:number,turn:number,breath:number,tail:number,gaze:Gaze,warm:number,cool:number,cel?:Cel,lids?:number,lean?:number,head?:Head,
+  // How far he holds the pencil out. The town draws that arm. Without the
+  // town it is drawn here, and this says how far he has ducked.
+  reach?:number,flat?:number}
 export type Cel='awe'|'string'|'offer'
 export type Frame={x:number,y:number,width:number,desk?:boolean,duck?:number}
 const shoulder='M116 381 L1250 516 L1280 -197 L132 -197Z'
@@ -70,6 +74,14 @@ export function posed(p:Pose):[number,number]{
   const {pivot:[a,b]}=cels.string,c=Math.cos(p.turn),s=Math.sin(p.turn),dx=pinch[0]-a,dy=pinch[1]-b
   return [a+c*dx-s*dy+p.x,b+s*dx+c*dy+p.y]
 }
+// Where a place in one of the drawings ends up, in fractions of the drawing.
+export function seated(p:Pose):Seat{
+  const k=cels[p.cel!],[a,b]=k.pivot,c=Math.cos(p.turn),s=Math.sin(p.turn)
+  return (u,v)=>{
+    const dx=(k.x+u*k.size-a)*(1-.0025*p.breath),dy=(k.y+v*k.size-b)*(1+.005*p.breath)
+    return [a+p.x+c*dx-s*dy,b+p.y+s*dx+c*dy]
+  }
+}
 const ledge=(x:number)=>381+(x-116)*.119
 function cel(c:C,a:Art,p:Pose){
   // The page hides the rest of his sleeves, until the camera goes under it.
@@ -95,6 +107,19 @@ function cel(c:C,a:Art,p:Pose){
     // The lids come down over the open eyes like a blind.
     const [sx,sw,sh,u,v,uw,vh]=shut[p.cel!],down=p.lids>.97?1:.24+.5*p.lids
     c.drawImage(source(a.blink),sx,0,sw,sh*down,k.x-k.pivot[0]+u*k.size,k.y-k.pivot[1]+v*k.size,uw*k.size,vh*k.size*down)
+  }
+  if(p.reach!==undefined){
+    // The paw shades his chest while it is close to it.
+    const near=p.flat!==undefined?0:1-p.reach
+    if(near>.01){c.globalAlpha=near;spot(c,k.x-k.pivot[0]+.595*k.size,k.y-k.pivot[1]+.785*k.size,.13*k.size,.07*k.size,'#1a0f1c8c','#1a0f1c00');c.globalAlpha=1}
+    if(p.flat!==undefined){
+      // Over the edge of the desk, and behind it once he ducks.
+      const low=Math.max(0,45-p.flat);c.restore();c.save()
+      c.clip(new Path2D(`M-400 -900H1700V${ledge(1700)+low}L-400 ${ledge(-400)+low}Z`))
+      c.translate(k.pivot[0]+p.x,k.pivot[1]+p.y);c.rotate(p.turn);c.scale(1-.0025*p.breath,1+.005*p.breath)
+      const arm=a['offer-arm'],image=source(arm),{naturalWidth:W,naturalHeight:H}=arm
+      flat((sx,sy,sw,sh,u,v,w,h)=>c.drawImage(image,sx*W,sy*H,sw*W,sh*H,k.x-k.pivot[0]+u*k.size,k.y-k.pivot[1]+v*k.size,w*k.size,h*k.size))
+    }
   }
   c.restore()
 }

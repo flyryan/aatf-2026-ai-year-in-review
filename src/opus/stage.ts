@@ -18,8 +18,11 @@ import {Lens,type Look} from './lens.ts'
 import {away,bump,ramp,snap,track} from './clock.ts'
 import {depot,leaves,poem,railAt,ride} from './berth.ts'
 import {Arrival,type Next} from './arrival.ts'
+import {Reach,type Seat} from './reach.ts'
 
 export type View={eye:Vector3,at:Vector3,fov:number,roll:number,look:Look,plate:number,wood?:boolean,pencil?:boolean,thread?:[number,number],beat?:number,
+  // The arm he holds out: the moment, and where he sits in the picture.
+  arm?:{b:number,seat:Seat},
   // For the room. A piece of a larger picture: its size, then where the piece
   // is. Nothing but the paper. A second look at a moment already drawn.
   piece?:[number,number,number,number,number,number],bare?:boolean,again?:boolean,dim?:number}
@@ -87,6 +90,7 @@ export class Stage{
   private water!:Paper
   strips!:Mesh[]
   private weather!:Weather
+  private reach?:Reach
   glider!:Glider
   private pencil!:Group
   private wood!:Paper
@@ -258,6 +262,7 @@ export class Stage{
     yield
     const drops=ink.plain();drops.uniforms.power.value=.36
     this.weather=new Weather(drops);this.weather.drops.layers.enable(3);this.add(this.weather.drops,false);this.add(this.weather.flakes,false)
+    if(art['offer-arm']){this.reach=new Reach(u,art['offer-arm'],aniso);this.textures.push(this.reach.texture);this.scene.add(this.reach.root)}
     const atlas=(name:string)=>{const t=own(name);t.wrapS=t.wrapT=ClampToEdgeWrapping;return t}
     this.downpour=new Downpour(atlas('writing-rain'));this.scene.add(this.downpour.mesh)
     const hero=atlas('writing-hero')
@@ -514,6 +519,7 @@ export class Stage{
     if(this.someone.mesh.visible&&!v.again)this.someone.stand([this.runner.x,this.runner.y,this.runner.z],this.stature,v.eye,-1)
     // Out of the shot, it takes its shadow along.
     this.pencil.visible&&=v.pencil!==false
+    if(this.reach){this.reach.root.visible=!!v.arm&&!v.bare;if(v.arm)this.reach.pose(c,v.arm.b,v.arm.seat,Math.abs(v.plate))}
     if(!v.again)this.shade()
     this.backdrop.visible=true;this.desk.visible=!v.bare;this.backdrop.material.uniforms.dim.value=v.bare?0:v.dim??1
     this.painted.value=v.wood?0:1;this.lensSize.value.set(lens.stage.width,lens.stage.height)
@@ -536,15 +542,17 @@ export class Stage{
     for(const [layer,o,density] of [[2,this.pencil,this.lands],[3,this.weather.drops,.4]] as [number,Object3D,number][])if(o.visible&&density>0){
       this.sun.layers.set(layer);this.cast.uniforms.density.value=density;r.render(scene,this.sun)
     }
-    r.autoClear=true;this.sun.layers.set(1);this.cast.uniforms.density.value=1
+    this.sun.layers.set(1);this.cast.uniforms.density.value=1
     scene.overrideMaterial=null
+    if(this.reach?.casts)r.render(this.reach.shade,this.sun)
+    r.autoClear=true
   }
   // Everything the first frame would otherwise stop for.
   *warm():Generator<Step>{
     const {renderer:r,cast}=this,scans=this.decode(),room='chosen' in this.u
     const shade=(o:Mesh):Part=>{o.layers.enableAll();return [new Scene().add(o),this.sun,this.shadow]}
     const views:Part[]=[[this.scene,this.camera,this.lens.stage],shade(new Mesh(this.sheets[1].geometry,cast)),
-      shade(new InstancedMesh(this.weather.drops.geometry,cast,1)),...this.lens.views]
+      shade(new InstancedMesh(this.weather.drops.geometry,cast,1)),...this.reach?[[this.reach.shade,this.sun,this.shadow] as Part]:[],...this.lens.views]
     // The scans come in while the browser compiles.
     for(const step of compile(r,views)){if(step==='wait')scans.next();yield step}
     yield* scans
@@ -565,7 +573,7 @@ export class Stage{
       const scan=t.image
       if(!(scan instanceof HTMLImageElement))continue
       let bitmap:ImageBitmap|undefined|null
-      picture(scan,{imageOrientation:'flipY'}).then(b=>{bitmap=b},()=>{bitmap=null})
+      picture(scan,{imageOrientation:'flipY',...t.premultiplyAlpha?{premultiplyAlpha:'premultiply'} as const:{}}).then(b=>{bitmap=b},()=>{bitmap=null})
       while(bitmap===undefined)yield 'wait'
       if(bitmap){t.source=new Source(bitmap);t.flipY=false;t.needsUpdate=true}
       r.initTexture(t);bitmap?.close();yield 'work'
@@ -580,6 +588,7 @@ export class Stage{
     for(const m of materials)m.dispose()
     for(const t of [...this.textures,this.verse,this.plate,this.u.fibre.value])t.dispose()
     this.cast.dispose();this.shadow.dispose();this.shadow.depthTexture?.dispose()
+    this.reach?.dispose()
     this.lens.dispose();this.renderer.forceContextLoss();this.renderer.dispose()
   }
 }
