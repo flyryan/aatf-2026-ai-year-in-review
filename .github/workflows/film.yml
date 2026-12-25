@@ -13,6 +13,29 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # The tests and the finished film are checked side by side. Publishing waits for both.
+  test:
+    name: Run the tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies and verify the media tools
+        run: |
+          npm ci
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
+          google-chrome --version
+      - run: npm test
+
   check:
     name: Check the film
     runs-on: ubuntu-24.04
@@ -33,7 +56,6 @@ jobs:
             sudo apt-get -qq install -y --no-install-recommends ffmpeg
           fi
           google-chrome --version
-      - run: npm test
       - run: npm run review:site
       - name: Check the offline film in Chrome
         run: node tools/check-film.mjs
@@ -53,7 +75,7 @@ jobs:
   publish:
     name: Publish to 2026.aatf.ai
     if: github.repository == 'flyryan/2026-ai-year-in-review' && github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: check
+    needs: [test, check]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
