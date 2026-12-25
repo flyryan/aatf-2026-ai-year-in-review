@@ -4,6 +4,7 @@ import {acting,skip} from './performance.ts'
 import {chest,writingArm} from '../overture/arms.ts'
 import {drawTumbler} from '../overture/tumbler.ts'
 import {rand,sat} from '../stage/math.ts'
+import {whole} from '../stage/whole.ts'
 import {rim} from './hand.ts'
 import {span,rise,height,lights,reflect} from './catch.ts'
 import {aperture,glassWindow,studio} from './home.ts'
@@ -244,6 +245,11 @@ export class Listening{
       r.clearRect(0,0,r.canvas.width,r.canvas.height)
       r.drawImage(c.canvas,mat.e-100*q,mat.f-30*q,200*q,240*q,0,0,390,468)
     }
+    // Reading the picture for the glass makes a graphics card begin anew, and the
+    // edge of what it then paints showed as a line. This removes the line; edges in
+    // the glass and under it, the golden drop and the glint on his nose can round
+    // differently by 1 step out of 255.
+    whole(c)
     drawTumbler(c,rt,visible?r.canvas:null,low,undefined,false)
     if(city&&out)glassCity(c,city,1-ease(50.41,51.7,rt),extent)
     const playing=out?rt>=hits.return[0]&&rt<hits.nose[0]:rt>=hits.reply[0]&&rt<hits.reply[4]+.4
