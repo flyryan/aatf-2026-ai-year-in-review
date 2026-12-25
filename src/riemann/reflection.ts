@@ -2,6 +2,7 @@ import {type C,ease,TAU,paint,pulse,tint,mix,oval,spot} from '../overture/paint.
 import {rand} from '../stage/math.ts'
 import {dissolve,halo,line,sparkle,track} from './light.ts'
 import {type Paper,type Pose,unit,fold} from './origami.ts'
+import {whole} from '../stage/whole.ts'
 
 export function eyes(t:number){
   // The closer eye leads the more distant one by just under two frames.
@@ -22,57 +23,61 @@ export function reflex(id:Paper,t:number):Pose{
   const heading=unit([-.481*Math.sin(a),-.404*Math.cos(2*a+.81*id),-.35*Math.cos(a)])
   return {at:pos,heading,roll:.26+.38*Math.cos(a*.887),size:(.319+.072*id)*collapse}
 }
-function reflected(c:C,t:number){
+// Two trails, and the bird on each.
+function mirrored(c:C,t:number,draw:()=>void){
   const inView=ease(63.48,65.85,t)
   if(inView<=.001)return
-  c.save()
   c.scale(.0081,.0079)
-  dissolve(c,inView,()=>{
-    for(const id of [0,1] as const){
-      c.save();c.globalCompositeOperation='screen'
-      for(let i=1;i<47;i++){
-        const a=reflex(id,t-i*.019).at,b=reflex(id,t-(i-1)*.019).at
-        dissolve(c,(1-i/47)*.81,()=>{
-          const r=430/a[2],s=430/b[2]
-          line(c,[a[0]*r,a[1]*r],[b[0]*s,b[1]*s],1.74,id?'#ffd893':'#ffface')
-          halo(c,a[0]*r,a[1]*r,5.6,5.6,id?'rose':'gold')
-        })
-      }
-      c.restore()
-      const p=reflex(id,t)
-      if(p.size>.001)fold(c,p,t*11+id,.43,id,107)
-    }
-  })
-  c.restore()
+  dissolve(c,inView,draw)
 }
+const reflected=([0,1] as const).flatMap(id=>[(c:C,t:number)=>mirrored(c,t,()=>{
+  c.globalCompositeOperation='screen'
+  for(let i=1;i<47;i++){
+    const a=reflex(id,t-i*.019).at,b=reflex(id,t-(i-1)*.019).at
+    dissolve(c,(1-i/47)*.81,()=>{
+      const r=430/a[2],s=430/b[2]
+      line(c,[a[0]*r,a[1]*r],[b[0]*s,b[1]*s],1.74,id?'#ffd893':'#ffface')
+      halo(c,a[0]*r,a[1]*r,5.6,5.6,id?'rose':'gold')
+    })
+  }
+}),(c:C,t:number)=>mirrored(c,t,()=>{
+  const p=reflex(id,t)
+  if(p.size>.001)fold(c,p,t*11+id,.43,id,107)
+})])
 
 // Work in units of one iris. This keeps the cornea, star field and the
 // reflections sharp as they grow from a few pixels to a full frame.
-function iris(c:C,t:number,near:boolean){
-  const air=ease(64.24,67.41,t)
+function iris(c:C){
   const g=c.createRadialGradient(-.021,-.03,.1,0,0,.971)
   for(const [a,col] of [[0,'#191017'],[.49,'#1c0d14'],[.83,'#703218'],[.96,'#3e130b'],[1,'#130e0f']] as const)g.addColorStop(a,col)
   oval(c,0,0,1,1,g,0,.019,'#140e0c')
-  c.save()
   const bull=c.createLinearGradient(0,-1,0,1)
   bull.addColorStop(0,'#520e0c00')
   bull.addColorStop(.64,'#e7791e1a')
   bull.addColorStop(.88,'#ff9e36ab')
   bull.addColorStop(1,'#f7c15a68')
   oval(c,0,0,.898,.9,bull)
-  const light=air+.105
+}
+// Fifty at a time: all of them together would fill more than one pass (see faceLight).
+const rays=[0,50,100,150,200].map(from=>(c:C,t:number)=>{
+  const air=ease(64.24,67.41,t)
   dissolve(c,.24+.56*air,()=>{
-    for(const f of field){
+    for(const f of field.slice(from,from+50)){
       const x=Math.cos(f.angle),y=Math.sin(f.angle)
       dissolve(c,f.a,()=>line(c,[x*f.r,y*f.r],[x*f.outer,y*f.outer],f.width,f.kind))
     }
   })
-  const pupil=.573+air*.061-.043*pulse(t,67.5,.43)
+})
+function pupil(c:C,t:number){
+  const air=ease(64.24,67.41,t),size=.573+air*.061-.043*pulse(t,67.5,.43)
   const dark=tint(c,0,-.9,0,.78,'#110c0d','#0a090c','#080810','#0d101a','#130d13')
-  oval(c,-.046,-.026,pupil,pupil,dark,0,.015,'#100b0d')
+  oval(c,-.046,-.026,size,size,dark,0,.015,'#100b0d')
   spot(c,.35,.619,.158,.233,'#fdcc7082','#ff91302d','#ff6d2000')
   oval(c,.33,.581,.095,.148,'#ffdf7155',.489)
-  c.save();c.globalCompositeOperation='screen'
+}
+function stars(c:C,t:number){
+  const air=ease(64.24,67.41,t)
+  c.globalCompositeOperation='screen'
   dissolve(c,.029+.392*air,()=>{
     halo(c,.052,.156,.785,.482,'cyan')
     halo(c,-.28,.12,.36,.231)
@@ -83,8 +88,9 @@ function iris(c:C,t:number,near:boolean){
       if(i%3===0)sparkle(c,x,y,s)
     }
   })
-  c.restore()
-  if(near)reflected(c,t)
+}
+function shine(c:C,t:number){
+  const light=ease(64.24,67.41,t)+.105
   const shift=.074*Math.sin(t+.22)
   const glint=tint(c,0,-.86,0,.21,'#ffe5ba54','#ffe5ba1f','#fffcf000')
   oval(c,-.065+shift,-.37,.664,.467,glint,-.14)
@@ -102,7 +108,6 @@ function iris(c:C,t:number,near:boolean){
     halo(c,0,0,.74,.026,'white')
     sparkle(c,0,0,.167)
   })
-  c.restore()
 }
 
 // All paths below are in the full-resolution painting, relative to the
@@ -114,19 +119,23 @@ export function faceLight(c:C,t:number){
   c.scale(801/1750,801/1750)
   c.translate(350,450)
   for(const near of [false,true]){
-    c.save()
     const mask=near?
       'M489 453C434 429 433 318 465 257C492 207 528 199 571 207C632 220 676 317 632 397Q553 414 489 453Z':
       'M86 407C53 311 84 210 136 229C178 244 196 387 151 436Q111 420 86 407Z'
     const path=new Path2D(mask)
-    c.clip(path)
+    c.save();c.clip(path)
     c.fillStyle=near?tint(c,507,210,525,426,'#b4bbc5','#faf8f4','#fffcef','#fffef6'):
       tint(c,105,225,106,380,'#c7c1bf','#fff8ec','#fffdf8')
-    c.fillRect(0,0,750,500)
+    c.fillRect(0,0,750,500);c.restore()
     const cx=near?x:114+24*look,cy=near?y:356+.91*rise
-    c.save();c.translate(cx,cy);c.scale(near?68:45.5,near?91:77.5)
-    iris(c,t,near);c.restore()
-    c.restore()
+    // On a graphics card his eye takes several passes, and each would leave its edge as a thin
+    // line. So every part gets the clip for itself, and between them the pass is made whole.
+    for(const part of [iris,...rays,pupil,stars,...near?reflected:[],shine]){
+      c.save();c.clip(path);c.lineCap=c.lineJoin='round'
+      c.translate(cx,cy);c.scale(near?68:45.5,near?91:77.5)
+      part(c,t);c.restore()
+      whole(c)
+    }
     if(lid<.006)continue
     const close=ease(.015,.77,lid)
     const face=new Path2D(near?
