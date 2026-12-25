@@ -2,8 +2,9 @@ import land from '../june/land.json' with {type:'json'}
 import {type C,type Point,ease,mix,oval,paint,pulse,sheet,spot,tint,type as text,windowed} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {focus} from './finale/stage.ts'
-import {chip,dissolve,line,metal,motes,pen,rand,rule,screw,shine,track} from './crossing/stage.ts'
+import {chip,dissolve,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './crossing/stage.ts'
 import type {Shot} from './art.ts'
+import {whole} from '../stage/whole.ts'
 
 // Use the coastline from the June globe. Ink belongs to the paper, so
 // even at the page turn the equator and the strait meet at the fold.
@@ -97,6 +98,7 @@ function map(c:C,t:number){
     c.shadowColor='#3713087a';c.shadowBlur=lift*12
     paint(c,path,'#4819086e')
     c.restore()
+    whole(c)
   }
   if(dx<-.2){
     c.save()
@@ -174,8 +176,11 @@ function tray(c:C,im:HTMLImageElement,t:number){
 function binder(c:C,t:number,im:HTMLImageElement){
   const leather=tint(c,-276,-168,83,390,'#301720','#944324','#481d16','#672d17')
   c.shadowColor='#1b0b0ac4';c.shadowOffsetY=18;c.shadowBlur=31
-  rule(c,-427,-302,854,617,23,'#341614',4)
+  const board=rule(c,-427,-302,854,617,23,'#341614')
+  whole(c)
+  paint(c,board,null,4,outline)
   c.shadowColor='#0000';c.shadowOffsetY=0;c.shadowBlur=0
+  whole(c)
   rule(c,-427,-306,854,610,19,leather,3)
   rule(c,-416,-295,832,588,14,null,2.8,'#cb8844')
   for(const x of [-1,1]){

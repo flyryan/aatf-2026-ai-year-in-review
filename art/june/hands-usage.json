@@ -1,0 +1,55 @@
+{
+  "totalUSD": 0.323484,
+  "masters": [
+    {
+      "name": "june-hands-scene-c",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false,
+      "sha256": "49123419a9227c093781a3ec2f7af683a8a6f95a2dd3094b52c93911fa223bee",
+      "costUSD": 0.0699765
+    },
+    {
+      "name": "june-hand-left-a",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 1752,
+      "height": 2336,
+      "alpha": true,
+      "sha256": "b7f7da7aa06e40330ec9dba2b327c009cd08fbc48d184889560fe7a351374eee",
+      "costUSD": 0.0656445
+    },
+    {
+      "name": "june-hand-reach-a",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "12ce980335ab81bc3fac492c6a6e375aa0540818ba62fbfc002ba116cb10ed47",
+      "costUSD": 0.059466
+    },
+    {
+      "name": "june-hand-longer-a",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "1fe3eb4fd3c867c043750e7dc589c607ee0dcbd66ecd9378db4a2b48b41e1d91",
+      "costUSD": 0.0617085
+    },
+    {
+      "name": "june-hand-right-b",
+      "model": "google/gemini-nano-banana-3",
+      "provider": "OpenRouter",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true,
+      "sha256": "577b26211709d475d0d940b46ecb480862987d9b4912c9f84ea3fe37af8b0efd",
+      "costUSD": 0.0666885
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import {smooth as ease, mix} from '../stage/math.ts'
+import {painted} from './kept.ts'
 export {ease,mix}
 export type C = CanvasRenderingContext2D
 export type Ink = string | CanvasGradient | CanvasPattern
@@ -113,17 +114,14 @@ export function whole(from:number,size:number,limit:number):[number,number]{
 }
 // Where light is added, multiplied or laid on softly, Safari takes up to forty
 // times as long over a gradient as over a picture of it. Paint each glow once.
-const glows=new Map<string,HTMLCanvasElement>()
+const glows=painted(colors=>{
+  const s=sheet(512,512)
+  spot(s,256,256,256,256,...colors.split('|'))
+  return s.canvas
+})
 export function glow(c:C,x:number,y:number,rx:number,ry:number,...colors:string[]){
-  if(!safari){spot(c,x,y,rx,ry,...colors);return}
-  const kind=colors.join()
-  let picture=glows.get(kind)
-  if(!picture){
-    const s=sheet(512,512)
-    spot(s,256,256,256,256,...colors)
-    glows.set(kind,picture=s.canvas)
-  }
-  c.drawImage(picture,x-rx,y-ry,2*rx,2*ry)
+  if(safari)c.drawImage(glows(colors.join('|')),x-rx,y-ry,2*rx,2*ry)
+  else spot(c,x,y,rx,ry,...colors)
 }
 export function cover(c:C,im:HTMLImageElement|HTMLCanvasElement|ImageBitmap,w:number,h:number,x=.5,y=.5){
   const k=Math.max(w/im.width,h/im.height)

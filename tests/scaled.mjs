@@ -97,3 +97,25 @@ test('Chrome is asked for the whole piece as before, so its pictures stay the sa
   for(const piece of past)within(c,im,...piece)
   assert.deepEqual(c.calls,past.map(piece=>['low',im,...piece]))
 })
+
+// Safari empties every kept picture when its graphics process stops.
+test('Safari paints a glow once, and again after its graphics process has stopped',async()=>{
+  const glow=await load('Apple Computer, Inc.','glow'),ears={},page=globalThis.document
+  globalThis.document={createElement(){
+    const el={addEventListener:(kind,f)=>(ears[kind]??=[]).push(f)}
+    el.getContext=()=>new Proxy({canvas:el},{get:(o,k)=>o[k]??(/^create/.test(k)?()=>({addColorStop(){}}):()=>{}),set:()=>true})
+    return el
+  }}
+  try{
+    const c=context({}),draw=(...colors)=>{glow(c,10,20,5,6,...colors);return c.calls.at(-1)}
+    const [,first,...place]=draw('#fff','rgba(9, 8, 7, 0)')
+    assert.deepEqual(place,[5,14,10,12])
+    assert.equal(draw('#fff','rgba(9, 8, 7, 0)')[1],first)
+    assert.notEqual(draw('#fff','#fff0')[1],first)
+    ears.webglcontextlost.forEach(f=>f({preventDefault(){}}))
+    ears.webglcontextrestored.forEach(f=>f())
+    const again=draw('#fff','rgba(9, 8, 7, 0)')[1]
+    assert.notEqual(again,first)
+    assert.equal(draw('#fff','rgba(9, 8, 7, 0)')[1],again)
+  }finally{globalThis.document=page}
+})

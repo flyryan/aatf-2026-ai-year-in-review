@@ -75,14 +75,26 @@ function contacts(c:C,t:number){
   }
 }
 
-function rallyView(w:number,h:number,t:number){
-  const a=w/h,mobile=a<1.12
-  const width=mobile?Math.max(686,813*a):Math.max(907,Math.min(1000,552*a))
+// An upright picture is just wide enough for both players. It keeps the
+// black blade and the whole robot in view, leans towards the one who hits,
+// and moves in only after the last hit.
+function uprightView(w:number,h:number,t:number){
+  const width=930,view=width*(1-.155*ease(3.66,4.6,t))
+  const lean=keys(t,[[0,.64],[.62,.44],[1.47,.86],[1.66,.86],[2.5,.42],[2.64,.42],[3.46,.89],[4.6,.93]])
+  // The floor of the painting ends at 1044.
+  const v=Math.max(.611,1-718*w/h/width)
+  return shot(w,h,lean*(1000-view),323,view,0,v)
+}
+
+export function rallyView(w:number,h:number,t:number){
+  const a=w/h
+  if(a<1.12)return uprightView(w,h,t)
+  const width=Math.max(907,Math.min(1000,552*a))
   const k=1-ease(3.04,3.94,t)*.155
   const view=width*k
   const pan=keys(t,[[0,.32],[.62,.09],[1.47,.94],[1.66,.96],[2.5,.06],[2.64,.07],[3.52,1],[3.78,1],[4.88,.752]])
   const cx=500+(pan-.5)*(1000-view)
-  return shot(w,h,cx,323,view,.5,mobile?.611:.578)
+  return shot(w,h,cx,323,view,.5,.578)
 }
 
 function trail(c:C,w:number,h:number,t:number,low:boolean){

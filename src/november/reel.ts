@@ -1,5 +1,5 @@
 import {type C,ease} from '../overture/paint.ts'
-import {loadCels,scene,streaming} from '../overture/stream.ts'
+import {loadCels,scene,spread,streaming,type PaintBreak} from '../overture/stream.ts'
 import {falloff} from '../february/desk.ts'
 import {alpha} from '../august/stage.ts'
 import {October} from '../october/reel.ts'
@@ -16,6 +16,7 @@ import {assets as sprint,shots as ending,drawFinale,leaveCity} from './finale/in
 import {unpack} from './crossing/exchange.ts'
 import {prepareWhirl,releaseWhirl} from './finale/whirl.ts'
 import {warmStar,clearStar} from './finale/star.ts'
+import {prepareCourse} from './finale/course.ts'
 import flight from '../../art/november/flight.json' with {type:'json'}
 
 async function plates():Promise<Art>{
@@ -45,10 +46,11 @@ export class November{
   get playset(){return this.previous.playset}
   constructor(private canvas:HTMLCanvasElement,private previous:October,private a:Art){
     this.c=canvas.getContext('2d',{alpha:false})!
+    const course=(pause?:PaintBreak)=>spread(prepareCourse(a),pause)
     const register=(t:number,names:string[])=>{
       const frames=names.map(name=>a[name])
       if(frames.some(el=>!el))throw Error('Missing November art at '+t)
-      scene(start+presentation(t),frames)
+      scene(start+presentation(t),frames,names.includes('headland')?course:undefined)
     }
     this.warm=unpack(a)
     // The return to the desk is part of the flight out of Riemann.
@@ -95,14 +97,14 @@ export class November{
       // Follow the beacon a beat before the new story. The final horn
       // phrase still has room to finish under the camera move.
       if(low||t<at.unforced-1)this.feature.draw(t,low)
-      else leaveCity(c,w,h,s,()=>this.feature.draw(t,false))
+      else leaveCity(c,w,h,s,part=>this.feature.draw(t,false,part))
       return
     }
     c.save()
     if(t<at.hydrogen)drawWorkshop(c,w,h,t,this.a,low)
     else if(t<at.riemann)drawCrossing(c,w,h,picture,this.a,low)
     else{
-      if(live)leaveCity(c,w,h,s,()=>this.feature.draw(t,false))
+      if(live)leaveCity(c,w,h,s,part=>this.feature.draw(t,false,part))
       drawFinale(c,w,h,picture,this.a,low)
     }
     const shade=t<at.riemann?1-ease(at.riemann-approach,at.riemann-.82,t):ease(stageTime(at.unforced),flight.night,s)

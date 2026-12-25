@@ -70,7 +70,7 @@ async function take(page,check,path,from,to){
 }
 
 async function draw(segments){
-  const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},
+  const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},
     optimizeDeps:{entries:['december.html']},logLevel:'error'})
   let browser
   try{

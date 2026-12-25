@@ -1,4 +1,5 @@
 import {type C,type Ink,type Point,sheet,spot,paint,safari,scaled,TAU,mix} from '../overture/paint.ts'
+import {painted} from '../overture/kept.ts'
 import {sat} from '../stage/math.ts'
 
 export type View={w:number,h:number,q:number,portrait:boolean}
@@ -45,20 +46,17 @@ export function track(t:number,keys:Key[]):number{
   return keys[keys.length-1][1]
 }
 
-const lamps=new Map<string,HTMLCanvasElement>()
+const lamp=painted(kind=>{
+  const colors=kind==='cyan'?['#afffffed','#5cf9ff86','#2b9ffd35','#2f89ff11','#0059ef00']:
+    kind==='rose'?['#ffe0cdff','#ff977b99','#f657533b','#b2195122','#cd145000']:
+    kind==='white'?['#fffffffa','#fff9ef78','#ffde9a36','#ffce7717','#ffde7400']:
+    ['#fff6bffa','#ffcb6c88','#ffa8383a','#ff830c17','#fa630000']
+  const target=sheet(256,256)
+  spot(target,128,128,128,128,...colors)
+  return target.canvas
+})
 export function halo(c:C,x:number,y:number,rx:number,ry:number,kind='gold'){
-  if(rx<=0||ry<=0)return
-  let lamp=lamps.get(kind)
-  if(!lamp){
-    const colors=kind==='cyan'?['#afffffed','#5cf9ff86','#2b9ffd35','#2f89ff11','#0059ef00']:
-      kind==='rose'?['#ffe0cdff','#ff977b99','#f657533b','#b2195122','#cd145000']:
-      kind==='white'?['#fffffffa','#fff9ef78','#ffde9a36','#ffce7717','#ffde7400']:
-      ['#fff6bffa','#ffcb6c88','#ffa8383a','#ff830c17','#fa630000']
-    const target=sheet(256,256)
-    spot(target,128,128,128,128,...colors)
-    lamp=target.canvas;lamps.set(kind,lamp)
-  }
-  scaled(c,lamp,0,0,256,256,x-rx,y-ry,2*rx,2*ry)
+  if(rx>0&&ry>0)scaled(c,lamp(kind),0,0,256,256,x-rx,y-ry,2*rx,2*ry)
 }
 let glint:Path2D
 const jewel='M0 -1 C.074 -.22 .11 -.071 .82 0 C.11 .071 .074 .22 0 1 C-.074 .22 -.11 .071 -.82 0 C-.11 -.071 -.074 -.22 0 -1Z'

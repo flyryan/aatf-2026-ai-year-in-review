@@ -1,4 +1,4 @@
-import {type C,TAU,type,ease,oval,tint,spot} from '../overture/paint.ts'
+import {type C,TAU,type,ease,mix,oval,tint,spot} from '../overture/paint.ts'
 import {cues} from './timing.ts'
 import {type Shot,alpha,amber,box,cream,cubic,edge,flare,lens,plane,plate,view,zoom} from './stage.ts'
 
@@ -39,8 +39,9 @@ export const watermark:Shot=(c,w,h,t,a,low)=>{
   sentence(c,t,false)
   const on=low?1:ease(47.62,48.43,t)
   if(on>0){
-    const [tx,y0]=scan(t),x=tx+166*(1-on),y=y0-98*(1-on)
-    alpha(c,on,()=>{
+    // The magnifier comes in whole from beyond the right edge of the picture.
+    const [tx,y0]=scan(t),x=mix(f.left+f.width+90,tx,on),y=y0-98*(1-on)
+    alpha(c,1,()=>{
       c.save();c.translate(x+5,y+13)
       spot(c,-7,6,78,93,'#290d096b','#3e251847','#16080900')
       oval(c,-4,3,56,56,'transparent',0,8,'#43241337')
@@ -52,7 +53,10 @@ export const watermark:Shot=(c,w,h,t,a,low)=>{
       edge(c,[89,-6],[169,-6],1.2,'#f1c483')
       c.restore()
       c.save();c.beginPath();c.arc(x,y,55,0,TAU);c.clip()
-      c.fillStyle=tint(c,x-30,y-39,x+22,y+55,'#fff5d4','#fffbe8','#efdebf');c.fillRect(x-60,y-60,120,120)
+      // It enlarges whatever lies under it: the desk, the tray, then the page.
+      c.save();c.translate(x,y);c.scale(1.37,1.37);c.translate(-x,-y)
+      plate(c,f,a.tray);c.restore()
+      c.fillStyle=tint(c,x-30,y-39,x+22,y+55,'#fff5d44d','#fffbe866','#efdebf33');c.fillRect(x-60,y-60,120,120)
       c.translate(x,y);c.scale(1.37,1.37);c.translate(-x,-y)
       sentence(c,t,true);c.restore()
       oval(c,x,y,60,60,'transparent',0,10.9,'#3a221e')

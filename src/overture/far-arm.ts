@@ -2,6 +2,7 @@ import {source} from './plates.ts'
 import {type C,type Point,ease,mix,piece,pulse,scaled,sheet,spot,tint} from './paint.ts'
 import {sat} from '../stage/math.ts'
 import {startTimes} from './terminals.ts'
+import {whole as all} from '../stage/whole.ts'
 
 // Skunky's far arm is painted. tools/overture-arm.py straightens it into a strip
 // that runs from the wrist to the shoulder and puts three paws below it: flat on
@@ -94,6 +95,7 @@ export function drawArm(c:C,image:HTMLImageElement,{shoulder,elbow,wrist,turn,pa
     scaled(c,glowing(im),0,0,cel.size,cel.size,-cel.x*unit,-cel.y*unit,cel.size*unit,cel.size*unit)
   }
   c.restore()
+  all(c)
 }
 
 // The elbow leans on the desk and the paw lies on the page. Then the paw takes

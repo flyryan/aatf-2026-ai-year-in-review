@@ -1,0 +1,10 @@
+{
+  "prompt": "The picture is an isolated animation cel of a worker's left arm on a transparent background. The sleeve is cut off by a hard straight edge on its left side and at its lower end. CONTINUE THE SLEEVE: the same plain grey-blue cotton sleeve runs on in the direction of the forearm, down and to the left, right into the LOWER LEFT CORNER of the picture and out of it, getting slowly wider towards the elbow, with a few calm painted folds and the same warm dark ink outline along both sides. No straight cut remains anywhere. Keep the hand, all five fingers, nails, the wrist, the skin, the turned-back cuff, their size and their place in the picture exactly as they are. The sleeve is fully opaque paint. Everything around the arm stays truly TRANSPARENT: no cloth, no table, no shadow, no glow, no text.",
+  "refs": [
+    "masters/june-hands-ref-longer.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2048
+}

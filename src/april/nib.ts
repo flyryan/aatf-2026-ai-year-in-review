@@ -36,18 +36,31 @@ export function point(stroke:Stroke,t:number):Point{
   const [x,y]=stroke.points[i-1],[u,v]=stroke.points[i]
   return [mix(x,u,k),mix(y,v,k)]
 }
+export const gone=5.12
+// What stands still with reduced motion: the last number is written, and his
+// paw has just cleared it.
+export const held=4.5
+// He writes with his left paw, so the pencil comes in and goes out on the
+// left. It is below the page before the first line joins two numbers.
 export function pencilAt(t:number){
-  let at=0,from:Point=[612,426]
+  let at=0,from:Point=[-128,426]
   for(const s of strokes){
     if(t<s.start){
-      const u=ease(at,s.start,t),lift=Math.sin(Math.PI*u)
-      return {tip:[mix(from[0],s.points[0][0],u)+lift*13,mix(from[1],s.points[0][1],u)-lift*28] as Point,lift}
+      // From one digit of a number to the next there is no time to lift high.
+      const u=ease(at,s.start,t),lift=Math.sin(Math.PI*u)*Math.min(1,(s.start-at)/.4)
+      return {tip:[mix(from[0],s.points[0][0],u)-lift*13,mix(from[1],s.points[0][1],u)-lift*28] as Point,lift}
     }
     if(t<=s.end)return {tip:point(s,t),lift:0}
     at=s.end;from=s.points.at(-1)!
   }
-  const x=ease(at,5.16,t),y=ease(at,5.34,t)
-  return {tip:[mix(from[0],807,x),mix(from[1],583,y)-66*Math.sin(y*Math.PI)] as Point,lift:ease(at,at+.22,t)}
+  const out=ease(at,gone,t)
+  return {tip:[mix(from[0],212,out),mix(from[1],760,out)-19*Math.sin(Math.PI*Math.sqrt(out))] as Point,lift:ease(at,at+.22,t)}
+}
+// The painted arm: its size, the graphite tip and the foot of the forearm.
+export const pen={width:1100,height:1956,tip:[960,245],foot:[90,471]} as const
+export function penAt(t:number){
+  const {tip:[x,y],lift}=pencilAt(t)
+  return {x,y,lift,size:.352*(1+.04*lift),turn:.03+.0004*(x-242)+.07*lift+.009*Math.sin(9*t)}
 }
 export const factors=[
   {n:2,at:5.18,start:[209,145],end:[125,276],label:[131,197],color:'#b3311e'},

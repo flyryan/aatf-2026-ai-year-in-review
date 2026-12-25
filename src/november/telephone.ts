@@ -2,6 +2,7 @@ import {type C,oval,paint,pulse,spot,tint,windowed} from '../overture/paint.ts'
 import {source} from '../overture/plates.ts'
 import {dissolve,metal,rule,shine,track} from './crossing/stage.ts'
 import type {Art} from './art.ts'
+import {whole} from '../stage/whole.ts'
 
 // The forks belong to the stationary half. The cord keeps its last
 // turn on the desk and unbends only above that turn.
@@ -76,6 +77,7 @@ export function telephone(c:C,t:number,a:Art){
   c.shadowColor='#20100ce6';c.shadowBlur=10
   paint(c,coil,null,47,'#1d0c11ac')
   c.restore()
+  whole(c)
   for(const x of [336,761])spot(c,x,863,108,21,'#100915fa','#180e0dc4','#1e0b0700')
   const im=source(a.switchboard)
   c.save()

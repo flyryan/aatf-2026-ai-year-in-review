@@ -189,7 +189,9 @@ class Films implements Station{
     this.screen.root.position.y=at.at[1]+lifted
     // They step back behind the page, or its clamps would come through the paper.
     const rods=this.screen.root.children[1],reach=at.h/2+.1;rods.scale.y=(at.at[1]+reach+lifted)/(at.at[1]+reach);rods.position.y=reach*(1-rods.scale.y);rods.position.z=-.09*smooth(windows[0],windows[0]+.2,t)
-    const near=smooth(.6,2.2,t),leave=1-smooth(16,17.6,t)
+    // The light goes out of the page as the whale leaves it: her own film still has her in
+    // its picture, and beside the one out here a second whale would hold the eye.
+    const near=smooth(.6,2.2,t),leave=1-smooth(14.4,15.5,t)
     if(t<18.6){
       // No finer than it is seen, and not at all behind our back.
       const wide=Math.max(this.across(f),t<2?this.across({...f,t:2}):0)

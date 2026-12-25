@@ -18,7 +18,7 @@ float hit(vec3 p){return time-${f(film.stroke)}-reached(p);}
 const vertex=shape+`
 attribute vec4 strand;
 varying vec3 at,normal_,ink;
-varying float age,along,depth,tip_,grown_,fed;
+varying float age,along,depth,tip_,grown_,fed,row_;
 void main(){
   // Each wire is drawn from its outer end inwards, some sooner, some later.
   float grown=ease(0.,1.,(time-${f(film.model)}-.85*fract(strand.w*5.))/1.25);
@@ -41,7 +41,7 @@ void main(){
   at=(modelMatrix*vec4(p,1.)).xyz;normal_=n;along=s*60.+row;
   depth=length(p.xz-middle.xz)/6.4;
   ink=mix(vec3(1.,.76,.30),mix(vec3(1.,.62,.20),vec3(1.,.88,.55),fract(strand.w*7.)),.5);
-  tip_=position.x;grown_=grown;
+  tip_=position.x;grown_=grown;row_=row;
   // What the lights bring in runs on inside the wire.
   fed=strand.y*ease(0.,1.,((time-${f(film.into+2.2)})*.085-s)/.12);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
@@ -49,7 +49,7 @@ void main(){
 const fragment=base+tone+`
 uniform float time,power;
 varying vec3 at,normal_,ink;
-varying float age,along,depth,tip_,grown_,fed;
+varying float age,along,depth,tip_,grown_,fed,row_;
 // A dark studio with the city below, a tall warm window on the left and a
 // cold one on the right, as goldsmiths light their work.
 vec3 room(vec3 r){
@@ -76,7 +76,9 @@ void main(){
   c+=vec3(1.,.58,.16)*fed*.42*(.6+.4*noise2(vec2(along*.35-time*5.,2.)));
   // Where the line passed, the metal cools to a thin drawn line.
   float line=smoothstep(.02,.40,age);
-  float flash=exp(-22.*max(0.,age))*step(0.,age);
+  // It comes on softly, each wire a little sooner or later: a hard front would run
+  // through the model as one straight, jagged edge.
+  float hot=age+.05*(fract(row_*.618)-.5),flash=exp(-22.*max(0.,hot-.03))*smoothstep(-.07,.03,hot);
   c=mix(c,vec3(.86,.58,.24)*(.28+.75*noise2(vec2(along*.6,3.))),line);
   c+=vec3(1.,.30,.16)*flash*.9;
   c=1.-exp(-c*1.45);

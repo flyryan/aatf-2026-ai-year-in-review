@@ -6,7 +6,7 @@ import {createServer} from 'vite'
 import {chromium} from 'playwright'
 const times=(process.argv[2]??'-1,2.4,5.3,7.5,10,13.5,17.1,18.9,20.2,20.9,21.7,23.4,24.15,25.02,26.05,26.62,27.3,28.8,29.87,31.2').split(',').map(Number),[w,h]=(process.argv[3]??'1280x720').split('x').map(Number)
 const whole=process.argv.includes('--credits')
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
 try{

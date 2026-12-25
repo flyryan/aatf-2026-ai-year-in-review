@@ -73,7 +73,7 @@ export const slow:Shot=(c,w,h,t,a)=>{
   c.restore()
 }
 
-function gallery(w:number,h:number,t:number){
+export function gallery(w:number,h:number,t:number){
   const f=scope(w,h,697,299,902,442,.686,.527,.61)
   const y=travel(t,[[109.17,289],[110.63,268],[111.76,251],[114.91,160],[117.48,117]])
   const k=travel(t,[[109.12,2.52],[110.76,1.85],[112.18,1.49],[114.49,1.025],[115.67,1.137],[117.46,2.79]])

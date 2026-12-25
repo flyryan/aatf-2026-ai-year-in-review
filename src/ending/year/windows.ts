@@ -58,6 +58,9 @@ Pane pane(float t){
   float bow=sin(way*3.14159);
   vec3 at=mix(home.xyz,to,way)+n*sin(fold*3.14159)*.75;
   at.y+=bow*(2.6+4.6*seed.y)*(1.-.6*slot.w);at.x+=bow*(seed.z-.5)*5.*(1.-.6*slot.w);
+  // Whatever would cross the date passes softly below it. Beside it there is room.
+  vec3 v=(viewMatrix*modelMatrix*vec4(at,1.)).xyz;float over=v.y+v.z*chart2.w/projectionMatrix[1][1],beside=abs(v.x)/max(.01,-v.z)*projectionMatrix[1][1];
+  at.y-=min(1.,bow*4.)*(1.-smoothstep(.5,.85,beside))*.9*log(1.+exp(min(over/.9,60.)));
   vec2 size=mix(vec2(3.2*part.z,1.4*part.w),vec2(1.15,.647),fold);
   size=mix(size,cell,smoothstep(.45,1.,way));
   // Eight seconds share one window. One of them stays to be seen.
@@ -237,7 +240,7 @@ void main(){
 // What a lit window throws into the air around it, in its own colour.
 const haloVertex=motion+/* glsl */`
 uniform vec3 hush;
-varying vec2 q;varying vec3 ink;
+varying vec2 q;varying vec3 ink;varying vec2 floor1;
 void main(){
   Pane p=pane(now);
   float swirl=p.away*(1.-p.stream);
@@ -246,6 +249,9 @@ void main(){
   float late=step(-.5,when.w)*step(${f(cue.last)},now);size=mix(size,p.size.x*3.+.02,late);
   q=position.xy*2.;v.xy+=q*size;
   gl_Position=projectionMatrix*v;
+  // How high above the street this point is, and whether that matters: the street
+  // would cut the glow of the lowest windows off in a straight line.
+  floor1=vec2(p.at.y+flipY*dot(q*size,(viewMatrix*vec4(0.,1.,0.,0.)).xy),p.home);
   ink=mix(mix(meanCover,meanSwap,p.other),meanFilm,p.turned);ink=max(vec3(0.),mix(vec3(dot(ink,vec3(.33))),ink,2.1));ink*=ink;
   float share=p.turned>.5?1.:part.z*part.w*3.;
   ink=mix(ink,mix(goldAt(p.round)*.5,ink*1.5,sparkOf(seed)),swirl);
@@ -260,8 +266,8 @@ void main(){
 }`
 const haloFragment=/* glsl */`
 uniform vec3 hush;
-varying vec2 q;varying vec3 ink;
-void main(){float r=dot(q,q);if(r>1.)discard;float k=1.-r;gl_FragColor=vec4(ink*k*k*k*hush.x,1.);}`
+varying vec2 q;varying vec3 ink;varying vec2 floor1;
+void main(){float r=dot(q,q);if(r>1.)discard;float k=1.-r;k*=k*k*mix(1.,smoothstep(0.,1.6,floor1.x),floor1.y);gl_FragColor=vec4(ink*k*hush.x,1.);}`
 
 export class Windows{
   readonly meshes:Mesh[]=[]

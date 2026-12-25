@@ -46,7 +46,7 @@ export const make:Make=kit=>{
   // The first version stands open here for the lights.
   const mouth=new T.Vector3()
   const u:Record<string,T.IUniform>={time:{value:0},focus:{value:10},blur:{value:0},table:{value:null},lastRow:{value:1},gates:{value:new Float32Array(2*ways)},
-    lit:{value:0},flying:{value:0},calm:{value:new T.Vector2()},power:{value:1},night:{value:1},warm:{value:0},dusk:{value:1},
+    lit:{value:0},flying:{value:0},calm:{value:new T.Vector2()},power:{value:1},night:{value:1},warm:{value:0},dusk:{value:1},glow:{value:1},
     // July's last light, from the horizon up
     evening:{value:[[1.0,.51,.345],[.57,.30,.265],[.100,.120,.225],[.026,.052,.158]].map(c=>new T.Vector3(...c))},
     struck:{value:new T.Matrix4()},cut:{value:new T.Vector4()},shape:{value:1.78}}
@@ -127,6 +127,7 @@ export const make:Make=kit=>{
     u.time.value=now
     u.focus.value=v.focus??10
     u.dusk.value=1-ease(0,3.2,t)
+    u.glow.value=ease(-.75,.45,t)
     u.lit.value=now<film.hundred?0:ease(film.hundred,film.whirl+.3,now)*.96
     u.flying.value=ease(film.whirl+.5,film.whirl+3,now)
     // The sky keeps a little of its light all night, so that it is never black.

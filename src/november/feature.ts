@@ -41,7 +41,7 @@ export function bookFeature(canvas:HTMLCanvasElement,a:Art){
   register(crossing,[...glass,...city],()=>{cityReady=true},lead)
   register(filmTime(106.04),city)
   return {
-    draw(t:number,low:boolean){film.frameAt(t-at.riemann,low)},
+    draw(t:number,low:boolean,part?:()=>number){film.frameAt(t-at.riemann,low,part)},
     resize(w:number,h:number){film.resize(w,h)},
     ahead(t:number){
       const elapsed=t-at.riemann

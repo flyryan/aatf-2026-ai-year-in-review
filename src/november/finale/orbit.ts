@@ -128,11 +128,12 @@ function plan(c:C,w:number,h:number,t:number,low:boolean){
   dissolve(c,shade*(1-ease(300,300.84,t)),()=>{
     c.save();c.translate(side,down);c.scale(size/181,size/181);c.rotate(-.283)
     halo(c,-12,-34,326,292,'cyan')
-    earth(c,t,low?-42:6+(t-297.43)*18)
+    // From low orbit the city lights would be as big as moons.
+    earth(c,t,low?-42:6+(t-297.43)*18,0,1-ease(230,420,size))
     c.restore()
   })
   constellation(c,t,true)
-  dissolve(c,windowed(t,296.85,297.29,300.1,300.58),()=>{
+  dissolve(c,windowed(t,297.05,297.4,300.1,300.58),()=>{
     text(c,'SpaceX plan',0,321,51,'#a6e9ee','700 Gotham','center')
   })
 }

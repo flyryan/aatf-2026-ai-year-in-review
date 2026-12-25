@@ -5,6 +5,7 @@ import {Vector3} from 'three'
 import {routes,flockSize} from '../src/january/planes.ts'
 import {camera} from '../src/january/lens.ts'
 import {origin} from '../src/january/glider.ts'
+import {captions} from '../src/january/captions.ts'
 
 test('January follows the approved opening and keeps its two dates for the proof',()=>{
   const january=JSON.parse(readFileSync('research/outline/01.json','utf8'))
@@ -62,5 +63,40 @@ test('the windmill shot keeps the sketch registered and follows one smooth path'
     }
     assert.ok(last.size(14)/home.size(14)>last.size(30)/home.size(30))
     assert.ok(last.z>10)
+  }
+})
+
+test('The dark field behind the Kimi line leaves with its words',()=>{
+  // How solid the words are and how solid the field behind them is.
+  const look=(w,h,t)=>{
+    let field=0,words=0
+    const stack=[],gradient=()=>({addColorStop(){}})
+    const c=new Proxy({globalAlpha:1},{
+      get(o,k){
+        if(k==='save')return()=>stack.push(o.globalAlpha)
+        if(k==='restore')return()=>{o.globalAlpha=stack.pop()}
+        if(k==='measureText')return s=>({width:s.length*20})
+        if(k==='fillText')return()=>{words=Math.max(words,o.globalAlpha)}
+        if(k==='fillRect')return()=>{field=Math.max(field,o.globalAlpha)}
+        if(k==='createRadialGradient'||k==='createLinearGradient')return gradient
+        return k in o?o[k]:()=>{}
+      },
+      set(o,k,v){o[k]=v;return true}
+    })
+    captions(c,w,h,t,false,true)
+    return {field,words}
+  }
+  for(const [w,h] of [[1920,1080],[1408,652],[1024,768],[720,1280]]){
+    const shape=w+'x'+h
+    let last=look(w,h,63).field
+    // It is there from the first frame after the cut, before the words.
+    assert.equal(last,1,shape)
+    for(let i=1;i<19*60;i++){
+      const t=63+i/60,{field,words}=look(w,h,t)
+      assert.ok(field>=words-.001,`${shape}: words without a field at ${t.toFixed(2)}`)
+      assert.ok(Math.abs(field-last)<.06,`${shape}: the field jumps at ${t.toFixed(2)}`)
+      if(t>=70.23&&t<72.3)assert.equal(field,0,`${shape}: an empty field at ${t.toFixed(2)}`)
+      last=field
+    }
   }
 })

@@ -20,6 +20,7 @@ import {stageTime,rise,settle,recollection} from './interview.ts'
 import {clock,dialCamera,clearDials} from './ephemeris.ts'
 import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
+import {clearSmear} from './smear.ts'
 import {universe,sunburst,sparks} from './space.ts'
 import {observatory,focus} from './observatory.ts'
 import {letter,preparePaper,releasePaper} from './letter.ts'
@@ -104,14 +105,16 @@ export class Riemann{
     }
   }
   dispose(){
-    clearDials();clearHorizon();clearGlass(this.art.rosette);releasePaper()
+    clearDials();clearHorizon();clearGlass(this.art.rosette);clearSmear();releasePaper()
     this.plates.release(Infinity)
     this.river.dispose()
     this.pub.dispose()
     this.city.dispose()
     this.lights.dispose()
   }
-  frameAt(seconds:number,reduced=false){
+  // When the camera leaves for the tip, `part` moves the city and says how far
+  // Skunky has gone. He stays out of that move.
+  frameAt(seconds:number,reduced=false,part?:()=>number){
     const c=this.c,v=view(this.frame.width,this.frame.height)
     const poster=seconds<0
     // Start at the same end of the bridge as the first frame. A closer
@@ -125,6 +128,7 @@ export class Riemann{
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
     this.plates.release(t)
     releasePaper(elapsed)
+    if(t<33||t>=34.84&&t<59||t>=69&&t<146)clearSmear()
     if(elapsed<cuts.black){
       // Seeking past the blackout can release these images without
       // ever running prepareNext. Reuse them on the way back in.
@@ -185,13 +189,15 @@ export class Riemann{
     if(t>parting){
       const g=flyby(t,v)
       passThrough(c,v,t,g,()=>{
-        this.city.draw(c,v,t,g)
-        vignette(c,v,.41)
+        this.city.draw(c,v,t,g,reduced)
         illumination(c,v,t,g)
-        clouds(c,v,t,g,this.art,false)
         flotilla(c,v,t,g)
         riders(c,g,t)
-        passenger(c,v,t,g,this.art)
+        c.save()
+        const gone=part?.()??0
+        if(part)c.setTransform(v.q,0,0,v.q,0,0)
+        passenger(c,v,t,g,this.art,gone)
+        c.restore()
         coronation(c,v,t,g)
         clouds(c,v,t,g,this.art,true)
       })

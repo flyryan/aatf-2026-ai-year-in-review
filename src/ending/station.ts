@@ -96,7 +96,13 @@ export interface LandingKit{
   readonly alone?:boolean
 }
 export interface LandingFilm{
-  prepare():Generator<Step>
+  // Built first is what second `t` shows.
+  prepare(t?:number):Generator<Step>
+  // For a landing that keeps on the graphics card only what is seen soon. Is there what
+  // this second shows? And one small step towards it, undefined once nothing is left to
+  // do. While the landing is on, it takes these steps itself.
+  whole?(t:number):boolean
+  step?(t:number):Step|undefined
   resize(w:number,h:number):void
   frameAt(t:number,low:boolean):void
   // What a screen reader hears, on the landing's own clock.

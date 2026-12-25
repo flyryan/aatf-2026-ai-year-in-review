@@ -1,5 +1,5 @@
 import {type C,ease,sheet} from '../overture/paint.ts'
-import {loadCels,scene} from '../overture/stream.ts'
+import {loadCels,scene,spread,type PaintBreak} from '../overture/stream.ts'
 import {falloff} from '../february/desk.ts'
 import {March,length as start} from '../march/reel.ts'
 import {drawGlass} from './glass.ts'
@@ -15,7 +15,7 @@ import {drawScore} from './scorecard.ts'
 import {Whip,turning} from './whip.ts'
 import {backing,caption} from './captions.ts'
 
-const names=['nocturne','specimen','stock','walnut','quill','sky','office','printer','hall','arena','bat'] as const
+const names=['nocturne','specimen','stock','walnut','writing','sky','office','printer','hall','arena','bat'] as const
 type Plates=Record<typeof names[number],HTMLImageElement>
 export const length=cut.end
 
@@ -34,16 +34,13 @@ export class April{
   constructor(private canvas:HTMLCanvasElement,private earlier:March,private plates:Plates){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.glass=prepareSpecimen(plates.specimen)
-    const {walnut,nocturne,specimen,sky,quill,stock,office,printer,bat,arena,hall}=plates
+    const {walnut,nocturne,specimen,sky,writing,stock,office,printer,bat,arena,hall}=plates
     const {board,plaster}=this.playset,p=earlier.character
-    const night=()=>{
-      void this.glass.wings
-      this.night??=prepareNight(walnut,nocturne)
-    }
+    const night=(pause?:PaintBreak)=>spread(this.nightfall(),pause)
     scene(start,[walnut,nocturne,specimen,board,plaster],night)
-    scene(cut.proof,[walnut,nocturne,specimen,quill,stock,sky],()=>{
+    scene(cut.proof,[walnut,nocturne,specimen,writing,stock,sky],()=>{
       night()
-      this.proof=prepareProof(quill,stock)
+      this.proof=prepareProof(writing,stock)
     })
     scene(cut.flight,[sky])
     scene(cut.press,[walnut,office,printer,specimen,p.head,p.tail,p.torso],()=>{
@@ -54,6 +51,11 @@ export class April{
   }
   resize(w:number,h:number){this.earlier.resize(w,h)}
   prepare(){this.earlier.prepare()}
+  private *nightfall(){
+    yield* this.glass.prepare()
+    yield
+    this.night??=prepareNight(this.plates.walnut,this.plates.nocturne)
+  }
   get newsroom(){
     const {walnut,stock}=this.plates
     return {...this.earlier.newsroom,walnut,stock,specimen:this.glass,wingPlate:this.plates.specimen}

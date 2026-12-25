@@ -4,19 +4,32 @@ import {dolly,shot} from '../march/camera.ts'
 import {framing} from './typingFrame.ts'
 import {powerOn} from './timing.ts'
 
+// The monitor fills the picture, and Skunky is just outside it. The brass
+// lamp needs a place of its own: under the words on an upright picture, and
+// to the right of the date where a wide one is tall enough to show its shade.
+function monitor(w:number,h:number){
+  const a=w/h
+  if(a<1.12){
+    const size=Math.max(450,a*800)
+    return shot(w,h,398,223,size,1-187/size,.35+270*a/size)
+  }
+  const size=Math.max(mix(620,528,ease(1.5,1.75,a)),a*331)
+  return shot(w,h,398,223,size,Math.max(.696,1-181/size),.493)
+}
+// After the snow has settled the camera goes back to the monitor. Skunky is
+// out of the picture before the next scene brings him in at the drawing board.
+export const again=[8.5,10.5] as const
 export function bootFrame(w:number,h:number,t:number){
   const still=framing(w,h)
-  if(t>=-.17)return still
-  const a=w/h,tall=a<1.12
-  const size=tall?Math.max(327,a*453):Math.max(528,a*331)
-  const close=shot(w,h,398,223,size,tall?.5:Math.max(.696,1-181/size),tall?.603:.493)
+  if(t>=-.17&&t<=again[0])return still
+  const a=w/h,tall=a<1.12,close=monitor(w,h)
   if(t< -9.54){
     const lamp=shot(w,h,248,46.7,tall?Math.max(329,a*439):Math.max(492,297*a),tall?.438:.492,tall?.495:.43)
     lamp.left-=lamp.width*.33*(1-ease(-13.55,-11.26,t))
     const f=dolly(lamp,close,248,46.7,ease(-11.93,-9.54,t))
     return {k:w/f.width,left:f.left,bottom:f.top+h*f.width/w,top:f.top}
   }
-  const f=dolly(close,{w,h,width:w/still.k,left:still.left,top:still.top},403,225,ease(-3.06,-.17,t))
+  const f=dolly(close,{w,h,width:w/still.k,left:still.left,top:still.top},403,225,ease(-3.06,-.17,t)-ease(...again,t))
   return {k:w/f.width,left:f.left,bottom:f.top+h*f.width/w,top:f.top}
 }
 

@@ -239,12 +239,14 @@ class Shape{
     this.sheets.group.visible=painting
     this.light.power=painting&&!whole?mix(.75*smooth(20.8,at.painted,t),.87,closed):0
     const hit=Math.exp(-Math.max(0,t-at.enter)*2.6)*(t>=at.enter?1:0)
-    // The stand comes up from the floor and takes hold as the sheets close. Then
-    // the hall's own glass is there, first as plain as they were.
+    // Once the sheets are closed the hall's own glass is there, first as plain as they
+    // were. Only then does the stand come up from the floor behind it, and at the top it
+    // takes hold: as long as the far sheets are still open, it would grow up through the
+    // middle of them, and its clamps would come up through the picture.
     const own=smooth(24.2,25,t),[slab,stand]=this.glass.root.children
     this.glass.set({lit:mix(.87,1,own)+.10*hit,edge:mix(.14,.40,own)+1.5*hit,show:t>22.9?1:0})
     slab.visible=whole;if(!whole)this.glass.panel.power=0
-    stand.position.y=-2.75*(1-smooth(22.9,24.15,t))
+    stand.visible=whole;stand.position.y=-2.75*(1-smooth(24.2,25.2,t));stand.position.z=-.09*(1-smooth(25.1,25.4,t))
     // Words and time.
     const phone=this.phone,ratio=f.w/f.h,v=this.view(t,ratio),eye=new Vector3(...v.position),look1=new Matrix4().lookAt(eye,new Vector3(...v.target),new Vector3(0,1,0))
     const far=Math.min(v.focus??2,2.2),half=far*Math.tan(v.fov*Math.PI/360)

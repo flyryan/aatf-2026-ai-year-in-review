@@ -22,7 +22,7 @@ const [w,h]=get('size','1920x1080').split('x').map(Number),only=get('only'),rate
 // Counted in whole pictures, so that these are the very moments of the video.
 const asked=only||args[0]&&/^[\d.]/.test(args[0])?args[0]:part(args[0],landing).join(':'),named=t=>only?'':' ('+place(landing+t)+')'
 const times=asked.split(',').flatMap(s=>{const [a,b]=s.split(':').map(Number);return b===undefined?[a]:Array.from({length:Math.ceil((b-a)*rate-1e-6)},(_,i)=>(Math.round(a*rate)+i)/rate)}).filter(t=>only||t>0) // at 0 the landing still shows
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
 try{

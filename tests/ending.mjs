@@ -18,14 +18,15 @@ Object.assign(globalThis,{innerWidth:1280,innerHeight:720,location:{search:''},P
   document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[],fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;decode(){return Promise.resolve()}},
   createImageBitmap:async(image,x,y,w,h)=>{const b={y,h,open:true,close(){this.open=false}};cuts.push(b);return b}})
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 test.after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
 const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{Lights}=await load('/src/ending/world/light.ts')
 // All of them before the first test: the server closes after the last one that is known.
-const {make}=await load('/src/ending/open/index.ts')
+const {make,inside,when}=await load('/src/ending/open/index.ts')
+const year=Object.assign({},...await Promise.all(['city','days','moves','time','count','numbers'].map(n=>load('/src/ending/year/'+n+'.ts'))))
 const {line}=await load('/src/ending/world/line.ts'),{script,scripting}=await load('/src/ending/world/hand.ts'),{send}=await load('/src/ending/world/send.ts')
-const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants}=await load('/src/ending/join.ts')
+const {Credits}=await load('/src/ending/credits.ts'),{Ending}=await load('/src/ending/reel.ts'),{wants,linked,patient}=await load('/src/ending/join.ts')
 // The rewind before the film, by which the player's clock is ahead. This page has none.
 const ahead=start-wants(start,0)
 const {moment}=await load('/src/ending/world/moment.ts')
@@ -65,7 +66,7 @@ test('the released film takes one small file of the ending, which fetches the re
   const pages=readdirSync(root).filter(f=>f.endsWith('.html')&&f!=='ending.html'),code=files('src/')
   assert.ok(pages.length&&code.length>100)
   for(const f of pages)assert.doesNotMatch(read(f),/src\/ending|public\/ending/,f)
-  const taken=(f,where)=>[...read(f).matchAll(/^(?:import|export)(?! type)[^'"]*['"]([^'"]+)['"]/gm)].map(m=>m[1]).filter(p=>where.test(p))
+  const taken=(f,where)=>[...read(f).matchAll(/^(?:import|export)(?! type)(?:[^'"=]*\bfrom)?\s*['"]([^'"]+)['"]/gm)].map(m=>m[1]).filter(p=>where.test(p))
   for(const f of code)assert.deepEqual(taken(f,/\/ending\//),f==='src/december/player.ts'?['../ending/join.ts']:[],f)
   for(const f of code)assert.doesNotMatch(read(f),/import\(\s*['"][^'"]*\/ending\//,f)
   assert.deepEqual(taken('src/ending/join.ts',/^\.\//),['./timing.ts'])
@@ -182,6 +183,63 @@ test('open leaves time to read: each statement stands whole for more than three 
 })
 
 // ——— What every station uses ———
+test('open: the tip of the line lights the floor, and no pane mirrors it',async()=>{
+  for(const size of shapes){
+    const s=await build(size),glass=[];let seen=0
+    s.group.traverse(o=>{if(o.material?.uniforms.painted)glass.push(o.material.uniforms)});assert.equal(glass.length,12)
+    for(let t=when.edge;t<lasts.open;t+=1/30){
+      s.update(frame(t,size));seen+=s.lamps().length/2
+      for(const u of glass)assert.ok(u.lampInk.value.every(c=>!c.lengthSq()),'a red ball in the glass at '+t.toFixed(2))
+    }
+    assert.ok(seen>90,'its light is on the floor for '+seen+' pictures');s.dispose()
+  }
+})
+test('open: the red light is there only while its tip is in the picture',()=>{
+  const view={position:[0,1.6,4],target:[0,1.6,0],fov:40},at=(x,y,z)=>inside(view,16/9,new T.Vector3(x,y,z))
+  assert.equal(at(0,1.6,0),1);assert.equal(at(4,1.6,0),0);assert.equal(at(0,-1,0),0);assert.equal(at(0,1.6,6),0)
+  // It comes on and goes out softly at the edge.
+  let old=at(-4,1.6,0),most=0;for(let x=-4;x<4;x+=.02){const k=at(x,1.6,0);most=Math.max(most,Math.abs(k-old));old=k}
+  assert.ok(most<.05,'a step of '+most)
+})
+test('year: a running time is seen only above the name of its day, and whole when the day is over',()=>{
+  const {above,chartOf,heightOf,share,seen,cue,smooth,sat,made,each,days,whole}=year
+  for(const [w,h] of [[1280,720],[2560,1080],[1024,768],[768,1024],[390,844]]){
+    const ratio=w/h,phone=w<h,c=chartOf(ratio),u=phone?Math.min(w/390,h/740):Math.min(w/1280,h/720),foot=phone?Math.min(21*u,c.column*w/1.5):Math.min(20*u,c.column*w/3)
+    for(let i=0;i<days;i++){
+      const x=c.first+i*c.step,old=i?Math.ceil(made.lengths[i-1]/each):0,all=Math.min(whole,Math.ceil(made.lengths[i]/each))
+      const at=t=>{
+        const here=smooth(cue.days[i]-.25,cue.days[i]+.1,t),full=heightOf(c,old)*here+(heightOf(c,all)-heightOf(c,old))*sat(share(i,t)*1.05)
+        const time=seen(t,ratio,[x,full,c.z+.05])[1]*h-(phone?6:9)*u,name=seen(t,ratio,[x,c.foot*.5,c.z+.05])[1]*h-foot*.36
+        return {show:above(time,name,u),room:name-time}
+      }
+      for(let t=cue.days[i]-.25;t<cue.made;t+=1/60){const {show,room}=at(t);if(show>0)assert.ok(room>=2*u,'day '+(i+1)+' at '+t)}
+      assert.equal(at(cue.days[i]+cue.day).show,1,'day '+(i+1)+' on '+w+'x'+h)
+    }
+  }
+})
+test('year: no picture flies over the date',()=>{
+  const {build,chartOf,seen,look,cue}=year,city=build(),mix=(a,b,k)=>a+(b-a)*k,eye=new T.PerspectiveCamera(),v=new T.Vector3()
+  for(const [w,h] of [[390,844],[390,740],[768,1024],[1280,720],[1920,950],[2560,1080],[1024,768]]){
+    const phone=w<h,ratio=w/h,c=chartOf(ratio),u=phone?Math.min(w/390,h/740):Math.min(w/1280,h/720),[top,side,high,deep]=phone?[.155,118,50,42]:[.175,170,72,56],cw=c.wide/c.columns;let low=0,all=0
+    for(let t=cue.days[0];t<cue.made;t+=1/60){
+      const {position,target,fov}=look(t,ratio);eye.position.set(...position);eye.lookAt(...target);eye.updateMatrixWorld()
+      for(let i=0;i<city.count;i++){
+        const open=t-city.when[4*i+1];if(open<=.1||open>=cue.flies)continue
+        const x=open/cue.flies,way=x*x*(3-2*x),bow=Math.sin(way*Math.PI),past=1-.6*city.slot[4*i+3],n=city.slot[4*i+1]
+        const to=[c.first+city.slot[4*i]*c.step+((n%c.columns)+.5)*cw-c.wide/2,c.foot+(Math.floor(n/c.columns)+.5)*c.high,c.z],at=to.map((v,k)=>mix(city.home[4*i+k],v,way))
+        at[1]+=bow*(2.6+4.6*city.seed[4*i+1])*past;at[0]+=bow*(city.seed[4*i+2]-.5)*5*past
+        // The same as in windows.ts
+        v.set(...at).applyMatrix4(eye.matrixWorldInverse);const wide=Math.tan(fov*Math.PI/360),down=Math.min(1,bow*4)*(1-year.smooth(.5,.85,Math.abs(v.x)/Math.max(.01,-v.z)/wide))*.9*Math.log(1+Math.exp(Math.min(60,(v.y+v.z*c.under*wide)/.9)));at[1]-=down
+        // Right in front of the camera they have no size.
+        if(position[2]-at[2]<5)continue
+        const [sx,sy]=seen(t,ratio,at);assert.ok(Math.abs(sx*w-w/2)>side*u||sy*h<top*h-high*u||sy*h>top*h+deep*u,'at '+t.toFixed(2)+' on '+w+'x'+h)
+        all++;if(down>.6)low++
+      }
+    }
+    // Only a few have to give way: the bow is what one is to see.
+    assert.ok(low<all*(phone?.12:.04),low+' of '+all+' on '+w+'x'+h)
+  }
+})
 test('the line keeps an even ribbon, so that its light has no teeth',()=>{
   const l=line(kit(),{seed:5,unrest:.6,press:m=>1+m/10,points:[[0,0,0],[1,.2,-2],[-1,0,-5],[2,.4,-9],[0,0,-14]]})
   const {info,position}=l.root.children[0].geometry.attributes
@@ -311,6 +369,38 @@ test('jumping back while the first place is still on its way leaves only the sec
     for(let i=0;i<40;i++){await pause(2);assert.ok(film.stands(here),'cleared away again after '+quick)}
     assert.deepEqual(built,[]);await Promise.all(waits)
   }
+})
+test('a link builds the place it leads to, and not the station before it',{timeout:20000},async t=>{
+  for(const [id,s] of [['films',5.65],['names',8],['dawn',10]]){
+    const c=player(),build=c.build,built=[];c.build=function(p){built.push(p.id);return build.call(this,p,fake({}))};t.after(()=>{c.lost=true})
+    const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:0,screen:{dispatchEvent(){}},page:{},stage:{}})
+    // The player asks for the part before the place as well, and its clock still says 0.
+    const here=start+landing+at[id]+s,ids=stations.map(([id])=>id),i=ids.indexOf(id)
+    await Promise.all([ids[i-1],id].map(p=>start+landing+at[p]).map(from=>film.arrive(()=>wants(linked('#t='+(ahead+here).toFixed(2)),from,true))))
+    assert.ok(film.stands(here));assert.ok(!built.includes(ids[i-1]),'built for nobody: '+built)
+  }
+  // Without a place in the link each part waits for its own start.
+  for(const hash of ['','#t=','#town'])assert.equal(linked(hash),0)
+  assert.equal(linked('#t=2104.1'),2104.1)
+})
+test('a link still opens when the graphics process is lost before the credits have a canvas',async()=>{
+  // As Chrome does it: the canvas is refused at once, and the next who asks gets one.
+  let asked=0;const once=async()=>{if(!asked++)throw Error('The credits need WebGL 2');return 'stands'}
+  assert.equal(await patient(once,()=>true,1,400),'stands');assert.equal(asked,2)
+  // Or there are none for a while. Nobody asks for the credits in that time.
+  let there=false;asked=0;const waits=patient(once,()=>there,1,400);await pause(20);assert.equal(asked,1)
+  there=true;assert.equal(await waits,'stands');assert.equal(asked,2)
+  // What fails again is told, and so are graphics that stay away.
+  asked=0;const never=async()=>{asked++;throw Error('The credits need WebGL 2')}
+  await assert.rejects(patient(never,()=>true,1,400),/WebGL 2/);assert.equal(asked,2)
+  asked=0;await assert.rejects(patient(never,()=>false,1,3),/WebGL 2/);assert.equal(asked,1)
+  // The refused canvas doesn't stay in the page.
+  const before=globalThis.document,page=new Set();globalThis.document={createElement:()=>{const c={setAttribute(){},getContext:()=>null,addEventListener(){},remove(){page.delete(c)}};return c}}
+  try{
+    const put=c=>page.add(c),film=Object.assign(Object.create(Ending.prototype),{screen:{after:put},page:{after:put}})
+    for(let i=0;i<3;i++)assert.throws(()=>film.reel,/WebGL 2/)
+    assert.equal(page.size,0,'an empty canvas stays behind');assert.equal(film.stage,undefined)
+  }finally{globalThis.document=before}
 })
 test('a jump to the very start of the film ends every wait in the ending',{timeout:20000},async t=>{
   // A place takes longer to build than two who wait for different ones leave each other.

@@ -5,6 +5,7 @@ import {game} from '../windmill/draw.ts'
 import {desktop} from '../windmill/board.ts'
 import {backEdge} from './bench.ts'
 import {panEnd} from './timing.ts'
+import {whole} from '../stage/whole.ts'
 
 export type Board={board:HTMLImageElement,plaster:HTMLImageElement}
 export {panEnd}
@@ -66,6 +67,7 @@ export function passBoard(c:C,move:ReturnType<typeof panToKey>,t:number,g:Board,
       ctx.save();ctx.resetTransform();ctx.globalAlpha*=1-room
       ctx.drawImage(layer,0,0)
       ctx.restore()
+      whole(ctx)
     }
     ctx.save()
     // The pool of lamplight extends beyond the brass frame, especially

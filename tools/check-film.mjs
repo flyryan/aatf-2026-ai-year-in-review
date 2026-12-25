@@ -434,10 +434,10 @@ try{
     for(const [from,lines] of [[0,said.landing],...last==='credits'?Object.entries(part).map(([id,t])=>[landing+t,said[id]]):[]]){
       const [t,text]=lines[Math.min(1,lines.length-1)]
       assert.equal(await seek(lead+start+from+t+.4),text)
-      const on=await page.evaluate(()=>[...document.querySelectorAll('#theater canvas')].filter(c=>c.offsetParent).at(-1).id)
+      // The offline film goes on without waiting: until a place stands, the picture before the jump stays.
+      await page.waitForFunction(on=>[...document.querySelectorAll('#theater canvas')].filter(c=>c.offsetParent).at(-1).id===on,from<landing?'landing':'hall',{timeout:120000})
       const {channels}=await sharp(await page.locator('#theater').screenshot()).stats()
       assert.ok(Math.max(...channels.map(c=>c.stdev))>4,'Nothing to see at '+(from+t))
-      assert.equal(on,from<landing?'landing':'hall')
     }
     // The last second still shows its picture, and says what it is.
     await seek(duration-1)
@@ -461,8 +461,11 @@ try{
         jump(on);setTimeout(()=>{jump(back);done()},150)
       }),[on,back])
       await page.waitForFunction(()=>!track.seeking&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
+        .catch(()=>assert.fail('After two quick jumps in the credits the film never comes to stand'))
+      await page.evaluate(()=>{window.halts=0;new MutationObserver(()=>{if(document.querySelector('#screen').hasAttribute('aria-busy'))halts++}).observe(document.querySelector('#screen'),{attributeFilter:['aria-busy']})})
       await page.keyboard.press('k')
-      await page.waitForFunction(t=>!track.paused&&track.currentTime>t,back+3,{timeout:60000}).catch(()=>assert.fail('The film stands still after two quick jumps in the credits'))
+      const went=await page.waitForFunction(t=>track.currentTime>t,back+3,{timeout:60000}).then(()=>true,()=>false),halts=await page.evaluate(()=>window.halts)
+      assert.ok(went&&!halts,'After two quick jumps in the credits the film '+(went?'halts '+halts+' times in three seconds':'stands still'))
       await page.keyboard.press('k')
       await page.waitForFunction(()=>document.body.dataset.state==='paused')
     }

@@ -6,29 +6,8 @@ import {panToPaper,sketchStart} from './track.ts'
 import {glassCamera,scene} from './glass.ts'
 import {deskEnd} from './glassMotion.ts'
 import {type Specimen} from './specimen.ts'
-import {pencilAt,strokes,point,factors} from './nib.ts'
+import {pen,penAt,gone,held,strokes,point,factors} from './nib.ts'
 import {drawFlight} from './flight.ts'
-
-// Extend the cel along the forearm in the same ink, so its crop is always
-// below the frame. The drawing coordinates here match the 410-unit study.
-function arm(cel:HTMLImageElement){
-  const c=sheet(2100,2100)
-  c.scale(2,2)
-  c.drawImage(cel,0,0,410,410)
-  c.globalCompositeOperation='destination-in'
-  c.fillStyle=tint(c,0,319,0,353,'#000','#0000')
-  c.fillRect(0,0,430,430)
-  c.globalCompositeOperation='destination-over'
-  const skin=tint(c,260,351,375,288,'#191823','#2d2a2f','#403635','#4e4037','#5f5047')
-  paint(c,'M244 308 C292 432 444 626 792 1080 L921 1000 C556 540 472 431 351 292 L295 274Z',skin,3.6,'#1a141b')
-  paint(c,'M263 347 C313 460 473 668 801 1084 L826 1060 C494 670 332 474 282 351Z','#0f132038')
-  paint(c,'M364 316 Q472 458 691 652 L596 553 Q465 393 364 316Z','#f0c79739')
-  c.globalCompositeOperation='source-over'
-  for(const [i,x] of [305,325,346].entries()){
-    paint(c,'M'+(x+15)+' '+(341-6*i)+' l-4 26 56 80 9 34 433 562',null,3.15-i*.1,'#beb6b39f')
-  }
-  return c.canvas
-}
 
 function paper(stock:HTMLImageElement){
   const c=sheet(1350,1590)
@@ -45,12 +24,22 @@ function paper(stock:HTMLImageElement){
   c.restore()
   return c.canvas
 }
-export function prepareProof(quill:HTMLImageElement,stock:HTMLImageElement){
-  return {nib:arm(quill),paper:paper(stock)}
+// The light comes from the upper left. Soften the outline of the arm once and
+// lay it to the right of the arm on every frame.
+const margin=60
+function shaded(cel:HTMLImageElement){
+  const c=sheet((pen.width+2*margin)/2,(pen.height+2*margin)/2)
+  c.scale(.5,.5)
+  c.shadowColor='#3a2012';c.shadowBlur=19;c.shadowOffsetX=2000
+  c.drawImage(cel,margin-4000,margin,pen.width,pen.height)
+  return {cel,shade:c.canvas}
+}
+export function prepareProof(writing:HTMLImageElement,stock:HTMLImageElement){
+  return {arm:shaded(writing),paper:paper(stock)}
 }
 type Proof=ReturnType<typeof prepareProof>
 
-function write(c:C,t:number,pen:HTMLCanvasElement){
+function write(c:C,t:number,arm:Proof['arm']){
   for(const s of strokes){
     if(t<=s.start)break
     const p=point(s,t),length=s.length*sat((t-s.start)/(s.end-s.start))
@@ -69,16 +58,25 @@ function write(c:C,t:number,pen:HTMLCanvasElement){
       c.restore()
     }
   }
-  if(t>=5.3)return
-  const {tip:[x,y],lift}=pencilAt(t)
-  c.save();c.translate(x,y)
-  c.rotate(.14+.00108*(x-242)-.21*lift+.009*Math.sin(9*t))
-  const k=.56+.024*lift
-  c.scale(k,k);c.translate(-93.6,-129.3)
-  spot(c,234,266+27*lift,182,85,'#30190ba0','#421c0859','#30190b00')
-  spot(c,133,153+19*lift,59,15,'#371c0b76','#55361500')
-  c.drawImage(pen,0,0,1050,1050)
+  if(t>=gone)return
+  // He writes with his left paw. The cel turns about the graphite tip, and
+  // the elbow stays at the lower left while the paw crosses the page.
+  const {x,y,lift,turn,size:k}=penAt(t),alpha=c.globalAlpha
+  const place=(dx:number,dy:number,ink:number)=>{
+    c.globalAlpha=alpha*ink
+    c.translate(x+dx,y+dy);c.rotate(turn);c.scale(k,k);c.translate(-pen.tip[0],-pen.tip[1])
+  }
+  // The shadow of the arm, then the darker one between the graphite and the
+  // heel of the paw. Point and shadow meet on the page and part on a lift.
+  c.save();place(4+12*lift,7+23*lift,.6-.26*lift)
+  c.drawImage(arm.shade,-margin,-margin,pen.width+2*margin,pen.height+2*margin);c.restore()
+  c.save();place(9*lift,21*lift,.9*(1-.9*lift)**2)
+  paint(c,'M960 245Q948 372 893 512L790 566Q846 388 960 245Z',tint(c,960,245,858,478,'#351d19b0','#33181170','#33181100'))
   c.restore()
+  c.save();place(9*lift,21*lift,1-.6*lift)
+  spot(c,846,486,150+40*lift,104+30*lift,'#42201180','#44201500')
+  c.restore()
+  c.save();place(0,0,1);c.drawImage(arm.cel,0,0,pen.width,pen.height);c.restore()
 }
 
 function connect(c:C,t:number){
@@ -102,14 +100,17 @@ function connect(c:C,t:number){
   }
 }
 
-export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,sky:HTMLImageElement,room:Night,s:Specimen){
-  const t=low?(age<4.28?4.2:7.82):age
-  const a=w/h,small=a<1.12
-  const zoom=ease(1.25,8.21,t)
-  const hole=ease(8.61,9.995,t)
+// The camera over the desk, and the same view in the units of the page.
+export function proofView(w:number,h:number,t:number){
+  const a=w/h,small=a<1.12,zoom=ease(1.25,8.21,t)
   const width=small?Math.max(521,a*834):Math.max(891,a*540)
   const view=(z:number)=>shot(w,h,663,259,width/(1+.077*z),small?.5:.68,small?.629:.466)
-  const {camera,paper}=panToPaper(glassCamera(w,h,deskEnd),view(zoom),view(0),t)
+  return {...panToPaper(glassCamera(w,h,deskEnd),view(zoom),view(0),t),zoom}
+}
+export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,sky:HTMLImageElement,room:Night,s:Specimen){
+  const t=low?(age<4.28?held:7.82):age
+  const hole=ease(8.61,9.995,t)
+  const {camera,paper,zoom}=proofView(w,h,t)
   if(t<sketchStart)scene(c,w,h,t+deskEnd,room,s,camera)
   else{
     c.save();lens(c,camera);moonlight(c,camera,room);c.restore()
@@ -125,7 +126,7 @@ export function drawProof(c:C,w:number,h:number,age:number,low:boolean,p:Proof,s
     c.drawImage(p.paper,-4,-4,482,567)
     c.restore()
   }
-  write(c,t,p.nib)
+  write(c,t,p.arm)
   connect(c,t)
   // The triangle opens onto the clouds. Transform its three corners into
   // screen space, keeping the flight on its own continuous camera.

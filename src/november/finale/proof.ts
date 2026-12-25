@@ -19,14 +19,15 @@ function paragraph(c:C,t:number){
   const page=tint(c,-330,-97,270,142,'#d39b6b','#fae2b4','#fff5d8','#fff8e0','#eaba82')
   rect(c,-338,-128,676,256,9,page,3.6,'#472b1f')
   rect(c,-321,-114,642,228,3,null,1.74,'#aa7847')
-  const title=ease(301.36,301.66,t)
+  // The first two lines make room before the title comes.
+  const room=ease(301.17,301.36,t),title=ease(301.36,301.66,t)
   const ink=tint(c,-310,0,291,80,'#39303c','#674436','#211c2f')
   for(let j=0;j<9;j++){
     const origin=-310+rand(j*423)*11
     const length=j===8?325:604-44*rand(j*32.16)
     const y=(j-4)*25
     c.save()
-    if(j<2)c.globalAlpha*=1-title
+    if(j<2)c.globalAlpha*=1-room
     for(let i=0;i<100;){
       const r=rand(i*3.7+j*764)
       const size=Math.round(3+10*r)

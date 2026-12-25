@@ -26,7 +26,7 @@ const times=get('at','0').split(',').flatMap(s=>{
   if(b===undefined)return [a]
   return Array.from({length:Math.floor((b-a)/step+1.0001)},(_,i)=>+(a+i*step).toFixed(3))
 })
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const flags=['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']
 if(process.platform==='darwin')flags.push('--enable-features=Metal')

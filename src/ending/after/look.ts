@@ -47,7 +47,19 @@ export function lookAround(film:House,quiet:()=>boolean){
   function step(close:boolean){
     near=close?1:0
     if(close&&walk){to=Math.round(to);walk.compare(to);version=stories[to].says.length-1;walk.version=version;rewind=true}
-    write()
+    write();if(close)settle();else says.style.minHeight=''
+  }
+  // The words keep the height of the longest caption of a picture, so nothing
+  // moves when another version is on the glass, and the glass stays clear of them.
+  function settle(){
+    const probe=says.cloneNode() as HTMLElement,{width,height,left,top}=box.getBoundingClientRect()
+    if(!walk||!width||!height)return
+    says.style.minHeight='';probe.removeAttribute('aria-live');probe.setAttribute('aria-hidden','true')
+    Object.assign(probe.style,{position:'absolute',visibility:'hidden',margin:'0',minHeight:'0',width:says.offsetWidth+'px'});says.after(probe)
+    let high=0;for(const s of stories[seen].says){probe.textContent=s;high=Math.max(high,probe.offsetHeight)}
+    probe.remove();says.style.minHeight=high+'px'
+    const out=one('.out').getBoundingClientRect()
+    walk.free={left:(out.right+10-left)/width,top:(out.bottom+18-top)/height,foot:(name.getBoundingClientRect().top-12-top)/height}
   }
   const wipe=(v:number)=>{rewind=false;version=Math.max(0,Math.min(stories[seen].says.length-1,v));write()}
 
@@ -74,7 +86,7 @@ export function lookAround(film:House,quiet:()=>boolean){
     write()
   }
   let fresh=0
-  addEventListener('resize',()=>{fresh=4})
+  addEventListener('resize',()=>{fresh=4;if(near)settle()})
 
   async function open(){
     if(!film.visit||box.open)return

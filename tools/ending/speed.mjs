@@ -14,7 +14,7 @@ import {createServer} from 'vite'
 import * as browsers from 'playwright'
 import {part,start,landing,duration,stations,at as begins} from './place.mjs'
 const light=process.argv.includes('light'),[first,at='1',size='1844x1383',which='webkit']=process.argv.slice(2).filter(a=>a!=='light'),table=first==='table',only=table?'all':first,[w,h]=size.split('x').map(Number)
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['ending.html']},logLevel:'error',cacheDir:'node_modules/.vite-ending'})
 await server.listen()
 const browser=await browsers[which].launch(which==='chromium'?{channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-features=Metal']}:{})
 try{

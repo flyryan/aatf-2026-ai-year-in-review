@@ -12,7 +12,8 @@ import {horizon} from './horizon.ts'
 import {deskTime} from '../crossing/office.ts'
 import {linkInsert,stageTime} from '../timing.ts'
 import {link} from './link.ts'
-import {type C,windowed,sheet} from './stage.ts'
+import {rush} from '../../riemann/smear.ts'
+import {type C,windowed,mix,sat,sheet} from './stage.ts'
 
 export const assets:Record<string,string[]>={
   riemann:['sidereal','alba','travertine','olympus','keys','grove','parterre','figurehead','highcloud','oak'],
@@ -26,12 +27,25 @@ export const shots:Record<number,string[]>={
   314:['plinth','evening-room','gamer','links','headland','mill-house','pizzeria'],
   324:['links','headland','mill-house','pizzeria','plinth'],328:['pizzeria','plinth','lab'],334:['lab','plinth']
 }
-export function leaveCity(c:CanvasRenderingContext2D,w:number,h:number,t:number,draw:()=>void){
-  const {dx,dy,zoom}=flight(w,h,t)
+// Roofs and rings race outwards around the tip. A long exposure turns them into
+// streaks. Skunky is no part of that: the camera lifts off from him, and he sinks
+// straight out of the picture, sharp to the end.
+export const liftoff=(t:number)=>sat((t-271.06)/away)**2
+const away=1.1
+const exposure=[.06,.12] as const,grown=1.3
+export function streak(w:number,h:number,t:number){
+  const zoom=(t:number)=>flight(w,h,t).zoom
+  return Math.log(zoom(t+.01)/zoom(t-.01))/.02*mix(...exposure,ease(1,grown,zoom(t)))
+}
+export function leaveCity(c:CanvasRenderingContext2D,w:number,h:number,t:number,draw:(part:()=>number)=>void){
+  const {x,y,dx,dy,zoom}=flight(w,h,t)
   c.save()
   c.translate(dx,dy)
   c.scale(zoom,zoom)
-  draw()
+  draw(()=>{
+    rush(c,x,y,streak(w,h,t))
+    return liftoff(t)
+  })
   c.restore()
 }
 let layer:C|undefined

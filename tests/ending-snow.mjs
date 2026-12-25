@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {at,tap,command,deep,drawn,fur,hands,minutes,quiet,swung,wrote} from '../src/ending/snow/times.ts'
 import {strikes,enter} from '../src/may/timing.ts'
 import {position} from '../src/may/keyboard.ts'
-import {Space,wide,tall,limb,pose} from '../src/ending/snow/space.ts'
+import {Space,wide,tall,limb,pose,capsHigh,ground as plane} from '../src/ending/snow/space.ts'
 import {hallFlake,ground,reach,few,touch} from '../src/ending/snow/fall.ts'
 import {readFileSync} from 'node:fs'
 import {hits} from '../src/ending/music/arrive.ts'
@@ -11,7 +11,7 @@ import {cues,layout,noseAt,passed} from '../src/ending/music/place.ts'
 import {lasts} from '../src/ending/timing.ts'
 import {moment} from '../src/ending/world/moment.ts'
 import {count,passes,place,track} from '../src/ending/snow/prints.ts'
-import {shot} from '../src/ending/snow/layers.ts'
+import {Sheets,lying,shot} from '../src/ending/snow/layers.ts'
 import study from '../src/ending/snow/study.json' with {type:'json'}
 
 const near=(a,b,most,what)=>assert.ok(Math.abs(a-b)<=most,`${what}: ${a} is not ${b}`)
@@ -89,7 +89,36 @@ test('the drawing stands before the fur, and the fur comes before the desk',()=>
     const him=list.filter(o=>o.as==='fur'||o.as==='gold').map(o=>o.far);assert.ok(Math.max(...him)-Math.min(...him)<.01)
   }
 })
+// The painted keys come where the lines were. A sheet that slides in out of the depth
+// showed a second keyboard beside the first.
+test('the painted keyboard lies on the lines until they are gone, and never cuts the monitor',()=>{
+  const skin={of:[0,0,1,1]},far=(u,v)=>1/(plane[0]*u+plane[1]*(v+capsHigh)+plane[2])
+  for(const window of [wide,tall]){
+    const s=new Space(window),list=shot({live:{skins:{near:skin,far:skin,head:skin,caps:skin,screen:skin}}},window===tall),keys=list.filter(o=>o.desk),monitor=list.find(o=>o.order===22)
+    assert.equal(keys.length,2)
+    for(const [u,v] of [[280,450],[520,455],[640,366],[740,420],[400,540]])assert.ok(s.over(u,v,capsHigh).distanceTo(s.at(u,v,far(u,v)))<1e-6)
+    // The lines are gone at 21.15. Until then no key is an inch beside its own.
+    for(let t=keys[0].comes;t<21.15;t+=.01)for(const [u,v] of [[280,450],[640,366],[400,540]])assert.ok(s.at(u,v,1+(far(u,v)-1)*lying(t)).distanceTo(s.over(u,v,capsHigh))<.03,'at '+t)
+    // Its far corner, against the monitor that is still coming.
+    for(let t=monitor.comes;t<24;t+=.01){const x=Math.min(1,(t-monitor.comes)/1.15);assert.ok(monitor.far+1.05*(1-x)**3.2>1+(far(640,366)-1)*lying(t),'they cross at '+t)}
+    assert.equal(lying(22.55),0)
+  }
+})
 // Between prints the way is drawn wider. At a print it goes through the marks.
+test('the monitor comes through the wall unseen and shows itself in front of it, case and screen as one',()=>{
+  const skins=new Proxy({},{get:()=>({of:[0,0,1,1],code:'',uniforms:{}})}),kit={lights:{uniforms:{}},air:{}}
+  for(const phone of [false,true]){
+    const list=shot({live:{skins}},phone),all=new Sheets(kit,new Space(phone?tall:wide),list,64),own=list.map(o=>all.group.children.find(m=>m.renderOrder===o.order).material.uniforms)
+    const [wall,...pair]=[0,1,2].map(i=>own[i]),old=[0,0]
+    for(let t=20;t<23;t+=1/60){
+      all.set({t,fur:0,from:300,pencil:0,closed:0,show:true})
+      const now=pair.map(u=>u.far.value<wall.far.value?u.grown.value:0)
+      assert.equal(now[0],now[1],'only one of them at '+t.toFixed(2))
+      now.forEach((k,i)=>{assert.ok(k>=old[i]&&k-old[i]<.08,(phone?'upright':'wide')+', it steps from '+old[i].toFixed(2)+' to '+k.toFixed(2)+' at '+t.toFixed(2));old[i]=k})
+    }
+    assert.deepEqual(old,[1,1]);all.dispose()
+  }
+})
 test('the gold strands pass through every point marked on every print',()=>{
   const [l,t,w,h]=study.crop
   for(let i=0;i<count;i++)study.marks[(study.prints[i]-study.first)/study.step].forEach(([x,y],j)=>{

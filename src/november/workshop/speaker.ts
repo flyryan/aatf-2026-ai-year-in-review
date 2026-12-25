@@ -1,5 +1,5 @@
-import {type C,type Point,TAU,ease,paint,oval,pulse,spot,tint,stops,windowed} from '../../overture/paint.ts'
-import {box,filament} from '../../august/stage.ts'
+import {type C,type Point,TAU,ease,mix,paint,oval,pulse,spot,tint,stops,windowed} from '../../overture/paint.ts'
+import {box} from '../../august/stage.ts'
 import {rand} from '../../stage/math.ts'
 import {hits} from './timing.ts'
 import {alpha,bone,brass,copper,edge,flare,gold,hoop,ink,jade,label,line,phosphor,ring,screw,steel,track} from './stage.ts'
@@ -98,6 +98,26 @@ function chip(c:C,x:number,y:number,r:number){
   oval(c,-9,-8.8,1.2,1.2,'#090e14')
   c.restore()
 }
+// The camera follows the light until its trail is as wide as a hand. Let it
+// fall off evenly to the sides, and let the light take it in before that.
+const soft=22
+function afterglow(c:C,from:number,to:number){
+  if(to-from<.0001)return
+  const path=new Path2D()
+  for(let i=0;i<=54;i++)path.lineTo(...trace(mix(from,to,i/54)))
+  const light=(r:number)=>.13*(1-r)**2+.5*Math.exp(-((r/.24)**2))
+  c.save()
+  c.globalCompositeOperation='screen'
+  const base=c.globalAlpha
+  for(let i=1;i<=soft;i++){
+    const r=1-i/(soft+1)
+    c.globalAlpha=base*(light(r)-light(r+1/(soft+1)))
+    paint(c,path,null,10.9*r,'#ffe69b')
+  }
+  c.globalAlpha=base
+  paint(c,path,null,.9,'#ffe69b')
+  c.restore()
+}
 function circuit(c:C,t:number){
   oval(c,0,0,104,104,brass(c,-109,-46,86,83),0,1.85,ink)
   oval(c,0,0,97,97,tint(c,-56,-82,76,64,'#296258','#144b40','#0c392f','#1b413f','#112e35'),0,1.9,ink)
@@ -142,7 +162,7 @@ function circuit(c:C,t:number){
   box(c,5,-10,24,19,2,'#0b2529',.88,'#cf9859')
   const beam=windowed(t,5.79,6.25,7.59,7.68)
   alpha(c,beam,()=>{
-    filament(c,trace,Math.max(0,u-.19),u,'#ffe69b',1.36)
+    afterglow(c,Math.max(0,u-.19*(1-ease(7.2,7.47,t))),u)
     flare(c,...p,phosphor.trace,'#ffc457',.975)
   })
 }

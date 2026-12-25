@@ -116,6 +116,22 @@ function grinder(c:C,t:number){
   }
   c.restore()
 }
+// The cups stand on a belt that runs the length of the tray. They are three
+// slats apart, and each slat goes exactly as far as they do.
+export const belt={left:-452,right:384,slat:88,cups:[-119,145],swap:264}
+function conveyor(c:C,on:number){
+  const {left,right,slat,cups,swap}=belt,w=right-left,first=mod(cups[0]+slat/2-left-on*swap,slat)
+  c.save();c.clip(rect(c,left,183,w,21,10,steel(c,183,206),3,edge))
+  for(let x=left+first-slat;x<right+slat;x+=slat){
+    rect(c,x+3,185,slat/2-6,4,2,'#fff3cf8c')
+    // A dark joint under the middle of each cup, a brass rib between two.
+    rect(c,x+slat/2-3,182,6,24,0,'#1d2a35')
+    rect(c,x-8,184,16,20,4,brass(c,183,206),2.4,edge)
+  }
+  // It goes round and under at both ends.
+  for(const [x,to] of [[left,left+26],[right,right-26]])rect(c,Math.min(x,to),180,26,27,0,tint(c,x,0,to,0,'#0d1722d9','#0d172200'))
+  c.restore()
+}
 function cup(c:C,t:number,i:number,pos:number){
   const [start,end]=pulls[i],fill=ease(start+.03,end+.03,t)
   const color=i?['#c1fcdf','#46af9e','#195c64']:['#ffbf8b','#e95434','#922e23']
@@ -188,10 +204,8 @@ export function espresso(s:Set){
   rect(c,-462,188,856,70,17,enamel(c,187,258),4,edge)
   rect(c,-449,204,822,10,4,brass(c,203,216),1,edge)
   for(const x of [-423,-393,322,353])bolt(c,x,235,6,x*.3)
-  rect(c,-457,185,542,19,5,steel(c,185,204),2,edge)
-  for(let j=0;j<12;j++)rect(c,-443+mod(j*46-cups*264,524),196,18,5,2,edge)
-  cup(c,t,0,-119-264*cups)
-  cup(c,t,1,145-264*cups)
+  conveyor(c,cups)
+  for(const i of [0,1])cup(c,t,i,belt.cups[i]-belt.swap*cups)
   beans(c,t)
   grinder(c,t)
   specks(c,t)

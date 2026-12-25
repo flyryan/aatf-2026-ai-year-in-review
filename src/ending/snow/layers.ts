@@ -4,7 +4,7 @@ import type {Kit} from '../station.ts'
 import {lit,noise,tone} from '../world/glsl.ts'
 import {lighting} from '../world/air.ts'
 import {sat,smooth} from '../../stage/math.ts'
-import type {Space} from './space.ts'
+import {type Space,capsHigh,ground} from './space.ts'
 import type {Box} from './flat.ts'
 import type {Live,Skin} from './live.ts'
 import {at} from './times.ts'
@@ -16,7 +16,9 @@ import {at} from './times.ts'
 // it comes: an arm or the rest of him, in one wave of fur, or the drawing of
 // light that is there before the fur.
 type As='arm'|'fur'|'gold'
-export interface SheetOptions{of:Box,map?:Texture,skin?:Skin,far:number,order:number,as?:As,comes?:number,rim?:boolean}
+// `desk` is a part that does not slide in: it appears on the desk where the lines were,
+// and then rises into its sheet.
+export interface SheetOptions{of:Box,map?:Texture,skin?:Skin,far:number,order:number,as?:As,comes?:number,rim?:boolean,desk?:boolean}
 // Of one arm, in units from its fingertips: how much later its fur sets out, and
 // where its outline ends at the body.
 export interface Reach{late:number,ends:number}
@@ -29,8 +31,8 @@ export function shot({plate,monitor,keys,sit,gold,live}:{plate:Texture,monitor:T
     {of:[-100,-257.8,1100,1269.5],map:plate,far:phone?1.22:1.50,order:20,comes:20.55,rim:true},
     {of:[112,40,520,412],map:monitor,far:phone?1.10:1.22,order:22,comes:20.8,rim:true},
     {...part('screen'),far:phone?1.097:1.217,order:22.5,comes:20.8},
-    {of:[252,340,520,221.78],map:keys,far:1.0,order:24,comes:20.65,rim:true},
-    {...part('caps'),far:.998,order:24.5,comes:20.65},
+    {of:[252,340,520,221.78],map:keys,far:1.0,order:24,comes:20.65,rim:true,desk:true},
+    {...part('caps'),far:.998,order:24.5,comes:20.65,desk:true},
     {...part('far'),far:.93,order:26,as:'arm'},
     {of:[525,268,475.1,742.2],map:sit,far:phone?.86:.80,order:28,comes:at.draw,as:'fur',rim:true},
     {...part('head'),far:phone?.855:.795,order:28.5,as:'fur'},
@@ -38,15 +40,29 @@ export function shot({plate,monitor,keys,sit,gold,live}:{plate:Texture,monitor:T
     {...part('near'),far:.72,order:30,as:'arm'}
   ]
 }
+// How far away a sheet is while it slides in out of the depth.
+const slides=(o:{far:number,comes?:number},t:number)=>o.far+1.05*Math.pow(1-sat((t-(o.comes??0))/1.15),3.2)
+// When a sheet begins to show itself. The monitor sets out from behind the painted wall:
+// it would stand there from one picture to the next as it comes through. So it waits for
+// that, and its case and its screen come as one.
+function shows(list:readonly SheetOptions[],o:SheetOptions){
+  const wall=list[0],own=list.filter(p=>p.comes===o.comes);let t=o.comes??0
+  if(o!==wall&&!o.as&&!o.desk)while(own.some(p=>slides(p,t)>slides(wall,t)))t+=1/240
+  return t
+}
+// How much of the keyboard still lies on the desk.
+export const lying=(t:number)=>1-smooth(21,22.2,t)
 const lies=(o:SheetOptions)=>1-(o.order-20)*.0006
 const vertex=/* glsl */`
 uniform vec4 box;uniform vec4 window;uniform vec3 eye;uniform float scale;uniform float far;uniform float closed;uniform float plain;uniform float lie;
-uniform vec4 spine[5];uniform float relief;uniform float late;
+uniform vec4 spine[5];uniform float relief;uniform float late;uniform float low;
 varying vec2 q;varying vec2 st;varying float chain;
+// How far away the caps of the keys are on the desk.
+float keys(vec2 q){return 1./max(.2,dot(vec3(${ground.map(v=>v.toFixed(8)).join(',')}),vec3(q.x,q.y+${capsHigh},1.)));}
 vec3 place(vec2 q,float r){vec2 p=(q-window.xy-window.zw*.5)*vec2(scale,-scale);return vec3(eye.xy+(p-eye.xy)*r,eye.z*(1.-r));}
 void main(){
   st=uv;q=box.xy+vec2(uv.x,1.-uv.y)*box.zw;chain=0.;
-  float r=far;
+  float r=mix(far,far*keys(q),low);
   if(relief>0.){
     // Bend the sheet around the bones: every point takes its depth from the
     // nearest part of the arm, and stands a little in front of it.
@@ -58,8 +74,8 @@ void main(){
       if(o<least){least=o;chain=run+(i==3?max(0.,dot(q-a,d)/max(l,1e-3)):l*k);}
       run+=l;
     }
-    // Never behind the keys, whose sheet stands upright at 1.
-    r=mix(far,min(sum/w-.012,.985),relief);
+    // Never behind the keys, whose sheet stands upright at 1 or still lies on the desk.
+    r=mix(far,min(sum/w-.012,min(.985,mix(1.,keys(q),low)-.012)),relief);
   }
   // Closed, they still lie one upon the other, a millimetre apart.
   r=mix(r,lie,closed);
@@ -115,7 +131,7 @@ export class Sheets{
   // Small, for the light alone, as long as the sheets are open.
   readonly glow:WebGLRenderTarget
   private readonly camera=new OrthographicCamera(-1,1,1,-1,0,1)
-  private readonly own:{mesh:Mesh<BufferGeometry,ShaderMaterial>,rim?:Mesh<BufferGeometry,ShaderMaterial>,comes:number,far:number,as?:As}[]=[]
+  private readonly own:{mesh:Mesh<BufferGeometry,ShaderMaterial>,rim?:Mesh<BufferGeometry,ShaderMaterial>,comes:number,shows:number,far:number,as?:As,desk?:boolean}[]=[]
   private readonly shared
   private readonly gloss:Mesh<BufferGeometry,ShaderMaterial>
   private readonly kit:Kit
@@ -127,12 +143,12 @@ export class Sheets{
     this.map=target(tall);this.glow=target(256)
     this.shared={fur:{value:0},pencil:{value:0},from:{value:300},gold:{value:list.find(o=>o.as==='gold')?.map},window:{value:new Vector4(left,top,w,h)},eye:{value:eye},scale:{value:scale},closed:{value:0},plain:{value:0},gain:{value:1}}
     for(const o of list){
-      const g=new PlaneGeometry(1,1,o.as==='arm'?56:1,o.as==='arm'?28:1)
+      const g=new PlaneGeometry(1,1,o.as==='arm'?56:o.desk?48:1,o.as==='arm'?28:o.desk?24:1)
       const mesh=new Mesh(g as BufferGeometry,new ShaderMaterial({transparent:true,side:DoubleSide,vertexShader:vertex,fragmentShader:fragment(o.skin?.code??(o.as==='gold'?ink:still),o.as??'none'),
         // Whatever is his lies in one order; the arm before him is not to hide behind him.
         depthWrite:o.as!=='fur'&&o.as!=='gold',
         uniforms:{...this.shared,box:{value:new Vector4(...o.of)},...(o.skin?.uniforms??{map:{value:o.map}}),far:{value:o.far},lie:{value:lies(o)},grown:{value:0},
-          late:{value:0},ends:{value:1},relief:{value:o.as==='arm'?1:0},spine:{value:Array.from({length:5},()=>new Vector4(0,0,1,20))}}}))
+          late:{value:0},ends:{value:1},low:{value:0},relief:{value:o.as==='arm'?1:0},spine:{value:Array.from({length:5},()=>new Vector4(0,0,1,20))}}}))
       mesh.frustumCulled=false;mesh.renderOrder=o.order
       let rim
       if(o.rim){
@@ -145,7 +161,7 @@ export class Sheets{
             gl_FragColor=vec4((vec3(.36,.95,.76)*v*(.20+.55*clamp(k.z,0.,1.))+vec3(1.,.8,.5)*.05)*max(1.,show),min(1.,show));}`}))
         rim.frustumCulled=false;rim.renderOrder=o.order+.4;this.group.add(rim)
       }
-      this.own.push({mesh,rim,comes:o.comes??0,far:o.far,as:o.as});this.group.add(mesh)
+      this.own.push({mesh,rim,comes:o.comes??0,shows:shows(list,o),far:o.far,as:o.as,desk:o.desk});this.group.add(mesh)
     }
     // The hall mirrors in them as they close, as it will in the pane that they become.
     this.gloss=new Mesh(new PlaneGeometry(w*scale,h*scale) as BufferGeometry,new ShaderMaterial({transparent:true,depthWrite:false,blending:AdditiveBlending,uniforms:{...lighting(kit.lights,kit.air),much:{value:0}},
@@ -167,11 +183,13 @@ export class Sheets{
   set({t,fur,from,pencil,closed,show}:{t:number,fur:number,from:number,pencil:number,closed:number,show:boolean}){
     const s=this.shared;s.closed.value=closed;s.fur.value=fur;s.from.value=from;s.pencil.value=pencil
     const much=closed*closed*closed;this.gloss.material.uniforms.much.value=much;this.gloss.visible=show&&much>.01
-    for(const {mesh,rim,comes,far,as} of this.own){
-      const u=mesh.material.uniforms,x=sat((t-comes)/1.15),e=1-Math.pow(1-x,3.2)
-      const g=as==='arm'?Math.max(fur,pencil):as==='fur'?Math.max(0,fur-from+90):as==='gold'?pencil*(fur<from+600?1:0):smooth(0,.42,x)
+    for(const {mesh,rim,comes,shows,far,as,desk} of this.own){
+      const u=mesh.material.uniforms,x=sat((t-comes)/1.15)
+      const g=as==='arm'?Math.max(fur,pencil):as==='fur'?Math.max(0,fur-from+90):as==='gold'?pencil*(fur<from+600?1:0):smooth(0,.42,(t-shows)/1.15)
       u.grown.value=g;mesh.visible=g>0&&show
-      const r=as?far:far+1.05*(1-e);u.far.value=r
+      const r=as?far:slides({far,comes},t);u.far.value=desk?far:r
+      // An arm gives way to the lying keys a moment before they are there.
+      u.low.value=desk?lying(t):as==='arm'?smooth(20.1,20.65,t)*lying(t):0
       if(rim){
         const v=rim.material.uniforms;v.far.value=r
         v.show.value=smooth(0,.25,x)*(1+1.4*Math.exp(-Math.max(0,t-comes-.75)*2.6)*smooth(.3,.7,x))*(1-.55*closed);rim.visible=show&&v.show.value>.01

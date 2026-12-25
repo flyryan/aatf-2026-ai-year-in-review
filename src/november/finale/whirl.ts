@@ -10,6 +10,7 @@ import {flyby} from '../../riemann/causeway.ts'
 import {beacon} from '../../riemann/crown.ts'
 import {stageTime} from '../../riemann/interview.ts'
 import {at,presentation} from '../timing.ts'
+import {whole} from '../../stage/whole.ts'
 import {type C,type Art,focus,rand,sat,mix,ease,sheet,spot,halo,pulse,sparkle,track,cover,foley} from './stage.ts'
 
 function lamps(){
@@ -101,9 +102,15 @@ export function whirl(c:C,w:number,h:number,t:number){
   if(coverage===0){c.restore();return}
   c.globalAlpha=gain*(.118+.073*core)
   halo(c,x,y,diam*.53,diam*.45)
+  // While the whirl comes up, thousands of its lamps are too faint to change a
+  // single tone. They cost the same as the others.
+  const faint=coverage<gain?.5/255:0
   // Light adds up in any order. Safari is quicker with all the lamps first
   // and all the trails after them than with the two by turns.
   const trails:(()=>void)[]=[]
+  // Chrome takes thousands of lamps in several passes and does not say where one ends.
+  let many=0
+  const often=()=>{if(++many%200===0)whole(c)}
   for(const s of seeds){
     const life=(s.start+pose.clock/s.speed)%1
     const pos=travel(s.n,life)
@@ -122,15 +129,19 @@ export function whirl(c:C,w:number,h:number,t:number){
     const flash=.39+.61*(.5+.5*Math.cos(pose.clock*34+s.seed*730))**3
     const r=diam*(.00163+.00245*s.heat+.005*s.shine+.0089*s.fire*flash)+spread*k*3
     const width=Math.max(.85,r*.767)
-    c.globalAlpha=sat(pow*Math.min(1,r*.49)*(.26+.55*s.heat))
-    c.drawImage(hot?gold:amber,X-width,Y-width,2*width,2*width)
+    const lamp=sat(pow*Math.min(1,r*.49)*(.26+.55*s.heat))
+    c.globalAlpha=lamp
+    if(lamp>=faint)c.drawImage(hot?gold:amber,X-width,Y-width,2*width,2*width)
+    often()
     if(s.fire>.942&&flash>.6)sparkle(c,X,Y,r*flash*.76,.21*t+s.shift)
     if(!s.exposure||spread>.87||diam<18)continue
+    const pen=diam*(.00085+.00188*s.shine)
+    const trail=sat(pow*(1-spread)*Math.min(1,pen)*(.306+.439*s.shine))
     trails.push(()=>{
-      const pen=diam*(.00085+.00188*s.shine)
+      if(trail<faint)return
       c.strokeStyle=hot?'#ffd382':'#ff9a42'
       c.lineWidth=Math.max(.64,pen)
-      c.globalAlpha=sat(pow*(1-spread)*Math.min(1,pen)*(.306+.439*s.shine))
+      c.globalAlpha=trail
       c.beginPath();c.moveTo(X,Y)
       for(let j=1;j<=12;j++){
         const shift=s.exposure*j/(10*s.speed)
@@ -141,12 +152,14 @@ export function whirl(c:C,w:number,h:number,t:number){
         c.lineTo(X2,Y2)
         if(j%4===0){
           c.stroke();c.beginPath();c.moveTo(X2,Y2)
+          if(c.globalAlpha*.53<faint)break
           c.globalAlpha*=.53
         }
       }
       c.stroke()
     })
   }
-  for(const draw of trails)draw()
+  for(const draw of trails){draw();often()}
   c.restore()
+  whole(c)
 }

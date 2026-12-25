@@ -1,0 +1,92 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createServer} from 'vite'
+import {start,landing,stations,at} from '../src/ending/timing.ts'
+
+// Places that are built while somebody waits for them, and let go again. The hall and the
+// landing are stand-ins here: only the order of things counts.
+const canvas=()=>{
+  const c={width:300,height:150,style:{},dataset:{}},pen=new Proxy({canvas:c,measureText:s=>({width:s.length*50}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})},
+    {get:(o,k)=>k in o?o[k]:()=>({addColorStop(){}}),set:(o,k,v)=>{o[k]=v;return true}})
+  c.getContext=()=>pen
+  return c
+}
+Object.assign(globalThis,{innerWidth:1280,innerHeight:720,location:{search:''},HTMLCanvasElement:class{},Image:class{},
+  Path2D:class{ellipse(){} moveTo(){} lineTo(){} bezierCurveTo(){} quadraticCurveTo(){} closePath(){} arc(){} arcTo(){} rect(){} roundRect(){} addPath(){}},
+  document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,getElementById:()=>null,querySelectorAll:()=>[],fonts:{load:async()=>[]}}})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+test.after(()=>server.close())
+const {Credits}=await server.ssrLoadModule('/src/ending/credits.ts'),{Ending}=await server.ssrLoadModule('/src/ending/reel.ts')
+const pause=(ms=0)=>new Promise(go=>setTimeout(go,ms))
+
+const hall=arrived=>{
+  const c=Object.assign(Object.create(Credits.prototype),{canvas:{width:1280,height:720},set:true,links:new Map(),scene:{remove(){}},host:{arrived:()=>arrived(c)},places:stations.map(([id])=>({id,ready:false}))})
+  c.build=function*(p){for(let i=0;i<4;i++)yield 'work';p.station={dispose(){}};p.ready=true}
+  return c
+}
+test('whoever hears that a place stands may let go of it at once',async()=>{
+  for(const how of ['step','ready']){
+    let heard=0
+    const c=hall(c=>{if(++heard===1)for(const p of c.places)c.drop(p)}),t=at.names+8
+    if(how==='ready')await c.ready(t);else while(!c.whole(t))assert.ok(c.step(t),'it counts as a place that can’t be built')
+    assert.ok(c.whole(t),how+': it is built again');assert.ok(heard>1)
+  }
+})
+
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' is not '+b)
+// A landing that keeps only the picture of the second it is asked for.
+const film=(o={})=>{
+  const kept={at:undefined,steps:0,asked:[]},first={frameAt(){},whole:t=>{kept.asked.push(t);return Math.abs((kept.at??-99)-t)<4},step:t=>{if(first.whole(t))return;if(++kept.steps%5===0)kept.at=t;return kept.steps%5===1?'wait':'work'},...o}
+  return {kept,film:Object.assign(Object.create(Ending.prototype),{first,hurrying:false,lands:landing,over:landing+3,until:'credits',broken:new Set(),last:start+2,december:{frameAt(){},prepareNext(){}},screen:{dispatchEvent(){}},page:{},stage:{},fit(){},open(){}})}
+}
+test('a landing that keeps little is asked before its picture is shown, after every jump',async()=>{
+  const {film:f,kept}=film()
+  for(const t of [2,30,8,landing-1]){
+    assert.ok(!f.stands(start+t),'not yet at '+t);await f.arrive(()=>start+t);assert.ok(f.stands(start+t));near(kept.at,t)
+  }
+  // While it is still built for the first time, nothing else counts.
+  f.warming=(function*(){yield 'work'})();assert.ok(!f.stands(start+landing-1));await f.arrive(()=>start+landing-1);assert.ok(!f.warming&&f.stands(start+landing-1))
+  // The film's own end lies behind the landing's, where nothing follows it.
+  f.lands=Infinity;await f.arrive(()=>start+landing+20);near(kept.at,landing+3)
+})
+test('whoever comes from somewhere else sees that picture until the landing has the right one',async()=>{
+  const drawn=[],{film:f}=film({frameAt:t=>drawn.push(t)}),page=f.page={hidden:true},stage=f.stage={hidden:false}
+  f.frameAt(start+30);assert.ok(page.hidden&&!stage.hidden&&!drawn.length,'its last picture from another place is on the screen')
+  while(f.hurrying)await pause(1)
+  f.frameAt(start+30);assert.ok(!page.hidden&&stage.hidden);near(drawn.pop(),30)
+  // Within the landing it keeps its own picture until then.
+  f.frameAt(start+8);assert.ok(!page.hidden);near(drawn.pop(),8);while(f.hurrying)await pause(1)
+})
+test('back in December, the landing gets its first pictures again before the join',()=>{
+  const {film:f,kept}=film();kept.at=40
+  for(let t=-20;t<-.5;t+=1/30)f.prepareNext(start+t)
+  assert.equal(kept.at,0,'the film would stand still at the join');assert.ok(f.stands(start))
+  const before=kept.steps;f.prepareNext(start-.4);assert.equal(kept.steps,before)
+})
+test('a landing that keeps everything is never asked, and one that can’t go on holds nobody up',async()=>{
+  const {film:f}=film({whole:undefined,step:undefined});assert.ok(f.stands(start+20));f.prepareNext(start-3)
+  const {film:g}=film({whole:()=>false,step:()=>undefined});assert.ok(!g.stands(start+5));await g.arrive(()=>start+5);assert.ok(g.stands(start+5))
+})
+
+test('a page whose graphics come back in a moment still gets the ending',async()=>{
+  const was={document:globalThis.document,location:globalThis.location}
+  // The page is opened anew each time, and its graphics are missing for the first `gone` questions.
+  const visit=async(hash,gone)=>{
+    let asked=0
+    const rail={value:'0',max:'2249'},gl={getExtension:()=>null}
+    globalThis.location={search:'',hash}
+    globalThis.document={...was.document,createElement:()=>({getContext:()=>asked++<gone?null:gl}),getElementById:()=>rail,querySelector:s=>s.includes('film-ends')?{content:'credits'}:null}
+    server.moduleGraph.invalidateAll()
+    const join=await server.ssrLoadModule('/src/ending/join.ts'),{ends}=await server.ssrLoadModule('/src/ending/timing.ts'),at=performance.now()
+    const waited=!!join.deciding;await join.deciding
+    return {waited,whole:join.extra===ends.credits,extra:join.extra,sound:join.sound,rail,time:performance.now()-at}
+  }
+  try{
+    const now=await visit('',0);assert.ok(!now.waited&&now.whole);assert.equal(now.sound,'ending/review.m4a')
+    const link='#t='+(start+landing+200),[late,never,plain]=[await visit(link,7),await visit('',Infinity),await visit('',2)]
+    assert.ok(late.waited&&late.whole,'a link into the credits waits');assert.equal(late.rail.max,'2249')
+    assert.ok(plain.whole,'and so does the start, for a moment')
+    // Without graphics the film ends with December, and nobody waits long to see it.
+    assert.equal(never.extra,0);assert.equal(never.sound,'december/review.m4a');assert.ok(Number(never.rail.max)<2249);assert.ok(never.time<2500)
+  }finally{Object.assign(globalThis,was);server.moduleGraph.invalidateAll()}
+})

@@ -1,5 +1,6 @@
 import {December} from '../december/reel.ts'
 import times from '../previously/times.json' with {type:'json'}
+import cues from '../../art/ending/landing/cues.json' with {type:'json'}
 import {start,landing,duration,ends,at,stations,type StationId} from './timing.ts'
 import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './station.ts'
 import {loadCels,decode} from '../overture/stream.ts'
@@ -7,6 +8,8 @@ import {Credits,type Visit} from './credits.ts'
 import {begin,some} from './steps.ts'
 import './sheet.css'
 
+// From here on the film is small in the monitor, in seconds after the join.
+const shrunk='small' in cues?Number(cues.small):3.4
 const master=typeof location!=='undefined'&&new URLSearchParams(location.search).has('capture')
 const found=import.meta.glob<{make:MakeLanding}>('./landing/index.ts')
 const picture=async(path:string)=>{
@@ -84,7 +87,9 @@ export class Ending{
   private get reel(){
     if(!this.credits){
       this.stage=sheet(this.screen,'hall');this.page.after(this.stage)
-      this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>this.renew()},master)
+      try{this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>this.renew()},master)}
+      // Without graphics there is no hall. Whoever asks again begins with a new canvas.
+      catch(e){this.stage.remove();this.stage=undefined;throw e}
       this.credits.resize(this.w,this.h)
     }
     return this.credits
@@ -103,7 +108,7 @@ export class Ending{
     if(load)return this.opening=load().then(({make})=>{
       this.page.width=this.w;this.page.height=this.h
       const kit:LandingKit={canvas:this.page,picture,film:this.film,alone:this.until==='landing'}
-      this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare()
+      this.first=make(kit);this.first.resize(this.w,this.h);this.warming=this.first.prepare(Math.max(0,this.last-start))
       this.tell(0,this.first.says)
     },e=>console.error('Landing',e))
   }
@@ -127,16 +132,21 @@ export class Ending{
     if(t<-begin){this.release();return}
     void this.open()
     if(this.warming)some(()=>{const next=this.warming!.next();if(!next.done)return next.value;this.warming=undefined},-t)
+    // Somebody was in the landing and went back: its first pictures may be gone by now.
+    else if(t<0)some(()=>this.first?.step?.(0),-t)
     // The credits begin once the film has shrunk into the monitor and no longer needs
     // the graphics card for itself. The landing has time to spare.
-    else if(t>3.4&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
+    else if(t>shrunk&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
   }
   frameAt(time:number,low=false){
     if(this.away?.at===time)return
     this.away=undefined;this.last=time;this.dark=false
     if(!this.there())void this.hurry()
-    const t=time-start
-    this.page.hidden=!(t>=0&&t<this.lands)
+    const t=time-start,here=t>=0&&t<this.lands
+    // The page still shows the place it was left at. Until it has the right picture, what
+    // was on the screen before the jump stays there.
+    if(here&&this.page.hidden&&!this.there())return
+    this.page.hidden=!here
     if(this.stage)this.stage.hidden=t<this.lands
     if(t<0){this.fit(this.w,this.h);this.december.frameAt(time,low);return}
     if(t<this.lands){this.first?.frameAt(Math.min(t,this.over),low);return}
@@ -147,7 +157,7 @@ export class Ending{
   stands(time:number){
     const t=time-start
     if(t<0||master||this.broken.has(this.part(t)))return true
-    return t<this.lands?!!this.first&&!this.warming:!!this.credits?.whole(Math.min(t,duration)-landing)
+    return t<this.lands?!!this.first&&!this.warming&&(this.first.whole?.(Math.min(t,this.over))??true):!!this.credits?.whole(Math.min(t,duration)-landing)
   }
   private there(){return this.stands(this.last)}
   // The player holds the film until a moment stands, or until nobody wants it any more.
@@ -168,7 +178,8 @@ export class Ending{
         let step:Step|undefined
         if(t>=this.lands)step=this.reel.step(Math.min(t,duration)-landing)
         else if(!this.first)await this.open(),step=this.first&&'work'
-        else{const next=this.warming!.next();if(next.done)this.warming=undefined;step=next.done?'work':next.value}
+        else if(this.warming){const next=this.warming.next();if(next.done)this.warming=undefined;step=next.done?'work':next.value}
+        else step=this.first.step?.(Math.min(t,this.over))
         // It can't be built. Somebody has been told already.
         if(!step&&!this.there()){this.broken.add(this.part(t));return}
         if(step==='wait'||performance.now()-since>8){await new Promise(go=>setTimeout(go,step==='wait'?4:0));since=performance.now()}

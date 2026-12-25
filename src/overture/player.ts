@@ -286,7 +286,8 @@ export function player(options:Options){
   function render(){
     if(!film||starting||preview!==undefined)return
     if(poster){
-      if(!coverReady)return
+      // Each picture of the cover lets go of the ending. Not while somebody waits for it.
+      if(!coverReady||buffering)return
       still?.classList.remove('waiting')
       attempt(()=>film!.frameAt(reduced?-1:-1-performance.now()/1000,reduced))
       return

@@ -3,16 +3,26 @@ import {travel,libraryCamera} from './camera.ts'
 import {elevation} from './streamlines.ts'
 import type {FlowPose} from './flow-map.ts'
 
+// The share of the time that is left. The caption has just called the vortex
+// shrinking. It draws in as the words leave, so the turn without words shows it,
+// and gets smaller at the pace of the paper's own scale: the width is the
+// square root of this.
+export const draw={from:37.9,start:1.1,until:46.38}
+export function left(t:number){
+  const {from,start,until}=draw,x=sat((t-from)/start)
+  const gone=start*(x**3-x**4/2)+Math.max(0,t-from-start)
+  return Math.max(.00009,1-gone/(until-from-start/2))
+}
+
 // A time-lapse of successively smaller reference fields. A single fast
 // region contracts in all dimensions. Each tracer flows *out* at a pole.
 export function solution(t:number):FlowPose{
   const u=sat((t-40.94)/5.44)
-  const tau=Math.max(.00009,1-u**1.79)
   const rise=smooth(33.37,37.77,t)
   return {
     tilt:elevation+.677*(1-rise)-.042*Math.sin((t-38.7)*1.14)*rise+.086*u,
     azimuth:.236*(t-39.52)+.48*u*u,
-    tau, perspective:.165,
+    tau:left(t), perspective:.165,
     clock:.157*(t-30)+.0059*(t-35)**2+.79*u**3,
     reveal:1.5*smooth(33.46,36.68,t),
     power:(.663+.224*rise+u*.206)*(1-smooth(46.18,46.42,t))
@@ -24,7 +34,7 @@ export function chamber(w:number,h:number,t:number){
   const phone=1-smooth(.94,1.33,w/h)
   const camera=libraryCamera(t,w/h)
   const angle=-camera.orbit-camera.roll
-  const rise=travel(t,[[33.31,0],[34.04,.089],[35.21,.648],[36.93,.943],[39.6,1],[41.7,.971],[45.5,.835]])
+  const rise=travel(t,[[33.31,0],[34.04,.089],[35.21,.648],[36.93,.965],[38.3,1],[41.7,.971],[45.5,.835]])
   const hero=smooth(36.33,39.38,t)*(1-smooth(40.13,42.36,t))
   const turn=angle-.085*Math.max(0,t-30)
   const slide=(.125-.122*hero)*(1-phone)-.053*phone

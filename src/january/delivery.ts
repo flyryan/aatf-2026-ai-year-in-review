@@ -1,5 +1,6 @@
 import {type C,ease,mix,paint,oval,sheet,spot} from '../overture/paint.ts'
 import {Plume} from './plume.ts'
+import {whole} from '../stage/whole.ts'
 
 function foldedMap(){
   const q=sheet(384,253)
@@ -70,6 +71,7 @@ export class Delivery {
       c.shadowColor='#180b0d7a';c.shadowOffsetY=11;c.shadowBlur=13
       c.fillStyle='#412312';c.fillRect(-W*.5,-H*.5,W,H)
       c.restore()
+      whole(c)
       stock(c,art,W,H,pitch,5.71*(1-push))
       c.restore()
     }

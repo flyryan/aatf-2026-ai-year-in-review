@@ -4,10 +4,14 @@ import {createHash} from 'node:crypto'
 import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises'
 const mockups=['factors','flock','press','press-left','glasswing','rally','journal']
 const backgrounds=['stock','walnut','sky','office','hall','arena','nocturne']
-const cutouts=['printer','quill','bat','catch','specimen']
+const cutouts=['printer','writing','bat','catch','specimen']
 // Both press compositions and both grip studies are superseded by the
-// articulated left paw in stamp.ts. Only their receipts belong in this pack.
-const studies=['stamp','grip']
+// articulated left paw in stamp.ts, the quill and its longer sheet by writing.
+// Only their receipts belong in this pack.
+const studies=['stamp','grip','quill','quill-long']
+// Skunky writes with his left paw. The master shows the right one: the grip
+// has neither tail nor knot in it, so it ships as its mirror image.
+const mirrored=new Set(['writing'])
 const retired=new Set(['press','press-left',...studies])
 const masters=[]
 for (const path of ['art/april','public/april'])await mkdir(path,{recursive:true})
@@ -28,8 +32,9 @@ for(const slug of [...mockups,...backgrounds,...cutouts,...studies]){
     const {data,info}=await sharp(bytes).raw().toBuffer({resolveWithObject:true})
     if(info.channels!==4)throw Error('Expected transparency for '+stem)
     matte(data,width,height)
-    await sharp(data,{raw:{width,height,channels:4}}).resize({width:spec.width,withoutEnlargement:true})
-      .webp({quality:92,alphaQuality:100,effort:5}).toFile(dest)
+    await sharp(data,{raw:{width,height,channels:4}}).flop(mirrored.has(slug)).resize({width:spec.width,withoutEnlargement:true})
+      // The arm lies large on white paper, where its dark shading must not break up.
+      .webp({quality:slug==='writing'?96:92,smartSubsample:slug==='writing',alphaQuality:100,effort:5}).toFile(dest)
   }else{
     await copyFile('working/art-review/'+stem+'.webp',dest)
   }

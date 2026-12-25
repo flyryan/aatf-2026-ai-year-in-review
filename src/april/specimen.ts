@@ -9,7 +9,7 @@ const lower='M133 715H469L476 455L473 425L468 398L465 378Q393 363 267 379L204 40
 type Pin={x:number,y:number,at:number}
 export type Plate={im:HTMLCanvasElement,gloss:HTMLCanvasElement,x:number,y:number,w:number,h:number}
 export type Wing=Plate&{sign:number,hind:boolean,pins:Pin[]}
-export type Specimen={wings:Wing[],dot:HTMLCanvasElement,flare:HTMLCanvasElement}
+export type Specimen={wings:Wing[],prepare:()=>Generator<void>,dot:HTMLCanvasElement,flare:HTMLCanvasElement}
 
 // Choose only clear panes. A point on a brass rim would look like a rivet.
 // Each pass of the harp crosses the image in the opposite direction.
@@ -69,10 +69,16 @@ function gleam(star:boolean){
 // the full cutouts and the expensive per-pixel wing lighting map.
 export function prepareSpecimen(im:HTMLImageElement):Specimen{
   let wings:Wing[]|undefined
-  return {get wings(){return wings??=cutWings(im)},dot:gleam(false),flare:gleam(true)}
+  function* prepare(){
+    if(wings)return
+    const cut=yield* cutWings(im)
+    wings??=cut
+  }
+  return {get wings(){for(const _ of prepare());return wings!},prepare,dot:gleam(false),flare:gleam(true)}
 }
 
-function cutWings(im:HTMLImageElement){
+// One step a wing, and one for the lights.
+function* cutWings(im:HTMLImageElement){
   const sample=sheet(1000,750)
   const scale=im.width/1000
   function cut(x:number,y:number,w:number,h:number,path:string,sign:number):Plate{
@@ -109,6 +115,7 @@ function cutWings(im:HTMLImageElement){
     const part=hind?cut(sign===1?523:130,360,347,355,lower,sign):
       cut(sign===1?523:20,38,457,366,upper,sign)
     wings.push({...part,sign,hind,pins:[]})
+    yield
   }
   const lights=pinpoints(sample.getImageData(0,0,1000,750).data)
   for(const w of wings)w.pins=lights.filter(p=>Math.sign(p.x-500)===w.sign&&(p.y>377)===w.hind)

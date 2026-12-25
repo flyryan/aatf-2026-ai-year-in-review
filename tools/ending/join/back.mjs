@@ -7,11 +7,11 @@ import {chromium} from 'playwright'
 import {mkdirSync} from 'node:fs'
 import sharp from 'sharp'
 import {hosted} from '../hosted.mjs'
-import {joins,landing} from '../place.mjs'
+import {joins,landing,duration,at} from '../place.mjs'
 const [out,size='1280x720']=process.argv.slice(2),[width,height]=size.split('x').map(Number),most=25000,wrong=[]
 mkdirSync(out,{recursive:true})
 const site=await hosted(),browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})
-const near=joins+landing+88,far=joins+landing+222
+const near=joins+landing+at.swirl+11,far=joins+landing+at.names+8,end=joins+duration
 async function visit(name,t,still,what){
   const page=await browser.newPage({viewport:{width,height},...(still?{reducedMotion:'reduce'}:{})}),fault=text=>{wrong.push(name+': '+text)}
   page.on('pageerror',e=>fault(e.message));page.on('console',m=>{if(m.type()==='error')fault(m.text().slice(0,200))})
@@ -44,7 +44,7 @@ await visit('into the credits and back before they stand',joins-200,false,async(
 await visit('the same over the very start of the film',joins-200,false,async({page,seek,stands,runs})=>{
   await seek(far);await page.waitForTimeout(250);await seek(0);const first=await stands();await seek(near);return 'stands after '+first+' and '+await stands()+', four seconds of film take '+await runs(near)
 })
-await visit('Look around, Back twice, and at once to the scrubber',joins+landing+291.2,false,async({page,fault,press,stands,morning})=>{
+await visit('Look around, Back twice, and at once to the scrubber',end,false,async({page,fault,press,stands,morning})=>{
   await morning();await press('#after [data-look]');await page.waitForSelector('#walk.there',{timeout:60000});await page.waitForTimeout(1500)
   await press('#walk .out');await page.waitForTimeout(90);await press('#walk .out');await page.waitForTimeout(150)
   if(await page.evaluate(()=>document.querySelector('#walk').open))await page.waitForFunction(()=>!document.querySelector('#walk').open,null,{timeout:most})
@@ -54,7 +54,7 @@ await visit('Look around, Back twice, and at once to the scrubber',joins+landing
   if(Math.abs(t-near)>60)fault('the jump went to '+t)
   return 'stands after '+how
 })
-for(const still of [false,true])await visit('Look around, and Back before it has opened'+(still?', with less motion':''),joins+landing+291.2,still,async({page,fault,press,morning,light})=>{
+for(const still of [false,true])await visit('Look around, and Back before it has opened'+(still?', with less motion':''),end,still,async({page,fault,press,morning,light})=>{
   const file='back'+(still?'-still':'');await morning();const before=await light(file+'-before')
   await press('#after [data-look]');await page.waitForTimeout(40)
   const early=!await page.evaluate(()=>document.querySelector('#walk').classList.contains('there'));await press('#walk .out')

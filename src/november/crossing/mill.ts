@@ -9,6 +9,7 @@ import {filament} from '../../july/frame.ts'
 import {track,dissolve,portrait,rand,halo,sparkle,shine,focus,screw,line,metal} from './stage.ts'
 import {hit} from './timing.ts'
 import type {Shot} from '../art.ts'
+import {whole} from '../../stage/whole.ts'
 
 // The glass fills the outgoing ring. Pull back to the *same* framing as
 // September's last shot before the audience is asked to follow the cursor.
@@ -190,6 +191,7 @@ function lightMill(c:C,age:number){
       const pt=(u:number)=>vane(age,6.34*(1-u),.57*(1-u))
       filament(c,pt,Math.max(0,pull-.44),pull,'#ffce6c',1.26)
       shine(c,...pt(pull),14+6*pull,1-ease(5.14,5.29,age),-.17)
+      whole(c)
     }
     // Dust catches on the moving sail, leaves along its tangent, and falls.
     for(let i=0;i<39;i++){
@@ -217,4 +219,5 @@ export const mill:Shot=(c,w,h,time,a,low)=>{
   lens(c,f)
   lightMill(c,state.finish)
   c.restore()
+  whole(c)
 }

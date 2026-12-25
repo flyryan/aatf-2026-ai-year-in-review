@@ -69,6 +69,10 @@ function tab(c:C,label:string,color:string,v:number){
     text(c,label,39,-15,30,pearl,'700 Jet')
   })
 }
+// A whole sheet is higher than the screen. It leaves the screen, and goes back
+// into it, only as high as the opening, so the frame never cuts it off at once.
+const opening=406,flat=.891
+export const trim=(open:number)=>(H-opening/flat)/2*(1-ease(.05,.5,open))
 type Layer={label:string,color:string,depth:number,draw:()=>void,on?:number,checked?:number}
 
 // Drawn in the screen's own units, 646 by 404, from its centre. At rest the
@@ -79,11 +83,11 @@ export function picture(s:Set,t:number,clip:Path2D){
   const paintOn=ease(marks.paint+.38,marks.paint+1.02,t)
   const clear=ease(marks.clear,marks.clear+.62,t)
   const typed=ease(marks.type,marks.type+.62,t)
-  const flat=.891
   // Orthographic turn about the vertical axis with the lens a little above.
   const yaw=-.5*open,pitch=.2*open,k=flat*mix(1,.94,open)
   const ax=Math.cos(yaw),ay=Math.sin(yaw)*Math.sin(pitch),by=Math.cos(pitch)
   const sway=open*.035*Math.sin(t*1.3)
+  const top=trim(open),high=H-2*top,round=mix(9,3,ease(.05,.5,open))
   const layers:Layer[]=[
     {label:'Background',color:'#8fc4d6',depth:-1.4,on:1-clear,draw:()=>c.drawImage(room(p),0,0,W,H)},
     {label:'Skunky',color:gold,depth:-.36,checked:1,draw:()=>c.drawImage(skunky(p),0,0,W,H)},
@@ -125,10 +129,16 @@ export function picture(s:Set,t:number,clip:Path2D){
     place(l)
     c.globalAlpha*=on
     if(open>.02){
-      if(l.checked||l.label==='Background')dissolve(c,open*.6,()=>c.drawImage(shadow(),-46,-34,W+120,H+120))
+      if(l.checked||l.label==='Background')dissolve(c,open*.6,()=>c.drawImage(shadow(),-46,top-34,W+120,high+120))
     }
-    if(l.checked)checks(c,Math.max(open*.62,clear))
-    c.save();c.beginPath();c.rect(0,0,W,H);c.clip()
+    // Only on its way through the opening does a sheet need the round corners
+    // of the screen.
+    const passing=open>=.02&&open<.5,tiles=()=>{if(l.checked)checks(c,Math.max(open*.62,clear))}
+    if(!passing)tiles()
+    c.save();c.beginPath()
+    if(passing)c.roundRect(0,top,W,high,round);else c.rect(0,0,W,H)
+    c.clip()
+    if(passing)tiles()
     if(open>.02&&!l.checked&&l.label!=='Background')dissolve(c,.055*open,()=>rect(c,0,0,W,H,0,'#c9fff7'))
     l.draw();c.restore()
     if(l.label==='Scarf')dissolve(c,windowed(t,marks.select-.05,marks.select+.2,marks.paint+1.1,marks.paint+1.4),()=>{
@@ -136,8 +146,8 @@ export function picture(s:Set,t:number,clip:Path2D){
       paint(c,outline,null,4,'#fffadc');c.restore()
     })
     if(open>.02)dissolve(c,open,()=>{
-      rect(c,0,0,W,H,3,null,3.4,l.color)
-      pen(c,[[0,0],[W*.42,0],[0,H*.62]],'#ffffff14')
+      rect(c,0,top,W,high,round,null,3.4,l.color)
+      pen(c,[[0,top],[W*.42,top],[0,H*.62]],'#ffffff14')
       tab(c,l.label,l.color,ease(.5,.95,open))
     })
     c.restore()

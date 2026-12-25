@@ -1,0 +1,10 @@
+{
+  "prompt": "Use: one hand-inked 2D cel for an animated feature film. Reference 1 is the finished drawing of a skunk's paw holding a yellow pencil. Give back the SAME drawing on a taller sheet, so that the whole forearm can be seen.\n\nThe paw: identical to reference 1, line for line: same grip, same three fingers and thumb, same yellow wooden pencil with its black tip to the upper left, brass ferrule and pink eraser, same colours. Paw and pencil sit in the upper left third of the sheet.\n\nNew, the forearm: it continues from the wrist down to the lower right corner and runs off the sheet there, in one natural, living line. A slim wrist, then the slight swell of the forearm muscle, then a little slimmer again; one gentle curve, never a straight tube. Short charcoal fur, with small uneven tufts breaking the dark ink outline along BOTH edges, all the way. Soft gouache shading, one side a little lighter, the other darker. Silver circuit traces as on the wrist, but broken up: a few thin lines of uneven length, each with a bend or two, some ending in a small ring, with gaps of plain fur between them. No long parallel stripes, no sleeve, no cuff.\n\nBackground: true transparent alpha everywhere. No paper, no shadow, no glow, no text, no border.",
+  "refs": [
+    "masters/april-quill.png"
+  ],
+  "ratio": "2:3",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1100
+}

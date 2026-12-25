@@ -13,17 +13,43 @@ const rail=typeof document==='undefined'?{} as HTMLInputElement:document.getElem
 const kind=typeof document==='undefined'?undefined:tag('film-ends') as Ends|undefined
 // The landing and the hall need WebGL 2. Without it the film ends with December,
 // as it did before, instead of running on in the dark.
-function able(){
+function graphics(){
   const test=document.createElement('canvas').getContext('webgl2')
   test?.getExtension('WEBGL_lose_context')?.loseContext()
-  if(!test)rail.max=String(december+(rewind?times.lead:0))
   return !!test
 }
-export const extra=kind&&able()?ends[kind]:0
-// Two versions of the ending's sound: after the landing alone the last note rings out.
-export const sound=!extra?'december/review.m4a':kind==='landing'?'ending/landing.m4a':'ending/review.m4a'
-const capture=extra&&new URLSearchParams(location.search).has('capture')
+// The browser can lose its graphics process before the credits have their canvas. For a
+// moment it gives none away then, and gives one again to the next who asks, perhaps only after a
+// second. So whoever has failed waits until there are graphics, and asks once more. A second
+// failure is told, and so is the first one if the graphics stay away.
+export async function patient<T>(ask:()=>Promise<T>,there=graphics,pause=250,tries=40){
+  try{return await ask()}catch(e){
+    if(!await back(there,pause,tries))throw e
+    return ask()
+  }
+}
+// Whether there are graphics, now or after a while.
+export async function back(there=graphics,pause=250,tries=40){
+  while(!there()){if(!tries--)return false;await new Promise(go=>setTimeout(go,pause))}
+  return true
+}
 const lead=rewind?times.lead:0
+// The place in the link that the page was opened with. Its clock says 0 until it is there.
+export const linked=(hash:string)=>Number(new URLSearchParams(hash.slice(1)).get('t'))||0
+export let extra=0
+// Two versions of the ending's sound: after the landing alone the last note rings out.
+export let sound='december/review.m4a'
+let capture=false
+function decide(there:boolean){
+  if(!kind)return
+  if(!there){rail.max=String(december+lead);return}
+  extra=ends[kind];sound=kind==='landing'?'ending/landing.m4a':'ending/review.m4a'
+  capture=new URLSearchParams(location.search).has('capture')
+}
+// How long the film is has to be known before the player starts. Nearly always it is known at
+// once, and this stays empty. Without graphics it asks for one second more, and as long as
+// `patient` does when the link leads into the ending: there, December's end is no answer.
+export const deciding=!kind||graphics()?decide(true):back(graphics,250,linked(location.hash)>=start+lead?40:4).then(decide)
 // The last minutes. From here on, and never before, the rest is on its way.
 const near=75
 
@@ -48,7 +74,8 @@ function fetchRest(){
 // Where a part of the ending that starts at `from` has to stand, when the player's clock says
 // `now`. Nowhere any more once somebody has jumped back to before it: two parts that both wait
 // would clear away each other's stations without end. While the page is `opening` for a link,
-// the clock doesn't know yet and says 0. Afterwards 0 is the start of the film, and somebody
+// `now` is the place in that link, and every part waits for this one place: else the station
+// before it would be built first, for nobody. Later 0 is the start of the film, and somebody
 // may well jump there. It counts in hundredths, so a jump to the very start of a part may
 // come out a hair before it.
 export const wants=(now:number,from:number,opening=false)=>!opening&&now-lead<from-.02?undefined:Math.max(from,now-lead)
@@ -72,7 +99,10 @@ export function joined(screen:HTMLCanvasElement,first:December){
     // The monitor shows December's last picture, also to somebody who jumps here.
     const [film]=await Promise.all([open(),from===start&&settle(start+lead-.01)])
     // The player's own clock knows best where somebody has jumped.
-    await film.arrive(()=>wants(Number(rail.value),from,document.body.classList.contains('loading')))
+    await patient(()=>film.arrive(()=>{
+      const opening=document.body.classList.contains('loading')
+      return wants(opening?linked(location.hash):Number(rail.value),from,opening)
+    }))
   },Infinity,from,t=>!!ending?.stands(t-lead))
   if(streaming){
     part(start)

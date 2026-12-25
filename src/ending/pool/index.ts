@@ -2,7 +2,8 @@ import * as T from 'three'
 import type {Frame,Kit,Make,Point,Station,View} from '../station.ts'
 import {screenVertex} from '../../september/entrance.ts'
 import {meniscus} from '../../september/breach.ts'
-import {ascent,level,reach as away,surfaceTime} from '../../september/ascent.ts'
+import {level,reach as away,surfaceTime} from '../../september/ascent.ts'
+import {ascent} from './stand.ts'
 import {decode,loadCels} from '../../overture/stream.ts'
 import {mix,smooth,sat} from '../../stage/math.ts'
 import {travel} from '../../september/camera.ts'
@@ -75,7 +76,7 @@ class Pool implements Station{
   readonly stills=[[0,0],[1.8,6.8],[9.6,11.4],[12.2,13.1],[13.8,15.3],[16.8,20.5],[22,25],[26.3,26.4]] as const
   readonly says=[
     [beats.shot,'The lights of the swirl sink onto black water and are a whirlpool. One shot: down the whirlpool, up through the pool.'],
-    [beats.prints[1],'Single frames of a study clip rise out of it. In the last one the camera comes up on the wrong side, behind Skunky.'],
+    [beats.prints[1],'Single frames of a study clip rise out of it. In the last one, 2:08 AM, the camera comes up on the wrong side, behind Skunky.'],
     [beats.note,'Ryan’s note, December 19, 2:17 AM: You may need to 3D model that to see it, or generate a video. That sweep around is a major 3D shift.'],
     [beats.plan,'December 19, 2:32 AM: the room in Blender, to plan the camera. A gold curve shows its way up through the pool and around the rail.'],
     [beats.first,'December 19, 2:49 AM: the first version in code.'],
@@ -128,12 +129,12 @@ class Pool implements Station{
       c*=1.-ground*(1.-smoothstep(-.44,.04,xy.y));
       float shown=alpha;
       if(asleep>0.){
-        // It gets dark from the dome down.
+        // It gets dark from the dome down, until nothing of him and the rail is left to see.
         vec2 k=(vec2(xy.x*.5+.5,.5-xy.y*.5)-floor.xy)*vec2(ratio,1.)/floor.z;
         float dark=smoothstep(0.,1.,asleep*1.7-.7*(1.-smoothstep(-.1,.34,-k.y)));
-        vec3 night1=vec3(dot(c,vec3(.3,.55,.15)))*vec3(.55,.80,1.)*.16;
+        vec3 night1=vec3(dot(c,vec3(.3,.55,.15)))*vec3(.55,.80,1.)*.16*(1.-smoothstep(.55,1.,asleep));
         c=mix(c,night1,dark);
-        // Then the black water of the pool runs out over everything. It is the hall's own
+        // Only then the black water of the pool runs out over everything. It is the hall's own
         // floor: it lies in the same place, and in the same perspective.
         float down=max(k.y,1.e-4),r=length(vec2(k.x/down*${level.toFixed(5)},${away.toFixed(2)}-${level.toFixed(5)}/down)),wide=fwidth(r);
         float water=step(1.e-4,k.y)*(1.-smoothstep(sleep.x-.06-wide,sleep.x,r));
@@ -170,7 +171,7 @@ class Pool implements Station{
       this.sent.push(picture)
       const p=pane(kit,{picture,w,h,height})
       const d=drip(w,h,i);d.position.z=.032
-      const name=label(kit,{text:'Study clip',size:.1});name.root.position.set(-w/2+.02,h/2+.07,.03)
+      const name=label(kit,{text:i===last?['Study clip, {2:08 AM}:','up on the wrong side']:'Study clip',size:.15});name.root.position.set(-w/2+.02,h/2+.11+(i===last?.186:0),.03)
       p.root.add(d,name.root);p.root.rotation.order='YXZ'
       this.prints.push({pane:p,drip:d,name});this.stage.add(p.root)
       yield 'work'
@@ -191,7 +192,7 @@ class Pool implements Station{
     const w=yield* writing(kit,{text,width:5,size:.36,rows:['You may need to 3D model','that to see it, or generate','a video. That sweep around','is a major 3D shift.']})
     this.own.push(w);w.root.position.set(1.92,2.42,Z)
     const n=yield* writing(kit,{text,width:4,size:.33,rows:['You may need to','3D model that to see it,','or generate a video.','That sweep around','is a major 3D shift.']})
-    this.own.push(n);n.root.position.set(-1.5,4.55,Z)
+    this.own.push(n);n.root.position.set(-1.5,4.75,Z)
     this.notes=[w,n]
     // The lit windows far behind it go quiet while it is read.
     this.night=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{on:{value:0}},
@@ -355,7 +356,7 @@ class Pool implements Station{
     this.u.quiet.value=this.u.ground.value=0;c.root.quaternion.identity()
     if(above){
       c.root.scale.setScalar(1.05)
-      if(phone)c.root.position.set(-1.5,5,Z);else c.root.position.set(1.94,2.92,Z)
+      if(phone)c.root.position.set(-1.5,5.2,Z);else c.root.position.set(1.94,2.92,Z)
       c.set(at,on(beats.note-.05,9.6)*dim)
       return
     }
@@ -364,7 +365,8 @@ class Pool implements Station{
     // The plan keeps its name until we have flown into it.
     const named=phone?13.9:14.1
     place(L.blender,beats.plan,named,2)
-    place(L.film,23,25.7);if(phone)this.before(L.film.root,f,x,-.9,q)
+    // In narrow pictures the rail reaches further left, so it stands below the rail.
+    place(L.film,23,25.7);this.before(L.film.root,f,x,-.9+.1*smooth(1.45,1.7,w/h),q)
     this.before(c.root,f,x,y,q,(.165+.124)*q)
     c.set(at,on(beats.plan-.1,named)*bright(named))
     this.u.ground.value=.95*smooth(9.9,10.2,t)*(1-smooth(11.9,12.4,t))+(phone?.8*smooth(13.35,13.6,t)*(1-smooth(13.65,13.85,t)):0)

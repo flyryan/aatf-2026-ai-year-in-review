@@ -104,36 +104,68 @@ function chart(c:C,u:number){
   }
   c.restore()
 }
+// The computers' way to China, drawn on the page.
+function route(c:C,u:number,dot=1){
+  const point=(f:number):Point=>[264+199*f,238-39*Math.sin(f*Math.PI)+56*f]
+  for(let j=0;j<Math.floor(23*u);j+=2)line(c,point(j/23),point((j+1)/23),6,copper)
+  const [x,y]=point(u)
+  dissolve(c,dot,()=>{
+    oval(c,x,y,12,12,'#b32920',0,3,pearl)
+    halo(c,x,y,39,39,'rose')
+  })
+}
 let faces:HTMLCanvasElement[]=[]
 function page(i:number){
   if(!faces[i]){
     const q=sheet(W*2,H*2)
     q.scale(2,2)
-    if(!i)docket(q);else evidence(q)
+    if(!i)docket(q)
+    else if(i===1)evidence(q)
+    // The testimony as it looks when the route is finished.
+    else{q.drawImage(page(1),0,0,W,H);route(q,1)}
     faces[i]=q.canvas
   }
   return faces[i]
 }
 // The desk lamp only reaches the right-hand page. In a wide frame the
 // headline sits over the other one, so it has to fall into the dark.
+const around=150
+function gloom(c:C){
+  for(let i=0;i<4;i++){
+    c.fillStyle=tint(c,-W,0,-30,0,'#071525','#0a1a2bf5','#101d2ac4','#1a1f2600')
+    c.fillRect(-W-around,-around,W+around-30-3*i,H+2*around)
+  }
+}
+// On the desk around the page the dark runs out softly. With the edge of the
+// page it looked like a board.
+let veil:HTMLCanvasElement|undefined
 function dusk(c:C,level:number){
-  if(level>0)dissolve(c,level,()=>{
-    for(let i=0;i<4;i++)rect(c,-W-10-i*3,-8-i*3,W-20,H+16+i*6,4,
-      tint(c,-W,0,-30,0,'#071525','#0a1a2bf5','#101d2ac4','#1a1f2600'))
-  })
+  if(level<=0)return
+  if(!veil){
+    const q=sheet((W+around)/2,(H+2*around)/2)
+    q.scale(.5,.5);q.translate(W+around,around);gloom(q)
+    q.globalCompositeOperation='destination-in'
+    const soften=(x0:number,y0:number,x1:number,y1:number)=>{
+      const g=q.createLinearGradient(x0,y0,x1,y1)
+      for(let i=0;i<=12;i++)g.addColorStop(i/12,'rgba(0,0,0,'+ease(0,1,i/12)+')')
+      q.fillStyle=g;q.fillRect(-W-around,-around,W+around,H+2*around)
+    }
+    soften(0,-around,0,-6);soften(0,H+around,0,H+6);soften(-W-around,0,-W-6,0)
+    veil=q.canvas
+  }
+  dissolve(c,level,()=>c.drawImage(veil!,-W-around,-around,W+around,H+2*around))
+}
+// A page that has been turned, from behind.
+function turned(c:C){
+  rect(c,-W,0,W,H,2,tint(c,-W,0,0,0,'#d7aa70','#fff0d4','#ffefcc','#dfbd8c'),2,'#834824')
+  rect(c,-66,0,66,H,0,tint(c,-66,0,0,0,'#682e1700','#38221a66'))
 }
 // Sweep the paper about its bound edge. Each strip is foreshortened
 // independently and casts its own shadow on the leaf beneath it.
 function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
   if(u<=0){c.drawImage(img,0,0,W,H);return}
-  if(u>=1){
-    rect(c,-W,0,W,H,2,tint(c,-W,0,0,0,'#d7aa70','#fff0d4','#ffefcc','#dfbd8c'),2,'#834824')
-    rect(c,-66,0,66,H,0,tint(c,-66,0,0,0,'#682e1700','#38221a66'))
-    dusk(c,shaded)
-    return
-  }
   const n=216
-  const curl=Math.sin(Math.PI*u)
+  const curl=Math.sin(Math.PI*u),all=new Path2D()
   let x=0,z=0,v=0
   for(let i=0;i<n;i++){
     const a=u*Math.PI+curl*.87*(i/n-.38)
@@ -141,13 +173,22 @@ function turn(c:C,img:HTMLCanvasElement,u:number,shaded=0){
     const k=1550/(1550-z)
     const u1=x*k,w=u1-v
     const top=(1-k)*H/2
+    all.rect(Math.min(v,u1),top,Math.abs(w)+1,H*k)
     if(w>0){
       c.drawImage(img,img.width*i/n,0,img.width/n,img.height,v,top,w+.55,H*k)
       rect(c,v,top,w+1,H*k,0,'rgba(35,17,12,'+(.24*curl*i/n)+')')
     }else rect(c,u1,top,-w+1,H*k,0,tint(c,u1,top,u1,H*k,'#cc935e','#ffeabe','#efc587'))
     v=u1
   }
-  dusk(c,shaded*ease(.5,.95,u))
+  // Past the spine it leaves the light of the lamp too, and as it comes down
+  // the fold beside the rings fills with shadow.
+  const down=ease(.7,1,u)
+  if(down+shaded>0){
+    c.save();c.clip(all)
+    dissolve(c,down,()=>turned(c))
+    dissolve(c,shaded,()=>gloom(c))
+    c.restore()
+  }
 }
 // The camera has landed square over the binder before its first page
 // turns. Everything up to then belongs to the witness table.
@@ -175,19 +216,15 @@ export function papers(s:Set){
     leaf(c)
     chart(c,t-8)
   }
-  const shaded=s.tall?0:1
-  if(page1>0)turn(c,page(1),page2,shaded)
-  if(page2<1)turn(c,page(0),page1,shaded)
-  if(t>=3.84&&t<7.24){
-    const route=sat((t-4.17)/1.55)
-    const point=(f:number):Point=>[264+199*f,238-39*Math.sin(f*Math.PI)+56*f]
-    for(let j=0;j<Math.floor(23*route);j+=2)line(c,point(j/23),point((j+1)/23),6,copper)
-    const [x,y]=point(route)
-    dissolve(c,ease(4.1,4.26,t),()=>{
-      oval(c,x,y,12,12,'#b32920',0,3,pearl)
-      halo(c,x,y,39,39,'rose')
-    })
+  const lamp=s.tall?0:1,shaded=lamp*ease(.5,.95,page1)
+  if(page1>=1)turned(c)
+  dusk(c,shaded)
+  if(page1>0&&page2<1){
+    const sent=sat((t-4.17)/1.55),done=t>=5.9
+    turn(c,page(done?2:1),page2,shaded)
+    if(!done&&t>=4.1)route(c,sent,ease(4.1,4.26,t))
   }
+  if(page1<1)turn(c,page(0),page1,shaded)
   rings(c)
   c.restore()
   specks(c,t,17)

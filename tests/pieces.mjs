@@ -58,7 +58,7 @@ function runs(times){
 
 export async function pieces(spans,sizes=shapes){
   const {createServer}=await import('vite')
-  const server=await createServer({root,server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['december.html']},logLevel:'error',cacheDir:'node_modules/.vite-pieces'})
+  const server=await createServer({root,server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error',cacheDir:'node_modules/.vite-pieces'})
   await server.listen()
   const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-unsafe-swiftshader','--disable-dev-shm-usage']})
   const found=new Map();let frames=0

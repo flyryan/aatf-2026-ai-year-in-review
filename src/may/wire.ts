@@ -1,5 +1,6 @@
 import {type C,TAU,ease,oval,paint,pulse,sheet,spot,tint,type,within} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
+import {whole} from '../stage/whole.ts'
 import type {Art} from './art.ts'
 
 // One strip feeds out of the upper rollers, over the enamel and past
@@ -118,6 +119,7 @@ function print(c:C,stock:HTMLImageElement,length:number,origin:number){
   c.fillStyle=tint(c,250,291,230,523,'#764d2f38','#fff8e503','#ffffff0f','#f0b43400','#85420b13','#61341324','#ffecc00c')
   c.fillRect(30,280,520,490)
   c.restore()
+  whole(c)
   // The free end rolls toward us. Its underside catches the lamp.
   const lift=ease(9,85,length)*(1-.63*over)
   const depth=3.8+12*lift

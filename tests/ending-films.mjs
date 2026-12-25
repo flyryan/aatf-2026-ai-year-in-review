@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 
 // The station of the two films, without a graphics card.
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true},logLevel:'error'})
 const load=path=>server.ssrLoadModule(path)
 test.after(()=>server.close())
 
@@ -45,6 +45,20 @@ test('every version in Look around has its picture, and no picture is left over'
   // The four sheets hold the pages that open beside both films.
   const pages=['score-phone.webp','score-wide.webp','town-phone.webp','town-wide.webp']
   assert.deepEqual(readdirSync('public/ending/films').filter(f=>f.endsWith('.webp')).sort(),[...wanted,...pages].sort())
+})
+
+test('In Look around the glass stands clear of the button in the corner and of the words, on every shape',async()=>{
+  const {standing}=await load('/src/ending/after/walk.ts')
+  // Pixels: where Back ends (right and foot), and how high title, time, caption and slider are together.
+  for(const [w,h,right,below,words] of [[1280,720,152,64,178],[1920,1080,176,64,190],[1024,768,140,64,176],[844,390,145,64,138],[844,390,190,64,160],[932,430,150,64,138],[1194,834,150,64,180],[390,844,118,64,250],[390,664,118,64,250],[960,1280,140,64,230]]){
+    const phone=w<h,{high,middle}=standing(w/h,phone,{left:(right+10)/w,top:(below+10)/h,foot:(h-words-10)/h}),wide=high*h*16/9
+    const box={left:(w-wide)/2,top:(middle-high/2)*h,foot:(middle+high/2)*h},here=`${w}x${h}: `+JSON.stringify(box)
+    assert.ok(box.foot<=h-words-9.9&&box.top>=0&&box.left>=0,here)
+    assert.ok(box.left>=right||box.top>=below,here+' under Back')
+    assert.ok(phone?wide>w*.9:high>=.52,here+' too small')
+  }
+  // Where there is room it stands as it always did.
+  assert.deepEqual(standing(16/9,false,{left:.12,top:.1,foot:.74}),{high:.6,middle:.365})
 })
 
 test('the credits name what the licences ask for, and every logged recording',async()=>{

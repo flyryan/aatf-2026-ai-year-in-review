@@ -1,0 +1,11 @@
+{
+  "prompt": "Make an isolated animation cel on a truly TRANSPARENT background from the FIRST picture. Take ONLY the worker's right arm out of it: hand, wrist, forearm and sleeve. The second picture shows where it belongs. Keep the hand exactly as it is painted: the same pose, the same outline of every finger, five fingers, the same nails, creases, brown skin, planes of light and shade, the same warm dark ink outline all the way round. The hand points to the upper left, index and middle finger lightly stretched, ring finger and little finger behind them, thumb on the lower left side. Complete what other things hide or the picture cuts off: the ink outline of the hand is closed everywhere, and the forearm with its plain grey-blue cotton sleeve runs on in the same direction, down to the lower right, almost to the elbow, with a few calm folds, so that the arm is about twice as long as in the picture. The sleeve runs right out of the picture at that corner. Remove everything else: no cloth, no diamonds, no machine, no table, no cast shadow, no glow, no red light on the skin, no background. Clean edges against transparency. No jewellery, no text.",
+  "refs": [
+    "masters/june-hands-ref-right.png",
+    "masters/june-hands-scene-c.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 2048
+}

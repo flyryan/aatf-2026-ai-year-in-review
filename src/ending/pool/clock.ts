@@ -7,7 +7,7 @@ export const beats={
   shot:-1.4,prints:[.45,.95,1.3],arrow:1.8,calm:2.4,note:2.5,noted:5.6,bow:8.2,under:9.6,plan:10,
   whole:12.5,fly:14.2,clay:14.2,first:14.3,film:16.4,line:19.2,eyes:20.9,out:22,rest:24.8,
   // The light in his room goes, and nothing moves on the black water from `still` on.
-  night:25,dark:26.2,still:27.2
+  night:25,dark:26,still:27.2
 } as const
 
 // The camera of the film flies on the film's own clock, about as fast as in the

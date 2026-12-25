@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {beats,length,cues,words,stillTime,captions} from '../src/september/story.ts'
+import {chamber,draw} from '../src/september/chamber.ts'
+import {core} from '../src/september/streamlines.ts'
 import sheet from '../art/september/cues.json' with {type:'json'}
 
 test('the proof tells the same story at both widths and leaves room to read each cue',()=>{
@@ -23,6 +25,17 @@ test('reduced motion never flashes an intermediate composition between captions'
   const snapshots=new Set()
   for(let frame=0;frame<length*60;frame++)snapshots.add(stillTime(frame/60))
   assert.deepEqual([...snapshots].sort((a,b)=>a-b),[...beats.map(b=>b.still),39.52].sort((a,b)=>a-b))
+})
+
+test('the vortex draws in during the turn without words, right after they called it shrinking',()=>{
+  const i=beats.findIndex(b=>words(b.wide).includes('shrinking')),{until}=beats[i],next=beats[i+1].from
+  assert.ok(next-until>2.6)
+  assert.ok(Math.abs(draw.from-(until-.338))<.05,'it waits for the words to go')
+  for(const aspect of [9/16,4/3,16/9,2.165]){
+    const width=t=>{const q=chamber(aspect,1,t);return q.size*core(q.pose.tau).width}
+    assert.ok(width(next)<.86*width(until),'no change to see: '+(width(next)/width(until)).toFixed(3))
+    for(let t=draw.from+.5;t<46.3;t+=1/30)assert.ok(width(t+1/30)<width(t),'grows again at '+t)
+  }
 })
 
 // Record what is actually painted, including frames with no words.

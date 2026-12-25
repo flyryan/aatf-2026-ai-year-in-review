@@ -6,7 +6,7 @@ import {writeFileSync,mkdirSync} from 'node:fs'
 import {releasePage,filmCover} from '../../../tools/previously-film.mjs'
 const months=['january','february','march','april','may','june','july','august','september','october','november','december']
 const out='working/ending/build/names/opening/';mkdirSync(out,{recursive:true})
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false},optimizeDeps:{entries:['december.html']},logLevel:'error',
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error',
   plugins:[{name:'film-opening',transformIndexHtml:{order:'pre',handler:html=>filmCover(releasePage(html),months)}}]})
 await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--enable-gpu','--enable-unsafe-swiftshader']})

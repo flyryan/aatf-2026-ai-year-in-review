@@ -1,3 +1,4 @@
+import {rush} from './smear.ts'
 import {type C,TAU,mix,ease,cover,pulse,paint,tint,oval} from '../overture/paint.ts'
 import {gold,mint,glass,bound,contact,lights} from '../october/shutters.ts'
 import {rand} from '../stage/math.ts'
@@ -126,6 +127,11 @@ function lens(c:C,art:Art,t:number){
   band(true)
 }
 
+// Toward the end the camera dives into the light behind the glass. The brass races
+// outwards around it, and a long exposure turns its fretwork into streaks.
+export function onrush(v:View,t:number){
+  return .04*Math.max(0,Math.log(focus(v,t+.01).r/focus(v,t-.01).r)/.02-.6)
+}
 export function observatory(c:C,v:View,t:number,art:Art){
   const {x,y,r,feet,actor,settle,back}=focus(v,t)
   const {w,h}=v
@@ -165,6 +171,9 @@ export function observatory(c:C,v:View,t:number,art:Art){
     })
   }
   c.restore()
+  // The hall far behind hardly moves and stays sharp, and so does Skunky, who is
+  // painted afterwards.
+  if(t>33)rush(c,x*v.q,y*v.q,onrush(v,t),1.75*r*v.q)
   if(Number.isFinite(actor)&&feet-actor*h*.39<h){
     c.save()
     c.translate(x,feet)

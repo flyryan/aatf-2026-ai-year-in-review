@@ -1,0 +1,11 @@
+{
+  "prompt": "Use: the corrected cel of one drawing in a hand-inked 2D animated film. Reference 1 is the finished drawing. Give back the SAME drawing at the same size, in the same place, line for line, with ONE change: the two arms. Reference 2 is the same character, for the look of his paws.\n\nWhat must stay exactly as in reference 1: the head, its tilt, both eyes and where they look, eyebrows, lashes, nose, closed smile, cheeks, white quiff, both ears, the red bandana with its front point, the knot and two tails of the bandana on the right side of the picture, the cream belly, the tail with its white stripes and silver circuit traces on the right side of the picture. Same outline weight, same soft gouache shading, warm light from the upper left, cool rim from the right. Same framing, same scale, same margins. The drawing is NOT mirrored.\n\nThe change, the arms:\n- His LEFT arm, the one on the RIGHT side of the picture, below the bandana's knot, now holds out the yellow wooden pencil to the viewer. The elbow rests low at the right, the forearm comes up and forward towards us, foreshortened, and the paw is in front of the right half of his chest, a little below the bandana. The pencil lies lightly between thumb and fingers, clearly being handed over: pink eraser and brass ferrule towards us and to the lower left, sharpened point back towards himself.\n- His RIGHT arm, the one on the LEFT side of the picture, now holds nothing. It lies relaxed and flat in front of him, forearm along the bottom, the empty paw resting palm down near the lower left with the fingers towards us.\n\nBoth paws are his usual ones: small, rounded, charcoal, exactly three short fingers and one thumb each. Both sleeves carry the same silver circuit traces with little ring ends. Exactly two arms, two paws, one pencil.\n\nBackground: true transparent alpha everywhere around him. No desk, no shadow on the ground, no glow, no text, no border, no motion lines, no second pencil.",
+  "refs": [
+    "masters/opus-offer-b.png",
+    "reference/opus-skunky-0.png"
+  ],
+  "ratio": "1:1",
+  "resolution": "2K",
+  "transparent": true,
+  "width": 1600
+}

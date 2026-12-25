@@ -40,12 +40,35 @@ export function waves(t:number){
   const inbound=(89.51-t)*145
   return {reveal,outbound,inbound}
 }
-type Dots={w:number,h:number,samples:Uint32Array,image:ImageData,pixels:Uint32Array,full:C,half:C,small:C,mist:C}
+// While the camera swings in, the seven piers left of the window stand one
+// behind the other, and their light adds up to a white bar. Measure the light in
+// upright strips, because that is the shape it piles up in, and hold back what
+// is too much. Small bright things such as the window stay as they are.
+const square=16,reach=5
+// Up to the first level nothing changes. The second is never exceeded.
+const plenty=23,most=37
+export const restraint=(light:number)=>light<=plenty?1:(plenty+(most-plenty)*(1-Math.exp((plenty-light)/(most-plenty))))/light
+type Dots={w:number,h:number,columns:number,light:Float32Array,held:Float32Array,samples:Uint32Array,image:ImageData,pixels:Uint32Array,full:C,half:C,small:C,mist:C}
 function surface(w:number,h:number):Dots{
   const full=sheet(w,h),half=sheet(w>>1,h>>1),small=sheet(w>>2,h>>2),mist=sheet(w>>4,h>>4)
   const samples=new Uint32Array(w*h),image=full.createImageData(w,h)
   const pixels=new Uint32Array(image.data.buffer)
-  return {w,h,samples,image,pixels,full,half,small,mist}
+  const columns=Math.ceil(w/square)+2,rows=Math.ceil(h/square)+2
+  return {w,h,columns,light:new Float32Array(columns*rows),held:new Float32Array(columns*rows),samples,image,pixels,full,half,small,mist}
+}
+function hold({columns,light,held}:Dots){
+  const rows=light.length/columns
+  for(let x=0;x<columns;x++)for(let y=0;y<rows;y++){
+    let sum=0
+    for(let j=Math.max(-reach,-y);j<=Math.min(reach,rows-1-y);j++)sum+=light[(y+j)*columns+x]*(reach+1-Math.abs(j))
+    held[y*columns+x]=restraint(sum/((reach+1)*square)**2)
+  }
+}
+// Between the middles of four squares the limit changes evenly, so that no
+// square can be seen.
+function heldAt({columns,held}:Dots,x:number,y:number){
+  const u=x/square+.5,v=y/square+.5,i=u|0,j=v|0,f=u-i,g=v-j,n=j*columns+i
+  return (held[n]*(1-f)+held[n+1]*f)*(1-g)+(held[n+columns]*(1-f)+held[n+columns+1]*f)*g
 }
 function emit(dest:Uint32Array,index:number,amount:number,warm:number){
   const yellow=amount*warm|0
@@ -68,14 +91,13 @@ export class Lights{
     const q=Math.min(Math.max(.82,v.q),1600/Math.max(v.w,v.h),960/Math.min(v.w,v.h))
     const w=Math.round(v.w*q),h=Math.round(v.h*q)
     const layer=this.dots?.w===w&&this.dots?.h===h?this.dots:this.dots=surface(w,h)
-    const {samples,pixels,image,full,half,small,mist}=layer
+    const {samples,pixels,image,full,half,small,mist,columns,light}=layer
+    const bright:{x:number,y:number,r:number,power:number,warm:boolean,flicker:number}[]=[]
     const sparkleAge=t*4.32
     const exposure=.87+.24*ease(77,81,t)
     const arrival=windowed(t,72.22,73.1,97.63,98.17)
     if(arrival===0)return
-    c.save()
-    c.globalCompositeOperation='screen'
-    samples.fill(0)
+    samples.fill(0);light.fill(0)
     const centerX=q*x,centerY=q*y
     const marked=pulse(t,89.54,.49)
     const amp=sat((t-72.16)*.51)
@@ -108,19 +130,26 @@ export class Lights{
       emit(samples,idx+1,amount*dx*(1-dy),warm)
       emit(samples,idx+w,amount*(1-dx)*dy,warm)
       emit(samples,idx+w+1,amount*dx*dy,warm)
+      // One square of margin all around.
+      light[((y0/square|0)+1)*columns+(x0/square|0)+1]+=amount
       if(s>.9948&&power>.19){
-        const r=Math.min(20,scale**.52*(1.21+power*2))
-        c.globalAlpha=arrival*amp*Math.min(1,.17+.35*power)
-        const i=x0/q,o=y0/q
-        halo(c,i,o,r*3.54,r*3.54,warm>.5?'gold':'cyan')
-        if(flicker>.42)sparkle(c,i,o,1.57*r,cam.bank)
+        bright.push({x:x0,y:y0,r:Math.min(20,scale**.52*(1.21+power*2)),power,warm:warm>.5,flicker})
       }
+    }
+    hold(layer)
+    c.save()
+    c.globalCompositeOperation='screen'
+    for(const {x,y,r,power,warm,flicker} of bright){
+      c.globalAlpha=arrival*amp*Math.min(1,.17+.35*power)*heldAt(layer,x,y)
+      halo(c,x/q,y/q,r*3.54,r*3.54,warm?'gold':'cyan')
+      if(flicker>.42)sparkle(c,x/q,y/q,1.57*r,cam.bank)
     }
     c.restore()
     for(let i=0;i<pixels.length;i++){
       const pair=samples[i]
       if(!pair){pixels[i]=0xff000000;continue}
-      const cool=pair&65535,warm=pair>>>16
+      const line=i/w|0,limit=heldAt(layer,i-line*w,line)
+      const cool=(pair&65535)*limit,warm=(pair>>>16)*limit
       const r=Math.min(255,warm*1.37+cool*.32)
       const g=Math.min(255,warm*.92+cool*.91)
       const b=Math.min(255,warm*.31+cool*1.47)

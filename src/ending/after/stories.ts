@@ -1,6 +1,6 @@
 // Nine places where the film was not right at once, in the order of the film.
-// Pictures and captions come from the project's own history. Pictures:
-// art/ending/films/pictures.sh. The last one of each is the film as it is.
+// Pictures and captions come from the project's own history: pictures.sh in
+// art/ending/films. Those that show the film as it is are drawn from it: film.mjs.
 export interface Story{id:string,name:string,at:string,says:readonly string[]}
 export const stories:readonly Story[]=[
   {id:'swirl',name:'The swirl of lights',at:'0:58',says:[
@@ -10,7 +10,7 @@ export const stories:readonly Story[]=[
   {id:'firstcut',name:'The first cut',at:'1:50',says:[
     'Four frames of the first prototype: short lines that tell you nothing yet, and a Skunky who stands still.',
     'The same story in the film: what happened, when, and a picture that moves.']},
-  {id:'windmill',name:'One puzzle, from March to November',at:'3:10',says:[
+  {id:'windmill',name:'One puzzle, from March to November',at:'3:10 and 21:36',says:[
     'The whole mechanism as a Blender model: nine wheels, two bells, one marble.',
     'The bell before and after. It now hangs from a bracket, and a small hammer strikes it.',
     'In the film: in November the marble reaches the windmill.']},
@@ -35,12 +35,12 @@ export const stories:readonly Story[]=[
     'The dial winds back 24 years, click by click. It is not in the film.',
     'It locks at 36 days, and sparks fly out behind it. It is not in the film.',
     'In the film: two lights, gold and red, draw one pattern together. They become the two paper birds.']},
-  {id:'proved',name:'PROVED',at:'24:02',says:[
+  {id:'proved',name:'PROVED',at:'23:58',says:[
     'The first reveal, made overnight.',
     'Second try: the lights turn into solid gold letters.',
     'In the film: points of light drift in from the right.',
     'In the film: the word stays made of lights. The camera flies on through the O.']},
-  {id:'pencil',name:'The hand with the pencil',at:'27:17',says:[
+  {id:'pencil',name:'The hand with the pencil',at:'27:18',says:[
     'Before: the paw is a stiff knot around the pencil.',
     'Redrawn: the thumb lies across the pencil, two fingers tuck under it.',
     'In the film. The city, the whale and the music did not change.']}

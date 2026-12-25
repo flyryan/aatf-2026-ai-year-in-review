@@ -82,6 +82,12 @@ export async function loadCels<T extends string>(chapter:string,names:readonly T
 
 export type PaintBreak=()=>Promise<void>
 type Prepare=(pause?:PaintBreak)=>void|Promise<void>
+// Work that would hold up a picture, one step between two of them. A jump comes
+// without the pause and has all of it at once.
+export function spread(steps:Iterator<unknown>,pause?:PaintBreak){
+  if(pause)return (async()=>{while(!steps.next().done)await pause()})()
+  while(!steps.next().done);
+}
 type Progress=(loaded:number,total:number)=>void
 type Moment={start:number,images:HTMLImageElement[],ready?:boolean,fresh?:HTMLImageElement[]}
 type Scene=Moment&{

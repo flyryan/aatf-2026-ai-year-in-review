@@ -13,7 +13,7 @@ const args=process.argv.slice(2),check=args.includes('--check'),pages=Number(arg
 const step=.1,settled=2,large=150_000
 // Astra's and Claude's films look after their own paintings.
 const films=[[at.astra,at.scanner],[at.opus,at.pretraining]].map(cuts=>cuts.map(t=>start+t))
-const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null},optimizeDeps:{entries:['december.html']},logLevel:'error'})
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:['**']}},optimizeDeps:{entries:['december.html']},logLevel:'error'})
 await server.listen()
 const found=[]
 let queue

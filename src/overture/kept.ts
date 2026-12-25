@@ -19,9 +19,12 @@ export function guard(lost:()=>void,back:()=>void){
 export function painted(make:(name:string)=>HTMLCanvasElement){
   const all=new Map<string,HTMLCanvasElement>();let listening=false
   return (name='')=>{
-    if(!listening){listening=true;guard(()=>{},()=>all.clear())}
     let el=all.get(name)
-    if(!el)all.set(name,el=make(name))
+    if(!el){
+      all.set(name,el=make(name))
+      // Where a canvas has no events there is nothing to hear.
+      if(!listening&&'addEventListener' in el){listening=true;guard(()=>{},()=>all.clear())}
+    }
     return el
   }
 }

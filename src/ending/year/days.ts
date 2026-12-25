@@ -15,7 +15,9 @@ const f=(x:number)=>Number.isInteger(x)?x+'.':String(x)
 export const whole=Math.ceil(all/each)
 const until=(day:number)=>day<0?0:Math.ceil(made.lengths[day]/each)
 // Where they stand, for this shape of the picture.
-export interface Chart{first:number,step:number,wide:number,column:number,columns:number,z:number,foot:number,high:number}
+// `under` is how high in the picture the new pictures may fly on their way to a tower, from
+// 0 in its middle to 1 at its upper edge.
+export interface Chart{first:number,step:number,wide:number,column:number,columns:number,z:number,foot:number,high:number,under:number}
 const z=-62
 export function chartOf(ratio:number):Chart{
   const {position:p,fov}=look(cue.made,ratio),g=Math.tan(fov*Math.PI/360)*(p[2]-z)*2,tall=ratio<1
@@ -25,7 +27,9 @@ export function chartOf(ratio:number):Chart{
   // As many windows side by side as it takes for the last one to stay this high.
   const columns=Math.max(4,Math.ceil(Math.sqrt(whole*.5625*wide/(g*(tall?.30:.36)))))
   // A little to the right: the line needs room for its bend.
-  return {first:-(days-1)/2*step+g*Math.min(ratio,1.78)*.012,step,wide,column:wide/(g*ratio),columns,z,foot:g*(tall?.034:.048),high:wide/columns*.5625}
+  return {first:-(days-1)/2*step+g*Math.min(ratio,1.78)*.012,step,wide,column:wide/(g*ratio),columns,z,foot:g*(tall?.034:.048),high:wide/columns*.5625,
+    // The date stands where their bow would lead: they pass below it.
+    under:1-2*(tall?.155+52*Math.min(ratio/390,1/740):.175+64*Math.min(ratio/1280,1/720))}
 }
 // How high a tower is with so many windows.
 export const heightOf=(c:Chart,windows:number)=>c.foot+Math.ceil(windows/c.columns)*c.high
@@ -40,7 +44,7 @@ vec3 slotAt(vec2 s){
 const pictureOf=replaced+/* glsl */`
 float pictureOf(float s){return s<${f(seconds)}-.5?s:current(${f(seconds)}+floor((s-${f(seconds)}+.01)/${f(apart)}));}`
 export const setChart=(c:Chart,u:Record<string,IUniform>)=>{
-  (u.chart.value as Vector4).set(c.first,c.step,c.wide,c.columns);(u.chart2.value as Vector4).set(c.z,c.foot,c.high,0)
+  (u.chart.value as Vector4).set(c.first,c.step,c.wide,c.columns);(u.chart2.value as Vector4).set(c.z,c.foot,c.high,c.under)
 }
 // How much of its own day a tower has behind it at `t`, 0 to 1.
 export const share=(day:number,t:number)=>sat((t-cue.days[day]-cue.lands)/cue.landing)

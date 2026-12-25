@@ -1,5 +1,5 @@
 import {type C,TAU,sheet} from '../overture/paint.ts'
-import {type Vec,catchPose,finger,thumb} from './grip.ts'
+import {type Vec,catchPose,finger,fingers,thumb} from './grip.ts'
 import {catchTime} from './ball.ts'
 
 type Pose=ReturnType<typeof catchPose>
@@ -49,9 +49,9 @@ function mesh(p:Pose,t:number,triangle:(a:Vertex,b:Vertex,c:Vertex,part:number)=
   }
 
   // A stack of sections perpendicular to each joint, ending in a round
-  // fingertip. All five sweep through depth with the same wrist rotation.
-  for(let part=2;part<=6;part++){
-    const isThumb=part===6,sections=isThumb?thumb(t):finger(part-2,t)
+  // fingertip. All four sweep through depth with the same wrist rotation.
+  for(let part=2;part<=fingers.length+2;part++){
+    const isThumb=part===fingers.length+2,sections=isThumb?thumb(t):finger(part-2,t)
     let previous:Vertex[]=[]
     for(let i=0;i<sections.length;i++){
       const [x,y,z,r]=sections[i],tip=i===sections.length-1

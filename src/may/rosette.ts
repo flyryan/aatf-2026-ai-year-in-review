@@ -3,7 +3,7 @@ import {slowly,type Step} from '../overture/shaders.ts'
 import type {PaintBreak} from '../overture/stream.ts'
 import {type C,ease,mix} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
-import {beats,dotsAt,flight,paces,plan,type Shot} from './pairing.ts'
+import {beats,dotsAt,flight,paces,plan,released,type Shot} from './pairing.ts'
 
 // The lattice, the 385 dots and all their pairs as light, drawn by the
 // graphics card. The film lays this picture over the night with `screen`.
@@ -210,7 +210,7 @@ class Rosette{
     // Lines lie closer together from afar, so each gives less light there.
     const settled=mix(.2,.46,ease(.45,1.05,v.zoom))
     const second=t>=beats.turn,web=this.webs[Number(second)]
-    const gone=second?0:ease(beats.release,beats.release+.5,t)
+    const gone=second?0:released(t)
     if(gone<1&&(second?t>beats.woven:t>beats.grid)){
       glass.use('ray',{...at,inch:v.inch,time:t,gone,inward:second?beats.inward:99,reach,half_:Math.max(.42,v.pen*.02),rush:v.rush,
         settled:settled*(second?1:.9),run:beats.run,running:second?.85*ease(beats.run-.1,beats.run+.4,t)*(1-ease(beats.inward,beats.inward+.5,t)):0})
@@ -287,7 +287,7 @@ export function light(c:C,w:number,h:number,t:number,view:View){
 
 export function byHand(c:C,t:number,inch:number,pen:number,dot:CanvasImageSource){
   const {square,window}=plan(),second=t>=beats.turn,opacity=c.globalAlpha
-  const gone=second?ease(beats.inward,beats.inward+.8,t):ease(beats.release,beats.release+.5,t)
+  const gone=second?ease(beats.inward,beats.inward+.8,t):released(t)
   const inks=[new Path2D(),new Path2D()]
   for(const {a,b,at,teal} of second?window:square){
     const u=Math.min(1,(t-at)/flight)

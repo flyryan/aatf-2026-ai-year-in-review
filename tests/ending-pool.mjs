@@ -20,11 +20,11 @@ Object.assign(globalThis,{window:globalThis,location:{href:'http://film/',search
   createImageBitmap:async()=>({close(){}}),document:{baseURI:'http://film/',createElement:canvas,querySelector:()=>null,fonts:{load:async()=>[]}},
   Image:class{naturalWidth=64;naturalHeight=32;width=64;height=32;decode(){return Promise.resolve()}},
   fetch:async()=>({ok:true,blob:async()=>({}),arrayBuffer:async()=>plan.buffer.slice(plan.byteOffset,plan.byteOffset+plan.byteLength)})})
-const server=await createServer({server:{middlewareMode:true,hmr:false,watch:null},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
+const server=await createServer({server:{middlewareMode:true,hmr:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error'})
 test.after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
 const T=await load('three'),{air}=await load('/src/ending/world/air.ts'),{make}=await load('/src/ending/pool/index.ts')
-const {beats,filmTime}=await load('/src/ending/pool/clock.ts'),{surfaceTime,ascent,project}=await load('/src/september/ascent.ts'),{box,him}=await load('/src/ending/pool/figure.ts'),{rig}=await load('/src/september/pose.ts')
+const {beats,filmTime}=await load('/src/ending/pool/clock.ts'),{surfaceTime,project}=await load('/src/september/ascent.ts'),{ascent,aside,tail}=await load('/src/ending/pool/stand.ts'),{box,him}=await load('/src/ending/pool/figure.ts'),{rig}=await load('/src/september/pose.ts')
 const {lasts:all}=await load('/src/ending/timing.ts'),{departure}=await load('/src/ending/swirl/view.ts'),whirl=await load('/src/ending/pool/whirl.ts')
 
 const names=new Map(),name=t=>{if(!names.has(t))names.set(t,names.size);return 'texture '+names.get(t)}
@@ -143,6 +143,21 @@ test('the line of the water passes his hair, his eyes and his feet in every shap
     assert.ok(line(20.3)<high(2.2),`${w}x${h} hair`);assert.ok(Math.abs(line(20.95)-high(1.7))<.04,`${w}x${h} eyes`);assert.ok(line(21.6)>high(0),`${w}x${h} feet`)
     for(let t=19.2;t<22.1;t+=.05)assert.ok(filmTime(t+.05,w/h)>filmTime(t,w/h),`${w}x${h}: back at ${t}`)
   }
+})
+test('his tail stays in the picture in every shape, and 16:9 is the picture of the film',async()=>{
+  const {ascent:film}=await load('/src/september/ascent.ts')
+  for(const [w,h] of [...shapes,[1280,800],[1180,820],[1024,768],[1000,1000],[768,1024],[390,844]])for(let t=21.6;t<beats.night+1;t+=.05){
+    const eye=ascent(w,h,filmTime(t,w/h)),r=rig(eye),end=(r.origin.x+tail*r.size)/w
+    assert.ok(end<.97,`${w}x${h} at ${t.toFixed(2)}: ${end.toFixed(3)}`)
+    if(w/h>1.75){assert.equal(aside(w,h),0);assert.equal(eye.u,film(w,h,filmTime(t,w/h)).u)}
+  }
+})
+test('the light is all gone before the black water comes over the edge of his pool',async()=>{
+  const s=await build();let over=0
+  for(const size of shapes)for(let t=beats.night;t<beats.still;t+=1/60){
+    s.update(frame(t,size));if(s.u.sleep.value.x>1.001){over++;assert.equal(s.u.asleep.value,1,`${size} at ${t.toFixed(2)}`)}
+  }
+  assert.ok(over>60);s.dispose()
 })
 test('his sheet has room for him at every moment, and the railing stays whole',async()=>{
   const s=await build(),{figure,rail,film}=s.flight,of=m=>m.geometry.attributes
@@ -270,7 +285,7 @@ test('what is read aloud and the pictures without motion follow the same times',
   const s=await build()
   for(const list of [s.says.map(x=>x[0]),s.stills.map(x=>x[0])])list.forEach((t,i)=>assert.ok(t<lasts&&(i===0||t>list[i-1]),'at '+t))
   s.stills.forEach(([from,shows],i)=>{const to=s.stills[i+1]?.[0]??lasts;assert.ok(shows>=from-1e-6&&shows<=to+.51,'still '+from+' shows '+shows)})
-  const said=s.says.map(([,x])=>x).join(' ');assert.equal(said.match(/\d:\d\d [AP]M/g).length,3);assert.equal(said.match(/December 19, \d:\d\d AM/g).length,3)
+  const said=s.says.map(([,x])=>x).join(' ');assert.equal(said.match(/\d:\d\d [AP]M/g).length,4);assert.equal(said.match(/December 19, \d:\d\d AM/g).length,3)
   s.dispose()
 })
 test('the calmer light finds its places in the water of the film, and stays off there',async()=>{

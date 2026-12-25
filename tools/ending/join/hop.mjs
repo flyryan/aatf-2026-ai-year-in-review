@@ -22,7 +22,7 @@ try{
   await page.goto(site.url+'#t=1800');await page.waitForFunction(()=>document.body.dataset.state==='paused',null,{timeout:60000});await settled()
   let jumps=0
   for(const part of parts.split(',')){const [a,b]=part.split('-').map(Number);for(let t=a;t<=b;t+=Number(step)){await go(t);jumps++}}
-  const after=!extra?[]:[...[1,7,20,31,38,46,51.5].map(t=>start+lead+t),...last==='credits'?stations.map(([id])=>start+lead+landing+at[id]+6):[],start+lead+ends[last]]
+  const after=!extra?[]:[...[.02,.13,.36,.55,.68,.82,.92].map(part=>start+lead+part*landing),...last==='credits'?stations.map(([id])=>start+lead+landing+at[id]+6):[],start+lead+ends[last]]
   for(let r=0;r<Number(rounds);r++)console.log('round '+(r+1)+':',(await after.reduce(async(done,t)=>[...await done,Math.round(t)+' s '+await go(t)+' ms'],[])).join(', '))
   console.log(jumps+' jumps through the film, '+rounds+' rounds through the ending')
 }catch(e){wrong.push(e.message.split('\n')[0])}
