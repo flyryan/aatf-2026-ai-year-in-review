@@ -312,6 +312,18 @@ test('jumping back while the first place is still on its way leaves only the sec
     assert.deepEqual(built,[]);await Promise.all(waits)
   }
 })
+test('a jump to the very start of the film ends every wait in the ending',{timeout:20000},async t=>{
+  // A place takes longer to build than two who wait for different ones leave each other.
+  const c=player(),build=c.build,built=[];c.build=function(p){built.push(p.id);return build.call(this,p,fake({},{*prepare(){for(let i=0;i<30;i++)yield 'wait'}}))};t.after(()=>{c.lost=true})
+  const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:0,screen:{dispatchEvent(){}},page:{},stage:{}})
+  let rail=0,waits=0
+  for(const id of ['names','films']){
+    const from=start+landing+at[id];rail=ahead+from+3;waits++
+    film.arrive(()=>wants(rail,from)).then(()=>waits--)
+  }
+  assert.equal(waits,2);rail=0;for(let i=0;i<200&&waits;i++)await pause(2)
+  assert.equal(waits,0,'somebody still waits');built.length=0;await pause(40);assert.deepEqual(built,[],'and builds on')
+})
 test('back from Look around the morning is built again, and a jump meanwhile has the hall to itself',{timeout:20000},async t=>{
   const end=start+duration
   for(const jump of [false,true]){
@@ -335,6 +347,21 @@ test('the morning comes back when Look around is left before it opens, and when 
   // Somebody who has jumped on in the meantime is left alone.
   const away=film.visit(fake({})),here=start+landing+at.names+5;film.frameAt(here);await assert.rejects(away,{name:'AbortError'});assert.equal(film.last,here)
 })
+test('Look around left early and opened again belongs to the second visit alone',{timeout:20000},async t=>{
+  const end=start+duration
+  for(const open of [false,true]){
+    const c=player(),build=c.build;c.build=function(p,make){return build.call(this,p,make??fake({}))};t.after(()=>{c.lost=true})
+    const film=Object.assign(Object.create(Ending.prototype),{credits:c,hurrying:false,lands:landing,broken:new Set(),last:end,screen:{dispatchEvent(){}},page:{},stage:{}}),log={}
+    // Left before it was open, or as somebody opens the next one.
+    const one=film.visit(fake({})),first=open?await one:undefined
+    if(!open)film.linger(0)
+    const second=film.visit(fake(log));second.catch(()=>{})
+    if(open)await first.leave();else await assert.rejects(one,{name:'AbortError'})
+    const v=await second;assert.ok(c.guest&&!log.gone,'the first visit has ended the second one')
+    // The page may ask for the same frame again, and the way back is still the second one's.
+    film.frameAt(end);assert.ok(c.guest);await v.leave();assert.ok(!c.guest&&log.gone===1&&c.places.at(-1).ready&&film.there(),'the hall stays dark')
+  }
+})
 test('a part of the ending waits for the player’s clock, and no longer once it is before that part',()=>{
   for(const from of [start,...stations.map(([id])=>start+landing+at[id])]){
     // Exactly there, as the rail says it, and as a link might.
@@ -342,8 +369,8 @@ test('a part of the ending waits for the player’s clock, and no longer once it
     for(const now of [there,Math.round(there*100)/100,Math.floor(there*100)/100,Number(there.toFixed(1))])assert.ok(Math.abs(wants(now,from)-from)<.011,from+' at '+now)
     assert.ok(Math.abs(wants(there+5,from)-from-5)<1e-6)
     assert.equal(wants(there-1,from),undefined);assert.equal(wants(40,from),undefined)
-    // While the page opens.
-    assert.equal(wants(0,from),from)
+    // While the page opens its clock says 0. Afterwards 0 is a place like any other.
+    assert.equal(wants(0,from,true),from);assert.equal(wants(0,from),undefined)
   }
 })
 test('a tablet turned while the film stands still gets the other art, and the page is told',async()=>{

@@ -40,8 +40,10 @@ export class Ending{
   private h=size[1]
   // Where the film stood when somebody went for a visit. The page may ask for
   // that same frame again, after a change of size for example: the visit goes on.
+  // Every visit has a mark of its own. Whoever leaves early and goes again has two of
+  // them for a moment, and only the later one may bring the morning back.
   private last=0
-  private away?:number
+  private away?:{at:number}
   private hurrying=false
   // The dark hall is drawn, and the morning is still on its way.
   private dark=false
@@ -130,7 +132,7 @@ export class Ending{
     else if(t>3.4&&this.until==='credits')some(()=>this.reel.step(t-landing),this.reel.left(t-landing))
   }
   frameAt(time:number,low=false){
-    if(this.away===time)return
+    if(this.away?.at===time)return
     this.away=undefined;this.last=time;this.dark=false
     if(!this.there())void this.hurry()
     const t=time-start
@@ -197,18 +199,18 @@ export class Ending{
   // the film ends the visit by itself.
   async visit(make:Make,onStep?:(done:number)=>void):Promise<Visit&{leave():Promise<void>}>{
     this.page.hidden=true;this.reel;this.stage!.hidden=false
-    this.away=this.last
+    const mine=this.away={at:this.last}
     const v=await this.reel.visit(make,onStep).catch(e=>{
       // Left before the hall was open, or it can't be built: the morning has to come back.
-      if(this.away!==undefined){this.away=undefined;this.frameAt(this.last)}
+      if(this.away===mine){this.away=undefined;this.frameAt(this.last)}
       throw e
     })
     return {draw:v.draw,leave:async()=>{
       v.leave()
-      if(this.away===undefined)return
+      if(this.away!==mine)return
       // Only until somebody jumps somewhere else.
-      const end=this.away;this.away=undefined
-      await this.arrive(()=>this.last===end?end:undefined)
+      this.away=undefined
+      await this.arrive(()=>this.last===mine.at?mine.at:undefined)
     }}
   }
   // Which canvas holds the picture now.

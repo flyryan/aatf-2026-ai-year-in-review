@@ -47,9 +47,11 @@ function fetchRest(){
 
 // Where a part of the ending that starts at `from` has to stand, when the player's clock says
 // `now`. Nowhere any more once somebody has jumped back to before it: two parts that both wait
-// would clear away each other's stations without end. While the page opens, the clock still
-// says 0. It counts in hundredths, so a jump to the very start may come out a hair before it.
-export const wants=(now:number,from:number)=>now>0&&now-lead<from-.02?undefined:Math.max(from,now-lead)
+// would clear away each other's stations without end. While the page is `opening` for a link,
+// the clock doesn't know yet and says 0. Afterwards 0 is the start of the film, and somebody
+// may well jump there. It counts in hundredths, so a jump to the very start of a part may
+// come out a hair before it.
+export const wants=(now:number,from:number,opening=false)=>!opening&&now-lead<from-.02?undefined:Math.max(from,now-lead)
 
 type Lines=readonly (readonly [number,string])[]
 let tell:((lines:Lines)=>void)|undefined,told:Lines=[]
@@ -70,7 +72,7 @@ export function joined(screen:HTMLCanvasElement,first:December){
     // The monitor shows December's last picture, also to somebody who jumps here.
     const [film]=await Promise.all([open(),from===start&&settle(start+lead-.01)])
     // The player's own clock knows best where somebody has jumped.
-    await film.arrive(()=>wants(Number(rail.value),from))
+    await film.arrive(()=>wants(Number(rail.value),from,document.body.classList.contains('loading')))
   },Infinity,from,t=>!!ending?.stands(t-lead))
   if(streaming){
     part(start)
