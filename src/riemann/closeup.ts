@@ -3,6 +3,7 @@ import type {Art,Cel} from './art.ts'
 import {type View,dissolve,track,halo,line} from './light.ts'
 import {clearance} from './choreography.ts'
 import {eyes,faceLight} from './reflection.ts'
+import {smear,stockSmear} from './smear.ts'
 
 // Pivot in the fur just behind the scarf knot. Every move through
 // Skunky's reflection is specified in terms of that eye, including
@@ -76,21 +77,37 @@ function rig(c:C,art:Art,t:number,roll:number,k:number){
   c.restore()
 }
 
+// Where the arcade stands, and how far the lens spreads it. At full speed a
+// short exposure leaves each column a solid core. While the camera settles the
+// exposure is longer, or the last edges would flicker.
+const exposure=[.15,.085] as const
+// Sky and city go into the shade with it, so its edges stand out less, and the
+// light comes back when Skunky has arrived.
+const shade=.3
+export function arcade(v:View,t:number){
+  const {w,h,portrait}=v,{drift,zoom}=closeCamera(v,t)
+  return {x:w*(portrait?.56:.71)+drift*h*.81,W:Math.max(2.24*w,h*3.17)*(1-.39*(1-zoom))}
+}
+export function swing(v:View,t:number){
+  const speed=Math.abs(arcade(v,t+.008).x-arcade(v,t-.008).x)/.016
+  // The last drift of the resting camera stays sharp.
+  return Math.max(0,Math.min(v.w*.5,speed*mix(...exposure,ease(.4,1.1,speed/v.h)))-2)
+}
 export function closeup(c:C,v:View,t:number,art:Art){
   if(t<59.44||t>=69.83)return
   const {w,h,portrait}=v
   const g=closeCamera(v,t)
-  const {drift,x,y,zoom,eyeX,eyeY}=g
-  const size=Math.max(2.24*w,h*3.17)
+  const {x,y,zoom,eyeX,eyeY}=g
   c.save()
-  if(!g.covers){
+  const passing=swing(v,t),{x:tx,W}=arcade(v,t)
+  if(!g.covers)dissolve(c,shade*ease(59.5,60.4,t)*ease(0,.1,passing/h),()=>{c.fillStyle='#0e1a35';c.fillRect(0,0,w,h)})
+  // Nothing of it is in the picture at first: time to lay out the layers.
+  if(tx-(W+passing)/2>w)stockSmear(v)
+  else if(!g.covers)smear(c,v,passing,c=>{
     // The arcade is farther away than the balcony, the far stone
     // pillars crossing more slowly than the near edge of the terrace.
-    const z=1-.39*(1-zoom)
-    const tx=w*(portrait?.56:.71)+(drift*h*.81)
-    const W=size*z,H=W*art.cloister.height/art.cloister.width
-    const x0=tx-.5*W
-    c.drawImage(art.cloister,x0,h-H,W,H)
+    const H=W*art.cloister.height/art.cloister.width
+    c.drawImage(art.cloister,tx-.5*W,h-H,W,H)
     c.save()
     const top=h*(portrait?.912:.887)
     const railing=new Path2D()
@@ -107,7 +124,7 @@ export function closeup(c:C,v:View,t:number,art:Art){
     c.translate(0,-3)
     paint(c,railing,null,5,'#f6c27a')
     c.restore()
-  }
+  })
   c.translate(x,y)
   const k=zoom*g.k
   c.scale(k,k);c.translate(-eyeX,-eyeY)

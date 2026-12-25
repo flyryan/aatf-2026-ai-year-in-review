@@ -20,6 +20,7 @@ import {stageTime,rise,settle,recollection} from './interview.ts'
 import {clock,dialCamera,clearDials} from './ephemeris.ts'
 import {highair,horizonPlate,clearHorizon} from './highair.ts'
 import {journey} from './duet.ts'
+import {clearSmear} from './smear.ts'
 import {universe,sunburst,sparks} from './space.ts'
 import {observatory,focus} from './observatory.ts'
 import {letter,preparePaper,releasePaper} from './letter.ts'
@@ -104,7 +105,7 @@ export class Riemann{
     }
   }
   dispose(){
-    clearDials();clearHorizon();clearGlass(this.art.rosette);releasePaper()
+    clearDials();clearHorizon();clearGlass(this.art.rosette);clearSmear();releasePaper()
     this.plates.release(Infinity)
     this.river.dispose()
     this.pub.dispose()
@@ -125,6 +126,7 @@ export class Riemann{
     c.fillStyle='#000';c.fillRect(0,0,v.w+1,v.h+1)
     this.plates.release(t)
     releasePaper(elapsed)
+    if(t<59||t>=69)clearSmear()
     if(elapsed<cuts.black){
       // Seeking past the blackout can release these images without
       // ever running prepareNext. Reuse them on the way back in.
