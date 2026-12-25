@@ -149,14 +149,24 @@ function leaves(c:C,t:number){
     c.restore()
   }
 }
+// The arcade is this wide on either side of its middle, with its brass sill.
+export const half=421
+// The camera comes closer only as far as all seven arches stay in the picture.
+// The sentence about three of seven is over when it goes on into the next scene.
+export function closing({w,x,k,tall}:Pick<Set,'w'|'x'|'k'|'tall'>,t:number){
+  const room=(tall?Math.min(x,w-x):w-x)/k-14,close=Math.min(1.09,room/half/1.015)
+  const near=ease(8.9,10.6,t)
+  return {near,push:close/.95-1,dx:mix(4,12,settle(t))*(1-near),
+    z:track(t,[[-.35,1.3,-.5],[.7,1.02,-.05],[5.6,Math.min(1.07,room/half),.02],[7.6,.94,-.02],[8.8,.95,.02],[10.6,close,.01],[12.71,close*1.014,.01],[13.02,close*1.1,.6]])}
+}
 export function bsd(s:Set){
   const {t,c,a}=s
   const move=settle(t),up=ease(rise[0],rise[1],t)
-  // Take in all seven arches, then move up to the three that are lit.
-  const near=ease(8.9,10.6,t)
-  const z=track(t,[[-.35,1.3,-.5],[.7,1.02,-.05],[5.6,1.07,.02],[7.6,.94,-.02],[8.8,.95,.03],[10.6,1.25,.03],[12.2,1.29,.08],[13,1.6,.7]])
+  // Take in all seven arches, then move up to them.
+  const {near,push,z,dx}=closing(s,t)
   c.save()
-  camera(s,1.13+.13*ease(0,6,t)-.1*move+.17*near,22+52*near,5+12*near)
+  // The desk comes closer with the stack of pages that stands on it.
+  camera(s,1.13+.13*ease(0,6,t)-.1*move+.53*push*near,22-11*near,5+12*near)
   bench(s,'archive',.753,96,.52,1.17)
   c.restore();c.save()
   // Dim the reading room while the glass is the brightest thing in it.
@@ -165,7 +175,7 @@ export function bsd(s:Set){
     c.fillStyle='#04122080';c.fillRect(0,0,s.w,s.h)
     spot(c,s.x,s.y-150*s.k,760*s.k,520*s.k,'#2b8d9438','#0d3a4a00')
   })
-  locate(s,z,mix(4,12,move)+(s.tall?96:118)*near*z,mix(14,-14,move)+34*near)
+  locate(s,z,dx,mix(14,-14,move)+(12-138*push)*near)
   spot(c,4,89,601,81*up,'#1b1114cc','#22101700')
   if(up>0){
     // The arcade climbs through a slot at the back of the desk.

@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {step,labels,where,found,count} from '../src/december/donut.ts'
+import {closing,half} from '../src/december/arches.ts'
+import {focus} from '../src/december/stage.ts'
+import {at} from '../src/december/timing.ts'
 
 // Work in exact fractions on y² + y = x³ − x, starting from P = (0, 0).
 const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a
@@ -47,4 +50,17 @@ test('successive multiples change rings and turn by the same measured angle',()=
 test('all the points light in order before the arches rise',()=>{
   for(let n=1;n<count;n++)assert.ok(found(n)>found(n-1))
   assert.ok(where(0,0).at.every(Number.isFinite))
+})
+test('all seven arches stay in the picture for as long as the sentence about them',()=>{
+  const from=at.bsd+6.4,to=at.wedding-.09
+  for(const [w,h] of [[1920,1080],[1440,1080],[1080,1920],[2340,1080],[1194,834],[834,1194],[390,844]]){
+    const s={...focus(w,h),w}
+    for(let t=from;t<=to;t+=1/60){
+      const {z,dx}=closing(s,t-at.bsd)
+      const [left,right]=[-half,half].map(x=>s.x+s.k*(dx+z*x))
+      assert.ok(right<w-3&&(!s.tall||left>3),[w,h,(t-at.bsd).toFixed(2),left,right].join())
+    }
+    // It still comes closer.
+    assert.ok(closing(s,12.3).z>closing(s,8.8).z*1.03,w+'x'+h)
+  }
 })
