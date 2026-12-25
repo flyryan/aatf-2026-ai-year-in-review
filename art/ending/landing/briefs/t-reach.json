@@ -1,0 +1,11 @@
+{
+ "prompt": "Use: one arm of a jointed cut-out puppet, a cartoon skunk in a hand-inked 2D animated feature film, in two lights. Reference 1 is the LAYOUT on plain grey: the SAME arm twice, above in warm lamp light, below at night. It was put together from his finished arm by stretching and bending. Give back the same two arms at the same place, size and angle, redrawn cleanly in one go. Both must have exactly the same lines; only the light differs. Reference 2 shows where the arm belongs: he reaches out past his chin. Reference 3 shows his finished arm in other poses.\n\nThe arm is his RIGHT one, seen from his left side. Forearm level, pointing left. The paw hangs LOOSELY from the wrist, relaxed, back of the paw up: THREE short rounded fingers lie together, slightly curved, tips down to the left; one relaxed thumb hangs below them, nearer to the wrist. No finger points. The upper contour runs in ONE soft, even curve from the forearm over the wrist to the fingertips, without a corner; the lower contour at the wrist is smooth too, without a spike or a notch.\n\nTo repair: the stretched rings of the traces become small round rings again, traces with even thin lines, same places; the shading runs smoothly along the arm without seams; on the right the arm goes on past the elbow into a full, soft, rounded upper arm with the few fur tips on its lower side, closed by the outline.\n\nColour, upper arm: as in the layout, warm brown lamp light from the UPPER LEFT on top of paw and forearm, dark below. Lower arm: as in the layout, dark blue-grey night fur with a thin pale blue edge on top, no warm light.\n\nSame confident dark ink outline of the same thickness as in the references, same soft gouache shading. No claws, no pads, no sleeve, no glove, no extra traces.\n\nBackground: true transparent alpha everywhere. No room, no desk, no shadow, no glow, no halo, no motion lines, no text, no numbers, no border. Mouth CLOSED: one soft ink line. No teeth, no whiskers. Two arms, nothing more.",
+ "refs": [
+  "working/ending/build/landing/guides/t-reach.png",
+  "working/ending/build/landing/guides/t-reach-ref.png",
+  "working/ending/build/landing/masters/n-arms-3.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

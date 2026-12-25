@@ -1,0 +1,10 @@
+{
+ "prompt": "Use: relit cut-out layers of a hand-inked 2D animated feature film. Reference 1 is a finished sheet: three times the same right arm of a charcoal-furred cartoon skunk, one above the other, in warm lamp light. The lamp has just been switched off.\n\nGive back EXACTLY the drawing of reference 1, line for line, at the same places and at the same size: the same three arms, the same three paws, every finger, the same circuit traces with their rings, the same fur tufts, the same round shoulder ends. ONLY THE LIGHT CHANGES, to that of reference 2, his finished cel at night: match the colours of his arms and paws there. No warm light anywhere; dark, quiet blue-grey night shade; the only light is a cool pale blue one from a big window at the RIGHT, and a very thin pale blue edge along the upper contour, inside the ink line. The silver traces are a dull blue-grey. Every line stays readable.\n\nBackground: true transparent alpha everywhere, as in reference 1. No body, no head, no table, no button, no shadow, no glow, no halo, no text, no border.",
+ "refs": [
+  "working/ending/build/landing/masters/n-arms-3.png",
+  "working/ending/build/landing/masters/n-press-night-set.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}

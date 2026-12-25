@@ -1,13 +1,15 @@
 """His arms, his head and his chest as bodies that keep the lamp's light away, for limbs.ts.
 The movement gives them 60 times a second, for the wide and the upright film. Here only the joints are kept, and of
 each joint's way only the points between which it runs straight. The film needs them while the lamp is on.
-  python art/ending/landing/bodies.py [MOVE1.json PULL.json]     (writes bodies.json beside this file)"""
+  python art/ending/landing/bodies.py [SLIDES.json PULLS.json]     (writes bodies.json beside this file)
+Both lists come from art/ending/turns/limbs.py."""
 import json
 import math
 import os
 import sys
 
-LISTS = sys.argv[1:] or ['working/ending/build/swivel/limbs-move1.json', 'working/ending/build/swivel/limbs-look.json']
+HERE = os.path.dirname(os.path.abspath(__file__))
+LISTS = sys.argv[1:] or [HERE + '/../turns/limbs-slides.json', HERE + '/../turns/limbs-pulls.json']
 SPANS = (5.0, 7.984), (20.0, 22.6)
 OFF = .5                                # a joint may be so many millimetres beside its way
 UNIT = 10                               # numbers in tenths of a millimetre
@@ -52,6 +54,6 @@ for file, (a, b) in zip(LISTS, SPANS):
         cut[shape] = packed(told[shape][i:j + 1])
     assert cut['wide'][0] == cut['tall'][0]
     parts.append({'from': a, 'rate': told['rate'], 'bodies': cut['wide'][0], 'wide': cut['wide'][1], 'tall': cut['tall'][1]})
-out = os.path.dirname(os.path.abspath(__file__)) + '/bodies.json'
+out = HERE + '/bodies.json'
 json.dump(parts, open(out, 'w'), separators=(',', ':'))
 print('bodies', [len(p['bodies']) for p in parts], 'joints', [len(p['wide']) for p in parts], os.path.getsize(out) // 1024, 'KB')

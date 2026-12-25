@@ -1,0 +1,9 @@
+{
+ "prompt": "Use: one finished 2D hand-inked cel for an animated feature film, a cut-out figure. Reference 1 is the finished painting of the shot, pasted together from two sheets; its lowest part is missing (flat grey).\n\nGive back ONLY the skunk and his stool, at the same size and at exactly the same place in the picture, LINE FOR LINE: head, quiff, ears, eye, open happy mouth without teeth, bandana, back, both arms, the near paw with the red pencil, the far paw, the feet, the big curled tail, the seat of the stool. Same pose, same outline, same colours, same brushwork, same warm lamp light from the upper left.\n\nComplete what the paste-up lacks: where two sheets meet, the fur and the tail run on without a seam; the far paw is drawn whole; the stool goes on below its seat with four straight turned legs that spread a little and a ring of rungs, down to all four feet, the lowest of them just above the lower edge of the picture. His near leg ends in one small foot that hangs in front of the stool at the left.\n\nBackground: true transparent alpha everywhere around him, between arm and body, between the stool's legs. No desk, no keyboard, no monitor, no room, no floor, no shadow on a floor, no text, no border, no teeth, no whiskers.",
+ "refs": [
+  "working/ending/build/landing/refs/him-painted.png"
+ ],
+ "ratio": "1:1",
+ "resolution": "2K",
+ "transparent": true
+}
