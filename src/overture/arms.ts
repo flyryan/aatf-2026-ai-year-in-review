@@ -51,8 +51,10 @@ function body(c:C,x:number,y:number,white?:string,dark?:string){
     tint(c,683,381,848,432,'#342e32','#24222a','#242733','#171823'),2.1,edge)
   paint(c,'M761 326 Q863 397 886 482 Q862 428 822 413 Q842 421 847 428 L794 393Z','#73829b')
   paint(c,'M772 337 Q838 385 864 432 L839 407 Q855 417 854 422Z','#b9c7d8')
-  paint(c,'M798 410 L813 435 L827 442 L840 472 M810 403 L825 425 L839 431 L855 475',null,1.9,'#9f9eac8a')
-  oval(c,824,461,2.3,2.3,'#898997')
+  // Behind a desk the two traces go down with him. Without one a dot stands beside their ends.
+  const [one,two]=dark?['L847 498 V1600 ','L861 500 V1600']:['','']
+  paint(c,'M798 410 L813 435 L827 442 L840 472 '+one+'M810 403 L825 425 L839 431 L855 475'+two,null,1.9,'#9f9eac8a')
+  if(!dark)oval(c,824,461,2.3,2.3,'#898997')
   paint(c,front(white),
     tint(c,619,391,701,461,'#aa8362','#ebd6ac','#fff8e4','#e8ddca','#978c81'),1.85,edge)
   paint(c,'M614 407 Q611 433 620 440 L615 426 Q627 444 637 451 Q614 412 640 407Z','#e2c89e')

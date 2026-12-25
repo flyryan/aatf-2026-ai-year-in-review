@@ -62,7 +62,9 @@ function actor(c:C,p:Paints,desk:Desk,t:number,gx:number,reduced:boolean,poster:
   whole(c)
   // When the pencil is clear, the other paw takes the corner of the leaf. On a
   // phone the windows are above his head, and he follows them by eye alone.
-  const rest=resting(dx,dy,ease(366,450,gx),Math.max(reach,ease(43.76,44.95,t)))
+  // On pages taller than 20 to 9 the desk begins further down, and his paw with it.
+  const low=Math.max(0,desk[0]+440*desk[1]-452)*(1-ease(.436,.45,c.canvas.width/c.canvas.height))
+  const rest=resting(dx,dy,ease(366,450,gx),Math.max(reach,ease(43.76,44.95,t)),low)
   const {arm,light}=phone||reduced||t>13?{arm:rest,light:0}:counting(rest,t,tile)
   c.save();c.clip(wood(desk));deskShadow(c,rest,arm);c.restore()
   paw.draw(c,p.arm,arm,light)

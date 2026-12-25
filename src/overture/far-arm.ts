@@ -419,13 +419,13 @@ export function drawArm(c:C,image:HTMLImageElement,arm:Arm,light=0){
 }
 
 // The forearm and the paw lie on the desk, or the page. Then the paw takes the corner
-// of the leaf. He breathes behind both.
-export function resting(x:number,y:number,shift=0,corner=0):Arm{
-  const lift=Math.sin(Math.PI*corner)
+// of the leaf. He breathes behind both. `low` is how much further down the desk begins.
+export function resting(x:number,y:number,shift=0,corner=0,low=0):Arm{
+  const lift=Math.sin(Math.PI*corner),down=low*(1-corner)
   return {
     shoulder:[608+x+14*corner,368+y],
-    elbow:[576+8*shift+.25*x+30*corner,416+.12*y+9*corner-7*lift],
-    wrist:[513+8*shift+46*corner,436+2*shift+20*corner-14*lift],
+    elbow:[576+8*shift+.25*x+30*corner,416+.12*y+9*corner-7*lift+.5*down],
+    wrist:[513+8*shift+46*corner,436+2*shift+20*corner-14*lift+down],
     turn:-.12*lift,reach:0,hand:posed([flat,hanging],[.5*lift,.5*lift,.5*lift,.5*lift])
   }
 }

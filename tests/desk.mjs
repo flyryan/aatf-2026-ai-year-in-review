@@ -176,3 +176,14 @@ test('However tall the page and however far he straightens up, he reaches down t
     }
   }
 })
+test('However tall the page, his resting paw lies on the desk',()=>{
+  for(const size of [[360,800],[360,808],[360,816],[360,826],[360,840],[360,860],[360,880],[390,844],[1536,2048],[1920,1080]])for(const [name,list] of [['opening',[7,12,17,40,42]],['September',[.2,1.5]]])for(const t of list){
+    const drawn=scenes[name](size,t),when=`${name}, ${size.join(' by ')} at ${t}`
+    const {m:[k,,,,e,f]}=drawn.find(d=>d.how==='line'&&d.ink==='#1a100e')
+    // Each piece of a strip starts in the middle of it. The one furthest to the left is the first fingertip.
+    const [x,y]=pieces(drawn).map(d=>[(d.m[4]-e)/k,(d.m[5]-f)/k]).sort((a,b)=>a[0]-b[0])[0]
+    // The body was cut at the edge of the desk, and that cut runs along it.
+    const [[a,b],[u,v]]=drawn.find(d=>/^M604 342/.test(d.what)).clips.at(-1).points,edge=b+(v-b)*(x-a)/(u-a)
+    assert.ok(y-edge>0,`the fingertip ends ${(edge-y).toFixed(1)} above the desk: ${when}`)
+  }
+})
