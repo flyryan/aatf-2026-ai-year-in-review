@@ -347,6 +347,18 @@ test('Every printed character has an outline and the calendar stays pinned durin
   }
 })
 
+test('A leaf that goes turns its edge to us, or one every .28 s would light up the dark hall',()=>{
+  const size=(map,to)=>{
+    const rim=[0,1].flatMap(u=>Array.from({length:37},(_,j)=>map(u,(u?36-j:j)/36*to)))
+    return Math.abs(rim.reduce((sum,[x,y],i)=>sum+x*rim[(i+1)%rim.length][1]-rim[(i+1)%rim.length][0]*y,0))/2
+  }
+  const whole=size(leafAt(0).map,1)
+  for(let i=60;i<=100;i++){
+    assert.ok(size(leafAt(i/100).map,1)<.42*whole,'wide, turn '+i/100)
+    if(i>=65)assert.ok(size(leafAt(i/100,true).map,1)<.05*whole,'upright, turn '+i/100)
+  }
+})
+
 test('August artwork preserves the resolution of each source layer in the streaming cut',async()=>{
   const {masters}=json('art/august/usage.json')
   assert.equal(masters.length,32)
