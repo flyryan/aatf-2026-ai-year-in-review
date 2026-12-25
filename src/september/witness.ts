@@ -3,6 +3,7 @@ import {source} from '../overture/plates.ts'
 import {travel} from './camera.ts'
 import {profile,type Stance,portraitSheet,profileEye,coatSheet} from './pose.ts'
 import {outsideArm,viewAt} from './turn.ts'
+import {emptied} from '../overture/kept.ts'
 
 export type WitnessArt={witness:HTMLImageElement,portrait:HTMLImageElement,coat:HTMLImageElement,paw:HTMLImageElement}
 
@@ -18,6 +19,7 @@ const temple=new Path2D('M-26 35Q-35 17 -28 -19L-26 -38Q0 -55 35 -33L28 23Q3 24 
 // a rectangle around them anew, a little out of place, with a hairline along its edge.
 type Box=readonly [x:number,y:number,w:number,h:number]
 let sheet:C|undefined
+emptied(()=>{sheet=undefined})
 function beside(c:C,[x,y,w,h]:Box,draw:(c:C)=>unknown){
   const m=c.getTransform(),at=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f])
   const ends=(i:number,most:number)=>[Math.max(0,Math.floor(Math.min(...at.map(p=>p[i])))-1),Math.min(most,Math.ceil(Math.max(...at.map(p=>p[i])))+1)]

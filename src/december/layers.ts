@@ -1,8 +1,9 @@
 // Nano Banana 3 takes a finished picture apart. Every sheet is a real cut
 // of Skunky's portrait, so the room behind him is complete once he lifts away.
 import {type C,type Set,edge,rect,text,oval,line,paint,pen,dissolve,halo,sparkle,sheet,windowed,pulse,
-  ease,mix,pearl,cyan,gold} from './stage.ts'
-import {chest,collar} from '../overture/arms.ts'
+  ease,mix,pearl,cyan,gold,spot,tint} from './stage.ts'
+import {beyond,chest,collar,wood,writingArm,type Desk} from '../overture/arms.ts'
+import {deskShadow,drawArm,resting} from '../overture/far-arm.ts'
 import {head} from '../overture/face.ts'
 import {source} from '../overture/plates.ts'
 import type {Paints} from '../overture/paint.ts'
@@ -30,17 +31,73 @@ function lay(c:C,[name,draw]:Sheet){
   c.save();c.beginPath();c.rect(0,0,W,H);c.clip()
   draw(c);c.restore()
 }
-const inset=(q:C)=>q.translate(-300,0)
-const room=(p:Paints):Sheet=>['room',q=>{inset(q);q.drawImage(source(p.studio),-109,-86,1243,712)}]
-const skunky=(p:Paints):Sheet=>['skunky',q=>{
-  inset(q);q.drawImage(source(p.tail),719,84,425,425);chest(q,0,0);head(q,p,-1,643,372,-.06,true,false)
+// The sheets show the opening's desk, from far enough away that both paws are on the wood.
+const view=.92,left=270,above=15
+const inset=(q:C)=>{q.scale(view,view);q.translate(-left,-above)}
+// The desk of the painting begins just where it does in the opening, so his arms rest
+// on it. He sits behind it.
+const ceiling=-111,tall=712,fall=.238*tall/1243
+export const desk:Desk=[ceiling+.6451*tall+109*fall,fall]
+export const arm=resting(0,0)
+const room=(p:Paints):Sheet=>['room',q=>{inset(q);q.drawImage(source(p.studio),-109,ceiling,1243,tall)}]
+// What he leaves on the wood while he sits there.
+const shade=(p:Paints):Sheet=>['shade',q=>{
+  inset(q);q.clip(wood(desk))
+  chest(q,0,0,desk);deskShadow(q,arm,arm)
+  spot(q,754,477,99,24,'#25100edb','#1c0f0c00');spot(q,672,505,99,23,'#2b1910a2','#28110700')
 }]
+// Below his arms the belly comes from the painting that his scarf is cut from. Its fur
+// ends in a line like the one on his chest. Flank and back are the drawn ones, further down.
+const fur='M760 453L761 470Q762 484 768 498Q773 510 779 526L773 522Q776 537 777 545Q779 554 781 565L774 560Q774 574 771 586L766 610'
+const trunk=fur+'H560V540L574 516L590.5 499L605.9 490L622 453Z'
+function belly(q:C,p:Paints){
+  const part=(draw:(m:Q)=>void)=>{
+    const m=sheet(860,360)
+    m.scale(2,2);m.translate(-490,-440);draw(m);return m
+  }
+  const put=(c:C)=>{
+    c.save();c.clip(new Path2D(trunk));c.translate(492.6,234);c.scale(.48,.471)
+    c.drawImage(source(p.torso),0,0,1024,1024);c.restore()
+  }
+  if(lost)put(q)
+  else{
+    const m=part(put),lay=(im:CanvasImageSource)=>m.drawImage(im,490,440,430,180)
+    // It takes over from the chest under his arm, and the arm throws its shadow on it.
+    m.globalCompositeOperation='destination-out';paint(m,'M480 430H930V474H480Z',tint(m,0,456,0,473,'#000','#0000'))
+    m.globalCompositeOperation='source-atop'
+    lay(part(q=>{
+      q.save();q.translate(4,13);writingArm(q,p,0,0,18,false,false,0,desk,true);q.restore()
+      q.globalCompositeOperation='source-in';q.fillStyle='#7d64528c';q.fillRect(480,430,460,200)
+    }).canvas)
+    q.drawImage(m.canvas,490,440,430,180)
+  }
+  paint(q,fur,null,1.85,edge)
+  // The two traces of his flank end where the desk hid them.
+  for(const [x,y] of [[847,523],[861,535]]){
+    paint(q,'M'+(x-6)+' '+(y-3.4)+'h12V640h-12Z','#171823')
+    oval(q,x,y,3.4,3.4,'#171823',0,1.9,'#9f9eac8a')
+  }
+}
+function figure(q:C,p:Paints,seated:boolean){
+  inset(q)
+  q.save();if(seated)q.clip(beyond(desk))
+  q.drawImage(source(p.tail),719,84,425,425);chest(q,0,0,seated?desk:[H+300,0])
+  q.restore()
+  if(!seated)belly(q,p)
+  drawArm(q,p.arm,arm);writingArm(q,p,0,0,18,false,false,0,desk,true)
+  head(q,p,-1,643,372,-.06,true,false)
+}
+// At the desk. On a sheet of his own nothing hides him, and he goes on to its lower edge.
+const skunky=(p:Paints):Sheet=>['skunky',q=>figure(q,p,true)]
+const alone=(p:Paints):Sheet=>['alone',q=>figure(q,p,false)]
 function scarf(p:Paints,change:boolean):Sheet{
   return [change?'blue':'red',q=>{
     // Only a finished cut can be dyed. Until then the scarf stays red.
     if(lost){inset(q);collar(q,{torso:source(p.torso)},0,0);return}
     const m=sheet(760,500)
     m.scale(2,2);m.translate(-490,-205);collar(m,{torso:source(p.torso)},0,0)
+    // The cut takes a splinter of his shoulder's outline along, under the knot.
+    m.globalCompositeOperation='destination-out';paint(m,'M768.5 324L774 331L784 341.5V348L764 340Z','#000')
     if(change){
       // Re-shade only the silk. Ink lines, folds and highlights stay put.
       const patch=m.getImageData(0,0,760,500),a=patch.data
@@ -52,7 +109,7 @@ function scarf(p:Paints,change:boolean):Sheet{
       }
       m.putImageData(patch,0,0)
     }
-    q.drawImage(m.canvas,190,205,380,250)
+    inset(q);q.drawImage(m.canvas,490,205,380,250)
   }]
 }
 // The face overlaps the knot. Put the chin back over the scarf on its own cut.
@@ -64,10 +121,16 @@ export const discard=()=>cuts.clear()
 export const lose=()=>{lost=true}
 export const recover=()=>{lost=false;discard()}
 export function warm(p:Paints){
-  if(!lost)for(const [name,draw] of [room(p),skunky(p),scarf(p,false),scarf(p,true),chin(p)])cut(name,draw)
+  // One in every frame.
+  if(!lost)for(const [name,draw] of [room(p),shade(p),skunky(p),alone(p),scarf(p,false),scarf(p,true),chin(p)])
+    if(!cuts.has(name)){cut(name,draw);return}
 }
 
 export const spread=(t:number)=>windowed(t,marks.lift,marks.lift+1.02,marks.join,marks.join+.72)
+const cleared=(t:number)=>ease(marks.clear,marks.clear+.62,t)
+// As he lifts off, his shade goes from the desk, and what it hid of him appears.
+// It stays when he comes back, because by then the desk is gone.
+export const off=(t:number)=>Math.max(ease(.04,.3,spread(t)),cleared(t))
 const outline='M282 361Q339 400 455 322Q478 258 545 264Q533 285 514 299Q530 307 544 340Q489 352 468 325Q395 380 321 444Q297 411 282 361Z'
 function checks(c:C,alpha=1){
   c.save();c.globalAlpha*=alpha
@@ -98,20 +161,24 @@ export function picture(s:Set,t:number,clip:Path2D){
   const {c}=s,p=s.a as Paints
   const open=spread(t)
   const paintOn=ease(marks.paint+.38,marks.paint+1.02,t)
-  const clear=ease(marks.clear,marks.clear+.62,t)
+  const clear=cleared(t)
   const typed=ease(marks.type,marks.type+.62,t)
   // Orthographic turn about the vertical axis with the lens a little above.
   const yaw=-.5*open,pitch=.2*open,k=flat*mix(1,.94,open)
   const ax=Math.cos(yaw),ay=Math.sin(yaw)*Math.sin(pitch),by=Math.cos(pitch)
   const sway=open*.035*Math.sin(t*1.3)
   const top=trim(open),high=H-2*top,round=mix(9,3,ease(.05,.5,open))
+  const free=off(t)
   const layers:Layer[]=[
-    {label:'Background',color:'#8fc4d6',depth:-1.4,on:1-clear,draw:()=>lay(c,room(p))},
-    {label:'Skunky',color:gold,depth:-.36,checked:1,draw:()=>lay(c,skunky(p))},
+    {label:'Background',color:'#8fc4d6',depth:-1.4,on:1-clear,draw:()=>{lay(c,room(p));dissolve(c,1-free,()=>lay(c,shade(p)))}},
+    {label:'Skunky',color:gold,depth:-.36,checked:1,draw:()=>{
+      if(free<1)lay(c,skunky(p))
+      dissolve(c,free,()=>lay(c,alone(p)))
+    }},
     {label:'Scarf',color:cyan,depth:.62,draw:()=>{
       lay(c,scarf(p,false))
       if(paintOn>0){
-        c.save();c.beginPath();c.rect(0,0,281+262*paintOn,H);c.clip()
+        c.save();c.beginPath();c.rect(0,0,view*(581+262*paintOn-left),H);c.clip()
         lay(c,scarf(p,true));c.restore()
       }
     }},
@@ -159,7 +226,7 @@ export function picture(s:Set,t:number,clip:Path2D){
     if(open>.02&&!l.checked&&l.label!=='Background')dissolve(c,.055*open,()=>rect(c,0,0,W,H,0,'#c9fff7'))
     l.draw();c.restore()
     if(l.label==='Scarf')dissolve(c,windowed(t,marks.select-.05,marks.select+.2,marks.paint+1.1,marks.paint+1.4),()=>{
-      c.save();c.setLineDash([11,8]);c.lineDashOffset=-t*44
+      c.save();inset(c);c.translate(300,0);c.setLineDash([11,8]);c.lineDashOffset=-t*44
       paint(c,outline,null,4,'#fffadc');c.restore()
     })
     if(open>.02)dissolve(c,open,()=>{
@@ -182,7 +249,7 @@ const shadow=()=>cut('shadow',q=>{
 })
 function tools(c:C,t:number,open:number){
   // One tap selects the scarf. The exact color arrives as a chip.
-  const x0=78,y0=74
+  const x0=(view*(750-left)-W/2)*flat,y0=(view*(343-above)-H/2)*flat
   dissolve(c,windowed(t,.05,.3,marks.lift+.1,marks.lift+.45),()=>{
     const u=ease(.1,marks.select-.04,t),x=mix(230,x0,u),y=mix(196,y0,u)
     const hit=pulse(t,marks.select+.02,.12)
@@ -201,7 +268,7 @@ function tools(c:C,t:number,open:number){
     c.restore()
     if(go>0&&t<marks.paint+.62){
       const u=ease(marks.paint+.08,marks.paint+.42,t)
-      const px=mix(x-86,-104,u),py=mix(y+30,96,u*u)
+      const px=mix(x-86,-97,u),py=mix(y+30,62,u*u)
       dissolve(c,1-ease(marks.paint+.42,marks.paint+.6,t),()=>{
         halo(c,px,py,40,40,'cyan');oval(c,px,py,11,15,swatch,0,2.4,pearl)
       })

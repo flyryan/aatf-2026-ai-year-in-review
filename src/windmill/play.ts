@@ -7,6 +7,7 @@ import {guided, guideAt, guideDuration, guideStops, nextMove, previousMove, tapH
 import {Sound} from './sound.ts'
 
 import markup from './game.html?raw'
+import {shown} from '../overture/kept.ts'
 
 // The offline demonstration and the film share one set of controls.
 // The game lives in its own DOM tree, separate from the film transport.
@@ -297,6 +298,7 @@ export function mountGame(root: Document | ShadowRoot,art:Art,low:()=>boolean){
       raf = requestAnimationFrame(paint)
   }
 
+  shown(paint)
   function quiet(){
     sound.clear()
     queuedTurns=0

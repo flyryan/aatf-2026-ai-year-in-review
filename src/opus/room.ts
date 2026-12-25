@@ -6,6 +6,7 @@ import {rand} from '../stage/math.ts'
 import {type Art} from './art.ts'
 import {life} from './opening.ts'
 import {bust,type Head} from './bust.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Skunky at his desk, on the opening's drawing grid, with the pose from
 // June: elbows down, cheeks in both paws, watching something small.
@@ -14,6 +15,7 @@ export type Cel='awe'|'string'|'offer'
 export type Frame={x:number,y:number,width:number,desk?:boolean,duck?:number}
 const shoulder='M116 381 L1250 516 L1280 -197 L132 -197Z'
 let resting:HTMLCanvasElement|undefined
+emptied(()=>{resting=undefined})
 function paw(image:HTMLImageElement){
   if(!resting){
     resting=document.createElement('canvas');resting.width=540;resting.height=720

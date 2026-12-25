@@ -2,11 +2,13 @@ import {type C, type Paints, TAU, ease, mix, pulse, windowed, tint, paint, oval,
 import {rand} from '../stage/math.ts'
 import {unpack} from '../overture/plates.ts'
 import {brew,prepareBrew} from './teaBrew.ts'
+import {emptied} from '../overture/kept.ts'
 
 type Surface=HTMLImageElement|ImageBitmap|HTMLCanvasElement
-const textures=new WeakMap<HTMLImageElement,ImageBitmap>()
-const distant=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
-const onDesk=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
+let textures=new WeakMap<HTMLImageElement,ImageBitmap>()
+let distant=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
+let onDesk=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
+emptied(()=>{textures=new WeakMap();distant=new WeakMap();onDesk=new WeakMap()})
 
 function defocus(image:HTMLImageElement,width:number){
   if(distant.has(image))return

@@ -5,6 +5,7 @@ import {amber,cutout,flare,filament} from './frame.ts'
 import {entry} from './signals.ts'
 import type {JulyArt} from './art.ts'
 import {camera,floor,lay,mirrored,project,scaleAt,tangent,upright,type Seen} from './strongwall.ts'
+import {emptied} from '../overture/kept.ts'
 
 const dark='#10101a',red='#ff513a'
 // The door is a steel disc as wide as the painted opening. It hangs on an upright
@@ -65,6 +66,7 @@ export function prepareVault(a:JulyArt){
   return layers
 }
 export function releaseVault(){layers=undefined}
+emptied(releaseVault)
 
 function files(c:C,t:number,a:Layers,o:Pose){
   a.interior(c)

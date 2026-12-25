@@ -3,6 +3,7 @@ import {duration,prelude} from '../opus/cues.ts'
 import {type Set,type Art,dissolve} from './stage.ts'
 import {at,poem,clearing} from './timing.ts'
 import {folio,faces} from './media.ts'
+import {again,emptied} from '../overture/kept.ts'
 
 type Film=Pick<Opus,'resize'|'prepareNext'|'frameAt'|'dispose'>&{readonly tail?:number}
 type Make=(frame:HTMLCanvasElement,art:Art)=>Film
@@ -18,12 +19,14 @@ export class Guest{
   private typeset=false
   private art:Art
   private make:Make
-  constructor(art:Art,make:Make){this.art=art;this.make=make}
+  // After a stop of the graphics it would go on without its paper town.
+  constructor(art:Art,make:Make){this.art=art;this.make=make;emptied(me=>me.release(),this)}
   private prepare(w:number,h:number){
     // A canvas keeps its first context for life, so each visit gets its own.
     const frame=this.frame??=document.createElement('canvas')
     if(!this.film){
       this.film=this.make(frame,this.art)
+      again(()=>this.release())
       this.film.resize(w,h)
     }else if(w!==frame.width||h!==frame.height)this.film.resize(w,h)
     return this.film

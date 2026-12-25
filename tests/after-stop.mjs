@@ -1,0 +1,75 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+// The player, when Safari's graphics process stops and comes back. tests/kept.mjs looks at the
+// pictures. Here it is about the order: first everything kept is forgotten, then the scene is
+// prepared again, and only then somebody paints. Sound and picture wait for each other.
+const log=[],ears=[],elements=new Map();let frames=new Map(),ids=0,now=0
+class Node extends EventTarget{
+  style={setProperty(){}};dataset={};classList={add(){},remove(){},toggle(){},contains:()=>false}
+  textContent='';clientWidth=640;clientHeight=360
+  getContext(kind){if(kind!=='2d')ears.push(this);return {canvas:this,save(){},restore(){},getTransform(){},setTransform(){},getLineDash(){},setLineDash(){}}}
+  // Another width empties a canvas. The visible one must not stand empty for as long as anything is still missing.
+  #width=640;get width(){return this.#width}set width(w){if(w!==this.#width&&this===elements.get('screen'))log.push('started over');this.#width=w}
+  setAttribute(){}removeAttribute(){}append(){}remove(){}focus(){}
+}
+class Sound extends Node{
+  paused=true;ended=false;seeking=false;error=null;readyState=4;currentTime=0
+  async play(){if(this.paused){this.paused=false;log.push('sound on')}}
+  pause(){if(!this.paused){this.paused=true;log.push('sound off')}}
+}
+const sound=new Sound(),get=id=>elements.get(id)??elements.set(id,new Node()).get(id)
+const page=Object.assign(new Node(),{body:new Node(),hidden:false,fullscreenEnabled:false,getElementById:get,createElement:()=>new Node(),querySelectorAll:()=>[],
+  querySelector:s=>s.includes('film-audio')?{content:'score.m4a'}:s==='.invitation'?get(s):null})
+Object.assign(globalThis,{document:page,location:{search:'',hash:'#t=3'},devicePixelRatio:1,matchMedia:()=>Object.assign(new Node(),{matches:false}),
+  Audio:function(){return sound},HTMLButtonElement:Node,HTMLImageElement:class{},requestAnimationFrame:f=>{frames.set(++ids,f);return ids},cancelAnimationFrame:id=>frames.delete(id),
+  window:Object.assign(new Node(),{document:page,navigator:{maxTouchPoints:0},setTimeout:()=>0,clearTimeout(){}})})
+performance.now=()=>now
+const {player}=await import('../src/overture/player.ts'),{scene}=await import('../src/overture/stream.ts'),{emptied}=await import('../src/overture/kept.ts')
+let whole=true,open,plate='painted'
+emptied(()=>{log.push('forgotten');plate=undefined})
+player({length:60,cues:[[0,'First']],playLabel:'Play',score:'',async load(){
+  scene(0,[],async()=>{if(!whole)await new Promise(go=>{open=go});plate='painted';log.push('prepared')})
+  return {resize(){},prepare(){},frameAt(t){log.push(plate?'picture':'empty picture');at=t}}
+}})
+let at
+const settle=async()=>{for(let i=0;i<8;i++)await new Promise(go=>setImmediate(go))}
+const turn=async(n=1)=>{for(let i=0;i<n;i++){now+=1000/60;if(!sound.paused)sound.currentTime+=1/60;const due=[...frames.values()];frames.clear();for(const f of due)f(now);await settle()}}
+const stop=()=>{for(const kind of ['webglcontextlost','webglcontextrestored'])for(const el of ears)el.dispatchEvent(new Event(kind,{cancelable:true}))}
+const forgotten=()=>log.lastIndexOf('forgotten')
+await settle()
+
+test('a film that stands still shows its picture anew, by itself, once its scene is prepared again',async()=>{
+  assert.equal(ears.length,1,'one canvas listens for all')
+  log.length=0;whole=false;stop();await settle()
+  assert.equal(log[0],'forgotten','first everything kept is let go')
+  assert.ok(!log.includes('prepared'))
+  whole=true;open();await settle()
+  assert.ok(log.indexOf('prepared')>forgotten())
+  assert.equal(log.at(-1),'picture','and the last thing is a whole picture')
+  const over=log.indexOf('started over')
+  assert.ok(over>log.indexOf('prepared'),'the picture from before stays until the new one can be painted')
+  assert.equal(log.slice(over).join(),'started over,started over,picture','and then the canvas gets another width and its own again')
+  assert.ok(!log.includes('sound on'),'it stays paused')
+  assert.equal(Math.round(at),3)
+})
+test('a film that plays holds sound and picture together, and goes on by itself',async()=>{
+  get('play').onclick();await settle();await turn(30)
+  assert.equal(page.body.dataset.state,'playing')
+  assert.ok(!sound.paused)
+  const before=sound.currentTime
+  log.length=0;whole=false;stop();await settle();await turn(20)
+  assert.ok(sound.paused,'the sound does not run ahead of a picture that isn’t there')
+  assert.equal(sound.currentTime,before)
+  whole=true;open();await settle();log.length=0;await turn(30)
+  assert.equal(page.body.dataset.state,'playing')
+  assert.ok(!sound.paused&&sound.currentTime>before,'it plays on without anybody')
+  assert.ok(Math.abs(at-sound.currentTime)<.05,'and the picture is where the sound is')
+  assert.ok(log.length&&log.every(l=>l==='picture'),'no picture is empty any more')
+})
+test('the next stop finds everything as the first one did',async()=>{
+  log.length=0;stop();await settle();await turn(5)
+  assert.equal(log.filter(l=>l==='forgotten').length,1)
+  assert.equal(log.filter(l=>l==='prepared').length,1)
+  assert.equal(log.at(-1),'picture');assert.ok(!sound.paused)
+})

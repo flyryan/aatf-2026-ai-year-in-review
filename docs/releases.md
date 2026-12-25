@@ -15,7 +15,7 @@
    ```
 
    The pull request only plays the offline film. The publisher opens the served page for the first time after the merge, and a fault there stops the release.
-5. Push to `dev` and open a pull request into `main`. Wait for **Check the film** to pass. The check also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
+5. Push to `dev` and open a pull request into `main`. Wait for **Run the tests** and **Check the film** to pass. They run side by side. The second one also builds the newest preview if it goes beyond the approved month. Publishing is skipped on branches and pull requests.
 
 ### The pictures above the scrubber
 
@@ -28,6 +28,12 @@ npm run peek                # every sheet, a few minutes
 ```
 
 Look at each sheet that changed. `npm test` fails when the film’s length, or the place of a cut, no longer matches the pictures. It can’t tell when a scene looks different at the same length, so run the tool after every change to the picture.
+
+### What the page loads first
+
+The cover needs the player and the look back at 2025, and nothing else. So the months, more than nine tenths of the script, are a file of their own. The page fetches it while the cover stands. If Play is pressed first, the pictures of 2025 come before it. It runs on the cover or while the look back stands still, because running it holds up a slow phone for a few pictures. A link into the film fetches it at once.
+
+`src/previously/ahead.ts` decides when, and `tools/ending/apart.mjs` makes the files. Whatever the cover imports ends up in the first file, so import a month only in `src/december/months.ts`. `npm test` fails when one script leans on another that comes later.
 
 ### Where the film ends
 

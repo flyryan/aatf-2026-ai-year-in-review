@@ -14,6 +14,7 @@ import {drawRally} from './rally.ts'
 import {drawScore} from './scorecard.ts'
 import {Whip,turning} from './whip.ts'
 import {backing,caption} from './captions.ts'
+import {emptied} from '../overture/kept.ts'
 
 const names=['nocturne','specimen','stock','walnut','writing','sky','office','printer','hall','arena','bat'] as const
 type Plates=Record<typeof names[number],HTMLImageElement>
@@ -23,8 +24,8 @@ export class April{
   private c:C
   private glass:ReturnType<typeof prepareSpecimen>
   private proof!:ReturnType<typeof prepareProof>
-  private bench!:Bench
-  private night!:Night
+  private bench?:Bench
+  private night?:Night
   private desk?:C
   private whip=new Whip()
   static async load(canvas:HTMLCanvasElement){
@@ -34,6 +35,7 @@ export class April{
   constructor(private canvas:HTMLCanvasElement,private earlier:March,private plates:Plates){
     this.c=canvas.getContext('2d',{alpha:false})!
     this.glass=prepareSpecimen(plates.specimen)
+    emptied(me=>{me.night=me.bench=me.desk=undefined},this)
     const {walnut,nocturne,specimen,sky,writing,stock,office,printer,bat,arena,hall}=plates
     const {board,plaster}=this.playset,p=earlier.character
     const night=(pause?:PaintBreak)=>spread(this.nightfall(),pause)
@@ -65,7 +67,7 @@ export class April{
     if(t<start){this.earlier.frameAt(t,low);return}
     const {width:w,height:h}=this.canvas
     const {c,proof,plates:im}=this
-    const press=(c:C,t:number)=>drawPress(c,w,h,t-cut.pressAction,low,this.earlier.character,im.office,this.bench,im.printer,im.specimen)
+    const press=(c:C,t:number)=>drawPress(c,w,h,t-cut.pressAction,low,this.earlier.character,im.office,this.bench??=prepareBench(im.walnut,im.office),im.printer,im.specimen)
     const court=(c:C,age:number)=>drawRally(c,w,h,age,low,w/h<1.71?im.arena:im.hall,im.bat)
     c.save()
     if(!low&&turning(t-cut.rally)){
@@ -77,8 +79,8 @@ export class April{
       },c=>{
         court(c,Math.max(0,age));paw(c,w,h,Math.max(0,age));dress(c,Math.max(t,cut.rally))
       })
-    }else if(t<cut.proof)drawGlass(c,w,h,t-cut.glass,low,this.night,this.glass,this.playset)
-    else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.sky,this.night,this.glass)
+    }else if(t<cut.proof)drawGlass(c,w,h,t-cut.glass,low,this.night!,this.glass,this.playset)
+    else if(t<cut.flight)drawProof(c,w,h,t-cut.proof,low,proof,im.sky,this.night!,this.glass)
     else if(t<cut.press)drawFlight(c,w,h,t-cut.flight,low,im.sky)
     else if(t<cut.rally)press(c,t)
     else{

@@ -1,4 +1,5 @@
 import {type C,ease,mix,sheet,spot,tint} from '../overture/paint.ts'
+import {painted} from '../overture/kept.ts'
 
 // The year lives in the sky of a 1376 × 768 illustration. Keep the original
 // intact. Only the last numeral turns, on the surface of a small drum.
@@ -43,18 +44,16 @@ function sky(){
   return g.canvas
 }
 
+const night=painted(sky),digit=painted(name=>numeral(name==='7'?seven:six))
 export class Calendar {
-  private mask=sky()
-  private next=numeral(seven)
-  private last=numeral(six)
   draw(c:C,t:number,low:boolean){
     const progress=low?+(t>=1):ease(.45,1.62,t)
     if(progress<1){
       c.save()
       c.beginPath();c.rect(775,0,310,301);c.clip()
       c.globalAlpha*=1-ease(.92,1,progress)
-      c.drawImage(this.mask,790,-15,270,310)
-      for(const [sprite,angle] of [[this.next,progress*1.72],[this.last,(progress-1)*1.72]] as const){
+      c.drawImage(night(),790,-15,270,310)
+      for(const [sprite,angle] of [[digit('7'),progress*1.72],[digit('6'),(progress-1)*1.72]] as const){
         if(Math.abs(angle)>1.64)continue
         if(Math.abs(angle)>.001){
           // Each strip foreshortens toward the rim. The two numerals never

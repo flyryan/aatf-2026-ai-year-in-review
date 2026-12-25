@@ -90,3 +90,21 @@ test('a page whose graphics come back in a moment still gets the ending',async()
     assert.equal(never.extra,0);assert.equal(never.sound,'december/review.m4a');assert.ok(Number(never.rail.max)<2249);assert.ok(never.time<2500)
   }finally{Object.assign(globalThis,was);server.moduleGraph.invalidateAll()}
 })
+test('with reduced motion the ending knows from the first jump on that it shows finished pictures',async()=>{
+  const was={document:globalThis.document,location:globalThis.location},rail={value:'0',max:'2249'},built=[]
+  const film={low:false,up:false,resize(){},stands:()=>film.up,arrive:async()=>{built.push(film.low);film.up=true}}
+  globalThis.attached=async()=>film
+  globalThis.location={search:'',hash:''}
+  globalThis.document={...was.document,body:{classList:{contains:()=>false}},createElement:()=>({getContext:()=>({getExtension:()=>null})}),getElementById:()=>rail,
+    querySelector:s=>s.includes('film-ends')?{content:'credits'}:s.includes('film-audio')?{content:'score.m4a'}:null}
+  const page=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:{ignored:['**']}},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]},logLevel:'error',
+    plugins:[{name:'no ending',enforce:'pre',load:id=>id.endsWith('/src/ending/attach.ts')?'export const attach=globalThis.attached':undefined}]})
+  try{
+    const {joined}=await page.ssrLoadModule('/src/ending/join.ts'),{need}=await page.ssrLoadModule('/src/overture/stream.ts'),t=start+landing+at.music+2
+    joined({},{});rail.value=String(t)
+    await need(t,()=>{},true)
+    // And when somebody switches it off or on, before the next picture is drawn.
+    film.up=false;await need(t,()=>{},false);film.up=false;await need(t,()=>{},true)
+    assert.deepEqual(built,[true,false,true])
+  }finally{await page.close();Object.assign(globalThis,was);delete globalThis.attached}
+})

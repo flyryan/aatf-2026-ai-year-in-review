@@ -48,7 +48,8 @@ export function listeningRoom(){
     })
     release=()=>{controller.abort();stop()}
   }
-  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-listen]'))button.onclick=open
+  // The page is there before the months, and this room comes with them.
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-listen]')){button.onclick=open;button.disabled=false}
   dialog.onclose=()=>{
     release?.()
     release=undefined

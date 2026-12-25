@@ -4,6 +4,7 @@ import {address,busy} from './stream.ts'
 import {rewind} from '../previously/timeline.ts'
 import times from '../previously/times.json' with {type:'json'}
 import book from '../../art/peek/pictures.json' with {type:'json'}
+import {emptied} from './kept.ts'
 
 // Every picture stands for the film from its own time to the next one's.
 // Each sheet of them covers one stretch, so that a visit needs only its own.
@@ -112,6 +113,7 @@ export function peek(){
   // Copied on the processor. The graphics card never has to hold a whole sheet.
   const c=canvas.getContext('2d',{alpha:false,willReadFrequently:true})!
   const lead=rewind?0:times.lead
+  emptied(()=>{for(const picture of kept.values())picture.close();kept.clear();drawn=''})
   let at=0,drawn='',press:{type:string,x:number,moved:boolean}|undefined
 
   function box(){

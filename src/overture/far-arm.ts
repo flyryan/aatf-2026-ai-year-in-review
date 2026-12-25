@@ -1,4 +1,4 @@
-import {guard} from './kept.ts'
+import {emptied,guard} from './kept.ts'
 import {source} from './plates.ts'
 import {type C,type Point,ease,mix,paint,piece,pulse,safari,sheet,spot,tint} from './paint.ts'
 import {sat} from '../stage/math.ts'
@@ -361,6 +361,7 @@ function inLight(im:CanvasImageSource,light:number){
 // `most` is the brightest light he gets, `width` that of the film. Whatever is there
 // already takes no step.
 let dot:C|undefined
+emptied(()=>{dot=undefined})
 export function* lamps(image:HTMLImageElement,most:number,width:number){
   if(!image.naturalWidth)return
   const im=source(image) as HTMLImageElement
@@ -396,6 +397,9 @@ export function drawArm(c:C,image:HTMLImageElement,arm:Arm,light=0){
   const line=spine(arm)
   lay(c,im,strips.arm,pieces(line))
   traces(c,line,arm.reach)
+  // The paw comes from another sheet, and with it a graphics card ends what it has painted so
+  // far. Its edge would stay on the desk or on his chest as a thin line.
+  whole(c)
   // The back of the paw is one stiff piece. Its edges keep their thickness, and the
   // lower one runs into the forearm.
   const [top,low,front]=arm.hand.palm,p=strips.palm,rim=5,edge=16.6-rim,over=p.half-16.6
@@ -419,13 +423,13 @@ export function drawArm(c:C,image:HTMLImageElement,arm:Arm,light=0){
 }
 
 // The forearm and the paw lie on the desk, or the page. Then the paw takes the corner
-// of the leaf. He breathes behind both.
-export function resting(x:number,y:number,shift=0,corner=0):Arm{
-  const lift=Math.sin(Math.PI*corner)
+// of the leaf. He breathes behind both. `low` is how much further down the desk begins.
+export function resting(x:number,y:number,shift=0,corner=0,low=0):Arm{
+  const lift=Math.sin(Math.PI*corner),down=low*(1-corner)
   return {
     shoulder:[608+x+14*corner,368+y],
-    elbow:[576+8*shift+.25*x+30*corner,416+.12*y+9*corner-7*lift],
-    wrist:[513+8*shift+46*corner,436+2*shift+20*corner-14*lift],
+    elbow:[576+8*shift+.25*x+30*corner,416+.12*y+9*corner-7*lift+.5*down],
+    wrist:[513+8*shift+46*corner,436+2*shift+20*corner-14*lift+down],
     turn:-.12*lift,reach:0,hand:posed([flat,hanging],[.5*lift,.5*lift,.5*lift,.5*lift])
   }
 }

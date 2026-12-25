@@ -1,6 +1,7 @@
 // Original rotational puzzle for the music box. These shapes illustrate a
 // rule, not a benchmark example. Times are seconds after the music's last E.
 import {type C, type Point, ease, mix, oval, paint, pulse, spot, tint} from '../overture/paint.ts'
+import {emptied} from '../overture/kept.ts'
 
 export const cols=13,rows=9
 export const turns=[2.38,3.63,4.13,6.38] as const
@@ -69,6 +70,7 @@ const colors=[
 ]
 const res=112
 let faces:HTMLCanvasElement[]|undefined
+emptied(()=>{faces=undefined;cards=new WeakMap()})
 function enamel(i:number){
   const el=document.createElement('canvas')
   el.width=el.height=res
@@ -124,7 +126,7 @@ function spin(c:C,x:number,y:number,u:number,front:HTMLCanvasElement,back:HTMLCa
 
 // The source is sampled from the exact postcard paint function. Precompute it
 // only once, before playback, to avoid a framebuffer readback on the beat.
-const cards=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
+let cards=new WeakMap<HTMLImageElement,HTMLCanvasElement>()
 export function prepareCard(im:HTMLImageElement,draw:(ctx:C)=>void){
   prepareTiles()
   if(cards.has(im))return

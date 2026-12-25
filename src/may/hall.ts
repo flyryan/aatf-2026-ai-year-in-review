@@ -5,9 +5,11 @@ import {rig} from '../april/glassMotion.ts'
 import {airborne} from '../april/butterfly.ts'
 import {lens,shot} from '../march/camera.ts'
 import {banks,contact,panel,progress,target,traversal} from './racks.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Project 5 × 10 × 25 indicators into each of eight banks of cabinets.
 let layer:HTMLCanvasElement|undefined
+emptied(()=>{layer=undefined})
 export function lamps(a:Art){
   if(layer)return layer
   const c=sheet(2400,1350)

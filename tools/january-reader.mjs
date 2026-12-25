@@ -285,7 +285,7 @@ if(february){
     .replace('./src/january/player.ts','./src/'+slug+'/player.ts')
   if(!result.includes(all[active]))throw Error('Missing '+months[active])
   if(slug==='december'){
-    result=result.replace('    <div id="reader">',`    <button data-listen aria-haspopup="dialog">
+    result=result.replace('    <div id="reader">',`    <button data-listen aria-haspopup="dialog" disabled>
       <svg viewBox="0 0 48 32" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 14v4m7-8v12m7-17v22m7-16v10m7-18v26m7-19v12m7-8v4"/></svg>
       <span><strong>How Astra scored its film</strong>Hear each part on its own</span>
     </button>
@@ -294,7 +294,7 @@ if(february){
       <span><strong>How Claude built its town</strong>Fold it, read it, add a line</span>
     </button>
     <div id="reader">`)
-      .replace('<button id="info"','<button data-listen aria-haspopup="dialog">How Astra <span>scored its film</span></button>\n        <button data-town aria-haspopup="dialog">How Claude <span>built its town</span></button>\n        <button id="info"')
+      .replace('<button id="info"','<button data-listen aria-haspopup="dialog" disabled>How Astra <span>scored its film</span></button>\n        <button data-town aria-haspopup="dialog">How Claude <span>built its town</span></button>\n        <button id="info"')
       .replace('<dialog id="notes"', '<dialog id="making" aria-label="The City That Answered listening room"><div data-room></div></dialog>\n  '+
         '<dialog id="town" aria-label="How Claude built its town"><button aria-label="Close">×</button><p role="status"></p><div data-room></div></dialog>\n  <dialog id="notes"')
   }

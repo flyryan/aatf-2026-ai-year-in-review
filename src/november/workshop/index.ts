@@ -11,6 +11,7 @@ import {laboratory} from './laboratory.ts'
 import {factory} from './conveyor.ts'
 import {brief} from './brief.ts'
 import {routes} from './routes.ts'
+import {emptied} from '../../overture/kept.ts'
 
 const arctic=['sky-fjord','sky-catcher']
 const bench=['winter-bench','people-maker']
@@ -44,6 +45,7 @@ export function exposure(t:number){
 // Dissolve finished frames. Applying opacity to the individual passes
 // would let the room show through the faceplate and the hands.
 let second:C|undefined
+emptied(()=>{second=undefined})
 export const drawWorkshop:Shot=(c,w,h,time,art,low)=>{
   const t=low?still(time):time
   const {i,next}=exposure(t)

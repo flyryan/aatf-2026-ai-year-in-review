@@ -20,3 +20,8 @@ export const leads:Record<StationId,readonly [x:number,z:number,turn:number]>={
 export const joined:readonly StationId[]=['swirl','pool','names']
 // Half of the time in which one station's camera becomes the next one's.
 export const over=1.6
+// Who is seen longer or shorter than that before and after its own time. Each station says so
+// itself, but only once it is built, and after a jump somebody has to know before.
+export const reach:Partial<Record<StationId,{readonly early?:number,readonly late?:number}>>={
+  open:{early:0},snow:{late:3.4},music:{early:4,late:0},pool:{late:1.2},films:{late:2.9},year:{late:0},names:{early:0}
+}

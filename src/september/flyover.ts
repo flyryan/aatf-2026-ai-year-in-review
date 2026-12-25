@@ -9,6 +9,7 @@ import {CanvasRiver} from './canvas-river.ts'
 import {Riverside} from './riverside.ts'
 import type {PaintBreak} from '../overture/stream.ts'
 import {slowly} from '../overture/shaders.ts'
+import {again,emptied,graphics} from '../overture/kept.ts'
 
 const camera=new PerspectiveCamera()
 const tip=new Vector3()
@@ -59,10 +60,11 @@ export function releaseThames(){
   world?.dispose();world=ready=undefined
   software=undefined
 }
+emptied(releaseThames)
 function open(a:Art){
   if(world||software)return
   const canvas=document.createElement('canvas')
-  const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true})
+  const gl=graphics(canvas,{antialias:true,preserveDrawingBuffer:true})
   if(gl)try{
     const here=world=new Riverside(canvas,gl,a)
     canvas.addEventListener('webglcontextlost',()=>{
@@ -71,6 +73,7 @@ function open(a:Art){
     return
   }catch{world?.dispose();world=undefined}
   software=new CanvasRiver()
+  again(releaseThames)
 }
 // Three scenes ask for this. The first one does the work.
 export function prepareThames(a:Art,pause?:PaintBreak){

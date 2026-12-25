@@ -1,5 +1,6 @@
 import {type C,type Paints,assets,sheet} from '../overture/paint.ts'
 import {loadCels,streaming,decode} from '../overture/stream.ts'
+import {graphics,redraw} from '../overture/kept.ts'
 import {exposures} from './exposures.ts'
 import {PrintCut} from './prints.ts'
 import {Night} from './night.ts'
@@ -51,7 +52,7 @@ export class Astra{
     this.room=new Listening(paints)
     this.prints=new PrintCut(imgs)
     const target=document.createElement('canvas')
-    const gl=target.getContext('webgl2',{preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    const gl=graphics(target,{preserveDrawingBuffer:master,powerPreference:'high-performance'})
     if(gl){
       this.city=new Night(gl,imgs.winter,imgs.facades,imgs.ornament,master)
       this.reel=new Reel(this.city,this.desk.canvas,imgs.frames,imgs['frames-phone'],imgs.plate)
@@ -65,7 +66,12 @@ export class Astra{
     this.fallback=stills
     this.c.canvas.toggleAttribute('data-astra-stills',stills)
     this.still=this.last=-2
-    for(const ref of this.cache)ref.at=-2
+    this.contact=NaN
+    this.forget()
+  }
+  // Their width really has to change after a stop of the graphics process (kept.ts).
+  private forget(){
+    for(const ref of this.cache){ref.at=-2;ref.c.canvas.width=1}
   }
   preparePrints(){
     if(this.fallback)void this.prints.prepare().then(()=>{
@@ -76,13 +82,19 @@ export class Astra{
     this.select(true)
     this.preparePrints()
   }
-  private restored=()=>this.select(false)
+  private restored=()=>{
+    // The desk on the film is drawn again where it is seen.
+    this.desk.canvas.width=1
+    this.reel?.relabel()
+    this.select(false)
+    redraw()
+  }
   resize(w:number,h:number){
     const frame=this.c.canvas
     frame.width=w;frame.height=h
     this.contact=NaN
     this.last=this.still=-2
-    for(const ref of this.cache)ref.at=-2
+    this.forget()
   }
   prepare(){
     this.prepareNext(0)

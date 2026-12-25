@@ -1,4 +1,5 @@
 import {resource} from './stream.ts'
+import {emptied} from './kept.ts'
 
 // A documentary insert follows the film's audio clock. The picture carries
 // no audio track. Its synchronized sound is in the ordinary stereo master.
@@ -16,6 +17,7 @@ export class Footage {
     this.path=path
     this.fps=fps
     this.duration=frames/fps
+    emptied(me=>{me.held=undefined},this)
   }
 
   // Hosted films call this with the shot's other art. Never fetch a later

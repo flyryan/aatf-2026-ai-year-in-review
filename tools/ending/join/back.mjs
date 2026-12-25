@@ -33,7 +33,7 @@ async function visit(name,t,still,what){
     async press(selector){const b=await page.locator(selector).boundingBox();await page.mouse.click(b.x+b.width/2,b.y+b.height/2)}
   }
   await page.goto(site.url+'#t='+t)
-  await page.waitForFunction(()=>!document.querySelector('#start').disabled&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
+  await page.waitForFunction(()=>!document.body.classList.contains('loading')&&!document.querySelector('#screen').hasAttribute('aria-busy'),null,{timeout:120000})
   try{console.log(name+': '+await what(kit))}catch(e){fault(e.message.split('\n')[0])}
   await page.close()
 }

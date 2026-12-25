@@ -13,7 +13,8 @@ const page=await browser.newPage({viewport:{width,height},...(touch?{hasTouch:tr
 page.on('pageerror',e=>wrong.push(doing+': '+e.message));page.on('crash',()=>wrong.push(doing+': crash'))
 page.on('console',m=>{if(m.type()==='error')wrong.push(doing+': '+m.text().slice(0,300))})
 page.on('response',r=>{if(r.status()>=400)wrong.push(r.status()+' '+r.url())})
-await page.addInitScript(()=>{const Own=window.Audio;window.Audio=class extends Own{constructor(...a){super(...a);window.track=this}}})
+await page.addInitScript(()=>{const Own=window.Audio;window.Audio=class extends Own{constructor(...a){super(...a);window.track=this}}
+  document.addEventListener('loadstart',e=>{if(e.target.id==='soundtrack')window.track=e.target},true)})
 const now=()=>page.evaluate(()=>{const s=document.querySelector('#screen');return {state:document.body.dataset.state,time:+document.querySelector('#position').value,sound:track.currentTime,quiet:track.paused,
   on:[...document.querySelectorAll('#theater canvas')].filter(c=>c.offsetParent).at(-1)?.id,busy:s.hasAttribute('aria-busy'),clock:document.querySelector('#elapsed').textContent,
   small:[...document.querySelectorAll('#theater canvas')].filter(c=>c.offsetParent).map(c=>c.id+' '+[c.width,c.height].join('x')).join(', '),month:document.querySelector('#chapters [aria-current]')?.textContent.trim()}})

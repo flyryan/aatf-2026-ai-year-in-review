@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 
 // The player only needs a page to hold its controls. Every element here
 // accepts what the player does to it, and the clock moves when we say so.
-function page(t,{poster=false}={}){
+function page(t,{poster=false,pressed=false,hidden=false}={}){
   const frames=new Map(),logged=[],elements=new Map()
   let id=0,now=0
   class Node extends EventTarget{
@@ -40,10 +40,11 @@ function page(t,{poster=false}={}){
   }
   const audio=new Track()
   const page=Object.assign(new Node(),{
-    body:new Node(),hidden:false,fullscreenEnabled:false,activeElement:null,
+    body:new Node(),hidden,fullscreenEnabled:false,activeElement:null,
     getElementById:get,createElement:()=>new Node(),
     querySelector:key=>key==='.invitation'?get(key):null,querySelectorAll:()=>[]
   })
+  if(pressed){get('start').dataset.pressed='';get('.invitation').textContent='Starting film'}
   const old=new Map()
   const replace={
     document:page,location:{search:'',hash:poster?'':'#t=3'},devicePixelRatio:1,matchMedia:()=>Object.assign(new Node(),{matches:false}),
@@ -58,7 +59,7 @@ function page(t,{poster=false}={}){
   t.after(()=>{for(const [key,was] of old)if(was)Object.defineProperty(globalThis,key,was);else delete globalThis[key]})
   t.mock.method(performance,'now',()=>now)
   t.mock.method(console,'error',(...args)=>logged.push(args))
-  return {audio,frames,logged,canvas:get('screen'),press:key=>get(key).onclick(),status:()=>page.body.dataset.state,
+  return {audio,frames,logged,label:()=>get('.invitation').textContent,canvas:get('screen'),press:key=>get(key).onclick(),status:()=>page.body.dataset.state,
     shown:()=>get('elapsed').textContent.split(' ')[0],
     // One turn of the display. Like a browser, an error in a callback is
     // reported, and only frames that were asked for ever run.
@@ -130,12 +131,15 @@ test('there is one loop, however playback is started, and it ends with a pause o
   assert.equal(view.frames.size,1)
   play()
   assert.equal(view.status(),'paused')
+  // The picture it stops at comes once more (second-picture.mjs). Then nothing asks for a frame.
+  view.turn();view.turn()
   assert.equal(view.frames.size,0)
   play();play();play()
   assert.equal(view.frames.size,1)
   view.audio.currentTime=19.99
   view.turn(.1)
   assert.equal(view.status(),'end')
+  view.turn();view.turn()
   assert.equal(view.frames.size,0)
   assert.equal(view.audio.paused,true)
 })
@@ -241,4 +245,16 @@ test('three taps back from the end play on',async t=>{
   assert.equal(view.status(),'end');go(1)
   for(let i=0;i<3;i++){touch(view,.1);go(.1)}
   assert.equal(view.status(),'playing');assert.equal(view.audio.paused,false)
+})
+
+test('An early press starts the film once it is ready, but not on a page that somebody has left since',async t=>{
+  for(const [poster,ready] of [[true,'poster'],[false,'paused']])for(const hidden of [false,true])
+    await t.test((poster?'cover':'link')+(hidden?', left':''),async t=>{
+      const view=await start(t,{frameAt(){}},{poster,hidden,pressed:true})
+      assert.equal(view.status()??'poster',hidden?ready:'playing');assert.equal(view.audio.paused,hidden)
+      // The button said "Starting film". It invites again.
+      assert.equal(view.label(),'Play')
+      if(!hidden)return
+      view.press(poster?'start':'play');assert.equal(view.status(),'playing');assert.equal(view.audio.paused,false)
+    })
 })

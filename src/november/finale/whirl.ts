@@ -12,6 +12,7 @@ import {stageTime} from '../../riemann/interview.ts'
 import {at,presentation} from '../timing.ts'
 import {whole} from '../../stage/whole.ts'
 import {type C,type Art,focus,rand,sat,mix,ease,sheet,spot,halo,pulse,sparkle,track,cover,foley} from './stage.ts'
+import {emptied} from '../../overture/kept.ts'
 
 function lamps(){
   const m=openingFlow(),inverse=inverseClock(m)
@@ -33,6 +34,7 @@ function lamps(){
 let field:ReturnType<typeof lamps>|undefined
 export function prepareWhirl(){field??=lamps()}
 export function releaseWhirl(){field=undefined}
+emptied(releaseWhirl)
 
 // Use the same 3D camera and position as the spire in the film. Pull
 // forward along this ray, allowing the tip to move down into the shot.

@@ -97,6 +97,19 @@ export function flight(c:C,w:number,h:number,t:number,reduced:boolean,p:Paints,n
     c.fillStyle=tint(c,0,top,0,22,'#030e1e','#0a1a30')
     c.fillRect(0,top,1000,-top+2)
     c.drawImage(night,0,0,night.width,5,0,top,1000,1-top)
+    // That is right for the window frame, but in the sky the brush marks become streaks.
+    // So the sky goes on in its own colors, and the marks of the painting fade out in it.
+    c.fillStyle=tint(c,0,0,742,0,'#081932','#071830','#06172f','#081932','#081a33','#091b35','#091b35','#091b35','#071c36','#081e39','#08203b')
+    c.fillRect(0,top,750,-top)
+    c.fillStyle=tint(c,750,0,768,0,'#08203b','#08203b00')
+    c.fillRect(750,top,18,-top)
+    const px=night.width/1000
+    c.save();c.scale(1,-1)
+    for(let i=0;i<8;i++){
+      c.globalAlpha=1-(i+.5)/8
+      c.drawImage(night,0,3*i*px,760*px,3*px,0,3*i,760,3)
+    }
+    c.restore()
   }
   c.drawImage(night,0,0,1000,562.5)
   const scene=reduced?3.93:t

@@ -5,6 +5,7 @@ import {focus} from './finale/stage.ts'
 import {chip,dissolve,line,metal,motes,outline,pen,rand,rule,screw,shine,track} from './crossing/stage.ts'
 import type {Shot} from './art.ts'
 import {whole} from '../stage/whole.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Use the coastline from the June globe. Ink belongs to the paper, so
 // even at the page turn the equator and the strait meet at the fold.
@@ -14,6 +15,7 @@ const query=onChart(113.5,28.4)
 const leaf=196,edge=392,top=-260,height=520
 const umber='#634122',lacquer='#ab3320'
 let chart:HTMLCanvasElement|undefined
+emptied(()=>{chart=undefined})
 
 function rose(c:C,x:number,y:number,r:number){
   c.save()

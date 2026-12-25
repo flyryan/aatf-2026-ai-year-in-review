@@ -5,6 +5,7 @@ import {polygon} from './studio.ts'
 import {panel} from './stacks.ts'
 import {center} from './ribbons.ts'
 import {type Orbit,type Volume,axis,interval,pitch,leave,original,rows,response} from './bindings.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Sample only the leather faces, never the painted shelves or shadows.
 // Atlas bounds in the 1000 × 750 illustration.
@@ -47,7 +48,8 @@ function cloth(){
   oval(c,0,0,1.8,1.8,'#ffefbc')
   return c.canvas
 }
-const cache=new WeakMap<HTMLImageElement,HTMLCanvasElement[]>()
+let cache=new WeakMap<HTMLImageElement,HTMLCanvasElement[]>()
+emptied(()=>{cache=new WeakMap()})
 function skin(pic:HTMLImageElement){
   let all=cache.get(pic)
   if(!all){

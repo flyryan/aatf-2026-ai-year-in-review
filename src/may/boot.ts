@@ -3,6 +3,7 @@ import {rand} from '../stage/math.ts'
 import {dolly,shot} from '../march/camera.ts'
 import {framing} from './typingFrame.ts'
 import {powerOn} from './timing.ts'
+import {emptied} from '../overture/kept.ts'
 
 // The monitor fills the picture, and Skunky is just outside it. The brass
 // lamp needs a place of its own: under the words on an upright picture, and
@@ -45,7 +46,8 @@ export const jobs=[5,10,18,26,34].flatMap((n,row)=>Array.from({length:n},(_,i)=>
   return {at,id,x,y,row,dx:Math.cos(a),dy:Math.sin(a),blue:rand(id+.12)<.43}
 }))
 export const agentCount=(t:number)=>jobs.filter(j=>t+1e-7>=j.at).length
-let mosaic:C
+let mosaic:C|undefined
+emptied(()=>{mosaic=undefined})
 
 // Build a small pixel raster from this very frame of the windmill.
 // Even as the pixels dissolve, the sails keep the same angular velocity.

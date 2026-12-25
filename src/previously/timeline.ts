@@ -4,6 +4,9 @@ import times from './times.json' with {type:'json'}
 // own score, cover, notebook and local clock for frame-by-frame comparisons.
 export const rewind=typeof document!=='undefined'&&!!document.querySelector('meta[name="film-rewind"]')
 export const notebook=rewind?times.notebook:undefined
+// Nothing moves on the screen here: before the page scrolls, on its last line, and when
+// that line is marked. The sound goes on.
+export const still=(time:number)=>[[times.title+.6,times.startScroll],[times.endScroll,times.zoom],[times.marked,times.exit]].some(([from,to])=>time>=from&&time<to)
 export function withRewind(cues:[number,string][]){
   const lines:[number,string][]=[
     [0,'The last digit in the fireworks rolls back from 2027 to 2026.'],

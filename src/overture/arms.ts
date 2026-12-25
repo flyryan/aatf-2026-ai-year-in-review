@@ -1,6 +1,7 @@
 import {source} from './plates.ts'
 import {type C,type Point,type Paints,ease,mix,windowed,paint,sheet,spot,tint,oval,pulse} from './paint.ts'
 import {pencil} from './hands.ts'
+import {emptied} from './kept.ts'
 
 // All registration points below use the 1000-unit desk composition. The shoulder
 // is behind the collar, the elbow bears weight on the desk, and hand and
@@ -51,8 +52,10 @@ function body(c:C,x:number,y:number,white?:string,dark?:string){
     tint(c,683,381,848,432,'#342e32','#24222a','#242733','#171823'),2.1,edge)
   paint(c,'M761 326 Q863 397 886 482 Q862 428 822 413 Q842 421 847 428 L794 393Z','#73829b')
   paint(c,'M772 337 Q838 385 864 432 L839 407 Q855 417 854 422Z','#b9c7d8')
-  paint(c,'M798 410 L813 435 L827 442 L840 472 M810 403 L825 425 L839 431 L855 475',null,1.9,'#9f9eac8a')
-  oval(c,824,461,2.3,2.3,'#898997')
+  // Behind a desk the two traces go down with him. Without one a dot stands beside their ends.
+  const [one,two]=dark?['L847 498 V1600 ','L861 500 V1600']:['','']
+  paint(c,'M798 410 L813 435 L827 442 L840 472 '+one+'M810 403 L825 425 L839 431 L855 475'+two,null,1.9,'#9f9eac8a')
+  if(!dark)oval(c,824,461,2.3,2.3,'#898997')
   paint(c,front(white),
     tint(c,619,391,701,461,'#aa8362','#ebd6ac','#fff8e4','#e8ddca','#978c81'),1.85,edge)
   paint(c,'M614 407 Q611 433 620 440 L615 426 Q627 444 637 451 Q614 412 640 407Z','#e2c89e')
@@ -92,6 +95,7 @@ export function proppedShoulder(c:C,p:Paints,[x,y]:Point,[ex,ey]:Point){
 // Both paws use the same filtered plate. Chromium can otherwise switch
 // the WebP decode size between the two scales on the first frame.
 let paws:HTMLCanvasElement|undefined
+emptied(()=>{paws=undefined})
 export function proppingPaw(c:C,image:HTMLImageElement,x:number,y:number,angle:number,size=1){
   if(!paws){
     const q=sheet(540,720)
@@ -108,7 +112,8 @@ export function proppingPaw(c:C,image:HTMLImageElement,x:number,y:number,angle:n
   c.restore()
 }
 
-export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:boolean,withPencil=true,clear=0,desk?:Desk){
+// `alone`: only the arm, for a scene that has its shadow on the table and the scarf on sheets of their own.
+export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:boolean,withPencil=true,clear=0,desk?:Desk,alone=false){
   const up=windowed(t,7.24,7.81,10.81,12.2)
   const poised=windowed(t,9.67,10.18,10.38,10.95)
   const set=poster?1:ease(15.71,16.37,t)
@@ -131,8 +136,10 @@ export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:bool
   const tilt=angle+.372*slide
   const length=175
   const x=ex-wx,y=ey-wy,a=sx-wx,b=sy-wy
-  spot(c,ex-26,ey+23,99,24,'#25100edb','#1c0f0c00')
-  spot(c,wx-28,505-17*turn,99,23,'#2b1910a2','#28110700')
+  if(!alone){
+    spot(c,ex-26,ey+23,99,24,'#25100edb','#1c0f0c00')
+    spot(c,wx-28,505-17*turn,99,23,'#2b1910a2','#28110700')
+  }
   if(withPencil){
     c.save()
     c.translate(tx+2,ty+5+move*20)
@@ -171,7 +178,7 @@ export function writingArm(c:C,p:Paints,dx:number,dy:number,t:number,poster:bool
   oval(c,33,87,3.7,3.7,'#c3c4d39c')
   c.restore()
 
-  c.save();c.translate(-wx,-wy);collar(c,p,dx,dy,desk);c.restore()
+  if(!alone){c.save();c.translate(-wx,-wy);collar(c,p,dx,dy,desk);c.restore()}
   if(set<1){
     paint(c,'M-84 2 Q-88 -25 -59 -29 Q-39 -30 -35 -14 L-66 4Z',tint(c,-78,-21,-62,2,'#85694e','#4b3d36','#211e22'),2,edge)
     if(withPencil)pencil(c,tx-wx,ty-wy,tilt,length)

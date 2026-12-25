@@ -1,19 +1,14 @@
-import {type C,type Paints,assets,ease,stops} from './paint.ts'
-import {loadCels,scene,lettering,spread,streaming,type PaintBreak} from './stream.ts'
+import {type C,type Paints,ease,stops} from './paint.ts'
+import {scene,spread,streaming,type PaintBreak} from './stream.ts'
 import {Paper,type NotebookTurn} from './paper.ts'
 import {Studio} from './studio.ts'
 import {Vortex} from './vortex.ts'
 import {captions} from './captions.ts'
 import {slowly,type Step} from './shaders.ts'
+import {again} from './kept.ts'
 
 export const length=52
-export async function loadArt(){
-  const fonts=Promise.all(['900 36px Gotham','700 20px Gotham','600 16px Jet','500 16px Work'].map(s=>document.fonts.load(s)))
-  lettering(fonts)
-  const images=await loadCels('overture',assets)
-  if(!streaming)await fonts
-  return images
-}
+export {loadArt} from './art.ts'
 
 export class Film {
   private page:Paper
@@ -40,13 +35,19 @@ export class Film {
     }
   }
   resize(w:number,h:number){
-    this.frame.width=w
-    this.frame.height=h
+    // Even the same size again would empty the picture.
+    if(this.frame.width!==w)this.frame.width=w
+    if(this.frame.height!==h)this.frame.height=h
     this.city?.resize(w,h)
     this.shade=stops(this.c.createRadialGradient(w*.47,h*.46,Math.min(w,h)*.18,w*.5,h*.48,Math.hypot(w,h)*.55),['#130f0800','#100c0b02','#160c0d18','#0a050850'])
   }
   private town(){
-    const city=this.city??=new Vortex(this.bg,this.art.skyline)
+    if(!this.city){
+      this.city=new Vortex(this.bg,this.art.skyline)
+      // A canvas keeps its first context for life.
+      again(()=>{this.city=undefined;this.bg=document.createElement('canvas')})
+    }
+    const {city}=this
     city.resize(this.frame.width,this.frame.height)
     return city
   }

@@ -2,6 +2,7 @@ import {type C, type Point, TAU, paint, oval, tint, ease, pulse} from '../overtu
 import {camera} from '../january/lens.ts'
 import {mill} from '../january/mill.ts'
 import {rand} from '../stage/math.ts'
+import {emptied} from '../overture/kept.ts'
 
 const edge='#54311b'
 const bank='M526 316 Q548 308 553 302 Q560 302 559 296 Q560 290 566 290 Q571 277 578 282 Q584 268 592 278 Q598 275 607 283 L656 279 Q664 268 672 276 Q682 270 688 282 Q694 278 700 287 L752 300 L754 358 L528 393Z'
@@ -77,6 +78,7 @@ function meadow(){
 }
 
 let hill:HTMLCanvasElement|undefined
+emptied(()=>{hill=undefined})
 export function prepareMeadow(){return hill??=meadow()}
 const size=(z:number)=>431/(z+10)
 // January's windmill, viewed from the left side of the toy stage.

@@ -1,12 +1,14 @@
 import type {Art} from './art.ts'
 import type {Postcard} from '../may/weather.ts'
 import {sheet} from '../overture/paint.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Decoding these plates doesn't guarantee the browser is ready to paint
 // them. Touch one unscaled corner per frame before the page turns. The
 // first frame of a direct seek still gets its postcard synchronously.
 export function postcard(build:(a:Art)=>Postcard){
   let ready:Postcard|undefined,meadow:HTMLImageElement|undefined,pending:Art|undefined
+  emptied(()=>{ready=meadow=pending=undefined})
   function read(a:Art){
     if(!ready||meadow!==a.meadow){
       pending=undefined

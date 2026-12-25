@@ -4,6 +4,7 @@ import {image,plate,ready,word,glow,type Frame} from './frame.ts'
 import {fract,rand,smooth,TAU,sat} from './math.ts'
 import {daily} from './newsreel.ts'
 import {days} from '../content/story.ts'
+import {emptied} from '../overture/kept.ts'
 
 export const backdrops=[
  ['#020918','#154877'],['#101a2c','#123a62'],['#051124','#185684'],['#4fd5e1','#cdf9f2'],
@@ -12,7 +13,8 @@ export const backdrops=[
  ['#0a1629','#255579'],['#050a1d','#103d69']
 ]
 const {sin,cos,PI}=Math
-let paper:HTMLCanvasElement
+let paper:HTMLCanvasElement|undefined
+emptied(()=>{paper=undefined})
 function print(c:CanvasRenderingContext2D,f:Frame){
  const {w,h,t,cx,cy,size:s,index}=f
  c.save()

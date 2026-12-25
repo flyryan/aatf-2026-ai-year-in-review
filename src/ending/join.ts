@@ -85,11 +85,12 @@ let tell:((lines:Lines)=>void)|undefined,told:Lines=[]
 // December, and behind it the ending as soon as it is there.
 export function joined(screen:HTMLCanvasElement,first:December){
   if(!extra)return {film:first,ready(){}}
-  let ending:Ending|undefined,making:Promise<Ending>|undefined,size:[number,number]|undefined,last=0,again=0
+  let ending:Ending|undefined,making:Promise<Ending>|undefined,size:[number,number]|undefined,last=0,again=0,low=false
   const open=()=>making??=fetchRest().then(async({attach})=>{
     const film=await attach(screen,first,kind as 'landing'|'credits',{length:start+extra+lead,from:start+landing+lead,capture:!!capture,
       describe:lines=>{told=lines.map(([t,text])=>[start+t+lead,text]);tell?.(told)}})
     if(size)film.resize(...size)
+    film.low=low
     return ending=film
   }).catch(e=>{making=undefined;throw e})
   // A scene of its own for the landing and for every station. Whoever plays the
@@ -103,7 +104,11 @@ export function joined(screen:HTMLCanvasElement,first:December){
       const opening=document.body.classList.contains('loading')
       return wants(opening?linked(location.hash):Number(rail.value),from,opening)
     }))
-  },Infinity,from,t=>!!ending?.stands(t-lead))
+  },Infinity,from,(t,reduced)=>{
+    low=reduced
+    if(ending)ending.low=low
+    return !!ending?.stands(t-lead)
+  })
   if(streaming){
     part(start)
     if(kind==='credits')for(const [id] of stations)part(start+landing+at[id])

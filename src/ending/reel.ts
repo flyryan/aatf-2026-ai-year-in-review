@@ -6,6 +6,7 @@ import type {LandingFilm,LandingKit,Make,MakeLanding,Station,Step} from './stati
 import {loadCels,decode} from '../overture/stream.ts'
 import {Credits,type Visit} from './credits.ts'
 import {begin,some} from './steps.ts'
+import {afresh,again,emptied,redraw,waiting} from '../overture/kept.ts'
 import './sheet.css'
 
 // From here on the film is small in the monitor, in seconds after the join.
@@ -39,6 +40,10 @@ export class Ending{
   private making=false
   private opening?:Promise<void>
   private credits?:Credits
+  // They got no graphics, and will ask again.
+  private none=false
+  // Without motion a moment shows another one: the finished picture of its part.
+  low=false
   private w=size[0]
   private h=size[1]
   // Where the film stood when somebody went for a visit. The page may ask for
@@ -71,12 +76,14 @@ export class Ending{
     // picture that he still sees while the ending comes.
     this.small=screen.width+'x'+screen.height
     this.over=ends[until];this.lands=until==='credits'?landing:Infinity
+    // The hall may have come back before everything that it shows was painted again.
+    emptied(me=>{me.close();me.none=false;me.broken.clear();me.away=undefined},this)
   }
   get playset(){return this.december.playset}
   // The film at any second of the live player's clock, drawn now on its own
   // canvas, which nobody sees while the ending is on.
   readonly film=(seconds:number,w:number,h:number)=>{
-    this.fit(w,h)
+    this.fit(w,h);afresh(this.screen.getContext('2d')!)
     this.december.frameAt(seconds-times.lead)
     return this.screen
   }
@@ -86,10 +93,11 @@ export class Ending{
   }
   private get reel(){
     if(!this.credits){
-      this.stage=sheet(this.screen,'hall');this.page.after(this.stage)
-      try{this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>this.renew()},master)}
+      if(this.none)throw Error('No graphics for the credits yet')
+      const stage=this.stage=sheet(this.screen,'hall');this.page.after(stage)
+      try{this.credits=new Credits(this.stage,{film:this.film,arrived:()=>this.screen.dispatchEvent(new Event('backdropready')),says:(from,lines)=>this.tell(landing+from,lines),emptied:()=>{if(this.stage===stage)this.renew()}},master)}
       // Without graphics there is no hall. Whoever asks again begins with a new canvas.
-      catch(e){this.stage.remove();this.stage=undefined;throw e}
+      catch(e){this.stage.remove();this.stage=undefined;this.none=again(()=>{this.none=false});throw e}
       this.credits.resize(this.w,this.h)
     }
     return this.credits
@@ -140,8 +148,8 @@ export class Ending{
   }
   frameAt(time:number,low=false){
     if(this.away?.at===time)return
-    this.away=undefined;this.last=time;this.dark=false
-    if(!this.there())void this.hurry()
+    this.away=undefined;this.last=time;this.low=low;this.dark=false
+    if(!this.there())this.hurry().catch(e=>console.error('Ending',e))
     const t=time-start,here=t>=0&&t<this.lands
     // The page still shows the place it was left at. Until it has the right picture, what
     // was on the screen before the jump stays there.
@@ -157,7 +165,7 @@ export class Ending{
   stands(time:number){
     const t=time-start
     if(t<0||master||this.broken.has(this.part(t)))return true
-    return t<this.lands?!!this.first&&!this.warming&&(this.first.whole?.(Math.min(t,this.over))??true):!!this.credits?.whole(Math.min(t,duration)-landing)
+    return t<this.lands?!!this.first&&!this.warming&&(this.first.whole?.(Math.min(t,this.over))??true):!!this.credits?.whole(Math.min(t,duration)-landing,this.low)
   }
   private there(){return this.stands(this.last)}
   // The player holds the film until a moment stands, or until nobody wants it any more.
@@ -176,12 +184,12 @@ export class Ending{
       for(let since=performance.now();!this.there();){
         const t=this.last-start
         let step:Step|undefined
-        if(t>=this.lands)step=this.reel.step(Math.min(t,duration)-landing)
+        if(t>=this.lands)try{step=this.reel.step(Math.min(t,duration)-landing)}catch(e){if(!this.none||!waiting())throw e;step='wait'}
         else if(!this.first)await this.open(),step=this.first&&'work'
         else if(this.warming){const next=this.warming.next();if(next.done)this.warming=undefined;step=next.done?'work':next.value}
         else step=this.first.step?.(Math.min(t,this.over))
         // It can't be built. Somebody has been told already.
-        if(!step&&!this.there()){this.broken.add(this.part(t));return}
+        if(!step&&!this.there()){this.broken.add(this.part(t));again(()=>this.broken.clear());return}
         if(step==='wait'||performance.now()-since>8){await new Promise(go=>setTimeout(go,step==='wait'?4:0));since=performance.now()}
       }
       this.screen.dispatchEvent(new Event('backdropready'))
@@ -193,7 +201,7 @@ export class Ending{
     if(this.until==='landing'){this.first?.frameAt(this.over+Math.max(0,seconds),false);return this.there()}
     if(!this.credits)return false
     const there=this.there()
-    if(!there)void this.hurry()
+    if(!there)this.hurry().catch(e=>console.error('Ending',e))
     // The hall itself comes first, and tries out its lens on this same canvas. Nobody sees
     // that: the picture from before the jump stays until then.
     const hall=there||this.credits.whole(-begin)
@@ -232,6 +240,8 @@ export class Ending{
   private renew(){
     this.close();this.away=undefined
     if(this.last>=start+this.lands)this.frameAt(this.last)
+    // The player holds the sound until this moment stands again.
+    redraw()
   }
   private release(){
     this.close()

@@ -3,6 +3,7 @@ import {loadCels} from '../overture/stream.ts'
 import article from './article.json' with {type:'json'}
 import {Calendar} from './calendar.ts'
 import at from './times.json' with {type:'json'}
+import {emptied} from '../overture/kept.ts'
 
 type Row={y:number,base:number,draw:(c:C)=>void}
 type Library=Record<string,HTMLImageElement>
@@ -31,7 +32,7 @@ export class Article {
   private words=''
   private last=0
   private iw=0
-  constructor(art:Library){this.art=art}
+  constructor(art:Library){this.art=art;emptied(me=>{me.soft=me.motion=undefined},this)}
   layout(c:C,w:number,h:number){
     if(this.view===w+'x'+h)return
     this.view=w+'x'+h
@@ -218,6 +219,17 @@ export class Article {
     c.restore()
   }
 
+  // Pictures that the page scrolls past, each drawn once before, as large as they are there.
+  // Else the first look at one costs the picture in which it comes into sight.
+  *unpack(w:number,h:number,pictures:readonly HTMLImageElement[]){
+    const width=Math.min(this.width-this.padding*2-6,700)*Math.min(w/this.width,h/636)
+    for(const im of pictures){
+      yield
+      const high=width*im.naturalHeight/im.naturalWidth,c=sheet(Math.ceil(width),Math.ceil(high))
+      c.drawImage(im,0,0,width,high)
+      c.getImageData(0,0,1,1)
+    }
+  }
   opening(c:C,w:number,h:number,t:number,low:boolean){
     this.layout(c,w,h)
     const z=Math.min(w/this.width,h/636)

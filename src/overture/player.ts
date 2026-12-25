@@ -1,4 +1,5 @@
 import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
+import {afresh,onceMore,shown} from './kept.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
 import {wholePage} from './whole-page.ts'
@@ -11,6 +12,7 @@ interface Film {
   // The picture belongs to somebody else now: the opening, which has its own.
   leave?():void
   frameAt(time:number,reduced:boolean):void
+  excerpt?:{at:number,clip:Footage}
 }
 interface Options {
   load(el:HTMLCanvasElement):Promise<Film>
@@ -28,7 +30,9 @@ interface Options {
 }
 
 export function player(options:Options){
-  const {length,cues,excerpt}=options
+  const {length,cues}=options
+  // It may come with the film, later than the page.
+  const insert=()=>options.excerpt??film?.excerpt
   const grab=(id:string)=>document.getElementById(id)!
   const button=(id:string)=>grab(id) as HTMLButtonElement
   const el=grab('screen') as HTMLCanvasElement
@@ -91,9 +95,13 @@ export function player(options:Options){
     status.textContent='Buffering audio'
   }
 
-  const audio=new Audio()
-  audio.preload=soundtrack?'metadata':'auto'
-  audio.src=soundtrack||resource(options.score)
+  // The hosted page names the sound itself, so that its first bytes are on their way
+  // while the script still runs.
+  const named=soundtrack?document.querySelector<HTMLAudioElement>('#soundtrack'):null,audio=named??new Audio()
+  if(!named){
+    audio.preload=soundtrack?'metadata':'auto'
+    audio.src=soundtrack||resource(options.score)
+  }
   audio.addEventListener('loadedmetadata',()=>{
     if(time>0)audio.currentTime=time
   })
@@ -283,25 +291,48 @@ export function player(options:Options){
       console.error('Skipped a frame at '+label(time),error)
     }
   }
-  function render(){
+  const draw=(t:number)=>{
+    const c=el.getContext('2d')
+    if(c)afresh(c)
+    film!.frameAt(t,reduced)
+  }
+  // In the first picture that uses an image, Chrome can leave thin lines: the graphics card ends
+  // there what it paints together, and the edge of that stays a little see-through. The next
+  // picture has none. Where the film stands still there is no next one, so the same moment is
+  // painted once more, as soon as the first picture has been on the screen.
+  let second=0,drawn=false
+  const captured=new URLSearchParams(location.search).has('capture')
+  function settle(){
+    cancelAnimationFrame(second)
+    if(playing||captured||poster&&!reduced)return
+    second=requestAnimationFrame(()=>{
+      second=requestAnimationFrame(()=>{if(drawn&&!playing)render(true)})
+    })
+  }
+  function render(last=false){
     if(!film||starting||preview!==undefined)return
     if(poster){
       // Each picture of the cover lets go of the ending. Not while somebody waits for it.
       if(!coverReady||buffering)return
       still?.classList.remove('waiting')
-      attempt(()=>film!.frameAt(reduced?-1:-1-performance.now()/1000,reduced))
+      attempt(()=>draw(reduced?-1:-1-performance.now()/1000))
+      drawn=true
+      if(!last)settle()
       return
     }
     position(time)
     if(buffering)return
     still?.classList.remove('waiting')
     attempt(()=>{
-      if(excerpt){
+      const excerpt=insert()
+      if(excerpt&&!last){
         if(reduced)excerpt.clip.pause()
         else excerpt.clip.sync(time-excerpt.at,playing,render)
       }
-      film!.frameAt(time,reduced)
+      draw(time)
     })
+    drawn=true
+    if(!last)settle()
     // A link can ask for a hair less than a cut. The picture rounds up too.
     let idx=cues.length-1
     while(idx>0&&cues[idx][0]>time+5e-4)idx--
@@ -323,11 +354,13 @@ export function player(options:Options){
   function pause(){
     playing=held=false;audio.pause();clearAudio()
     since=tries=retry=0;speed=unknown;asked++
-    excerpt?.clip.pause()
+    insert()?.clip.pause()
     cancelAnimationFrame(frame)
+    settle()
     state()
   }
   function seek(t:number){
+    onceMore()
     const atEnd=time===length
     time=Math.max(0,Math.min(t,length))
     epoch=alive=performance.now();epoch-=time*1000
@@ -403,10 +436,11 @@ export function player(options:Options){
     const task=(launch?openAt:need)(time,(done,total)=>{if(id===request)meter(done,total)},reduced)
     if(buffering)clearLoad()
     if(!task)return false
-    buffering=true
+    buffering=true;drawn=false
     if(game)game.disabled=true
     grab('status').textContent=''
     cancelAnimationFrame(frame)
+    cancelAnimationFrame(second)
     if(gesture&&audio.paused){
       // Authorize this same media element inside the tap on iOS. Pause
       // in the same event before it can advance or emit any audio.
@@ -414,7 +448,7 @@ export function player(options:Options){
       audio.play().catch(()=>{})
     }
     audio.pause()
-    excerpt?.clip.pause()
+    insert()?.clip.pause()
     el.setAttribute('aria-busy','true')
     render()
     notice=window.setTimeout(()=>{
@@ -449,6 +483,7 @@ export function player(options:Options){
   let replayAt=options.startAt??0
   function play(fromStart=false,offset=0){
     if(!film||starting||notes.open)return
+    onceMore()
     cancelAnimationFrame(frame)
     const launch=poster
     poster=held=false
@@ -473,7 +508,7 @@ export function player(options:Options){
   function hold(){
     held=true
     cancelAnimationFrame(frame)
-    excerpt?.clip.pause()
+    insert()?.clip.pause()
     fade(0)
   }
   function skip(seconds:number,on:boolean){
@@ -517,6 +552,10 @@ export function player(options:Options){
     if(value===reduced)return
     reduced=value;syncIcons()
     message(reduced?'Reduced motion':'Full motion')
+    refresh()
+  }
+  // The same moment once more, after something that it is made of has changed.
+  function refresh(){
     const interrupted=buffering
     if(!poster&&!starting&&waitForArt())return
     render()
@@ -531,7 +570,6 @@ export function player(options:Options){
   button('expand').hidden=!document.fullscreenEnabled&&!fillPage
   button('expand').onclick=toggleFullscreen
   button('sound').onclick=mute
-  button('start').onclick=()=>play(true,options.startAt)
   button('again').onclick=()=>play(true)
   button('replay').onclick=()=>play(true,replayAt)
   button('play').onclick=toggle
@@ -559,6 +597,9 @@ export function player(options:Options){
     tap(sideOf(e.clientX-left,width),e.timeStamp)
   })
   el.addEventListener('backdropready',()=>{if(!playing)render()})
+  // Safari's graphics process had stopped. The scene prepares again as after a
+  // jump, and a paused film, which would stay dark, is shown anew.
+  shown(refresh)
   window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showControls()})
   window.addEventListener('focusin',showControls)
   window.addEventListener('resize',resize)
@@ -672,18 +713,25 @@ export function player(options:Options){
     if(!direct)render()
     document.body.classList.remove('loading')
     button('start').disabled=false
+    button('start').onclick=()=>play(true,options.startAt)
     invitation.textContent=options.playLabel
     options.ready?.(jump,more=>{
       cues.push(...more.map(([t,text]):[number,string]=>[t,text]));cues.sort(([a],[b])=>a-b)
       cue=-1
     })
+    // Play was pressed before the film could start (early.js). Whoever has left the page since
+    // finds it ready when they come back.
+    const pressed='pressed' in button('start').dataset&&!document.hidden
     if(direct){
       poster=false;seek(Number(at));state()
-    }else frame=requestAnimationFrame(tick)
-    if(new URLSearchParams(location.search).has('capture')){
+      if(pressed)play()
+    }else if(pressed)play(true,options.startAt)
+    else frame=requestAnimationFrame(tick)
+    if(captured){
       cancelAnimationFrame(frame)
       const capture=(t:number,w?:number,h?:number,low=false)=>{
         if(w&&h&&(el.width!==w||el.height!==h))film!.resize(w,h)
+        const excerpt=insert()
         if(!low&&excerpt?.clip.visible(t-excerpt.at)){
           return excerpt.clip.capture(t-excerpt.at).then(()=>film!.frameAt(t,false))
         }

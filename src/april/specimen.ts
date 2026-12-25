@@ -1,6 +1,7 @@
 import {type C,sheet,paint,spot,oval,ease,tint} from '../overture/paint.ts'
 import {rand} from '../stage/math.ts'
 import {glintTime,total} from './glassMotion.ts'
+import {emptied} from '../overture/kept.ts'
 
 // Coordinates are measured on the 1000 × 750 production drawing.
 // Only the wings use the original glass drawing. The body is solid.
@@ -68,13 +69,14 @@ function gleam(star:boolean){
 // June borrows just the glints. Only the April and May flights need
 // the full cutouts and the expensive per-pixel wing lighting map.
 export function prepareSpecimen(im:HTMLImageElement):Specimen{
-  let wings:Wing[]|undefined
+  let wings:Wing[]|undefined,dot=gleam(false),flare=gleam(true)
+  emptied(()=>{wings=undefined;dot=gleam(false);flare=gleam(true)})
   function* prepare(){
     if(wings)return
     const cut=yield* cutWings(im)
     wings??=cut
   }
-  return {get wings(){for(const _ of prepare());return wings!},prepare,dot:gleam(false),flare:gleam(true)}
+  return {get wings(){for(const _ of prepare());return wings!},prepare,get dot(){return dot},get flare(){return flare}}
 }
 
 // One step a wing, and one for the lights.

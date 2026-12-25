@@ -6,6 +6,7 @@ import {rand} from '../../stage/math.ts'
 import {alpha,brass,bone,camera,copper,dust,edge,flare,gold,hoop,ink,label,ring,room,screw,star} from './stage.ts'
 import {elapsed,hits} from './timing.ts'
 import {radius as lcd} from './prototypes.ts'
+import {emptied} from '../../overture/kept.ts'
 
 // The instrument sits behind the open proof on September's desk.
 export const pivot:Point=[694,150],radius=98
@@ -48,6 +49,7 @@ function gear(c:C,x:number,y:number,r:number,n:number,a:number){
 }
 
 let enamel:HTMLCanvasElement|undefined
+emptied(()=>{enamel=undefined})
 function dial(){
   if(enamel)return enamel
   const c=sheet(1072,1072)

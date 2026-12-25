@@ -5,6 +5,7 @@ import {dolly} from '../march/camera.ts'
 import {at,amber,cubic,flare,lamp,lens,panorama,shot,stage} from './frame.ts'
 import {leaving} from './timing.ts'
 import type {JulyArt} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 const ballpark:Point=[619,264],ink='#1a3340'
 
@@ -88,7 +89,8 @@ const names=Array.from({length:18},(_,i)=>{
   if(i%4===0)path.bezierCurveTo(24,-1.72,3,3.8,8,4.59)
   return path
 })
-let texture:C
+let texture:C|undefined
+emptied(()=>{texture=undefined})
 function page(t:number){
   const n=4
   const pen=texture??=sheet(158*n,222*n)

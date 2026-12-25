@@ -1,6 +1,7 @@
 import {type C,ease,sheet,spot,tint} from '../overture/paint.ts'
 import {glass} from '../may/winter.ts'
 import type {Article} from './article.ts'
+import {emptied} from '../overture/kept.ts'
 
 // The crown of the tube sits above the center of its bezel. The top and
 // bottom bows have different slopes because the viewer is to its right.
@@ -19,6 +20,7 @@ export class Tube{
   private raw?:C
   private bow?:C
   private wide?:HTMLCanvasElement
+  constructor(){emptied(me=>me.reset(),this)}
   reset(){this.raw=undefined;this.bow=undefined;this.wide=undefined}
 
   // Bend the scanlines, then the columns. Each pass transforms disjoint

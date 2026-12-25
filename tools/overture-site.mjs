@@ -7,6 +7,8 @@ import {cels as octoberCels,observatory} from '../src/october/art.ts'
 import {site,featureDir,filmFile,master,filmCover,pages,iso,lead,novemberMedia,credit,typefaces,extra,last} from './previously-film.mjs'
 import {pieces} from './ending/apart.mjs'
 import {carried} from '../src/ending/files.ts'
+import {soon} from './soon.mjs'
+import {transformWithEsbuild} from 'vite'
 import { chromium } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -212,11 +214,14 @@ if(!/^[a-z0-9_./,"{}[\]:-]+$/i.test(manifest))throw Error('Unexpected film asset
 const page=html.replace('<script type="module"', `<meta name="film-cels" content='${manifest}'>
   <meta name="film-audio" content="./${scoreFile}">${town.map(f=>`
   <meta name="film-town" content="./assets/${f}">`).join('')}${rest?`
+  <meta name="film-months" content="./${rest.months}">
   <meta name="film-ending" content="./${rest.script}">
   <meta name="film-ending-style" content="./${rest.style}">`:''}
   <script type="module"`)
 if(/atlassian\.net|sharepoint\.com|\/Users\/|working\/|localhost|sk-or-v1-|OPENROUTER_API_KEY|\.env\b/i.test(page))throw Error('Private reference in public page')
-writeFileSync(dest('index.html'),page.replace('</head>',metadata+'\n</head>'))
+const whole=page.replace('</head>',metadata+'\n</head>')
+if(film)writeFileSync(dest('assets/early.js'),(await transformWithEsbuild(readFileSync('src/overture/early.js','utf8'),'early.js',{minify:true})).code)
+writeFileSync(dest('index.html'),film?soon(whole,scoreFile,'assets/early.js'):whole)
 writeFileSync(dest('robots.txt'),'User-agent: *\nDisallow: /\n')
 writeFileSync(dest('_headers'),`/*
   X-Robots-Tag: noindex, nofollow, noarchive, noimageindex

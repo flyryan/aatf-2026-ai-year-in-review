@@ -136,8 +136,8 @@ const steps={
 const parts={draw:['types','tests','says','peek','sound','again'],visit:['sound','site',['offline','hosted','upright'],['use'],['jumps','end'],['back','hop']],whole:['sound','site','still','play']}
 const known=s=>{if(!steps[s])throw Error('Parts: '+Object.keys(parts).join(' ')+' github. Steps: '+Object.keys(steps).join(' '));return steps[s]}
 if(asked[0]==='github'){
-  // The steps of .github/workflows/film.yml in their order. The publisher ends its
-  // check after ten minutes, and each of the two jobs after twenty.
+  // The steps of .github/workflows/film.yml. There the tests and the film are checked side
+  // by side. The publisher ends its check after ten minutes, and each job after twenty.
   await steps.says();steps.sound()
   await does('GitHub: npm test',['npm','test'],{say:t=>t.split('\n').filter(l=>/^(#|ℹ) (pass|fail) /.test(l)).join(' ')})
   for(const s of ['site','offline','hosted'])await steps[s]()

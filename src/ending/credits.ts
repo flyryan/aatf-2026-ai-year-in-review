@@ -8,7 +8,7 @@ import {stations,at,lasts,credits as end,type StationId} from './timing.ts'
 import type {Kit,Station,Frame,Make} from './station.ts'
 import {finder} from './places.ts'
 import {standin} from './standin.ts'
-import {leads,joined,over} from './path.ts'
+import {leads,joined,over,reach} from './path.ts'
 import {Lights} from './world/light.ts'
 import {air} from './world/air.ts'
 import {Lens,type Look} from './world/lens.ts'
@@ -17,6 +17,7 @@ import {Dust} from './world/dust.ts'
 import {line,type Line} from './world/line.ts'
 import {send,type SendOptions} from './world/send.ts'
 import {lift} from './world/type.ts'
+import {graphics} from '../overture/kept.ts'
 
 const ids=stations.map(([id])=>id)
 const soft=(x:number)=>{const t=sat(x);return t*t*t*(t*(t*6-15)+10)}
@@ -82,7 +83,7 @@ export class Credits{
   private wide=1
   private tall=1
   constructor(readonly canvas:HTMLCanvasElement,private readonly host:Host,private readonly master=false,private readonly only?:StationId){
-    const context=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    const context=graphics(canvas,{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     if(!context)throw Error('The credits need WebGL 2')
     // Safari can stop its graphics process when memory is short.
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true})
@@ -185,7 +186,7 @@ export class Credits{
     }
   }
   // The last one stays for as long as somebody looks at it.
-  private span({id,early=over,late=over}:Place){return [at[id]-early,id===ids[ids.length-1]?Infinity:at[id]+lasts[id]+late] as const}
+  private span({id,early=over,late=reach[id]?.late??over}:Place){return [at[id]-early,id===ids[ids.length-1]?Infinity:at[id]+lasts[id]+late] as const}
   private wanted(time:number){
     if(this.only)return this.places.filter(p=>p.id===this.only)
     // What is seen now comes first: somebody may have jumped here.
@@ -224,10 +225,31 @@ export class Credits{
     }
   }
   private fits(p:Place){return !p.station?.turn||p.fits===this.canvas.width+'x'+this.canvas.height}
-  // Whether everything stands that this moment shows. Nothing helps a lost card.
-  whole(time:number){
+  // Whether everything stands that this moment shows. Nothing helps a lost card. While the
+  // film plays on, it is held up only for a place that is already seen. After a jump the
+  // first picture has to be all it will be: nothing may turn up in it later.
+  whole(time:number,low=false){
     if(this.lost||this.guest)return true
-    return this.set&&this.wanted(time).every(p=>{const [a,b]=this.span(p);return p.ready&&this.fits(p)||!this.only&&(time<a||time>=b)})
+    const on=time>=this.stood&&time-this.stood<1,shown=low?this.still(time):time
+    const seen=(p:Place)=>{const [a,b]=this.span(p);return time>=a&&time<b}
+    const all=this.set&&this.wanted(time).every(p=>p.ready&&this.fits(p)||!this.only&&!seen(p)&&(on||!this.needs(shown,p)))
+    if(all)this.stood=time;else if(!on)this.stood=NaN
+    return all
+  }
+  // The last moment that stood. None yet, or somebody has jumped since.
+  private stood=NaN
+  // Whether a place has a part in the picture of second `t`: it is seen itself, the camera is
+  // still on its way from it or already on its way to it, or the red line runs between the two.
+  private needs(t:number,p:Place){
+    const i=this.places.indexOf(p),before=this.places[i-1],next=this.places[i+1],since=t-at[p.id]-lasts[p.id]
+    const {early=over,late=over}=reach[p.id]??{},turns=(q:Place)=>joined.includes(q.id)?0:over
+    if(t<at[p.id]){
+      const red=before?.station?.red
+      return at[p.id]-t<=Math.max(early,turns(p))||!!red?.leave&&t>at[before.id]+(red.from??lasts[before.id]-2)
+    }
+    if(since<0||!next)return true
+    const red=next.station?.red
+    return since<Math.max(late,turns(next),red?.enter?(red.until??0)+.5:0)
   }
   // Seconds until something is seen that isn't ready yet.
   left(time:number){return Math.min(this.set?Infinity:-time,...this.wanted(time).filter(p=>!p.ready).map(p=>this.span(p)[0]-time))}

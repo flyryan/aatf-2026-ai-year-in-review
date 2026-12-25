@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {type C,type as text,TAU,tint,sheet,oval,ease} from '../overture/paint.ts'
 import {compile,proof,type Step} from '../overture/shaders.ts'
+import {again,emptied,graphics} from '../overture/kept.ts'
 import {type View,view,line,vignette} from './light.ts'
 import {type Art} from './art.ts'
 import {type Flight,flyby,tiles} from './causeway.ts'
@@ -205,12 +206,12 @@ export class Crossing{
   private construction?:Generator<Step|void>
   private warmed=false
   private art:Art
-  constructor(art:Art){this.art=art}
+  constructor(art:Art){this.art=art;emptied(me=>me.dispose(),this)}
   private *build(inSteps:boolean){
     this.plates=numerals()
     const canvas=document.createElement('canvas')
-    const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true})
-    if(!gl)return
+    const gl=graphics(canvas,{alpha:false,antialias:true,preserveDrawingBuffer:true})
+    if(!gl){again(()=>this.dispose());return}
     try{
       const geometry=inSteps ? (yield* bridgeSections()) : bridgeGeometry()
       this.city=new Airborne(this.art,gl,canvas,this.plates,geometry)

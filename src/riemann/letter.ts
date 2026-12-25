@@ -4,6 +4,7 @@ import {type C,type Point,ease,mix,sheet,paint,tint,type as text,windowed} from 
 import {paperLight,inkAt} from './paperLight.ts'
 import {rand,sat} from '../stage/math.ts'
 import {type View,dissolve,halo,line,sparkle} from './light.ts'
+import {emptied} from '../overture/kept.ts'
 
 export const handle='@__alpoge__'
 export const words=remark.phrases.map(p=>p.text).join(' ')
@@ -49,6 +50,7 @@ function note(c:C,x:number,y:number,width:number,narrow:boolean,light:number,lig
 
 const aspect=(portrait:boolean)=>portrait?.724:.483
 let stock:{portrait:boolean,light:ReturnType<typeof paperLight>}|undefined
+emptied(()=>{grain=stock=undefined})
 export function preparePaper(portrait:boolean){
   if(stock?.portrait===portrait)return stock.light
   paper()

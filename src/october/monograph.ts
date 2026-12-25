@@ -3,6 +3,7 @@ import {edge,rand,star} from '../september/stage.ts'
 import {point} from './cupola.ts'
 import {type Orbit,folio,height,thickness,width} from './bindings.ts'
 import {panel} from './stacks.ts'
+import {emptied} from '../overture/kept.ts'
 
 function binding(){
   const c=sheet(width*6,height*6)
@@ -76,6 +77,7 @@ function edges(){
 }
 function bound(){return {face:binding(),spine:spine(),paper:endpaper(),edges:edges()}}
 let textures:ReturnType<typeof bound>|undefined
+emptied(()=>{textures=undefined})
 export function monograph(c:C,cam:Orbit){
   const {page,opening,reach}=folio(cam.t)
   const at=(u:number,v:number,d=0,fold=0)=>cam.flat(...page(u,v,d,fold))

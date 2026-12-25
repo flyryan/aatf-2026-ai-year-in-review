@@ -11,6 +11,7 @@ import {aperture,glassWindow,studio} from './home.ts'
 import {tapArm,tapPencil} from './baton.ts'
 import {gliss,bead,scattering} from './shine.ts'
 import {hits,decay,bounce} from './cues.ts'
+import {emptied} from '../overture/kept.ts'
 
 const lip=rim.y
 // The rear edge of the tumbler stays behind the drops, the near edge
@@ -190,7 +191,7 @@ function snowfall(c:C,t:number,phone:boolean){
 
 export class Listening{
   private reflected=sheet(390,468)
-  constructor(private art:Paints){}
+  constructor(private art:Paints){emptied(me=>{me.reflected=sheet(390,468)},this)}
   draw(c:C,t:number,low:boolean,city?:HTMLCanvasElement,preroll=false){
     const {width:w,height:h}=c.canvas
     const aspect=w/h,phone=aspect<1.2,poster=t<0&&!preroll,out=t>40

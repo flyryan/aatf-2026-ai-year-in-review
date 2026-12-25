@@ -14,6 +14,7 @@ import {linkInsert,stageTime} from '../timing.ts'
 import {link} from './link.ts'
 import {rush} from '../../riemann/smear.ts'
 import {type C,windowed,mix,sat,sheet} from './stage.ts'
+import {emptied} from '../../overture/kept.ts'
 
 export const assets:Record<string,string[]>={
   riemann:['sidereal','alba','travertine','olympus','keys','grove','parterre','figurehead','highcloud','oak'],
@@ -52,6 +53,7 @@ let layer:C|undefined
 // The frames of the finale let go of these themselves. Whoever jumps out of the
 // golf course gets no such frame any more.
 export function clearCourse(){layer=sheets.meadow=sheets.tube=undefined}
+emptied(clearCourse)
 // Feed time continuously through the cutaway so the last two lights
 // share the precise position and movement of Ben’s head switches.
 export const drawFinale:Shot=(c,w,h,time,a,low)=>{

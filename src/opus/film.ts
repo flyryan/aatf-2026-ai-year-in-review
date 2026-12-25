@@ -14,6 +14,7 @@ import {approach,greet} from './opening.ts'
 import {follow,loose,watch} from './follow.ts'
 import {type Next} from './arrival.ts'
 import {tail} from './berth.ts'
+import {graphics} from '../overture/kept.ts'
 
 export {plates} from './plates.ts'
 
@@ -75,7 +76,7 @@ export class Opus{
     this.plate.width=960;this.plate.height=540
     this.behind=this.plate.getContext('2d',{alpha:false})!
     const g=document.createElement('canvas')
-    this.gl=g.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
+    this.gl=graphics(g,{alpha:false,antialias:false,preserveDrawingBuffer:master,powerPreference:'high-performance'})
     g.addEventListener('webglcontextlost',()=>{this.lost=true})
     this.warming=this.warm()
   }

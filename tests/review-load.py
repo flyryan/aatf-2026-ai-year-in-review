@@ -33,6 +33,7 @@ with sync_playwright() as pw:
     p.on('request',lambda r:requests.append(urlsplit(r.url).path))
     p.add_init_script("""{
       window.Audio=new Proxy(window.Audio,{construct(T,args){window.track=new T(...args);return track}})
+      document.addEventListener('loadstart',e=>{if(e.target.id==='soundtrack')window.track=e.target},true)
       const draw=CanvasRenderingContext2D.prototype.drawImage
       window.missing=[]
       CanvasRenderingContext2D.prototype.drawImage=function(im,...args){

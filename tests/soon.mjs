@@ -1,0 +1,184 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {registerHooks,stripTypeScriptTypes} from 'node:module'
+import {runInNewContext} from 'node:vm'
+import {soon} from '../tools/soon.mjs'
+import {pieces} from '../tools/ending/apart.mjs'
+import {pages} from '../tools/previously-film.mjs'
+import at from '../src/previously/times.json' with {type:'json'}
+
+// The hosted page brings its player and the look back at last year first, and the months while
+// those are on the screen. Without a browser: a canvas that writes down what is drawn, and
+// pictures and scripts that arrive when we say so.
+// As Vite does it: a file as text, and TypeScript that is more than types.
+registerHooks({load(url,context,next){
+  const path=new URL(url),text=()=>readFileSync(path,'utf8')
+  if(path.search==='?raw')return {format:'module',shortCircuit:true,source:'export default '+JSON.stringify(text())}
+  if(/\/src\/.*\.ts$/.test(path.pathname))return {format:'module',shortCircuit:true,source:stripTypeScriptTypes(text(),{mode:'transform'})}
+  return next(url,context)
+}})
+const settled=async()=>{for(let i=0;i<9;i++)await new Promise(r=>setImmediate(r))}
+const manifest=Object.fromEntries([...['near','later','month'].map(n=>'part/'+n+'.webp'),...pages].map(n=>[n,[n,100]]))
+let drawn=[],asked=[],state='poster',busy=null,position=0,replies=[]
+const pen=()=>new Proxy({},{
+  get:(o,k)=>k in o?o[k]:k==='canvas'?{width:1280,height:720}:(...a)=>{
+    drawn.push([k,...a.map(x=>typeof x==='object'&&x?x.src??x.constructor.name:x)].join(' '))
+    return k==='measureText'?{width:a[0].length*8,actualBoundingBoxAscent:9,actualBoundingBoxDescent:3}:k.startsWith('create')?{addColorStop(){}}:k==='getTransform'?new DOMMatrix():undefined
+  },
+  set:(o,k,v)=>{o[k]=v;drawn.push(k+'='+(typeof v==='object'?v?.constructor?.name:v));return true}
+})
+const paper=()=>({width:300,height:150,style:{},getContext:pen,addEventListener(){},setAttribute(){},relList:{supports:()=>true}})
+const head=[]
+Object.assign(globalThis,{
+  window:{devicePixelRatio:1},location:{search:'',hash:'',href:'https://film.test/'},devicePixelRatio:1,
+  DOMMatrix:class{constructor(){Object.assign(this,{a:1,b:0,c:0,d:1,e:0,f:0})}},OffscreenCanvas:class{constructor(){return paper()}},Path2D:class{constructor(){return new Proxy({},{get:()=>()=>{}})}},
+  document:{
+    head:{append:link=>{head.push(link);link.onload?.();queueMicrotask(()=>link.onload?.())}},createElement:paper,
+    body:{dataset:{get state(){return state}}},fonts:{load:async()=>{}},
+    getElementById:id=>id==='screen'?{getAttribute:()=>busy}:{get value(){return String(position)}},
+    querySelector:s=>s.includes('film-audio')?{content:'./score.m4a'}:s.includes('film-cels')?{content:JSON.stringify(manifest)}:
+      s.includes('film-months')?{content:'./assets/months-1.js'}:s.includes('film-rewind')?{}:null},
+  Image:class{complete=false;naturalWidth=900;naturalHeight=600;set src(v){this.url=v;asked.push(v)}get src(){return this.url??''}
+    decode(){return this.wait??=new Promise(r=>{this.arrive=()=>{this.complete=true;r()}})}},
+  fetch:(url,o)=>new Promise((go,fail)=>replies.push({url,...o,here:()=>go({ok:true,body:{getReader:()=>({read:async()=>({done:true})})}}),fail:()=>fail(Error('offline'))}))
+})
+globalThis.HTMLImageElement=Image
+const {later,loadCels,need,openAt,reserve,scene,prependScenes}=await import('../src/overture/stream.ts')
+const {still}=await import('../src/previously/timeline.ts')
+
+test('Where the months may hold up the page for a moment, the look back really stands still',async()=>{
+  const {Article,loadArticle}=await import('../src/previously/article.ts')
+  const article=new Article(await loadArticle()),c=pen()
+  article.layout(c,1280,720)
+  const look=t=>{drawn=[];article.opening(c,1280,720,t,false);return drawn.join('\n')}
+  let spans=0,first,moved=0
+  for(let n=0;n<=Math.round(at.exit*60);n++){
+    const t=n/60
+    if(!still(t)){first=undefined;continue}
+    // Drawn once before, because a layer that is kept from then on is only built the first time.
+    if(first===undefined){look(t);first=look(t);spans++}
+    assert.equal(look(t),first,'something moves at '+t.toFixed(3))
+  }
+  assert.equal(spans,3)
+  for(const t of [4.6,8,16,17.5])if(look(t)!==look(t+1/60))moved++
+  assert.equal(moved,4)
+})
+
+test('A place behind the prologue waits for the months, and they join on their own clock',async()=>{
+  const {near,later:far,month}=await loadCels('part',['near','later','month'])
+  let bring,tries=0
+  prependScenes(32)
+  scene(-1,[]);scene(0,[near]);scene(20,[far])
+  later(32,()=>{tries++;return new Promise((go,fail)=>{bring={go,fail}})})
+  assert.equal(tries,1)
+  // What comes before them doesn't wait.
+  const start=need(0,()=>{});near.arrive();await start
+  // The next picture is on its way. That counts as missing for somebody who measures again.
+  far.src='x'
+  assert.deepEqual(reserve(0,100,false).buffer,[])
+  assert.deepEqual(reserve(0,100,false,[far]).buffer,[])
+  // One try fails: whoever wanted it hears about it, and the next one asks again.
+  const lost=need(40,()=>{});bring.fail(Error('offline'));await assert.rejects(lost,/offline/)
+  let there=false
+  const wanted=openAt(42,()=>{});wanted.then(()=>{there=true})
+  assert.equal(tries,2)
+  await settled();assert.equal(there,false)
+  // The scenes of a month say when they start in their own film. One that lies before it is dropped.
+  scene(-1,[near]);scene(10,[month])
+  bring.go();await settled()
+  assert.ok(asked.some(url=>url.includes('month')));assert.equal(there,false)
+  month.arrive();await settled();assert.equal(there,true)
+})
+
+test('The months come behind the first pictures, and never start while something moves',async()=>{
+  const {unseen,script}=await import('../src/previously/ahead.ts')
+  const tick=()=>new Promise(r=>setTimeout(r,150))
+  assert.equal(script,'https://film.test/assets/months-1.js')
+  assert.deepEqual(head.map(l=>[l.rel,l.as,l.fetchPriority,l.href.split('/').at(-1).split('?')[0]]),[['preload','image','low','happy-new-year.jpg'],['preload','image','low','looking-ahead.jpg']])
+  let ran=false;const go=unseen().then(()=>{ran=true})
+  await tick();assert.equal(replies.length,1);assert.equal(replies[0].priority,'low')
+  // Play is pressed before they are here.
+  state='playing';position=8;replies[0].here()
+  await tick();assert.equal(ran,false);assert.equal(head.length,2)
+  position=at.endScroll+.1;await go;assert.equal(head.at(-1).rel,'modulepreload')
+  // Play first: the pictures of last year have the line until the page has nearly gone by.
+  replies=[];position=5;ran=false;const second=unseen().then(()=>{ran=true})
+  await tick();assert.equal(replies.length,0)
+  position=at.endScroll-1;await tick();assert.equal(replies.length,1)
+  // Somebody jumps to September. Nothing is worth waiting for any more.
+  position=900;busy='true';replies[0].here();await second
+  replies=[];const third=unseen();await tick();assert.equal(replies[0].priority,'high')
+  replies[0].fail();await assert.rejects(third,/offline/)
+  // The first picture of the opening comes at 32. If they are late, a moving picture is no reason to wait.
+  busy=null;position=at.exit+1;replies=[];const last=unseen();await tick();replies[0].here();await last
+})
+
+test('What the page scrolls past is drawn once before, as large as it is there, and the months leave the standing title to it',async()=>{
+  const {moving}=await import('../src/previously/ahead.ts'),{Article}=await import('../src/previously/article.ts')
+  const {spread}=await import('../src/overture/stream.ts')
+  const picture=Object.assign(new Image(),{src:'one.jpg'}),article=new Article({june:picture}),c=pen()
+  article.layout(c,1280,720)
+  const drawing=()=>drawn.filter(line=>line.startsWith('drawImage one.jpg'))
+  drawn=[];spread(article.unpack(1280,720,[picture,picture]));assert.equal(drawing().length,2)
+  const [,,,,wide,high]=drawing()[0].split(' ').map(Number)
+  // Another size would be scaled again on the page.
+  assert.ok(Math.abs(wide-Math.min(700,article.width-54)*Math.min(1280/article.width,720/636))<.01);assert.ok(Math.abs(high-wide*600/900)<.01)
+  // One between two frames.
+  let frames=0;drawn=[]
+  await spread(article.unpack(1280,720,[picture,picture,picture]),async()=>{assert.equal(drawing().length,frames++)})
+  assert.equal(drawing().length,3)
+  assert.ok(still(at.title+.6));for(let t=0;t<at.endScroll;t+=.05)assert.ok(moving(t),String(t))
+})
+
+test('Months that arrive at the size the page already has leave the picture on the screen',async()=>{
+  const {Film}=await import('../src/overture/film.ts')
+  let emptied=0
+  const frame={w:300,h:150,get width(){return this.w},set width(v){this.w=v;emptied++},get height(){return this.h},set height(v){this.h=v;emptied++}}
+  const film=Object.assign(Object.create(Film.prototype),{frame,c:pen()})
+  film.resize(1280,720);assert.deepEqual([frame.w,frame.h],[1280,720]);assert.ok(film.shade)
+  emptied=0;film.resize(1280,720);assert.equal(emptied,0)
+  film.resize(720,1280);assert.deepEqual([frame.w,frame.h],[720,1280])
+})
+
+test('What only the months can open says so until they are there',async()=>{
+  const buttons=readFileSync('december.html','utf8').match(/<button data-listen[^>]*>/g)
+  assert.equal(buttons.length,2);for(const button of buttons)assert.match(button,/ disabled>$/)
+  const all=buttons.map(()=>({disabled:true})),room={querySelector:()=>({attachShadow:()=>({})})},{document}=globalThis
+  globalThis.CSSStyleSheet=class{replaceSync(){}}
+  globalThis.document={getElementById:()=>room,querySelectorAll:()=>all}
+  try{(await import('../src/astra/score/credits.ts')).listeningRoom()}finally{globalThis.document=document}
+  for(const button of all){assert.equal(button.disabled,false);assert.equal(typeof button.onclick,'function')}
+})
+
+test('An early press wakes the sound at once and leaves the button loading',()=>{
+  const words={data:'Loading film'},heard=[],button={disabled:true,dataset:{},querySelector:s=>s==='.invitation'?{firstChild:words}:null},sound={play:async()=>{heard.push('play')},pause(){heard.push('pause')}}
+  runInNewContext(readFileSync('src/overture/early.js','utf8'),{document:{getElementById:id=>({start:button,soundtrack:sound})[id]}})
+  assert.equal(button.disabled,false);assert.deepEqual(heard,[]);assert.equal(words.data,'Loading film')
+  button.onclick()
+  assert.equal(words.data,'Starting film')
+  assert.deepEqual(heard,['play','pause']);assert.equal(button.disabled,true);assert.ok('pressed' in button.dataset)
+})
+
+test('The page hears a press before the film’s script runs, and names the sound once',()=>{
+  const page='<head>\n  <script type="module" crossorigin src="./assets/film.js"></script>\n</head><body><button id="start" disabled></button></body>'
+  const whole=soon(page,'audio/score.m4a','assets/early.js')
+  assert.ok(whole.indexOf('src="./assets/early.js"')<whole.indexOf('type="module"'))
+  assert.match(whole,/<script defer fetchpriority="high" src=/)
+  assert.equal(whole.split('src="./audio/score.m4a"').length,2)
+  assert.ok(whole.indexOf('id="soundtrack"')>whole.indexOf('id="start"'))
+  // The site's rules turn away every script that is written into the page.
+  assert.doesNotMatch(whole,/<script(?![^>]*\bsrc=)/)
+  assert.throws(()=>soon('<body></body>','a','b'),/Expected one/)
+})
+
+test('Each script only leans on those that are there before it',t=>{
+  const folder=mkdtempSync(join(tmpdir(),'soon-'));t.after(()=>rmSync(folder,{recursive:true}))
+  const put=(months,ending)=>{writeFileSync(folder+'/months-1.js',months);writeFileSync(folder+'/ending-1.js',ending);writeFileSync(folder+'/ending-1.css','a{}')}
+  put('import{a}from"./film-1.js"','import{a}from"./film-1.js";import{b}from"./months-1.js"')
+  assert.deepEqual(pieces(folder,'./assets/film-1.js'),{months:'assets/months-1.js',script:'assets/ending-1.js',style:'assets/ending-1.css'})
+  put('import{a}from"./ending-1.js"','import{a}from"./film-1.js"')
+  assert.throws(()=>pieces(folder,'./assets/film-1.js'),/months-1\.js should lean/)
+})

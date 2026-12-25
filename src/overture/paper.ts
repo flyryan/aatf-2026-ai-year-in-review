@@ -4,6 +4,7 @@ import {terminals} from './terminals.ts'
 import {sat,rand} from '../stage/math.ts'
 import {passing} from './shadow.ts'
 import {whole} from '../stage/whole.ts'
+import {emptied} from './kept.ts'
 
 const red='#c12829', black='#232028',gray='#514e46'
 const graphite='#514338'
@@ -226,7 +227,7 @@ export type NotebookTurn={cut:number,lift:number,settle:number}
 
 export class Paper {
   private plates=new Map<string,HTMLCanvasElement>()
-  constructor(private p:Paints,readonly notebook?:NotebookTurn){}
+  constructor(private p:Paints,readonly notebook?:NotebookTurn){emptied(me=>me.plates.clear(),this)}
   prepare(phone:boolean){
     const w=phone?410:710,h=phone?560:431
     for(const name of ['quote','notes','title'] as const){

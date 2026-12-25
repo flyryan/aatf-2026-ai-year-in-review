@@ -6,8 +6,7 @@ import {aim,axle,feed,format,loopLength,pitch,rack,radius,speed} from './roller.
 import {drive,flatbed,threading} from './projector.ts'
 import {vertexShader,fragmentShader} from './stock.ts'
 
-function numbering(){
-  const c=sheet(1024,512)
+function numbering(c=sheet(1024,512)){
   c.fillStyle='#000';c.fillRect(0,0,1024,512)
   for(let j=0;j<8;j++){
     const y=32*j+22
@@ -25,9 +24,7 @@ function numbering(){
       c.lineWidth=3;c.strokeStyle='#ddd';c.stroke()
     }
   }
-  const a=new CanvasTexture(c.canvas)
-  a.flipY=false
-  return a
+  return c.canvas
 }
 
 function picture(img:HTMLImageElement){
@@ -55,13 +52,14 @@ export class Reel{
   private wide:Texture
   private tall:Texture
   private archive:Texture
-  private label=numbering()
+  private label=new CanvasTexture(numbering())
   private city:Night
   constructor(city:Night,live:HTMLCanvasElement,wide:HTMLImageElement,tall:HTMLImageElement,archive:HTMLImageElement){
     this.city=city
     this.plate=new CanvasTexture(live)
     this.plate.flipY=false
     this.plate.anisotropy=4
+    this.label.flipY=false
     this.wide=picture(wide)
     this.tall=picture(tall)
     this.archive=picture(archive)
@@ -70,6 +68,14 @@ export class Reel{
       broadsheet:{value:this.archive},lensFocus:{value:-1},scan:{value:-1},
       intaglio:{value:this.archive},edges:{value:this.label},pull:{value:0},tall:{value:0},shutter:{value:0},travel:{value:0},extent:{value:1},row:{value:1}
     }})
+  }
+  // After a stop of the graphics process its canvas is empty too.
+  relabel(){
+    const c=this.label.image.getContext('2d')!
+    // Its settings are lost as well, until it gets another width (kept.ts).
+    const {canvas}=c,{width}=canvas
+    canvas.width=1;canvas.width=width;numbering(c)
+    this.label.needsUpdate=true
   }
   // Advance the live texture only while the desk on the film changes.
   // Once the stock moves, the same exposure runs through the machine.

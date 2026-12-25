@@ -1,6 +1,7 @@
 import {type C,type Point,ease,oval,paint,sheet,spot,tint,windowed,TAU} from '../overture/paint.ts'
 import {mod,rand} from '../stage/math.ts'
 import land from './land.json' with {type:'json'}
+import {emptied} from '../overture/kept.ts'
 
 // Natural Earth 1:110m land polygons, public domain. The source rings
 // in land.json store each longitude and latitude in hundredths of a
@@ -89,7 +90,8 @@ function atlas(turn:number){
   }
   return shape
 }
-let crosshatch:HTMLCanvasElement
+let crosshatch:HTMLCanvasElement|undefined
+emptied(()=>{crosshatch=undefined})
 function grain(c:C){
   if(!crosshatch){
     const s=sheet(826,826)

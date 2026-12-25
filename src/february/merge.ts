@@ -1,7 +1,9 @@
 import {type C,type Paints,ease,keys,pulse,spot,tint} from '../overture/paint.ts'
 import {Drawer,lens,type View} from './drawer.ts'
+import {emptied} from '../overture/kept.ts'
 
 let cabinet:Drawer|undefined
+emptied(()=>{cabinet=undefined})
 export function prepareDrawer(p:Paints){
   if(!cabinet)cabinet=new Drawer(p.desk,p.stock)
 }

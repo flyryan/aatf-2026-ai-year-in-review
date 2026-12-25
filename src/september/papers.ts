@@ -3,6 +3,7 @@ import {cubic,filament,box,mint,cream} from '../august/stage.ts'
 import type {Shot} from './art.ts'
 import {zoom,scope,at,set,alpha,edge,flecks,rand,star,rem,coin,amber,portrait,sky} from './stage.ts'
 import {travel} from './camera.ts'
+import {emptied} from '../overture/kept.ts'
 
 const scale=5/3
 function academy(w:number,h:number,t:number){
@@ -13,6 +14,7 @@ function academy(w:number,h:number,t:number){
 export const doorway=(w:number,h:number,t:number)=>at(academy(w,h,t),425.33*scale,138.42*scale)
 const colors=['#fff5cd','#ffdc8b','#c2e9e1']
 const glyphs:HTMLCanvasElement[]=[]
+emptied(()=>{glyphs.length=0})
 function slip(tone:number){
   if(glyphs[tone])return glyphs[tone]
   const p=sheet(176,224)

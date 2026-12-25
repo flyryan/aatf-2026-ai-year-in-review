@@ -2,9 +2,11 @@
 // published conjectures out of the letters. Each becomes a card in the catalog.
 import {type C,type Point,type Set,TAU,pearl,cyan,gold,edge,line,text,oval,rect,paint,dissolve,halo,sparkle,
   spot,ease,pulse,mix,rand,cover,sheet} from './stage.ts'
+import {emptied} from '../overture/kept.ts'
 
 const letters='ACGT',inks=['#6fd9d0','#ffd183','#8fb6f2','#f0a07c']
 const glyphs=new Map<string,HTMLCanvasElement>()
+emptied(()=>{glyphs.clear()})
 function glyph(n:number,bright:boolean){
   const id=n+(bright?'b':'')
   let el=glyphs.get(id)

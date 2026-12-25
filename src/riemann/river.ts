@@ -3,6 +3,7 @@ import {source} from '../overture/plates.ts'
 import {fract,rand,sat} from '../stage/math.ts'
 import {type View,halo,line,track} from './light.ts'
 import type {Art} from './art.ts'
+import {emptied} from '../overture/kept.ts'
 
 // The pub is 680 units across. All distances, including the glass and
 // the reflected bridge, use the same dolly and water plane.
@@ -170,6 +171,7 @@ export function rippleAt(g:Camera,y:number,h:number,t:number){
 
 export class River{
   private reflection?:C
+  constructor(){emptied(me=>me.dispose(),this)}
   draw(c:C,v:View,t:number,art:Art,room:()=>void,camera=t){
     const {w,h}=v,g=dolly(camera,v)
     if(g.z<1.2){room();return}

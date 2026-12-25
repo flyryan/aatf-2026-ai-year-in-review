@@ -5,6 +5,7 @@ import { paneFragment } from './vortex-current.ts'
 import { windowsOnly } from './vortex-lights.ts'
 import { drawFlat } from './vortex-flat.ts'
 import { compile, proof, type Step } from './shaders.ts'
+import {graphics,redraw} from './kept.ts'
 
 function buildings(city:Block) {
   const g=new T.BufferGeometry()
@@ -110,9 +111,11 @@ export class Vortex {
   private skyline:HTMLImageElement
   constructor(canvas:HTMLCanvasElement,skyline:HTMLImageElement){
     this.canvas=canvas;this.skyline=skyline
-    const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true})
-    if(gl)this.film=new Film(canvas,gl,skyline,this.geometry)
-    else this.context=canvas.getContext('2d',{alpha:false})!
+    const gl=graphics(canvas,{alpha:false,antialias:false,preserveDrawingBuffer:true})
+    if(gl){
+      this.film=new Film(canvas,gl,skyline,this.geometry)
+      canvas.addEventListener('webglcontextrestored',redraw)
+    }else this.context=canvas.getContext('2d',{alpha:false})!
   }
   resize(w:number,h:number){
     w=Math.max(1,Math.round(w))

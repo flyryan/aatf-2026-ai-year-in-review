@@ -1,5 +1,6 @@
 import {type C,sheet} from '../overture/paint.ts'
 import type {View} from './light.ts'
+import {emptied} from '../overture/kept.ts'
 
 // What stands close by crosses the picture so fast in a swing that its edges
 // flicker. A lens gathers the light of the whole way instead: this draws a
@@ -9,6 +10,7 @@ export function clearSmear(){
   for(const c of layers??[])c.canvas.width=c.canvas.height=1
   layers=undefined
 }
+emptied(clearSmear)
 // Across the picture a long smear needs few points, so the layer shrinks that way.
 const longest=24,margin=longest/2+2
 function stock(wide:number,tall:number){

@@ -10,6 +10,7 @@ import {dissolve,halo,line,metal,motes,outline,rand,rule,screw,shine,track} from
 import {hit} from './timing.ts'
 import {at as cuts} from '../timing.ts'
 import type {Art,Shot} from '../art.ts'
+import {emptied} from '../../overture/kept.ts'
 
 const bass=['#4f2d1a','#c37b38','#ffcf70','#fff9cd','#ffda77','#c78032','#6f381a','#522719','#e99a46','#8c4721']
 const hub:Point=[400,366]
@@ -335,6 +336,7 @@ export function onRiver(c:C,w:number,h:number,t:number,a:Parameters<Shot>[4]){
 }
 
 let layer:C|undefined
+emptied(()=>{reflected=layer=undefined})
 export const exchange:Shot=(c,w,h,t,a,low)=>{
   if(t<105.18){
     counter(c,w,h,t,a,low)

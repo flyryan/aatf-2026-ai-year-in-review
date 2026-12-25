@@ -6,9 +6,11 @@ import {listen,restingPaw} from './boxListener.ts'
 import {popUp,prepareMeadow} from './boxMill.ts'
 import {boxFrame} from './lid.ts'
 import {mosaic,prepareCard} from './mosaic.ts'
+import {emptied} from '../overture/kept.ts'
 
 type Surface=HTMLImageElement|ImageBitmap
-const prepared=new WeakMap<HTMLImageElement,ImageBitmap>()
+let prepared=new WeakMap<HTMLImageElement,ImageBitmap>()
+emptied(()=>{prepared=new WeakMap()})
 
 // Decode the three largest surfaces at playback resolution before the cut.
 // Keeping the texture uploads out of the first frame avoids a visible hitch.

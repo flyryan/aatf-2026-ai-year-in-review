@@ -7,6 +7,7 @@ import {alpha,at,camera,dust,edge,flare,phosphor,room,wire} from './stage.ts'
 import {listening} from './listener.ts'
 import {faceX,faceY,pose,speaker,trace} from './speaker.ts'
 import {hits} from './timing.ts'
+import {emptied} from '../../overture/kept.ts'
 
 const windowView=(w:number,h:number)=>shot(w,h,652,219,Math.min(149,189*w/h),.5,.5)
 export function benchView(w:number,h:number,t:number){
@@ -31,6 +32,7 @@ export function benchView(w:number,h:number,t:number){
 // October's exact final camera starts inside the attic window. As we
 // pull back, the painted mullions interrupt the reflected landscape.
 let reflection:C|undefined
+emptied(()=>{reflection=undefined})
 function glass(c:C,w:number,h:number,t:number,a:Art){
   const f=windowView(w,h),stage=221+t
   if(t>=.893)reflection=undefined

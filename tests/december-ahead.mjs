@@ -49,7 +49,7 @@ const pixels=key=>sizes[key]??=(()=>{
 const next=layer(),reel=[['lyria',lyria,fade.lyria],['agents',agents,fade.agents],['grants',grants,.184],['oversight',oversight,0],['bsd',bsd,.19],['wedding',wedding,fade.wedding],['thousands',thousands,.2],['slowdown',slowdown,.2]]
 // The landing keeps the last scene running on Skunky's monitor.
 const scenes=[
-  ['desktop',at.qwen+slicing,at.qwen+slicing+.1,['studio','tail','torso','head'],opening],
+  ['desktop',at.qwen+slicing,at.qwen+slicing+.4,['studio','tail','torso','head','arm'],opening],
   ['planet',at.planet-fade.planet,at.waymo+fade.waymo,['sidereal','universe'],opening],
   ['lyria',at.lyria-fade.lyria,at.agents+fade.agents,['stage','case','postcard'],s=>project(s,reel,()=>next(s.w,s.h))],
   // The study is under the laboratory: it comes into sight before the cut.
@@ -125,8 +125,9 @@ test('Skunky is cut once, and his layers are let go after the desktop',()=>{
   const make=document.createElement;document.createElement=()=>{const el=make();return Object.defineProperty(el,'width',{get:()=>el.w,set(v){el.w=v;if(v===1450)cuts++}})}
   const play=(from,to)=>{for(let t=from;t<to;t+=1/30){opening(stage(c,1920,1080,t,art));update(t)}}
   play(at.qwen,at.planet+fade.planet-.02);const once=cuts;play(at.planet+fade.planet,at.waymo)
-  assert.equal(once,6);assert.equal(cuts,once)
-  play(at.qwen+slicing+.1,at.qwen+slicing+.2);document.createElement=make
+  // Room, shade, him at the desk and without it, both scarves, chin, and the sheets' shadow.
+  assert.equal(once,8);assert.equal(cuts,once)
+  play(at.qwen+slicing+.1,at.qwen+slicing+.4);document.createElement=make
   // The shadow comes later, with the open layers.
-  assert.equal(cuts,once+5)
+  assert.equal(cuts,once+7)
 })

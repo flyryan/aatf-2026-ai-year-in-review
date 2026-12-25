@@ -6,6 +6,7 @@ import {type Camera,type Mark,bays,eaves,level,radius,opening,crown,step,point,g
 import {iris} from './iris.ts'
 import {moon} from './moon.ts'
 import {desk,desks,lamplight,lay,morning} from './desks.ts'
+import {emptied} from '../overture/kept.ts'
 
 // One family of brass spandrels and three sets of books, sampled from the
 // same painted bindings we'll meet close-up in the second half of October.
@@ -70,7 +71,7 @@ function rail(k=1,dim=false){
   return c.canvas
 }
 const blue='#081528'
-const texture=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement}>()
+let texture=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement}>()
 function bind(pic:HTMLImageElement){
   let entry=texture.get(pic)
   if(!entry){
@@ -80,7 +81,8 @@ function bind(pic:HTMLImageElement){
   return entry
 }
 // The same brass and bindings for the moment the camera is right beside them.
-const close=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement,dim:HTMLCanvasElement[]}>()
+let close=new WeakMap<HTMLImageElement,{volumes:HTMLCanvasElement[],rail:HTMLCanvasElement,dim:HTMLCanvasElement[]}>()
+emptied(()=>{texture=new WeakMap();close=new WeakMap()})
 export function prepareGallery(pic:HTMLImageElement){
   let entry=close.get(pic)
   if(!entry){

@@ -8,6 +8,7 @@ import {drawTumbler} from './tumbler.ts'
 import {rand} from '../stage/math.ts'
 import {decode} from './stream.ts'
 import {whole} from '../stage/whole.ts'
+import {emptied} from './kept.ts'
 
 function pose(t:number,reduced:boolean){
   const rest=t<0, rt=reduced?0:t
@@ -62,7 +63,9 @@ function actor(c:C,p:Paints,desk:Desk,t:number,gx:number,reduced:boolean,poster:
   whole(c)
   // When the pencil is clear, the other paw takes the corner of the leaf. On a
   // phone the windows are above his head, and he follows them by eye alone.
-  const rest=resting(dx,dy,ease(366,450,gx),Math.max(reach,ease(43.76,44.95,t)))
+  // On pages taller than 20 to 9 the desk begins further down, and his paw with it.
+  const low=Math.max(0,desk[0]+440*desk[1]-452)*(1-ease(.436,.45,c.canvas.width/c.canvas.height))
+  const rest=resting(dx,dy,ease(366,450,gx),Math.max(reach,ease(43.76,44.95,t)),low)
   const {arm,light}=phone||reduced||t>13?{arm:rest,light:0}:counting(rest,t,tile)
   c.save();c.clip(wood(desk));deskShadow(c,rest,arm);c.restore()
   paw.draw(c,p.arm,arm,light)
@@ -78,6 +81,7 @@ function actor(c:C,p:Paints,desk:Desk,t:number,gx:number,reduced:boolean,poster:
 const tumbler='M-65 0C-62 40 -56 133 -54 164L54 164C56 133 62 40 65 0C65 -17 -65 -17 -65 0Z'
 class LitPaw {
   private q?:C
+  constructor(){emptied(me=>{me.q=undefined},this)}
   private x=0
   private y=0
   private light=0
@@ -140,7 +144,7 @@ export class Studio {
   private requested?:HTMLImageElement
   private p:Paints
   private page:Paper
-  constructor(p:Paints,page:Paper){this.p=p;this.page=page}
+  constructor(p:Paints,page:Paper){this.p=p;this.page=page;emptied(me=>{me.reflection=sheet(320,384)},this)}
   // What he needs to count the terminals. On a phone he only follows them with his eyes.
   *count(w:number,h:number,reduced=false){
     const still=w/h<1.12||reduced
