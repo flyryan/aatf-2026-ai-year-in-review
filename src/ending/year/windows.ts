@@ -58,11 +58,9 @@ Pane pane(float t){
   float bow=sin(way*3.14159);
   vec3 at=mix(home.xyz,to,way)+n*sin(fold*3.14159)*.75;
   at.y+=bow*(2.6+4.6*seed.y)*(1.-.6*slot.w);at.x+=bow*(seed.z-.5)*5.*(1.-.6*slot.w);
-  if(chart2.w>0.){
-    // Whatever would cross the date passes softly below it.
-    vec3 v=(viewMatrix*modelMatrix*vec4(at,1.)).xyz;float over=v.y+v.z*chart2.w/projectionMatrix[1][1];
-    at.y-=min(1.,bow*4.)*.9*log(1.+exp(min(over/.9,60.)));
-  }
+  // Whatever would cross the date passes softly below it. Beside it there is room.
+  vec3 v=(viewMatrix*modelMatrix*vec4(at,1.)).xyz;float over=v.y+v.z*chart2.w/projectionMatrix[1][1],beside=abs(v.x)/max(.01,-v.z)*projectionMatrix[1][1];
+  at.y-=min(1.,bow*4.)*(1.-smoothstep(.5,.85,beside))*.9*log(1.+exp(min(over/.9,60.)));
   vec2 size=mix(vec2(3.2*part.z,1.4*part.w),vec2(1.15,.647),fold);
   size=mix(size,cell,smoothstep(.45,1.,way));
   // Eight seconds share one window. One of them stays to be seen.

@@ -16,7 +16,7 @@ export const whole=Math.ceil(all/each)
 const until=(day:number)=>day<0?0:Math.ceil(made.lengths[day]/each)
 // Where they stand, for this shape of the picture.
 // `under` is how high in the picture the new pictures may fly on their way to a tower, from
-// 0 in its middle to 1 at its upper edge. 0 is as high as they like.
+// 0 in its middle to 1 at its upper edge.
 export interface Chart{first:number,step:number,wide:number,column:number,columns:number,z:number,foot:number,high:number,under:number}
 const z=-62
 export function chartOf(ratio:number):Chart{
@@ -28,8 +28,8 @@ export function chartOf(ratio:number):Chart{
   const columns=Math.max(4,Math.ceil(Math.sqrt(whole*.5625*wide/(g*(tall?.30:.36)))))
   // A little to the right: the line needs room for its bend.
   return {first:-(days-1)/2*step+g*Math.min(ratio,1.78)*.012,step,wide,column:wide/(g*ratio),columns,z,foot:g*(tall?.034:.048),high:wide/columns*.5625,
-    // Upright the date stands where their bow would lead: they pass below it.
-    under:tall?1-2*(.155+52*Math.min(ratio/390,1/740)):0}
+    // The date stands where their bow would lead: they pass below it.
+    under:1-2*(tall?.155+52*Math.min(ratio/390,1/740):.175+64*Math.min(ratio/1280,1/720))}
 }
 // How high a tower is with so many windows.
 export const heightOf=(c:Chart,windows:number)=>c.foot+Math.ceil(windows/c.columns)*c.high

@@ -40,6 +40,16 @@ export function shot({plate,monitor,keys,sit,gold,live}:{plate:Texture,monitor:T
     {...part('near'),far:.72,order:30,as:'arm'}
   ]
 }
+// How far away a sheet is while it slides in out of the depth.
+const slides=(o:{far:number,comes?:number},t:number)=>o.far+1.05*Math.pow(1-sat((t-(o.comes??0))/1.15),3.2)
+// When a sheet begins to show itself. The monitor sets out from behind the painted wall:
+// it would stand there from one picture to the next as it comes through. So it waits for
+// that, and its case and its screen come as one.
+function shows(list:readonly SheetOptions[],o:SheetOptions){
+  const wall=list[0],own=list.filter(p=>p.comes===o.comes);let t=o.comes??0
+  if(o!==wall&&!o.as&&!o.desk)while(own.some(p=>slides(p,t)>slides(wall,t)))t+=1/240
+  return t
+}
 // How much of the keyboard still lies on the desk.
 export const lying=(t:number)=>1-smooth(21,22.2,t)
 const lies=(o:SheetOptions)=>1-(o.order-20)*.0006
@@ -121,7 +131,7 @@ export class Sheets{
   // Small, for the light alone, as long as the sheets are open.
   readonly glow:WebGLRenderTarget
   private readonly camera=new OrthographicCamera(-1,1,1,-1,0,1)
-  private readonly own:{mesh:Mesh<BufferGeometry,ShaderMaterial>,rim?:Mesh<BufferGeometry,ShaderMaterial>,comes:number,far:number,as?:As,desk?:boolean}[]=[]
+  private readonly own:{mesh:Mesh<BufferGeometry,ShaderMaterial>,rim?:Mesh<BufferGeometry,ShaderMaterial>,comes:number,shows:number,far:number,as?:As,desk?:boolean}[]=[]
   private readonly shared
   private readonly gloss:Mesh<BufferGeometry,ShaderMaterial>
   private readonly kit:Kit
@@ -151,7 +161,7 @@ export class Sheets{
             gl_FragColor=vec4((vec3(.36,.95,.76)*v*(.20+.55*clamp(k.z,0.,1.))+vec3(1.,.8,.5)*.05)*max(1.,show),min(1.,show));}`}))
         rim.frustumCulled=false;rim.renderOrder=o.order+.4;this.group.add(rim)
       }
-      this.own.push({mesh,rim,comes:o.comes??0,far:o.far,as:o.as,desk:o.desk});this.group.add(mesh)
+      this.own.push({mesh,rim,comes:o.comes??0,shows:shows(list,o),far:o.far,as:o.as,desk:o.desk});this.group.add(mesh)
     }
     // The hall mirrors in them as they close, as it will in the pane that they become.
     this.gloss=new Mesh(new PlaneGeometry(w*scale,h*scale) as BufferGeometry,new ShaderMaterial({transparent:true,depthWrite:false,blending:AdditiveBlending,uniforms:{...lighting(kit.lights,kit.air),much:{value:0}},
@@ -173,11 +183,11 @@ export class Sheets{
   set({t,fur,from,pencil,closed,show}:{t:number,fur:number,from:number,pencil:number,closed:number,show:boolean}){
     const s=this.shared;s.closed.value=closed;s.fur.value=fur;s.from.value=from;s.pencil.value=pencil
     const much=closed*closed*closed;this.gloss.material.uniforms.much.value=much;this.gloss.visible=show&&much>.01
-    for(const {mesh,rim,comes,far,as,desk} of this.own){
-      const u=mesh.material.uniforms,x=sat((t-comes)/1.15),e=1-Math.pow(1-x,3.2)
-      const g=as==='arm'?Math.max(fur,pencil):as==='fur'?Math.max(0,fur-from+90):as==='gold'?pencil*(fur<from+600?1:0):smooth(0,.42,x)
+    for(const {mesh,rim,comes,shows,far,as,desk} of this.own){
+      const u=mesh.material.uniforms,x=sat((t-comes)/1.15)
+      const g=as==='arm'?Math.max(fur,pencil):as==='fur'?Math.max(0,fur-from+90):as==='gold'?pencil*(fur<from+600?1:0):smooth(0,.42,(t-shows)/1.15)
       u.grown.value=g;mesh.visible=g>0&&show
-      const r=as?far:far+1.05*(1-e);u.far.value=desk?far:r
+      const r=as?far:slides({far,comes},t);u.far.value=desk?far:r
       // An arm gives way to the lying keys a moment before they are there.
       u.low.value=desk?lying(t):as==='arm'?smooth(20.1,20.65,t)*lying(t):0
       if(rim){

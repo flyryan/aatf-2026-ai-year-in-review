@@ -11,7 +11,7 @@ import {cues,layout,noseAt,passed} from '../src/ending/music/place.ts'
 import {lasts} from '../src/ending/timing.ts'
 import {moment} from '../src/ending/world/moment.ts'
 import {count,passes,place,track} from '../src/ending/snow/prints.ts'
-import {lying,shot} from '../src/ending/snow/layers.ts'
+import {Sheets,lying,shot} from '../src/ending/snow/layers.ts'
 import study from '../src/ending/snow/study.json' with {type:'json'}
 
 const near=(a,b,most,what)=>assert.ok(Math.abs(a-b)<=most,`${what}: ${a} is not ${b}`)
@@ -105,6 +105,20 @@ test('the painted keyboard lies on the lines until they are gone, and never cuts
   }
 })
 // Between prints the way is drawn wider. At a print it goes through the marks.
+test('the monitor comes through the wall unseen and shows itself in front of it, case and screen as one',()=>{
+  const skins=new Proxy({},{get:()=>({of:[0,0,1,1],code:'',uniforms:{}})}),kit={lights:{uniforms:{}},air:{}}
+  for(const phone of [false,true]){
+    const list=shot({live:{skins}},phone),all=new Sheets(kit,new Space(phone?tall:wide),list,64),own=list.map(o=>all.group.children.find(m=>m.renderOrder===o.order).material.uniforms)
+    const [wall,...pair]=[0,1,2].map(i=>own[i]),old=[0,0]
+    for(let t=20;t<23;t+=1/60){
+      all.set({t,fur:0,from:300,pencil:0,closed:0,show:true})
+      const now=pair.map(u=>u.far.value<wall.far.value?u.grown.value:0)
+      assert.equal(now[0],now[1],'only one of them at '+t.toFixed(2))
+      now.forEach((k,i)=>{assert.ok(k>=old[i]&&k-old[i]<.08,(phone?'upright':'wide')+', it steps from '+old[i].toFixed(2)+' to '+k.toFixed(2)+' at '+t.toFixed(2));old[i]=k})
+    }
+    assert.deepEqual(old,[1,1]);all.dispose()
+  }
+})
 test('the gold strands pass through every point marked on every print',()=>{
   const [l,t,w,h]=study.crop
   for(let i=0;i<count;i++)study.marks[(study.prints[i]-study.first)/study.step].forEach(([x,y],j)=>{

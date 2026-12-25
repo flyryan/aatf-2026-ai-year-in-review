@@ -1,4 +1,4 @@
-import {Group,Matrix4,NoColorSpace,Object3D,Vector3,type Texture} from 'three'
+import {Group,Matrix4,NoColorSpace,Object3D,Vector3,type BufferGeometry,type Mesh,type ShaderMaterial,type Texture} from 'three'
 import type {Frame,Make,Point,Step,View} from '../station.ts'
 import {mix,sat,smooth} from '../../stage/math.ts'
 import {last} from '../landing/macro.ts'
@@ -66,6 +66,8 @@ class Room{
   private readonly S=new Matrix4()
   private readonly pin:Vector3
   private readonly fine:number
+  // Where the light of its tip is.
+  readonly spark=new Vector3()
   // How long the line is where it goes past the painting on its way back.
   private rest=0
   private all=0
@@ -198,10 +200,10 @@ class Room{
     const gold=smooth(7.2,14.5,t)*.96
     l.set(end,-wet,gold,1);l.root.visible=end>0;this.ink!.set(end+wet,0,gold,1);this.ink!.root.visible=o>0
     if(end>0&&end<l.length-.05){
-      // The dark panes mirror its light. While the tip runs past beside us, outside of the
-      // picture, a red ball would hang in the glass and nobody could say where it is from.
+      // It lights the floor before it. While the tip runs past beside us, outside of the
+      // picture, nobody could say where that light is from.
       const tip=l.at(end),glow=smooth(.4,1.3,o)*inside(v,f.w/f.h,tip)
-      if(glow>0)kit.lights.spark(tip.add(new Vector3(0,.05,0)),[1.6*glow,.18*glow,.07*glow],mix(.3,1.1,smooth(.5,2,o)))
+      if(glow>0)kit.lights.spark(this.spark.copy(tip).setY(tip.y+.05),[1.6*glow,.18*glow,.07*glow],mix(.3,1.1,smooth(.5,2,o)))
     }
     // Glass.
     const open=smooth(when.open,when.opened,t),thick=mix(.004,.027,smooth(3.6,5.6,early)),edge=mix(.0,.55,smooth(2.6,5,early))+.35*open
@@ -218,6 +220,9 @@ class Room{
 }
 export const make:Make=kit=>{
   const group=new Group(),panes:Pane[]=[],loaded:Texture[]=[]
+  // The small lights that the panes mirror: all but the tip of the line. Its image would
+  // run over the pictures and their words as a red ball.
+  const {lampAt,lampInk}=kit.lights.uniforms,mirrored={value:lampInk.value},none=new Vector3()
   let room:Room|undefined,months=new Group()
   // Which of the two pictures of the room is needed. A turned phone gets the other.
   const kinds=()=>kit.air.size.value.x<kit.air.size.value.y
@@ -249,7 +254,7 @@ export const make:Make=kit=>{
       yield* load(phone)
       for(let i=0;i<12;i++){
         const map=yield* kit.texture('ending/open/m'+String(i+1).padStart(2,'0')+'.webp');loaded.push(map)
-        const p=pane(kit,{picture:map,w:3.2,h:1.8,height:1.75});panes.push(p);months.add(p.root);yield 'work'
+        const p=pane(kit,{picture:map,w:3.2,h:1.8,height:1.75});(p.panel.object as Mesh<BufferGeometry,ShaderMaterial>).material.uniforms.lampInk=mirrored;panes.push(p);months.add(p.root);yield 'work'
       }
       group.add(months);yield* build(phone,true)
     },
@@ -267,6 +272,7 @@ export const make:Make=kit=>{
         else (turning??=load(f.phone)).next()
       }
       room!.update(kit,f)
+      const {x,y,z}=room!.spark;mirrored.value=lampInk.value.map((ink,i)=>{const a=lampAt.value[i];return a.x===x&&a.y===y&&a.z===z?none:ink})
       const {t}=f
       panes.forEach((p,i)=>{
         const first=when.panes+i*.155,on=smooth(first,first+.6,t),flash=Math.exp(-Math.max(0,t-first-.35)*2.2)*on
