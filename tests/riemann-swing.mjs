@@ -5,6 +5,10 @@ import {rush,spread,clearSmear} from '../src/riemann/smear.ts'
 import {leaveCity,liftoff,streak} from '../src/november/finale/index.ts'
 import {flight} from '../src/november/finale/whirl.ts'
 import {view} from '../src/riemann/light.ts'
+import {Matrix4,PerspectiveCamera,Vector4} from 'three'
+import {align} from '../src/riemann/city.ts'
+import {flyby,road} from '../src/riemann/causeway.ts'
+import {Shutter,exposure,low} from '../src/riemann/shutter.ts'
 
 const shapes=[[1920,1080],[1440,1080],[1080,1920],[2340,1080]].map(s=>view(...s))
 const over=(a,b,step=1/60)=>Array.from({length:Math.round((b-a)/step)},(_,i)=>a+i*step)
@@ -101,3 +105,47 @@ test('Skunky is no part of the dive: the city is spread before he is drawn, and 
   }
   assert.equal(liftoff(272.23),1)
 }))
+
+test('Low above the road the lens opens and closes without a jump, and is shut before and after',()=>{
+  for(const t of [100,low[0],low[1],140])assert.equal(exposure(t),0)
+  for(const t of over(...low)){
+    assert.ok(exposure(t)>=0&&exposure(t)<=.066)
+    assert.ok(Math.abs(exposure(t+1/60)-exposure(t))<.0015)
+  }
+})
+
+test('Every point is spread along its own way while the lens is open: the road far, the city on the horizon not at all',()=>{
+  const shutter=new Shutter(null),{before,after,lens,water}=Object.fromEntries(Object.entries(shutter.scene.children[0].material.uniforms).map(([k,u])=>[k,u.value]))
+  let copies=0
+  const renderer={autoClear:true,copyFramebufferToTexture(){copies++},render(){assert.equal(this.autoClear,false)}}
+  for(const v of shapes)for(const t of [127,128,129.6,131,134]){
+    const camera=new PerspectiveCamera(63,1.77,.2,3400),g=flyby(t,v)
+    align(camera,v,g)
+    shutter.draw(renderer,camera,v,t,align)
+    const seen=new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+    const at=(m,p)=>{const q=new Vector4(...p,1).applyMatrix4(m);return [(q.x/q.w+1)/2*v.w,(1-q.y/q.w)/2*v.h,q.z/q.w]}
+    const way=point=>{
+      const [x,y,z]=at(seen,point),p=[2*x/v.w-1,1-2*y/v.h,z]
+      const [from,to]=[before,after].map(m=>at(m,p))
+      // Both ends lie where the flight itself sees the point at that moment.
+      for(const [end,s] of [[from,-1],[to,1]]){
+        const [X,Y]=flyby(t+s*exposure(t)/2,v).pixel(point)
+        assert.ok(Math.hypot(end[0]-X,end[1]-Y)<.05,`${v.w} ${t}`)
+      }
+      const away=1/(lens.x-lens.y*z),real=g.world(point).z
+      assert.ok(Math.abs(away/real-1)<1e-3)
+      return [to[0]-from[0],to[1]-from[1]]
+    }
+    const stone=way(road(g.center+14)),spire=way([0,300,-1740])
+    // What the turning camera does to the horizon is taken away again.
+    const p=at(seen,[0,300,-1740]),q=[2*p[0]/v.w-1,1-2*p[1]/v.h,1]
+    const [a,b]=[before,after].map(m=>at(m,q))
+    assert.ok(Math.hypot(spire[0]-(b[0]-a[0]),spire[1]-(b[1]-a[1]))*v.q<2,`${v.w} ${t}`)
+    assert.ok(Math.hypot(...stone)>.02*v.h,`${v.w} ${t}`)
+    // The water is where the height above it is nothing.
+    const [x,y,z]=at(seen,[30,0,-g.center-200])
+    assert.ok(Math.abs(-(water.x*(2*x/v.w-1)+water.y*(1-2*y/v.h)+water.w)/water.z-z)<1e-9)
+  }
+  assert.equal(copies,20)
+  assert.equal(renderer.autoClear,true)
+})

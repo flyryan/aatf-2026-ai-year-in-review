@@ -10,7 +10,8 @@ test('The Riemann city hands over the shaders of all its passes, one a step',()=
   world.add(solid,new Mesh(new BoxGeometry(),new ShaderMaterial()))
   const sky=new Scene();sky.add(new Mesh(new BoxGeometry(),new ShaderMaterial()),new Mesh(new BoxGeometry(),new ShaderMaterial()))
   let target=null
-  const city={world,solid,weather:{scene:sky,contour:new ShaderMaterial(),depths:'depths'},shade:new ShaderMaterial(),camera:new PerspectiveCamera(),mirror:'mirror',sundial:'sundial',renderer:{
+  const lens=new Scene();lens.add(new Mesh(new BoxGeometry(),new ShaderMaterial()))
+  const city={world,solid,shutter:{scene:lens},weather:{scene:sky,contour:new ShaderMaterial(),depths:'depths'},shade:new ShaderMaterial(),camera:new PerspectiveCamera(),mirror:'mirror',sundial:'sundial',renderer:{
     capabilities:{getMaxAnisotropy(){}},info:{programs},getContext:()=>({isContextLost:()=>false}),setRenderTarget(to){target=to},render(){log.push('draw '+(target??'picture'))},
     compile(part){
       const key=part.material.id+' '+target
@@ -20,8 +21,8 @@ test('The Riemann city hands over the shaders of all its passes, one a step',()=
   }}
   let before=0
   for(const _ of Airborne.prototype.warm.call(city)){assert.ok(log.length-before<2);before=log.length}
-  assert.deepEqual(log,[...Array(2).fill('compile picture'),...Array(2).fill('compile mirror'),'compile sundial','compile depths',...Array(2).fill('compile picture'),...Array(8).fill('program'),
-    ...Array(2).fill('draw picture'),...Array(2).fill('draw mirror'),'draw sundial','draw depths',...Array(2).fill('draw picture')])
+  assert.deepEqual(log,[...Array(2).fill('compile picture'),...Array(2).fill('compile mirror'),'compile sundial','compile depths',...Array(3).fill('compile picture'),...Array(9).fill('program'),
+    ...Array(2).fill('draw picture'),...Array(2).fill('draw mirror'),'draw sundial','draw depths',...Array(3).fill('draw picture')])
   assert.equal(solid.parent,world)
 })
 

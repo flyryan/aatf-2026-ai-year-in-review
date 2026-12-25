@@ -41,12 +41,17 @@ float shadow(vec3 p){
   float m=max(abs(uv.x-.5),abs(uv.y-.5));
   if(m>.5)return 0.;
   float d=uv.z-.00047;
+  // Close to the lens one texel is many pixels wide. The weights follow the
+  // point across it, so the edge of the shade is a curve and not a staircase.
+  vec2 at=uv.xy*2048.,middle=floor(at)+.5,f=at-middle;
+  vec3 a=vec3(.5*(.5-f.x)*(.5-f.x),.75-f.x*f.x,.5*(.5+f.x)*(.5+f.x));
+  vec3 b=vec3(.5*(.5-f.y)*(.5-f.y),.75-f.y*f.y,.5*(.5+f.y)*(.5+f.y));
   float n=0.;
-  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
-    float z=texture2D(penumbra,uv.xy+.000486*vec2(float(i),float(j))).r;
-    n+=smoothstep(.00012,.0026,d-z);
+  for(int i=0;i<3;i++)for(int j=0;j<3;j++){
+    float z=texture2D(penumbra,(middle+vec2(float(i-1),float(j-1)))/2048.).r;
+    n+=a[i]*b[j]*smoothstep(.00012,.0026,d-z);
   }
-  return n*(1.-smoothstep(.397,.5,m))/9.;
+  return n*(1.-smoothstep(.397,.5,m));
 }
 `
 // All pigment, haze and caustics here are in display space, as in the

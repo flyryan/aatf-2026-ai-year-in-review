@@ -9,6 +9,7 @@ import {shadowVertex,shadowFragment,landscapeVertex,landscape,heavensVertex,heav
 import {paperCity} from './paperCity.ts'
 import {bank,clouds,misty} from './mist.ts'
 import {Weather} from './weather.ts'
+import {Shutter,low} from './shutter.ts'
 
 export function numerals(){
   const N=216,c=sheet(N*5,N*4)
@@ -72,6 +73,7 @@ export class Airborne{
   private solid:T.Mesh<T.BufferGeometry,T.ShaderMaterial>
   private sky:T.Mesh<T.PlaneGeometry,T.ShaderMaterial>
   private weather:Weather
+  private shutter:Shutter
   private textures:T.Texture[]
   private clock={value:105}
   private sun={value:new T.Vector3()}
@@ -88,6 +90,7 @@ export class Airborne{
     const common={t:this.clock,mirrored:this.inverted,solar:this.sun,penumbra:{value:this.sundial.depthTexture}}
     const skins={islands:{value:textures[4]},trees:{value:textures[6]},rock:{value:textures[7]}}
     this.weather=new Weather(textures[8],this.camera,this.clock,skins)
+    this.shutter=new Shutter(this.weather.depths.depthTexture!)
     this.shade=new T.ShaderMaterial({
       uniforms:skins,
       vertexShader:shadowVertex,fragmentShader:shadowFragment,side:T.DoubleSide
@@ -113,6 +116,7 @@ export class Airborne{
   compile(){
     this.renderer.compile(this.world,this.camera)
     this.renderer.compile(this.weather.scene,this.camera)
+    this.renderer.compile(this.shutter.scene,this.camera)
   }
   *upload():Generator<Step>{
     for(const mat of this.textures){
@@ -120,14 +124,14 @@ export class Airborne{
       this.renderer.initTexture(mat)
     }
   }
-  // The city, its reflection, its shadow, its depth and the clouds in it each
-  // have shaders of their own.
+  // The city, its reflection, its shadow, its depth, the clouds in it and the
+  // open shutter each have shaders of their own.
   *warm():Generator<Step>{
     const shadow=new T.Scene(),contour=new T.Scene()
     shadow.add(new T.Mesh(this.solid.geometry,this.shade))
     contour.add(new T.Mesh(this.solid.geometry,this.weather.contour))
     const views=[[this.world,this.camera],[this.world,this.camera,this.mirror],[shadow,this.camera,this.sundial],
-      [contour,this.camera,this.weather.depths],[this.weather.scene,this.camera]] as const
+      [contour,this.camera,this.weather.depths],[this.weather.scene,this.camera],[this.shutter.scene,this.camera]] as const
     yield* compile(this.renderer,views)
     yield* proof(this.renderer,views)
   }
@@ -139,6 +143,7 @@ export class Airborne{
     if(this.canvas.width!==width||this.canvas.height!==height){
       r.setSize(width,height,false)
       this.mirror.setSize(Math.ceil(width*.52),Math.ceil(height*.52))
+      this.shutter.resize(r,width,height)
     }
     this.clock.value=t
     this.sun.value.set(.114,.08+.116*ease(121,144,t),-1).normalize()
@@ -155,8 +160,8 @@ export class Airborne{
       outline(this.shade,this.sundial)
       this.shadeReady=true
     }
-    const cloudy=t>=misty
-    if(cloudy){
+    const cloudy=t>=misty,fast=t>low[0]&&t<low[1]
+    if(cloudy||fast){
       this.weather.frame(v,pose,width,height)
       outline(this.weather.contour,this.weather.depths)
     }
@@ -170,6 +175,7 @@ export class Airborne{
     this.inverted.value=0;this.returned.value=this.mirror.texture
     r.setRenderTarget(null)
     r.render(this.world,this.camera)
+    if(fast)this.shutter.draw(r,this.camera,v,t,align)
     if(cloudy){
       r.autoClear=false
       r.render(this.weather.scene,this.camera)
@@ -185,6 +191,7 @@ export class Airborne{
     for(const t of this.textures)t.dispose()
     this.shade.dispose();this.sundial.dispose()
     this.weather.dispose()
+    this.shutter.dispose()
     this.mirror.dispose()
     this.renderer.setSize(1,1,false)
     this.renderer.dispose()
