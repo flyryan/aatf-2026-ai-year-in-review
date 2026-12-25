@@ -17,7 +17,7 @@ import {bezel} from './framing.ts'
 import {afterglow,watch} from './clock.ts'
 import {laboratory} from './lab.ts'
 import {crossing} from './window.ts'
-import {factory} from './seam.ts'
+import {factory,recording} from './seam.ts'
 import {chip,prepareChip} from './silicon.ts'
 import {caption} from './captions.ts'
 
@@ -71,7 +71,8 @@ export class June{
     scene(at(3),[...train,a.watch])
     scene(at(4),[a.watch,a.workroom,a.cylinders])
     scene(at(5),[a.workroom,a.cylinders,a.bench,a.study])
-    scene(at(7),[a.study,a.floor,a.machine])
+    const sewing=[a.floor,a.machine,a['hand-left'],a['hand-left-shade'],a['hand-right'],a['hand-right-shade']]
+    scene(at(7),[a.study,...sewing])
     // The train continues behind the scoreboard, then stops at the
     // signal. Keep its two moving parts until the watch fills the shot.
     this.warm=ahead([
@@ -85,7 +86,7 @@ export class June{
       [joins[4][0],joins[5][2],a.workroom,a.cylinders],
       [joins[5][0],joins[6][2],a.bench],
       [joins[6][0],joins[7][2],a.study],
-      [joins[7][0],june.silicon,a.floor,a.machine],
+      [joins[7][0],june.silicon,...sewing],
       [joins[8][0],joins[8][2],p.skyline],
       [102.73,joins[9][2],a.study,p.head,p.tail],
       // July opens on them, 1.11 s long.
@@ -164,6 +165,7 @@ export class June{
     }
     falloff(c,w,h)
     caption(c,w,h,t,low)
+    if(shots[i][0]===factory)recording(c,w,h,skyline(t),low)
     c.restore()
   }
 }

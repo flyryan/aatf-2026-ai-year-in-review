@@ -52,7 +52,7 @@ export const news:Story[]=[
   {at:june.seam,day:'The Guardian  ·  June 24, 2026',quiet:true,
    lines:['Indian factories asked','garment workers to','film their hands for','robot training.'],
    follow:[4.95,'Workers at six factories got','no extra pay for the footage.'],
-   scene:'A camera records cloth passing under a sewing machine needle. A worker near Delhi told The Guardian that managers had not explained why they wanted recordings.'},
+   scene:'A camera on a worker’s forehead records her two hands as they guide red cloth under the needle of a sewing machine. A worker near Delhi told The Guardian that managers had not explained why they wanted recordings.'},
   {at:june.silicon,day:'Jalapeño  ·  June 24, 2026',
    lines:['AI helped engineers','shrink circuits for','OpenAI’s first chip.'],
    follow:[3.52,'Design took 9 months','instead of the usual 18–24.'],

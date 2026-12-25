@@ -302,7 +302,7 @@ Turn a brass globe in a dark room. Five countries light up in steady white, each
 
 > Indian factories asked garment workers to film their hands for robot training. Workers at six factories got no extra pay for the footage.
 
-Follow the gold thread under the needle. Show the cloth feeding forward through a camera viewfinder and credit The Guardian. *Leave only the room, the motor, the needle and the recorder. The room falls quiet after the last stitch. Rain against the window carries us outside.* [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)
+Follow the gold thread under the needle. Two hands guide the cloth, as the camera on the worker’s forehead sees them. They ride with the stitches, take a new grip in turn and smooth the seam at the end. Credit The Guardian. *Leave only the room, the motor, the needle and the recorder. The room falls quiet after the last stitch. Rain against the window carries us outside.* [Jun 24 · The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)
 
 **07:58–08:07** · 9 seconds
 

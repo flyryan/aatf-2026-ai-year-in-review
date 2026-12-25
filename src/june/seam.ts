@@ -4,6 +4,7 @@ import {rand} from '../stage/math.ts'
 import {dolly,lens,shot} from '../march/camera.ts'
 import {globeFrame} from './globe.ts'
 import {surround,wide} from './camera.ts'
+import {hands} from './hands.ts'
 import {cues,stitchAt,windowOffset} from './timing.ts'
 import type {JuneArt} from './art.ts'
 
@@ -87,9 +88,9 @@ function cloth(c:C,t:number,state:ReturnType<typeof sewingAt>){
   c.clip(new Path2D(shape))
   // Broad ridges give the fabric weight. The fine weave travels under
   // the needle and the sheen of the overhead lamp stays on the table.
-  const ridges=new Path2D('M-1031 243C-727 118 -671 76 -324 148C-498 137 -537 201 -728 199Q-946 205 -1031 243Z')
+  const ridges=new Path2D('M-1900 610C-1290 330 -731 63 -324 148C-498 137 -600 214 -871 318Q-1400 520 -1900 710Z')
   c.save();c.translate(.54*d,-.23*travel)
-  for(const offset of [0,263,433]){
+  for(const offset of [175,330,480]){
     c.save();c.translate(-.62*offset,offset)
     paint(c,ridges,tint(c,0,74,0,265,'#c5947110','#fd98640d','#ffb38150','#66351d12'))
     c.translate(0,51);paint(c,ridges,'#38131156');c.restore()
@@ -185,16 +186,49 @@ export function handwheelFrame(w:number,h:number,t:number){
   return shot(w,h,795,230,f.width*109/213,(694-f.left)/f.width,(274-f.top)*w/(f.width*h))
 }
 
-export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
-  if(low)t=t<73.06?71.93:74.94
-  const s=sewingAt(t)
-  const rec=ease(72.52,73.19,t)
+// The view comes to rest on the two hands. A wide picture looks a little lower
+// than an upright one, which shows the cloth down to the sleeves anyway.
+export function sewingFrame(w:number,h:number,t:number,low=false){
   const closer=ease(68.2,75.67,t)-.28*ease(76,79.2,t)
-  const k=1-.264*closer
-  const end=wide(w,h,451-81*closer,392+57*closer,1560*k,1073*k,.693,.522)
+  const upright=w/h<1.12,k=1-(upright?.17:.1)*closer
+  // The squarer a picture, the less room the headline leaves beside it.
+  const square=upright?0:Math.max(0,Math.min(1,(1.7-w/h)/.36))
+  const lower=ease(68.2,73.4,t)-.28*ease(76,79.2,t)
+  const end=wide(w,h,451-(upright?112:131-5*square)*closer,392+(upright?57*closer:166*lower),(1560+130*square)*k,1073*k,.693,.522)
   const f=low||t>=69.71?end:dolly(handwheelFrame(w,h,t),end,795,230,ease(67.97,69.71,t))
   // Track right past the stationary machine as the window enters.
   if(!low)f.left+=.27*f.width*ease(78.82,80.58,t)
+  return f
+}
+// What the camera on her forehead records. Both hands stay inside its frame.
+export function finderFrame(w:number,h:number){
+  const small=w/h<1.12,wider=Math.min(1,(w/h-4/3)/(2.16-4/3))
+  return {left:w*(small?.045:Math.max(.408,.385+.06*wider)),top:h*(small?.415:.085),right:w*.968,bottom:h*(small?.91:.95)}
+}
+const stillAt=(t:number)=>t<cues.tally?71.93:74.94
+// The recording ends with the seam, as she pulls the cloth out.
+const recorded=(t:number)=>windowed(t,cues.tally-.022,cues.tally+.06,77.3,77.6)
+// The corners and the red light go over the headline's dark ground.
+export function recording(c:C,w:number,h:number,t:number,low:boolean){
+  const active=recorded(low?stillAt(t):t)
+  if(active<=0)return
+  const {left,top,right,bottom}=finderFrame(w,h),m=Math.min(w,h),n=.085*m
+  c.save();c.globalAlpha*=active
+  let d=''
+  for(const [x,sx] of [[left,1],[right,-1]])for(const [y,sy] of [[top,1],[bottom,-1]])d+='M'+x+' '+(y+sy*n)+'V'+y+'H'+(x+sx*n)
+  paint(c,d,null,m*.0118,'#0d121696')
+  paint(c,d,null,m*.0062,'#fff9df')
+  const size=.041*m,x=left+.047*m,y=top+.063*m
+  oval(c,x+.36*size,y-.36*size,.38*size,.38*size,'#f1483b',0,.07*size,'#63271e')
+  type(c,'REC',x+1.08*size+.04*size,y+.04*size,size,'#0d1216b0','600 Jet')
+  type(c,'REC',x+1.08*size,y,size,'#fff6e3','600 Jet')
+  c.restore()
+}
+
+export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
+  if(low)t=stillAt(t)
+  const s=sewingAt(t)
+  const rec=ease(72.52,73.19,t),f=sewingFrame(w,h,t,low)
   c.save();lens(c,f)
   surround(c,a.floor,f,-1041,-565,3185,1365,'#131e25','#202328')
   c.fillStyle='#11202d41';c.fillRect(f.left-1,f.top-2,f.width+3,f.width*h/w+3)
@@ -203,25 +237,18 @@ export function factory(c:C,w:number,h:number,t:number,low:boolean,a:JuneArt){
   wheel(c,s.turn)
   cotton(c,s.turn)
   cloth(c,t,s)
+  hands(c,t,s,a)
   presser(c,t,s)
   // Neutral fluorescent light. The workroom stays subdued when the
   // recording indicator comes on.
   c.fillStyle='rgba(21,36,46,'+(.12+.10*rec)+')';c.fillRect(f.left-1,f.top-1,f.width+2,f.width*h/w+2)
   c.restore()
-  const active=windowed(t,cues.tally-.022,cues.tally+.06,78.53,78.89)
+  const active=recorded(t)
   if(active>0){
+    const {left,top,right,bottom}=finderFrame(w,h),outside=new Path2D()
+    outside.rect(0,0,w,h);outside.rect(left,top,right-left,bottom-top)
     c.save();c.globalAlpha=active
-    const small=w/h<1.12,m=Math.min(w,h)
-    const left=w*(small?.06:.469),top=h*(small?.422:.136),right=w*.947,bot=h*(small?.836:.862)
-    for(const x of [left,right])for(const y of [top,bot]){
-      c.save();c.translate(x,y);c.scale(x===left?1:-1,y===top?1:-1)
-      paint(c,'M0 '+(m*.04)+'V0H'+m*.04,null,m*.005,'#16181779')
-      paint(c,'M0 '+(m*.04)+'V0H'+m*.04,null,m*.0024,'#fff9dfe0')
-      c.restore()
-    }
-    const r=m*(small?.0147:.0108)
-    oval(c,left+2.78*r,top+3.2*r,r,r,'#f1483b',0,r*.175,'#63271e')
-    type(c,'REC',left+4.46*r,top+4.2*r,r*2.93,'#fff6e3','600 Jet')
+    c.fillStyle='#06101a57';c.fill(outside,'evenodd')
     c.restore()
   }
 }
