@@ -6,7 +6,7 @@ beside this file: the same desk with nothing on it, painted by Nano Banana 3 fro
 empty-keys.webp (receipt in usage.json, with the request). Writes sit, plate,
 monitor and keys to public/ending/snow/. Units are those of the film's drawing,
 1000 to the width of the painting."""
-import subprocess,tempfile
+import json,subprocess,tempfile
 from pathlib import Path
 import cv2,numpy as np
 from PIL import Image
@@ -114,7 +114,11 @@ tn=np.where((g<.5)[...,None],c0+(c1-c0)*(g*2)[...,None],c1+(c2-c1)*(g*2-1)[...,N
 ext=ext*(1-tn[...,3:])+tn[...,:3]*tn[...,3:]; ext+=np.random.default_rng(5).normal(0,1.2,ext.shape[:2])[...,None]
 full=np.concatenate([ext,full],1)
 Image.fromarray(np.clip(full,0,255).astype(np.uint8)).save(T+'plate.png')
-webp('plate.png','plate.webp',84,'-resize','1690x')
+subprocess.run(['magick',T+'plate.png','-resize','1690x',T+'plate-small.png'],check=True)
+# The lamp's lever: a small patch, as in the film's other paintings of it (tools/lamp.mjs).
+small=Image.open(T+'plate-small.png').convert('RGB'); lever=Image.open(R+'art/lamp/ending-snow-plate.png')
+small.paste(lever,tuple(json.load(open(R+'art/lamp/places.json'))['ending-snow-plate']['at']),lever); small.save(T+'plate-small.png')
+webp('plate-small.png','plate.webp',84)
 
 # Contact shadows of monitor and keyboard, taken from the film's own painting,
 # laid under the two cut-outs.

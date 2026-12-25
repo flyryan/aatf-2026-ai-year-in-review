@@ -3,6 +3,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
+import {withLever} from './lamp.mjs'
 
 const studies=['inbetweens']
 const comps=['allegro','andante','vivace']
@@ -26,7 +27,8 @@ for(const slug of [...studies,...comps,...sets,...cels]){
   const proof=comps.includes(slug)
   if(cels.includes(slug)!==alpha)throw Error('Unexpected background on '+id)
   const dst=proof?'art/september/'+id+'.webp':'public/september/'+slug+'.webp'
-  const layer=sharp(bytes).resize({width:proof?1000:spec.width,withoutEnlargement:true})
+  const painting=sharp(bytes).resize({width:proof?1000:spec.width,withoutEnlargement:true})
+  const layer=proof?painting:await withLever(painting,id)
   // The web player can fetch one of two encodings. Make both from the
   // signed-off master, at matching dimensions. The offline film stays WebP.
   await layer.clone().webp({quality:alpha?94:89,alphaQuality:100,effort:5}).toFile(dst)

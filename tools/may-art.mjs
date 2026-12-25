@@ -3,6 +3,7 @@ import sharp from 'sharp'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {matte} from './character-matte.mjs'
+import {withLever} from './lamp.mjs'
 const studies=['paper','ledger','fold','colossus','winter','typing','keys','compass','hinge','return','funding','workflows',
   'wire','range','parallel','atlas','editions']
 const sets=['long-desk','workbench','portrait-bench','memphis','hall','print','empty-keys','typing-room','nightdesk','astronomy']
@@ -63,7 +64,7 @@ for(const slug of [...studies,...inserts,...sets,...parts,...retired]){
       {input:wall,left:0,top:0},{input:frame,raw:{width:2048,height:1152,channels:4},left:0,top:528}])
   }else pipeline=pipeline.resize({width:spec.width,withoutEnlargement:true})
   const quality=slug==='typing-room'||slug==='empty-keys'?94:parts.includes(slug)?92:89
-  await pipeline.webp({quality,alphaQuality:100,effort:5}).toFile(path)
+  await (await withLever(pipeline,'may-'+alias)).webp({quality,alphaQuality:100,effort:5}).toFile(path)
 }
 const totalUSD=Number(masters.reduce((s,m)=>s+m.costUSD,0).toFixed(8))
 await writeFile('art/may/usage.json',JSON.stringify({totalUSD,masters},null,2)+'\n')
