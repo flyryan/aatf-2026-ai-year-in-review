@@ -140,11 +140,13 @@ type Rail={i:number,side:number,from:number,tip:number}
 function ahead(f:Frame,t:number){
   const list:Rail[]=[]
   for(let i=-6;i<=13;i++){
-    const x=trackAt(i),z=frontAt(x,t),tip=tipAt(i,t)
-    if(depth(x,tip)<9||depth(x,z)>120)continue
+    // Nearer than nine metres is below the picture. A rail ends there until
+    // the finished track has come all the way.
+    const x=trackAt(i),z=frontAt(x,t),tip=Math.max(tipAt(i,t),(9-x*S)/K)
+    if(z+2.6<=tip||depth(x,z)>120)continue
     for(const side of [-1,1]){
-      const m=brassAt(i,side,tip),from=z+2.6
-      if(project(m,0,tip)[0]>f.left-60&&project(m,0,from)[0]<f.left+f.width+60)list.push({i,side,from,tip})
+      const from=z+2.6,ends=[tip,from].map(z=>project(brassAt(i,side,z),0,z)[0])
+      if(Math.max(...ends)>f.left-60&&Math.min(...ends)<f.left+f.width+60)list.push({i,side,from,tip})
     }
   }
   return list
