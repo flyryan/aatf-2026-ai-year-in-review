@@ -16,6 +16,7 @@ import { pathToFileURL } from 'node:url'
 import { assets } from '../src/overture/paint.ts'
 import { served } from './film-files.mjs'
 import { filmType } from '../worker/paths.mjs'
+import { edgeAssets } from './edge-assets.mjs'
 
 const editions=['opening','january','february','march','april','may','june','july','august','september','october','november','december']
 const cut=editions.findLast(k=>process.argv.includes('--'+k))||'opening'
@@ -248,4 +249,5 @@ if(site!=='working/overture/site'){
     assets:{...assets,directory:'./site',run_worker_first:['/audio/*',...Object.keys(videos)]}}
   writeFileSync(join(dirname(site),'wrangler.preview.jsonc'),JSON.stringify(preview,null,2)+'\n')
 }
+else edgeAssets(site)
 console.log(cut+' ready in '+site)
