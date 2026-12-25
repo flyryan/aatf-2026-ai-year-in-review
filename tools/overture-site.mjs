@@ -135,6 +135,8 @@ if(runsOn)for(const file of carried(last)){
 if(included.includes('october'))for(const name of typefaces)copy('public','fonts/'+name+'.woff2')
 const licenses=['node_modules/three/LICENSE',...['work','jetbrains',...(included.includes('october')?typefaces:[])].map(name=>'public/fonts/'+name+'.txt')].map(file=>readFileSync(file,'utf8'))
 if(included.includes('november'))licenses.push(credit(included.includes('december')))
+// It unpacks the closing's files in browsers that can't. three.js brings it along, and @types/three its license.
+if(included.includes('december'))licenses.push('fflate\n'+readFileSync('node_modules/fflate/LICENSE','utf8'))
 writeFileSync(dest('licenses.txt'),licenses.join('\n'))
 
 // The host serves byte ranges from the same fast-start M4A as the local

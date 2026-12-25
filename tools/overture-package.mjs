@@ -79,6 +79,8 @@ const style=read(css[1]).replace(/url\(["']?(?:\.\.\/|\/)(fonts\/[\w.-]+)["']?\)
 const main=read(js[1]).replace(/<\/script/gi,'<\\/script')
 const license=['node_modules/three/LICENSE',...['work','jetbrains',...(['october','november','december'].includes(latest)?typefaces:[])].map(n=>'public/fonts/'+n+'.txt')].map(n=>readFileSync(n,'utf8'))
 if(latest==='november'||latest==='december')license.push(credit(latest==='december'))
+// It unpacks the closing's files in browsers that can't. three.js brings it along, and @types/three its license.
+if(latest==='december')license.push('fflate\n'+readFileSync('node_modules/fflate/LICENSE','utf8'))
 const doc=html.replace(js[0],'').replace(css[0],()=>'<style>'+style+'</style>')
   .replace(/\.\/(brand\/[\w.-]+)/g,(_,path)=>inline(path))
   .replace('</body>',()=>'<script>window.overtureFiles='+JSON.stringify(files)+'</script>\n<script type="module">'+main+'</script>\n</body>')

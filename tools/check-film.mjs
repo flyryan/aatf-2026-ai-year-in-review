@@ -30,6 +30,7 @@ if(november){
   const manifest=JSON.parse(source.match(/<meta name="film-cels" content='([^']+)'/)?.[1])
   for(const file of await novemberMedia(true))assert.ok(manifest[file]?.[1]>0,'Missing '+file)
   assert.ok(readFileSync(site+'/licenses.txt','utf8').includes(credit(!!december)))
+  if(december)assert.match(readFileSync(site+'/licenses.txt','utf8'),/fflate[\s\S]*Arjun Barrett/)
   if(december){
     const {paintings,latest,strips,spares,listens,pages}=await import('../src/december/media.ts')
     const required=[...[...paintings.map(k=>'december/'+k),...latest].flatMap(k=>['webp','avif'].map(ext=>k+'.'+ext)),
