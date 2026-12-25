@@ -83,12 +83,14 @@ def assembly(folder):
         *cmd,'-sseof','-2','-i',str(pre),'-f','f32le','-'
     ]),dtype='<f4').reshape(-1,2)
     assert np.array_equal(carry[:len(last)-2560],last[:-2560])
-    join(-splice,carry,0,lambda t:ramp(t,7.62,6.01))
+    # November's players bring the band to the downbeat at 6.4 and ring out under it.
+    join(-splice,carry,0,lambda t:ramp(t,7.98,6.7))
     join(4*bar-bar,take('Rise'),[
         (4.8,3.56),(6.38,3.41),(7.68,4.49),(12.8,4),(19.39,5.18),
         (27.2,4.89),(38.4,5.28),(41.6,4.02),(48.47,4.21),(53.2,4.4),
         (59.2,4.61),(64,4.84),(65.6,3.3)
-    ],lambda t:ramp(t,at['astra'],at['astra']-.15))
+    ],lambda t:ramp(t,at['astra'],at['astra']-.15)*gain(1.2*ramp(t,12.2,7.4)*ramp(t,4.9,6.2)))
+    join(0,take('Arrive'),3.8,lambda t:ramp(t,15.9,14.9))
     join(0,take('Workshop'),[(0,3.35),(5,3.32),(6.7,2.95),(11.6,3.72),(19,3.84),
         (27,3.07),(32,2.79),(38,2.98),(50.13,2.16),(55.2,2.59),(61.2,1.26),(65.2,1.65)])
 

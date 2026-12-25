@@ -142,7 +142,9 @@ def dub(sound, picture):
     assert len(first)==n and len(last)==m
     assert sound.shape == ((stage["duration"]+2+tail)*sr, 2)
     first = master(first, sound[:n])
-    last = master(last, sound[city*sr:])
+    # The fader of the first print. The crossing into December is longer and
+    # louder, and measuring it again would move everything before it.
+    last = limit(last+sound[city*sr:], .4)
     assert len(last)==m
     # Preserve the original short cut as the reference for the extra
     # city measures. The new handoff replaces the last pickup in extend.

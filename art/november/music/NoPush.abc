@@ -26,6 +26,8 @@ K:D
 % 32. Nine pizzicati from the centre around the box. One date holds back.
 "Dadd9"F3A d2e2|"D7/C"f4 d3A|"G/B"B3d g4|"Bm7"f4 e2d2|
 "Em9"B3G E2F2|"Gmaj7"G4 B2d2|
-% 38. Begin an eight-bar phrase. December opens in the middle of it.
-"Dadd9"d3e f2a2|"A/C#"d'2 c'2 a2 e2|"Bm7"f3e d2B2|"G/A"g4 a4-|
-"Aadd9"a2 e2 c2 A2|"Gmaj7"b3a g2d2|"D/F#"f3d A2F2|"Em9"G2 B2 e4|
+% 38. Begin an eight-bar phrase.
+"Dadd9"d3e f2a2|"A/C#"d'2 c'2 a2 e2|"Bm7"f3e d2B2|"G/A"g4 a4|
+% 42. December opens in the middle of it. The violins hold their A. The horns
+% and cellos sing this line, the five notes on A and then on D.
+"Aadd9"A,3B, C2E2|"G"A6 G2|"D/F#"D3E F2A2|"A7sus"B2 A2 G4|
