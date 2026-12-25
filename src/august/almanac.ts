@@ -2,7 +2,7 @@ import {type C,type Point,TAU,type,paint,oval,tint,pulse,ease,mix,spot} from '..
 import ink from '../../art/august/ink.json' with {type:'json'}
 import {rand,sat} from '../stage/math.ts'
 import {cues,leaves,spokenBound} from './timing.ts'
-import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,mint,plane,plate,view,zoom} from './stage.ts'
+import {type Shot,alpha,amber,at,cream,edge,filament,flare,lens,mint,plane,plate,portrait,view,zoom} from './stage.ts'
 
 const sockets:Point[]=[[715.4,210.7],[740.4,204.6],[766.1,197.3],[793.7,188.9]]
 const stock=plane([675,239.6],[846,197.1],[845.5,456],[651,437])
@@ -63,10 +63,12 @@ export function releasePaper(){cache.clear()}
 
 // Roll the free edge over a cylinder. The distance around the fold
 // comes out of the flat sheet. The back is blank and covers the ink.
-export function leafAt(turn:number){
+// On an upright picture the words stand right above the calendar. There a leaf
+// curls only halfway and tears off to the right, below them.
+export function leafAt(turn:number,aside=false){
   const radius=.13
-  const arc=Math.PI*radius,fold=1-(1+arc)*ease(0,.85,turn)
-  const release=ease(.54,1,turn)
+  const arc=Math.PI*radius,fold=1-(aside?.62*ease(0,.7,turn):(1+arc)*ease(0,.85,turn))
+  const release=ease(aside?.36:.54,1,turn)
   const edge=Math.max(0,Math.min(1,fold+arc/2))
   function bend(v:number):Point{
     const a=Math.PI*sat((v-fold)/arc)
@@ -77,13 +79,14 @@ export function leafAt(turn:number){
   const map:Surface=(u,v)=>{
     const [d,z]=bend(v)
     const [x,y]=stock(u,d-top)
+    if(aside)return [x-(z-z0)*171+release*(245+v*26),y-(z-z0)*63+release*(8+u*22)]
     return [x-(z-z0)*171-release*(121+v*71),y-(z-z0)*63-release*(72+u*103)]
   }
   return {edge,map:turn?map:stock}
 }
 
-function sheetAt(c:C,index:number,turn:number){
-  const {edge,map}=leafAt(turn)
+function sheetAt(c:C,index:number,turn:number,aside=false){
+  const {edge,map}=leafAt(turn,aside)
   function section(from:number,to:number){
     const p=new Path2D()
     const count=turn?36:1
@@ -105,7 +108,7 @@ function sheetAt(c:C,index:number,turn:number){
     if(turn){
       const [x,y]=map(.5,edge)
       c.fillStyle=tint(c,x,y-40,x,y,'#60351a00','#8a573b23','#5a2b1655')
-      c.fillRect(380,-280,550,800)
+      c.fillRect(380,-280,820,800)
     }
     c.restore()
   }
@@ -116,7 +119,7 @@ function sheetAt(c:C,index:number,turn:number){
   }
 }
 
-function calendarCam(w:number,h:number,t:number){
+export function calendarCam(w:number,h:number,t:number){
   const inHall=ease(11.16,13.77,t),out=ease(18.92,21.27,t)
   const f=view(w,h,747,313,751,362,.698,.509,.632)
   return zoom(f,753,320,.86+.18*inHall+.099*ease(13.6,19.1,t),w*((1-inHall)*.12-out*.487))
@@ -139,7 +142,7 @@ export const almanac:Shot=(c,w,h,t,a,low)=>{
   if(!low){
     for(let i=n-1;i>=Math.max(0,n-2);i--){
       const roll=sat((t-leaves[i])/.41)
-      alpha(c,1-ease(.72,.99,roll),()=>sheetAt(c,i,roll))
+      alpha(c,1-ease(.72,.99,roll),()=>sheetAt(c,i,roll,portrait(w,h)))
     }
     if(n===leaves.length)flare(c,803,403,72,cream,.68*pulse(t,18.08,.28))
   }

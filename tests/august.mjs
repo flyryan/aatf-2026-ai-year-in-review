@@ -14,7 +14,7 @@ import {watchFlight} from '../src/august/traveller.ts'
 import {sketch,stars} from '../src/august/triangles.ts'
 import {signs,signTime,words} from '../src/august/timing.ts'
 import {rail,sails} from '../src/august/causeway.ts'
-import {leafAt} from '../src/august/almanac.ts'
+import {calendarCam,leafAt} from '../src/august/almanac.ts'
 import {shot} from '../src/march/camera.ts'
 import {at,bottom} from '../src/june/camera.ts'
 import {cabinCamera,interior,intoCabin,projection,screenCamera,skyline,through} from '../src/august/passage.ts'
@@ -366,4 +366,38 @@ test('August artwork preserves the resolution of each source layer in the stream
     streamed+=statSync(alt).size
   }
   assert.ok(streamed<.75*original)
+})
+
+test('The forecast leads out of the eye over open sea, clear of the words and of Skunky',async()=>{
+  // The passenger's drawings are made as soon as his file is read.
+  globalThis.Path2D??=class{constructor(){return new Proxy(this,{get:()=>()=>{}})}}
+  const {camera,gone,route}=await import('../src/august/orbit.ts')
+  assert.deepEqual(route(0),[630,266])
+  // Each day is about as long as the last and lies farther from the storm.
+  const days=[0,1,2,3].map(i=>route(i/3)),steps=days.slice(1).map((p,i)=>Math.hypot(p[0]-days[i][0],p[1]-days[i][1]))
+  assert.ok(Math.max(...steps)/Math.min(...steps)<1.12,steps.join())
+  for(let u=.02;u<=1;u+=.02)assert.ok(route(u)[0]<route(u-.02)[0])
+  for(const [w,h] of [[390,844],[720,1280],[768,1024],[1024,768],[1280,720],[1408,652]]){
+    const f=camera(w,h,cues.days[2]+.3),small=w/h<1.12,size=small?Math.min(.0565*w,.032*h):Math.min(.0288*w,.052*h)
+    const words=h*(small?.057:.1)+size*4.9
+    for(const [i,p] of days.entries()){
+      const [x,y]=at(f,...p),k=w/f.width,wide=i===3?118:84,tall=i===3?50:39
+      assert.ok(x>.1*w&&x+wide*k<.78*w,`${w}x${h} day ${i}: ${(x/w).toFixed(2)}`)
+      assert.ok(y>words&&y+tall*k<.86*h,`${w}x${h} day ${i}: ${(y/h).toFixed(2)}, words to ${(words/h).toFixed(2)}`)
+    }
+  }
+  assert.ok(gone<11.65)
+})
+
+test('A torn calendar leaf stays below the words of an upright picture',()=>{
+  for(const [w,h] of [[390,844],[720,1280],[768,1024],[900,900]]){
+    const size=Math.min(.0565*w,.032*h),words=h*.057+size*7.7
+    for(const t of [cues.flip,16,cues.stop+.4])for(let i=0;i<=20;i++){
+      const {map}=leafAt(i/20,true),f=calendarCam(w,h,t)
+      for(const u of [0,.5,1])for(let v=0;v<=1;v+=.05){
+        const y=at(f,...map(u,v))[1]
+        assert.ok(y>words,`${w}x${h}: ${(y/h).toFixed(3)} over ${(words/h).toFixed(3)} at turn ${i/20}`)
+      }
+    }
+  }
 })
