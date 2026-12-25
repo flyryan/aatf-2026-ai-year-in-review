@@ -3,7 +3,7 @@ import {type C,type Point,ease,mix,paint,pulse,spot,tint} from '../../overture/p
 import {sprite} from '../../october/people/stage.ts'
 import {travel} from '../../september/camera.ts'
 import {rand,sat} from '../../stage/math.ts'
-import {alpha,camera,dust,edge,flare,gold,ink,poly,room} from './stage.ts'
+import {alpha,camera,dust,edge,flare,gold,ink,room} from './stage.ts'
 import {elbow,joint,link} from './linkage.ts'
 import {type Project,belt,carrier,casting,face,finish,flat,floor,local,panel,solid,stationLens,tray,walkway} from './castings.ts'
 import {hits} from './timing.ts'
@@ -88,12 +88,15 @@ function actor(c:C,t:number,im:HTMLImageElement,p:Packing){
   c.restore()
 }
 
-function glass(c:C,t:number){
-  const k=.14+.05*Math.sin(3*t)
-  alpha(c,k,()=>{
+// Light from the tall windows, in the dust of the hall. It is steady and its
+// sides are soft.
+function glass(c:C){
+  alpha(c,.17,()=>{
     c.globalCompositeOperation='screen'
-    for(const x of [58,161,236]){
-      poly(c,[[x,172],[x+44,181],[x+583,524],[x+516,537]],tint(c,x,176,x+515,536,'#ffe8ab','#ffd99f00'))
+    for(const x of [80,183,258]){
+      c.save();c.translate(x+150,280);c.rotate(.605)
+      spot(c,0,0,330,30,'#ffe8ab','#ffe2a56e','#ffd99f00')
+      c.restore()
     }
   })
 }
@@ -165,7 +168,7 @@ export const factory:Shot=(c,w,h,t,a)=>{
   room(c,{...frame,top:frame.top+shift},a['auto-line'])
   weld(c,t,678,382,106)
   weld(c,t,844,369,75)
-  glass(c,t)
+  glass(c)
   c.translate(0,shift)
   walkway(c,lens)
   actor(c,t,a['people-apollo'],p)

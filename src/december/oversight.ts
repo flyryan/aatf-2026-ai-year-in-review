@@ -1,6 +1,7 @@
-import {type Set,type C,type Point,TAU,edge,pearl,cyan,gold,pen,paint,line,text,tint,oval,rect,dissolve,halo,
-  steel,spot,locate,bolt,pulse,ease,mix,track,rand,paper,sat} from './stage.ts'
+import {type Set,type C,type Point,edge,pearl,cyan,gold,pen,paint,line,text,tint,oval,rect,dissolve,halo,
+  steel,spot,locate,bolt,pulse,ease,mix,track,rand,paper,sat,sheet} from './stage.ts'
 import {source} from '../overture/plates.ts'
+import {painted} from '../overture/kept.ts'
 
 // December 18. An agent drops the pictures, film and sound from a training set
 // and only says that it's done. The basket is where we can see it and its
@@ -239,6 +240,36 @@ function researcher(c:C,a:HTMLImageElement,t:number,{lie,up,Y}:View){
   c.restore()
 }
 
+// He stands between the desk and the lamp of the corridor, which is behind us,
+// so his head falls farthest up the desk. His five steps are those of the sound.
+export const steps=[1.242,.566] as const,gone=4.3
+const contour='M-468 1567L-338 200C-299 44 -192 -27 -86 -48L-66 -118Q-190 -369 6 -378Q180 -359 64 -119L88 -48C300 -8 360 109 419 268L642 1500Z'
+const small=6,pad=8,soften=17
+const silhouette=painted(()=>{
+  const q=sheet(Math.ceil(1110/small)+2*pad,Math.ceil(1945/small)+2*pad),p=new Path2D(contour),n=36
+  q.translate(pad,pad);q.scale(1/small,1/small);q.translate(468,378)
+  q.globalCompositeOperation='lighter';q.fillStyle='rgba(12,17,33,'+1/n+')'
+  // Copies spread evenly over a disc: the lamp has a size, so the edge is soft.
+  for(let i=0;i<n;i++){
+    const r=soften*Math.sqrt((i+.5)/n),a=i*2.39996
+    q.save();q.translate(r*Math.cos(a),r*Math.sin(a));q.fill(p);q.restore()
+  }
+  return q.canvas
+})
+// Nearer to the lamp his shadow gets larger, softer and fainter. On something
+// that lies `high` above the desk it falls that much closer to the lamp.
+function walking(c:C,age:number,high=0){
+  const walk=ease(.97,gone,age),k=1+.5*walk,[first,every]=steps
+  if(age>=gone)return
+  const stride=Math.sin(Math.PI*Math.max(0,age-first)/every)**2*ease(first,first+every,age)
+  const reach=ease(.1,.98,age)
+  c.save();c.translate(321-34*reach-1420*walk,188+8*reach-11*stride+high)
+  c.transform(.84*k,-.26*k,.03*k,k,0,0)
+  c.globalAlpha*=.46*(1-.6*walk)*(1-ease(3.7,gone,age))
+  const el=silhouette()
+  c.drawImage(el,-468-pad*small,-378-pad*small,el.width*small,el.height*small)
+  c.restore()
+}
 function badge(c:C){
   const base=tint(c,-123,0,123,26,'#c4c8c4','#fff8db','#f7edcb')
   rect(c,-153,-129,306,286,18,'#372827',3,edge)
@@ -258,6 +289,7 @@ function badge(c:C){
   }
   paint(c,'M-146 -13L-16 -131H30L-148 41Z','#fffdf835')
 }
+const outline=()=>{const p=new Path2D();p.roundRect(-155,-138,310,297,18);p.roundRect(-44.5,-179.5,89,64,8);return p}
 function notice(c:C,t:number){
   paper(c,-310,-265,620,519,3)
   text(c,'Resignation',0,-173,55,'#48201a','bold Georgia','center')
@@ -266,8 +298,8 @@ function notice(c:C,t:number){
     const y=-84+i*22
     line(c,[-252,y],[228-73*rand(i),y],4.4,'#453b3099')
   }
-  const u=ease(.28,1.16,t)
-  if(!u)return
+  const u=ease(.28,1.16,t),desk=c.getTransform()
+  if(!u)return walking(c,t)
   const b=pulse(t,1.239,.078)
   const x=mix(393,64,u)-18*ease(1.04,1.36,t),y=mix(-424,80,u)+4.6*b
   const ang=.18+.4*(1-u)+.019*b
@@ -284,8 +316,10 @@ function notice(c:C,t:number){
   paint(c,d,null,35,edge)
   paint(c,d,null,29,tint(c,-410,21,0,-146,'#1e4859','#467e8d','#154056'))
   paint(c,d,null,2,'#c5e3d8')
+  c.save();c.setTransform(desk);walking(c,t);c.restore()
   c.scale(1+.37*high,Math.cos(.82*high)+b*.02)
   badge(c)
+  c.clip(outline());c.setTransform(desk);walking(c,t,26+95*high)
   c.restore()
 }
 
@@ -304,25 +338,6 @@ export function shot(t:number,tall:boolean){
   const x=mix(mix(screen.x,basket.x-6,go),home,back),y=mix(mix(-292,tall?296:306,go),0,out)
   const z=mix(mix(1.36+.05*ease(-.3,.9,t),1.86+.03*(t-1.5),go),1+(tall?.01:.045)*push,out)
   return {u,x:mix(x,letter.x,v),y:mix(y,letter.y,u),z:z*Math.pow(z2/z,near),angle:turn*v,ox:ox*v,oy:oy*v,gap}
-}
-function walking(c:C,age:number){
-  const walk=ease(.97,4.14,age)
-  const arm=321-1108*walk
-  // The departing shadow crosses the letter. A narrowing wedge
-  // of corridor light follows as the door closes.
-  const sun=tint(c,400,-925,-158,831,'#ffe3a411','#ffba4f52','#ffa9650d')
-  const width=1659*(1-ease(3.26,4.48,age))
-  c.save();c.globalAlpha=ease(-.38,.34,age)*ease(.55,.95,ease(...along,age+9.6))
-  pen(c,[[1140-width,-1450],[1140,-1450],[320,1500],[320-width,1500]],sun)
-  c.translate(arm,188)
-  c.transform(.84,-.26,.03,1,0,0)
-  c.globalAlpha*=.34*(1-walk)
-  const p='M-468 1567L-338 200C-299 44 -192 -27 -93 -43L-84 -117Q-190 -369 6 -378Q180 -359 80 -118L95 -43C300 -8 360 109 419 268L642 1500Z'
-  for(let i=0;i<8;i++){
-    const a=i*TAU/8
-    c.save();c.translate(8*Math.cos(a),8*Math.sin(a));c.globalAlpha*=.19;paint(c,p,'#111a2e');c.restore()
-  }
-  c.restore()
 }
 export function study(s:Set){
   const {w,h,c,t,a}=s,age=t-9.6
@@ -353,7 +368,6 @@ export function study(s:Set){
     bin(c,a.wastebasket,t,v)
     inTheAir(c,t)
   }
-  if(age>-.38){c.save();plane();c.translate(gap,0);c.rotate(.123);walking(c,age);c.restore()}
   c.restore()
 }
 

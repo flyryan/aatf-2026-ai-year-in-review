@@ -1,6 +1,7 @@
 import {type Set,type C,pearl,edge,gold,cyan,paint,tint,oval,line,rect,bolt,brass,spot,text,ease,
-  halo,sparkle,pulse,TAU,dissolve,track,rand,specks,mix,pen,windowed} from './stage.ts'
+  halo,sparkle,pulse,TAU,dissolve,track,rand,specks,mix,sheet,windowed} from './stage.ts'
 import {source} from '../overture/plates.ts'
+import {painted} from '../overture/kept.ts'
 import {room,casework,cast} from '../february/music.ts'
 import {mechanism} from '../february/boxMechanism.ts'
 
@@ -82,6 +83,18 @@ function machine(c:C,t:number){
   }
   c.restore()
 }
+// A lamp's beam in the haze: brightest along its middle, with no edge. One
+// picture for each colour, narrow at the lamp and `flare` wide at its end.
+const flare=.11
+const cone=painted(color=>{
+  const q=sheet(64,160),across=Array.from({length:17},(_,i)=>(1-(i/8-1)**2)**2)
+  for(let y=0;y<160;y++){
+    const v=(y+.5)/160,half=32*mix(.09,.97,v),along=v<.6?mix(.86,.3,v/.6):.3*(1-(v-.6)/.4)
+    q.fillStyle=tint(q,32-half,0,32+half,0,...across.map(k=>color+Math.round(255*k*along).toString(16).padStart(2,'0')))
+    q.fillRect(0,y,64,1)
+  }
+  return q.canvas
+})
 // The same room, now a dance floor. Every reflection comes from one ball.
 function lights(s:Set,x:number,y:number,k:number){
   const {c,w,h,t}=s,on=techno(t)
@@ -94,10 +107,10 @@ function lights(s:Set,x:number,y:number,k:number){
     const colors=['#ff3fae','#29e6ff','#8b55ff','#ff3fae','#29e6ff']
     for(let i=0;i<5;i++){
       const px=x+(i-2)*.34*w*.5,a=Math.PI/2+(i-2)*-.12+.38*Math.sin(t*2.6+i*1.31),L=h*1.35
-      const g=c.createLinearGradient(px,0,px+Math.cos(a)*L,Math.sin(a)*L)
-      g.addColorStop(0,colors[i]+'c8');g.addColorStop(.6,colors[i]+'3c');g.addColorStop(1,colors[i]+'00')
       c.globalAlpha=on*(.5+.5*v)
-      pen(c,[[px-6*k,-10],[px+6*k,-10],[px+Math.cos(a-.075)*L,Math.sin(a-.075)*L],[px+Math.cos(a+.075)*L,Math.sin(a+.075)*L]],g)
+      c.save();c.translate(px,-10);c.rotate(a-Math.PI/2)
+      c.drawImage(cone(colors[i]),-flare*L,0,2*flare*L,L)
+      c.restore()
     }
     c.globalAlpha=on
     // The panel is a light source now. It washes the lid, keys and wall.
