@@ -152,9 +152,10 @@ export const work:Shot=(c,w,h,t,_a,low)=>{
     paint(c,path,tint(c,0,0,0,endpoint,color+'01',color+'14'))
     edge(c,[-140,0],[tx,ty],3.1,color)
     oval(c,tx,ty,6.35,6.35,color,0,1.85,dark)
-    alpha(c,low?1:ease(.06,.68,pr),()=>{
+    // The number counts with the line, so it is always the height it stands at.
+    alpha(c,low?1:ease(.03,.3,pr),()=>{
       type(c,label,126,ty+(i===0?-6:13),20.3,color,'700 Gotham','right',236)
-      type(c,(change>0?'+':'−')+Math.abs(change)+'%',tx+14,ty+9,26.3,color,'900 Gotham','left',76)
+      type(c,(change>0?'+':'−')+Math.round(Math.abs(change)*pr)+'%',tx+14,ty+9,26.3,color,'900 Gotham','left',76)
     })
   }
   c.restore()

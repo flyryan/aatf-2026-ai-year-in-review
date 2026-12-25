@@ -1,9 +1,9 @@
 import type {Shot} from '../art.ts'
-import {type C,type Point,ease,mix,paint,spot,tint,windowed} from '../../overture/paint.ts'
+import {type C,type Point,ease,mix,paint,spot,tint} from '../../overture/paint.ts'
 import {sat,rand,fract} from '../../stage/math.ts'
 import {travel} from '../../september/camera.ts'
 import {signed,strokes} from '../../october/people/signatures.ts'
-import {alpha,camera,dust,edge,flare,ink,label,line,room,track} from './stage.ts'
+import {alpha,camera,dust,edge,flare,ink,label,line,portrait,room,track} from './stage.ts'
 import {hits} from './timing.ts'
 import {drawStop} from './stop.ts'
 import {pen} from './pen.ts'
@@ -67,7 +67,7 @@ function rain(c:C,t:number){
   }
 }
 
-function paper(c:C,t:number){
+function paper(c:C,t:number,upright:boolean){
   c.save();c.transform(1,.076,-.135,.815,374,374)
   spot(c,119,236,176,29,'#261214b0','#1d111500')
   const cover='M-17 -12L254 -12V257H-17Z'
@@ -80,12 +80,12 @@ function paper(c:C,t:number){
   }
   paint(c,'M210 244L212 230L237 233Z','#fff4d9',.98,'#b7854e')
   edge(c,[13,16],[221,16],1.3,'#b47c42')
-  const title=ease(30.81,31.069,t)
-  alpha(c,title,()=>{
+  // On an upright picture the page moves down from under the caption. Its title
+  // comes out of the shade there, so that it never stands behind the words.
+  alpha(c,upright?ease(30.43,30.55,t):1,()=>{
     label(c,'Paris Call',118,41,29,'#392222','bold Georgia',199)
     label(c,'for AI Safety and Security',118,66,15.15,'#45312e','700 Gotham',201)
   })
-  alpha(c,1-title,()=>spot(c,116,44,167,53,'#fff9db','#fff2bf00'))
   for(let i=0;i<7;i++){
     const y=86+9.1*i
     const len=i===3?108:i===6?140:194
@@ -136,9 +136,16 @@ export const pledge:Shot=(c,w,h,t,a)=>{
   const f=parisView(w,h,t)
   room(c,f,a['paris-call'])
   rain(c,t)
-  paper(c,t)
+  paper(c,t,portrait(w,h))
   drawStop(c,...button,.927,approach(t),t,ease(32.158,32.36,t))
   if(t<32.5)pen(c,t,autograph(t))
+  // The camera carries the page under the caption. It sinks into the shade
+  // there, so that its title never stands behind the words.
+  if(!portrait(w,h))alpha(c,ease(34.75,35.2,t),()=>{
+    const {left,top,width}=f,right=left+.47*width
+    c.fillStyle=tint(c,left,0,right,0,'#0a1824','#0a1824','#0a1824f5','#0a182400')
+    c.fillRect(left,top,right-left,width*h/w)
+  })
   dust(c,t,383,344,510,359,54)
   c.restore()
 }

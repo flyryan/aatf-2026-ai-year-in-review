@@ -11,7 +11,7 @@ export function column(i:number,t:number){
   const h=315*dollarsInMillions[i]/dollarsInMillions[1]
   const rise=i?ease(149.5,151.8,t):ease(148,149,t)
   return {rise,h:h*rise,x:i?557.24:442.4,stop:i?151.8:149,
-    amount:'$'+(dollarsInMillions[i]/1000).toFixed(1)+'B'}
+    amount:'$'+(rise*dollarsInMillions[i]/1000).toFixed(1)+'B'}
 }
 // The figures are keyed in, then the crank raises that year's rod. The
 // painted number keys are 1 to 5 on the back row and 6 to 0 below them.
@@ -154,7 +154,9 @@ function rod(c:C,i:number,t:number){
     spot(c,x,458-h*.5,102,Math.max(38,h),'#ffb2404b','#d8872300')
   })
   c.restore()
-  alpha(c,ease(.04,.88,rise),()=>{
+  // The figure counts with its rod. The second waits until it stands clear above
+  // the first.
+  alpha(c,i?ease(.32,.46,rise):ease(.04,.24,rise),()=>{
     const X=x,Y=y-23
     star(c,x,y,5+9*glow)
     const anchor=Y-54

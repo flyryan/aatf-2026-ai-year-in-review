@@ -91,8 +91,10 @@ export const network:Shot=(c,w,h,t,a,low)=>{
     spot(c,x,y+size*.27,size*10,size*3.58,'#061524ef','#071626b5','#08152100')
     type(c,'~1,200 agents communicated',x,y,size*.89,cream,'700 Gotham','center',w*(mobile?.86:.49))
     const sent=low?1:ease(79.1,79.71,t)
-    const attack=low?1:ease(cues.joined-.06,cues.joined+.58,t)
-    alpha(c,sent*(1-attack),()=>type(c,'70,000+ messages and files',x,y+size*1.27,size*.858,cold,'700 Gotham','center',w*(mobile?.87:.47)))
+    // Both lines have the same place, so the first is gone before the next one comes.
+    const gone=low?1:ease(cues.joined-.28,cues.joined,t)
+    const attack=low?1:ease(cues.joined,cues.joined+.42,t)
+    alpha(c,sent*(1-gone),()=>type(c,'70,000+ messages and files',x,y+size*1.27,size*.858,cold,'700 Gotham','center',w*(mobile?.87:.47)))
     alpha(c,attack,()=>type(c,'~700 joined the attack',x,y+size*1.27,size*.95,red,'700 Gotham','center',w*(mobile?.87:.47)))
   })
 }

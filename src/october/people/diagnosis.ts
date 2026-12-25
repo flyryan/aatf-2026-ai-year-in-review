@@ -28,7 +28,8 @@ function comparison(c:C,y:number,key:'questions'|'tests',p:number){
     label(c,caption,0,at,21,ink,'700 Gotham','left',96)
     box(c,104,at-15,159,16,2,'#e1d5b9')
     if(p>0)box(c,104,at-15,159*value/30*p,16,2,ink)
-    alpha(c,ease(.38,.78,p),()=>label(c,value.toFixed(1),332,at+2,26,ink,'900 Gotham','right',64))
+    // The number counts with its bar.
+    alpha(c,ease(.02,.2,p),()=>label(c,(value*p).toFixed(1),332,at+2,26,ink,'900 Gotham','right',64))
   }
   row(y+38,'Doctors',matched.doctors[key],ochre)
   row(y+76,'AI panel',matched.panel[key],teal)

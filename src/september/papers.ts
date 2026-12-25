@@ -129,7 +129,8 @@ function sunburst(c:C,t:number){
 }
 
 function rebuild(c:C,t:number){
-  const reveal=ease(136.45,137.24,t)
+  // The coin has to be out of the way first.
+  const reveal=ease(137.24,137.62,t)
   if(!reveal)return
   const finish=ease(144.25,145.82,t)
   const f=ease(137.64,141.33,t)
@@ -163,14 +164,15 @@ function rebuild(c:C,t:number){
   c.restore()
   c.save();c.globalAlpha*=reveal*(1-ease(144,144.45,t));c.translate(0,4)
   const rise=ease(137.73,139.12,t)
-  for(const [step,value,title,copy,fill] of [
-    [rise,.3389,'1 agent','33.9%',cream],
-    [ease(140.05,142.24,t),.5506,'1,024 agents','55.1%',amber]
+  for(const [step,value,title,fill] of [
+    [rise,.3389,'1 agent',cream],
+    [ease(140.05,142.24,t),.5506,'1,024 agents',amber]
   ] as const){
     const y=title==='1 agent'?140:200
     const x=-205,track=410
     label(c,title,x,y,27,cream,'700 Gotham')
-    alpha(c,step,()=>label(c,copy,-x,y,32,fill,'900 Gotham','right'))
+    // The number counts with its bar.
+    alpha(c,ease(0,.16,step),()=>label(c,(100*value*step).toFixed(1)+'%',-x,y,32,fill,'900 Gotham','right'))
     box(c,x,y+9,track,6,3,'#dfefed44')
     if(step){
       box(c,x,y+9,step*value*track,6,3,fill)
@@ -198,7 +200,7 @@ export const library:Shot=(c,w,h,t,a)=>{
   c.save();c.translate(x,y);c.scale(k,k)
   flecks(c,t,0,0,681,688,116)
   if(t<137.69)alpha(c,1-ease(136.44,137.38,t),()=>sunburst(c,t))
-  if(t>=136.45)rebuild(c,t)
+  if(t>137.24)rebuild(c,t)
   c.restore()
 }
 export {bank}

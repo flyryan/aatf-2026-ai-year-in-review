@@ -48,3 +48,17 @@ for(const water of [{},undefined])test(`the ${water?'water':'plain blue'} covers
     if(t<3.9)assert.equal(drawn.length,1)
   }
 })
+
+test('the lit near side of the glass is dark before it leaves at the bottom of the picture',()=>{
+  const paints=new Proxy({},{get:()=>({complete:true,naturalWidth:9,naturalHeight:9,width:9,height:9})})
+  const room=new Studio(paints,{deskSheet(){}})
+  for(const [w,h] of shapes)for(let t=4.1;t<5.12;t+=1/60){
+    let near,shade=0
+    const c=pen({width:w,height:h},(k,a,[A,,,D,,F])=>{
+      if(k==='ellipse'&&a[1]===58&&a[2]===55.4)near=(F+67.29*D)/h
+      if(k==='fillRect'&&a[0]===-70&&a[1]===58)shade=c.globalAlpha
+    })
+    desk(c,w,h,room,t,false,()=>{})
+    if(near>.9&&near<1)assert.equal(shade,1,`${w}x${h} at ${t.toFixed(2)}: ${shade}`)
+  }
+})

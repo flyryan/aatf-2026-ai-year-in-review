@@ -110,6 +110,15 @@ export function desk(c:C,w:number,h:number,room:Studio,t:number,reduced:boolean,
       const entry=ease(2.86,4.16,t)
       const m=g.getTransform()
       const z=m.transformPoint(new DOMPoint(0,58))
+      // The near side of the glass is lit. Let it sink into the colour of the
+      // water, or it leaves as a white strip along the bottom of the picture.
+      const sink=ease(4.12,4.44,t)
+      if(sink){
+        g.save()
+        g.globalAlpha*=sink
+        g.fillStyle=tint(g,0,64,0,96,'#154a56','#0a2c3a','#061d2a');g.fillRect(-70,58,140,124)
+        g.restore()
+      }
       // The lens comes all the way down to the water. Hold its physical rim
       // in glass coordinates until both edges have passed the camera.
       g.save()
