@@ -3,6 +3,7 @@ import {body,project} from './enamel.ts'
 import {key} from './brass.ts'
 import {opus,keyContact,keyPose,type Flight,lit,total,liftoff} from './glassMotion.ts'
 import {type Specimen,type Wing,plate} from './specimen.ts'
+import {whole} from '../stage/whole.ts'
 
 function lights(c:C,s:Specimen,w:Wing,t:number){
   c.save();c.globalCompositeOperation='lighter'
@@ -170,4 +171,5 @@ export function airborne(c:C,s:Specimen,f:Flight,t:number,order=stacking(s,f),st
     c.drawImage(s.flare,-91,-92,182,182);c.restore()
   }
   c.restore()
+  whole(c)
 }

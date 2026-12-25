@@ -1,4 +1,5 @@
 import {type C,type Point,paint,spot,tint,oval} from './paint.ts'
+import {whole} from '../stage/whole.ts'
 
 // Local x runs along the pencil from the writing point to the ferrule.
 export function pencil(c:C,x:number,y:number,angle:number,length=175,red=false){
@@ -30,6 +31,7 @@ function cast(c:C,path:Path2D,high:number) {
   c.shadowBlur=(12+high*24)*k
   paint(c,path,'#39271e')
   c.restore()
+  whole(c)
 }
 
 function tracks(c:C,lines:string,nodes:Point[],width=4) {

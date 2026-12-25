@@ -7,6 +7,7 @@ import {terminalAt} from './terminals.ts'
 import {drawTumbler} from './tumbler.ts'
 import {rand} from '../stage/math.ts'
 import {decode} from './stream.ts'
+import {whole} from '../stage/whole.ts'
 
 function pose(t:number,reduced:boolean){
   const rest=t<0, rt=reduced?0:t
@@ -54,6 +55,7 @@ function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,ph
   c.rotate(tail);c.drawImage(p.tail,-133,-383,425,425);c.restore()
   c.restore()
   tabletop(c,poster?undefined:page.deskSheet(c.canvas.width/c.canvas.height<1.01,t>=15))
+  whole(c)
   // When the pencil is clear, the other paw takes the corner of the leaf. On a
   // phone the windows are above his head, and he follows them by eye alone.
   const rest=resting(dx,dy,ease(366,450,gx),Math.max(reach,ease(43.76,44.95,t)))
@@ -66,6 +68,7 @@ function actor(c:C,p:Paints,t:number,gx:number,reduced:boolean,poster:boolean,ph
   writingArm(c,p,dx,dy,t,poster,true,reach)
   spot(c,659+dx,349+dy,116,47,'#2c0c0d6b','#241a1700')
   head(c,p,t,headX,headY,yaw,reduced,phone,reflection)
+  whole(c)
 }
 
 export class Studio {

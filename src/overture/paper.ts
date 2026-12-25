@@ -157,12 +157,14 @@ export function turn(c:C,front:HTMLCanvasElement,stock:HTMLImageElement,w:number
   c.shadowColor='#35180785'
   paint(c,back,'#744623')
   c.restore()
+  whole(c)
   // Draw the unbent page, then the narrow curved face in foreshortened strips.
   c.save()
   c.beginPath();c.rect(-2,top,Math.max(0,base+2.8),extent);c.clip()
   c.rotate(-angle)
   c.drawImage(front,0,0,w,h)
   c.restore()
+  whole(c)
   const steps=14
   for(let j=0;j<steps;j++){
     const ds=(u0-base)/steps,s=base+j*ds
@@ -176,6 +178,7 @@ export function turn(c:C,front:HTMLCanvasElement,stock:HTMLImageElement,w:number
     c.rotate(-angle);c.drawImage(front,0,0,w,h)
     c.restore()
   }
+  whole(c)
   // The back of the page rolls past the lamp, brightest over the curved edge.
   c.save();c.clip(back)
   c.fillStyle=tint(c,base-2*r,0,base+r,0,'#f1deba','#f7e8c8','#fff3d8','#fff8e6','#efd6aa','#a06e45')
