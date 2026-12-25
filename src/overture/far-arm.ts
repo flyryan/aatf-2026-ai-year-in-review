@@ -396,6 +396,9 @@ export function drawArm(c:C,image:HTMLImageElement,arm:Arm,light=0){
   const line=spine(arm)
   lay(c,im,strips.arm,pieces(line))
   traces(c,line,arm.reach)
+  // The paw comes from another sheet, and with it a graphics card ends what it has painted so
+  // far. Its edge would stay on the desk or on his chest as a thin line.
+  whole(c)
   // The back of the paw is one stiff piece. Its edges keep their thickness, and the
   // lower one runs into the forearm.
   const [top,low,front]=arm.hand.palm,p=strips.palm,rim=5,edge=16.6-rim,over=p.half-16.6
