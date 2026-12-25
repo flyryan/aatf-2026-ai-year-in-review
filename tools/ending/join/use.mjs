@@ -40,7 +40,8 @@ await step('sources over the credits',async()=>{
   await page.locator('#notes #close').click();await page.waitForTimeout(300);if((await now()).state!=='playing')await page.keyboard.press('k');await page.waitForTimeout(1500)
   const c=await now();must(c.state==='playing'&&c.time>b.time+.5&&c.on===a.on,'does not go on',c)})
 await step('a story from there',async()=>{
-  await page.keyboard.press('s');await page.locator('#story-openai-slowed [data-jump]').click();await page.waitForTimeout(600);await stands();await page.waitForTimeout(1500)
+  // Sources opens where the film is, at the ending. December's stories are one month back.
+  await page.keyboard.press('s');await page.locator('#month').selectOption({label:'December'});await page.locator('#story-openai-slowed [data-jump]').click();await page.waitForTimeout(600);await stands();await page.waitForTimeout(1500)
   const s=await now();must(s.on==='screen'&&s.state==='playing'&&s.time<joins&&s.time>joins-12,'not in December',s)
   await page.evaluate(t=>{const p=document.querySelector('#position');p.value=t;p.dispatchEvent(new Event('input'))},far);await stands()
   const back=await now();must(back.on===(last==='credits'?'hall':'landing'),'not back',back)})
