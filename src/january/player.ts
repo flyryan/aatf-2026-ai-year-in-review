@@ -1,4 +1,5 @@
 import {player} from '../overture/player.ts'
+import {scrollNotes} from '../overture/chapters.ts'
 import {January,length} from './reel.ts'
 import {cues} from './captions.ts'
 
@@ -14,7 +15,6 @@ player({
   notes(panel,t){
     const shot=[...panel.querySelectorAll<HTMLElement>('#chapterNotes [data-jump]')].reverse().find(b=>Number(b.dataset.jump)<=t)
     const pos=shot?.parentElement||document.getElementById('openingSource')
-    const reader=panel.querySelector<HTMLElement>('#reader')!
-    reader.scrollTop=pos?Math.max(0,pos.offsetTop-12):0
+    scrollNotes(pos,12)
   }
 })
