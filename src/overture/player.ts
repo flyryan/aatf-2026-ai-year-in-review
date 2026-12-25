@@ -2,6 +2,7 @@ import {resource,soundtrack,streaming,need,openAt,prefetch} from './stream.ts'
 import type {Footage} from './footage.ts'
 import {screenKeeper} from './awake.ts'
 import {wholePage} from './whole-page.ts'
+import {sideOf,taps} from './taps.ts'
 
 interface Film {
   resize(w:number,h:number):void
@@ -216,6 +217,22 @@ export function player(options:Options){
     if(since&&Math.abs(audio.currentTime-broke)>1){since=tries=retry=0;speed=unknown}
   }
   window.addEventListener('online',()=>{retry=0;gone=true})
+  // A tap may turn out to be half of a jump. The sound fades then instead of breaking
+  // off, and comes in softly at the new place. An iPhone keeps its volume to itself:
+  // there it plays on for that third of a second.
+  let level=1,fading=0,held=false
+  function fade(to:number){
+    cancelAnimationFrame(fading)
+    if(level===to)return
+    let before=performance.now()
+    const step=(now:number)=>{
+      if(!to||!audio.seeking)level=Math.max(0,Math.min(1,level+(to?1:-1)*(now-before)/150))
+      before=now
+      audio.volume=level
+      if(level!==to)fading=requestAnimationFrame(step)
+    }
+    fading=requestAnimationFrame(step)
+  }
   function mute(){
     muted=!muted;audio.muted=muted;hushed=false
     icon('sound',muted?'mute':'sound',muted?'Enable sound':'Mute','M')
@@ -303,7 +320,7 @@ export function player(options:Options){
     render()
   }
   function pause(){
-    playing=false;audio.pause();clearAudio()
+    playing=held=false;audio.pause();clearAudio()
     since=tries=retry=0;speed=unknown;asked++
     excerpt?.clip.pause()
     cancelAnimationFrame(frame)
@@ -422,7 +439,8 @@ export function player(options:Options){
     return true
   }
   function run(){
-    sing()
+    if(held)return
+    sing();fade(1)
     epoch=performance.now()-time*1000
     cancelAnimationFrame(frame)
     frame=requestAnimationFrame(tick)
@@ -432,7 +450,7 @@ export function player(options:Options){
     if(!film||starting||notes.open)return
     cancelAnimationFrame(frame)
     const launch=poster
-    poster=false
+    poster=held=false
     if(fromStart)replayAt=offset>0?(options.startAt??0):0
     if(time>=length||fromStart)time=offset
     if(audio.readyState>0&&(audio.ended||Math.abs(audio.currentTime-time)>.04))audio.currentTime=time
@@ -449,6 +467,35 @@ export function player(options:Options){
     if(playing)pause()
     else if(poster||time>=length)play(true,replayAt)
     else play()
+  }
+  // The first of two taps: the picture stands, and nothing says so yet.
+  function hold(){
+    held=true
+    cancelAnimationFrame(frame)
+    excerpt?.clip.pause()
+    fade(0)
+  }
+  function skip(seconds:number,on:boolean){
+    const ended=time===length
+    held=false
+    seek(time+seconds)
+    if(time===length)return 'end'
+    // Back from the end the film goes on: nobody had stopped it there.
+    if(on||ended){
+      if(!playing)play()
+      else if(!buffering)run()
+    }else if(playing)pause()
+    if(!time)return 'start'
+  }
+  const sign=document.createElement('div')
+  sign.id='skip';sign.setAttribute('aria-hidden','true')
+  function mark(side:number,text?:string){
+    document.body.classList.toggle('skipping',!!side)
+    if(!side)return
+    sign.className=(side<0?'back':'on')+(reduced?' still':'')
+    sign.innerHTML='<svg width="38" height="24" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M'+(side<0?'17 4L9 12L17 20':'21 4L29 12L21 20')+'"/><path d="M'+(side<0?'30 4L22 12L30 20':'8 4L16 12L8 20')+'"/></svg><b></b>'
+    sign.lastElementChild!.textContent=text!
+    if(!sign.isConnected)el.parentElement!.append(sign)
   }
   function toggleFullscreen(){
     if(fillPage)fillPage()
@@ -496,7 +543,18 @@ export function player(options:Options){
     const b=notes.getBoundingClientRect()
     if(e.target===notes&&(e.clientX<b.x||e.clientX>b.right||e.clientY<b.y||e.clientY>b.bottom))notes.close()
   })
-  el.addEventListener('click',()=>{if(!poster)toggle()})
+  // A screen reader's click comes without a finger, and Safari's doesn't tell.
+  const tap=taps({playing:()=>playing,toggle,free:()=>sung,hold,skip,mark})
+  let sung=false,finger=false
+  audio.addEventListener('playing',()=>{sung=true})
+  el.addEventListener('pointerdown',e=>{finger=e.pointerType==='touch'})
+  el.addEventListener('click',e=>{
+    if(poster)return
+    if(!finger){toggle();return}
+    finger=false
+    const {left,width}=el.getBoundingClientRect()
+    tap(sideOf(e.clientX-left,width),e.timeStamp)
+  })
   el.addEventListener('backdropready',()=>{if(!playing)render()})
   window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showControls()})
   window.addEventListener('focusin',showControls)
